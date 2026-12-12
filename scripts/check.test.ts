@@ -280,11 +280,15 @@ describe('online checks with a fake network', () => {
   });
 
   it('reads the reference specifications at the listed commits and reports them', async () => {
-    const kit = changed({
+    const legacy = changed({
       'README.md': () => '[step 2](https://github.com/o/r/compare/course/example/one...course/example/two)',
+      'docs/practice.md': () => '',
       'ai/request.md': () => '',
       'review/request.md': () => '',
     });
+    const missing = await checkOnline(legacy, net);
+    assert.match(missing.report.get('step1-reference')?.[0] ?? '', /practice[.]md.*missing/);
+    const kit = changed({ 'docs/practice.md': () => legacy.read('README.md') });
     requested.length = 0;
     const { report, notes } = await checkOnline(kit, net);
     assert.ok(requested.includes(`https://raw.githubusercontent.com/o/r/${'1'.repeat(40)}/specification.md`));
@@ -293,7 +297,7 @@ describe('online checks with a fake network', () => {
   });
 
   it('says when it cannot tell which repository it checks', async () => {
-    const kit = { ...changed({ 'README.md': () => '', 'ai/request.md': () => '', 'review/request.md': () => '' }), slug: '' };
+    const kit = { ...changed({ 'docs/practice.md': () => '', 'README.md': () => '', 'ai/request.md': () => '', 'review/request.md': () => '' }), slug: '' };
     const { report } = await checkOnline(kit, net);
     assert.ok((report.get('external-links') ?? []).some((p) => /repository is unknown/.test(p)));
   });

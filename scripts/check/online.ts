@@ -92,10 +92,10 @@ export async function checkOnline(repo: Repo, net: Net): Promise<{ report: Repor
   const unknown = repo.slug ? [] : ['this repository is unknown: set GITHUB_REPOSITORY or an origin remote on GitHub'];
   add(report, 'external-links', [...unknown, ...results.filter((r): r is string => r !== undefined)]);
 
-  // Follow the compare link the README shows the learner, so the check and the course point at the same branches.
-  const compare = links(repo.read('README.md')).map((u) => GITHUB.exec(u)).find((m) => m?.[3] === 'compare');
+  // Follow the compare link the practice guide shows the learner, so the check and the course point at the same branches.
+  const compare = links(repo.read('docs/practice.md')).map((u) => GITHUB.exec(u)).find((m) => m?.[3] === 'compare');
   if (!compare) {
-    add(report, 'step1-reference', ['README.md: the link to the solved step 2 comparison is missing']);
+    add(report, 'step1-reference', ['docs/practice.md: the link to the solved step 2 comparison is missing']);
     return { report, notes };
   }
   const [, owner = '', name = '', , range = ''] = compare;
