@@ -9,7 +9,7 @@ REPO=$(cd "$FILM/../../.." && pwd)
 NAME=pdlc-guide-long
 mkdir -p "$OUT"
 node --experimental-strip-types "$REPO/video/_shared/tools/sfx-mix.ts" "$FILM" "$FILM/renders/render.mp4" "$OUT/nomusic.mp4" --stems "$OUT/stems"
-node --experimental-strip-types "$REPO/video/_shared/tools/mix-v35.ts" --voice "$OUT/stems/voice.wav" --sfx "$OUT/stems/sfx.wav" --bed "$BED" \
+node --experimental-strip-types "$REPO/video/_shared/tools/mix-ducked.ts" --voice "$OUT/stems/voice.wav" --sfx "$OUT/stems/sfx.wav" --bed "$BED" \
   --video "$FILM/renders/render.mp4" --out "$OUT/mix-stereo.mp4" --stems "$OUT/stems-final" --tp -2.0 --duck-attack 100
 # один AAC: моно (среднее каналов), 48 кГц, 128 кбит/с, loudnorm −16 LUFS + лимитер (tools/mono.mjs)
 node "$FILM/tools/mono.mjs" "$OUT/mix-stereo.mp4" "$OUT/audio.m4a"

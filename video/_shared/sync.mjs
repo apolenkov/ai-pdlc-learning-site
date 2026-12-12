@@ -66,8 +66,8 @@ export const EXCEPT = {
   "tools/test-build.mjs": ["block-map"],
   "tools/test-kit.mjs": ["block-0a"],
   "tools/test-sketch.mjs": ["block-0", "block-0a"],
-  // Лежит в корне film/, а не в tools/: путь ролика — video/<ролик>/film/mix-v35.ts.
-  "mix-v35.ts": ["et-film-long", "landing-overview-long2"],
+  // Лежит в корне film/, а не в tools/: путь ролика — video/<ролик>/film/mix-ducked.ts.
+  "mix-ducked.ts": ["et-film-long", "landing-overview-long2"],
   "kit/components.css": [
     "et-film-long",
     "landing-enabling",
@@ -81,9 +81,9 @@ export const EXCEPT = {
   "kit/people.js": ["intent-overview", "landing-route"],
 };
 // Общие инструменты производства звука запускаются из корня репозитория, копий в роликах нет.
-// Исключение — варианты mix-v35.ts у et-film-long и landing-overview-long2: они лежат в film/ и в EXCEPT.
+// Исключение — варианты mix-ducked.ts у et-film-long и landing-overview-long2: они лежат в film/ и в EXCEPT.
 export const CROSS_FILM =
-  /^tools\/(?:sfx-.*\.ts|bed-loop\.ts|mix-v35\.ts|voice-only(?:-plan|-p6)?\.ts|duck(?:-analysis|-audio|-chart)?\.ts|duck\.py)$/u;
+  /^tools\/(?:sfx-.*\.ts|bed-loop\.ts|mix-ducked\.ts|voice-only(?:-plan|-p6)?\.ts|duck(?:-analysis|-audio|-chart)?\.ts|duck\.py)$/u;
 
 export const films = (root = ROOT) =>
   readdirSync(root.video)
