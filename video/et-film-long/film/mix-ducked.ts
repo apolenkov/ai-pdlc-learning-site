@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Сведение hero v3.5b (TASK-588): тихая подложка под голосом с даком 4–6 дБ, мастер −16 LUFS / −4,5 dBTP.
-//   node --experimental-strip-types video/landing-hero-v3/film/mix-v35.ts \
+//   node --experimental-strip-types video/<ролик>/film/mix-ducked.ts \
 //     --voice <voice.wav> --sfx <sfx.wav> --bed <bed.wav> --video <ролик с картинкой.mp4> --out <выход.mp4> [--stems <каталог>]
 // voice.wav и sfx.wav — стемы микса v3.3 (sfx-mix.ts --stems), bed.wav — подложка (−35 LUFS, источники вне Git,
 // см. video/_shared/music/credits.txt). Картинка копируется (`-c:v copy`), звук — AAC 192k.
@@ -27,7 +27,7 @@ const [voice, sfx, bed, video, out] = ['--voice', '--sfx', '--bed', '--video', '
 const stems = arg('--stems');
 if (!voice || !sfx || !bed || !video || !out)
   throw new Error(
-    'usage: mix-v35.ts --voice w --sfx w --bed w --video mp4 --out mp4 [--stems dir]',
+    'usage: mix-ducked.ts --voice w --sfx w --bed w --video mp4 --out mp4 [--stems dir]',
   );
 
 const ffmpeg = (args: string[]) =>
@@ -133,7 +133,7 @@ for (let tries = 0; ; tries++) {
   ]);
   const tp = truePeak(out);
   if (tp <= TARGET_TP - 0.05 || tries >= 4) {
-    console.log(`mix-v35: ${out}, true peak ${tp} dBTP, лимитер ${ceilDb.toFixed(2)} дБ`);
+    console.log(`mix-ducked: ${out}, true peak ${tp} dBTP, лимитер ${ceilDb.toFixed(2)} дБ`);
     break;
   }
   ceilDb -= tp - TARGET_TP + 0.1;

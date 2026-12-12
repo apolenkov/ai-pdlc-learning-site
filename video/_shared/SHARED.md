@@ -64,7 +64,7 @@ node video/_shared/dedupe.mjs --json   # числа для этого реест
 
 Первоначальная опись 09.12 называла 1 347 копий и 15 МБ: она считала другой срез (325 групп,
 включая файлы сайта) и до переноса озвучки в релиз. Числа в таблице — замер этого дерева;
-после правок по ревью добавлены `film-files.json` и два варианта `film/mix-v35.ts`.
+после правок по ревью добавлены `film-files.json` и два варианта `film/mix-ducked.ts`.
 
 ## Что не дедуплицируется
 
@@ -76,7 +76,7 @@ node video/_shared/dedupe.mjs --json   # числа для этого реест
 | `film/kit/.gitattributes` | 1 | одна метка `linguist-generated` на ролик, создаёт `build-kit.mjs` |
 | `film/tools/build-index.mjs`, `make-vtt.mjs` | 5 | варианты инструмента под опубликованный ролик, перечислены в `EXCEPT` |
 | `film/kit/components.css` | 1 | вариант для шести landing-роликов, перечислен в `EXCEPT` |
-| `film/mix-v35.ts` | 1 | вариант с пределом −4,5 dBTP у `et-film-long` и `landing-overview-long2`, перечислен в `EXCEPT`; запускается из каталога `film/` |
+| `film/mix-ducked.ts` | 1 | вариант с пределом −4,5 dBTP у `et-film-long` и `landing-overview-long2`, перечислен в `EXCEPT`; запускается из каталога `film/` |
 | `pilot-en/*`, `meta.json`, `package.json`, `.gitignore`, `work/`, `course-film/`, `assets/rec/` | 13 | настройки и рабочие файлы конкретного проекта HyperFrames, меньше 40 КБ |
 
 ## Приватный `ai-pdlc-learning-build`

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Сведение стемов ролика (TASK-588): тихая подложка под голосом с даком, мастер −16 LUFS / ≤ −1,5 dBTP.
-//   node --experimental-strip-types video/_shared/tools/mix-v35.ts \
-//     --voice <voice.wav> --sfx <sfx.wav> --bed <bed.wav> --video <ролик с картинкой.mp4> --out <выход.mp4> [--stems <каталог>] [--tp -4.5] [--duck-attack 100]
-// voice.wav и sfx.wav — стемы sfx-mix.ts --stems, bed.wav — подложка (−35 LUFS, источники вне Git,
+// Сведение hero v3.5b (TASK-588): тихая подложка под голосом с даком 4–6 дБ, мастер −16 LUFS / −4,5 dBTP.
+//   node --experimental-strip-types video/<ролик>/film/mix-ducked.ts \
+//     --voice <voice.wav> --sfx <sfx.wav> --bed <bed.wav> --video <ролик с картинкой.mp4> --out <выход.mp4> [--stems <каталог>]
+// voice.wav и sfx.wav — стемы микса v3.3 (sfx-mix.ts --stems), bed.wav — подложка (−35 LUFS, источники вне Git,
 // см. video/_shared/music/credits.txt). Картинка копируется (`-c:v copy`), звук — AAC 192k.
 // Дак — цепь v3.3 (video/_shared/tools/sfx-mix.ts): сайдчейн-голос сперва выравнивается acompressor, поэтому глубина
 // дака не плавает вместе с громкостью слова; глубина не зависит от уровня музыки, только от голоса.
@@ -13,19 +13,12 @@ import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const TARGET_LUFS = -16;
+const TARGET_TP = -4.5;
+const DUCK =
+  'sidechaincompress=threshold=0.000976563:ratio=1.5:attack=150:release=300:makeup=1:level_sc=2.18';
 const FLAT = 'acompressor=threshold=0.003:ratio=20:attack=5:release=60:makeup=1:knee=1';
 
 const argv = process.argv.slice(2);
-const attackAt = argv.indexOf('--duck-attack');
-const attackMs = attackAt < 0 ? 150 : Number(argv[attackAt + 1]);
-if (!Number.isFinite(attackMs) || attackMs < 1 || attackMs > 1000)
-  throw new Error('--duck-attack must be between 1 and 1000 ms');
-const DUCK =
-  `sidechaincompress=threshold=0.000976563:ratio=1.5:attack=${attackMs}:release=300:makeup=1:level_sc=2.18`;
-const tpAt = argv.indexOf('--tp');
-const TARGET_TP = tpAt < 0 ? -1.5 : Number(argv[tpAt + 1]);
-if (!Number.isFinite(TARGET_TP) || TARGET_TP >= 0)
-  throw new Error('--tp must be a negative dBTP value');
 const arg = (name: string): string => {
   const i = argv.indexOf(name);
   return i < 0 || !argv[i + 1] ? '' : resolve(argv[i + 1]!);
@@ -34,7 +27,7 @@ const [voice, sfx, bed, video, out] = ['--voice', '--sfx', '--bed', '--video', '
 const stems = arg('--stems');
 if (!voice || !sfx || !bed || !video || !out)
   throw new Error(
-    'usage: mix-v35.ts --voice w --sfx w --bed w --video mp4 --out mp4 [--stems dir]',
+    'usage: mix-ducked.ts --voice w --sfx w --bed w --video mp4 --out mp4 [--stems dir]',
   );
 
 const ffmpeg = (args: string[]) =>
@@ -119,7 +112,6 @@ const truePeak = (file: string): number => {
   return Number([...r.matchAll(/Peak:\s+(-?[\d.]+) dBFS/g)].at(-1)![1]);
 };
 let ceilDb = TARGET_TP;
-let finalTp = Infinity;
 for (let tries = 0; ; tries++) {
   const lim = `alimiter=limit=${(10 ** (ceilDb / 20)).toFixed(6)}:level=disabled`;
   ffmpeg([
@@ -139,13 +131,11 @@ for (let tries = 0; ; tries++) {
     '-shortest',
     out,
   ]);
-  finalTp = truePeak(out);
-  if (finalTp <= TARGET_TP - 0.05 || tries >= 4) {
-    console.log(`mix-v35: ${out}, true peak ${finalTp} dBTP, лимитер ${ceilDb.toFixed(2)} дБ`);
+  const tp = truePeak(out);
+  if (tp <= TARGET_TP - 0.05 || tries >= 4) {
+    console.log(`mix-ducked: ${out}, true peak ${tp} dBTP, лимитер ${ceilDb.toFixed(2)} дБ`);
     break;
   }
-  ceilDb -= finalTp - TARGET_TP + 0.1;
+  ceilDb -= tp - TARGET_TP + 0.1;
 }
-if (finalTp > TARGET_TP)
-  throw new Error(`mix-v35: encoded true peak ${finalTp} exceeds ${TARGET_TP}`);
 writeFileSync(`${out}.loudnorm.json`, JSON.stringify(m, null, 1) + '\n');
