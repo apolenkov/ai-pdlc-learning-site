@@ -159,20 +159,20 @@ await test('film-files.json покрывает все ролики и ссыла
   for (const rel of known) assert.ok(used.has(rel), `общий файл не входит ни в один ролик: ${rel}`);
 });
 
-await test('у роликов с финальным сведением остаётся свой mix-v35.ts с пределом −4,5 dBTP', () => {
+await test('у роликов с финальным сведением остаётся свой mix-ducked.ts с пределом −4,5 dBTP', () => {
   for (const film of ['et-film-long', 'landing-overview-long2']) {
-    const source = readFileSync(join(ROOT.video, film, 'film/mix-v35.ts'), 'utf8');
+    const source = readFileSync(join(ROOT.video, film, 'film/mix-ducked.ts'), 'utf8');
     assert.match(source, /const TARGET_TP = -4\.5;/u);
-    const run = spawnSync(process.execPath, ['--experimental-strip-types', 'mix-v35.ts'], {
+    const run = spawnSync(process.execPath, ['--experimental-strip-types', 'mix-ducked.ts'], {
       cwd: join(ROOT.video, film, 'film'),
       encoding: 'utf8',
     });
     assert.notEqual(run.status, 0);
     assert.doesNotMatch(run.stderr, /MODULE_NOT_FOUND|Cannot find module/u);
-    assert.match(run.stderr, /usage: mix-v35\.ts/u);
+    assert.match(run.stderr, /usage: mix-ducked\.ts/u);
   }
   assert.equal(
-    copies().some((copy) => copy.rel === 'mix-v35.ts'),
+    copies().some((copy) => copy.rel === 'mix-ducked.ts'),
     false,
   );
 });

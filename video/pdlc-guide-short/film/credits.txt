@@ -2,7 +2,7 @@
 
 Ролик: `pdlc-guide-short-1080p.mp4` (1:29,5; звук — микс по методу v3.5b: голос Allan, эффекты по движениям
 из `sfx.json`, музыкальная подложка под голосом с даком и ещё −3,5 дБ, как в E1). Голос и эффекты — стемы
-`video/_shared/tools/sfx-mix.ts --stems`, дак — `mix-v35.ts` (копия `_shared`); итог — моно AAC 48 кГц, loudnorm I −16 LUFS.
+`video/_shared/tools/sfx-mix.ts --stems`, дак — `mix-ducked.ts` (копия `_shared`); итог — моно AAC 48 кГц, loudnorm I −16 LUFS.
 
 --- Музыка (подложка под весь ролик) ---
 Смесь двух треков Matio888 (Freesound), лицензия CC BY 4.0. Изменения: обрезаны (0:20–2:25 и 0:20–2:15), сведены

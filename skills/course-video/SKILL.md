@@ -62,7 +62,7 @@ README, раздел «Видео». Решения владельца по те
 
 ## Звук: только голос
 
-Правило: звук ролика — только озвучка сцен, без музыки, эффектов и подложки (`sfx-mix --music`, `bed-loop`, `mix-v35` не использовать); манифест несёт `"audio": "voice-only"`, поле сторожит `scripts/video-manifest-voice-only.test.ts` (`VOICE_ONLY_PENDING` только сокращается). Собирает звук `video/_shared/tools/voice-only.ts` (`--from-pin`, `--from-render`, всегда сначала `--plan-only`): AAC-LC моно 48 кГц, 128k (i2/i4: `--audio-bitrate 192k`), два прохода loudnorm (I −16, LRA 11); I ∈ [−16,5; −15,5], true peak ≤ −1,5 dBTP. Проверки вне Git: `qc`, `position-check`, `asr-check`, `clean-bus`. Провал — остаётся старый звук. Режимы, кодеры и приёмка — в [voice-only.md](voice-only.md).
+Правило: звук ролика — только озвучка сцен, без музыки, эффектов и подложки (`sfx-mix --music`, `bed-loop`, `mix-ducked` не использовать); манифест несёт `"audio": "voice-only"`, поле сторожит `scripts/video-manifest-voice-only.test.ts` (`VOICE_ONLY_PENDING` только сокращается). Собирает звук `video/_shared/tools/voice-only.ts` (`--from-pin`, `--from-render`, всегда сначала `--plan-only`): AAC-LC моно 48 кГц, 128k (i2/i4: `--audio-bitrate 192k`), два прохода loudnorm (I −16, LRA 11); I ∈ [−16,5; −15,5], true peak ≤ −1,5 dBTP. Проверки вне Git: `qc`, `position-check`, `asr-check`, `clean-bus`. Провал — остаётся старый звук. Режимы, кодеры и приёмка — в [voice-only.md](voice-only.md).
 
 ## Грабли
 

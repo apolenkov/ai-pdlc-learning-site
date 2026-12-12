@@ -13,7 +13,7 @@ import {
   getPosterFrame,
   sceneNamesForArgs,
   sceneNames as v3SceneNames,
-} from './retime-scenes-v3.ts';
+} from './retime-recordings.ts';
 import { getPlan as getScene01Plan } from './retime-scene-01.ts';
 
 await test('holds the last source frame to fit the next scene anchor', () => {
