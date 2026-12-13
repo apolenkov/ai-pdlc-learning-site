@@ -10,8 +10,8 @@
 
 Решения по курсу записаны в [ADR курса](https://github.com/apolenkov/ai-pdlc-learning/tree/main/docs/decisions) со статусом и датой. Два из них:
 
-- [ADR от 10.10.2026](https://github.com/apolenkov/ai-pdlc-learning/blob/main/docs/decisions/2026-10-10-open-learning-public-boundary.md) (принято владельцем): весь учебный материал открыт, командные страницы под паролем и внутренние данные остаются в закрытом репозитории.
-- [ADR от 16.10.2026](https://github.com/apolenkov/ai-pdlc-learning/blob/main/docs/decisions/2026-10-16-architect-review-by-signal.md) (принято владельцем): архитектора зовут через `@` по признаку (данные, интеграции, безопасность, производительность).
+- [ADR от 10.10.2026](https://github.com/apolenkov/ai-pdlc-learning/blob/main/docs/decisions/open-learning-public-boundary.md) (принято владельцем): весь учебный материал открыт, командные страницы под паролем и внутренние данные остаются в закрытом репозитории.
+- [ADR от 16.10.2026](https://github.com/apolenkov/ai-pdlc-learning/blob/main/docs/decisions/architect-review-by-signal.md) (принято владельцем): архитектора зовут через `@` по признаку (данные, интеграции, безопасность, производительность).
 
 Для ассистента ученика в репозитории есть [`AGENTS.md`](../AGENTS.md) с правилами шага 3 и `.agents/skills/` с навыками OpenSpec.
 
