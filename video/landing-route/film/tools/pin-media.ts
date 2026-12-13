@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Пины ролика по готовым файлам: ../video-manifest.json и ../MEDIA.sha256 (пути — как на диске, `shasum -c` проходит из video/landing-route).
-//   node tools/pin-media.ts              после tools/assemble.sh, make-vtt и make-chapters; постер копируется в ../landing-route-poster.webp
+//   node tools/pin-media.ts              после tools/assemble.ts, make-vtt и make-chapters; постер копируется в ../landing-route-poster.webp
 // Плеер главной (TASK-923) берёт из манифеста url mp4, постер, субтитры и главы; у каждого файла — sha256 и размер.
 declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
   parse<T = unknown>(text: string): T;
@@ -50,7 +50,7 @@ const manifest = {
     sha256: master.sha256,
     size: master.size,
     version: master.sha256.slice(0, 12),
-    note: 'мастер 1080p в релиз не выкладывается; веб-версию собирает из него tools/assemble.sh',
+    note: 'мастер 1080p в релиз не выкладывается; веб-версию собирает из него tools/assemble.ts',
   },
   poster: { ...pin(POSTER_SRC), file: 'landing-route-poster.webp' },
   tracks: {

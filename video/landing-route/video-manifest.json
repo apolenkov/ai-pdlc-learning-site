@@ -10,7 +10,7 @@
     "sha256": "70af197154cbdd19207f793eb51ab698b89819b8d92fc3bda53ef3075a8ea869",
     "size": 11971917,
     "version": "70af197154cb",
-    "note": "мастер 1080p в релиз не выкладывается; веб-версию собирает из него tools/assemble.sh"
+    "note": "мастер 1080p в релиз не выкладывается; веб-версию собирает из него tools/assemble.ts"
   },
   "poster": {
     "file": "landing-route-poster.webp",
