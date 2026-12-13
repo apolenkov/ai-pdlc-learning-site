@@ -11,7 +11,7 @@ TASK-1181. Владелец одобрил отчет об актуальнос�
 
 ## Capabilities
 
-- New: `course-december-2026-guidance`.
+- New: `course-practice-guidance`.
 - Existing: сохранить требования `align-openspec-toolchain` об OpenSpec 2.2.0 и пределах учебного образца.
 
 ## Impact
