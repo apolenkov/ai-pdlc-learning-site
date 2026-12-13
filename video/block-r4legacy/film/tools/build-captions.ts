@@ -79,10 +79,6 @@ const ts = (t: number, sep: string) => {
 };
 const mmss = (t: number) =>
   `${String(Math.floor(t / 60)).padStart(2, '0')}:${(t % 60).toFixed(1).padStart(4, '0')}`;
-const parse = (x: string) => {
-  const [h, m, s] = x.replace(',', '.').split(':');
-  return +h! * 3600 + +m! * 60 + +s!;
-};
 
 // реплики строятся из озвучки (assets/vo/scene-N.alignment.json) теми же правилами деления, что Kit.subtitles,
 // но с лимитом на экран: реплика ≤ 2 строк по ≤ 42 знака, чтобы ничего не выходило за кадр
@@ -109,6 +105,27 @@ function sentenceSpans(text: string): Span[] {
     return [a, b];
   });
 }
+function midCut(text: string, a: number, b: number) {
+  // без знаков препинания режем у середины, но не после короткого слова («по», «с», «в»): иначе реплика кончается висящим предлогом
+  const mid = a + Math.floor((b - a) / 2),
+    wordBefore = (c: number) => {
+      let w = 0;
+      while (c - 1 - w >= a && text[c - 1 - w] !== ' ') w++;
+      return w;
+    };
+  let k = -1;
+  for (let d = 0; d <= Math.floor((b - a) / 3) && k < 0; d++)
+    for (const c of [mid - d, mid + d])
+      if (c > a && c < b && text[c] === ' ' && wordBefore(c) > 3) {
+        k = c;
+        break;
+      }
+  if (k < 0) {
+    k = mid;
+    while (k > a && text[k] !== ' ') k--;
+  }
+  return { le: k - 1, rs: k + 1 };
+}
 function splitSpan(text: string, a: number, b: number, max: number): Span[] {
   if (b - a + 1 <= max) return [[a, b]];
   const cands: Span[] = [];
@@ -125,27 +142,7 @@ function splitSpan(text: string, a: number, b: number, max: number): Span[] {
     const sc = Math.abs(l - r);
     if (!best || sc < best.sc) best = { le, rs, sc };
   }
-  if (!best) {
-    // без знаков препинания режем у середины, но не после короткого слова («по», «с», «в»): иначе реплика кончается висящим предлогом
-    const mid = a + Math.floor((b - a) / 2),
-      wordBefore = (c: number) => {
-        let w = 0;
-        while (c - 1 - w >= a && text[c - 1 - w] !== ' ') w++;
-        return w;
-      };
-    let k = -1;
-    for (let d = 0; d <= Math.floor((b - a) / 3) && k < 0; d++)
-      for (const c of [mid - d, mid + d])
-        if (c > a && c < b && text[c] === ' ' && wordBefore(c) > 3) {
-          k = c;
-          break;
-        }
-    if (k < 0) {
-      k = mid;
-      while (k > a && text[k] !== ' ') k--;
-    }
-    best = { le: k - 1, rs: k + 1 };
-  }
+  best ??= midCut(text, a, b);
   return splitSpan(text, a, best.le, max).concat(splitSpan(text, best.rs, b, max));
 }
 function wrap(t: string) {

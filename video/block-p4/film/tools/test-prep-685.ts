@@ -12,7 +12,7 @@ const text = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf
 const blocks = parseBlocks(text('../../storyboard.md'));
 const words = (s: string) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 
-test('approved p4 speech stays within ten percent and keeps the exact pull warning', () => {
+await test('approved p4 speech stays within ten percent and keeps the exact pull warning', () => {
   assert.equal(words(blocks[3]!), 125);
   assert.equal(words(blocks[5]!), 47);
   for (const [id, previous] of [
@@ -31,7 +31,7 @@ test('approved p4 speech stays within ten percent and keeps the exact pull warni
   assert.equal(VOICE, 'zWSsRd3J6WyZFl12aGMB');
 });
 
-test('real neighbours of 3 and 5 are preserved even in a sparse request', () => {
+await test('real neighbours of 3 and 5 are preserved even in a sparse request', () => {
   assert.deepEqual(stitchingContext(blocks, '3', null, null), {
     previous_text: blocks[2]!.slice(-400),
     next_text: blocks[4]!.slice(0, 400),
@@ -47,7 +47,7 @@ test('real neighbours of 3 and 5 are preserved even in a sparse request', () => 
   assert.throws(() => stitchingContext(blocks, '99', null, null));
 });
 
-test('t5 producer and generated source agree; historical two-second reading conflict stays explicit', () => {
+await test('t5 producer and generated source agree; historical two-second reading conflict stays explicit', () => {
   const lead = 'Планирование · код и статусы · архив';
   assert(text('./build-titles.ts').includes(`5: "${lead}"`));
   assert(text('../compositions/scene-t5.html').includes(`text: "${lead}"`));

@@ -46,7 +46,7 @@ for (const f of files) {
   }
   if (!paths.every((p) => /\bstroke="#/.test(p))) bad('у path нет явного stroke');
   const acc = [...used].filter((c) => accents.has(c));
-  if (acc.length > 1) bad(`акцентов больше одного: ${acc}`);
+  if (acc.length > 1) bad(`акцентов больше одного: ${acc.join(',')}`);
   console.log(`ok ${f}: ${paths.length} path, акцент ${acc[0] || '-'}`);
 }
 assert.equal(

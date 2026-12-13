@@ -4,7 +4,7 @@ declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
   parse<T = unknown>(text: string): T;
 };
 import { execFileSync } from 'node:child_process';
-import { readFileSync, mkdirSync, rmSync, readdirSync, renameSync } from 'node:fs';
+import { readFileSync, mkdirSync, rmSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');

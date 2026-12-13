@@ -80,7 +80,7 @@ function capture(code: string, options: object, manifest?: Scene) {
   });
 }
 
-test('default step header keeps the current step wording and the block-0a animation commands', () => {
+await test('default step header keeps the current step wording and the block-0a animation commands', () => {
   // block-0a — ручная опубликованная копия (вариант H в video/_shared/KIT.md): её шапка осталась на
   // старых подписях «Часть N ·» и «части a–b». Остальные ролики собираются из общего источника, где
   // подпись шага — «Шаг N» или «Шаг N из T», группы — «шаги a–b», а «Готово» бывает со счётчиком.
@@ -132,7 +132,7 @@ test('default step header keeps the current step wording and the block-0a animat
   }
 });
 
-test('parts header reads manifest, shows one chip per part and the scene title without old groups', () => {
+await test('parts header reads manifest, shows one chip per part and the scene title without old groups', () => {
   const scenes = JSON.parse<Scene[]>(readFileSync(`${root}/scenes.json`, 'utf8')).filter(
     (s) => s.n && s.step,
   ); // parts only: the intro and the finale have their own header modes

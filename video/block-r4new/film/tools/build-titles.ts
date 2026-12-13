@@ -59,15 +59,6 @@ function body(t: TitleScene) {
   const title = manifest.find((s) => s.n === t.of)?.title;
   assert(typeof title === 'string' && title.trim(), `Нет названия сцены ${t.of}`);
   const big = `Часть ${t.step}`;
-  const header = {
-    header: t.header,
-    chapter: title,
-    step: t.step,
-    mode: 'step',
-    enter: !STATIC,
-    progress: [0, 0],
-    duration: D,
-  };
   const lines = split(title, t.of === 6 ? 24 : 34);
   return `<template id="scene-${t.id}-template">
   <div data-composition-id="scene-${t.id}" data-width="1920" data-height="1080" data-duration="${D}">

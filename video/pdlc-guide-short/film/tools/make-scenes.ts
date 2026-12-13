@@ -2,7 +2,7 @@
 // scenes.json (длительности по озвучке) + work/scenes/NN.{css,js}: плашки и скетч каждой главы по сценарию G-short.
 //   node tools/make-scenes.ts && node tools/wrap-scene.ts && node tools/build-index.ts . && node tools/sync-dur.ts
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');

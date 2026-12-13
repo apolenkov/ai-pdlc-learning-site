@@ -26,7 +26,7 @@ const ts = (x: number) => {
   return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}:${s.toFixed(3).padStart(6, '0')}`;
 };
 let t = 0;
-const chapters = scenes.map((s, i) => {
+const chapters = scenes.map((s) => {
   const a = (JSON.parse as (text: string) => Alignment)(
     readFileSync(`${root}/assets/vo/scene-${String(s.n).padStart(2, '0')}.alignment.json`, 'utf8'),
   );

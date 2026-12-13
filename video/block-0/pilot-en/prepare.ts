@@ -39,7 +39,7 @@ export default async function prepare(target: string, video: string, captures: s
     .replace(/^\s*<video id="scene-01-rec-calc"[^\n]+\n/m, '\n')
     .replace(/^\s*const VIDEO_DURATION = .+\n\s*if \(Math.abs\(VIDEO_DURATION[^\n]+\n/m, '\n')
     .replace(
-      /        const clicks = \[[\s\S]*?        const pulses = /,
+      / {8}const clicks = \[[\s\S]*? {8}const pulses = /,
       `        const boxes = ${JSON.stringify(Object.fromEntries(layout))};
         const centre = (r) => ({ x: r.x + r.w / 2, y: r.y + r.h / 2 });
         const button = centre(boxes.button);

@@ -53,7 +53,7 @@ const response = (text: string, requestId: string = 'request-test') => ({
   requestId,
 });
 
-test('storyboard parser handles map/context and rejects duplicate IDs', () => {
+await test('storyboard parser handles map/context and rejects duplicate IDs', () => {
   assert.deepEqual(
     parseBlocks('**0м. Карта** Карта.\n**0б. Контекст** Контекст.\n## Оценка\n**5. Не речь** Нет.'),
     { '0m': 'Карта.', '0b': 'Контекст.' },
@@ -71,7 +71,7 @@ test('storyboard parser handles map/context and rejects duplicate IDs', () => {
 });
 
 for (const value of [undefined, '', [], 'all', '5,5', '0б,0b', '5,99', '5,', ' 5', [5]]) {
-  test(`selection ${JSON.stringify(value)} fails before request or output writes`, (t) => {
+  await test(`selection ${JSON.stringify(value)} fails before request or output writes`, (t) => {
     const f = fixture(t);
     let calls = 0;
     assert.throws(() =>
@@ -80,20 +80,21 @@ for (const value of [undefined, '', [], 'all', '5,5', '0б,0b', '5,99', '5,', ' 
         selectedIds: value,
         request: () => {
           calls++;
+          throw new Error('запрос не должен выполняться');
         },
         log: () => {},
-      } as unknown as Parameters<typeof generateVoice>[0]),
+      }),
     );
     assert.equal(calls, 0);
     assert.equal(existsSync(f.outDir), false);
   });
 }
 
-test('selected Cyrillic aliases normalize, never silently deduplicate', () => {
+await test('selected Cyrillic aliases normalize, never silently deduplicate', () => {
   assert.deepEqual(selectIds('0м,0б,2', Object.keys(blocks)), ['0m', '0b', '2']);
 });
 
-test('pilot 5 uses actual 4/6 text and fixed voice settings', (t) => {
+await test('pilot 5 uses actual 4/6 text and fixed voice settings', (t) => {
   const f = fixture(t),
     bodies: ReturnType<typeof requestBody>[] = [];
   const ids = generateVoice({
@@ -135,7 +136,7 @@ for (const ids of [
   ['3', '2'],
   ['5', '3'],
 ]) {
-  test(`stitching ${ids.join(',')} uses request ID only for actual full-order predecessor`, (t) => {
+  await test(`stitching ${ids.join(',')} uses request ID only for actual full-order predecessor`, (t) => {
     const f = fixture(t),
       bodies: ReturnType<typeof requestBody>[] = [];
     generateVoice({
@@ -161,7 +162,7 @@ for (const ids of [
   });
 }
 
-test('first/last block boundaries and missing previous request ID fall back correctly', () => {
+await test('first/last block boundaries and missing previous request ID fall back correctly', () => {
   assert.equal(requestBody(blocks, '0m').previous_text, undefined);
   assert.equal(requestBody(blocks, '0m').previous_request_ids, undefined);
   assert.equal(requestBody(blocks, '6').next_text, undefined);
@@ -172,7 +173,7 @@ test('first/last block boundaries and missing previous request ID fall back corr
 });
 
 for (const fault of ['throw', 'missing ID', 'wrong alignment']) {
-  test(`request ${fault} cleans repo-local work directory without output`, (t) => {
+  await test(`request ${fault} cleans repo-local work directory without output`, (t) => {
     const f = fixture(t);
     assert.throws(() =>
       generateVoice({
@@ -192,7 +193,7 @@ for (const fault of ['throw', 'missing ID', 'wrong alignment']) {
   });
 }
 
-test('import does not selftest, read files, obtain key or generate even with --selftest argv', (t) => {
+await test('import does not selftest, read files, obtain key or generate even with --selftest argv', (t) => {
   const f = fixture(t);
   const result = spawnSync(
     process.execPath,
@@ -212,7 +213,7 @@ test('import does not selftest, read files, obtain key or generate even with --s
   assert.deepEqual(readdirSync(f.directory), ['storyboard.md']);
 });
 
-test('CLI missing selection fails without filesystem writes or external tools', (t) => {
+await test('CLI missing selection fails without filesystem writes or external tools', (t) => {
   const f = fixture(t);
   const result = spawnSync(process.execPath, [join(tools, 'voice.ts'), f.outDir], {
     cwd: f.directory,

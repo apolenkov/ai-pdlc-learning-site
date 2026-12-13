@@ -33,6 +33,14 @@ type ScriptNode = {
   key?: { value?: unknown };
   value?: unknown;
 };
+// Строка-якорь тайминга остаётся на языке озвучки: по ней ищется момент в разметке.
+const isAnchor = (node: unknown, parent?: ScriptNode) =>
+  (parent?.type === 'CallExpression' &&
+    parent.arguments![0] === node &&
+    timingCalls.has(parent.callee!.name ?? parent.callee!.property?.name)) ||
+  (parent?.type === 'ObjectProperty' &&
+    parent.key!.value === 'goalAnchor' &&
+    parent.value === node);
 function translateScript(source: string, translate: (text: string) => string) {
   const edits: [number, number, string][] = [];
   function visit(node: unknown, parent?: ScriptNode) {
@@ -40,15 +48,7 @@ function translateScript(source: string, translate: (text: string) => string) {
     const isText =
       (node as ScriptNode).type === 'StringLiteral' ||
       (node as ScriptNode).type === 'TemplateElement';
-    const anchor =
-      parent?.type === 'CallExpression' &&
-      parent.arguments![0] === node &&
-      timingCalls.has(parent.callee!.name ?? parent.callee!.property?.name);
-    const goalAnchor =
-      parent?.type === 'ObjectProperty' &&
-      parent.key!.value === 'goalAnchor' &&
-      parent.value === node;
-    if (isText && !anchor && !goalAnchor) {
+    if (isText && !isAnchor(node, parent)) {
       const raw = source.slice((node as ScriptNode).start!, (node as ScriptNode).end!);
       if (cyrillic.test(raw) && !raw.includes('Недостаточ')) {
         const english = translate(raw);
@@ -73,7 +73,10 @@ export default async function prepare(target: string, source: string) {
     (await readFile(join(source, 'pilot-en/glossary.tsv'), 'utf8'))
       .trim()
       .split('\n')
-      .map((line) => line.split('\t') as [string, string]),
+      .map((line): [string, string] => {
+        const [from = '', to = ''] = line.split('\t');
+        return [from, to];
+      }),
   );
   const pattern = new RegExp(
     [...glossary.keys()]

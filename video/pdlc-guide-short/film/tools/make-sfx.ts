@@ -49,7 +49,7 @@ scenes.forEach((s, i) => {
   if (n > 1) e(n, 0.02, 'swipe', 0, 'смена главы');
   e(n, n === 1 ? 0.7 : 0.1, 'pop', -0.4, 'заголовок главы');
   e(n, (n === 1 ? 1.0 : 0.3) + 0.3, 'click', 0.3, 'скетч начинает рисоваться');
-  TAGS[i]!.forEach((ph, k) => e(n, T(n, ph) - 0.1, 'pop', 0.4, `плашка «${ph}»`));
+  TAGS[i]!.forEach((ph) => e(n, T(n, ph) - 0.1, 'pop', 0.4, `плашка «${ph}»`));
 });
 e(scenes.length, scenes.at(-1)!.duration - 1.2, 'subdrop', 0, 'хвост');
 ev.sort((a, b) => a.t - b.t);

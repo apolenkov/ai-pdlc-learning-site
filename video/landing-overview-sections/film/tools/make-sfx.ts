@@ -8,7 +8,6 @@ declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
   parse<T = unknown>(text: string): T;
 };
 import { readFileSync, writeFileSync } from 'node:fs';
-const fs = await import('node:fs');
 const path = await import('node:path');
 const { dirname, resolve } = path;
 const { fileURLToPath } = await import('node:url');

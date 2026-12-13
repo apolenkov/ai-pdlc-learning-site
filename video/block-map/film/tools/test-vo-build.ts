@@ -11,50 +11,87 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-test('v4 build normalizes derived audio, preserves sources and puts chapter titles on silent tails', () => {
+type Scene = {
+  kind: string;
+  n: string | number;
+  tail?: boolean;
+  audioDuration: number;
+  overlay?: boolean;
+  duration: number;
+  id?: string;
+};
+const writeFixture = (dir: string) => {
+  mkdirSync(`${dir}/tools`);
+  mkdirSync(`${dir}/assets/vo`, { recursive: true });
+  for (const tool of [
+    'build-vo',
+    'vo-normalize',
+    'vo-gaps',
+    'json2js',
+    'build-captions',
+    'build-titles',
+  ]) {
+    copyFileSync(`${root}/tools/${tool}.ts`, `${dir}/tools/${tool}.ts`);
+  }
+  const audio = `${dir}/assets/vo/block-0m.mp3`;
+  execFileSync('ffmpeg', [
+    '-v',
+    'error',
+    '-f',
+    'lavfi',
+    '-i',
+    'sine=frequency=440:duration=3',
+    '-af',
+    "volume=0:enable='between(t,1,2)'",
+    '-b:a',
+    '192k',
+    audio,
+  ]);
+  const text = 'Привет. Мир.';
+  const alignment = JSON.stringify({
+    characters: [...text],
+    character_start_times_seconds: [...text].map((_, i) => (i < 7 ? i / 10 : 2 + (i - 7) / 10)),
+    character_end_times_seconds: [...text].map((_, i) => (i < 7 ? (i + 1) / 10 : 2 + (i - 6) / 10)),
+  });
+  for (const n of ['0m', 0, 1, 2, 3, 4, 5, 6]) {
+    if (n !== '0m') copyFileSync(audio, `${dir}/assets/vo/block-${n}.mp3`);
+    writeFileSync(`${dir}/assets/vo/block-${n}.alignment.json`, alignment);
+  }
+  writeFileSync(`${dir}/terms.json`, JSON.stringify([['Привет', 'CustomDev']]));
+  return { audio, alignment };
+};
+const checkChapters = (dir: string, manifest: Scene[]) => {
+  const chapters: { title: string; start: number; end: number; speechStart: number }[] = JSON.parse(
+    readFileSync(`${dir}/renders/block-map.chapters.json`, 'utf8'),
+  );
+  assert.equal(chapters.length, 6);
+  assert.equal(chapters[0]!.title, 'Вступление');
+  assert.equal(chapters[0]!.start, 0);
+  const introDuration = manifest[0]!.duration + manifest[1]!.duration;
+  assert.equal(chapters[1]!.start, +(introDuration - 2).toFixed(2));
+  assert.equal(chapters[0]!.end, chapters[1]!.start);
+  for (const chapter of chapters.slice(1))
+    assert.ok(Math.abs(chapter.speechStart - chapter.start - 2) < 1e-8);
+  for (let i = 1; i < chapters.length; i++)
+    assert.equal(
+      chapters[i - 1]!.end,
+      chapters[i]!.start,
+      'chapters cannot overlap on title tails',
+    );
+  assert.equal(
+    chapters.at(-1)!.end,
+    +manifest
+      .filter((s) => !s.overlay)
+      .reduce((sum, s) => sum + s.duration, 0)
+      .toFixed(2),
+  );
+};
+await test('v4 build normalizes derived audio, preserves sources and puts chapter titles on silent tails', () => {
   mkdirSync(`${root}/work`, { recursive: true });
   const dir = mkdtempSync(`${root}/work/test-vo-build-`);
   try {
-    mkdirSync(`${dir}/tools`);
-    mkdirSync(`${dir}/assets/vo`, { recursive: true });
-    for (const tool of [
-      'build-vo',
-      'vo-normalize',
-      'vo-gaps',
-      'json2js',
-      'build-captions',
-      'build-titles',
-    ]) {
-      copyFileSync(`${root}/tools/${tool}.ts`, `${dir}/tools/${tool}.ts`);
-    }
-    const audio = `${dir}/assets/vo/block-0m.mp3`;
-    execFileSync('ffmpeg', [
-      '-v',
-      'error',
-      '-f',
-      'lavfi',
-      '-i',
-      'sine=frequency=440:duration=3',
-      '-af',
-      "volume=0:enable='between(t,1,2)'",
-      '-b:a',
-      '192k',
-      audio,
-    ]);
-    const text = 'Привет. Мир.';
-    const alignment = JSON.stringify({
-      characters: [...text],
-      character_start_times_seconds: [...text].map((_, i) => (i < 7 ? i / 10 : 2 + (i - 7) / 10)),
-      character_end_times_seconds: [...text].map((_, i) =>
-        i < 7 ? (i + 1) / 10 : 2 + (i - 6) / 10,
-      ),
-    });
+    const { audio, alignment } = writeFixture(dir);
     const originalAudio = readFileSync(audio);
-    for (const n of ['0m', 0, 1, 2, 3, 4, 5, 6]) {
-      if (n !== '0m') copyFileSync(audio, `${dir}/assets/vo/block-${n}.mp3`);
-      writeFileSync(`${dir}/assets/vo/block-${n}.alignment.json`, alignment);
-    }
-    writeFileSync(`${dir}/terms.json`, JSON.stringify([['Привет', 'CustomDev']]));
     const run = (tool: string) => {
       const result = spawnSync(process.execPath, [`${dir}/tools/${tool}.ts`], {
         encoding: 'utf8',
@@ -62,15 +99,7 @@ test('v4 build normalizes derived audio, preserves sources and puts chapter titl
       assert.equal(result.status, 0, result.stderr);
     };
     run('build-vo');
-    const manifest: {
-      kind: string;
-      n: string | number;
-      tail?: boolean;
-      audioDuration: number;
-      overlay?: boolean;
-      duration: number;
-      id?: string;
-    }[] = JSON.parse(readFileSync(`${dir}/scenes.json`, 'utf8'));
+    const manifest: Scene[] = JSON.parse(readFileSync(`${dir}/scenes.json`, 'utf8'));
     assert.deepEqual(
       manifest.filter((s) => s.kind !== 'title').map((s) => s.n),
       ['0m', 0, 1, 2, 3, 4, 5, 6],
@@ -104,29 +133,7 @@ test('v4 build normalizes derived audio, preserves sources and puts chapter titl
       'rebuild preserves normalized timings and tail placement',
     );
     run('build-captions');
-    const chapters: { title: string; start: number; end: number; speechStart: number }[] =
-      JSON.parse(readFileSync(`${dir}/renders/block-map.chapters.json`, 'utf8'));
-    assert.equal(chapters.length, 6);
-    assert.equal(chapters[0]!.title, 'Вступление');
-    assert.equal(chapters[0]!.start, 0);
-    const introDuration = manifest[0]!.duration + manifest[1]!.duration;
-    assert.equal(chapters[1]!.start, +(introDuration - 2).toFixed(2));
-    assert.equal(chapters[0]!.end, chapters[1]!.start);
-    for (const chapter of chapters.slice(1))
-      assert.ok(Math.abs(chapter.speechStart - chapter.start - 2) < 1e-8);
-    for (let i = 1; i < chapters.length; i++)
-      assert.equal(
-        chapters[i - 1]!.end,
-        chapters[i]!.start,
-        'chapters cannot overlap on title tails',
-      );
-    assert.equal(
-      chapters.at(-1)!.end,
-      +manifest
-        .filter((s) => !s.overlay)
-        .reduce((sum, s) => sum + s.duration, 0)
-        .toFixed(2),
-    );
+    checkChapters(dir, manifest);
     const vtt = readFileSync(`${dir}/renders/block-map.vtt`, 'utf8');
     assert.match(vtt, /CustomDev/);
     assert.doesNotMatch(vtt, /Привет/);

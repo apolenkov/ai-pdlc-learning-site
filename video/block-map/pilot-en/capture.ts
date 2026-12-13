@@ -122,5 +122,5 @@ try {
   await writeFile(join(out, 'geometry.json'), JSON.stringify(geometry, null, 2) + '\n');
 } finally {
   await page.close();
-  browser.disconnect();
+  await browser.disconnect();
 }

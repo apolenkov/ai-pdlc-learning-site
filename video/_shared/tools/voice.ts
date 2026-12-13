@@ -35,7 +35,7 @@ export const blockOrder = (ids: string[]) =>
   );
 
 /** Пустой выбор и all не являются разрешением на генерацию всего фильма. */
-export const selectIds = (selectedIds: string | string[], knownIds: string[]) => {
+export const selectIds = (selectedIds: unknown, knownIds: string[]) => {
   const values = typeof selectedIds === 'string' ? selectedIds.split(',') : selectedIds;
   if (!Array.isArray(values) || !values.length)
     throw new Error('Нужны явно выбранные ID блоков, не all');
@@ -131,7 +131,7 @@ export const generateVoice = ({
   log = console.log,
 }: {
   outDir: string;
-  selectedIds: string | string[];
+  selectedIds: unknown;
   storyboardPath?: string;
   request?: typeof call;
   log?: (message: string) => void;
@@ -143,6 +143,9 @@ export const generateVoice = ({
   const output = resolve(outDir);
   mkdirSync(output, { recursive: true });
   const tmp = mkdtempSync(join(output, '.voice-'));
+  // Удаляется в конце только проверенный дочерний каталог output.
+  if (dirname(tmp) !== output || !tmp.startsWith(join(output, '.voice-')))
+    throw new Error('Небезопасный путь временного каталога');
   try {
     let previousGenerated = null;
     for (const id of ids) {
@@ -170,9 +173,6 @@ export const generateVoice = ({
     }
     return ids;
   } finally {
-    // tmp — проверенный дочерний каталог output, созданный здесь mkdtempSync.
-    if (dirname(tmp) !== output || !tmp.startsWith(join(output, '.voice-')))
-      throw new Error('Небезопасный путь временного каталога');
     rmSync(tmp, { recursive: true, force: true });
   }
 };

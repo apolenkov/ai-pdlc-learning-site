@@ -158,10 +158,6 @@ const mmss = (t0: number) => {
   const t = t0 + HEAD;
   return `${String(Math.floor(t / 60)).padStart(2, '0')}:${(t % 60).toFixed(1).padStart(4, '0')}`;
 };
-const parse = (x: string) => {
-  const [h, m, s] = x.replace(',', '.').split(':');
-  return +h! * 3600 + +m! * 60 + +s!;
-};
 
 // реплики строятся из озвучки (assets/vo/scene-N.alignment.json) теми же правилами деления, что Kit.subtitles,
 // но с лимитом на экран: реплика ≤ 2 строк по ≤ 42 знака, чтобы ничего не выходило за кадр

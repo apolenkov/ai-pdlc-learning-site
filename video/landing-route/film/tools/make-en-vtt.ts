@@ -70,7 +70,7 @@ for (let sceneIndex = 0; sceneIndex < groups.length; sceneIndex += 1) {
     // The first chapter opens with two seconds of picture before the narrator speaks.
     const speechOffset = chapters[sceneIndex]!.speechStart;
     const start = alignment.character_start_times_seconds[firstCharacter]! + speechOffset;
-    let end = alignment.character_end_times_seconds[lastCharacter]! + speechOffset + 0.2;
+    const end = alignment.character_end_times_seconds[lastCharacter]! + speechOffset + 0.2;
     cursor = phraseStart + cue.text.length;
     sceneCues.push({ id: cue.id, text: cue.text, start, end });
   }

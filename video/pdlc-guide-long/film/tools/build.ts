@@ -179,7 +179,6 @@ SPEC.forEach((s, i) => {
 });
 ev.sort((a, b) => a.t - b.t);
 writeFileSync(`${root}/sfx.json`, JSON.stringify({ events: ev }, null, 1) + '\n');
-const tail = starts.at(-1)! - 2.3;
 console.log(`sfx: ${ev.length} событий`);
 
 // --- VTT по предложениям (. ! ?); длинное (>150 зн.) режется по «;» и «:»

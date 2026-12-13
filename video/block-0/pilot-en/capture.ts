@@ -79,5 +79,5 @@ try {
   );
 } finally {
   await page.close();
-  browser.disconnect();
+  await browser.disconnect();
 }

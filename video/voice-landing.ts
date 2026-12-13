@@ -315,7 +315,7 @@ const syncDur = (name: string) => {
   for (const s of scenes) {
     const nn = String(s.n).padStart(2, '0');
     const file = resolve(filmDir(name), `compositions/scene-${nn}.html`);
-    let src = readFileSync(file, 'utf8');
+    const src = readFileSync(file, 'utf8');
     const next = src
       .replace(
         new RegExp(`(<div data-composition-id="scene-${nn}"[^>]*data-duration=")[^"]+(")`),

@@ -10,7 +10,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const dry = (...args: string[]) =>
   spawnSync('node', [resolve(here, 'voice-intent.ts'), '--dry', ...args], { encoding: 'utf8' });
 
-test('extractSpeech: речь без мета-строк, vo-input однострочный', () => {
+await test('extractSpeech: речь без мета-строк, vo-input однострочный', () => {
   const blocks = extractSpeech(
     '# x\n\n**0. Интро** (слов: 3)\n\nРаз. Два.\n\nТри.\n\nНа экране: скетч.\nТермины: а.\n\n**1. Тело** (слов: 1)\n\nЧетыре.\n\n## Оценка\n',
   );
@@ -24,7 +24,7 @@ test('extractSpeech: речь без мета-строк, vo-input одност�
   );
 });
 
-test('--dry без сети: 4 ролика с числом знаков из раскадровок', () => {
+await test('--dry без сети: 4 ролика с числом знаков из раскадровок', () => {
   const r = dry();
   assert.equal(r.status, 0, r.stderr);
   let total = 0;
@@ -45,7 +45,7 @@ test('--dry без сети: 4 ролика с числом знаков из р
   assert.match(r.stdout, new RegExp(`^итого: блоков \\d+, знаков ${total}$`, 'm'));
 });
 
-test('--only режет подмножество, мусор отклоняется', () => {
+await test('--only режет подмножество, мусор отклоняется', () => {
   const r = dry('--only=i2,i3');
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /^i2: /m);

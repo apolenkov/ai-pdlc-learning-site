@@ -32,7 +32,7 @@ for (const f of files) {
   }
   if (!paths.every((p) => /\bstroke="#/.test(p))) bad("у path нет явного stroke");
   const acc = [...used].filter((c) => accents.has(c));
-  if (acc.length > 1) bad(`акцентов больше одного: ${acc}`);
+  if (acc.length > 1) bad(`акцентов больше одного: ${acc.join(',')}`);
   console.log(`ok ${f}: ${paths.length} path, акцент ${acc[0] || "-"}`);
 }
 assert.equal(readFileSync(`${root}/kit/sketches.js`, "utf8"), sketchesJs(), "kit/sketches.js устарел: node tools/build-sketches.ts");

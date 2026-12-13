@@ -68,7 +68,8 @@ export const extractSpeech = (md: string) => {
     if (line.trim()) cur.parts!.push(line.trim());
   }
   flush();
-  return out.map(({ closed, ...b }) => b);
+  for (const b of out) delete b.closed;
+  return out;
 };
 
 export const voInputText = (step: string, blocks: Draft[]) =>
@@ -186,7 +187,9 @@ const runFilm = (film: string, force: boolean) => {
       log(film, `${name}: ok`);
     } catch (e) {
       log(film, `${name}: ОШИБКА ${(e! as { message?: string }).message}`);
-      throw new Error(`${film}: шаг ${name} не выполнен: ${(e! as { message?: string }).message}`);
+      throw new Error(`${film}: шаг ${name} не выполнен: ${(e! as { message?: string }).message}`, {
+        cause: e,
+      });
     }
   };
   if (missing.length) {

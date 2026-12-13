@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-test('index reserves planned scenes, omits absent audio and fails for an unplanned missing scene', () => {
+await test('index reserves planned scenes, omits absent audio and fails for an unplanned missing scene', () => {
   mkdirSync(`${root}/work`, { recursive: true });
   const dir = mkdtempSync(`${root}/work/test-build-`);
   try {
