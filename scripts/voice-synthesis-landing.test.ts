@@ -3,6 +3,7 @@ import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import test from 'node:test';
 
+import { filmCopies } from '../video/_shared/film-copies.mjs';
 import {
   assertBuilds,
   assertRefusedWithoutWrites,
@@ -273,8 +274,13 @@ const writeSceneFiles = async (film: string): Promise<void> => {
 };
 
 const copyTool = async (film: string, name: string): Promise<void> => {
-  const source = join(import.meta.dirname, '../video/landing-team-long/film/tools', name);
-  await cp(source, join(film, 'tools', name));
+  const path = `landing-team-long/film/tools/${name}`;
+  // A tool shared by several films is a copy made by video:prepare: take its tracked source.
+  const variant = filmCopies().find((copy) => copy.path === path);
+  await cp(
+    variant?.source ?? join(import.meta.dirname, '../video', path),
+    join(film, 'tools', name),
+  );
 };
 
 const installFilmTools = async (film: string): Promise<void> => {
