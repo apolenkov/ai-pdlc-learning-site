@@ -30,15 +30,15 @@
     "video:prepare": "node video/_shared/sync.ts && node video/_shared/build-kit.ts && node --experimental-strip-types video/_shared/film-copies.ts",
     "video:check": "node video/_shared/sync.ts --check && node video/_shared/build-kit.ts --check && node --experimental-strip-types video/_shared/film-copies.ts --check && node video/_shared/dedupe.ts --check",
     "prelint": "npm run video:prepare",
-    "lint": "node --experimental-strip-types node_modules/eslint/bin/eslint.js --flag unstable_native_nodejs_ts_config --max-warnings 0 scripts \"video/**/*.ts\" standards/sdlc-analysis-standard/checks \"docs/pages/sdlc-development/**/*.ts\" \"*.config.ts\"",
-    "format": "prettier --write \"{scripts,standards/sdlc-analysis-standard/checks}/**/*.{ts,js,mjs,cjs}\" \"video/**/*.ts\" \"docs/pages/sdlc-development/**/*.ts\" \"*.config.ts\"",
+    "lint": "node --experimental-strip-types node_modules/eslint/bin/eslint.js --flag unstable_native_nodejs_ts_config --max-warnings 0 scripts \".lefthook/**/*.ts\" \"video/**/*.ts\" standards/sdlc-analysis-standard/checks \"docs/pages/sdlc-development/**/*.ts\" \"*.config.ts\" .dependency-cruiser.ts",
+    "format": "prettier --write \".lefthook/**/*.ts\" \"{scripts,standards/sdlc-analysis-standard/checks}/**/*.{ts,js,mjs,cjs}\" \"video/**/*.ts\" \"docs/pages/sdlc-development/**/*.ts\" \"*.config.ts\" .dependency-cruiser.ts",
     "spec:check": "npx --yes @fission-ai/openspec@2.3.0 validate --all --strict",
-    "boundaries": "depcruise --config .dependency-cruiser.mjs scripts docs/pages standards",
+    "boundaries": "depcruise --config .dependency-cruiser.ts scripts docs/pages standards",
     "audit:high": "npm audit --audit-level=high",
     "mutation:credit": "stryker run",
     "mutation:guard": "stryker run stryker.guard.config.json",
     "mutation:course-map": "stryker run stryker.course-map.config.json",
-    "format:check": "prettier --check \"{scripts,standards/sdlc-analysis-standard/checks}/**/*.{ts,js,mjs,cjs}\" \"video/**/*.ts\" \"docs/pages/sdlc-development/**/*.ts\" \"*.config.ts\""
+    "format:check": "prettier --check \".lefthook/**/*.ts\" \"{scripts,standards/sdlc-analysis-standard/checks}/**/*.{ts,js,mjs,cjs}\" \"video/**/*.ts\" \"docs/pages/sdlc-development/**/*.ts\" \"*.config.ts\" .dependency-cruiser.ts"
   },
   "dependencies": {
     "hls.js": "1.7.4",

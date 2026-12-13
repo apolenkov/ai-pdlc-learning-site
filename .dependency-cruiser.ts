@@ -1,5 +1,6 @@
-/** @type {import('dependency-cruiser').IConfiguration} */
-export default {
+import type { IConfiguration } from 'dependency-cruiser';
+
+const config: IConfiguration = {
   forbidden: [
     {
       name: 'no-circular',
@@ -51,3 +52,5 @@ export default {
     tsConfig: { fileName: 'tsconfig.pages.json' },
   },
 };
+
+export default config;

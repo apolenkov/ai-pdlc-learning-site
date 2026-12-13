@@ -22,5 +22,5 @@ pre-push:
     - name: local-checks
       # Without it Lefthook gives the job an empty stdin and the outgoing-commit checks see no refs.
       use_stdin: true
-      script: local-checks.sh
-      runner: sh
+      script: local-checks.ts
+      runner: node --experimental-strip-types
