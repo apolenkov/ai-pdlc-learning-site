@@ -42,6 +42,10 @@ interface Opts {
   tp?: number;
   /** профиль без музыки (без --music --duck) */
   noMusic?: boolean;
+  /** подмена метрик earshot; undefined — метрики в отчёте нет */
+  metrics?: Record<string, unknown>;
+  /** лишний элемент списка метрик, не объект */
+  junkMetric?: unknown;
 }
 
 /** Каталог с «роликом», стемами, alignment (4 слова: «а», «не», «речь», «—») и честной квитанцией. */
@@ -99,9 +103,17 @@ const fixture = (o: Opts = {}) => {
   if (o.tamper) writeFileSync(files.voice!, wav(0.4));
   const duck = write('duck.json', JSON.stringify(receipt));
   // подставной earshot: пишет заранее известные метрики в --out
+  const metrics = Object.entries({
+    lufs_i: o.lufs ?? -16,
+    true_peak: o.tp ?? -4.2,
+    music_frac: 0.9,
+    end_silence_s: 0.1,
+    ...o.metrics,
+  }).flatMap(([metric, value]) => (value === undefined ? [] : [{ metric, value }]));
+  const list: unknown[] = o.junkMetric === undefined ? metrics : [...metrics, o.junkMetric];
   const earshot = write(
     'earshot.sh',
-    `#!/bin/sh\nprintf '%s' '{"metrics":[{"metric":"lufs_i","value":${o.lufs ?? -16}},{"metric":"true_peak","value":${o.tp ?? -4.2}},{"metric":"music_frac","value":0.9},{"metric":"end_silence_s","value":0.1}]}' > "$6"\n`,
+    `#!/bin/sh\nprintf '%s' '${JSON.stringify({ metrics: list })}' > "$6"\n`,
   );
   chmodSync(earshot, 0o755);
   const run = spawnSync(
@@ -188,4 +200,26 @@ await test('единый стандарт: профиль без музыки �
   assert.equal(old.code, 1);
   assert.match(old.out, /FAIL {2}громкость −16 ± 1 LUFS/);
   assert.match(old.out, /FAIL {2}true peak ≤ −1,5 dBTP/);
+});
+
+await test('метрика earshot без конечного числа — FAIL в обоих профилях', () => {
+  const names: [boolean, string, RegExp][] = [
+    [false, 'end_silence_s', /FAIL {2}тишина в конце/],
+    [false, 'lufs_i', /FAIL {2}громкость/],
+    [false, 'true_peak', /FAIL {2}true peak/],
+    [true, 'music_frac', /FAIL {2}музыка слышна/],
+  ];
+  for (const noMusic of [false, true])
+    for (const [musicOnly, name, failed] of names) {
+      if (musicOnly && noMusic) continue;
+      for (const value of ['2.6', '0.9', 'invalid', null, undefined]) {
+        const r = fixture({ noMusic, metrics: { [name]: value } });
+        const label = `${name}=${String(value)} noMusic=${noMusic}\n${r.out}`;
+        assert.equal(r.code, 1, label);
+        assert.match(r.out, failed, label);
+        assert.match(r.out, /нет конечного числа/, label);
+      }
+    }
+  const junk = fixture({ noMusic: true, junkMetric: null });
+  assert.notEqual(junk.code, 0, junk.out);
 });
