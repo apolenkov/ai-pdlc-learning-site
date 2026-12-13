@@ -126,5 +126,11 @@
     "pdlc-guide-short/film/work/scenes/07.css",
     "pdlc-guide-short/film/work/scenes/08.css",
     "pdlc-guide-short/film/work/scenes/09.css"
+  ],
+  "../docs/pages/sdlc-development/favicon.svg": [
+    "landing-pdlc/film/assets/brand.svg"
+  ],
+  "../docs/pages/sdlc-development/guides/assets/route-r3-vscode-openspec-change.png": [
+    "landing-pdlc/film/assets/openspec.png"
   ]
 }

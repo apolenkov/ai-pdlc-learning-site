@@ -226,3 +226,5 @@ video/_shared/music/*.aac
 /video/block-*/film/**/*.mp4
 /video/block-*/film/assets/rec/*.png
 /video/landing-pdlc/film/work/
+/video/landing-pdlc/film/assets/brand.svg
+/video/landing-pdlc/film/assets/openspec.png
