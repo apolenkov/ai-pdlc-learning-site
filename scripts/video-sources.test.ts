@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import {
   access,
   copyFile,
@@ -55,6 +56,35 @@ await test('each published sources archive is named by its content in the media 
   }
   // 30 films moved together with this test, block-map before them.
   assert.ok(published >= 31, `${published} published archives`);
+});
+
+// fetch-sources stops at «not published» before it can compare an archive without an address with its
+// manifest, so the pair is pinned here. A change of the file list needs a new archive
+// (scripts/pack-film-sources.ts <film>); then both values change together.
+const UNPUBLISHED = {
+  'block-0': {
+    archive: 'ddf8411c47c45d8021fe992d222ba6c63c94692e530179f1df079c50f0652820',
+    paths: '59faaa0653cc500a1879b4d2c4ae2461d4bce5abc6bb38acf4da1b1d066c9c2a',
+  },
+};
+
+await test('an unpublished sources archive is repacked when its file list changes', async () => {
+  const found: Record<string, { archive: string; paths: string }> = {};
+  for (const block of await readdir(resolve(ROOT, 'video'))) {
+    const exists = await access(resolve(ROOT, sourcesManifestPath(block))).then(
+      () => true,
+      () => false,
+    );
+    if (!exists) continue;
+    const manifest = await readSourcesManifest(ROOT, block);
+    if (manifest.url !== undefined) continue;
+    const paths = manifest.files.map((file) => file.path).join('\n');
+    found[block] = {
+      archive: manifest.sha256,
+      paths: createHash('sha256').update(paths).digest('hex'),
+    };
+  }
+  assert.deepEqual(found, UNPUBLISHED);
 });
 
 // Synthetic fetch-source regressions authored by DeepSeek.
