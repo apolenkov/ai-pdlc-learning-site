@@ -3,7 +3,7 @@ import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import test from 'node:test';
 
-import { filmCopies } from '../video/_shared/film-copies.mjs';
+import { filmCopies } from '../video/_shared/film-copies.ts';
 import {
   assertBuilds,
   assertRefusedWithoutWrites,

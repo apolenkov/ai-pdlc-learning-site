@@ -15,6 +15,7 @@ export default defineConfig([
   {
     files: [
       'scripts/**/*.{ts,js,mjs,cjs}',
+      'video/_shared/film-copies.ts',
       'video/_shared/tools/voice-only*.ts',
       'video/_shared/tools/duck*.ts',
       'video/_shared/pilot-en/*.ts',

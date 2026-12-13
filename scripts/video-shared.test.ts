@@ -6,6 +6,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  realpathSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -26,7 +27,7 @@ import {
   targets,
 } from '../video/_shared/build-kit.mjs';
 import { duplicateGroups } from '../video/_shared/dedupe.mjs';
-import { copyDrift, filmCopies, prepareCopies } from '../video/_shared/film-copies.mjs';
+import { copyDrift, filmCopies, prepareCopies } from '../video/_shared/film-copies.ts';
 import {
   copies,
   drift,
@@ -218,6 +219,35 @@ await test('копии роликов: пишутся в пустое место
     assert.deepEqual(prepareCopies(root).kept, ['alpha/film/assets/vo/block-1.alignment.json']);
     assert.equal(readFileSync(block, 'utf8'), 'paid take');
     assert.deepEqual(copyDrift(root), ['alpha/film/assets/vo/block-1.alignment.json']);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+await test('film-copies.ts как команда: раскладывает копии, --check падает на изменённой', () => {
+  // realpath: на macOS tmpdir — ссылка, а команда сверяет свой настоящий путь с argv
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'film-copies-cli-')));
+  try {
+    const script = join(dir, '_shared/film-copies.ts');
+    mkdirSync(dirname(script));
+    cpSync(join(import.meta.dirname, '../video/_shared/film-copies.ts'), script);
+    writeFileSync(join(dir, 'package.json'), '{"type":"module"}');
+    writeFileSync(
+      join(dir, '_shared/film-copies.json'),
+      '{"_shared/a.css":["alpha/film/kit/a.css"]}',
+    );
+    writeFileSync(join(dir, '_shared/a.css'), 'one');
+    const cli = (...args: string[]) =>
+      spawnSync(process.execPath, ['--experimental-strip-types', script, ...args], {
+        encoding: 'utf8',
+      });
+    assert.equal(cli().status, 0);
+    assert.equal(readFileSync(join(dir, 'alpha/film/kit/a.css'), 'utf8'), 'one');
+    assert.equal(cli('--check').status, 0);
+    writeFileSync(join(dir, 'alpha/film/kit/a.css'), 'two');
+    const failed = cli('--check');
+    assert.equal(failed.status, 1);
+    assert.match(failed.stderr, /alpha\/film\/kit\/a\.css отличается/u);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

@@ -2,7 +2,7 @@ import { cp, mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, resolve } from 'node:path';
 
 import { generated, targets } from '../../video/_shared/build-kit.mjs';
-import { filmCopies, ROOT as COPIES_ROOT } from '../../video/_shared/film-copies.mjs';
+import { filmCopies, ROOT as COPIES_ROOT } from '../../video/_shared/film-copies.ts';
 import { copies, termsFilms } from '../../video/_shared/sync.mjs';
 
 export type FilmGenerator = 'build-captions' | 'make-vtt' | 'build';

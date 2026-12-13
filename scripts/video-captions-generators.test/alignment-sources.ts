@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-import { filmCopies } from '../../video/_shared/film-copies.mjs';
+import { filmCopies } from '../../video/_shared/film-copies.ts';
 
 /**
  * Голосовые исходники block-0 и block-map (assets/vo/block-*): наборы блоков,
