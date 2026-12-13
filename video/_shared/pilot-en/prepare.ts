@@ -75,7 +75,7 @@ for (const [file, replacements] of Object.entries(changes)) {
   }
   await writeFile(path, text);
 }
-const custom = join(pilot, 'prepare.mjs');
+const custom = join(pilot, 'prepare.ts');
 const standard = new Set([
   'block-dark-factory',
   'block-delivery',
@@ -94,7 +94,7 @@ const standard = new Set([
 ]);
 const useTimeline = standard.has(film);
 if (useTimeline || (await optional(custom))) {
-  const url = useTimeline ? new URL('./timeline.mjs', import.meta.url) : pathToFileURL(custom);
+  const url = useTimeline ? new URL('./timeline.ts', import.meta.url) : pathToFileURL(custom);
   const mod: unknown = await import(url.href);
   const configure: unknown =
     typeof mod === 'object' && mod !== null

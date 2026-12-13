@@ -1,9 +1,9 @@
 import { cp, mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, resolve } from 'node:path';
 
-import { generated, targets } from '../../video/_shared/build-kit.mjs';
+import { generated, targets } from '../../video/_shared/build-kit.ts';
 import { filmCopies, ROOT as COPIES_ROOT } from '../../video/_shared/film-copies.ts';
-import { copies, termsFilms } from '../../video/_shared/sync.mjs';
+import { copies, termsFilms } from '../../video/_shared/sync.ts';
 
 export type FilmGenerator = 'build-captions' | 'make-vtt' | 'build';
 
@@ -12,10 +12,10 @@ export const hasTerms = (name: string): boolean => termsFilms()[name] !== undefi
 /** Генератор дорожки ролика: свой файл в Git или общий make-vtt из video/_shared. */
 export const generatorOf = (name: string, tracked: Set<string>): FilmGenerator | undefined => {
   const film = `video/${name}/film`;
-  if (tracked.has(`${film}/tools/build-captions.mjs`)) return 'build-captions';
-  if (tracked.has(`${film}/tools/make-vtt.mjs`)) return 'make-vtt';
-  if (tracked.has(`${film}/tools/build.mjs`)) return 'build';
-  // make-vtt.mjs живёт один раз в video/_shared; ролик с дорожкой и словарём собирает её оттуда.
+  if (tracked.has(`${film}/tools/build-captions.ts`)) return 'build-captions';
+  if (tracked.has(`${film}/tools/make-vtt.ts`)) return 'make-vtt';
+  if (tracked.has(`${film}/tools/build.ts`)) return 'build';
+  // make-vtt.ts живёт один раз в video/_shared; ролик с дорожкой и словарём собирает её оттуда.
   if (termsFilms()[name] !== undefined) return 'make-vtt';
   return undefined;
 };

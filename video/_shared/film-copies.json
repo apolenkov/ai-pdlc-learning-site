@@ -15,9 +15,9 @@
     "block-sdd/film/meta.json",
     "block-team/film/meta.json"
   ],
-  "_shared/variants/block-0/tools/build-map.mjs": [
-    "block-0/film/tools/build-map.mjs",
-    "block-0a/film/tools/build-map.mjs"
+  "_shared/variants/block-0/tools/build-map.ts": [
+    "block-0/film/tools/build-map.ts",
+    "block-0a/film/tools/build-map.ts"
   ],
   "_shared/variants/block-0a/assets/rec/scene-01-preview.clicks.json": [
     "block-0a/film/assets/rec/scene-01-preview.clicks.json",
@@ -74,15 +74,15 @@
     "et-film-long/film/mix-ducked.ts",
     "landing-overview-long2/film/mix-ducked.ts"
   ],
-  "_shared/variants/et-film-long/tools/build-index.mjs": [
-    "et-film-long/film/tools/build-index.mjs",
-    "landing-overview-long2/film/tools/build-index.mjs",
-    "pdlc-guide-short/film/tools/build-index.mjs"
+  "_shared/variants/et-film-long/tools/build-index.ts": [
+    "et-film-long/film/tools/build-index.ts",
+    "landing-overview-long2/film/tools/build-index.ts",
+    "pdlc-guide-short/film/tools/build-index.ts"
   ],
-  "_shared/variants/intent-overview/tools/build-index.mjs": [
-    "intent-overview/film/tools/build-index.mjs",
-    "landing-hero-team/film/tools/build-index.mjs",
-    "landing-hero/film/tools/build-index.mjs"
+  "_shared/variants/intent-overview/tools/build-index.ts": [
+    "intent-overview/film/tools/build-index.ts",
+    "landing-hero-team/film/tools/build-index.ts",
+    "landing-hero/film/tools/build-index.ts"
   ],
   "_shared/variants/landing-before-after/kit/sketches.js": [
     "landing-before-after/film/kit/sketches.js",
@@ -92,9 +92,9 @@
     "landing-overview-sections/film/kit/sketches.js",
     "landing-route/film/kit/sketches.js"
   ],
-  "_shared/variants/landing-overview-sections/tools/build-index.mjs": [
-    "landing-overview-sections/film/tools/build-index.mjs",
-    "landing-route/film/tools/build-index.mjs"
+  "_shared/variants/landing-overview-sections/tools/build-index.ts": [
+    "landing-overview-sections/film/tools/build-index.ts",
+    "landing-route/film/tools/build-index.ts"
   ],
   "_shared/variants/landing-overview/assets/vo/scene-01.alignment.json": [
     "landing-before-after/film/assets/vo/block-1.alignment.json",
@@ -108,9 +108,9 @@
     "landing-overview/film/assets/vo/block-3.alignment.json",
     "landing-overview/film/assets/vo/scene-03.alignment.json"
   ],
-  "_shared/variants/landing-team-long/tools/make-vtt.mjs": [
-    "landing-team-long/film/tools/make-vtt.mjs",
-    "pdlc-guide-short/film/tools/make-vtt.mjs"
+  "_shared/variants/landing-team-long/tools/make-vtt.ts": [
+    "landing-team-long/film/tools/make-vtt.ts",
+    "pdlc-guide-short/film/tools/make-vtt.ts"
   ],
   "_shared/variants/pdlc-guide-long/kit/sketches.js": [
     "pdlc-guide-long/film/kit/sketches.js",

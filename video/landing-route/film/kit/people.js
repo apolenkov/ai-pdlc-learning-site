@@ -53,7 +53,7 @@ window.People = (function () {
   }
   const robotIcon = (px) => { const c = css("--k-ok") || "#3ccf91"; return `<svg class="pp-robot" width="${px || 40}" height="${px || 40}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3.5"/><path d="M3 9.5h18"/><path d="M7.5 13l3 2.5-3 2.5M13 18h4"/></svg>`; };
 
-  /* Титульная карточка на светлом фоне в палитре сайта — один стиль с build-poster.mjs (feat/no-subs): бумага, панель-рамка, кикер, янтарная черта,
+  /* Титульная карточка на светлом фоне в палитре сайта — один стиль с build-poster.ts (feat/no-subs): бумага, панель-рамка, кикер, янтарная черта,
      название, справа зарисовка тёмными штрихами, внизу «● AI PDLC Learning» (o.brand). Она же первый кадр ролика и постер плеера (кадр 0 готового mp4).
      Статична с t=0, держится o.until (1,9 с), затем o.fade (0,7 с) растворяется в тёмную сцену; оверлей, время не добавляет.
      o: kicker, title (html), lead (необязательно), sketch {name,x,y,w} — рисуется целиком, без анимации штрихов. */

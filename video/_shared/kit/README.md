@@ -6,10 +6,10 @@
 ```
 film/
   scenes.json                манифест: n, duration, chapter, step, title, audio, audioDuration
-  index.html                 корень. ГЕНЕРИРУЕТСЯ: node tools/build-index.mjs (руками не править)
+  index.html                 корень. ГЕНЕРИРУЕТСЯ: node tools/build-index.ts (руками не править)
   compositions/scene-NN.html ваша сцена (единственный файл, который вы пишете)
   assets/vo/scene-N.mp3, scene-N.alignment.json   озвучка и посимвольные тайминги (выдаёт координатор)
-  assets/vo/scene-NN.alignment.js                 их JS-версия: node tools/json2js.mjs align <json> NN
+  assets/vo/scene-NN.alignment.js                 их JS-версия: node tools/json2js.ts align <json> NN
   assets/rec/                картинка-заглушка или запись экрана, clicks-NN.js
   kit/tokens.css, components.css, kit.js
   tools/                     build-index, scene (check/snapshot/render одной сцены), json2js, test-kit
@@ -37,33 +37,33 @@ chapter: "Уточняем запрос", duration: 38 })`. Без `header` со
 После создания сцены уберите `planned`, добавьте озвучку и alignment, уточните
 длительность с паузами. Явный `--only` для отсутствующей сцены завершается ошибкой.
 
-`node tools/build-titles.mjs && node tools/build-index.mjs` создаёт 11 заставок
+`node tools/build-titles.ts && node tools/build-index.ts` создаёт 11 заставок
 (6 с + 9 × 4 с + 8 с) и индекс. Конец — `compositions/scene-10.html`.
 Название команды и титул берутся из `docs/pages/sdlc-development/course-names.json`;
-длительности заставок — константы в начале `tools/build-titles.mjs`, совпадение
-со `scenes.json` проверяется. `build-captions.mjs` создаёт `renders/block-0.*`;
+длительности заставок — константы в начале `tools/build-titles.ts`, совпадение
+со `scenes.json` проверяется. `build-captions.ts` создаёт `renders/block-0.*`;
 до озвучки SRT пуст, главы содержат плановые времена.
 
-Проверки: `node --test tools/test-*.mjs`, `node tools/scene.mjs t1 check`
-и `node tools/scene.mjs 10 check`. Медиа, рендеры и snapshots в Git не входят.
+Проверки: `node --test tools/test-*.ts`, `node tools/scene.ts t1 check`
+и `node tools/scene.ts 10 check`. Медиа, рендеры и snapshots в Git не входят.
 SVG в `assets/sketches/` сохранены как исходники скопированного sketch-kit.
 Рецепты записи и рендера ниже — для следующего этапа; сейчас они не выполнялись.
 
 ## 1. Запуск за три шага
 
 1. Добавьте объект в `scenes.json`, например `{ "n": 2, "duration": 40, "chapter": "Уточняем запрос", "header": { "mode": "parts", "total": 9 }, "step": 2, "title": "…", "audio": "assets/vo/scene-2.mp3", "audioDuration": 36.1 }`.
-2. `node tools/json2js.mjs align assets/vo/scene-2.alignment.json 02` (создаёт `assets/vo/scene-02.alignment.js`).
+2. `node tools/json2js.ts align assets/vo/scene-2.alignment.json 02` (создаёт `assets/vo/scene-02.alignment.js`).
 3. Напишите `compositions/scene-02.html` по шаблону ниже. Проверка:
 
 ```bash
-node tools/test-kit.mjs                              # самопроверка timeOf и деления субтитров
-node tools/scene.mjs 2 check                         # lint + layout + контраст, должно быть 0 ошибок
-node tools/scene.mjs 2 snapshot --at 2,6,12,18,24    # → film/snapshots/scene-02/*.png, смотрите каждый кадр целиком
-node tools/scene.mjs 2 render                        # → film/renders/scene-02.mp4
-node tools/build-index.mjs && npx --yes hyperframes@0.8.145 check   # общий фильм (его делает координатор)
+node tools/test-kit.ts                              # самопроверка timeOf и деления субтитров
+node tools/scene.ts 2 check                         # lint + layout + контраст, должно быть 0 ошибок
+node tools/scene.ts 2 snapshot --at 2,6,12,18,24    # → film/snapshots/scene-02/*.png, смотрите каждый кадр целиком
+node tools/scene.ts 2 render                        # → film/renders/scene-02.mp4
+node tools/build-index.ts && npx --yes hyperframes@0.8.145 check   # общий фильм (его делает координатор)
 ```
 
-`tools/scene.mjs` создаёт `film/work/scene-NN/` (копии assets, kit, compositions и свой index.html только с этой сценой); `work/` и `snapshots/` в Git не идут.
+`tools/scene.ts` создаёт `film/work/scene-NN/` (копии assets, kit, compositions и свой index.html только с этой сценой); `work/` и `snapshots/` в Git не идут.
 Для `HYPERFRAMES_NO_TELEMETRY=1 HYPERFRAMES_SKIP_SKILLS=1` скрипт ставит переменные сам.
 
 ## 2. Шаблон сцены
@@ -230,7 +230,7 @@ scr.camera(at, { cx, cy, scale }, dur, ease);                  // ещё одн�
 2. Запись короче `data-duration`: после конца держится последний кадр (рендер повторяет его). До `data-start` видео скрыто: чтобы окно не было белым,
    дайте `poster` — первый кадр записи: `ffmpeg -i x.mp4 -frames:v 1 x.first.png`. Это фон слоя; `<img>` рядом с видео в слое не ставьте
    (ломает подстановку кадров при рендере).
-3. Рендер: `node tools/scene.mjs N render` сам добавляет `--video-frame-format png` (текст интерфейса без JPEG-шума).
+3. Рендер: `node tools/scene.ts N render` сам добавляет `--video-frame-format png` (текст интерфейса без JPEG-шума).
 4. Записи 1920×1080 при ширине окна 1180 мелкие: показывайте крупно камерой (`scale` 1,7–2,2) на то место, о котором речь.
 Синхронизация проверена на сцене 1 (запись «создать файл»: клик New File, вставка, сохранение совпали с фразами диктора).
 
@@ -296,7 +296,7 @@ Push, Pull, Merge) идут между точками или дорожками 
 - Фильтр `blur` и `autoAlpha` ставят компоненты; свои твины по тем же элементам не ставьте.
 - Каждый элемент одного плана скрыт до своего `show`; не забывайте `S.stage()`+`stageIn`.
 - Два плана на одной стороне экрана не должны быть видимы одновременно (проверка layout даёт `content_overlap`): гасите прежнюю подсказку (`hide`) до появления новой.
-- Ограничение сборщика: `<link>` и `<script>` подключает только корень (его генерирует `tools/build-index.mjs`); в сцене своих `<script src>` нет.
+- Ограничение сборщика: `<link>` и `<script>` подключает только корень (его генерирует `tools/build-index.ts`); в сцене своих `<script src>` нет.
 
 В режиме `header.mode: "parts"` название главы находится слева под «Часть N ·», отдельно от чипов.
 В старом ролике `block-map` сохранена прежняя шапка со знаменателем.

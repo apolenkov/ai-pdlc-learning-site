@@ -255,7 +255,7 @@
     const text = S.align.characters.join("").replace(/(?<![\p{L}\p{N}])(в|во|к|ко|с|со|у|о|об|от|по|на|до|за|из)[ \t]+/giu, (m) => m.replace(/[ \t]+$/, "\u00a0"));   // длина та же: индексы выравнивания не сдвигаются; предлог не оказывается в конце реплики
     const st = S.align.character_start_times_seconds, en = S.align.character_end_times_seconds;
     const box = mk("div", "k-subs", null, S.root);
-    box.setAttribute("data-layout-allow-caption-zone", ""); // субтитры живут в нижней полосе; остальной контент — выше SAFE_BOTTOM (tools/scene.mjs check)
+    box.setAttribute("data-layout-allow-caption-zone", ""); // субтитры живут в нижней полосе; остальной контент — выше SAFE_BOTTOM (tools/scene.ts check)
     const cues = [];
     sentenceSpans(text).forEach(([a, b]) => {
       const parts = splitSpan(text, a, b, max);

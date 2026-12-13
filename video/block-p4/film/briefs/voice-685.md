@@ -11,14 +11,14 @@
 Рабочий каталог: `video/block-p4/film`. Каждый непоследовательный ID отдельно:
 
 ```sh
-node tools/voice-p4.mjs assets/vo/raw 3
+node tools/voice-p4.ts assets/vo/raw 3
 ```
 
 ```sh
-node tools/voice-p4.mjs assets/vo/raw 5
+node tools/voice-p4.ts assets/vo/raw 5
 ```
 
-`all` не использовать. Ключ получает только обёртка через `elevenlabs-key`; не вызывать key-get в терминале, не печатать environment/конфиг curl, не передавать ключ в argv/файл/лог. Локальный `voice-p4.mjs --selftest` не вызывает API.
+`all` не использовать. Ключ получает только обёртка через `elevenlabs-key`; не вызывать key-get в терминале, не печатать environment/конфиг curl, не передавать ключ в argv/файл/лог. Локальный `voice-p4.ts --selftest` не вызывает API.
 
 ## Stitching по реальному соседу
 

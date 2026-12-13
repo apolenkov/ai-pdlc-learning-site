@@ -118,7 +118,7 @@ const checkEnglishLandingTrack = async (track: string, temporary: string): Promi
     `${source}/landing-route.en.vtt`,
     `${source}/landing-route.chapters.json`,
     `${source}/film/scenes.json`,
-    `${source}/film/tools/make-en-vtt.mjs`,
+    `${source}/film/tools/make-en-vtt.ts`,
     ...Array.from(
       { length: 5 },
       (_, index) =>
@@ -130,7 +130,7 @@ const checkEnglishLandingTrack = async (track: string, temporary: string): Promi
     await mkdir(dirname(target), { recursive: true });
     await cp(path, target);
   }
-  await exec(process.execPath, [join(film, 'tools/make-en-vtt.mjs')], { cwd: film });
+  await exec(process.execPath, [join(film, 'tools/make-en-vtt.ts')], { cwd: film });
   assert.equal(
     await readFile(join(copyRoot, 'landing-route.en.vtt'), 'utf8'),
     await readFile(track, 'utf8'),

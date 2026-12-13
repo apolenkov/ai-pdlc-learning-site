@@ -60,7 +60,7 @@ D — 2, E — 2, F/G/H — по 1. Восемь различных вариан
 | E | 2 | −76 | 1 | подписи шапки в редакции C (без «·») | дрейф: правка a1d1bb96 не доехала |
 | F | 1 | −872 | 4 | шапка + нет NBSP-фикса (короткий предлог не в конце субтитра) и метки caption-zone у тени окна | дрейф: старая ветка субтитров |
 | G | 1 | +141 | 1 | склонение «часть/части/частей» в шапке + подписи | правка ролика; общая логика, вернуть в источник |
-| H | 1 | +40 | 4 | `split` шапки, «части a–b», комментарий словаря, экспорт `backSub` | локальный вариант block-0a: свой terms.json и фикстуры `sync.mjs`; оставить локальной |
+| H | 1 | +40 | 4 | `split` шапки, «части a–b», комментарий словаря, экспорт `backSub` | локальный вариант block-0a: свой terms.json и фикстуры `sync.ts`; оставить локальной |
 
 Проверено по `git blame`: все варианты отличаются от эталона **только** участком подписей шапки
 (общая правка a1d1bb96, разъехавшаяся по копиям) и локальными правками D/F/G/H. Логика компонентов
@@ -77,10 +77,10 @@ D — 2, E — 2, F/G/H — по 1. Восемь различных вариан
 | `tokens.css` | 30 | нет: все 30 одинаковы (`5bfabe22`) |
 | `sketch.js` | 30 | нет: все 30 одинаковы (`9759b83d`) |
 | `sketch.css` | 30 | нет: все 30 одинаковы (`83334bed`) |
-| `components.css` | 30 | 24 копии `b3b76e32` (эталон `sync.mjs`) и 6 копий `0137c0f8` вне зоны `sync.mjs`: et-film-long, landing-enabling, landing-overview-long2, landing-team-long, pdlc-guide-long, pdlc-guide-short |
+| `components.css` | 30 | 24 копии `b3b76e32` (эталон `sync.ts`) и 6 копий `0137c0f8` вне зоны `sync.ts`: et-film-long, landing-enabling, landing-overview-long2, landing-team-long, pdlc-guide-long, pdlc-guide-short |
 | `people.js` | 30 | 26 копий `3e445547`; у `intent-overview` старая `74ef4653` |
-| `README.md` | 19 | только у роликов в зоне `sync.mjs` (block-* и landing-pdlc); у 11 остальных нет |
-| `sketches.js` | 28 | генерируется в каждом ролике из `assets/sketches/*.svg` (`tools/build-sketches.mjs`); нет у landing-enabling и landing-overview (скетчи не используются). 26 из 28 помечены `linguist-generated` в корневом `.gitattributes`; **не помечены** `block-map` и `landing-pdlc` — предмет отдельной правки |
+| `README.md` | 19 | только у роликов в зоне `sync.ts` (block-* и landing-pdlc); у 11 остальных нет |
+| `sketches.js` | 28 | генерируется в каждом ролике из `assets/sketches/*.svg` (`tools/build-sketches.ts`); нет у landing-enabling и landing-overview (скетчи не используются). 26 из 28 помечены `linguist-generated` в корневом `.gitattributes`; **не помечены** `block-map` и `landing-pdlc` — предмет отдельной правки |
 
 ## Политика расхождений (кратко)
 

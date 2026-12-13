@@ -63,23 +63,27 @@ export const workspace = async (): Promise<Workspace> => {
   await mkdir(video, { recursive: true });
   await mkdir(bin, { recursive: true });
   await Promise.all(
-    ['voice-landing.mjs', 'voice-intent.mjs', 'sources-restored.mjs', 'synthesis-guard.mjs'].map(
-      (file) => cp(join(ROOT, 'video', file), join(video, file)),
-    ),
+    [
+      'voice-landing.ts',
+      'voice-landing-films.ts',
+      'voice-intent.ts',
+      'sources-restored.ts',
+      'synthesis-guard.ts',
+    ].map((file) => cp(join(ROOT, 'video', file), join(video, file))),
   );
   await mkdir(join(video, '_shared/tools'), { recursive: true });
   await Promise.all(
-    ['voice.mjs', 'vo-normalize.mjs', 'vo-gaps.mjs', 'json2js.mjs'].map((file) =>
+    ['voice.ts', 'vo-normalize.ts', 'vo-gaps.ts', 'json2js.ts'].map((file) =>
       cp(join(ROOT, 'video/_shared/tools', file), join(video, '_shared/tools', file)),
     ),
   );
-  // Каталог целиком: у voice.mjs блока i1 могут быть свои относительные импорты.
+  // Каталог целиком: у voice.ts блока i1 могут быть свои относительные импорты.
   await mkdir(join(video, 'block-i1/film'), { recursive: true });
   await cp(join(ROOT, 'video/block-i1/film/tools'), join(video, 'block-i1/film/tools'), {
     recursive: true,
     dereference: true,
   });
-  // Общие инструменты ролика (voice.mjs, terms.json и др.) лежат в video/_shared и не в Git.
+  // Общие инструменты ролика (voice.ts, terms.json и др.) лежат в video/_shared и не в Git.
   await materializeShared('block-i1', join(video, 'block-i1/film'));
   await symlink(process.execPath, join(bin, 'node'));
   const ws: Workspace = { root, video, bin, marker: join(root, 'marker.txt') };

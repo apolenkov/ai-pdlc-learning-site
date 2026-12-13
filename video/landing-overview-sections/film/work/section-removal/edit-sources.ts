@@ -344,7 +344,7 @@ async function updateSourceText(film: string): Promise<void> {
   assert(updatedVoiceInput !== voiceInput, 'voice input sentence not found');
   await writeFile(voiceInputPath, updatedVoiceInput);
 
-  const soundPlanPath = resolve(film, 'tools/make-sfx.mjs');
+  const soundPlanPath = resolve(film, 'tools/make-sfx.ts');
   let soundPlan = await readFile(soundPlanPath, 'utf8');
   for (const key of ['t(5, "Среда") - 0.7', 't(5, "Среда"), "pop"', 't(5, "границы")']) {
     const changed = soundPlan

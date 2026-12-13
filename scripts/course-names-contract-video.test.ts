@@ -53,11 +53,11 @@ await test('video title generation keeps part numbers without totals and reprodu
       assert.ok(Array.isArray(scenes) && scenes.every(isRecord));
       const titles = scenes.filter((scene) => scene.kind === 'title');
       if (titles.length === 0) return;
-      for (const file of [`${film}/scenes.json`, `${film}/tools/build-titles.mjs`]) {
+      for (const file of [`${film}/scenes.json`, `${film}/tools/build-titles.ts`]) {
         await mkdir(dirname(resolve(fixture, file)), { recursive: true });
         await copyFile(resolve(root, file), resolve(fixture, file));
       }
-      await execFileAsync(process.execPath, [resolve(fixture, film, 'tools/build-titles.mjs')], {
+      await execFileAsync(process.execPath, [resolve(fixture, film, 'tools/build-titles.ts')], {
         cwd: root,
       });
       const sceneFiles = (await readdir(resolve(fixture, film, 'compositions'))).filter((file) =>

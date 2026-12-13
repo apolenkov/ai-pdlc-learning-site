@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 
-import { assertSourcesRestored, missingSources } from '../video/sources-restored.mjs';
+import { assertSourcesRestored, missingSources } from '../video/sources-restored.ts';
 import { fetchSources } from './fetch-guide-video.ts';
 import { formatSourcesManifest, packFilmSources } from './pack-film-sources.ts';
 import { sha256 } from './video-manifest.ts';

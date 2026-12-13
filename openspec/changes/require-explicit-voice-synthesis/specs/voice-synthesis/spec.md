@@ -2,7 +2,7 @@
 
 ### Requirement: Paid synthesis is opt-in
 
-`video/voice-landing.mjs` и `video/voice-intent.mjs` SHALL NOT вызывать `elevenlabs-key` и `curl`, пока не передан `--synthesize` или `--force`. Все проверки обоих правил SHALL идти по всем выбранным роликам до первой записи и первой внешней команды, с любыми флагами. Проверка восстановленных исходников SHALL идти раньше, и `--synthesize` SHALL NOT ее отменять.
+`video/voice-landing.ts` и `video/voice-intent.ts` SHALL NOT вызывать `elevenlabs-key` и `curl`, пока не передан `--synthesize` или `--force`. Все проверки обоих правил SHALL идти по всем выбранным роликам до первой записи и первой внешней команды, с любыми флагами. Проверка восстановленных исходников SHALL идти раньше, и `--synthesize` SHALL NOT ее отменять.
 
 #### Scenario: Synthesis is requested
 
@@ -12,7 +12,7 @@
 
 ### Requirement: A missing block stops an unflagged run
 
-Без `--synthesize` и `--force` генератор SHALL завершиться с ненулевым кодом до первой записи, если у блока выбранного ролика нет пары mp3 и alignment в `assets/vo` (у `voice-intent.mjs` — и в `assets/vo/raw`). Это SHALL действовать и там, где блок можно получить бесплатно: копией из другого ролика или из сырой записи. Сообщение SHALL называть ролик, блоки и флаг.
+Без `--synthesize` и `--force` генератор SHALL завершиться с ненулевым кодом до первой записи, если у блока выбранного ролика нет пары mp3 и alignment в `assets/vo` (у `voice-intent.ts` — и в `assets/vo/raw`). Это SHALL действовать и там, где блок можно получить бесплатно: копией из другого ролика или из сырой записи. Сообщение SHALL называть ролик, блоки и флаг.
 
 #### Scenario: A block is missing
 
@@ -29,7 +29,7 @@
 
 ### Requirement: Reworked scenes are not overwritten silently
 
-Без `--overwrite-scenes` или `--force` генератор SHALL завершиться с ненулевым кодом до первой записи, если файл сцены в `assets/vo` существует и отличается от блока в `assets/vo`, блока нет или запуск создаст блок заново (у `voice-intent.mjs` — и когда нет только сырой записи). mp3 SHALL сравниваться побайтно, alignment — после разбора JSON. Отсутствующий файл сцены расхождением не является. Сообщение SHALL называть ролик, сцены и флаг.
+Без `--overwrite-scenes` или `--force` генератор SHALL завершиться с ненулевым кодом до первой записи, если файл сцены в `assets/vo` существует и отличается от блока в `assets/vo`, блока нет или запуск создаст блок заново (у `voice-intent.ts` — и когда нет только сырой записи). mp3 SHALL сравниваться побайтно, alignment — после разбора JSON. Отсутствующий файл сцены расхождением не является. Сообщение SHALL называть ролик, сцены и флаг.
 
 #### Scenario: A scene was re-voiced
 
@@ -39,7 +39,7 @@
 
 ### Requirement: Planning modes need no voice-over
 
-`--dry`, `--help` и `--selftest` (у `voice-landing.mjs`) SHALL работать без файлов озвучки.
+`--dry`, `--help` и `--selftest` (у `voice-landing.ts`) SHALL работать без файлов озвучки.
 
 #### Scenario: Dry run in a fresh clone
 

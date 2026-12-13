@@ -2,7 +2,7 @@
 # TASK-911 (v6): new web cut of the overview film. Scenes 1–4 from the published 720p v5b (8045d033), scenes 5–6 fresh
 # renders, sound = the v5b voice-only track with the removed sentence cut out of scene 5.
 #   sh assemble.sh <v5b web mp4> [film dir]      film dir defaults to the one this script lives in (../..)
-# Inputs: <film>/renders/scene-05.mp4 and scene-06.mp4 (tools/scene.mjs N render). Output: <film>/renders/v6-build/.
+# Inputs: <film>/renders/scene-05.mp4 and scene-06.mp4 (tools/scene.ts N render). Output: <film>/renders/v6-build/.
 set -eu
 PUB=${1:?usage: sh assemble.sh <v5b web mp4> [film dir]}
 FILM=$(cd "${2:-$(dirname "$0")/../..}" && pwd)

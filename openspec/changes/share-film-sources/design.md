@@ -19,16 +19,16 @@
 ## Исключения
 
 - `film/assets/vo*` — входы ролика и содержимое релиза `media-v1`.
-- `film/kit/kit.js` — порождаемый вариант опубликованной копии, проверяется `build-kit.mjs`.
-- `film/kit/sketches.js` — порождаемый файл `build-sketches.mjs`.
+- `film/kit/kit.js` — порождаемый вариант опубликованной копии, проверяется `build-kit.ts`.
+- `film/kit/sketches.js` — порождаемый файл `build-sketches.ts`.
 - `meta.json`, `package.json`, `.gitignore`, `pilot-en/scenes.json`, `compositions/*.meta.json` —
   настройки конкретного проекта HyperFrames, вместе меньше 20 КБ.
 
 ## Материализация
 
-`sync.mjs` читает манифесты `film-files.json` (состав ролика), `sketch-sets.json` и `terms-films.json`,
+`sync.ts` читает манифесты `film-files.json` (состав ролика), `sketch-sets.json` и `terms-films.json`,
 копирует источник в ролик и сообщает о расхождениях. Копии перечислены в `.gitignore`; `git status`
-после `npm run video:prepare` чист. Проверка `sync.mjs --check` не требует копий на чистом клоне: она
+после `npm run video:prepare` чист. Проверка `sync.ts --check` не требует копий на чистом клоне: она
 сравнивает только то, что уже материализовано, и отдельно печатает число неготовых файлов.
 Копия, выпавшая из манифеста (например, скетч после правки `sketch-sets.json`), считается
 устаревшей: `prepare` её удаляет, `--check` падает и называет ролик и файл. Подготовка ведёт учёт
@@ -46,7 +46,7 @@ Git-клона, где `git ls-files` не отвечает, `prepare` и `--che
 
 ## Проверка
 
-1. `node video/_shared/dedupe.mjs --check` — ноль дублей согласованного набора по Git-индексу.
-2. `node video/_shared/sync.mjs --check`, `node video/_shared/build-kit.mjs --check` — копии совпадают.
-3. Для каждого ролика `node tools/build-sketches.mjs` после подготовки не меняет `kit/sketches.js`.
+1. `node video/_shared/dedupe.ts --check` — ноль дублей согласованного набора по Git-индексу.
+2. `node video/_shared/sync.ts --check`, `node video/_shared/build-kit.ts --check` — копии совпадают.
+3. Для каждого ролика `node tools/build-sketches.ts` после подготовки не меняет `kit/sketches.js`.
 4. `npm test`, `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm run build:site`.

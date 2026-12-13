@@ -14,7 +14,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 
-import { prepare, ROOT, stale } from '../video/_shared/sync.mjs';
+import { prepare, ROOT, stale } from '../video/_shared/sync.ts';
 
 // Фикстура sync: маленький video/_shared и один ролик; мутации не выходят за временный каталог.
 const withSyncFixture = (check: (root: { shared: string; video: string }) => void) => {
@@ -119,7 +119,7 @@ await test('prepare сохраняет локальную правку отсл�
 await test('сборка исключает скетч после очистки .cache и правки манифеста', () => {
   withSyncFixture((root) => {
     const film = join(root.video, 'alpha/film');
-    const builder = 'tools/build-sketches.mjs';
+    const builder = 'tools/build-sketches.ts';
     cpSync(join(ROOT.shared, builder), join(root.shared, builder));
     writeFileSync(
       join(root.shared, 'film-files.json'),
@@ -172,7 +172,7 @@ await test('после обновления со старой версии сб�
     );
     writeFileSync(join(dir, 'local.svg'), '<svg>local</svg>');
     execFileSync('git', ['add', '--', 'assets/sketches/local.svg'], { cwd: film });
-    const builder = 'tools/build-sketches.mjs';
+    const builder = 'tools/build-sketches.ts';
     cpSync(join(ROOT.shared, builder), join(root.shared, builder));
     writeFileSync(
       join(root.shared, 'film-files.json'),

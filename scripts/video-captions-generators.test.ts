@@ -35,18 +35,18 @@ const MIN_HARD_SECONDS = 0.7;
 const MANUAL_HARD_EXCEPTIONS: Record<string, Record<number, string>> = {};
 
 const GENERATOR_FILE = {
-  'build-captions': 'build-captions.mjs',
-  'make-vtt': 'make-vtt.mjs',
-  build: 'build.mjs',
+  'build-captions': 'build-captions.ts',
+  'make-vtt': 'make-vtt.ts',
+  build: 'build.ts',
 } as const;
 
 type Generator = keyof typeof GENERATOR_FILE;
 
 const HINT = {
-  'build-captions': 'build-captions.mjs',
-  'make-vtt': 'make-vtt.mjs',
-  build: 'build.mjs',
-  chapters: 'make-chapters.mjs',
+  'build-captions': 'build-captions.ts',
+  'make-vtt': 'make-vtt.ts',
+  build: 'build.ts',
+  chapters: 'make-chapters.ts',
 } as const;
 
 type Video = {
@@ -119,7 +119,7 @@ const discoverVideos = (tracked: Set<string>): Video[] => {
   for (const path of tracked) {
     if (path.startsWith(`${VIDEO}/`) && path.endsWith('.vtt')) names.add(path.split('/')[1] ?? '');
     if (path.startsWith(SITE_TRACKS) && path.endsWith('.vtt')) names.add(basename(path, '.vtt'));
-    if (/^video\/[^/]+\/film\/tools\/(?:build-captions|make-vtt|build)\.mjs$/u.test(path))
+    if (/^video\/[^/]+\/film\/tools\/(?:build-captions|make-vtt|build)\.ts$/u.test(path))
       names.add(path.split('/')[1] ?? '');
   }
   return [...names]
@@ -256,7 +256,7 @@ const checkChaptersTrack = async (
   const track = video.tracks.find((path) => basename(path) === `${video.name}.vtt`);
   assert.ok(track !== undefined, `ролик ${video.name}: нет дорожки для main-генератора глав`);
   await cp(track, join(root, `${video.name}.vtt`));
-  await runNode(join(film, 'tools/make-chapters.mjs'), film);
+  await runNode(join(film, 'tools/make-chapters.ts'), film);
   const produced = (await vttUnder(root)).find((path) => basename(path).endsWith('.chapters.vtt'));
   assert.ok(produced !== undefined, `ролик ${video.name}: make-chapters не собрал главы`);
   for (const track of video.chapters) await sameTrack(video.name, track, produced, 'chapters');
@@ -273,7 +273,7 @@ const FFPROBE_SHIM = [
   '',
 ].join('\n');
 
-/** Сборка ролика целиком: VTT, главы, вёрстку и scenes.json пишет один build.mjs. */
+/** Сборка ролика целиком: VTT, главы, вёрстку и scenes.json пишет один build.ts. */
 const checkFilmBuild = async (video: Video, root: string, tracked: Set<string>): Promise<void> => {
   const film = await prepareFilm(video, root, true, tracked);
   const parsed: unknown = JSON.parse(await readFile(join(video.film, 'scenes.json'), 'utf8'));
@@ -292,12 +292,12 @@ const checkFilmBuild = async (video: Video, root: string, tracked: Set<string>):
     PATH: `${bin}:${process.env.PATH ?? ''}`,
     FFPROBE_DURATIONS: JSON.stringify(durations),
   };
-  await runNode(join(film, 'tools/build.mjs'), film, env);
+  await runNode(join(film, 'tools/build.ts'), film, env);
   const produced = await vttUnder(root);
   const expected = [...video.tracks, ...video.chapters];
   for (const track of expected) {
     const found = produced.find((path) => basename(path) === basename(track));
-    assert.ok(found !== undefined, `ролик ${video.name}: build.mjs не собрал ${basename(track)}`);
+    assert.ok(found !== undefined, `ролик ${video.name}: build.ts не собрал ${basename(track)}`);
     await sameTrack(video.name, track, found, 'build');
     if (!track.endsWith('.chapters.vtt')) await checkDurations(video.name, track, found);
   }
@@ -306,7 +306,7 @@ const checkFilmBuild = async (video: Video, root: string, tracked: Set<string>):
   assert.equal(
     scenesNow,
     scenesInGit,
-    `ролик ${video.name}: пересобранный scenes.json разошёлся с закоммиченным — запусти node video/${video.name}/film/tools/build.mjs`,
+    `ролик ${video.name}: пересобранный scenes.json разошёлся с закоммиченным — запусти node video/${video.name}/film/tools/build.ts`,
   );
 };
 
