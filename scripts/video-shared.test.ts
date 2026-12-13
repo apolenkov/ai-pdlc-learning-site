@@ -25,18 +25,10 @@ import {
   kitFatal,
   targetDir,
   targets,
-} from '../video/_shared/build-kit.mjs';
-import { duplicateGroups } from '../video/_shared/dedupe.mjs';
+} from '../video/_shared/build-kit.ts';
+import { duplicateGroups } from '../video/_shared/dedupe.ts';
 import { copyDrift, filmCopies, prepareCopies } from '../video/_shared/film-copies.ts';
-import {
-  copies,
-  drift,
-  EXCEPT,
-  filmFiles,
-  films,
-  missing,
-  shared,
-} from '../video/_shared/sync.mjs';
+import { copies, drift, EXCEPT, filmFiles, films, missing, shared } from '../video/_shared/sync.ts';
 import { materializeShared } from './video-captions-generators.test/shared-films.ts';
 
 // Фикстура: списки и варианты копируются, порождаемые kit.js собираются общим источником
@@ -71,7 +63,7 @@ const editConfigs = (root: typeof ROOT, film: string, config: object): void => {
   writeFileSync(file, JSON.stringify({ ...all, [film]: config }));
 };
 
-await test('общие tools и kit роликов совпадают с эталоном video/_shared (node video/_shared/sync.mjs)', () => {
+await test('общие tools и kit роликов совпадают с эталоном video/_shared (node video/_shared/sync.ts)', () => {
   assert.deepEqual(drift(), []);
 });
 
@@ -128,8 +120,8 @@ await test('подготовка учитывает состав ролика и
     copies()
       .filter((copy) => copy.rel === rel)
       .map((copy) => copy.film);
-  assert.equal(filmsFor('tools/scene.mjs').includes('landing-hero'), false);
-  assert.equal(filmsFor('tools/scene.mjs').includes('landing-pdlc'), true);
+  assert.equal(filmsFor('tools/scene.ts').includes('landing-hero'), false);
+  assert.equal(filmsFor('tools/scene.ts').includes('landing-pdlc'), true);
   const withoutTestSketch = [
     'block-dark-factory',
     'et-film-long',
@@ -147,10 +139,10 @@ await test('подготовка учитывает состав ролика и
     'pdlc-guide-short',
   ];
   for (const film of withoutTestSketch) {
-    assert.equal(filmsFor('tools/test-sketch.mjs').includes(film), false, film);
+    assert.equal(filmsFor('tools/test-sketch.ts').includes(film), false, film);
   }
-  assert.equal(filmsFor('tools/test-sketch.mjs').includes('block-i1'), true);
-  assert.equal(filmsFor('tools/test-sketch.mjs').includes('landing-pdlc'), true);
+  assert.equal(filmsFor('tools/test-sketch.ts').includes('block-i1'), true);
+  assert.equal(filmsFor('tools/test-sketch.ts').includes('landing-pdlc'), true);
 });
 
 await test('film-files.json покрывает все ролики и ссылается только на общие файлы', () => {
@@ -290,10 +282,10 @@ await test('копирование фикстуры из checkout внутри w
     const sourceFilm = join(dir, 'work', 'repo', 'video', 'pdlc-guide-long', 'film');
     const film = join(dir, 'fixture');
     mkdirSync(join(sourceFilm, 'tools'), { recursive: true });
-    writeFileSync(join(sourceFilm, 'tools/build.mjs'), 'export {};\n');
+    writeFileSync(join(sourceFilm, 'tools/build.ts'), 'export {};\n');
     mkdirSync(join(sourceFilm, 'work'));
     copyFilmFixture(sourceFilm, film);
-    assert.ok(existsSync(join(film, 'tools/build.mjs')));
+    assert.ok(existsSync(join(film, 'tools/build.ts')));
     assert.equal(existsSync(join(film, 'work')), false);
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -311,7 +303,7 @@ await test('сборка pdlc-guide-long берёт словарь из _shared 
     const bin = join(dir, 'bin');
     mkdirSync(bin, { recursive: true });
     writeFileSync(join(bin, 'ffprobe'), '#!/bin/sh\nprintf "2.5\\n"\n', { mode: 0o755 });
-    execFileSync(process.execPath, ['tools/build.mjs'], {
+    execFileSync(process.execPath, ['tools/build.ts'], {
       cwd: film,
       env: { ...process.env, PATH: `${bin}:${process.env.PATH ?? ''}` },
       stdio: 'pipe',
@@ -326,7 +318,7 @@ await test('сборка pdlc-guide-long берёт словарь из _shared 
   }
 });
 
-await test('порождаемые kit.js совпадают с частями и вариантами video/_shared/kit (node video/_shared/build-kit.mjs)', () => {
+await test('порождаемые kit.js совпадают с частями и вариантами video/_shared/kit (node video/_shared/build-kit.ts)', () => {
   assert.deepEqual(kitDrift(), []);
 });
 

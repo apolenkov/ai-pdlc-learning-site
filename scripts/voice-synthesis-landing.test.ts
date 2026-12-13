@@ -24,7 +24,7 @@ await test('voice-landing refuses a missing block without --synthesize and chang
     { id: '2', text: 'Второй блок.', v3: false, scene: 'missing' },
   ]);
   const before = await snapshot(ws.video);
-  const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-route']);
+  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route']);
   await assertRefusedWithoutWrites(ws, result, before, 'landing-route', '--synthesize');
   assert.match(outputOf(result), /блоки\s+2\b/);
 });
@@ -36,7 +36,7 @@ await test('voice-landing refuses a changed scene without --overwrite-scenes', a
     { id: '2', text: 'Второй блок.', scene: 'different' },
   ]);
   const before = await snapshot(ws.video);
-  const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-route']);
+  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route']);
   await assertRefusedWithoutWrites(ws, result, before, 'landing-route', '--overwrite-scenes');
   assert.match(outputOf(result), /сцены\s+2\b/);
   assert.ok(!outputOf(result).includes('--synthesize'));
@@ -49,7 +49,7 @@ await test('voice-landing does not overwrite a changed scene with --synthesize',
     { id: '2', text: 'Второй блок.', scene: 'different' },
   ]);
   const before = await snapshot(ws.video);
-  const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-route', '--synthesize']);
+  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route', '--synthesize']);
   await assertRefusedWithoutWrites(ws, result, before, '--overwrite-scenes');
 });
 
@@ -59,7 +59,7 @@ await test('voice-landing allows a changed scene with --overwrite-scenes', async
     { id: '1', text: 'Первый блок.', scene: 'different' },
     { id: '2', text: 'Второй блок.' },
   ]);
-  const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-route', '--overwrite-scenes']);
+  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route', '--overwrite-scenes']);
   assertBuilds(result);
   assert.deepEqual(await marks(ws), []);
 });
@@ -72,7 +72,7 @@ await test('voice-landing reports missing blocks and changed scenes in one refus
     { id: '3', text: 'Третий блок.', scene: 'different' },
   ]);
   const before = await snapshot(ws.video);
-  const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-route']);
+  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route']);
   await assertRefusedWithoutWrites(
     ws,
     result,
@@ -94,7 +94,7 @@ await test('voice-landing reports every selected film in one refusal', async () 
     { id: '1', text: 'Первый блок.', v3: false, scene: 'missing' },
   ]);
   const before = await snapshot(ws.video);
-  const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-route,landing-overview']);
+  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route,landing-overview']);
   await assertRefusedWithoutWrites(
     ws,
     result,
@@ -112,7 +112,7 @@ await test('voice-landing skips preflight when everything is on disk', async () 
       { id: '1', text: 'Первый блок.' },
       { id: '2', text: 'Второй блок.' },
     ]);
-    const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-route', ...extra]);
+    const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route', ...extra]);
     assertBuilds(result);
     assert.deepEqual(await marks(ws), []);
     assert.ok(!outputOf(result).includes('прокси недоступен'));
@@ -128,7 +128,7 @@ await test('voice-landing reaches the synthesis stub with --synthesize', async (
     { id: '1', text: 'Первый блок.' },
     { id: '2', text: 'Второй блок.', v3: false, scene: 'missing' },
   ]);
-  const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-route', '--synthesize']);
+  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route', '--synthesize']);
   assert.equal(result.status, 2);
   await assertStubbed(ws);
 });
@@ -139,7 +139,7 @@ await test('voice-landing reaches the synthesis stub with --force', async () => 
     { id: '1', text: 'Первый блок.' },
     { id: '2', text: 'Второй блок.', scene: 'different' },
   ]);
-  const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-route', '--force']);
+  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route', '--force']);
   assert.equal(result.status, 2);
   await assertStubbed(ws);
 });
@@ -151,7 +151,7 @@ await test('voice-landing refuses a block that could be copied for free', async 
     { id: '4', text: 'Общий текст.', v3: false, scene: 'missing' },
   ]);
   const before = await snapshot(ws.video);
-  const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-before-after']);
+  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-before-after']);
   await assertRefusedWithoutWrites(ws, result, before, 'landing-before-after', '--synthesize');
 });
 
@@ -162,7 +162,7 @@ await test('voice-landing refuses a recreated block with a changed scene even wi
     { id: '2', text: 'Второй блок.', v3: false, scene: 'different' },
   ]);
   const before = await snapshot(ws.video);
-  const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-route', '--synthesize']);
+  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route', '--synthesize']);
   await assertRefusedWithoutWrites(ws, result, before, '--overwrite-scenes');
 });
 
@@ -172,7 +172,7 @@ await test('voice-landing treats an absent scene as no mismatch', async () => {
     { id: '1', text: 'Первый блок.', scene: 'missing' },
     { id: '2', text: 'Второй блок.', scene: 'missing' },
   ]);
-  const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-route']);
+  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route']);
   assertBuilds(result);
   assert.deepEqual(await marks(ws), []);
 });
@@ -183,7 +183,7 @@ await test('voice-landing --dry prints the plan without voice-over files', async
     { id: '1', text: 'Первый блок.', v3: false, scene: 'missing' },
     { id: '2', text: 'Второй блок.', v3: false, scene: 'missing' },
   ]);
-  const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-route', '--dry']);
+  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route', '--dry']);
   assert.equal(result.status, 0);
   assert.match(result.stdout, /voice-landing --dry/);
   assert.match(result.stdout, /landing-route: блоков 2/);
@@ -196,7 +196,7 @@ await test('voice-landing --dry prints the plan with a changed scene', async () 
     { id: '1', text: 'Первый блок.', scene: 'different' },
     { id: '2', text: 'Второй блок.' },
   ]);
-  const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-route', '--dry']);
+  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route', '--dry']);
   assert.equal(result.status, 0);
   assert.match(result.stdout, /landing-route: блоков 2/);
   assert.deepEqual(await marks(ws), []);
@@ -204,7 +204,7 @@ await test('voice-landing --dry prints the plan with a changed scene', async () 
 
 await test('voice-landing --help and --selftest need no voice-over', async () => {
   const ws = await workspace();
-  const help = runScript(ws, 'voice-landing.mjs', ['--help']);
+  const help = runScript(ws, 'voice-landing.ts', ['--help']);
   assert.equal(help.status, 0);
   assert.match(help.stdout, /--synthesize/);
   assert.match(help.stdout, /--overwrite-scenes/);
@@ -214,7 +214,7 @@ await test('voice-landing --help and --selftest need no voice-over', async () =>
     { id: '1', text: 'Первый блок.', v3: false, scene: 'missing' },
     { id: '2', text: 'Здесь человек решает.', v3: false, scene: 'missing' },
   ]);
-  const selftest = runScript(ws, 'voice-landing.mjs', ['--selftest']);
+  const selftest = runScript(ws, 'voice-landing.ts', ['--selftest']);
   assert.equal(selftest.status, 0);
   assert.match(selftest.stdout, /voice-landing: ok/);
   assert.deepEqual(await marks(ws), []);
@@ -225,7 +225,7 @@ await test('voice-landing checks restored sources first, --synthesize does not s
   await writeLandingFilm(ws, 'landing-route', [{ id: '1', text: 'Первый блок.', v3: false }]);
   await writeManifest(ws, 'landing-route', 'vo/block-1.mp3');
   const before = await snapshot(ws.video);
-  const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-route', '--synthesize']);
+  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route', '--synthesize']);
   await assertRefusedWithoutWrites(ws, result, before, 'video:fetch-sources');
 });
 
@@ -284,7 +284,7 @@ const copyTool = async (film: string, name: string): Promise<void> => {
 };
 
 const installFilmTools = async (film: string): Promise<void> => {
-  await Promise.all([copyTool(film, 'make-chapters.mjs'), copyTool(film, 'make-vtt.mjs')]);
+  await Promise.all([copyTool(film, 'make-chapters.ts'), copyTool(film, 'make-vtt.ts')]);
 };
 
 const isErrnoException = (error: unknown): error is NodeJS.ErrnoException =>
@@ -388,7 +388,7 @@ await test('voice-landing regenerates VTT and chapters from updated scene durati
   const { film, vtt } = await prepareRegenerationFixture(ws);
 
   const before = await readFile(vtt, 'utf8');
-  const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-team-long']);
+  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-team-long']);
   assert.equal(result.status, 0, outputOf(result));
 
   const after = await readFile(vtt, 'utf8');

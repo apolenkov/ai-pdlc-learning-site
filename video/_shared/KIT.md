@@ -10,7 +10,7 @@
 
 ```
 video/_shared/
-  build-kit.mjs             сборка и проверка порождаемых копий
+  build-kit.ts             сборка и проверка порождаемых копий
   build-kit.d.mts           типы для scripts/video-shared.test.ts
   KIT.md                    это описание
   kit/
@@ -24,20 +24,20 @@ video/_shared/
     targets/INVENTORY.md    снимок 30 опубликованных копий: sha, вариант, причина расхождения
     targets/films.json      конфиги роликов: { "<ролик>": { "variant": "B", "bodySha256": "…" } }
     README.md, tokens.css, components.css, people.js, sketch.js, sketch.css — общие файлы,
-                            их материализует `npm run video:prepare` (`video/_shared/sync.mjs`);
+                            их материализует `npm run video:prepare` (`video/_shared/sync.ts`);
                             в Git копий нет, см. `SHARED.md`.
 ```
 
 Части — фрагменты одного замыкания `(function () { … })();`: каждая часть не самостоятельный модуль,
-а кусок исходного файла. Порядок задан списком `PARTS` в `build-kit.mjs`; сборка — конкатенация.
+а кусок исходного файла. Порядок задан списком `PARTS` в `build-kit.ts`; сборка — конкатенация.
 Каждая часть ≤ 12 056 Б (лимит пакета — 20 000 Б на файл).
 
 ## Команды
 
 ```sh
-node video/_shared/build-kit.mjs           # записать порождаемые копии kit.js (в Git их нет; входит в video:prepare)
-node video/_shared/build-kit.mjs --check   # сверить копии с частями и sha роликов; код 1 при расхождении
-node video/_shared/sync.mjs --check        # сверить остальные общие файлы роликов
+node video/_shared/build-kit.ts           # записать порождаемые копии kit.js (в Git их нет; входит в video:prepare)
+node video/_shared/build-kit.ts --check   # сверить копии с частями и sha роликов; код 1 при расхождении
+node video/_shared/sync.ts --check        # сверить остальные общие файлы роликов
 ```
 
 `scripts/video-shared.test.ts` (входит в `npm test`) проверяет синхронность, сборку порождаемых копий
@@ -48,7 +48,7 @@ node video/_shared/sync.mjs --check        # сверить остальные �
 Рефакторинг не меняет вид роликов: общий источник должен воспроизводить **каждую** опубликованную
 копию, а не сводить копии к одному виду.
 
-- `REFERENCE_SHA256` в `build-kit.mjs` — sha256 тела сборки без баннера, **вариант A**: эталонная
+- `REFERENCE_SHA256` в `build-kit.ts` — sha256 тела сборки без баннера, **вариант A**: эталонная
   копия kit.js на 19.10.2026 (13 из 30 копий). Части и эту константу менять нельзя: иначе
   сломается воспроизведение опубликованных роликов.
 - Вариант ролика (`B`, `C`, `D`, `E`, `F`, `G`) — `kit/variants/<X>.json`:
@@ -84,7 +84,7 @@ env HYPERFRAMES_NO_TELEMETRY=1 HYPERFRAMES_SKIP_SKILLS=1 \
 
 Времена берутся из `scenes.json` (середина нужных сцен). «До» — опубликованная копия: `snapshot`
 чистой копии ролика из базовой ветки, где `film/kit/kit.js` ещё лежал в Git. «После» — рабочая
-копия после `node video/_shared/build-kit.mjs`. Кадры сравниваются побайтно (`md5` PNG): для варианта
+копия после `node video/_shared/build-kit.ts`. Кадры сравниваются побайтно (`md5` PNG): для варианта
 с тем же телом diff = 0 (в файле отличается только строка баннера-комментария). Если diff ≠ 0 — копия
 не переводится, причина и diff — в отчёт полосы. Рендер — тяжёлая проверка: не больше двух
 одновременно на машину, остальные ждут в очереди.

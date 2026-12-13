@@ -3,7 +3,7 @@
 ### Requirement: Shared film files have one source
 
 Репозиторий SHALL хранить байтно одинаковые общие файлы роликов только в `video/_shared`. Копии в
-`video/<ролик>/film/` SHALL NOT отслеживаться Git; их материализует `video/_shared/sync.mjs`
+`video/<ролик>/film/` SHALL NOT отслеживаться Git; их материализует `video/_shared/sync.ts`
 (`npm run video:prepare`) из источника и манифестов `sketch-sets.json` и `terms-films.json`.
 
 #### Scenario: Fresh clone
@@ -22,7 +22,7 @@
 
 ### Requirement: The agreed set has no tracked duplicates
 
-`video/_shared/dedupe.mjs` SHALL проверять Git-индекс и падать, если в согласованном наборе есть два
+`video/_shared/dedupe.ts` SHALL проверять Git-индекс и падать, если в согласованном наборе есть два
 отслеживаемых файла с одинаковым SHA-256. Согласованный набор, исключения и числа до/после SHALL быть
 записаны в `video/_shared/SHARED.md`.
 

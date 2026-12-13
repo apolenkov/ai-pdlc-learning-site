@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
+import { gateSteps } from '../.lefthook/pre-push/local-checks.ts';
 
 const run = promisify(execFile);
 const root = resolve(import.meta.dirname, '..');
@@ -30,7 +31,7 @@ await test('the tree scan fails on a synthetic token and passes on clean text', 
   assert.notEqual(await scan(`token = ${token}\n`), 0);
 });
 
-const GATE = '.lefthook/pre-push/local-checks.sh';
+const GATE = '.lefthook/pre-push/local-checks.ts';
 
 await test('pre-push runs the gate with the refs Git sends, also for a push of an empty commit', async (t) => {
   // The project's own Lefthook and config in a scratch repository whose gate script only records what it gets.
@@ -56,8 +57,11 @@ await test('pre-push runs the gate with the refs Git sends, also for a push of a
   await mkdir(join(dir, 'work/.lefthook/pre-push'), { recursive: true });
   await writeFile(
     join(dir, 'work', GATE),
-    `#!/bin/sh\nprintf '%s|%s|%s\\n' "$1" "$2" "$(cat)" >> "${join(dir, 'gate.log')}"\n`,
-    { mode: 0o755 },
+    [
+      "import { appendFileSync, readFileSync } from 'node:fs';",
+      "const refs = readFileSync(0, 'utf8').trimEnd();",
+      `appendFileSync(${JSON.stringify(join(dir, 'gate.log'))}, \`\${process.argv[2]}|\${process.argv[3]}|\${refs}\\n\`);`,
+    ].join('\n'),
   );
   await git('add', '-A');
   await git('commit', '-qm', 'chore: start');
@@ -84,11 +88,9 @@ await test('pre-push runs the gate with the refs Git sends, also for a push of a
   );
 });
 
-await test('an up-to-date push (Git sends no ref lines) passes without checks', async () => {
+await test('an up-to-date push (Git sends no ref lines) passes without checks', () => {
   // Git runs pre-push even when every ref is up to date and then sends nothing: nothing goes out.
-  const gate = await readFile(join(root, GATE), 'utf8');
-  assert.match(gate, /^if \[ -z "\$hook_input" \]; then .*exit 0; fi$/mu);
-  const result = spawnSync('sh', [join(root, GATE), 'origin', 'remote.git'], {
+  const result = spawnSync(process.execPath, [join(root, GATE), 'origin', 'remote.git'], {
     input: '',
     encoding: 'utf8',
     cwd: root,
@@ -97,16 +99,13 @@ await test('an up-to-date push (Git sends no ref lines) passes without checks', 
   assert.match(result.stderr, /nothing to push/u);
 });
 
-await test('pre-push scans history, the checked-out tree and the built artifact', async () => {
-  const hook = await readFile(join(root, GATE), 'utf8');
+await test('pre-push scans history, the checked-out tree and the built artifact', () => {
+  const lines = gateSteps('o', 'u', undefined).map((step) => step.argv.join(' '));
   for (const step of [
     'gitleaks git --no-banner --redact',
     'gitleaks dir --no-banner --redact .',
-    'gitleaks dir --no-banner --redact "${PAGES_OUTPUT_DIR:-dist}"',
+    'gitleaks dir --no-banner --redact dist',
   ]) {
-    assert.ok(
-      hook.split('\n').some((line) => line.trim() === step),
-      step,
-    );
+    assert.ok(lines.includes(step), step);
   }
 });

@@ -1,17 +1,18 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
+import { gateSteps } from '../.lefthook/pre-push/local-checks.ts';
 
 import manifest from '../package.json' with { type: 'json' };
 
 const run = promisify(execFile);
 const root = resolve(import.meta.dirname, '..');
 const cruiser = join(root, 'node_modules/dependency-cruiser/bin/dependency-cruiser.mjs');
-const config = join(root, '.dependency-cruiser.mjs');
+const config = join(root, '.dependency-cruiser.ts');
 
 const clean = {
   'scripts/a.ts': "import { b } from './b.ts';\nexport const a = b;\n",
@@ -56,7 +57,7 @@ async function cruise(files: Record<string, string>) {
 await test('the boundaries gate is the repository dependency-cruiser configuration', () => {
   assert.equal(
     manifest.scripts.boundaries,
-    'depcruise --config .dependency-cruiser.mjs scripts docs/pages standards',
+    'depcruise --config .dependency-cruiser.ts scripts docs/pages standards',
   );
 });
 
@@ -117,20 +118,17 @@ await test('the boundaries gate rejects cycles, runtime script imports from brow
   }
 });
 
-const hook = await readFile(join(root, '.lefthook/pre-push/local-checks.sh'), 'utf8');
+const gate = gateSteps('origin', 'remote.git', undefined).map((step) => step.argv.join(' '));
 
 await test('pre-push runs the boundaries, coverage and mutation gates', () => {
-  for (const gate of [
+  for (const name of [
     'boundaries',
     'test:coverage',
     'mutation:credit',
     'mutation:guard',
     'mutation:course-map',
   ]) {
-    assert.ok(
-      hook.split('\n').some((line) => line.trim() === `npm run ${gate}`),
-      gate,
-    );
+    assert.ok(gate.includes(`npm run ${name}`), name);
   }
 });
 

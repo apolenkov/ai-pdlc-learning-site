@@ -43,21 +43,21 @@ storyboard.md → voice → assets/vo (исходный голос)
 Из `film/`, без повторного платного синтеза:
 
 ```sh
-node tools/build-vo.mjs
+node tools/build-vo.ts
 node tools/build-scenes.ts
-node tools/sync-dur.mjs
-node tools/build-index.mjs
-node tools/build-captions.mjs
+node tools/sync-dur.ts
+node tools/build-index.ts
+node tools/build-captions.ts
 npm run check
 ```
 
 При изменении речи заново озвучить только изменённые блоки, затем пересобрать:
 
 ```sh
-ELEVENLABS_PREPROXY=socks5h://127.0.0.1:1280 node tools/voice.mjs assets/vo 7,8
+ELEVENLABS_PREPROXY=socks5h://127.0.0.1:1280 node tools/voice.ts assets/vo 7,8
 ```
 
-Из корня репозитория: `node video/_shared/sync.mjs --check`, `npm test`,
+Из корня репозитория: `node video/_shared/sync.ts --check`, `npm test`,
 `npm run typecheck`. Медиа: из `video/landing-pdlc` выполнить
 `shasum -a 256 -c MEDIA.sha256`.
 

@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 
-import { stops, GOALS } from '../video/_shared/tools/build-map.mjs';
+import { stops, GOALS } from '../video/_shared/tools/build-map.ts';
 
 import names from '../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import route from '../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
@@ -25,17 +25,14 @@ await test('генератор карты учитывает длительно�
     try {
       mkdirSync(join(dir, 'tools'));
       mkdirSync(join(dir, 'compositions'));
-      copyFileSync(
-        join(root, 'video/_shared/tools/build-map.mjs'),
-        join(dir, 'tools/build-map.mjs'),
-      );
+      copyFileSync(join(root, 'video/_shared/tools/build-map.ts'), join(dir, 'tools/build-map.ts'));
       writeFileSync(join(dir, 'scenes.json'), JSON.stringify([{ n: '0m', duration: 9.6 }]));
       if (duration !== null)
         writeFileSync(
           join(dir, 'compositions/scene-poster.html'),
           `<div data-duration="${duration}"></div>`,
         );
-      const run = spawnSync(process.execPath, [join(dir, 'tools/build-map.mjs'), '3-star'], {
+      const run = spawnSync(process.execPath, [join(dir, 'tools/build-map.ts'), '3-star'], {
         encoding: 'utf8',
         env: {
           ...process.env,

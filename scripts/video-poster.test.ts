@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
-const TOOL = resolve(ROOT, 'video/_shared/tools/build-poster.mjs');
+const TOOL = resolve(ROOT, 'video/_shared/tools/build-poster.ts');
 
 type Run = { status: number | null; stderr: string; html: string };
 
@@ -25,9 +25,9 @@ const buildPoster = (poster: unknown): Run => {
   const dir = mkdtempSync(join(tmpdir(), 'build-poster-'));
   try {
     mkdirSync(join(dir, 'tools'));
-    copyFileSync(TOOL, join(dir, 'tools/build-poster.mjs'));
+    copyFileSync(TOOL, join(dir, 'tools/build-poster.ts'));
     writeFileSync(join(dir, 'poster.json'), JSON.stringify(poster));
-    const run = spawnSync(process.execPath, [join(dir, 'tools/build-poster.mjs')], {
+    const run = spawnSync(process.execPath, [join(dir, 'tools/build-poster.ts')], {
       encoding: 'utf8',
     });
     const file = join(dir, 'compositions/scene-poster.html');

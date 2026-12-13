@@ -18,14 +18,14 @@
 
 ```sh
 cd video/landing-team-long/film
-node tools/make-vo-input.mjs         # work/vo-input.md из сценария (латиница → русская запись)
-node ../../_shared/tools/voice.mjs …  # озвучка ElevenLabs (Allan, eleven_v4, скорость 0,85); затем vo-normalize.mjs, tools/build-vo.mjs
-node tools/wrap-scene.mjs && node tools/build-index.mjs .
-node tools/make-sfx.mjs              # sfx.json из тех же сцен
+node tools/make-vo-input.ts         # work/vo-input.md из сценария (латиница → русская запись)
+node ../../_shared/tools/voice.ts …  # озвучка ElevenLabs (Allan, eleven_v4, скорость 0,85); затем vo-normalize.ts, tools/build-vo.ts
+node tools/wrap-scene.ts && node tools/build-index.ts .
+node tools/make-sfx.ts              # sfx.json из тех же сцен
 npx hyperframes@0.8.166 check .      # проверка композиций
 npx hyperframes@0.8.172 render . --video-frame-format png -w 1 -o nosubs-1080p.mp4
-node tools/make-vtt.mjs ../landing-team-long.vtt && node tools/make-chapters.mjs
-node tools/check-speech.mjs <mp4> <каталог>   # whisper-сверка всей речи с текстом озвучки
+node tools/make-vtt.ts ../landing-team-long.vtt && node tools/make-chapters.ts
+node tools/check-speech.ts <mp4> <каталог>   # whisper-сверка всей речи с текстом озвучки
 ```
 
 Звук — только голос (TASK-671): озвучка сцен без музыки, эффектов и подложки; манифест несёт `"audio": "voice-only"`.

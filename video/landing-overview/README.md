@@ -4,8 +4,8 @@
 Сценарий: `feedback-1610/VIDEO-LANDING-OVERVIEW-STORYBOARD.md`. Стиль: ролики курса 558 + P7 `dee7ea0` (тот же kit, полоса, карточки, субтитры вшиты).
 
 ```text
-film/work/vo-input.md → tools/synth-alignment.mjs → assets/vo/scene-NN.alignment.js + scenes.json
-scenes.json → tools/build-index.mjs → index.html (compositions/scene-NN.html + kit/kit.js)
+film/work/vo-input.md → tools/synth-alignment.ts → assets/vo/scene-NN.alignment.js + scenes.json
+scenes.json → tools/build-index.ts → index.html (compositions/scene-NN.html + kit/kit.js)
 ```
 
 - 7 сцен, 1920×1080, `hyperframes@0.8.166` (latest 16.10.2026). Реплики и счёт знаков — `video/landing-films-VOICE-PACK.md` §1.
@@ -14,8 +14,8 @@ scenes.json → tools/build-index.mjs → index.html (compositions/scene-NN.html
 - Листы кадров: `film/snapshots/`, создаются локально и в Git не идут.
 
 ```sh
-node tools/synth-alignment.mjs   # после правки реплик
-node tools/build-index.mjs .     # после правки scenes.json (аргумент — каталог film/)
+node tools/synth-alignment.ts   # после правки реплик
+node tools/build-index.ts .     # после правки scenes.json (аргумент — каталог film/)
 npm run check                    # = npx hyperframes check, 0 ошибок
 ```
 

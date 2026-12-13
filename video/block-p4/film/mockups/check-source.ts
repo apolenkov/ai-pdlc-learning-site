@@ -4,7 +4,37 @@ import { fileURLToPath } from 'node:url';
 import { scene03, scene05 } from './scene-data.ts';
 const base = fileURLToPath(new URL('.', import.meta.url));
 const source = (path: string) => readFileSync(base + path, 'utf8');
-const manifest = JSON.parse(source('snapshot-times.json'));
+type Hold = { id: string; stationaryHold: number; words: number };
+type Snapshots = {
+  'scene-03': { states: Hold[]; midpoints: number[] };
+  'scene-05': { states: Hold[]; midpoints: number[] };
+  'title-05': { times: number[] };
+};
+const isSnapshots = (value: unknown): value is Snapshots => {
+  const record = (item: unknown): item is Record<string, unknown> =>
+    typeof item === 'object' && item !== null;
+  const numbers = (item: unknown) =>
+    Array.isArray(item) && item.every((n) => typeof n === 'number');
+  const hold = (item: unknown) =>
+    record(item) &&
+    typeof item.id === 'string' &&
+    typeof item.stationaryHold === 'number' &&
+    typeof item.words === 'number';
+  if (!record(value)) return false;
+  const scenes = ['scene-03', 'scene-05'].every((name) => {
+    const scene = value[name];
+    return (
+      record(scene) &&
+      Array.isArray(scene.states) &&
+      scene.states.every(hold) &&
+      numbers(scene.midpoints)
+    );
+  });
+  const title = value['title-05'];
+  return scenes && record(title) && numbers(title.times);
+};
+const manifest: unknown = JSON.parse(source('snapshot-times.json'));
+assert.ok(isSnapshots(manifest), 'snapshot-times.json: неожиданная форма');
 const guide = source('../../../../docs/pages/sdlc-development/guides/metarepository.md');
 const text = (s: string) =>
   s
@@ -14,7 +44,7 @@ const text = (s: string) =>
     .replaceAll('&amp;', '&');
 assert.equal(scene05.length, 8);
 assert.deepEqual([...new Set(scene03.map((s) => s.step))], [0, 1, 2, 3, 4, 5]);
-for (const name of ['03', '05']) {
+for (const name of ['03', '05'] as const) {
   const html = source(`scene-${name}/index.html`);
   const timeline = source(`scene-${name}/timeline.js`);
   assert.match(html, /<script src="timeline\.js"><\/script>/);
@@ -87,6 +117,6 @@ console.log(
 console.log(
   `STOP title-05 reading: exact lead «${lead}»; ${leadWords} words need ${(leadWords / 3 + 1).toFixed(3)}s; full ${allWords} words need ${(allWords / 3 + 1).toFixed(3)}s; static hold 1.700s. Duration stays 2s.`,
 );
-for (const name of ['scene-03', 'scene-05'])
+for (const name of ['scene-03', 'scene-05'] as const)
   console.log(`${name}: ${manifest[name].midpoints.join(',')}`);
 console.log(`title-05: ${manifest['title-05'].times.join(',')}`);

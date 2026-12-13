@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Общий сборщик звука «только голос» (TASK-671, раскатка на ролики курса и лендинга).
-// Обобщение принятого метода r3 (audio671-binding/block-r3-one/stage3-remux, 24.10.2026) и P4 (film/tools/voice-only.mjs):
+// Обобщение принятого метода r3 (audio671-binding/block-r3-one/stage3-remux, 24.10.2026) и P4 (film/tools/voice-only.ts):
 //   голосовая шина собирается заново из озвучки реплик (anullsrc на всю основу, adelay в отсчётах 48 кГц, amix normalize=0),
 //   loudnorm в два прохода (I −16, TP −2,5, LRA 11; второй проход — с измеренными значениями первого, linear=true),
 //   AAC-LC 128k (по умолчанию) или 192k, 48 кГц моно, картинка копией, +faststart. Без опций argv совпадает с r3 (stage3-remux/COMMANDS.json);

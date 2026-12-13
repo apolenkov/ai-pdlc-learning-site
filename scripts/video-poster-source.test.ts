@@ -9,7 +9,7 @@ const ROOT = fileURLToPath(new URL('../', import.meta.url));
 /**
  * Lesson films: their poster is the player frame under the control bar, so the course keeps the
  * brand caption off it. The caption flag lives in the poster source, not only in the shot command,
- * otherwise the next `build-poster.mjs` run brings the caption back.
+ * otherwise the next `build-poster.ts` run brings the caption back.
  */
 const LESSON_FILMS = [
   'block-0',

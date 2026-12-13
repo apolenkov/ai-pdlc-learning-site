@@ -5,6 +5,6 @@
   "scripts": {
     "check": "npx --yes hyperframes@0.8.172 check",
     "render": "npx --yes hyperframes@0.8.172 render",
-    "synth": "node tools/synth-alignment.mjs"
+    "synth": "node tools/synth-alignment.ts"
   }
 }

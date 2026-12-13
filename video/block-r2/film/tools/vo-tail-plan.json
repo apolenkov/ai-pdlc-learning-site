@@ -4,7 +4,7 @@
   "headSeconds": 0.1,
   "provenance": [
     "TASK-686: переозвучен только блок 6 (архитектор пишет design.md — ADR), речь остальных блоков и активные MP3 сохранены побайтно",
-    "Голова перенесена из block-team/block-p4 (TASK-685): vo-tail-plan.json headSeconds читают build-index.mjs, build-captions.mjs и assemble.mjs",
+    "Голова перенесена из block-team/block-p4 (TASK-685): vo-tail-plan.json headSeconds читают build-index.ts, build-captions.ts и assemble.ts",
     "Длительность фильма с головой = 0,1 + 284,4 = 284,5 с; 8535 кадров 30 fps; 13 656 000 отсчётов 48 кГц"
   ]
 }

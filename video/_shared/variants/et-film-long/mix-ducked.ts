@@ -93,7 +93,12 @@ const l1 = ffLog([
   '-',
 ]);
 if (!l1.includes('{')) throw new Error(`loudnorm проход 1 без замера:\n${l1.slice(-1500)}`);
-const m = JSON.parse(l1.slice(l1.indexOf('{'), l1.lastIndexOf('}') + 1)) as Record<string, string>;
+const isStrings = (value: unknown): value is Record<string, string> =>
+  typeof value === 'object' &&
+  value !== null &&
+  Object.values(value).every((item) => typeof item === 'string');
+const m: unknown = JSON.parse(l1.slice(l1.indexOf('{'), l1.lastIndexOf('}') + 1));
+if (!isStrings(m)) throw new Error('замер loudnorm: неожиданная форма JSON');
 const pass2 =
   `${ln}:linear=true:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:` +
   `measured_thresh=${m.input_thresh}:offset=${m.target_offset}:print_format=summary`;

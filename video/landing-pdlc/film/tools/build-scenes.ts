@@ -5,7 +5,23 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const scenes = JSON.parse(readFileSync(`${root}/scenes.json`, 'utf8'));
+type Scene = {
+  id?: string;
+  n?: number;
+  duration: number;
+  overlay?: boolean;
+  of?: number;
+  chapter?: string;
+  title?: string;
+};
+const isScene = (value: unknown): value is Scene =>
+  typeof value === 'object' &&
+  value !== null &&
+  'duration' in value &&
+  typeof value.duration === 'number' &&
+  (!('n' in value) || typeof value.n === 'number');
+const scenes: unknown = JSON.parse(readFileSync(`${root}/scenes.json`, 'utf8'));
+assert.ok(Array.isArray(scenes) && scenes.every(isScene), 'scenes.json: неожиданная форма');
 const stages = [
   'Намерение и план',
   'Анализ требований',
@@ -63,17 +79,14 @@ const contents: Record<number, string> = {
     .join('')}</div>`,
   9: `<div class="detail" style="display:block"><div class="card sc-next">Пройти аудит этапа ${icon('arrow-right')}</div><div class="card sc-next" style="margin-top:20px">Страница команды развития ${icon('arrow-right')}</div><div class="brand" style="margin-top:22px"><img src="assets/brand.svg" alt="">Учебный маршрут анализа</div></div>`,
 };
-assert.equal(
-  scenes.filter((s: { overlay?: boolean }) => !s.overlay).length,
-  9,
-  'Все девять сцен сценария обязательны',
-);
+assert.equal(scenes.filter((s) => !s.overlay).length, 9, 'Все девять сцен сценария обязательны');
 for (const scene of scenes) {
   const id = scene.id ?? String(scene.n).padStart(2, '0');
   let body: string;
   if (scene.overlay) {
     body = `<div class="chapter-card"><div class="chapter-number">Часть ${id.slice(1)}</div><div class="chapter-name">${scene.of === 4 ? 'Анализ · OpenSpec · MR' : scene.chapter}</div></div><script>(() => {const tl=gsap.timeline({paused:true});const card=document.querySelector('[data-composition-id="scene-${id}"] .chapter-card');tl.fromTo(card,{autoAlpha:1},{autoAlpha:0,duration:.3},1.7);window.__timelines['scene-${id}']=tl;})();</script>`;
   } else {
+    assert(scene.n !== undefined, 'У сцены нет номера');
     const content = contents[scene.n];
     assert(content, 'Нет композиции для сцены');
     body = `<div class="p7"><h1>${scene.n === 4 ? 'Анализ · OpenSpec · MR' : scene.title}</h1>${rail(scene.n)}${content.replace('<br class="unused">', ' ')}</div><script>Landing('${id}', ${scene.duration});</script>`;

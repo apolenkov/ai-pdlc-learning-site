@@ -16,6 +16,7 @@ import { homedir, tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { verifyReceipt, wavPeakDb, type DuckReceipt } from './sfx-receipt.ts';
 import { checkLastWords, checkLastWordsMp4 } from './sfx-last-word.ts';
+import { isObject, readAs } from '../json-guards.ts';
 
 const lastOnlyAt = process.argv.indexOf('--last-word-only');
 const lastMp4At = process.argv.indexOf('--last-word-mp4');
@@ -53,24 +54,37 @@ const jsonOut = join(tmpdir(), `sfx-gate-${process.pid}.json`);
 execFileSync(earshot, ['--threads', '4', 'critique', mp4, '--out', jsonOut], {
   stdio: ['ignore', 'ignore', 'ignore'],
 });
-const metrics = new Map(
-  (JSON.parse(readFileSync(jsonOut, 'utf8')).metrics as { metric: string; value: number }[]).map(
-    (m) => [m.metric, m.value],
-  ),
-);
-const report = (): {
+const isCritique = (value: unknown): value is { metrics: Record<string, unknown>[] } =>
+  isObject(value) && Array.isArray(value.metrics) && value.metrics.every(isObject);
+const reported = new Map(readAs(jsonOut, isCritique).metrics.map((m) => [m.metric, m.value]));
+// Не конечное число или нет метрики — NaN: любое сравнение с ним ложно, проверка не проходит.
+const metric = (name: string): number => {
+  const value = reported.get(name);
+  return typeof value === 'number' && Number.isFinite(value) ? value : NaN;
+};
+const shown = (name: string, text: (value: number) => string): string =>
+  Number.isNaN(metric(name))
+    ? `нет конечного числа (${JSON.stringify(reported.get(name)) ?? 'метрики нет'})`
+    : text(metric(name));
+type Report = {
   voicePeakDb: number;
   gainDb: number;
   sfxPeakDb: Record<string, number>;
   events: { kind: string; t: number; phraseStart?: number }[];
-} => JSON.parse(readFileSync(`${mp4}.sfx.json`, 'utf8'));
+};
+const isReport = (value: unknown): value is Report =>
+  isObject(value) &&
+  typeof value.voicePeakDb === 'number' &&
+  typeof value.gainDb === 'number' &&
+  isObject(value.sfxPeakDb) &&
+  Object.values(value.sfxPeakDb).every((peak) => typeof peak === 'number') &&
+  Array.isArray(value.events) &&
+  value.events.every((e) => isObject(e) && typeof e.kind === 'string' && typeof e.t === 'number');
+const report = (): Report => readAs(`${mp4}.sfx.json`, isReport);
 const checks: [string, boolean, string][] = [];
 const push = (name: string, ok: boolean, v: string) => checks.push([name, ok, v]);
 
 if (withMusic) {
-  const i = metrics.get('lufs_i')!;
-  const tp = metrics.get('true_peak')!;
-  const music = metrics.get('music_frac') ?? 0;
   let problems = ['нет квитанции (--duck)'];
   let receipt: DuckReceipt | undefined;
   if (duckFile) {
@@ -80,13 +94,25 @@ if (withMusic) {
         mp4,
       ));
     } catch (e) {
-      problems = [`квитанция не читается: ${(e as Error).message}`];
+      problems = [`квитанция не читается: ${e instanceof Error ? e.message : String(e)}`];
     }
   }
   const ok = problems.length === 0 && !!receipt;
-  push('громкость −16 ± 1 LUFS', Math.abs(i + 16) <= 1, `${i} LUFS`);
-  push('true peak ≤ −1,5 dBTP', tp <= -1.5, `${tp} dBTP`);
-  push('музыка слышна ≥ 62 % окон', music >= 0.62, `${Math.round(music * 100)} %`);
+  push(
+    'громкость −16 ± 1 LUFS',
+    Math.abs(metric('lufs_i') + 16) <= 1,
+    shown('lufs_i', (v) => `${v} LUFS`),
+  );
+  push(
+    'true peak ≤ −1,5 dBTP',
+    metric('true_peak') <= -1.5,
+    shown('true_peak', (v) => `${v} dBTP`),
+  );
+  push(
+    'музыка слышна ≥ 62 % окон',
+    metric('music_frac') >= 0.62,
+    shown('music_frac', (v) => `${Math.round(v * 100)} %`),
+  );
   // уровень эффектов — по стемам: шина эффектов уже с реальным sfx-gain и суммой наложенных событий,
   // голос в том же масштабе (мастер-гейн один на всё), поэтому отчётные константы PEAK_DB не нужны
   let sfxMargin = NaN;
@@ -98,8 +124,8 @@ if (withMusic) {
   );
   push(
     'тишина в конце ≤ 1,5 с',
-    (metrics.get('end_silence_s') ?? 0) <= 1.5,
-    `${metrics.get('end_silence_s')} с`,
+    metric('end_silence_s') <= 1.5,
+    shown('end_silence_s', (v) => `${v} с`),
   );
   push(
     'квитанция дака связана с MP4 и стемами, покрывает все слова',
@@ -122,18 +148,18 @@ if (withMusic) {
   const hoverGap = hovers.length ? Math.min(...hovers.map((e) => e.t - e.phraseStart!)) : null;
   push(
     'громкость −16 ± 1 LUFS',
-    Math.abs(metrics.get('lufs_i')! + 16) <= 1,
-    `${metrics.get('lufs_i')} LUFS`,
+    Math.abs(metric('lufs_i') + 16) <= 1,
+    shown('lufs_i', (v) => `${v} LUFS`),
   );
   push(
     'true peak ≤ −1,5 dBTP',
-    metrics.get('true_peak')! <= -1.5,
-    `${metrics.get('true_peak')} dBTP`,
+    metric('true_peak') <= -1.5,
+    shown('true_peak', (v) => `${v} dBTP`),
   );
   push(
     'тишина в конце ≤ 1,5 с',
-    metrics.get('end_silence_s')! <= 1.5,
-    `${metrics.get('end_silence_s')} с`,
+    metric('end_silence_s') <= 1.5,
+    shown('end_silence_s', (v) => `${v} с`),
   );
   push(
     'SFX ≥ 9 дБ под голосом',

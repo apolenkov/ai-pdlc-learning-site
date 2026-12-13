@@ -10,7 +10,7 @@ import { readVideoManifest } from './video-manifest.ts';
 /** Все дорожки субтитров: каждая .vtt/.srt в подкаталогах video/ + дорожки плеера в assets гайдов. */
 const FILM_ROOT = 'video';
 const SITE_VIDEO = 'docs/pages/sdlc-development/guides/assets/video';
-/** Зазор между соседними репликами — тот же, что ставят генераторы: make-vtt.mjs и build-captions.mjs. */
+/** Зазор между соседними репликами — тот же, что ставят генераторы: make-vtt.ts и build-captions.ts. */
 const GAP = 0.02;
 const TIME = /(\d{1,2}):(\d{2}):(\d{2})[.,](\d{3})\s*-->\s*(\d{1,2}):(\d{2}):(\d{2})[.,](\d{3})/u;
 

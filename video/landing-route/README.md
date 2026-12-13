@@ -4,43 +4,43 @@
 
 ## Что внутри
 
-- `film/` — сборка hyperframes 0.8.172 по шаблону «окно страницы» обзорного ролика (`kit/pagewin.*`; `kit/kit.js` — ссылка на файл `landing-overview-sections`, `tools/scene.mjs` копирует его в сцену как файл).
+- `film/` — сборка hyperframes 0.8.172 по шаблону «окно страницы» обзорного ролика (`kit/pagewin.*`; `kit/kit.js` — ссылка на файл `landing-overview-sections`, `tools/scene.ts` копирует его в сцену как файл).
 - `film/assets/page/` — кадр опубликованной главной (public main `08a31ac3`, 1664×2307 CSS × DPR 2; v1 — `16d112d`, 2091) и прямоугольники её частей; оба пишет `film/tools/shoot-page.ts`, он же обновляет блок `R` в `kit/pagewin.js` и высоту страницы в `kit/pagewin.css`. Координат вручную в сценах нет.
-- `film/work/vo-input.md` — текст диктора (5 блоков, 847 знаков); `film/work/scenes/NN.js` — сцены; `compositions/` собирает из них `tools/wrap-scene.mjs`.
+- `film/work/vo-input.md` — текст диктора (5 блоков, 847 знаков); `film/work/scenes/NN.js` — сцены; `compositions/` собирает из них `tools/wrap-scene.ts`.
 - `film/assets/vo/scene-NN.*` — голос Allan, `eleven_v4`, lead 2,0 с у сцены 1; тайминги слов — из синтеза ElevenLabs (with-timestamps). Исходные блоки — `film/assets/vo/`.
-- `landing-route.vtt` — субтитры (`tools/make-vtt.mjs`), `landing-route.chapters.{json,vtt}` — главы по сценам (`tools/make-chapters.mjs`).
-- `landing-route-poster.webp` — постер 1280×720: кадр 0 веб-версии, подпись «● AI PDLC Learning» в нём поднята на 80 px (TASK-923, 23.11): так на 1440 она не уходит под панель плеера. `tools/assemble.sh` пишет кадр 0 без этого сдвига — после пересборки сдвиг повторить.
-- `video-manifest.json` — url и sha256 mp4, мастер, постер и дорожки (`tracks`: субтитры, главы vtt и json) с sha256 и размером; `MEDIA.sha256` — те же файлы и голос сцен. Оба пишет `film/tools/pin-media.mjs`, сверяет `scripts/landing-route-film.test.ts`.
+- `landing-route.vtt` — субтитры (`tools/make-vtt.ts`), `landing-route.chapters.{json,vtt}` — главы по сценам (`tools/make-chapters.ts`).
+- `landing-route-poster.webp` — постер 1280×720: кадр 0 веб-версии, подпись «● AI PDLC Learning» в нём поднята на 80 px (TASK-923, 23.11): так на 1440 она не уходит под панель плеера. `tools/assemble.ts` пишет кадр 0 без этого сдвига — после пересборки сдвиг повторить.
+- `video-manifest.json` — url и sha256 mp4, мастер, постер и дорожки (`tracks`: субтитры, главы vtt и json) с sha256 и размером; `MEDIA.sha256` — те же файлы и голос сцен. Оба пишет `film/tools/pin-media.ts`, сверяет `scripts/landing-route-film.test.ts`.
 
 ## Как собрать
 
 ```sh
 node --experimental-strip-types video/landing-route/film/tools/shoot-page.ts https://apolenkov.github.io/ai-pdlc-learning-site/
-node video/voice-landing.mjs --only=landing-route        # сборка из готового голоса; платный синтез — только с --synthesize (нужен прокси elevenlabs-proxy из Связки ключей)
+node video/voice-landing.ts --only=landing-route        # сборка из готового голоса; платный синтез — только с --synthesize (нужен прокси elevenlabs-proxy из Связки ключей)
 cd video/landing-route/film
-node tools/wrap-scene.mjs && node tools/build-index.mjs .
-node tools/make-vtt.mjs ../landing-route.vtt && node tools/make-chapters.mjs
-for n in 1 2 3 4 5; do node tools/scene.mjs $n check && node tools/scene.mjs $n render || exit 1; done   # кадры для глаз: node tools/scene.mjs N snapshot --at 1,5,9
-sh tools/assemble.sh &&                                   # renders/final/: 1080p, 720p, постер
-  cp ../landing-route-poster.webp renders/final/ &&       # v2: сохранить постер v1, иначе pin-media возьмёт кадр 0 из assemble.sh
-  node tools/pin-media.mjs                                # манифест, MEDIA.sha256, постер рядом с манифестом
+node tools/wrap-scene.ts && node tools/build-index.ts .
+node tools/make-vtt.ts ../landing-route.vtt && node tools/make-chapters.ts
+for n in 1 2 3 4 5; do node tools/scene.ts $n check && node tools/scene.ts $n render || exit 1; done   # кадры для глаз: node tools/scene.ts N snapshot --at 1,5,9
+node tools/assemble.ts &&                                   # renders/final/: 1080p, 720p, постер
+  cp ../landing-route-poster.webp renders/final/ &&       # v2: сохранить постер v1, иначе pin-media возьмёт кадр 0 из assemble.ts
+  node tools/pin-media.ts                                # манифест, MEDIA.sha256, постер рядом с манифестом
 ```
 
-`tools/assemble.sh` склеивает рендеры сцен, дополняет голос каждой сцены тишиной до её длины, нормализует громкость в два прохода (loudnorm −16 LUFS: замер, затем второй проход по замеру; если линейное усиление вывело бы пик за −5,5 dBTP, ffmpeg сам переходит в динамический режим) и ограничивает пик −5,2 dBFS до кодирования AAC. Гейты: каждый рендер сцены — ровно её длительность × 30 кадров; по готовому 720p — число кадров = сумма сцен × 30, дорожки одной длины, декод без ошибок, −16 ± 0,5 LUFS, true peak ≤ −4,5 dBTP. Постер — через `cwebp` (ffmpeg из Homebrew собран без libwebp).
+`tools/assemble.ts` склеивает рендеры сцен, дополняет голос каждой сцены тишиной до её длины, нормализует громкость в два прохода (loudnorm −16 LUFS: замер, затем второй проход по замеру; если линейное усиление вывело бы пик за −5,5 dBTP, ffmpeg сам переходит в динамический режим) и ограничивает пик −5,2 dBFS до кодирования AAC. Гейты: каждый рендер сцены — ровно её длительность × 30 кадров; по готовому 720p — число кадров = сумма сцен × 30, дорожки одной длины, декод без ошибок, −16 ± 0,5 LUFS, true peak ≤ −4,5 dBTP. Постер — через `cwebp` (ffmpeg из Homebrew собран без libwebp).
 
 ## Проверки v2
 
 - Кадр снят `tools/shoot-page.ts` с публичной главной 30.11; точки камеры сцен сдвинуты на смещение своих разделов (полоса PDLC +212, «Намерение и план» +237, «Анализ» +236, «Справка» +215).
 - Сцена 01: выноска «До результата» над правым краем заголовка: справа в шапке теперь плеер, под заголовком — описание; «Один маршрут» гаснет до её появления. Сцена 02: кольцо «Практикум» на `ctas[4]` (`ctas[3]` — «Карта зрелости» этапа 04); «В работе» отмечает узлы этапов 03, 05–07, а не ссылки «Карта зрелости →». Сцена 04: кольца на обеих карточках раздела «02 · Анализ»; выноска первой карточки — «Ступени зрелости», по названию карточки «Ступени зрелости анализа» (голос v1 называет её картой зрелости анализа).
-- `hyperframes check` пяти сцен — 0 ошибок и предупреждений; `assemble.sh`: 2118 кадров, 70,6 с, −16,2 LUFS, true peak −5,42 dBTP.
+- `hyperframes check` пяти сцен — 0 ошибок и предупреждений; `assemble.ts`: 2118 кадров, 70,6 с, −16,2 LUFS, true peak −5,42 dBTP.
 - Выноски одной сцены не видны одновременно: следующая появляется, когда предыдущая уже погасла (гаснет 0,3 с после `until`); это проверяет тест `scripts/landing-route-film.test.ts`.
-- Субтитры, главы, голос и постер побайтно совпадают с v1 (постер v1 перед `tools/pin-media.mjs` скопирован в `film/renders/final/`, иначе его заменит кадр 0 из `assemble.sh`); кадры пяти сцен сверены с v1 на одинаковых таймкодах.
+- Субтитры, главы, голос и постер побайтно совпадают с v1 (постер v1 перед `tools/pin-media.ts` скопирован в `film/renders/final/`, иначе его заменит кадр 0 из `assemble.ts`); кадры пяти сцен сверены с v1 на одинаковых таймкодах.
 
 ## Проверки v1
 
 - `hyperframes check` пяти сцен на реальных таймингах — PASS; переходы прожектора заканчиваются до конца сцены (ревью Codex).
 - Общий план карты (сцены 1, 2, 5) — камера Y 330: верх кадра под шапкой, строка заголовка не режется.
-- Субтитры — 17 реплик, каждая 1–7 с: по «:»/«;» режется только предложение длиннее 62 знаков (`tools/make-vtt.mjs`).
+- Субтитры — 17 реплик, каждая 1–7 с: по «:»/«;» режется только предложение длиннее 62 знаков (`tools/make-vtt.ts`).
 - Кадры стыков сцен и всех выносок — просмотрены; выноска «Карта PDLC» убрана (под ссылкой закрывала заголовок, справа указывала бы на «Справку»), у ссылки осталось кольцо.
 - whisper по готовому ролику совпадает с текстом диктора; фраза «Курсы есть у первых двух этапов» на длинном прогоне пропущена распознаванием, отдельный прогон сцены 2 её находит.
 - Нет CustomDev, команды развития и аудита — тест `scripts/landing-route-film.test.ts`.

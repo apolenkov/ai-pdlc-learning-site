@@ -1,5 +1,5 @@
 /* Помощники сцен ролика «Команда развития» (подробно, R11-T-long). Детерминированно: только S.tl, без Math.random/Date.
-   Team.use(L) — L от Long.begin(). Каждое появление пишет звуковую метку в window.__CUES[сцена] (читает tools/make-sfx.mjs). */
+   Team.use(L) — L от Long.begin(). Каждое появление пишет звуковую метку в window.__CUES[сцена] (читает tools/make-sfx.ts). */
 window.Team = (function () {
   const NS = "http://www.w3.org/2000/svg";
   function use(L) {

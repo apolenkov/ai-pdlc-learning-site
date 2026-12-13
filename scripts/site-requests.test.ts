@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
 import { FORBIDDEN_TEXT, publishedTextProblems } from './published-text.ts';
+import { gateSteps } from '../.lefthook/pre-push/local-checks.ts';
 import { fileRequests, MEDIA_RELEASE, outsideRequests } from './site-requests.ts';
 
 // Synthetic hosts only: the guard is about the shape of a request, not about a real address.
@@ -278,12 +279,13 @@ await test('tracked film sources are checked for names, with the file at its def
   assert.match(renamed.stderr, /no tracked text files/u);
 });
 
-await test('the pre-push hook checks the built site and every tracked file for names', async () => {
-  const hook = await readFile(
-    join(import.meta.dirname, '../.lefthook/pre-push/local-checks.sh'),
-    'utf8',
-  );
-  assert.match(hook, /check-published-site\.ts "\$\{PAGES_OUTPUT_DIR:-dist\/site\}" \.$/mu);
+await test('the pre-push hook checks the built site and every tracked file for names', () => {
+  const check = (output?: string) =>
+    gateSteps('o', 'u', output)
+      .map((step) => step.argv.join(' '))
+      .find((line) => line.includes('check-published-site.ts'));
+  assert.match(check() ?? '', /check-published-site\.ts dist\/site \.$/u);
+  assert.match(check('built') ?? '', /check-published-site\.ts built \.$/u);
 });
 
 await test('the old request-check command fails instead of passing without looking', () => {

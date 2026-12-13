@@ -3,6 +3,7 @@
 // квитанция — не доказательство: она обязана быть связана с текущим MP4 и стемами и покрывать все слова alignment.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { hasCharacters, readAs } from '../json-guards.ts';
 
 export interface FileRef {
   path: string;
@@ -92,12 +93,8 @@ const median = (v: number[]): number => {
   return s.length % 2 ? s[(s.length - 1) / 2]! : (s[s.length / 2 - 1]! + s[s.length / 2]!) / 2;
 };
 
-/** Проверка квитанции против файла ролика. Пустой список проблем — квитанция принята. */
-export function verifyReceipt(raw: unknown, mp4: string): { problems: string[]; r?: DuckReceipt } {
-  const r = raw as Partial<DuckReceipt> | null;
-  const bad: string[] = [];
-  if (!r || typeof r !== 'object') return { problems: ['квитанция не объект'] };
-
+/** Замеры по словам и пропуски: числа конечны и сходятся между собой и с числом слов alignment. */
+function checkWords(r: Draft, bad: string[]): void {
   if (!Array.isArray(r.perWord) || r.perWord.length === 0) bad.push('нет замеров по словам');
   const per = Array.isArray(r.perWord) ? r.perWord : [];
   const skipped = Array.isArray(r.skipped) ? r.skipped : [];
@@ -115,34 +112,43 @@ export function verifyReceipt(raw: unknown, mp4: string): { problems: string[]; 
     )
       bad.push('min/median/max не совпадают с замерами по словам');
   }
+  checkSkipped(skipped, bad);
+  if (!fin(r.alignmentWords) || r.alignmentWords <= 0) bad.push('нет числа слов alignment');
+  else if (per.length + skipped.length !== r.alignmentWords)
+    bad.push(
+      `замеров ${per.length} + пропусков ${skipped.length} ≠ слов alignment ${r.alignmentWords}`,
+    );
+}
+
+/** Пропуск назван словом, временем и причиной; значимое слово пропускается только в тишине музыки. */
+function checkSkipped(skipped: SkippedWord[], bad: string[]): void {
   for (const s of skipped) {
     if (typeof s?.word !== 'string' || !fin(s.t0) || !fin(s.t1) || !s.reason)
       bad.push('пропуск без слова, времени или причины');
     else if (/[\p{L}\p{N}]/u.test(s.word) && s.reason !== MUSIC_SILENT)
       bad.push(`слово «${s.word}» не измерено (${s.reason})`);
   }
-  if (!fin(r.alignmentWords) || r.alignmentWords <= 0) bad.push('нет числа слов alignment');
-  else if (per.length + skipped.length !== r.alignmentWords)
-    bad.push(
-      `замеров ${per.length} + пропусков ${skipped.length} ≠ слов alignment ${r.alignmentWords}`,
-    );
+}
 
-  // alignment: файлы на месте, хеши те же, токенов столько, сколько заявлено
+/** alignment: файлы на месте, хеши те же, токенов столько, сколько заявлено. */
+function checkAlignment(r: Draft, bad: string[]): void {
   const al = Array.isArray(r.alignment) ? r.alignment : [];
   if (!al.length) bad.push('не указаны файлы alignment');
   let tokens = 0;
   for (const f of al) {
     try {
       if (sha256File(f.path) !== f.sha256) bad.push(`alignment ${f.path}: хеш не совпал`);
-      tokens += countTokens(JSON.parse(readFileSync(f.path, 'utf8')));
+      tokens += countTokens(readAs(f.path, hasCharacters));
     } catch {
       bad.push(`alignment ${f?.path}: не читается`);
     }
   }
   if (al.length && tokens !== r.alignmentWords)
     bad.push(`в файлах alignment ${tokens} слов, в квитанции ${r.alignmentWords}`);
+}
 
-  // связь с текущим роликом и стемами
+/** Связь с текущим роликом и стемами. */
+function checkLinks(r: Draft, mp4: string, bad: string[]): void {
   const same = (ref: FileRef | undefined, label: string) => {
     try {
       if (!ref || sha256File(ref.path) !== ref.sha256) bad.push(`${label}: хеш не совпал с файлом`);
@@ -155,6 +161,19 @@ export function verifyReceipt(raw: unknown, mp4: string): { problems: string[]; 
     if (r.mp4.sha256 !== sha256File(mp4)) bad.push('квитанция снята с другого MP4');
   }
   for (const k of STEM_KEYS) same(r.stems?.[k], `стем ${k}`);
+}
 
-  return { problems: bad, r: r as DuckReceipt };
+type Draft = Partial<DuckReceipt>;
+// Поля черновика не считаются проверенными: каждое проверяют функции выше.
+const isDraft = (value: unknown): value is Draft => typeof value === 'object' && value !== null;
+const isVerified = (r: Draft, bad: string[]): r is DuckReceipt => bad.length === 0;
+
+/** Проверка квитанции против файла ролика. Пустой список проблем — квитанция принята. */
+export function verifyReceipt(raw: unknown, mp4: string): { problems: string[]; r?: DuckReceipt } {
+  if (!isDraft(raw)) return { problems: ['квитанция не объект'] };
+  const bad: string[] = [];
+  checkWords(raw, bad);
+  checkAlignment(raw, bad);
+  checkLinks(raw, mp4, bad);
+  return isVerified(raw, bad) ? { problems: bad, r: raw } : { problems: bad };
 }
