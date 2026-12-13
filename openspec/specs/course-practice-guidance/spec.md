@@ -1,4 +1,4 @@
-# course-december-2026-guidance Specification
+# course-practice-guidance Specification
 
 ## Purpose
 
