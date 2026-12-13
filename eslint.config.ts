@@ -11,19 +11,6 @@ export default defineConfig([
     '.worktrees/**',
     '.scratch/**',
     'output/**',
-    // Film scripts that were TypeScript before the film tools moved to it and were never linted.
-    'video/_shared/tools/mix-ducked.ts',
-    'video/_shared/tools/sfx-gate.ts',
-    'video/_shared/tools/sfx-last-word.ts',
-    'video/_shared/tools/sfx-mix.ts',
-    'video/_shared/tools/sfx-receipt.ts',
-    'video/_shared/variants/et-film-long/mix-ducked.ts',
-    'video/{et-film-long,landing-overview-long2}/film/mix-ducked.ts',
-    'video/block-p4/film/mockups/build.ts',
-    'video/block-p4/film/mockups/check-source.ts',
-    'video/landing-pdlc/film/tools/build-scenes.ts',
-    'video/landing-route/pilot-en/capture.ts',
-    'video/landing-route/film/tools/shoot-page.ts',
   ]),
   {
     files: [

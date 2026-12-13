@@ -16,6 +16,7 @@ import { homedir, tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { verifyReceipt, wavPeakDb, type DuckReceipt } from './sfx-receipt.ts';
 import { checkLastWords, checkLastWordsMp4 } from './sfx-last-word.ts';
+import { isObject, readAs } from '../json-guards.ts';
 
 const lastOnlyAt = process.argv.indexOf('--last-word-only');
 const lastMp4At = process.argv.indexOf('--last-word-mp4');
@@ -53,17 +54,31 @@ const jsonOut = join(tmpdir(), `sfx-gate-${process.pid}.json`);
 execFileSync(earshot, ['--threads', '4', 'critique', mp4, '--out', jsonOut], {
   stdio: ['ignore', 'ignore', 'ignore'],
 });
+const isCritique = (value: unknown): value is { metrics: unknown[] } =>
+  isObject(value) && Array.isArray(value.metrics);
+// Метрика без числа не попадает в список: проверка по ней не проходит.
 const metrics = new Map(
-  (JSON.parse(readFileSync(jsonOut, 'utf8')).metrics as { metric: string; value: number }[]).map(
-    (m) => [m.metric, m.value],
+  readAs(jsonOut, isCritique).metrics.flatMap((m): [string, number][] =>
+    isObject(m) && typeof m.metric === 'string' && typeof m.value === 'number'
+      ? [[m.metric, m.value]]
+      : [],
   ),
 );
-const report = (): {
+type Report = {
   voicePeakDb: number;
   gainDb: number;
   sfxPeakDb: Record<string, number>;
   events: { kind: string; t: number; phraseStart?: number }[];
-} => JSON.parse(readFileSync(`${mp4}.sfx.json`, 'utf8'));
+};
+const isReport = (value: unknown): value is Report =>
+  isObject(value) &&
+  typeof value.voicePeakDb === 'number' &&
+  typeof value.gainDb === 'number' &&
+  isObject(value.sfxPeakDb) &&
+  Object.values(value.sfxPeakDb).every((peak) => typeof peak === 'number') &&
+  Array.isArray(value.events) &&
+  value.events.every((e) => isObject(e) && typeof e.kind === 'string' && typeof e.t === 'number');
+const report = (): Report => readAs(`${mp4}.sfx.json`, isReport);
 const checks: [string, boolean, string][] = [];
 const push = (name: string, ok: boolean, v: string) => checks.push([name, ok, v]);
 
@@ -80,7 +95,7 @@ if (withMusic) {
         mp4,
       ));
     } catch (e) {
-      problems = [`квитанция не читается: ${(e as Error).message}`];
+      problems = [`квитанция не читается: ${e instanceof Error ? e.message : String(e)}`];
     }
   }
   const ok = problems.length === 0 && !!receipt;

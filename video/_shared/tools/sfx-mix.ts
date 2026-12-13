@@ -14,7 +14,7 @@
 //   --stems <каталог>    сохранить стемы (voice/music/music-ducked/sfx) — доказательства и замер дака
 // Без музыки путь прежний: −16 LUFS, alimiter, потолок снижается, пока true peak в допуске.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -26,6 +26,7 @@ import {
   type SfxFileConfig,
   type SfxKind,
 } from './sfx-plan.ts';
+import { isAlignment, isObject, isStrings, parseAs, readAs } from '../json-guards.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const SFX = resolve(here, '../sfx');
@@ -95,9 +96,18 @@ const flatAttackMs = num('--duck-flat-attack', 5);
 const flatReleaseMs = num('--duck-flat-release', 60);
 const targetLufs = num('--lufs', TARGET_LUFS);
 const targetTp = num('--tp', -1.5);
-let stemsDir = flag('--stems', '') ? resolve(flag('--stems', '')) : '';
+const stemsDir = flag('--stems', '') ? resolve(flag('--stems', '')) : '';
 
-const json = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T;
+const isPairs = (value: unknown): boolean =>
+  value === undefined || (Array.isArray(value) && value.every((pair) => Array.isArray(pair)));
+const isSfxConfig = (value: unknown): value is SfxFileConfig =>
+  isObject(value) &&
+  isPairs(value.hover) &&
+  (value.sub === undefined || Array.isArray(value.sub)) &&
+  (value.events === undefined || (Array.isArray(value.events) && value.events.every(isObject)));
+const isScenes = (value: unknown): value is SceneEntry[] =>
+  Array.isArray(value) &&
+  value.every((scene) => isObject(scene) && typeof scene.duration === 'number');
 const ff = (args: string[]) =>
   execFileSync('ffmpeg', ['-v', 'error', '-y', ...args], {
     stdio: ['ignore', 'inherit', 'inherit'],
@@ -105,15 +115,15 @@ const ff = (args: string[]) =>
 // ffmpeg пишет измерения в stderr
 const ffLog = (args: string[]): string =>
   spawnSync('ffmpeg', ['-hide_banner', ...args], { encoding: 'utf8' }).stderr;
-const cfg = json<SfxFileConfig>(join(film, 'sfx.json'));
-const scenes = json<SceneEntry[]>(join(film, 'scenes.json'));
+const cfg = readAs(join(film, 'sfx.json'), isSfxConfig);
+const scenes = readAs(join(film, 'scenes.json'), isScenes);
 const timed = timelineScenes(scenes);
 const plan = hoverByScene(scenes, cfg);
 const emptyAlign: Alignment = { characters: [], character_start_times_seconds: [] };
 const alignment = (n: number | string): Alignment => {
   for (const base of [`scene-${n}`, `scene-${String(n).padStart(2, '0')}`]) {
     const path = join(film, `assets/vo/${base}.alignment.json`);
-    if (existsSync(path)) return json<Alignment>(path);
+    if (existsSync(path)) return readAs(path, isAlignment);
   }
   throw new Error(`sfx-mix: нет alignment для сцены ${n}`);
 };
@@ -275,10 +285,11 @@ if (!music) {
   ]);
   writeFileSync(`${out}.loudnorm-pass1.log`, l1);
   if (!l1.includes('{')) throw new Error(`loudnorm проход 1 без замера:\n${l1.slice(-1500)}`);
-  const measured = JSON.parse(l1.slice(l1.indexOf('{'), l1.lastIndexOf('}') + 1)) as Record<
-    string,
-    string
-  >;
+  const measured = parseAs(
+    l1.slice(l1.indexOf('{'), l1.lastIndexOf('}') + 1),
+    isStrings,
+    'замер loudnorm',
+  );
   writeFileSync(`${out}.loudnorm.json`, JSON.stringify(measured, null, 1) + '\n');
   gain = targetLufs - Number(measured.input_i);
   const ln =
@@ -289,7 +300,7 @@ if (!music) {
   // Остаток срезаем алимитером (не глобальным тримом: трим уводит I ниже цели), повторяя экспорт,
   // пока MP4 не уложится в TP (как в пути без музыки).
   let ceilDb = targetTp;
-  let outTp = Infinity;
+  let outTp: number;
   for (let tries = 0; ; tries++) {
     const lim = `alimiter=limit=${(10 ** (ceilDb / 20)).toFixed(6)}:level=disabled`;
     ff([
@@ -344,9 +355,7 @@ if (!music) {
   };
 }
 
-const sfxPeaks = Object.fromEntries(
-  (Object.keys(PEAK_DB) as SfxKind[]).map((k) => [k, PEAK_DB[k]]),
-);
+const sfxPeaks = { ...PEAK_DB };
 writeFileSync(
   `${out}.sfx.json`,
   JSON.stringify(

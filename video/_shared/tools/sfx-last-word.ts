@@ -1,7 +1,8 @@
 // Проверка последнего слова в исходной озвучке и конечном AAC.
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { isObject, isTimedAlignment, readAs } from '../json-guards.ts';
 
 export interface LastWordResult {
   scene: string;
@@ -25,6 +26,13 @@ type Alignment = {
   character_start_times_seconds: number[];
   character_end_times_seconds: number[];
 };
+
+const isScene = (value: unknown): value is Scene =>
+  isObject(value) &&
+  (value.duration === undefined || typeof value.duration === 'number') &&
+  (value.n === undefined || typeof value.n === 'string' || typeof value.n === 'number') &&
+  (value.audio === undefined || value.audio === null || typeof value.audio === 'string');
+const isScenes = (value: unknown): value is Scene[] => Array.isArray(value) && value.every(isScene);
 
 const lastWord = (a: Alignment): { word: string; t0: number; t1: number } | undefined => {
   const tokens: { word: string; t0: number; t1: number }[] = [];
@@ -55,7 +63,7 @@ const lastWord = (a: Alignment): { word: string; t0: number; t1: number } | unde
 
 export const checkLastWords = (film: string): LastWordResult[] => {
   const dir = resolve(film);
-  const scenes = JSON.parse(readFileSync(join(dir, 'scenes.json'), 'utf8')) as Scene[];
+  const scenes = readAs(join(dir, 'scenes.json'), isScenes);
   const results: LastWordResult[] = [];
   for (const scene of scenes) {
     if (!scene.audio) continue;
@@ -77,7 +85,7 @@ export const checkLastWords = (film: string): LastWordResult[] => {
       continue;
     }
     try {
-      const token = lastWord(JSON.parse(readFileSync(alignment, 'utf8')) as Alignment);
+      const token = lastWord(readAs(alignment, isTimedAlignment));
       if (!token || token.t1 <= token.t0) throw new Error('last word alignment invalid');
       const audioDuration = scene.audioDuration;
       if (
@@ -136,9 +144,77 @@ export const checkLastWords = (film: string): LastWordResult[] => {
   return results;
 };
 
+/** Последнее слово одной сцены в конечном AAC; окно задаёт исходный голос. */
+const finalTail = (
+  alignment: string,
+  audio: string,
+  pcm: Buffer,
+  { scene, start }: { scene: string; start: number },
+): LastWordResult => {
+  const unknown = { scene, word: '', t0: start, t1: start, peakDbfs: null };
+  try {
+    const token = lastWord(readAs(alignment, isTimedAlignment));
+    if (!token || token.t1 <= token.t0) throw new Error('last word alignment invalid');
+    // TTS stretches final punctuation/letters into silence. Anchor the window to the
+    // source voice, never to the AAC under test: a cut AAC must still fail.
+    const voice = execFileSync(
+      'ffmpeg',
+      [
+        '-v',
+        'error',
+        '-i',
+        audio,
+        '-ss',
+        String(token.t0),
+        '-t',
+        String(token.t1 - token.t0),
+        '-ac',
+        '1',
+        '-ar',
+        '48000',
+        '-f',
+        'f32le',
+        '-',
+      ],
+      { maxBuffer: 128 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] },
+    );
+    let last = voice.length / 4 - 1;
+    while (last >= 0 && Math.abs(voice.readFloatLE(last * 4)) <= 0.01) last--;
+    if (last < 0) {
+      return {
+        scene,
+        ...token,
+        t0: start + token.t0,
+        t1: start + token.t1,
+        peakDbfs: null,
+        status: 'FAIL',
+        reason: 'last word silent in source voice',
+      };
+    }
+    const wordEnd = token.t0 + (last + 1) / 48000;
+    const windowStart = start + Math.max(token.t0, wordEnd - 0.3);
+    const from = Math.max(0, Math.floor(windowStart * 48000));
+    const to = Math.min(pcm.length / 4, Math.ceil((start + wordEnd) * 48000));
+    let peak = 0;
+    for (let i = from; i < to; i++) peak = Math.max(peak, Math.abs(pcm.readFloatLE(i * 4)));
+    const peakDbfs = Number((20 * Math.log10(Math.max(peak, 1e-12))).toFixed(2));
+    return {
+      scene,
+      word: token.word,
+      t0: windowStart,
+      t1: start + wordEnd,
+      peakDbfs,
+      status: from < to && peakDbfs > -40 ? 'PASS' : 'FAIL',
+      ...(from >= to ? { reason: 'last word outside final AAC' } : {}),
+    };
+  } catch (error) {
+    return { ...unknown, status: 'UNKNOWN', reason: String(error) };
+  }
+};
+
 export const checkLastWordsMp4 = (film: string, mp4: string): LastWordResult[] => {
   const dir = resolve(film);
-  const scenes = JSON.parse(readFileSync(join(dir, 'scenes.json'), 'utf8')) as Scene[];
+  const scenes = readAs(join(dir, 'scenes.json'), isScenes);
   const pcm = execFileSync(
     'ffmpeg',
     [
@@ -158,7 +234,6 @@ export const checkLastWordsMp4 = (film: string, mp4: string): LastWordResult[] =
     ],
     { maxBuffer: 128 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] },
   );
-  const samples = pcm.length / 4;
   const results: LastWordResult[] = [];
   let start = 0;
   for (const scene of scenes) {
@@ -181,74 +256,7 @@ export const checkLastWordsMp4 = (film: string, mp4: string): LastWordResult[] =
           reason: 'alignment missing',
         });
       } else {
-        try {
-          const token = lastWord(JSON.parse(readFileSync(alignment, 'utf8')) as Alignment);
-          if (!token || token.t1 <= token.t0) throw new Error('last word alignment invalid');
-          // TTS stretches final punctuation/letters into silence. Anchor the window to the
-          // source voice, never to the AAC under test: a cut AAC must still fail.
-          const voice = execFileSync(
-            'ffmpeg',
-            [
-              '-v',
-              'error',
-              '-i',
-              resolve(dir, scene.audio),
-              '-ss',
-              String(token.t0),
-              '-t',
-              String(token.t1 - token.t0),
-              '-ac',
-              '1',
-              '-ar',
-              '48000',
-              '-f',
-              'f32le',
-              '-',
-            ],
-            { maxBuffer: 128 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] },
-          );
-          let last = voice.length / 4 - 1;
-          while (last >= 0 && Math.abs(voice.readFloatLE(last * 4)) <= 0.01) last--;
-          if (last < 0) {
-            results.push({
-              scene: id,
-              ...token,
-              t0: start + token.t0,
-              t1: start + token.t1,
-              peakDbfs: null,
-              status: 'FAIL',
-              reason: 'last word silent in source voice',
-            });
-            start += scene.duration;
-            continue;
-          }
-          const wordEnd = token.t0 + (last + 1) / 48000;
-          const windowStart = start + Math.max(token.t0, wordEnd - 0.3);
-          const from = Math.max(0, Math.floor(windowStart * 48000));
-          const to = Math.min(samples, Math.ceil((start + wordEnd) * 48000));
-          let peak = 0;
-          for (let i = from; i < to; i++) peak = Math.max(peak, Math.abs(pcm.readFloatLE(i * 4)));
-          const peakDbfs = Number((20 * Math.log10(Math.max(peak, 1e-12))).toFixed(2));
-          results.push({
-            scene: id,
-            word: token.word,
-            t0: windowStart,
-            t1: start + wordEnd,
-            peakDbfs,
-            status: from < to && peakDbfs > -40 ? 'PASS' : 'FAIL',
-            ...(from >= to ? { reason: 'last word outside final AAC' } : {}),
-          });
-        } catch (error) {
-          results.push({
-            scene: id,
-            word: '',
-            t0: start,
-            t1: start,
-            peakDbfs: null,
-            status: 'UNKNOWN',
-            reason: String(error),
-          });
-        }
+        results.push(finalTail(alignment, resolve(dir, scene.audio), pcm, { scene: id, start }));
       }
     }
     start += scene.duration;

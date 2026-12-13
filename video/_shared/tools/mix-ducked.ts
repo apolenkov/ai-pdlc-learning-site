@@ -11,6 +11,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { isStrings, parseAs } from '../json-guards.ts';
 
 const TARGET_LUFS = -16;
 const FLAT = 'acompressor=threshold=0.003:ratio=20:attack=5:release=60:makeup=1:knee=1';
@@ -20,8 +21,7 @@ const attackAt = argv.indexOf('--duck-attack');
 const attackMs = attackAt < 0 ? 150 : Number(argv[attackAt + 1]);
 if (!Number.isFinite(attackMs) || attackMs < 1 || attackMs > 1000)
   throw new Error('--duck-attack must be between 1 and 1000 ms');
-const DUCK =
-  `sidechaincompress=threshold=0.000976563:ratio=1.5:attack=${attackMs}:release=300:makeup=1:level_sc=2.18`;
+const DUCK = `sidechaincompress=threshold=0.000976563:ratio=1.5:attack=${attackMs}:release=300:makeup=1:level_sc=2.18`;
 const tpAt = argv.indexOf('--tp');
 const TARGET_TP = tpAt < 0 ? -1.5 : Number(argv[tpAt + 1]);
 if (!Number.isFinite(TARGET_TP) || TARGET_TP >= 0)
@@ -100,7 +100,7 @@ const l1 = ffLog([
   '-',
 ]);
 if (!l1.includes('{')) throw new Error(`loudnorm проход 1 без замера:\n${l1.slice(-1500)}`);
-const m = JSON.parse(l1.slice(l1.indexOf('{'), l1.lastIndexOf('}') + 1)) as Record<string, string>;
+const m = parseAs(l1.slice(l1.indexOf('{'), l1.lastIndexOf('}') + 1), isStrings, 'замер loudnorm');
 const pass2 =
   `${ln}:linear=true:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:` +
   `measured_thresh=${m.input_thresh}:offset=${m.target_offset}:print_format=summary`;
@@ -119,7 +119,7 @@ const truePeak = (file: string): number => {
   return Number([...r.matchAll(/Peak:\s+(-?[\d.]+) dBFS/g)].at(-1)![1]);
 };
 let ceilDb = TARGET_TP;
-let finalTp = Infinity;
+let finalTp: number;
 for (let tries = 0; ; tries++) {
   const lim = `alimiter=limit=${(10 ** (ceilDb / 20)).toFixed(6)}:level=disabled`;
   ffmpeg([
