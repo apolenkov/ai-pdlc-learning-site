@@ -67,9 +67,9 @@ checks on every pull request ──► GitHub Pages, published from main only
 ## How this project was made
 
 Records marked as accepted by the owner of the repository include:
-[all learning material is open](docs/decisions/2026-10-10-open-learning-public-boundary.md),
-[the course teaches when to call in an architect](docs/decisions/2026-10-16-architect-review-by-signal.md),
-[help pages are built here](docs/decisions/2026-11-24-help-reference-in-course.md).
+[all learning material is open](docs/decisions/open-learning-public-boundary.md),
+[the course teaches when to call in an architect](docs/decisions/architect-review-by-signal.md),
+[help pages are built here](docs/decisions/help-reference-in-course.md).
 Coding agents write code and documents with the author: at `1515650`
 (2026-12-08), 52 of 86 commits carry a Claude co-author trailer. A trailer shows
 participation, not a share of the code.
@@ -193,9 +193,9 @@ npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning-site/
 ### Как сделан проект
 
 Среди записей, помеченных как принятые владельцем репозитория:
-[весь учебный материал открыт](docs/decisions/2026-10-10-open-learning-public-boundary.md),
-[курс учит, когда звать архитектора](docs/decisions/2026-10-16-architect-review-by-signal.md),
-[справочные страницы собираются здесь](docs/decisions/2026-11-24-help-reference-in-course.md).
+[весь учебный материал открыт](docs/decisions/open-learning-public-boundary.md),
+[курс учит, когда звать архитектора](docs/decisions/architect-review-by-signal.md),
+[справочные страницы собираются здесь](docs/decisions/help-reference-in-course.md).
 Код и документы ИИ-агенты пишут вместе с автором: на `1515650` (2026-12-08)
 трейлер соавтора Claude есть у 52 из 86 коммитов. Трейлер показывает участие, а
 не долю кода.

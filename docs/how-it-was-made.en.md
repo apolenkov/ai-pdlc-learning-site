@@ -19,7 +19,7 @@ pull requests, so it does not show who reviewed what. Some change records list a
 
 Decisions are recorded in [docs/decisions/](decisions/). Three changed the direction of the project:
 
-- [2026-10-10](decisions/2026-10-10-open-learning-public-boundary.md), accepted by the owner: all
+- [2026-10-10](decisions/open-learning-public-boundary.md), accepted by the owner: all
   learning material is open and team material stays in a private repository. This repository follows from it.
   Its public history starts on 2026-11-23 with one commit of 5,193 files (`996bc80`); the earlier history
   lives in private repositories and is not public.
@@ -27,7 +27,7 @@ Decisions are recorded in [docs/decisions/](decisions/). Three changed the direc
   fails the CI run. On 20 and 27 October 2026, in GitLab before this repository was public, they moved from CI to
   a local pre-push hook. On 2026-12-06 they came back to CI as GitHub Actions workflows, because the hook does not run for a web-editor edit,
   a fork or `git push --no-verify`.
-- [2026-11-24](decisions/2026-11-24-help-reference-in-course.md), accepted by the owner: the help pages
+- [2026-11-24](decisions/help-reference-in-course.md), accepted by the owner: the help pages
   (roles and glossary) are generated in this repository, not in a private one.
 
 What did not go well. The first 19 commits on `main` (2026-11-23 and 2026-11-24) were pushed straight to
