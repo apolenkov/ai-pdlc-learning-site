@@ -2,8 +2,8 @@
   "format": 1,
   "purpose": "R2 two-tail plan (t2/t4) and the only two authorized cue END trims; fail-closed producer guard config; facts recomputed in W3b (TASK-685) for the re-voiced narration; headSeconds = authored 0.1 s film head before the first scene (TASK-685: the strict position validator forbids lag 0, so the first replica must not start at 0; declared before render, never fitted)",
   "provenance": [
-    "W3b TASK-685: new narration assets/vo-v3/block-{0,0b,1..6} (eleven_v4, vo-normalize), block 0m unchanged",
-    "previousHtmlAudioDuration/previousDecodedDuration: ffmpeg-decoded 48000 Hz sample span of vo-v3 block (no browser probe in W3b); ffprobe format duration within clock.indexDurationRoundingSeconds",
+    "W3b TASK-685: new narration assets/vo/block-{0,0b,1..6} (eleven_v4, vo-normalize), block 0m unchanged",
+    "previousHtmlAudioDuration/previousDecodedDuration: ffmpeg-decoded 48000 Hz sample span of vo block (no browser probe in W3b); ffprobe format duration within clock.indexDurationRoundingSeconds",
     "previousConservativeEnd: previousSceneStart + max(ffprobe, alignment end, rounded index duration)",
     "previousReadDeadline: previous cue start + wordCount/3 + 1 s",
     "previousCue: last cue of the previous scene as built by tools/build-captions.mjs before the trim",

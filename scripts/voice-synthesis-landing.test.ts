@@ -222,7 +222,7 @@ await test('voice-landing --help and --selftest need no voice-over', async () =>
 await test('voice-landing checks restored sources first, --synthesize does not skip it', async () => {
   const ws = await workspace();
   await writeLandingFilm(ws, 'landing-route', [{ id: '1', text: 'Первый блок.', v3: false }]);
-  await writeManifest(ws, 'landing-route', 'vo-v3/block-1.mp3');
+  await writeManifest(ws, 'landing-route', 'vo/block-1.mp3');
   const before = await snapshot(ws.video);
   const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-route', '--synthesize']);
   await assertRefusedWithoutWrites(ws, result, before, 'video:fetch-sources');

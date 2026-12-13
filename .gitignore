@@ -34,7 +34,7 @@ dist/
 /video/*/film/assets/vo*/**
 !/video/*/film/assets/vo*/**/
 !/video/*/film/assets/vo*/**/*.alignment.json
-/video/landing-*/film/assets/vo-v3/raw/
+/video/landing-*/film/assets/vo/raw/
 
 # Shared film files live once in video/_shared; `npm run video:prepare` materializes copies.
 # Do not commit a per-film copy: video/_shared/dedupe.mjs fails when one returns.

@@ -7,7 +7,7 @@
 над длинной репликой в исходной таблице. Длительность по итоговому голосу — 81,1 с.
 
 ```text
-storyboard.md → voice → assets/vo-v3 (исходный голос)
+storyboard.md → voice → assets/vo (исходный голос)
                        ↓ build-vo (паузы и выравнивание)
                  assets/vo + scenes.json
                        ├→ build-scenes → compositions → build-index → index.html
@@ -54,7 +54,7 @@ npm run check
 При изменении речи заново озвучить только изменённые блоки, затем пересобрать:
 
 ```sh
-ELEVENLABS_PREPROXY=socks5h://127.0.0.1:1280 node tools/voice.mjs assets/vo-v3 7,8
+ELEVENLABS_PREPROXY=socks5h://127.0.0.1:1280 node tools/voice.mjs assets/vo 7,8
 ```
 
 Из корня репозитория: `node video/_shared/sync.mjs --check`, `npm test`,

@@ -259,7 +259,7 @@ await test('sources: any block with a sources-manifest is fetched into its own f
     'block-0a': { 'rec/clip.mp4': 'recording' },
     'block-0': {
       'vo/scene-0.mp3': 'voice',
-      'vo-v3/raw/block-0.mp3': 'raw voice',
+      'vo/raw/block-0.mp3': 'raw voice',
       'rec/clip.mp4': 'other recording',
     },
   } as const;
@@ -317,7 +317,6 @@ await test('sources: any block with a sources-manifest is fetched into its own f
     '-C',
     join(root, 'pkg-block-0'),
     'vo',
-    'vo-v3',
     'rec',
     'extra',
   ]);
@@ -382,14 +381,14 @@ await test('the block-0 sources manifest matches MEDIA.sha256 except the re-voic
   const byPath = new Map(manifest.files.map((file) => [file.path, file.sha256]));
   assert.equal(byPath.size, manifest.files.length);
   for (const path of byPath.keys())
-    assert.match(path, /^(?:vo|vo-v3|rec)\/(?:[^/.][^/]*\/)*[^/.][^/]*$/u, path);
+    assert.match(path, /^(?:vo|rec)\/(?:[^/.][^/]*\/)*[^/.][^/]*$/u, path);
   const media = (await readFile('video/block-0/MEDIA.sha256', 'utf8'))
     .trim()
     .split('\n')
     .filter((line) => !line.startsWith('#'));
   assert.ok(media.length >= 15);
   // Блоки 3 и 6 переозвучены; архив 36e7a167 (readback pack 8) теперь содержит принятые дубли
-  // (vo/scene-3/6.mp3 и vo-v3/block-3/6.mp3), поэтому MEDIA.sha256 обязан совпадать с архивом.
+  // (vo/scene-3/6.mp3 и vo/block-3/6.mp3), поэтому MEDIA.sha256 обязан совпадать с архивом.
   // Ранее архив 7d18671d хранил прежние дубли, и эти файлы обязаны были расходиться.
   for (const line of media) {
     const [hash, path] = line.split(/\s+/u);
@@ -398,12 +397,16 @@ await test('the block-0 sources manifest matches MEDIA.sha256 except the re-voic
   }
   // Переозвученные дубли лежат в архиве под обоими именами и совпадают с принятыми кадрами.
   const reVoiced = [
-    ['vo/scene-3.mp3', 'vo-v3/block-3.mp3'],
-    ['vo/scene-6.mp3', 'vo-v3/block-6.mp3'],
+    ['vo/scene-3.mp3', 'vo/block-3.mp3'],
+    ['vo/scene-6.mp3', 'vo/block-6.mp3'],
   ] as const;
   for (const [scene, block] of reVoiced) {
     assert.ok(byPath.has(block), `${block}: переозвученный дубль должен быть в архиве 36e7a167`);
-    assert.equal(byPath.get(scene), byPath.get(block), `${scene}: дубль архива и vo-v3 расходятся`);
+    assert.equal(
+      byPath.get(scene),
+      byPath.get(block),
+      `${scene}: сцена и блок в архиве расходятся`,
+    );
   }
   assert.match(manifest.sha256, /^[0-9a-f]{64}$/u);
   assert.ok(manifest.sha256.startsWith(manifest.version));

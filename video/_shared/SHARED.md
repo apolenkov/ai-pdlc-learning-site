@@ -70,7 +70,7 @@ node video/_shared/dedupe.mjs --json   # числа для этого реест
 
 | Категория | Групп после | Почему |
 | --- | ---: | --- |
-| `film/assets/vo-v3/*.alignment.json` и `film/assets/vo/*` | 228 | входы озвучки конкретного ролика, сверяются с `sources-manifest.json` и релизом `media-v1` |
+| `film/assets/vo/*.alignment.json` и `film/assets/vo/*` | 228 | входы озвучки конкретного ролика, сверяются с `sources-manifest.json` и релизом `media-v1` |
 | `film/kit/kit.js` | 4 | порождаемые варианты опубликованных копий, проверяет `build-kit.mjs` |
 | `film/kit/sketches.js` | 5 | порождается `build-sketches.mjs` |
 | `film/kit/.gitattributes` | 1 | одна метка `linguist-generated` на ролик, создаёт `build-kit.mjs` |

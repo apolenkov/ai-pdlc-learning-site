@@ -124,7 +124,7 @@ await test('подготовка учитывает состав ролика и
     'landing-before-after',
     'landing-enabling',
     'landing-hero',
-    'landing-hero-v3',
+    'landing-hero-team',
     'landing-overview',
     'landing-overview-long2',
     'landing-overview-sections',
@@ -236,7 +236,7 @@ await test('порождаемые выходы, озвучка и вариан�
   assert.equal(inAgreedSet('video/block-0/film/kit/kit.js'), false);
   assert.equal(inAgreedSet('video/block-0/film/kit/sketches.js'), false);
   assert.equal(inAgreedSet('video/block-0/film/assets/vo/scene-1.alignment.json'), false);
-  assert.equal(inAgreedSet('video/block-0/film/assets/vo-v3/block-1.alignment.json'), false);
+  assert.equal(inAgreedSet('video/block-0/film/assets/vo/block-1.alignment.json'), false);
   assert.equal(inAgreedSet('video/landing-route/film/kit/components.css'), false);
   assert.equal(inAgreedSet('video/block-0/film/tools/voice.mjs'), true);
 });

@@ -2,5 +2,5 @@
 landing-before-after
 landing-enabling
 landing-hero
-landing-hero-v3
+landing-hero-team
 landing-overview

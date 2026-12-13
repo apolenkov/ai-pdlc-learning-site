@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Раскладывает озвучку блоков (assets/vo-v3/block-N.*) по сценам и пересобирает scenes.json.
+// Раскладывает озвучку блоков (assets/vo/block-N.*) по сценам и пересобирает scenes.json.
 //   node tools/build-vo.mjs <id,id>   # TASK-685: только выбранные блоки (сейчас 3,5); остальные active-файлы и записи scenes.json сохраняются по значению
 // Блоки: 0, 0b (как меняется процесс), 1–5 (части), 6 (финал). Блок N → assets/vo/scene-N.mp3, scene-N.alignment.json и scene-NN.alignment.js (id сцены NN).
 // Длительность сцены = звук + хвост (TAIL); заставки частей — наложение TITLE секунд на начало сцены (overlay).
@@ -53,10 +53,10 @@ meta["0b"] = { n: "0b", chapter: "Как меняется процесс", step:
 meta["0m"] = { ...meta[0], n: "0m", title: "Карта маршрута" }; // карта курса перед вступлением: глава та же, что у вступления
 
 // Check every block before creating directories or replacing any active media/metadata.
-// A partial/interrupted TTS run leaves old blocks in vo-v3; those must keep production pending.
+// A partial/interrupted TTS run leaves old blocks in assets/vo; those must keep production pending.
 const narration = parseBlocks(readFileSync(`${root}/../storyboard.md`, "utf8"));
 const prepared = ["0m", 0, "0b", ...Array.from({ length: 6 }, (_, i) => i + 1)].map((n) => {
-  const align = JSON.parse(readFileSync(`${root}/assets/vo-v3/block-${n}.alignment.json`, "utf8"));
+  const align = JSON.parse(readFileSync(`${root}/assets/vo/block-${n}.alignment.json`, "utf8"));
   if (typeof narration[n] !== "string" || !narration[n] || !Array.isArray(align.characters) || align.characters.join("") !== narration[n]) {
     throw new Error(`build-vo: alignment блока ${n} не совпадает с утверждённым storyboard; активные файлы не изменены`);
   }
@@ -64,16 +64,16 @@ const prepared = ["0m", 0, "0b", ...Array.from({ length: 6 }, (_, i) => i + 1)].
 });
 
 // W3b (TASK-685): блок 0м не переозвучивался. Активный scene-0m.mp3 — та же запись, выровненная по громкости
-// (scripts/vo-levels.ts), поэтому его байты отличаются от vo-v3 block-0m.mp3. Сборка его не перезаписывает
+// (scripts/vo-levels.ts), поэтому его байты отличаются от block-0m.mp3. Сборка его не перезаписывает
 // и останавливается ДО первого каталога/файла, если его нет. Остальные блоки (0, 0б, 1–6) переозвучены и заменяются.
 const KEEP_ACTIVE = new Set(["0m"]);
 for (const n of KEEP_ACTIVE) {
   if (!existsSync(`${root}/assets/vo/scene-${n}.mp3`)) fail(`нет активного scene-${n}.mp3: блок ${n} не переозвучивается, подмена запрещена`);
 }
 
-// R2: длительности снимаются до любых записей (ffprobe только читает vo-v3).
+// R2: длительности снимаются до любых записей (ffprobe только читает assets/vo).
 // Выбранные блоки меряем по активному (выровненному по громкости) scene-N.mp3 — это реальный звук фильма; остальные — как в принятом плане.
-const probed = prepared.map(({ n }) => Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", SELECTED.includes(String(n)) ? `${root}/assets/vo/scene-${n}.mp3` : `${root}/assets/vo-v3/block-${n}.mp3`], { encoding: "utf8" }).trim()));
+const probed = prepared.map(({ n }) => Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", SELECTED.includes(String(n)) ? `${root}/assets/vo/scene-${n}.mp3` : `${root}/assets/vo/block-${n}.mp3`], { encoding: "utf8" }).trim()));
 if (probed.some((d) => !Number.isFinite(d) || d <= 0)) fail("ffprobe: неизвестная длительность озвучки");
 
 // R2: план фильма строится и проверяется в памяти до любых записей.

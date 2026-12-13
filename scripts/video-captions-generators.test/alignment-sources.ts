@@ -2,17 +2,17 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 /**
- * Голосовые исходники block-0 (vo-v3) и block-map (vo-v4): наборы блоков,
+ * Голосовые исходники block-0 и block-map (assets/vo/block-*): наборы блоков,
  * из которых build-vo собирает закоммиченные scene-*.alignment.json.
  * block-0 копирует блок байт-в-байт, block-map нормализует тайминги (текст тот же).
  */
 const SOURCE_ALIGNMENTS: Record<string, { dir: string; blocks: string[] }> = {
   'block-0': {
-    dir: 'video/block-0/film/assets/vo-v3',
+    dir: 'video/block-0/film/assets/vo',
     blocks: ['0', '0b', '0m', '3', '6'],
   },
   'block-map': {
-    dir: 'video/block-map/film/assets/vo-v4',
+    dir: 'video/block-map/film/assets/vo',
     blocks: ['0', '0m', '1', '2', '3', '4', '5', '6'],
   },
 };
@@ -28,7 +28,7 @@ export const checkAlignmentSources = async (tracked: Set<string>): Promise<void>
   for (const [name, spec] of Object.entries(SOURCE_ALIGNMENTS)) {
     const expected = spec.blocks.map((block) => `${spec.dir}/block-${block}.alignment.json`).sort();
     const files = [...tracked]
-      .filter((path) => path.startsWith(`${spec.dir}/`) && path.endsWith('.alignment.json'))
+      .filter((path) => path.startsWith(`${spec.dir}/block-`) && path.endsWith('.alignment.json'))
       .sort();
     assert.deepEqual(
       files,

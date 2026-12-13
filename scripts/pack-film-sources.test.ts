@@ -48,9 +48,8 @@ const writeManifest = async (root: string, manifest: SourcesManifest): Promise<v
 const makeFilm = async (): Promise<string> => {
   const root = await mkdtemp(resolve(tmpdir(), 'pack-film-sources-'));
   const assets = assetsOf(root);
-  await mkdir(resolve(assets, 'vo-v3/raw'), { recursive: true });
-  await mkdir(resolve(assets, 'vo'), { recursive: true });
-  await writeFile(resolve(assets, 'vo-v3/raw/block-1.mp3'), Buffer.from('first take'));
+  await mkdir(resolve(assets, 'vo/raw'), { recursive: true });
+  await writeFile(resolve(assets, 'vo/raw/block-1.mp3'), Buffer.from('first take'));
   await writeFile(resolve(assets, 'vo/block-2.mp3'), Buffer.from('second take'));
   await writeFile(resolve(assets, 'vo/block-2.alignment.json'), '{}');
   await writeFile(resolve(assets, 'vo/.hidden.mp3'), 'hidden');
@@ -74,14 +73,14 @@ await test('pack, then fetchSources restores the same bytes', async () => {
     const packed = await packFilmSources(root, FILM);
     assert.deepEqual(
       packed.manifest.files.map((file) => file.path),
-      ['vo-v3/raw/block-1.mp3', 'vo/block-2.mp3'],
+      ['vo/block-2.mp3', 'vo/raw/block-1.mp3'],
     );
-    const first = await readFile(resolve(assetsOf(root), 'vo-v3/raw/block-1.mp3'));
+    const first = await readFile(resolve(assetsOf(root), 'vo/raw/block-1.mp3'));
     const second = await readFile(resolve(assetsOf(root), 'vo/block-2.mp3'));
     await rm(assetsOf(root), { recursive: true, force: true });
     const result = await fetchSources(root, downloadLocal(packed.archive), FILM);
     assert.equal(result, 'fetched');
-    assert.deepEqual(await readFile(resolve(assetsOf(root), 'vo-v3/raw/block-1.mp3')), first);
+    assert.deepEqual(await readFile(resolve(assetsOf(root), 'vo/raw/block-1.mp3')), first);
     assert.deepEqual(await readFile(resolve(assetsOf(root), 'vo/block-2.mp3')), second);
   } finally {
     await cleanup(root);
@@ -108,7 +107,7 @@ await test('fetchSources keeps a differing local file as .local-…', async () =
   const root = await makeFilm();
   try {
     const packed = await packFilmSources(root, FILM);
-    const target = resolve(assetsOf(root), 'vo-v3/raw/block-1.mp3');
+    const target = resolve(assetsOf(root), 'vo/raw/block-1.mp3');
     const local = Buffer.from('new local take');
     await writeFile(target, local);
     const result = await fetchSources(root, downloadLocal(packed.archive), FILM);
@@ -139,8 +138,8 @@ await test('fetchSources retires stale request ids after restoring sources', asy
     const expected = [
       'block-1.alignment.json',
       'block-1.request-id',
-      'vo-v3/raw/block-1.mp3',
       'vo/block-2.mp3',
+      'vo/raw/block-1.mp3',
     ];
     assert.deepEqual(
       packed.manifest.files.map((file) => file.path),
@@ -157,9 +156,9 @@ await test('fetchSources retires stale request ids after restoring sources', asy
     const neighborId = Buffer.from('neighbor id');
     const neighborSidecar = Buffer.from('neighbor sidecar');
     await writeFile(resolve(assetsOf(root), 'block-9.request-id'), staleRoot);
-    await writeFile(resolve(assetsOf(root), 'vo-v3/raw/block-4.request-id'), staleNested);
-    await mkdir(resolve(assetsOf(root), 'vo-v3/raw/.hidden'), { recursive: true });
-    await writeFile(resolve(assetsOf(root), 'vo-v3/raw/.hidden/block-5.request-id'), hiddenId);
+    await writeFile(resolve(assetsOf(root), 'vo/raw/block-4.request-id'), staleNested);
+    await mkdir(resolve(assetsOf(root), 'vo/raw/.hidden'), { recursive: true });
+    await writeFile(resolve(assetsOf(root), 'vo/raw/.hidden/block-5.request-id'), hiddenId);
     await mkdir(resolve(assetsOf(root), 'rec'), { recursive: true });
     await writeFile(resolve(assetsOf(root), 'rec/block-8.request-id'), recId);
     await writeFile(resolve(assetsOf(root), 'notes.txt'), notes);
@@ -169,27 +168,24 @@ await test('fetchSources retires stale request ids after restoring sources', asy
     await writeFile(resolve(neighbor, 'block-7.alignment.json'), neighborSidecar);
 
     // Force one manifest audio file to be downloaded from the archive.
-    await rm(resolve(assetsOf(root), 'vo-v3/raw/block-1.mp3'));
+    await rm(resolve(assetsOf(root), 'vo/raw/block-1.mp3'));
     const result = await fetchSources(root, downloadLocal(packed.archive), FILM);
     assert.equal(result, 'fetched');
 
     assert.deepEqual(
-      await readFile(resolve(assetsOf(root), 'vo-v3/raw/block-1.mp3')),
+      await readFile(resolve(assetsOf(root), 'vo/raw/block-1.mp3')),
       Buffer.from('first take'),
     );
     assert.deepEqual(await readFile(backupOf(root, 'block-9.request-id', staleRoot)), staleRoot);
     assert.deepEqual(
-      await readFile(backupOf(root, 'vo-v3/raw/block-4.request-id', staleNested)),
+      await readFile(backupOf(root, 'vo/raw/block-4.request-id', staleNested)),
       staleNested,
     );
     await assert.rejects(readFile(resolve(assetsOf(root), 'block-9.request-id')), /ENOENT/u);
-    await assert.rejects(
-      readFile(resolve(assetsOf(root), 'vo-v3/raw/block-4.request-id')),
-      /ENOENT/u,
-    );
+    await assert.rejects(readFile(resolve(assetsOf(root), 'vo/raw/block-4.request-id')), /ENOENT/u);
     assert.deepEqual(await readFile(resolve(assetsOf(root), 'rec/block-8.request-id')), recId);
     assert.deepEqual(
-      await readFile(resolve(assetsOf(root), 'vo-v3/raw/.hidden/block-5.request-id')),
+      await readFile(resolve(assetsOf(root), 'vo/raw/.hidden/block-5.request-id')),
       hiddenId,
     );
     assert.deepEqual(await readFile(resolve(assetsOf(root), 'notes.txt')), notes);
@@ -242,9 +238,9 @@ await test('a corrupt archive returns skipped and leaves stale request ids uncha
   try {
     await packFilmSources(root, FILM);
     const stale = Buffer.from('stale nested');
-    const stalePath = resolve(assetsOf(root), 'vo-v3/raw/block-4.request-id');
+    const stalePath = resolve(assetsOf(root), 'vo/raw/block-4.request-id');
     await writeFile(stalePath, stale);
-    await rm(resolve(assetsOf(root), 'vo-v3/raw/block-1.mp3'));
+    await rm(resolve(assetsOf(root), 'vo/raw/block-1.mp3'));
     const corrupt = resolve(root, 'corrupt.tar');
     await writeFile(corrupt, 'not an archive');
     let downloads = 0;
@@ -259,10 +255,7 @@ await test('a corrupt archive returns skipped and leaves stale request ids uncha
     assert.equal(result, 'skipped');
     assert.equal(downloads, 1);
     assert.deepEqual(await readFile(stalePath), stale);
-    await assert.rejects(
-      readFile(backupOf(root, 'vo-v3/raw/block-4.request-id', stale)),
-      /ENOENT/u,
-    );
+    await assert.rejects(readFile(backupOf(root, 'vo/raw/block-4.request-id', stale)), /ENOENT/u);
   } finally {
     await cleanup(root);
   }
@@ -362,7 +355,7 @@ await test('pack keeps listed files outside vo*/ and adds new takes', async () =
     const packed = await packFilmSources(root, FILM);
     assert.deepEqual(
       packed.manifest.files.map((file) => file.path),
-      ['rec/screen.png', 'vo-v3/raw/block-1.mp3', 'vo/block-2.mp3'],
+      ['rec/screen.png', 'vo/block-2.mp3', 'vo/raw/block-1.mp3'],
     );
   } finally {
     await cleanup(root);

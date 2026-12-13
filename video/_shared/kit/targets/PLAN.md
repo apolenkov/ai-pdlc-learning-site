@@ -33,7 +33,7 @@
 
 | Полоса | Ролики | Вариант копии | Что делает полоса | Остаётся локально |
 |---|---|---|---|---|
-| 1 — базовая | landing-before-after, landing-enabling, landing-hero, landing-hero-v3, landing-overview | A (`e82edd4b`) | уже порождены общей частью; в этой ветке не меняются, кадры перепроверяет полоса 4 | — |
+| 1 — базовая | landing-before-after, landing-enabling, landing-hero, landing-hero-team, landing-overview | A (`e82edd4b`) | уже порождены общей частью; в этой ветке не меняются, кадры перепроверяет полоса 4 | — |
 | 2 | block-map, et-film-long, intent-overview, landing-overview-long2, landing-pdlc | A | добавить пять имён в `targets/lane-2.txt`, собрать, кадры до/после | — |
 | 3 | landing-team-long, pdlc-guide-long, pdlc-guide-short (A), block-i2, block-i3 (C) | A + C | список полосы + конфиги C (`variant C`, полный `bodySha256` из `variants/C.json`), сборка, кадры | — |
 | 4 | block-r1, block-r2, block-0, block-delivery, block-team | B | первая: механизм вариантов в `build-kit.mjs`, `kit/variants/B..G.json`, конфиги и сборка своих пяти, кадры | — |

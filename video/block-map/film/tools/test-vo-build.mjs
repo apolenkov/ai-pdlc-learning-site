@@ -13,11 +13,11 @@ test("v4 build normalizes derived audio, preserves sources and puts chapter titl
   const dir = mkdtempSync(`${root}/work/test-vo-build-`);
   try {
     mkdirSync(`${dir}/tools`);
-    mkdirSync(`${dir}/assets/vo-v4`, { recursive: true });
+    mkdirSync(`${dir}/assets/vo`, { recursive: true });
     for (const tool of ["build-vo", "vo-normalize", "vo-gaps", "json2js", "build-captions", "build-titles"]) {
       copyFileSync(`${root}/tools/${tool}.mjs`, `${dir}/tools/${tool}.mjs`);
     }
-    const audio = `${dir}/assets/vo-v4/block-0m.mp3`;
+    const audio = `${dir}/assets/vo/block-0m.mp3`;
     execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "sine=frequency=440:duration=3", "-af", "volume=0:enable='between(t,1,2)'", "-b:a", "192k", audio]);
     const text = "Привет. Мир.";
     const alignment = JSON.stringify({
@@ -27,8 +27,8 @@ test("v4 build normalizes derived audio, preserves sources and puts chapter titl
     });
     const originalAudio = readFileSync(audio);
     for (const n of ["0m", 0, 1, 2, 3, 4, 5, 6]) {
-      if (n !== "0m") copyFileSync(audio, `${dir}/assets/vo-v4/block-${n}.mp3`);
-      writeFileSync(`${dir}/assets/vo-v4/block-${n}.alignment.json`, alignment);
+      if (n !== "0m") copyFileSync(audio, `${dir}/assets/vo/block-${n}.mp3`);
+      writeFileSync(`${dir}/assets/vo/block-${n}.alignment.json`, alignment);
     }
     writeFileSync(`${dir}/terms.json`, JSON.stringify([["Привет", "CustomDev"]]));
     const run = (tool) => {
@@ -39,7 +39,7 @@ test("v4 build normalizes derived audio, preserves sources and puts chapter titl
     const manifest = JSON.parse(readFileSync(`${dir}/scenes.json`, "utf8"));
     assert.deepEqual(manifest.filter((s) => s.kind !== "title").map((s) => s.n), ["0m", 0, 1, 2, 3, 4, 5, 6]);
     assert.deepEqual(readFileSync(audio), originalAudio);
-    assert.equal(readFileSync(`${dir}/assets/vo-v4/block-0m.alignment.json`, "utf8"), alignment);
+    assert.equal(readFileSync(`${dir}/assets/vo/block-0m.alignment.json`, "utf8"), alignment);
     const normalized = JSON.parse(readFileSync(`${dir}/assets/vo/scene-0m.alignment.json`, "utf8"));
     assert.ok(normalized.character_end_times_seconds.at(-1) < 2.5, "alignment follows the removed pause");
     assert.ok(manifest[0].audioDuration < 2.5, "audio follows the removed pause");
