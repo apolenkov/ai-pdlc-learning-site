@@ -1,9 +1,9 @@
 {
   "file": "block-r4new-sources.tar",
-  "sha256": "978be0264a5fd03cd07f51a512025bda56c834a13e56bc26885700399d5ef2a7",
-  "size": 20992000,
-  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/978be0264a5f-block-r4new-sources.tar",
-  "version": "978be0264a5f",
+  "sha256": "e36e389684e8c3ea1a16dfd786b9cd38ea33977102d4509d22d8235905ca970c",
+  "size": 20987392,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/e36e389684e8-block-r4new-sources.tar",
+  "version": "e36e389684e8",
   "excluded": [],
   "files": [
     { "path": "vo/block-0.mp3", "sha256": "542f8d5e190cb4f27310d702ac10f54c1c2b8e72e4194594e19c28f33764dfcb" },

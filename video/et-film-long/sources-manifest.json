@@ -1,9 +1,9 @@
 {
   "file": "et-film-long-sources.tar",
-  "sha256": "f9e5231696abee7028d44d4dbf3af8d79480cdddf27f01748a857b30a4d73785",
-  "size": 9113600,
-  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/f9e5231696ab-et-film-long-sources.tar",
-  "version": "f9e5231696ab",
+  "sha256": "9524a6ead621ca269fb2533e491a878f9a9b14686cd1ee991f370b405ed2fe87",
+  "size": 9107456,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/9524a6ead621-et-film-long-sources.tar",
+  "version": "9524a6ead621",
   "excluded": [],
   "files": [
     { "path": "vo/block-1.mp3", "sha256": "6ecaf18e6f6236387744450a957421a328ab1e6f5e6f462e91ac45c2e38dddba" },

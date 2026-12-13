@@ -1,9 +1,9 @@
 {
   "file": "pdlc-guide-long-sources.tar",
-  "sha256": "b9dc88d113aeb7eebf85261bde37edca946b6d4aaef04d7ab6c3ba1833e48dde",
-  "size": 18350080,
-  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/b9dc88d113ae-pdlc-guide-long-sources.tar",
-  "version": "b9dc88d113ae",
+  "sha256": "e6f1abdc497d35e37be3a1d09bed4ba33afe0fdbd355444db0264894e28aeb05",
+  "size": 18348544,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/e6f1abdc497d-pdlc-guide-long-sources.tar",
+  "version": "e6f1abdc497d",
   "excluded": [],
   "files": [
     { "path": "vo/block-1.mp3", "sha256": "66291a09b42fcbdcb9d421198ff6fdaf33ea6e92e5ee3b61bad194399ff5bb16" },

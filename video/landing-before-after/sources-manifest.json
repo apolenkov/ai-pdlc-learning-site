@@ -1,9 +1,9 @@
 {
   "file": "landing-before-after-sources.tar",
-  "sha256": "286407504c32541cce876c7f6fb336879a0cce04af20f19cf3b9a38a02c16920",
-  "size": 3041280,
-  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/286407504c32-landing-before-after-sources.tar",
-  "version": "286407504c32",
+  "sha256": "49f5e8a6a5238c8a5442cc26b5c2c89622327553fe79182fb147533ee882be96",
+  "size": 3032576,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/49f5e8a6a523-landing-before-after-sources.tar",
+  "version": "49f5e8a6a523",
   "excluded": [],
   "files": [
     { "path": "vo/block-1.mp3", "sha256": "6cf0c79cbf9291555848b4468c68a2866a205abcbbdc0c935141db784567da5a" },

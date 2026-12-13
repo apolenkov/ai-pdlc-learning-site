@@ -1,9 +1,9 @@
 {
   "file": "block-dark-factory-sources.tar",
-  "sha256": "883c3e59d8a17e724a0e10e359131f85b5772d5e8316a1a50b86ea7212a40764",
-  "size": 9420800,
-  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/883c3e59d8a1-block-dark-factory-sources.tar",
-  "version": "883c3e59d8a1",
+  "sha256": "9d0adf6d7eb826b9eb76c2255ea72d4bc6d0a95f989d4f6df0eacf1fea727003",
+  "size": 9411072,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/9d0adf6d7eb8-block-dark-factory-sources.tar",
+  "version": "9d0adf6d7eb8",
   "excluded": [],
   "files": [
     { "path": "vo/block-0.mp3", "sha256": "50464b2854729190d8ce17e8a06e3988079e642718275bbbcd63e70cc8f754c5" },

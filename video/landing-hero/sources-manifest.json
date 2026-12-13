@@ -1,9 +1,9 @@
 {
   "file": "landing-hero-sources.tar",
-  "sha256": "c6b68ac42c477cafca7a2c058c6818d40e9f4a4cd458e427b1472d18c8a08832",
-  "size": 1597440,
-  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/c6b68ac42c47-landing-hero-sources.tar",
-  "version": "c6b68ac42c47",
+  "sha256": "fb2177549d93e75229092c8b2767a6d2c3a4cde27a3f34336f7ef3b60c2f4aa8",
+  "size": 1592320,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/fb2177549d93-landing-hero-sources.tar",
+  "version": "fb2177549d93",
   "excluded": [],
   "files": [
     { "path": "vo/block-1.mp3", "sha256": "0ec765ded9394987d63f0591764a56fbe525c78d94df0575e9ceeedb6915f094" },

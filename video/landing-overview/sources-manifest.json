@@ -1,9 +1,9 @@
 {
   "file": "landing-overview-sources.tar",
-  "sha256": "89867f7407ea5e9b28a941a9ab41c8b5454846f99a319582fd3131bf0dd173ab",
-  "size": 3747840,
-  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/89867f7407ea-landing-overview-sources.tar",
-  "version": "89867f7407ea",
+  "sha256": "a33f47983e211b546e874546ee253f98147f0aad2e255e023a759600385c15d3",
+  "size": 3739648,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/a33f47983e21-landing-overview-sources.tar",
+  "version": "a33f47983e21",
   "excluded": [],
   "files": [
     { "path": "vo/block-1.mp3", "sha256": "6cf0c79cbf9291555848b4468c68a2866a205abcbbdc0c935141db784567da5a" },

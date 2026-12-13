@@ -1,9 +1,9 @@
 {
   "file": "block-sdd-sources.tar",
-  "sha256": "84a866f8eea0ef69746fa13bc2954d051fdc16510f77a8a8d02fcf57f7cb6e91",
-  "size": 15861760,
-  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/84a866f8eea0-block-sdd-sources.tar",
-  "version": "84a866f8eea0",
+  "sha256": "ec4c71b7d8ab5c6a1c722a2c57c04ae039db56f902f93aab3e9be7136f742154",
+  "size": 15857152,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/ec4c71b7d8ab-block-sdd-sources.tar",
+  "version": "ec4c71b7d8ab",
   "excluded": [],
   "files": [
     { "path": "vo/block-0.mp3", "sha256": "ea7f41db8a48c95f653ee928e53169335d73553291b403597680f689dc505971" },

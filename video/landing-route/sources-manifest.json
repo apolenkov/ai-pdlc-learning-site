@@ -1,9 +1,9 @@
 {
   "file": "landing-route-sources.tar",
-  "sha256": "222cd4b7988cf11f9676066ed3008230c729987d6529d8795ac44410b15829e6",
-  "size": 2764800,
-  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/222cd4b7988c-landing-route-sources.tar",
-  "version": "222cd4b7988c",
+  "sha256": "f53391d8e2752f8ab8ab54ff638b7b3b384bea200dd78db6d195c0d3aed8d97b",
+  "size": 2758144,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/f53391d8e275-landing-route-sources.tar",
+  "version": "f53391d8e275",
   "excluded": [],
   "files": [
     { "path": "vo/block-1.mp3", "sha256": "1d0fdf31039c80fe8b248ca11edb171efa46ad219a7a2db18d618e849a4b8fe7" },

@@ -1,9 +1,9 @@
 {
   "file": "landing-team-long-sources.tar",
-  "sha256": "ecf40a03acd613896542fd05c43f1868889375bec4b67b147386635ea254f68c",
+  "sha256": "659bbcd78506c349e9c68e9f129ac15c745bcc252f26f51dbb00827083bd7519",
   "size": 24527872,
-  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/ecf40a03acd6-landing-team-long-sources.tar",
-  "version": "ecf40a03acd6",
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/659bbcd78506-landing-team-long-sources.tar",
+  "version": "659bbcd78506",
   "excluded": [],
   "files": [
     { "path": "vo/block-1.mp3", "sha256": "0d0a23a86d2f88a26c8ead9e7e643260b0a3c8b0796a246ab160b757f9e5c7b0" },
