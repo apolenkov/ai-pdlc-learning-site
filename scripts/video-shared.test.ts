@@ -26,6 +26,7 @@ import {
   targetDir,
   targets,
 } from '../video/_shared/build-kit.ts';
+import { sketchVariants } from '../video/_shared/build-sketch-variants.ts';
 import { duplicateGroups } from '../video/_shared/dedupe.ts';
 import { copyDrift, filmCopies, prepareCopies } from '../video/_shared/film-copies.ts';
 import { copies, drift, EXCEPT, filmFiles, films, missing, shared } from '../video/_shared/sync.ts';
@@ -256,8 +257,10 @@ await test('манифесты копий: источники есть в Git, �
   const repo = (path: string): string =>
     relative(join(ROOT.video, '..'), path).split(sep).join('/');
   const all = filmCopies();
+  // Общие kit/sketches.js порождает подготовка: они, наоборот, в Git не лежат.
+  const built = new Set(sketchVariants(join(ROOT.video, '_shared')).map(({ path }) => path));
   for (const { source, target } of all) {
-    assert.ok(tracked.has(repo(source)), `нет в Git: ${repo(source)}`);
+    assert.equal(tracked.has(repo(source)), !built.has(source), `Git и источник: ${repo(source)}`);
     assert.equal(tracked.has(repo(target)), false, `копия в Git: ${repo(target)}`);
   }
   assert.equal(new Set(all.map((copy) => copy.target)).size, all.length);
