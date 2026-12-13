@@ -73,8 +73,8 @@ Git нужен не ради ещё одной папки: он сохраняе
 
 Решения курса записаны как ADR в [репозитории курса](https://github.com/apolenkov/ai-pdlc-learning/tree/main/docs/decisions). На этот комплект влияют два:
 
-- [Граница открытого и закрытого материала](https://github.com/apolenkov/ai-pdlc-learning/blob/main/docs/decisions/2026-10-10-open-learning-public-boundary.md): учебный материал публикуется открыто, командные материалы живут в закрытом репозитории.
-- [Архитектора зовут по признаку](https://github.com/apolenkov/ai-pdlc-learning/blob/main/docs/decisions/2026-10-16-architect-review-by-signal.md): правило описано в [`AGENTS.md`](AGENTS.md). Архитектора приглашают через `@`, если изменение затрагивает данные, интеграции, безопасность или производительность либо возник спор.
+- [Граница открытого и закрытого материала](https://github.com/apolenkov/ai-pdlc-learning/blob/main/docs/decisions/open-learning-public-boundary.md): учебный материал публикуется открыто, командные материалы живут в закрытом репозитории.
+- [Архитектора зовут по признаку](https://github.com/apolenkov/ai-pdlc-learning/blob/main/docs/decisions/architect-review-by-signal.md): правило описано в [`AGENTS.md`](AGENTS.md). Архитектора приглашают через `@`, если изменение затрагивает данные, интеграции, безопасность или производительность либо возник спор.
 
 История до 2026-11-23, когда создан этот репозиторий, перенесена из прежнего закрытого репозитория автора.
 
