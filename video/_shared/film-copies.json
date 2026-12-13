@@ -1,0 +1,136 @@
+{
+  "_shared/variants/block-0/meta.json": [
+    "block-0/film/meta.json",
+    "block-0a/film/meta.json",
+    "block-dark-factory/film/meta.json",
+    "block-delivery/film/meta.json",
+    "block-map/film/meta.json",
+    "block-p4/film/meta.json",
+    "block-r1/film/meta.json",
+    "block-r2/film/meta.json",
+    "block-r3/film/meta.json",
+    "block-r4/film/meta.json",
+    "block-r4legacy/film/meta.json",
+    "block-r4new/film/meta.json",
+    "block-sdd/film/meta.json",
+    "block-team/film/meta.json"
+  ],
+  "_shared/variants/block-0/tools/build-map.mjs": [
+    "block-0/film/tools/build-map.mjs",
+    "block-0a/film/tools/build-map.mjs"
+  ],
+  "_shared/variants/block-0a/assets/rec/scene-01-preview.clicks.json": [
+    "block-0a/film/assets/rec/scene-01-preview.clicks.json",
+    "block-0a/film/assets/rec/scene-07-merge.clicks.json",
+    "block-0a/film/assets/rec/scene-08-remote.clicks.json"
+  ],
+  "_shared/variants/block-0a/package.json": [
+    "block-0a/film/package.json",
+    "block-dark-factory/film/package.json",
+    "block-r1/film/package.json",
+    "block-r2/film/package.json",
+    "block-r3/film/package.json",
+    "block-r4/film/package.json",
+    "block-r4legacy/film/package.json",
+    "block-sdd/film/package.json",
+    "block-team/film/package.json"
+  ],
+  "_shared/variants/block-delivery/compositions/scene-t1.meta.json": [
+    "block-delivery/film/compositions/scene-t1.meta.json",
+    "block-r4legacy/film/compositions/scene-t1.meta.json"
+  ],
+  "_shared/variants/block-delivery/kit/sketches.js": [
+    "block-delivery/film/kit/sketches.js",
+    "block-i1/film/kit/sketches.js",
+    "block-i2/film/kit/sketches.js",
+    "block-i3/film/kit/sketches.js",
+    "block-i4/film/kit/sketches.js",
+    "block-map/film/kit/sketches.js",
+    "block-p4/film/kit/sketches.js",
+    "block-r1/film/kit/sketches.js",
+    "block-r2/film/kit/sketches.js",
+    "block-r3/film/kit/sketches.js",
+    "block-r4/film/kit/sketches.js",
+    "block-r4legacy/film/kit/sketches.js",
+    "block-r4new/film/kit/sketches.js",
+    "block-sdd/film/kit/sketches.js",
+    "block-team/film/kit/sketches.js"
+  ],
+  "_shared/variants/et-film-long/kit/components.css": [
+    "et-film-long/film/kit/components.css",
+    "landing-enabling/film/kit/components.css",
+    "landing-overview-long2/film/kit/components.css",
+    "landing-overview-sections/film/kit/components.css",
+    "landing-route/film/kit/components.css",
+    "landing-team-long/film/kit/components.css",
+    "pdlc-guide-long/film/kit/components.css",
+    "pdlc-guide-short/film/kit/components.css"
+  ],
+  "_shared/variants/et-film-long/kit/sketches.js": [
+    "et-film-long/film/kit/sketches.js",
+    "landing-overview-long2/film/kit/sketches.js"
+  ],
+  "_shared/variants/et-film-long/mix-ducked.ts": [
+    "et-film-long/film/mix-ducked.ts",
+    "landing-overview-long2/film/mix-ducked.ts"
+  ],
+  "_shared/variants/et-film-long/tools/build-index.mjs": [
+    "et-film-long/film/tools/build-index.mjs",
+    "landing-overview-long2/film/tools/build-index.mjs",
+    "pdlc-guide-short/film/tools/build-index.mjs"
+  ],
+  "_shared/variants/intent-overview/tools/build-index.mjs": [
+    "intent-overview/film/tools/build-index.mjs",
+    "landing-hero-team/film/tools/build-index.mjs",
+    "landing-hero/film/tools/build-index.mjs"
+  ],
+  "_shared/variants/landing-before-after/kit/sketches.js": [
+    "landing-before-after/film/kit/sketches.js",
+    "landing-hero/film/kit/sketches.js"
+  ],
+  "_shared/variants/landing-overview-sections/kit/sketches.js": [
+    "landing-overview-sections/film/kit/sketches.js",
+    "landing-route/film/kit/sketches.js"
+  ],
+  "_shared/variants/landing-overview-sections/tools/build-index.mjs": [
+    "landing-overview-sections/film/tools/build-index.mjs",
+    "landing-route/film/tools/build-index.mjs"
+  ],
+  "_shared/variants/landing-overview/assets/vo/scene-01.alignment.json": [
+    "landing-before-after/film/assets/vo/block-1.alignment.json",
+    "landing-before-after/film/assets/vo/scene-01.alignment.json",
+    "landing-overview/film/assets/vo/block-1.alignment.json",
+    "landing-overview/film/assets/vo/scene-01.alignment.json"
+  ],
+  "_shared/variants/landing-overview/assets/vo/scene-03.alignment.json": [
+    "landing-before-after/film/assets/vo/block-4.alignment.json",
+    "landing-before-after/film/assets/vo/scene-04.alignment.json",
+    "landing-overview/film/assets/vo/block-3.alignment.json",
+    "landing-overview/film/assets/vo/scene-03.alignment.json"
+  ],
+  "_shared/variants/landing-team-long/tools/make-vtt.mjs": [
+    "landing-team-long/film/tools/make-vtt.mjs",
+    "pdlc-guide-short/film/tools/make-vtt.mjs"
+  ],
+  "_shared/variants/pdlc-guide-long/kit/sketches.js": [
+    "pdlc-guide-long/film/kit/sketches.js",
+    "pdlc-guide-short/film/kit/sketches.js"
+  ],
+  "_shared/variants/pdlc-guide-short/work/scenes/01.css": [
+    "pdlc-guide-short/film/work/scenes/01.css",
+    "pdlc-guide-short/film/work/scenes/02.css",
+    "pdlc-guide-short/film/work/scenes/03.css",
+    "pdlc-guide-short/film/work/scenes/04.css",
+    "pdlc-guide-short/film/work/scenes/05.css",
+    "pdlc-guide-short/film/work/scenes/06.css",
+    "pdlc-guide-short/film/work/scenes/07.css",
+    "pdlc-guide-short/film/work/scenes/08.css",
+    "pdlc-guide-short/film/work/scenes/09.css"
+  ],
+  "../docs/pages/sdlc-development/favicon.svg": [
+    "landing-pdlc/film/assets/brand.svg"
+  ],
+  "../docs/pages/sdlc-development/guides/assets/route-r3-vscode-openspec-change.png": [
+    "landing-pdlc/film/assets/openspec.png"
+  ]
+}

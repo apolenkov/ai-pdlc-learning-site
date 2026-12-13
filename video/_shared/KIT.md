@@ -22,7 +22,7 @@ video/_shared/
     variants/<X>.json       варианты роликов B/C/D/E/F/G: построчные патчи над эталоном
     targets/lane-N.txt      списки полос (четыре-пять роликов), источник списка порождаемых копий
     targets/INVENTORY.md    снимок 30 опубликованных копий: sha, вариант, причина расхождения
-    targets/<ролик>.json    конфиг ролика: { "variant": "B", "bodySha256": "…" }
+    targets/films.json      конфиги роликов: { "<ролик>": { "variant": "B", "bodySha256": "…" } }
     README.md, tokens.css, components.css, people.js, sketch.js, sketch.css — общие файлы,
                             их материализует `npm run video:prepare` (`video/_shared/sync.mjs`);
                             в Git копий нет, см. `SHARED.md`.
@@ -35,7 +35,7 @@ video/_shared/
 ## Команды
 
 ```sh
-node video/_shared/build-kit.mjs           # записать порождаемые копии kit.js
+node video/_shared/build-kit.mjs           # записать порождаемые копии kit.js (в Git их нет; входит в video:prepare)
 node video/_shared/build-kit.mjs --check   # сверить копии с частями и sha роликов; код 1 при расхождении
 node video/_shared/sync.mjs --check        # сверить остальные общие файлы роликов
 ```
@@ -56,7 +56,7 @@ node video/_shared/sync.mjs --check        # сверить остальные �
   замены в теле эталона `{ "start": <строка 1-based>, "remove": [...], "add": [...] }`. Данные
   выведены из фактических опубликованных копий (дифф к эталону, см. `targets/INVENTORY.md`); `bodySha256`
   — sha256 тела опубликованной копии без баннера.
-- Конфиг ролика — `kit/targets/<ролик>.json`: `{ "variant": "B", "bodySha256": "…" }`. `bodySha256`
+- Конфиг ролика — его строка в `kit/targets/films.json`: `{ "variant": "B", "bodySha256": "…" }`. `bodySha256`
   — полное значение поля `bodySha256` из `kit/variants/<X>.json` (для A — `REFERENCE_SHA256`), поле
   обязательно; брать sha из `targets/INVENTORY.md` нельзя — там у пяти landing-* примечание ¹ путает sha
   файла с баннером и sha тела. Без конфига ролик порождается эталоном (вариант A), ожидаемая sha —
@@ -64,8 +64,7 @@ node video/_shared/sync.mjs --check        # сверить остальные �
 - Критерий перевода копии на порождаемую: тело сгенерированного `film/kit/kit.js` (без баннера)
   побайтно равно текущей опубликованной копии, то есть sha256 совпадает с sha ролика в конфиге.
   Сборка сверяет per-video sha и не пишет копии, если эталон или вариант разошлись.
-- Порождаемые файлы помечены `linguist-generated=true` в `film/kit/.gitattributes` (создаёт
-  генератор). Ручные копии метки не получают.
+- Порождённые `film/kit/kit.js` в Git не лежат (`.gitignore`). Ручные копии лежат в Git как есть.
 
 Политика расхождений: локальная правка, которую нельзя выразить вариантом источника (H, `block-0a`
 со своим `split` шапки и тест-фикстурами), остаётся ручной копией и в списки полос не входит.
@@ -84,7 +83,7 @@ env HYPERFRAMES_NO_TELEMETRY=1 HYPERFRAMES_SKIP_SKILLS=1 \
 ```
 
 Времена берутся из `scenes.json` (середина нужных сцен). «До» — опубликованная копия: `snapshot`
-чистой копии ролика из базовой ветки (до замены `film/kit/kit.js` на порождённую). «После» — рабочая
+чистой копии ролика из базовой ветки, где `film/kit/kit.js` ещё лежал в Git. «После» — рабочая
 копия после `node video/_shared/build-kit.mjs`. Кадры сравниваются побайтно (`md5` PNG): для варианта
 с тем же телом diff = 0 (в файле отличается только строка баннера-комментария). Если diff ≠ 0 — копия
 не переводится, причина и diff — в отчёт полосы. Рендер — тяжёлая проверка: не больше двух

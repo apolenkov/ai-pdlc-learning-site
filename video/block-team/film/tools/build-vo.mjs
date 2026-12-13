@@ -69,7 +69,7 @@ export const planBuildVo = ({ root = defaultRoot, selectedIds, storyboardPath = 
     const matches = scenes.filter((scene) => !scene.overlay && scene.n !== undefined && String(scene.n) === id);
     if (matches.length !== 1) throw new Error(`Блок ${id}: нужна ровно одна выбранная сцена`);
     if (matches[0].audio !== `assets/vo/scene-${id}.mp3`) throw new Error(`Блок ${id}: неожиданный путь активного аудио`);
-    const source = resolve(root, "assets/vo-v3", `block-${id}`);
+    const source = resolve(root, "assets/vo", `block-${id}`);
     const alignmentBytes = readFileSync(`${source}.alignment.json`);
     const alignment = JSON.parse(alignmentBytes.toString("utf8"));
     const alignmentEnd = validateAlignment(alignment, blocks[id], id);

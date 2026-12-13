@@ -81,8 +81,8 @@ const pairOk = (mp3, alignment) => {
 };
 
 const pair = (mp3, alignment) => ({ mp3, alignment });
-const v3Pair = (film, id) => pair(resolve(filmDir(film), `assets/vo-v3/block-${id}.mp3`), resolve(filmDir(film), `assets/vo-v3/block-${id}.alignment.json`));
-const rawPair = (film, id) => pair(resolve(filmDir(film), `assets/vo-v3/raw/block-${id}.mp3`), resolve(filmDir(film), `assets/vo-v3/raw/block-${id}.alignment.json`));
+const v3Pair = (film, id) => pair(resolve(filmDir(film), `assets/vo/block-${id}.mp3`), resolve(filmDir(film), `assets/vo/block-${id}.alignment.json`));
+const rawPair = (film, id) => pair(resolve(filmDir(film), `assets/vo/raw/block-${id}.mp3`), resolve(filmDir(film), `assets/vo/raw/block-${id}.alignment.json`));
 const scenePair = (film, id) => pair(resolve(filmDir(film), `assets/vo/scene-${id}.mp3`), resolve(filmDir(film), `assets/vo/scene-${id}.alignment.json`));
 
 // Все выбранные ролики для проверки флагов: блоки из storyboard.md, сырая запись и сцена каждому.
@@ -97,7 +97,7 @@ const runFilm = (film, force) => {
   const voInput = resolve(dir, "work/vo-input.md");
   mkdirSync(resolve(dir, "work"), { recursive: true });
   writeFileSync(voInput, voInputText(step, blocks));
-  const raw = resolve(dir, "assets/vo-v3/raw"), v3 = resolve(dir, "assets/vo-v3");
+  const raw = resolve(dir, "assets/vo/raw"), v3 = resolve(dir, "assets/vo");
   mkdirSync(raw, { recursive: true });
   const missing = blocks.filter((b) => force || !pairOk(resolve(raw, `block-${b.id}.mp3`), resolve(raw, `block-${b.id}.alignment.json`)));
   const stepRun = (name, cmd, args, env) => {

@@ -25,7 +25,7 @@ mkdirSync(`${root}/assets/vo`, { recursive: true });
 const scenes = [];
 for (const [id, , , text, title] of rows) {
   const n = Number(id);
-  const source = `${root}/assets/vo-v3/block-${n}`;
+  const source = `${root}/assets/vo/block-${n}`;
   const target = `${root}/assets/vo/scene-${n}`;
   const raw = JSON.parse(readFileSync(`${source}.alignment.json`, "utf8"));
   assert.equal(raw.characters.join("").trim(), text, `Выравнивание сцены ${n} не соответствует речи`);

@@ -216,16 +216,13 @@ async function trimVoice(film: string): Promise<VoiceFiles> {
   const originalVoice = await readFile(voicePath);
   const alignmentPath = resolve(voiceDirectory, 'scene-05.alignment.json');
   const originalAlignment = await readFile(alignmentPath);
-  const v3Directory = resolve(film, 'assets/vo-v3');
+  const v3Directory = resolve(film, 'assets/vo');
   const v3VoicePath = resolve(v3Directory, 'block-5.mp3');
   const v3AlignmentPath = resolve(v3Directory, 'block-5.alignment.json');
-  assert(
-    (await readFile(v3VoicePath)).equals(originalVoice),
-    'vo-v3 block 5 is not the v5b scene 5',
-  );
+  assert((await readFile(v3VoicePath)).equals(originalVoice), 'vo block 5 is not the v5b scene 5');
   assert(
     (await readFile(v3AlignmentPath)).equals(originalAlignment),
-    'vo-v3 alignment is not the v5b scene 5',
+    'vo alignment is not the v5b scene 5',
   );
 
   run('ffmpeg', [

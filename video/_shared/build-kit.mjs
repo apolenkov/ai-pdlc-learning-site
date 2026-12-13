@@ -3,13 +3,14 @@
 //   node video/_shared/build-kit.mjs           записывает порождаемые копии
 //   node video/_shared/build-kit.mjs --check   только сверяет (код 1 при расхождении)
 // Какие ролики порождаются, задают списки полос в video/_shared/kit/targets/lane-*.txt
-// (по четыре-пять роликов на полосу). Вариант ролика (B/C/D/E/F/G) задаёт JSON рядом со списком:
-// video/_shared/kit/targets/<ролик>.json { "variant": "B" }; без JSON вариант A = эталон.
+// (по четыре-пять роликов на полосу). Вариант ролика (B/C/D/E/F/G) задаёт строка в
+// video/_shared/kit/targets/films.json: "<ролик>": { "variant": "B" }; без строки вариант A = эталон.
+// Порождённые копии в Git не лежат: их раскладывает `npm run video:prepare`.
 // Варианты — построчные патчи поверх эталона в video/_shared/kit/variants/<вариант>.json, чтобы
 // каждая опубликованная копия воспроизводилась побайтно. Политика и полосы — video/_shared/KIT.md
 // и video/_shared/kit/targets/PLAN.md; инвентарь 30 копий — video/_shared/kit/targets/INVENTORY.md.
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -29,8 +30,6 @@ export const PARTS = ["01-core.js", "02-text.js", "03-editor.js", "04-screen.js"
 export const REFERENCE_SHA256 = "e82edd4ba7b44f05aa3070a2047e2221ba4e980f4cb9387664b0cee98d24d181";
 export const BANNER =
   "/* СГЕНЕРИРОВАНО из video/_shared/kit/parts/*.js (node video/_shared/build-kit.mjs). Руками не править. */\n";
-// Порождаемый файл сам объявляет себя сгенерированным: так его видит GitLab, а полосы не делят общий .gitattributes.
-export const GENERATED_ATTR = "kit.js linguist-generated=true\n";
 // Строки списков полос: файл списка → ролик. Комментарии и пустые строки пропускаются.
 const listEntries = (root = ROOT) =>
   readdirSync(root.targets)
@@ -45,11 +44,12 @@ const listEntries = (root = ROOT) =>
     );
 export const laneFiles = (root = ROOT) => readdirSync(root.targets).filter((file) => file.endsWith(".txt")).sort();
 export const targets = (root = ROOT) => [...new Set(listEntries(root).map((entry) => entry.film))].sort();
-export const configPath = (film, root = ROOT) => resolve(root.targets, `${film}.json`);
-const filmConfig = (film, root = ROOT) =>
-  existsSync(configPath(film, root)) ? JSON.parse(readFileSync(configPath(film, root), "utf8")) : {};
+export const configPath = (root = ROOT) => resolve(root.targets, "films.json");
+const configs = (root = ROOT) =>
+  existsSync(configPath(root)) ? JSON.parse(readFileSync(configPath(root), "utf8")) : {};
+const filmConfig = (film, root = ROOT) => configs(root)[film] ?? {};
 // Конфиг ролика: { "variant": "B", "bodySha256": "…" } — sha опубликованной копии (без баннера).
-// Без JSON ролик порождается эталоном (вариант A), его sha — REFERENCE_SHA256.
+// Без строки ролик порождается эталоном (вариант A), его sha — REFERENCE_SHA256.
 export const variantOf = (film, root = ROOT) => filmConfig(film, root).variant ?? "A";
 const loadVariant = (name, root = ROOT) => {
   const file = resolve(root.variants, `${name}.json`);
@@ -86,8 +86,6 @@ export const expectedBodySha = (film, root = ROOT) =>
 export const generatedBody = (film, root = ROOT) => bodyFor(variantOf(film, root), root);
 export const generated = (film, root = ROOT) => BANNER + generatedBody(film, root);
 export const targetDir = (film, root = ROOT) => resolve(root.video, film, "film/kit");
-const attrDrift = (dir) =>
-  !existsSync(resolve(dir, ".gitattributes")) || readFileSync(resolve(dir, ".gitattributes"), "utf8") !== GENERATED_ATTR;
 // Список полос — единственное место, где у ролика появляется порождаемая копия: дубль значит двух
 // хозяев и молчаливый выбор порядка, поэтому дубль — расхождение, а не повод дедуплицировать.
 const listProblems = (root = ROOT) => {
@@ -103,12 +101,10 @@ const listProblems = (root = ROOT) => {
 // Конфиг без строки в списках — сирота: ролик не порождается, а тело его варианта никто не сверяет.
 const orphanConfigs = (root = ROOT) => {
   const listed = new Set(targets(root));
-  return readdirSync(root.targets)
-    .filter((file) => file.endsWith(".json"))
-    .map((file) => file.slice(0, -".json".length))
+  return Object.keys(configs(root))
     .filter((film) => !listed.has(film))
     .sort()
-    .map((film) => `targets/${film}.json: ролик ${film} не указан ни в одном списке полос`);
+    .map((film) => `targets/films.json: ролик ${film} не указан ни в одном списке полос`);
 };
 // Проверка не доверяет одним спискам: копия с баннером вне списков — забытый порождаемый ролик.
 const strayCopies = (root = ROOT) => {
@@ -146,9 +142,9 @@ export const kitFatal = (root = ROOT) => {
     try {
       const variant = variantOf(film, root);
       const config = filmConfig(film, root);
-      if (existsSync(configPath(film, root))) {
+      if (film in configs(root)) {
         // Конфиг ролика обязан закреплять sha опубликованной копии: без него тест не отличит дрейф.
-        if (typeof config.bodySha256 !== "string") out.push(`${film}: в конфиге targets/${film}.json нет bodySha256`);
+        if (typeof config.bodySha256 !== "string") out.push(`${film}: в конфиге targets/films.json нет bodySha256`);
         else if (config.bodySha256 !== variantBodySha(variant, root)) out.push(`${film}: sha ролика в конфиге не совпадает с sha варианта ${variant}`);
       }
       const got = sha256(generatedBody(film, root));
@@ -159,17 +155,14 @@ export const kitFatal = (root = ROOT) => {
   }
   return out;
 };
+// Копии, которой ещё нет (чистый клон), расхождением не считается: тело варианта проверяет kitFatal.
 export const kitDrift = (root = ROOT) => {
   const out = [...listProblems(root), ...orphanConfigs(root), ...strayCopies(root), ...kitFatal(root)];
   for (const film of targets(root)) {
     if (out.some((line) => line.startsWith(`${film}:`))) continue;
-    const dir = targetDir(film, root);
-    if (!existsSync(resolve(dir, "kit.js"))) {
-      out.push(`${film}: нет film/kit/kit.js`);
-      continue;
-    }
-    if (readFileSync(resolve(dir, "kit.js"), "utf8") !== generated(film, root)) out.push(`${film}: film/kit/kit.js отличается от сборки частей`);
-    if (attrDrift(dir)) out.push(`${film}: нет метки сгенерированного film/kit/.gitattributes`);
+    const file = resolve(targetDir(film, root), "kit.js");
+    if (existsSync(file) && readFileSync(file, "utf8") !== generated(film, root))
+      out.push(`${film}: film/kit/kit.js отличается от сборки частей`);
   }
   return out;
 };
@@ -191,12 +184,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const dir = targetDir(film);
     const content = generated(film);
     if (!existsSync(resolve(dir, "kit.js")) || readFileSync(resolve(dir, "kit.js"), "utf8") !== content) {
+      mkdirSync(dir, { recursive: true });
       writeFileSync(resolve(dir, "kit.js"), content);
       console.log(`обновлено ${film}/film/kit/kit.js`);
-    }
-    if (attrDrift(dir)) {
-      writeFileSync(resolve(dir, ".gitattributes"), GENERATED_ATTR);
-      console.log(`обновлено ${film}/film/kit/.gitattributes`);
     }
   }
   const left = kitDrift();

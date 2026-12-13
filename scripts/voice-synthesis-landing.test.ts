@@ -3,6 +3,7 @@ import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import test from 'node:test';
 
+import { filmCopies } from '../video/_shared/film-copies.ts';
 import {
   assertBuilds,
   assertRefusedWithoutWrites,
@@ -222,7 +223,7 @@ await test('voice-landing --help and --selftest need no voice-over', async () =>
 await test('voice-landing checks restored sources first, --synthesize does not skip it', async () => {
   const ws = await workspace();
   await writeLandingFilm(ws, 'landing-route', [{ id: '1', text: 'Первый блок.', v3: false }]);
-  await writeManifest(ws, 'landing-route', 'vo-v3/block-1.mp3');
+  await writeManifest(ws, 'landing-route', 'vo/block-1.mp3');
   const before = await snapshot(ws.video);
   const result = runScript(ws, 'voice-landing.mjs', ['--only=landing-route', '--synthesize']);
   await assertRefusedWithoutWrites(ws, result, before, 'video:fetch-sources');
@@ -273,8 +274,13 @@ const writeSceneFiles = async (film: string): Promise<void> => {
 };
 
 const copyTool = async (film: string, name: string): Promise<void> => {
-  const source = join(import.meta.dirname, '../video/landing-team-long/film/tools', name);
-  await cp(source, join(film, 'tools', name));
+  const path = `landing-team-long/film/tools/${name}`;
+  // A tool shared by several films is a copy made by video:prepare: take its tracked source.
+  const variant = filmCopies().find((copy) => copy.path === path);
+  await cp(
+    variant?.source ?? join(import.meta.dirname, '../video', path),
+    join(film, 'tools', name),
+  );
 };
 
 const installFilmTools = async (film: string): Promise<void> => {

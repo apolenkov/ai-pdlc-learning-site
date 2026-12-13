@@ -1,9 +1,9 @@
 {
   "file": "pdlc-guide-short-sources.tar",
-  "sha256": "3aa30bf6cc87c07ec9787f6c8cf952b4651b0b33e784c12e216a22bbdd929a96",
-  "size": 2078720,
-  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/3aa30bf6cc87-pdlc-guide-short-sources.tar",
-  "version": "3aa30bf6cc87",
+  "sha256": "7e55ad8d034054b9adf676d2f1f0f939e4f92eaa4556056b87e65c83162884af",
+  "size": 2071552,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/7e55ad8d0340-pdlc-guide-short-sources.tar",
+  "version": "7e55ad8d0340",
   "excluded": [],
   "files": [
     { "path": "vo/scene-01.alignment.js", "sha256": "2b1a9ab5b764802e200b037ac236e9c3171bb42da3997af0d21a8ae5d0930373" },

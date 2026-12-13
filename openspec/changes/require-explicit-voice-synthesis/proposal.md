@@ -1,6 +1,6 @@
 ## Why
 
-`node video/voice-landing.mjs` без флагов отправляет в платный синтез любой блок, у которого нет пары mp3 и alignment в `assets/vo-v3`, а затем копирует `vo-v3/block-N` поверх `assets/vo/scene-NN`. На main `77fb042`: у `landing-overview-long2` нет блоков 9 и 10 (запуск их оплатит), сцены 3, 5–8 отличаются от блоков; у `landing-team-long` отличаются сцены 1–13. `video/voice-intent.mjs` синтезирует недостающие блоки так же, без флага.
+`node video/voice-landing.mjs` без флагов отправляет в платный синтез любой блок, у которого нет пары mp3 и alignment в `assets/vo`, а затем копирует `vo/block-N` поверх `assets/vo/scene-NN`. На main `77fb042`: у `landing-overview-long2` нет блоков 9 и 10 (запуск их оплатит), сцены 3, 5–8 отличаются от блоков; у `landing-team-long` отличаются сцены 1–13. `video/voice-intent.mjs` синтезирует недостающие блоки так же, без флага.
 
 ## What Changes
 

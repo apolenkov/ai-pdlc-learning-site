@@ -28,7 +28,7 @@ const FILMS = [
   { name: "landing-team-long", blocks: 13, sharedFrom: null, tempo: 1.2 },
   { name: "landing-hero", blocks: 6, sharedFrom: null, tempo: 1.2, tail: 1.0, finalTail: 2.0 }, // ролик-ориентир главной (586): 45–60 с
   // 586 v3 — обзорный ролик главной (4 фразы, 25–35 с), отдельный файл рядом с принятым v2; v2 не трогаем.
-  { name: "landing-hero-v3", blocks: 4, sharedFrom: null, tempo: 1.2, tail: 1.0, finalTail: 2.0 },
+  { name: "landing-hero-team", blocks: 4, sharedFrom: null, tempo: 1.2, tail: 1.0, finalTail: 2.0 },
   // TASK-577 «Один маршрут»: обзор под H1 главной, 8 сцен, ≈3,5 мин. Скорость голоса не меняем (tempo нет): длину держит текст. lead — 2 с тишины перед речью сцены 1 (светлая заставка).
   { name: "landing-overview-long2", blocks: 8, sharedFrom: null, lead: { 1: 2.0 } },
   // Обзор главной v4 (20.10): 6 сцен по тексту владельца, голос Allan без tempo, lead — светлая заставка.
@@ -47,8 +47,8 @@ const FINAL_TAIL = 2.5;
 
 const filmDir = (name) => resolve(here, name, "film");
 const voInput = (name) => resolve(filmDir(name), "work/vo-input.md");
-const rawDir = (name) => resolve(filmDir(name), "assets/vo-v3/raw");
-const v3Dir = (name) => resolve(filmDir(name), "assets/vo-v3");
+const rawDir = (name) => resolve(filmDir(name), "assets/vo/raw");
+const v3Dir = (name) => resolve(filmDir(name), "assets/vo");
 const voDir = (name) => resolve(filmDir(name), "assets/vo");
 const scenesPath = (name) => resolve(filmDir(name), "scenes.json");
 

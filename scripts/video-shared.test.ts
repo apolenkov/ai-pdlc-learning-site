@@ -6,7 +6,9 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  realpathSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -15,16 +17,17 @@ import test from 'node:test';
 
 import {
   BANNER,
-  GENERATED_ATTR,
   ROOT,
   applyHunks,
+  configPath,
   generated,
   kitDrift,
   kitFatal,
   targetDir,
   targets,
 } from '../video/_shared/build-kit.mjs';
-import { duplicateGroups, inAgreedSet } from '../video/_shared/dedupe.mjs';
+import { duplicateGroups } from '../video/_shared/dedupe.mjs';
+import { copyDrift, filmCopies, prepareCopies } from '../video/_shared/film-copies.ts';
 import {
   copies,
   drift,
@@ -53,7 +56,6 @@ const withFixture = (check: (root: typeof ROOT) => void) => {
     const kitDir = targetDir(film, root);
     mkdirSync(kitDir, { recursive: true });
     writeFileSync(join(kitDir, 'kit.js'), generated(film, root));
-    writeFileSync(join(kitDir, '.gitattributes'), GENERATED_ATTR);
   }
   try {
     check(root);
@@ -62,30 +64,41 @@ const withFixture = (check: (root: typeof ROOT) => void) => {
   }
 };
 
+const editConfigs = (root: typeof ROOT, film: string, config: object): void => {
+  const file = configPath(root);
+  const all: unknown = JSON.parse(readFileSync(file, 'utf8'));
+  assert.ok(all !== null && typeof all === 'object');
+  writeFileSync(file, JSON.stringify({ ...all, [film]: config }));
+};
+
 await test('общие tools и kit роликов совпадают с эталоном video/_shared (node video/_shared/sync.mjs)', () => {
   assert.deepEqual(drift(), []);
 });
 
-await test('согласованный набор не содержит дублей по SHA-256', () => {
+await test('под video/ нет двух файлов с одинаковым содержимым', () => {
   assert.deepEqual(duplicateGroups(), []);
 });
 
-await test('дубль между _shared и роликом ловится по Git-индексу', () => {
+await test('дубли ловятся по Git-индексу, ссылки не в счёт', () => {
   const dir = mkdtempSync(join(tmpdir(), 'dedupe-fixture-'));
   try {
     execFileSync('git', ['init', '-q'], { cwd: dir });
     const files = new Map([
       ['video/_shared/assets/fonts/inter-latin.woff2', 'font'],
       ['video/block-0/film/assets/fonts/inter-latin.woff2', 'font'],
-      ['video/_shared/tools/a.mjs', 'same'],
-      ['video/_shared/tools/b.mjs', 'same'],
-      ['video/_shared/kit/components.css', 'css'],
-      ['video/landing-route/film/kit/components.css', 'css'],
     ]);
     for (const [path, body] of files) {
       mkdirSync(dirname(join(dir, path)), { recursive: true });
       writeFileSync(join(dir, path), body);
     }
+    symlinkSync(
+      '../../_shared/assets/fonts/inter-latin.woff2',
+      join(dir, 'video/block-0/film/link'),
+    );
+    symlinkSync(
+      '../../_shared/assets/fonts/inter-latin.woff2',
+      join(dir, 'video/block-0/film/link2'),
+    );
     execFileSync('git', ['add', '-A'], { cwd: dir });
     const groups = duplicateGroups(dir);
     assert.equal(groups.length, 1);
@@ -124,7 +137,7 @@ await test('подготовка учитывает состав ролика и
     'landing-before-after',
     'landing-enabling',
     'landing-hero',
-    'landing-hero-v3',
+    'landing-hero-team',
     'landing-overview',
     'landing-overview-long2',
     'landing-overview-sections',
@@ -161,20 +174,101 @@ await test('film-files.json покрывает все ролики и ссыла
 
 await test('у роликов с финальным сведением остаётся свой mix-ducked.ts с пределом −4,5 dBTP', () => {
   for (const film of ['et-film-long', 'landing-overview-long2']) {
-    const source = readFileSync(join(ROOT.video, film, 'film/mix-ducked.ts'), 'utf8');
+    const copy = filmCopies().find((item) => item.path === `${film}/film/mix-ducked.ts`);
+    assert.ok(copy !== undefined, film);
+    const source = readFileSync(copy.source, 'utf8');
     assert.match(source, /const TARGET_TP = -4\.5;/u);
-    const run = spawnSync(process.execPath, ['--experimental-strip-types', 'mix-ducked.ts'], {
-      cwd: join(ROOT.video, film, 'film'),
-      encoding: 'utf8',
-    });
-    assert.notEqual(run.status, 0);
-    assert.doesNotMatch(run.stderr, /MODULE_NOT_FOUND|Cannot find module/u);
-    assert.match(run.stderr, /usage: mix-ducked\.ts/u);
+    const dir = mkdtempSync(join(tmpdir(), 'mix-ducked-'));
+    try {
+      writeFileSync(join(dir, 'mix-ducked.ts'), source);
+      const run = spawnSync(process.execPath, ['--experimental-strip-types', 'mix-ducked.ts'], {
+        cwd: dir,
+        encoding: 'utf8',
+      });
+      assert.notEqual(run.status, 0);
+      assert.doesNotMatch(run.stderr, /MODULE_NOT_FOUND|Cannot find module/u);
+      assert.match(run.stderr, /usage: mix-ducked\.ts/u);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   }
   assert.equal(
     copies().some((copy) => copy.rel === 'mix-ducked.ts'),
     false,
   );
+});
+
+await test('копии роликов: пишутся в пустое место, изменённую автором не затирают', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'film-copies-'));
+  try {
+    const root = { shared: join(dir, '_shared'), video: dir };
+    const scene = join(dir, 'alpha/film/assets/vo/scene-1.alignment.json');
+    const block = join(dir, 'alpha/film/assets/vo/block-1.alignment.json');
+    mkdirSync(root.shared);
+    mkdirSync(dirname(scene), { recursive: true });
+    writeFileSync(join(root.shared, 'film-copies-voice.json'), '{"alpha":{"block-1":"scene-1"}}');
+    writeFileSync(scene, 'one');
+    assert.equal(prepareCopies(root).written, 1);
+    assert.equal(readFileSync(block, 'utf8'), 'one');
+    // источник обновился, копию никто не трогал — обновляется
+    writeFileSync(scene, 'two');
+    assert.equal(prepareCopies(root).written, 1);
+    assert.equal(readFileSync(block, 'utf8'), 'two');
+    // новая озвучка в копии остаётся, --check называет расхождение
+    writeFileSync(block, 'paid take');
+    assert.deepEqual(prepareCopies(root).kept, ['alpha/film/assets/vo/block-1.alignment.json']);
+    assert.equal(readFileSync(block, 'utf8'), 'paid take');
+    assert.deepEqual(copyDrift(root), ['alpha/film/assets/vo/block-1.alignment.json']);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+await test('film-copies.ts как команда: раскладывает копии, --check падает на изменённой', () => {
+  // realpath: на macOS tmpdir — ссылка, а команда сверяет свой настоящий путь с argv
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'film-copies-cli-')));
+  try {
+    const script = join(dir, '_shared/film-copies.ts');
+    mkdirSync(dirname(script));
+    cpSync(join(import.meta.dirname, '../video/_shared/film-copies.ts'), script);
+    writeFileSync(join(dir, 'package.json'), '{"type":"module"}');
+    writeFileSync(
+      join(dir, '_shared/film-copies.json'),
+      '{"_shared/a.css":["alpha/film/kit/a.css"]}',
+    );
+    writeFileSync(join(dir, '_shared/a.css'), 'one');
+    const cli = (...args: string[]) =>
+      spawnSync(process.execPath, ['--experimental-strip-types', script, ...args], {
+        encoding: 'utf8',
+      });
+    assert.equal(cli().status, 0);
+    assert.equal(readFileSync(join(dir, 'alpha/film/kit/a.css'), 'utf8'), 'one');
+    assert.equal(cli('--check').status, 0);
+    writeFileSync(join(dir, 'alpha/film/kit/a.css'), 'two');
+    const failed = cli('--check');
+    assert.equal(failed.status, 1);
+    assert.match(failed.stderr, /alpha\/film\/kit\/a\.css отличается/u);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+await test('манифесты копий: источники есть в Git, места копий в Git не лежат', () => {
+  const tracked = new Set(
+    execFileSync('git', ['ls-files', '-z'], {
+      cwd: join(ROOT.video, '..'),
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+    }).split('\0'),
+  );
+  const repo = (path: string): string =>
+    relative(join(ROOT.video, '..'), path).split(sep).join('/');
+  const all = filmCopies();
+  for (const { source, target } of all) {
+    assert.ok(tracked.has(repo(source)), `нет в Git: ${repo(source)}`);
+    assert.equal(tracked.has(repo(target)), false, `копия в Git: ${repo(target)}`);
+  }
+  assert.equal(new Set(all.map((copy) => copy.target)).size, all.length);
 });
 
 function copyFilmFixture(sourceFilm: string, destination: string) {
@@ -232,15 +326,6 @@ await test('сборка pdlc-guide-long берёт словарь из _shared 
   }
 });
 
-await test('порождаемые выходы, озвучка и варианты инструментов вне согласованного набора', () => {
-  assert.equal(inAgreedSet('video/block-0/film/kit/kit.js'), false);
-  assert.equal(inAgreedSet('video/block-0/film/kit/sketches.js'), false);
-  assert.equal(inAgreedSet('video/block-0/film/assets/vo/scene-1.alignment.json'), false);
-  assert.equal(inAgreedSet('video/block-0/film/assets/vo-v3/block-1.alignment.json'), false);
-  assert.equal(inAgreedSet('video/landing-route/film/kit/components.css'), false);
-  assert.equal(inAgreedSet('video/block-0/film/tools/voice.mjs'), true);
-});
-
 await test('порождаемые kit.js совпадают с частями и вариантами video/_shared/kit (node video/_shared/build-kit.mjs)', () => {
   assert.deepEqual(kitDrift(), []);
 });
@@ -286,7 +371,7 @@ await test('kitDrift: копия с баннером вне списков — �
 await test('kitDrift: конфиг без строки в списках — сирота', () => {
   withFixture((root) => {
     // block-0a — ручная копия варианта H, ни в одну полосу не входит: конфиг для неё — сирота.
-    writeFileSync(join(root.targets, 'block-0a.json'), `${JSON.stringify({ variant: 'H' })}\n`);
+    editConfigs(root, 'block-0a', { variant: 'H' });
     const found = kitDrift(root);
     assert.ok(
       found.some(
@@ -311,7 +396,7 @@ await test('kitDrift: ролик в двух списках полос — ра�
 
 await test('kitFatal: конфиг ролика без bodySha256 — расхождение', () => {
   withFixture((root) => {
-    writeFileSync(join(root.targets, 'block-r1.json'), `${JSON.stringify({ variant: 'B' })}\n`);
+    editConfigs(root, 'block-r1', { variant: 'B' });
     const found = kitFatal(root);
     assert.ok(
       found.some((line) => line.includes('block-r1') && line.includes('нет bodySha256')),

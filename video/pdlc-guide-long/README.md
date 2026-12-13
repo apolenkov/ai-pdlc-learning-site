@@ -5,7 +5,7 @@
 (по предложениям), главы — `pdlc-guide-long.chapters.json` / `.chapters.vtt`. Звук — только голос (TASK-671): озвучка сцен без музыки, эффектов и подложки.
 
 ```text
-film/work/vo-input.md ─ voice.mjs ─▶ assets/vo-v3 ─ vo-normalize ─▶ assets/vo/scene-NN.{mp3,alignment.*}
+film/work/vo-input.md ─ voice.mjs ─▶ assets/vo/block-N ─ vo-normalize ─▶ assets/vo/scene-NN.{mp3,alignment.*}
 film/tools/spec.mjs ─ tools/build.mjs ─▶ scenes.json · compositions/ · index.html · sfx.json · VTT · главы
 hyperframes render 0.8.172 ─▶ renders/render.mp4 ─ video/_shared/tools/voice-only.ts ─▶ AAC-LC 48 кГц моно ─▶ web 720p (crf 30 slow); мастер 1080p — прежний микс
 ```

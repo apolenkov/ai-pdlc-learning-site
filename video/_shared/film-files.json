@@ -481,7 +481,7 @@
     "tools/make-vtt.mjs",
     "tools/synth-alignment.mjs"
   ],
-  "landing-hero-v3": [
+  "landing-hero-team": [
     "kit/components.css",
     "kit/people.js",
     "kit/sketch.css",

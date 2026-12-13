@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Нормализует производную озвучку блоков (assets/vo-v4/block-N.*) и пересобирает scenes.json.
+// Нормализует производную озвучку блоков (assets/vo/block-N.*) и пересобирает scenes.json.
 //   node tools/build-vo.mjs
 // Блоки: 0m (приветствие), 0 (крючок), 1–5 (части), 6 (финал). Исходники v4 не меняются.
 // Длительность сцены = нормализованный звук + хвост (TAIL); заставки частей — TITLE секунд на тихом хвосте предыдущей сцены.
@@ -24,8 +24,8 @@ meta["0m"] = { n: "0m", chapter: "Вступление", step: null, title: "П�
 const out = [];
 mkdirSync(`${root}/assets/vo`, { recursive: true });
 for (const n of ["0m", 0, 1, 2, 3, 4, 5, 6]) {
-  const source = JSON.parse(readFileSync(`${root}/assets/vo-v4/block-${n}.alignment.json`, "utf8"));
-  const { align } = normalize(`${root}/assets/vo-v4/block-${n}.mp3`, source, `${root}/assets/vo/scene-${n}.mp3`);
+  const source = JSON.parse(readFileSync(`${root}/assets/vo/block-${n}.alignment.json`, "utf8"));
+  const { align } = normalize(`${root}/assets/vo/block-${n}.mp3`, source, `${root}/assets/vo/scene-${n}.mp3`);
   writeFileSync(`${root}/assets/vo/scene-${n}.alignment.json`, JSON.stringify(align));
   execFileSync("node", [`${root}/tools/json2js.mjs`, "align", `${root}/assets/vo/scene-${n}.alignment.json`, String(n).padStart(2, "0")], { stdio: "inherit" });
   const audioDuration = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", `${root}/assets/vo/scene-${n}.mp3`], { encoding: "utf8" }).trim());

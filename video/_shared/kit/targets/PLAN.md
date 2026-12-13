@@ -1,5 +1,8 @@
 # План полос: 30 копий kit.js на общий источник
 
+> История перевода. С 13.12.2026 конфиги роликов — строки в `targets/films.json`, а порождённые
+> `kit.js` в Git не лежат: действует `video/_shared/KIT.md`.
+
 Общая часть (`build-kit.mjs`, `kit/parts/`, `kit/variants/`) приходит первым MR в `main`; полосы 2, 3,
 5 и 6 стоят на ней и вливаются после общей части. Лимит файла — 20 000 Б, у частей kit.js сейчас
 максимум 12 056 Б.
@@ -33,7 +36,7 @@
 
 | Полоса | Ролики | Вариант копии | Что делает полоса | Остаётся локально |
 |---|---|---|---|---|
-| 1 — базовая | landing-before-after, landing-enabling, landing-hero, landing-hero-v3, landing-overview | A (`e82edd4b`) | уже порождены общей частью; в этой ветке не меняются, кадры перепроверяет полоса 4 | — |
+| 1 — базовая | landing-before-after, landing-enabling, landing-hero, landing-hero-team, landing-overview | A (`e82edd4b`) | уже порождены общей частью; в этой ветке не меняются, кадры перепроверяет полоса 4 | — |
 | 2 | block-map, et-film-long, intent-overview, landing-overview-long2, landing-pdlc | A | добавить пять имён в `targets/lane-2.txt`, собрать, кадры до/после | — |
 | 3 | landing-team-long, pdlc-guide-long, pdlc-guide-short (A), block-i2, block-i3 (C) | A + C | список полосы + конфиги C (`variant C`, полный `bodySha256` из `variants/C.json`), сборка, кадры | — |
 | 4 | block-r1, block-r2, block-0, block-delivery, block-team | B | первая: механизм вариантов в `build-kit.mjs`, `kit/variants/B..G.json`, конфиги и сборка своих пяти, кадры | — |

@@ -215,7 +215,7 @@ await test('voice-intent --help needs no voice-over', async () => {
 await test('voice-intent checks restored sources first, --synthesize does not skip it', async () => {
   const ws = await workspace();
   await writeIntentFilm(ws, 'i1', [{ id: '1', text: 'Первый блок.', v3: false, raw: false }]);
-  await writeManifest(ws, 'block-i1', 'vo-v3/block-1.mp3');
+  await writeManifest(ws, 'block-i1', 'vo/block-1.mp3');
   const before = await snapshot(ws.video);
   const result = runScript(ws, 'voice-intent.mjs', ['--only=i1', '--synthesize']);
   await assertRefusedWithoutWrites(ws, result, before, 'video:fetch-sources');

@@ -95,9 +95,8 @@ const writeManifest = async (root: string, manifest: SourcesManifest): Promise<v
 const makeFilm = async (): Promise<string> => {
   const root = await mkdtemp(resolve(tmpdir(), 'pack-film-sources-'));
   const assets = assetsOf(root);
-  await mkdir(resolve(assets, 'vo-v3/raw'), { recursive: true });
-  await mkdir(resolve(assets, 'vo'), { recursive: true });
-  await writeFile(resolve(assets, 'vo-v3/raw/block-1.mp3'), Buffer.from('first take'));
+  await mkdir(resolve(assets, 'vo/raw'), { recursive: true });
+  await writeFile(resolve(assets, 'vo/raw/block-1.mp3'), Buffer.from('first take'));
   await writeFile(resolve(assets, 'vo/block-2.mp3'), Buffer.from('second take'));
   await writeFile(resolve(assets, 'vo/block-2.alignment.json'), '{}');
   await writeFile(resolve(assets, 'vo/.hidden.mp3'), 'hidden');
@@ -210,11 +209,11 @@ await test('fetchSources skips audio when a different .local backup already exis
   const root = await makeFilm();
   try {
     const packed = await packFilmSources(root, FILM);
-    const target = resolve(assetsOf(root), 'vo-v3/raw/block-1.mp3');
+    const target = resolve(assetsOf(root), 'vo/raw/block-1.mp3');
     const local = Buffer.from('changed local take');
     const existingBackup = Buffer.from('earlier local take');
     await writeFile(target, local);
-    const backup = backupOf(root, 'vo-v3/raw/block-1.mp3', local);
+    const backup = backupOf(root, 'vo/raw/block-1.mp3', local);
     await writeFile(backup, existingBackup);
 
     let downloads = 0;

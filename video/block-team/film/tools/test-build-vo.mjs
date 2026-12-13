@@ -21,7 +21,7 @@ const fixture = (t) => {
     assert.ok(directory.startsWith(join(tools, ".test-build-vo-")));
     rmSync(directory, { recursive: true, force: true });
   });
-  const root = join(directory, "film"), active = join(root, "assets/vo"), source = join(root, "assets/vo-v3");
+  const root = join(directory, "film"), active = join(root, "assets/vo"), source = join(root, "assets/vo");
   mkdirSync(active, { recursive: true });
   mkdirSync(source, { recursive: true });
   const blocks = Object.fromEntries(BLOCK_IDS.map((id) => [id, `Новый текст ${id}.`]));

@@ -224,7 +224,7 @@ export const writeLandingFilm = async (
   blocks: FilmBlock[],
 ): Promise<void> => {
   const film = join(ws.video, name, 'film');
-  const v3 = join(film, 'assets/vo-v3');
+  const v3 = join(film, 'assets/vo');
   const vo = join(film, 'assets/vo');
   await mkdir(join(film, 'work'), { recursive: true });
   await mkdir(v3, { recursive: true });
@@ -251,7 +251,7 @@ export const writeIntentFilm = async (
 ): Promise<void> => {
   const base = join(ws.video, `block-${film}`);
   const dir = join(base, 'film');
-  const v3 = join(dir, 'assets/vo-v3');
+  const v3 = join(dir, 'assets/vo');
   const raw = join(v3, 'raw');
   const vo = join(dir, 'assets/vo');
   await mkdir(raw, { recursive: true });

@@ -41,7 +41,7 @@ export const EXCEPT = {
     "landing-before-after",
     "landing-enabling",
     "landing-hero",
-    "landing-hero-v3",
+    "landing-hero-team",
     "landing-overview",
     "landing-overview-long2",
     "landing-overview-sections",
@@ -53,7 +53,7 @@ export const EXCEPT = {
   "tools/build-poster.mjs": ["block-0a", "landing-overview"],
   "tools/make-vtt.mjs": [
     "et-film-long",
-    "landing-hero-v3",
+    "landing-hero-team",
     "landing-overview-long2",
     "landing-overview-sections",
     "landing-route",

@@ -15,14 +15,14 @@ const accepted = parseBlocks(storyboard);
 
 // W3b (TASK-685): accepted speech ends (alignment of the re-voiced blocks) for the synthetic alignment clocks.
 const approvedSpeechEnd = { "0m": 8.682, 0: 16.6272, "0b": 12.6648, 1: 25.2132, 2: 29.4929, 3: 59.3864, 4: 19.3958, 5: 24.7693, 6: 10.8783 };
-// W3b: real ffprobe format-duration of assets/vo-v3 (blocks 1/3 agree with the t2/t4 plan clock within 0.005 s).
+// W3b: real ffprobe format-duration of assets/vo (blocks 1/3 agree with the t2/t4 plan clock within 0.005 s).
 const approvedFfprobeDuration = { "0m": 8.681973, 0: 16.547211, "0b": 12.664807, 1: 25.213243, 2: 29.493311, 3: 59.306417, 4: 19.315805, 5: 24.769252, 6: 10.798254 };
 
 function fixture() {
   mkdirSync(`${root}/work`, { recursive: true });
   const dir = mkdtempSync(`${root}/work/test-build-vo-`);
   const film = join(dir, "film");
-  for (const folder of ["tools", "assets/vo-v3", "assets/vo"]) mkdirSync(join(film, folder), { recursive: true });
+  for (const folder of ["tools", "assets/vo"]) mkdirSync(join(film, folder), { recursive: true });
   for (const tool of ["build-vo.mjs", "voice-p4.mjs", "json2js.mjs", "vo-tail-plan.json"]) copyFileSync(`${root}/tools/${tool}`, join(film, "tools", tool));
   writeFileSync(join(dir, "storyboard.md"), storyboard);
   // TASK-685: selective build — unselected scenes are kept by value from the accepted scenes.json.
@@ -31,9 +31,9 @@ function fixture() {
     const characters = [...accepted[id]];
     const end = approvedSpeechEnd[id];
     const align = { characters, character_start_times_seconds: characters.map((_, i) => (i * end) / characters.length), character_end_times_seconds: characters.map((_, i) => ((i + 1) * end) / characters.length) };
-    writeFileSync(join(film, `assets/vo-v3/block-${id}.alignment.json`), JSON.stringify(align));
+    writeFileSync(join(film, `assets/vo/block-${id}.alignment.json`), JSON.stringify(align));
     // Synthetic payloads: positive test stubs duration probing, without invoking audio tools.
-    writeFileSync(join(film, `assets/vo-v3/block-${id}.mp3`), `new audio ${id}`);
+    writeFileSync(join(film, `assets/vo/block-${id}.mp3`), `new audio ${id}`);
     // W3b: active 0m is kept as is (loudness-levelled copy of the same take); the other eight are replaced.
     writeFileSync(join(film, `assets/vo/scene-${id}.mp3`), `active audio ${id}`);
     writeFileSync(join(film, `assets/vo/scene-${id}.alignment.json`), `active alignment ${id}`);
@@ -65,7 +65,7 @@ for (const failure of ["old final block", "missing final block after interrupted
   test(`build-vo rejects ${failure} before ANY filesystem write`, () => {
     const { dir, film } = fixture();
     try {
-      const last = join(film, "assets/vo-v3/block-6.alignment.json");
+      const last = join(film, "assets/vo/block-6.alignment.json");
       if (failure === "old final block") {
         // Keep this stale revision independent of the mutable active media promoted by build-vo.
         const characters = [..."Теперь вы знаете, где вход в задачу и как закрепить версию кода."];
@@ -90,7 +90,7 @@ for (const failure of ["old final block", "missing final block after interrupted
 for (const [name, mutate, pattern] of [
   ["missing active 0m audio", (film) => rmSync(join(film, "assets/vo/scene-0m.mp3")), /scene-0m\.mp3/],
   ["tail-plan drift of the previous speech end", (film) => {
-    const p = join(film, "assets/vo-v3/block-1.alignment.json");
+    const p = join(film, "assets/vo/block-1.alignment.json");
     const a = JSON.parse(readFileSync(p, "utf8"));
     // Keep the 27.3 s ceil slot unchanged, so this isolates the speech-end guard.
     a.character_end_times_seconds[a.character_end_times_seconds.length - 1] += 0.001;
