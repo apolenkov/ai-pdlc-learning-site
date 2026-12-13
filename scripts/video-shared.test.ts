@@ -225,7 +225,7 @@ await test('копии роликов: пишутся в пустое место
 
 await test('манифесты копий: источники есть в Git, места копий в Git не лежат', () => {
   const tracked = new Set(
-    execFileSync('git', ['ls-files', '-z', '--', 'video'], {
+    execFileSync('git', ['ls-files', '-z'], {
       cwd: join(ROOT.video, '..'),
       encoding: 'utf8',
       maxBuffer: 64 * 1024 * 1024,
