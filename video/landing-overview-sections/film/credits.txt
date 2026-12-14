@@ -21,7 +21,7 @@ I −16 LUFS, TP −4,5 dBTP, дак подложки по голосу (sidecha
 `swipe.wav`, `subdrop.wav` — из библиотеки проекта, `earshot forge` v2 (`~/work/earshot`): СИНТЕЗ,
 внешней лицензии нет.
 `pop.wav`, `click.wav` — записи Freesound (Openverse), обрезаны и нормализованы.
-`hover.wav`, `keys.wav` в ролике не использованы.
+`hover.wav`, `typing.flac` в ролике не использованы.
 
 pop.wav (появление кольца, выноски, значка) — CC BY 4.0. Изменения: обрезан, нормализован и сведён с роликом.
 "Pop, Low, A (H1).wav" by InspectorJ is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.

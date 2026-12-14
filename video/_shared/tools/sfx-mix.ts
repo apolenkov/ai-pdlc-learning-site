@@ -30,8 +30,16 @@ import { isAlignment, isObject, isStrings, parseAs, readAs } from '../json-guard
 
 const here = dirname(fileURLToPath(import.meta.url));
 const SFX = resolve(here, '../sfx');
-// subdrop лежит во FLAC: PCM тот же, а WAV весил 200 КБ.
-const sfxFile = (kind: string) => join(SFX, `${kind}.${kind === 'subdrop' ? 'flac' : 'wav'}`);
+// subdrop и keys (typing.flac) лежат во FLAC: PCM тот же, а WAV весил больше порога.
+const SFX_FILES: Record<SfxKind, string> = {
+  swipe: 'swipe.wav',
+  hover: 'hover.wav',
+  subdrop: 'subdrop.flac',
+  pop: 'pop.wav',
+  click: 'click.wav',
+  keys: 'typing.flac',
+};
+const sfxFile = (kind: SfxKind) => join(SFX, SFX_FILES[kind]);
 const TARGET_LUFS = -16;
 const CEILING = 0.82; // −1,7 dBFS: запас под true peak после AAC; если кодек всё равно выше −1,55, потолок снижается
 const PEAK_DB: Record<SfxKind, number> = {
