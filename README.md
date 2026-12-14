@@ -146,6 +146,7 @@ npm run build:site
 ```
 
 Первая команда скачивает ролики без авторизации и проверяет размер и SHA-256. Без локального mp4 сборка скрывает плеер.
+Сайт CustomDev собирайте командой `COURSE_NAV=customdev npm run build:site`: перед ней `media:fetch` скачивает картинки из релиза `course-images-v1`, прямой запуск `scripts/build-learning-pages.ts` их не скачивает.
 Ролик П2 (`block-0a`) в выпуск не вошел. Исходники — в `video/`, озвучка — в релизе (`npm run video:fetch-sources`); записей экрана в Git нет. Правила производства — в [руководстве по видео](skills/course-video/SKILL.md).
 
 ### Проверки и публикация
