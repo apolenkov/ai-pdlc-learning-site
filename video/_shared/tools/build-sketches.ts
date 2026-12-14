@@ -45,16 +45,18 @@ const names = () => {
 };
 const minify = (s: string) => s.replace(/>\s+</g, '><').trim();
 
-export const sketchesJs = () =>
+/** Текст kit/sketches.js из пар «имя скетча, путь к SVG» в заданном порядке. */
+export const bundle = (sketches: [name: string, file: string][]) =>
   '/* ГЕНЕРИРУЕТСЯ: node tools/build-sketches.ts из assets/sketches/*.svg. Руками не править. */\n' +
   'window.SKETCHES = {\n' +
-  names()
+  sketches
     .map(
-      (n) =>
-        `${JSON.stringify(n)}: ${JSON.stringify(minify(readFileSync(`${dir}/${n}.svg`, 'utf8')))}`,
+      ([name, file]) =>
+        `${JSON.stringify(name)}: ${JSON.stringify(minify(readFileSync(file, 'utf8')))}`,
     )
     .join(',\n') +
   '\n};\n';
+export const sketchesJs = () => bundle(names().map((n) => [n, `${dir}/${n}.svg`]));
 
 function sheet(file: string) {
   const tmp = `${dir}/.contact-sheet.html`;

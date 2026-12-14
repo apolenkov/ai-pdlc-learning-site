@@ -2,6 +2,7 @@ import { cp, mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, resolve } from 'node:path';
 
 import { generated, targets } from '../../video/_shared/build-kit.ts';
+import { sketchVariants } from '../../video/_shared/build-sketch-variants.ts';
 import { filmCopies, ROOT as COPIES_ROOT } from '../../video/_shared/film-copies.ts';
 import { copies, termsFilms } from '../../video/_shared/sync.ts';
 
@@ -29,10 +30,14 @@ export const materializeShared = async (name: string, film: string): Promise<voi
       .filter((item) => item.film === name && item.target.startsWith(`${own}/`))
       .map((item) => ({ source: item.source, rel: relative(own, item.target) })),
   ];
+  // Общий на несколько роликов sketches.js не лежит в Git: на чистом клоне его нет и на диске.
+  const built = new Map(sketchVariants(COPIES_ROOT.shared).map((item) => [item.path, item.text]));
   for (const copy of all) {
     const target = join(film, copy.rel);
     await mkdir(dirname(target), { recursive: true });
-    await cp(copy.source, target);
+    const text = built.get(copy.source);
+    if (text === undefined) await cp(copy.source, target);
+    else await writeFile(target, text);
   }
   if (targets().includes(name)) {
     await mkdir(join(film, 'kit'), { recursive: true });

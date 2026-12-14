@@ -79,10 +79,13 @@ export const filmCopies = (root: CopiesRoot = ROOT): FilmCopy[] => {
 const digest = (path: string): string =>
   createHash('sha256').update(readFileSync(path)).digest('hex');
 
-/** Копии, которые есть на диске и отличаются от источника. */
+/** Копии, которые есть на диске и не совпадают с источником; источника может уже не быть. */
 export const copyDrift = (root: CopiesRoot = ROOT): string[] =>
   filmCopies(root)
-    .filter(({ source, target }) => existsSync(target) && digest(target) !== digest(source))
+    .filter(
+      ({ source, target }) =>
+        existsSync(target) && (!existsSync(source) || digest(target) !== digest(source)),
+    )
     .map(({ path }) => path);
 
 /** Учёт того, что разложила подготовка: по нему она отличает свою копию от изменённой автором. */
@@ -125,7 +128,15 @@ export const prepareCopies = (
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (process.argv.includes('--check')) {
     const found = copyDrift();
-    for (const path of found) console.error(`${path} отличается от своего источника`);
+    const sources = new Map(filmCopies().map(({ path, source }) => [path, source]));
+    for (const path of found) {
+      const source = sources.get(path);
+      console.error(
+        source && existsSync(source)
+          ? `${path} отличается от своего источника`
+          : `${path}: источника нет на диске, выполните npm run video:prepare`,
+      );
+    }
     console.log(
       found.length
         ? 'копии роликов расходятся с источниками'
