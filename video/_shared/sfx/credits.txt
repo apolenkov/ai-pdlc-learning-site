@@ -2,7 +2,7 @@
 
 Файлы в этом каталоге: swipe.wav, hover.wav, subdrop.flac — из earshot forge (синтез при создании
 библиотеки, см. README.md).
-pop.wav, click.wav, keys.wav — добавлены 18.10 из Openverse (Freesound); поле `attribution`
+pop.wav, click.wav, typing.flac — добавлены 18.10 из Openverse (Freesound); поле `attribution`
 приведено дословно, как отдал API.
 
 --- pop.wav (появление) ---
@@ -23,7 +23,7 @@ Attribution (дословно):
 Attribution (дословно):
 "UI Button Click" by benzix2 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
 
---- keys.wav (набор) ---
+--- typing.flac (набор) ---
 Источник: Openverse / Freesound
 Запись: "Single clicks Keyboard Sound", автор StrikeWhistler
 Страница: https://freesound.org/people/StrikeWhistler/sounds/580786
@@ -35,7 +35,7 @@ Attribution (дословно):
 --- Обработка (не генерация) ---
 Все три файла: обрезка окна, выравнивание пиков по конвенции набора (pop −22 dBFS, click и keys
 −24 dBFS) и экспорт в 48 кГц моно PCM s16le. Эти три файла — не синтез, а готовые записи
-Freesound (swipe, hover и subdrop, напротив, синтезированы earshot forge при создании библиотеки). Для keys.wav окно 7,00–9,20 с исходника (5 нажатий, между ними тишина) — в одном
+Freesound (swipe, hover и subdrop, напротив, синтезированы earshot forge при создании библиотеки). Для typing.flac окно 7,00–9,20 с исходника (5 нажатий, между ними тишина) — в одном
 запросе не нашлось клавиатуры короче 6,17 с.
 
 Атрибуцию CC BY для pop.wav показать на странице курса в разделе «Источники» со ссылкой на исходник и
