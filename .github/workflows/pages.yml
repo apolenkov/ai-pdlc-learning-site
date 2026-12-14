@@ -36,6 +36,8 @@ jobs:
       - run: npx --yes npm@12.2.0 ci --ignore-scripts --no-audit --no-fund
       # The build cuts films with separate voices from their MP4 pair (stream copy, no re-encoding).
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+      # Course images kept in a release (scripts/media-images.json), checked by size and sha256.
+      - run: npm run media:fetch
       # Lesson videos come from the media release by manifest (size and sha256 checked on download).
       - run: npm run video:fetch
       - run: npm run build:site

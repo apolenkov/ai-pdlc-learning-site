@@ -1,0 +1,267 @@
+[
+  {
+    "path": "docs/pages/sdlc-development/guides/assets/intent-gitlab-mr-approve.png",
+    "sha256": "19b3d29211c58da2d8be99420c6cc98319bae2c496e6109d44048aacb9c45061",
+    "size": 145459
+  },
+  {
+    "path": "docs/pages/sdlc-development/guides/assets/kilo-installed-extension.png",
+    "sha256": "98351b67e059cfe5d6623afbbf6777595cfda8859aefad22c7a6a65810bea7b4",
+    "size": 105674
+  },
+  {
+    "path": "docs/pages/sdlc-development/guides/assets/route-r1-vscode-publish-branch.png",
+    "sha256": "20d01ff4e4e56c06e329059aba3f22a50d73d4e2ecd33944f4f6c9dabfd65463",
+    "size": 308128
+  },
+  {
+    "path": "docs/pages/sdlc-development/guides/assets/route-r1-vscode-source-control-diff.png",
+    "sha256": "66015b2a2f47f0cc88bc969b17c3ecfee4b8ffd4f6c2048c87f9f99b1f8149ab",
+    "size": 426716
+  },
+  {
+    "path": "docs/pages/sdlc-development/guides/assets/route-r1-vscode-specification-editor.png",
+    "sha256": "463225db943106fc465250d39d0088f867a63499bf4043f45a45cd78746db261",
+    "size": 145591
+  },
+  {
+    "path": "docs/pages/sdlc-development/guides/assets/route-r2-vscode-specification-diff.png",
+    "sha256": "855b91d2f8faab0486f2cfeaebcbb30d52ab4a0e7c237af7fd54818045372e3f",
+    "size": 168914
+  },
+  {
+    "path": "docs/pages/sdlc-development/guides/assets/route-r2-vscode-staged-diff.png",
+    "sha256": "7e2123cc8432e0a73c55ce30814d91640bad9d2db3e33f572d0b00c7a48643f2",
+    "size": 148364
+  },
+  {
+    "path": "docs/pages/sdlc-development/guides/assets/route-r3-vscode-cumulative-contract-1200.webp",
+    "sha256": "e756e8c54a2ec8b2123767e007bde7a174c385a7f31db811700c9ea8638d0c82",
+    "size": 107738
+  },
+  {
+    "path": "docs/pages/sdlc-development/guides/assets/route-r3-vscode-cumulative-contract.png",
+    "sha256": "00f1dd3985c5c535d0144706a9c279998ebb3d003b9008c6f29f72b39fa9337d",
+    "size": 259908
+  },
+  {
+    "path": "docs/pages/sdlc-development/guides/assets/route-r3-vscode-init-current.jpg",
+    "sha256": "7aec8b5e251e73986ce6ab8b4652d8e52b690850909d8d89fdd81dfa1244cdc5",
+    "size": 139198
+  },
+  {
+    "path": "docs/pages/sdlc-development/guides/assets/route-r3-vscode-openspec-change.png",
+    "sha256": "eea8a671786db53216fe2559ab7686c97143b83b13f9d04bff071380ad3afca6",
+    "size": 196481
+  },
+  {
+    "path": "docs/pages/sdlc-development/guides/assets/route-r3-vscode-staged-diff-1200.webp",
+    "sha256": "a09c2f77c930489c64ae3e81e2a2bfd78d2397e3282a4e38974dded1537dd933",
+    "size": 113616
+  },
+  {
+    "path": "docs/pages/sdlc-development/guides/assets/route-r3-vscode-staged-diff.png",
+    "sha256": "222ec08af9fcf65359c1fe93866297dbb428be9f47c184b522bbf05e5883c6eb",
+    "size": 391083
+  },
+  {
+    "path": "docs/pages/sdlc-development/guides/assets/route-r3-vscode-traceability.png",
+    "sha256": "0e18c99e617688c854f11b20dc39dadd981a2a640f1dcc31b748a10f8125d286",
+    "size": 207426
+  },
+  {
+    "path": "docs/pages/sdlc-development/guides/assets/route-r4-kilo-grill-result-current.jpg",
+    "sha256": "055b68d4b1006bf68fc2706c669396252055d216b434a6562d06305d11b38d84",
+    "size": 108526
+  },
+  {
+    "path": "docs/pages/sdlc-development/guides/assets/route-r4-kilo-review-result-current.jpg",
+    "sha256": "e9a3a7ebfddcce8b08fb961ccce2a92efa09aa13e963735d83221d9a1e1de5b5",
+    "size": 104916
+  },
+  {
+    "path": "docs/pages/sdlc-development/guides/assets/route-r4-vscode-propose-result.png",
+    "sha256": "cb68ecbfa02999d5cf041972456b19c97ec8937b45503e80bfe2a49bafab68ea",
+    "size": 174870
+  },
+  {
+    "path": "docs/pages/sdlc-development/guides/assets/route-r4-vscode-staged-diff.jpg",
+    "sha256": "14280714a0ae4652220f870c9c942cd41bb5d8ba45e34c9a4504973a7a7b78f7",
+    "size": 182119
+  },
+  {
+    "path": "docs/pages/sdlc-development/guides/assets/route-r4-vscode-two-root.png",
+    "sha256": "d81acf05477071e744f0306868f70be20c0c967d1f48c37fe6cf55296a84662d",
+    "size": 186848
+  },
+  {
+    "path": "docs/pages/sdlc-development/harness-levels-bpmn.png",
+    "sha256": "1547d5a9a1525a38530e50df50b93ec4fd0bc81468ae215004f54d42134bc8a0",
+    "size": 648374
+  },
+  {
+    "path": "video/block-0/block-0-poster.jpg",
+    "sha256": "09ab6d8f01cb77b58dd7c109a6a9d74f8c3a4fa2e0e4675076c027e15c8ed0b7",
+    "size": 127706
+  },
+  {
+    "path": "video/block-0/course-film/poster.jpg",
+    "sha256": "c7bc75284bbb9c27a36a37c5bb4fb9ed97c63a5871fedb37710e473f98cc2d7b",
+    "size": 158099
+  },
+  {
+    "path": "video/block-dark-factory/course-film/poster.jpg",
+    "sha256": "4c2ae4a964efe55b204cc8e8b127706f8199a68c66a2681cb2d5787fb6e8d18e",
+    "size": 117910
+  },
+  {
+    "path": "video/block-delivery/block-delivery-poster.jpg",
+    "sha256": "43b279c6b85683e47d767c0693afaf18bfa5fd3fc8313f10d29c28bb710067ec",
+    "size": 129832
+  },
+  {
+    "path": "video/block-delivery/course-film/poster.jpg",
+    "sha256": "c25decc3642bfa4493f8a12e825fe28b3f6b8b4cb841750a0d68ef134c24095b",
+    "size": 154637
+  },
+  {
+    "path": "video/block-i1/course-film/poster.jpg",
+    "sha256": "e3131729be063e6a78bd5fdac53c460684a9d51407b34a8220256e53d59a64fc",
+    "size": 103248
+  },
+  {
+    "path": "video/block-i2/course-film/poster.jpg",
+    "sha256": "3d121ee0c705917861ae64547bfcf341676a967a5ce7ce7a53b1245ff9d565ed",
+    "size": 117584
+  },
+  {
+    "path": "video/block-i3/course-film/poster.jpg",
+    "sha256": "d790b768ca56b360172b55af52a574f38f060aa2153e899d62153bf80395b1da",
+    "size": 111998
+  },
+  {
+    "path": "video/block-i4/course-film/poster.jpg",
+    "sha256": "daef8c4c6563f94ba6c0a809cbbdcdd044697af6556dc807eaf2640ab321e7fa",
+    "size": 114036
+  },
+  {
+    "path": "video/block-map/course-film/poster.jpg",
+    "sha256": "a4c0c04b95a92228acbdaedf6ff82ba31cb414bbde0f1b6df418fdb7c7a1550a",
+    "size": 108415
+  },
+  {
+    "path": "video/block-map/film/assets/page/howto.png",
+    "sha256": "87b0d765436843e325c93636e9e98697db1ba4619b26947f763830d88b4bd4e7",
+    "size": 218748
+  },
+  {
+    "path": "video/block-map/film/assets/page/map.png",
+    "sha256": "bae9fa51620e43a7ea2d757971b265c38ce9b4cabeedfab8f14397efbc25bb6e",
+    "size": 708680
+  },
+  {
+    "path": "video/block-map/film/assets/page/s1-git-top.png",
+    "sha256": "14b03ad4b4ea6e0f29a1c9cfa451b32d23c167f54cef39ddb6dd647661ed5bdc",
+    "size": 320889
+  },
+  {
+    "path": "video/block-p4/block-p4-poster.jpg",
+    "sha256": "dc230f7978340d46415134a17087075246023c3d2433ec89d22a9b41422d3481",
+    "size": 119504
+  },
+  {
+    "path": "video/block-p4/course-film/poster.jpg",
+    "sha256": "4e9ec8124fe4c1d7a1c67d4d6c05523a279e639e9058c61934c377eaa351e632",
+    "size": 142319
+  },
+  {
+    "path": "video/block-r1/course-film/poster.jpg",
+    "sha256": "b18d2f9437db192aeb0ea742d8e5d94c4e00eb51b214e39c4336459c0538d387",
+    "size": 103235
+  },
+  {
+    "path": "video/block-r2/block-r2-poster.jpg",
+    "sha256": "2ec094efeab35d86d22ef6cac4a9bba3d407cc5c728d64c8486a274468d94b1b",
+    "size": 126573
+  },
+  {
+    "path": "video/block-r2/course-film/poster.jpg",
+    "sha256": "a1633e1afe055a0785bba5de5e43c8031faafe81754a66b78f41e4ef5d07a43c",
+    "size": 157525
+  },
+  {
+    "path": "video/block-r3/block-r3-poster.jpg",
+    "sha256": "2f7ed124afc655fd60b92a3b3c91861200eb921e9870d519c1bf5374414e6728",
+    "size": 116768
+  },
+  {
+    "path": "video/block-r3/course-film/poster.jpg",
+    "sha256": "2adee847b7bda82ee0a6f1b4d443bfa721159c3d19558f48e434d7a8f26e0df7",
+    "size": 140457
+  },
+  {
+    "path": "video/block-r4/block-r4-poster.jpg",
+    "sha256": "878d5d11fec09e0e689d3e6662eabe20b6b611f29deaab579953ca6b28aa3953",
+    "size": 110620
+  },
+  {
+    "path": "video/block-r4/course-film/poster.jpg",
+    "sha256": "8d26cc4bca7019d2582b5e03ce6f8fcb047b5d81838ba0a726e96785aaf7c5cc",
+    "size": 138981
+  },
+  {
+    "path": "video/block-r4legacy/block-r4legacy-poster.jpg",
+    "sha256": "2819b7df15be65964a7ee6c3d4731b638dc19729325fa53944bb6440a762fb31",
+    "size": 114219
+  },
+  {
+    "path": "video/block-r4legacy/course-film/poster.jpg",
+    "sha256": "96006c6df2f6b6a423c926121c5c01d4357be8c22afff3c4dfbe383512047d45",
+    "size": 137377
+  },
+  {
+    "path": "video/block-r4new/block-r4new-poster.jpg",
+    "sha256": "dd3882cd5ad2d89f4b02035134d26c749cdf0c569e34ed20ffab48da15005ecf",
+    "size": 124091
+  },
+  {
+    "path": "video/block-r4new/course-film/poster.jpg",
+    "sha256": "f3c3bf138d724f2e08afe3782309c1c7d296b65fc0ebe0952e00eebb1f054c91",
+    "size": 148705
+  },
+  {
+    "path": "video/block-sdd/block-sdd-poster.jpg",
+    "sha256": "73fa418a36c883db086bb00d50d802e2ad278b978ccf40342f6c183162107160",
+    "size": 108020
+  },
+  {
+    "path": "video/block-sdd/course-film/poster.jpg",
+    "sha256": "1d27fc89b78636e778c8705df1d347502d4e5c954e45bed234ba0ab493e385f7",
+    "size": 136179
+  },
+  {
+    "path": "video/block-team/block-team-poster.jpg",
+    "sha256": "1c2aad9de9fc87bd6d71b1fc74374cdb5392cd4771489d7cd626d16d653108f5",
+    "size": 118533
+  },
+  {
+    "path": "video/block-team/course-film/poster.jpg",
+    "sha256": "568dc441ed82aac5852ba9c58fc18aed37e3a9cc4789b75e88fd50843011f76a",
+    "size": 140905
+  },
+  {
+    "path": "video/landing-overview-sections/film/assets/page/page.jpg",
+    "sha256": "4b9b4cc40a2daa1988f6d9c4e4ad717ab998fe4fe49a1630e18543b3c8ad3b81",
+    "size": 1478901
+  },
+  {
+    "path": "video/landing-route/course-film/poster.jpg",
+    "sha256": "f248fea221a629b4f7d4373daefce902346fac0f04c6ff901c34ab4d475ae6f2",
+    "size": 116227
+  },
+  {
+    "path": "video/landing-route/film/assets/page/page.jpg",
+    "sha256": "3852e3751e2b9f1a8f60febf49045c13e998aa59fbcd2fa031d175f448b6f2b8",
+    "size": 1071378
+  }
+]

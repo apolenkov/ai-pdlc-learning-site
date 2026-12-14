@@ -30,6 +30,7 @@ import { sketchVariants } from '../video/_shared/build-sketch-variants.ts';
 import { duplicateGroups } from '../video/_shared/dedupe.ts';
 import { copyDrift, filmCopies, prepareCopies } from '../video/_shared/film-copies.ts';
 import { copies, drift, EXCEPT, filmFiles, films, missing, shared } from '../video/_shared/sync.ts';
+import { readImagesManifest } from './media-images.ts';
 import { materializeShared } from './video-captions-generators.test/shared-films.ts';
 
 // Фикстура: списки и варианты копируются, порождаемые kit.js собираются общим источником
@@ -246,7 +247,8 @@ await test('film-copies.ts как команда: раскладывает ко�
   }
 });
 
-await test('манифесты копий: источники есть в Git, места копий в Git не лежат', () => {
+await test('манифесты копий: источники есть в Git или в релизе картинок, копии в Git не лежат', async () => {
+  const released = new Set((await readImagesManifest(join(ROOT.video, '..'))).map((i) => i.path));
   const tracked = new Set(
     execFileSync('git', ['ls-files', '-z'], {
       cwd: join(ROOT.video, '..'),
@@ -260,7 +262,8 @@ await test('манифесты копий: источники есть в Git, �
   // Общие kit/sketches.js порождает подготовка: они, наоборот, в Git не лежат.
   const built = new Set(sketchVariants(join(ROOT.video, '_shared')).map(({ path }) => path));
   for (const { source, target } of all) {
-    assert.equal(tracked.has(repo(source)), !built.has(source), `Git и источник: ${repo(source)}`);
+    const kept = tracked.has(repo(source)) || released.has(repo(source));
+    assert.equal(kept, !built.has(source), `Git и источник: ${repo(source)}`);
     assert.equal(tracked.has(repo(target)), false, `копия в Git: ${repo(target)}`);
   }
   assert.equal(new Set(all.map((copy) => copy.target)).size, all.length);

@@ -1,8 +1,9 @@
 // The first renders of the lesson and landing films. Their players now open the course films, so the build
 // still verifies the downloaded files and uses them to assemble the pages, but does not publish them.
-// All of them stay in the media release.
+// All of them stay in the media release. The posters of the replaced lesson films go the same way:
+// no page of the public site names them.
 import { rm } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { basename, resolve } from 'node:path';
 
 import { GUIDE_VIDEOS, readVideoManifest } from './guide-video.ts';
 import { LANDING_VIDEO, readLandingVideoManifest } from './landing-video.ts';
@@ -13,6 +14,7 @@ export async function replacedFilms(root: string): Promise<string[]> {
     const manifest = await readVideoManifest(root, spec);
     for (const video of [manifest, manifest.localized?.en?.video])
       if (video) files.add(`media/guides/assets/video/${video.file}`);
+    files.add(`media/guides/assets/video/${basename(spec.poster)}`);
   }
   const landing = await readLandingVideoManifest(root);
   for (const video of [landing, landing.localized?.en?.video])
