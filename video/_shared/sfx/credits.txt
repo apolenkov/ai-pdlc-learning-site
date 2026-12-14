@@ -1,6 +1,6 @@
 Звуковые эффекты: источники и лицензии (набор роликов)
 
-Файлы в этом каталоге: swipe.wav, hover.wav, subdrop.wav — из earshot forge (синтез при создании
+Файлы в этом каталоге: swipe.wav, hover.wav, subdrop.flac — из earshot forge (синтез при создании
 библиотеки, см. README.md).
 pop.wav, click.wav, keys.wav — добавлены 18.10 из Openverse (Freesound); поле `attribution`
 приведено дословно, как отдал API.

@@ -30,6 +30,8 @@ import { isAlignment, isObject, isStrings, parseAs, readAs } from '../json-guard
 
 const here = dirname(fileURLToPath(import.meta.url));
 const SFX = resolve(here, '../sfx');
+// subdrop лежит во FLAC: PCM тот же, а WAV весил 200 КБ.
+const sfxFile = (kind: string) => join(SFX, `${kind}.${kind === 'subdrop' ? 'flac' : 'wav'}`);
 const TARGET_LUFS = -16;
 const CEILING = 0.82; // −1,7 dBFS: запас под true peak после AAC; если кодек всё равно выше −1,55, потолок снижается
 const PEAK_DB: Record<SfxKind, number> = {
@@ -145,7 +147,7 @@ const peakOf = (args: string[]): number => {
 };
 const voicePeak = peakOf(['-vn']);
 
-const inputs = ['-i', src, ...events.flatMap((e) => ['-i', join(SFX, `${e.kind}.wav`)])];
+const inputs = ['-i', src, ...events.flatMap((e) => ['-i', sfxFile(e.kind)])];
 if (music) inputs.push('-i', music);
 const legs = events.map((e, i) => {
   const ms = Math.round(e.t * 1000),

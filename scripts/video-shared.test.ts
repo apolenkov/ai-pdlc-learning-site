@@ -1,3 +1,4 @@
+import { alignments } from '../video/_shared/build-alignment.ts';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import {
@@ -259,8 +260,9 @@ await test('манифесты копий: источники есть в Git и
   const repo = (path: string): string =>
     relative(join(ROOT.video, '..'), path).split(sep).join('/');
   const all = filmCopies();
-  // Общие kit/sketches.js порождает подготовка: они, наоборот, в Git не лежат.
-  const built = new Set(sketchVariants(join(ROOT.video, '_shared')).map(({ path }) => path));
+  // Общие kit/sketches.js и склеенные alignment порождает подготовка: они, наоборот, в Git не лежат.
+  const shared = join(ROOT.video, '_shared');
+  const built = new Set([...sketchVariants(shared), ...alignments(shared)].map(({ path }) => path));
   for (const { source, target } of all) {
     const kept = tracked.has(repo(source)) || released.has(repo(source));
     assert.equal(kept, !built.has(source), `Git и источник: ${repo(source)}`);
@@ -368,12 +370,13 @@ await test('kitDrift: копия с баннером вне списков — �
 
 await test('kitDrift: конфиг без строки в списках — сирота', () => {
   withFixture((root) => {
-    // block-0a — ручная копия варианта H, ни в одну полосу не входит: конфиг для неё — сирота.
-    editConfigs(root, 'block-0a', { variant: 'H' });
+    // unlisted-film ни в одну полосу не входит: конфиг для него — сирота.
+    editConfigs(root, 'unlisted-film', { variant: 'H' });
     const found = kitDrift(root);
     assert.ok(
       found.some(
-        (line) => line.includes('block-0a') && line.includes('не указан ни в одном списке полос'),
+        (line) =>
+          line.includes('unlisted-film') && line.includes('не указан ни в одном списке полос'),
       ),
       found.join('\n'),
     );

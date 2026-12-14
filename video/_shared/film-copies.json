@@ -132,5 +132,20 @@
   ],
   "../docs/pages/sdlc-development/guides/assets/route-r3-vscode-openspec-change.png": [
     "landing-pdlc/film/assets/openspec.png"
+  ],
+  "_shared/variants/block-0/kit/sketches.js": [
+    "block-0/film/kit/sketches.js"
+  ],
+  "_shared/variants/block-0a/kit/sketches.js": [
+    "block-0a/film/kit/sketches.js"
+  ],
+  "_shared/variants/intent-overview/kit/sketches.js": [
+    "intent-overview/film/kit/sketches.js"
+  ],
+  "_shared/variants/landing-hero-team/kit/sketches.js": [
+    "landing-hero-team/film/kit/sketches.js"
+  ],
+  "_shared/variants/landing-team-long/kit/sketches.js": [
+    "landing-team-long/film/kit/sketches.js"
   ]
 }

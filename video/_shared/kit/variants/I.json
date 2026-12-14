@@ -1,0 +1,16 @@
+{
+ "variant": "I",
+ "description": "комментарий называет tools/scene.ts",
+ "bodySha256": "d7271a570df2a3d20891f40a9cd48cd81a782823f494638d2d0e7100a816a435",
+ "hunks": [
+  {
+   "start": 258,
+   "remove": [
+    "    box.setAttribute(\"data-layout-allow-caption-zone\", \"\"); // субтитры живут в нижней полосе; остальной контент — выше SAFE_BOTTOM (tools/scene.mjs check)"
+   ],
+   "add": [
+    "    box.setAttribute(\"data-layout-allow-caption-zone\", \"\"); // субтитры живут в нижней полосе; остальной контент — выше SAFE_BOTTOM (tools/scene.ts check)"
+   ]
+  }
+ ]
+}

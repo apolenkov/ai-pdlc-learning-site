@@ -1,0 +1,76 @@
+{
+ "variant": "H",
+ "description": "свой split шапки, «части a–b», старый словарь субтитров и экспорт backSub",
+ "bodySha256": "282668ae3102e2c923827c4ca9c6f3bc49db9285309ad1eadb9dc8ee019c1cf3",
+ "hunks": [
+  {
+   "start": 143,
+   "remove": [
+    "    const total = config.total || o.total || 14, half = Math.ceil(total / 2);"
+   ],
+   "add": [
+    "    const total = config.total || o.total || 14, half = config.split || Math.ceil(total / 2);   // split: сколько шагов в первом блоке («На компьютере»)"
+   ]
+  },
+  {
+   "start": 146,
+   "remove": [
+    "    const left = (n) => (n >= total ? \"последний шаг\" : `осталось ${total - n}`);"
+   ],
+   "add": [
+    "    const left = (n) => (n >= total ? \"последняя часть\" : `осталось ${total - n}`);"
+   ]
+  },
+  {
+   "start": 148,
+   "remove": [
+    "      ? (m === \"intro\" ? `<b>${total} частей</b>` : m === \"done\" ? `<b>Готово: ${total} из ${total}</b>` : `<b>Часть ${n} из ${total}</b>`)",
+    "      : m === \"intro\" ? `<b>${total} шагов в двух частях</b>`",
+    "      : m === \"done\" ? `<b>Готово: ${total} из ${total}</b>`",
+    "      : `<b>Шаг ${n} из ${total}</b><span> · ${left(n)}</span>`;"
+   ],
+   "add": [
+    "      ? (m === \"intro\" ? `<b>${total} частей</b>` : m === \"done\" ? `<b>Готово</b>` : `<b>Часть ${n} ·</b>`)",
+    "      : m === \"intro\" ? `<b>${total} частей</b>`",
+    "      : m === \"done\" ? `<b>Готово</b>`",
+    "      : `<b>Часть ${n} ·</b><span> · ${left(n)}</span>`;"
+   ]
+  },
+  {
+   "start": 171,
+   "remove": [
+    "      const pl = mk(\"div\", \"k-pl\" + (parts ? \" k-chapter\" : \"\"), parts ? `<b>${esc(name)}</b>` : `<b>${esc(name)}</b><span>шаги ${a}–${b}</span>`, parts ? stepEl : grp);"
+   ],
+   "add": [
+    "      const pl = mk(\"div\", \"k-pl\" + (parts ? \" k-chapter\" : \"\"), parts ? `<b>${esc(name)}</b>` : `<b>${esc(name)}</b><span>части ${a}–${b}</span>`, parts ? stepEl : grp);"
+   ]
+  },
+  {
+   "start": 246,
+   "remove": [
+    "  /* Озвучка записана по-русски («Гитлаб», «эс-ди-ди»), на экране — как на страницах («GitLab», «SDD»): словарь terms.json. */"
+   ],
+   "add": [
+    "  /* Озвучка записана по-русски («Гитлаб», «Коммит»), на экране — как на страницах («GitLab», «Commit»): словарь terms.json. */"
+   ]
+  },
+  {
+   "start": 258,
+   "remove": [
+    "    box.setAttribute(\"data-layout-allow-caption-zone\", \"\"); // субтитры живут в нижней полосе; остальной контент — выше SAFE_BOTTOM (tools/scene.mjs check)"
+   ],
+   "add": [
+    "    box.setAttribute(\"data-layout-allow-caption-zone\", \"\"); // субтитры живут в нижней полосе; остальной контент — выше SAFE_BOTTOM (tools/scene.ts check)"
+   ]
+  },
+  {
+   "start": 810,
+   "remove": [
+    "    stageIn, stageOut, swap, popIn, popOut, icons: ICONS, token: css, mdClasses, mdRender, splitSpan, sentenceSpans,"
+   ],
+   "add": [
+    "    stageIn, stageOut, swap, popIn, popOut, icons: ICONS, token: css, mdClasses, mdRender, splitSpan, sentenceSpans, backSub,"
+   ]
+  }
+ ]
+}
