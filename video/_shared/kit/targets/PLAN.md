@@ -41,7 +41,7 @@
 | 3 | landing-team-long, pdlc-guide-long, pdlc-guide-short (A), block-i2, block-i3 (C) | A + C | список полосы + конфиги C (`variant C`, полный `bodySha256` из `variants/C.json`), сборка, кадры | — |
 | 4 | block-r1, block-r2, block-0, block-delivery, block-team | B | первая: механизм вариантов в `build-kit.ts`, `kit/variants/B..G.json`, конфиги и сборка своих пяти, кадры | — |
 | 5 | block-sdd, block-r4legacy (B), block-p4, block-r4 (E), block-i4 (C) | B + E + C | список полосы + конфиги B/E/C, сборка, кадры | — |
-| 6 | block-r3, block-r4new (D), block-dark-factory (F), block-i1 (G), block-0a (H) | D + F + G + H | список полосы + конфиги D/F/G, сборка, кадры | H block-0a: свой `split` шапки, старый словарь и тест-фикстуры — вариант не выражается, остаётся ручной копией (в списки полос не входит) |
+| 6 | block-r3, block-r4new (D), block-dark-factory (F), block-i1 (G), block-0a (H) | D + F + G + H | список полосы + конфиги D/F/G, сборка, кадры | с 14.12 H (block-0a) и I (landing-overview-sections, landing-route) тоже порождаются, ручных копий нет |
 
 ## Порядок слияния
 

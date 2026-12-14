@@ -112,6 +112,11 @@ video/_shared/music/*.aac
 /video/block-dark-factory/film/meta.json
 /video/block-dark-factory/film/package.json
 /video/block-delivery/film/compositions/scene-t1.meta.json
+/video/block-0/film/kit/sketches.js
+/video/block-0a/film/kit/sketches.js
+/video/intent-overview/film/kit/sketches.js
+/video/landing-hero-team/film/kit/sketches.js
+/video/landing-team-long/film/kit/sketches.js
 /video/block-delivery/film/kit/sketches.js
 /video/block-delivery/film/meta.json
 /video/block-i1/film/kit/sketches.js

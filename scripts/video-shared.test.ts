@@ -368,12 +368,13 @@ await test('kitDrift: копия с баннером вне списков — �
 
 await test('kitDrift: конфиг без строки в списках — сирота', () => {
   withFixture((root) => {
-    // block-0a — ручная копия варианта H, ни в одну полосу не входит: конфиг для неё — сирота.
-    editConfigs(root, 'block-0a', { variant: 'H' });
+    // unlisted-film ни в одну полосу не входит: конфиг для него — сирота.
+    editConfigs(root, 'unlisted-film', { variant: 'H' });
     const found = kitDrift(root);
     assert.ok(
       found.some(
-        (line) => line.includes('block-0a') && line.includes('не указан ни в одном списке полос'),
+        (line) =>
+          line.includes('unlisted-film') && line.includes('не указан ни в одном списке полос'),
       ),
       found.join('\n'),
     );
