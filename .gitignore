@@ -36,6 +36,8 @@ dist/
 
 # Shared film files live once in video/_shared; `npm run video:prepare` materializes copies.
 # Do not commit a per-film copy: video/_shared/dedupe.ts fails when one returns.
+# Sketch bundles shared by several films are built by video/_shared/build-sketch-variants.ts.
+/video/_shared/variants/*/kit/sketches.js
 /video/.prepared-files.json
 /video/*/film/terms.json
 /video/*/film/assets/fonts/
