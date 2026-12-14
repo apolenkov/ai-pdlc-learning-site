@@ -1,3 +1,4 @@
+import { alignments } from '../video/_shared/build-alignment.ts';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import {
@@ -259,8 +260,9 @@ await test('манифесты копий: источники есть в Git и
   const repo = (path: string): string =>
     relative(join(ROOT.video, '..'), path).split(sep).join('/');
   const all = filmCopies();
-  // Общие kit/sketches.js порождает подготовка: они, наоборот, в Git не лежат.
-  const built = new Set(sketchVariants(join(ROOT.video, '_shared')).map(({ path }) => path));
+  // Общие kit/sketches.js и склеенные alignment порождает подготовка: они, наоборот, в Git не лежат.
+  const shared = join(ROOT.video, '_shared');
+  const built = new Set([...sketchVariants(shared), ...alignments(shared)].map(({ path }) => path));
   for (const { source, target } of all) {
     const kept = tracked.has(repo(source)) || released.has(repo(source));
     assert.equal(kept, !built.has(source), `Git и источник: ${repo(source)}`);

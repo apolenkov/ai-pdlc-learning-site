@@ -1,6 +1,7 @@
 import { cp, mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, resolve } from 'node:path';
 
+import { alignments } from '../../video/_shared/build-alignment.ts';
 import { generated, targets } from '../../video/_shared/build-kit.ts';
 import { sketchVariants } from '../../video/_shared/build-sketch-variants.ts';
 import { filmCopies, ROOT as COPIES_ROOT } from '../../video/_shared/film-copies.ts';
@@ -30,8 +31,14 @@ export const materializeShared = async (name: string, film: string): Promise<voi
       .filter((item) => item.film === name && item.target.startsWith(`${own}/`))
       .map((item) => ({ source: item.source, rel: relative(own, item.target) })),
   ];
-  // Общий на несколько роликов sketches.js не лежит в Git: на чистом клоне его нет и на диске.
-  const built = new Map(sketchVariants(COPIES_ROOT.shared).map((item) => [item.path, item.text]));
+  // Порождаемые источники не лежат в Git: на чистом клоне их нет и на диске.
+  const built = new Map(
+    [...sketchVariants(COPIES_ROOT.shared), ...alignments()].map((item) => [item.path, item.text]),
+  );
+  // Склеенный alignment самого ролика копируется не из Git, а собирается.
+  for (const item of alignments())
+    if (item.path.startsWith(`${own}/`))
+      all.push({ source: item.path, rel: relative(own, item.path) });
   for (const copy of all) {
     const target = join(film, copy.rel);
     await mkdir(dirname(target), { recursive: true });
