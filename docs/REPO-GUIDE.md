@@ -24,7 +24,7 @@
 - Общая навигация задаётся в `scripts/site-navigation-contract.ts`. После изменения запустите
   `node --experimental-strip-types scripts/update-site-navigation.ts`.
 - Прежние MP4 уроков и главной сборка скачивает и сверяет, но на сайт не кладёт: плееры открывают ролики курса
-  (`scripts/replaced-films.ts`).- Маршруты сайта перечислены в `scripts/pages-route-manifest.ts`, ресурсы гайдов — в `scripts/guide-content.ts`.
+  (`scripts/replaced-films.ts`). Постеры прежних уроков на сайт тоже не кладутся.- Маршруты сайта перечислены в `scripts/pages-route-manifest.ts`, ресурсы гайдов — в `scripts/guide-content.ts`.
   Новая страница или файл, которых нет в этих списках, не попадут в сайт: сборка и тесты это проверяют.
 
 - Крупные картинки сайта и роликов перечислены в `scripts/media-images.json` (путь, размер, sha256), их копии лежат в GitHub Release `course-images-v1`. Недостающие на место кладет `npm run media:fetch`; он сам запускается перед `video:prepare` и `build:site`. Чтобы заменить картинку, загрузите новую в релиз под именем `<первые 12 знаков sha256>-<имя>` (`gh release upload course-images-v1 <файл>`) и обновите ее строку в перечне: пока этого нет, загрузка останавливается и файл не трогает;
