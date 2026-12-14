@@ -73,6 +73,8 @@ dist/
 /video/*/film/tools/words.ts
 /video/*/film/tools/wrap-scene.ts
 /video/*/film/kit/README.md
+/video/*/film/kit/components-cards.md
+/video/*/film/kit/components-frame.md
 /video/*/film/kit/components.css
 /video/*/film/kit/long.css
 /video/*/film/kit/long.js

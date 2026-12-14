@@ -1,6 +1,8 @@
 {
   "block-0": [
     "kit/README.md",
+    "kit/components-cards.md",
+    "kit/components-frame.md",
     "kit/components.css",
     "kit/people.js",
     "kit/sketch.css",
@@ -24,6 +26,8 @@
   ],
   "block-0a": [
     "kit/README.md",
+    "kit/components-cards.md",
+    "kit/components-frame.md",
     "kit/components.css",
     "kit/people.js",
     "kit/sketch.css",
@@ -41,6 +45,8 @@
   ],
   "block-dark-factory": [
     "kit/README.md",
+    "kit/components-cards.md",
+    "kit/components-frame.md",
     "kit/components.css",
     "kit/people.js",
     "kit/sketch.css",
@@ -64,6 +70,8 @@
   ],
   "block-delivery": [
     "kit/README.md",
+    "kit/components-cards.md",
+    "kit/components-frame.md",
     "kit/components.css",
     "kit/people.js",
     "kit/sketch.css",
@@ -89,6 +97,8 @@
   ],
   "block-i1": [
     "kit/README.md",
+    "kit/components-cards.md",
+    "kit/components-frame.md",
     "kit/components.css",
     "kit/people.js",
     "kit/sketch.css",
@@ -114,6 +124,8 @@
   ],
   "block-i2": [
     "kit/README.md",
+    "kit/components-cards.md",
+    "kit/components-frame.md",
     "kit/components.css",
     "kit/people.js",
     "kit/sketch.css",
@@ -139,6 +151,8 @@
   ],
   "block-i3": [
     "kit/README.md",
+    "kit/components-cards.md",
+    "kit/components-frame.md",
     "kit/components.css",
     "kit/people.js",
     "kit/sketch.css",
@@ -164,6 +178,8 @@
   ],
   "block-i4": [
     "kit/README.md",
+    "kit/components-cards.md",
+    "kit/components-frame.md",
     "kit/components.css",
     "kit/people.js",
     "kit/sketch.css",
@@ -189,6 +205,8 @@
   ],
   "block-map": [
     "kit/README.md",
+    "kit/components-cards.md",
+    "kit/components-frame.md",
     "kit/components.css",
     "kit/people.js",
     "kit/sketch.css",
@@ -213,6 +231,8 @@
   ],
   "block-p4": [
     "kit/README.md",
+    "kit/components-cards.md",
+    "kit/components-frame.md",
     "kit/components.css",
     "kit/people.js",
     "kit/sketch.css",
@@ -237,6 +257,8 @@
   ],
   "block-r1": [
     "kit/README.md",
+    "kit/components-cards.md",
+    "kit/components-frame.md",
     "kit/components.css",
     "kit/people.js",
     "kit/sketch.css",
@@ -262,6 +284,8 @@
   ],
   "block-r2": [
     "kit/README.md",
+    "kit/components-cards.md",
+    "kit/components-frame.md",
     "kit/components.css",
     "kit/people.js",
     "kit/sketch.css",
@@ -286,6 +310,8 @@
   ],
   "block-r3": [
     "kit/README.md",
+    "kit/components-cards.md",
+    "kit/components-frame.md",
     "kit/components.css",
     "kit/people.js",
     "kit/sketch.css",
@@ -311,6 +337,8 @@
   ],
   "block-r4": [
     "kit/README.md",
+    "kit/components-cards.md",
+    "kit/components-frame.md",
     "kit/components.css",
     "kit/people.js",
     "kit/sketch.css",
@@ -336,6 +364,8 @@
   ],
   "block-r4legacy": [
     "kit/README.md",
+    "kit/components-cards.md",
+    "kit/components-frame.md",
     "kit/components.css",
     "kit/people.js",
     "kit/sketch.css",
@@ -361,6 +391,8 @@
   ],
   "block-r4new": [
     "kit/README.md",
+    "kit/components-cards.md",
+    "kit/components-frame.md",
     "kit/components.css",
     "kit/people.js",
     "kit/sketch.css",
@@ -386,6 +418,8 @@
   ],
   "block-sdd": [
     "kit/README.md",
+    "kit/components-cards.md",
+    "kit/components-frame.md",
     "kit/components.css",
     "kit/people.js",
     "kit/sketch.css",
@@ -411,6 +445,8 @@
   ],
   "block-team": [
     "kit/README.md",
+    "kit/components-cards.md",
+    "kit/components-frame.md",
     "kit/components.css",
     "kit/people.js",
     "kit/sketch.css",
@@ -523,6 +559,8 @@
   ],
   "landing-pdlc": [
     "kit/README.md",
+    "kit/components-cards.md",
+    "kit/components-frame.md",
     "kit/components.css",
     "kit/people.js",
     "kit/sketch.css",
