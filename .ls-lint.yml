@@ -8,8 +8,7 @@ ls:
   .dependency-cruiser.ts: kebab-case
 
 ignore:
+  # Git metadata; not repository content.
   - .git
-  - node_modules
-  - node_modules/**
+  # Installed packages; their names are not part of this repository.
   - "**/node_modules"
-  - "**/node_modules/**"

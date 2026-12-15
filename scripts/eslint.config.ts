@@ -21,9 +21,6 @@ const folderStructure = createFolderStructure({
 
 export default defineConfig(
   {
-    ignores: ["projectStructure.cache.json"],
-  },
-  {
     files: ["**/*.ts"],
     extends: [tseslint.configs.strictTypeChecked, tseslint.configs.stylisticTypeChecked],
     plugins: {
