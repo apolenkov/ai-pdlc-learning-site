@@ -1,0 +1,6 @@
+# Paths Prettier does not format: pointed paths, not masks for the whole tree.
+# Each group has a reason above it. A file is listed only when formatting breaks something.
+
+# Installed packages and the npm lockfile are written by npm, not by hand.
+node_modules/
+package-lock.json
