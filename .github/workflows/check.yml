@@ -34,13 +34,11 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '26'
-      # The check runs on plain Node.js. Only the type check needs packages; they come from
-      # scripts/package-lock.json with integrity hashes, without install scripts.
-      - name: Type-check
+      # The check runs on plain Node.js. Only the maintainer tooling needs packages; they come from
+      # scripts/package-lock.json with integrity hashes, without install scripts. The single gate runs
+      # types, lint, format, layers, unused code, copies, tests (each breaks one spot in a copy of the
+      # kit; the network is faked) and content (baseline contract, shared facts, local links).
+      - name: Check (types, lint, format, layers, unused, copies, tests, content)
         run: |
           npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
-          npm exec --prefix scripts --no -- tsc -p scripts
-      - name: Tests (each breaks one spot in a copy of the kit; the network is faked)
-        run: node --test scripts/check.test.ts
-      - name: Content (baseline contract, facts shared by the step documents, local links)
-        run: node scripts/check.ts
+          npm run check --prefix scripts

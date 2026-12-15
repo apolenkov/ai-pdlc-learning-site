@@ -4,8 +4,35 @@
   "description": "Type-check tooling for the maintainer scripts. Learners do not need it: Node.js runs the checks directly.",
   "license": "MIT",
   "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "typecheck": "node node_modules/typescript-compiler/bin/tsc -p tsconfig.json --pretty false",
+    "lint": "eslint --max-warnings 0 .",
+    "format": "prettier --check \"**/*.ts\"",
+    "format:check": "prettier --check \"**/*.ts\"",
+    "layers": "depcruise --config .dependency-cruiser.ts check.ts check.test.ts check check.test",
+    "unused": "knip --no-progress",
+    "copies": "jscpd --format typescript --min-lines 8 --min-tokens 30 --threshold 0 --reporters console check.ts check.test.ts check check.test",
+    "test:unit": "node --test check.test.ts",
+    "test:content": "node check.ts",
+    "test": "npm run typecheck && npm run lint && npm run format:check && npm run layers && npm run unused && npm run copies && npm run test:unit && npm run test:content",
+    "check": "npm test"
+  },
   "devDependencies": {
-    "@types/node": "26.6.11",
-    "typescript": "7.0.2"
+    "@types/node": "26.6.12",
+    "dependency-cruiser": "18.9.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-functional": "10.0.1",
+    "eslint-plugin-simple-import-sort": "14.0.0",
+    "eslint-plugin-sonarjs": "4.2.3",
+    "jiti": "2.7.0",
+    "jscpd": "5.4.3",
+    "knip": "6.56.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-compiler": "npm:typescript@7.0.2",
+    "typescript-eslint": "8.75.0"
   }
 }
