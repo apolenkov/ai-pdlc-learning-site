@@ -1,8 +1,9 @@
 import { execFile } from "node:child_process";
-import { promisify } from "node:util";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { root, readLock } from "./config.js";
+import { promisify } from "node:util";
+
+import { readLock, root } from "./config.js";
 
 const run = promisify(execFile);
 async function command(name: string, args: string[]): Promise<string> {
@@ -20,5 +21,5 @@ try {
   console.log(`doctor: PASS (${git}; ${node}; OpenSpec ${openspec}; service lock is valid)`);
 } catch (error) {
   console.error(`doctor: FAIL — ${error instanceof Error ? error.message : String(error)}`);
-  process.exitCode = 1;
+  process.exit(1);
 }

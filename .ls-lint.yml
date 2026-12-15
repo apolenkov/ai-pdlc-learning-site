@@ -1,0 +1,20 @@
+# File and directory names in kebab-case; test files end with .test.ts.
+ls:
+  .dir: kebab-case
+  .ts: kebab-case
+  .test.ts: kebab-case
+  .config.ts: kebab-case
+  .mjs: kebab-case
+  .js: kebab-case
+
+ignore:
+  - .git
+  # Dot-directories use their tool conventions, not kebab-case source names.
+  - .agents
+  - .githooks
+  - .github
+  - .openspec-store
+  - node_modules
+  - .workspace
+  - dist
+  - coverage

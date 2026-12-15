@@ -1,0 +1,13 @@
+# Paths Prettier does not format: point paths with a reason above each group.
+
+# Cache written by eslint-plugin-project-structure while linting; generated, not authored source.
+projectStructure.cache.json
+
+# Local read-only snapshots created by bootstrap; they must stay at their pinned commits.
+.workspace/
+
+# Third-party agent skills are copied verbatim and checked by SHA-256 against the provenance lock.
+.agents/skills/
+
+# The MTP provenance lock is written by scripts/sync-mtp-skills.ts with its exact serializer; formatting changes its bytes.
+.agents/mtp-skills.lock.json

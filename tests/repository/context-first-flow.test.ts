@@ -3,23 +3,31 @@ import { access, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { test } from "node:test";
 
-const root = resolve(import.meta.dirname, "..");
+const root = resolve(import.meta.dirname, "../..");
 
 test("context-first contract keeps MTP before OpenSpec and Apply separate", async () => {
   const agents = await readFile(resolve(root, "AGENTS.md"), "utf8");
-  const sequence = ["CONTEXT.md", "grill-with-docs", "OpenSpec Explore", "OpenSpec Propose", "Apply запускается отдельно"];
-  let previous = -1;
-  for (const marker of sequence) {
+  const sequence = [
+    "CONTEXT.md",
+    "grill-with-docs",
+    "OpenSpec Explore",
+    "OpenSpec Propose",
+    "Apply запускается отдельно",
+  ];
+  sequence.reduce((previous, marker) => {
     const position = agents.indexOf(marker);
     assert.ok(position > previous, `${marker} must appear in canonical flow order`);
-    previous = position;
-  }
+    return position;
+  }, -1);
   assert.match(agents, /MTP `to-spec` не используется/u);
 });
 
 test("small changes skip Explore only after decisions are closed", async () => {
   const agents = await readFile(resolve(root, "AGENTS.md"), "utf8");
-  assert.match(agents, /Если после grill остаётся существенная развилка, используйте OpenSpec Explore; иначе переходите к OpenSpec Propose/u);
+  assert.match(
+    agents,
+    /Если после grill остаётся существенная развилка, используйте OpenSpec Explore; иначе переходите к OpenSpec Propose/u,
+  );
   assert.match(agents, /продолжайте интервью до\s+явного подтверждения общего понимания/iu);
 });
 

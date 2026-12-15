@@ -3,22 +3,50 @@ import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promi
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { test } from "node:test";
-import { bootstrap } from "../scripts/bootstrap.js";
+
+import { bootstrap } from "../../scripts/bootstrap.js";
 import {
-  run,
+  commitAll,
+  createMetaFixture,
+  createPlanningFixture,
+  createPreparedBootstrapFixture,
+  createServiceFixture,
+  fixtureEnvironment,
   planningUrl,
-  serviceUrl,
   planningWorkspace,
+  registerStore,
+  run,
+  serviceUrl,
   serviceWorkspace,
   storeId,
-  commitAll,
-  createPlanningFixture,
-  createServiceFixture,
-  createMetaFixture,
-  fixtureEnvironment,
-  registerStore,
-  createPreparedBootstrapFixture,
-} from "./bootstrap-fixtures.js";
+} from "../fixtures/bootstrap-fixtures.js";
+
+type PreparedFixture = Awaited<ReturnType<typeof createPreparedBootstrapFixture>>;
+
+async function assertPinnedHeads(prepared: PreparedFixture): Promise<void> {
+  const { stdout: planningHead } = await run("git", [
+    "-C",
+    resolve(prepared.meta, planningWorkspace),
+    "rev-parse",
+    "HEAD",
+  ]);
+  const { stdout: serviceHead } = await run("git", [
+    "-C",
+    resolve(prepared.meta, serviceWorkspace),
+    "rev-parse",
+    "HEAD",
+  ]);
+  assert.equal(planningHead.trim(), prepared.planning.commit);
+  assert.equal(serviceHead.trim(), prepared.service.commit);
+  const { stdout: registry } = await run("openspec", ["store", "list", "--json"], {
+    cwd: prepared.meta,
+    env: prepared.environment,
+  });
+  assert.equal(
+    (JSON.parse(registry) as { stores: { root: string }[] }).stores[0]?.root,
+    await realpath(prepared.meta),
+  );
+}
 
 test("bootstrap is idempotent with separate pinned planning and service commits", async () => {
   const prepared = await createPreparedBootstrapFixture("course-bootstrap-");
@@ -27,16 +55,7 @@ test("bootstrap is idempotent with separate pinned planning and service commits"
     const second = await bootstrap(prepared.meta, prepared.environment);
     assert.match(first, /loaded read-only planning/u);
     assert.match(second, /already at clean pinned planning/u);
-
-    const { stdout: planningHead } = await run("git", ["-C", resolve(prepared.meta, planningWorkspace), "rev-parse", "HEAD"]);
-    const { stdout: serviceHead } = await run("git", ["-C", resolve(prepared.meta, serviceWorkspace), "rev-parse", "HEAD"]);
-    assert.equal(planningHead.trim(), prepared.planning.commit);
-    assert.equal(serviceHead.trim(), prepared.service.commit);
-    const { stdout: registry } = await run("openspec", ["store", "list", "--json"], {
-      cwd: prepared.meta,
-      env: prepared.environment,
-    });
-    assert.equal((JSON.parse(registry) as { stores: Array<{ root: string }> }).stores[0]?.root, await realpath(prepared.meta));
+    await assertPinnedHeads(prepared);
   } finally {
     await rm(prepared.fixture, { recursive: true, force: true });
   }
@@ -72,10 +91,18 @@ test("bootstrap rejects dirty meta state before creating workspaces", async () =
   const prepared = await createPreparedBootstrapFixture("course-bootstrap-dirty-");
   try {
     await writeFile(resolve(prepared.meta, "do-not-overwrite.md"), "keep this work\n");
-    await assert.rejects(bootstrap(prepared.meta, prepared.environment), /meta checkout has local changes/u);
+    await assert.rejects(
+      bootstrap(prepared.meta, prepared.environment),
+      /meta checkout has local changes/u,
+    );
     await assert.rejects(readFile(resolve(prepared.meta, serviceWorkspace, "README.md"), "utf8"));
-    await assert.rejects(readFile(resolve(prepared.meta, planningWorkspace, "openspec/config.yaml"), "utf8"));
-    assert.equal(await readFile(resolve(prepared.meta, "do-not-overwrite.md"), "utf8"), "keep this work\n");
+    await assert.rejects(
+      readFile(resolve(prepared.meta, planningWorkspace, "openspec/config.yaml"), "utf8"),
+    );
+    assert.equal(
+      await readFile(resolve(prepared.meta, "do-not-overwrite.md"), "utf8"),
+      "keep this work\n",
+    );
   } finally {
     await rm(prepared.fixture, { recursive: true, force: true });
   }
@@ -86,16 +113,22 @@ test("bootstrap rejects a documented service SHA that differs from the independe
   try {
     const transferPath = resolve(prepared.meta, "docs/course/stage-3-transfer.md");
     const transfer = await readFile(transferPath, "utf8");
-    await writeFile(transferPath, transfer.replace(prepared.service.commit, prepared.planning.commit));
+    await writeFile(
+      transferPath,
+      transfer.replace(prepared.service.commit, prepared.planning.commit),
+    );
     await commitAll(prepared.meta, "mismatched service provenance fixture");
-    await assert.rejects(bootstrap(prepared.meta, prepared.environment), /service SHA .* does not match services\.lock\.yaml/u);
+    await assert.rejects(
+      bootstrap(prepared.meta, prepared.environment),
+      /service SHA .* does not match services\.lock\.yaml/u,
+    );
     await assert.rejects(readFile(resolve(prepared.meta, serviceWorkspace, "README.md"), "utf8"));
   } finally {
     await rm(prepared.fixture, { recursive: true, force: true });
   }
 });
 
-for (const mismatch of [
+const mismatches = [
   {
     name: "a lost imported Change",
     path: "openspec/changes/add-payment-summary",
@@ -117,7 +150,8 @@ for (const mismatch of [
   {
     name: "changed bytes in an imported Change",
     path: "openspec/changes/add-reset-and-years-term/proposal.md",
-    mutate: async (path: string) => writeFile(path, "## Why\n\nChanged after the accepted planning SHA.\n"),
+    mutate: async (path: string) =>
+      writeFile(path, "## Why\n\nChanged after the accepted planning SHA.\n"),
     expected: /planning file differs.*add-reset-and-years-term\/proposal\.md/u,
   },
   {
@@ -127,9 +161,12 @@ for (const mismatch of [
       await mkdir(resolve(path, ".."), { recursive: true });
       await writeFile(path, "# Fake implemented baseline\n");
     },
-    expected: /planning inventory.*unexpected imported files: .*openspec\/specs\/credit-calculator\/spec\.md/u,
+    expected:
+      /planning inventory.*unexpected imported files: .*openspec\/specs\/credit-calculator\/spec\.md/u,
   },
-] as const) {
+] as const;
+
+mismatches.forEach((mismatch) => {
   test(`bootstrap rejects ${mismatch.name}`, async () => {
     const prepared = await createPreparedBootstrapFixture("course-bootstrap-tree-");
     try {
@@ -141,7 +178,7 @@ for (const mismatch of [
       await rm(prepared.fixture, { recursive: true, force: true });
     }
   });
-}
+});
 
 test("bootstrap rejects checked implementation tasks in any imported Change", async () => {
   const prepared = await createPreparedBootstrapFixture("course-bootstrap-checked-");
@@ -149,7 +186,10 @@ test("bootstrap rejects checked implementation tasks in any imported Change", as
     const tasksPath = resolve(prepared.meta, "openspec/changes/add-payment-summary/tasks.md");
     await writeFile(tasksPath, (await readFile(tasksPath, "utf8")).replace("- [ ]", "- [x]"));
     await commitAll(prepared.meta, "checked imported task fixture");
-    await assert.rejects(bootstrap(prepared.meta, prepared.environment), /add-payment-summary\/tasks\.md must keep all implementation tasks pending/u);
+    await assert.rejects(
+      bootstrap(prepared.meta, prepared.environment),
+      /add-payment-summary\/tasks\.md must keep all implementation tasks pending/u,
+    );
   } finally {
     await rm(prepared.fixture, { recursive: true, force: true });
   }
@@ -159,14 +199,24 @@ test("bootstrap rejects a wrong planning repository without falling back to the 
   const prepared = await createPreparedBootstrapFixture("course-bootstrap-source-");
   try {
     const manifestPath = resolve(prepared.meta, "docs/course/planning-provenance.json");
-    const manifest = JSON.parse(await readFile(manifestPath, "utf8")) as { source: { repository: string } };
-    manifest.source.repository = serviceUrl;
-    await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+    const manifest = JSON.parse(await readFile(manifestPath, "utf8")) as {
+      source: { repository: string };
+    };
+    const updated = { ...manifest, source: { ...manifest.source, repository: serviceUrl } };
+    await writeFile(manifestPath, `${JSON.stringify(updated, null, 2)}\n`);
     const transferPath = resolve(prepared.meta, "docs/course/stage-3-transfer.md");
-    await writeFile(transferPath, (await readFile(transferPath, "utf8")).replace(planningUrl, serviceUrl));
+    await writeFile(
+      transferPath,
+      (await readFile(transferPath, "utf8")).replace(planningUrl, serviceUrl),
+    );
     await commitAll(prepared.meta, "wrong planning source fixture");
-    await assert.rejects(bootstrap(prepared.meta, prepared.environment), /pinned source commit is unavailable/u);
-    await assert.rejects(readFile(resolve(prepared.meta, planningWorkspace, "openspec/config.yaml"), "utf8"));
+    await assert.rejects(
+      bootstrap(prepared.meta, prepared.environment),
+      /pinned source commit is unavailable/u,
+    );
+    await assert.rejects(
+      readFile(resolve(prepared.meta, planningWorkspace, "openspec/config.yaml"), "utf8"),
+    );
   } finally {
     await rm(prepared.fixture, { recursive: true, force: true });
   }
@@ -176,13 +226,27 @@ test("bootstrap rejects a source SHA whose tree is not available from the declar
   const prepared = await createPreparedBootstrapFixture("course-bootstrap-sha-");
   try {
     const manifestPath = resolve(prepared.meta, "docs/course/planning-provenance.json");
-    const manifest = JSON.parse(await readFile(manifestPath, "utf8")) as { source: { commit: string } };
-    manifest.source.commit = prepared.service.commit;
-    await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+    const manifest = JSON.parse(await readFile(manifestPath, "utf8")) as {
+      source: { commit: string };
+    };
+    const updated = {
+      ...manifest,
+      source: { ...manifest.source, commit: prepared.service.commit },
+    };
+    await writeFile(manifestPath, `${JSON.stringify(updated, null, 2)}\n`);
     const transferPath = resolve(prepared.meta, "docs/course/stage-3-transfer.md");
-    await writeFile(transferPath, (await readFile(transferPath, "utf8")).replace(prepared.planning.commit, prepared.service.commit));
+    await writeFile(
+      transferPath,
+      (await readFile(transferPath, "utf8")).replace(
+        prepared.planning.commit,
+        prepared.service.commit,
+      ),
+    );
     await commitAll(prepared.meta, "wrong planning SHA fixture");
-    await assert.rejects(bootstrap(prepared.meta, prepared.environment), /pinned source commit is unavailable/u);
+    await assert.rejects(
+      bootstrap(prepared.meta, prepared.environment),
+      /pinned source commit is unavailable/u,
+    );
   } finally {
     await rm(prepared.fixture, { recursive: true, force: true });
   }
@@ -194,7 +258,10 @@ test("bootstrap rejects a dirty existing planning snapshot without replacing it"
     await bootstrap(prepared.meta, prepared.environment);
     const sourceReadme = resolve(prepared.meta, planningWorkspace, "README-local.md");
     await writeFile(sourceReadme, "preserve this local snapshot change\n");
-    await assert.rejects(bootstrap(prepared.meta, prepared.environment), /workspace has local changes/u);
+    await assert.rejects(
+      bootstrap(prepared.meta, prepared.environment),
+      /workspace has local changes/u,
+    );
     assert.equal(await readFile(sourceReadme, "utf8"), "preserve this local snapshot change\n");
   } finally {
     await rm(prepared.fixture, { recursive: true, force: true });
@@ -206,13 +273,23 @@ test("bootstrap reports a conflicting Store root without replacing the registrat
   try {
     const planning = await createPlanningFixture(fixture);
     const service = await createServiceFixture(fixture);
-    const expectedMeta = await createMetaFixture(fixture, "expected-meta", planning, service.commit);
-    const otherMeta = await createMetaFixture(fixture, "other-meta", planning, service.commit);
+    const metaOptions = { planning, serviceCommit: service.commit };
+    const expectedMeta = await createMetaFixture(fixture, "expected-meta", metaOptions);
+    const otherMeta = await createMetaFixture(fixture, "other-meta", metaOptions);
     const environment = fixtureEnvironment(fixture, planning.bare, service.bare);
     await registerStore(otherMeta, environment);
-    await assert.rejects(bootstrap(expectedMeta, environment), /points to .*other-meta, expected .*expected-meta/u);
-    const { stdout } = await run("openspec", ["store", "list", "--json"], { cwd: expectedMeta, env: environment });
-    assert.equal((JSON.parse(stdout) as { stores: Array<{ root: string }> }).stores[0]?.root, await realpath(otherMeta));
+    await assert.rejects(
+      bootstrap(expectedMeta, environment),
+      /points to .*other-meta, expected .*expected-meta/u,
+    );
+    const { stdout } = await run("openspec", ["store", "list", "--json"], {
+      cwd: expectedMeta,
+      env: environment,
+    });
+    assert.equal(
+      (JSON.parse(stdout) as { stores: { root: string }[] }).stores[0]?.root,
+      await realpath(otherMeta),
+    );
   } finally {
     await rm(fixture, { recursive: true, force: true });
   }

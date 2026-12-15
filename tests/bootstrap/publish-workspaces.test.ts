@@ -3,7 +3,8 @@ import { access, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promise
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { type PreparedWorkspace, publishPreparedWorkspaces } from "../scripts/bootstrap.js";
+
+import { type PreparedWorkspace, publishPreparedWorkspaces } from "../../scripts/bootstrap.js";
 
 const exists = async (path: string) =>
   access(path).then(

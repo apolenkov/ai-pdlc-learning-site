@@ -2,11 +2,27 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { test } from "node:test";
+
 import { parse } from "yaml";
-import { root } from "../scripts/config.js";
+
+import { root } from "../../scripts/config.js";
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
+
+const isUnknownArray = (value: unknown): value is unknown[] => Array.isArray(value);
+
+function stepsOf(job: unknown): unknown[] {
+  assert.ok(isRecord(job), "a job is a mapping");
+  assert.ok(isUnknownArray(job.steps), "a job lists steps");
+  return job.steps;
+}
+
+function collectAction(step: unknown): string[] {
+  if (!isRecord(step)) return [];
+  if (isRecord(step.with)) assert.notEqual(step.with["persist-credentials"], true);
+  return typeof step.uses === "string" ? [step.uses] : [];
+}
 
 async function readYaml(path: string): Promise<Record<string, unknown>> {
   const document: unknown = parse(await readFile(resolve(root, path), "utf8"));
@@ -19,7 +35,7 @@ test("CI checks the same example base that README publishes", async () => {
     readFile(resolve(root, ".github/workflows/ci.yml"), "utf8"),
     readFile(resolve(root, "README.md"), "utf8"),
   ]);
-  const branch = workflow.match(/^\s*EXAMPLE_BRANCH:\s*(\S+)\s*$/mu)?.[1];
+  const branch = /^\s*EXAMPLE_BRANCH:\s*(\S+)\s*$/mu.exec(workflow)?.[1];
   assert.ok(branch, "the workflow names EXAMPLE_BRANCH");
   assert.ok(readme.includes(`\`${branch}\``), `README names ${branch}`);
 });
@@ -28,16 +44,13 @@ test("every workflow action is pinned to a full commit SHA and the token can onl
   const workflow = await readYaml(".github/workflows/ci.yml");
   assert.deepEqual(workflow.permissions, { contents: "read" });
   assert.ok(isRecord(workflow.jobs));
-  const references: string[] = [];
-  for (const job of Object.values(workflow.jobs)) {
-    assert.ok(isRecord(job) && Array.isArray(job.steps));
-    for (const step of job.steps) {
-      if (isRecord(step) && typeof step.uses === "string") references.push(step.uses);
-      if (isRecord(step) && isRecord(step.with)) assert.notEqual(step.with["persist-credentials"], true);
-    }
-  }
+  const references = Object.values(workflow.jobs).flatMap((job) =>
+    stepsOf(job).flatMap(collectAction),
+  );
   assert.ok(references.length >= 4, "the workflow uses actions");
-  for (const reference of references) assert.match(reference, /^[\w.-]+\/[\w.-]+@[0-9a-f]{40}$/u, reference);
+  references.forEach((reference) => {
+    assert.match(reference, /^[\w.-]+\/[\w.-]+@[0-9a-f]{40}$/u, reference);
+  });
 });
 
 test("the history scan downloads gitleaks at a pinned version and checks its digest", async () => {
@@ -47,21 +60,31 @@ test("the history scan downloads gitleaks at a pinned version and checks its dig
   assert.ok(isRecord(job.env));
   assert.match(String(job.env.GITLEAKS_VERSION), /^\d+\.\d+\.\d+$/u);
   assert.match(String(job.env.GITLEAKS_SHA256), /^[0-9a-f]{64}$/u);
-  assert.ok(Array.isArray(job.steps));
-  const commands = job.steps.flatMap((step) => (isRecord(step) && typeof step.run === "string" ? [step.run] : []));
-  const checkout = job.steps.find((step) => isRecord(step) && typeof step.uses === "string" && step.uses.startsWith("actions/checkout@"));
+  const steps = stepsOf(job);
+  const commands = steps.flatMap((step) =>
+    isRecord(step) && typeof step.run === "string" ? [step.run] : [],
+  );
+  const checkout = steps.find(
+    (step) =>
+      isRecord(step) && typeof step.uses === "string" && step.uses.startsWith("actions/checkout@"),
+  );
   assert.ok(isRecord(checkout) && isRecord(checkout.with));
   assert.equal(checkout.with["fetch-depth"], 0, "every commit is scanned, not only the tip");
   const install = commands.find((command) => command.includes("sha256sum --check"));
   assert.ok(install, "the download is verified before it is unpacked");
   assert.ok(install.indexOf("sha256sum --check") < install.indexOf("tar "), "verify, then unpack");
-  assert.ok(commands.some((command) => /gitleaks"? git\b/u.test(command)), "the scan walks the Git history");
+  assert.ok(
+    commands.some((command) => /gitleaks"? git\b/u.test(command)),
+    "the scan walks the Git history",
+  );
 });
 
 test("Dependabot watches the npm packages and the GitHub Actions", async () => {
   const config = await readYaml(".github/dependabot.yml");
   assert.equal(config.version, 2);
   assert.ok(Array.isArray(config.updates));
-  const ecosystems = config.updates.flatMap((update) => (isRecord(update) ? [update["package-ecosystem"]] : []));
+  const ecosystems = config.updates.flatMap((update) =>
+    isRecord(update) ? [update["package-ecosystem"]] : [],
+  );
   assert.deepEqual([...ecosystems].sort(), ["github-actions", "npm"]);
 });

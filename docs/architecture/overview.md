@@ -35,19 +35,19 @@ registration, a dirty snapshot or a moved pin is reported and left as it is.
 
 ## Modules
 
-| File | Job |
-| --- | --- |
-| [`bootstrap.ts`](../../scripts/bootstrap.ts) | Learner entry point. Checks the meta checkout and the Store registration, stages both snapshots, verifies them, then publishes them. |
-| [`course-context.ts`](../../scripts/course-context.ts) | The contract between the course documents and the data: planning manifest reader, traceability table, transfer record, file-by-file comparison with the planning commit. |
-| [`prepare-course-import.ts`](../../scripts/prepare-course-import.ts) | Organizer commands `stage` and `verify`: build the manifest from a planning commit and re-check a prepared base against it. |
-| [`planning-tree.ts`](../../scripts/planning-tree.ts) | The one list of planning files, shared by stage and verify, and the one rule that an imported Change keeps its tasks open. Accepts regular files only. |
-| [`workspace.ts`](../../scripts/workspace.ts) | Checks one snapshot: pinned HEAD, clean tree, stored origin URL. |
-| [`config.ts`](../../scripts/config.ts), [`repository-url.ts`](../../scripts/repository-url.ts) | Reads `services.lock.yaml`; accepts only credential-free HTTPS URLs. |
-| [`hashes.ts`](../../scripts/hashes.ts) | The one definition of a full Git SHA (40 hex digits) and of a SHA-256 digest (64). |
-| [`install-hooks.ts`](../../scripts/install-hooks.ts) | The npm `prepare` step: points the checkout at `.githooks` only when no hooks path is set, and skips with one line outside a Git work tree. |
-| [`sync-mtp-skills.ts`](../../scripts/sync-mtp-skills.ts) | Installs and verifies the third-party agent skills against a lock with a SHA-256 per file. |
-| [`privacy-scan.ts`](../../scripts/privacy-scan.ts) | Pattern scan of the working tree for the course host name, symbolic links and key files. |
-| [`entry.ts`](../../scripts/entry.ts), [`order.ts`](../../scripts/order.ts), [`doctor.ts`](../../scripts/doctor.ts) | Entry-point test that survives symlinked paths, locale-independent ordering, tool check. |
+| File                                                                                                               | Job                                                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`bootstrap.ts`](../../scripts/bootstrap.ts)                                                                       | Learner entry point. Checks the meta checkout and the Store registration, stages both snapshots, verifies them, then publishes them.                                     |
+| [`course-context.ts`](../../scripts/course/course-context.ts)                                                      | The contract between the course documents and the data: planning manifest reader, traceability table, transfer record, file-by-file comparison with the planning commit. |
+| [`prepare-course-import.ts`](../../scripts/course/prepare-course-import.ts)                                        | Organizer commands `stage` and `verify`: build the manifest from a planning commit and re-check a prepared base against it.                                              |
+| [`planning-tree.ts`](../../scripts/course/planning-tree.ts)                                                        | The one list of planning files, shared by stage and verify, and the one rule that an imported Change keeps its tasks open. Accepts regular files only.                   |
+| [`workspace.ts`](../../scripts/workspace.ts)                                                                       | Checks one snapshot: pinned HEAD, clean tree, stored origin URL.                                                                                                         |
+| [`config.ts`](../../scripts/config.ts), [`repository-url.ts`](../../scripts/repository-url.ts)                     | Reads `services.lock.yaml`; accepts only credential-free HTTPS URLs.                                                                                                     |
+| [`hashes.ts`](../../scripts/hashes.ts)                                                                             | The one definition of a full Git SHA (40 hex digits) and of a SHA-256 digest (64).                                                                                       |
+| [`install-hooks.ts`](../../scripts/install-hooks.ts)                                                               | The npm `prepare` step: points the checkout at `.githooks` only when no hooks path is set, and skips with one line outside a Git work tree.                              |
+| [`sync-mtp-skills.ts`](../../scripts/sync-mtp-skills.ts)                                                           | Installs and verifies the third-party agent skills against a lock with a SHA-256 per file.                                                                               |
+| [`privacy-scan.ts`](../../scripts/privacy-scan.ts)                                                                 | Pattern scan of the working tree for the course host name, symbolic links and key files.                                                                                 |
+| [`entry.ts`](../../scripts/entry.ts), [`order.ts`](../../scripts/order.ts), [`doctor.ts`](../../scripts/doctor.ts) | Entry-point test that survives symlinked paths, locale-independent ordering, tool check.                                                                                 |
 
 ## Design decisions
 
@@ -84,7 +84,7 @@ registration, a dirty snapshot or a moved pin is reported and left as it is.
   files) use the process environment.
 - **Tests use real Git.** Fixtures are throwaway repositories. The fork fallback
   in `docs/workspace-setup.md` is extracted and executed by
-  [`fork-fallback.test.ts`](../../tests/fork-fallback.test.ts) with the machine's
+  [`fork-fallback.test.ts`](../../tests/course/fork-fallback.test.ts) with the machine's
   Git config switched off: a right SHA, a wrong SHA and a branch that already
   exists.
 - **Part of the route text is pinned.** The learner and the agent follow README
@@ -115,5 +115,5 @@ registration, a dirty snapshot or a moved pin is reported and left as it is.
 ## Where to start reading
 
 1. [`scripts/bootstrap.ts`](../../scripts/bootstrap.ts): the whole flow in one file.
-2. [`scripts/course-context.ts`](../../scripts/course-context.ts): what "prepared" means.
-3. [`tests/fork-fallback.test.ts`](../../tests/fork-fallback.test.ts): a document block run as a test.
+2. [`scripts/course-context.ts`](../../scripts/course/course-context.ts): what "prepared" means.
+3. [`tests/fork-fallback.test.ts`](../../tests/course/fork-fallback.test.ts): a document block run as a test.

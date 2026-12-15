@@ -1,13 +1,20 @@
-import { test } from "node:test";
 import assert from "node:assert/strict";
-import { isGitSha, isSha256 } from "../scripts/hashes.js";
-import { keepsAllTasksPending } from "../scripts/planning-tree.js";
+import { test } from "node:test";
+
+import { keepsAllTasksPending } from "../../scripts/course/planning-tree.js";
+import { isGitSha, isSha256 } from "../../scripts/hashes.js";
 
 test("a Git SHA is exactly 40 lowercase hexadecimal digits, a SHA-256 exactly 64", () => {
   assert.ok(isGitSha("0123456789abcdef0123456789abcdef01234567"));
-  for (const wrong of ["", "0123456789abcdef0123456789abcdef0123456", "0123456789ABCDEF0123456789ABCDEF01234567", "0123456789abcdef0123456789abcdef0123456g", " 0123456789abcdef0123456789abcdef01234567"]) {
+  [
+    "",
+    "0123456789abcdef0123456789abcdef0123456",
+    "0123456789ABCDEF0123456789ABCDEF01234567",
+    "0123456789abcdef0123456789abcdef0123456g",
+    " 0123456789abcdef0123456789abcdef01234567",
+  ].forEach((wrong) => {
     assert.equal(isGitSha(wrong), false, wrong);
-  }
+  });
   assert.ok(isSha256("a".repeat(64)));
   assert.equal(isSha256("a".repeat(63)), false);
   assert.equal(isSha256("A".repeat(64)), false);

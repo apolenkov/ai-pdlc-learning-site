@@ -14,7 +14,7 @@
 > and service snapshots are cloned at full pinned SHAs into a staging directory
 > and moved into place only after that check; an existing OpenSpec Store
 > registration is never replaced without explicit confirmation. `npm ci && npm
-> run check` (Node 26) runs the type check, tests on throwaway Git
+run check` (Node 26) runs the type check, tests on throwaway Git
 > repositories, skill hashes, strict OpenSpec validation and a privacy scan (host names, forbidden files); secrets are searched by gitleaks in CI and, if installed, in pre-push.
 > [CI](.github/workflows/ci.yml) also bootstraps the published example base
 > against the pinned service, with the example's own scripts and with the
@@ -25,12 +25,12 @@
 
 ![Импортированные требования и проверка правила о лимите кредита в OpenSpec](https://github.com/apolenkov/ai-pdlc-learning-stage-4-requirements/releases/download/c1338-demo-2026-12-10/ai-pdlc-learning-stage-4-requirements-demo.gif)
 
-| | |
-| --- | --- |
-| Шаг курса | [Шаг 4. Команда продукта](https://apolenkov.github.io/ai-pdlc-learning/guides/s4-team.html) и [шаг 5. Контекст продукта](https://apolenkov.github.io/ai-pdlc-learning/guides/s4-product.html) |
-| Вход | учебная база — ветка `course/<LOGIN>/stage-4-import-base`, которую готовит организатор; без организатора — опубликованная `course/example/stage-4-import-base-openspec-230-r2` из этого репозитория: вы получаете её из своего fork, сверяете SHA с исходным репозиторием курса и сами создаёте из неё личную базу `course/your_login/stage-4-import-base` |
-| Действие | в личной ветке от базы аналитик готовит Change в `openspec/`, сверяясь с read-only снимками в `.workspace/` |
-| Результат | PR с Change в своём fork метарепозитория, одобренный владельцем продукта; архитектор приглашён через @, потому что изменение затрагивает интеграцию с системой банка |
+|           |                                                                                                                                                                                                                                                                                                                                                            |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Шаг курса | [Шаг 4. Команда продукта](https://apolenkov.github.io/ai-pdlc-learning/guides/s4-team.html) и [шаг 5. Контекст продукта](https://apolenkov.github.io/ai-pdlc-learning/guides/s4-product.html)                                                                                                                                                              |
+| Вход      | учебная база — ветка `course/<LOGIN>/stage-4-import-base`, которую готовит организатор; без организатора — опубликованная `course/example/stage-4-import-base-openspec-230-r2` из этого репозитория: вы получаете её из своего fork, сверяете SHA с исходным репозиторием курса и сами создаёте из неё личную базу `course/your_login/stage-4-import-base` |
+| Действие  | в личной ветке от базы аналитик готовит Change в `openspec/`, сверяясь с read-only снимками в `.workspace/`                                                                                                                                                                                                                                                |
+| Результат | PR с Change в своём fork метарепозитория, одобренный владельцем продукта; архитектор приглашён через @, потому что изменение затрагивает интеграцию с системой банка                                                                                                                                                                                       |
 
 **С чего начать.** На GitHub нажмите **Fork**. Учебная база — не `main`, поэтому снимите флажок **Copy the main branch only**. Если вы работаете в GitLab, создайте проект через **New project → Import project → Repository by URL** и вставьте адрес `https://github.com/apolenkov/ai-pdlc-learning-stage-4-requirements.git`. Дальше порядок зависит от того, есть ли у вас организатор: раздел 1 описывает оба маршрута.
 
@@ -101,7 +101,6 @@ Planning SHA и service SHA фиксируют независимые роли: 
 
 1. [Шаги 1–2. Создайте fork и подготовьте комплект](docs/workspace-setup.md).
 2. [Шаги 3–8. Прочитайте контракт, создайте ветку и подготовьте Change](docs/planning-workflow.md).
-
 
 ## STOP: реализация отдельно
 

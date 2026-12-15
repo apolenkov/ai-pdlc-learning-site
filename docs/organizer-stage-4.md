@@ -42,7 +42,7 @@ npm run setup
 ```bash
 stage_parent="$(mktemp -d)"
 staged_import="$stage_parent/import"
-npm exec tsx -- scripts/prepare-course-import.ts stage \
+npm exec tsx -- scripts/course/prepare-course-import.ts stage \
   --source <PLANNING_SOURCE_CHECKOUT> \
   --commit <PLANNING_SHA> \
   --output "$staged_import"
@@ -114,7 +114,7 @@ cp docs/templates/requirements-traceability.md docs/course/requirements-traceabi
 Helper повторно применяет тот же контракт, что bootstrap, и ничего не исправляет:
 
 ```bash
-npm exec tsx -- scripts/prepare-course-import.ts verify \
+npm exec tsx -- scripts/course/prepare-course-import.ts verify \
   --source <PLANNING_SOURCE_CHECKOUT> \
   --target .
 npm exec openspec -- validate --all --strict --no-interactive
