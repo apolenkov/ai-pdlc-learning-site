@@ -9,30 +9,30 @@ const openSpecEntrypoint = resolve(
   "@fission-ai",
   "openspec",
   "bin",
-  "openspec.js"
+  "openspec.js",
 );
 
-type StoreRoot = {
+interface StoreRoot {
   path?: unknown;
   source?: unknown;
   store_id?: unknown;
-};
+}
 
-type OpenSpecResult = {
+interface OpenSpecResult {
   changes?: unknown;
   root?: StoreRoot;
-};
+}
 
 function runJson(arguments_: string[]): OpenSpecResult {
   const result = spawnSync(process.execPath, [openSpecEntrypoint, ...arguments_], {
     cwd: root,
-    encoding: "utf8"
+    encoding: "utf8",
   });
 
   if (result.error) throw result.error;
   if (result.status !== 0) {
     throw new Error(
-      `OpenSpec ${arguments_.join(" ")} failed (${result.status ?? "unknown"}):\n${result.stderr || result.stdout}`
+      `OpenSpec ${arguments_.join(" ")} failed (${String(result.status ?? "unknown")}):\n${result.stderr || result.stdout}`,
     );
   }
 
@@ -40,16 +40,17 @@ function runJson(arguments_: string[]): OpenSpecResult {
 }
 
 export function declaredRoot(result: OpenSpecResult, command: string): StoreRoot {
-  assert.equal(result.root?.source, "declared", `${command}: root.source`);
+  const rootEntry = result.root ?? {};
+  assert.equal(rootEntry.source, "declared", `${command}: root.source`);
   assert.equal(
-    result.root?.store_id,
+    rootEntry.store_id,
     "sdd-credit-calculator-product-meta",
-    `${command}: root.store_id`
+    `${command}: root.store_id`,
   );
-  const path = result.root?.path;
+  const path = rootEntry.path;
   assert.ok(typeof path === "string" && path.length > 0, `${command}: root.path`);
   assert.ok(Array.isArray(result.changes), `${command}: changes`);
-  return result.root;
+  return rootEntry;
 }
 
 if (import.meta.main) {

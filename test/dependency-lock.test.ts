@@ -6,32 +6,33 @@ import { test } from "node:test";
 const root = resolve(import.meta.dirname, "..");
 const patched = [8, 0, 2] as const;
 
-type Lock = { packages: Record<string, { name?: string; version?: string }> };
+interface Lock {
+  packages: Record<string, { name?: string; version?: string }>;
+}
 
 function atLeast(version: string | undefined, minimum: readonly number[]): boolean {
   const [core, prerelease] = (version ?? "").split("-", 2);
   const parts = core?.split(".").map(Number) ?? [];
-  for (const [index, wanted] of minimum.entries()) {
-    const part = parts[index] ?? 0;
-    if (part !== wanted) return part > wanted;
-  }
-  // 8.0.2-rc.0 sorts before 8.0.2.
-  return prerelease === undefined;
+  const difference = minimum
+    .map((wanted, index) => [parts[index] ?? 0, wanted] as const)
+    .find(([part, wanted]) => part !== wanted);
+  if (!difference) return prerelease === undefined;
+  return difference[0] > difference[1];
 }
 
 test("every node-tar in the lock is at least the patched 8.0.2", async () => {
   const lock = JSON.parse(await readFile(join(root, "package-lock.json"), "utf8")) as Lock;
   const entries = Object.entries(lock.packages).filter(
-    ([path, entry]) => /(^|\/)node_modules\/tar$/u.test(path) || entry.name === "tar"
+    ([path, entry]) => /(^|\/)node_modules\/tar$/u.test(path) || entry.name === "tar",
   );
 
   assert.ok(entries.length > 0, "the lock must contain node-tar");
-  for (const [path, entry] of entries) {
+  entries.forEach(([path, entry]) => {
     assert.ok(
       atLeast(entry.version, patched),
-      `${path} is ${entry.version}; node-tar before ${patched.join(".")} has high advisories`
+      `${path} is ${String(entry.version)}; node-tar before ${patched.join(".")} has high advisories`,
     );
-  }
+  });
 });
 
 test("package.json overrides node-tar for the OpenSpec pin", async () => {

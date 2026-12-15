@@ -1,7 +1,16 @@
-import { type ExecFileSyncOptionsWithStringEncoding, execFileSync } from "node:child_process";
+import { execFileSync, type ExecFileSyncOptionsWithStringEncoding } from "node:child_process";
 import { realpathSync } from "node:fs";
 import { resolve } from "node:path";
+
 import { gitEnvironment } from "./repository-files.ts";
+
+function repositoryTop(options: ExecFileSyncOptionsWithStringEncoding): string | undefined {
+  try {
+    return execFileSync("git", ["rev-parse", "--show-toplevel"], options).trim();
+  } catch {
+    return undefined;
+  }
+}
 
 /**
  * Points core.hooksPath at .githooks when `root` is the top of its own Git checkout, and returns
@@ -13,15 +22,10 @@ export function installHooks(root: string): boolean {
     cwd: root,
     env: gitEnvironment,
     encoding: "utf8",
-    stdio: ["ignore", "pipe", "ignore"]
+    stdio: ["ignore", "pipe", "ignore"],
   };
-  let top: string;
-  try {
-    top = execFileSync("git", ["rev-parse", "--show-toplevel"], options).trim();
-  } catch {
-    return false;
-  }
-  if (realpathSync(top) !== realpathSync(root)) return false;
+  const top = repositoryTop(options);
+  if (top === undefined || realpathSync(top) !== realpathSync(root)) return false;
   execFileSync("git", ["config", "core.hooksPath", ".githooks"], options);
   return true;
 }
@@ -31,6 +35,6 @@ if (import.meta.main) {
   console.log(
     installed
       ? "Хук pre-push включён: git будет запускать .githooks/pre-push."
-      : "Это не корень git-репозитория, хуки не настроены. Проверку запускает npm run check:code."
+      : "Это не корень git-репозитория, хуки не настроены. Проверку запускает npm run check:code.",
   );
 }

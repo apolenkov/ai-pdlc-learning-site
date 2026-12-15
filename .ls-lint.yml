@@ -1,0 +1,17 @@
+ls:
+  .dir: kebab-case
+  .ts: kebab-case
+  .test.ts: kebab-case
+
+ignore:
+  - .git
+  - node_modules
+  - dist
+  - coverage
+  - test-results
+  - playwright-report
+  # Fixed platform and harness paths that tools require verbatim, not project names.
+  - .agents
+  - .githooks
+  - .github
+  - .gitlab

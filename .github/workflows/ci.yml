@@ -1,5 +1,5 @@
 # The standalone service gate: the same `npm run check:code` as the pre-push hook
-# (types, Biome lint, runtime and repository-contract tests, privacy scan, build),
+# (types, ESLint, Prettier, structure/layers/unused/copies checks, tests, privacy scan, build),
 # a smoke test of the built page in the runner's Chrome, lychee for local links and anchors,
 # and gitleaks over every commit. The hook runs neither Chrome nor lychee, and runs gitleaks
 # only when version 8.19 or newer is installed.

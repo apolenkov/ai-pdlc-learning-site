@@ -34,11 +34,11 @@
 - Собранная страница содержит Content Security Policy из
   [vite.config.ts](vite.config.ts). `connect-src 'none'` запрещает запросы из
   скриптов (`fetch`, XHR, WebSocket, EventSource, `sendBeacon`), `default-src
-  'self'` запрещает чужие скрипты, стили и картинки, `form-action 'none'`
+'self'` запрещает чужие скрипты, стили и картинки, `form-action 'none'`
   запрещает отправку формы. Переход на другой адрес (`location`, `window.open`)
   CSP не запрещает, его ищет `privacy:scan`. [Тест сборки](test/build.test.ts)
   проверяет политику в итоговом `index.html` и отсутствие сетевых API в
-  собранном JavaScript. [Тест в Chrome](e2e/calculator.spec.ts) открывает собранную
+  собранном JavaScript. [Тест в Chrome](e2e/calculator.test.ts) открывает собранную
   страницу и проверяет, что браузер отклоняет `fetch` из ее скрипта. Dev-сервер работает без CSP: горячей перезагрузке нужен
   WebSocket.
 - `npm run privacy:scan` входит в `npm run check:code`. Он проверяет файлы,

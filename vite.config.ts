@@ -11,7 +11,7 @@ export const contentSecurityPolicy = [
   "img-src 'self' data:",
   "form-action 'none'",
   "base-uri 'none'",
-  "object-src 'none'"
+  "object-src 'none'",
 ].join("; ");
 
 function contentSecurityPolicyMeta(): Plugin {
@@ -22,9 +22,9 @@ function contentSecurityPolicyMeta(): Plugin {
       {
         tag: "meta",
         attrs: { "http-equiv": "Content-Security-Policy", content: contentSecurityPolicy },
-        injectTo: "head-prepend"
-      }
-    ]
+        injectTo: "head-prepend",
+      },
+    ],
   };
 }
 
@@ -32,5 +32,5 @@ export default defineConfig({
   base: "./",
   // The modulepreload polyfill calls fetch(); the page has one entry chunk and does not need it.
   build: { modulePreload: { polyfill: false } },
-  plugins: [contentSecurityPolicyMeta()]
+  plugins: [contentSecurityPolicyMeta()],
 });

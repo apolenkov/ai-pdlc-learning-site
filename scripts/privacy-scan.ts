@@ -1,85 +1,89 @@
 import { readFileSync } from "node:fs";
 import { extname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+
 import { listRepositoryFiles } from "./repository-files.ts";
 
 // A pattern search, not data-flow analysis: an early signal next to the CSP in the built page.
 // Secrets are not searched here: gitleaks does that in the pre-push hook and in CI.
 const sourceExtensions = new Set([".cjs", ".js", ".mjs", ".ts", ".tsx"]);
 
+interface Rule {
+  label: string;
+  pattern: RegExp;
+}
+
 const forbiddenFiles = [
   // .env and .env.*, except the committed .env.example template (gitleaks reads its contents).
   /(^|\/)\.env(?!\.example$)($|\.)/,
   /(^|\/)\.workspace\//,
   /(^|\/)id_(?:rsa|dsa|ecdsa|ed25519)$/,
-  /\.(?:key|pem|p12|pfx)$/
+  /\.(?:key|pem|p12|pfx)$/,
 ];
 
-const sourceRules = [
+const sourceRules: readonly Rule[] = [
   {
     label: "найден сетевой API",
-    pattern: /\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon)\b/
+    pattern: /\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon)\b/,
   },
   {
     label: "найдено хранилище браузера",
     pattern:
-      /\b(?:localStorage|sessionStorage|indexedDB)\b|\bcaches\.|\bdocument\.cookie\b|\bcookieStore\b/
+      /\b(?:localStorage|sessionStorage|indexedDB)\b|\bcaches\.|\bdocument\.cookie\b|\bcookieStore\b/,
   },
   {
     // CSP does not stop navigation, so leaving the page with data in the URL is caught here.
     label: "найден переход на другой адрес",
     pattern:
-      /\bwindow\.open\s*(?:\?\.\s*)?\(|\blocation\s*(?:\.\s*(?:href|pathname|search|hash|host|hostname|port|protocol)\s*)?(?:\+|\|\||&&|\?\?)?=(?![=>])|\blocation\s*\.\s*(?:assign|replace)\s*(?:\?\.\s*)?\(/
+      /\bwindow\.open\s*(?:\?\.\s*)?\(|\blocation\s*(?:\.\s*(?:href|pathname|search|hash|host|hostname|port|protocol)\s*)?(?:\+|\|\||&&|\?\?)?=(?![=>])|\blocation\s*\.\s*(?:assign|replace)\s*(?:\?\.\s*)?\(/,
   },
   {
     label: "найдена загрузка внешнего ресурса",
-    pattern: /\bimport\s*\(|\bnew\s+(?:Image|Worker|SharedWorker)\b/
-  }
+    pattern: /\bimport\s*\(|\bnew\s+(?:Image|Worker|SharedWorker)\b/,
+  },
 ];
 
-const pageRules = [
+const pageRules: readonly Rule[] = [
   {
     label: "ресурс загружается с внешнего адреса",
     pattern:
-      /<(?:script|link|img|iframe|source|video|audio|embed|track|object)\b[^>]*\b(?:src|href|data|srcset)\s*=\s*["']?(?:https?:)?\/\//i
+      /<(?:script|link|img|iframe|source|video|audio|embed|track|object)\b[^>]*\b(?:src|href|data|srcset)\s*=\s*["']?(?:https?:)?\/\//i,
   },
   { label: "встроенный скрипт", pattern: /<script\b(?![^>]*\bsrc\s*=)[^>]*>/i },
-  { label: "форма отправляет данные", pattern: /<form\b[^>]*\baction\s*=/i }
+  { label: "форма отправляет данные", pattern: /<form\b[^>]*\baction\s*=/i },
 ];
 
-const styleRules = [
+const styleRules: readonly Rule[] = [
   {
     label: "стиль загружает внешний ресурс",
-    pattern: /url\(\s*["']?(?:https?:)?\/\/|@import\b/i
-  }
+    pattern: /url\(\s*["']?(?:https?:)?\/\/|@import\b/i,
+  },
 ];
+
+function rulesForFile(name: string, extension: string): readonly Rule[] {
+  if (/^(?:src|public)\//u.test(name) && sourceExtensions.has(extension)) return sourceRules;
+  if (extension === ".html") return pageRules;
+  if (extension === ".css") return styleRules;
+  return [];
+}
+
+function checkFile(root: string, file: string): string[] {
+  const name = relative(root, file).split(sep).join("/");
+  const forbidden = forbiddenFiles.some((pattern) => pattern.test(name))
+    ? [`запрещённый файл: ${name}`]
+    : [];
+  const rules = rulesForFile(name, extname(file));
+  if (rules.length === 0) return forbidden;
+  const content = readFileSync(file, "utf8");
+  const findings = rules
+    .filter(({ pattern }) => pattern.test(content))
+    .map(({ label }) => `${name}: ${label}`);
+  return [...forbidden, ...findings];
+}
 
 /** Every finding as "path: reason"; an empty list means the tree passed. */
 export function findPrivacyIssues(root: string): string[] {
-  const errors: string[] = [];
-  const report = (file: string, label: string) =>
-    errors.push(`${relative(root, file).split(sep).join("/")}: ${label}`);
-  const check = (file: string, content: string, rules: { label: string; pattern: RegExp }[]) => {
-    for (const { label, pattern } of rules) {
-      if (pattern.test(content)) report(file, label);
-    }
-  };
-
-  for (const file of listRepositoryFiles(root)) {
-    const name = relative(root, file).split(sep).join("/");
-    if (forbiddenFiles.some((pattern) => pattern.test(name))) {
-      errors.push(`запрещённый файл: ${name}`);
-    }
-    const extension = extname(file);
-    // public/ is copied into the build as is, so its scripts follow the same rules as src/.
-    const rules = [
-      /^(?:src|public)\//u.test(name) && sourceExtensions.has(extension) ? sourceRules : [],
-      extension === ".html" ? pageRules : [],
-      extension === ".css" ? styleRules : []
-    ].flat();
-    if (rules.length > 0) check(file, readFileSync(file, "utf8"), rules);
-  }
-  return errors;
+  return listRepositoryFiles(root).flatMap((file) => checkFile(root, file));
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -88,6 +92,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     throw new Error(`Проверка приватности не пройдена:\n- ${errors.join("\n- ")}`);
   }
   console.log(
-    "Проверка приватности пройдена: сетевых API, хранилищ браузера и внешних ресурсов не найдено."
+    "Проверка приватности пройдена: сетевых API, хранилищ браузера и внешних ресурсов не найдено.",
   );
 }

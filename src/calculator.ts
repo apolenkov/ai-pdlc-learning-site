@@ -13,23 +13,30 @@ export interface LoanResult {
 export type LoanField = keyof LoanInput;
 export type LoanInputErrors = Partial<Record<LoanField, string>>;
 
+function problem(condition: boolean, message: string): string | undefined {
+  return condition ? message : undefined;
+}
+
 /** One rule set for the form and the calculator: an empty or non-numeric field arrives as NaN. */
 export function validateLoanInput(input: LoanInput): LoanInputErrors {
-  const errors: LoanInputErrors = {};
+  const principal = problem(
+    !Number.isFinite(input.principal) || input.principal <= 0,
+    "Сумма кредита должна быть числом больше нуля.",
+  );
+  const annualRate = problem(
+    !Number.isFinite(input.annualRate) || input.annualRate < 0,
+    "Ставка должна быть числом и не может быть отрицательной.",
+  );
+  const months = problem(
+    !Number.isInteger(input.months) || input.months <= 0,
+    "Срок должен быть целым числом месяцев больше нуля.",
+  );
 
-  if (!Number.isFinite(input.principal) || input.principal <= 0) {
-    errors.principal = "Сумма кредита должна быть числом больше нуля.";
-  }
-
-  if (!Number.isFinite(input.annualRate) || input.annualRate < 0) {
-    errors.annualRate = "Ставка должна быть числом и не может быть отрицательной.";
-  }
-
-  if (!Number.isInteger(input.months) || input.months <= 0) {
-    errors.months = "Срок должен быть целым числом месяцев больше нуля.";
-  }
-
-  return errors;
+  return {
+    ...(principal === undefined ? {} : { principal }),
+    ...(annualRate === undefined ? {} : { annualRate }),
+    ...(months === undefined ? {} : { months }),
+  };
 }
 
 export function calculateLoan(input: LoanInput): LoanResult {
@@ -54,7 +61,7 @@ export function calculateLoan(input: LoanInput): LoanResult {
   // huge term rounds the payment to 0 ₽ and the overpayment is minus the sum), so each is checked.
   if (![monthlyPayment, totalPayment, overpayment].every(Number.isSafeInteger)) {
     throw new Error(
-      "Результат слишком велик для расчёта до рубля. Уменьшите сумму, ставку или срок кредита."
+      "Результат слишком велик для расчёта до рубля. Уменьшите сумму, ставку или срок кредита.",
     );
   }
 

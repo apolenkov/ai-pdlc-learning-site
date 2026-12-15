@@ -13,3 +13,6 @@ output/playwright/
 .idea/
 .vscode/
 *.log
+
+# project-structure cache written by eslint-plugin-project-structure
+projectStructure.cache.json
