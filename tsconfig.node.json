@@ -8,6 +8,10 @@
     "test/**/*.ts",
     "e2e/**/*.ts",
     "vite.config.ts",
-    "playwright.config.ts"
+    "playwright.config.ts",
+    "eslint.config.ts",
+    "prettier.config.ts",
+    ".dependency-cruiser.ts",
+    "knip.ts"
   ]
 }

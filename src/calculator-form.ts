@@ -1,112 +1,150 @@
 import {
   calculateLoan,
-  validateLoanInput,
   type LoanField,
   type LoanInput,
   type LoanInputErrors,
-  type LoanResult
+  type LoanResult,
+  validateLoanInput,
 } from "./calculator.ts";
 
 const EMPTY_RESULT = "—";
+const FIELD_NAMES: readonly LoanField[] = ["principal", "annualRate", "months"];
+const CALCULATION_ERROR = "Не удалось рассчитать платёж. Проверьте значения.";
 
 const formatRubles = new Intl.NumberFormat("ru-RU", {
   style: "currency",
   currency: "RUB",
-  maximumFractionDigits: 0
+  maximumFractionDigits: 0,
 });
 
-function requiredElement<T extends Element>(root: ParentNode, selector: string): T {
-  const element = root.querySelector<T>(selector);
+interface FieldElements {
+  input: HTMLInputElement;
+  error: HTMLElement;
+}
+
+type FormFields = Record<LoanField, FieldElements>;
+
+interface CalculatorElements {
+  form: HTMLFormElement;
+  payment: HTMLElement;
+  total: HTMLElement;
+  overpayment: HTMLElement;
+  errorSummary: HTMLElement;
+  fields: FormFields;
+}
+
+type CalculationOutcome = { ok: true; result: LoanResult } | { ok: false; message: string };
+
+function requiredElement(root: ParentNode, selector: string): Element {
+  const element = root.querySelector(selector);
   if (!element) {
     throw new Error(`Не найден элемент: ${selector}`);
   }
   return element;
 }
 
-/** Connects the loan form found in `root` to the calculator and renders the initial result. */
-export function mountCalculator(root: ParentNode): void {
-  const form = requiredElement<HTMLFormElement>(root, "#loan-form");
-  const payment = requiredElement<HTMLElement>(root, "#monthly-payment");
-  const total = requiredElement<HTMLElement>(root, "#total-payment");
-  const overpayment = requiredElement<HTMLElement>(root, "#overpayment");
-  const errorSummary = requiredElement<HTMLElement>(root, "#error-summary");
-
-  const fields: Record<LoanField, { input: HTMLInputElement; error: HTMLElement }> = {
-    principal: {
-      input: requiredElement<HTMLInputElement>(root, "#principal"),
-      error: requiredElement<HTMLElement>(root, "#principal-error")
-    },
-    annualRate: {
-      input: requiredElement<HTMLInputElement>(root, "#annual-rate"),
-      error: requiredElement<HTMLElement>(root, "#annual-rate-error")
-    },
-    months: {
-      input: requiredElement<HTMLInputElement>(root, "#months"),
-      error: requiredElement<HTMLElement>(root, "#months-error")
-    }
+function fieldElements(root: ParentNode, id: string): FieldElements {
+  return {
+    input: requiredElement(root, `#${id}`) as HTMLInputElement,
+    error: requiredElement(root, `#${id}-error`) as HTMLElement,
   };
+}
 
-  // valueAsNumber is NaN for an empty or non-numeric field, so a cleared rate never becomes 0%.
-  function readInput(): LoanInput {
+function collectElements(root: ParentNode): CalculatorElements {
+  return {
+    form: requiredElement(root, "#loan-form") as HTMLFormElement,
+    payment: requiredElement(root, "#monthly-payment") as HTMLElement,
+    total: requiredElement(root, "#total-payment") as HTMLElement,
+    overpayment: requiredElement(root, "#overpayment") as HTMLElement,
+    errorSummary: requiredElement(root, "#error-summary") as HTMLElement,
+    fields: {
+      principal: fieldElements(root, "principal"),
+      annualRate: fieldElements(root, "annual-rate"),
+      months: fieldElements(root, "months"),
+    },
+  };
+}
+
+// valueAsNumber is NaN for an empty or non-numeric field, so a cleared rate never becomes 0%.
+function readInput(fields: FormFields): LoanInput {
+  return {
+    principal: fields.principal.input.valueAsNumber,
+    annualRate: fields.annualRate.input.valueAsNumber,
+    months: fields.months.input.valueAsNumber,
+  };
+}
+
+function renderFieldError(fields: FormFields, errors: LoanInputErrors, name: LoanField): void {
+  const message = errors[name] ?? "";
+  const { input, error } = fields[name];
+  error.replaceChildren(message);
+  input.setAttribute("aria-invalid", String(Boolean(message)));
+}
+
+function renderFieldErrors(fields: FormFields, errors: LoanInputErrors): void {
+  FIELD_NAMES.forEach((name) => {
+    renderFieldError(fields, errors, name);
+  });
+}
+
+function showError(elements: CalculatorElements, message: string, focusError: boolean): void {
+  elements.payment.replaceChildren(EMPTY_RESULT);
+  elements.total.replaceChildren(EMPTY_RESULT);
+  elements.overpayment.replaceChildren(EMPTY_RESULT);
+  elements.errorSummary.removeAttribute("hidden");
+  elements.errorSummary.replaceChildren(message);
+  if (focusError) {
+    elements.errorSummary.focus();
+  }
+}
+
+function clearError(elements: CalculatorElements): void {
+  elements.errorSummary.setAttribute("hidden", "");
+  elements.errorSummary.replaceChildren();
+}
+
+function showResult(elements: CalculatorElements, result: LoanResult): void {
+  elements.payment.replaceChildren(formatRubles.format(result.monthlyPayment));
+  elements.total.replaceChildren(formatRubles.format(result.totalPayment));
+  elements.overpayment.replaceChildren(formatRubles.format(result.overpayment));
+  clearError(elements);
+}
+
+function calculateOutcome(input: LoanInput): CalculationOutcome {
+  try {
+    return { ok: true, result: calculateLoan(input) };
+  } catch (error) {
     return {
-      principal: fields.principal.input.valueAsNumber,
-      annualRate: fields.annualRate.input.valueAsNumber,
-      months: fields.months.input.valueAsNumber
+      ok: false,
+      message: error instanceof Error ? error.message : CALCULATION_ERROR,
     };
   }
+}
 
-  function renderFieldErrors(errors: LoanInputErrors): void {
-    for (const name of Object.keys(fields) as LoanField[]) {
-      const message = errors[name] ?? "";
-      fields[name].error.textContent = message;
-      fields[name].input.setAttribute("aria-invalid", String(Boolean(message)));
-    }
+function render(elements: CalculatorElements, focusError = false): void {
+  const input = readInput(elements.fields);
+  const errors = validateLoanInput(input);
+  renderFieldErrors(elements.fields, errors);
+
+  if (Object.keys(errors).length > 0) {
+    showError(elements, "Исправьте отмеченные поля и повторите расчёт.", focusError);
+    return;
   }
 
-  function renderError(message: string, focusError: boolean): void {
-    payment.textContent = EMPTY_RESULT;
-    total.textContent = EMPTY_RESULT;
-    overpayment.textContent = EMPTY_RESULT;
-    errorSummary.hidden = false;
-    errorSummary.textContent = message;
-    if (focusError) {
-      errorSummary.focus();
-    }
+  const outcome = calculateOutcome(input);
+  if (outcome.ok) {
+    showResult(elements, outcome.result);
+  } else {
+    showError(elements, outcome.message, focusError);
   }
+}
 
-  function render(focusError = false): void {
-    const input = readInput();
-    const errors = validateLoanInput(input);
-    renderFieldErrors(errors);
-
-    if (Object.keys(errors).length > 0) {
-      renderError("Исправьте отмеченные поля и повторите расчёт.", focusError);
-      return;
-    }
-
-    let result: LoanResult;
-    try {
-      result = calculateLoan(input);
-    } catch (error) {
-      renderError(
-        error instanceof Error
-          ? error.message
-          : "Не удалось рассчитать платёж. Проверьте значения.",
-        focusError
-      );
-      return;
-    }
-    payment.textContent = formatRubles.format(result.monthlyPayment);
-    total.textContent = formatRubles.format(result.totalPayment);
-    overpayment.textContent = formatRubles.format(result.overpayment);
-    errorSummary.hidden = true;
-    errorSummary.textContent = "";
-  }
-
-  form.addEventListener("submit", (event) => {
+/** Connects the loan form found in `root` to the calculator and renders the initial result. */
+export function mountCalculator(root: ParentNode): void {
+  const elements = collectElements(root);
+  elements.form.addEventListener("submit", (event) => {
     event.preventDefault();
-    render(true);
+    render(elements, true);
   });
-
-  render();
+  render(elements);
 }

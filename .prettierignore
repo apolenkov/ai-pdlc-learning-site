@@ -1,0 +1,13 @@
+# Paths that Prettier does not format: exact paths only, each group with its reason.
+# A file belongs here only when formatting breaks something.
+
+# Prettier aligns tables and grows README.md from 19 958 to 21 308 B, over the 20 000 B
+# commit guard.
+README.md
+
+# Generated outputs and caches are not sources.
+dist/
+coverage/
+playwright-report/
+test-results/
+projectStructure.cache.json

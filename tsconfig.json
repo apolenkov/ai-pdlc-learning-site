@@ -1,14 +1,23 @@
 {
   "compilerOptions": {
-    "target": "ES2022",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
+    "target": "ES2024",
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    // Exception: dependency .d.ts files are not ours to fix; eslint-plugin-project-structure
+    // imports @typescript-eslint/utils/dist/ts-eslint, which NodeNext cannot resolve in its d.ts.
+    "skipLibCheck": true,
     "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
     "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
     "verbatimModuleSyntax": true,
-    "noEmit": true,
     "allowImportingTsExtensions": true,
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "erasableSyntaxOnly": true,
+    "noEmit": true,
     "types": []
   },
   "include": ["src/**/*.ts"]

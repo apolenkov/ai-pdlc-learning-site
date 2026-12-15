@@ -9,7 +9,7 @@ const skippedDirectories = new Set([".git", "dist", "node_modules"]);
  * working directory, so a check run from a hook reads the root it was given and no other.
  */
 export const gitEnvironment = Object.fromEntries(
-  Object.entries(process.env).filter(([name]) => !name.startsWith("GIT_"))
+  Object.entries(process.env).filter(([name]) => !name.startsWith("GIT_")),
 );
 
 function walk(directory: string): string[] {
@@ -18,6 +18,19 @@ function walk(directory: string): string[] {
     const absolute = resolve(directory, entry.name);
     return entry.isDirectory() ? walk(absolute) : [absolute];
   });
+}
+
+function gitListedFiles(root: string): string | undefined {
+  try {
+    return execFileSync("git", ["ls-files", "-z", "--cached", "--others", "--exclude-standard"], {
+      cwd: root,
+      env: gitEnvironment,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    });
+  } catch {
+    return undefined;
+  }
 }
 
 /**
@@ -30,18 +43,8 @@ function walk(directory: string): string[] {
  * git's list the answer and the rest of that folder is not read.
  */
 export function listRepositoryFiles(root: string): string[] {
-  let listed: string;
-  try {
-    listed = execFileSync("git", ["ls-files", "-z", "--cached", "--others", "--exclude-standard"], {
-      cwd: root,
-      env: gitEnvironment,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"]
-    });
-  } catch {
-    return walk(root);
-  }
-  if (listed === "") return walk(root);
+  const listed = gitListedFiles(root);
+  if (listed === undefined || listed === "") return walk(root);
   return (
     listed
       .split("\0")

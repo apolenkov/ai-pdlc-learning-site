@@ -1,0 +1,19 @@
+ls:
+  # Hidden dot-directories keep their leading dot (tooling names such as .github); the rest is kebab-case.
+  .dir: kebab-case | regex:^\.[a-z0-9]+(-[a-z0-9]+)*$
+  .ts: kebab-case
+  .test.ts: kebab-case
+  .config.ts: kebab-case
+  .dependency-cruiser.ts: kebab-case
+
+ignore:
+  # GitLab reads merge request templates only from this exact underscore path.
+  - .gitlab/merge_request_templates
+  - node_modules
+  - .git
+  - dist
+  - coverage
+  - playwright-report
+  - test-results
+  - .playwright-cli
+  - output

@@ -37,12 +37,12 @@ advisory, обычно в течение 72 часов. Срок исправл�
 ## Граница и проверки
 
 - Калькулятор считает в браузере и выводит результаты и ошибки через
-  `textContent`, без `innerHTML`.
+  текстовые узлы DOM (`replaceChildren`), без `innerHTML`.
 - Собранная страница содержит Content Security Policy из
   [vite.config.ts](vite.config.ts). `connect-src 'none'` запрещает любые
   соединения, `default-src 'self'` — чужие скрипты, стили и картинки,
   `form-action 'none'` — отправку формы. [Тест сборки](test/build.test.ts)
-  проверяет политику в итоговом `index.html`, а [смоук-тест в Chrome](e2e/calculator.spec.ts)
+  проверяет политику в итоговом `index.html`, а [смоук-тест в Chrome](e2e/calculator.test.ts)
   убеждается, что браузер отклоняет `fetch()` со страницы. Dev-сервер работает без неё:
   горячей перезагрузке нужен WebSocket.
 - `npm run privacy:scan` входит в `npm run check`. Он перебирает файлы, которые
@@ -77,7 +77,8 @@ advisory, обычно в течение 72 часов. Срок исправл�
 ## Зависимости
 
 Все зависимости нужны только для разработки: OpenSpec CLI, TypeScript, tsx,
-Vite, Biome, happy-dom, Playwright, fast-check, yaml и `@types/node`. В собранное
+Vite, ESLint, Prettier, ls-lint, dependency-cruiser, knip, jscpd, happy-dom,
+Playwright, fast-check, yaml и `@types/node`. В собранное
 приложение они не попадают. Зависимостей времени выполнения нет, поэтому
 `npm audit --omit=dev` ничего не находит и об инструментах разработки не говорит.
 Версии закреплены в `package-lock.json`, CI ставит их через `npm ci`.

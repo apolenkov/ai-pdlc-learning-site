@@ -1,4 +1,4 @@
-# Biome checks line endings: keep LF in every checkout, including core.autocrlf=true.
+# Formatting checks expect LF: keep LF in every checkout, including core.autocrlf=true.
 * text=auto eol=lf
 
 # OpenSpec integration lives in the universal .agents/skills location (Kilo and

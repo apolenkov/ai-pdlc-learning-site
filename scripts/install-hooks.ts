@@ -7,12 +7,31 @@ import { resolve } from "node:path";
 const hookEnvironment = (): NodeJS.ProcessEnv =>
   Object.fromEntries(
     Object.entries(process.env).filter(
-      ([name]) => !name.startsWith("GIT_") || name.startsWith("GIT_CONFIG_")
-    )
+      ([name]) => !name.startsWith("GIT_") || name.startsWith("GIT_CONFIG_"),
+    ),
   );
 
 const hooksDirectory = ".githooks";
 const hooksKey = "core.hooksPath";
+
+type Git = (...args: string[]) => string;
+
+function currentHooksPath(git: Git): string {
+  try {
+    return git("config", "--get", hooksKey);
+  } catch {
+    // Unset: git config --get exits with 1.
+    return "";
+  }
+}
+
+function configureHooks(git: Git): "installed" | "kept" {
+  const current = currentHooksPath(git);
+  if (current === hooksDirectory) return "installed";
+  if (current) return "kept";
+  git("config", hooksKey, hooksDirectory);
+  return "installed";
+}
 
 /**
  * Points this checkout at the repository's hooks (the pre-push check) once, from `npm ci`. On the
@@ -22,28 +41,19 @@ const hooksKey = "core.hooksPath";
  */
 export function installHooks(
   root: string,
-  env: NodeJS.ProcessEnv = hookEnvironment()
+  env: NodeJS.ProcessEnv = hookEnvironment(),
 ): "installed" | "kept" | "skipped" {
   if (env.CI) return "skipped";
-  const git = (...args: string[]) =>
+  const git: Git = (...args) =>
     execFileSync("git", args, {
       cwd: root,
       env,
       encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"]
+      stdio: ["ignore", "pipe", "ignore"],
     }).trim();
   try {
     if (realpathSync(git("rev-parse", "--show-toplevel")) !== realpathSync(root)) return "skipped";
-    let current = "";
-    try {
-      current = git("config", "--get", hooksKey);
-    } catch {
-      // Unset: git config --get exits with 1.
-    }
-    if (current === hooksDirectory) return "installed";
-    if (current) return "kept";
-    git("config", hooksKey, hooksDirectory);
-    return "installed";
+    return configureHooks(git);
   } catch {
     return "skipped";
   }
@@ -52,7 +62,7 @@ export function installHooks(
 if (import.meta.main) {
   if (installHooks(resolve(import.meta.dirname, "..")) === "kept") {
     console.log(
-      `Git hooks: your own hooks path is kept. For this repository's pre-push check run: git config ${hooksKey} ${hooksDirectory}`
+      `Git hooks: your own hooks path is kept. For this repository's pre-push check run: git config ${hooksKey} ${hooksDirectory}`,
     );
   }
 }

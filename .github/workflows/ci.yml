@@ -1,7 +1,8 @@
 name: CI
 
-# The same `npm run check` as the pre-push hook: types, Biome, unit, DOM and build
-# tests, privacy scan, OpenSpec validation and the Vite build.
+# The same `npm run check` as the pre-push hook: types, ESLint, Prettier,
+# ls-lint, folder structure, layers, unused, copies, unit, DOM and build tests,
+# privacy scan, OpenSpec validation and the Vite build.
 # Three more jobs: the built page in the runner's Chrome (Playwright), lychee for local links
 # and anchors, and gitleaks over every commit. The hook runs only the last one, and only when
 # gitleaks 8.19 or newer is installed.

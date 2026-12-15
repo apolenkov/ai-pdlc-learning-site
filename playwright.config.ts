@@ -11,5 +11,5 @@ export default defineConfig({
   reporter: process.env.CI ? "github" : "list",
   use: { baseURL: url },
   projects: [{ name: "chrome", use: { ...devices["Desktop Chrome"], channel: "chrome" } }],
-  webServer: { command: "npm run build && npm run preview", url, reuseExistingServer: false }
+  webServer: { command: "npm run build && npm run preview", url, reuseExistingServer: false },
 });

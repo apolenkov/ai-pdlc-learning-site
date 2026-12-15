@@ -10,7 +10,7 @@ const owners = ["apolenkov", "your_login", "Fission-AI"];
 function foreignAddresses(text: string): string[] {
   const found = [
     ...text.matchAll(/\/\/(?:[^@/\s)`'"<>]+@)?([^/:\s)`'"<>]+)(?::\d+)?(\/[^\s)`'"<>]*)?/gu),
-    ...text.matchAll(/\b[\w.-]+@([\w-]+(?:\.[\w-]+)+):(\S*)/gu)
+    ...text.matchAll(/\b[\w.-]+@([\w-]+(?:\.[\w-]+)+):(\S*)/gu),
   ];
   return found.flatMap(([, host = "", path = ""]) => {
     const name = host.toLowerCase();
@@ -30,8 +30,10 @@ test("a corporate address is reported in every spelling", () => {
 });
 
 test("the READMEs link only to public course hosts and owners", async () => {
-  for (const name of ["README.md", "README.en.md"]) {
-    const text = await readFile(resolve(import.meta.dirname, "..", name), "utf8");
-    assert.deepEqual(foreignAddresses(text), [], name);
-  }
+  await Promise.all(
+    ["README.md", "README.en.md"].map(async (name) => {
+      const text = await readFile(resolve(import.meta.dirname, "..", name), "utf8");
+      assert.deepEqual(foreignAddresses(text), [], name);
+    }),
+  );
 });

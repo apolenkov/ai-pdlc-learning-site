@@ -27,9 +27,10 @@ npm run check    # what CI and the pre-push hook run
 ```
 
 `npm run check` runs, in order: TypeScript (the app without Node types, the
-tooling separately), Biome lint and format, unit, DOM, build and contract tests,
-the privacy scan, OpenSpec validation of current and archived changes, and the
-Vite build. CI has three more jobs: `npm run test:e2e` opens the built page in
+tooling separately), ESLint and Prettier checks, ls-lint names and folder
+structure, dependency layers, unused code, duplicates, unit, DOM, build and
+contract tests, the privacy scan, OpenSpec validation of current and archived
+changes, and the Vite build. CI has three more jobs: `npm run test:e2e` opens the built page in
 Chrome with Playwright, lychee checks local links and anchors
 (`npm run validate:links` runs it locally), and gitleaks scans every commit for
 secrets (`npm run secrets:scan`). The pre-push hook runs only the secret scan of
@@ -37,17 +38,17 @@ these, and only when gitleaks 8.19 or newer is installed.
 
 ## Code tour
 
-| Path | What it is |
-| --- | --- |
-| [`src/calculator.ts`](src/calculator.ts) | Shared with `ai-pdlc-learning-stage-4-code`. Annuity payment built on `expm1` and `log1p`; one set of input rules for the form and the calculation |
-| [`src/calculator-form.ts`](src/calculator-form.ts) | The form: an empty field is an error, not zero; an error clears the old results and moves focus to the summary |
-| [`test/calculator.test.ts`](test/calculator.test.ts) | Reference payments computed independently and fast-check properties |
-| [`test/calculator-form.test.ts`](test/calculator-form.test.ts) | Form tests on the real `index.html` in happy-dom: field errors, focus, live region, no page reload |
-| [`vite.config.ts`](vite.config.ts) | Content Security Policy of the built page with `connect-src 'none'` |
-| [`e2e/calculator.spec.ts`](e2e/calculator.spec.ts) | Smoke test of the built page in the installed Chrome: a reference payment, an empty-rate error, no request to another origin, and `fetch()` refused by the browser |
-| [`scripts/`](scripts) | The privacy scan (forbidden files, network and storage APIs), with fixture tests in [`test/scripts.test.ts`](test/scripts.test.ts) |
-| [`openspec/specs/credit-calculator/spec.md`](openspec/specs/credit-calculator/spec.md) | The baseline: 3 requirements and 6 scenarios, each confirmed by code and tests |
-| [`DESIGN.md`](DESIGN.md) | How the step works and the design decisions in the code |
+| Path                                                                                   | What it is                                                                                                                                                         |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`src/calculator.ts`](src/calculator.ts)                                               | Shared with `ai-pdlc-learning-stage-4-code`. Annuity payment built on `expm1` and `log1p`; one set of input rules for the form and the calculation                 |
+| [`src/calculator-form.ts`](src/calculator-form.ts)                                     | The form: an empty field is an error, not zero; an error clears the old results and moves focus to the summary                                                     |
+| [`test/calculator.test.ts`](test/calculator.test.ts)                                   | Reference payments computed independently and fast-check properties                                                                                                |
+| [`test/calculator-form.test.ts`](test/calculator-form.test.ts)                         | Form tests on the real `index.html` in happy-dom: field errors, focus, live region, no page reload                                                                 |
+| [`vite.config.ts`](vite.config.ts)                                                     | Content Security Policy of the built page with `connect-src 'none'`                                                                                                |
+| [`e2e/calculator.test.ts`](e2e/calculator.test.ts)                                     | Smoke test of the built page in the installed Chrome: a reference payment, an empty-rate error, no request to another origin, and `fetch()` refused by the browser |
+| [`scripts/`](scripts)                                                                  | The privacy scan (forbidden files, network and storage APIs), with fixture tests in [`test/scripts.test.ts`](test/scripts.test.ts)                                 |
+| [`openspec/specs/credit-calculator/spec.md`](openspec/specs/credit-calculator/spec.md) | The baseline: 3 requirements and 6 scenarios, each confirmed by code and tests                                                                                     |
+| [`DESIGN.md`](DESIGN.md)                                                               | How the step works and the design decisions in the code                                                                                                            |
 
 ## Design decisions
 
@@ -68,7 +69,7 @@ these, and only when gitleaks 8.19 or newer is installed.
 - **No network by construction.** The built page forbids connections through
   its CSP; the privacy scan catches network and storage APIs earlier, in `src/`.
 - **No framework.** One form, three fields and three results; the DOM changes
-  only through `textContent`.
+  only through text nodes (`replaceChildren`).
 - **Accessibility.** Errors are tied to fields with `aria-describedby` and
   `aria-invalid`; the error summary gets focus; results sit in a polite live
   region.
