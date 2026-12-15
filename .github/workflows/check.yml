@@ -65,7 +65,7 @@ jobs:
       - name: Install the checker tools
         working-directory: .github/scripts
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Type check, lint, format, layers, unused, copies and unit tests
+      - name: Type check, lint and structure, format, layers, unused, copies and unit tests
         working-directory: .github/scripts
         run: npm run check
 

@@ -1,0 +1,11 @@
+# File and directory names in the checker package.
+ls:
+  .dir: kebab-case
+  .ts: kebab-case
+  .test.ts: kebab-case
+  .config.ts: kebab-case
+  .dependency-cruiser.ts: kebab-case
+
+ignore:
+  - node_modules
+  - projectStructure.cache.json

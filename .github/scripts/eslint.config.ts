@@ -1,15 +1,35 @@
 // ESLint for .github/scripts: the same standard as the workspace, checked by type.
 import { defineConfig } from "eslint/config";
 import functional from "eslint-plugin-functional";
+import { createFolderStructure, projectStructurePlugin } from "eslint-plugin-project-structure";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
 import sonarjs from "eslint-plugin-sonarjs";
 import tseslint from "typescript-eslint";
 
+const folderStructureConfig = createFolderStructure({
+  structure: [
+    { name: ".dependency-cruiser.ts" },
+    { name: "{kebab-case}.config.ts" },
+    { name: "{kebab-case}.test.ts" },
+    { name: "{kebab-case}.ts" },
+    { name: "lib", children: [{ name: "{kebab-case}.ts" }] },
+  ],
+  longPathsInfo: false,
+});
+
 export default defineConfig(
+  {
+    ignores: ["projectStructure.cache.json"],
+  },
   {
     files: ["**/*.ts"],
     extends: [tseslint.configs.strictTypeChecked, tseslint.configs.stylisticTypeChecked],
-    plugins: { functional, sonarjs, "simple-import-sort": simpleImportSort },
+    plugins: {
+      functional,
+      sonarjs,
+      "simple-import-sort": simpleImportSort,
+      "project-structure": projectStructurePlugin,
+    },
     languageOptions: {
       parserOptions: {
         projectService: true,
@@ -62,6 +82,8 @@ export default defineConfig(
         "error",
         { selector: "ExportDefaultDeclaration", message: "Use a named export." },
       ],
+      // The TS folder tree and filename suffixes are fixed; folder sizes are checked by check-folder-size.ts.
+      "project-structure/folder-structure": ["error", folderStructureConfig],
     },
   },
   {

@@ -4,3 +4,6 @@
 # Installed packages and the npm lockfile are written by npm, not by hand.
 node_modules/
 package-lock.json
+
+# Tool cache written by eslint-plugin-project-structure, not by hand.
+projectStructure.cache.json
