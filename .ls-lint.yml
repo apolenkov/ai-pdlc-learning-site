@@ -1,5 +1,7 @@
 ls:
-  .dir: kebab-case
+  # Hidden dot-directories keep their leading dot (tooling names such as .github or local .vscode
+  # and .idea); the rest is kebab-case.
+  .dir: kebab-case | regex:^\.[a-z0-9]+(-[a-z0-9]+)*$
   .ts: kebab-case
   .test.ts: kebab-case
 

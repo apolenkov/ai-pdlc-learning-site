@@ -1,4 +1,5 @@
-// ESLint for the whole repository: one standard as in the workspace reference.
+// ESLint for the whole repository: strict type-aware rules for every course repository, and
+// project structure for the folders that hold TypeScript files.
 import { defineConfig } from "eslint/config";
 import functional from "eslint-plugin-functional";
 import {
