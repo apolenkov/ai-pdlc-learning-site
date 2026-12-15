@@ -6,7 +6,7 @@ const config: IConfiguration = {
     {
       name: "no-circular",
       severity: "error",
-      comment: "R27: modules form no cycle.",
+      comment: "Modules must not form an import cycle.",
       from: {},
       to: { circular: true },
     },

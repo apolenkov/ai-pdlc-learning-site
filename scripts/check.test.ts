@@ -43,6 +43,7 @@ import {
   scenarioRows,
   SPEC,
 } from "./check.ts";
+import { foldersOverLimit } from "./check-folder-files.ts";
 
 describe("markdown helpers", () => {
   it("builds GitHub anchors from Cyrillic headings with punctuation", () => {
@@ -79,12 +80,30 @@ describe("localRepo", () => {
       writeFileSync(join(dir, "a.md"), "one\r\ntwo");
       mkdirSync(join(dir, "drafts"));
       writeFileSync(join(dir, "drafts", "note.md"), "draft");
+      assert.deepEqual(runLocalRepo(`${dir}/`).files.toSorted(), ["a.md", "drafts/note.md"]);
       assert.deepEqual(runLocalRepo(dir).files.toSorted(), ["a.md", "drafts/note.md"]);
       execFileSync("git", ["init", "-q"], { cwd: dir, env });
       execFileSync("git", ["add", "a.md"], { cwd: dir, env });
-      const found = runLocalRepo(dir);
+      const found = runLocalRepo(`${dir}/`);
       assert.deepEqual(found.files, ["a.md"]);
       assert.equal(found.content, "one\ntwo");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("folder structure", () => {
+  it("allows up to 12 .ts files in a folder and rejects 13", () => {
+    const dir = mkdtempSync(join(tmpdir(), "folders-"));
+    const writeTs = (file: string): void => {
+      writeFileSync(join(dir, file), "");
+    };
+    try {
+      Array.from({ length: 12 }, (_, index) => `file-${String(index)}.ts`).forEach(writeTs);
+      assert.deepEqual(foldersOverLimit(dir), []);
+      writeTs("file-12.ts");
+      assert.match(foldersOverLimit(dir).join("\n"), /\.: 13 \.ts files \(maximum 12\)/);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

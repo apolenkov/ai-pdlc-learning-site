@@ -17,7 +17,8 @@ scripts/check.ts   1  исходные сценарии и платежи по �
                       ветки шагов 1 и 2 в ai-pdlc-learning-stage-1
         |
         v
-GitHub Actions     check  при каждом push и PR в main: типы, тесты, проверки 1-3  -> значок в README
+GitHub Actions     check  при каждом push и PR в main и вручную: typecheck, lint,
+                   format:check, layers, unused, copies, тесты и проверки 1-3 -> значок в README
                    links  раз в неделю и вручную: проверки 1-4, с --online
 ```
 
@@ -42,14 +43,14 @@ Markdown-файлы здесь означают все, кроме сгенер�
 ```bash
 node --test scripts/check.test.ts
 node scripts/check.ts --online
-npm ci --prefix scripts --ignore-scripts && npm exec --prefix scripts --no -- tsc -p scripts
+npm ci --prefix scripts --ignore-scripts && npm run check --prefix scripts
 ```
 
-Тесты портят копию комплекта в памяти по одному месту (тест `localRepo` работает во временной папке) и проверяют, что поломку ловит нужная проверка. Онлайн-часть тестируется на подставной сети. Типы проверяет `tsc` по `scripts/tsconfig.json`. Его версия и версия типов Node.js закреплены в `scripts/package-lock.json`, поэтому третья команда выше даёт тот же результат, что и CI. Эти пакеты нужны только сопровождающему, ученик их не ставит.
+Тесты портят копию комплекта в памяти по одному месту (тест `localRepo` работает во временной папке) и проверяют, что поломку ловит нужная проверка. Онлайн-часть тестируется на подставной сети. Типы проверяет `tsc` по `scripts/tsconfig.json`. Версия `tsc`, типов Node.js и остальных пакетов закреплена в `scripts/package-lock.json`, поэтому команда `npm ci --prefix scripts --ignore-scripts && npm run check --prefix scripts` даёт тот же результат, что и CI: она запускает `typecheck`, `lint` (ESLint с деревом папок, ls-lint и проверкой лимита 12 `.ts`-файлов в папке), `format:check` (Prettier), `layers` (dependency-cruiser), `unused` (knip), `copies` (jscpd), `test:unit` и `test:content`. Эти пакеты нужны только сопровождающему, ученик их не ставит.
 
 ## CI
 
-Проверки идут в двух workflow. [`check`](../.github/workflows/check.yml) проверяет типы, тесты и содержимое без сети при push и PR в `main` и вручную. Его показывает значок в README. [`links`](../.github/workflows/links.yml) проверяет ссылки и разобранные ветки через сеть: раз в неделю и вручную. В значок он не входит и при push и PR не запускается, поэтому недоступная чужая страница не краснит PR и значок. Неудачный запуск по расписанию отмечается на последнем коммите `main`. Перед недельным запуском внешние ссылки проверяет `node scripts/check.ts --online` или ручной запуск `links`.
+Проверки идут в двух workflow. [`check`](../.github/workflows/check.yml) при каждом push и PR в `main` и вручную запускает ровно `npm ci --prefix scripts --ignore-scripts && npm run check --prefix scripts`: проверку типов, lint (ESLint с деревом папок, ls-lint и лимит 12 `.ts`-файлов в папке), форматирования, слоёв, неиспользуемых файлов и экспортов, повторов, модульные тесты и проверку содержимого комплекта без сети. Его показывает значок в README. [`links`](../.github/workflows/links.yml) проверяет ссылки и разобранные ветки через сеть: раз в неделю и вручную. В значок он не входит и при push и PR не запускается, поэтому недоступная чужая страница не краснит PR и значок. Неудачный запуск по расписанию отмечается на последнем коммите `main`. Перед недельным запуском внешние ссылки проверяет `node scripts/check.ts --online` или ручной запуск `links`.
 
 Если `check` зелёный, а `links` красный, значит, изменились чужие ветки или страницы курса либо правка добавила битую внешнюю ссылку. SHA прочитанных веток есть в выводе задания.
 

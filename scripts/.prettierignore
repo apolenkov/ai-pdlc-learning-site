@@ -1,3 +1,3 @@
-# Paths that Prettier does not format (R22): exact paths, no tree-wide masks, with a reason per group.
+# Paths that Prettier does not format: exact paths, no tree-wide masks, with a reason per group.
 # The standard covers only the TypeScript of the maintainer scripts; the "**/*.ts" check in
 # package.json keeps learner Markdown and other content out. No .ts path is excluded.

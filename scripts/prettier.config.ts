@@ -1,4 +1,4 @@
-// Configures Prettier for the maintainer scripts (R22): width 100.
+// Configures Prettier for the maintainer scripts: line width 100.
 import type { Config } from "prettier";
 
 const config: Config = {

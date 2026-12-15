@@ -1,4 +1,4 @@
-// Configures knip: files, exports and packages that nothing uses (R12, decision-124).
+// Configures knip: reports files, exports and packages that nothing uses.
 import type { KnipConfig } from "knip";
 
 const config: KnipConfig = {
