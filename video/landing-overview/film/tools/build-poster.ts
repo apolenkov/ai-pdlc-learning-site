@@ -60,6 +60,8 @@ const html = `<template id="scene-poster-template">
         ${cfg.lead ? `const lead = el("p-lead", ${J(cfg.lead)}); lead.style.top = "640px";` : ""}
         const brand = el("p-brand"); brand.innerHTML = "<i></i>Custom Dev";
         ${cfg.sketch ? `const sk = el("p-sketch"); sk.innerHTML = ${cfg.sketch === "route" ? J(ROUTE) : `(window.SKETCHES || {})[${J(cfg.sketch)}] || ""`}; if (!sk.innerHTML) throw new Error(${J(`scene-poster: нет скетча ${cfg.sketch}`)});` : ""}
+        /* постер лежит поверх первой сцены намеренно: текст постера помечаем для layout-гейта HyperFrames */
+        for (const cls of ["p-kicker", "p-title", "p-lead", "p-brand"]) S.root.querySelectorAll("." + cls).forEach((e) => e.setAttribute("data-layout-allow-overlap", ""));
         /* статичная карточка с первого кадра; затем плавное растворение в тёмную сцену */
         const all = [...S.root.children];
         S.tl.to(all, { autoAlpha: 0, duration: ${(POSTER_DURATION - HOLD).toFixed(2)}, ease: "power2.inOut" }, ${HOLD});
