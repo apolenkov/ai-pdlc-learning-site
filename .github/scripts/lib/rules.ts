@@ -120,7 +120,7 @@ export function checkStage1Spec(md: string, mainMd: string): Problem[] {
       (s) => `${where}: starting scenario «${s.name}» changed or moved`,
     ),
     ...problemsIf(
-      fifth === undefined || !isFifthScenario(fifth),
+      fifth !== undefined && !isFifthScenario(fifth),
       `${where}: the fifth scenario must go from 10 000 ₽ to an error on 1,5 месяца with «—»`,
     ),
     ...checkStage1Rules(where, rulesText(md)),

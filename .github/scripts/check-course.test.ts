@@ -115,6 +115,12 @@ void describe("step 1 specification", () => {
     assert.ok(found.some((p) => p.includes("rule «previous result")));
   });
 
+  it("reports only the missing scenario when step 1 has four scenarios", () => {
+    assert.deepEqual(checkStage1Spec(spec(RULE, START, NONE), MAIN), [
+      "course/example/stage-1-error-result specification.md: expected 5 scenarios, found 4",
+    ]);
+  });
+
   it("rejects a step 1 answer with a sixth scenario or a remaining open question", () => {
     const found = checkStage1Spec(spec(RULE, [...START, FIFTH, FIFTH], "Вопрос остался."), MAIN);
     assert.ok(found.some((p) => p.includes("expected 5 scenarios, found 6")));
