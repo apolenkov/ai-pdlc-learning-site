@@ -7,5 +7,5 @@ ls:
   .dependency-cruiser.ts: kebab-case
 
 ignore:
+  # Installed packages; their names are not part of this repository.
   - node_modules
-  - projectStructure.cache.json
