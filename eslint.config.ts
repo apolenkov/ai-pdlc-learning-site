@@ -1,5 +1,5 @@
-// ESLint for the whole repository: the workspace standard, TypeScript checked by type, and project
-// structure for the folders that hold TypeScript files.
+// ESLint for the whole repository: strict type-aware rules for every course repository, and
+// project structure for the folders that hold TypeScript files.
 import { defineConfig } from "eslint/config";
 import functional from "eslint-plugin-functional";
 import { projectStructureParser, projectStructurePlugin } from "eslint-plugin-project-structure";
@@ -38,8 +38,10 @@ const folderStructure = {
 
 export default defineConfig(
   {
-    files: ["**"],
     ignores: ["node_modules/**", ".workspace/**", "projectStructure.cache.json"],
+  },
+  {
+    files: ["**"],
     languageOptions: { parser: projectStructureParser },
     plugins: { "project-structure": projectStructurePlugin },
     rules: {

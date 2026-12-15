@@ -115,5 +115,5 @@ registration, a dirty snapshot or a moved pin is reported and left as it is.
 ## Where to start reading
 
 1. [`scripts/bootstrap.ts`](../../scripts/bootstrap.ts): the whole flow in one file.
-2. [`scripts/course-context.ts`](../../scripts/course/course-context.ts): what "prepared" means.
-3. [`tests/fork-fallback.test.ts`](../../tests/course/fork-fallback.test.ts): a document block run as a test.
+2. [`scripts/course/course-context.ts`](../../scripts/course/course-context.ts): what "prepared" means.
+3. [`tests/course/fork-fallback.test.ts`](../../tests/course/fork-fallback.test.ts): a document block run as a test.

@@ -1,4 +1,4 @@
-// Configures Prettier for the repository: width 100, the workspace standard.
+// Configures Prettier for the repository: width 100, shared by all course repositories.
 import type { Config } from "prettier";
 
 const config: Config = {

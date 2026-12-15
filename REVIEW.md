@@ -16,4 +16,4 @@ For each finding, give its severity (`blocker`, `major`, `minor`, or `nit`), `fi
 
 ## Project checks
 
-From the root, run `npm ci` and `npm run check`. The check covers TypeScript, tests, skill files, OpenSpec validation, and the privacy scan.
+From the root, run `npm ci` and `npm run check`. The check runs, in order: type checks (`tsc`), lint (ESLint, ls-lint and the folder file counter), Prettier formatting check, dependency layers, unused code, duplicates, tests, pinned MTP skills, `openspec validate --strict` and the privacy scan.

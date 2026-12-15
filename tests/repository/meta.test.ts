@@ -7,6 +7,8 @@ import { resolve } from "node:path";
 import { test } from "node:test";
 import { promisify } from "node:util";
 
+import { ESLint } from "eslint";
+
 import { storeId } from "../../scripts/bootstrap.js";
 import { readLock } from "../../scripts/config.js";
 import {
@@ -245,6 +247,16 @@ test("product.yaml points at the service lock and has no workspace key", async (
   const product = await readFile(resolve(root, "product.yaml"), "utf8");
   assert.doesNotMatch(product, /^workspace:/m);
   assert.match(product, /^service_lock: services\.lock\.yaml$/m);
+});
+
+test("ESLint ignores local snapshots in .workspace", async () => {
+  const eslint = new ESLint({ cwd: root });
+  const [snapshot] = await eslint.lintText("export const broken: = 1;\n", {
+    filePath: resolve(root, ".workspace/planning/scripts/snapshot.ts"),
+  });
+  assert.ok(snapshot);
+  assert.equal(snapshot.errorCount, 0);
+  assert.equal(snapshot.fatalErrorCount, 0);
 });
 
 test("generated and local artifacts stay outside Git", async () => {

@@ -13,9 +13,12 @@
 > checked against the planning commit by Git blob ID and SHA-256; the planning
 > and service snapshots are cloned at full pinned SHAs into a staging directory
 > and moved into place only after that check; an existing OpenSpec Store
-> registration is never replaced without explicit confirmation. `npm ci && npm
-run check` (Node 26) runs the type check, tests on throwaway Git
-> repositories, skill hashes, strict OpenSpec validation and a privacy scan (host names, forbidden files); secrets are searched by gitleaks in CI and, if installed, in pre-push.
+> registration is never replaced without explicit confirmation.
+> `npm ci && npm run check` (Node 26) runs, in order: type checks (`tsc`), lint
+> (ESLint, ls-lint and the folder file counter), Prettier formatting check,
+> dependency layers, unused code, duplicates, tests, pinned MTP skills,
+> `openspec validate --strict` and the privacy scan (host names, forbidden
+> files); secrets are searched by gitleaks in CI and, if installed, in pre-push.
 > [CI](.github/workflows/ci.yml) also bootstraps the published example base
 > against the pinned service, with the example's own scripts and with the
 > current ones. [The architecture overview](docs/architecture/overview.md)
@@ -114,7 +117,7 @@ Planning SHA и service SHA фиксируют независимые роли: 
 
 С 2026-11-25 каждое изменение приходит через pull request (7 из 7 коммитов первой линии `main` на `d00c2ae`), слияния идут с аккаунта владельца. Часть более ранних коммитов попала в `main` напрямую.
 
-Хук [`.githooks/pre-push`](.githooks/pre-push), который подключает `npm ci`, запускает перед push `npm run check`: типы, линт, тесты, файлы навыков, проверку OpenSpec и проверку приватности; при установленном gitleaks 8.19 или новее еще ищет секреты. С 2026-12-02 ([#5](https://github.com/apolenkov/ai-pdlc-learning-stage-4-requirements/pull/5)) в [REVIEW.md](REVIEW.md) записаны правила ревью: ревьюер в свежем контексте, отдельно от автора. С 2026-12-06 ([#12](https://github.com/apolenkov/ai-pdlc-learning-stage-4-requirements/pull/12)) изменение, написанное моделью, перед слиянием проверяет модель другого семейства.
+Хук [`.githooks/pre-push`](.githooks/pre-push), который подключает `npm ci`, запускает перед push `npm run check`: типы (`tsc`), линт (ESLint, ls-lint и счётчик файлов в папках), форматирование Prettier, правила слоёв, неиспользуемый код, повторы, тесты, закреплённые навыки MTP, `openspec validate --strict` и privacy-скан; при установленном gitleaks 8.19 или новее еще ищет секреты. С 2026-12-02 ([#5](https://github.com/apolenkov/ai-pdlc-learning-stage-4-requirements/pull/5)) в [REVIEW.md](REVIEW.md) записаны правила ревью: ревьюер в свежем контексте, отдельно от автора. С 2026-12-06 ([#12](https://github.com/apolenkov/ai-pdlc-learning-stage-4-requirements/pull/12)) изменение, написанное моделью, перед слиянием проверяет модель другого семейства.
 
 Требования записаны как [OpenSpec Changes](openspec/changes/); завершенные лежат в [`archive/`](openspec/changes/archive/). Граница материалов описана в [решении курса](https://github.com/apolenkov/ai-pdlc-learning/blob/main/docs/decisions/open-learning-public-boundary.md): учебный материал публикуется открыто, командные материалы живут в закрытом репозитории.
 
