@@ -20,8 +20,11 @@ const audios = placed.filter((s) => s.audio).map((s, i) => {
   return `      <audio id="vo-${nn}" src="${s.audio}" data-start="${s.start}" data-duration="${s.audioDuration}" data-track-index="${clips.length + i + 1}" data-volume="1"></audio>`;
 });
 const aligns = scenes.map((s) => `    <script src="assets/vo/scene-${String(s.n).padStart(2, "0")}.alignment.js"></script>`).join("\n");
-// Титульная карточка (tools/build-poster.ts): оверлей на первых секундах ролика, времени не добавляет.
-const poster = existsSync(`${film}/compositions/scene-poster.html`) ? `      <div id="scene-poster" class="clip" data-composition-id="scene-poster" data-composition-src="compositions/scene-poster.html" data-start="0" data-duration="2.6" data-track-index="90" style="z-index:70"></div>\n` : "";
+// Титульная карточка занимает первые секунды, не сдвигая сцены и озвучку.
+type Poster = { fadeStart: number; duration: number };
+const poster: Poster | null = existsSync(`${film}/compositions/scene-poster.html`) ? JSON.parse<Poster>(readFileSync(`${film}/poster.json`, "utf8")) : null;
+const posterHandoff = poster ? Number(((poster.fadeStart + poster.duration) / 2).toFixed(2)) : null;
+const posterClip = poster ? `      <div id="scene-poster" class="clip" data-composition-id="scene-poster" data-composition-src="compositions/scene-poster.html" data-start="0" data-duration="${poster.duration}" data-track-index="90" style="z-index:70"></div>\n` : "";
 
 const html = `<!doctype html>
 <html lang="ru" data-resolution="landscape">
@@ -50,13 +53,18 @@ ${aligns}
       <div id="bg"><div id="grid"></div><div id="glow"></div></div>
 ${clips.join("\n")}
 ${audios.join("\n")}
-${poster}    </div>
+${posterClip}    </div>
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#grid", { x: 0, y: 0 }, { x: -64, y: -64, duration: ${total}, ease: "none" }, 0);
       tl.fromTo("#glow", { x: 0, y: 0 }, { x: -120, y: 80, duration: ${total}, ease: "none" }, 0);
-      window.__timelines["main"] = tl;
+${poster ? `      // Swap foregrounds halfway through the backdrop dissolve, where the route and poster title share space.
+      gsap.set("#scene-01", { opacity: 0, zIndex: 71 });
+      gsap.set("#scene-poster", { "--poster-content-visibility": "visible" });
+      tl.set("#scene-poster", { "--poster-content-visibility": "hidden" }, ${posterHandoff});
+      tl.set("#scene-01", { opacity: 1 }, ${posterHandoff});
+` : ""}      window.__timelines["main"] = tl;
     </script>
   </body>
 </html>

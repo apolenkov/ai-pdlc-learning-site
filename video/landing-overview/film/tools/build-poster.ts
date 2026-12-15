@@ -1,19 +1,19 @@
 #!/usr/bin/env node
 // Титульная карточка ролика: светлая «бумага» сайта, тёмные линии, акценты сайта. Она же первый кадр ролика и poster плеера.
-//   node tools/build-poster.ts               -> compositions/scene-poster.html из poster.json ({ kicker, title, lead?, sketch? })
+//   node tools/build-poster.ts               -> compositions/scene-poster.html из poster.json ({ kicker, title, fadeStart, duration, lead?, sketch? })
 //   node tools/build-poster.ts --snapshot    -> то же + work/poster/ (один кадр t=0 через hyperframes snapshot)
 // Карточка лежит оверлеем поверх начала ролика (build-index.ts подключает её, если есть compositions/scene-poster.html), времени не добавляет:
-// держится HOLD секунд, затем плавно растворяется в тёмную сцену.
+// остаётся непрозрачной до начала растворения в первую сцену.
 declare const JSON:Pick<typeof globalThis.JSON,"stringify"> & {parse<T=unknown>(text:string):T};
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, copyFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const POSTER_DURATION = 2.6;
-const HOLD = 1.9;
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const cfg:Record<string,string> = JSON.parse(readFileSync(`${root}/poster.json`, "utf8"));
+const cfg:Record<string, unknown> & {sketch?: string; fadeStart: number; duration: number} = JSON.parse(readFileSync(`${root}/poster.json`, "utf8"));
+const POSTER_DURATION = cfg.duration;
+const fadeDuration = Number((POSTER_DURATION - cfg.fadeStart).toFixed(2));
 for (const key of ["kicker", "title"]) if (typeof cfg[key] !== "string" || !cfg[key].trim()) throw new Error(`poster.json: нужно поле ${key}`);
 // Встроенная зарисовка «маршрут» для роликов без своих скетчей: цепочка станций, последняя — акцент.
 const ROUTE = (() => {
@@ -31,6 +31,7 @@ const html = `<template id="scene-poster-template">
       [data-composition-id="scene-poster"] .p-card { position: absolute; inset: 0; background: #f4f1e8; overflow: hidden; }
       [data-composition-id="scene-poster"] .p-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(31, 45, 42, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(31, 45, 42, 0.05) 1px, transparent 1px); background-size: 64px 64px; }
       [data-composition-id="scene-poster"] .p-frame { position: absolute; left: 64px; top: 64px; width: 1792px; height: 952px; border: 2px solid #d6d0c4; border-radius: 36px; background: rgba(255, 253, 248, 0.72); }
+      [data-composition-id="scene-poster"] .p-content { position: absolute; inset: 0; visibility: var(--poster-content-visibility, visible); }
       [data-composition-id="scene-poster"] .p-kicker { position: absolute; left: 128px; top: 150px; width: 840px; font-size: 34px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #216650; }
       [data-composition-id="scene-poster"] .p-rule { position: absolute; left: 128px; top: 214px; width: 120px; height: 6px; border-radius: 3px; background: #965b0d; }
       [data-composition-id="scene-poster"] .p-title { position: absolute; left: 128px; top: 290px; width: 860px; font-size: 92px; font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; color: #1f2d2a; text-wrap: balance; }
@@ -50,21 +51,21 @@ const html = `<template id="scene-poster-template">
         window.ALIGN = window.ALIGN || {};
         window.ALIGN.poster = { characters: [], character_start_times_seconds: [], character_end_times_seconds: [] };
         const S = Kit.scene("poster");
-        const el = (cls, text) => { const d = document.createElement("div"); d.className = cls; if (text != null) d.textContent = text; S.root.appendChild(d); return d; };
-        const card = el("p-card");
+        const el = (parent, cls, text) => { const d = document.createElement("div"); d.className = cls; if (text != null) d.textContent = text; parent.appendChild(d); return d; };
+        const card = el(S.root, "p-card");
         card.appendChild(Object.assign(document.createElement("div"), { className: "p-grid" }));
         card.appendChild(Object.assign(document.createElement("div"), { className: "p-frame" }));
-        const parts = [card];
-        el("p-kicker", ${J(cfg.kicker)}); el("p-rule");
-        el("p-title", ${J(cfg.title)});
-        ${cfg.lead ? `const lead = el("p-lead", ${J(cfg.lead)}); lead.style.top = "640px";` : ""}
-        const brand = el("p-brand"); brand.innerHTML = "<i></i>Custom Dev";
-        ${cfg.sketch ? `const sk = el("p-sketch"); sk.innerHTML = ${cfg.sketch === "route" ? J(ROUTE) : `(window.SKETCHES || {})[${J(cfg.sketch)}] || ""`}; if (!sk.innerHTML) throw new Error(${J(`scene-poster: нет скетча ${cfg.sketch}`)});` : ""}
+        const content = el(S.root, "p-content");
+        el(content, "p-kicker", ${J(cfg.kicker)}); el(content, "p-rule");
+        el(content, "p-title", ${J(cfg.title)});
+        ${cfg.lead ? `const lead = el(content, "p-lead", ${J(cfg.lead)}); lead.style.top = "640px";` : ""}
+        const brand = el(content, "p-brand"); brand.innerHTML = "<i></i>Custom Dev";
+        ${cfg.sketch ? `const sk = el(content, "p-sketch"); sk.innerHTML = ${cfg.sketch === "route" ? J(ROUTE) : `(window.SKETCHES || {})[${J(cfg.sketch)}] || ""`}; if (!sk.innerHTML) throw new Error(${J(`scene-poster: нет скетча ${cfg.sketch}`)});` : ""}
         /* постер лежит поверх первой сцены намеренно: текст постера помечаем для layout-гейта HyperFrames */
         for (const cls of ["p-kicker", "p-title", "p-lead", "p-brand"]) S.root.querySelectorAll("." + cls).forEach((e) => e.setAttribute("data-layout-allow-overlap", ""));
-        /* статичная карточка с первого кадра; затем плавное растворение в тёмную сцену */
-        const all = [...S.root.children];
-        S.tl.to(all, { autoAlpha: 0, duration: ${(POSTER_DURATION - HOLD).toFixed(2)}, ease: "power2.inOut" }, ${HOLD});
+        S.tl.to(S.root, { opacity: 0, duration: ${fadeDuration}, ease: "power2.inOut" }, ${cfg.fadeStart});
+        // Keep the secondary labels legible as the paper darkens.
+        S.tl.to(content.querySelectorAll(".p-kicker, .p-brand, .p-lead"), { color: "#1f2d2a", duration: ${fadeDuration / 2}, ease: "power2.out" }, ${cfg.fadeStart});
         S.finish(${POSTER_DURATION});
       })();
     </script>
@@ -93,7 +94,7 @@ if (process.argv.includes("--snapshot")) {
 <div id="scene-poster" class="clip" data-composition-id="scene-poster" data-composition-src="compositions/scene-poster.html" data-start="0" data-duration="${POSTER_DURATION}" data-track-index="1"></div></div>
 <script>window.__timelines = window.__timelines || {}; const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: ${POSTER_DURATION} }, 0); window.__timelines["main"] = tl;</script></body></html>
 `);
-  const hf = ["--yes", "hyperframes@0.8.164", "snapshot", "--at", "0,2.3", "-o", `${root}/snapshots/poster`];
+  const hf = ["--yes", "hyperframes@0.8.164", "snapshot", "--at", "0", "-o", `${root}/snapshots/poster`];
   mkdirSync(`${root}/snapshots`, { recursive: true });
   execFileSync("npx", hf, { cwd: dir, stdio: "inherit", env: { ...process.env, HYPERFRAMES_NO_TELEMETRY: "1", HYPERFRAMES_SKIP_SKILLS: "1" } });
 }

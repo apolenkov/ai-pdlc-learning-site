@@ -1,5 +1,7 @@
 {
   "kicker": "PDLC · обзор",
   "title": "Как встроить ИИ в создание продукта",
-  "sketch": "route"
+  "sketch": "route",
+  "fadeStart": 1.9,
+  "duration": 2.6
 }

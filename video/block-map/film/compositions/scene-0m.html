@@ -20,7 +20,16 @@
     <script>
       (function () {
         const S = Kit.scene("0m"), t = S.t, DUR = 17.3;
-        // The title, team and date are readable from frame zero; only route groups enter on speech.
+        const poster = S.root.parentElement.querySelector(':scope > [data-composition-id="scene-poster"]');
+        if (poster) {
+          // Swap during the poster dissolve while its text is still legible.
+          const handoff = 2.15;
+          const headings = S.root.querySelectorAll(".greeting-team, .greeting > h1");
+          gsap.set(headings, { autoAlpha: 0 });
+          S.tl.set(poster, { opacity: 0 }, handoff);
+          S.tl.set(headings, { autoAlpha: 1 }, handoff);
+        }
+        // Route groups enter on speech.
         S.root.querySelectorAll(".greeting-part").forEach((part, i) => {
           gsap.set(part, { autoAlpha: 0 });
           S.tl.to(part, { autoAlpha: 1, duration: 0.4, ease: "sine.out" }, t(["подготовка", "практика", "разработка"][i]));

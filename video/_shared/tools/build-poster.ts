@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Титульная карточка ролика: светлая «бумага» сайта, тёмные линии, акценты сайта. Она же первый кадр ролика и poster плеера.
-//   node tools/build-poster.ts               -> compositions/scene-poster.html из poster.json ({ kicker, title, lead?, sketch? })
-//   poster.json: "brand": false убирает подпись «● Custom Dev» (постер плеера, над которым стоит строка управления).
-//   node tools/build-poster.ts --snapshot    -> то же + work/poster/ (один кадр t=0 через hyperframes snapshot)
+// Титульная карточка ролика и постер плеера строятся из poster.json ({ kicker, title, lead?, sketch?, brand?, filmBrand? }).
+//   node tools/build-poster.ts            -> compositions/scene-poster.html, filmBrand переопределяет brand для кадра ролика.
+//   node tools/build-poster.ts --snapshot -> та же композиция ролика и снимки постера плеера в work/poster/.
+//   "brand": false убирает подпись «● Custom Dev» с постера плеера и, если filmBrand не задан, из кадра ролика.
 // Карточка лежит оверлеем поверх начала ролика (build-index.ts подключает её, если есть compositions/scene-poster.html), времени не добавляет:
 // держится HOLD секунд, затем плавно растворяется в тёмную сцену.
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, copyFileSync } from 'node:fs';
@@ -39,7 +39,7 @@ const J = (value: unknown) =>
   );
 
 // Палитра сайта (docs/pages/sdlc-development/catalog.html): paper #f4f1e8, ink #1f2d2a, muted #5f6863, line #d6d0c4, green #216650, amber #965b0d, blue #3f6f88; литералы, не переменные: у корня сцены переменные не наследуются.
-const html = `<template id="scene-poster-template">
+const posterHtml = (brand: unknown) => `<template id="scene-poster-template">
   <div data-composition-id="scene-poster" data-width="1920" data-height="1080" data-duration="${POSTER_DURATION}">
     <style>
       [data-composition-id="scene-poster"] .p-card { position: absolute; inset: 0; background: #f4f1e8; overflow: hidden; }
@@ -72,7 +72,7 @@ const html = `<template id="scene-poster-template">
         el("p-kicker", ${J(cfg.kicker)}); el("p-rule");
         el("p-title", ${J(cfg.title)});
         ${cfg.lead ? `const lead = el("p-lead", ${J(cfg.lead)}); lead.style.top = "640px";` : ''}
-        ${cfg.brand === false ? '' : `const brand = el("p-brand"); brand.innerHTML = "<i></i>Custom Dev";`}
+        ${brand === false ? '' : `const brand = el("p-brand"); brand.innerHTML = "<i></i>Custom Dev";`}
         ${cfg.sketch ? `const sk = el("p-sketch"); sk.innerHTML = ${cfg.sketch === 'route' ? J(ROUTE) : `(window.SKETCHES || {})[${J(cfg.sketch)}] || ""`}; if (!sk.innerHTML) throw new Error(${J(`scene-poster: нет скетча ${cfg.sketch}`)});` : ''}
         /* постер лежит поверх начала ролика намеренно: текст постера помечаем для layout-гейта HyperFrames */
         for (const cls of ["p-kicker", "p-title", "p-lead", "p-brand"]) S.root.querySelectorAll("." + cls).forEach((e) => e.setAttribute("data-layout-allow-overlap", ""));
@@ -86,7 +86,7 @@ const html = `<template id="scene-poster-template">
 </template>
 `;
 mkdirSync(`${root}/compositions`, { recursive: true });
-writeFileSync(`${root}/compositions/scene-poster.html`, html);
+writeFileSync(`${root}/compositions/scene-poster.html`, posterHtml(cfg.filmBrand ?? cfg.brand));
 console.log('записана compositions/scene-poster.html');
 
 if (process.argv.includes('--snapshot')) {
@@ -98,6 +98,7 @@ if (process.argv.includes('--snapshot')) {
       recursive: true,
       filter: (src) => !/\/compositions\/scene-(?!poster)/.test(src),
     });
+  writeFileSync(`${dir}/compositions/scene-poster.html`, posterHtml(cfg.brand));
   mkdirSync(`${dir}/assets`, { recursive: true });
   cpSync(`${root}/assets/fonts`, `${dir}/assets/fonts`, { recursive: true });
   copyFileSync(`${root}/assets/gsap.min.js`, `${dir}/assets/gsap.min.js`);

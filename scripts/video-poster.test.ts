@@ -88,3 +88,12 @@ await test('build-poster keeps the brand mark by default and drops it with brand
   assert.doesNotMatch(withoutBrand.html, /<i><\/i>Custom Dev/u);
   assert.doesNotThrow(() => new Script(scriptBody(withoutBrand.html)));
 });
+
+await test('block-map film poster regenerates with the original brand caption', () => {
+  const film = resolve(ROOT, 'video/block-map/film');
+  const poster: unknown = JSON.parse(readFileSync(join(film, 'poster.json'), 'utf8'));
+  const run = buildPoster(poster);
+  assert.equal(run.status, 0, run.stderr);
+  assert.match(run.html, /<i><\/i>Custom Dev/u);
+  assert.equal(run.html, readFileSync(join(film, 'compositions/scene-poster.html'), 'utf8'));
+});

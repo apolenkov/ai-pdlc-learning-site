@@ -2,5 +2,6 @@
   "kicker": "Курс анализа",
   "title": "Как пользоваться картой курса",
   "sketch": "route",
-  "brand": false
+  "brand": false,
+  "filmBrand": true
 }
