@@ -11,6 +11,12 @@ function naivePayment({ principal, annualRate, months }: LoanInput): number {
   return r === 0 ? principal / months : (principal * r) / (1 - (1 + r) ** -months);
 }
 
+/** Relative error of the oracle: 1 + r drops the low bits of r, so it grows as the rate falls. */
+function naivePaymentError({ annualRate }: LoanInput): number {
+  const r = annualRate / 100 / 12;
+  return 1e-12 + (r === 0 ? 0 : Number.EPSILON / r);
+}
+
 const realisticLoan = fc.record({
   principal: fc.integer({ min: 1, max: 1_000_000_000 }),
   // Hundredths of a percent, like the form's rate field.
@@ -66,8 +72,10 @@ describe("calculateLoan: свойства", () => {
       fc.property(realisticLoan, (input) => {
         const exact = naivePayment(input);
         const { monthlyPayment } = calculateLoan(input);
-        return Math.abs(monthlyPayment - exact) <= 0.5 + exact * 1e-12;
+        return Math.abs(monthlyPayment - exact) <= 0.5 + exact * naivePaymentError(input);
       }),
+      // The oracle is off by 0.003 ₽ here: without its own error in the bound the check fails.
+      { examples: [[{ principal: 974_699_914, annualRate: 0.03, months: 1 }]] },
     );
   });
 
