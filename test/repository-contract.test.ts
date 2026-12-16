@@ -46,8 +46,11 @@ test("CI runs the same standalone gate as pre-push", async () => {
     .flatMap((step) => (step.run ? [step.run] : []));
 
   assert.match(hook, /^npm run check:code$/mu);
-  assert.deepEqual(workflow.on.push, { branches: ["main"] });
-  assert.ok("pull_request" in workflow.on, "CI must run on every pull request");
+  assert.deepEqual(
+    Object.keys(workflow.on).sort(),
+    ["pull_request", "workflow_dispatch"],
+    "CI runs on pull requests and by hand, never on push or on a schedule",
+  );
   assert.ok(runs.includes("npm run check:code"), "CI must run npm run check:code");
   // check:store needs a machine-local Store registry that a CI runner does not have.
   assert.ok(!runs.some((run) => /npm run check(?::store)?$/u.test(run)));

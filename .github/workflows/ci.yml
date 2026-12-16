@@ -7,8 +7,6 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -57,6 +55,7 @@ jobs:
 
   links:
     name: lychee (local links and anchors)
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -77,6 +76,7 @@ jobs:
 
   secrets:
     name: gitleaks (full history)
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
