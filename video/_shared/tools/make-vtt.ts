@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Субтитры VTT из alignment озвучки: одна реплика на предложение (или часть после «;»/«:»), время сцены + её смещение.
-// Короткая голова перед «:» не отделяется от продолжения, длинная реплика режется по тире.
-// Конец реплики: хвост 0,3 с, но не позже конца сцены и не позже начала следующей реплики минус зазор 0,02 с —
-// иначе плеер показывает две реплики сразу.
-//   node tools/make-vtt.ts [out.vtt]     пишет дорожку
-//   node tools/make-vtt.ts --selftest    проверяет зажим конца реплики, файлов не пишет
+// VTT subtitles from voiceover alignment: one cue per sentence (or the part after ";" / ":"), scene time + its offset.
+// A short head before ":" is not split from the continuation; a long cue is cut at a dash.
+// Cue end: 0.3 s tail, but no later than scene end and no later than the next cue's start minus a 0.02 s gap,
+// otherwise the player shows two cues at once.
+// node tools/make-vtt.ts [out.vtt] writes the track
+// node tools/make-vtt.ts --selftest verifies cue-end clamping, writes no files
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -24,7 +24,7 @@ const GAP = 0.02,
   TAIL = 0.3,
   MAX_CUE = 110,
   SHORT_HEAD = 9;
-// озвучка записана по-русски, в субтитрах — как на страницах (terms.json)
+// voiceover is recorded in Russian, in subtitles as on the pages (terms.json)
 const backSub = (s: string) =>
   terms.reduce(
     (acc, [from, to]) =>
@@ -32,7 +32,10 @@ const backSub = (s: string) =>
     s,
   );
 
-/** Конец реплики — не позже начала следующей в той же сцене минус зазор и не позже конца сцены. */
+/**
+ * Cue end: no later than the next one's start in the same scene minus the gap, and no later than
+ * the scene end.
+ */
 export const clampEnds = (cues: Cue[], sceneEnd: number) => {
   cues.forEach((c, i) => {
     if (cues[i + 1]) c.end = Math.min(c.end, cues[i + 1]!.start - GAP);
@@ -46,7 +49,7 @@ export const clampEnds = (cues: Cue[], sceneEnd: number) => {
   return cues;
 };
 
-/** Короткую голову перед «:» (≤ 9 знаков) оставляем вместе с продолжением. */
+/** A short head before ":" (≤ 9 chars) stays with the continuation. */
 const mergeShortHead = (parts: Part[]) =>
   parts.flatMap((part, i) => {
     const next = parts[i + 1];
@@ -63,7 +66,7 @@ const mergeShortHead = (parts: Part[]) =>
     return [part];
   });
 
-/** Длинную реплику режем по тире ближе к середине: на экране читается за 3–7 с. */
+/** Cut a long cue at a dash nearer the middle: it reads on screen in 3–7 s. */
 const splitLong = (part: Part) => {
   if (part.body.length <= MAX_CUE) return [part];
   const poses = [...part.body.matchAll(/ — /gu)]

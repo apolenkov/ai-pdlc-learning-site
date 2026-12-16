@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Раскладывает озвучку блоков (assets/vo/block-N.*) по сценам и пересобирает scenes.json.
+// Lays out the block voiceovers (assets/vo/block-N.*) across scenes and rebuilds scenes.json.
 //   node tools/build-vo.ts
-// Блоки: 0 (проблема), 0b (как меняется работа), 1–10 (шаги), 11 (финал). Блок N → assets/vo/scene-N.mp3, scene-N.alignment.json и scene-NN.alignment.js (id сцены NN).
-// Длительность сцены = звук + хвост (TAIL); заставки шагов — наложение TITLE секунд на начало сцены (overlay).
+// Blocks: 0 (problem), 0b (how the work changes), 1–10 (steps), 11 (final). Block N → assets/vo/scene-N.mp3, scene-N.alignment.json and scene-NN.alignment.js (scene id NN).
+// Scene duration = audio + tail (TAIL); step title cards — an overlay of TITLE seconds on the scene start (overlay).
 declare const JSON: {
   parse<T = unknown>(input: string): T;
   stringify: typeof globalThis.JSON.stringify;
@@ -13,11 +13,11 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const TITLE = 2; // заставка шага поверх первой фразы
+export const TITLE = 2; // step title card over the first phrase
 type Tails = Record<string, number>;
-export const TAIL: Tails = { '0m': 1.5, 0: 1.5, '0b': 1.5, 2: 1.95, 4: 1.6, 9: 1.5, 11: 2.95 }; // хвост после речи, с; у шагов TAIL_STEP; у 4 и 9 короче: переозвученная реплика длиннее; у 2 и 11 — прежняя длительность сцены (B1-V7)
+export const TAIL: Tails = { '0m': 1.5, 0: 1.5, '0b': 1.5, 2: 1.95, 4: 1.6, 9: 1.5, 11: 2.95 }; // tail after speech, s; for steps TAIL_STEP; for 4 and 9 shorter: the re-recorded cue is longer; for 2 and 11 — the previous scene duration (B1-V7)
 export const TAIL_STEP = 2;
-export const HEADER = { total: 10, split: 7 }; // «Шаг N из 10»; шаги 1–7 «На компьютере», 8–10 «В GitLab»
+export const HEADER = { total: 10, split: 7 }; // "Step N of 10"; steps 1–7 "On the computer", 8–10 "In GitLab"
 const STEPS = {
   1: ['На компьютере', 'Пишем замысел в Markdown'],
   2: ['На компьютере', 'Копии против истории'],

@@ -373,7 +373,7 @@ const ordinaryEnglishWords = new Set([
 const extractTerms = (source: string): string[] => {
   const terms = new Set(all(termPattern, source).map((term) => term.toLocaleLowerCase('en-US')));
   // Do not require a Unicode word boundary after the Latin run: source copy can
-  // attach a Russian explanation to a UI identifier, e.g. Control+клик.
+  // attach a Russian explanation to a UI identifier, e.g. Control+click.
   const latinWords = /(?<![A-Za-z0-9_])[A-Za-z][A-Za-z0-9+#._/-]*/gu;
   const matches = all(latinWords, source).map((token) => token.replace(/[.,;:!?/-]+$/u, ''));
   // Russian prose often embeds project-specific names that cannot be covered by a

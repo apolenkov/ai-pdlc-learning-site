@@ -20,7 +20,7 @@ const audios = placed.filter((s) => s.audio).map((s, i) => {
   return `      <audio id="vo-${nn}" src="${s.audio}" data-start="${s.start}" data-duration="${s.audioDuration}" data-track-index="${clips.length + i + 1}" data-volume="1"></audio>`;
 });
 const aligns = scenes.map((s) => `    <script src="assets/vo/scene-${String(s.n).padStart(2, "0")}.alignment.js"></script>`).join("\n");
-// Титульная карточка занимает первые секунды, не сдвигая сцены и озвучку.
+// Title card takes the first seconds without shifting scenes or voiceover
 type Poster = { fadeStart: number; duration: number };
 const poster: Poster | null = existsSync(`${film}/compositions/scene-poster.html`) ? JSON.parse<Poster>(readFileSync(`${film}/poster.json`, "utf8")) : null;
 const posterHandoff = poster ? Number(((poster.fadeStart + poster.duration) / 2).toFixed(2)) : null;

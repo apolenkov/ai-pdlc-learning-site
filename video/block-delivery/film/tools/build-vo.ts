@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Раскладывает озвучку блоков (assets/vo/block-N.*) по сценам и пересобирает scenes.json.
+// Lays out the block voiceovers (assets/vo/block-N.*) across scenes and rebuilds scenes.json.
 //   node tools/build-vo.ts
-// Блоки: 0, 0b (как меняется процесс), 1–10. Блок N → assets/vo/scene-N.mp3, scene-N.alignment.json и scene-NN.alignment.js (id сцены NN).
-// Длительность сцены = звук + хвост (TAIL); заставки частей — наложение TITLE секунд на начало сцены (overlay).
+// Blocks: 0, 0b (how the process changes), 1–10. Block N → assets/vo/scene-N.mp3, scene-N.alignment.json and scene-NN.alignment.js (scene id NN).
+// Scene duration = audio + tail (TAIL); part title cards — an overlay of TITLE seconds on the scene start (overlay).
 declare const JSON: {
   parse<T = unknown>(input: string): T;
   stringify: typeof globalThis.JSON.stringify;
@@ -13,8 +13,8 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const TITLE = 2; // заставка части поверх первой фразы
-export const TAIL: Record<string, number> = { '0m': 1.5, 0: 1.5, '0b': 1.5, 5: 1.7, 8: 3 }; // хвост после речи, с; у частей TAIL_PART
+export const TITLE = 2; // part title card over the first phrase
+export const TAIL: Record<string, number> = { '0m': 1.5, 0: 1.5, '0b': 1.5, 5: 1.7, 8: 3 }; // tail after speech, s; for parts TAIL_PART
 export const TAIL_PART = 2;
 const HEADER = { mode: 'parts', total: 7 };
 const old = JSON.parse<(typeof meta)[string][]>(readFileSync(`${root}/scenes.json`, 'utf8')).filter(
@@ -43,7 +43,7 @@ meta['0b'] ??= {
   step: null,
   title: 'Как меняется работа',
 };
-meta['0m'] = { ...meta[0], n: '0m', title: 'Карта маршрута' }; // карта курса перед вступлением: глава та же, что у вступления
+meta['0m'] = { ...meta[0], n: '0m', title: 'Карта маршрута' }; // course map before the intro: same chapter as the intro
 
 const out = [];
 mkdirSync(`${root}/assets/vo`, { recursive: true });

@@ -53,7 +53,7 @@ await test('192k меняет только -b:a второго прохода: �
     }
   }
   assert.deepEqual(buildPass1Argv(c, p), f.pass1Argv);
-  // Reflect.apply имитирует нетипизированного JS-потребителя API.
+  // Reflect.apply imitates an untyped JS consumer of the API.
   assert.throws(
     () => Reflect.apply(buildPass2Argv, null, [c, p, f.measured, '/o.mp4', 'aac', null, '256k']),
     /--audio-bitrate/,

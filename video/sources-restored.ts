@@ -1,5 +1,5 @@
-// Общая проверка: исходники ролика из sources-manifest.json уже восстановлены на диск.
-// Нужна до первой записи, копирования или платного синтеза: в свежем клоне mp3 ещё нет.
+// Shared check: the film's sources from sources-manifest.json are already restored to disk.
+// Needed before the first write, copy or paid synthesis: a fresh clone has no mp3 yet.
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
 
-/** Пути из манифеста, которых нет на диске; пустой массив, если манифеста у ролика нет. */
+/** Manifest paths missing on disk; empty array if the film has no manifest. */
 export const missingSources = (film: string, root = ROOT) => {
   const dir = resolve(root, 'video', film);
   const manifestPath = resolve(dir, 'sources-manifest.json');
@@ -20,7 +20,10 @@ export const missingSources = (film: string, root = ROOT) => {
     .filter((path) => path && !existsSync(resolve(dir, 'film/assets', path)));
 };
 
-/** Останавливает работу до записи/синтеза, если ролик собран из нескачанного архива. */
+/**
+ * Stops the run before writing/synthesis if the film was built from an archive that was never
+ * downloaded.
+ */
 export const assertSourcesRestored = (film: string, root = ROOT) => {
   const missing = missingSources(film, root);
   if (!missing.length) return;

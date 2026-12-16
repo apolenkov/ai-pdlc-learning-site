@@ -20,7 +20,7 @@ import { materializeShared } from './video-captions-generators.test/shared-films
 const ROOT = resolve(import.meta.dirname, '..');
 const TEMP_DIRS: string[] = [];
 
-// Не хук after: при await test(...) на верхнем уровне он срабатывает раньше следующих тестов.
+// Not an after hook: with top-level `await test(...)` it fires before the following tests.
 process.once('exit', () => {
   for (const dir of TEMP_DIRS) rmSync(dir, { recursive: true, force: true });
 });
@@ -77,13 +77,13 @@ export const workspace = async (): Promise<Workspace> => {
       cp(join(ROOT, 'video/_shared/tools', file), join(video, '_shared/tools', file)),
     ),
   );
-  // Каталог целиком: у voice.ts блока i1 могут быть свои относительные импорты.
+  // The directory as a whole: i1's voice.ts may have its own relative imports.
   await mkdir(join(video, 'block-i1/film'), { recursive: true });
   await cp(join(ROOT, 'video/block-i1/film/tools'), join(video, 'block-i1/film/tools'), {
     recursive: true,
     dereference: true,
   });
-  // Общие инструменты ролика (voice.ts, terms.json и др.) лежат в video/_shared и не в Git.
+  // Shared film tools (voice.ts, terms.json, etc.) live in video/_shared and not in Git.
   await materializeShared('block-i1', join(video, 'block-i1/film'));
   await symlink(process.execPath, join(bin, 'node'));
   const ws: Workspace = { root, video, bin, marker: join(root, 'marker.txt') };
@@ -151,7 +151,7 @@ const assertRefused = (result: RunResult, ...needles: string[]): void => {
   }
 };
 
-// Запуск прошёл проверку и дошёл до сборки: первый инструмент, которого нет в PATH, — ffprobe.
+// The run passed the check and reached the build: the first tool missing from PATH is ffprobe.
 export const assertBuilds = (result: RunResult): void => {
   const output = outputOf(result);
   assert.ok(!output.includes('--synthesize'), output);
@@ -207,7 +207,7 @@ const writeScene = async (dir: string, name: string, block: FilmBlock): Promise<
     join(dir, `${name}.mp3`),
     Buffer.from(`${different ? 'revoiced' : 'audio'} ${block.id}`),
   );
-  // Отступы другие, а JSON тот же: проверка сравнивает после JSON.parse + JSON.stringify.
+  // Different indentation, same JSON: the check compares after JSON.parse + JSON.stringify.
   await writeFile(
     join(dir, `${name}.alignment.json`),
     JSON.stringify(alignment(sceneText), null, 2),

@@ -1,14 +1,15 @@
-// Приёмка P6 сборщика «только голос» (см. voice-only.ts): окно, замер готового файла (argv и разбор вывода), вердикт.
-// Чистые функции без запуска процессов.
+// P6 acceptance of the voice-only builder (see voice-only.ts): window, measurement of the finished file (argv and output parsing), verdict.
+// Pure functions without spawning processes.
 import { must } from './voice-only-plan.ts';
 
 export const P6_WINDOW = { integratedMin: -16.5, integratedMax: -15.5, truePeakMax: -1.5 };
 
 /**
- * Приёмка P6. `output_i` и `output_tp` из loudnorm сняты до ограничителя и кодера, поэтому по ним одним готовый файл
- * не принять: громкость I (`encodedIntegratedLufs`) и true peak (`encodedTruePeakDb`) берутся повторным замером ebur128
- * готового файла после кодера. Приёмка идёт по готовому файлу и дополнительно по output_i/output_tp loudnorm; замеры
- * обязательны, без них вердикт не выносится.
+ * P6 acceptance. `output_i` and `output_tp` from loudnorm are taken before the limiter and
+ * encoder, so the finished file cannot be accepted from them alone: loudness I
+ * (`encodedIntegratedLufs`) and true peak (`encodedTruePeakDb`) come from a repeat ebur128
+ * measurement of the finished file after the encoder. Acceptance uses the finished file and
+ * additionally loudnorm's output_i/output_tp; measurements are mandatory, no verdict without them.
  */
 export function p6(
   o: Record<string, string>,
@@ -29,7 +30,10 @@ export function p6(
   return { pass: reasons.length === 0, reasons };
 }
 
-/** true peak и громкость I готового файла (ebur128 peak=true, метаданные на stdout): тот же замер, что у независимого qc. */
+/**
+ * true peak and loudness I of the finished file (ebur128 peak=true, metadata on stdout): the same
+ * measurement as the independent qc.
+ */
 export function buildTruePeakArgv(file: string): string[] {
   return [
     '-n',
@@ -52,14 +56,17 @@ export function buildTruePeakArgv(file: string): string[] {
     '-',
   ];
 }
-/** Последнее значение lavfi.r128.I — громкость всего готового файла в LUFS (то же, что снимает независимый qc). */
+/**
+ * The last lavfi.r128.I value is the whole finished file's loudness in LUFS (the same the
+ * independent qc reads).
+ */
 export function parseIntegratedLufs(stdout: string, what: string): number {
   let last: number | null = null;
   for (const m of stdout.matchAll(/^lavfi\.r128\.I=(-?[0-9.]+)$/gm)) last = Number(m[1]);
   must(last !== null && Number.isFinite(last), `${what}: нет lavfi.r128.I в выводе ebur128`);
   return last ?? Number.NaN;
 }
-/** Последнее значение lavfi.r128.true_peak (линейное) → dBTP; полная тишина — −200. */
+/** The last lavfi.r128.true_peak value (linear) → dBTP; full silence — −200. */
 export function parseTruePeakDb(stdout: string, what: string): number {
   let last: number | null = null;
   for (const m of stdout.matchAll(/^lavfi\.r128\.true_peak=(-?[0-9.]+(?:e-?[0-9]+)?|-?inf)$/gm))

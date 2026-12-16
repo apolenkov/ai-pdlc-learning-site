@@ -65,7 +65,10 @@ const lastSceneName = async (dir: string) => {
   return String(last?.n).padStart(2, '0');
 };
 
-/** Violations of the film-chain rule (skills/course-video/SKILL.md): «Перед этим» on the intro, «Дальше» on the last scene, names as in course-names.json. */
+/**
+ * Violations of the film-chain rule (skills/course-video/SKILL.md): "Before this" on the intro,
+ * "Next" on the last scene, names as in course-names.json.
+ */
 const violations = async (film: (typeof films)[number]): Promise<string[]> => {
   const found: string[] = [];
   const prev = neighbour(film, 'prev');

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Собирает compositions/scene-NN.html из work/scenes/NN.{css,js}: шаблон и длительность берутся из scenes.json.
-//   node tools/wrap-scene.ts [NN …]   (без аргументов — все, у кого есть work/scenes/NN.js)
+// Builds compositions/scene-NN.html from work/scenes/NN.{css,js}: template and duration come from scenes.json.
+// node tools/wrap-scene.ts [NN …] (no args — all that have work/scenes/NN.js)
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

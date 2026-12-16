@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Один AAC для обоих MP4: стерео-микс → моно (среднее каналов, без +3 дБ штатного downmix), loudnorm −16 LUFS, лимитер, AAC 48 кГц 128 кбит/с.
-//   node tools/mono.ts <mix-stereo.mp4> <выход.m4a>
-// Моно с тем же I на 3 дБ громче стерео с одинаковыми каналами: пики срезает алимитер; потолок снижается, пока true peak после AAC выше −1,8 дБ.
+// One AAC for both MP4s: stereo mix → mono (average of channels, without the default +3 dB downmix), loudnorm −16 LUFS, limiter, AAC 48 kHz 128 kbps.
+// node tools/mono.ts <mix-stereo.mp4> <output.m4a>
+// Mono at the same I is 3 dB louder than stereo with identical channels: the limiter clips the peaks; the ceiling is lowered while the true peak after AAC stays above −1.8 dB.
 declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
   parse<T = unknown>(text: string): T;
 };

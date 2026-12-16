@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Генерирует корневую композицию по scenes.json.
-//   node tools/build-index.ts                       -> index.html со всеми сценами
-//   node tools/build-index.ts --only 3 --out work/scene-03/index.html   -> одна сцена (для check/snapshot/render)
-// Заставка tN (kind: "title") собирается tools/build-titles.ts в compositions/scene-tN.html, озвучки нет.
-// Сцена N подключается как compositions/scene-NN.html; data-start = сумма длительностей предыдущих сцен.
+// Builds the root composition from scenes.json.
+// node tools/build-index.ts -> index.html with all scenes
+// node tools/build-index.ts --only 3 --out work/scene-03/index.html -> one scene (for check/snapshot/render)
+// Title card tN (kind: "title") is built by tools/build-titles.ts into compositions/scene-tN.html, no voiceover.
+// Scene N is wired in as compositions/scene-NN.html; data-start = sum of previous scenes' durations.
 type Scene={n?:number|string;id?:string;kind?:string;overlay?:boolean;tail?:boolean;planned?:boolean;duration:number;audio?:string|null;audioDuration?:number;chapter?:string;title?:string;step?:string|number|null;of?:string|number;header?:{mode:string;total:number}};
 declare const JSON: {parse<T=unknown>(input:string):T; stringify:typeof globalThis.JSON.stringify};
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
@@ -13,15 +13,15 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const opt = (k:string) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
-const only = opt("--only") || null;   // "3" или "t3" (id заставки)
+const only = opt("--only") || null;   // "3" or "t3" (title card id)
 const out = resolve(opt("--out") || `${root}/index.html`);
 const pad = (n:string|number|undefined) => String(n).padStart(2, "0");
-const fid = (s:Scene) => s.id || pad(s.n);   // у сцен id = NN, у заставок (kind: "title") id = tN
+const fid = (s:Scene) => s.id || pad(s.n);   // scenes have id = NN, title cards (kind: "title") have id = tN
 
 const manifest: Scene[] = JSON.parse(readFileSync(`${root}/scenes.json`, "utf8"));
 const terms:unknown = JSON.parse(readFileSync(`${root}/terms.json`, "utf8"));
 let start = 0;
-// Заставка-наложение (overlay: true) стоит в списке перед своей сценой, начинается вместе с ней и времени не добавляет.
+// An overlay title card (overlay: true) sits in the list before its scene, starts with it and adds no time.
 const placed = manifest.map((s) => { const p = { ...s, start }; if (!s.overlay) start += s.duration; return p; });
 const list = only == null ? placed : placed.filter((s) => fid(s) === (/^\d+$/.test(only) ? pad(only) : only)).map((s) => ({ ...s, start: 0 }));
 if (!list.length) { console.error("Сцена не найдена в scenes.json"); process.exit(1); }

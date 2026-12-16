@@ -38,11 +38,11 @@ const readJson = (path: string): Record<string, unknown> => {
   return parsed;
 };
 
-/** Рендерный каталог LR-фильма: файлы-фикстуры с разным содержимым. */
+/** Render directory of the LR film: fixture files with different content. */
 const renderDir = (root: string, film: string): string =>
   join(root, 'video', film, 'film', 'renders');
 
-/** Запись CD-манифеста в формате релиза: file (имя сайта), url (пакет релиза), master. */
+/** CD manifest entry in release format: file (site name), url (release package), master. */
 const pin = (
   film: string,
   accepted: string,
@@ -65,7 +65,7 @@ const pin = (
   duration: 1,
 });
 
-/** LR-дерево с локальными рендерами и CD-дерево с манифестом. */
+/** LR tree with local renders and CD tree with the manifest. */
 const fixture = (): {
   root: string;
   manifestPath: string;
@@ -130,7 +130,7 @@ const fixture = (): {
   };
 };
 
-/** Пустой CD-манифест: CLI доходит до режима landing и печатает 0 роликов. */
+/** Empty CD manifest: the CLI reaches landing mode and prints 0 videos. */
 const emptyCd = (): { cdRoot: string; cleanup: () => void } => {
   const cdRoot = mkdtempSync(join(tmpdir(), 'landing-empty-cd-'));
   mkdirSync(join(cdRoot, 'docs/pages/sdlc-development'), { recursive: true });
@@ -138,7 +138,7 @@ const emptyCd = (): { cdRoot: string; cleanup: () => void } => {
   return { cdRoot, cleanup: () => rmSync(cdRoot, { recursive: true, force: true }) };
 };
 
-/** Копия CLI в фикстурном дереве: рендеры на месте, ffprobe подменён заглушкой. */
+/** CLI copy inside the fixture tree: renders in place, ffprobe replaced by a stub. */
 const cliFixture = (): {
   root: string;
   cdRoot: string;

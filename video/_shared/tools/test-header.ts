@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Проверяем DOM шапки и команды анимации; геометрию проверяет HyperFrames check.
+// We check the header DOM and the animation commands; HyperFrames check verifies the geometry.
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -81,11 +81,11 @@ function capture(code: string, options: object, manifest?: Scene) {
 }
 
 await test('default step header keeps the current step wording and the block-0a animation commands', () => {
-  // block-0a — ручная опубликованная копия (вариант H в video/_shared/KIT.md): её шапка осталась на
-  // старых подписях «Часть N ·» и «части a–b». Остальные ролики собираются из общего источника, где
-  // подпись шага — «Шаг N» или «Шаг N из T», группы — «шаги a–b», а «Готово» бывает со счётчиком.
-  // Текст копии закреплён sha её тела, поэтому DOM сверяем с действующим контрактом, а команды
-  // анимации — по-прежнему побайтно с block-0a: они при смене подписей не менялись.
+  // block-0a — hand-published copy (variant H in video/_shared/KIT.md): its header still uses
+  // the old "Part N ·" and "parts a–b" labels. Other videos are built from the shared source, where
+  // the step label is "Step N" or "Step N of T", groups are "steps a–b", and "Done" sometimes has a counter.
+  // The copy's text is pinned by the sha of its body, so we check the DOM against the active contract, and the animation
+  // commands — still byte-for-byte against block-0a: they did not change when the labels changed.
   for (const enter of [false, true]) {
     for (const step of Array.from({ length: 14 }, (_, i) => i + 1)) {
       const o = { step, total: 14, duration: 4, enter, progress: [0, 0] };
@@ -142,7 +142,7 @@ await test('parts header reads manifest, shows one chip per part and the scene t
     const total = scene.header.total;
     assert.equal(nodes.filter((n) => n.className === 'k-sg').length, total);
     assert.equal(nodes.filter((n) => n.className === 'k-pr').length, 1);
-    // Опубликованные варианты подписи части: «Часть N из T» (A), «Часть N ·» (B/D/F), «Часть N» (C/E/G).
+    // Published part-label variants: "Part N of T" (A), "Part N ·" (B/D/F), "Part N" (C/E/G).
     assert(
       nodes.some((n) =>
         new RegExp(`^<b>Часть ${scene.n}(?: ·| из ${total})?</b>$`).test(n.innerHTML),

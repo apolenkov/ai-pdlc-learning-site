@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// Звук «только голос» для block-p4 (TASK-671 D1/D3, TASK-685): без музыки и SFX.
-// Метод пилота r2 (audio671-binding/voice-only-pilot-r2/PASS2-EXACT.json), значения — свои для p4:
-//   голосовая шина собирается заново из assets/vo/scene-*.mp3 по началам сцен в scenes.json
-//   (anullsrc на всю длину фильма, adelay в сэмплах 48 кГц, amix normalize=0); сдвиг голоса в голом рендере
-//   HyperFrames относительно плана измерен кросс-корреляцией и равен 0, поэтому задержка = начало сцены × 48000;
-//   loudnorm в два прохода I=-16 TP=-2.5 LRA=11 (второй — с измеренными значениями, linear=true);
-//   AAC 128k 48 кГц моно, видео копией, +faststart; фейдов нет, кроме FADE_IN.
-// FADE_IN (ревью W3b P3-2): блоки 3 и 4 начинаются с речи с первого сэмпла — 10 мс afade в начале только у них.
+// "Voice only" audio for block-p4 (TASK-671 D1/D3, TASK-685): no music and no SFX.
+// Pilot method r2 (audio671-binding/voice-only-pilot-r2/PASS2-EXACT.json), values are p4-specific:
+// the voice bus is rebuilt from assets/vo/scene-*.mp3 by scene starts in scenes.json
+// (anullsrc for the whole film length, adelay in 48 kHz samples, amix normalize=0); the voice offset in the bare HyperFrames
+// render versus the plan was measured by cross-correlation and equals 0, so the delay = scene start × 48000;
+// loudnorm in two passes I=-16 TP=-2.5 LRA=11 (the second with measured values, linear=true);
+// AAC 128k 48 kHz mono, video copied, +faststart; no fades except FADE_IN.
+// FADE_IN (W3b P3-2 review): blocks 3 and 4 start with speech from the first sample — 10 ms afade at the start only for them.
 //
-//   node tools/voice-only.ts renders/block-p4.raw.mp4 renders/block-p4.mp4   # два прохода ffmpeg, запись tools/voice-only.json
-//   node tools/voice-only.ts --selftest                                       # только план: задержки, длина, фейды, без ffmpeg
+// node tools/voice-only.ts renders/block-p4.raw.mp4 renders/block-p4.mp4 # two ffmpeg passes, writes tools/voice-only.json
+// node tools/voice-only.ts --selftest # plan only: delays, length, fades, no ffmpeg
 declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
   parse<T = unknown>(text: string): T;
 };
@@ -24,7 +24,7 @@ export const LOUDNORM = { I: -16, TP: -2.5, LRA: 11 };
 export const FADE_IN: Record<string, number> = { 3: 0.01, 4: 0.01 };
 const HEAD =
   JSON.parse<{ headSeconds?: number }>(readFileSync(`${root}/tools/vo-tail-plan.json`, 'utf8'))
-    .headSeconds ?? 0; // авторская голова фильма 0,1 с (TASK-685)
+    .headSeconds ?? 0; // authored film head 0.1 s (TASK-685)
 
 type Scene = { n: number | string; overlay?: boolean; duration: number; audioDuration?: number };
 export function plan(scenes: Scene[]) {
@@ -56,7 +56,7 @@ const p = plan(scenes);
 const fail: (m: string) => never = (m: string) => {
   throw new Error(`voice-only: ${m}`);
 };
-// Самопроверка плана: сцены без наложений, задержки растут, голос сцены кончается до начала следующей, фейды только у 3 и 4.
+// Plan self-check: scenes do not overlap, delays grow, a scene's voice ends before the next scene starts, fades only on 3 and 4.
 const film = scenes.filter((s) => !s.overlay);
 p.voices.forEach((v, i) => {
   if (i && v.delaySamples <= p.voices[i - 1]!.delaySamples)

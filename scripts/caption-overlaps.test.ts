@@ -7,10 +7,15 @@ import { buildCaptionEdition } from './caption-delivery.ts';
 import { publishedVideos } from './landing-video.ts';
 import { readVideoManifest } from './video-manifest.ts';
 
-/** Все дорожки субтитров: каждая .vtt/.srt в подкаталогах video/ + дорожки плеера в assets гайдов. */
+/**
+ * All caption tracks: every .vtt/.srt under video/ subdirectories + player tracks in the guides'
+ * assets.
+ */
 const FILM_ROOT = 'video';
 const SITE_VIDEO = 'docs/pages/sdlc-development/guides/assets/video';
-/** Зазор между соседними репликами — тот же, что ставят генераторы: make-vtt.ts и build-captions.ts. */
+/**
+ * The gap between adjacent cues is the one the generators set: make-vtt.ts and build-captions.ts.
+ */
 const GAP = 0.02;
 const TIME = /(\d{1,2}):(\d{2}):(\d{2})[.,](\d{3})\s*-->\s*(\d{1,2}):(\d{2}):(\d{2})[.,](\d{3})/u;
 
@@ -19,7 +24,7 @@ type Cue = { start: number; end: number; line: number; screen: boolean; upper: b
 const seconds = (parts: (string | undefined)[]): number =>
   Number(parts[0]) * 3600 + Number(parts[1]) * 60 + Number(parts[2]) + Number(parts[3]) / 1000;
 
-/** Тайминги реплик дорожки (VTT или SRT); line — номер строки с таймингом, для сообщения об ошибке. */
+/** Cue timings of a track (VTT or SRT); line — the timing line number, for the error message. */
 const cuesOf = (track: string): Cue[] => {
   const lines = track.split('\n');
   return lines.flatMap((text, index) => {
@@ -37,21 +42,24 @@ const cuesOf = (track: string): Cue[] => {
   });
 };
 
-/** Соседние реплики, у которых следующая начинается раньше конца предыдущей. */
+/** Adjacent cues where the next starts before the previous ends. */
 const overlapped = (cues: Cue[]): { previous: Cue; next: Cue }[] =>
   cues.flatMap((next, index) => {
     const previous = cues[index - 1];
     return previous && next.start < previous.end ? [{ previous, next }] : [];
   });
 
-/** Соседние реплики, у которых следующая начинается раньше предыдущей (нарушен порядок времени). */
+/** Adjacent cues where the next starts before the previous (broken time order). */
 const outOfOrder = (cues: Cue[]): { previous: Cue; next: Cue }[] =>
   cues.flatMap((next, index) => {
     const previous = cues[index - 1];
     return previous && next.start < previous.start ? [{ previous, next }] : [];
   });
 
-/** Относительные пути всех дорожек .vtt/.srt: подкаталоги video/ и каталог assets видеоплеера гайдов. */
+/**
+ * Relative paths of all .vtt/.srt tracks: video/ subdirectories and the guides' video-player
+ * assets dir.
+ */
 async function allTracks(): Promise<string[]> {
   const tracks: string[] = [];
   const films = (await readdir(FILM_ROOT, { withFileTypes: true }))

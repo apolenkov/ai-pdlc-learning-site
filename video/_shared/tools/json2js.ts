@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Конвертер JSON -> JS, чтобы не использовать fetch в композиции.
+// JSON -> JS converter so the composition does not use fetch.
 //   node tools/json2js.ts align  assets/vo/scene-1.alignment.json 01   -> assets/vo/scene-01.alignment.js  (window.ALIGN["01"])
 //   node tools/json2js.ts clicks assets/rec/clicks-1.json         01   -> assets/rec/clicks-01.js         (window.CLICKS["01"])
 import { readFileSync, writeFileSync } from 'node:fs';

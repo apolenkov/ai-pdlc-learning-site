@@ -33,7 +33,7 @@ type ScriptNode = {
   key?: { value?: unknown };
   value?: unknown;
 };
-// Строка-якорь тайминга остаётся на языке озвучки: по ней ищется момент в разметке.
+// The timing anchor line stays in the voicing language: it is used to locate the moment in the markup.
 const isAnchor = (node: unknown, parent?: ScriptNode) =>
   (parent?.type === 'CallExpression' &&
     parent.arguments![0] === node &&

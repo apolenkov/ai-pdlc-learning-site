@@ -1,8 +1,8 @@
-// Проверка перед озвучкой: платный синтез и перезапись сцен — только по явным флагам.
-// Ничего не пишет и не ходит в сеть; отказ приходит одной ошибкой сразу по всем роликам.
+// Check before voiceover: paid synthesis and scene overwrite only with explicit flags.
+// Writes nothing and makes no network calls; the refusal comes as one error covering all films at once.
 import { existsSync, readFileSync } from 'node:fs';
 
-// Пара считается готовой, только если оба файла есть и непустые.
+// A pair counts as ready only if both files exist and are non-empty.
 const pairOk = (pair: Pair) => {
   try {
     return (
@@ -33,7 +33,7 @@ const sameBytes = (a: string, b: string) => {
   }
 };
 
-// Alignment сравнивается после JSON.parse + JSON.stringify: отступы не важны.
+// Alignment is compared after JSON.parse + JSON.stringify: indentation does not matter.
 const sameAlignment = (a: string, b: string) => {
   try {
     return (
@@ -45,7 +45,7 @@ const sameAlignment = (a: string, b: string) => {
   }
 };
 
-// Сцена расходится, если её файл существует и блок будет создан заново или файлы блока отличаются.
+// A scene diverges if its file exists and the block would be regenerated or the block files differ.
 const sceneDiffers = (block: Block, blockMissing: boolean) => {
   const scene = block.scene;
   if (!scene) return false;
@@ -59,9 +59,9 @@ const sceneDiffers = (block: Block, blockMissing: boolean) => {
 };
 
 /**
- * Проверяет ролики и блоки: [{ name, blocks: [{ id, v3: {mp3, alignment}, raw?, scene: {mp3, alignment} }] }].
- * Возвращает true, если синтез нужен (есть блоки без озвучки или передан --force).
- * Без разрешающего флага бросает одну ошибку со всеми роликами сразу.
+ * Checks films and blocks: [{ name, blocks: [{ id, v3: {mp3, alignment}, raw?, scene: {mp3,
+ * alignment} }] }]. Returns true if synthesis is needed (some blocks lack voiceover or --force was
+ * passed). Without an allowing flag it throws one error with all films at once.
  */
 export const checkSynthesis = ({
   films,

@@ -1,18 +1,18 @@
 #!/usr/bin/env node
-// Пакет озвучки курса «Намерение и план» (шаги 1–4, block-i1…i4): одна команда на все ролики.
-// Что делает: проверка флагов и сцен по всем выбранным роликам, затем предполётная проверка прокси
-// ElevenLabs (только при синтезе), затем на каждый ролик подряд — генерация work/vo-input.md из
-// storyboard.md, tools/voice.ts (озвучка блоками), tools/vo-normalize.ts, tools/build-vo.ts,
+// Voiceover package for the "Intent and Plan" course (steps 1–4, block-i1…i4): one command for all films.
+// What it does: flag and scene checks across all selected films, then a proxy preflight
+// of ElevenLabs (synthesis only), then for each film in turn — generate work/vo-input.md from
+// storyboard.md, tools/voice.ts (voiceover in blocks), tools/vo-normalize.ts, tools/build-vo.ts,
 // tools/sync-dur.ts, tools/build-captions.ts, tools/build-titles.ts, tools/build-index.ts.
-// Остановка при первой ошибке.
-// Как запускать: node video/voice-intent.ts [--only=i2,i3] [--synthesize] [--overwrite-scenes] [--force] [--dry]
-// Платный синтез недостающих блоков — только по --synthesize; перезапись отличающейся сцены —
-// только по --overwrite-scenes (или --force, он переозвучивает всё). Иначе запуск отказывает до
-// записи work/vo-input.md и журнала.
-// Что нужно: выключенный VPN (прокси владельца режет порт 9165), команда elevenlabs-key
-// (ключ и прокси берутся у неё и в логи, аргументы и вывод не печатаются).
-// Как оценить расход: node video/voice-intent.ts --dry — печатает число знаков по роликам
-// и итог без сети; умножьте итог на тариф модели eleven_v4 в кабинете ElevenLabs.
+// Stop at the first error.
+// How to run: node video/voice-intent.ts [--only=i2,i3] [--synthesize] [--overwrite-scenes] [--force] [--dry]
+// Paid synthesis of missing blocks only with --synthesize; overwriting a diverging scene
+// only with --overwrite-scenes (or --force, which re-voices everything). Otherwise the run refuses before
+// writing work/vo-input.md and the log.
+// Requirements: VPN off (the owner's proxy blocks port 9165), the elevenlabs-key command
+// (the key and proxy come from it and never reach the logs; its arguments and output are not printed).
+// To estimate cost: node video/voice-intent.ts --dry — prints the character count per film
+// and the total offline; multiply the total by the eleven_v4 model rate in the ElevenLabs dashboard.
 import { spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -35,7 +35,10 @@ const STEPS = [
   'build-index',
 ];
 
-/** Блоки речи из раскадровки: [{ id, title, text }]; речь — абзацы после шапки до «На экране:». */
+/**
+ * Speech blocks from the storyboard: [{ id, title, text }]; the speech is the paragraphs after the
+ * header up to "On screen:".
+ */
 export const extractSpeech = (md: string) => {
   const lines = md.split('\n'),
     out: Draft[] = [];
@@ -93,7 +96,10 @@ const sh = (cmd: string, args: string[], opts = {}) => {
   return r;
 };
 
-/** Предполёт: прокси отвечает на GET моделей за 15 с. Иначе — сообщение и exit 2 до любых трат. */
+/**
+ * Preflight: the proxy answers a models GET within 15 s. Otherwise a message and exit 2 before any
+ * spending.
+ */
 export const preflight = () => {
   try {
     const proxy = spawnSync('elevenlabs-key', ['proxy'], {
@@ -149,7 +155,7 @@ const scenePair = (film: string, id: string) =>
     resolve(filmDir(film), `assets/vo/scene-${id}.alignment.json`),
   );
 
-// Все выбранные ролики для проверки флагов: блоки из storyboard.md, сырая запись и сцена каждому.
+// All selected films for the flag check: blocks from storyboard.md, plus a raw take and a scene for each.
 const synthesisFilms = (films: string[]) =>
   films.map((film) => {
     const blocks = extractSpeech(
@@ -254,7 +260,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         readFileSync(resolve(here, `block-${film}/storyboard.md`), 'utf8'),
       );
       const chars = blocks.reduce((a, b) => a + b.text!.length, 0);
-      // Сверка с parseBlocks voice.ts: vo-input однострочный, блоки те же.
+      // Cross-check with parseBlocks in voice.ts: vo-input is single-line, the blocks are the same.
       const ids = blockOrder(Object.keys(parseBlocks(voInputText(film.slice(1), blocks))));
       console.log(`${film}: блоков ${blocks.length} (${ids.join(',')}), знаков ${chars}`);
       tb += blocks.length;

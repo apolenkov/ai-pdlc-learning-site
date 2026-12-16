@@ -11,18 +11,18 @@ export type FilmGenerator = 'build-captions' | 'make-vtt' | 'build';
 
 export const hasTerms = (name: string): boolean => termsFilms()[name] !== undefined;
 
-/** Генератор дорожки ролика: свой файл в Git или общий make-vtt из video/_shared. */
+/** Clip track generator: its own file in Git or the shared make-vtt from video/_shared. */
 export const generatorOf = (name: string, tracked: Set<string>): FilmGenerator | undefined => {
   const film = `video/${name}/film`;
   if (tracked.has(`${film}/tools/build-captions.ts`)) return 'build-captions';
   if (tracked.has(`${film}/tools/make-vtt.ts`)) return 'make-vtt';
   if (tracked.has(`${film}/tools/build.ts`)) return 'build';
-  // make-vtt.ts живёт один раз в video/_shared; ролик с дорожкой и словарём собирает её оттуда.
+  // make-vtt.ts lives once in video/_shared; a clip with a track and dictionary builds it from there.
   if (termsFilms()[name] !== undefined) return 'make-vtt';
   return undefined;
 };
 
-/** Материализует общие файлы ролика в его копию так же, как `npm run video:prepare`. */
+/** Materializes the clip's shared files into its copy just like `npm run video:prepare`. */
 export const materializeShared = async (name: string, film: string): Promise<void> => {
   const own = resolve(COPIES_ROOT.video, name, 'film');
   const all = [
@@ -31,11 +31,11 @@ export const materializeShared = async (name: string, film: string): Promise<voi
       .filter((item) => item.film === name && item.target.startsWith(`${own}/`))
       .map((item) => ({ source: item.source, rel: relative(own, item.target) })),
   ];
-  // Порождаемые источники не лежат в Git: на чистом клоне их нет и на диске.
+  // Generated sources are not in Git: a fresh clone has none on disk either.
   const built = new Map(
     [...sketchVariants(COPIES_ROOT.shared), ...alignments()].map((item) => [item.path, item.text]),
   );
-  // Склеенный alignment самого ролика копируется не из Git, а собирается.
+  // The clip's own concatenated alignment is not copied from Git but built.
   for (const item of alignments())
     if (item.path.startsWith(`${own}/`))
       all.push({ source: item.path, rel: relative(own, item.path) });

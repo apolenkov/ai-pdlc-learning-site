@@ -1,4 +1,4 @@
-// Ролики пакета voice-landing: сколько блоков, чей голос переиспользуется, темп и паузы.
+// Films in the voice-landing package: how many blocks, whose voice is reused, tempo and pauses.
 export type Film = {
   name: string;
   blocks: number;
@@ -12,7 +12,7 @@ export type Film = {
 
 export const FILMS: Film[] = [
   { name: 'landing-overview', blocks: 7, sharedFrom: null },
-  // v2 — 6 сцен, 70 с. Блок 4 — голос обзора 3 (общий текст «требования в Git … человек решает»).
+  // v2 — 6 scenes, 70 s. Block 4 is the overview 3 voice (shared text "requirements in Git … a human decides").
   {
     name: 'landing-before-after',
     blocks: 6,
@@ -20,19 +20,19 @@ export const FILMS: Film[] = [
     reuse: { 4: { film: 'landing-overview', block: '3' } },
   },
   { name: 'landing-enabling', blocks: 7, sharedFrom: null },
-  // TASK-577: длинные ролики A (14 сцен) и B (13 сцен), сценарии Fable. Сцена появляется в scenes.json — блок озвучивается.
+  // TASK-577: long films A (14 scenes) and B (13 scenes), scripts by Fable. Once a scene appears in scenes.json, the block gets voiced.
   { name: 'landing-team-long', blocks: 13, sharedFrom: null, tempo: 1.2 },
-  { name: 'landing-hero', blocks: 6, sharedFrom: null, tempo: 1.2, tail: 1.0, finalTail: 2.0 }, // ролик-ориентир главной (586): 45–60 с
-  // 586 v3 — обзорный ролик главной (4 фразы, 25–35 с), отдельный файл рядом с принятым v2; v2 не трогаем.
+  { name: 'landing-hero', blocks: 6, sharedFrom: null, tempo: 1.2, tail: 1.0, finalTail: 2.0 }, // reference film for the main page (586): 45–60 s
+  // 586 v3 — overview film for the main page (4 phrases, 25–35 s), a separate file next to the accepted v2; v2 is left untouched.
   { name: 'landing-hero-team', blocks: 4, sharedFrom: null, tempo: 1.2, tail: 1.0, finalTail: 2.0 },
-  // TASK-577 «Один маршрут»: обзор под H1 главной, 8 сцен, ≈3,5 мин. Скорость голоса не меняем (tempo нет): длину держит текст. lead — 2 с тишины перед речью сцены 1 (светлая заставка).
+  // TASK-577 "One route": overview under the main page H1, 8 scenes, ≈3.5 min. Voice speed is unchanged (no tempo): the text sets the length. lead — 2 s of silence before the scene 1 speech (light intro).
   { name: 'landing-overview-long2', blocks: 8, sharedFrom: null, lead: { 1: 2.0 } },
-  // Обзор главной v4 (20.10): 6 сцен по тексту владельца, голос Allan без tempo, lead — светлая заставка.
+  // Main page overview v4 (20.10): 6 scenes from the owner's text, Allan voice with no tempo, lead — light intro.
   { name: 'landing-overview-sections', blocks: 6, sharedFrom: null, lead: { 1: 2.0 } },
-  // TASK-561 «Что делает команда развития»: ролик страницы команды, 8 сцен, ≈3,5 мин; голос без ускорения, lead — светлая заставка.
+  // TASK-561 "What the development team does": film for the team page, 8 scenes, ≈3.5 min; voice without acceleration, lead — light intro.
   { name: 'et-film-long', blocks: 8, sharedFrom: null, lead: { 1: 2.0 } },
-  // Обзорный ролик курса «Намерение и план» (intent-overview): 5 фраз, 30–45 с, на приёмку Fable.
+  // Overview film for the "Intent and Plan" course (intent-overview): 5 phrases, 30–45 s, for Fable's acceptance.
   { name: 'intent-overview', blocks: 5, sharedFrom: null, tempo: 1.2, tail: 1.0, finalTail: 2.0 },
-  // Ролик публичной главной (TASK-923 · 944): заголовок → полоса PDLC → 01 → 02 → «Справка», 5 сцен; голос без ускорения, lead — светлая заставка.
+  // Public main page film (TASK-923 · 944): title → PDLC strip → 01 → 02 → "Help", 5 scenes; voice without acceleration, lead — light intro.
   { name: 'landing-route', blocks: 5, sharedFrom: null, lead: { 1: 2.0 } },
 ];

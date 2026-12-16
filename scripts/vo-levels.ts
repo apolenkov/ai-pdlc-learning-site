@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// Громкость озвучки по сценам: измерение ebur128 и выравнивание к цели.
+// Voice-over loudness per scene: ebur128 measurement and alignment to the target.
 //
-//   node --experimental-strip-types scripts/vo-levels.ts                 отчёт, ничего не пишет
-//   node --experimental-strip-types scripts/vo-levels.ts --apply         выровнять (volume + libmp3lame -q:a 2)
-//   node --experimental-strip-types scripts/vo-levels.ts --film block-0  только один ролик
-//   node --experimental-strip-types scripts/vo-levels.ts --json <path>   та же таблица в JSON
+// node --experimental-strip-types scripts/vo-levels.ts report, writes nothing
+// node --experimental-strip-types scripts/vo-levels.ts --apply align (volume + libmp3lame -q:a 2)
+// node --experimental-strip-types scripts/vo-levels.ts --film block-0 one video only
+// node --experimental-strip-types scripts/vo-levels.ts --json <path> same table as JSON
 //
-// Приёмка: разброс громкости сцен внутри ролика ≤ SPREAD_MAX дБ, пик каждой сцены ≤ PEAK_MAX dBTP.
-// Гейн = TARGET_LUFS − I, ограничен так, чтобы Peak + gain ≤ PEAK_CAP; при |gain| < SKIP_DB файл не
-// перекодируется, поэтому повторный прогон ничего не меняет (идемпотентность).
+// Acceptance: scene loudness spread within a video ≤ SPREAD_MAX dB, each scene peak ≤ PEAK_MAX dBTP.
+// Gain = TARGET_LUFS − I, clamped so that Peak + gain ≤ PEAK_CAP; at |gain| < SKIP_DB the file is not
+// re-encoded, so a second run changes nothing (idempotency).
 import { execFileSync, spawnSync } from 'node:child_process';
 import { readdirSync, renameSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -29,11 +29,11 @@ const FILMS = [
   'block-delivery',
   'block-dark-factory',
 ];
-const TARGET_LUFS = -19; // цель выравнивания озвучки сцены
-const PEAK_CAP = -1.5; // предел пика с запасом к приёмочному −1 dBTP
-const PEAK_MAX = -1; // приёмка: пик каждой сцены не выше
-const SPREAD_MAX = 1; // приёмка: разброс громкости сцен внутри ролика
-const SKIP_DB = 0.05; // меньше этого гейн не применяем (повторный прогон)
+const TARGET_LUFS = -19; // scene voice-over alignment target
+const PEAK_CAP = -1.5; // peak limit with headroom to the acceptance −1 dBTP
+const PEAK_MAX = -1; // acceptance: each scene peak not above
+const SPREAD_MAX = 1; // acceptance: scene loudness spread within a video
+const SKIP_DB = 0.05; // below this gain is not applied (repeat run)
 
 type Measured = { file: string; lufs: number; peak: number };
 
@@ -46,7 +46,7 @@ function measure(file: string): Measured {
     ['-hide_banner', '-i', file, '-af', 'ebur128=peak=true', '-f', 'null', '-'],
     { encoding: 'utf8' },
   );
-  const out = `${res.stdout ?? ''}${res.stderr ?? ''}`; // отчёт ebur128 ffmpeg печатает в stderr
+  const out = `${res.stdout ?? ''}${res.stderr ?? ''}`; // ffmpeg prints the ebur128 report to stderr
   const lufs = [...out.matchAll(/I:\s+(-?[\d.]+)\s+LUFS/g)].at(-1)?.[1];
   const peak = [...out.matchAll(/Peak:\s+(-?[\d.]+)\s+dBFS/g)].at(-1)?.[1];
   if (lufs === undefined || peak === undefined)

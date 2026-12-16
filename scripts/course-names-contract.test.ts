@@ -204,7 +204,7 @@ await test('guide titles and redirects match their stable routes', async () => {
       `stage-${n}-ai.html: redirect to the current page`,
     );
   }
-  // The builder signs course links with the short menu names («Контекст продукта»), not full titles.
+  // The builder signs course links with the short menu names ("Product context"), not full titles.
   assert.ok(
     meta.includes(`href="s4-product.html">${courseNames.guides['3-star'].short}</a>`),
     'p4 course links use the short names',

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Сохраняет курсовой темп речи: нормализует паузы и строит девять сцен без добавленных хвостов.
+// Keeps course speech pace: normalizes pauses and builds nine scenes without added tails
 //   node tools/build-vo.ts
 declare const JSON: {
   parse<T = unknown>(input: string): T;
@@ -25,7 +25,7 @@ const rows = storyboard
       .slice(1, -1)
       .map((cell) => cell.trim()),
   );
-// Последняя явная поправка 13:55 заменяет речь сцены 4 из основной таблицы.
+// Last explicit fix 13:55 replaces scene 4 speech from the main table
 const correctedSpeech = /^- Закадровый текст сцены 4: «([^»]+)»\./m.exec(storyboard);
 assert.ok(correctedSpeech, 'Не найдена поправка речи сцены 4');
 rows[3]![3] = `${correctedSpeech[1]}.`;
@@ -71,7 +71,7 @@ for (const [id, , , text, title] of rows) {
       { encoding: 'utf8' },
     ).trim(),
   );
-  // ElevenLabs может отводить конечному знаку пунктуации время после конца MP3.
+  // ElevenLabs may give the final punctuation mark time after the MP3 end
   const duration =
     Math.ceil(Math.max(audioDuration, align.character_end_times_seconds.at(-1)!) * 10) / 10;
   const titleNumber = [3, 4, 7, 8].indexOf(n) + 1;

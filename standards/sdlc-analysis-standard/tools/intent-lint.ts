@@ -208,7 +208,7 @@ const findSection = (sections: Section[], name: string): Section | undefined =>
   );
 
 // A field starts a line or follows a sentence end (optionally through a closing quote
-// and list markers). A bare closing quote and an abbreviation period such as "англ."
+// and list markers). A bare closing quote and an abbreviation period such as "Eng."
 // are not sentence boundaries.
 const listMarker = String.raw`(?:(?:>[\p{Zs}\t]*)|(?:[-+*][\p{Zs}\t]+)|(?:\d+[.)][\p{Zs}\t]+))`;
 const lineBoundary = String.raw`^\uFEFF?[\p{Zs}\t]*(?:${listMarker})*`;

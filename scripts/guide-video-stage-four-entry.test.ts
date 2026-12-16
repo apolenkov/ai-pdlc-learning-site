@@ -13,7 +13,10 @@ import {
 } from './guide-video.ts';
 import { mp4, assertMasterPin } from './guide-video-test-support.ts';
 
-/** The С4-new film: tracked manifest, captions, chapters and poster under video/block-r4new/, mp4 under the shared video dir. */
+/**
+ * The C4-new film: tracked manifest, captions, chapters and poster under video/block-r4new/, mp4
+ * under the shared video dir.
+ */
 const r4newFixture = async (withVideo: boolean) => {
   const root = await mkdtemp(join(tmpdir(), 'guide-video-r4new-'));
   await cp(resolve(GUIDE_VIDEO_DIR), join(root, GUIDE_VIDEO_DIR), {

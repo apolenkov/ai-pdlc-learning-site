@@ -13,7 +13,7 @@ export interface GsapCopy {
   header: string;
 }
 
-/** Отслеживаемые git файлы GSAP и начало каждого файла, где стоит заголовок с лицензией. */
+/** Git-tracked GSAP files and the start of each file where the license header sits. */
 export function trackedGsapCopies(): GsapCopy[] {
   const listing = execFileSync('git', ['ls-files', '-z'], {
     cwd: ROOT,
@@ -29,7 +29,10 @@ export function trackedGsapCopies(): GsapCopy[] {
     }));
 }
 
-/** Раздел GSAP файла сторонних лицензий: от заголовка "## GSAP <версия>" до следующего заголовка второго уровня. */
+/**
+ * GSAP section of the third-party licenses file: from the "## GSAP <version>" heading to the next
+ * level-two heading.
+ */
 export function gsapSection(notice: string): { version: string; text: string } | undefined {
   const start = /^## GSAP (\d+\.\d+\.\d+)$/m.exec(notice);
   if (start === null) return undefined;
@@ -38,12 +41,15 @@ export function gsapSection(notice: string): { version: string; text: string } |
   return { version: start[1] ?? '', text: next === null ? rest : rest.slice(0, next.index) };
 }
 
-/** Пути из списка вида "- `путь/gsap.min.js`". */
+/** Paths from list entries like "- `path/gsap.min.js`". */
 export function listedPaths(sectionText: string): string[] {
   return [...sectionText.matchAll(/^- `([^`]+)`$/gm)].map((m) => m[1] ?? '');
 }
 
-/** Расхождения между файлом сторонних лицензий и файлами GSAP в дереве; пустой список значит, что все сходится. */
+/**
+ * Discrepancies between the third-party licenses file and GSAP files in the tree; an empty list
+ * means everything matches.
+ */
 export function noticeProblems(notice: string, copies: readonly GsapCopy[]): string[] {
   const section = gsapSection(notice);
   if (section === undefined) return [`в ${NOTICE_FILE} нет раздела "## GSAP <версия>"`];

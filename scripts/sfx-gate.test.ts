@@ -10,7 +10,7 @@ import type { DuckReceipt } from '../video/_shared/tools/sfx-receipt.ts';
 const GATE = resolve(import.meta.dirname, '../video/_shared/tools/sfx-gate.ts');
 const sha = (b: Buffer | string) => createHash('sha256').update(b).digest('hex');
 
-/** Моно PCM16 48 кГц: синус заданной амплитуды (пик в дБ — по amp). */
+/** Mono PCM16 48 kHz: sine of the specified amplitude (peak in dB — from amp). */
 const wav = (amp: number): Buffer => {
   const n = 4800;
   const d = Buffer.alloc(n * 2);
@@ -33,22 +33,25 @@ const wav = (amp: number): Buffer => {
 
 interface Opts {
   sfxAmp?: number;
-  /** правка квитанции после сборки: подставная, пустая, чужая */
+  /** post-build receipt modification: fake, empty, someone else's */
   edit?: (r: DuckReceipt) => void;
-  /** порча файла после снятия квитанции */
+  /** file corruption after the receipt is taken */
   tamper?: 'voice';
-  /** метрики подставного earshot (по умолчанию в норме единого стандарта) */
+  /** fake earshot metrics (by default within the single standard) */
   lufs?: number;
   tp?: number;
-  /** профиль без музыки (без --music --duck) */
+  /** profile without music (no --music --duck) */
   noMusic?: boolean;
-  /** подмена метрик earshot; undefined — метрики в отчёте нет */
+  /** overriding the earshot metrics; undefined — no metrics in the report */
   metrics?: Record<string, unknown>;
-  /** лишний элемент списка метрик, не объект */
+  /** extra item in the metrics list, not an object */
   junkMetric?: unknown;
 }
 
-/** Каталог с «роликом», стемами, alignment (4 слова: «а», «не», «речь», «—») и честной квитанцией. */
+/**
+ * A directory with a "clip", stems, alignment (4 words: "and", "not", "speech", "—") and an honest
+ * receipt.
+ */
 const fixture = (o: Opts = {}) => {
   const dir = mkdtempSync(join(tmpdir(), 'sfx-gate-'));
   const p = (n: string) => join(dir, n);
@@ -61,7 +64,7 @@ const fixture = (o: Opts = {}) => {
     music: write('music.wav', wav(0.1)),
     'music-ducked': write('music-ducked.wav', wav(0.05)),
   };
-  // отчёт микса, как его пишет sfx-mix.ts: старый гейт верил ему и константам
+  // mix report as written by sfx-mix.ts: the old gate trusted it and the constants
   write(
     'film.mp4.sfx.json',
     JSON.stringify({
@@ -102,7 +105,7 @@ const fixture = (o: Opts = {}) => {
   o.edit?.(receipt);
   if (o.tamper) writeFileSync(files.voice!, wav(0.4));
   const duck = write('duck.json', JSON.stringify(receipt));
-  // подставной earshot: пишет заранее известные метрики в --out
+  // fake earshot: writes predetermined metrics to --out
   const metrics = Object.entries({
     lufs_i: o.lufs ?? -16,
     true_peak: o.tp ?? -4.2,

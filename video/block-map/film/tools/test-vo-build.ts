@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Проверяет реальную сборку v4 на короткой синтетической записи; исходную озвучку не меняет.
+// Checks the real v4 assembly on a short synthetic recording; does not change the original voiceover.
 declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
   parse<T = unknown>(text: string): T;
 };

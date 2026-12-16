@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Текст диктора для озвучки: реплики «>» из сценария T-long.md (источник правды) → work/vo-input.md.
-// Латиница заменяется русской записью (озвучка читает по-русски; в VTT термины возвращает terms.json).
+// Narrator text for the voiceover: ">" lines from the T-long.md script (source of truth) → work/vo-input.md.
+// Latin script is replaced with Russian spelling (the voiceover reads in Russian; terms.json restores the terms in the VTT).
 //   node tools/make-vo-input.ts <T-long.md>
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -37,7 +37,7 @@ for (const line of src.split('\n')) {
   if (cur && line.startsWith('> ')) cur.text.push(line.slice(2).trim());
 }
 const cap = (s: string) =>
-  s.replace(/(^|[.!?] )([а-яё])/g, (_: string, a: string, c: string) => a + c.toUpperCase()); // подстановка в начале предложения
+  s.replace(/(^|[.!?] )([а-яё])/g, (_: string, a: string, c: string) => a + c.toUpperCase()); // substitution at the start of a sentence
 const out = blocks.map(
   (b) =>
     `**${b.n}. ${b.title}** ${cap(SUBS.reduce((s, [re, to]) => s.replace(re, to), b.text.join(' ')))}`,

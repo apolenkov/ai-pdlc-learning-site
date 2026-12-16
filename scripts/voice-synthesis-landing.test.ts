@@ -118,7 +118,7 @@ await test('voice-landing skips preflight when everything is on disk', async () 
     assert.ok(!outputOf(result).includes('прокси недоступен'));
   };
   await check([]);
-  // --synthesize при готовых блоках тоже не повод вызывать preflight.
+  // `--synthesize` with blocks already built is no reason to call preflight either.
   await check(['--synthesize']);
 });
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// sfx.json курсовых роликов: события выводятся из scenes.json, а не из подсветок People.focus (их в курсе нет).
+// sfx.json for course videos: events are derived from scenes.json, not from People.focus highlights (the course has none).
 //   node --experimental-strip-types scripts/sfx-course.ts [--check]
-// swipe и subdrop на хвосте добавляет сам sfx-mix.ts; здесь — выход из постера (sub) и hover по явным подсветкам focus(...).
+// sfx-mix.ts itself adds swipe and tail subdrop; here — exit from the poster (sub) and hover on explicit focus(...) highlights.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -30,9 +30,9 @@ const FILMS = [
   'block-delivery',
   'block-dark-factory',
 ];
-// hover — только там, где композиция сама подсвечивает элемент: [n сцены, фраза озвучки, откуда взято]
+// hover — only where the composition itself highlights an element: [scene n, voice-over phrase, source]
 const HOVER: Record<string, [string | number, string][]> = {
-  // compositions/scene-03.html: focus(0…4, t("Первый:")…t("Пятый:"))
+  // compositions/scene-03.html: focus(0…4, t("First:")…t("Fifth:"))
   'block-r2': [
     [3, 'Первый:'],
     [3, 'Второй:'],
@@ -40,15 +40,15 @@ const HOVER: Record<string, [string | number, string][]> = {
     [3, 'Четвёртый:'],
     [3, 'Пятый:'],
   ],
-  // compositions/scene-03.html: focus(bB, t("содержание")), focus(pr, t("предложение")), focus(pr, t("предложение", 2) − 0,2);
-  // второе «предложение» отличается точкой — phraseStart ищет первое вхождение фразы.
+  // compositions/scene-03.html: focus(bB, t("content")), focus(pr, t("sentence")), focus(pr, t("sentence", 2) − 0.2);
+  // The second "sentence" differs by a period — phraseStart looks up the first occurrence of the phrase.
   'block-r3': [
     [3, 'содержание'],
     [3, 'предложение'],
     [3, 'предложение.'],
   ],
 };
-const POSTER_END = 2.6; // светлая титульная карточка scene-poster: 0…2,6 с, времени не добавляет
+const POSTER_END = 2.6; // light title card scene-poster: 0…2.6 s, adds no time
 const isKind = (value: unknown): value is SfxKind =>
   value === 'swipe' ||
   value === 'hover' ||
@@ -115,7 +115,7 @@ for (const film of FILMS) {
   const text = JSON.stringify(cfg) + '\n';
   const same = was && JSON.stringify(JSON.parse(was)) === JSON.stringify(cfg);
   const swipes = Math.max(timed.length - 1, 0);
-  const subs = (cfg.sub?.length ?? 0) + 1; // + хвост (конец − 2,3 с) из sfx-plan.ts
+  const subs = (cfg.sub?.length ?? 0) + 1; // + tail (end − 2.3 s) from sfx-plan.ts
   console.log(
     `${check ? (same ? 'ok  ' : 'diff') : 'записан'} ${film.padEnd(18)} сцен ${timed.length}, swipe ${swipes}, subdrop ${subs}, hover ${cfg.hover?.length ?? 0}${poster ? '' : ' (постера нет)'}`,
   );

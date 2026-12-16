@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Титульная карточка ролика и постер плеера строятся из poster.json ({ kicker, title, lead?, sketch?, brand?, filmBrand? }).
-//   node tools/build-poster.ts            -> compositions/scene-poster.html, filmBrand переопределяет brand для кадра ролика.
-//   node tools/build-poster.ts --snapshot -> та же композиция ролика и снимки постера плеера в work/poster/.
-//   "brand": false убирает подпись «● Custom Dev» с постера плеера и, если filmBrand не задан, из кадра ролика.
-// Карточка лежит оверлеем поверх начала ролика (build-index.ts подключает её, если есть compositions/scene-poster.html), времени не добавляет:
-// держится HOLD секунд, затем плавно растворяется в тёмную сцену.
+// Reel title card and player poster are built from poster.json ({ kicker, title, lead?, sketch?, brand?, filmBrand? }).
+// node tools/build-poster.ts -> compositions/scene-poster.html, filmBrand overrides brand for the reel frame.
+// node tools/build-poster.ts --snapshot -> same reel composition plus player poster snapshots in work/poster/.
+// "brand": false drops the "● Custom Dev" label from the player poster and, if filmBrand is unset, from the reel frame.
+// The card lies as an overlay over the reel start (build-index.ts includes it if compositions/scene-poster.html exists), adds no time:
+// holds for HOLD seconds, then smoothly dissolves into the dark scene.
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, copyFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
@@ -19,7 +19,7 @@ const cfg: Record<string, unknown> & { sketch?: string } = JSON.parse(
 for (const key of ['kicker', 'title'])
   if (typeof cfg[key] !== 'string' || !cfg[key].trim())
     throw new Error(`poster.json: нужно поле ${key}`);
-// Встроенная зарисовка «маршрут» для роликов без своих скетчей: цепочка станций, последняя — акцент.
+// Built-in "route" sketch for reels without their own sketches: a chain of stations, the last one accented.
 const ROUTE = (() => {
   const xs = [60, 190, 320, 450, 580, 710, 840],
     y = [380, 300, 340, 240, 280, 180, 140];
@@ -38,7 +38,7 @@ const J = (value: unknown) =>
     (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`,
   );
 
-// Палитра сайта (docs/pages/sdlc-development/catalog.html): paper #f4f1e8, ink #1f2d2a, muted #5f6863, line #d6d0c4, green #216650, amber #965b0d, blue #3f6f88; литералы, не переменные: у корня сцены переменные не наследуются.
+// Site palette (docs/pages/sdlc-development/catalog.html): paper #f4f1e8, ink #1f2d2a, muted #5f6863, line #d6d0c4, green #216650, amber #965b0d, blue #3f6f88; literals, not variables: the scene root inherits no variables.
 const posterHtml = (brand: unknown) => `<template id="scene-poster-template">
   <div data-composition-id="scene-poster" data-width="1920" data-height="1080" data-duration="${POSTER_DURATION}">
     <style>

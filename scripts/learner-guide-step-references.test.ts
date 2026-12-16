@@ -17,12 +17,14 @@ import {
 } from './learner-guide-step-reference-rules.ts';
 import { readPageSource } from './page-parts.ts';
 
-/* Runs of the «шаг N «Имя»» rule over the course. The tables and the checker live
-   in learner-guide-step-reference-rules.ts; this file owns the sources, the floors that stop
-   a green run on an empty scan, and the negative controls that prove each rule can fail.
-   Out of scope, deliberately: a name registered under the same number in the other course
-   (M10), removing a single reference (the floors are aggregate), and a case governed by a
-   word outside the governor list in flattened page text (M11). */
+/*
+ * Runs of the "step N 'Name'" rule across the course. The tables and checker live in
+ * learner-guide-step-reference-rules.ts; this file owns the sources, the floors that prevent a
+ * green run on an empty scan, and the negative controls that prove each rule can fail. Out of
+ * scope, deliberately: a name registered under the same number in the other course (M10), removing
+ * a single reference (the floors are aggregate), and a case governed by a word outside the
+ * governor list in flattened page text (M11).
+ */
 
 const assertStepReferences = (html: string, page: string): void => {
   assert.deepEqual(
@@ -234,7 +236,7 @@ await test('the catalog step tokens keep the case word before the token', async 
   const tokens = [...source.matchAll(/\{\{SHORT_STEP:([^}]+)\}\}/gu)];
   // A floor, not a count: the catalog names its steps by the token (29 after the withdrawn film's chapter left).
   assert.ok(tokens.length >= 25, `the catalog must use the short step token, saw ${tokens.length}`);
-  // {{SHORT_STEP:N}} renders «N «Имя»» without a case word: a preposition before it dangles.
+  // {{SHORT_STEP:N}} renders "N 'Name'" without a case word: a preposition before it dangles.
   const problems = [...source.matchAll(/([\p{L}]+)\s*\{\{SHORT_STEP:([^}]+)\}\}/gu)]
     .filter((match) => PREPOSITION_FORMS[match[1]!.toLowerCase()])
     .map((match) => `${match[1]} {{SHORT_STEP:${match[2]}}}`);

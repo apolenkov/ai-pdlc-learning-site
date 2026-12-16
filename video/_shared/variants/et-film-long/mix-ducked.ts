@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// Сведение hero v3.5b (TASK-588): тихая подложка под голосом с даком 4–6 дБ, мастер −16 LUFS / −4,5 dBTP.
-//   node --experimental-strip-types video/<ролик>/film/mix-ducked.ts \
-//     --voice <voice.wav> --sfx <sfx.wav> --bed <bed.wav> --video <ролик с картинкой.mp4> --out <выход.mp4> [--stems <каталог>]
-// voice.wav и sfx.wav — стемы микса v3.3 (sfx-mix.ts --stems), bed.wav — подложка (−35 LUFS, источники вне Git,
-// см. video/_shared/music/credits.txt). Картинка копируется (`-c:v copy`), звук — AAC 192k.
-// Дак — цепь v3.3 (video/_shared/tools/sfx-mix.ts): сайдчейн-голос сперва выравнивается acompressor, поэтому глубина
-// дака не плавает вместе с громкостью слова; глубина не зависит от уровня музыки, только от голоса.
-// Замер дака по словам и квитанция: duck.ts → video/_shared/tools/sfx-gate.ts --music --duck. С --stems скрипт кладёт
-// четыре стема (voice, sfx, music, music-ducked) для замера.
+// Hero v3.5b mix (TASK-588): quiet bed under the voice with 4–6 dB ducking, master −16 LUFS / −4.5 dBTP.
+// node --experimental-strip-types video/<video>/film/mix-ducked.ts \
+// --voice <voice.wav> --sfx <sfx.wav> --bed <bed.wav> --video <video with picture.mp4> --out <output.mp4> [--stems <dir>]
+// voice.wav and sfx.wav — stems of the v3.3 mix (sfx-mix.ts --stems), bed.wav — the bed (−35 LUFS, sources outside Git,
+// see video/_shared/music/credits.txt). The picture is copied (`-c:v copy`), audio is AAC 192k.
+// Ducking is the v3.3 chain (video/_shared/tools/sfx-mix.ts): the sidechain voice is first leveled by acompressor, so ducking depth
+// does not drift with word loudness; depth does not depend on the music level, only on the voice.
+// Per-word duck measurement and receipt: duck.ts → video/_shared/tools/sfx-gate.ts --music --duck. With --stems the script writes
+// four stems (voice, sfx, music, music-ducked) for measurement.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -80,7 +80,7 @@ if (stems) {
   ]);
 }
 
-// проход 1: замер; проход 2: линейный loudnorm, остаток true peak после AAC срезает алимитер
+// pass 1: measure; pass 2: linear loudnorm, the true-peak remainder after AAC is trimmed by a limiter
 const ln = `loudnorm=I=${TARGET_LUFS}:TP=${TARGET_TP}:LRA=11`;
 const l1 = ffLog([
   ...inputs,

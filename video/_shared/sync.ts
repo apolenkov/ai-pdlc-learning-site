@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Единый источник общих файлов роликов: video/_shared → video/<ролик>/film.
-//   node video/_shared/sync.ts          материализует недостающие и устаревшие копии
-//   node video/_shared/sync.ts --check  только сверяет (код 1 при расхождении имеющихся копий)
-// Копии в Git не хранятся: их список закрыт в .gitignore, источник — этот каталог. Так же, как
-// kit.js собирает build-kit.ts, а не хранит общий файл в каждом ролике.
-// Состав ролика задан манифестом film-files.json: у роликов разные наборы инструментов и kit.
-// Словари и набор скетчей заданы манифестами terms-films.json и sketch-sets.json.
-// Что подготовка разложила сама, она помнит в video/.prepared-files.json и только это удаляет.
+// Single source for shared film files: video/_shared → video/<film>/film.
+// node video/_shared/sync.ts materializes missing and stale copies
+// node video/_shared/sync.ts --check only verifies (code 1 on mismatch of existing copies)
+// Copies aren't kept in Git: they're enumerated in .gitignore, the source is this directory. Just as
+// build-kit.ts builds kit.js instead of keeping the shared file in every film.
+// A film's make-up is set by the film-files.json manifest: films have different tool sets and kit.
+// Dictionaries and sketch sets are set by the terms-films.json and sketch-sets.json manifests.
+// Preparation remembers what it laid out itself in video/.prepared-files.json and deletes only that.
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import {
@@ -26,11 +26,11 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const video = resolve(here, '..');
-/** Корни для тестов: fixture подменяет их временным каталогом. */
+/** Roots for tests: the fixture replaces them with a temp directory. */
 export const ROOT = { shared: here, video };
 
-// Исключения — варианты, которые нельзя заменить без пересборки опубликованного ролика.
-// Они остаются в ролике и не входят в согласованный набор проверки дублей.
+// The exceptions are variants that can't be replaced without rebuilding the published film.
+// They stay in the film and aren't part of the agreed duplicate-check set.
 export const EXCEPT: Record<string, string[]> = {
   'tools/build-index.ts': [
     'block-0a',
@@ -71,7 +71,7 @@ export const EXCEPT: Record<string, string[]> = {
   'tools/test-build.ts': ['block-map'],
   'tools/test-kit.ts': ['block-0a'],
   'tools/test-sketch.ts': ['block-0', 'block-0a'],
-  // Лежит в корне film/, а не в tools/: путь ролика — video/<ролик>/film/mix-ducked.ts.
+  // Lives in film/'s root, not in tools/: the film's path is video/<film>/film/mix-ducked.ts.
   'mix-ducked.ts': ['et-film-long', 'landing-overview-long2'],
   'kit/components.css': [
     'et-film-long',
@@ -85,8 +85,8 @@ export const EXCEPT: Record<string, string[]> = {
   ],
   'kit/people.js': ['intent-overview', 'landing-route'],
 };
-// Общие инструменты производства звука запускаются из корня репозитория, копий в роликах нет.
-// Исключение — варианты mix-ducked.ts у et-film-long и landing-overview-long2: они лежат в film/ и в EXCEPT.
+// General sound-production tools run from the repo root; reels have no copies.
+// Exception: mix-ducked.ts variants for et-film-long and landing-overview-long2 live in film/ and are in EXCEPT.
 export const CROSS_FILM =
   /^tools\/(?:sfx-.*\.ts|bed-loop\.ts|mix-ducked\.ts|voice-only(?:-plan|-p6)?\.ts|duck(?:-analysis|-audio|-chart)?\.ts|duck\.py)$/u;
 
@@ -110,14 +110,14 @@ const topFiles = (dir: string, root = ROOT) =>
     .sort();
 const sharedSource = (rel: string, root = ROOT) => resolve(root.shared, rel);
 
-// Общие файлы, которые можно копировать в ролики; что именно получает ролик, задаёт film-files.json.
+// Shared files that may be copied into reels; what a reel gets is defined by film-files.json.
 export const shared = (root = ROOT) =>
   [
     ...topFiles('tools', root).map((f) => `tools/${f}`),
     ...topFiles('kit', root).map((f) => `kit/${f}`),
   ].filter((rel) => !CROSS_FILM.test(rel));
 
-/** Полный список копий: источник → место в ролике. */
+/** Full copy list: source → place in the film. */
 export const copies = (root = ROOT) => {
   const out: Copy[] = [];
   const add = (source: string, film: string, rel: string) =>
@@ -157,7 +157,7 @@ export const copies = (root = ROOT) => {
   return out;
 };
 
-/** Копии, которые есть на диске и отличаются от источника. */
+/** Copies present on disk that differ from the source. */
 export const drift = (root = ROOT) => {
   const out = [];
   for (const { source, target, film, rel } of copies(root)) {
@@ -168,16 +168,16 @@ export const drift = (root = ROOT) => {
   return out;
 };
 
-/** Копии, которых ещё нет: их создаёт `npm run video:prepare`. */
+/** Copies not yet created: `npm run video:prepare` creates them. */
 export const missing = (root = ROOT) => copies(root).filter(({ target }) => !existsSync(target));
 
 const repoRoot = (root = ROOT) => resolve(root.video, '..');
 
-/** Учёт файлов, которые разложила подготовка: удалять она вправе только их. */
+/** Ledger of files laid out by prepare: it may delete only those. */
 const ledgerPath = (root = ROOT) => resolve(root.video, '.prepared-files.json');
 
 const readLedger = (root = ROOT) => {
-  // Нет или повреждён учёт — удалять нечего: чужие файлы важнее оставшейся копии.
+  // Ledger missing or corrupt: nothing to delete, foreign files matter more than a leftover copy.
   try {
     const file = ledgerPath(root);
     const legacy = resolve(repoRoot(root), '.cache', 'video-shared.json');
@@ -198,7 +198,7 @@ const readLedger = (root = ROOT) => {
   }
 };
 
-/** Отслеживаемые Git пути: их prepare не трогает, даже если имя совпало с общим файлом. */
+/** Git-tracked paths: prepare leaves them alone even when a name matches a shared file. */
 const trackedFiles = (root = ROOT) => {
   const cwd = repoRoot(root);
   try {
@@ -221,8 +221,8 @@ const trackedFiles = (root = ROOT) => {
   }
 };
 
-// Имена приводит к фактическому регистру сама ФС. На чувствительном к регистру
-// томе соседние One.svg и one.svg остаются разными путями.
+// The FS itself normalizes names to actual case. On a case-sensitive
+// volume, adjacent One.svg and one.svg stay distinct paths.
 const diskPath = (path: string) => (existsSync(path) ? realpathSync.native(path) : path);
 const pathSet = (repo: string, paths: string[]) =>
   new Set(paths.map((path) => diskPath(resolve(repo, path))));
@@ -230,8 +230,8 @@ const pathSet = (repo: string, paths: string[]) =>
 const repoPath = (repo: string, target: string) => relative(repo, target).split(sep).join('/');
 const digest = (path: string) => createHash('sha256').update(readFileSync(path)).digest('hex');
 
-// Без учёта совпадение с общим исходником позволяет исключить файл из сборки,
-// но не доказывает право его удалить. Исходник мог измениться со времени подготовки.
+// Without the ledger, matching a shared source lets you exclude a file from the build,
+// but does not prove the right to delete it. The source may have changed since preparation.
 const matchLegacySource = (root: typeof ROOT) => {
   const cwd = repoRoot(root);
   const git = (args: string[]) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
@@ -295,17 +295,20 @@ const staleCopies = (root: typeof ROOT, files: string[], protectedPaths: Set<str
 const protectedCopies = (all: Copy[], tracked: Set<string>) =>
   new Set([...tracked, ...all.map(({ target }) => diskPath(target))]);
 
-/** Копии, выпавшие из манифеста: их `prepare` удаляет, а `--check` называет расхождением. */
+/**
+ * Copies dropped from the manifest: `prepare` deletes them, `--check` reports them as a
+ * discrepancy.
+ */
 export const stale = (root = ROOT) => {
   const tracked = pathSet(repoRoot(root), [...trackedFiles(root)]);
   return staleCopies(root, readLedger(root).files, protectedCopies(copies(root), tracked));
 };
 
-/** Записать недостающие и устаревшие копии и убрать выпавшие из манифеста. */
+/** Write missing and stale copies and remove those dropped from the manifest. */
 export const prepare = (root = ROOT) => {
   const all = copies(root);
   const found = new Set(drift(root));
-  // Сверка с Git до первой записи: вне клона команда отказывает, ничего не удаляя.
+  // Git reconciliation before the first write: outside a clone the command refuses and deletes nothing.
   const repo = repoRoot(root);
   const ledger = readLedger(root);
   const previous = pathSet(repo, ledger.files);

@@ -12,8 +12,8 @@ export const routeLabel = (
     return `${INTENT_COURSE_TITLE}\u00a0· Шаг\u00a0${step.number}\u00a0· ${step.title}`;
   return `${step.number ? `${short ? '' : 'Шаг\u00a0'}${step.number}` : 'Подготовка'}\u00a0· ${step.title}`;
 };
-// Textual reference to a course step: number + name in guillemets, e.g. `2 «Проверяем и согласуем»`.
-// The case of «шаг» is set by the preposition in the sentence; navigation keeps routeLabel.
+// Textual reference to a course step: number + name in guillemets, e.g. `2 "Check and agree"`.
+// The case of "step" comes from the preposition in the sentence; navigation keeps routeLabel.
 export const stepRefLabel = (step: { number: string; title: string }): string =>
   `${step.number ? step.number : 'Подготовка'}\u00a0«${step.title}»`;
 

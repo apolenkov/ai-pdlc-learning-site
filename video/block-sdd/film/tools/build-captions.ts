@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Пересчитывает субтитры, транскрипт и главы итогового ролика с заставками.
+// Recomputes subtitles, transcript and chapters of the final video with title cards.
 //   node tools/build-captions.ts
-// Вход: scenes.json (порядок и длительности, заставки kind: "title") и assets/vo/scene-N.alignment.json.
-// Выход: renders/block-sdd.srt, .vtt (дорожка для плеера), .transcript.txt, .chapters.json (start = начало заставки, speechStart = начало сцены).
+// Input: scenes.json (order and durations, title cards kind: "title") and assets/vo/scene-N.alignment.json.
+// Output: renders/block-sdd.srt, .vtt (player track), .transcript.txt, .chapters.json (start = card start, speechStart = scene start).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,8 +29,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const R = `${root}/renders/block-sdd`;
 mkdirSync(dirname(R), { recursive: true });
 const terms: [string, string][] = JSON.parse(readFileSync(`${root}/terms.json`, 'utf8'));
-// озвучка записана по-русски, в субтитрах — как на страницах (terms.json)
-// короткий предлог не остаётся в конце строки субтитра: неразрывный пробел после него
+// voiceover is recorded in Russian, in subtitles as on the pages (terms.json)
+// a short preposition does not stay at the end of a subtitle line: non-breaking space after it
 const backSub = (s: string) =>
   terms
     .reduce(
@@ -45,7 +45,7 @@ const backSub = (s: string) =>
 const manifest: Scene[] = JSON.parse(readFileSync(`${root}/scenes.json`, 'utf8'));
 const num = (s: Scene) => s.kind !== 'title';
 
-// по сценам: старое начало (без заставок), новое начало речи и заставки
+// per scene: old start (without title cards), new speech start and title cards
 let oldT = 0,
   newT = 0;
 const scenes = [];
@@ -80,8 +80,8 @@ const ts = (t: number, sep: string) => {
 const mmss = (t: number) =>
   `${String(Math.floor(t / 60)).padStart(2, '0')}:${(t % 60).toFixed(1).padStart(4, '0')}`;
 
-// реплики строятся из озвучки (assets/vo/scene-N.alignment.json) теми же правилами деления, что Kit.subtitles,
-// но с лимитом на экран: реплика ≤ 2 строк по ≤ 42 знака, чтобы ничего не выходило за кадр
+// cues are built from the voiceover (assets/vo/scene-N.alignment.json) with the same split rules as Kit.subtitles,
+// but with a screen limit: cue ≤ 2 lines of ≤ 42 chars so nothing goes off-frame
 const MAX_LINE = 42,
   MAX_CUE = 80,
   HOLD = 0.35;
@@ -136,7 +136,7 @@ function wrap(t: string) {
       .map((m) => m.index)
       .filter((i) => i <= MAX_LINE + slack && t.length - i - 1 <= MAX_LINE + slack)
       .sort((x, y) => Math.abs(x - mid) - Math.abs(y - mid))[0];
-  const sp = cand(/ /g) ?? cand(/ /g, 2) ?? cand(/\u00a0/g); // запас: 2 знака сверх лимита вместо висящего предлога; затем разрыв у неразрывного пробела
+  const sp = cand(/ /g) ?? cand(/ /g, 2) ?? cand(/\u00a0/g); // slack: 2 chars over the limit instead of a dangling preposition; then a break at the non-breaking space
   if (sp == null) throw new Error(`Реплику не удалось уложить в 2 строки по ${MAX_LINE}: ${t}`);
   return `${t.slice(0, sp)}\n${t.slice(sp + 1)}`;
 }
@@ -144,7 +144,7 @@ const cues = [];
 for (const sc of scenes) {
   if (!sc.audio) continue;
   const alf = `${root}/assets/vo/scene-${sc.n}.alignment.json`;
-  if (!existsSync(alf)) continue; // озвучка ещё не подготовлена
+  if (!existsSync(alf)) continue; // voiceover not prepared yet
   const al: Alignment = JSON.parse(readFileSync(alf, 'utf8'));
   const text = al.characters
       .join('')
@@ -195,7 +195,7 @@ for (const s of scenes) {
 }
 writeFileSync(`${R}.transcript.txt`, lines.join('\n'));
 
-// Вступление до первой части: плеер без главы показывал бы «Часть 1» с 0:00.
+// Intro before the first part: a player without a chapter would show "Part 1" from 0:00.
 const parts = scenes
   .filter((s) => s.step != null)
   .map((s) => ({

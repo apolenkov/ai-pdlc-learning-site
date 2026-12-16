@@ -59,7 +59,7 @@ await test('planEvents: явные события задают план цели
     ],
   );
   assert.equal(ev[2]!.note, 'смена сцены');
-  // выводные правила (swipe на смене сцены, hover, хвостовой subdrop) не применяются
+  // derived rules (swipe on scene change, hover, tail subdrop) are not applied
   assert.equal(ev.filter((e) => e.kind === 'hover').length, 0);
   assert.equal(ev.filter((e) => e.kind === 'subdrop').length, 0);
 });

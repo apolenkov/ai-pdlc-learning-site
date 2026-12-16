@@ -1,21 +1,21 @@
 #!/usr/bin/env node
-// Сборка kit.js из общих частей: video/_shared/kit/parts/*.js → video/<ролик>/film/kit/kit.js.
-//   node video/_shared/build-kit.ts           записывает порождаемые копии
-//   node video/_shared/build-kit.ts --check   только сверяет (код 1 при расхождении)
-// Какие ролики порождаются, задают списки полос в video/_shared/kit/targets/lane-*.txt
-// (по четыре-пять роликов на полосу). Вариант ролика (B/C/D/E/F/G) задаёт строка в
-// video/_shared/kit/targets/films.json: "<ролик>": { "variant": "B" }; без строки вариант A = эталон.
-// Порождённые копии в Git не лежат: их раскладывает `npm run video:prepare`.
-// Варианты — построчные патчи поверх эталона в video/_shared/kit/variants/<вариант>.json, чтобы
-// каждая опубликованная копия воспроизводилась побайтно. Политика и полосы — video/_shared/KIT.md
-// и video/_shared/kit/targets/PLAN.md; инвентарь 30 копий — video/_shared/kit/targets/INVENTORY.md.
+// Building kit.js from the shared parts: video/_shared/kit/parts/*.js → video/<film>/film/kit/kit.js.
+// node video/_shared/build-kit.ts writes the generated copies
+// node video/_shared/build-kit.ts --check only verifies (code 1 on mismatch)
+// Which films get generated is set by the lane lists in video/_shared/kit/targets/lane-*.txt
+// (four to five films per lane). A film's variant (B/C/D/E/F/G) is set by the line in
+// video/_shared/kit/targets/films.json: "<film>": { "variant": "B" }; with no line, variant A = the reference.
+// Generated copies are not kept in Git: `npm run video:prepare` lays them out.
+// Variants are line-by-line patches over the reference in video/_shared/kit/variants/<variant>.json, so that
+// every published copy reproduces byte for byte. Policy and lanes — video/_shared/KIT.md
+// and video/_shared/kit/targets/PLAN.md; the inventory of 30 copies — video/_shared/kit/targets/INVENTORY.md.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-// Каталоги сборки и проверки; тесты подменяют их фикстурой во временном каталоге.
+// Build and check directories; tests replace them with a fixture in a temp directory.
 export const ROOT = {
   video: resolve(here, '..'),
   parts: resolve(here, 'kit/parts'),
@@ -23,14 +23,14 @@ export const ROOT = {
   targets: resolve(here, 'kit/targets'),
 };
 const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
-// Порядок частей фиксирован: это фрагменты одного замыкания kit.js, сборка — их конкатенация.
+// Part order is fixed: they are fragments of one kit.js closure, the build is their concatenation.
 export const PARTS = ['01-core.js', '02-text.js', '03-editor.js', '04-screen.js', '05-stage.js'];
-// Тело без баннера — эталонная копия kit.js, вариант A (самая частая и новейшая на 19.10: 13 из 30).
-// Константу не меняем: правки вида роликов возвращаются вариантами (kit/variants), а не правкой частей.
+// Body without the banner is the reference copy of kit.js, variant A (most common and newest as of 19.10: 13 of 30).
+// Don't change the constant: per-film tweaks come back as variants (kit/variants), not as edits to the parts.
 export const REFERENCE_SHA256 = 'e82edd4ba7b44f05aa3070a2047e2221ba4e980f4cb9387664b0cee98d24d181';
 export const BANNER =
   '/* СГЕНЕРИРОВАНО из video/_shared/kit/parts/*.js (node video/_shared/build-kit.ts). Руками не править. */\n';
-// Строки списков полос: файл списка → ролик. Комментарии и пустые строки пропускаются.
+// Lane list lines: list file → film. Comments and blank lines are skipped.
 const listEntries = (root = ROOT) =>
   readdirSync(root.targets)
     .filter((file) => file.endsWith('.txt'))
@@ -52,8 +52,8 @@ export const configPath = (root = ROOT) => resolve(root.targets, 'films.json');
 const configs = (root = ROOT): Record<string, { variant?: string; bodySha256?: string }> =>
   existsSync(configPath(root)) ? JSON.parse(readFileSync(configPath(root), 'utf8')) : {};
 const filmConfig = (film: string, root = ROOT) => configs(root)[film] ?? {};
-// Конфиг ролика: { "variant": "B", "bodySha256": "…" } — sha опубликованной копии (без баннера).
-// Без строки ролик порождается эталоном (вариант A), его sha — REFERENCE_SHA256.
+// Film config: { "variant": "B", "bodySha256": "…" } — sha of the published copy (without banner).
+// With no line the film is generated from the reference (variant A), its sha is REFERENCE_SHA256.
 export const variantOf = (film: string, root = ROOT) => filmConfig(film, root).variant ?? 'A';
 const loadVariant = (name: string, root = ROOT): { hunks: Hunk[]; bodySha256: string } => {
   const file = resolve(root.variants, `${name}.json`);
@@ -68,7 +68,7 @@ export const variantNames = (root = ROOT) =>
 export const body = (root = ROOT) =>
   PARTS.map((part) => readFileSync(resolve(root.parts, part), 'utf8')).join('');
 export const bodySha256 = (root = ROOT) => sha256(body(root));
-// Хунки варианта — построчная замена в теле эталона: { start (1-based), remove: [...], add: [...] }.
+// Variant hunks are line replacements in the reference body: { start (1-based), remove: [...], add: [...] }.
 export const applyHunks = (text: string, hunks: Hunk[]) => {
   const lines = text.split('\n');
   let offset = 0;
@@ -91,8 +91,8 @@ export const expectedBodySha = (film: string, root = ROOT) =>
 export const generatedBody = (film: string, root = ROOT) => bodyFor(variantOf(film, root), root);
 export const generated = (film: string, root = ROOT) => BANNER + generatedBody(film, root);
 export const targetDir = (film: string, root = ROOT) => resolve(root.video, film, 'film/kit');
-// Список полос — единственное место, где у ролика появляется порождаемая копия: дубль значит двух
-// хозяев и молчаливый выбор порядка, поэтому дубль — расхождение, а не повод дедуплицировать.
+// The lane list is the only place where a film gets a generated copy: a duplicate means two
+// owners and a silent order choice, so a duplicate is a mismatch, not a reason to deduplicate.
 const listProblems = (root = ROOT) => {
   const out = [];
   const first = new Map<string, string>();
@@ -104,7 +104,7 @@ const listProblems = (root = ROOT) => {
   }
   return out;
 };
-// Конфиг без строки в списках — сирота: ролик не порождается, а тело его варианта никто не сверяет.
+// A config with no line in the lists is an orphan: the film isn't generated and nobody verifies its variant body.
 const orphanConfigs = (root = ROOT) => {
   const listed = new Set(targets(root));
   return Object.keys(configs(root))
@@ -112,7 +112,7 @@ const orphanConfigs = (root = ROOT) => {
     .sort()
     .map((film) => `targets/films.json: ролик ${film} не указан ни в одном списке полос`);
 };
-// Проверка не доверяет одним спискам: копия с баннером вне списков — забытый порождаемый ролик.
+// The check doesn't trust the lists alone: a copy with a banner outside the lists is a forgotten generated film.
 const strayCopies = (root = ROOT) => {
   const listed = new Set(targets(root));
   return readdirSync(root.video)
@@ -127,9 +127,9 @@ const strayCopies = (root = ROOT) => {
         `${film}: film/kit/kit.js помечен сгенерированным, но ролика нет ни в одном списке полос`,
     );
 };
-// fatal: правка частей, сломанный вариант или конфиг — писать копии нельзя, пока причину не разберут.
-// Варианты проверяются все и всегда (A и каждый kit/variants/<X>.json), даже если роликов этого
-// варианта ещё нет в списках полос: битый вариант должен ронять --check сразу, а не после перевода.
+// fatal: edited parts, a broken variant or config — no copies may be written until the cause is resolved.
+// All variants are always checked (A and every kit/variants/<X>.json), even if no films of that
+// variant are in the lane lists yet: a broken variant must fail --check at once, not after migration.
 export const kitFatal = (root = ROOT) => {
   const out = [];
   for (const variant of ['A', ...variantNames(root)]) {
@@ -157,7 +157,7 @@ export const kitFatal = (root = ROOT) => {
       const variant = variantOf(film, root);
       const config = filmConfig(film, root);
       if (film in configs(root)) {
-        // Конфиг ролика обязан закреплять sha опубликованной копии: без него тест не отличит дрейф.
+        // A film config must pin the published copy's sha: without it the test can't tell drift.
         if (typeof config.bodySha256 !== 'string')
           out.push(`${film}: в конфиге targets/films.json нет bodySha256`);
         else if (config.bodySha256 !== variantBodySha(variant, root))
@@ -174,7 +174,7 @@ export const kitFatal = (root = ROOT) => {
   }
   return out;
 };
-// Копии, которой ещё нет (чистый клон), расхождением не считается: тело варианта проверяет kitFatal.
+// A copy that doesn't exist yet (fresh clone) isn't a mismatch: kitFatal checks the variant body.
 export const kitDrift = (root = ROOT) => {
   const out = [
     ...listProblems(root),

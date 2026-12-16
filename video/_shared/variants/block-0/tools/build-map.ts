@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Сцена «карта маршрута» (id 0m): первая сцена каждого ролика, текущий шаг подсвечен «вы здесь».
-//   node tools/build-map.ts <id гайда>        # 0, 0a, sdd, 1, 2, 3, 4-team, 3-star, 4-new, 4-legacy, delivery
-// Порядок, номера и названия — guides/route-steps.json; дополнительные ролики и цели — course-names.json.
-// Озвучка — блок 0m раскадровки (assets/vo/scene-0m.*); тайминги — по выравниванию озвучки. Результат: compositions/scene-0m.html.
+// "Route map" scene (id 0m): first scene of each reel, current step highlighted as "you are here".
+// node tools/build-map.ts <guide id> # 0, 0a, sdd, 1, 2, 3, 4-team, 3-star, 4-new, 4-legacy, delivery
+// Order, numbers and titles: guides/route-steps.json; extra reels and goals: course-names.json.
+// Voiceover: block 0m of the storyboard (assets/vo/scene-0m.*); timings from voiceover alignment. Result: compositions/scene-0m.html.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,7 +31,10 @@ const J = (value: unknown) =>
     (ch) => `\\u${ch.charCodeAt(0).toString(16).padStart(4, '0')}`,
   );
 
-/** Что получит зритель: строка на экране после слов диктора (ключ — id гайда); якорь — слово речи, с которого строка появляется. */
+/**
+ * What the viewer gets: the on-screen line after the narrator's words (key is the guide id);
+ * anchor is the speech word where the line appears.
+ */
 export const GOALS: Record<string, [string, string]> = {
   '0': ['Поймёте, зачем меняем способ работы с требованиями', 'Вы'],
   '0a': ['Сможете вести документ с историей и отдавать правки на проверку', 'Вы'],
@@ -48,7 +51,7 @@ export const GOALS: Record<string, [string, string]> = {
   dark: ['Поймёте, куда ведёт процесс и почему проверка остаётся за людьми', 'Вы'],
 };
 
-/** Нумерация из маршрута; связи по id не зависят от видимого номера подготовки или ветви. */
+/** Numbering comes from the route; links by id don't depend on the visible prep number or branch. */
 export const stops = (cn = loadNames(), route = loadRoute()) => {
   if (!Array.isArray(route) || !route.some((r) => r.id === 'delivery'))
     throw new Error('route-steps.json: нет практикума (delivery)');
@@ -60,7 +63,7 @@ export const stops = (cn = loadNames(), route = loadRoute()) => {
     label: flat(r.title),
     group: r.group,
   });
-  route = route.filter((r) => !r.course); // карта курса анализа; шаги курса интента (course: intent) на ней не рисуются
+  route = route.filter((r) => !r.course); // course map of the analysis; intent course steps (course: intent) are not drawn on it
   const steps = route.filter((r) => !r.branchOf).map(mk);
   const branches = route
     .filter((r) => r.branchOf)
@@ -94,13 +97,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       'Использование: node tools/build-map.ts <0|0a|sdd|metarepo|1|2|3|4-team|3-star|4-new|4-legacy|delivery|dark>',
     );
   const { steps, branches: variants, extras, groups } = stops();
-  const branches = extras.some((x) => x.id === id) ? extras : variants; // у дополнительного ролика на карте только его карточка
+  const branches = extras.some((x) => x.id === id) ? extras : variants; // an extra reel has only its own card on the map
   const all = [...steps, ...branches];
   const here = all.find((s) => s.id === id);
   if (!here) throw new Error(`В route нет гайда ${id}`);
   const [fallback, goalAnchor] = GOALS[id];
   const cn = loadNames();
-  const goal = (cn.guides[id] ?? cn.extras?.find((x) => x.id === id))?.gain ?? fallback; // «Что получите» — поле gain из course-names.json
+  const goal = (cn.guides[id] ?? cn.extras?.find((x) => x.id === id))?.gain ?? fallback; // "What you get" is the gain field from course-names.json
   const data = { version: 2, steps, branches, groups, here: here.id, goal, goalAnchor };
   const html = `<template id="scene-0m-template">
   <div data-composition-id="scene-0m" data-width="1920" data-height="1080" data-duration="__DUR__">

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Тайминги слов сцены для привязки анимации: node tools/words.ts <N…>
+// Scene word timings for binding animation: node tools/words.ts <N…>
 import { readFileSync } from 'node:fs';
 for (const n of process.argv.slice(2)) {
   const a: Alignment = JSON.parse(

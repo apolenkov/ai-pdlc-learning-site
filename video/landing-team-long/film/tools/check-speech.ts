@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Сверка речи готового ролика с текстом озвучки (whisper large-v3-turbo, ru): LCS по словам, расхождения списком.
-//   node tools/check-speech.ts <ролик.mp4> [выход-каталог]
-// Эталон — work/vo-input.md (то, что уходило в озвучку). Пишет <каталог>/whisper.txt и diff.txt; печатает итог и слова гейта v3.
+// Checking finished video speech against the voiceover text (whisper large-v3-turbo, ru): word-level LCS, mismatches listed
+// node tools/check-speech.ts <video.mp4> [output-dir]
+// Reference — work/vo-input.md (what went to voiceover). Writes <dir>/whisper.txt and diff.txt; prints the summary and v3 gate words
 declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
   parse<T = unknown>(text: string): T;
 };
@@ -14,7 +14,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const file = resolve(process.argv[2]!);
 const out = resolve(process.argv[3] ?? `${root}/renders/check`);
 mkdirSync(out, { recursive: true });
-// Распознавание по сценам (границы — scenes.json): whisper на целом ролике пропускает длинные куски, по сценам — нет.
+// Recognition per scene (boundaries — scenes.json): whisper on the whole video skips long chunks, per scene it doesn't
 const scenes: { n: number; duration: number }[] = JSON.parse(
   readFileSync(`${root}/scenes.json`, 'utf8'),
 );
@@ -64,7 +64,7 @@ for (const sc of scenes) {
 }
 const asr = asrScenes.map((x, i) => `[${i + 1}] ${x.trim()}`).join('\n');
 writeFileSync(`${out}/whisper.txt`, asr);
-// Латиница и цифры в распознанном приводятся к русской записи эталона (озвучка записана по-русски, whisper пишет как на страницах).
+// Latin letters and digits in the recognized text are normalized to the reference Russian spelling (voiceover is recorded in Russian, whisper writes as on the pages)
 const BACK: [RegExp, string][] = [
   [/\bai pdlc\b/g, 'эй ай пи ди эл си'],
   [/\bpdlc\b/g, 'пи ди эл си'],

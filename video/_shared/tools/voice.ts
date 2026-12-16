@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Явно выбранные блоки: node tools/voice.ts <каталог> <id,id,…> (пилот: 5).
-// STORYBOARD=<путь> переопределяет раскадровку. Ключ/прокси — только stdin curl.
+// Explicitly selected blocks: node tools/voice.ts <dir> <id,id,…> (pilot: 5).
+// STORYBOARD=<path> overrides the storyboard. Key/proxy — stdin curl only.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
@@ -34,7 +34,7 @@ export const blockOrder = (ids: string[]) =>
       (parseFloat(b) + (b.endsWith('b') ? 0.5 : b.endsWith('m') ? -0.5 : 0)),
   );
 
-/** Пустой выбор и all не являются разрешением на генерацию всего фильма. */
+/** An empty selection and all are not permission to generate the whole film. */
 export const selectIds = (selectedIds: unknown, knownIds: string[]) => {
   const values = typeof selectedIds === 'string' ? selectedIds.split(',') : selectedIds;
   if (!Array.isArray(values) || !values.length)
@@ -110,7 +110,7 @@ const call = (body: VoiceRequest, tmp: string) => {
   );
   if (result.status !== 0) throw new Error('ElevenLabs: сбой curl');
   const headers = readFileSync(hdrFile, 'utf8');
-  // При proxy CONNECT последняя HTTP-строка относится к ответу API.
+  // With proxy CONNECT the last HTTP line refers to the API response.
   const status = [...headers.matchAll(/^HTTP\/[\d.]+ (\d+)/gm)].at(-1)?.[1];
   if (status !== '200') throw new Error(`ElevenLabs: HTTP ${status ?? 'нет ответа'}`);
   let json: VoiceResponse;
@@ -122,7 +122,7 @@ const call = (body: VoiceRequest, tmp: string) => {
   return { json, requestId: /^request-id: (\S+)/im.exec(headers)?.[1] };
 };
 
-/** Импорт не запускает API; request внедряется для offline-тестов. */
+/** Import does not call the API; request is injected for offline tests. */
 export const generateVoice = ({
   outDir,
   selectedIds,
@@ -139,11 +139,11 @@ export const generateVoice = ({
   const blocks = parseBlocks(readFileSync(storyboardPath, 'utf8'));
   const ids = selectIds(selectedIds, Object.keys(blocks));
   if (typeof outDir !== 'string' || !outDir.trim()) throw new Error('Нужен каталог вывода');
-  // Preflight всего набора до mkdir, ключа и первого запроса.
+  // Preflight of the whole set before mkdir, the key and the first request.
   const output = resolve(outDir);
   mkdirSync(output, { recursive: true });
   const tmp = mkdtempSync(join(output, '.voice-'));
-  // Удаляется в конце только проверенный дочерний каталог output.
+  // Only the verified child output directory is deleted at the end.
   if (dirname(tmp) !== output || !tmp.startsWith(join(output, '.voice-')))
     throw new Error('Небезопасный путь временного каталога');
   try {

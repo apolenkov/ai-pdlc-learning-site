@@ -150,7 +150,10 @@ type MapItem = {
   title: string;
   href: string;
   gain: string;
-  /** An extra continues its guide: it names that guide instead of «Перед этим» and has no «Нужно» line. */
+  /**
+   * An extra continues its guide: it names that guide instead of "Before this" and has no "Need"
+   * line.
+   */
   needs: string | null;
   audience: string;
   previous: string | null;
@@ -184,7 +187,10 @@ const stepItem = (item: MapItem): string => {
 export const revealCourseMapFilm = (html: string, page: string, src: string): string =>
   html.replace(`<li data-film="${page}" hidden>`, `<li data-film="${page}" data-src="${src}">`);
 
-/** The «Карта курса» block: built only from `route`, `branches` and `extras`, so numbers and names cannot drift from the page plates. */
+/**
+ * The "Course map" block: built only from `route`, `branches` and `extras`, so numbers and names
+ * cannot drift from the page plates.
+ */
 export const renderCourseMap = async (
   names: CourseNames,
   root: string = ROOT,

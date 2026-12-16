@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Пины ролика по готовым файлам: ../video-manifest.json и ../MEDIA.sha256 (пути — как на диске, `shasum -c` проходит из video/landing-route).
-//   node tools/pin-media.ts              после tools/assemble.ts, make-vtt и make-chapters; постер копируется в ../landing-route-poster.webp
-// Плеер главной (TASK-923) берёт из манифеста url mp4, постер, субтитры и главы; у каждого файла — sha256 и размер.
+// Video pins from finished files: ../video-manifest.json and ../MEDIA.sha256 (paths as on disk, `shasum -c` passes from video/landing-route)
+// node tools/pin-media.ts after tools/assemble.ts, make-vtt and make-chapters; poster copied to ../landing-route-poster.webp
+// Landing player (TASK-923) takes mp4 url, poster, subtitles and chapters from the manifest; each file has sha256 and size
 declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
   parse<T = unknown>(text: string): T;
 };
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const film = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = resolve(film, '..');
-const MEDIA_RELEASE = 'https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1'; // как scripts/media-release.ts
+const MEDIA_RELEASE = 'https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1'; // like scripts/media-release.ts
 const sha = (rel: string) =>
   createHash('sha256')
     .update(readFileSync(resolve(dir, rel)))
@@ -25,7 +25,7 @@ const pin = (rel: string) => ({
 const POSTER_SRC = 'film/renders/final/landing-route-poster.webp';
 const cues = (rel: string) => (readFileSync(resolve(dir, rel), 'utf8').match(/-->/g) ?? []).length;
 
-// все входы читаются и хешируются до первой записи: при ошибке не остаётся смеси двух сборок
+// all inputs read and hashed before the first write: on error no mix of two builds is left behind
 const scenes: { n: number; duration: number }[] = JSON.parse(
   readFileSync(resolve(film, 'scenes.json'), 'utf8'),
 );

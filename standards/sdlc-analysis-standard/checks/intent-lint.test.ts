@@ -49,9 +49,9 @@ await test('weak intent fails the stage1 mode', async () => {
 });
 
 await test('structurally complete but weak intent passes stage1: meaning is out of scope', async () => {
-  // Граница линтера: структура ≠ смысл; смысл проверяет рецензент.
-  // weak-complete-intent.md заполнен целиком, но описывает решение вместо
-  // проблемы, поэтому проходит проверку структуры и возвращается рецензентом.
+  // Linter boundary: structure ≠ meaning; the reviewer checks meaning.
+  // weak-complete-intent.md is filled in completely, but describes a solution instead of
+  // the problem, so it passes the structure check and is sent back by the reviewer.
   assert.deepEqual(lintIntent(await read(weakCompleteIntent), 'stage1'), []);
 });
 

@@ -1,42 +1,42 @@
 #!/usr/bin/env node
-// Общий сборщик звука «только голос» (TASK-671, раскатка на ролики курса и лендинга).
-// Обобщение принятого метода r3 (audio671-binding/block-r3-one/stage3-remux, 24.10.2026) и P4 (film/tools/voice-only.ts):
-//   голосовая шина собирается заново из озвучки реплик (anullsrc на всю основу, adelay в отсчётах 48 кГц, amix normalize=0),
-//   loudnorm в два прохода (I −16, TP −2,5, LRA 11; второй проход — с измеренными значениями первого, linear=true),
-//   AAC-LC 128k (по умолчанию) или 192k, 48 кГц моно, картинка копией, +faststart. Без опций argv совпадает с r3 (stage3-remux/COMMANDS.json);
-//   от него отличаются только входы, задержки, длина основы, обрезка реплик, timebase и путь результата.
+// Shared voice-only audio builder (TASK-671, rollout to course and landing videos).
+// Generalization of the accepted r3 method (audio671-binding/block-r3-one/stage3-remux, 24.10.2026) and P4 (film/tools/voice-only.ts):
+// the voice bus is rebuilt from line voiceovers (anullsrc for the whole base, adelay in 48 kHz samples, amix normalize=0),
+// two-pass loudnorm (I −16, TP −2.5, LRA 11; the second pass uses the first pass's measured values, linear=true),
+// AAC-LC 128k (default) or 192k, 48 kHz mono, video copied, +faststart. With no options argv matches r3 (stage3-remux/COMMANDS.json);
+// only inputs, delays, base length, line trimming, timebase and output path differ.
 //
 //   node --experimental-strip-types video/_shared/tools/voice-only.ts --from-pin <config.json> [--plan-only]
 //   node --experimental-strip-types video/_shared/tools/voice-only.ts --from-render <config.json> [--plan-only]
 //
-//   --from-pin     вход — 720p-пин ролика с готовым звуком; задержка реплики = data-start × 48000 + δ,
-//                  δ (deltaSamples48) = expectedDelta16 × 3 из конфига (значения по умолчанию нет; у r3 80 → 240 отсчётов, 5 мс).
-//   --from-render  вход — голый рендер без сдвига (как у P4): δ = 0, другое значение отклоняется.
-//   --plan-only    только проверка конфига и SHA входов, печать плана и argv; ffmpeg не запускается, ничего не пишется.
-//   --pre-encoder-ceiling-db <X>   (по умолчанию выключено) звено alimiter=limit=10^(X/20):level=disabled:latency=1 строго после
-//                  loudnorm и перед кодером, только во втором проходе; всё остальное в argv токен в токен. Опция заменяет запасной
-//                  путь: при заданном потолке кодер не меняется, TP выше порога даёт BUILT_P6_FAIL без пересборки.
-//   --audio-encoder aac|aac_at   кодер AAC второго прохода (по умолчанию aac, как у r3; argv токен в токен, меняется только он).
-//                  aac_at — AudioToolbox. Кодер aac может дать выброс true peak в одном кадре (≈21 мс); поэтому после
-//                  второго прохода меряется true peak готового файла: при aac и TP > −1,5 пересборка второго прохода с aac_at
-//                  (отклонённый результат остаётся рядом как *.aac-rejected.mp4), причина — в квитанции (encoder, fallbackReason).
-//                  Тем же замером снимаются громкость I готового файла (lavfi.r128.I) и true peak: приёмка P6 идёт по
-//                  готовому файлу (I и true peak из ebur128 после кодера) и дополнительно по output_i/output_tp loudnorm
-//                  (те сняты до ограничителя и кодера); значения — в квитанции (encodedIntegratedLufs, encodedTruePeakDb).
-//   --audio-bitrate 128k|192k   bitrate AAC только второго прохода (по умолчанию 128k); граф и первый проход не меняются.
-//                  Запасной aac_at получает тот же bitrate; явное значение — в квитанции (audioBitrate).
+// --from-pin input is the video's 720p pin with finished audio; line delay = data-start × 48000 + δ,
+// δ (deltaSamples48) = expectedDelta16 × 3 from the config (no default; in r3 80 → 240 samples, 5 ms).
+// --from-render input is a bare render without shift (as in P4): δ = 0, any other value is rejected.
+// --plan-only checks config and input SHAs, prints plan and argv; ffmpeg does not run, nothing is written.
+// --pre-encoder-ceiling-db <X> (off by default) adds alimiter=limit=10^(X/20):level=disabled:latency=1 strictly after
+// loudnorm and before the encoder, second pass only; everything else in argv token for token. The option replaces the fallback
+// path: with a ceiling set the encoder does not change, TP above the threshold gives BUILT_P6_FAIL without a rebuild.
+// --audio-encoder aac|aac_at second-pass AAC encoder (default aac, as in r3; argv token for token, only it changes).
+// aac_at is AudioToolbox. The aac encoder can overshoot true peak in one frame (≈21 ms); so after
+// the second pass the finished file's true peak is measured: with aac and TP > −1.5, the second pass is rebuilt with aac_at
+// (the rejected result stays next to it as *.aac-rejected.mp4), the reason goes in the receipt (encoder, fallbackReason).
+// The same measurement gives the finished file's loudness I (lavfi.r128.I) and true peak: P6 acceptance uses
+// the finished file (I and true peak from ebur128 after the encoder) and additionally loudnorm's output_i/output_tp
+// (those are taken before the limiter and encoder); values — in the receipt (encodedIntegratedLufs, encodedTruePeakDb).
+// --audio-bitrate 128k|192k AAC bitrate for the second pass only (default 128k); graph and first pass unchanged.
+// The aac_at fallback gets the same bitrate; explicit value — in the receipt (audioBitrate).
 //
-// Конфиг — rollout/config.schema.json (task671-rollout-config/v1), один на ролик; сборщик читает из него:
-//   id, pin {path, sha256, size} (для --from-render pin — голый рендер), video {timeBase 1/N → -video_track_timescale, durationS},
-//   base.samples48 (отсчёты звука оригинала при 48 кГц), expectedDelta16 (δ в отсчётах 16 кГц; ×3 → 48 кГц; для r3 80 = 240),
+// Config — rollout/config.schema.json (task671-rollout-config/v1), one per video; the builder reads from it:
+// id, pin {path, sha256, size} (for --from-render the pin is a bare render), video {timeBase 1/N → -video_track_timescale, durationS},
+// base.samples48 (original audio samples at 48 kHz), expectedDelta16 (δ in 16 kHz samples; ×3 → 48 kHz; for r3 80 = 240),
 //   replicaTrimToleranceS, replicas [{id, path, sha256, dataStart, dataDuration, volume}], results.root.
-//   Относительные пути — от каталога конфига. Остальное в конфиге (prediction, pauses, asr, recipe) — для независимых проверок.
-// Длина каждого MP3 берётся из ffprobe -show_packets (пакеты минус skip/padding, как в r3); обрезка по data-duration —
-// только если MP3 длиннее data-duration + replicaTrimToleranceS.
-// Опции: --out-dir (по умолчанию <results.root>/build), --out-file (по умолчанию <id>-720p.voice-only.candidate.mp4),
-//   --ffmpeg/--ffmpeg-sha256 (по умолчанию принятая сборка 9.0.2_1, SHA 768609fb…), --ffprobe (рядом с ffmpeg).
-// Гарантии: запись только в outDir (результат, два журнала, квитанция — всё с флагом wx, без перезаписи),
-// SHA входов и ffmpeg до и после, остановка на первой ошибке без повтора, квитанция JSON (argv, SHA, тип нормализации).
+// Relative paths are from the config directory. The rest in the config (prediction, pauses, asr, recipe) is for independent checks.
+// Each MP3 length comes from ffprobe -show_packets (packets minus skip/padding, as in r3); trimming by data-duration —
+// only if the MP3 is longer than data-duration + replicaTrimToleranceS.
+// Options: --out-dir (default <results.root>/build), --out-file (default <id>-720p.voice-only.candidate.mp4),
+// --ffmpeg/--ffmpeg-sha256 (default the accepted build 9.0.2_1, SHA 768609fb…), --ffprobe (next to ffmpeg).
+// Guarantees: writes only to outDir (result, two logs, receipt — all with the wx flag, no overwrite),
+// SHA of inputs and ffmpeg before and after, stop on first error with no retry, JSON receipt (argv, SHA, normalization type).
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
@@ -109,7 +109,7 @@ export function sha256File(path: string): string {
   return hash.digest('hex');
 }
 
-// ---------- запуск ----------
+// ---------- run ----------
 export const realRunner: Runner = (program, argv, opts) => {
   const r = spawnSync(program, argv, {
     cwd: opts.cwd,
@@ -204,7 +204,10 @@ interface Pass2 {
   iLufs: number;
 }
 type OutPaths = ReturnType<typeof outPaths>;
-/** Второй проход с кодером из опций; кодер aac при TP готового файла > −1,5 уступает место aac_at (одна пересборка). */
+/**
+ * Second pass with the encoder from options; the aac encoder, when the finished file's TP > −1.5,
+ * gives way to aac_at (one rebuild).
+ */
 function encodePass2(
   c: Config,
   o: Options,
@@ -245,7 +248,7 @@ function encodePass2(
   const first = encode(requested, paths.log2);
   if (ceilingDb !== null || requested !== DEFAULT_ENCODER || first.tpDb <= P6_WINDOW.truePeakMax)
     return { requested, encoder: requested, fallbackReason: null, fallback: null, last: first };
-  // aac дал true peak выше порога: результат остаётся рядом как отклонённый, второй проход — с aac_at
+  // aac gave true peak above the threshold: the result stays next to it as rejected, the second pass — with aac_at
   const fallback = {
     fromEncoder: DEFAULT_ENCODER,
     argv2: first.argv2,
@@ -407,7 +410,7 @@ export function buildOptions(c: Config, mode: Mode, flags: Record<string, string
     `--pre-encoder-ceiling-db: отрицательное десятичное число dBFS, получено «${String(rawCeiling)}»`,
   );
   const ceilingDb = rawCeiling === undefined ? null : Number(rawCeiling);
-  if (ceilingDb !== null) ceilingFilter(ceilingDb); // проверка диапазона
+  if (ceilingDb !== null) ceilingFilter(ceilingDb); // range check
   return {
     ffmpeg,
     audioBitrate: parseAudioBitrate(flags['--audio-bitrate']),

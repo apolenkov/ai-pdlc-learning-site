@@ -9,7 +9,10 @@ import { escapeHtml, replaceSiteNavigation, type SiteSection } from './site-navi
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PAGES = resolve(ROOT, 'docs/pages/sdlc-development');
 
-/** The landing section whose catalog lists the page; every other course page belongs to «Анализ» of the SDLC map. */
+/**
+ * The landing section whose catalog lists the page; every other course page belongs to "Analysis"
+ * of the SDLC map.
+ */
 const CATALOG_SECTIONS: Readonly<Record<string, SiteSection>> = {
   'roles.html': 'help',
   'glossary.html': 'help',

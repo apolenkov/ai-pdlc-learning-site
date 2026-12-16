@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Титульная карточка ролика: светлая «бумага» сайта, тёмные линии, акценты сайта. Она же первый кадр ролика и poster плеера.
-//   node tools/build-poster.ts               -> compositions/scene-poster.html из poster.json ({ kicker, title, lead?, sketch? })
-//   node tools/build-poster.ts --snapshot    -> то же + work/poster/ (один кадр t=0 через hyperframes snapshot)
-// Карточка лежит оверлеем поверх начала ролика (build-index.ts подключает её, если есть compositions/scene-poster.html), времени не добавляет:
-// держится HOLD секунд, затем плавно растворяется в тёмную сцену.
+// Video title card: the site's light "paper", dark lines, site accents. It is also the first frame of the video and the player poster.
+// node tools/build-poster.ts -> compositions/scene-poster.html from poster.json ({ kicker, title, lead?, sketch? })
+// node tools/build-poster.ts --snapshot -> the same + work/poster/ (one frame t=0 via hyperframes snapshot)
+// The card lies as an overlay over the reel start (build-index.ts includes it if compositions/scene-poster.html exists), adds no time:
+// holds for HOLD seconds, then smoothly dissolves into the dark scene.
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, copyFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
@@ -15,7 +15,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 declare const JSON:Pick<typeof globalThis.JSON,"stringify"> & {parse(text:string): Record<string,string>};
 const cfg = JSON.parse(readFileSync(`${root}/poster.json`, "utf8"));
 for (const key of ["kicker", "title"]) if (typeof cfg[key] !== "string" || !cfg[key].trim()) throw new Error(`poster.json: нужно поле ${key}`);
-// Встроенная зарисовка «маршрут» для роликов без своих скетчей: цепочка станций, последняя — акцент.
+// Built-in "route" sketch for reels without their own sketches: a chain of stations, the last one accented.
 const ROUTE = (() => {
   const xs = [60, 190, 320, 450, 580, 710, 840], y = [380, 300, 340, 240, 280, 180, 140];
   const line = xs.map((x, i) => `${i ? "L" : "M"} ${x} ${y[i]}`).join(" ");
@@ -24,7 +24,7 @@ const ROUTE = (() => {
 })();
 const J = (value:unknown) => JSON.stringify(value).replace(/[<>&\u2028\u2029]/g, (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, "0")}`);
 
-// Палитра сайта (docs/pages/sdlc-development/catalog.html): paper #f4f1e8, ink #1f2d2a, muted #5f6863, line #d6d0c4, green #216650, amber #965b0d, blue #3f6f88; литералы, не переменные: у корня сцены переменные не наследуются.
+// Site palette (docs/pages/sdlc-development/catalog.html): paper #f4f1e8, ink #1f2d2a, muted #5f6863, line #d6d0c4, green #216650, amber #965b0d, blue #3f6f88; literals, not variables: the scene root inherits no variables.
 const html = `<template id="scene-poster-template">
   <div data-composition-id="scene-poster" data-width="1920" data-height="1080" data-duration="${POSTER_DURATION}">
     <style>

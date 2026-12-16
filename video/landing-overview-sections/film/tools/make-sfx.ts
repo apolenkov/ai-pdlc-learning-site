@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// План звуковых событий ролика «Обзор главной страницы v4» (6 сцен) → sfx.json (формат sfx-plan.ts: явный список events).
-//   node tools/make-sfx.ts          пишет sfx.json
-// Время события = старт сцены (scenes.json) + момент в озвучке (alignment) + смещение — те же числа, что в work/scenes/NN.js.
-// Эффекты (video/_shared/sfx): swipe — смена сцены и движение камеры; pop — появление кольца, выноски, значка;
-// click — нажатие кнопки; subdrop — выход из заставки и хвост ролика.
+// Sound event plan for the "Landing page overview v4" video (6 scenes) → sfx.json (sfx-plan.ts format: explicit events list)
+// node tools/make-sfx.ts writes sfx.json
+// Event time = scene start (scenes.json) + moment in voiceover (alignment) + offset — same numbers as in work/scenes/NN.js
+// Effects (video/_shared/sfx): swipe — scene change and camera motion; pop — ring, callout, badge appearing
+// click — button press; subdrop — intro exit and video tail
 declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
   parse<T = unknown>(text: string): T;
 };
@@ -26,7 +26,7 @@ const al = scenes.map((s) =>
 );
 const starts = scenes.reduce((a, s) => (a.push(a.at(-1)! + s.duration), a), [0]);
 const norm = (s: string) => s.toLowerCase().replace(/ё/g, 'е');
-// время первого (или n-го) вхождения фразы в реплику сцены; фразы нет — ошибка плана
+// time of first (or n-th) occurrence of the phrase in the scene line; phrase missing — plan error
 const T = (n: number, phrase: string, nth = 1) => {
   const a = al[n - 1]!,
     text = a.characters.join('');
@@ -45,7 +45,7 @@ const ev: Sound[] = [];
 const e = (n: number, t: number, kind: string, pan: number, note: string) =>
   ev.push({ kind, t: Number((starts[n - 1]! + t).toFixed(3)), pan, note: `${n}: ${note}` });
 const t = T;
-// --- сцена 1: светлая заставка → H1 страницы, спуск камеры к карте
+// --- scene 1: light intro → page H1, camera descends to the map
 e(1, 1.45, 'subdrop', 0, 'выход из светлой заставки');
 e(1, 2.0, 'pop', -0.4, 'прожектор на блоке H1');
 e(1, t(1, 'обзор') + 0.1, 'pop', -0.4, 'выноска «Главная страница»');
@@ -53,7 +53,7 @@ e(1, t(1, 'маршрут'), 'pop', -0.3, 'выноска «Один маршр�
 e(1, t(1, 'намерения') + 0.1, 'pop', 0.2, 'выноска «От намерения»');
 e(1, t(1, 'работающего'), 'pop', 0.3, 'выноска «До результата»');
 e(1, t(1, 'результата') + 0.1, 'swipe', 0.4, 'спуск камеры к карте');
-// --- сцена 2: карта PDLC
+// --- scene 2: PDLC map
 e(2, 0, 'swipe', 0, 'смена сцены 2');
 e(2, t(2, 'карта') - 0.2, 'pop', 0.4, 'выноска «Карта PDLC»');
 e(2, t(2, 'Семь'), 'pop', 0.3, 'выноска «7 этапов»');
@@ -74,21 +74,21 @@ e(2, t(2, 'выпуск'), 'pop', 0.1, 'тег результата 06');
 e(2, t(2, 'метрики.'), 'pop', 0.1, 'тег результата 07');
 e(2, t(2, 'Курсы уже'), 'pop', -0.4, 'выноска «Есть курс»');
 e(2, t(2, 'остальные'), 'pop', -0.2, 'выноска «В работе»');
-// --- сцена 3: как встроить ИИ
+// --- scene 3: how to embed AI
 e(3, 0, 'swipe', -0.4, 'смена сцены 3, камера к карточкам');
 e(3, t(3, '«Как') - 0.1, 'pop', 0.4, 'кольцо и выноска «Как встроить ИИ»');
 e(3, t(3, 'место человека'), 'pop', -0.3, 'строка «Человек и агент»');
 e(3, t(3, 'почему'), 'pop', 0.3, 'строка «Репозиторий»');
 e(3, t(3, 'с чего'), 'pop', 0.2, 'строка «С чего начать»');
 e(3, t(3, 'гайде'), 'pop', -0.2, 'кольцо на ссылке «Гайд «Проблемы и цель»»');
-// --- сцена 4: команда развития
+// --- scene 4: development team
 e(4, 0, 'swipe', 0.4, 'смена сцены 4');
 e(4, t(4, 'команда'), 'pop', 0.1, 'кольцо на заголовке правой карточки');
 e(4, t(4, 'формирует'), 'pop', 0.1, 'строка «Метод»');
 e(4, t(4, 'шаг за шагом'), 'pop', 0.3, 'строка «Шаг за шагом»');
 e(4, t(4, 'аудит,'), 'pop', 0.2, 'строка «Аудит → метрики»');
 e(4, t(4, 'метрики.'), 'click', -0.2, 'кольцо на кнопке «Пройти аудит»');
-// --- сцена 5: разделы страницы
+// --- scene 5: page sections
 e(5, 0, 'swipe', 0.5, 'смена сцены 5, камера к секциям');
 e(5, t(5, 'Намерение') - 0.05, 'pop', 0.2, 'выноска «Намерение и план»');
 e(5, t(5, 'Анализ') - 0.7, 'swipe', 0.2, 'переезд камеры к «Анализу»');
@@ -98,7 +98,7 @@ e(5, t(5, 'Внизу') - 0.7, 'swipe', -0.3, 'переезд камеры к «
 e(5, t(5, 'Внизу'), 'pop', 0.3, 'выноска «Справка»');
 e(5, t(5, 'всех'), 'pop', 0.2, 'выноска «Для всех ролей»');
 e(5, t(5, 'Где') + 0.1, 'pop', 0.2, 'выноска «В работе»');
-// --- сцена 6: концовка, обратный проход к карте → кнопка «Пройти аудит»
+// --- scene 6: ending, reverse pass to the map → "Take the audit" button
 e(6, 0.2, 'swipe', 0.5, 'подъём камеры к карте');
 e(6, 1.7, 'pop', 0, 'выноска «Найдите свой этап», узел 01 пульсирует');
 e(6, t(6, 'Нужна'), 'swipe', -0.3, 'переезд камеры к карточке команды');
@@ -111,7 +111,7 @@ ev.push({
   note: '6: хвост — выход из ролика',
 });
 ev.sort((a, b) => a.t - b.t);
-// событие того же вида ближе 0,25 с к предыдущему сливается в один удар: убираем его и пишем в журнал
+// event of the same kind closer than 0.25 s to previous merges into one hit: drop it and log it
 for (let i = ev.length - 1; i > 0; i--) {
   const p = ev
     .slice(0, i)

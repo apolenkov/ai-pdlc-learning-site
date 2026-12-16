@@ -1,8 +1,8 @@
-// Кадр главной для шаблона «окно страницы»: снимок страницы и прямоугольники её частей.
+// Landing frame for the "page window" template: page snapshot and rectangles of its parts
 //   node --experimental-strip-types tools/shoot-page.ts <url> [film dir]
-// Ширина 1664 CSS при DPR 2 → assets/page/page.jpg (3328 px). Координаты в assets/page/rects.json — в единицах
-// kit/pagewin.js: x = CSS + 128 (страница стоит в кадре 1920 со сдвигом 128), y = CSS. Высоту страницы
-// скрипт записывает в kit/pagewin.css. Анимации отключаются, чтобы кадр не зависел от момента снимка.
+// Width 1664 CSS at DPR 2 → assets/page/page.jpg (3328 px). Coordinates in assets/page/rects.json — in units
+// kit/pagewin.js: x = CSS + 128 (page sits in the 1920 frame with 128 offset), y = CSS. Page height
+// script writes into kit/pagewin.css. Animations disabled so the frame doesn't depend on the snapshot moment
 import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';

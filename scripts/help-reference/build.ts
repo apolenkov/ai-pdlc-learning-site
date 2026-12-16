@@ -143,7 +143,7 @@ const glossaryDocument = (
     </section>`,
   );
 
-/** «в пяти разделах»: the section count of the glossary heading, in the prepositional case. */
+/** "in five sections": the section count of the glossary heading, in the prepositional case. */
 const sectionCount = (count: number): string => {
   const words = [
     'одном разделе',

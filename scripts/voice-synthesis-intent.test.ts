@@ -17,7 +17,7 @@ import {
   type Workspace,
 } from './voice-synthesis-test-support.ts';
 
-// build-vo ролика i1 раскладывает ровно блоки 0–5.
+// The i1 film's build-vo lays out exactly blocks 0–5.
 const sixBlocks = (change: { scene?: 'different' | 'missing' } = {}) =>
   ['0', '1', '2', '3', '4', '5'].map((id) => ({ id, text: `Блок номер ${id}.`, ...change }));
 
@@ -119,7 +119,7 @@ await test('voice-intent skips preflight when everything is on disk', async () =
     assert.ok(!outputOf(result).includes('прокси недоступен'));
   };
   await check([]);
-  // --synthesize при готовых блоках тоже не повод вызывать preflight.
+  // `--synthesize` with blocks already built is no reason to call preflight either.
   await check(['--synthesize']);
 });
 

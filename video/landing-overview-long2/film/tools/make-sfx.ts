@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// План звуковых событий ролика → sfx.json (формат sfx-plan.ts: явный список events).
-//   node tools/make-sfx.ts          пишет sfx.json
-// Время события = старт сцены (scenes.json) + момент в озвучке (alignment) + смещение — те же числа, что в work/scenes/NN.js.
-// Эффекты (video/_shared/sfx): swipe — смена сцены и движение линии; pop — появление блока, заголовка, фигуры; click — нажатие; subdrop — выход из заставки и хвост.
+// Sound event plan for the video → sfx.json (sfx-plan.ts format: explicit events list)
+// node tools/make-sfx.ts writes sfx.json
+// Event time = scene start (scenes.json) + moment in voiceover (alignment) + offset — same numbers as in work/scenes/NN.js
+// Effects (video/_shared/sfx): swipe — scene change and line motion; pop — block, heading, shape appearing; click — press; subdrop — intro exit and tail
 declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
   parse<T = unknown>(text: string): T;
 };
@@ -39,15 +39,15 @@ const T = (n: number, phrase: string, nth = 1) => {
 };
 type Sound = { kind: string; t: number; pan: number; note: string };
 const ev: Sound[] = [];
-// e(сцена, секунды в сцене, вид, панорама, пометка)
+// e(scene, seconds in scene, kind, pan, note)
 const e = (n: number, t: number, kind: string, pan: number, note: string) =>
   ev.push({ kind, t: Number((starts[n - 1]! + t).toFixed(3)), pan, note: `${n}: ${note}` });
 const t = T;
-// --- сцены 1–4 и 9 (прежняя «Команда развития») не менялись: события берутся из опубликованного мастера (sfx-published.json), у сцены 9 со сдвигом на новый старт
+// --- scenes 1–4 and 9 (former "Development team") unchanged: events taken from published master (sfx-published.json), scene 9 shifted to its new start
 const PUBLISHED: Sound[] = JSON.parse<{ events: Sound[] }>(
   readFileSync(`${root}/sfx-published.json`, 'utf8'),
 ).events;
-const oldStart = [0, 21.7, 46.2, 84.8, 108.2, 136.1, 168.2, 195.3]; // старты сцен в опубликованном мастере (227,7 с)
+const oldStart = [0, 21.7, 46.2, 84.8, 108.2, 136.1, 168.2, 195.3]; // scene starts in published master (227.7 s)
 for (const [nn, on] of [
   [1, 1],
   [2, 2],
@@ -62,7 +62,6 @@ for (const [nn, on] of [
       note: p.note.replace(`${on}:`, `${nn}:`),
     });
 }
-// --- сцена 5
 e(5, 0, 'swipe', -0.5, 'смена сцены 5');
 e(5, t(5, 'репозиторий') - 0.1, 'pop', 0.5, 'папка репозитория');
 e(5, t(5, 'намерение,'), 'pop', 0.4, 'файлы репозитория');
@@ -75,7 +74,6 @@ e(5, t(5, 'тестах'), 'pop', 0.4, 'нить к тестам');
 e(5, t(5, 'решении'), 'pop', 0.4, 'нить к решению об архитектуре');
 e(5, t(5, 'Кто'), 'swipe', 0, 'линейка коммитов');
 e(5, t(5, 'чьей-то'), 'pop', 0.3, 'чья-то память');
-// --- сцена 6
 e(6, 0, 'swipe', 0.5, 'смена сцены 6');
 e(6, 0.5, 'pop', -0.5, 'карта этапов');
 e(6, t(6, 'что делает человек'), 'pop', -0.3, 'строка «что делает человек»');
@@ -88,7 +86,7 @@ e(6, t(6, 'Подготовка') - 0.3, 'pop', 0, 'полоса курса');
 e(6, t(6, 'мета-репозиторий') + 0.3, 'pop', -0.4, 'схема мета-репозитория');
 e(6, t(6, 'практика') + 0.1, 'swipe', 0.3, 'эстафета практики');
 e(6, t(6, 'В каждом'), 'pop', -0.4, 'карточка шага');
-// --- сцена 7: среда и контуры
+// --- scene 7: environment and contours
 e(7, 0, 'swipe', -0.5, 'смена сцены 7');
 e(7, 0.4, 'pop', 0, 'заголовок раздела');
 e(7, t(7, 'шкалы') - 0.1, 'pop', -0.5, 'карточка «Шкалы зрелости»');
@@ -96,13 +94,13 @@ e(7, t(7, 'контуры,') - 0.1, 'pop', 0.4, 'карточка «Контур
 e(7, t(7, 'логи') - 0.1, 'pop', -0.4, 'карточка «Логи через Grafana»');
 e(7, t(7, 'обоснование') - 0.1, 'pop', 0.5, 'карточка «Обоснование среды»');
 e(7, t(7, 'Логи и обоснование'), 'pop', 0, 'два материала по коду доступа');
-// --- сцена 8: команды и поддержка
+// --- scene 8: teams and support
 e(8, 0, 'swipe', 0.5, 'смена сцены 8');
 e(8, 0.4, 'pop', 0, 'заголовок раздела');
 e(8, t(8, 'два материала') - 0.2, 'pop', -0.5, 'карточка «Атлас команд»');
 e(8, t(8, 'два материала') + 0.3, 'pop', 0.5, 'карточка «Поддержка продуктов»');
 e(8, t(8, 'оба'), 'pop', 0, 'по коду доступа');
-// --- сцена 10: справка и роли
+// --- scene 10: help and roles
 e(10, 0, 'swipe', 0.5, 'смена сцены 10');
 e(10, t(10, 'Аналитик') - 0.15, 'pop', -0.5, 'аналитик');
 e(10, t(10, 'Владелец продукта') - 0.15, 'pop', -0.3, 'владелец продукта');
@@ -130,8 +128,8 @@ ev.push({
   note: '10: хвост — выход из ролика',
 });
 ev.sort((a, b) => a.t - b.t);
-// два события одного вида ближе 0,25 с — ошибка плана (слипнутся в один удар)
-// событие того же вида ближе 0,25 с к предыдущему сливается в один удар: убираем его и пишем в журнал
+// two events of same kind closer than 0.25 s — plan error (merge into one hit)
+// event of the same kind closer than 0.25 s to previous merges into one hit: drop it and log it
 for (let i = ev.length - 1; i > 0; i--) {
   const p = ev
     .slice(0, i)

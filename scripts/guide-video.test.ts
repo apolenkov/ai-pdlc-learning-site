@@ -223,7 +223,7 @@ await test('the main player is in the lesson goal without file links or a duplic
         /<li data-film="guides\/([^"]+)" hidden><span>Ролик<\/span><a href="\1#lesson-video">\d+:\d\d<\/a><\/li>/gu,
       ),
     ].length,
-    // The withdrawn block-0a film (П2) has no row.
+    // The withdrawn block-0a film (P2) has no row.
     11,
     'every film row of the map links to its player',
   );

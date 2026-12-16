@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Озвучка блоков фильма: один запрос ElevenLabs на блок, request stitching (правила озвучки course-video).
-//   node tools/voice-p4.ts <каталог-вывода> <id,id,…|all>  # p4: 0m, 0, 0b, 1–6
-//   STORYBOARD=<путь к раскадровке> node tools/voice-p4.ts …
+// Voicing film blocks: one ElevenLabs request per block, request stitching (course-video voicing rules).
+// node tools/voice-p4.ts <output-dir> <id,id,…|all> # p4: 0m, 0, 0b, 1–6
+// STORYBOARD=<storyboard path> node tools/voice-p4.ts …
 //   node tools/voice-p4.ts --selftest
-// Голос, модель и скорость общие для всех блоков. Блок i получает previous_request_ids=[id блока i-1] (если тот озвучен
-// в этом же запуске, иначе previous_text — хвост предыдущего блока) и next_text — начало следующего.
-// Ключ и прокси берутся у `elevenlabs-key` и передаются curl через конфиг со stdin (не попадают в аргументы процесса).
-// P4: 0m (карта, «0м»), 0 (интро), 0b («0б»), 1–5 (части), 6 (финал). Вывод: <каталог>/block-N.mp3, block-N.alignment.json, block-N.request-id.
+// Voice, model and speed are shared across all blocks. Block i gets previous_request_ids=[id of block i-1] (if that was voiced
+// in the same run, otherwise previous_text — the tail of the previous block) and next_text — the start of the next one.
+// The key and proxy come from `elevenlabs-key` and are passed to curl via a config from stdin (they never appear in process arguments).
+// P4: 0m (map, "0m"), 0 (intro), 0b ("0b"), 1–5 (parts), 6 (finale). Output: <dir>/block-N.mp3, block-N.alignment.json, block-N.request-id.
 declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
   parse<T = unknown>(text: string): T;
 };
@@ -19,9 +19,12 @@ import { fileURLToPath } from 'node:url';
 
 export const VOICE = 'zWSsRd3J6WyZFl12aGMB';
 export const MODEL = 'eleven_v4';
-export const SPEED = 0.95; // П4: темп 0,95 по решению координатора (общий voice.ts остаётся 0,85)
+export const SPEED = 0.95; // P4: rate 0.95 per coordinator decision (shared voice.ts stays 0.85)
 
-/** { "0": текст, "0b": текст, "1": …, "10": текст } из раскадровки (**N. Название** текст); «0б» в раскадровке — id «0b». */
+/**
+ * { "0": text, "0b": text, "1": …, "10": text } from the storyboard (**N. Title** text); "0b" in
+ * the storyboard maps to id "0b".
+ */
 export const parseBlocks = (md: string) => {
   const body = md.includes('## Оценка') ? md.slice(0, md.indexOf('## Оценка')) : md;
   return Object.fromEntries(
@@ -31,7 +34,7 @@ export const parseBlocks = (md: string) => {
     ]),
   );
 };
-/** Порядок блоков в фильме: 0, 0b, 1, …, 10. */
+/** Block order in the film: 0, 0b, 1, …, 10. */
 export const blockOrder = (ids: string[]) =>
   [...ids].sort(
     (a, b) =>
@@ -72,7 +75,7 @@ const call = (
     outFile = join(tmp, 'out.json'),
     hdrFile = join(tmp, 'hdr.txt');
   writeFileSync(reqFile, JSON.stringify(body));
-  // Прямой выход к прокси закрыт: при ELEVENLABS_PREPROXY (например socks5h://127.0.0.1:1280, xray) curl идёт к нему цепочкой.
+  // Direct access to the proxy is closed: with ELEVENLABS_PREPROXY (e.g. socks5h://127.0.0.1:1280, xray) curl goes to it as a chain.
   const pre = process.env.ELEVENLABS_PREPROXY
     ? `preproxy = "${process.env.ELEVENLABS_PREPROXY}"\n`
     : '';

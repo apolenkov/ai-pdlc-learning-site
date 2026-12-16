@@ -23,15 +23,15 @@ const exec = promisify(execFile);
 const VIDEO = 'video';
 const SITE_TRACKS = 'docs/pages/sdlc-development/guides/assets/video';
 
-/** Ручные дорожки: генератора в дереве нет, на сайте не используются. */
+/** Manual tracks: no generator in the tree, not used on the site. */
 const MANUAL: Record<string, string> = {
   'et-film': 'дорожку выложили вручную, генератора в дереве нет',
 };
 
-/** Порог «мелькания»: реплика короче этого — ошибка без исключений. */
+/** "Flicker" threshold: a cue shorter than this is an error with no exceptions. */
 const MIN_HARD_SECONDS = 0.7;
 
-/** <0,7 с в ручных дорожках: генератора нет, правка — отдельной задачей (ASK в отчёте). */
+/** <0.7 s in manual tracks: no generator, fix is a separate task (ASK in the report). */
 const MANUAL_HARD_EXCEPTIONS: Record<string, Record<number, string>> = {};
 
 const GENERATOR_FILE = {
@@ -55,20 +55,20 @@ type Video = {
   tracks: string[];
   chapters: string[];
   generator?: Generator;
-  /** Почему ролик вне сверки. */
+  /** Why the clip is outside verification. */
   blockedBy?: string;
 };
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
-/** Файлы Git: обнаружение роликов, дорожек и входов не зависит от рабочей копии. */
+/** Git files: detection of clips, tracks and inputs does not depend on the working copy. */
 const trackedFiles = async (): Promise<Set<string>> => {
   const { stdout } = await exec('git', ['ls-files', '--', VIDEO, SITE_TRACKS]);
   return new Set(stdout.split('\n').filter((path) => path !== ''));
 };
 
-/** .vtt под каталогом; символьные ссылки не обходит. */
+/** .vtt under the directory; symlinks are not followed. */
 const vttUnder = async (dir: string): Promise<string[]> => {
   const found: string[] = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -128,7 +128,7 @@ const discoverVideos = (tracked: Set<string>): Video[] => {
     .map((name) => videoOf(name, tracked));
 };
 
-/** Копия film только из отслеживаемых файлов: неотслеживаемые входы и .vtt не влияют. */
+/** Copy of film only from tracked files: untracked inputs and .vtt files have no effect. */
 const prepareFilm = async (
   video: Video,
   root: string,
@@ -164,7 +164,7 @@ const runNode = async (
   await exec(process.execPath, [script, ...args], { cwd, env });
 };
 
-/** Фрагмент вокруг первого расхождения — по символам, чтобы в логах не ломались знаки. */
+/** Fragment around the first discrepancy — by characters, so glyphs do not break in logs. */
 const describeDiff = (expected: string, actual: string): string => {
   const want = [...expected];
   const got = [...actual];
@@ -193,7 +193,7 @@ const sameTrack = async (
   );
 };
 
-/** Допуск длительности реплики: всё вне него — красное, кроме явных исключений. */
+/** Cue duration tolerance: anything outside it is red, except explicit exceptions. */
 const checkDurations = async (video: string, track: string, produced: string): Promise<void> => {
   for (const cue of cuesOf(await readFile(produced, 'utf8'))) {
     const allowed = DURATION_EXCEPTIONS[track];
@@ -210,7 +210,7 @@ const checkDurations = async (video: string, track: string, produced: string): P
   }
 };
 
-/** Длительности ручных дорожек: <0,7 с — FAIL, кроме перечисленных с причиной. */
+/** Manual track durations: <0.7 s is FAIL, except those listed with a reason. */
 const checkManualDurations = async (track: string): Promise<void> => {
   const cues = cuesOf(await readFile(track, 'utf8'));
   const allowed = MANUAL_HARD_EXCEPTIONS[track] ?? {};
@@ -273,7 +273,7 @@ const FFPROBE_SHIM = [
   '',
 ].join('\n');
 
-/** Сборка ролика целиком: VTT, главы, вёрстку и scenes.json пишет один build.ts. */
+/** Full clip build: VTT, chapters, layout and scenes.json are written by one build.ts. */
 const checkFilmBuild = async (video: Video, root: string, tracked: Set<string>): Promise<void> => {
   const film = await prepareFilm(video, root, true, tracked);
   const parsed: unknown = JSON.parse(await readFile(join(video.film, 'scenes.json'), 'utf8'));
@@ -412,7 +412,7 @@ guards.push(
       'тест ждёт русские дорожки, которых нет в Git',
     );
     for (const track of russianTracks) {
-      // Главы — тоже дорожки: раздел короче 0,7 с нечитаем, скан общий для всех VTT.
+      // Chapters are tracks too: a section shorter than 0.7 s is unreadable, one scan covers all VTT files.
       const flashing = cuesOf(await readFile(track, 'utf8'))
         .filter((cue) => cue.duration < MIN_HARD_SECONDS)
         .map((cue) => `${cue.cue} (${cue.duration.toFixed(3)} с)`);

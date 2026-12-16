@@ -97,7 +97,7 @@ export type PackedFilmSources = Readonly<{
   manifest: SourcesManifest;
 }>;
 
-/** Пакует локальную озвучку ролика в dist/sources и переписывает его sources-manifest.json. */
+/** Packs the clip's local voice-over into dist/sources and rewrites its sources-manifest.json. */
 export const packFilmSources = async (root: string, film: string): Promise<PackedFilmSources> => {
   const assets = resolve(root, sourcesAssetsDir(film));
   const previous = await existingManifest(root, film);

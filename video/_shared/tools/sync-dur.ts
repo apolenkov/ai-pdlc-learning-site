@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Длительность сцены из scenes.json → compositions/scene-NN.html (data-duration корня и константа DUR).
-// После `node tools/build-vo.ts`: озвучка новой длины меняет duration, а сцена хранит своё число.
+// Scene duration from scenes.json → compositions/scene-NN.html (the root's data-duration and the DUR constant).
+// After `node tools/build-vo.ts`: a voiceover of new length changes duration, but the scene keeps its own number.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

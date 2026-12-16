@@ -2,14 +2,16 @@ import courseNames from '../docs/pages/sdlc-development/course-names.json' with 
 import routeSteps from '../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
 import { guideContent } from './guide-content.ts';
 
-/* Rule engine: a numbered step is named in «ёлочках», and the word «шаг» takes the
-   case the preposition before it requires (OWNER-1658, 16.10 16:59): из/от/до/для/после →
-   «шага N», в/на/при → «шаге N», к/по → «шагу N», перед/над/за/между/под → «шагом N»,
-   without a preposition → «шаг N»; a range is plural («шагов 1–3»), and a verb right after
-   the quote is preceded by a comma. learner-guide-step-references.test.ts owns the runs,
-   the floors and the negative controls; this module owns the tables and the checker. Route
-   numbers, registered titles, the retired codes С\d and the exhaustive «N · Имя» navigation
-   contract stay in learner-guide-route-labels.test.ts. */
+/*
+ * Rule engine: a numbered step is named in guillemets, and the word "step" takes the case required
+ * by the preposition before it (OWNER-1658, 16.10 16:59): from/off/to/for/after → genitive "of
+ * step N", in/on/at → prepositional "at step N", toward/by → dative "to step N",
+ * before/above/behind/between/under → instrumental "by step N", without a preposition → nominative
+ * "step N"; ranges are plural ("steps 1–3"), and a verb right after the quote is preceded by a
+ * comma. learner-guide-step-references.test.ts owns the runs, floors and negative controls; this
+ * module owns the tables and checker. Route numbers, registered titles, the retired `C\d` codes
+ * and the exhaustive "N · Name" navigation contract stay in learner-guide-route-labels.test.ts.
+ */
 
 const ENTITIES: Record<string, string> = {
   nbsp: ' ',
@@ -44,8 +46,10 @@ export const visibleText = (html: string): string =>
       .join(''),
   );
 
-/* Navigation keeps «N · Имя» (Q-0030) in the route strip, position rail, catalog menu and
-   page header; prose quotes the step name instead. */
+/*
+ * Navigation keeps "N · Name" (Q-0030) in the route strip, position rail, catalog menu and page
+ * header; prose quotes the step name instead.
+ */
 export const proseText = (html: string): string =>
   visibleText(
     html
@@ -64,12 +68,14 @@ export const svgNodes = (html: string): string[] =>
     ),
   );
 
-/** Every form of «шаг» that can carry a number: singular and plural, five cases. */
+/** Every form of "step" that can carry a number: singular and plural, five cases. */
 export const STEP_FORMS = 'шаг шага шагу шагом шаге шаги шагов шагам шагами шагах'.split(' ');
 
-/** Preposition → the forms it governs. «с» governs the genitive («начните с шага 1») and the
-    instrumental («правила согласованы с шагом 3»); «в»/«на» also take the accusative of
-    direction and object («передача в шаг 5», «ссылка на шаг 5»). */
+/**
+ * Preposition → the forms it governs. "with/from" governs the genitive ("start from step 1") and
+ * the instrumental ("the rules are agreed with step 3"); "in/on/to" also take the accusative of
+ * direction and object ("transfer into step 5", "link to step 5").
+ */
 const GENITIVE = 'из от до для после у без около кроме вместо вне внутри'.split(' ');
 const PREPOSITIONAL = ['в', 'во', 'на', 'о', 'об', 'обо', 'при'];
 const DATIVE = ['к', 'ко', 'по'];
@@ -83,12 +89,14 @@ export const PREPOSITION_FORMS: Record<string, readonly string[]> = {
   со: ['шага', 'шагов', 'шагом'],
 };
 
-/* Words that take a step reference in the genitive («сценариев шага 2», «результатом шага 2»).
-   The list is explicit and taken from the course text. It is enforced inside a figure node
-   only: there the text is one contiguous fragment, while in the flattened page a word can
-   belong to a neighbouring element (a route label ending in «изменение требований» sits
-   right before a nominative reference in the next span, a table cell does the same), so the
-   page text is left unjudged there — that is the M11 boundary the verifier reported. */
+/*
+ * Words that take a step reference in the genitive ("scenarios of step 2", "result of step 2").
+ * The list is explicit and taken from the course text. It is enforced only inside a figure node:
+ * there the text is one contiguous fragment, while in the flattened page a word can belong to a
+ * neighboring element (a route label ending in "requirements change" sits right before a
+ * nominative reference in the next span, a table cell does the same), so the page text is left
+ * unjudged there — that is the M11 boundary the verifier reported.
+ */
 const GENITIVE_GOVERNORS = new Set(
   (
     'diff sha базах базу базы блока вашего версии версию версия ветви ветвь ветка ветке ветки ветку ' +
@@ -101,14 +109,18 @@ const GENITIVE_GOVERNORS = new Set(
   ).split(' '),
 );
 
-/** Without a preposition the reference is nominative («шаг 2 «Имя»») or genitive when a noun
-    governs it («ветка шага 1»); a range («шагов 1–3», «шаги 1–7») is always plural. */
+/**
+ * Without a preposition the reference is nominative ("step 2 'Name'") or genitive when a noun
+ * governs it ("branch of step 1"); a range ("of steps 1–3", "steps 1–7") is always plural.
+ */
 export const BARE_FORMS: readonly string[] = ['шаг', 'шага', 'шаги', 'шагов'];
 const RANGE_FORMS: readonly string[] = ['шаги', 'шагов', 'шагам', 'шагах', 'шагами'];
 const EN_DASH = '\u2013';
 
-/* An explicit verb list: guessing endings would flag nouns («в кредите», «дети»). The
-   imperative suffix -йте/-ьте is unambiguous and is matched on top of the list. */
+/*
+ * An explicit verb list: guessing endings would flag nouns ("in credit", "children"). The
+ * imperative suffix -ite/-yte is unambiguous and is applied on top of the list.
+ */
 const VERBS = new Set(
   (
     'пришли пришёл пришла знаете умеете есть нет начали увидели выбрана готово нужно работали ' +
@@ -170,8 +182,10 @@ export const stepReferences = (text: string) =>
   }));
 export type StepReference = ReturnType<typeof stepReferences>[number];
 
-/** A comma-separated list of step references continues the case of its head:
-    «как на шаге 5 «Контекст продукта», шаге 2» keeps the prepositional «шаге». */
+/**
+ * A comma-separated list of step references continues the case of its head: "as at step 5 'Product
+ * context', step 2" keeps the prepositional form of "step".
+ */
 const REFERENCE_CHAIN =
   /(?:[Шш]аг(?:а|е|у|ом|и|ов|ам|ах|ами)?\s+\d+[аб]?(?:\s*[–—-]\s*\d+[аб]?)?(?:\s*«[^»]+»)?\s*,\s*)+$/u;
 
@@ -213,7 +227,7 @@ const sentenceStart = (text: string, index: number): number =>
 
 const ATTRIBUTION = /(?:в\s+)?(?:гайд[еу]|подготовк[еи]|подготовка|гайд)\s*«([^»]+)»/giu;
 
-/** The guide a reference is attributed to («… в гайде «Markdown, Git, GitLab»»). */
+/** The guide a reference is attributed to ("… in the guide 'Markdown, Git, GitLab'"). */
 const attributedGuide = (text: string, reference: StepReference): string | null => {
   const forward = text.slice(reference.end, reference.end + 90);
   const sentenceEnd = forward.search(/[.!?](?:\s|$)/u);
@@ -250,8 +264,10 @@ const unquotedName = (text: string, reference: StepReference): string | null => 
   );
 };
 
-/** A conditional clause that already has its predicate must close with a comma before the
-    verb of the main clause («Если вы пришли из шага 2 «Имя», продолжайте…»). */
+/**
+ * A conditional clause that already has its predicate must close with a comma before the verb of
+ * the main clause ("If you came from step 2 'Name', continue…").
+ */
 const commaProblems = (text: string, reference: StepReference, source: string): string[] => {
   const start = sentenceStart(text, reference.index) + 1;
   const clause = text.slice(

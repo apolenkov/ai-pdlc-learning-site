@@ -2,7 +2,7 @@ import routeSteps from '../route-steps.json' with { type: 'json' };
 import type { GuideId, LearnerGuide } from '../../../../../scripts/learner-guide-types.ts';
 import { modelIcon, routeLabel } from './common.ts';
 
-/** Минимальная DOM-поверхность каркаса hero: позволяет проверять отрисовку без браузера. */
+/** Minimal DOM surface of the hero shell: lets rendering be checked without a browser. */
 export type HeroStage = Pick<LearnerGuide, 'title' | 'summary' | 'output'>;
 export type HeroHeading = Pick<Element, 'textContent'>;
 export type HeroSummary = Pick<Element, 'innerHTML' | 'insertAdjacentHTML'>;
@@ -24,14 +24,14 @@ export const mountHero = (
   });
   document.title = `${title} · AI PDLC Learning`;
   heading.textContent = title;
-  // The «Скачать .md» file link moves out of the summary sentence into a button beside «Начать ↓»;
+  // The "Download .md" file link moves out of the summary sentence into a button next to "Start ↓";
   // the summary keeps the link to the example page itself. Only step 3 embeds a download this way.
   const fileLink = / \(<a href="(examples\/[^"]+\.md)"[^>]*download[^>]*>Скачать \.md<\/a>\)/u;
   const fileHref = fileLink.exec(stage.summary)?.[1] ?? '';
   summary.innerHTML = stage.summary.replace(fileLink, '');
   const stepNumber = String(step.number ?? '').trim();
-  // «Начать ↓» — подготовка и шаг 3 (решение ca925859) и шаги с буквенным суффиксом (6а/6б):
-  // внутренние шаги курса называются без суффикса, это проверяет тест именования шагов.
+  // "Start ↓" — preparation and step 3 (decision ca925859) and steps with a letter suffix (6a/6b):
+  // inner course steps are named without a suffix; the step-naming test checks this.
   const startLabel =
     ['0', '0a', 'sdd', '3'].includes(id) || !/^[1-9]\d*$/.test(stepNumber)
       ? 'Начать ↓'
@@ -51,11 +51,11 @@ export const mountHero = (
       `<p class="model-role"><span class="model-label">${modelIcon}С моделью</span></p>`,
     );
   }
-  // «Наблюдаемый результат» — связный абзац из данных, а не заголовок. В колонке
-  // hero 19rem акцентная фраза держится примерно до четырёх строк (около 120 знаков);
-  // более длинный текст, набранный strong, читается как заголовок на 8–14 строк.
-  // Поэтому длинный текст помечается атрибутом и в карточке идёт как пояснение
-  // (guide.css), а короткие strong на карте курса и других страницах не меняются.
+  // "Observable result" is a coherent paragraph from data, not a heading. In the
+  // hero 19rem column an accent phrase holds for about four lines (~120 chars);
+  // longer text set in strong reads as an 8–14 line heading.
+  // So long text is flagged with an attribute and renders as an explanation in the card
+  // (guide.css), while short strong runs on the course map and other pages stay unchanged.
   if (stage.output.length > 120) proof.setAttribute('data-output', 'long');
   proof.textContent = stage.output;
 };

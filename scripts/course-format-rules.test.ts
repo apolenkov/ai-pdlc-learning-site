@@ -1,8 +1,9 @@
 /**
- * Source-checks of docs/COURSE-RULES.md, rules 1–2: in the guide sources the interface action
- * and its terminal command go in pairs, and a reference «выше»/«ниже» must point to the side
- * of the page where its target really is. The wording rules are checked in scripts/course-rules.test.ts.
- * Helpers live in scripts/course-rules-test-support.ts; the negative controls below prove the checks.
+ * Source-checks of docs/COURSE-RULES.md, rules 1–2: in the guide sources the interface action and
+ * its terminal command go in pairs, and an "above"/"below" reference must point to the side of the
+ * page where its target really is. The wording rules are checked in scripts/course-rules.test.ts.
+ * Helpers live in scripts/course-rules-test-support.ts; the negative controls below prove the
+ * checks.
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';

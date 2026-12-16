@@ -1,4 +1,4 @@
-// Проверки разобранного JSON для инструментов звука: форма подтверждается, а не приписывается приведением типа.
+// Validators for parsed JSON in the audio tools: the shape is asserted, not assumed via a type cast.
 import { readFileSync } from 'node:fs';
 
 export const isObject = (value: unknown): value is Record<string, unknown> =>
@@ -7,14 +7,14 @@ export const isObject = (value: unknown): value is Record<string, unknown> =>
 const isListOf = (value: unknown, type: 'string' | 'number'): boolean =>
   Array.isArray(value) && value.every((item) => typeof item === type);
 
-/** Замер loudnorm и подобные отчёты ffmpeg: объект из одних строк. */
+/** The loudnorm measurement and similar ffmpeg reports: an object of strings only. */
 export const isStrings = (value: unknown): value is Record<string, string> =>
   isObject(value) && Object.values(value).every((item) => typeof item === 'string');
 
 export const hasCharacters = (value: unknown): value is { characters: string[] } =>
   isObject(value) && isListOf(value.characters, 'string');
 
-/** Alignment озвучки: символы и время начала каждого. */
+/** Voiceover alignment: the characters and each one's start time. */
 export const isAlignment = (
   value: unknown,
 ): value is { characters: string[]; character_start_times_seconds: number[] } =>
@@ -22,7 +22,7 @@ export const isAlignment = (
   'character_start_times_seconds' in value &&
   isListOf(value.character_start_times_seconds, 'number');
 
-/** То же с временем конца каждого символа. */
+/** Same with each character's end time. */
 export const isTimedAlignment = (
   value: unknown,
 ): value is {
@@ -34,7 +34,7 @@ export const isTimedAlignment = (
   'character_end_times_seconds' in value &&
   isListOf(value.character_end_times_seconds, 'number');
 
-/** Разобрать текст и проверить форму; `what` называет источник в ошибке. */
+/** Parse the text and check the shape; `what` names the source in the error. */
 export const parseAs = <T>(text: string, is: (value: unknown) => value is T, what: string): T => {
   const value: unknown = JSON.parse(text);
   if (!is(value)) throw new Error(`${what}: неожиданная форма JSON`);

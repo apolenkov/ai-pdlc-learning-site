@@ -49,16 +49,15 @@ export type LearnerStep = {
   anchor?: string;
   legacyAnchor?: string;
   /**
-   * Two named entry routes (А — own previous result, Б — учебный образец).
-   * Renders a remembered switcher; `actions` stay the primary А route,
-   * `variantB` carries the complete self-sufficient Б block.
+   * The switcher remembers the entry route. Route A uses the learner's previous result
+   * and keeps the primary actions. Route B supplies a complete example in variantB.
    */
   entryMode?: {
     a: string;
     b: string;
-    /** Actions serve both modes; Б adds context, nothing hides. */ shared?: boolean;
+    /** Actions serve both modes; B adds context and hides nothing. */ shared?: boolean;
   };
-  /** Trusted static HTML of the complete Б-variant block, shown when the learner picks Б. */
+  /** Trusted static HTML of the complete B-variant block, shown when the learner picks B. */
   variantB?: string;
   title: string;
   why?: string;
@@ -82,7 +81,7 @@ export type LearnerStep = {
 export type LearnerGuide = {
   title: string;
   summary: string;
-  /** Короткое объяснение «зачем» перед практикой (HTML); выводится карточкой в начале страницы. */
+  /** A short "why" explanation before practice (HTML); rendered as a card at the top of the page. */
   rationale?: string;
   steps: LearnerStep[];
   output: string;

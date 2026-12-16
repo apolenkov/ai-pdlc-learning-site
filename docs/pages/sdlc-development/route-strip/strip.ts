@@ -47,7 +47,7 @@ const renderArrow = (
     ? `<a class="${cls}" href="${step.href}" aria-label="${label}: ${attr(routeLabelFor(step))}">${chevron(offset)}</a>`
     : `<span class="${cls}" role="link" aria-disabled="true" aria-label="${label}">${chevron(offset)}</span>`;
 
-// 6а/6б are alternatives, not a sequence: an arrow out of a branch leaves the
+// 6a/6b are alternatives, not a sequence: an arrow out of a branch leaves the
 // whole run — prev to the shared parent, next past the sibling.
 const neighbor = (steps: RouteStep[], index: number, offset: -1 | 1): RouteStep | undefined => {
   let i = index + offset;

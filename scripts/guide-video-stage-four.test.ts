@@ -13,7 +13,10 @@ import {
 } from './guide-video.ts';
 import { mp4, assertMasterPin } from './guide-video-test-support.ts';
 
-/** The С4 film: tracked manifest, captions, chapters and poster under video/block-r4/, mp4 under the shared video dir. */
+/**
+ * The C4 film: tracked manifest, captions, chapters and poster under video/block-r4/, mp4 under
+ * the shared video dir.
+ */
 const r4Fixture = async (withVideo: boolean) => {
   const root = await mkdtemp(join(tmpdir(), 'guide-video-r4-'));
   await cp(resolve(GUIDE_VIDEO_DIR), join(root, GUIDE_VIDEO_DIR), {
@@ -138,7 +141,10 @@ await test('block-r4 captions tell the branch ending after step 5', async () => 
   assert.doesNotMatch(lastScene, /Практика разработки/u);
 });
 
-/** The С4 legacy film: tracked manifest, captions, chapters and poster under video/block-r4legacy/, mp4 under the shared video dir. */
+/**
+ * The C4 legacy film: tracked manifest, captions, chapters and poster under video/block-r4legacy/,
+ * mp4 under the shared video dir.
+ */
 const r4legacyFixture = async (withVideo: boolean) => {
   const root = await mkdtemp(join(tmpdir(), 'guide-video-r4legacy-'));
   await cp(resolve(GUIDE_VIDEO_DIR), join(root, GUIDE_VIDEO_DIR), {

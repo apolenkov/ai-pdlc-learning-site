@@ -1,4 +1,4 @@
-// step: number in the film title ("Шаг N"); pageStep: the page step the chapter belongs to (null: the chapter has no step of its own, no button).
+// step: number in the film title ("Step N"); pageStep: the page step the chapter belongs to (null: the chapter has no step of its own, no button).
 export type Chapter = {
   n: number;
   title: string;
