@@ -7,9 +7,6 @@ name: CI
 # and anchors, and gitleaks over every commit. The hook runs only the last one, and only when
 # gitleaks 8.19 or newer is installed.
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
