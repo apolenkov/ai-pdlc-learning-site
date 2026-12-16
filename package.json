@@ -35,7 +35,7 @@
     "prelint": "npm run video:prepare",
     "pretest": "npm run video:prepare",
     "pretest:coverage": "npm run video:prepare",
-    "lint": "node --experimental-strip-types node_modules/eslint/bin/eslint.js --flag unstable_native_nodejs_ts_config --max-warnings 0 scripts \".lefthook/**/*.ts\" \"video/**/*.ts\" standards/sdlc-analysis-standard/checks \"docs/pages/sdlc-development/**/*.ts\" \"*.config.ts\" .dependency-cruiser.ts",
+    "lint": "ls-lint && node --experimental-strip-types node_modules/eslint/bin/eslint.js --flag unstable_native_nodejs_ts_config --max-warnings 0 \"**/*.{ts,tsx}\" scripts standards/sdlc-analysis-standard/checks",
     "format": "prettier --write \".lefthook/**/*.ts\" \"{scripts,standards/sdlc-analysis-standard/checks}/**/*.{ts,js,mjs,cjs}\" \"video/**/*.ts\" \"docs/pages/sdlc-development/**/*.ts\" \"*.config.ts\" .dependency-cruiser.ts",
     "spec:check": "npx --yes @fission-ai/openspec@2.3.0 validate --all --strict",
     "boundaries": "depcruise --config .dependency-cruiser.ts scripts docs/pages standards",

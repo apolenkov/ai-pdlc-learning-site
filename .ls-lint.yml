@@ -1,0 +1,37 @@
+ls:
+  .dir: kebab-case | regex:\.(github|lefthook) | regex:_shared|merge_request_templates | regex:[a-z-]+\.(test|fixtures)
+  .ts: kebab-case
+  .tsx: kebab-case
+  .mts: kebab-case
+  .js: kebab-case
+  .css: kebab-case
+  .html: kebab-case
+  .md: kebab-case | regex:[A-Z_-]+|Default|README\.en|landing-films-VOICE-PACK
+  .json: kebab-case | regex:(guides|examples)__[a-z0-9-]+|[B-I]|block-[0-9]+[bm]?-[A-Z](-take[0-9]+)?
+  .yaml: kebab-case
+  .yml: kebab-case
+  .txt: kebab-case | regex:LICENSE-(Inter|JetBrainsMono)-OFL
+  .tsv: kebab-case
+  .sh: kebab-case
+  .docx: kebab-case
+  .sha256: regex:MEDIA
+  .jpg: kebab-case
+  .png: kebab-case
+  .webp: kebab-case
+  .svg: kebab-case
+  .vtt: kebab-case
+  .srt: kebab-case
+  .woff2: kebab-case
+  .wav: kebab-case
+  .flac: kebab-case
+ignore:
+  # Git metadata, dependencies, build products and temporary worktrees.
+  - .git
+  - node_modules
+  - dist
+  - .cache
+  - coverage
+  - .worktrees
+  - .scratch
+  - output
+  - .stryker-tmp
