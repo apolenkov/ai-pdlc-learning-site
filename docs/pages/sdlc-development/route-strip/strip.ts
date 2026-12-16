@@ -1,6 +1,7 @@
 // The course route stays at the viewport edge while the site menu follows scroll direction.
 import routeSteps from '../guides/route-steps.json' with { type: 'json' };
 import { groupIcon } from './gears.ts';
+import { fallbackStep, startStep } from './intent.ts';
 import { GROUP_WORDS, asGroup, routeState, type Group, type RouteStep } from './model.ts';
 import { doneStages, readProgress, safeStorage } from './progress.ts';
 import {
@@ -105,13 +106,14 @@ export const renderStrip = (steps: RouteStep[], state: State, currentId: string 
       return `<li class="course-route__group course-route__group--${group}${state.group === group ? ' is-now' : ''}"><a class="course-route__word" href="index.html#course-map" title="${attr(routeGroup(GROUP_WORDS[group]))} — ${englishRoute() ? 'course map' : 'карта курса'}">${groupIcon(group)}<span class="course-route__group-name">${routeGroup(GROUP_WORDS[group])}</span><span class="course-route__range" aria-hidden="true">${range ?? ''}</span></a><ol class="course-route__steps">${items}</ol></li>`;
     })
     .join('');
-  // On the map with marks: continue from the first step not passed.
+  // On the map with marks: continue from the first step not passed. The intent map starts with i1.
+  const firstStep = startStep(steps);
   const next = current ? undefined : steps.find((step) => state.states[step.id] !== 'passed');
   const go =
     state.passedSeconds && next
       ? `${englishRoute() ? 'Continue:' : 'Продолжить:'} ${routeLabelFor(next)}`
-      : `${englishRoute() ? 'Start:' : 'Начните:'} ${routeLabelFor(steps[0]!)}`;
-  const target = state.passedSeconds && next ? next : steps[0]!;
+      : `${englishRoute() ? 'Start:' : 'Начните:'} ${routeLabelFor(firstStep)}`;
+  const target = state.passedSeconds && next ? next : firstStep;
   // Intent has no films of its own yet (manifest durations, as in analysis): a prep-only sum misleads, so the minutes stay hidden until the first intent manifest lands.
   const isIntentView = steps.some((step) => step.course === 'intent');
   const hasIntentFilms = steps.some((step) => step.course === 'intent' && step.seconds != null);
@@ -308,7 +310,7 @@ const bindViewing = (
     const moved = id !== previousId;
     const prevIndex = steps.findIndex((step) => step.id === previousId);
     const done = passed();
-    const current = steps[currentIndex] ?? steps.find((step) => !done.has(step.id)) ?? steps[0];
+    const current = steps[currentIndex] ?? fallbackStep(steps, done);
     const status = strip.querySelector<HTMLAnchorElement>('.course-route__status a');
     if (current && status) {
       status.href = current.href;

@@ -62,6 +62,19 @@ await test('on the map nothing is current and the strip invites to start with pr
   assert.match(html, /≈ \d+ мин роликов/u);
 });
 
+await test('on the intent map the strip starts with i1, not shared preparation', () => {
+  const intent = buildRoute(courseNames, {}, 'intent');
+  const html = renderStrip(intent, routeState(intent, null, new Set()), null);
+  assert.doesNotMatch(html, /aria-current/u);
+  assert.match(
+    html,
+    /<strong><a href="i1-effect\.html">Начните: Намерение и\u00a0план\u00a0· Шаг\u00a01\u00a0· Проблема и эффект<\/a><\/strong>/u,
+  );
+  assert.match(html, /course-route__edge--prev" href="p4-metarepository\.html"/u);
+  assert.match(html, /course-route__edge--next" href="i2-bounds\.html"/u);
+  assert.match(html, /class="course-route__current" href="i1-effect\.html"/u);
+});
+
 await test('no step renders as NaN or undefined, even without film minutes', () => {
   const bare = buildRoute(courseNames, {});
   for (const id of [null, '0', '4-legacy', 'delivery']) {
