@@ -136,8 +136,8 @@ await test('hovering a step that is not current never draws the current ring', a
   assert.ok(hover.length > 0, 'the strip dot has a hover rule');
   for (const [, selector, body] of hover) {
     // A hovered branch must remain distinct from the current step.
-    assert.doesNotMatch(body!, /border-color:\s*var\(--route-green\)/u, selector!);
-    assert.doesNotMatch(body!, /box-shadow/u, selector!);
+    assert.doesNotMatch(body!, /border-color:\s*var\(--route-green\)/u, selector);
+    assert.doesNotMatch(body!, /box-shadow/u, selector);
   }
 });
 
