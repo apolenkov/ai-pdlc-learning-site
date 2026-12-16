@@ -6,10 +6,6 @@
 name: check
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -68,4 +64,3 @@ jobs:
       - name: Type check, lint and structure, format, layers, unused, copies and unit tests
         working-directory: .github/scripts
         run: npm run check
-

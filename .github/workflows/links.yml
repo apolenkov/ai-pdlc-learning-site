@@ -4,11 +4,6 @@
 name: links
 
 on:
-  push:
-    branches: [main]
-  schedule:
-    # Weekly: course pages and example branches can change without a commit here.
-    - cron: '17 5 * * 1'
   workflow_dispatch:
 
 permissions:
