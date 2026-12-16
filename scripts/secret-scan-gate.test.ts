@@ -118,3 +118,12 @@ await test('push checks tracked names without a build, full checks include the s
   assert.deepEqual(check(fullSteps(undefined)), ['dist/site', '.']);
   assert.deepEqual(check(fullSteps('built')), ['built', '.']);
 });
+
+await test('pre-push forwards ref lines to both outgoing commit checks', () => {
+  assert.deepEqual(
+    gateSteps('o', 'u')
+      .filter((step) => step.refs)
+      .map((step) => step.argv[2]),
+    ['scripts/corp-guard.ts', 'scripts/pre-push-commitlint.ts'],
+  );
+});
