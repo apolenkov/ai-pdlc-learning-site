@@ -354,7 +354,7 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
 }
 
 /* Keep both navigation groups intact on the smallest phones. */
-@media (max-width: 360px) {
+@media (max-width: 480px) {
   body .site-topbar__identity { flex-shrink: 0; }
   body .site-catalog-return > span:not([aria-hidden]) {
     position: absolute; width: 1px; height: 1px; overflow: hidden;
