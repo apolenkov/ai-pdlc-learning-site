@@ -1,7 +1,5 @@
 # Шаг 2. Проверяем и согласуем: поздний старт
 
-[![check](https://github.com/apolenkov/ai-pdlc-learning-stage-2/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/apolenkov/ai-pdlc-learning-stage-2/actions/workflows/check.yml)
-
 **In English.** This is the late-start kit for step 2 of the course [AI PDLC Learning](https://github.com/apolenkov/ai-pdlc-learning), the main repository of the course. The course teaches analysts to turn a business request into reviewed requirements in Git, working alongside AI agents, and is taught in Russian.
 
 <details><summary>More in English</summary>

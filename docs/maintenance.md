@@ -17,9 +17,9 @@ scripts/check.ts   1  исходные сценарии и платежи по �
                       ветки шагов 1 и 2 в ai-pdlc-learning-stage-1
         |
         v
-GitHub Actions     check  при каждом push и PR в main и вручную: typecheck, lint,
-                   format:check, layers, unused, copies, тесты и проверки 1-3 -> значок в README
-                   links  раз в неделю и вручную: проверки 1-4, с --online
+GitHub Actions     check  вручную (workflow_dispatch): typecheck, lint,
+                   format:check, layers, unused, copies, тесты и проверки 1-3
+                   links  вручную (workflow_dispatch): проверки 1-4, с --online
 ```
 
 | Проверка                        | Что ловит                                                                                                                                           | Где                                                                                       |
@@ -50,11 +50,11 @@ npm ci --prefix scripts --ignore-scripts && npm run check --prefix scripts
 
 ## CI
 
-Проверки идут в двух workflow. [`check`](../.github/workflows/check.yml) при каждом push и PR в `main` и вручную запускает ровно `npm ci --prefix scripts --ignore-scripts && npm run check --prefix scripts`: проверку типов, lint (ESLint с деревом папок, ls-lint и лимит 12 `.ts`-файлов в папке), форматирования, слоёв, неиспользуемых файлов и экспортов, повторов, модульные тесты и проверку содержимого комплекта без сети. Его показывает значок в README. [`links`](../.github/workflows/links.yml) проверяет ссылки и разобранные ветки через сеть: раз в неделю и вручную. В значок он не входит и при push и PR не запускается, поэтому недоступная чужая страница не краснит PR и значок. Неудачный запуск по расписанию отмечается на последнем коммите `main`. Перед недельным запуском внешние ссылки проверяет `node scripts/check.ts --online` или ручной запуск `links`.
+Проверки идут в двух workflow вручную (`workflow_dispatch`). [`check`](../.github/workflows/check.yml) по ручному запуску (`gh workflow run check.yml`) запускает ровно `npm ci --prefix scripts --ignore-scripts && npm run check --prefix scripts`: проверку типов, lint (ESLint с деревом папок, ls-lint и лимит 12 `.ts`-файлов в папке), форматирования, слоёв, неиспользуемых файлов и экспортов, повторов, модульные тесты и проверку содержимого комплекта без сети. [`links`](../.github/workflows/links.yml) по ручному запуску (`gh workflow run links.yml`) проверяет ссылки и разобранные ветки через сеть. На push и PR не запускаются оба workflow; `links` отделён от `check`, чтобы недоступная чужая страница не роняла `check`. Перед запуском `links` внешние ссылки можно проверить командой `node scripts/check.ts --online`.
 
 Если `check` зелёный, а `links` красный, значит, изменились чужие ветки или страницы курса либо правка добавила битую внешнюю ссылку. SHA прочитанных веток есть в выводе задания.
 
-GitHub отключает расписание публичного репозитория после 60 дней без активности. Включите его снова кнопкой **Enable workflow** на вкладке Actions или командой `gh workflow enable links.yml`.
+Запустить workflow можно командой `gh workflow run check.yml` или `gh workflow run links.yml`, а также на вкладке Actions кнопкой **Run workflow**.
 
 ## Навыки OpenSpec
 

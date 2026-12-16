@@ -46,7 +46,7 @@ export const realNet: Net = {
   get: (url: string): Promise<NetResponse> => getWithRetry(url, 1),
   heads: async (repoUrl: string, branches: string[]): Promise<Map<string, string>> => {
     // No credential prompt: a missing or private repository fails at once instead of waiting for input.
-    // One retry: a network blip should not turn the weekly run red.
+    // One retry: a network blip should not turn the manual run red.
     const args = [
       "ls-remote",
       "--heads",
