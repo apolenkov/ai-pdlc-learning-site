@@ -127,6 +127,7 @@ try {
     [
       '--headless=new',
       '--disable-gpu',
+      '--use-mock-keychain',
       '--allow-file-access-from-files',
       '--no-first-run',
       '--dump-dom',
