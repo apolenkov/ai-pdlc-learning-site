@@ -25,7 +25,7 @@
     "copies": "jscpd --format typescript --min-lines 8 --min-tokens 30 --threshold 0 --reporters console src scripts test e2e",
     "test:runtime": "tsx --test test/calculator.test.ts test/calculator-form.test.ts",
     "test:contract": "tsx --test test/repository-contract.test.ts test/scripts.test.ts test/build.test.ts",
-    "test": "tsx --test test/*.test.ts",
+    "test": "node --import tsx --test --experimental-test-coverage --test-coverage-lines=94 --test-coverage-branches=91 --test-coverage-functions=98 --test-coverage-include='src/**/*.ts' --test-coverage-exclude='**/*.test.ts' --test-coverage-exclude='**/*.check.ts' test/*.test.ts",
     "test:e2e": "playwright test",
     "validate:links": "lychee --config lychee.toml .",
     "privacy:scan": "tsx scripts/privacy-scan.ts",
