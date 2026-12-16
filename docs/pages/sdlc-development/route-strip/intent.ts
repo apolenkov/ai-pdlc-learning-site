@@ -3,6 +3,10 @@ import type { RouteStep } from './model.ts';
 const intentSteps = (steps: readonly RouteStep[]): RouteStep[] =>
   steps.filter((step) => step.course === 'intent');
 
+/** The intent course view uses its own course map; the analysis view keeps the shared map. */
+export const courseMapHref = (steps: readonly RouteStep[]): string =>
+  intentSteps(steps).length ? 'intent.html#course-map' : 'index.html#course-map';
+
 /** On the intent map the strip starts at step i1, not at shared preparation. */
 export const startStep = (steps: readonly RouteStep[]): RouteStep => {
   const intent = intentSteps(steps);

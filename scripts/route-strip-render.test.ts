@@ -75,6 +75,24 @@ await test('on the intent map the strip starts with i1, not shared preparation',
   assert.match(html, /class="course-route__current" href="i1-effect\.html"/u);
 });
 
+await test('on the intent course the strip group links lead to the intent course map', () => {
+  const intent = buildRoute(courseNames, {}, 'intent');
+  for (const currentId of [null, 'i1', 'i4']) {
+    const html = renderStrip(intent, routeState(intent, currentId, new Set()), currentId);
+    assert.equal(
+      [...html.matchAll(/class="course-route__word" href="intent\.html#course-map"/gu)].length,
+      2,
+    );
+    assert.doesNotMatch(html, /index\.html#course-map/u);
+  }
+  const analysis = at('1');
+  assert.equal(
+    [...analysis.matchAll(/class="course-route__word" href="index\.html#course-map"/gu)].length,
+    3,
+  );
+  assert.doesNotMatch(analysis, /intent\.html#course-map/u);
+});
+
 await test('no step renders as NaN or undefined, even without film minutes', () => {
   const bare = buildRoute(courseNames, {});
   for (const id of [null, '0', '4-legacy', 'delivery']) {

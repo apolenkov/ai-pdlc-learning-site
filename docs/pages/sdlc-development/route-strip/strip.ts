@@ -1,7 +1,7 @@
 // The course route stays at the viewport edge while the site menu follows scroll direction.
 import routeSteps from '../guides/route-steps.json' with { type: 'json' };
 import { groupIcon } from './gears.ts';
-import { fallbackStep, startStep } from './intent.ts';
+import { courseMapHref, fallbackStep, startStep } from './intent.ts';
 import { GROUP_WORDS, asGroup, routeState, type Group, type RouteStep } from './model.ts';
 import { doneStages, readProgress, safeStorage } from './progress.ts';
 import {
@@ -74,6 +74,7 @@ const renderEdge = (steps: RouteStep[], position: RouteStep | undefined, offset:
 export const renderStrip = (steps: RouteStep[], state: State, currentId: string | null): string => {
   const current = steps.find((step) => step.id === currentId);
   const total = state.passedSeconds + state.leftSeconds;
+  const mapHref = courseMapHref(steps);
   const groups = GROUPS.filter((group) => steps.some((step) => step.group === group))
     .map((group) => {
       const members = steps.filter((step) => step.group === group);
@@ -103,10 +104,10 @@ export const renderStrip = (steps: RouteStep[], state: State, currentId: string 
           return `<li data-route-id="${step.id}" class="course-route__step is-${mark}${step.branchOf ? ' is-branch' : ''}${mark === 'ahead' && current && at < steps.indexOf(current) ? ' is-traversed' : ''}" style="--i:${at}"><a class="course-route__dot" href="${step.href}" data-title="${attr(title)}" title="${attr(title)}${spoken}" aria-label="${attr(title)}${spoken}"${mark === 'current' ? ' aria-current="step"' : ''}>${renderSymbol(step, checked)}<span class="course-route__sr">${attr(title)}${spoken}</span></a></li>`;
         })
         .join('');
-      return `<li class="course-route__group course-route__group--${group}${state.group === group ? ' is-now' : ''}"><a class="course-route__word" href="index.html#course-map" title="${attr(routeGroup(GROUP_WORDS[group]))} — ${englishRoute() ? 'course map' : 'карта курса'}">${groupIcon(group)}<span class="course-route__group-name">${routeGroup(GROUP_WORDS[group])}</span><span class="course-route__range" aria-hidden="true">${range ?? ''}</span></a><ol class="course-route__steps">${items}</ol></li>`;
+      return `<li class="course-route__group course-route__group--${group}${state.group === group ? ' is-now' : ''}"><a class="course-route__word" href="${mapHref}" title="${attr(routeGroup(GROUP_WORDS[group]))} — ${englishRoute() ? 'course map' : 'карта курса'}">${groupIcon(group)}<span class="course-route__group-name">${routeGroup(GROUP_WORDS[group])}</span><span class="course-route__range" aria-hidden="true">${range ?? ''}</span></a><ol class="course-route__steps">${items}</ol></li>`;
     })
     .join('');
-  // On the map with marks: continue from the first step not passed. The intent map starts with i1.
+  // On the map: continue from the first unpassed step; the intent map starts at i1.
   const firstStep = startStep(steps);
   const next = current ? undefined : steps.find((step) => state.states[step.id] !== 'passed');
   const go =
