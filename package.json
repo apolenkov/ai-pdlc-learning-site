@@ -36,7 +36,8 @@
     "prepare": "node scripts/install-hooks.ts"
   },
   "overrides": {
-    "tar": "^8.0.2"
+    "tar": "^8.0.2",
+    "deepmerge-ts": "8.0.2"
   },
   "devDependencies": {
     "@fission-ai/openspec": "2.3.0",
