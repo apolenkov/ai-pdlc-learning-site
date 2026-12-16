@@ -5,10 +5,20 @@ import fc from "fast-check";
 
 import { calculateLoan, type LoanInput } from "../src/calculator.ts";
 
-/** Textbook annuity formula, used only as an oracle on realistic inputs. */
+/** Textbook annuity formula: it loses digits at small rates and fails near zero. */
 function naivePayment({ principal, annualRate, months }: LoanInput): number {
   const r = annualRate / 100 / 12;
-  return r === 0 ? principal / months : (principal * r) / (1 - (1 + r) ** -months);
+  return (principal * r) / (1 - (1 + r) ** -months);
+}
+
+/**
+ * Oracle on realistic inputs: the principal equals the sum of discounted payments. Adding the
+ * discount factors has no subtraction, so a rate near zero keeps its digits, unlike 1 - (1 + r) ** -n.
+ */
+function discountedPayment({ principal, annualRate, months }: LoanInput): number {
+  const growth = 1 + annualRate / 100 / 12;
+  const factors = Array.from({ length: months }, (_, index) => growth ** -(index + 1));
+  return principal / factors.reduce((sum, factor) => sum + factor, 0);
 }
 
 const realisticLoan = fc.record({
@@ -77,10 +87,12 @@ references.forEach(([principal, annualRate, months, payment]) => {
 it("calculateLoan: платёж отличается от точного не больше чем на полрубля", () => {
   fc.assert(
     fc.property(realisticLoan, (input) => {
-      const exact = naivePayment(input);
+      const exact = discountedPayment(input);
       const { monthlyPayment } = calculateLoan(input);
       return Math.abs(monthlyPayment - exact) <= 0.5 + exact * 1e-12;
     }),
+    // The payment is 142 871 427.49985: an oracle that loses digits rounds it the other way.
+    { examples: [[{ principal: 999_999_990, annualRate: 0.03, months: 7 }]] },
   );
 });
 
