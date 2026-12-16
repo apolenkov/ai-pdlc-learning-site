@@ -21,7 +21,7 @@
     "layers": "depcruise --config .dependency-cruiser.ts src scripts test e2e",
     "unused": "knip --no-progress",
     "copies": "jscpd --format typescript --min-lines 8 --min-tokens 30 --threshold 0 --reporters console src scripts test e2e vite.config.ts playwright.config.ts eslint.config.ts prettier.config.ts .dependency-cruiser.ts knip.ts",
-    "test": "tsx --test test/*.test.ts",
+    "test": "node --import tsx --test --experimental-test-coverage --test-coverage-lines=96 --test-coverage-branches=93 --test-coverage-functions=98 --test-coverage-include='src/**/*.ts' --test-coverage-exclude='**/*.test.ts' --test-coverage-exclude='**/*.check.ts' test/*.test.ts",
     "test:unit": "tsx --test test/*.test.ts",
     "test:e2e": "playwright test",
     "validate:links": "lychee --config lychee.toml --root-dir \"$PWD\" .",
