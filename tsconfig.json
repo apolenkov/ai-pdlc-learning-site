@@ -4,9 +4,6 @@
     "lib": ["ES2024", "DOM", "DOM.Iterable"],
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    // Exception: dependency .d.ts files are not ours to fix; eslint-plugin-project-structure
-    // imports @typescript-eslint/utils/dist/ts-eslint, which NodeNext cannot resolve in its d.ts.
-    "skipLibCheck": true,
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,

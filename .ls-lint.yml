@@ -9,6 +9,7 @@ ls:
 ignore:
   # GitLab reads merge request templates only from this exact underscore path.
   - .gitlab/merge_request_templates
+  # Git metadata, dependencies and local outputs use names controlled by their tools.
   - node_modules
   - .git
   - dist
