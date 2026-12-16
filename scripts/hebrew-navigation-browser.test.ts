@@ -249,6 +249,7 @@ await test('all seven HE presentation speaker notes translate every dynamic fiel
       );
     }
     expectedNotes.push(values);
+    await page.keyboard.press('Escape');
   }
   assert.equal(expectedNotes.length, 7);
   process.stdout.write(
