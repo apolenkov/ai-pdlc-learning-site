@@ -1,6 +1,9 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    // Only Node tooling imports eslint-plugin-project-structure, whose declarations
+    // reference an internal @typescript-eslint/utils path that NodeNext cannot resolve.
+    "skipLibCheck": true,
     "types": ["node"]
   },
   "include": [

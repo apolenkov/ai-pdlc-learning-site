@@ -24,13 +24,42 @@ const folderStructure = createFolderStructure({
     { name: ".dependency-cruiser.ts" },
     { name: "knip.ts" },
     // Other root files and folders (docs, workflows, OpenSpec pointer) keep their own layout.
-    { name: "*" },
-    { name: "*", children: [] },
+    { name: ".agents", children: [] },
+    // Linked worktrees store their Git directory pointer in a root file.
+    { name: ".git" },
+    { name: ".gitattributes" },
+    { name: ".githooks", children: [] },
+    { name: ".github", children: [] },
+    { name: ".gitignore" },
+    { name: ".gitlab", children: [] },
+    { name: ".ls-lint.yml" },
+    { name: ".nvmrc" },
+    { name: ".prettierignore" },
+    { name: "AGENTS.md" },
+    { name: "CHANGELOG.md" },
+    { name: "CONTRIBUTING.md" },
+    { name: "DESIGN.en.md" },
+    { name: "DESIGN.md" },
+    { name: "LICENSE" },
+    { name: "README.md" },
+    { name: "REVIEW.md" },
+    { name: "SECURITY.md" },
+    { name: "ai", children: [] },
+    { name: "docs", children: [] },
+    { name: "index.html" },
+    { name: "lychee.toml" },
+    { name: "openspec", children: [] },
+    { name: "package-lock.json" },
+    { name: "package.json" },
+    { name: "styles.css" },
+    { name: "tsconfig.json" },
+    { name: "tsconfig.node.json" },
   ],
 });
 
 export default defineConfig(
   {
+    // Dependencies, tool caches and local outputs are generated outside the source tree.
     ignores: [
       "node_modules/**",
       "dist/**",
@@ -94,7 +123,7 @@ export default defineConfig(
         },
       ],
       "sonarjs/cognitive-complexity": ["error", 5],
-      "max-lines-per-function": ["error", { max: 30, skipBlankLines: true, skipComments: true }],
+      "max-lines-per-function": ["error", { max: 30 }],
       "max-depth": ["error", 2],
       "max-params": ["error", 3],
       "no-nested-ternary": "error",
