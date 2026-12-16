@@ -58,7 +58,7 @@ export const LANGUAGE_SWITCH_CSS = `
 }
 .language-switch a[aria-current="page"] { font-weight: 750; }
 
-@media (max-width: 40rem) {
+@media (min-width: 481px) and (max-width: 40rem) {
   html:not(:has(body[data-stage])):has(.site-topbar .site-page-actions .site-catalog-return) {
     --site-nav-reserve: 132px !important;
   }

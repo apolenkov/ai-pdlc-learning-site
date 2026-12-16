@@ -209,6 +209,40 @@ await test('the PDLC map opens each maturity map and keeps the existing course r
   assert.match(guideHome, /id="maturity-levels"/u);
 });
 
+await test('maturity maps label nearby practice honestly and name stages without their own lesson', async () => {
+  const plan = await planLearningSite();
+  const page = (path: string): string => {
+    const entry = plan.find((item) => item.path === `ru/${path}` && 'content' in item);
+    assert.ok(entry && 'content' in entry, `ru/${path}`);
+    return entry.content;
+  };
+  assert.match(
+    page('architecture-maturity-map.html'),
+    /href="\.\/guides\/s3-openspec\.html">Близкая практика: этап 02, анализ требований →<\/a>[\s\S]*<p class="stage-maturity__note">Своего урока у этапа пока нет\.<\/p>/u,
+  );
+  assert.match(
+    page('implementation-maturity-map.html'),
+    /href="\.\/guides\/d1-delivery\.html">Перейти к практикуму разработки →<\/a>/u,
+  );
+  assert.doesNotMatch(page('implementation-maturity-map.html'), /stage-maturity__note/u);
+  assert.match(
+    page('testing-maturity-map.html'),
+    /href="\.\/guides\/d1-delivery\.html">Близкая практика: этап 04, реализация →<\/a>[\s\S]*<p class="stage-maturity__note">Своего урока у этапа пока нет\.<\/p>/u,
+  );
+  for (const path of ['release-maturity-map.html', 'observation-maturity-map.html']) {
+    assert.doesNotMatch(
+      page(path),
+      /guides\/(?:s3-openspec|d1-delivery|p4-metarepository)\.html/u,
+      `${path}: no misleading practice link`,
+    );
+    assert.match(
+      page(path),
+      /<p class="stage-maturity__note">Своего урока у этапа пока нет\.<\/p>/u,
+      `${path}: names the missing lesson`,
+    );
+  }
+});
+
 await test('maturity maps retain working shared navigation in both course build modes', async () => {
   const original = process.env.COURSE_NAV;
   try {

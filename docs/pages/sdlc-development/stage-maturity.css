@@ -47,6 +47,10 @@ body {
   color: var(--color-muted, #5b625e);
   font-size: 1.05rem;
 }
+.stage-maturity__intro > .stage-maturity__note {
+  margin: 11px 0 0;
+  font-size: 0.93rem;
+}
 .maturity-kicker {
   margin: 0 0 8px;
   color: var(--color-forest, #216650);

@@ -46,6 +46,16 @@ await test('map viewing follows only the nearest intersecting card, survives pro
   assert.equal(f.writes(), 0);
 });
 
+await test('the intent map strip starts with i1 when no card is in view', (t) => {
+  const f = mountFixture(t, true, 0, { course: 'intent' });
+  f.fire('course-route:update');
+  assert.equal(f.status.href, 'i1-effect.html');
+  assert.equal(
+    f.status.textContent,
+    'Намерение и\u00a0план\u00a0· Шаг\u00a01\u00a0· Проблема и эффект',
+  );
+});
+
 await test('the strip pulses the step the reader just left and keeps the load relay to one run', (t) => {
   const f = mountFixture(t, true);
   assert.ok(f.strip.classList.contains('is-live'), 'the load relay starts with the mounted strip');

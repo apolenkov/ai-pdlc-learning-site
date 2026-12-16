@@ -62,6 +62,37 @@ await test('on the map nothing is current and the strip invites to start with pr
   assert.match(html, /≈ \d+ мин роликов/u);
 });
 
+await test('on the intent map the strip starts with i1, not shared preparation', () => {
+  const intent = buildRoute(courseNames, {}, 'intent');
+  const html = renderStrip(intent, routeState(intent, null, new Set()), null);
+  assert.doesNotMatch(html, /aria-current/u);
+  assert.match(
+    html,
+    /<strong><a href="i1-effect\.html">Начните: Намерение и\u00a0план\u00a0· Шаг\u00a01\u00a0· Проблема и эффект<\/a><\/strong>/u,
+  );
+  assert.match(html, /course-route__edge--prev" href="p4-metarepository\.html"/u);
+  assert.match(html, /course-route__edge--next" href="i2-bounds\.html"/u);
+  assert.match(html, /class="course-route__current" href="i1-effect\.html"/u);
+});
+
+await test('on the intent course the strip group links lead to the intent course map', () => {
+  const intent = buildRoute(courseNames, {}, 'intent');
+  for (const currentId of [null, 'i1', 'i4']) {
+    const html = renderStrip(intent, routeState(intent, currentId, new Set()), currentId);
+    assert.equal(
+      [...html.matchAll(/class="course-route__word" href="intent\.html#course-map"/gu)].length,
+      2,
+    );
+    assert.doesNotMatch(html, /index\.html#course-map/u);
+  }
+  const analysis = at('1');
+  assert.equal(
+    [...analysis.matchAll(/class="course-route__word" href="index\.html#course-map"/gu)].length,
+    3,
+  );
+  assert.doesNotMatch(analysis, /intent\.html#course-map/u);
+});
+
 await test('no step renders as NaN or undefined, even without film minutes', () => {
   const bare = buildRoute(courseNames, {});
   for (const id of [null, '0', '4-legacy', 'delivery']) {
@@ -163,4 +194,15 @@ await test('mobile route names the current step and links its actual neighbours,
       previous && next ? 0 : 1,
     );
   }
+});
+
+await test('on the intent map the strip continues the intent course, whatever the preparation progress', () => {
+  const intent = buildRoute(courseNames, { '0': 404.3 }, 'intent');
+  const prep = intent.filter((step) => step.course !== 'intent').map((step) => step.id);
+  const view = (done: string[]) =>
+    renderStrip(intent, routeState(intent, null, new Set(done)), null);
+  assert.match(view(prep.slice(0, 1)), /<strong><a href="i1-effect\.html">Начните: /u);
+  assert.match(view(prep), /<strong><a href="i1-effect\.html">Начните: /u);
+  assert.match(view(['i1']), /<strong><a href="i2-bounds\.html">Продолжить: /u);
+  assert.match(view([...prep, 'i1', 'i2']), /<strong><a href="i3-plan\.html">Продолжить: /u);
 });

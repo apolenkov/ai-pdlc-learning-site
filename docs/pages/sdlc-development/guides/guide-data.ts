@@ -12,6 +12,16 @@ import { hashAnchorId } from './guide-hash.ts';
 
 const publish = (html: string) => sanitizePublishedGuide(markGuideResourceLinks(html));
 
+/** Open every fold around the link target, and the folded preparation card when it is the target. */
+const openFolds = (target: Element): void => {
+  target.querySelector(':scope > .prep-panel')?.setAttribute('open', '');
+  let fold = target.closest('details');
+  while (fold) {
+    fold.open = true;
+    fold = fold.parentElement?.closest('details') ?? null;
+  }
+};
+
 (() => {
   if (document.body.dataset.stage === 'metarepo') {
     mountCopyButtons();
@@ -56,8 +66,13 @@ const publish = (html: string) => sanitizePublishedGuide(markGuideResourceLinks(
   // appear together with the rendered body, so the landing scroll happens here, after render.
   const hashId = hashAnchorId(location.hash);
   const target = hashId ? document.getElementById(hashId) : null;
-  // A stage of the folded Git map (#git-process-commit) opens its fold before the scroll.
-  for (let fold = target?.closest('details'); fold; fold = fold.parentElement?.closest('details'))
-    fold.open = true;
+  if (target) openFolds(target);
+  // A click on the same link again changes no hash, so the fold opens on the click itself.
+  main.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+    const linked = link && document.getElementById(hashAnchorId(link.hash));
+    if (linked) openFolds(linked);
+  });
   target?.scrollIntoView({ block: 'start' });
 })();

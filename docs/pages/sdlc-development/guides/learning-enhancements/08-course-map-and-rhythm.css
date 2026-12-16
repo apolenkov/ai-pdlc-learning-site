@@ -132,7 +132,7 @@
 /* Inline-code typography (renderer/inline-code.ts) and the two preparation paragraphs. */
 .nobr-flag { white-space: nowrap; }
 #guide-content code.code--tight { padding-right: 1px; }
-.card--prep > p + p { margin-top: 12px; }
+.prep-panel > p + p { margin-top: 12px; }
 
 /* Course map films (route-strip/preview.ts): a badge in the card corner, a faint muted loop behind the card text on hover. */
 .course-map__step.has-film { position: relative; }

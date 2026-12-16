@@ -60,8 +60,9 @@ await test('the novice link targets the preparation heading before access, goals
     assert.match(html, /<a href="#course-prereq">Перед началом ↓<\/a>/u);
     assert.match(
       html,
-      /<section class="card card--prep" id="course-prereq"><h2>Перед началом<\/h2><p>/u,
+      /<section class="card card--prep" id="course-prereq"><details class="prep-panel"><summary><h2>Перед началом<\/h2><\/summary><p>/u,
     );
+    assert.doesNotMatch(html, /<details class="prep-panel" open/u, 'preparation starts collapsed');
     const start = html.indexOf('id="course-prereq"');
     const checklist = html.indexOf('<summary>Что подготовить</summary>');
     assert.ok(checklist > start);

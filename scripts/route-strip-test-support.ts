@@ -160,7 +160,7 @@ export const mountFixture = (
   t: TestContext,
   onMap = false,
   initialY = 0,
-  options: { introduction?: boolean } = {},
+  options: { introduction?: boolean; course?: 'analysis' | 'intent' } = {},
 ) => {
   const elements = fixtureElements();
   const observers = fixtureObservers();
@@ -179,7 +179,12 @@ export const mountFixture = (
   for (const [name, value] of Object.entries(globals)) replaceGlobal(t, name, { value });
   replaceGlobal(t, 'scrollY', { get: () => scrollY });
   const doc = {
-    body: { dataset: onMap ? {} : { stage: '1' } },
+    body: {
+      dataset: {
+        ...(onMap ? {} : { stage: '1' }),
+        ...(options.course === 'intent' ? { course: 'intent' } : {}),
+      },
+    },
     documentElement: elements.root,
     activeElement: null as unknown,
     createElement: (tag: string) =>
