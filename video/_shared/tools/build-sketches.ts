@@ -80,6 +80,7 @@ function sheet(file: string) {
       [
         '--headless=new',
         '--disable-gpu',
+        '--use-mock-keychain',
         '--hide-scrollbars',
         '--window-size=1920,1080',
         `--screenshot=${dir}/${file}`,
