@@ -15,7 +15,7 @@
     "layers": "depcruise --config .dependency-cruiser.ts check.ts check.test.ts check-folder-files.ts check check.test",
     "unused": "knip --no-progress",
     "copies": "jscpd --format typescript --min-lines 8 --min-tokens 30 --threshold 0 --reporters console check.ts check.test.ts check-folder-files.ts check check.test",
-    "test:unit": "node --test check.test.ts",
+    "test:unit": "node --test --experimental-test-coverage --test-coverage-lines=91 --test-coverage-branches=89 --test-coverage-functions=88 --test-coverage-include='check.ts' --test-coverage-include='check/*.ts' --test-coverage-exclude='**/*.test.ts' --test-coverage-exclude='**/*.check.ts' check.test.ts",
     "test:content": "node check.ts",
     "test": "npm run typecheck && npm run lint && npm run format:check && npm run layers && npm run unused && npm run copies && npm run test:unit && npm run test:content",
     "check": "npm test"
