@@ -1,19 +1,15 @@
 # Шаг 3. Изменение в OpenSpec: самостоятельный старт
 
-[![CI](https://github.com/apolenkov/ai-pdlc-learning-stage-3/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/apolenkov/ai-pdlc-learning-stage-3/actions/workflows/ci.yml)
-
 > **In English.** Step 3 of AI PDLC Learning, a Russian course on spec-driven work with AI: a TypeScript loan calculator and its OpenSpec baseline. Overview, design decisions and checks: [README.en.md](README.en.md).
 
 Готовый репозиторий с приложением, baseline spec, обращением, шаблоном intent и разобранным примером для самостоятельного старта шага 3. В маршруте курса это обязательный шаг после шага 2 «Проверяем и согласуем» и перед шагом 4.
 
 ![Калькулятор и OpenSpec](https://github.com/apolenkov/ai-pdlc-learning-stage-3/releases/download/c1338-demo-2026-12-10/ai-pdlc-learning-stage-3-demo.gif)
 
-| | |
-| --- | --- |
-| Шаг курса | [Шаг 3. Изменение в OpenSpec](https://apolenkov.github.io/ai-pdlc-learning-site/guides/s3-openspec.html) |
-| Вход | Два варианта: продолжение в прежнем checkout stage-1 после шага 2 (по странице шага 3) или самостоятельный старт из этого репозитория: готовое приложение, baseline spec, [обращение и ответы](request-and-answers.md), [шаблон intent](intent-template.md) и [разобранный пример](examples/clear-calculation-result.md). Рабочий intent вы создаёте сами |
-| Действие | Вручную подготовить активный Change `add-reset-and-years-term` в OpenSpec и отправить его на review; код и runtime-тесты не меняются, Apply не выполняется |
-| Результат | MR/PR с Change из ветки `course/your_login/stage-3-reset-years` в `course/your_login/stage-3-base` вашего fork, одобренный владельцем продукта |
+- **Шаг курса:** [Шаг 3. Изменение в OpenSpec](https://apolenkov.github.io/ai-pdlc-learning-site/guides/s3-openspec.html).
+- **Вход:** два варианта: продолжение в прежнем checkout stage-1 после шага 2 (по странице шага 3) или самостоятельный старт из этого репозитория: готовое приложение, baseline spec, [обращение и ответы](request-and-answers.md), [шаблон intent](intent-template.md) и [разобранный пример](examples/clear-calculation-result.md). Рабочий intent вы создаёте сами.
+- **Действие:** вручную подготовить активный Change `add-reset-and-years-term` в OpenSpec и отправить его на review; код и runtime-тесты не меняются, Apply не выполняется.
+- **Результат:** MR/PR с Change из ветки `course/your_login/stage-3-reset-years` в `course/your_login/stage-3-base` вашего fork, одобренный владельцем продукта.
 
 **С чего начать.** На GitHub нажмите **Fork**. Если вы работаете в GitLab, создайте проект через **New project → Import project → Repository by URL** и вставьте адрес `https://github.com/apolenkov/ai-pdlc-learning-stage-3.git`.
 
