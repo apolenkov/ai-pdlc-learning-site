@@ -85,6 +85,15 @@ export default defineConfig(
       "no-continue": "error",
       "no-labels": "error",
       // Small functions with simple branching.
+      // Use "allow-cyrillic: <reason>" only when quoting Russian text matched by the code.
+      "sonarjs/comment-regex": [
+        "error",
+        {
+          regularExpression: "^(?!.*allow-cyrillic: \\S)[\\s\\S]*[\\u0400-\\u04FF]",
+          message:
+            "Comments must be in English; Cyrillic is allowed only with an allow-cyrillic reason.",
+        },
+      ],
       "sonarjs/cognitive-complexity": ["error", 5],
       "max-lines-per-function": ["error", { max: 30, skipBlankLines: true, skipComments: true }],
       "max-depth": ["error", 2],
