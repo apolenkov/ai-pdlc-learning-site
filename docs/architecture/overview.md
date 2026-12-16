@@ -1,7 +1,7 @@
 # Architecture overview
 
 This repository is the product meta repository for steps 4 and 5 of the
-[AI PDLC Learning](https://apolenkov.github.io/ai-pdlc-learning/) course. A
+[AI PDLC Learning](https://apolenkov.github.io/ai-pdlc-learning-site/) course. A
 learner works on requirements in an OpenSpec Store; the service code is a
 read-only snapshot beside it. The TypeScript in [`scripts/`](../../scripts)
 has one job. It hands the learner a base that is provably the planning work and

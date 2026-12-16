@@ -1,7 +1,7 @@
 # Steps 4–5: product meta repository and OpenSpec Store
 
 This repository covers steps 4 and 5 of a course on requirements work with AI
-agents ([course site](https://apolenkov.github.io/ai-pdlc-learning/) with a
+agents ([course site](https://apolenkov.github.io/ai-pdlc-learning-site/) with a
 language switch: English, Russian, Hebrew). The exercise and the learner
 instructions in this repository are in Russian ([README.md](README.md)); this
 page is an English overview.

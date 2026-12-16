@@ -6,7 +6,7 @@
 Метарепозиторий продукта с OpenSpec Store: аналитик в личном fork готовит Change по запросу лимита суммы кредита. Это шаги 4–5 маршрута курса, после шага 3 «Изменение в OpenSpec»; реализация кода сюда не входит.
 
 > **For engineers.** This is the product meta repository for steps 4–5 of the
-> [AI PDLC Learning](https://apolenkov.github.io/ai-pdlc-learning/) course: an
+> [AI PDLC Learning](https://apolenkov.github.io/ai-pdlc-learning-site/) course: an
 > analyst proposes an OpenSpec Change here, while the service code stays a
 > read-only snapshot. The TypeScript scripts in [`scripts/`](scripts) prepare a
 > learner's personal base and fail closed: every imported requirement file is
@@ -30,7 +30,7 @@
 
 |           |                                                                                                                                                                                                                                                                                                                                                            |
 | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Шаг курса | [Шаг 4. Команда продукта](https://apolenkov.github.io/ai-pdlc-learning/guides/s4-team.html) и [шаг 5. Контекст продукта](https://apolenkov.github.io/ai-pdlc-learning/guides/s4-product.html)                                                                                                                                                              |
+| Шаг курса | [Шаг 4. Команда продукта](https://apolenkov.github.io/ai-pdlc-learning-site/guides/s4-team.html) и [шаг 5. Контекст продукта](https://apolenkov.github.io/ai-pdlc-learning-site/guides/s4-product.html)                                                                                                                                                              |
 | Вход      | учебная база — ветка `course/<LOGIN>/stage-4-import-base`, которую готовит организатор; без организатора — опубликованная `course/example/stage-4-import-base-openspec-230-r2` из этого репозитория: вы получаете её из своего fork, сверяете SHA с исходным репозиторием курса и сами создаёте из неё личную базу `course/your_login/stage-4-import-base` |
 | Действие  | в личной ветке от базы аналитик готовит Change в `openspec/`, сверяясь с read-only снимками в `.workspace/`                                                                                                                                                                                                                                                |
 | Результат | PR с Change в своём fork метарепозитория, одобренный владельцем продукта; архитектор приглашён через @, потому что изменение затрагивает интеграцию с системой банка                                                                                                                                                                                       |
