@@ -46,7 +46,6 @@ import { addSocialPreview } from './social-preview.ts';
 import { addHebrewRoutes } from './i18n/hebrew/routes.ts';
 import { addBilingualRoutes } from './bilingual-routes.ts';
 
-// Stryker disable all: mutation:guard mutates only the region that "Stryker restore all" opens below.
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = 'docs/pages/sdlc-development';
 const GUIDES = `${SOURCE}/guides`;
@@ -132,7 +131,6 @@ const allowNavigationHandlers = (html: string): string => {
   const hashes = [NAV_ESCAPE_HANDLER, MORE_TOGGLE_HANDLER]
     .map((handler) => `'sha256-${createHash('sha256').update(handler).digest('base64')}'`)
     .join(' ');
-  // Stryker restore all: the CSP handler rewrite, the motion bundle and the output guard.
   return html.replace(
     /(<meta\s+http-equiv="Content-Security-Policy"\s+content=")([^"]+)(")/iu,
     (_match, start: string, policy: string, end: string) =>
@@ -182,16 +180,13 @@ const contains = (base: string, target: string): boolean => {
 /** Resolve existing parents while preserving suffixes that have not been created yet. */
 const physicalPath = async (candidate: string): Promise<string> => {
   let parent = resolve(candidate);
-  // Stryker disable next-line ArrayDeclaration: an extra leading segment only lengthens the physical target; the layered symlink checks decide
   const suffix: string[] = [];
   for (;;) {
     try {
       return resolve(await realpath(parent), ...suffix);
     } catch (error) {
-      // Stryker disable next-line ConditionalExpression,LogicalOperator: assertNoOutputSymlinks already rejects every non-ENOENT failure before this layer
       if (!(error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT'))
         throw error;
-      // Stryker disable next-line ConditionalExpression: dangling links are rejected earlier by assertNoOutputSymlinks
       if ((await lstat(parent).catch(() => undefined))?.isSymbolicLink()) throw error;
       suffix.unshift(relative(dirname(parent), parent));
       parent = dirname(parent);
@@ -202,15 +197,12 @@ const physicalPath = async (candidate: string): Promise<string> => {
 const assertNoOutputSymlinks = async (target: string, boundary: string): Promise<void> => {
   for (let component = target; component !== boundary; component = dirname(component)) {
     if (
-      // Stryker disable BlockStatement,ConditionalExpression: a non-ENOENT failure resurfaces in physicalPath
       (
         await lstat(component).catch((error: NodeJS.ErrnoException) => {
           if (error.code !== 'ENOENT') throw error;
           return undefined;
         })
-      )
-        // Stryker restore BlockStatement,ConditionalExpression
-        ?.isSymbolicLink()
+      )?.isSymbolicLink()
     )
       throw new Error('Refusing output with a symlink component');
   }
@@ -239,13 +231,10 @@ export const assertSafeOutputDir = async (
     base === temp
       ? await realpath(temp)
       : resolve(await realpath(rootDir), relative(rootDir, base));
-  // Stryker disable next-line ConditionalExpression: defence in depth after the symlink walk; only a race between the checks reaches it
   if (!contains(physicalBase, physicalTarget))
-    // Stryker disable next-line StringLiteral: unreachable message of the same defence in depth
     throw new Error('Refusing output outside its allowed physical directory');
   return target;
 };
-// Stryker disable all: end of the mutation:guard region.
 
 const missing = (path: string, error: unknown): unknown =>
   error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT'

@@ -1,4 +1,5 @@
 ls:
+  # Keep GitHub and Lefthook discovery paths, shared video assets, GitLab templates and test companion directories.
   .dir: kebab-case | regex:\.(github|lefthook) | regex:_shared|merge_request_templates | regex:[a-z-]+\.(test|fixtures)
   .ts: kebab-case
   .tsx: kebab-case
@@ -6,14 +7,18 @@ ls:
   .js: kebab-case
   .css: kebab-case
   .html: kebab-case
+  # Preserve conventional repository documents, GitLab Default templates, translated READMEs and the named voice pack.
   .md: kebab-case | regex:[A-Z_-]+|Default|README\.en|landing-films-VOICE-PACK
+  # Asset lookups use flattened guide paths, letter identifiers and case-sensitive film take names.
   .json: kebab-case | regex:(guides|examples)__[a-z0-9-]+|[B-I]|block-[0-9]+[bm]?-[A-Z](-take[0-9]+)?
   .yaml: kebab-case
   .yml: kebab-case
+  # Keep each bundled font family identifiable in its Open Font License filename.
   .txt: kebab-case | regex:LICENSE-(Inter|JetBrainsMono)-OFL
   .tsv: kebab-case
   .sh: kebab-case
   .docx: kebab-case
+  # Release verification reads the fixed MEDIA.sha256 manifest name.
   .sha256: regex:MEDIA
   .jpg: kebab-case
   .png: kebab-case

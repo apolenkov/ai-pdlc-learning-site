@@ -1,3 +1,4 @@
+import steps from '../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
 import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -303,4 +304,20 @@ await test('map titles break after a nonbreaking hyphen, never inside the word',
     assert.doesNotMatch(map, /<h4>[^]*?Мета\u2011репозиторий/u);
   }
   assert.equal(source.guides['0']!.title, 'Мета\u2011репозиторий продукта');
+});
+
+await test('the published route and intent map match the sources, including release gating', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { readIntentPageSource, renderRouteSteps, ROUTE_STEPS } = await import('./course-map.ts');
+  const root = join(import.meta.dirname, '..');
+  const course = await readCourseNames();
+  const published = await readFile(join(root, ROUTE_STEPS), 'utf8');
+  assert.equal(await renderRouteSteps(course), published);
+  const hidden = await renderRouteSteps(course, root, false);
+  assert.notEqual(hidden, published);
+  assert.deepEqual(
+    JSON.parse(hidden),
+    steps.map((step) => (step.course === 'intent' ? { ...step, seconds: null } : step)),
+  );
+  assert.ok((await readIntentPageSource()).includes(await renderCourseMap(course, root, 'intent')));
 });

@@ -22,6 +22,15 @@ const parseYaml = (source: string, name: string): ReturnType<typeof parseDocumen
   return document;
 };
 
+const serviceIds = (declaredIds: unknown[]): Set<string> => {
+  if (!declaredIds.every((id): id is string => typeof id === 'string' && id.length > 0)) {
+    throw new Error('product.yaml services must contain non-empty service IDs');
+  }
+  const expectedIds = new Set(declaredIds);
+  if (expectedIds.size !== declaredIds.length) throw new Error('product.yaml services must not contain duplicate IDs');
+  return expectedIds;
+};
+
 const validateServices = async (): Promise<void> => {
   const product = parseYaml(await readFile(file('product.yaml'), 'utf8'), 'product.yaml').contents;
   const lock = parseYaml(await readFile(file('services.lock.yaml'), 'utf8'), 'services.lock.yaml').contents;
@@ -34,12 +43,7 @@ const validateServices = async (): Promise<void> => {
     throw new Error('product.yaml must declare a classification and service list; services.lock.yaml must declare service rows');
   }
 
-  const declaredIds = declared.items.map((item) => isScalar(item) ? item.value : undefined);
-  if (declaredIds.some((id) => typeof id !== 'string' || id.length === 0)) {
-    throw new Error('product.yaml services must contain non-empty service IDs');
-  }
-  const expectedIds = new Set(declaredIds as string[]);
-  if (expectedIds.size !== declaredIds.length) throw new Error('product.yaml services must not contain duplicate IDs');
+  const expectedIds = serviceIds(declared.items.map((item) => isScalar(item) ? item.value : undefined));
 
   const lockedIds = new Set<string>();
   for (const item of services.items) {

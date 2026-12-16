@@ -2,6 +2,7 @@
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "resolveJsonModule": true,
+    // framer-motion declarations reference HTMLWebViewElement, absent from the DOM library (TS2552).
     "skipLibCheck": true,
     "lib": [
       "ES2022",

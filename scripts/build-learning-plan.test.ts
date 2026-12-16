@@ -2,12 +2,18 @@ import assert from 'node:assert/strict';
 import { access } from 'node:fs/promises';
 import test from 'node:test';
 
+import { SITE_FILE_LIST } from './site-file-list.ts';
+import { retiredPageRedirects } from './pages-route-manifest.ts';
 import { planLearningSite } from './build-learning-pages.ts';
 
 const plan = await planLearningSite();
 
 await test('the site plan lists each output path once and needs no output directory', () => {
   const paths = plan.map((entry) => entry.path);
+  assert.deepEqual(
+    paths.sort(),
+    [...SITE_FILE_LIST, ...retiredPageRedirects.map((entry) => entry.outputPath)].sort(),
+  );
   assert.equal(new Set(paths).size, paths.length);
   for (const required of [
     'index.html',
@@ -106,4 +112,69 @@ await test('preparation guide four ships from Markdown with adjacent steps and t
     ).pathname,
     '/ai-pdlc-learning-site/ru/guides/p4-metarepository.html',
   );
+});
+
+await test('redirects preserve fragments unless the destination selects one', async () => {
+  const { redirectStub, retiredPages } = await import('./build-learning-pages.ts');
+  const moved = redirectStub('../guide.html');
+  assert.ok(moved.includes('content="0;url=../guide.html"'));
+  assert.ok(moved.includes('location.replace("../guide.html" + location.hash)'));
+  assert.ok(moved.includes('Страница переехала: <a href="../guide.html">открыть новый адрес</a>.'));
+  assert.ok(moved.includes('<title>Страница переехала · AI PDLC Learning</title>'));
+  const retired = redirectStub('./#start', 'Home');
+  assert.ok(retired.includes('location.replace("./#start")'));
+  assert.ok(retired.includes('Этого раздела больше нет: <a href="./#start">Home</a>.'));
+  assert.ok(retired.includes('<title>Раздел убран · AI PDLC Learning</title>'));
+  for (const [, html] of retiredPages('public')) assert.ok(html.includes('Раздел убран'));
+});
+
+const contentOf = (path: string): string => {
+  const entry = plan.find((item) => item.path === path);
+  assert.ok(entry && 'content' in entry, path);
+  return entry.content;
+};
+
+await test('published examples keep their own language and relative asset depth', () => {
+  for (const locale of ['ru', 'en']) {
+    const page = contentOf(`${locale}/guides/examples/intent-plan/strong-intent.html`);
+    assert.ok(page.includes('href="../../metarepository.css"'));
+    assert.ok(page.includes('href="../../../favicon.svg"'));
+    assert.ok(
+      page.includes(locale === 'en' ? '<h1>Strong Intent:' : '<h1>Сильная запись намерения:'),
+    );
+  }
+});
+
+await test('the English download contains the complete ordered Markdown source', async () => {
+  const { readFile, readdir } = await import('node:fs/promises');
+  const guides = new URL('../docs/pages/sdlc-development/guides/', import.meta.url);
+  const parts = new URL('metarepository-en/', guides);
+  let expected = await readFile(new URL('metarepository.en.md', guides), 'utf8');
+  for (const file of (await readdir(parts)).sort())
+    if (file.endsWith('.md')) expected += await readFile(new URL(file, parts), 'utf8');
+  assert.equal(contentOf('en/guides/metarepository.md'), expected);
+});
+
+await test('styles, previews and comparison markup reach their intended pages', async () => {
+  const { LEARNING_ENHANCEMENT_PARTS } = await import('./learning-enhancements-css.ts');
+  assert.deepEqual(
+    contentOf('guides/learning-enhancements.css').split('\n'),
+    LEARNING_ENHANCEMENT_PARTS.map((part) => `@import url("./learning-enhancements/${part}");`),
+  );
+  assert.ok(
+    contentOf('ru/analytics-process-sdd.html').includes(
+      '<link rel="stylesheet" href="analytics-process-sdd.css">\n',
+    ),
+  );
+  assert.ok(!contentOf('ru/roles.html').includes('analytics-process-sdd.css'));
+  assert.ok(
+    contentOf('ru/guides/index.html').includes('<table aria-labelledby="comparison-title">'),
+  );
+  assert.ok(contentOf('ru/guides/index.html').includes('href="../favicon.svg"'));
+  assert.ok(contentOf('ru/guides/p4-metarepository.html').includes('href="../favicon.svg"'));
+  assert.ok(contentOf('ru/testing-maturity-map.html').includes('href="./favicon.svg"'));
+  for (const path of ['landing.js', 'og-cover.png', 'og-cover-en.png']) {
+    const entry = plan.find((item) => item.path === path);
+    assert.ok(entry && 'from' in entry && entry.from.endsWith('/' + path), path);
+  }
 });

@@ -8,12 +8,24 @@
   "coverageAnalysis": "off",
   "concurrency": 1,
   "timeoutMS": 5000,
+  "thresholds_comment": "Full route generation scored 77.15%. Keep the 70% floor within the measured score. The 75/85 bands only color the report.",
   "thresholds": {
     "high": 85,
     "low": 75,
     "break": 70
   },
-  "ignorePatterns": ["dist", "output", ".cache", ".scratch", ".worktrees", "video", "reports"],
+  "ignorePatterns_comment": "Keep film code and manifests available to tests. Skip large media, generated output, caches, reports and nested checkouts.",
+  "ignorePatterns": [
+    "dist",
+    "output",
+    ".cache",
+    ".scratch",
+    ".worktrees",
+    "video/**/*.mp4",
+    "video/**/*.wav",
+    "video/**/*.flac",
+    "reports"
+  ],
   "reporters": ["clear-text"],
   "cleanTempDir": true
 }

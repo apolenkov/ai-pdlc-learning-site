@@ -28,3 +28,28 @@ await test('build refuses a symlinked output parent before deleting external fil
   );
   assert.equal(await readFile(marker, 'utf8'), 'synthetic external content');
 });
+
+await test('the alternate navigation build replaces stale files and emits a local redirect', async (t) => {
+  const cache = join(ROOT, '.cache');
+  await mkdir(cache, { recursive: true });
+  const sandbox = await mkdtemp(join(cache, 'output-build-'));
+  const previous = process.env.COURSE_NAV;
+  t.after(async () => {
+    if (previous === undefined) delete process.env.COURSE_NAV;
+    else process.env.COURSE_NAV = previous;
+    await rm(sandbox, { recursive: true, force: true });
+  });
+  process.env.COURSE_NAV = 'customdev';
+  const output = join(sandbox, 'nested', 'site');
+  await buildLearningSite(output);
+  const home = await readFile(join(output, 'index.html'), 'utf8');
+  assert.ok(home.includes('location.replace("guides/index.html" + location.hash)'));
+  const stale = join(output, 'stale');
+  await writeFile(stale, 'stale');
+  await buildLearningSite(output);
+  await assert.rejects(readFile(stale), { code: 'ENOENT' });
+  assert.deepEqual(
+    await readFile(join(output, 'site-nav.css')),
+    await readFile(join(ROOT, 'docs/pages/sdlc-development/site-nav.css')),
+  );
+});
