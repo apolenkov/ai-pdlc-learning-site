@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/apolenkov/ai-pdlc-learning-stage-4-code/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/apolenkov/ai-pdlc-learning-stage-4-code/actions/workflows/ci.yml)
 
-Сервисный репозиторий курса [AI PDLC Learning](https://apolenkov.github.io/ai-pdlc-learning/): код и тесты кредитного калькулятора. Требования к нему хранятся отдельно, в OpenSpec Store соседнего репозитория [`ai-pdlc-learning-stage-4-requirements`](https://github.com/apolenkov/ai-pdlc-learning-stage-4-requirements). Здесь разработчик реализует принятый Change и подтверждает результат проверками.
+Сервисный репозиторий курса [AI PDLC Learning](https://apolenkov.github.io/ai-pdlc-learning-site/): код и тесты кредитного калькулятора. Требования к нему хранятся отдельно, в OpenSpec Store соседнего репозитория [`ai-pdlc-learning-stage-4-requirements`](https://github.com/apolenkov/ai-pdlc-learning-stage-4-requirements). Здесь разработчик реализует принятый Change и подтверждает результат проверками.
 
 > **In English.** A teaching template from the AI PDLC Learning course: a small TypeScript and Vite loan calculator whose requirements live in a separate OpenSpec store. This repository holds only the code, the tests and the CI gate; course participants implement an accepted change here. Worth a look: an annuity formula built on `expm1` and `log1p`, checked against independently computed reference values and fast-check properties; form tests on the real page; a Content Security Policy that blocks network access in the built page, confirmed by a Playwright test in real Chrome; one `check:code` gate shared by CI and the pre-push hook. Design decisions are in [DESIGN.en.md](DESIGN.en.md); the Russian original is [DESIGN.md](DESIGN.md).
 
@@ -79,7 +79,7 @@ npm run test:e2e     # собранная страница в установле
 
 |  |  |
 | --- | --- |
-| Шаг курса | [Практикум разработки](https://apolenkov.github.io/ai-pdlc-learning/guides/d1-delivery.html) |
+| Шаг курса | [Практикум разработки](https://apolenkov.github.io/ai-pdlc-learning-site/guides/d1-delivery.html) |
 | Вход | Принятые требования и tasks в соседнем метарепозитории `ai-pdlc-learning-stage-4-requirements` (Store `sdd-credit-calculator-product-meta`) и выданный `SERVICE_SHA` |
 | Действие | Разработчик в личной ветке реализует принятый Change в `src/` и тестах; требования меняются только в метарепозитории |
 | Результат | Два запроса в `main` ваших fork: код и тесты — в fork кода, статусы задач — в fork требований; в запросе кода — результат `npm run check` и SHA планирования, начального и итогового кода |
