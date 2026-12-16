@@ -80,7 +80,11 @@ await test('a terminal caption is cut at a word boundary, never inside a name or
 await test('the preparation card is marked, so its two paragraphs get spacing', async () => {
   for (const id of GUIDE_IDS) {
     const html = await renderGuide(id);
-    assert.match(html, /<section class="card card--prep[^"]*"[^>]*><h2>Перед началом<\/h2>/u, id);
+    assert.match(
+      html,
+      /<section class="card card--prep[^"]*"[^>]*><details class="prep-panel"><summary><h2>Перед началом<\/h2><\/summary>/u,
+      id,
+    );
   }
 });
 
@@ -204,7 +208,7 @@ await test('the inline-code and preparation rules ship with the stylesheet', asy
   const css = await readFile(ENHANCEMENTS, 'utf8');
   assert.match(css, /\.nobr-flag\s*\{\s*white-space:\s*nowrap/u);
   assert.match(css, /code\.code--tight\s*\{\s*padding-right:/u);
-  assert.match(css, /\.card--prep > p \+ p\s*\{\s*margin-top:/u);
+  assert.match(css, /\.prep-panel > p \+ p\s*\{\s*margin-top:/u);
 });
 
 await test('the long-example label keeps its number and noun together', async () => {

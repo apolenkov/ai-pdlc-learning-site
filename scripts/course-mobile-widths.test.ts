@@ -103,7 +103,7 @@ const trackResourceFailures = (page: Page): string[] => {
 const assertNoviceLinkOpensPreparation = async (page: Page): Promise<void> => {
   await page.click('.level-choice details:first-child > summary');
   await page.click('.level-choice a[href="#course-prereq"]');
-  const heading = await page.waitForSelector('section.card--prep:target > h2:first-child', {
+  const heading = await page.waitForSelector('section.card--prep:target .prep-panel > summary', {
     visible: true,
   });
   assert.ok(heading && (await heading.isIntersectingViewport()));

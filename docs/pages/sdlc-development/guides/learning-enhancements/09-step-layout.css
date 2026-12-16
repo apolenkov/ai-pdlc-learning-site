@@ -71,16 +71,23 @@ body[data-stage]:not(.route-page) .proof>span{color:var(--green);font:800 .9rem/
 /* Preparation is one card. Its reference material and film open independently of the steps. */
 .lesson-intro{grid-column:1/-1;display:grid;gap:16px;min-width:0}
 .lesson-intro>.card--prep{min-width:0;container-type:inline-size;align-self:start}
-.card--prep>.git-process{margin:0;padding-inline:0;border:0;background:none}
+.prep-panel>.git-process{margin:0;padding-inline:0;border:0;background:none}
 @container(max-width:900px){
   .lesson-goal .lesson-video__layout{grid-template-columns:minmax(0,1fr)}
   .lesson-goal .lesson-video__chapters{max-height:280px}
 }
-.card--prep>:is(.prep-fold,.lesson-goal){margin:0;padding:0;border:0;border-radius:0;background:transparent}
-.card--prep>:is(.prep-fold,.lesson-goal)>summary,.level-choice summary{min-height:44px;padding-block:10px;color:var(--green);font-weight:700;cursor:pointer}
-.card--prep>p{color:var(--ink)}
-.card--prep>p+details{margin-top:8px}
-.card--prep details[open]>:last-child{margin-bottom:12px}
+.card--prep>.prep-panel{display:block}
+.prep-panel>summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none}
+.prep-panel>summary::-webkit-details-marker{display:none}
+.prep-panel>summary::before{content:"▸";color:var(--green);font-size:.85em;line-height:1;transition:transform .15s ease}
+.prep-panel[open]>summary::before{transform:rotate(90deg)}
+.prep-panel>summary>h2{margin:0;font:700 1.35rem/1.12 var(--display);letter-spacing:-.01em}
+.prep-panel[open]>summary{margin-bottom:14px}
+.prep-panel>:is(.prep-fold,.lesson-goal){margin:0;padding:0;border:0;border-radius:0;background:transparent}
+.prep-panel>:is(.prep-fold,.lesson-goal)>summary,.level-choice summary{min-height:44px;padding-block:10px;color:var(--green);font-weight:700;cursor:pointer}
+.prep-panel>p{color:var(--ink)}
+.prep-panel>p+details{margin-top:8px}
+.prep-panel details[open]>:last-child{margin-bottom:12px}
 .card--prep .workspace-map{padding:0;border:0;background:none}
 .lesson-goal__film{display:none}
 .lesson-goal:has(>.lesson-video:not([hidden])) .lesson-goal__film{display:inline}
