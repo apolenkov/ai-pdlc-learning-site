@@ -5,7 +5,8 @@ html[lang='he'] :is(pre, code, kbd, samp, textarea, .terminal, .terminal-block) 
 html[lang='he'] :is(pre, textarea, .terminal, .terminal-block) {
   text-align: left;
 }
-html[lang='he'] :is(pre[data-i18n-pre], pre[data-i18n-pre] > code, code[data-i18n-inline='prompt']) {
+html[lang='he']
+  :is(pre[data-i18n-pre], pre[data-i18n-pre] > code, code[data-i18n-inline='prompt']) {
   direction: rtl;
   text-align: right;
 }
@@ -56,4 +57,9 @@ html[lang='he'] .intent-plan-table-scroll tbody td:first-child {
   direction: ltr;
   unicode-bidi: isolate;
   white-space: nowrap;
+}
+
+/* A closed fold points into the text: to the left in Hebrew. */
+html[lang='he'] .prep-panel:not([open]) > summary::before {
+  transform: rotate(180deg);
 }

@@ -1,7 +1,7 @@
 // The course route stays at the viewport edge while the site menu follows scroll direction.
 import routeSteps from '../guides/route-steps.json' with { type: 'json' };
 import { groupIcon } from './gears.ts';
-import { courseMapHref, fallbackStep, startStep } from './intent.ts';
+import { courseMapHref, fallbackStep, resumeStep, startStep } from './intent.ts';
 import { GROUP_WORDS, asGroup, routeState, type Group, type RouteStep } from './model.ts';
 import { doneStages, readProgress, safeStorage } from './progress.ts';
 import {
@@ -109,12 +109,11 @@ export const renderStrip = (steps: RouteStep[], state: State, currentId: string 
     .join('');
   // On the map: continue from the first unpassed step; the intent map starts at i1.
   const firstStep = startStep(steps);
-  const next = current ? undefined : steps.find((step) => state.states[step.id] !== 'passed');
-  const go =
-    state.passedSeconds && next
-      ? `${englishRoute() ? 'Continue:' : 'Продолжить:'} ${routeLabelFor(next)}`
-      : `${englishRoute() ? 'Start:' : 'Начните:'} ${routeLabelFor(firstStep)}`;
-  const target = state.passedSeconds && next ? next : firstStep;
+  const next = current ? undefined : resumeStep(steps, state.states);
+  const go = next
+    ? `${englishRoute() ? 'Continue:' : 'Продолжить:'} ${routeLabelFor(next)}`
+    : `${englishRoute() ? 'Start:' : 'Начните:'} ${routeLabelFor(firstStep)}`;
+  const target = next ?? firstStep;
   // Intent has no films of its own yet (manifest durations, as in analysis): a prep-only sum misleads, so the minutes stay hidden until the first intent manifest lands.
   const isIntentView = steps.some((step) => step.course === 'intent');
   const hasIntentFilms = steps.some((step) => step.course === 'intent' && step.seconds != null);

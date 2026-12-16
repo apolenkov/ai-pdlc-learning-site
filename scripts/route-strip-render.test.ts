@@ -195,3 +195,14 @@ await test('mobile route names the current step and links its actual neighbours,
     );
   }
 });
+
+await test('on the intent map the strip continues the intent course, whatever the preparation progress', () => {
+  const intent = buildRoute(courseNames, { '0': 404.3 }, 'intent');
+  const prep = intent.filter((step) => step.course !== 'intent').map((step) => step.id);
+  const view = (done: string[]) =>
+    renderStrip(intent, routeState(intent, null, new Set(done)), null);
+  assert.match(view(prep.slice(0, 1)), /<strong><a href="i1-effect\.html">Начните: /u);
+  assert.match(view(prep), /<strong><a href="i1-effect\.html">Начните: /u);
+  assert.match(view(['i1']), /<strong><a href="i2-bounds\.html">Продолжить: /u);
+  assert.match(view([...prep, 'i1', 'i2']), /<strong><a href="i3-plan\.html">Продолжить: /u);
+});
