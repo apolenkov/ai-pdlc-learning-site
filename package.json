@@ -48,5 +48,9 @@
     "typescript-compiler": "npm:typescript@7.0.2",
     "typescript-eslint": "8.75.0",
     "yaml": "^2.9.1"
+  },
+  "overrides": {
+    "deepmerge-ts": "8.0.2",
+    "tar": "^8.0.2"
   }
 }
