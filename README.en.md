@@ -27,11 +27,11 @@ The `course/example/*` branches hold one worked answer for steps 1–3; the tabl
 
 ## What is checked
 
-There is no application here. A TypeScript check that Node.js runs directly, with no runtime dependencies, verifies in CI that:
+There is no application here. A TypeScript check that Node.js runs directly, with no runtime dependencies, verifies in CI on manual dispatch (`gh workflow run check.yml`) that:
 
 - `main` holds the unsolved exercise: four scenarios and an open question;
 - each example branch, read at the commit pinned in [example-branches.json](.github/scripts/example-branches.json), has the files the README table names; steps 1 and 2 hold their scenarios and rules, and the step 3 changes carry every step 2 scenario with no task marked done;
-- relative links and anchors resolve; this part is done by [lychee](https://github.com/lycheeverse/lychee), not by the TypeScript check. External links and the example branch heads are checked by a separate `links` workflow on every push to `main`, weekly and on demand, but not on pull requests; the badge shows the `check` workflow only.
+- relative links and anchors resolve; this part is done by [lychee](https://github.com/lycheeverse/lychee), not by the TypeScript check. External links and the example branch heads are checked by a separate manual `links` workflow (`gh workflow run links.yml`), not on pull requests or on push.
 
 Details, in Russian: [docs/repository-check.md](docs/repository-check.md).
 

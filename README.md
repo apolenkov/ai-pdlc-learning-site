@@ -1,7 +1,5 @@
 # Шаг 1. Требования в Git: расчёт кредита
 
-[![check](https://github.com/apolenkov/ai-pdlc-learning-stage-1/actions/workflows/check.yml/badge.svg)](https://github.com/apolenkov/ai-pdlc-learning-stage-1/actions/workflows/check.yml)
-
 > **About (English).** Step 1 of a course on requirements work with AI agents ([course site](https://apolenkov.github.io/ai-pdlc-learning-site/) with a language switch: English, Russian, Hebrew). The exercise and the instructions in this repository are in Russian. A learner forks this repository and, on a personal branch, turns a customer request into an intent and a refined Markdown specification. The `course/example/*` branches hold a worked answer for steps 1–3. There is no application here: a check in CI that needs only Node.js to run ([how it works](docs/repository-check.md)) verifies that `main` holds the unsolved exercise and that every example branch has the files the table below names and the scenarios expected at its step; [lychee](https://github.com/lycheeverse/lychee) checks that links resolve. How it was made: the author merges the pull requests; some commits credit AI agents (Claude, Devin) as co-authors with `Co-Authored-By` ([details in Russian](docs/how-it-was-made.md)).
 >
 > English overview: [README.en.md](README.en.md).
