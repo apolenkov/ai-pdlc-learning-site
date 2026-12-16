@@ -64,6 +64,14 @@ export default defineConfig(
       "max-depth": ["error", 2],
       "max-params": ["error", 3],
       "no-nested-ternary": "error",
+      // Comments are in English; a Russian quote gives its reason on the first line.
+      "sonarjs/comment-regex": [
+        "error",
+        {
+          regularExpression: String.raw`^(?!.*allow-cyrillic: \S)[\s\S]*[\u0400-\u04FF]`,
+          message: "Write comments in English, or add allow-cyrillic: <reason> on the first line.",
+        },
+      ],
       // Types at module edges, names by kind, every union handled.
       "@typescript-eslint/explicit-module-boundary-types": "error",
       "@typescript-eslint/switch-exhaustiveness-check": "error",
