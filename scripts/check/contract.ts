@@ -27,7 +27,7 @@ export const NUMBER_WORDS: Record<number, string> = {
   8: "восемь",
 };
 
-/**
+/** allow-cyrillic: shows the input format the parser reads.
  * `3 000 000 ₽; 16%; 240 месяцев` → [3000000, 16, 240]; undefined for inputs that are not three plain values.
  * A leading minus (`-` or `−`) is read, so the negative inputs the specification rejects can be checked too.
  */
@@ -47,7 +47,7 @@ export function plainInput(
   return [value(amountText), value(rateText), value(monthsText)];
 }
 
-/**
+/** allow-cyrillic: quotes the rounding rule of the specification.
  * Monthly annuity payment rounded half up to a rouble, as the specification asks («округляется до целого рубля»);
  * a zero rate divides the amount evenly. Floating point is enough here: the check compares whole roubles.
  */
