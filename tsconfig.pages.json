@@ -4,7 +4,6 @@
     "resolveJsonModule": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
-    "skipLibCheck": true,
     "lib": [
       "ES2022",
       "DOM",

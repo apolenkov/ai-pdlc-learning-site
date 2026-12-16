@@ -47,6 +47,7 @@ const config: IConfiguration = {
     },
   ],
   options: {
+    // Check imports into installed packages, leaving their internal dependency graphs to their maintainers.
     doNotFollow: { path: 'node_modules' },
     tsPreCompilationDeps: true,
     tsConfig: { fileName: 'tsconfig.pages.json' },

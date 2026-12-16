@@ -5,6 +5,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
+  // Dependencies, generated files and nested checkouts would duplicate or misattribute source diagnostics.
   globalIgnores([
     'node_modules/**',
     'dist/**',
@@ -31,10 +32,12 @@ export default defineConfig([
     },
   },
   {
+    // Typed rules require a matching tsconfig.eslint.json project entry. The comment check also covers standalone snippets.
     files: [
       'scripts/**/*.{ts,js,mjs,cjs}',
       '.lefthook/**/*.ts',
       'video/**/*.ts',
+      'standards/sdlc-analysis-standard/examples/product-meta/tools/product-cli.ts',
       'standards/sdlc-analysis-standard/checks/**/*.{ts,js,mjs,cjs}',
       'docs/pages/sdlc-development/**/*.ts',
       '*.config.ts',
@@ -58,8 +61,11 @@ export default defineConfig([
           'ts-check': false,
         },
       ],
+      // A limit of 10 flags 218 existing functions. Cap each function at 20 paths.
       complexity: ['error', 20],
+      // A 300-line cap splits 74 existing modules. Keep cohesive files within 500 physical lines.
       'max-lines': ['error', { max: 500, skipBlankLines: false, skipComments: false }],
+      // A 30-line cap flags 539 functions. Count setup IIFEs too so wrappers cannot evade the 100-line cap.
       'max-lines-per-function': [
         'error',
         {

@@ -113,3 +113,24 @@ await test('CSP maps permit exactly the shared navigation handlers without allow
     spaced,
   );
 });
+
+await test('placement rewrites marked styles and preserves an existing shortcut icon', () => {
+  const source = `<head><meta http-equiv="Content-Security-Policy"><LINK data-site-nav-styles href='old'><link data-atmos-styles href="old"><link rel="shortcut icon" href="custom"></head>`;
+  assert.equal(
+    placeHtml(source, '../'),
+    `<head><meta http-equiv="Content-Security-Policy"><LINK data-site-nav-styles href='../site-nav.css'><link data-atmos-styles href="../atmosphere.css"><link rel="shortcut icon" href="custom"></head>`,
+  );
+  assert.equal(
+    placeHtml('<head></head>', '../'),
+    '<head>  <link rel="icon" href="../favicon.svg" type="image/svg+xml">\n</head>',
+  );
+});
+
+await test('pages without navigation keep their policy and unmarked links', () => {
+  const source = `<head><meta http-equiv="Content-Security-Policy" content="script-src-attr 'none'"><link href="old"><link   rel='icon' href='own'></head>`;
+  assert.equal(placeHtml(source, './'), source);
+  const nav = placeHtml(source + '<nav data-global-nav></nav>', './');
+  assert.ok(!nav.includes("script-src-attr 'none'"));
+  const motion = placeHtml('<html data-atmos><head></head></html>', './');
+  assert.ok(motion.startsWith('<html data-atmos><head>'));
+});

@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import { syncBuiltinESMExports } from 'node:module';
 import { mkdir, mkdtemp, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { assertSafeOutputDir, bundleMotion } from './build-learning-pages.ts';
+import { assertSafeOutputDir, bundleMotion, planLearningSite } from './build-learning-pages.ts';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -97,4 +99,79 @@ await test('motion bundle is the minified self-contained classic script of cours
   assert.doesNotMatch(bundle, /\n {2}|\/\/ node_modules/u);
   // Bundled: dependencies are inlined, so the file needs no module loader.
   assert.doesNotMatch(bundle, /\brequire\(|^\s*(?:import|export)\b/mu);
+});
+
+const interceptOnce = (
+  t: test.TestContext,
+  method: 'lstat' | 'realpath' | 'access',
+  replacement: () => Promise<string>,
+): void => {
+  const spy = t.mock.method(fs, method, () => {
+    spy.mock.restore();
+    syncBuiltinESMExports();
+    return replacement();
+  });
+  syncBuiltinESMExports();
+  t.after(() => {
+    spy.mock.restore();
+    syncBuiltinESMExports();
+  });
+};
+
+for (const method of ['lstat', 'realpath'] as const)
+  await test(`a transient ${method} error stops the walk even if a retry would succeed`, async (t) => {
+    const { root } = await fixture(t);
+    const error = Object.assign(new Error('temporary failure'), { code: 'EACCES' });
+    interceptOnce(t, method, () => Promise.reject(error));
+    await assert.rejects(
+      assertSafeOutputDir('dist/site', root),
+      (caught: unknown) => caught === error,
+    );
+  });
+
+for (const destination of ['outside', 'base', 'dangling'] as const)
+  await test(`a link introduced after the walk cannot redirect output to ${destination}`, async (t) => {
+    const { root, outside } = await fixture(t);
+    const target = join(root, 'dist', 'site');
+    const resolvePath = fs.realpath;
+    interceptOnce(t, 'realpath', async () => {
+      await symlink(
+        destination === 'outside'
+          ? outside
+          : destination === 'base'
+            ? dirname(target)
+            : join(root, 'missing'),
+        target,
+      );
+      return resolvePath(target);
+    });
+    await assert.rejects(
+      assertSafeOutputDir(target, root),
+      destination === 'dangling'
+        ? { code: 'ENOENT' }
+        : { message: 'Refusing output outside its allowed physical directory' },
+    );
+  });
+
+for (const error of [
+  new Error('no code'),
+  Object.assign(new Error('denied'), { code: 'EACCES' }),
+]) {
+  for (const method of ['realpath', 'access'] as const)
+    await test(`${method} propagates ${String(error)} unchanged`, async (t) => {
+      const { root } = await fixture(t);
+      interceptOnce(t, method, () => Promise.reject(error));
+      const result =
+        method === 'access' ? planLearningSite() : assertSafeOutputDir('dist/new', root);
+      await assert.rejects(result, (caught: unknown) => caught === error);
+    });
+}
+
+await test('a missing asset names the relative source in the build error', async (t) => {
+  interceptOnce(t, 'access', () =>
+    Promise.reject(Object.assign(new Error('missing'), { code: 'ENOENT' })),
+  );
+  await assert.rejects(planLearningSite(), {
+    message: 'Missing course source: docs/pages/sdlc-development/analytics-deck-base.css',
+  });
 });

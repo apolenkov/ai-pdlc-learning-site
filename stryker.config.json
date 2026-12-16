@@ -8,8 +8,20 @@
   "coverageAnalysis": "off",
   "concurrency": 1,
   "timeoutMS": 30000,
+  "thresholds_comment": "The calculator scored 96.15% in CI run 49712927984. Keep the 80% floor below the 85% target. The 75/85 bands only color the report.",
   "thresholds": { "high": 85, "low": 75, "break": 80 },
-  "ignorePatterns": ["dist", "output", ".cache", ".scratch", ".worktrees", "video", "reports"],
+  "ignorePatterns_comment": "Keep film code and manifests available to tests. Skip large media, generated output, caches, reports and nested checkouts.",
+  "ignorePatterns": [
+    "dist",
+    "output",
+    ".cache",
+    ".scratch",
+    ".worktrees",
+    "video/**/*.mp4",
+    "video/**/*.wav",
+    "video/**/*.flac",
+    "reports"
+  ],
   "reporters": ["clear-text"],
   "cleanTempDir": true
 }
