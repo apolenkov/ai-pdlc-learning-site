@@ -54,7 +54,7 @@
   "Расчёт выполняется по нажатию кнопки «Рассчитать» в браузере пользователя; введённые значения и результаты никуда не отправляются.": "The calculation runs in the user’s browser when they click “Calculate.” Entered values and results are not sent anywhere.",
   "Результаты расчётов между визитами не сохраняются; при повторном открытии страницы отображаются начальные значения.": "Calculation results are not saved between visits. The initial values appear when the page is reopened.",
   "Связанные материалы": "Related Materials",
-  "ТЗ версии 1.0 от 01.02.2021 (файл в папке управления).": "Specification version 1.0, dated 2021-02-01 (file in the department folder).",
+  "ТЗ версии 1.0 от 01.02.2021 (скачать документ Word)": "Specification version 1.0, dated 2021-02-01 (download the Word document)",
   "Доработка DEMO-1210 «Новые начальные значения» (2022).": "Change DEMO-1210 “New Initial Values” (2022).",
   "Доработка DEMO-1421 «Прекращение поддержки Internet Explorer» (2023).": "Change DEMO-1421 “End of Internet Explorer Support” (2023).",
   "Доработка DEMO-1402 «Ограничение срока 6–360 месяцев» (2023).": "Change DEMO-1402 “Term Limit of 6–360 Months” (2023).",

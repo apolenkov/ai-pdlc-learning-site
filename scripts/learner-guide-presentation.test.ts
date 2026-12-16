@@ -123,7 +123,7 @@ await test('the shared installation warning stays once on the catalog and out of
   );
   assert.match(
     rendered,
-    /<section class="card[^"]*"[^>]*><h2>Перед началом<\/h2>[\s\S]*?<ul>/u,
+    /<section class="card[^"]*"[^>]*><details class="prep-panel"><summary><h2>Перед началом<\/h2><\/summary>[\s\S]*?<ul>/u,
     'the Перед началом card keeps the route-specific preparation note and prerequisites',
   );
   for (const id of ['1', '2', '3', '3-star'] as const) {
@@ -147,7 +147,7 @@ await test('the shared installation warning stays once on the catalog and out of
     );
     assert.match(
       html,
-      /<h2>Перед началом<\/h2><p><strong>/u,
+      /<\/summary><p><strong>/u,
       `${id}: the Перед началом card still leads with the route-specific preparation note`,
     );
   }

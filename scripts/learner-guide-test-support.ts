@@ -94,6 +94,7 @@ export const renderGuide = async (
             ? {
                 ...stubElement(),
                 closest: () => null,
+                querySelector: () => null,
                 scrollIntoView: (options?: { block?: string }) =>
                   landing.scrolls?.push(
                     options?.block === undefined ? { id } : { id, block: options.block },

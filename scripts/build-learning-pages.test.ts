@@ -150,7 +150,12 @@ await Promise.all([
       const home = { textContent: label, getAttribute: () => href };
       const nav = {
         classList: { contains: () => false },
-        querySelector: (selector: string) => (selector === '[data-global-home]' ? home : null),
+        querySelector: (selector: string) =>
+          selector === '[data-global-home]'
+            ? home
+            : selector === '[data-catalog-return]'
+              ? {}
+              : null,
         insertAdjacentHTML: (_position: string, markup: string) => {
           rendered = markup;
         },
@@ -174,7 +179,8 @@ await Promise.all([
         expected,
         page,
       );
-      assert.match(rendered, /<li><a href="\.\.\/#sdlc">Карта PDLC<\/a><\/li>/u);
+      assert.match(rendered, /<li>Карта PDLC<\/li>/u);
+      assert.doesNotMatch(rendered, /<a href="\.\.\/#sdlc">Карта PDLC<\/a>/u);
       if (page === 'intent') {
         doc.title = 'Проверка названия · AI PDLC Learning';
         Reflect.apply(mountCrumbs, undefined, [doc]);

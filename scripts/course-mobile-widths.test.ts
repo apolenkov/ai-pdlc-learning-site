@@ -103,10 +103,13 @@ const trackResourceFailures = (page: Page): string[] => {
 const assertNoviceLinkOpensPreparation = async (page: Page): Promise<void> => {
   await page.click('.level-choice details:first-child > summary');
   await page.click('.level-choice a[href="#course-prereq"]');
-  const heading = await page.waitForSelector('section.card--prep:target > h2:first-child', {
-    visible: true,
-  });
+  const selector = 'section.card--prep:target > .prep-panel[open] > summary';
+  const heading = await page.waitForSelector(selector, { visible: true });
   assert.ok(heading && (await heading.isIntersectingViewport()));
+  // The second click keeps the same hash, yet it must open a card the reader has closed.
+  await page.click(selector);
+  await page.click('.level-choice a[href="#course-prereq"]');
+  assert.ok(await page.waitForSelector(selector, { visible: true }));
 };
 
 const assertExpandedMenu = async (page: Page, file: string, width: number): Promise<void> => {

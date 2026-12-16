@@ -25,5 +25,5 @@ export const renderPreparation = (
     stage.rationale && !rationaleInHero
       ? `<details class="prep-fold" id="course-why"><summary>${id === '0a' ? 'Зачем аналитику Markdown и Git' : 'Зачем это нужно'}</summary>${stage.rationale}</details>`
       : '';
-  return `<section class="card card--prep"${hasLevels(id) ? ' id="course-prereq"' : ''}><h2>Перед началом</h2>${accessPreparation[id]}${goal}${why}<details class="prep-fold"><summary>Что подготовить</summary><div>${list(prerequisites[id])}<div class="chips">${(stage.tools ?? []).map((tool) => `<span class="chip" translate="no">${tool}</span>`).join('')}</div></div></details>${terms}${supplement}</section>`;
+  return `<section class="card card--prep"${hasLevels(id) ? ' id="course-prereq"' : ''}><details class="prep-panel"><summary><h2>Перед началом</h2></summary>${accessPreparation[id]}${goal}${why}<details class="prep-fold"><summary>Что подготовить</summary><div>${list(prerequisites[id])}<div class="chips">${(stage.tools ?? []).map((tool) => `<span class="chip" translate="no">${tool}</span>`).join('')}</div></div></details>${terms}${supplement}</details></section>`;
 };

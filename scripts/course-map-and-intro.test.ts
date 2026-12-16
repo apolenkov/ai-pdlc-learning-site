@@ -40,6 +40,13 @@ await test('both course maps explain the check mark beside a number with the str
   }
 });
 
+await test('the intent page pins its introduction heading for the deferred map strip', async () => {
+  assert.match(
+    await site('guides/intent.html'),
+    /<section class="course-surface" aria-labelledby="course-introduction-title">\s*<h2 id="course-introduction-title">Подготовка<\/h2>/u,
+  );
+});
+
 await test('the extra card on the course map is visibly secondary to the preparation guides', async () => {
   const css = await enhancements('08-course-map-and-rhythm.css');
   const extra = rule(css, '.course-map__step--extra');
