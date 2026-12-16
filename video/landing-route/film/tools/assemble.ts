@@ -1,9 +1,9 @@
-// Итоговая сборка ролика главной: рендеры сцен (tools/scene.ts N render) + голос сцен по scenes.json.
-//   node tools/assemble.ts            из каталога film; выход — renders/final/
-// Видео: сцены склеиваются без перекодирования в мастер 1080p, веб — 1280×720, CRF 30.
-// Звук: голос каждой сцены дополняется тишиной до длительности сцены, затем loudnorm −16 LUFS в два прохода и ограничитель
-// −5,2 dBFS до кодирования AAC. Гейты: число кадров = сумма сцен × 30, обе дорожки одной длины, декод без ошибок,
-// −16 ± 0,5 LUFS, true peak ≤ −4,5 dBTP по готовому файлу. Постер — кадр 0 веб-версии, webp 1280×720.
+// Final landing video assembly: scene renders (tools/scene.ts N render) + scene voice per scenes.json
+// node tools/assemble.ts from the film dir; output — renders/final/
+// Video: scenes concatenated without re-encoding into a 1080p master, web — 1280×720, CRF 30
+// Audio: each scene's voice padded with silence to scene duration, then loudnorm −16 LUFS in two passes and a limiter
+// −5.2 dBFS before AAC encoding. Gates: frame count = sum of scenes × 30, both tracks same length, decode without errors,
+// −16 ± 0.5 LUFS, true peak ≤ −4.5 dBTP on the finished file. Poster — frame 0 of the web version, webp 1280×720
 import {
   appendFileSync,
   copyFileSync,
@@ -83,7 +83,7 @@ for (const { nn, video, voice } of scenes) {
   if (!statSync(video, { throwIfNoEntry: false })?.isFile()) fail('нет рендера сцены ' + nn);
   if (!statSync(voice, { throwIfNoEntry: false })?.isFile()) fail('нет голоса сцены ' + nn);
 }
-// Проверяем каждую сцену отдельно: ошибки длительности могут компенсировать друг друга.
+// Check every scene separately: duration errors can compensate each other
 for (const { nn, duration } of scenes) {
   const want = Math.round(duration * 30);
   const got = run(
@@ -175,7 +175,7 @@ run('ffmpeg', [
   'pcm_s16le',
   `${out}/voice.wav`,
 ]);
-// Два прохода loudnorm: замер, затем линейная нормализация по замеру.
+// Two loudnorm passes: measure, then linear normalization by the measurement
 const measurement = run(
   'ffmpeg',
   [

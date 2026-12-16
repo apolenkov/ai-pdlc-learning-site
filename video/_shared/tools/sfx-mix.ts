@@ -1,18 +1,18 @@
 #!/usr/bin/env node
-// Звук ролика (TASK-588): SFX из video/_shared/sfx поверх озвучки готового mp4. Картинка не перекодируется.
-//   node --experimental-strip-types video/_shared/tools/sfx-mix.ts <каталог film> <исходный.mp4> <выход.mp4>
-// Берёт <film>/sfx.json, <film>/scenes.json, <film>/assets/vo/scene-NN.alignment.json; мастер доводится до −16 LUFS (единый стандарт),
-// true peak ≤ −1,5 dBTP (alimiter). Рядом кладёт <выход>.sfx.json — отчёт для sfx-gate.ts.
+// Video sound (TASK-588): SFX from video/_shared/sfx on top of the finished mp4's voiceover. The picture is not re-encoded.
+// node --experimental-strip-types video/_shared/tools/sfx-mix.ts <film dir> <source.mp4> <out.mp4>
+// Reads <film>/sfx.json, <film>/scenes.json, <film>/assets/vo/scene-NN.alignment.json; the master is brought to −16 LUFS (single standard),
+// true peak ≤ −1.5 dBTP (alimiter). Writes <out>.sfx.json next to it — the report for sfx-gate.ts.
 //
-// Ролик с музыкой (v3.3, решение 008 «звук»): добавляется ключ `--music <файл>`, тогда мастер идёт
-// через loudnorm в два прохода (линейный гейн и лимитер на TP), а музыка ныряет под голос:
-//   --music-offset <с>   позиция в треке, звучащая на 0 с ролика (сетку долей даёт 588/hero-v33/grid.py)
-//   --music-gain <дБ>    уровень подложки; --music-fade <с> — затухание в конце (по умолчанию 1.5)
-//   --sfx-gain <дБ>      уровень шины эффектов
-//   --duck-threshold <л> --duck-ratio <n> --duck-attack <мс> --duck-release <мс> — sidechaincompress под голос
-//   --lufs <n> --tp <n>  goals: I и true peak (для роликов с музыкой −16 ±1 LU и ≤ −4 dBTP)
-//   --stems <каталог>    сохранить стемы (voice/music/music-ducked/sfx) — доказательства и замер дака
-// Без музыки путь прежний: −16 LUFS, alimiter, потолок снижается, пока true peak в допуске.
+// Video with music (v3.3, decision 008 "sound"): the `--music <file>` flag is added, then the master goes
+// through two-pass loudnorm (linear gain and a limiter on TP), and the music ducks under the voice:
+// --music-offset <s> position in the track sounding at 0 s of the video (the beat grid comes from 588/hero-v33/grid.py)
+// --music-gain <dB> bed level; --music-fade <s> — fade-out at the end (default 1.5)
+// --sfx-gain <dB> effects bus level
+// --duck-threshold <l> --duck-ratio <n> --duck-attack <ms> --duck-release <ms> — sidechaincompress under the voice
+// --lufs <n> --tp <n> goals: I and true peak (for videos with music −16 ±1 LU and ≤ −4 dBTP)
+// --stems <dir> save the stems (voice/music/music-ducked/sfx) — evidence and the duck measurement
+// Without music the path is unchanged: −16 LUFS, alimiter, the ceiling is lowered until true peak is in tolerance.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -30,7 +30,7 @@ import { isAlignment, isObject, isStrings, parseAs, readAs } from '../json-guard
 
 const here = dirname(fileURLToPath(import.meta.url));
 const SFX = resolve(here, '../sfx');
-// subdrop и keys (typing.flac) лежат во FLAC: PCM тот же, а WAV весил больше порога.
+// subdrop and keys (typing.flac) are FLAC: same PCM, but WAV weighed more than the threshold.
 const SFX_FILES: Record<SfxKind, string> = {
   swipe: 'swipe.wav',
   hover: 'hover.wav',
@@ -41,9 +41,9 @@ const SFX_FILES: Record<SfxKind, string> = {
 };
 const sfxFile = (kind: SfxKind) => join(SFX, SFX_FILES[kind]);
 const TARGET_LUFS = -16;
-const CEILING = 0.82; // −1,7 dBFS: запас под true peak после AAC; если кодек всё равно выше −1,55, потолок снижается
+const CEILING = 0.82; // −1.7 dBFS: headroom for true peak after AAC; if the codec is still above −1.55, the ceiling is lowered
 const PEAK_DB: Record<SfxKind, number> = {
-  // пики файлов набора, см. sfx/README.md
+  // the peaks of the set's files, see sfx/README.md
   swipe: -22,
   hover: -24,
   subdrop: -22,
@@ -52,7 +52,7 @@ const PEAK_DB: Record<SfxKind, number> = {
   keys: -24,
 };
 
-// --- аргументы: «--ключ значение» забирает значение, остальное — позиционные ---
+// --- args: "--key value" takes a value, the rest are positional ---
 const argv = process.argv.slice(2);
 const WITH_VALUE = new Set([
   '--music',
@@ -93,13 +93,13 @@ const musicFade = num('--music-fade', 1.5);
 const sfxGain = num('--sfx-gain', 0);
 const duckThreshold = num('--duck-threshold', 0.000976563);
 const duckRatio = num('--duck-ratio', 1.5);
-// level_sc — штатный гейн сайдчейна: порог sidechaincompress ограничен снизу −60 дБ, нужную
-// глубину добираем подъёмом сайдчейна (k>1 — как более низкий порог)
+// level_sc — the sidechain's native gain: the sidechaincompress threshold is clamped at −60 dB, the needed
+// depth is made up by boosting the sidechain (k>1 — like a lower threshold)
 const duckLevelSc = num('--duck-level-sc', 2.18);
 const attackMs = num('--duck-attack', 150);
 const releaseMs = num('--duck-release', 300);
-// выравниватель сайдчейна: голос сжимается сильно и с низким порогом, чтобы уровень под даками
-// почти не зависел от громкости слова (иначе дак плавает вместе с фразой); 1 — выключен
+// sidechain leveler: the voice is compressed hard and with a low threshold so the level under the ducks
+// barely depends on word loudness (otherwise the duck drifts with the phrase); 1 — off
 const flatRatio = num('--duck-flat-ratio', 20);
 const flatThreshold = num('--duck-flat-threshold', 0.003);
 const flatAttackMs = num('--duck-flat-attack', 5);
@@ -122,7 +122,7 @@ const ff = (args: string[]) =>
   execFileSync('ffmpeg', ['-v', 'error', '-y', ...args], {
     stdio: ['ignore', 'inherit', 'inherit'],
   });
-// ffmpeg пишет измерения в stderr
+// ffmpeg writes measurements to stderr
 const ffLog = (args: string[]): string =>
   spawnSync('ffmpeg', ['-hide_banner', ...args], { encoding: 'utf8' }).stderr;
 const cfg = readAs(join(film, 'sfx.json'), isSfxConfig);
@@ -148,7 +148,7 @@ const events = planEvents(
 );
 const musicIndex = events.length + 1;
 
-// пик голоса — для отчёта (volumedetect пишет в stderr)
+// voice peak — for the report (volumedetect writes to stderr)
 const peakOf = (args: string[]): number => {
   const r = ffLog(['-i', src, ...args, '-af', 'volumedetect', '-f', 'null', '-']);
   return Number(/max_volume: (-?[\d.]+) dB/.exec(r)![1]);
@@ -167,16 +167,16 @@ const sfxBus =
   `${events.map((_, i) => `[e${i}]`).join('')}amix=inputs=${events.length}:normalize=0:duration=longest,` +
   `volume=${sfxGain}dB[sfx]`;
 const voice = '[0:a]aformat=channel_layouts=stereo,aresample=48000[v]';
-// в миксе с музыкой голос нужен дважды (в шину и в цепь дака) — ярлык отдаётся один раз, поэтому asplit
+// in the music mix the voice is needed twice (in the bus and in the duck chain) — a label is handed out once, hence asplit
 const voiceSplit = '[0:a]aformat=channel_layouts=stereo,aresample=48000,asplit=2[v][vsc]';
 const musicLeg =
   `[${musicIndex}:a]atrim=${musicOffset}:${(musicOffset + filmDur).toFixed(4)},asetpts=PTS-STARTPTS,` +
   `aformat=channel_layouts=stereo,aresample=48000,volume=${musicGain}dB,` +
   `afade=t=out:st=${(filmDur - musicFade).toFixed(4)}:d=${musicFade}[mpre]`;
 /**
- * Цепь дака: музыка `music` ныряет под голос `voice` на выход `out`.
- * Сайдчейн заранее выравнивается компрессором с низким порогом, поэтому глубина дака держится
- * в узком коридоре при разной громкости слов; атака/отпуск дака — по брифу (150/300 мс).
+ * Duck chain: music `music` ducks under voice `voice` to output `out`. The sidechain is
+ * pre-levelled by a low-threshold compressor, so the duck depth stays in a narrow corridor across
+ * different word loudness; duck attack/release follow the brief (150/300 ms).
  */
 const duckChain = (voiceLabel: string, musicLabel: string, outLabel: string): string => {
   const sc =
@@ -188,7 +188,9 @@ const duckChain = (voiceLabel: string, musicLabel: string, outLabel: string): st
     `release=${flatReleaseMs}:makeup=1:knee=1[flat];[${musicLabel}][flat]${sc}[${outLabel}]`
   );
 };
-/** Граф микса. music=true — голос + музыка под даками + эффекты; иначе прежний путь с alimiter. */
+/**
+ * Mix graph. music=true — voice + ducked music + effects; otherwise the former path with alimiter.
+ */
 const mixGraph = (withMusic: boolean, gainDb = 0, ceiling = CEILING): string =>
   withMusic
     ? `${voiceSplit};${legs.join(';')};${sfxBus};${musicLeg};${duckChain('vsc', 'mpre', 'md')};` +
@@ -225,7 +227,7 @@ const truePeak = (file: string): number => {
   return Number(all[all.length - 1]![1]);
 };
 
-/** Стемы для доказательств и замера дака (в отчёт гейта не входят). */
+/** Stems for evidence and the duck measurement (not included in the gate report). */
 const writeStems = (): void => {
   if (!stemsDir) return;
   mkdirSync(stemsDir, { recursive: true });
@@ -306,9 +308,9 @@ if (!music) {
     `loudnorm=I=${targetLufs}:TP=${targetTp}:LRA=11:linear=true:` +
     `measured_I=${measured.input_i}:measured_TP=${measured.input_tp}:measured_LRA=${measured.input_lra}:` +
     `measured_thresh=${measured.input_thresh}:offset=${measured.target_offset}:print_format=summary`;
-  // loudnorm линейного прохода не знает про перегрузку AAC: после кодека true peak выше цели на ~0,2 дБ.
-  // Остаток срезаем алимитером (не глобальным тримом: трим уводит I ниже цели), повторяя экспорт,
-  // пока MP4 не уложится в TP (как в пути без музыки).
+  // the loudnorm linear pass does not know about AAC overshoot: after the codec true peak is ~0.2 dB above target.
+  // The remainder is trimmed by the alimiter (not a global trim: a trim pushes I below target), repeating the export
+  // until the MP4 fits within TP (as in the path without music).
   let ceilDb = targetTp;
   let outTp: number;
   for (let tries = 0; ; tries++) {

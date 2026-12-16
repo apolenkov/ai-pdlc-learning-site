@@ -1,6 +1,6 @@
 const TIME = /(\d{2}):(\d{2}):(\d{2})\.(\d{3}) --> (\d{2}):(\d{2}):(\d{2})\.(\d{3})/u;
 
-/** Реплики дорожки: время и длительность в секундах. */
+/** Track cues: time and duration in seconds. */
 export const cuesOf = (track: string): { cue: number; duration: number }[] =>
   track
     .split('\n')

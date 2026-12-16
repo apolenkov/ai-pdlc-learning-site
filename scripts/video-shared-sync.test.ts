@@ -16,7 +16,7 @@ import test from 'node:test';
 
 import { prepare, ROOT, stale } from '../video/_shared/sync.ts';
 
-// Фикстура sync: маленький video/_shared и один ролик; мутации не выходят за временный каталог.
+// Sync fixture: small video/_shared and one video; mutations stay inside the temp directory.
 const withSyncFixture = (check: (root: { shared: string; video: string }) => void) => {
   const dir = mkdtempSync(join(tmpdir(), 'sync-fixture-'));
   const sharedDir = join(dir, 'video/_shared');
@@ -60,7 +60,7 @@ await test('prepare убирает копию, выпавшую из маниф�
     assert.ok(existsSync(sketch));
     assert.ok(existsSync(tool));
 
-    // Копия, выпавшая из манифеста, — устаревшая: её называет stale и убирает prepare.
+    // A copy dropped from the manifest is stale: `stale` names it and `prepare` removes it.
     writeFileSync(join(root.shared, 'sketch-sets.json'), `${JSON.stringify({ alpha: {} })}\n`);
     assert.deepEqual(
       stale(root).map(({ rel }) => rel),
@@ -69,7 +69,7 @@ await test('prepare убирает копию, выпавшую из маниф�
     assert.equal(prepare(root).removed, 1);
     assert.equal(existsSync(sketch), false);
 
-    // Отслеживаемый вариант с тем же именем prepare не удаляет.
+    // `prepare` does not delete a tracked variant with the same name.
     writeFileSync(
       join(root.shared, 'film-files.json'),
       `${JSON.stringify({ alpha: ['kit/tokens.css'] })}\n`,
@@ -91,7 +91,7 @@ await test('prepare не трогает скетч автора, которог�
       '<svg xmlns="http://www.w3.org/2000/svg"><title>Новая сцена</title></svg>\n',
     );
 
-    // Файла никогда не было в манифесте: подготовка не считает его своей копией.
+    // File was never in the manifest: preparation does not treat it as its own copy.
     assert.deepEqual(stale(root), []);
     assert.equal(prepare(root).removed, 0);
     assert.ok(existsSync(own));
@@ -214,7 +214,7 @@ await test('вне Git-клона prepare отказывает и не удал�
     rmSync(join(root.video, '..', '.git'), { recursive: true, force: true });
     writeFileSync(join(root.shared, 'sketch-sets.json'), `${JSON.stringify({ alpha: {} })}\n`);
 
-    // Без списка отслеживаемых файлов нельзя отличить копию от файла автора: явный отказ.
+    // Without a list of tracked files a copy cannot be told from the author's file: explicit refusal.
     assert.throws(() => stale(root), /git ls-files/u);
     assert.throws(() => prepare(root), /git ls-files/u);
     assert.ok(existsSync(sketch));

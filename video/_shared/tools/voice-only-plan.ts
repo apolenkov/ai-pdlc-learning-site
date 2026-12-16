@@ -1,10 +1,10 @@
-// Конфиг, план и argv сборщика «только голос» (см. voice-only.ts): чистые функции без запуска процессов.
+// Config, plan and argv of the voice-only builder (see voice-only.ts): pure functions without spawning processes.
 import { isAbsolute, resolve } from 'node:path';
 
 export const SR = 48000;
 export const CONFIG_SCHEMA = 'task671-rollout-config/v1';
-export const DELTA16_TO_48 = 3; // expectedDelta16 (16 кГц) → отсчёты 48 кГц
-export const DEFAULT_TRIM_TOLERANCE_S = 0.01; // data-duration округлён до 0,01 с
+export const DELTA16_TO_48 = 3; // expectedDelta16 (16 kHz) → 48 kHz samples
+export const DEFAULT_TRIM_TOLERANCE_S = 0.01; // data-duration rounded to 0.01 s
 export const DURATION_TOLERANCE_S = 0.001;
 export const FORBIDDEN_TOKENS = [
   '-shortest',
@@ -41,7 +41,7 @@ const HEAD = [
 ];
 
 export type Mode = 'pin' | 'render';
-/** Кодер AAC второго прохода: родной ffmpeg `aac` (как r3) или AudioToolbox `aac_at` (запасной при TP > −1,5). */
+/** Pass two uses ffmpeg aac as in r3, falling back to AudioToolbox aac_at above −1.5 TP. */
 export type AudioEncoder = 'aac' | 'aac_at';
 export const AUDIO_ENCODERS: readonly AudioEncoder[] = ['aac', 'aac_at'];
 export const DEFAULT_ENCODER: AudioEncoder = 'aac';
@@ -54,7 +54,7 @@ export function parseAudioBitrate(value: unknown = DEFAULT_AUDIO_BITRATE): Audio
   must(bitrate !== undefined, `--audio-bitrate: 128k или 192k, получено «${String(value)}»`);
   return bitrate ?? DEFAULT_AUDIO_BITRATE;
 }
-/** Потолок перед кодером (--pre-encoder-ceiling-db): допустимый диапазон значения, dBFS. */
+/** Ceiling before the encoder (--pre-encoder-ceiling-db): allowed value range, dBFS. */
 export const CEILING_RANGE_DB = { min: -20, max: -1.5 } as const;
 export interface FileRef {
   path: string;
@@ -69,24 +69,24 @@ export interface Reply {
   dataDuration: number;
   volume: number;
 }
-/** Сборщик читает из rollout/config.schema.json только эти поля; остальное — забота независимых проверок. */
+/** Only these config fields affect the build. Independent checks validate the rest. */
 export interface Config {
   id: string;
-  dir: string; // каталог конфига: от него считаются относительные пути, он же cwd процессов
-  input: FileRef; // pin (--from-pin) или голый рендер (--from-render)
-  timescale: number; // -video_track_timescale (знаменатель video.timeBase)
+  dir: string; // config directory: relative paths are resolved from it, it is also the processes' cwd
+  input: FileRef; // pin (--from-pin) or bare render (--from-render)
+  timescale: number; // -video_track_timescale (denominator of video.timeBase)
   durationS: number;
   baseSamples48: number;
-  delta: number; // δ в отсчётах 48 кГц
-  trimTolerance: number; // отсчётов 48 кГц
+  delta: number; // δ in 48 kHz samples
+  trimTolerance: number; // 48 kHz samples
   replies: Reply[];
   resultsRoot: string;
 }
 export interface Options {
   ffmpeg: { path: string; sha256: string };
-  encoder?: AudioEncoder; // по умолчанию aac
-  audioBitrate?: AudioBitrate; // только второй проход, по умолчанию 128k
-  preEncoderCeilingDb?: number | null; // потолок alimiter после loudnorm, dBFS; по умолчанию выключен
+  encoder?: AudioEncoder; // aac by default
+  audioBitrate?: AudioBitrate; // second pass only, 128k by default
+  preEncoderCeilingDb?: number | null; // alimiter ceiling after loudnorm, dBFS; off by default
   ffprobe: string;
   outDir: string;
   outFile: string;
@@ -135,7 +135,7 @@ export const must = (ok: unknown, why: string): void => {
 export const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 
-// ---------- конфиг (rollout/config.schema.json, task671-rollout-config/v1) ----------
+// ---------- config (rollout/config.schema.json, task671-rollout-config/v1) ----------
 const str = (o: Record<string, unknown>, k: string, what: string): string => {
   const v = o[k];
   must(typeof v === 'string' && v.length > 0, `${what}.${k} должен быть непустой строкой`);
@@ -236,8 +236,8 @@ export function resolveFrom(c: Config, p: string): string {
   return isAbsolute(p) ? p : resolve(c.dir, p);
 }
 
-// ---------- длина MP3 (метод r3: пакеты минус skip/padding, ffprobe -show_packets) ----------
-/** Сумма длительностей пакетов (в тиках time_base) и отсчёты skip/padding из side data. */
+// ---------- MP3 length (r3 method: packets minus skip/padding, ffprobe -show_packets) ----------
+/** Sum of packet durations (in time_base ticks) plus skip/padding samples from side data. */
 function sumPackets(packets: unknown[], what: string): { ts: bigint; cut: bigint } {
   let ts = 0n;
   let cut = 0n;
@@ -272,10 +272,10 @@ export function mp3Samples48(probe: unknown, what: string): number {
   must((ts * BigInt(rate)) % den === 0n, `${what}: пакеты не дают целого числа отсчётов`);
   const native = (ts * BigInt(rate)) / den - cut;
   must(native > 0n, `${what}: длина MP3 ≤ 0`);
-  return Number((native * 48000n) / BigInt(rate)) + 1; // floor + 1: верхняя оценка, как n48Max у r3
+  return Number((native * 48000n) / BigInt(rate)) + 1; // floor + 1: upper estimate, like n48Max in r3
 }
 
-// ---------- план ----------
+// ---------- plan ----------
 export function buildPlan(c: Config, mode: Mode, mp3: number[]): Plan {
   must(mp3.length === c.replies.length, 'число длин MP3 не равно числу реплик');
   must(
@@ -323,7 +323,7 @@ const branch = (r: Row): string => {
   const vol = r.volume === 1 ? '' : `,volume=${r.volume}`;
   return `[${r.index}:a:0]asetpts=PTS-STARTPTS,aresample=${SR},aformat=sample_fmts=fltp:sample_rates=${SR}:channel_layouts=mono${trim}${vol},ashowinfo@vo${nn},adelay=delays=${r.delay}S:all=1[vo${r.index}]`;
 };
-/** Потолок в dBFS → линейный предел alimiter (10^(X/20), 10 знаков). */
+/** Ceiling in dBFS → linear alimiter limit (10^(X/20), 10 decimals). */
 export function ceilingLimit(db: number): number {
   const { min, max } = CEILING_RANGE_DB;
   must(
@@ -332,7 +332,10 @@ export function ceilingLimit(db: number): number {
   );
   return Number((10 ** (db / 20)).toFixed(10));
 }
-/** Звено потолка после loudnorm, перед кодером; latency=1 — иначе alimiter сдвинет звук на окно упреждения (240 отсчётов). */
+/**
+ * Ceiling stage after loudnorm, before the encoder; latency=1 — otherwise alimiter shifts audio by
+ * its lookahead window (240 samples).
+ */
 export const ceilingFilter = (db: number): string =>
   `alimiter=limit=${ceilingLimit(db)}:level=disabled:latency=1`;
 export function buildGraph(

@@ -1,4 +1,4 @@
-// Дерево «только что из Git»: без video:prepare порождаемых sketches.js на диске нет.
+// A tree "fresh from Git": without video:prepare there are no generated sketches.js files on disk.
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { constants } from 'node:fs';
@@ -15,9 +15,9 @@ import type { materializeShared } from './video-captions-generators.test/shared-
 const repo = resolve(import.meta.dirname, '..');
 const HELPERS = 'scripts/video-captions-generators.test';
 
-/** Копия отслеживаемых файлов video и помощников теста во временном каталоге. */
+/** Copy of tracked video files and test helpers into a temporary directory. */
 const cleanTree = async (): Promise<string> => {
-  // realpath: на macOS tmpdir — ссылка, а команды сверяют свой настоящий путь с argv
+  // realpath: on macOS tmpdir is a symlink, while commands compare their real path with argv
   const dir = await realpath(await mkdtemp(join(tmpdir(), 'clean-tree-')));
   const tracked = execFileSync('git', ['ls-files', '-z', '--', 'video', HELPERS], {
     cwd: repo,
@@ -32,7 +32,7 @@ const cleanTree = async (): Promise<string> => {
   return dir;
 };
 
-/** Порождаемые источники и ролики, в которые они раскладываются. */
+/** Generated sources and the clips they are laid out into. */
 const built = sketchVariants(ROOT.shared);
 const usesBuilt = filmCopies().flatMap((copy) => {
   const variant = built.find(({ path }) => path === copy.source);
@@ -64,7 +64,7 @@ await test('материализация ролика собирает sketches.
 await test('film-copies --check: копия без источника названа, а не ENOENT', async () => {
   const dir = await cleanTree();
   try {
-    // прежняя рабочая копия после pull: копия ролика осталась, источник больше не в Git
+    // previous working copy after pull: the clip copy remains, the source is no longer in Git
     const copy = usesBuilt[0]!;
     const left = join(dir, 'video', copy.path);
     await mkdir(dirname(left), { recursive: true });
@@ -79,7 +79,7 @@ await test('film-copies --check: копия без источника назва
     assert.match(stale.stderr, /источника нет на диске, выполните npm run video:prepare/u);
     assert.ok(stale.stderr.includes(copy.path), stale.stderr);
     assert.doesNotMatch(stale.stderr, /ENOENT/u);
-    // после сборки вариантов та же копия совпадает
+    // same copy matches after building the variants
     assert.equal(run('video/_shared/build-sketch-variants.ts').status, 0);
     const prepared = run('video/_shared/film-copies.ts', '--check');
     assert.equal(prepared.status, 0, prepared.stderr);

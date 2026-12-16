@@ -1,8 +1,8 @@
-// Щуп низа для `scene.ts check`: подкладывает в каждый видимый «ящик» (фон, рамка, обрезка overflow) невидимый текст «x» у его нижнего края,
-// и встроенная проверка hyperframes --caption-zone ловит его, если низ ящика ниже SAFE_BOTTOM. Классы компонентов не перечисляются.
-// Не проверяются: инлайновые элементы, мелкие (< 24×40 px: линии, точки, шкалы), элементы внутри обрезающего предка (их ограничивает сам предок), заменяемые (img/video/svg),
-// всё с data-layout-allow-caption-zone на элементе или предке (субтитры). Намеренный заход помечайте data-layout-allow-caption-zone с причиной.
-// Выполняется в странице: scene.ts снимает типы перед тем, как подложить щуп в index.html.
+// Bottom probe for `scene.ts check`: injects invisible "x" text at the bottom edge of every visible "box" (background, frame, overflow clip),
+// and the built-in hyperframes --caption-zone check catches it when the box bottom is below SAFE_BOTTOM. Component classes are not listed.
+// Not checked: inline elements, small ones (< 24×40 px: lines, dots, scales), elements inside a clipping ancestor (the ancestor constrains them), replaced ones (img/video/svg),
+// anything with data-layout-allow-caption-zone on the element or an ancestor (subtitles). Mark intentional overruns with data-layout-allow-caption-zone plus a reason.
+// Runs in the page: scene.ts strips types before injecting the probe into index.html.
 (function () {
   type Probed = HTMLElement & { __bb?: number };
   const SKIP =

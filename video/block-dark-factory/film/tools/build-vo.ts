@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Раскладывает озвучку блоков (assets/vo/block-N.*) по сценам и пересобирает scenes.json.
+// Lays out the block voiceovers (assets/vo/block-N.*) across scenes and rebuilds scenes.json.
 //   node tools/build-vo.ts
-// Блоки: 0м (карта), 0 (крючок), 1–7 (части; 7 — финал). Блок N → assets/vo/scene-N.mp3, scene-N.alignment.json и scene-NN.alignment.js (id сцены NN).
-// Длительность сцены = звук + хвост (TAIL); заставки частей — наложение TITLE секунд на начало сцены (overlay).
+// Blocks: 0m (map), 0 (hook), 1–7 (parts; 7 — final). Block N → assets/vo/scene-N.mp3, scene-N.alignment.json and scene-NN.alignment.js (scene id NN).
+// Scene duration = audio + tail (TAIL); part title cards — an overlay of TITLE seconds on the scene start (overlay).
 type Scene = {
   n?: number | string;
   id?: string;
@@ -29,7 +29,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const TAIL: Record<string, number> = { '0m': 1.5, 0: 1.5, 7: 4.8 }; // хвост после речи, с; у остальных TAIL_PART
+export const TAIL: Record<string, number> = { '0m': 1.5, 0: 1.5, 7: 4.8 }; // tail after speech, s; others use TAIL_PART
 export const TAIL_PART = 1.5;
 const HEADER = { mode: 'parts', total: 7 };
 const meta: Record<
@@ -47,7 +47,7 @@ const CH: Record<number, string> = {
 };
 for (const n of [1, 2, 3, 4, 5, 6, 7]) meta[n] = { n, chapter: CH[n]!, step: n, title: CH[n]! };
 meta[0] = { n: 0, chapter: 'Зачем это нужно', step: null, title: 'Крючок' };
-meta['0m'] = { ...meta[0], n: '0m', title: 'Карта маршрута' }; // карта курса перед вступлением: глава та же, что у вступления
+meta['0m'] = { ...meta[0], n: '0m', title: 'Карта маршрута' }; // course map before the intro: same chapter as the intro
 
 const out: Scene[] = [];
 mkdirSync(`${root}/assets/vo`, { recursive: true });

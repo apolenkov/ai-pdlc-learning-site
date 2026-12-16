@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scenes.json по озвучке: длительность сцены = звук + хвост TAIL (пауза между главами по сценарию ≈ 1,2 с).
+// scenes.json by voiceover: scene duration = audio + TAIL tail (pause between chapters per script ≈ 1.2 s)
 //   node tools/build-vo.ts
 declare const JSON: {
   parse<T = unknown>(input: string): T;

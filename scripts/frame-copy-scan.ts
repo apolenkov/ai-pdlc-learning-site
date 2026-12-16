@@ -3,12 +3,12 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
 /**
- * Сканер кадровых текстов роликов для стража терминологии (reviewer P7-R2, п.2):
- *  1) одиночное «менеджер» в строковых литералах `video/<ролик>/film/compositions/*.html`
- *     и в `film/briefs/*.md` — роль без имени человека запрещена (исключения ниже);
- *  2) «отметки» в смысле одобрения в VTT и в строковых литералах композиций — запрещены;
- *     разрешены только галочки задач («отметки задач», «отметка без доказательства» и т.п.).
- * Гейт перенесён из integration-скрипта в репозиторий, чтобы проверка жила с кодом.
+ * Frame-text scanner for films, for the terminology guard (reviewer P7-R2, item 2): 1) a lone
+ * "manager" in string literals of `video/<film>/film/compositions/*.html` and in
+ * `film/briefs/*.md` — a role without a person's name is forbidden (exceptions below); 2) "marks"
+ * in the approval sense in VTT and in composition string literals — forbidden; only task
+ * checkmarks are allowed ("task marks", "mark without proof", etc.). The gate moved from the
+ * integration script into the repo so the check lives with the code.
  */
 
 const root = resolve(import.meta.dirname, '..');
@@ -16,10 +16,10 @@ const videoRoot = resolve(root, 'video');
 
 export type FrameProblem = Readonly<{ file: string; line: number; message: string }>;
 
-/** 1-based номер строки по смещению в тексте. */
+/** 1-based line number from an offset in the text. */
 const lineAt = (text: string, index: number): number => text.slice(0, index).split('\n').length;
 
-/** Строковые литералы HTML-композиции без комментариев: «что видно в кадре». */
+/** String literals of an HTML composition without comments: "what is visible in frame". */
 export const compositionLiterals = (html: string): readonly { text: string; line: number }[] => {
   const out: { text: string; line: number }[] = [];
   let i = 0;
@@ -57,14 +57,14 @@ export const compositionLiterals = (html: string): readonly { text: string; line
   return out;
 };
 
-/** Каталоги всех роликов с кадрами (включая landing-*): video/<каталог>/film. */
+/** Directories of all films with frames (including landing-*): video/<dir>/film. */
 const filmDirs = async (): Promise<string[]> =>
   (await readdir(videoRoot, { withFileTypes: true }))
     .filter((entry) => entry.isDirectory() && existsSync(join(videoRoot, entry.name, 'film')))
     .map((entry) => entry.name)
     .sort();
 
-/** Исключения одиночного «менеджер»: роль enabling-team, «пакетный менеджер», имя человека рядом. */
+/** Exceptions to a lone "manager": enabling-team role, "batch manager", a person's name nearby. */
 const managerExceptions: readonly RegExp[] = [
   /Менеджер внедрения/iu,
   /пакетн[а-яё]*\s+менеджер/iu,
@@ -72,7 +72,7 @@ const managerExceptions: readonly RegExp[] = [
   /[А-ЯЁ][а-яё]{2,}(?:ой|ов|ев|ин|ын|ине|ину)\s*,?\s*менеджер/iu,
 ];
 
-/** Одиночное «менеджер» — нарушение, если это роль без имени человека. */
+/** A lone "manager" is a violation if it is a role without a person's name. */
 export const singleManagerProblems = (file: string, text: string): FrameProblem[] => {
   const problems: FrameProblem[] = [];
   for (const match of text.matchAll(/менеджер[а-яё]*/giu)) {
@@ -88,7 +88,7 @@ export const singleManagerProblems = (file: string, text: string): FrameProblem[
   return problems;
 };
 
-/** Галочки задач — единственное, что разрешено со словом «отмет». */
+/** Task checkmarks are the only thing allowed with the stem "mark". */
 const markingExceptions: readonly RegExp[] = [
   /Задачу отмечают только после проверки/iu,
   /Задачи[^]{0,160}отметила модель/iu,
@@ -97,7 +97,7 @@ const markingExceptions: readonly RegExp[] = [
   /отметка не ставится/iu,
 ];
 
-/** «Отметки» в смысле одобрения — нарушение; разрешены только галочки задач. */
+/** "Marks" in the approval sense is a violation; only task checkmarks are allowed. */
 export const markingProblems = (file: string, video: string, text: string): FrameProblem[] => {
   const problems: FrameProblem[] = [];
   for (const match of text.matchAll(/отмет|отмеч/giu)) {
@@ -114,7 +114,7 @@ export const markingProblems = (file: string, video: string, text: string): Fram
   return problems;
 };
 
-/** Кадры и брифы всех роликов: «менеджер» допустим только при имени человека. */
+/** Frames and briefs of all films: "manager" is allowed only next to a person's name. */
 export const frameManagerProblems = async (): Promise<FrameProblem[]> => {
   const problems: FrameProblem[] = [];
   for (const dir of await filmDirs()) {
@@ -139,7 +139,7 @@ export const frameManagerProblems = async (): Promise<FrameProblem[]> => {
   return problems;
 };
 
-/** VTT и строковые литералы кадров: «отметки» в смысле одобрения запрещены. */
+/** VTT and frame string literals: "marks" in the approval sense are forbidden. */
 export const frameMarkingProblems = async (): Promise<FrameProblem[]> => {
   const problems: FrameProblem[] = [];
   for (const dir of await filmDirs()) {

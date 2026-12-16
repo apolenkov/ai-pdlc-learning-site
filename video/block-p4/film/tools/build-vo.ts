@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Раскладывает озвучку блоков (assets/vo/block-N.*) по сценам и пересобирает scenes.json.
-//   node tools/build-vo.ts <id,id>   # TASK-685: только выбранные блоки (сейчас 3,5); остальные active-файлы и записи scenes.json сохраняются по значению
-// Блоки: 0, 0b (как меняется процесс), 1–5 (части), 6 (финал). Блок N → assets/vo/scene-N.mp3, scene-N.alignment.json и scene-NN.alignment.js (id сцены NN).
-// Длительность сцены = звук + хвост (TAIL); заставки частей — наложение TITLE секунд на начало сцены (overlay).
+// Lays out the block voiceovers (assets/vo/block-N.*) across scenes and rebuilds scenes.json.
+// node tools/build-vo.ts <id,id> # TASK-685: only the selected blocks (currently 3,5); the other active files and scenes.json entries are kept by value
+// Blocks: 0, 0b (how the process changes), 1–5 (parts), 6 (finale). Block N → assets/vo/scene-N.mp3, scene-N.alignment.json and scene-NN.alignment.js (scene id NN).
+// Scene duration = audio + tail (TAIL); part title cards — an overlay of TITLE seconds on the scene start (overlay).
 type Scene = {
   n?: number | string;
   id?: string;
@@ -33,13 +33,13 @@ const root: Extract<Parameters<typeof copyFileSync>[0], string> = resolve(
   dirname(fileURLToPath(import.meta.url)),
   '..',
 );
-export const TITLE = 2; // заставка части поверх первой фразы
-export const TAIL: Record<string, number> = { '0m': 1.5, 0: 1.5, '0b': 1.5, 3: 2.2, 5: 1.8, 6: 3 }; // хвост после речи, с; у частей TAIL_PART
-// 3: 2.2 — последняя реплика части 3 (9 слов) обрезается заставкой t4 (tail) и должна держаться ≥ 9/3 + 1 = 4 с.
+export const TITLE = 2; // part title card over the first phrase
+export const TAIL: Record<string, number> = { '0m': 1.5, 0: 1.5, '0b': 1.5, 3: 2.2, 5: 1.8, 6: 3 }; // tail after speech, s; for parts TAIL_PART
+// 3: 2.2 — the last line of part 3 (9 words) is cut by bumper t4 (tail) and must hold ≥ 9/3 + 1 = 4 s.
 export const TAIL_PART = 2;
 
-// R2: одобренный план двух tail-заставок (t2/t4 ложатся на тихий хвост предыдущей сцены).
-// Конфиг обязан существовать и совпадать с нативными фактами; иначе STOP до любых записей.
+// R2: approved two-tail-card plan (t2/t4 land on the quiet tail of the previous scene).
+// The config must exist and match native facts; otherwise STOP before any writes.
 const PLAN_FILE = `${root}/tools/vo-tail-plan.json`;
 const fail: (msg: string) => never = (msg) => {
   throw new Error(`build-vo: ${msg}; активные файлы не изменены`);
@@ -78,7 +78,7 @@ const plan: {
   }[];
 } = JSON.parse(readFileSync(PLAN_FILE, 'utf8'));
 if (plan.format !== 1) fail('vo-tail-plan.json: неизвестный format');
-// TASK-685: исторический литерал 221,5 убран; filmSeconds берётся из принятого плана и сверяется с картой ниже.
+// TASK-685: historical literal 221.5 removed; filmSeconds comes from the approved plan and is checked against the map below.
 if (TITLE !== plan.titleDurationSeconds) fail('vo-tail-plan.json: titleDurationSeconds != 2');
 if (
   !plan.clock ||
@@ -126,7 +126,7 @@ if (
     .join(',') !== '2,4'
 )
   fail('vo-tail-plan.json: tail-титры должны быть ровно of=2 и of=4');
-// Выбранные блоки: явный список, без «all». Остальные active-аудио, alignment и записи scenes.json не трогаются.
+// Selected blocks: an explicit list, no "all". Other active audio, alignment and scenes.json records are untouched.
 const SELECTED = (process.argv[2] ?? '').split(',').filter(Boolean);
 const BLOCKS = ['0m', '0', '0b', '1', '2', '3', '4', '5', '6'];
 if (
@@ -157,7 +157,7 @@ meta['0b'] = {
   step: null,
   title: 'Как меняется процесс',
 };
-meta['0m'] = { ...meta[0], n: '0m', title: 'Карта маршрута' }; // карта курса перед вступлением: глава та же, что у вступления
+meta['0m'] = { ...meta[0], n: '0m', title: 'Карта маршрута' }; // course map before the intro: same chapter as the intro
 
 // Check every block before creating directories or replacing any active media/metadata.
 // A partial/interrupted TTS run leaves old blocks in assets/vo; those must keep production pending.
@@ -179,17 +179,17 @@ const prepared = ['0m', 0, '0b', ...Array.from({ length: 6 }, (_, i) => i + 1)].
   return { n, align };
 });
 
-// W3b (TASK-685): блок 0м не переозвучивался. Активный scene-0m.mp3 — та же запись, выровненная по громкости
-// (scripts/vo-levels.ts), поэтому его байты отличаются от block-0m.mp3. Сборка его не перезаписывает
-// и останавливается ДО первого каталога/файла, если его нет. Остальные блоки (0, 0б, 1–6) переозвучены и заменяются.
+// W3b (TASK-685): block 0m was not re-voiced. The active scene-0m.mp3 is the same recording, level-matched
+// (scripts/vo-levels.ts), so its bytes differ from block-0m.mp3. The build does not overwrite it
+// and stops BEFORE the first directory/file if it is missing. The other blocks (0, 0b, 1–6) were re-voiced and are replaced.
 const KEEP_ACTIVE = new Set(['0m']);
 for (const n of KEEP_ACTIVE) {
   if (!existsSync(`${root}/assets/vo/scene-${n}.mp3`))
     fail(`нет активного scene-${n}.mp3: блок ${n} не переозвучивается, подмена запрещена`);
 }
 
-// R2: длительности снимаются до любых записей (ffprobe только читает assets/vo).
-// Выбранные блоки меряем по активному (выровненному по громкости) scene-N.mp3 — это реальный звук фильма; остальные — как в принятом плане.
+// R2: durations are captured before any writes (ffprobe only reads assets/vo).
+// Selected blocks are measured from the active (level-matched) scene-N.mp3 — that is the real film sound; the rest — as in the approved plan.
 const probed = prepared.map(({ n }) =>
   Number(
     execFileSync(
@@ -212,7 +212,7 @@ const probed = prepared.map(({ n }) =>
 if (probed.some((d) => !Number.isFinite(d) || d <= 0))
   fail('ffprobe: неизвестная длительность озвучки');
 
-// R2: план фильма строится и проверяется в памяти до любых записей.
+// R2: the film plan is built and validated in memory before any writes.
 const out: Scene[] = [];
 const previousScenes: (Scene & { audioDuration: number })[] = JSON.parse(
   readFileSync(`${root}/scenes.json`, 'utf8'),
@@ -264,7 +264,7 @@ prepared.forEach(({ n, align }, i) => {
   });
 });
 
-// R2: fail-closed проверки двух tail-заставок (t2/t4). Любой дрейф = STOP до записей.
+// R2: fail-closed checks of the two tail cards (t2/t4). Any drift = STOP before writes.
 const tails = out.filter((s) => s.kind === 'title' && s.tail === true);
 if (tails.length !== 2 || tails.map((s) => s.id).join(',') !== 't2,t4')
   fail('в плане должны быть ровно два tail-титра t2,t4');

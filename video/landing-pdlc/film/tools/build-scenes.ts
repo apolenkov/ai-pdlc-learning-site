@@ -1,4 +1,4 @@
-// Композиции из таймингов озвучки; общие index/sync/captions остаются конвейером курса.
+// Compositions from voiceover timings; shared index/sync/captions stay the course pipeline
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';

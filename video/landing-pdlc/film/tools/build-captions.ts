@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Субтитры, транскрипт и девять глав landing-pdlc из нормализованного выравнивания.
+// Subtitles, transcript and nine landing-pdlc chapters from the normalized alignment
 //   node tools/build-captions.ts
-// Вход: scenes.json и assets/vo/scene-N.alignment.json.
-// Выход: ../landing-pdlc.srt, .vtt, .transcript.txt, .chapters.json.
+// Input: scenes.json and assets/vo/scene-N.alignment.json
+// Output: ../landing-pdlc.srt, .vtt, .transcript.txt, .chapters.json
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -54,8 +54,8 @@ const ts = (t: number, sep: string) => {
 const mmss = (t: number) =>
   `${String(Math.floor(t / 60)).padStart(2, '0')}:${(t % 60).toFixed(1).padStart(4, '0')}`;
 
-// реплики строятся из озвучки (assets/vo/scene-N.alignment.json) теми же правилами деления, что Kit.subtitles,
-// но с лимитом на экран: реплика ≤ 2 строк по ≤ 42 знака, чтобы ничего не выходило за кадр
+// cues are built from the voiceover (assets/vo/scene-N.alignment.json) with the same split rules as Kit.subtitles,
+// but with a screen limit: cue ≤ 2 lines of ≤ 42 chars so nothing goes off-frame
 const MAX_LINE = 42,
   MAX_CUE = 80,
   HOLD = 0.35;
@@ -110,7 +110,7 @@ function wrap(t: string) {
       .map((m) => m.index)
       .filter((i) => i <= MAX_LINE + slack && t.length - i - 1 <= MAX_LINE + slack)
       .sort((x, y) => Math.abs(x - mid) - Math.abs(y - mid))[0];
-  const sp = cand(/ /g) ?? cand(/ /g, 2) ?? cand(/\u00a0/g); // запас: 2 знака сверх лимита вместо висящего предлога; затем разрыв у неразрывного пробела
+  const sp = cand(/ /g) ?? cand(/ /g, 2) ?? cand(/\u00a0/g); // slack: 2 chars over the limit instead of a dangling preposition; then a break at the non-breaking space
   if (sp == null) throw new Error(`Реплику не удалось уложить в 2 строки по ${MAX_LINE}: ${t}`);
   return `${t.slice(0, sp)}\n${t.slice(sp + 1)}`;
 }
@@ -169,7 +169,7 @@ for (const s of scenes) {
 }
 writeFileSync(`${R}.transcript.txt`, lines.join('\n'));
 
-// Девять названий из сценария, без искусственного вступления и счётчиков частей.
+// Nine titles from the script, no artificial intro and no part counters
 const chapters = scenes.map((s) => ({
   n: s.n,
   title: s.title,

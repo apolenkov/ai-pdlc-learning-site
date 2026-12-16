@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Самопроверка чистых функций набора: timeOf и деление субтитров. Запуск: node tools/test-kit.ts
+// Self-check of the kit's pure functions: timeOf and subtitle splitting. Run: node tools/test-kit.ts
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';

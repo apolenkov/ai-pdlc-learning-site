@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Проверка и рендер ОДНОЙ сцены без правки общего index.html.
-//   node tools/scene.ts N check       (N = номер сцены или id заставки, например t3)
+// Check and render a SINGLE scene without touching the shared index.html.
+// node tools/scene.ts N check (N = scene number or intro id, e.g. t3)
 //   node tools/scene.ts N snapshot [--at 2,6,12]        -> film/snapshots/scene-NN/
 //   node tools/scene.ts N render                        -> film/renders/scene-NN.mp4
-// Создаёт film/work/scene-NN/ (index.html для одной сцены + копии assets, kit, compositions).
+// Creates film/work/scene-NN/ (index.html for one scene + copies of assets, kit, compositions).
 declare const JSON:Pick<typeof globalThis.JSON,"stringify"> & {parse<T=unknown>(text:string):T};
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, cpSync, rmSync, copyFileSync, existsSync, statSync, writeFileSync } from "node:fs";
@@ -24,7 +24,7 @@ if (!entry) throw new Error(`Сцена ${pad} не найдена`);
 const dir = `${root}/work/scene-${pad}`;
 rmSync(dir, { recursive: true, force: true });
 mkdirSync(dir, { recursive: true });
-// Заставки используют только шрифты, GSAP и kit.
+// Intros use only fonts, GSAP and kit.
 const lean = (src:string) => !/\/compositions\/scene-/.test(src) || src.includes(`/compositions/scene-${pad}.`);
 const leanAssets = (src:string) => !/\/assets\/(rec|vo[^/]*)(\/|$)/.test(src);
 for (const d of ["assets", "kit", "compositions"]) cpSync(`${root}/${d}`, `${dir}/${d}`, { recursive: true, filter: entry.kind === "title" ? (src:string) => lean(src) && leanAssets(src) : (src:string) => lean(src) });
@@ -36,15 +36,15 @@ const env = { ...process.env, HYPERFRAMES_NO_TELEMETRY: "1", HYPERFRAMES_SKIP_SK
 let extra = rest;
 if (cmd === "snapshot" && !rest.includes("-o") && !rest.includes("--output")) { mkdirSync(`${root}/snapshots`, { recursive: true }); extra = ["-o", `${root}/snapshots/scene-${pad}`, ...rest]; }
 if (cmd === "render" && !rest.includes("-o") && !rest.includes("--output")) { mkdirSync(`${root}/renders`, { recursive: true }); extra = ["--output", `${root}/renders/scene-${pad}.mp4`, ...rest]; }
-// кадры записей экрана извлекаются в PNG (без JPEG-артефактов на тексте интерфейса)
+// screen-recording frames are extracted to PNG (no JPEG artifacts on UI text)
 if (cmd === "render" && !extra.includes("--video-frame-format")) extra = [...extra, "--video-frame-format", "png"];
-// Нижняя граница контента: плашка субтитров начинается около y=867 (1080p), контент — не ниже 825 (550 в 720p).
-// Встроенная проверка hyperframes --caption-zone: текст ниже границы — ошибка; субтитры помечены data-layout-allow-caption-zone.
+// Content bottom bound: the caption bar starts around y=867 (1080p), content no lower than 825 (550 at 720p).
+// Built-in hyperframes --caption-zone check: text below the bound is an error; captions are marked data-layout-allow-caption-zone.
 export const SAFE_BOTTOM = 825;
 const SEEK = Array.from({ length: 40 }, (_, i) => ((i + 1) / 40).toFixed(3)).join(",");
 if (cmd === "check" && !extra.includes("--caption-zone")) extra = [...extra, "--caption-zone", `x0=0;y0=${(SAFE_BOTTOM / 1080).toFixed(4)};x1=1;y1=1;severity=error;seek=${SEEK}`];
-// Рамки и фоны (не только текст) тоже не ниже SAFE_BOTTOM: на время check в каждый «ящик» (фон, рамка, обрезка) кладётся невидимый щуп
-// (tools/bb-probe.ts), и встроенная caption-zone-проверка ловит его вместе с текстом. Исключение — data-layout-allow-caption-zone.
+// Frames and backgrounds (not just text) also stay above SAFE_BOTTOM: during check an invisible probe is placed in every "box" (background, frame, crop)
+// (tools/bb-probe.ts), and the built-in caption-zone check catches it along with the text. Exception — data-layout-allow-caption-zone.
 if (cmd === "check") {
   writeFileSync(
     `${dir}/bb-probe.js`,
@@ -53,7 +53,7 @@ if (cmd === "check") {
   const idx = `${dir}/index.html`;
   writeFileSync(idx, readFileSync(idx, "utf8").replace("</body>", `<script src="bb-probe.js"></script></body>`));
 }
-// замок браузерной работы (check/snapshot/render): один Chromium за раз на всех сессиях ролика; мёртвый замок (>20 мин) снимается
+// browser work lock (check/snapshot/render): one Chromium at a time across all video sessions; a dead lock (>20 min) is released
 const lock = `${root}/work/.snaplock`;
 const sleep = (ms:number) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 {

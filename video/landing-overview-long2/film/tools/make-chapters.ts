@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Главы ролика по разделам главной: <ролик>.chapters.json (формат block-*: n, title, step, chapter, start, titleStart, speechStart, end)
-// и <ролик>.chapters.vtt (дорожка <track kind="chapters">).
-// Глава на границе сцены начинается со старта сцены (scenes.json, поле chapter);
-// глава внутри сцены (scenes.json, поле chapters: [{ title, from }]) — с начала реплики VTT, текст которой начинается с `from`.
-// Сначала node tools/make-vtt.ts ../landing-overview-long2.vtt, затем:
+// Video chapters by landing sections: <video>.chapters.json (block-* format: n, title, step, chapter, start, titleStart, speechStart, end)
+// and <video>.chapters.vtt (<track kind="chapters"> track)
+// Chapter on a scene boundary starts at scene start (scenes.json, chapter field)
+// chapter inside a scene (scenes.json, chapters: [{ title, from }]) — from the start of the VTT line whose text begins with `from`
+// First run node tools/make-vtt.ts ../landing-overview-long2.vtt, then:
 //   node tools/make-chapters.ts
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';

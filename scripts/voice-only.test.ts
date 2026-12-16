@@ -20,7 +20,7 @@ import {
 } from '../video/_shared/tools/voice-only.ts';
 import { loadFixture, loudnorm, probeJson } from './voice-only-test-support.ts';
 
-// ---------- argv токен в токен с принятым r3 ----------
+// ---------- argv token for token with the accepted r3 ----------
 await test('--from-pin на данных r3: argv обоих проходов совпадает с принятым stage3-remux/COMMANDS.json', () => {
   const f = loadFixture();
   const c = parseConfig(f.config, 'pin', '/cfg');
@@ -61,7 +61,7 @@ await test('argv: запрещённые токены и afade отсутств�
   assert.equal(argv2[0], '-n');
 });
 
-// ---------- режимы и δ ----------
+// ---------- modes and δ ----------
 await test('δ: --from-pin берёт expectedDelta16 × 3 (80 → 240), --from-render требует 0', () => {
   const f = loadFixture();
   assert.equal(parseConfig(f.config, 'pin', '/cfg').delta, 240);
@@ -77,7 +77,7 @@ await test('δ: --from-pin берёт expectedDelta16 × 3 (80 → 240), --from-
   );
 });
 
-// ---------- помощники ----------
+// ---------- helpers ----------
 interface Spec {
   start: number;
   dur: number;
@@ -115,7 +115,7 @@ const plan = (specs: Spec[], base?: number) => {
   return buildPlan(b.c, 'pin', b.mp3);
 };
 
-// ---------- обрезка по data-duration ----------
+// ---------- trimming by data-duration ----------
 await test('MP3 длиннее data-duration: atrim по data-duration; в пределах 0,01 с — без обрезки', () => {
   const b = build([
     { ...A, mp3: 60000 },
@@ -139,7 +139,7 @@ await test('replicaTrimToleranceS управляет допуском обрез
 });
 
 await test('обрезка освобождает зазор: без неё было бы наложение, при data-duration длиннее — оно есть', () => {
-  assert.equal(plan([{ ...A, mp3: 90000 }, B]).rows[0]?.length, 48000); // конец 48240 < 72240
+  assert.equal(plan([{ ...A, mp3: 90000 }, B]).rows[0]?.length, 48000); // end 48240 < 72240
   assert.throws(
     () => plan([{ ...A, dur: 2, mp3: 90000 }, B]),
     /заходит на реплику 2 на 18000 отсчётов/,
@@ -147,12 +147,12 @@ await test('обрезка освобождает зазор: без неё бы
 });
 
 await test('перекрытие: касание допустимо, наложение на 1 отсчёт отклоняется', () => {
-  assert.equal(plan([{ start: 0, dur: 1.5, mp3: 72000 }, B]).minGap, 0); // конец 72240 == начало
+  assert.equal(plan([{ start: 0, dur: 1.5, mp3: 72000 }, B]).minGap, 0); // end 72240 == start
   assert.throws(() => plan([{ start: 0, dur: 1.5, mp3: 72001 }, B]), /на 1 отсчётов/);
 });
 
 await test('граница длины основы: конец последней реплики == основа допустим, +1 — нет', () => {
-  // вторая реплика: начало 72240, длина 24000, конец 96240
+  // second line: start 72240, length 24000, end 96240
   assert.equal(plan([A, B], 96240).lastEnd, 96240);
   assert.throws(() => plan([A, B], 96239), /за пределами основы 96239/);
 });
@@ -206,9 +206,9 @@ await test('опции: ffmpeg по умолчанию — принятая сб
   assert.equal(buildOptions(c, 'render', {}).outFile, 't.voice-only.mp4');
 });
 
-// ---------- длина MP3 ----------
+// ---------- MP3 length ----------
 await test('длина MP3: метод r3 (пакеты − skip − padding), floor + 1 как n48Max; значения r3 воспроизводятся', () => {
-  assert.equal(mp3Samples48(JSON.parse(probeJson(264600)), 'vo-01'), 288001); // 6,0 с
+  assert.equal(mp3Samples48(JSON.parse(probeJson(264600)), 'vo-01'), 288001); // 6.0 s
   assert.equal(mp3Samples48(JSON.parse(probeJson(1134703)), 'vo-02'), 1235051);
   assert.equal(mp3Samples48(JSON.parse(probeJson(599387)), 'vo-03'), 652395);
   assert.throws(() => mp3Samples48({ streams: [], packets: [] }, 'x'), /один поток mp3/);

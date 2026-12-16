@@ -314,7 +314,7 @@ await test('feedback F1–F2: every route guide opens with a page-level «Зач
           ))?.[1] ?? '';
     assert.match(why, /Проблема[\s\S]*Цель/u, `guide ${id}: проблема → цель`);
     assert.doesNotMatch(why, /Раньше/u, `guide ${id}: no Раньше frame`);
-    if (id === 'sdd') continue; // у SDD рационал длиннее и без упоминания Git
+    if (id === 'sdd') continue; // The SDD rationale is longer and makes no mention of Git
     assert.match(why, /Git/u, `guide ${id}: why this format`);
     assert.ok(
       (why.replace(/<[^>]+>/gu, '').match(/[.!?](?:\s|$)/gu) ?? []).length <= 4,

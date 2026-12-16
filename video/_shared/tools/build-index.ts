@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Генерирует корневую композицию по scenes.json.
-//   node tools/build-index.ts                       -> index.html со всеми сценами
-//   node tools/build-index.ts --only 3 --out work/scene-03/index.html   -> одна сцена (для check/snapshot/render)
-// Заставка tN (kind: "title") собирается tools/build-titles.ts в compositions/scene-tN.html, озвучки нет.
-// Сцена N подключается как compositions/scene-NN.html; data-start = сумма длительностей предыдущих сцен.
+// Builds the root composition from scenes.json.
+// node tools/build-index.ts -> index.html with all scenes
+// node tools/build-index.ts --only 3 --out work/scene-03/index.html -> one scene (for check/snapshot/render)
+// Title card tN (kind: "title") is built by tools/build-titles.ts into compositions/scene-tN.html, no voiceover.
+// Scene N is wired in as compositions/scene-NN.html; data-start = sum of previous scenes' durations.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,16 +14,16 @@ const opt = (k: string) => {
   const i = args.indexOf(k);
   return i >= 0 ? args[i + 1] : undefined;
 };
-const only = opt('--only') || null; // "3" или "t3" (id заставки)
+const only = opt('--only') || null; // "3" or "t3" (title card id)
 const out = resolve(opt('--out') || `${root}/index.html`);
 const pad = (n: string | number) => String(n).padStart(2, '0');
-const fid = (s: Scene) => s.id || pad(s.n); // у сцен id = NN, у заставок (kind: "title") id = tN
+const fid = (s: Scene) => s.id || pad(s.n); // scenes have id = NN, title cards (kind: "title") have id = tN
 
 const manifest: Scene[] = JSON.parse(readFileSync(`${root}/scenes.json`, 'utf8'));
-const terms: [string, string][] = JSON.parse(readFileSync(`${root}/terms.json`, 'utf8')); // озвучка по-русски → написание на экране (kit.js backSub)
+const terms: [string, string][] = JSON.parse(readFileSync(`${root}/terms.json`, 'utf8')); // Russian voiceover -> on-screen spelling (kit.js backSub)
 let start = 0;
-// Заставка-наложение (overlay: true) стоит в списке перед своей сценой, начинается вместе с ней и времени не добавляет;
-// с tail: true она лежит на тихом хвосте предыдущей сцены, и первая фраза части не закрыта (block-map).
+// Overlay title card (overlay: true) sits in the list before its scene, starts with it and adds no time;
+// with tail: true it rides the silent tail of the previous scene, and the part's first phrase is not closed (block-map).
 const placed = manifest.map((s) => {
   const p = { ...s, start: s.overlay && s.tail ? start - s.duration : start };
   if (!s.overlay) start += s.duration;
@@ -64,7 +64,7 @@ for (const s of active) {
   }
 }
 
-// Титульная карточка (tools/build-poster.ts): оверлей на первых секундах всего ролика, времени не добавляет; в режиме --only её нет.
+// Poster card (tools/build-poster.ts): overlay over the first seconds of the whole reel, adds no time; absent in --only mode.
 const poster =
   only == null && existsSync(`${root}/compositions/scene-poster.html`)
     ? `      <div id="scene-poster" class="clip" data-composition-id="scene-poster" data-composition-src="compositions/scene-poster.html" data-start="0" data-duration="2.6" data-track-index="90" style="z-index:70"></div>\n`

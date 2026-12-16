@@ -20,7 +20,7 @@ import {
   truePeakOut,
 } from './voice-only-test-support.ts';
 
-// ---------- запуск с подменой процесса ----------
+// ---------- run with process substitution ----------
 
 await test('полный прогон с подменой ffmpeg: два запуска, argv/SHA/тип нормализации в квитанции, запись только в outDir', () => {
   const s = sandbox();
@@ -315,7 +315,7 @@ await test('192k передаётся запасному aac_at без изме�
   }
 });
 
-// ---------- кодер AAC (--audio-encoder aac|aac_at) и запасной путь при TP > −1,5 ----------
+// ---------- AAC encoder (--audio-encoder aac|aac_at) and fallback path at TP > −1.5 ----------
 const spectator = (): { calls: string[][]; enc: string[] } => ({ calls: [], enc: [] });
 
 await test('кодер aac, true peak готового файла в норме: пересборки нет, encoder=aac, fallbackReason=null', () => {
@@ -384,7 +384,7 @@ await test('кодер aac дал TP > −1,5: второй проход пер�
       readFileSync(join(s.opts.outDir, 'fake.aac-rejected.mp4'), 'utf8'),
       'mp4-bytes-aac',
     );
-    // кроме кодера и пути результата, argv обоих попыток совпадают токен в токен
+    // except the encoder and the result path, the argv of both attempts match token for token
     const fbArgv: unknown[] = fb['argv2'];
     assert.deepEqual(
       fbArgv.filter((tok, i) => tok !== a2[i]),

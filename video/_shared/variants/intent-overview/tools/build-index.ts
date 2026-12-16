@@ -26,7 +26,7 @@ const aligns = scenes
       `    <script src="assets/vo/scene-${String(s.n).padStart(2, '0')}.alignment.js"></script>`,
   )
   .join('\n');
-// Титульная карточка (tools/build-poster.ts): оверлей на первых секундах ролика, времени не добавляет.
+// Title card (tools/build-poster.ts): overlay on the first seconds of the video, adds no time.
 const poster = existsSync(`${film}/compositions/scene-poster.html`)
   ? `      <div id="scene-poster" class="clip" data-composition-id="scene-poster" data-composition-src="compositions/scene-poster.html" data-start="0" data-duration="2.6" data-track-index="90" style="z-index:70"></div>\n`
   : '';

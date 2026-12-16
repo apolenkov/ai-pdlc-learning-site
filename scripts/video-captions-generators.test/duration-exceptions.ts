@@ -1,15 +1,13 @@
 /**
- * Исключения длительности реплик: замороженная база из отчёта 607.
- *
- * Дорожки, собранные генератором, держат реплику в допуске 1,0–7,0 с; реплика короче
- * 0,7 с — всегда ошибка (мелькание), даже для номера из этого списка. Закоммиченные
- * реплики вне допуска перечислены здесь по номерам, у каждой своя причина: короткие
- * головы-заголовки и длинные фразы диктора без паузы. Тест сверяет список с дорожками:
- * исключение без нарушающей реплики (устаревшее) валит прогон, как и реплика вне
- * допуска без записи, поэтому ослабить порог новой записью нельзя.
+ * Cue duration exceptions: frozen baseline from report 607. Tracks built by the generator keep
+ * each cue within the 1.0–7.0 s tolerance; a cue shorter than 0.7 s is always an error (flicker),
+ * even for a number in this list. Committed cues outside tolerance are listed here by number, each
+ * with its own reason: short heading intros and long narrator phrases without a pause. The test
+ * checks the list against the tracks: an exception without a violating cue (stale) fails the run,
+ * as does a cue outside tolerance without an entry, so a new entry cannot loosen the threshold.
  */
 
-/** Номера реплик дорожки → причина, почему реплика вне допуска 1,0–7,0 с. */
+/** Track cue numbers → reason why the cue is outside the 1.0–7.0 s tolerance. */
 export type DurationReasons = Readonly<Record<number, string>>;
 
 export const DURATION_EXCEPTIONS: Record<

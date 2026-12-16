@@ -1,4 +1,4 @@
-// Entry-mode А/Б switchers: one remembered choice per guide; without JS both
+// Entry-mode A/B switchers: one remembered choice per guide; without JS both
 // variants stay visible as two sections, like figure panes before enhancement.
 export const mountModeSwitches = (main: HTMLElement, stageId: string): void => {
   const switches = [...main.querySelectorAll<HTMLElement>('[data-mode-switch]')];

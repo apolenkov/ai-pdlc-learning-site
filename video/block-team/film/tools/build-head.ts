@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// TASK-685: объявленное до рендера вступление голоса 0,1 с (3 кадра) для первой реплики.
-// Валидатор позиции (position-check) требует lag строго внутри (0, N-L), поэтому реплика 0m начинается
-// на 0,1 с корня; картина и длительности сцен не меняются. Запускать после build-index.ts:
+// TASK-685: voice intro of 0.1 s (3 frames) declared before the render for the first line.
+// The position validator (position-check) requires lag strictly inside (0, N-L), so line 0m starts
+// at 0.1 s from the root; the picture and scene durations do not change. Run after build-index.ts:
 //   node tools/build-index.ts && node tools/build-head.ts
 declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
   parse<T = unknown>(text: string): T;

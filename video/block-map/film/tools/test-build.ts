@@ -29,7 +29,7 @@ await test("index reserves planned scenes, omits absent audio and fails for an u
     const html = readFileSync(`${dir}/index.html`, "utf8");
     assert.match(html, /id="root"[^>]*data-duration="57"/);
     assert.match(html, /id="scene-10"[^>]*data-start="49"/);
-    assert.match(html, /id="scene-t1"[^>]*data-start="0"[^>]*data-duration="2"[^>]*z-index:55/); // заставка-наложение начинается вместе со сценой и времени не добавляет
+    assert.match(html, /id="scene-t1"[^>]*data-start="0"[^>]*data-duration="2"[^>]*z-index:55/); // an overlay intro starts together with the scene and adds no time
     assert.doesNotMatch(html, /<audio|alignment\.js|compositions\/scene-01/);
     assert.equal(run("--only", "10").status, 0);
     assert.match(readFileSync(`${dir}/index.html`, "utf8"), /id="scene-10"[^>]*data-start="0"/);

@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// Поиск разрывов и пауз в озвучке по выравниванию (правила озвучки course-video, D28).
+// Finding gaps and pauses in the voiceover via alignment (course-video voiceover rules, D28).
 //   node tools/vo-gaps.ts assets/vo/scene-3.mp3 assets/vo/scene-3.alignment.json [--json]
-// Тишина: ffmpeg silencedetect, порог −50 дБ, от 30 мс. Каждая тишина внутри речи относится к одному из видов
-// по выравниванию: "punct" (рядом со знаком препинания) или "off" (вне знаков).
-// Находка (finding): тишина длиннее 120 мс не рядом со знаком препинания (естественные межсловные 30–120 мс
-// допустимы: без них слова склеиваются). Выравнивание модели неточно (0,1–0,25 с), поэтому «рядом со знаком» —
-// ближе 0,3 с; разрыв внутри слова короче 120 мс так не отличить, его ловит сверка по распознаванию речи.
-// Паузы на знаках перечисляются отдельно: запятая и подобные 100–150 мс, конец предложения 280–320 мс.
-// Код выхода 1, если есть находки.
+// Silence: ffmpeg silencedetect, threshold −50 dB, from 30 ms. Each silence inside speech belongs to one of the kinds
+// by alignment: "punct" (next to punctuation) or "off" (outside punctuation).
+// Finding: a silence longer than 120 ms not next to punctuation (natural inter-word 30–120 ms
+// are acceptable: without them words stick together). Model alignment is imprecise (0.1–0.25 s), so "next to punctuation" means
+// closer than 0.3 s; a within-word gap shorter than 120 ms cannot be told apart this way, the speech-recognition cross-check catches it.
+// Pauses at punctuation are listed separately: comma and similar 100–150 ms, sentence end 280–320 ms.
+// Exit code 1 if there are findings.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -19,7 +19,7 @@ export const SOFT = new Set([',', ':', ';', '—', '–', '-', ')', '»']);
 export const HARD = new Set(['.', '!', '?', '…']);
 export const PUNCT = new Set([...SOFT, ...HARD]);
 
-/** Журнал ffmpeg silencedetect (он пишет в stderr). */
+/** ffmpeg silencedetect log (it writes to stderr). */
 export const detectSilences = (file: string) => {
   const r = spawnSync(
     'ffmpeg',
@@ -43,13 +43,16 @@ export const detectSilences = (file: string) => {
 export const parseSilences = (log: string, total: number) => {
   const starts = [...log.matchAll(/silence_start: (-?[\d.]+)/g)].map((m) => Number(m[1]));
   const ends = [...log.matchAll(/silence_end: ([\d.]+)/g)].map((m) => Number(m[1]));
-  // Тишина до конца файла не имеет silence_end.
+  // Silence running to the end of the file has no silence_end.
   return starts.map((s, i) => ({ start: Math.max(0, s), end: ends[i] ?? total }));
 };
 
-export const NEAR = 0.3; // выравнивание модели ошибается на 0,1–0,25 с: пауза «на знаке», если знак ближе, с
+export const NEAR = 0.3; // model alignment errs by 0.1–0.25 s: a pause is "at punctuation" if the punctuation is closer, within
 
-/** Вид тишины: рядом со знаком препинания (по выравниванию) или нет. Внутри слова выравнивание не различает надёжно. */
+/**
+ * Kind of silence: next to punctuation (by alignment) or not. Within a word, alignment cannot tell
+ * reliably.
+ */
 export const classify = (align: Alignment, gap: Gap) => {
   const {
     characters: ch,
@@ -81,7 +84,7 @@ export const findGaps = (file: string, align: Alignment) => {
   const findings = [];
   const punct = [];
   for (const g of parseSilences(detectSilences(file), total)) {
-    if (g.end <= first + 0.02 || g.start >= last - 0.02) continue; // до первого и после последнего слова
+    if (g.end <= first + 0.02 || g.start >= last - 0.02) continue; // before the first and after the last word
     const ms = Math.round((g.end - g.start) * 1000);
     const k = classify(align, g);
     const row = { at: Number(g.start.toFixed(3)), ms, ...k };

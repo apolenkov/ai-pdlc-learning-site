@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Проверка, кадры и рендер ОДНОЙ сцены ролика (TASK-602): рабочий каталог work/scene-NN со своим index.html (старт 0).
-//   node tools/scene.ts N check|snapshot|render [аргументы hyperframes]
-//   snapshot: --at 1,5,9 (секунды сцены) → snapshots/scene-NN/;  render → renders/scene-NN.mp4 (без звука сцены)
-// Тяжёлое (snapshot, render) запускать только через ~/work/handoffs/customdev-unify/heavy-slot.sh.
+// Check, frames and render of ONE video scene (TASK-602): working dir work/scene-NN with its own index.html (start at 0)
+// node tools/scene.ts N check|snapshot|render [hyperframes args]
+// snapshot: --at 1,5,9 (scene seconds) → snapshots/scene-NN/; render → renders/scene-NN.mp4 (no scene audio)
+// Heavy work (snapshot, render) only via ~/work/handoffs/customdev-unify/heavy-slot.sh
 declare const JSON:Pick<typeof globalThis.JSON,"stringify"> & {parse<T=unknown>(text:string):T};
 import { execFileSync } from "node:child_process";
 import { cpSync, copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -30,7 +30,7 @@ const env = { ...process.env, HYPERFRAMES_NO_TELEMETRY: "1", HYPERFRAMES_SKIP_SK
 let extra = rest;
 if (cmd === "snapshot" && !rest.includes("-o")) { mkdirSync(`${root}/snapshots`, { recursive: true }); extra = ["-o", `${root}/snapshots/scene-${pad}`, "--no-end", "--describe", "false", ...rest]; }
 if (cmd === "render" && !rest.includes("-o") && !rest.includes("--output")) { mkdirSync(`${root}/renders`, { recursive: true }); extra = ["--output", `${root}/renders/scene-${pad}.mp4`, "-q", "standard", "-w", "1", ...rest]; }
-// Нижняя граница контента 825 px из 1080 (плашка субтитров плеера): текст ниже — ошибка.
+// Content bottom limit 825 px of 1080 (player subtitle bar): text below — error
 const SEEK = Array.from({ length: 40 }, (_, i) => ((i + 1) / 40).toFixed(3)).join(",");
 if (cmd === "check" && !extra.includes("--caption-zone")) extra = [...extra, "--caption-zone", `x0=0;y0=${(825 / 1080).toFixed(4)};x1=1;y1=1;severity=error;seek=${SEEK}`];
 if (cmd === "render" && !extra.includes("--video-frame-format")) extra = [...extra, "--video-frame-format", "png"];

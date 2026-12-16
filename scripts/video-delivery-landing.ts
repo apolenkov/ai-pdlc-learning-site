@@ -1,28 +1,28 @@
-// Доставка landing-роликов: пины лежат в CD (`landing-video-manifest.json`),
-// локальные рендеры и master — в LR (`video/<ролик>/film/renders/`).
-// Режим scripts/video-delivery-manifests.ts --landing-manifest <путь к CD> [--dry].
+// Landing video delivery: pins live in CD (`landing-video-manifest.json`),
+// local renders and master — in LR (`video/<video>/film/renders/`).
+// `scripts/video-delivery-manifests.ts --landing-manifest <CD path> [--dry]` mode.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { mediaUrl } from './media-release.ts';
 
-/** Путь CD-манифеста landing-роликов относительно корня CD. */
+/** Path of the landing video CD manifest relative to the CD root. */
 export const LANDING_MANIFEST_PATH = 'docs/pages/sdlc-development/landing-video-manifest.json';
 
-/** Запись CD-манифеста, из которой собираются пины. */
+/** CD manifest entry the pins are built from. */
 export interface LandingSource {
   file: string;
   url: string;
   master?: { file: string; url: string; version?: true };
-  /** Явное имя web-рендера в film/renders, если оно не `<ролик>-720p.mp4`. */
+  /** Explicit web render name in film/renders when it is not `<video>-720p.mp4`. */
   webFile?: string;
 }
 
-/** Внешние операции сборки landing-пинов — подменяются в тестах. */
+/** External landing pin build operations are stubbed in tests. */
 export interface LandingDeps {
-  /** Корень LR: здесь локальные рендеры. */
+  /** LR root: local renders live here. */
   root: string;
-  /** Корень CD: здесь `landing-video-manifest.json`. */
+  /** CD root: `landing-video-manifest.json` lives here. */
   cdRoot: string;
   dry: boolean;
   sha: (path: string) => string;
@@ -31,13 +31,13 @@ export interface LandingDeps {
   write: (path: string, text: string) => void;
 }
 
-/** Посчитанные пины одного landing-ролика и признак изменения его записи. */
+/** Computed pins of one landing video and the changed flag of its entry. */
 export interface LandingRow {
   film: string;
   manifest: string;
-  /** Имя файла принятого web-файла релиза (хвост URL). */
+  /** Accepted web file name of the release (URL tail). */
   webFile: string;
-  /** Имя выбранного локального рендера в film/renders. */
+  /** Name of the chosen local render in film/renders. */
   renderFile: string;
   webSha: string;
   webSize: number;
@@ -54,11 +54,11 @@ export interface LandingEntry {
   key: string;
   film: string;
   source: LandingSource;
-  /** Сырая запись CD-манифеста — для сравнения «изменилось ли». */
+  /** Raw CD manifest entry — to compare "did it change". */
   raw: Record<string, unknown>;
 }
 
-/** Что делать CLI: режим выключен, включён с путём к CD или путь не задан. */
+/** What the CLI should do: mode off, on with a CD path, or no path given. */
 export type LandingMode =
   | { readonly mode: 'off' }
   | { readonly mode: 'missing-path' }
@@ -77,7 +77,7 @@ const fileNameFromUrl = (film: string, url: string): string => {
 const invalidRecord = (key: string): Error =>
   new Error(`CD: invalid landing manifest record ${key}`);
 
-/** Разбирает одну запись CD-манифеста; остальные поля пересчитываются. */
+/** Parses one CD manifest entry; the remaining fields are recomputed. */
 const readSource = (
   key: string,
   value: unknown,
@@ -103,8 +103,8 @@ const readSource = (
 };
 
 /**
- * Локальные кандидаты web-рендера: явный `webFile` записи, иначе
- * `<ролик>-720p.mp4` (побеждает при двух файлах) и хвост принятого URL.
+ * Local web render candidates: explicit `webFile` of the entry, otherwise `<video>-720p.mp4` (wins
+ * with two files) and the accepted URL tail.
  */
 export const landingRenderCandidates = (film: string, source: LandingSource): readonly string[] => {
   if (source.webFile !== undefined) return [source.webFile];
@@ -112,7 +112,7 @@ export const landingRenderCandidates = (film: string, source: LandingSource): re
   return accepted === `${film}-720p.mp4` ? [accepted] : [`${film}-720p.mp4`, accepted];
 };
 
-/** Первый существующий локальный рендер; ошибка перечисляет проверенные имена. */
+/** First existing local render; the error lists the names checked. */
 export const pickLandingRender = (
   film: string,
   source: LandingSource,
@@ -124,7 +124,7 @@ export const pickLandingRender = (
   throw new Error(`${film}: нет web-рендера (${candidates.join(', ')})`);
 };
 
-/** Разбор входа режима landing: путь из аргумента, иначе из `CUSTOMDEV_DIR`. */
+/** Landing mode input parsing: path from the argument, otherwise from `CUSTOMDEV_DIR`. */
 export const parseLandingMode = (
   argv: readonly string[],
   env: Readonly<Record<string, string | undefined>>,
@@ -136,7 +136,7 @@ export const parseLandingMode = (
   return cdRoot ? { mode: 'on', cdRoot } : { mode: 'missing-path' };
 };
 
-/** Читает и валидирует CD-манифест; порядок записей сохраняется. */
+/** Reads and validates the CD manifest; entry order is preserved. */
 export const readLandingManifest = (cdRoot: string): readonly LandingEntry[] => {
   const path = join(cdRoot, LANDING_MANIFEST_PATH);
   const raw: unknown = JSON.parse(readFileSync(path, 'utf8'));
@@ -149,7 +149,7 @@ export const readLandingManifest = (cdRoot: string): readonly LandingEntry[] => 
   });
 };
 
-/** Собирает и (если не `dry`) переписывает записи CD-манифеста. */
+/** Builds and (unless `dry`) rewrites the CD manifest entries. */
 export const buildLandingRows = (deps: LandingDeps): LandingRow[] => {
   const entries = readLandingManifest(deps.cdRoot);
   const next: Record<string, unknown> = {};
@@ -209,7 +209,7 @@ export const buildLandingRows = (deps: LandingDeps): LandingRow[] => {
   return rows;
 };
 
-/** Печать плана landing-пакетов в том же формате, что у block-*. */
+/** Prints the landing package plan in the same format as block-*. */
 export const formatLandingPlan = (rows: readonly LandingRow[], dry: boolean): string[] => {
   const lines = [
     `${dry ? 'СУХОЙ ПРОГОН' : 'ПИНЫ ОБНОВЛЕНЫ'} · записей landing-video-manifest.json ${rows.length}\n`,

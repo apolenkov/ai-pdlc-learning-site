@@ -1,6 +1,6 @@
-// Player for a lesson video (every film of the course; an extra film such as П3+ sits in a step). Classic browser script: the builder adds it to the guide page
+// Player for a lesson video (every film of the course; an extra film like P3+ lives inside a step). Classic browser script: the builder adds it to the guide page
 // only when the mp4 exists and passes the file, captions, label and mode as data-* of #guide-video-chapters.
-// Everything video-specific lives in this directory (see README, section "Видео block-0a").
+// Everything video-specific lives in this directory (see README, "Video block-0a" section).
 
 import { bindCaptionTracks } from './caption-direction.ts';
 import { readChapters } from './chapters.ts';
@@ -18,7 +18,7 @@ const mount = (data: HTMLElement): void => {
   const chapters = readChapters(data.textContent);
   if (!chapters) return;
   const options = data.dataset;
-  const stepMode = options.steps !== '0'; // chapters are the page steps ("Смотреть шаг") or free-standing parts
+  const stepMode = options.steps !== '0'; // chapters are the page steps ("Watch step") or free-standing parts
   const base = new URL(options.assetBase ?? 'assets/video/', document.baseURI);
   const fileUrl = new URL(options.file ?? 'block-0a.mp4', base).href;
   const elements = createVideoSection(data, chapters, slot, base, stepMode);
@@ -38,8 +38,8 @@ const mount = (data: HTMLElement): void => {
     refresh();
   };
   video.addEventListener('loadedmetadata', reveal, { once: true });
-  // Карта курса и урок ведут на саму секцию (#lesson-video, #lesson-video-dark):
-  // страница, открытая с таким hash, должна упираться в видимый блок, а не в скрытый.
+  // The course map and the lesson link to the section itself (#lesson-video, #lesson-video-dark):
+  // a page opened with such a hash must land on the visible block, not the hidden one.
   const openLinkedFilm = (): void => {
     if (location.hash !== `#${section.id}`) return;
     const goal = section.closest<HTMLDetailsElement>('details.lesson-goal');

@@ -1,5 +1,5 @@
 export const mountScreenshotDialog = (main: HTMLElement): void => {
-  // Крупный просмотр снимков: один <dialog>, Esc и кнопка закрывают, фокус возвращается на снимок.
+  // Full-size screenshot view: a single <dialog>, Esc and the button close it, focus returns to the screenshot.
   const shotDialog = document.createElement('dialog');
   shotDialog.className = 'shot-dialog';
   shotDialog.setAttribute('aria-label', 'Снимок крупно');

@@ -77,7 +77,7 @@ await test('on a branch page step 5 is passed, the branch is current and the oth
   assert.equal(state.states['3-star'], 'passed');
   assert.equal(state.states['4-new'], 'current');
   assert.equal(state.states['4-legacy'], 'ahead');
-  // left: 6а (current) + 6б + 7
+  // left: 6a (current) + 6b + 7
   assert.equal(state.leftSeconds, 180);
 });
 

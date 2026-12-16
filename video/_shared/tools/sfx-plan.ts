@@ -1,23 +1,25 @@
-// Раскладка звуковых событий ролика (TASK-588): чистая функция без ввода-вывода, чтобы её проверять тестом.
+// Layout of a video's sound events (TASK-588): a pure function with no I/O so it can be tested.
 export interface Alignment {
   characters: string[];
   character_start_times_seconds: number[];
 }
-/** Явное событие: время и панораму задаёт автор микса (v3.3+, ролик с музыкой). */
+/** Explicit event: time and pan are set by the mix author (v3.3+, video with music). */
 export interface SfxEventConfig {
   kind: SfxKind;
   t: number;
   pan?: number;
-  /** чем вызвано событие — попадает в таблицу доказательств микса */
+  /** what caused the event — goes into the mix evidence table */
   note?: string;
   phraseStart?: number;
 }
 export interface SfxConfig {
-  /** [номер сцены, фраза из озвучки сцены] — подсветка, на которой звучит тик */
+  /** [scene number, phrase from the scene voiceover] — the highlight during which the tick sounds */
   hover?: [number, string][];
-  /** секунды: выход из постера и т. п.; хвост (конец − 2,3 с) добавляется сам */
+  /** seconds: exit from the poster, etc.; the tail (end − 2.3 s) is added automatically */
   sub?: number[];
-  /** Явный список событий. Если задан — выводные правила (swipe на смене, hover, sub) не применяются. */
+  /**
+   * Explicit event list. If set — the derived rules (swipe on change, hover, sub) are not applied.
+   */
   events?: SfxEventConfig[];
 }
 /** scenes.json contains overlays that run over the following scene and add no timeline time. */
@@ -36,14 +38,14 @@ export interface SfxEvent {
   kind: SfxKind;
   t: number;
   pan: number;
-  /** для hover: начало фразы в озвучке, от него гейт меряет отступ */
+  /** for hover: the phrase start in the voiceover, the gate measures the offset from it */
   phraseStart?: number;
-  /** чем вызвано событие (только у явных событий) */
+  /** what caused the event (explicit events only) */
   note?: string;
 }
 
-export const HOVER_DELAY = 0.2; // тик не на первых слогах: фраза уже началась
-export const TAIL_BEFORE_END = 2.3; // subdrop на хвосте закрывает «мёртвый воздух»
+export const HOVER_DELAY = 0.2; // the tick is not on the first syllables: the phrase has already started
+export const TAIL_BEFORE_END = 2.3; // the subdrop on the tail covers the "dead air"
 export const SWIPE_LEAD = 0.18;
 
 export function phraseStart(align: Alignment, phrase: string): number | null {
@@ -97,7 +99,7 @@ export function planEvents(
     const p = phraseStart(aligns[scene - 1]!, phrase);
     if (p === null) throw new Error(`sfx: в озвучке сцены ${scene} нет фразы «${phrase}»`);
     const abs = starts[scene - 1]! + p;
-    if (Math.abs(abs - last) < 0.3) return; // две подсветки на одно слово — один тик
+    if (Math.abs(abs - last) < 0.3) return; // two highlights on one word — one tick
     last = abs;
     ev.push({ kind: 'hover', t: abs + HOVER_DELAY, pan: j % 2 ? 0.35 : -0.35, phraseStart: abs });
   });

@@ -13,9 +13,9 @@ const walkNodes = (node: ts.Node, visit: (node: ts.Node) => void): void => {
   ts.forEachChild(node, (child) => walkNodes(child, visit));
 };
 
-// Вызов стоит отдельным оператором в then-ветке if (o2.until != null): сам then или оператор его
-// блока, а сам if — оператор верхнего уровня тела W.call. Так `false && tl.to(…)`, вложенный
-// `if (false)`, else-ветка и обёртка `if (false) { … }` или функцией не засчитываются.
+// The call is a standalone statement in the then branch of if (o2.until != null): the then itself or a statement of its
+// block does not count, while the if itself is a top-level statement in the body of W.call. Thus `false && tl.to(…)`, a nested
+// `if (false)`, an else branch, and an `if (false) { … }` wrapper or a function wrapper do not count.
 const guarded = (call: ts.CallExpression, body: ts.Node): boolean => {
   const stmt = call.parent;
   if (!ts.isExpressionStatement(stmt)) return false;
@@ -29,8 +29,8 @@ const guarded = (call: ts.CallExpression, body: ts.Node): boolean => {
   );
 };
 
-// Действующее исчезновение: tl.to(e, { … }, o2.until) отдельным оператором then-ветки
-// if (o2.until != null). Возвращаем объектный литерал параметров, иначе undefined.
+// The effective fade-out: tl.to(e, { … }, o2.until) as a standalone statement in the then branch
+// of if (o2.until != null). Return the params object literal, otherwise undefined.
 const fadeLitOf = (
   call: ts.CallExpression,
   body: ts.Node,
@@ -50,7 +50,7 @@ const fadeLitOf = (
   return guarded(call, body) ? vars : undefined;
 };
 
-// Тело функции из единственного в файле присваивания W.call = … .
+// The function body comes from the only assignment W.call = … in the file.
 const wCallBody = (root: ts.Node): ts.Node => {
   const assigns: ts.BinaryExpression[] = [];
   walkNodes(root, (node) => {
@@ -73,10 +73,10 @@ const wCallBody = (root: ts.Node): ts.Node => {
 };
 
 const NO_FADE = 'pagewin.js: в W.call не найдено исчезновение выноски по until';
-// Свойства, которые не сдвигают и не растягивают исчезновение; delay, repeat и прочие — нет.
+// Properties that neither shift nor stretch the fade-out; delay, repeat and the like do not count.
 const FADE_KEYS = new Set(['autoAlpha', 'duration', 'ease']);
 
-// Числовой литерал duration в параметрах исчезновения; лазеек не оставляем.
+// Numeric literal duration in the fade-out params; no loopholes left.
 const durationLiteralOf = (vars: ts.ObjectLiteralExpression): ts.NumericLiteral => {
   assert.ok(
     !vars.properties.some((p) => ts.isSpreadAssignment(p)),
@@ -125,13 +125,13 @@ const durationLiteralOf = (vars: ts.ObjectLiteralExpression): ts.NumericLiteral 
   return literal;
 };
 
-// tl, в том числе в скобках: (tl), ((tl)).
+// tl, including in parentheses: (tl), ((tl)).
 const isTl = (node: ts.Expression): boolean =>
   ts.isParenthesizedExpression(node)
     ? isTl(node.expression)
     : ts.isIdentifier(node) && node.text === 'tl';
 
-// Обращение к члену to: x.to, x?.to, x['to'], с пробелами и переносами.
+// Member access to to: x.to, x?.to, x['to'], with whitespace and line breaks.
 const isToMember = (
   node: ts.Node,
 ): node is ts.PropertyAccessExpression | ts.ElementAccessExpression =>
@@ -143,7 +143,7 @@ const isToMember = (
 const unparen = (node: ts.Expression): ts.Expression =>
   ts.isParenthesizedExpression(node) ? unparen(node.expression) : node;
 
-// Обращение к tl.to в любом написании: tl.to, (tl).to, tl?.to, tl['to'], с пробелами и переносами.
+// Access to tl.to in any spelling: tl.to, (tl).to, tl?.to, tl['to'], with whitespace and line breaks.
 const isTlTo = (node: ts.Node): boolean => {
   if (ts.isPropertyAccessExpression(node)) return isTl(node.expression) && node.name.text === 'to';
   if (ts.isElementAccessExpression(node))
@@ -155,9 +155,9 @@ const isTlTo = (node: ts.Node): boolean => {
   return false;
 };
 
-// Длительность исчезновения из действующего кода W.call: единственное обращение к tl.to в теле,
-// отдельный оператор then-ветки if (o2.until != null), в параметрах только autoAlpha, duration,
-// ease и числовой литерал duration.
+// Fade-out duration from the active W.call code: the only tl.to access in the body,
+// a standalone statement in the then branch of if (o2.until != null); the params contain only autoAlpha, duration,
+// ease and a numeric literal duration in the params.
 export const fadeDurationOf = (source: string): number => {
   const src = ts.createSourceFile(
     'pagewin.js',
@@ -167,8 +167,8 @@ export const fadeDurationOf = (source: string): number => {
     ts.ScriptKind.JS,
   );
   const body = wCallBody(src);
-  // Считаем каждое обращение к tl.to и каждый вызов .to с любым получателем: цепочка
-  // tl.fromTo(…).to(…), псевдоним t.to(…) и tl.to.call(…) — тоже второе исчезновение.
+  // Count every access to tl.to and every .to call on any receiver: the chain
+  // tl.fromTo(…).to(…), the alias t.to(…) and tl.to.call(…) are also a second fade-out.
   const found = new Set<ts.Node>();
   walkNodes(body, (node) => {
     if (isTlTo(node)) found.add(node);

@@ -1,6 +1,6 @@
-// Квитанция дака (TASK-588): доказательство, что музыка садится под КАЖДОЕ слово озвучки, а не под выбранные.
-// Пишет её замерщик (duck.ts по стемам одного прогона микса), проверяет sfx-gate.ts. Пустая или чужая
-// квитанция — не доказательство: она обязана быть связана с текущим MP4 и стемами и покрывать все слова alignment.
+// Duck receipt (TASK-588): proof that the music ducks under EVERY word of the voiceover, not the chosen ones.
+// It is written by the measurer (duck.ts over the stems of one mix run) and checked by sfx-gate.ts. An empty or foreign
+// receipt is not proof: it must be tied to the current MP4 and stems and cover all alignment words.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { hasCharacters, readAs } from '../json-guards.ts';
@@ -32,14 +32,17 @@ export interface DuckReceipt {
   words: number;
 }
 
-/** Пропуск без музыки под словом (тишина шины) не требует дака; любое иное слово без замера — дыра в доказательстве. */
+/**
+ * A skip with no music under the word (bus silence) needs no ducking; any other word without a
+ * measurement is a hole in the proof.
+ */
 export const MUSIC_SILENT = 'music-silent';
 const STEM_KEYS = ['voice', 'sfx', 'music', 'music-ducked'] as const;
 
 export const sha256File = (path: string): string =>
   createHash('sha256').update(readFileSync(path)).digest('hex');
 
-/** Число токенов alignment: подряд идущие непробельные символы, как их считает замерщик. */
+/** Number of alignment tokens: consecutive non-space characters, as the measurer counts them. */
 export const countTokens = (al: { characters: string[] }): number => {
   let n = 0;
   let inWord = false;
@@ -51,7 +54,7 @@ export const countTokens = (al: { characters: string[] }): number => {
   return n;
 };
 
-/** Пик WAV в дБFS (PCM 16/24/32 бит или float32), по всем каналам. */
+/** WAV peak in dBFS (PCM 16/24/32-bit or float32), across all channels. */
 export const wavPeakDb = (path: string): number => {
   const b = readFileSync(path);
   let fmt = 0;
@@ -93,7 +96,10 @@ const median = (v: number[]): number => {
   return s.length % 2 ? s[(s.length - 1) / 2]! : (s[s.length / 2 - 1]! + s[s.length / 2]!) / 2;
 };
 
-/** Замеры по словам и пропуски: числа конечны и сходятся между собой и с числом слов alignment. */
+/**
+ * Per-word measurements and skips: the numbers are finite and agree with each other and with the
+ * alignment word count.
+ */
 function checkWords(r: Draft, bad: string[]): void {
   if (!Array.isArray(r.perWord) || r.perWord.length === 0) bad.push('нет замеров по словам');
   const per = Array.isArray(r.perWord) ? r.perWord : [];
@@ -120,7 +126,7 @@ function checkWords(r: Draft, bad: string[]): void {
     );
 }
 
-/** Пропуск назван словом, временем и причиной; значимое слово пропускается только в тишине музыки. */
+/** A skip is named by word, time and reason; a meaningful word is skipped only in music silence. */
 function checkSkipped(skipped: SkippedWord[], bad: string[]): void {
   for (const s of skipped) {
     if (typeof s?.word !== 'string' || !fin(s.t0) || !fin(s.t1) || !s.reason)
@@ -130,7 +136,10 @@ function checkSkipped(skipped: SkippedWord[], bad: string[]): void {
   }
 }
 
-/** alignment: файлы на месте, хеши те же, токенов столько, сколько заявлено. */
+/**
+ * alignment: the files are in place, the hashes are unchanged, there are as many tokens as
+ * declared.
+ */
 function checkAlignment(r: Draft, bad: string[]): void {
   const al = Array.isArray(r.alignment) ? r.alignment : [];
   if (!al.length) bad.push('не указаны файлы alignment');
@@ -147,7 +156,7 @@ function checkAlignment(r: Draft, bad: string[]): void {
     bad.push(`в файлах alignment ${tokens} слов, в квитанции ${r.alignmentWords}`);
 }
 
-/** Связь с текущим роликом и стемами. */
+/** Tie to the current video and stems. */
 function checkLinks(r: Draft, mp4: string, bad: string[]): void {
   const same = (ref: FileRef | undefined, label: string) => {
     try {
@@ -164,11 +173,11 @@ function checkLinks(r: Draft, mp4: string, bad: string[]): void {
 }
 
 type Draft = Partial<DuckReceipt>;
-// Поля черновика не считаются проверенными: каждое проверяют функции выше.
+// Draft fields do not count as verified: each one is checked by the functions above.
 const isDraft = (value: unknown): value is Draft => typeof value === 'object' && value !== null;
 const isVerified = (r: Draft, bad: string[]): r is DuckReceipt => bad.length === 0;
 
-/** Проверка квитанции против файла ролика. Пустой список проблем — квитанция принята. */
+/** Check of the receipt against the video file. An empty problem list — the receipt is accepted. */
 export function verifyReceipt(raw: unknown, mp4: string): { problems: string[]; r?: DuckReceipt } {
   if (!isDraft(raw)) return { problems: ['квитанция не объект'] };
   const bad: string[] = [];

@@ -387,15 +387,15 @@ await test('the block-0 sources manifest matches MEDIA.sha256 except the re-voic
     .split('\n')
     .filter((line) => !line.startsWith('#'));
   assert.ok(media.length >= 15);
-  // Блоки 3 и 6 переозвучены; архив 36e7a167 (readback pack 8) теперь содержит принятые дубли
-  // (vo/scene-3/6.mp3 и vo/block-3/6.mp3), поэтому MEDIA.sha256 обязан совпадать с архивом.
-  // Ранее архив 7d18671d хранил прежние дубли, и эти файлы обязаны были расходиться.
+  // Blocks 3 and 6 were re-recorded; archive 36e7a167 (readback pack 8) now holds the accepted takes
+  // (vo/scene-3/6.mp3 and vo/block-3/6.mp3), so MEDIA.sha256 must match the archive.
+  // Earlier, archive 7d18671d held the old takes, and those files had to differ.
   for (const line of media) {
     const [hash, path] = line.split(/\s+/u);
     const file = (path ?? '').replace('./film/assets/', '');
     assert.equal(byPath.get(file), hash, String(path));
   }
-  // Переозвученные дубли лежат в архиве под обоими именами и совпадают с принятыми кадрами.
+  // The re-recorded takes sit in the archive under both names and match the accepted frames.
   const reVoiced = [
     ['vo/scene-3.mp3', 'vo/block-3.mp3'],
     ['vo/scene-6.mp3', 'vo/block-6.mp3'],

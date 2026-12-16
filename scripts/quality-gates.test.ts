@@ -54,6 +54,7 @@ const cases = [
     '@typescript-eslint/no-floating-promises',
   ],
   [
+    // Keep the attempted disable in the fixture to prove inline directives cannot bypass lint.
     'bypass',
     '/* eslint-disable @typescript-eslint/no-floating-promises */\nPromise.resolve(1);\n',
     '@typescript-eslint/no-floating-promises',

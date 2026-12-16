@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Одинаковые файлы роликов лежат в Git один раз; остальные места раскладывает подготовка.
-//   node video/_shared/film-copies.ts          раскладывает копии
-//   node video/_shared/film-copies.ts --check  только сверяет имеющиеся (код 1 при расхождении)
-// film-copies.json: источник → места (пути от video/). film-copies-voice.json: ролик →
-// { место: источник } — имена *.alignment.json внутри film/assets/vo этого ролика.
-// Изменённую копию (новая озвучка, правка набора скетчей) подготовка не затирает: она пишет только
-// туда, где пусто или лежит её же прошлая копия. Чтобы оставить свой вариант, уберите строку из
-// манифеста и из .gitignore и добавьте файл в Git.
+// Identical film files are stored once in Git; preparation lays out the other places.
+// node video/_shared/film-copies.ts lays out the copies
+// node video/_shared/film-copies.ts --check only verifies existing ones (code 1 on mismatch)
+// film-copies.json: source → places (paths from video/). film-copies-voice.json: film →
+// { place: source } — names of *.alignment.json inside that film's film/assets/vo.
+// Preparation doesn't overwrite a modified copy (new voiceover, edited sketch set): it writes only
+// where it's empty or its own previous copy sits. To keep your own version, remove the line from
+// the manifest and from .gitignore and add the file to Git.
 import { createHash } from 'node:crypto';
 import {
   copyFileSync,
@@ -31,14 +31,14 @@ export interface FilmCopy {
 }
 
 const here = dirname(fileURLToPath(import.meta.url));
-/** Корни для тестов: fixture подменяет их временным каталогом. */
+/** Roots for tests: the fixture replaces them with a temp directory. */
 export const ROOT: CopiesRoot = { shared: here, video: resolve(here, '..') };
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 const isText = (value: unknown): value is string => typeof value === 'string';
 
-/** JSON-объект из файла; нет файла — пустой объект. */
+/** JSON object from the file; no file means an empty object. */
 const readObject = (file: string): Record<string, unknown> => {
   if (!existsSync(file)) return {};
   const value: unknown = JSON.parse(readFileSync(file, 'utf8'));
@@ -48,7 +48,7 @@ const readObject = (file: string): Record<string, unknown> => {
 const voicePath = (film: string, name: string): string =>
   `${film}/film/assets/vo/${name}.alignment.json`;
 
-/** Полный список копий: источник → место в ролике. */
+/** Full copy list: source → place in the film. */
 export const filmCopies = (root: CopiesRoot = ROOT): FilmCopy[] => {
   const out: FilmCopy[] = [];
   const add = (source: string, path: string): void => {
@@ -79,7 +79,7 @@ export const filmCopies = (root: CopiesRoot = ROOT): FilmCopy[] => {
 const digest = (path: string): string =>
   createHash('sha256').update(readFileSync(path)).digest('hex');
 
-/** Копии, которые есть на диске и не совпадают с источником; источника может уже не быть. */
+/** Copies that are on disk and don't match the source; the source may be gone already. */
 export const copyDrift = (root: CopiesRoot = ROOT): string[] =>
   filmCopies(root)
     .filter(
@@ -88,13 +88,16 @@ export const copyDrift = (root: CopiesRoot = ROOT): string[] =>
     )
     .map(({ path }) => path);
 
-/** Учёт того, что разложила подготовка: по нему она отличает свою копию от изменённой автором. */
+/**
+ * The record of what preparation laid out: it uses it to tell its copy from an author-modified
+ * one.
+ */
 const ledgerPath = (root: CopiesRoot): string => resolve(root.video, '.film-copies.json');
 const readLedger = (root: CopiesRoot): Record<string, unknown> => {
   try {
     return readObject(ledgerPath(root));
   } catch {
-    return {}; // повреждён учёт: изменённые копии остаются на месте
+    return {}; // the record is corrupt: modified copies stay put
   }
 };
 

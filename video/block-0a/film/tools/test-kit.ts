@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Самопроверка чистых функций набора: timeOf и деление субтитров. Запуск: node tools/test-kit.ts
+// Self-check of the kit's pure functions: timeOf and subtitle splitting. Run: node tools/test-kit.ts
 declare const JSON:Pick<typeof globalThis.JSON,"stringify"> & {parse<T=unknown>(text:string):T};
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
@@ -70,7 +70,7 @@ const scr = screen([]);
 assert.throws(() => scr.camera(3, { cx: 835, cy: 560, scale: 1.25, protect }), /Kit.screen: camera.*protect/);
 console.log("ok: protected camera rectangles, including short viewport and imperative camera");
 
-// словарь обратной подстановки: озвучка по-русски → написание на экране и в субтитрах
+// back-substitution dictionary: voiceover in Russian → spelling on screen and in subtitles
 ctx.window.KIT_TERMS = JSON.parse(readFileSync(`${root}/terms.json`, "utf8"));
 const back = (s:string) => Kit.backSub(s);
 assert.equal(back("Версии хранит Гит, а общее место — Гитлаб."), "Версии хранит Git, а общее место — GitLab.");

@@ -1,4 +1,4 @@
-// Самопроверка vo-gaps.ts на синтетическом звуке: тон + тишина известной длины и выравнивание к нему.
+// Self-check of vo-gaps.ts on synthetic audio: a tone plus silence of known length and an alignment to it.
 //   node tools/test-vo-gaps.ts
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { findGaps } from './vo-gaps.ts';
 
 const dir = mkdtempSync(join(tmpdir(), 'vo-gaps-'));
-/** parts: [секунды, звук?] подряд → wav */
+/** parts: [seconds, audio?] in sequence → wav */
 const wav = (name: string, parts: [number, number][]) => {
   const args = ['-v', 'error', '-y'];
   parts.forEach(([d, tone]) =>
@@ -23,7 +23,7 @@ const wav = (name: string, parts: [number, number][]) => {
   ]);
   return f;
 };
-/** symbols: [символ, начало, конец] */
+/** symbols: [symbol, start, end] */
 const align = (symbols: [string, number, number][]) => ({
   characters: symbols.map((s) => s[0]),
   character_start_times_seconds: symbols.map((s) => s[1]),
@@ -31,7 +31,7 @@ const align = (symbols: [string, number, number][]) => ({
 });
 
 try {
-  // «аб вг. де»: 180 мс между словами (разрыв), 300 мс после точки (пауза на знаке).
+  // "ab cd. ef": 180 ms between words (gap), 300 ms after the period (pause at punctuation).
   const a = findGaps(
     wav('a.wav', [
       [0.4, 1],
@@ -59,7 +59,7 @@ try {
   assert.equal(a.punct[0]!.sentence, true);
   assert.ok(Math.abs(a.punct[0]!.ms - 300) < 25);
 
-  // 150 мс внутри слова «аб», знаков рядом нет: находка.
+  // 150 ms inside the word "ab", no punctuation nearby: a finding.
   const b = findGaps(
     wav('b.wav', [
       [0.2, 1],
@@ -74,7 +74,7 @@ try {
   assert.equal(b.findings.length, 1, JSON.stringify(b));
   assert.equal(b.findings[0]!.kind, 'off');
 
-  // Межсловная 90 мс — естественная, не находка.
+  // A 90 ms inter-word silence is natural, not a finding.
   const w = findGaps(
     wav('w.wav', [
       [0.3, 1],
@@ -89,7 +89,7 @@ try {
   );
   assert.deepEqual(w, { findings: [], punct: [] });
 
-  // Запятая 130 мс — не находка, а пауза на знаке; сплошная речь без тишины — пусто.
+  // 130 ms at a comma is not a finding but a pause at punctuation; continuous speech with no silence — empty.
   const c = findGaps(
     wav('c.wav', [
       [0.3, 1],

@@ -74,7 +74,10 @@ export const result = (stderr: string, stdout = ''): RunResult => ({
   error: null,
 });
 
-/** JSON ffprobe для MP3 44,1 кГц с n44 отсчётами воспроизведения (пакеты по 1152, skip 1105, остаток в padding). */
+/**
+ * ffprobe JSON for MP3 44.1 kHz with n44 playback samples (1152-sample packets, skip 1105,
+ * remainder in padding).
+ */
 export function probeJson(n44: number): string {
   const packets = Math.ceil((n44 + 1105) / 1152);
   const pad = packets * 1152 - 1105 - n44;
@@ -94,13 +97,14 @@ export function probeJson(n44: number): string {
 }
 
 /**
- * stdout замера готового файла (ebur128 + ametadata): последнее значение — итоговое;
- * tpDb — dBTP, из него линейное значение; iLufs — громкость I всего файла (по умолчанию в окне приёмки).
+ * stdout of measuring the finished file (ebur128 + ametadata): the last value is final; tpDb —
+ * dBTP, linear value derived from it; iLufs — whole-file I loudness (by default in the acceptance
+ * window).
  */
 export const truePeakOut = (tpDb: number, iLufs = -16.2): string =>
   `frame:0 pts:0 pts_time:0.1\nlavfi.r128.I=-30.5\nlavfi.r128.true_peak=0.01\nframe:1 pts:1 pts_time:0.2\nlavfi.r128.I=${iLufs.toFixed(3)}\nlavfi.r128.true_peak=${(10 ** (tpDb / 20)).toFixed(6)}\n`;
 
-/** Подмена ffmpeg: первый проход, второй проход и замер именно созданного файла. */
+/** ffmpeg stub: first pass, second pass and measuring exactly the created file. */
 export const fake =
   (
     calls: string[][],
@@ -123,7 +127,10 @@ export const fake =
     return result(loudnorm(type));
   };
 
-/** Кодер готового файла — из файла, переданного в argv `-i`: фейковый замер ebur128 меряет именно его. */
+/**
+ * The encoder of the finished file comes from the file passed as `-i` in argv: the fake ebur128
+ * measurement measures exactly that one.
+ */
 export const measuredEncoder = (argv: string[]): string => {
   const file = argv[argv.indexOf('-i') + 1] ?? '';
   return readFileSync(file, 'utf8').replace(/^mp4-bytes-/, '');

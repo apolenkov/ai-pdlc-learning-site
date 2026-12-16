@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Собирает kit/sketches.js (window.SKETCHES = { имя: "<svg…>" }) из assets/sketches/*.svg.
+// Builds kit/sketches.js (window.SKETCHES = { name: "<svg…>" }) from assets/sketches/*.svg.
 //   node tools/build-sketches.ts           -> kit/sketches.js
-//   node tools/build-sketches.ts --sheet[=имя.png]   -> ещё и лист-обзор assets/sketches/<имя> (по умолчанию contact-sheet.png; headless Chrome, путь в $CHROME)
+// node tools/build-sketches.ts --sheet[=name.png] -> also a sheet overview assets/sketches/<name> (default contact-sheet.png; headless Chrome, path in $CHROME)
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -45,7 +45,7 @@ const names = () => {
 };
 const minify = (s: string) => s.replace(/>\s+</g, '><').trim();
 
-/** Текст kit/sketches.js из пар «имя скетча, путь к SVG» в заданном порядке. */
+/** The text of kit/sketches.js comes from "sketch name, SVG path" pairs in the given order. */
 export const bundle = (sketches: [name: string, file: string][]) =>
   '/* ГЕНЕРИРУЕТСЯ: node tools/build-sketches.ts из assets/sketches/*.svg. Руками не править. */\n' +
   'window.SKETCHES = {\n' +
@@ -60,7 +60,7 @@ export const sketchesJs = () => bundle(names().map((n) => [n, `${dir}/${n}.svg`]
 
 function sheet(file: string) {
   const tmp = `${dir}/.contact-sheet.html`;
-  const order = ['intro-idea', 'ch-computer', 'ch-gitlab', 'merge', 'team-done', 'thinking']; // порядок листа 3×2 по сюжету
+  const order = ['intro-idea', 'ch-computer', 'ch-gitlab', 'merge', 'team-done', 'thinking']; // sheet order 3×2 by storyline
   const available = names();
   const cells = [
     ...order.filter((n) => available.includes(n)),

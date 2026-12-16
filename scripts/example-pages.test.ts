@@ -234,10 +234,10 @@ await test('a mermaid block shows its pre-rendered diagram, the source stays und
 });
 
 /**
- * Example Markdown files that are deliberately not offered for download.
- * The repository README explains how the example set is built, and the short weak intent is a
- * fixture of the course rules: the guides show the weak → strong change inline instead.
- * Any other example file without a «Скачать .md» link fails the test below.
+ * Example Markdown files that are deliberately not offered for download. The repository README
+ * explains how the example set is built, and the short weak intent is a fixture of the course
+ * rules: the guides show the weak → strong change inline instead. Any other example file without a
+ * "Download .md" link fails the test below.
  */
 const UNLINKED_EXAMPLE_MARKDOWN = [
   'examples/intent-plan/weak-intent.md',

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Вступительная пауза первой главы: speech в озвучке стартует с 0 с, поэтому к scene-01 добавляется тишина LEAD с (звук и alignment).
-//   node tools/lead.ts   (после vo-normalize: scene-01.mp3/.alignment.json берутся заново из block-1, повторный запуск безопасен)
+// Intro pause of the first chapter: speech in the voiceover starts at 0 s, so LEAD seconds of silence are added to scene-01 (audio and alignment).
+// node tools/lead.ts (after vo-normalize: scene-01.mp3/.alignment.json are taken fresh from block-1, re-running is safe)
 declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
   parse<T = unknown>(text: string): T;
 };

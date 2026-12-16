@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// В Git под video/ не должно быть двух файлов с одинаковым содержимым: общий файл лежит один раз,
-// остальные места получают копию подготовкой (film-files.json, film-copies*.json) или ссылку.
-//   node video/_shared/dedupe.ts           печатает сводку
-//   node video/_shared/dedupe.ts --check   код 1, если дубль вернулся
-//   node video/_shared/dedupe.ts --json    сводка и группы
+// Under video/ Git must not hold two files with identical content: a shared file is stored once,
+// the other places get a copy from preparation (film-files.json, film-copies*.json) or a link.
+// node video/_shared/dedupe.ts prints a summary
+// node video/_shared/dedupe.ts --check code 1 if a duplicate came back
+// node video/_shared/dedupe.ts --json summary and groups
 import { execFileSync } from 'node:child_process';
 import { statSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -13,7 +13,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../..');
 const SYMLINK = '120000';
 
-/** Группы отслеживаемых файлов с одинаковым содержимым (ссылки не в счёт); пусто — дублей нет. */
+/** Groups of tracked files with identical content (links don't count); empty means no duplicates. */
 export const duplicateGroups = (cwd = root) => {
   const listing = execFileSync('git', ['ls-files', '-s', '-z', '--', 'video'], {
     cwd,
@@ -35,7 +35,7 @@ export const duplicateGroups = (cwd = root) => {
     .sort((a, b) => b.length - a.length);
 };
 
-/** Числа для реестра: группы, копии, лишние копии и байты лишних копий. */
+/** Registry numbers: groups, copies, extra copies and bytes of extra copies. */
 export const duplicateReport = (cwd = root) => {
   const groups = duplicateGroups(cwd);
   let copies = 0;

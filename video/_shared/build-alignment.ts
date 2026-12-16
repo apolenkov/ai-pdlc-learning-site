@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Тайминги длинной сцены лежат в Git частями (лимит размера файла), ролик читает один JSON.
-// Подготовка склеивает части из video/_shared/alignment байт в байт.
-//   node video/_shared/build-alignment.ts          записывает недостающие
-//   node video/_shared/build-alignment.ts --check  только сверяет имеющиеся (код 1 при расхождении)
-// Изменённый файл (новая озвучка) не затирается: перенесите его в части.
+// A long scene's timings are stored in Git in parts (file size limit); the film reads one JSON.
+// Preparation joins the parts from video/_shared/alignment byte for byte.
+// node video/_shared/build-alignment.ts writes the missing ones
+// node video/_shared/build-alignment.ts --check only verifies existing ones (code 1 on mismatch)
+// A modified file (new voiceover) is not overwritten: move it into the parts.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +17,7 @@ const isPart = (value: unknown): value is Alignment =>
 
 const here = dirname(fileURLToPath(import.meta.url));
 
-/** Пути сцен и их склеенный текст: alignment/<ролик>/<сцена>.<номер>.json по порядку номеров. */
+/** Scene paths and their joined text: alignment/<film>/<scene>.<number>.json in number order. */
 export const alignments = (shared = here): { path: string; text: string }[] => {
   const root = resolve(shared, 'alignment');
   return readdirSync(root).flatMap((film) => {
@@ -41,7 +41,7 @@ export const alignments = (shared = here): { path: string; text: string }[] => {
   });
 };
 
-/** Имеющиеся файлы, разошедшиеся с частями. */
+/** Existing files that have diverged from the parts. */
 export const staleAlignments = (shared = here): string[] =>
   alignments(shared)
     .filter(({ path, text }) => existsSync(path) && readFileSync(path, 'utf8') !== text)

@@ -1,4 +1,4 @@
-// Проверка последнего слова в исходной озвучке и конечном AAC.
+// Check of the last word in the source voiceover and in the final AAC.
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -144,7 +144,7 @@ export const checkLastWords = (film: string): LastWordResult[] => {
   return results;
 };
 
-/** Последнее слово одной сцены в конечном AAC; окно задаёт исходный голос. */
+/** Last word of one scene in the final AAC; the source voice sets the window. */
 const finalTail = (
   alignment: string,
   audio: string,

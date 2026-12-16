@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Завершение итогового ролика block-team после полного рендера (заставки частей — наложения на сцены, поэтому фильм рендерится целиком).
+// Finishing the final block-team video after a full render (part cards are overlays on scenes, so the film is rendered in full).
 //   npx --yes hyperframes@0.8.145 render --output renders/block-team.mp4 --video-frame-format png     # LANE, 1080p, CRF 16
-//   node tools/assemble.ts --plan     # только проверить длительность renders/block-team.mp4 по scenes.json
-//   node tools/assemble.ts            # renders/block-team-720p.mp4 (crf 31, проверенный AAC128 копией) и renders/block-team.sha256
+// node tools/assemble.ts --plan # only check renders/block-team.mp4 duration against scenes.json
+// node tools/assemble.ts # renders/block-team-720p.mp4 (crf 31, verified AAC128 copy) and renders/block-team.sha256
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';

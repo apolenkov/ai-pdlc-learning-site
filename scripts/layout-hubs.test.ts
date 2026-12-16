@@ -38,7 +38,7 @@ await test('hub pages: result band under the intro, map help in two columns, ste
   );
   assert.match(rule(css, '.route-page .hero>.proof>p'), /max-width:68ch/u);
   assert.match(rule(css, '.route-page .hero>.proof>span'), /text-transform:none/u);
-  // #2: «Как пользоваться картой» fills the block in two columns (no empty right half);
+  // #2: "How to use the map" fills the block in two columns (no empty right half);
   // one column up to 760px, items as tall as their text.
   assert.match(
     rule(css, '.route-page .map-howto__steps'),
@@ -54,7 +54,7 @@ await test('hub pages: result band under the intro, map help in two columns, ste
   // #3: map facts labels are plain bold text, pairs 10px apart.
   assert.match(rule(css, '.course-map__facts span'), /text-transform:none/u);
   assert.match(rule(css, '.course-map__facts'), /gap:10px/u);
-  // #7: tool chips keep 12px above «Результат:».
+  // #7: tool chips keep 12px above "Result:".
   assert.match(rule(css, '.route-page .route-card>.route-tools+p'), /margin-top:12px/u);
   // #8, #10: step cards, branches and the practicum share one text column.
   assert.match(

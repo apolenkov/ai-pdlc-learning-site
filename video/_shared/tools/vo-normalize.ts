@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Выравнивание пауз озвучки (правила озвучки course-video, D28): одна карта времени для звука и выравнивания.
-//   node tools/vo-normalize.ts <вход.mp3> <вход.alignment.json> <выход.mp3> <выход.alignment.json>
-// Тишина (silencedetect −50 дБ, ≥30 мс) относится к ближайшему знаку препинания по выравниванию (до 0,3 с):
-//   самая длинная у знака конца предложения (. ! ? …) → 300 мс (коридор 280–320);
-//   самая длинная у запятой, двоеточия, тире, кавычки → 130 мс, если была длиннее 150 мс (коридор 100–150);
-//   прочие тишины длиннее 120 мс (разрыв вне знаков, вторая у того же знака) → 100 мс;
-//   30–120 мс — естественные межсловные, не трогаем. Начало речи — 80 мс тишины, конец — 150 мс.
-// Выравнивание пересчитывается той же картой: символы внутри вырезанной тишины сжимаются к точке склейки.
+// Voiceover pause alignment (course-video voiceover rules, D28): one time map for audio and alignment.
+// node tools/vo-normalize.ts <in.mp3> <in.alignment.json> <out.mp3> <out.alignment.json>
+// Silence (silencedetect −50 dB, ≥30 ms) belongs to the nearest punctuation by alignment (up to 0.3 s):
+// the longest at a sentence-end mark (. ! ? …) → 300 ms (corridor 280–320);
+// the longest at a comma, colon, dash, quote → 130 ms, if it was longer than 150 ms (corridor 100–150);
+// other silences longer than 120 ms (gap outside punctuation, a second one at the same mark) → 100 ms;
+// 30–120 ms are natural inter-word, leave them. Speech start — 80 ms of silence, end — 150 ms.
+// Alignment is recomputed with the same map: symbols inside the cut silence collapse to the splice point.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -15,9 +15,12 @@ import { HARD, NEAR, PUNCT, detectSilences, parseSilences } from './vo-gaps.ts';
 
 export const SR = 44100;
 export const TARGET = { sentence: 0.3, soft: 0.13, off: 0.1, head: 0.08, tail: 0.15 };
-const SOFT_KEEP = 0.15; // не длиннее — коридор запятой выдержан, не трогаем
+const SOFT_KEEP = 0.15; // not longer — the comma corridor holds, leave it
 
-/** Операции над тишинами: [{ start, end, len }] — тишину [start, end] заменить тишиной длины len (секунды). */
+/**
+ * Silence operations: [{ start, end, len }] — replace the silence [start, end] with silence of
+ * length len (seconds).
+ */
 export const plan = (silences: Gap[], align: Alignment, first: number, last: number) => {
   const {
     characters: ch,
@@ -25,7 +28,7 @@ export const plan = (silences: Gap[], align: Alignment, first: number, last: num
     character_end_times_seconds: en,
   } = align;
   const ops = [];
-  const groups = new Map<number, Gap[]>(); // индекс знака → [{ g, d }]
+  const groups = new Map<number, Gap[]>(); // punctuation index → [{ g, d }]
   for (const g of silences) {
     const mid = (g.start + g.end) / 2;
     if (g.end <= first + 0.02) {
@@ -62,7 +65,7 @@ export const plan = (silences: Gap[], align: Alignment, first: number, last: num
   return ops.sort((a, b) => a.start - b.start);
 };
 
-/** Новое время для старого t по операциям. */
+/** New time for old t by operations. */
 export const mapTime = (ops: Op[], t: number) => {
   let delta = 0;
   for (const o of ops) {
@@ -80,7 +83,7 @@ export const apply = (pcm: Int16Array, ops: Op[]) => {
     const s = Math.round(o.start * SR),
       e = Math.min(pcm.length, Math.round(o.end * SR));
     parts.push(pcm.subarray(pos, s));
-    parts.push(new Int16Array(Math.round(o.len * SR))); // тишина новой длины (цифровой ноль: границы и так тихие)
+    parts.push(new Int16Array(Math.round(o.len * SR))); // silence of new length (digital zero: the edges are silent anyway)
     pos = e;
   }
   parts.push(pcm.subarray(pos));
@@ -163,7 +166,7 @@ if (process.argv[2] === '--selftest') {
     0,
     1.9,
   );
-  // 350 мс у точки → 300, 180 мс у запятой → 130; 200 мс вне знаков не рядом: «в» далеко от знака → 100... но тут запятая рядом (0,3 с) → вторая у того же знака
+  // 350 ms at a period → 300, 180 ms at a comma → 130; 200 ms outside punctuation, not nearby: "v" is far from the mark → 100... but here a comma is nearby (0.3 s) → a second one at the same mark
   assert.equal(ops[0]!.len, TARGET.sentence);
   assert.equal(ops[1]!.len, TARGET.soft);
   assert.ok(mapTime(ops, 0.7) < 0.7 && Math.abs(mapTime(ops, 0.7) - (0.35 + 0.3)) < 1e-9);

@@ -1,12 +1,12 @@
-// Имена web-рендеров роликов для scripts/video-delivery-manifests.ts.
-// Курсовые ролики лежат в film/renders как `<ролик>-720p.mp4`; явное поле
-// `webFile` манифеста задаёт имя файла без правил. Роликов landing-* скрипт не
-// обрабатывает: их пины лежат в CD (`landing-video-manifest.json`).
+// Web render names of the videos for scripts/video-delivery-manifests.ts.
+// Course videos live in film/renders as `<video>-720p.mp4`; the explicit
+// `webFile` field of the manifest sets the file name without rules. The script does not
+// handle landing-* videos: their pins live in CD (`landing-video-manifest.json`).
 
-/** Что манифест ролика может сказать о имени web-рендера. */
+/** What a video manifest can say about the web render name. */
 export type WebRenderManifest = Readonly<{ webFile?: unknown }>;
 
-/** Имена web-рендера в `film/renders/` в порядке проверки. */
+/** Web render names in `film/renders/` in check order. */
 export const webRenderCandidates = (
   film: string,
   manifest: WebRenderManifest = {},
@@ -19,7 +19,7 @@ export const webRenderCandidates = (
   return [`${film}-720p.mp4`];
 };
 
-/** Первое существующее имя web-рендера; ошибка перечисляет проверенные имена. */
+/** First existing web render name; the error lists the names checked. */
 export const pickWebRender = (
   film: string,
   manifest: WebRenderManifest,

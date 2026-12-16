@@ -16,25 +16,19 @@ const root = resolve(import.meta.dirname, '..');
 const contentDir = resolve(root, 'docs/pages/sdlc-development/guides/content');
 
 /**
- * Дешёвый страж возврата старого имени роли (решение 590): «менеджер проекта» — это
- * должность человека примера, а не роль. В текстах, которые видит и слышит ученик,
- * роль называется «владелец продукта» (ROLES-TABLE.md, SWEEP-ROLE-0224.md).
- *
- * Страж смотрит два корпуса:
- *  1) видимые тексты гайдов (`docs/pages/sdlc-development/guides/content/*.ts`);
- *  2) то, что звучит и видно в активных роликах — те, что вставляются на страницы
- *     (`GUIDE_VIDEOS` в scripts/guide-video.ts): субтитры/VTT, реплики диктора
- *     (`## Текст диктора` в раскадровке — источник следующей озвучки) и README ролика.
- *
- * Белый список — только персоналия из учебного примера: имя человека + должность.
- * Запись держится не за «разрешить строку целиком», а за число совпадений на строке
- * и окружение с именем: если на строке появится ещё одна роль без имени или пропадёт
- * персоналия, страж это назовёт ошибкой (устаревшая запись — тоже ошибка).
- *
- * Неразрывный пробел приходит в трёх видах: настоящий U+00A0 в готовом тексте,
- * экранированный `\u00a0` в исходнике .ts и HTML-сущность `&nbsp;` в разметке —
- * до проверки все три сводятся к обычному пробелу, иначе «менеджер\u00a0проекта»
- * проходил бы мимо.
+ * Cheap guard against the old role name coming back (decision 590): "project manager" is the job
+ * title of the example person, not a role. In the texts the student sees and hears, the role is
+ * called "product owner" (ROLES-TABLE.md, SWEEP-ROLE-0224.md). The guard looks at two corpora: 1)
+ * visible guide texts (`docs/pages/sdlc-development/guides/content/*.ts`); 2) what sounds and
+ * shows in active films — those embedded into pages (`GUIDE_VIDEOS` in scripts/guide-video.ts):
+ * captions/VTT, narrator lines (`## Narrator text` in the storyboard — the source of the next
+ * recording) and the film README. The allowlist is only the person entry from the training
+ * example: person's name + job title. An entry is not held by "allow the whole line" but by the
+ * match count on the line and the surrounding with the name: if another role without a name
+ * appears on the line or the person entry disappears, the guard reports it (a stale entry is an
+ * error too). A non-breaking space arrives in three forms: a real U+00A0 in finished text, an
+ * escaped `\u00a0` in a .ts source and the HTML entity `&nbsp;` in markup — before the check all
+ * three collapse to a normal space, otherwise "project\u00a0manager" would slip past.
  */
 
 const flatten = (text: string): string =>
@@ -45,17 +39,23 @@ const flatten = (text: string): string =>
     .replaceAll('\u00a0', ' ')
     .replaceAll('\u202f', ' ');
 
-/** Роль в любом падеже: «менеджер проекта», «менеджера проекта», «менеджеру проекта». */
+/** Role in any case form: "project manager" in nominative, genitive and dative. */
 const rolePattern = /менеджер[а-яё]*\s+проекта/giu;
 
 type PersonalityException = Readonly<{
-  /** Файл относительно каталога гайдов. */
+  /** File relative to the guides directory. */
   file: string;
-  /** Номер строки в исходнике (1-based). */
+  /** Line number in the source (1-based). */
   line: number;
-  /** Сколько совпадений роли на строке объясняет персоналия (HTML-ответ и text-версия). */
+  /**
+   * How many role matches on the line the person entry accounts for (HTML response and text
+   * version).
+   */
   matches: number;
-  /** Имя человека перед должностью: без него «белый список» снова стал бы разрешением роли. */
+  /**
+   * A person's name before the job title: without it the "allowlist" would again become a
+   * permission for the role.
+   */
   person: RegExp;
   reason: string;
 }>;
@@ -83,7 +83,7 @@ type Problem = Readonly<{ file: string; line: number; message: string }>;
 
 const format = ({ file, line, message }: Problem): string => `${file}:${line} — ${message}`;
 
-/** Проверяет один текстовый источник: роль разрешена только в персоналиях белого списка. */
+/** Checks one text source: the role is allowed only in allowlist person entries. */
 const sourceProblems = (
   file: string,
   source: string,
@@ -97,7 +97,7 @@ const sourceProblems = (
     for (const match of text.matchAll(rolePattern)) {
       const exception = exceptions.find((item) => item.file === file && item.line === line);
       if (exception) {
-        // Белый список закрывает только должность при имени; роль без имени на той же строке остаётся нарушением.
+        // The allowlist covers only the job title next to a name; a role without a name on the same line is still a violation.
         const before = text.slice(Math.max(0, (match.index ?? 0) - 40), match.index ?? 0);
         if (exception.person.test(before)) continue;
       }
@@ -108,7 +108,10 @@ const sourceProblems = (
   return problems;
 };
 
-/** Проверяет запись белого списка: строка на месте, число совпадений то же, у каждого — имя человека. */
+/**
+ * Checks an allowlist entry: the line is there, the match count is the same, each has a person's
+ * name.
+ */
 const exceptionProblems = (
   file: string,
   source: string,
@@ -147,7 +150,10 @@ const exceptionProblems = (
   return problems;
 };
 
-/** Раздел раскадровки с репликами диктора: голос следующей озвучки, а не снимок прежней страницы. */
+/**
+ * Storyboard section with narrator lines: the voice of the next recording, not a snapshot of the
+ * old page.
+ */
 const narratorText = (markdown: string): string => {
   const kept: string[] = [];
   let inNarrator = false;
@@ -159,7 +165,10 @@ const narratorText = (markdown: string): string => {
   return kept.join('\n');
 };
 
-/** Каталоги активных роликов: файлы ролика лежат в video/<каталог>/, кроме block-0a (docs/…/assets/video). */
+/**
+ * Directories of active films: film files live in video/<dir>/, except block-0a
+ * (docs/…/assets/video).
+ */
 const activeFilmDirs = (): string[] => {
   const dirs = GUIDE_VIDEOS.map((spec) => {
     const fromManifest = /^video\/([^/]+)\/video-manifest\.json$/u.exec(spec.manifest);
@@ -243,7 +252,7 @@ await test('активные ролики не возвращают роль «�
 });
 
 await test('отрицательный контроль: страж ловит роль и не превращает белый список в разрешение (590)', () => {
-  // Роль без имени на странице — нарушение, в любом падеже.
+  // A role without a name on the page is a violation, in any case form.
   for (const phrase of [
     'менеджер проекта',
     'менеджера проекта',
@@ -258,7 +267,7 @@ await test('отрицательный контроль: страж ловит �
     );
     assert.equal(problems.length, 1, `страж должен поймать «${phrase}»`);
   }
-  // Неразрывный пробел в трёх видах записи — та же роль, а не исключение.
+  // A non-breaking space in its three written forms is the same role, not an exception.
   for (const phrase of [
     'менеджер\u00a0проекта',
     String.raw`менеджер\u00a0проекта`,
@@ -267,7 +276,7 @@ await test('отрицательный контроль: страж ловит �
     const problems = sourceProblems('stage-0.ts', `Роль: ${phrase}.`, []);
     assert.equal(problems.length, 1, `страж должен поймать «${phrase}»`);
   }
-  // Персоналия с именем допускается ровно на объявленной строке и ровно в объявленном числе.
+  // A named person entry is allowed only on the declared line and only in the declared count.
   const personalia = 'Ответ Марине Образцовой, менеджеру проекта — в требованиях.';
   const allowed = [
     { file: 'stage-x.ts', line: 1, matches: 1, person: /Образцовой,\s*$/u, reason: 'контроль' },
@@ -298,7 +307,7 @@ await test('отрицательный контроль: страж ловит �
     1,
     'должность без имени человека — не персоналия',
   );
-  // Ролик: роль в репликах диктора и в субтитрах ловится, исторический раздел раскадровки — нет.
+  // Film: the role is caught in narrator lines and captions, but not in the historical storyboard section.
   const storyboard = [
     '## Цитаты со страницы (было)',
     '- «Менеджер проекта отвечает на вопросы.»',
@@ -337,7 +346,7 @@ await test('видимые тексты гайдов называют роль �
 });
 
 await test('кадры и брифы роликов (включая landing-*): «менеджер» только при имени человека (P7-R2 п.2)', async () => {
-  // Отрицательный контроль: роль ловится, исключения и персоналия — нет.
+  // Negative control: the role is caught, exceptions and the person entry are not.
   assert.equal(singleManagerProblems('x', 'Менеджер решает.').length, 1);
   assert.equal(singleManagerProblems('x', 'Менеджер внедрения — план.').length, 0);
   assert.equal(singleManagerProblems('x', 'Пакетный менеджер дистрибутива.').length, 0);
@@ -355,7 +364,7 @@ await test('кадры и брифы роликов (включая landing-*): 
 });
 
 await test('VTT и кадры роликов: «отметки» в смысле одобрения запрещены, галочки задач — можно (P7-R2 п.2)', async () => {
-  // Отрицательный контроль: смысл одобрения ловится, белый список «галочек задач» проходит.
+  // Negative control: the approval sense is caught, the "task checkmarks" allowlist passes.
   assert.equal(markingProblems('x', 'block-r1', 'Отметок за людей модель не ставит.').length, 1);
   assert.equal(markingProblems('x', 'block-team', '…техлид после всех отметок.').length, 1);
   assert.equal(

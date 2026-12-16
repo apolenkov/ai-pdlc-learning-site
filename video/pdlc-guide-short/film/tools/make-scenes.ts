@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scenes.json (длительности по озвучке) + work/scenes/NN.{css,js}: плашки и скетч каждой главы по сценарию G-short.
+// scenes.json (durations from the voiceover) + work/scenes/NN.{css,js}: badges and sketch of each chapter per the G-short script.
 //   node tools/make-scenes.ts && node tools/wrap-scene.ts && node tools/build-index.ts . && node tools/sync-dur.ts
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const r1 = (x: number) => Math.round(x * 10) / 10;
 
-// head — заголовок главы (HTML), num — номер этапа, tags — плашки [фраза-триггер, класс, текст]
+// head is the chapter title (HTML), num is the step number, tags are badges [trigger phrase, class, text]
 const CH = [
   {
     title: 'Принцип',

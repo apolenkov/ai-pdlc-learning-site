@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Самопроверка скетчей: node tools/test-sketch.ts
-// У каждого SVG: viewBox 640x480, нет <text>, ≥6 path с pathLength="1" и class="s", цвета только из kit/tokens.css,
-// не больше одного акцентного цвета; kit/sketches.js соответствует SVG.
+// Self-check of sketches: node tools/test-sketch.ts
+// Every SVG: viewBox 640x480, no <text>, ≥6 paths with pathLength="1" and class="s", colors only from kit/tokens.css,
+// at most one accent color; kit/sketches.js matches the SVG.
 import { readdirSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { dirname, resolve } from "node:path";

@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Раскладывает озвучку блоков (assets/vo/block-N.*) по сценам и пересобирает scenes.json.
+// Lays out the block voiceovers (assets/vo/block-N.*) across scenes and rebuilds scenes.json.
 //   node tools/build-vo.ts
-// Блоки: 0–4 (шаг 3 «План изменений»). Блок N → assets/vo/scene-N.mp3, scene-N.alignment.json и scene-0N.alignment.js.
-// Длительность сцены = звук + хвост (TAIL); у сцен 1–4 TAIL_PART.
-// TODO после регистрации курса: брать названия из course-names.json (сейчас курс не зарегистрирован,
-// файл принадлежит W4 — названия лежат в scenes.json/meta.json этого фильма).
+// Blocks: 0–4 (step 3 "Change plan"). Block N → assets/vo/scene-N.mp3, scene-N.alignment.json and scene-0N.alignment.js.
+// Scene duration = audio + tail (TAIL); scenes 1–4 use TAIL_PART.
+// TODO after course registration: take the names from course-names.json (the course is not registered yet,
+// the file belongs to W4 — the names live in this film's scenes.json/meta.json).
 declare const JSON: {
   parse<T = unknown>(input: string): T;
   stringify: typeof globalThis.JSON.stringify;
@@ -15,8 +15,8 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const TITLE = 2; // заставка части поверх первой фразы сцены (overlay)
-export const TAIL: Record<string, number> = { 0: 1.5, 4: 3 }; // хвост после речи, с; у сцен 1–4 TAIL_PART
+export const TITLE = 2; // part bumper over the scene's first phrase (overlay)
+export const TAIL: Record<string, number> = { 0: 1.5, 4: 3 }; // tail after speech, s; scenes 1–4 use TAIL_PART
 export const TAIL_PART = 2;
 const HEADER = { mode: 'parts', total: 3 };
 const old = JSON.parse<(typeof meta)[string][]>(readFileSync(`${root}/scenes.json`, 'utf8')).filter(

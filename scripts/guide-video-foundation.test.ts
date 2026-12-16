@@ -153,7 +153,10 @@ await test('SDD film manifest matches its release assets, subtitles, chapters an
   );
 });
 
-/** The С1 film: tracked manifest, captions, chapters and poster under video/block-r1/, mp4 under the shared video dir. */
+/**
+ * The C1 film: tracked manifest, captions, chapters and poster under video/block-r1/, mp4 under
+ * the shared video dir.
+ */
 const r1Fixture = async (withVideo: boolean, withPoster = true) => {
   const root = await mkdtemp(join(tmpdir(), 'guide-video-r1-'));
   await cp(resolve(GUIDE_VIDEO_DIR), join(root, GUIDE_VIDEO_DIR), {
@@ -269,7 +272,10 @@ await test('С1 film manifest matches its release assets, subtitles, chapters an
   );
 });
 
-/** The С2 film: tracked manifest, captions, chapters and poster under video/block-r2/, mp4 under the shared video dir. */
+/**
+ * The C2 film: tracked manifest, captions, chapters and poster under video/block-r2/, mp4 under
+ * the shared video dir.
+ */
 const r2Fixture = async (withVideo: boolean) => {
   const root = await mkdtemp(join(tmpdir(), 'guide-video-r2-'));
   await cp(resolve(GUIDE_VIDEO_DIR), join(root, GUIDE_VIDEO_DIR), {

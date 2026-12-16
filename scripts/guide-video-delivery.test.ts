@@ -267,7 +267,10 @@ await test('Delivery film manifest matches its release assets, subtitles, chapte
   );
 });
 
-/** The С3 film: tracked manifest, captions, chapters and poster under video/block-r3/, mp4 under the shared video dir. */
+/**
+ * The C3 film: tracked manifest, captions, chapters and poster under video/block-r3/, mp4 under
+ * the shared video dir.
+ */
 const r3Fixture = async (withVideo: boolean) => {
   const root = await mkdtemp(join(tmpdir(), 'guide-video-r3-'));
   await cp(resolve(GUIDE_VIDEO_DIR), join(root, GUIDE_VIDEO_DIR), {

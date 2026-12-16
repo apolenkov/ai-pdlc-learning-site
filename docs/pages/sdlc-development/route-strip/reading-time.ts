@@ -32,7 +32,10 @@ export const addSeconds = (store: Store, stageId: string, seconds: number): Time
   return next;
 };
 
-/** Rounded, not ceiled like film minutes: a quarter-minute visit reads as «меньше минуты», not «≈ 1 мин». */
+/**
+ * Rounded, not ceiled like film minutes: a quarter-minute visit reads as "less than a minute", not
+ * "≈ 1 min".
+ */
 export const spent = (seconds: number): string =>
   seconds < 60 ? 'меньше минуты' : `≈\u00a0${Math.round(seconds / 60)}\u00a0мин`;
 

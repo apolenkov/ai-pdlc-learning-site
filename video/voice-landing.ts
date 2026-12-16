@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// Пакет озвучки трёх роликов главной (Allan, eleven_v4, 0,85): один запуск на все фильмы.
+// Voiceover package for the three main page films (Allan, eleven_v4, 0.85): one run for all films.
 //   node video/voice-landing.ts [--only=landing-overview,landing-enabling] [--synthesize] [--overwrite-scenes] [--force] [--dry]
-// Порядок: разбор аргументов → --dry/--help/--selftest → assertSourcesRestored → проверка флагов
-// по всем выбранным роликам → preflight прокси (только при синтезе) → voice → vo-normalize →
+// Order: parse arguments → --dry/--help/--selftest → assertSourcesRestored → flag check
+// across all selected films → proxy preflight (synthesis only) → voice → vo-normalize →
 // build-vo → sync-dur → make-vtt → make-chapters → build-index.
-// Платный синтез недостающих блоков — только по --synthesize; перезапись отличающейся сцены —
-// только по --overwrite-scenes (или --force, он переозвучивает всё). Иначе запуск отказывает до первой записи.
-// Голос обзора переиспользуется в «было → стало» без повторного синтеза: карта `reuse`
-// и сверка текста (совпал текст — копия, не совпал — синтез заново).
-// cfg.tempo — ускорение готовой озвучки ffmpeg atempo (у eleven_v4 параметр speed длину речи не меняет). Ключ и прокси берутся у `elevenlabs-key`, не печатаются.
+// Paid synthesis of missing blocks only with --synthesize; overwriting a diverging scene
+// only with --overwrite-scenes (or --force, which re-voices everything). Otherwise the run refuses before the first write.
+// The overview voice is reused in "before → after" without re-synthesis: the `reuse` map
+// plus a text comparison (text matches — copy; does not match — synthesize again).
+// cfg.tempo — speeding up the finished voiceover with ffmpeg atempo (with eleven_v4 the speed parameter does not change speech length). Key and proxy come from `elevenlabs-key` and are not printed.
 import { execFileSync, spawnSync } from 'node:child_process';
 import {
   copyFileSync,
@@ -134,7 +134,7 @@ const alignText = (alignPath: string) => {
   }
 };
 
-// Озвучиваются только блоки, для которых есть сцена в scenes.json: ролик собирают сцена за сценой (пилот), vo-input.md полный.
+// Only blocks that have a scene in scenes.json are voiced: the film is assembled scene by scene (pilot), vo-input.md stays complete.
 const readBlocks = (name: string) => {
   const blocks = parseBlocks(readFileSync(voInput(name), 'utf8'));
   const built = new Set(
@@ -143,7 +143,7 @@ const readBlocks = (name: string) => {
   return { blocks, ids: blockOrder(Object.keys(blocks)).filter((id) => built.has(id)) };
 };
 
-// Все выбранные ролики для проверки флагов: только блоки, для которых есть сцена.
+// All selected films for the flag check: only blocks that have a scene.
 const synthesisFilms = (selected: Film[]) =>
   selected.map((cfg) => {
     const { ids } = readBlocks(cfg.name);
@@ -153,7 +153,7 @@ const synthesisFilms = (selected: Film[]) =>
     };
   });
 
-// ускорение речи: mp3 через atempo, времена символов делятся на коэффициент
+// speech acceleration: mp3 through atempo, character times divided by the factor
 const retime = (mp3: string, align: Times, k: number) => {
   const tmp = `${mp3}.tmp.mp3`;
   sh('ffmpeg', [
@@ -175,7 +175,7 @@ const retime = (mp3: string, align: Times, k: number) => {
     align[key] = align[key].map((x) => Math.round((x / k) * 10000) / 10000);
 };
 
-// тишина перед речью блока (заставка): mp3 сдвигается на s секунд, времена символов тоже
+// silence before the block speech (intro): mp3 shifted by s seconds, character times too
 const lead = (mp3: string, align: Times, s: number) => {
   const tmp = `${mp3}.tmp.mp3`;
   sh('ffmpeg', [
@@ -210,7 +210,7 @@ const ensureV3 = (name: string, cfg: Film, force: boolean) => {
   );
   if (!missing.length) return { blocks, ids, generated: [] };
 
-  // Переиспользуем уже нормализованные блоки из другого фильма — только если текст совпал.
+  // Reuse already normalized blocks from another film only if the text matches.
   const copied: string[] = [];
   const rejected = [];
   for (const id of [...missing]) {

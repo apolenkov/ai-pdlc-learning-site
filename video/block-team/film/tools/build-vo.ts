@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Частичное продвижение принятой VO: node tools/build-vo.ts <id,id,…> (пилот: 5).
-// Невыбранные активные MP3/JSON/JS и записи scenes сохраняются; CH5 — новое название.
+// Partial advancement of the accepted VO: node tools/build-vo.ts <id,id,…> (pilot: 5).
+// Unselected active MP3/JSON/JS and scenes records are preserved; CH5 — a new title.
 type Scene = {
   n?: number | string;
   id?: string;
@@ -109,7 +109,7 @@ export const sceneDuration = (audioDuration: number, alignmentEnd: number, id: s
   return duration;
 };
 
-/** Дополнительное окно чтения не может сократить обязательный хвост. */
+/** An extra reading window cannot shorten the mandatory tail. */
 export const validateReadingHolds: (
   minDurations: Record<string, number>,
   ids: string[],
@@ -142,7 +142,7 @@ export const readingDuration: (
   return duration;
 };
 
-/** Читает и проверяет ВЕСЬ выбранный набор, ничего не записывая. */
+/** Reads and validates the WHOLE selected set without writing anything. */
 export const planBuildVo = ({
   root = defaultRoot,
   selectedIds,
@@ -207,7 +207,7 @@ export const planBuildVo = ({
   return { root: resolve(root), scenesPath, scenes: nextScenes, updates };
 };
 
-/** Импорт без побочных эффектов. Никакого чтения/перекопирования невыбранной VO. */
+/** Import without side effects. No reading/recopying of unselected VO. */
 export const buildVo = (options: Options) => {
   const plan = planBuildVo(options);
   const active = resolve(plan.root, 'assets/vo');

@@ -20,7 +20,7 @@ const readJson = (path: string): Record<string, unknown> => {
   return parsed;
 };
 
-/** Дерево одного ролика: манифест, web-рендеры и master; внешние операции настоящие, кроме ffprobe. */
+/** Tree of one video: manifest, web renders and master; external operations real except ffprobe. */
 const fixture = (options: {
   webFile?: string;
   renders: readonly string[];

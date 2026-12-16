@@ -26,7 +26,10 @@ export type VideoManifest = VideoAsset &
     }>;
   }>;
 
-/** Raw sources of a film (recordings, voice-over): tracked manifest, git-ignored files (see README, "Исходные записи"). */
+/**
+ * Raw sources of a film (recordings, voice-over): tracked manifest, git-ignored files (see README,
+ * "Source recordings").
+ */
 export const sourcesManifestPath = (block: string): string =>
   `video/${block}/sources-manifest.json`;
 export const sourcesAssetsDir = (block: string): string => `video/${block}/film/assets`;

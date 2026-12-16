@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Синтетический alignment до настоящей озвучки: темп 145 слов/мин (60/145 с/слово),
-// пауза 0,3 с между предложениями; метка "synthetic": true.
-// Читает work/vo-input.md (`**N. Title** text`), пишет assets/vo/scene-NN.alignment.js
-// (того ждёт Kit.scene через <script> в index.html) и пересчитывает scenes.json:
-// duration = речь + хвост (1,5 с; финал 2,5 с), округление вверх до 0,1.
-// Аудиофайлов нет: <audio> в index.html нет, Kit.scene читает только window.ALIGN.
-// Реальный голос перезапишет alignment + scenes.json тем же форматом.
+// Synthetic alignment before the real voiceover: 145 words/min (60/145 s per word),
+// a 0.3 s pause between sentences; the mark "synthetic": true.
+// Reads work/vo-input.md (`**N. Title** text`), writes assets/vo/scene-NN.alignment.js
+// (what Kit.scene expects via <script> in index.html) and recomputes scenes.json:
+// duration = speech + tail (1.5 s; 2.5 s for the finale), rounded up to 0.1.
+// There are no audio files: no <audio> in index.html, Kit.scene reads only window.ALIGN.
+// The real voice will overwrite alignment + scenes.json in the same format.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// Гейт звука перед выдачей ролика (TASK-588): earshot critique + отчёт sfx-mix. Не прошёл — ролик не отдаём.
-//   node --experimental-strip-types video/_shared/tools/sfx-gate.ts <ролик.mp4> (рядом лежит <ролик>.mp4.sfx.json)
-// Единый стандарт громкости роликов сайта и курса (Fable 18.10): −16 ± 1 LUFS, true peak ≤ −1,5 dBTP — в обоих профилях.
-// Ролик без музыки (прежний профиль): −16 ± 1 LUFS, true peak ≤ −1,5 dBTP, тишина в конце ≤ 1,5 с,
-//   SFX ≥ 9 дБ под пиком голоса, hover ≥ 0,15 с от начала фразы. Критичное «музыка 0 %» не учитывается.
-// Ролик с музыкой (решение 008, ключ --music): −16 ± 1 LUFS, true peak ≤ −1,5 dBTP, музыка слышна
-//   ≥ 62 % окон, SFX ≥ 9 дБ под голосом, тишина в конце ≤ 1,5 с и дак музыки под голосом 4–6 дБ.
-//   Дак принимается только по квитанции (--duck <json>, см. sfx-receipt.ts): непустая, конечные числа,
-//   замеров + пропусков = слов alignment, sha256 MP4 и стемов совпадают с файлами. Уровень SFX берётся из
-//   стемов (реальная шина эффектов с sfx-gain, а не константы PEAK_DB). Без квитанции PASS ничего не значит.
-//   --last-words <film dir> проверяет исходную озвучку и конечный AAC; --last-word-only <film dir> проверяет исходную озвучку без MP4.
+// Audio gate before releasing a video (TASK-588): earshot critique + sfx-mix report. If it fails, the video is not released.
+// node --experimental-strip-types video/_shared/tools/sfx-gate.ts <video.mp4> (<video>.mp4.sfx.json sits next to it)
+// Single loudness standard for site and course videos (Fable 18.10): −16 ± 1 LUFS, true peak ≤ −1.5 dBTP — in both profiles.
+// Video without music (former profile): −16 ± 1 LUFS, true peak ≤ −1.5 dBTP, trailing silence ≤ 1.5 s,
+// SFX ≥ 9 dB below the voice peak, hover ≥ 0.15 s from phrase start. The critical "music 0 %" is not counted.
+// Video with music (decision 008, --music flag): −16 ± 1 LUFS, true peak ≤ −1.5 dBTP, music audible
+// in ≥ 62 % of windows, SFX ≥ 9 dB below the voice, trailing silence ≤ 1.5 s, and music ducking under the voice of 4–6 dB.
+// Ducking is accepted only by receipt (--duck <json>, see sfx-receipt.ts): non-empty, finite numbers,
+// measurements + skips = alignment words, sha256 of the MP4 and stems match the files. SFX level comes from
+// the stems (the real effects bus with sfx-gain, not PEAK_DB constants). Without a receipt, PASS means nothing.
+// --last-words <film dir> checks the source voiceover and the final AAC; --last-word-only <film dir> checks the source voiceover without the MP4.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
@@ -57,7 +57,7 @@ execFileSync(earshot, ['--threads', '4', 'critique', mp4, '--out', jsonOut], {
 const isCritique = (value: unknown): value is { metrics: Record<string, unknown>[] } =>
   isObject(value) && Array.isArray(value.metrics) && value.metrics.every(isObject);
 const reported = new Map(readAs(jsonOut, isCritique).metrics.map((m) => [m.metric, m.value]));
-// Не конечное число или нет метрики — NaN: любое сравнение с ним ложно, проверка не проходит.
+// A non-finite number or a missing metric is NaN: any comparison with it is false, so the check fails.
 const metric = (name: string): number => {
   const value = reported.get(name);
   return typeof value === 'number' && Number.isFinite(value) ? value : NaN;
@@ -113,8 +113,8 @@ if (withMusic) {
     metric('music_frac') >= 0.62,
     shown('music_frac', (v) => `${Math.round(v * 100)} %`),
   );
-  // уровень эффектов — по стемам: шина эффектов уже с реальным sfx-gain и суммой наложенных событий,
-  // голос в том же масштабе (мастер-гейн один на всё), поэтому отчётные константы PEAK_DB не нужны
+  // effects level — from the stems: the effects bus already has the real sfx-gain and the sum of overlaid events,
+  // the voice is on the same scale (one master gain for everything), so the PEAK_DB report constants are not needed
   let sfxMargin = NaN;
   if (ok) sfxMargin = wavPeakDb(receipt!.stems.voice.path) - wavPeakDb(receipt!.stems.sfx.path);
   push(

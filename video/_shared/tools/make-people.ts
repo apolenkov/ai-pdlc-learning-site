@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Зарисовки людей и робота-агента для лендинговых роликов (TASK-577), в стиле курсовых фильмов.
-// node video/_shared/tools/make-people.ts <каталог film> → <film>/assets/sketches/*.svg (затем: node tools/build-sketches.ts в film).
-// Люди берутся из готовых курсовых зарисовок block-0 (штрихи class="s" pathLength="1"), робот и пары собираются из них.
+// People and agent-robot sketches for landing reels (TASK-577), in the course-film style.
+// node video/_shared/tools/make-people.ts <film dir> → <film>/assets/sketches/*.svg (then: node tools/build-sketches.ts in film).
+// People come from ready course sketches block-0 (strokes class="s" pathLength="1"), the robot and pairs are assembled from them.
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,14 +21,14 @@ const stroke = (d: string, color = WHITE, w = 4) =>
 const svg = (w: number, h: number, body: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" fill="none" stroke-linecap="round" stroke-linejoin="round">${body}</svg>\n`;
 
-// штрихи готовой зарисовки курса: массив строк <path …/> в исходном порядке
+// strokes of a ready course sketch: array of <path …/> strings in source order
 const paths = (name: string) =>
   [...readFileSync(`${src}/${name}.svg`, 'utf8').matchAll(/<path class="s"[^>]*\/>/g)].map(
     (m) => m[0],
   );
 const pick = (all: string[], ...ranges: [number, number][]) =>
   ranges.flatMap(([a, b]) => all.slice(a, b + 1));
-// сдвиг и масштаб: ширину штриха пересчитываем, чтобы на кадре она не менялась
+// shift and scale: recompute stroke width so it stays the same on screen
 const place = (tags: string[], tx: number, ty: number, s = 1, mirror = false) =>
   `<g transform="translate(${r1(tx)} ${r1(ty)}) scale(${mirror ? -s : s} ${s})">` +
   tags
@@ -45,8 +45,8 @@ const rrect = (x: number, y: number, w: number, h: number, r: number) =>
 const circle = (x: number, y: number, r: number) =>
   `M ${r1(x - r)} ${r1(y)} A ${r} ${r} 0 1 0 ${r1(x + r)} ${r1(y)} A ${r} ${r} 0 1 0 ${r1(x - r)} ${r1(y)} Z`;
 
-// агент = окно терминала (решение владельца 17.10 21:15): одна линия, без лица; рамка, строка заголовка с двумя точками, зелёные «>_».
-// (x,y) — левый верх, k — масштаб (окно 96×100 при k=1); толщину штриха держим постоянной на кадре
+// agent = terminal window (owner's decision 17.10 21:15): one line, no face; frame, title bar with two dots, green ">_".
+// (x,y) is top left, k is scale (window 96×100 at k=1); keep stroke thickness constant on screen
 function terminal(x: number, y: number, k = 1, w = 4) {
   const W = 96 * k,
     H = 100 * k,
@@ -65,15 +65,15 @@ function terminal(x: number, y: number, k = 1, w = 4) {
   );
 }
 
-// --- робот за столом (справа, смотрит влево); мебель из ch-gitlab, система координат рисунка 640×480
+// --- robot at a desk (right, facing left); furniture from ch-gitlab, drawing coordinate system 640×480
 const gl = paths('ch-gitlab');
-const furnitureRight = pick(gl, [29, 34]); // кресло, стол, ноутбук
-const robotAtDesk = () => terminal(506, 196); // окно парит над креслом на месте сидящего
+const furnitureRight = pick(gl, [29, 34]); // chair, desk, laptop
+const robotAtDesk = () => terminal(506, 196); // window hovers above the chair where the seated person would be
 
 const floor = pick(gl, [35, 35]);
 const docs = pick(gl, [41, 47]);
 
-// пара «аналитик + агент»: слева человек (курс), справа робот, между ними черновик перелетает по дуге
+// "analyst + agent" pair: person on the left (course), robot on the right, a draft flies between them along an arc
 const person = pick(gl, [0, 16]);
 const owner = pick(gl, [17, 34]);
 const pairAnalyst =
@@ -82,7 +82,7 @@ const pairAnalyst =
   place(floor, 0, 0) +
   robotAtDesk() +
   place(docs, 0, 0);
-// пара «владелец + агент»: слева робот (зеркально), справа человек; над человеком оранжевая «галочка» решения
+// "owner + agent" pair: robot on the left (mirrored), person on the right; above the person an orange decision "checkmark"
 const check = recolor(pick(gl, [36, 37]), '#7cc4ff', ACC);
 const pairOwner =
   `<g transform="translate(640 0) scale(-1 1)">${furnitureRight.join('')}</g>` +
@@ -92,7 +92,7 @@ const pairOwner =
   place(check, 440, 0) +
   place(docs, 0, 0);
 
-// человек у компьютера (курс, ch-computer) и робот за левым краем стола читает те же файлы
+// person at a computer (course, ch-computer) and the robot at the desk's left edge reads the same files
 const cc = paths('ch-computer');
 const pairStart =
   place(pick(cc, [0, 24]), 0, 0) +
@@ -100,13 +100,13 @@ const pairStart =
   terminal(44, 172) +
   stroke('M 56 274 H 128 M 66 274 V 434', GREY, 3);
 
-// --- ряды: линейные фигуры из team-done (три стоящих человека)
+// --- rows: linear figures from team-done (three standing people)
 const td = paths('team-done');
 const stand = [pick(td, [0, 8]), pick(td, [9, 18]), pick(td, [19, 30])]; // x 42–97 / 146–205 / 259–317, y 99–440
 const FW = 1728,
   FH = 150,
   FS = 0.4,
-  FX = [69.5, 175.5, 288]; // центр каждой фигуры в исходных координатах
+  FX = [69.5, 175.5, 288]; // center of each figure in source coordinates
 const figure = (kind: number, cx: number, top: number, s = FS) =>
   place(stand[kind]!, cx - FX[kind]! * s, top - 100 * s, s);
 const ground = (cx: number, y: number, w = 108) =>
@@ -128,7 +128,7 @@ const files = {
   'row-people': rowFigures(7),
   'roles-6': rowFigures(6),
   'roles-8': rowFigures(8),
-  // ряд агентов над людьми: по роботу над каждым этапом
+  // row of agents above the people: one robot above each stage
   'row-robots': svg(
     FW,
     100,
@@ -136,7 +136,7 @@ const files = {
   ),
 };
 for (const [n, body] of Object.entries(files)) writeFileSync(`${out}/${n}.svg`, body);
-// готовые курсовые зарисовки, нужные в сценах (копируем в каталог ролика)
+// ready course sketches needed in the scenes (copied into the reel directory)
 for (const n of [
   'intro-idea',
   'thinking',

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Итоговый звук ролика: голос + эффекты + подложка под даком (метод v3.5b, mix-ducked.ts) → один AAC 48 кГц моно.
-//   node tools/final-audio.ts <raw.mp4 с озвучкой> <bed.wav> <каталог work/audio> <выход.m4a>
-// 1) sfx-mix.ts --stems: voice.wav и sfx.wav (план sfx.json); 2) mix-ducked.ts --stems: music.wav и music-ducked.wav (дак по голосу);
-// 3) моно-сведение: голос + эффекты + подложка после дака −3,5 дБ (как в E1), loudnorm в два прохода I −16, TP −2,1;
-// 4) AAC 128k, повтор с меньшим потолком, пока true peak после кодека не ≤ −1,6 dBTP.
+// Final film audio: voice + effects + bed under ducking (method v3.5b, mix-ducked.ts) → one AAC 48 kHz mono.
+// node tools/final-audio.ts <raw.mp4 with voiceover> <bed.wav> <work/audio dir> <output.m4a>
+// 1) sfx-mix.ts --stems: voice.wav and sfx.wav (plan sfx.json); 2) mix-ducked.ts --stems: music.wav and music-ducked.wav (ducking driven by the voice);
+// 3) mono mixdown: voice + effects + ducked bed at −3.5 dB (as in E1), two-pass loudnorm I −16, TP −2.1;
+// 4) AAC 128k, retry with a lower ceiling until the true peak after the codec is ≤ −1.6 dBTP.
 declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
   parse<T = unknown>(text: string): T;
 };

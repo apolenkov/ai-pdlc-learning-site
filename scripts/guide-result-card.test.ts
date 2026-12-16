@@ -10,12 +10,12 @@ import {
 } from '../docs/pages/sdlc-development/guides/renderer/hero.ts';
 
 /**
- * Owner finding (pack14, design review): the hero card «Наблюдаемый результат» turned a
- * long `stage.output` paragraph into one bold `<strong>` run (up to 14 lines at 1440).
- * The renderer now marks a long result with `data-output="long"` and guide.css sets it as
- * an explanation; authored short `<strong>` runs on the course map stay untouched.
- * These checks pin the boundary (120 characters stay an accent phrase, 121 becomes a
- * paragraph) and the CSS contract behind the marker, so removing either fails here.
+ * Owner finding (pack14, design review): the hero card "Observable result" turned a long
+ * `stage.output` paragraph into one bold `<strong>` run (up to 14 lines at 1440). The renderer now
+ * marks a long result with `data-output="long"` and guide.css sets it as an explanation; authored
+ * short `<strong>` runs on the course map stay untouched. These checks pin the boundary (120
+ * characters stay an accent phrase, 121 becomes a paragraph) and the CSS contract behind the
+ * marker, so removing either fails here.
  */
 const mount = (output: string) => {
   Object.defineProperty(globalThis, 'document', { configurable: true, value: { title: '' } });

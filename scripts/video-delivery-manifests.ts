@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Подготовка доставки курсовых роликов: пересчёт sha256/size/duration и правка манифестов.
+// Course video delivery preparation: recompute sha256/size/duration and edit the manifests.
 //   node --experimental-strip-types scripts/video-delivery-manifests.ts [--dry]
-// Ничего не загружает: только файлы манифестов и печать плана загрузки.
+// Uploads nothing: only manifest files and printing the upload plan.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -12,7 +12,7 @@ import { mediaUrl } from './media-release.ts';
 import { buildLandingRows, formatLandingPlan, parseLandingMode } from './video-delivery-landing.ts';
 import { pickWebRender } from './video-delivery-render-name.ts';
 
-/** Курсовые ролики, доставку которых ведёт этот скрипт; пины landing-* лежат в CD. */
+/** Course videos this script handles delivery for; landing-* pins live in CD. */
 export const FILMS = [
   'block-0',
   'block-sdd',
@@ -28,13 +28,13 @@ export const FILMS = [
   'block-p4',
 ] as const;
 
-// манифест фильма: у 0a это файл плеера (так заведено в FILM_MANIFESTS)
+// film manifest: for 0a it is the player file (that is how FILM_MANIFESTS works)
 export const manifestPath = (film: string): string =>
   film === 'block-0a'
     ? 'docs/pages/sdlc-development/guides/assets/video/video-manifest.json'
     : `video/${film}/video-manifest.json`;
 
-/** Внешние операции сборки одного манифеста — подменяются в тестах. */
+/** External build operations of one manifest are stubbed in tests. */
 export interface FilmManifestDeps {
   root: string;
   dry: boolean;
@@ -44,10 +44,10 @@ export interface FilmManifestDeps {
   write: (path: string, text: string) => void;
 }
 
-/** Поля манифеста, которые участвуют в сборке; остальные пересчитываются. */
+/** Manifest fields involved in the build; the rest are recomputed. */
 interface SourceManifest {
   file: string;
-  /** Явное имя web-рендера в film/renders, если оно не `<ролик>-720p.mp4`. */
+  /** Explicit web render name in film/renders when it is not `<video>-720p.mp4`. */
   webFile?: string;
   url: string;
   master?: { file: string; url: string };
@@ -58,7 +58,9 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 
 const invalidManifest = (film: string): Error => new Error(`${film}: invalid manifest`);
 
-/** Проверяет манифест и вытаскивает поля; сырое `webFile` помощник проверит сам. */
+/**
+ * Validates the manifest and pulls the fields; the raw `webFile` is checked by the helper itself.
+ */
 const parseManifest = (film: string, data: unknown): SourceManifest => {
   if (!isRecord(data)) throw invalidManifest(film);
   const { file, url, master, webFile } = data;
@@ -70,7 +72,7 @@ const parseManifest = (film: string, data: unknown): SourceManifest => {
   return { file, url, ...(typeof webFile === 'string' ? { webFile } : {}), ...masterFields };
 };
 
-/** Строка плана: посчитанные пины и признак изменения файла манифеста. */
+/** Plan line: computed pins and the changed flag of the manifest file. */
 export interface FilmManifestRow {
   film: string;
   manifest: string;
@@ -87,8 +89,8 @@ export interface FilmManifestRow {
 }
 
 /**
- * Собирает и (если не `dry`) переписывает манифест одного ролика.
- * Имя web-рендера берётся из поля `webFile` манифеста, иначе `<ролик>-720p.mp4`.
+ * Builds and (unless `dry`) rewrites one video's manifest. The web render name comes from the
+ * manifest `webFile` field, otherwise `<video>-720p.mp4`.
  */
 export const buildFilmManifest = (film: string, deps: FilmManifestDeps): FilmManifestRow => {
   const dir = `${deps.root}/video/${film}/film/renders`;
@@ -108,7 +110,7 @@ export const buildFilmManifest = (film: string, deps: FilmManifestDeps): FilmMan
     mSize = deps.size(master);
   const webVer = webSha.slice(0, 12),
     mVer = mSha.slice(0, 12);
-  const webFile = man.file; // сохраняем принятое имя файла пакета
+  const webFile = man.file; // keep the accepted package file name
   const mFile = man.master?.file ?? `${film}-1080p.mp4`;
 
   const next = {

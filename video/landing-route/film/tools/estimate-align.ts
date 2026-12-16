@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// ОЦЕНОЧНЫЙ alignment до озвучки: времена символов по темпу прежнего ролика (2,149 слова/с), чтобы собирать и проверять сцены без голоса.
-//   node tools/estimate-align.ts      пишет assets/vo/scene-NN.alignment.json/.js с полем "estimate": true
-// Настоящая озвучка (video/voice-landing.ts --only=landing-route --synthesize --overwrite-scenes, платно) перезаписывает эти файлы; после неё сцены перепроверить по реальным словам.
+// ESTIMATED alignment before voiceover: character times at previous video's pace (2.149 words/s) to build and check scenes without voice
+// node tools/estimate-align.ts writes assets/vo/scene-NN.alignment.json/.js with field "estimate": true
+// Real voiceover (video/voice-landing.ts --only=landing-route --synthesize --overwrite-scenes, paid) overwrites these files; afterwards re-check scenes against the real words
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -17,7 +17,7 @@ for (const m of md.matchAll(/^\*\*(\d+)\. [^*]+\*\* (.+)$/gm)) {
     text = m[2]!.trim();
   const words = text.split(/\s+/).length,
     total = words / WPS;
-  // вес символа: буква 1, пробел 0,5; пауза после запятой 3, после точки/двоеточия/тире 5 (условных единиц)
+  // char weight: letter 1, space 0.5; pause after comma 3, after period/colon/dash 5 (conventional units)
   const chars = [...text],
     w = chars.map((c, i) =>
       c === ' '

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Генерирует корневую композицию по scenes.json.
-//   node tools/build-index.ts                       -> index.html со всеми сценами
-//   node tools/build-index.ts --only 3 --out work/scene-03/index.html   -> одна сцена (для check/snapshot/render)
-// Заставка tN (kind: "title") собирается tools/build-titles.ts в compositions/scene-tN.html, озвучки нет.
-// Сцена N подключается как compositions/scene-NN.html; data-start = сумма длительностей предыдущих сцен.
+// Builds the root composition from scenes.json.
+// node tools/build-index.ts -> index.html with all scenes
+// node tools/build-index.ts --only 3 --out work/scene-03/index.html -> one scene (for check/snapshot/render)
+// Title card tN (kind: "title") is built by tools/build-titles.ts into compositions/scene-tN.html, no voiceover.
+// Scene N is wired in as compositions/scene-NN.html; data-start = sum of previous scenes' durations.
 type Scene={n?:number|string;id?:string;kind?:string;overlay?:boolean;tail?:boolean;planned?:boolean;duration:number;audio?:string|null;audioDuration?:number;chapter?:string;title?:string;step?:string|number|null;of?:string|number;header?:{mode:string;total:number}};
 declare const JSON: {parse<T=unknown>(input:string):T; stringify:typeof globalThis.JSON.stringify};
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
@@ -13,19 +13,19 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const opt = (k:string) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
-const only = opt("--only") || null;   // "3" или "t3" (id заставки)
+const only = opt("--only") || null;   // "3" or "t3" (title card id)
 const out = resolve(opt("--out") || `${root}/index.html`);
 const pad = (n:string|number|undefined) => String(n).padStart(2, "0");
-const fid = (s:Scene) => s.id || pad(s.n);   // у сцен id = NN, у заставок (kind: "title") id = tN
+const fid = (s:Scene) => s.id || pad(s.n);   // scenes have id = NN, title cards (kind: "title") have id = tN
 
 const manifest: Scene[] = JSON.parse(readFileSync(`${root}/scenes.json`, "utf8"));
-const terms:unknown = JSON.parse(readFileSync(`${root}/terms.json`, "utf8")); // озвучка по-русски → написание на экране (kit.js backSub)
-// TASK-685: авторская голова фильма 0,1 с перед первой сценой (vo-tail-plan.json headSeconds): строгая проверка позиций запрещает lag 0.
-// В режиме --only головы нет.
+const terms:unknown = JSON.parse(readFileSync(`${root}/terms.json`, "utf8")); // Russian voiceover -> on-screen spelling (kit.js backSub)
+// TASK-685: author's film head 0.1 s before the first scene (vo-tail-plan.json headSeconds): the strict position check forbids lag 0.
+// In --only mode there is no head.
 const HEAD = only == null && existsSync(`${root}/tools/vo-tail-plan.json`) ? JSON.parse<{headSeconds?:number}>(readFileSync(`${root}/tools/vo-tail-plan.json`, "utf8")).headSeconds ?? 0 : 0;
 let start = HEAD;
-// Заставка-наложение (overlay: true) стоит в списке перед своей сценой, начинается вместе с ней и времени не добавляет;
-// с tail: true она лежит на тихом хвосте предыдущей сцены, и первая фраза части не закрыта (block-map).
+// Overlay title card (overlay: true) sits in the list before its scene, starts with it and adds no time;
+// with tail: true it rides the silent tail of the previous scene, and the part's first phrase is not closed (block-map).
 const placed = manifest.map((s) => { const p = { ...s, start: s.overlay && s.tail ? start - s.duration : start }; if (!s.overlay) start += s.duration; return p; });
 const list = only == null ? placed : placed.filter((s) => fid(s) === (/^\d+$/.test(only) ? pad(only) : only)).map((s) => ({ ...s, start: 0 }));
 if (!list.length) { console.error("Сцена не найдена в scenes.json"); process.exit(1); }
@@ -44,7 +44,7 @@ for (const s of active) {
   if (s.audio && s.kind !== "title" && !existsSync(`${root}/assets/vo/scene-${fid(s)}.alignment.js`)) { console.error(`Нет assets/vo/scene-${fid(s)}.alignment.js (node tools/json2js.ts align ...)`); process.exit(1); }
 }
 
-// Титульная карточка (tools/build-poster.ts): оверлей на первых секундах всего ролика, времени не добавляет; в режиме --only её нет.
+// Poster card (tools/build-poster.ts): overlay over the first seconds of the whole reel, adds no time; absent in --only mode.
 const poster = only == null && existsSync(`${root}/compositions/scene-poster.html`) ? `      <div id="scene-poster" class="clip" data-composition-id="scene-poster" data-composition-src="compositions/scene-poster.html" data-start="0" data-duration="2.6" data-track-index="90" style="z-index:70"></div>\n` : "";
 
 const html = `<!doctype html>

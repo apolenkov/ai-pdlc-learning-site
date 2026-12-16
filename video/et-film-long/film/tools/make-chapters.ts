@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Главы ролика по сценам: <ролик>.chapters.json (формат block-*: n, title, step, chapter, start, titleStart, speechStart, end)
-// и <ролик>.chapters.vtt (дорожка <track kind="chapters">). Границы — из scenes.json, начало речи — из alignment.
+// Film chapters by scenes: <film>.chapters.json (block-* format: n, title, step, chapter, start, titleStart, speechStart, end)
+// and <film>.chapters.vtt (<track kind="chapters"> track). Boundaries — from scenes.json, speech start — from alignment.
 //   node tools/make-chapters.ts
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';

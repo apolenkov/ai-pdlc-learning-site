@@ -167,8 +167,8 @@ await test('landing-route: в тексте, субтитрах и сценах �
     assert.doesNotMatch(read(file), /custom\s?dev|команд[аеуыой]+\s+развития|аудит/iu, file);
 });
 
-// Длительность исчезновения выноски берём из W.call (film/kit/pagewin.js): выноска видна до until + эта длительность.
-// Для любых двух соседних по `at` выносок сцены нужно prev.until + эта длительность <= next.at.
+// The callout fade-out duration comes from W.call (film/kit/pagewin.js): a callout is visible until until + that duration.
+// For any two scene callouts adjacent by `at`, prev.until + that duration <= next.at.
 const fadeDuration = (): number => fadeDurationOf(read('film/kit/pagewin.js'));
 const norm = (s: string): string => s.toLowerCase().replace(/ё/g, 'е');
 
@@ -195,7 +195,7 @@ const numArray = (record: Record<string, unknown>, key: string, what: string): n
   return value.filter((x): x is number => typeof x === 'number');
 };
 
-// t(phrase, n) повторяет Kit.timeOf (film/kit/kit.js, строки 60-75).
+// t(phrase, n) mirrors Kit.timeOf (film/kit/kit.js, lines 60-75).
 const voiceClock = (
   id: string,
   what: string,
@@ -221,7 +221,7 @@ const voiceClock = (
   };
 };
 
-// Прогон кода сцены с заглушками: W.call пишет выноски, остальное ничего не делает.
+// Run of scene code with stubs: W.call records callouts, everything else does nothing.
 const recordCalls = (
   id: string,
   t: (phrase: string, occurrence?: number) => number,
@@ -280,13 +280,13 @@ await test('landing-route: выноски сцены не видны однов�
     assert.equal(typeof dur, 'number', `${what}: нет duration в scenes.json`);
     const calls = recordCalls(id, voiceClock(id, what), Number(dur), rects);
 
-    // Заглушка не прошла пустой: в сцене есть выноски.
+    // The stub did not come out empty: the scene has callouts.
     assert.ok(
       calls.length >= 3,
       `${what}: ожидалось не меньше 3 выносок, записано ${String(calls.length)}`,
     );
 
-    // Соседние по at выноски не видны одновременно.
+    // Callouts adjacent by at are never visible at the same time.
     const placed: { text: string; at: number; until: number | undefined }[] = [];
     for (const c of calls) {
       assert.equal(typeof c.at, 'number', `${what}: выноска «${c.text}» без at`);
@@ -310,9 +310,9 @@ await test('landing-route: выноски сцены не видны однов�
   }
 });
 
-// Граница: защита от случайной правки; мёртвый код и вызов по вычисляемому имени (tl[k]) не ловятся.
-// Случаи — на синтетическом W.call, не на тексте pagewin.js: правка длительности или ease в
-// pagewin.js этот тест не роняет. Настоящий файл проверяет тест перекрытий выше.
+// Boundary: protection against accidental edits; dead code and calls by computed name (tl[k]) are not caught.
+// Cases use a synthetic W.call, not pagewin.js text: editing the duration or ease in
+// pagewin.js does not fail this test. The actual file is checked by the overlap test above.
 const wCall = (fade: string): string =>
   `const W = {};\nW.call = (text, o2) => {\n  const e = el(text);\n  tl.fromTo(e, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, o2.at);\n  ${fade}\n  return e;\n};\n`;
 const FADE =

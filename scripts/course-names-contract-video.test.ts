@@ -34,7 +34,7 @@ const labelOf = (id: string, short = true) =>
     short,
   );
 const intentPrev: Record<string, string | null> = { i1: 'metarepo', i2: 'i1', i3: 'i2', i4: 'i3' };
-const NUMBERLESS_PART_TITLES = new Set(['block-sdd', 'block-0']); // title cards without «Часть N»
+const NUMBERLESS_PART_TITLES = new Set(['block-sdd', 'block-0']); // title cards without "Part N"
 
 await test('video title generation keeps part numbers without totals and reproduces committed overlays', async (t) => {
   await mkdir(resolve(root, '.cache'), { recursive: true });

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Заставки из scenes.json; команда и название ролика — из course-names.json.
+// Title cards from scenes.json; team and video title — from course-names.json.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const PART_DURATION = 2; // заставка части лежит поверх первой фразы части (overlay в scenes.json)
+const PART_DURATION = 2; // the part title card sits over the first phrase of the part (overlay in scenes.json)
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 type TitleScene = {
   kind: 'title';
@@ -28,7 +28,7 @@ const J = (value: unknown) =>
     (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`,
   );
 
-// Две строки для длинного титула; сохраняем неразрывные пробелы внутри фраз.
+// Two lines for a long title; keep non-breaking spaces inside phrases.
 const split = (text: string, max: number) => {
   if (text.length <= max) return [text];
   const mid = text.length / 2;
@@ -38,7 +38,7 @@ const split = (text: string, max: number) => {
   return sp == null ? [text] : [text.slice(0, sp), text.slice(sp + 1)];
 };
 
-// Одна строка под титулом: добавляет новое, не повторяет слова титула; без Jira, названия команды и слова «ступень».
+// One line under the title: adds something new, does not repeat title words; no Jira, no team name and no word "step".
 const LEADS: Record<number, string> = {
   1: 'Что на входе и на выходе',
   2: 'Форк и личная ветка',
@@ -48,7 +48,7 @@ const LEADS: Record<number, string> = {
   6: 'Принято — и что дальше',
 };
 
-// По умолчанию карточка видна с первого кадра (без пустого кадра на 00:00 файла и частей); TITLE_ANIMATED=1 включает появление.
+// By default the card is visible from the first frame (no empty frame at 00:00 of the file or parts); TITLE_ANIMATED=1 enables the appearance.
 const STATIC = process.env.TITLE_ANIMATED !== '1';
 
 function body(t: TitleScene) {

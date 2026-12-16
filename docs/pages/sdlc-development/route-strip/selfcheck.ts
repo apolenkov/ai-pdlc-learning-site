@@ -18,8 +18,8 @@ export const escapeHtml = (text: string): string =>
   text.replace(/[&<>"']/gu, (char) => `&#${char.charCodeAt(0)};`);
 
 /**
- * Chip in the finale card: step number, or the first word of a preparation title
- * («Зачем», «SDD»); «Markdown, Git, GitLab» gets the shorter «Git».
+ * Chip in the finale card: step number, or the first word of a preparation title ("Why", "SDD");
+ * "Markdown, Git, GitLab" gets the shorter "Git".
  */
 export const finaleLabel = (step: RouteStep): string =>
   step.number || { '0a': 'Git' }[step.id] || (step.title.split(' ')[0] ?? 'Подготовка');
@@ -112,7 +112,10 @@ export const enhanceSelfCheck = (doc: Document, stageId: string): void => {
   if (stageId === FINAL_STAGE) mountFinale(doc, section);
 };
 
-/** «Сбросить прогресс» on the map: shown only while marks exist, asks once, then clears every mark in this browser. */
+/**
+ * "Reset progress" on the map: shown only while marks exist, asks once, then clears every mark in
+ * this browser.
+ */
 export const bindReset = (doc: Document): void => {
   const buttons = [...doc.querySelectorAll<HTMLElement>('[data-route-reset]')];
   const show = (): void => {

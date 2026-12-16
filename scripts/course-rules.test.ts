@@ -212,7 +212,10 @@ await test('course sources keep the owner wording rules (docs/COURSE-RULES.md)',
   assert.deepEqual(violations, []);
 });
 
-/** Pending-work markers are the source form of «черновик, уточнит …»: the course does not ship them. */
+/**
+ * Pending-work markers are the source form of "draft, will clarify …": the course does not ship
+ * them.
+ */
 const pendingRule = /\b(?:TODO|FIXME|HACK)\b|\bXXX\b|до\s+публикации/iu;
 
 await test('course sources carry no pending-work markers (docs/COURSE-RULES.md, rule 7)', async () => {

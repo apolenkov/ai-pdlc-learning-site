@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// План звуковых событий ролика → sfx.json (формат sfx-plan.ts: явный список events).
-//   node tools/make-sfx.ts          пишет sfx.json
-// События берутся из тех же сцен, что и картинка: тела work/scenes/NN.js исполняются с заглушками DOM/gsap,
-// настоящие — Team (kit/team.js) и t() по озвучке; Team.cue пишет pop в window.__CUES[сцена], F.draw — swipe.
-// Добавляются: swipe на смене сцены, subdrop при выходе из заставки (сц.1) и в хвосте ролика; одинаковые события ближе 0,25 с сливаются.
+// Sound event plan for the video → sfx.json (sfx-plan.ts format: explicit events list)
+// node tools/make-sfx.ts writes sfx.json
+// Events come from the same scenes as the picture: work/scenes/NN.js bodies run with DOM/gsap stubs,
+// the real ones are Team (kit/team.js) and t() from the voiceover; Team.cue writes pop into window.__CUES[scene], F.draw writes swipe.
+// Added: swipe on scene change, subdrop when leaving the intro (scene 1) and at the film tail; identical events closer than 0.25 s are merged.
 declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
   parse<T = unknown>(text: string): T;
 };

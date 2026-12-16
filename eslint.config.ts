@@ -1,5 +1,6 @@
 import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
+import sonarjs from 'eslint-plugin-sonarjs';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
@@ -12,6 +13,23 @@ export default defineConfig([
     '.scratch/**',
     'output/**',
   ]),
+  {
+    files: ['**/*.{ts,tsx}'],
+    languageOptions: { parser: tseslint.parser },
+    plugins: { sonarjs },
+    linterOptions: { noInlineConfig: true },
+    rules: {
+      // Only quote Russian text matched by code. Explain the match on the first line.
+      'sonarjs/comment-regex': [
+        'error',
+        {
+          regularExpression: String.raw`^(?!.*allow-cyrillic: \S)[\s\S]*[\u0400-\u04FF]`,
+          message:
+            'Write comments in English. For Russian lookup text, give an allow-cyrillic: reason on the first line.',
+        },
+      ],
+    },
+  },
   {
     files: [
       'scripts/**/*.{ts,js,mjs,cjs}',

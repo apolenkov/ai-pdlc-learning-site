@@ -4,10 +4,10 @@ import { readFile } from 'node:fs/promises';
 import { filmCopies } from '../../video/_shared/film-copies.ts';
 
 /**
- * Голосовые исходники block-0 и block-map (assets/vo/block-*): наборы блоков,
- * из которых build-vo собирает закоммиченные scene-*.alignment.json.
- * block-0 копирует блок байт-в-байт, поэтому в Git лежит только сцена, а блок раскладывает
- * video:prepare (film-copies-voice.json). block-map нормализует тайминги (текст тот же).
+ * Voice sources block-0 and block-map (assets/vo/block-*): block sets from which build-vo
+ * assembles the committed scene-*.alignment.json files. block-0 copies the block byte-for-byte, so
+ * only the scene is in Git, while video:prepare lays out the block (film-copies-voice.json).
+ * block-map normalizes timings (the text is the same).
  */
 const BLOCK_0 = ['0', '0b', '0m', '3', '6'];
 
@@ -18,7 +18,7 @@ const SOURCE_ALIGNMENTS: Record<string, { dir: string; blocks: string[] }> = {
   },
 };
 
-/** JSON alignment: массив characters (речь) одинаков у источника и сцены. */
+/** Alignment JSON: the characters array (speech) is identical in the source and the scene. */
 const charactersOf = (json: string): string => {
   const found = /"characters":\s*(\[[^\]]*\])/u.exec(json);
   assert.ok(found !== null, 'alignment без поля characters');

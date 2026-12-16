@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Проверки готового фильма без прослушивания и без россыпи кадров.
+// Checks of the finished film without listening and without a scatter of frames.
 //   node tools/check-film.ts [renders/block-sdd.mp4]
-// Печатает: длительность, громкость (ebur128), тишины длиннее 0,6 с (хвосты сцен), сверку речи с текстом (whisper по словам)
-// и пишет renders/check/title-sheet.png (кадры заставок частей и перекрёстного перехода) и renders/check/edges.png (первый/последний кадры).
+// Prints: duration, loudness (ebur128), silences longer than 0.6 s (scene tails), speech-vs-text check (whisper by words)
+// and writes renders/check/title-sheet.png (part title card frames and the crossfade) and renders/check/edges.png (first/last frames).
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -78,7 +78,7 @@ const ref = words(
     .join(' '),
 );
 const got = words(asr);
-// LCS по словам (динамика по строкам: тексты ~700 слов)
+// Word LCS (row DP: texts ~700 words)
 const dp = Array.from({ length: ref.length + 1 }, () => new Uint16Array(got.length + 1));
 for (let i = 1; i <= ref.length; i += 1)
   for (let j = 1; j <= got.length; j += 1)
@@ -88,7 +88,7 @@ console.log(
   `речь против текста: совпало слов ${dp[ref.length]![got.length]!} из ${ref.length} (распознано ${got.length}); цифры вместо слов и усечённые хвосты — известные расхождения whisper`,
 );
 
-// Кадры: заставки частей (0,5 с и 1,85 с после начала части) и края фильма.
+// Frames: part title cards (0.5 s and 1.85 s after the part start) and the film edges.
 const starts0 = [];
 let t0 = 0;
 for (const s of manifest) {

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Нормализует производную озвучку блоков (assets/vo/block-N.*) и пересобирает scenes.json.
+// Normalizes the derived block voiceover (assets/vo/block-N.*) and rebuilds scenes.json.
 //   node tools/build-vo.ts
-// Блоки: 0m (приветствие), 0 (крючок), 1–5 (части), 6 (финал). Исходники v4 не меняются.
-// Длительность сцены = нормализованный звук + хвост (TAIL); заставки частей — TITLE секунд на тихом хвосте предыдущей сцены.
+// Blocks: 0m (greeting), 0 (hook), 1–5 (parts), 6 (finale). v4 sources are not changed.
+// Scene duration = normalized audio + tail (TAIL); part bumpers — TITLE seconds on the quiet tail of the previous scene.
 declare const JSON: {
   parse<T = unknown>(input: string): T;
   stringify: typeof globalThis.JSON.stringify;
@@ -14,9 +14,9 @@ import { fileURLToPath } from 'node:url';
 import { normalize } from './vo-normalize.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const TITLE = 2; // заставка части на тихом хвосте предыдущей сцены
-// У сцены 2 карточка шага 1 остаётся читаемой перед двухсекундной заставкой следующей части.
-export const TAIL: Record<string, number> = { '0m': 1.5, 0: TITLE, 2: 3.5, 5: 1.5, 6: 5 }; // хвост после речи, с; у частей TAIL_PART
+export const TITLE = 2; // part bumper on the quiet tail of the previous scene
+// In scene 2 the step 1 card stays readable before the two-second bumper of the next part.
+export const TAIL: Record<string, number> = { '0m': 1.5, 0: TITLE, 2: 3.5, 5: 1.5, 6: 5 }; // tail after speech, s; for parts TAIL_PART
 export const TAIL_PART = 2;
 const HEADER = { mode: 'parts', total: 5 };
 const meta: Record<

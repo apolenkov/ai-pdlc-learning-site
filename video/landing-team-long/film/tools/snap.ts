@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Кадры сцены по локальному времени: node tools/snap.ts <N> <t1,t2,…> → snapshots/sNN/ (время пересчитывается в общее)
+// Scene frames by local time: node tools/snap.ts <N> <t1,t2,…> → snapshots/sNN/ (time is converted to global)
 declare const JSON:Pick<typeof globalThis.JSON,"stringify"> & {parse<T=unknown>(text:string):T};
 import { execFileSync } from "node:child_process";
 import { readFileSync, mkdirSync, rmSync } from "node:fs";

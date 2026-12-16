@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Кадры всех сцен: node tools/snapall.ts "1:3,10,20;2:5,30" → snapshots/all/ (имя: sNN-tt.png по порядку времени)
+// Frames of all scenes: node tools/snapall.ts "1:3,10,20;2:5,30" → snapshots/all/ (name: sNN-tt.png in time order)
 declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
   parse<T = unknown>(text: string): T;
 };

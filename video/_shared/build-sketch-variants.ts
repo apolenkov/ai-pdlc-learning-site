@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Общий на несколько роликов kit/sketches.js не лежит в Git: подготовка собирает его из video/_shared/sketches
-// по набору ролика, чьим именем назван вариант (sketch-sets.json). В ролики его раскладывает film-copies.ts.
-//   node video/_shared/build-sketch-variants.ts          записывает
-//   node video/_shared/build-sketch-variants.ts --check  только сверяет имеющиеся (код 1 при расхождении)
+// kit/sketches.js shared by several films isn't kept in Git: preparation builds it from video/_shared/sketches
+// from the sketch set of the film the variant is named after (sketch-sets.json). film-copies.ts lays it into the films.
+// node video/_shared/build-sketch-variants.ts writes
+// node video/_shared/build-sketch-variants.ts --check only verifies existing ones (code 1 on mismatch)
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +17,7 @@ const record = (file: string): Record<string, unknown> => {
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
-/** Варианты из film-copies.json: путь порождаемого файла и его содержимое. */
+/** Variants from film-copies.json: the generated file's path and its content. */
 export const sketchVariants = (shared: string): { path: string; text: string }[] => {
   const sets = record(resolve(shared, 'sketch-sets.json'));
   return Object.keys(record(resolve(shared, 'film-copies.json'))).flatMap((source) => {
@@ -35,7 +35,7 @@ export const sketchVariants = (shared: string): { path: string; text: string }[]
   });
 };
 
-/** Имеющиеся файлы, разошедшиеся с набором. */
+/** Existing files that have diverged from the set. */
 export const staleVariants = (shared: string): string[] =>
   sketchVariants(shared)
     .filter(({ path, text }) => existsSync(path) && readFileSync(path, 'utf8') !== text)

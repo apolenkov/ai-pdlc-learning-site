@@ -1,6 +1,6 @@
 /**
- * The caption names the block's own action: the page repeats the «Через терминал» disclosure nine times,
- * so the first command line is the only per-block context the shared layer has (R-3).
+ * The caption names the block's own action: the page repeats the "Via terminal" disclosure nine
+ * times, so the first command line is the only per-block context the shared layer gets (R-3).
  */
 const CONTEXT_LIMIT = 44;
 
@@ -40,7 +40,7 @@ export const TERMINAL_TOOLBAR_HTML =
   '<div class="example-toolbar"><strong></strong><button type="button" class="copy-example">Скопировать</button></div><span class="copy-status" role="status" aria-live="polite"></span>';
 
 export const addTerminalCopyButtons = (): void => {
-  // Terminal command blocks (<pre><code> inside collapsed «Через терминал») get the same copy button as the exercise blocks.
+  // Terminal command blocks (<pre><code> inside a collapsed "Via terminal") get the same copy button as exercise blocks.
   document.querySelectorAll<HTMLElement>('#guide-content pre:not([tabindex])').forEach((pre) => {
     if (!isTerminalBlock(pre)) return;
     const context = contextLabel(pre);
@@ -57,7 +57,10 @@ export const addTerminalCopyButtons = (): void => {
   });
 };
 
-/** How long the button itself says «Скопировано ✓»: the eye is on the button, not on a line under the block. */
+/**
+ * How long the button itself shows "Copied ✓": the eye is on the button, not on a line below the
+ * block.
+ */
 export const COPIED_MS = 2000;
 export const COPIED_LABEL = 'Скопировано ✓';
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Субтитры VTT из alignment озвучки: одна реплика на предложение (или часть после «;»/«:»), время сцены + её смещение.
-//   node tools/make-vtt.ts [out.vtt]     пишет дорожку
-//   node tools/make-vtt.ts --selftest    проверяет зажим конца реплики, файлов не пишет
-// Конец реплики: хвост 0,3 с, но не позже конца сцены и не позже начала следующей реплики минус зазор 0,02 с —
-// иначе плеер показывает две реплики сразу (перекрытия нашло ревью дорожек 577/561: 49 и 72 штуки до 300 мс).
-// Термины — по terms.json: озвучка записана по-русски, в субтитрах — как на страницах (Git, OpenSpec, Maintainer).
+// VTT subtitles from voiceover alignment: one cue per sentence (or the part after ";" / ":"), scene time + its offset.
+// node tools/make-vtt.ts [out.vtt] writes the track
+// node tools/make-vtt.ts --selftest verifies cue-end clamping, writes no files
+// Cue end: 0.3 s tail, but no later than scene end and no later than the next cue's start minus a 0.02 s gap,
+// otherwise the player shows two lines at once (track review 577/561 found overlaps: 49 and 72 of them up to 300 ms).
+// Terms per terms.json: voiceover recorded in Russian, subtitles as on the pages (Git, OpenSpec, Maintainer).
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -29,7 +29,10 @@ const backSub = (s: string) =>
     s,
   );
 
-/** Конец реплики — не позже конца сцены и не позже начала следующей минус зазор; перекрытие — ошибка. */
+/**
+ * End of a cue — no later than the scene end and no later than the start of the next minus the
+ * gap; overlap is an error.
+ */
 export const clampEnds = (cues: Cue[], sceneEnd: number) => {
   cues.forEach((c, i) => {
     if (cues[i + 1]) c.end = Math.min(c.end, cues[i + 1]!.start - GAP);
@@ -43,7 +46,10 @@ export const clampEnds = (cues: Cue[], sceneEnd: number) => {
   return cues;
 };
 
-/** Короткую голову перед «:» (≤ 9 знаков) оставляем с продолжением: иначе она мелькает меньше 0,7 с. */
+/**
+ * A short head before ":" (≤ 9 chars) is kept with a continuation: otherwise it flashes for less
+ * than 0.7 s.
+ */
 export const mergeShortHeads = (cues: Cue[]) =>
   cues.flatMap((cue, i) => {
     const next = cues[i + 1];

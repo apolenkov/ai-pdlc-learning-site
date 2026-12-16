@@ -1,5 +1,5 @@
-// Спецификация сцен «Подробно» · гайд PDLC: что на экране и когда (фразы — из озвучки сцены, поиск как в Kit.timeOf).
-// ph — фраза озвучки, на которой появляется элемент. Роли — строго по 590: решает / одобряет / утверждает / принимает / допускает.
+// Scene spec for "In detail" · PDLC guide: what is on screen and when (phrases come from the scene voiceover, looked up as in Kit.timeOf).
+// ph is the voiceover phrase at which the element appears. Roles strictly per 590: decides / approves / endorses / accepts / permits.
 const stage = (
   n: number,
   title: string,

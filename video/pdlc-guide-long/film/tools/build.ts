@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Сборка «Подробно · гайд PDLC»: scenes.json (по длительности озвучки), compositions/scene-NN.html, index.html,
-// kit/sketches.js, sfx.json, VTT (по предложениям), главы. Запуск: node tools/build.ts (из film/).
+// Build of "In detail · PDLC guide": scenes.json (from voiceover durations), compositions/scene-NN.html, index.html,
+// kit/sketches.js, sfx.json, VTT (by sentences), chapters. Run: node tools/build.ts (from film/).
 declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
   parse<T = unknown>(text: string): T;
 };
@@ -45,7 +45,7 @@ writeFileSync(`${root}/scenes.json`, JSON.stringify(scenes, null, 2) + '\n');
 const starts = scenes.reduce((a, s) => (a.push(r2(a.at(-1)! + s.duration)), a), [0]);
 const total = starts.at(-1)!;
 
-// --- время фразы в озвучке сцены (как Kit.timeOf)
+// --- time of the phrase in the scene voiceover (like Kit.timeOf)
 const align = scenes.map((s) =>
   JSON.parse<{
     characters: string[];
@@ -102,7 +102,7 @@ SPEC.forEach((s, i) => {
 });
 
 // --- index.html
-// Словарь — общий источник video/_shared/terms/pdlc-guide-long.json; копию кладёт `npm run video:prepare`.
+// Dictionary is a shared source video/_shared/terms/pdlc-guide-long.json; `npm run video:prepare` places the copy.
 if (!existsSync(`${root}/terms.json`))
   throw new Error('нет terms.json: выполните npm run video:prepare');
 const terms: [string, string][] = JSON.parse(readFileSync(`${root}/terms.json`, 'utf8'));
@@ -159,7 +159,7 @@ ${audios.join('\n')}
 `,
 );
 
-// --- sfx.json: swipe на смене главы, pop на появлении плашек (не чаще 1,2 с)
+// --- sfx.json: swipe on chapter change, pop when badges appear (no more often than every 1.2 s)
 const ev: { kind: string; t: number; pan: number; note: string }[] = [];
 const add = (t: number, kind: string, pan: number, note: string) => {
   if (kind === 'swipe' || !ev.length || t - ev.filter((e) => e.kind !== 'swipe').at(-1)!.t >= 1.2)
@@ -181,7 +181,7 @@ ev.sort((a, b) => a.t - b.t);
 writeFileSync(`${root}/sfx.json`, JSON.stringify({ events: ev }, null, 1) + '\n');
 console.log(`sfx: ${ev.length} событий`);
 
-// --- VTT по предложениям (. ! ?); длинное (>150 зн.) режется по «;» и «:»
+// --- VTT by sentences (. ! ?); a long one (>150 chars) is split at ";" and ":"
 const ts = (x: number) => {
   const h = Math.floor(x / 3600),
     m = Math.floor((x % 3600) / 60),
@@ -204,7 +204,7 @@ scenes.forEach((s, i) => {
   let m;
   const cues: { start: number; end: number; text: string }[] = [];
   const push = (from: number, to: number) => {
-    // индексы символов [from, to]
+    // character indices [from, to]
     const body = text.slice(from, to + 1);
     const lead = body.length - body.trimStart().length,
       trail = body.trimEnd().length;
@@ -239,7 +239,7 @@ scenes.forEach((s, i) => {
 writeFileSync(`${out}/${NAME}.vtt`, vtt);
 console.log(`VTT: ${count} реплик`);
 
-// --- главы
+// --- chapters
 const r3 = (x: number) => Number(x.toFixed(3));
 const cts = (x: number) => {
   const m = Math.floor(x / 60),

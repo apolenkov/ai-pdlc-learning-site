@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// План звуковых событий → sfx.json (формат sfx-plan.ts: явный список events).
-// Время = старт сцены (scenes.json) + момент в озвучке (alignment), те же числа, что в work/scenes/NN.js (tools/make-scenes.ts).
-// Эффекты (video/_shared/sfx): swipe — смена главы; pop — заголовок главы, плашка роли; click — зарисовка скетча; subdrop — хвост.
+// Sound event plan → sfx.json (format sfx-plan.ts: an explicit events list).
+// Time = scene start (scenes.json) + point in the voiceover (alignment), the same numbers as in work/scenes/NN.js (tools/make-scenes.ts).
+// Effects (video/_shared/sfx): swipe for chapter change; pop for chapter title and role badge; click for sketch drawing; subdrop for the tail.
 declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
   parse<T = unknown>(text: string): T;
 };
