@@ -27,8 +27,11 @@ interface Workflow {
 
 function assertTriggers(hook: string, workflow: Workflow): void {
   assert.match(hook, /^exec npm run check$/mu);
-  assert.deepEqual(workflow.on.push, { branches: ["main"] });
-  assert.ok("pull_request" in workflow.on, "CI must run on every pull request");
+  assert.deepEqual(
+    Object.keys(workflow.on),
+    ["workflow_dispatch"],
+    "CI is started by hand, never by a push, a pull request or a schedule",
+  );
   assert.deepEqual(workflow.permissions, { contents: "read" });
 }
 
