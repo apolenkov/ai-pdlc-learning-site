@@ -1,6 +1,6 @@
 // The site as it is uploaded to Pages, players and subtitles included: it loads nothing outside itself and the
 // media release, and its text keeps no build marker, other owner route or internal name.
-// Usage: node --experimental-strip-types scripts/check-published-site.ts <built site directory> [source folder...]
+// Usage: node --experimental-strip-types scripts/check-published-site.ts <built site directory | --sources-only> [source folder...]
 // Source folders (the pre-push hook passes the repository) are checked for internal names in their tracked files.
 import { resolve } from 'node:path';
 
@@ -12,15 +12,20 @@ import {
 import { outsideRequests } from './site-requests.ts';
 
 const [siteDir, ...sourceFolders] = process.argv.slice(2);
-if (!siteDir)
-  throw new Error('usage: check-published-site.ts <built site directory> [source folder...]');
+const sourcesOnly = siteDir === '--sources-only';
+if (!siteDir || (sourcesOnly && !sourceFolders.length))
+  throw new Error(
+    'usage: check-published-site.ts <built site directory | --sources-only> [source folder...]',
+  );
 const fingerprints = await loadInternalNameFingerprints(process.env);
 if (!fingerprints)
   process.stderr.write(
     'check-published-site: WARNING: internal names were NOT checked (no fingerprint file; CORP_GUARD_STOPLIST=none)\n',
   );
-const requests = await outsideRequests(resolve(siteDir));
-const text = await publishedTextProblems(resolve(siteDir), fingerprints ?? undefined);
+const requests = sourcesOnly ? [] : await outsideRequests(resolve(siteDir));
+const text = sourcesOnly
+  ? []
+  : await publishedTextProblems(resolve(siteDir), fingerprints ?? undefined);
 if (fingerprints && sourceFolders.length > 0)
   text.push(...(await sourceNameProblems(process.cwd(), sourceFolders, fingerprints)));
 for (const line of requests) process.stderr.write(`outside request: ${line}\n`);

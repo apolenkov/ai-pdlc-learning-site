@@ -111,7 +111,7 @@ await test('pre-push checks directory names against anchored rules', async (t) =
 });
 
 await test('pre-push invokes the TypeScript corporate guard', () => {
-  const [first] = gateSteps('o', 'u', undefined);
+  const [first] = gateSteps('o', 'u');
   assert.deepEqual(first, {
     argv: ['node', '--experimental-strip-types', 'scripts/corp-guard.ts', 'pre-push', 'o', 'u'],
     refs: true,

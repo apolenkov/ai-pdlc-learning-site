@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
-import { gateSteps } from '../.lefthook/pre-push/local-checks.ts';
+import { fullSteps, gateSteps } from '../.lefthook/pre-push/local-checks.ts';
 
 const run = promisify(execFile);
 const root = resolve(import.meta.dirname, '..');
@@ -99,13 +99,31 @@ await test('an up-to-date push (Git sends no ref lines) passes without checks', 
   assert.match(result.stderr, /nothing to push/u);
 });
 
-await test('pre-push scans history, the checked-out tree and the built artifact', () => {
-  const lines = gateSteps('o', 'u', undefined).map((step) => step.argv.join(' '));
-  for (const step of [
-    'gitleaks git --no-banner --redact',
-    'gitleaks dir --no-banner --redact .',
-    'gitleaks dir --no-banner --redact dist',
-  ]) {
+await test('pre-push scans history and tree, full checks scan the artifact', () => {
+  const lines = gateSteps('o', 'u').map((step) => step.argv.join(' '));
+  for (const step of ['gitleaks git --no-banner --redact', 'gitleaks dir --no-banner --redact .']) {
     assert.ok(lines.includes(step), step);
   }
+  assert.equal(lines.filter((line) => line.startsWith('gitleaks ')).length, 2);
+  assert.equal(
+    fullSteps(undefined).at(-1)?.argv.join(' '),
+    'gitleaks dir --no-banner --redact dist',
+  );
+});
+
+await test('push checks tracked names without a build, full checks include the site', () => {
+  const check = (steps: ReturnType<typeof gateSteps>) =>
+    steps.find((step) => step.argv.includes('scripts/check-published-site.ts'))?.argv.slice(-2);
+  assert.deepEqual(check(gateSteps('o', 'u')), ['--sources-only', '.']);
+  assert.deepEqual(check(fullSteps(undefined)), ['dist/site', '.']);
+  assert.deepEqual(check(fullSteps('built')), ['built', '.']);
+});
+
+await test('pre-push forwards ref lines to both outgoing commit checks', () => {
+  assert.deepEqual(
+    gateSteps('o', 'u')
+      .filter((step) => step.refs)
+      .map((step) => step.argv[2]),
+    ['scripts/corp-guard.ts', 'scripts/pre-push-commitlint.ts'],
+  );
 });

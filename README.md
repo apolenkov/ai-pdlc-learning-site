@@ -57,11 +57,11 @@ checks on every pull request ──► GitHub Pages, published from main only
 | ESLint, Prettier, TypeScript (strict) | yes | yes |
 | Module boundaries (dependency-cruiser) | yes | yes |
 | OpenSpec specs (`openspec validate --strict`) | yes | yes |
-| 1,100+ tests (build, calculator, hooks, text and layout of the pages in headless Chrome); coverage floor 72% lines, 78% branches | yes | yes |
+| 1,100+ tests (build, calculator, hooks, text and layout of the pages in headless Chrome); coverage floor 72% lines, 78% branches | yes | fast tests only |
 | Secrets in history and tree (gitleaks), `npm audit` (high) | yes | yes |
 | Commit messages (commitlint, Conventional Commits) | yes, and the pull request title | yes |
-| Mutation testing (Stryker): calculator, build output guard, course map | yes | yes |
-| Built site: no outside requests, no internal names | yes, requests only | yes |
+| Mutation testing (Stryker): calculator, build output guard, course map | yes | no |
+| Built site: no outside requests, no internal names | requests and artifact scan | source names only |
 | Films on the built pages match their manifests | yes | no |
 
 ## How this project was made

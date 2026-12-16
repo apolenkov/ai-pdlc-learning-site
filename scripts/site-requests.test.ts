@@ -7,7 +7,6 @@ import { join } from 'node:path';
 import test from 'node:test';
 
 import { FORBIDDEN_TEXT, publishedTextProblems } from './published-text.ts';
-import { gateSteps } from '../.lefthook/pre-push/local-checks.ts';
 import { fileRequests, MEDIA_RELEASE, outsideRequests } from './site-requests.ts';
 
 // Synthetic hosts only: the guard is about the shape of a request, not about a real address.
@@ -257,35 +256,29 @@ await test('tracked film sources are checked for names, with the file at its def
   const env: NodeJS.ProcessEnv = { ...withoutGit(), HOME: home };
   delete env.CORP_GUARD_FINGERPRINTS;
   delete env.CORP_GUARD_STOPLIST;
-  const check = (...folders: string[]) =>
+  const check = (mode: string, ...folders: string[]) =>
     spawnSync(
       process.execPath,
       [
         '--experimental-strip-types',
         join(import.meta.dirname, 'check-published-site.ts'),
-        'site',
+        mode,
         ...folders,
       ],
       { cwd: repo, encoding: 'utf8', env },
     );
   assert.equal(spawnSync('git', ['init', '-q'], { cwd: repo, env }).status, 0);
   assert.equal(spawnSync('git', ['add', 'video'], { cwd: repo, env }).status, 0);
-  assert.equal(check().status, 0, 'the built site alone is clean');
-  const failed = check('video');
+  assert.equal(check('site').status, 0, 'the built site alone is clean');
+  const source = check('--sources-only', '.');
+  assert.equal(source.status, 1);
+  assert.match(source.stderr, /block-1\.vtt: internal name/u);
+  const failed = check('site', 'video');
   assert.equal(failed.status, 1);
   assert.match(failed.stderr, /published text: video\/block-1\/block-1\.vtt: internal name/u);
-  const renamed = check('films');
+  const renamed = check('site', 'films');
   assert.equal(renamed.status, 1);
   assert.match(renamed.stderr, /no tracked text files/u);
-});
-
-await test('the pre-push hook checks the built site and every tracked file for names', () => {
-  const check = (output?: string) =>
-    gateSteps('o', 'u', output)
-      .map((step) => step.argv.join(' '))
-      .find((line) => line.includes('check-published-site.ts'));
-  assert.match(check() ?? '', /check-published-site\.ts dist\/site \.$/u);
-  assert.match(check('built') ?? '', /check-published-site\.ts built \.$/u);
 });
 
 await test('the old request-check command fails instead of passing without looking', () => {
