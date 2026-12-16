@@ -26,7 +26,7 @@
   "Этап 03 · PDLC": "Stage 03 · PDLC",
   "Ступени зрелости: Архитектура и дизайн": "Maturity levels: Architecture and design",
   "Выберите ближайшую следующую ступень по проверяемым признакам. Новая ступень включает предыдущие.": "Choose the next level whose criteria can be verified. Each new level includes the previous levels.",
-  "Практика: оформить изменение в OpenSpec →": "Practice: document a change with OpenSpec →",
+  "Близкая практика: этап 02, анализ требований →": "Nearby practice: stage 02, requirements analysis →",
   "На что опираться": "What to look for",
   "Решения, схема связей, критерии выбора и принятые ADR в репозитории.": "Decisions, relationship diagrams, selection criteria, and accepted ADRs in the repository.",
   "Три ступени": "Three levels",

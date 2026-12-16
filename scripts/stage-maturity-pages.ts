@@ -10,14 +10,22 @@ import { stage as release } from './maturity-content/release.ts';
 import { stage as testing } from './maturity-content/testing.ts';
 import type { StageMap } from './maturity-content/types.ts';
 
-type StagePage = { path: string; stage: StageMap; coursePath?: string; courseLabel?: string };
+type StagePage = {
+  path: string;
+  stage: StageMap;
+  coursePath?: string;
+  courseLabel?: string;
+  lessonNote?: string;
+};
 
+const noOwnLesson = 'Своего урока у этапа пока нет.';
 const stageMaps: readonly StagePage[] = [
   {
     path: 'architecture-maturity-map.html',
     stage: architecture,
     coursePath: './guides/s3-openspec.html',
-    courseLabel: 'Практика: оформить изменение в OpenSpec →',
+    courseLabel: 'Близкая практика: этап 02, анализ требований →',
+    lessonNote: noOwnLesson,
   },
   {
     path: 'implementation-maturity-map.html',
@@ -29,21 +37,21 @@ const stageMaps: readonly StagePage[] = [
     path: 'testing-maturity-map.html',
     stage: testing,
     coursePath: './guides/d1-delivery.html',
-    courseLabel: 'Практика: проверить реализацию по требованиям →',
+    courseLabel: 'Близкая практика: этап 04, реализация →',
+    lessonNote: noOwnLesson,
   },
   {
     path: 'release-maturity-map.html',
     stage: release,
-    coursePath: './guides/p4-metarepository.html#lesson-check',
-    courseLabel: 'Практика: подтвердить выпуск отдельно →',
+    lessonNote: noOwnLesson,
   },
-  { path: 'observation-maturity-map.html', stage: observation },
+  { path: 'observation-maturity-map.html', stage: observation, lessonNote: noOwnLesson },
 ];
 
 const escape = (value: string): string => escapeHtml(value);
 
 export const renderStageMaturityPages = (): { path: string; content: string }[] =>
-  stageMaps.map(({ path, stage, coursePath, courseLabel }, index) => {
+  stageMaps.map(({ path, stage, coursePath, courseLabel, lessonNote }, index) => {
     const courseHome = courseNavigationRow() === 'customdev' ? '../#sdlc' : './#sdlc';
     const nextStage = stageMaps[index + 1];
     const nextLink = nextStage
@@ -55,6 +63,9 @@ export const renderStageMaturityPages = (): { path: string; content: string }[] 
       : '';
     const courseLink = coursePath
       ? `<a href="${coursePath}">${escape(courseLabel ?? 'Открыть практикум курса →')}</a>`
+      : '';
+    const courseNote = lessonNote
+      ? `<p class="stage-maturity__note">${escape(lessonNote)}</p>`
       : '';
     const levels = stage.levels
       .map(
@@ -91,7 +102,7 @@ export const renderStageMaturityPages = (): { path: string; content: string }[] 
       <p class="maturity-kicker">Этап ${escape(stage.number)} · PDLC</p>
       <h1>Ступени зрелости: ${escape(stage.title)}</h1>
       <p>Выберите ближайшую следующую ступень по проверяемым признакам. Новая ступень включает предыдущие.</p>
-      <div class="stage-maturity__links"><a href="./guides/index.html#maturity-levels">Для сравнения: ступени зрелости анализа</a>${courseLink}</div>
+      <div class="stage-maturity__links"><a href="./guides/index.html#maturity-levels">Для сравнения: ступени зрелости анализа</a>${courseLink}</div>${courseNote}
     </header>
     <main id="main-content" tabindex="-1">
       <section class="stage-maturity__rule" aria-labelledby="evidence-title">
