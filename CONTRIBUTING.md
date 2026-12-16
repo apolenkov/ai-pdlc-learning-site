@@ -17,7 +17,7 @@ steps are in the [README](README.md#как-внести-правку).
    The `lefthook` hooks check lint, format and types when you commit, the message with commitlint, and run the tests
    before a push; do not bypass them.
    The `corp-guard` hook compares changes with the maintainer's stop list, which is not in the repository.
-   The pre-push site check also reads the maintainer's private internal-name fingerprints
+   The pre-push source check also reads the maintainer's private internal-name fingerprints
    (`~/.config/customdev-learning/internal-names.sha256`, or the file named in `CORP_GUARD_FINGERPRINTS`).
    Without them, set `export CORP_GUARD_STOPLIST=none`: the hook says it was skipped, the site check says
    internal names were not checked, and the maintainer checks the change instead.
@@ -31,7 +31,7 @@ steps are in the [README](README.md#как-внести-правку).
 | `npm test` | Google Chrome or Chromium: pages are checked in a headless browser (`puppeteer-core`, no browser is downloaded). Set `CHROME_PATH` for a browser in a non-standard place. Also `ffmpeg` and `ffprobe` for the audio tests, Python 3 for the hook tests, and `gitleaks` for the hook tests. The page width tests at 320 and 390 px measure text in Inter, the first font of the site's stack (package `fonts-inter` on Linux); on macOS without Inter they measure SF Pro |
 | Commit (`lefthook` hooks) | Node.js for the TypeScript `corp-guard` and Python 3 for its standard-library `re` adapter |
 | Rebuild the landing overview v6 source | Python 3 with Pillow (`PIL`) for the JPEG crop; Pillow preserves the source JPEG quantization tables and subsampling |
-| Push (pre-push hook) | [gitleaks](https://github.com/gitleaks/gitleaks). The hook repeats all checks, including three Stryker mutation runs, and takes about 15 minutes |
+| Push (pre-push hook) | [gitleaks](https://github.com/gitleaks/gitleaks). The hook runs fast tests and checks tracked sources. Run `npm run check:full` on the finished batch for coverage, mutations, site build, publication checks and artifact scanning. |
 
 The same source checks, mutation runs included, run in GitHub Actions on every pull request ([checks](.github/workflows/checks.yml)).
 Only the local hooks run the `corp-guard` check and read the internal-name fingerprints.

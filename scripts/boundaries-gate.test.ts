@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
-import { gateSteps } from '../.lefthook/pre-push/local-checks.ts';
+import { fullSteps, gateSteps } from '../.lefthook/pre-push/local-checks.ts';
 
 import manifest from '../package.json' with { type: 'json' };
 
@@ -118,17 +118,29 @@ await test('the boundaries gate rejects cycles, runtime script imports from brow
   }
 });
 
-const gate = gateSteps('origin', 'remote.git', undefined).map((step) => step.argv.join(' '));
+const gate = gateSteps('origin', 'remote.git').map((step) => step.argv.join(' '));
 
-await test('pre-push runs the boundaries, coverage and mutation gates', () => {
+await test('pre-push runs fast checks and the full suite retains expensive gates', () => {
   for (const name of [
     'boundaries',
+    'lint',
+    'format:check',
+    'typecheck',
+    'spec:check',
+    'audit:high',
+    'test:fast',
+  ])
+    assert.ok(gate.includes(`npm run ${name}`), name);
+  const full = fullSteps(undefined).map((step) => step.argv.join(' '));
+  for (const name of [
+    'build:site',
     'test:coverage',
     'mutation:credit',
     'mutation:guard',
     'mutation:course-map',
   ]) {
-    assert.ok(gate.includes(`npm run ${name}`), name);
+    assert.ok(!gate.includes(`npm run ${name}`), name);
+    assert.ok(full.includes(`npm run ${name}`), name);
   }
 });
 
