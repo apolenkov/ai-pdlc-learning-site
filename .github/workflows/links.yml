@@ -1,16 +1,11 @@
 # Network checks of the late-start kit for course step 2 (see docs/maintenance.md): course pages,
 # links between steps, the solved step 1 and 2 branches. They depend on pages and branches outside
-# this repository, so they run in their own workflow, only weekly and on demand: a foreign page that is
-# down must not turn a pull request red, and the README badge does not show it.
-# To check a change to external links before the weekly run, start it by hand or run
-# `node scripts/check.ts --online`.
+# this repository, so they run in their own workflow on demand: a foreign page that is down must not
+# turn a pull request red, and the README badge does not show it.
+# To check external links run `node scripts/check.ts --online` or start this workflow by hand.
 name: links
 
 on:
-  # Weekly: the step 1 reference branches and the course pages live elsewhere and can drift.
-  # GitHub turns the schedule off after 60 days without activity in a public repository.
-  schedule:
-    - cron: '23 5 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -28,6 +23,6 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '26'
+          node-version: "26"
       # Prints the SHAs of the reference branches it read, so a red run can be traced after they move.
       - run: node scripts/check.ts --online

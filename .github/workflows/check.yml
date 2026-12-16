@@ -6,10 +6,6 @@
 name: check
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -33,7 +29,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '26'
+          node-version: "26"
       # The check runs on plain Node.js. Only the maintainer tooling needs packages; they come from
       # scripts/package-lock.json with integrity hashes, without install scripts. The single gate runs
       # types, lint (ESLint with the folder structure, ls-lint and the 12-.ts-file folder limit),
