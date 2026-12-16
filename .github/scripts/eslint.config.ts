@@ -60,6 +60,7 @@ export default defineConfig(
       "no-labels": "error",
       // Small functions with simple branching.
       "sonarjs/cognitive-complexity": ["error", 5],
+      // The limit counts code lines so documentation and spacing do not reduce the budget.
       "max-lines-per-function": ["error", { max: 30, skipBlankLines: true, skipComments: true }],
       "max-depth": ["error", 2],
       "max-params": ["error", 3],
