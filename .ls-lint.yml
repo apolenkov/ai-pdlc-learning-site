@@ -10,12 +10,8 @@ ls:
   .js: kebab-case
 
 ignore:
+  # Git metadata, dependencies and local outputs use names controlled by their tools.
   - .git
-  # Dot-directories use their tool conventions, not kebab-case source names.
-  - .agents
-  - .githooks
-  - .github
-  - .openspec-store
   - node_modules
   - .workspace
   - dist
