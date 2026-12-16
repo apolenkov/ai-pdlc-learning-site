@@ -16,11 +16,11 @@ One fictional product runs through the whole course: a credit calculator.
 
 ## One worked example
 
-| | |
-|---|---|
-| Request | After invalid input the customer still sees the old payment. Add a "Clear" button, explain errors, allow the term in years. Leave the formula unchanged. |
-| What the analyst writes | An Intent: the problem, the outcome, the boundaries (formula, fees and other bank systems stay out) and the answers agreed with the initiator. |
-| How it is accepted | 120,000 ₽ at 0% for 12 months gives 10,000 ₽. Changing the term to 1.5 months removes the old payment and shows a message by the field. Reset restores the initial values. Two years and 24 months give the same term. |
+|                         |                                                                                                                                                                                                                        |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Request                 | After invalid input the customer still sees the old payment. Add a "Clear" button, explain errors, allow the term in years. Leave the formula unchanged.                                                               |
+| What the analyst writes | An Intent: the problem, the outcome, the boundaries (formula, fees and other bank systems stay out) and the answers agreed with the initiator.                                                                         |
+| How it is accepted      | 120,000 ₽ at 0% for 12 months gives 10,000 ₽. Changing the term to 1.5 months removes the old payment and shows a message by the field. Reset restores the initial values. Two years and 24 months give the same term. |
 
 Read it in full: [request and answers](docs/pages/sdlc-development/guides/examples/credit-calculator-intents/request-and-answers.en.md) → [worked Intent](docs/pages/sdlc-development/guides/examples/credit-calculator-intents/intents/clear-calculation-result.en.md).
 The calculator itself ships with the course, with unit tests and mutation testing.
@@ -52,17 +52,21 @@ checks on every pull request ──► GitHub Pages, published from main only
 
 ## Quality gates
 
-| Check | Pull request (`checks`, `pages`, `pr-title`) | Local pre-push hook |
-|---|---|---|
-| ESLint, Prettier, TypeScript (strict) | yes | yes |
-| Module boundaries (dependency-cruiser) | yes | yes |
-| OpenSpec specs (`openspec validate --strict`) | yes | yes |
-| 1,100+ tests (build, calculator, hooks, text and layout of the pages in headless Chrome); coverage floor 72% lines, 78% branches | yes | fast tests only |
-| Secrets in history and tree (gitleaks), `npm audit` (high) | yes | yes |
-| Commit messages (commitlint, Conventional Commits) | yes, and the pull request title | yes |
-| Mutation testing (Stryker): calculator, build output guard, course map | yes | no |
-| Built site: no outside requests, no internal names | requests and artifact scan | source names only |
-| Films on the built pages match their manifests | yes | no |
+| Check                                                                                                                            | Pull request (`checks`, `pages`, `pr-title`) | Local pre-push hook |
+| -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ------------------- |
+| ESLint, Prettier, TypeScript (strict)                                                                                            | yes                                          | yes                 |
+| Module boundaries (dependency-cruiser)                                                                                           | yes                                          | yes                 |
+| OpenSpec specs (`openspec validate --strict`)                                                                                    | yes                                          | yes                 |
+| 1,100+ tests (build, calculator, hooks, text and layout of the pages in headless Chrome); coverage floor 72% lines, 78% branches | yes                                          | fast tests only     |
+| Secrets in history and tree (gitleaks), `npm audit` (high)                                                                       | yes                                          | yes                 |
+| Commit messages (commitlint, Conventional Commits)                                                                               | yes, and the pull request title              | yes                 |
+| Mutation testing (Stryker): calculator, build output guard, course map                                                           | no (manual `workflow_dispatch` only)         | no                  |
+| Built site: no outside requests, no internal names                                                                               | requests and artifact scan                   | source names only   |
+| Films on the built pages match their manifests                                                                                   | yes                                          | no                  |
+
+The [checks](.github/workflows/checks.yml) workflow runs on pull requests and manual dispatch
+(`workflow_dispatch`), without `push` or `schedule`. On a pull request the required `source-checks`
+job runs; the heavy `mutation` job runs only on manual dispatch.
 
 ## How this project was made
 
@@ -151,8 +155,9 @@ npm run build:site
 
 ### Проверки и публикация
 
-[Workflow checks](.github/workflows/checks.yml) на каждый pull request и на `main` повторяет проверки исходников из хука pre-push.
-Это lint, форматирование, типы, границы модулей, OpenSpec, тесты с покрытием, gitleaks, npm audit и три мутационных прогона Stryker.
+[Workflow checks](.github/workflows/checks.yml) запускается на pull request и вручную (`workflow_dispatch`), без `push` и расписания.
+На pull request job `source-checks` повторяет проверки исходников из хука pre-push: lint, форматирование, типы, границы модулей, OpenSpec, тесты с покрытием, gitleaks и npm audit.
+Три мутационных прогона Stryker вынесены в job `mutation` и запускаются только вручную (`workflow_dispatch`).
 На pull request commitlint проверяет его коммиты и заголовок. Стоп-лист `corp-guard` и отпечатки имён закрытые: их проверяют только локальные хуки.
 [Workflow Pages](.github/workflows/pages.yml) скачивает ролики, собирает сайт и сверяет готовые файлы с манифестами.
 Для pull request он проверяет сборку. Из `main` публикует её на [GitHub Pages](https://apolenkov.github.io/ai-pdlc-learning-site/).
