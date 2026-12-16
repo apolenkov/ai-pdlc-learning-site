@@ -10,7 +10,7 @@
 
 | | |
 | --- | --- |
-| Шаг курса | [Шаг 3. Изменение в OpenSpec](https://apolenkov.github.io/ai-pdlc-learning/guides/s3-openspec.html) |
+| Шаг курса | [Шаг 3. Изменение в OpenSpec](https://apolenkov.github.io/ai-pdlc-learning-site/guides/s3-openspec.html) |
 | Вход | Два варианта: продолжение в прежнем checkout stage-1 после шага 2 (по странице шага 3) или самостоятельный старт из этого репозитория: готовое приложение, baseline spec, [обращение и ответы](request-and-answers.md), [шаблон intent](intent-template.md) и [разобранный пример](examples/clear-calculation-result.md). Рабочий intent вы создаёте сами |
 | Действие | Вручную подготовить активный Change `add-reset-and-years-term` в OpenSpec и отправить его на review; код и runtime-тесты не меняются, Apply не выполняется |
 | Результат | MR/PR с Change из ветки `course/your_login/stage-3-reset-years` в `course/your_login/stage-3-base` вашего fork, одобренный владельцем продукта |
