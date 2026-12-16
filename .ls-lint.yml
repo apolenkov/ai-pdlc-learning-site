@@ -6,14 +6,12 @@ ls:
   .test.ts: kebab-case
 
 ignore:
+  # Git metadata, dependencies and local outputs use names controlled by their tools.
   - .git
   - node_modules
   - dist
   - coverage
   - test-results
   - playwright-report
-  # Fixed platform and harness paths that tools require verbatim, not project names.
-  - .agents
-  - .githooks
-  - .github
-  - .gitlab
+  # GitLab requires this exact directory name for merge request templates.
+  - .gitlab/merge_request_templates
