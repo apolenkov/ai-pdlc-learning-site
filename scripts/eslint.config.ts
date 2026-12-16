@@ -45,12 +45,12 @@ export default defineConfig(
         { "ts-ignore": true, "ts-nocheck": true, "ts-expect-error": true, "ts-check": false },
       ],
       "no-warning-comments": ["error", { terms: ["prettier-ignore"], location: "anywhere" }],
-      // node:test runs every test()/it() itself and reports its failure; awaiting them is not needed.
+      // node:test reports test and suite failures even when registration promises are unawaited.
       "@typescript-eslint/no-floating-promises": [
         "error",
         {
           allowForKnownSafeCalls: [
-            { from: "package", package: "node:test", name: ["test", "it", "describe"] },
+            { from: "package", package: "node:test", name: ["test", "describe"] },
           ],
         },
       ],
@@ -73,7 +73,7 @@ export default defineConfig(
         },
       ],
       "sonarjs/cognitive-complexity": ["error", 5],
-      "max-lines-per-function": ["error", { max: 30, skipBlankLines: true, skipComments: true }],
+      "max-lines-per-function": ["error", { max: 30 }],
       "max-depth": ["error", 2],
       "max-params": ["error", 3],
       "no-nested-ternary": "error",
