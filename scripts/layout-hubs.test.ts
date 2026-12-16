@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test from 'node:test';
 
-import { crumbItems } from '../docs/pages/sdlc-development/route-strip/crumbs.ts';
+import { crumbItems, renderCrumbs } from '../docs/pages/sdlc-development/route-strip/crumbs.ts';
 import { STEPS_INTENT } from '../docs/pages/sdlc-development/route-strip/strip.ts';
 import { readPageSource } from './page-parts.ts';
 
@@ -93,6 +93,18 @@ await test('hub page: steps 5, 6а, 6б and 7 carry a marker on the route line l
     css,
     /\.route-page \[data-route-marker\]::before\{[^}]*content:attr\(data-route-marker\)/u,
   );
+});
+
+await test('the root crumb is plain text when the header already returns to the map', () => {
+  const items = crumbItems({ home: { label: 'Карта PDLC', href: '../#sdlc' }, onMap: true });
+  assert.match(
+    renderCrumbs(items),
+    /^<nav class="site-crumbs"[^>]*><ol><li><a href="\.\.\/#sdlc">Карта PDLC<\/a><\/li>/u,
+    'without a header return the root crumb keeps its link',
+  );
+  const plain = renderCrumbs(items, false);
+  assert.match(plain, /^<nav class="site-crumbs"[^>]*><ol><li>Карта PDLC<\/li>/u);
+  assert.doesNotMatch(plain, /<a\b/u, 'the header already carries the map return');
 });
 
 await test('the intent course page names its own course in the crumb line (#13)', () => {

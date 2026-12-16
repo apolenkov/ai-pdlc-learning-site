@@ -48,13 +48,15 @@ export const crumbItems = (input: CrumbInput): Crumb[] => {
   return items;
 };
 
-export const renderCrumbs = (items: Crumb[]): string => {
+export const renderCrumbs = (items: Crumb[], linkedHome = true): string => {
   const last = items.length - 1;
   return `<nav class="site-crumbs" aria-label="${routeText('Путь по сайту')}"><ol>${items
     .map((item, index) =>
       index === last
         ? `<li aria-current="page">${esc(item.label)}</li>`
-        : `<li><a href="${esc(item.href ?? '')}">${esc(item.label)}</a></li>`,
+        : index === 0 && !linkedHome
+          ? `<li>${esc(item.label)}</li>`
+          : `<li><a href="${esc(item.href ?? '')}">${esc(item.label)}</a></li>`,
     )
     .join('')}</ol></nav>`;
 };
@@ -101,7 +103,7 @@ export const mountCrumbs = (doc: Document): void => {
   const items = crumbItems(pageCrumbInput(doc, nav, home));
   const host = doc.querySelector<HTMLElement>('.shell, .page-shell, .reference-shell, main');
   if (!host) return;
-  const crumbs = renderCrumbs(items);
+  const crumbs = renderCrumbs(items, !nav.querySelector('[data-catalog-return]'));
   if (host.contains(nav)) nav.insertAdjacentHTML('afterend', crumbs);
   else host.insertAdjacentHTML('afterbegin', crumbs);
 };
