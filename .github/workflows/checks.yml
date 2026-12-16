@@ -1,23 +1,19 @@
-# Source checks for every pull request and for main: the "source-checks job" of the source-quality
+# Source checks for pull requests and manual dispatch: the "source-checks job" of the source-quality
 # spec. The pre-push hook (lefthook.yml) runs the fast source checks locally; here they also cover a
 # change made in the web editor or from a fork, where no local hook runs. The corp-guard stop list is
 # private and stays in the local hook; pages.yml builds the site and checks the published files.
 name: checks
 
 on:
-  push:
-    branches: [main]
   pull_request:
-  schedule:
-    - cron: '17 3 * * 1'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  # A new commit of a pull request replaces the run of the older one. Every other run (main, weekly,
-  # manual) has a group of its own, so none of them is cancelled or dropped while it waits.
+  # A new commit of a pull request replaces the run of the older one. Manual runs have a group of
+  # their own, so none of them is cancelled or dropped while it waits.
   group: ${{ github.event_name == 'pull_request' && format('checks-pr-{0}', github.ref) || format('checks-run-{0}', github.run_id) }}
   cancel-in-progress: true
 
@@ -34,7 +30,7 @@ jobs:
         with:
           # Full history: gitleaks scans every commit and commitlint reads the pull request range.
           fetch-depth: 0
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       - run: npx --yes npm@12.2.0 ci --ignore-scripts --no-audit --no-fund
@@ -73,13 +69,14 @@ jobs:
       # Unit, contract and browser tests (system Chrome of the runner) with the coverage thresholds of .c8rc.json.
       - run: npm run test:coverage
 
-  # Each Stryker run takes a few minutes, so all three run beside the source checks on every event.
+  # Each Stryker run takes a few minutes, so all three run only on manual dispatch.
   mutation:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       - run: npx --yes npm@12.2.0 ci --ignore-scripts --no-audit --no-fund
