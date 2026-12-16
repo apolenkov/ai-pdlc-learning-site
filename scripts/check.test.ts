@@ -123,7 +123,7 @@ describe("contract arithmetic", () => {
   });
 
   it("expects a payment for a valid input and an error for an invalid one", () => {
-    // «платеж» without ё is still a payment, so «a» passes. «b», «c» and «e» break the rules; «d» and «f» are correct.
+    // allow-cyrillic: quotes the spelling the check accepts. «платеж» without ё is still a payment, so «a» passes. «b», «c» and «e» break the rules; «d» and «f» are correct.
     assert.deepEqual(contractProblems(contractRows), [
       "«b»: the input is valid, but no payment is expected",
       "«c»: the input is invalid, but no error is expected",
