@@ -10,12 +10,12 @@
 
 ![Правило очистки результата калькулятора и проверка сценария](docs/media/demo.gif)
 
-| | |
-| --- | --- |
-| Шаг курса | [Шаг 1. Требования в Git](https://apolenkov.github.io/ai-pdlc-learning-site/ru/guides/s1-git.html) |
-| Вход | Обращение заказчика и ответы (`request-and-answers.md`), `specification.md` с четырьмя сценариями. |
-| Действие | Свой intent в `intents/clear-calculation-result.md`, пятый сценарий в `specification.md`, личная ветка `course/your_login/stage-1-error-result`. |
-| Результат | Опубликованная личная ветка с intent и уточнённой спецификацией; ссылка на неё в учебной задаче. |
+|           |                                                                                                                                                  |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Шаг курса | [Шаг 1. Требования в Git](https://apolenkov.github.io/ai-pdlc-learning-site/ru/guides/s1-git.html)                                               |
+| Вход      | Обращение заказчика и ответы (`request-and-answers.md`), `specification.md` с четырьмя сценариями.                                               |
+| Действие  | Свой intent в `intents/clear-calculation-result.md`, пятый сценарий в `specification.md`, личная ветка `course/your_login/stage-1-error-result`. |
+| Результат | Опубликованная личная ветка с intent и уточнённой спецификацией; ссылка на неё в учебной задаче.                                                 |
 
 **С чего начать.** На GitHub нажмите **Fork**. Если вы работаете в GitLab, создайте проект через **New project → Import project → Repository by URL** и вставьте адрес `https://github.com/apolenkov/ai-pdlc-learning-stage-1.git`. При Fork на GitHub снимите флажок **Copy the main branch only**: тогда в ваш fork попадут и ветки разобранного примера.
 
@@ -23,12 +23,12 @@
 
 Ветки `course/example/*` показывают одно прохождение шагов 1–3 в этом же репозитории. Сверяйте с ними свою работу после того, как сделали шаг самостоятельно, и смотрите только то, что в ветке есть:
 
-| Ветка | Что сверять | Чего в ветке нет |
-| --- | --- | --- |
-| `course/example/stage-1-error-result` | `specification.md`: правило очистки результата при ошибке, пятый сценарий, снятый открытый вопрос | `intents/clear-calculation-result.md` |
-| `course/example/stage-2-reset` | `specification.md`: правило сброса и три сценария сброса поверх пяти сценариев шага 1 | `intents/clear-calculation-result.md` |
-| `course/example/stage-3-reset-years` | change `add-reset-and-years-term` в `openspec/changes/` | `specification.md` и `intents/` |
-| `course/example/stage-3-ai-payment-summary` | дополнительный change `add-payment-summary` (итоги выплат и переплата) рядом с предыдущим | `specification.md` и `intents/` |
+| Ветка                                       | Что сверять                                                                                       | Чего в ветке нет                      |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `course/example/stage-1-error-result`       | `specification.md`: правило очистки результата при ошибке, пятый сценарий, снятый открытый вопрос | `intents/clear-calculation-result.md` |
+| `course/example/stage-2-reset`              | `specification.md`: правило сброса и три сценария сброса поверх пяти сценариев шага 1             | `intents/clear-calculation-result.md` |
+| `course/example/stage-3-reset-years`        | change `add-reset-and-years-term` в `openspec/changes/`                                           | `specification.md` и `intents/`       |
+| `course/example/stage-3-ai-payment-summary` | дополнительный change `add-payment-summary` (итоги выплат и переплата) рядом с предыдущим         | `specification.md` и `intents/`       |
 
 Intent в этих ветках не хранится. Свой `intents/clear-calculation-result.md` сверяйте с [примером intent в main](https://github.com/apolenkov/ai-pdlc-learning-stage-1/blob/main/examples/clear-calculation-result.md): ветки примера проверяют `specification.md` и OpenSpec, но не intent. Таблицу сверяет с ветками [проверка репозитория](#проверка-репозитория): файлы и change из второго столбца в ветке есть, а из третьего отсутствуют. README внутри веток примера остался от времени разбора и может расходиться с этим файлом. Порядок работы берите из `main`, а из веток только файлы, названные в таблице.
 
