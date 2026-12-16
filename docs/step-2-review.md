@@ -1,6 +1,6 @@
 # Шаг 2: проверка и согласование в этом же fork
 
-Откройте [полную инструкцию шага 2](https://apolenkov.github.io/ai-pdlc-learning/ru/guides/s2-review.html). Её основной режим продолжает текущий checkout: не выполняйте команды отдельного старта из репозитория `ai-pdlc-learning-stage-2`.
+Откройте [полную инструкцию шага 2](https://apolenkov.github.io/ai-pdlc-learning-site/ru/guides/s2-review.html). Её основной режим продолжает текущий checkout: не выполняйте команды отдельного старта из репозитория `ai-pdlc-learning-stage-2`.
 
 Короткий контракт перехода:
 
