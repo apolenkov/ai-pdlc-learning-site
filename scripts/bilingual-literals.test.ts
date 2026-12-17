@@ -30,12 +30,12 @@ const translatedTemplatePreAllowlist = new Map<string, ReadonlyMap<number, 'temp
     new Map([
       [0, 'template'],
       [7, 'template'],
-      [22, 'prompt'],
-      [23, 'template'],
-      [42, 'template'],
-      [44, 'template'],
-      [45, 'prompt'],
-      [55, 'prompt'],
+      [25, 'prompt'],
+      [26, 'template'],
+      [45, 'template'],
+      [47, 'template'],
+      [48, 'prompt'],
+      [58, 'prompt'],
     ]),
   ],
   [
@@ -118,7 +118,7 @@ const translatedInlinePromptAllowlist = new Map<string, ReadonlyMap<number, Read
     'guides/s3-openspec.html',
     new Map([
       [
-        120,
+        121,
         new Set([
           '/openspec покажи состояние add-reset-and-years-term',
           '/openspec show the status of add-reset-and-years-term',
