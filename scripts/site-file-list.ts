@@ -50,6 +50,7 @@ const runtimeAssets = [
   ...LEARNING_ENHANCEMENT_PARTS.map((part) => `guides/learning-enhancements/${part}`),
   'site-nav-frame.css',
   'site-nav.css',
+  'next-step.css',
 ] as const;
 
 /** Every file of the built site except the stubs of the retired pages: the build test compares the output with it. */

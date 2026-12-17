@@ -33,6 +33,15 @@ const loadParts = (folder: string, files: string[], name: string): TranslationDi
 // pages are translated at build time and again in the browser, so a pair here would cancel itself.
 const STANDALONE_ARROW: TranslationDictionary = { '→': '←' };
 
+export const hebrewSharedDictionary = (root: string): TranslationDictionary => {
+  const folder = directory(root);
+  const files = readdirSync(folder).sort();
+  return {
+    ...STANDALONE_ARROW,
+    ...loadParts(folder, files, 'shared'),
+  };
+};
+
 export const hebrewDictionary = (page: string, root: string): TranslationDictionary => {
   const folder = directory(root);
   const files = readdirSync(folder).sort();

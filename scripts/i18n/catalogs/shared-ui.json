@@ -111,5 +111,7 @@
   "Корпоративная модель": "Organization model",
   "Карта курса": "Course map",
   "Схема с прокруткой при узком окне": "Diagram scrolls horizontally in a narrow window",
-  "Откроется в новой вкладке": "Opens in a new tab"
+  "Откроется в новой вкладке": "Opens in a new tab",
+  "К началу: карта этапов →": "To the start: stage map →",
+  "К карте PDLC →": "To the PDLC map →"
 }
