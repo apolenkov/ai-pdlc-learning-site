@@ -3,6 +3,20 @@ import { courseStepLabel } from '../../content/references.ts';
 import type { GuideId } from '../../../../../../scripts/learner-guide-types.ts';
 
 export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
+  observation: [
+    [
+      'observation.md',
+      'запись наблюдения в папке изменения: результат из замысла, мера, источник, значение до, цель, что увидели, решение и новый замысел',
+    ],
+    [
+      'SLI',
+      'service level indicator, точно определённая количественная мера аспекта уровня сервиса, например доля ошибок',
+    ],
+    [
+      'Метрика',
+      'измерение сервиса, снятое во время работы; по документации OpenTelemetry у него есть имя, вид и единица',
+    ],
+  ],
   release: [
     [
       'release.md',

@@ -10,5 +10,9 @@
   "Одобрение людей по": "People's approval according to the",
   "относится к текущей версии требований; после правок их нужно получить заново.": "applies to the current requirements version. After changes, obtain approval again.",
   "П": "P",
-  "Д": "D"
+  "Д": "D",
+  "Запись наблюдения в observation.md: результат из замысла, мера, источник, значение до, цель, что увидели, решение и новый замысел": "An observation record in observation.md: outcome from the intent, measure, source, baseline value, target, what was observed, decision, and new intent",
+  "Решение о выпуске, VS Code, Git, OpenSpec CLI": "Release decision, VS Code, Git, OpenSpec CLI",
+  "Решение о выпуске, VS Code, Git, OpenSpec CLI ·": "Release decision, VS Code, Git, OpenSpec CLI ·",
+  "Владельцам продукта, аналитикам и разработчикам после решения о выпуске": "Product owners, analysts, and developers after the release decision"
 }

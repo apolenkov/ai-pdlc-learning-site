@@ -14,6 +14,8 @@ export const accessPreparation: GuideContent['accessPreparation'] = {
     '<p><strong>Для этого гайда:</strong> откройте папку требований с принятым изменением и папку кода после практикума. Нужны <a href="../corporate-resources.html#git">Git</a>, <a href="../corporate-resources.html#tools">Node.js и OpenSpec CLI</a> и <a href="../corporate-resources.html#tools">VS Code</a>; модель — по желанию, только для черновика таблицы.</p>',
   release:
     '<p><strong>Для этого гайда:</strong> откройте папку требований с изменением и папку кода после практикума. Нужны <a href="../corporate-resources.html#git">Git</a>, <a href="../corporate-resources.html#tools">Node.js и OpenSpec CLI</a> и <a href="../corporate-resources.html#tools">VS Code</a>; модель — по желанию, только для черновика записи.</p>',
+  observation:
+    '<p><strong>Для этого гайда:</strong> откройте папку требований с изменением, замысел и обезличенный журнал наблюдения. Нужны <a href="../corporate-resources.html#git">Git</a>, <a href="../corporate-resources.html#tools">Node.js и OpenSpec CLI</a> и <a href="../corporate-resources.html#tools">VS Code</a>; модель — по желанию, только для черновика записи.</p>',
   '4-team':
     '<p><strong>Для этого гайда:</strong> нужен только браузер. Git, Node.js и OpenSpec CLI понадобятся в практике шага\u00a05\u00a0«Контекст продукта» — <a href="../corporate-resources.html#tools">подготовьте их заранее</a>.</p>',
   '4-new':

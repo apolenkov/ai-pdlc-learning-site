@@ -24,6 +24,7 @@ const ROUTES = [
   'guides/d1-delivery.html',
   'guides/t1-testing.html',
   'guides/r1-release.html',
+  'guides/o1-observation.html',
   'guides/s4-product.html',
   'guides/s4a-new.html',
   'guides/p4-metarepository.html',

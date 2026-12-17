@@ -15,6 +15,7 @@ const ADVANCED_STEPS: Record<GuideId, readonly number[]> = {
   architecture: [],
   testing: [],
   release: [],
+  observation: [],
   delivery: [],
   sdd: [],
   i1: [],

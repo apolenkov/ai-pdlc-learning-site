@@ -250,8 +250,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
   body[data-stage="delivery"] .hero h1,
   body[data-stage="metarepo"] .hero h1,
   body[data-stage="testing"] .hero h1,
-  body[data-stage="release"] .hero h1 { font-size: 1.75rem; }
+  body[data-stage="release"] .hero h1,
+  body[data-stage="observation"] .hero h1 { font-size: 1.75rem; }
   body[data-stage="delivery"] .check li,
   body[data-stage="testing"] .check li,
-  body[data-stage="release"] .check li { overflow-wrap: anywhere; }
+  body[data-stage="release"] .check li,
+  body[data-stage="observation"] .check li { overflow-wrap: anywhere; }
 }

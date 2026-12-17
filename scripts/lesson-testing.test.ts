@@ -57,6 +57,7 @@ await test('the testing lesson is one unnumbered route step in Testing and relea
       ['delivery', '7'],
       [TESTING, ''],
       ['release', ''],
+      ['observation', ''],
       ['i1', '1'],
       ['i2', '2'],
       ['i3', '3'],

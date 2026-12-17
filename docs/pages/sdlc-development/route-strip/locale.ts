@@ -44,6 +44,7 @@ const builtIn = new Map([
   ['Архитектура и дизайн', 'Architecture and design'],
   ['Тестирование и доказательства', 'Testing and evidence'],
   ['Решение о выпуске', 'Release decision'],
+  ['Наблюдение за результатом', 'Observing the outcome'],
   ['Начинаем требования для нового продукта', 'Starting requirements for a new product'],
   ['Описываем действующий продукт', 'Documenting an existing product'],
   ['Проблема и эффект', 'Problem and outcome'],

@@ -245,15 +245,14 @@ await test('maturity maps label nearby practice honestly and name stages without
     page('release-maturity-map.html'),
     /stage-maturity__note|guides\/p4-metarepository\.html/u,
   );
-  assert.doesNotMatch(
-    page('observation-maturity-map.html'),
-    /guides\/(?:s3-openspec|d1-delivery|p4-metarepository)\.html/u,
-    'observation-maturity-map.html: no misleading practice link',
-  );
   assert.match(
     page('observation-maturity-map.html'),
-    /<p class="stage-maturity__note">Своего урока у этапа пока нет\.<\/p>/u,
-    'observation-maturity-map.html: names the missing lesson',
+    /href="\.\/guides\/o1-observation\.html">Практика: наблюдение за результатом →<\/a>/u,
+  );
+  assert.doesNotMatch(
+    page('observation-maturity-map.html'),
+    /stage-maturity__note|guides\/(?:s3-openspec|d1-delivery|p4-metarepository)\.html/u,
+    'observation-maturity-map.html: no misleading practice link or missing-lesson note',
   );
 });
 

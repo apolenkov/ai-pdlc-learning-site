@@ -52,7 +52,7 @@ await test('instructional normalization preserves raw data, protected fields and
   );
 });
 
-await test('all sixteen learner guides satisfy the continuous course contract', async () => {
+await test('all seventeen learner guides satisfy the continuous course contract', async () => {
   assertLearnerGuideContract(await loadGuides());
 });
 

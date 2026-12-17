@@ -11,6 +11,7 @@ export type GuideShape = {
     example?: { content: string; label: string };
     examples?: { content: string; label: string }[];
     actions: string[];
+    links?: [string, string, string?][];
   }[];
 };
 

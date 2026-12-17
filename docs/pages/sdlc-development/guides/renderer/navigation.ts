@@ -65,9 +65,10 @@ export const mountFooter = (id: GuideId, stage: LearnerGuide): void => {
       const course = entryCourse(entry);
       next.textContent = `${routeLabel({ number: entry.number, group: entry.group, title: guideInfo(nextId).title, ...(course === undefined ? {} : { course }) }, true)} →`;
     } else {
-      next.href = id === 'release' ? 'index.html#course-map' : '../examples/credit-calculator.html';
+      next.href =
+        id === 'observation' ? 'index.html#course-map' : '../examples/credit-calculator.html';
       next.textContent =
-        id === 'release' ? 'Карта курса →' : 'Открыть исходную версию калькулятора →';
+        id === 'observation' ? 'Карта курса →' : 'Открыть исходную версию калькулятора →';
     }
   }
 };

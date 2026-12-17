@@ -111,6 +111,7 @@ export type GuideId =
   | 'architecture'
   | 'testing'
   | 'release'
+  | 'observation'
   | 'sdd'
   | 'i1'
   | 'i2'

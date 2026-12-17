@@ -57,6 +57,7 @@ await test('the release lesson is one unnumbered route step in Testing and relea
       ['delivery', '7'],
       ['testing', ''],
       [RELEASE, ''],
+      ['observation', ''],
       ['i1', '1'],
       ['i2', '2'],
       ['i3', '3'],
@@ -241,8 +242,8 @@ await test('route strip, back/next navigation and next-step use the lesson from 
   assert.match(strip, /course-route__edge--prev" href="t1-testing\.html"/u);
   assert.match(
     strip,
-    /<span class="course-route__edge course-route__edge--next" role="link" aria-disabled="true"/u,
-    'the last lesson has no next arrow',
+    /course-route__edge--next" href="o1-observation\.html"/u,
+    'the release decision leads on to the observation lesson',
   );
   assert.match(strip, /course-route__dot" href="r1-release\.html"[^>]*aria-current="step"/u);
   assert.match(strip, /data-route-id="release"/u);
@@ -257,8 +258,11 @@ await test('route strip, back/next navigation and next-step use the lesson from 
 
   const footer = { nextHref: '', nextText: '', extraLinks: [] as string[] };
   await renderGuide(RELEASE, undefined, undefined, footer);
-  assert.equal(footer.nextHref, 'index.html#course-map');
-  assert.equal(footer.nextText, 'Карта курса →');
+  assert.equal(footer.nextHref, 'o1-observation.html');
+  assert.match(
+    footer.nextText.replaceAll('\u00a0', ' '),
+    /^Проверка и выпуск · Наблюдение за результатом →$/u,
+  );
   assert.ok(
     footer.extraLinks.some((link) =>
       link.includes('id="prev-stage" rel="prev" href="t1-testing.html"'),

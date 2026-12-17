@@ -150,6 +150,16 @@
     "branchOf": null
   },
   {
+    "id": "observation",
+    "code": "Н1",
+    "number": "",
+    "group": "check",
+    "title": "Наблюдение за результатом",
+    "href": "o1-observation.html",
+    "seconds": null,
+    "branchOf": null
+  },
+  {
     "id": "i1",
     "code": "И1",
     "number": "1",

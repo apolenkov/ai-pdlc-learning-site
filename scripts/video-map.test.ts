@@ -67,7 +67,7 @@ await test('карта маршрута роликов строится из rou
         entry.course === 'intent'
       ),
   );
-  const numbers = ['', '', '', '', '1', '2', '3', '4', '5', '6а', '6б', '', '7', ''];
+  const numbers = ['', '', '', '', '1', '2', '3', '4', '5', '6а', '6б', '', '7', '', '', ''];
   const numberedRoute = analysisRoute.map((entry, i) => ({
     ...entry,
     number: numbers[i]!,
@@ -83,7 +83,7 @@ await test('карта маршрута роликов строится из rou
   );
   assert.deepEqual(
     steps.map((s: { num: string }) => s.num),
-    ['', '', '', '', '1', '2', '3', '4', '5', '', '7', ''],
+    ['', '', '', '', '1', '2', '3', '4', '5', '', '7', '', '', ''],
   );
   assert.deepEqual(
     branches.map((b: { id: string }) => b.id),

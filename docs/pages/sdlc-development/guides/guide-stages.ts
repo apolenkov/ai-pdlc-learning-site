@@ -7,6 +7,7 @@ import { stage as stagedelivery } from './content/stage-delivery.ts';
 import { stage as stageArchitecture } from './content/stage-architecture.ts';
 import { stage as stageTesting } from './content/stage-testing.ts';
 import { stage as stageRelease } from './content/stage-release.ts';
+import { stage as stageObservation } from './content/stage-observation.ts';
 import { stage as stage4_new } from './content/stage-4-new.ts';
 import { stage as stage4_legacy } from './content/stage-4-legacy.ts';
 import { stage as stagesdd } from './content/stage-sdd.ts';
@@ -30,6 +31,7 @@ const stages: LearnerGuides = {
   architecture: stageArchitecture,
   testing: stageTesting,
   release: stageRelease,
+  observation: stageObservation,
   '4-new': stage4_new,
   '4-legacy': stage4_legacy,
   sdd: stagesdd,
