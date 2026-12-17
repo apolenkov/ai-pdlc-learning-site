@@ -85,47 +85,57 @@ references.forEach(([principal, annualRate, months, payment]) => {
 });
 
 it("calculateLoan: платёж отличается от точного не больше чем на полрубля", () => {
-  fc.assert(
-    fc.property(realisticLoan, (input) => {
-      const exact = discountedPayment(input);
-      const { monthlyPayment } = calculateLoan(input);
-      return Math.abs(monthlyPayment - exact) <= 0.5 + exact * 1e-12;
-    }),
-    // The payment is 142 871 427.49985: an oracle that loses digits rounds it the other way.
-    { examples: [[{ principal: 999_999_990, annualRate: 0.03, months: 7 }]] },
-  );
+  assert.doesNotThrow(() => {
+    fc.assert(
+      fc.property(realisticLoan, (input) => {
+        const exact = discountedPayment(input);
+        const { monthlyPayment } = calculateLoan(input);
+        return Math.abs(monthlyPayment - exact) <= 0.5 + exact * 1e-12;
+      }),
+      // The payment is 142 871 427.49985: an oracle that loses digits rounds it the other way.
+      { examples: [[{ principal: 999_999_990, annualRate: 0.03, months: 7 }]] },
+    );
+  });
 });
 
 it("calculateLoan: платёж не убывает с ростом ставки", () => {
-  fc.assert(
-    fc.property(realisticLoan, fc.integer({ min: 1, max: 1_000 }), (input, extraHundredths) => {
-      const higher = { ...input, annualRate: input.annualRate + extraHundredths / 100 };
-      return calculateLoan(higher).monthlyPayment >= calculateLoan(input).monthlyPayment;
-    }),
-  );
+  assert.doesNotThrow(() => {
+    fc.assert(
+      fc.property(realisticLoan, fc.integer({ min: 1, max: 1_000 }), (input, extraHundredths) => {
+        const higher = { ...input, annualRate: input.annualRate + extraHundredths / 100 };
+        return calculateLoan(higher).monthlyPayment >= calculateLoan(input).monthlyPayment;
+      }),
+    );
+  });
 });
 
 it("calculateLoan: результаты — целые рубли, итог равен платежу за весь срок", () => {
-  fc.assert(
-    fc.property(realisticLoan, (input) => {
-      const result = calculateLoan(input);
-      return (
-        Object.values(result).every(Number.isSafeInteger) &&
-        result.totalPayment === result.monthlyPayment * input.months &&
-        result.overpayment === result.totalPayment - input.principal
-      );
-    }),
-  );
+  assert.doesNotThrow(() => {
+    fc.assert(
+      fc.property(realisticLoan, (input) => {
+        const result = calculateLoan(input);
+        return (
+          Object.values(result).every(Number.isSafeInteger) &&
+          result.totalPayment === result.monthlyPayment * input.months &&
+          result.overpayment === result.totalPayment - input.principal
+        );
+      }),
+    );
+  });
 });
 
 it("calculateLoan: округление сдвигает переплату не больше чем на полрубля за месяц", () => {
-  fc.assert(
-    fc.property(realisticLoan, (input) => calculateLoan(input).overpayment >= -input.months / 2),
-  );
+  assert.doesNotThrow(() => {
+    fc.assert(
+      fc.property(realisticLoan, (input) => calculateLoan(input).overpayment >= -input.months / 2),
+    );
+  });
 });
 
 it("calculateLoan: любой допустимый ввод даёт целые рубли или понятную ошибку", () => {
-  fc.assert(fc.property(anyValidLoan, isSafeResultOrExpectedError));
+  assert.doesNotThrow(() => {
+    fc.assert(fc.property(anyValidLoan, isSafeResultOrExpectedError));
+  });
 });
 
 it("calculateLoan: ставка у нуля не превращается в деление на ноль", () => {

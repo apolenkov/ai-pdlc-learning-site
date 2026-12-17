@@ -29,10 +29,16 @@ test("OpenSpec root is only the declared product Store pointer", async () => {
   assert.deepEqual(config, { schema: "spec-driven", store: "sdd-credit-calculator-product-meta" });
 });
 
+const unsupportedPlanningPaths = [
+  "openspec/specs",
+  "openspec/changes",
+  "docs/history",
+  "docs/templates",
+];
+
 test("local planning and copied Stage 3 planning are unsupported", async () => {
-  await Promise.all(
-    ["openspec/specs", "openspec/changes", "docs/history", "docs/templates"].map(assertMissing),
-  );
+  const results = await Promise.all(unsupportedPlanningPaths.map(assertMissing));
+  assert.equal(results.length, unsupportedPlanningPaths.length);
 });
 
 test("CI runs the same standalone gate as pre-push", async () => {

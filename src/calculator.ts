@@ -13,6 +13,9 @@ export interface LoanResult {
 export type LoanField = keyof LoanInput;
 export type LoanInputErrors = Partial<Record<LoanField, string>>;
 
+const PERCENT = 100;
+const MONTHS_PER_YEAR = 12;
+
 function problem(condition: boolean, message: string): string | undefined {
   return condition ? message : undefined;
 }
@@ -45,7 +48,7 @@ export function calculateLoan(input: LoanInput): LoanResult {
     throw new Error(firstError);
   }
 
-  const monthlyRate = input.annualRate / 100 / 12;
+  const monthlyRate = input.annualRate / PERCENT / MONTHS_PER_YEAR;
   // expm1/log1p instead of (1 + r) ** n: for a rate near zero 1 + r rounds to 1 and the naive
   // formula divides by zero, and on long terms the power overflows before the ratio is taken.
   const rawPayment =
