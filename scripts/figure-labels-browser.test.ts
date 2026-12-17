@@ -60,11 +60,15 @@ await test('figure labels stay inside their boxes in every language', async (t) 
     const guides = join(siteDir, language, 'guides');
     const files = (await readdir(guides)).filter((file) => file.endsWith('.html'));
     let measured = 0;
+    const misplaced: string[] = [];
     for (const file of files) {
       await page.goto(pathToFileURL(join(guides, file)).href, { waitUntil: 'load' });
       measured += await page.$$eval('.course-figure svg text', (labels) => labels.length);
-      assert.deepEqual(await misplacedLabels(page), [], `${language}/guides/${file}`);
+      misplaced.push(
+        ...(await misplacedLabels(page)).map((label) => `${language}/guides/${file}: ${label}`),
+      );
     }
+    assert.deepEqual(misplaced, []);
     assert.ok(measured > 100, `${language}: the figures were measured`);
   }
 });
