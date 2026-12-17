@@ -82,6 +82,7 @@ const measureCollapsedPreview = async (page: Page) =>
       borderBottom,
       backgroundColor: style.backgroundColor,
       borderBottomColor: style.borderBottomColor,
+      backgroundClip: style.backgroundClip,
       ariaHidden: element.getAttribute('aria-hidden'),
       scrollHeight: element.scrollHeight,
       contentHeight: height - borderTop - borderBottom - paddingTop - paddingBottom,
@@ -257,7 +258,10 @@ await Promise.all([
             `${context}: no bottom padding for glyph overflow`,
           );
           assert.equal(preview.borderBottom, 11, `${context}: bottom frame keeps 11px`);
-          assert.equal(preview.borderBottomColor, preview.backgroundColor, context);
+          // A transparent edge over a border-box background shows the preview's own colour.
+          assert.equal(preview.borderBottomColor, 'rgba(0, 0, 0, 0)', context);
+          assert.equal(preview.backgroundClip, 'border-box', context);
+          assert.notEqual(preview.backgroundColor, 'rgba(0, 0, 0, 0)', context);
           assert.equal(preview.clamp, '10', `${context}: preview clamps to ten lines`);
           assert.equal(preview.detailsOpen, false, `${context}: full text starts collapsed`);
           assert.equal(preview.summaryVisible, true, `${context}: expand summary is visible`);
