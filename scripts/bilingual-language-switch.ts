@@ -2,6 +2,7 @@ export const LANGUAGE_SWITCH_CSS = `
 .language-switch {
   position: relative;
   z-index: 50;
+  display: inline-block;
   flex: 0 0 auto;
   margin-inline-start: .25rem;
   align-self: center;

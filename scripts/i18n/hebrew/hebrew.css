@@ -63,3 +63,18 @@ html[lang='he'] .intent-plan-table-scroll tbody td:first-child {
 html[lang='he'] .prep-panel:not([open]) > summary::before {
   transform: rotate(180deg);
 }
+
+/* Navigation chrome mirrors with the right-to-left reading direction. */
+html[lang='he'] .site-crumbs li + li::before {
+  content: '←';
+}
+html[lang='he'] .course-route__edge svg,
+html[lang='he'] .course-route__arrow svg,
+html[lang='he'] .deck-topbar #previous svg,
+html[lang='he'] .deck-topbar #next svg {
+  transform: scaleX(-1);
+}
+html[lang='he'] .deck-topbar .counter {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
