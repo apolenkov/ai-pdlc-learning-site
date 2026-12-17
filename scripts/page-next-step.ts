@@ -123,12 +123,11 @@ const linksOfGuide = (id: string, stages: ReadonlyMap<string, unknown>): GuideLi
       continue;
     }
     if (Array.isArray(value)) {
-      if (isTupleList(value)) {
+      // A [label, href] pair gives its link here; links inside its texts are read below.
+      if (isTupleList(value))
         for (const tuple of value)
           if (Array.isArray(tuple) && typeof tuple[1] === 'string')
             addLink(tuple[1], source, links);
-        continue;
-      }
       for (const [index, child] of value.entries())
         stack.push({ value: child, key: String(index), source: `${source}[${index}]` });
       continue;
@@ -173,7 +172,7 @@ const navigationLabels = ({ en, he }: Dictionaries): NavigationLabels => {
     en: {
       back: required(en, '← К учебному маршруту'),
       aria: required(en, 'Переход между инструкциями'),
-      map: `${required(en, 'К карте PDLC')} →`,
+      map: required(en, 'К карте PDLC →'),
       next: required(en, 'Продолжить'),
     },
     he: {
@@ -193,7 +192,7 @@ const stepLabels = (
   const source = routeLabel(step);
   return {
     ru: `${labels.ru.next}: ${source} →`,
-    en: `${labels.en.next}: ${routeStepLabelFor(step, 'en')} →`,
+    en: `${labels.en.next}: ${routeStepLabelFor(step, 'en', false, dictionaries.en)} →`,
     he: `${labels.he.next}: ${required(dictionaries.he, source)} ←`,
   };
 };
@@ -236,13 +235,27 @@ export const planNextSteps = (root: string = ROOT): NextStepPlan => {
   return plan;
 };
 
+// A no-break space keeps the arrow on the line of the last word.
+const keepArrow = (label: string): string => label.replace(/ (?=[←→]$)/u, '\u00a0');
+
 const pageNavigation = (
   page: string,
   locale: Locale,
   next: NextStepLink,
   labels: NavigationLabels,
 ): string =>
-  `<nav class="footer-nav" aria-label="${escapeHtml(labels[locale].aria)}"><a href="${escapeHtml(relativeHref(page, 'guides/index.html'))}">${escapeHtml(labels[locale].back)}</a><a id="next-stage" href="${escapeHtml(next.href)}">${escapeHtml(next.labels[locale])}</a></nav>`;
+  `<nav class="footer-nav" aria-label="${escapeHtml(labels[locale].aria)}"><a href="${escapeHtml(relativeHref(page, 'guides/index.html'))}">${escapeHtml(labels[locale].back)}</a><a id="next-stage" href="${escapeHtml(next.href)}">${escapeHtml(keepArrow(next.labels[locale]))}</a></nav>`;
+
+const RETURN_FOOTER = /\s*<footer class="meta-footer">([\s\S]*?)<\/footer>/u;
+
+/** The new block replaces a footer only when that footer is a single return link. */
+const withoutReturnFooter = (html: string, page: string): string => {
+  const footer = RETURN_FOOTER.exec(html);
+  if (!footer) return html;
+  if (!/^\s*<a [^>]*>[^<]*<\/a>\s*$/u.test(footer[1] ?? ''))
+    throw new Error(`The footer of ${page} has more than a return link`);
+  return html.replace(footer[0], '');
+};
 
 const addPageNavigation = (
   html: string,
@@ -251,7 +264,7 @@ const addPageNavigation = (
   locale: Locale,
   labels: NavigationLabels,
 ): string => {
-  let content = html.replace(/\s*<footer class="meta-footer">[\s\S]*?<\/footer>/u, '');
+  let content = withoutReturnFooter(html, page);
   if (!content.includes('next-step.css'))
     content = content.replace(
       '</head>',

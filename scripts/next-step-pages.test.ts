@@ -194,6 +194,8 @@ await test('example and reference next links follow the first route step that li
         assert.equal(target.fragment, '#sdlc', `${path}: map fallback anchor`);
       }
       assert.equal(normalized(nextLink.text), normalized(next.labels[locale]), `${path}: label`);
+      if (locale !== 'ru') assert.doesNotMatch(nextLink.text, /[а-яё]/iu, `${path}: translated`);
+      if (locale === 'en') assert.doesNotMatch(nextLink.text, /back/iu, `${path}: forward wording`);
       if (locale === 'he') {
         assert.ok(nextLink.text.endsWith('←'), `${path}: Hebrew next arrow follows RTL`);
         const back = links.find((link) => link.id === '');
