@@ -40,6 +40,7 @@ const builtIn = new Map([
   ['Команда продукта', 'Product team'],
   ['Контекст продукта', 'Product context'],
   ['Практикум разработки', 'Development workshop'],
+  ['Архитектура и дизайн', 'Architecture and design'],
   ['Начинаем требования для нового продукта', 'Starting requirements for a new product'],
   ['Описываем действующий продукт', 'Documenting an existing product'],
   ['Проблема и эффект', 'Problem and outcome'],
@@ -69,7 +70,7 @@ export const routeText = (value: string): string =>
 
 export const routeGroup = (value: string): string => routeText(value);
 export const routeNumberFor = (value: string, locale: RouteTextLocale): string =>
-  locale === 'en' ? value.replaceAll('а', 'a').replaceAll('б', 'b') : value;
+  locale === 'en' ? value.replaceAll('а', 'a').replaceAll('б', 'b').replaceAll('в', 'v') : value;
 export const routeNumber = (value: string): string =>
   routeNumberFor(value, englishRoute() ? 'en' : 'ru');
 

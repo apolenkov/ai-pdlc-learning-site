@@ -78,7 +78,7 @@ const manifests = {
 
 const MAP_HEAD =
   `${MAP_START}\n<section class="course-map" id="course-map" aria-labelledby="course-map-title"><h2 id="course-map-title">Карта курса</h2>` +
-  '<p class="course-map__lead">Подготовка: 4 гайда и дополнение о фабрике. Шаги 1–7, ветви 6а/6б.</p>';
+  '<p class="course-map__lead">Подготовка: 4 гайда и дополнение о фабрике. Шаги 1–7, ветви 6а/6б и архитектура 6в.</p>';
 
 const step = (
   modifier: string,

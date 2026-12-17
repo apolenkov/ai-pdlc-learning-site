@@ -236,7 +236,7 @@ const checkLocaleRoute = async (
   return failures;
 };
 
-await test('the active public-source inventory has paired real EN and RU content for all 43 pages', async (t) => {
+await test('the active public-source inventory has paired real EN and RU content for all 44 pages', async (t) => {
   const output = await mkdtemp(join(tmpdir(), 'bilingual-source-inventory-'));
   t.after(() => rm(output, { recursive: true, force: true }));
   await buildLearningSite(output);
@@ -252,8 +252,8 @@ await test('the active public-source inventory has paired real EN and RU content
     1,
     'the legacy Confluence example belongs to the inventory',
   );
-  assert.equal(sourcePublicPages.length, 43);
-  assert.equal(new Set(sourcePublicPages).size, 43, 'the inventory has no duplicate source routes');
+  assert.equal(sourcePublicPages.length, 44);
+  assert.equal(new Set(sourcePublicPages).size, 44, 'the inventory has no duplicate source routes');
 
   const failures: string[] = [];
   for (const route of sourcePublicPages) {
@@ -293,8 +293,8 @@ await test('every English-translated route renders without untranslated Russian 
   const routes = translatedPagePaths(siteRoot);
   assert.equal(
     routes.length,
-    43,
-    'the coverage set includes all 43 English DOM routes, including examples',
+    44,
+    'the coverage set includes all 44 English DOM routes, including examples',
   );
 
   for (const route of routes) {

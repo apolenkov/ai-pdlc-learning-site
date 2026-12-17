@@ -20,6 +20,7 @@ import {
 } from './bilingual-literals.ts';
 
 const guideRoot = resolve(process.cwd(), 'docs/pages/sdlc-development/guides');
+const templatePreOrdinals = new Map([1, 2, 3, 4].map((index) => [index, 'template' as const]));
 const translatedTemplatePreAllowlist = new Map<string, ReadonlyMap<number, 'template' | 'prompt'>>([
   ['guides/examples/credit-calculator-intents/intent-template.html', new Map([[0, 'template']])],
   ['guides/p4-metarepository.html', new Map([[22, 'template']])],
@@ -70,6 +71,7 @@ const translatedTemplatePreAllowlist = new Map<string, ReadonlyMap<number, 'temp
     ]),
   ],
   ['guides/i4-accept.html', new Map([[21, 'template']])],
+  ['guides/a1-architecture.html', templatePreOrdinals],
   [
     'guides/d1-delivery.html',
     new Map([
@@ -396,7 +398,7 @@ const russianMarkedLiterals = (route: string, nodes: LiteralNode[]) => {
     : undefined;
 };
 
-await test('the built DOM preserves code and pre text across all 43 EN/RU route pairs', async (t) => {
+await test('the built DOM preserves code and pre text across all 44 EN/RU route pairs', async (t) => {
   const output = await mkdtemp(join(tmpdir(), 'bilingual-literal-dom-'));
   t.after(() => rm(output, { recursive: true, force: true }));
   await buildLearningSite(output);
@@ -427,7 +429,7 @@ await test('the built DOM preserves code and pre text across all 43 EN/RU route 
   });
 
   const routes = translatedPagePaths(process.cwd());
-  assert.equal(routes.length, 43);
+  assert.equal(routes.length, 44);
   const failures: Array<{ route: string; mismatches: LiteralMismatch[] }> = [];
   for (const route of routes) {
     const localeNodes: LiteralNode[][] = [];

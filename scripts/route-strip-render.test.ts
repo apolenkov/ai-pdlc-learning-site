@@ -176,8 +176,8 @@ await test('mobile route names the current step and links its actual neighbours,
   for (const [id, current, previous, next] of [
     ['2', 's2-review.html', 's1-git.html', 's3-openspec.html'],
     ['0', 'p1-zachem.html', null, 'p2-git.html'],
-    ['4-legacy', 's4b-legacy.html', 's4-product.html', 'd1-delivery.html'],
-    ['delivery', 'd1-delivery.html', 's4-product.html', null],
+    ['4-legacy', 's4b-legacy.html', 's4-product.html', 'a1-architecture.html'],
+    ['delivery', 'd1-delivery.html', 'a1-architecture.html', null],
   ]) {
     const compact = at(id!).split('<div class="course-route__compact">')[1]!;
     assert.ok(compact, 'a narrow viewport has a route control');

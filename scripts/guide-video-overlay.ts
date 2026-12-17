@@ -16,6 +16,7 @@ const englishTitles: Record<string, string> = {
   '3-star': 'Product Context',
   '4-new': 'Starting Requirements for a New Product',
   '4-legacy': 'Documenting an Existing Product',
+  architecture: 'Architecture and Design',
   delivery: 'Development Workshop',
   i1: 'Problem and Outcome',
   i2: 'Boundaries and Questions',

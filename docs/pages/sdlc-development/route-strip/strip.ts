@@ -23,7 +23,7 @@ const checkedLabel = routeCheckedLabel();
 const renderSymbol = (step: RouteStep, checked: boolean): string => {
   const flag = checked ? ' data-selfchecked' : '';
   if (step.number)
-    return `<span class="course-route__number" aria-hidden="true"${flag}>${routeNumber(step.number).replace(/([aабб])$/u, '<span class="course-route__suffix">$1</span>')}</span>`;
+    return `<span class="course-route__number" aria-hidden="true"${flag}>${routeNumber(step.number).replace(/([aабв])$/u, '<span class="course-route__suffix">$1</span>')}</span>`;
   const drawing =
     step.id === '0'
       ? '<path d="M9 18h6m-5 4h4m-5-8a6 6 0 1 1 6 0c-1 1-1 2-1 4h-4c0-2 0-3-1-4Z"/>'

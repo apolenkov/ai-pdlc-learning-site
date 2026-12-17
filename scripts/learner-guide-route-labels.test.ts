@@ -73,6 +73,7 @@ await test('course pages use seven analysis steps, four intent steps and unnumbe
       ['3-star', '5', null],
       ['4-new', '6а', '6'],
       ['4-legacy', '6б', '6'],
+      ['architecture', '6в', null],
       ['delivery', '7', null],
       ['i1', '1', null],
       ['i2', '2', null],
@@ -87,7 +88,7 @@ await test('course pages use seven analysis steps, four intent steps and unnumbe
       const text = visibleText(html, true);
       assert.doesNotMatch(
         text,
-        /шаг(?:а|е|и|у|ов|ах)?\s+(?:8|9[аб]?|10)(?=\s*(?:курса|·))/iu,
+        /шаг(?:а|е|и|у|ов|ах)?\s+(?:8|9[абв]?|10)(?=\s*(?:курса|·))/iu,
         `${step.href}: retired course numbers must not appear in prose or examples`,
       );
       assert.doesNotMatch(text, /подготовка[^.]{0,30}шаг(?:и|ах)\s+1–3\s+курса/iu);
@@ -106,7 +107,7 @@ await test('course catalog uses seven steps and conditional preparation', async 
     ),
   );
   const text = visibleText(catalog, true);
-  assert.doesNotMatch(text, /шаг(?:а|е|и|у|ов|ах)?\s+(?:8|9[аб]?|10)(?=\s*(?:курса|·))/iu);
+  assert.doesNotMatch(text, /шаг(?:а|е|и|у|ов|ах)?\s+(?:8|9[абв]?|10)(?=\s*(?:курса|·))/iu);
   assert.doesNotMatch(text, /(?:10|десять)\s+шагов|из\s+(?:10|десяти)/iu);
   assert.match(text, /Подготовка — если ещё не работали с Markdown, Git и SDD/u);
 });
@@ -115,7 +116,7 @@ const assertRouteLabels = (html: string, page: string): void => {
   const text = visibleText(guideProse(html));
   const problems: string[] = [];
   for (const match of text.matchAll(
-    /[Шш]аг(?:а|е|и|у|ов|ам|ах|ами|ом)?\s+(\d+[аб]?)\s*·\s*([^\n.!?;:()—→·«»]*)/gu,
+    /[Шш]аг(?:а|е|и|у|ов|ам|ах|ами|ом)?\s+(\d+[абв]?)\s*·\s*([^\n.!?;:()—→·«»]*)/gu,
   )) {
     // The "N · Title" form is navigation-only (route strip, position rail,
     // catalog menu, page header); prose references quote the step name instead.
@@ -132,7 +133,7 @@ const assertRouteLabels = (html: string, page: string): void => {
   // JavaScript \b does not recognize Cyrillic letters as word characters.
   const retiredCodes = [
     ...visibleText(`${html} ${readerAttributes}`, true).matchAll(
-      /(?<![\p{L}\p{N}])(?:[СC][1-4][аб]?|П[1-3]|Д1)(?![\p{L}\p{N}])/gu,
+      /(?<![\p{L}\p{N}])(?:[СC][1-4][абв]?|П[1-3]|Д1)(?![\p{L}\p{N}])/gu,
     ),
   ].map((match) => match[0]);
   assert.deepEqual(
@@ -161,7 +162,7 @@ const assertInnerStepLabels = (html: string, page: string): void => {
   );
   const text = visibleText(guideProse(html));
   for (const match of text.matchAll(
-    /(?<!\p{L})[Шш]аг(?:а|е|и|у|ов|ам|ах|ами|ом)?[^\S\r\n]+(\d+[аб]?)(?:[^\S\r\n]*[–—-][^\S\r\n]*(\d+[аб]?))?(?:[^\S\r\n]+и[^\S\r\n]+(\d+[аб]?))?/gu,
+    /(?<!\p{L})[Шш]аг(?:а|е|и|у|ов|ам|ах|ами|ом)?[^\S\r\n]+(\d+[абв]?)(?:[^\S\r\n]*[–—-][^\S\r\n]*(\d+[абв]?))?(?:[^\S\r\n]+и[^\S\r\n]+(\d+[абв]?))?/gu,
   )) {
     const suffix = text.slice(match.index + match[0].length);
     if (/^[^\S\r\n]*·/u.test(suffix)) {

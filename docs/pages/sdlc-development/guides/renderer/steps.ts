@@ -99,6 +99,6 @@ export const steps = (items: LearnerStep[], id: GuideId, archiveNote: string) =>
     })
     .join('')}</ol>`;
 export const renderStepToc = (items: LearnerStep[]) =>
-  items.length < 4
+  items.length === 0
     ? ''
     : `<nav class="step-toc" id="step-toc" aria-labelledby="step-toc-title"><h2 id="step-toc-title">Шаги инструкции</h2><ol>${items.map((item, index) => `<li><a href="#${stepAnchor(item, index)}">${item.title}</a></li>`).join('')}</ol></nav>`;

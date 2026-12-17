@@ -167,7 +167,7 @@ for (const [id, guide] of Object.entries(names)) {
 }
 
 const STEP_REFERENCE =
-  /(?<![\p{L}])([Шш]аг(?:а|е|у|ом|и|ов|ам|ах|ами)?)\s+(\d+[аб]?)(?:\s*([–—-])\s*(\d+[аб]?))?(?:\s*«([^»\n]{1,90})»)?/gu;
+  /(?<![\p{L}])([Шш]аг(?:а|е|у|ом|и|ов|ам|ах|ами)?)\s+(\d+[абв]?)(?:\s*([–—-])\s*(\d+[абв]?))?(?:\s*«([^»\n]{1,90})»)?/gu;
 
 export const stepReferences = (text: string) =>
   [...text.matchAll(STEP_REFERENCE)].map((match) => ({
@@ -187,7 +187,7 @@ export type StepReference = ReturnType<typeof stepReferences>[number];
  * context', step 2" keeps the prepositional form of "step".
  */
 const REFERENCE_CHAIN =
-  /(?:[Шш]аг(?:а|е|у|ом|и|ов|ам|ах|ами)?\s+\d+[аб]?(?:\s*[–—-]\s*\d+[аб]?)?(?:\s*«[^»]+»)?\s*,\s*)+$/u;
+  /(?:[Шш]аг(?:а|е|у|ом|и|ов|ам|ах|ами)?\s+\d+[абв]?(?:\s*[–—-]\s*\d+[абв]?)?(?:\s*«[^»]+»)?\s*,\s*)+$/u;
 
 export type CaseContext = {
   preposition: string | null;
@@ -345,7 +345,7 @@ export const stepReferenceProblems = (
   }
   if (options.navigationForm)
     for (const match of text.matchAll(
-      /(?<![\p{L}])[Шш]аг(?:а|е|у|ом|и|ов|ам|ах|ами)?\s+\d+[аб]?\s*·/gu,
+      /(?<![\p{L}])[Шш]аг(?:а|е|у|ом|и|ов|ам|ах|ами)?\s+\d+[абв]?\s*·/gu,
     ))
       problems.push(
         `${source}: navigation: «${match[0]}» — the "N · name" form is navigation-only`,

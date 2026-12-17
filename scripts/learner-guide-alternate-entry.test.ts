@@ -26,8 +26,8 @@ await test('legacy entry teaches the first Change, preserves the step 5 rail and
   );
   assert.match(
     strip,
-    /course-route__edge--next" href="d1-delivery\.html"/u,
-    'the right arrow leaves the branch pair to the practicum',
+    /course-route__edge--next" href="a1-architecture\.html"/u,
+    'the right arrow leaves the branch pair to the architecture lesson',
   );
   const stepOne = renderedStepHtml(html, 1)!;
   assert.match(stepOne, /Главную спецификацию руками не правят — даже первую/u);
@@ -108,7 +108,7 @@ await test('new project entry initializes its environment and stays on the exist
   assert.match(disclosureText(html), /Вход —[\s\S]*Выход —/u);
   const rail = renderStrip(STEPS, routeState(STEPS, '4-new', new Set()), '4-new');
   assert.match(rail, /course-route__edge--prev" href="s4-product\.html"/u);
-  assert.match(rail, /course-route__edge--next" href="d1-delivery\.html"/u);
+  assert.match(rail, /course-route__edge--next" href="a1-architecture\.html"/u);
   assert.match(renderedStepHtml(html, 1)!, /Главную спецификацию руками не правят — даже первую/u);
   assert.match(renderedStepHtml(html, 2)!, /s4-product\.html#step-02/u);
   assert.match(disclosureText(renderedStepHtml(html, 2)!), /main[\s\S]*защищена/u);

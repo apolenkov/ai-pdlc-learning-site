@@ -261,7 +261,7 @@ export const renderCourseMap = async (
   const lead =
     courseId === 'intent'
       ? 'После «Markdown, Git и GitLab» можно перейти к шагу 1. За четыре шага вы опишете проблему, эффект и границы, составите план и передадите его на проверку и одобрение.'
-      : 'Подготовка: 4 гайда и дополнение о фабрике. Шаги 1–7, ветви 6а/6б.';
+      : 'Подготовка: 4 гайда и дополнение о фабрике. Шаги 1–7, ветви 6а/6б и архитектура 6в.';
   return `${MAP_START}\n<section class="course-map" id="course-map" aria-labelledby="course-map-title"><h2 id="course-map-title">Карта курса</h2><p class="course-map__lead">${lead}</p>${blocks.join('')}</section>\n${MAP_END}`;
 };
 

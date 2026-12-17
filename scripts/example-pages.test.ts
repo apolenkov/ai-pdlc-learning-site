@@ -239,10 +239,7 @@ await test('a mermaid block shows its pre-rendered diagram, the source stays und
  * rules: the guides show the weak → strong change inline instead. Any other example file without a
  * "Download .md" link fails the test below.
  */
-const UNLINKED_EXAMPLE_MARKDOWN = [
-  'examples/intent-plan/weak-intent.md',
-  'examples/credit-calculator-intents/README.md',
-];
+const UNLINKED_EXAMPLE_MARKDOWN = ['examples/intent-plan/weak-intent.md'];
 
 await test('every «Скачать .md» link of the course opens an example file in the built site', async () => {
   const out = await mkdtemp(join(tmpdir(), 'download-links-'));

@@ -46,12 +46,12 @@ function missingReferences(
     const linked = [...sentence.matchAll(/⟦([^⟧]+)⟧/gu)].map(([, file]) => idsByFile.get(file!));
     const text = sentence.replace(/⟦[^⟧]+⟧/gu, '');
     for (const match of text.matchAll(
-      /(?<!\p{L})шаг(?:ом|ам|ами|ах|ов|[аеуи])?\s+(\d+[аб]?)(?:\s*[-–—]\s*(\d+[аб]?))?(\s+курса(?!\p{L}))?/giu,
+      /(?<!\p{L})шаг(?:ом|ам|ами|ах|ов|[аеуи])?\s+(\d+[абв]?)(?:\s*[-–—]\s*(\d+[абв]?))?(\s+курса(?!\p{L}))?/giu,
     )) {
       const first = match[1]!;
       const last = match[2] ?? first;
       const course =
-        match[3] || /[аб]$/u.test(first) || /ветви\s+$/iu.test(text.slice(0, match.index));
+        match[3] || /[абв]$/u.test(first) || /ветви\s+$/iu.test(text.slice(0, match.index));
       const step = (number: string) => `step-${number.padStart(2, '0')}`;
       const exists = (number: string) =>
         course

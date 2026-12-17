@@ -86,6 +86,8 @@ export type LearnerGuide = {
   steps: LearnerStep[];
   output: string;
   check: string[];
+  /** Worked answer to the self-check questions; rendered in a closed disclosure. */
+  checkAnswer?: string;
   learning?: string[];
   application?: string;
   base?: string;
@@ -106,6 +108,7 @@ export type GuideId =
   | '4-new'
   | '4-team'
   | 'delivery'
+  | 'architecture'
   | 'sdd'
   | 'i1'
   | 'i2'
