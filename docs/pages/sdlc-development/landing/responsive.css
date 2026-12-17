@@ -36,6 +36,16 @@
   }
 }
 @media (max-width: 620px) {
+  .catalog-hero {
+    padding: 16px;
+  }
+  .catalog-hero h1 {
+    font-size: clamp(1.625rem, 7vw, 2.25rem);
+  }
+  .catalog-lede {
+    margin-top: 12px;
+    font-size: 1rem;
+  }
   .route-track {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     overflow: visible;
