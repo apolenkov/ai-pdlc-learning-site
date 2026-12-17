@@ -94,6 +94,58 @@ await test('the observation lesson is the last unnumbered route step in Testing 
   assert.equal(STEPS.filter((step) => step.group === 'check').at(-1)?.id, OBSERVATION);
 });
 
+await test('lesson 07 references lesson 06 release.md fields and decision wording in three languages', () => {
+  const prerequisite = guideContent.prerequisites[OBSERVATION][0]!;
+  const action = guideContent.stages[OBSERVATION].steps[0]!.actions[0]!;
+  assert.ok(action.includes('продолжить выпуск') && action.includes('остановить и вернуться'));
+  const fields = {
+    ru: [
+      'Основание решения',
+      'Версия',
+      'Коммит',
+      'Среда',
+      'До выпуска',
+      'После выпуска',
+      'Черновик записи',
+      'Решение принял',
+      'Условие возврата',
+      'Способ вернуться проверен до выпуска',
+      'Решение: продолжить выпуск или остановить и вернуться',
+    ],
+    en: [
+      'Decision basis',
+      'Version',
+      'Commit',
+      'Environment',
+      'Before release',
+      'After release',
+      'Record draft',
+      'Decision made by',
+      'Return condition',
+      'Way back tested before release',
+      'Decision: continue the release or stop and go back',
+    ],
+    he: [
+      'בסיס ההחלטה',
+      'גרסה',
+      'קומיט',
+      'סביבה',
+      'לפני השחרור',
+      'אחרי השחרור',
+      'טיוטת הרשומה',
+      'ההחלטה התקבלה על ידי',
+      'תנאי החזרה',
+      'הדרך חזרה נבדקה לפני השחרור',
+      'החלטה: להמשיך בשחרור או לעצור ולחזור',
+    ],
+  };
+  for (const field of fields.ru) assert.ok(prerequisite.includes(field), field);
+  const english = findTranslation(prerequisite, dictionaries.en) ?? '';
+  for (const field of fields.en) assert.ok(english.includes(field), field);
+  const hebrew = findTranslation(prerequisite, dictionaries.he) ?? '';
+  for (const field of fields.he) assert.ok(hebrew.includes(field), field);
+});
+
 await test('the lesson has exactly five parts: goal, example, task, self-check, student result', async () => {
   const guide = guideContent.stages[OBSERVATION];
   checkLessonParts(guide);

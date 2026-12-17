@@ -16,7 +16,6 @@
   "Данные": "Data",
   "Доступны VS Code, Git, Node.js 22.20.0+ и OpenSpec CLI; observation.md лежит в папке изменения рядом с release.md.": "VS Code, Git, Node.js 22.20.0+, and OpenSpec CLI are available; observation.md is in the change folder next to release.md.",
   "Если данные не подтверждают цель, не подгоняйте запись под решение: проверьте другое объяснение и оставьте решение человеку.": "If the data do not confirm the target, do not bend the record to fit the decision: check the other explanation and leave the decision to a person.",
-  "Если доступа к журналу нет, заполните шаблон по известным фактам и явно отметьте, откуда взять число и какой пробел остаётся.": "If the log is unavailable, fill in the template from the known facts and explicitly mark where the number comes from and which gap remains.",
   "Замысел": "Intent",
   "Замысел «Лимит суммы из системы банка» →": "Intent “Amount limit from the bank system” →",
   "Запись наблюдения в observation.md: результат из замысла, мера, источник, значение до, цель, что увидели, решение и новый замысел": "An observation record in observation.md: outcome from the intent, measure, source, baseline value, target, what was observed, decision, and new intent",
@@ -38,7 +37,6 @@
   "Пример: от замысла к наблюдению и решению.": "Example: from intent to observation and decision.",
   "Проверка и выпуск · Наблюдение за результатом · AI PDLC Learning": "Testing and release · Observing the outcome · AI PDLC Learning",
   "Проверьте форму записи в OpenSpec:": "Check the record form in OpenSpec:",
-  "Пройден урок 06: release.md заполнен, выпуск состоялся или решение записано; замысел изменения и обезличенный журнал событий доступны.": "Lesson 06 is complete: release.md is filled in, the release has happened or the decision is recorded; the change intent and the anonymized event log are available.",
   "Разобранный ответ": "Worked answer",
   "Разобранный ответ.": "Worked answer.",
   "Решение": "Decision",
@@ -57,7 +55,9 @@
   "журнал событий": "event log",
   "запись наблюдения в папке изменения: результат из замысла, мера, источник, значение до, цель, что увидели, решение и новый замысел.": "an observation record in the change folder: outcome from the intent, measure, source, baseline value, target, what was observed, decision, and new intent.",
   "и сошлитесь в нём на": "and refer in it to",
-  "из урока 06 и замысел «Лимит суммы из системы банка» (": "from lesson 06 and the intent “Amount limit from the bank system” (",
   "измерение сервиса, снятое во время работы; по документации OpenTelemetry у него есть имя, вид и единица.": "a measurement of a service captured at runtime; according to OpenTelemetry documentation it has a name, kind, and unit.",
-  "«Наблюдение за результатом» — короткий урок после решения о выпуске: запись наблюдения в observation.md, результат из замысла, мера, значение до, цель, что увидели, другое объяснение, решение и новый замысел.": "“Observing the outcome” — a short lesson after the release decision: an observation record in observation.md, outcome from the intent, measure, baseline value, target, what was observed, another explanation, decision, and new intent."
+  "«Наблюдение за результатом» — короткий урок после решения о выпуске: запись наблюдения в observation.md, результат из замысла, мера, значение до, цель, что увидели, другое объяснение, решение и новый замысел.": "“Observing the outcome” — a short lesson after the release decision: an observation record in observation.md, outcome from the intent, measure, baseline value, target, what was observed, another explanation, decision, and new intent.",
+  "из урока 06 с решением «продолжить выпуск» или «остановить и вернуться» и замысел «Лимит суммы из системы банка» (": "from lesson 06 with the decision “continue the release” or “stop and go back” and the intent “Amount limit from the bank system” (",
+  "Если доступа к журналу нет, заполните шаблон по фактам и отметьте, откуда взять число и какой пробел остаётся.": "If there is no access to the log, fill in the template from the facts and mark where to get the number and which gap remains.",
+  "Пройден урок 06: release.md заполнен: «Основание решения», «Версия», «Коммит», «Среда», «До выпуска», «После выпуска», «Черновик записи», «Решение принял», «Условие возврата», «Способ вернуться проверен до выпуска», «Решение: продолжить выпуск или остановить и вернуться»; замысел изменения и обезличенный журнал событий доступны.": "Lesson 06 is complete: release.md is filled in: Decision basis, Version, Commit, Environment, Before release, After release, Record draft, Decision made by, Return condition, Way back tested before release, Decision: continue the release or stop and go back; the change intent and the anonymized event log are available."
 }

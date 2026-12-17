@@ -74,7 +74,7 @@ export const stage: LearnerGuide = {
   corporate:
     'Храните observation.md в папке изменения OpenSpec рядом с verification.md и release.md: validate принимает файл.',
   workaround:
-    'Если доступа к журналу нет, заполните шаблон по известным фактам и явно отметьте, откуда взять число и какой пробел остаётся.',
+    'Если доступа к журналу нет, заполните шаблон по фактам и отметьте, откуда взять число и какой пробел остаётся.',
   steps: [
     {
       title: 'Наблюдение в observation.md',
@@ -90,7 +90,7 @@ export const stage: LearnerGuide = {
         ['OpenTelemetry: метрики', 'https://opentelemetry.io/docs/concepts/signals/metrics/'],
       ],
       actions: [
-        'Откройте принятое изменение: <code>openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md</code>, <code>tasks.md</code>, свой <code>release.md</code> из урока 06 и замысел «Лимит суммы из системы банка» (<a href="examples/credit-calculator-intents/intent-2-credit-limit.html">текст</a>, <a href="examples/credit-calculator-intents/intent-2-credit-limit.md" download>Скачать .md</a>). Результат и меру берите из замысла этапа 01 (<a href="examples/intent-plan/intent-template.html">шаблон intent</a>), а не из ответа модели или кода. Откройте свой <code>observation.md</code> в папке изменения; уже написанное сохраните, недостающее дополните по шаблону. Если файла нет, создайте его из шаблона. Остальные файлы и код не меняйте.',
+        'Откройте принятое изменение: <code>openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md</code>, <code>tasks.md</code>, свой <code>release.md</code> из урока 06 с решением «продолжить выпуск» или «остановить и вернуться» и замысел «Лимит суммы из системы банка» (<a href="examples/credit-calculator-intents/intent-2-credit-limit.html">текст</a>, <a href="examples/credit-calculator-intents/intent-2-credit-limit.md" download>Скачать .md</a>). Результат и меру берите из замысла этапа 01 (<a href="examples/intent-plan/intent-template.html">шаблон intent</a>), а не из ответа модели или кода. Откройте свой <code>observation.md</code> в папке изменения; уже написанное сохраните, недостающее дополните по шаблону. Если файла нет, создайте его из шаблона. Остальные файлы и код не меняйте.',
         'Заполните в <code>observation.md</code> поля до решения: результат из замысла, меру, откуда число, значение до, цель, когда и кто смотрит. Значение «до» возьмите из замысла; если числа там нет, запишите пробел и назовите, как его получить, число не придумывайте. Персональные данные клиентов в наблюдение не собирают: берите только обезличенные числа.',
         `${taskQuestion} Данные задания — в шаблоне. Запишите, что увидели, и назовите хотя бы одно другое объяснение отклонения и чем его проверить. Схема и пример разбирают другую меру того же замысла; в свой файл их строки не переносите. Вывод не подсказан: сделайте его по данным и замыслу.`,
         'Решите сами по данным и замыслу: оставить, доработать или вернуть; решение принимает человек. Запишите решение и новый замысел, который из него следует. Если решение — доработать или вернуть, оформите новый замысел по <a href="examples/intent-plan/intent-template.html">шаблону этапа 01</a> и сошлитесь в нём на <code>observation.md</code>.',
@@ -109,7 +109,7 @@ export const stage: LearnerGuide = {
         },
       ],
       result:
-        'В <code>openspec/changes/limit-credit-amount/observation.md</code> лежит заполненная запись наблюдения: результат из замысла, мера, источник, значение до, цель, когда и кто смотрит, что увидели, другое объяснение с проверкой, решение человека и новый замысел.',
+        'В <code>openspec/changes/limit-credit-amount/observation.md</code> лежит запись наблюдения: результат из замысла, решение и новый замысел.',
       trouble:
         'Если данные не подтверждают цель, не подгоняйте запись под решение: проверьте другое объяснение и оставьте решение человеку.',
       advanced: null,

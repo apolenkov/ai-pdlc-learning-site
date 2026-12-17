@@ -42,7 +42,7 @@ function fixture(t: test.TestContext, block = 'block-sdd') {
   assert.ok(Array.isArray(route));
   // Analysis films ignore the intent course (its films land later with their own map).
   const analysisRoute = route.filter((entry: { course?: unknown }) => entry.course !== 'intent');
-  const numbers = ['', '', '', '', '1', '2', '3', '4', '5', '6а', '6б', '', '7', ''];
+  const numbers = ['', '', '', '', '1', '2', '3', '4', '5', '6а', '6б', '', '7', '', '', ''];
   assert.equal(analysisRoute.length, numbers.length);
   analysisRoute.forEach((entry: unknown, i) => {
     assert.ok(entry && typeof entry === 'object' && 'number' in entry && 'branchOf' in entry);
@@ -120,7 +120,7 @@ await test('prepare maps menu numbers including delivery and branches while pres
   const data = map(f.project);
   assert.deepEqual(
     data.steps.map((s: { num: string }) => s.num),
-    ['', '', '', '', '1', '2', '3', '4', '5', '', '7', ''],
+    ['', '', '', '', '1', '2', '3', '4', '5', '', '7', '', '', ''],
   );
   assert.deepEqual(
     data.branches.map((s: { num: string }) => s.num),
