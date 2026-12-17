@@ -1,17 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import {
-  access,
-  copyFile,
-  mkdir,
-  mkdtemp,
-  readdir,
-  readFile,
-  rename,
-  rm,
-  writeFile,
-} from 'node:fs/promises';
+import { access, mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import test from 'node:test';
@@ -20,7 +10,20 @@ import { mediaUrl } from './media-release.ts';
 import { readSourcesManifest, sha256, sourcesManifestPath } from './video-manifest.ts';
 import type { SourcesManifest } from './video-manifest.ts';
 import { fetchSources, retireStaleRequestIds } from './fetch-guide-video.ts';
-import { formatSourcesManifest, packFilmSources } from './pack-film-sources.ts';
+import { packFilmSources } from './pack-film-sources.ts';
+import {
+  fetchWithoutDownload,
+  FILM,
+  assetsOf,
+  backupOf,
+  cleanup,
+  downloadLocal,
+  makeFilm,
+  manifestFor,
+  manifestOf,
+  tarEntries,
+  writeManifest,
+} from './video-sources-test-support.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
 // A run from a hook must read this repository, not the one named by the hook's environment.
@@ -39,15 +42,22 @@ await test('the voice-over of every film stays out of Git, only the alignment te
   assert.deepEqual(tracked, []);
 });
 
-await test('each published sources archive is named by its content in the media release', async () => {
-  let published = 0;
+const videoManifests = async () => {
+  const found: { block: string; manifest: SourcesManifest }[] = [];
   for (const block of await readdir(resolve(ROOT, 'video'))) {
     const exists = await access(resolve(ROOT, sourcesManifestPath(block))).then(
       () => true,
       () => false,
     );
     if (!exists) continue;
-    const manifest = await readSourcesManifest(ROOT, block);
+    found.push({ block, manifest: await readSourcesManifest(ROOT, block) });
+  }
+  return found;
+};
+
+await test('each published sources archive is named by its content in the media release', async () => {
+  let published = 0;
+  for (const { block, manifest } of await videoManifests()) {
     assert.equal(manifest.version, manifest.sha256.slice(0, 12), block);
     assert.ok(manifest.files.length > 0, block);
     if (manifest.url === undefined) continue;
@@ -70,13 +80,7 @@ const UNPUBLISHED = {
 
 await test('an unpublished sources archive is repacked when its file list changes', async () => {
   const found: Record<string, { archive: string; paths: string }> = {};
-  for (const block of await readdir(resolve(ROOT, 'video'))) {
-    const exists = await access(resolve(ROOT, sourcesManifestPath(block))).then(
-      () => true,
-      () => false,
-    );
-    if (!exists) continue;
-    const manifest = await readSourcesManifest(ROOT, block);
+  for (const { block, manifest } of await videoManifests()) {
     if (manifest.url !== undefined) continue;
     const paths = manifest.files.map((file) => file.path).join('\n');
     found[block] = {
@@ -88,62 +92,6 @@ await test('an unpublished sources archive is repacked when its file list change
 });
 
 // Synthetic fetch-source regressions authored by DeepSeek.
-const FILM = 'block-i1';
-const assetsOf = (root: string): string => resolve(root, 'video', FILM, 'film/assets');
-const manifestOf = (root: string): string => resolve(root, 'video', FILM, 'sources-manifest.json');
-const filmOf = (root: string): string => resolve(root, 'video', FILM);
-const backupOf = (root: string, path: string, bytes: Buffer): string =>
-  `${resolve(assetsOf(root), path)}.local-${sha256(bytes).slice(0, 12)}`;
-
-const tarEntries = (archive: string): string[] => {
-  const listed = spawnSync('tar', ['-tf', archive], { encoding: 'utf8' });
-  assert.equal(listed.status, 0, listed.stderr);
-  return listed.stdout.split('\n').filter(Boolean).sort();
-};
-
-const manifestFor = (
-  files: SourcesManifest['files'],
-  excluded: SourcesManifest['excluded'] = [],
-): SourcesManifest => {
-  const digest = sha256(Buffer.from('archive'));
-  return {
-    file: `${FILM}-sources.tar`,
-    sha256: digest,
-    size: 1,
-    url: `https://example.invalid/${digest.slice(0, 12)}`,
-    version: digest.slice(0, 12),
-    files,
-    excluded,
-  };
-};
-
-const writeManifest = async (root: string, manifest: SourcesManifest): Promise<void> => {
-  await mkdir(filmOf(root), { recursive: true });
-  await writeFile(manifestOf(root), formatSourcesManifest(manifest));
-};
-
-const makeFilm = async (): Promise<string> => {
-  const root = await mkdtemp(resolve(tmpdir(), 'pack-film-sources-'));
-  const assets = assetsOf(root);
-  await mkdir(resolve(assets, 'vo/raw'), { recursive: true });
-  await writeFile(resolve(assets, 'vo/raw/block-1.mp3'), Buffer.from('first take'));
-  await writeFile(resolve(assets, 'vo/block-2.mp3'), Buffer.from('second take'));
-  await writeFile(resolve(assets, 'vo/block-2.alignment.json'), '{}');
-  await writeFile(resolve(assets, 'vo/.hidden.mp3'), 'hidden');
-  await writeFile(resolve(assets, 'vo/block-2.mp3.local-0123456789ab'), 'backup');
-  return root;
-};
-
-const cleanup = async (root: string): Promise<void> => {
-  await rm(root, { recursive: true, force: true });
-};
-
-const downloadLocal =
-  (archive: string) =>
-  async (_url: string, part: string): Promise<void> => {
-    await copyFile(archive, part);
-  };
-
 const makeArchive = async (
   root: string,
   entries: readonly { readonly name: string; readonly bytes: Buffer }[],
@@ -282,15 +230,7 @@ await test('fetchSources keeps a manifest-listed request id with a ./ path', asy
         { path: './vo/block-1.request-id', sha256: sha256(sidecar) },
       ]),
     );
-    let downloads = 0;
-    const result = await fetchSources(
-      root,
-      () => {
-        downloads += 1;
-        return Promise.reject(new Error('download must not run'));
-      },
-      FILM,
-    );
+    const { result, downloads } = await fetchWithoutDownload(root);
     assert.equal(result, 'present');
     assert.equal(downloads, 0);
     assert.deepEqual(await readFile(resolve(assets, 'vo/block-1.request-id')), sidecar);
@@ -307,15 +247,7 @@ await test('an empty sources manifest skips and leaves stale request ids unchang
     const stalePath = resolve(assetsOf(root), 'block-3.request-id');
     await writeFile(stalePath, stale);
     await writeManifest(root, manifestFor([]));
-    let downloads = 0;
-    const result = await fetchSources(
-      root,
-      () => {
-        downloads += 1;
-        return Promise.reject(new Error('download must not run'));
-      },
-      FILM,
-    );
+    const { result, downloads } = await fetchWithoutDownload(root);
     assert.equal(result, 'skipped');
     assert.equal(downloads, 0);
     assert.deepEqual(await readFile(stalePath), stale);

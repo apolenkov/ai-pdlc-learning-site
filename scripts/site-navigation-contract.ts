@@ -27,10 +27,8 @@ const mapNavigation = (root: string, landing = false): readonly NavigationItem[]
   { id: 'help', label: 'Справка', href: `${root}#help` },
 ];
 
-export const navigationRow = (row: NavigationRow): readonly NavigationItem[] =>
+const navigationRow = (row: NavigationRow): readonly NavigationItem[] =>
   mapNavigation(row === 'customdev' ? `${PUBLIC_ROOT}../` : PUBLIC_ROOT);
-
-export const GLOBAL_NAVIGATION = navigationRow('public');
 
 /** The row the build writes: `COURSE_NAV=customdev` for the CustomDev site, the public row when unset.
     An empty value is refused: a CustomDev build whose variable expanded to nothing must not get the public menu. */

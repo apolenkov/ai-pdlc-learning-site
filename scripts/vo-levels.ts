@@ -13,22 +13,9 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { readdirSync, renameSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+import { COURSE_FILM_BLOCKS } from './course-film-blocks.ts';
+
 const VIDEO = 'video';
-const FILMS = [
-  'block-0',
-  'block-0a',
-  'block-sdd',
-  'block-p4',
-  'block-r1',
-  'block-r2',
-  'block-r3',
-  'block-r4',
-  'block-r4new',
-  'block-r4legacy',
-  'block-team',
-  'block-delivery',
-  'block-dark-factory',
-];
 const TARGET_LUFS = -19; // scene voice-over alignment target
 const PEAK_CAP = -1.5; // peak limit with headroom to the acceptance −1 dBTP
 const PEAK_MAX = -1; // acceptance: each scene peak not above
@@ -97,7 +84,7 @@ const argValue = (flag: string): string | undefined => {
 };
 
 const filmArg = argValue('--film');
-const films = filmArg ? [filmArg] : FILMS;
+const films = filmArg ? [filmArg] : COURSE_FILM_BLOCKS;
 const apply = process.argv.includes('--apply');
 const jsonAt = argValue('--json');
 

@@ -10,7 +10,6 @@ import {
 } from '../docs/pages/sdlc-development/route-strip/model.ts';
 import { renderStrip, STEPS_INTENT } from '../docs/pages/sdlc-development/route-strip/strip.ts';
 import {
-  codeOf,
   FILM_MANIFESTS,
   formatDuration,
   INTENT_INDEX,
@@ -26,6 +25,7 @@ import {
 import { guideContent } from './guide-content.ts';
 import { pageOutputPaths } from './pages-route-manifest.ts';
 import { overview } from '../docs/pages/sdlc-development/guides/content/stage-i-overview.ts';
+import { assertMapSteps } from './course-names-contract-fixtures.ts';
 import { readPageSource } from './page-parts.ts';
 
 const root = resolve(import.meta.dirname, '..');
@@ -132,6 +132,9 @@ await test('analysis consumers are unchanged: default route and labels stay stab
       '4-legacy',
       'architecture',
       'delivery',
+      'testing',
+      'release',
+      'observation',
     ],
   );
   const labels = Object.fromEntries(route.map((step) => [step.id, routeLabel(step, true)]));
@@ -150,6 +153,9 @@ await test('analysis consumers are unchanged: default route and labels stay stab
     '4-legacy': join('6б', '· Описываем действующий продукт'),
     architecture: join('Разработка', '· Архитектура и дизайн'),
     delivery: join('7', '· Практикум разработки'),
+    testing: join('Проверка и выпуск', '· Тестирование и доказательства'),
+    release: join('Проверка и выпуск', '· Решение о выпуске'),
+    observation: join('Проверка и выпуск', '· Наблюдение за результатом'),
   };
   assert.deepEqual(labels, expected);
 });
@@ -266,22 +272,10 @@ await test('the intent course page carries the generated intent map', async () =
     1,
     'the hand-written page keeps exactly one map slot',
   );
-  const steps = [
-    ...intent.matchAll(/id="map-([^"]+)"[^]*?<a href="([^"]+)">([\s\S]*?)<\/a>/gu),
-  ].map(([, code, href, title = '']) => [code, href, title.replaceAll('<wbr>', '')]);
   const expected = names.route
     .filter((entry) => entry.group === 'prep' || entry.course === 'intent')
     .map((entry) => entry.id);
-  assert.deepEqual(
-    steps.map(([code]) => code).sort(),
-    [...expected.map((id) => codeOf(names, id)), ...names.extras.map((extra) => extra.code)].sort(),
-  );
-  for (const id of expected) {
-    assert.deepEqual(
-      steps.find(([code]) => code === codeOf(names, id)),
-      [codeOf(names, id), pageOf(names, id), names.guides[id]!.title],
-    );
-  }
+  assertMapSteps(intent, names, expected);
   // Every intent step now has a film: the map names its page, the player anchor and the manifest duration.
   const intentSteps = names.route.filter((entry) => entry.course === 'intent');
   for (const entry of intentSteps) {

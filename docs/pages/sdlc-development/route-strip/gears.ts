@@ -20,7 +20,7 @@ export const groupIcon = (group: Group): string => {
   const drawing =
     group === 'prep'
       ? gearsSvg()
-      : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${group === 'practice' ? '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 15l3 3 5-6"/>' : '<rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 8h20M9 12l-3 3 3 3m6-6 3 3-3 3"/>'}</svg>`;
+      : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${group === 'practice' ? '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 15l3 3 5-6"/>' : group === 'check' ? '<path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6Z"/><path d="m8 12 3 3 5-6"/>' : '<rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 8h20M9 12l-3 3 3 3m6-6 3 3-3 3"/>'}</svg>`;
   return `<span class="course-route__icon course-route__icon--${group}" aria-hidden="true">${drawing}</span>`;
 };
 

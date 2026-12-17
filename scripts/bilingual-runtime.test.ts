@@ -1,10 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import puppeteer from 'puppeteer-core';
-import { build } from 'esbuild';
-
-import { findChrome } from './find-chrome.ts';
+import { bundleTestScript, launchTestBrowser } from './browser-test-support.ts';
 
 declare global {
   interface Window {
@@ -13,19 +10,8 @@ declare global {
 }
 
 await test('English runtime translates initial and later UI while preserving commands', async (t) => {
-  const bundle = await build({
-    absWorkingDir: process.cwd(),
-    entryPoints: ['scripts/i18n/runtime-entry.ts'],
-    bundle: true,
-    platform: 'browser',
-    format: 'iife',
-    write: false,
-  });
-  const browser = await puppeteer.launch({
-    executablePath: await findChrome(),
-    headless: true,
-    args: process.env.CI === 'true' ? ['--no-sandbox'] : [],
-  });
+  const bundle = await bundleTestScript('scripts/i18n/runtime-entry.ts');
+  const browser = await launchTestBrowser();
   t.after(() => browser.close());
 
   const page = await browser.newPage();
@@ -51,7 +37,7 @@ await test('English runtime translates initial and later UI while preserving com
       'Russian page title': 'English page title',
     };
   });
-  await page.addScriptTag({ content: bundle.outputFiles[0]!.text });
+  await page.addScriptTag({ content: bundle });
 
   assert.equal(
     await page.$eval('#initial', (node) => node.textContent),
@@ -110,15 +96,8 @@ await test('English runtime translates initial and later UI while preserving com
 });
 
 await test('English runtime translates a dynamic copy label through the page dictionary', async (t) => {
-  const bundle = await build({
-    absWorkingDir: process.cwd(),
-    entryPoints: ['scripts/i18n/runtime-entry.ts'],
-    bundle: true,
-    platform: 'browser',
-    format: 'iife',
-    write: false,
-  });
-  const browser = await puppeteer.launch({ executablePath: await findChrome(), headless: true });
+  const bundle = await bundleTestScript('scripts/i18n/runtime-entry.ts');
+  const browser = await launchTestBrowser();
   t.after(() => browser.close());
   const page = await browser.newPage();
   await page.setContent(
@@ -130,7 +109,7 @@ await test('English runtime translates a dynamic copy label through the page dic
       'Label from the dictionary': 'Translated label',
     };
   });
-  await page.addScriptTag({ content: bundle.outputFiles[0]!.text });
+  await page.addScriptTag({ content: bundle });
   assert.equal(
     await page.$eval('#copy', (node) => node.getAttribute('aria-label')),
     'Copy: Translated label',
@@ -138,27 +117,15 @@ await test('English runtime translates a dynamic copy label through the page dic
 });
 
 await test('runtime accepts another locale without running English rules on Russian pages', async (t) => {
-  const bundle = await build({
-    absWorkingDir: process.cwd(),
-    entryPoints: ['scripts/i18n/runtime.ts'],
-    bundle: true,
-    platform: 'browser',
-    format: 'iife',
-    globalName: 'CourseRuntime',
-    write: false,
-  });
-  const browser = await puppeteer.launch({
-    executablePath: await findChrome(),
-    headless: true,
-    args: process.env.CI === 'true' ? ['--no-sandbox'] : [],
-  });
+  const bundle = await bundleTestScript('scripts/i18n/runtime.ts', 'CourseRuntime');
+  const browser = await launchTestBrowser();
   t.after(() => browser.close());
 
   const russianPage = await browser.newPage();
   await russianPage.setContent(
     '<html lang="ru"><body><p id="copy">Read the next step</p></body></html>',
   );
-  await russianPage.addScriptTag({ content: bundle.outputFiles[0]!.text });
+  await russianPage.addScriptTag({ content: bundle });
   await russianPage.evaluate(() => {
     window.CourseRuntime.installRuntimeTranslation(
       { 'Read the next step': 'Localized sample' },
@@ -175,7 +142,7 @@ await test('runtime accepts another locale without running English rules on Russ
       '<p id="dynamic">На этом шаге вы провели меньше минуты, на всём маршруте — меньше минуты. ' +
       'Время хранится только в этом браузере и никуда не отправляется; считается, пока вкладка на экране.</p></body></html>',
   );
-  await alternatePage.addScriptTag({ content: bundle.outputFiles[0]!.text });
+  await alternatePage.addScriptTag({ content: bundle });
   await alternatePage.evaluate(() => {
     window.courseEnglishDictionary = { 'Read the next step': 'English default text' };
     window.CourseRuntime.installRuntimeTranslation();
@@ -211,15 +178,8 @@ await test('runtime accepts another locale without running English rules on Russ
 });
 
 await test('English runtime translates a marked prompt whose text a page enhancement split', async (t) => {
-  const bundle = await build({
-    absWorkingDir: process.cwd(),
-    entryPoints: ['scripts/i18n/runtime-entry.ts'],
-    bundle: true,
-    platform: 'browser',
-    format: 'iife',
-    write: false,
-  });
-  const browser = await puppeteer.launch({ executablePath: await findChrome(), headless: true });
+  const bundle = await bundleTestScript('scripts/i18n/runtime-entry.ts');
+  const browser = await launchTestBrowser();
   t.after(() => browser.close());
   const page = await browser.newPage();
   // The site wraps "--" in a nobr span, so the prompt arrives as several text nodes.
@@ -233,10 +193,139 @@ await test('English runtime translates a marked prompt whose text a page enhance
       Готово: 'Done',
     };
   });
-  await page.addScriptTag({ content: bundle.outputFiles[0]!.text });
+  await page.addScriptTag({ content: bundle });
   assert.equal(
     await page.$eval('#prompt', (node) => node.textContent),
     'Compare git diff main...HEAD -- spec.md and stop.',
   );
   assert.equal(await page.$eval('#after', (node) => node.textContent), 'Done');
+});
+
+await test('Hebrew runtime localizes numbers, SVG direction and code prefixes and keeps commands intact', async (t) => {
+  const bundle = await bundleTestScript('scripts/i18n/runtime.ts', 'CourseRuntime');
+  const browser = await launchTestBrowser();
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.setContent(
+    `<!doctype html><html lang="he"><body>
+      <p id="number">10 000 שורות ו-24 חודשים</p>
+      <p id="prefix">פתחו את הקובץ ב- <code>design.md</code></p>
+      <p id="word">שמרו את הקובץ <code>design.md</code></p>
+      <svg id="diagram"><text id="mixed">OpenSpec 10 000 שלבים</text><text id="hebrew">בדיקה 10 000</text><text id="latin">OpenSpec</text></svg>
+      <pre id="command"><code>echo 10 000 &amp;&amp; ו-24</code></pre>
+      <pre id="prompt" data-i18n-pre="prompt"><code>הרצו 10 000 פעמים</code></pre>
+      <p id="attr" title="10 000 שורות">x</p>
+    </body></html>`,
+  );
+  await page.addScriptTag({ content: bundle });
+  await page.evaluate(() => {
+    window.CourseRuntime.installRuntimeTranslation({ unused: 'unused' }, document, {
+      locale: 'he',
+    });
+  });
+  const initial = await page.evaluate(() => {
+    const text = (selector: string): string => document.querySelector(selector)?.textContent ?? '';
+    const prefix = document.querySelector('#prefix')!;
+    return {
+      number: text('#number'),
+      prefix: prefix.firstChild?.textContent,
+      word: document.querySelector('#word')?.firstChild?.textContent,
+      mixed: text('#mixed'),
+      hebrew: text('#hebrew'),
+      latin: text('#latin'),
+      command: text('#command'),
+      prompt: text('#prompt'),
+      title: document.querySelector('#attr')?.getAttribute('title'),
+    };
+  });
+  assert.deepEqual(initial, {
+    number: '10\u00a0000 שורות ו\u05be24 חודשים',
+    prefix: 'פתחו את הקובץ ב-',
+    word: 'שמרו את הקובץ ',
+    mixed: '\u200fOpenSpec 10\u00a0000 שלבים',
+    hebrew: 'בדיקה 10\u00a0000',
+    latin: 'OpenSpec',
+    command: 'echo 10 000 && ו-24',
+    prompt: 'הרצו 10\u00a0000 פעמים',
+    title: '10\u00a0000 שורות',
+  });
+
+  await page.evaluate(() => {
+    const late = document.createElement('p');
+    late.id = 'late';
+    late.textContent = 'שורות 1 000 ו-3';
+    document.body.append(late);
+    document.querySelector('#attr')?.setAttribute('title', 'בדיקה 10 000');
+    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    label.id = 'late-svg';
+    label.textContent = 'Git 10 000 שלבים';
+    document.querySelector('#diagram')?.append(label);
+  });
+  await page.waitForFunction(
+    () =>
+      document.querySelector('#late')?.textContent === 'שורות 1\u00a0000 ו\u05be3' &&
+      document.querySelector('#attr')?.getAttribute('title') === 'בדיקה 10\u00a0000' &&
+      document.querySelector('#late-svg')?.textContent === '\u200fGit 10\u00a0000 שלבים',
+  );
+  assert.equal(await page.$eval('#command', (node) => node.textContent), 'echo 10 000 && ו-24');
+});
+
+await test('Hebrew runtime localizes digit groups, SVG direction and inline-code prefixes', async (t) => {
+  const bundle = await bundleTestScript('scripts/i18n/runtime.ts', 'CourseRuntime');
+  const browser = await launchTestBrowser();
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.setContent(
+    '<!doctype html><html lang="he" dir="rtl"><body>' +
+      '<p id="prose">בדיקה 10 000 ו-24 חודשים</p>' +
+      '<svg id="diagram"><text id="mixed">OpenSpec 10 000 שורות</text>' +
+      '<text id="hebrew">בדיקה 10 000</text><text id="latin">OpenSpec</text></svg>' +
+      '<p id="prefixed">שמרו את הקובץ ב- <code>design.md</code></p>' +
+      '<p id="ordinary">שמרו את התיקייה <code>design.md</code></p>' +
+      '<pre id="command"><code>echo 10 000 &amp;&amp; ו-24</code></pre>' +
+      '<pre id="prompt" data-i18n-pre="prompt"><code>Run 10 000 times</code></pre>' +
+      '<p id="attr" title="10 000 שורות" aria-label="בדיקה 10 000">x</p>' +
+      '</body></html>',
+  );
+  await page.addScriptTag({ content: bundle });
+  await page.evaluate(() => {
+    window.CourseRuntime.installRuntimeTranslation(
+      { 'Run 10 000 times': 'הרצו 10 000 פעמים' },
+      document,
+      { locale: 'he' },
+    );
+    const late = document.createElement('p');
+    late.id = 'late';
+    late.textContent = 'שורות 1 000 ו-3';
+    document.body.append(late);
+  });
+  await page.waitForFunction(
+    () => document.querySelector('#late')?.textContent === 'שורות 1\u00a0000 ו\u05be3',
+  );
+  assert.deepEqual(
+    await page.evaluate(() => ({
+      prose: document.querySelector('#prose')?.textContent,
+      mixed: document.querySelector('#mixed')?.textContent,
+      hebrew: document.querySelector('#hebrew')?.textContent,
+      latin: document.querySelector('#latin')?.textContent,
+      prefixed: document.querySelector('#prefixed')?.firstChild?.textContent,
+      ordinary: document.querySelector('#ordinary')?.firstChild?.textContent,
+      command: document.querySelector('#command code')?.textContent,
+      prompt: document.querySelector('#prompt')?.textContent,
+      title: document.querySelector('#attr')?.getAttribute('title'),
+      aria: document.querySelector('#attr')?.getAttribute('aria-label'),
+    })),
+    {
+      prose: 'בדיקה 10\u00a0000 ו\u05be24 חודשים',
+      mixed: '\u200fOpenSpec 10\u00a0000 שורות',
+      hebrew: 'בדיקה 10\u00a0000',
+      latin: 'OpenSpec',
+      prefixed: 'שמרו את הקובץ ב-',
+      ordinary: 'שמרו את התיקייה ',
+      command: 'echo 10 000 && ו-24',
+      prompt: 'הרצו 10\u00a0000 פעמים',
+      title: '10\u00a0000 שורות',
+      aria: 'בדיקה 10\u00a0000',
+    },
+  );
 });

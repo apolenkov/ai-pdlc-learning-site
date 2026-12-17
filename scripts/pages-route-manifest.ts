@@ -32,6 +32,9 @@ export const pageOutputPaths = [
   'guides/s4-team.html',
   'guides/a1-architecture.html',
   'guides/d1-delivery.html',
+  'guides/t1-testing.html',
+  'guides/r1-release.html',
+  'guides/o1-observation.html',
 ] as const;
 
 /**

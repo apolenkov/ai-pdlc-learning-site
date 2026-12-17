@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import {
   chmodSync,
   cpSync,
@@ -15,6 +14,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { mediaUrl } from './guide-video.ts';
+import { hashFile, isRecord, readJson } from './video-delivery-test-support.ts';
 
 import {
   LANDING_MANIFEST_PATH,
@@ -25,18 +25,6 @@ import {
 } from './video-delivery-landing.ts';
 
 const CLI = resolve(import.meta.dirname, 'video-delivery-manifests.ts');
-
-const hashFile = (path: string): string =>
-  createHash('sha256').update(readFileSync(path)).digest('hex');
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null;
-
-const readJson = (path: string): Record<string, unknown> => {
-  const parsed: unknown = JSON.parse(readFileSync(path, 'utf8'));
-  assert.ok(isRecord(parsed), `${path}: expected an object`);
-  return parsed;
-};
 
 /** Render directory of the LR film: fixture files with different content. */
 const renderDir = (root: string, film: string): string =>
@@ -197,6 +185,20 @@ const runCli = (args: readonly string[], env: NodeJS.ProcessEnv) =>
     env,
   });
 
+const assertEmptyCdCli = (
+  args: (cdRoot: string) => string[],
+  env: (cdRoot: string) => NodeJS.ProcessEnv,
+): void => {
+  const cd = emptyCd();
+  try {
+    const result = runCli(args(cd.cdRoot), env(cd.cdRoot));
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /записей landing-video-manifest\.json 0/u);
+  } finally {
+    cd.cleanup();
+  }
+};
+
 await test('локальный рендер: явный webFile, иначе -720p при двух файлах, а webFile строки — хвост URL', () => {
   const fixtureTree = fixture();
   try {
@@ -317,28 +319,17 @@ await test('CLI: путь к CD из аргумента или CUSTOMDEV_DIR, и
 });
 
 await test('CLI: --landing-manifest с путём включает режим landing (печатает 0 роликов на пустом CD)', () => {
-  const cd = emptyCd();
-  try {
-    const result = runCli(['--landing-manifest', cd.cdRoot, '--dry'], cleanEnv());
-    assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /записей landing-video-manifest\.json 0/u);
-  } finally {
-    cd.cleanup();
-  }
+  assertEmptyCdCli(
+    (cdRoot) => ['--landing-manifest', cdRoot, '--dry'],
+    () => cleanEnv(),
+  );
 });
 
 await test('CLI: без аргумента путь к CD берётся из CUSTOMDEV_DIR', () => {
-  const cd = emptyCd();
-  try {
-    const result = runCli(['--landing-manifest', '--dry'], {
-      ...cleanEnv(),
-      CUSTOMDEV_DIR: cd.cdRoot,
-    });
-    assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /записей landing-video-manifest\.json 0/u);
-  } finally {
-    cd.cleanup();
-  }
+  assertEmptyCdCli(
+    () => ['--landing-manifest', '--dry'],
+    (cdRoot) => ({ ...cleanEnv(), CUSTOMDEV_DIR: cdRoot }),
+  );
 });
 
 await test('CLI: --dry не меняет CD-манифест, без --dry — переписывает пины', () => {

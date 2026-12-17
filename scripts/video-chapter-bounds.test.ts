@@ -24,40 +24,29 @@ await test('dub cues stay inside the visual chapter selected by the Russian cue 
     chapters,
     20,
   );
-  assert.throws(
-    () =>
-      checkVisualChapterBounds(
-        'video/sample/sample.en.vtt',
-        'sample',
-        russian,
-        [{ ...validEnglish[0]!, end: 10.01 }, validEnglish[1]!],
-        chapters,
-        20,
-      ),
+  const checkThrows = (english: typeof validEnglish, message: RegExp) =>
+    assert.throws(
+      () =>
+        checkVisualChapterBounds(
+          'video/sample/sample.en.vtt',
+          'sample',
+          russian,
+          english,
+          chapters,
+          20,
+        ),
+      message,
+    );
+  checkThrows(
+    [{ ...validEnglish[0]!, end: 10.01 }, validEnglish[1]!],
     /sample\) cue 1: ends at 10\.010 past next visual chapter "Next scene" start boundary 10\.000 s/u,
   );
-  assert.throws(
-    () =>
-      checkVisualChapterBounds(
-        'video/sample/sample.en.vtt',
-        'sample',
-        russian,
-        [validEnglish[0]!, { ...validEnglish[1]!, start: 9.99 }],
-        chapters,
-        20,
-      ),
+  checkThrows(
+    [validEnglish[0]!, { ...validEnglish[1]!, start: 9.99 }],
     /sample\) cue 2: starts at 9\.990 before visual chapter "Next scene" start boundary 10\.000 s/u,
   );
-  assert.throws(
-    () =>
-      checkVisualChapterBounds(
-        'video/sample/sample.en.vtt',
-        'sample',
-        russian,
-        [validEnglish[0]!, { ...validEnglish[1]!, end: 20.01 }],
-        chapters,
-        20,
-      ),
+  checkThrows(
+    [validEnglish[0]!, { ...validEnglish[1]!, end: 20.01 }],
     /sample\) cue 2: ends at 20\.010 past manifest\.duration 20\.000 s after final visual chapter "Next scene"/u,
   );
 });

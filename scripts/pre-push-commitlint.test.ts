@@ -122,13 +122,17 @@ const repoWithBadCommitOnMain = async (t: test.TestContext) => {
   return { ...repo, main, origin };
 };
 
+const pushOwnBranch = (
+  repo: Awaited<ReturnType<typeof repoWithBadCommitOnMain>>,
+  message = 'feat(site): own',
+): number | null => {
+  const head = repo.commit(message);
+  return repo.push([`refs/heads/x ${head} refs/heads/x ${ZERO}`], ['origin', repo.origin]);
+};
+
 await test('a new branch off main passes when the bad commit is already on the server', async (t) => {
   const repo = await repoWithBadCommitOnMain(t);
-  const head = repo.commit('feat(site): own');
-  assert.equal(
-    repo.push([`refs/heads/x ${head} refs/heads/x ${ZERO}`], ['origin', repo.origin]),
-    0,
-  );
+  assert.equal(pushOwnBranch(repo), 0);
 });
 
 await test('a new branch fails on its own bad commit', async (t) => {
@@ -248,11 +252,7 @@ await test('a server listing more than 1 MiB of refs is still read', async (t) =
     listing.stdout.length > 1024 * 1024,
     `listing is ${String(listing.stdout.length)} bytes`,
   );
-  const head = repo.commit('feat(site): own');
-  assert.equal(
-    repo.push([`refs/heads/x ${head} refs/heads/x ${ZERO}`], ['origin', repo.origin]),
-    0,
-  );
+  assert.equal(pushOwnBranch(repo), 0);
 });
 
 await test('a pushed branch that merges main is not blamed for the commits of main', async (t) => {

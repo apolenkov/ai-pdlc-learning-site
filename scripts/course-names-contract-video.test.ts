@@ -15,7 +15,7 @@ import {
   ROUTE_STEPS,
   renderRouteSteps,
 } from './course-map.ts';
-import { root, execFileAsync, isRecord } from './course-names-contract-fixtures.ts';
+import { assertMapSteps, root, execFileAsync, isRecord } from './course-names-contract-fixtures.ts';
 import { guideContent } from './guide-content.ts';
 import { renderGuide, type GuideFooter } from './learner-guide-test-support.ts';
 import {
@@ -112,26 +112,14 @@ await test('the course map on the guides index is generated from route and match
     await renderRouteSteps(names, root),
     'route-steps.json: run node --experimental-strip-types scripts/course-map.ts --write',
   );
-  const steps = [...index.matchAll(/id="map-([^"]+)"[^]*?<a href="([^"]+)">([\s\S]*?)<\/a>/gu)].map(
-    ([, code, href, title = '']) => [code, href, title.replaceAll('<wbr>', '')],
-  );
   const expected = [
     ...names.route.filter((entry) => entry.course !== 'intent').map((entry) => entry.id),
     ...names.branches.map((entry) => entry.id),
   ];
-  assert.deepEqual(
-    steps.map(([code]) => code).sort(),
-    [...expected.map((id) => codeOf(names, id)), ...names.extras.map((extra) => extra.code)].sort(),
-  );
-  for (const id of expected) {
-    assert.deepEqual(
-      steps.find(([code]) => code === codeOf(names, id)),
-      [codeOf(names, id), pageOf(names, id), names.guides[id]!.title],
-    );
-  }
+  assertMapSteps(index, names, expected);
   assert.deepEqual(
     names.route.filter((entry) => entry.course !== 'intent').map((entry) => entry.code),
-    ['П1', 'П2', 'П3', 'П4', 'С1', 'С2', 'С3', 'С4-команда', 'С5', 'А1', 'Д1'],
+    ['П1', 'П2', 'П3', 'П4', 'С1', 'С2', 'С3', 'С4-команда', 'С5', 'А1', 'Д1', 'Т1', 'В1', 'Н1'],
   );
   assert.deepEqual(
     names.route.filter((entry) => entry.course === 'intent').map((entry) => entry.code),

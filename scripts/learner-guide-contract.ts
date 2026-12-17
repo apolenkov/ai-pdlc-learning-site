@@ -1,22 +1,12 @@
 import assert from 'node:assert/strict';
 import type { LearnerGuides } from './learner-guide-types.ts';
-export type {
-  GuideExample,
-  LearnerScreenshot,
-  LearnerMockupReviewer,
-  LearnerMockup,
-  LearnerStep,
-  LearnerGuide,
-  GuideId,
-  LearnerGuides,
-  ScreenshotMarker,
-  GuideContent,
-} from './learner-guide-types.ts';
+export type { GuideId, LearnerGuides } from './learner-guide-types.ts';
 export {
   assertVsCodeCloneNames,
   visibleStepText,
   stepDisclosures,
 } from './learner-guide-contract-common.ts';
+import { semanticCopy } from './learner-guide-contract-common.ts';
 import { assertEveryGuide } from './learner-guide-contract-stages-shared.ts';
 import { assertAgentRoutes, assertStepModels } from './learner-guide-contract-stages-agents.ts';
 import { assertStageOne, assertNoManualSha } from './learner-guide-contract-stages-one.ts';
@@ -27,27 +17,6 @@ import { assertIntroBlock } from './learner-guide-contract-stages-intro.ts';
 
 /** Instructional regression checks, not proof of a human or runtime walkthrough. */
 export function assertLearnerGuideContract(guides: LearnerGuides): void {
-  // Typography is presentation; semantic checks accept both regular and nonbreaking
-  // prose spaces. Copied commands and documents keep their original bytes.
-  const semanticCopy = (value: unknown, key = ''): unknown => {
-    if (typeof value === 'string') {
-      if (['advanced', 'prompt', 'content', 'src', 'href', 'source'].includes(key)) return value;
-      return value
-        .split(/(<pre\b[\s\S]*?<\/pre>|<code\b[\s\S]*?<\/code>)/giu)
-        .map((part) =>
-          /^<(?:pre|code)\b/iu.test(part) ? part : part.replace(/[\u00a0\u202f]/gu, ' '),
-        )
-        .join('');
-    }
-    if (Array.isArray(value)) return value.map((item) => semanticCopy(item, key));
-    if (value && typeof value === 'object') {
-      const entries: [string, unknown][] = Object.entries(value);
-      for (const [name, item] of entries) {
-        Reflect.set(value, name, semanticCopy(item, name));
-      }
-    }
-    return value;
-  };
   guides = structuredClone(guides);
   semanticCopy(guides);
   assert.deepEqual(
@@ -63,6 +32,9 @@ export function assertLearnerGuideContract(guides: LearnerGuides): void {
       '4-new',
       '4-team',
       'architecture',
+      'testing',
+      'release',
+      'observation',
       'delivery',
       'sdd',
       'i1',

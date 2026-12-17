@@ -11,7 +11,6 @@
 ```
 video/_shared/
   build-kit.ts             сборка и проверка порождаемых копий
-  build-kit.d.mts           типы для scripts/video-shared.test.ts
   KIT.md                    это описание
   kit/
     parts/01-core.js        токены, DOM, иконки, время по alignment, сцена, общие движения

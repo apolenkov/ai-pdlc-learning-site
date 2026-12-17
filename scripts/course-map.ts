@@ -357,7 +357,7 @@ export const spliceCourseMap = (html: string, map: string, source: string = INDE
 
 export const ROUTE_STEPS = 'docs/pages/sdlc-development/guides/route-steps.json';
 /** Include published intent film durations when generating the route strip. */
-export const INTENT_FILMS_RELEASED = true;
+const INTENT_FILMS_RELEASED = true;
 
 /** Build the route strip's step list. A null duration means the manifest supplies no running time. */
 export const renderRouteSteps = async (
@@ -392,7 +392,7 @@ export const INTENT_INDEX = 'docs/pages/sdlc-development/guides/intent.html';
  */
 export const INTENT_MAP_PART = 'docs/pages/sdlc-development/guides/intent/course-map.html';
 /** The generated analysis map part of guides/index.html, spliced in like the intent map. */
-export const INDEX_MAP_PART = 'docs/pages/sdlc-development/guides/index/course-map.html';
+const INDEX_MAP_PART = 'docs/pages/sdlc-development/guides/index/course-map.html';
 
 /** The generated intent map part. */
 export const readIntentMapPart = async (root: string = ROOT): Promise<string> =>

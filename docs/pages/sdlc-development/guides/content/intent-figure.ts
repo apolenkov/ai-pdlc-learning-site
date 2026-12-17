@@ -1,5 +1,5 @@
 /** Process figure of the intent guides: rows of boxes, optional arrows inside a row. Markup follows the figures of stage-1.ts (course-figure--process, 1040-unit viewBox so 13 px text never renders smaller). */
-export type FigureBox = { title: string; lines: string[] };
+type FigureBox = { title: string; lines: string[] };
 type FigureSpec = {
   id: string;
   title: string;

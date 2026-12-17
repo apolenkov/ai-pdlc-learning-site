@@ -8,6 +8,7 @@ import test from 'node:test';
 import { promisify } from 'node:util';
 
 import manifest from '../package.json' with { type: 'json' };
+import { asCommandResult } from './command-test-support.ts';
 
 const run = promisify(execFile);
 
@@ -94,12 +95,8 @@ async function runGate(respond: (response: import('node:http').ServerResponse) =
       npm_config_fetch_retries: '0',
     };
     // Async on purpose: the loopback registry lives in this process and must keep serving.
-    return await run('sh', ['-c', gate ?? 'false'], { cwd: project, env, timeout: 60_000 }).then(
-      ({ stdout, stderr }) => ({ status: 0, output: stdout + stderr }),
-      (error: { code?: number | string; stdout?: string; stderr?: string }) => ({
-        status: error.code ?? 1,
-        output: `${error.stdout ?? ''}${error.stderr ?? ''}`,
-      }),
+    return await asCommandResult(
+      run('sh', ['-c', gate ?? 'false'], { cwd: project, env, timeout: 60_000 }),
     );
   } finally {
     await new Promise<void>((done) => registry.close(() => done()));

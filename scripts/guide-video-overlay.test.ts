@@ -3,9 +3,9 @@ import { cp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
-import { build } from 'esbuild';
 import route from '../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
 import { routeLabel } from '../docs/pages/sdlc-development/guides/renderer/common.ts';
+import { bundleTestScript } from './browser-test-support.ts';
 import { buildLearningSite } from './build-learning-pages.ts';
 import { addGuideVideo, GUIDE_VIDEOS, GUIDE_VIDEO_DIR, sha256 } from './guide-video.ts';
 import { fixture, mp4 } from './guide-video-test-support.ts';
@@ -23,7 +23,10 @@ const nextPages: Record<string, string[]> = {
   's4-product.html': ['s4a-new.html', 's4b-legacy.html'],
   's4a-new.html': ['a1-architecture.html'],
   's4b-legacy.html': ['a1-architecture.html'],
-  'd1-delivery.html': ['index.html'],
+  'd1-delivery.html': ['t1-testing.html'],
+  't1-testing.html': ['r1-release.html'],
+  'r1-release.html': ['o1-observation.html'],
+  'o1-observation.html': ['index.html'],
   'index.html': ['p1-zachem.html'],
   'i1-effect.html': ['i2-bounds.html'],
   'i2-bounds.html': ['i3-plan.html'],
@@ -89,8 +92,8 @@ await test('all 18 built players use the menu label and link the next route, inc
         next ? escapeHtml(routeLabel(next).replace(/^Шаг/u, 'шаг')) : 'К карте курса',
       );
     }
-    // The analysis route ends after delivery; the intent course ends after its fourth step.
-    const courseEnd = step?.number === '7' || spec.page === 'guides/i4-accept.html';
+    // Only the intent course has a film page at the end of its route; the analysis lessons end without a player.
+    const courseEnd = spec.page === 'guides/i4-accept.html';
     assert.ok(overlay.includes(courseEnd ? 'Конец курса' : 'Дальше — '));
     if (links.length === 2) assert.ok(overlay.includes('</a> или <a'));
   }
@@ -118,14 +121,8 @@ const overlayPlayer = async () => {
       document.activeElement = video;
     },
   });
-  const bundle = await build({
-    entryPoints: [`${GUIDE_VIDEO_DIR}/player-overlay.ts`],
-    bundle: true,
-    format: 'iife',
-    globalName: 'overlay',
-    write: false,
-  });
-  runInNewContext(`${bundle.outputFiles[0]!.text}\noverlay.mountVideoOverlay(data, video);`, {
+  const bundle = await bundleTestScript(`${GUIDE_VIDEO_DIR}/player-overlay.ts`, 'overlay');
+  runInNewContext(`${bundle}\noverlay.mountVideoOverlay(data, video);`, {
     document,
     video,
     data: { dataset: {} },

@@ -107,5 +107,12 @@
   "Результат:": "Result:",
   "вы увидели хорошую спецификацию и сверили с ней свой файл; опубликованная личная ветка — вход для шага 2 «Проверяем и согласуем».": "You compared your file with a good specification. Your published branch is the starting point for Step 2, “Review and Agree.”",
   "Роли:": "Roles:",
-  "аналитик пишет и проверяет текст; организатор выдаёт доступ.": "The analyst writes and reviews the text. The organizer grants access."
+  "аналитик пишет и проверяет текст; организатор выдаёт доступ.": "The analyst writes and reviews the text. The organizer grants access.",
+  "План проверок в verification.md: что проверяем, чем и какой итог на ревизии": "A verification plan in verification.md: what is checked, how, and the outcome at the revision",
+  "7 · Практикум разработки": "7 · Development workshop",
+  "Практикум разработки, VS Code, Git, OpenSpec CLI": "Development workshop, VS Code, Git, OpenSpec CLI",
+  "Разработчикам, аналитикам и инженерам качества после практикума разработки": "Developers, analysts, and quality engineers after the development workshop",
+  "Практикум разработки, VS Code, Git, OpenSpec CLI ·": "Development workshop, VS Code, Git, OpenSpec CLI ·",
+  "Запись выпуска в release.md: версия и полный SHA, среда, проверки до и после выпуска, условие возврата и решение": "A release record in release.md: version and full SHA, environment, checks before and after release, return condition, and decision",
+  "Разработчикам, аналитикам, инженерам качества и владельцам продукта после урока о проверках": "Developers, analysts, quality engineers, and product owners after the lesson about checks"
 }

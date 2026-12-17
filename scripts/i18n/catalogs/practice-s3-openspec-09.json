@@ -7,7 +7,7 @@
   "После реализации и проверки.": "After implementation and verification.",
   "После редактирования ожидаются AGENTS.md и README.md; пустой вывод допустим только до этих правок. Посторонние изменения сначала разберите с организатором.": "After editing, AGENTS.md and README.md are expected; empty output is acceptable only before these edits. Review any unrelated changes with the organizer first.",
   "Посмотрите идентификатор сохранённой версии. В терминале:": "Check the commit ID. In the terminal:",
-  "Права доступа не меняем.": "Access permissions are not changed.",
+  "Права доступа не меняем.": "Access permissions unchanged.",
   "Правила AGENTS.md согласованы с шагом 3 курса; структура OpenSpec подготовлена в существующем репозитории документов.": "The AGENTS.md rules are aligned with course step 3; the OpenSpec structure is set up in the existing documents repository.",
   "Правила этапа": "Stage rules",
   "Правила этапа и корень OpenSpec": "Stage rules and the OpenSpec root",

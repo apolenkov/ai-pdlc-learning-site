@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import { readPageSource } from './page-parts.ts';
+import { mediaBlock, rule } from './css-test-support.ts';
 
 // The course map is a wrapping flex row of cards a third wide. A short last row used to grow its
 // cards (1440: three cards at 446px, then two at 674px), so the columns of the rows did not line up;
@@ -14,32 +15,6 @@ const MAP_CSS =
 const MAP_HTML = 'docs/pages/sdlc-development/guides/index.html';
 
 const read = (file: string): Promise<string> => readFile(resolve(ROOT, file), 'utf8');
-
-/** Body of the first `@media` block whose query matches `query`. */
-const mediaBlock = (css: string, query: RegExp): string => {
-  for (const match of css.matchAll(/@media\s*(\([^{]+?)\s*\{/gu)) {
-    if (!query.test(match[1]!)) continue;
-    let depth = 1;
-    let index = match.index + match[0].length;
-    const start = index;
-    while (index < css.length && depth > 0) {
-      if (css[index] === '{') depth += 1;
-      else if (css[index] === '}') depth -= 1;
-      index += 1;
-    }
-    return css.slice(start, index - 1);
-  }
-  throw new Error(`no @media block for ${query}`);
-};
-
-/** Selector and body of the first rule matching `selector`. */
-const rule = (block: string, selector: RegExp): { selector: string; body: string } => {
-  const match = selector.exec(block);
-  assert.ok(match, `no rule ${selector}`);
-  const open = block.indexOf('{', match.index);
-  const close = block.indexOf('}', open);
-  return { selector: block.slice(match.index, open).trim(), body: block.slice(open + 1, close) };
-};
 
 await test('the map list is a flex row of equal columns: a short last row does not stretch its cards', async () => {
   const css = await read(MAP_CSS);

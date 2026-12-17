@@ -6,6 +6,7 @@ import test from 'node:test';
 import { filmCopies } from '../video/_shared/film-copies.ts';
 import {
   assertBuilds,
+  assertPreflightSkipped,
   assertRefusedWithoutWrites,
   assertStubbed,
   marks,
@@ -112,10 +113,7 @@ await test('voice-landing skips preflight when everything is on disk', async () 
       { id: '1', text: 'Первый блок.' },
       { id: '2', text: 'Второй блок.' },
     ]);
-    const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route', ...extra]);
-    assertBuilds(result);
-    assert.deepEqual(await marks(ws), []);
-    assert.ok(!outputOf(result).includes('прокси недоступен'));
+    await assertPreflightSkipped(ws, 'voice-landing.ts', ['--only=landing-route', ...extra]);
   };
   await check([]);
   // `--synthesize` with blocks already built is no reason to call preflight either.

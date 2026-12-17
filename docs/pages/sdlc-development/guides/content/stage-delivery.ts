@@ -37,7 +37,7 @@ export const stage: LearnerGuide = {
   corporate:
     'Работайте в\u00a0личных форках требований и\u00a0кода. Origin кода указывает на upstream, для отправки используется remote fork. Проверки форка локальные.',
   workaround: `Если принятое изменение шага\u00a0${courseStepLabel('5')} ещё не готово, получите у\u00a0организатора проверенный комплект и\u00a0его принятый SHA. Без разрешённого охвата и\u00a0подтверждённого Store реализация ожидает.`,
-  next: null,
+  next: 'testing',
   steps: [
     ...entrySteps,
     ...preparationSteps,

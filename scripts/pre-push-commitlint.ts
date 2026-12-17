@@ -134,7 +134,7 @@ const trackedMain = (remote: string | undefined): string | undefined => {
  * is what the push destination has, used for a new ref only; it is empty when the destination is
  * unknown or empty.
  */
-export const lintRange = (range: LintRange, server: string[] = [], base?: string): boolean => {
+const lintRange = (range: LintRange, server: string[] = [], base?: string): boolean => {
   const to = git(['rev-parse', '--verify', `${range.to}^{commit}`]);
   if (to.status !== 0) return false;
   if (range.from) {

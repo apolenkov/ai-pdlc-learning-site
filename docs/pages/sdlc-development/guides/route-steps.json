@@ -130,6 +130,36 @@
     "branchOf": null
   },
   {
+    "id": "testing",
+    "code": "Т1",
+    "number": "",
+    "group": "check",
+    "title": "Тестирование и доказательства",
+    "href": "t1-testing.html",
+    "seconds": null,
+    "branchOf": null
+  },
+  {
+    "id": "release",
+    "code": "В1",
+    "number": "",
+    "group": "check",
+    "title": "Решение о выпуске",
+    "href": "r1-release.html",
+    "seconds": null,
+    "branchOf": null
+  },
+  {
+    "id": "observation",
+    "code": "Н1",
+    "number": "",
+    "group": "check",
+    "title": "Наблюдение за результатом",
+    "href": "o1-observation.html",
+    "seconds": null,
+    "branchOf": null
+  },
+  {
     "id": "i1",
     "code": "И1",
     "number": "1",

@@ -3,6 +3,20 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { loadGuides, renderGuide, renderedStepHtml } from './learner-guide-test-support.ts';
 
+const LEVEL_TITLES = [
+  ['novice', 'Если это впервые'],
+  ['known', 'Если уже знаете'],
+] as const;
+
+const levelBlocks = (rendered: string, index: number, kind: string): RegExpMatchArray[] => [
+  ...rendered.matchAll(
+    new RegExp(
+      `<details name="level-${index + 1}" class="beginner-extra beginner-extra--secondary step-level step-level--${kind}">([\\s\\S]*?)</details>`,
+      'gu',
+    ),
+  ),
+];
+
 const assertStepLevels = (stage: LearnerGuides['0'], html: string) => {
   const plain = (fragment: string) =>
     fragment
@@ -16,18 +30,8 @@ const assertStepLevels = (stage: LearnerGuides['0'], html: string) => {
     const label = `step ${index + 1}`;
     const rendered = renderedStepHtml(html, index + 1);
     assert.ok(rendered, `${label}: the step renders`);
-    for (const [kind, title] of [
-      ['novice', 'Если это впервые'],
-      ['known', 'Если уже знаете'],
-    ] as const) {
-      const blocks: RegExpMatchArray[] = [
-        ...rendered.matchAll(
-          new RegExp(
-            `<details name="level-${index + 1}" class="beginner-extra beginner-extra--secondary step-level step-level--${kind}">([\\s\\S]*?)</details>`,
-            'gu',
-          ),
-        ),
-      ];
+    for (const [kind, title] of LEVEL_TITLES) {
+      const blocks = levelBlocks(rendered, index, kind);
       assert.equal(blocks.length, 1, `${label}: exactly one «${title}» block, closed by default`);
       const body = blocks[0]![1]!;
       assert.ok(
@@ -107,18 +111,8 @@ await test('block-0a offers two levels inside one route: a choice card and a nov
   stage.steps.forEach((step, index) => {
     const rendered = renderedStepHtml(html, index + 1);
     assert.ok(rendered, `${step.anchor}: the step renders`);
-    for (const [kind, title] of [
-      ['novice', 'Если это впервые'],
-      ['known', 'Если уже знаете'],
-    ] as const) {
-      const blocks: RegExpMatchArray[] = [
-        ...rendered.matchAll(
-          new RegExp(
-            `<details name="level-${index + 1}" class="beginner-extra beginner-extra--secondary step-level step-level--${kind}">([\\s\\S]*?)</details>`,
-            'gu',
-          ),
-        ),
-      ];
+    for (const [kind, title] of LEVEL_TITLES) {
+      const blocks = levelBlocks(rendered, index, kind);
       assert.equal(
         blocks.length,
         1,

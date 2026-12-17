@@ -9,8 +9,8 @@ import { addLanguageSwitch } from '../../bilingual-ui.ts';
 import { hasHebrewPage, hebrewDictionary } from './catalogs.ts';
 import { hebrewIntentTemplateEntries } from './intent-templates.ts';
 
-export const hebrewRuntimePath = 'he/hebrew-runtime.js';
-export const hebrewStylePath = 'he/hebrew.css';
+const hebrewRuntimePath = 'he/hebrew-runtime.js';
+const hebrewStylePath = 'he/hebrew.css';
 
 const hebrewPageEntries = (
   source: string,

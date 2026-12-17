@@ -3,12 +3,12 @@ import type { LearnerStep } from '../../../../../scripts/learner-guide-types.ts'
 
 const lifecycleFigure = courseNames.lifecycleStages
   .map((title, index) => {
-    const x = 12 + index * 170;
+    const x = 6 + index * 171;
     const lines = title
       .replace(' и ', '\nи ')
       .replace('Анализ требований', 'Анализ\nтребований')
       .split('\n');
-    return `<g><rect x="${x}" y="18" width="152" height="96" rx="12" fill="#fffdf8" stroke="#216650"/><text x="${x + 12}" y="52" class="course-figure__title" style="font-size:18px">${lines.map((line, row) => `<tspan x="${x + 12}" dy="${row ? 26 : 0}">${line}</tspan>`).join('')}</text></g>${index < 6 ? `<path d="M${x + 156} 64h10m-4-4 4 4-4 4" stroke="#216650" fill="none"/>` : ''}`;
+    return `<g><rect x="${x}" y="18" width="164" height="96" rx="12" fill="#fffdf8" stroke="#216650"/><text x="${x + 8}" y="52" class="course-figure__title" style="font-size:18px">${lines.map((line, row) => `<tspan x="${x + 8}" dy="${row ? 26 : 0}">${line}</tspan>`).join('')}</text></g>${index < 6 ? `<path d="M${x + 164} 64h7m-3-3 3 3-3 3" stroke="#216650" fill="none"/>` : ''}`;
   })
   .join('');
 

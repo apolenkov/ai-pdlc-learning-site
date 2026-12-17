@@ -131,7 +131,7 @@ export const fake =
  * The encoder of the finished file comes from the file passed as `-i` in argv: the fake ebur128
  * measurement measures exactly that one.
  */
-export const measuredEncoder = (argv: string[]): string => {
+const measuredEncoder = (argv: string[]): string => {
   const file = argv[argv.indexOf('-i') + 1] ?? '';
   return readFileSync(file, 'utf8').replace(/^mp4-bytes-/, '');
 };

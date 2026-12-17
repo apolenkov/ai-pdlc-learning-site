@@ -18,7 +18,7 @@ if (
 ) {
   throw new Error('course-names.json: teamName must be a nonempty string');
 }
-export const teamName: string = names.teamName;
+const teamName: string = names.teamName;
 
 if (
   !('courseTitle' in names) ||
@@ -27,7 +27,7 @@ if (
 ) {
   throw new Error('course-names.json: courseTitle must be a nonempty string');
 }
-export const courseTitle: string = names.courseTitle;
+const courseTitle: string = names.courseTitle;
 
 const steps = buildRoute(courseNames, {});
 

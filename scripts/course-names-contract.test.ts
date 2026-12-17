@@ -347,10 +347,10 @@ await test('course names are valid and cover exactly the existing guide titles',
           `${entry.id}:${entry.code}:${entry.group}`,
       )
       .join(' '),
-    '0:П1:prep 0a:П2:prep sdd:П3:prep metarepo:П4:prep 1:С1:practice 2:С2:practice 3:С3:practice 4-team:С4-команда:practice 3-star:С5:practice architecture:А1:after delivery:Д1:after i1:И1:practice i2:И2:practice i3:И3:practice i4:И4:practice',
-    'the route is eleven analysis positions plus four intent steps in order',
+    '0:П1:prep 0a:П2:prep sdd:П3:prep metarepo:П4:prep 1:С1:practice 2:С2:practice 3:С3:practice 4-team:С4-команда:practice 3-star:С5:practice architecture:А1:after delivery:Д1:after testing:Т1:check release:В1:check observation:Н1:check i1:И1:practice i2:И2:practice i3:И3:practice i4:И4:practice',
+    'the route is fourteen analysis positions plus four intent steps in order',
   );
-  assert.deepEqual(Object.keys(names.groups), ['prep', 'practice', 'after']);
+  assert.deepEqual(Object.keys(names.groups), ['prep', 'practice', 'after', 'check']);
   assert.ok(names.teamName.trim());
   assert.deepEqual(
     Object.keys(names.guides).sort(),

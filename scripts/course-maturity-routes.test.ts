@@ -231,20 +231,30 @@ await test('maturity maps label nearby practice honestly and name stages without
   assert.doesNotMatch(page('implementation-maturity-map.html'), /stage-maturity__note/u);
   assert.match(
     page('testing-maturity-map.html'),
-    /href="\.\/guides\/d1-delivery\.html">Близкая практика: этап 04, реализация →<\/a>[\s\S]*<p class="stage-maturity__note">Своего урока у этапа пока нет\.<\/p>/u,
+    /href="\.\/guides\/t1-testing\.html">Практика: тестирование и доказательства →<\/a>/u,
   );
-  for (const path of ['release-maturity-map.html', 'observation-maturity-map.html']) {
-    assert.doesNotMatch(
-      page(path),
-      /guides\/(?:s3-openspec|d1-delivery|p4-metarepository)\.html/u,
-      `${path}: no misleading practice link`,
-    );
-    assert.match(
-      page(path),
-      /<p class="stage-maturity__note">Своего урока у этапа пока нет\.<\/p>/u,
-      `${path}: names the missing lesson`,
-    );
-  }
+  assert.doesNotMatch(
+    page('testing-maturity-map.html'),
+    /stage-maturity__note|guides\/d1-delivery\.html/u,
+  );
+  assert.match(
+    page('release-maturity-map.html'),
+    /href="\.\/guides\/r1-release\.html">Практика: решение о выпуске →<\/a>/u,
+  );
+  assert.doesNotMatch(
+    page('release-maturity-map.html'),
+    /stage-maturity__note|guides\/(?:s3-openspec|d1-delivery|p4-metarepository)\.html/u,
+    'release-maturity-map.html: no misleading practice link',
+  );
+  assert.match(
+    page('observation-maturity-map.html'),
+    /href="\.\/guides\/o1-observation\.html">Практика: наблюдение за результатом →<\/a>/u,
+  );
+  assert.doesNotMatch(
+    page('observation-maturity-map.html'),
+    /stage-maturity__note|guides\/(?:s3-openspec|d1-delivery|p4-metarepository)\.html/u,
+    'observation-maturity-map.html: no misleading practice link or missing-lesson note',
+  );
 });
 
 await test('maturity maps retain working shared navigation in both course build modes', async () => {

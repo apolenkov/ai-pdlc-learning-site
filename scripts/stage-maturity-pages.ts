@@ -18,7 +18,6 @@ type StagePage = {
   lessonNote?: string;
 };
 
-const noOwnLesson = 'Своего урока у этапа пока нет.';
 const stageMaps: readonly StagePage[] = [
   {
     path: 'architecture-maturity-map.html',
@@ -35,16 +34,21 @@ const stageMaps: readonly StagePage[] = [
   {
     path: 'testing-maturity-map.html',
     stage: testing,
-    coursePath: './guides/d1-delivery.html',
-    courseLabel: 'Близкая практика: этап 04, реализация →',
-    lessonNote: noOwnLesson,
+    coursePath: './guides/t1-testing.html',
+    courseLabel: 'Практика: тестирование и доказательства →',
   },
   {
     path: 'release-maturity-map.html',
     stage: release,
-    lessonNote: noOwnLesson,
+    coursePath: './guides/r1-release.html',
+    courseLabel: 'Практика: решение о выпуске →',
   },
-  { path: 'observation-maturity-map.html', stage: observation, lessonNote: noOwnLesson },
+  {
+    path: 'observation-maturity-map.html',
+    stage: observation,
+    coursePath: './guides/o1-observation.html',
+    courseLabel: 'Практика: наблюдение за результатом →',
+  },
 ];
 
 const escape = (value: string): string => escapeHtml(value);

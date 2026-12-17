@@ -1,6 +1,5 @@
 import { spawn } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { createReadStream, createWriteStream } from 'node:fs';
+import { createWriteStream } from 'node:fs';
 import { copyFile, mkdir, mkdtemp, readdir, rename, rm, stat } from 'node:fs/promises';
 import { dirname, posix, relative, resolve, sep } from 'node:path';
 import { pipeline } from 'node:stream/promises';
@@ -16,7 +15,7 @@ import {
 import { COURSE_FILM_VOICES, readCourseFilms } from './course-film-catalog.ts';
 import { publishedVideos } from './landing-video.ts';
 import { courseNavigationRow } from './site-navigation-contract.ts';
-import type { VideoAsset } from './video-manifest.ts';
+import { hashFile, type VideoAsset } from './video-manifest.ts';
 
 /**
  * Fetches the lesson videos from the GitHub release named in each video-manifest.json into the
@@ -24,12 +23,6 @@ import type { VideoAsset } from './video-manifest.ts';
  * unavailability of the legacy media is reported as skipped. Fetching the two course film editions
  * for the public site fails on unavailable or invalid files.
  */
-const hashOf = async (path: string): Promise<string> => {
-  const hash = createHash('sha256');
-  await pipeline(createReadStream(path), hash);
-  return hash.digest('hex');
-};
-
 /** Streams a release asset into `part` over plain HTTPS (public repository, no token); throws on failure. */
 const download = async (urlText: string, part: string): Promise<void> => {
   const response = await fetch(new URL(urlText), { redirect: 'follow' });
@@ -42,7 +35,7 @@ const errorText = (error: unknown): string =>
 
 const existingHash = async (path: string): Promise<string | undefined> => {
   try {
-    return await hashOf(path);
+    return await hashFile(path);
   } catch (error) {
     if (error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT')
       return undefined;
@@ -239,7 +232,7 @@ async function fetchVideoAsset(
     const part = resolve(work, 'download.part');
     await downloadFile(asset.url, part);
     const size = (await stat(part)).size;
-    if (size !== asset.size || (await hashOf(part)) !== asset.sha256)
+    if (size !== asset.size || (await hashFile(part)) !== asset.sha256)
       throw new Error(`${asset.file}: downloaded file does not match the manifest (${size} bytes)`);
     await rename(part, target);
     return true;
@@ -399,7 +392,7 @@ export const fetchSources = async (
     const tar = resolve(work, `${manifest.file}.part`);
     await downloadFile(manifest.url, tar);
     const size = (await stat(tar)).size;
-    if (size !== manifest.size || (await hashOf(tar)) !== manifest.sha256)
+    if (size !== manifest.size || (await hashFile(tar)) !== manifest.sha256)
       throw new Error(`downloaded archive does not match the manifest (${size} bytes)`);
     const allowed = allowedArchiveEntries(manifest.files);
     await assertArchiveEntries(tar, allowed);

@@ -21,7 +21,7 @@
   "Граница — линия, которая отделяет работу от того, что не трогаем. Ограничение — правило или рамка, которые учитываем заранее: закон, лимит системы, срок проверки. Границы и ограничения защищают от спора «мы это не просили»: всё, что не входит в работу, названо прямо.": "A boundary is the line that separates the work from what we leave untouched. A constraint is a rule or limit we account for in advance: a law, a system limit, a review deadline. Boundaries and constraints prevent the “we didn't ask for this” argument: everything outside the scope of the work is named explicitly.",
   "Что добавляет шаг 2 курса «Границы и вопросы»": "What step 2 of the course, “Boundaries and Questions,” adds",
   "К началу intent.md добавляются границы, открытые вопросы с адресатом, источником и сроком, а также шапка документа.": "At the start of intent.md, add the document header, the boundaries, and the open questions. For each question, name who will answer it, give its source, and set a deadline.",
-  "Начало · шаг 1 курса": "Beginning · course step 1",
+  "Начало · шаг 1 курса": "Start · course step 1",
   "проблема, результат,": "problem, outcome,",
   "признаки успеха": "success indicators",
   "кто затронут": "who is affected",

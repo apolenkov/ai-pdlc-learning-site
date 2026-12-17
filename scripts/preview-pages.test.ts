@@ -2,13 +2,14 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import fs, { createReadStream, type ReadStream } from 'node:fs';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
-import { createServer, get, type Server, type ServerResponse } from 'node:http';
+import { createServer, get, type ServerResponse } from 'node:http';
 import { syncBuiltinESMExports } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { mock, test } from 'node:test';
 
 import { PUBLIC_BASE_PATH } from './bilingual-locales.ts';
+import { portOf, requestOutcome } from './command-test-support.ts';
 import { parseRange, resolveRequest, send, startPreview } from './preview-pages.ts';
 
 const site = await mkdtemp(join(tmpdir(), 'preview-pages-'));
@@ -113,12 +114,6 @@ await test('the preview answers with types, lengths and byte ranges a video play
   await missing.arrayBuffer();
 });
 
-const portOf = (server: Server): number => {
-  const address = server.address();
-  assert.ok(address && typeof address !== 'string');
-  return address.port;
-};
-
 /** A promise and the function that settles it, for a step that another part of the test waits for. */
 const deferred = <T>(): { promise: Promise<T>; resolve: (value: T) => void } => {
   let resolve: (value: T) => void = () => undefined;
@@ -126,6 +121,12 @@ const deferred = <T>(): { promise: Promise<T>; resolve: (value: T) => void } => 
     resolve = resolvePromise;
   });
   return { promise, resolve };
+};
+
+const assertClosed = async (opened: ReadStream): Promise<void> => {
+  if (!opened.closed)
+    await new Promise<void>((resolveClosed) => opened.once('close', () => resolveClosed()));
+  assert.equal(opened.destroyed, true);
 };
 
 /** A server that answers every request with `handle`; resolves to its origin. */
@@ -162,9 +163,7 @@ await test(
     const opened = stream;
     assert.ok(opened, 'the server opened the file');
     // The test fails by its timeout when the file is never closed.
-    if (!opened.closed)
-      await new Promise<void>((resolveClosed) => opened.once('close', () => resolveClosed()));
-    assert.equal(opened.destroyed, true);
+    await assertClosed(opened);
   },
 );
 
@@ -191,9 +190,7 @@ for (const name of ['big.bin', 'missing.bin']) {
       await arrived.promise;
       request.destroy();
       const opened = await handedOver.promise;
-      if (!opened.closed)
-        await new Promise<void>((resolveClosed) => opened.once('close', () => resolveClosed()));
-      assert.equal(opened.destroyed, true);
+      await assertClosed(opened);
     },
   );
 }
@@ -206,14 +203,7 @@ await test(
       response.writeHead(200, { 'content-length': 10 });
       send(createReadStream(join(site, 'en/missing.mp4')), response);
     });
-    const outcome = await new Promise<string>((resolveOutcome) => {
-      const request = get(origin, (response) => {
-        response.resume();
-        response.on('error', () => resolveOutcome('aborted'));
-        response.on('close', () => resolveOutcome(response.complete ? 'complete' : 'aborted'));
-      });
-      request.on('error', () => resolveOutcome('aborted'));
-    });
+    const outcome = await requestOutcome(origin);
     assert.equal(outcome, 'aborted');
   },
 );

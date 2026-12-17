@@ -14,6 +14,7 @@ const builtIn = new Map([
   ['Подготовка', 'Preparation'],
   ['Практика', 'Practice'],
   ['Разработка', 'Development'],
+  ['Проверка и выпуск', 'Testing and release'],
   ['Курс анализа', 'Analysis course'],
   ['Намерение и план', 'Intent and plan'],
   ['Подготовка ·', 'Preparation ·'],
@@ -41,6 +42,9 @@ const builtIn = new Map([
   ['Контекст продукта', 'Product context'],
   ['Практикум разработки', 'Development workshop'],
   ['Архитектура и дизайн', 'Architecture and design'],
+  ['Тестирование и доказательства', 'Testing and evidence'],
+  ['Решение о выпуске', 'Release decision'],
+  ['Наблюдение за результатом', 'Observing the outcome'],
   ['Начинаем требования для нового продукта', 'Starting requirements for a new product'],
   ['Описываем действующий продукт', 'Documenting an existing product'],
   ['Проблема и эффект', 'Problem and outcome'],
@@ -69,7 +73,7 @@ export const routeText = (value: string): string =>
   );
 
 export const routeGroup = (value: string): string => routeText(value);
-export const routeNumberFor = (value: string, locale: RouteTextLocale): string =>
+const routeNumberFor = (value: string, locale: RouteTextLocale): string =>
   locale === 'en' ? value.replaceAll('а', 'a').replaceAll('б', 'b') : value;
 export const routeNumber = (value: string): string =>
   routeNumberFor(value, englishRoute() ? 'en' : 'ru');

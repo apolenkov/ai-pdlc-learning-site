@@ -49,6 +49,30 @@ export const guideReferences: GuideContent['guideReferences'] = {
     ['Корпоративные ресурсы курса', '../corporate-resources.html#kilo-vscode', 'resources'],
     ['Передача из шага\u00a05\u00a0«Контекст продукта»', 's4-product.html', 'reference'],
   ],
+  testing: [
+    ['Корпоративные ресурсы курса', '../corporate-resources.html#tools', 'resources'],
+    [
+      'Замысел «Лимит суммы из системы банка»',
+      'examples/credit-calculator-intents/intent-2-credit-limit.html',
+      'reference',
+    ],
+  ],
+  release: [
+    ['Корпоративные ресурсы курса', '../corporate-resources.html#tools', 'resources'],
+    [
+      'Замысел «Лимит суммы из системы банка»',
+      'examples/credit-calculator-intents/intent-2-credit-limit.html',
+      'reference',
+    ],
+  ],
+  observation: [
+    ['Корпоративные ресурсы курса', '../corporate-resources.html#tools', 'resources'],
+    [
+      'Замысел «Лимит суммы из системы банка»',
+      'examples/credit-calculator-intents/intent-2-credit-limit.html',
+      'reference',
+    ],
+  ],
   '4-team': [
     ['Корпоративные ресурсы курса', '../corporate-resources.html#git', 'resources'],
     [`шаг\u00a0${courseStepLabel('5')} · практика`, 's4-product.html', 'reference'],

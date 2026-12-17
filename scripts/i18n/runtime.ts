@@ -1,4 +1,10 @@
-import { findTranslation, normalizeTranslationText, type TranslationDictionary } from './core.ts';
+import {
+  attachHebrewPrefix,
+  findTranslation,
+  localizeHebrewText,
+  normalizeTranslationText,
+  type TranslationDictionary,
+} from './core.ts';
 
 const PROTECTED_ELEMENTS = new Set(['code', 'pre', 'script', 'style', 'textarea']);
 const TRANSLATABLE_ATTRIBUTES = [
@@ -14,9 +20,10 @@ type TranslationState = {
   text: WeakMap<Text, string>;
   literals: WeakMap<Element, string>;
   attributes: WeakMap<Element, Map<string, string>>;
+  locale: string;
   translateDynamicText?: DynamicTextTranslator;
 };
-export type DynamicTextTranslator = (value: string) => string | undefined;
+type DynamicTextTranslator = (value: string) => string | undefined;
 export type RuntimeTranslationOptions = {
   locale?: string;
   translateDynamicText?: DynamicTextTranslator;
@@ -103,11 +110,23 @@ const translateLiteralBlock = (
     : literal;
   const text = target.textContent ?? '';
   if (state.literals.get(target) === text) return true;
-  const translation = findTranslation(text, dictionary);
-  if (translation === undefined || translation === text) return false;
+  const found = findTranslation(text, dictionary);
+  if (found === undefined) return false;
+  const translation = state.locale === 'he' ? localizeHebrewText(found) : found;
+  if (translation === text) return false;
   target.textContent = translation;
   state.literals.set(target, translation);
   return true;
+};
+
+const isSvgTextNode = (parent: Element): boolean =>
+  parent.closest('text') !== null && parent.closest('svg') !== null;
+
+const isBeforeCode = (node: Text): boolean => {
+  let next = node.nextSibling;
+  while (next && next.nodeType === Node.TEXT_NODE && !(next.textContent ?? '').trim())
+    next = next.nextSibling;
+  return next instanceof Element && next.localName === 'code';
 };
 
 const translateTextNode = (
@@ -124,12 +143,19 @@ const translateTextNode = (
   if (protectedAncestor && !translatableLiteral) return;
   if (translatableLiteral && translateLiteralBlock(translatableLiteral, dictionary, state)) return;
   if (state.text.get(node) === node.data) return;
-  const translation =
-    findTranslation(node.data, dictionary) ?? state.translateDynamicText?.(node.data);
-  if (translation === undefined || translation === node.data) return;
-  const leading = /^\s*/u.exec(node.data)?.[0] ?? '';
-  const trailing = /\s*$/u.exec(node.data)?.[0] ?? '';
-  node.data = leading + translation + trailing;
+  const found = findTranslation(node.data, dictionary) ?? state.translateDynamicText?.(node.data);
+  let next = node.data;
+  if (found !== undefined) {
+    const translated =
+      state.locale === 'he' ? localizeHebrewText(found, isSvgTextNode(parent)) : found;
+    const leading = /^\s*/u.exec(node.data)?.[0] ?? '';
+    const trailing = /\s*$/u.exec(node.data)?.[0] ?? '';
+    next = leading + translated + trailing;
+  } else if (state.locale === 'he') {
+    next = localizeHebrewText(node.data, isSvgTextNode(parent));
+  }
+  if (state.locale === 'he' && isBeforeCode(node)) next = attachHebrewPrefix(next);
+  if (next !== node.data) node.data = next;
   state.text.set(node, node.data);
 };
 
@@ -146,8 +172,11 @@ const translateElementAttributes = (
     const value = element.getAttribute(name);
     if (value === null) continue;
     if (state.attributes.get(element)?.get(name) === value) continue;
-    const translation = findTranslation(value, dictionary) ?? state.translateDynamicText?.(value);
-    if (translation !== undefined && translation !== value) {
+    const found = findTranslation(value, dictionary) ?? state.translateDynamicText?.(value);
+    if (found !== undefined || state.locale === 'he') {
+      const translation =
+        state.locale === 'he' ? localizeHebrewText(found ?? value) : (found ?? value);
+      if (translation === value) continue;
       element.setAttribute(name, translation);
       let translatedValues = state.attributes.get(element);
       if (!translatedValues) {
@@ -216,6 +245,7 @@ export const installRuntimeTranslation = (
     text: new WeakMap(),
     literals: new WeakMap(),
     attributes: new WeakMap(),
+    locale,
     ...(dynamicText ? { translateDynamicText: dynamicText } : {}),
   };
   translateNode(target, translations, state);

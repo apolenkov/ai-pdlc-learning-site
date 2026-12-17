@@ -36,9 +36,9 @@
   "После выпуска команда проверяет критичные пользовательские сценарии в целевой среде и фиксирует успешный результат или обнаруженное отклонение.": "After release, the team checks critical user scenarios in the target environment and records success or any detected deviation.",
   "Модель сопоставляет перечень сценариев с результатами проверок и подготавливает список непроверенных пунктов и замечаний.": "A model compares the scenario list with check results and prepares a list of unchecked items and findings.",
   "Для каждого критичного сценария есть результат, версия и ссылка на проверку. Человек подтвердил выпуск либо записал, что требует исправления.": "Each critical scenario has a result, version, and link to its check. A person confirms the release or records what needs fixing.",
-  "Свяжите отклонения с решением о продолжении, ограничении или возврате версии.": "Link deviations to the decision to continue, limit, or roll back the release.",
+  "Свяжите отклонения с решением продолжить выпуск или остановиться и вернуться к предыдущей версии.": "Link deviations to the decision to continue the release or stop and go back to the previous version.",
   "Ступень 3 · Решение о выпуске прослеживается": "Level 3 · The release decision is traceable",
-  "Команда записывает решение продолжить выпуск, ограничить его или вернуть предыдущую версию, указывая наблюдаемые причины и ответственного.": "The team records whether to continue the release, limit it, or roll back to the previous version, along with observed reasons and the person responsible.",
+  "Команда записывает решение продолжить выпуск или остановить его и вернуться к предыдущей версии, указывая наблюдаемые причины и ответственного.": "The team records the decision to continue the release or stop it and go back to the previous version, stating the observed reasons and the person responsible.",
   "Модель сводит результаты CI и проверок после выпуска, выделяет изменения по сравнению с ожидаемым поведением и предлагает варианты следующего шага.": "A model summarizes CI and post-release check results, highlights deviations from expected behavior, and suggests next steps.",
   "В записи решения есть версия, фактические сигналы, выбранное действие и его владелец. Решение и возврат версии, если он потребовался, подтвердил человек.": "The decision record names the version, observed signals, chosen action, and its owner. A person confirms the decision and any rollback.",
   "Используйте наблюдения после выпуска для проверки эффекта изменения на этапе «Наблюдение».": "Use post-release observations to check the effect of the change during the Observation stage.",
@@ -61,5 +61,8 @@
   "Модель сопоставляет цель, исходные и новые данные, кратко описывает возможные причины и предлагает вопросы для разбора.": "A model compares the goal, baseline, and new data, briefly describes possible causes, and suggests questions to investigate.",
   "Запись связывает изменение с источниками данных, выводами и решением владельца. Предложенная моделью причина отдельно проверена человеком.": "The record links the change to data sources, findings, and the owner’s decision. A person separately verifies any cause suggested by the model.",
   "Передайте проверенные выводы в новое намерение и план изменений.": "Carry verified findings into a new intent and change plan.",
-  "← Предыдущий этап: Выпуск": "← Previous stage: Release"
+  "← Предыдущий этап: Выпуск": "← Previous stage: Release",
+  "Практика: тестирование и доказательства →": "Practice: testing and evidence →",
+  "Практика: решение о выпуске →": "Practice: release decision →",
+  "Практика: наблюдение за результатом →": "Practice: observing the outcome →"
 }

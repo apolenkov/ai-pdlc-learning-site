@@ -8,7 +8,7 @@ import { basename, resolve } from 'node:path';
 import { GUIDE_VIDEOS, readVideoManifest } from './guide-video.ts';
 import { LANDING_VIDEO, readLandingVideoManifest } from './landing-video.ts';
 
-export async function replacedFilms(root: string): Promise<string[]> {
+async function replacedFilms(root: string): Promise<string[]> {
   const files = new Set<string>();
   for (const spec of GUIDE_VIDEOS) {
     const manifest = await readVideoManifest(root, spec);

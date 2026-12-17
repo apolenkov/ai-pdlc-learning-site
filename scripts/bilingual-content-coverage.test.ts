@@ -1,14 +1,12 @@
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
-import { extname, join, resolve, sep } from 'node:path';
+import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import test from 'node:test';
 
-import puppeteer from 'puppeteer-core';
 import type { Page } from 'puppeteer-core';
 
-import { findChrome } from './find-chrome.ts';
+import { openBuiltSitePage } from './browser-test-support.ts';
 import { buildLearningSite } from './build-learning-pages.ts';
 import { translatedPagePaths } from './bilingual-routes.ts';
 import { examplePagePath } from './example-pages.ts';
@@ -28,42 +26,6 @@ const translatableAttributes = [
   'title',
   'value',
 ];
-const contentType = (filename: string): string => {
-  const extension = extname(filename);
-  return (
-    {
-      '.css': 'text/css',
-      '.html': 'text/html',
-      '.ico': 'image/x-icon',
-      '.js': 'text/javascript',
-      '.json': 'application/json',
-      '.md': 'text/markdown',
-      '.png': 'image/png',
-      '.svg': 'image/svg+xml',
-      '.webp': 'image/webp',
-    }[extension] ?? 'application/octet-stream'
-  );
-};
-
-const serveFile = async (
-  output: string,
-  pathname: string,
-  response: import('node:http').ServerResponse,
-): Promise<void> => {
-  const requested = resolve(output, '.' + decodeURIComponent(pathname));
-  if (requested !== output && !requested.startsWith(output + sep)) {
-    response.writeHead(403).end();
-    return;
-  }
-  try {
-    const content = await readFile(requested);
-    response.writeHead(200, { 'content-type': contentType(requested) });
-    response.end(content);
-  } catch {
-    response.writeHead(404).end();
-  }
-};
-
 const sourcePublicPages = [
   ...pageOutputPaths,
   ...EXAMPLE_MARKDOWN.map((path) => `guides/${examplePagePath(path)}`),
@@ -236,7 +198,7 @@ const checkLocaleRoute = async (
   return failures;
 };
 
-await test('the active public-source inventory has paired real EN and RU content for all 44 pages', async (t) => {
+await test('the active public-source inventory has paired real EN and RU content for all 47 pages', async (t) => {
   const output = await mkdtemp(join(tmpdir(), 'bilingual-source-inventory-'));
   t.after(() => rm(output, { recursive: true, force: true }));
   await buildLearningSite(output);
@@ -252,8 +214,8 @@ await test('the active public-source inventory has paired real EN and RU content
     1,
     'the legacy Confluence example belongs to the inventory',
   );
-  assert.equal(sourcePublicPages.length, 44);
-  assert.equal(new Set(sourcePublicPages).size, 44, 'the inventory has no duplicate source routes');
+  assert.equal(sourcePublicPages.length, 47);
+  assert.equal(new Set(sourcePublicPages).size, 47, 'the inventory has no duplicate source routes');
 
   const failures: string[] = [];
   for (const route of sourcePublicPages) {
@@ -264,37 +226,13 @@ await test('the active public-source inventory has paired real EN and RU content
 });
 
 await test('every English-translated route renders without untranslated Russian UI or prose', async (t) => {
-  const output = await mkdtemp(join(tmpdir(), 'bilingual-content-'));
-  t.after(() => rm(output, { recursive: true, force: true }));
-  await buildLearningSite(output);
-
-  const server = createServer((request, response) => {
-    const pathname = new URL(request.url ?? '/', 'http://127.0.0.1').pathname;
-    void serveFile(output, pathname, response).catch(() => response.writeHead(500).end());
-  });
-  await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
-  t.after(() => server.close());
-  const address = server.address();
-  assert.ok(address && typeof address !== 'string');
-  const origin = 'http://127.0.0.1:' + address.port;
-  const browser = await puppeteer.launch({
-    executablePath: await findChrome(),
-    headless: true,
-    args: process.env.CI === 'true' ? ['--no-sandbox'] : [],
-  });
-  t.after(() => browser.close());
-  const page = await browser.newPage();
-  await page.setRequestInterception(true);
-  page.on('request', (request) => {
-    if (request.url().startsWith(origin)) void request.continue().catch(() => undefined);
-    else void request.abort().catch(() => undefined);
-  });
+  const { origin, page } = await openBuiltSitePage(t, 'bilingual-content-');
   const failures: Array<{ route: string; text: string[]; attributes: string[] }> = [];
   const routes = translatedPagePaths(siteRoot);
   assert.equal(
     routes.length,
-    44,
-    'the coverage set includes all 44 English DOM routes, including examples',
+    47,
+    'the coverage set includes all 47 English DOM routes, including examples',
   );
 
   for (const route of routes) {

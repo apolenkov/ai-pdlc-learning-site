@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdtemp, readdir, readFile, rm, stat } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import test, { after, before } from 'node:test';
@@ -10,22 +10,12 @@ import { mountCrumbs } from '../docs/pages/sdlc-development/route-strip/crumbs.t
 import { assertSafeOutputDir, buildLearningSite } from './build-learning-pages.ts';
 import { SITE_FILE_LIST } from './site-file-list.ts';
 import { hasInternalName, publishedTextProblems } from './published-text.ts';
-import { outsideRequests } from './site-requests.ts';
+import { outsideRequests, walk } from './site-requests.ts';
 import { pageOutputPaths, retiredPageRedirects } from './pages-route-manifest.ts';
 import { updateSiteNavigation } from './update-site-navigation.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 let outputDir = '';
-
-const walk = async (directory: string): Promise<string[]> =>
-  (
-    await Promise.all(
-      (await readdir(directory, { withFileTypes: true })).map(async (entry) => {
-        const path = join(directory, entry.name);
-        return entry.isDirectory() ? walk(path) : [path];
-      }),
-    )
-  ).flat();
 
 const sourceFingerprint = async (): Promise<string> => {
   const hash = createHash('sha256');
@@ -256,8 +246,8 @@ await Promise.all([
     assert.deepEqual(
       stages.map((stage) => /<a [^>]*href="([^"]+)"/u.exec(stage)?.[1]),
       [
-        '#intent',
-        '#analysis',
+        '/ai-pdlc-learning-site/en/guides/intent.html',
+        '/ai-pdlc-learning-site/en/guides/index.html',
         '/ai-pdlc-learning-site/en/architecture-maturity-map.html',
         '/ai-pdlc-learning-site/en/implementation-maturity-map.html',
         '/ai-pdlc-learning-site/en/testing-maturity-map.html',
@@ -300,6 +290,30 @@ await Promise.all([
       assert.ok((await stat(target)).isFile(), value);
       if (url.hash)
         assert.ok((await readFile(target, 'utf8')).includes(`id="${url.hash.slice(1)}"`), value);
+    }
+  }),
+
+  test('the landing hero gives audience, start and outcome in three short paragraphs per language', async () => {
+    const expected = {
+      ru: ['аналитиков', 'Начните', 'согласованные требования'],
+      en: ['analysts', 'Start with', 'agreed requirements'],
+      he: ['לאנליסטים', 'התחילו', 'דרישות מוסכמות'],
+    };
+    for (const [locale, keywords] of Object.entries(expected)) {
+      const html = await readFile(join(outputDir, locale, 'index.html'), 'utf8');
+      assert.match(html, /<!-- landing-film: the film of the public landing goes here -->/u);
+      const hero = /<header class="catalog-hero">([\s\S]*?)<\/header>/u.exec(html)?.[1];
+      assert.ok(hero, locale);
+      assert.doesNotMatch(hero, /<a\b/u, locale);
+      const paragraphs = [...hero.matchAll(/<p class="catalog-lede">([\s\S]*?)<\/p>/gu)].map(
+        (match) => match[1]!.replace(/<[^>]+>/gu, '').trim(),
+      );
+      assert.equal(paragraphs.length, 3, locale);
+      for (const paragraph of paragraphs)
+        assert.ok(paragraph.length > 30 && paragraph.length <= 180, `${locale}: ${paragraph}`);
+      const plain = paragraphs.join(' ');
+      for (const keyword of keywords)
+        assert.ok(plain.includes(keyword), `${locale}: the hero names ${keyword}`);
     }
   }),
 

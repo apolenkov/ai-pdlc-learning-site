@@ -1,10 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { build } from 'esbuild';
-import puppeteer from 'puppeteer-core';
-
-import { findChrome } from './find-chrome.ts';
+import { bundleTestScript, launchTestBrowser } from './browser-test-support.ts';
 import { translateHtml } from './i18n/html.ts';
 
 declare global {
@@ -37,28 +34,12 @@ await test('only explicitly marked prompt and template content translates, and C
   );
   assert.match(html, /<code id="literal">Напиши краткий план\.<\/code>/u);
 
-  const runtimeBundle = await build({
-    absWorkingDir: process.cwd(),
-    entryPoints: ['scripts/i18n/runtime-entry.ts'],
-    bundle: true,
-    platform: 'browser',
-    format: 'iife',
-    write: false,
-  });
-  const copyBundle = await build({
-    absWorkingDir: process.cwd(),
-    entryPoints: ['docs/pages/sdlc-development/guides/renderer/copy-buttons.ts'],
-    bundle: true,
-    platform: 'browser',
-    format: 'iife',
-    globalName: 'CourseCopyButtons',
-    write: false,
-  });
-  const browser = await puppeteer.launch({
-    executablePath: await findChrome(),
-    headless: true,
-    args: process.env.CI === 'true' ? ['--no-sandbox'] : [],
-  });
+  const runtimeBundle = await bundleTestScript('scripts/i18n/runtime-entry.ts');
+  const copyBundle = await bundleTestScript(
+    'docs/pages/sdlc-development/guides/renderer/copy-buttons.ts',
+    'CourseCopyButtons',
+  );
+  const browser = await launchTestBrowser();
   t.after(() => browser.close());
   const page = await browser.newPage();
   await page.setContent(
@@ -81,12 +62,12 @@ await test('only explicitly marked prompt and template content translates, and C
       },
     });
   }, dictionary);
-  await page.addScriptTag({ content: runtimeBundle.outputFiles[0]!.text });
+  await page.addScriptTag({ content: runtimeBundle });
   await page.waitForFunction(
     () =>
       document.querySelector('[data-i18n-pre="template"]')?.textContent === 'Write a short plan.',
   );
-  await page.addScriptTag({ content: copyBundle.outputFiles[0]!.text });
+  await page.addScriptTag({ content: copyBundle });
   await page.evaluate(() => window.CourseCopyButtons.mountCopyButtons());
   await page.click('.copy-example');
   await page.waitForFunction(() => window.copiedText === 'Write a short plan.');

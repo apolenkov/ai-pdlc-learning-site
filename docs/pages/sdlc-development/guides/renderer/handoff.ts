@@ -155,6 +155,9 @@ const implementationHandoff = (
     id === 'sdd' ||
     id === '4-team' ||
     id === 'architecture' ||
+    id === 'testing' ||
+    id === 'release' ||
+    id === 'observation' ||
     id === 'delivery' ||
     id === 'i1' ||
     id === 'i2' ||

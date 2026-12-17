@@ -12,7 +12,8 @@ const at = (id: string | null, done: string[] = []) =>
 await test('on a guide the strip names the groups in words, links every step and marks only the current one', () => {
   const html = at('2');
   assert.match(html, /^<nav class="course-route" aria-label="Маршрут курса"/u);
-  for (const word of ['Подготовка', 'Практика', 'Разработка']) assert.ok(html.includes(word), word);
+  for (const word of ['Подготовка', 'Практика', 'Разработка', 'Проверка и выпуск'])
+    assert.ok(html.includes(word), word);
   const links = [...html.matchAll(/<a class="course-route__dot[^"]*" href="([^"]+)"/gu)].map(
     (m) => m[1],
   );
@@ -37,7 +38,7 @@ await test('on a guide the strip names the groups in words, links every step and
   assert.equal(dots.length, steps.length);
   for (const [dot] of dots) {
     const title = dot.match(/ title="([^"]+)"/u)?.[1];
-    assert.match(title ?? '', /^(Подготовка|Практика|Разработка)[\s\S]*·/u);
+    assert.match(title ?? '', /^(Подготовка|Практика|Разработка|Проверка и выпуск)[\s\S]*·/u);
     assert.ok(dot.includes(`aria-label="${title}"`));
   }
   assert.match(
@@ -51,7 +52,7 @@ await test('on a guide the strip names the groups in words, links every step and
     /data-route-id="4-new" class="[^"]*is-traversed/u,
     'the line reaches the second branch without marking its sibling passed',
   );
-  assert.equal([...html.matchAll(/class="course-route__icon /gu)].length, 3);
+  assert.equal([...html.matchAll(/class="course-route__icon /gu)].length, 4);
   assert.doesNotMatch(html, /course-route__bar/u, 'steps show progress');
 });
 
@@ -88,7 +89,7 @@ await test('on the intent course the strip group links lead to the intent course
   const analysis = at('1');
   assert.equal(
     [...analysis.matchAll(/class="course-route__word" href="index\.html#course-map"/gu)].length,
-    3,
+    4,
   );
   assert.doesNotMatch(analysis, /intent\.html#course-map/u);
 });
@@ -177,13 +178,21 @@ await test('mobile route names the current step and links its actual neighbours,
     ['2', 's2-review.html', 's1-git.html', 's3-openspec.html'],
     ['0', 'p1-zachem.html', null, 'p2-git.html'],
     ['4-legacy', 's4b-legacy.html', 's4-product.html', 'a1-architecture.html'],
-    ['delivery', 'd1-delivery.html', 'a1-architecture.html', null],
+    ['delivery', 'd1-delivery.html', 'a1-architecture.html', 't1-testing.html'],
+    ['testing', 't1-testing.html', 'd1-delivery.html', 'r1-release.html'],
+    ['release', 'r1-release.html', 't1-testing.html', 'o1-observation.html'],
+    ['observation', 'o1-observation.html', 'r1-release.html', null],
   ]) {
     const compact = at(id!).split('<div class="course-route__compact">')[1]!;
     assert.ok(compact, 'a narrow viewport has a route control');
     assert.ok(compact.includes(`href="${current}"`));
     assert.doesNotMatch(compact, /из \d/u);
-    assert.match(compact, id === '0' ? /course-route__prep[^]*?<svg/u : /course-route__number/u);
+    assert.match(
+      compact,
+      id === '0' || id === 'testing' || id === 'release' || id === 'observation'
+        ? /course-route__prep[^]*?<svg/u
+        : /course-route__number/u,
+    );
     if (id === '0') assert.match(compact, /Подготовка\u00a0· Зачем меняем процесс/u);
     const arrows = [...compact.matchAll(/class="course-route__arrow" href="([^"]+)"/gu)].map(
       (m) => m[1],

@@ -1,31 +1,24 @@
 import assert from 'node:assert/strict';
 
+import {
+  assertLessonFrame,
+  lessonParts,
+  section,
+  type GuideShape,
+} from './lesson-contract-common.ts';
+
 export const designFile = 'openspec/changes/limit-credit-amount/design.md';
 export const checkLine =
   'Проверка: 10 000 и 100 000 000 ₽ считаются; 9 999 и 100 000 001 ₽ дают ошибку и «—».';
 export const revisitLine = 'Пересмотреть, если:';
-
-export type GuideShape = {
-  summary: string;
-  output: string;
-  check: string[];
-  checkAnswer?: string;
-  steps: {
-    example?: { content: string; label: string };
-    examples?: { content: string; label: string }[];
-    actions: string[];
-  }[];
-};
-const section = (content: string, title: string): string => {
-  const marker = `## ${title}\n`;
-  const start = content.indexOf(marker);
-  assert.ok(start >= 0, `section ${title} is present`);
-  const bodyStart = start + marker.length;
-  const nextSection = content.indexOf('\n## ', bodyStart);
-  const nextAdr = content.indexOf('\n### ', bodyStart);
-  const ends = [nextSection, nextAdr].filter((index) => index >= 0);
-  return content.slice(bodyStart, ends.length ? Math.min(...ends) : content.length);
-};
+const designHeadings = [
+  'Context',
+  'Goals / Non-Goals',
+  'Decisions',
+  'Risks / Trade-offs',
+  'Migration Plan',
+  'Open Questions',
+];
 
 const assertComparison = (content: string, labels: string[]): void => {
   const decisions = section(content, 'Decisions');
@@ -42,14 +35,7 @@ const assertComparison = (content: string, labels: string[]): void => {
 };
 
 const assertDesignLines = (content: string, template: boolean): void => {
-  for (const heading of [
-    'Context',
-    'Goals / Non-Goals',
-    'Decisions',
-    'Risks / Trade-offs',
-    'Migration Plan',
-    'Open Questions',
-  ])
+  for (const heading of designHeadings)
     assert.match(content, new RegExp(`^## ${heading}$`, 'mu'), `OpenSpec section ${heading}`);
   assert.ok(
     content.includes('Требование: intent-2-credit-limit.md; изменение: proposal.md.'),
@@ -143,9 +129,7 @@ const assertTemplate = (content: string): void => {
 };
 
 const assertSelfCheckEvidence = (guide: GuideShape): void => {
-  const step = guide.steps[0]!;
-  const example = step.example!.content;
-  const template = step.examples![0]!.content;
+  const { example, template } = lessonParts(guide);
   assert.equal(guide.check.length, 5, 'five self-check items');
   const asks = guide.check.join('\n');
   // Every question is answered by lines present in both the example and the template.
@@ -171,28 +155,16 @@ const assertSelfCheckEvidence = (guide: GuideShape): void => {
     for (const content of [example, template]) assert.ok(content.includes(revisitLine));
   if (/Сохранены разделы/u.test(asks))
     for (const content of [example, template])
-      for (const heading of [
-        'Context',
-        'Goals / Non-Goals',
-        'Decisions',
-        'Risks / Trade-offs',
-        'Migration Plan',
-        'Open Questions',
-      ])
+      for (const heading of designHeadings)
         assert.match(content, new RegExp(`^## ${heading}$`, 'mu'));
 };
 
 export const checkLessonParts = (guide: GuideShape): void => {
-  assert.ok(guide.summary.trim(), 'goal: summary is present');
-  assert.ok(guide.output.includes(designFile), 'result: concrete file name is named');
-  assert.equal(guide.steps.length, 1, 'lesson has one route step and one learning step');
+  assertLessonFrame(guide, { resultFile: designFile, checkItems: 5 });
   const step = guide.steps[0]!;
-  assert.ok(step.example, 'example: the design.md example is present');
-  assert.match(step.example.label, /Пример/u);
-  assertExample(step.example.content);
-  assert.ok(step.examples?.length, 'task: the ready template is present');
-  assert.match(step.examples[0]!.content, /^# Design: limit-credit-amount$/mu);
-  assertTemplate(step.examples[0]!.content);
+  assertExample(step.example!.content);
+  assert.match(step.examples![0]!.content, /^# Design: limit-credit-amount$/mu);
+  assertTemplate(step.examples![0]!.content);
   assertSelfCheckEvidence(guide);
   assert.ok(
     step.actions.some((action) =>

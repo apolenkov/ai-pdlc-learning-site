@@ -33,7 +33,7 @@ export function courseFilmBase(page: string, media: string): string {
   return `${path.startsWith('.') ? '' : './'}${path}/`;
 }
 
-export function courseFilmPlayer(film: CourseFilm, base: string): PilotFilm {
+function courseFilmPlayer(film: CourseFilm, base: string): PilotFilm {
   const edition = (voice: Voice) => {
     const { captions } = film.editions[voice];
     return {

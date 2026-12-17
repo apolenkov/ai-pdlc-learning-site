@@ -5,12 +5,13 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { mediaUrl } from './media-release.ts';
+import type { VideoDeliveryDeps } from './video-delivery-deps.ts';
 
 /** Path of the landing video CD manifest relative to the CD root. */
 export const LANDING_MANIFEST_PATH = 'docs/pages/sdlc-development/landing-video-manifest.json';
 
 /** CD manifest entry the pins are built from. */
-export interface LandingSource {
+interface LandingSource {
   file: string;
   url: string;
   master?: { file: string; url: string; version?: true };
@@ -19,16 +20,9 @@ export interface LandingSource {
 }
 
 /** External landing pin build operations are stubbed in tests. */
-export interface LandingDeps {
-  /** LR root: local renders live here. */
-  root: string;
+export interface LandingDeps extends VideoDeliveryDeps {
   /** CD root: `landing-video-manifest.json` lives here. */
   cdRoot: string;
-  dry: boolean;
-  sha: (path: string) => string;
-  size: (path: string) => number;
-  duration: (path: string) => number;
-  write: (path: string, text: string) => void;
 }
 
 /** Computed pins of one landing video and the changed flag of its entry. */
@@ -50,7 +44,7 @@ export interface LandingRow {
   changed: boolean;
 }
 
-export interface LandingEntry {
+interface LandingEntry {
   key: string;
   film: string;
   source: LandingSource;
@@ -106,14 +100,14 @@ const readSource = (
  * Local web render candidates: explicit `webFile` of the entry, otherwise `<video>-720p.mp4` (wins
  * with two files) and the accepted URL tail.
  */
-export const landingRenderCandidates = (film: string, source: LandingSource): readonly string[] => {
+const landingRenderCandidates = (film: string, source: LandingSource): readonly string[] => {
   if (source.webFile !== undefined) return [source.webFile];
   const accepted = fileNameFromUrl(film, source.url);
   return accepted === `${film}-720p.mp4` ? [accepted] : [`${film}-720p.mp4`, accepted];
 };
 
 /** First existing local render; the error lists the names checked. */
-export const pickLandingRender = (
+const pickLandingRender = (
   film: string,
   source: LandingSource,
   exists: (name: string) => boolean,
@@ -137,7 +131,7 @@ export const parseLandingMode = (
 };
 
 /** Reads and validates the CD manifest; entry order is preserved. */
-export const readLandingManifest = (cdRoot: string): readonly LandingEntry[] => {
+const readLandingManifest = (cdRoot: string): readonly LandingEntry[] => {
   const path = join(cdRoot, LANDING_MANIFEST_PATH);
   const raw: unknown = JSON.parse(readFileSync(path, 'utf8'));
   if (!isRecord(raw)) throw new Error(`CD: invalid landing manifest ${path}`);

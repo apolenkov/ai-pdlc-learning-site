@@ -7,65 +7,21 @@ import { test } from 'node:test';
 
 import { assertSourcesRestored, missingSources } from '../video/sources-restored.ts';
 import { fetchSources } from './fetch-guide-video.ts';
-import { formatSourcesManifest, packFilmSources } from './pack-film-sources.ts';
+import { packFilmSources } from './pack-film-sources.ts';
 import { sha256 } from './video-manifest.ts';
-import type { SourcesManifest } from './video-manifest.ts';
-
-const FILM = 'block-i1';
-const assetsOf = (root: string): string => resolve(root, 'video', FILM, 'film/assets');
-const manifestOf = (root: string): string => resolve(root, 'video', FILM, 'sources-manifest.json');
-const filmOf = (root: string): string => resolve(root, 'video', FILM);
-const backupOf = (root: string, path: string, bytes: Buffer): string =>
-  `${resolve(assetsOf(root), path)}.local-${sha256(bytes).slice(0, 12)}`;
-
-const tarEntries = (archive: string): string[] => {
-  const listed = spawnSync('tar', ['-tf', archive], { encoding: 'utf8' });
-  assert.equal(listed.status, 0, listed.stderr);
-  return listed.stdout.split('\n').filter(Boolean).sort();
-};
-
-const manifestFor = (
-  files: SourcesManifest['files'],
-  excluded: SourcesManifest['excluded'] = [],
-): SourcesManifest => {
-  const digest = sha256(Buffer.from('archive'));
-  return {
-    file: `${FILM}-sources.tar`,
-    sha256: digest,
-    size: 1,
-    url: `https://example.invalid/${digest.slice(0, 12)}`,
-    version: digest.slice(0, 12),
-    files,
-    excluded,
-  };
-};
-
-const writeManifest = async (root: string, manifest: SourcesManifest): Promise<void> => {
-  await mkdir(filmOf(root), { recursive: true });
-  await writeFile(manifestOf(root), formatSourcesManifest(manifest));
-};
-
-const makeFilm = async (): Promise<string> => {
-  const root = await mkdtemp(resolve(tmpdir(), 'pack-film-sources-'));
-  const assets = assetsOf(root);
-  await mkdir(resolve(assets, 'vo/raw'), { recursive: true });
-  await writeFile(resolve(assets, 'vo/raw/block-1.mp3'), Buffer.from('first take'));
-  await writeFile(resolve(assets, 'vo/block-2.mp3'), Buffer.from('second take'));
-  await writeFile(resolve(assets, 'vo/block-2.alignment.json'), '{}');
-  await writeFile(resolve(assets, 'vo/.hidden.mp3'), 'hidden');
-  await writeFile(resolve(assets, 'vo/block-2.mp3.local-0123456789ab'), 'backup');
-  return root;
-};
-
-const cleanup = async (root: string): Promise<void> => {
-  await rm(root, { recursive: true, force: true });
-};
-
-const downloadLocal =
-  (archive: string) =>
-  async (_url: string, part: string): Promise<void> => {
-    await copyFile(archive, part);
-  };
+import {
+  fetchWithoutDownload,
+  FILM,
+  assetsOf,
+  backupOf,
+  cleanup,
+  downloadLocal,
+  makeFilm,
+  manifestFor,
+  manifestOf,
+  tarEntries,
+  writeManifest,
+} from './video-sources-test-support.ts';
 
 await test('pack, then fetchSources restores the same bytes', async () => {
   const root = await makeFilm();
@@ -215,15 +171,7 @@ await test('fetchSources retires stale request ids on the present fast path', as
     await packFilmSources(root, FILM);
     const stale = Buffer.from('stale fast-path');
     await writeFile(resolve(assetsOf(root), 'block-3.request-id'), stale);
-    let downloads = 0;
-    const result = await fetchSources(
-      root,
-      () => {
-        downloads += 1;
-        return Promise.reject(new Error('download must not run'));
-      },
-      FILM,
-    );
+    const { result, downloads } = await fetchWithoutDownload(root);
     assert.equal(result, 'present');
     assert.equal(downloads, 0);
     assert.deepEqual(await readFile(backupOf(root, 'block-3.request-id', stale)), stale);
@@ -292,15 +240,7 @@ await test('an existing different .local backup skips and preserves both files',
     const backup = backupOf(root, 'block-3.request-id', stale);
     await writeFile(stalePath, stale);
     await writeFile(backup, existing);
-    let downloads = 0;
-    const result = await fetchSources(
-      root,
-      () => {
-        downloads += 1;
-        return Promise.reject(new Error('download must not run'));
-      },
-      FILM,
-    );
+    const { result, downloads } = await fetchWithoutDownload(root);
     assert.equal(result, 'skipped');
     assert.equal(downloads, 0);
     assert.deepEqual(await readFile(stalePath), stale);

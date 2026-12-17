@@ -49,6 +49,7 @@ html:has(body[data-stage]) { --site-nav-reserve: 154px; }
 .course-route__group--practice .course-route__word { color: var(--course-blue); }
 /* Text-only amber: 5.3:1 on amber tints; the fill token stays for icons and fills. */
 .course-route__group--after .course-route__word { color: var(--course-amber-text); }
+.course-route__group--check .course-route__word { color: var(--course-green); }
 .course-route__steps { display: flex; align-items: center; }
 .course-route__step { position: relative; display: flex; justify-content: center; }
 .course-route__step + .course-route__step::before {
@@ -154,6 +155,7 @@ html.has-course-route [data-global-nav].is-route-menu-hidden:not(:focus-within) 
 .course-route__icon--prep { width: 34px; height: 22px; }
 .course-route__icon--practice { color: var(--course-blue); }
 .course-route__icon--after { color: var(--course-amber-text); }
+.course-route__icon--check { color: var(--course-green); }
 .course-route__icon svg { display: block; width: 100%; height: 100%; }
 .course-map__group h3 .course-route__icon { vertical-align: middle; margin-right: var(--course-space-2); }
 .course-route__range { display: none; }

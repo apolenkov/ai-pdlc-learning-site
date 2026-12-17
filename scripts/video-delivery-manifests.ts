@@ -10,10 +10,11 @@ import { fileURLToPath } from 'node:url';
 
 import { mediaUrl } from './media-release.ts';
 import { buildLandingRows, formatLandingPlan, parseLandingMode } from './video-delivery-landing.ts';
+import type { VideoDeliveryDeps } from './video-delivery-deps.ts';
 import { pickWebRender } from './video-delivery-render-name.ts';
 
 /** Course videos this script handles delivery for; landing-* pins live in CD. */
-export const FILMS = [
+const FILMS = [
   'block-0',
   'block-sdd',
   'block-r1',
@@ -29,20 +30,13 @@ export const FILMS = [
 ] as const;
 
 // film manifest: for 0a it is the player file (that is how FILM_MANIFESTS works)
-export const manifestPath = (film: string): string =>
+const manifestPath = (film: string): string =>
   film === 'block-0a'
     ? 'docs/pages/sdlc-development/guides/assets/video/video-manifest.json'
     : `video/${film}/video-manifest.json`;
 
 /** External build operations of one manifest are stubbed in tests. */
-export interface FilmManifestDeps {
-  root: string;
-  dry: boolean;
-  sha: (path: string) => string;
-  size: (path: string) => number;
-  duration: (path: string) => number;
-  write: (path: string, text: string) => void;
-}
+export type FilmManifestDeps = VideoDeliveryDeps;
 
 /** Manifest fields involved in the build; the rest are recomputed. */
 interface SourceManifest {

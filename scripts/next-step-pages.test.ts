@@ -152,7 +152,7 @@ const contentHtml = (path: string): string => {
 const normalized = (value: string): string => value.replace(/\s+/gu, ' ').trim();
 
 await test('every content page on three languages has a map return and a next step', () => {
-  assert.equal(contentPages.length, 44, 'the public content inventory has 44 pages');
+  assert.equal(contentPages.length, 47, 'the public content inventory has 47 pages');
   assert.equal(NEXT_STEP_PAGE_PATHS.length, 17, 'seventeen example and reference targets');
   assert.equal(NAVIGATION_EXCEPTIONS.size, 2, 'only two service pages keep an explicit reason');
   for (const [page, reason] of NAVIGATION_EXCEPTIONS) assert.ok(reason.trim().length > 0, page);
@@ -161,17 +161,30 @@ await test('every content page on three languages has a map return and a next st
       assertPageNavigation(locale, page, contentHtml(`${locale}/${page}`));
 });
 
-await test('the first page names every destination once', () => {
+await test('the first page repeats only the two course starts', () => {
   for (const locale of LOCALES) {
     const html = contentHtml(`${locale}/index.html`);
     const main = /<main\b[^>]*>([\s\S]*?)<\/main>/u.exec(html)?.[1] ?? '';
     const targets = anchorsIn(main).flatMap((link) => (link.href ? [link.href] : []));
     assert.ok(targets.length > 10, `${locale}: the first page links are read`);
+    // The stage track opens both courses; their cards below describe the same two starts.
     assert.deepEqual(
       targets.filter((target, index) => targets.indexOf(target) !== index),
-      [],
+      ['./guides/intent.html', './guides/index.html'],
       `${locale}: repeated links on the first page`,
     );
+    const track = /<ol class="route-track"[\s\S]*?<\/ol>/u.exec(main)?.[0] ?? '';
+    const trackTargets = anchorsIn(track).flatMap((link) => (link.href ? [link.href] : []));
+    assert.equal(
+      new Set(trackTargets).size,
+      trackTargets.length,
+      `${locale}: repeats in the track`,
+    );
+    assert.ok(
+      trackTargets.includes('./guides/intent.html'),
+      `${locale}: the track opens course 01`,
+    );
+    assert.ok(trackTargets.includes('./guides/index.html'), `${locale}: the track opens course 02`);
   }
 });
 
