@@ -54,7 +54,7 @@
   "другое: старый кэш": "other: old cache",
   "журнал событий": "event log",
   "запись наблюдения в папке изменения: результат из замысла, мера, источник, значение до, цель, что увидели, решение и новый замысел.": "an observation record in the change folder: outcome from the intent, measure, source, baseline value, target, what was observed, decision, and new intent.",
-  "и сошлитесь в нём на": "and refer in it to",
+  "и сошлитесь на": "and refer in it to",
   "измерение сервиса, снятое во время работы; по документации OpenTelemetry у него есть имя, вид и единица.": "a measurement of a service captured at runtime; according to OpenTelemetry documentation it has a name, kind, and unit.",
   "«Наблюдение за результатом» — короткий урок после решения о выпуске: запись наблюдения в observation.md, результат из замысла, мера, значение до, цель, что увидели, другое объяснение, решение и новый замысел.": "“Observing the outcome” — a short lesson after the release decision: an observation record in observation.md, outcome from the intent, measure, baseline value, target, what was observed, another explanation, decision, and new intent.",
   "из урока 06 с решением «продолжить выпуск» или «остановить и вернуться» и замысел «Лимит суммы из системы банка» (": "from lesson 06 with the decision “continue the release” or “stop and go back” and the intent “Amount limit from the bank system” (",
