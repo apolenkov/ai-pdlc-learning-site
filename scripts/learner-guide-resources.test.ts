@@ -221,6 +221,7 @@ await test('each guide reference card keeps one canonical resource link and one 
     '4-legacy',
     '4-new',
     '4-team',
+    'architecture',
     'delivery',
     'sdd',
   ];

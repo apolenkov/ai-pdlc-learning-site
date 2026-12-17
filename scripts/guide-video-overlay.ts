@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import names from '../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import route from '../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
-import { routeLabel } from '../docs/pages/sdlc-development/guides/renderer/common.ts';
+import { groupWord, routeLabel } from '../docs/pages/sdlc-development/guides/renderer/common.ts';
+import { routeTextFor } from '../docs/pages/sdlc-development/route-strip/locale.ts';
 import { escapeHtml } from './site-navigation-contract.ts';
 
 const englishTitles: Record<string, string> = {
@@ -16,6 +17,7 @@ const englishTitles: Record<string, string> = {
   '3-star': 'Product Context',
   '4-new': 'Starting Requirements for a New Product',
   '4-legacy': 'Documenting an Existing Product',
+  architecture: 'Architecture and Design',
   delivery: 'Development Workshop',
   i1: 'Problem and Outcome',
   i2: 'Boundaries and Questions',
@@ -26,12 +28,13 @@ const englishRouteLabel = (step: {
   id: string;
   number: string;
   title: string;
+  group?: string;
   course?: string;
 }): string => {
   const title = englishTitles[step.id] ?? step.id;
   return step.course === 'intent'
     ? `Intent and Planning · Step ${step.number} · ${title}`
-    : `${step.number ? `Step ${step.number}` : 'Preparation'} · ${title}`;
+    : `${step.number ? `Step ${step.number}` : routeTextFor(groupWord(step.group), 'en')} · ${title}`;
 };
 
 const routeLabelForLocale = (

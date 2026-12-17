@@ -5,9 +5,27 @@
 // Voiceover: block 0m of the storyboard (assets/vo/scene-0m.*); timings from voiceover alignment. Result: compositions/scene-0m.html.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const here = dirname(fileURLToPath(import.meta.url));
+const root = resolve(here, '..');
+const commonPath = [
+  process.env.COURSE_NAMES
+    ? resolve(dirname(resolve(process.env.COURSE_NAMES)), 'guides/renderer/common.ts')
+    : '',
+  resolve(here, '../../../docs/pages/sdlc-development/guides/renderer/common.ts'),
+  resolve(here, '../../../../docs/pages/sdlc-development/guides/renderer/common.ts'),
+].find((path) => path && existsSync(path));
+if (!commonPath) throw new Error('Не найден общий модуль подписей маршрута');
+const commonModule: unknown = await import(pathToFileURL(commonPath).href);
+const groupWordValue: unknown =
+  commonModule && typeof commonModule === 'object'
+    ? Reflect.get(commonModule, 'groupWord')
+    : undefined;
+if (typeof groupWordValue !== 'function')
+  throw new Error('В общем модуле маршрута нет функции groupWord');
+const groupWord = (group?: string): string =>
+  String(Reflect.apply(groupWordValue, commonModule, [group]));
 const loadNames = (): Names =>
   JSON.parse(
     readFileSync(
@@ -47,6 +65,7 @@ export const GOALS: Record<string, [string, string]> = {
   '3-star': ['Согласованное изменение в общем хранилище продукта', 'Вы'],
   '4-new': ['Первое принятое изменение для нового продукта', 'Вы'],
   '4-legacy': ['Старые документы становятся проверяемыми требованиями', 'Вы'],
+  architecture: ['Одно архитектурное решение в design.md: варианты, критерии и проверка', 'Вы'],
   delivery: ['Как по согласованным требованиям пишут код', 'Вы'],
   dark: ['Поймёте, куда ведёт процесс и почему проверка остаётся за людьми', 'Вы'],
 };
@@ -58,7 +77,7 @@ export const stops = (cn = loadNames(), route = loadRoute()) => {
   const mk = (r: Step) => ({
     id: r.id,
     num: r.number,
-    code: r.number ? `Шаг ${r.number}` : 'Подготовка',
+    code: r.number ? `Шаг ${r.number}` : groupWord(r.group),
     title: flat(r.title),
     label: flat(r.title),
     group: r.group,

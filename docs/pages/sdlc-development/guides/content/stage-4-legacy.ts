@@ -33,7 +33,7 @@ export const stage: LearnerGuide = {
     'Кто сверяет сценарии в\u00a0tasks.md, кто независимо проверяет черновик моделью и\u00a0кто ставит одобрение и\u00a0комментарии? Когда нужен архитектор?',
     'Как следующее пожелание становится новым изменением поверх главной спецификации?',
   ],
-  next: 'delivery',
+  next: 'architecture',
   steps: [
     ...currentStateSteps,
     ...sourceCopySteps,

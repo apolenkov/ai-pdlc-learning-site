@@ -26,7 +26,7 @@ const states = (current: string | null, done: string[] = []) =>
 await test('the route keeps preparation unnumbered and follows steps 1–7 with both branches of step 6', () => {
   assert.deepEqual(
     steps.map((step) => step.code),
-    ['П1', 'П2', 'П3', 'П4', 'С1', 'С2', 'С3', 'С4-команда', 'С5', 'С4а', 'С4б', 'Д1'],
+    ['П1', 'П2', 'П3', 'П4', 'С1', 'С2', 'С3', 'С4-команда', 'С5', 'С4а', 'С4б', 'А1', 'Д1'],
   );
   assert.deepEqual(
     steps.filter((step) => step.branchOf).map((step) => [step.code, step.branchOf]),
@@ -40,7 +40,7 @@ await test('the route keeps preparation unnumbered and follows steps 1–7 with 
   assert.deepEqual(GROUP_WORDS, { prep: 'Подготовка', practice: 'Практика', after: 'Разработка' });
   assert.deepEqual(
     steps.map((step) => step.number),
-    ['', '', '', '', '1', '2', '3', '4', '5', '6а', '6б', '7'],
+    ['', '', '', '', '1', '2', '3', '4', '5', '6а', '6б', '', '7'],
   );
   assert.equal(routeTotal(steps), 7);
   assert.equal(routeTotal(steps.filter((step) => !step.number)), 0);
@@ -67,6 +67,7 @@ await test('everything before the current step is passed, the rest is ahead', ()
       'ahead',
       'ahead',
       'ahead',
+      'ahead',
     ],
   );
   assert.equal(routeState(steps, '2', new Set()).group, 'practice');
@@ -77,8 +78,8 @@ await test('on a branch page step 5 is passed, the branch is current and the oth
   assert.equal(state.states['3-star'], 'passed');
   assert.equal(state.states['4-new'], 'current');
   assert.equal(state.states['4-legacy'], 'ahead');
-  // left: 6a (current) + 6b + 7
-  assert.equal(state.leftSeconds, 180);
+  // left: 6a (current) + 6b + unnumbered architecture + 7
+  assert.equal(state.leftSeconds, 240);
 });
 
 await test('a step with its self-check marked is passed even ahead of the current one', () => {
@@ -93,11 +94,11 @@ await test('on the map nothing is current; a film without a manifest never enter
   assert.ok(Object.values(state.states).every((value) => value === 'ahead'));
   assert.equal(state.group, null);
   assert.equal(state.passedSeconds, 0);
-  assert.equal(state.leftSeconds, 600);
+  assert.equal(state.leftSeconds, 660);
   const at2 = routeState(steps, '2', new Set());
   // All three preparation films and step 1 are passed by position.
   assert.equal(at2.passedSeconds, 240);
-  assert.equal(at2.leftSeconds, 360);
+  assert.equal(at2.leftSeconds, 420);
 });
 
 await test('minutes round up to a whole minute', () => {
@@ -111,9 +112,9 @@ await test('on step 7 both branches look passed, but only a branch with its self
   assert.equal(bare.states['4-new'], 'passed');
   assert.equal(bare.states['4-legacy'], 'passed');
   // Preparation and steps 1–5 except step 3 (no manifest) = 7 × 60; unmarked branches count nowhere.
-  assert.equal(bare.passedSeconds, 420);
+  assert.equal(bare.passedSeconds, 480);
   assert.equal(bare.leftSeconds, 60);
-  assert.equal(routeState(steps, 'delivery', new Set(['4-legacy'])).passedSeconds, 480);
+  assert.equal(routeState(steps, 'delivery', new Set(['4-legacy'])).passedSeconds, 540);
 });
 
 await test('all preparation parts are regular unnumbered entries whose minutes follow position', () => {

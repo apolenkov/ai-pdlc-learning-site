@@ -24,7 +24,7 @@ await test('the delivery practicum renders seven role-led steps after step 5 and
   const rail = renderStrip(STEPS, routeState(STEPS, 'delivery', new Set()), 'delivery');
   assert.match(
     rail,
-    /course-route__edge--prev" href="s4-product\.html"/u,
+    /course-route__edge--prev" href="a1-architecture\.html"/u,
     'the practicum leads back past the branch fork to step 5',
   );
   assert.match(

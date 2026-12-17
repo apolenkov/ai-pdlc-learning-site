@@ -110,6 +110,16 @@
     "branchOf": "6"
   },
   {
+    "id": "architecture",
+    "code": "А1",
+    "number": "",
+    "group": "after",
+    "title": "Архитектура и дизайн",
+    "href": "a1-architecture.html",
+    "seconds": null,
+    "branchOf": null
+  },
+  {
     "id": "delivery",
     "code": "Д1",
     "number": "7",

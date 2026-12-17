@@ -218,7 +218,11 @@ await test('maturity maps label nearby practice honestly and name stages without
   };
   assert.match(
     page('architecture-maturity-map.html'),
-    /href="\.\/guides\/s3-openspec\.html">Близкая практика: этап 02, анализ требований →<\/a>[\s\S]*<p class="stage-maturity__note">Своего урока у этапа пока нет\.<\/p>/u,
+    /href="\.\/guides\/a1-architecture\.html">Практика: архитектура и дизайн →<\/a>/u,
+  );
+  assert.doesNotMatch(
+    page('architecture-maturity-map.html'),
+    /stage-maturity__note|guides\/s3-openspec\.html/u,
   );
   assert.match(
     page('implementation-maturity-map.html'),

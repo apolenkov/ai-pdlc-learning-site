@@ -8,6 +8,8 @@
   "Назад": "Back",
   "Далее": "Next",
   "Продолжить": "Continue",
+  "← 5 · Контекст продукта": "← 5 · Product context",
+  "7 · Практика разработки по согласованным требованиям →": "7 · Development practice against agreed requirements →",
   "Шаги": "Steps",
   "Шаг": "Step",
   "Финальная самопроверка": "Final self-check",
@@ -113,5 +115,10 @@
   "Схема с прокруткой при узком окне": "Diagram scrolls horizontally in a narrow window",
   "Откроется в новой вкладке": "Opens in a new tab",
   "К началу: карта этапов →": "To the start: stage map →",
-  "К карте PDLC →": "To the PDLC map →"
+  "К карте PDLC →": "To the PDLC map →",
+  "Разработка · Архитектура и дизайн": "Development · Architecture and design",
+  "Разработка": "Development",
+  "Разработка · Архитектура и дизайн →": "Development · Architecture and design →",
+  "← Разработка · Архитектура и дизайн": "← Development · Architecture and design",
+  "→ Разработка · Архитектура и дизайн": "→ Development · Architecture and design"
 }

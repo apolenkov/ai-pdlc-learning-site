@@ -81,6 +81,7 @@ const CATALOGS_BY_PAGE: Readonly<Record<string, readonly string[]>> = {
   'guides/s4b-legacy.html': ['practice-s4b-legacy-*', 'shared-ui'],
   'guides/s4-team.html': ['practice-s4-team-*', 'shared-ui'],
   'guides/d1-delivery.html': ['practice-d1-delivery-*', 'shared-ui'],
+  'guides/a1-architecture.html': ['practice-a1-architecture-*', 'shared-ui'],
 };
 const CATALOG_DIRECTORY = 'scripts/i18n/catalogs';
 const publicLocalesForPage = (

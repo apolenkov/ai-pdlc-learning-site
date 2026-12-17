@@ -3,19 +3,32 @@ import type { GuideId, LearnerStep } from '../../../../../scripts/learner-guide-
 
 export const INTENT_COURSE_TITLE = 'Намерение и\u00a0план';
 
+export type RouteGroup = 'prep' | 'practice' | 'after';
+export const GROUP_WORDS: Record<RouteGroup, string> = {
+  prep: 'Подготовка',
+  practice: 'Практика',
+  after: 'Разработка',
+};
+
+/** Group word for an unnumbered step; preparation is the legacy default without a group. */
+export const groupWord = (group?: string): string =>
+  group === 'prep' || group === 'practice' || group === 'after'
+    ? GROUP_WORDS[group]
+    : GROUP_WORDS.prep;
+
 /** Steps of the intent course always carry the course name; every other step renders as before. */
 export const routeLabel = (
-  step: { number: string; title: string; course?: string },
+  step: { number: string; title: string; course?: string; group?: string },
   short = false,
 ): string => {
   if (step.course === 'intent' && step.number)
     return `${INTENT_COURSE_TITLE}\u00a0· Шаг\u00a0${step.number}\u00a0· ${step.title}`;
-  return `${step.number ? `${short ? '' : 'Шаг\u00a0'}${step.number}` : 'Подготовка'}\u00a0· ${step.title}`;
+  return `${step.number ? `${short ? '' : 'Шаг\u00a0'}${step.number}` : groupWord(step.group)}\u00a0· ${step.title}`;
 };
 // Textual reference to a course step: number + name in guillemets, e.g. `2 "Check and agree"`.
 // The case of "step" comes from the preposition in the sentence; navigation keeps routeLabel.
-export const stepRefLabel = (step: { number: string; title: string }): string =>
-  `${step.number ? step.number : 'Подготовка'}\u00a0«${step.title}»`;
+export const stepRefLabel = (step: { number: string; title: string; group?: string }): string =>
+  `${step.number ? step.number : groupWord(step.group)}\u00a0«${step.title}»`;
 
 export const modelIcon = `<svg class="model-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8V4H9M2 12v4m20-4v4"/><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M8 13v2m8-2v2m-7 2h6"/></svg>`;
 export const list = (items: readonly string[]) =>

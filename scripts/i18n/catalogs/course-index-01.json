@@ -110,5 +110,8 @@
   "Аналитикам нового продукта": "Analysts working on a new product",
   "6б": "6b",
   "Описываем действующий продукт": "Documenting an Existing Product",
-  "Требования действующего продукта в Git": "Existing product requirements in Git"
+  "Требования действующего продукта в Git": "Existing product requirements in Git",
+  "Одно архитектурное решение в design.md: два варианта, критерии, последствия и проверка": "One architectural decision in design.md: two options, criteria, consequences, and a check",
+  "Аналитикам, техлидам и архитекторам после шага 5 или 6 курса анализа": "Analysts, tech leads, and architects after course step 5 or 6",
+  "6б · Описываем действующий продукт": "6b · Documenting an Existing Product"
 }

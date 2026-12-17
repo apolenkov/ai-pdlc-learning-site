@@ -40,6 +40,7 @@ await test('the finale lists every number, the film minutes and a link back to t
     '5',
     '6а',
     '6б',
+    'Разработка',
     '7',
   ]);
   assert.doesNotMatch(html, />П\d/u);

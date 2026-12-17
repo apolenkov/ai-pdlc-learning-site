@@ -20,6 +20,7 @@ declare global {
 }
 
 const ROUTES = [
+  'guides/a1-architecture.html',
   'guides/d1-delivery.html',
   'guides/s4-product.html',
   'guides/s4a-new.html',

@@ -23,9 +23,8 @@ const stageMaps: readonly StagePage[] = [
   {
     path: 'architecture-maturity-map.html',
     stage: architecture,
-    coursePath: './guides/s3-openspec.html',
-    courseLabel: 'Близкая практика: этап 02, анализ требований →',
-    lessonNote: noOwnLesson,
+    coursePath: './guides/a1-architecture.html',
+    courseLabel: 'Практика: архитектура и дизайн →',
   },
   {
     path: 'implementation-maturity-map.html',

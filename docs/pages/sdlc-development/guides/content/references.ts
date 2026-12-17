@@ -37,6 +37,14 @@ export const guideReferences: GuideContent['guideReferences'] = {
       'reference',
     ],
   ],
+  architecture: [
+    ['Корпоративные ресурсы курса', '../corporate-resources.html', 'resources'],
+    [
+      'OpenSpec: схема spec-driven и design.md',
+      'https://openspec.dev/docs/schemas/spec-driven',
+      'reference',
+    ],
+  ],
   delivery: [
     ['Корпоративные ресурсы курса', '../corporate-resources.html#kilo-vscode', 'resources'],
     ['Передача из шага\u00a05\u00a0«Контекст продукта»', 's4-product.html', 'reference'],

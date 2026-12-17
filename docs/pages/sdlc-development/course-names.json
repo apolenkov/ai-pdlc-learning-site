@@ -56,6 +56,12 @@
       "number": "5"
     },
     {
+      "id": "architecture",
+      "code": "А1",
+      "group": "after",
+      "number": ""
+    },
+    {
       "id": "delivery",
       "code": "Д1",
       "group": "after",
@@ -135,6 +141,16 @@
       "oldFile": "stage-3.html",
       "goal": "перенести принятые требования шага 2 в изменение OpenSpec без потери сценариев и добавить срок в годах",
       "audience": "Аналитикам после согласования требований; техлидам как проверяющим"
+    },
+    "architecture": {
+      "title": "Архитектура и дизайн",
+      "short": "Архитектура и дизайн",
+      "gain": "Одно архитектурное решение в design.md: два варианта, критерии, последствия и проверка",
+      "needs": "VS Code, OpenSpec CLI, Markdown",
+      "file": "a1-architecture.html",
+      "oldFile": "a1-architecture.html",
+      "goal": "записать одно архитектурное решение для limit-credit-amount в формате ADR и design.md OpenSpec",
+      "audience": "Аналитикам, техлидам и архитекторам после шага 5 или 6 курса анализа"
     },
     "delivery": {
       "title": "Практика разработки по согласованным требованиям",

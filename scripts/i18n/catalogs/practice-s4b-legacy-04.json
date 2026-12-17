@@ -4,7 +4,7 @@
   "Старые документы расходятся с продуктом. Сначала вы фиксируете, как он работает сейчас; это основа будущих доработок. Аналитик ведёт разбор, владелец продукта отвечает на открытые вопросы.": "The old documents differ from the product. First you record how it works now; this is the foundation for future improvements. The analyst leads the review, and the product owner answers the open questions.",
   "ТЗ 2021": "2021 requirements document",
   "ТЗ 2021 · Word": "2021 requirements document · Word",
-  "ТЗ 2021 в Word": "2021 requirements document in Word",
+  "ТЗ 2021 в Word": "2021 requirements (Word)",
   "ТЗ 2021 в Word, страница Confluence и наблюдения аналитика.": "The 2021 requirements document in Word, the Confluence page and the analyst's observations.",
   "ТЗ в Word, страница Confluence и наблюдения аналитика проходят разбор расхождений. Результат анализа — принятое изменение baseline-current-state. На этапе разработки разработчик или организатор архивирует его; OpenSpec создаёт главную спецификацию по компонентам.": "The requirements document in Word, the Confluence page and the analyst's observations go through a discrepancy review. The analysis output is the accepted baseline-current-state change. During development, a developer or the facilitator archives it; OpenSpec creates the main spec, organized by component.",
   "ТЗ:": "Requirements document:",

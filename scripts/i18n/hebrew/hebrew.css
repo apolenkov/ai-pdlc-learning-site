@@ -64,6 +64,12 @@ html[lang='he'] .prep-panel:not([open]) > summary::before {
   transform: rotate(180deg);
 }
 
+/* Figures keep their left-to-right layout: each label starts at its own x, and words keep the Hebrew order. */
+html[lang='he'] svg text {
+  direction: ltr;
+  unicode-bidi: plaintext;
+}
+
 /* Navigation chrome mirrors with the right-to-left reading direction. */
 html[lang='he'] .site-crumbs li + li::before {
   content: '←';

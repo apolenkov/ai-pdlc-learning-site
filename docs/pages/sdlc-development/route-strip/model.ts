@@ -27,12 +27,7 @@ export const inCourse = (entry: { group: string; course?: string }, courseId: Co
     ? courseId === 'intent'
     : entry.group === 'prep' || courseId === 'analysis';
 
-export const GROUP_WORDS: Record<Group, string> = {
-  prep: 'Подготовка',
-  practice: 'Практика',
-  after: 'Разработка',
-};
-export { routeLabel, stepRefLabel } from '../guides/renderer/common.ts';
+export { GROUP_WORDS, groupWord, routeLabel, stepRefLabel } from '../guides/renderer/common.ts';
 
 export const routeTotal = (steps: RouteStep[]): number =>
   Math.max(

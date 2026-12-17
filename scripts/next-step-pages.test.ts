@@ -112,14 +112,21 @@ const hasIntentRouteLinks = (html: string): boolean => {
   return links !== undefined && anchorsIn(links).some((anchor) => !!anchor.href);
 };
 
+const stageTrack = (html: string): string =>
+  /<ol class="route-track"[^>]*>([\s\S]*?)<\/ol>/u.exec(html)?.[1] ?? '';
+
+/** On the first page the map itself is the next step: each of the seven stages opens something. */
+const everyStageOpens = (html: string): boolean => {
+  const stages = stageTrack(html).split('<li ').slice(1, 8);
+  return stages.length === 7 && stages.every((stage) => anchorsIn(stage).some((link) => link.href));
+};
+
 const hasNextStep = (entryPath: string, page: string, html: string, locale: Locale): boolean => {
   if (hasFooterNext(html)) return true;
   if (hasStageNext(html, locale)) return true;
   if (hasMetaRouteNext(html)) return true;
-  if (
-    (page === 'index.html' || page === 'guides/index.html' || page === 'guides/intent.html') &&
-    hasHeroStart(html)
-  )
+  if (page === 'index.html') return everyStageOpens(html);
+  if ((page === 'guides/index.html' || page === 'guides/intent.html') && hasHeroStart(html))
     return true;
   return page === 'intent-maturity-map.html' && hasIntentRouteLinks(html);
 };
@@ -145,13 +152,27 @@ const contentHtml = (path: string): string => {
 const normalized = (value: string): string => value.replace(/\s+/gu, ' ').trim();
 
 await test('every content page on three languages has a map return and a next step', () => {
-  assert.equal(contentPages.length, 43, 'the public content inventory has 43 pages');
+  assert.equal(contentPages.length, 44, 'the public content inventory has 44 pages');
   assert.equal(NEXT_STEP_PAGE_PATHS.length, 17, 'seventeen example and reference targets');
   assert.equal(NAVIGATION_EXCEPTIONS.size, 2, 'only two service pages keep an explicit reason');
   for (const [page, reason] of NAVIGATION_EXCEPTIONS) assert.ok(reason.trim().length > 0, page);
   for (const locale of LOCALES)
     for (const page of contentPages)
       assertPageNavigation(locale, page, contentHtml(`${locale}/${page}`));
+});
+
+await test('the first page names every destination once', () => {
+  for (const locale of LOCALES) {
+    const html = contentHtml(`${locale}/index.html`);
+    const main = /<main\b[^>]*>([\s\S]*?)<\/main>/u.exec(html)?.[1] ?? '';
+    const targets = anchorsIn(main).flatMap((link) => (link.href ? [link.href] : []));
+    assert.ok(targets.length > 10, `${locale}: the first page links are read`);
+    assert.deepEqual(
+      targets.filter((target, index) => targets.indexOf(target) !== index),
+      [],
+      `${locale}: repeated links on the first page`,
+    );
+  }
 });
 
 await test('example and reference next links follow the first route step that links to the page', () => {
