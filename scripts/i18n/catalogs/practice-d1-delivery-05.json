@@ -4,7 +4,7 @@
   "Разработчик — переключитесь на main форка требований.": "Developer — switch to the requirements fork's main.",
   "Разработчик — подготовьте MR по": "Developer — prepare an MR for",
   "Разработчик — подготовьте к сохранению только проверенные пути требований.": "Developer — stage only the verified requirements paths.",
-  "Разработчик — получите main своего форка.": "Developer — fetch your fork's main.",
+  "Разработчик — получите main своего форка.": "Developer — pull your fork's main.",
   "Разработчик — после Merge проверьте чистоту рабочей копии кода.": "Developer — after the Merge, check that the code working copy is clean.",
   "Разработчик — после подтверждения аналитика слейте запрос архива.": "Developer — after the analyst confirms, merge the archive request.",
   "Разработчик — после разрешения сохраните проверенный staged diff отдельным коммитом; посторонние правки не включайте.": "Developer — after approval, save the verified staged diff as a separate commit; do not include unrelated edits.",

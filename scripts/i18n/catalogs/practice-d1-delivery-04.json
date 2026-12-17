@@ -43,5 +43,5 @@
   "Разработчик — отправьте ветку архива.": "Developer — push the archive branch.",
   "Разработчик — отправьте проверенные статусы задач в принятой личной ветке форка требований.": "Developer — push the verified task statuses in the accepted personal branch of the requirements fork.",
   "Разработчик — отправьте сохранённую ветку кода в свой форк.": "Developer — push the committed code branch to your fork.",
-  "Разработчик — перед переключением проверьте чистоту папки требований.": "Developer — before switching, check that the requirements folder is clean."
+  "Разработчик — после MR, сверки аналитика и Merge перед переключением проверьте чистоту папки требований.": "Developer — after the MR, the analyst's check and the Merge, check before switching that the requirements folder is clean."
 }
