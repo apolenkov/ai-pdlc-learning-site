@@ -7,8 +7,8 @@
 Метод: sha256 файла (у уже порождённых пяти — sha256 тела без строки баннера), `diff -U1` к эталону,
 причины — `git log -1`/`git blame` по различающимся строкам. Эталон взят из `git show HEAD:` до правки.
 
-Столбец «план на момент снимка» — намерения до перевода; распределение роликов по полосам и порядок
-вливания — `video/_shared/kit/targets/PLAN.md`.
+Столбец «план на момент снимка» — намерения на момент снимка; действующие списки полос —
+`video/_shared/kit/targets/lane-*.txt`, конфиги вариантов — `video/_shared/kit/targets/films.json`.
 
 ## Сводка по 30 копиям
 
@@ -91,7 +91,7 @@ D — 2, E — 2, F/G/H — по 1. Восемь различных вариан
 4. Порождённая копия помечается `linguist-generated=true` в `film/kit/.gitattributes` — это делает
    сам генератор, чтобы полосы не делили корневой `.gitattributes`.
 
-Полная политика и проверка кадров — `video/_shared/KIT.md`; полосы — `video/_shared/kit/targets/PLAN.md`.
+Полная политика и проверка кадров — `video/_shared/KIT.md`; списки полос — `video/_shared/kit/targets/lane-*.txt`.
 
 Источник истины для проверки — полный `bodySha256` в `video/_shared/kit/variants/<X>.json` и
 `targets/<ролик>.json`. У пяти landing-* sha в строках 21–25 — это sha файла с баннером

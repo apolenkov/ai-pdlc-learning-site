@@ -15,7 +15,7 @@
 [REVIEW.md](../REVIEW.md) требует, чтобы ревьюер работал отдельно от автора изменения, в свежем контексте, а изменение,
 написанное моделью, смотрела модель другого семейства. На GitHub у слитых pull request нет ни ревью, ни комментариев, поэтому там
 не видно, кто что смотрел. В некоторых записях изменений ревью стоит задачей, например Codex в
-[landing-route-film](../openspec/changes/archive/2026-11-23-landing-route-film/tasks.md).
+[landing-route-film](https://github.com/apolenkov/ai-pdlc-learning-site/blob/c1c7391/openspec/changes/archive/2026-11-23-landing-route-film/tasks.md).
 
 Решения записаны в [docs/decisions/](decisions/). Направление проекта менялось тремя из них:
 

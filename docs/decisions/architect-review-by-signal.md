@@ -29,5 +29,5 @@
 
 ## Ссылки
 
-- `openspec/changes/archive/2026-12-06-require-architecture-review-header/`, требования — `openspec/specs/architecture-review/spec.md`
+- [OpenSpec change `require-architecture-review-header`](https://github.com/apolenkov/ai-pdlc-learning-site/tree/c1c7391/openspec/changes/archive/2026-12-06-require-architecture-review-header), требования — `openspec/specs/architecture-review/spec.md`
 - `standards/sdlc-analysis-standard/templates/specification.md`, `tools/standard-cli.ts`
