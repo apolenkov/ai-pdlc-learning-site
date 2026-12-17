@@ -13,21 +13,19 @@ const duration = (value: string): string =>
 
 const dictionary = window.courseHebrewDictionary ?? {};
 
+const LABEL_PREFIXES: Readonly<Record<string, string>> = {
+  Начните: 'התחילו',
+  Продолжить: 'המשיכו',
+  Вперёд: 'קדימה',
+  Назад: 'אחורה',
+};
+
 /** Route strip status and neighbour labels prepend a verb to a translated step or course label. */
 const prefixedLabel = (value: string): string | undefined => {
-  const match = /^(Начните|Продолжить|Вперёд|Назад):\s+([\s\S]+)$/u.exec(value.trim());
-  if (!match) return undefined;
-  const translated = findTranslation(match[2]!, dictionary);
-  if (translated === undefined) return undefined;
-  const prefix =
-    match[1] === 'Начните'
-      ? 'התחילו'
-      : match[1] === 'Продолжить'
-        ? 'המשיכו'
-        : match[1] === 'Вперёд'
-          ? 'קדימה'
-          : 'אחורה';
-  return `${prefix}: ${translated}`;
+  const match = /^([^:]+):\s+([\s\S]+)$/u.exec(value.trim());
+  const prefix = LABEL_PREFIXES[match?.[1] ?? ''];
+  const translated = findTranslation(match?.[2] ?? '', dictionary);
+  return prefix === undefined || translated === undefined ? undefined : `${prefix}: ${translated}`;
 };
 
 const dynamicHebrew = (value: string): string | undefined => {
