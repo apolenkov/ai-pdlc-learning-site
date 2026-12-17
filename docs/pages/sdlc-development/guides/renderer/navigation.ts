@@ -61,9 +61,8 @@ export const mountFooter = (id: GuideId, stage: LearnerGuide): void => {
     const course = entryCourse(entry);
     next.textContent = `${routeLabel({ number: entry.number, group: entry.group, title: guideInfo(nextId).title, ...(course === undefined ? {} : { course }) }, true)} →`;
   } else {
-    next.href =
-      id === 'delivery' ? 'index.html#implementation' : '../examples/credit-calculator.html';
+    next.href = id === 'testing' ? 'index.html#course-map' : '../examples/credit-calculator.html';
     next.textContent =
-      id === 'delivery' ? 'Карта курса →' : 'Открыть исходную версию калькулятора →';
+      id === 'testing' ? 'Карта курса →' : 'Открыть исходную версию калькулятора →';
   }
 };

@@ -14,6 +14,8 @@ export const renderSymbol = (step: RouteStep, checked: boolean): string => {
           ? '<rect x="8" y="2" width="8" height="6" rx="1"/><path d="M12 8v5M5 16v-3h14v3"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/>'
           : step.id === 'architecture'
             ? '<path d="M4 4h16v16H4zM4 9h16M9 9v11"/>'
-            : '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h8"/>';
+            : step.id === 'testing'
+              ? '<path d="M9 3h6M10 3v6l-5 8a2 2 0 0 0 2 4h10a2 2 0 0 0 2-4l-5-8V3"/><path d="m9 15 2 2 4-4"/>'
+              : '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h8"/>';
   return `<span class="course-route__prep" aria-hidden="true"${flag}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false">${drawing}</svg></span>`;
 };

@@ -29,8 +29,8 @@ await test('the delivery practicum renders seven role-led steps after step 5 and
   );
   assert.match(
     rail,
-    /<span class="course-route__edge course-route__edge--next" role="link" aria-disabled="true"/u,
-    'the last step has no next arrow',
+    /course-route__edge--next" href="t1-testing\.html"/u,
+    'the next step after the practicum is the testing lesson',
   );
   const crumbs = crumbItems({
     home: { label: 'Карта PDLC', href: '../../' },
@@ -42,7 +42,7 @@ await test('the delivery practicum renders seven role-led steps after step 5 and
     /course\/&lt;LOGIN&gt;\/stage-4-limit-credit-amount/u,
     'the personal branch placeholder remains visible in the result',
   );
-  assert.equal(guide.next, null);
+  assert.equal(guide.next, 'testing');
   assert.doesNotMatch(html, /id="implementation"|href="#implementation"/u);
   const review = renderedStepHtml(html, 4)!;
   assert.match(review, /новую задачу Kilo без истории реализации/u);

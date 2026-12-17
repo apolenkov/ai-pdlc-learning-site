@@ -1,6 +1,6 @@
 // Course route for the sticky strip: steps in reading order, their state and film minutes. Pure data, no DOM.
 
-export type Group = 'prep' | 'practice' | 'after';
+export type Group = 'prep' | 'practice' | 'after' | 'check';
 /** Second course of the registry; entries without it are shared preparation or the analysis course. */
 export type CourseId = 'analysis' | 'intent';
 export type RouteStep = {
@@ -36,7 +36,8 @@ export const routeTotal = (steps: RouteStep[]): number =>
   );
 
 export const asGroup = (group: string): Group => {
-  if (group === 'prep' || group === 'practice' || group === 'after') return group;
+  if (group === 'prep' || group === 'practice' || group === 'after' || group === 'check')
+    return group;
   throw new Error(`Unknown route group: ${group}`);
 };
 

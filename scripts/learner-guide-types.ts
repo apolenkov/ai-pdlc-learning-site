@@ -109,6 +109,7 @@ export type GuideId =
   | '4-team'
   | 'delivery'
   | 'architecture'
+  | 'testing'
   | 'sdd'
   | 'i1'
   | 'i2'

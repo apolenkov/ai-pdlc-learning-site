@@ -3,6 +3,17 @@ import { courseStepLabel } from '../../content/references.ts';
 import type { GuideId } from '../../../../../../scripts/learner-guide-types.ts';
 
 export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
+  testing: [
+    [
+      'verification.md',
+      'план проверок в папке изменения: требование, условие, данные, ожидаемый результат, где проверяется и итог на ревизии',
+    ],
+    ['Ревизия', 'хеш коммита; итог проверки относится только к названной ревизии'],
+    [
+      'Проверка теста порчей',
+      'код временно портят одной правкой, видят падение теста и возвращают правку',
+    ],
+  ],
   architecture: [
     [
       'ADR',

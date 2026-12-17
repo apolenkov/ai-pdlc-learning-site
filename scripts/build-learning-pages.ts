@@ -69,6 +69,7 @@ export const PUBLIC_GUIDE_ASSETS = [
   's4-team.html',
   'd1-delivery.html',
   'a1-architecture.html',
+  't1-testing.html',
   'intent.html',
   'i1-effect.html',
   'i2-bounds.html',

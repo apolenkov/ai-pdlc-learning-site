@@ -120,5 +120,12 @@
   "Разработка": "Development",
   "Разработка · Архитектура и дизайн →": "Development · Architecture and design →",
   "← Разработка · Архитектура и дизайн": "← Development · Architecture and design",
-  "→ Разработка · Архитектура и дизайн": "→ Development · Architecture and design"
+  "→ Разработка · Архитектура и дизайн": "→ Development · Architecture and design",
+  "Проверка и выпуск": "Testing and release",
+  "Тестирование и доказательства": "Testing and evidence",
+  "Проверка и выпуск · Тестирование и доказательства": "Testing and release · Testing and evidence",
+  "Проверка и выпуск · Тестирование и доказательства →": "Testing and release · Testing and evidence →",
+  "← Проверка и выпуск · Тестирование и доказательства": "← Testing and release · Testing and evidence",
+  "→ Проверка и выпуск · Тестирование и доказательства": "→ Testing and release · Testing and evidence",
+  "← 7 · Практикум разработки": "← 7 · Development workshop"
 }

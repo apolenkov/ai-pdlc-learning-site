@@ -61,5 +61,6 @@
   "Модель сопоставляет цель, исходные и новые данные, кратко описывает возможные причины и предлагает вопросы для разбора.": "A model compares the goal, baseline, and new data, briefly describes possible causes, and suggests questions to investigate.",
   "Запись связывает изменение с источниками данных, выводами и решением владельца. Предложенная моделью причина отдельно проверена человеком.": "The record links the change to data sources, findings, and the owner’s decision. A person separately verifies any cause suggested by the model.",
   "Передайте проверенные выводы в новое намерение и план изменений.": "Carry verified findings into a new intent and change plan.",
-  "← Предыдущий этап: Выпуск": "← Previous stage: Release"
+  "← Предыдущий этап: Выпуск": "← Previous stage: Release",
+  "Практика: тестирование и доказательства →": "Practice: testing and evidence →"
 }

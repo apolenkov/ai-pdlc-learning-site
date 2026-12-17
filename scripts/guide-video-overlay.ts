@@ -18,6 +18,7 @@ const englishTitles: Record<string, string> = {
   '4-new': 'Starting Requirements for a New Product',
   '4-legacy': 'Documenting an Existing Product',
   architecture: 'Architecture and Design',
+  testing: 'Testing and Evidence',
   delivery: 'Development Workshop',
   i1: 'Problem and Outcome',
   i2: 'Boundaries and Questions',

@@ -35,9 +35,8 @@ const stageMaps: readonly StagePage[] = [
   {
     path: 'testing-maturity-map.html',
     stage: testing,
-    coursePath: './guides/d1-delivery.html',
-    courseLabel: 'Близкая практика: этап 04, реализация →',
-    lessonNote: noOwnLesson,
+    coursePath: './guides/t1-testing.html',
+    courseLabel: 'Практика: тестирование и доказательства →',
   },
   {
     path: 'release-maturity-map.html',

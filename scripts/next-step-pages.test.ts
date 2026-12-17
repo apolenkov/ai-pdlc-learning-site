@@ -152,7 +152,7 @@ const contentHtml = (path: string): string => {
 const normalized = (value: string): string => value.replace(/\s+/gu, ' ').trim();
 
 await test('every content page on three languages has a map return and a next step', () => {
-  assert.equal(contentPages.length, 44, 'the public content inventory has 44 pages');
+  assert.equal(contentPages.length, 45, 'the public content inventory has 45 pages');
   assert.equal(NEXT_STEP_PAGE_PATHS.length, 17, 'seventeen example and reference targets');
   assert.equal(NAVIGATION_EXCEPTIONS.size, 2, 'only two service pages keep an explicit reason');
   for (const [page, reason] of NAVIGATION_EXCEPTIONS) assert.ok(reason.trim().length > 0, page);

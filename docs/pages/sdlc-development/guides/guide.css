@@ -248,6 +248,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
 @media (max-width: 360px) {
   /* «Мета‑репозиторий» keeps a non-breaking hyphen, so the shared hero title must shrink to fit 320 px. */
   body[data-stage="delivery"] .hero h1,
-  body[data-stage="metarepo"] .hero h1 { font-size: 1.75rem; }
-  body[data-stage="delivery"] .check li { overflow-wrap: anywhere; }
+  body[data-stage="metarepo"] .hero h1,
+  body[data-stage="testing"] .hero h1 { font-size: 1.75rem; }
+  body[data-stage="delivery"] .check li,
+  body[data-stage="testing"] .check li { overflow-wrap: anywhere; }
 }

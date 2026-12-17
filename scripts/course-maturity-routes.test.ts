@@ -231,7 +231,11 @@ await test('maturity maps label nearby practice honestly and name stages without
   assert.doesNotMatch(page('implementation-maturity-map.html'), /stage-maturity__note/u);
   assert.match(
     page('testing-maturity-map.html'),
-    /href="\.\/guides\/d1-delivery\.html">Близкая практика: этап 04, реализация →<\/a>[\s\S]*<p class="stage-maturity__note">Своего урока у этапа пока нет\.<\/p>/u,
+    /href="\.\/guides\/t1-testing\.html">Практика: тестирование и доказательства →<\/a>/u,
+  );
+  assert.doesNotMatch(
+    page('testing-maturity-map.html'),
+    /stage-maturity__note|guides\/d1-delivery\.html/u,
   );
   for (const path of ['release-maturity-map.html', 'observation-maturity-map.html']) {
     assert.doesNotMatch(

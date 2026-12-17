@@ -75,6 +75,7 @@ await test('course pages use seven analysis steps, four intent steps and unnumbe
       ['4-legacy', '6б', '6'],
       ['architecture', '', null],
       ['delivery', '7', null],
+      ['testing', '', null],
       ['i1', '1', null],
       ['i2', '2', null],
       ['i3', '3', null],

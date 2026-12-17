@@ -131,7 +131,7 @@ await test('the course map on the guides index is generated from route and match
   }
   assert.deepEqual(
     names.route.filter((entry) => entry.course !== 'intent').map((entry) => entry.code),
-    ['П1', 'П2', 'П3', 'П4', 'С1', 'С2', 'С3', 'С4-команда', 'С5', 'А1', 'Д1'],
+    ['П1', 'П2', 'П3', 'П4', 'С1', 'С2', 'С3', 'С4-команда', 'С5', 'А1', 'Д1', 'Т1'],
   );
   assert.deepEqual(
     names.route.filter((entry) => entry.course === 'intent').map((entry) => entry.code),

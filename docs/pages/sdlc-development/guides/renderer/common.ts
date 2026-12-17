@@ -3,16 +3,17 @@ import type { GuideId, LearnerStep } from '../../../../../scripts/learner-guide-
 
 export const INTENT_COURSE_TITLE = 'Намерение и\u00a0план';
 
-export type RouteGroup = 'prep' | 'practice' | 'after';
+export type RouteGroup = 'prep' | 'practice' | 'after' | 'check';
 export const GROUP_WORDS: Record<RouteGroup, string> = {
   prep: 'Подготовка',
   practice: 'Практика',
   after: 'Разработка',
+  check: 'Проверка и выпуск',
 };
 
 /** Group word for an unnumbered step; preparation is the legacy default without a group. */
 export const groupWord = (group?: string): string =>
-  group === 'prep' || group === 'practice' || group === 'after'
+  group === 'prep' || group === 'practice' || group === 'after' || group === 'check'
     ? GROUP_WORDS[group]
     : GROUP_WORDS.prep;
 

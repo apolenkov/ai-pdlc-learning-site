@@ -17,7 +17,7 @@ import {
 } from './locale.ts';
 
 type State = ReturnType<typeof routeState>;
-const GROUPS: Group[] = ['prep', 'practice', 'after'];
+const GROUPS: Group[] = ['prep', 'practice', 'after', 'check'];
 const attr = (text: string): string => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
 
 const checkedLabel = routeCheckedLabel();

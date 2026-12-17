@@ -132,6 +132,7 @@ await test('analysis consumers are unchanged: default route and labels stay stab
       '4-legacy',
       'architecture',
       'delivery',
+      'testing',
     ],
   );
   const labels = Object.fromEntries(route.map((step) => [step.id, routeLabel(step, true)]));
@@ -150,6 +151,7 @@ await test('analysis consumers are unchanged: default route and labels stay stab
     '4-legacy': join('6б', '· Описываем действующий продукт'),
     architecture: join('Разработка', '· Архитектура и дизайн'),
     delivery: join('7', '· Практикум разработки'),
+    testing: join('Проверка и выпуск', '· Тестирование и доказательства'),
   };
   assert.deepEqual(labels, expected);
 });

@@ -13,6 +13,7 @@ const ADVANCED_STEPS: Record<GuideId, readonly number[]> = {
   '4-new': [],
   '4-team': [],
   architecture: [],
+  testing: [],
   delivery: [],
   sdd: [],
   i1: [],

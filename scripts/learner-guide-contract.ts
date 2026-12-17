@@ -63,6 +63,7 @@ export function assertLearnerGuideContract(guides: LearnerGuides): void {
       '4-new',
       '4-team',
       'architecture',
+      'testing',
       'delivery',
       'sdd',
       'i1',
