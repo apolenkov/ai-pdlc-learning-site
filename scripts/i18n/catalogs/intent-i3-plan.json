@@ -69,6 +69,7 @@
   "В плане нет календарных обещаний; строки — продуктовые изменения, а не технические задачи реализации.": "The plan has no calendar commitments. Its lines are product changes, not technical implementation tasks.",
   "Каждая строка — будущее изменение этапа «Анализ требований», идентификаторы change-1… на месте.": "Each line is a future change for the “Requirements Analysis” stage, and the identifiers change-1… are in place.",
   "Зависимости названы по смыслу: где связи нет, порядок назван решением владельца.": "Only dependencies that follow from the meaning are named. Where there is no link, the order is marked as the owner's decision.",
+  "Для каждого риска записано, что мы сделаем, если он возникнет.": "Each risk has a plan for what to do if it occurs.",
   "Пишет владелец продукта, аналитик помогает, техлид комментирует реализуемость плана.": "The product owner writes, the analyst helps, and the tech lead comments on whether the plan can be built.",
   "Разделы «План изменений» и «Риски»: строки с идентификаторами change-1…, у каждого риска запасной ход.": "The “Change Plan” and “Risks” sections: lines with the identifiers change-1…, and a fallback for each risk."
 }

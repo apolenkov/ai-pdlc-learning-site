@@ -4,14 +4,23 @@ const traceActions = [
   'Для каждого действия выберите UI или терминал, второй способ не повторяйте. В VS Code: создайте папку <code>docs/course</code>, если её нет.<br>В терминале:<pre><code>mkdir -p docs/course</code></pre>Папка существует; её прежнее содержимое сохранено.',
   'В VS Code: создайте <code>docs/course/requirements-traceability.md</code> или откройте существующий файл без перезаписи.<br>В терминале:<pre><code>touch docs/course/requirements-traceability.md</code></pre>Новый файл пуст; существующий текст сохранён. Заполните его по своему режиму входа в редакторе.',
 ];
+const validation =
+  '<pre><code>openspec validate add-reset-and-years-term --strict</code></pre>Ожидается <code>Change &#39;add-reset-and-years-term&#39; is valid</code>. Если проверка не прошла, исправьте ошибки и повторите команду.';
 const validateAction =
-  'Выполните строгую проверку формы во встроенном терминале. В терминале:<pre><code>openspec validate add-reset-and-years-term --strict</code></pre>Ожидается <code>Change &#39;add-reset-and-years-term&#39; is valid</code>. При ошибках исправьте названные правила и повторите проверку до удаления исходника.';
+  'Выполните строгую проверку формы во встроенном терминале. В терминале:' + validation;
 const inspectActions = [
   'В VS Code: проверьте список Source Control, включая новые файлы OpenSpec и таблицу связей.<br>В терминале:<pre><code>git status --short</code></pre>Новые файлы видны как <code>??</code>; откройте каждый в редакторе и прочитайте.',
   'В VS Code: прочитайте разницу изменённых отслеживаемых файлов в Source Control.<br>В терминале:<pre><code>git diff</code></pre>Видны только незаписанные правки отслеживаемых файлов, не содержимое новых файлов. Проверьте ссылки и полный состав по списку Source Control.',
 ];
 const removeAction =
   'Только маршрут А и только после подтверждения таблицы 8/8. В VS Code: удалите <code>specification.md</code> в проводнике и выберите его удаление через Stage Changes.<br>В терминале:<pre><code>git rm specification.md</code></pre>Удаление подготовлено к Commit; исходная версия остаётся в принятой ветке шага 2 и истории Git.';
+
+const transferChecks = [
+  validateAction,
+  ...inspectActions,
+  removeAction,
+  'После удаления файла повторите проверку перед коммитом. В терминале:' + validation,
+];
 
 export const steps: LearnerStep[] = [
   {
@@ -25,10 +34,7 @@ export const steps: LearnerStep[] = [
       ...traceActions,
       `Заполните таблицу 8/8 в <code>docs/course/requirements-traceability.md</code>: каждый сценарий шага 2 курса → требование/сценарий активного изменения → незавершённая задача → будущая проверка. Запишите репозиторий, запрос на слияние шага 2 курса и\u00a0принятую ветку. Пример заголовка таблицы: <code>| Сценарий шага 2 | Требование и сценарий изменения | Задача tasks.md | Будущая проверка |</code>. Сохраните заполненную таблицу в редакторе.`,
       'Обновите <code>README.md</code>: замените ссылку на specification.md ссылкой на openspec/changes/add-reset-and-years-term — README читают человек и проверка курса: по нему видно, где сейчас лежат требования. Сохраняйте остальные правила. Если есть <code>ai/request.md</code>, замените ссылку на старый файл ссылкой на актуальное изменение и\u00a0сохраните тот же запрет; отсутствующий файл не создавайте. Обновлённые ссылки видны в редакторе.',
-      validateAction,
-      ...inspectActions,
-      removeAction,
-      validateAction,
+      ...transferChecks,
     ],
     why: 'Таблица переноса связывает каждый сценарий с\u00a0новым требованием, задачей и\u00a0будущей проверкой.',
     gitNote: 'Для правки таблицы и ссылок в редакторе команда Git не нужна.',
@@ -36,10 +42,10 @@ export const steps: LearnerStep[] = [
     links: [],
     trouble:
       'Если хотя бы один сценарий не сопоставлен, ссылка всё ещё ведёт к\u00a0старой спецификации или проверка формы падает, не удаляйте файл. Если уже удалили, восстановите его из принятой ветки шага 2 курса и\u00a0завершите сверку.',
-    advanced: `<p>Откройте терминал в корне той же копии на ветке <code>course/your_login/stage-3-reset-years</code>. Это альтернатива, не повторяйте уже сделанное в UI. Заполнение таблицы и обновление ссылок остаются в редакторе.</p><ol>${[...traceActions, validateAction, ...inspectActions, removeAction, validateAction].map((action) => `<li>${action}</li>`).join('')}<li>В VS Code: проверьте пробелы в разнице файлов Source Control.<br>В терминале:<pre><code>git diff --check</code></pre>Пустой вывод — замечаний нет. Новые файлы и подготовленное удаление отдельно проверяются на следующем шаге перед Commit.</li></ol>`,
+    advanced: `<p>Откройте терминал в корне той же копии на ветке <code>course/your_login/stage-3-reset-years</code>. Это альтернатива, не повторяйте уже сделанное в UI. Заполнение таблицы и обновление ссылок остаются в редакторе.</p><ol>${[...traceActions, ...transferChecks].map((action) => `<li>${action}</li>`).join('')}<li>В VS Code: проверьте пробелы в разнице файлов Source Control.<br>В терминале:<pre><code>git diff --check</code></pre>Пустой вывод — замечаний нет. Новые файлы и подготовленное удаление отдельно проверяются на следующем шаге перед Commit.</li></ol>`,
     example: {
-      label: 'Встроенный терминал VS Code · проверка перед удалением',
-      content: 'openspec validate add-reset-and-years-term --strict',
+      label: 'Маршрут А · так Git показывает подготовленное удаление',
+      content: 'D  specification.md',
     },
     screenshots: [
       {
