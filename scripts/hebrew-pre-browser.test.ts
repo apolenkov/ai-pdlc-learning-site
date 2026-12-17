@@ -10,7 +10,7 @@ import puppeteer, { type Page } from 'puppeteer-core';
 import { buildLearningSite } from './build-learning-pages.ts';
 import { findChrome } from './find-chrome.ts';
 import { hebrewDictionary } from './i18n/hebrew/catalogs.ts';
-import { normalizeTranslationText } from './i18n/core.ts';
+import { localizeHebrewText, normalizeTranslationText } from './i18n/core.ts';
 import { startPreview } from './preview-pages.ts';
 
 declare global {
@@ -156,11 +156,12 @@ const verifyVariants = (
         `${route}: preview ${index} has no code child`,
       );
     }
-    const expected =
+    const expected = localizeHebrewText(
       sourceVariant.variant === 'preview'
         ? (dictionary[normalizeTranslationText(sourceVariant.text)] ??
-          meaningfulText(fullTranslation).split('\n').slice(0, 12).join('\n') + '\n…')
-        : fullTranslation;
+            meaningfulText(fullTranslation).split('\n').slice(0, 12).join('\n') + '\n…')
+        : fullTranslation,
+    );
     assert.equal(
       meaningfulText(translatedVariant.text),
       meaningfulText(expected),

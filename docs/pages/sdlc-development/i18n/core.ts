@@ -46,3 +46,25 @@ export function translateTree(value: unknown, dictionary: TranslationDictionary)
   }
   return value;
 }
+
+const HEBREW_LETTERS = /[\u0590-\u05FF]/u;
+const HEBREW_GROUPED_NUMBER = /\d{1,3}(?: \d{3})+(?!\d)/gu;
+const HEBREW_CONJUNCTION = /(^|[^\u05D0-\u05EA])ו-(?=\d)/gu;
+const HEBREW_PREFIX_BEFORE_CODE =
+  /(^|[^\u05D0-\u05EA])([\u05D0-\u05EA][-\u2010\u2011]?)[ \t\r\n\u00a0]+$/u;
+
+/** Hebrew numbers keep their digit groups together and the conjunction before a number stays attached. */
+export const localizeHebrewText = (value: string, svgText = false): string => {
+  let text = value
+    .replace(HEBREW_GROUPED_NUMBER, (number) => number.replaceAll(' ', '\u00a0'))
+    .replace(HEBREW_CONJUNCTION, '$1ו\u05be');
+  if (svgText && HEBREW_LETTERS.test(text) && !text.startsWith('\u200f')) {
+    const firstLetter = /\p{L}/u.exec(text)?.[0];
+    if (firstLetter === undefined || !HEBREW_LETTERS.test(firstLetter)) text = `\u200f${text}`;
+  }
+  return text;
+};
+
+/** Hebrew preposition before <code> stays attached to the code token instead of wrapping away from it. */
+export const attachHebrewPrefix = (value: string): string =>
+  value.replace(HEBREW_PREFIX_BEFORE_CODE, '$1$2');
