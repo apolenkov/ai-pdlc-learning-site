@@ -1,0 +1,12 @@
+{
+  "Сохраните intents/clear-result/intent.md с состоянием «черновик», закоммитьте только этот файл и отправьте ветку.": "Save intents/clear-result/intent.md with the state “draft”, commit only this file and push the branch.",
+  "Существующую ветку не перезаписывайте, согласуйте другое имя.": "Do not overwrite an existing branch; agree on another name.",
+  "Текущая ветка — main.": "The current branch is main.",
+  "аналитик открыл MR": "the analyst opened the MR",
+  "в рабочей копии": "in the working copy",
+  "ветка intent/clear-result": "branch intent/clear-result",
+  "комментарии закрыты": "comments closed",
+  "одобрение владельца": "owner’s approval",
+  "отдельное действие": "a separate action",
+  "по правилам проекта": "under the project rules"
+}

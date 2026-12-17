@@ -130,11 +130,12 @@ await test('the exercises ask the learner to label the numbers and identify who 
 });
 
 await test('the March risk includes a partial improvement and points to the counting method', async () => {
-  const risks = renderedStepHtml(await renderGuide('i3'), 3)!;
-  const row = /<tr><td>(К марту[^<]+)<\/td><td>(.*?)<\/td><\/tr>/u.exec(risks);
+  // The risks now live in the step's example block, not in the «why» table.
+  const example = (await loadGuides()).i3.steps[2]!.example!;
+  const row = /Риск: (к марту[^\n]+)\nЗапасной ход: ([^\n]+)/u.exec(example.content);
   assert.ok(row);
   assert.match(row[1]!, /выше 25 в неделю/u);
-  const fallback = visibleText(row[2]!);
+  const fallback = row[2]!;
   for (const detail of [
     'Признаки успеха',
     'способ подсчета',

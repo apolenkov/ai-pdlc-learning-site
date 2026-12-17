@@ -208,7 +208,7 @@ const ADVANCED_STEP_NUMBERS: Record<GuideId, readonly number[]> = {
   i1: [],
   i2: [],
   i3: [],
-  i4: [],
+  i4: [3, 4],
 };
 // jscpd:ignore-end
 

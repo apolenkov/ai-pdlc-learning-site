@@ -8,28 +8,39 @@ const root = resolve(import.meta.dirname, '..');
 const readSource = (path: string): Promise<string> => readFile(resolve(root, path), 'utf8');
 const plain = (text: string): string => text.replaceAll('\u00a0', ' ');
 
+// Commands live in the collapsed extras list, so every check reads the actions and that list.
+const advancedItems = (advanced: string | null | undefined): string[] =>
+  [...(advanced ?? '').matchAll(/<li>([^]*?)<\/li>/gu)].map((match) => plain(match[1]!));
+
 await test('intent acceptance commits the final state before approval and keeps the approved file immutable', async () => {
   const acceptance = guideContent.stages.i4.steps[3]!;
   const actions = acceptance.actions.map(plain);
+  const extra = advancedItems(acceptance.advanced);
   const state = actions.findIndex((text) => text.includes('«Состояние: принят»'));
   const lint = actions.findIndex((text) => text.includes('Повторите проверку линтером'));
-  const restore = actions.findIndex((text) =>
+  assert.ok(state >= 0 && state < lint);
+  const restore = extra.findIndex((text) =>
     text.includes('cd "&lt;абсолютный путь к рабочей копии аналитика&gt;"'),
   );
-  const stage = actions.findIndex((text) =>
-    text.includes('git add intents/clear-result/intent.md'),
-  );
-  assert.ok(state < lint && lint < restore && restore < stage);
-  const commit = actions.findIndex((text) => text.includes('git commit -m'));
-  const push = actions.findIndex((text) => text.includes('<code>git push</code>'));
-  const revision = actions.findIndex((text) => text.includes('git rev-parse HEAD'));
-  const approval = actions.findIndex((text) => text.includes('нажимает Approve'));
+  const stage = extra.findIndex((text) => text.includes('git add intents/clear-result/intent.md'));
+  const commit = extra.findIndex((text) => text.includes('git commit -m'));
+  const push = extra.findIndex((text) => text.includes('<code>git push</code>'));
+  const revision = extra.findIndex((text) => text.includes('git rev-parse HEAD'));
+  const extraApproval = extra.findIndex((text) => text.includes('нажимает Approve'));
   assert.ok(
-    state >= 0 && state < commit && commit < push && push < revision && revision < approval,
+    restore >= 0 &&
+      restore < stage &&
+      stage < commit &&
+      commit < push &&
+      push < revision &&
+      revision < extraApproval,
   );
+  const approval = actions.findIndex((text) => text.includes('нажимает Approve'));
+  assert.ok(approval > lint);
   assert.match(plain(acceptance.why ?? ''), /До финального Approve[^]*не факт принятия/u);
   assert.match(actions[approval]!, /После финального одобрения intent\.md не меняют/u);
   assert.ok(actions.slice(approval + 1).every((text) => !/git (?:add|commit|push)/u.test(text)));
+  assert.ok(extra.slice(extraApproval + 1).every((text) => !/git (?:add|commit|push)/u.test(text)));
   const i2 = plain(guideContent.stages.i2.steps[3]!.why ?? '');
   assert.match(i2, /итоговый коммит перед финальным одобрением/u);
   const template = plain(
@@ -55,7 +66,7 @@ await test('the intent workflow separates meaning ownership from MR authorship',
 
 await test('each intent action has at most one command, adjacent to its UI or terminal action', () => {
   for (const step of guideContent.stages.i4.steps) {
-    for (const action of step.actions) {
+    for (const action of [...step.actions, ...advancedItems(step.advanced)]) {
       const blocks = [...action.matchAll(/<pre><code>([^]*?)<\/code><\/pre>/gu)];
       assert.ok(blocks.length <= 1, `one command per action: ${action}`);
       for (const block of blocks) {
