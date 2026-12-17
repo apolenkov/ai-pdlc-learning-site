@@ -5,7 +5,7 @@ import { mountStrip } from '../docs/pages/sdlc-development/route-strip/strip.ts'
 /** A mounted-strip fixture: stub DOM, stub observers and a route-scoped scroll position for mountStrip.
  * Lives beside the render tests so both halves of the strip contract stay readable.
  */
-export const makeClasses = () => {
+const makeClasses = () => {
   const names = new Set<string>();
   return {
     add: (...values: string[]) => values.forEach((value) => names.add(value)),
@@ -18,7 +18,7 @@ export const makeClasses = () => {
     },
   };
 };
-export const makeDot = (id: string) => {
+const makeDot = (id: string) => {
   const attributes = new Map<string, string>();
   return {
     dataset: { routeId: id },
@@ -31,12 +31,12 @@ export const makeDot = (id: string) => {
     }),
   };
 };
-export type Intersection = {
+type Intersection = {
   target: object;
   isIntersecting: boolean;
   boundingClientRect: { top: number };
 };
-export const replaceGlobal = (t: TestContext, name: string, descriptor: PropertyDescriptor) => {
+const replaceGlobal = (t: TestContext, name: string, descriptor: PropertyDescriptor) => {
   const previous = Object.getOwnPropertyDescriptor(globalThis, name);
   Object.defineProperty(globalThis, name, { configurable: true, ...descriptor });
   t.after(() =>
@@ -45,7 +45,7 @@ export const replaceGlobal = (t: TestContext, name: string, descriptor: Property
       : Reflect.deleteProperty(globalThis, name),
   );
 };
-export const fixtureElements = () => {
+const fixtureElements = () => {
   const properties = new Map<string, string>();
   const dots = ['1', '2', '3-star'].map(makeDot);
   const compact = { innerHTML: '' };
@@ -122,7 +122,7 @@ export const fixtureElements = () => {
     properties,
   };
 };
-export const fixtureObservers = () => {
+const fixtureObservers = () => {
   const intersections: {
     notify: (entries: Intersection[]) => void;
     targets: object[];

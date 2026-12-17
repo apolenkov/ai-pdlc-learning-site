@@ -1,12 +1,10 @@
 import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
-import { createServer } from 'node:http';
 import { resolve } from 'node:path';
 import test, { type TestContext } from 'node:test';
-import puppeteer, { type Page } from 'puppeteer-core';
+import type { Page } from 'puppeteer-core';
 import { addGuideVideos, GUIDE_VIDEO_DIR, GUIDE_VIDEOS, readVideoManifest } from './guide-video.ts';
-import { findChrome } from './find-chrome.ts';
-import { serve as serveLearning } from './preview-pages.ts';
+import { launchTestBrowser, startSiteServer } from './browser-test-support.ts';
 import { buildLearningSite } from './build-learning-pages.ts';
 import { SUPPORTED_LOCALES } from './bilingual-locales.ts';
 import { assertLessonLayout } from './course-mobile-listings.ts';
@@ -14,23 +12,6 @@ import { assertLessonLayout } from './course-mobile-listings.ts';
 const siteLocaleCodes = SUPPORTED_LOCALES.map(({ code }) => code);
 const sourceRoute = (file: string): string =>
   file.replace(new RegExp(`^(?:${siteLocaleCodes.join('|')})/`, 'u'), '');
-const serve = (
-  request: Parameters<typeof serveLearning>[1],
-  response: Parameters<typeof serveLearning>[2],
-  root: string,
-) => {
-  const rootedRequest = new Proxy(request, {
-    get: (target, property, receiver): unknown => {
-      if (property === 'url')
-        return target.url?.replace(/^\/ai-pdlc-learning-site(?=\/|$)/u, '') || '/';
-      return Reflect.get(target, property, receiver);
-    },
-  });
-  return serveLearning(root, rootedRequest, response);
-};
-
-const pageUrl = (port: number, file: string): string =>
-  `http://127.0.0.1:${port}/ai-pdlc-learning-site/${file}`;
 
 const navigationProblems = (): string[] => {
   const errors: string[] = [];
@@ -249,17 +230,8 @@ await test('built course: navigation geometry and expanded More at all supported
       );
 
   // CI runs Chromium inside the runner container as root. Find/launch before opening the server.
-  const browser = await puppeteer.launch({
-    executablePath: await findChrome(),
-    headless: true,
-    args: process.env.CI === 'true' ? ['--no-sandbox'] : [],
-  });
-  const server = createServer((request, response) => {
-    void serve(request, response, output).catch(() => response.writeHead(500).end());
-  });
-  await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
-  const address = server.address();
-  assert.ok(address && typeof address !== 'string');
+  const browser = await launchTestBrowser();
+  const { server, origin } = await startSiteServer(output, '/ai-pdlc-learning-site');
   try {
     const files = (await readdir(output, { recursive: true })).filter((name) =>
       name.endsWith('.html'),
@@ -275,7 +247,7 @@ await test('built course: navigation geometry and expanded More at all supported
       checked++;
       const page = await browser.newPage();
       const failures = trackResourceFailures(page);
-      await page.goto(pageUrl(address.port, file), { waitUntil: 'load' });
+      await page.goto(`${origin}/ai-pdlc-learning-site/${file}`, { waitUntil: 'load' });
       await page.evaluate(() => document.fonts.ready);
       for (const width of [320, 390, 768, 1024, 1440]) {
         await page.setViewport({ width, height: 1000 });

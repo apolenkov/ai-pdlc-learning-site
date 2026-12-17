@@ -12,7 +12,7 @@ export const PAGE_SOURCE = 'docs/pages/sdlc-development';
 /** A part marker: `<!-- page-part: name -->`, the name is a file in `<page dir>/<page name without .html>/`. */
 export const PART_MARKER = /<!-- page-part: ([A-Za-z0-9][A-Za-z0-9._-]*) -->/gu;
 /** The generated course map lives next to the parts and is spliced between its own markers, not by a page-part marker. */
-export const COURSE_MAP_PART = 'course-map.html';
+const COURSE_MAP_PART = 'course-map.html';
 /** agent-size-guard stops a commit that grows a file over this many bytes. */
 export const SIZE_LIMIT = 20_000;
 

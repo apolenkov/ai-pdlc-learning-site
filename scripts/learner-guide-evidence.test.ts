@@ -188,6 +188,7 @@ await test('screenshot focus target has clearance below the fixed navigation', a
   assert.match(rule, /scroll-margin-top:\s*calc\(var\(--site-nav-reserve,112px\)\s*\+\s*16px\)/u);
 });
 
+// jscpd:ignore-start — this test keeps its own step-number expectation for the evidence contract.
 const ADVANCED_STEP_NUMBERS: Record<GuideId, readonly number[]> = {
   '0': [],
   '0a': [],
@@ -206,6 +207,7 @@ const ADVANCED_STEP_NUMBERS: Record<GuideId, readonly number[]> = {
   i3: [],
   i4: [],
 };
+// jscpd:ignore-end
 
 /* Duplicating a lone capture exercises the multi-capture grid: every
    screenshot stays lazy inside the one closed group in the supplement after the result. */

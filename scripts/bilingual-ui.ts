@@ -71,7 +71,7 @@ export const addLanguageSwitch = (
   return addLanguageMetadata(switched, path, locale, choices);
 };
 
-export const addLanguageMetadata = (
+const addLanguageMetadata = (
   html: string,
   path: string,
   locale: SiteLocale,

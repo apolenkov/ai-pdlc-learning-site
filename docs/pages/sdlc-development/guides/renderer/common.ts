@@ -1,7 +1,7 @@
 import courseNames from '../../course-names.json' with { type: 'json' };
 import type { GuideId, LearnerStep } from '../../../../../scripts/learner-guide-types.ts';
 
-export const INTENT_COURSE_TITLE = 'Намерение и\u00a0план';
+const INTENT_COURSE_TITLE = 'Намерение и\u00a0план';
 
 export type RouteGroup = 'prep' | 'practice' | 'after';
 export const GROUP_WORDS: Record<RouteGroup, string> = {

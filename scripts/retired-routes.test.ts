@@ -1,22 +1,13 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
 import { buildLearningSite } from './build-learning-pages.ts';
 import { pageOutputPaths, retiredPageRedirects } from './pages-route-manifest.ts';
+import { walk } from './site-requests.ts';
 import { SITE_FILE_LIST } from './site-file-list.ts';
-
-const walk = async (directory: string): Promise<string[]> =>
-  (
-    await Promise.all(
-      (await readdir(directory, { withFileTypes: true })).map(async (entry) => {
-        const path = join(directory, entry.name);
-        return entry.isDirectory() ? walk(path) : [path];
-      }),
-    )
-  ).flat();
 
 await test('retired public addresses redirect to the correct locale home and keep fragments', async (t) => {
   const output = await mkdtemp(join(tmpdir(), 'retired-locale-routes-'));

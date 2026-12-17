@@ -10,7 +10,6 @@ import {
 } from '../docs/pages/sdlc-development/route-strip/model.ts';
 import { renderStrip, STEPS_INTENT } from '../docs/pages/sdlc-development/route-strip/strip.ts';
 import {
-  codeOf,
   FILM_MANIFESTS,
   formatDuration,
   INTENT_INDEX,
@@ -26,6 +25,7 @@ import {
 import { guideContent } from './guide-content.ts';
 import { pageOutputPaths } from './pages-route-manifest.ts';
 import { overview } from '../docs/pages/sdlc-development/guides/content/stage-i-overview.ts';
+import { assertMapSteps } from './course-names-contract-fixtures.ts';
 import { readPageSource } from './page-parts.ts';
 
 const root = resolve(import.meta.dirname, '..');
@@ -266,22 +266,10 @@ await test('the intent course page carries the generated intent map', async () =
     1,
     'the hand-written page keeps exactly one map slot',
   );
-  const steps = [
-    ...intent.matchAll(/id="map-([^"]+)"[^]*?<a href="([^"]+)">([\s\S]*?)<\/a>/gu),
-  ].map(([, code, href, title = '']) => [code, href, title.replaceAll('<wbr>', '')]);
   const expected = names.route
     .filter((entry) => entry.group === 'prep' || entry.course === 'intent')
     .map((entry) => entry.id);
-  assert.deepEqual(
-    steps.map(([code]) => code).sort(),
-    [...expected.map((id) => codeOf(names, id)), ...names.extras.map((extra) => extra.code)].sort(),
-  );
-  for (const id of expected) {
-    assert.deepEqual(
-      steps.find(([code]) => code === codeOf(names, id)),
-      [codeOf(names, id), pageOf(names, id), names.guides[id]!.title],
-    );
-  }
+  assertMapSteps(intent, names, expected);
   // Every intent step now has a film: the map names its page, the player anchor and the manifest duration.
   const intentSteps = names.route.filter((entry) => entry.course === 'intent');
   for (const entry of intentSteps) {

@@ -318,81 +318,93 @@ await test('192k передаётся запасному aac_at без изме�
 // ---------- AAC encoder (--audio-encoder aac|aac_at) and fallback path at TP > −1.5 ----------
 const spectator = (): { calls: string[][]; enc: string[] } => ({ calls: [], enc: [] });
 
-await test('кодер aac, true peak готового файла в норме: пересборки нет, encoder=aac, fallbackReason=null', () => {
+const withAacRun = (
+  options: (opts: ReturnType<typeof sandbox>['opts']) => Parameters<typeof runVoiceOnly>[1],
+  peaks: Record<string, number>,
+  check: (run: {
+    s: ReturnType<typeof sandbox>;
+    t: ReturnType<typeof spectator>;
+    r: ReturnType<typeof runVoiceOnly>;
+  }) => void,
+): void => {
   const s = sandbox();
   try {
     const t = spectator();
     const r = runVoiceOnly(
       s.config(),
-      s.opts,
+      options(s.opts),
       'pin',
-      fake(t.calls, 'dynamic', undefined, { aac: -1.6 }, t.enc),
+      fake(t.calls, 'dynamic', undefined, peaks, t.enc),
     );
-    assert.equal(r['status'], 'BUILT');
-    assert.equal(r['encoder'], 'aac');
-    assert.equal(r['requestedEncoder'], 'aac');
-    assert.equal(r['fallbackReason'], null);
-    assert.equal(r['fallback'], null);
-    assert.equal(r['encodedTruePeakDb'] !== null && Number(r['encodedTruePeakDb']) < -1.59, true);
-    assert.deepEqual(t.enc, ['aac']);
+    check({ s, t, r });
   } finally {
     rmSync(s.dir, { recursive: true });
   }
+};
+
+await test('кодер aac, true peak готового файла в норме: пересборки нет, encoder=aac, fallbackReason=null', () => {
+  withAacRun(
+    (opts) => opts,
+    { aac: -1.6 },
+    ({ t, r }) => {
+      assert.equal(r['status'], 'BUILT');
+      assert.equal(r['encoder'], 'aac');
+      assert.equal(r['requestedEncoder'], 'aac');
+      assert.equal(r['fallbackReason'], null);
+      assert.equal(r['fallback'], null);
+      assert.equal(r['encodedTruePeakDb'] !== null && Number(r['encodedTruePeakDb']) < -1.59, true);
+      assert.deepEqual(t.enc, ['aac']);
+    },
+  );
 });
 
 await test('кодер aac дал TP > −1,5: второй проход пересобран с aac_at, причина в квитанции, отклонённый результат рядом', () => {
-  const s = sandbox();
-  try {
-    const t = spectator();
-    const r = runVoiceOnly(
-      s.config(),
-      s.opts,
-      'pin',
-      fake(t.calls, 'dynamic', undefined, { aac: -0.81, aac_at: -2.1 }, t.enc),
-    );
-    assert.deepEqual(t.enc, ['aac', 'aac_at']);
-    assert.equal(t.calls.length, 3); // pass1, pass2 aac, pass2 aac_at
-    assert.equal(r['status'], 'BUILT');
-    assert.equal(r['encoder'], 'aac_at');
-    assert.equal(r['requestedEncoder'], 'aac');
-    assert.match(String(r['fallbackReason']), /-0\.81 dBTP > -1\.5 при кодере aac/);
-    assert.equal(
-      r['encodedTruePeakDb'] !== null && Math.abs(Number(r['encodedTruePeakDb']) + 2.1) < 1e-3,
-      true,
-    );
-    const a2 = r['argv2'];
-    assert.ok(Array.isArray(a2));
-    assert.equal(a2[a2.indexOf('-c:a') + 1], 'aac_at');
-    assert.deepEqual(a2, t.calls[2]);
-    const fb = r['fallback'];
-    assert.ok(isRec(fb) && Array.isArray(fb['argv2']));
-    assert.equal(fb['argv2'][fb['argv2'].indexOf('-c:a') + 1], 'aac');
-    assert.equal(
-      fb['encodedTruePeakDb'] !== null && Math.abs(Number(fb['encodedTruePeakDb']) + 0.81) < 1e-3,
-      true,
-    );
-    assert.deepEqual(readdirSync(s.opts.outDir).sort(), [
-      'fake.aac-rejected.mp4',
-      'fake.mp4',
-      'fake.mp4.aac-rejected.pass2.stderr.log',
-      'fake.mp4.pass1.stderr.log',
-      'fake.mp4.pass2.stderr.log',
-      'fake.mp4.receipt.json',
-    ]);
-    assert.equal(readFileSync(join(s.opts.outDir, 'fake.mp4'), 'utf8'), 'mp4-bytes-aac_at');
-    assert.equal(
-      readFileSync(join(s.opts.outDir, 'fake.aac-rejected.mp4'), 'utf8'),
-      'mp4-bytes-aac',
-    );
-    // except the encoder and the result path, the argv of both attempts match token for token
-    const fbArgv: unknown[] = fb['argv2'];
-    assert.deepEqual(
-      fbArgv.filter((tok, i) => tok !== a2[i]),
-      ['aac'],
-    );
-  } finally {
-    rmSync(s.dir, { recursive: true });
-  }
+  withAacRun(
+    (opts) => opts,
+    { aac: -0.81, aac_at: -2.1 },
+    ({ s, t, r }) => {
+      assert.deepEqual(t.enc, ['aac', 'aac_at']);
+      assert.equal(t.calls.length, 3); // pass1, pass2 aac, pass2 aac_at
+      assert.equal(r['status'], 'BUILT');
+      assert.equal(r['encoder'], 'aac_at');
+      assert.equal(r['requestedEncoder'], 'aac');
+      assert.match(String(r['fallbackReason']), /-0\.81 dBTP > -1\.5 при кодере aac/);
+      assert.equal(
+        r['encodedTruePeakDb'] !== null && Math.abs(Number(r['encodedTruePeakDb']) + 2.1) < 1e-3,
+        true,
+      );
+      const a2 = r['argv2'];
+      assert.ok(Array.isArray(a2));
+      assert.equal(a2[a2.indexOf('-c:a') + 1], 'aac_at');
+      assert.deepEqual(a2, t.calls[2]);
+      const fb = r['fallback'];
+      assert.ok(isRec(fb) && Array.isArray(fb['argv2']));
+      assert.equal(fb['argv2'][fb['argv2'].indexOf('-c:a') + 1], 'aac');
+      assert.equal(
+        fb['encodedTruePeakDb'] !== null && Math.abs(Number(fb['encodedTruePeakDb']) + 0.81) < 1e-3,
+        true,
+      );
+      assert.deepEqual(readdirSync(s.opts.outDir).sort(), [
+        'fake.aac-rejected.mp4',
+        'fake.mp4',
+        'fake.mp4.aac-rejected.pass2.stderr.log',
+        'fake.mp4.pass1.stderr.log',
+        'fake.mp4.pass2.stderr.log',
+        'fake.mp4.receipt.json',
+      ]);
+      assert.equal(readFileSync(join(s.opts.outDir, 'fake.mp4'), 'utf8'), 'mp4-bytes-aac_at');
+      assert.equal(
+        readFileSync(join(s.opts.outDir, 'fake.aac-rejected.mp4'), 'utf8'),
+        'mp4-bytes-aac',
+      );
+      // except the encoder and the result path, the argv of both attempts match token for token
+      const fbArgv: unknown[] = fb['argv2'];
+      assert.deepEqual(
+        fbArgv.filter((tok, i) => tok !== a2[i]),
+        ['aac'],
+      );
+    },
+  );
 });
 
 await test('запрошен aac_at: сразу aac_at, пересборки нет; TP выше порога и с aac_at — BUILT_P6_FAIL с причиной', () => {

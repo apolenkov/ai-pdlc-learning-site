@@ -21,7 +21,7 @@ export const escapeHtml = (text: string): string =>
  * Chip in the finale card: step number, or the first word of a preparation title ("Why", "SDD");
  * "Markdown, Git, GitLab" gets the shorter "Git".
  */
-export const finaleLabel = (step: RouteStep): string =>
+const finaleLabel = (step: RouteStep): string =>
   step.number ||
   { '0a': 'Git' }[step.id] ||
   (step.group === 'prep'

@@ -126,6 +126,7 @@ await test('the guide script runs both inline-code enhancers on the rendered bod
 const ENHANCEMENTS =
   'docs/pages/sdlc-development/guides/learning-enhancements/08-course-map-and-rhythm.css';
 
+// jscpd:ignore-start — the CSS block fixtures mirror scripts/course-map-grid.test.ts, owned by another change.
 /** Body of the first `@media` block whose query matches `query`. */
 const mediaBlock = (css: string, query: RegExp): string => {
   for (const match of css.matchAll(/@media\s*(\([^{]+?)\s*\{/gu)) {
@@ -151,6 +152,7 @@ const rule = (block: string, selector: RegExp): { selector: string; body: string
   const close = block.indexOf('}', open);
   return { selector: block.slice(match.index, open).trim(), body: block.slice(open + 1, close) };
 };
+// jscpd:ignore-end
 
 await test('the scheme hint scrolls with each scrolling viewport on phones and tablets', async () => {
   const css = await readFile(ENHANCEMENTS, 'utf8');

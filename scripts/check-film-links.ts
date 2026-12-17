@@ -22,7 +22,7 @@ const course = args.find((arg) => arg.startsWith('--course='))?.split('=')[1] ??
 assert.ok(['all', 'analysis', 'intent'].includes(course), `unknown course: ${course}`);
 const walkAnalysis = course !== 'intent';
 const walkIntent = course !== 'analysis';
-export const VIEWPORTS: [number, number][] = [
+const VIEWPORTS: [number, number][] = [
   [1440, 900],
   [1024, 900],
   [390, 844],

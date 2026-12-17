@@ -2,9 +2,90 @@ import assert from 'node:assert/strict';
 import { GUIDE_VIDEO_DIR, mediaUrl, sha256, type VideoSpec } from './guide-video.ts';
 import { dirname, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
-import { cp, mkdir, mkdtemp, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
 export const mp4 = Buffer.from('fake mp4 bytes');
+
+type MasterManifest = {
+  file: string;
+  sha256: string;
+  size: number;
+  url: string;
+  version: string;
+  duration: number;
+  master: { file: string; sha256: string; size: number };
+};
+
+/** Check the shared shape of a film manifest with a master pin. */
+function assertMasterManifest(manifest: unknown): asserts manifest is MasterManifest {
+  assert.ok(manifest !== null && typeof manifest === 'object');
+  assert.ok('file' in manifest && typeof manifest.file === 'string');
+  assert.ok('sha256' in manifest && typeof manifest.sha256 === 'string');
+  assert.ok('size' in manifest && typeof manifest.size === 'number');
+  assert.ok('url' in manifest && typeof manifest.url === 'string');
+  assert.ok('version' in manifest && typeof manifest.version === 'string');
+  assert.ok('duration' in manifest && typeof manifest.duration === 'number');
+  assert.ok(
+    'master' in manifest &&
+      manifest.master !== null &&
+      typeof manifest.master === 'object' &&
+      'file' in manifest.master &&
+      typeof manifest.master.file === 'string' &&
+      'sha256' in manifest.master &&
+      typeof manifest.master.sha256 === 'string' &&
+      'size' in manifest.master &&
+      typeof manifest.master.size === 'number',
+  );
+}
+
+export const readMasterManifest = async (dir: string): Promise<MasterManifest> => {
+  const manifest: unknown = JSON.parse(await readFile(resolve(dir, 'video-manifest.json'), 'utf8'));
+  assertMasterManifest(manifest);
+  return manifest;
+};
+
+/** Read the chapter list of a film and check every entry has numeric number and end. */
+export const readFilmChapters = async (
+  dir: string,
+  base: string,
+): Promise<{ n: number; end: number }[]> => {
+  const chapters: unknown = JSON.parse(
+    await readFile(resolve(dir, `${base}.chapters.json`), 'utf8'),
+  );
+  assert.ok(Array.isArray(chapters));
+  assert.ok(
+    chapters.every(
+      (chapter: unknown): chapter is { n: number; end: number } =>
+        chapter !== null &&
+        typeof chapter === 'object' &&
+        'n' in chapter &&
+        typeof chapter.n === 'number' &&
+        'end' in chapter &&
+        typeof chapter.end === 'number',
+    ),
+  );
+  return chapters;
+};
+
+/** Copy the tracked guide video sources (without mp4 files) into a fixture root. */
+export const copyGuideAssets = async (root: string): Promise<void> => {
+  await cp(resolve(GUIDE_VIDEO_DIR), join(root, GUIDE_VIDEO_DIR), {
+    recursive: true,
+    filter: (path) => !path.endsWith('.mp4'),
+  });
+};
+
+/** Copied lesson video assets every rendered film page references. */
+export const assertGuideVideoAssets = async (out: string, base: string): Promise<void> => {
+  for (const name of [
+    `${base}-720p.mp4`,
+    `${base}.vtt`,
+    `${base}-poster.jpg`,
+    'guide-video.css',
+    'guide-video.js',
+  ])
+    assert.ok((await readFile(join(out, 'guides/assets/video', name))).length > 0, name);
+};
 
 /**
  * A 1080p master is either in the media release (its URL) or lost before the Mac was handed over:
@@ -25,10 +106,7 @@ export const assertMasterPin = (master: object): void => {
 /** A throwaway repo root with the tracked video files and a built block-0a page. */
 export const fixture = async (withVideo: boolean) => {
   const root = await mkdtemp(join(tmpdir(), 'guide-video-'));
-  await cp(resolve(GUIDE_VIDEO_DIR), join(root, GUIDE_VIDEO_DIR), {
-    recursive: true,
-    filter: (path) => !path.endsWith('.mp4'),
-  });
+  await copyGuideAssets(root);
   await writeFile(
     join(root, GUIDE_VIDEO_DIR, 'video-manifest.json'),
     JSON.stringify({

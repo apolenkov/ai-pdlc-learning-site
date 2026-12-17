@@ -11,7 +11,14 @@ import {
   sha256,
   BLOCK_R4LEGACY,
 } from './guide-video.ts';
-import { mp4, assertMasterPin } from './guide-video-test-support.ts';
+import {
+  assertGuideVideoAssets,
+  assertMasterPin,
+  copyGuideAssets,
+  mp4,
+  readFilmChapters,
+  readMasterManifest,
+} from './guide-video-test-support.ts';
 
 /**
  * The C4 film: tracked manifest, captions, chapters and poster under video/block-r4/, mp4 under
@@ -19,10 +26,7 @@ import { mp4, assertMasterPin } from './guide-video-test-support.ts';
  */
 const r4Fixture = async (withVideo: boolean) => {
   const root = await mkdtemp(join(tmpdir(), 'guide-video-r4-'));
-  await cp(resolve(GUIDE_VIDEO_DIR), join(root, GUIDE_VIDEO_DIR), {
-    recursive: true,
-    filter: (path) => !path.endsWith('.mp4'),
-  });
+  await copyGuideAssets(root);
   await mkdir(join(root, 'video/block-r4'), { recursive: true });
   for (const file of ['block-r4.vtt', 'block-r4.chapters.json', 'block-r4-poster.jpg']) {
     await cp(resolve('video/block-r4', file), join(root, 'video/block-r4', file));
@@ -60,63 +64,18 @@ await test('С4 film: the player gets its file, captions, poster and part mode',
     html,
     /id="guide-video-chapters" data-file="block-r4-720p\.mp4" data-vtt="block-r4\.vtt" data-aria="[^"]+" data-steps="0" data-poster="block-r4-poster\.jpg">\[\{"n":0,/u,
   );
-  for (const name of [
-    'block-r4-720p.mp4',
-    'block-r4.vtt',
-    'block-r4-poster.jpg',
-    'guide-video.css',
-    'guide-video.js',
-  ]) {
-    assert.ok((await readFile(join(out, 'guides/assets/video', name))).length > 0, name);
-  }
+  await assertGuideVideoAssets(out, 'block-r4');
 });
 
 await test('С4 film manifest matches its release assets, subtitles, chapters and poster', async () => {
   const dir = resolve(import.meta.dirname, '../video/block-r4');
-  const manifest: unknown = JSON.parse(await readFile(resolve(dir, 'video-manifest.json'), 'utf8'));
-  assert.ok(manifest !== null && typeof manifest === 'object');
-  assert.ok('file' in manifest && typeof manifest.file === 'string');
-  assert.ok('sha256' in manifest && typeof manifest.sha256 === 'string');
-  assert.ok('size' in manifest && typeof manifest.size === 'number');
-  assert.ok('url' in manifest && typeof manifest.url === 'string');
-  assert.ok('version' in manifest && typeof manifest.version === 'string');
-  assert.ok('duration' in manifest && typeof manifest.duration === 'number');
-  assert.ok(
-    'master' in manifest &&
-      manifest.master !== null &&
-      typeof manifest.master === 'object' &&
-      'file' in manifest.master &&
-      typeof manifest.master.file === 'string' &&
-      'sha256' in manifest.master &&
-      typeof manifest.master.sha256 === 'string' &&
-      'size' in manifest.master &&
-      typeof manifest.master.size === 'number',
-  );
+  const manifest = await readMasterManifest(dir);
   assert.match(manifest.sha256, /^[0-9a-f]{64}$/u);
   assert.match(manifest.master.sha256, /^[0-9a-f]{64}$/u);
   assert.ok(manifest.sha256.startsWith(manifest.version));
   assert.equal(manifest.url, mediaUrl(manifest.file, manifest.sha256));
   assertMasterPin(manifest.master);
-  const chapters: unknown = JSON.parse(
-    await readFile(resolve(dir, 'block-r4.chapters.json'), 'utf8'),
-  );
-  assert.ok(Array.isArray(chapters));
-  assert.ok(
-    chapters.every(
-      (
-        chapter: unknown,
-      ): chapter is {
-        n: number;
-        end: number;
-      } =>
-        chapter !== null &&
-        typeof chapter === 'object' &&
-        'n' in chapter &&
-        typeof chapter.n === 'number' &&
-        'end' in chapter &&
-        typeof chapter.end === 'number',
-    ),
-  );
+  const chapters = await readFilmChapters(dir, 'block-r4');
   assert.deepEqual(
     chapters.map((chapter) => chapter.n),
     [0, 1, 2, 3, 4, 5, 6, 7, 8],
@@ -147,10 +106,7 @@ await test('block-r4 captions tell the branch ending after step 5', async () => 
  */
 const r4legacyFixture = async (withVideo: boolean) => {
   const root = await mkdtemp(join(tmpdir(), 'guide-video-r4legacy-'));
-  await cp(resolve(GUIDE_VIDEO_DIR), join(root, GUIDE_VIDEO_DIR), {
-    recursive: true,
-    filter: (path) => !path.endsWith('.mp4'),
-  });
+  await copyGuideAssets(root);
   await mkdir(join(root, 'video/block-r4legacy'), { recursive: true });
   for (const file of [
     'block-r4legacy.vtt',
@@ -192,58 +148,18 @@ await test('С4 legacy film: the player gets its file, captions, poster and part
     html,
     /id="guide-video-chapters" data-file="block-r4legacy-720p\.mp4" data-vtt="block-r4legacy\.vtt" data-aria="[^"]+" data-steps="0" data-poster="block-r4legacy-poster\.jpg">\[\{"n":0,/u,
   );
-  for (const name of [
-    'block-r4legacy-720p.mp4',
-    'block-r4legacy.vtt',
-    'block-r4legacy-poster.jpg',
-    'guide-video.css',
-    'guide-video.js',
-  ]) {
-    assert.ok((await readFile(join(out, 'guides/assets/video', name))).length > 0, name);
-  }
+  await assertGuideVideoAssets(out, 'block-r4legacy');
 });
 
 await test('С4 legacy film manifest matches its release assets, subtitles, chapters and poster', async () => {
   const dir = resolve(import.meta.dirname, '../video/block-r4legacy');
-  const manifest: unknown = JSON.parse(await readFile(resolve(dir, 'video-manifest.json'), 'utf8'));
-  assert.ok(manifest !== null && typeof manifest === 'object');
-  assert.ok('file' in manifest && typeof manifest.file === 'string');
-  assert.ok('sha256' in manifest && typeof manifest.sha256 === 'string');
-  assert.ok('size' in manifest && typeof manifest.size === 'number');
-  assert.ok('url' in manifest && typeof manifest.url === 'string');
-  assert.ok('version' in manifest && typeof manifest.version === 'string');
-  assert.ok('duration' in manifest && typeof manifest.duration === 'number');
-  assert.ok(
-    'master' in manifest &&
-      manifest.master !== null &&
-      typeof manifest.master === 'object' &&
-      'file' in manifest.master &&
-      typeof manifest.master.file === 'string' &&
-      'sha256' in manifest.master &&
-      typeof manifest.master.sha256 === 'string' &&
-      'size' in manifest.master &&
-      typeof manifest.master.size === 'number',
-  );
+  const manifest = await readMasterManifest(dir);
   assert.match(manifest.sha256, /^[0-9a-f]{64}$/u);
   assert.match(manifest.master.sha256, /^[0-9a-f]{64}$/u);
   assert.ok(manifest.sha256.startsWith(manifest.version));
   assert.equal(manifest.url, mediaUrl(manifest.file, manifest.sha256));
   assertMasterPin(manifest.master);
-  const chapters: unknown = JSON.parse(
-    await readFile(resolve(dir, 'block-r4legacy.chapters.json'), 'utf8'),
-  );
-  assert.ok(Array.isArray(chapters));
-  assert.ok(
-    chapters.every(
-      (chapter: unknown): chapter is { n: number; end: number } =>
-        chapter !== null &&
-        typeof chapter === 'object' &&
-        'n' in chapter &&
-        typeof chapter.n === 'number' &&
-        'end' in chapter &&
-        typeof chapter.end === 'number',
-    ),
-  );
+  const chapters = await readFilmChapters(dir, 'block-r4legacy');
   assert.deepEqual(
     chapters.map((chapter) => chapter.n),
     [0, 1, 2, 3, 4, 5, 6, 7],

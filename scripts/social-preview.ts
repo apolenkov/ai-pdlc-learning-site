@@ -2,9 +2,9 @@ import { SITE_URL } from './bilingual-locales.ts';
 
 /** Link-preview (Open Graph) tags of the public landing, taken from the page itself: its title and lede. */
 export { SITE_URL };
-export const OG_IMAGE = 'og-cover.png';
-export const OG_IMAGE_WIDTH = 1200;
-export const OG_IMAGE_HEIGHT = 627;
+const OG_IMAGE = 'og-cover.png';
+const OG_IMAGE_WIDTH = 1200;
+const OG_IMAGE_HEIGHT = 627;
 
 const escapeAttribute = (value: string): string =>
   value.replace(/&/gu, '&amp;').replace(/"/gu, '&quot;').replace(/</gu, '&lt;');

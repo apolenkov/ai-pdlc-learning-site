@@ -61,8 +61,8 @@ export const addTerminalCopyButtons = (): void => {
  * How long the button itself shows "Copied ✓": the eye is on the button, not on a line below the
  * block.
  */
-export const COPIED_MS = 2000;
-export const COPIED_LABEL = 'Скопировано ✓';
+const COPIED_MS = 2000;
+const COPIED_LABEL = 'Скопировано ✓';
 
 const showCopied = (button: HTMLButtonElement): void => {
   const idle = button.dataset['idleLabel'] ?? button.textContent ?? '';

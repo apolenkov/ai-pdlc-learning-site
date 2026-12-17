@@ -1,15 +1,10 @@
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
-import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
-import { extname, join, resolve, sep } from 'node:path';
-import { tmpdir } from 'node:os';
+import { readFile, readdir } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
 import test from 'node:test';
 
-import puppeteer from 'puppeteer-core';
-
-import { buildLearningSite } from './build-learning-pages.ts';
+import { openBuiltSitePage } from './browser-test-support.ts';
 import { translatedPagePaths } from './bilingual-routes.ts';
-import { findChrome } from './find-chrome.ts';
 import { EXAMPLE_MARKDOWN } from './guide-content.ts';
 import {
   compareLiteralNodes,
@@ -180,30 +175,6 @@ const normalizeNumber = (value: string): string => {
   const fraction = unsigned.slice(decimalIndex + 1);
   return `${sign}${integer}.${fraction}`;
 };
-const contentType = (filename: string): string =>
-  ({ '.css': 'text/css', '.html': 'text/html', '.js': 'text/javascript', '.svg': 'image/svg+xml' })[
-    extname(filename)
-  ] ?? 'application/octet-stream';
-
-const serveFile = async (
-  output: string,
-  pathname: string,
-  response: import('node:http').ServerResponse,
-): Promise<void> => {
-  const requested = resolve(output, '.' + decodeURIComponent(pathname));
-  if (requested !== output && !requested.startsWith(output + sep)) {
-    response.writeHead(403).end();
-    return;
-  }
-  try {
-    const content = await readFile(requested);
-    response.writeHead(200, { 'content-type': contentType(requested) });
-    response.end(content);
-  } catch {
-    response.writeHead(404).end();
-  }
-};
-
 const sortedMarkdownParts = async (directory: string): Promise<string[]> =>
   (await readdir(resolve(guideRoot, directory)))
     .filter((name) => name.endsWith('.md'))
@@ -399,34 +370,7 @@ const russianMarkedLiterals = (route: string, nodes: LiteralNode[]) => {
 };
 
 await test('the built DOM preserves code and pre text across all 44 EN/RU route pairs', async (t) => {
-  const output = await mkdtemp(join(tmpdir(), 'bilingual-literal-dom-'));
-  t.after(() => rm(output, { recursive: true, force: true }));
-  await buildLearningSite(output);
-
-  const server = createServer((request, response) => {
-    const pathname = new URL(request.url ?? '/', 'http://127.0.0.1').pathname;
-    void serveFile(output, pathname, response).catch(() => {
-      if (!response.headersSent) response.writeHead(500).end();
-      else response.destroy();
-    });
-  });
-  await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
-  t.after(() => server.close());
-  const address = server.address();
-  assert.ok(address && typeof address !== 'string');
-  const origin = 'http://127.0.0.1:' + address.port;
-  const browser = await puppeteer.launch({
-    executablePath: await findChrome(),
-    headless: true,
-    args: process.env.CI === 'true' ? ['--no-sandbox'] : [],
-  });
-  t.after(() => browser.close());
-  const page = await browser.newPage();
-  await page.setRequestInterception(true);
-  page.on('request', (request) => {
-    if (request.url().startsWith(origin)) void request.continue().catch(() => undefined);
-    else void request.abort().catch(() => undefined);
-  });
+  const { output, origin, page } = await openBuiltSitePage(t, 'bilingual-literal-dom-');
 
   const routes = translatedPagePaths(process.cwd());
   assert.equal(routes.length, 44);

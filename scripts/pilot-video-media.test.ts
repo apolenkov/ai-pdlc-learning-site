@@ -2,11 +2,12 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import fs, { type ReadStream } from 'node:fs';
 import { mkdir, mkdtemp, rm, truncate, writeFile } from 'node:fs/promises';
-import { createServer, get, type Server } from 'node:http';
+import { createServer, get } from 'node:http';
 import { syncBuiltinESMExports } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { mock, test } from 'node:test';
+import { portOf, requestOutcome } from './command-test-support.ts';
 import { media } from './pilot-video-media.ts';
 
 // A sparse file: far more than the socket buffers of both sides hold, so the player always leaves
@@ -26,12 +27,6 @@ const site = async (t: test.TestContext): Promise<string> => {
   await writeFile(join(root, 'big.mp4'), '');
   await truncate(join(root, 'big.mp4'), bigSize);
   return root;
-};
-
-const portOf = (server: Server): number => {
-  const address = server.address();
-  assert.ok(address && typeof address !== 'string');
-  return address.port;
 };
 
 /** A server that answers every request with the media handler of the pilot preview. */
@@ -141,14 +136,7 @@ await test(
     // The file passes the size check and then cannot be read.
     const original = fs.createReadStream;
     spyOnOpenedFiles(t, () => original(join(root, 'gone.mp4')));
-    const outcome = await new Promise<string>((resolveOutcome) => {
-      const request = get(`${origin}/film.mp4`, (response) => {
-        response.resume();
-        response.on('error', () => resolveOutcome('aborted'));
-        response.on('close', () => resolveOutcome(response.complete ? 'complete' : 'aborted'));
-      });
-      request.on('error', () => resolveOutcome('aborted'));
-    });
+    const outcome = await requestOutcome(`${origin}/film.mp4`);
     assert.equal(outcome, 'aborted');
   },
 );

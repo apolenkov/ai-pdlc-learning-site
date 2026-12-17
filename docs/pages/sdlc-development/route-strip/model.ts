@@ -14,7 +14,7 @@ export type RouteStep = {
   branchOf: string | null;
   course?: string;
 };
-export type StepState = 'passed' | 'current' | 'ahead';
+type StepState = 'passed' | 'current' | 'ahead';
 type Names = {
   route: { id: string; code: string; number: string; group: string; course?: string }[];
   branches: { id: string; of: string; code: string; number: string; branchOf: string }[];

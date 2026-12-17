@@ -1,12 +1,12 @@
-import { build } from 'esbuild';
 import { fileURLToPath } from 'node:url';
 
 import '../docs/pages/sdlc-development/guides/guide-stages.ts';
+import { bundleBrowserScript } from './bundle-browser-script.ts';
 // Importing guide-stages.ts runs the data loader once.
 export const guideContent = globalThis.guideContent;
 
 /** Screenshot paths (relative to guides/) per guide, in step order. */
-export const guideScreenshotsById: Record<string, string[]> = Object.fromEntries(
+const guideScreenshotsById: Record<string, string[]> = Object.fromEntries(
   Object.entries(guideContent.stages).map(([id, guide]) => [
     id,
     guide.steps.flatMap((step) =>
@@ -19,7 +19,7 @@ export const guideScreenshotsById: Record<string, string[]> = Object.fromEntries
 );
 
 // Step screenshots come from the guide data; only images used outside the steps are listed by hand.
-export const GUIDE_IMAGES_OUTSIDE_STEPS = [
+const GUIDE_IMAGES_OUTSIDE_STEPS = [
   'assets/kilo-installed-extension.png',
   'assets/opencode-web-provider-form.png',
 ];
@@ -66,21 +66,8 @@ export const readGuideSource = async (): Promise<string> =>
   (await Promise.all(GUIDE_SCRIPTS.map(readGuideScriptSource))).join('\n');
 
 /** Bundle each entry once as a classic script, including its static JSON and TS imports. */
-export const readGuideScriptSource = async (
-  name: (typeof GUIDE_SCRIPTS)[number],
-): Promise<string> => {
-  const result = await build({
-    absWorkingDir: fileURLToPath(new URL('..', import.meta.url)),
-    entryPoints: [
-      fileURLToPath(new URL(`../docs/pages/sdlc-development/guides/${name}.ts`, import.meta.url)),
-    ],
-    bundle: true,
-    platform: 'browser',
-    format: 'iife',
-    target: 'es2022',
-    charset: 'utf8',
-    write: false,
-    legalComments: 'none',
-  });
-  return result.outputFiles[0]!.text;
-};
+export const readGuideScriptSource = (name: (typeof GUIDE_SCRIPTS)[number]): Promise<string> =>
+  bundleBrowserScript(
+    fileURLToPath(new URL('..', import.meta.url)),
+    fileURLToPath(new URL(`../docs/pages/sdlc-development/guides/${name}.ts`, import.meta.url)),
+  );

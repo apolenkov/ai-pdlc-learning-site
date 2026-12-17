@@ -42,7 +42,7 @@ export function gsapSection(notice: string): { version: string; text: string } |
 }
 
 /** Paths from list entries like "- `path/gsap.min.js`". */
-export function listedPaths(sectionText: string): string[] {
+function listedPaths(sectionText: string): string[] {
   return [...sectionText.matchAll(/^- `([^`]+)`$/gm)].map((m) => m[1] ?? '');
 }
 

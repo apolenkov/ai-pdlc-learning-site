@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 export const MAX_ARCHIVE_BYTES = 209_715_200;
 export const MAX_UNPACKED_KIB = 204_800;
-export const REQUIRED_PAGES = ['index.html', 'course/guides/index.html'];
+const REQUIRED_PAGES = ['index.html', 'course/guides/index.html'];
 
 export interface SitePackageLimits {
   maxArchiveBytes?: number;

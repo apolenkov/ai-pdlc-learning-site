@@ -65,7 +65,8 @@ const walk = async (dir: string): Promise<string[]> =>
     )
   ).flat();
 
-// Approved page captions.
+// Approved page captions pinned independently from the renderer map.
+// jscpd:ignore-start — the test verifies the approved caption text without importing EXAMPLE_CAPTIONS.
 const expectedCaptions: Readonly<Record<string, string>> = {
   'examples/credit-calculator-intents/README.md':
     'Материалы учебного кредитного калькулятора: обращение, шаблоны и образцы.',
@@ -88,6 +89,7 @@ const expectedCaptions: Readonly<Record<string, string>> = {
   'examples/legacy-calculator/observed-2026.md':
     'Наблюдения аналитика к шагу 6б «Описываем действующий продукт» курса анализа.',
 };
+// jscpd:ignore-end
 
 await test('the built site has a page for every example file and no link opens a bare .md', async () => {
   const out = await mkdtemp(join(tmpdir(), 'example-pages-'));

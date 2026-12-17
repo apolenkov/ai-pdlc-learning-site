@@ -1,3 +1,13 @@
+import { execFileSync } from 'node:child_process';
+
+/** Run one git command in a scratch repository using the isolated test environment. */
+export const gitCommand = (cwd: string, ...args: string[]): string =>
+  execFileSync('git', ['-C', cwd, ...args], {
+    encoding: 'utf8',
+    env: isolatedGitEnv(),
+    stdio: ['ignore', 'pipe', 'pipe'],
+  }).trim();
+
 /**
  * The environment for the git commands a test runs in a scratch repository.
  *
