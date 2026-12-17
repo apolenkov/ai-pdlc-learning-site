@@ -52,7 +52,7 @@
   "следующем разделе": "next section",
   "Путь intent.md к одобрению": "How intent.md gets to approval",
   "Ветка с intent.md, запрос на слияние, комментарии техлида и аналитика, одно одобрение владельца продукта и запись передачи в анализ.": "A branch with intent.md, a merge request, comments from the tech lead and the analyst, one approval from the product owner, and a handoff record to analysis.",
-  "из ветки в main": "from the branch into main",
+  "из ветки в main": "from branch to main",
   "техлид и аналитик": "tech lead and analyst",
   "одно, владельца": "one, from the owner",
   "ревизия и change-N": "revision and change-N",
