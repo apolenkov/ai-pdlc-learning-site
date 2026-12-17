@@ -20,7 +20,7 @@
   "2 · Ревью последней версии": "2 · Review of the latest version",
   "3 · Принятие": "3 · Acceptance",
   "Commit → Push в ту же ветку": "Commit → Push to the same branch",
-  "Delete source branch снять, если нужна": "Uncheck Delete source branch if the branch is needed",
+  "Delete source branch снять, если нужна": "Keep branch? Uncheck Delete source branch",
   "Merge: в форке ученик, в команде техлид": "Merge: learner in a fork, tech lead in a team",
   "Re-request review и @ владельцу": "Re-request review and @ the owner",
   "source → целевая ветка шага": "source → step target branch",
