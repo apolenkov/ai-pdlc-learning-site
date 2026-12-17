@@ -48,6 +48,64 @@ const newMobilePage = async (): Promise<Page> => {
   return page;
 };
 
+const measureCollapsedPreview = async (page: Page) =>
+  page.evaluate(() => {
+    const element = document.querySelector<HTMLElement>('.example-preview')!;
+    const details = element
+      .closest('.step-example')
+      ?.querySelector<HTMLDetailsElement>('.example-details');
+    const summary = details?.querySelector<HTMLElement>('summary');
+    const style = getComputedStyle(element);
+    const lineHeight = Number.parseFloat(style.lineHeight);
+    const paddingTop = Number.parseFloat(style.paddingTop);
+    const paddingBottom = Number.parseFloat(style.paddingBottom);
+    const borderTop = Number.parseFloat(style.borderTopWidth);
+    const borderBottom = Number.parseFloat(style.borderBottomWidth);
+    const box = element.getBoundingClientRect();
+    const height = box.height;
+    const clamp = style.getPropertyValue('-webkit-line-clamp');
+    const maxHeight = style.maxHeight;
+    element.style.maxHeight = 'none';
+    const clampedHeight = element.getBoundingClientRect().height;
+    element.style.maxHeight = maxHeight;
+    const visibleBottom = box.bottom - borderBottom;
+    const lineRects: { top: number; bottom: number }[] = [];
+    const range = document.createRange();
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      range.selectNodeContents(node);
+      for (const rect of range.getClientRects())
+        if (rect.width > 0.1 && rect.height > 0.1)
+          lineRects.push({ top: rect.top, bottom: rect.bottom });
+    }
+    const crossing = lineRects
+      .filter((rect) => rect.top < visibleBottom - 0.5 && rect.bottom > visibleBottom + 0.5)
+      .map((rect) => ({
+        top: Number(rect.top.toFixed(1)),
+        bottom: Number(rect.bottom.toFixed(1)),
+      }));
+    return {
+      tag: element.tagName,
+      paddingTop,
+      paddingBottom,
+      borderBottom,
+      backgroundColor: style.backgroundColor,
+      borderBottomColor: style.borderBottomColor,
+      ariaHidden: element.getAttribute('aria-hidden'),
+      scrollHeight: element.scrollHeight,
+      contentHeight: height - borderTop - borderBottom - paddingTop - paddingBottom,
+      clampedContentHeight: clampedHeight - borderTop - borderBottom - paddingTop - paddingBottom,
+      lineHeight,
+      clamp,
+      detailsOpen: details?.open,
+      summaryText: (summary?.textContent ?? '').trim(),
+      summaryVisible: summary?.checkVisibility() ?? false,
+      lineRectCount: lineRects.length,
+      visibleBottom: Number(visibleBottom.toFixed(1)),
+      crossing,
+    };
+  });
+
 await Promise.all([
   test('landing stages 01 and 02 open the start of their course pages with 44px touch targets', async () => {
     const page = await newMobilePage();
@@ -167,64 +225,50 @@ await Promise.all([
   }),
 
   test('collapsed example previews show only complete lines and keep the expand control', async () => {
-    const page = await newMobilePage();
+    const page = await browser.newPage();
     try {
       for (const locale of ['ru', 'en', 'he']) {
-        await page.goto(`${baseOrigin}/${locale}/guides/a1-architecture.html`, {
-          waitUntil: 'networkidle0',
-        });
-        await page.waitForFunction(() => document.querySelector('.example-preview') !== null);
-        const preview = await page.evaluate(() => {
-          const element = document.querySelector<HTMLElement>('.example-preview')!;
-          const details = element
-            .closest('.step-example')
-            ?.querySelector<HTMLDetailsElement>('.example-details');
-          const summary = details?.querySelector<HTMLElement>('summary');
-          const style = getComputedStyle(element);
-          const lineHeight = Number.parseFloat(style.lineHeight);
-          const paddingTop = Number.parseFloat(style.paddingTop);
-          const paddingBottom = Number.parseFloat(style.paddingBottom);
-          const height = element.getBoundingClientRect().height;
-          const clamp = style.getPropertyValue('-webkit-line-clamp');
-          const maxHeight = style.maxHeight;
-          element.style.maxHeight = 'none';
-          const clampedHeight = element.getBoundingClientRect().height;
-          element.style.maxHeight = maxHeight;
-          return {
-            tag: element.tagName,
-            paddingTop,
-            paddingBottom,
-            ariaHidden: element.getAttribute('aria-hidden'),
-            scrollHeight: element.scrollHeight,
-            contentHeight: height - paddingTop - paddingBottom,
-            clampedContentHeight: clampedHeight - paddingTop - paddingBottom,
-            lineHeight,
-            clamp,
-            detailsOpen: details?.open,
-            summaryText: (summary?.textContent ?? '').trim(),
-            summaryVisible: summary?.checkVisibility() ?? false,
-          };
-        });
-        assert.equal(preview.tag, 'PRE');
-        assert.equal(preview.ariaHidden, 'true');
-        assert.equal(preview.paddingTop, 11, `${locale}: frame padding stays inside the clamp`);
-        assert.equal(preview.paddingBottom, 11, `${locale}: bottom padding stays inside the clamp`);
-        assert.equal(preview.clamp, '10', `${locale}: preview clamps to ten lines`);
-        assert.equal(preview.detailsOpen, false, `${locale}: full text starts collapsed`);
-        assert.equal(preview.summaryVisible, true, `${locale}: expand summary is visible`);
-        assert.ok(preview.summaryText.length > 0, `${locale}: expand summary has a label`);
-        assert.ok(
-          preview.scrollHeight > preview.contentHeight + preview.lineHeight,
-          `${locale}: preview hides the remaining lines`,
-        );
-        assert.ok(
-          Math.abs(preview.clampedContentHeight - 10 * preview.lineHeight) < 1,
-          `${locale}: clamped height is ten whole lines of content`,
-        );
-        assert.ok(
-          Math.abs(preview.contentHeight - 10 * preview.lineHeight) < 1,
-          `${locale}: visible preview ends on a line boundary, not mid-line`,
-        );
+        for (const width of [1440, 390]) {
+          await page.setViewport({ width, height: 900 });
+          await page.goto(`${baseOrigin}/${locale}/guides/a1-architecture.html`, {
+            waitUntil: 'networkidle0',
+          });
+          await page.waitForFunction(() => document.querySelector('.example-preview') !== null);
+          const preview = await measureCollapsedPreview(page);
+          const context = `${locale} ${width}px`;
+          assert.equal(preview.tag, 'PRE', context);
+          assert.equal(preview.ariaHidden, 'true', context);
+          assert.ok(preview.lineRectCount > 0, `${context}: line rectangles were measured`);
+          assert.deepEqual(
+            preview.crossing,
+            [],
+            `${context}: a line of text crosses the visible bottom edge at ${preview.visibleBottom}px`,
+          );
+          assert.equal(preview.paddingTop, 11, `${context}: top padding stays inside the clamp`);
+          assert.equal(
+            preview.paddingBottom,
+            0,
+            `${context}: no bottom padding for glyph overflow`,
+          );
+          assert.equal(preview.borderBottom, 11, `${context}: bottom frame keeps 11px`);
+          assert.equal(preview.borderBottomColor, preview.backgroundColor, context);
+          assert.equal(preview.clamp, '10', `${context}: preview clamps to ten lines`);
+          assert.equal(preview.detailsOpen, false, `${context}: full text starts collapsed`);
+          assert.equal(preview.summaryVisible, true, `${context}: expand summary is visible`);
+          assert.ok(preview.summaryText.length > 0, `${context}: expand summary has a label`);
+          assert.ok(
+            preview.scrollHeight > preview.contentHeight + preview.lineHeight,
+            `${context}: preview hides the remaining lines`,
+          );
+          assert.ok(
+            Math.abs(preview.clampedContentHeight - 10 * preview.lineHeight) < 1,
+            `${context}: clamped height is ten whole lines of content`,
+          );
+          assert.ok(
+            Math.abs(preview.contentHeight - 10 * preview.lineHeight) < 1,
+            `${context}: visible preview ends on a line boundary, not mid-line`,
+          );
+        }
       }
     } finally {
       await page.close();
