@@ -23,7 +23,7 @@
   "Все этапы": "All stages",
   "Встроенный терминал VS Code · корень репозитория": "VS Code integrated terminal · repository root",
   "Встроенный терминал VS Code · проверка перед сохранением версии": "VS Code integrated terminal · check before saving the version",
-  "Встроенный терминал VS Code · проверка перед удалением": "VS Code integrated terminal · check before deletion",
+  "Маршрут А · так Git показывает подготовленное удаление": "Route A · how Git shows a staged deletion",
   "Всё в одном репозитории: временно, для обучения.": "Everything in one repository: temporary, for training.",
   "Всё в одном репозитории: временно.": "Everything in one repository: temporary.",
   "Вторую копию не скачиваем.": "We don't download a second copy.",
