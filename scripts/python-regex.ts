@@ -73,6 +73,9 @@ function parseResponse(value: unknown): AdapterResponse {
   return { results };
 }
 
+// A batch takes well under a second; a stuck pipe must fail the check instead of hanging a push.
+const ADAPTER_TIMEOUT_MS = 120_000;
+
 function runAdapter(
   rules: readonly PythonRegexRule[],
   texts: readonly string[],
@@ -82,9 +85,10 @@ function runAdapter(
     input: JSON.stringify({ rules, texts, redactIndexes }),
     encoding: 'utf8',
     maxBuffer: 512 * 1024 * 1024,
+    timeout: ADAPTER_TIMEOUT_MS,
   });
   if (result.error) {
-    throw new Error(`corp-guard: Python 3 regex adapter could not start: ${result.error.message}`);
+    throw new Error(`corp-guard: Python 3 regex adapter failed: ${result.error.message}`);
   }
   const exitReason = result.signal
     ? `terminated by signal ${result.signal}`

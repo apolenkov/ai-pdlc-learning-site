@@ -264,3 +264,137 @@ await test('all seven HE presentation speaker notes translate every dynamic fiel
     ) + '\n',
   );
 });
+
+const MIRRORED = 'matrix(-1, 0, 0, 1, 0, 0)';
+
+await test('HE navigation chrome mirrors arrows and keeps the slide counter readable', async (t) => {
+  const { page, origin } = await startHarness(t);
+  await page.setViewport({ width: 1440, height: 900 });
+  await page.goto(origin + '/he/guides/p2-git.html', { waitUntil: 'networkidle0' });
+  const desktop = await page.evaluate(() => {
+    const crumbs = [...document.querySelectorAll('.site-crumbs li')];
+    const transform = (selector: string): string | null => {
+      const element = document.querySelector(selector);
+      return element ? getComputedStyle(element).transform : null;
+    };
+    return {
+      crumbArrow: crumbs[1] ? getComputedStyle(crumbs[1], '::before').content : null,
+      previous: transform('.course-route__edge--prev svg'),
+      next: transform('.course-route__edge--next svg'),
+    };
+  });
+  assert.equal(desktop.crumbArrow, '"←"', 'breadcrumb separator follows the RTL reading direction');
+  assert.equal(desktop.previous, MIRRORED, 'strip previous chevron points right in RTL');
+  assert.equal(desktop.next, MIRRORED, 'strip next chevron points left in RTL');
+
+  await page.setViewport({ width: 390, height: 844 });
+  await page.evaluate(
+    () =>
+      new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
+  );
+  const compact = await page.evaluate(() =>
+    [...document.querySelectorAll('.course-route__arrow svg')].map(
+      (node) => getComputedStyle(node).transform,
+    ),
+  );
+  assert.deepEqual(compact, [MIRRORED, MIRRORED], 'mobile strip arrows are mirrored too');
+
+  await page.setViewport({ width: 1440, height: 900 });
+  await page.goto(origin + '/he/analytics-process-sdd.html', { waitUntil: 'networkidle0' });
+  const deck = await page.evaluate(() => {
+    const counter = document.getElementById('counter');
+    const transform = (selector: string): string | null => {
+      const element = document.querySelector(selector);
+      return element ? getComputedStyle(element).transform : null;
+    };
+    return {
+      counter: counter?.textContent?.trim() ?? null,
+      direction: counter ? getComputedStyle(counter).direction : null,
+      previous: transform('#previous svg'),
+      next: transform('#next svg'),
+    };
+  });
+  assert.equal(deck.counter, '01 / 07', 'slide counter reads left to right');
+  assert.equal(deck.direction, 'ltr');
+  assert.equal(deck.previous, MIRRORED, 'deck previous chevron points right in RTL');
+  assert.equal(deck.next, MIRRORED, 'deck next chevron points left in RTL');
+});
+
+await test('HE map route strip labels stay Hebrew after viewing updates', async (t) => {
+  const { page, origin } = await startHarness(t);
+  await page.setViewport({ width: 1440, height: 900 });
+  for (const path of ['/he/guides/index.html', '/he/guides/intent.html']) {
+    await page.goto(origin + path, { waitUntil: 'networkidle0' });
+    await page.evaluate(() => {
+      document
+        .getElementById('course-map')
+        ?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    });
+    await page.waitForFunction(
+      () => {
+        const strip = document.querySelector('.course-route');
+        if (!strip) return false;
+        const labels = [
+          strip.querySelector('.course-route__status')?.textContent ?? '',
+          strip.querySelector('.course-route__compact')?.textContent ?? '',
+          ...[...strip.querySelectorAll('[aria-label]')].map(
+            (node) => node.getAttribute('aria-label') ?? '',
+          ),
+        ];
+        return labels.every((label) => !/[А-Яа-яЁё]/u.test(label));
+      },
+      { timeout: 5000 },
+    );
+    const labels = await page.evaluate(() => {
+      const strip = document.querySelector('.course-route');
+      return [
+        strip?.querySelector('.course-route__status')?.textContent ?? '',
+        strip?.querySelector('.course-route__compact')?.textContent ?? '',
+        strip?.querySelector('.course-route__edge--next')?.getAttribute('aria-label') ?? '',
+      ];
+    });
+    assert.ok(
+      labels.some((label) => /[\u0590-\u05ff]/u.test(label)),
+      path,
+    );
+    assert.match(labels[2]!, /^(?:קדימה|המשך):/u, `${path}: next arrow label is Hebrew`);
+  }
+});
+
+await test('Confluence export pages link back to the course and keep the language switch compact', async (t) => {
+  const { page, origin } = await startHarness(t);
+  await page.setViewport({ width: 1440, height: 900 });
+  for (const [locale, label] of [
+    ['ru', 'К учебному маршруту'],
+    ['en', 'Back to the learning path'],
+    ['he', 'חזרה למסלול הלימוד'],
+  ] as const) {
+    const path = `/${locale}/guides/examples/legacy-calculator/confluence-page.html`;
+    await page.goto(origin + path, { waitUntil: 'networkidle0' });
+    const info = await page.evaluate(() => {
+      const back = document.querySelector<HTMLAnchorElement>('.export-back');
+      const languageSwitch = document
+        .querySelector<HTMLElement>('.export-header .language-switch')
+        ?.getBoundingClientRect();
+      const header = document.querySelector<HTMLElement>('.export-header')?.getBoundingClientRect();
+      return {
+        href: back?.getAttribute('href') ?? null,
+        resolved: back ? new URL(back.href).pathname : null,
+        text: back?.textContent?.trim() ?? '',
+        visible: back?.checkVisibility() ?? false,
+        switchWidth: languageSwitch?.width ?? Infinity,
+        headerWidth: header?.width ?? 0,
+        cyrillic: /[А-Яа-яЁё]/u.test(back?.textContent ?? ''),
+      };
+    });
+    assert.equal(info.href, '../../index.html', path);
+    assert.equal(info.resolved, `/${locale}/guides/index.html`, path);
+    assert.ok(info.text.includes(label), `${path}: return label ${info.text}`);
+    assert.equal(info.visible, true, `${path}: return link is visible`);
+    assert.ok(
+      info.switchWidth < info.headerWidth / 2,
+      `${path}: language switch is compact (${info.switchWidth}px of ${info.headerWidth}px)`,
+    );
+    if (locale === 'he') assert.equal(info.cyrillic, false, `${path}: Hebrew return label`);
+  }
+});
