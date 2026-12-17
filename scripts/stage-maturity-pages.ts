@@ -56,7 +56,7 @@ export const renderStageMaturityPages = (): { path: string; content: string }[] 
     const nextStage = stageMaps[index + 1];
     const nextLink = nextStage
       ? `<a href="./${nextStage.path}">Следующий этап: ${escape(nextStage.stage.title)} →</a>`
-      : '';
+      : `<a href="./#sdlc">К началу: карта этапов →</a>`;
     const previousStage = stageMaps[index - 1];
     const previousLink = previousStage
       ? `<a href="./${previousStage.path}">← Предыдущий этап: ${escape(previousStage.stage.title)}</a>`

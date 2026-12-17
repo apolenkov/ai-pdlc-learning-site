@@ -48,27 +48,57 @@ const builtIn = new Map([
   ['Проверка и одобрение', 'Review and approval'],
 ]);
 
-export const routeText = (value: string): string => {
-  if (!englishRoute()) return value;
-  return (
-    findTranslation(value, window.courseEnglishDictionary ?? {}) ?? builtIn.get(value) ?? value
-  );
+export type RouteTextLocale = 'ru' | 'en';
+
+/** Translate route chrome text for an explicit locale, so build-time callers can share it too. */
+export const routeTextFor = (
+  value: string,
+  locale: RouteTextLocale,
+  dictionary: Readonly<Record<string, string>> = {},
+): string => {
+  if (locale === 'ru') return value;
+  return findTranslation(value, dictionary) ?? builtIn.get(value) ?? value;
 };
 
+export const routeText = (value: string): string =>
+  routeTextFor(
+    value,
+    englishRoute() ? 'en' : 'ru',
+    typeof window === 'undefined' ? {} : (window.courseEnglishDictionary ?? {}),
+  );
+
 export const routeGroup = (value: string): string => routeText(value);
+export const routeNumberFor = (value: string, locale: RouteTextLocale): string =>
+  locale === 'en' ? value.replaceAll('а', 'a').replaceAll('б', 'b') : value;
 export const routeNumber = (value: string): string =>
-  englishRoute() ? value.replaceAll('а', 'a').replaceAll('б', 'b') : value;
+  routeNumberFor(value, englishRoute() ? 'en' : 'ru');
+
+/** One route step as a reader sees it in the chosen language. */
+export const routeStepLabelFor = (
+  step: { number: string; title: string; course?: string },
+  locale: RouteTextLocale,
+  short = false,
+  dictionary: Readonly<Record<string, string>> = {},
+): string => {
+  if (locale === 'ru') return routeLabel(step, short);
+  const title = routeTextFor(step.title, locale, dictionary);
+  if (step.course === 'intent' && step.number)
+    return `Intent and plan · Step ${routeNumberFor(step.number, locale)} · ${title}`;
+  return `${step.number ? `${short ? '' : 'Step '}${routeNumberFor(step.number, locale)}` : 'Preparation'} · ${title}`;
+};
 
 export const routeStepLabel = (
   step: { number: string; title: string; course?: string },
   short = false,
-): string => {
-  if (!englishRoute()) return '';
-  const title = routeText(step.title);
-  if (step.course === 'intent' && step.number)
-    return `Intent and plan · Step ${routeNumber(step.number)} · ${title}`;
-  return `${step.number ? `${short ? '' : 'Step '}${routeNumber(step.number)}` : 'Preparation'} · ${title}`;
-};
+): string =>
+  englishRoute()
+    ? routeStepLabelFor(
+        step,
+        'en',
+        short,
+        typeof window === 'undefined' ? {} : (window.courseEnglishDictionary ?? {}),
+      )
+    : '';
 
 export const routeLabelFor = (step: RouteStep, short = false): string =>
   englishRoute() ? routeStepLabel(step, short) : routeLabel(step, short);

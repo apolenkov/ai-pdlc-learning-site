@@ -42,6 +42,7 @@ import {
   withNavigationRow,
 } from './site-navigation-contract.ts';
 import { readPageSource } from './page-parts.ts';
+import { addNextStepNavigation } from './page-next-step.ts';
 import { addSocialPreview } from './social-preview.ts';
 import { addHebrewRoutes } from './i18n/hebrew/routes.ts';
 import { addBilingualRoutes } from './bilingual-routes.ts';
@@ -84,6 +85,7 @@ const SHARED_FILES = [
   'analytics-process-sdd.css',
   'site-nav-frame.css',
   'site-nav.css',
+  'next-step.css',
   'atmosphere.css',
   'atmosphere-contours.svg',
   'course-motion.css',
@@ -418,9 +420,10 @@ export const planLearningSite = async (): Promise<SiteEntry[]> => {
   }
   write('favicon.svg', FAVICON);
   write('favicon.ico', FAVICON);
-  if (courseNavigationRow() !== 'public') return entries;
+  if (courseNavigationRow() !== 'public')
+    return addNextStepNavigation(entries, ROOT, { locales: ['ru'], localized: false });
   const bilingual = await addBilingualRoutes(entries, ROOT, englishSources, englishAssets);
-  return addHebrewRoutes(bilingual, entries, ROOT, placeHtml);
+  return addNextStepNavigation(await addHebrewRoutes(bilingual, entries, ROOT, placeHtml), ROOT);
 };
 
 /** Build the whole course site into `outputDir`. Sources are only read, never written. */

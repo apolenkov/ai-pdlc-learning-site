@@ -1,0 +1,39 @@
+/* Page-end next-step navigation shared with the lesson footer block. */
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line, var(--course-line, #d5d0c4));
+}
+.footer-nav a {
+  display: inline-flex;
+  min-height: 44px;
+  max-width: 100%;
+  align-items: center;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.footer-nav > a:last-child {
+  text-align: end;
+}
+main.grid > .footer-nav {
+  grid-column: 1 / -1;
+}
+@media (max-width: 760px) {
+  .footer-nav {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .footer-nav > a:last-child {
+    text-align: start;
+  }
+}
+@media print {
+  .footer-nav {
+    display: none !important;
+  }
+}
