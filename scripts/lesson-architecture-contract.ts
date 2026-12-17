@@ -12,7 +12,7 @@ export type GuideShape = {
   checkAnswer?: string;
   steps: {
     example?: { content: string; label: string };
-    examples?: { content: string }[];
+    examples?: { content: string; label: string }[];
     actions: string[];
   }[];
 };
@@ -216,6 +216,20 @@ export const checkLessonParts = (guide: GuideShape): void => {
   );
   assert.doesNotMatch(actionText, /credit-calculator-intents\/README\.(?:html|md)/u);
   assert.match(actionText, /Решите сами/u);
+  assert.match(
+    actionText,
+    /Решите сами, когда калькулятор получает новые лимиты\. Схема и пример разбирают другое решение/u,
+    'the task names its own question and keeps the example apart',
+  );
+  const exampleText = guide.steps[0]?.example?.content ?? '';
+  const template = guide.steps[0]?.examples?.[0];
+  assert.match(exampleText, /^Вопрос: где проверять сумму\?$/mu);
+  assert.match(template?.content ?? '', /^Вопрос: когда калькулятор получает новые лимиты\?$/mu);
+  assert.doesNotMatch(
+    template?.label ?? '',
+    /скопируйте/u,
+    'the template does not replace the draft of step 5',
+  );
   assert.match(actionText, /Модель \(ИИ\)/u, 'human decision and AI draft are separated');
   assert.match(actionText, /коммитом/u, 'the changed design.md is saved with a commit');
   assert.match(actionText, /запрос на слияние \(Merge Request, MR\) с комментарием архитектора/u);

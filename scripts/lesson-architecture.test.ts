@@ -171,8 +171,8 @@ await test('English and Hebrew examples and templates keep the Russian line brea
   const html = await renderGuide(ARCHITECTURE);
   const ru = fullPreBlocks(html);
   assert.equal(ru.length, 2, 'the example and template full blocks are rendered');
-  assert.equal(ru[0]!.split('\n').length, 36);
-  assert.equal(ru[1]!.split('\n').length, 35);
+  assert.equal(ru[0]!.split('\n').length, 37);
+  assert.equal(ru[1]!.split('\n').length, 36);
   const dictionaries = {
     en: loadEnglishDictionary([
       'practice-a1-architecture-01',
