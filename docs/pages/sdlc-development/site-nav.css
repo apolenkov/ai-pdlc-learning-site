@@ -387,7 +387,7 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
   .site-crumbs ol { flex-wrap: wrap; overflow-x: visible; padding: 4px; margin: -2px 0; row-gap: 2px; }
   .site-crumbs li { flex-shrink: 0; max-width: 100%; white-space: nowrap; }
   .site-crumbs li[aria-current] { display: block; flex: 1 1 100%; min-width: 0; overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: break-word; }
-  .site-crumbs li[aria-current]::before { margin-right: 8px; }
+  .site-crumbs li[aria-current]::before { margin-inline-end: 8px; }
 }
 
 /* The maturity maps (.workspace-layout, .intent-page) are generated pages and must not be edited by hand (their inline style is pinned

@@ -154,10 +154,11 @@ await Promise.all([
           [2, `/ai-pdlc-learning-site${guidesPath}/index.html`],
         ] as const) {
           await page.goto(baseOrigin + landingPath, { waitUntil: 'networkidle0' });
-          await Promise.all([
+          const [response] = await Promise.all([
             page.waitForNavigation({ waitUntil: 'load' }),
             page.click(`.route-track > li:nth-child(${index}) a.route-stage`),
           ]);
+          assert.equal(response?.status(), 200, `${locale}: stage ${index} responds 200`);
           const landed = new URL(page.url());
           assert.equal(landed.pathname, target, `${locale}: stage ${index} arrives at its page`);
           assert.equal(landed.hash, '', `${locale}: stage ${index} lands at the page start`);
@@ -181,6 +182,7 @@ await Promise.all([
         const current = await page.evaluate(() => {
           const item = document.querySelector<HTMLElement>('.site-crumbs li[aria-current="page"]')!;
           const style = getComputedStyle(item);
+          const arrow = getComputedStyle(item, '::before');
           const rect = item.getBoundingClientRect();
           return {
             text: (item.textContent ?? '').trim(),
@@ -188,6 +190,8 @@ await Promise.all([
             clientWidth: item.clientWidth,
             textOverflow: style.textOverflow,
             overflow: style.overflow,
+            arrowMarginInlineEnd: arrow.marginInlineEnd,
+            arrowMarginRight: arrow.marginRight,
             height: rect.height,
             lineHeight: Number.parseFloat(style.lineHeight),
             right: rect.right,
@@ -218,6 +222,17 @@ await Promise.all([
           current.documentOverflow <= 1,
           `${locale}: page has horizontal overflow (${current.documentOverflow}px)`,
         );
+        assert.equal(
+          current.arrowMarginInlineEnd,
+          '8px',
+          `${locale}: crumb arrow gap uses inline-end`,
+        );
+        if (locale === 'he')
+          assert.equal(
+            current.arrowMarginRight,
+            '0px',
+            `${locale}: crumb arrow gap is not a physical right margin`,
+          );
       }
     } finally {
       await page.close();
@@ -269,6 +284,31 @@ await Promise.all([
             `${context}: visible preview ends on a line boundary, not mid-line`,
           );
         }
+      }
+    } finally {
+      await page.close();
+    }
+  }),
+  test('Hebrew landing hero uses straight quotes, beginner wording and indefinite product owners', async () => {
+    const page = await newMobilePage();
+    try {
+      await page.goto(`${baseOrigin}/he/index.html`, { waitUntil: 'networkidle0' });
+      const hero = await page.evaluate(() => ({
+        text: document.querySelector('.catalog-hero')?.textContent ?? '',
+        description:
+          document.querySelector('meta[property="og:description"]')?.getAttribute('content') ?? '',
+      }));
+      for (const [name, value] of [
+        ['hero', hero.text],
+        ['og:description', hero.description],
+      ] as const) {
+        assert.ok(value.length > 0, `${name}: Hebrew hero copy exists`);
+        assert.doesNotMatch(value, /[«»]/u, `${name}: no Russian guillemets`);
+        assert.ok(value.includes('"Markdown, Git ו-GitLab"'), `${name}: straight prep quotes`);
+        assert.ok(value.includes('"כוונה ותוכנית"'), `${name}: straight course quotes`);
+        assert.ok(value.includes('למתחילים'), `${name}: names beginners`);
+        assert.match(value, /לבעלי[\s\u00a0]+מוצר/u, `${name}: indefinite product owners`);
+        assert.doesNotMatch(value, /לבעלי[\s\u00a0]+המוצר/u, `${name}: no definite article`);
       }
     } finally {
       await page.close();

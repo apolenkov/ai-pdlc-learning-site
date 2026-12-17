@@ -272,3 +272,49 @@ await test('Hebrew one-letter prefixes stay attached to inline code while ordina
       '<p>שמרו את הקובץ <code>design.md</code></p>',
   );
 });
+
+await test('Hebrew build localization covers untranslated attributes, marked pre, SVG RLM and self-closing text', () => {
+  const dictionary = { Label: 'OpenSpec שלום', unused: 'unused' };
+  const source =
+    '<p title="10 000 שורות" aria-label="בדיקה 10 000">x</p>' +
+    '<pre data-i18n-pre="prompt"><code>בדיקה 10 000</code></pre>' +
+    '<svg><text>\n  Label</text><text>&quot;שלום&quot; 10 000</text><text/></svg>' +
+    '<p>OpenSpec שלום</p><text>OpenSpec שלום</text>';
+  assert.equal(
+    translateHtml(source, 'he', dictionary),
+    '<p title="10\u00a0000 שורות" aria-label="בדיקה 10\u00a0000">x</p>' +
+      '<pre data-i18n-pre="prompt"><code>בדיקה 10\u00a0000</code></pre>' +
+      '<svg><text>\n  \u200fOpenSpec שלום</text><text>&quot;שלום&quot; 10\u00a0000</text><text/></svg>' +
+      '<p>OpenSpec שלום</p><text>OpenSpec שלום</text>',
+  );
+});
+
+await test('Hebrew grouping skips longer numbers and attaches only real prefixes outside protected text', () => {
+  const dictionary = { unused: 'unused' };
+  assert.equal(
+    translateHtml('<p>בשנת 2026 500 שורות, 10 000 שורות</p>', 'he', dictionary),
+    '<p>בשנת 2026 500 שורות, 10\u00a0000 שורות</p>',
+  );
+  const prefixSource =
+    '<p>א <code>x</code></p>' +
+    '<p>וב- <code>x</code></p>' +
+    '<p>ול- <code>x</code></p>' +
+    '<p>שב- <code>x</code></p>' +
+    '<p>שמ- <code>x</code></p>' +
+    '<p>ב־ <code>x</code></p>' +
+    '<p>שלום <code>x</code></p>';
+  assert.equal(
+    translateHtml(prefixSource, 'he', dictionary),
+    '<p>א <code>x</code></p>' +
+      '<p>וב-<code>x</code></p>' +
+      '<p>ול-<code>x</code></p>' +
+      '<p>שב-<code>x</code></p>' +
+      '<p>שמ-<code>x</code></p>' +
+      '<p>ב־<code>x</code></p>' +
+      '<p>שלום <code>x</code></p>',
+  );
+  const protectedSource =
+    '<script>const s = "בדיקה ב <code>x</code>";</script>' +
+    '<textarea>בדיקה ב <code>x</code></textarea>';
+  assert.equal(translateHtml(protectedSource, 'he', dictionary), protectedSource);
+});

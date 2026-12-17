@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { test } from 'node:test';
 import { readPageSource } from './page-parts.ts';
+import { steps as factorySteps } from '../docs/pages/sdlc-development/guides/content/stage-sdd-steps-factory.ts';
 import { fileURLToPath } from 'node:url';
 
 // SVG text never wraps, so every label of a course diagram must fit its card by its own geometry.
@@ -113,4 +114,34 @@ await test('the check sees a label that is wider than its card', () => {
   assert.deepEqual(findOverflows(card(150), true), ['пишет владелец продукта']);
   assert.deepEqual(findOverflows(card(196), true), []);
   assert.deepEqual(findOverflows(card(196), false), ['пишет владелец продукта']);
+});
+
+await test('factory arrowheads end on visible card edges rather than under later cards', () => {
+  const html = factorySteps[0]!.figure!.html;
+  const svg = /<svg\b[\s\S]*?<\/svg>/u.exec(html)?.[0];
+  assert.ok(svg, 'the factory diagram exists');
+  const elements = [...svg.matchAll(/<(path|rect)\b([^>]*)>/gu)].map(([, tag, attrs]) => ({
+    tag: tag!,
+    attrs: attrs!,
+  }));
+  const hidden: string[] = [];
+  for (const [index, element] of elements.entries()) {
+    if (element.tag !== 'path' || !/\bmarker-end=/u.test(element.attrs)) continue;
+    const d = /\bd="([^"]*)"/u.exec(element.attrs)?.[1] ?? '';
+    const endpoint = /(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s*$/u.exec(d);
+    assert.ok(endpoint, d);
+    const x = Number(endpoint[1]);
+    const y = Number(endpoint[2]);
+    for (const later of elements.slice(index + 1)) {
+      if (later.tag !== 'rect') continue;
+      const tag = `<rect ${later.attrs}>`;
+      if ((attr(tag, 'fill') ?? '') === 'none') continue;
+      const rx = Number(attr(tag, 'x') ?? 0);
+      const ry = Number(attr(tag, 'y') ?? 0);
+      const rw = Number(attr(tag, 'width') ?? 0);
+      const rh = Number(attr(tag, 'height') ?? 0);
+      if (x > rx && x < rx + rw && y > ry && y < ry + rh) hidden.push(d);
+    }
+  }
+  assert.deepEqual(hidden, []);
 });
