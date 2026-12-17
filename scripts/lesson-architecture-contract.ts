@@ -4,6 +4,14 @@ export const designFile = 'openspec/changes/limit-credit-amount/design.md';
 export const checkLine =
   'Проверка: 10 000 и 100 000 000 ₽ считаются; 9 999 и 100 000 001 ₽ дают ошибку и «—».';
 export const revisitLine = 'Пересмотреть, если:';
+const designHeadings = [
+  'Context',
+  'Goals / Non-Goals',
+  'Decisions',
+  'Risks / Trade-offs',
+  'Migration Plan',
+  'Open Questions',
+];
 
 export type GuideShape = {
   summary: string;
@@ -42,14 +50,7 @@ const assertComparison = (content: string, labels: string[]): void => {
 };
 
 const assertDesignLines = (content: string, template: boolean): void => {
-  for (const heading of [
-    'Context',
-    'Goals / Non-Goals',
-    'Decisions',
-    'Risks / Trade-offs',
-    'Migration Plan',
-    'Open Questions',
-  ])
+  for (const heading of designHeadings)
     assert.match(content, new RegExp(`^## ${heading}$`, 'mu'), `OpenSpec section ${heading}`);
   assert.ok(
     content.includes('Требование: intent-2-credit-limit.md; изменение: proposal.md.'),
@@ -171,14 +172,7 @@ const assertSelfCheckEvidence = (guide: GuideShape): void => {
     for (const content of [example, template]) assert.ok(content.includes(revisitLine));
   if (/Сохранены разделы/u.test(asks))
     for (const content of [example, template])
-      for (const heading of [
-        'Context',
-        'Goals / Non-Goals',
-        'Decisions',
-        'Risks / Trade-offs',
-        'Migration Plan',
-        'Open Questions',
-      ])
+      for (const heading of designHeadings)
         assert.match(content, new RegExp(`^## ${heading}$`, 'mu'));
 };
 

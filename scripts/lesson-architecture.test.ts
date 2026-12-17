@@ -21,6 +21,14 @@ import {
 } from './lesson-architecture-contract.ts';
 
 const ARCHITECTURE = 'architecture';
+const architectureDictionaries = () => ({
+  en: loadEnglishDictionary([
+    'practice-a1-architecture-01',
+    'practice-a1-architecture-02',
+    'shared-ui',
+  ]),
+  he: hebrewDictionary('guides/a1-architecture.html', process.cwd()),
+});
 const routeNumbers = courseNames.route.map((step) => [step.id, step.number]);
 const decodeHtml = (value: string): string =>
   value
@@ -114,14 +122,7 @@ await test('the lesson has exactly five parts: goal, example, task, self-check, 
 
 await test('the five parts are present in Russian, English and Hebrew; the unnumbered lesson is labelled by the Development group', async () => {
   const html = await renderGuide(ARCHITECTURE);
-  const dictionaries = {
-    en: loadEnglishDictionary([
-      'practice-a1-architecture-01',
-      'practice-a1-architecture-02',
-      'shared-ui',
-    ]),
-    he: hebrewDictionary('guides/a1-architecture.html', process.cwd()),
-  };
+  const dictionaries = architectureDictionaries();
   assert.equal(
     routeStepLabelFor({ number: '', group: 'after', title: 'Архитектура и дизайн' }, 'en'),
     'Development · Architecture and design',
@@ -173,14 +174,7 @@ await test('English and Hebrew examples and templates keep the Russian line brea
   assert.equal(ru.length, 2, 'the example and template full blocks are rendered');
   assert.equal(ru[0]!.split('\n').length, 37);
   assert.equal(ru[1]!.split('\n').length, 36);
-  const dictionaries = {
-    en: loadEnglishDictionary([
-      'practice-a1-architecture-01',
-      'practice-a1-architecture-02',
-      'shared-ui',
-    ]),
-    he: hebrewDictionary('guides/a1-architecture.html', process.cwd()),
-  };
+  const dictionaries = architectureDictionaries();
   for (const locale of ['en', 'he'] as const) {
     const dictionary = dictionaries[locale];
     const blocks = fullPreBlocks(translateHtml(html, locale, dictionary));
@@ -216,12 +210,7 @@ await test('English and Hebrew examples and templates keep the Russian line brea
 
 await test('English and Hebrew texts carry the reviewed wording and direction', async () => {
   const html = await renderGuide(ARCHITECTURE);
-  const en = loadEnglishDictionary([
-    'practice-a1-architecture-01',
-    'practice-a1-architecture-02',
-    'shared-ui',
-  ]);
-  const he = hebrewDictionary('guides/a1-architecture.html', process.cwd());
+  const { en, he } = architectureDictionaries();
   const localizedEn = translateHtml(html, 'en', en);
   assert.doesNotMatch(localizedEn, /limits from the bank\s+limits from the bank|bank; external/iu);
   assert.match(localizedEn, /limits from the bank/u);

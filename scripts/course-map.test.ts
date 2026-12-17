@@ -131,26 +131,33 @@ const MAP_PRACTICE =
   ) +
   '</ol></li></ol></div>';
 
+const expectedFilmDirs: Record<string, string> = {
+  '0': 'video/block-0',
+  '0a': 'docs/pages/sdlc-development/guides/assets/video',
+  sdd: 'video/block-sdd',
+  '1': 'video/block-r1',
+  '2': 'video/block-r2',
+  '3': 'video/block-r3',
+  '4-team': 'video/block-team',
+  '3-star': 'video/block-r4',
+  '4-new': 'video/block-r4new',
+  '4-legacy': 'video/block-r4legacy',
+  metarepo: 'video/block-p4',
+  delivery: 'video/block-delivery',
+  dark: 'video/block-dark-factory',
+  i1: 'video/block-i1',
+  i2: 'video/block-i2',
+  i3: 'video/block-i3',
+  i4: 'video/block-i4',
+};
+
 await test('every guide id points at its own film manifest', () => {
-  assert.deepEqual(FILM_MANIFESTS, {
-    '0': 'video/block-0/video-manifest.json',
-    '0a': 'docs/pages/sdlc-development/guides/assets/video/video-manifest.json',
-    sdd: 'video/block-sdd/video-manifest.json',
-    '1': 'video/block-r1/video-manifest.json',
-    '2': 'video/block-r2/video-manifest.json',
-    '3': 'video/block-r3/video-manifest.json',
-    '4-team': 'video/block-team/video-manifest.json',
-    '3-star': 'video/block-r4/video-manifest.json',
-    '4-new': 'video/block-r4new/video-manifest.json',
-    '4-legacy': 'video/block-r4legacy/video-manifest.json',
-    metarepo: 'video/block-p4/video-manifest.json',
-    delivery: 'video/block-delivery/video-manifest.json',
-    dark: 'video/block-dark-factory/video-manifest.json',
-    i1: 'video/block-i1/video-manifest.json',
-    i2: 'video/block-i2/video-manifest.json',
-    i3: 'video/block-i3/video-manifest.json',
-    i4: 'video/block-i4/video-manifest.json',
-  });
+  assert.deepEqual(
+    FILM_MANIFESTS,
+    Object.fromEntries(
+      Object.entries(expectedFilmDirs).map(([id, dir]) => [id, `${dir}/video-manifest.json`]),
+    ),
+  );
 });
 
 await test('formatDuration rounds seconds to minutes:seconds with padded seconds', () => {

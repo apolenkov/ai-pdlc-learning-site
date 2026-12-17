@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 
-export type Cut = { start: number; end: number };
+type Cut = { start: number; end: number };
 export type Anchor = [number, number, ('slow' | Cut)?];
 export type Segment = { start: number; end: number; factor: number; hold: number };
 export type FitMode = 'hold' | 'slow-or-cut';
@@ -135,7 +135,7 @@ export function planTimeline(
   return segments.filter((segment) => segment.end - segment.start > 0.02);
 }
 
-export function timelineStarts(segments: Segment[]): { starts: number[]; duration: number } {
+function timelineStarts(segments: Segment[]): { starts: number[]; duration: number } {
   const starts: number[] = [];
   let duration = 0;
   for (const segment of segments) {

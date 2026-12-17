@@ -47,7 +47,7 @@
     "mutation:course-map": "stryker run stryker.course-map.config.json",
     "format:check": "prettier --check \".lefthook/**/*.ts\" \"{scripts,standards/sdlc-analysis-standard/checks}/**/*.{ts,js,mjs,cjs}\" \"video/**/*.ts\" \"docs/pages/sdlc-development/**/*.ts\" \"*.config.ts\" .dependency-cruiser.ts",
     "unused": "knip --no-progress",
-    "copies": "jscpd --format typescript --min-lines 8 --min-tokens 30 --threshold 0 --reporters console --ignore 'scripts/course-map.test.ts,scripts/hebrew-navigation-browser.test.ts,scripts/lesson-architecture-contract.ts,scripts/lesson-architecture.test.ts' scripts"
+    "copies": "jscpd --format typescript --min-lines 8 --min-tokens 30 --threshold 0 --reporters console scripts"
   },
   "dependencies": {
     "hls.js": "1.7.5",

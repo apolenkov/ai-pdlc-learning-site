@@ -45,8 +45,8 @@ export interface SfxEvent {
 }
 
 export const HOVER_DELAY = 0.2; // the tick is not on the first syllables: the phrase has already started
-export const TAIL_BEFORE_END = 2.3; // the subdrop on the tail covers the "dead air"
-export const SWIPE_LEAD = 0.18;
+const TAIL_BEFORE_END = 2.3; // the subdrop on the tail covers the "dead air"
+const SWIPE_LEAD = 0.18;
 
 export function phraseStart(align: Alignment, phrase: string): number | null {
   const i = align.characters.join('').toLowerCase().indexOf(phrase.toLowerCase());

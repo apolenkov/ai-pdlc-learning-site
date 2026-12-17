@@ -47,28 +47,24 @@ const startHarness = async (
   };
 };
 
+const exampleNames = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll<HTMLButtonElement>('.step-example button[aria-label]')].map(
+      (button) => ({
+        aria: button.getAttribute('aria-label'),
+        title: button.getAttribute('title'),
+      }),
+    ),
+  );
+
 const assertExampleNames = async (page: Page, origin: string, path: string): Promise<void> => {
   const heDictionary = hebrewDictionary(path.slice(1), process.cwd());
   await page.goto(origin + '/ru' + path, { waitUntil: 'networkidle0' });
-  const ruNames = await page.evaluate(() =>
-    [...document.querySelectorAll<HTMLButtonElement>('.step-example button[aria-label]')].map(
-      (button) => ({
-        aria: button.getAttribute('aria-label'),
-        title: button.getAttribute('title'),
-      }),
-    ),
-  );
+  const ruNames = await exampleNames(page);
   assert.ok(ruNames.length > 0, `${path}: expected named example controls in RU`);
 
   await page.goto(origin + '/he' + path, { waitUntil: 'networkidle0' });
-  const heNames = await page.evaluate(() =>
-    [...document.querySelectorAll<HTMLButtonElement>('.step-example button[aria-label]')].map(
-      (button) => ({
-        aria: button.getAttribute('aria-label'),
-        title: button.getAttribute('title'),
-      }),
-    ),
-  );
+  const heNames = await exampleNames(page);
   assert.equal(heNames.length, ruNames.length, `${path}: same example controls in HE`);
   for (const [index, source] of ruNames.entries()) {
     for (const attribute of ['aria', 'title'] as const) {
