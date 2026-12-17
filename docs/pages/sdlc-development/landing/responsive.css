@@ -21,9 +21,6 @@
   }
 }
 @media (max-width: 860px) {
-  .catalog-hero h1 {
-    font-size: clamp(2.5rem, 7vw, 3.4rem);
-  }
   .catalog-main {
     padding-top: 6px;
   }
@@ -36,16 +33,6 @@
   }
 }
 @media (max-width: 620px) {
-  .catalog-hero {
-    padding: 16px;
-  }
-  .catalog-hero h1 {
-    font-size: clamp(1.625rem, 7vw, 2.25rem);
-  }
-  .catalog-lede {
-    margin-top: 12px;
-    font-size: 1rem;
-  }
   .route-track {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     overflow: visible;
@@ -54,7 +41,7 @@
     padding-right: 0;
   }
   .route-track::before,
-  .route-track > li::after {
+  .route-track > li:not(:last-child)::after {
     content: none;
   }
   .route-stage {
@@ -109,9 +96,6 @@
   .route-stage__user {
     display: none;
   }
-  .catalog-lede {
-    font-size: 0.96rem;
-  }
   .volume-route {
     margin-inline: -2px;
     padding: 18px 14px 14px;
@@ -131,6 +115,27 @@
     min-height: 238px;
   }
 }
+@media (560px < width <= 1120px) {
+  .catalog-hero {
+    padding: 16px;
+  }
+  .catalog-hero:has(> .hero-media) {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+    gap: 16px;
+  }
+  .catalog-hero h1 {
+    font-size: clamp(1.5rem, 3.75vw, 2.5rem);
+  }
+  .catalog-lede {
+    font-size: clamp(0.875rem, 1.65vw, 1rem);
+    line-height: 1.4;
+    margin-top: 10px;
+  }
+  .hero-media figcaption {
+    font-size: 0.8125rem;
+  }
+}
 /* 390: этапы маршрута в две колонки вместо четырёх по 83 px. В узкой
    четырёхколоночной сетке рвались слова («Подтвержд/ает»), а скрытые
    до hover подписи «Решает/Принимает» оставляли пустой промежуток ~100 px
@@ -139,13 +144,61 @@
 @media (max-width: 560px) {
   .route-track {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 8px;
   }
   .route-stage {
     grid-template-rows: auto auto auto auto;
   }
-  /* 390: в две колонки коннектор правого этапа ряда (02, 04, 06) уходит за край карточки. */
-  .route-track > li:nth-child(even)::after {
-    content: none;
+  .catalog-hero {
+    padding: 12px;
+  }
+  .catalog-hero:has(> .hero-media) {
+    gap: 8px;
+  }
+  .catalog-hero h1 {
+    font-size: clamp(1.375rem, 6vw, 1.75rem);
+  }
+  .catalog-lede {
+    margin-top: 8px;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+  .hero-media video {
+    max-width: 232px;
+    margin-inline: auto;
+  }
+  .hero-media figcaption {
+    margin-top: 4px;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+  .volume-route {
+    margin-top: 12px;
+    padding: 12px;
+  }
+  .route-heading h2 {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+  /* Give the single course entry a full row and keep the paired stages below in DOM order. */
+  .route-track > li:first-child,
+  .route-track > li:last-child {
+    grid-column: 1 / -1;
+  }
+  .route-track > li:first-child .route-stage {
+    gap: 4px;
+    padding-top: 4px;
+  }
+  .route-track > li:first-child .route-stage__middle,
+  .route-track > li:first-child .route-stage__relay {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 4px 12px;
+  }
+  .route-track > li:first-child .route-stage__agent {
+    min-height: 0;
   }
   .route-stage__agent,
   .route-stage__role {
