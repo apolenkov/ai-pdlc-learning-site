@@ -25,7 +25,7 @@
   "Работайте в разрешённой корпоративной системе Git. Страница описывает целевую картину и настройку: Git и OpenSpec CLI здесь не нужны.": "Work in an approved corporate Git system. This page describes the target picture and setup, so you don't need Git or OpenSpec CLI here.",
   "Рабочая модель разделяет meta-repo и Store. Учебная база шага 5 — явно совмещённый Store-пример, а не общая норма.": "The working model keeps the meta-repo and Store separate. The training base for step 5 is an explicitly combined Store example, not the general norm.",
   "Различаю схему с одним репозиторием и схему «метарепозиторий и сервисы».": "I can tell the single-repository layout apart from the “meta-repo and services” layout.",
-  "Разработчик ведёт код и проверки; аналитик подтверждает сценарии; QA принимает решение по тестированию; техлид принимает MR": "The developer owns the code and checks; the analyst confirms the scenarios; QA makes the testing decision; the tech lead accepts the MR",
+  "Разработчик пишет код, ревьюер и CI проверяют его. Аналитик подтверждает сценарии, техлид принимает MR": "The developer writes the code. The reviewer and CI check it. The analyst confirms the scenarios and the tech lead accepts the MR",
   "Разработчик выполняет archive; аналитик сверяет главную спецификацию; техлид принимает MR": "The developer runs archive; the analyst checks the main spec; the tech lead accepts the MR",
   "Разработчик пересказывает и гадает,": "The developer retells and guesses,",
   "Разработчик сохраняет только подтверждённые статусы tasks.md; аналитик сверяет сценарии; техлид принимает MR": "The developer saves only confirmed tasks.md statuses; the analyst checks the scenarios; the tech lead accepts the MR",

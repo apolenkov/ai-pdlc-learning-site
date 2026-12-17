@@ -9,7 +9,7 @@
   "расхождения": "discrepancies",
   "реализации нет:": "no implementation:",
   "с ADDED-требованиями по компонентам.": "with ADDED requirements per component.",
-  "с ТЗ и экспортом Confluence, пустые": "with the requirements document and the Confluence export, empty",
+  "с ТЗ, экспортом Confluence и наблюдениями аналитика (observed-2026.md), пустые": "with the requirements document, the Confluence export and the analyst’s observations (observed-2026.md), empty",
   "содержит сверки сценариев с наблюдениями, их подтверждает аналитик. Сразу после принятия разработчик или организатор запускает": "contains checks of scenarios against observations, which the analyst confirms. Right after acceptance, a developer or the facilitator runs",
   "страница Confluence": "Confluence page",
   "только после сверки. Здесь задачи — проверка сценариев, реализации нет.": "only after verification. Here the tasks are scenario checks; there is no implementation.",

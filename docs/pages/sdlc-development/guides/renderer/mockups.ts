@@ -92,7 +92,7 @@ const renderGitlabReview = (mockup: LearnerMockup): string => {
     )
     .join('');
   const count = (mockup.reviewers ?? []).filter(({ state }) => state === 'approved').length;
-  return `<div class="mockup-window"><p class="mockup-window__bar">${escapeHtml(mockup.title)}</p><div class="mockup-gitlab"><p class="mockup-gitlab__path">Reviewer</p><ul class="mockup-gitlab__reviewers">${rows}</ul><p class="mockup-gitlab__approved">✓ Approved by ${count}</p></div></div>`;
+  return `<div class="mockup-window"><p class="mockup-window__bar">${escapeHtml(mockup.title)}</p><div class="mockup-gitlab"><p class="mockup-gitlab__path">Review</p><ul class="mockup-gitlab__reviewers">${rows}</ul><p class="mockup-gitlab__approved">✓ Approved by ${count}</p></div></div>`;
 };
 
 export const renderMockup = (mockup: LearnerMockup | undefined): string => {
