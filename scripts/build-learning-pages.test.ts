@@ -270,9 +270,7 @@ await Promise.all([
       ),
       [
         '/ai-pdlc-learning-site/en/intent-maturity-map.html',
-        '/ai-pdlc-learning-site/en/guides/intent.html',
         '/ai-pdlc-learning-site/en/guides/index.html#maturity-levels',
-        '/ai-pdlc-learning-site/en/guides/index.html',
         '/ai-pdlc-learning-site/en/guides/p2-git.html',
         '/ai-pdlc-learning-site/en/roles.html',
         '/ai-pdlc-learning-site/en/glossary.html',
@@ -295,13 +293,22 @@ await Promise.all([
 
   test('the landing hero gives audience, start and outcome in three short paragraphs per language', async () => {
     const expected = {
-      ru: ['аналитиков', 'Начните', 'согласованные требования'],
-      en: ['analysts', 'Start with', 'agreed requirements'],
-      he: ['לאנליסטים', 'התחילו', 'דרישות מוסכמות'],
+      ru: ['Начать обучение', 'аналитиков', 'Начните', 'согласованные требования'],
+      en: ['Start learning', 'analysts', 'Start with', 'agreed requirements'],
+      he: ['להתחלת הקורס', 'לאנליסטים', 'התחילו', 'דרישות מוסכמות'],
     };
-    for (const [locale, keywords] of Object.entries(expected)) {
+    for (const [locale, [start, ...keywords]] of Object.entries(expected)) {
       const html = await readFile(join(outputDir, locale, 'index.html'), 'utf8');
       assert.match(html, /<!-- landing-film: the film of the public landing goes here -->/u);
+      const first = html.split('<ol class="route-track"')[1]?.split('</li>')[0];
+      assert.ok(first?.includes(`>${start}</span>`), locale);
+      for (const page of ['intent', 'index']) {
+        assert.equal(
+          html.split(`guides/${page}.html"`).length,
+          2,
+          `${locale}: one entry to ${page}`,
+        );
+      }
       const hero = /<header class="catalog-hero">([\s\S]*?)<\/header>/u.exec(html)?.[1];
       assert.ok(hero, locale);
       assert.doesNotMatch(hero, /<a\b/u, locale);

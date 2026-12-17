@@ -439,3 +439,10 @@ a.route-stage:focus-visible .route-stage__chip {
   letter-spacing: 0.02em;
   text-align: right;
 }
+.volume-route .route-track > li:first-child .route-stage__cta--course {
+  padding: 6px 10px;
+  background: var(--catalog-gold);
+  color: var(--catalog-route);
+  text-wrap: balance;
+  animation: none;
+}
