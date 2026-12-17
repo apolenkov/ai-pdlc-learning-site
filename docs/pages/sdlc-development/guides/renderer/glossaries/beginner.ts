@@ -3,6 +3,20 @@ import { courseStepLabel } from '../../content/references.ts';
 import type { GuideId } from '../../../../../../scripts/learner-guide-types.ts';
 
 export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
+  release: [
+    [
+      'release.md',
+      'запись выпуска в папке изменения: версия и полный SHA, среда, проверки до и после выпуска, условие возврата и проверенный способ вернуться',
+    ],
+    [
+      'SemVer',
+      'формат версии MAJOR.MINOR.PATCH: совместимые исправления, новые возможности и несовместимые изменения',
+    ],
+    [
+      'annotated tag',
+      'тег Git с автором, датой и сообщением; по документации Git такие теги предназначены для выпуска',
+    ],
+  ],
   testing: [
     [
       'verification.md',

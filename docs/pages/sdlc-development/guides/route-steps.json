@@ -140,6 +140,16 @@
     "branchOf": null
   },
   {
+    "id": "release",
+    "code": "В1",
+    "number": "",
+    "group": "check",
+    "title": "Решение о выпуске",
+    "href": "r1-release.html",
+    "seconds": null,
+    "branchOf": null
+  },
+  {
     "id": "i1",
     "code": "И1",
     "number": "1",

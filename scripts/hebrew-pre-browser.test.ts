@@ -23,6 +23,7 @@ const ROUTES = [
   'guides/a1-architecture.html',
   'guides/d1-delivery.html',
   'guides/t1-testing.html',
+  'guides/r1-release.html',
   'guides/s4-product.html',
   'guides/s4a-new.html',
   'guides/p4-metarepository.html',

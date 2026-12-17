@@ -4,7 +4,6 @@ import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 import test from 'node:test';
-
 import puppeteer from 'puppeteer-core';
 
 import { buildLearningSite } from './build-learning-pages.ts';
@@ -73,6 +72,7 @@ const translatedTemplatePreAllowlist = new Map<string, ReadonlyMap<number, 'temp
   ['guides/i4-accept.html', new Map([[21, 'template']])],
   ['guides/a1-architecture.html', templatePre(1, 2, 3, 4)],
   ['guides/t1-testing.html', templatePre(5, 6, 7, 8)],
+  ['guides/r1-release.html', templatePre(5, 6, 7, 8)],
   [
     'guides/d1-delivery.html',
     new Map([
@@ -399,7 +399,7 @@ const russianMarkedLiterals = (route: string, nodes: LiteralNode[]) => {
     : undefined;
 };
 
-await test('the built DOM preserves code and pre text across all 45 EN/RU route pairs', async (t) => {
+await test('the built DOM preserves code and pre text across all 46 EN/RU route pairs', async (t) => {
   const output = await mkdtemp(join(tmpdir(), 'bilingual-literal-dom-'));
   t.after(() => rm(output, { recursive: true, force: true }));
   await buildLearningSite(output);
@@ -430,7 +430,7 @@ await test('the built DOM preserves code and pre text across all 45 EN/RU route 
   });
 
   const routes = translatedPagePaths(process.cwd());
-  assert.equal(routes.length, 45);
+  assert.equal(routes.length, 46);
   const failures: Array<{ route: string; mismatches: LiteralMismatch[] }> = [];
   for (const route of routes) {
     const localeNodes: LiteralNode[][] = [];

@@ -179,7 +179,8 @@ await test('mobile route names the current step and links its actual neighbours,
     ['0', 'p1-zachem.html', null, 'p2-git.html'],
     ['4-legacy', 's4b-legacy.html', 's4-product.html', 'a1-architecture.html'],
     ['delivery', 'd1-delivery.html', 'a1-architecture.html', 't1-testing.html'],
-    ['testing', 't1-testing.html', 'd1-delivery.html', null],
+    ['testing', 't1-testing.html', 'd1-delivery.html', 'r1-release.html'],
+    ['release', 'r1-release.html', 't1-testing.html', null],
   ]) {
     const compact = at(id!).split('<div class="course-route__compact">')[1]!;
     assert.ok(compact, 'a narrow viewport has a route control');
@@ -187,7 +188,9 @@ await test('mobile route names the current step and links its actual neighbours,
     assert.doesNotMatch(compact, /из \d/u);
     assert.match(
       compact,
-      id === '0' || id === 'testing' ? /course-route__prep[^]*?<svg/u : /course-route__number/u,
+      id === '0' || id === 'testing' || id === 'release'
+        ? /course-route__prep[^]*?<svg/u
+        : /course-route__number/u,
     );
     if (id === '0') assert.match(compact, /Подготовка\u00a0· Зачем меняем процесс/u);
     const arrows = [...compact.matchAll(/class="course-route__arrow" href="([^"]+)"/gu)].map(

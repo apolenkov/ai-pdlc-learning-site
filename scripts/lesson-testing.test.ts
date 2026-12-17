@@ -56,6 +56,7 @@ await test('the testing lesson is one unnumbered route step in Testing and relea
       ['architecture', ''],
       ['delivery', '7'],
       [TESTING, ''],
+      ['release', ''],
       ['i1', '1'],
       ['i2', '2'],
       ['i3', '3'],
@@ -245,8 +246,8 @@ await test('route strip, back/next navigation and next-step use the lesson from 
   assert.match(strip, /course-route__edge--prev" href="d1-delivery\.html"/u);
   assert.match(
     strip,
-    /<span class="course-route__edge course-route__edge--next" role="link" aria-disabled="true"/u,
-    'the last lesson has no next arrow',
+    /course-route__edge--next" href="r1-release\.html"/u,
+    'the testing lesson leads on to the release decision lesson',
   );
   assert.match(strip, /course-route__dot" href="t1-testing\.html"[^>]*aria-current="step"/u);
   assert.match(strip, /data-route-id="testing"/u);
@@ -267,8 +268,11 @@ await test('route strip, back/next navigation and next-step use the lesson from 
   );
   const testingFooter = { nextHref: '', nextText: '', extraLinks: [] as string[] };
   await renderGuide(TESTING, undefined, undefined, testingFooter);
-  assert.equal(testingFooter.nextHref, 'index.html#course-map');
-  assert.equal(testingFooter.nextText, 'Карта курса →');
+  assert.equal(testingFooter.nextHref, 'r1-release.html');
+  assert.match(
+    testingFooter.nextText.replaceAll('\u00a0', ' '),
+    /^Проверка и выпуск · Решение о выпуске →$/u,
+  );
 });
 
 await test('sabotage catches a lost part, missing self-check evidence and a template that overwrites the file', () => {

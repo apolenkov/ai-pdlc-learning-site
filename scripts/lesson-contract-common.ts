@@ -6,6 +6,7 @@ export type GuideShape = {
   output: string;
   check: string[];
   checkAnswer?: string;
+  roles?: string[];
   steps: {
     example?: { content: string; label: string };
     examples?: { content: string; label: string }[];

@@ -41,7 +41,8 @@ const stageMaps: readonly StagePage[] = [
   {
     path: 'release-maturity-map.html',
     stage: release,
-    lessonNote: noOwnLesson,
+    coursePath: './guides/r1-release.html',
+    courseLabel: 'Практика: решение о выпуске →',
   },
   { path: 'observation-maturity-map.html', stage: observation, lessonNote: noOwnLesson },
 ];

@@ -224,6 +224,7 @@ await test('each guide reference card keeps one canonical resource link and one 
     'architecture',
     'delivery',
     'testing',
+    'release',
     'sdd',
   ];
   assert.deepEqual(

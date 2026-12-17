@@ -110,6 +110,7 @@ export type GuideId =
   | 'delivery'
   | 'architecture'
   | 'testing'
+  | 'release'
   | 'sdd'
   | 'i1'
   | 'i2'
