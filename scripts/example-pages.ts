@@ -34,6 +34,8 @@ export const EXAMPLE_CAPTIONS: Readonly<Record<string, string>> = {
   'examples/intent-plan/weak-intent.md': 'Слабый образец записи намерения: так не пишем.',
   'examples/legacy-calculator/observed-2026.md':
     'Наблюдения аналитика к шагу 6б «Описываем действующий продукт» курса анализа.',
+  'examples/legacy-calculator/baseline-current-state.md':
+    'Готовый разбор шести расхождений и предпросмотр главной спецификации к шагу 6б «Описываем действующий продукт» курса анализа.',
 };
 
 /** English captions for the translated example pages. */
@@ -59,6 +61,8 @@ export const EN_EXAMPLE_CAPTIONS: Readonly<Record<string, string>> = {
   'examples/intent-plan/weak-intent.md': 'A weak Intent example that shows what to avoid.',
   'examples/legacy-calculator/observed-2026.md':
     'An analyst’s observations from testing the existing calculator screen.',
+  'examples/legacy-calculator/baseline-current-state.md':
+    'A worked resolution of the six discrepancies and a preview of the main specification for step 6b, “Describing an Existing Product.”',
 };
 
 export const examplePagePath = (markdownPath: string): string =>

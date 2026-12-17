@@ -1,8 +1,5 @@
 import type { LearnerStep } from '../../../../../scripts/learner-guide-types.ts';
 
-import { answerKeyHtml } from './stage-4-legacy-step-discrepancies-answer.ts';
-import { answerKeyPreview } from './stage-4-legacy-step-discrepancies-preview.ts';
-
 export const steps: LearnerStep[] = [
   {
     title: 'Разберите шесть расхождений и\u00a0проверьте сценарии',
@@ -17,7 +14,8 @@ export const steps: LearnerStep[] = [
     links: [['Наблюдения аналитика', 'examples/legacy-calculator/observed-2026.html']],
     result:
       'Шесть расхождений разобраны, источники каждого сценария проверены. Решения и\u00a0открытые вопросы отражены в\u00a0proposal.md; tasks.md содержит только фактически выполненную сверку.',
-    trouble: answerKeyHtml + answerKeyPreview,
+    trouble:
+      '<p>Проверьте свои решения по списку:</p><ol class="legacy-answer-checklist"><li>Срок: наблюдения важнее документов — целое число месяцев от 1, верхней границы нет; ограничение срока — отдельное изменение.</li><li>Начальные значения: 3 000 000 ₽, 16%, 240 месяцев, результат «—».</li><li>Ошибка: как есть сейчас — общее сообщение и прежний результат на экране; это известный дефект, его исправляет замысел 1. Проверьте также пустую сумму, отрицательную ставку и ставку больше 100.</li><li>Минимум суммы не ограничен; комментарий про 10 000 ₽ — не решение, это вход замысла 2.</li><li>Браузеры: последняя датированная запись 14.06.2023 — Internet Explorer не поддерживается; подтвердите у владельца продукта.</li><li>Назначение: в требования не входит; в истории правок нет записи о смене назначения, а последнее изменение страницы не показывает, когда приняли решение; вопрос — в proposal.md.</li></ol><p>Проверьте, что в каждом решении назван источник, в tasks.md только фактически выполненная сверка, а главную спецификацию вручную не правят. Готовый пример: <a href="examples/legacy-calculator/baseline-current-state.html">разбор шести расхождений и предпросмотр главной спецификации</a> (<a href="examples/legacy-calculator/baseline-current-state.md" download>Скачать .md</a>).</p>',
     advanced: null,
     nextUse: { href: '#step-06' },
   },

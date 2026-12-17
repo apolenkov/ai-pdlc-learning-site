@@ -65,11 +65,40 @@ await test('legacy discrepancy exercise hides six answers until troubleshooting 
     'each exercise row leaves its decision for the learner',
   );
   assert.doesNotMatch(actions, /legacy-answer-key|доработка не внедрена/u);
-  const key = trouble.match(/<ol class="legacy-answer-key">[\s\S]*?<\/ol>/u)?.[0] ?? '';
-  assert.equal((key.match(/<li>/gu) ?? []).length, 6);
+  assert.doesNotMatch(
+    trouble,
+    /legacy-answer-key|Пишем:|Аннуитетный платёж при положительной ставке/u,
+  );
+  const checklist = trouble.match(/<ol class="legacy-answer-checklist">[\s\S]*?<\/ol>/u)?.[0] ?? '';
+  assert.equal((checklist.match(/<li>/gu) ?? []).length, 6);
+  assert.match(
+    trouble,
+    /href="examples\/legacy-calculator\/baseline-current-state\.html"/u,
+    'the short checklist links the worked example page',
+  );
+  assert.match(
+    trouble,
+    /href="examples\/legacy-calculator\/baseline-current-state\.md" download/u,
+    'the worked example file can be downloaded',
+  );
+  const worked = await readFile(
+    'docs/pages/sdlc-development/guides/examples/legacy-calculator/baseline-current-state.md',
+    'utf8',
+  );
+  const proseOnly = worked.split(/^```markdown$/mu)[0] ?? '';
+  assert.equal(
+    (proseOnly.match(/^## /gmu) ?? []).length,
+    7,
+    'six decisions and the archive preview',
+  );
   for (const field of ['ТЗ:', 'Confluence:', 'Наблюдения:', 'Пишем:', 'Почему:']) {
-    assert.equal((key.match(new RegExp(`<strong>${field}<\\/strong>`, 'gu')) ?? []).length, 6);
+    assert.equal((worked.match(new RegExp(`\\*\\*${field}\\*\\*`, 'gu')) ?? []).length, 6);
   }
+  assert.match(
+    worked,
+    /^```markdown\n# Предпросмотр:/mu,
+    'the archive preview stays in the example',
+  );
   assert.match(trouble, /последнее изменение страницы не показывает, когда приняли решение/u);
   assert.match(trouble, /известный дефект/u);
   assert.match(trouble, /ставк[\s\S]*100/u);

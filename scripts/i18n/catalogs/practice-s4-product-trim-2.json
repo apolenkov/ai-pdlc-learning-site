@@ -1,0 +1,8 @@
+{
+  "из карточки; VS Code создаст локальную ветку слежения. Ветку для требований создадите после подготовки среды. В терминале:": "from the card; VS Code will create a local tracking branch. You will create the requirements branch after environment preparation. In Terminal:",
+  "правило приёмки и запроса на слияние": "acceptance rule and merge request guide",
+  "учебного комплекта. Без установки зависимостей npm может запустить глобальный OpenSpec другой версии либо завершиться ошибкой выбора исполняемого файла. При несовпадении версии проверьте установку и путь к CLI перед продолжением.": "the learning kit. Without installed dependencies, npm may run a global OpenSpec of a different version or fail to choose the executable. If the version does not match, check the installation and CLI path before continuing.",
+  "— номер версии сервиса, его проверяют на следующем шаге. Поле": "— the service version number, checked at the next step. Field",
+  "— номер исходной версии требований, подтверждающий происхождение переноса;": "— the source requirements version number confirming the migration origin;",
+  "— папка требований на весь шаг 5 курса. В терминале:": "— the requirements folder for the whole step 5. In Terminal:"
+}

@@ -60,24 +60,7 @@ type PersonalityException = Readonly<{
   reason: string;
 }>;
 
-const personalityExceptions: readonly PersonalityException[] = [
-  {
-    file: 'stage-4-legacy-step-discrepancies-answer.ts',
-    line: 2,
-    matches: 1,
-    person: /Образцовой,\s*$/u,
-    reason:
-      'персоналия: «Марине Образцовой, менеджеру проекта» — имя + должность в HTML-ответе на расхождения (вынесен из stage-4-legacy.ts)',
-  },
-  {
-    file: 'stage-4-legacy-step-discrepancies-preview.ts',
-    line: 2,
-    matches: 1,
-    person: /Образцовой,\s*$/u,
-    reason:
-      'персоналия: «Марине Образцовой, менеджеру проекта» — имя + должность в text-версии ответа на расхождения (вынесена из stage-4-legacy.ts)',
-  },
-];
+const personalityExceptions: readonly PersonalityException[] = [];
 
 type Problem = Readonly<{ file: string; line: number; message: string }>;
 

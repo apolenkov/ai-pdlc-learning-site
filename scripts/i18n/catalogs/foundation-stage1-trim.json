@@ -1,0 +1,13 @@
+{
+  "В VS Code: проверьте ошибки пробелов. В терминале:": "In VS Code: check for whitespace errors. In Terminal:",
+  "В VS Code: проверьте пустой Source Control. В терминале:": "In VS Code: check for an empty Source Control. In Terminal:",
+  "В VS Code: прочитайте Staged Changes. В терминале:": "In VS Code: read Staged Changes. In Terminal:",
+  "В VS Code: только если проверяющий попросил точную версию, откройте последний коммит в Source Control Graph и скопируйте SHA. В терминале:": "In VS Code: only if the reviewer asked for the exact version, open the latest commit in Source Control Graph and copy the SHA. In Terminal:",
+  "Выберите один способ для каждого действия: UI или терминал, не повторяйте Commit после UI; откройте терминал на ветке": "Choose one method for each action: UI or terminal; do not repeat Commit after UI; open the terminal on branch",
+  "Идентификатор должен совпасть с SHA в Graph.": "The identifier must match the SHA in Graph.",
+  "Личная ветка опубликована; MR на шаге 1 не создаётся.": "The personal branch is published; no MR is created at step 1.",
+  "Пустой вывод — замечаний нет.": "Empty output — no whitespace errors.",
+  "Пустой вывод — незаписанных изменений нет.": "Empty output — no unstaged changes.",
+  "в свой форк. В терминале:": "to your fork. In Terminal:",
+  "или": "or"
+}

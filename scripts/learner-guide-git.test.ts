@@ -268,7 +268,7 @@ await test('links into the Git and Markdown guide quote the current heading of t
   const links = [
     ...JSON.stringify(guideContent.stages).matchAll(/p2-git\.html#([\w-]+)\\">([^<]*)/gu),
   ];
-  assert.equal(links.length, 15, 'route stages keep their links into the Git and Markdown guide');
+  assert.equal(links.length, 14, 'route stages keep their links into the Git and Markdown guide');
   for (const [, anchor, body] of links) {
     const label = body!.match(/(?:раздел|шаг) «([^»]+)»/u)?.[1];
     // #step-04 starts with git init/config; a learner must not run it in a route working copy.
