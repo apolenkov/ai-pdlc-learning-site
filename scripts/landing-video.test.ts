@@ -10,31 +10,23 @@ import { addLandingVideo, LANDING_VIDEO, readLandingVideoManifest } from './land
 import { mediaUrl } from './media-release.ts';
 import { publishedTextProblems } from './published-text.ts';
 import { outsideRequests } from './site-requests.ts';
+import { cuesOf } from './video-caption-preservation-helpers.ts';
 import { GUIDE_VIDEO_DIR, sha256, verifyVideoAsset } from './video-manifest.ts';
 
 const landingVttCues = (source: string): { start: number; end: number; text: string }[] =>
-  source
-    .trim()
-    .split(/\r?\n\s*\r?\n/u)
-    .slice(1)
-    .map((block) => {
-      const lines = block.split(/\r?\n/u);
-      const timing = lines.find((line) => line.includes('-->'));
-      assert.ok(timing, 'landing cue has a timestamp');
-      const [start, end] = timing.split(' --> ').map((time) => {
-        const [hours, minutes, seconds] = time.split(':');
-        return Number(hours) * 3600 + Number(minutes) * 60 + Number(seconds);
-      });
-      assert.ok(start !== undefined && end !== undefined);
-      return {
-        start,
-        end,
-        text: lines
-          .slice(lines.indexOf(timing) + 1)
-          .join(' ')
-          .trim(),
-      };
-    });
+  cuesOf(source, 'landing');
+
+const fixtureDownload =
+  (
+    manifest: { url: string; localized?: { en?: { video?: { url: string } } } },
+    mp4: Buffer,
+    mp4En: Buffer,
+  ) =>
+  async (url: string, part: string): Promise<void> => {
+    if (url === manifest.url) await writeFile(part, mp4);
+    else if (url === manifest.localized?.en?.video?.url) await writeFile(part, mp4En);
+    else assert.fail(`unexpected video URL ${url}`);
+  };
 
 await test('the landing manifest pins the tracked poster, captions and chapter files', async () => {
   const root = resolve(import.meta.dirname, '..');
@@ -185,11 +177,7 @@ await test('English landing video uses verified English captions and chapter tra
   const root = await mkdtemp(join(tmpdir(), 'landing-film-en-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const { manifest, mp4, mp4En, englishFiles } = await writeFixture(root);
-  const download = async (url: string, part: string) => {
-    if (url === manifest.url) await writeFile(part, mp4);
-    else if (url === manifest.localized.en.video.url) await writeFile(part, mp4En);
-    else assert.fail(`unexpected video URL ${url}`);
-  };
+  const download = fixtureDownload(manifest, mp4, mp4En);
   assert.equal(await fetchGuideVideo(root, download, LANDING_VIDEO), 'fetched');
   assert.equal(await fetchGuideVideo(root, download, LANDING_VIDEO), 'present');
   const output = join(root, 'site-en');
@@ -248,11 +236,7 @@ await test('public build embeds the verified release and its local tracks only w
   assert.equal(await addLandingVideo(output, root), false);
   await noFilm();
 
-  const download = async (url: string, part: string) => {
-    if (url === manifest.url) await writeFile(part, mp4);
-    else if (url === manifest.localized.en.video.url) await writeFile(part, mp4En);
-    else assert.fail(`unexpected video URL ${url}`);
-  };
+  const download = fixtureDownload(manifest, mp4, mp4En);
   assert.equal(await fetchGuideVideo(root, download, LANDING_VIDEO), 'fetched');
   assert.equal(await fetchGuideVideo(root, download, LANDING_VIDEO), 'present');
   process.env.PAGES_WITH_VIDEO = '0';

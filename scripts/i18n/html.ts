@@ -9,7 +9,6 @@ import {
   type TranslationDictionary,
 } from './core.ts';
 
-export type Locale = string;
 export type { TranslationDictionary } from './core.ts';
 export { normalizeTranslationText, translateTree } from './core.ts';
 

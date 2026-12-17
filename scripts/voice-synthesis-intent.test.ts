@@ -4,6 +4,7 @@ import test from 'node:test';
 
 import {
   assertBuilds,
+  assertPreflightSkipped,
   assertRefusedWithoutWrites,
   assertStubbed,
   fileExists,
@@ -113,10 +114,7 @@ await test('voice-intent skips preflight when everything is on disk', async () =
   const check = async (extra: string[]): Promise<void> => {
     const ws = await workspace();
     await writeIntentFilm(ws, 'i1', sixBlocks());
-    const result = runScript(ws, 'voice-intent.ts', ['--only=i1', ...extra]);
-    assertBuilds(result);
-    assert.deepEqual(await marks(ws), []);
-    assert.ok(!outputOf(result).includes('прокси недоступен'));
+    await assertPreflightSkipped(ws, 'voice-intent.ts', ['--only=i1', ...extra]);
   };
   await check([]);
   // `--synthesize` with blocks already built is no reason to call preflight either.

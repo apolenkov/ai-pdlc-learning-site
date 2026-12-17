@@ -1,6 +1,7 @@
 import { readMetarepositoryGuide } from './build-metarepository-guide.ts';
 import { createContext, runInContext } from 'node:vm';
 import { guideContent, readGuideScriptSource } from './guide-content.ts';
+import { semanticCopy } from './learner-guide-contract-common.ts';
 import { type LearnerGuides } from './learner-guide-contract.ts';
 import { escapeHtml } from './site-navigation-contract.ts';
 
@@ -9,23 +10,7 @@ import { escapeHtml } from './site-navigation-contract.ts';
 // production contract against the unmodified browser data.
 export const loadGuides = (): Promise<LearnerGuides> => {
   const guides = structuredClone(guideContent.stages);
-  const copy = (value: unknown, key = ''): unknown => {
-    if (typeof value === 'string') {
-      if (['advanced', 'prompt', 'content', 'src', 'href', 'source'].includes(key)) return value;
-      return value
-        .split(/(<pre\b[\s\S]*?<\/pre>|<code\b[\s\S]*?<\/code>)/giu)
-        .map((part) =>
-          /^<(?:pre|code)\b/iu.test(part) ? part : part.replace(/[\u00a0\u202f]/gu, ' '),
-        )
-        .join('');
-    }
-    if (Array.isArray(value)) return value.map((item) => copy(item, key));
-    if (value && typeof value === 'object') {
-      for (const [name, item] of Object.entries(value)) Reflect.set(value, name, copy(item, name));
-    }
-    return value;
-  };
-  copy(guides);
+  semanticCopy(guides);
   return Promise.resolve(guides);
 };
 

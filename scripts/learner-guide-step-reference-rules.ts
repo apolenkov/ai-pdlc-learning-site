@@ -22,7 +22,7 @@ const ENTITIES: Record<string, string> = {
   apos: "'",
 };
 
-export const normalize = (value: string): string =>
+const normalize = (value: string): string =>
   value
     .replace(
       /&(nbsp|amp|lt|gt|quot|apos);|&#(\d+);|&#x([\da-f]+);/giu,
@@ -180,7 +180,7 @@ export const stepReferences = (text: string) =>
     quoteStart: match[5] === undefined ? -1 : match.index + match[0].indexOf('«'),
     end: match.index + match[0].length,
   }));
-export type StepReference = ReturnType<typeof stepReferences>[number];
+type StepReference = ReturnType<typeof stepReferences>[number];
 
 /**
  * A comma-separated list of step references continues the case of its head: "as at step 5 'Product

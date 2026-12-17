@@ -1,8 +1,8 @@
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
-import { build } from 'esbuild';
 import { basename, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { bundleBrowserScript } from './bundle-browser-script.ts';
 import { publishCaptionEdition } from './caption-delivery.ts';
 import { revealCourseMapFilm } from './course-map.ts';
 import { playerData } from './guide-video-player-data.ts';
@@ -18,7 +18,7 @@ import {
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export * from './video-manifest.ts';
-export { MEDIA_RELEASE, mediaUrl } from './media-release.ts';
+export { mediaUrl } from './media-release.ts';
 export type { VideoSpec } from './guide-video-spec.ts';
 export const BLOCK_0A: VideoSpec = {
   page: 'guides/p2-git.html',
@@ -183,7 +183,7 @@ export const BLOCK_P4: VideoSpec = {
     'Preparation video: the product metarepository, where task context lives, and how to link requirements to code',
   steps: false,
 };
-export const BLOCK_I1: VideoSpec = {
+const BLOCK_I1: VideoSpec = {
   page: 'guides/i1-effect.html',
   manifest: 'video/block-i1/video-manifest.json',
   vtt: 'video/block-i1/block-i1.vtt',
@@ -194,7 +194,7 @@ export const BLOCK_I1: VideoSpec = {
     'Step video: problem and outcome, stating the problem in the user’s words and measuring the outcome by a date',
   steps: false,
 };
-export const BLOCK_I2: VideoSpec = {
+const BLOCK_I2: VideoSpec = {
   page: 'guides/i2-bounds.html',
   manifest: 'video/block-i2/video-manifest.json',
   vtt: 'video/block-i2/block-i2.vtt',
@@ -205,7 +205,7 @@ export const BLOCK_I2: VideoSpec = {
     'Step video: boundaries and questions, what stays untouched, and who can answer each question with which source',
   steps: false,
 };
-export const BLOCK_I3: VideoSpec = {
+const BLOCK_I3: VideoSpec = {
   page: 'guides/i3-plan.html',
   manifest: 'video/block-i3/video-manifest.json',
   vtt: 'video/block-i3/block-i3.vtt',
@@ -215,7 +215,7 @@ export const BLOCK_I3: VideoSpec = {
   ariaEn: 'Step video: change plan, independent changes with IDs, risks, and fallback actions',
   steps: false,
 };
-export const BLOCK_I4: VideoSpec = {
+const BLOCK_I4: VideoSpec = {
   page: 'guides/i4-accept.html',
   manifest: 'video/block-i4/video-manifest.json',
   vtt: 'video/block-i4/block-i4.vtt',
@@ -322,18 +322,8 @@ const addPlayerAssets = async (
     },
   );
   await copyFile(resolve(source, 'guide-video.css'), resolve(target, 'guide-video.css'));
-  const bundle = await build({
-    absWorkingDir: ROOT,
-    entryPoints: [resolve(source, 'guide-video.ts')],
-    bundle: true,
-    platform: 'browser',
-    format: 'iife',
-    target: 'es2022',
-    charset: 'utf8',
-    write: false,
-    legalComments: 'none',
-  });
-  await writeFile(resolve(target, 'guide-video.js'), bundle.outputFiles[0]!.text, 'utf8');
+  const script = await bundleBrowserScript(ROOT, resolve(source, 'guide-video.ts'));
+  await writeFile(resolve(target, 'guide-video.js'), script, 'utf8');
   return poster;
 };
 

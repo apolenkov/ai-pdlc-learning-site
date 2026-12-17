@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdtemp, readdir, readFile, rm, stat } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import test, { after, before } from 'node:test';
@@ -10,22 +10,12 @@ import { mountCrumbs } from '../docs/pages/sdlc-development/route-strip/crumbs.t
 import { assertSafeOutputDir, buildLearningSite } from './build-learning-pages.ts';
 import { SITE_FILE_LIST } from './site-file-list.ts';
 import { hasInternalName, publishedTextProblems } from './published-text.ts';
-import { outsideRequests } from './site-requests.ts';
+import { outsideRequests, walk } from './site-requests.ts';
 import { pageOutputPaths, retiredPageRedirects } from './pages-route-manifest.ts';
 import { updateSiteNavigation } from './update-site-navigation.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 let outputDir = '';
-
-const walk = async (directory: string): Promise<string[]> =>
-  (
-    await Promise.all(
-      (await readdir(directory, { withFileTypes: true })).map(async (entry) => {
-        const path = join(directory, entry.name);
-        return entry.isDirectory() ? walk(path) : [path];
-      }),
-    )
-  ).flat();
 
 const sourceFingerprint = async (): Promise<string> => {
   const hash = createHash('sha256');

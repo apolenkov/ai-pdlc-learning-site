@@ -16,7 +16,7 @@ import { escapeHtml } from './site-navigation-contract.ts';
 
 const ROOT = posix.normalize(posix.join(posix.dirname(fileURLToPath(import.meta.url)), '..'));
 
-export const REFERENCE_PAGE_PATHS = [
+const REFERENCE_PAGE_PATHS = [
   'corporate-resources.html',
   'glossary.html',
   'harness-levels.html',
@@ -40,12 +40,9 @@ type Locale = 'ru' | 'en' | 'he';
 type LabelledStep = { number: string; title: string; group?: string; course?: string };
 type GuideLink = { page: string; source: string };
 type Dictionaries = { en: TranslationDictionary; he: TranslationDictionary };
-export type NavigationLabels = Record<
-  Locale,
-  { back: string; aria: string; map: string; next: string }
->;
+type NavigationLabels = Record<Locale, { back: string; aria: string; map: string; next: string }>;
 
-export type NextStepLink = {
+type NextStepLink = {
   page: string;
   /** Route step that links to the page, or null when the map is the destination. */
   referrer: string | null;
@@ -156,7 +153,7 @@ const relativeHref = (fromPage: string, toPage: string): string => {
   return relative === '' ? './' : relative;
 };
 
-export const rootPrefix = (pagePath: string): string => {
+const rootPrefix = (pagePath: string): string => {
   const depth = pagePath.split('/').length - 1;
   return depth === 0 ? './' : '../'.repeat(depth);
 };

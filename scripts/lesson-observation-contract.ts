@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 
-import { assertLessonFrame, type GuideShape } from './lesson-contract-common.ts';
+import {
+  assertIntentLinks,
+  assertLessonFrame,
+  lessonParts,
+  type GuideShape,
+} from './lesson-contract-common.ts';
 
 export const observationFile = 'openspec/changes/limit-credit-amount/observation.md';
 export const taskQuestion =
@@ -13,7 +18,6 @@ export const templateSeparation =
   'Схема и пример разбирают другую меру того же замысла — сколько расчётов для сумм вне границ показывают платёж; в свой файл их строки не переносите.';
 export const taskData =
   'Данные задания (учебные, вымышлены): за 14 дней после выпуска 5 из 240 расчётов с суммой внутри границ показали ошибку, все 5 — для суммы 10 000 ₽.';
-export const sourceIntent = 'замысла этапа 01';
 export const personalData =
   'Персональные данные клиентов в наблюдение не собирают: берите только обезличенные числа.';
 
@@ -199,9 +203,7 @@ const assertTemplate = (content: string): void => {
 };
 
 const assertSelfCheckEvidence = (guide: GuideShape): void => {
-  const step = guide.steps[0]!;
-  const example = step.example!.content;
-  const template = step.examples![0]!.content;
+  const { example, template } = lessonParts(guide);
   const asks = guide.check.join('\n');
   assert.match(asks, /заполнителей/u, 'self-check asks for filled facts, not empty placeholders');
   assert.match(
@@ -327,17 +329,7 @@ export const checkLessonParts = (guide: GuideShape): void => {
     'result and measure come from the intent of stage 01',
   );
   assert.match(actionText, /замыслу/u);
-  assert.match(
-    actionText,
-    /examples\/credit-calculator-intents\/intent-2-credit-limit\.html/u,
-    'the requirement intent page is linked',
-  );
-  assert.match(
-    actionText,
-    /examples\/credit-calculator-intents\/intent-2-credit-limit\.md/u,
-    'direct markdown',
-  );
-  assert.doesNotMatch(actionText, /credit-calculator-intents\/README\.(?:html|md)/u);
+  assertIntentLinks(actionText);
   assert.match(
     actionText,
     /examples\/intent-plan\/intent-template\.html/u,

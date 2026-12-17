@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { createReadStream } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { pipeline } from 'node:stream/promises';
 import { VOICE_ONLY } from './guide-video-credit.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
 /** Shared git-ignored download directory for web mp4 files. */
 export const GUIDE_VIDEO_DIR = 'docs/pages/sdlc-development/guides/assets/video';
-export const GUIDE_VIDEO_FILE = 'block-0a.mp4';
 export const GUIDE_VIDEO_MANIFEST = 'video-manifest.json';
 
 export type VideoAsset = Readonly<{
@@ -47,6 +48,12 @@ export type SourcesManifest = Readonly<{
 
 export const sha256 = (bytes: Uint8Array): string =>
   createHash('sha256').update(bytes).digest('hex');
+/** SHA-256 of a file streamed from disk, so large media assets do not load into memory. */
+export const hashFile = async (path: string): Promise<string> => {
+  const hash = createHash('sha256');
+  await pipeline(createReadStream(path), hash);
+  return hash.digest('hex');
+};
 export const verifyVideoAsset = (
   bytes: Buffer,
   asset: Pick<VideoManifest, 'file' | 'size' | 'sha256'>,

@@ -6,6 +6,7 @@ import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
 import { fullSteps, gateSteps } from '../.lefthook/pre-push/local-checks.ts';
+import { asCommandResult } from './command-test-support.ts';
 
 import manifest from '../package.json' with { type: 'json' };
 
@@ -35,18 +36,10 @@ async function cruise(files: Record<string, string>) {
       await mkdir(dirname(join(project, name)), { recursive: true });
       await writeFile(join(project, name), text);
     }
-    return await run(
-      'node',
-      [cruiser, '--config', config, 'scripts', 'docs/pages', '--output-type', 'err'],
-      {
+    return await asCommandResult(
+      run('node', [cruiser, '--config', config, 'scripts', 'docs/pages', '--output-type', 'err'], {
         cwd: project,
         timeout: 60_000,
-      },
-    ).then(
-      ({ stdout, stderr }) => ({ status: 0, output: stdout + stderr }),
-      (error: { code?: number | string; stdout?: string; stderr?: string }) => ({
-        status: error.code ?? 1,
-        output: `${error.stdout ?? ''}${error.stderr ?? ''}`,
       }),
     );
   } finally {
@@ -128,6 +121,8 @@ await test('pre-push runs fast checks and the full suite retains expensive gates
     'typecheck',
     'spec:check',
     'audit:high',
+    'unused',
+    'copies',
     'test:fast',
   ])
     assert.ok(gate.includes(`npm run ${name}`), name);

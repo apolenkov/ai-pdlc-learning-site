@@ -2,16 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import courseNames from '../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
-import { renderStrip, STEPS } from '../docs/pages/sdlc-development/route-strip/strip.ts';
-import { routeState } from '../docs/pages/sdlc-development/route-strip/model.ts';
-import { routeStepLabelFor } from '../docs/pages/sdlc-development/route-strip/locale.ts';
-import { findTranslation } from './i18n/core.ts';
-import { loadEnglishDictionary } from './i18n/html.ts';
-import { hebrewDictionary } from './i18n/hebrew/catalogs.ts';
-import { renderStageMaturityPages } from './stage-maturity-pages.ts';
-import { renderGuide } from './learner-guide-test-support.ts';
 import { guideContent } from './guide-content.ts';
-import { readPageSource } from './page-parts.ts';
 import {
   checkLessonParts,
   exampleCommit,
@@ -21,22 +12,13 @@ import {
   releaseFile,
   taskQuestion,
 } from './lesson-release-contract.ts';
-import {
-  assertClosedWorkedAnswer,
-  assertPreBlockLineStructure,
-  assertReadingBudget,
-} from './lesson-contract-common.ts';
+import { assertPreBlockLineStructure, assertReadingBudget } from './lesson-contract-common.ts';
 import { releaseLessonSabotageCases } from './lesson-release-cases.ts';
-import {
-  assertSabotageRejected,
-  fullPreBlocks,
-  lessonDictionaries,
-  translateLessonHtml,
-} from './lesson-test-support.ts';
+import * as lessonTest from './lesson-test-support.ts';
 
 const RELEASE = 'release';
 const routeNumbers = courseNames.route.map((step) => [step.id, step.number]);
-const dictionaries = lessonDictionaries('guides/r1-release.html', [
+const dictionaries = lessonTest.lessonDictionaries('guides/r1-release.html', [
   'practice-r1-release-01',
   'practice-r1-release-02',
   'practice-r1-release-03',
@@ -89,81 +71,48 @@ const visibleText = (html: string): string =>
     .replace(/<[^>]+>/gu, ' ');
 
 await test('the release lesson is one unnumbered route step in Testing and release right after the testing lesson', () => {
-  assert.deepEqual(
+  lessonTest.assertLessonRouteNumbers(
     routeNumbers,
-    [
-      ['0', ''],
-      ['0a', ''],
-      ['sdd', ''],
-      ['metarepo', ''],
-      ['1', '1'],
-      ['2', '2'],
-      ['3', '3'],
-      ['4-team', '4'],
-      ['3-star', '5'],
-      ['architecture', ''],
-      ['delivery', '7'],
-      ['testing', ''],
-      [RELEASE, ''],
-      ['observation', ''],
-      ['i1', '1'],
-      ['i2', '2'],
-      ['i3', '3'],
-      ['i4', '4'],
-    ],
     'existing step numbers stay intact; the release lesson has no number and follows the testing lesson',
-  );
-  assert.equal(
-    Math.max(...courseNames.route.map((step) => Number.parseInt(step.number, 10) || 0)),
-    7,
-    'the course still has seven numbered steps',
   );
   assert.equal(courseNames.route.find((step) => step.id === RELEASE)?.group, 'check');
   assert.equal(courseNames.groups.check, 'Проверка и выпуск');
   assert.equal(courseNames.guides[RELEASE]?.file, 'r1-release.html');
   assert.equal(guideContent.stages[RELEASE]?.next, null);
-  const release = STEPS.find((step) => step.id === RELEASE);
+  const release = lessonTest.lessonSteps.find((step) => step.id === RELEASE);
   assert.ok(release);
   assert.equal(release.number, '');
   assert.equal(release.group, 'check');
   assert.equal(release.title, 'Решение о выпуске');
-  assert.equal(STEPS.find((step) => step.id === 'testing')?.href, 't1-testing.html');
+  assert.equal(
+    lessonTest.lessonSteps.find((step) => step.id === 'testing')?.href,
+    't1-testing.html',
+  );
 });
 
 await test('the lesson has exactly five parts: goal, example, task, self-check, student result', async () => {
   const guide = guideContent.stages[RELEASE];
   checkLessonParts(guide);
-  const html = await renderGuide(RELEASE);
+  const html = await lessonTest.renderLessonGuide(RELEASE);
   assert.match(html, /<header class="hero"><h1>Проверка и выпуск\s+· Решение о выпуске<\/h1>/u);
-  assert.equal((html.match(/<div class="step-example/gu) ?? []).length, 2);
-  assert.match(html, /<ol class="step-actions">/u);
-  assert.equal((html.match(/<figure class="course-figure /gu) ?? []).length, 1, 'one figure only');
-  assert.match(html, /<figcaption>Пример:/u, 'the figure caption starts with Example');
-  const check = html.match(/<section class="card"><h2 id="lesson-check">[\s\S]*?<\/section>/u)?.[0];
-  assert.ok(check, 'the self-check section is rendered');
-  assert.equal(
-    (check.match(/<ul class="check">[\s\S]*?<\/ul>/u)?.[0]?.match(/<li>/gu) ?? []).length,
-    5,
-  );
-  assertClosedWorkedAnswer(check);
-  assert.ok(check.includes(releaseFile), 'the student result names the concrete file');
+  lessonTest.assertRenderedLessonPage(html, releaseFile);
   assertReadingBudget(html);
   const figure = guide.steps[0]!.figure?.html ?? '';
   assert.doesNotMatch(figure, /<script\b/iu);
 });
 
 await test('the five parts are present in Russian, English and Hebrew; the unnumbered lesson is labelled by the Testing and release group', async () => {
-  const html = await renderGuide(RELEASE);
+  const html = await lessonTest.renderLessonGuide(RELEASE);
   assert.equal(
-    routeStepLabelFor({ number: '', group: 'check', title: 'Решение о выпуске' }, 'en'),
+    lessonTest.lessonRouteLabel({ number: '', group: 'check', title: 'Решение о выпуске' }, 'en'),
     'Testing and release · Release decision',
   );
   assert.equal(
-    findTranslation('Проверка и выпуск · Решение о выпуске', dictionaries.en),
+    lessonTest.findLessonTranslation('Проверка и выпуск · Решение о выпуске', dictionaries.en),
     'Testing and release · Release decision',
   );
   assert.equal(
-    findTranslation('Проверка и выпуск · Решение о выпуске', dictionaries.he),
+    lessonTest.findLessonTranslation('Проверка и выпуск · Решение о выпуске', dictionaries.he),
     'בדיקות ושחרור · החלטת שחרור',
   );
   const expectedHeadings = {
@@ -171,31 +120,11 @@ await test('the five parts are present in Russian, English and Hebrew; the unnum
     en: /Testing and release\s+· Release decision/u,
     he: /בדיקות ושחרור\s+· החלטת שחרור/u,
   } as const;
-  assert.match(html.match(/<h1>[\s\S]*?<\/h1>/u)?.[0] ?? '', expectedHeadings.ru, 'ru heading');
+  lessonTest.assertLessonHeading(html, expectedHeadings.ru, 'ru heading');
   for (const locale of ['en', 'he'] as const) {
-    const localized = translateLessonHtml(html, locale, dictionaries);
-    assert.match(
-      localized.match(/<h1>[\s\S]*?<\/h1>/u)?.[0] ?? '',
-      expectedHeadings[locale],
-      `${locale}: heading`,
-    );
-    assert.equal(
-      (localized.match(/<div class="step-example/gu) ?? []).length,
-      2,
-      `${locale}: example`,
-    );
-    assert.match(localized, /<ol class="step-actions">/u, `${locale}: task`);
-    assert.equal(
-      (localized.match(/<ul class="check">[\s\S]*?<\/ul>/u)?.[0]?.match(/<li>/gu) ?? []).length,
-      5,
-      `${locale}: self-check`,
-    );
-    assert.match(
-      localized,
-      /<details class="beginner-extra beginner-extra--secondary check-answer">/u,
-      `${locale}: worked answer`,
-    );
-    assert.ok(localized.includes(releaseFile), `${locale}: student result file`);
+    const localized = lessonTest.translateLessonHtml(html, locale, dictionaries);
+    lessonTest.assertLessonHeading(localized, expectedHeadings[locale], `${locale}: heading`);
+    lessonTest.assertLocalizedLessonFrame(localized, locale, releaseFile);
     assert.doesNotMatch(
       visibleText(localized),
       /[\u0400-\u04ff]/u,
@@ -205,8 +134,8 @@ await test('the five parts are present in Russian, English and Hebrew; the unnum
 });
 
 await test('English and Hebrew examples and templates keep line breaks, task question and record fields', async () => {
-  const html = await renderGuide(RELEASE);
-  const ru = fullPreBlocks(html);
+  const html = await lessonTest.renderLessonGuide(RELEASE);
+  const ru = lessonTest.fullPreBlocks(html);
   assert.equal(ru.length, 2, 'the example and template full blocks are rendered');
   assert.equal(ru[0]!.split('\n').length, 16);
   assert.equal(ru[1]!.split('\n').length, 15);
@@ -219,9 +148,9 @@ await test('English and Hebrew examples and templates keep line breaks, task que
   assert.ok(ru[0]!.includes(learningEnvironment));
   assert.ok(ru[1]!.includes(learningEnvironment));
   for (const locale of ['en', 'he'] as const) {
-    const localized = translateLessonHtml(html, locale, dictionaries);
+    const localized = lessonTest.translateLessonHtml(html, locale, dictionaries);
     assert.doesNotMatch(localized, /[«»]/u, `${locale}: no Russian quotation marks`);
-    const blocks = fullPreBlocks(localized);
+    const blocks = lessonTest.fullPreBlocks(localized);
     assertPreBlockLineStructure(ru, blocks, locale);
     const markers = blockMarkers[locale];
     for (const [index, block] of blocks.entries()) {
@@ -276,16 +205,10 @@ await test('English and Hebrew examples and templates keep line breaks, task que
 });
 
 await test('Hebrew diagram labels keep Hebrew first, formatted numbers and full SHA, and prepositions stay attached', async () => {
-  const html = await renderGuide(RELEASE);
-  const localized = translateLessonHtml(html, 'he', dictionaries);
-  const figure = localized.match(/<figure class="course-figure [\s\S]*?<\/figure>/u)?.[0] ?? '';
-  assert.ok(figure, 'the figure is rendered');
-  for (const [, label] of figure.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/gu)) {
-    const text = label!.trim();
-    const first = [...text][0] ?? '';
-    if (/[\u05d0-\u05ea]/u.test(text) && /^[A-Za-z0-9]/u.test(first))
-      assert.fail(`Hebrew figure label starts with Latin or a number: ${text}`);
-  }
+  const html = await lessonTest.renderLessonGuide(RELEASE);
+  const localized = lessonTest.translateLessonHtml(html, 'he', dictionaries);
+  const figure = lessonTest.hebrewLessonFigure(localized);
+  lessonTest.assertHebrewFigureLabels(figure);
   assert.ok(figure.includes('דוגמה: מבדיקות להחלטת שחרור'), 'Hebrew figure caption is translated');
   assert.ok(figure.includes('10,000 ₽'), 'Hebrew figure formats the first amount with commas');
   assert.ok(
@@ -326,25 +249,19 @@ await test('Hebrew diagram labels keep Hebrew first, formatted numbers and full 
 });
 
 await test('the stage 06 maturity map points Practice to the new lesson and the first page has two unique links', async () => {
-  const page = renderStageMaturityPages().find(
-    (entry) => entry.path === 'release-maturity-map.html',
-  );
-  assert.ok(page);
-  assert.match(
-    page.content,
-    /<a href="\.\/guides\/r1-release\.html">Практика: решение о выпуске →<\/a>/u,
-  );
+  const page = lessonTest.lessonMaturityPage('release-maturity-map.html');
+  assert.match(page, /<a href="\.\/guides\/r1-release\.html">Практика: решение о выпуске →<\/a>/u);
   assert.doesNotMatch(
-    page.content,
+    page,
     /stage-maturity__note|guides\/(?:s3-openspec|d1-delivery|p4-metarepository)\.html/u,
   );
   assert.ok(
-    findTranslation('Практика: решение о выпуске →', loadEnglishDictionary(['top-maturity-03'])),
+    lessonTest.hasEnglishLessonTranslation('Практика: решение о выпуске →', ['top-maturity-03']),
   );
   assert.ok(
-    findTranslation(
+    lessonTest.hasHebrewLessonTranslation(
       'Практика: решение о выпуске →',
-      hebrewDictionary('release-maturity-map.html', process.cwd()),
+      'release-maturity-map.html',
     ),
   );
   for (const phrase of [
@@ -352,19 +269,16 @@ await test('the stage 06 maturity map points Practice to the new lesson and the 
     'Свяжите отклонения с решением продолжить выпуск или остановиться и вернуться к предыдущей версии.',
   ]) {
     assert.ok(
-      findTranslation(phrase, loadEnglishDictionary(['top-maturity-03'])),
+      lessonTest.hasEnglishLessonTranslation(phrase, ['top-maturity-03']),
       `English maturity map translates: ${phrase}`,
     );
     assert.ok(
-      findTranslation(phrase, hebrewDictionary('release-maturity-map.html', process.cwd())),
+      lessonTest.hasHebrewLessonTranslation(phrase, 'release-maturity-map.html'),
       `Hebrew maturity map translates: ${phrase}`,
     );
   }
-  const first = await readPageSource('docs/pages/sdlc-development/index.html');
-  const stage06 = first.slice(first.indexOf('style="--i: 5"'), first.indexOf('style="--i: 6"'));
-  const links = [...stage06.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gu)].map(
-    ([, href, text]) => [href, text!.replace(/<[^>]+>/gu, '').trim()],
-  );
+  const stage06 = await lessonTest.homeStage(5);
+  const links = lessonTest.homeStageLinks(stage06);
   assert.deepEqual(links, [
     ['./release-maturity-map.html', 'Карта зрелости'],
     ['./guides/r1-release.html', 'Урок →'],
@@ -372,7 +286,7 @@ await test('the stage 06 maturity map points Practice to the new lesson and the 
 });
 
 await test('route strip, back/next navigation and next-step use the lesson from data', async () => {
-  const strip = renderStrip(STEPS, routeState(STEPS, RELEASE, new Set()), RELEASE);
+  const strip = lessonTest.lessonStrip(RELEASE);
   assert.match(strip, /course-route__edge--prev" href="t1-testing\.html"/u);
   assert.match(
     strip,
@@ -387,11 +301,11 @@ await test('route strip, back/next navigation and next-step use the lesson from 
   assert.doesNotMatch(releaseDot, /course-route__number/u);
   assert.match(strip, /Проверка и выпуск\s+· Решение о выпуске/u);
 
-  const testingStrip = renderStrip(STEPS, routeState(STEPS, 'testing', new Set()), 'testing');
+  const testingStrip = lessonTest.lessonStrip('testing');
   assert.match(testingStrip, /course-route__edge--next" href="r1-release\.html"/u);
 
   const footer = { nextHref: '', nextText: '', extraLinks: [] as string[] };
-  await renderGuide(RELEASE, undefined, undefined, footer);
+  await lessonTest.renderLessonGuide(RELEASE, footer);
   assert.equal(footer.nextHref, 'o1-observation.html');
   assert.match(
     footer.nextText.replaceAll('\u00a0', ' '),
@@ -406,7 +320,7 @@ await test('route strip, back/next navigation and next-step use the lesson from 
 });
 
 await test('sabotage catches a lost part, missing self-check evidence and a template that hints the task answer', () => {
-  assertSabotageRejected(
+  lessonTest.assertSabotageRejected(
     guideContent.stages[RELEASE],
     releaseLessonSabotageCases(),
     checkLessonParts,

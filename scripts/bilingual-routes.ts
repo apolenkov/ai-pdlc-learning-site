@@ -9,8 +9,6 @@ import { siteMarkdownLinks } from './markdown-links.ts';
 import { EXAMPLE_MARKDOWN } from './guide-content.ts';
 import { LANGUAGE_SWITCH_CSS, languageSwitchScript } from './bilingual-language-switch.ts';
 import { addLanguageSwitch } from './bilingual-ui.ts';
-export { addLanguageMetadata, addLanguageSwitch } from './bilingual-ui.ts';
-export { languageSwitchScript } from './bilingual-language-switch.ts';
 import {
   PRIMARY_LOCALE,
   PUBLIC_BASE_PATH,
@@ -19,14 +17,7 @@ import {
   SUPPORTED_LOCALES,
   type SiteLocale,
 } from './bilingual-locales.ts';
-export {
-  PRIMARY_LOCALE,
-  SOURCE_LOCALE,
-  SUPPORTED_LOCALES,
-  VIDEO_LOCALES,
-  type SiteLocale,
-  type VideoLocale,
-} from './bilingual-locales.ts';
+export { SUPPORTED_LOCALES } from './bilingual-locales.ts';
 import { hasHebrewPage } from './i18n/hebrew/catalogs.ts';
 import { loadEnglishDictionary, translateHtml } from './i18n/html.ts';
 

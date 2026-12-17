@@ -1,6 +1,25 @@
 import assert from 'node:assert/strict';
 import type { LearnerStep } from './learner-guide-types.ts';
 
+/** Normalize nonbreaking spaces in prose while keeping raw commands and documents unchanged. */
+export const semanticCopy = (value: unknown, key = ''): unknown => {
+  if (typeof value === 'string') {
+    if (['advanced', 'prompt', 'content', 'src', 'href', 'source'].includes(key)) return value;
+    return value
+      .split(/(<pre\b[\s\S]*?<\/pre>|<code\b[\s\S]*?<\/code>)/giu)
+      .map((part) =>
+        /^<(?:pre|code)\b/iu.test(part) ? part : part.replace(/[\u00a0\u202f]/gu, ' '),
+      )
+      .join('');
+  }
+  if (Array.isArray(value)) return value.map((item) => semanticCopy(item, key));
+  if (value && typeof value === 'object') {
+    for (const [name, item] of Object.entries(value))
+      Reflect.set(value, name, semanticCopy(item, name));
+  }
+  return value;
+};
+
 /** VS Code 1.141.0: the palette command is "Git: Clone"; the Welcome link is "Clone Git Repository...". */
 export const assertVsCodeCloneNames = (text: string, message: string): void => {
   assert.match(

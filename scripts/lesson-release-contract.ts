@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 
-import { assertLessonFrame, type GuideShape } from './lesson-contract-common.ts';
+import {
+  assertIntentLinks,
+  assertLessonFrame,
+  lessonParts,
+  type GuideShape,
+} from './lesson-contract-common.ts';
 
 export const releaseFile = 'openspec/changes/limit-credit-amount/release.md';
 export const expectedFromRequirement =
@@ -264,9 +269,7 @@ const assertSelfCheckDecision = (example: string, template: string, actions: str
 };
 
 const assertSelfCheckEvidence = (guide: GuideShape): void => {
-  const step = guide.steps[0]!;
-  const example = step.example!.content;
-  const template = step.examples![0]!.content;
+  const { step, example, template } = lessonParts(guide);
   const actions = step.actions.join('\n');
   assertSelfCheckList(guide);
   assertSelfCheckFields(example, template, actions);
@@ -359,17 +362,10 @@ const assertActions = (actions: string): void => {
     /Change &#39;limit-credit-amount&#39; is valid/u,
     'expected validation result',
   );
-  assert.match(
-    actions,
-    /examples\/credit-calculator-intents\/intent-2-credit-limit\.html/u,
-    'intent page is linked',
-  );
-  assert.match(
-    actions,
-    /examples\/credit-calculator-intents\/intent-2-credit-limit\.md/u,
-    'direct markdown is linked',
-  );
-  assert.doesNotMatch(actions, /credit-calculator-intents\/README\.(?:html|md)/u);
+  assertIntentLinks(actions, {
+    html: 'intent page is linked',
+    markdown: 'direct markdown is linked',
+  });
 };
 
 export const checkLessonParts = (guide: GuideShape): void => {

@@ -73,7 +73,7 @@ export const routeText = (value: string): string =>
   );
 
 export const routeGroup = (value: string): string => routeText(value);
-export const routeNumberFor = (value: string, locale: RouteTextLocale): string =>
+const routeNumberFor = (value: string, locale: RouteTextLocale): string =>
   locale === 'en' ? value.replaceAll('а', 'a').replaceAll('б', 'b') : value;
 export const routeNumber = (value: string): string =>
   routeNumberFor(value, englishRoute() ? 'en' : 'ru');

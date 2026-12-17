@@ -8,7 +8,7 @@ import { spawn } from 'node:child_process';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const MAX_CONTENT_BYTES = 209_715_200;
+const MAX_CONTENT_BYTES = 209_715_200;
 
 /** Run tar without a shell; `onData` sees stdout chunks and may return false to stop the process. */
 const tar = (

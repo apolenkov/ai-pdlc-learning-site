@@ -1,58 +1,22 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 
 import { assertMasterPin } from './guide-video-test-support.ts';
+import {
+  isRecord,
+  num,
+  readFilmFixture,
+  r3,
+  startOf,
+  vttBlocks,
+} from './landing-route-test-support.ts';
 import { mediaUrl } from './media-release.ts';
 
-const dir = resolve(import.meta.dirname, '../video/landing-overview-sections');
-const read = (name: string): string => readFileSync(resolve(dir, name), 'utf8');
-
-interface Chapter {
-  n: number;
-  title: string;
-  start: number;
-  end: number;
-}
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null;
-const num = (record: Record<string, unknown>, key: string): number => {
-  const value = record[key];
-  assert.equal(typeof value, 'number', `поле ${key} — число`);
-  return Number(value);
-};
-const parseList = (raw: string): Record<string, unknown>[] => {
-  const parsed: unknown = JSON.parse(raw);
-  assert.ok(Array.isArray(parsed));
-  return parsed.filter(isRecord);
-};
-const readJson = (name: string): Record<string, unknown> => {
-  const parsed: unknown = JSON.parse(read(name));
-  assert.ok(isRecord(parsed), `${name}: ожидался объект`);
-  return parsed;
-};
-const r3 = (value: number): number => Number(value.toFixed(3));
-const seconds = (value: string): number => {
-  const [h, m, s] = value.split(':');
-  return r3(Number(h) * 3600 + Number(m) * 60 + Number(s));
-};
-const vttBlocks = (raw: string): string[][] =>
-  raw
-    .split(/\n\n+/)
-    .map((block) => block.trim().split('\n'))
-    .filter((lines) => lines[1]?.includes('-->'));
-const startOf = (lines: string[]): number => seconds((lines[1] ?? '').split(' --> ')[0] ?? '');
-
-const chapters: Chapter[] = parseList(read('landing-overview-sections.chapters.json')).map((c) => ({
-  n: num(c, 'n'),
-  title: String(c['title']),
-  start: num(c, 'start'),
-  end: num(c, 'end'),
-}));
-const durations = parseList(read('film/scenes.json')).map((scene) => num(scene, 'duration'));
-const total = r3(durations.reduce((sum, value) => sum + value, 0));
+const { read, readJson, chapters, durations, total, mediaSums } = readFilmFixture(
+  resolve(import.meta.dirname, '../video/landing-overview-sections'),
+  'landing-overview-sections',
+);
 
 const TITLES = [
   'Обзор страницы',
@@ -109,13 +73,7 @@ await test('overview: манифест sections пинует web v6 и master v5
   assert.ok(isRecord(master), 'master — объект');
   const sha256 = String(manifest['sha256']);
   const masterSha = String(master['sha256']);
-  const sums = new Map(
-    read('MEDIA.sha256')
-      .trim()
-      .split('\n')
-      .map((line) => line.trim().split(/\s+/u))
-      .map(([sum, ...file]) => [file.join(' '), sum ?? ''] as const),
-  );
+  const sums = mediaSums();
   assert.equal(
     sums.get('./film/renders/landing-overview-sections-v6-720p.mp4'),
     sha256,

@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 
-import { assertLessonFrame, section, type GuideShape } from './lesson-contract-common.ts';
+import {
+  assertIntentLinks,
+  assertLessonFrame,
+  lessonParts,
+  section,
+  type GuideShape,
+} from './lesson-contract-common.ts';
 
 export const verificationFile = 'openspec/changes/limit-credit-amount/verification.md';
 export const fullRevision = '4f2c9a1b0e5d4c3a2f1e0d9c8b7a6f5e4d3c2b1a';
@@ -130,9 +136,7 @@ const assertTemplate = (content: string): void => {
 };
 
 const assertSelfCheckEvidence = (guide: GuideShape): void => {
-  const step = guide.steps[0]!;
-  const example = step.example!.content;
-  const template = step.examples![0]!.content;
+  const { example, template } = lessonParts(guide);
   assert.equal(guide.check.length, selfCheckPatterns.length, 'self-check has five items');
   selfCheckPatterns.forEach((pattern, index) =>
     assert.match(guide.check[index]!, pattern, `self-check item ${index + 1}`),
@@ -253,17 +257,7 @@ const assertTaskActions = (actionText: string): void => {
   );
   assert.match(actionText, /Намеренная ошибка в коде/u, 'the section is named in the task');
   assert.doesNotMatch(actionText, /Порча теста|порч[аи]|верните правку/iu, 'old wording is gone');
-  assert.match(
-    actionText,
-    /examples\/credit-calculator-intents\/intent-2-credit-limit\.html/u,
-    'the requirement intent page is linked',
-  );
-  assert.match(
-    actionText,
-    /examples\/credit-calculator-intents\/intent-2-credit-limit\.md/u,
-    'direct markdown',
-  );
-  assert.doesNotMatch(actionText, /credit-calculator-intents\/README\.(?:html|md)/u);
+  assertIntentLinks(actionText);
 };
 
 const assertWorkedAnswer = (guide: GuideShape): void => {

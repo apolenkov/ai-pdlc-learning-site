@@ -13,7 +13,7 @@ export type LearnerScreenshot = {
   markers?: ScreenshotMarker[];
   previews?: { src: string; width: number }[];
 };
-export type LearnerMockupReviewer = {
+type LearnerMockupReviewer = {
   role: string;
   state: 'approved' | 'pending' | 'stale' | 'bot';
   note?: string;

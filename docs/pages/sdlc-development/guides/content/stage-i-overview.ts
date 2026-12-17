@@ -1,20 +1,20 @@
-export type OverviewStep = {
+type OverviewStep = {
   name: string;
   result: string;
   roles: string;
 };
 
-export type OverviewLevel = {
+type OverviewLevel = {
   name: string;
   sign: string;
 };
 
-export type OverviewRole = {
+type OverviewRole = {
   term: string;
   explains: string;
 };
 
-export type OverviewLink = {
+type OverviewLink = {
   label: string;
   href: string;
 };

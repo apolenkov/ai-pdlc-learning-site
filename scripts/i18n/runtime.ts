@@ -23,7 +23,7 @@ type TranslationState = {
   locale: string;
   translateDynamicText?: DynamicTextTranslator;
 };
-export type DynamicTextTranslator = (value: string) => string | undefined;
+type DynamicTextTranslator = (value: string) => string | undefined;
 export type RuntimeTranslationOptions = {
   locale?: string;
   translateDynamicText?: DynamicTextTranslator;

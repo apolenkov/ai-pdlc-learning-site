@@ -1,3 +1,4 @@
+// jscpd:ignore-start — both stage modules use the same contract assertions and guide types.
 import assert from 'node:assert/strict';
 import { pairViolations } from './course-rules-test-support.ts';
 import {
@@ -7,6 +8,7 @@ import {
   stepDisclosures,
 } from './learner-guide-contract-common.ts';
 import type { LearnerGuides, LearnerStep } from './learner-guide-types.ts';
+// jscpd:ignore-end
 
 const assertStageOneEntry = (guides: LearnerGuides): LearnerStep => {
   const firstEntry = guides['1'].steps.find((step) => step.mockup?.kind === 'gitlab-fork');

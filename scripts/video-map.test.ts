@@ -1,3 +1,4 @@
+// jscpd:ignore-start — the test suite repeats the standard Node fixture imports.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import {
@@ -17,6 +18,7 @@ import { stops, GOALS } from '../video/_shared/tools/build-map.ts';
 
 import names from '../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import route from '../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
+// jscpd:ignore-end
 
 await test('генератор карты учитывает длительность заставки; без заставки карта видна сразу', () => {
   const root = resolve(import.meta.dirname, '..');

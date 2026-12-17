@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -7,18 +6,7 @@ import { test } from 'node:test';
 
 import { buildFilmManifest, type FilmManifestDeps } from './video-delivery-manifests.ts';
 import { mediaUrl } from './guide-video.ts';
-
-const hashFile = (path: string): string =>
-  createHash('sha256').update(readFileSync(path)).digest('hex');
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null;
-
-const readJson = (path: string): Record<string, unknown> => {
-  const parsed: unknown = JSON.parse(readFileSync(path, 'utf8'));
-  assert.ok(isRecord(parsed), `${path}: expected an object`);
-  return parsed;
-};
+import { hashFile, readJson } from './video-delivery-test-support.ts';
 
 /** Tree of one video: manifest, web renders and master; external operations real except ffprobe. */
 const fixture = (options: {

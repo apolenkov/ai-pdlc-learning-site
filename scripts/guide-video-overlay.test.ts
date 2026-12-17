@@ -3,9 +3,9 @@ import { cp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
-import { build } from 'esbuild';
 import route from '../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
 import { routeLabel } from '../docs/pages/sdlc-development/guides/renderer/common.ts';
+import { bundleTestScript } from './browser-test-support.ts';
 import { buildLearningSite } from './build-learning-pages.ts';
 import { addGuideVideo, GUIDE_VIDEOS, GUIDE_VIDEO_DIR, sha256 } from './guide-video.ts';
 import { fixture, mp4 } from './guide-video-test-support.ts';
@@ -121,14 +121,8 @@ const overlayPlayer = async () => {
       document.activeElement = video;
     },
   });
-  const bundle = await build({
-    entryPoints: [`${GUIDE_VIDEO_DIR}/player-overlay.ts`],
-    bundle: true,
-    format: 'iife',
-    globalName: 'overlay',
-    write: false,
-  });
-  runInNewContext(`${bundle.outputFiles[0]!.text}\noverlay.mountVideoOverlay(data, video);`, {
+  const bundle = await bundleTestScript(`${GUIDE_VIDEO_DIR}/player-overlay.ts`, 'overlay');
+  runInNewContext(`${bundle}\noverlay.mountVideoOverlay(data, video);`, {
     document,
     video,
     data: { dataset: {} },

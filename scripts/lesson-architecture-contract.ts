@@ -1,11 +1,24 @@
 import assert from 'node:assert/strict';
 
-import { assertLessonFrame, section, type GuideShape } from './lesson-contract-common.ts';
+import {
+  assertLessonFrame,
+  lessonParts,
+  section,
+  type GuideShape,
+} from './lesson-contract-common.ts';
 
 export const designFile = 'openspec/changes/limit-credit-amount/design.md';
 export const checkLine =
   'Проверка: 10 000 и 100 000 000 ₽ считаются; 9 999 и 100 000 001 ₽ дают ошибку и «—».';
 export const revisitLine = 'Пересмотреть, если:';
+const designHeadings = [
+  'Context',
+  'Goals / Non-Goals',
+  'Decisions',
+  'Risks / Trade-offs',
+  'Migration Plan',
+  'Open Questions',
+];
 
 const assertComparison = (content: string, labels: string[]): void => {
   const decisions = section(content, 'Decisions');
@@ -22,14 +35,7 @@ const assertComparison = (content: string, labels: string[]): void => {
 };
 
 const assertDesignLines = (content: string, template: boolean): void => {
-  for (const heading of [
-    'Context',
-    'Goals / Non-Goals',
-    'Decisions',
-    'Risks / Trade-offs',
-    'Migration Plan',
-    'Open Questions',
-  ])
+  for (const heading of designHeadings)
     assert.match(content, new RegExp(`^## ${heading}$`, 'mu'), `OpenSpec section ${heading}`);
   assert.ok(
     content.includes('Требование: intent-2-credit-limit.md; изменение: proposal.md.'),
@@ -123,9 +129,7 @@ const assertTemplate = (content: string): void => {
 };
 
 const assertSelfCheckEvidence = (guide: GuideShape): void => {
-  const step = guide.steps[0]!;
-  const example = step.example!.content;
-  const template = step.examples![0]!.content;
+  const { example, template } = lessonParts(guide);
   assert.equal(guide.check.length, 5, 'five self-check items');
   const asks = guide.check.join('\n');
   // Every question is answered by lines present in both the example and the template.
@@ -151,14 +155,7 @@ const assertSelfCheckEvidence = (guide: GuideShape): void => {
     for (const content of [example, template]) assert.ok(content.includes(revisitLine));
   if (/Сохранены разделы/u.test(asks))
     for (const content of [example, template])
-      for (const heading of [
-        'Context',
-        'Goals / Non-Goals',
-        'Decisions',
-        'Risks / Trade-offs',
-        'Migration Plan',
-        'Open Questions',
-      ])
+      for (const heading of designHeadings)
         assert.match(content, new RegExp(`^## ${heading}$`, 'mu'));
 };
 

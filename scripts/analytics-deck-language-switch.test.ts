@@ -1,13 +1,11 @@
 import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
-import { createServer } from 'node:http';
 import { resolve } from 'node:path';
 import test from 'node:test';
-import puppeteer, { type Page } from 'puppeteer-core';
+import type { Page } from 'puppeteer-core';
 
+import { launchTestBrowser, startSiteServer } from './browser-test-support.ts';
 import { buildLearningSite } from './build-learning-pages.ts';
-import { findChrome } from './find-chrome.ts';
-import { serve } from './preview-pages.ts';
 
 const assertMenuLinkHit = async (page: Page, locale: 'en' | 'ru'): Promise<void> => {
   await page.click('.language-switch summary');
@@ -107,21 +105,11 @@ await test('analytics deck mobile navigation', async (t) => {
     else process.env.COURSE_NAV = previousNavigation;
   }
 
-  const browser = await puppeteer.launch({
-    executablePath: await findChrome(),
-    headless: true,
-    args: process.env.CI === 'true' ? ['--no-sandbox'] : [],
-  });
-  const server = createServer((request, response) => {
-    void serve(output, request, response).catch(() => response.writeHead(500).end());
-  });
-  await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
-  const address = server.address();
-  assert.ok(address && typeof address !== 'string');
+  const browser = await launchTestBrowser();
+  const { server, origin } = await startSiteServer(output);
 
   try {
     const page = await browser.newPage();
-    const origin = `http://127.0.0.1:${address.port}`;
     await t.test(
       'language menu targets are hit-testable and navigate EN ↔ RU at 375px',
       async () => {

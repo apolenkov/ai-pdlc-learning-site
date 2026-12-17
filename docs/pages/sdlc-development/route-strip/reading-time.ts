@@ -36,7 +36,7 @@ export const addSeconds = (store: Store, stageId: string, seconds: number): Time
  * Rounded, not ceiled like film minutes: a quarter-minute visit reads as "less than a minute", not
  * "≈ 1 min".
  */
-export const spent = (seconds: number): string =>
+const spent = (seconds: number): string =>
   seconds < 60 ? 'меньше минуты' : `≈\u00a0${Math.round(seconds / 60)}\u00a0мин`;
 
 /** Only stages of the route count towards the total, so a renamed or removed step leaves no stale minutes. */

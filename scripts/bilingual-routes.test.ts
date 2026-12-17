@@ -16,6 +16,12 @@ import { buildLearningSite } from './build-learning-pages.ts';
 const root = process.cwd();
 
 const entry = (path: string, content: string): SiteEntry => ({ path, content });
+const pagesOf = (entries: SiteEntry[]): Map<string, string> =>
+  new Map(
+    entries
+      .filter((item): item is Extract<SiteEntry, { content: string }> => 'content' in item)
+      .map(({ path, content }) => [path, content]),
+  );
 
 await test('supported locale registry exposes native labels and direction', () => {
   assert.ok(
@@ -60,11 +66,7 @@ await test('pilot pages have locale routes, accessible switches and matching doc
     ],
     root,
   );
-  const pages = new Map(
-    entries
-      .filter((item): item is Extract<SiteEntry, { content: string }> => 'content' in item)
-      .map(({ path, content }) => [path, content]),
-  );
+  const pages = pagesOf(entries);
 
   for (const path of [
     'index.html',
@@ -121,11 +123,7 @@ await test('root route serves English and old pilot paths redirect to Russian wi
     ],
     root,
   );
-  const pages = new Map(
-    entries
-      .filter((item): item is Extract<SiteEntry, { content: string }> => 'content' in item)
-      .map(({ path, content }) => [path, content]),
-  );
+  const pages = pagesOf(entries);
   const homepage = pages.get('index.html');
   const oldCatalog = pages.get('guides/index.html');
 
@@ -205,11 +203,7 @@ await test('relative directory redirects resolve to the correct locale home', as
     ],
     root,
   );
-  const content = new Map(
-    entries
-      .filter((item): item is Extract<SiteEntry, { content: string }> => 'content' in item)
-      .map(({ path, content }) => [path, content]),
-  );
+  const content = pagesOf(entries);
   const expected = [
     ['guides/dot.html', '/ai-pdlc-learning-site/ru/guides/'],
     ['en/guides/dot.html', '/ai-pdlc-learning-site/en/guides/'],

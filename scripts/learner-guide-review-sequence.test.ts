@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import { mkdtemp, mkdir, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { isolatedGitEnv } from './git-test-env.ts';
+import { gitCommand } from './git-test-env.ts';
 import { steps as branch } from '../docs/pages/sdlc-development/guides/content/stage-1-step-branch.ts';
 import { steps as entry } from '../docs/pages/sdlc-development/guides/content/stage-2-entry.ts';
 import { steps as review } from '../docs/pages/sdlc-development/guides/content/stage-2-review.ts';
@@ -81,12 +80,7 @@ await test('published branch instructions match actual short tracking status in 
   const temp = await mkdtemp(join(tmpdir(), 'course-review-status-'));
   const resolved = await realpath(temp);
   assert.match(resolved, /\/course-review-status-[^/]+$/u);
-  const git = (cwd: string, ...args: string[]) =>
-    execFileSync('git', ['-C', cwd, ...args], {
-      encoding: 'utf8',
-      env: isolatedGitEnv(),
-      stdio: ['ignore', 'pipe', 'pipe'],
-    }).trim();
+  const git = gitCommand;
   try {
     const origin = join(temp, 'origin.git');
     const author = join(temp, 'author');

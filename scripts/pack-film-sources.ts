@@ -1,24 +1,20 @@
 import { spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { createReadStream } from 'node:fs';
 import { mkdir, mkdtemp, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { basename, relative, resolve, sep } from 'node:path';
-import { pipeline } from 'node:stream/promises';
 
 import { mediaUrl } from './media-release.ts';
-import { readSourcesManifest, sourcesAssetsDir, sourcesManifestPath } from './video-manifest.ts';
+import {
+  hashFile,
+  readSourcesManifest,
+  sourcesAssetsDir,
+  sourcesManifestPath,
+} from './video-manifest.ts';
 import type { SourcesManifest } from './video-manifest.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const LOCAL_COPY = /\.local-[0-9a-f]{12}$/iu;
 
 type ManifestFile = SourcesManifest['files'][number];
-
-const hashOf = async (path: string): Promise<string> => {
-  const hash = createHash('sha256');
-  await pipeline(createReadStream(path), hash);
-  return hash.digest('hex');
-};
 
 const exists = async (path: string): Promise<boolean> =>
   stat(path).then(
@@ -111,7 +107,7 @@ export const packFilmSources = async (root: string, film: string): Promise<Packe
   const paths = [...new Set([...listed, ...(await voiceFiles(assets))])].sort();
   if (!paths.length) throw new Error(`${film}: нет файлов озвучки для упаковки`);
   const files: ManifestFile[] = [];
-  for (const path of paths) files.push({ path, sha256: await hashOf(resolve(assets, path)) });
+  for (const path of paths) files.push({ path, sha256: await hashFile(resolve(assets, path)) });
 
   const output = resolve(root, 'dist/sources');
   await mkdir(output, { recursive: true });
@@ -121,7 +117,7 @@ export const packFilmSources = async (root: string, film: string): Promise<Packe
     const temporary = resolve(work, 'sources.tar');
     await writeFile(list, `${paths.join('\n')}\n`);
     runTar(assets, list, temporary);
-    const digest = await hashOf(temporary);
+    const digest = await hashFile(temporary);
     const version = digest.slice(0, 12);
     const file = `${film}-sources.tar`;
     const manifest: SourcesManifest = {

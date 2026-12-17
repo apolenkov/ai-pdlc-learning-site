@@ -1,10 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import puppeteer from 'puppeteer-core';
-import { build } from 'esbuild';
-
-import { findChrome } from './find-chrome.ts';
+import { bundleTestScript, launchTestBrowser } from './browser-test-support.ts';
 
 declare global {
   interface Window {
@@ -13,19 +10,8 @@ declare global {
 }
 
 await test('English runtime translates initial and later UI while preserving commands', async (t) => {
-  const bundle = await build({
-    absWorkingDir: process.cwd(),
-    entryPoints: ['scripts/i18n/runtime-entry.ts'],
-    bundle: true,
-    platform: 'browser',
-    format: 'iife',
-    write: false,
-  });
-  const browser = await puppeteer.launch({
-    executablePath: await findChrome(),
-    headless: true,
-    args: process.env.CI === 'true' ? ['--no-sandbox'] : [],
-  });
+  const bundle = await bundleTestScript('scripts/i18n/runtime-entry.ts');
+  const browser = await launchTestBrowser();
   t.after(() => browser.close());
 
   const page = await browser.newPage();
@@ -51,7 +37,7 @@ await test('English runtime translates initial and later UI while preserving com
       'Russian page title': 'English page title',
     };
   });
-  await page.addScriptTag({ content: bundle.outputFiles[0]!.text });
+  await page.addScriptTag({ content: bundle });
 
   assert.equal(
     await page.$eval('#initial', (node) => node.textContent),
@@ -110,15 +96,8 @@ await test('English runtime translates initial and later UI while preserving com
 });
 
 await test('English runtime translates a dynamic copy label through the page dictionary', async (t) => {
-  const bundle = await build({
-    absWorkingDir: process.cwd(),
-    entryPoints: ['scripts/i18n/runtime-entry.ts'],
-    bundle: true,
-    platform: 'browser',
-    format: 'iife',
-    write: false,
-  });
-  const browser = await puppeteer.launch({ executablePath: await findChrome(), headless: true });
+  const bundle = await bundleTestScript('scripts/i18n/runtime-entry.ts');
+  const browser = await launchTestBrowser();
   t.after(() => browser.close());
   const page = await browser.newPage();
   await page.setContent(
@@ -130,7 +109,7 @@ await test('English runtime translates a dynamic copy label through the page dic
       'Label from the dictionary': 'Translated label',
     };
   });
-  await page.addScriptTag({ content: bundle.outputFiles[0]!.text });
+  await page.addScriptTag({ content: bundle });
   assert.equal(
     await page.$eval('#copy', (node) => node.getAttribute('aria-label')),
     'Copy: Translated label',
@@ -138,27 +117,15 @@ await test('English runtime translates a dynamic copy label through the page dic
 });
 
 await test('runtime accepts another locale without running English rules on Russian pages', async (t) => {
-  const bundle = await build({
-    absWorkingDir: process.cwd(),
-    entryPoints: ['scripts/i18n/runtime.ts'],
-    bundle: true,
-    platform: 'browser',
-    format: 'iife',
-    globalName: 'CourseRuntime',
-    write: false,
-  });
-  const browser = await puppeteer.launch({
-    executablePath: await findChrome(),
-    headless: true,
-    args: process.env.CI === 'true' ? ['--no-sandbox'] : [],
-  });
+  const bundle = await bundleTestScript('scripts/i18n/runtime.ts', 'CourseRuntime');
+  const browser = await launchTestBrowser();
   t.after(() => browser.close());
 
   const russianPage = await browser.newPage();
   await russianPage.setContent(
     '<html lang="ru"><body><p id="copy">Read the next step</p></body></html>',
   );
-  await russianPage.addScriptTag({ content: bundle.outputFiles[0]!.text });
+  await russianPage.addScriptTag({ content: bundle });
   await russianPage.evaluate(() => {
     window.CourseRuntime.installRuntimeTranslation(
       { 'Read the next step': 'Localized sample' },
@@ -175,7 +142,7 @@ await test('runtime accepts another locale without running English rules on Russ
       '<p id="dynamic">На этом шаге вы провели меньше минуты, на всём маршруте — меньше минуты. ' +
       'Время хранится только в этом браузере и никуда не отправляется; считается, пока вкладка на экране.</p></body></html>',
   );
-  await alternatePage.addScriptTag({ content: bundle.outputFiles[0]!.text });
+  await alternatePage.addScriptTag({ content: bundle });
   await alternatePage.evaluate(() => {
     window.courseEnglishDictionary = { 'Read the next step': 'English default text' };
     window.CourseRuntime.installRuntimeTranslation();
@@ -211,15 +178,8 @@ await test('runtime accepts another locale without running English rules on Russ
 });
 
 await test('English runtime translates a marked prompt whose text a page enhancement split', async (t) => {
-  const bundle = await build({
-    absWorkingDir: process.cwd(),
-    entryPoints: ['scripts/i18n/runtime-entry.ts'],
-    bundle: true,
-    platform: 'browser',
-    format: 'iife',
-    write: false,
-  });
-  const browser = await puppeteer.launch({ executablePath: await findChrome(), headless: true });
+  const bundle = await bundleTestScript('scripts/i18n/runtime-entry.ts');
+  const browser = await launchTestBrowser();
   t.after(() => browser.close());
   const page = await browser.newPage();
   // The site wraps "--" in a nobr span, so the prompt arrives as several text nodes.
@@ -233,7 +193,7 @@ await test('English runtime translates a marked prompt whose text a page enhance
       Готово: 'Done',
     };
   });
-  await page.addScriptTag({ content: bundle.outputFiles[0]!.text });
+  await page.addScriptTag({ content: bundle });
   assert.equal(
     await page.$eval('#prompt', (node) => node.textContent),
     'Compare git diff main...HEAD -- spec.md and stop.',
@@ -242,20 +202,8 @@ await test('English runtime translates a marked prompt whose text a page enhance
 });
 
 await test('Hebrew runtime localizes numbers, SVG direction and code prefixes and keeps commands intact', async (t) => {
-  const bundle = await build({
-    absWorkingDir: process.cwd(),
-    entryPoints: ['scripts/i18n/runtime.ts'],
-    bundle: true,
-    platform: 'browser',
-    format: 'iife',
-    globalName: 'CourseRuntime',
-    write: false,
-  });
-  const browser = await puppeteer.launch({
-    executablePath: await findChrome(),
-    headless: true,
-    args: process.env.CI === 'true' ? ['--no-sandbox'] : [],
-  });
+  const bundle = await bundleTestScript('scripts/i18n/runtime.ts', 'CourseRuntime');
+  const browser = await launchTestBrowser();
   t.after(() => browser.close());
   const page = await browser.newPage();
   await page.setContent(
@@ -269,7 +217,7 @@ await test('Hebrew runtime localizes numbers, SVG direction and code prefixes an
       <p id="attr" title="10 000 שורות">x</p>
     </body></html>`,
   );
-  await page.addScriptTag({ content: bundle.outputFiles[0]!.text });
+  await page.addScriptTag({ content: bundle });
   await page.evaluate(() => {
     window.CourseRuntime.installRuntimeTranslation({ unused: 'unused' }, document, {
       locale: 'he',
@@ -323,20 +271,8 @@ await test('Hebrew runtime localizes numbers, SVG direction and code prefixes an
 });
 
 await test('Hebrew runtime localizes digit groups, SVG direction and inline-code prefixes', async (t) => {
-  const bundle = await build({
-    absWorkingDir: process.cwd(),
-    entryPoints: ['scripts/i18n/runtime.ts'],
-    bundle: true,
-    platform: 'browser',
-    format: 'iife',
-    globalName: 'CourseRuntime',
-    write: false,
-  });
-  const browser = await puppeteer.launch({
-    executablePath: await findChrome(),
-    headless: true,
-    args: ['--use-mock-keychain', ...(process.env.CI === 'true' ? ['--no-sandbox'] : [])],
-  });
+  const bundle = await bundleTestScript('scripts/i18n/runtime.ts', 'CourseRuntime');
+  const browser = await launchTestBrowser();
   t.after(() => browser.close());
   const page = await browser.newPage();
   await page.setContent(
@@ -351,7 +287,7 @@ await test('Hebrew runtime localizes digit groups, SVG direction and inline-code
       '<p id="attr" title="10 000 שורות" aria-label="בדיקה 10 000">x</p>' +
       '</body></html>',
   );
-  await page.addScriptTag({ content: bundle.outputFiles[0]!.text });
+  await page.addScriptTag({ content: bundle });
   await page.evaluate(() => {
     window.CourseRuntime.installRuntimeTranslation(
       { 'Run 10 000 times': 'הרצו 10 000 פעמים' },

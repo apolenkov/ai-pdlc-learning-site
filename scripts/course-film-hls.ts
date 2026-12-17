@@ -22,11 +22,11 @@ const ffprobe = async (args: string[]): Promise<string> =>
 
 type Stream = 'v' | 'a';
 
-export const streamDigest = async (file: string, stream: Stream): Promise<string> =>
+const streamDigest = async (file: string, stream: Stream): Promise<string> =>
   (await ffmpeg(['-i', file, '-map', `0:${stream}`, '-c', 'copy', '-f', 'md5', '-'])).trim();
 
 /** Presentation time of the first packet: the AAC priming packet starts below zero. */
-export const firstPacketTime = async (file: string, stream: Stream): Promise<number> => {
+const firstPacketTime = async (file: string, stream: Stream): Promise<number> => {
   const select = ['-select_streams', stream, '-read_intervals', '%+#1'];
   const entries = ['-show_entries', 'packet=pts_time', '-of', 'csv=p=0'];
   const first = Number.parseFloat(await ffprobe([...select, ...entries, file]));

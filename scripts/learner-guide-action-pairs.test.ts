@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import { mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { isolatedGitEnv } from './git-test-env.ts';
+import { gitCommand } from './git-test-env.ts';
 import { steps as entry } from '../docs/pages/sdlc-development/guides/content/stage-0a-gitlab-entry.ts';
 import { steps as pull } from '../docs/pages/sdlc-development/guides/content/stage-0a-gitlab-pull.ts';
 import { steps as publish } from '../docs/pages/sdlc-development/guides/content/stage-1-step-publish.ts';
@@ -62,12 +61,7 @@ await test('the git guide Clone/Pull exercise works in two independent local cop
   const temp = await mkdtemp(join(tmpdir(), 'course-git-sequence-'));
   const resolved = await realpath(temp);
   assert.match(resolved, /\/course-git-sequence-[^/]+$/u);
-  const git = (cwd: string, ...args: string[]) =>
-    execFileSync('git', ['-C', cwd, ...args], {
-      encoding: 'utf8',
-      env: isolatedGitEnv(),
-      stdio: ['ignore', 'pipe', 'pipe'],
-    }).trim();
+  const git = gitCommand;
   try {
     const origin = join(temp, 'origin.git');
     const author = join(temp, 'с-git');

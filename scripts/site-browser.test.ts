@@ -1,36 +1,27 @@
 import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
+import type { Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test, { after, before } from 'node:test';
 
-import puppeteer, { type Browser, type Page } from 'puppeteer-core';
+import type { Browser, Page } from 'puppeteer-core';
 
+import { launchTestBrowser, startSiteServer } from './browser-test-support.ts';
 import { buildLearningSite } from './build-learning-pages.ts';
-import { findChrome } from './find-chrome.ts';
-import { startPreview } from './preview-pages.ts';
 
 let siteDir = '';
 let baseOrigin = '';
-let server: ReturnType<typeof startPreview>;
+let server: Server;
 let browser: Browser;
 
 before(async () => {
   siteDir = await mkdtemp(join(tmpdir(), 'ai-pdlc-site-browser-'));
   await buildLearningSite(siteDir);
-  server = startPreview(siteDir, 0, '/ai-pdlc-learning-site/');
-  await new Promise<void>((resolve, reject) => {
-    server.once('listening', resolve);
-    server.once('error', reject);
-  });
-  const address = server.address();
-  assert.ok(address && typeof address !== 'string');
-  baseOrigin = `http://127.0.0.1:${address.port}/ai-pdlc-learning-site`;
-  browser = await puppeteer.launch({
-    executablePath: await findChrome(),
-    headless: true,
-    args: ['--use-mock-keychain', ...(process.env.CI === 'true' ? ['--no-sandbox'] : [])],
-  });
+  const started = await startSiteServer(siteDir, '/ai-pdlc-learning-site');
+  server = started.server;
+  baseOrigin = `${started.origin}/ai-pdlc-learning-site`;
+  browser = await launchTestBrowser();
 });
 
 after(async () => {

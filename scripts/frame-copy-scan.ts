@@ -20,7 +20,7 @@ export type FrameProblem = Readonly<{ file: string; line: number; message: strin
 const lineAt = (text: string, index: number): number => text.slice(0, index).split('\n').length;
 
 /** String literals of an HTML composition without comments: "what is visible in frame". */
-export const compositionLiterals = (html: string): readonly { text: string; line: number }[] => {
+const compositionLiterals = (html: string): readonly { text: string; line: number }[] => {
   const out: { text: string; line: number }[] = [];
   let i = 0;
   while (i < html.length) {

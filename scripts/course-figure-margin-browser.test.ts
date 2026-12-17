@@ -5,10 +5,10 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { pathToFileURL } from 'node:url';
 
-import puppeteer from 'puppeteer-core';
+import type { Page } from 'puppeteer-core';
 
+import { launchTestBrowser } from './browser-test-support.ts';
 import { buildLearningSite } from './build-learning-pages.ts';
-import { findChrome } from './find-chrome.ts';
 
 const LANGUAGES = ['ru', 'en', 'he'] as const;
 
@@ -26,7 +26,7 @@ type LabelBox = {
   variant: string;
 };
 
-const measureLabels = async (page: import('puppeteer-core').Page): Promise<LabelBox[]> =>
+const measureLabels = async (page: Page): Promise<LabelBox[]> =>
   page.evaluate(() => {
     const rows: LabelBox[] = [];
     const panels = [...document.querySelectorAll<HTMLElement>('[data-figure-stepper] [data-pane]')];
@@ -94,11 +94,7 @@ await test('every figure label keeps at least 10% width slack in Arial on wide a
   const siteDir = await mkdtemp(join(tmpdir(), 'course-figure-margin-'));
   t.after(() => rm(siteDir, { recursive: true, force: true }));
   await buildLearningSite(siteDir);
-  const browser = await puppeteer.launch({
-    executablePath: await findChrome(),
-    headless: true,
-    args: ['--use-mock-keychain', ...(process.env.CI === 'true' ? ['--no-sandbox'] : [])],
-  });
+  const browser = await launchTestBrowser();
   t.after(() => browser.close());
   const page = await browser.newPage();
   for (const width of [1440, 390]) {

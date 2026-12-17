@@ -1,10 +1,7 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import { test } from 'node:test';
 
-import { build } from 'esbuild';
-import puppeteer from 'puppeteer-core';
-
-import { findChrome } from './find-chrome.ts';
+import { bundleTestScript, launchTestBrowser } from './browser-test-support.ts';
 import { translateHtml } from './i18n/html.ts';
 
 declare global {
@@ -54,20 +51,8 @@ await test('Hebrew build output and runtime agree on attributes, marked pre, RLM
     'textarea text stays byte-identical',
   );
 
-  const bundle = await build({
-    absWorkingDir: process.cwd(),
-    entryPoints: ['scripts/i18n/runtime.ts'],
-    bundle: true,
-    platform: 'browser',
-    format: 'iife',
-    globalName: 'CourseRuntime',
-    write: false,
-  });
-  const browser = await puppeteer.launch({
-    executablePath: await findChrome(),
-    headless: true,
-    args: ['--use-mock-keychain', ...(process.env.CI === 'true' ? ['--no-sandbox'] : [])],
-  });
+  const bundle = await bundleTestScript('scripts/i18n/runtime.ts', 'CourseRuntime');
+  const browser = await launchTestBrowser();
   t.after(() => browser.close());
   const page = await browser.newPage();
   await page.setContent(`<!doctype html><html lang="he" dir="rtl"><body>${built}</body></html>`);
@@ -82,7 +67,7 @@ await test('Hebrew build output and runtime agree on attributes, marked pre, RLM
       after: document.querySelector('#after')?.textContent,
     }));
   const before = await snapshot();
-  await page.addScriptTag({ content: bundle.outputFiles[0]!.text });
+  await page.addScriptTag({ content: bundle });
   await page.evaluate((dict) => {
     window.CourseRuntime.installRuntimeTranslation(dict, document, { locale: 'he' });
   }, dictionary);

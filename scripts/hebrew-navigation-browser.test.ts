@@ -4,10 +4,9 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import test, { type TestContext } from 'node:test';
 
-import puppeteer, { type Browser, type Page } from 'puppeteer-core';
+import type { Browser, Page } from 'puppeteer-core';
 
-import { findChrome } from './find-chrome.ts';
-import { startPreview } from './preview-pages.ts';
+import { launchTestBrowser, startSiteServer } from './browser-test-support.ts';
 import { buildLearningSite } from './build-learning-pages.ts';
 import { hebrewDictionary } from './i18n/hebrew/catalogs.ts';
 import { findTranslation } from './i18n/core.ts';
@@ -20,55 +19,41 @@ const startHarness = async (
   const siteDir = await mkdtemp(join(tmpdir(), 'hebrew-navigation-browser-'));
   await buildLearningSite(siteDir);
   t.after(() => rm(siteDir, { recursive: true, force: true }));
-  const server = startPreview(siteDir, 0);
-  await new Promise<void>((resolveListening, reject) => {
-    server.once('listening', resolveListening);
-    server.once('error', reject);
-  });
+  const { server, origin } = await startSiteServer(siteDir);
   t.after(
     () =>
       new Promise<void>((resolveClose, reject) => {
         server.close((error) => (error ? reject(error) : resolveClose()));
       }),
   );
-  const address = server.address();
-  assert.ok(address && typeof address !== 'string');
-  const browser = await puppeteer.launch({
-    executablePath: await findChrome(),
-    headless: true,
-    args: process.env.CI === 'true' ? ['--no-sandbox'] : [],
-  });
+  const browser = await launchTestBrowser();
   t.after(() => browser.close());
   return {
     browser,
     page: await browser.newPage(),
-    origin: `http://127.0.0.1:${address.port}`,
+    origin,
     siteDir,
   };
 };
 
+const exampleNames = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll<HTMLButtonElement>('.step-example button[aria-label]')].map(
+      (button) => ({
+        aria: button.getAttribute('aria-label'),
+        title: button.getAttribute('title'),
+      }),
+    ),
+  );
+
 const assertExampleNames = async (page: Page, origin: string, path: string): Promise<void> => {
   const heDictionary = hebrewDictionary(path.slice(1), process.cwd());
   await page.goto(origin + '/ru' + path, { waitUntil: 'networkidle0' });
-  const ruNames = await page.evaluate(() =>
-    [...document.querySelectorAll<HTMLButtonElement>('.step-example button[aria-label]')].map(
-      (button) => ({
-        aria: button.getAttribute('aria-label'),
-        title: button.getAttribute('title'),
-      }),
-    ),
-  );
+  const ruNames = await exampleNames(page);
   assert.ok(ruNames.length > 0, `${path}: expected named example controls in RU`);
 
   await page.goto(origin + '/he' + path, { waitUntil: 'networkidle0' });
-  const heNames = await page.evaluate(() =>
-    [...document.querySelectorAll<HTMLButtonElement>('.step-example button[aria-label]')].map(
-      (button) => ({
-        aria: button.getAttribute('aria-label'),
-        title: button.getAttribute('title'),
-      }),
-    ),
-  );
+  const heNames = await exampleNames(page);
   assert.equal(heNames.length, ruNames.length, `${path}: same example controls in HE`);
   for (const [index, source] of ruNames.entries()) {
     for (const attribute of ['aria', 'title'] as const) {

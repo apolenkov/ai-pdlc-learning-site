@@ -5,15 +5,15 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { hasCharacters, readAs } from '../json-guards.ts';
 
-export interface FileRef {
+interface FileRef {
   path: string;
   sha256: string;
 }
-export interface DuckWord {
+interface DuckWord {
   word: string;
   db: number;
 }
-export interface SkippedWord {
+interface SkippedWord {
   word: string;
   t0: number;
   t1: number;
@@ -36,14 +36,14 @@ export interface DuckReceipt {
  * A skip with no music under the word (bus silence) needs no ducking; any other word without a
  * measurement is a hole in the proof.
  */
-export const MUSIC_SILENT = 'music-silent';
+const MUSIC_SILENT = 'music-silent';
 const STEM_KEYS = ['voice', 'sfx', 'music', 'music-ducked'] as const;
 
-export const sha256File = (path: string): string =>
+const sha256File = (path: string): string =>
   createHash('sha256').update(readFileSync(path)).digest('hex');
 
 /** Number of alignment tokens: consecutive non-space characters, as the measurer counts them. */
-export const countTokens = (al: { characters: string[] }): number => {
+const countTokens = (al: { characters: string[] }): number => {
   let n = 0;
   let inWord = false;
   for (const ch of al.characters) {

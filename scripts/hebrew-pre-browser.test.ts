@@ -1,17 +1,15 @@
 import assert from 'node:assert/strict';
-import { once } from 'node:events';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
-import puppeteer, { type Page } from 'puppeteer-core';
+import type { Page } from 'puppeteer-core';
 
+import { launchTestBrowser, startSiteServer } from './browser-test-support.ts';
 import { buildLearningSite } from './build-learning-pages.ts';
-import { findChrome } from './find-chrome.ts';
 import { hebrewDictionary } from './i18n/hebrew/catalogs.ts';
 import { localizeHebrewText, normalizeTranslationText } from './i18n/core.ts';
-import { startPreview } from './preview-pages.ts';
 
 declare global {
   interface Window {
@@ -265,15 +263,8 @@ const verifyRoute = async (
 await test('Hebrew prompt and template blocks match their full catalog entries and copy correctly', async (t) => {
   const output = await mkdtemp(join(tmpdir(), 'hebrew-pre-browser-'));
   await buildLearningSite(output);
-  const server = startPreview(output, 0);
-  await once(server, 'listening');
-  const address = server.address();
-  assert.ok(address && typeof address === 'object');
-  const browser = await puppeteer.launch({
-    executablePath: await findChrome(),
-    headless: true,
-    args: process.env.CI === 'true' ? ['--no-sandbox'] : [],
-  });
+  const { server, origin } = await startSiteServer(output);
+  const browser = await launchTestBrowser();
   t.after(async () => {
     await browser.close();
     await new Promise<void>((resolve, reject) =>
@@ -286,8 +277,8 @@ await test('Hebrew prompt and template blocks match their full catalog entries a
     const sourcePage = await browser.newPage();
     const hebrewPage = await browser.newPage();
     await installClipboardRecorder(hebrewPage);
-    await openPage(sourcePage, `http://127.0.0.1:${address.port}/ru/${route}`);
-    await openPage(hebrewPage, `http://127.0.0.1:${address.port}/he/${route}`);
+    await openPage(sourcePage, `${origin}/ru/${route}`);
+    await openPage(hebrewPage, `${origin}/he/${route}`);
 
     await verifyRoute(route, sourcePage, hebrewPage);
     await sourcePage.close();

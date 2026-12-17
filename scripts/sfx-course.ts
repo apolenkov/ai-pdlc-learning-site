@@ -13,23 +13,9 @@ import {
   type SfxEventConfig,
   type SfxKind,
 } from '../video/_shared/tools/sfx-plan.ts';
+import { COURSE_FILM_BLOCKS } from './course-film-blocks.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const FILMS = [
-  'block-0',
-  'block-0a',
-  'block-sdd',
-  'block-p4',
-  'block-r1',
-  'block-r2',
-  'block-r3',
-  'block-r4',
-  'block-r4new',
-  'block-r4legacy',
-  'block-team',
-  'block-delivery',
-  'block-dark-factory',
-];
 // hover — only where the composition itself highlights an element: [scene n, voice-over phrase, source]
 const HOVER: Record<string, [string | number, string][]> = {
   // compositions/scene-03.html: focus(0…4, t("First:")…t("Fifth:"))
@@ -59,7 +45,7 @@ const isKind = (value: unknown): value is SfxKind =>
 
 const check = process.argv.includes('--check');
 let bad = 0;
-for (const film of FILMS) {
+for (const film of COURSE_FILM_BLOCKS) {
   const dir = join(root, 'video', film, 'film');
   const scenes: unknown = JSON.parse(readFileSync(join(dir, 'scenes.json'), 'utf8'));
   assert.ok(Array.isArray(scenes), `${film}: scenes.json — не массив`);

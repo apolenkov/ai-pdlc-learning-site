@@ -27,7 +27,7 @@ export const section = (content: string, title: string): string => {
   return content.slice(bodyStart, ends.length ? Math.min(...ends) : content.length);
 };
 
-export const decodeHtml = (value: string): string =>
+const decodeHtml = (value: string): string =>
   value
     .replaceAll('&lt;', '<')
     .replaceAll('&gt;', '>')
@@ -44,7 +44,7 @@ export const fullPreBlocks = (html: string): string[] =>
   ].map((match) => decodeHtml(match[1]!));
 
 /** Reader-visible prose: no SVG, code blocks, tags or entities. */
-export const visibleProse = (html: string): string =>
+const visibleProse = (html: string): string =>
   html
     .replace(/<svg\b[\s\S]*?<\/svg>/giu, ' ')
     .replace(/<(script|style|pre|code)\b[^>]*>[\s\S]*?<\/\1>/giu, ' ')
@@ -53,7 +53,7 @@ export const visibleProse = (html: string): string =>
     .replace(/\s+/gu, ' ')
     .trim();
 
-export const visibleWordCount = (html: string): number =>
+const visibleWordCount = (html: string): number =>
   visibleProse(html).split(' ').filter(Boolean).length;
 
 /** Shared five-part frame and reading budget of a stage lesson. */
@@ -113,4 +113,34 @@ export const assertPreBlockLineStructure = (
       `${locale}: blank line positions of block ${index}`,
     );
   }
+};
+
+/** The single learning step and the example and template bodies of a stage lesson. */
+export const lessonParts = (
+  guide: GuideShape,
+): {
+  step: GuideShape['steps'][number];
+  example: string;
+  template: string;
+} => {
+  const step = guide.steps[0]!;
+  return { step, example: step.example!.content, template: step.examples![0]!.content };
+};
+
+/** Links from the task to the requirement intent in HTML and Markdown, without the README fallback. */
+export const assertIntentLinks = (
+  text: string,
+  messages: { html?: string; markdown?: string } = {},
+): void => {
+  assert.match(
+    text,
+    /examples\/credit-calculator-intents\/intent-2-credit-limit\.html/u,
+    messages.html ?? 'the requirement intent page is linked',
+  );
+  assert.match(
+    text,
+    /examples\/credit-calculator-intents\/intent-2-credit-limit\.md/u,
+    messages.markdown ?? 'direct markdown',
+  );
+  assert.doesNotMatch(text, /credit-calculator-intents\/README\.(?:html|md)/u);
 };

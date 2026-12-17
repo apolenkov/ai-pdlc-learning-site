@@ -22,14 +22,31 @@ function samples(count: number): Buffer {
   return bytes;
 }
 
+function alignFixture(root: string) {
+  const media = join(root, 'media');
+  const output = join(root, 'film');
+  const synthesis = join(output, 'en-synthesis');
+  mkdirSync(media);
+  mkdirSync(synthesis, { recursive: true });
+  return { media, output, synthesis };
+}
+
+const asrJson = (firstWord: string, secondStart = 250, end = 400): string =>
+  JSON.stringify({
+    transcription: [
+      {
+        tokens: [
+          { text: firstWord, offsets: { from: 100, to: secondStart } },
+          { text: 'world!', offsets: { from: secondStart, to: end } },
+        ],
+      },
+    ],
+  });
+
 await test('aligns synthetic WAVE narration to matching VTT words and preserves sample bytes', () => {
   const root = fixtureDirectory('pilot-align-');
   try {
-    const media = join(root, 'media');
-    const output = join(root, 'film');
-    const synthesis = join(output, 'en-synthesis');
-    mkdirSync(media);
-    mkdirSync(synthesis, { recursive: true });
+    const { media, output, synthesis } = alignFixture(root);
 
     const captions =
       'WEBVTT\n\n' +
@@ -45,19 +62,7 @@ await test('aligns synthetic WAVE narration to matching VTT words and preserves 
     const streamedWave = makeWave(samples(48_000));
     streamedWave.writeUInt32LE(0xffff_ffff, 40);
     writeFileSync(join(synthesis, 'scene-01.wav'), streamedWave);
-    writeFileSync(
-      join(synthesis, 'asr-01.json'),
-      JSON.stringify({
-        transcription: [
-          {
-            tokens: [
-              { text: 'Hello,', offsets: { from: 100, to: 250 } },
-              { text: 'world!', offsets: { from: 250, to: 400 } },
-            ],
-          },
-        ],
-      }),
-    );
+    writeFileSync(join(synthesis, 'asr-01.json'), asrJson('Hello,'));
 
     alignLocalNarration(media, output);
 
@@ -79,19 +84,7 @@ await test('aligns synthetic WAVE narration to matching VTT words and preserves 
       readFileSync(join(synthesis, 'alignment.tsv'), 'utf8'),
       /01\t1\.0000\t10\t10\t167\t467/,
     );
-    writeFileSync(
-      join(synthesis, 'asr-01.json'),
-      JSON.stringify({
-        transcription: [
-          {
-            tokens: [
-              { text: 'Hella,', offsets: { from: 100, to: 250 } },
-              { text: 'world!', offsets: { from: 250, to: 400 } },
-            ],
-          },
-        ],
-      }),
-    );
+    writeFileSync(join(synthesis, 'asr-01.json'), asrJson('Hella,'));
     alignLocalNarration(media, output);
     assert.match(
       readFileSync(join(synthesis, 'alignment.tsv'), 'utf8'),
@@ -105,11 +98,7 @@ await test('aligns synthetic WAVE narration to matching VTT words and preserves 
 await test('interpolates the final aligned VTT endpoint without producing NaN', () => {
   const root = fixtureDirectory('pilot-align-endpoint-');
   try {
-    const media = join(root, 'media');
-    const output = join(root, 'film');
-    const synthesis = join(output, 'en-synthesis');
-    mkdirSync(media);
-    mkdirSync(synthesis, { recursive: true });
+    const { media, output, synthesis } = alignFixture(root);
 
     const captions =
       'WEBVTT\n\n' +
@@ -126,19 +115,7 @@ await test('interpolates the final aligned VTT endpoint without producing NaN', 
       JSON.stringify({ '01': { start: 0, end: 1 } }),
     );
     writeFileSync(join(synthesis, 'scene-01.wav'), makeWave(samples(48_000)));
-    writeFileSync(
-      join(synthesis, 'asr-01.json'),
-      JSON.stringify({
-        transcription: [
-          {
-            tokens: [
-              { text: 'Hello,', offsets: { from: 100, to: 550 } },
-              { text: 'world!', offsets: { from: 550, to: 1_000 } },
-            ],
-          },
-        ],
-      }),
-    );
+    writeFileSync(join(synthesis, 'asr-01.json'), asrJson('Hello,', 550, 1_000));
 
     alignLocalNarration(media, output);
 

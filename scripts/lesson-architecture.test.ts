@@ -2,16 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import courseNames from '../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
-import { renderStrip, STEPS } from '../docs/pages/sdlc-development/route-strip/strip.ts';
-import { routeState } from '../docs/pages/sdlc-development/route-strip/model.ts';
-import { routeStepLabelFor } from '../docs/pages/sdlc-development/route-strip/locale.ts';
-import { findTranslation } from './i18n/core.ts';
-import { loadEnglishDictionary } from './i18n/html.ts';
-import { hebrewDictionary, hebrewSharedDictionary } from './i18n/hebrew/catalogs.ts';
-import { planNextSteps } from './page-next-step.ts';
-import { renderStageMaturityPages } from './stage-maturity-pages.ts';
-import { renderGuide } from './learner-guide-test-support.ts';
 import { guideContent } from './guide-content.ts';
+import { hebrewSharedDictionary } from './i18n/hebrew/catalogs.ts';
+import { planNextSteps } from './page-next-step.ts';
 import {
   checkLessonParts,
   checkLine,
@@ -23,49 +16,19 @@ import {
   assertReadingBudget,
   type GuideShape,
 } from './lesson-contract-common.ts';
-import {
-  assertSabotageRejected,
-  fullPreBlocks,
-  lessonDictionaries,
-  translateLessonHtml,
-} from './lesson-test-support.ts';
+import * as lessonTest from './lesson-test-support.ts';
 
 const ARCHITECTURE = 'architecture';
 const routeNumbers = courseNames.route.map((step) => [step.id, step.number]);
-const dictionaries = lessonDictionaries('guides/a1-architecture.html', [
+const dictionaries = lessonTest.lessonDictionaries('guides/a1-architecture.html', [
   'practice-a1-architecture-01',
   'practice-a1-architecture-02',
 ]);
 
 await test('the architecture lesson is one unnumbered route step between requirements and practical work', () => {
-  assert.deepEqual(
+  lessonTest.assertLessonRouteNumbers(
     routeNumbers,
-    [
-      ['0', ''],
-      ['0a', ''],
-      ['sdd', ''],
-      ['metarepo', ''],
-      ['1', '1'],
-      ['2', '2'],
-      ['3', '3'],
-      ['4-team', '4'],
-      ['3-star', '5'],
-      [ARCHITECTURE, ''],
-      ['delivery', '7'],
-      ['testing', ''],
-      ['release', ''],
-      ['observation', ''],
-      ['i1', '1'],
-      ['i2', '2'],
-      ['i3', '3'],
-      ['i4', '4'],
-    ],
     'existing step numbers stay intact; the architecture lesson has no number',
-  );
-  assert.equal(
-    Math.max(...courseNames.route.map((step) => Number.parseInt(step.number, 10) || 0)),
-    7,
-    'the course still has seven numbered steps',
   );
   assert.ok(!routeNumbers.some((entry) => /6[а-я]/u.test(entry[1] ?? '')));
   assert.deepEqual(
@@ -85,7 +48,7 @@ await test('the architecture lesson is one unnumbered route step between require
 await test('the lesson has exactly five parts: goal, example, task, self-check, student result', async () => {
   const guide = guideContent.stages[ARCHITECTURE];
   checkLessonParts(guide);
-  const html = await renderGuide(ARCHITECTURE);
+  const html = await lessonTest.renderLessonGuide(ARCHITECTURE);
   assert.match(html, /<header class="hero"><h1>Разработка\s+· Архитектура и дизайн<\/h1>/u);
   assert.doesNotMatch(html, /6в/u);
   assert.match(html, /<div class="step-example step-example--long">/u);
@@ -107,17 +70,20 @@ await test('the lesson has exactly five parts: goal, example, task, self-check, 
 });
 
 await test('the five parts are present in Russian, English and Hebrew; the unnumbered lesson is labelled by the Development group', async () => {
-  const html = await renderGuide(ARCHITECTURE);
+  const html = await lessonTest.renderLessonGuide(ARCHITECTURE);
   assert.equal(
-    routeStepLabelFor({ number: '', group: 'after', title: 'Архитектура и дизайн' }, 'en'),
+    lessonTest.lessonRouteLabel(
+      { number: '', group: 'after', title: 'Архитектура и дизайн' },
+      'en',
+    ),
     'Development · Architecture and design',
   );
   assert.equal(
-    findTranslation('Разработка · Архитектура и дизайн', dictionaries.en),
+    lessonTest.findLessonTranslation('Разработка · Архитектура и дизайн', dictionaries.en),
     'Development · Architecture and design',
   );
   assert.equal(
-    findTranslation('Разработка · Архитектура и дизайн', dictionaries.he),
+    lessonTest.findLessonTranslation('Разработка · Архитектура и дизайн', dictionaries.he),
     'פיתוח · ארכיטקטורה ותכן',
   );
   const expectedHeadings = {
@@ -127,25 +93,9 @@ await test('the five parts are present in Russian, English and Hebrew; the unnum
   } as const;
   assert.ok(html.includes(expectedHeadings.ru), 'ru heading');
   for (const locale of ['en', 'he'] as const) {
-    const localized = translateLessonHtml(html, locale, dictionaries);
+    const localized = lessonTest.translateLessonHtml(html, locale, dictionaries);
     assert.ok(localized.includes(expectedHeadings[locale]), `${locale}: heading`);
-    assert.equal(
-      (localized.match(/<div class="step-example/gu) ?? []).length,
-      2,
-      `${locale}: example`,
-    );
-    assert.match(localized, /<ol class="step-actions">/u, `${locale}: task`);
-    assert.equal(
-      (localized.match(/<ul class="check">[\s\S]*?<\/ul>/u)?.[0]?.match(/<li>/gu) ?? []).length,
-      5,
-      `${locale}: self-check`,
-    );
-    assert.match(
-      localized,
-      /<details class="beginner-extra beginner-extra--secondary check-answer">/u,
-      `${locale}: worked answer`,
-    );
-    assert.ok(localized.includes(designFile), `${locale}: student result file`);
+    lessonTest.assertLocalizedLessonFrame(localized, locale, designFile);
     const text = localized.replace(/<svg\b[\s\S]*?<\/svg>/giu, ' ').replace(/<[^>]+>/gu, ' ');
     assert.doesNotMatch(text, /[\u0400-\u04ff]/u, `${locale}: untranslated Russian text`);
     assert.doesNotMatch(localized, /6в/u, `${locale}: old step number is gone`);
@@ -153,13 +103,15 @@ await test('the five parts are present in Russian, English and Hebrew; the unnum
 });
 
 await test('English and Hebrew examples and templates keep the Russian line breaks and complete ADR fields', async () => {
-  const html = await renderGuide(ARCHITECTURE);
-  const ru = fullPreBlocks(html);
+  const html = await lessonTest.renderLessonGuide(ARCHITECTURE);
+  const ru = lessonTest.fullPreBlocks(html);
   assert.equal(ru.length, 2, 'the example and template full blocks are rendered');
   assert.equal(ru[0]!.split('\n').length, 37);
   assert.equal(ru[1]!.split('\n').length, 36);
   for (const locale of ['en', 'he'] as const) {
-    const blocks = fullPreBlocks(translateLessonHtml(html, locale, dictionaries));
+    const blocks = lessonTest.fullPreBlocks(
+      lessonTest.translateLessonHtml(html, locale, dictionaries),
+    );
     assertPreBlockLineStructure(ru, blocks, locale);
     for (const index of ru.keys()) {
       const translated = blocks[index]!;
@@ -184,8 +136,8 @@ await test('English and Hebrew examples and templates keep the Russian line brea
 });
 
 await test('English and Hebrew texts carry the reviewed wording and direction', async () => {
-  const html = await renderGuide(ARCHITECTURE);
-  const localizedEn = translateLessonHtml(html, 'en', dictionaries);
+  const html = await lessonTest.renderLessonGuide(ARCHITECTURE);
+  const localizedEn = lessonTest.translateLessonHtml(html, 'en', dictionaries);
   assert.doesNotMatch(localizedEn, /limits from the bank\s+limits from the bank|bank; external/iu);
   assert.match(localizedEn, /limits from the bank/u);
   assert.match(localizedEn, /system; external/u);
@@ -196,7 +148,7 @@ await test('English and Hebrew texts carry the reviewed wording and direction', 
     /In\s+openspec\/[^<]*design\.md holds one architectural decision/u,
   );
 
-  const localizedHe = translateLessonHtml(html, 'he', dictionaries);
+  const localizedHe = lessonTest.translateLessonHtml(html, 'he', dictionaries);
   for (const bad of [
     'לא נגעו',
     'לפי רצון',
@@ -215,7 +167,7 @@ await test('English and Hebrew texts carry the reviewed wording and direction', 
   ])
     assert.ok(localizedHe.includes(good), `Hebrew contains «${good}»`);
   assert.equal(
-    findTranslation('Перед началом', hebrewSharedDictionary(process.cwd())),
+    lessonTest.findLessonTranslation('Перед началом', hebrewSharedDictionary(process.cwd())),
     'לפני שמתחילים',
   );
   assert.ok(
@@ -225,28 +177,25 @@ await test('English and Hebrew texts carry the reviewed wording and direction', 
 });
 
 await test('the stage 03 maturity map points Practice to the new lesson', () => {
-  const page = renderStageMaturityPages().find(
-    (entry) => entry.path === 'architecture-maturity-map.html',
-  );
-  assert.ok(page);
+  const page = lessonTest.lessonMaturityPage('architecture-maturity-map.html');
   assert.match(
-    page.content,
+    page,
     /<a href="\.\/guides\/a1-architecture\.html">Практика: архитектура и дизайн →<\/a>/u,
   );
-  assert.doesNotMatch(page.content, /guides\/s3-openspec\.html|Своего урока у этапа пока нет/u);
+  assert.doesNotMatch(page, /guides\/s3-openspec\.html|Своего урока у этапа пока нет/u);
   assert.ok(
-    findTranslation('Практика: архитектура и дизайн →', loadEnglishDictionary(['top-maturity-02'])),
+    lessonTest.hasEnglishLessonTranslation('Практика: архитектура и дизайн →', ['top-maturity-02']),
   );
   assert.ok(
-    findTranslation(
+    lessonTest.hasHebrewLessonTranslation(
       'Практика: архитектура и дизайн →',
-      hebrewDictionary('architecture-maturity-map.html', process.cwd()),
+      'architecture-maturity-map.html',
     ),
   );
 });
 
 await test('route strip, back/next navigation, lesson list and next-step block pick the lesson from data', async () => {
-  const strip = renderStrip(STEPS, routeState(STEPS, ARCHITECTURE, new Set()), ARCHITECTURE);
+  const strip = lessonTest.lessonStrip(ARCHITECTURE);
   assert.match(strip, /course-route__edge--prev" href="s4-product\.html"/u);
   assert.match(strip, /course-route__edge--next" href="d1-delivery\.html"/u);
   assert.match(strip, /course-route__dot" href="a1-architecture\.html"[^>]*aria-current="step"/u);
@@ -263,22 +212,20 @@ await test('route strip, back/next navigation, lesson list and next-step block p
     nextText: '',
     extraLinks: [] as string[],
   };
-  await renderGuide('4-legacy', undefined, undefined, legacyFooter);
+  await lessonTest.renderLessonGuide('4-legacy', legacyFooter);
   assert.equal(legacyFooter.nextHref, 'a1-architecture.html');
   const architectureFooter = { nextHref: '', nextText: '', extraLinks: [] as string[] };
-  await renderGuide(ARCHITECTURE, undefined, undefined, architectureFooter);
+  await lessonTest.renderLessonGuide(ARCHITECTURE, architectureFooter);
   assert.equal(architectureFooter.nextHref, 'd1-delivery.html');
   assert.match(
     architectureFooter.nextText.replaceAll('\u00a0', ' '),
     /^7 · Практика разработки по согласованным требованиям →$/u,
   );
-  const deliveryStrip = renderStrip(STEPS, routeState(STEPS, 'delivery', new Set()), 'delivery');
+  const deliveryStrip = lessonTest.lessonStrip('delivery');
   assert.match(deliveryStrip, /data-route-id="architecture"/u);
   assert.match(deliveryStrip, /course-route__edge--prev" href="a1-architecture\.html"/u);
 
-  const map = renderStageMaturityPages().find(
-    (entry) => entry.path === 'architecture-maturity-map.html',
-  )!.content;
+  const map = lessonTest.lessonMaturityPage('architecture-maturity-map.html');
   assert.match(map, /href="\.\/guides\/a1-architecture\.html"/u);
 
   const plan = planNextSteps();
@@ -358,5 +305,5 @@ await test('sabotage catches a lost part and missing self-check lines in the exa
     ['worked answer', (guide) => (guide.checkAnswer = '')],
     ['result file', (guide) => (guide.output = 'done')],
   ];
-  assertSabotageRejected(base, cases, checkLessonParts);
+  lessonTest.assertSabotageRejected(base, cases, checkLessonParts);
 });

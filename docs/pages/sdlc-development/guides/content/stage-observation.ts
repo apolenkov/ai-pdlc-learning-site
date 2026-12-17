@@ -47,8 +47,6 @@ const observationTemplate = `# Observation: limit-credit-amount
 
 const taskQuestion =
   'Вопрос задания: что означают ошибки на 10 000 ₽ в расчётах с суммой внутри границ и какое решение принять: оставить, доработать или вернуть?';
-const exampleQuestion =
-  'Вопрос примера: что показала первая проверка после выпуска и какое решение из неё следует?';
 
 export const stage: LearnerGuide = {
   title: courseNames.guides.observation.title,
@@ -118,5 +116,3 @@ export const stage: LearnerGuide = {
     },
   ],
 };
-
-export { exampleQuestion, taskQuestion };

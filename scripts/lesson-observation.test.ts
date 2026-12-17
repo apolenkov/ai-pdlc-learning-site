@@ -3,16 +3,8 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import courseNames from '../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
-import { renderStrip, STEPS } from '../docs/pages/sdlc-development/route-strip/strip.ts';
-import { routeState } from '../docs/pages/sdlc-development/route-strip/model.ts';
-import { routeStepLabelFor } from '../docs/pages/sdlc-development/route-strip/locale.ts';
-import { findTranslation } from './i18n/core.ts';
-import { loadEnglishDictionary } from './i18n/html.ts';
-import { hebrewDictionary } from './i18n/hebrew/catalogs.ts';
-import { renderStageMaturityPages } from './stage-maturity-pages.ts';
-import { renderGuide } from './learner-guide-test-support.ts';
 import { guideContent } from './guide-content.ts';
-import { readPageSource } from './page-parts.ts';
+import { loadEnglishDictionary } from './i18n/html.ts';
 import {
   checkLessonParts,
   exampleQuestion,
@@ -24,17 +16,8 @@ import {
   templateSeparation,
 } from './lesson-observation-contract.ts';
 import { observationSabotageCases } from './lesson-observation-sabotage.ts';
-import {
-  assertClosedWorkedAnswer,
-  assertPreBlockLineStructure,
-  assertReadingBudget,
-} from './lesson-contract-common.ts';
-import {
-  assertSabotageRejected,
-  fullPreBlocks,
-  lessonDictionaries,
-  translateLessonHtml,
-} from './lesson-test-support.ts';
+import { assertPreBlockLineStructure, assertReadingBudget } from './lesson-contract-common.ts';
+import * as lessonTest from './lesson-test-support.ts';
 
 const OBSERVATION = 'observation';
 const observationCatalogs = [
@@ -43,7 +26,10 @@ const observationCatalogs = [
   'practice-o1-observation-03',
 ] as const;
 const routeNumbers = courseNames.route.map((step) => [step.id, step.number]);
-const dictionaries = lessonDictionaries('guides/o1-observation.html', observationCatalogs);
+const dictionaries = lessonTest.lessonDictionaries(
+  'guides/o1-observation.html',
+  observationCatalogs,
+);
 const isStringRecord = (value: unknown): value is Record<string, string> =>
   typeof value === 'object' &&
   value !== null &&
@@ -51,47 +37,28 @@ const isStringRecord = (value: unknown): value is Record<string, string> =>
   Object.values(value).every((entry: unknown) => typeof entry === 'string');
 
 await test('the observation lesson is the last unnumbered route step in Testing and release after the release lesson', () => {
-  assert.deepEqual(
+  lessonTest.assertLessonRouteNumbers(
     routeNumbers,
-    [
-      ['0', ''],
-      ['0a', ''],
-      ['sdd', ''],
-      ['metarepo', ''],
-      ['1', '1'],
-      ['2', '2'],
-      ['3', '3'],
-      ['4-team', '4'],
-      ['3-star', '5'],
-      ['architecture', ''],
-      ['delivery', '7'],
-      ['testing', ''],
-      ['release', ''],
-      [OBSERVATION, ''],
-      ['i1', '1'],
-      ['i2', '2'],
-      ['i3', '3'],
-      ['i4', '4'],
-    ],
     'existing step numbers stay intact; the observation lesson follows the release lesson',
-  );
-  assert.equal(
-    Math.max(...courseNames.route.map((step) => Number.parseInt(step.number, 10) || 0)),
-    7,
-    'the course still has seven numbered steps',
   );
   assert.equal(courseNames.route.find((step) => step.id === OBSERVATION)?.group, 'check');
   assert.equal(courseNames.route.find((step) => step.id === OBSERVATION)?.code, 'Н1');
   assert.equal(courseNames.groups.check, 'Проверка и выпуск');
   assert.equal(courseNames.guides[OBSERVATION]?.file, 'o1-observation.html');
   assert.equal(guideContent.stages[OBSERVATION]?.next, null);
-  const observation = STEPS.find((step) => step.id === OBSERVATION);
+  const observation = lessonTest.lessonSteps.find((step) => step.id === OBSERVATION);
   assert.ok(observation);
   assert.equal(observation.number, '');
   assert.equal(observation.group, 'check');
   assert.equal(observation.title, 'Наблюдение за результатом');
-  assert.equal(STEPS.find((step) => step.id === 'release')?.href, 'r1-release.html');
-  assert.equal(STEPS.filter((step) => step.group === 'check').at(-1)?.id, OBSERVATION);
+  assert.equal(
+    lessonTest.lessonSteps.find((step) => step.id === 'release')?.href,
+    'r1-release.html',
+  );
+  assert.equal(
+    lessonTest.lessonSteps.filter((step) => step.group === 'check').at(-1)?.id,
+    OBSERVATION,
+  );
 });
 
 await test('lesson 07 references lesson 06 release.md fields and decision wording in three languages', () => {
@@ -140,32 +107,21 @@ await test('lesson 07 references lesson 06 release.md fields and decision wordin
     ],
   };
   for (const field of fields.ru) assert.ok(prerequisite.includes(field), field);
-  const english = findTranslation(prerequisite, dictionaries.en) ?? '';
+  const english = lessonTest.findLessonTranslation(prerequisite, dictionaries.en) ?? '';
   for (const field of fields.en) assert.ok(english.includes(field), field);
-  const hebrew = findTranslation(prerequisite, dictionaries.he) ?? '';
+  const hebrew = lessonTest.findLessonTranslation(prerequisite, dictionaries.he) ?? '';
   for (const field of fields.he) assert.ok(hebrew.includes(field), field);
 });
 
 await test('the lesson has exactly five parts: goal, example, task, self-check, student result', async () => {
   const guide = guideContent.stages[OBSERVATION];
   checkLessonParts(guide);
-  const html = await renderGuide(OBSERVATION);
+  const html = await lessonTest.renderLessonGuide(OBSERVATION);
   assert.match(
     html,
     /<header class="hero"><h1>Проверка и выпуск\s+· Наблюдение за результатом<\/h1>/u,
   );
-  assert.equal((html.match(/<div class="step-example/gu) ?? []).length, 2);
-  assert.match(html, /<ol class="step-actions">/u);
-  assert.equal((html.match(/<figure class="course-figure /gu) ?? []).length, 1, 'one figure only');
-  assert.match(html, /<figcaption>Пример:/u, 'the figure caption starts with Example');
-  const check = html.match(/<section class="card"><h2 id="lesson-check">[\s\S]*?<\/section>/u)?.[0];
-  assert.ok(check, 'the self-check section is rendered');
-  assert.equal(
-    (check.match(/<ul class="check">[\s\S]*?<\/ul>/u)?.[0]?.match(/<li>/gu) ?? []).length,
-    5,
-  );
-  assertClosedWorkedAnswer(check);
-  assert.ok(check.includes(observationFile), 'the student result names the concrete file');
+  lessonTest.assertRenderedLessonPage(html, observationFile);
   assertReadingBudget(html);
   const figure = guide.steps[0]!.figure?.html ?? '';
   assert.doesNotMatch(figure, /<script\b/iu);
@@ -199,17 +155,26 @@ await test('the lesson has exactly five parts: goal, example, task, self-check, 
 });
 
 await test('the five parts are present in Russian, English and Hebrew; the unnumbered lesson is labelled by the Testing and release group', async () => {
-  const html = await renderGuide(OBSERVATION);
+  const html = await lessonTest.renderLessonGuide(OBSERVATION);
   assert.equal(
-    routeStepLabelFor({ number: '', group: 'check', title: 'Наблюдение за результатом' }, 'en'),
+    lessonTest.lessonRouteLabel(
+      { number: '', group: 'check', title: 'Наблюдение за результатом' },
+      'en',
+    ),
     'Testing and release · Observing the outcome',
   );
   assert.equal(
-    findTranslation('Проверка и выпуск · Наблюдение за результатом', dictionaries.en),
+    lessonTest.findLessonTranslation(
+      'Проверка и выпуск · Наблюдение за результатом',
+      dictionaries.en,
+    ),
     'Testing and release · Observing the outcome',
   );
   assert.equal(
-    findTranslation('Проверка и выпуск · Наблюдение за результатом', dictionaries.he),
+    lessonTest.findLessonTranslation(
+      'Проверка и выпуск · Наблюдение за результатом',
+      dictionaries.he,
+    ),
     'בדיקות ושחרור · ניטור התוצאה',
   );
   const expectedHeadings = {
@@ -217,31 +182,11 @@ await test('the five parts are present in Russian, English and Hebrew; the unnum
     en: /Testing and release\s+· Observing the outcome/u,
     he: /בדיקות ושחרור\s+· ניטור התוצאה/u,
   } as const;
-  assert.match(html.match(/<h1>[\s\S]*?<\/h1>/u)?.[0] ?? '', expectedHeadings.ru, 'ru heading');
+  lessonTest.assertLessonHeading(html, expectedHeadings.ru, 'ru heading');
   for (const locale of ['en', 'he'] as const) {
-    const localized = translateLessonHtml(html, locale, dictionaries);
-    assert.match(
-      localized.match(/<h1>[\s\S]*?<\/h1>/u)?.[0] ?? '',
-      expectedHeadings[locale],
-      `${locale}: heading`,
-    );
-    assert.equal(
-      (localized.match(/<div class="step-example/gu) ?? []).length,
-      2,
-      `${locale}: example`,
-    );
-    assert.match(localized, /<ol class="step-actions">/u, `${locale}: task`);
-    assert.equal(
-      (localized.match(/<ul class="check">[\s\S]*?<\/ul>/u)?.[0]?.match(/<li>/gu) ?? []).length,
-      5,
-      `${locale}: self-check`,
-    );
-    assert.match(
-      localized,
-      /<details class="beginner-extra beginner-extra--secondary check-answer">/u,
-      `${locale}: worked answer`,
-    );
-    assert.ok(localized.includes(observationFile), `${locale}: student result file`);
+    const localized = lessonTest.translateLessonHtml(html, locale, dictionaries);
+    lessonTest.assertLessonHeading(localized, expectedHeadings[locale], `${locale}: heading`);
+    lessonTest.assertLocalizedLessonFrame(localized, locale, observationFile);
     const text = localized.replace(/<[^>]+>/gu, ' ');
     assert.doesNotMatch(text, /[\u0400-\u04ff]/u, `${locale}: untranslated Russian text`);
   }
@@ -252,8 +197,8 @@ await test('the five parts are present in Russian, English and Hebrew; the unnum
 });
 
 await test('English and Hebrew examples and templates keep the line structure, task data and task question', async () => {
-  const html = await renderGuide(OBSERVATION);
-  const ru = fullPreBlocks(html);
+  const html = await lessonTest.renderLessonGuide(OBSERVATION);
+  const ru = lessonTest.fullPreBlocks(html);
   assert.equal(ru.length, 2, 'the example and template full blocks are rendered');
   assert.ok(ru[0]!.includes(exampleQuestion));
   assert.ok(ru[1]!.includes(taskQuestion));
@@ -261,7 +206,9 @@ await test('English and Hebrew examples and templates keep the line structure, t
   assert.ok(ru[1]!.includes(templateSeparation));
   assert.ok(ru[1]!.includes(taskData));
   for (const locale of ['en', 'he'] as const) {
-    const blocks = fullPreBlocks(translateLessonHtml(html, locale, dictionaries));
+    const blocks = lessonTest.fullPreBlocks(
+      lessonTest.translateLessonHtml(html, locale, dictionaries),
+    );
     assertPreBlockLineStructure(ru, blocks, locale);
     for (const [index, block] of blocks.entries()) {
       const marker =
@@ -294,17 +241,12 @@ await test('English and Hebrew examples and templates keep the line structure, t
 });
 
 await test('Hebrew diagram labels keep Hebrew first and no doubled preposition in the catalogs', async () => {
-  const html = await renderGuide(OBSERVATION);
-  const localized = translateLessonHtml(html, 'he', dictionaries);
-  const figure = localized.match(/<figure class="course-figure [\s\S]*?<\/figure>/u)?.[0] ?? '';
-  assert.ok(figure, 'the figure is rendered');
-  for (const [, label] of figure.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/gu)) {
-    const text = label!.trim();
-    const first = [...text][0] ?? '';
-    if (/[\u05d0-\u05ea]/u.test(text) && /^[A-Za-z0-9]/u.test(first))
-      assert.fail(`Hebrew figure label starts with Latin or a number: ${text}`);
+  const html = await lessonTest.renderLessonGuide(OBSERVATION);
+  const localized = lessonTest.translateLessonHtml(html, 'he', dictionaries);
+  const figure = lessonTest.hebrewLessonFigure(localized);
+  lessonTest.assertHebrewFigureLabels(figure, (text) => {
     assert.doesNotMatch(text, /\d \d{3}/u, `Hebrew figure number is split by a space: ${text}`);
-  }
+  });
   for (const value of Object.values(dictionaries.he))
     assert.doesNotMatch(value, /ב־\s+ב-/u, 'no doubled Hebrew preposition before a link');
   for (const part of ['01', '02', '03']) {
@@ -324,36 +266,29 @@ await test('Hebrew diagram labels keep Hebrew first and no doubled preposition i
 });
 
 await test('the stage 07 maturity map points Practice to the new lesson and the first page has two unique links', async () => {
-  const page = renderStageMaturityPages().find(
-    (entry) => entry.path === 'observation-maturity-map.html',
-  );
-  assert.ok(page);
+  const page = lessonTest.lessonMaturityPage('observation-maturity-map.html');
   assert.match(
-    page.content,
+    page,
     /<a href="\.\/guides\/o1-observation\.html">Практика: наблюдение за результатом →<\/a>/u,
   );
   assert.doesNotMatch(
-    page.content,
+    page,
     /stage-maturity__note|guides\/(?:s3-openspec|d1-delivery|p4-metarepository)\.html/u,
   );
   assert.ok(
-    findTranslation(
-      'Практика: наблюдение за результатом →',
-      loadEnglishDictionary(['top-maturity-03']),
-    ),
+    lessonTest.hasEnglishLessonTranslation('Практика: наблюдение за результатом →', [
+      'top-maturity-03',
+    ]),
   );
   assert.ok(
-    findTranslation(
+    lessonTest.hasHebrewLessonTranslation(
       'Практика: наблюдение за результатом →',
-      hebrewDictionary('observation-maturity-map.html', process.cwd()),
+      'observation-maturity-map.html',
     ),
   );
-  const first = await readPageSource('docs/pages/sdlc-development/index.html');
-  const stage07 = first.slice(first.indexOf('style="--i: 6"'), first.indexOf('style="--i: 7"'));
+  const stage07 = await lessonTest.homeStage(6);
   assert.doesNotMatch(stage07, /route-stage--pending/u);
-  const links = [...stage07.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gu)].map(
-    ([, href, text]) => [href, text!.replace(/<[^>]+>/gu, '').trim()],
-  );
+  const links = lessonTest.homeStageLinks(stage07);
   assert.deepEqual(links, [
     ['./observation-maturity-map.html', 'Карта зрелости'],
     ['./guides/o1-observation.html', 'Урок →'],
@@ -361,7 +296,7 @@ await test('the stage 07 maturity map points Practice to the new lesson and the 
 });
 
 await test('route strip, back/next navigation and next-step use the lesson from data', async () => {
-  const strip = renderStrip(STEPS, routeState(STEPS, OBSERVATION, new Set()), OBSERVATION);
+  const strip = lessonTest.lessonStrip(OBSERVATION);
   assert.match(strip, /course-route__edge--prev" href="r1-release\.html"/u);
   assert.match(
     strip,
@@ -376,11 +311,11 @@ await test('route strip, back/next navigation and next-step use the lesson from 
   assert.doesNotMatch(observationDot, /course-route__number/u);
   assert.match(strip, /Проверка и выпуск\s+· Наблюдение за результатом/u);
 
-  const releaseStrip = renderStrip(STEPS, routeState(STEPS, 'release', new Set()), 'release');
+  const releaseStrip = lessonTest.lessonStrip('release');
   assert.match(releaseStrip, /course-route__edge--next" href="o1-observation\.html"/u);
 
   const footer = { nextHref: '', nextText: '', extraLinks: [] as string[] };
-  await renderGuide(OBSERVATION, undefined, undefined, footer);
+  await lessonTest.renderLessonGuide(OBSERVATION, footer);
   assert.equal(footer.nextHref, 'index.html#course-map');
   assert.equal(footer.nextText, 'Карта курса →');
   assert.ok(
@@ -392,7 +327,7 @@ await test('route strip, back/next navigation and next-step use the lesson from 
 });
 
 await test('sabotage catches a lost part, missing self-check evidence and a template that contains the task answer', () => {
-  assertSabotageRejected(
+  lessonTest.assertSabotageRejected(
     guideContent.stages[OBSERVATION],
     observationSabotageCases(),
     checkLessonParts,
