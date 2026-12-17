@@ -41,7 +41,7 @@
   "Замысел 2 об этом молчит. Пробел верный, но ответ модели сам по себе не решение.": "Intent 2 says nothing about this. The gap is real, but the model's answer is not a decision in itself.",
   "Замысел 2 обсуждают вопросами с моделью: модель спрашивает по фактам, человек отвечает; итог — подтверждённый список заменяемых ожиданий.": "Intent 2 is discussed through questions with the model: the model asks about facts and the human answers; the outcome is a confirmed list of expectations to be replaced.",
   "Замысел 2, раздел «Границы»: «Не меняем формулу».": "Intent 2, section “Boundaries”: “We do not change the formula.”",
-  "Запрос в выданную базу": "Merge request into the assigned base",
+  "Запрос в выданную базу": "Merge request into assigned base",
   "Запрос использует выданную базу; во вкладках": "The merge request uses the assigned base; in the tabs",
   "Запрос на слияние (MR)": "Merge request (MR)"
 }

@@ -11,7 +11,7 @@
   "Знаю границы": "I know the limits",
   "Знаю границы openspec validate: он проверяет форму; смысл и полноту проверяет ревью по правилу приёмки.": "I know the limits of openspec validate: it checks the form, while review checks meaning and completeness against the acceptance rule.",
   "и его новые сигналы": "and its new signals",
-  "Идея и контекст изменения.": "The idea and context of the change.",
+  "Идея и контекст изменения.": "Idea and context of the change.",
   "Исполнитель готовит план; закрывает после проверки результата": "The assignee prepares the plan and closes it after the result is verified",
   "Используйте проверяемое поведение и стандарт, чтобы обсуждать небольшую доработку до кода. В шаге 3 курса ваш результат шага 2 курса переносят в комплект OpenSpec; в шаге 5 курса используют принятый комплект в контексте продукта.": "Use testable behavior and the standard to discuss a small enhancement before any code is written. In course step 3, your result from course step 2 is moved into an OpenSpec set; in course step 5, the accepted set is used in the product context.",
   "История принятого изменения.": "History of the accepted change.",

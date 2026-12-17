@@ -1,6 +1,6 @@
 {
   "перенос принятого изменения в главную спецификацию средствами OpenSpec после реализации.": "transfer of the accepted change into the main spec using OpenSpec after implementation.",
-  "пишет владелец продукта": "written by the product owner",
+  "пишет владелец продукта": "product owner writes",
   "по блоку ниже. Аналитик помогает уточнить смысл пяти ответов, сохраняя их в этом файле.": "using the block below. The analyst helps clarify the meaning of the five answers and keeps them in this file.",
   "поведение продукта с отдельной спецификацией.": "product behavior with its own spec.",
   "подготовка «Зачем меняем процесс», шаг 5": "preparation “Why We Are Changing the Process”, step 5",
@@ -8,7 +8,7 @@
   "после курса": "after the course",
   "правила для модели": "rules for the model",
   "принятые требования, перенесённые средствами OpenSpec после реализации и архива.": "accepted requirements transferred using OpenSpec after implementation and archiving.",
-  "продукта ещё нет": "the product does not exist yet",
+  "продукта ещё нет": "no product yet",
   "пустой репозиторий от организатора, владелец продукта с запросом и VS Code с Kilo. В репозитории пока только": "an empty repository from the organizer, a product owner with a request, and VS Code with Kilo. So far the repository contains only",
   "пять частей": "five parts",
   "с ADDED-требованиями.": "with ADDED requirements.",
