@@ -14,6 +14,7 @@ import { guideContent } from './guide-content.ts';
 import { readPageSource } from './page-parts.ts';
 import {
   checkLessonParts,
+  exampleCommit,
   exampleQuestion,
   expectedFromRequirement,
   learningEnvironment,
@@ -24,8 +25,8 @@ import {
   assertClosedWorkedAnswer,
   assertPreBlockLineStructure,
   assertReadingBudget,
-  type GuideShape,
 } from './lesson-contract-common.ts';
+import { releaseLessonSabotageCases } from './lesson-release-cases.ts';
 import {
   assertSabotageRejected,
   fullPreBlocks,
@@ -38,7 +39,54 @@ const routeNumbers = courseNames.route.map((step) => [step.id, step.number]);
 const dictionaries = lessonDictionaries('guides/r1-release.html', [
   'practice-r1-release-01',
   'practice-r1-release-02',
+  'practice-r1-release-03',
 ]);
+
+const blockMarkers = {
+  en: [
+    'Example question: which fields prove the release passed',
+    'Task question: what to do if after release',
+  ],
+  he: ['שאלת הדוגמה: אילו שדות מוכיחים', 'שאלת המשימה: מה לעשות אם לאחר השחרור'],
+} as const;
+const blockFieldStarts = {
+  en: [
+    'Version:',
+    'Commit:',
+    'Environment:',
+    'Before release:',
+    'After release:',
+    'Decision basis:',
+    'Decision made by:',
+    'Return condition:',
+    'Way back tested before release:',
+    'Decision:',
+  ],
+  he: [
+    'גרסה:',
+    'קומיט:',
+    'סביבה:',
+    'לפני השחרור:',
+    'אחרי השחרור:',
+    'בסיס ההחלטה:',
+    'ההחלטה התקבלה על ידי:',
+    'תנאי החזרה:',
+    'הדרך חזרה נבדקה לפני השחרור:',
+    'החלטה:',
+  ],
+} as const;
+
+const detachedHebrewPrefix =
+  /(?:^|[>\s])(?:ב|ל|ו|מ|ה|כ|ש)(?:[\u2011\u05be-])?\s+(?:<code\b|[A-Za-z0-9])/gu;
+const doubledHebrewPrefix =
+  /[\u05d1\u05dc\u05d5\u05de][\u2011\u05be-]\s*[\u05d1\u05dc\u05d5\u05de][\u2011\u05be-]/u;
+
+const visibleText = (html: string): string =>
+  html
+    .replace(/<svg\b[\s\S]*?<\/svg>/giu, ' ')
+    .replace(/<pre\b[\s\S]*?<\/pre>/giu, ' ')
+    .replace(/<code\b[\s\S]*?<\/code>/giu, ' ')
+    .replace(/<[^>]+>/gu, ' ');
 
 await test('the release lesson is one unnumbered route step in Testing and release right after the testing lesson', () => {
   assert.deepEqual(
@@ -148,48 +196,86 @@ await test('the five parts are present in Russian, English and Hebrew; the unnum
       `${locale}: worked answer`,
     );
     assert.ok(localized.includes(releaseFile), `${locale}: student result file`);
-    const text = localized.replace(/<svg\b[\s\S]*?<\/svg>/giu, ' ').replace(/<[^>]+>/gu, ' ');
-    assert.doesNotMatch(text, /[\u0400-\u04ff]/u, `${locale}: untranslated Russian text`);
+    assert.doesNotMatch(
+      visibleText(localized),
+      /[\u0400-\u04ff]/u,
+      `${locale}: untranslated Russian prose`,
+    );
   }
 });
 
-await test('English and Hebrew examples and templates keep the Russian line breaks and task question', async () => {
+await test('English and Hebrew examples and templates keep line breaks, task question and record fields', async () => {
   const html = await renderGuide(RELEASE);
   const ru = fullPreBlocks(html);
   assert.equal(ru.length, 2, 'the example and template full blocks are rendered');
-  assert.equal(ru[0]!.split('\n').length, 17);
-  assert.equal(ru[1]!.split('\n').length, 17);
+  assert.equal(ru[0]!.split('\n').length, 16);
+  assert.equal(ru[1]!.split('\n').length, 15);
+  assert.ok(ru[0]!.includes(exampleQuestion));
+  assert.ok(ru[1]!.includes(taskQuestion));
+  assert.ok(ru[0]!.includes(expectedFromRequirement));
+  assert.ok(
+    ru[1]!.includes('Основание решения: <какое принятое требование обосновывает решение>.'),
+  );
+  assert.ok(ru[0]!.includes(learningEnvironment));
+  assert.ok(ru[1]!.includes(learningEnvironment));
   for (const locale of ['en', 'he'] as const) {
-    const blocks = fullPreBlocks(translateLessonHtml(html, locale, dictionaries));
+    const localized = translateLessonHtml(html, locale, dictionaries);
+    assert.doesNotMatch(localized, /[«»]/u, `${locale}: no Russian quotation marks`);
+    const blocks = fullPreBlocks(localized);
     assertPreBlockLineStructure(ru, blocks, locale);
+    const markers = blockMarkers[locale];
     for (const [index, block] of blocks.entries()) {
-      const markers =
-        locale === 'en'
-          ? [
-              'Example question: which fields prove the release passed',
-              'Task question: what to do if after release',
-            ]
-          : ['שאלת הדוגמה: אילו שדות מוכיחים', 'שאלת המשימה: מה לעשות אם לאחר השחרור'];
       assert.ok(
         block.includes(markers[index]!),
         `${locale}: block ${index} keeps its own question`,
       );
-      assert.equal(
-        block.split('\n').filter((line) => line.startsWith('|')).length,
-        ru[index]!.split('\n').filter((line) => line.startsWith('|')).length,
-        `${locale}: table rows of block ${index}`,
+      const lines = block.split('\n');
+      const fieldStarts = blockFieldStarts[locale];
+      for (const field of fieldStarts)
+        assert.ok(
+          lines.some((line) => line.startsWith(field)),
+          `${locale}: ${field} in block ${index}`,
+        );
+      assert.match(
+        block,
+        locale === 'en' ? /^Record draft: .+$/mu : /^טיוטת הרשומה: .+$/mu,
+        `${locale}: draft field in block ${index}`,
       );
     }
+    if (locale === 'en') {
+      assert.doesNotMatch(localized, /\brows?\b/iu, 'English uses lines, not rows');
+      assert.ok(localized.includes('Show all · 16 lines'));
+      assert.ok(localized.includes('Show all · 15 lines'));
+      assert.match(blocks[0]!, /^Example subject: .*post-release check without deviations\.$/mu);
+      assert.match(blocks[0]!, /^After release: .*no deviations\.$/mu);
+      assert.match(blocks[0]!, /^Decision: continue the release\.$/mu);
+      assert.match(blocks[1]!, /^Decision: <continue the release \| stop and go back>\.$/mu);
+      assert.ok(blocks[0]!.includes(exampleCommit), 'English example keeps the full commit SHA');
+      assert.ok(blocks[0]!.includes('1.4.0'));
+      assert.doesNotMatch(
+        blocks[1]!,
+        /1\.4\.0|7c2e9a4|git tag|git revert|npm run check|npm run dev/u,
+      );
+      assert.ok(blocks[1]!.includes('full SHA from git rev-parse HEAD'));
+      assert.ok(blocks[1]!.includes('who prepared the draft'));
+    } else {
+      assert.match(blocks[0]!, /^החלטה: להמשיך בשחרור\.$/mu);
+      assert.match(blocks[1]!, /^החלטה: <להמשיך בשחרור \| לעצור ולחזור>\.$/mu);
+      assert.ok(blocks[0]!.includes('10,000'));
+      assert.ok(blocks[0]!.includes('100,000,000'));
+      assert.ok(blocks[0]!.includes('9,999'));
+      assert.ok(blocks[0]!.includes('100,000,001'));
+      assert.ok(blocks[1]!.includes('9,999'));
+      assert.doesNotMatch(blocks.join('\n'), /(?:9 999|10 000|100 000 000|100 000 001)/u);
+      assert.ok(blocks[1]!.includes('SHA מלא'));
+      assert.doesNotMatch(blocks.join('\n'), /מזהה SHA/u, 'Hebrew keeps full SHA');
+      assert.doesNotMatch(blocks.join('\n'), /ברשומה חדשה/u, 'Hebrew names a new Git commit');
+      assert.ok(localized.includes('בקומיט חדש'));
+    }
   }
-  assert.ok(ru[0]!.includes(exampleQuestion));
-  assert.ok(ru[1]!.includes(taskQuestion));
-  assert.ok(ru[0]!.includes(expectedFromRequirement));
-  assert.ok(ru[1]!.includes(expectedFromRequirement));
-  assert.ok(ru[0]!.includes(learningEnvironment));
-  assert.ok(ru[1]!.includes(learningEnvironment));
 });
 
-await test('Hebrew diagram labels keep Hebrew first and no doubled preposition in the catalogs', async () => {
+await test('Hebrew diagram labels keep Hebrew first, formatted numbers and full SHA, and prepositions stay attached', async () => {
   const html = await renderGuide(RELEASE);
   const localized = translateLessonHtml(html, 'he', dictionaries);
   const figure = localized.match(/<figure class="course-figure [\s\S]*?<\/figure>/u)?.[0] ?? '';
@@ -200,8 +286,43 @@ await test('Hebrew diagram labels keep Hebrew first and no doubled preposition i
     if (/[\u05d0-\u05ea]/u.test(text) && /^[A-Za-z0-9]/u.test(first))
       assert.fail(`Hebrew figure label starts with Latin or a number: ${text}`);
   }
-  for (const value of Object.values(dictionaries.he))
-    assert.doesNotMatch(value, /ב־\s+ב-/u, 'no doubled Hebrew preposition before a link');
+  assert.ok(figure.includes('דוגמה: מבדיקות להחלטת שחרור'), 'Hebrew figure caption is translated');
+  assert.ok(figure.includes('10,000 ₽'), 'Hebrew figure formats the first amount with commas');
+  assert.ok(
+    figure.includes('ו־100,000,000 ₽'),
+    'Hebrew figure joins the conjunction to the formatted second amount',
+  );
+  assert.ok(figure.includes('גרסה ו־SHA מלא'), 'Hebrew figure keeps version and full SHA');
+  assert.ok(
+    figure.includes('גיבוב SHA מלא'),
+    'Hebrew figure starts the full hash label with Hebrew',
+  );
+  assert.ok(figure.includes('הכנה לחזרה'), 'Hebrew figure prepares the way back before release');
+  assert.doesNotMatch(
+    figure,
+    /מזהה SHA|[\u0400-\u04ff]/u,
+    'Hebrew figure has no lost full or Russian text',
+  );
+  assert.deepEqual(
+    [...localized.matchAll(detachedHebrewPrefix)].map((match) => match[0]),
+    [],
+    'Hebrew prepositions stay attached to code and Latin names in the rendered page',
+  );
+  assert.doesNotMatch(
+    visibleText(figure),
+    doubledHebrewPrefix,
+    'Hebrew prepositions are not doubled across catalog entries',
+  );
+  assert.doesNotMatch(localized, /ברשומה חדשה/u, 'Hebrew names a new Git commit');
+  assert.doesNotMatch(localized, /מזהה SHA/u, 'Hebrew keeps full SHA in the page');
+  assert.ok(localized.includes('בקומיט חדש'));
+  assert.match(
+    '<p>ב <code>release.md</code></p>',
+    new RegExp(detachedHebrewPrefix.source, 'u'),
+    'the check catches a detached Hebrew preposition',
+  );
+  assert.match('<p>ב־ <code>release.md</code></p>', new RegExp(detachedHebrewPrefix.source, 'u'));
+  assert.match('ב\u2011ב-release.md', doubledHebrewPrefix);
 });
 
 await test('the stage 06 maturity map points Practice to the new lesson and the first page has two unique links', async () => {
@@ -215,7 +336,7 @@ await test('the stage 06 maturity map points Practice to the new lesson and the 
   );
   assert.doesNotMatch(
     page.content,
-    /guides\/p4-metarepository\.html|Своего урока у этапа пока нет/u,
+    /stage-maturity__note|guides\/(?:s3-openspec|d1-delivery|p4-metarepository)\.html/u,
   );
   assert.ok(
     findTranslation('Практика: решение о выпуске →', loadEnglishDictionary(['top-maturity-03'])),
@@ -226,6 +347,19 @@ await test('the stage 06 maturity map points Practice to the new lesson and the 
       hebrewDictionary('release-maturity-map.html', process.cwd()),
     ),
   );
+  for (const phrase of [
+    'Команда записывает решение продолжить выпуск или остановить его и вернуться к предыдущей версии, указывая наблюдаемые причины и ответственного.',
+    'Свяжите отклонения с решением продолжить выпуск или остановиться и вернуться к предыдущей версии.',
+  ]) {
+    assert.ok(
+      findTranslation(phrase, loadEnglishDictionary(['top-maturity-03'])),
+      `English maturity map translates: ${phrase}`,
+    );
+    assert.ok(
+      findTranslation(phrase, hebrewDictionary('release-maturity-map.html', process.cwd())),
+      `Hebrew maturity map translates: ${phrase}`,
+    );
+  }
   const first = await readPageSource('docs/pages/sdlc-development/index.html');
   const stage06 = first.slice(first.indexOf('style="--i: 5"'), first.indexOf('style="--i: 6"'));
   const links = [...stage06.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gu)].map(
@@ -271,184 +405,10 @@ await test('route strip, back/next navigation and next-step use the lesson from 
   );
 });
 
-type SabotageCase = [string, (guide: GuideShape) => void];
-
-const exampleSabotageCases = (): SabotageCase[] => [
-  ['goal', (guide) => (guide.summary = '')],
-  ['example', (guide) => delete guide.steps[0]!.example],
-  [
-    'example expected source line',
-    (guide) => {
-      guide.steps[0]!.example!.content = guide.steps[0]!.example!.content.replace(
-        expectedFromRequirement,
-        '',
-      );
-    },
-  ],
-  [
-    'example question',
-    (guide) => {
-      guide.steps[0]!.example!.content = guide.steps[0]!.example!.content.replace(
-        exampleQuestion,
-        '',
-      );
-    },
-  ],
-  [
-    'example learning environment',
-    (guide) => {
-      guide.steps[0]!.example!.content = guide.steps[0]!.example!.content.replace(
-        learningEnvironment,
-        '',
-      );
-    },
-  ],
-  [
-    'example verification link',
-    (guide) => {
-      guide.steps[0]!.example!.content = guide.steps[0]!.example!.content.replace(
-        '[verification.md](verification.md)',
-        'verification.md',
-      );
-    },
-  ],
-  [
-    'example post-release result',
-    (guide) => {
-      guide.steps[0]!.example!.content = guide.steps[0]!.example!.content.replace(
-        /^После выпуска: .*\n/mu,
-        '',
-      );
-    },
-  ],
-  [
-    'example rollback condition',
-    (guide) => {
-      guide.steps[0]!.example!.content = guide.steps[0]!.example!.content.replace(
-        /^Условие возврата: .*\n/mu,
-        '',
-      );
-    },
-  ],
-  [
-    'example rollback method',
-    (guide) => {
-      guide.steps[0]!.example!.content = guide.steps[0]!.example!.content.replace(
-        /^Способ вернуться проверен до выпуска: .*\n/mu,
-        '',
-      );
-    },
-  ],
-  [
-    'example decision',
-    (guide) => {
-      guide.steps[0]!.example!.content = guide.steps[0]!.example!.content.replace(
-        /^Решение: выпустить\.$/mu,
-        '',
-      );
-    },
-  ],
-];
-
-const taskSabotageCases = (): SabotageCase[] => [
-  ['template', (guide) => (guide.steps[0]!.examples = [])],
-  [
-    'template task question',
-    (guide) => {
-      guide.steps[0]!.examples![0]!.content = guide.steps[0]!.examples![0]!.content.replace(
-        taskQuestion,
-        '',
-      );
-    },
-  ],
-  [
-    'template ready answer',
-    (guide) => {
-      guide.steps[0]!.examples![0]!.content = guide.steps[0]!.examples![0]!.content.replace(
-        'Решение: <выпустить | ограничить | остановить>.',
-        'Решение: остановить.',
-      );
-    },
-  ],
-  [
-    'template learning environment',
-    (guide) => {
-      guide.steps[0]!.examples![0]!.content = guide.steps[0]!.examples![0]!.content.replace(
-        learningEnvironment,
-        '',
-      );
-    },
-  ],
-  [
-    'template rollback method',
-    (guide) => {
-      guide.steps[0]!.examples![0]!.content = guide.steps[0]!.examples![0]!.content.replace(
-        /^Способ вернуться проверен до выпуска: .*\n/mu,
-        '',
-      );
-    },
-  ],
-  [
-    'template says to overwrite the file',
-    (guide) => {
-      guide.steps[0]!.examples![0]!.label = 'Шаблон · release.md (скопируйте в файл)';
-    },
-  ],
-  [
-    'task question is missing from actions',
-    (guide) => {
-      guide.steps[0]!.actions[1] = guide.steps[0]!.actions[1]!.replace(
-        taskQuestion,
-        'Вопрос задания без формулировки.',
-      );
-    },
-  ],
-  [
-    'task loses the OpenSpec validation',
-    (guide) => {
-      guide.steps[0]!.actions[4] = guide.steps[0]!.actions[4]!.replace(
-        'npm exec openspec -- validate limit-credit-amount --strict --store sdd-credit-calculator-product-meta',
-        'npm exec openspec -- validate',
-      );
-    },
-  ],
-  [
-    'task loses the rollback tag command',
-    (guide) => {
-      guide.steps[0]!.actions[3] = guide.steps[0]!.actions[3]!.replace(
-        'git tag -a v1.4.0 -m "limit-credit-amount 1.4.0"',
-        'echo tag',
-      );
-    },
-  ],
-  [
-    'task loses the human decision boundary',
-    (guide) => {
-      guide.steps[0]!.actions[2] = guide.steps[0]!.actions[2]!.replace(/Модель \(ИИ\).*/u, '');
-    },
-  ],
-  [
-    'roles lose the human owner',
-    (guide) => {
-      guide.roles = ['Модель (ИИ) готовит черновик.', 'Модель готовит черновик.'];
-    },
-  ],
-  ['task', (guide) => (guide.steps[0]!.actions = [])],
-  ['self-check', (guide) => (guide.check = guide.check.slice(0, 2))],
-  ['worked answer', (guide) => (guide.checkAnswer = '')],
-  [
-    'worked answer speaks about the example',
-    (guide) => {
-      guide.checkAnswer = (guide.checkAnswer ?? '').replace('В задании', 'В примере');
-    },
-  ],
-  ['result file', (guide) => (guide.output = 'done')],
-];
-
-await test('sabotage catches a lost part, missing self-check evidence and a template that contains the task answer', () => {
+await test('sabotage catches a lost part, missing self-check evidence and a template that hints the task answer', () => {
   assertSabotageRejected(
     guideContent.stages[RELEASE],
-    [...exampleSabotageCases(), ...taskSabotageCases()],
+    releaseLessonSabotageCases(),
     checkLessonParts,
   );
 });
