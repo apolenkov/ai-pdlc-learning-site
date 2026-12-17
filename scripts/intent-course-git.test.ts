@@ -39,6 +39,31 @@ const isolatedEnv = (): NodeJS.ProcessEnv => {
   return env;
 };
 
+// Copy the real linter into a separate course clone inside the fixture sandbox.
+const copyLinter = async (sandbox: string): Promise<string> => {
+  const standard = resolve(sandbox, 'course-linter/standards/sdlc-analysis-standard');
+  await mkdir(resolve(standard, 'tools'), { recursive: true });
+  for (const file of ['package.json', 'tools/intent-lint.ts']) {
+    await copyFile(
+      new URL(`../standards/sdlc-analysis-standard/${file}`, import.meta.url),
+      resolve(standard, file),
+    );
+  }
+  return standard;
+};
+
+// Commands live in the collapsed extras list: the step actions come first, then that list in order.
+const stepUnits = (step: { actions: string[]; advanced?: string | null }): string[] =>
+  [
+    ...step.actions,
+    ...[...(step.advanced ?? '').matchAll(/<li>([^]*?)<\/li>/gu)].map((m) => m[1]!),
+  ].map((text) => text.replaceAll('\u00a0', ' '));
+
+const lintCommandOf = (): string =>
+  /<pre><code>(npm run intent:lint [^]*?)<\/code><\/pre>/u.exec(
+    guideContent.stages.i4.steps[0]!.actions[0]!,
+  )![1]!;
+
 await test('published intent commands preserve the CSV intent and the final approved revision', async () => {
   // Outside the repository: only this fixture receives the course commands and local pushes.
   const sandbox = await realpath(await mkdtemp(resolve(tmpdir(), 'intent-course-')));
@@ -54,19 +79,10 @@ await test('published intent commands preserve the CSV intent and the final appr
       ),
       'utf8',
     );
-    const standard = resolve(sandbox, 'course-linter/standards/sdlc-analysis-standard');
-    await mkdir(resolve(standard, 'tools'), { recursive: true });
-    for (const file of ['package.json', 'tools/intent-lint.ts']) {
-      await copyFile(
-        new URL(`../standards/sdlc-analysis-standard/${file}`, import.meta.url),
-        resolve(standard, file),
-      );
-    }
+    const standard = await copyLinter(sandbox);
     let cwd = clone;
     let lintRuns = 0;
-    const lintCommand = /<pre><code>(npm run intent:lint [^]*?)<\/code><\/pre>/u.exec(
-      guideContent.stages.i4.steps[0]!.actions[0]!,
-    )![1]!;
+    const lintCommand = lintCommandOf();
     const runLint = (): void => {
       cwd = standard;
       const command = lintCommand.replace(
@@ -80,8 +96,9 @@ await test('published intent commands preserve the CSV intent and the final appr
       lintRuns++;
     };
     let finalSha = '';
+    let diffBeforeMerge = '';
     for (const step of guideContent.stages.i4.steps.slice(2, 4)) {
-      for (const action of step.actions.map((text) => text.replaceAll('\u00a0', ' '))) {
+      for (const action of stepUnits(step)) {
         if (action.includes('в Explorer создайте отдельную папку')) {
           await mkdir(resolve(clone, 'intents/clear-result'), { recursive: true });
           await writeFile(resolve(clone, path), intent);
@@ -93,6 +110,11 @@ await test('published intent commands preserve the CSV intent and the final appr
           );
         }
         if (action.includes('Повторите проверку линтером')) runLint();
+        if (action.includes('выполняет Merge')) {
+          // GitLab performs the merge: the fixture fast-forwards origin/main to the approved branch.
+          diffBeforeMerge = git(clone, 'diff', 'main', '--name-only').trim();
+          git(clone, 'push', 'origin', 'HEAD:main');
+        }
         const command = /<pre><code>((?:git |cd )[^]*?)<\/code><\/pre>/u.exec(action)?.[1];
         if (!command) continue;
         if (command.startsWith('cd ')) {
@@ -130,7 +152,12 @@ await test('published intent commands preserve the CSV intent and the final appr
     assert.equal(git(clone, 'rev-parse', 'origin/intent/clear-result').trim(), finalSha);
     assert.match(git(clone, 'show', `${finalSha}:${path}`), /Состояние: принят/u);
     assert.equal(await readFile(resolve(clone, 'intent.md'), 'utf8'), csvIntent);
-    assert.equal(git(clone, 'diff', 'main', '--name-only').trim(), path);
+    assert.equal(diffBeforeMerge, path, 'before Merge the branch differs from main by one file');
+    assert.equal(
+      git(clone, 'rev-parse', 'main').trim(),
+      finalSha,
+      'after Pull main is the approved revision',
+    );
     assert.equal(git(clone, 'status', '--short'), '');
   } finally {
     assert.ok(sandbox.startsWith(`${await realpath(tmpdir())}/intent-course-`));

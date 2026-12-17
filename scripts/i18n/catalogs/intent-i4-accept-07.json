@@ -1,0 +1,14 @@
+{
+  "Существующую ветку не перезаписывайте, согласуйте другое имя.": "Do not overwrite an existing branch; agree on another name.",
+  "Текущая ветка — main.": "The current branch is main.",
+  "аналитик открыл MR": "the analyst opened the MR",
+  "в рабочей копии": "in the working copy",
+  "ветка intent/clear-result": "branch intent/clear-result",
+  "комментарии закрыты": "comments closed",
+  "одобрение владельца": "owner’s approval",
+  "отдельное действие": "a separate action",
+  "по правилам проекта": "under the project rules",
+  "В рабочей копии аналитика, а не в клоне курса с линтером, обновите main и создайте ветку intent/clear-result.": "In the analyst’s working copy, not in the course clone with the linter, update main and create the branch intent/clear-result.",
+  "Сохраните документ шагов 1–3 как новый файл intents/clear-result/intent.md с состоянием «черновик»; прежнее намерение про CSV не меняйте. Закоммитьте только этот файл и отправьте ветку.": "Save the document from steps 1–3 as a new file intents/clear-result/intent.md with the status “draft”; do not change the earlier CSV intent. Commit only this file and push the branch.",
+  "В VS Code: в рабочей папке аналитика добавьте в Staged Changes только intents/clear-result/intent.md и сверьте правки. Зафиксируйте итоговый текст коммитом «Подготовить намерение к одобрению» и отправьте его в ту же ветку MR через Push; новый MR не нужен.": "In VS Code: in the analyst’s working folder, add only intents/clear-result/intent.md to Staged Changes and check the edits. Commit the final text with the message “Prepare the intent for approval” and send it to the same MR branch with Push; a new MR is not needed."
+}

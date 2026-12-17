@@ -16,12 +16,12 @@ const ADVANCED_STEPS: Record<GuideId, readonly number[]> = {
   testing: [],
   release: [],
   observation: [],
-  delivery: [],
+  delivery: [6, 7],
   sdd: [],
   i1: [],
   i2: [],
   i3: [],
-  i4: [],
+  i4: [3, 4],
 };
 
 const isGuideId = (id: string): id is GuideId => Object.hasOwn(ADVANCED_STEPS, id);

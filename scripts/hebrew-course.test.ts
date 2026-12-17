@@ -237,11 +237,22 @@ const MENU_PATH_ARROW = new RegExp(
 );
 const arrowsIn = (value: string): string[] => value.match(/[→←]/gu) ?? [];
 
-/** Every arrow in a line goes right to left, unless the whole chain is a left-to-right menu path. */
+/** Every arrow in a line goes right to left, unless the whole line is a left-to-right menu path. */
 const expectedArrows = (source: string, value: string): string[] => {
-  const arrows = arrowsIn(source);
-  const menuPath = value.match(MENU_PATH_ARROW)?.length === arrowsIn(value).length;
-  return menuPath ? arrows : arrows.map((arrow) => MIRRORED_ARROW[arrow] ?? arrow);
+  const sourceArrows = arrowsIn(source);
+  const expected: string[] = [];
+  let arrowIndex = 0;
+  for (const line of value.split('\n')) {
+    const lineArrows = arrowsIn(line);
+    if (lineArrows.length === 0) continue;
+    const corresponding = sourceArrows.slice(arrowIndex, arrowIndex + lineArrows.length);
+    arrowIndex += lineArrows.length;
+    const menuPath = line.match(MENU_PATH_ARROW)?.length === lineArrows.length;
+    expected.push(
+      ...(menuPath ? corresponding : corresponding.map((arrow) => MIRRORED_ARROW[arrow] ?? arrow)),
+    );
+  }
+  return expected;
 };
 
 await test('Hebrew arrows follow the right-to-left reading direction', async () => {

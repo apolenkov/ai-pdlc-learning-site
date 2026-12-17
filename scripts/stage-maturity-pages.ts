@@ -15,6 +15,8 @@ type StagePage = {
   stage: StageMap;
   coursePath?: string;
   courseLabel?: string;
+  courseCheckPath?: string;
+  courseCheckLabel?: string;
   lessonNote?: string;
 };
 
@@ -30,6 +32,8 @@ const stageMaps: readonly StagePage[] = [
     stage: implementation,
     coursePath: './guides/d1-delivery.html',
     courseLabel: 'Перейти к практикуму разработки →',
+    courseCheckPath: './guides/d1-delivery.html#lesson-check',
+    courseCheckLabel: 'Самопроверка практикума →',
   },
   {
     path: 'testing-maturity-map.html',
@@ -54,28 +58,38 @@ const stageMaps: readonly StagePage[] = [
 const escape = (value: string): string => escapeHtml(value);
 
 export const renderStageMaturityPages = (): { path: string; content: string }[] =>
-  stageMaps.map(({ path, stage, coursePath, courseLabel, lessonNote }, index) => {
-    const courseHome = courseNavigationRow() === 'customdev' ? '../#sdlc' : './#sdlc';
-    const nextStage = stageMaps[index + 1];
-    const nextLink = nextStage
-      ? `<a href="./${nextStage.path}">Следующий этап: ${escape(nextStage.stage.title)} →</a>`
-      : `<a href="./#sdlc">К началу: карта этапов →</a>`;
-    const previousStage = stageMaps[index - 1];
-    const previousLink = previousStage
-      ? `<a href="./${previousStage.path}">← Предыдущий этап: ${escape(previousStage.stage.title)}</a>`
-      : '';
-    const courseLink = coursePath
-      ? `<a href="${coursePath}">${escape(courseLabel ?? 'Открыть практикум курса →')}</a>`
-      : '';
-    const courseNote = lessonNote
-      ? `<p class="stage-maturity__note">${escape(lessonNote)}</p>`
-      : '';
-    const levels = stage.levels
-      .map(
-        (
-          level,
-          levelIndex,
-        ) => `<section class="maturity-pair" aria-labelledby="level-${levelIndex + 1}">
+  stageMaps.map(
+    (
+      { path, stage, coursePath, courseLabel, courseCheckPath, courseCheckLabel, lessonNote },
+      index,
+    ) => {
+      const courseHome = courseNavigationRow() === 'customdev' ? '../#sdlc' : './#sdlc';
+      const nextStage = stageMaps[index + 1];
+      const nextLink = nextStage
+        ? `<a href="./${nextStage.path}">Следующий этап: ${escape(nextStage.stage.title)} →</a>`
+        : `<a href="./#sdlc">К началу: карта этапов →</a>`;
+      const previousStage = stageMaps[index - 1];
+      const previousLink = previousStage
+        ? `<a href="./${previousStage.path}">← Предыдущий этап: ${escape(previousStage.stage.title)}</a>`
+        : '';
+      const courseLink = coursePath
+        ? `<a href="${coursePath}">${escape(courseLabel ?? 'Открыть практикум курса →')}</a>`
+        : '';
+      const courseCheckLink = courseCheckPath
+        ? `<a href="${courseCheckPath}">${escape(courseCheckLabel ?? 'Самопроверка практикума →')}</a>`
+        : '';
+      const goal = stage.goal
+        ? `<p class="stage-maturity__goal"><strong>Цель:</strong> ${escape(stage.goal)}</p>`
+        : '';
+      const courseNote = lessonNote
+        ? `<p class="stage-maturity__note">${escape(lessonNote)}</p>`
+        : '';
+      const levels = stage.levels
+        .map(
+          (
+            level,
+            levelIndex,
+          ) => `<section class="maturity-pair" aria-labelledby="level-${levelIndex + 1}">
     <h3 id="level-${levelIndex + 1}">Ступень ${levelIndex + 1} · ${escape(level.title)}</h3>
     <div class="maturity-pair__columns">
       <article class="maturity-practice"><h4>Уровень ${levelIndex + 1}</h4><p>${escape(level.practice)}</p></article>
@@ -84,9 +98,9 @@ export const renderStageMaturityPages = (): { path: string; content: string }[] 
     <p class="maturity-check"><strong>Решение человека.</strong> ${escape(level.check)}</p>
     <p class="maturity-next"><strong>Следующий шаг.</strong> ${escape(level.next)}</p>
   </section>`,
-      )
-      .join('\n');
-    const content = `<!doctype html>
+        )
+        .join('\n');
+      const content = `<!doctype html>
 <html lang="ru" data-atmos data-section="analysis">
 <head>
   <meta charset="utf-8">
@@ -104,8 +118,9 @@ export const renderStageMaturityPages = (): { path: string; content: string }[] 
     <header class="stage-maturity__intro">
       <p class="maturity-kicker">Этап ${escape(stage.number)} · PDLC</p>
       <h1>Ступени зрелости: ${escape(stage.title)}</h1>
+      ${goal}
       <p>Выберите ближайшую следующую ступень по проверяемым признакам. Новая ступень включает предыдущие.</p>
-      <div class="stage-maturity__links"><a href="./guides/index.html#maturity-levels">Для сравнения: ступени зрелости анализа</a>${courseLink}</div>${courseNote}
+      <div class="stage-maturity__links"><a href="./guides/index.html#maturity-levels">Для сравнения: ступени зрелости анализа</a>${courseLink}${courseCheckLink}</div>${courseNote}
     </header>
     <main id="main-content" tabindex="-1">
       <section class="stage-maturity__rule" aria-labelledby="evidence-title">
@@ -121,5 +136,6 @@ export const renderStageMaturityPages = (): { path: string; content: string }[] 
   </div>
 </body>
 </html>`;
-    return { path, content };
-  });
+      return { path, content };
+    },
+  );

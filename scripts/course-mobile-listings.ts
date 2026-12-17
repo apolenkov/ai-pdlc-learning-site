@@ -11,7 +11,46 @@ const pairedSteps: Record<string, number[]> = {
   'guides/s4-team.html': [4],
   'guides/s4a-new.html': [5],
   'guides/s4b-legacy.html': [6],
-  'guides/i4-accept.html': [3],
+};
+
+// The branch commands live in the collapsed extras; the visible step keeps the merge request action.
+const assertBranchCommands = async (page: Page, file: string, width: number): Promise<void> => {
+  const label = `B12: ${file} #step-03 at ${width}px`;
+  const result = await page.$eval('#step-03', (step) => {
+    const extras = step.querySelector<HTMLDetailsElement>('details.step-additional')!;
+    const wasOpen = extras.open;
+    extras.open = true;
+    const edges = (el: Element) => {
+      const { left, right } = el.getBoundingClientRect();
+      return { left, right };
+    };
+    const items = [...extras.querySelectorAll('ol > li')];
+    const request = step.querySelector('.step-actions > li:last-child')!;
+    const found = {
+      extras: edges(extras),
+      listings: items.map((item) => [...item.querySelectorAll('pre')].map(edges)),
+      request: request.textContent,
+      requestHasListing: Boolean(request.querySelector('.terminal-copy, pre')),
+    };
+    extras.open = wasOpen;
+    return found;
+  });
+  assert.match(result.request, /GitLab.*?New\s+merge\s+request/isu, `${label}, merge request`);
+  assert.equal(result.requestHasListing, false, `${label}, merge request has no command`);
+  const boxes = result.listings.flat();
+  const first = boxes[0];
+  assert.ok(first && boxes.length >= 10, `${label}: branch commands must exist`);
+  assert.equal(result.listings.at(-1)?.length, 0, `${label}: the last item has no command`);
+  for (const box of boxes) {
+    assert.ok(
+      box.right > box.left &&
+        box.left >= result.extras.left &&
+        box.right <= result.extras.right &&
+        Math.abs(box.left - first.left) < 1 &&
+        Math.abs(box.right - first.right) < 1,
+      `${label}: ${JSON.stringify(result)}`,
+    );
+  }
 };
 
 const assertListingEdges = async (
@@ -38,24 +77,6 @@ const assertListingEdges = async (
     const example = bounds.examples[0];
     const label = `B12: ${file} ${step} at ${width}px`;
     assert.ok(first && example, `${label}: commands and example must exist`);
-    if (route === 'guides/i4-accept.html' && number === 3) {
-      // Item 11 pushes the branch; item 12 opens the MR and must not contain a Git command.
-      const item = (n: number) => `${step} > .step-actions > li:nth-child(${n})`;
-      const listing = await page.$eval(`${item(11)} > .terminal-copy > pre`, (el) => {
-        const { left, right } = el.getBoundingClientRect();
-        return { left, right };
-      });
-      assert.ok(
-        Math.abs(listing.left - example.left) < 1 && Math.abs(listing.right - example.right) < 1,
-        `${label}, item 11: ${JSON.stringify({ listing, example })}`,
-      );
-      const mrAction = await page.$eval(item(12), (el) => ({
-        text: el.textContent,
-        hasListing: Boolean(el.querySelector('.terminal-copy, pre')),
-      }));
-      assert.match(mrAction.text, /GitLab.*?New\s+merge\s+request/isu, `${label}, item 12`);
-      assert.equal(mrAction.hasListing, false, `${label}, item 12: unexpected command listing`);
-    }
     for (const box of [...bounds.commands, ...bounds.examples]) {
       assert.ok(
         box.right > box.left &&
@@ -65,6 +86,7 @@ const assertListingEdges = async (
       );
     }
   }
+  if (route === 'guides/i4-accept.html') await assertBranchCommands(page, file, width);
   if (route === 'guides/p2-git.html') {
     // Step 1 has the stable standalone intent.md example in both locales; its title is translated.
     const solo = await page.$eval('#step-01 .step-instructions', (instructions) => {

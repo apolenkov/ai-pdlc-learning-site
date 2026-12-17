@@ -1,0 +1,5 @@
+{
+  "Вопрос: можно ли продлить книгу, на которую есть очередь?\nАдресат: заведующая абонементом городской библиотеки\nИсточник: письмо читателя (вымышлено)\nСрок: до 20-го числа этого месяца": "Question: can a book that has a waiting list be renewed?\nAddressee: head of the lending desk at the city library\nSource: a reader’s letter (fictional)\nDeadline: before day 20 of this month",
+  "Открытый вопрос (вымышленный пример другого продукта)": "Open question (a fictional example from another product)",
+  "Структуру проверяет линтер, смысл — рецензент. Определения, команда проверки и разбор вывода — на": "The linter checks the structure; a reviewer checks the meaning. Definitions, the check command and reading its output are in"
+}

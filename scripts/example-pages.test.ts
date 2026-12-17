@@ -88,6 +88,8 @@ const expectedCaptions: Readonly<Record<string, string>> = {
   'examples/intent-plan/weak-intent.md': 'Слабый образец записи намерения: так не пишем.',
   'examples/legacy-calculator/observed-2026.md':
     'Наблюдения аналитика к шагу 6б «Описываем действующий продукт» курса анализа.',
+  'examples/legacy-calculator/baseline-current-state.md':
+    'Готовый разбор шести расхождений и предпросмотр главной спецификации к шагу 6б «Описываем действующий продукт» курса анализа.',
 };
 // jscpd:ignore-end
 

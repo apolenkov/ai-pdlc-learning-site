@@ -83,10 +83,16 @@ await test('the team timeline has four MRs and keeps tasks in the requirements r
 });
 
 await test('archive stages new files and updates main after Merge before comparing named refs', async () => {
-  const archiveActions = (await loadGuides()).delivery.steps[6]!.actions.join('\n');
-  const commands = [...archiveActions.matchAll(/<pre><code>([^<]+)<\/code><\/pre>/gu)].map(
-    ([, command]) => command,
+  const archiveStep = (await loadGuides()).delivery.steps[6]!;
+  assert.equal(
+    archiveStep.actions.some((action) => /<pre><code>/u.test(action)),
+    false,
+    'visible archive actions keep commands in the collapsed details',
   );
+  const archiveActions = [archiveStep.actions.join('\n'), archiveStep.advanced ?? ''].join('\n');
+  const commands = [
+    ...(archiveStep.advanced ?? '').matchAll(/<pre><code>([^<]+)<\/code><\/pre>/gu),
+  ].map(([, command]) => command);
   assert.deepEqual(commands, [
     'git status --short',
     'git switch main',

@@ -203,12 +203,12 @@ const ADVANCED_STEP_NUMBERS: Record<GuideId, readonly number[]> = {
   testing: [],
   release: [],
   observation: [],
-  delivery: [],
+  delivery: [6, 7],
   sdd: [1, 2, 3],
   i1: [],
   i2: [],
   i3: [],
-  i4: [],
+  i4: [3, 4],
 };
 // jscpd:ignore-end
 

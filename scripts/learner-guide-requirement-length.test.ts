@@ -131,9 +131,12 @@ await test('OpenSpec requirement bodies and plain course template rules fit thei
   for (const [id, guide] of Object.entries(guideContent.stages)) {
     assert.ok(isGuideId(id));
     const count = checkCodeBlocks(renderSteps(guide.steps, id, ''), id);
-    if (['1', '2', '3', '4-legacy'].includes(id))
-      assert.ok(count > 0, `no requirements found in ${id}`);
+    if (['1', '2', '3'].includes(id)) assert.ok(count > 0, `no requirements found in ${id}`);
   }
+  // The legacy stage keeps its finished specification in a separate example file.
+  const legacyAnswer =
+    'docs/pages/sdlc-development/guides/examples/legacy-calculator/baseline-current-state.md';
+  assert.ok(checkRequirements(await readFile(legacyAnswer, 'utf8'), legacyAnswer) > 0);
   const documents = [
     'docs/pages/sdlc-development/**/*.{md,html}',
     'standards/sdlc-analysis-standard/examples/**/*.{md,html}',

@@ -49,6 +49,7 @@ export const PUBLIC_GUIDE_DOCUMENT_ASSETS = [
   'examples/credit-calculator-intents/intent-2-credit-limit.md',
   'examples/credit-calculator-intents/request-and-answers.md',
   'examples/credit-calculator-intents/intents/clear-calculation-result.md',
+  'examples/legacy-calculator/baseline-current-state.md',
   'examples/intent-markdown/intent.md',
 ] as const;
 
