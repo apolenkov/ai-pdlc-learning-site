@@ -4,7 +4,7 @@
   "выданная ветка для анализа": "assigned branch for analysis",
   "готовы к запросу": "ready for the request",
   "дальше": "next",
-  "диапазон — только в файле": "the range is only in the file",
+  "диапазон — в файле (шаг 8)": "range in file (step 8)",
   "до настройки хранилища. Существующую папку он не заменяет и не переключает: сверяет настоящий корень, адрес репозитория из": "before setting up the store. It does not replace or switch an existing folder: it verifies the actual root, the repository address from",
   "дроби, сброс,": "fractions, reset,",
   "замысел 2 «Лимит суммы из системы банка»": "Intent 2 “Amount limit from the bank system”",

@@ -68,7 +68,7 @@ export const stage: LearnerGuide = {
       actions: [
         'В рабочей копии аналитика, а не в клоне курса с линтером, обновите main и создайте ветку intent/clear-result.',
         'Сохраните документ шагов 1–3 как новый файл intents/clear-result/intent.md с состоянием «черновик»; прежнее намерение про CSV не меняйте. Закоммитьте только этот файл и отправьте ветку.',
-        'В GitLab: аналитик под своей учётной записью открывает Merge requests → New merge request: Source branch — intent/clear-result, Target branch — main; укажите путь intents/clear-result/intent.md, назначьте Reviewer — техлида, владельца продукта для одобрения и аналитика для комментариев пригласите @-упоминанием; Create merge request. Запрос создан.',
+        'В GitLab: аналитик под своей учётной записью открывает Merge requests → New merge request: Source branch — intent/clear-result, Target branch — main; укажите путь intents/clear-result/intent.md, назначьте Reviewer — техлида, пригласите владельца продукта для одобрения через @-упоминание. Нажмите Create merge request. В комментарии к запросу напишите, достаточно ли данных для анализа.',
       ],
       gitNote:
         'Для сохранения текста в редакторе, создания MR и назначения проверяющих в GitLab команда Git не нужна.',

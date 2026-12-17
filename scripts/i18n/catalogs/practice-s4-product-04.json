@@ -2,7 +2,7 @@
   "Готово после навыка": "Done after the skill",
   "Дальше — практикум.": "Next: the workshop.",
   "Дальше: Практикум разработки": "Next: Development Workshop",
-  "Диапазон записан только в файле изменения. В Jira — ссылка на этот файл и отчёт подготовки; реализация не выполнялась.": "The range is recorded only in the change file. Jira contains a link to this file and the setup report; no implementation was done.",
+  "В Jira открыта личная задача шага 5 с приложенным отчётом подготовки; диапазон в Jira не переносится (он попадёт в файл изменения на шаге 8, ссылка — на шаге 10); реализация не выполнялась.": "The personal step 5 task is open in Jira with the setup report attached; the range is not copied to Jira (it will go into the change file in step 8, and the link in step 10); no implementation was done.",
   "Для организатора": "For the organizer",
   "Для организатора · архитектор или разработчик, владелец метарепозитория": "For the organizer · architect or developer, metarepository owner",
   "Для продолжения диалога в Kilo команда Git не нужна.": "No Git command is needed to continue the conversation in Kilo.",

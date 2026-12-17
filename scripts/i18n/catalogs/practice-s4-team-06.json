@@ -4,7 +4,7 @@
   "папка требований OpenSpec, на которую указывает строка": "the OpenSpec requirements folder that the line points to",
   "папку": "the folder",
   "пишет": "writes",
-  "пишет ADR — запись об архитектурном решении": "writes an ADR (architecture decision record)",
+  "при необходимости пишет design.md и комментирует MR": "writes design.md and comments on the MR when needed",
   "пишет код; другая модель проверяет в новой задаче только для чтения": "writes code; another model reviews it in a new read-only task",
   "по желанию — черновик замысла, как на подготовке «Зачем меняем процесс»": "optionally, a draft Intent, as in the “Why we are changing the process” preparation",
   "по желанию, только для чтения": "optional, read-only",

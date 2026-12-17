@@ -5,7 +5,7 @@ export const steps: LearnerStep[] = [
     title: 'Сделайте свою копию пустой базы и\u00a0откройте источники',
     why: 'Организатор уже подготовил OpenSpec. В\u00a0базе есть правила и\u00a0исходники; требований и\u00a0изменений ещё нет. Документы сохраняют как источники только для чтения.',
     actions: [
-      'Получите у\u00a0организатора пустую базу: <code>docs/legacy/</code> с\u00a0ТЗ и\u00a0экспортом Confluence, пустые <code>intents/</code>, <code>openspec/specs/</code> и <code>openspec/changes/</code>. OpenSpec уже подготовлен.',
+      'Получите у\u00a0организатора пустую базу: <code>docs/legacy/</code> с ТЗ, экспортом Confluence и наблюдениями аналитика (observed-2026.md), пустые <code>intents/</code>, <code>openspec/specs/</code> и <code>openspec/changes/</code>. OpenSpec уже подготовлен.',
       'Сделайте свою копию базы, откройте её в\u00a0VS Code и\u00a0проверьте выданную ветку — как на <a href="s4-product.html#step-02">шаге\u00a05\u00a0«Контекст продукта», шаге 2</a>. Используйте базу legacy, которую выдал организатор.',
       'Создайте личную ветку <code>course/&lt;LOGIN&gt;/stage-4-legacy</code>. Исходные файлы <code>docs/legacy/</code> только читайте; рабочие правки будут в\u00a0папке изменения.',
       'Откройте ТЗ из <code>docs/legacy/</code> в Word: «Сохранить как → обычный текст». Сохраните выгрузку рядом с оригиналом как <code>docs/legacy/tz-2021.txt</code>, в UTF-8; исходный Word оставьте без изменений.',

@@ -32,7 +32,7 @@
   "На шаге 5 курса используется совмещённый Store-пример: репозиторий": "Step 5 of the course uses a combined Store example: the repository",
   "Навыки и модель:": "Skills and model:",
   "Назвать роли команды и их одобрение.": "Name the team roles and their approvals.",
-  "Назначьте владельцев файлов:": "Assign file owners:",
+  "Разберите настройки техлида и CI. На этом шаге команды выполнять не нужно. Владельцы файлов:": "Review the tech lead and CI setup. You do not need to run commands in this step. File owners:",
   "Назову шесть ролей и участие каждой в ревью.": "I can name six roles and the part each one plays in review.",
   "Найдите пять признаков целевой картины: один источник на каждый вид сведений; одобрение на конкретной версии; модель видит тот же контекст, что и люди; цепочка «требование → код → выпуск» с полными номерами версий (SHA — номер версии в Git); правила записаны в репозитории и в шаблоне запроса, а GitLab проверяет то, что умеет.": "Find five signs of the target picture: one source for each kind of information; approval on a specific version; the model sees the same context as people; a “requirement → code → release” chain with full version IDs (SHA is the version ID in Git); rules are written down in the repository and in the MR template, and GitLab checks what it can.",
   "Найдите роль, которую вы играете в курсе: аналитик. Остальные — те, кто работает с вашим результатом.": "Find the role you play in the course: analyst. The other roles work with your output.",
