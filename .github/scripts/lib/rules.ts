@@ -21,6 +21,8 @@ const MAIN_SCENARIOS = [
 const RESET_SCENARIOS = ["Сброс после успешного расчёта", "Сброс после ошибки", "Повторный сброс"];
 const RESET_STATE = ["3 000 000 ₽", "16%", "240 месяцев", "«—»"];
 const NO_OPEN_QUESTIONS = "Для данного упражнения открытых вопросов нет.";
+const STAGE1_SCENARIO_COUNT = 5;
+const STAGE2_SCENARIO_COUNT = 8;
 export const RESET_CHANGE = "openspec/changes/add-reset-and-years-term";
 export const SUMMARY_CHANGE = "openspec/changes/add-payment-summary";
 
@@ -111,7 +113,7 @@ export function checkStage1Spec(md: string, mainMd: string): Problem[] {
   const fifth = rows[4];
   return [
     ...problemsIf(
-      rows.length !== 5,
+      rows.length !== STAGE1_SCENARIO_COUNT,
       `${where}: expected 5 scenarios, found ${String(rows.length)}`,
     ),
     ...scenarioChanges(
@@ -159,10 +161,10 @@ function checkStage2Rules(where: string, rules: string): Problem[] {
 export function checkStage2Spec(md: string, stage1Md: string): Problem[] {
   const where = `${EXAMPLE.stage2} specification.md`;
   const rows = scenarios(md);
-  const resets = rows.slice(5);
+  const resets = rows.slice(STAGE1_SCENARIO_COUNT);
   return [
     ...problemsIf(
-      rows.length !== 8,
+      rows.length !== STAGE2_SCENARIO_COUNT,
       `${where}: expected 8 scenarios, found ${String(rows.length)}`,
     ),
     ...scenarioChanges(

@@ -77,11 +77,16 @@ interface Stage3CheckInput {
 }
 
 const STAGE3_SPEC = `${RESET_CHANGE}/specs/credit-calculator/spec.md`;
+const SPECIFICATION_FILE = "specification.md";
+const SHORT_SHA_LENGTH = 7;
+const GIT_BUFFER_MEBIBYTES = 64;
+const BYTES_PER_KIBIBYTE = 1024;
+const MAX_GIT_BUFFER_BYTES = GIT_BUFFER_MEBIBYTES * BYTES_PER_KIBIBYTE * BYTES_PER_KIBIBYTE;
 
 // ---------- Repository access ----------
 
 function git(...args: string[]): string {
-  return execFileSync("git", args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  return execFileSync("git", args, { encoding: "utf8", maxBuffer: MAX_GIT_BUFFER_BYTES });
 }
 
 function hasCommit(sha: string): boolean {
@@ -170,7 +175,10 @@ function readPinned(branch: string, pins: Pins, file: string): PinnedContent {
   try {
     return { content: show(sha, file), problem: null };
   } catch {
-    return { content: "", problem: `${branch}: ${file} is missing at ${sha.slice(0, 7)}` };
+    return {
+      content: "",
+      problem: `${branch}: ${file} is missing at ${sha.slice(0, SHORT_SHA_LENGTH)}`,
+    };
   }
 }
 
@@ -188,7 +196,7 @@ function loadRepo(): RepoData {
   const files = listFiles();
   const { pins, problem: pinsProblem } = readPins();
   const table = readmeExampleTable(readTree(files, "README.md") ?? "");
-  const mainSpec = readTree(files, "specification.md");
+  const mainSpec = readTree(files, SPECIFICATION_FILE);
   return { files, mainSpec, pins, pinsProblem, table };
 }
 
@@ -211,8 +219,8 @@ function initialChecks(repo: RepoData): Check[] {
 
 function readPinnedSpecs(pins: Pins): PinnedSpecs {
   return {
-    stage1Spec: readPinned(EXAMPLE.stage1, pins, "specification.md"),
-    stage2Spec: readPinned(EXAMPLE.stage2, pins, "specification.md"),
+    stage1Spec: readPinned(EXAMPLE.stage1, pins, SPECIFICATION_FILE),
+    stage2Spec: readPinned(EXAMPLE.stage2, pins, SPECIFICATION_FILE),
     stage3Spec: readPinned(EXAMPLE.stage3, pins, STAGE3_SPEC),
     stage3aiSpec: readPinned(EXAMPLE.stage3ai, pins, STAGE3_SPEC),
   };
@@ -348,7 +356,7 @@ function liveCheck(pins: Pins): Check {
     return head === sha
       ? []
       : [
-          `${branch}: moved from ${sha.slice(0, 7)} to ${head.slice(0, 7)}; review it and update ${PINS_FILE}`,
+          `${branch}: moved from ${sha.slice(0, SHORT_SHA_LENGTH)} to ${head.slice(0, SHORT_SHA_LENGTH)}; review it and update ${PINS_FILE}`,
         ];
   });
   return runCheck("example branches are still at their pinned commits", moved);

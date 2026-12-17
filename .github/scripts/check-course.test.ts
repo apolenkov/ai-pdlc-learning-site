@@ -132,7 +132,6 @@ void describe("step 2 specification", () => {
   it("accepts the step 2 answer", () => {
     assert.deepEqual(checkStage2Spec(STAGE2, STAGE1), []);
   });
-
   it("rejects step 2 without the reset rule even though the table mentions «Сбросить»", () => {
     assert.ok(
       checkStage2Spec(STAGE2.replace(RESET_RULE, ""), STAGE1).some((p) => p.includes("reset rule")),
