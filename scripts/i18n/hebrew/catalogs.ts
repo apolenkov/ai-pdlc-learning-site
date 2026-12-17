@@ -29,8 +29,16 @@ const loadParts = (folder: string, files: string[], name: string): TranslationDi
   return translations;
 };
 
+// A standalone forward arrow is its own text node. The back arrow is mirrored in hebrew.css instead:
+// pages are translated at build time and again in the browser, so a pair here would cancel itself.
+const STANDALONE_ARROW: TranslationDictionary = { '→': '←' };
+
 export const hebrewDictionary = (page: string, root: string): TranslationDictionary => {
   const folder = directory(root);
   const files = readdirSync(folder).sort();
-  return { ...loadParts(folder, files, 'shared'), ...loadParts(folder, files, stem(page)) };
+  return {
+    ...STANDALONE_ARROW,
+    ...loadParts(folder, files, 'shared'),
+    ...loadParts(folder, files, stem(page)),
+  };
 };

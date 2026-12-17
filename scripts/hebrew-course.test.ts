@@ -226,3 +226,40 @@ await test('the normal build serves Hebrew at each content route with reciprocal
   );
   assert.match(corporate, /["״]החיבור עובד["״]/u);
 });
+
+const MIRRORED_ARROW: Readonly<Record<string, string>> = { '→': '←', '←': '→' };
+// Labels of the Git drawing: the arrow names a side of the picture, which is not mirrored.
+const DRAWING_LABELS = new Set(['Замечание ←', 'Новый Push →']);
+const LEFT_TO_RIGHT = String.raw`[\p{Script=Latin}\p{Script=Cyrillic}]`;
+const MENU_PATH_ARROW = new RegExp(
+  `(?<=${LEFT_TO_RIGHT}[^\\p{L}]*)[→←](?=[^\\p{L}]*${LEFT_TO_RIGHT})`,
+  'gu',
+);
+const arrowsIn = (value: string): string[] => value.match(/[→←]/gu) ?? [];
+
+/** Every arrow in a line goes right to left, unless the whole chain is a left-to-right menu path. */
+const expectedArrows = (source: string, value: string): string[] => {
+  const arrows = arrowsIn(source);
+  const menuPath = value.match(MENU_PATH_ARROW)?.length === arrowsIn(value).length;
+  return menuPath ? arrows : arrows.map((arrow) => MIRRORED_ARROW[arrow] ?? arrow);
+};
+
+await test('Hebrew arrows follow the right-to-left reading direction', async () => {
+  assert.deepEqual(expectedArrows('Проблема → цель', 'בעיה ← מטרה'), ['←']);
+  assert.deepEqual(expectedArrows('Settings → Providers', 'Settings → Providers'), ['→']);
+  assert.deepEqual(expectedArrows('Правка → Commit → Push', 'תיקון ← Commit ← Push'), ['←', '←']);
+  const folder = 'scripts/i18n/hebrew/catalogs';
+  const wrong: string[] = [];
+  for (const file of await readdir(folder)) {
+    const catalog: unknown = JSON.parse(await text(join(folder, file)));
+    assert.ok(catalog && typeof catalog === 'object', file);
+    for (const [source, translated] of Object.entries(catalog)) {
+      const value = String(translated);
+      const actual = arrowsIn(value);
+      if (DRAWING_LABELS.has(source) || actual.length !== arrowsIn(source).length) continue;
+      if (actual.join('') !== expectedArrows(source, value).join(''))
+        wrong.push(`${file}: ${value}`);
+    }
+  }
+  assert.deepEqual(wrong, []);
+});

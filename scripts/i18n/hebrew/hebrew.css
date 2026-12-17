@@ -74,7 +74,38 @@ html[lang='he'] .deck-topbar #previous svg,
 html[lang='he'] .deck-topbar #next svg {
   transform: scaleX(-1);
 }
-html[lang='he'] .deck-topbar .counter {
+html[lang='he'] :is(.deck-topbar .counter, .slide-number) {
   direction: ltr;
   unicode-bidi: isolate;
+}
+html[lang='he'] .site-catalog-return > span[aria-hidden='true'] {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+/* Arrows drawn between the cards of a flow point to the next card, on its left. */
+html[lang='he']
+  :is(
+    .rollout-card:not(:last-child),
+    .git-process-map li:not(:nth-child(4)):not(:last-child),
+    .git-rationale-flow > li:not(:last-child),
+    .learning-path > ol > li:not(:last-child)
+  )::after {
+  content: '←';
+}
+html[lang='he'] .rollout-card::after {
+  right: auto;
+  left: -0.85rem;
+}
+html[lang='he'] .git-process-map li::after {
+  right: auto;
+  left: -8px;
+}
+html[lang='he'] .git-rationale-flow > li::after {
+  right: auto;
+  left: -26px;
+}
+html[lang='he'] .learning-path > ol > li::after {
+  right: auto;
+  left: -18px;
 }
