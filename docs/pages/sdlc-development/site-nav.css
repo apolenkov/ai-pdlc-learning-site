@@ -382,12 +382,11 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
     max-height: calc(100dvh - 8px);
     overflow-y: auto;
   }
-  /* The list scrolls, so it clips: 4px around the links hold the 2px ring and
-     its 2px offset; the negative block margin keeps the line where it was. */
-  .site-crumbs ol { flex-wrap: nowrap; overflow-x: auto; padding: 4px; margin: -2px 0; scroll-padding-inline: 4px; }
-  .site-crumbs li { flex-shrink: 0; white-space: nowrap; }
-  /* The page's own name may be longer than the line: it ends in «…» (the full name is the page heading). */
-  .site-crumbs li[aria-current] { display: block; flex-shrink: 1; overflow: hidden; text-overflow: ellipsis; }
+  /* The current page gets its own full-width line so its name is never
+     truncated; the ancestor trail wraps above it when needed. */
+  .site-crumbs ol { flex-wrap: wrap; overflow-x: visible; padding: 4px; margin: -2px 0; row-gap: 2px; }
+  .site-crumbs li { flex-shrink: 0; max-width: 100%; white-space: nowrap; }
+  .site-crumbs li[aria-current] { display: block; flex: 1 1 100%; min-width: 0; overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: break-word; }
   .site-crumbs li[aria-current]::before { margin-right: 8px; }
 }
 
