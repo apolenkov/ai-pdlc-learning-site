@@ -86,7 +86,7 @@
 .step-example pre{max-width:100%;margin:0;padding:11px;overflow:auto;border-radius:8px;background:#ece8de;white-space:pre-wrap;word-break:normal}
 .step-example pre code{padding:0;background:transparent;color:var(--ink);font-size:.9rem;font-weight:500;line-height:1.6;white-space:pre-wrap}
 /* R-1: a long example opens collapsed with a short preview; the copy button still copies the whole block. */
-pre.example-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:10;overflow:hidden;margin:0;padding:11px 11px 0;border-bottom:11px solid #ece8de;border-radius:8px;background:#ece8de;color:var(--ink);font:500 13px/1.6 var(--course-font-mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);white-space:pre-wrap}
+pre.example-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:10;overflow:hidden;margin:0;padding:11px 11px 0;border-bottom:11px solid transparent;border-radius:8px;background:#ece8de;color:var(--ink);font:500 13px/1.6 var(--course-font-mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);white-space:pre-wrap}
 .example-details{margin-top:6px}
 .example-details>summary{padding:2px 0;color:var(--green);font-size:13px;font-weight:850;cursor:pointer;user-select:none}
 .example-details>summary:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px}
