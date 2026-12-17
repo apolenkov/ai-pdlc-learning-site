@@ -47,5 +47,6 @@
   "Этап 02: шаг 1 «Требования в Git»": "Stage 02: step 1 “Requirements in Git”",
   "Этап 02: шаг 1 «Требования в Git» →": "Stage 02: step 1 “Requirements in Git” →",
   "не общая main (в шаге 6а — main форка)": "not the shared main (in step 6a — the fork's main)",
-  "шаг называет свои ветки": "the step names its branches"
+  "шаг называет свои ветки": "the step names its branches",
+  "VS Code, Kilo Code, корпоративная модель, Git, OpenSpec, Node.js, Jira ·": "VS Code, Kilo Code, company-provided model, Git, OpenSpec, Node.js, Jira ·"
 }
