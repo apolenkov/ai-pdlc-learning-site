@@ -1,0 +1,19 @@
+import type { RouteStep } from './model.ts';
+import { routeNumber } from './locale.ts';
+
+export const renderSymbol = (step: RouteStep, checked: boolean): string => {
+  const flag = checked ? ' data-selfchecked' : '';
+  if (step.number)
+    return `<span class="course-route__number" aria-hidden="true"${flag}>${routeNumber(step.number).replace(/([aаб])$/u, '<span class="course-route__suffix">$1</span>')}</span>`;
+  const drawing =
+    step.id === '0'
+      ? '<path d="M9 18h6m-5 4h4m-5-8a6 6 0 1 1 6 0c-1 1-1 2-1 4h-4c0-2 0-3-1-4Z"/>'
+      : step.id === '0a'
+        ? '<path d="M6 3v12m12-6a9 9 0 0 1-9 9"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/>'
+        : step.id === 'metarepo'
+          ? '<rect x="8" y="2" width="8" height="6" rx="1"/><path d="M12 8v5M5 16v-3h14v3"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/>'
+          : step.id === 'architecture'
+            ? '<path d="M4 4h16v16H4zM4 9h16M9 9v11"/>'
+            : '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h8"/>';
+  return `<span class="course-route__prep" aria-hidden="true"${flag}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false">${drawing}</svg></span>`;
+};

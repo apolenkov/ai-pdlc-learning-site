@@ -37,7 +37,7 @@ export const NEXT_STEP_PAGE_PATHS: readonly string[] = [
 ];
 
 type Locale = 'ru' | 'en' | 'he';
-type LabelledStep = { number: string; title: string; course?: string };
+type LabelledStep = { number: string; title: string; group?: string; course?: string };
 type GuideLink = { page: string; source: string };
 type Dictionaries = { en: TranslationDictionary; he: TranslationDictionary };
 export type NavigationLabels = Record<
@@ -60,6 +60,7 @@ const routeEntries = routeSteps.map((entry) => ({
   id: entry.id,
   href: entry.href,
   number: entry.number,
+  group: entry.group,
   title: entry.title,
   ...(typeof entry.course === 'string' ? { course: entry.course } : {}),
 }));

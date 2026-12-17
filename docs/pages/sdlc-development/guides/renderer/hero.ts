@@ -19,6 +19,7 @@ export const mountHero = (
   const course = (step as { course?: string }).course;
   const title = routeLabel({
     number: step.number,
+    group: step.group,
     title: stage.title,
     ...(course === undefined ? {} : { course }),
   });

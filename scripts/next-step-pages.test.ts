@@ -163,6 +163,7 @@ await test('example and reference next links follow the first route step that li
     .sort();
   assert.deepEqual(unreferenced, [
     'glossary.html',
+    'guides/examples/credit-calculator-intents/README.html',
     'guides/examples/intent-plan/weak-intent.html',
     'roles.html',
   ]);

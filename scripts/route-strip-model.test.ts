@@ -40,7 +40,7 @@ await test('the route keeps preparation unnumbered and follows steps 1–7 with 
   assert.deepEqual(GROUP_WORDS, { prep: 'Подготовка', practice: 'Практика', after: 'Разработка' });
   assert.deepEqual(
     steps.map((step) => step.number),
-    ['', '', '', '', '1', '2', '3', '4', '5', '6а', '6б', '6в', '7'],
+    ['', '', '', '', '1', '2', '3', '4', '5', '6а', '6б', '', '7'],
   );
   assert.equal(routeTotal(steps), 7);
   assert.equal(routeTotal(steps.filter((step) => !step.number)), 0);
@@ -78,7 +78,7 @@ await test('on a branch page step 5 is passed, the branch is current and the oth
   assert.equal(state.states['3-star'], 'passed');
   assert.equal(state.states['4-new'], 'current');
   assert.equal(state.states['4-legacy'], 'ahead');
-  // left: 6a (current) + 6b + architecture 6v + 7
+  // left: 6a (current) + 6b + unnumbered architecture + 7
   assert.equal(state.leftSeconds, 240);
 });
 

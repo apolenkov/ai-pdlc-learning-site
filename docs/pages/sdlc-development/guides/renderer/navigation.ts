@@ -59,7 +59,7 @@ export const mountFooter = (id: GuideId, stage: LearnerGuide): void => {
     next.href = stageHref(stage.next);
     // Intent guide titles are bare: the course name comes from the route entry, as in the strip.
     const course = entryCourse(entry);
-    next.textContent = `${routeLabel({ number: entry.number, title: guideInfo(nextId).title, ...(course === undefined ? {} : { course }) }, true)} →`;
+    next.textContent = `${routeLabel({ number: entry.number, group: entry.group, title: guideInfo(nextId).title, ...(course === undefined ? {} : { course }) }, true)} →`;
   } else {
     next.href =
       id === 'delivery' ? 'index.html#implementation' : '../examples/credit-calculator.html';

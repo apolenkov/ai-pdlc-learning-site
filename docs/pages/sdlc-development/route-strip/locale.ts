@@ -1,5 +1,5 @@
 import { findTranslation } from '../i18n/core.ts';
-import { minutes, routeLabel, type RouteStep } from './model.ts';
+import { minutes, groupWord, routeLabel, type RouteStep } from './model.ts';
 
 declare global {
   interface Window {
@@ -70,13 +70,13 @@ export const routeText = (value: string): string =>
 
 export const routeGroup = (value: string): string => routeText(value);
 export const routeNumberFor = (value: string, locale: RouteTextLocale): string =>
-  locale === 'en' ? value.replaceAll('а', 'a').replaceAll('б', 'b').replaceAll('в', 'v') : value;
+  locale === 'en' ? value.replaceAll('а', 'a').replaceAll('б', 'b') : value;
 export const routeNumber = (value: string): string =>
   routeNumberFor(value, englishRoute() ? 'en' : 'ru');
 
 /** One route step as a reader sees it in the chosen language. */
 export const routeStepLabelFor = (
-  step: { number: string; title: string; course?: string },
+  step: { number: string; title: string; course?: string; group?: string },
   locale: RouteTextLocale,
   short = false,
   dictionary: Readonly<Record<string, string>> = {},
@@ -85,11 +85,12 @@ export const routeStepLabelFor = (
   const title = routeTextFor(step.title, locale, dictionary);
   if (step.course === 'intent' && step.number)
     return `Intent and plan · Step ${routeNumberFor(step.number, locale)} · ${title}`;
-  return `${step.number ? `${short ? '' : 'Step '}${routeNumberFor(step.number, locale)}` : 'Preparation'} · ${title}`;
+  const fallback = routeTextFor(groupWord(step.group), locale, dictionary);
+  return `${step.number ? `${short ? '' : 'Step '}${routeNumberFor(step.number, locale)}` : fallback} · ${title}`;
 };
 
 export const routeStepLabel = (
-  step: { number: string; title: string; course?: string },
+  step: { number: string; title: string; course?: string; group?: string },
   short = false,
 ): string =>
   englishRoute()

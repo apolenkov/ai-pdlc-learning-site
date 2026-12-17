@@ -111,10 +111,7 @@
   "6б": "6b",
   "Описываем действующий продукт": "Documenting an Existing Product",
   "Требования действующего продукта в Git": "Existing product requirements in Git",
-  "Подготовка: 4 гайда и дополнение о фабрике. Шаги 1–7, ветви 6а/6б и архитектура 6в.": "Preparation: 4 guides and an optional guide on the factory. Steps 1–7, paths 6a and 6b, and architecture 6v.",
-  "6в": "6v",
   "Одно архитектурное решение в design.md: два варианта, критерии, последствия и проверка": "One architectural decision in design.md: two options, criteria, consequences, and a check",
   "Аналитикам, техлидам и архитекторам после шага 5 или 6 курса анализа": "Analysts, tech leads, and architects after course step 5 or 6",
-  "6б · Описываем действующий продукт": "6b · Documenting an Existing Product",
-  "6в · Архитектура и дизайн": "6v · Architecture and Design"
+  "6б · Описываем действующий продукт": "6b · Documenting an Existing Product"
 }

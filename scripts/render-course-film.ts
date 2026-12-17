@@ -12,6 +12,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { basename, join, relative } from 'node:path';
+import { groupWord } from '../docs/pages/sdlc-development/guides/renderer/common.ts';
 
 type Step = {
   id: string;
@@ -185,7 +186,7 @@ async function immutable() {
 const stop = (s: Step) => ({
   id: s.id,
   num: s.number,
-  code: s.number ? `Шаг ${s.number}` : 'Подготовка',
+  code: s.number ? `Шаг ${s.number}` : groupWord(s.group),
   title: s.title,
   label: s.title,
   group: s.group,

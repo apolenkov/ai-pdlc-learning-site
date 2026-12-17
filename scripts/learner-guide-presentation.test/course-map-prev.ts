@@ -50,11 +50,7 @@ await test('the map and back arrows follow the course order, with a separate pre
     assert.equal(
       mapPrev,
       // An intent step in the previous slot carries the course name, as everywhere on the intent pages.
-      previous
-        ? previous.course === 'intent'
-          ? routeLabel(previous, true).replace(/\u00a0/gu, ' ')
-          : `${previous.number || 'Подготовка'} · ${previous.title}`
-        : undefined,
+      previous ? routeLabel(previous, true).replace(/\u00a0/gu, ' ') : undefined,
       `${code}: the strip's prev arrow points at the page the map names`,
     );
   }

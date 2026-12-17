@@ -1,6 +1,6 @@
 // Final self-check becomes checkable: marks stay in this browser, a full set gives a short success click
 // and fills the step's dot on the route strip; step 7 ends with the "route passed" card.
-import { minutes, routeLabel, routeState, routeTotal, type RouteStep } from './model.ts';
+import { groupWord, minutes, routeLabel, routeState, routeTotal, type RouteStep } from './model.ts';
 import {
   doneStages,
   hasMarks,
@@ -22,7 +22,11 @@ export const escapeHtml = (text: string): string =>
  * "Markdown, Git, GitLab" gets the shorter "Git".
  */
 export const finaleLabel = (step: RouteStep): string =>
-  step.number || { '0a': 'Git' }[step.id] || (step.title.split(' ')[0] ?? 'Подготовка');
+  step.number ||
+  { '0a': 'Git' }[step.id] ||
+  (step.group === 'prep'
+    ? (step.title.split(' ')[0] ?? groupWord(step.group))
+    : groupWord(step.group));
 
 /** Every numbered main step and at least one branch of step 6; preparation can be skipped. */
 export const allMarked = (steps: RouteStep[], done: ReadonlySet<string>): boolean =>

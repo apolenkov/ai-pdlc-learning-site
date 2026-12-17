@@ -148,7 +148,7 @@ await test('analysis consumers are unchanged: default route and labels stay stab
     '3-star': join('5', '· Контекст продукта'),
     '4-new': join('6а', '· Начинаем требования для нового продукта'),
     '4-legacy': join('6б', '· Описываем действующий продукт'),
-    architecture: join('6в', '· Архитектура и дизайн'),
+    architecture: join('Разработка', '· Архитектура и дизайн'),
     delivery: join('7', '· Практикум разработки'),
   };
   assert.deepEqual(labels, expected);
