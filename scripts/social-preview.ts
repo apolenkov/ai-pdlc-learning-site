@@ -43,7 +43,11 @@ const textOf = (html: string, pattern: RegExp, what: string): string => {
 /** Adds og:* and twitter:card tags before `</head>`; the absolute https URLs are what link-preview crawlers need. */
 export const addSocialPreview = (html: string): string => {
   const title = textOf(html, /<title>([^<]*)<\/title>/u, 'title');
-  const description = textOf(html, /<p class="catalog-lede">([\s\S]*?)<\/p>/u, 'lede');
+  const paragraphs = [...html.matchAll(/<p class="catalog-lede">([\s\S]*?)<\/p>/gu)];
+  if (!paragraphs.length) throw new Error('Landing has no lede for the link preview');
+  const description = paragraphs
+    .map((paragraph) => textOf(paragraph[0], /<p class="catalog-lede">([\s\S]*?)<\/p>/u, 'lede'))
+    .join(' ');
   const tags = [
     ['property', 'og:type', 'website'],
     ['property', 'og:site_name', 'AI PDLC Learning'],

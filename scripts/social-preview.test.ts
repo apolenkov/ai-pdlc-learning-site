@@ -49,3 +49,12 @@ await test('the built landing carries the tags and ships a 1200x627 cover under 
   assert.equal(bytes.readUInt32BE(16), 1200);
   assert.equal(bytes.readUInt32BE(20), 627);
 });
+
+await test('the preview description joins every landing lede paragraph', () => {
+  const html = addSocialPreview(
+    '<head><title>A · B</title></head>' +
+      '<p class="catalog-lede">First <b>paragraph</b>.</p>' +
+      '<p class="catalog-lede">Second paragraph.</p>',
+  );
+  assert.match(html, /og:description" content="First paragraph\. Second paragraph\."/u);
+});

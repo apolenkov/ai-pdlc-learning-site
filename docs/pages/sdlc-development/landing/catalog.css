@@ -125,3 +125,6 @@ h1 {
   color: var(--catalog-muted);
   font-size: 1.07rem;
 }
+.catalog-hero__text .catalog-lede + .catalog-lede {
+  margin-top: 8px;
+}

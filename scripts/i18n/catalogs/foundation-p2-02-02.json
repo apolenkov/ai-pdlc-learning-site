@@ -19,14 +19,11 @@
   "Вернуться в main": "Return to main",
   "Версия": "Version",
   "Версия 1": "Version 1",
-  "Версия 1 · Учебный автор · 10.10.2026 (учебная дата)": "Version 1 · Practice Author · 10.10.2026 (practice date)",
   "Версия 2": "Version 2",
-  "Версия 2 · Учебный автор · 10.10.2026 (учебная дата)": "Version 2 · Practice Author · 10.10.2026 (practice date)",
   "Версия отправлена в main вашего проекта.": "The version has been pushed to main in your project.",
   "Версия сохранена на компьютере": "Version saved on your computer",
   "Ветка": "Branch",
   "Ветка — подвижная метка на записи истории: файлы не копируются.": "A branch is a movable label on a history entry: files are not copied.",
-  "Ветка → Merge Request → ревью": "Branch → Merge Request → review",
   "ветка для другой границы (шаг 6, нужна шагу 7) →": "branch for another boundary (step 6, needed for step 7) →",
   "Ветка и её записи видны в GitLab; дальше хватает git push": "The branch and its entries are visible in GitLab; from now on, git push is enough",
   "Ветка опубликована; новый пункт ещё не в main.": "The branch is published; the new item is not in main yet.",
@@ -88,5 +85,8 @@
   "Для одобрения и слияния MR в GitLab команда Git не нужна.": "No Git command is needed to approve and merge an MR in GitLab.",
   "Для ответа на замечание, закрытия нити и запроса повторного ревью в GitLab команда Git не нужна.": "No Git command is needed to reply to a comment, resolve a thread, or request another review in GitLab.",
   "Для правки текста в редакторе команда Git не нужна.": "No Git command is needed to edit text in the editor.",
-  "Для предпросмотра Markdown команда Git не нужна.": "No Git command is needed for the Markdown preview."
+  "Для предпросмотра Markdown команда Git не нужна.": "No Git command is needed for the Markdown preview.",
+  "Ветка → MR → ревью": "Branch → MR → review",
+  "Версия 1 · Учебный автор · 10.10.2026": "Version 1 · Practice Author · 10.10.2026",
+  "Версия 2 · Учебный автор · 10.10.2026": "Version 2 · Practice Author · 10.10.2026"
 }

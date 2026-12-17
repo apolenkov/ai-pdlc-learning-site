@@ -1,7 +1,13 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { findTranslation, normalizeTranslationText, type TranslationDictionary } from './core.ts';
+import {
+  attachHebrewPrefix,
+  findTranslation,
+  localizeHebrewText,
+  normalizeTranslationText,
+  type TranslationDictionary,
+} from './core.ts';
 
 export type Locale = string;
 export type { TranslationDictionary } from './core.ts';
@@ -17,7 +23,11 @@ const escapeAttribute = (value: string, quote: string): string => {
   return quote === '"' ? escaped.replace(/"/gu, '&quot;') : escaped.replace(/'/gu, '&#39;');
 };
 
-const translateAttribute = (attribute: string, dictionary: TranslationDictionary): string => {
+const translateAttribute = (
+  attribute: string,
+  dictionary: TranslationDictionary,
+  locale: string,
+): string => {
   const match = /^(\s*)([^\s=]+)(\s*=\s*)(["'])([\s\S]*?)\4(\s*)$/u.exec(attribute);
   if (!match) return attribute;
   const [, before = '', name = '', equals = '', quote = '"', value = '', after = ''] = match;
@@ -30,18 +40,28 @@ const translateAttribute = (attribute: string, dictionary: TranslationDictionary
     name.startsWith('aria-')
   ))
     return attribute;
-  const result = findTranslation(value, dictionary);
-  if (result === undefined) return attribute;
+  const found = findTranslation(value, dictionary);
+  if (found === undefined) {
+    if (locale !== 'he') return attribute;
+    const localized = localizeHebrewText(value);
+    if (localized === value) return attribute;
+    return before + name + equals + quote + localized + quote + after;
+  }
+  const result = locale === 'he' ? localizeHebrewText(found) : found;
   return before + name + equals + quote + escapeAttribute(result, quote) + quote + after;
 };
 
-const translateTagAttributes = (tag: string, dictionary: TranslationDictionary): string => {
+const translateTagAttributes = (
+  tag: string,
+  dictionary: TranslationDictionary,
+  locale: string,
+): string => {
   const match = /^(<\/?[A-Za-z][^\s/>]*)([\s\S]*?)(\/?>)$/u.exec(tag);
   if (!match) return tag;
   const [, open = '', attributes = '', close = ''] = match;
   const result = attributes.replace(
     /\s+[^\s=/>]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gu,
-    (attribute) => translateAttribute(attribute, dictionary),
+    (attribute) => translateAttribute(attribute, dictionary, locale),
   );
   return open + result + close;
 };
@@ -50,6 +70,9 @@ type HtmlTranslationState = {
   protectedDepth: number;
   translatablePreDepth: number;
   translatableInlineDepth: number;
+  svgDepth: number;
+  svgTextDepth: number;
+  locale: string;
 };
 
 const translateTextToken = (
@@ -58,8 +81,10 @@ const translateTextToken = (
   state: HtmlTranslationState,
 ): string => {
   if (state.protectedDepth > 0) return token;
-  const result = findTranslation(token, dictionary);
-  if (result === undefined) return token;
+  const found = findTranslation(token, dictionary);
+  if (found === undefined)
+    return state.locale === 'he' ? localizeHebrewText(token, state.svgTextDepth > 0) : token;
+  const result = state.locale === 'he' ? localizeHebrewText(found, state.svgTextDepth > 0) : found;
   const leading = /^\s*/u.exec(token)?.[0] ?? '';
   const trailing = /\s*$/u.exec(token)?.[0] ?? '';
   return leading + escapeText(result) + trailing;
@@ -96,13 +121,20 @@ const translateTagToken = (
 ): string => {
   const name = /^<\/?([A-Za-z][\w:-]*)/u.exec(token)?.[1]?.toLowerCase();
   if (!name) return token;
-  if (/^<\//u.test(token)) return closeProtectedTag(name, token, state);
+  if (/^<\//u.test(token)) {
+    if (name === 'text' && state.svgTextDepth > 0) state.svgTextDepth -= 1;
+    if (name === 'svg' && state.svgDepth > 0) state.svgDepth -= 1;
+    return closeProtectedTag(name, token, state);
+  }
+  const selfClosing = /\/>\s*$/u.test(token);
+  if (name === 'svg' && !selfClosing) state.svgDepth += 1;
+  else if (name === 'text' && state.svgDepth > 0 && !selfClosing) state.svgTextDepth += 1;
   if (PROTECTED_ELEMENTS.has(name)) return openProtectedTag(name, token, state);
   return state.protectedDepth > 0 &&
     state.translatablePreDepth === 0 &&
     state.translatableInlineDepth === 0
     ? token
-    : translateTagAttributes(token, dictionary);
+    : translateTagAttributes(token, dictionary, state.locale);
 };
 
 const translateHtmlToken = (
@@ -129,8 +161,16 @@ export const translateHtml = (
     (whole, opening: string, body: string, closing: string) => {
       const code = /^(<code\b[^>]*>)([\s\S]*?)(<\/code\s*>)$/iu.exec(body);
       const sourceText = code?.[2] ?? body;
-      const targetText = findTranslation(sourceText, dictionary);
-      if (targetText === undefined || targetText === sourceText) return whole;
+      const found = findTranslation(sourceText, dictionary);
+      if (found === undefined) {
+        if (locale !== 'he') return whole;
+        const localizedBody = body.replace(/<!--[\s\S]*?-->|<![^>]*>|<[^>]*>|[^<]+/gu, (token) =>
+          token.startsWith('<') ? token : localizeHebrewText(token),
+        );
+        return localizedBody === body ? whole : `${opening}${localizedBody}${closing}`;
+      }
+      const targetText = locale === 'he' ? localizeHebrewText(found) : found;
+      if (targetText === sourceText) return whole;
       const translatedBody = code
         ? `${code[1]}${escapeText(targetText)}${code[3]}`
         : escapeText(targetText);
@@ -142,10 +182,23 @@ export const translateHtml = (
     protectedDepth: 0,
     translatablePreDepth: 0,
     translatableInlineDepth: 0,
+    svgDepth: 0,
+    svgTextDepth: 0,
+    locale,
   };
-  return translatedMarkedPre.replace(/<!--[\s\S]*?-->|<![^>]*>|<[^>]*>|[^<]+/gu, (token) =>
-    translateHtmlToken(token, dictionary, state),
-  );
+  const tokens = translatedMarkedPre.match(/<!--[\s\S]*?-->|<![^>]*>|<[^>]*>|[^<]+/gu) ?? [];
+  return tokens
+    .map((token, index) => {
+      const result = translateHtmlToken(token, dictionary, state);
+      const next = tokens[index + 1] ?? '';
+      return locale === 'he' &&
+        !token.startsWith('<') &&
+        state.protectedDepth === 0 &&
+        /^<code\b/iu.test(next)
+        ? attachHebrewPrefix(result)
+        : result;
+    })
+    .join('');
 };
 
 /** Load and combine checked-in page dictionaries. */

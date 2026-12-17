@@ -1,5 +1,7 @@
 export {
+  attachHebrewPrefix,
   findTranslation,
+  localizeHebrewText,
   normalizeTranslationText,
   translateTree,
 } from '../../docs/pages/sdlc-development/i18n/core.ts';
