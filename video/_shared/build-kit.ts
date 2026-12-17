@@ -7,8 +7,8 @@
 // video/_shared/kit/targets/films.json: "<film>": { "variant": "B" }; with no line, variant A = the reference.
 // Generated copies are not kept in Git: `npm run video:prepare` lays them out.
 // Variants are line-by-line patches over the reference in video/_shared/kit/variants/<variant>.json, so that
-// every published copy reproduces byte for byte. Policy and lanes — video/_shared/KIT.md
-// and video/_shared/kit/targets/PLAN.md; the inventory of 30 copies — video/_shared/kit/targets/INVENTORY.md.
+// every published copy reproduces byte for byte. Policy and lanes — video/_shared/KIT.md;
+// the inventory of 30 copies — video/_shared/kit/targets/INVENTORY.md.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';

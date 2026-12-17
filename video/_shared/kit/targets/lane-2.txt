@@ -1,4 +1,4 @@
-# Полоса 2: назначение и действия — video/_shared/kit/targets/PLAN.md.
+# Полоса 2: политика и сборка — video/_shared/KIT.md.
 # Копии = эталон e82edd4b (вариант A): перевод на порождаемые без изменения вида.
 block-map
 et-film-long

@@ -1,3 +1,0 @@
-- [x] Generate bounded sources for both reference pages from the catalog.
-- [x] Verify reproducibility, the byte budget, and the published HTML.
-- [x] Compare site manifests and run the course checks.

@@ -15,7 +15,7 @@ every pull request and `pr-title` checks its title.
 The [review rules](../REVIEW.md) ask for a reviewer separate from the author of the change, in a fresh context, and for
 a model from another family when a model wrote the change. GitHub holds no review or comment on the merged
 pull requests, so it does not show who reviewed what. Some change records list a review as a task, for example Codex in
-[landing-route-film](../openspec/changes/archive/2026-11-23-landing-route-film/tasks.md).
+[landing-route-film](https://github.com/apolenkov/ai-pdlc-learning-site/blob/c1c7391/openspec/changes/archive/2026-11-23-landing-route-film/tasks.md).
 
 Decisions are recorded in [docs/decisions/](decisions/). Three changed the direction of the project:
 
