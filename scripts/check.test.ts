@@ -299,8 +299,8 @@ describe("online pages and GitHub links", () => {
     await expectUrlProblem("https://github.com/o/r/blob/dev/docs/x.md", /HTTP 404/);
     await expectUrlOk("https://github.com/o/r/actions/workflows/check.yml/badge.svg?branch=main");
     await expectUrlProblem(
-      "https://github.com/o/r/actions/workflows/chek.yml",
-      /no \.github\/workflows\/chek\.yml/,
+      "https://github.com/o/r/actions/workflows/missing.yml",
+      /no \.github\/workflows\/missing\.yml/,
     );
     await assert.rejects(
       checkUrl("https://github.com/o/missing/security/advisories/new", site, net),

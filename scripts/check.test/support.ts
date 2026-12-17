@@ -20,6 +20,10 @@ import {
 // breaks one spot in an in-memory copy of it.
 export const repo = localRepo(join(import.meta.dirname, "../.."));
 const SLUG = "apolenkov/ai-pdlc-learning-stage-2";
+const FULL_SHA_LENGTH = 40;
+const HTTP_OK = 200;
+const HTTP_NOT_FOUND = 404;
+const OPEN_QUESTIONS_NONE = "Для данного упражнения открытых вопросов нет.";
 
 export const changed = (
   edits: Record<string, (text: string) => string>,
@@ -99,14 +103,11 @@ export const baselineStateEdits: Record<string, (text: string) => string>[] = [
   },
   {
     [SPEC]: (text) =>
-      text.replace(
-        /Что делать с предыдущим успешным результатом[^\n]*/,
-        "Для данного упражнения открытых вопросов нет.",
-      ),
+      text.replace(/Что делать с предыдущим успешным результатом[^\n]*/, OPEN_QUESTIONS_NONE),
   },
   {
     "transfer.md": (text) =>
-      text.replace("<40 символов из git rev-parse origin/main>", "a".repeat(40)),
+      text.replace("<40 символов из git rev-parse origin/main>", "a".repeat(FULL_SHA_LENGTH)),
   },
 ];
 
@@ -139,7 +140,7 @@ export const resetRows = [
   ),
   row("Повторный сброс", "Нажать «Сбросить» дважды подряд", resetState),
 ] as const;
-const closed = "\n\nДля данного упражнения открытых вопросов нет.";
+const closed = "\n\n" + OPEN_QUESTIONS_NONE;
 export const rule =
   "### ПРАВИЛА\n\nДействие «Сбросить» возвращает сумму к 3 000 000 ₽, ставку к 16%, срок к 240 месяцам. Сброс не запускает расчёт автоматически.\n\n### СЦЕНАРИИ\n\n";
 export const step1Md = table([...baseRows, step1Row]) + closed;
@@ -190,11 +191,7 @@ export const referenceCases: [string, string, RegExp][] = [
     step2Md(resetRows, rule.replace("Сброс не запускает расчёт автоматически.", "")),
     /does not calculate is missing/,
   ],
-  [
-    step1Md.replace("Для данного упражнения открытых вопросов нет.", ""),
-    step2Md(),
-    /step 1 reference: the open question/,
-  ],
+  [step1Md.replace(OPEN_QUESTIONS_NONE, ""), step2Md(), /step 1 reference: the open question/],
 ];
 
 const pages: Record<string, string> = {
@@ -202,15 +199,18 @@ const pages: Record<string, string> = {
   "https://course.test/ru/a.html": '<h2 id="jira">Jira</h2>',
 };
 const branches = new Map([
-  ["course/example/one", "1".repeat(40)],
-  ["course/example/two", "2".repeat(40)],
+  ["course/example/one", "1".repeat(FULL_SHA_LENGTH)],
+  ["course/example/two", "2".repeat(FULL_SHA_LENGTH)],
 ]);
 const netGet = (url: string): Promise<{ status: number; body: string }> => {
   if (url.startsWith("https://raw.githubusercontent.com/o/r/"))
-    return Promise.resolve({ status: url.includes("/main/") ? 200 : 404, body: "" });
+    return Promise.resolve({
+      status: url.includes("/main/") ? HTTP_OK : HTTP_NOT_FOUND,
+      body: "",
+    });
   const page = pages[url];
   return Promise.resolve(
-    page === undefined ? { status: 404, body: "" } : { status: 200, body: page },
+    page === undefined ? { status: HTTP_NOT_FOUND, body: "" } : { status: HTTP_OK, body: page },
   );
 };
 const netHeads = (repoUrl: string, wanted: string[]): Promise<Map<string, string>> => {

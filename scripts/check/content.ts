@@ -60,13 +60,18 @@ const baselineStateProblems = (repo: Repo): string[] => {
 const hasPhrase = (repo: Repo, file: string, phrase: string): boolean =>
   flat(repo.read(file)).toLowerCase().includes(flat(phrase).toLowerCase());
 
+const README_FILE = "README.md";
+const REQUEST_FILE = "review/request.md";
+const PULL_REQUEST_TEMPLATE = ".github/pull_request_template.md";
+const AI_REQUEST_FILE = "ai/request.md";
+
 const RESET_FILES = [
-  "README.md",
+  README_FILE,
   "request-and-answers.md",
   "examples/clear-calculation-result.md",
-  "review/request.md",
-  ".github/pull_request_template.md",
-  "ai/request.md",
+  REQUEST_FILE,
+  PULL_REQUEST_TEMPLATE,
+  AI_REQUEST_FILE,
 ];
 
 const missingResetValues = (repo: Repo, file: string, reset: string[]): string[] =>
@@ -78,7 +83,9 @@ const resetValueProblems = (repo: Repo, rows: Row[]): string[] => {
   const reset = resetValues(rows);
   const values = RESET_FILES.flatMap((file) => missingResetValues(repo, file, reset));
   const scenarios = RESET_SCENARIOS.flatMap(([name]) =>
-    hasPhrase(repo, "README.md", name) ? [] : [`README.md: reset scenario «${name}» is not named`],
+    hasPhrase(repo, README_FILE, name)
+      ? []
+      : [`${README_FILE}: reset scenario «${name}» is not named`],
   );
   return [...values, ...scenarios];
 };
@@ -86,11 +93,11 @@ const resetValueProblems = (repo: Repo, rows: Row[]): string[] => {
 const REPEAT_RESET =
   "Повторный сброс не меняет состояние, не запускает расчёт и не показывает ошибку";
 const REPEAT_FILES = [
-  "README.md",
+  README_FILE,
   "AGENTS.md",
-  "review/request.md",
-  ".github/pull_request_template.md",
-  "ai/request.md",
+  REQUEST_FILE,
+  PULL_REQUEST_TEMPLATE,
+  AI_REQUEST_FILE,
 ];
 
 const repeatResetProblems = (repo: Repo): string[] =>
@@ -108,17 +115,17 @@ const scenarioCountChecks = (): [file: string, phrase: string][] => {
   const reset = numberWord(RESET_SCENARIOS.length);
   const all = numberWord(step2);
   return [
-    ["README.md", `${base} исходных сценария`],
-    ["README.md", `${first} сценариев шага 1`],
+    [README_FILE, `${base} исходных сценария`],
+    [README_FILE, `${first} сценариев шага 1`],
     ["transfer.md", `ровно ${first} сценариев`],
-    ["review/request.md", `${first} сценариев шага 1`],
-    [".github/pull_request_template.md", `${first} сценариев шага 1`],
-    ["review/request.md", `${reset} новых сценария`],
+    [REQUEST_FILE, `${first} сценариев шага 1`],
+    [PULL_REQUEST_TEMPLATE, `${first} сценариев шага 1`],
+    [REQUEST_FILE, `${reset} новых сценария`],
     ["AGENTS.md", `${reset} сценария сброса`],
-    ["README.md", `${all} сценариев`],
-    ["review/request.md", `${all} сценариев`],
-    [".github/pull_request_template.md", `${all} сценариев`],
-    ["ai/request.md", `${all} сценариев`],
+    [README_FILE, `${all} сценариев`],
+    [REQUEST_FILE, `${all} сценариев`],
+    [PULL_REQUEST_TEMPLATE, `${all} сценариев`],
+    [AI_REQUEST_FILE, `${all} сценариев`],
   ];
 };
 
@@ -128,7 +135,7 @@ const scenarioCountProblems = (repo: Repo): string[] =>
     .map(([file, phrase]) => `${file}: «${phrase}» is missing`);
 
 const APPROVAL = /одобрени[ея] не заменя|не заменяет человеческое одобрение/i;
-const APPROVAL_FILES = ["README.md", "AGENTS.md", "review/request.md", "ai/request.md"];
+const APPROVAL_FILES = [README_FILE, "AGENTS.md", REQUEST_FILE, AI_REQUEST_FILE];
 
 const humanApprovalProblems = (repo: Repo): string[] =>
   APPROVAL_FILES.filter((file) => !APPROVAL.test(flat(repo.read(file)))).map(

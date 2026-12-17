@@ -4,6 +4,8 @@ import { flat } from "./markdown.ts";
 import type { Row } from "./types.ts";
 
 export const SPEC = "specification.md";
+const PERCENT = 100;
+const MONTHS_PER_YEAR = 12;
 
 /** The scenarios a late starter receives on `main`, in order. */
 export const BASELINE_NAMES = [
@@ -53,7 +55,7 @@ export function plainInput(
  */
 export function annuityPayment(amount: number, yearlyRatePct: number, months: number): number {
   if (yearlyRatePct === 0) return Math.round(amount / months);
-  const r = yearlyRatePct / 100 / 12;
+  const r = yearlyRatePct / PERCENT / MONTHS_PER_YEAR;
   return Math.round((amount * r) / (1 - (1 + r) ** -months));
 }
 

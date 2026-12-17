@@ -11,6 +11,15 @@ import type { Net, Repo, Report } from "./types.ts";
 
 const run = promisify(execFile);
 
+const HTTP_OK = 200;
+const HTTP_TOO_MANY_REQUESTS = 429;
+const HTTP_SERVER_ERROR = 500;
+const REQUEST_TIMEOUT_MS = 20_000;
+const MAX_RETRY_ATTEMPTS = 3;
+const RETRY_DELAY_MS = 2_000;
+const FAILED_REQUEST_RETRY_DELAY_MS = 3_000;
+const MAX_REDIRECT_HOPS = 3;
+
 interface NetResponse {
   readonly status: number;
   readonly body: string;
@@ -22,22 +31,26 @@ const delay = (ms: number): Promise<void> =>
   });
 
 const getResponse = async (url: string): Promise<NetResponse> => {
-  const response = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(20_000) });
+  const response = await fetch(url, {
+    redirect: "follow",
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  });
   const body = await response.text();
   return { status: response.status, body };
 };
 
-const retryableStatus = (status: number): boolean => status === 429 || status >= 500;
+const retryableStatus = (status: number): boolean =>
+  status === HTTP_TOO_MANY_REQUESTS || status >= HTTP_SERVER_ERROR;
 
 const getWithRetry = async (url: string, attempt: number): Promise<NetResponse> => {
   try {
     const response = await getResponse(url);
-    if (retryableStatus(response.status) && attempt < 3)
+    if (retryableStatus(response.status) && attempt < MAX_RETRY_ATTEMPTS)
       throw new Error(`HTTP ${String(response.status)}`);
     return response;
   } catch (error) {
-    if (attempt >= 3) return { status: 0, body: String(error) };
-    await delay(2_000 * attempt);
+    if (attempt >= MAX_RETRY_ATTEMPTS) return { status: 0, body: String(error) };
+    await delay(RETRY_DELAY_MS * attempt);
     return getWithRetry(url, attempt + 1);
   }
 };
@@ -57,7 +70,7 @@ export const realNet: Net = {
     const stdout = await run("git", args, options).then(
       (result) => result.stdout,
       async () => {
-        await delay(3_000);
+        await delay(FAILED_REQUEST_RETRY_DELAY_MS);
         return (await run("git", args, options)).stdout;
       },
     );
@@ -104,7 +117,7 @@ const blobProblem = async (link: GitHubLink, net: Net): Promise<string | undefin
   const { status } = await net.get(
     `https://raw.githubusercontent.com/${link.owner}/${link.name}/${link.rest}`,
   );
-  return status === 200 ? undefined : `${link.url}: HTTP ${String(status)}`;
+  return status === HTTP_OK ? undefined : `${link.url}: HTTP ${String(status)}`;
 };
 
 const isOwnWorkflowLink = (link: GitHubLink, repo: Repo): boolean =>
@@ -147,7 +160,7 @@ const followRedirects = async (
   redirect: RedirectState,
 ): Promise<NetResponse> => {
   const next =
-    redirect.state.status === 200 && redirect.hops < 3
+    redirect.state.status === HTTP_OK && redirect.hops < MAX_REDIRECT_HOPS
       ? META_REFRESH.exec(redirect.state.body)?.[1]
       : undefined;
   if (next === undefined) return redirect.state;
@@ -159,7 +172,7 @@ const followRedirects = async (
 const pageProblem = async (context: PageCheck): Promise<string | undefined> => {
   const initial = await context.net.get(context.page);
   const state = await followRedirects(context, { at: context.page, state: initial, hops: 0 });
-  if (state.status !== 200) return `${context.url}: HTTP ${String(state.status)}`;
+  if (state.status !== HTTP_OK) return `${context.url}: HTTP ${String(state.status)}`;
   const { fragment } = context;
   if (fragment === undefined || fragment === "") return undefined;
   const marker = `id=["']${escapeRegExp(decode(fragment) ?? fragment)}["']`;
@@ -242,7 +255,7 @@ const referenceFileProblems = async (
     net.get(raw(link.baseSha)),
     net.get(raw(link.headSha)),
   ]);
-  if (step1.status !== 200 || step2.status !== 200)
+  if (step1.status !== HTTP_OK || step2.status !== HTTP_OK)
     return [
       `${link.owner}/${link.name} ${link.range}: HTTP ${String(step1.status)} / ${String(step2.status)}`,
     ];

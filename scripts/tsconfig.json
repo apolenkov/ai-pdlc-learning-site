@@ -16,6 +16,10 @@
     "exactOptionalPropertyTypes": true,
     "noImplicitOverride": true,
     "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "noUncheckedSideEffectImports": true,
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false,
     "noEmit": true,
     // Exception: dependency .d.ts files are not ours to fix; eslint-plugin-project-structure
     // imports @typescript-eslint/utils/dist/ts-eslint, which NodeNext cannot resolve in its d.ts.
