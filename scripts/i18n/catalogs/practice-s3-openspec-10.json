@@ -20,7 +20,7 @@
   "Сверьте полный идентификатор с последним рассмотренным коммитом MR. При расхождении локальную версию не выдавайте за принятую.": "Compare the full identifier with the last reviewed MR commit. If they differ, do not present the local version as the accepted one.",
   "Сверяет все сценарии.": "Verifies all scenarios.",
   "Сверяет с замыслом.": "Checks against the intent.",
-  "Сверяет требования и план.": "Cross-checks the requirements and the plan.",
+  "Сверяет требования и план.": "Checks requirements and plan.",
   "Своя ветка наследует принятую версию шага 2 курса. Работа с веткой —": "Your own branch inherits the accepted version from course step 2. Working with the branch —",
   "Своя ветка шага 3": "Your step 3 branch",
   "Связи с системами": "System connections",
