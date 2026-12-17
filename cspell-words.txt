@@ -1,0 +1,10 @@
+apolenkov
+hmr
+openspec
+opsx
+pdlc
+pmt
+reinitialise
+scp
+sdd
+unawaited

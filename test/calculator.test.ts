@@ -68,45 +68,56 @@ describe("calculateLoan: эталоны", () => {
 
 describe("calculateLoan: свойства", () => {
   it("платёж отличается от точного не больше чем на полрубля", () => {
-    fc.assert(
-      fc.property(realisticLoan, (input) => {
-        const exact = naivePayment(input);
-        const { monthlyPayment } = calculateLoan(input);
-        return Math.abs(monthlyPayment - exact) <= 0.5 + exact * naivePaymentError(input);
-      }),
-      // The oracle is off by 0.003 ₽ here: without its own error in the bound the check fails.
-      { examples: [[{ principal: 974_699_914, annualRate: 0.03, months: 1 }]] },
-    );
+    assert.doesNotThrow(() => {
+      fc.assert(
+        fc.property(realisticLoan, (input) => {
+          const exact = naivePayment(input);
+          const { monthlyPayment } = calculateLoan(input);
+          return Math.abs(monthlyPayment - exact) <= 0.5 + exact * naivePaymentError(input);
+        }),
+        // The oracle is off by 0.003 ₽ here: without its own error in the bound the check fails.
+        { examples: [[{ principal: 974_699_914, annualRate: 0.03, months: 1 }]] },
+      );
+    });
   });
 
   it("платёж не убывает с ростом ставки", () => {
-    fc.assert(
-      fc.property(realisticLoan, fc.integer({ min: 1, max: 1_000 }), (input, extraHundredths) => {
-        const higher = { ...input, annualRate: input.annualRate + extraHundredths / 100 };
-        return calculateLoan(higher).monthlyPayment >= calculateLoan(input).monthlyPayment;
-      }),
-    );
+    assert.doesNotThrow(() => {
+      fc.assert(
+        fc.property(realisticLoan, fc.integer({ min: 1, max: 1_000 }), (input, extraHundredths) => {
+          const higher = { ...input, annualRate: input.annualRate + extraHundredths / 100 };
+          return calculateLoan(higher).monthlyPayment >= calculateLoan(input).monthlyPayment;
+        }),
+      );
+    });
   });
 });
 
 describe("calculateLoan: свойства", () => {
   it("результаты — целые рубли, итог равен платежу за весь срок", () => {
-    fc.assert(
-      fc.property(realisticLoan, (input) => {
-        const result = calculateLoan(input);
-        return (
-          Object.values(result).every(Number.isSafeInteger) &&
-          result.totalPayment === result.monthlyPayment * input.months &&
-          result.overpayment === result.totalPayment - input.principal
-        );
-      }),
-    );
+    assert.doesNotThrow(() => {
+      fc.assert(
+        fc.property(realisticLoan, (input) => {
+          const result = calculateLoan(input);
+          return (
+            Object.values(result).every(Number.isSafeInteger) &&
+            result.totalPayment === result.monthlyPayment * input.months &&
+            result.overpayment === result.totalPayment - input.principal
+          );
+        }),
+      );
+    });
   });
 
   it("округление сдвигает переплату не больше чем на полрубля за месяц", () => {
-    fc.assert(
-      fc.property(realisticLoan, (input) => calculateLoan(input).overpayment >= -input.months / 2),
-    );
+    assert.doesNotThrow(() => {
+      fc.assert(
+        fc.property(
+          realisticLoan,
+          (input) => calculateLoan(input).overpayment >= -input.months / 2,
+        ),
+      );
+    });
   });
 });
 
@@ -121,15 +132,17 @@ describe("calculateLoan: свойства", () => {
         fc.double({ min: 1, noNaN: true, noDefaultInfinity: true }).map(Math.trunc),
       ),
     });
-    fc.assert(
-      fc.property(anyValidLoan, (input) => {
-        try {
-          return Object.values(calculateLoan(input)).every(Number.isSafeInteger);
-        } catch (error) {
-          return error instanceof Error && error.message.includes("Результат слишком велик");
-        }
-      }),
-    );
+    assert.doesNotThrow(() => {
+      fc.assert(
+        fc.property(anyValidLoan, (input) => {
+          try {
+            return Object.values(calculateLoan(input)).every(Number.isSafeInteger);
+          } catch (error) {
+            return error instanceof Error && error.message.includes("Результат слишком велик");
+          }
+        }),
+      );
+    });
   });
 });
 
