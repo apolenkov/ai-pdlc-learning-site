@@ -10,7 +10,7 @@ export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
     ],
     [
       'SemVer',
-      'формат версии MAJOR.MINOR.PATCH: совместимые исправления, новые возможности и несовместимые изменения',
+      'формат версии MAJOR.MINOR.PATCH: MAJOR — несовместимые изменения, MINOR — новые возможности с сохранением совместимости, PATCH — исправления с сохранением совместимости',
     ],
     [
       'annotated tag',

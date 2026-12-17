@@ -243,7 +243,8 @@ await test('maturity maps label nearby practice honestly and name stages without
   );
   assert.doesNotMatch(
     page('release-maturity-map.html'),
-    /stage-maturity__note|guides\/p4-metarepository\.html/u,
+    /stage-maturity__note|guides\/(?:s3-openspec|d1-delivery|p4-metarepository)\.html/u,
+    'release-maturity-map.html: no misleading practice link',
   );
   assert.doesNotMatch(
     page('observation-maturity-map.html'),

@@ -11,74 +11,42 @@ export const exampleQuestion =
   'Вопрос примера: какие поля записи доказывают, что выпуск прошёл, а способ вернуться проверен до выпуска?';
 export const learningEnvironment =
   'Учебный пример: события вымышлены. Настоящей среды выпуска у учебного примера нет; учебная среда — ';
-const exampleSeparation =
-  'Шаблон и задание разбирают другой выпуск — с отклонением после выпуска; в свой файл строки примера не переносите.';
-const templateSeparation =
-  'Схема и пример разбирают другой выпуск — прошедший без отклонений; в свой файл их строки не переносите.';
+export const exampleCommit = '7c2e9a4b1d3f5e6a8c0b2d4f6a8c0e1b3d5f7a9c';
 
-const assertReleaseLines = (content: string, template: boolean): void => {
-  assert.match(content, /^# Release: limit-credit-amount$/mu, 'release record title');
-  assert.ok(content.includes(learningEnvironment), 'learning environment is named explicitly');
-  assert.ok(
-    content.includes(expectedFromRequirement),
-    'decision basis comes from the accepted requirement',
-  );
-  assert.match(
-    content,
-    template
-      ? /^Версия: <версия по SemVer: MAJOR\.MINOR\.PATCH>\.$/mu
-      : /^Версия: 1\.4\.0 по SemVer \(MAJOR\.MINOR\.PATCH\)\.$/mu,
-    'version follows SemVer',
-  );
-  assert.match(
-    content,
-    template ? /^Коммит: <полный SHA из git rev-parse HEAD>\.$/mu : /^Коммит: [0-9a-f]{40}\.$/mu,
-    'full commit SHA is recorded',
-  );
-  assert.match(
-    content,
-    template ? /^Среда: <учебная среда словами>\.$/mu : /^Среда: учебная — .+\.$/mu,
-    'environment is named in words',
-  );
-  assert.match(
-    content,
-    /^До выпуска: \[verification\.md\]\(verification\.md\) — .+\.$/mu,
-    'pre-release checks link to verification.md in the same folder',
-  );
-  assert.match(content, /^После выпуска: .+\.$/mu, 'post-release check is recorded');
-  assert.match(
-    content,
-    /^Черновик записи: ИИ по вашим фактам и шаблону\.$/mu,
-    'AI draft is named separately',
-  );
-  assert.match(content, /^Решение принял: .+\.$/mu, 'human decision owner is named');
-  assert.match(
-    content,
-    template
-      ? /^Условие возврата: <наблюдаемое отклонение, при котором возвращаемся>\.$/mu
-      : /^Условие возврата: если после выпуска .+\.$/mu,
-    'return condition is observable',
-  );
-  assert.match(
-    content,
-    template
-      ? /^Способ вернуться проверен до выпуска: git tag -a v<версия> -m "limit-credit-amount <версия>"; во временной копии git revert --no-edit <полный SHA>; npm run check и npm run dev — <что увидели>\.$/mu
-      : /^Способ вернуться проверен до выпуска: git tag -a v1\.4\.0 -m "limit-credit-amount 1\.4\.0"; во временной копии git revert --no-edit [0-9a-f]{40}; npm run check и npm run dev .+\.$/mu,
-    'return method is tested before release with tag, revert, build and run',
-  );
-  assert.match(
-    content,
-    template
-      ? /^Решение: <выпустить \| ограничить \| остановить>\.$/mu
-      : /^Решение: выпустить\.$/mu,
-    'decision is one of release, limit or stop',
-  );
-};
+const selfCheckPatterns = [
+  /^В release\.md записаны версия по SemVer, полный SHA этого выпуска и среда словами\?$/u,
+  /^Ссылка на свой verification\.md из урока 05 ведёт в той же папке, а проверки до выпуска привязаны к коммиту\?$/u,
+  /^Условие возврата — наблюдаемое отклонение, а способ вернуться \(git tag, git revert, npm run check, npm run dev\) проверен до выпуска и записан\?$/u,
+  /^Записаны проверка после выпуска, основание из принятого требования и решение продолжить выпуск или остановить и вернуться; его принял человек\?$/u,
+  /^Учебная среда названа словами, а настоящая среда выпуска и вымышленные события — как учебные\?$/u,
+] as const;
+
+const templatePlaceholders = [
+  /^Учебный пример: события вымышлены\. Настоящей среды выпуска у учебного примера нет; учебная среда — <название учебной среды словами>\.$/mu,
+  /^Основание решения: <какое принятое требование обосновывает решение>\.$/mu,
+  /^Версия: <версия по SemVer: MAJOR\.MINOR\.PATCH>\.$/mu,
+  /^Коммит: <полный SHA из git rev-parse HEAD>\.$/mu,
+  /^Среда: <учебная среда словами>\.$/mu,
+  /^До выпуска: \[verification\.md\]\(verification\.md\) — <какие проверки пройдены на этом коммите>\.$/mu,
+  /^После выпуска: <что проверено в учебной среде после выпуска и какой результат>\.$/mu,
+  /^Черновик записи: <кто готовил черновик и по каким фактам; или «без черновика»>\.$/mu,
+  /^Решение принял: <человек: роль и имя>\.$/mu,
+  /^Условие возврата: <наблюдаемое отклонение, при котором возвращаемся>\.$/mu,
+  /^Способ вернуться проверен до выпуска: <команды и что они показали>\.$/mu,
+  /^Решение: <продолжить выпуск \| остановить и вернуться>\.$/mu,
+] as const;
 
 const assertExample = (content: string): void => {
-  assertReleaseLines(content, false);
+  assert.match(content, /^# Release: limit-credit-amount$/mu, 'release example title');
+  assert.ok(
+    content.includes(learningEnvironment),
+    'example names the learning environment explicitly',
+  );
+  assert.ok(
+    content.includes(expectedFromRequirement),
+    'example basis comes from the accepted requirement',
+  );
   assert.ok(content.includes(exampleQuestion), 'example names its own question');
-  assert.ok(content.includes(exampleSeparation), 'example keeps the task apart');
   assert.match(
     content,
     /^Предмет примера: выпуск limit-credit-amount, проверка после выпуска прошла без отклонений\.$/mu,
@@ -86,34 +54,212 @@ const assertExample = (content: string): void => {
   );
   assert.match(
     content,
-    /^Решение принял: владелец продукта «Кредитный калькулятор»\.$/mu,
-    'a person owns the release decision',
+    /^Версия: 1\.4\.0 по SemVer \(MAJOR\.MINOR\.PATCH\)\.$/mu,
+    'example uses SemVer',
   );
   assert.match(
     content,
-    /^После выпуска: в учебной среде 10 000 и 100 000 000 ₽ считаются, 9 999 и 100 000 001 ₽ дают ошибку и «—», очистка результатов работает; отклонений нет\.$/mu,
-    'post-release check passed in the learning environment',
+    new RegExp(`^Коммит: ${exampleCommit}\\.$`, 'mu'),
+    'example records a full commit SHA',
+  );
+  assert.match(content, /^Среда: учебная — .+\.$/mu, 'example environment is named in words');
+  assert.match(
+    content,
+    /^До выпуска: \[verification\.md\]\(verification\.md\) — .+\.$/mu,
+    'example pre-release checks link to verification.md in the same folder',
+  );
+  assert.match(
+    content,
+    /^После выпуска: в учебной среде .+\.$/mu,
+    'example records the post-release check',
+  );
+  assert.match(content, /^Черновик записи: .+\.$/mu, 'example names the draft');
+  assert.match(
+    content,
+    /^Решение принял: владелец продукта «Кредитный калькулятор»\.$/mu,
+    'a person owns the example decision',
+  );
+  assert.match(
+    content,
+    /^Условие возврата: если после выпуска .+\.$/mu,
+    'example return condition is observable',
+  );
+  assert.match(
+    content,
+    new RegExp(
+      `^Способ вернуться проверен до выпуска: git tag -a v1\\.4\\.0 -m "limit-credit-amount 1\\.4\\.0"; во временной копии git revert --no-edit ${exampleCommit}; npm run check и npm run dev .+\\.$`,
+      'mu',
+    ),
+    'example return method is tested before release',
+  );
+  assert.match(
+    content,
+    /^Решение: продолжить выпуск\.$/mu,
+    'example records one of the two decisions',
   );
 };
 
 const assertTemplate = (content: string): void => {
-  assertReleaseLines(content, true);
-  assert.ok(content.includes(taskQuestion), 'template names the task question');
-  assert.ok(content.includes(templateSeparation), 'template keeps the example apart');
-  assert.match(
-    content,
-    /^Предмет задания: выпуск limit-credit-amount, проверка после выпуска нашла отклонение\.$/mu,
-    'template names the deviation release',
+  assert.match(content, /^# Release: limit-credit-amount$/mu, 'release template title');
+  assert.ok(
+    content.includes(learningEnvironment),
+    'template names the learning environment explicitly',
   );
-  assert.match(
+  assert.ok(content.includes(taskQuestion), 'template names the task question');
+  for (const placeholder of templatePlaceholders)
+    assert.match(content, placeholder, `template keeps placeholder ${placeholder}`);
+  assert.doesNotMatch(
     content,
-    /^Решение принял: <человек: роль и имя>\.$/mu,
-    'template leaves the human decision owner as a placeholder',
+    /Предмет задания|проверка после выпуска (?:нашла|нашли) отклонение|границы суммы|Схема и пример/iu,
+    'template does not hint the answer or repeat the example',
   );
   assert.doesNotMatch(
     content,
-    /^Решение: (?:выпустить|ограничить|остановить)\.$/mu,
-    'the template does not contain a ready task decision',
+    /принятое требование, а не|ИИ по (?:вашим|фактам)|git tag|git revert|npm run check|npm run dev|1\.4\.0|7c2e9a4/u,
+    'template has no ready basis, draft, return commands or example values',
+  );
+  assert.doesNotMatch(
+    content,
+    /^Решение: (?:продолжить выпуск|остановить и вернуться)\.$/mu,
+    'template does not contain a ready task decision',
+  );
+  assert.ok(
+    (content.match(/<[^>\n]+>/gu) ?? []).length >= 10,
+    'template keeps its fill-in fields as placeholders',
+  );
+};
+
+const assertSelfCheckList = (guide: GuideShape): void => {
+  assert.equal(guide.check.length, selfCheckPatterns.length, 'self-check has five items');
+  selfCheckPatterns.forEach((pattern, index) =>
+    assert.match(guide.check[index]!, pattern, `self-check item ${index + 1}`),
+  );
+};
+
+const assertSelfCheckFields = (example: string, template: string, actions: string): void => {
+  for (const content of [example, template]) {
+    assert.match(content, /^Версия: /mu, 'version field is present');
+    assert.match(content, /SemVer/u, 'SemVer rule is named');
+    assert.match(content, /^Коммит: /mu, 'full commit field is present');
+    assert.match(content, /^Среда: /mu, 'environment field is present');
+  }
+  assert.match(
+    actions,
+    /выберите версию по SemVer: MAJOR — несовместимые изменения, MINOR — новые возможности с сохранением совместимости, PATCH — исправления с сохранением совместимости/u,
+    'the step explains how the student chooses the version',
+  );
+  assert.match(actions, /git rev-parse HEAD/u, 'the full SHA is read from HEAD');
+  assert.match(actions, /учебную среду словами/u, 'the environment is named in words');
+
+  for (const content of [example, template])
+    assert.match(
+      content,
+      /^До выпуска: \[verification\.md\]\(verification\.md\) — /mu,
+      'pre-release link',
+    );
+  assert.match(
+    actions,
+    /свой <code>verification\.md<\/code> из урока 05/u,
+    'the learner opens the verification.md from lesson 05',
+  );
+  assert.match(
+    actions,
+    /ссылку на <code>verification\.md<\/code> относительно <code>release\.md<\/code>/u,
+    'the verification link stays relative to release.md',
+  );
+  assert.match(
+    actions,
+    /проверки до выпуска на этом коммите/u,
+    'pre-release checks are tied to this commit',
+  );
+
+  for (const content of [example, template]) {
+    assert.match(content, /^Условие возврата: /mu, 'return condition field is present');
+    assert.match(
+      content,
+      /^Способ вернуться проверен до выпуска: /mu,
+      'return method field is present',
+    );
+  }
+  assert.match(
+    actions,
+    /git clone &lt;папка кода&gt; &lt;временная папка&gt;/u,
+    'the rehearsal clones the code with its history into a temporary folder',
+  );
+  assert.match(
+    actions,
+    /git tag -a v&lt;версия&gt; -m "limit-credit-amount &lt;версия&gt;"/u,
+    'the tag uses the version chosen by the student in the temporary copy',
+  );
+  assert.match(
+    actions,
+    /git revert --no-edit &lt;FULL_SHA&gt;/u,
+    'the rehearsal cancels the release commit',
+  );
+  assert.match(
+    actions,
+    /Для merge-коммита \(слияние в main, как MR\):/u,
+    'merge commits are named with their mainline parent',
+  );
+  assert.match(actions, /git revert --no-edit -m 1 &lt;FULL_SHA&gt;/u, 'merge commits use -m 1');
+  assert.match(actions, /npm run check/u, 'the practicum build check is named');
+  assert.match(actions, /npm run dev/u, 'the practicum run command is named');
+  assert.match(
+    actions,
+    /[Оо]становите <code>npm run dev<\/code> перед следующим шагом/u,
+    'npm run dev is stopped before the next step in one phrase',
+  );
+  assert.match(
+    actions,
+    /условие возврата — наблюдаемое отклонение, при котором возвращаетесь/u,
+    'the step asks the learner to formulate the return condition',
+  );
+  assert.doesNotMatch(actions, /ограничить|ошибочную правку|ошибочная правка|вернуть правку/iu);
+};
+
+const assertSelfCheckDecision = (example: string, template: string, actions: string): void => {
+  for (const content of [example, template]) {
+    assert.match(content, /^После выпуска: /mu, 'post-release check field is present');
+    assert.match(content, /^Основание решения: /mu, 'decision basis field is present');
+    assert.match(content, /^Решение принял: /mu, 'decision owner field is present');
+    assert.match(content, /^Решение: /mu, 'decision field is present');
+  }
+  assert.ok(
+    actions.includes(
+      `${taskQuestion} Сверьте наблюдение с принятым требованием и решите: продолжать выпуск или остановить и вернуться. Схема и пример — о другом выпуске; их строки не переносите.`,
+    ),
+    'the task gives the post-release observation and asks for a decision from the requirement',
+  );
+  assert.match(
+    actions,
+    /Запишите в <code>release\.md<\/code> проверку после выпуска, основание из требования, кто и что решил\./u,
+    'the learner records the post-release check, basis, human owner and decision',
+  );
+  assert.match(
+    actions,
+    /Модель \(ИИ\) можно не использовать: она готовит лишь черновик по вашим фактам и шаблону; решение принимает человек/u,
+    'AI is optional and the person decides',
+  );
+
+  for (const content of [example, template])
+    assert.ok(
+      content.includes(learningEnvironment),
+      'learning environment is marked in the record',
+    );
+  assert.match(
+    example,
+    /^Среда: учебная — /mu,
+    'example names a learning environment, not a real one',
+  );
+  assert.match(
+    template,
+    /^Среда: <учебная среда словами>\.$/mu,
+    'template leaves the environment to the student',
+  );
+  assert.match(
+    actions,
+    /Учебные события вымышлены, настоящей среды выпуска нет/u,
+    'the step says there is no real release environment and the events are fictional',
   );
 };
 
@@ -121,70 +267,109 @@ const assertSelfCheckEvidence = (guide: GuideShape): void => {
   const step = guide.steps[0]!;
   const example = step.example!.content;
   const template = step.examples![0]!.content;
-  const asks = guide.check.join('\n');
-  if (/В release\.md указаны версия/u.test(asks))
-    for (const content of [example, template]) {
-      assert.match(content, /^Версия: /mu);
-      assert.match(content, /SemVer/u);
-      assert.match(content, /^Коммит: /mu);
-      assert.match(content, /^Среда: /mu);
-      assert.match(content, /^До выпуска: \[verification\.md\]\(verification\.md\) — /mu);
-    }
-  if (/Записано, что проверено после выпуска/u.test(asks))
-    for (const content of [example, template]) {
-      assert.match(content, /^После выпуска: /mu);
-      assert.match(content, /^Решение принял: /mu);
-      assert.ok(content.includes(expectedFromRequirement));
-    }
-  if (/Названы условие возврата/u.test(asks))
-    for (const content of [example, template]) {
-      assert.match(content, /^Условие возврата: /mu);
-      assert.match(content, /^Способ вернуться проверен до выпуска: /mu);
-      assert.match(content, /git tag -a v/u);
-      assert.match(content, /git revert --no-edit /u);
-      assert.match(content, /npm run check/u);
-      assert.match(content, /npm run dev/u);
-    }
-  if (/Решение записано одним из слов/u.test(asks))
-    for (const content of [example, template]) {
-      assert.match(content, /^Черновик записи: ИИ по вашим фактам и шаблону\.$/mu);
-      assert.match(content, /^Решение принял: /mu);
-      assert.match(content, /^Решение: /mu);
-    }
-  if (/Решение записано одним из слов/u.test(asks)) {
-    assert.match(template, /^Решение: <выпустить \| ограничить \| остановить>\.$/mu);
-    assert.match(example, /^Решение: (?:выпустить|ограничить|остановить)\.$/mu);
-  }
-  if (/Сказано, что настоящей среды выпуска/u.test(asks))
-    for (const content of [example, template]) {
-      assert.ok(content.includes(learningEnvironment));
-      assert.match(content, /Учебный пример: события вымышлены/u);
-    }
+  const actions = step.actions.join('\n');
+  assertSelfCheckList(guide);
+  assertSelfCheckFields(example, template, actions);
+  assertSelfCheckDecision(example, template, actions);
 };
 
 const assertRolesAndAnswer = (guide: GuideShape): void => {
   assert.match(
     guide.roles?.[0] ?? '',
-    /Владелец продукта принимает решение о выпуске и возврате/u,
+    /Владелец продукта решает выпуск и возврат/u,
     'roles name the human release owner',
   );
   assert.match(
     guide.roles?.[1] ?? '',
-    /Модель \(ИИ\) готовит черновик/u,
-    'roles limit the model to a draft',
+    /Модель \(ИИ\) по желанию готовит только черновик/u,
+    'roles make the model optional and limit it to a draft',
   );
   assert.match(
     guide.checkAnswer!,
     /В задании после выпуска на 9 999 ₽/u,
     'worked answer speaks about the task',
   );
-  assert.match(guide.checkAnswer!, /остановить/u);
+  assert.match(guide.checkAnswer!, /остановить и вернуться/u);
   assert.match(guide.checkAnswer!, /git revert --no-edit/u);
+  assert.match(guide.checkAnswer!, /новым коммитом/u);
   assert.match(guide.checkAnswer!, /npm run check/u);
   assert.match(guide.checkAnswer!, /npm run dev/u);
   assert.match(guide.checkAnswer!, /принимает человек/u);
   assert.match(guide.checkAnswer!, /SemVer/u);
-  assert.doesNotMatch(guide.checkAnswer!, /В примере/u);
+  assert.doesNotMatch(guide.checkAnswer!, /В примере|ограничить|ошибочную правку/iu);
+};
+
+const assertActions = (actions: string): void => {
+  assert.match(
+    actions,
+    /Откройте принятое изменение:/u,
+    'the first action opens the accepted change',
+  );
+  assert.match(
+    actions,
+    /Откройте свой <code>release\.md<\/code>/u,
+    'the learner opens an existing file',
+  );
+  assert.match(actions, /уже написанное сохраните/u, 'already written content is kept');
+  assert.match(
+    actions,
+    /если файла нет, создайте его из шаблона/u,
+    'a missing file is created from the template',
+  );
+  assert.match(actions, /Остальные файлы и код не меняйте/u, 'other files and code stay untouched');
+  assert.match(
+    actions,
+    /До выпуска выберите версию/u,
+    'pre-release preparation precedes the record',
+  );
+  assert.match(
+    actions,
+    /Запишите в <code>release\.md<\/code> версию/u,
+    'the record step writes the prepared fields',
+  );
+  assert.match(
+    actions,
+    /Вопрос задания: что делать, если после выпуска/u,
+    'the decision step comes after release',
+  );
+  assert.match(actions, /Проверьте форму записи в OpenSpec:/u, 'the form check comes last');
+  assert.ok(
+    actions.indexOf('До выпуска выберите версию') <
+      actions.indexOf('Запишите в <code>release.md</code> версию'),
+    'the return rehearsal precedes the record',
+  );
+  assert.ok(
+    actions.indexOf('Запишите в <code>release.md</code> версию') <
+      actions.indexOf('Вопрос задания: что делать, если после выпуска'),
+    'the record precedes the post-release decision',
+  );
+  assert.ok(
+    actions.indexOf('Вопрос задания: что делать, если после выпуска') <
+      actions.indexOf('Проверьте форму записи в OpenSpec:'),
+    'the decision precedes the form check',
+  );
+  assert.match(actions, /Модель \(ИИ\)/u, 'the AI boundary is named in the step');
+  assert.match(
+    actions,
+    /npm exec openspec -- validate limit-credit-amount --strict --store sdd-credit-calculator-product-meta/u,
+    'OpenSpec validation accepts the change with release.md',
+  );
+  assert.match(
+    actions,
+    /Change &#39;limit-credit-amount&#39; is valid/u,
+    'expected validation result',
+  );
+  assert.match(
+    actions,
+    /examples\/credit-calculator-intents\/intent-2-credit-limit\.html/u,
+    'intent page is linked',
+  );
+  assert.match(
+    actions,
+    /examples\/credit-calculator-intents\/intent-2-credit-limit\.md/u,
+    'direct markdown is linked',
+  );
+  assert.doesNotMatch(actions, /credit-calculator-intents\/README\.(?:html|md)/u);
 };
 
 export const checkLessonParts = (guide: GuideShape): void => {
@@ -198,79 +383,25 @@ export const checkLessonParts = (guide: GuideShape): void => {
   assertExample(example.content);
   assert.match(template.content, /^# Release: limit-credit-amount$/mu, 'release template title');
   assertTemplate(template.content);
+  assertRolesAndAnswer(guide);
   assertSelfCheckEvidence(guide);
   assert.doesNotMatch(
     template.label,
     /скопируйте/u,
-    'the template does not tell the learner to overwrite an existing file',
+    'the template does not tell the learner to overwrite a file',
   );
   assert.match(template.label, /дополните/u, 'the template supplements the learner file');
-  const actionText = step.actions.join('\n');
-  assert.match(actionText, /Откройте свой/u, 'the learner opens an existing file');
-  assert.match(actionText, /уже написанное сохраните/u, 'already written content is kept');
+  const actions = step.actions.join('\n');
+  assertActions(actions);
   assert.match(
-    actionText,
-    /Если файла нет, создайте его из шаблона/u,
-    'a missing file is created from the template',
+    guide.output,
+    /продолжить выпуск или остановить и вернуться/u,
+    'result names both decisions',
   );
-  assert.ok(example.content.includes(exampleQuestion));
-  assert.ok(template.content.includes(taskQuestion));
-  assert.ok(
-    actionText.includes(
-      `${taskQuestion} Схема и пример разбирают другой выпуск — прошедший проверку без отклонений; в свой файл их строки не переносите.`,
-    ),
-    'the task names its own question and keeps the example apart',
-  );
-  assert.match(
-    actionText,
-    /Сверяйтесь с принятым требованием, а не с ответом модели или кода/u,
-    'decision basis comes from the accepted requirement',
-  );
-  assert.match(actionText, /Модель \(ИИ\)/u, 'human decision and AI draft are separated');
-  assert.match(
-    actionText,
-    /решение о выпуске и возврате принимает человек/u,
-    'a person decides release and rollback',
-  );
-  assertRolesAndAnswer(guide);
-  assert.match(actionText, /SemVer \(MAJOR\.MINOR\.PATCH\)/u, 'SemVer is named in the task');
-  assert.match(actionText, /git rev-parse HEAD/u, 'the concrete code revision is read');
-  assert.match(
-    actionText,
-    /git tag -a v1\.4\.0 -m "limit-credit-amount 1\.4\.0"/u,
-    'rollback is prepared with an annotated release tag',
-  );
-  assert.match(
-    actionText,
-    /git revert --no-edit &lt;FULL_SHA&gt;/u,
-    'rollback cancels the faulty change with a new revert commit',
-  );
-  assert.match(actionText, /npm run check/u, 'practicum build check is named');
-  assert.match(actionText, /npm run dev/u, 'practicum run command is named');
-  assert.match(
-    actionText,
-    /npm exec openspec -- validate limit-credit-amount --strict --store sdd-credit-calculator-product-meta/u,
-    'OpenSpec validation accepts the change with release.md',
-  );
-  assert.match(
-    actionText,
-    /Change &#39;limit-credit-amount&#39; is valid/u,
-    'expected validation result',
-  );
-  assert.match(
-    actionText,
-    /examples\/credit-calculator-intents\/intent-2-credit-limit\.html/u,
-    'the requirement intent page is linked',
-  );
-  assert.match(
-    actionText,
-    /examples\/credit-calculator-intents\/intent-2-credit-limit\.md/u,
-    'direct markdown',
-  );
-  assert.doesNotMatch(actionText, /credit-calculator-intents\/README\.(?:html|md)/u);
-  assert.doesNotMatch(
-    actionText,
-    /вернуть правку/iu,
-    'the wording names cancelling the faulty change instead of an ambiguous revert',
-  );
+  assert.match(guide.summary, /остановить его и вернуться/u, 'goal names the two decisions');
+  assert.doesNotMatch(guide.summary, /ограничить/iu);
+  assert.doesNotMatch(guide.output, /ограничить/iu);
+  assert.doesNotMatch(guide.check.join('\n'), /ограничить/iu);
+  assert.doesNotMatch(guide.checkAnswer!, /ограничить/iu);
+  assert.doesNotMatch(guide.roles!.join('\n'), /ограничить/iu);
 };
