@@ -15,7 +15,7 @@ import { readPageSource } from './page-parts.ts';
 import {
   checkLessonParts,
   exampleQuestion,
-  expectedFromRequirement,
+  fullRevision,
   revisitCondition,
   taskQuestion,
   verificationFile,
@@ -24,8 +24,8 @@ import {
   assertClosedWorkedAnswer,
   assertPreBlockLineStructure,
   assertReadingBudget,
-  type GuideShape,
 } from './lesson-contract-common.ts';
+import { testingLessonSabotageCases } from './lesson-testing-cases.ts';
 import {
   assertSabotageRejected,
   fullPreBlocks,
@@ -164,7 +164,11 @@ await test('English and Hebrew examples and templates keep the Russian line brea
   const ru = fullPreBlocks(html);
   assert.equal(ru.length, 2, 'the example and template full blocks are rendered');
   for (const locale of ['en', 'he'] as const) {
-    const blocks = fullPreBlocks(translateLessonHtml(html, locale, dictionaries));
+    const localized = translateLessonHtml(html, locale, dictionaries);
+    if (locale === 'en') assert.doesNotMatch(localized, /[«»]/u, 'English uses curly quotes');
+    else
+      assert.doesNotMatch(localized, /בדיקת (?:ה)?הרס/u, 'Hebrew drops the old sabotage wording');
+    const blocks = fullPreBlocks(localized);
     assertPreBlockLineStructure(ru, blocks, locale);
     for (const [index, block] of blocks.entries()) {
       const markers =
@@ -183,17 +187,24 @@ await test('English and Hebrew examples and templates keep the Russian line brea
         ru[index]!.split('\n').filter((line) => line.startsWith('|')).length,
         `${locale}: table rows of block ${index}`,
       );
+      assert.ok(
+        block.includes(locale === 'en' ? '## Intentional code error' : '## טעות מכוונת בקוד'),
+        `${locale}: block ${index} names the intentional code error`,
+      );
     }
+    assert.ok(blocks[0]!.includes(fullRevision), `${locale}: example keeps the full revision`);
+    assert.ok(
+      blocks[0]!.includes(locale === 'en' ? '40 characters' : '40 תווים'),
+      `${locale}: example states the full SHA format`,
+    );
   }
   assert.ok(ru[0]!.includes(exampleQuestion));
   assert.ok(ru[1]!.includes(taskQuestion));
-  assert.ok(ru[0]!.includes(expectedFromRequirement));
-  assert.ok(ru[1]!.includes(expectedFromRequirement));
   assert.ok(ru[0]!.includes(revisitCondition));
   assert.ok(ru[1]!.includes(revisitCondition));
 });
 
-await test('Hebrew diagram labels keep Hebrew first and no doubled preposition in the catalogs', async () => {
+await test('Hebrew diagram labels keep Hebrew first, the right heading order and no doubled preposition in the catalogs', async () => {
   const html = await renderGuide(TESTING);
   const localized = translateLessonHtml(html, 'he', dictionaries);
   const figure = localized.match(/<figure class="course-figure [\s\S]*?<\/figure>/u)?.[0] ?? '';
@@ -204,6 +215,33 @@ await test('Hebrew diagram labels keep Hebrew first and no doubled preposition i
     if (/[\u05d0-\u05ea]/u.test(text) && /^[A-Za-z0-9]/u.test(first))
       assert.fail(`Hebrew figure label starts with Latin or a number: ${text}`);
   }
+  const titles = [
+    ...figure.matchAll(/<text class="course-figure__title"[^>]*>([\s\S]*?)<\/text>/gu),
+  ].map(([, label]) => label!.trim());
+  const resultIndex = titles.indexOf('תוצאה');
+  assert.ok(resultIndex >= 0, 'Hebrew expected-result heading starts with the noun');
+  assert.equal(titles[resultIndex + 1], 'צפויה', 'Hebrew heading reads תוצאה צפויה');
+  assert.ok(figure.includes('10,000'), 'Hebrew figure keeps the first number readable');
+  assert.ok(
+    figure.includes('ו־100,000,000 ₽'),
+    'Hebrew figure joins the conjunction to the second number',
+  );
+  assert.ok(
+    figure.includes('גיבוב SHA מלא'),
+    'Hebrew figure writes full hash instead of a short hash',
+  );
+  assert.ok(
+    localized.includes('ב\u2011verification.md'),
+    'the Hebrew preposition stays attached to verification.md with a non-breaking hyphen',
+  );
+  assert.ok(
+    !Object.values(dictionaries.he).some((value) => value.includes('ב-verification.md')),
+    'the Hebrew preposition stays attached to the file name with a non-breaking hyphen',
+  );
+  assert.ok(
+    !Object.values(dictionaries.he).some((value) => /השחזת/u.test(value)),
+    'Hebrew uses שחזור for restoration, not the sharpening homonym',
+  );
   for (const value of Object.values(dictionaries.he))
     assert.doesNotMatch(value, /ב־\s+ב-/u, 'no doubled Hebrew preposition before a link');
 });
@@ -276,93 +314,9 @@ await test('route strip, back/next navigation and next-step use the lesson from 
 });
 
 await test('sabotage catches a lost part, missing self-check evidence and a template that overwrites the file', () => {
-  const base = guideContent.stages[TESTING];
-  const cases: [string, (guide: GuideShape) => void][] = [
-    ['goal', (guide) => (guide.summary = '')],
-    ['example', (guide) => delete guide.steps[0]!.example],
-    [
-      'example expected source line',
-      (guide) => {
-        guide.steps[0]!.example!.content = guide.steps[0]!.example!.content.replace(
-          expectedFromRequirement,
-          '',
-        );
-      },
-    ],
-    [
-      'example boundary row',
-      (guide) => {
-        guide.steps[0]!.example!.content = guide.steps[0]!.example!.content.replace(
-          /^\| Диапазон суммы \| Верхняя граница включена.*\n/mu,
-          '',
-        );
-      },
-    ],
-    [
-      'example sabotage line',
-      (guide) => {
-        guide.steps[0]!.example!.content = guide.steps[0]!.example!.content.replace(
-          /Одной правкой ослабить нижнюю границу.*\n/u,
-          '',
-        );
-      },
-    ],
-    [
-      'example external failure row',
-      (guide) => {
-        guide.steps[0]!.example!.content = guide.steps[0]!.example!.content.replace(
-          /^\| Диапазон суммы \| Сбой системы банка.*\n/mu,
-          '',
-        );
-      },
-    ],
-    [
-      'example revisit condition',
-      (guide) => {
-        guide.steps[0]!.example!.content = guide.steps[0]!.example!.content.replace(
-          revisitCondition,
-          '',
-        );
-      },
-    ],
-    ['template', (guide) => (guide.steps[0]!.examples = [])],
-    [
-      'template task question',
-      (guide) => {
-        guide.steps[0]!.examples![0]!.content = guide.steps[0]!.examples![0]!.content.replace(
-          taskQuestion,
-          '',
-        );
-      },
-    ],
-    [
-      'template says to overwrite the file',
-      (guide) => {
-        guide.steps[0]!.examples![0]!.label = 'Шаблон · verification.md (скопируйте в файл)';
-      },
-    ],
-    [
-      'task question is missing from actions',
-      (guide) => {
-        guide.steps[0]!.actions[1] = guide.steps[0]!.actions[1]!.replace(
-          /Вопрос задания:.*?Схема и пример разбирают другую часть изменения/u,
-          'Схема и пример разбирают другую часть изменения',
-        );
-      },
-    ],
-    [
-      'task loses the OpenSpec validation',
-      (guide) => {
-        guide.steps[0]!.actions[4] = guide.steps[0]!.actions[4]!.replace(
-          /npm exec openspec -- validate limit-credit-amount --strict --store sdd-credit-calculator-product-meta/u,
-          'npm exec openspec -- validate',
-        );
-      },
-    ],
-    ['task', (guide) => (guide.steps[0]!.actions = [])],
-    ['self-check', (guide) => (guide.check = guide.check.slice(0, 2))],
-    ['worked answer', (guide) => (guide.checkAnswer = '')],
-    ['result file', (guide) => (guide.output = 'done')],
-  ];
-  assertSabotageRejected(base, cases, checkLessonParts);
+  assertSabotageRejected(
+    guideContent.stages[TESTING],
+    testingLessonSabotageCases(),
+    checkLessonParts,
+  );
 });
