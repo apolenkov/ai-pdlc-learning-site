@@ -11,7 +11,7 @@ await test('the delivery practicum renders seven role-led steps after step 5 and
   const guide = (await loadGuides()).delivery;
   const html = await renderGuide('delivery');
   assert.equal((html.match(/<li id="step-\d{2}">/gu) ?? []).length, 7);
-  assert.equal((html.match(/<figure class="course-figure /gu) ?? []).length, 1);
+  assert.equal((html.match(/<figure class="course-figure /gu) ?? []).length, 3);
   assert.match(renderedStepHtml(html, 1)!, /Вход —[\s\S]*Выход —/u);
   for (const step of guide.steps) {
     assert.ok(
@@ -49,10 +49,19 @@ await test('the delivery practicum renders seven role-led steps after step 5 and
   assert.match(review, /Ничего не правь/u);
   assert.match(review, /файлом и строкой/u);
   assert.match(renderedStepHtml(html, 5)!, /Модель одобрение не даёт/u);
-  assert.match(renderedStepHtml(html, 6)!, /два MR[\s\S]*main[\s\S]*форка/u);
+  const people = renderedStepHtml(html, 5)!;
+  assert.match(people, /Учебный пример: числа, SHA и события вымышлены/u);
+  assert.match(people, /лист доказательств к запросу/u);
+  assert.match(people, /Проверьте вкладку Pipelines[\s\S]*проверка локальная/u);
+  const merge = renderedStepHtml(html, 6)!;
+  assert.match(merge, /два MR[\s\S]*main[\s\S]*форка/u);
+  assert.match(merge, /Учебный пример: SHA, ветки и события вымышлены/u);
+  assert.match(merge, /сверка версии/u);
   const archive = renderedStepHtml(html, 7)!;
   assert.match(archive, /после слияния[\s\S]*npm exec openspec -- archive limit-credit-amount/u);
   assert.match(archive, /--skip-specs<\/code> не используйте/u);
+  assert.match(archive, /Учебный пример: имена, даты и события вымышлены/u);
+  assert.match(archive, /результат архива/u);
   assert.match(
     archive,
     /Аналитик —[\s\S]*specs\/credit-calculator\/spec\.md[\s\S]*changes\/archive\//u,
@@ -74,6 +83,7 @@ await test('the practicum preserves copied implementation instructions and deliv
     guide.summary,
     ...guide.steps.flatMap((step) => [
       ...step.actions,
+      step.advanced ?? '',
       step.example?.content ?? '',
       ...(step.examples ?? []).map((example) => example.content),
     ]),
@@ -91,9 +101,17 @@ await test('the practicum preserves copied implementation instructions and deliv
   assert.match(r4, /Число автотестов не равно числу сценариев/u);
   assert.match(r4, /Одобрение в MR даёт только владелец продукта и только после подтверждения/u);
   const merge = renderedStepHtml(await renderGuide('delivery'), 6)!;
-  const mergeCommands = guide.steps[5]!.actions.flatMap((action) =>
+  const visibleMergeCommands = guide.steps[5]!.actions.flatMap((action) =>
     [...action.matchAll(/<pre><code>([^<]+)<\/code><\/pre>/gu)].map(([, command]) => command),
   );
+  assert.equal(
+    visibleMergeCommands.length,
+    0,
+    'detailed merge commands live in the collapsed «Дополнительно» details',
+  );
+  const mergeCommands = [
+    ...(guide.steps[5]!.advanced ?? '').matchAll(/<pre><code>([^<]+)<\/code><\/pre>/gu),
+  ].map(([, command]) => command);
   assert.deepEqual(mergeCommands, [
     'git push -u fork course/&lt;LOGIN&gt;/stage-4-limit-credit-amount',
     'git push -u origin course/&lt;LOGIN&gt;/stage-4-amount-limits',
@@ -119,7 +137,14 @@ await test('the practicum preserves copied implementation instructions and deliv
     r4,
     /только подтверждённое одобрение|организатор сначала подготавливает main|не разрешает merge/u,
   );
-  const archiveActions = guide.steps[6]!.actions.join('\n');
+  const archiveActions = [guide.steps[6]!.actions.join('\n'), guide.steps[6]!.advanced ?? ''].join(
+    '\n',
+  );
+  assert.equal(
+    guide.steps[6]!.actions.some((action) => /<pre><code>/u.test(action)),
+    false,
+    'detailed archive commands live in the collapsed «Дополнительно» details',
+  );
   assert.match(archiveActions, /только существующие реализованные и проверенные изменения/u);
   assert.match(archiveActions, /отсутствующие Changes не создавайте/u);
   assert.match(archiveActions, /Флаг <code>--skip-specs<\/code> не используйте/u);
@@ -166,6 +191,16 @@ await test('practicum preparation, merge and archive keep one command per action
       if (/В (?:GitLab|VS Code):/u.test(action))
         assert.match(action, /В (?:GitLab|VS Code):[\s\S]*В терминале:/u);
     }
+  }
+  for (const step of [guide.steps[5]!, guide.steps[6]!]) {
+    assert.ok(
+      step.advanced && /<pre><code>/u.test(step.advanced),
+      `${step.title}: details keep commands`,
+    );
+    assert.ok(
+      step.actions.every((action) => !/<pre><code>/u.test(action)),
+      `${step.title}: visible actions stay free of command blocks`,
+    );
   }
 });
 

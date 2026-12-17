@@ -29,6 +29,16 @@ const assertRussianImplementationRoute = (
     implementation.content,
     /<a href="\.\/guides\/d1-delivery\.html">Перейти к практикуму разработки/u,
   );
+  assert.match(
+    implementation.content,
+    /<p class="stage-maturity__goal"><strong>Цель:<\/strong> [^<]+<\/p>/u,
+    'the implementation map states the stage goal',
+  );
+  assert.match(
+    implementation.content,
+    /<a href="\.\/guides\/d1-delivery\.html#lesson-check">Самопроверка практикума →<\/a>/u,
+    'the implementation map links to the practicum self-check',
+  );
 };
 
 await test('the public build publishes addressable maturity maps for stages 03–07', async () => {
