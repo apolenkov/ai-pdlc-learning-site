@@ -34,7 +34,7 @@ if (import.meta.main) {
   const installed = installHooks(resolve(import.meta.dirname, ".."));
   console.log(
     installed
-      ? "Хук pre-push включён: git будет запускать .githooks/pre-push."
+      ? "Хуки pre-commit и pre-push включены в .githooks."
       : "Это не корень git-репозитория, хуки не настроены. Проверку запускает npm run check:code.",
   );
 }

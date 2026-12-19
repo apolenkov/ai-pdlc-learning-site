@@ -4,3 +4,6 @@
 # them in diffs and leaves them out of language statistics.
 .agents/skills/openspec/** linguist-generated
 .agents/skills/openspec-*/** linguist-generated
+
+# Verify the vendor standard as bytes, including in checkouts using CRLF.
+standards/** -text
