@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -277,4 +277,29 @@ await test('a pushed branch that merges main is not blamed for the commits of ma
   repo.git('reset', '-q', '--hard', merged);
   repo.git('commit', '-q', '--allow-empty', '--cleanup=verbatim', '-m', '  fix(site): indented');
   assert.equal(repo.push([line(repo.git('rev-parse', 'HEAD'))], ['origin', origin]), 1);
+});
+
+await test('commits reachable from an imported tip are not linted, the commits above it are', async (t) => {
+  const repo = await makeRepo(t);
+  const first = repo.commit('docs(repo): first');
+  repo.git('checkout', '-q', '-b', 'topic');
+  repo.commit('A message written in another repository');
+  const tip = repo.commit('Another message written there');
+  const listed = join(repo.root, 'imported-history.json');
+  await writeFile(listed, JSON.stringify({ stage: tip }));
+  const own = repo.commit('fix(site): above the tip');
+  const line = (to: string): string => `refs/heads/topic ${to} refs/heads/topic ${first}`;
+  // Without the list the old messages fail like any other.
+  assert.equal(repo.push([line(own)]), 1);
+  repo.env.PRE_PUSH_COMMITLINT_IMPORTED = listed;
+  assert.equal(repo.push([line(own)]), 0);
+  // The same range after a push to a named remote with a tracking main.
+  const origin = repo.bare('origin');
+  repo.git('push', '-q', 'origin', `${first}:refs/heads/main`);
+  repo.git('fetch', '-q', 'origin');
+  assert.equal(repo.push([line(own)], ['origin', origin]), 0);
+  // A bad message above the tip is still caught.
+  const bad = repo.commit('a bad message above the tip');
+  assert.equal(repo.push([line(bad)]), 1);
+  assert.equal(repo.push([line(bad)], ['origin', origin]), 1);
 });
