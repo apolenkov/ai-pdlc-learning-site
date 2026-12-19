@@ -34,7 +34,8 @@ steps are in the [README](README.md#как-внести-правку).
 | Push (pre-push hook)                   | [gitleaks](https://github.com/gitleaks/gitleaks). The hook runs fast tests and checks tracked sources. Run `npm run check:full` on the finished batch for coverage, mutations, site build, publication checks and artifact scanning.                                                                                                                                                                                                                                     |
 
 The same source checks run in GitHub Actions on pull requests and by manual dispatch ([checks](.github/workflows/checks.yml));
-the heavy `mutation` job runs only on manual dispatch.
+the heavy `mutation` job runs only on manual dispatch. The folders under `stages/` were repositories of their own: each keeps its
+own checks, run by the [stages workflow](.github/workflows/stages.yml) on pull requests that touch them.
 Only the local hooks run the `corp-guard` check and read the internal-name fingerprints.
 
 ## What is accepted

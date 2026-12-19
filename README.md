@@ -88,6 +88,7 @@ More: [how it was made](docs/how-it-was-made.en.md).
 - Some files mention `customdev`, the name of a private team repository where the course lived before it was published. The build has a second navigation mode for it (`COURSE_NAV=customdev`), and the reading-progress keys in localStorage keep that prefix so learners keep their progress.
 - `AGENTS.md` and `skills/`: instructions and skills for the AI coding agents that the course shows at work.
 - `standards/sdlc-analysis-standard/`: the analyst workspace standard and its checks.
+- `stages/`: the starting kits of the practice steps, six folders that were repositories of their own. Their commits are kept unchanged, and each folder keeps its own checks ([stages workflow](.github/workflows/stages.yml)). To work in one kit as a repository, export it with `git subtree split`, as [stages/README.md](stages/README.md) describes; do not fork this whole repository for it.
 - `video/`: sources of the course films, frozen with the published films; their briefs and notes are the agents' working files and may name task numbers and local paths. The mp4 files and voice-over are in the [media-v1 release](https://github.com/apolenkov/ai-pdlc-learning-site/releases/tag/media-v1).
 
 MIT [license](LICENSE). Third-party code keeps its own license: GSAP is named with its license text in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); the fonts and icons in `video/` have their license files beside them; see [docs/BOUNDARIES.md](docs/BOUNDARIES.md).
@@ -114,6 +115,7 @@ docs/pages/sdlc-development/     исходники сайта курса (HTML,
 ├─ harness-levels.html           ступени harness и Dark Factory (от базы к фабрике)
 └─ analytics-process-sdd.html    обзор SDD и OpenSpec в 7 слайдах
 standards/sdlc-analysis-standard/  стандарт и шаблоны рабочей папки аналитика
+stages/                          учебные комплекты шагов практики (прежде отдельные репозитории), у каждого свои проверки
 skills/setup-analysis-workspace/   учебный навык подготовки рабочего места
 skills/course-video/              правила производства роликов курса
 video/                           исходники роликов: сцены, раскадровки, субтитры; озвучка и mp4 вне Git
