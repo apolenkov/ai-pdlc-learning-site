@@ -86,6 +86,8 @@ const config: KnipConfig = {
     'rsvg-convert',
     'whisper-cli',
   ],
+  // Each folder under stages/ was its own repository with its own package.json and checks.
+  ignore: ['stages/**'],
   // Files being edited in parallel: their unused export keywords are noted in the task report.
 };
 
