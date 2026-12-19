@@ -5,6 +5,12 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- The shared code standard 1.2.0 in `standards/`, checked by hash with
+  `npm run standards:verify`: ESLint, TypeScript, Prettier, CSpell and jscpd take
+  their shared settings from it, and a pre-commit hook runs its quick checks.
+
 ### Changed
 
 - Learners without an organizer now start from

@@ -49,7 +49,8 @@ async function resolvedEnvironment(
 }
 
 /**
- * Points the checkout at the project hooks in `.githooks` (the pre-push hook scans for secrets, then runs `npm run check`).
+ * Points the checkout at the project hooks in `.githooks` (the pre-commit hook runs the quick checks of the shared
+ * code standard; the pre-push hook scans for secrets, then runs `npm run check`).
  * A hooks path the user already chose, locally or globally, is kept, and so is a directory that is not
  * itself the top of a Git work tree. The npm `prepare` step must never fail an install.
  */
@@ -72,7 +73,7 @@ export async function installHooks(
   await run("git", ["-C", projectRoot, "config", "--local", "core.hooksPath", hooksDirectory], {
     env: environment,
   });
-  return `hooks: pre-push now runs from ${hooksDirectory}`;
+  return `hooks: pre-push now runs from ${hooksDirectory}, and pre-commit too`;
 }
 
 if (await isEntryPoint(import.meta.url)) {
