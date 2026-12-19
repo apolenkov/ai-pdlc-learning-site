@@ -1,0 +1,8 @@
+{
+  "eslint": {
+    "sonarjs/no-clear-text-protocols": "tests/repository/config.test.ts passes a plain-HTTP address on purpose to check that it is rejected."
+  },
+  "hooks": {
+    "pre-push": "The pre-push hook runs npm run check, which calls every pre-push script of checks.json by name; its own test pins the hook output to secrets:scan then check, so the scripts are not listed in the hook itself."
+  }
+}
