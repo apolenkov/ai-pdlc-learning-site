@@ -7,7 +7,7 @@
   ", а также": ", as well as",
   ", без строк файлов: новая ветка ещё не опубликована.": ", with no file lines: the new branch is not published yet.",
   ", затем": ", then",
-  ", организатор переносит его в GitLab через": ", the organizer moves it to GitLab via",
+  ", организатор переносит эту папку с историей в отдельный проект GitLab, как описано в": ", the organizer moves this folder with its history to a separate GitLab project, as described in",
   ", откройте свой форк и скопируйте его HTTPS-адрес. Форк создаётся в GitLab. Порядок —": ", open your fork and copy its HTTPS URL. The fork is created in GitLab. Steps:",
   ", проверьте сохранение файла и": ", check that the file is saved and",
   "; команды — в «Продвинутом варианте» ниже.": "; the commands are in “Advanced option” below.",
