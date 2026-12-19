@@ -93,5 +93,6 @@
   "Версия сохранена и опубликована, Source Control пуст; одна ссылка на ветку сохранена в Jira.": "The version is saved and published, Source Control is empty, and one link to the branch is saved in Jira.",
   "Версия шага 1": "Step 1 version",
   "ветка": "branch",
-  "Ветка": "Branch"
+  "Ветка": "Branch",
+  "инструкции организатора": "organizer's instructions"
 }
