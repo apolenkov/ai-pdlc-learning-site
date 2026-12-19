@@ -1,0 +1,5 @@
+# The OpenSpec planning skills for step 3 live in the universal .agents/skills location, which Kilo and
+# other agents load automatically. `openspec update` regenerates them, so they are marked generated:
+# GitHub collapses them in diffs and leaves them out of the language statistics.
+.agents/skills/openspec/** linguist-generated
+.agents/skills/openspec-*/** linguist-generated

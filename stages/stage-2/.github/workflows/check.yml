@@ -1,0 +1,41 @@
+# Maintainer checks of the late-start kit for course step 2 (see docs/maintenance.md).
+# Learners never need Node.js: their pull requests go between personal course/* branches in their
+# forks, so this workflow runs only for main of the course repository.
+# The README badge shows this workflow only: it needs no network, so a foreign page cannot turn it red.
+# The network checks live in links.yml.
+name: check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  # A new push cancels the older run of a pull request. On main a running check is never cancelled;
+  # only a run still waiting in the queue is replaced by the newest one.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  kit:
+    name: kit (types, lint, format, tests, content)
+    if: github.repository == 'apolenkov/ai-pdlc-learning-stage-2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+      # The check runs on plain Node.js. Only the maintainer tooling needs packages; they come from
+      # scripts/package-lock.json with integrity hashes, without install scripts. The single gate runs
+      # types, lint (ESLint with the folder structure, ls-lint and the 12-.ts-file folder limit),
+      # format, layers, unused code, copies, tests (each breaks one spot in a copy of the kit; the
+      # network is faked) and content (baseline contract, shared facts, local links).
+      - name: Check (types, lint, format, layers, unused, copies, tests, content)
+        run: |
+          npm ci --prefix scripts --ignore-scripts
+          npm run check --prefix scripts

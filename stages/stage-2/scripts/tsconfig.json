@@ -1,0 +1,14 @@
+{
+  // Type-checks the maintainer scripts: `npm run typecheck` inside scripts/ (or from the repo root
+  // `npm --prefix scripts run typecheck`). Node.js runs the files directly by stripping types, so the shared
+  // base (standards/tsconfig-base.json) allows only erasable syntax and imports name the .ts file.
+  "extends": "./standards/tsconfig-base.json",
+  "compilerOptions": {
+    // Exception: dependency .d.ts files are not ours to fix; eslint-plugin-project-structure
+    // imports @typescript-eslint/utils/dist/ts-eslint, which NodeNext cannot resolve in its d.ts.
+    // Our own code is still checked in full.
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": ["**/*.ts", ".dependency-cruiser.ts"]
+}
