@@ -120,7 +120,8 @@ function show(sha: string, file: string): string {
 }
 
 function tree(sha: string): string[] {
-  return git("ls-tree", "-r", "--name-only", sha)
+  // The full tree: the commit is the root of the course, also when this folder sits inside another repository.
+  return git("ls-tree", "-r", "--name-only", "--full-tree", sha)
     .split("\n")
     .filter((name) => name !== "");
 }

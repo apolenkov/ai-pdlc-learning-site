@@ -15,7 +15,7 @@
 | Действие  | Свой intent в `intents/clear-calculation-result.md`, пятый сценарий в `specification.md`, личная ветка `course/your_login/stage-1-error-result`. |
 | Результат | Опубликованная личная ветка с intent и уточнённой спецификацией; ссылка на неё в учебной задаче.                                                 |
 
-**С чего начать.** На GitHub нажмите **Fork**. Если вы работаете в GitLab, создайте проект через **New project → Import project → Repository by URL** и вставьте адрес `https://github.com/apolenkov/ai-pdlc-learning-stage-1.git`. При Fork на GitHub снимите флажок **Copy the main branch only**: тогда в ваш fork попадут и ветки разобранного примера.
+**С чего начать.** Этот комплект — папка `stages/stage-1` репозитория курса. Fork всего репозитория курса не нужен: получите комплект отдельным репозиторием вместе с историей по [инструкции](https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/stages/README.md#получите-комплект-отдельным-репозиторием), на GitHub или в GitLab. Ветки разобранного примера остались в архивном репозитории; как взять их в свою копию — в [той же инструкции](https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/stages/README.md#ветки-примера).
 
 ## Разобранный пример
 
@@ -40,7 +40,7 @@ Intent в этих ветках не хранится. Свой `intents/clear-c
 
 ## Где работать и какие права нужны
 
-Откройте [общий учебный эталон](https://github.com/apolenkov/ai-pdlc-learning-stage-1), нажмите **Fork** и выберите своё личное пространство. Скопируйте HTTPS-адрес вашего fork — здесь и во всех примерах ниже `your_login` заменяйте своим логином на GitHub (или GitLab):
+Получите свою копию комплекта, как описано в «С чего начать» выше: выгрузка папки вместе с историей, затем **Fork** выданного проекта (в GitLab) или своя копия на GitHub. Скопируйте HTTPS-адрес вашего fork — здесь и во всех примерах ниже `your_login` заменяйте своим логином на GitHub (или GitLab):
 
 ```text
 https://github.com/your_login/ai-pdlc-learning-stage-1.git

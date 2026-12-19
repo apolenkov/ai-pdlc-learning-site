@@ -11,7 +11,7 @@
 - **Действие:** вручную подготовить активный Change `add-reset-and-years-term` в OpenSpec и отправить его на review; код и runtime-тесты не меняются, Apply не выполняется.
 - **Результат:** MR/PR с Change из ветки `course/your_login/stage-3-reset-years` в `course/your_login/stage-3-base` вашего fork, одобренный владельцем продукта.
 
-**С чего начать.** На GitHub нажмите **Fork**. Если вы работаете в GitLab, создайте проект через **New project → Import project → Repository by URL** и вставьте адрес `https://github.com/apolenkov/ai-pdlc-learning-stage-3.git`.
+**С чего начать.** Этот комплект — папка `stages/stage-3` репозитория курса. Fork всего репозитория курса не нужен: получите комплект отдельным репозиторием вместе с историей по [инструкции](https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/stages/README.md#получите-комплект-отдельным-репозиторием), на GitHub или в GitLab.
 
 ## 1. Подготовьте отдельный checkout
 
@@ -32,17 +32,11 @@ R1–R3 (шаги 1–3 курса) разбирают один запрос и 
 
 Действие выполняет ученик в браузере и VS Code.
 
-Получите свою копию репозитория одним из двух способов.
-
-- GitHub: откройте
-  [`ai-pdlc-learning-stage-3`](https://github.com/apolenkov/ai-pdlc-learning-stage-3)
-  → **Fork** → **Create fork**. В своём fork нажмите **Code** и скопируйте
-  HTTPS-адрес.
-- GitLab: **New project** → **Import project** → **Repository by URL**,
-  вставьте
-  `https://github.com/apolenkov/ai-pdlc-learning-stage-3.git`
-  → **Create project**. В созданном проекте нажмите **Code** и скопируйте
-  HTTPS-адрес.
+Получите свою копию репозитория. Fork всего репозитория курса не нужен: выгрузите папку
+`stages/stage-3` отдельным проектом вместе с историей по
+[инструкции](https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/stages/README.md#получите-комплект-отдельным-репозиторием)
+(GitHub: **New repository**, GitLab: **New project**), затем сделайте **Fork** выданного
+проекта. В своей копии нажмите **Code** и скопируйте HTTPS-адрес.
 
 Дальше маршрут общий. Замените `your_login` своим логином; для повтора добавьте
 согласованный суффикс.
