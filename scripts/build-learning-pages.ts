@@ -51,7 +51,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = 'docs/pages/sdlc-development';
 const GUIDES = `${SOURCE}/guides`;
 
-export const PUBLIC_GUIDE_ASSETS = [
+const PUBLIC_GUIDE_ASSETS = [
   'guide.css',
   'metarepository.css',
   'course-home.css',

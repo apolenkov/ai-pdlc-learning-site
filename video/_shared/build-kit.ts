@@ -42,10 +42,6 @@ const listEntries = (root = ROOT) =>
         .filter((line) => line && !line.startsWith('#'))
         .map((film) => ({ file, film })),
     );
-export const laneFiles = (root = ROOT) =>
-  readdirSync(root.targets)
-    .filter((file) => file.endsWith('.txt'))
-    .sort();
 export const targets = (root = ROOT) =>
   [...new Set(listEntries(root).map((entry) => entry.film))].sort();
 export const configPath = (root = ROOT) => resolve(root.targets, 'films.json');

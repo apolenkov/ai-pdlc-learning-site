@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { PUBLIC_BASE_PATH } from './bilingual-locales.ts';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
-export const DEFAULT_PORT = 4177;
+const DEFAULT_PORT = 4177;
 
 const CONTENT_TYPES: Readonly<Record<string, string>> = {
   '.css': 'text/css; charset=utf-8',

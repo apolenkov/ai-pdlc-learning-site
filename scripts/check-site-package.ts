@@ -9,13 +9,13 @@ export const MAX_ARCHIVE_BYTES = 209_715_200;
 export const MAX_UNPACKED_KIB = 204_800;
 const REQUIRED_PAGES = ['index.html', 'course/guides/index.html'];
 
-export interface SitePackageLimits {
+interface SitePackageLimits {
   maxArchiveBytes?: number;
   maxUnpackedKib?: number;
   requiredPages?: string[];
 }
 
-export interface SitePackageReport {
+interface SitePackageReport {
   archiveBytes: number;
   unpackedKib: number;
   archiveHeadroomBytes: number;
