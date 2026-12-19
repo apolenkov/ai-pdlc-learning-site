@@ -76,6 +76,9 @@ const config: KnipConfig = {
     // Standard checks and CLI templates outside the root package scripts.
     'standards/sdlc-analysis-standard/examples/product-meta/tools/product-cli.ts',
     'standards/sdlc-analysis-standard/tools/*.ts',
+    // Hash-pinned copies of the shared code standard; verify-hash runs from package.json, the ESLint
+    // layers are not adopted in this repository yet.
+    'standards/eslint.ts',
   ],
   // System programs used by the film and browser checks; npm does not install them.
   ignoreBinaries: [

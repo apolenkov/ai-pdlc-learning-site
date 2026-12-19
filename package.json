@@ -22,7 +22,7 @@
     "help:build": "node --experimental-strip-types scripts/help-reference/build.ts",
     "site-nav:update": "node --experimental-strip-types scripts/update-site-navigation.ts",
     "preview": "node --experimental-strip-types scripts/preview-pages.ts",
-    "test": "node --experimental-strip-types --test --test-concurrency=1 scripts/*.test.ts standards/sdlc-analysis-standard/checks/*.test.* video/_shared/pilot-en/*.test.ts video/block-0/film/assets/rec/*.test.ts video/block-0a/film/assets/rec/*.test.ts",
+    "test": "npm run standards:check && node --experimental-strip-types --test --test-concurrency=1 scripts/*.test.ts standards/sdlc-analysis-standard/checks/*.test.* video/_shared/pilot-en/*.test.ts video/block-0/film/assets/rec/*.test.ts video/block-0a/film/assets/rec/*.test.ts",
     "check:full": "node --experimental-strip-types scripts/check-full.ts",
     "test:fast": "node --experimental-strip-types --test scripts/secret-scan-gate.test.ts scripts/pre-push-commitlint.test.ts scripts/boundaries-gate.test.ts scripts/site-requests.test.ts scripts/credit-calculator.test.ts scripts/output-guard.test.ts scripts/course-map.test.ts",
     "test:coverage": "c8 node --experimental-strip-types --test --test-concurrency=1 scripts/*.test.ts standards/sdlc-analysis-standard/checks/*.test.* video/_shared/pilot-en/*.test.ts video/block-0/film/assets/rec/*.test.ts video/block-0a/film/assets/rec/*.test.ts",
@@ -40,6 +40,7 @@
     "lint": "ls-lint && node --experimental-strip-types node_modules/eslint/bin/eslint.js --flag unstable_native_nodejs_ts_config --max-warnings 0 \"**/*.{ts,tsx}\" scripts standards/sdlc-analysis-standard/checks",
     "format": "prettier --write \".lefthook/**/*.ts\" \"{scripts,standards/sdlc-analysis-standard/checks}/**/*.{ts,js,mjs,cjs}\" \"video/**/*.ts\" \"docs/pages/sdlc-development/**/*.ts\" \"*.config.ts\" .dependency-cruiser.ts",
     "spec:check": "npx --yes @fission-ai/openspec@2.3.0 validate --all --strict",
+    "standards:check": "node standards/verify-hash.ts",
     "boundaries": "depcruise --config .dependency-cruiser.ts scripts docs/pages standards",
     "audit:high": "npm audit --audit-level=high",
     "mutation:credit": "stryker run",
@@ -68,6 +69,9 @@
     "dependency-cruiser": "18.9.1",
     "esbuild": "0.28.2",
     "eslint": "10.16.0",
+    "eslint-plugin-functional": "10.0.1",
+    "eslint-plugin-security": "4.2.1",
+    "eslint-plugin-simple-import-sort": "14.0.0",
     "eslint-plugin-sonarjs": "4.2.3",
     "globals": "17.15.0",
     "jscpd": "5.4.3",
@@ -83,6 +87,7 @@
     "@typescript/typescript6": {
       "@typescript/old": "npm:typescript@6.0.3"
     },
+    "deepmerge-ts": "8.0.2",
     "glob": "15.0.5",
     "minimatch": "11.0.13",
     "semver": "7.8.6"

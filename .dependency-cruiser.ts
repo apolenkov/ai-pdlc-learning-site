@@ -49,6 +49,13 @@ const config: IConfiguration = {
   options: {
     // Check imports into installed packages, leaving their internal dependency graphs to their maintainers.
     doNotFollow: { path: 'node_modules' },
+    // ESM-only packages (eslint/config, typescript-eslint, eslint-plugin-functional, imported by
+    // standards/eslint.ts) expose files only through their "exports" map, which the resolver
+    // consults once these enhanced-resolve options name it.
+    enhancedResolveOptions: {
+      exportsFields: ['exports'],
+      conditionNames: ['import', 'require', 'node', 'default'],
+    },
     tsPreCompilationDeps: true,
     tsConfig: { fileName: 'tsconfig.pages.json' },
   },
