@@ -13,6 +13,8 @@ export default defineConfig([
     '.worktrees/**',
     '.scratch/**',
     'output/**',
+    // Each stage folder is a former repository with its own ESLint configuration, run by its own check.
+    'stages/**',
   ]),
   {
     files: ['**/*.{ts,tsx}'],

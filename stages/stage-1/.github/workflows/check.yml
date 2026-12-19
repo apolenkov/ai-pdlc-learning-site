@@ -1,0 +1,66 @@
+# Checks that the course material says what README.md promises, with no build and no package.json at the root:
+# the exercise start on main, the worked-example branches course/example/* at their pinned commits, and with lychee
+# the relative links and anchors. The checks run offline (only the lychee download needs the network); the README
+# badge shows this workflow only. External links run in links.yml.
+# Learners do not need Node.js; only CI and maintainers run the script (docs/repository-check.md).
+name: check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  content:
+    name: Course content and links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LYCHEE_VERSION: 0.24.2
+      # From the release asset digest of lychee-x86_64-unknown-linux-gnu.tar.gz.
+      LYCHEE_SHA256: 1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The pinned example commits live on other branches, so fetch them all.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .github/scripts/.node-version
+      - name: Unit tests of the checker
+        run: node --test .github/scripts/check-course.test.ts
+      - name: Exercise state, example branches, README table
+        run: node .github/scripts/check-course.ts
+      - name: Install lychee
+        run: |
+          archive="$RUNNER_TEMP/lychee.tar.gz"
+          curl -fsSL -o "$archive" "https://github.com/lycheeverse/lychee/releases/download/lychee-v${LYCHEE_VERSION}/lychee-x86_64-unknown-linux-gnu.tar.gz"
+          echo "${LYCHEE_SHA256}  $archive" | sha256sum --check --strict
+          tar -xzf "$archive" -C "$RUNNER_TEMP" --strip-components=1 lychee-x86_64-unknown-linux-gnu/lychee
+      - name: Relative links and anchors
+        run: '"$RUNNER_TEMP/lychee" --offline --config lychee.toml .'
+
+  checker-quality:
+    name: Checker quality gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .github/scripts/.node-version
+      # Versions are locked in .github/scripts/package-lock.json and updated by Dependabot; learners never run npm.
+      - name: Install the checker tools
+        working-directory: .github/scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Type check, lint and structure, format, layers, unused, copies and unit tests
+        working-directory: .github/scripts
+        run: npm run check

@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+npm run standards:verify
+npm run format
+npm run lint
+npm run typecheck
+npm run ls-lint
+npm run spell

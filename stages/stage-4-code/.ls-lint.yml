@@ -1,0 +1,17 @@
+ls:
+  # Hidden dot-directories keep their leading dot (tooling names such as .github or local .vscode
+  # and .idea); the rest is kebab-case.
+  .dir: kebab-case | regex:^\.[a-z0-9]+(-[a-z0-9]+)*$
+  .ts: kebab-case
+  .test.ts: kebab-case
+
+ignore:
+  # Git metadata, dependencies and local outputs use names controlled by their tools.
+  - .git
+  - node_modules
+  - dist
+  - coverage
+  - test-results
+  - playwright-report
+  # GitLab requires this exact directory name for merge request templates.
+  - .gitlab/merge_request_templates

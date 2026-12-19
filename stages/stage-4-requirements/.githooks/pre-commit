@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+# Quick checks of the shared code standard before each commit; the pre-push hook runs the full check.
+npm run format
+npm run lint
+npm run typecheck
+npm run ls-lint
+npm run spell

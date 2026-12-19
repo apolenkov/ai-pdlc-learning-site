@@ -20,6 +20,12 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // spawnSync stops at 1 MiB of output by default and reports it as a failure: a server with many
 // refs lists more than that.
 const MAX_BUFFER = 256 * 1024 * 1024;
+// The tips of the six stage repositories joined into stages/ with their commits unchanged (git subtree
+// add keeps every hash). The guides and lock files of the course pin those hashes, so the old messages
+// are history and are not rewritten; they were written in other repositories under other rules.
+// Commits reachable from a tip are not linted; every commit above a tip, and the join commit, are.
+const IMPORTED_TIPS_FILE =
+  process.env.PRE_PUSH_COMMITLINT_IMPORTED ?? resolve(ROOT, 'scripts', 'imported-history.json');
 
 export interface LintRange {
   from?: string;
@@ -108,9 +114,28 @@ const serverCommits = (target: string): { commits: string[] } | { failure: strin
 const destination = (remote: string | undefined): string =>
   remote !== undefined && /^[\w.-]+$/u.test(remote) ? remote : 'the push destination';
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/** The imported tips this clone has; a clone without them has no imported commits to skip. */
+const importedTips = (): string[] => {
+  let listed: unknown;
+  try {
+    listed = JSON.parse(readFileSync(IMPORTED_TIPS_FILE, 'utf8'));
+  } catch {
+    return [];
+  }
+  if (!isRecord(listed)) return [];
+  return Object.values(listed).filter(
+    (sha): sha is string =>
+      typeof sha === 'string' && git(['cat-file', '-e', `${sha}^{commit}`]).status === 0,
+  );
+};
+
 /** Lints every commit that `to` reaches and none of `known` does, merge messages ignored. */
 const lintAhead = (to: string, known: string[]): boolean => {
-  const ahead = git(['rev-list', '--reverse', '--stdin'], `${to}\n--not\n${known.join('\n')}\n`);
+  const skipped = [...known, ...importedTips()];
+  const ahead = git(['rev-list', '--reverse', '--stdin'], `${to}\n--not\n${skipped.join('\n')}\n`);
   if (ahead.status !== 0) return false;
   let ok = true;
   for (const sha of ahead.out.split('\n').filter(Boolean)) {
@@ -138,9 +163,10 @@ const lintRange = (range: LintRange, server: string[] = [], base?: string): bool
   const to = git(['rev-parse', '--verify', `${range.to}^{commit}`]);
   if (to.status !== 0) return false;
   if (range.from) {
-    return base === undefined
+    // commitlint reads the whole range by itself; it cannot skip the imported commits, lintAhead can.
+    return base === undefined && importedTips().length === 0
       ? commitlint(['--from', range.from, '--to', to.out])
-      : lintAhead(to.out, [range.from, base]);
+      : lintAhead(to.out, base === undefined ? [range.from] : [range.from, base]);
   }
   // A new ref: the commits the destination server already has are not ours to check, so a branch
   // cut from main is not blamed for old commits. Everything else is — including commits that live

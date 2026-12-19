@@ -135,8 +135,8 @@ const implementationHandoff = (
 ): string => {
   const developerHandoffUrl =
     handoffKind === 'store'
-      ? 'https://github.com/apolenkov/ai-pdlc-learning-stage-4-code/blob/69a6f7ac94cfc84ed04eac8072e5bf4cff2fc8e2/docs/developer-handoff.md'
-      : 'https://github.com/apolenkov/ai-pdlc-learning-stage-3/blob/17d105dc714948f317ef78804df1eec38f3acf8d/docs/developer-handoff.md';
+      ? 'https://github.com/apolenkov/ai-pdlc-learning-site/blob/69a6f7ac94cfc84ed04eac8072e5bf4cff2fc8e2/docs/developer-handoff.md'
+      : 'https://github.com/apolenkov/ai-pdlc-learning-site/blob/17d105dc714948f317ef78804df1eec38f3acf8d/docs/developer-handoff.md';
   const messageExample = {
     label: 'Первое сообщение разработчика модели',
     content: handoffMessages[handoffKind],

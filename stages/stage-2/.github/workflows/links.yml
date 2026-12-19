@@ -1,0 +1,28 @@
+# Network checks of the late-start kit for course step 2 (see docs/maintenance.md): course pages,
+# links between steps, the solved step 1 and 2 branches. They depend on pages and branches outside
+# this repository, so they run in their own workflow on demand: a foreign page that is down must not
+# turn a pull request red, and the README badge does not show it.
+# To check external links run `node scripts/check.ts --online` or start this workflow by hand.
+name: links
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  online:
+    name: online (course pages, links between steps, step 1 reference)
+    if: github.repository == 'apolenkov/ai-pdlc-learning-stage-2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+      # Prints the SHAs of the reference branches it read, so a red run can be traced after they move.
+      - run: node scripts/check.ts --online

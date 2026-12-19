@@ -1,0 +1,116 @@
+# Checks of the folders under stages/. Each folder was its own repository and keeps its own checks
+# (package.json, lint rules, tests); the source checks of the site in checks.yml leave them out.
+# One matrix entry per folder with a package.json; scripts/stages-ci.test.ts fails when a folder is
+# missing here, an action is not pinned to a full SHA or the token can write.
+name: stages
+
+on:
+  pull_request:
+    paths:
+      - 'stages/**'
+      - '.github/workflows/stages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('stages-pr-{0}', github.ref) || format('stages-run-{0}', github.run_id) }}
+  cancel-in-progress: true
+
+env:
+  LYCHEE_VERSION: 0.24.2
+  LYCHEE_SHA256: 1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a
+
+jobs:
+  stage:
+    name: ${{ matrix.stage }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENSPEC_TELEMETRY: '0'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Step 1: the checker lives in .github/scripts. Its pins name the commits of the example
+          # branches, which stay in the archived repository (stages/README.md), so they are fetched first.
+          - stage: stage-1
+            node-version-file: stages/stage-1/.github/scripts/.node-version
+            example-branches: https://github.com/apolenkov/ai-pdlc-learning-stage-1
+            lychee: true
+            commands: |
+              npm ci --prefix .github/scripts --ignore-scripts --no-audit --no-fund
+              node --test .github/scripts/check-course.test.ts
+              node .github/scripts/check-course.ts
+              npm run check --prefix .github/scripts
+              "$RUNNER_TEMP/lychee" --offline --config lychee.toml .
+          - stage: stage-2
+            node-version-file: .nvmrc
+            commands: |
+              npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+              npm run check --prefix scripts
+          - stage: stage-3
+            node-version-file: stages/stage-3/.nvmrc
+            lychee: true
+            commands: |
+              npm ci --no-audit --no-fund
+              npm run check
+              npm run test:e2e
+              "$RUNNER_TEMP/lychee" --offline --config lychee.toml --root-dir "$PWD" .
+          - stage: stage-4-code
+            node-version-file: stages/stage-4-code/.nvmrc
+            lychee: true
+            commands: |
+              npm ci --no-audit --no-fund
+              npm audit --omit=dev --audit-level=high
+              npm run check:code
+              npm run test:e2e
+              "$RUNNER_TEMP/lychee" --offline --config lychee.toml .
+          - stage: stage-4-requirements
+            node-version-file: stages/stage-4-requirements/.nvmrc
+            commands: |
+              npm ci
+              npm run check
+          # check-example.ts compares main with the example branch of the archived repository, so only
+          # the folder's own checks (types, lint, format, unit tests, standard hash) run here.
+          - stage: git-markdown-intent
+            node-version-file: .nvmrc
+            lychee: true
+            commands: |
+              npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+              npm test --prefix scripts
+              "$RUNNER_TEMP/lychee" --no-progress --offline --include-fragments --exclude-path node_modules './**/*.md' '.github/*.md' '.gitlab/**/*.md'
+    defaults:
+      run:
+        working-directory: stages/${{ matrix.stage }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: ${{ matrix.node-version-file }}
+      - name: Example branch commits from the archived repository
+        if: matrix.example-branches
+        env:
+          ARCHIVE: ${{ matrix.example-branches }}
+        run: git fetch --no-tags "$ARCHIVE" 'refs/heads/course/example/*:refs/remotes/archive/course/example/*'
+      - name: Install lychee
+        if: matrix.lychee
+        run: |
+          archive="$RUNNER_TEMP/lychee.tar.gz"
+          curl -fsSL -o "$archive" "https://github.com/lycheeverse/lychee/releases/download/lychee-v${LYCHEE_VERSION}/lychee-x86_64-unknown-linux-gnu.tar.gz"
+          echo "${LYCHEE_SHA256}  $archive" | sha256sum --check --strict
+          tar -xzf "$archive" -C "$RUNNER_TEMP" --strip-components=1 lychee-x86_64-unknown-linux-gnu/lychee
+      - name: Checks of the folder
+        env:
+          COMMANDS: ${{ matrix.commands }}
+        run: |
+          set -eo pipefail
+          while IFS= read -r command; do
+            [ -n "$command" ] || continue
+            echo "+ $command"
+            bash -c "$command"
+          done <<< "$COMMANDS"

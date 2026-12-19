@@ -1,0 +1,18 @@
+# File and directory names in kebab-case; test files end with .test.ts.
+ls:
+  # Hidden dot-directories keep their leading dot (tooling names such as .github or local .vscode
+  # and .idea); the rest is kebab-case.
+  .dir: kebab-case | regex:^\.[a-z0-9]+(-[a-z0-9]+)*$
+  .ts: kebab-case
+  .test.ts: kebab-case
+  .config.ts: kebab-case
+  .mjs: kebab-case
+  .js: kebab-case
+
+ignore:
+  # Git metadata, dependencies and local outputs use names controlled by their tools.
+  - .git
+  - node_modules
+  - .workspace
+  - dist
+  - coverage

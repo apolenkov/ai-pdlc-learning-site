@@ -1,0 +1,9 @@
+# OpenSpec skills for coding agents live in the universal .agents/skills location
+# (Kilo and other agents load them automatically). They are generator output,
+# rewritten by `openspec update` and never edited by hand, so GitHub collapses
+# them in diffs and leaves them out of language statistics.
+.agents/skills/openspec/** linguist-generated
+.agents/skills/openspec-*/** linguist-generated
+
+# Verify the vendor standard as bytes, including in checkouts using CRLF.
+standards/** -text

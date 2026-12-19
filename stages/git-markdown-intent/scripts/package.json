@@ -1,0 +1,48 @@
+{
+  "name": "ai-pdlc-learning-git-markdown-intent-checks",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Checks that README, main and example/limit-rows of ai-pdlc-learning-git-markdown-intent agree",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "check": "npm test && node check-example.ts",
+    "test": "npm run typecheck && npm run lint && npm run lint:md && npm run format && npm run format:md && npm run spell && npm run ls-lint && npm run standards:verify && npm run layers && npm run unused && npm run copies && npm run test:unit",
+    "test:unit": "node --test --experimental-test-coverage --test-coverage-include=check-example.ts --test-coverage-include-all --test-coverage-lines=99 check-example.test.ts",
+    "typecheck": "node node_modules/typescript-compiler/bin/tsc -p tsconfig.json --pretty false",
+    "lint": "eslint --max-warnings 0 \"**/*.ts\"",
+    "lint:md": "cd .. && markdownlint-cli2 --config .markdownlint-cli2.jsonc \"**/*.md\" \"#**/node_modules\"",
+    "format": "prettier --check \"**/*.{ts,mts,js,mjs,json,yml,yaml}\"",
+    "format:md": "cd .. && prettier --check --config scripts/prettier.config.ts --ignore-path scripts/.prettierignore \"**/*.md\"",
+    "format:write": "prettier --write \"**/*.{ts,mts,js,mjs,json,yml,yaml}\"",
+    "spell": "cspell --no-progress --no-summary \"**/*.ts\"",
+    "layers": "depcruise --config .dependency-cruiser.ts .",
+    "ls-lint": "ls-lint",
+    "unused": "knip --no-progress",
+    "copies": "jscpd --config standards/jscpd.json --format typescript --reporters console .",
+    "standards:verify": "node standards/verify-hash.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@ls-lint/ls-lint": "2.3.2",
+    "@types/node": "26.6.12",
+    "cspell": "10.7.0",
+    "dependency-cruiser": "18.9.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-functional": "10.0.1",
+    "eslint-plugin-security": "4.2.1",
+    "eslint-plugin-simple-import-sort": "14.0.0",
+    "eslint-plugin-sonarjs": "4.2.3",
+    "jiti": "2.7.0",
+    "jscpd": "5.4.3",
+    "knip": "6.56.0",
+    "markdownlint-cli2": "0.24.2",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-compiler": "npm:typescript@7.0.2",
+    "typescript-eslint": "8.75.0"
+  }
+}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2334745f'/%3E%3Cpath d='M9 10h14v3H9zm0 6h6v6H9zm9 0h5v2h-5zm0 4h5v2h-5z' fill='white'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Управляемое изменение OpenSpec: синтетический кредитный калькулятор"
+    />
+    <title>Управляемое изменение OpenSpec · Кредитный калькулятор</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="topbar" aria-label="Навигация">
+        <a
+          class="back"
+          href="https://apolenkov.github.io/ai-pdlc-learning-site/guides/s3-openspec.html"
+          >← К инструкции шага 3</a
+        >
+        <span class="stage">Шаг 3</span>
+      </nav>
+
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Управляемое изменение OpenSpec</p>
+          <h1>Кредитный калькулятор</h1>
+          <p>Намерение, требования, дизайн и задачи связаны в одном изменении.</p>
+        </div>
+        <aside class="privacy">
+          <strong>Данные не сохраняются</strong><br />
+          Расчёт выполняется только в браузере. Это учебный пример, а не банковское предложение.
+        </aside>
+      </header>
+
+      <section class="calculator" aria-label="Расчёт платежа">
+        <!-- Проверку ввода делает src/calculator.ts по принятой спецификации: сумма больше нуля,
+             ставка не меньше нуля, срок целый и больше нуля. -->
+        <form id="loan-form" novalidate>
+          <p class="error-summary" id="error-summary" role="alert" tabindex="-1" hidden></p>
+          <div class="field">
+            <label>
+              Сумма кредита, ₽
+              <input
+                id="principal"
+                name="principal"
+                type="number"
+                step="any"
+                value="3000000"
+                aria-describedby="principal-error"
+                required
+              />
+            </label>
+            <span class="field-error" id="principal-error"></span>
+          </div>
+          <div class="field">
+            <label>
+              Ставка, % годовых
+              <input
+                id="annual-rate"
+                name="annualRate"
+                type="number"
+                min="0"
+                step="any"
+                value="16"
+                aria-describedby="annual-rate-error"
+                required
+              />
+            </label>
+            <span class="field-error" id="annual-rate-error"></span>
+          </div>
+          <div class="field">
+            <label>
+              Срок, месяцев
+              <input
+                id="months"
+                name="months"
+                type="number"
+                min="1"
+                step="1"
+                value="240"
+                aria-describedby="months-error"
+                required
+              />
+            </label>
+            <span class="field-error" id="months-error"></span>
+          </div>
+          <button type="submit">Рассчитать платёж</button>
+        </form>
+
+        <div class="result" role="status" aria-live="polite">
+          <span class="result-label">Ежемесячный платёж</span>
+          <strong class="result-main" id="monthly-payment">—</strong>
+          <dl>
+            <div>
+              <dt>Всего выплат</dt>
+              <dd id="total-payment">—</dd>
+            </div>
+            <div>
+              <dt>Переплата</dt>
+              <dd id="overpayment">—</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="note">
+        <article>
+          <h2>Правило расчёта</h2>
+          <p>
+            Аннуитетный платёж считается по месячной ставке. При нулевой ставке сумма делится на
+            срок. Результат округляется до рубля. Итог равен округлённому платежу, умноженному на
+            срок, поэтому он расходится с точным до полрубля за месяц, а переплата может получиться
+            отрицательной: 100 ₽ на 3 месяца без процентов дают платёж 33 ₽, итог 99 ₽ и переплату
+            -1 ₽.
+          </p>
+        </article>
+        <article>
+          <h2>Проверяемый результат</h2>
+          <p>
+            Для 3 000 000 ₽, 16% и 240 месяцев ежемесячный платёж равен 41 738 ₽. При ошибочных
+            значениях расчёт не выполняется.
+          </p>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="./src/app.ts"></script>
+  </body>
+</html>

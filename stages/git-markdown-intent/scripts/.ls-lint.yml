@@ -1,0 +1,14 @@
+# Naming rules: kebab-case for files and folders.
+ls:
+  .dir: kebab-case | regex:^\.github$
+  .ts: kebab-case
+  .test.ts: kebab-case
+  .md: kebab-case | regex:^(README|CHANGELOG|SECURITY|CONTRIBUTING|REVIEW)$
+  .json: kebab-case
+  .yaml: kebab-case
+  .yml: kebab-case
+  .txt: kebab-case
+
+ignore:
+  - .git
+  - node_modules

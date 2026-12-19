@@ -40,3 +40,5 @@ ignore:
   - .scratch
   - output
   - .stryker-tmp
+  # Each folder under stages/ was its own repository and keeps its own naming rules and checks.
+  - stages

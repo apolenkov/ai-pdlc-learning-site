@@ -1,0 +1,9 @@
+# Local links and anchors only: no network. CI runs this same file (the links job).
+# Run: npm run validate:links (needs lychee: brew install lychee).
+offline = true
+# .github/, .gitlab/ and .agents/ hold templates and skills with links too.
+hidden = true
+include_fragments = "full"
+# Installed and built files, also in a copy without Git where .gitignore does not apply.
+exclude_path = ["(^|/)node_modules/", "(^|/)dist/"]
+no_progress = true
