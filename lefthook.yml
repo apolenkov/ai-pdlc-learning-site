@@ -6,6 +6,9 @@ pre-commit:
       run: node --experimental-strip-types scripts/corp-guard.ts pre-commit
     - name: filenames
       run: node_modules/.bin/ls-lint
+    # The copied standard is hash-pinned: an edit to standards/ stops the commit here.
+    - name: standards
+      run: npm run --silent standards:check
     # Push still checks the entire project, including files affected by changed imports.
     - name: lint
       glob:

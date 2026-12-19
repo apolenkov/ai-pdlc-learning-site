@@ -1,0 +1,3 @@
+{
+  "scripts.spell": "A first cspell run (10.7.0, shared standards/cspell.json, scope: .lefthook, scripts, standards copies and root configs) reports 893 unknown words across 149 distinct terms in existing code: ffmpeg filter names (loudnorm, aresample), Hebrew test fixtures (the shared config ignores Cyrillic only), and tool names (gsap, deepgram, ffprobe). A project word list needs the owner's review of this vocabulary, so the mandatory spell script and its hook calls stay out until that list exists."
+}

@@ -26,6 +26,7 @@ export const gateSteps = (remote: string, address: string): Step[] => [
   gitleaks('git', '--no-banner', '--redact'),
   gitleaks('dir', '--no-banner', '--redact', '.'),
   npm('audit:high'),
+  npm('standards:check'),
   npm('lint'),
   npm('boundaries'),
   npm('format:check'),
@@ -42,6 +43,7 @@ export const gateSteps = (remote: string, address: string): Step[] => [
 ];
 
 export const fullSteps = (output: string | undefined): Step[] => [
+  npm('standards:check'),
   npm('test:coverage'),
   npm('mutation:credit'),
   npm('mutation:guard'),

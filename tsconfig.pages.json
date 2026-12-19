@@ -4,8 +4,9 @@
     "resolveJsonModule": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
+    // The hash-pinned standards copy uses ES2023+ array methods (toSorted in verify-hash.ts).
     "lib": [
-      "ES2022",
+      "ES2024",
       "DOM",
       "DOM.Iterable"
     ]
