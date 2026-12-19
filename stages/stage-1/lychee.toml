@@ -1,0 +1,7 @@
+# Links and anchors in Markdown (docs/repository-check.md).
+# check.yml adds --offline: files and headings only. links.yml runs it as is, so external pages and their anchors are fetched.
+hidden = true
+include_fragments = "full"
+no_progress = true
+max_retries = 3
+timeout = 20

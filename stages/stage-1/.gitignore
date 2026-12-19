@@ -1,0 +1,7 @@
+.DS_Store
+.env
+.env.*
+# Type checker and formatter for .github/scripts, installed by CI or by hand; see docs/repository-check.md.
+.github/scripts/node_modules/
+# Cache written by eslint-plugin-project-structure.
+.github/scripts/projectStructure.cache.json

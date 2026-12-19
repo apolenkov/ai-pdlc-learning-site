@@ -1,0 +1,41 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Type, lint, format and check tools for the course check. The check itself needs only Node.js; learners do not need npm.",
+  "scripts": {
+    "test": "node --test --experimental-test-coverage --test-coverage-lines=91 --test-coverage-branches=85 --test-coverage-functions=90 --test-coverage-include='check-course.ts' --test-coverage-include='lib/*.ts' --test-coverage-exclude='**/*.test.ts' --test-coverage-exclude='**/*.check.ts' check-course.test.ts",
+    "typecheck": "node node_modules/typescript-compiler/bin/tsc -p tsconfig.json --pretty false",
+    "lint": "eslint --max-warnings 0 . && ls-lint && node check-folder-size.ts && npm run lint:md",
+    "lint:md": "cd ../.. && markdownlint-cli2 --config .markdownlint-cli2.jsonc \"**/*.md\" \"#**/node_modules\"",
+    "format": "npm run format:check",
+    "format:check": "prettier --check --config prettier.config.ts '*.ts' 'lib/*.ts' '*.json' && npm run format:md",
+    "format:md": "cd ../.. && prettier --check --config .github/scripts/prettier.config.ts --ignore-path .github/scripts/.prettierignore \"**/*.md\"",
+    "format:write": "prettier --write '*.ts' 'lib/*.ts' '*.json'",
+    "spell": "cspell --no-progress --no-summary \"**/*.ts\" \".dependency-cruiser.ts\"",
+    "layers": "depcruise --config .dependency-cruiser.ts check-course.ts check-course.test.ts check-folder-size.ts lib",
+    "unused": "knip --no-progress",
+    "copies": "jscpd --format typescript --min-lines 8 --min-tokens 30 --threshold 0 --reporters console check-course.ts check-course.test.ts check-folder-size.ts lib",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run spell && npm run layers && npm run unused && npm run copies && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@ls-lint/ls-lint": "2.3.2",
+    "@types/node": "26.6.12",
+    "cspell": "10.7.0",
+    "dependency-cruiser": "18.9.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-functional": "10.0.1",
+    "eslint-plugin-project-structure": "3.14.7",
+    "eslint-plugin-security": "4.2.1",
+    "eslint-plugin-simple-import-sort": "14.0.0",
+    "eslint-plugin-sonarjs": "4.2.3",
+    "jiti": "2.7.0",
+    "jscpd": "5.4.3",
+    "knip": "6.56.0",
+    "markdownlint-cli2": "0.24.2",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-compiler": "npm:typescript@7.0.2",
+    "typescript-eslint": "8.75.0"
+  }
+}
