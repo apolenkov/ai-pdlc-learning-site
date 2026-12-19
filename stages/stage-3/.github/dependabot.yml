@@ -1,0 +1,28 @@
+# Monthly update pull requests for the pinned action SHAs and the dev tooling.
+# OpenSpec stays on the version the course pins; it moves together with the course.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      dev-tooling:
+        dependency-type: development
+    ignore:
+      - dependency-name: "@fission-ai/openspec"
+      # typescript-eslint 8.75.0 supports TypeScript >=4.8.4 <6.1.0, not TypeScript 7.
+      # TypeScript 7.0.2 is already used for type checking through the typescript-compiler alias.
+      # https://typescript-eslint.io/users/dependency-versions/
+      - dependency-name: "typescript"

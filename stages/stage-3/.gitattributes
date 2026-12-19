@@ -1,0 +1,12 @@
+# Formatting checks expect LF: keep LF in every checkout, including core.autocrlf=true.
+* text=auto eol=lf
+
+# OpenSpec integration lives in the universal .agents/skills location (Kilo and
+# other agents load it automatically): the openspec router and openspec-* skills.
+# It is generator output, rewritten by `openspec update`, so GitHub marks it as
+# generated: collapsed in diffs and left out of language statistics.
+.agents/skills/openspec/** linguist-generated
+.agents/skills/openspec-*/** linguist-generated
+
+# Vendored files are checked by byte hash, without checkout transformations.
+standards/** -text
