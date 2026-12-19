@@ -8,4 +8,12 @@ if gitleaks git --help >/dev/null 2>&1; then
 else
   echo "pre-push: no gitleaks 8.19 or newer, secrets were not scanned before this push" >&2
 fi
-exec npm run check
+npm run format
+npm run lint
+npm run typecheck
+npm run layers
+npm run ls-lint
+npm run unused
+npm run copies
+npm run spell
+exec npm run check:project

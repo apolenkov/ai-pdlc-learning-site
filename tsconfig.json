@@ -1,25 +1,23 @@
 {
+  "extends": "./standards/tsconfig-base.json",
   "compilerOptions": {
-    "target": "ES2024",
+    // Only Node tooling imports eslint-plugin-project-structure, whose declarations
+    // reference an internal @typescript-eslint/utils path that NodeNext cannot resolve.
+    "skipLibCheck": true,
     "lib": ["ES2024", "DOM", "DOM.Iterable"],
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
-    "noImplicitOverride": true,
-    "noFallthroughCasesInSwitch": true,
-    "noImplicitReturns": true,
-    "noUncheckedSideEffectImports": true,
-    "allowUnreachableCode": false,
-    "allowUnusedLabels": false,
-    "verbatimModuleSyntax": true,
-    "allowImportingTsExtensions": true,
-    "erasableSyntaxOnly": true,
-    "noEmit": true,
-    "types": []
+    "types": ["node"]
   },
-  "include": ["src/**/*.ts"]
+  "include": [
+    "src/**/*.ts",
+    "scripts/**/*.ts",
+    "test/**/*.ts",
+    "e2e/**/*.ts",
+    "vite.config.ts",
+    "playwright.config.ts",
+    "eslint.config.ts",
+    "prettier.config.ts",
+    ".dependency-cruiser.ts",
+    "knip.ts",
+    "standards/verify-hash.ts"
+  ]
 }

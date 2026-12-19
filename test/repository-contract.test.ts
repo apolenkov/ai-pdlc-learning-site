@@ -5,6 +5,8 @@ import { test } from "node:test";
 
 import { parse } from "yaml";
 
+import checks from "../standards/checks.json" with { type: "json" };
+
 const root = resolve(import.meta.dirname, "..");
 const read = (path: string) => readFile(resolve(root, path), "utf8");
 
@@ -25,8 +27,14 @@ interface Workflow {
   jobs: Record<string, Job>;
 }
 
-function assertTriggers(hook: string, workflow: Workflow): void {
-  assert.match(hook, /^exec npm run check$/mu);
+function assertHookScripts(hook: string, scripts: string[]): void {
+  assert.deepEqual(
+    [...hook.matchAll(/^(?:exec )?npm run ([\w:-]+)$/gmu)].map((match) => match[1]),
+    scripts,
+  );
+}
+
+function assertTriggers(workflow: Workflow): void {
   assert.deepEqual(
     Object.keys(workflow.on),
     ["workflow_dispatch"],
@@ -77,12 +85,15 @@ function assertPinnedActions(workflow: Workflow, workflowText: string): void {
 }
 
 test("CI runs the pre-push check, the Chrome test, a link check and a full-history secret scan on pinned actions", async () => {
-  const [workflowText, hook] = await Promise.all([
+  const [workflowText, prePush, preCommit] = await Promise.all([
     read(".github/workflows/ci.yml"),
     read(".githooks/pre-push"),
+    read(".githooks/pre-commit"),
   ]);
   const workflow = parse(workflowText) as Workflow;
-  assertTriggers(hook, workflow);
+  assertHookScripts(prePush, [...checks.hooks["pre-push"], "check:project"]);
+  assertHookScripts(preCommit, checks.hooks["pre-commit"]);
+  assertTriggers(workflow);
   assertWorkflowJobs(workflow);
   assertPinnedActions(workflow, workflowText);
 });
@@ -94,10 +105,12 @@ test("security policy points to private vulnerability reporting", async () => {
   );
 });
 
-test("a Store-only config leaves no local copy of the specs to edit", async (t) => {
+test("OpenSpec paths follow the repository or Store configuration", async () => {
   const config = await read("openspec/config.yaml");
   if (!/^store:\s*sdd-credit-calculator-product-meta\s*$/mu.test(config)) {
-    t.skip("no Store-only config on this branch");
+    await Promise.all(
+      ["openspec/specs", "openspec/changes"].map((dir) => access(resolve(root, dir))),
+    );
     return;
   }
   await Promise.all(

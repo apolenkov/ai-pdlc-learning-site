@@ -24,7 +24,7 @@ const realisticLoan = fc.record({
   months: fc.integer({ min: 1, max: 600 }),
 });
 
-describe("calculateLoan: примеры спецификации", () => {
+await describe("calculateLoan: примеры спецификации", () => {
   it("3 000 000 ₽, 16 %, 240 месяцев → 41 738 ₽", () => {
     assert.deepEqual(calculateLoan({ principal: 3_000_000, annualRate: 16, months: 240 }), {
       monthlyPayment: 41_738,
@@ -42,7 +42,7 @@ describe("calculateLoan: примеры спецификации", () => {
   });
 });
 
-describe("calculateLoan: эталоны", () => {
+await describe("calculateLoan: эталоны", () => {
   // Expected payments were computed independently with 60-digit decimal arithmetic
   // (Python decimal, the PMT formula), not with this code.
   const references: [principal: number, annualRate: number, months: number, payment: number][] = [
@@ -66,7 +66,7 @@ describe("calculateLoan: эталоны", () => {
   });
 });
 
-describe("calculateLoan: свойства", () => {
+await describe("calculateLoan: свойства", () => {
   it("платёж отличается от точного не больше чем на полрубля", () => {
     assert.doesNotThrow(() => {
       fc.assert(
@@ -93,7 +93,7 @@ describe("calculateLoan: свойства", () => {
   });
 });
 
-describe("calculateLoan: свойства", () => {
+await describe("calculateLoan: свойства", () => {
   it("результаты — целые рубли, итог равен платежу за весь срок", () => {
     assert.doesNotThrow(() => {
       fc.assert(
@@ -121,7 +121,7 @@ describe("calculateLoan: свойства", () => {
   });
 });
 
-describe("calculateLoan: свойства", () => {
+await describe("calculateLoan: свойства", () => {
   it("любой допустимый ввод даёт целые рубли или понятную ошибку, но не NaN и не Infinity", () => {
     const anyValidLoan = fc.record({
       principal: fc.double({ min: Number.MIN_VALUE, noNaN: true, noDefaultInfinity: true }),
@@ -146,7 +146,7 @@ describe("calculateLoan: свойства", () => {
   });
 });
 
-describe("calculateLoan: числовая устойчивость", () => {
+await describe("calculateLoan: числовая устойчивость", () => {
   it("ставка у нуля не превращается в деление на ноль", () => {
     // 1 + 1e-15 / 12 rounds to 1 in float64; the textbook formula would return Infinity here.
     assert.equal(naivePayment({ principal: 120_000, annualRate: 1e-13, months: 12 }), Infinity);
@@ -177,7 +177,7 @@ describe("calculateLoan: числовая устойчивость", () => {
   });
 });
 
-describe("calculateLoan: известное поведение baseline с округлённым платежом", () => {
+await describe("calculateLoan: известное поведение baseline с округлённым платежом", () => {
   // The baseline rounds the payment and multiplies it by the term; the accepted spec does not
   // define the total. Totals from the unrounded payment are a separate change to the spec.
   const cases: [
@@ -204,7 +204,7 @@ describe("calculateLoan: известное поведение baseline с ок�
   });
 });
 
-describe("calculateLoan: ошибки ввода", () => {
+await describe("calculateLoan: ошибки ввода", () => {
   it("отклоняет значения вне спецификации", () => {
     assert.throws(() => calculateLoan({ principal: 0, annualRate: 16, months: 12 }), /больше нуля/);
     assert.throws(
@@ -218,7 +218,7 @@ describe("calculateLoan: ошибки ввода", () => {
   });
 });
 
-describe("calculateLoan: ошибки ввода", () => {
+await describe("calculateLoan: ошибки ввода", () => {
   [-1, Number.NaN, Number.POSITIVE_INFINITY].forEach((principal) => {
     it(`отклоняет недопустимую сумму ${String(principal)}`, () => {
       assert.throws(() => calculateLoan({ principal, annualRate: 16, months: 12 }), /больше нуля/);
@@ -226,7 +226,7 @@ describe("calculateLoan: ошибки ввода", () => {
   });
 });
 
-describe("calculateLoan: ошибки ввода", () => {
+await describe("calculateLoan: ошибки ввода", () => {
   [Number.NaN, Number.POSITIVE_INFINITY].forEach((annualRate) => {
     it(`отклоняет нечисловую или бесконечную ставку ${String(annualRate)}`, () => {
       assert.throws(
@@ -237,7 +237,7 @@ describe("calculateLoan: ошибки ввода", () => {
   });
 });
 
-describe("calculateLoan: ошибки ввода", () => {
+await describe("calculateLoan: ошибки ввода", () => {
   [0, -1, Number.NaN, Number.POSITIVE_INFINITY].forEach((months) => {
     it(`отклоняет недопустимый срок ${String(months)}`, () => {
       assert.throws(

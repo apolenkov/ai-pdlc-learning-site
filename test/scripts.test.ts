@@ -49,7 +49,7 @@ async function projectWithGitignore(t: TestContext, gitignore: string): Promise<
   return join(root, "pkg");
 }
 
-describe("privacy scan", () => {
+await describe("privacy scan", () => {
   it("passes a clean tree with a binary file in it", async (t) => {
     const root = await fixture(t, {
       "index.html": cleanPage,
@@ -78,7 +78,7 @@ describe("privacy scan", () => {
   });
 });
 
-describe("privacy scan", () => {
+await describe("privacy scan", () => {
   it("in a project kept as a subfolder of a checkout still skips what .gitignore lists", async (t) => {
     const project = await projectWithGitignore(t, ".env\n");
     assert.deepEqual(findPrivacyIssues(project), ["src/a.ts: найден сетевой API"]);
@@ -98,7 +98,7 @@ describe("privacy scan", () => {
   });
 });
 
-describe("privacy scan", () => {
+await describe("privacy scan", () => {
   it("keeps a whitelist .gitignore of a project kept inside a checkout", async (t) => {
     const project = await projectWithGitignore(t, "*\n!.gitignore\n!src/\n!src/**\n");
     assert.deepEqual(findPrivacyIssues(project), ["src/a.ts: найден сетевой API"]);
@@ -121,7 +121,7 @@ describe("privacy scan", () => {
   });
 });
 
-describe("privacy scan", () => {
+await describe("privacy scan", () => {
   it("finds network, storage and resource loading in src and public", async (t) => {
     const root = await fixture(t, {
       "src/a.ts": "await fetch('/x');",
@@ -151,7 +151,7 @@ describe("privacy scan", () => {
   });
 });
 
-describe("privacy scan", () => {
+await describe("privacy scan", () => {
   it("finds external resources, inline scripts and form targets in pages and styles", async (t) => {
     const root = await fixture(t, {
       "a.html": '<script src="https://cdn.example.org/x.js"></script>',
@@ -201,7 +201,7 @@ async function repository(t: TestContext): Promise<string> {
   return root;
 }
 
-describe("installHooks", () => {
+await describe("installHooks", () => {
   it("points a fresh checkout at .githooks", async (t) => {
     const root = await repository(t);
     assert.equal(installHooks(root, isolated), "installed");
@@ -228,7 +228,7 @@ function installHooksInChild(root: string, env: NodeJS.ProcessEnv): string {
   }).trim();
 }
 
-describe("installHooks", () => {
+await describe("installHooks", () => {
   it("keeps a hooks path from GIT_CONFIG_GLOBAL in the process environment", async (t) => {
     const root = await repository(t);
     const home = await fixture(t, { gitconfig: "[core]\n\thooksPath = global-hooks\n" });

@@ -7,3 +7,6 @@
 # generated: collapsed in diffs and left out of language statistics.
 .agents/skills/openspec/** linguist-generated
 .agents/skills/openspec-*/** linguist-generated
+
+# Vendored files are checked by byte hash, without checkout transformations.
+standards/** -text

@@ -82,7 +82,30 @@ function openCalculator(t: TestContext) {
   };
 }
 
-describe("форма калькулятора на странице index.html", () => {
+function assertErrorSummaryFocused(calculator: ReturnType<typeof openCalculator>): void {
+  assert.equal(calculator.errorSummary.hidden, false);
+  // Comparing identity avoids rendering the whole DOM when focus is wrong.
+  assert.ok(
+    calculator.document.activeElement === calculator.errorSummary,
+    "focus must move to the error summary",
+  );
+}
+
+function assertAccessibleResults(calculator: ReturnType<typeof openCalculator>): void {
+  const region = calculator.document.querySelector(".result");
+
+  assert.ok(region, ".result is missing in index.html");
+  assert.equal(region.getAttribute("role"), "status");
+  assert.equal(region.getAttribute("aria-live"), "polite");
+  RESULT_IDS.forEach((id) => {
+    assert.ok(
+      region.contains(calculator.document.getElementById(id)),
+      `#${id} is outside the live region`,
+    );
+  });
+}
+
+await describe("форма калькулятора на странице index.html", () => {
   it("сразу показывает расчёт по примеру спецификации", (t) => {
     const calculator = openCalculator(t);
 
@@ -101,17 +124,12 @@ describe("форма калькулятора на странице index.html",
     assert.match(calculator.fieldError("annual-rate-error"), /Ставка должна быть числом/);
     assert.equal(calculator.inputs.annualRate.getAttribute("aria-invalid"), "true");
     assert.equal(calculator.inputs.principal.getAttribute("aria-invalid"), "false");
-    assert.equal(calculator.errorSummary.hidden, false);
-    // assert.equal would print the whole happy-dom tree on failure; compare identity instead.
-    assert.ok(
-      calculator.document.activeElement === calculator.errorSummary,
-      "focus must move to the error summary",
-    );
+    assertErrorSummaryFocused(calculator);
     assert.equal(prevented, true);
   });
 });
 
-describe("форма калькулятора на странице index.html", () => {
+await describe("форма калькулятора на странице index.html", () => {
   it("явно введённый 0% считается без процентов", async (t) => {
     const calculator = openCalculator(t);
     const prevented = await calculator.submit({
@@ -130,21 +148,11 @@ describe("форма калькулятора на странице index.html",
 
   it("результаты лежат в live-регионе, который объявит их программа чтения с экрана", (t) => {
     const calculator = openCalculator(t);
-    const region = calculator.document.querySelector(".result");
-
-    assert.ok(region, ".result is missing in index.html");
-    assert.equal(region.getAttribute("role"), "status");
-    assert.equal(region.getAttribute("aria-live"), "polite");
-    RESULT_IDS.forEach((id) => {
-      assert.ok(
-        region.contains(calculator.document.getElementById(id)),
-        `#${id} is outside the live region`,
-      );
-    });
+    assertAccessibleResults(calculator);
   });
 });
 
-describe("форма калькулятора на странице index.html", () => {
+await describe("форма калькулятора на странице index.html", () => {
   it("недопустимая сумма отклоняется с сообщением у поля", async (t) => {
     const calculator = openCalculator(t);
     await calculator.submit({ principal: "0" });
@@ -179,7 +187,7 @@ function forEachField(callback: (name: keyof CalculatorInputs, errorId: string) 
   });
 }
 
-describe("форма калькулятора на странице index.html", () => {
+await describe("форма калькулятора на странице index.html", () => {
   it("текст ошибки не входит в подпись поля", async (t) => {
     const calculator = openCalculator(t);
     await calculator.submit({ principal: "0", annualRate: "", months: "1.5" });
@@ -206,7 +214,7 @@ describe("форма калькулятора на странице index.html",
   });
 });
 
-describe("форма калькулятора на странице index.html", () => {
+await describe("форма калькулятора на странице index.html", () => {
   it("ошибка очищает все прежние результаты, исправление восстанавливает расчёт", async (t) => {
     const calculator = openCalculator(t);
     await calculator.submit({ principal: String(Number.MAX_VALUE) });
