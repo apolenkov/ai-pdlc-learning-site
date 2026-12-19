@@ -1,0 +1,18 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+.playwright-cli/
+output/playwright/
+.workspace/
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# project-structure cache written by eslint-plugin-project-structure
+projectStructure.cache.json

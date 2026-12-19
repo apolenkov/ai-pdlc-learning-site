@@ -1,0 +1,7 @@
+apolenkov
+hmr
+openspec
+pdlc
+pmt
+reinitialise
+sdd
