@@ -1,0 +1,4 @@
+node_modules/
+
+# Exception: `intent.md` is compared byte for byte with the example branch by check-example.ts; formatting it would diverge from that branch.
+../intent.md

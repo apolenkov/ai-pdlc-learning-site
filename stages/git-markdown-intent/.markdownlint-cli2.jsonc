@@ -1,0 +1,7 @@
+{
+  "$schema": "https://raw.githubusercontent.com/DavidAnson/markdownlint-cli2/v0.24.2/schema/markdownlint-cli2-config-schema.json",
+  "config": {
+    // Prettier owns whitespace and layout, so the official style disables overlapping markdownlint rules.
+    "extends": "markdownlint/style/prettier",
+  },
+}

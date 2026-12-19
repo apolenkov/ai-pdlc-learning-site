@@ -1,0 +1,58 @@
+# Keeps the course example honest on manual dispatch.
+# - example: npm run check - type check, ESLint, Prettier, cspell, ls-lint, knip,
+#   the tests of the check and the check itself (scripts/check-example.ts):
+#   main is still the starting point of the exercise,
+#   and example/limit-rows makes exactly the change README describes.
+# - links: links and anchors in the Markdown files, local files only (--offline), so an
+#   outside site being down never turns this workflow red. External addresses are
+#   checked by links.yml, a workflow of its own.
+# Forks skip both jobs: after the lesson a learner's main already has the limit.
+name: check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  example:
+    if: ${{ !github.event.repository.fork }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: scripts
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The check reads the history of example/limit-rows.
+          fetch-depth: 0
+          persist-credentials: false
+      # On a push to the example, check main against the pushed example.
+      - if: github.ref_name == 'example/limit-rows'
+        working-directory: .
+        run: git switch --quiet --detach origin/main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run check
+
+  links:
+    if: ${{ !github.event.repository.fork }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --no-progress --offline --include-fragments
+            './**/*.md' '.github/*.md' '.gitlab/**/*.md'

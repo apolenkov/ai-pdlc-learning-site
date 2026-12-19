@@ -1,0 +1,9 @@
+{
+  "extends": "./standards/tsconfig-base.json",
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": ["*.ts", "standards/*.ts", ".dependency-cruiser.ts"]
+}
