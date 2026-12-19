@@ -45,7 +45,7 @@ import {
 } from "./check.ts";
 import { foldersOverLimit } from "./check-folder-files.ts";
 
-describe("markdown helpers", () => {
+await describe("markdown helpers", () => {
   it("builds GitHub anchors from Cyrillic headings with punctuation", () => {
     assert.equal(
       githubSlug("Через терминал · точные команды и восстановление"),
@@ -72,7 +72,7 @@ describe("markdown helpers", () => {
   });
 });
 
-describe("localRepo", () => {
+await describe("localRepo", () => {
   it("walks the folder outside Git and lists only tracked files in a clone without origin", () => {
     const dir = mkdtempSync(join(tmpdir(), "kit-"));
     const env = cleanGitEnv();
@@ -93,7 +93,7 @@ describe("localRepo", () => {
   });
 });
 
-describe("folder structure", () => {
+await describe("folder structure", () => {
   it("allows up to 12 .ts files in a folder and rejects 13", () => {
     const dir = mkdtempSync(join(tmpdir(), "folders-"));
     const writeTs = (file: string): void => {
@@ -110,7 +110,7 @@ describe("folder structure", () => {
   });
 });
 
-describe("contract arithmetic", () => {
+await describe("contract arithmetic", () => {
   it("matches the payments of the baseline", () => {
     assert.equal(annuityPayment(3_000_000, 16, 240), 41_738);
     assert.equal(annuityPayment(120_000, 0, 12), 10_000);
@@ -140,7 +140,7 @@ describe("contract arithmetic", () => {
   });
 });
 
-describe("checkContent baseline and payments", () => {
+await describe("checkContent baseline and payments", () => {
   it("passes on the committed kit", () => {
     assert.deepEqual(failing(repo), []);
   });
@@ -168,7 +168,7 @@ describe("checkContent baseline and payments", () => {
   });
 });
 
-describe("checkContent document rules", () => {
+await describe("checkContent document rules", () => {
   it("rejects learner work committed to the kit", () => {
     assert.deepEqual(failing(changed({}, { "intents/clear-calculation-result.md": "# Замысел" })), [
       "baseline-state",
@@ -193,7 +193,7 @@ describe("checkContent document rules", () => {
   });
 });
 
-describe("checkContent labels and counts", () => {
+await describe("checkContent labels and counts", () => {
   it("rejects a document where every copy of a counted phrase has another number", () => {
     assert.deepEqual(
       failingEdit("review/request.md", (text) =>
@@ -222,7 +222,7 @@ describe("checkContent labels and counts", () => {
   });
 });
 
-describe("checkContent local links", () => {
+await describe("checkContent local links", () => {
   it("rejects a broken file link, a broken anchor and a malformed escape", () => {
     const broken = changed({
       "README.md": (text) =>
@@ -237,7 +237,7 @@ describe("checkContent local links", () => {
   });
 });
 
-describe("checkReference", () => {
+await describe("checkReference", () => {
   it("accepts references that add one step 1 and three reset scenarios to the baseline", () => {
     assert.deepEqual(referenceProblems(step1Md, step2Md()), []);
   });
@@ -263,7 +263,7 @@ describe("checkReference", () => {
   });
 });
 
-describe("checkReference rejection", () => {
+await describe("checkReference rejection", () => {
   it("rejects each broken part of a reference", () => {
     referenceCases.forEach(([s1, s2, expected]) => {
       assert.ok(
@@ -282,7 +282,7 @@ describe("checkReference rejection", () => {
   });
 });
 
-describe("online pages and GitHub links", () => {
+await describe("online pages and GitHub links", () => {
   it("follows the language redirect and finds the fragment", async () => {
     await expectUrlOk("https://course.test/a.html#jira");
     await expectUrlProblem("https://course.test/a.html#kilo", /no element #kilo/);
@@ -308,7 +308,7 @@ describe("online pages and GitHub links", () => {
   });
 });
 
-describe("online reference commits", () => {
+await describe("online reference commits", () => {
   it("reads the reference specifications at the listed commits and reports them", async () => {
     const legacy = changed({
       "README.md": () =>
@@ -328,7 +328,7 @@ describe("online reference commits", () => {
   });
 });
 
-describe("online repository identity", () => {
+await describe("online repository identity", () => {
   it("says when it cannot tell which repository it checks", async () => {
     const kit = {
       ...changed({

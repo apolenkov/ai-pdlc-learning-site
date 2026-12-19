@@ -1,0 +1,6 @@
+{
+  "hooks": {
+    "pre-commit": "Course repository: learners commit Markdown edits in their own forks and must not add Node.js or npm tools in steps 1 and 2, so Git hooks that need them would block the exercise; npm run check and the check workflow run every script instead.",
+    "pre-push": "Course repository: learners push Markdown edits from their own forks and must not add Node.js or npm tools in steps 1 and 2, so Git hooks that need them would block the exercise; npm run check and the check workflow run every script instead."
+  }
+}

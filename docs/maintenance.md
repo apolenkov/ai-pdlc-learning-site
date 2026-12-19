@@ -46,7 +46,7 @@ node scripts/check.ts --online
 npm ci --prefix scripts --ignore-scripts && npm run check --prefix scripts
 ```
 
-Тесты портят копию комплекта в памяти по одному месту (тест `localRepo` работает во временной папке) и проверяют, что поломку ловит нужная проверка. Онлайн-часть тестируется на подставной сети. Типы проверяет `tsc` по `scripts/tsconfig.json`. Версия `tsc`, типов Node.js и остальных пакетов закреплена в `scripts/package-lock.json`, поэтому команда `npm ci --prefix scripts --ignore-scripts && npm run check --prefix scripts` даёт тот же результат, что и CI: она запускает `typecheck`, `lint` (ESLint с деревом папок, ls-lint и проверкой лимита 12 `.ts`-файлов в папке), `format:check` (Prettier), `layers` (dependency-cruiser), `unused` (knip), `copies` (jscpd), `test:unit` и `test:content`. Эти пакеты нужны только сопровождающему, ученик их не ставит.
+Тесты портят копию комплекта в памяти по одному месту (тест `localRepo` работает во временной папке) и проверяют, что поломку ловит нужная проверка. Онлайн-часть тестируется на подставной сети. Типы проверяет `tsc` по `scripts/tsconfig.json`. Версия `tsc`, типов Node.js и остальных пакетов закреплена в `scripts/package-lock.json`, поэтому команда `npm ci --prefix scripts --ignore-scripts && npm run check --prefix scripts` даёт тот же результат, что и CI: она запускает `standards:verify` (хеши копии общего стандарта в `scripts/standards/`), `typecheck`, `lint` (ESLint с деревом папок, ls-lint и проверкой лимита 12 `.ts`-файлов в папке), `format:check` (Prettier), `layers` (dependency-cruiser), `unused` (knip), `copies` (jscpd), `test:unit` и `test:content`. Эти пакеты нужны только сопровождающему, ученик их не ставит.
 
 ## CI
 

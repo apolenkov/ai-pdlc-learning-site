@@ -1,26 +1,9 @@
 {
   // Type-checks the maintainer scripts: `npm run typecheck` inside scripts/ (or from the repo root
-  // `npm --prefix scripts run typecheck`). Node.js runs the files directly by stripping types, so only
-  // erasable syntax is allowed and imports name the .ts file.
+  // `npm --prefix scripts run typecheck`). Node.js runs the files directly by stripping types, so the shared
+  // base (standards/tsconfig-base.json) allows only erasable syntax and imports name the .ts file.
+  "extends": "./standards/tsconfig-base.json",
   "compilerOptions": {
-    "target": "ES2024",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "allowImportingTsExtensions": true,
-    "erasableSyntaxOnly": true,
-    "verbatimModuleSyntax": true,
-    "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
-    "noImplicitOverride": true,
-    "noFallthroughCasesInSwitch": true,
-    "noImplicitReturns": true,
-    "noUncheckedSideEffectImports": true,
-    "allowUnreachableCode": false,
-    "allowUnusedLabels": false,
-    "noEmit": true,
     // Exception: dependency .d.ts files are not ours to fix; eslint-plugin-project-structure
     // imports @typescript-eslint/utils/dist/ts-eslint, which NodeNext cannot resolve in its d.ts.
     // Our own code is still checked in full.
