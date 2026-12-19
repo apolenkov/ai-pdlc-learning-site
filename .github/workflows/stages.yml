@@ -80,7 +80,7 @@ jobs:
             commands: |
               npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
               npm test --prefix scripts
-              "$RUNNER_TEMP/lychee" --no-progress --offline --include-fragments './**/*.md' '.github/*.md' '.gitlab/**/*.md'
+              "$RUNNER_TEMP/lychee" --no-progress --offline --include-fragments --exclude-path node_modules './**/*.md' '.github/*.md' '.gitlab/**/*.md'
     defaults:
       run:
         working-directory: stages/${{ matrix.stage }}
