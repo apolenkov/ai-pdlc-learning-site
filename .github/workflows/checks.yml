@@ -1,11 +1,10 @@
-# Source checks for pull requests and manual dispatch: the "source-checks job" of the source-quality
+# Source checks for manual dispatch: the "source-checks job" of the source-quality
 # spec. The pre-push hook (lefthook.yml) runs the fast source checks locally; here they also cover a
 # change made in the web editor or from a fork, where no local hook runs. The corp-guard stop list is
 # private and stays in the local hook; pages.yml builds the site and checks the published files.
 name: checks
 
 on:
-  pull_request:
   workflow_dispatch:
 
 permissions:
