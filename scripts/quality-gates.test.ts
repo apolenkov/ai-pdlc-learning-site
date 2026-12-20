@@ -11,9 +11,11 @@ const isolatedProject = async (t: TestContext) => {
   await mkdir(join(ROOT, '.cache'), { recursive: true });
   const project = await mkdtemp(join(ROOT, '.cache', 'quality-gate-'));
   t.after(() => rm(project, { recursive: true, force: true }));
+  await mkdir(join(project, 'standards'));
   for (const name of [
     'package.json',
     'eslint.config.ts',
+    'standards/test-syntax.ts',
     'tsconfig.base.json',
     'tsconfig.eslint.json',
     '.prettierrc.json',
@@ -40,7 +42,14 @@ const runTool = (project: string, binary: string, args: string[]) => {
   return result;
 };
 
+const testImport = "import test from 'node:test';\n";
+const restricted = 'no-restricted-syntax';
 const cases = [
+  ['normal.test', testImport + "await test('normal', t => t.assert.equal(1 + 1, 2));", null],
+  ['todo.test', testImport + "await test('pending', t => t.todo());", restricted],
+  ['conditional.test', testImport + "if (process.env.CI) await test('ci', () => {});", restricted],
+  ['only.test', testImport + "await test.only('focused', () => {});", restricted],
+  ['skip.test', testImport + "await test('missing', t => t.skip());", restricted],
   ['safe', 'export const total = 1;\n', null],
   [
     'unsafe',
