@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdir, mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test, { type TestContext } from 'node:test';
 import type { Page } from 'puppeteer-core';
@@ -138,7 +138,7 @@ const lessonFilmAvailability = async (t: TestContext): Promise<Map<string, boole
   for (const spec of GUIDE_VIDEOS) {
     if (spec.extra) continue;
     const manifest = await readVideoManifest(undefined, spec);
-    const missing = new Set<string>();
+    const expectedFilms = new Set<string>();
     for (const locale of SUPPORTED_LOCALES) {
       const audioLocale = 'videoLocale' in locale ? locale.videoLocale : undefined;
       const file =
@@ -147,11 +147,12 @@ const lessonFilmAvailability = async (t: TestContext): Promise<Map<string, boole
           : manifest.file;
       const available = Boolean(audioLocale) && localFilms.has(file);
       filmPages.set(`${locale.code}/${spec.page}`, available);
-      if (audioLocale && !available) missing.add(file);
+      if (audioLocale) expectedFilms.add(file);
     }
-    for (const file of missing)
-      await t.test(`${spec.page}: #lesson-video (${file})`, {
-        skip: `local film missing: ${file}`,
+    for (const file of expectedFilms)
+      await t.test(`${spec.page}: #lesson-video (${file})`, async (film) => {
+        if (!localFilms.has(file)) return film.skip('Local film missing');
+        assert.ok((await stat(resolve(GUIDE_VIDEO_DIR, file))).size > 0, file);
       });
   }
   return filmPages;

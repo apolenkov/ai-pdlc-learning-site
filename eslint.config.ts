@@ -4,7 +4,14 @@ import sonarjs from 'eslint-plugin-sonarjs';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
+import { testSyntaxRules } from './standards/test-syntax.ts';
+
 export default defineConfig([
+  // Keep the course rules below. The full preset migration is tracked in standards.local.json.
+  {
+    files: ['**/*.test.ts'],
+    rules: { 'no-restricted-syntax': ['error', ...testSyntaxRules] },
+  },
   // Dependencies, generated files and nested checkouts would duplicate or misattribute source diagnostics.
   globalIgnores([
     'node_modules/**',
