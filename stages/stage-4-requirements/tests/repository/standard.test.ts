@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { test } from "node:test";
 
@@ -47,25 +50,6 @@ async function readScripts(): Promise<Record<string, string>> {
   );
 }
 
-// Names of the package scripts one command calls with `npm run <name>` or `npm test`.
-const calledScripts = (command: string): string[] =>
-  [...command.matchAll(/npm (?:run (?<name>[\w:-]+)|(?<test>test)\b)/gu)].map(
-    ({ groups }) => groups?.name ?? groups?.test ?? "",
-  );
-
-// Every script a script reaches by name, through the scripts it calls in turn.
-function reachedScripts(
-  scripts: Record<string, string>,
-  start: string,
-  seen: ReadonlySet<string> = new Set<string>(),
-): ReadonlySet<string> {
-  return calledScripts(scripts[start] ?? "").reduce<ReadonlySet<string>>(
-    (reached, name) =>
-      reached.has(name) ? reached : reachedScripts(scripts, name, new Set([...reached, name])),
-    seen,
-  );
-}
-
 test("the copied shared standard matches the hashes of its version", () => {
   assert.deepEqual(verifyStandard(resolve(root, "standards")), []);
 });
@@ -78,23 +62,108 @@ test("package.json has every script of the shared standard and format only check
   assert.match(scripts.format ?? "", /prettier --check /u);
 });
 
-test("the pre-commit hook calls every pre-commit script of the standard by name", async () => {
-  const [{ hooks }, hook] = await Promise.all([
-    readChecks(),
-    readFile(resolve(root, ".githooks/pre-commit"), "utf8"),
-  ]);
-  assert.deepEqual(calledScripts(hook), hooks["pre-commit"]);
+function installTools(cwd: string) {
+  const bin = resolve(cwd, "node_modules/.bin");
+  mkdirSync(bin, { recursive: true });
+  writeFileSync(resolve(bin, "eslint"), "#!/bin/sh\necho lint >> calls\n", { mode: 0o755 });
+  writeFileSync(resolve(bin, "tsx"), "#!/bin/sh\nexit 0\n", { mode: 0o755 });
+}
+
+function installHooks(cwd: string) {
+  const copy = (source: string, target = source) => { copyFileSync(resolve(root, source), resolve(cwd, target)); };
+  mkdirSync(resolve(cwd, "scripts/structure"), { recursive: true });
+  copy("scripts/structure/check-staging.ts");
+  copy(".githooks/pre-commit", ".git/hooks/pre-commit");
+  copy(".githooks/pre-push", ".git/hooks/pre-push");
+}
+
+function repository() {
+  const cwd = mkdtempSync(resolve(tmpdir(), "hook-test-"));
+  const env = {
+    ...Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("GIT_"))),
+    GIT_CONFIG_GLOBAL: "/dev/null",
+    GIT_CONFIG_NOSYSTEM: "1",
+  };
+  const git = (...args: string[]) => execFileSync("git", args, { cwd, env, encoding: "utf8" });
+  git("init", "-q");
+  installTools(cwd);
+  git("config", "user.name", "Test");
+  git("config", "user.email", "test@example.invalid");
+  git("init", "--bare", "-q", "remote.git");
+  installHooks(cwd);
+  const write = (file: string, data: string) => { writeFileSync(resolve(cwd, file), data); };
+  const commit = () =>
+    spawnSync("git", ["commit", "-qm", "sample"], { cwd, env, encoding: "utf8" });
+  const calls = () =>
+    readFileSync(resolve(cwd, "calls"), "utf8").trim().split("\n").filter(Boolean);
+  return {
+    git,
+    write,
+    commit,
+    calls,
+    cleanup: () => { rmSync(cwd, { recursive: true, force: true }); },
+  };
+}
+
+// Keep the real check chain and replace expensive leaf commands with observable scripts.
+async function fixturePackage(mode = "commit"): Promise<string> {
+  const scripts = await readScripts();
+  const probes = Object.fromEntries(
+    Object.keys(scripts).map((name) => [
+      name,
+      `echo ${name} >> calls${name === mode ? " && exit 1" : ""}`,
+    ]),
+  );
+  return JSON.stringify({
+    scripts: {
+      ...probes,
+      lint: mode === "push" ? scripts.lint : probes.lint,
+      check: scripts.check,
+      "format:check": scripts["format:check"],
+    },
+  });
+}
+
+test("Git rejects partial staging before running checks", async (t) => {
+  const repo = repository();
+  t.after(repo.cleanup);
+  repo.write("package.json", await fixturePackage());
+  const file = "two words.ts";
+  repo.write("calls", "");
+  repo.write(file, "first");
+  repo.git("add", file);
+  repo.write(file, "second");
+  const result = repo.commit();
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Partially staged file: two words\.ts/u);
+  assert.deepEqual(repo.calls(), []);
+  repo.git("add", file);
+  assert.equal(repo.commit().status, 0);
+  assert.equal(repo.git("show", `HEAD:${file}`), "second");
 });
 
-test("npm run check, which the pre-push hook runs, reaches every pre-push script by name", async () => {
-  const [{ hooks }, scripts, hook] = await Promise.all([
-    readChecks(),
-    readScripts(),
-    readFile(resolve(root, ".githooks/pre-push"), "utf8"),
-  ]);
-  assert.ok(calledScripts(hook).includes("check"));
-  const reached = reachedScripts(scripts, "check");
-  (hooks["pre-push"] ?? []).forEach((name) => {
-    assert.ok(reached.has(name), `npm run check does not reach ${name}`);
+test("a failed check stops the commit", async (t) => {
+  const repo = repository();
+  t.after(repo.cleanup);
+  repo.write("package.json", await fixturePackage("lint"));
+  repo.git("add", "package.json");
+  assert.equal(repo.commit().status, 1);
+  assert.deepEqual(repo.calls(), ["format", "lint"]);
+});
+
+test("Git runs the standard checks on commit and push", async (t) => {
+  const repo = repository();
+  t.after(repo.cleanup);
+  const { hooks } = await readChecks();
+  repo.write("package.json", await fixturePackage());
+  repo.git("add", "package.json");
+  assert.equal(repo.commit().status, 0);
+  assert.deepEqual(repo.calls(), hooks["pre-commit"]);
+  repo.write("package.json", await fixturePackage("push"));
+  repo.write("calls", "");
+  repo.git("push", "-q", "./remote.git", "HEAD:refs/heads/main");
+  const called = repo.calls();
+  hooks["pre-push"]?.forEach((name) => {
+    assert.ok(called.includes(name), name);
   });
 });
