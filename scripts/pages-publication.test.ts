@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { isMap, isSeq, parseDocument } from 'yaml';
+import { isMap, isScalar, isSeq, parseDocument } from 'yaml';
 
 const workflow = parseDocument(
   readFileSync(new URL('../.github/workflows/pages.yml', import.meta.url), 'utf8'),
@@ -20,10 +20,10 @@ const course = 'apolenkov/ai-pdlc-learning-site';
 const preRenameCourse = 'apolenkov/ai-pdlc-learning';
 
 await test('configure, upload and deploy consume the same publication decision', () => {
-  const pushBranches = workflow.getIn(['on', 'push', 'branches']);
-  assert.ok(isSeq(pushBranches));
-  assert.deepEqual(pushBranches.toJSON(), ['main']);
-  assert.ok(workflow.hasIn(['on', 'workflow_dispatch']));
+  const triggers = workflow.get('on');
+  assert.ok(isMap(triggers));
+  const keys = triggers.items.map((pair) => (isScalar(pair.key) ? String(pair.key.value) : ''));
+  assert.deepEqual(keys, ['workflow_dispatch']);
   assert.equal(publicationGate.get('shell'), 'bash');
   assert.equal(publicationGate.getIn(['env', 'GH_TOKEN']), '${{ github.token }}');
   const buildStep = buildSteps.find((step) => step.get('run') === 'npm run build:site');
@@ -63,7 +63,7 @@ await test('configure, upload and deploy consume the same publication decision',
   assert.equal(workflow.getIn(['jobs', 'deploy', 'needs']), 'build');
   assert.equal(
     workflow.getIn(['jobs', 'deploy', 'if']),
-    "github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.build.outputs.publish == 'true'",
+    "github.ref == 'refs/heads/main' && needs.build.outputs.publish == 'true'",
   );
   const deployAction = workflow.getIn(['jobs', 'deploy', 'steps', 0, 'uses']);
   assert.ok(typeof deployAction === 'string');

@@ -1,12 +1,10 @@
 # The course site on GitHub Pages (https://apolenkov.github.io/ai-pdlc-learning-site/).
-# Source checks run in checks.yml and in the local pre-push hook (lefthook.yml); this workflow builds
-# the site with the lesson videos and publishes it.
+# Run this workflow manually to build the site with lesson videos. Only main can publish it.
 # Repository setting: Settings -> Pages -> Source: GitHub Actions.
 name: pages
 
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
