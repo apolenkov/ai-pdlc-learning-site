@@ -14,7 +14,23 @@ const MAX_PARAMS = 3;
 // Tests that silently do not run: skip, only or todo as a modifier or an option, and a skip without a reason.
 const runner = "/^(test|it|describe|suite)$/";
 const testModifier = "/^(only|skip|todo)$/";
+// Keep the two context modifier selectors from standards/test-syntax.ts in this standalone kit.
+const TEST_MODIFIER_MESSAGE =
+  "Do not use only or todo on tests; keep the test running or remove it.";
+const MEMBER_CALL = "CallExpression[callee.type='MemberExpression']";
 const silentTests = [
+  {
+    selector:
+      `${MEMBER_CALL}[callee.computed=false][callee.object.type='Identifier']` +
+      "[callee.property.name=/^(only|todo)$/]",
+    message: TEST_MODIFIER_MESSAGE,
+  },
+  {
+    selector:
+      `${MEMBER_CALL}[callee.computed=true][callee.object.type='Identifier']` +
+      "[callee.property.value=/^(only|todo)$/]",
+    message: TEST_MODIFIER_MESSAGE,
+  },
   {
     selector: `CallExpression[callee.type='MemberExpression'][callee.object.name=${runner}]:matches([callee.property.name=${testModifier}], [callee.property.value=${testModifier}])`,
     message: "Do not use skip, only or todo on a test; call t.skip(reason) under a real condition.",

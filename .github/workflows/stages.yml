@@ -75,7 +75,7 @@ jobs:
           # check-example.ts compares main with the example branch of the archived repository, so only
           # the folder's own checks (types, lint, format, unit tests, standard hash) run here.
           - stage: git-markdown-intent
-            node-version-file: .nvmrc
+            node-version-file: stages/git-markdown-intent/.node-version
             lychee: true
             commands: |
               npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
