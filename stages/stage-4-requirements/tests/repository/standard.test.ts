@@ -70,20 +70,27 @@ function installTools(cwd: string) {
 }
 
 function installHooks(cwd: string) {
-  const copy = (source: string, target = source) => { copyFileSync(resolve(root, source), resolve(cwd, target)); };
+  const copy = (source: string, target = source) => {
+    copyFileSync(resolve(root, source), resolve(cwd, target));
+  };
   mkdirSync(resolve(cwd, "scripts/structure"), { recursive: true });
   copy("scripts/structure/check-staging.ts");
   copy(".githooks/pre-commit", ".git/hooks/pre-commit");
   copy(".githooks/pre-push", ".git/hooks/pre-push");
 }
 
-function repository() {
-  const cwd = mkdtempSync(resolve(tmpdir(), "hook-test-"));
-  const env = {
+// Git in the test must not see the caller's repository, hooks or global settings.
+function isolatedGitEnv(): NodeJS.ProcessEnv {
+  return {
     ...Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("GIT_"))),
     GIT_CONFIG_GLOBAL: "/dev/null",
     GIT_CONFIG_NOSYSTEM: "1",
   };
+}
+
+function repository() {
+  const cwd = mkdtempSync(resolve(tmpdir(), "hook-test-"));
+  const env = isolatedGitEnv();
   const git = (...args: string[]) => execFileSync("git", args, { cwd, env, encoding: "utf8" });
   git("init", "-q");
   installTools(cwd);
@@ -93,7 +100,9 @@ function repository() {
   installHooks(cwd);
   writeFileSync(resolve(cwd, ".git/info/exclude"), "/calls\n/node_modules/\n/remote.git/\n");
   git("add", "scripts/structure/check-staging.ts");
-  const write = (file: string, data: string) => { writeFileSync(resolve(cwd, file), data); };
+  const write = (file: string, data: string) => {
+    writeFileSync(resolve(cwd, file), data);
+  };
   const commit = () =>
     spawnSync("git", ["commit", "-qm", "sample"], { cwd, env, encoding: "utf8" });
   const calls = () =>
@@ -103,7 +112,9 @@ function repository() {
     write,
     commit,
     calls,
-    cleanup: () => { rmSync(cwd, { recursive: true, force: true }); },
+    cleanup: () => {
+      rmSync(cwd, { recursive: true, force: true });
+    },
   };
 }
 
