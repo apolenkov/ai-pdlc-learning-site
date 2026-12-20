@@ -3,7 +3,7 @@
   "type": "module",
   "description": "Type, lint, format and check tools for the course check. The check itself needs only Node.js; learners do not need npm.",
   "scripts": {
-    "test": "node --test --experimental-test-coverage --test-coverage-lines=91 --test-coverage-branches=85 --test-coverage-functions=90 --test-coverage-include='check-course.ts' --test-coverage-include='lib/*.ts' --test-coverage-exclude='**/*.test.ts' --test-coverage-exclude='**/*.check.ts' check-course.test.ts",
+    "test": "node --test --experimental-test-coverage --test-coverage-lines=91 --test-coverage-branches=85 --test-coverage-functions=90 --test-coverage-include='check-course.ts' --test-coverage-include='lib/*.ts' --test-coverage-exclude='**/*.test.ts' --test-coverage-exclude='**/*.check.ts' check-course.test.ts test-syntax.test.ts",
     "typecheck": "node node_modules/typescript-compiler/bin/tsc -p tsconfig.json --pretty false",
     "lint": "eslint --max-warnings 0 . && ls-lint && node check-folder-size.ts && npm run lint:md",
     "lint:md": "cd ../.. && markdownlint-cli2 --config .markdownlint-cli2.jsonc \"**/*.md\" \"#**/node_modules\"",
