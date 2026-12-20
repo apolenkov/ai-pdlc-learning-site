@@ -1,16 +1,10 @@
 import { execFileSync } from "node:child_process";
 
-function changedPaths(...options: string[]): string[] {
-  return execFileSync("git", ["diff", "--name-only", "-z", ...options], { encoding: "utf8" })
-    .split("\0")
-    .filter(Boolean);
-}
-
-const unstaged = new Set(changedPaths());
-const partial = changedPaths("--cached").find((file) => unstaged.has(file));
-if (partial !== undefined) {
-  process.stderr.write(
-    `Partially staged file: ${partial}. Stage the whole file or set aside edits.\n`,
-  );
+const outsideIndex = execFileSync(
+  "git",
+  ["ls-files", "--modified", "--others", "--exclude-standard", "-z", "--", "."],
+);
+if (outsideIndex.length > 0) {
+  process.stderr.write("есть правки вне коммита — застейдж или отложи: git stash -k -u\n");
   process.exit(1);
 }

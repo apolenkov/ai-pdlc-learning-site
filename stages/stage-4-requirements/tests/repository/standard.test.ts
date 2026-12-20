@@ -91,6 +91,8 @@ function repository() {
   git("config", "user.email", "test@example.invalid");
   git("init", "--bare", "-q", "remote.git");
   installHooks(cwd);
+  writeFileSync(resolve(cwd, ".git/info/exclude"), "/calls\n/node_modules/\n/remote.git/\n");
+  git("add", "scripts/structure/check-staging.ts");
   const write = (file: string, data: string) => { writeFileSync(resolve(cwd, file), data); };
   const commit = () =>
     spawnSync("git", ["commit", "-qm", "sample"], { cwd, env, encoding: "utf8" });
@@ -128,6 +130,7 @@ test("Git rejects partial staging before running checks", async (t) => {
   const repo = repository();
   t.after(repo.cleanup);
   repo.write("package.json", await fixturePackage());
+  repo.git("add", "package.json");
   const file = "two words.ts";
   repo.write("calls", "");
   repo.write(file, "first");
@@ -135,7 +138,7 @@ test("Git rejects partial staging before running checks", async (t) => {
   repo.write(file, "second");
   const result = repo.commit();
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /Partially staged file: two words\.ts/u);
+  assert.match(result.stderr, /git stash -k -u/u);
   assert.deepEqual(repo.calls(), []);
   repo.git("add", file);
   assert.equal(repo.commit().status, 0);
@@ -165,5 +168,30 @@ test("Git runs the standard checks on commit and push", async (t) => {
   const called = repo.calls();
   hooks["pre-push"]?.forEach((name) => {
     assert.ok(called.includes(name), name);
+  });
+});
+
+[true, false].forEach((tracked) => {
+  test(`Git rejects a staged import from a ${tracked ? "modified" : "new"} dependency`, async (t) => {
+    const repo = repository();
+    t.after(repo.cleanup);
+    repo.write("package.json", await fixturePackage());
+    repo.git("add", "package.json");
+    if (tracked) {
+      repo.write("b.ts", "export {};");
+      repo.git("add", "b.ts");
+      assert.equal(repo.commit().status, 0);
+    }
+    repo.write("calls", "");
+    repo.write("a.ts", 'import { value } from "./b.ts"; export default value;');
+    repo.git("add", "a.ts");
+    repo.write("b.ts", "export const value = 1;");
+    const result = repo.commit();
+    assert.equal(result.status, 1, result.stderr);
+    assert.match(result.stderr, /git stash -k -u/u);
+    assert.deepEqual(repo.calls(), []);
+    repo.git("add", "b.ts");
+    assert.equal(repo.commit().status, 0);
+    assert.equal(repo.git("show", "HEAD:b.ts"), "export const value = 1;");
   });
 });
