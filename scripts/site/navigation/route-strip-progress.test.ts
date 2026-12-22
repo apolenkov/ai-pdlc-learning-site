@@ -418,9 +418,11 @@ await test('self-check and reading time share one notice when the storage is clo
   t.mock.timers.enable({ apis: ['setInterval'] });
   const f = selfCheckFixture(t, null);
   Reflect.apply(trackReading, undefined, [f.doc, '0']);
-  const notices = f.paragraphs.filter((item) => 'storageNotice' in item.dataset);
+  const notices = f.paragraphs.filter((item) =>
+    (item.textContent ?? '').includes('Saving is unavailable'),
+  );
   assert.equal(notices.length, 1);
-  assert.match(notices[0]?.textContent ?? '', /Saving is unavailable/u);
+  assert.equal(notices[0]?.hidden, false);
 });
 
 await test('the finale celebrates only a mark set on this page', (t) => {

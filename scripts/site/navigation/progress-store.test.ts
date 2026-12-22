@@ -282,10 +282,11 @@ await test('the storage notice names blocked storage and a newer version, and on
   const doc = {
     createElement: () => {
       created += 1;
+      const dataset: Record<string, string> = {};
       return {
         className: '',
         hidden: false,
-        dataset: {} as Record<string, string>,
+        dataset,
         textContent: null,
         setAttribute: () => undefined,
       };
