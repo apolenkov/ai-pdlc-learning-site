@@ -22,6 +22,9 @@ await test('tracker numbers are found in capitals, in lower case and inside path
     `see task-${N}.`,
     `feat/TASK-${N}-menu`,
     `branch-TASK-${N}`,
+    `notes/branch-task-${N}.md`,
+    `notes/_task-${N}.md`,
+    `see-decision-${N}`,
     `notes/task-${N}/draft.md`,
     `artifacts/task-${N}-review/frame.png`,
     `accepted in decision-${N}`,
@@ -38,6 +41,7 @@ await test('ordinary words with a number are not tracker numbers', () => {
   for (const text of [
     'microtask-1',
     'sub-task-2',
+    '.gantt-task-12',
     'multitask-3',
     'task-list',
     'task 4',

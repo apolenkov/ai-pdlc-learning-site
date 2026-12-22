@@ -15,6 +15,9 @@ const RULES = [
     patterns: [
       /(?<![\p{L}\p{N}])(?:TASK|DECISION)-\d/u,
       /(?<![\p{L}\p{N}_-])(?:task|decision)-\d/iu,
+      // Glued to another word by a hyphen or an underscore, lower case needs three digits: a tracker number has them,
+      // a style class such as «gantt-task-<n>» does not.
+      /(?<![\p{L}\p{N}])(?:task|decision)-\d{3}/iu,
     ],
   },
   { name: 'internal name', patterns: [OLD_NAME] },
