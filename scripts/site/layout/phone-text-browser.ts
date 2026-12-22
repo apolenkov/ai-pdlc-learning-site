@@ -16,6 +16,7 @@ type Line = Box & {
 };
 
 const SCALE_STYLE = 'phone-text-scale';
+const STILL_STYLE = 'phone-text-still';
 /** A folded excerpt is hidden from assistive technology: it repeats a text that the next control opens in full. */
 const EXCERPT = 'pre[aria-hidden="true"]';
 const SKIPPED = `script, style, noscript, video, select, template, svg title, svg desc, ${EXCERPT}`;
@@ -340,8 +341,21 @@ const settle = async (): Promise<void> => {
   await new Promise((done) => requestAnimationFrame(done));
 };
 
+/**
+ * With reduced motion the site keeps transitions of .01ms on every property. An inherited font size then
+ * changes one nesting level per frame, and a check would read half of the old sizes.
+ */
+const stopTransitions = (): void => {
+  if (document.getElementById(STILL_STYLE)) return;
+  const style = document.createElement('style');
+  style.id = STILL_STYLE;
+  style.textContent = '*, *::before, *::after { transition: none !important; }';
+  document.head.append(style);
+};
+
 /** Enlarge the text of the page; 100 puts everything back. */
 export const applyScale = async (mode: ScaleMode, percent: number): Promise<void> => {
+  stopTransitions();
   percentNow = percent;
   const rootStyle = document.getElementById(SCALE_STYLE);
   rootStyle?.remove();
