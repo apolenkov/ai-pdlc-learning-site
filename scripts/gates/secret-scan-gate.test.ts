@@ -7,6 +7,9 @@ import test from 'node:test';
 import { promisify } from 'node:util';
 import { fullSteps, gateSteps } from '../../.lefthook/pre-push/local-checks.ts';
 
+/** Each of these needs the files the ones before it leave behind. */
+const PREPARED_SCRIPTS: readonly string[] = ['media:fetch', 'video:prepare', 'lint', 'typecheck'];
+
 const PROJECT_CHECK_SCRIPTS: readonly string[] = [
   'format',
   'layers',
@@ -15,9 +18,7 @@ const PROJECT_CHECK_SCRIPTS: readonly string[] = [
   'copies',
   'spell',
   'standards:verify',
-  'video:prepare',
-  'lint',
-  'typecheck',
+  ...PREPARED_SCRIPTS,
 ];
 
 const run = promisify(execFile);
@@ -104,9 +105,16 @@ await test('pre-push runs every project check and forwards refs on an empty comm
     const { stdout } = await hook;
     assert.doesNotMatch(stdout, /skip/u, stdout);
   };
-  const projectLogLines = async () =>
-    (await readFile(projectLog, 'utf8')).trim().split('\n').sort();
+  const projectLogLines = async () => (await readFile(projectLog, 'utf8')).trim().split('\n');
   const expectedScripts = [...PROJECT_CHECK_SCRIPTS].sort();
+  const assertEveryCheckRan = async () => {
+    const lines = await projectLogLines();
+    assert.deepEqual(
+      lines.filter((line) => PREPARED_SCRIPTS.includes(line)),
+      PREPARED_SCRIPTS,
+    );
+    assert.deepEqual(lines.sort(), expectedScripts);
+  };
 
   await git('commit', '-q', '--allow-empty', '-m', 'chore: no file changes');
   const [local, remoteHead] = (await git('rev-parse', 'HEAD', 'origin/main')).stdout
@@ -115,7 +123,7 @@ await test('pre-push runs every project check and forwards refs on an empty comm
   const refs = `refs/heads/main ${local} refs/heads/main ${remoteHead}`;
   await runHook(refs);
   assert.equal(await readFile(gateLog, 'utf8'), `origin|${remote}|${refs}\n`);
-  assert.deepEqual(await projectLogLines(), expectedScripts);
+  await assertEveryCheckRan();
 
   await writeFile(projectLog, '');
   await git('switch', '-q', '-c', 'feature/no-project-files');
@@ -129,7 +137,7 @@ await test('pre-push runs every project check and forwards refs on an empty comm
     await readFile(gateLog, 'utf8'),
     `origin|${remote}|${refs}\norigin|${remote}|${branchRefs}\n`,
   );
-  assert.deepEqual(await projectLogLines(), expectedScripts);
+  await assertEveryCheckRan();
 });
 
 await test('an up-to-date push (Git sends no ref lines) passes without checks', () => {

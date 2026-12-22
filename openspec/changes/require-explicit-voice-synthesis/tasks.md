@@ -14,5 +14,5 @@
 
 ## 3. Проверка
 
-- [ ] 3.1 `npm test`, `typecheck`, `lint`, `format:check`, `spec:check`: числа до и после.
+- [ ] 3.1 `npm test`, `typecheck`, `lint`, `format`, `spec:check`: числа до и после.
 - [ ] 3.2 Ревью DeepSeek и свежим Claude, PR, CI зеленый.

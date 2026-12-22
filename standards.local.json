@@ -2,9 +2,17 @@
   "profile": "site",
   "tsconfigFiles": ["tsconfig.eslint.json", "tsconfig.browser.json", "tsconfig.pages.json"],
   "eslint": {
+    "@typescript-eslint/no-floating-promises:.dependency-cruiser.ts": "Stricter than the standard: void does not silence a promise and a node:test call is awaited too.",
+    "@typescript-eslint/no-floating-promises:.lefthook/**": "Stricter than the standard: void does not silence a promise and a node:test call is awaited too.",
+    "@typescript-eslint/no-floating-promises:commitlint.config.ts": "Stricter than the standard: void does not silence a promise and a node:test call is awaited too.",
+    "@typescript-eslint/no-floating-promises:docs/**": "Stricter than the standard: void does not silence a promise and a node:test call is awaited too.",
+    "@typescript-eslint/no-floating-promises:eslint.config.ts": "Stricter than the standard: void does not silence a promise and a node:test call is awaited too.",
+    "@typescript-eslint/no-floating-promises:knip.config.ts": "Stricter than the standard: void does not silence a promise and a node:test call is awaited too.",
+    "@typescript-eslint/no-floating-promises:scripts/**": "Stricter than the standard: void does not silence a promise and a node:test call is awaited too.",
+    "@typescript-eslint/no-floating-promises:video/**": "Stricter than the standard: void does not silence a promise and a node:test call is awaited too.",
     "@typescript-eslint/no-magic-numbers:video/**": "Film storyboards state seconds and screen coordinates as literals; literalIgnorePaths in eslint.config.ts exempts video/.",
-    "ignores:**/gsap.min.js": "Copied third-party gsap.min.js library files are not our code.",
     "ignores:stages/**": "Published stage snapshots keep their own repository configuration and checks.",
+    "ignores:video/_shared/assets/**": "Copied third-party gsap.min.js library files (**/gsap.min.js) are not our code.",
     "no-restricted-syntax:commitlint.config.ts": "Commitlint reads its configuration from the default export.",
     "no-restricted-syntax:knip.config.ts": "Knip reads its configuration from the default export.",
     "no-restricted-syntax:scripts/gates/test-run-reporter.ts": "node:test loads the custom reporter from its default export.",
@@ -22,6 +30,7 @@
   },
   "layers": {
     "code-without-tests": "One existing import from a test support module into shared test fixtures under a *.test folder; the exception names that import (1 dependency).",
-    "lib-lowest": "Four existing imports from two scripts/lib helpers into edition and site build modules; moving them would touch 18 test imports; the exception names those four imports (4 dependencies)."
+    "lib-lowest": "Four existing imports from two scripts/lib helpers into edition and site build modules; moving them would touch 18 test imports; the exception names those four imports (4 dependencies).",
+    "no-circular": "Stricter than the standard: a cycle through type-only imports fails too."
   }
 }

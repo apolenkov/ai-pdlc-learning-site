@@ -206,6 +206,7 @@ await test('pre-push keeps every project check and the fast gates', async () => 
     'copies',
     'spell',
     'standards:verify',
+    'media:fetch',
     'video:prepare',
     'lint',
     'typecheck',
@@ -215,6 +216,12 @@ await test('pre-push keeps every project check and the fast gates', async () => 
       script,
     );
   }
+  assert.ok(
+    collectRuns(config['pre-commit']).includes(
+      'node --run media:fetch && node --run video:prepare && node --run typecheck',
+    ),
+    'the commit typecheck gets the images and the generated files first',
+  );
   assert.equal(
     runs.filter((run) => run.includes('node --run ls-lint')).length,
     1,

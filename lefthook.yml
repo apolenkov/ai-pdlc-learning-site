@@ -34,7 +34,7 @@ pre-commit:
       run: node --run spell:staged -- {staged_files}
     - name: typecheck
       glob: '*.{ts,mts}'
-      run: node --run video:prepare && node --run typecheck
+      run: node --run media:fetch && node --run video:prepare && node --run typecheck
 commit-msg:
   jobs:
     - name: corp-guard
@@ -75,14 +75,15 @@ pre-push:
           - name: standards
             files: echo package.json
             run: ': {files} && node --run standards:verify'
-    # These prepare the generated video files first, so they run one after another.
+    # These fetch the images and prepare the generated video files first, so they run one after another.
+    # node --run ignores pre-scripts, so media:fetch is named here.
     - name: prepared-checks
       group:
         parallel: false
         jobs:
           - name: video-prepare
             files: echo package.json
-            run: ': {files} && node --run video:prepare'
+            run: ': {files} && node --run media:fetch && node --run video:prepare'
           - name: lint
             files: echo package.json
             run: ': {files} && node --run lint'
