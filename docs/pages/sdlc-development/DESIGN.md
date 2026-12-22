@@ -103,7 +103,7 @@ is a number without units, so lines do not overlap.
   around the h1 are gone and the line is wider, so 320 px probably fits one 24 px
   size. This is an estimate: if a probe shows a break, first change the wording or
   wrap by the dictionary, not the scale.
-- For Hebrew tracking is always 0; line-height stays the same.
+- The target for Hebrew is tracking 0; line-height stays the same.
 - `em` is only `1em` or `inherit`. Print (`@media print`) is outside the scale.
 - Labels inside SVG use 13, 14, 16, 18, 22. They are figure units, so 15→16, 17→18
   and 21→22 may push a label out; the figure check decides. If it does not fit, take
@@ -114,8 +114,12 @@ The files and the OFL license live in `docs/pages/sdlc-development/fonts/`;
 the site serves them from its own address with `font-display: swap` and
 `unicode-range`. Preload is Latin only on English and Hebrew pages and both files on
 Russian pages. Hebrew loads no third file: it uses the system font. The stacks are
-`--course-font-body` and `--course-font-mono`; for `:lang(he)` the stack is
-`Inter, "Arial Hebrew", "Segoe UI", Arial, system-ui, sans-serif`.
+`--course-font-body` and `--course-font-mono`; the target stack for `:lang(he)` is
+`Inter, "Arial Hebrew", "Segoe UI", Arial, system-ui, sans-serif`, with tracking 0.
+
+The Latin and Cyrillic subsets do not carry every sign of the site: the arrows
+`→ ← ↗ ↔`, `₽`, `≈`, `✓` and the non-breaking hyphen (U+2011) are drawn by the
+system font. This is accepted; the subsets are not rebuilt for them.
 
 - The prose line is `--course-measure`: 640 px, about 70 characters; for Hebrew
   560 px.
@@ -167,11 +171,12 @@ The menu sticks from 1024 px; below 1024 px the menu scrolls away and only the
 | Pop-up  | `--course-paper-1`, radius 12, shadow, no frame       | menu, language, contents, dialog               |
 | Poster  | `--course-poster-route`, full width                   | the first band of the landing                  |
 
-- Radii: `--course-radius-xs` 4 (inline code, field), `--course-radius-sm` 8
-  (button, surface, screenshot), `--course-radius-md` 12 (pop-up),
-  `--course-radius-pill` 999 px (route sign). There is no fifth.
+- Radii: only `--course-radius-xs` 4 (inline code, field), `--course-radius-sm` 8
+  (button, surface, screenshot), `--course-radius-md` 12 (pop-up) and
+  `--course-radius-pill` 999 px (route sign).
 - One shadow, and only on a pop-up: `0 10px 32px rgb(31 45 42 / .16)`,
-  `--course-shadow-pop`.
+  `--course-shadow-pop`. This is the only shadow; bringing the existing styles to
+  this set is a task in `tasks.md`.
 - A surface is never put inside another surface. A block has no coloured side stripe.
 - A screenshot: a 1 px line of `--course-line`, radius 8.
 - Contour lines are only on the landing, on the poster: `atmosphere-contours.svg`
@@ -294,6 +299,6 @@ same colour, width and mask.
 - Tab goes through “Skip to main content”, the menu, the strip and the buttons; the
   outline is visible everywhere;
 - font sizes, radii and the shadow come only from this file;
-- sizes and thresholds are only 9 type sizes, 5 radii, 3 shadows and 4 width
-  thresholds (480, 760, 1024, 1280);
+- sizes and thresholds are only 9 type sizes, radii 4, 8, 12 and 999 px, one shadow
+  and 4 width thresholds (480, 760, 1024, 1280);
 - with `prefers-reduced-motion` nothing moves.

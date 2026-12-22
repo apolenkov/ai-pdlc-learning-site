@@ -2,7 +2,7 @@
 
 ### Requirement: Third-party files in the tree are named with their license
 
-Репозиторий SHALL хранить в корне файл `THIRD_PARTY_NOTICES.md`. Для каждого стороннего кода, чьи файлы лежат в дереве репозитория без файла лицензии рядом, а не приходят через менеджер пакетов, файл SHALL называть код, версию, правообладателя, лицензию с ее текстом и полный список путей к этим файлам. Каждая копия SHALL сохранять свой исходный заголовок с пометкой о лицензии. Inter SHALL быть назван и для сайта.
+Репозиторий SHALL хранить в корне файл `THIRD_PARTY_NOTICES.md`. Для каждого стороннего кода, чьи файлы лежат в дереве репозитория без файла лицензии рядом, а не приходят через менеджер пакетов, файл SHALL называть код, версию, правообладателя, лицензию с ее текстом и полный список путей к этим файлам. Каждая копия SHALL сохранять свой исходный заголовок с пометкой о лицензии. Inter SHALL быть назван и для сайта: версия 4.001 и https://github.com/rsms/inter.
 
 #### Scenario: Every tracked GSAP file is listed
 
@@ -26,5 +26,5 @@
 #### Scenario: Inter on the site
 
 - **GIVEN** сайт публикует файлы Inter из `docs/pages/sdlc-development/fonts/`
-- **WHEN** запускается `scripts/gates/third-party-notice.test.ts`
-- **THEN** `THIRD_PARTY_NOTICES.md` называет Inter и для сайта, а файл `LICENSE-Inter-OFL.txt` лежит рядом со шрифтами в исходниках и в сборке
+- **WHEN** запускается `scripts/site/build/course-look-assets.test.ts`
+- **THEN** `THIRD_PARTY_NOTICES.md` называет Inter 4.001 и https://github.com/rsms/inter для сайта, а файл `LICENSE-Inter-OFL.txt` лежит рядом со шрифтами в исходниках и в сборке

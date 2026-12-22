@@ -128,7 +128,7 @@ const pseudoSpecificity = (
 };
 
 /** Specificity of a selector, including the argument of `:not`, `:is` and `:has`; `:where` adds nothing. */
-export function selectorSpecificity(selector: string): readonly [number, number, number] {
+function selectorSpecificity(selector: string): readonly [number, number, number] {
   let ids = 0;
   let classes = 0;
   let types = 0;
@@ -232,7 +232,7 @@ const pseudoSelectorEnd = (
 };
 
 /** Whether a single compound selector matches the described element; combinators and `:where` do not match. */
-export function selectorMatches(selector: string, state: CssElementState): boolean {
+function selectorMatches(selector: string, state: CssElementState): boolean {
   const text = selector.trim();
   const start = typeSelectorEnd(text, state);
   if (start === undefined) return false;

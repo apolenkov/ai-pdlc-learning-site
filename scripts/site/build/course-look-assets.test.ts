@@ -165,6 +165,8 @@ await test('the third-party notices name the site fonts and the license beside t
     'inter-latin.woff2',
     'inter-cyrillic.woff2',
     'LICENSE-Inter-OFL.txt',
+    'Inter 4.001',
+    'https://github.com/rsms/inter',
   ])
     assert.ok(notice.includes(phrase), `THIRD_PARTY_NOTICES.md names ${phrase}`);
 });
