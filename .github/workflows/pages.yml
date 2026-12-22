@@ -1,5 +1,6 @@
 # The course site on GitHub Pages (https://apolenkov.github.io/ai-pdlc-learning-site/).
-# Run this workflow manually to build the site with lesson videos. Only main can publish it.
+# Run this workflow manually to build the site with lesson videos. The `build` job reports the
+# required `build` status; only main can publish it.
 # Repository setting: Settings -> Pages -> Source: GitHub Actions.
 name: pages
 
@@ -80,14 +81,8 @@ jobs:
           if [[ "$GITHUB_REF" != refs/heads/main ]]; then
             exit 0
           fi
-          # The same repository changes its name during the migration. Either name is the course, and
-          # PAGES_SITE_NAME above takes the base path from the name that the event actually carries.
           case "$GITHUB_REPOSITORY" in
-            apolenkov/ai-pdlc-learning|apolenkov/ai-pdlc-learning-site) ;;
-            *) exit 0 ;;
-          esac
-          case "$GITHUB_EVENT_NAME" in
-            push|workflow_dispatch) ;;
+            apolenkov/ai-pdlc-learning-site) ;;
             *) exit 0 ;;
           esac
           # Read the repository's current visibility, including on re-runs of older events.
@@ -103,7 +98,7 @@ jobs:
           path: dist/site
 
   deploy:
-    if: github.ref == 'refs/heads/main' && needs.build.outputs.publish == 'true'
+    if: needs.build.outputs.publish == 'true'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
