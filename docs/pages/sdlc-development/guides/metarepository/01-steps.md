@@ -126,11 +126,11 @@ Another contributor should be able to find the original request, reconstruct the
 
 ## Continue learning {#references}
 
-- [Why we are changing the process and how analysis works](p1-zachem.html) — change goals, roles, and Intent.
+- [Why change the process and how analysis works](p1-zachem.html) — change goals, roles, and Intent.
 - [Markdown, Git and collaborating in GitLab from scratch](p2-git.html) — branches, merge requests, and review.
 
-- [How the product team works](s4-team.html) — roles, repository layout, permissions, and request template.
-- [Requirements in the product context](s4-product.html) — the analyst learning path in AI PDLC Learning; implementation and release are covered in the next stage.
+- [How a product team works](s4-team.html) — roles, repository layout, permissions, and request template.
+- [Requirements in product context](s4-product.html) — the analyst learning path in AI PDLC Learning; implementation and release are covered in the next stage.
 - [What are SDD and OpenSpec](p3-sdd.html) — the approach, OpenSpec map, and analysis standard. Practice preparing a change in [“Prepare a change in OpenSpec”](s3-openspec.html).
 - [Git worktree](https://git-scm.com/docs/git-worktree) — creating and cleaning up separate worktrees.
 - [OpenSpec: spec-driven](https://openspec.dev/docs/schemas/spec-driven) — the standard change artifact schema.

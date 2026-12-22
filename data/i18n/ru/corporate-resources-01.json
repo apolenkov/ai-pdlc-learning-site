@@ -45,7 +45,7 @@
   "An empty repository provided by the organizer; Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), the OpenSpec CLI, and VS Code with Kilo Code and a model.": "Выданный организатором пустой репозиторий; Git, Node.js 26 LTS (минимум для OpenSpec — 22.20.0), OpenSpec CLI; VS Code с Kilo Code и моделью.",
   "6b. Documenting an existing product": "6б. Описываем действующий продукт",
   "A legacy baseline provided by the organizer; Git for your copy, Word, a text export from Confluence, and VS Code with Kilo Code and a model.": "Выданная база legacy; Git для своей копии базы, Word и экспорт текста из Confluence; VS Code с Kilo Code и моделью.",
-  "7. Development practicum": "7. Практикум разработки",
+  "7. Development workshop": "7. Практикум разработки",
   "The accepted Step 5 baseline and two folders, a requirements fork and a code copy. Git, the OpenSpec CLI, and VS Code with Kilo Code and a model are required.": "Принятая база шага 5 и две папки — форк требований и копия кода; нужны Git, OpenSpec CLI и VS Code с Kilo Code и моделью.",
   "Address is in the company instructions": "Адрес — в корпоративной инструкции",
   "How to sign in": "Как войти",

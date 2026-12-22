@@ -91,7 +91,7 @@ export const stage: LearnerGuide = {
           title: 'The three opening sections of intent.md',
           desc: "The problem in the user's words, the outcome as something a person can do, and success signals with a number and a check date; the problem contains no ready-made solution.",
           caption:
-            'The three sections of course step 1, “Problem and Impact”: a problem without a ready-made solution, the outcome as something a person can do, and success signals with a number.',
+            'The three sections of course step 1, “Problem and outcome”: a problem without a ready-made solution, the outcome as something a person can do, and success signals with a number.',
           arrows: true,
           rows: [
             [

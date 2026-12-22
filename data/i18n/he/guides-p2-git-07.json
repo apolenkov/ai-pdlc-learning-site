@@ -10,7 +10,7 @@
   "You can open a merge request": "ניתן לפתוח בקשת מיזוג",
   "On your computer": "במחשב",
   "On your computer: intent.md and four history entries. In GitLab: a link to one accepted Merge Request, plus the shared version pulled to your computer. If you skipped the GitLab part, report only the result on your computer.": "במחשב: intent.md וארבע רשומות בהיסטוריה. ב-GitLab: קישור ל-Merge Request אחד שאושר ולגרסה המשותפת שהתקבלה במחשב. אם לא ביצעתם את החלק ב-GitLab, סמנו רק את התוצאה במחשב.",
-  "Back: Preparation · Why we are changing the process": "חזרה: הכנה · למה אנחנו משנים את התהליך",
+  "Back: Preparation · Why change the process": "חזרה: הכנה · למה אנחנו משנים את התהליך",
   "Name the author of the entries": "לתת שם למחבר/ת התיעוד",
   "Name the main branch main": "לקרוא לכל הענף הראשי \"main\"",
   "Write a short intent (intent.md) in Markdown: what is needed and why. Save its history in Git and try a different boundary in a separate branch. Then, if you have a GitLab training project and a reviewer, send the new change to your colleagues and get the accepted version back.": "כתבו קובץ Markdown קצר בשם \"intent.md\": מה צריך ומה המטרה. שמרו את ההיסטוריה שלו ב-Git ובדקו גרסה אחרת בענף נפרד. לאחר מכן, אם יש לכם פרויקט לימוד של GitLab ובדיקה, שלחו את השינוי החדש לעמיתים וקבלו את הגרסה המאושרת בחזרה.",

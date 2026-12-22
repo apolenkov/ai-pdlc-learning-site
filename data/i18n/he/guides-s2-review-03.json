@@ -16,7 +16,7 @@
   "Input · step 1": "הכניסה · שלב 1",
   "Input: the branch from step 1 “Requirements in Git” and a Jira task": "קלט: הענף \"דרישות ב-Git\" מתוך המודול 1, וכן המשימה ב-Jira.",
   "Select file → Commit": "בחירת קובץ ← Commit",
-  "Ready to review the latest version: the product owner (approval), the analyst and tech lead (comments); the architect joins when a trigger applies or in a dispute. The reviewing analyst is not the request author: authors do not approve their own requests. The approval rule is described in the preparation module “Why we are changing the process”.": "מוכנים לבדוק את הגירסה האחרונה: בעל המוצר (אישור), אנליסט ומנהל הנדסה (הערות); הארכיטקט מתחבר לפי סימנים או במקרה של מחלוקת. אנליסט המבצע לא הוא מחבר הבקשה: מחבר הבקשה לא מאשר אותה. כלל האישור מתואר בהכנה \"למה אנחנו משנים את התהליך\".",
+  "Ready to review the latest version: the product owner (approval), the analyst and tech lead (comments); the architect joins when a trigger applies or in a dispute. The reviewing analyst is not the request author: authors do not approve their own requests. The approval rule is described in the preparation module “Why change the process”.": "מוכנים לבדוק את הגירסה האחרונה: בעל המוצר (אישור), אנליסט ומנהל הנדסה (הערות); הארכיטקט מתחבר לפי סימנים או במקרה של מחלוקת. אנליסט המבצע לא הוא מחבר הבקשה: מחבר הבקשה לא מאשר אותה. כלל האישור מתואר בהכנה \"למה אנחנו משנים את התהליך\".",
   "Yes": "כן",
   "Even without a dispute": "גם ללא הסכמה",
   "Next: Preparing a change in OpenSpec": "בהמשך: שינוי ב-OpenSpec",

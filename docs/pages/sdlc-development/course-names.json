@@ -123,7 +123,7 @@
   "guides": {
     "0": {
       "title": "Why change the process and how analysis works",
-      "short": "Why we are changing the process",
+      "short": "Why change the process",
       "gain": "Understand why the process is changing and have documented an intent (intent.md)",
       "needs": "Browser",
       "file": "p1-zachem.html",

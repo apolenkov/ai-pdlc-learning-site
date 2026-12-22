@@ -69,6 +69,6 @@
   "In VS Code, update": "В VS Code обновите",
   ": replace only the current stage's rules section with the block below; keep the commands, conventions and other restrictions. The model reads": ": замените только раздел правил текущего этапа блоком ниже; команды, соглашения и остальные запреты сохраните. Модель читает",
   "on every call, so the file sets the boundaries of the stage: what is and is not allowed right now; in particular, doing the step for the learner is not allowed. Why this file is needed is explained in": "при каждом вызове, поэтому файл задаёт границы этапа: что сейчас можно и нельзя, в частности нельзя выполнять шаг за ученика. Зачем нужен этот файл — в",
-  "preparation “Meta-repository”, section “README.md, AGENTS.md and CONTEXT.md”": "подготовке «Мета-репозиторий», раздел «README.md, AGENTS.md и CONTEXT.md»",
+  "preparation “Metarepository”, section “README.md, AGENTS.md and CONTEXT.md”": "подготовке «Мета-репозиторий», раздел «README.md, AGENTS.md и CONTEXT.md»",
   "In the same place, update the current stage section in": "Там же обновите раздел текущего этапа в"
 }

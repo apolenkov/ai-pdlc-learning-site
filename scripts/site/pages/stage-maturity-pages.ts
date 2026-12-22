@@ -31,7 +31,7 @@ const stageMaps: readonly StagePage[] = [
     path: 'implementation-maturity-map.html',
     stage: implementation,
     coursePath: './guides/d1-delivery.html',
-    courseLabel: 'Go to the development practicum →',
+    courseLabel: 'Go to the development workshop →',
     courseCheckPath: './guides/d1-delivery.html#lesson-check',
     courseCheckLabel: 'Workshop self-check →',
   },
@@ -73,7 +73,7 @@ export const renderStageMaturityPages = (): { path: string; content: string }[] 
         ? `<a href="./${previousStage.path}">← Previous stage: ${escape(previousStage.stage.title)}</a>`
         : '';
       const courseLink = coursePath
-        ? `<a href="${coursePath}">${escape(courseLabel ?? 'Open the course practicum →')}</a>`
+        ? `<a href="${coursePath}">${escape(courseLabel ?? 'Open the workshop →')}</a>`
         : '';
       const courseCheckLink = courseCheckPath
         ? `<a href="${courseCheckPath}">${escape(courseCheckLabel ?? 'Workshop self-check →')}</a>`

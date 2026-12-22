@@ -1,7 +1,7 @@
 {
   "requirements approval: “this is what I asked for”, not code acceptance": "одобрение требований: «это то, что я просил» — не принятие кода",
   "Model:": "Модель:",
-  "optionally, a draft Intent, as in the “Why we are changing the process” preparation": "по желанию — черновик замысла, как на подготовке «Зачем меняем процесс»",
+  "optionally, a draft Intent, as in the “Why change the process” preparation": "по желанию — черновик замысла, как на подготовке «Зачем меняем процесс»",
   "prepares the environment and branch, discusses the requirement with the model, works through the decision point, creates the change, checks it, maintains the traceability table, opens the merge request and hands off the result": "готовит окружение и ветку, обсуждает требование с моделью, разбирает развилку, создаёт изменение, проверяет, ведёт таблицу связей, открывает запрос, передаёт результат",
   "the accepted Intent, the provided base, the task in Jira": "принятый замысел, выданную базу, задачу в Jira",
   "the folder": "папку",

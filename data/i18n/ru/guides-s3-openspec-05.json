@@ -1,6 +1,6 @@
 {
   ": replace": ": замените",
-  "on": "на",
+  "with": "на",
   ". README is read by both people and the course check: it shows where the requirements currently live. After reconciliation, update the final link in step 6.": ". README читают человек и проверка курса: по нему видно, где сейчас лежат требования. После сверки обновите итоговую ссылку на шаге 6.",
   "In the VS Code integrated terminal, from the project root, run": "Во встроенном терминале VS Code из корня проекта выполните",
   ": the command creates the OpenSpec structure;": ": команда создаёт структуру OpenSpec;",

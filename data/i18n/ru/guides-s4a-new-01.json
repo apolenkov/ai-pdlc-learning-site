@@ -71,7 +71,7 @@
   "using the block below. The analyst helps clarify the meaning of the five answers and keeps them in this file.": "по блоку ниже. Аналитик помогает уточнить смысл пяти ответов, сохраняя их в этом файле.",
   "Give the model the second block: create": "Передайте модели второй блок: создать",
   ". One capability —": ". Одна возможность —",
-  ", as in step 5 “Product Context”; the team decides how to split it into components.": ", как на шаге 5 «Контекст продукта»; разбиение по компонентам выбирает команда.",
+  ", as in step 5 “Product context”; the team decides how to split it into components.": ", как на шаге 5 «Контекст продукта»; разбиение по компонентам выбирает команда.",
   "Product owner's answers to the model's questions (for the exercise):": "Ответы владельца продукта на вопросы модели (учебные):",
   "initial values 3,000,000 ₽, 16%, 240 months; the payment is in whole rubles. 120,000 ₽ / 0% / 12 months → 10,000 ₽; 10,001 ₽ / 0% / 2 months → 5,001 ₽. There are no amount or term limits yet; nothing is stored. These are the product owner's answers, not observations: the product does not exist yet. Record the answers in": "начальные значения 3 000 000 ₽, 16%, 240 месяцев; платёж — целые рубли. 120 000 ₽ / 0% / 12 месяцев → 10 000 ₽; 10 001 ₽ / 0% / 2 месяца → 5 001 ₽. Ограничений суммы и срока пока нет; ничего не хранится. Это ответы владельца продукта, а не наблюдения: продукта ещё нет. Запишите ответы в",
   "If the product owner has not decided yet, leave an open question in": "Если владелец продукта ещё не решил вопрос, оставьте открытый вопрос в",

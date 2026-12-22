@@ -49,7 +49,7 @@ export const requirementsProcess: ReferenceGlossaryGroup = {
         'Architecture Decision Record: a concise record of an architectural decision, its rationale, and its consequences.',
     },
     {
-      term: 'Meta-repository',
+      term: 'Metarepository',
       definition:
         'A repository with product context and links to code repositories. Requirements usually live in a separate store. In this course, the metarepository itself serves as the store.',
     },
@@ -122,7 +122,7 @@ export const requirementsProcess: ReferenceGlossaryGroup = {
     {
       term: 'PDLC',
       definition:
-        'The product development life cycle, from intent through monitoring. Intent and planning is the first stage. Its accepted, versioned Intent record becomes the input to requirements analysis.',
+        'The product development life cycle, from intent through monitoring. Intent and plan is the first stage. Its accepted, versioned Intent record becomes the input to requirements analysis.',
     },
     {
       term: 'Product',

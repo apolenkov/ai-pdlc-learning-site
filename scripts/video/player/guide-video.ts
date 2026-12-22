@@ -62,7 +62,7 @@ export const BLOCK_R2: VideoSpec = {
   vtt: 'video/block-r2/block-r2.vtt',
   chapters: 'video/block-r2/block-r2.chapters.json',
   poster: 'video/block-r2/block-r2-poster.jpg',
-  aria: 'Lesson video: reviewing and agreeing requirements, human approval, and acceptance',
+  aria: 'Lesson video: reviewing and agreeing on requirements, human approval, and acceptance',
   steps: false,
 };
 export const BLOCK_R4: VideoSpec = {
@@ -200,7 +200,7 @@ export const INTENT_OVERVIEW: VideoSpec = {
   vtt: 'video/intent-overview/intent-overview.vtt',
   chapters: 'video/intent-overview/intent-overview.chapters.json',
   poster: 'video/intent-overview/intent-overview-poster.jpg',
-  aria: 'Video: Intent and Planning course overview, four steps, Intent in Git, and handoff to analysis',
+  aria: 'Video: Intent and plan course overview, four steps, Intent in Git, and handoff to analysis',
   steps: false,
   playerTitle: 'Course overview',
   extra: {

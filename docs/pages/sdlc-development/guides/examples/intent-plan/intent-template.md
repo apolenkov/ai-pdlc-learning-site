@@ -1,8 +1,8 @@
-# intent.md Template for the “Intent and Plan” Course
+# intent.md Template for the “Intent and plan” Course
 
 This template extends the analysis course template. It keeps the same header and sections, adds measurement fields under “Success Measures,” and adds “Change Plan” and “Risks.” The Product owner writes and accepts the document. The analyst helps and opens the MR from their own account.
 
-The linter checks the structure. See the command for checking it in [step 4 of the “Review and Approval” course](../../i4-accept.html). A reviewer checks the meaning: does it describe a problem instead of a solution? Before the final approval, the analyst records “Status: Accepted” in the final commit. The same step 4 describes approval and handoff order.
+The linter checks the structure. See the command for checking it in [step 4 of the “Review and approval” course](../../i4-accept.html). A reviewer checks the meaning: does it describe a problem instead of a solution? Before the final approval, the analyst records “Status: Accepted” in the final commit. The same step 4 describes approval and handoff order.
 
 Initiator: <who reported the need>  
 Decision owner: <who is accountable for the product, writes and accepts the document>  

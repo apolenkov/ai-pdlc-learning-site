@@ -118,7 +118,7 @@ export const stage: LearnerGuide = {
         ['How to do a review in GitLab', 'https://docs.gitlab.com/tutorials/reviews/'],
       ],
       example: {
-        label: 'Who does what in course step 4, “Review and Approval”',
+        label: 'Who does what in course step 4, “Review and approval”',
         content:
           'Writes the meaning: product owner\nTechnical MR author: analyst under their own account\nReviews in comments: tech lead and analyst\nApproves: product owner, not the MR author, one approval',
       },

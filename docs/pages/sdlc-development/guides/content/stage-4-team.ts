@@ -33,7 +33,7 @@ export const stage: LearnerGuide = {
   ],
   next: '3-star',
   learning: [
-    'Explain why step 5 “Product Context” is needed.',
+    'Explain why step 5 “Product context” is needed.',
     'Name the team roles and their approvals.',
     'Choose a repository layout and name what the tech lead configures.',
   ],

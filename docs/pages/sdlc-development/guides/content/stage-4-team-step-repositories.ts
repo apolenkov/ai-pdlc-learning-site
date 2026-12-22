@@ -16,7 +16,7 @@ export const steps: LearnerStep[] = [
       'If the training kit uses the name product-meta, check the actual Store root. Requirements must be in the requirements repository you were given, not in an arbitrary meta-repository. The organizer confirms the root and the name.',
     links: [
       [
-        'Here is where the training layout moves: step 3 “Change in OpenSpec” → step 5 “Product Context”',
+        'Here is where the training layout moves: step 3 “Change with OpenSpec” → step 5 “Product context”',
         's3-openspec.html#step-03',
       ],
       ['OpenSpec: Stores', 'https://openspec.dev/docs/stores'],

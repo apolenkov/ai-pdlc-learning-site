@@ -55,7 +55,7 @@ export const overview: CourseOverview = {
   ],
   steps: [
     {
-      name: 'Step 1 · Problem and impact',
+      name: 'Step 1 · Problem and outcome',
       result: 'The problem in the user’s words, and the effect with a number and a review date.',
       roles: 'written by the product owner · the analyst helps',
     },
@@ -79,12 +79,12 @@ export const overview: CourseOverview = {
     },
   ],
   required: [
-    'Why we are changing the process — why documents live in Git and are accepted through merge requests.',
+    'Why change the process — why documents live in Git and are accepted through merge requests.',
     'Markdown, Git and GitLab: Markdown is a text format with markup, Git stores versions, and GitLab manages branches and merge requests.',
   ],
   recommended: [
     'SDD and OpenSpec — SDD (Specification-Driven Development) builds the work from a verifiable document to code; OpenSpec splits requirements into separate changes.',
-    'Meta-repository — the shared product folder: product boundaries, a glossary and working rules.',
+    'Metarepository — the shared product folder: product boundaries, a glossary and working rules.',
   ],
   levels: [
     {
@@ -112,7 +112,7 @@ export const overview: CourseOverview = {
   boundary:
     'In real work, analysis receives a handoff record in a comment on the approved MR: a link, the full SHA, the document path and change-N. The accepted revision is not changed. The analysis course is a separate example: its preparation writes a separate intent from a short template instead of continuing your branch. Completing the example does not mean the handed-over change-N is done; step 4 of the intent course describes the handoff.',
   links: [
-    { label: 'Step 1 · Problem and impact', href: 'i1-effect.html' },
+    { label: 'Step 1 · Problem and outcome', href: 'i1-effect.html' },
     { label: 'Step 2 · Scope and questions', href: 'i2-bounds.html' },
     { label: 'Step 3 · Change plan', href: 'i3-plan.html' },
     { label: 'Step 4 · Review and approval', href: 'i4-accept.html' },

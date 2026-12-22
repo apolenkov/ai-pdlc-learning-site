@@ -5,7 +5,7 @@
   "Development": "Разработка",
   "Testing and release": "Проверка и выпуск",
   "Why change the process and how analysis works": "Зачем меняем процесс и как устроен анализ",
-  "Why we are changing the process": "Зачем меняем процесс",
+  "Why change the process": "Зачем меняем процесс",
   "Understand why the process is changing and have documented an intent (intent.md)": "Знаете, зачем меняем процесс, и записали замысел (intent.md)",
   "Browser": "Браузер",
   "explain why the analysis process is changing and write an intent in intent.md": "объяснить, зачем меняется процесс анализа, и записать замысел в intent.md",

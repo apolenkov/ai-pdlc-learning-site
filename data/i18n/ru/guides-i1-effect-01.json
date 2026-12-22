@@ -43,7 +43,7 @@
   "If there is no number and no way to get one, don't make one up. Specify the measurement method, the responsible person, and the deadline. A blank with no measurement method remains a gap, and a critical gap blocks approval.": "Если числа нет и взять его негде, не выдумывайте: укажите способ измерения, ответственного и срок. Пустое место без способа измерения остаётся пробелом: критичный пробел блокирует одобрение.",
   "The three opening sections of intent.md": "Три раздела начала intent.md",
   "The problem in the user's words, the outcome as something a person can do, and success signals with a number and a check date; the problem contains no ready-made solution.": "Проблема словами пользователя, результат как возможность человека и признаки успеха с числом и сроком проверки; готового решения в проблеме нет.",
-  "The three sections of course step 1, “Problem and Impact”: a problem without a ready-made solution, the outcome as something a person can do, and success signals with a number.": "Три раздела шага 1 курса «Проблема и эффект»: проблема без готового решения, результат как возможность человека, признаки успеха с числом.",
+  "The three sections of course step 1, “Problem and outcome”: a problem without a ready-made solution, the outcome as something a person can do, and success signals with a number.": "Три раздела шага 1 курса «Проблема и эффект»: проблема без готового решения, результат как возможность человека, признаки успеха с числом.",
   "Problem": "Проблема",
   "in the user's words": "словами пользователя",
   "without a ready-made solution": "без готового решения",

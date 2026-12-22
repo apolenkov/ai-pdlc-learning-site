@@ -22,7 +22,7 @@
   "requirements": "דרישות",
   "clarifying the request and the expected outcome.": "הבהרה של הבקשה והתוצאה הרצויה.",
   "reads files": "קורא קבצים",
-  "what is needed and why: Problem, Outcome, Boundaries, Success Measures, and Open Questions; in the course on Intent and planning, this file is called the Intent record.": "מה נדרש ולשם מה: הבעיה, התוצאה, הגבולות, סימני ההצלחה והשאלות הפתוחות. בקורס ״כוונה ותוכנית״ הקובץ נקרא רשומת כוונה.",
+  "what is needed and why: Problem, Outcome, Boundaries, Success Measures, and Open Questions; in the course on Intent and plan, this file is called the Intent record.": "מה נדרש ולשם מה: הבעיה, התוצאה, הגבולות, סימני ההצלחה והשאלות הפתוחות. בקורס ״כוונה ותוכנית״ הקובץ נקרא רשומת כוונה.",
   "step 1 “Requirements in Git”": "שלב 1 \"דרישות ב-Git\"",
   "step 2 “Review and agree”": "שלב 2 ״בדיקה והסכמה״",
   "— who is affected, what happens now and why it is a problem. Good: “After an error, the client sees the old amount and takes it for the new result.” Bad: “The calculator works poorly.”": "— מי נתקל בבעיה, מה קורה היום ומה הקושי שנוצר. דוגמה טובה: ״לאחר שגיאה הלקוח רואה את הסכום הישן וחושב שזו התוצאה החדשה״. דוגמה חלשה: ״המחשבון לא עובד טוב״.",
@@ -35,11 +35,11 @@
   "✓ Architect · if applicable": "✓ ארכיטקט – בהתאם לדרישות",
   "✓ Product Owner": "הבעלים",
   "✓ Tech Lead": "✓ המוביל הטכני",
-  "Meta-repository": "מאגר־על",
+  "Metarepository": "מאגר־על",
   "Review": "ביקורת",
   "Step 3 · Change with OpenSpec": "שלב 3 ״שינוי ב־OpenSpec״",
   "Next": "הבא",
   "Analysis of": "ניתוח",
   "Intent ⟵ Intent and plan → Requirements analysis → Archit": "מטרה",
-  "Meta-repository ⟵ SDD and OpenSpec": "מאגר־העל"
+  "Metarepository ⟵ SDD and OpenSpec": "מאגר־העל"
 }

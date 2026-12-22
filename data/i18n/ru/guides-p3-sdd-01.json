@@ -34,7 +34,7 @@
   "Trace how the main specs connect to the change folder and the archive.": "Проследите связь главных спецификаций с папкой изменения и архивом.",
   "Using the table, name the author, the reader and when each file is used.": "По таблице назовите автора, читателя и момент использования каждого файла.",
   "Read the lifecycle: a change is created, and its form is checked by": "Прочитайте жизненный цикл: изменение создают, форму проверяет",
-  ", people check the meaning, and after implementation the developer archives the accepted change. More in the prep “Why we're changing the process”,": ", смысл проверяют люди, принятое изменение после реализации архивирует разработчик. Подробнее — в подготовке «Зачем меняем процесс»,",
+  ", people check the meaning, and after implementation the developer archives the accepted change. More in the prep “Why change the process”,": ", смысл проверяют люди, принятое изменение после реализации архивирует разработчик. Подробнее — в подготовке «Зачем меняем процесс»,",
   "step 5 “The life of one change”": "шаг 5 «Жизнь одного изменения»",
   "checks the form of documents; review checks meaning and completeness against the": "проверяет форму документов; смысл и полноту проверяет ревью — по",
   "acceptance rule": "правилу приёмки",

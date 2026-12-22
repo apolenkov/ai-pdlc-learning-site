@@ -32,7 +32,7 @@ export const guideReferences: GuideContent['guideReferences'] = {
   '3': [
     ['Corporate course resources', '../corporate-resources.html', 'resources'],
     [
-      'Training sample on GitHub for starting at step 3 “Change in OpenSpec”',
+      'Training sample on GitHub for starting at step 3 “Change with OpenSpec”',
       'https://github.com/apolenkov/ai-pdlc-learning-site/tree/17d105dc714948f317ef78804df1eec38f3acf8d',
       'reference',
     ],

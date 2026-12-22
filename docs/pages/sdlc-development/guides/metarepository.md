@@ -10,7 +10,7 @@ openspec init --tools claude,codex --scope project
 
 Learning example: product <code class="meta-token">a</code>, two code repositories (<code class="meta-token">web</code> and <code class="meta-token">api</code>) and a shared Store <code class="meta-token">product-specs</code>. The code repositories point to the Store and do not keep their own specs/ or changes/ directories. In OpenSpec, this is store-only mode. The metarepository and Store are two separate Git repositories. The names <code class="meta-token">meta-repo</code>, <code class="meta-token">a</code>, <code class="meta-token">web</code>, <code class="meta-token">api</code>, <code class="meta-token">product-specs</code> and <code class="meta-token">EXP-001</code> are placeholders. Replace them with real names.
 
-Store is an OpenSpec mechanism for requirements shared across code repositories. The rest is a team working agreement: keep context and links in the metarepository, shared requirements in Store, and pinned service versions in the product record (see [“How the product team works”](s4-team.html)).
+Store is an OpenSpec mechanism for requirements shared across code repositories. The rest is a team working agreement: keep context and links in the metarepository, shared requirements in Store, and pinned service versions in the product record (see [“How a product team works”](s4-team.html)).
 
 **What you will learn.** You will locate your product, its source of requirements and decisions, and the verified code version for each service. You will link the change requests in order: requirements first, code next, and archive last.
 
@@ -22,7 +22,7 @@ Store is an OpenSpec mechanism for requirements shared across code repositories.
 
 **Code repository** — a Git repository for one component's source code, branches, tests, CI, rules, and merge requests. The <code class="meta-token">web</code> and <code class="meta-token">api</code> repositories are separate, so review, merge, and release approval happen independently. A monorepository combines multiple components in one Git repository. A metarepository can point to that repository too.
 
-**Meta-repository** — shared context, working rules, and links between artifacts. It answers what is changing, why, and where the result lives, without keeping duplicate requirements or source code.
+**Metarepository** — shared context, working rules, and links between artifacts. It answers what is changing, why, and where the result lives, without keeping duplicate requirements or source code.
 
 **Store** — a repository separate from the metarepository, holding specifications and changes shared by multiple code repositories. In this course, its name follows the convention `<product>-specs`. In the example <code class="meta-token">product-specs</code> is the single source of requirements for <code class="meta-token">web</code> and <code class="meta-token">api</code>.
 

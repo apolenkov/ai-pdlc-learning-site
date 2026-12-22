@@ -88,7 +88,7 @@ export const stage: LearnerGuide = {
         },
       ],
       result:
-        'In <code>openspec/changes/limit-credit-amount/release.md</code> there is a completed record: version and full SHA, learning environment, link to verification.md, checks before and after release, the person’s decision, return condition, and a tested way back.',
+        'In <code>openspec/changes/limit-credit-amount/release.md</code> there is a completed record: version and full SHA, learning environment, link to verification.md, checks before and after release, the person’s decision, rollback condition, and a tested way to roll back.',
       trouble:
         'If a deviation is found after release, do not bend the return condition to fit the earlier decision: check against the requirement and the tested way back.',
       advanced: null,

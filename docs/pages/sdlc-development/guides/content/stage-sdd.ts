@@ -9,11 +9,11 @@ import { steps as factorySteps } from './stage-sdd-steps-factory.ts';
 
 export const stage: LearnerGuide = {
   corporate:
-    "Work in approved corporate tools: documents are Markdown in Git rather than Confluence or Word, as covered in the prep “Why we're changing the process”. Here you only read, so you don't need Git or the OpenSpec CLI.",
+    "Work in approved corporate tools: documents are Markdown in Git rather than Confluence or Word, as covered in the prep “Why change the process”. Here you only read, so you don't need Git or the OpenSpec CLI.",
   workaround:
     "If a term or diagram is still unclear, write down your question and come back to it after step 1 “Requirements in Git”: practice will reinforce the concepts. Don't water a requirement down to a wish.",
   title: courseNames.guides['sdd'].title,
-  summary: `Before this: the prep “Markdown, Git, GitLab”. Here you'll learn what SDD and OpenSpec are, where requirements and changes live, and what the analysis standard defines. Next: the prep “Meta-repository”, then step 1 “Requirements in Git”.`,
+  summary: `Before this: the prep “Markdown, Git, GitLab”. Here you'll learn what SDD and OpenSpec are, where requirements and changes live, and what the analysis standard defines. Next: the prep “Metarepository”, then step 1 “Requirements in Git”.`,
   rationale:
     '<p>The problem: product wishes were passed around in chats and documents, with no way to check them. The goal of SDD is a testable Spec first, then code. There is an analysis standard, and the course teaches you to work by it.</p><p>OpenSpec does this step by step: <strong>proposal</strong> — why we change it, <strong>specs</strong> — what changes in behavior, <strong>tasks</strong> — a list of work items and checks, <strong>validate</strong> — a form check, <strong>archive</strong> — moving the accepted delta into the main spec.</p><p>The model prepares a draft and people check the meaning: review follows the <a href="index.html#acceptance-rule">acceptance rule</a>.</p>',
   tools: [],
@@ -28,7 +28,7 @@ export const stage: LearnerGuide = {
     'I can name the purpose of proposal.md, the requirements delta, design.md and tasks.md, and tell current requirements from a proposed change.',
     'I know the limits <code>openspec validate</code>: it checks the form; review checks meaning and completeness against the <a href="index.html#acceptance-rule">acceptance rule</a>.',
     'I can name what the analysis standard defines and the course step for each rule.',
-    `Next: the “Meta-repository” preparation, then step ${courseStepLabel('1')}.`,
+    `Next: the “Metarepository” preparation, then step ${courseStepLabel('1')}.`,
   ],
   next: 'metarepo',
   learning: [
