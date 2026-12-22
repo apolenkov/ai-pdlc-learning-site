@@ -308,7 +308,7 @@ await test('public build embeds the verified release and its local tracks only w
   await writeFile(join(cache, manifest.file), mp4);
   await assertEnglishOutput(root, { cache, source, mp4, mp4En, manifest, files, englishFiles });
 
-  process.env.COURSE_NAV = 'customdev';
+  process.env.COURSE_NAV = 'nested';
   await buildLearningSite(output);
   assert.equal(await addLandingVideo(output, root), false);
   assert.match(await html(), /http-equiv="refresh" content="0;url=guides\/index.html"/u);

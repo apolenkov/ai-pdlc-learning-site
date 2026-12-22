@@ -138,17 +138,13 @@ await Promise.all([
       const [, href, label] = /<a [^>]*data-global-home[^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/u.exec(
         html,
       )!;
-      assert.match(html, /data-catalog-return href="\.\.\/#sdlc"/u);
+      assert.doesNotMatch(html, /data-catalog-return|site-catalog-return/u);
+      assert.equal((html.match(/data-nav-item="map"[^>]*href="\.\.\/#sdlc"/gu) ?? []).length, 1);
       let rendered = '';
       const home = { textContent: label, getAttribute: () => href };
       const nav = {
         classList: { contains: () => false },
-        querySelector: (selector: string) =>
-          selector === '[data-global-home]'
-            ? home
-            : selector === '[data-catalog-return]'
-              ? {}
-              : null,
+        querySelector: (selector: string) => (selector === '[data-global-home]' ? home : null),
         insertAdjacentHTML: (_position: string, markup: string) => {
           rendered = markup;
         },
@@ -172,8 +168,8 @@ await Promise.all([
         expected,
         page,
       );
-      assert.match(rendered, /<li>Карта PDLC<\/li>/u);
-      assert.doesNotMatch(rendered, /<a href="\.\.\/#sdlc">Карта PDLC<\/a>/u);
+      assert.match(rendered, /<li>Карта<\/li>/u);
+      assert.doesNotMatch(rendered, /<a\b[^>]*href="\.\.\/#sdlc"/u);
       if (page === 'intent') {
         doc.title = 'Проверка названия · AI PDLC Learning';
         Reflect.apply(mountCrumbs, undefined, [doc]);
@@ -307,11 +303,19 @@ await Promise.all([
       assert.match(html, /<!-- landing-film: the film of the public landing goes here -->/u);
       const first = html.split('<ol class="route-track"')[1]?.split('</li>')[0];
       assert.ok(first?.includes(`>${start}</span>`), locale);
+      const nav = /<nav\b[^>]*data-global-nav[\s\S]*?<\/nav>/u.exec(html)?.[0] ?? '';
+      assert.ok(nav, locale);
+      const main = html.replace(nav, '');
       for (const page of ['intent', 'index']) {
         assert.equal(
-          html.split(`guides/${page}.html"`).length,
+          nav.split(`guides/${page}.html"`).length,
           2,
-          `${locale}: one entry to ${page}`,
+          `${locale}: one menu entry to ${page}`,
+        );
+        assert.equal(
+          main.split(`guides/${page}.html"`).length,
+          2,
+          `${locale}: one main entry to ${page}`,
         );
       }
       const hero = /<header class="catalog-hero">([\s\S]*?)<\/header>/u.exec(html)?.[1];
@@ -335,10 +339,11 @@ await Promise.all([
       assert.match(html, /data-section="help"/u, page);
       assert.match(
         html,
-        /data-nav-item="help" href="\.\/#help" aria-current="location">Справка/u,
+        /data-nav-item="reference" href="\.\/#help" aria-current="location">Справка/u,
         page,
       );
-      assert.match(html, /data-catalog-return href="\.\/#sdlc"/u, page);
+      assert.doesNotMatch(html, /data-catalog-return|site-catalog-return/u, page);
+      assert.equal((html.match(/data-nav-item="map"[^>]*href="\.\/#sdlc"/gu) ?? []).length, 1);
     }
   }),
 

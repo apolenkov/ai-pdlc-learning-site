@@ -58,7 +58,7 @@ const CEILINGS: Readonly<Record<string, Ceilings>> = {
   'landing/panels.css': { radiusOffScale: 0, literalShadows: 3 },
   'landing/responsive.css': { radiusOffScale: 1, literalShadows: 1 },
   'landing/route.css': { radiusOffScale: 1, literalShadows: 5 },
-  'site-nav-frame.css': { radiusOffScale: 0, literalShadows: 5 },
+  'site-nav-frame.css': { radiusOffScale: 0, literalShadows: 4 },
 };
 const NONE: Ceilings = { radiusOffScale: 0, literalShadows: 0 };
 

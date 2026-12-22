@@ -89,7 +89,7 @@ await test('the crumbs and the route strip stand right under the menu, with thei
   for (const { path, html, id } of lessons) {
     assert.match(
       html,
-      /<\/nav><nav class="site-crumbs"[^]*?<\/nav><nav class="course-route is-live"[^]*?<\/nav><script>[^<]*--site-nav-reserve[^<]*<\/script><header class="hero">/u,
+      /<\/a><nav class="site-topbar"[^>]*>[^]*?<\/nav><nav class="site-crumbs"[^]*?<\/nav><nav class="course-route is-live"[^]*?<\/nav><script>[^<]*--site-nav-reserve[^<]*<\/script><div class="shell"><header class="hero">/u,
       path,
     );
     assert.match(
