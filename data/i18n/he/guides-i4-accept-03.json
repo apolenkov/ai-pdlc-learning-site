@@ -33,7 +33,7 @@
   "Compare it with the last commit in the MR. If they don't match, don't request final approval yet. Check the push and the branch.": "השוו אותו ל-קומיט האחרון של ה-MR. אם יש חילוקי דעות, אל תבקשו אישור סופי בשלב זה, בדקו את השליחה והענף.",
   "Download .md · Weak complete example": "להוריד קובץ .md · דוגמה חלשה והשלמה",
   "Copy: Handoff record (practice template; replace the values with your own)": "העתקה: תיעוד המסירה (דוגמה ללימוד, יש להחליף את הערכים)",
-  "Copy: Who does what in course step 4, “Review and Approval”": "העתקה: מי עושה מה בשלב 4 של הקורס \"בדיקה ואישור\"",
+  "Copy: Who does what in course step 4, “Review and approval”": "העתקה: מי עושה מה בשלב 4 של הקורס \"בדיקה ואישור\"",
   "Weak complete example": "דוגמה חלשה והשלמה",
   "The meaning has been checked: the problem contains no solution, the boundaries and effect can be verified, and the effect has a number or a way to measure it.": "המשמעות נבדקה: יש בעיה שטרם נפתרה, הגבולות וההשפעה נבדקו, להשפעה יש מספר או דרך למדידה.",
   "Compare it with the strong example: a problem without a solution, and an effect with a number and a date for checking it.": "השוו לדוגמה חזקה: בעיה ללא פתרון, אפקט עם מספר ותאריך בדיקה.",

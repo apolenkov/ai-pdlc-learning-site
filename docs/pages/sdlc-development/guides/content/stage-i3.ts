@@ -34,7 +34,7 @@ export const stage: LearnerGuide = {
       title: 'What a change plan is',
       why: 'A change plan is a list of the standalone changes that make up the result. Each change names the outcome for a person, the role of whoever does the work, a dependency and a done criterion. The plan makes no calendar commitments. It records which changes there are and in what order. These are product changes (what changes for a person), not technical implementation tasks (how to write the code). Each line of the plan will become a separate OpenSpec change at the “Requirements Analysis” stage.',
       actions: [
-        'Read the Outcome from <a href="i1-effect.html">step 1 of the “Problem and Impact” course</a> and ask which standalone changes it consists of.',
+        'Read the Outcome from <a href="i1-effect.html">step 1 of the “Problem and outcome” course</a> and ask which standalone changes it consists of.',
         'Write each change as one line: change, outcome, role, dependency, done criterion.',
         'Check that the plan has no calendar commitments and no technical implementation tasks.',
       ],

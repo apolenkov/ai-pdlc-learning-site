@@ -75,30 +75,27 @@ const TOKEN_CONTRACT: Readonly<Record<string, string>> = {
 
 await test('course styles do not use more raw colours, off-scale radii or literal shadows than the baseline', () => {
   const parts = LEARNING_ENHANCEMENT_PARTS.map((part) => `guides/learning-enhancements/${part}`);
+  const navParts = ['site-nav-frame.css', 'site-nav-phone.css'];
   const now = measure(PAGES, [
     ...Object.keys(BASELINE).filter((file) => file !== 'guides/learning-enhancements.css'),
-    'site-nav-frame.css',
+    ...navParts,
     ...parts,
   ]);
-  // The published stylesheet is the sum of its split parts: measure the parts together, not each alone.
-  const enhancement: CoreMetrics = {
-    rawColors: parts.reduce((sum, part) => sum + now[part]!.rawColors, 0),
-    radiusOffScale: parts.reduce((sum, part) => sum + now[part]!.radiusOffScale, 0),
-    literalShadows: parts.reduce((sum, part) => sum + now[part]!.literalShadows, 0),
-    colorTokenDefs: parts.reduce((sum, part) => sum + now[part]!.colorTokenDefs, 0),
+  // A published stylesheet is the sum of its split parts: measure the parts together, not each alone.
+  const sum = (files: readonly string[]): CoreMetrics => {
+    const total = (key: keyof CoreMetrics): number =>
+      files.reduce((count, file) => count + now[file]![key], 0);
+    return {
+      rawColors: total('rawColors'),
+      radiusOffScale: total('radiusOffScale'),
+      literalShadows: total('literalShadows'),
+      colorTokenDefs: total('colorTokenDefs'),
+    };
   };
   const current: Readonly<Record<string, CoreMetrics>> = {
     ...now,
-    'site-nav.css': {
-      rawColors: now['site-nav.css']!.rawColors + now['site-nav-frame.css']!.rawColors,
-      radiusOffScale:
-        now['site-nav.css']!.radiusOffScale + now['site-nav-frame.css']!.radiusOffScale,
-      literalShadows:
-        now['site-nav.css']!.literalShadows + now['site-nav-frame.css']!.literalShadows,
-      colorTokenDefs:
-        now['site-nav.css']!.colorTokenDefs + now['site-nav-frame.css']!.colorTokenDefs,
-    },
-    'guides/learning-enhancements.css': enhancement,
+    'site-nav.css': sum(['site-nav.css', ...navParts]),
+    'guides/learning-enhancements.css': sum(parts),
   };
   for (const [file, base] of Object.entries(BASELINE))
     for (const key of KEYS)

@@ -32,7 +32,7 @@ export const stage: LearnerGuide = {
       title: 'Two checks: structure and meaning',
       why: 'The structure check answers the question “Are all sections present and all fields filled in?” It is done by the linter, an automated check of the document\'s form. The linter checks the header, the sections, the measurement fields, and the identifiers change-1… The meaning check is done by the reviewer. The reviewer is a person who reads the document and checks three things: it describes a problem, not a solution; the boundaries and the effect can be verified; and the effect has a number or a way to measure it. If there is no “before” value, record it as shown in <a href="i1-effect.html">step 1 of the “Problem and Effect” course</a>. The linter can\'t see meaning. A complete but weak document passes the structure check, and the reviewer sends it back.',
       actions: [
-        'Check the structure with the linter. In the terminal: from the standards/sdlc-analysis-standard directory of your course repository clone, run the check on your intent.md in stage1 mode, which is for a stage 1 intent:<pre><code>npm run intent:lint -- "&lt;абсолютный путь к вашему intent.md&gt;" --mode stage1</code></pre>Success is the line intent lint passed (stage1 mode). If the linter reports violations, fix the sections it names and run the check again.',
+        'Check the structure with the linter. In the terminal: from the standards/sdlc-analysis-standard directory of your course repository clone, run the check on your intent.md in stage1 mode, which is for a stage 1 intent:<pre><code>npm run intent:lint -- "&lt;absolute path to your intent.md&gt;" --mode stage1</code></pre>Success is the line intent lint passed (stage1 mode). If the linter reports violations, fix the sections it names and run the check again.',
         'Go through the meaning checklist: the problem is stated without a solution, the boundaries can be verified, and the effect has a number with a deadline, or a way to measure it.',
         'Sort your findings: the author fixes structure problems, and meaning problems go back to the product owner.',
       ],
@@ -88,7 +88,7 @@ export const stage: LearnerGuide = {
         "<li>In VS Code: Source Control shows the new intents/clear-result/intent.md.<br>In the terminal: check the new path:<pre><code>git status --short --untracked-files=all</code></pre>You should see only ?? intents/clear-result/intent.md. If you see M next to the earlier intent, check where you saved the file. Don't add changes that aren't part of this task.</li>" +
         "<li>In VS Code: in Source Control, click + next to intents/clear-result/intent.md only.<br>In the terminal: add only the new document:<pre><code>git add intents/clear-result/intent.md</code></pre>The file moves to Staged Changes. A plain git diff doesn't show untracked files.</li>" +
         '<li>In VS Code: open the file in Staged Changes and check all of the text.<br>In the terminal: check the staged change:<pre><code>git diff --cached -- intents/clear-result/intent.md</code></pre>You should see a new file with the intent text. The original CSV document is unchanged.</li>' +
-        '<li>In VS Code: enter the message “Add boundaries and plan” and click Commit.<br>In the terminal: commit the version:<pre><code>git commit -m "Добавить границы и план"</code></pre>You should see a commit with one new file.</li>' +
+        '<li>In VS Code: enter the message “Add boundaries and plan” and click Commit.<br>In the terminal: commit the version:<pre><code>git commit -m "Add boundaries and plan"</code></pre>You should see a commit with one new file.</li>' +
         '<li>In VS Code: click Publish Branch.<br>In the terminal: push the branch:<pre><code>git push -u origin intent/clear-result</code></pre>The branch is published and upstream is set. The branch appears in GitLab under Repository → Branches.</li>' +
         '<li>In GitLab: the analyst creates an MR from intent/clear-result into main, assigns Reviewer — the tech lead, and invites the product owner and the analyst. If you work through a fork, check both projects; in GitHub this kind of request is called a Pull Request. No Git command is needed.</li>' +
         '</ol>',
@@ -118,7 +118,7 @@ export const stage: LearnerGuide = {
         ['How to do a review in GitLab', 'https://docs.gitlab.com/tutorials/reviews/'],
       ],
       example: {
-        label: 'Who does what in course step 4, “Review and Approval”',
+        label: 'Who does what in course step 4, “Review and approval”',
         content:
           'Writes the meaning: product owner\nTechnical MR author: analyst under their own account\nReviews in comments: tech lead and analyst\nApproves: product owner, not the MR author, one approval',
       },

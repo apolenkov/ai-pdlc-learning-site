@@ -5,5 +5,5 @@
   "The learning fork does not block merging without approval, so the rule — one product owner approval and comments from two reviewers — is written in the request template and team agreement. Check approval rules and code owners availability by GitLab edition in the": "בעותק הלימוד מיזוג ללא אישור אינו חסום, לכן הכלל — אישור אחד של בעל המוצר והערות משני בודקים — כתוב בתבנית הבקשה ובהסכמת הצוות. בדקו זמינות כללי אישור ובעלי קוד לפי מהדורת GitLab ב-",
   "GitLab documentation": "תיעוד GitLab",
   "OpenSpec documentation": "תיעוד OpenSpec",
-  "Meta-repository": "מאגר־על"
+  "Metarepository": "מאגר־על"
 }

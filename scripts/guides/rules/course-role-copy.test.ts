@@ -319,8 +319,9 @@ await test('отрицательный контроль: страж ловит �
 });
 
 await test('видимые тексты гайдов называют роль «владелец продукта» (590)', async () => {
-  const files = (await readdir(contentDir)).filter((file) => file.endsWith('.ts')).sort();
-  const texts = await Promise.all(files.map((file) => readFile(join(contentDir, file), 'utf8')));
+  const catalogs = resolve(root, 'data/i18n/ru');
+  const files = (await readdir(catalogs)).filter((file) => file.startsWith('guides-')).sort();
+  const texts = await Promise.all(files.map((file) => readFile(join(catalogs, file), 'utf8')));
   const count = texts.reduce(
     (total, text) => total + [...flatten(text).matchAll(/владельц[а-яё]*\s+продукта/giu)].length,
     0,

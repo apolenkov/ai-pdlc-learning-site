@@ -65,5 +65,6 @@
   "Personal branch": "Личная ветка",
   "created from SERVICE_SHA; origin kept, fork added, Store confirmed.": "создана от SERVICE_SHA; origin сохранён, fork добавлен, Store подтверждён.",
   "If the SHA, root or origin does not match, the developer stops. Do not register another Store and do not discard existing work.": "При расхождении SHA, root или origin разработчик останавливается. Не регистрируйте другой Store и не сбрасывайте существующую работу.",
-  "Ready pointer · openspec/config.yaml in the code folder": "Готовый указатель · openspec/config.yaml в папке кода"
+  "Ready pointer · openspec/config.yaml in the code folder": "Готовый указатель · openspec/config.yaml в папке кода",
+  "openspec/changes/archive/<date>-limit-credit-amount/": "openspec/changes/archive/<дата>-limit-credit-amount/"
 }

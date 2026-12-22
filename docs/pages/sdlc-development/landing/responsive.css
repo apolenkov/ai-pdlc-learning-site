@@ -136,73 +136,160 @@
     font-size: 0.8125rem;
   }
 }
-/* 390: the route stages stand in two columns, not in four of 83 px. The narrow
-   four-column grid broke Russian words, and the "Decides / Accepts" captions,
-   hidden until hover, left an empty gap of ~100 px between the name and the
-   "Course in progress" chip. In two columns the captions fit, so they are
-   shown without hover. */
+/* On a phone the stages are a list in one column: number, name, one line about the work and links. The icon
+   and the artefact chip repeat the name, so they are left to wider screens. Only the text sets the height of
+   lines and cards: enlarged phone text does not run into a fixed grid. */
 @media (max-width: 560px) {
   .route-track {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 8px;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 12px;
+  }
+  .route-track > li + li {
+    border-top: 1px solid color-mix(in srgb, var(--catalog-mint) 18%, transparent);
   }
   .route-stage {
-    grid-template-rows: auto auto auto auto;
+    grid-template-columns: minmax(1.75em, max-content) minmax(0, 1fr);
+    grid-template-rows: auto;
+    justify-items: start;
+    gap: 0 8px;
+    padding: 10px 0;
+    text-align: start;
+  }
+  .route-stage__top {
+    align-self: start;
+    width: auto;
+    min-height: 0;
+  }
+  .route-stage__number {
+    color: var(--catalog-gold);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .route-stage__middle {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 6px 8px;
+  }
+  .route-stage__bot {
+    margin-inline: 0 5px;
+  }
+  .route-stage__node,
+  .route-stage__chip {
+    display: none;
+  }
+  .route-stage strong {
+    display: block;
+    flex: 1 1 100%;
+    font-size: 1rem;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+  }
+  .route-stage__relay {
+    display: block;
+    min-width: 0;
+    flex: 1 1 100%;
+    min-height: 0;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+  }
+  .route-stage__agent,
+  .route-stage__role,
+  .route-stage--future .route-stage__role {
+    display: inline;
+    font-size: 0.8125rem;
+    line-height: inherit;
+    overflow-wrap: inherit;
+  }
+  .route-stage__role::before {
+    content: ' · ';
+  }
+  .route-stage--future .route-stage__user {
+    display: none;
+  }
+  .route-stage__cta,
+  .volume-route .route-track > li:first-child .route-stage__cta--course {
+    min-height: 30px;
+    margin-top: 0;
+    padding: 5px 12px;
+    font-size: 0.8125rem;
+    line-height: 1.3;
   }
   .catalog-hero {
-    padding: 12px;
+    padding: 14px;
   }
   .catalog-hero:has(> .hero-media) {
-    gap: 8px;
+    gap: 12px;
   }
   .catalog-hero h1 {
     font-size: clamp(1.375rem, 6vw, 1.75rem);
+    line-height: 1.2;
   }
-  .catalog-lede {
-    margin-top: 8px;
+  .catalog-lede,
+  .catalog-hero__text .catalog-lede + .catalog-lede {
+    margin-top: 12px;
     font-size: 0.875rem;
-    line-height: 1.35;
+    line-height: 1.45;
   }
   .hero-media video {
     max-width: 232px;
     margin-inline: auto;
   }
   .hero-media figcaption {
-    margin-top: 4px;
+    margin-top: 8px;
     font-size: 0.8125rem;
-    line-height: 1.3;
+    line-height: 1.4;
   }
   .volume-route {
     margin-top: 12px;
-    padding: 12px;
+    padding: 16px 14px 6px;
   }
   .route-heading h2 {
     font-size: 1rem;
+    line-height: 1.3;
+  }
+  .route-heading p {
+    margin-top: 10px;
+  }
+  .catalog-panel {
+    padding: 16px;
+  }
+  .panel-heading h2 {
     line-height: 1.2;
   }
-  /* Give the single course entry a full row and keep the paired stages below in DOM order. */
-  .route-track > li:first-child,
-  .route-track > li:last-child {
-    grid-column: 1 / -1;
+  .panel-heading__description {
+    margin-top: 14px;
+    line-height: 1.45;
   }
-  .route-track > li:first-child .route-stage {
-    gap: 4px;
-    padding-top: 4px;
+  .catalog-grid,
+  .catalog-grid--two,
+  .catalog-card {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .route-track > li:first-child .route-stage__middle,
-  .route-track > li:first-child .route-stage__relay {
-    display: flex;
-    flex-flow: row wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 4px 12px;
-  }
-  .route-track > li:first-child .route-stage__agent {
+  .catalog-card {
     min-height: 0;
+    padding: 16px;
   }
-  .route-stage__agent,
-  .route-stage__role {
-    overflow-wrap: normal;
+  /* The heading moves under the icon when its longest word does not fit beside it. */
+  .catalog-card > div:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .catalog-card > div:first-child > h3 {
+    width: min-content;
+    max-width: 100%;
+    flex: 1 1 auto;
+    font-size: 1.1875rem;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+  }
+  .catalog-card > div:first-child > p {
+    flex: 1 1 100%;
+    margin-top: 0;
+  }
+  .card-cta {
+    margin: 0 -16px -16px;
+    padding: 11px 16px;
   }
 }
 /* 390: revealing the route in turn (is-live, delay --i × 0.8 s) keeps the agent

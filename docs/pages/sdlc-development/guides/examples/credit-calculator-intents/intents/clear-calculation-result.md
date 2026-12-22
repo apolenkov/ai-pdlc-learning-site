@@ -12,7 +12,7 @@ Source: [request and answers for the exercise](../request-and-answers.md).
 Acceptance: the initiator checks the meaning, and the Product owner accepts the Intent.  
 When the Intent changes, check how it affects completed requirements.
 
-Success measures here are acceptance scenarios. The [strong example](../../intent-plan/strong-intent.md) from the “Intent and Plan” course shows how to measure the effect.
+Success measures here are acceptance scenarios. The [strong example](../../intent-plan/strong-intent.md) from the “Intent and plan” course shows how to measure the effect.
 
 ## Problem
 

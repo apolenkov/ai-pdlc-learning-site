@@ -38,7 +38,7 @@ List the repository’s working copies.
 git worktree list
 ```
 
-You will see one line `<путь> <короткий SHA> [main]` for each working copy.
+You will see one line `<path> <short SHA> [main]` for each working copy.
 
 Create a working copy at the verified commit.
 
@@ -46,7 +46,7 @@ Create a working copy at the verified commit.
 git worktree add -b feat/exp-001-export .worktrees/exp-001-export <SHA>
 ```
 
-You will see: `Preparing worktree (new branch 'feat/exp-001-export')` and `HEAD is now at <короткий SHA> <сообщение>`.
+You will see: `Preparing worktree (new branch 'feat/exp-001-export')` and `HEAD is now at <short SHA> <message>`.
 
 Confirm the new working copy has the same commit. The `-C` option runs the command in the specified directory without changing into it.
 
@@ -126,11 +126,11 @@ Another contributor should be able to find the original request, reconstruct the
 
 ## Continue learning {#references}
 
-- [Why we are changing the process and how analysis works](p1-zachem.html) — change goals, roles, and Intent.
+- [Why change the process and how analysis works](p1-zachem.html) — change goals, roles, and Intent.
 - [Markdown, Git and collaborating in GitLab from scratch](p2-git.html) — branches, merge requests, and review.
 
-- [How the product team works](s4-team.html) — roles, repository layout, permissions, and request template.
-- [Requirements in the product context](s4-product.html) — the analyst learning path in AI PDLC Learning; implementation and release are covered in the next stage.
+- [How a product team works](s4-team.html) — roles, repository layout, permissions, and request template.
+- [Requirements in product context](s4-product.html) — the analyst learning path in AI PDLC Learning; implementation and release are covered in the next stage.
 - [What are SDD and OpenSpec](p3-sdd.html) — the approach, OpenSpec map, and analysis standard. Practice preparing a change in [“Prepare a change in OpenSpec”](s3-openspec.html).
 - [Git worktree](https://git-scm.com/docs/git-worktree) — creating and cleaning up separate worktrees.
 - [OpenSpec: spec-driven](https://openspec.dev/docs/schemas/spec-driven) — the standard change artifact schema.

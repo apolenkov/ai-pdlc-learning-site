@@ -13,7 +13,7 @@
   "version and full SHA": "גרסה ו־SHA מלא",
   "amount boundaries": "גבולות הסכום",
   "intent “Amount limit from the bank system”": "במסמך הכוונה ״מגבלת הסכום ממערכת הבנק״",
-  "a release record in the change folder: version and full SHA, environment, checks before and after release, return condition, and a tested way back.": "רשומת שחרור בתיקיית השינוי: גרסה ו‑SHA מלא, סביבה, בדיקות לפני ואחרי השחרור, תנאי החזרה ודרך חזרה נבדקת.",
+  "a release record in the change folder: version and full SHA, environment, checks before and after release, rollback condition, and a tested way to roll back.": "רשומת שחרור בתיקיית השינוי: גרסה ו‑SHA מלא, סביבה, בדיקות לפני ואחרי השחרור, תנאי החזרה ודרך חזרה נבדקת.",
   "and": "וגם",
   "and your": "ואת",
   "from lesson 05. Requirements are in": "מהשיעור 05. הדרישות נמצאות",
@@ -27,7 +27,7 @@
   "full SHA": "גיבוב SHA מלא",
   "continue the release": "להמשיך בשחרור",
   "a person decided": "אדם החליט",
-  "a Git tag with author, date, and message; according to Git documentation such tags are meant for release.": "תג Git עם מחבר, תאריך והודעה; לפי תיעוד Git תגים כאלה מיועדים לשחרור.",
+  "a Git tag with author, date, and message; according to Git documentation such tags are meant for releases.": "תג Git עם מחבר, תאריך והודעה; לפי תיעוד Git תגים כאלה מיועדים לשחרור.",
   "learning environment": "סביבה לימודית",
   "version format MAJOR.MINOR.PATCH: MAJOR — incompatible changes, MINOR — new features with backward compatibility, PATCH — fixes with backward compatibility.": "פורמט גרסה MAJOR.MINOR.PATCH: MAJOR — שינויים לא תואמים, MINOR — יכולות חדשות עם תאימות לאחור, PATCH — תיקונים עם תאימות לאחור."
 }

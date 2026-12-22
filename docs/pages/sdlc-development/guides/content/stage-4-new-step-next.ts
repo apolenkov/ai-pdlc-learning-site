@@ -3,7 +3,7 @@ import { courseStepLabel } from './references.ts';
 
 export const steps: LearnerStep[] = [
   {
-    title: 'Next — as in step 5 “Product Context”',
+    title: 'Next — as in step 5 “Product context”',
     why: 'Once the first change is archived, a shared requirements baseline with history appears. Each subsequent request is captured as a new change on top of this baseline.',
     actions: [
       'Wait for the first change to be implemented, its code accepted, and the change archived in the development stage. The analyst checks <code>openspec/specs/credit-calculator/spec.md</code> with the accepted <code>add-monthly-payment</code>.',

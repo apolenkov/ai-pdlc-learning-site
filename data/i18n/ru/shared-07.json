@@ -85,7 +85,7 @@
   "— the calculator code on the issued service snapshot.": "— код калькулятора на выданном снимке сервиса.",
   "— application tests.": "— тесты приложения.",
   "— a pointer, not a second copy of the requirements.": "— указатель, а не вторая копия требований.",
-  "Why we are changing the process": "Зачем меняем процесс",
+  "Why change the process": "Зачем меняем процесс",
   "Markdown, Git, GitLab": "Markdown, Git, GitLab",
   "SDD and OpenSpec": "SDD и OpenSpec",
   "Product metarepository": "Мета‑репозиторий",
@@ -173,5 +173,6 @@
   "Reference · responsibilities": "Справка · ответственность",
   "Who takes part, what they approve, and which artifact records the result.": "Кто участвует в работе, что подтверждает и каким артефактом фиксируется результат.",
   "Responsibility map": "Карта ответственности",
-  "{1} roles across two areas": "{1} ролей в двух контурах"
+  "{1} roles across two areas": "{1} ролей в двух контурах",
+  "printf 'note\\n' > draft.txt": "printf 'заметка\\n' > черновик.txt"
 }

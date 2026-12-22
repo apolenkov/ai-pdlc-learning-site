@@ -17,6 +17,8 @@ export type LiteralCompareOptions = Readonly<{
   exampleText?: ReadonlySet<number>;
   /** Ordinals among `code` nodes and the only allowed bilingual prompt text values. */
   allowedInlinePromptText?: ReadonlyMap<number, ReadonlySet<string>>;
+  /** Tells whether a text is the translation of the other: a commit message, a placeholder, a comment. */
+  isTranslation?: (english: string, russian: string) => boolean;
   /** Treat any marked node outside the route-scoped allowlist as a mismatch. */
   rejectUnexpectedMarkers?: boolean;
 }>;
@@ -110,7 +112,10 @@ const literalPairMatches = (
         allowedText.has(russian.text)
       );
   }
-  return english.text === russian.text && english.marker === russian.marker;
+  return (
+    english.marker === russian.marker &&
+    (english.text === russian.text || options.isTranslation?.(english.text, russian.text) === true)
+  );
 };
 
 const markerPolicyMatches = (

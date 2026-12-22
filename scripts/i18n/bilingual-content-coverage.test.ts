@@ -49,14 +49,12 @@ const literalTokensForRoute = (route: string, locale: 'en' | 'ru'): string[] =>
   route === 'guides/p2-git.html'
     ? [
         'intent-1.md',
-        'с-git',
-        'без-git',
-        'черновик.txt',
-        'другая-граница',
-        'TOKEN=пример',
-        'граница-б',
-        'граница-в',
-        'получено',
+        ...(locale === 'en'
+          ? ['with-git', 'without-git', 'draft.txt', 'other-boundary', 'TOKEN=example']
+          : ['с-git', 'без-git', 'черновик.txt', 'другая-граница', 'TOKEN=пример']),
+        ...(locale === 'en'
+          ? ['boundary-b', 'boundary-c', 'received']
+          : ['граница-б', 'граница-в', 'получено']),
       ]
     : route === 'guides/s4b-legacy.html'
       ? [locale === 'en' ? 'FR-2' : 'ФТ-2']

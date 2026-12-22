@@ -38,7 +38,7 @@
   "Write the first intent and requirements.": "Составить первый замысел и требования.",
   "Check the sources and agree on the first version.": "Проверить источники и согласовать первую версию.",
   "For a new product, first agree on the problem, scope, and first requirements. Then use this initial context for the next request in course step 5; the model must not invent missing business answers.": "Для нового продукта сначала согласуйте проблему, границы и первые требования. Затем используйте этот исходный контекст при следующем запросе по шагу 5 курса; модель не должна придумывать отсутствующие бизнес-ответы.",
-  "The “new project” path in “Requirements in the product context”: set up the metarepository environment with the model, record the intent, and agree on the first change with ADDED requirements. Code and archiving belong to the development stage.": "Вход «новый проект» в «Требования в контексте продукта»: создайте окружение метарепозитория с моделью, запишите замысел и согласуйте первое изменение с ADDED-требованиями. Код и архив — этап разработки.",
+  "The “new project” path in “Requirements in product context”: set up the metarepository environment with the model, record the intent, and agree on the first change with ADDED requirements. Code and archiving belong to the development stage.": "Вход «новый проект» в «Требования в контексте продукта»: создайте окружение метарепозитория с моделью, запишите замысел и согласуйте первое изменение с ADDED-требованиями. Код и архив — этап разработки.",
   "Step 6a · Starting requirements for a new product · AI PDLC Learning": "Шаг 6а · Начинаем требования для нового продукта · AI PDLC Learning",
   "Skip to main content": "К основному содержанию",
   "Main PDLC navigation": "Основная навигация PDLC",
@@ -50,5 +50,5 @@
   "Observable result": "Наблюдаемый результат",
   "Moving between guides": "Переход между инструкциями",
   "← Back to the learning path": "← К учебному маршруту",
-  "Continue “Requirements in the product context” →": "Продолжить «Требования в контексте продукта» →"
+  "Continue “Requirements in product context” →": "Продолжить «Требования в контексте продукта» →"
 }

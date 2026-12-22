@@ -6,10 +6,16 @@ import { russianPairs } from './russian-catalog-test-support.ts';
 
 /** Keys have single spaces; a placeholder inside a command is a word to translate. */
 const comparable = (russian: string): string =>
-  russian.replace(/\s+/gu, ' ').replaceAll('<имя>', '<name>');
+  russian.replaceAll('<wbr>', '').replace(/\s+/gu, ' ').replaceAll('<имя>', '<name>');
+
+/** This example document has its table, diagram and check list in the language of the page. */
+const EXAMPLE_DOCUMENT = '# Export filtered rows to CSV ## Problem';
 
 await test('every Russian text and its English source have the same Latin terms, identifiers, code, and numeric values', () => {
-  const findings = russianPairs().flatMap(({ catalog, english, russian }) =>
+  const pairs = russianPairs();
+  const compared = pairs.filter(({ english }) => !english.startsWith(EXAMPLE_DOCUMENT));
+  assert.equal(pairs.length - compared.length, 2, 'its source and its copy without markup');
+  const findings = compared.flatMap(({ catalog, english, russian }) =>
     checkTranslationPair(catalog, comparable(russian), english),
   );
   assert.deepEqual(findings, [], JSON.stringify(findings, null, 2));

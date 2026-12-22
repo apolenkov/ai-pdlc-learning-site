@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { copyFile, mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import test, { type TestContext } from 'node:test';
@@ -44,7 +45,11 @@ const cases = [
   ['normal.test', testImport + "await test('normal', t => t.assert.equal(1 + 1, 2));", null],
   ['todo.test', testImport + "await test('pending', t => t.todo());", restricted],
   ['conditional.test', testImport + "if (process.env.CI) await test('ci', () => {});", restricted],
-  ['only.test', testImport + "await test.only('focused', () => {});", restricted],
+  [
+    'only.test',
+    testImport + "await test.only('focused', t => t.assert.equal(1 + 1, 2));",
+    restricted,
+  ],
   ['skip.test', testImport + "await test('missing', t => t.skip());", restricted],
   ['safe', 'export const total = 1;\n', null],
   [
@@ -77,8 +82,8 @@ const cases = [
   ['file', '// source line\n'.repeat(501), 'max-lines'],
 ] as const;
 
-// Lints the fixtures with the repository config and returns the error rules of each file.
-const lintRules = (project: string, paths: string[]) => {
+// Lints the fixtures with the config of the project and returns the errors of each file.
+const lintErrors = (project: string, paths: string[]) => {
   const result = runTool(project, 'eslint/bin/eslint.js', [
     '--flag',
     'unstable_native_nodejs_ts_config',
@@ -92,25 +97,34 @@ const lintRules = (project: string, paths: string[]) => {
   const parsed: unknown = JSON.parse(result.stdout);
   assert.ok(Array.isArray(parsed));
   const rows: unknown[] = parsed;
-  const rulesByFile = new Map<string, string[]>();
+  const errorsByFile = new Map<string, { ruleId: string; message: string }[]>();
   for (const row of rows) {
     assert.ok(row !== null && typeof row === 'object');
     assert.ok('filePath' in row && typeof row.filePath === 'string');
     assert.ok('messages' in row && Array.isArray(row.messages));
     const messages: unknown[] = row.messages;
-    const rules: string[] = [];
+    const errors: { ruleId: string; message: string }[] = [];
     for (const message of messages) {
       assert.ok(message !== null && typeof message === 'object');
       assert.equal('fatal' in message ? message.fatal : false, false, JSON.stringify(message));
       if ('severity' in message && message.severity === 2) {
         assert.ok('ruleId' in message && typeof message.ruleId === 'string');
-        rules.push(message.ruleId);
+        assert.ok('message' in message && typeof message.message === 'string');
+        errors.push({ ruleId: message.ruleId, message: message.message });
       }
     }
-    rulesByFile.set(row.filePath, rules);
+    errorsByFile.set(row.filePath, errors);
   }
-  return rulesByFile;
+  return errorsByFile;
 };
+
+const lintRules = (project: string, paths: string[]) =>
+  new Map(
+    [...lintErrors(project, paths)].map(([path, errors]) => [
+      path,
+      errors.map(({ ruleId }) => ruleId),
+    ]),
+  );
 
 await test('lint rejects semantic errors, limit violations and inline bypass while accepting safe code', async (t) => {
   const project = await isolatedProject(t);
@@ -200,6 +214,162 @@ await test('lint rejects duplicate, empty and trivial tests in every test direct
   for (const { path, expectedRule } of fixtures) {
     assert.ok(rulesByFile.has(path), `${path}: fixture must be included`);
     assert.deepEqual(rulesByFile.get(path), expectedRule ? [expectedRule] : [], path);
+  }
+});
+
+// Registration that a runner accepts without running anything, checked against every ESLint config.
+const EMPTY = 'Do not leave a test body empty; assert the behaviour or remove the test.';
+const NO_BODY = 'Give every test a function body; without one node:test reports a pass.';
+const FOCUSED = 'Do not use only or todo on tests; keep the test running or remove it.';
+// The configs word the skip and option bans differently, so any message of the rule counts.
+const ANY = 'any';
+
+const head = 'import assert from "node:assert/strict";\nimport { test } from "node:test";\n\n';
+const body = '() => {\n  assert.equal(1 + 1, 2);\n}';
+const run = `await test("adds", ${body});\n`;
+const registrations = [
+  ['plain', head + run, null],
+  [
+    'reference',
+    head +
+      `const check = (): void => {\n  assert.equal(1 + 1, 2);\n};\nawait test("adds", check);\n`,
+    null,
+  ],
+  ['options', head + `await test("adds", { timeout: 500 }, ${body});\n`, null],
+  [
+    'regex',
+    head + 'await test("matches", () => {\n  assert.equal(/^a$/u.test("a"), true);\n});\n',
+    null,
+  ],
+  ['focused', head + `await test.only("adds", ${body});\n`, FOCUSED],
+  ['empty', head + 'await test("adds", () => {});\n', EMPTY],
+  ['no-body', head + 'await test("later");\n', NO_BODY],
+  ['no-body-options', head + 'await test("later", { timeout: 500 });\n', NO_BODY],
+  ...['', ' as const', ' satisfies object'].map(
+    (suffix, index) =>
+      [
+        `no-body-options-variable-${String(index)}`,
+        head + `const options = { timeout: 500 }${suffix};\nawait test("later", options);\n`,
+        NO_BODY,
+      ] as const,
+  ),
+  [
+    'options-variable-and-body',
+    head + `const options = { timeout: 500 };\nawait test("adds", options, ${body});\n`,
+    null,
+  ],
+  ['no-body-it', 'import { it } from "node:test";\n\nawait it("later");\n', NO_BODY],
+  [
+    'no-body-subtest',
+    head +
+      'await test("outer", async (t) => {\n  assert.ok(t.name);\n  await t.test("inner");\n});\n',
+    NO_BODY,
+  ],
+  [
+    'no-body-each',
+    'declare const it: { each(values: number[]): (title: string) => Promise<void> };\n' +
+      'await it.each([1])("later %s");\n',
+    NO_BODY,
+  ],
+  ['undefined-body', head + 'await test("later", undefined);\n', NO_BODY],
+  [
+    'suite-only',
+    'import { describe } from "node:test";\n\ndescribe.only("adds", () => {});\n',
+    FOCUSED,
+  ],
+  ['todo', head + `await test.todo("adds", ${body});\n`, FOCUSED],
+  ['skip', head + `await test.skip("adds", ${body});\n`, ANY],
+  [
+    'suite-skip',
+    'import { describe } from "node:test";\n\ndescribe.skip("adds", () => {});\n',
+    ANY,
+  ],
+  ['only-option', head + `await test("adds", { only: true }, ${body});\n`, ANY],
+  ['skip-option', head + `await test("adds", { skip: true }, ${body});\n`, ANY],
+  ['todo-option', head + `await test("adds", { todo: true }, ${body});\n`, ANY],
+] as const;
+
+// Each stage config needs its own folder layout for test files.
+const stageTestFolder = (config: string) =>
+  config.startsWith('stages/stage-4-requirements/') ? 'tests/course' : 'test';
+
+const stageProject = async (t: TestContext, config: string) => {
+  // Stage configs import this plugin and, copied here, resolve it from the root node_modules.
+  assert.ok(import.meta.resolve('eslint-plugin-project-structure'));
+  const project = await isolatedProject(t);
+  const source = join(ROOT, dirname(config));
+  const stage = join(project, 'stage');
+  await mkdir(join(stage, 'standards'), { recursive: true });
+  await copyFile(join(ROOT, config), join(stage, 'eslint.config.ts'));
+  // The stage-1 kit keeps its rules in the config itself and has no standard copies.
+  if (existsSync(join(source, 'standards'))) {
+    for (const name of ['eslint.ts', 'test-syntax.ts']) {
+      await copyFile(join(source, 'standards', name), join(stage, 'standards', name));
+    }
+  }
+  await writeFile(join(stage, 'package.json'), '{ "type": "module" }\n');
+  const tsconfig = JSON.stringify({
+    compilerOptions: { strict: true, module: 'nodenext', types: ['node'], noEmit: true },
+    include: ['**/*.ts'],
+  });
+  await writeFile(join(stage, 'tsconfig.json'), tsconfig);
+  await writeFile(join(stage, 'tsconfig.node.json'), tsconfig);
+  return stage;
+};
+
+const checkRegistrations = async (project: string, folder: string) => {
+  await mkdir(join(project, folder), { recursive: true });
+  const fixtures = [];
+  for (const [name, source, expected] of registrations) {
+    const path = join(project, folder, `${name}.test.ts`);
+    await writeFile(path, source);
+    fixtures.push({ name, path, expected });
+  }
+  const errorsByFile = lintErrors(
+    project,
+    fixtures.map(({ path }) => path),
+  );
+  for (const { name, path, expected } of fixtures) {
+    const errors = errorsByFile.get(path);
+    assert.ok(errors, `${name}: fixture must be included`);
+    const messages = errors
+      .filter(({ ruleId }) => ruleId === restricted || ruleId === 'test-body/function')
+      .map((e) => e.message);
+    if (expected === null) {
+      // The fixtures live outside the real folder tree, so only the layout rule may object.
+      const others = errors.filter(({ ruleId }) => ruleId !== 'project-structure/folder-structure');
+      assert.deepEqual(others, [], `${name}: an ordinary test must pass`);
+    } else {
+      assert.ok(
+        expected === ANY ? messages.length > 0 : messages.includes(expected),
+        `${name}: missing "${expected}"`,
+      );
+      const unrelated = [EMPTY, NO_BODY].filter((other) => other !== expected);
+      assert.deepEqual(
+        messages.filter((message) => unrelated.includes(message)),
+        [],
+        name,
+      );
+    }
+  }
+};
+
+await test('the root config rejects ordinary hollow and silenced tests', async (t) => {
+  await checkRegistrations(await isolatedProject(t), 'scripts');
+});
+
+await test('every stage config rejects ordinary hollow and silenced tests', async (t) => {
+  const listed = spawnSync('git', ['ls-files', '-z', '--', 'stages/**/eslint.config.ts'], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  });
+  assert.equal(listed.status, 0, listed.stderr);
+  const configs = listed.stdout.split('\0').filter(Boolean);
+  assert.equal(configs.length, 6, listed.stdout);
+  for (const config of configs) {
+    await t.test(config, async (stage) => {
+      await checkRegistrations(await stageProject(stage, config), stageTestFolder(config));
+    });
   }
 });
 

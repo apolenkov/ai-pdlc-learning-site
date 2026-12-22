@@ -6,7 +6,7 @@ export const steps: LearnerStep[] = [
     why: 'The model compiles verifiable requirements from the sources. It lists the discrepancies, but the decision stays with you: otherwise the draft will quietly mix the current product with the desired improvements.',
     actions: [
       'Open Kilo in your copy of the base. Give the model the texts of the two documents and the observations; send the prompt from the block below.',
-      'Check that the only files created are <code>openspec/changes/baseline-current-state/</code>: <code>proposal.md</code>, <code>tasks.md</code> and <code>specs/&lt;компонент&gt;/spec.md</code>. The requirements delta must include the sections <code>## ADDED Requirements</code> and scenarios <code>#### Scenario:</code> with <code>WHEN</code> and <code>THEN</code>.',
+      'Check that the only files created are <code>openspec/changes/baseline-current-state/</code>: <code>proposal.md</code>, <code>tasks.md</code> and <code>specs/&lt;component&gt;/spec.md</code>. The requirements delta must include the sections <code>## ADDED Requirements</code> and scenarios <code>#### Scenario:</code> with <code>WHEN</code> and <code>THEN</code>.',
       'Make sure the discrepancies and source references are recorded in <code>proposal.md</code>; the model did not make decisions for you or add future enhancements to the current state.',
     ],
     example: {

@@ -59,5 +59,7 @@
   "Is there a dispute over the requirements or the solution?": "Есть спор о требованиях или решении?",
   "One approval and two comments are enough": "Достаточно одобрения и двух комментариев",
   "Product owner — approval · Analyst, Tech lead — comments": "Владелец продукта — одобрение · Аналитик, Техлид — комментарии",
-  "Intent 1: no triggers; no dispute means no design.md": "Замысел 1: признаков нет; без спора — без design.md"
+  "Intent 1: no triggers; no dispute means no design.md": "Замысел 1: признаков нет; без спора — без design.md",
+  "git commit -m \"docs: restore the step 1 result\"": "git commit -m \"docs: восстановить результат шага 1\"",
+  "git commit -m \"docs: describe form reset\"": "git commit -m \"docs: описать сброс формы\""
 }
