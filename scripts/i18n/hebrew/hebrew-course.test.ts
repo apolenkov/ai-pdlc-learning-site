@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { test } from 'node:test';
 import { normalizeTranslationText } from '../core.ts';
+import { CONTEXT_MARK } from '../phrases.ts';
 import { russianTextsOf } from '../russian-catalog-test-support.ts';
 import { compareCaptionQuantities } from './hebrew-vtt-quantities.ts';
 import { GUIDE_VIDEOS } from '../../video/player/guide-video.ts';
@@ -107,34 +108,83 @@ const missingTerms = (source: string, translated: string): string[] => {
   return missing;
 };
 
+const fileNameOrFlag =
+  /(?<![\w-])--[a-z][\w-]*|[\w./-]+\.(?:docx|html|json|md|ts|txt|ya?ml)\b|(?<![\w/])\/[a-z][\w:-]+/gu;
+const isoDates = (value: string): string =>
+  value.replace(/\b(\d{2})\.(\d{2})\.(\d{4})\b/gu, '$3-$2-$1');
+
+/** Hebrew writes this number as a word: "in step 1" is "in the first step". */
+const NUMBERS_IN_WORDS = new Set([
+  'What the product includes and how to interpret its terminology. Read this in step 1.',
+]);
+
+/** Without a Russian text of the phrase only numbers, code and file names can be told from the English prose. */
+const missingEnglishLiterals = (key: string, translated: string): string[] => {
+  const phrase = key.split(CONTEXT_MARK)[0] ?? key;
+  const normalized = normalizeTranslationText(translated);
+  const literals = [
+    ...literalIdentifiers(phrase),
+    ...[...phrase.matchAll(fileNameOrFlag)].map(([literal]) => literal),
+  ];
+  const missing = [...new Set(literals)].filter(
+    (literal) => normalized.split(literal).length < phrase.split(literal).length,
+  );
+  if (
+    !NUMBERS_IN_WORDS.has(phrase) &&
+    numbers(isoDates(phrase)).join('|') !== numbers(isoDates(translated)).join('|')
+  )
+    missing.push('numbers');
+  if (/\p{Script=Cyrillic}/u.test(translated)) missing.push('untranslated prose');
+  if (foreignCurrency.test(translated)) missing.push('currency');
+  return missing;
+};
+
 /** The Russian text of this phrase is in metarepository.ru.md; the dictionaries know only the glossary term. */
 const RUSSIAN_IN_MARKDOWN = new Set(['guides-p4-metarepository-02.json: Workspace']);
+/** Most phrases have a Russian text and get the full comparison; fewer means that the pairs are lost. */
+const LEAST_COMPARED_WITH_RUSSIAN = 6_700;
+
+await test('a Hebrew text without a Russian pair keeps the numbers and file names of the English key', () => {
+  assert.deepEqual(missingEnglishLiterals('Show all · 15 lines', 'הצג הכול · 13 שורות'), [
+    'numbers',
+  ]);
+  assert.deepEqual(missingEnglishLiterals('Open intent.md', 'פתחו את הקובץ'), ['intent.md']);
+  assert.deepEqual(missingEnglishLiterals('Tested on 2023-06-14', 'נבדק ב-14.06.2023'), []);
+});
 
 // Latin words stand out only against Cyrillic, so the Hebrew text is compared with the Russian one of the same phrase.
 await test('Hebrew catalogs preserve Latin terms, code literals and numbers of the Russian text', async () => {
   const dir = 'data/i18n/he';
   const failures: string[] = [];
-  let compared = 0;
+  let comparedWithRussian = 0;
   for (const file of (await readdir(dir)).sort()) {
     const catalog: unknown = JSON.parse(await text(join(dir, file)));
     assert.ok(catalog && typeof catalog === 'object' && !Array.isArray(catalog), file);
     for (const [key, translated] of Object.entries(catalog)) {
       assert.ok(typeof translated === 'string', file);
       // A name that Hebrew keeps in English, such as a button of an English program.
-      if (translated === key || RUSSIAN_IN_MARKDOWN.has(`${file}: ${key}`)) continue;
-      const variants = russianTextsOf(key).map((source) => ({
+      if (translated === key) {
+        if (key.split(' ').length > 4) failures.push(`${file}: left in English: ${key}`);
+        continue;
+      }
+      const russian = RUSSIAN_IN_MARKDOWN.has(`${file}: ${key}`) ? [] : russianTextsOf(key);
+      if (russian.length === 0) {
+        const missing = missingEnglishLiterals(key, translated);
+        if (missing.length > 0) failures.push(JSON.stringify({ file, key, translated, missing }));
+        continue;
+      }
+      comparedWithRussian += 1;
+      const variants = russian.map((source) => ({
         source,
         missing: missingTerms(source, translated),
       }));
-      if (variants.length === 0) continue;
-      compared += 1;
       // One English phrase may have several Russian texts; the Hebrew one follows any of them.
       if (variants.every(({ missing }) => missing.length > 0))
         failures.push(JSON.stringify({ file, key, translated, variants }));
     }
   }
-  assert.ok(compared > 0);
-  assert.equal(failures.length, 0, `${compared} compared\n${failures.join('\n')}`);
+  assert.equal(failures.length, 0, failures.join('\n'));
+  assert.ok(comparedWithRussian >= LEAST_COMPARED_WITH_RUSSIAN, String(comparedWithRussian));
 });
 
 await test('spoken amounts and fractions remain comparable after localization', () => {

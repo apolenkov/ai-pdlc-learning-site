@@ -4,7 +4,8 @@ Changes come in as pull requests. Anyone can send one. The course text is writte
 English. Russian and Hebrew come from phrase dictionaries in `data/i18n/ru` and `data/i18n/he`, keyed by the
 English phrase: when you change English text, change the key and check the translation in both, or `npm test`
 reports an untranslated phrase. Where one English phrase has several Russian texts, the key names the place:
-`Problem and outcome ⟵ text before it`. Russian text in a page source fails `npm test` too, except the places listed in
+`Problem and outcome ⟵ text before it`. A Hebrew key can name the place only for text of the built page: text that the
+browser draws, such as the lesson body, is looked up by the phrase alone. Russian text in a page source fails `npm test` too, except the places listed in
 `scripts/i18n/english-source.test.ts`. Some pages and examples are files of their own: `intent.md` is English,
 `intent.ru.md` is Russian, `intent.he.md` is Hebrew; change all of them. In a Russian file link to the Russian version
 of another file (`other.ru.md`); `npm test` checks it. A test that reads the Russian course starts with
