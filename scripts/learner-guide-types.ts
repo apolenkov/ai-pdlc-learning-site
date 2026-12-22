@@ -132,6 +132,3 @@ export type GuideContent = {
   accessPreparation: Record<GuideId, string>;
   guideReferences: Record<string, [string, string, string][]>;
 };
-declare global {
-  var guideContent: GuideContent;
-}

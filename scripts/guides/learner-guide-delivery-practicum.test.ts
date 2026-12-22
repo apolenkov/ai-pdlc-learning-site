@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readGuideSource } from './guide-content.ts';
-import { loadGuides, renderGuide, renderedStepHtml } from './learner-guide-test-support.ts';
+import {
+  loadGuides,
+  readGuideSource,
+  renderGuide,
+  renderedStepHtml,
+} from './learner-guide-test-support.ts';
 import { renderStrip, STEPS } from '../../docs/pages/sdlc-development/route-strip/strip.ts';
 import { crumbItems } from '../../docs/pages/sdlc-development/route-strip/crumbs.ts';
 import { routeState } from '../../docs/pages/sdlc-development/route-strip/model.ts';

@@ -1,16 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import {
-  isTerminalBlock,
-  TERMINAL_TOOLBAR_HTML,
-} from '../../../docs/pages/sdlc-development/guides/renderer/copy-buttons.ts';
+import { addTerminalCopyButtons } from '../../../docs/pages/sdlc-development/guides/renderer/copy-buttons.ts';
 import { GUIDE_IDS, renderGuide } from '../learner-guide-test-support.ts';
-
-/** Minimal stand-in for a <pre> element: the enhancer only asks whether it carries a <code> child. */
-const preStub = (hasCode: boolean): { querySelector: (selector: string) => unknown } => ({
-  querySelector: (selector: string): unknown => (hasCode && selector === 'code' ? true : null),
-});
 
 await test('the R-1 example preview stays out of the terminal enhancer', async () => {
   let previews = 0;
@@ -34,19 +26,25 @@ await test('the R-1 example preview stays out of the terminal enhancer', async (
 });
 
 await test('only a pre with a code child becomes a terminal block', () => {
+  const preview = '<pre class="example-preview" aria-hidden="true">git status</pre>';
   assert.equal(
-    isTerminalBlock(preStub(false)),
-    false,
+    addTerminalCopyButtons(preview),
+    preview,
     'the preview must not get a second, dead copy button',
   );
-  assert.equal(isTerminalBlock(preStub(true)), true, 'a real command block is wrapped');
+  const focusable = '<pre tabindex="0"><code>git status</code></pre>';
+  assert.equal(addTerminalCopyButtons(focusable), focusable, 'an example has its own button');
 });
 
-await test('the terminal toolbar skeleton carries no interpolated label', () => {
-  assert.match(TERMINAL_TOOLBAR_HTML, /<strong><\/strong>/u, 'the label goes in via textContent');
-  assert.doesNotMatch(TERMINAL_TOOLBAR_HTML, /\$\{/u, 'no command text is interpolated into HTML');
-  assert.match(TERMINAL_TOOLBAR_HTML, /class="copy-example"/u);
-  assert.match(TERMINAL_TOOLBAR_HTML, /role="status" aria-live="polite"/u);
+await test('a terminal block names its button by the first command and stays reachable by keyboard', () => {
+  assert.equal(
+    addTerminalCopyButtons('<pre><code>\n$ git commit -m "a &lt; b"\ngit push</code></pre>'),
+    '<div class="terminal-copy"><div class="example-toolbar"><strong></strong><button type="button" class="copy-example" aria-label="Скопировать: git commit -m &quot;a &lt; b&quot;">Скопировать</button></div><pre tabindex="0"><code>\n$ git commit -m "a &lt; b"\ngit push</code></pre><span class="copy-status" role="status" aria-live="polite"></span></div>',
+  );
+  assert.match(
+    addTerminalCopyButtons('<pre><code> </code></pre>'),
+    /aria-label="Скопировать: текст команды"/u,
+  );
 });
 
 await test('a collapsed example keeps exactly one full-text code block to copy', async () => {

@@ -1,13 +1,12 @@
 import assert from 'node:assert/strict';
 import test, { type TestContext } from 'node:test';
-import { readGuideSource } from './guide-content.ts';
 import {
   assertVsCodeCloneNames,
   stepDisclosures,
   visibleStepText,
   type LearnerGuides,
 } from './contract/learner-guide-contract.ts';
-import { loadGuides, renderGuide } from './learner-guide-test-support.ts';
+import { loadGuides, readGuideSource, renderGuide } from './learner-guide-test-support.ts';
 
 const assertForkSecondaryHelp = async (t: TestContext, guides: LearnerGuides) => {
   await t.test(

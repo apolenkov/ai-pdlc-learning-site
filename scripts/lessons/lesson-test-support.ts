@@ -94,8 +94,8 @@ export const lessonStrip = (stageId: string): string =>
 
 export const renderLessonGuide = (
   stageId: string,
-  footer?: Parameters<typeof renderGuide>[3],
-): Promise<string> => renderGuide(stageId, undefined, undefined, footer);
+  footer?: Parameters<typeof renderGuide>[2],
+): Promise<string> => renderGuide(stageId, undefined, footer);
 
 export const lessonRouteLabel = (
   step: Parameters<typeof routeStepLabelFor>[0],

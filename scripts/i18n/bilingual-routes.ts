@@ -19,7 +19,11 @@ import {
 } from './bilingual-locales.ts';
 export { SUPPORTED_LOCALES } from './bilingual-locales.ts';
 import { hasHebrewPage } from './hebrew/catalogs.ts';
+import type { TranslationDictionary } from './core.ts';
+import { englishDynamicText } from './dynamic-text.ts';
 import { loadEnglishDictionary, translateHtml } from './html.ts';
+import { translatePage } from './page-dictionary.ts';
+import { placeLessonRoute } from '../guides/lesson-page.ts';
 
 export type SiteEntry = { path: string; content: string } | { path: string; from: string };
 
@@ -95,6 +99,9 @@ const catalogsForPage = (path: string, root: string): readonly string[] => {
       .map((filename) => filename.slice(0, -5));
   });
 };
+/** Every English entry of a page, from its own catalogs and the shared ones. */
+export const englishDictionaryFor = (path: string, root: string): TranslationDictionary =>
+  loadEnglishDictionary(catalogsForPage(path, root));
 const hasPageTranslation = (path: string, root: string): boolean =>
   catalogsForPage(path, root).some((name) => name !== 'shared-ui');
 const translationScriptPath = (path: string): string =>
@@ -240,7 +247,7 @@ const localizedContentPage = async (
   const source = await readHtmlEntry(entry);
   const catalogs = catalogsForPage(path, root);
   const hasCatalog = catalogs.some((name) => name !== 'shared-ui');
-  const dictionary = loadEnglishDictionary(catalogs);
+  const dictionary = englishDictionaryFor(path, root);
   const authoredEnglish = await authoredEnglishFor(entry, path, englishSources);
   const translated = hasCatalog || authoredEnglish !== undefined;
   const relativeHome = relativeHomeFor(path);
@@ -260,13 +267,14 @@ const localizedContentPage = async (
   const localized: SiteEntry[] = [{ path: `ru/${path}`, content: russian }];
 
   if (translated) {
-    const englishSource = authoredEnglish ?? translateHtml(source, 'en', dictionary);
+    const page = authoredEnglish
+      ? {
+          html: translateHtml(authoredEnglish, 'en', loadEnglishDictionary(['shared-ui'])),
+          dictionary,
+        }
+      : await translatePage(source, 'en', dictionary, englishDynamicText);
     const english = addLanguageSwitch(
-      translateHtml(
-        englishSource,
-        'en',
-        authoredEnglish ? loadEnglishDictionary(['shared-ui']) : dictionary,
-      ),
+      placeLessonRoute(page.html, 'en', dictionary),
       path,
       PRIMARY_LOCALE,
       relativeHome,
@@ -278,7 +286,7 @@ const localizedContentPage = async (
     if (hasCatalog)
       localized.push({
         path: translationScriptPath(path),
-        content: `window.courseEnglishDictionary=Object.freeze(${JSON.stringify(dictionary).replace(/</gu, '\\u003c')});`,
+        content: `window.courseEnglishDictionary=Object.freeze(${JSON.stringify(page.dictionary).replace(/</gu, '\\u003c')});`,
       });
   } else {
     localized.push({ path: `en/${path}`, content: legacyRedirect(`ru/${path}`, `en/${path}`) });

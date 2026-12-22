@@ -4,6 +4,11 @@ const owned = <T extends Element>(figure: HTMLElement, selector: string): T[] =>
   [...figure.querySelectorAll<T>(selector)].filter(
     (node) => node.closest(figureSelector) === figure,
   );
+/** What a sighted reader sees on a pick; the lines of a drawn card are separate words, not one glued string. */
+const visibleText = (pick: HTMLElement): string => {
+  const lines = [...pick.querySelectorAll('text')].map((line) => line.textContent);
+  return (lines.length ? lines.join(' ') : (pick.textContent ?? '')).trim().replace(/\s+/gu, ' ');
+};
 const show = (panes: HTMLElement[], key: string): void =>
   panes.forEach((pane) => {
     pane.hidden = pane.dataset.pane !== key;
@@ -21,7 +26,7 @@ const enhancePicker = (figure: HTMLElement, panes: HTMLElement[]): void => {
     picks.forEach((item) => item.setAttribute('aria-pressed', String(item === pick)));
   };
   picks.forEach((pick) => {
-    const visibleLabel = pick.textContent?.trim().replace(/\s+/gu, ' ');
+    const visibleLabel = visibleText(pick);
     const description = pick.getAttribute('aria-label');
     if (visibleLabel && description && !description.includes(visibleLabel)) {
       pick.setAttribute('aria-label', `${visibleLabel} · ${description}`);

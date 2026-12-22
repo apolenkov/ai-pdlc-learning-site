@@ -7,8 +7,35 @@ declare global {
   }
 }
 
-export const englishRoute = (): boolean =>
-  typeof document !== 'undefined' && document.documentElement.lang === 'en';
+export type RouteTextLocale = 'ru' | 'en';
+type RouteLanguage = Readonly<{
+  locale: RouteTextLocale;
+  dictionary: Readonly<Record<string, string>>;
+}>;
+
+/** Set only while the build renders the route for one page; in the browser the page itself names its language. */
+let buildLanguage: RouteLanguage | null = null;
+
+const routeLanguage = (): RouteLanguage =>
+  buildLanguage ?? {
+    locale: typeof document !== 'undefined' && document.documentElement.lang === 'en' ? 'en' : 'ru',
+    dictionary: typeof window === 'undefined' ? {} : (window.courseEnglishDictionary ?? {}),
+  };
+
+/** Render route markup outside the browser in the given language, with the same code as in the page. */
+export const withRouteLanguage = <Result>(
+  language: RouteLanguage,
+  render: () => Result,
+): Result => {
+  buildLanguage = language;
+  try {
+    return render();
+  } finally {
+    buildLanguage = null;
+  }
+};
+
+export const englishRoute = (): boolean => routeLanguage().locale === 'en';
 
 const builtIn = new Map([
   ['Подготовка', 'Preparation'],
@@ -53,8 +80,6 @@ const builtIn = new Map([
   ['Проверка и одобрение', 'Review and approval'],
 ]);
 
-export type RouteTextLocale = 'ru' | 'en';
-
 /** Translate route chrome text for an explicit locale, so build-time callers can share it too. */
 export const routeTextFor = (
   value: string,
@@ -65,18 +90,15 @@ export const routeTextFor = (
   return findTranslation(value, dictionary) ?? builtIn.get(value) ?? value;
 };
 
-export const routeText = (value: string): string =>
-  routeTextFor(
-    value,
-    englishRoute() ? 'en' : 'ru',
-    typeof window === 'undefined' ? {} : (window.courseEnglishDictionary ?? {}),
-  );
+export const routeText = (value: string): string => {
+  const { locale, dictionary } = routeLanguage();
+  return routeTextFor(value, locale, dictionary);
+};
 
 export const routeGroup = (value: string): string => routeText(value);
 const routeNumberFor = (value: string, locale: RouteTextLocale): string =>
   locale === 'en' ? value.replaceAll('а', 'a').replaceAll('б', 'b') : value;
-export const routeNumber = (value: string): string =>
-  routeNumberFor(value, englishRoute() ? 'en' : 'ru');
+export const routeNumber = (value: string): string => routeNumberFor(value, routeLanguage().locale);
 
 /** One route step as a reader sees it in the chosen language. */
 export const routeStepLabelFor = (
@@ -97,14 +119,7 @@ export const routeStepLabel = (
   step: { number: string; title: string; course?: string; group?: string },
   short = false,
 ): string =>
-  englishRoute()
-    ? routeStepLabelFor(
-        step,
-        'en',
-        short,
-        typeof window === 'undefined' ? {} : (window.courseEnglishDictionary ?? {}),
-      )
-    : '';
+  englishRoute() ? routeStepLabelFor(step, 'en', short, routeLanguage().dictionary) : '';
 
 export const routeLabelFor = (step: RouteStep, short = false): string =>
   englishRoute() ? routeStepLabel(step, short) : routeLabel(step, short);
