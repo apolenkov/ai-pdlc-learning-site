@@ -11,19 +11,14 @@ import {
 } from '../../../docs/pages/sdlc-development/route-strip/reading-time.ts';
 import {
   loadReading,
-  memoryStorage,
   type StorageArea,
 } from '../../../docs/pages/sdlc-development/route-strip/progress-store.ts';
 import { STEPS } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
+import { memoryStorage, storageEvent } from './progress-test-support.ts';
 
 const memory = (initial: Record<string, string> = {}): StorageArea => memoryStorage(initial);
 const times = (store: StorageArea | null): Record<string, number> =>
   loadReading(store).value.seconds;
-const storageEvent = (key: string | null): Event => {
-  const event = new Event('storage');
-  Object.defineProperty(event, 'key', { value: key });
-  return event;
-};
 
 await test('reading time adds up per stage and survives a broken or hostile store', () => {
   const store = memory();

@@ -14,9 +14,9 @@ import {
   sameProgress,
   sameReading,
   setMark,
+  type Parsed,
   type Progress,
   type Reading,
-  type StoreFailure,
   type StoreResult,
 } from './progress.ts';
 import {
@@ -41,23 +41,6 @@ export const safeStorage = (): Storage | null => {
   } catch {
     return null;
   }
-};
-
-export const memoryStorage = (initial: Readonly<Record<string, string>> = {}): StorageArea => {
-  const map = new Map(Object.entries(initial));
-  return {
-    get length() {
-      return map.size;
-    },
-    key: (index: number) => [...map.keys()][index] ?? null,
-    getItem: (key: string) => map.get(key) ?? null,
-    setItem: (key: string, value: string) => {
-      map.set(key, value);
-    },
-    removeItem: (key: string) => {
-      map.delete(key);
-    },
-  };
 };
 
 const readStored = (store: StorageArea | null, key: string): StoreResult<string | null> => {
@@ -106,8 +89,6 @@ const listKeys = (store: StorageArea | null): StoreResult<readonly string[]> => 
     return blockedResult([]);
   }
 };
-
-type Parsed<T> = Readonly<{ kind: 'value'; value: T }> | Readonly<{ kind: 'newer' }>;
 
 type ValueSpec<T> = Readonly<{
   key: string;
@@ -224,66 +205,20 @@ export const resetProgress = (store: StorageArea | null): StoreResult<Progress> 
   return okResult(emptyProgress());
 };
 
-const BLOCKED_MESSAGE =
-  'Saving is unavailable in this browser. Progress and reading time last only on this page until you close it';
-const NEWER_MESSAGE = 'Your marks were saved by a newer version of the course. Reload the page';
-
-export const storageNotice = (reason: StoreFailure | null): string | null =>
-  reason === null ? null : reason === 'newer' ? NEWER_MESSAGE : BLOCKED_MESSAGE;
-
-type Notice = {
-  textContent: string | null;
-  hidden?: boolean | string;
-};
-
-const noticeReasons = new WeakMap<Notice, Map<string, StoreFailure>>();
-
-/** One visible storage message per page: several consumers may report and clear their own reason. */
-export const showStorageNotice = (
-  notice: Notice,
-  owner: string,
-  reason: StoreFailure | null,
-): void => {
-  let reasons = noticeReasons.get(notice);
-  if (!reasons) {
-    reasons = new Map();
-    noticeReasons.set(notice, reasons);
-  }
-  if (reason === null) reasons.delete(owner);
-  else reasons.set(owner, reason);
-  const active: StoreFailure | null = [...reasons.values()].includes('newer')
-    ? 'newer'
-    : reasons.size > 0
-      ? 'blocked'
-      : null;
-  const text = storageNotice(active);
-  notice.textContent = text;
-  if ('hidden' in notice) notice.hidden = text === null;
-};
-
-export const storageNoticeElement = (
-  doc: Document,
-  section: Element,
-  after: Element,
-): HTMLElement => {
-  const existing = section.querySelector<HTMLElement>('[data-storage-notice]');
-  if (existing) return existing;
-  const notice = doc.createElement('p');
-  notice.className = 'check__notice';
-  notice.setAttribute('role', 'status');
-  notice.dataset['storageNotice'] = '';
-  notice.hidden = true;
-  after.after(notice);
-  return notice;
-};
-
-/** Marks changed locally or in another tab; a restored page re-reads storage as well. */
+/** A mark set on this page. */
 export const PROGRESS_EVENT = 'course-route:update';
 
-export const subscribeProgress = (listener: () => void): void => {
-  addEventListener(PROGRESS_EVENT, listener);
-  addEventListener('pageshow', listener);
+/** Where the change was made: only a mark set on this page may be celebrated. */
+export type ProgressSource = 'here' | 'elsewhere';
+
+/** Marks changed on this page or in another tab; a page restored by the Back button re-reads storage as well. */
+export const subscribeProgress = (listener: (source: ProgressSource) => void): void => {
+  addEventListener(PROGRESS_EVENT, () => listener('here'));
+  addEventListener('pageshow', (event) => {
+    // An ordinary load fires this event too, and the page has just read the storage.
+    if (event.persisted) listener('elsewhere');
+  });
   addEventListener('storage', (event) => {
-    if (event.key === PROGRESS_KEY || event.key === null) listener();
+    if (event.key === PROGRESS_KEY || event.key === null) listener('elsewhere');
   });
 };

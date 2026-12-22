@@ -389,9 +389,10 @@ export const mountStrip = (doc: Document): HTMLElement | null => {
   // The build knows no marks, so only a reader with a finished self-check needs another drawing.
   if (prerendered && passed.size > 0) redraw();
   subscribeProgress(() => {
-    strip.classList.remove('is-live');
     const now = passedNow();
     if (!samePassed(passed, now)) {
+      // The first appearance is over: a redrawn strip must not play it again.
+      strip.classList.remove('is-live');
       redraw();
       // Only the dot that has just been passed pulses, not every passed one.
       for (const step of steps.filter((item) => now.has(item.id) && !passed.has(item.id)))

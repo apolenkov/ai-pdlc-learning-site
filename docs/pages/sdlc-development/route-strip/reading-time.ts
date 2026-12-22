@@ -9,15 +9,9 @@ import {
   type StoreResult,
   type Times,
 } from './progress.ts';
-import {
-  loadReading,
-  safeStorage,
-  saveReading,
-  showStorageNotice,
-  storageNoticeElement,
-  type StorageArea,
-} from './progress-store.ts';
+import { loadReading, safeStorage, saveReading, type StorageArea } from './progress-store.ts';
 import { STEPS } from './steps.ts';
+import { showStorageNotice, storageNoticeElement } from './storage-notice.ts';
 
 export { READING_KEY };
 export type { Times };
@@ -66,6 +60,11 @@ export const trackReading = (doc: Document, stageId: string): void => {
   countReading(doc, stageId, note, Date.now, safeStorage(), notice);
 };
 
+const asTimes = (result: StoreResult<Reading>): StoreResult<Times> => ({
+  ...result,
+  value: result.value.seconds,
+});
+
 /** The counting half of trackReading, kept apart from the DOM so a test can drive it with a fake page and clock. */
 export const countReading = (
   page: Pick<Document, 'visibilityState' | 'addEventListener'> & {
@@ -93,12 +92,6 @@ export const countReading = (
     if (!result.ok && result.reason === 'blocked') memory = result.value;
     return result;
   };
-  const asTimes = (result: StoreResult<Reading>): StoreResult<Times> =>
-    result.ok
-      ? okResult(result.value.seconds)
-      : result.reason === 'newer'
-        ? newerResult(result.value.seconds)
-        : blockedResult(result.value.seconds);
   const flush = (): void => {
     if (since) {
       const at = now();

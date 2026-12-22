@@ -23,11 +23,11 @@ import {
 import {
   loadProgress,
   loadReading,
-  memoryStorage,
   saveProgress,
   setProgressMark,
   type StorageArea,
 } from '../../../docs/pages/sdlc-development/route-strip/progress-store.ts';
+import { memoryStorage } from './progress-test-support.ts';
 
 const OLD_MARKS = 'sample-course:v1';
 const OLD_TIME = 'sample-course-time:v1';

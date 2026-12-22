@@ -19,13 +19,17 @@ import {
 import {
   loadProgress,
   loadReading,
-  memoryStorage,
   resetProgress,
   saveProgress,
   setProgressMark,
   type StorageArea,
 } from '../../../docs/pages/sdlc-development/route-strip/progress-store.ts';
-import { enhanceSelfCheck } from '../../../docs/pages/sdlc-development/route-strip/selfcheck.ts';
+import { trackReading } from '../../../docs/pages/sdlc-development/route-strip/reading-time.ts';
+import {
+  bindReset,
+  enhanceSelfCheck,
+} from '../../../docs/pages/sdlc-development/route-strip/selfcheck.ts';
+import { memoryStorage, pageShowEvent, storageEvent } from './progress-test-support.ts';
 
 const checks0 = LESSON_CHECKS['0'] ?? [];
 const checks1 = LESSON_CHECKS['1'] ?? [];
@@ -130,6 +134,7 @@ await test('place survives progress merges and is kept when marks are added', ()
   assert.deepEqual(parsedProgress(renamed), {
     version: 1,
     marks: { '0': [checks0[0] ?? 'x'], '1': [checks1[0] ?? 'y'] },
+    place: { stage: 'renamed-lesson', at: 1 },
   });
 });
 
@@ -141,7 +146,7 @@ await test('one bad marks element or place is dropped while the other stored mar
       '1': 'x',
       '2': [checks1[0] ?? 'z'],
     },
-    place: { stage: 'renamed-lesson', at: 1 },
+    place: { stage: '__proto__', at: 1 },
   });
   assert.deepEqual(parsedProgress(raw), {
     version: 1,
@@ -276,13 +281,7 @@ type FakeElement = {
   click: () => void;
 };
 
-const storageEvent = (key: string | null): Event => {
-  const event = new Event('storage');
-  Object.defineProperty(event, 'key', { value: key });
-  return event;
-};
-
-const selfCheckFixture = (t: TestContext, store: StorageArea | null) => {
+const selfCheckFixture = (t: TestContext, store: StorageArea | null, stage = '0') => {
   const events = new EventTarget();
   const replace = (name: string, descriptor: PropertyDescriptor): void => {
     const previous = Object.getOwnPropertyDescriptor(globalThis, name);
@@ -324,9 +323,10 @@ const selfCheckFixture = (t: TestContext, store: StorageArea | null) => {
   };
   const buttons: FakeElement[] = [];
   const paragraphs: FakeElement[] = [];
-  const items = [0, 1].map((index) => {
+  const finales: string[] = [];
+  const items = (LESSON_CHECKS[stage] ?? []).map((name, index) => {
     const item = makeElement();
-    item.dataset['check'] = checks0[index] ?? '';
+    item.dataset['check'] = name;
     item.textContent = `item ${index + 1}`;
     return item;
   });
@@ -335,9 +335,22 @@ const selfCheckFixture = (t: TestContext, store: StorageArea | null) => {
     classList: { add: () => undefined, remove: () => undefined },
     offsetWidth: 0,
     querySelectorAll: (selector: string) => (selector === 'ul.check > li' ? items : []),
-    querySelector: (selector: string) => (selector === 'ul.check' ? ul : null),
+    querySelector: (selector: string) =>
+      selector === 'ul.check'
+        ? ul
+        : selector === '[data-storage-notice]'
+          ? (paragraphs.find((item) => 'storageNotice' in item.dataset) ?? null)
+          : null,
+    insertAdjacentHTML: (_place: string, html: string) => finales.push(html),
+    insertBefore: () => undefined,
   };
+  const reset = makeElement();
   const doc = {
+    visibilityState: 'visible',
+    defaultView: events,
+    addEventListener: () => undefined,
+    querySelector: () => null,
+    querySelectorAll: () => [reset],
     getElementById: (id: string) =>
       id === 'lesson-check'
         ? { closest: (selector: string) => (selector === 'section' ? section : null) }
@@ -349,16 +362,15 @@ const selfCheckFixture = (t: TestContext, store: StorageArea | null) => {
       return element;
     },
   };
-  Reflect.apply(enhanceSelfCheck, undefined, [doc, '0']);
+  Reflect.apply(enhanceSelfCheck, undefined, [doc, stage]);
   const aria = (button: FakeElement): string | null =>
     attributes.get(button)?.get('aria-checked') ?? null;
-  return { doc, events, buttons, paragraphs, aria };
+  return { doc, events, buttons, paragraphs, finales, reset, aria };
 };
 
 await test('a storage event with another key is ignored while our key, clear and pageshow refresh the self-check', (t) => {
   const store = memoryStorage();
   const f = selfCheckFixture(t, store);
-  assert.equal(f.buttons.length, 2);
   assert.equal(f.aria(f.buttons[0]!), 'false');
   assert.equal(f.aria(f.buttons[1]!), 'false');
   assert.equal(setProgressMark(store, '0', checks0[0] ?? '', true).ok, true);
@@ -373,7 +385,7 @@ await test('a storage event with another key is ignored while our key, clear and
   assert.equal(f.aria(f.buttons[0]!), 'true');
   assert.equal(f.aria(f.buttons[1]!), 'true');
   assert.equal(setProgressMark(store, '0', checks0[0] ?? '', false).ok, true);
-  f.events.dispatchEvent(new Event('pageshow'));
+  f.events.dispatchEvent(pageShowEvent(true));
   assert.equal(f.aria(f.buttons[0]!), 'false');
   assert.equal(f.aria(f.buttons[1]!), 'true');
 });
@@ -400,4 +412,37 @@ await test('a closed storage keeps self-check marks in memory under one blocked 
   assert.equal(f.aria(f.buttons[0]!), 'true');
   f.buttons[0]!.click();
   assert.equal(f.aria(f.buttons[0]!), 'false');
+});
+
+await test('self-check and reading time share one notice when the storage is closed', (t) => {
+  t.mock.timers.enable({ apis: ['setInterval'] });
+  const f = selfCheckFixture(t, null);
+  Reflect.apply(trackReading, undefined, [f.doc, '0']);
+  const notices = f.paragraphs.filter((item) => 'storageNotice' in item.dataset);
+  assert.equal(notices.length, 1);
+  assert.match(notices[0]?.textContent ?? '', /Saving is unavailable/u);
+});
+
+await test('the finale celebrates only a mark set on this page', (t) => {
+  const store = memoryStorage();
+  const f = selfCheckFixture(t, store, 'delivery');
+  const celebrates = (): boolean => (f.finales.at(-1) ?? '').includes('is-celebrating');
+  for (const button of f.buttons) button.click();
+  assert.equal(celebrates(), true);
+  const drawn = f.finales.length;
+  f.events.dispatchEvent(pageShowEvent(false));
+  assert.equal(f.finales.length, drawn, 'an ordinary load does not draw the finale again');
+  f.events.dispatchEvent(storageEvent(PROGRESS_KEY));
+  assert.equal(f.finales.length, drawn + 1, 'another tab refreshes the finale');
+  assert.equal(celebrates(), false);
+});
+
+await test('the reset button follows marks made in another tab', (t) => {
+  const store = memoryStorage();
+  const f = selfCheckFixture(t, store);
+  Reflect.apply(bindReset, undefined, [f.doc]);
+  assert.equal(f.reset.hidden, true);
+  assert.equal(setProgressMark(store, '0', checks0[0] ?? '', true).ok, true);
+  f.events.dispatchEvent(storageEvent(PROGRESS_KEY));
+  assert.equal(f.reset.hidden, false);
 });

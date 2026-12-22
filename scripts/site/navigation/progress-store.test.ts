@@ -10,20 +10,23 @@ import {
 } from '../../../docs/pages/sdlc-development/route-strip/progress.ts';
 import { LEGACY_ORDER } from '../../../docs/pages/sdlc-development/route-strip/progress-legacy.ts';
 import {
+  PROGRESS_EVENT,
   loadProgress,
   loadReading,
-  memoryStorage,
   resetProgress,
   safeStorage,
   saveProgress,
   saveReading,
   setProgressMark,
-  showStorageNotice,
-  storageNotice,
-  storageNoticeElement,
   subscribeProgress,
   type StorageArea,
 } from '../../../docs/pages/sdlc-development/route-strip/progress-store.ts';
+import {
+  showStorageNotice,
+  storageNotice,
+  storageNoticeElement,
+} from '../../../docs/pages/sdlc-development/route-strip/storage-notice.ts';
+import { memoryStorage, pageShowEvent, storageEvent } from './progress-test-support.ts';
 
 const OLD_MARKS = 'sample-course:v1';
 const firstCheck = LEGACY_ORDER['0']?.[0] ?? '';
@@ -303,7 +306,7 @@ await test('the storage notice names blocked storage and a newer version, and on
   assert.equal(created, 1);
 });
 
-await test('the progress subscription listens only to our key, clear, local update and pageshow', (t) => {
+await test('the progress subscription tells a mark set here from a change made elsewhere', (t) => {
   const events = new EventTarget();
   const previous = Object.getOwnPropertyDescriptor(globalThis, 'addEventListener');
   Object.defineProperty(globalThis, 'addEventListener', {
@@ -315,27 +318,17 @@ await test('the progress subscription listens only to our key, clear, local upda
       ? Object.defineProperty(globalThis, 'addEventListener', previous)
       : Reflect.deleteProperty(globalThis, 'addEventListener'),
   );
-  let calls = 0;
-  subscribeProgress(() => {
-    calls += 1;
-  });
-  const fire = (type: string, key?: string | null): void => {
-    const event = new Event(type);
-    if (key !== undefined) Object.defineProperty(event, 'key', { value: key });
-    events.dispatchEvent(event);
-  };
-  fire('storage', PROGRESS_KEY);
-  assert.equal(calls, 1);
-  fire('storage', null);
-  assert.equal(calls, 2);
-  fire('storage', READING_KEY);
-  fire('storage', 'foreign-key');
-  fire('storage');
-  assert.equal(calls, 2);
-  fire('course-route:update');
-  assert.equal(calls, 3);
-  fire('pageshow');
-  assert.equal(calls, 4);
+  const sources: string[] = [];
+  subscribeProgress((source) => sources.push(source));
+  events.dispatchEvent(storageEvent(READING_KEY));
+  events.dispatchEvent(storageEvent('foreign-key'));
+  events.dispatchEvent(pageShowEvent(false));
+  assert.deepEqual(sources, [], 'foreign keys and an ordinary load change nothing');
+  events.dispatchEvent(new Event(PROGRESS_EVENT));
+  events.dispatchEvent(storageEvent(PROGRESS_KEY));
+  events.dispatchEvent(storageEvent(null));
+  events.dispatchEvent(pageShowEvent(true));
+  assert.deepEqual(sources, ['here', 'elsewhere', 'elsewhere', 'elsewhere']);
 });
 
 await test('safeStorage returns null when localStorage access throws', (t) => {

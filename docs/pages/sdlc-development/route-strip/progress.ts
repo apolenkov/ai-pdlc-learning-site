@@ -6,6 +6,7 @@ export const READING_KEY = 'ai-pdlc-learning:reading-time';
 const PROGRESS_VERSION = 1;
 const READING_VERSION = 1;
 
+/** The lesson may be one this page does not know yet: check it before showing a link to it. */
 export type Place = Readonly<{
   stage: string;
   section?: Readonly<{ anchor: string; number: number }>;
@@ -75,7 +76,7 @@ const toPlace = (value: unknown): Place | undefined => {
   const { stage, at, section } = value;
   if (
     typeof stage !== 'string' ||
-    !isKnownLesson(stage) ||
+    !isLessonKey(stage) ||
     typeof at !== 'number' ||
     !Number.isFinite(at) ||
     at < 0
@@ -94,10 +95,7 @@ const toPlace = (value: unknown): Place | undefined => {
   return { stage, at, section: { anchor: section.anchor, number: section.number } };
 };
 
-export type ParsedProgress =
-  Readonly<{ kind: 'value'; value: Progress }> | Readonly<{ kind: 'newer' }>;
-export type ParsedReading =
-  Readonly<{ kind: 'value'; value: Reading }> | Readonly<{ kind: 'newer' }>;
+export type Parsed<T> = Readonly<{ kind: 'value'; value: T }> | Readonly<{ kind: 'newer' }>;
 
 export const parseObject = (raw: string | null): Readonly<Record<string, unknown>> | null => {
   if (raw === null || raw === '') return null;
@@ -109,7 +107,7 @@ export const parseObject = (raw: string | null): Readonly<Record<string, unknown
   }
 };
 
-export const parseProgress = (raw: string | null): ParsedProgress => {
+export const parseProgress = (raw: string | null): Parsed<Progress> => {
   const parsed = parseObject(raw);
   if (!parsed) return { kind: 'value', value: emptyProgress() };
   if (typeof parsed.version === 'number' && parsed.version > PROGRESS_VERSION)
@@ -124,7 +122,7 @@ export const parseProgress = (raw: string | null): ParsedProgress => {
   };
 };
 
-export const parseReading = (raw: string | null): ParsedReading => {
+export const parseReading = (raw: string | null): Parsed<Reading> => {
   const parsed = parseObject(raw);
   if (!parsed) return { kind: 'value', value: emptyReading() };
   if (typeof parsed.version === 'number' && parsed.version > READING_VERSION)

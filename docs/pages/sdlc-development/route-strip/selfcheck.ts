@@ -6,21 +6,20 @@ import {
   doneStages,
   hasMarks,
   setMark,
+  type Progress,
   type StoreFailure,
   type StoreResult,
 } from './progress.ts';
-import type { Progress } from './progress.ts';
 import {
   PROGRESS_EVENT,
   loadProgress,
   resetProgress,
   safeStorage,
   setProgressMark,
-  showStorageNotice,
-  storageNoticeElement,
   subscribeProgress,
 } from './progress-store.ts';
 import { STEPS } from './steps.ts';
+import { showStorageNotice, storageNoticeElement } from './storage-notice.ts';
 
 const FINAL_STAGE = 'delivery';
 export const escapeHtml = (text: string): string =>
@@ -71,7 +70,7 @@ const mountFinale = (doc: Document, after: Element): void => {
   };
   draw(false);
   // Marking step 7 complete replays the click on the finale card too.
-  subscribeProgress(() => draw(done().has(FINAL_STAGE)));
+  subscribeProgress((source) => draw(source === 'here' && done().has(FINAL_STAGE)));
 };
 
 const syncToggles = (
