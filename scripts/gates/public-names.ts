@@ -4,8 +4,8 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-/* Assembled from two halves, so that this file does not carry the name it looks for. */
-const OLD_NAME = ['custom', 'dev'].join('');
+/* The old name in one word or two, with any ending («…elopment»), in Latin or Cyrillic letters. */
+const OLD_NAME = /custom(?:\s|&nbsp;|[_-])*dev(?!ic)|кастом(?:\s|-)*дев/iu;
 
 const RULES = [
   {
@@ -17,7 +17,7 @@ const RULES = [
       /(?<![\p{L}\p{N}_-])(?:task|decision)-\d/iu,
     ],
   },
-  { name: 'internal name', patterns: [new RegExp(OLD_NAME, 'iu')] },
+  { name: 'internal name', patterns: [OLD_NAME] },
   { name: 'local path', patterns: [/~\/work\b|\/Users\/(?!example\/)/u] },
 ] as const;
 export type PublicNameRule = (typeof RULES)[number]['name'];
@@ -78,8 +78,7 @@ const NAME_EXCEPTIONS: readonly Exception[] = [
     files: ['scripts/site/layout/design-tokens-baseline.test.ts'],
   },
   {
-    reason:
-      'The narrator says the name and the first frame shows it. Captions repeat the voice and the sources repeat the film, so all of them change together when scene 0m is recorded again.',
+    reason: 'Sources of a film that is being updated.',
     files: [
       'video/_shared/terms/block-map.json',
       'video/block-map/block-map.en.vtt',

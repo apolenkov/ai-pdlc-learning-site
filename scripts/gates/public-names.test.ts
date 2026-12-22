@@ -12,6 +12,7 @@ const ROOT = resolve(import.meta.dirname, '../..');
 /* Invented numbers, put together at run time: written out, they would fail the check of this very file. */
 const N = 90_001;
 const OLD_NAME = ['Custom', 'Dev'].join('');
+const SPACED_NAME = ['Custom', 'Dev'].join(' ');
 const HOME_PATH = ['', 'Users', 'someone', 'notes.md'].join('/');
 
 await test('tracker numbers are found in capitals, in lower case and inside paths', () => {
@@ -29,6 +30,10 @@ await test('tracker numbers are found in capitals, in lower case and inside path
     assert.deepEqual(publicNameProblems(text), ['task number'], text);
 });
 
+await test('custom devices are not the old name', () => {
+  assert.deepEqual(publicNameProblems(`${SPACED_NAME}ices and customer devotion`), []);
+});
+
 await test('ordinary words with a number are not tracker numbers', () => {
   for (const text of [
     'microtask-1',
@@ -44,7 +49,17 @@ await test('ordinary words with a number are not tracker numbers', () => {
 });
 
 await test('the old repository name and paths of a real machine are found', () => {
-  for (const text of [OLD_NAME, OLD_NAME.toLowerCase(), `${OLD_NAME.toUpperCase()}_DIR`])
+  for (const text of [
+    OLD_NAME,
+    OLD_NAME.toLowerCase(),
+    `${OLD_NAME.toUpperCase()}_DIR`,
+    SPACED_NAME,
+    `(${SPACED_NAME}elopment)`,
+    SPACED_NAME.replace(' ', '\u00a0'),
+    SPACED_NAME.replace(' ', '&nbsp;'),
+    SPACED_NAME.replace(' ', '-').toLowerCase(),
+    ['Кастом', 'Дева'].join(' '),
+  ])
     assert.deepEqual(publicNameProblems(text), ['internal name'], text);
   for (const text of [HOME_PATH, ['~', 'work', 'notes'].join('/')])
     assert.deepEqual(publicNameProblems(text), ['local path'], text);
