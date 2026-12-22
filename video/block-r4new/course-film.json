@@ -3,15 +3,15 @@
   "delivery": "hls",
   "poster": {
     "file": "poster.jpg",
-    "size": 148705,
-    "sha256": "f3c3bf138d724f2e08afe3782309c1c7d296b65fc0ebe0952e00eebb1f054c91"
+    "size": 142238,
+    "sha256": "c1b9cff18a2d02268bd78c77163f42fb50aef4f677f207a7e6015a9fb541ef5b"
   },
   "editions": {
     "ru": {
       "video": {
         "file": "block-r4new.ru.mp4",
-        "size": 15474087,
-        "sha256": "100e5bdd241766bbf153fb4ac155de8eb60d436197f4115b5aa0d3932b5cc85f"
+        "size": 15455013,
+        "sha256": "c928b7be721932ec5989edde5d7851c343e9363932f942c7c07ee5ee61fdb1f0"
       },
       "captions": {
         "en": {
@@ -34,8 +34,8 @@
     "en": {
       "video": {
         "file": "block-r4new.en.mp4",
-        "size": 15997223,
-        "sha256": "c076c13fee6408e027091b72f7ea2647a1549dba582949c55d373f94f5706ded"
+        "size": 15978149,
+        "sha256": "1069d332e8a10111be02a0c3755fb63b9154977086d33d232098e9882c2274f2"
       },
       "captions": {
         "en": {

@@ -1,9 +1,9 @@
 {
   "file": "block-team-720p.mp4",
-  "sha256": "31e7e7563658b254ab478e6be8049a0c9fed487bae9fce3a7c06566982c5fdd8",
-  "size": 6794396,
-  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/31e7e7563658-block-team-720p.mp4",
-  "version": "31e7e7563658",
+  "sha256": "11f19edc4f1453f61de9e8502b30abb865712b5d6275c7823510b6bc658875bf",
+  "size": 6785366,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/11f19edc4f14-block-team-720p.mp4",
+  "version": "11f19edc4f14",
   "audio": "voice-only",
   "master": {
     "file": "block-team-1080p.mp4",
