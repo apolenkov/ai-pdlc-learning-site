@@ -99,7 +99,7 @@ export const renderMetarepositoryGuide = (markdown: string): string => {
   const intro = accessibleContent.slice(0, firstSection).replace(h1, '');
   const summary = intro.match(/<p>[\s\S]*?<\/p>/u)?.[0] ?? '';
   const start = headings.find(({ id }) => id === 'find-product') ?? headings[0]!;
-  const navigation = renderSiteNavigation({ section: 'sdlc' });
+  const navigation = renderSiteNavigation({ section: 'analysis' });
   return `<!doctype html>
 <!-- Generated from metarepository.md by scripts/guides/build-metarepository-guide.ts. -->
 <html lang="en" data-atmos data-section="analysis">

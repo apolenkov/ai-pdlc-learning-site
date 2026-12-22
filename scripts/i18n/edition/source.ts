@@ -23,8 +23,13 @@ const PAGE_WRITERS = /^scripts\/(?:guides|help-reference|maturity-content|site|v
 const INLINE_SCRIPT = /(<script\b(?![^>]*\bsrc=)(?![^>]*json)[^>]*>)([\s\S]*?)(<\/script>)/giu;
 
 const dictionaries = new Map<string, TranslationDictionary>();
+/* Shared menu and interface phrases are available on every page; a page catalog overrides them. */
+const loadDictionary = (name: string): TranslationDictionary =>
+  name === 'shared'
+    ? loadCatalog(ROOT, EDITION, name)
+    : { ...loadCatalog(ROOT, EDITION, 'shared'), ...loadCatalog(ROOT, EDITION, name) };
 const dictionaryFor = (name: string): TranslationDictionary => {
-  const known = dictionaries.get(name) ?? loadCatalog(ROOT, EDITION, name);
+  const known = dictionaries.get(name) ?? loadDictionary(name);
   dictionaries.set(name, known);
   return known;
 };

@@ -2,10 +2,21 @@
 @import url("./site-nav-phone.css");
 
 @layer shell {
-/* Reserve the space formerly occupied by the nav in pages whose markup puts
-   it inside `.shell`. The nav itself is fixed, while the following content
-   keeps its original visual start position and cannot slide underneath it. */
-.shell:has(> .site-topbar:not(.deck-topbar)) {
+/* Reserve the fixed menu's place in pages whose content sits in `.shell`; the
+   menu itself is a direct child of body and the following content cannot slide
+   underneath it. */
+body:has(> .site-topbar:not(.deck-topbar)) .shell {
+  padding-top: var(--site-nav-reserve);
+}
+body:has(> .site-topbar:not(.deck-topbar)):has(> .site-crumbs) > .shell {
+  padding-top: 0;
+}
+/* A lesson's crumb line follows its menu directly under body; keep the width and
+   the reserved place that `.shell` gave it before the menu moved out. */
+body:has(> .site-topbar:not(.deck-topbar)) > .site-crumbs {
+  box-sizing: border-box;
+  width: min(var(--site-shell-max), calc(100% - (2 * var(--site-page-gutter))));
+  margin: 0 auto;
   padding-top: var(--site-nav-reserve);
 }
 
@@ -71,7 +82,7 @@ html:has(.deck-topbar)::before { height: 12px; background: var(--site-nav-veil);
    the full current-page name remains in the accessible text. */
 .deck-topbar .site-topbar__identity { flex-wrap: nowrap; }
 .deck-topbar .site-page-actions { gap: 8px; }
-.deck-topbar :is(.site-catalog-return, .control-button, .counter) {
+.deck-topbar :is(.control-button, .counter) {
   min-height: var(--deck-control-height);
   font-family: var(--deck-control-font);
   font-size: var(--deck-control-font-size);
@@ -93,19 +104,15 @@ html:has(.deck-topbar)::before { height: 12px; background: var(--site-nav-veil);
   font-variant-numeric: proportional-nums;
   letter-spacing: 0;
 }
-.deck-topbar .site-catalog-return { padding-inline: 8px; }
-
 /* On the narrow edge of the supported desktop range, preserve one calm row
    by switching deck-only controls to their already labelled icon form. */
 @media (min-width: 1000px) and (max-width: 1279px) {
-  /* Between 1000 and 1279px the four destinations, the catalog return and the deck controls fit one
-     row only with icon controls. Buttons keep their
-     aria-label; the catalog return keeps its text for assistive technology, only the arrow stays visible. */
+  /* Between 1000 and 1279px the destinations and the deck controls fit one row only
+     with icon controls. Buttons keep their aria-label. */
   .deck-topbar #previous > span,
   .deck-topbar #next > span,
   .deck-topbar #overview-toggle > span,
   .deck-topbar #speaker-toggle > span { display: none; }
-  .deck-topbar .site-catalog-return > span:not([aria-hidden]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .deck-topbar .control-button { padding-inline: 9px; }
   .deck-topbar .counter { min-width: 3.5rem; padding-inline: 4px; }
 }
@@ -118,7 +125,7 @@ body:not(.is-presentation):has(.deck-topbar) .deck > .slide { padding-top: max(v
 
 /* Only the analytical deck's wrapper needs to reserve a document-mode slot
    for the fixed frame. */
-body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
+body:not(.is-presentation):has(> .deck-topbar) > .site-frame {
   min-height: var(--site-nav-reserve);
   padding-top: var(--site-nav-reserve) !important;
 }
@@ -130,8 +137,8 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
   .site-page-actions { width: 100%; justify-content: flex-start; overflow-x: auto; padding-bottom: 2px; }
 }
 
-/* Narrow screens: the frame collapses to one calm row — "PDLC map" +
-   "More" (plus the short unified return in the same row). The disclosure
+/* Narrow screens: the frame collapses to one calm row — "Map" +
+   "Menu". The disclosure
    is a <button>: natively keyboard-operable, aria-expanded, Escape
    closes via the nav-level handler. Collapsed extras are display:none.
    The open menu never overlays content: both handlers set the reserve to
@@ -158,17 +165,17 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
   /* The deck pins its own heights below 1000px: keep the single row there too. */
   .deck-topbar.site-topbar { height: 64px !important; }
   /* The clip keeps a 6px margin: the focus ring (3px + 2px offset) and the
-     3px hover shadow of "PDLC map" and "More" stay whole. */
+     3px hover shadow of "Map" and "Menu" stay whole. */
   .site-topbar__identity {
     flex: 0 1 auto;
     flex-wrap: nowrap;
     overflow: clip;
     overflow-clip-margin: 6px;
   }
-  /* Keep the global home and More button together beside the slide controls. */
+  /* Keep the global home and Menu button together beside the slide controls. */
   .deck-topbar .site-topbar__identity { flex: 0 0 auto; overflow: visible; }
-  /* Keep the counter and slide arrows whole; secondary actions open through More. */
-  .deck-topbar[data-expanded="false"] .site-page-actions > :is(.site-catalog-return, #overview-toggle, #speaker-toggle) { display: none; }
+  /* Keep the counter and slide arrows whole; secondary actions open through Menu. */
+  .deck-topbar[data-expanded="false"] .site-page-actions > :is(#overview-toggle, #speaker-toggle) { display: none; }
   .deck-topbar .counter { flex-shrink: 0; white-space: nowrap; padding-inline: 4px; }
   .site-topbar__identity > .site-global-link { display: none; }
   .site-nav-more { display: inline-flex; }
@@ -185,7 +192,6 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
     margin: -6px;
     scroll-padding-inline: 6px;
   }
-  .site-catalog-return { flex: 0 0 auto; }
   /* Expanded: hidden destinations wrap into rows below the single bar. */
   .site-topbar[data-expanded="true"] { flex-wrap: wrap; height: auto; }
   .deck-topbar.site-topbar[data-expanded="true"] { height: auto !important; }
@@ -212,13 +218,13 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
 }
 
 @media (max-width: 640px) {
-  html:has(.deck-topbar.site-topbar .site-page-actions .site-catalog-return) {
+  html:has(.deck-topbar) {
     --site-nav-reserve: 64px !important;
   }
   /* Language-switch mobile styles normally put the switch and deck controls
      on separate rows. Keep the collapsed deck header on one row so the
      counter is not painted below the clipped navigation frame. */
-  .deck-topbar.site-topbar[data-expanded="false"]:has(.site-page-actions .site-catalog-return) {
+  .deck-topbar.site-topbar[data-expanded="false"] {
     display: flex;
     flex-flow: row nowrap !important;
     align-items: center;
@@ -228,12 +234,12 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
     min-height: 60px !important;
     overflow: visible;
   }
-  .deck-topbar.site-topbar[data-expanded="false"]:has(.site-page-actions .site-catalog-return) .site-topbar__identity {
+  .deck-topbar.site-topbar[data-expanded="false"] .site-topbar__identity {
     flex: 0 0 auto !important;
     width: auto !important;
     overflow: visible;
   }
-  .deck-topbar.site-topbar[data-expanded="false"]:has(.site-page-actions .site-catalog-return) .site-page-actions {
+  .deck-topbar.site-topbar[data-expanded="false"] .site-page-actions {
     flex: 1 1 auto !important;
     width: auto !important;
     min-width: 0;
@@ -242,7 +248,7 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
     margin: 0;
     overflow: visible;
   }
-  .deck-topbar.site-topbar[data-expanded="false"]:has(.site-page-actions .site-catalog-return) .counter {
+  .deck-topbar.site-topbar[data-expanded="false"] .counter {
     min-width: 3.25rem;
     padding-inline: 4px;
   }
@@ -259,7 +265,7 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
   }
 }
 
-/* At the narrowest bilingual widths, Previous remains in the More menu. */
+/* At the narrowest bilingual widths, Previous remains in the Menu. */
 @media (max-width: 389px) {
   .deck-topbar[data-expanded="false"]:has(.language-switch) #previous {
     display: none;
@@ -305,16 +311,7 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
   html:has([data-global-nav]) { scroll-behavior: auto; }
   .site-topbar,
   .site-home,
-  .site-global-link,
-  .site-catalog-return { scroll-behavior: auto; transition: none; }
-}
-
-/* Keep both navigation groups intact on the smallest phones. */
-@media (max-width: 480px) {
-  body .site-catalog-return > span:not([aria-hidden]) {
-    position: absolute; width: 1px; height: 1px; overflow: hidden;
-    clip-path: inset(50%); white-space: nowrap;
-  }
+  .site-global-link { scroll-behavior: auto; transition: none; }
 }
 
 @media (max-width: 360px) {
@@ -362,5 +359,12 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
 @media (max-width: 700px) {
   /* The caption stays one full-width line above the stacked rows. */
   :root .intent-table caption { display: block; width: 100%; }
+}
+@media (max-width: 760px) and (scripting: none) {
+  :root { --site-nav-reserve: 144px; }
+  .site-topbar { flex-wrap: wrap; height: auto; }
+  .site-topbar__identity { flex: 1 1 100%; flex-wrap: wrap; overflow: visible; }
+  .site-topbar__identity > .site-global-link { display: inline-flex; }
+  .site-nav-more { display: none; }
 }
 }

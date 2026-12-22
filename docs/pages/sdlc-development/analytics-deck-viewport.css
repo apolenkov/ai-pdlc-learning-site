@@ -80,7 +80,7 @@
     }
     .control-button svg { flex: 0 0 auto; }
     .control-button--icon { padding-inline: .65rem; }
-    .deck-topbar :is(.site-catalog-return, .control-button, .counter) {
+    .deck-topbar :is(.control-button, .counter) {
       font-family: var(--deck-control-font);
       font-size: var(--deck-control-font-size);
       font-weight: var(--deck-control-font-weight);
@@ -133,7 +133,7 @@
       @page { size: 16in 9in; margin: 0; }
       html, body { background: var(--color-paper); }
       body { color-adjust: exact; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .site-frame, .deck-progress, .overview, .overview-scrim, .speaker-scrim, .speaker-panel, .skip-link { display: none !important; }
+      .site-frame, .deck-topbar, .deck-progress, .overview, .overview-scrim, .speaker-scrim, .speaker-panel, .skip-link { display: none !important; }
       .deck { display: block; width: 100%; max-width: none; padding: 0; }
       .slide, body.is-presentation .slide, body.is-presentation .slide.is-active { display: flex !important; width: 100%; height: 100vh; min-height: 100vh; break-after: page; border: 0; border-radius: 0; }
       .slide:last-child { break-after: auto; }

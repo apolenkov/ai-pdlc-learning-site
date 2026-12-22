@@ -84,10 +84,6 @@ html[lang='he'] :is(.deck-topbar .counter, .slide-number) {
   direction: ltr;
   unicode-bidi: isolate;
 }
-html[lang='he'] .site-catalog-return > span[aria-hidden='true'] {
-  display: inline-block;
-  transform: scaleX(-1);
-}
 
 /* Arrows drawn between the cards of a flow point to the next card, on its left. */
 html[lang='he']

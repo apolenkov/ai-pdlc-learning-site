@@ -82,38 +82,6 @@ export const LANGUAGE_SWITCH_CSS = `
 }
 }
 
-/* Two rows of the bar on wide phones: rules of the bar as well. */
-@layer shell {
-@media (min-width: 481px) and (max-width: 40rem) {
-  html:not(:has(body[data-stage])):has(.site-topbar .site-page-actions .site-catalog-return) {
-    --site-nav-reserve: 132px !important;
-  }
-  .site-topbar[data-expanded="false"]:has(.site-page-actions .site-catalog-return) {
-    height: 112px !important;
-    min-height: 112px !important;
-    flex-wrap: wrap;
-    align-content: flex-start;
-    padding-block-start: 8px;
-    gap: 2px 8px;
-  }
-  .site-topbar:has(.site-page-actions .site-catalog-return) .site-topbar__identity,
-  .site-topbar:has(.site-page-actions .site-catalog-return) .site-page-actions {
-    width: 100%;
-    flex: 1 1 100%;
-  }
-  .site-topbar:has(.site-page-actions .site-catalog-return) .site-page-actions {
-    overflow: visible;
-    padding-bottom: 0;
-  }
-  .site-topbar:has(.site-page-actions .site-catalog-return) .language-switch {
-    margin-inline-start: auto;
-  }
-  body:has(.site-topbar .site-page-actions .site-catalog-return) main.reference-shell {
-    margin-block-start: var(--site-nav-reserve);
-    padding-block-start: 0;
-  }
-}
-}
 `;
 
 export const languageSwitchScript = `

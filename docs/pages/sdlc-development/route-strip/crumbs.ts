@@ -123,7 +123,7 @@ export const mountCrumbs = (doc: Document): void => {
   const items = crumbItems(pageCrumbInput(doc, nav, home));
   const host = doc.querySelector<HTMLElement>('.shell, .page-shell, .reference-shell, main');
   if (!host) return;
-  const crumbs = renderCrumbs(items, !nav.querySelector('[data-catalog-return]'));
+  const crumbs = renderCrumbs(items, false);
   if (host.contains(nav)) nav.insertAdjacentHTML('afterend', crumbs);
   else host.insertAdjacentHTML('afterbegin', crumbs);
 };
