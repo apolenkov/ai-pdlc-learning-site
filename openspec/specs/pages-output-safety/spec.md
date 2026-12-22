@@ -31,3 +31,21 @@ SHALL NOT быть symlink, включая конечный компонент. 
 
 Проверка выполняется перед операцией; атомарная защита от конкурентной подмены
 родителей между проверкой и удалением не входит в это требование.
+
+### Requirement: Published pages use only public addresses
+
+The built site SHALL reference the course and its example repositories only through public addresses:
+`github.com/apolenkov/<repository>` for the course repository and the six sample repositories, and
+`apolenkov.github.io/ai-pdlc-learning-site/` for the site. The pre-rename repository address stays allowed
+where GitHub redirects it. Corporate hosts and any other route of the owner's account SHALL NOT appear in
+the output.
+
+#### Scenario: Example repository link
+
+- **WHEN** a page links an example repository
+- **THEN** the link points to `https://github.com/apolenkov/<repository>` and the build check accepts it
+
+#### Scenario: Private owner route
+
+- **WHEN** a page references another repository of the owner's account or a corporate host
+- **THEN** the build check lists the page as an offender and the test fails

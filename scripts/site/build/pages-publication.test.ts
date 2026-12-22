@@ -17,7 +17,6 @@ assert.ok(publicationGate);
 const gateScript = publicationGate.get('run');
 assert.ok(typeof gateScript === 'string');
 const course = 'apolenkov/ai-pdlc-learning-site';
-const preRenameCourse = 'apolenkov/ai-pdlc-learning';
 
 await test('configure, upload and deploy consume the same publication decision', () => {
   const triggers = workflow.get('on');
@@ -61,10 +60,7 @@ await test('configure, upload and deploy consume the same publication decision',
     '${{ steps.pages-eligibility.outputs.publish }}',
   );
   assert.equal(workflow.getIn(['jobs', 'deploy', 'needs']), 'build');
-  assert.equal(
-    workflow.getIn(['jobs', 'deploy', 'if']),
-    "github.ref == 'refs/heads/main' && needs.build.outputs.publish == 'true'",
-  );
+  assert.equal(workflow.getIn(['jobs', 'deploy', 'if']), "needs.build.outputs.publish == 'true'");
   const deployAction = workflow.getIn(['jobs', 'deploy', 'steps', 0, 'uses']);
   assert.ok(typeof deployAction === 'string');
   assert.match(deployAction, /^actions\/deploy-pages@/);
@@ -79,30 +75,13 @@ gh() {
 `;
 
 const cases = [
-  { name: 'push on main', event: 'push', allowed: true },
   { name: 'manual run on main', event: 'workflow_dispatch', allowed: true },
-  {
-    name: 'push on main before the rename',
-    event: 'push',
-    repository: preRenameCourse,
-    metadata: `${preRenameCourse} public`,
-    allowed: true,
-  },
-  {
-    name: 'manual run before the rename',
-    event: 'workflow_dispatch',
-    repository: preRenameCourse,
-    metadata: `${preRenameCourse} public`,
-    allowed: true,
-  },
-  { name: 'push on another branch', event: 'push', ref: 'refs/heads/next' },
   { name: 'manual run on another branch', event: 'workflow_dispatch', ref: 'refs/heads/next' },
   { name: 'manual run on Main', event: 'workflow_dispatch', ref: 'refs/heads/Main' },
   { name: 'manual run on a tag', event: 'workflow_dispatch', ref: 'refs/tags/main' },
-  { name: 'pull request on main', event: 'pull_request' },
   {
-    name: 'push in another repository',
-    event: 'push',
+    name: 'manual run in another repository',
+    event: 'workflow_dispatch',
     repository: 'example/ai-pdlc-learning-site',
   },
   {
@@ -111,18 +90,32 @@ const cases = [
     repository: 'apolenkov/ai-pdlc-learning-copy',
   },
   {
+    name: 'manual run before the rename',
+    event: 'workflow_dispatch',
+    repository: 'apolenkov/ai-pdlc-learning',
+    metadata: 'apolenkov/ai-pdlc-learning public',
+  },
+  {
     name: 'repository with different casing',
     event: 'workflow_dispatch',
     repository: 'APOLENKOV/ai-pdlc-learning-site',
   },
-  { name: 'push in a private course', event: 'push', metadata: `${course} private` },
+  {
+    name: 'manual run in a private course',
+    event: 'workflow_dispatch',
+    metadata: `${course} private`,
+  },
   {
     name: 'manual run in an internal course',
     event: 'workflow_dispatch',
     metadata: `${course} internal`,
   },
-  { name: 'missing visibility', event: 'push', metadata: `${course} ` },
-  { name: 'renamed repository', event: 'push', metadata: 'example/ai-pdlc-learning-site public' },
+  { name: 'missing visibility', event: 'workflow_dispatch', metadata: `${course} ` },
+  {
+    name: 'renamed repository',
+    event: 'workflow_dispatch',
+    metadata: 'example/ai-pdlc-learning-site public',
+  },
   {
     name: 'metadata lookup fails',
     event: 'workflow_dispatch',

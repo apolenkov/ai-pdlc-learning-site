@@ -18,7 +18,7 @@ steps are in the [README](README.md#как-внести-правку).
 1. Fork the project and branch from `main` (`course/<what-you-change>`).
 2. Set up: Node.js from `.nvmrc`, then `npm ci`. What else the tests and hooks need is in the table below.
 3. Change the sources (`docs/pages/sdlc-development/`, layout in the [README](README.md)).
-4. Check: `npm test`, `npm run typecheck`, `npm run build:site`, then `npm run preview` and open the pages you changed. When every task of a change in `openspec/changes/` is ticked, archive it with `npx --yes @fission-ai/openspec@2.3.0 archive <name> --yes`; `npm test` fails until you do. A new capability arrives with a placeholder Purpose: replace it in `openspec/specs/<name>/spec.md`, or `npm run spec:check` fails.
+4. Check: `npm test`, `npm run typecheck`, `npm run build:site`, then `npm run preview` and open the pages you changed. Before sending the pull request run the full check on your Mac: `npm run check:full`. When every task of a change in `openspec/changes/` is ticked, archive it with `npx --yes @fission-ai/openspec@2.3.0 archive <name> --yes`; `npm test` fails until you do. A new capability arrives with a placeholder Purpose: replace it in `openspec/specs/<name>/spec.md`, or `npm run spec:check` fails.
 5. Commit with Conventional Commits, for example `docs(guides): add result check to stage 2`.
    The `lefthook` hooks check lint, format and types when you commit, the message with commitlint, and run the tests
    before a push; do not bypass them.
@@ -39,12 +39,17 @@ steps are in the [README](README.md#как-внести-правку).
 | `npm test`                             | Google Chrome or Chromium: pages are checked in a headless browser (`puppeteer-core`, no browser is downloaded). Set `CHROME_PATH` for a browser in a non-standard place. Also `ffmpeg` and `ffprobe` for the audio tests, Python 3 for the hook tests, and `gitleaks` for the hook tests. The page width tests at 320 and 390 px measure text in Inter, the first font of the site's stack (package `fonts-inter` on Linux); on macOS without Inter they measure SF Pro |
 | Commit (`lefthook` hooks)              | Node.js for the TypeScript `corp-guard` and Python 3 for its standard-library `re` adapter                                                                                                                                                                                                                                                                                                                                                                               |
 | Rebuild the landing overview v6 source | Python 3 with Pillow (`PIL`) for the JPEG crop; Pillow preserves the source JPEG quantization tables and subsampling                                                                                                                                                                                                                                                                                                                                                     |
-| Push (pre-push hook)                   | [gitleaks](https://github.com/gitleaks/gitleaks). The hook runs fast tests and checks tracked sources. Run `npm run check:full` on the finished batch for coverage, mutations, site build, publication checks and artifact scanning.                                                                                                                                                                                                                                     |
+| Push (pre-push hook)                   | [gitleaks](https://github.com/gitleaks/gitleaks). The hook runs fast tests and checks tracked sources. On a Mac with Chrome or Chromium, ffmpeg, Python 3 and gitleaks, run `npm run check:full` on the finished batch for coverage, mutations, site build, publication checks and artifact scanning.                                                                                                                                                                    |
 
-The same source checks run in GitHub Actions on pull requests and by manual dispatch ([checks](.github/workflows/checks.yml));
-the heavy `mutation` job runs only on manual dispatch. The folders under `stages/` were repositories of their own: each keeps its
-own checks, run by the [stages workflow](.github/workflows/stages.yml) on pull requests that touch them.
+Every GitHub Actions workflow runs only by manual dispatch (`workflow_dispatch`); none starts on a
+pull request, push or schedule. The source checks are repeated by the manual [checks](.github/workflows/checks.yml)
+workflow, where commitlint receives the explicit `from`–`to` range from two required inputs; the heavy
+`mutation` job also runs only there. The folders under `stages/` were repositories of their own: each keeps its
+own checks, run by the manual [stages workflow](.github/workflows/stages.yml).
 Only the local hooks run the `corp-guard` check and read the internal-name fingerprints.
+The [pages](.github/workflows/pages.yml) workflow is manual dispatch too: run it from the Actions tab
+(workflow `pages`, Run workflow) on `main` to build and publish the site, or on another branch to build and
+check without publishing. Its job `build` reports the required status `build`.
 
 ## What is accepted
 
