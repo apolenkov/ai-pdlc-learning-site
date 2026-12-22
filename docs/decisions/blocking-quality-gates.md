@@ -12,8 +12,8 @@ pull request, push и по расписанию ничего не стартуе
 тяжёлый job `mutation`. Публикация `pages.yml` тоже запускается вручную: из `main` она собирает и
 выкладывает сайт, а её job `build` даёт обязательный статус `build`. `codeql.yml` запускается только
 вручную; автоматическая настройка CodeQL в GitHub выключена 22.12.2026. Workflow `pr-title.yml` и файл
-`renovate.json` удалены: заголовок проверяет `commitlint`, обновления зависимостей ведут агенты и
-Dependabot (`.github/dependabot.yml`). Локальный `pre-push` и `commit-msg` остаются.
+`renovate.json` удалены: заголовок pull request автоматически больше не проверяется, сообщения коммитов
+проверяет `commitlint`, обновления зависимостей ведут агенты и Dependabot (`.github/dependabot.yml`). Локальный `pre-push` и `commit-msg` остаются.
 
 ## Изменение от 16.12.2026: проверки GitHub только вручную, по делу
 
