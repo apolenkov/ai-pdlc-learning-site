@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://customdev.local/schemas/sdlc-analysis-standard-manifest.schema.json",
+  "$id": "https://ai-pdlc-learning.local/schemas/sdlc-analysis-standard-manifest.schema.json",
   "title": "SDLC analysis standard manifest",
   "type": "object",
   "additionalProperties": false,
