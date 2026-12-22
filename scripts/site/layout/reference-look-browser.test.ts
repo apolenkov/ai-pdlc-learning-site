@@ -270,6 +270,24 @@ await test('the page look uses the type, radius, shadow and sheet scale', async 
     }
 });
 
+await test('a section heading in the margin does not cross into the text', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'reference-look-');
+  const open = pageOpener(page, origin);
+  for (const locale of LOCALES)
+    for (const path of ['roles.html', 'glossary.html', 'corporate-resources.html'])
+      for (const width of [1024, 1280]) {
+        await open(`${locale}/${path}`, width);
+        const wide = await page.$$eval(
+          '.reference-panel > header h2, .reference-section__heading h2, .resource-section__header h2',
+          (headings) =>
+            headings
+              .filter((heading) => heading.scrollWidth > heading.clientWidth + 8)
+              .map((heading) => heading.textContent),
+        );
+        assert.deepEqual(wide, [], `${locale}/${path} at ${width}`);
+      }
+});
+
 await test('width thresholds change the look at 480, 760, 1024 and 1280 px', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'reference-look-');
   const open = pageOpener(page, origin);

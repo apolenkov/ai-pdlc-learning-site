@@ -509,6 +509,14 @@
     }
   }
 
+  /* The margin column is 184 px here: a long word of a larger heading would cross into the text. */
+  @media (1024px <= width < 1280px) {
+    .resource-section__header h2 {
+      font-size: var(--course-text-h3);
+      line-height: 1.25;
+    }
+  }
+
   @media (width >= 1280px) {
     .resource-section {
       grid-template-columns: 232px minmax(0, 1fr);
