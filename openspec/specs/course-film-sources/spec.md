@@ -1,6 +1,7 @@
 # course-film-sources Specification
 
 ## Purpose
+
 Общие файлы роликов хранятся один раз в video/_shared, раскладываются подготовкой и проверяются на дубли.
 
 ## Requirements
@@ -28,8 +29,8 @@
 ### Requirement: The agreed set has no tracked duplicates
 
 `video/_shared/dedupe.ts` SHALL проверять Git-индекс и падать, если в согласованном наборе есть два
-отслеживаемых файла с одинаковым SHA-256. Согласованный набор, исключения и числа до/после SHALL быть
-записаны в `video/_shared/SHARED.md`.
+отслеживаемых файла с одинаковым SHA-256; символические ссылки не считаются. Правила, исключения и
+команды проверки SHALL быть описаны в `video/_shared/SHARED.md`.
 
 #### Scenario: A duplicate comes back to the index
 
@@ -37,8 +38,8 @@
 - **WHEN** запускается `npm test` или `npm run video:check`
 - **THEN** проверка падает и называет оба пути
 
-#### Scenario: Generated outputs and voice inputs
+#### Scenario: Untracked generated outputs and voice inputs
 
-- **GIVEN** совпадают порождаемые `kit.js`, `kit/sketches.js` или файлы `assets/vo*`
+- **GIVEN** совпадают неотслеживаемые порождаемые `kit.js` и `sketches.js` или файлы `assets/vo*`
 - **WHEN** запускается проверка дублей
-- **THEN** она не считает их нарушением и не требует дедупликации
+- **THEN** она смотрит только Git-индекс, не считает эти файлы нарушением и не требует дедупликации
