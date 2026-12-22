@@ -12,7 +12,7 @@
      word: the line is as wide as the screen. Tables and code blocks keep their own rules and scroll. */
   :root:root body :not(nav, nav *, table, table *, pre, pre *) { overflow-wrap: anywhere; }
   :root:root body table { overflow-wrap: break-word; }
-  :root:root body :not(nav, nav *, code, pre, pre *) { hyphens: auto; hyphenate-limit-chars: 10 4 4; }
+  :root:root body :not(nav, nav *, code, pre, pre *) { hyphens: auto; hyphenate-limit-chars: 14 5 5; }
   :root:root body .model-label { overflow-wrap: break-word; }
   /* Laid out as a row, the text of a button shrinks to single letters. */
   :root .step-copy .step-link { display: inline-block; padding-block: 10px; }
@@ -79,7 +79,7 @@
   :root .mockup-gitlab { padding: 12px 8px; }
   :root .step-copy .mockup-gitlab__reviewers { padding: 0; }
   :root .course-figure { padding-inline: 10px; }
-  :root:root :is(.team-practice, .route-outcome > div) ol { padding-inline: 22px 0; }
+  :root:root .team-practice ol, :root .route-page #implementation ol { padding-inline: 22px 0; }
   :root .specification-bridge { padding: 16px 12px; }
   :root .opening-context { grid-template-columns: minmax(0, 1fr); }
   :root .comparison th:first-child { width: 14.5rem; }
@@ -91,7 +91,7 @@
   :root .step-git-note { margin-top: 16px; }
   :root .step-actions li > :is(ul, ol) { margin-block: 12px; }
   :root .mockup-gitlab__path { margin-bottom: 16px; }
-  :root .course-route__status { padding-block: 4px 2px; }
+  :root .course-route__status { padding-block: 8px 2px; }
 
   :root .resource-card > header > * { min-width: 0; max-width: 100%; }
   :root .mockup-state { flex-wrap: wrap; white-space: normal; }
@@ -114,7 +114,8 @@
   :root #step-resources thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   :root #step-resources tbody th { padding-bottom: 0; border-bottom: 0; }
 
-  /* A finger needs 24px (WCAG 2.5.8). */
+  /* A finger needs 24px (WCAG 2.5.8). The padding of a link in a line of text moves nothing around it. */
+  :where(main :is(li, p, td) > a) { padding-block: 4px; }
   :root :is(.site-crumbs, .slide-links, .footer-nav, .reference-links, .resource-index, .resource-links, .resource-group) a,
   :root .repo-link, :root .meta-content li > label { display: inline-block; min-height: 24px; }
 }

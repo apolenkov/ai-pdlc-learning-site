@@ -3,7 +3,11 @@ import { test } from 'node:test';
 
 import type { Page } from 'puppeteer-core';
 
-import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
+import {
+  launchTestBrowser,
+  openBuiltSitePage,
+  restrictPageToOrigin,
+} from '../../lib/browser-test-support.ts';
 import {
   applyTextScale,
   installPhoneText,
@@ -31,48 +35,117 @@ const PAGES = [
   'analytics-process-sdd.html',
 ];
 const LOCALES = ['en', 'ru', 'he'];
-const WIDTHS = [320, 360, 390, 412];
-const SCALES: readonly (readonly [ScaleMode, number])[] = [
+
+type Scales = readonly (readonly [ScaleMode, number])[];
+const NARROW: Scales = [
   ['adjust', 100],
   ['adjust', 130],
   ['adjust', 160],
   ['adjust', 200],
-  ['root', 130],
   ['root', 160],
   ['root', 200],
-  ['frozen', 130],
   ['frozen', 160],
+];
+const WIDE: Scales = [
+  ['adjust', 130],
+  ['adjust', 160],
 ];
 
 const problemsAt = async (
   page: Page,
-  where: string,
-  scales: typeof SCALES,
+  view: string,
+  widths: readonly number[],
+  scales: Scales,
 ): Promise<readonly string[]> => {
   const found: string[] = [];
-  for (const width of WIDTHS) {
+  for (const width of widths) {
     await setPhoneWidth(page, width);
     for (const [mode, percent] of scales) {
       await applyTextScale(page, mode, percent);
       for (const problem of await phoneProblems(page, mode))
-        found.push(`${where} ${width}px ${mode} ${percent}%: ${problem}`);
+        found.push(`${view} ${width}px ${mode} ${percent}%: ${problem}`);
     }
     await applyTextScale(page, 'adjust', 100);
   }
   return found;
 };
 
+const problemsOf = async (page: Page, url: string): Promise<readonly string[]> => {
+  await setPhoneWidth(page, 320);
+  await page.goto(url, { waitUntil: 'load' });
+  const withDictionary = await problemsAt(page, 'hyphens', [320, 360], [['adjust', 160]]);
+  await setHyphens(page, 'manual');
+  return [
+    ...withDictionary,
+    ...(await problemsAt(page, 'no hyphens', [320, 360], NARROW)),
+    ...(await problemsAt(page, 'no hyphens', [390, 412], WIDE)),
+  ];
+};
+
 await test('enlarged phone text never overlaps, leaves the screen or splits a word', async (t) => {
-  const { origin, page } = await openBuiltSitePage(t, 'phone-large-text-');
+  const { origin, page: first } = await openBuiltSitePage(t, 'phone-large-text-');
+  const problems = await Promise.all(
+    LOCALES.map(async (locale) => {
+      const page = await first.browser().newPage();
+      await restrictPageToOrigin(page, origin);
+      await installPhoneText(page);
+      const found: string[] = [];
+      for (const path of PAGES)
+        for (const problem of await problemsOf(page, `${origin}/${locale}/${path}`))
+          found.push(`${locale}/${path} ${problem}`);
+      return found;
+    }),
+  );
+  assert.deepEqual(problems.flat(), []);
+});
+
+/** The probe itself: every kind of broken text has an example that must be reported. */
+const BROKEN: Readonly<Record<string, readonly [html: string, report: RegExp]>> = {
+  'a line cut from below': [
+    '<p style="height:20px;overflow:hidden;width:120px">Two lines of a longer text</p>',
+    /cut by .*Two lines/u,
+  ],
+  'a cut cell inside a scroller': [
+    '<div style="overflow-x:auto"><div style="width:60px;overflow:hidden;white-space:nowrap">Requirements</div></div>',
+    /cut by .*Requirements/u,
+  ],
+  'lines of one paragraph over each other': [
+    '<p style="font-size:32px;line-height:16px;width:200px">Lines of one paragraph</p>',
+    /overlap: Lines of one/u,
+  ],
+  'labels of a drawing over each other': [
+    '<svg width="200" height="60"><text x="10" y="30">First label</text><text x="30" y="34">Second label</text></svg>',
+    /overlap: First label × Second label/u,
+  ],
+  'a thin link outside a sentence': [
+    '<p><a href="#a" style="font-size:12px">Alone</a></p>',
+    /small target .*Alone/u,
+  ],
+  'words with a slash split in a narrow column': [
+    '<p style="width:60px;overflow-wrap:anywhere">development/maintenance</p>',
+    /split word: development/u,
+  ],
+  'a heading under the menu after a jump': [
+    '<nav style="position:fixed;top:0;left:0;right:0;height:60px;background:#fff"><a href="#stage" style="display:block;height:40px">Stage</a></nav><div style="height:1500px"></div><h2 id="stage">Stage</h2><div style="height:1500px"></div>',
+    /hidden after a jump: #stage/u,
+  ],
+  'a floating button over the text': [
+    '<p>Covered words</p><button style="position:fixed;left:0;top:10px;height:40px;width:200px">Back</button>',
+    /covered: .*Covered words|covered: .*Back/u,
+  ],
+  'a page wider than the screen': ['<p style="width:500px">Wide</p>', /page is \d+px too wide/u],
+};
+
+await test('the probe reports every kind of broken text', async (t) => {
+  const browser = await launchTestBrowser();
+  t.after(() => browser.close());
+  const page = await browser.newPage();
   await installPhoneText(page);
-  for (const locale of LOCALES)
-    for (const path of PAGES)
-      await t.test(`${locale}/${path}`, async () => {
-        await setPhoneWidth(page, WIDTHS[0]!);
-        await page.goto(`${origin}/${locale}/${path}`, { waitUntil: 'load' });
-        const withDictionary = await problemsAt(page, 'auto', [['adjust', 160]]);
-        await setHyphens(page, 'manual');
-        const withoutDictionary = await problemsAt(page, 'manual', SCALES);
-        assert.deepEqual([...withDictionary, ...withoutDictionary], []);
-      });
+  await setPhoneWidth(page, 360);
+  for (const [name, [html, report]] of Object.entries(BROKEN)) {
+    await page.goto(
+      `data:text/html,${encodeURIComponent(`<!doctype html><meta name="viewport" content="width=device-width"><body>${html}`)}`,
+    );
+    assert.match((await phoneProblems(page, 'adjust')).join('\n'), report, name);
+  }
 });

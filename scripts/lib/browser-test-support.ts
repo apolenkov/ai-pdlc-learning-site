@@ -37,7 +37,7 @@ export const startSiteServer = async (
 };
 
 /** Refuse requests outside the local test site so pages never reach the network. */
-const restrictPageToOrigin = async (page: Page, origin: string): Promise<void> => {
+export const restrictPageToOrigin = async (page: Page, origin: string): Promise<void> => {
   await page.setRequestInterception(true);
   page.on('request', (request) => {
     if (request.url().startsWith(origin)) void request.continue().catch(() => undefined);

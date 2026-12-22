@@ -16,7 +16,9 @@ type Line = Box & {
 };
 
 const SCALE_STYLE = 'phone-text-scale';
-const SKIPPED = 'script, style, noscript, video, select, svg, template';
+/** A folded excerpt is hidden from assistive technology: it repeats a text that the next control opens in full. */
+const EXCERPT = 'pre[aria-hidden="true"]';
+const SKIPPED = `script, style, noscript, video, select, template, svg title, svg desc, ${EXCERPT}`;
 
 const short = (text: string | null): string =>
   (text ?? '').replace(/\s+/gu, ' ').trim().slice(0, 34);
@@ -82,12 +84,8 @@ const paintedPart = (el: Element, { left, right, top, bottom }: Box): Box | null
   return part.right - part.left > 2 && part.bottom - part.top > 2 ? part : null;
 };
 
-/**
- * A clipped line is lost for the reader. A line in a scroller is reachable, and an excerpt hidden from
- * assistive technology repeats a text that the next control opens in full.
- */
+/** A clipped line is lost for the reader; a line in a scroller is reachable. */
 const lostPart = (el: Element, box: Box): string | null => {
-  if (el.closest('pre[aria-hidden="true"]')) return null;
   const slack = (box.bottom - box.top) * 0.2 + 1;
   let alongX = true;
   let alongY = true;
@@ -153,7 +151,7 @@ const findOverlaps = (lines: Line[], mode: ScaleMode, problems: Set<string>): vo
     for (const b of lines.slice(index + 1)) {
       if (b.top >= a.bottom) break;
       // Frozen line boxes squeeze the lines of one paragraph in every browser: no style can help there.
-      if (a.node === b.node || (mode === 'frozen' && a.block === b.block)) continue;
+      if (mode === 'frozen' && a.block === b.block) continue;
       if (covers(a, b))
         problems.add(
           `${a.floating === b.floating ? 'overlap' : 'covered'}: ${a.text} × ${b.text} — ${a.place} × ${b.place}`,
@@ -161,11 +159,19 @@ const findOverlaps = (lines: Line[], mode: ScaleMode, problems: Set<string>): vo
     }
 };
 
-/** Links inside a sentence are exempt from the 24px target size (WCAG 2.5.8). */
+/** A link among the words of a sentence is exempt from the 24px target size (WCAG 2.5.8), a link on its own is not. */
+const isInSentence = (el: Element): boolean => {
+  if (getComputedStyle(el).display !== 'inline') return false;
+  const block = blockOf(el);
+  const links = [...block.querySelectorAll('a[href]')].map((link) => link.textContent).join('');
+  const letters = (text: string): number => text.match(/[\p{L}\p{N}]/gu)?.length ?? 0;
+  return letters(block.textContent) > letters(links);
+};
+
 const checkTargets = (problems: Set<string>): void => {
   const controls = 'a[href], button, summary, input, select, [role="button"]';
   for (const el of document.querySelectorAll(controls)) {
-    if (!isVisible(el) || getComputedStyle(el).display === 'inline' || el.closest('svg')) continue;
+    if (!isVisible(el) || el.closest('svg') || isInSentence(el)) continue;
     // A tap on the label works as a tap on its field.
     const target = el.closest('label') ?? el;
     const box = target.getBoundingClientRect();
@@ -177,9 +183,36 @@ const checkTargets = (problems: Set<string>): void => {
   }
 };
 
+const firstLineOf = (target: Element): DOMRect | undefined => {
+  const range = document.createRange();
+  range.selectNodeContents(target);
+  return [...range.getClientRects()].find(({ width, height }) => width > 4 && height > 4);
+};
+
+/** After a jump to an anchor its first line must not hide under the menu. */
+const checkAnchors = (problems: Set<string>): void => {
+  const ids = new Set(
+    [...document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')].map(({ hash }) =>
+      decodeURIComponent(hash.slice(1)),
+    ),
+  );
+  for (const id of ids) {
+    const target = document.getElementById(id);
+    if (!target || !isVisible(target)) continue;
+    target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    const line = firstLineOf(target);
+    if (!line) continue;
+    const middle = (line.top + line.bottom) / 2;
+    const hit = document.elementFromPoint(line.left + Math.min(line.width / 2, 40), middle);
+    if (middle < 0 || (hit && !target.contains(hit) && !hit.contains(target)))
+      problems.add(`hidden after a jump: #${id} under ${hit ? placeOf(hit) : 'the top edge'}`);
+  }
+  scrollTo({ top: 0, behavior: 'instant' });
+};
+
 const CODE = 'code, pre, kbd, samp';
-/** Addresses, paths and names from code may continue on the next line at any place. */
-const IDENTIFIER = /[/_@#=<>{}\\]|\w\.\w/u;
+/** Addresses and names from code may continue on the next line at any place; two words with a slash may not. */
+const IDENTIFIER = /:\/\/|[_@#=<>{}\\]|\.\w/u;
 /** A column below this part of the screen is too narrow for text: stack it instead of splitting words. */
 const NARROW = 0.44;
 
@@ -256,6 +289,7 @@ export const findProblems = (mode: ScaleMode): string[] => {
   findOverlaps(collectLines(problems), mode, problems);
   checkTargets(problems);
   findSplitWords(problems);
+  checkAnchors(problems);
   return [...problems];
 };
 
@@ -276,20 +310,21 @@ const freezeLineBoxes = (percent: number): void => {
 /** Scripts that measure the page answer to a resize in the next frame. */
 const settle = async (): Promise<void> => {
   dispatchEvent(new Event('resize'));
-  await new Promise((done) => setTimeout(done, 60));
+  await new Promise((done) => setTimeout(done, 30));
   await new Promise((done) => requestAnimationFrame(done));
 };
 
 /** Enlarge the text of the page; 100 puts everything back. */
 export const applyScale = async (mode: ScaleMode, percent: number): Promise<void> => {
   percentNow = percent;
-  document.getElementById(SCALE_STYLE)?.remove();
+  const rootStyle = document.getElementById(SCALE_STYLE);
+  rootStyle?.remove();
   for (const el of document.querySelectorAll<HTMLElement>('[data-phone-style]')) {
     el.style.cssText = el.dataset.phoneStyle ?? '';
     delete el.dataset.phoneStyle;
   }
   // Without this pause sizes in rem still follow the old root, and frozen text would grow twice.
-  await settle();
+  if (rootStyle) await settle();
   if (percent !== 100 && mode === 'frozen') freezeLineBoxes(percent);
   else if (percent !== 100) {
     const style = document.createElement('style');
