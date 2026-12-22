@@ -1,4 +1,5 @@
 import { SITE_URL } from '../../i18n/bilingual-locales.ts';
+import { decodeEntities, withoutTags } from '../../lib/html-text.ts';
 
 /** Link-preview (Open Graph) tags of the public landing, taken from the page itself: its title and lede. */
 export { SITE_URL };
@@ -9,31 +10,9 @@ const OG_IMAGE_HEIGHT = 627;
 const escapeAttribute = (value: string): string =>
   value.replace(/&/gu, '&amp;').replace(/"/gu, '&quot;').replace(/</gu, '&lt;');
 
-const ENTITIES: Record<string, string> = {
-  amp: '&',
-  lt: '<',
-  gt: '>',
-  quot: '"',
-  apos: "'",
-  nbsp: '\u00a0',
-  laquo: '«',
-  raquo: '»',
-  mdash: '—',
-  ndash: '–',
-};
-const decodeEntities = (value: string): string =>
-  value.replace(
-    /&(?:#(\d+)|#x([\da-f]+)|([a-z]+));/giu,
-    (whole, dec?: string, hex?: string, name?: string) =>
-      dec !== undefined || hex !== undefined
-        ? String.fromCodePoint(Number.parseInt((dec ?? hex)!, dec === undefined ? 16 : 10))
-        : (ENTITIES[name!.toLowerCase()] ?? whole),
-  );
-
 const textOf = (html: string, pattern: RegExp, what: string): string => {
   const match = pattern.exec(html);
-  const text = match?.[1]
-    ?.replace(/<[^>]*>/gu, '')
+  const text = withoutTags(match?.[1] ?? '')
     .replace(/\s+/gu, ' ')
     .trim();
   if (!text) throw new Error(`Landing has no ${what} for the link preview`);

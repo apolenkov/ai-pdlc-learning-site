@@ -4,6 +4,7 @@ import { renderStrip, STEPS } from '../../docs/pages/sdlc-development/route-stri
 import { routeState } from '../../docs/pages/sdlc-development/route-strip/model.ts';
 import { routeStepLabelFor } from '../../docs/pages/sdlc-development/route-strip/locale.ts';
 import { findTranslation } from '../i18n/core.ts';
+import { withoutTags } from '../lib/html-text.ts';
 import { loadEnglishDictionary, translateHtml } from '../i18n/html.ts';
 import { hebrewDictionary } from '../i18n/hebrew/catalogs.ts';
 import { renderGuide } from '../guides/learner-guide-test-support.ts';
@@ -130,7 +131,7 @@ export const homeStage = async (index: number): Promise<string> => {
 export const homeStageLinks = (stage: string): (string | undefined)[][] =>
   [...stage.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gu)].map(([, href, text]) => [
     href,
-    text!.replace(/<[^>]+>/gu, '').trim(),
+    withoutTags(text!).trim(),
   ]);
 
 /** Five-part lesson page: example and template blocks, one figure, self-check and result file. */

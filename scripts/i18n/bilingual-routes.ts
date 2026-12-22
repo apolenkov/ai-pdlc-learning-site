@@ -184,11 +184,11 @@ const rewriteTagUrls = (tag: string): string =>
 
 const rootEnglishLinks = (html: string): string =>
   html.replace(
-    /<!--[\s\S]*?-->|<(script|style|pre|code|textarea)\b(?:[^>"']+|"[^"]*"|'[^']*')*>[\s\S]*?<\/\1\s*>|<[a-z][a-z\d:-]*(?:[^>"']+|"[^"]*"|'[^']*')*>/giu,
+    /<!--[\s\S]*?-->|<(script|style|pre|code|textarea)\b(?:[^>"']|"[^"]*"|'[^']*')*>[\s\S]*?<\/\1\s*>|<[a-z][a-z\d:-]*(?:[^>"']|"[^"]*"|'[^']*')*>/giu,
     (part) => {
       if (part.startsWith('<!--')) return part;
       if (/^<(?:script|style|pre|code|textarea)\b/iu.test(part)) {
-        const openTag = /^<[a-z][a-z\d:-]*(?:[^>"']+|"[^"]*"|'[^']*')*>/iu.exec(part)?.[0];
+        const openTag = /^<[a-z][a-z\d:-]*(?:[^>"']|"[^"]*"|'[^']*')*>/iu.exec(part)?.[0];
         return openTag ? `${rewriteTagUrls(openTag)}${part.slice(openTag.length)}` : part;
       }
       return rewriteTagUrls(part);

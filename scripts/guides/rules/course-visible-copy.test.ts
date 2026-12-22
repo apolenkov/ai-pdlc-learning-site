@@ -4,13 +4,14 @@ import { resolve } from 'node:path';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 
+import { withoutComments, withoutElements } from '../../lib/html-text.ts';
 import { guideContent, readGuideSource } from '../guide-content.ts';
 import { readPageSource } from '../../site/build/page-parts.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
 
 const checkVisibleCourseText = (file: string, html: string, violations: string[]): void => {
-  const content = html.replace(/<!--[^]*?-->|<(script|style)\b[^>]*>[^]*?<\/\1>/giu, '');
+  const content = withoutElements(withoutComments(html), ['script', 'style']);
   const readerAttributes = [
     ...content.matchAll(/\b(?:content|alt|title|aria-label)\s*=\s*(["'])([^]*?)\1/giu),
   ]

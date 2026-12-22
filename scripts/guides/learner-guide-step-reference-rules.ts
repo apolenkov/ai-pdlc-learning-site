@@ -1,5 +1,6 @@
 import courseNames from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import routeSteps from '../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
+import { withoutComments } from '../lib/html-text.ts';
 import { guideContent } from './guide-content.ts';
 
 /*
@@ -38,8 +39,7 @@ const normalize = (value: string): string =>
 
 export const visibleText = (html: string): string =>
   normalize(
-    html
-      .replace(/<!--[^]*?-->/gu, '')
+    withoutComments(html)
       .replace(/<(svg|code|pre|script|style|head)\b[^>]*>[^]*?<\/\1>/giu, ' ')
       .split(/(<[^>]*>)/gu)
       .map((part) => (part.startsWith('<') ? ' ' : part))

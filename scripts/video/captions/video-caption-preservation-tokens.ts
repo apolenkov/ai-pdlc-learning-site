@@ -33,9 +33,9 @@ const TECH_TERMS = [
 
 export const protectedTokens = (text: string): string[] => {
   const occurrences = new Map<string, Set<number>>();
-  const addMatches = (pattern: RegExp) => {
+  const addMatches = (pattern: RegExp, wanted = /./u) => {
     for (const match of text.matchAll(pattern)) {
-      if (!match[0] || match.index === undefined) continue;
+      if (!wanted.test(match[0]) || match.index === undefined) continue;
       // Acronym plurals preserve the same named identifier: “MRs” is still MR.
       const token = match[0] === 'MRs' ? 'MR' : match[0];
       const positions = occurrences.get(token) ?? new Set<number>();
@@ -43,9 +43,10 @@ export const protectedTokens = (text: string): string[] => {
       occurrences.set(token, positions);
     }
   };
-  addMatches(/\b[A-Za-z0-9_]+(?:[./_-][A-Za-z0-9_]+)+\b/gu);
+  // A compound name has a separator inside: `docs/a.md`, `snake_case`.
+  addMatches(/\b\w+(?:[./-]\w+)*\b/gu, /.[./_-]./u);
   addMatches(/\b[A-Z]{2,}[A-Za-z0-9_-]*\b/gu);
-  addMatches(/\b[A-Z][a-z]+(?:[A-Z][A-Za-z0-9]+)+\b/gu);
+  addMatches(/\b[A-Z][a-z]+[A-Z][A-Za-z0-9]+\b/gu);
   for (const term of TECH_TERMS) {
     const escaped = term.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
     addMatches(new RegExp(`(?<![\\p{L}\\p{N}_])${escaped}(?![\\p{L}\\p{N}_])`, 'gu'));

@@ -3,23 +3,26 @@ export type TranslationDictionary = Readonly<Record<string, string>>;
 const PROTECTED_TREE_KEYS =
   /^(?:command|code|path|url|href|src|id|anchor|slug|parameter|flag|placeholderValue)$/iu;
 
+const ENTITIES: Readonly<Record<string, string>> = {
+  nbsp: ' ',
+  amp: '&',
+  quot: '"',
+  apos: "'",
+  lt: '<',
+  gt: '>',
+};
+
 /** Match source text independent of line breaks, indentation, or HTML non-breaking spaces. */
 export const normalizeTranslationText = (value: string): string =>
   value
-    .replace(/&nbsp;|&#160;|&#x0*a0;/giu, ' ')
-    .replace(/\u00a0/gu, ' ')
-    .replace(/&amp;/gu, '&')
-    .replace(/&quot;/gu, '"')
-    .replace(/&#39;|&apos;/gu, "'")
-    .replace(/&lt;/gu, '<')
-    .replace(/&gt;/gu, '>')
-    .replace(/&#(\d+);/gu, (_entity, decimal: string) =>
-      String.fromCodePoint(Number.parseInt(decimal, 10)),
+    .replace(
+      /&(?:#(\d+)|#x([\da-f]+)|(nbsp|amp|quot|apos|lt|gt));/giu,
+      (_entity, decimal?: string, hexadecimal?: string, name?: string) =>
+        name === undefined
+          ? String.fromCodePoint(Number.parseInt((decimal ?? hexadecimal)!, decimal ? 10 : 16))
+          : ENTITIES[name.toLowerCase()]!,
     )
-    .replace(/&#x([\da-f]+);/giu, (_entity, hexadecimal: string) =>
-      String.fromCodePoint(Number.parseInt(hexadecimal, 16)),
-    )
-    .replace(/[\t\n\r ]+/gu, ' ')
+    .replace(/[\t\n\r\u00a0 ]+/gu, ' ')
     .trim()
     .normalize('NFC');
 

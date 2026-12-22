@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { extname, resolve } from 'node:path';
 import test from 'node:test';
 
+import { withoutComments } from '../../lib/html-text.ts';
 import {
   placeHtml,
   planLearningSite,
@@ -59,7 +60,6 @@ function assertIndexGuides(source: string) {
   const index = source.replace(/<template\b[^>]*>[^]*?<\/template>/giu, '');
   const map = index.match(/<!-- course-map:start -->([^]*?)<!-- course-map:end -->/u)?.[1];
   assert.ok(map, 'the course index has a map');
-  const withoutComments = (html: string) => html.replace(/<!--[^]*?-->/gu, '');
   const mapLinks = [...withoutComments(map).matchAll(/<h4\b[^>]*>([^]*?)<\/h4>/giu)].flatMap(
     ([, heading]) => links(heading!),
   );

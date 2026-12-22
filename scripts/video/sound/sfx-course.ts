@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readIfExists } from '../../lib/read-if-exists.ts';
 import {
   timelineScenes,
   type SceneEntry,
@@ -66,7 +67,7 @@ for (const film of COURSE_FILM_BLOCKS) {
     existsSync(join(dir, 'compositions/scene-poster.html')) &&
     readFileSync(join(dir, 'index.html'), 'utf8').includes('scene-poster');
   const path = join(dir, 'sfx.json');
-  const was = existsSync(path) ? readFileSync(path, 'utf8') : '';
+  const was = readIfExists(path)?.toString('utf8') ?? '';
   const cfg: SfxFileConfig = { sub: poster ? [POSTER_END] : [], hover: HOVER[film] ?? [] };
   if (was) {
     const previous: unknown = JSON.parse(was);

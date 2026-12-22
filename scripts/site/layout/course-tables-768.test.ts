@@ -2,6 +2,7 @@ import { readAnalyticsDeck } from './analytics-deck-source.ts';
 import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
+import { withoutTags } from '../../lib/html-text.ts';
 
 // 768px sits between the phone and desktop layouts, where these blocks broke words between
 // letters. The tests pin the layout rules that keep a word whole at 768 and check the width budget
@@ -10,8 +11,7 @@ const pages = new URL('../../../docs/pages/sdlc-development/', import.meta.url);
 const read = (name: string): Promise<string> => readFile(new URL(name, pages), 'utf8');
 
 const plain = (html: string): string =>
-  html
-    .replace(/<[^>]*>/gu, '')
+  withoutTags(html)
     .replace(/&nbsp;|\\u00a0/gu, ' ')
     .replace(/&laquo;/gu, '«')
     .replace(/&raquo;/gu, '»')

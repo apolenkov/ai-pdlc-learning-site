@@ -1,5 +1,7 @@
 // The guide index owns the comparison copy. Keep the headings, links and
 // both descriptions from each authored row when laying them out as a single table.
+import { withoutComments } from '../../lib/html-text.ts';
+
 export function renderComparisonTable(html: string): string {
   const div = /<!--[\s\S]*?-->|<div\s+((?:[^>"']|"[^"]*"|'[^']*')*)>/giu;
   const attribute = /([^\s=/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s]+)))?/gu;
@@ -34,11 +36,7 @@ export function renderComparisonTable(html: string): string {
     const previous = parsedRows[index - 1];
     if (
       previous &&
-      (previous.end > start ||
-        html
-          .slice(previous.end, start)
-          .replace(/<!--[\s\S]*?-->/gu, '')
-          .trim())
+      (previous.end > start || withoutComments(html.slice(previous.end, start)).trim())
     )
       throw new Error('Unexpected content between comparison rows');
     return `<tr${id ? ' ' + id : ''}><th scope="row">${topic}</th><td>${left}</td><td>${right}</td></tr>`;

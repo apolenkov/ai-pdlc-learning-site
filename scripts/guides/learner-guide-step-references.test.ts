@@ -134,7 +134,7 @@ await test('every guide and the catalog keep the case the preposition requires',
   for (const pair of required.split(' '))
     assert.ok(
       observed.has(pair),
-      `real content must exercise «${pair.replace('|', ' ')}» — otherwise the rule is not proven`,
+      `real content must exercise «${pair.replaceAll('|', ' ')}» — otherwise the rule is not proven`,
     );
   const ranges = stepReferences(sources.map(({ html }) => visibleText(html)).join('\n')).filter(
     (reference) => reference.separator,

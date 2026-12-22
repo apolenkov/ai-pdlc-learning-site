@@ -49,9 +49,13 @@ export const staleAlignments = (shared = here): string[] =>
 
 export const writeAlignments = (shared = here): void => {
   for (const { path, text } of alignments(shared)) {
-    if (existsSync(path)) continue;
     mkdirSync(dirname(path), { recursive: true });
-    writeFileSync(path, text);
+    try {
+      // The wx flag creates the file or fails: an existing one is never overwritten.
+      writeFileSync(path, text, { flag: 'wx' });
+    } catch (error) {
+      if (!isObject(error) || error['code'] !== 'EEXIST') throw error;
+    }
   }
 };
 

@@ -12,7 +12,7 @@ await test('the preview tags come from the page title and lede, with absolute ht
   const html = addSocialPreview(page);
   assert.match(html, /<meta property="og:title" content="A · B">/u);
   assert.match(html, /<meta property="og:description" content="Lede text\.">/u);
-  assert.match(html, new RegExp(`<meta property="og:url" content="${SITE_URL}">`, 'u'));
+  assert.ok(html.includes(`<meta property="og:url" content="${SITE_URL}">`));
   assert.match(html, /og:image" content="https:\/\/[^"]+\/og-cover\.png"/u);
   assert.match(html, /<meta name="twitter:card" content="summary_large_image">/u);
   assert.ok(html.indexOf('og:title') < html.indexOf('</head>'));
