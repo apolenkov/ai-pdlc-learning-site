@@ -83,13 +83,12 @@ const problemsOf = async (page: Page, url: string): Promise<readonly string[]> =
 };
 
 await test('enlarged phone text never overlaps, leaves the screen or splits a word', async (t) => {
-  const { origin } = await openBuiltSitePage(t, 'phone-large-text-');
+  const { origin, page: first } = await openBuiltSitePage(t, 'phone-large-text-');
   const problems = await Promise.all(
     LOCALES.map(async (locale) => {
-      // A page behind another one waits a second for every frame on Linux, so each language has its own browser.
-      const browser = await launchTestBrowser();
-      t.after(() => browser.close());
-      const page = await browser.newPage();
+      // A context opens its own window: a tab behind another one can wait a second for every frame.
+      const context = await first.browser().createBrowserContext();
+      const page = await context.newPage();
       await restrictPageToOrigin(page, origin);
       await installPhoneText(page);
       const found: string[] = [];
