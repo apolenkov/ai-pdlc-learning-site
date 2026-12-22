@@ -89,7 +89,11 @@ function edition(value: unknown, name: string, voice: Voice): Edition {
   };
 }
 
-async function readFilm(root: string, manifest: string, guide?: VideoSpec): Promise<CourseFilm> {
+export async function readFilm(
+  root: string,
+  manifest: string,
+  guide?: VideoSpec,
+): Promise<CourseFilm> {
   const folder = dirname(manifest);
   const name = basename(folder);
   const data = record(
