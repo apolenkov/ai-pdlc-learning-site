@@ -1,19 +1,19 @@
 import assert from 'node:assert/strict';
 
-import { renderStrip, STEPS } from '../docs/pages/sdlc-development/route-strip/strip.ts';
-import { routeState } from '../docs/pages/sdlc-development/route-strip/model.ts';
-import { routeStepLabelFor } from '../docs/pages/sdlc-development/route-strip/locale.ts';
-import { findTranslation } from './i18n/core.ts';
-import { loadEnglishDictionary, translateHtml } from './i18n/html.ts';
-import { hebrewDictionary } from './i18n/hebrew/catalogs.ts';
-import { renderGuide } from './learner-guide-test-support.ts';
+import { renderStrip, STEPS } from '../../docs/pages/sdlc-development/route-strip/strip.ts';
+import { routeState } from '../../docs/pages/sdlc-development/route-strip/model.ts';
+import { routeStepLabelFor } from '../../docs/pages/sdlc-development/route-strip/locale.ts';
+import { findTranslation } from '../i18n/core.ts';
+import { loadEnglishDictionary, translateHtml } from '../i18n/html.ts';
+import { hebrewDictionary } from '../i18n/hebrew/catalogs.ts';
+import { renderGuide } from '../learner-guide-test-support.ts';
 import {
   assertClosedWorkedAnswer,
   fullPreBlocks,
   type GuideShape,
 } from './lesson-contract-common.ts';
-import { readPageSource } from './page-parts.ts';
-import { renderStageMaturityPages } from './stage-maturity-pages.ts';
+import { readPageSource } from '../page-parts.ts';
+import { renderStageMaturityPages } from '../stage-maturity-pages.ts';
 
 export { fullPreBlocks };
 

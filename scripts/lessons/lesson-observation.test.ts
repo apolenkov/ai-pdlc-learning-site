@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-import courseNames from '../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
-import { guideContent } from './guide-content.ts';
-import { loadEnglishDictionary } from './i18n/html.ts';
+import courseNames from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
+import { guideContent } from '../guide-content.ts';
+import { loadEnglishDictionary } from '../i18n/html.ts';
 import {
   checkLessonParts,
   exampleQuestion,
