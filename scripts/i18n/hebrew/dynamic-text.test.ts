@@ -3,8 +3,11 @@ import { test } from 'node:test';
 
 import { minutes } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import { renderReading } from '../../../docs/pages/sdlc-development/route-strip/reading-time.ts';
+import { renderFinale } from '../../../docs/pages/sdlc-development/route-strip/selfcheck.ts';
+import { STEPS } from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
 import { findTranslation } from '../core.ts';
 import { importRussianEdition } from '../edition/hooks.ts';
+import { htmlTokens } from '../../../docs/pages/sdlc-development/guides/renderer/html-text.ts';
 import { hebrewDictionary } from './catalogs.ts';
 import { hebrewDynamicText } from './dynamic-text.ts';
 
@@ -39,6 +42,32 @@ await test('labels put together in the browser have a Hebrew text', () => {
   for (const [label, expected] of Object.entries(labels))
     assert.equal(hebrewDynamicText(label, lookup), expected);
   assert.equal(hebrewDynamicText('Start: a title without a translation', lookup), undefined);
+});
+
+await test('the last card of the course and its messages have a Hebrew text', () => {
+  const page = hebrewDictionary('guides/d1-delivery.html', process.cwd());
+  const lookup = (phrase: string): string | undefined => findTranslation(phrase, page);
+  const every = new Set(STEPS.map(({ id }) => id));
+  const texts = [new Set<string>(), every].flatMap((done) => {
+    const html = renderFinale(STEPS, done, 3192);
+    const titles = [...html.matchAll(/ title="([^"]+)"/gu)].map(([, title]) => title!);
+    return [...htmlTokens(html).filter((token) => !token.startsWith('<')), ...titles];
+  });
+  const missing = texts.filter(
+    (text) =>
+      !['Git', 'SDD'].includes(text) &&
+      /[a-z]{2}/iu.test(text) &&
+      (lookup(text) ?? hebrewDynamicText(text, lookup)) === undefined,
+  );
+  assert.deepEqual([...new Set(missing)], []);
+  assert.match(
+    hebrewDynamicText(
+      'Step 1 · Requirements in Git: passed — the dot on the route is marked',
+      lookup,
+    ) ?? '',
+    /^[^a-z]*Git: הושלם — הנקודה במסלול סומנה$/u,
+  );
+  assert.notEqual(lookup('Reset all self-check progress in this browser?'), undefined);
 });
 
 await test('a step with two statuses has a Hebrew name and both statuses', () => {

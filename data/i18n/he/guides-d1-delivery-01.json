@@ -19,7 +19,6 @@
   "3. Verification": "3. בדיקה",
   "4. Human review": "4. בדיקה על ידי בני אדם",
   "5. MR and merge": "5. MR ואיחוד",
-  "7 steps and preparation: about 54 min of video from intent to code. The route line at the top counts only your path: branches without approval are not part of its minutes.": "7 שלבים והכנה: כ-54 דקות מהרעיון לקוד. המסלול המוצג למעלה מתייחס רק למסלול שלכם: ענפים שלא אושרו אינם נכללים במסלול הזה.",
   "7. Main spec": "7. מפרט עיקרי",
   ": the change, the planning SHA, the source and final service SHA; files and linked tasks; code, store, and in-browser scenario checks, and the planning check; review results for requirements and tasks, code, and scenarios; the allowed scope. If the store check was not run, state this explicitly.": ": שינוי, SHA של התכנון, ה-SHA המקורי והסופי של השירות; קבצים ומשימות קשורות; בדיקת הקוד, המאגר והתרחישים בדפדפן, בדיקת התכנון; תוצאות הערכת דרישות ומשימות, קוד ותרחישים; היקף שהתקבל. אם הבדיקה של המאגר לא בוצעה, ציינו זאת במפורש.",
   ": updated specs, removed active Changes, and new archive files. A regular": ": מפרטים מעודכנים, הסרת Changes פעילים, וקבצי ארכיון חדשים. סטנדרטי.",

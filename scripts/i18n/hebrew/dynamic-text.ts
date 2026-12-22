@@ -61,6 +61,16 @@ const PATTERNS: readonly Pattern[] = [
     hebrew: ([state = '', count = '', unit = '']) => minutes(state, count, unit),
   },
   {
+    source: /^(.*): passed — the dot on the route is marked$/u,
+    hebrew: ([label = ''], lookup) => `${lookup(label) ?? label}: הושלם — הנקודה במסלול סומנה`,
+  },
+  {
+    source:
+      /^(\d+) steps and preparation: ≈ (\d+) min of video from intent to code\. The route line at the top counts only your path: branches without approval are not part of its minutes\.$/u,
+    hebrew: ([steps = '', count = '']) =>
+      `${steps} שלבים והכנה: כ־${count} דקות של סרטונים, מהכוונה ועד הקוד. קו המסלול למעלה סופר רק את הדרך שלכם: ענפים שלא אושרו אינם נכללים בדקות.`,
+  },
+  {
     source: /^(.*) — (passed|you are here|self-check complete)$/u,
     hebrew: ([label = '', status = ''], lookup) =>
       // The label may end with a status of its own: a passed step with its self-check complete.

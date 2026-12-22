@@ -128,7 +128,8 @@ export const bindReset = (doc: Document): void => {
   };
   buttons.forEach((button) =>
     button.addEventListener('click', () => {
-      if (!confirm('Reset all self-check progress in this browser?')) return;
+      // The question stands in the page: the translator of the browser cannot reach a native dialog.
+      if (!confirm(button.dataset['label'])) return;
       resetChecked(safeStorage());
       dispatchEvent(new CustomEvent(UPDATE));
       // The button hides itself; keep keyboard focus on the map instead of losing it.
