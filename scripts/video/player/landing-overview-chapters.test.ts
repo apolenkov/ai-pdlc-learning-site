@@ -85,7 +85,7 @@ await test('overview: манифест sections пинует web v6 и master v5
     'master-пин совпадает с MEDIA.sha256 (рендер v5b 1080p)',
   );
   assert.equal(manifest['version'], sha256.slice(0, 12));
-  assert.equal(num(manifest, 'size'), 3395213);
+  assert.equal(num(manifest, 'size'), 3384185);
   assert.equal(num(master, 'size'), 18841011);
   assert.equal(manifest['url'], mediaUrl('landing-overview.mp4', sha256));
   // The 1080p master was lost before the Mac handover: its pin stays, the release URL is gone.

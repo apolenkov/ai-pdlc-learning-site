@@ -1,9 +1,9 @@
 {
   "file": "et-film-long-720p.mp4",
-  "sha256": "157a5019996d0bae471ebac8d36fcbda22357526a5f20c9243e3fae1405a4880",
-  "size": 8914933,
-  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/157a5019996d-et-film-long-720p.mp4",
-  "version": "157a5019996d",
+  "sha256": "8cf02aed2b1130c3d865cc962307b7ab0c96dbb9fa9e05399700609691cdde88",
+  "size": 8913735,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/8cf02aed2b11-et-film-long-720p.mp4",
+  "version": "8cf02aed2b11",
   "audio": "voice-only",
   "master": {
     "file": "et-film-long-1080p.mp4",
