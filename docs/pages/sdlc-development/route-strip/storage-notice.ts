@@ -3,7 +3,7 @@ import type { StoreFailure } from './progress.ts';
 
 const BLOCKED_MESSAGE =
   'Saving is unavailable in this browser. Progress and reading time last only on this page until you close it';
-const NEWER_MESSAGE = 'Your marks were saved by a newer version of the course. Reload the page';
+const NEWER_MESSAGE = 'Your progress was saved by a newer version of the course. Reload the page';
 
 export const storageNotice = (reason: StoreFailure | null): string | null =>
   reason === null ? null : reason === 'newer' ? NEWER_MESSAGE : BLOCKED_MESSAGE;
