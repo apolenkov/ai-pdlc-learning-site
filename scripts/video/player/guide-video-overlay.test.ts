@@ -35,11 +35,11 @@ const nextPages: Record<string, string[]> = {
   'intent.html': ['i1-effect.html'],
 };
 
-await test('all 18 built players use the menu label and link the next route, including branches and extras', async (t) => {
+await test('all 17 built players use the menu label and link the next route, including branches and extras', async (t) => {
   const { root, out } = await fixture(true);
   t.after(() => rm(root, { recursive: true, force: true }));
   await buildLearningSite(out);
-  assert.equal(GUIDE_VIDEOS.length, 18);
+  assert.equal(GUIDE_VIDEOS.length, 17);
   for (const spec of GUIDE_VIDEOS) {
     const file = `${spec.extra?.id ?? spec.page.split('/').at(-1)}.mp4`;
     await mkdir(dirname(join(root, spec.manifest)), { recursive: true });

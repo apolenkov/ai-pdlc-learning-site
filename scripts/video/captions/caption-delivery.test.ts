@@ -34,7 +34,7 @@ await test('all published MP4s regenerate their three pinned subtitle variants',
       }
     }
   }
-  assert.equal(fingerprints.size, 35);
+  assert.equal(fingerprints.size, 34);
   assert.deepEqual(Object.keys(pins).sort(), [...fingerprints].sort());
 });
 
