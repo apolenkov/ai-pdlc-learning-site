@@ -41,6 +41,13 @@
   :root :is(.route-card, .team-practice, .maturity-levels__head) :is(h2, h3) + p,
   :root :is(.route-card, .team-practice) p + p { margin-top: 14px; }
   :root .hero h1 + p { margin-top: 20px; }
+  /* Blocks that stood close together: a font with a tall line would touch the next one. */
+  :root .card > .lesson-outcome, :root .calculator-page .result-kicker { margin-bottom: 10px; }
+  :root .course-figure__sequence li > span, :root .sdlc-overview__current > span { margin-top: 6px; }
+  :root :is(.course-surface, .comparison) :is(ul, ol) > li + li { margin-top: 10px; }
+  :root .resource-card__request > .resource-steps + p { margin-top: 12px; }
+  :root .route-outcome h2 + p { margin-top: 12px; }
+  :root .calculator-page :is(.result, .rule-card, .readiness-card) h2 { margin-bottom: 12px; }
   :root .intro--intent h1 { line-height: 1.2; }
   :root .intro--intent h1 + p { margin-top: 22px; }
   :root .slide h3 { margin-bottom: 14px; }
