@@ -27,7 +27,7 @@ export const assertMapSteps = (html: string, names: CourseNames, expected: reado
   for (const id of expected) {
     assert.deepEqual(
       steps.find(([code]) => code === codeOf(names, id)),
-      [codeOf(names, id), pageOf(names, id), names.guides[id]!.title],
+      [codeOf(names, id), pageOf(names, id), names.guides[id]!.title.replaceAll('<wbr>', '')],
     );
   }
 };

@@ -124,7 +124,7 @@ await test('COURSE_NAV picks the row and refuses an unknown one', () => {
 });
 
 await test('Escape closes the phone menu and returns focus to the Menu button', () => {
-  const state = { removed: '', focused: false };
+  const state = { focused: false };
   const navAttributes = new Map<string, string>([['data-expanded', 'true']]);
   const buttonAttributes = new Map<string, string>([['aria-expanded', 'true']]);
   const button = {
@@ -138,21 +138,11 @@ await test('Escape closes the phone menu and returns focus to the Menu button', 
     setAttribute: (name: string, value: string) => navAttributes.set(name, value),
     querySelector: (selector: string) => (selector === '.site-nav-more' ? button : null),
   };
-  const document = {
-    documentElement: {
-      style: {
-        removeProperty: (name: string) => {
-          state.removed = name;
-        },
-      },
-    },
-  };
-  const context = createContext({ event: { key: 'Escape' }, document, nav });
+  const context = createContext({ event: { key: 'Escape' }, nav });
   runInContext(`(function(){${NAV_ESCAPE_HANDLER}}).call(nav)`, context);
   assert.equal(navAttributes.get('data-expanded'), 'false');
   assert.equal(buttonAttributes.get('aria-expanded'), 'false');
   assert.equal(state.focused, true);
-  assert.equal(state.removed, '--site-nav-reserve');
 });
 
 await test('a built public page turns into the same page written for the nested row', () => {

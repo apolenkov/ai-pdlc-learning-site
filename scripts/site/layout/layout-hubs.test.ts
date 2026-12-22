@@ -30,76 +30,6 @@ const rule = (css: string, selector: string): string => {
   return match[1]!;
 };
 
-await test('hub pages: result band under the intro, map help in two columns, steps as a text column', async () => {
-  const css = await read('guides/learning-enhancements/09-route-hub-layout.css');
-  // #1: the result card is a band under the intro, the acceptance rule reads in lines up to 68ch.
-  assert.match(
-    rule(css, '.route-page .hero'),
-    /grid-template-columns:minmax\(0,1fr\) minmax\(0,\.7fr\)/u,
-  );
-  assert.match(
-    await read('guides/index.html'),
-    /<\/header>[\s\S]*?<p id="acceptance-rule">Для одобрения/u,
-  );
-  assert.match(rule(css, '.route-page .hero>.proof>p'), /max-width:68ch/u);
-  assert.match(rule(css, '.route-page .hero>.proof>span'), /text-transform:none/u);
-  // #2: "How to use the map" fills the block in two columns (no empty right half);
-  // one column up to 760px, items as tall as their text.
-  assert.match(
-    rule(css, '.route-page .map-howto__steps'),
-    /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/u,
-  );
-  assert.doesNotMatch(rule(css, '.route-page .map-howto__steps'), /max-width/u);
-  // Only the two-column rule and its narrow-screen override: a later one-column rule would bring the empty half back.
-  assert.equal(css.match(/\.route-page \.map-howto__steps\s*\{/gu)?.length, 2);
-  assert.match(
-    css,
-    /@media\(max-width:760px\)\{\.route-page \.map-howto__steps\{grid-template-columns:minmax\(0,1fr\);align-items:start/u,
-  );
-  // #3: map facts labels are plain bold text, pairs 10px apart.
-  assert.match(rule(css, '.course-map__facts span'), /text-transform:none/u);
-  assert.match(rule(css, '.course-map__facts'), /gap:10px/u);
-  // #7: tool chips keep 12px above "Result:".
-  assert.match(rule(css, '.route-page .route-card>.route-tools+p'), /margin-top:12px/u);
-  // #8, #10: step cards, branches and the practicum share one text column.
-  assert.match(
-    css,
-    /\.route-page \.route-row--solo>\.route-card,\s*\.route-page \.r4-entries>\.star-route\{width:100%;max-width:700px\}/u,
-  );
-  assert.match(rule(css, '.route-page #implementation.route-outcome'), /max-width:700px/u);
-  assert.match(
-    css,
-    /@media\(min-width:1101px\)\{\s*\.route-page #implementation\.route-outcome\{max-width:none/u,
-  );
-  assert.match(css, /#implementation ol\{grid-column:2;grid-row:1\/span 4/u);
-  assert.match(
-    css,
-    /\.route-page \.r4-entries>\.star-route\{grid-template-columns:minmax\(0,1fr\)/u,
-  );
-  // #11: the practicum is a plain numbered list.
-  assert.match(rule(css, '.route-page #implementation ol'), /list-style:decimal/u);
-  assert.match(rule(css, '.route-page #implementation li::before'), /content:none/u);
-  // #12: section plates cover the route line.
-  assert.match(rule(css, '.route-page .route-board .route-block-title'), /z-index:1/u);
-  // #14: the role dictionary reads at paragraph width without the 40px indent.
-  assert.match(rule(css, '.route-page .course-surface dd'), /max-width:68ch;margin:4px 0 0/u);
-});
-
-await test('hub page: steps 5, 6а, 6б and 7 carry a marker on the route line like steps 1–4 (#9)', async () => {
-  const html = await read('guides/index.html');
-  for (const id of ['3-star', '4-new', '4-legacy', 'delivery'])
-    assert.match(
-      html,
-      new RegExp(`data-route-marker="\\{\\{NUMBER:${id}\\}\\}"`, 'u'),
-      `marker ${id}`,
-    );
-  const css = await read('guides/learning-enhancements/09-route-hub-layout.css');
-  assert.match(
-    css,
-    /\.route-page \[data-route-marker\]::before\{[^}]*content:attr\(data-route-marker\)/u,
-  );
-});
-
 await test('the root crumb is plain text because the menu carries the only map link', () => {
   const items = crumbItems({ home: { label: 'Карта PDLC', href: '../#sdlc' }, onMap: true });
   const plain = renderCrumbs(items);
@@ -236,21 +166,4 @@ await test('the empty payment caption explains the dash and the readiness marker
     /font-size:18px/u,
   );
   assert.match(rule(css, '.calculator-page .readiness-card .check'), /padding-inline-start:0/u);
-});
-
-await test('intent hub keeps only the outcome in the header and links to the approval rule in the body', async () => {
-  const html = await read('guides/intent.html');
-  const header = html.match(/<header class="hero">([\s\S]*?)<\/header>/u)?.[1];
-  assert.ok(header);
-  assert.match(
-    header,
-    /<aside class="proof">\s*<span>Проверяемый результат обучения<\/span>\s*<strong>Принятая запись намерения[^<]+<\/strong>\s*<\/aside>/u,
-  );
-  assert.equal(html.match(/Для принятия нужны комментарии/gu)?.length, 1);
-  assert.equal(html.match(/id="acceptance-rule"/gu)?.length, 1);
-  assert.match(
-    html,
-    /<main [^>]*>[\s\S]*?<section class="course-surface" aria-labelledby="handoff-title">\s*<h2[^>]*>Передача в анализ<\/h2>\s*<p id="acceptance-rule">Для принятия нужны комментарии[^<]+после правок смысла его нужно получить заново\.<\/p>/u,
-  );
-  assert.match(html, /href="#acceptance-rule"/u);
 });

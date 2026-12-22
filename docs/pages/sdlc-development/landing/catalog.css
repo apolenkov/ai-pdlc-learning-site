@@ -1,123 +1,242 @@
 @layer landing {
-:root {
-  color-scheme: light;
-  --catalog-paper: var(--site-nav-veil);
-  --catalog-surface: var(--site-nav-bg);
-  --catalog-ink: var(--site-nav-ink);
-  --catalog-muted: var(--site-nav-muted);
-  --catalog-line: var(--site-nav-line);
-  --catalog-route: var(--course-poster-route);
-  --catalog-mint: var(--course-poster-mint);
-  --catalog-gold: var(--course-poster-gold);
-  --catalog-green: var(--site-nav-accent);
-  --catalog-green-soft: var(--site-nav-accent-soft);
-  --catalog-blue: var(--site-nav-focus);
-  --catalog-blue-soft: var(--course-blue-soft);
-  --catalog-shadow: 0 10px 32px var(--course-shade-ink-8);
-  --catalog-shadow-small: 0 10px 24px var(--course-shade-ink-8);
-  font-family:
-    Inter,
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    sans-serif;
-}
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-/* Direct catalog anchors are URL state, not an animated carousel. Native
-   smooth scrolling races the fixed-frame state on an initial #fragment
-   load, briefly leaving the previous area active. Keep the jump atomic so
-   a bookmarked section and its highlighted global destination agree. */
-html {
-  scroll-behavior: auto;
-}
-body {
-  min-width: 320px;
-  margin: 0;
-  background: var(--catalog-paper);
-  color: var(--catalog-ink);
-  line-height: 1.5;
-}
-a {
-  color: inherit;
-  touch-action: manipulation;
-}
-a:focus-visible,
-button:focus-visible {
-  outline: 3px solid var(--catalog-blue);
-  outline-offset: 4px;
-}
-[id] {
-  scroll-margin-top: 28px;
-}
-/* SHELL-UNIFY: the shell width is the shared contract in site-nav.css. */
-.catalog-main {
-  width: min(var(--site-shell-max), calc(100% - 2 * var(--site-page-gutter)));
-  margin-inline: auto;
-  padding-block: calc(var(--site-nav-reserve) + 4px) 76px;
-}
-.catalog-hero {
-  padding: 24px;
-  border: 1px solid var(--catalog-line);
-  border-radius: 12px;
-  background: var(--catalog-surface);
-  box-shadow: var(--catalog-shadow);
-}
-.catalog-hero:has(> .hero-media) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
-}
-@media (min-width: 1121px) {
-  .catalog-hero:has(> .hero-media) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
+  /* The home page is a sheet with a dark poster: see DESIGN.md. */
+  :root {
+    color-scheme: light;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body.catalog-page {
+    min-width: 320px;
+    margin: 0;
+    background: var(--course-paper-1);
+    color: var(--course-ink-strong);
+    font-family: var(--course-font-body);
+    font-size: var(--course-text-body);
+    font-weight: 400;
+    line-height: 1.625;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  ul,
+  ol,
+  dl,
+  dd,
+  figure {
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    font-weight: 700;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+  }
+
+  a {
+    color: var(--course-green);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+
+  a:hover {
+    color: var(--course-green-deep);
+    text-decoration-thickness: 2px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--course-blue);
+    outline-offset: 2px;
+    border-radius: var(--course-radius-xs);
+  }
+
+  .poster :focus-visible {
+    outline-color: var(--course-poster-gold);
+  }
+
+  ::selection {
+    background: var(--course-green-soft);
+    color: var(--course-ink-strong);
+  }
+
+  .poster ::selection {
+    background: var(--course-poster-gold);
+    color: var(--course-poster-route);
+  }
+
+  .catalog-main {
+    display: block;
+  }
+
+  .landing-shell {
+    width: min(1376px, calc(100% - (2 * var(--course-page-gutter))));
+    margin-inline: auto;
+  }
+
+  .poster {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--course-poster-route);
+    color: var(--course-poster-paper);
+  }
+
+  .poster::before {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    background: var(--course-poster-mint);
+    opacity: 0.3;
+    -webkit-mask: url('./atmosphere-contours.svg') center / cover no-repeat;
+    mask: url('./atmosphere-contours.svg') center / cover no-repeat;
+    content: '';
+    pointer-events: none;
+  }
+
+  /* The lines are weaker under the text. */
+  .poster::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--course-poster-route) 75%, transparent),
+      transparent 60%
+    );
+    content: '';
+    pointer-events: none;
+  }
+
+  [dir='rtl'] .poster::before,
+  [dir='rtl'] .poster::after {
+    transform: scaleX(-1);
+  }
+
+  .poster__in {
+    width: min(1376px, calc(100% - (2 * var(--course-page-gutter))));
+    margin-inline: auto;
+    padding-block-start: 32px;
+    padding-block-end: 48px;
+  }
+
+  .poster h1 {
+    max-width: 860px;
+    font-family: var(--course-font-body);
+    font-size: var(--course-text-h1-s);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .poster .catalog-lede {
+    max-width: var(--course-measure);
+    margin-block-start: 16px;
+    font-size: var(--course-text-lead);
+    font-weight: 400;
+    line-height: 1.5556;
+  }
+
+  .poster .catalog-lede + .catalog-lede {
+    margin-block-start: 8px;
+  }
+
+  .poster__actions {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    gap: 16px 24px;
+    margin-block-start: 24px;
+  }
+
+  .poster__actions .catalog-lede {
+    max-width: 520px;
+    margin-block-start: 0;
+    color: var(--course-poster-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .poster__arrow {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  [dir='rtl'] .poster__arrow {
+    transform: scaleX(-1);
+  }
+
+  :lang(he) :is(h1, h2, h3) {
+    letter-spacing: 0;
+  }
+
+  /* The landing film keeps its slot after the poster until its own task lands. */
+  .catalog-main > .hero-media {
+    width: min(1376px, calc(100% - (2 * var(--course-page-gutter))));
+    margin-block-start: 24px;
+    margin-inline: auto;
+  }
+
+  .hero-media label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-block-end: 8px;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .hero-media video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--course-line);
+    border-radius: var(--course-radius-sm);
+    background: var(--course-paper-0);
+  }
+
+  .hero-media figcaption {
+    margin-block-start: 8px;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
   }
 }
-.hero-media {
-  margin: 0;
-}
-.hero-media video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  border: 1px solid var(--catalog-line);
-  border-radius: 12px;
-  background: var(--catalog-paper);
-  box-shadow: var(--catalog-shadow-small);
-}
-.hero-media figcaption {
-  margin-top: 8px;
-  color: var(--catalog-muted);
-  font-size: 0.875rem;
-}
-.catalog-hero__text {
-  max-width: 1060px;
-}
-.catalog-hero h1 {
-  font-size: clamp(2.25rem, 3.9vw, 3.6rem);
-}
-h1 {
-  max-width: var(--site-shell-max, 1408px);
-  margin: 0;
-  font-size: clamp(2.5rem, 5.2vw, 5rem);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-}
-.catalog-lede {
-  max-width: 770px;
-  margin: 18px 0 0;
-  color: var(--catalog-muted);
-  font-size: 1.07rem;
-}
-.catalog-hero__text .catalog-lede + .catalog-lede {
-  margin-top: 8px;
-}
+
+@layer overrides {
+  /* The poster keeps its own contours; the page below is a plain sheet. */
+  html[data-atmos]:has(body.catalog-page) {
+    --course-page-bg: var(--course-paper-1);
+    background: var(--course-paper-1);
+  }
+
+  html[data-atmos]:has(body.catalog-page) body::before,
+  html[data-atmos]:has(body.catalog-page) body::after {
+    display: none;
+  }
 }
