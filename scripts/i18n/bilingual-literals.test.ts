@@ -14,6 +14,7 @@ import {
   type LiteralMismatch,
   type LiteralNode,
 } from './bilingual-literals.ts';
+import { isRussianCode } from './russian-catalog-test-support.ts';
 const guideRoot = resolve(process.cwd(), 'docs/pages/sdlc-development/guides');
 const templatePre = (...ids: number[]) => new Map(ids.map((i) => [i, 'template' as const]));
 const translatedTemplatePreAllowlist = new Map<string, ReadonlyMap<number, 'template' | 'prompt'>>([
@@ -141,6 +142,8 @@ const exampleTextByRoute = new Map<string, ReadonlySet<number>>([
   ['guides/p2-git.html', setOf(2)],
   ['guides/i1-effect.html', setOf(0, 1)],
   ['guides/s2-review.html', setOf(23, 24, 54)],
+  ['guides/examples/intent-markdown/intent.html', setOf(0, 1)],
+  ['guides/examples/legacy-calculator/baseline-current-state.html', setOf(0)],
 ]);
 
 const markAllowedPreNodes = (
@@ -257,6 +260,7 @@ await test('authored English Markdown preserves source code and artifact identif
         ? 'guides/p4-metarepository.html'
         : sourcePath.replace(/^examples\//u, 'guides/examples/').replace(/\.md$/u, '.html');
     const allowedPreText = translatedTemplatePreAllowlist.get(route);
+    const exampleText = exampleTextByRoute.get(route);
     const markdownLiteralMismatches = compareLiteralNodes(
       allowedPreText
         ? markAllowedPreNodes(extractMarkdownLiteralRuns(english), allowedPreText)
@@ -264,7 +268,11 @@ await test('authored English Markdown preserves source code and artifact identif
       allowedPreText
         ? markAllowedPreNodes(extractMarkdownLiteralRuns(russian), allowedPreText)
         : extractMarkdownLiteralRuns(russian),
-      allowedPreText ? { allowedPreText } : undefined,
+      {
+        isTranslation: isRussianCode,
+        ...(allowedPreText && { allowedPreText }),
+        ...(exampleText && { exampleText }),
+      },
     );
     assert.deepEqual(
       markdownLiteralMismatches,
@@ -466,6 +474,7 @@ await test('the built DOM preserves code and pre text across all 48 EN/RU route 
     const exampleText = exampleTextByRoute.get(route);
     const mismatches = compareLiteralNodes(localeNodes[0]!, localeNodes[1]!, {
       rejectUnexpectedMarkers: true,
+      isTranslation: isRussianCode,
       ...(allowedPreText && { allowedPreText }),
       ...(allowedInlinePromptText && { allowedInlinePromptText }),
       ...(exampleText && { exampleText }),

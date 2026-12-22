@@ -136,5 +136,12 @@
   "a testable example: data, action, expected result": "проверяемый пример: данные, действие, ожидаемый результат",
   "Form check": "Проверка формы",
   "a check of document structure with OpenSpec tools; review checks the meaning against the": "проверка структуры документов средствами OpenSpec; смысл проверяет ревью по",
-  "acceptance rule": "правилу приёмки"
+  "acceptance rule": "правилу приёмки",
+  "openspec/specs/<component>/spec.md": "openspec/specs/<компонент>/spec.md",
+  "openspec/changes/archive/<date>-baseline-current-state/": "openspec/changes/archive/<дата>-baseline-current-state/",
+  "openspec archive <change name>": "openspec archive <имя изменения>",
+  "openspec/specs/<capability>/spec.md": "openspec/specs/<возможность>/spec.md",
+  "openspec/changes/archive/<date>-<name>/": "openspec/changes/archive/<дата>-<имя>/",
+  "intents/name.md": "intents/имя.md",
+  "Initiator: …": "Инициатор: …"
 }

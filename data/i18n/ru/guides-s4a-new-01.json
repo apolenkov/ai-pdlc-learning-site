@@ -79,5 +79,7 @@
   "contains only ADDED requirements. In": "содержит только ADDED-требования. В",
   "implementation tasks are open.": "задачи реализации открыты.",
   "is not needed: there is no integration with an external system and no other triggers or dispute, so no architect is required. In course step 5, there is such a trigger — the bank's system.": "не нужен: связи с внешней системой нет, других признаков и спора нет — архитектор не требуется. На шаге 5 курса такой признак есть — система банка.",
-  "Product owner's intent · intent-0-monthly-payment.md": "Замысел владельца продукта · intent-0-monthly-payment.md"
+  "Product owner's intent · intent-0-monthly-payment.md": "Замысел владельца продукта · intent-0-monthly-payment.md",
+  "docs: describe the first payment calculation": "docs: описать первый расчёт платежа",
+  "git commit -m \"docs: describe the first payment calculation\"": "git commit -m \"docs: описать первый расчёт платежа\""
 }

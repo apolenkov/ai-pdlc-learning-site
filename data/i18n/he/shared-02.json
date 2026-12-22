@@ -14,7 +14,7 @@
   "Start the server. In the terminal:": "הפעילו את השרת. בטרמינל:",
   "Why": "למה",
   "Why we are changing the process": "למה משנים את התהליך",
-  "Why Change the Process and How Analysis Works": "למה משנים את התהליך ואיך מנתחים דרישות",
+  "Why change the process and how analysis works": "למה משנים את התהליך ואיך מנתחים דרישות",
   "Why we are changing the process and how analysis works": "למה משנים את התהליך ואיך מנתחים דרישות",
   "Why this matters": "למה זה נחוץ",
   "Why:": "למה:",
@@ -143,7 +143,7 @@
   "Analysis handoff": "העברת התיעוד לניתוח",
   "Cross review": "בדיקה צולבת",
   "Moving between guides": "מעבר בין הוראות",
-  "The Factory: A Possible Future": "מבט קדימה: המפעל",
+  "The Factory: a possible future": "מבט קדימה: המפעל",
   "Outlook: the factory": "מבט קדימה: המפעל",
   "Change Plan": "תוכנית שינויים",
   "Change plan": "תוכנית שינויים",
@@ -163,9 +163,8 @@
   "Preparation · Markdown, Git, and GitLab": "הכנה · Markdown, Git, GitLab",
   "Preparation · Markdown, Git, GitLab": "הכנה · Markdown, Git, GitLab",
   "Preparation · SDD and OpenSpec": "הכנה · SDD ו־OpenSpec",
-  "Preparation · Why Change the Process": "הכנה · למה משנים את התהליך",
+  "Preparation · Why change the process": "הכנה · למה משנים את התהליך",
   "Preparation · Why we are changing the process": "הכנה · למה משנים את התהליך",
-  "Preparation · Product Metarepository": "הכנה · מאגר־על",
   "Preparation · Product metarepository": "הכנה · מאגר־על",
   "Developer preparation": "הכנה של המפתח",
   "Preparation — course map": "הכנה – מפת הלימוד",
@@ -205,5 +204,6 @@
   "An accepted OpenSpec change, ready to be used in product context": "השינוי שהתקבל ב-OpenSpec, מוכן לפעולה בהקשר של המוצר",
   "An accepted change in the product metarepository": "השינוי שהתקבל במאגר המרכזי של המוצר",
   "An accepted intent.md with a revision and a record of the handoff to analysis": "קובץ intent.md עם תיקון ורישום העברת התיק לניתוח",
-  "Problem": "בעיה"
+  "Problem": "בעיה",
+  "Product metarepository": "מאגר־העל של המוצר"
 }

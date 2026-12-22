@@ -76,5 +76,6 @@
   "The deletion is prepared for Commit; the original version remains in the accepted step 2 branch and in Git history.": "Удаление подготовлено к Commit; исходная версия остаётся в принятой ветке шага 2 и истории Git.",
   "After deleting the file, repeat the check before committing. In the terminal:": "После удаления файла повторите проверку перед коммитом. В терминале:",
   "Verify the migration and delete specification.md": "Проверьте перенос и удалите specification.md",
-  "Choose UI or terminal for each action.": "Выберите UI или терминал для каждого действия."
+  "Choose UI or terminal for each action.": "Выберите UI или терминал для каждого действия.",
+  "docs: describe reset and the term in years": "docs: описать сброс и срок в годах"
 }

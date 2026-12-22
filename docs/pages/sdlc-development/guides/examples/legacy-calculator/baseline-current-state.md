@@ -81,252 +81,251 @@ Preview after archiving: requirements by component are below. These files are no
 This is the result of a future archive; for now, the requirements are in the change `baseline-current-state`. Shown separately at the bottom: the open question from `proposal.md`.
 
 ```markdown
-# Предпросмотр: главная спецификация после архива изменения `baseline-current-state`
+# Preview: main specification after the `baseline-current-state` change is archived
 
-> Учебный пример, все имена и даты вымышлены.
-> Так будет выглядеть главная спецификация после архива изменения
-> `baseline-current-state`. Ученик пишет ADDED-требования в файле разницы изменения
-> (`openspec/changes/baseline-current-state/specs/<компонент>/spec.md`), а не здесь:
-> этот файл показывает, что из них получится на этапе разработки. Главную
-> спецификацию руками не правят — её обновляет OpenSpec при архиве изменения.
-> Ниже только текущее состояние продукта: ни желаемого, ни планов в требованиях нет.
+> Learning example. All people and dates are fictional.
+> This is how the main specification will look after the `baseline-current-state` change
+> is archived. The learner writes ADDED requirements in the delta file of the change
+> (`openspec/changes/baseline-current-state/specs/<component>/spec.md`), not here:
+> this file shows what they become at the development stage. The main specification
+> is not edited by hand: OpenSpec updates it when the change is archived.
+> It holds only the current state of the product: no wishes and no plans.
 
-<!-- файл: openspec/specs/payment-calculation/spec.md -->
+<!-- file: openspec/specs/payment-calculation/spec.md -->
 
 # payment-calculation Specification
 
 ## Purpose
 
-Описывает, как кредитный калькулятор считает ежемесячный платёж: аннуитетная формула
-при положительной ставке, деление суммы на срок при ставке 0%, расчёт на устройстве
-клиента без сохранения данных.
+Describes how the credit calculator computes the monthly payment: the annuity formula
+for a positive rate, the amount divided by the term at a rate of 0%, and calculation on
+the customer's device without saving data.
 
 ## Requirements
 
-### Requirement: Аннуитетный платёж при положительной ставке
+### Requirement: Annuity payment at a positive rate
 
-При положительной ставке годовых калькулятор SHALL считать ежемесячный платёж по
-аннуитетной формуле от суммы кредита, годовой ставки и срока в месяцах.
+At a positive annual rate, the calculator SHALL compute the monthly payment with the
+annuity formula from the loan amount, the annual rate, and the term in months.
 
-#### Scenario: Расчёт с обычной ставкой
+#### Scenario: Calculation at a usual rate
 
-- **GIVEN** сумма 3 000 000 ₽, ставка 16% годовых, срок 240 месяцев
-- **WHEN** нажали «Рассчитать»
-- **THEN** на экране платёж 41 738 ₽
+- **GIVEN** the amount is 3,000,000 ₽, the annual rate is 16%, the term is 240 months
+- **WHEN** the user clicks “Calculate”
+- **THEN** the screen shows a payment of 41,738 ₽
 
-### Requirement: Нулевая ставка
+### Requirement: Zero rate
 
-При ставке 0% годовых платёж SHALL быть равен сумме кредита, делённой на срок в
-месяцах.
+At an annual rate of 0%, the payment SHALL equal the loan amount divided by the term in
+months.
 
-#### Scenario: Расчёт без процентов
+#### Scenario: Calculation without interest
 
-- **GIVEN** сумма 120 000 ₽, ставка 0% годовых, срок 12 месяцев
-- **WHEN** нажали «Рассчитать»
-- **THEN** на экране платёж 10 000 ₽
+- **GIVEN** the amount is 120,000 ₽, the annual rate is 0%, the term is 12 months
+- **WHEN** the user clicks “Calculate”
+- **THEN** the screen shows a payment of 10,000 ₽
 
-### Requirement: Расчёт на устройстве клиента
+### Requirement: Calculation on the customer's device
 
-Расчёт SHALL выполняться в браузере клиента; введённые значения и результаты SHALL
-NOT сохраняться и SHALL NOT отправляться куда-либо.
+The calculation SHALL run in the customer's browser; the entered values and the results
+SHALL NOT be saved and SHALL NOT be sent anywhere.
 
-#### Scenario: Расчёт не сохраняется
+#### Scenario: The calculation is not saved
 
-- **GIVEN** клиент рассчитал платёж по своим значениям
-- **WHEN** он закрывает и заново открывает страницу калькулятора
-- **THEN** сохранённых расчётов нет: в полях начальные значения, результат «—»
+- **GIVEN** the customer has calculated a payment for their own values
+- **WHEN** they close the calculator page and open it again
+- **THEN** there are no saved calculations: the fields hold the initial values, the result is “—”
 
-### Requirement: Один результат — ежемесячный платёж
+### Requirement: One result — the monthly payment
 
-Калькулятор SHALL показывать один результат — ежемесячный платёж; общая сумма выплат,
-переплата и график платежей SHALL NOT показываться.
+The calculator SHALL show one result, the monthly payment; the total paid, the
+overpayment, and the payment schedule SHALL NOT be shown.
 
-#### Scenario: Что видно после расчёта
+#### Scenario: What is visible after the calculation
 
-- **GIVEN** сумма 3 000 000 ₽, ставка 16% годовых, срок 240 месяцев
-- **WHEN** нажали «Рассчитать»
-- **THEN** на экране одна строка результата с платежом 41 738 ₽; общей суммы выплат и
-  переплаты нет
+- **GIVEN** the amount is 3,000,000 ₽, the annual rate is 16%, the term is 240 months
+- **WHEN** the user clicks “Calculate”
+- **THEN** the screen shows one result line with a payment of 41,738 ₽; there is no total
+  paid and no overpayment
 
-<!-- файл: openspec/specs/input-validation/spec.md -->
+<!-- file: openspec/specs/input-validation/spec.md -->
 
 # input-validation Specification
 
 ## Purpose
 
-Описывает, какие значения принимает калькулятор и что происходит при недопустимом
-вводе. В текущем состоянии при ошибке появляется общее сообщение, но прежний
-результат остаётся на экране — известный дефект текущего состояния; исправление —
-отдельное изменение (замысел 1).
+Describes which values the calculator accepts and what happens on invalid input. In the
+current state, an error brings up a generic message, but the previous result stays on
+the screen. This is a known defect of the current state; the fix is a separate change
+(intent 1).
 
 ## Requirements
 
-### Requirement: Сумма без ограничений
+### Requirement: Unlimited amount
 
-Сумма кредита SHALL приниматься как положительное число; минимальная и максимальная
-сумма SHALL NOT проверяться.
+The loan amount SHALL be accepted as a positive number; the minimum and maximum amount
+SHALL NOT be checked.
 
-#### Scenario: Маленькая сумма
+#### Scenario: Small amount
 
-- **GIVEN** сумма 500 ₽, ставка 0%, срок 10 месяцев
-- **WHEN** нажали «Рассчитать»
-- **THEN** на экране платёж 50 ₽, сообщения об ошибке нет
+- **GIVEN** the amount is 500 ₽, the rate is 0%, the term is 10 months
+- **WHEN** the user clicks “Calculate”
+- **THEN** the screen shows a payment of 50 ₽ and no error message
 
-#### Scenario: Большая сумма
+#### Scenario: Large amount
 
-- **GIVEN** сумма 5 000 000 000 ₽, ставка 0%, срок 100 месяцев
-- **WHEN** нажали «Рассчитать»
-- **THEN** на экране платёж 50 000 000 ₽, сообщения об ошибке нет
+- **GIVEN** the amount is 5,000,000,000 ₽, the rate is 0%, the term is 100 months
+- **WHEN** the user clicks “Calculate”
+- **THEN** the screen shows a payment of 50,000,000 ₽ and no error message
 
-### Requirement: Допустимый срок
+### Requirement: Valid term
 
-Срок SHALL быть целым числом месяцев не меньше 1; верхней границы срока SHALL NOT
-быть.
+The term SHALL be a whole number of months, at least 1; there SHALL NOT be an upper limit
+for the term.
 
-#### Scenario: Минимальный срок
+#### Scenario: Minimum term
 
-- **GIVEN** сумма 120 000 ₽, ставка 0%, срок 1 месяц
-- **WHEN** нажали «Рассчитать»
-- **THEN** на экране платёж 120 000 ₽, сообщения об ошибке нет
+- **GIVEN** the amount is 120,000 ₽, the rate is 0%, the term is 1 month
+- **WHEN** the user clicks “Calculate”
+- **THEN** the screen shows a payment of 120,000 ₽ and no error message
 
-#### Scenario: Большой срок
+#### Scenario: Long term
 
-- **GIVEN** сумма 120 000 ₽, ставка 0%, срок 361 месяц
-- **WHEN** нажали «Рассчитать»
-- **THEN** на экране платёж 332 ₽, сообщения об ошибке нет
+- **GIVEN** the amount is 120,000 ₽, the rate is 0%, the term is 361 months
+- **WHEN** the user clicks “Calculate”
+- **THEN** the screen shows a payment of 332 ₽ and no error message
 
-### Requirement: Недопустимое значение
+### Requirement: Invalid value
 
-Дробный срок, отрицательная ставка, ставка больше 100% или пустая сумма SHALL
-отклоняться: появляется общее сообщение «Проверьте введённые значения», прежний
-результат остаётся на экране. Сообщение SHALL NOT называть поле, которое нужно
-исправить.
+A fractional term, a negative rate, a rate above 100%, or an empty amount SHALL be
+rejected: the generic message “Check the entered values” appears, and the previous
+result stays on the screen. The message SHALL NOT name the field that needs
+correction.
 
-#### Scenario: Дробный срок
+#### Scenario: Fractional term
 
-- **GIVEN** на экране платёж 10 000 ₽, срок заменён на 1,5
-- **WHEN** нажали «Рассчитать»
-- **THEN** появляется сообщение «Проверьте введённые значения», на экране остаётся
-  платёж 10 000 ₽, нового расчёта нет
+- **GIVEN** the screen shows a payment of 10,000 ₽, the term is replaced with 1.5
+- **WHEN** the user clicks “Calculate”
+- **THEN** the message “Check the entered values” appears, the screen keeps the
+  payment of 10,000 ₽, and there is no new calculation
 
-#### Scenario: Отрицательная ставка
+#### Scenario: Negative rate
 
-- **GIVEN** на экране платёж 10 000 ₽, в поле ставки введено −5
-- **WHEN** нажали «Рассчитать»
-- **THEN** появляется сообщение «Проверьте введённые значения», на экране остаётся
-  платёж 10 000 ₽
+- **GIVEN** the screen shows a payment of 10,000 ₽, −5 is entered in the rate field
+- **WHEN** the user clicks “Calculate”
+- **THEN** the message “Check the entered values” appears, the screen keeps the
+  payment of 10,000 ₽
 
-#### Scenario: Ставка больше 100
+#### Scenario: Rate above 100
 
-- **GIVEN** на экране платёж 10 000 ₽, в поле ставки введено 101
-- **WHEN** нажали «Рассчитать»
-- **THEN** появляется сообщение «Проверьте введённые значения», на экране остаётся
-  платёж 10 000 ₽
+- **GIVEN** the screen shows a payment of 10,000 ₽, 101 is entered in the rate field
+- **WHEN** the user clicks “Calculate”
+- **THEN** the message “Check the entered values” appears, the screen keeps the
+  payment of 10,000 ₽
 
-#### Scenario: Пустая сумма
+#### Scenario: Empty amount
 
-- **GIVEN** на экране платёж 10 000 ₽, поле суммы очищено
-- **WHEN** нажали «Рассчитать»
-- **THEN** появляется сообщение «Проверьте введённые значения», платёж 10 000 ₽
-  остаётся на экране, сообщение не называет поле
+- **GIVEN** the screen shows a payment of 10,000 ₽, the amount field is cleared
+- **WHEN** the user clicks “Calculate”
+- **THEN** the message “Check the entered values” appears, the payment of 10,000 ₽
+  stays on the screen, and the message does not name the field
 
-<!-- файл: openspec/specs/calculator-screen/spec.md -->
+<!-- file: openspec/specs/calculator-screen/spec.md -->
 
 # calculator-screen Specification
 
 ## Purpose
 
-Описывает экран калькулятора в текущем состоянии: поля, начальные значения, кнопку
-«Рассчитать», показ результата, поддерживаемые браузеры и отсутствие кнопки
-«Сбросить».
+Describes the calculator screen in its current state: the fields, the initial values,
+the “Calculate” button, the result line, the supported browsers, and the missing
+“Reset” button.
 
 ## Requirements
 
-### Requirement: Поля и кнопка
+### Requirement: Fields and button
 
-Экран SHALL показывать три поля с подписями «Сумма кредита, ₽», «Ставка, % годовых»,
-«Срок, месяцев» и кнопку «Рассчитать».
+The screen SHALL show three fields labelled “Loan amount, ₽”, “Annual rate, %”, and
+“Term, months”, and a “Calculate” button.
 
-#### Scenario: Открытие страницы
+#### Scenario: Opening the page
 
-- **GIVEN** клиент открыл страницу калькулятора
-- **WHEN** страница загрузилась
-- **THEN** видны три поля с подписями, кнопка «Рассчитать» и одна строка результата
+- **GIVEN** the customer has opened the calculator page
+- **WHEN** the page has loaded
+- **THEN** three labelled fields, the “Calculate” button, and one result line are visible
 
-### Requirement: Начальные значения
+### Requirement: Initial values
 
-При открытии страницы в полях SHALL быть 3 000 000 ₽, 16% годовых и 240 месяцев; в
-строке результата SHALL быть «—». Кнопка «Сбросить» SHALL NOT показываться;
-начальные значения SHALL возвращаться после перезагрузки страницы.
+When the page opens, the fields SHALL hold 3,000,000 ₽, 16% per annum, and 240 months; the
+result line SHALL show “—”. A “Reset” button SHALL NOT be shown; the initial values
+SHALL return after the page is reloaded.
 
-#### Scenario: Первое открытие
+#### Scenario: First opening
 
-- **GIVEN** клиент впервые открывает калькулятор
-- **WHEN** страница загрузилась
-- **THEN** в полях 3 000 000 ₽, 16%, 240 месяцев, в строке результата «—», сообщений
-  об ошибке нет
+- **GIVEN** the customer opens the calculator for the first time
+- **WHEN** the page has loaded
+- **THEN** the fields hold 3,000,000 ₽, 16%, 240 months, the result line shows “—”, and
+  there are no error messages
 
-#### Scenario: Возврат к начальным значениям
+#### Scenario: Return to the initial values
 
-- **GIVEN** клиент рассчитал платёж и изменил значения полей
-- **WHEN** он перезагружает страницу
-- **THEN** в полях снова 3 000 000 ₽, 16%, 240 месяцев, результат «—»; кнопки
-  «Сбросить» нет
+- **GIVEN** the customer has calculated a payment and changed the fields
+- **WHEN** they reload the page
+- **THEN** the fields hold 3,000,000 ₽, 16%, 240 months again, the result is “—”; there is
+  no “Reset” button
 
-### Requirement: Расчёт по кнопке
+### Requirement: Calculation on click
 
-Новый расчёт SHALL выполняться только после нажатия кнопки «Рассчитать»; до нажатия на
-экране SHALL оставаться прежний результат.
+A new calculation SHALL run only after the “Calculate” button is clicked; until then the
+previous result SHALL stay on the screen.
 
-#### Scenario: Поле изменено без нажатия
+#### Scenario: A field is changed without a click
 
-- **GIVEN** на экране платёж 41 738 ₽ (3 000 000 ₽, 16%, 240 месяцев), сумма заменена
-  на 1 000 000 ₽
-- **WHEN** кнопку «Рассчитать» не нажимали
-- **THEN** на экране по-прежнему платёж 41 738 ₽
+- **GIVEN** the screen shows a payment of 41,738 ₽ (3,000,000 ₽, 16%, 240 months), the amount
+  is replaced with 1,000,000 ₽
+- **WHEN** the “Calculate” button has not been clicked
+- **THEN** the screen still shows a payment of 41,738 ₽
 
-#### Scenario: Поле изменено и расчёт запущен
+#### Scenario: A field is changed and the calculation is run
 
-- **GIVEN** на экране платёж 41 738 ₽, сумма заменена на 1 000 000 ₽
-- **WHEN** нажали «Рассчитать»
-- **THEN** на экране платёж 13 913 ₽
+- **GIVEN** the screen shows a payment of 41,738 ₽, the amount is replaced with 1,000,000 ₽
+- **WHEN** the user clicks “Calculate”
+- **THEN** the screen shows a payment of 13,913 ₽
 
-### Requirement: Показ результата
+### Requirement: Displaying the result
 
-Результат SHALL показываться целым числом рублей; копейки на экране SHALL NOT
-показываться.
+The result SHALL be shown as a whole number of rubles; kopecks SHALL NOT be shown on the
+screen.
 
-#### Scenario: Целые рубли на экране
+#### Scenario: Whole rubles on the screen
 
-- **GIVEN** сумма 10 001 ₽, ставка 0% годовых, срок 2 месяца
-- **WHEN** нажали «Рассчитать»
-- **THEN** на экране «5 001 ₽»: 5 000,5 ₽ округляется до целого рубля, копеек нет
+- **GIVEN** the amount is 10,001 ₽, the annual rate is 0%, the term is 2 months
+- **WHEN** the user clicks “Calculate”
+- **THEN** the screen shows “5,001 ₽”: 5,000.5 ₽ is rounded to a whole ruble, no kopecks
 
-### Requirement: Поддерживаемые браузеры
+### Requirement: Supported browsers
 
-Калькулятор SHALL поддерживаться в современных браузерах; поддержка Internet Explorer
-SHALL NOT заявляться (прекращена 14.06.2023).
+The calculator SHALL be supported in modern browsers; support for Internet Explorer
+SHALL NOT be claimed (discontinued 14.06.2023).
 
-#### Scenario: Проверка в Internet Explorer
+#### Scenario: Check in Internet Explorer
 
-- **GIVEN** сборка сайта открыта в Internet Explorer
-- **WHEN** страницу калькулятора проверяют перед выпуском
-- **THEN** проверка в Internet Explorer не выполняется: поддержка прекращена
+- **GIVEN** the site build is open in Internet Explorer
+- **WHEN** the calculator page is checked before a release
+- **THEN** no check is done in Internet Explorer: support was discontinued
   14.06.2023
 
 ---
 
-<!-- Не часть файлов спецификации. Открытые вопросы ведёт автор изменения в
-     proposal.md; после ответа правило переносится в требование. -->
+<!-- Not part of the specification files. The author of the change keeps open questions in
+     proposal.md; once answered, the rule moves to a requirement. -->
 
-# Из `proposal.md` изменения: открытые вопросы
+# From `proposal.md` of the change: open questions
 
-1. **Назначение калькулятора.** ТЗ версии 1.0 говорит «для клиентов сайта», страница
-   Confluence — «рабочий инструмент оператора колл-центра». В истории правок страницы
-   нет записи о смене назначения, поэтому неизвестно, когда и кем это решено; дата
-   последнего изменения страницы — не дата этого решения. Экран не показывает, кто
-   пользуется калькулятором. Вопрос владельцу продукта Марине Образцовой,
-   менеджеру проекта: для кого продукт? До ответа в требованиях назначение не
-   записано: оно не влияет на поля, формулу и проверки.
-
+1. **Purpose of the calculator.** The requirements document, version 1.0, says “for customers
+   of the website”; the Confluence page says “a working tool for call-center operators”. The
+   edit history of the page has no entry about a change of purpose, so it is unknown when and
+   by whom it was decided; the date of the last edit is not the date of that decision. The
+   screen does not show who uses the calculator. Question for the product owner Marina
+   Obraztsova, project manager: who is the product for? Until there is an answer, the purpose
+   is not in the requirements: it does not affect the fields, the formula, or the checks.
 ```

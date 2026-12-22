@@ -286,10 +286,11 @@ await test('the normal site build publishes English at the root and paired pilot
   assert.match(englishExample, /<details class="language-switch"><summary>Language<\/summary>/u);
   const codeBlocks = (html: string): string[] =>
     html.match(/<(?:pre|code)\b[^>]*>[\s\S]*?<\/(?:pre|code)>/gu) ?? [];
-  // The two examples of the lesson are in the language of the page; commands and names are the same.
+  // Examples, commit messages and placeholders are in the language of the page; the number of blocks is the same.
   const commands = (html: string): string[] =>
     codeBlocks(html).filter((block) => !/^<pre/u.test(block));
-  assert.deepEqual(commands(englishLesson), commands(russianLesson));
+  assert.equal(commands(englishLesson).length, commands(russianLesson).length);
+  assert.doesNotMatch(commands(englishLesson).join(''), /\p{Script=Cyrillic}/u);
   for (const [oldPath, targetPath] of [
     ['guides/index.html', '/ai-pdlc-learning-site/ru/guides/index.html'],
     ['guides/p1-zachem.html', '/ai-pdlc-learning-site/ru/guides/p1-zachem.html'],

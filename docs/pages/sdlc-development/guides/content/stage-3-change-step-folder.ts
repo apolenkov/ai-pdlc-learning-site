@@ -5,7 +5,7 @@ export const steps: LearnerStep[] = [
   {
     title: 'Create the change folder following the instructions',
     actions: [
-      'In the same working copy, on your branch, create the change <code>add-reset-and-years-term</code> once. In the terminal:<pre><code>openspec new change add-reset-and-years-term --description &quot;Накопительное ТЗ: сброс формы и срок в месяцах или годах&quot;</code></pre>',
+      'In the same working copy, on your branch, create the change <code>add-reset-and-years-term</code> once. In the terminal:<pre><code>openspec new change add-reset-and-years-term --description &quot;Cumulative specification: form reset and a term in months or years&quot;</code></pre>',
       'Check the status of the change documents. In the terminal:<pre><code>openspec status --change add-reset-and-years-term</code></pre>You will see the state of the documents: whether the change has been created; if it was created partially, continue it without creating it again.',
       'Get the prompt for the proposal. In the terminal:<pre><code>openspec instructions proposal --change add-reset-and-years-term</code></pre>Following the prompt, manually fill in <code>proposal.md</code> in VS Code: link the Intent, the accepted request from step 2 of the course, and the branch <code>course/your_login/stage-2-reset</code>; record the goal and scope without implementation.',
       'Get the prompt for the requirements delta. In the terminal:<pre><code>openspec instructions specs --change add-reset-and-years-term</code></pre>Following the prompt, fill in each delta file yourself in <code>openspec/changes/add-reset-and-years-term/specs/</code>.',

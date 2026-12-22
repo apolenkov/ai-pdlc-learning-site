@@ -22,7 +22,7 @@
   "External resources ⟵ Official resources": "Внешние ресурсы",
   "Internal access": "Доступ внутри компании",
   "Company resources": "Корпоративные ресурсы",
-  "For each system, this page explains where to find its address, how to get access, what to do if access is unavailable, and how to check readiness. The tools and access needed at each step appear in the table below. The “What Are SDD and OpenSpec?” guide can be read in a browser without Jira, Git, or the OpenSpec CLI.": "Для каждой системы указано, где взять адрес, как получить доступ, обходной путь и простая проверка готовности. Комплект инструментов и доступов для каждого шага — в таблице ниже; гайд «Что такое SDD и OpenSpec» читается в браузере, без Jira, Git и OpenSpec CLI.",
+  "For each system, this page explains where to find its address, how to get access, what to do if access is unavailable, and how to check readiness. The tools and access needed at each step appear in the table below. The “What are SDD and OpenSpec?” guide can be read in a browser without Jira, Git, or the OpenSpec CLI.": "Для каждой системы указано, где взять адрес, как получить доступ, обходной путь и простая проверка готовности. Комплект инструментов и доступов для каждого шага — в таблице ниже; гайд «Что такое SDD и OpenSpec» читается в браузере, без Jira, Git и OpenSpec CLI.",
   "Requirements by course step": "Что нужно по шагам",
   "Step": "Шаг",
   "Requirements": "Что нужно",
@@ -111,5 +111,6 @@
   "The company model responds to the test prompt.": "Тестовый запрос к корпоративной модели возвращает ответ.",
   "Request text for the model administrator": "Текст обращения к администратору модели",
   "In your request for access to the company LLM, state the course purpose and project. Add your company username and the assigned course task.": "Для учебного маршрута укажите цель и проект в заявке на доступ к корпоративной LLM. Подставьте свой корпоративный логин и выданную учебную задачу.",
-  "Copy request text": "Скопировать текст заявки"
+  "Copy request text": "Скопировать текст заявки",
+  "git ls-remote https://<GitLab address>/<username>/<repository>.git": "git ls-remote https://<адрес GitLab>/<логин>/<репозиторий>.git"
 }

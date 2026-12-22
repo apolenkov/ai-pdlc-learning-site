@@ -11,5 +11,7 @@
   "Observable result": "Наблюдаемый результат",
   "Moving between guides": "Переход между инструкциями",
   "← Back to the learning path": "← К учебному маршруту",
-  "Next guide →": "Следующий гайд →"
+  "Next guide →": "Следующий гайд →",
+  "openspec new change add-reset-and-years-term --description \"Cumulative specification: form reset and a term in months or years\"": "openspec new change add-reset-and-years-term --description \"Накопительное ТЗ: сброс формы и срок в месяцах или годах\"",
+  "Planning source: <REPOSITORY> @ <FULL_SHA>; acceptance: <MR>; no local changes": "Источник планирования: <РЕПОЗИТОРИЙ> @ <ПОЛНЫЙ_ИДЕНТИФИКАТОР>; принятие: <MR>; локальных изменений нет"
 }

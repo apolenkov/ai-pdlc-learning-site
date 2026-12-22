@@ -31,7 +31,9 @@ export const englishOnPage = (html: string, locale: Locale): string[] => {
     .replace(/<meta\b[^>]*>/gu, (tag) => (TEXT_META.test(tag) ? tag : ''))
     .replace(ARIA_CODES, '')
     .replace(OTHER_LANGUAGE, (text, _name, language) => (language === locale ? text : ''));
-  rewriteTextRuns(visible, ({ source }) => {
+  // Code is the same in every edition, unless the Russian catalog has a text for it.
+  rewriteTextRuns(visible, ({ kind, source }) => {
+    if (kind === 'code') return undefined;
     const text = normalizeTranslationText(source);
     if (ENGLISH.test(text) && !OWN_LETTERS[locale].test(text)) found.add(text);
     return undefined;

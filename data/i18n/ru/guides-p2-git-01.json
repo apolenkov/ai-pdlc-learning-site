@@ -68,7 +68,7 @@
   ". From here on, work only with this one file. For now, we are comparing ordinary files.": ". Дальше работайте только с этим одним файлом. Пока сравниваем обычные файлы.",
   "You don't need a Git command to compare two files.": "Для сравнения двух файлов команда Git не нужна.",
   "You see the old and new versions, but you keep them as separate files. intent-1.md has no empty-result item. intent-2.md has it, and the comparison highlights the added line. These copies do not form a Git history yet.": "Вы видите прежний и новый варианты, но храните их отдельными файлами. В intent-1.md нет пункта о пустом результате. В intent-2.md он есть, и в сравнении подсвечена добавленная строка. Эти копии ещё не образуют историю Git.",
-  "If the new item also ended up in intent-1.md, remove it there; the first copy must stay unchanged. If the “с-git” folder does not exist, create it next to “без-git”. If Compare with Selected is missing from the menu, first choose Select for Compare on the first file. On a Mac, use Control+click to open the context menu.": "Если новый пункт оказался и в intent-1.md, удалите его оттуда: первая копия должна остаться прежней. Если папки с-git ещё нет, создайте её рядом с без-git. Пункта Compare with Selected нет в меню: сначала выберите Select for Compare у первого файла. На Mac правая кнопка — это Control+клик.",
+  "If the new item also ended up in intent-1.md, remove it there; the first copy must stay unchanged. If the “with-git” folder does not exist, create it next to “without-git”. If Compare with Selected is missing from the menu, first choose Select for Compare on the first file. On a Mac, use Control+click to open the context menu.": "Если новый пункт оказался и в intent-1.md, удалите его оттуда: первая копия должна остаться прежней. Если папки с-git ещё нет, создайте её рядом с без-git. Пункта Compare with Selected нет в меню: сначала выберите Select for Compare у первого файла. На Mac правая кнопка — это Control+клик.",
   "Comparison of intent-1.md and intent-2.md in VS Code: the previous version is on the left, the new one on the right; the added line “An empty result is exported as a file with column headers only” is highlighted in green.": "Сравнение intent-1.md и intent-2.md в VS Code: слева прежняя версия, справа новая; добавленная строка «Пустой результат выгружается файлом только с заголовками столбцов» подсвечена зелёным.",
   "This is how a comparison of two files looks in VS Code: intent-1.md on the left, intent-2.md on the right, with the added line highlighted. The screenshot shows the result of the step, not the menu.": "Так выглядит сравнение двух файлов в VS Code: слева intent-1.md, справа intent-2.md, добавленная строка подсвечена. Снимок показывает итог шага, а не меню.",
   "Commit and push the new change": "Запишите и отправьте новую правку",
@@ -91,5 +91,7 @@
   "In VS Code: check that Source Control is empty.": "В VS Code: проверьте пустой Source Control.",
   "In the terminal:": "В терминале:",
   "Expected: working tree clean. Otherwise, save your changes before continuing.": "Ожидается working tree clean; иначе сохраните свои правки до продолжения.",
-  "In VS Code: select main in the status bar.": "В VS Code: выберите main в строке состояния."
+  "In VS Code: select main in the status bar.": "В VS Code: выберите main в строке состояния.",
+  "without-git": "без-git",
+  "**text**": "**текст**"
 }

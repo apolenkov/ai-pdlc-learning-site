@@ -90,5 +90,9 @@
   ". If the metadata is missing, confirm the name with the tech lead.": ". Если метаданных ещё нет, уточните имя у техлида.",
   "If Store registration fails, stop. To check the MR, validate the change by name. For example, from the root of the same clone in the terminal:": "При ошибке регистрации Store остановитесь. Для допуска MR проверьте изменение по имени. Например, из корня того же клона в терминале:",
   "The path in": "Путь в",
-  "must point to the clone being checked. After the learner commits the change, expect": "должен вести в проверяемый клон. После коммита ученика ожидаются"
+  "must point to the clone being checked. After the learner commits the change, expect": "должен вести в проверяемый клон. После коммита ученика ожидаются",
+  "<product>-specs": "<продукт>-specs",
+  "openspec store register <path> --yes": "openspec store register <путь> --yes",
+  "openspec/changes/<name>/": "openspec/changes/<имя>/",
+  "intents/<name>.md": "intents/<имя>.md"
 }

@@ -22,5 +22,7 @@
   "Observable result": "Наблюдаемый результат",
   "Moving between guides": "Переход между инструкциями",
   "← Back to the learning path": "← К учебному маршруту",
-  "Course map →": "Карта курса →"
+  "Course map →": "Карта курса →",
+  "cd <temporary folder>": "cd <временная папка>",
+  "git tag -a v<version> -m \"limit-credit-amount <version>\"": "git tag -a v<версия> -m \"limit-credit-amount <версия>\""
 }

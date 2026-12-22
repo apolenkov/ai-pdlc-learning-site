@@ -38,7 +38,7 @@ List the repository’s working copies.
 git worktree list
 ```
 
-You will see one line `<путь> <короткий SHA> [main]` for each working copy.
+You will see one line `<path> <short SHA> [main]` for each working copy.
 
 Create a working copy at the verified commit.
 
@@ -46,7 +46,7 @@ Create a working copy at the verified commit.
 git worktree add -b feat/exp-001-export .worktrees/exp-001-export <SHA>
 ```
 
-You will see: `Preparing worktree (new branch 'feat/exp-001-export')` and `HEAD is now at <короткий SHA> <сообщение>`.
+You will see: `Preparing worktree (new branch 'feat/exp-001-export')` and `HEAD is now at <short SHA> <message>`.
 
 Confirm the new working copy has the same commit. The `-C` option runs the command in the specified directory without changing into it.
 

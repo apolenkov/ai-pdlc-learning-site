@@ -22,7 +22,8 @@ export const placeTranslation = (run: TextRun, translation: string): string => {
   if (run.kind === 'block') return escaped;
   const leading = /^\s*/u.exec(run.source)?.[0] ?? '';
   const trailing = /\s*$/u.exec(run.source)?.[0] ?? '';
-  return leading + escaped + trailing;
+  // A long word may name the place where it can wrap.
+  return leading + escaped.replaceAll('&lt;wbr&gt;', '<wbr>') + trailing;
 };
 
 const hebrewRun = (run: TextRun, found: string | undefined): string | undefined => {
@@ -76,6 +77,7 @@ export const translateHtml = (
   if (Object.keys(dictionary).length === 0) return html;
   const lookup = phraseLookup(dictionary, onUse);
   const translated = rewriteTextRuns(joinFlaggedPrompts(html, dictionary), (run) => {
+    if (run.kind === 'code') return undefined;
     const found =
       lookup(run.kind === 'block' ? withoutFlagSpans(run.source) : run.source) ??
       dynamicText?.(decodeHtmlEntities(run.source));

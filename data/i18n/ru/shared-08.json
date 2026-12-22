@@ -143,5 +143,17 @@
   "# term|# terms": "# слово|# слова|# слов",
   "{0} “{1}”": "{0} «{1}»",
   "Diagram. Scroll horizontally in a narrow window": "Схема с прокруткой при узком окне",
-  "Step {0} · {1}": "Шаг {0} · {1}"
+  "Step {0} · {1}": "Шаг {0} · {1}",
+  "git commit -m \"First version of intent\"": "git commit -m \"Первая версия intent\"",
+  "git commit -m \"Add empty-result boundary\"": "git commit -m \"Добавить границу пустого результата\"",
+  "printf '.env\\nnode_modules/\\ndraft.txt\\n' >> .gitignore": "printf '.env\\nnode_modules/\\nчерновик.txt\\n' >> .gitignore",
+  "git commit -m \"Keep the draft and secrets out of Git\"": "git commit -m \"Оставить черновик и секреты вне Git\"",
+  "git switch -c other-boundary": "git switch -c другая-граница",
+  "git commit -m \"Try another boundary\"": "git commit -m \"Попробовать другую границу\"",
+  "git merge --ff-only other-boundary": "git merge --ff-only другая-граница",
+  "git remote add origin \"PROJECT URL\"": "git remote add origin \"АДРЕС\"",
+  "git clone \"PROJECT URL\"": "git clone \"АДРЕС\"",
+  "git pull --ff-only \"TARGET_PROJECT_URL\" main": "git pull --ff-only \"АДРЕС_ПРОЕКТА_ПРИНЯТИЯ\" main",
+  "git commit -m \"Add export limit\"": "git commit -m \"Добавить предел выгрузки\"",
+  "git commit -m \"Clarify behavior above the limit\"": "git commit -m \"Уточнить поведение сверх предела\""
 }

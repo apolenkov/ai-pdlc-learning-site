@@ -24,7 +24,7 @@ Store is an OpenSpec mechanism for requirements shared across code repositories.
 
 **Meta-repository** — shared context, working rules, and links between artifacts. It answers what is changing, why, and where the result lives, without keeping duplicate requirements or source code.
 
-**Store** — a repository separate from the metarepository, holding specifications and changes shared by multiple code repositories. In this course, its name follows the convention `<продукт>-specs`. In the example <code class="meta-token">product-specs</code> is the single source of requirements for <code class="meta-token">web</code> and <code class="meta-token">api</code>.
+**Store** — a repository separate from the metarepository, holding specifications and changes shared by multiple code repositories. In this course, its name follows the convention `<product>-specs`. In the example <code class="meta-token">product-specs</code> is the single source of requirements for <code class="meta-token">web</code> and <code class="meta-token">api</code>.
 
 **Workspace** — a contributor's local environment of directories, tools, and settings. It can contain the metarepository, Store, and code repository checkouts. Merely opening directories side by side does not synchronize them or grant an agent access. OpenSpec provides a workset for this arrangement, described below.
 
@@ -69,7 +69,7 @@ You will see the prompt `Create this store?` — press Enter, then expect `Store
 **Push the Store to GitLab.** In GitLab, create an empty project `product-specs` without a README and copy its Clone with SSH address. In a terminal, add that address as the remote:
 
 ```sh
-git -C ~/openspec/product-specs remote add origin <адрес>
+git -C ~/openspec/product-specs remote add origin <address>
 ```
 
 Then push the first commit:
@@ -81,7 +81,7 @@ git -C ~/openspec/product-specs push -u origin HEAD
 **Connect the Store on another machine.** In GitLab, open `product-specs` → Code → Clone with SSH and copy the address. In a terminal, clone the Store:
 
 ```sh
-git clone <адрес> ~/openspec/product-specs
+git clone <address> ~/openspec/product-specs
 ```
 
 Register the checkout:

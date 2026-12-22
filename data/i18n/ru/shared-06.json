@@ -1,16 +1,16 @@
 {
   "In VS Code: make sure Source Control is empty. In the terminal:": "В VS Code: проверьте, что Source Control пуст. В терминале:",
   "On branch main and working tree clean; otherwise, save your work and check your steps with the organizer.": "On branch main и working tree clean; иначе сохраните работу и сверьте действия с организатором.",
-  "In VS Code: Git: Merge Branch → другая-граница; to guarantee a fast-forward, use the command. In the terminal:": "В VS Code: Git: Merge Branch → другая-граница; для гарантированной перемотки используйте команду. В терминале:",
+  "In VS Code: Git: Merge Branch → other-boundary; to guarantee a fast-forward, use the command. In the terminal:": "В VS Code: Git: Merge Branch → другая-граница; для гарантированной перемотки используйте команду. В терминале:",
   "Fast-forward; if the branches have diverged, the command stops without merging.": "Fast-forward; при расхождении веток команда остановится без слияния.",
-  "Four commits; main and другая-граница are on the same version.": "Четыре записи; main и другая-граница на одной версии.",
+  "Four commits; main and other-boundary are on the same version.": "Четыре записи; main и другая-граница на одной версии.",
   "Where: GitLab → Clone; agree with your team on whether to use the HTTPS or SSH URL.": "Где: GitLab → Clone; адрес HTTPS или SSH согласуйте с командой.",
   "In VS Code: Command Palette → Git: Clone → URL → folder.": "В VS Code: палитра команд → Git: Clone → адрес → папка.",
   "git remote -v shows two origin lines with this address.": "git remote -v покажет две строки origin с этим адресом.",
   "Choose only one path from the main exercise. Replace “PROJECT URL” with the URL of the approved practice project.": "Выберите только один путь из основного упражнения. «АДРЕС» замените адресом разрешённого учебного проекта.",
-  "Your own с-git folder and an empty project": "Своя папка с-git и пустой проект",
+  "Your own with-git folder and an empty project": "Своя папка с-git и пустой проект",
   "In GitLab: create an empty project without a README.": "В GitLab: создайте пустой проект без README.",
-  "Save the project URL in the “с-git” folder. In the terminal:": "Запомните адрес проекта в папке с-git. В терминале:",
+  "Save the project URL in the “with-git” folder. In the terminal:": "Запомните адрес проекта в папке с-git. В терминале:",
   "origin points to your project.": "origin указывает на ваш проект.",
   "In VS Code: Publish Branch. In the terminal:": "В VS Code: Publish Branch. В терминале:",
   "Four history entries have appeared in GitLab.": "В GitLab появились четыре записи истории.",
@@ -83,5 +83,6 @@
   "working copy": "рабочая копия",
   "branch": "ветка",
   "Working copy: a clone of your fork; the work happens in a personal branch": "Рабочая копия — клон вашего форка, работа — в личной ветке",
-  "; the commands are in “Advanced option” below.": "; команды — в «Продвинутом варианте» ниже."
+  "; the commands are in “Advanced option” below.": "; команды — в «Продвинутом варианте» ниже.",
+  "git config user.name \"Practice Author\"": "git config user.name \"Учебный автор\""
 }

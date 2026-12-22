@@ -64,5 +64,6 @@
   "Before committing, open the list of staged changes in Source Control and read the diff of each file. If it includes the application, keys or extra files, unstage only those: secrets give access to other people's data and remain in history once the commit is pushed. Do not commit an unclear state and do not close implementation tasks.": "Перед сохранением версии откройте список выбранных правок в Source Control и прочитайте разницу каждого файла. Если там приложение, ключи или лишние файлы, снимите только их из выбранных к сохранению правок: секреты дают доступ к чужим данным и после отправки сохранённой версии остаются в истории. Не сохраняйте непонятное состояние и не закрывайте задачи реализации.",
   "The same order in the root of the working copy on the branch": "Тот же порядок в корне рабочей копии на ветке",
   "; choose either the UI or the terminal, do not repeat the Commit. Initialization with": "; выбирайте UI или терминал, не повторяйте Commit. Инициализация с",
-  "does not create the agent instructions directory.": "не создаёт каталог инструкций агента."
+  "does not create the agent instructions directory.": "не создаёт каталог инструкций агента.",
+  "git commit -m \"docs: describe reset and the term in years\"": "git commit -m \"docs: описать сброс и срок в годах\""
 }

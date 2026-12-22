@@ -85,5 +85,6 @@
   "VS Code, Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), and OpenSpec CLI are available; the tests and manual check from the workshop have been run or honestly marked as not checked.": "Доступны VS Code, Git, Node.js 26 LTS (минимум для OpenSpec — 22.20.0) и OpenSpec CLI; тесты и ручная проверка из практикума выполнены или честно отмечены как непроверенные.",
   "The analyst and quality engineer (QA) are ready to confirm the expected results and the outcome at the revision.": "Аналитик и инженер качества (QA) готовы подтвердить ожидаемые результаты и итог на ревизии.",
   "Lesson 05 is complete: verification.md is filled in, check outcomes are tied to the code revision or honestly marked as not checked.": "Пройден урок 05: verification.md заполнен, итоги проверок привязаны к ревизии кода или честно отмечены как непроверенные.",
-  "VS Code, Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), and OpenSpec CLI are available; the verified commit is open in the code folder.": "Доступны VS Code, Git, Node.js 26 LTS (минимум для OpenSpec — 22.20.0) и OpenSpec CLI; в папке кода открыт проверенный коммит."
+  "VS Code, Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), and OpenSpec CLI are available; the verified commit is open in the code folder.": "Доступны VS Code, Git, Node.js 26 LTS (минимум для OpenSpec — 22.20.0) и OpenSpec CLI; в папке кода открыт проверенный коммит.",
+  "git clone \"<HTTPS address from the organizer>\" course-linter": "git clone \"<HTTPS-адрес от организатора>\" course-linter"
 }
