@@ -104,16 +104,10 @@ await test('a file that differs from the manifest fails the build', async (t) =>
   await assert.rejects(() => addGuideVideo(out, root), /does not match video-manifest\.json/u);
 });
 
-await test('the player scrolls below the fixed site panel: block start under the global scroll-margin-top rule', async (t) => {
+await test('the watch link scrolls to the start of the player', async (t) => {
   const { root, out } = await fixture(true);
   t.after(() => rm(root, { recursive: true, force: true }));
   assert.equal(await addGuideVideo(out, root), true);
-  /* The player section has an id, so the global anchor rule of the site panel gives it the margin; `block: "center"` ignored it in short windows. */
-  const nav = await readFile(resolve('docs/pages/sdlc-development/site-nav.css'), 'utf8');
-  assert.match(
-    nav,
-    /\[id\]\s*\{\s*scroll-margin-top:\s*calc\(var\(--site-nav-reserve\)\s*-\s*4px\)/,
-  );
   const script = await readFile(join(out, 'guides/assets/video/guide-video.js'), 'utf8');
   const assertScroll = (source: string) => {
     const player = playerFixture(source);

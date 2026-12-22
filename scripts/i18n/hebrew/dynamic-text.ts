@@ -81,8 +81,9 @@ const PATTERNS: readonly Pattern[] = [
       `${lookup(label) ?? hebrewDynamicText(label, lookup) ?? label} — ${STATUSES[status]}`,
   },
   {
-    source: /^(\d+) of (\d+)$/u,
-    hebrew: ([index = '', total = '']) => `${index} מתוך ${total}`,
+    source: /^(\d+) of (\d+)( completed)?$/u,
+    hebrew: ([index = '', total = '', completed]) =>
+      `${index} מתוך ${total}${completed ? ' הושלמו' : ''}`,
   },
   {
     source:

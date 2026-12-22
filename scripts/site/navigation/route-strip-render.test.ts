@@ -31,10 +31,7 @@ await test('a lesson strip names the groups in words, links every step and marks
     html,
     /<strong title="Шаг\u00a02\u00a0· Проверяем и согласуем">Шаг\u00a02\u00a0· Проверяем и согласуем<\/strong>/u,
   );
-  assert.match(
-    html,
-    /<span class="course-route__completed" data-completed="1">N из 4 пройдено<\/span>/u,
-  );
+  assert.match(html, /<span class="course-route__completed">1 из 4 пройдено<\/span>/u);
   assert.match(
     html,
     /<button class="btn btn--s course-route__toc" type="button" popovertarget="step-toc">/u,

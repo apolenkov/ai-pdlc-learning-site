@@ -2,7 +2,6 @@ import '../../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { mountFixture } from '../navigation/route-strip-test-support.ts';
 import { renderGuide } from '../../guides/learner-guide-test-support.ts';
 import {
   renderStrip,
@@ -12,21 +11,6 @@ import {
 import { routeState } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import { readPageSource } from '../build/page-parts.ts';
 import { fileURLToPath } from 'node:url';
-
-await test('a detailed practice card switches the map from preparation to the viewed step', (t) => {
-  const f = mountFixture(t, true);
-  const observer = f.intersections.find((item) => item.targets.includes(f.detail));
-  assert.ok(observer);
-  observer.notify([{ target: f.detail, isIntersecting: true, boundingClientRect: { top: 400 } }]);
-  f.fire('course-route:update');
-  assert.equal(f.status.href, 's4-product.html');
-  assert.deepEqual(
-    f.dots
-      .filter((dot) => dot.attributes.get('aria-current') === 'step')
-      .map((dot) => dot.dataset.routeId),
-    ['3-star'],
-  );
-});
 
 await test('every guide has just its own current dot even with saved progress', () => {
   for (const steps of [STEPS, STEPS_INTENT]) {

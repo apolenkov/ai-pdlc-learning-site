@@ -170,7 +170,7 @@
     position: relative;
   }
   .course-route [data-selfchecked]::after {
-    content: '✓';
+    content: "✓";
     position: absolute;
     inset-inline-end: -5px;
     inset-block-end: -4px;

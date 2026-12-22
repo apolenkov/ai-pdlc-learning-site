@@ -71,9 +71,9 @@ const statusLines = (page: Page) =>
   });
 
 const expectedCompletion: Readonly<Record<string, RegExp>> = {
-  en: /\d+ of 4 completed$/u,
-  ru: /\d+ из 4 пройдено$/u,
-  he: /\d+ מתוך 4 הושלמו$/u,
+  en: /\d+ of \d+ completed$/u,
+  ru: /\d+ из \d+ пройдено$/u,
+  he: /\d+ מתוך \d+ הושלמו$/u,
 };
 
 const languageWord: Readonly<Record<string, string>> = {

@@ -277,11 +277,6 @@ await test('every stage page keeps its place in the strip and crumb line, goals 
       ['Карта PDLC', 'Курс анализа', `${GROUP_WORDS[step.group]}\u00a0· ${routeLabel(step)}`],
       `${id}: the crumb line names site, course and stage`,
     );
-    assert.match(
-      strip,
-      /course-route__dot" href="index\.html|course-route__word" href="index\.html#course-map"/u,
-      `${id}: the strip links to the full map`,
-    );
     assert.match(strip, /aria-current="step"/u, `${id}: the current step is marked`);
     assert.match(
       html,

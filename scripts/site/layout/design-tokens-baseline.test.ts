@@ -33,7 +33,6 @@ const CEILINGS: Readonly<Record<string, Ceilings>> = {
   'analytics-deck-viewport.css': { radiusOffScale: 0, literalShadows: 1 },
   'corporate-resources.css': { radiusOffScale: 1, literalShadows: 0 },
   'course-motion.css': { radiusOffScale: 0, literalShadows: 1 },
-  'route-strip.css': { radiusOffScale: 0, literalShadows: 4 },
   'guides/assets/video/guide-video.css': { radiusOffScale: 2, literalShadows: 1 },
   'guides/guide.css': { radiusOffScale: 0, literalShadows: 0 },
   'guides/learning-enhancements/01-step-shell-and-platforms.css': {
@@ -63,7 +62,6 @@ const CEILINGS: Readonly<Record<string, Ceilings>> = {
   'landing/panels.css': { radiusOffScale: 0, literalShadows: 2 },
   'landing/responsive.css': { radiusOffScale: 1, literalShadows: 1 },
   'landing/route.css': { radiusOffScale: 1, literalShadows: 5 },
-  'site-nav-frame.css': { radiusOffScale: 0, literalShadows: 4 },
 };
 const NONE: Ceilings = { radiusOffScale: 0, literalShadows: 0 };
 
@@ -165,7 +163,7 @@ await test('the route strip and the guide use the tokens of the contract, not lo
   const strip = readFileSync(resolve(PAGES, 'route-strip.css'), 'utf8');
   assert.match(
     strip,
-    /\.course-route__group--after \.course-route__word \{ color: var\(--course-amber-text\)/u,
+    /\.course-route__group--after \.course-route__word \{\s*color: var\(--course-amber-text\)/u,
   );
   assert.match(strip, /border: 2px solid var\(--course-line-control\)/u);
   const guide = readFileSync(resolve(PAGES, 'guides/guide.css'), 'utf8');

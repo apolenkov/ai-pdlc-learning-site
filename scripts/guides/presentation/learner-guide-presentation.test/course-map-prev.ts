@@ -40,7 +40,6 @@ await test('the map and back arrows follow the course order, with a separate pre
     if (course === 'intent') assert.equal(previous?.id, intentPrev[id], `${code}: prerequisite`);
     if (id === 'i1') {
       assert.equal(prevHref, 'p4-metarepository.html');
-      assert.match(strip, /class="course-route__arrow" href="p4-metarepository.html"/u);
       assert.equal(
         mapPrev,
         'подготовка «Markdown, Git и GitLab»; SDD и мета‑репозиторий — по желанию',

@@ -50,11 +50,8 @@ const renderEdge = (steps: RouteStep[], position: RouteStep | undefined, offset:
     offset < 0 ? 'Back' : 'Next',
   );
 
-const completedGroups = (steps: RouteStep[], state: State): number =>
-  GROUPS.filter((group) => {
-    const members = steps.filter((step) => step.group === group);
-    return members.length > 0 && members.every((step) => state.states[step.id] === 'passed');
-  }).length;
+const isCompleted = (steps: RouteStep[], state: State, group: Group): boolean =>
+  steps.every((step) => step.group !== group || state.states[step.id] === 'passed');
 
 const renderStep = (
   steps: RouteStep[],
@@ -90,13 +87,12 @@ export const renderStrip = (steps: RouteStep[], state: State, currentId: string 
   const current = steps.find((step) => step.id === currentId);
   if (!current) return '';
   const label = routeLabel(current);
-  const groups = GROUPS.filter((group) => steps.some((step) => step.group === group))
-    .map((group) => renderGroup(steps, state, group))
-    .join('');
-  const completed = completedGroups(steps, state);
-  const status = `<p class="course-route__status"><strong title="${attr(label)}">${attr(label)}</strong><span class="course-route__completed" data-completed="${completed}">N of 4 completed</span></p>`;
+  const groups = GROUPS.filter((group) => steps.some((step) => step.group === group));
+  const completed = groups.filter((group) => isCompleted(steps, state, group));
+  const completedText = `${completed.length} of ${groups.length} completed`;
+  const status = `<p class="course-route__status"><strong title="${attr(label)}">${attr(label)}</strong><span class="course-route__completed">${completedText}</span></p>`;
   const title = `<p class="course-route__title" title="${attr(label)}"><span class="course-route__sign" aria-hidden="true">${renderSymbol(current, state.done.has(current.id))}</span><span class="course-route__title-text">${attr(label)}</span></p>`;
-  return `<nav class="course-route" aria-label="Course route">${renderEdge(steps, current, -1)}${title}<ol class="course-route__groups">${groups}</ol>${status}${renderEdge(steps, current, 1)}${renderContents}</nav>`;
+  return `<nav class="course-route" aria-label="Course route">${renderEdge(steps, current, -1)}${title}<ol class="course-route__groups">${groups.map((group) => renderGroup(steps, state, group)).join('')}</ol>${status}${renderEdge(steps, current, 1)}${renderContents}</nav>`;
 };
 
 const currentStrip = (steps: RouteStep[], currentId: string): string =>
@@ -105,14 +101,6 @@ const currentStrip = (steps: RouteStep[], currentId: string): string =>
     routeState(steps, currentId, doneStages(loadProgress(safeStorage()).value)),
     currentId,
   );
-
-const fillCompleted = (root: ParentNode): void => {
-  root.querySelectorAll<HTMLElement>('.course-route__completed').forEach((node) => {
-    const count = node.dataset['completed'];
-    const text = node.textContent;
-    if (count !== undefined && text !== null) node.textContent = text.replace('N', count);
-  });
-};
 
 const syncContents = (strip: HTMLElement, doc: Document): void => {
   if (doc.getElementById('step-toc') === null) strip.querySelector('.course-route__toc')?.remove();
@@ -148,10 +136,8 @@ export const mountStrip = (doc: Document): HTMLElement | null => {
     if (!(next instanceof HTMLElement)) return;
     strip.innerHTML = next.innerHTML;
     syncContents(strip, doc);
-    fillCompleted(strip);
   };
   syncContents(strip, doc);
-  fillCompleted(strip);
   let passed = passedNow();
   // The build knows no marks, so only a reader with a finished self-check needs another drawing.
   if (prerendered && passed.size > 0) redraw();
