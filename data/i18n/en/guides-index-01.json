@@ -101,7 +101,6 @@
   "Требования в контексте продукта": "Requirements in Product Context",
   "Принятое изменение в метарепозитории продукта": "An accepted change in the product metarepository",
   "4 · Команда продукта": "4 · Product Team",
-  "VS Code, Kilo Code, корпоративная модель, Git, OpenSpec, Node.js 22.20.0+, Jira ·": "VS Code, Kilo Code, company-provided model, Git, OpenSpec, Node.js 22.20.0+, Jira ·",
   "Аналитикам и проверяющим изменения в общем репозитории продукта": "Analysts and reviewers working on changes in the shared product repository",
   "Ветви шага 6 после шага 5: выберите вход по ситуации: «новый продукт», «действующий продукт» или оба.": "Step 6 branches after Step 5. Choose the path that fits: “new product,” “existing product,” or both.",
   "6а": "6a",

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Shared voice-only audio builder (TASK-671, rollout to course and landing videos).
-// Generalization of the accepted r3 method (audio671-binding/block-r3-one/stage3-remux, 24.10.2026) and P4 (film/tools/voice-only.ts):
+// Shared voice-only audio builder for course and landing videos.
+// Generalization of the accepted r3 method (block-r3, stage3-remux, 24.10.2026) and P4 (film/tools/voice-only.ts):
 // the voice bus is rebuilt from line voiceovers (anullsrc for the whole base, adelay in 48 kHz samples, amix normalize=0),
 // two-pass loudnorm (I −16, TP −2.5, LRA 11; the second pass uses the first pass's measured values, linear=true),
 // AAC-LC 128k (default) or 192k, 48 kHz mono, video copied, +faststart. With no options argv matches r3 (stage3-remux/COMMANDS.json);

@@ -42,7 +42,7 @@ const ids = ['0m', '0', '0b', '1', '2', '3', '4', '5', '6'];
 const storyboard = readFileSync(`${root}/../storyboard.md`, 'utf8');
 const accepted = parseBlocks(storyboard);
 
-// W3b (TASK-685): accepted speech ends (alignment of the re-voiced blocks) for the synthetic alignment clocks.
+// W3b: accepted speech ends (alignment of the re-voiced blocks) for the synthetic alignment clocks.
 const approvedSpeechEnd: Record<string, number> = {
   '0m': 8.682,
   0: 16.6272,
@@ -75,7 +75,7 @@ function fixture() {
   for (const tool of ['build-vo.ts', 'voice-p4.ts', 'json2js.ts', 'vo-tail-plan.json'])
     copyFileSync(`${root}/tools/${tool}`, join(film, 'tools', tool));
   writeFileSync(join(dir, 'storyboard.md'), storyboard);
-  // TASK-685: selective build — unselected scenes are kept by value from the accepted scenes.json.
+  // Selective build — unselected scenes are kept by value from the accepted scenes.json.
   copyFileSync(`${root}/scenes.json`, join(film, 'scenes.json'));
   for (const id of ids) {
     const characters = [...accepted[id]!];

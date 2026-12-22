@@ -7,7 +7,7 @@
 ## Requirements
 
 ### Requirement: Phone header leaves space for course content
-The course navigation SHALL preserve the approved CustomDev compact layout and keyboard disclosure behavior.
+The course navigation SHALL preserve the approved compact layout and keyboard disclosure behavior.
 
 #### Scenario: Read a course page on a phone
 - **WHEN** a page with global navigation is opened at a viewport width of 320 or 390 pixels
@@ -43,7 +43,7 @@ Generated HTML SHALL be updated only by the course reference generator (`npm run
 
 #### Scenario: Повторная приёмка страницы при ширине 1440 px
 
-- **WHEN** проверяющий открывает страницу по тегу пакета K-1 задачи TASK-904
+- **WHEN** проверяющий открывает страницу по тегу первого пакета правок приёмки (K-1)
 - **THEN** шапка, подсказки и элементы управления соответствуют критерию тега либо отчёт указывает противоречащее ему требование курса
 
 ### Requirement: Переходы и подсказки в учебном маршруте
@@ -57,7 +57,7 @@ Generated HTML SHALL be updated only by the course reference generator (`npm run
 
 ### Requirement: Вёрстка учебных примеров при 1440 px
 
-Курс ДОЛЖЕН (SHALL) показывать текст и элементы управления из пакета K-2 в состояниях, описанных в ведомости TASK-904.
+Курс ДОЛЖЕН (SHALL) показывать текст и элементы управления второго пакета правок приёмки (K-2) в состояниях, описанных в его ведомости.
 
 #### Scenario: Проверяющий повторяет состояние кадра
 

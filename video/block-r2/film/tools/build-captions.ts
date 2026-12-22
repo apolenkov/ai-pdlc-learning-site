@@ -43,7 +43,7 @@ const backSub = (s: string) =>
       '$1\u00a0',
     );
 const manifest: Scene[] = JSON.parse(readFileSync(`${root}/scenes.json`, 'utf8'));
-// TASK-686: authored film head 0.1 s (vo-tail-plan.json): all recorded times (VTT/SRT/transcript/chapters) are shifted by HEAD.
+// Authored film head 0.1 s (vo-tail-plan.json): all recorded times (VTT/SRT/transcript/chapters) are shifted by HEAD.
 const HEAD: number = existsSync(`${root}/tools/vo-tail-plan.json`)
   ? (JSON.parse<{ headSeconds?: number }>(readFileSync(`${root}/tools/vo-tail-plan.json`, 'utf8'))
       .headSeconds ?? 0)

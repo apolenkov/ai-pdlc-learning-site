@@ -29,7 +29,7 @@
   ". Ключи и настройки подключения остаются вне чата и Git.": ". Keys and connection settings stay out of the chat and Git.",
   ". Логины, кеш и личные настройки в Git не добавляйте. Затем переходите к работе с изменением.": ". Do not add logins, cache or personal settings to Git. Then proceed to working with the change.",
   ". Не архивируйте невыполненное изменение, файл в": ". Do not archive an unimplemented change, the file in",
-  ". Обе личные ветки и запрос остаются в вашем форке — своей копии репозитория на сервере. Node.js 22.20.0+ и": ". Both personal branches and the merge request stay in your fork — your own copy of the repository on the server. Node.js 22.20.0+ and",
+  ". Обе личные ветки и запрос остаются в вашем форке — своей копии репозитория на сервере. Node.js 26 LTS (минимум для OpenSpec — 22.20.0) и": ". Both personal branches and the merge request stay in your fork — your own copy of the repository on the server. Node.js 26 LTS (OpenSpec minimum: 22.20.0) and",
   ". Общую main не меняйте. Приняты требования и план, реализация не выполнена; изменение остаётся активным.": ". Do not change the shared main. The requirements and plan are accepted, implementation is not done; the change remains active.",
   ". Они сохраняют пустые папки в Git. Инструкции для модели ищите в": ". They keep empty folders in Git. Look for the model instructions in",
   ". При": ". If",

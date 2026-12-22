@@ -22,7 +22,7 @@
 - **THEN** длительность сверена со scenes.json и артефакты доступны для отдельного визуального ревью
 
 ### Requirement: Part titles without a total
-The twelve course films in TASK-558 SHALL display part numbers without a denominator.
+The twelve course films of this change SHALL display part numbers without a denominator.
 
 #### Scenario: Generated title and runtime header
 - **WHEN** a part title or header is displayed

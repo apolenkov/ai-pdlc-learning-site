@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Audio gate before releasing a video (TASK-588): earshot critique + sfx-mix report. If it fails, the video is not released.
+// Audio gate before releasing a video: earshot critique + sfx-mix report. If it fails, the video is not released.
 // node video/_shared/tools/sfx-gate.ts <video.mp4> (<video>.mp4.sfx.json sits next to it)
 // Single loudness standard for site and course videos (Fable 18.10): −16 ± 1 LUFS, true peak ≤ −1.5 dBTP — in both profiles.
 // Video without music (former profile): −16 ± 1 LUFS, true peak ≤ −1.5 dBTP, trailing silence ≤ 1.5 s,
 // SFX ≥ 9 dB below the voice peak, hover ≥ 0.15 s from phrase start. The critical "music 0 %" is not counted.
-// Video with music (decision 008, --music flag): −16 ± 1 LUFS, true peak ≤ −1.5 dBTP, music audible
+// Video with music (--music flag): −16 ± 1 LUFS, true peak ≤ −1.5 dBTP, music audible
 // in ≥ 62 % of windows, SFX ≥ 9 dB below the voice, trailing silence ≤ 1.5 s, and music ducking under the voice of 4–6 dB.
 // Ducking is accepted only by receipt (--duck <json>, see sfx-receipt.ts): non-empty, finite numbers,
 // measurements + skips = alignment words, sha256 of the MP4 and stems match the files. SFX level comes from

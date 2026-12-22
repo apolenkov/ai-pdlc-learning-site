@@ -1,4 +1,4 @@
-// Duck receipt (TASK-588): proof that the music ducks under EVERY word of the voiceover, not the chosen ones.
+// Duck receipt: proof that the music ducks under EVERY word of the voiceover, not the chosen ones.
 // It is written by the measurer (duck.ts over the stems of one mix run) and checked by sfx-gate.ts. An empty or foreign
 // receipt is not proof: it must be tied to the current MP4 and stems and cover all alignment words.
 import { createHash } from 'node:crypto';

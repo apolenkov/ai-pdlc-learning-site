@@ -46,5 +46,6 @@ Only the local hooks run the `corp-guard` check and read the internal-name finge
 ## What is not accepted
 
 - Passwords, tokens, personal data, internal exports, material from private projects (see [docs/BOUNDARIES.md](docs/BOUNDARIES.md)).
+- Task numbers of a private tracker and paths of your machine: say what the work was about instead. `npm test` names the file.
 - Screenshots with real names, accounts and session URLs.
 - Changes to the license or the authorship terms: the maintainer decides them.

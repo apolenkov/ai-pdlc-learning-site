@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Reel stem mixdown (TASK-588): quiet bed under the voice with ducking, master −16 LUFS / ≤ −1.5 dBTP.
+// Reel stem mixdown: quiet bed under the voice with ducking, master −16 LUFS / ≤ −1.5 dBTP.
 //   node video/_shared/tools/mix-ducked.ts \
 // --voice <voice.wav> --sfx <sfx.wav> --bed <bed.wav> --video <reel with picture.mp4> --out <output.mp4> [--stems <dir>] [--tp -4.5] [--duck-attack 100]
 // voice.wav and sfx.wav are stems from sfx-mix.ts --stems, bed.wav is the bed (−35 LUFS, sources outside Git,

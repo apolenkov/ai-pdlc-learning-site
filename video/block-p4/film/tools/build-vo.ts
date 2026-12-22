@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Lays out the block voiceovers (assets/vo/block-N.*) across scenes and rebuilds scenes.json.
-// node tools/build-vo.ts <id,id> # TASK-685: only the selected blocks (currently 3,5); the other active files and scenes.json entries are kept by value
+// node tools/build-vo.ts <id,id> # only the selected blocks (currently 3,5); the other active files and scenes.json entries are kept by value
 // Blocks: 0, 0b (how the process changes), 1–5 (parts), 6 (finale). Block N → assets/vo/scene-N.mp3, scene-N.alignment.json and scene-NN.alignment.js (scene id NN).
 // Scene duration = audio + tail (TAIL); part title cards — an overlay of TITLE seconds on the scene start (overlay).
 type Scene = {
@@ -78,7 +78,7 @@ const plan: {
   }[];
 } = JSON.parse(readFileSync(PLAN_FILE, 'utf8'));
 if (plan.format !== 1) fail('vo-tail-plan.json: неизвестный format');
-// TASK-685: historical literal 221.5 removed; filmSeconds comes from the approved plan and is checked against the map below.
+// Historical literal 221.5 removed; filmSeconds comes from the approved plan and is checked against the map below.
 if (TITLE !== plan.titleDurationSeconds) fail('vo-tail-plan.json: titleDurationSeconds != 2');
 if (
   !plan.clock ||
@@ -179,7 +179,7 @@ const prepared = ['0m', 0, '0b', ...Array.from({ length: 6 }, (_, i) => i + 1)].
   return { n, align };
 });
 
-// W3b (TASK-685): block 0m was not re-voiced. The active scene-0m.mp3 is the same recording, level-matched
+// W3b: block 0m was not re-voiced. The active scene-0m.mp3 is the same recording, level-matched
 // (scripts/video/sound/vo-levels.ts), so its bytes differ from block-0m.mp3. The build does not overwrite it
 // and stops BEFORE the first directory/file if it is missing. The other blocks (0, 0b, 1–6) were re-voiced and are replaced.
 const KEEP_ACTIVE = new Set(['0m']);

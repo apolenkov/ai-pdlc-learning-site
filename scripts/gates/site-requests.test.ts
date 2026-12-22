@@ -299,8 +299,8 @@ await test('only the course and its sample repositories of the owner may be name
     'https://github.com/apolenkov/ai-pdlc-learning.archive',
     'https://github.com/apolenkov/ai-pdlc-learning..archive',
     'https://github.com/apolenkov/ai-pdlc-learning-stage-5',
-    'https://github.com/apolenkov/customdev-learning-private',
-    'https://apolenkov.github.io/customdev-learning/',
+    'https://github.com/apolenkov/course-private',
+    'https://apolenkov.github.io/course-private/',
   ])
     assert.match(forbidden, owner, forbidden);
 });

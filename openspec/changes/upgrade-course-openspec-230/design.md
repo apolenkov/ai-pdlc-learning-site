@@ -31,7 +31,7 @@
 
 ## Approval
 
-Владелец одобрил план в Plannotator, `pn-4cb6a6`, статус Approved. SHA-256 `e3881a0b5e9633c7357c8671f38f0ae56b9aa97b50acf452243548fef095708f`. Уточнение владельца 04.12 по Windows/VDI внесено в этот change и карточку TASK-1196.
+Владелец одобрил план. SHA-256 `e3881a0b5e9633c7357c8671f38f0ae56b9aa97b50acf452243548fef095708f`. Уточнение владельца 04.12 по Windows/VDI внесено в этот change.
 
 ## Release evidence
 

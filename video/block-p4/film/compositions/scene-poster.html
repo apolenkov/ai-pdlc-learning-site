@@ -31,7 +31,6 @@
         el("p-kicker", "Курс анализа · Подготовка"); el("p-rule");
         el("p-title", "Мета-репозиторий продукта");
         
-        const brand = el("p-brand"); brand.innerHTML = "<i></i>Custom Dev";
         const sk = el("p-sketch"); sk.innerHTML = (window.SKETCHES || {})["ch-gitlab"] || ""; if (!sk.innerHTML) throw new Error("scene-poster: нет скетча ch-gitlab");
         /* статичная карточка с первого кадра; затем плавное растворение в тёмную сцену */
         /* постер лежит поверх карты 0m намеренно: текст постера помечаем для layout-гейта HyperFrames 0.8.172 */

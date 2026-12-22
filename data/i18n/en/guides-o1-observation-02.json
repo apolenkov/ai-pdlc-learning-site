@@ -14,7 +14,7 @@
   "Выбрано одно из слов — оставить, доработать или вернуть — и указан человек, принявший решение?": "Is one of the words — keep, improve, or roll back — chosen, and is the person who made the decision named?",
   "Дальше: Карта курса": "Next: Course map",
   "Данные": "Data",
-  "Доступны VS Code, Git, Node.js 22.20.0+ и OpenSpec CLI; observation.md лежит в папке изменения рядом с release.md.": "VS Code, Git, Node.js 22.20.0+, and OpenSpec CLI are available; observation.md is in the change folder next to release.md.",
+  "Доступны VS Code, Git, Node.js 26 LTS (минимум для OpenSpec — 22.20.0) и OpenSpec CLI.": "VS Code, Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), and OpenSpec CLI are available.",
   "Если данные не подтверждают цель, не подгоняйте запись под решение: проверьте другое объяснение и оставьте решение человеку.": "If the data do not confirm the target, do not bend the record to fit the decision: check the other explanation and leave the decision to a person.",
   "Замысел": "Intent",
   "Замысел «Лимит суммы из системы банка» →": "Intent “Amount limit from the bank system” →",

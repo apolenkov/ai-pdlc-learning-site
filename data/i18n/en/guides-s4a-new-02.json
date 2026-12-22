@@ -4,7 +4,6 @@
   "Для нового продукта сначала согласуйте проблему, границы и первые требования. Затем используйте этот исходный контекст при следующем запросе по шагу 5 курса; модель не должна придумывать отсутствующие бизнес-ответы.": "For a new product, first agree on the problem, scope, and first requirements. Then use this initial context for the next request in course step 5; the model must not invent missing business answers.",
   "Для одобрения и слияния в GitLab команда Git не нужна.": "Approving and merging in GitLab requires no Git command.",
   "Дождитесь реализации, приёмки кода и архива первого изменения на этапе разработки. Аналитик сверяет": "Wait for the first change to be implemented, its code accepted, and the change archived in the development stage. The analyst checks",
-  "Доступны Git, Node.js 22.20.0+, OpenSpec CLI и VS Code с Kilo и утверждённой моделью.": "Git, Node.js 22.20.0+, OpenSpec CLI, and VS Code with Kilo and an approved model are available.",
   "Если OpenSpec не найден, подготовьте CLI по": "If OpenSpec is not found, set up the CLI following",
   "Если адрес или права не выданы, запросите их у организатора. Если Source Control не пуст, сначала сохраните свои правки; чужие не сбрасывайте.": "If you have not been given the address or permissions, request them from the organizer. If Source Control is not empty, save your own changes first; do not discard anyone else's.",
   "Если вам выдали работающий продукт со старыми документами, выберите": "If you were given a working product with old documents, choose",

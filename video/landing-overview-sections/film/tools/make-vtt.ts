@@ -3,7 +3,7 @@
 // node tools/make-vtt.ts [out.vtt] writes the track
 // node tools/make-vtt.ts --selftest verifies cue-end clamping, writes no files
 // Line end: last letter + 0.2 s tail, but not past scene end and not past next line start minus 0.02 s gap —
-// otherwise the player shows two lines at once (track review 577/561 found overlaps: 49 and 72 of them up to 300 ms).
+// otherwise the player shows two lines at once (a review of the tracks found overlaps: 49 and 72 of them up to 300 ms).
 // Terms per terms.json: voiceover recorded in Russian, subtitles as on the pages (Git, OpenSpec, Maintainer).
 declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
   parse<T = unknown>(text: string): T;

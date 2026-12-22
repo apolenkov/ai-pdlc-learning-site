@@ -102,12 +102,12 @@ dafcd17d22991f84c5e1f1fcfe9e08ed897b8f925e02654c72ee9c4eceace504  ./film/assets/
 9405c5c1072155a27e0acfad051abb5a79fe7cffa6d0e770ca9306ec9cb297eb  ./film/assets/vo/scene-7.mp3
 fcab65d249b7b263848e7dbb4a0a5cbf58b6da6493b96e14f33bf688c6c1a166  ./film/assets/vo/scene-8.mp3
 629eef50b7630bcfeef9bd79ab2b4007b932c0e1b50d3be668149d40bb3fc2ab  ./film/assets/vo/scene-9.mp3
-#  film2 (Markdown и Git на студийном kit, голос v3; блоки 8 и 11 перезаписаны). Копии MP4 — ~/work/handoffs/task-386/block-0a-video/block-0a-film2*.mp4
+#  film2 (Markdown и Git на студийном kit, голос v3; блоки 8 и 11 перезаписаны). Копии MP4 (block-0a-film2*.mp4) хранит сопровождающий, вне Git
 #  film2b: блоки 2, 3, 8, 9 перезаписаны по сверке со страницей (281,5 с)
 #  film3 (12.10.2026): интро «Перед этим» и финал «Дальше: Что такое SDD и OpenSpec» (сцены 00 и 11 перерендерены и склеены с film2b; 287,3 с)
 #  final render film2 (274,0 с: 1080p и 720p)
-#  final render v6 (kept in ~/work/handoffs/task-386/block-0a-v6.mp4)
-#  final render v7 (6 -> 7: scenes 9, 11, t0, 16; kept in ~/work/handoffs/task-386/block-0a-v7.mp4, master 1080p in Registry block-0a-master/7c318f4dc1f1)
+#  final render v6 (block-0a-v6.mp4, kept by the maintainer outside Git)
+#  final render v7 (6 -> 7: scenes 9, 11, t0, 16; block-0a-v7.mp4 is kept by the maintainer outside Git, master 1080p in Registry block-0a-master/7c318f4dc1f1)
 53d017f16baa3d21948795c750d86fc83d0f75f97dd5ccf934d9fb7af8ac7331  ./film/assets/vo/block-0m.mp3
 53d017f16baa3d21948795c750d86fc83d0f75f97dd5ccf934d9fb7af8ac7331  ./film/assets/vo/scene-0m.mp3
 b27b575c3dc424f1feab83b55039dc6a9fd773bf493fe590e08aea9afe3e004c  ./film/renders/block-0a-720p.mp4

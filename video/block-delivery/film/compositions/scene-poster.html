@@ -31,7 +31,6 @@
         el("p-kicker", "Курс анализа · Разработка"); el("p-rule");
         el("p-title", "Практика разработки по согласованным требованиям");
         
-        const brand = el("p-brand"); brand.innerHTML = "<i></i>Custom Dev";
         const sk = el("p-sketch"); sk.innerHTML = (window.SKETCHES || {})["ch-computer"] || ""; if (!sk.innerHTML) throw new Error("scene-poster: нет скетча ch-computer");
         /* Карточка-постер по замыслу лежит поверх первой сцены и растворяется на её тексте:
            перекрытие 0–2,6 с не дефект, маркер для layout-проверки HyperFrames. */
