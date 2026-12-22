@@ -16,6 +16,7 @@ import {
   setPhoneWidth,
   type ScaleMode,
 } from './phone-text-probe.ts';
+import { addFilmControls } from './phone-film-controls.ts';
 
 /** One page of every type: the map, the course list, lessons, maturity maps, reference, examples, the deck. */
 const PAGES = [
@@ -83,7 +84,8 @@ const problemsOf = async (page: Page, url: string): Promise<readonly string[]> =
 };
 
 await test('enlarged phone text never overlaps, leaves the screen or splits a word', async (t) => {
-  const { origin, page: first } = await openBuiltSitePage(t, 'phone-large-text-');
+  const { output, origin, page: first } = await openBuiltSitePage(t, 'phone-large-text-');
+  await addFilmControls(output, LOCALES);
   const problems = await Promise.all(
     LOCALES.map(async (locale) => {
       // A context opens its own window: a tab behind another one can wait a second for every frame.
@@ -92,6 +94,10 @@ await test('enlarged phone text never overlaps, leaves the screen or splits a wo
       await restrictPageToOrigin(page, origin);
       await installPhoneText(page);
       const found: string[] = [];
+      await page.goto(`${origin}/${locale}/index.html`, { waitUntil: 'load' });
+      await page.waitForSelector('select[data-pilot-audio]');
+      await page.goto(`${origin}/${locale}/guides/index.html`, { waitUntil: 'load' });
+      await page.waitForSelector('.course-map__step.has-film');
       for (const path of PAGES)
         for (const problem of await problemsOf(page, `${origin}/${locale}/${path}`))
           found.push(`${locale}/${path} ${problem}`);

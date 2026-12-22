@@ -124,9 +124,15 @@
   :root #step-resources thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   :root #step-resources tbody th { padding-bottom: 0; border-bottom: 0; }
 
+  /* A film is a line among the facts of its card: a badge in the corner left the heading half a phone. */
+  :root .course-map__film-badge { display: none; }
+  :root .course-map__step.has-film h4 { padding-inline-end: 0; }
+  :root .course-map__step.has-film li[data-film] { display: block; }
+
   /* A finger needs 24px (WCAG 2.5.8). The padding of a link in a line of text moves nothing around it. */
   :where(main :is(li, p, td) > a) { padding-block: 5px; }
   :root .example-details > summary { min-height: 26px; }
+  :root select[data-pilot-audio] { min-height: 36px; margin-block: 6px; font: inherit; }
   :root :is(.site-crumbs, .slide-links, .footer-nav, .reference-links, .resource-index, .resource-links, .resource-group) a,
   :root .repo-link, :root .meta-content li > label { display: inline-block; min-height: 24px; }
 }
