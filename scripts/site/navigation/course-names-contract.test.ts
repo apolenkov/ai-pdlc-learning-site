@@ -150,7 +150,8 @@ await test('guide titles and redirects match their stable routes', async () => {
     const html =
       id === 'metarepo' ? meta : await readFile(resolve(directory, 'guides', route), 'utf8');
     assert.ok(html.includes(`data-stage="${id}"`), `${route}: stable data key`);
-    assert.equal(html.match(/<h1[^>]*>([^]*?)<\/h1>/u)?.[1], heading, `${route}: H1`);
+    const h1 = html.match(/<h1[^>]*>([^]*?)<\/h1>/u)?.[1];
+    assert.equal(h1?.replaceAll(/<\/?(?:span|wbr)[^>]*>/gu, ''), heading, `${route}: H1`);
     assert.ok(html.includes(`<title>${heading} · `), `${route}: document title`);
     const old = guideName.oldFile;
     assert.deepEqual(
