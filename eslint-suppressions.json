@@ -907,9 +907,6 @@
     }
   },
   "scripts/gates/boundaries-gate.test.ts": {
-    "@typescript-eslint/array-type": {
-      "count": 1
-    },
     "@typescript-eslint/use-unknown-in-catch-callback-variable": {
       "count": 1
     },
@@ -1067,9 +1064,6 @@
     }
   },
   "scripts/gates/secret-scan-gate.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    },
     "@typescript-eslint/restrict-template-expressions": {
       "count": 2
     },
@@ -5431,6 +5425,11 @@
       "count": 1
     }
   },
+  "standards/layout.ts": {
+    "@typescript-eslint/no-unsafe-type-assertion": {
+      "count": 2
+    }
+  },
   "standards/sdlc-analysis-standard/checks/contract.test.ts": {
     "sonarjs/cognitive-complexity": {
       "count": 1
@@ -5505,7 +5504,15 @@
       "count": 2
     }
   },
+  "standards/sdlc-analysis-standard/tools/standard-cli.ts": {
+    "@typescript-eslint/no-unsafe-type-assertion": {
+      "count": 1
+    }
+  },
   "standards/sdlc-analysis-standard/tools/update-standard.ts": {
+    "@typescript-eslint/no-unsafe-type-assertion": {
+      "count": 1
+    },
     "max-depth": {
       "count": 1
     },
@@ -5517,6 +5524,11 @@
     },
     "sonarjs/no-duplicate-string": {
       "count": 2
+    }
+  },
+  "standards/verify-hash.ts": {
+    "@typescript-eslint/no-unsafe-type-assertion": {
+      "count": 1
     }
   },
   "video/_shared/build-alignment.ts": {

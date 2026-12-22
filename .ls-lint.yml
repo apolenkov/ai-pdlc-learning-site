@@ -14,6 +14,28 @@ ls:
     | regex:META-INF
     # Shared film sources live once in video/_shared.
     | regex:_shared
+  .ts: kebab-case
+  .tsx: kebab-case
+  .mts: kebab-case
+  .js: kebab-case
+  .mjs: kebab-case
+  .cjs: kebab-case
+  .css: kebab-case
+  .html: kebab-case
+  .yaml: kebab-case
+  .yml: kebab-case
+  .tsv: kebab-case
+  .sh: kebab-case
+  .docx: kebab-case
+  .jpg: kebab-case
+  .png: kebab-case
+  .webp: kebab-case
+  .svg: kebab-case
+  .vtt: kebab-case
+  .srt: kebab-case
+  .woff2: kebab-case
+  .wav: kebab-case
+  .flac: kebab-case
   .md: >-
     kebab-case
     | regex:(SUPPORT|CODE_OF_CONDUCT|PULL_REQUEST_TEMPLATE|pull_request_template|bug_report|feature_request|Default)
@@ -22,14 +44,14 @@ ls:
     # Conventional course documents are uppercase: BOUNDARIES, COURSE-RULES, REPO-GUIDE, CHECKLIST.
     | regex:([A-Z_-]+|README\.ru|landing-films-VOICE-PACK)
   # Asset lookups use letter identifiers: film variants B.json .. I.json.
-  .json: kebab-case | regex:([B-I]|block-[0-9]+[bm]?-[A-Z][A-Za-z0-9]*(-take[0-9]+)?)
+  .json: kebab-case | regex:([B-I]|block-[0-9]+[bm]?-[A-Z](-take[0-9]+)?)
   # Case-sensitive film takes in raw alignment names: block-0-Z.alignment.json, block-9-At2.alignment.json and *.norm.alignment.json.
   .*.json: &alignment-json kebab-case | regex:(block-[0-9]+[bm]?-[A-Z][A-Za-z0-9]*(-take[0-9]+)?)
   .*.*.json: *alignment-json
   # Each bundled font family keeps its Open Font License filename: LICENSE-Inter-OFL.txt.
   .txt: kebab-case | regex:(Dockerfile|Chart|_helpers|migration_lock|AGENTS|LICENSE-(Inter|JetBrainsMono)-OFL)
   # Release verification reads the fixed MEDIA.sha256 manifest name.
-  .sha256: kebab-case | regex:MEDIA
+  .sha256: regex:MEDIA
 ignore:
   # Git metadata, dependencies, build products and temporary worktrees.
   - .git

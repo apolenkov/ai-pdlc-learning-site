@@ -16,17 +16,14 @@ const SCENE_GLOBALS: Readonly<Record<string, 'readonly'>> = {
   gsap: 'readonly',
 };
 const MAX_MODULE_LINES = 500;
+const MAX_TEST_FUNCTION_LINES = 100;
 // Files of the film project run as timers and animations in the browser; their names come from the page.
 const VIDEO_GLOB = 'video/**/*.{js,jsx,mjs,cjs,ts,tsx}';
 // Tool settings and scene loaders read a default export; every other module exports by name.
 const CONFIG_FILES = [
   'eslint.config.ts',
   '.dependency-cruiser.ts',
-  'knip.ts',
   'knip.config.ts',
-  'prettier.config.ts',
-  'stylelint.config.ts',
-  'playwright.config.ts',
   'commitlint.config.ts',
   'scripts/gates/test-run-reporter.ts',
   'video/block-0/pilot-en/prepare.ts',
@@ -122,15 +119,11 @@ export default defineConfig([
     configFiles: CONFIG_FILES,
   }),
   {
-    // The hash-pinned shared standard copy is never edited here; its own repository checks these rules.
-    files: ['standards/verify-hash.ts'],
+    // Keep the stricter course checks: void promises and unsafe type assertions fail everywhere.
+    files: ['**/*.{ts,tsx,mts,cts}'],
     rules: {
-      '@typescript-eslint/no-unsafe-argument': 'off',
-      '@typescript-eslint/no-unsafe-assignment': 'off',
-      '@typescript-eslint/no-unsafe-call': 'off',
-      '@typescript-eslint/no-unsafe-member-access': 'off',
-      '@typescript-eslint/no-unsafe-return': 'off',
-      '@typescript-eslint/restrict-template-expressions': 'off',
+      '@typescript-eslint/no-floating-promises': ['error', { ignoreVoid: false }],
+      '@typescript-eslint/no-unsafe-type-assertion': 'error',
     },
   },
   {
@@ -155,6 +148,15 @@ export default defineConfig([
     plugins: { 'test-body': { rules: { function: testBody } } },
     rules: {
       'test-body/function': 'error',
+      'max-lines-per-function': [
+        'error',
+        {
+          max: MAX_TEST_FUNCTION_LINES,
+          skipBlankLines: false,
+          skipComments: false,
+          IIFEs: true,
+        },
+      ],
       'no-restricted-syntax': ['error', NAMED_EXPORT, ...testSyntaxRules, emptyTestRule],
     },
   },

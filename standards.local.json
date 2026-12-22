@@ -3,8 +3,8 @@
   "tsconfigFiles": ["tsconfig.eslint.json", "tsconfig.browser.json", "tsconfig.pages.json"],
   "eslint": {
     "@typescript-eslint/no-magic-numbers:video/**": "Film storyboards state seconds and screen coordinates as literals; literalIgnorePaths in eslint.config.ts exempts video/.",
+    "ignores:**/gsap.min.js": "Copied third-party gsap.min.js library files are not our code.",
     "ignores:stages/**": "Published stage snapshots keep their own repository configuration and checks.",
-    "ignores:video/_shared/assets/**": "Copied third-party gsap.min.js library files are not our code.",
     "no-restricted-syntax:commitlint.config.ts": "Commitlint reads its configuration from the default export.",
     "no-restricted-syntax:knip.config.ts": "Knip reads its configuration from the default export.",
     "no-restricted-syntax:scripts/gates/test-run-reporter.ts": "node:test loads the custom reporter from its default export.",
@@ -18,10 +18,10 @@
     "sonarjs/no-duplicate-string:video/**": "Film storyboard scene scripts repeat on-screen phrases as literals; literalIgnorePaths in eslint.config.ts exempts video/."
   },
   "tsconfig": {
-    "skipLibCheck": "framer-motion types reference HTMLWebViewElement, absent from DOM (TS2552)."
+    "skipLibCheck": "framer-motion declarations reference HTMLWebViewElement, absent from the DOM library (TS2552), and eslint-plugin-project-structure types import a path its dependency does not export."
   },
   "layers": {
-    "code-without-tests": "One existing test support module imports shared test fixtures from a *.test folder; the exception names that module (1 dependency).",
-    "lib-lowest": "Four existing imports from two scripts/lib helpers into edition and site build modules; moving them would touch 18 test imports (4 dependencies)."
+    "code-without-tests": "One existing import from a test support module into shared test fixtures under a *.test folder; the exception names that import (1 dependency).",
+    "lib-lowest": "Four existing imports from two scripts/lib helpers into edition and site build modules; moving them would touch 18 test imports; the exception names those four imports (4 dependencies)."
   }
 }

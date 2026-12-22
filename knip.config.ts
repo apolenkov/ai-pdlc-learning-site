@@ -87,9 +87,10 @@ const config: KnipConfig = {
   ],
   // Each folder under stages/ was its own repository with its own package.json and checks.
   ignore: ['stages/**'],
-  // The copied shared layout exports one constant that it also uses inside the same file.
-  ignoreExportsUsedInFile: true,
-  // Files being edited in parallel: their unused export keywords are noted in the task report.
+  // One copied shared layout module exports a constant and a type used only inside that file.
+  ignoreIssues: {
+    'standards/layout.ts': ['exports', 'types'],
+  },
 };
 
 export default config;

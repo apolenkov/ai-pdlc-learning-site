@@ -79,7 +79,7 @@ const cases = [
   ['floating', 'Promise.resolve(1);\n', '@typescript-eslint/no-floating-promises'],
   [
     'floating-subtest',
-    "import test from 'node:test';\nawait test('parent', t => { t.test('child', () => { Promise.resolve(1); }); });\n",
+    "import test from 'node:test';\nawait test('parent', t => { t.test('child', () => {}); });\n",
     '@typescript-eslint/no-floating-promises',
   ],
   [
@@ -195,24 +195,42 @@ const weakTests = [
     ['node-test/no-constant-assertion', 'sonarjs/no-trivial-assertions'],
   ],
   // The next files import no assertion library.
-  ['empty', testImport + "await test('empty', () => {});\n", restricted],
-  ['comment', testImport + "await test('later', () => {\n  // nothing yet\n});\n", restricted],
+  [
+    'empty',
+    testImport + "await test('empty', () => {});\n",
+    [
+      '@typescript-eslint/no-empty-function',
+      'no-restricted-syntax',
+      'no-restricted-syntax',
+      'node-test/prefer-todo',
+    ],
+  ],
+  [
+    'comment',
+    testImport + "await test('later', () => {\n  // nothing yet\n});\n",
+    ['no-restricted-syntax', 'no-restricted-syntax', 'node-test/prefer-todo'],
+  ],
   [
     'options',
     testImport + "await test('slow', { timeout: 5 }, async () => {\n  // nothing yet\n});\n",
-    restricted,
+    ['no-restricted-syntax', 'no-restricted-syntax'],
   ],
   [
     'each',
     'declare const it: { each(values: number[]): (title: string, body: () => void) => Promise<void> };\n' +
       "await it.each([1])('later %s', () => {});\n",
-    restricted,
+    ['@typescript-eslint/no-empty-function', 'no-restricted-syntax'],
   ],
   [
     'subtest',
     testImport +
       "await test('outer', async t => {\n  t.assert.ok(process.env);\n  await t.test('inner', () => {});\n});\n",
-    restricted,
+    [
+      '@typescript-eslint/no-empty-function',
+      'no-restricted-syntax',
+      'no-restricted-syntax',
+      'node-test/prefer-todo',
+    ],
   ],
 ] as const;
 
@@ -227,13 +245,7 @@ const assertFixtureRules = (
   actual: readonly string[],
   expected: string | readonly string[] | null,
 ): void => {
-  if (expected === null) {
-    assert.deepEqual(actual, [], path);
-    return;
-  }
-  for (const rule of expectedRules(expected)) {
-    assert.ok(actual.includes(rule), `${path}: missing ${rule}; got ${actual.join(', ')}`);
-  }
+  assert.deepEqual(actual, [...expectedRules(expected)].sort(), path);
 };
 
 await test('lint rejects duplicate, empty and trivial tests in every test directory', async (t) => {
