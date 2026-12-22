@@ -9,7 +9,7 @@
 4. Образец сцены с записью: `git show 66f84526~1:video/block-0a/film/compositions/scene-03.html` (старый стиль пилота, но приёмы `Kit.screen`, withHover/noPulse, retime — рабочие). Настройки записей запускаются из `assets/rec/retime-recordings.ts` по имени сцены.
 
 ## Что делаешь
-Для каждой своей сцены: `compositions/scene-NN.html` (шаблон `<template id="scene-NN-template">`, `data-duration` = `duration` из `scenes.json`), при записях экрана — `node --experimental-strip-types assets/rec/retime-recordings.ts scene-NN-name` (якоря «время записи → время сцены» из `S.t`/alignment; ускорять запись нельзя, только держать кадр или явно вырезать неподвижный участок; результат — `*.retimed.mp4` + `*.first.png`).
+Для каждой своей сцены: `compositions/scene-NN.html` (шаблон `<template id="scene-NN-template">`, `data-duration` = `duration` из `scenes.json`), при записях экрана — `node assets/rec/retime-recordings.ts scene-NN-name` (якоря «время записи → время сцены» из `S.t`/alignment; ускорять запись нельзя, только держать кадр или явно вырезать неподвижный участок; результат — `*.retimed.mp4` + `*.first.png`).
 Исходные записи 1920×1080 лежат в `assets/rec/*.mp4` (git-ignored), клики — `*.clicks.json`. Смотреть содержимое записи: `ffmpeg -i x.mp4 -vf "fps=2,scale=640:-1,tile=4x3" -frames:v 1 /tmp-замена-в-scratchpad/x.jpg` и Read на jpg. Временные файлы — только в scratchpad сессии, не в `/tmp`.
 
 ## Строго

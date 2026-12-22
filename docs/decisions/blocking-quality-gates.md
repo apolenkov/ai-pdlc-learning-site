@@ -48,7 +48,7 @@ GitLab CI убрали и сборку сайта: сайт собирали л�
 
 - `source-checks` запускается автоматически на каждом merge request и на главной ветке и включает gitleaks, `npm audit --audit-level=high`,
   ESLint, Prettier, типы, строгую проверку OpenSpec, тесты и сборку сайта.
-- `audit:high` падает и на найденной уязвимости, и на недоступном реестре (fail-closed); поведение проверено на loopback-реестре в `scripts/audit-gate.test.ts`.
+- `audit:high` падает и на найденной уязвимости, и на недоступном реестре (fail-closed); поведение проверено на loopback-реестре в `scripts/gates/audit-gate.test.ts`.
 - Мутационный гейт Stryker на калькуляторе (`mutation:credit`) блокирует merge request при счёте ниже 70.
 - `test:coverage` (c8 с `--all`) считает незагруженные production-файлы покрытыми на 0% и падает ниже порогов из `.c8rc.json`; тестовые опоры (`*-test-support.ts`, `learner-guide-contract*.ts`) и файлы только с типами в реестр не входят. Пороги выставлены чуть ниже замера и поднимаются вместе с покрытием.
 - `npm run boundaries` (dependency-cruiser) падает на циклах, импортах рантайма из `scripts` в браузерный код, импортах тестов из production и неразрешимых импортах.

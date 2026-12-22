@@ -7,9 +7,9 @@ Chrome не пускает окно схемы PDLC на другой локал
 
 ## What Changes
 
-- `scripts/build-learning-pages.ts` перестаёт создавать `dist/site/site-offline.zip`; модуль `scripts/offline-site.ts`, его
+- `scripts/site/build/build-learning-pages.ts` перестаёт создавать `dist/site/site-offline.zip`; модуль `scripts/offline-site.ts`, его
   тест и `stryker.offline.config.json` удаляются.
-- Список файлов сайта, на который опираются тесты, сохраняется отдельным модулем `scripts/site-file-list.ts`
+- Список файлов сайта, на который опираются тесты, сохраняется отдельным модулем `scripts/site/build/site-file-list.ts`
   (`SITE_FILE_LIST`) с прежним содержимым.
 - С карты курса (`guides/index.html`) снимается карточка «Без сети» со ссылкой на ZIP; в блоке «Как пользоваться картой»
   остаются четыре карточки.

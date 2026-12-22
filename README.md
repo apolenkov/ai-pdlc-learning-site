@@ -44,7 +44,7 @@ docs/pages/sdlc-development/     HTML, CSS and TypeScript of the course, written
         │  npm run build:site    TypeScript run directly by Node, no site framework
         ▼
 dist/site/                       English (root), /ru/ and /he/ pages; English and Hebrew come from
-        │                        phrase catalogs in scripts/i18n/; films are pinned by SHA-256
+        │                        phrase catalogs in data/i18n/; films are pinned by SHA-256
         │                        to the media-v1 release
         ▼
 checks on every pull request ──► GitHub Pages, published from main only
@@ -119,7 +119,19 @@ stages/                          учебные комплекты шагов п
 skills/setup-analysis-workspace/   учебный навык подготовки рабочего места
 skills/course-video/              правила производства роликов курса
 video/                           исходники роликов: сцены, раскадровки, субтитры; озвучка и mp4 вне Git
-scripts/                         сборка сайта, предпросмотр, проверки и их тесты
+data/i18n/                       переводы: en/ и he/, файлы названы по странице и номеру части
+scripts/                         сборка сайта, предпросмотр, проверки; тест лежит рядом с кодом
+├─ site/                         build — сборка и предпросмотр, navigation — меню и карта курса,
+│                                pages — отдельные страницы, layout — вёрстка
+├─ guides/                       гайды: данные, правила текста, контракт шагов, оформление
+├─ lessons/                      уроки этапов: архитектура, тестирование, выпуск, наблюдение
+├─ help-reference/               роли и глоссарий
+├─ maturity-content/             данные карт зрелости
+├─ video/                        субтитры, ролики курса, плееры, загрузка из релиза, звук
+├─ i18n/                         перевод страниц и переключатель языка
+├─ gates/                        проверки перед коммитом и отправкой
+├─ lib/                          общие помощники и поддержка тестов
+└─ learner-guide-types.ts        типы гайдов; путь закреплён, не переносите
 openspec/                        требования к самому репозиторию: принятые спецификации и изменения
 docs/decisions/                  архитектурные решения (ADR)
 docs/COURSE-RULES.md              правила оформления курса (проверки в npm test)
@@ -152,7 +164,7 @@ npm run build:site
 ```
 
 Первая команда скачивает ролики без авторизации и проверяет размер и SHA-256. Без локального mp4 сборка скрывает плеер.
-Для режима `customdev` собирайте сайт командой `COURSE_NAV=customdev npm run build:site`: перед ней `media:fetch` скачивает картинки из релиза `course-images-v1`, прямой запуск `scripts/build-learning-pages.ts` их не скачивает.
+Для режима `customdev` собирайте сайт командой `COURSE_NAV=customdev npm run build:site`: перед ней `media:fetch` скачивает картинки из релиза `course-images-v1`, прямой запуск `scripts/site/build/build-learning-pages.ts` их не скачивает.
 Ролик П2 (`block-0a`) в выпуск не вошел. Исходники — в `video/`, озвучка — в релизе (`npm run video:fetch-sources`); записей экрана в Git нет. Правила производства — в [руководстве по видео](skills/course-video/SKILL.md).
 
 ### Проверки и публикация

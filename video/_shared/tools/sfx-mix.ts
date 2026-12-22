@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Video sound (TASK-588): SFX from video/_shared/sfx on top of the finished mp4's voiceover. The picture is not re-encoded.
-// node --experimental-strip-types video/_shared/tools/sfx-mix.ts <film dir> <source.mp4> <out.mp4>
+// node video/_shared/tools/sfx-mix.ts <film dir> <source.mp4> <out.mp4>
 // Reads <film>/sfx.json, <film>/scenes.json, <film>/assets/vo/scene-NN.alignment.json; the master is brought to −16 LUFS (single standard),
 // true peak ≤ −1.5 dBTP (alimiter). Writes <out>.sfx.json next to it — the report for sfx-gate.ts.
 //

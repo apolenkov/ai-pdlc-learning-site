@@ -1,8 +1,8 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 
-import { SIZE_LIMIT } from '../page-parts.ts';
-import { escapeHtml, renderSiteNavigation } from '../site-navigation-contract.ts';
+import { SIZE_LIMIT } from '../site/build/page-parts.ts';
+import { escapeHtml, renderSiteNavigation } from '../site/navigation/site-navigation-contract.ts';
 import { helpReferenceCatalog, validateHelpReferenceCatalog } from './catalog.ts';
 import { roleSchemaPanels, roleTeamPanels } from './role-panels.ts';
 import type {

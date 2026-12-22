@@ -10,12 +10,12 @@
 - `film/assets/vo/scene-NN.*` — голос Allan, `eleven_v4`, lead 2,0 с у сцены 1; тайминги слов — из синтеза ElevenLabs (with-timestamps). Исходные блоки — `film/assets/vo/`.
 - `landing-route.vtt` — субтитры (`tools/make-vtt.ts`), `landing-route.chapters.{json,vtt}` — главы по сценам (`tools/make-chapters.ts`).
 - `landing-route-poster.webp` — постер 1280×720: кадр 0 веб-версии, подпись «● AI PDLC Learning» в нём поднята на 80 px (TASK-923, 23.11): так на 1440 она не уходит под панель плеера. `tools/assemble.ts` пишет кадр 0 без этого сдвига — после пересборки сдвиг повторить.
-- `video-manifest.json` — url и sha256 mp4, мастер, постер и дорожки (`tracks`: субтитры, главы vtt и json) с sha256 и размером; `MEDIA.sha256` — те же файлы и голос сцен. Оба пишет `film/tools/pin-media.ts`, сверяет `scripts/landing-route-film.test.ts`.
+- `video-manifest.json` — url и sha256 mp4, мастер, постер и дорожки (`tracks`: субтитры, главы vtt и json) с sha256 и размером; `MEDIA.sha256` — те же файлы и голос сцен. Оба пишет `film/tools/pin-media.ts`, сверяет `scripts/video/player/landing-route-film.test.ts`.
 
 ## Как собрать
 
 ```sh
-node --experimental-strip-types video/landing-route/film/tools/shoot-page.ts https://apolenkov.github.io/ai-pdlc-learning-site/
+node video/landing-route/film/tools/shoot-page.ts https://apolenkov.github.io/ai-pdlc-learning-site/
 node video/voice-landing.ts --only=landing-route        # сборка из готового голоса; платный синтез — только с --synthesize (нужен прокси elevenlabs-proxy из Связки ключей)
 cd video/landing-route/film
 node tools/wrap-scene.ts && node tools/build-index.ts .
@@ -33,7 +33,7 @@ node tools/assemble.ts &&                                   # renders/final/: 10
 - Кадр снят `tools/shoot-page.ts` с публичной главной 30.11; точки камеры сцен сдвинуты на смещение своих разделов (полоса PDLC +212, «Намерение и план» +237, «Анализ» +236, «Справка» +215).
 - Сцена 01: выноска «До результата» над правым краем заголовка: справа в шапке теперь плеер, под заголовком — описание; «Один маршрут» гаснет до её появления. Сцена 02: кольцо «Практикум» на `ctas[4]` (`ctas[3]` — «Карта зрелости» этапа 04); «В работе» отмечает узлы этапов 03, 05–07, а не ссылки «Карта зрелости →». Сцена 04: кольца на обеих карточках раздела «02 · Анализ»; выноска первой карточки — «Ступени зрелости», по названию карточки «Ступени зрелости анализа» (голос v1 называет её картой зрелости анализа).
 - `hyperframes check` пяти сцен — 0 ошибок и предупреждений; `assemble.ts`: 2118 кадров, 70,6 с, −16,2 LUFS, true peak −5,42 dBTP.
-- Выноски одной сцены не видны одновременно: следующая появляется, когда предыдущая уже погасла (гаснет 0,3 с после `until`); это проверяет тест `scripts/landing-route-film.test.ts`.
+- Выноски одной сцены не видны одновременно: следующая появляется, когда предыдущая уже погасла (гаснет 0,3 с после `until`); это проверяет тест `scripts/video/player/landing-route-film.test.ts`.
 - Субтитры, главы, голос и постер побайтно совпадают с v1 (постер v1 перед `tools/pin-media.ts` скопирован в `film/renders/final/`, иначе его заменит кадр 0 из `assemble.ts`); кадры пяти сцен сверены с v1 на одинаковых таймкодах.
 
 ## Проверки v1
@@ -43,4 +43,4 @@ node tools/assemble.ts &&                                   # renders/final/: 10
 - Субтитры — 17 реплик, каждая 1–7 с: по «:»/«;» режется только предложение длиннее 62 знаков (`tools/make-vtt.ts`).
 - Кадры стыков сцен и всех выносок — просмотрены; выноска «Карта PDLC» убрана (под ссылкой закрывала заголовок, справа указывала бы на «Справку»), у ссылки осталось кольцо.
 - whisper по готовому ролику совпадает с текстом диктора; фраза «Курсы есть у первых двух этапов» на длинном прогоне пропущена распознаванием, отдельный прогон сцены 2 её находит.
-- Нет CustomDev, команды развития и аудита — тест `scripts/landing-route-film.test.ts`.
+- Нет CustomDev, команды развития и аудита — тест `scripts/video/player/landing-route-film.test.ts`.

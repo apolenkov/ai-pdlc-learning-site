@@ -12,7 +12,7 @@ import {
 export type { TranslationDictionary } from './core.ts';
 export { normalizeTranslationText, translateTree } from './core.ts';
 
-const CATALOG_DIRECTORY = resolve(dirname(fileURLToPath(import.meta.url)), 'catalogs');
+const CATALOG_DIRECTORY = resolve(dirname(fileURLToPath(import.meta.url)), '../../data/i18n/en');
 const PROTECTED_ELEMENTS = new Set(['code', 'pre', 'script', 'style', 'textarea']);
 const escapeText = (value: string): string =>
   value.replace(/&/gu, '&amp;').replace(/</gu, '&lt;').replace(/>/gu, '&gt;');

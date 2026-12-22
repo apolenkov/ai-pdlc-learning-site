@@ -23,5 +23,5 @@ TASK-563: этап 1 единой модели PDLC «Намерение и пл
 
 ## Impact
 
-`course-names.json`, `route-steps.json`, `scripts/course-map.ts`, route strip, навигация, манифесты маршрутов и ресурсов, контракты гайдов, `standards/sdlc-analysis-standard`
+`course-names.json`, `route-steps.json`, `scripts/site/navigation/course-map.ts`, route strip, навигация, манифесты маршрутов и ресурсов, контракты гайдов, `standards/sdlc-analysis-standard`
 (шаблон и проверка), `video/block-i1…i4`. Регистрация — только после слияния P6. Выпуск и рендер — по слову координатора 008.

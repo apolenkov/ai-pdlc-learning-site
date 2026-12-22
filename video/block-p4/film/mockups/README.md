@@ -7,9 +7,9 @@
 Из корня worktree:
 
 ```sh
-node --experimental-strip-types video/block-p4/film/mockups/build.ts
-node --experimental-strip-types video/block-p4/film/mockups/check-source.ts
-node --experimental-strip-types video/block-p4/film/mockups/prepare-review.ts <OUT-вне-worktree>
+node video/block-p4/film/mockups/build.ts
+node video/block-p4/film/mockups/check-source.ts
+node video/block-p4/film/mockups/prepare-review.ts <OUT-вне-worktree>
 ```
 
 Генератор пишет только внутри mockups. Поля времени и midpoint — [snapshot-times.json](snapshot-times.json). В каждом состоянии чтение ≥слов/3+1 с после полного появления; новые UI-пары появляются перед командой. Это не обещание вместить команды в будущую VO. Альтернатива — компактный маршрут со ссылкой на гайд из [брифа сцены 03](../briefs/scene-03.md).

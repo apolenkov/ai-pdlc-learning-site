@@ -1,8 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
-import type { SiteEntry } from '../../bilingual-routes.ts';
-import { examplePagePath, renderExamplePage } from '../../example-pages.ts';
+import type { SiteEntry } from '../bilingual-routes.ts';
+import { examplePagePath, renderExamplePage } from '../../site/pages/example-pages.ts';
 
 export type HebrewIntentTemplateEntries = {
   sourcePages: { path: string; content: string }[];

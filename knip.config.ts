@@ -17,13 +17,13 @@ const config: KnipConfig = {
     'scripts/i18n/runtime-entry.ts',
 
     // Standalone maintenance tools run by hand.
-    'scripts/check-caption-timing.ts',
-    'scripts/pilot-video-preview.ts',
-    'scripts/pin-caption-delivery.ts',
-    'scripts/render-course-film.ts',
-    'scripts/sfx-course.ts',
-    'scripts/sfx-motion.ts',
-    'scripts/vo-levels.ts',
+    'scripts/video/captions/check-caption-timing.ts',
+    'scripts/video/pilot/pilot-video-preview.ts',
+    'scripts/video/captions/pin-caption-delivery.ts',
+    'scripts/video/course-film/render-course-film.ts',
+    'scripts/video/sound/sfx-course.ts',
+    'scripts/video/sound/sfx-motion.ts',
+    'scripts/video/sound/vo-levels.ts',
 
     // Film production tools, scene sources and browser kit loaded by film pages.
     // Only runnable files are listed: library modules are checked through their imports.

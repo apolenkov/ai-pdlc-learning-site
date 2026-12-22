@@ -1,7 +1,7 @@
 # Пересборка сцены из чистого клона
 
 - В Git только `*.alignment.json`; озвучку (`film/assets/vo*/`) сначала скачайте: `npm run video:fetch-sources`. После переозвучки:
-  `node --experimental-strip-types scripts/pack-film-sources.ts <ролик>`, загрузить архив в `media-v1`, закоммитить `sources-manifest.json`.
+  `node scripts/video/release/pack-film-sources.ts <ролик>`, загрузить архив в `media-v1`, закоммитить `sources-manifest.json`.
   Манифест без `url` (`block-0`) не публикуется: архив не загружать. Удалили дубль — уберите его строку из манифеста.
   `MEDIA.sha256` хранит хеши всех mp3 и рендеров. Любую сцену любого ролика перерендерьте из каталога `film`:
   `node tools/scene.ts N render`, склейка с мастером из Registry — по `video-manifest.json` (`master.url`) через ffmpeg.
@@ -12,7 +12,7 @@
   более поздняя переозвучка (части 2, 3, 6, 8) осталась у автора и в Git не входит.
 - Общие файлы роликов (`tools/*.ts`, `kit/*`, шрифты, GSAP, скетчи, словари, `hyperframes.json`) — эталон в `video/_shared`;
   `npm run video:prepare` раскладывает его по роликам по `film-files.json`, копии в Git не идут; `npm run video:check` и тест
-  `scripts/video-shared.test.ts` ловят расхождения, устаревшие копии и дубли. Варианты нескольких роликов (`build-index`,
+  `scripts/video/kit/video-shared.test.ts` ловят расхождения, устаревшие копии и дубли. Варианты нескольких роликов (`build-index`,
   `components.css` у landing-роликов, `mix-ducked.ts` с пределом −4,5 dBTP, `sketches.js`, блоки озвучки)
   раскладывает та же команда по `video/_shared/film-copies*.json` — см. `video/_shared/SHARED.md`.
   `kit/kit.js` собирает `build-kit.ts`, в Git его нет.

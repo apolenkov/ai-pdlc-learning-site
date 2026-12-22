@@ -9,8 +9,8 @@ ls:
   .html: kebab-case
   # Preserve conventional repository documents, GitLab Default templates, translated READMEs and the named voice pack.
   .md: kebab-case | regex:[A-Z_-]+|Default|README\.en|landing-films-VOICE-PACK
-  # Asset lookups use flattened guide paths, letter identifiers and case-sensitive film take names.
-  .json: kebab-case | regex:(guides|examples)__[a-z0-9-]+|[B-I]|block-[0-9]+[bm]?-[A-Z](-take[0-9]+)?
+  # Asset lookups use letter identifiers and case-sensitive film take names.
+  .json: kebab-case | regex:[B-I]|block-[0-9]+[bm]?-[A-Z](-take[0-9]+)?
   .yaml: kebab-case
   .yml: kebab-case
   # Keep each bundled font family identifiable in its Open Font License filename.

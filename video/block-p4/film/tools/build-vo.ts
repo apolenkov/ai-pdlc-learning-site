@@ -180,7 +180,7 @@ const prepared = ['0m', 0, '0b', ...Array.from({ length: 6 }, (_, i) => i + 1)].
 });
 
 // W3b (TASK-685): block 0m was not re-voiced. The active scene-0m.mp3 is the same recording, level-matched
-// (scripts/vo-levels.ts), so its bytes differ from block-0m.mp3. The build does not overwrite it
+// (scripts/video/sound/vo-levels.ts), so its bytes differ from block-0m.mp3. The build does not overwrite it
 // and stops BEFORE the first directory/file if it is missing. The other blocks (0, 0b, 1–6) were re-voiced and are replaced.
 const KEEP_ACTIVE = new Set(['0m']);
 for (const n of KEEP_ACTIVE) {

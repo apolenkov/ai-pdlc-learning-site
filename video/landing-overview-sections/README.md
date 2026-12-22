@@ -11,12 +11,12 @@
 - `film/assets/vo/scene-NN.{mp3,alignment.json,alignment.js}` — озвучка по сценам (6 блоков, источник — `film/assets/vo/block-N.*`).
 - `film/work/vo-input.md` — текст диктора v4 с фонетикой; `film/work/scenes/NN.js` — сцены; `film/sfx.json` — план звука (`tools/make-sfx.ts`).
 - `landing-overview-sections.vtt` — субтитры (21 реплика в v6, `tools/make-vtt.ts`); `.chapters.json`/`.chapters.vtt` — 6 глав по сценам (`tools/make-chapters.ts`), конец — по длительности ролика.
-- `video-manifest.json` — пины v6: web (релиз `media-v1`, URL по sha256), master — пин утерянного мастера v5b; длительность 87,3 с, 21 реплика, 6 глав; тест глав `scripts/landing-overview-chapters.test.ts` сверяет пины с `MEDIA.sha256`.
+- `video-manifest.json` — пины v6: web (релиз `media-v1`, URL по sha256), master — пин утерянного мастера v5b; длительность 87,3 с, 21 реплика, 6 глав; тест глав `scripts/video/player/landing-overview-chapters.test.ts` сверяет пины с `MEDIA.sha256`.
 - `film/credits.txt` — музыка и эффекты: источники, лицензии, изменения (те же, что в v3).
 
 ## Как собрать
 
-v6 — без музыки и мастера: `node --experimental-strip-types film/work/section-removal/edit-sources.ts <film>` по исходникам v5b (для точного JPEG crop нужны Python 3 и Pillow/PIL), затем шаги ниже для сцен 5–6 и `sh film/work/section-removal/assemble.ts <v5b mp4>` (гейты: 2619 кадров, 87,3 с, −16 ± 0,5 LUFS, TP ≤ −4,5 dBTP). Разделы ниже про переозвучку, мастер и микс описывают v4–v5b.
+v6 — без музыки и мастера: `node film/work/section-removal/edit-sources.ts <film>` по исходникам v5b (для точного JPEG crop нужны Python 3 и Pillow/PIL), затем шаги ниже для сцен 5–6 и `sh film/work/section-removal/assemble.ts <v5b mp4>` (гейты: 2619 кадров, 87,3 с, −16 ± 0,5 LUFS, TP ≤ −4,5 dBTP). Разделы ниже про переозвучку, мастер и микс описывают v4–v5b.
 
 ```sh
 cd video/landing-overview-sections/film

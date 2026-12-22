@@ -3,9 +3,9 @@ import { resolve } from 'node:path';
 import { build } from 'esbuild';
 
 import { translateHtml } from '../html.ts';
-import type { SiteEntry } from '../../bilingual-routes.ts';
-import { SUPPORTED_LOCALES } from '../../bilingual-locales.ts';
-import { addLanguageSwitch } from '../../bilingual-ui.ts';
+import type { SiteEntry } from '../bilingual-routes.ts';
+import { SUPPORTED_LOCALES } from '../bilingual-locales.ts';
+import { addLanguageSwitch } from '../bilingual-ui.ts';
 import { hasHebrewPage, hebrewDictionary } from './catalogs.ts';
 import { hebrewIntentTemplateEntries } from './intent-templates.ts';
 

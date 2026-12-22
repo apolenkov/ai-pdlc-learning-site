@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const film = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = resolve(film, '..');
-const MEDIA_RELEASE = 'https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1'; // like scripts/media-release.ts
+const MEDIA_RELEASE = 'https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1'; // like scripts/video/release/media-release.ts
 const sha = (rel: string) =>
   createHash('sha256')
     .update(readFileSync(resolve(dir, rel)))

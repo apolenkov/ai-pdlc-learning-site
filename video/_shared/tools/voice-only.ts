@@ -6,8 +6,8 @@
 // AAC-LC 128k (default) or 192k, 48 kHz mono, video copied, +faststart. With no options argv matches r3 (stage3-remux/COMMANDS.json);
 // only inputs, delays, base length, line trimming, timebase and output path differ.
 //
-//   node --experimental-strip-types video/_shared/tools/voice-only.ts --from-pin <config.json> [--plan-only]
-//   node --experimental-strip-types video/_shared/tools/voice-only.ts --from-render <config.json> [--plan-only]
+//   node video/_shared/tools/voice-only.ts --from-pin <config.json> [--plan-only]
+//   node video/_shared/tools/voice-only.ts --from-render <config.json> [--plan-only]
 //
 // --from-pin input is the video's 720p pin with finished audio; line delay = data-start × 48000 + δ,
 // δ (deltaSamples48) = expectedDelta16 × 3 from the config (no default; in r3 80 → 240 samples, 5 ms).

@@ -2,7 +2,7 @@
   "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
   "testRunner": "command",
   "commandRunner": {
-    "command": "node --experimental-strip-types --test scripts/credit-calculator.test.ts"
+    "command": "node --test scripts/site/pages/credit-calculator.test.ts"
   },
   "mutate": ["docs/pages/sdlc-development/examples/credit-calculator.ts"],
   "coverageAnalysis": "off",

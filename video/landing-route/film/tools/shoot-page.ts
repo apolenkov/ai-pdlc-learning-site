@@ -1,5 +1,5 @@
 // Landing frame for the "page window" template: page snapshot and rectangles of its parts
-//   node --experimental-strip-types tools/shoot-page.ts <url> [film dir]
+//   node tools/shoot-page.ts <url> [film dir]
 // Width 1664 CSS at DPR 2 → assets/page/page.jpg (3328 px). Coordinates in assets/page/rects.json — in units
 // kit/pagewin.js: x = CSS + 128 (page sits in the 1920 frame with 128 offset), y = CSS. Page height
 // script writes into kit/pagewin.css. Animations disabled so the frame doesn't depend on the snapshot moment
@@ -7,7 +7,7 @@ import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
-import { findChrome } from '../../../../scripts/find-chrome.ts';
+import { findChrome } from '../../../../scripts/lib/find-chrome.ts';
 
 const url = process.argv[2];
 if (!url) throw new Error('usage: shoot-page.ts <url> [film dir]');

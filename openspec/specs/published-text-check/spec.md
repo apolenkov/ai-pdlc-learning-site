@@ -8,7 +8,7 @@
 
 ### Requirement: Internal names are checked from a private fingerprint file
 
-Репозиторий SHALL NOT хранить отпечатки внутренних имен. `scripts/check-published-site.ts` SHALL читать их из файла вне репозитория: путь из `CORP_GUARD_FINGERPRINTS`, иначе `~/.config/customdev-learning/internal-names.sha256`, по одному SHA-256 в строке. Найденный файл SHALL проверяться всегда, в том числе при `CORP_GUARD_STOPLIST=none`. Пустой файл и строка, не похожая на SHA-256, SHALL ронять проверку. Сообщения SHALL NOT содержать отпечатки.
+Репозиторий SHALL NOT хранить отпечатки внутренних имен. `scripts/gates/check-published-site.ts` SHALL читать их из файла вне репозитория: путь из `CORP_GUARD_FINGERPRINTS`, иначе `~/.config/customdev-learning/internal-names.sha256`, по одному SHA-256 в строке. Найденный файл SHALL проверяться всегда, в том числе при `CORP_GUARD_STOPLIST=none`. Пустой файл и строка, не похожая на SHA-256, SHALL ронять проверку. Сообщения SHALL NOT содержать отпечатки.
 
 #### Scenario: The built site carries a listed word
 
