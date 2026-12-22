@@ -5,7 +5,11 @@ import { STEPS, STEPS_INTENT } from './strip.ts';
 import { englishRoute, routeStepLabel, routeText } from './locale.ts';
 
 const esc = (text: string): string =>
-  text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  text
+    .replace(/&/gu, '&amp;')
+    .replace(/</gu, '&lt;')
+    .replace(/>/gu, '&gt;')
+    .replace(/"/gu, '&quot;');
 
 export type Crumb = { label: string; href?: string };
 type CrumbInput = {
