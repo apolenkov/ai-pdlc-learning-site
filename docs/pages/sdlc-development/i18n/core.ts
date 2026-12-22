@@ -3,11 +3,10 @@ export type TranslationDictionary = Readonly<Record<string, string>>;
 const PROTECTED_TREE_KEYS =
   /^(?:command|code|path|url|href|src|id|anchor|slug|parameter|flag|placeholderValue)$/iu;
 
-/** Match source text independent of line breaks, indentation, or HTML non-breaking spaces. */
-export const normalizeTranslationText = (value: string): string =>
+/** The text a browser shows for the character references used in the course sources. */
+export const decodeHtmlEntities = (value: string): string =>
   value
-    .replace(/&nbsp;|&#160;|&#x0*a0;/giu, ' ')
-    .replace(/\u00a0/gu, ' ')
+    .replace(/&nbsp;|&#160;|&#x0*a0;/giu, '\u00a0')
     .replace(/&amp;/gu, '&')
     .replace(/&quot;/gu, '"')
     .replace(/&#39;|&apos;/gu, "'")
@@ -18,8 +17,12 @@ export const normalizeTranslationText = (value: string): string =>
     )
     .replace(/&#x([\da-f]+);/giu, (_entity, hexadecimal: string) =>
       String.fromCodePoint(Number.parseInt(hexadecimal, 16)),
-    )
-    .replace(/[\t\n\r ]+/gu, ' ')
+    );
+
+/** Match source text independent of line breaks, indentation, or HTML non-breaking spaces. */
+export const normalizeTranslationText = (value: string): string =>
+  decodeHtmlEntities(value)
+    .replace(/[\t\n\r \u00a0]+/gu, ' ')
     .trim()
     .normalize('NFC');
 
