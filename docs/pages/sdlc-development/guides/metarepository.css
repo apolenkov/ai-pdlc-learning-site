@@ -205,5 +205,5 @@ a:where(.skip-link, .site-topbar *, .course-route :not(.course-route__word), .he
   :root:not(:has(body[data-stage])) { --site-nav-reserve: max(164px, 11rem); }
 }
 .terminal-copy pre code { font-size: .9rem; }
-.meta-content .reading-time { margin: 12px 0; }
+.meta-content :is(.reading-time, .check__toast:not(:empty)) { margin: 12px 0; }
 }
