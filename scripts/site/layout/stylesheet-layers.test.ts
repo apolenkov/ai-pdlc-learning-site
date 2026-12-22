@@ -48,6 +48,12 @@ const BLOCK = /^@layer\s+([\w.-]+)$/u;
 
 await test('the cascade order is one list and every published rule sits in a layer of it', async () => {
   const sheets = await publishedSheets();
+  // Sheets that do not come from the folder of the pages.
+  for (const name of ['language-switch.css', 'he/hebrew.css'])
+    assert.ok(
+      sheets.some((sheet) => sheet.name === name),
+      `${name} is checked`,
+    );
   const tokens = sheets.find(({ name }) => name === 'tokens-base.css');
   assert.ok(tokens, 'missing tokens-base.css');
   const order = ORDER.exec(topLevel(tokens.css)[0] ?? '')?.[1]?.split(/\s*,\s*/u) ?? [];

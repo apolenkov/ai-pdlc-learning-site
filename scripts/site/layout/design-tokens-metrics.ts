@@ -16,6 +16,10 @@ const DEFINITION = /^\s*--[\w-]+\s*:/u;
 const RADIUS = /border-radius\s*:\s*([^;}]+)/u;
 const IN_SCALE = /^(?:0|4px|8px|12px|16px|999px|50%|inherit|var\(.*\))$/u;
 
+/** Colours spelled out as a value or as a name; the text comes without comments. */
+const countColors = (css: string): number =>
+  (css.match(COLOR)?.length ?? 0) + (css.match(NAMED)?.length ?? 0);
+
 const cssOf = (file: string, text: string): string =>
   file.endsWith('.html')
     ? [...text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gu)].map(([, css]) => css).join('\n')
@@ -27,13 +31,12 @@ export const measure = (
 ): Readonly<Record<string, CoreMetrics>> =>
   Object.fromEntries(
     files.map((file) => {
-      let rawColors = 0;
       let radiusOffScale = 0;
       let literalShadows = 0;
       const css = cssOf(file, readFileSync(resolve(root, file), 'utf8')).replace(COMMENT, '');
+      // A colour is raw inside a custom property too: only the token file may hold values.
+      const rawColors = countColors(css);
       for (const line of css.split('\n')) {
-        // A colour is raw inside a custom property too: only the token file may hold values.
-        rawColors += (line.match(COLOR)?.length ?? 0) + (line.match(NAMED)?.length ?? 0);
         if (DEFINITION.test(line)) continue;
         const radius = RADIUS.exec(line)?.[1]?.trim();
         if (radius && !IN_SCALE.test(radius)) radiusOffScale += 1;
@@ -45,8 +48,7 @@ export const measure = (
   );
 
 /** Raw colours of a stylesheet kept as text, for the sheets that the build generates. */
-export const rawColorsOf = (css: string): number =>
-  css.replace(COMMENT, '').match(COLOR)?.length ?? 0;
+export const rawColorsOf = (css: string): number => countColors(css.replace(COMMENT, ''));
 
 /** Custom properties of the first :root block, in order. */
 export const rootTokens = (css: string): ReadonlyMap<string, string> => {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { relative, resolve } from 'node:path';
 import test from 'node:test';
 
 import { measure, rawColorsOf, rootTokens, type CoreMetrics } from './design-tokens-metrics.ts';
@@ -9,8 +9,10 @@ import { LANGUAGE_SWITCH_CSS } from '../../i18n/bilingual-language-switch.ts';
 const PAGES = resolve(import.meta.dirname, '../../../docs/pages/sdlc-development');
 /** The only stylesheet that may spell a colour out. */
 const TOKENS = 'tokens-base.css';
+/** The sheet of the Hebrew edition is published too, but it lives next to the translation scripts. */
+const HEBREW = relative(PAGES, resolve(import.meta.dirname, '../../i18n/hebrew/hebrew.css'));
 /** Every stylesheet of the pages: a new file is covered without touching this test. */
-const STYLESHEETS = readdirSync(PAGES, { recursive: true, encoding: 'utf8' })
+const STYLESHEETS = [...readdirSync(PAGES, { recursive: true, encoding: 'utf8' }), HEBREW]
   .filter((file) => file.endsWith('.css'))
   .map((file) => file.replaceAll('\\', '/'))
   .sort();
@@ -23,9 +25,9 @@ const STYLED_PAGES = readdirSync(PAGES, { recursive: true, encoding: 'utf8' })
 
 type Ceilings = Omit<CoreMetrics, 'rawColors'>;
 /** Radii off the scale and shadows spelled out in a rule may only get rarer; a file without a line has none.
- * Lower a number when a migration step lands; never raise it. */
+ * The numbers are exact: a rule that goes away takes its number down with it, so nothing can come back unseen. */
 const CEILINGS: Readonly<Record<string, Ceilings>> = {
-  'analytics-deck-base.css': { radiusOffScale: 0, literalShadows: 3 },
+  'analytics-deck-base.css': { radiusOffScale: 0, literalShadows: 1 },
   'analytics-deck-responsive.css': { radiusOffScale: 0, literalShadows: 2 },
   'analytics-deck-stages.css': { radiusOffScale: 0, literalShadows: 4 },
   'analytics-deck-viewport.css': { radiusOffScale: 0, literalShadows: 1 },
@@ -35,7 +37,7 @@ const CEILINGS: Readonly<Record<string, Ceilings>> = {
   'guides/guide.css': { radiusOffScale: 0, literalShadows: 1 },
   'guides/learning-enhancements/01-step-shell-and-platforms.css': {
     radiusOffScale: 0,
-    literalShadows: 2,
+    literalShadows: 1,
   },
   'guides/learning-enhancements/02-screenshots-mockups-and-details.css': {
     radiusOffScale: 0,
@@ -47,21 +49,16 @@ const CEILINGS: Readonly<Record<string, Ceilings>> = {
     literalShadows: 0,
   },
   'guides/learning-enhancements/08-course-map-and-rhythm.css': {
-    radiusOffScale: 1,
+    radiusOffScale: 0,
     literalShadows: 3,
   },
   'guides/learning-enhancements/09-route-hub-layout.css': { radiusOffScale: 0, literalShadows: 1 },
   'guides/metarepository.css': { radiusOffScale: 1, literalShadows: 0 },
-  'harness-levels.css': { radiusOffScale: 1, literalShadows: 0 },
-  'help-reference.css': { radiusOffScale: 5, literalShadows: 2 },
-  'intent-maturity-map/01-styles.css': { radiusOffScale: 0, literalShadows: 5 },
-  'intent-maturity-map/02-styles.css': { radiusOffScale: 0, literalShadows: 4 },
-  'intent-maturity-map/03-styles.css': { radiusOffScale: 0, literalShadows: 5 },
-  'intent-maturity-map/04-styles.css': { radiusOffScale: 0, literalShadows: 2 },
+  'help-reference.css': { radiusOffScale: 4, literalShadows: 1 },
   'landing/panels.css': { radiusOffScale: 0, literalShadows: 3 },
   'landing/responsive.css': { radiusOffScale: 1, literalShadows: 1 },
   'landing/route.css': { radiusOffScale: 1, literalShadows: 5 },
-  'site-nav-frame.css': { radiusOffScale: 0, literalShadows: 6 },
+  'site-nav-frame.css': { radiusOffScale: 0, literalShadows: 5 },
 };
 const NONE: Ceilings = { radiusOffScale: 0, literalShadows: 0 };
 
@@ -116,6 +113,12 @@ await test('a stylesheet takes every colour from the token file', () => {
   assert.equal(rawColorsOf(LANGUAGE_SWITCH_CSS), 0, 'language-switch.css');
 });
 
+await test('a colour counts as raw when it is spelled as a value or as a name', () => {
+  assert.equal(rawColorsOf('a { color: white; background: #fff; border: 1px solid black; }'), 3);
+  assert.equal(rawColorsOf('.white { white-space: nowrap; color: var(--course-white); }'), 0);
+  assert.equal(rawColorsOf('/* black */ a { color: rgb(0 0 0 / .2); }'), 1);
+});
+
 await test('every shared colour that a stylesheet reads is defined', () => {
   const read = (file: string): string => readFileSync(resolve(PAGES, file), 'utf8');
   const defined = new Set(
@@ -138,7 +141,7 @@ await test('stylesheets do not use more off-scale radii or spelled-out shadows t
   for (const [file, now] of Object.entries(measure(PAGES, STYLESHEETS))) {
     const ceiling = CEILINGS[file] ?? NONE;
     for (const key of ['radiusOffScale', 'literalShadows'] as const)
-      assert.ok(now[key] <= ceiling[key], `${file}: ${key} ${now[key]} > ${ceiling[key]}`);
+      assert.equal(now[key], ceiling[key], `${file}: ${key}; lower the ceiling, never raise it`);
   }
 });
 
