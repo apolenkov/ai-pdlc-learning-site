@@ -34,7 +34,7 @@ pre-commit:
       run: node --run spell:staged -- {staged_files}
     - name: typecheck
       glob: '*.{ts,mts}'
-      run: node --run typecheck:staged
+      run: node --run video:prepare && node --run typecheck
 commit-msg:
   jobs:
     - name: corp-guard
@@ -49,35 +49,43 @@ pre-push:
       use_stdin: true
       script: local-checks.ts
       runner: node
-    # The package scripts named by the shared standard; the first group waits for nothing.
+    # The package scripts named by the shared standard; files: echo keeps every job from silent skip.
     - name: project-checks
-      tags:
-        - post-guard
       group:
         parallel: true
         jobs:
           - name: format
-            run: npm run format
+            files: echo package.json
+            run: ': {files} && node --run format'
           - name: layers
-            run: npm run layers
+            files: echo package.json
+            run: ': {files} && node --run layers'
           - name: ls-lint
-            run: npm run ls-lint
+            files: echo package.json
+            run: ': {files} && node --run ls-lint'
           - name: unused
-            run: npm run unused
+            files: echo package.json
+            run: ': {files} && node --run unused'
           - name: copies
-            run: npm run copies
+            files: echo package.json
+            run: ': {files} && node --run copies'
           - name: spell
-            run: npm run spell
+            files: echo package.json
+            run: ': {files} && node --run spell'
           - name: standards
-            run: npm run standards:verify
-    # Both prepare the generated video files, so they run one after another.
+            files: echo package.json
+            run: ': {files} && node --run standards:verify'
+    # These prepare the generated video files first, so they run one after another.
     - name: prepared-checks
-      tags:
-        - post-guard
       group:
         parallel: false
         jobs:
+          - name: video-prepare
+            files: echo package.json
+            run: ': {files} && node --run video:prepare'
           - name: lint
-            run: npm run lint
+            files: echo package.json
+            run: ': {files} && node --run lint'
           - name: typecheck
-            run: npm run typecheck
+            files: echo package.json
+            run: ': {files} && node --run typecheck'

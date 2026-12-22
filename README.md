@@ -171,7 +171,7 @@ npm run build:site
 ### Проверки и публикация
 
 [Workflow checks](.github/workflows/checks.yml) запускается на pull request и вручную (`workflow_dispatch`), без `push` и расписания.
-На pull request job `source-checks` повторяет проверки исходников из хука pre-push: lint, форматирование, типы, границы модулей, OpenSpec, тесты с покрытием, gitleaks и npm audit.
+На pull request job `source-checks` повторяет проверки исходников из хука pre-push: lint, форматирование, типы, слои модулей, OpenSpec, тесты с покрытием, gitleaks и npm audit.
 Три мутационных прогона Stryker вынесены в job `mutation` и запускаются только вручную (`workflow_dispatch`).
 На pull request commitlint проверяет его коммиты и заголовок. Стоп-лист `corp-guard` и отпечатки имён закрытые: их проверяют только локальные хуки.
 [Workflow Pages](.github/workflows/pages.yml) скачивает ролики, собирает сайт и сверяет готовые файлы с манифестами.

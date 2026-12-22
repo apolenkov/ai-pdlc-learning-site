@@ -5,8 +5,20 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
-import { parse, stringify } from 'yaml';
 import { fullSteps, gateSteps } from '../../.lefthook/pre-push/local-checks.ts';
+
+const PROJECT_CHECK_SCRIPTS: readonly string[] = [
+  'format',
+  'layers',
+  'ls-lint',
+  'unused',
+  'copies',
+  'spell',
+  'standards:verify',
+  'video:prepare',
+  'lint',
+  'typecheck',
+];
 
 const run = promisify(execFile);
 const root = resolve(import.meta.dirname, '../..');
@@ -34,8 +46,8 @@ await test('the tree scan fails on a synthetic token and passes on clean text', 
 
 const GATE = '.lefthook/pre-push/local-checks.ts';
 
-await test('pre-push runs the gate with the refs Git sends, also for a push of an empty commit', async (t) => {
-  // The project's own Lefthook and config in a scratch repository whose gate script only records what it gets.
+await test('pre-push runs every project check and forwards refs on an empty commit and a branch push', async (t) => {
+  // The project's own Lefthook and config in a scratch repository whose project scripts only record calls.
   const lefthook = join(root, 'node_modules/.bin/lefthook');
   const dir = await mkdtemp(join(tmpdir(), 'pre-push-gate-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
@@ -45,57 +57,79 @@ await test('pre-push runs the gate with the refs Git sends, also for a push of a
     GIT_INDEX_FILE: undefined,
     GIT_WORK_TREE: undefined,
   };
-  const git = (...args: string[]) => run('git', args, { cwd: join(dir, 'work'), env });
-  await run('git', ['init', '-q', '--bare', join(dir, 'remote.git')], { env });
-  await run('git', ['init', '-q', '-b', 'main', join(dir, 'work')], { env });
+  const work = join(dir, 'work');
+  const git = (...args: string[]) => run('git', args, { cwd: work, env });
+  const remote = join(dir, 'remote.git');
+  const gateLog = join(dir, 'gate.log');
+  const projectLog = join(dir, 'project.log');
+  await run('git', ['init', '-q', '--bare', remote], { env });
+  await run('git', ['init', '-q', '-b', 'main', work], { env });
   await git('config', 'user.email', 'gate@example.invalid');
   await git('config', 'user.name', 'gate');
   await git('config', 'commit.gpgsign', 'false');
-  // The project checks of a push run in the real repository; this fixture keeps only the ref-forwarding job.
-  const config: unknown = parse(await readFile(join(root, 'lefthook.yml'), 'utf8'));
-  assert.ok(config !== null && typeof config === 'object' && 'pre-push' in config);
-  const prePush: unknown = config['pre-push'];
-  assert.ok(prePush !== null && typeof prePush === 'object' && 'jobs' in prePush);
-  const jobs: unknown = prePush.jobs;
-  assert.ok(Array.isArray(jobs));
-  const gateJobs = jobs.filter(
-    (job: unknown) =>
-      job !== null && typeof job === 'object' && 'name' in job && job.name === 'local-checks',
+  await writeFile(join(work, 'lefthook.yml'), await readFile(join(root, 'lefthook.yml'), 'utf8'));
+  const scripts = Object.fromEntries(
+    PROJECT_CHECK_SCRIPTS.map((name) => [name, `node record-project.mjs ${name}`]),
   );
-  assert.ok(gateJobs.length > 0);
-  await writeFile(join(dir, 'work/lefthook.yml'), stringify({ 'pre-push': { jobs: gateJobs } }));
-  await mkdir(join(dir, 'work/.lefthook/pre-push'), { recursive: true });
+  await writeFile(join(work, 'package.json'), JSON.stringify({ type: 'module', scripts }));
   await writeFile(
-    join(dir, 'work', GATE),
+    join(work, 'record-project.mjs'),
+    [
+      "import { appendFileSync } from 'node:fs';",
+      `appendFileSync(${JSON.stringify(projectLog)}, \`\${process.argv[2]}\\n\`);`,
+    ].join('\n'),
+  );
+  await mkdir(join(work, '.lefthook/pre-push'), { recursive: true });
+  await writeFile(
+    join(work, GATE),
     [
       "import { appendFileSync, readFileSync } from 'node:fs';",
       "const refs = readFileSync(0, 'utf8').trimEnd();",
-      `appendFileSync(${JSON.stringify(join(dir, 'gate.log'))}, \`\${process.argv[2]}|\${process.argv[3]}|\${refs}\\n\`);`,
+      `appendFileSync(${JSON.stringify(gateLog)}, \`\${process.argv[2]}|\${process.argv[3]}|\${refs}\\n\`);`,
     ].join('\n'),
   );
   await git('add', '-A');
   await git('commit', '-qm', 'chore: start');
-  await git('remote', 'add', 'origin', join(dir, 'remote.git'));
+  await git('remote', 'add', 'origin', remote);
   await git('push', '-q', '-u', 'origin', 'main');
-  await git('commit', '-q', '--allow-empty', '-m', 'chore: no file changes');
-  const [local, remote] = (await git('rev-parse', 'HEAD', 'origin/main')).stdout.trim().split('\n');
-  const refs = `refs/heads/main ${local} refs/heads/main ${remote}`;
-  // What the installed hook does: Lefthook gets Git's arguments and the ref lines on stdin.
-  const hook = run(
-    lefthook,
-    ['run', '--no-auto-install', 'pre-push', 'origin', join(dir, 'remote.git')],
-    {
-      cwd: join(dir, 'work'),
+
+  const runHook = async (refs: string) => {
+    const hook = run(lefthook, ['run', '--no-auto-install', 'pre-push', 'origin', remote], {
+      cwd: work,
       env,
-    },
-  );
-  hook.child.stdin!.end(`${refs}\n`);
-  const { stdout } = await hook;
-  assert.doesNotMatch(stdout, /skip/u, stdout);
+    });
+    const stdin = hook.child.stdin;
+    assert.ok(stdin);
+    stdin.end(`${refs}\n`);
+    const { stdout } = await hook;
+    assert.doesNotMatch(stdout, /skip/u, stdout);
+  };
+  const projectLogLines = async () =>
+    (await readFile(projectLog, 'utf8')).trim().split('\n').sort();
+  const expectedScripts = [...PROJECT_CHECK_SCRIPTS].sort();
+
+  await git('commit', '-q', '--allow-empty', '-m', 'chore: no file changes');
+  const [local, remoteHead] = (await git('rev-parse', 'HEAD', 'origin/main')).stdout
+    .trim()
+    .split('\n');
+  const refs = `refs/heads/main ${local} refs/heads/main ${remoteHead}`;
+  await runHook(refs);
+  assert.equal(await readFile(gateLog, 'utf8'), `origin|${remote}|${refs}\n`);
+  assert.deepEqual(await projectLogLines(), expectedScripts);
+
+  await writeFile(projectLog, '');
+  await git('switch', '-q', '-c', 'feature/no-project-files');
+  await writeFile(join(work, 'note.md'), '# Note\n');
+  await git('add', 'note.md');
+  await git('commit', '-qm', 'docs: add note');
+  const branch = (await git('rev-parse', 'HEAD')).stdout.trim();
+  const branchRefs = `refs/heads/feature/no-project-files ${branch} refs/heads/feature/no-project-files ${'0'.repeat(40)}`;
+  await runHook(branchRefs);
   assert.equal(
-    await readFile(join(dir, 'gate.log'), 'utf8'),
-    `origin|${join(dir, 'remote.git')}|${refs}\n`,
+    await readFile(gateLog, 'utf8'),
+    `origin|${remote}|${refs}\norigin|${remote}|${branchRefs}\n`,
   );
+  assert.deepEqual(await projectLogLines(), expectedScripts);
 });
 
 await test('an up-to-date push (Git sends no ref lines) passes without checks', () => {
