@@ -1,15 +1,13 @@
+import '../../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { readFile } from 'node:fs/promises';
 import { extname, resolve } from 'node:path';
 import test from 'node:test';
 
-import {
-  placeHtml,
-  planLearningSite,
-  redirectStub,
-  retiredPages,
-} from '../build/build-learning-pages.ts';
+import { planLearningSite } from '../build/build-learning-pages.ts';
+import { placeHtml, redirectStub, retiredPages } from '../build/course-pages.ts';
 import * as metaGuide from '../../guides/build-metarepository-guide.ts';
 import { root, execFileAsync, isRecord } from './course-names-contract-fixtures.ts';
 import { resolveCourseNames } from './course-names.ts';

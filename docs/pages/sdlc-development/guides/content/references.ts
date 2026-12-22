@@ -10,99 +10,99 @@ export const courseStepLabel = (number: string): string => {
 
 export const guideReferences: GuideContent['guideReferences'] = {
   '0': [
-    ['Корпоративные ресурсы курса', '../corporate-resources.html', 'resources'],
-    ['Подготовка «Markdown, Git, GitLab»', 'p2-git.html', 'reference'],
+    ['Course Company Resources', '../corporate-resources.html', 'resources'],
+    ['Preparation: Markdown, Git, GitLab', 'p2-git.html', 'reference'],
   ],
   '1': [
-    ['Корпоративные ресурсы курса', '../corporate-resources.html', 'resources'],
+    ['Course Company Resources', '../corporate-resources.html', 'resources'],
     [
-      'Учебный образец шага\u00a01\u00a0«Требования в Git» на GitHub',
+      'Reference example for step 1 “Requirements in Git” on GitHub',
       'https://github.com/apolenkov/ai-pdlc-learning-site/tree/b8012b57b8c2030addb367a8434d31f4cf731cca',
       'reference',
     ],
   ],
   '2': [
-    ['Корпоративные ресурсы курса', '../corporate-resources.html', 'resources'],
+    ['Course Company Resources', '../corporate-resources.html', 'resources'],
     [
-      'Учебный образец на GitHub для старта с шага\u00a02\u00a0«Проверяем и согласуем»',
+      'Training sample on GitHub for starting at step 2 “Review and agree”',
       'https://github.com/apolenkov/ai-pdlc-learning-site/tree/1a9e2a6125dc063d8a0a5ab2a33fee29a7c94f07',
       'reference',
     ],
   ],
   '3': [
-    ['Корпоративные ресурсы курса', '../corporate-resources.html', 'resources'],
+    ['Course Company Resources', '../corporate-resources.html', 'resources'],
     [
-      'Учебный образец на GitHub для старта с шага\u00a03\u00a0«Изменение в OpenSpec»',
+      'Training sample on GitHub for starting at step 3 “Change in OpenSpec”',
       'https://github.com/apolenkov/ai-pdlc-learning-site/tree/17d105dc714948f317ef78804df1eec38f3acf8d',
       'reference',
     ],
   ],
   architecture: [
-    ['Корпоративные ресурсы курса', '../corporate-resources.html', 'resources'],
+    ['Course Company Resources', '../corporate-resources.html', 'resources'],
     [
-      'OpenSpec: схема spec-driven и design.md',
+      'OpenSpec: spec-driven schema and design.md',
       'https://openspec.dev/docs/schemas/spec-driven',
       'reference',
     ],
   ],
   delivery: [
-    ['Корпоративные ресурсы курса', '../corporate-resources.html#kilo-vscode', 'resources'],
-    ['Передача из шага\u00a05\u00a0«Контекст продукта»', 's4-product.html', 'reference'],
+    ['Course Company Resources', '../corporate-resources.html#kilo-vscode', 'resources'],
+    ['Handoff from step 5 “Product context”', 's4-product.html', 'reference'],
   ],
   testing: [
-    ['Корпоративные ресурсы курса', '../corporate-resources.html#tools', 'resources'],
+    ['Course Company Resources', '../corporate-resources.html#tools', 'resources'],
     [
-      'Замысел «Лимит суммы из системы банка»',
+      'Intent “Amount limit from the bank system”',
       'examples/credit-calculator-intents/intent-2-credit-limit.html',
       'reference',
     ],
   ],
   release: [
-    ['Корпоративные ресурсы курса', '../corporate-resources.html#tools', 'resources'],
+    ['Course Company Resources', '../corporate-resources.html#tools', 'resources'],
     [
-      'Замысел «Лимит суммы из системы банка»',
+      'Intent “Amount limit from the bank system”',
       'examples/credit-calculator-intents/intent-2-credit-limit.html',
       'reference',
     ],
   ],
   observation: [
-    ['Корпоративные ресурсы курса', '../corporate-resources.html#tools', 'resources'],
+    ['Course Company Resources', '../corporate-resources.html#tools', 'resources'],
     [
-      'Замысел «Лимит суммы из системы банка»',
+      'Intent “Amount limit from the bank system”',
       'examples/credit-calculator-intents/intent-2-credit-limit.html',
       'reference',
     ],
   ],
   '4-team': [
-    ['Корпоративные ресурсы курса', '../corporate-resources.html#git', 'resources'],
-    [`шаг\u00a0${courseStepLabel('5')} · практика`, 's4-product.html', 'reference'],
+    ['Course Company Resources', '../corporate-resources.html#git', 'resources'],
+    [`step ${courseStepLabel('5')} · practice`, 's4-product.html', 'reference'],
   ],
   '4-new': [
-    ['Корпоративные ресурсы курса', '../corporate-resources.html#kilo-vscode', 'resources'],
-    [`шаг\u00a0${courseStepLabel('5')} · следующий запрос`, 's4-product.html', 'reference'],
+    ['Course Company Resources', '../corporate-resources.html#kilo-vscode', 'resources'],
+    [`step ${courseStepLabel('5')} · next request`, 's4-product.html', 'reference'],
   ],
   '4-legacy': [
-    ['Корпоративные ресурсы курса', '../corporate-resources.html#kilo-vscode', 'resources'],
-    [`шаг\u00a0${courseStepLabel('5')} · следующий запрос`, 's4-product.html', 'reference'],
+    ['Course Company Resources', '../corporate-resources.html#kilo-vscode', 'resources'],
+    [`step ${courseStepLabel('5')} · next request`, 's4-product.html', 'reference'],
   ],
   sdd: [
-    ['Корпоративные ресурсы курса', '../corporate-resources.html', 'resources'],
+    ['Course Company Resources', '../corporate-resources.html', 'resources'],
     [
-      'Презентация «Аналитический процесс, SDD и OpenSpec» (7 слайдов)',
+      'Presentation “Analysis process, SDD and OpenSpec” (7 slides)',
       '../analytics-process-sdd.html',
       'reference',
     ],
   ],
   '3-star': [
-    ['Корпоративные ресурсы курса', '../corporate-resources.html#kilo-vscode', 'resources'],
+    ['Course Company Resources', '../corporate-resources.html#kilo-vscode', 'resources'],
     [
-      'Учебный образец метарепозитория на GitHub',
+      'Training sample meta-repository on GitHub',
       'https://github.com/apolenkov/ai-pdlc-learning-site/tree/587bd5d20f517ca6083f9affc6acf33893796d25',
       'reference',
     ],
   ],
   '0a': [
-    ['Корпоративные ресурсы курса', '../corporate-resources.html', 'resources'],
-    ['К главной курса', 'index.html', 'reference'],
+    ['Course Company Resources', '../corporate-resources.html', 'resources'],
+    ['To the course home', 'index.html', 'reference'],
   ],
 };

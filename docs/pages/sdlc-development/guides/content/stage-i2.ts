@@ -5,128 +5,132 @@ import { intentFigure } from './intent-figure.ts';
 export const stage: LearnerGuide = {
   title: courseNames.guides['i2'].title,
   summary:
-    'Вход\u00a0— начало intent.md с\u00a0<a href="i1-effect.html">шага 1 курса «Проблема и\u00a0эффект»</a>: проблема, результат, признаки успеха.',
+    'Input: the beginning of intent.md with <a href="i1-effect.html">course step 1 “Problem and impact”</a>: Problem, Outcome, Success Measures.',
   output:
-    'В intent.md заполнены шапка и разделы «Границы» и «Открытые вопросы». Вы назвали людей и системы, которых касается изменение, и указали, что выходит за его границы. У каждого открытого вопроса есть адресат, источник и срок.',
+    'In intent.md, the header and the “Boundaries” and “Open questions” sections are filled in. You named the people and systems affected by the change and stated what falls outside its boundaries. Every open question has an addressee, a source, and a deadline.',
   check: [
-    'Названы затронутые люди и\u00a0части продукта, включая тех, чья работа меняется.',
-    'Записано, что явно не\u00a0меняем: системы, комиссии, формулу и\u00a0соседние процессы.',
-    'Названы ограничения: правила и\u00a0рамки, которые учитываем заранее.',
-    'У\u00a0каждого открытого вопроса есть адресат, источник и\u00a0срок, неизвестное остаётся вопросом.',
-    'Понятна разница проверок: структура отвечает «все разделы есть», смысл проверяет человек.',
+    'The affected people and parts of the product are named, including those whose work changes.',
+    'What we are explicitly not changing is recorded: systems, fees, the formula, and adjacent processes.',
+    'Constraints are named: rules and limits we account for in advance.',
+    'Every open question has an addressee, a source, and a deadline; what is unknown stays a question.',
+    'The difference between the checks is clear: the structure check answers “all sections are present,” while a person checks the meaning.',
   ],
   next: 'i3',
-  tools: ['Браузер', 'Markdown'],
-  roles: ['Пишет владелец продукта, помогает аналитик.'],
+  tools: ['Browser', 'Markdown'],
+  roles: ['Written by the product owner, with help from the analyst.'],
   corporate:
-    'Ведите intent.md в\u00a0Git рядом с\u00a0кодом: история версий показывает, кто и\u00a0когда менял документ.',
+    'Keep intent.md in Git next to the code: the version history shows who changed the document and when.',
   workaround:
-    'Если граница неясна, задайте вопрос владельцу продукта и\u00a0запишите его в\u00a0«Открытые вопросы», а\u00a0не\u00a0выдумывайте ответ.',
+    'If a boundary is unclear, ask the product owner and record the question under “Open questions” instead of making up an answer.',
   learning: [
-    'Назвать затронутых людей и\u00a0системы; записать, что явно не\u00a0меняем.',
-    'Оформить каждый открытый вопрос с\u00a0адресатом, источником и\u00a0сроком.',
+    'Name the affected people and systems; record what we are explicitly not changing.',
+    'Write up each open question with an addressee, a source, and a deadline.',
   ],
   steps: [
     {
-      title: 'Кто затронут и\u00a0что не\u00a0меняем',
-      why: 'Граница\u00a0— линия, которая отделяет работу от\u00a0того, что не\u00a0трогаем. Ограничение\u00a0— правило или рамка, которые учитываем заранее: закон, лимит системы, срок проверки. Границы и\u00a0ограничения защищают от\u00a0спора «мы это не\u00a0просили»: всё, что не\u00a0входит в\u00a0работу, названо прямо.',
+      title: 'Who is affected and what we are not changing',
+      why: "A boundary is the line that separates the work from what we leave untouched. A constraint is a rule or limit we account for in advance: a law, a system limit, a review deadline. Boundaries and constraints prevent the “we didn't ask for this” argument: everything outside the scope of the work is named explicitly.",
       actions: [
-        'Назовите затронутых: клиенты, поддержка, экран кредитного калькулятора и\u00a0другие люди и\u00a0системы из\u00a0обращения.',
-        'Запишите, что явно не\u00a0входит в\u00a0работу: формулу, комиссии, другие продукты банка и\u00a0соседние системы.',
-        'Запишите ограничения: что учитываем заранее и\u00a0откуда взято каждое ограничение.',
+        'Name who and what is affected: customers, support, the loan calculator screen, and other people and systems from the request.',
+        'Write down what is explicitly out of scope: the formula, fees, other bank products, and adjacent systems.',
+        'Write down the constraints: what we account for in advance and where each constraint comes from.',
       ],
       result:
-        'Раздел «Границы» называет людей, системы, исключения и\u00a0ограничения с\u00a0источниками.',
+        'The “Boundaries” section names people, systems, exclusions, and constraints, with their sources.',
       trouble:
-        'Если граница неясна, задайте вопрос владельцу продукта и\u00a0запишите его в\u00a0«Открытые вопросы», а\u00a0не\u00a0выдумывайте ответ.',
+        'If a boundary is unclear, ask the product owner and record the question under “Open questions” instead of making up an answer.',
       advanced: null,
       figure: {
         html: intentFigure({
           id: 'i2-fig',
-          title: 'Что добавляет шаг 2 курса «Границы и\u00a0вопросы»',
-          desc: 'К началу intent.md добавляются границы, открытые вопросы с адресатом, источником и сроком, а также шапка документа.',
+          title: 'What step 2 of the course, “Boundaries and Questions,” adds',
+          desc: 'At the start of intent.md, add the document header, the boundaries, and the open questions. For each question, name who will answer it, give its source, and set a deadline.',
           caption:
-            'Шаг 2 курса «Границы и\u00a0вопросы» дописывает три части к началу intent.md: границы, вопросы с адресатом и шапку.',
+            'Step 2 of the course, “Boundaries and Questions,” adds three parts to the beginning of intent.md: boundaries, questions with an addressee, and the header.',
           arrows: true,
           rows: [
             [
               {
-                title: 'Начало · шаг 1 курса',
-                lines: ['проблема, результат,', 'признаки успеха'],
+                title: 'Start · course step 1',
+                lines: ['problem, outcome,', 'success indicators'],
               },
-              { title: 'Границы', lines: ['кто затронут', 'что не меняем', 'ограничения'] },
-              { title: 'Вопросы', lines: ['адресат', 'источник', 'срок'] },
-              { title: 'Шапка', lines: ['инициатор', 'владелец решения', 'состояние, источник'] },
+              {
+                title: 'Boundaries',
+                lines: ['who is affected', 'what we are not changing', 'constraints'],
+              },
+              { title: 'Questions', lines: ['addressee', 'source', 'deadline'] },
+              { title: 'Header', lines: ['initiator', 'decision owner', 'status, source'] },
             ],
           ],
         }),
       },
       links: [
-        ['Обращение и\u00a0ответы', 'examples/credit-calculator-intents/request-and-answers.html'],
+        ['Request and answers', 'examples/credit-calculator-intents/request-and-answers.html'],
       ],
       example: {
-        label: 'Граница учебного примера',
+        label: 'Boundary of the training example',
         content:
-          'Затронуты: клиенты сайта, поддержка, экран кредитного калькулятора\nНе меняем: формулу, комиссии, другие продукты банка\nОграничение: считаем в\u00a0браузере, данные никуда не\u00a0отправляем (источник — обращение и ответы инициатора).',
+          'Affected: website customers, support, the loan calculator screen\nNot changing: the formula, fees, other bank products\nConstraint: we calculate in the browser and send no data anywhere (source: the request and the initiator’s answers).',
       },
       nextUse: { href: '#step-02' },
     },
     {
-      title: 'Открытые вопросы с\u00a0адресатом, источником и\u00a0сроком',
-      why: 'Открытый вопрос\u00a0— то, что пока неизвестно и\u00a0влияет на\u00a0решение. Адресат\u00a0— человек, который знает ответ. Источник\u00a0— место, откуда взят вопрос: обращение, встреча, письмо. Срок\u00a0— дата, к\u00a0которой ждём ответ. Вопрос без\u00a0адресата никто не\u00a0закроет.',
+      title: 'Open questions with an addressee, a source, and a deadline',
+      why: 'An open question is something still unknown that affects the decision. The addressee is the person who knows the answer. The source is where the question came from: a request, a meeting, an email. The deadline is the date by which we expect an answer. Nobody will close a question that has no addressee.',
       actions: [
-        'Выпишите каждый вопрос, на\u00a0который нет подтверждённого ответа.',
-        'Укажите адресата каждого вопроса: владелец продукта, поддержка, инициатор.',
-        'Укажите источник каждого вопроса и\u00a0срок ответа. Критичный пробел становится условием одобрения или поводом вернуть документ владельцу.',
+        'List every question that has no confirmed answer.',
+        'Specify the addressee for each question: product owner, support, initiator.',
+        'Specify the source of each question and the answer deadline. A critical gap becomes a condition for approval or a reason to return the document to the owner.',
       ],
       result:
-        'Раздел «Открытые вопросы» содержит вопросы с\u00a0адресатом, источником и\u00a0сроком.',
+        'The “Open questions” section contains questions with an addressee, a source, and a deadline.',
       trouble:
-        'Если ответ получить не\u00a0удаётся, не\u00a0записывайте предположение как решение: оставьте вопрос и\u00a0укажите, что блокирует его закрытие.',
+        "If you can't get an answer, don't record an assumption as a decision: keep the question and note what is blocking it from being closed.",
       advanced: null,
       links: [],
       example: {
-        label: 'Открытый вопрос (вымышленный пример другого продукта)',
+        label: 'Open question (a fictional example from another product)',
         i18nPre: 'template',
         content:
-          'Вопрос: можно ли продлить книгу, на которую есть очередь?\nАдресат: заведующая абонементом городской библиотеки\nИсточник: письмо читателя (вымышлено)\nСрок: до 20-го числа этого месяца',
+          'Question: can a book that has a waiting list be renewed?\nAddressee: head of the lending desk at the city library\nSource: a reader’s letter (fictional)\nDeadline: before day 20 of this month',
       },
       nextUse: { href: '#step-03' },
     },
     {
-      title: 'Две проверки: структура и\u00a0смысл',
-      why: 'Структуру проверяет линтер, смысл\u00a0— рецензент. Определения, команда проверки и\u00a0разбор вывода\u00a0— на\u00a0<a href="i4-accept.html">шаге 4 курса «Проверка и\u00a0одобрение»</a>.',
+      title: 'Two checks: structure and meaning',
+      why: 'The linter checks the structure; a reviewer checks the meaning. Definitions, the check command and reading its output are in <a href="i4-accept.html">course step 4 “Review and approval”</a>.',
       actions: [
-        'Сверьте готовые разделы с шаблоном intent.md. Проверьте поля измерения. Шапку заполните в следующем разделе. Структуру целиком проверит линтер на\u00a0<a href="i4-accept.html">шаге 4 курса</a>.',
-        'Прочитайте документ глазами рецензента: проблема без\u00a0решения, границы и\u00a0эффект проверяемы?',
+        'Compare the completed sections with the intent.md template. Check the measurement fields. Fill in the header in the next section. The linter will check the full structure in <a href="i4-accept.html">step 4 of the course</a>.',
+        'Read the document as a reviewer would: is the problem stated without a solution, and are the boundaries and impact verifiable?',
       ],
-      result: 'Понятна разница проверок: структуру проверяет линтер, смысл\u00a0— рецензент.',
+      result:
+        'The difference between the checks is clear: the linter checks structure, and the reviewer checks meaning.',
       trouble:
-        'Если структура сходится с\u00a0шаблоном, а\u00a0смысл слабый, ошибку видит только рецензент: правьте проблему и\u00a0эффект.',
+        'If the structure matches the template but the meaning is weak, only the reviewer will catch the error: revise the problem and the impact.',
       advanced: null,
       links: [],
       nextUse: { href: '#step-04' },
     },
     {
-      title: 'Допишите шапку и\u00a0готовьтесь к\u00a0плану изменений',
-      why: 'Шапка\u00a0— верхняя часть intent.md: кто сообщил потребность, кто отвечает за\u00a0решение, состояние документа и\u00a0источник; поле «Помощник (аналитик)» необязательное. Пока идёт работа, состояние\u00a0— «черновик». На\u00a0<a href="i4-accept.html#step-04">шаге 4 курса «Проверка и\u00a0одобрение»</a> аналитик запишет «принят» в\u00a0итоговый коммит перед финальным одобрением; запись действует после одобрения владельцем продукта именно этой ревизии.',
+      title: 'Complete the header and get ready for the change plan',
+      why: 'The header is the top part of intent.md: who reported the need, who is responsible for the decision, the document status, and the source; the “Assistant (analyst)” field is optional. While work is in progress, the status is “draft.” In <a href="i4-accept.html#step-04">course step 4 “Review and approval”</a> the analyst will record “accepted” in the final commit before final approval; this entry takes effect once the product owner approves this exact revision.',
       actions: [
-        'Заполните шапку: инициатор, владелец решения, состояние, источник. Поле «Помощник (аналитик)» заполняйте, если аналитик участвует.',
-        'Оставьте раздел «План изменений» заголовком со\u00a0строкой «заполняется на\u00a0шаге 3 курса»: на\u00a0<a href="i3-plan.html">шаге 3</a> результат разложим на\u00a0отдельные изменения.',
-        'Проверьте весь intent.md по\u00a0<a href="#lesson-check">самопроверке</a>.',
+        'Fill in the header: initiator, decision owner, status, source. Fill in the “Assistant (analyst)” field if an analyst is involved.',
+        'Leave the “Change plan” section as a heading with the line “to be filled in at course step 3”: in <a href="i3-plan.html">step 3</a> we will break the outcome down into individual changes.',
+        'Check the entire intent.md against the <a href="#lesson-check">self-check</a>.',
       ],
       result:
-        'Шапка заполнена, разделы шагов 1–2 готовы, план изменений ждёт <a href="i3-plan.html">шага 3</a>.',
+        'The header is filled in, the sections from steps 1–2 are ready, and the change plan is waiting for <a href="i3-plan.html">step 3</a>.',
       trouble:
-        'Если шапка ссылается на\u00a0письмо без\u00a0ответов, добавьте источник ответов: каждый вывод опирается на\u00a0обращение или подтверждённый ответ.',
+        'If the header references an email that has no answers, add the source of the answers: every conclusion rests on the request or a confirmed answer.',
       advanced: null,
-      links: [['Сильная запись намерения', 'examples/intent-plan/strong-intent.html']],
+      links: [['Strong Intent record', 'examples/intent-plan/strong-intent.html']],
       example: {
-        label: 'Шапка сильного примера',
+        label: 'Header of the strong example',
         content:
-          'Инициатор: представитель кредитного отдела\nВладелец решения: владелец продукта\nПомощник (аналитик): аналитик команды калькулятора\nСостояние: черновик\nИсточник: обращение кредитного отдела и ответы инициатора',
+          'Initiator: a representative of the credit department\nDecision owner: product owner\nAssistant (analyst): the calculator team’s analyst\nStatus: draft\nSource: the credit department’s request and the initiator’s answers',
       },
-      nextUse: { href: 'i3-plan.html', label: 'План изменений' },
+      nextUse: { href: 'i3-plan.html', label: 'Change plan' },
     },
   ],
 };

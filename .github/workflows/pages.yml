@@ -60,7 +60,7 @@ jobs:
           CORP_GUARD_STOPLIST: none
           PAGES_SITE_NAME: ${{ github.event.repository.name }}
       # The publication checks also run here: a change made in the web editor skips the local pre-push hook.
-      - run: node --test scripts/site/build/build-learning-pages.test.ts scripts/gates/site-requests.test.ts scripts/site/build/pages-publication.test.ts
+      - run: node --import ./scripts/i18n/edition/register.ts --test scripts/site/build/build-learning-pages.test.ts scripts/gates/site-requests.test.ts scripts/site/build/pages-publication.test.ts
       - name: Check Pages publication eligibility
         id: pages-eligibility
         shell: bash

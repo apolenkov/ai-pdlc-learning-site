@@ -2,33 +2,33 @@ import type { LearnerStep } from '../../../../../scripts/learner-guide-types.ts'
 
 export const steps: LearnerStep[] = [
   {
-    title: 'Уточните правило и\u00a0сценарий',
+    title: 'Refine the rule and scenario',
     actions: [
-      'В\u00a0VS Code откройте <code>specification.md</code> в\u00a0корне того же репозитория. В\u00a0разделе <strong>«Требования и\u00a0сценарии»</strong> добавьте правило в\u00a0подраздел <strong>«ПРАВИЛА»</strong>, а\u00a0новый сценарий — рядом с\u00a0остальными сценариями. Не переносите их в\u00a0заметки или «Открытые вопросы».',
-      'В\u00a0разделе <strong>«Открытые вопросы»</strong> удалите уже решённый вопрос о\u00a0предыдущем результате и\u00a0оставьте фразу «В\u00a0этом упражнении открытых вопросов нет». Не оставляйте одновременно вопрос и\u00a0ответ на него.',
-      'Сохраните четыре исходных сценария: после правки в\u00a0документе должно быть всего пять сценариев. Прочитайте оба раздела и\u00a0затем переходите к\u00a0проверке разницы между версиями.',
+      'In VS Code, open <code>specification.md</code> in the root of the same repository. In the section <strong>“Requirements and scenarios”</strong> add the rule to the subsection <strong>“RULES”</strong>, and the new scenario next to the other scenarios. Do not move them to notes or “Open questions”.',
+      'In the section <strong>“Open questions”</strong> remove the already resolved question about the previous result and leave the sentence “There are no open questions in this exercise”. Do not keep both a question and its answer.',
+      'Keep the four original scenarios: after the edit, the document should have five scenarios in total. Read both sections, then move on to reviewing the diff between versions.',
     ],
     model: {
       prompt:
-        'Прочитай specification.md; README.md прочитай, только если он есть. Помоги уточнить учебную спецификацию кредитного калькулятора.\n\nРешение упражнения: При ошибочном вводе очищать предыдущий результат и показывать «—»; сообщение указывает ошибочное поле.\nСначала 120 000 ₽, 0%, 12 месяцев → 10 000 ₽; затем срок 1,5 месяца → ошибка и «—» вместо результата.\n\nЕсли решение уже внесено, проверь его и не дублируй. Сохрани четыре исходных сценария. Если есть существенное противоречие, задай вопрос. Иначе покажи точные предлагаемые правки и дождись подтверждения. Файлы автоматически не меняй и результаты тестов не придумывай.',
-      does: 'Прочитает specification.md и\u00a0предложит точные правки правила и\u00a0сценария в режиме Ask (модель отвечает на вопросы, файлы не меняет).',
+        'Read specification.md; read README.md only if it exists. Help refine the learning credit calculator specification.\n\nExercise decision: When input is invalid, clear the previous result and display “—”; identify the invalid field in the message.\nFirst, 120,000 ₽, 0%, 12 months → 10,000 ₽; then a term of 1.5 months → an error and “—” instead of a result.\n\nIf this decision is already included, review it without duplicating it. Preserve the four original scenarios. If there is a material contradiction, ask a question. Otherwise, show the exact proposed changes and wait for confirmation. Do not edit files automatically or invent test results.',
+      does: 'Reads specification.md and suggests precise edits to the rule and scenario in Ask mode (the model answers questions and does not change files).',
       check: [
-        'Продолжайте в\u00a0том же проекте и\u00a0личной ветке шага 1 курса; проверьте папку и\u00a0ветку в\u00a0VS Code.',
-        'Сверьте предложения с\u00a0замыслом: после ошибочного ввода прошлый результат очищается до «—», сообщение указывает поле; четыре исходных сценария сохранены, всего пять.',
-        'Примите подходящие предложения или отклоните с\u00a0причиной; внесите только принятые правки. Если решение уже внесено, не дублируйте его.',
-        'Модель не даёт одобрение за людей. После проверки сохраните правки в той же личной ветке.',
+        'Continue in the same project and your personal branch for course step 1; check the folder and branch in VS Code.',
+        'Check the suggestions against the Intent: after invalid input, the previous result is cleared to “—” and the message names the field; the four original scenarios are preserved, five in total.',
+        'Accept suitable suggestions or reject them with a reason; apply only the accepted edits. If a decision is already in place, do not duplicate it.',
+        'The model does not approve on behalf of people. After review, save the edits in the same personal branch.',
       ],
     },
     result:
-      'В\u00a0«Требованиях и\u00a0сценариях» есть точное правило и\u00a0пятый сценарий; решённый вопрос удалён, четыре исходных сценария сохранены.',
+      '“Requirements and scenarios” contains the exact rule and a fifth scenario; the resolved question is removed and the four original scenarios are kept.',
     links: [],
     trouble:
-      'Если <code>specification.md</code> не найден, проверьте корень через <code>git rev-parse --show-toplevel</code>. Если правило уже внесено, сверяйте существующее решение и\u00a0не добавляйте дубликат; если решённый вопрос остался в\u00a0списке, удалите его.',
+      'If <code>specification.md</code> not found; check the root with <code>git rev-parse --show-toplevel</code>. If the rule is already there, check the existing decision and do not add a duplicate; if the resolved question is still in the list, delete it.',
     advanced: null,
     example: {
-      label: 'Условие упражнения',
+      label: 'Exercise statement',
       content:
-        'При ошибочном вводе очищать предыдущий результат и показывать «—»; сообщение указывает ошибочное поле.\n\nСначала 120 000 ₽, 0%, 12 месяцев → 10 000 ₽; затем срок 1,5 месяца → ошибка и «—» вместо результата.',
+        'When input is invalid, clear the previous result and display “—”; identify the invalid field in the message.\nFirst, 120,000 ₽, 0%, 12 months → 10,000 ₽; then a term of 1.5 months → an error and “—” instead of a result.',
     },
     screenshots: [
       {
@@ -45,15 +45,15 @@ export const steps: LearnerStep[] = [
         ],
         width: 2880,
         height: 1800,
-        alt: 'Редактор VS Code с\u00a0открытым specification.md: добавленные правило и\u00a0сценарий отмечены метками изменений, версия файла ещё не сохранена; в\u00a0строке состояния личная ветка.',
+        alt: 'The VS Code editor with specification.md open: the added rule and scenario are marked with change indicators, the file version is not saved yet; the status bar shows the personal branch.',
         caption:
-          'Правка в\u00a0работе: новое правило и\u00a0сценарий уже внесены в\u00a0specification.md, но ещё не сохранены как версия. В\u00a0кадре — демонстрационная ветка course/demo/stage-1-error-result вместо вашей course/your_login/…',
+          'Edit in progress: the new rule and scenario are already in specification.md but not yet saved as a version. The frame shows the demo branch course/demo/stage-1-error-result instead of your course/your_login/…',
       },
     ],
     figure: {
-      html: '<figure class="course-figure course-figure--wide course-figure--process"><div class="course-figure__viewport" role="group" tabindex="0" aria-label="Схема с\u00a0горизонтальной прокруткой при узком окне"><svg viewBox="0 0 1200 174" role="img" aria-labelledby="r1-rule-t r1-rule-d"><title id="r1-rule-t">Правило ошибки и\u00a0проверяемый сценарий</title><desc id="r1-rule-d">При ошибочном вводе старый результат очищается. Сценарий связывает успешный расчёт с\u00a0ошибкой срока; правило и\u00a0сценарий записываются в\u00a0требования, решённый вопрос удаляется.</desc><defs><marker id="r1-rule-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#216650"/></marker></defs><g><rect x="16" y="20" width="340" height="134" rx="12" fill="#fffdf8" stroke="#c6c9be" stroke-width="1.5"/><text class="course-figure__title" x="36" y="52">Дано · успешный расчёт</text><text class="course-figure__small" x="36" y="82">120 000 ₽ · 0% · 12 месяцев</text><text class="course-figure__small" x="36" y="106">Результат: 10 000 ₽</text><text class="course-figure__small" x="36" y="130">Исходные данные пятого сценария</text></g><g><rect x="430" y="20" width="340" height="134" rx="12" fill="#fffdf8" stroke="#c6c9be" stroke-width="1.5"/><text class="course-figure__title" x="450" y="52">Когда · неверный срок</text><text class="course-figure__small" x="450" y="82">Меняем срок на 1,5 месяца</text><text class="course-figure__small" x="450" y="106">Срабатывает правило ошибки</text><text class="course-figure__small" x="450" y="130">Действие для проверки результата</text></g><g><rect x="844" y="20" width="340" height="134" rx="12" fill="#e3f0ea" stroke="#c6c9be" stroke-width="1.5"/><text class="course-figure__title" x="864" y="52">Тогда · понятный результат</text><text class="course-figure__small" x="864" y="82">Ошибка у\u00a0поля срока</text><text class="course-figure__small" x="864" y="106">«—» вместо прошлого результата</text><text class="course-figure__small" x="864" y="130">Старый результат больше не виден</text></g><path d="M356 87H430" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#r1-rule-arrow)"/><path d="M770 87H844" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#r1-rule-arrow)"/></svg></div><figcaption>Правило и\u00a0сценарий — в\u00a0«Требованиях и\u00a0сценариях». Решённый пункт удалите из «Открытых вопросов»; четыре исходных сценария сохраняются.</figcaption></figure>',
+      html: '<figure class="course-figure course-figure--wide course-figure--process"><div class="course-figure__viewport" role="group" tabindex="0" aria-label="The diagram scrolls horizontally in a narrow window"><svg viewBox="0 0 1200 174" role="img" aria-labelledby="r1-rule-t r1-rule-d"><title id="r1-rule-t">Error rule and testable scenario</title><desc id="r1-rule-d">On invalid input, the old result is cleared. The scenario links a successful calculation to a term error; the rule and scenario are written into the requirements, and the resolved question is removed.</desc><defs><marker id="r1-rule-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#216650"/></marker></defs><g><rect x="16" y="20" width="340" height="134" rx="12" fill="#fffdf8" stroke="#c6c9be" stroke-width="1.5"/><text class="course-figure__title" x="36" y="52">Given · successful calculation</text><text class="course-figure__small" x="36" y="82">120,000 ₽ · 0% · 12 months</text><text class="course-figure__small" x="36" y="106">Result: 10,000 ₽</text><text class="course-figure__small" x="36" y="130">Input data for the fifth scenario</text></g><g><rect x="430" y="20" width="340" height="134" rx="12" fill="#fffdf8" stroke="#c6c9be" stroke-width="1.5"/><text class="course-figure__title" x="450" y="52">When · invalid term</text><text class="course-figure__small" x="450" y="82">Changing the term to 1.5 months</text><text class="course-figure__small" x="450" y="106">The error rule fires</text><text class="course-figure__small" x="450" y="130">Action to check the result</text></g><g><rect x="844" y="20" width="340" height="134" rx="12" fill="#e3f0ea" stroke="#c6c9be" stroke-width="1.5"/><text class="course-figure__title" x="864" y="52">Then · clear result</text><text class="course-figure__small" x="864" y="82">Error at the term field</text><text class="course-figure__small" x="864" y="106">“—” instead of the previous result</text><text class="course-figure__small" x="864" y="130">The old result is no longer visible</text></g><path d="M356 87H430" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#r1-rule-arrow)"/><path d="M770 87H844" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#r1-rule-arrow)"/></svg></div><figcaption>The rule and scenario go in “Requirements and scenarios”. Remove the resolved item from “Open questions”; the four original scenarios stay.</figcaption></figure>',
     },
     nextUse: { href: '#step-05' },
-    why: 'Проверяемое правило связывает исходный замысел с\u00a0конкретным ожидаемым поведением.',
+    why: 'A testable rule links the original Intent to specific expected behavior.',
   },
 ];

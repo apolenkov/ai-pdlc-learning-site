@@ -1,3 +1,5 @@
+import '../../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import { readFile, rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';

@@ -1,14 +1,14 @@
 import courseNames from '../../course-names.json' with { type: 'json' };
 import type { GuideId, LearnerStep } from '../../../../../scripts/learner-guide-types.ts';
 
-const INTENT_COURSE_TITLE = 'Намерение и\u00a0план';
+const INTENT_COURSE_TITLE = 'Intent and plan';
 
 export type RouteGroup = 'prep' | 'practice' | 'after' | 'check';
 export const GROUP_WORDS: Record<RouteGroup, string> = {
-  prep: 'Подготовка',
-  practice: 'Практика',
-  after: 'Разработка',
-  check: 'Проверка и выпуск',
+  prep: 'Preparation',
+  practice: 'Practice',
+  after: 'Development',
+  check: 'Testing and release',
 };
 
 /** Group word for an unnumbered step; preparation is the legacy default without a group. */
@@ -23,24 +23,29 @@ export const routeLabel = (
   short = false,
 ): string => {
   if (step.course === 'intent' && step.number)
-    return `${INTENT_COURSE_TITLE}\u00a0· Шаг\u00a0${step.number}\u00a0· ${step.title}`;
-  return `${step.number ? `${short ? '' : 'Шаг\u00a0'}${step.number}` : groupWord(step.group)}\u00a0· ${step.title}`;
+    return `${INTENT_COURSE_TITLE} · Step ${step.number} · ${step.title}`;
+  return `${step.number ? `${short ? '' : 'Step '}${step.number}` : groupWord(step.group)}\u00a0· ${step.title}`;
 };
-// Textual reference to a course step: number + name in guillemets, e.g. `2 "Check and agree"`.
+// Textual reference to a course step: number and name in quotes, e.g. `2 “Review and agree”`.
 // The case of "step" comes from the preposition in the sentence; navigation keeps routeLabel.
 export const stepRefLabel = (step: { number: string; title: string; group?: string }): string =>
-  `${step.number ? step.number : groupWord(step.group)}\u00a0«${step.title}»`;
+  `${step.number ? step.number : groupWord(step.group)}\u00a0“${step.title}”`;
 
 export const modelIcon = `<svg class="model-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8V4H9M2 12v4m20-4v4"/><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M8 13v2m8-2v2m-7 2h6"/></svg>`;
 export const list = (items: readonly string[]) =>
   `<ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>`;
-/** Russian noun form for a count: 1 → one, 2–4 → few, 5–20 and 0 → many (11–14 are always «many»). */
-export const pluralRu = (count: number, one: string, few: string, many: string): string => {
+/**
+ * A count with its noun: `#` is the number, the forms are split by `|`. English has two forms, one and
+ * many; a Russian translation has three, so that 21, 22 and 25 read correctly.
+ */
+export const countOf = (count: number, forms: string): string => {
+  const [one = '', few = '', many] = forms.split('|');
   const tail = Math.abs(count) % 100;
   const last = tail % 10;
-  if (tail > 10 && tail < 20) return many;
-  if (last === 1) return one;
-  return last >= 2 && last <= 4 ? few : many;
+  const english = count === 1 ? one : few;
+  const slavic =
+    tail > 10 && tail < 20 ? many : last === 1 ? one : last > 1 && last < 5 ? few : many;
+  return (many === undefined ? english : (slavic ?? '')).replace('#', String(count));
 };
 export const escapeHtml = (value: string) =>
   value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');

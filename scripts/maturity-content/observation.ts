@@ -2,36 +2,36 @@ import type { StageMap } from './types.ts';
 
 export const stage = {
   number: '07',
-  title: 'Наблюдение',
+  title: 'Observation',
   evidence:
-    'Зафиксированные до выпуска значения метрик и их источник, результаты измерения после выпуска и решения по обнаруженным отклонениям.',
+    'Recorded pre-release metrics and their sources, post-release measurements, and decisions about detected deviations.',
   levels: [
     {
-      title: 'Эффект измеряется',
+      title: 'The outcome is measured',
       practice:
-        'До выпуска команда записывает целевой эффект, исходное значение или способ его измерить, источник данных, срок проверки и ответственного.',
-      ai: 'Модель помогает связать намерение с доступным источником данных и подготовить план измерения, помечая неизвестные значения как вопросы.',
+        'Before release, the team records the target outcome, baseline value or measurement method, data source, review date, and owner.',
+      ai: 'A model helps connect the intent to an available data source and prepare a measurement plan, marking unknown values as questions.',
       check:
-        'В записи намерения указаны метрика, источник, способ и срок проверки. Владелец продукта подтвердил, что измерение отражает ожидаемый эффект.',
-      next: 'Снимите значение после выпуска и сохраните его вместе с версией изменения.',
+        'The intent record names the metric, source, method, and review date. The product owner confirms that the measurement reflects the expected outcome.',
+      next: 'Measure the value after release and save it with the change revision.',
     },
     {
-      title: 'Изменения после выпуска замечают',
+      title: 'Post-release changes are detected',
       practice:
-        'Команда наблюдает за выбранными показателями и пользовательскими сигналами после выпуска, сравнивает их с исходным уровнем и отмечает существенные отклонения.',
-      ai: 'Модель группирует события и изменения показателей, формирует сводку отклонений и ссылки на исходные данные.',
+        'After release, the team monitors selected metrics and user signals, compares them with the baseline, and records significant deviations.',
+      ai: 'A model groups events and metric changes, then produces a summary of deviations and links to source data.',
       check:
-        'Для вывода указаны период, исходное и текущее значения, источник и выпущенная версия. Человек проверил данные и отделил факт от предположения.',
-      next: 'Запишите последующее действие и проверьте, помогло ли оно вернуть показатели к ожидаемому уровню.',
+        'Each finding includes the period, baseline and current values, source, and released version. A person checks the data and distinguishes facts from assumptions.',
+      next: 'Record the follow-up action and check whether it brought the metrics back to the expected level.',
     },
     {
-      title: 'Обратная связь меняет следующий план',
+      title: 'Feedback informs the next plan',
       practice:
-        'Команда фиксирует результат измерения эффекта, разбор отклонений и согласованное последующее действие. Новый запрос ссылается на эти наблюдения.',
-      ai: 'Модель сопоставляет цель, исходные и новые данные, кратко описывает возможные причины и предлагает вопросы для разбора.',
+        'The team records the measured outcome, analysis of deviations, and agreed follow-up action. A new request refers to these observations.',
+      ai: 'A model compares the goal, baseline, and new data, briefly describes possible causes, and suggests questions to investigate.',
       check:
-        'Запись связывает изменение с источниками данных, выводами и решением владельца. Предложенная моделью причина отдельно проверена человеком.',
-      next: 'Передайте проверенные выводы в новое намерение и план изменений.',
+        'The record links the change to data sources, findings, and the owner’s decision. A person separately verifies any cause suggested by the model.',
+      next: 'Carry verified findings into a new intent and change plan.',
     },
   ],
 } satisfies StageMap;

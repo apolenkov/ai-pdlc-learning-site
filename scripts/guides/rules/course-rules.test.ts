@@ -1,3 +1,5 @@
+import '../../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import { glob, readFile } from 'node:fs/promises';
 import { dirname, relative, resolve } from 'node:path';
@@ -31,7 +33,10 @@ const routeData = new Set([`${pages}/course-names.json`, `${pages}/guides/route-
 const sources = async (): Promise<string[]> => {
   const found = new Set<string>();
   for (const pattern of patterns)
-    for await (const file of glob(pattern, { cwd: root })) if (!skip.has(file)) found.add(file);
+    for await (const file of glob(pattern, { cwd: root })) {
+      // `intent.md` already reads as its Russian pair here, so the pair itself is not a second source.
+      if (!skip.has(file) && !/\.ru\.\w+$/u.test(file)) found.add(file);
+    }
   return [...found].sort();
 };
 

@@ -1,67 +1,54 @@
-# Сильная запись намерения: старый платёж после неверного ввода (учебный пример)
+# Strong Intent: a Stale Payment After Invalid Input (Learning Example)
 
-Сильный образец записи намерения курса «Намерение и план»: проблема словами
-пользователя без готового решения, эффект с числом и сроком проверки, названы
-границы, у каждого вопроса есть адресат и источник. Люди, ситуация и числа
-вымышлены. Исходное обращение:
-[обращение и ответы](../credit-calculator-intents/request-and-answers.md).
+A strong example of an Intent for the course “Intent and Plan”: it describes the problem in the user’s words without prescribing a solution, gives an effect with a measure and review date, states the boundaries, and names an owner and source for each question. The people, situation, and figures are fictional. Original request:
+[Request and answers](../credit-calculator-intents/request-and-answers.md).
 
-Инициатор: представитель кредитного отдела
-Владелец решения: владелец продукта
-Помощник (аналитик): аналитик команды калькулятора
-Состояние: черновик
-Источник: обращение кредитного отдела и ответы инициатора
+Initiator: Credit department representative
+Decision owner: Product owner
+Assistant (analyst): Calculator team analyst
+Status: Draft
+Source: Credit department request and initiator’s answers
 
-## Проблема
+## Problem
 
-После неверного ввода клиент видит старый платёж и принимает прежнюю цифру
-за новый ответ: «Я нажал «Рассчитать», а цифра осталась прежней». Поддержке
-приходится объяснять, какой расчёт показан и как начать заново. Затронуты
-клиенты сайта, поддержка и экран кредитного калькулятора.
+After invalid input, the customer sees the previous payment and mistakes the old figure for a new result: “I clicked ‘Calculate,’ but the old figure is still there.” Support has to explain which calculation is shown and how to start over. The affected parties are website customers, support, and the credit calculator screen.
 
-## Результат
+## Outcome
 
-Клиент видит, что расчёт не выполнен, понимает, какое поле исправить, и может
-вернуть форму к исходным значениям.
+The customer can see that no calculation was performed, understand which field to correct, and restore the form to its initial values.
 
-## Признаки успеха
+## Success Measures
 
-- Метрика: обращения в поддержку из-за устаревшего платежа в неделю
-- До: 42 обращения в неделю (учебное значение, вымышлено)
-- Цель: 25 обращений в неделю к марту 2027 (учебное значение, вымышлено)
-- Срок проверки: 31.03.2027 (учебное значение)
-- Способ измерения: тема, указанная в журнале обращений поддержки
-- Ответственный: владелец продукта
+- Metric: weekly support requests caused by a stale payment
+- Baseline: 42 requests per week (fictional learning value)
+- Target: 25 requests per week by March 2027 (fictional learning value)
+- Review date: 2027-03-31 (learning example value)
+- Measurement method: the topic recorded in the support request log
+- Owner: Product owner
 
-Это число проверит этап «Наблюдение»; курс не гарантирует результат.
+The “Observation” stage will check this figure. The course does not guarantee the result.
 
-## Границы
+## Boundaries
 
-- Не меняем: формулу, комиссии, другие продукты банка.
-- Не подключаем другие системы банка.
-- Ограничение: считаем в браузере, данные никуда не отправляем
-  (источник — обращение и ответы инициатора).
+- Leave unchanged: the formula, fees, and the bank’s other products.
+- Do not connect to other bank systems.
+- Constraint: calculate in the browser and do not send data anywhere (source: the request and the initiator’s answers).
 
-## Открытые вопросы
+## Open Questions
 
-- Как показывать ввод срока в годах: отдельное поле или тот же срок в месяцах?
-  Адресат: владелец продукта. Источник: обращение. Срок: до конца недели.
-- Какой текст сообщения у неверного поля клиенты понимают лучше?
-  Адресат: поддержка. Источник: обращение. Срок: до конца недели.
+- How should a term entered in years be shown: in a separate field or in the same field as the term in months? Owner: Product owner. Source: request. Due: by the end of the week.
+- Which validation message for an invalid field will customers understand best? Owner: Support. Source: request. Due: by the end of the week.
 
-## План изменений
+## Change Plan
 
-| Идентификатор | Изменение | Результат | Роль | Зависит от | Признак готовности |
+| Identifier | Change | Outcome | Role | Depends on | Acceptance signal |
 |---|---|---|---|---|---|
-| change-1 | Ошибка ввода: старый платёж исчезает, вместо результата — «—», у неверного поля сообщение | Клиент видит, что расчёт не выполнен, и понимает, какое поле исправить | Команда разработки | Нет | После расчёта замена срока на 1,5 месяца убирает старый платёж, показывает сообщение и «—» |
-| change-2 | Сброс формы к исходным значениям из обращения: 3 000 000 ₽, 16%, 240 месяцев; ошибки и результат убираются, расчёт сам не запускается | Клиент возвращает форму к исходным значениям и начинает заново | Команда разработки | Нет; порядок после change-1 — решение владельца (условие учебного примера) | Сброс после расчёта и после ошибки возвращает исходные значения; повторный сброс сохраняет состояние |
-| change-3 | Ввод срока в годах: два года означают 24 месяца, расчёт использует тот же срок | Клиент вводит срок в годах или месяцах и получает тот же результат | Команда разработки | Нет; порядок после change-2 — решение владельца (условие учебного примера) | Два года и 24 месяца приводят к одинаковому сроку расчёта |
+| change-1 | On invalid input, remove the stale payment, show “—” instead of a result, and display a message by the invalid field | The customer sees that no calculation was performed and understands which field to correct | Development team | None | After a calculation, changing the term to 1.5 months removes the stale payment, shows a message, and displays “—” |
+| change-2 | Reset the form to the initial values from the request: 3,000,000 ₽, 16%, 240 months; clear errors and results without starting a calculation | The customer can restore the initial values and start over | Development team | None; the product owner decides whether this follows change-1 (learning example condition) | Resetting after a calculation or an error restores the initial values; resetting again preserves the state |
+| change-3 | Allow the term to be entered in years: two years means 24 months, and the calculation uses the same term | The customer can enter a term in years or months and get the same result | Development team | None; the product owner decides whether this follows change-2 (learning example condition) | Two years and 24 months produce the same calculation term |
 
-## Риски
+## Risks
 
-- Текст сообщения у неверного поля клиентам непонятен — текст уточняем
-  с поддержкой (адресат уже назван в «Открытых вопросах»).
-- Ввод срока в годах понимают иначе, чем месяцы, — владелец продукта
-  подтверждает трактовку до анализа.
-- Число к марту не подтвердится — смотрим журнал обращений поддержки,
-  как записано в «Признаках успеха».
+- Customers may not understand the validation message. Refine the text with Support, the owner already named in “Open Questions.”
+- A term entered in years may be understood differently from a term in months. The Product owner confirms the interpretation before analysis.
+- The March target may not be met. Check the support request log as described under “Success Measures.”

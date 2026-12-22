@@ -1,3 +1,4 @@
+import { playerCopy } from './player-copy.ts';
 import type { Chapter } from './player-types.ts';
 
 export const clock = (seconds: number) =>
@@ -9,5 +10,9 @@ export const stepItem = (chapter: Chapter, stepMode: boolean) =>
   !stepMode || !chapter.pageStep
     ? undefined
     : document.querySelectorAll<HTMLElement>('#work-steps .step-list > li')[chapter.pageStep - 1];
-export const label = (chapter: Chapter, stepMode: boolean) =>
-  chapter.step ? `${stepMode ? 'Шаг' : 'Часть'} ${chapter.step} · ${chapter.title}` : chapter.title;
+export const label = (chapter: Chapter, stepMode: boolean) => {
+  const { step, part } = playerCopy();
+  return chapter.step
+    ? `${stepMode ? step : part} ${chapter.step} · ${chapter.title}`
+    : chapter.title;
+};

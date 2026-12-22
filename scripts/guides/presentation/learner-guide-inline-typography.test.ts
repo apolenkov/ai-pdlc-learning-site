@@ -1,8 +1,10 @@
+import '../../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
 
-import { pluralRu } from '../../../docs/pages/sdlc-development/guides/renderer/common.ts';
+import { countOf } from '../../../docs/pages/sdlc-development/guides/renderer/common.ts';
 import { truncateContext } from '../../../docs/pages/sdlc-development/guides/renderer/copy-buttons.ts';
 import {
   keepFlagsTogether,
@@ -11,7 +13,7 @@ import {
 import { GUIDE_IDS, renderGuide } from '../learner-guide-test-support.ts';
 import { mediaBlock, rule } from '../../lib/css-test-support.ts';
 
-const lines = (count: number): string => `${count} ${pluralRu(count, 'строка', 'строки', 'строк')}`;
+const lines = (count: number): string => countOf(count, '# строка|# строки|# строк');
 
 await test('a count picks the Russian noun form: 1, 2–4, 5–20, 21, 22–24, 11–14', () => {
   assert.equal(lines(1), '1 строка');
@@ -35,14 +37,16 @@ await test('«Показать полностью» carries the right noun form 
     const html = await renderGuide(id);
     for (const match of html.matchAll(/Показать полностью · (\d+) ([а-я]+)</gu)) {
       seen += 1;
-      assert.equal(
-        match[2],
-        pluralRu(Number(match[1]), 'строка', 'строки', 'строк'),
-        `${id}: ${match[0]}`,
-      );
+      assert.equal(`${match[1]} ${match[2]}`, lines(Number(match[1])), `${id}: ${match[0]}`);
     }
   }
   assert.ok(seen > 0, 'at least one long example renders the label');
+});
+
+await test('a count in English has one form for one and one for the rest', () => {
+  assert.equal(countOf(1, '# line|# lines'), '1 line');
+  for (const count of [0, 2, 5, 11, 21])
+    assert.equal(countOf(count, '# line|# lines'), `${count} lines`);
 });
 
 await test('a command flag is one part, so it cannot wrap between its dashes', () => {
@@ -190,7 +194,7 @@ await test('the long-example label keeps its number and noun together', async ()
   const html = await renderGuide('2');
   assert.match(html, /Показать полностью · \d+ [а-я]+</u);
   const source = await readFile('docs/pages/sdlc-development/guides/renderer/examples.ts', 'utf8');
-  assert.match(source, /· \$\{lines\.length\}\\u00a0\$\{pluralRu\(/u);
+  assert.match(source, /· \$\{countOf\(lines\.length, '#(?:\\u00a0|\u00a0)/u);
 });
 
 await test('a wrapped step-toc link keeps its number on the first line', async () => {

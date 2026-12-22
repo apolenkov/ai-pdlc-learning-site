@@ -1,3 +1,5 @@
+import '../i18n/edition/russian.ts';
+
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';

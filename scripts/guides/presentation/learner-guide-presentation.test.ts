@@ -1,3 +1,5 @@
+import '../../i18n/edition/russian.ts';
+
 import { renderedStepHtml } from '../learner-guide-test-support.ts';
 import {
   guideInfo,

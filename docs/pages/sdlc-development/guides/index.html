@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru" data-atmos data-section="analysis">
+<html lang="en" data-atmos data-section="analysis">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Курс этапа анализа: подготовка (зачем, Markdown и Git, SDD и OpenSpec), практика с требованиями на кредитном калькуляторе и помощь модели.">
+  <meta name="description" content="Analysis course: preparation (why, Markdown and Git, SDD and OpenSpec), requirements practice with a credit calculator, and AI assistance.">
   <title>{{COURSE_TITLE}} · AI PDLC Learning</title>
   <link rel="stylesheet" href="guide.css">
   <link rel="stylesheet" href="learning-enhancements.css">
@@ -11,55 +11,55 @@
   <link rel="stylesheet" data-site-nav-styles href="../site-nav.css">
 <link rel="stylesheet" data-atmos-styles href="../atmosphere.css"></head>
 <body class="route-page">
-  <a class="skip-link" href="#guide-content">К основному содержанию</a>
+  <a class="skip-link" href="#guide-content">Skip to main content</a>
   <div class="shell">
-    <nav class="site-topbar" data-global-nav data-expanded="false" onkeydown="if(event.key==='Escape'&&this.getAttribute('data-expanded')==='true'){this.setAttribute('data-expanded','false');document.documentElement.style.removeProperty('--site-nav-reserve');var more=this.querySelector('.site-nav-more');if(more){more.setAttribute('aria-expanded','false');more.focus()}}" aria-label="Основная навигация PDLC"><div class="site-topbar__identity"><a class="site-home" data-global-home data-home-link data-nav-item="home" href="__COURSE_ROOT__#sdlc" aria-current="location">Карта PDLC</a><a class="site-global-link" data-nav-item="help" href="__COURSE_ROOT__#help">Справка</a><button class="site-nav-more" type="button" aria-expanded="false" onclick="var nav=this.closest('nav');var open=nav.getAttribute('data-expanded')!=='true';nav.setAttribute('data-expanded',open);this.setAttribute('aria-expanded',open);var root=document.documentElement.style;if(open){root.setProperty('--site-nav-reserve',nav.getBoundingClientRect().height+2*(parseFloat(getComputedStyle(nav).top)||0)+'px')}else{root.removeProperty('--site-nav-reserve')}">Ещё</button></div><div class="site-page-actions"><a class="site-catalog-return" data-catalog-return href="__COURSE_ROOT__#sdlc"><span aria-hidden="true">←</span><span>К карте PDLC</span></a></div></nav>
+    <nav class="site-topbar" data-global-nav data-expanded="false" onkeydown="if(event.key==='Escape'&&this.getAttribute('data-expanded')==='true'){this.setAttribute('data-expanded','false');document.documentElement.style.removeProperty('--site-nav-reserve');var more=this.querySelector('.site-nav-more');if(more){more.setAttribute('aria-expanded','false');more.focus()}}" aria-label="Main PDLC navigation"><div class="site-topbar__identity"><a class="site-home" data-global-home data-home-link data-nav-item="home" href="__COURSE_ROOT__#sdlc" aria-current="location">PDLC Map</a><a class="site-global-link" data-nav-item="help" href="__COURSE_ROOT__#help">Reference</a><button class="site-nav-more" type="button" aria-expanded="false" onclick="var nav=this.closest('nav');var open=nav.getAttribute('data-expanded')!=='true';nav.setAttribute('data-expanded',open);this.setAttribute('aria-expanded',open);var root=document.documentElement.style;if(open){root.setProperty('--site-nav-reserve',nav.getBoundingClientRect().height+2*(parseFloat(getComputedStyle(nav).top)||0)+'px')}else{root.removeProperty('--site-nav-reserve')}">More</button></div><div class="site-page-actions"><a class="site-catalog-return" data-catalog-return href="__COURSE_ROOT__#sdlc"><span aria-hidden="true">←</span><span>Back to the PDLC map</span></a></div></nav>
     <header class="hero">
-      <svg class="hero-route" viewBox="205 12 570 118" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path class="hero-route__relief" d="M40 50C277 7 474 99 790 40M40 89C277 46 474 139 790 79M40 129C277 86 474 178 790 119M40 168C277 125 474 218 790 158M40 208C277 165 474 257 790 198M40 248C277 205 474 297 790 238M40 287C277 244 474 337 790 277"/><path class="hero-route__path" d="M237 99C268 99 268 46 300 46C331 46 331 99 363 99C395 99 395 46 427 46C458 46 458 99 490 99C521 99 521 46 553 46C584 46 584 99 616 99C647 99 647 46 679 46C711 46 711 99 743 99"/><circle cx="237" cy="99" r="17" class="is-start"/><text x="237" y="104" class="is-start">П</text><circle cx="300" cy="46" r="14"/><text x="300" y="51">1</text><circle cx="363" cy="99" r="14"/><text x="363" y="104">2</text><circle cx="427" cy="46" r="14"/><text x="427" y="51">3</text><circle cx="490" cy="99" r="14"/><text x="490" y="104">4</text><circle cx="553" cy="46" r="14"/><text x="553" y="51">5</text><circle cx="616" cy="99" r="14"/><text x="616" y="104">6</text><circle cx="679" cy="46" r="14"/><text x="679" y="51">7</text><circle cx="743" cy="99" r="17"/><text x="743" y="104">Д</text></svg>
+      <svg class="hero-route" viewBox="205 12 570 118" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path class="hero-route__relief" d="M40 50C277 7 474 99 790 40M40 89C277 46 474 139 790 79M40 129C277 86 474 178 790 119M40 168C277 125 474 218 790 158M40 208C277 165 474 257 790 198M40 248C277 205 474 297 790 238M40 287C277 244 474 337 790 277"/><path class="hero-route__path" d="M237 99C268 99 268 46 300 46C331 46 331 99 363 99C395 99 395 46 427 46C458 46 458 99 490 99C521 99 521 46 553 46C584 46 584 99 616 99C647 99 647 46 679 46C711 46 711 99 743 99"/><circle cx="237" cy="99" r="17" class="is-start"/><text x="237" y="104" class="is-start">P</text><circle cx="300" cy="46" r="14"/><text x="300" y="51">1</text><circle cx="363" cy="99" r="14"/><text x="363" y="104">2</text><circle cx="427" cy="46" r="14"/><text x="427" y="51">3</text><circle cx="490" cy="99" r="14"/><text x="490" y="104">4</text><circle cx="553" cy="46" r="14"/><text x="553" y="51">5</text><circle cx="616" cy="99" r="14"/><text x="616" y="104">6</text><circle cx="679" cy="46" r="14"/><text x="679" y="51">7</text><circle cx="743" cy="99" r="17"/><text x="743" y="104">D</text></svg>
       <div>
-        <p class="eyebrow">{{LIFECYCLE_NAME}} · практический маршрут аналитика</p>
+        <p class="eyebrow">{{LIFECYCLE_NAME}} · A practical path for analysts</p>
         <h1>{{COURSE_TITLE}}</h1>
-        <p>Здравствуйте. Вы на курсе «{{COURSE_TITLE}}». Он о том, как описывать требования в Git через OpenSpec и согласовывать их командой. Три части: подготовка, практика, разработка. Начнём с того, зачем меняем процесс.</p>
-        <a class="hero-start" href="s1-git.html">Этап 02: шаг 1 «Требования в Git» →</a>
-        <a class="hero-download" href="p1-zachem.html">Сначала подготовка →</a>
-        <p class="platform-note">Инструкции для Windows, Linux и macOS.</p>
+        <p>Welcome to the {{COURSE_TITLE}}. Learn to document requirements in Git with OpenSpec and agree on them as a team. The course has three parts: preparation, requirements practice, and development. Start by learning why the process is changing.</p>
+        <a class="hero-start" href="s1-git.html">Stage 02: step 1 “Requirements in Git” →</a>
+        <a class="hero-download" href="p1-zachem.html">Start with preparation →</a>
+        <p class="platform-note">Instructions for Windows, Linux, and macOS.</p>
       </div>
       <aside class="proof">
-        <span>Проверяемый результат обучения</span>
-        <strong>Согласованные требования, которые можно передать разработчику.</strong>
-        <a class="proof-link" href="../examples/credit-calculator.html"><span>Открыть исходную версию калькулятора</span><span aria-hidden="true">→</span></a>
+        <span>Learning outcome</span>
+        <strong>Requirements agreed by the team and ready to hand over to a developer.</strong>
+        <a class="proof-link" href="../examples/credit-calculator.html"><span>Open the original calculator</span><span aria-hidden="true">→</span></a>
       </aside>
     </header>
 
     <main id="guide-content" tabindex="-1">
       <section class="maturity-levels" id="maturity-levels" aria-labelledby="maturity-levels-title">
         <div class="maturity-levels__head">
-          <h2 id="maturity-levels-title">Три ступени зрелости анализа</h2>
-          <p>Каждая ступень включает предыдущие. Шаги 1–3 ведут по ним по порядку.</p>
+          <h2 id="maturity-levels-title">Three levels of analysis maturity</h2>
+          <p>Each level builds on the previous one. Course steps 1–3 take you through them in order.</p>
         </div>
         <ol class="maturity-levels__list" role="list">
-          <li><a href="{{HREF:1}}"><small>Первая ступень</small><strong>Передача требований</strong><span>Единый шаблон и понятный результат для разработки. С ИИ — модель ищет пробелы и готовит вопросы.</span><em>Шаг {{SHORT_STEP:1}} →</em></a></li>
-          <li><a href="{{HREF:2}}"><small>Вторая ступень</small><strong>Перекрёстная проверка</strong><span>Требования проверяет другой специалист, решения зафиксированы. С ИИ — предварительная проверка до людей.</span><em>Шаг {{SHORT_STEP:2}} →</em></a></li>
-          <li><a href="{{HREF:3}}"><small>Третья ступень</small><strong>Единый источник и SDD</strong><span>Спецификации в Git с владельцем и версиями. С ИИ — модель предлагает изменения, человек подтверждает.</span><em>Шаг {{SHORT_STEP:3}} →</em></a></li>
+          <li><a href="{{HREF:1}}"><small>Level one</small><strong>Requirements handoff</strong><span>A consistent template and a clear outcome for development. With AI, a model finds gaps and drafts questions.</span><em>Step {{SHORT_STEP:1}} →</em></a></li>
+          <li><a href="{{HREF:2}}"><small>Level two</small><strong>Cross review</strong><span>Another specialist reviews the requirements and decisions are recorded. With AI, a model checks them before people review.</span><em>Step {{SHORT_STEP:2}} →</em></a></li>
+          <li><a href="{{HREF:3}}"><small>Level three</small><strong>Single source and SDD</strong><span>Specifications in Git with an owner and version history. With AI, a model proposes changes for a person to approve.</span><em>Step {{SHORT_STEP:3}} →</em></a></li>
         </ol>
       </section>
       <section class="map-howto" id="how-to-use-map" aria-labelledby="how-to-use-map-title">
         <div class="map-howto__head">
-          <h2 id="how-to-use-map-title">Как пользоваться картой</h2>
+          <h2 id="how-to-use-map-title">How to use the map</h2>
         </div>
-        <p class="map-howto__legend"><span class="map-howto__key"><i aria-hidden="true"></i>точка — гайд</span><span class="map-howto__key is-passed"><i aria-hidden="true"></i>заливка — пройден</span><span class="map-howto__key is-selfchecked"><i aria-hidden="true"></i>галочка — самопроверка пройдена</span><span class="map-howto__key is-current"><i aria-hidden="true"></i>кольцо — вы смотрите</span><span>Та же линия всегда вверху страницы.</span><button type="button" class="map-howto__reset" data-route-reset hidden>Сбросить прогресс</button></p>
+        <p class="map-howto__legend"><span class="map-howto__key"><i aria-hidden="true"></i>dot — guide</span><span class="map-howto__key is-passed"><i aria-hidden="true"></i>filled marker — completed</span><span class="map-howto__key is-selfchecked"><i aria-hidden="true"></i>check mark — self-check passed</span><span class="map-howto__key is-current"><i aria-hidden="true"></i>ring — you are here</span><span>The same route always appears at the top of the page.</span><button type="button" class="map-howto__reset" data-route-reset hidden>Reset progress</button></p>
         <div class="map-howto__film" id="howto-film"></div>
         <ol class="map-howto__steps" role="list">
-          <li><strong>Что на карте</strong><p>7 шагов и подготовка: основы, практика и разработка. Каждая строка — один гайд: что получите, что пройти раньше, для кого он и длина ролика.</p></li>
-          <li><strong>С чего начать</strong><p>Подготовка — если ещё не работали с Markdown, Git и SDD: <a href="p1-zachem.html">«Зачем меняем процесс»</a>. Если уже умеете — <a href="s1-git.html">Этап 02: шаг 1 «Требования в Git»</a>.</p></li>
-          <li><strong>Как выбрать маршрут</strong><p>После шага {{SHORT_STEP:3-star}} выберите ветвь шага 6: {{SHORT_STEP:4-new}} или {{SHORT_STEP:4-legacy}}; можно оба. Строка «Перед этим» подскажет, что пройти раньше.</p></li>
-          <li><strong>Как вернуться</strong><p>Откройте учебный маршрут по ссылке внизу гайда.</p></li>
+          <li><strong>What the map shows</strong><p>7 steps plus preparation, covering foundations, practice, and development. Each row links to a guide and shows what you will learn, prerequisites, intended audience, and video length.</p></li>
+          <li><strong>Where to start</strong><p>Preparation — if you have not worked with Markdown, Git, and SDD: <a href="p1-zachem.html">“Why Change the Process”</a>. If you already know them — <a href="s1-git.html">Stage 02: step 1 “Requirements in Git”</a>.</p></li>
+          <li><strong>Choose your path</strong><p>After Step {{SHORT_STEP:3-star}}, choose a Step 6 path: {{SHORT_STEP:4-new}} or {{SHORT_STEP:4-legacy}}, or take both. The “Before this” line shows what to complete first.</p></li>
+          <li><strong>How to return</strong><p>Use the link at the bottom of a guide to return to the learning path.</p></li>
         </ol>
       </section>
       <!-- page-part: 03-acceptance-rule.html -->
       <section class="course-introduction" id="intent-course" aria-labelledby="intent-course-title">
-        <h2 id="intent-course-title">Курс этапа 1: Намерение и план</h2>
-        <p>Этап 1 PDLC: сначала короткая запись намерения — проблема, эффект, границы, план изменений, — затем проверка и одно одобрение. <a href="intent.html">Открыть курс «Намерение и план» →</a></p>
+        <h2 id="intent-course-title">Stage 1 course: Intent and Plan</h2>
+        <p>PDLC Stage 1 starts with a short intent: problem, outcome, boundaries, and change plan. Then the intent is reviewed and approved once. <a href="intent.html">Open the “Intent and Plan” course →</a></p>
       </section>
       <!-- course-map:start -->
       <!-- The course map is generated into guides/index/course-map.html by `scripts/course-map.ts --write`; the build splices it in, so this page stays below the agent-size-guard limit. -->
@@ -68,30 +68,30 @@
 <!-- page-part: 02-practice-route.html -->
       <section id="implementation" class="route-outcome" data-route-marker="{{NUMBER:delivery}}">
         <div>
-          <span class="route-kind">Практикум · этап разработки</span>
-          <h2>Практика разработки по согласованным требованиям</h2>
-          <p>Вход — принятое на шаге {{SHORT_STEP:3-star}} изменение limit-credit-amount или комплект организатора. Разработчик ведёт реализацию, аналитик сопровождает: проверяет сценарии и сверяет главную спецификацию после архива. Это отдельный практикум после курса анализа.</p>
+          <span class="route-kind">Practicum · development stage</span>
+          <h2>Build from Agreed Requirements</h2>
+          <p>Input: the accepted limit-credit-amount change from Step {{SHORT_STEP:3-star}} or the set from the organizer. The developer implements it with analyst support. The analyst checks scenarios and verifies the main specification after archiving. This practicum follows the analysis course.</p>
           <ol>
-            <li><strong>Код моделью:</strong> в отдельной папке кода по согласованному договору.</li>
-            <li><strong>Проверка другой моделью:</strong> новая задача Kilo без истории реализации, только чтение.</li>
-            <li><strong>Разработчик и аналитик:</strong> ревью кода, локальные проверки и сценарии в браузере; задачи отмечаются по доказательствам. Решение по тестированию принимает инженер качества.</li>
-            <li><strong>Слияние в main форков:</strong> отдельные коммиты и MR кода и проверенных задач.</li>
-            <li><strong>Архивация:</strong> после слияния кода и проверки задач, по <a href="p1-zachem.html#step-05">шагу 5 «Жизнь одного изменения» в гайде «Зачем меняем процесс»</a>; отдельный MR архива.</li>
-            <li><strong>Главная спецификация:</strong> архив обновляет <code>openspec/specs/</code>; аналитик сверяет её с принятым изменением.</li>
+            <li><strong>Code by the model:</strong> in a separate code folder under an agreed arrangement.</li>
+            <li><strong>Review by another model:</strong> a fresh Kilo task without implementation history, with read-only access.</li>
+            <li><strong>Developer and analyst:</strong> review the code, run local checks, and test scenarios in the browser. Mark tasks complete based on evidence. The quality engineer decides what to test.</li>
+            <li><strong>Merge to fork main branches:</strong> separate commits and merge requests (MR) for code and verified tasks.</li>
+            <li><strong>Archiving:</strong> after code is merged and tasks are verified, following <a href="p1-zachem.html#step-05">Step 5, “The life of a change,” in “Why Change the Process”</a>; use a separate archive MR (merge request).</li>
+            <li><strong>Main specification:</strong> archiving updates <code>openspec/specs/</code>; the analyst checks it against the accepted change.</li>
           </ol>
-          <a class="route-open" href="d1-delivery.html"><span>Открыть практикум сквозного цикла</span><span aria-hidden="true">→</span></a>
+          <a class="route-open" href="d1-delivery.html"><span>Open the end-to-end practicum</span><span aria-hidden="true">→</span></a>
         </div>
-        <p class="specification-bridge__note">Передача источников и разрешение на код — в <a href="s4-product.html">шаге {{SHORT_STEP:3-star}}</a>, в блоке «Передача разработчику после принятия изменения». Цикл реализации, слияния и архива — в практикуме; принятое изменение завершает этап анализа.</p>
+        <p class="specification-bridge__note">Handoff of sources and permission to code are covered in <a href="s4-product.html">Step {{SHORT_STEP:3-star}}</a>, under “Handoff to development after change acceptance.” Implementation, merging, and archiving are covered in the practicum. The accepted change completes the analysis stage.</p>
       </section>
       <section class="route-outcome" aria-labelledby="route-outcome-title">
         <div>
-          <span class="route-kind">Итоговый зачёт</span>
-          <h2 id="route-outcome-title">Требования подтверждаются до передачи в реализацию</h2>
+          <span class="route-kind">Final checkpoint</span>
+          <h2 id="route-outcome-title">Requirements are confirmed before implementation begins</h2>
         </div>
         <ol>
-          <li><strong>OpenSpec и хранилище</strong><span>Принятое изменение, которое явно различает исходное состояние и незавершённые требования.</span></li>
-          <li><strong>Передача</strong><span>Источники требований с указанием пути, репозитория и номера версии для этапа разработки.</span></li>
-          <li><strong>Подтверждения</strong><span>Одобрение людей по <a href="#acceptance-rule">правилу приёмки</a> относится к текущей версии требований; после правок их нужно получить заново.</span></li>
+          <li><strong>OpenSpec and a repository</strong><span>An accepted change that clearly distinguishes the current state from requirements that are still incomplete.</span></li>
+          <li><strong>Handoff</strong><span>Requirements sources with their paths, repositories, and version numbers for the development stage.</span></li>
+          <li><strong>Approvals</strong><span>People's approval according to the <a href="#acceptance-rule">acceptance rule</a> applies to the current requirements version. After changes, obtain approval again.</span></li>
         </ol>
       </section>
     </main>

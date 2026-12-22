@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { bundleMotion, placeHtml } from '../build/build-learning-pages.ts';
+import { bundleMotion, placeHtml } from '../build/course-pages.ts';
 
 const BUDGET_BYTES = 50 * 1024;
 

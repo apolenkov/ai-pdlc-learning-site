@@ -8,11 +8,7 @@ import {
   PUBLIC_GUIDE_DOCUMENT_ASSETS,
 } from '../../guides/guide-content.ts';
 import { pageOutputPaths, pageRedirects } from './pages-route-manifest.ts';
-import {
-  bilingualStaticFiles,
-  SUPPORTED_LOCALES,
-  translationScriptFiles,
-} from '../../i18n/bilingual-routes.ts';
+import { bilingualStaticFiles, SUPPORTED_LOCALES } from '../../i18n/bilingual-routes.ts';
 import { resolve } from 'node:path';
 
 /** Static files the build copies next to the pages; the guide assets are added by the lists in `SITE_FILE_LIST`. */
@@ -28,7 +24,6 @@ const runtimeAssets = [
   'og-cover-en.png',
   'language-switch.css',
   'language-switch.js',
-  'runtime-translator.js',
   'corporate-resources.css',
   'harness-levels.css',
   'stage-maturity.css',
@@ -76,7 +71,6 @@ export const SITE_FILE_LIST = [
     .map((path) => 'he/course-translations/' + path.replace(/\.html$/u, '.js')),
   ...rootSiteFiles,
   ...bilingualStaticFiles(rootSiteFiles),
-  ...translationScriptFiles(resolve(import.meta.dirname, '../../..')),
   ...SUPPORTED_LOCALES.flatMap(({ code }) => [
     `${code}/environment-scales.html`,
     `${code}/environment-contours.html`,

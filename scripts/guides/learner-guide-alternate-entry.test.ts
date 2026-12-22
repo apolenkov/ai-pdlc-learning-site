@@ -1,3 +1,5 @@
+import '../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import routeSteps from '../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
 import { readFile } from 'node:fs/promises';

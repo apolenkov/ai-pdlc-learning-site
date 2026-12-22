@@ -1,3 +1,5 @@
+import '../../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -7,11 +9,16 @@ import test from 'node:test';
 import { buildLearningSite } from '../../site/build/build-learning-pages.ts';
 import { fetchGuideVideo } from '../release/fetch-guide-video.ts';
 import { addLandingVideo, LANDING_VIDEO, readLandingVideoManifest } from './landing-video.ts';
+import { importEnglishEdition } from '../../i18n/edition/english.ts';
 import { mediaUrl } from '../release/media-release.ts';
 import { publishedTextProblems } from '../../gates/published-text.ts';
 import { outsideRequests } from '../../gates/site-requests.ts';
 import { cuesOf } from '../captions/video-caption-preservation-helpers.ts';
 import { GUIDE_VIDEO_DIR, sha256, verifyVideoAsset } from '../release/video-manifest.ts';
+
+const english = await importEnglishEdition<typeof import('./landing-video.ts')>(
+  new URL('./landing-video.ts', import.meta.url).href,
+);
 
 const landingVttCues = (source: string): { start: number; end: number; text: string }[] =>
   cuesOf(source, 'landing');
@@ -155,7 +162,7 @@ async function assertEnglishOutput(
 ) {
   const output = join(root, 'site-en');
   await buildLearningSite(output);
-  assert.equal(await addLandingVideo(output, root, 'en'), true);
+  assert.equal(await english.addLandingVideo(output, root, 'en'), true);
   const page = await readFile(join(output, 'index.html'), 'utf8');
   const figure = page.match(/<figure class="hero-media">[\s\S]*?<\/figure>/u)?.[0];
   assert.ok(figure);
@@ -199,7 +206,7 @@ await test('English landing video uses verified English captions and chapter tra
     }
   });
 
-  assert.equal(await addLandingVideo(output, root, 'en'), true);
+  assert.equal(await english.addLandingVideo(output, root, 'en'), true);
   const page = await readFile(join(output, 'index.html'), 'utf8');
   assert.match(page, /srclang="en" label="English captions"/u);
   assert.match(page, /sections\.en\.vtt/u);

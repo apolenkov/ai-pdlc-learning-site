@@ -37,7 +37,7 @@ export const isTerminalBlock = (pre: { querySelector: (selector: string) => unkn
 
 /** Static toolbar skeleton: the label goes in through textContent, never through interpolated HTML. */
 export const TERMINAL_TOOLBAR_HTML =
-  '<div class="example-toolbar"><strong></strong><button type="button" class="copy-example">Скопировать</button></div><span class="copy-status" role="status" aria-live="polite"></span>';
+  '<div class="example-toolbar"><strong></strong><button type="button" class="copy-example">Copy</button></div><span class="copy-status" role="status" aria-live="polite"></span>';
 
 export const addTerminalCopyButtons = (): void => {
   // Terminal command blocks (<pre><code> inside a collapsed "Via terminal") get the same copy button as exercise blocks.
@@ -50,7 +50,7 @@ export const addTerminalCopyButtons = (): void => {
     // The caption repeated the command below, so only the screen-reader name stays (owner, A).
     wrapper
       .querySelector('button')
-      ?.setAttribute('aria-label', `Скопировать: ${context || 'текст команды'}`);
+      ?.setAttribute('aria-label', `Copy: ${context || 'command text'}`);
     pre.setAttribute('tabindex', '0');
     pre.replaceWith(wrapper);
     wrapper.children[0]?.after(pre);
@@ -62,7 +62,7 @@ export const addTerminalCopyButtons = (): void => {
  * block.
  */
 const COPIED_MS = 2000;
-const COPIED_LABEL = 'Скопировано ✓';
+const COPIED_LABEL = 'Copied ✓';
 
 const showCopied = (button: HTMLButtonElement): void => {
   const idle = button.dataset['idleLabel'] ?? button.textContent ?? '';
@@ -83,11 +83,11 @@ const copyExample = async (button: HTMLButtonElement): Promise<void> => {
   try {
     await navigator.clipboard.writeText(code.textContent ?? '');
     status.removeAttribute('data-copy-state');
-    status.textContent = 'Скопировано';
+    status.textContent = 'Copied';
     showCopied(button);
   } catch {
     status.setAttribute('data-copy-state', 'error');
-    status.textContent = 'Не удалось скопировать. Выделите текст блока и скопируйте вручную.';
+    status.textContent = 'Copying failed. Select the block text and copy it manually.';
   }
 };
 

@@ -48,8 +48,8 @@ export const retiredPageRedirects = [
 
 /** Where a retired address leads and what its link says, per menu row (COURSE_NAV). */
 export const retiredHome = {
-  public: { target: './', label: 'открыть карту PDLC' },
-  customdev: { target: '../', label: 'открыть карту PDLC' },
+  public: { target: './', label: 'open the PDLC map' },
+  customdev: { target: '../', label: 'open the PDLC map' },
 } as const satisfies Record<'public' | 'customdev', { target: string; label: string }>;
 
 /** Previous addresses of the course pages and of the retired AI stages: each one is a stub that forwards to the current page and keeps the #step anchor. */

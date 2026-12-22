@@ -1,97 +1,97 @@
 <!doctype html>
-<html lang="ru" data-atmos data-section="analysis">
+<html lang="en" data-atmos data-section="analysis">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Три ступени harness, от локального до Dark Factory: что делает человек на каждой и почему без первой не понять третью.">
+  <meta name="description" content="Three harness levels, from local to Dark Factory: what people do at each level and why the first is essential to understanding the third.">
   <meta name="theme-color" content="#f4f1e8">
-  <title>Ступени harness и Dark Factory · AI PDLC Learning</title>
+  <title>Harness Levels and Dark Factory · AI PDLC Learning</title>
   <link rel="stylesheet" data-site-nav-styles href="./site-nav.css">
   <link rel="stylesheet" data-atmos-styles href="./atmosphere.css">
   <link rel="stylesheet" href="./help-reference.css">
   <link rel="stylesheet" href="./harness-levels.css">
 </head>
 <body class="reference-page">
-  <a class="skip-link" href="#main-content">К содержанию</a>
-  <nav class="site-topbar" data-global-nav data-expanded="false" onkeydown="if(event.key==='Escape'&&this.getAttribute('data-expanded')==='true'){this.setAttribute('data-expanded','false');document.documentElement.style.removeProperty('--site-nav-reserve');var more=this.querySelector('.site-nav-more');if(more){more.setAttribute('aria-expanded','false');more.focus()}}" aria-label="Основная навигация PDLC"><div class="site-topbar__identity"><a class="site-home" data-global-home data-home-link data-nav-item="home" href="__COURSE_ROOT__#sdlc" aria-current="location">Карта PDLC</a><a class="site-global-link" data-nav-item="help" href="__COURSE_ROOT__#help">Справка</a><button class="site-nav-more" type="button" aria-expanded="false" onclick="var nav=this.closest('nav');var open=nav.getAttribute('data-expanded')!=='true';nav.setAttribute('data-expanded',open);this.setAttribute('aria-expanded',open);var root=document.documentElement.style;if(open){root.setProperty('--site-nav-reserve',nav.getBoundingClientRect().height+2*(parseFloat(getComputedStyle(nav).top)||0)+'px')}else{root.removeProperty('--site-nav-reserve')}">Ещё</button></div><div class="site-page-actions"><a class="site-catalog-return" data-catalog-return href="__COURSE_ROOT__#sdlc"><span aria-hidden="true">←</span><span>К карте PDLC</span></a></div></nav>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav class="site-topbar" data-global-nav data-expanded="false" onkeydown="if(event.key==='Escape'&&this.getAttribute('data-expanded')==='true'){this.setAttribute('data-expanded','false');document.documentElement.style.removeProperty('--site-nav-reserve');var more=this.querySelector('.site-nav-more');if(more){more.setAttribute('aria-expanded','false');more.focus()}}" aria-label="Main PDLC navigation"><div class="site-topbar__identity"><a class="site-home" data-global-home data-home-link data-nav-item="home" href="__COURSE_ROOT__#sdlc" aria-current="location">PDLC Map</a><a class="site-global-link" data-nav-item="help" href="__COURSE_ROOT__#help">Reference</a><button class="site-nav-more" type="button" aria-expanded="false" onclick="var nav=this.closest('nav');var open=nav.getAttribute('data-expanded')!=='true';nav.setAttribute('data-expanded',open);this.setAttribute('aria-expanded',open);var root=document.documentElement.style;if(open){root.setProperty('--site-nav-reserve',nav.getBoundingClientRect().height+2*(parseFloat(getComputedStyle(nav).top)||0)+'px')}else{root.removeProperty('--site-nav-reserve')}">More</button></div><div class="site-page-actions"><a class="site-catalog-return" data-catalog-return href="__COURSE_ROOT__#sdlc"><span aria-hidden="true">←</span><span>Back to the PDLC map</span></a></div></nav>
   <main id="main-content" class="reference-shell" tabindex="-1">
     <header class="reference-intro">
-      <p class="reference-kicker">Направление · от базы к Dark Factory</p>
-      <h1>Ступени harness и Dark Factory</h1>
-      <p>Harness — агентская среда: то, что окружает ИИ-агента в работе, — инструменты, правила, автоматические проверки и журнал. Сначала человек проходит локальный harness сам, потом оркестрацию, и только затем разговор о Dark Factory становится осмысленным.</p>
+      <p class="reference-kicker">Roadmap · from the basics to Dark Factory</p>
+      <h1>Harness levels and Dark Factory</h1>
+      <p>A harness is the working environment around an AI agent: tools, rules, automated checks, and a log. First, a person completes the local harness, then local orchestration. Only then does it make sense to consider Dark Factory.</p>
     </header>
 
-    <nav class="reference-links" aria-label="Разделы страницы">
-      <strong>Разделы</strong>
-      <div><a href="#was-will-be">Трансформация</a><a href="#levels">Ступени harness</a><a href="#dark-factory">Dark Factory</a><a href="#benchmark">Бенчмарк</a><a href="#compare">Для сравнения</a></div>
+    <nav class="reference-links" aria-label="On this page">
+      <strong>Sections</strong>
+      <div><a href="#was-will-be">Transformation</a><a href="#levels">Harness levels</a><a href="#dark-factory">Dark Factory</a><a href="#benchmark">Benchmark</a><a href="#compare">For comparison</a></div>
     </nav>
 
     <section id="was-will-be" class="reference-panel" aria-labelledby="was-will-be-title">
-      <header><div><h2 id="was-will-be-title">Трансформация: от классического PDLC к AI PDLC</h2><p>Семь этапов PDLC: что делает человек и что агент.</p></div></header>
+      <header><div><h2 id="was-will-be-title">Transformation: from classic PDLC to AI PDLC</h2><p>Seven PDLC stages: what people do and what agents do.</p></div></header>
       <ol class="harness-stages">
-        <li><div><h3>1. Намерение и план</h3><small>решает владелец продукта</small></div><div><b>Человек</b><p>Пишет и одобряет проблему, ожидаемый эффект и границы; помогает аналитик.</p></div><div><b>Агент</b><p>Собирает обратную связь и контекст, готовит варианты и план изменений.</p></div></li>
-        <li><div><h3>2. Анализ требований</h3><small>подтверждает владелец продукта</small></div><div><b>Человек</b><p>Аналитик отвечает за бизнес-смысл и доводит спецификацию до подтверждаемой.</p></div><div><b>Агент</b><p>Превращает намерение в спецификацию: сценарии, критерии приёмки, поиск пробелов и противоречий.</p></div></li>
-        <li><div><h3>3. Архитектура и дизайн</h3><small>утверждает архитектор (ADR)</small></div><div><b>Человек</b><p>Архитектор пишет design.md, формулирует ограничения и утверждает ADR.</p></div><div><b>Агент</b><p>Исследует репозитории и спецификации, предлагает варианты и анализ влияния, готовит ADR и design.md.</p></div></li>
-        <li><div><h3>4. Реализация</h3><small>принимает техлид</small></div><div><b>Человек</b><p>Разработчик формулирует задачу и ограничения; техлид принимает MR.</p></div><div><b>Агент</b><p>Исследует код, планирует шаги, реализует в отдельной ветке, прогоняет тесты, готовит документацию.</p></div></li>
-        <li><div><h3>5. Тестирование</h3><small>решает инженер качества</small></div><div><b>Человек</b><p>Отвечает за стратегию проверки и приёмку; владелец продукта смотрит результат.</p></div><div><b>Агент</b><p>Генерирует тест-модель, кейсы, данные и автотесты по спецификации, разбирает падения. Автопроверки обязательны до ревью человеком.</p></div></li>
-        <li><div><h3>6. Выпуск</h3><small>решает техлид</small></div><div><b>Человек</b><p>Инженер инфраструктуры готовит версию; инженер качества подтверждает проверки; допускает техлид.</p></div><div><b>Агент</b><p>Предлагает изменения сборки, поставки и конфигурации, диагностирует падения и логи.</p></div></li>
-        <li><div><h3>7. Наблюдение</h3><small>решает владелец продукта</small></div><div><b>Человек</b><p>Эксплуатация и аналитик ведут наблюдение; сигналы возвращаются в новое намерение.</p></div><div><b>Агент</b><p>Связывает обращение с логами, кодом и историей, готовит вывод о причине и вариант исправления.</p></div></li>
+        <li><div><h3>1. Intent and plan</h3><small>decided by the product owner</small></div><div><b>Person</b><p>Writes and approves the problem, expected outcome, and boundaries, with help from an analyst.</p></div><div><b>Agent</b><p>Collects feedback and context, and prepares options and a change plan.</p></div></li>
+        <li><div><h3>2. Requirements analysis</h3><small>confirmed by the product owner</small></div><div><b>Person</b><p>The analyst owns the business meaning and makes the specification verifiable.</p></div><div><b>Agent</b><p>Turns the intent into a specification with scenarios and acceptance criteria, and finds gaps and contradictions.</p></div></li>
+        <li><div><h3>3. Architecture and design</h3><small>approved by the architect (ADR)</small></div><div><b>Person</b><p>The architect writes design.md, defines constraints, and approves the ADR.</p></div><div><b>Agent</b><p>Examines repositories and specifications, proposes options and impact analyses, and drafts the ADR and design.md.</p></div></li>
+        <li><div><h3>4. Implementation</h3><small>accepted by the tech lead</small></div><div><b>Person</b><p>The developer defines the task and constraints. The tech lead accepts the MR (merge request).</p></div><div><b>Agent</b><p>Examines the code, plans the steps, implements them on a separate branch, runs tests, and prepares documentation.</p></div></li>
+        <li><div><h3>5. Testing</h3><small>decided by the quality engineer</small></div><div><b>Person</b><p>Owns the test strategy and acceptance. The product owner reviews the result.</p></div><div><b>Agent</b><p>Generates a test model, cases, data, and automated tests from the specification, and investigates failures. Automated checks are required before human review.</p></div></li>
+        <li><div><h3>6. Release</h3><small>decided by the tech lead</small></div><div><b>Person</b><p>The infrastructure engineer prepares the release, the quality engineer confirms the checks, and the tech lead authorizes it.</p></div><div><b>Agent</b><p>Proposes build, delivery, and configuration changes, and diagnoses failures from logs.</p></div></li>
+        <li><div><h3>7. Monitoring</h3><small>decided by the product owner</small></div><div><b>Person</b><p>Operations and the analyst monitor the system. Signals feed into a new intent.</p></div><div><b>Agent</b><p>Links a report to logs, code, and history, then prepares a likely cause and a fix.</p></div></li>
       </ol>
       <div class="harness-prose">
-        <p>Сквозной принцип: человек владеет целью и принимает решение, агент готовит и исполняет в заданных границах, автопроверки подтверждают результат до ревью человеком. Агент решений не принимает.</p>
+        <p>The governing principle: people own the goal and make decisions. Agents prepare and act within defined boundaries. Automated checks confirm the result before human review. Agents do not make decisions.</p>
       </div>
       <figure class="harness-figure">
-        <figcaption>Схема BPMN процесса PDLC: роли, ИИ-агент и инструменты по этапам; агент готовит, человек решает. Схема в натуральную величину: прокрутите её внутри рамки. <a class="harness-figure-open" href="harness-levels-bpmn.png" target="_blank" rel="noopener noreferrer">Открыть схему целиком</a></figcaption>
-        <div class="harness-figure-scroll" tabindex="0" role="region" aria-label="Схема BPMN процесса PDLC, прокрутка"><img src="harness-levels-bpmn.png" width="3094" height="1532" decoding="async" alt="Схема BPMN: процесс PDLC по семи этапам с ролями. По строкам идут владелец продукта, аналитик, архитектор, техлид, разработчик, инженер качества, эксплуатация, ИИ-агент и инструменты; решения «Принято?» возвращают работу на доработку, а наблюдение замыкает цикл новым намерением."></div>
+        <figcaption>BPMN diagram of the PDLC process showing roles, an AI agent, and tools at each stage. The agent prepares, and a person decides. Scroll inside the frame to view the full-size diagram. <a class="harness-figure-open" href="harness-levels-bpmn.png" target="_blank" rel="noopener noreferrer">Open the full diagram</a></figcaption>
+        <div class="harness-figure-scroll" tabindex="0" role="region" aria-label="Scrollable BPMN diagram of the PDLC process"><img src="harness-levels-bpmn.png" width="3094" height="1532" decoding="async" alt="BPMN diagram of the seven-stage PDLC process and its roles. Rows show the product owner, analyst, architect, tech lead, developer, quality engineer, operations, AI agent, and tools. A “Accepted?” decision can return work for revision, and monitoring closes the loop with a new intent."></div>
       </figure>
     </section>
 
     <section id="levels" class="reference-panel" aria-labelledby="levels-title">
-      <header><div><h2 id="levels-title">Ступени harness</h2><p>Три ступени. Каждую человек проходит по очереди: пропустить первую нельзя.</p></div></header>
+      <header><div><h2 id="levels-title">Harness levels</h2><p>Three levels, completed in order. The first level is required.</p></div></header>
       <ol class="harness-steps">
-        <li><h3>Локальный harness</h3><p>Один агент в терминале, хуки, pre-push, OpenSpec.</p><p class="harness-human"><b>Человек:</b> читает каждый diff.</p></li>
-        <li><h3>Оркестрация локально</h3><p>Несколько harness, диспетчер, журнал; ревью делает не автор.</p><p class="harness-human"><b>Человек:</b> читает итоги работы агентов и результаты обязательных проверок.</p></li>
-        <li><h3>Dark Factory / облако</h3><p>Агенты работают по расписанию, без человека в цикле кода.</p><p class="harness-human"><b>Человек:</b> задаёт намерение, принимает результат, наблюдает эффект.</p></li>
+        <li><h3>Local harness</h3><p>One agent in a terminal, hooks, pre-push, and OpenSpec.</p><p class="harness-human"><b>Person:</b> reviews every diff.</p></li>
+        <li><h3>Local orchestration</h3><p>Several harnesses, a dispatcher, and a log. A reviewer other than the author does the review.</p><p class="harness-human"><b>Person:</b> reviews agent results and required checks.</p></li>
+        <li><h3>Dark Factory / cloud</h3><p>Agents work on a schedule without a person in the code loop.</p><p class="harness-human"><b>Person:</b> sets the intent, accepts the result, and monitors the outcome.</p></li>
       </ol>
-      <div class="harness-prose"><p><strong>Критерий первой ступени.</strong> Человек сам провёл изменение от намерения до Merge через агента в терминале: прочитал каждый diff и прогнал проверки.</p><p>Сейчас мы проходим первые две ступени — локальный harness и оркестрацию локально. Третья ступень — облачный harness в виде Dark Factory — показывает, куда мы стремимся; без dev-контура её пока не сделать.</p></div>
+      <div class="harness-prose"><p><strong>First-level criterion</strong> A person has taken a change from intent through merge with an agent in a terminal, reviewed every diff, and run the checks.</p><p>We are working through the first two levels: the local harness and local orchestration. The third level, a cloud harness in the form of Dark Factory, shows the goal. It requires a dev environment that is not yet available.</p></div>
       <div class="harness-prose">
-        <p>Это близко по духу совету Anthropic из статьи <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">«Building effective agents»</a> (о создании агентных систем): искать самое простое решение и усложнять только тогда, когда это нужно.</p>
+        <p>This follows the spirit of Anthropic's advice in <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">«Building effective agents»</a> about building agent systems: start with the simplest solution and add complexity only when needed.</p>
       </div>
     </section>
 
     <section id="dark-factory" class="reference-panel" aria-labelledby="dark-factory-title">
-      <header><div><h2 id="dark-factory-title">Dark Factory</h2><p>Верхняя ступень: человек задаёт намерение, код пишут и проверяют агенты.</p></div></header>
+      <header><div><h2 id="dark-factory-title">Dark Factory</h2><p>At the highest level, a person sets the intent while agents write and check the code.</p></div></header>
       <div class="harness-prose">
-        <p>Шкалу из пяти уровней, от острого автодополнения (spicy autocomplete) до Dark Factory, описал Дэн Шапиро в <a href="https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/" target="_blank" rel="noopener noreferrer">статье</a> (январь 2026), пересказ есть у <a href="https://simonwillison.net/2026/Jan/28/the-five-levels/" target="_blank" rel="noopener noreferrer">Саймона Уиллисона</a>. Шкала построена по аналогии с уровнями автоматизации вождения (NHTSA).</p>
+        <p>Dan Shapiro described a five-level scale, from “spicy autocomplete” to Dark Factory, in his <a href="https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/" target="_blank" rel="noopener noreferrer">article</a> (January 2026). It has also been summarized by <a href="https://simonwillison.net/2026/Jan/28/the-five-levels/" target="_blank" rel="noopener noreferrer">Simon Willison</a>. The scale draws an analogy to NHTSA’s levels of driving automation.</p>
       </div>
       <div class="harness-pair">
-        <div><h3>Зачем</h3><p>Скорость и масштаб без роста команды.</p></div>
-        <div><h3>Что должно быть готово до неё</h3><ul><li>стадии процесса;</li><li>обязательные проверки;</li><li>наблюдение;</li><li>откат.</li></ul></div>
-        <div><h3>Что остаётся человеку</h3><ul><li>намерение;</li><li>критерии приёмки;</li><li>наблюдение эффекта: результат против намерения, это этап 7.</li></ul><p>Человек не читает код, но контролирует работу: контроль переезжает с кода на намерение, обязательные проверки и наблюдение.</p></div>
-        <div><h3>Риски</h3><p>Ошибка тиражируется без глаз: никто не читает код, поэтому обязательные проверки и наблюдение должны поймать её раньше.</p></div>
+        <div><h3>Why</h3><p>Increase speed and scale without growing the team.</p></div>
+        <div><h3>What must be ready first</h3><ul><li>process stages;</li><li>required checks;</li><li>monitoring;</li><li>rollback.</li></ul></div>
+        <div><h3>What remains with people</h3><ul><li>intent;</li><li>acceptance criteria;</li><li>monitoring the outcome against the intent, as part of Stage 7.</li></ul><p>A person does not read the code but still oversees the work. Oversight shifts from code to intent, required checks, and monitoring.</p></div>
+        <div><h3>Risks</h3><p>An error can spread without being seen. Since no one reads the code, required checks and monitoring must catch it earlier.</p></div>
       </div>
       <div class="harness-prose">
-        <p><strong>Когда рано.</strong> Пока человек не прошёл локальный harness и оркестрацию, а перечисленное выше не готово: без этого непонятно, что контролировать и чем.</p>
+        <p><strong>When it is too early</strong> It is too early until a person has completed the local harness and orchestration and the prerequisites above are in place. Without them, it is unclear what to oversee or how.</p>
       </div>
       <div class="harness-prose">
-        <p><strong>Вождение и автопилот</strong> — аналогия: сначала водишь сам и знаешь правила, потом включаешь автопилот. Все умеют писать, но многие печатают; здесь важен не навык руки, а контроль.</p>
+        <p><strong>Driving and autopilot</strong> — an analogy: first you drive and learn the rules, then you engage autopilot. Most people can write, but not everyone types. Here, the point is oversight, not typing skill.</p>
       </div>
     </section>
 
     <section id="benchmark" class="reference-panel" aria-labelledby="benchmark-title">
-      <header><div><h2 id="benchmark-title">Бенчмарк: метод</h2><p>Одна и та же задача на каждой ступени. Здесь только метод, без цифр.</p></div></header>
+      <header><div><h2 id="benchmark-title">Benchmark method</h2><p>Use the same task at each level. This page describes the method and reports no results.</p></div></header>
       <ul class="reference-rule-list">
-        <li><strong>Одна и та же задача</strong> проходит все три ступени.</li>
-        <li><strong>На каждой ступени меряем</strong> время, стоимость и дефекты после ревью.</li>
-        <li><strong>Числа берём только из реального прогона.</strong> Пока прогона нет, цифр на странице нет.</li>
+        <li><strong>The same task</strong> goes through all three levels.</li>
+        <li><strong>At each level, measure</strong> time, cost, and defects found in review.</li>
+        <li><strong>Use numbers only from an actual run.</strong> There are no results on this page until a run is completed.</li>
       </ul>
     </section>
 
     <section id="compare" class="reference-panel" aria-labelledby="compare-title">
-      <header><div><h2 id="compare-title">Для сравнения</h2><p>Похожие инструменты; это не рекомендация.</p></div></header>
+      <header><div><h2 id="compare-title">For comparison</h2><p>Related tools for comparison, not recommendations.</p></div></header>
       <ul class="harness-compare">
-        <li><p><a href="https://temporal.io" target="_blank" rel="noopener noreferrer">Temporal</a> — открытая платформа durable execution, лицензия MIT. В такой схеме её можно использовать как детерминированный оркестратор: порядок стадий, переходы, блокирующие проверки, восстановление после сбоя.</p></li>
-        <li><p><a href="https://github.com/omnigent-ai/omnigent" target="_blank" rel="noopener noreferrer">Omnigent</a> — открытый мета-harness над Claude Code, Codex, Pi и другими агентами. В такой схеме его можно использовать как агентный движок внутри шага.</p></li>
+        <li><p><a href="https://temporal.io" target="_blank" rel="noopener noreferrer">Temporal</a> — an open-source durable execution platform under the MIT license. In this architecture, it could serve as a deterministic orchestrator for stage order, transitions, blocking checks, and recovery after failures.</p></li>
+        <li><p><a href="https://github.com/omnigent-ai/omnigent" target="_blank" rel="noopener noreferrer">Omnigent</a> — an open-source meta-harness for Claude Code, Codex, Pi, and other agents. In this architecture, it could serve as the agent engine within a step.</p></li>
       </ul>
     </section>
   </main>

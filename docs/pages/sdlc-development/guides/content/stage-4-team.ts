@@ -10,33 +10,33 @@ import { steps as timelineSteps } from './stage-4-team-step-timeline.ts';
 
 export const stage: LearnerGuide = {
   corporate:
-    'Работайте в\u00a0разрешённой корпоративной системе Git. Страница описывает целевую картину и\u00a0настройку: Git и\u00a0OpenSpec CLI здесь не\u00a0нужны.',
+    "Work in an approved corporate Git system. This page describes the target picture and setup, so you don't need Git or OpenSpec CLI here.",
   workaround:
-    'Если права или настройки вашего GitLab отличаются от\u00a0описанных, сверьтесь с\u00a0техлидом и\u00a0держите правило в\u00a0шаблоне запроса на слияние (Merge Request, MR): одобрение владельца продукта и комментарии аналитика и техлида. Не обещайте команде проверок, которых платформа не\u00a0делает.',
+    'If your GitLab permissions or settings differ from those described, check with the tech lead and keep the rule in the Merge Request (MR) template: product owner approval plus comments from the analyst and the tech lead. Do not promise the team checks that the platform does not perform.',
   title: courseNames.guides['4-team'].title,
-  summary: `Перед этим: шаг\u00a0${courseStepLabel('3')}. Здесь вы увидите, зачем нужен шаг\u00a05\u00a0«Контекст продукта», кто в\u00a0команде за\u00a0что отвечает, как устроены репозитории продукта и\u00a0как их настроить. Дальше: шаг\u00a0${courseStepLabel('5')}.`,
+  summary: `Before this: step ${courseStepLabel('3')}. Here you will see why step 5 “Product context” is needed, who is responsible for what on the team, how the product repositories are organized, and how to set them up. Next: step ${courseStepLabel('5')}.`,
   rationale:
-    '<p>Шаг\u00a05\u00a0«Контекст продукта» — цель курса. Чтобы понять, зачем она нужна, посмотрите на\u00a0всю команду продукта: владельца продукта, аналитика, техлида, архитектора, разработчика и\u00a0модель. Каждый работает с\u00a0одним метарепозиторием, а\u00a0не\u00a0с\u00a0пересказом.</p>',
+    '<p>Step 5 “Product context” is the course goal. To understand why it matters, look at the whole product team: the product owner, analyst, tech lead, architect, developer, and model. Everyone works with one metarepository instead of second-hand summaries.</p>',
   tools: [],
   roles: [
-    'Владелец продукта одобряет замысел и\u00a0изменение требований; аналитик ведёт изменение; техлид проверяет реализуемость, принимает код и\u00a0выполняет слияние как Maintainer; архитектор подключается по\u00a0признакам или при споре, пишет design.md (ADR) и\u00a0может быть общим на\u00a0несколько продуктов; разработчик получает передачу; модель одобрения не\u00a0ставит.',
+    'The product owner approves the idea and the requirements change; the analyst drives the change; the tech lead checks feasibility, accepts the code and merges as Maintainer; the architect joins when triggers apply or in a dispute, writes design.md (ADR) and may be shared across several products; the developer receives the handoff; the model does not give approvals.',
   ],
   steps: [...goalSteps, ...teamDaySteps, ...repositoriesSteps, ...setupSteps, ...timelineSteps],
   output:
-    'Целевая картина шага 5 курса: роли, раскладка репозиториев, права и\u00a0шаблон запроса, три этапа и четыре запроса одного изменения.',
+    'Target picture for step 5 of the course: roles, repository layout, permissions, the merge request template, and the three stages and four merge requests of one change.',
   check: [
-    'Могу объяснить, зачем нужен метарепозиторий продукта.',
-    'Назову шесть ролей и участие каждой в ревью.',
-    'Различаю схему с\u00a0одним репозиторием и\u00a0схему «метарепозиторий и\u00a0сервисы».',
-    'Знаю, что GitLab CE проверяет сам, а\u00a0что держится на\u00a0договорённости и\u00a0шаблоне запроса.',
-    `Дальше — шаг\u00a0${courseStepLabel('5')}.`,
+    'I can explain why a product meta-repository is needed.',
+    'I can name six roles and the part each one plays in review.',
+    'I can tell the single-repository layout apart from the “meta-repo and services” layout.',
+    'I know what GitLab CE checks by itself and what relies on agreement and the MR template.',
+    `Next: step ${courseStepLabel('5')}.`,
   ],
   next: '3-star',
   learning: [
-    'Объяснить, зачем нужен шаг\u00a05\u00a0«Контекст продукта».',
-    'Назвать роли команды и\u00a0их одобрение.',
-    'Выбрать раскладку репозиториев и\u00a0назвать, что настраивает техлид.',
+    'Explain why step 5 “Product Context” is needed.',
+    'Name the team roles and their approvals.',
+    'Choose a repository layout and name what the tech lead configures.',
   ],
   application:
-    'Используйте целевую картину, чтобы обсуждать с\u00a0командой роли, права и\u00a0порядок запросов до\u00a0первого изменения.',
+    'Use the target picture to discuss roles, permissions and MR order with the team before the first change.',
 };

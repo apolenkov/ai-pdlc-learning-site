@@ -67,8 +67,7 @@ export const mountFooter = (id: GuideId, stage: LearnerGuide): void => {
     } else {
       next.href =
         id === 'observation' ? 'index.html#course-map' : '../examples/credit-calculator.html';
-      next.textContent =
-        id === 'observation' ? 'Карта курса →' : 'Открыть исходную версию калькулятора →';
+      next.textContent = id === 'observation' ? 'Course map →' : 'Open the original calculator →';
     }
   }
 };

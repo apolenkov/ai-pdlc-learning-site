@@ -13,11 +13,15 @@ export type LiteralMismatch = Readonly<{
 export type LiteralCompareOptions = Readonly<{
   /** Ordinals among `pre` nodes and their required policy marker. */
   allowedPreText?: ReadonlyMap<number, 'template' | 'prompt'>;
+  /** Ordinals among `pre` nodes of examples without a marker: each language shows its own text. */
+  exampleText?: ReadonlySet<number>;
   /** Ordinals among `code` nodes and the only allowed bilingual prompt text values. */
   allowedInlinePromptText?: ReadonlyMap<number, ReadonlySet<string>>;
   /** Treat any marked node outside the route-scoped allowlist as a mismatch. */
   rejectUnexpectedMarkers?: boolean;
 }>;
+
+const CYRILLIC = /[\u0400-\u04ff]/u;
 
 const artifactPatterns = [
   /(?<![\p{L}\p{N}])(?:[\p{L}\p{N}_.-]+\/)+[\p{L}\p{N}_.-]+(?![\p{L}\p{N}])/gu,
@@ -27,12 +31,12 @@ const artifactPatterns = [
 
 /**
  * Find literal file paths, filenames, and branch-like names even when prose omits code marks.
- * `X.en.md` is the English file of `X.md`, so both give the same identifier.
+ * `X.ru.md` is the Russian file of `X.md`, so both give the same identifier.
  */
 export const extractMarkdownArtifactIdentifiers = (markdown: string): string[] =>
   artifactPatterns.flatMap((pattern) =>
     // A sentence-final period is prose, not part of the path: "SKILL.md." equals "SKILL.md".
-    [...markdown.replaceAll(/\.en\.md(?![\p{L}\p{N}])/gu, '.md').matchAll(pattern)].map((match) =>
+    [...markdown.replaceAll(/\.ru\.md(?![\p{L}\p{N}])/gu, '.md').matchAll(pattern)].map((match) =>
       match[0].replace(/\.+$/u, ''),
     ),
   );
@@ -57,6 +61,31 @@ export const compareLiteralNodes = (
   return mismatches;
 };
 
+/** The verdict of an allowlisted `pre`; undefined when the block has no entry of its own. */
+const allowedPreMatches = (
+  english: LiteralNode,
+  russian: LiteralNode,
+  ordinal: number,
+  options: LiteralCompareOptions,
+): boolean | undefined => {
+  const marker = options.allowedPreText?.get(ordinal);
+  if (marker !== undefined)
+    return (
+      english.marker === marker &&
+      russian.marker === marker &&
+      english.text !== russian.text &&
+      protectedPreLiteralsMatch(english.text, russian.text)
+    );
+  if (!options.exampleText?.has(ordinal)) return undefined;
+  return (
+    !english.marker &&
+    !russian.marker &&
+    CYRILLIC.test(russian.text) &&
+    !CYRILLIC.test(english.text) &&
+    latinLiteralsKept(english.text, russian.text)
+  );
+};
+
 const literalPairMatches = (
   english: LiteralNode | undefined,
   russian: LiteralNode | undefined,
@@ -67,14 +96,8 @@ const literalPairMatches = (
   if (!english || !russian || english.tag !== russian.tag) return false;
   if (!markerPolicyMatches(english, russian, preOrdinal, codeOrdinal, options)) return false;
   if (english.tag === 'pre') {
-    const marker = options.allowedPreText?.get(preOrdinal);
-    if (marker !== undefined)
-      return (
-        english.marker === marker &&
-        russian.marker === marker &&
-        english.text !== russian.text &&
-        protectedPreLiteralsMatch(english.text, russian.text)
-      );
+    const allowed = allowedPreMatches(english, russian, preOrdinal, options);
+    if (allowed !== undefined) return allowed;
   }
   if (english.tag === 'code') {
     const allowedText = options.allowedInlinePromptText?.get(codeOrdinal);
@@ -120,6 +143,13 @@ const protectedPreLiteralsMatch = (english: string, russian: string): boolean =>
       JSON.stringify(extractMarkdownArtifactIdentifiers(russian))
   );
 };
+
+/** Every command, path and file name without a Russian placeholder is the same in the English example. */
+const latinLiteralsKept = (english: string, russian: string): boolean =>
+  [
+    ...extractMarkdownLiteralRuns(unwrapMarkdownFence(russian)).map((node) => node.text),
+    ...extractMarkdownArtifactIdentifiers(russian),
+  ].every((literal) => CYRILLIC.test(literal) || english.includes(literal));
 
 const unwrapMarkdownFence = (text: string): string =>
   /^\s*(`{3,}|~{3,})[^\n]*\n([\s\S]*?)\n\1\s*$/u.exec(text)?.[2] ?? text;

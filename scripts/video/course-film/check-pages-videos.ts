@@ -30,6 +30,7 @@ import {
   checkSiteSize,
 } from './check-course-film-pages.ts';
 import { findTranslation } from '../../i18n/core.ts';
+import { loadCatalog } from '../../i18n/edition/catalogs.ts';
 import { hebrewDictionary } from '../../i18n/hebrew/catalogs.ts';
 
 const sourceRoot = process.cwd();
@@ -109,12 +110,12 @@ const hebrewTrackPaths = (spec: (typeof GUIDE_VIDEOS)[number]) => ({
 
 const playerGoal = (spec: (typeof GUIDE_VIDEOS)[number], locale: 'en' | 'ru' | 'he'): string => {
   if (!spec.extra) return '';
-  if (locale === 'en') return spec.extra.goalEn ?? spec.extra.goal;
-  if (locale === 'he')
-    return (
-      findTranslation(spec.extra.goal, hebrewDictionary(spec.page, sourceRoot)) ?? spec.extra.goal
-    );
-  return spec.extra.goal;
+  if (locale === 'en') return spec.extra.goal;
+  const dictionary =
+    locale === 'he'
+      ? hebrewDictionary(spec.page, sourceRoot)
+      : loadCatalog(sourceRoot, 'ru', 'video-player');
+  return findTranslation(spec.extra.goal, dictionary) ?? spec.extra.goal;
 };
 
 const checkLegacyGuideAssets = async (

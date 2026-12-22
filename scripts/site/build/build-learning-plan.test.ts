@@ -1,3 +1,5 @@
+import '../../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import { access } from 'node:fs/promises';
 import test from 'node:test';
@@ -5,6 +7,7 @@ import test from 'node:test';
 import { SITE_FILE_LIST } from './site-file-list.ts';
 import { retiredPageRedirects } from './pages-route-manifest.ts';
 import { planLearningSite } from './build-learning-pages.ts';
+import { readEnglishSource } from '../../i18n/edition/english.ts';
 
 const plan = await planLearningSite();
 
@@ -115,7 +118,7 @@ await test('preparation guide four ships from Markdown with adjacent steps and t
 });
 
 await test('redirects preserve fragments unless the destination selects one', async () => {
-  const { redirectStub, retiredPages } = await import('./build-learning-pages.ts');
+  const { redirectStub, retiredPages } = await import('./course-pages.ts');
   const moved = redirectStub('../guide.html');
   assert.ok(moved.includes('content="0;url=../guide.html"'));
   assert.ok(moved.includes('location.replace("../guide.html" + location.hash)'));
@@ -146,12 +149,12 @@ await test('published examples keep their own language and relative asset depth'
 });
 
 await test('the English download contains the complete ordered Markdown source', async () => {
-  const { readFile, readdir } = await import('node:fs/promises');
+  const { readdir } = await import('node:fs/promises');
   const guides = new URL('../../../docs/pages/sdlc-development/guides/', import.meta.url);
-  const parts = new URL('metarepository-en/', guides);
-  let expected = await readFile(new URL('metarepository.en.md', guides), 'utf8');
+  const parts = new URL('metarepository/', guides);
+  let expected = readEnglishSource(new URL('metarepository.md', guides));
   for (const file of (await readdir(parts)).sort())
-    if (file.endsWith('.md')) expected += await readFile(new URL(file, parts), 'utf8');
+    if (/^[^.]+\.md$/u.test(file)) expected += readEnglishSource(new URL(file, parts));
   assert.equal(contentOf('en/guides/metarepository.md'), expected);
 });
 

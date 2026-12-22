@@ -16,6 +16,13 @@ import { buildLearningSite } from '../site/build/build-learning-pages.ts';
 const root = process.cwd();
 
 const entry = (path: string, content: string): SiteEntry => ({ path, content });
+/** The same pages in the source language and in the Russian edition. */
+const siteOf = (pages: readonly (readonly [string, string, string])[]): Promise<SiteEntry[]> =>
+  addBilingualRoutes(
+    pages.map(([path, english]) => entry(path, english.replace('<html>', '<html lang="en">'))),
+    pages.map(([path, , russian]) => entry(path, russian.replace('<html>', '<html lang="ru">'))),
+    root,
+  );
 const pagesOf = (entries: SiteEntry[]): Map<string, string> =>
   new Map(
     entries
@@ -45,27 +52,18 @@ await test('supported locale registry exposes native labels and direction', () =
 });
 
 await test('pilot pages have locale routes, accessible switches and matching document direction', async () => {
-  const entries = await addBilingualRoutes(
+  const page = (heading: string): string =>
+    `<!doctype html><html><head></head><body><header></header><main><h1>${heading}</h1></main></body></html>`;
+  const entries = await siteOf([
+    ['index.html', page('PDLC Map'), page('Карта PDLC')],
+    ['guides/index.html', page('Course catalog'), page('Каталог курса')],
+    ['guides/p1-zachem.html', page('Preparation'), page('Подготовка')],
     [
-      entry(
-        'index.html',
-        '<!doctype html><html lang="ru"><head></head><body><header></header><main><h1>Карта PDLC</h1></main></body></html>',
-      ),
-      entry(
-        'guides/index.html',
-        '<!doctype html><html lang="ru"><head></head><body><header></header><main><h1>Каталог курса</h1></main></body></html>',
-      ),
-      entry(
-        'guides/p1-zachem.html',
-        '<!doctype html><html lang="ru"><head></head><body><header></header><main><h1>Подготовка</h1></main></body></html>',
-      ),
-      entry(
-        'guides/examples/intent-plan/strong-intent.html',
-        '<!doctype html><html lang="ru"><head></head><body><header></header><main><h1>Сильный пример</h1></main></body></html>',
-      ),
+      'guides/examples/intent-plan/strong-intent.html',
+      page('Strong example'),
+      page('Сильный пример'),
     ],
-    root,
-  );
+  ]);
   const pages = pagesOf(entries);
 
   for (const path of [
@@ -110,19 +108,14 @@ await test('pilot pages have locale routes, accessible switches and matching doc
 });
 
 await test('root route serves English and old pilot paths redirect to Russian with query and hash', async () => {
-  const entries = await addBilingualRoutes(
-    [
-      entry(
-        'index.html',
-        '<!doctype html><html lang="ru"><head></head><body><header></header><main><h1>Карта PDLC</h1><a href="./">Домой</a><a href="guides/index.html#catalog">Каталог</a><img src="./hero.png" data-src="../lazy.png" data-href="./opaque"><script>const href = "./script-target";</script></main></body></html>',
-      ),
-      entry(
-        'guides/index.html',
-        '<!doctype html><html lang="ru"><head></head><body><main><h1>Каталог курса</h1></main></body></html>',
-      ),
-    ],
-    root,
-  );
+  const home = (heading: string, own: string, catalog: string): string =>
+    `<!doctype html><html><head></head><body><header></header><main><h1>${heading}</h1><a href="./">${own}</a><a href="guides/index.html#catalog">${catalog}</a><img src="./hero.png" data-src="../lazy.png" data-href="./opaque"><script>const href = "./script-target";</script></main></body></html>`;
+  const catalog = (heading: string): string =>
+    `<!doctype html><html><head></head><body><main><h1>${heading}</h1></main></body></html>`;
+  const entries = await siteOf([
+    ['index.html', home('PDLC Map', 'Home', 'Catalog'), home('Карта PDLC', 'Домой', 'Каталог')],
+    ['guides/index.html', catalog('Course catalog'), catalog('Каталог курса')],
+  ]);
   const pages = pagesOf(entries);
   const homepage = pages.get('index.html');
   const oldCatalog = pages.get('guides/index.html');
@@ -166,43 +159,62 @@ await test('root route serves English and old pilot paths redirect to Russian wi
   assert.match(oldCatalog, /Русская версия страницы/u);
 });
 
-await test('untranslated English routes use the Russian fallback', async () => {
-  const entries = await addBilingualRoutes(
-    [
-      entry(
-        'guides/not-translated.html',
-        '<!doctype html><html lang="ru"><head></head><body><main>Основы Git</main></body></html>',
-      ),
-    ],
-    root,
-  );
-  const english = entries.find((item) => item.path === 'en/guides/not-translated.html');
-  assert.ok(english && 'content' in english);
-  const fallbackTarget = /http-equiv="refresh" content="0;url=([^"]+)"/u.exec(english.content)?.[1];
+await test('a page without a Hebrew catalog sends Hebrew readers to the Russian page', async () => {
+  const page = (text: string): string =>
+    `<!doctype html><html><head></head><body><main>${text}</main></body></html>`;
+  const entries = await siteOf([
+    ['guides/not-translated.html', page('Git basics'), page('Основы Git')],
+  ]);
+  const hebrew = entries.find((item) => item.path === 'he/guides/not-translated.html');
+  assert.ok(hebrew && 'content' in hebrew);
+  const fallbackTarget = /http-equiv="refresh" content="0;url=([^"]+)"/u.exec(hebrew.content)?.[1];
   assert.ok(fallbackTarget);
   assert.equal(
     new URL(
       fallbackTarget,
-      'https://apolenkov.github.io/ai-pdlc-learning-site/en/guides/not-translated.html',
+      'https://apolenkov.github.io/ai-pdlc-learning-site/he/guides/not-translated.html',
     ).pathname,
     '/ai-pdlc-learning-site/ru/guides/not-translated.html',
   );
 });
 
-await test('relative directory redirects resolve to the correct locale home', async () => {
-  const entries = await addBilingualRoutes(
-    [
-      entry(
-        'guides/dot.html',
-        '<!doctype html><html lang="ru"><head><meta http-equiv="refresh" content="0;url=."></head><body></body></html>',
-      ),
-      entry(
-        'guides/parent.html',
-        '<!doctype html><html lang="ru"><head><meta http-equiv="refresh" content="0;url=.."></head><body></body></html>',
-      ),
-    ],
-    root,
+await test('a page that only one edition has stops the build', async () => {
+  await assert.rejects(
+    addBilingualRoutes([entry('index.html', '<html lang="en"></html>')], [], root),
+    /The Russian edition has no index\.html/u,
   );
+});
+
+await test('a file without its own Hebrew version is the Russian one, a browser script is the English one', async () => {
+  const pair = (path: string): [string, string, string] => [path, `${path} en`, `${path} ru`];
+  const files = pagesOf(await siteOf([pair('guides/intent.md'), pair('course-map.js')]));
+  assert.deepEqual(
+    ['', 'en/', 'ru/', 'he/'].flatMap((prefix) =>
+      ['guides/intent.md', 'course-map.js'].map((path) => [
+        prefix + path,
+        files.get(prefix + path),
+      ]),
+    ),
+    [
+      ['guides/intent.md', 'guides/intent.md ru'],
+      ['course-map.js', 'course-map.js ru'],
+      ['en/guides/intent.md', 'guides/intent.md en'],
+      ['en/course-map.js', 'course-map.js en'],
+      ['ru/guides/intent.md', 'guides/intent.md ru'],
+      ['ru/course-map.js', 'course-map.js ru'],
+      ['he/guides/intent.md', 'guides/intent.md ru'],
+      ['he/course-map.js', 'course-map.js en'],
+    ],
+  );
+});
+
+await test('relative directory redirects resolve to the correct locale home', async () => {
+  const redirect = (target: string): string =>
+    `<!doctype html><html><head><meta http-equiv="refresh" content="0;url=${target}"></head><body></body></html>`;
+  const entries = await siteOf([
+    ['guides/dot.html', redirect('.'), redirect('.')],
+    ['guides/parent.html', redirect('..'), redirect('..')],
+  ]);
   const content = pagesOf(entries);
   const expected = [
     ['guides/dot.html', '/ai-pdlc-learning-site/ru/guides/'],
@@ -274,7 +286,10 @@ await test('the normal site build publishes English at the root and paired pilot
   assert.match(englishExample, /<details class="language-switch"><summary>Language<\/summary>/u);
   const codeBlocks = (html: string): string[] =>
     html.match(/<(?:pre|code)\b[^>]*>[\s\S]*?<\/(?:pre|code)>/gu) ?? [];
-  assert.deepEqual(codeBlocks(englishLesson), codeBlocks(russianLesson));
+  // The two examples of the lesson are in the language of the page; commands and names are the same.
+  const commands = (html: string): string[] =>
+    codeBlocks(html).filter((block) => !/^<pre/u.test(block));
+  assert.deepEqual(commands(englishLesson), commands(russianLesson));
   for (const [oldPath, targetPath] of [
     ['guides/index.html', '/ai-pdlc-learning-site/ru/guides/index.html'],
     ['guides/p1-zachem.html', '/ai-pdlc-learning-site/ru/guides/p1-zachem.html'],

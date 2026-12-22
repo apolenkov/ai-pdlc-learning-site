@@ -5,8 +5,8 @@ const lifecycleFigure = courseNames.lifecycleStages
   .map((title, index) => {
     const x = 6 + index * 171;
     const lines = title
-      .replace(' и ', '\nи ')
-      .replace('Анализ требований', 'Анализ\nтребований')
+      .replace(' and ', '\nand ')
+      .replace('Requirements analysis', 'Requirements\nanalysis')
       .split('\n');
     return `<g><rect x="${x}" y="18" width="164" height="96" rx="12" fill="#fffdf8" stroke="#216650"/><text x="${x + 8}" y="52" class="course-figure__title" style="font-size:18px">${lines.map((line, row) => `<tspan x="${x + 8}" dy="${row ? 26 : 0}">${line}</tspan>`).join('')}</text></g>${index < 6 ? `<path d="M${x + 164} 64h7m-3-3 3 3-3 3" stroke="#216650" fill="none"/>` : ''}`;
   })
@@ -14,35 +14,35 @@ const lifecycleFigure = courseNames.lifecycleStages
 
 export const steps: LearnerStep[] = [
   {
-    title: 'Зачем меняем процесс: от запроса к\u00a0результату',
-    why: 'У многих проектов уже есть требования в Confluence и ревью, и мы на это опираемся. Но бывает так: уточнения звучат голосом или в чате, срочные правки идут мимо документа, и разработчик додумывает сам. Новый порядок: замысел, проверяемые требования, ревью коллег и одобрение конкретной версии в Git; люди и ИИ-модель читают один источник. Главная цель — подготовить процесс к работе с ИИ. Сам подход не спасает от забытых правок: риск снижают правило «изменение только через запрос на слияние (Merge Request, MR)» и сверка расхождений с проверкой человеком. Первые изменения идут дольше, потом быстрее; эффект проверим на пробном запуске, цифр не обещаем.<br><br><details class="beginner-extra"><summary>Если «надо срочно»</summary><div class="beginner-extra__body"><p>Срочное изменение тоже идёт запросом на слияние, но коротким: владелец решения фиксирует причину срочности, замысел — по фразе на часть, сценарии — для изменённого поведения. Обязательное одобрение остаётся до выпуска; сокращать состав проверяющих можно только по заранее утверждённому правилу, автор себя не одобряет. Требования к изменённому поведению и существенным рискам фиксируют до выпуска. Авария в продуктивной среде идёт по процессу инцидентов; оформление после восстановления допускается только по этому процессу или по заранее утверждённому исключению. Недостающее оформляется сразу после выпуска отдельным запросом на слияние с одобрением и ссылкой на выпуск; всё идёт через Git, а не мимо него. Это частные случаи общего правила: исключения допустимы, если они описаны — кто разрешает, что фиксируется и как мы возвращаемся к обычному пути (разделы <a href="https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/standards/sdlc-analysis-standard/README.md#исключения-из-правил">«Исключения из правил»</a> и <a href="https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/standards/sdlc-analysis-standard/README.md#срочные-изменения">«Срочные изменения»</a> стандарта анализа).</p></div></details><details class="beginner-extra"><summary>Куда идём</summary><div class="beginner-extra__body"><p>Направление — «фабрика» (Dark Factory), а не текущее состояние: одобрение по-прежнему дают люди. Подробнее — в <a href="p3-sdd.html#step-06">подготовке «SDD и OpenSpec», шаг «Перспектива: фабрика»</a>.</p></div></details>',
+    title: 'Why we are changing the process: from request to result',
+    why: 'Many projects already keep requirements in Confluence and run reviews, and we build on that. But sometimes clarifications are given verbally or in chat, urgent changes bypass the document, and the developer fills in the gaps on their own. The new process: an Intent, testable requirements, peer review, and approval of a specific version in Git; people and the AI model read a single source. The main goal is to prepare the process for working with AI. The approach alone does not prevent forgotten changes: the risk is reduced by the rule “changes only through a Merge Request (MR)” and by reconciling discrepancies with human review. The first changes take longer, then things speed up; we will measure the effect in a pilot run and promise no figures.<br><br><details class="beginner-extra"><summary>If it\'s “urgent”</summary><div class="beginner-extra__body"><p>An urgent change also goes through a merge request, but a short one: the decision owner records the reason for the urgency, the Intent gets one sentence per section, and scenarios cover only the changed behavior. Mandatory approval still applies before release; the set of reviewers may be reduced only under a pre-approved rule, and authors never approve their own changes. Requirements for the changed behavior and for material risks are recorded before release. A production outage follows the incident process; documenting after recovery is allowed only under that process or a pre-approved exception. Anything missing is documented right after release in a separate merge request, with approval and a link to the release; everything goes through Git, not around it. These are special cases of the general rule: exceptions are allowed when they are described — who authorizes them, what gets recorded, and how we return to the normal path (sections <a href="https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/standards/sdlc-analysis-standard/README.md#исключения-из-правил">“Exceptions to the rules”</a> and <a href="https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/standards/sdlc-analysis-standard/README.md#срочные-изменения">“Urgent changes”</a> analysis standard).</p></div></details><details class="beginner-extra"><summary>Where we are heading</summary><div class="beginner-extra__body"><p>The direction is a "factory" (Dark Factory), not the current state: approval is still given by people. More details in <a href="p3-sdd.html#step-06">the “SDD and OpenSpec” preparation, step “Outlook: the factory”</a>.</p></div></details>',
     figure: {
-      html: `<figure class="course-figure course-figure--wide"><svg viewBox="0 0 1200 132" role="img" aria-labelledby="intro-1-title intro-1-desc"><title id="intro-1-title">${courseNames.lifecycleName}: жизненный цикл продукта</title><desc id="intro-1-desc">${courseNames.lifecycleStages.join(' → ')}</desc>${lifecycleFigure}</svg><figcaption>${courseNames.lifecycleName}: семь этапов жизненного цикла продукта. Курс посвящён анализу требований.</figcaption></figure>`,
+      html: `<figure class="course-figure course-figure--wide"><svg viewBox="0 0 1200 132" role="img" aria-labelledby="intro-1-title intro-1-desc"><title id="intro-1-title">${courseNames.lifecycleName}: product development lifecycle</title><desc id="intro-1-desc">${courseNames.lifecycleStages.join(' → ')}</desc>${lifecycleFigure}</svg><figcaption>${courseNames.lifecycleName}: the seven stages of the product development lifecycle. This course focuses on requirements analysis.</figcaption></figure>`,
     },
     actions: [
-      'Проследите прежний путь запроса: Confluence, Word или Google Docs → чат и почта → разработка. Найдите, где терялось решение и к чему это приводило: к переделкам и ошибке, найденной после разработки.',
-      'Сравните с новым путём: замысел → требования → ревью коллегами → приёмка одобрением → версия в Git. Отметьте, какую потерю закрывает каждый шаг.',
-      `Проследите общий цикл ${courseNames.lifecycleName}: ${courseNames.lifecycleStages.join(' → ')}.`,
-      'Назовите результат анализа: согласованная версия требований с\u00a0источниками и\u00a0вопросами для дальнейшей работы.',
+      'Trace the old path of a request: Confluence, Word or Google Docs → chat and email → development. Find where the decision got lost and what that led to: rework and a defect found after development.',
+      'Compare this with the new path: Intent → requirements → peer review → acceptance by approval → version in Git. Note which loss each step prevents.',
+      `Follow the overall ${courseNames.lifecycleName} cycle: ${courseNames.lifecycleStages.join(' → ')}.`,
+      'State the result of the analysis: an agreed version of the requirements with sources and questions for further work.',
     ],
     result:
-      'Вы можете объяснить, что терялось в прежнем процессе, что и зачем меняется, а также вход и выход анализа и дальнейшее использование требований.',
+      'You can explain what was lost in the previous process, what is changing and why, what goes into and comes out of analysis, and how the requirements are used afterwards.',
     trouble:
-      'Если не видно, зачем меняем процесс, возьмите один запрос и\u00a0покажите, где потерялось решение: в\u00a0переписке, документе или при передаче. Назовите, какую связь должен сохранить общий источник.',
+      'If it is unclear why the process is changing, take one request and show where the decision got lost: in correspondence, in a document or during a handoff. Name the link that the shared source must keep.',
     advanced: null,
     links: [
       [
-        'Подход Anthropic: шесть этапов полного цикла; у нас анализ выделен отдельно',
+        "Anthropic's approach: six stages of the full cycle; in our process, analysis is a separate stage",
         'https://claude.com/resources/articles/the-ai-native-sdlc-playbook',
       ],
-      ['Ступени harness и Dark Factory', '../harness-levels.html'],
+      ['Harness levels and Dark Factory', '../harness-levels.html'],
     ],
     nextUse: { href: '#step-02' },
     examples: [
       {
-        label: 'Проблема → результат: одно уточнение',
+        label: 'Problem → outcome: one clarification',
         content:
-          'Проблема: ответ «при ошибке убрать старый платёж» остался в письме; разработчик получил прежний документ.\nРезультат: аналитик обновил правило и сценарий, проверяющие приняли версию, следующему участнику передали ссылку на неё.\nGit хранит историю; правильность правила подтверждают люди.',
+          'Problem: the answer “remove the old payment on an error” stayed in an email; the developer received the previous document.\nResult: the analyst updated the rule and the scenario, the reviewers accepted the version, and the next person received a link to it.\nGit keeps the history; people confirm that the rule is correct.',
       },
     ],
   },

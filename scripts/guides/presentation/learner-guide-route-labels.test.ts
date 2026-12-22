@@ -1,3 +1,5 @@
+import '../../i18n/edition/russian.ts';
+
 import { guideContent } from '../guide-content.ts';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';

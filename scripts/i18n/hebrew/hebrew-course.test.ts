@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { test } from 'node:test';
 import { normalizeTranslationText } from '../core.ts';
+import { russianTextsOf } from '../russian-catalog-test-support.ts';
 import { compareCaptionQuantities } from './hebrew-vtt-quantities.ts';
 import { GUIDE_VIDEOS } from '../../video/player/guide-video.ts';
 import { buildLearningSite } from '../../site/build/build-learning-pages.ts';
@@ -106,19 +107,34 @@ const missingTerms = (source: string, translated: string): string[] => {
   return missing;
 };
 
-await test('Hebrew catalogs preserve Latin terms, code literals and numbers from the source', async () => {
+/** The Russian text of this phrase is in metarepository.ru.md; the dictionaries know only the glossary term. */
+const RUSSIAN_IN_MARKDOWN = new Set(['guides-p4-metarepository-02.json: Workspace']);
+
+// Latin words stand out only against Cyrillic, so the Hebrew text is compared with the Russian one of the same phrase.
+await test('Hebrew catalogs preserve Latin terms, code literals and numbers of the Russian text', async () => {
   const dir = 'data/i18n/he';
   const failures: string[] = [];
+  let compared = 0;
   for (const file of (await readdir(dir)).sort()) {
     const catalog: unknown = JSON.parse(await text(join(dir, file)));
     assert.ok(catalog && typeof catalog === 'object' && !Array.isArray(catalog), file);
-    for (const [source, translated] of Object.entries(catalog)) {
+    for (const [key, translated] of Object.entries(catalog)) {
       assert.ok(typeof translated === 'string', file);
-      const missing = missingTerms(source, translated);
-      if (missing.length) failures.push(JSON.stringify({ file, source, missing }));
+      // A name that Hebrew keeps in English, such as a button of an English program.
+      if (translated === key || RUSSIAN_IN_MARKDOWN.has(`${file}: ${key}`)) continue;
+      const variants = russianTextsOf(key).map((source) => ({
+        source,
+        missing: missingTerms(source, translated),
+      }));
+      if (variants.length === 0) continue;
+      compared += 1;
+      // One English phrase may have several Russian texts; the Hebrew one follows any of them.
+      if (variants.every(({ missing }) => missing.length > 0))
+        failures.push(JSON.stringify({ file, key, translated, variants }));
     }
   }
-  assert.equal(failures.length, 0, failures.join('\n'));
+  assert.ok(compared > 0);
+  assert.equal(failures.length, 0, `${compared} compared\n${failures.join('\n')}`);
 });
 
 await test('spoken amounts and fractions remain comparable after localization', () => {
@@ -229,7 +245,7 @@ await test('the normal build serves Hebrew at each content route with reciprocal
 
 const MIRRORED_ARROW: Readonly<Record<string, string>> = { '→': '←', '←': '→' };
 // Labels of the Git drawing: the arrow names a side of the picture, which is not mirrored.
-const DRAWING_LABELS = new Set(['Замечание ←', 'Новый Push →']);
+const DRAWING_LABELS = new Set(['Comment ←', 'New Push →']);
 const LEFT_TO_RIGHT = String.raw`[\p{Script=Latin}\p{Script=Cyrillic}]`;
 const MENU_PATH_ARROW = new RegExp(
   `(?<=${LEFT_TO_RIGHT}[^\\p{L}]*)[→←](?=[^\\p{L}]*${LEFT_TO_RIGHT})`,

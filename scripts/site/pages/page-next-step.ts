@@ -6,12 +6,10 @@ import { fileURLToPath } from 'node:url';
 
 import routeSteps from '../../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
 import { routeLabel } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
-import { routeStepLabelFor } from '../../../docs/pages/sdlc-development/route-strip/locale.ts';
 import { examplePagePath } from './example-pages.ts';
 import { EXAMPLE_MARKDOWN, guideContent } from '../../guides/guide-content.ts';
 import { hebrewSharedDictionary } from '../../i18n/hebrew/catalogs.ts';
 import { findTranslation, type TranslationDictionary } from '../../i18n/core.ts';
-import { loadEnglishDictionary } from '../../i18n/html.ts';
 import { escapeHtml } from '../navigation/site-navigation-contract.ts';
 
 const ROOT = posix.normalize(posix.join(posix.dirname(fileURLToPath(import.meta.url)), '../../..'));
@@ -39,15 +37,19 @@ export const NEXT_STEP_PAGE_PATHS: readonly string[] = [
 type Locale = 'ru' | 'en' | 'he';
 type LabelledStep = { number: string; title: string; group?: string; course?: string };
 type GuideLink = { page: string; source: string };
-type Dictionaries = { en: TranslationDictionary; he: TranslationDictionary };
-type NavigationLabels = Record<Locale, { back: string; aria: string; map: string; next: string }>;
+type NavigationLabels = Readonly<{
+  back: string;
+  aria: string;
+  map: string;
+  next: (step: LabelledStep) => string;
+}>;
 
 type NextStepLink = {
   page: string;
   /** Route step that links to the page, or null when the map is the destination. */
   referrer: string | null;
   href: string;
-  labels: Record<Locale, string>;
+  step: LabelledStep | null;
 };
 
 export type NextStepPlan = ReadonlyMap<string, NextStepLink>;
@@ -143,11 +145,6 @@ const required = (dictionary: TranslationDictionary, key: string): string => {
   return value;
 };
 
-const dictionariesFor = (root: string): Dictionaries => ({
-  en: loadEnglishDictionary(['shared-ui']),
-  he: hebrewSharedDictionary(root),
-});
-
 const relativeHref = (fromPage: string, toPage: string): string => {
   const relative = posix.relative(posix.dirname(fromPage), toPage);
   return relative === '' ? './' : relative;
@@ -158,44 +155,34 @@ const rootPrefix = (pagePath: string): string => {
   return depth === 0 ? './' : '../'.repeat(depth);
 };
 
-const navigationLabels = ({ en, he }: Dictionaries): NavigationLabels => {
-  const hebrewBack = required(he, '← К учебному маршруту');
-  return {
-    ru: {
-      back: '← К учебному маршруту',
-      aria: 'Переход между инструкциями',
-      map: 'К карте PDLC →',
-      next: 'Продолжить',
-    },
-    en: {
-      back: required(en, '← К учебному маршруту'),
-      aria: required(en, 'Переход между инструкциями'),
-      map: required(en, 'К карте PDLC →'),
-      next: required(en, 'Продолжить'),
-    },
-    he: {
-      back: /^[←→]/u.test(hebrewBack) ? hebrewBack.replace(/^[←→]\s*/u, '→ ') : `→ ${hebrewBack}`,
-      aria: required(he, 'Переход между инструкциями'),
-      map: `${required(he, 'К карте PDLC')} ←`,
-      next: required(he, 'Продолжить'),
-    },
-  };
-};
+const BACK = '← Back to the learning path';
+const ARIA = 'Moving between guides';
+const NEXT = 'Continue';
 
-const stepLabels = (
-  step: LabelledStep,
-  dictionaries: Dictionaries,
-  labels: NavigationLabels,
-): Record<Locale, string> => {
-  const source = routeLabel(step);
-  return {
-    ru: `${labels.ru.next}: ${source} →`,
-    en: `${labels.en.next}: ${routeStepLabelFor(step, 'en', false, dictionaries.en)} →`,
-    he: `${labels.he.next}: ${required(dictionaries.he, source)} ←`,
-  };
-};
+/** Texts of this edition: English, or Russian when the build loads the module as the Russian edition. */
+const sourceLabels = (): NavigationLabels => ({
+  back: BACK,
+  aria: ARIA,
+  map: 'To the PDLC map →',
+  next: (step) => `${NEXT}: ${routeLabel(step)} →`,
+});
 
-export const planNextSteps = (root: string = ROOT): NextStepPlan => {
+/** Hebrew arrows point the other way: the catalog has the words and the arrows are set here. */
+const hebrewLabels = (dictionary: TranslationDictionary): NavigationLabels => ({
+  back: `→ ${required(dictionary, BACK).replace(/^[←→]\s*/u, '')}`,
+  aria: required(dictionary, ARIA),
+  map: `${required(dictionary, 'Back to the PDLC map')} ←`,
+  next: (step) => `${required(dictionary, NEXT)}: ${required(dictionary, routeLabel(step))} ←`,
+});
+
+export const navigationLabels = (locale: Locale, root: string = ROOT): NavigationLabels =>
+  locale === 'he' ? hebrewLabels(hebrewSharedDictionary(root)) : sourceLabels();
+
+/** What the next-step link of a page says. */
+export const nextStepLabel = ({ step }: NextStepLink, labels: NavigationLabels): string =>
+  step ? labels.next(step) : labels.map;
+
+export const planNextSteps = (): NextStepPlan => {
   const stages = new Map<string, unknown>(Object.entries(guideContent.stages));
   const referrer = new Map<string, string>();
   for (const entry of routeEntries) {
@@ -204,8 +191,6 @@ export const planNextSteps = (root: string = ROOT): NextStepPlan => {
       referrer.set(link.page, entry.id);
     }
   }
-  const dictionaries = dictionariesFor(root);
-  const labels = navigationLabels(dictionaries);
   const plan = new Map<string, NextStepLink>();
   for (const page of NEXT_STEP_PAGE_PATHS) {
     const referrerId = referrer.get(page);
@@ -215,7 +200,7 @@ export const planNextSteps = (root: string = ROOT): NextStepPlan => {
         page,
         referrer: referrerId,
         href: relativeHref(page, `guides/${step.href}`),
-        labels: stepLabels(step, dictionaries, labels),
+        step,
       });
       continue;
     }
@@ -223,11 +208,7 @@ export const planNextSteps = (root: string = ROOT): NextStepPlan => {
       page,
       referrer: null,
       href: `${relativeHref(page, 'index.html')}#sdlc`,
-      labels: {
-        ru: labels.ru.map,
-        en: labels.en.map,
-        he: labels.he.map,
-      },
+      step: null,
     });
   }
   return plan;
@@ -236,13 +217,8 @@ export const planNextSteps = (root: string = ROOT): NextStepPlan => {
 // A no-break space keeps the arrow on the line of the last word.
 const keepArrow = (label: string): string => label.replace(/ (?=[←→]$)/u, '\u00a0');
 
-const pageNavigation = (
-  page: string,
-  locale: Locale,
-  next: NextStepLink,
-  labels: NavigationLabels,
-): string =>
-  `<nav class="footer-nav" aria-label="${escapeHtml(labels[locale].aria)}"><a href="${escapeHtml(relativeHref(page, 'guides/index.html'))}">${escapeHtml(labels[locale].back)}</a><a id="next-stage" href="${escapeHtml(next.href)}">${escapeHtml(keepArrow(next.labels[locale]))}</a></nav>`;
+const pageNavigation = (page: string, next: NextStepLink, labels: NavigationLabels): string =>
+  `<nav class="footer-nav" aria-label="${escapeHtml(labels.aria)}"><a href="${escapeHtml(relativeHref(page, 'guides/index.html'))}">${escapeHtml(labels.back)}</a><a id="next-stage" href="${escapeHtml(next.href)}">${escapeHtml(keepArrow(nextStepLabel(next, labels)))}</a></nav>`;
 
 const RETURN_FOOTER = /\s*<footer class="meta-footer">([\s\S]*?)<\/footer>/u;
 
@@ -270,7 +246,7 @@ const addPageNavigation = (
     );
   const end = content.lastIndexOf('</main>');
   if (end < 0) throw new Error(`No main element for next step: ${locale}/${page}`);
-  const nav = pageNavigation(page, locale, next, labels);
+  const nav = pageNavigation(page, next, labels);
   return `${content.slice(0, end)}  ${nav}\n${content.slice(end)}`;
 };
 
@@ -279,18 +255,18 @@ export const addNextStepNavigation = (
   entries: readonly BuildEntry[],
   root: string = ROOT,
   {
-    locales = ['ru', 'en', 'he'],
+    locales = ['en', 'he'],
     localized = true,
   }: {
     locales?: readonly Locale[];
     localized?: boolean;
   } = {},
 ): BuildEntry[] => {
-  const plan = planNextSteps(root);
-  const labels = navigationLabels(dictionariesFor(root));
+  const plan = planNextSteps();
   const result = entries.slice();
-  for (const next of plan.values()) {
-    for (const locale of locales) {
+  for (const locale of locales) {
+    const labels = navigationLabels(locale, root);
+    for (const next of plan.values()) {
       const path = localized ? `${locale}/${next.page}` : next.page;
       const index = result.findIndex((entry) => entry.path === path);
       const entry = index < 0 ? undefined : result[index];

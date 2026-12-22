@@ -24,7 +24,7 @@ export function renderComparisonTable(html: string): string {
   const last = rows.at(-1);
   if (!first || !last) throw new Error('Incomplete comparison row in guides/index.html');
 
-  const headings = ['Тема', first.cells[2], first.cells[4]].map(
+  const headings = ['Topic', first.cells[2], first.cells[4]].map(
     (text) => `<th scope="col">${text}</th>`,
   );
   const body = rows.map(({ start, cells, id }, index, parsedRows) => {

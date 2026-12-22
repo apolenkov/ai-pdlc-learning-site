@@ -9,8 +9,8 @@ declare global {
   }
 }
 
-await test('English runtime translates initial and later UI while preserving commands', async (t) => {
-  const bundle = await bundleTestScript('scripts/i18n/runtime-entry.ts');
+await test('the runtime translates initial and later UI while preserving commands', async (t) => {
+  const bundle = await bundleTestScript('scripts/i18n/runtime.ts', 'CourseRuntime');
   const browser = await launchTestBrowser();
   t.after(() => browser.close());
 
@@ -19,25 +19,33 @@ await test('English runtime translates initial and later UI while preserving com
     <html lang="en"><head></head><body>
       <p id="initial">Read the next step</p>
       <button id="button" aria-label="Open example" data-label="Read the next step">Open example</button>
-      <button id="command-label" aria-label="Скопировать: git status --short">Copy command</button>
+      <button id="command-label" aria-label="Copy: git status --short">Copy command</button>
       <pre id="command"><code>npm test</code></pre>
       <svg id="diagram"><title>Example diagram</title><text x="5" y="10">Read the next step</text></svg>
     </body></html>`);
-  await page.evaluate(() => {
-    window.courseEnglishDictionary = {
-      'Read the next step': 'Continue to the next step',
-      Скопировать: 'Copy',
-      'Open example': 'Open the example',
-      'Example diagram': 'English diagram',
-      'npm test': 'run the tests',
-      'A later message': 'English later message',
-      'English later message': 'A later message',
-      'A later action': 'English later action',
-      'A late diagram label': 'English diagram label',
-      'Russian page title': 'English page title',
-    };
-  });
   await page.addScriptTag({ content: bundle });
+  await page.evaluate(() => {
+    window.CourseRuntime.installRuntimeTranslation(
+      {
+        'Read the next step': 'Continue to the next step',
+        'Open example': 'Open the example',
+        'Example diagram': 'English diagram',
+        'npm test': 'run the tests',
+        'A later message': 'English later message',
+        'English later message': 'A later message',
+        'A later action': 'English later action',
+        'A late diagram label': 'English diagram label',
+      },
+      document,
+      {
+        locale: 'sample',
+        translateDynamicText: (value) =>
+          value.startsWith('Copy: ')
+            ? value.replace('Copy', 'Sample copy')
+            : value.replace(/^Page title(?= · )/u, 'Sample page title'),
+      },
+    );
+  });
 
   assert.equal(
     await page.$eval('#initial', (node) => node.textContent),
@@ -54,7 +62,7 @@ await test('English runtime translates initial and later UI while preserving com
   );
   assert.equal(
     await page.$eval('#command-label', (node) => node.getAttribute('aria-label')),
-    'Copy: git status --short',
+    'Sample copy: git status --short',
   );
   assert.equal(await page.$eval('#command', (node) => node.textContent), 'npm test');
   assert.equal(await page.$eval('#diagram title', (node) => node.textContent), 'English diagram');
@@ -87,36 +95,15 @@ await test('English runtime translates initial and later UI while preserving com
     'English later message',
   );
   await page.evaluate(() => {
-    document.title = 'Russian page title · AI PDLC Learning';
+    document.title = 'Page title · AI PDLC Learning';
   });
-  await page.waitForFunction(() => document.title === 'English page title · AI PDLC Learning');
+  await page.waitForFunction(() => document.title === 'Sample page title · AI PDLC Learning');
 
   assert.equal(await page.$eval('#command', (node) => node.textContent), 'npm test');
   assert.equal(await page.$eval('#command code', (node) => node.textContent), 'npm test');
 });
 
-await test('English runtime translates a dynamic copy label through the page dictionary', async (t) => {
-  const bundle = await bundleTestScript('scripts/i18n/runtime-entry.ts');
-  const browser = await launchTestBrowser();
-  t.after(() => browser.close());
-  const page = await browser.newPage();
-  await page.setContent(
-    '<html lang="en"><body><button id="copy" aria-label="Скопировать: Label from the dictionary">Copy</button></body></html>',
-  );
-  await page.evaluate(() => {
-    window.courseEnglishDictionary = {
-      Скопировать: 'Copy',
-      'Label from the dictionary': 'Translated label',
-    };
-  });
-  await page.addScriptTag({ content: bundle });
-  assert.equal(
-    await page.$eval('#copy', (node) => node.getAttribute('aria-label')),
-    'Copy: Translated label',
-  );
-});
-
-await test('runtime accepts another locale without running English rules on Russian pages', async (t) => {
+await test('the runtime changes nothing without a dictionary and uses the label rules of its caller', async (t) => {
   const bundle = await bundleTestScript('scripts/i18n/runtime.ts', 'CourseRuntime');
   const browser = await launchTestBrowser();
   t.after(() => browser.close());
@@ -127,11 +114,7 @@ await test('runtime accepts another locale without running English rules on Russ
   );
   await russianPage.addScriptTag({ content: bundle });
   await russianPage.evaluate(() => {
-    window.CourseRuntime.installRuntimeTranslation(
-      { 'Read the next step': 'Localized sample' },
-      document,
-      { locale: 'en' },
-    );
+    window.CourseRuntime.installRuntimeTranslation({}, document, { locale: 'he' });
   });
   assert.equal(await russianPage.$eval('#copy', (node) => node.textContent), 'Read the next step');
 
@@ -139,25 +122,20 @@ await test('runtime accepts another locale without running English rules on Russ
   await alternatePage.setContent(
     '<html lang="he"><body><p id="copy">Read the next step</p>' +
       '<button id="dynamic-label">Play video</button>' +
-      '<p id="dynamic">На этом шаге вы провели меньше минуты, на всём маршруте — меньше минуты. ' +
-      'Время хранится только в этом браузере и никуда не отправляется; считается, пока вкладка на экране.</p></body></html>',
+      '<p id="dynamic">On this step, you spent under a minute.</p></body></html>',
   );
   await alternatePage.addScriptTag({ content: bundle });
   await alternatePage.evaluate(() => {
-    window.courseEnglishDictionary = { 'Read the next step': 'English default text' };
-    window.CourseRuntime.installRuntimeTranslation();
     window.CourseRuntime.installRuntimeTranslation(
       { 'Read the next step': 'Localized sample' },
       document,
       {
         locale: 'he',
         translateDynamicText: (value) =>
-          value.startsWith('Ролик 3:58 · ') ? 'Clip 3:58 · Localized title' : undefined,
+          value.startsWith('Video 3:58 · ') ? 'Clip 3:58 · Localized title' : undefined,
       },
     );
-    document
-      .querySelector('#dynamic-label')
-      ?.setAttribute('aria-label', 'Ролик 3:58 · Русское название');
+    document.querySelector('#dynamic-label')?.setAttribute('aria-label', 'Video 3:58 · A title');
   });
   assert.equal(await alternatePage.$eval('#copy', (node) => node.textContent), 'Localized sample');
   await alternatePage.waitForFunction(
@@ -171,34 +149,37 @@ await test('runtime accepts another locale without running English rules on Russ
   );
   assert.equal(
     await alternatePage.$eval('#dynamic', (node) => node.textContent),
-    'На этом шаге вы провели меньше минуты, на всём маршруте — меньше минуты. ' +
-      'Время хранится только в этом браузере и никуда не отправляется; считается, пока вкладка на экране.',
-    'English-only generated text rules do not run for other locales',
+    'On this step, you spent under a minute.',
+    'a sentence without a rule of the caller stays as it is',
   );
 });
 
-await test('English runtime translates a marked prompt whose text a page enhancement split', async (t) => {
-  const bundle = await bundleTestScript('scripts/i18n/runtime-entry.ts');
+await test('the runtime translates a marked prompt whose text a page enhancement split', async (t) => {
+  const bundle = await bundleTestScript('scripts/i18n/runtime.ts', 'CourseRuntime');
   const browser = await launchTestBrowser();
   t.after(() => browser.close());
   const page = await browser.newPage();
   // The site wraps "--" in a nobr span, so the prompt arrives as several text nodes.
   await page.setContent(
-    '<html lang="en"><body><pre id="prompt" data-i18n-pre="prompt"><code>Сравни git diff main...HEAD <span class="nobr-flag">--</span> spec.md и остановись.</code></pre><p id="after">Готово</p></body></html>',
+    '<html lang="en"><body><pre id="prompt" data-i18n-pre="prompt"><code>Compare git diff main...HEAD <span class="nobr-flag">--</span> spec.md and stop.</code></pre><p id="after">Done</p></body></html>',
   );
-  await page.evaluate(() => {
-    window.courseEnglishDictionary = {
-      'Сравни git diff main...HEAD -- spec.md и остановись.':
-        'Compare git diff main...HEAD -- spec.md and stop.',
-      Готово: 'Done',
-    };
-  });
   await page.addScriptTag({ content: bundle });
+  await page.evaluate(() => {
+    window.CourseRuntime.installRuntimeTranslation(
+      {
+        'Compare git diff main...HEAD -- spec.md and stop.':
+          'Sample: compare git diff main...HEAD -- spec.md and stop.',
+        Done: 'Sample: done',
+      },
+      document,
+      { locale: 'sample' },
+    );
+  });
   assert.equal(
     await page.$eval('#prompt', (node) => node.textContent),
-    'Compare git diff main...HEAD -- spec.md and stop.',
+    'Sample: compare git diff main...HEAD -- spec.md and stop.',
   );
-  assert.equal(await page.$eval('#after', (node) => node.textContent), 'Done');
+  assert.equal(await page.$eval('#after', (node) => node.textContent), 'Sample: done');
 });
 
 await test('Hebrew runtime localizes numbers, SVG direction and code prefixes and keeps commands intact', async (t) => {

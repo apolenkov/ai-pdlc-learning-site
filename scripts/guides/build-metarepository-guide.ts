@@ -17,11 +17,11 @@ const adjacent = (offset: number, rel: string): string => {
   const step = route[index + offset]!;
   return `<a rel="${rel}" href="${step.href}">${offset < 0 ? '← ' : ''}${escapeHtml(routeLabel(step, true))}${offset > 0 ? ' →' : ''}</a>`;
 };
-const routeNavigation = `<nav class="meta-route" aria-label="Место в учебном маршруте">${adjacent(-1, 'prev')}<a href="index.html#course-map">Карта курса</a>${adjacent(1, 'next')}</nav>`;
+const routeNavigation = `<nav class="meta-route" aria-label="Place in the learning path">${adjacent(-1, 'prev')}<a href="index.html#course-map">Course map</a>${adjacent(1, 'next')}</nav>`;
 const icon = (path: string): string =>
   `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${path}</svg>`;
 // The document tools sit beside the route at the end of the guide.
-const pageTools = `<nav class="meta-tools" aria-label="Действия со страницей"><a href="metarepository.md" download aria-label="Скачать Markdown" title="Скачать Markdown">${icon('<path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/>')}</a><button type="button" onclick="window.print()" aria-label="Печать / PDF" title="Печать / PDF">${icon('<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>')}</button></nav>`;
+const pageTools = `<nav class="meta-tools" aria-label="Page actions"><a href="metarepository.md" download aria-label="Download Markdown" title="Download Markdown">${icon('<path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/>')}</a><button type="button" onclick="window.print()" aria-label="Print / PDF" title="Print / PDF">${icon('<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>')}</button></nav>`;
 
 const printScript = `<script>
     const openedForPrint = new Set();
@@ -38,8 +38,11 @@ const addCopyButtons = (content: string): string =>
     const marker = code.startsWith('<code class="language-markdown"># EXP-001:')
       ? ' data-i18n-pre="template"'
       : '';
-    return `<div class="terminal-copy"><div class="example-toolbar"><button type="button" class="copy-example">Скопировать</button></div><pre tabindex="0"${marker}>${code}</pre><span class="copy-status" role="status" aria-live="polite"></span></div>`;
+    return `<div class="terminal-copy"><div class="example-toolbar"><button type="button" class="copy-example">Copy</button></div><pre tabindex="0"${marker}>${code}</pre><span class="copy-status" role="status" aria-live="polite"></span></div>`;
   });
+
+/** The anchor of the title from the time the guide was written in Russian: links to it stay valid. */
+const TITLE_ID = 'мета-репозиторий-продукта';
 
 /** The tracked Markdown is the only content source; raw HTML diagrams are intentional. */
 export const renderMetarepositoryGuide = (markdown: string): string => {
@@ -67,7 +70,7 @@ export const renderMetarepositoryGuide = (markdown: string): string => {
         const explicitId = /\s+\{#([a-z][a-z0-9-]*)\}\s*$/iu.exec(text)?.[1];
         const label = text.replace(/\s+\{#[a-z][a-z0-9-]*\}\s*$/iu, '');
         const base =
-          explicitId ??
+          (depth === 1 ? TITLE_ID : explicitId) ??
           (label
             .normalize('NFKC')
             .toLowerCase()
@@ -81,7 +84,7 @@ export const renderMetarepositoryGuide = (markdown: string): string => {
         const html = this.parser.parseInline(tokens).replace(/\s+\{#[a-z][a-z0-9-]*\}\s*$/iu, '');
         if (depth === 1) titleCount += 1;
         if (depth === 2) headings.push({ id, html });
-        const number = depth === 2 && /^Шаг\s+(\d+)\./u.exec(label)?.[1];
+        const number = depth === 2 && /^\p{L}+\s+(\d+)\./u.exec(label)?.[1];
         const heading = number ? `<span id="step-${number.padStart(2, '0')}">${html}</span>` : html;
         return `<h${depth} id="${escapeHtml(id)}">${depth === 1 ? escapeHtml(title) : heading}</h${depth}>\n`;
       },
@@ -103,7 +106,7 @@ export const renderMetarepositoryGuide = (markdown: string): string => {
   const navigation = renderSiteNavigation({ section: 'sdlc' });
   return `<!doctype html>
 <!-- Generated from metarepository.md by scripts/guides/build-metarepository-guide.ts. -->
-<html lang="ru" data-atmos data-section="analysis">
+<html lang="en" data-atmos data-section="analysis">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -118,16 +121,16 @@ export const renderMetarepositoryGuide = (markdown: string): string => {
   <link rel="stylesheet" href="metarepository.css">
 </head>
 <body data-stage="metarepo">
-  <a class="skip-link" href="#main-content">К основному содержанию</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   ${navigation}
   <div class="page-shell">
-  <header class="hero"><div>${h1}${summary}<a class="hero-start" href="#${escapeHtml(start.id)}">Начать ↓</a></div><aside class="proof"><span>Наблюдаемый результат</span><strong>${escapeHtml(guide.gain)}</strong></aside></header>
+  <header class="hero"><div>${h1}${summary}<a class="hero-start" href="#${escapeHtml(start.id)}">Start ↓</a></div><aside class="proof"><span>Observable result</span><strong>${escapeHtml(guide.gain)}</strong></aside></header>
   <main id="main-content" class="meta-shell" tabindex="-1">
     <article id="metarepository-guide" class="meta-content">
-<section class="lesson-goal" aria-label="Ролик подготовки"></section>
+<section class="lesson-goal" aria-label="Preparation video"></section>
 ${intro.replace(summary, '')}
-    <nav class="meta-toc" aria-label="Оглавление руководства">
-      <p>В этом руководстве</p>
+    <nav class="meta-toc" aria-label="Guide contents">
+      <p>In this guide</p>
       <ol>${headings.map(({ id, html }) => `<li><a href="#${escapeHtml(id)}">${html}</a></li>`).join('')}</ol>
     </nav>
 ${accessibleContent.slice(firstSection)}
@@ -149,7 +152,7 @@ ${printScript}
 export const readMetarepositoryMarkdown = async (guideDirectory: string): Promise<string> => {
   const main = await readFile(resolve(guideDirectory, 'metarepository.md'), 'utf8');
   const partsDirectory = resolve(guideDirectory, 'metarepository');
-  const parts = (await readdir(partsDirectory)).filter((name) => name.endsWith('.md')).sort();
+  const parts = (await readdir(partsDirectory)).filter((name) => /^[^.]+\.md$/u.test(name)).sort();
   const contents = await Promise.all(
     parts.map((name) => readFile(resolve(partsDirectory, name), 'utf8')),
   );

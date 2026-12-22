@@ -4,7 +4,7 @@ Changes come in as pull requests. Anyone can send one. The course text is writte
 Russian. English and Hebrew come from phrase catalogs in `data/i18n/`: when you change Russian text, update
 the matching catalog entries too, or `npm test` reports Russian text left on an English page. Some pages and examples keep
 ready-made English (`.en.md`) and Hebrew (`.he.md`) files beside the Russian ones; change those as well, and in an
-English file link to the English version of another file (`other.en.md`); `npm test` checks it. The Russian
+English file link to the English version of another file (`other.md`); `npm test` checks it. The Russian
 steps are in the [README](README.md#как-внести-правку).
 
 ## Steps

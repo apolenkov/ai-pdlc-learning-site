@@ -1,3 +1,5 @@
+import '../../i18n/edition/russian.ts';
+
 import { readAnalyticsDeck } from './analytics-deck-source.ts';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';

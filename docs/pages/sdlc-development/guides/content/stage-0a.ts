@@ -11,16 +11,16 @@ import { steps as gitlabPullSteps } from './stage-0a-gitlab-pull.ts';
 export const stage: LearnerGuide = {
   title: courseNames.guides['0a'].title,
   summary:
-    'Напишите в Markdown короткий замысел (intent.md): что нужно и зачем. Сохраните его историю в Git и попробуйте другую границу в отдельной ветке. Затем, если есть учебный проект GitLab и проверяющий, отправьте новую правку коллегам и получите принятую версию обратно.',
+    'Write a short intent (intent.md) in Markdown: what is needed and why. Save its history in Git and try a different boundary in a separate branch. Then, if you have a GitLab training project and a reviewer, send the new change to your colleagues and get the accepted version back.',
   rationale:
-    '<p>С документами работают и люди, и ИИ-модель, поэтому документы ведём как код: пишем в Markdown, версии храним в Git, требования лежат в репозитории рядом с кодом. Модель использует только доступные ей источники, а результат проверяет человек.</p>',
+    '<p>Both people and an AI model work with the documents, so we treat documents as code: we write them in Markdown, keep versions in Git, and store requirements in the repository next to the code. The model uses only the sources available to it, and a person checks the result.</p>',
   output:
-    'Один intent.md, четыре записи истории и принятая на компьютере граница. После совместной части — один принятый запрос на слияние (Merge Request, MR) и обновлённая main на компьютере.',
+    'One intent.md, four history entries and a boundary accepted on your computer. After the shared part: one accepted Merge Request (MR) and an updated main on your computer.',
   check: [
-    'Предпросмотр intent.md показывает заголовок, разделы, список границ и ссылку на задачу.',
-    'После шагов на компьютере в main при пустом результате кнопка выгрузки неактивна; первый текст доступен в истории.',
-    'После шагов 1–7 в истории четыре Commit; черновик.txt существует на компьютере вне Git.',
-    'После совместной части тот же MR слит, а main на компьютере содержит пункт о пределе в 10 000 строк. Если часть в GitLab не выполнялась, отметьте только результат шагов на компьютере.',
+    'The intent.md preview shows the heading, sections, the list of boundaries and the task link.',
+    'After the computer steps, main says the export button is disabled when the result is empty; the first text is available in the history.',
+    'After steps 1–7, the history contains four Commit entries; черновик.txt exists on the computer outside Git.',
+    'After the shared part, the same MR is merged and main on your computer contains the 10,000-row limit item. If you skipped the GitLab part, check off only the result of the computer steps.',
   ],
   next: 'sdd',
   steps: [
@@ -32,21 +32,21 @@ export const stage: LearnerGuide = {
     ...gitlabPullSteps,
   ],
   roles: [
-    'Автор оформляет intent.md, проверяет разницу и сохраняет правку в своей ветке.',
-    'Проверяют техлид и другой аналитик: читают Merge Request и оставляют замечание к строке. Одобряет владелец продукта.',
-    'Владелец проекта задаёт целевую ветку и условия Merge; его выполняет участник с нужными правами.',
+    'The author drafts intent.md, checks the diff and saves the change in their own branch.',
+    'The tech lead and another analyst review it: they read the Merge Request and leave a comment on a line. The product owner approves it.',
+    'The project owner sets the target branch and Merge conditions; a member with the required permissions performs the Merge.',
   ],
   corporate:
-    'Организатор выдаёт конкретный репозиторий GitLab, целевую ветку и правила проверки. Проверяющий читает последнюю версию; Merge выполняет участник с нужными правами.',
+    'The organizer provides a specific GitLab repository, the target branch and the review rules. The reviewer reads the latest version, and a member with the required permissions does the Merge.',
   workaround:
-    'Пройдите семь шагов на компьютере и сохраните intent.md с историей. К совместной части вернитесь после получения адреса и доступа.',
+    'Complete the seven steps on your computer and save intent.md with its history. Return to the shared part once you have the address and access.',
   learning: [
-    'Оформлять Markdown и проверять его предпросмотр.',
-    'Отличать сохранение файла, выбор правок и запись версии.',
-    'Сравнивать историю, работать в ветке и принимать её на компьютере.',
-    'Отправлять новую правку в GitLab, отвечать на замечание и получать принятую версию.',
+    'Format Markdown and check its preview.',
+    'Tell apart saving a file, selecting changes and recording a version.',
+    'Compare history, work in a branch, and accept it on your computer.',
+    'Push a new change to GitLab, reply to a comment and get the accepted version.',
   ],
   application:
-    'Для личных документов достаточно шагов 1–7 на компьютере: так ведут заметки, черновики требований и настройки. Шаги 8–14 нужны, когда документ проверяют коллеги: те же Push, Merge Request, ревью и Pull работают для текстов и для кода в любом проекте GitLab.',
-  tools: ['Git', 'VS Code', 'Markdown', 'GitLab — если выдан доступ'],
+    'For personal documents, steps 1–7 on your computer are enough: this is how you keep notes, requirement drafts, and settings. Steps 8–14 are needed when colleagues review the document: the same Push, Merge Request, review, and Pull work for text and code in any GitLab project.',
+  tools: ['Git', 'VS Code', 'Markdown', 'GitLab, if you have been granted access'],
 };

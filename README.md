@@ -22,7 +22,7 @@ One fictional product runs through the whole course: a credit calculator.
 | What the analyst writes | An Intent: the problem, the outcome, the boundaries (formula, fees and other bank systems stay out) and the answers agreed with the initiator.                                                                         |
 | How it is accepted      | 120,000 ₽ at 0% for 12 months gives 10,000 ₽. Changing the term to 1.5 months removes the old payment and shows a message by the field. Reset restores the initial values. Two years and 24 months give the same term. |
 
-Read it in full: [request and answers](docs/pages/sdlc-development/guides/examples/credit-calculator-intents/request-and-answers.en.md) → [worked Intent](docs/pages/sdlc-development/guides/examples/credit-calculator-intents/intents/clear-calculation-result.en.md).
+Read it in full: [request and answers](docs/pages/sdlc-development/guides/examples/credit-calculator-intents/request-and-answers.md) → [worked Intent](docs/pages/sdlc-development/guides/examples/credit-calculator-intents/intents/clear-calculation-result.md).
 The calculator itself ships with the course, with unit tests and mutation testing.
 
 ## Try it
@@ -79,7 +79,7 @@ Coding agents write code and documents with the author: at `1515650`
 participation, not a share of the code.
 All 46 pull requests merged since this GitHub repository was created on
 2026-11-23, up to that commit, were merged from the author's account.
-More: [how it was made](docs/how-it-was-made.en.md).
+More: [how it was made](docs/how-it-was-made.md).
 
 ## What else is here
 
