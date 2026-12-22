@@ -208,7 +208,7 @@
       padding-top: var(--space-3);
       border-top: 1px solid var(--color-line);
     }
-    /* Ссылки слайда и номер «02 / 07» — с одинаковым воздухом на всех слайдах. */
+    /* The slide links and the number "02 / 07" have the same air around them on every slide. */
     .slide > .slide-links + .slide-footer { margin-top: var(--space-6); }
     .slide-links a {
       display: inline-flex;
@@ -264,7 +264,7 @@
       background: var(--color-paper-raised);
       box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.42);
     }
-    /* Лесенка слоёв — только отступом в ячейке «Слой»: остальные столбцы стоят под своими подписями. */
+    /* The ladder of layers is only an indent in the "Layer" cell: the other columns stand under their own labels. */
     .process-layer--2 { border-left-color: #648da5; background: #f1f6f7; }
     .process-layer--3 { border-left-color: var(--color-green); background: #edf5f0; }
     .process-layer--4 { border-left-color: var(--color-amber); background: #fbf5e8; }
@@ -287,7 +287,7 @@
       .process-matrix-row > [data-label]::before { content: attr(data-label); color: var(--color-text-secondary); font-family: var(--font-mono); font-size: 0.7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
       .process-tile { border-left: 0; border-top: 1px solid color-mix(in srgb, var(--color-line) 76%, transparent); }
       .process-tile-pair { gap: 0; }
-      /* The «Проверка» label sits in a pair, not in a tile: give it the tile's inline padding (space-2 below 1024px) so it lines up with its neighbours. */
+      /* The "Review" label sits in a pair, not in a tile: give it the tile's inline padding (space-2 below 1024px) so it lines up with its neighbours. */
       .process-tile-pair[data-label]::before { padding-inline: var(--space-2); }
     }
     .process-tile--was b { color: var(--color-coral); }

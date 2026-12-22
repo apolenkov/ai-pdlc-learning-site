@@ -256,7 +256,7 @@ html.has-course-route [data-global-nav].is-route-menu-hidden:not(:focus-within) 
 .card .reading-time, .reading-time { margin: 14px 0 0; color: var(--muted, #5b6560); font-size: .9rem; }
 .reading-time:empty { display: none; }
 
-/* Д1: the route passed card. */
+/* D1: the route passed card. */
 .route-finale { display: grid; gap: 12px; border-color: var(--course-green); background: linear-gradient(180deg, var(--course-green-soft), #fff 70%); }
 .route-finale h2 { margin: 0; }
 .route-finale.is-celebrating { animation: finale-click .55s cubic-bezier(.3, 1.4, .5, 1) both; }
