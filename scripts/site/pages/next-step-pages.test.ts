@@ -1,3 +1,5 @@
+import '../../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import { posix } from 'node:path';
 import { test } from 'node:test';
@@ -6,11 +8,24 @@ import routeSteps from '../../../docs/pages/sdlc-development/guides/route-steps.
 import { planLearningSite } from '../build/build-learning-pages.ts';
 import { examplePagePath } from './example-pages.ts';
 import { EXAMPLE_MARKDOWN } from '../../guides/guide-content.ts';
-import { NEXT_STEP_PAGE_PATHS, planNextSteps } from './page-next-step.ts';
+import * as russian from './page-next-step.ts';
+import { importEnglishEdition } from '../../i18n/edition/english.ts';
 import { pageOutputPaths } from '../build/pages-route-manifest.ts';
 
 const LOCALES = ['ru', 'en', 'he'] as const;
 type Locale = (typeof LOCALES)[number];
+
+const english = await importEnglishEdition<typeof russian>(
+  new URL('./page-next-step.ts', import.meta.url).href,
+);
+const { NEXT_STEP_PAGE_PATHS, planNextSteps } = russian;
+/** What the next-step link of a page says in one language; Hebrew is translated from English. */
+const labelOf = (locale: Locale, page: string): string => {
+  const edition = locale === 'ru' ? russian : english;
+  const next = edition.planNextSteps().get(page);
+  assert.ok(next, page);
+  return edition.nextStepLabel(next, edition.navigationLabels(locale));
+};
 
 const entries = await planLearningSite();
 const contentPages = [
@@ -227,7 +242,11 @@ await test('example and reference next links follow the first route step that li
         assert.equal(target.path, `${locale}/index.html`, `${path}: map fallback target`);
         assert.equal(target.fragment, '#sdlc', `${path}: map fallback anchor`);
       }
-      assert.equal(normalized(nextLink.text), normalized(next.labels[locale]), `${path}: label`);
+      assert.equal(
+        normalized(nextLink.text),
+        normalized(labelOf(locale, next.page)),
+        `${path}: label`,
+      );
       if (locale !== 'ru') assert.doesNotMatch(nextLink.text, /[а-яё]/iu, `${path}: translated`);
       if (locale === 'en') assert.doesNotMatch(nextLink.text, /back/iu, `${path}: forward wording`);
       if (locale === 'he') {

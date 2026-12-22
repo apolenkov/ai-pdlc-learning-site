@@ -487,11 +487,3 @@ export const checkTranslationPair = (
 
   return issues;
 };
-
-export const scanTranslationCatalog = (
-  catalog: string,
-  entries: Readonly<Record<string, string>>,
-): TranslationParityIssue[] =>
-  Object.entries(entries).flatMap(([source, target]) =>
-    checkTranslationPair(catalog, source, target),
-  );

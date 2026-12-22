@@ -74,7 +74,7 @@
   /* `justify-items: center` sizes these grid items to max-content, so an
      uncapped title or role runs past its track and collides with the next
      column at 4-up; 100% of the track is the real budget here. The widest
-     role («подтверждает») only fits 4-up without its icon and pill. */
+     Russian role ("confirms") only fits 4-up without its icon and pill. */
   .route-stage strong {
     min-height: 0;
     max-width: 100%;
@@ -136,9 +136,9 @@
     font-size: 0.8125rem;
   }
 }
-/* На телефоне этапы идут списком в один столбец: номер, название, одна строка о работе и ссылки.
-   Значок и плашка артефакта повторяют название, поэтому остаются широкому экрану. Высоту строк и карточек
-   задаёт только текст: крупный шрифт телефона не упирается в готовую сетку. */
+/* On a phone the stages are a list in one column: number, name, one line about the work and links. The icon
+   and the artefact chip repeat the name, so they are left to wider screens. Only the text sets the height of
+   lines and cards: enlarged phone text does not run into a fixed grid. */
 @media (max-width: 560px) {
   .route-track {
     grid-template-columns: minmax(0, 1fr);
@@ -292,11 +292,11 @@
     padding: 11px 16px;
   }
 }
-/* 390: раскрытие маршрута стаггером (is-live, задержка --i × 0,8 с) держит
-   строки агента и роли у 06–07 скрытыми до ~5,6 с, а до прокрутки маршрута
-   значки всех этапов остаются пунктирными (is-ready). На узком экране
-   раскрываем сразу: те же keyframes без задержки; «Будущее» остаётся
-   пунктиром как направление, а не этап (данные не меняем). */
+/* 390: revealing the route in turn (is-live, delay --i × 0.8 s) keeps the agent
+   and role lines of 06–07 hidden until ~5.6 s, and before the reader scrolls to the route
+   the icons of all stages stay dashed (is-ready). On a narrow screen
+   everything is revealed at once: the same keyframes without a delay; "Future" stays
+   dashed as a direction, not a stage (the data does not change). */
 @media (max-width: 760px) {
   .volume-route.is-ready .route-stage__agent,
   .volume-route.is-ready .route-stage__role,
@@ -310,9 +310,9 @@
   .volume-route.is-live .route-stage:not(.route-stage--future) .route-stage__glyph {
     animation: route-node-ignite 1ms linear 0s both;
   }
-  /* Связки 01→02 … 07→Будущее раскрываем так же сразу: со стаггером
-     (--i × 0,8 с + 0,52 с) линия 05→06 рисовалась лишь к ~4 с, и до этого
-     значки были зажжены, а соединительной линии между ними ещё нет. */
+  /* The links 01→02 … 07→Future are revealed at once too: in turn
+     (--i × 0.8 s + 0.52 s) the 05→06 line appeared only by ~4 s, and until then
+     the icons were lit with no connecting line between them. */
   .volume-route.is-ready .route-track > li:not(:last-child)::after,
   .volume-route.is-live .route-track > li:not(:last-child)::after {
     opacity: 1;

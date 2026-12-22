@@ -17,7 +17,7 @@ const deckOrder = [
   'analytics-deck-responsive.css',
   'analytics-deck-viewport.css',
 ];
-const navOrder = ['site-nav-frame.css', 'phone-text.css'];
+const navOrder = ['site-nav-frame.css', 'site-nav-phone.css'];
 const guideOrder = [
   '01-step-shell-and-platforms.css',
   '02-screenshots-mockups-and-details.css',

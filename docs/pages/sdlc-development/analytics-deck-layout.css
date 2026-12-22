@@ -4,7 +4,7 @@
       padding: var(--space-3);
     }
 
-    /* Название этапа держит две строки во всём ряду: подписи под ним начинаются на одной высоте. */
+    /* A stage name keeps two lines across the whole row, so the captions under it start at one height. */
     .local-flow .stage-label {
       min-height: 2.24em;
       font-size: clamp(0.75rem, 0.8vw, 0.86rem);
@@ -120,7 +120,7 @@
       font-weight: 760;
     }
 
-    /* Жирным только начало «Учебное исключение:» и «Минимальный первый шаг:», пояснение обычным. */
+    /* Bold only for the openings "Learning exception:" and "Minimum first step:"; the explanation is regular. */
     .bottleneck-callout p { max-width: 68ch; margin: 0; color: var(--color-text-primary); font-size: clamp(0.95rem, 1.1vw, 1.05rem); font-weight: 450; line-height: 1.45; text-wrap: pretty; }
     .bottleneck-callout strong { font-weight: 760; }
     .bottleneck-callout strong { color: var(--color-green); }

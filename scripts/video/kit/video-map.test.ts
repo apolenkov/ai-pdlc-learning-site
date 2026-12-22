@@ -15,6 +15,7 @@ import { join, resolve } from 'node:path';
 import test from 'node:test';
 // jscpd:ignore-end
 
+import { writeRussianCourse } from './write-russian-course.ts';
 import { stops, GOALS } from '../../../video/_shared/tools/build-map.ts';
 
 import names from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
@@ -34,16 +35,18 @@ await test('генератор карты учитывает длительно�
           join(dir, 'compositions/scene-poster.html'),
           `<div data-duration="${duration}"></div>`,
         );
+      writeRussianCourse(join(dir, 'course'));
       const run = spawnSync(process.execPath, [join(dir, 'tools/build-map.ts'), '3-star'], {
         encoding: 'utf8',
         env: {
           ...process.env,
-          COURSE_NAMES: join(root, 'docs/pages/sdlc-development/course-names.json'),
-          COURSE_ROUTE: join(root, 'docs/pages/sdlc-development/guides/route-steps.json'),
+          COURSE_NAMES: join(dir, 'course/course-names.json'),
+          COURSE_ROUTE: join(dir, 'course/guides/route-steps.json'),
         },
       });
       assert.equal(run.status, 0, run.stderr);
       const html = readFileSync(join(dir, 'compositions/scene-0m.html'), 'utf8');
+      assert.match(html, /Подготовка/u, 'карта ролика подписана по-русски');
       const time = /tl\.set\(\[title, st\], \{ autoAlpha: 1 \}, ([\d.]+)\)/u.exec(html);
       assert.ok(time, 'нет времени появления карты');
       assert.equal(Number(time[1]), duration ?? 0);

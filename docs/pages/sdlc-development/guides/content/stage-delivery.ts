@@ -13,30 +13,30 @@ import { steps as mergeSteps } from './stage-delivery-step-merge.ts';
 export const stage: LearnerGuide = {
   title: courseNames.guides['delivery'].title,
   rationale:
-    '<p>Проблема: разработчик получал требования пересказом, во вложении к задаче или в старом документе Word и не знал наверняка, что согласовано. Цель: брать принятое изменение из Git и OpenSpec и вести реализацию по его списку задач. Одни и те же файлы читают люди и модель, поэтому результат проверяют по согласованным требованиям, а архив обновляет главную спецификацию.</p>',
+    '<p>Problem: the developer received requirements secondhand, as an attachment to a task, or in an old Word document, and did not know for certain what had been agreed. Goal: take the accepted change from Git and OpenSpec and run the implementation from its task list. People and the model read the same files, so the result is checked against the agreed requirements, and archiving updates the main spec.</p>',
   summary:
-    'Вход — принятое изменение limit-credit-amount из шага\u00a05\u00a0«Контекст продукта» или комплект организатора. Разработчик ведёт реализацию и\u00a0проверку кода, аналитик подтверждает сценарии. Это этап разработки и\u00a0отдельный практикум после курса анализа.',
+    'Start with the accepted limit-credit-amount change from step 5 “Product context” or the kit provided by the organizer. The developer implements and checks the code; the analyst confirms the scenarios. This is the development stage and a separate workshop after the analysis course.',
   output:
-    'Код и\u00a0тесты слиты в\u00a0main форка кода; принятое изменение, проверенные статусы выполнения в tasks.md и\u00a0архив — в\u00a0main форка требований. Архив обновил главную спецификацию credit-calculator.',
+    'Code and tests are merged into main of the code fork; the accepted change, verified completion statuses in tasks.md and the archive are in main of the requirements fork. The archive updated the credit-calculator main specification.',
   check: [
-    'Код и\u00a0тесты слиты в\u00a0main форка кода, локальные и\u00a0удалённые SHA совпадают?',
-    'Каждый итоговый сценарий связан с\u00a0фактической проверкой; разработчик и\u00a0аналитик подтвердили результат?',
-    'Статусы задач в tasks.md подтверждены проверками и\u00a0слиты в\u00a0main форка требований?',
-    'Архив обновил openspec/specs/credit-calculator/spec.md и\u00a0сохранил изменение в\u00a0openspec/changes/archive/?',
-    'Главная спецификация совпала с\u00a0принятым изменением, upstream main и\u00a0закреплённая версия сервиса сохранены?',
+    'Are the code and tests merged into the code fork’s main branch, and do the local and remote SHA values match?',
+    'Is each final scenario linked to an actual check, and have the developer and analyst confirmed the result?',
+    'Are the task statuses in tasks.md confirmed by checks and merged into main of the requirements fork?',
+    'Did the archive update openspec/specs/credit-calculator/spec.md and save the change to openspec/changes/archive/?',
+    'Does the main specification match the accepted change, and are upstream main and the pinned service version preserved?',
   ],
   roles: [
-    'Разработчик — ведёт код, ревью, проверки, коммиты, запросы на слияние (Merge Request, MR) и\u00a0архив.',
-    'Аналитик — отвечает на вопросы о\u00a0смысле сценариев, проверяет поведение и\u00a0сверяет главную спецификацию.',
-    'Инженер качества (QA) — принимает решение по тестированию.',
-    'Техлид — принимает MR.',
-    'Вместе — подтверждают доказательства перед слиянием; одобрение анализа уже получено на\u00a0шаге 5 курса.',
-    'Модель — пишет код; другая модель проверяет его в\u00a0новой задаче только для чтения. Модель одобрение не даёт.',
+    'Developer — owns the code, review, checks, commits, merge requests (Merge Request, MR), and the archive.',
+    'Analyst — answers questions about what the scenarios mean, checks behavior, and verifies the main spec.',
+    'Quality engineer (QA) — makes the testing decision.',
+    'Tech lead — accepts the MR.',
+    'Together — confirm the evidence before merging; analysis approval was already obtained in step 5 of the course.',
+    'Model — writes the code; another model reviews it in a new read-only task. The model does not give approval.',
   ],
-  tools: ['VS Code', 'Kilo Code', 'корпоративная модель', 'Git', 'OpenSpec'],
+  tools: ['VS Code', 'Kilo Code', 'approved company model', 'Git', 'OpenSpec'],
   corporate:
-    'Работайте в\u00a0личных форках требований и\u00a0кода. Origin кода указывает на upstream, для отправки используется remote fork. Проверки форка локальные.',
-  workaround: `Если принятое изменение шага\u00a0${courseStepLabel('5')} ещё не готово, получите у\u00a0организатора проверенный комплект и\u00a0его принятый SHA. Без разрешённого охвата и\u00a0подтверждённого Store реализация ожидает.`,
+    "Work in your personal forks of the requirements and the code. The code's origin points to upstream; the fork remote is used for pushing. Fork checks are local.",
+  workaround: `If the accepted change from step ${courseStepLabel('5')} is not ready yet, get the verified kit and its accepted SHA from the organizer. Without an approved scope and a confirmed Store, implementation waits.`,
   next: 'testing',
   steps: [
     ...entrySteps,
@@ -48,10 +48,10 @@ export const stage: LearnerGuide = {
     archiveStep,
   ],
   learning: [
-    'Реализовать принятый объём и\u00a0подтвердить сценарии.',
-    'Согласовать код и\u00a0требования по точным версиям.',
-    'Обновить спецификацию после проверенной реализации.',
+    'Implement the accepted scope and confirm the scenarios.',
+    'Align the code and requirements by exact versions.',
+    'Update the specification after the verified implementation.',
   ],
   application:
-    'Реализуйте изменение по принятым требованиям: код, проверка сценариев, обновление главной спецификации. Завершение анализа само по себе не означает выполненный код.',
+    'Implement the change according to the accepted requirements: code, scenario verification, and a main spec update. Completing the analysis does not by itself mean the code is done.',
 };

@@ -1,3 +1,5 @@
+import '../../i18n/edition/russian.ts';
+
 import steps from '../../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
 import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';

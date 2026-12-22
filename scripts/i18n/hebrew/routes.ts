@@ -2,9 +2,9 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { build } from 'esbuild';
 
+import { findTranslation } from '../core.ts';
 import { translatePage } from '../page-dictionary.ts';
 import type { SiteEntry } from '../bilingual-routes.ts';
-import { SUPPORTED_LOCALES } from '../bilingual-locales.ts';
 import { addLanguageSwitch } from '../bilingual-ui.ts';
 import { hasHebrewPage, hebrewDictionary } from './catalogs.ts';
 import { hebrewDynamicText } from './dynamic-text.ts';
@@ -19,11 +19,9 @@ const hebrewPageEntries = async (
   root: string,
   chrome: (content: string) => string,
 ): Promise<SiteEntry[]> => {
-  const { html, dictionary } = await translatePage(
-    source,
-    'he',
-    hebrewDictionary(path, root),
-    hebrewDynamicText,
+  const catalog = hebrewDictionary(path, root);
+  const { html, dictionary } = await translatePage(source, 'he', catalog, (value) =>
+    hebrewDynamicText(value, (phrase) => findTranslation(phrase, catalog)),
   );
   const home = '../'.repeat(path.split('/').length - 1);
   const dataPath = 'course-translations/' + path.replace(/\.html$/u, '.js');
@@ -56,26 +54,22 @@ const hebrewSharedAssets = async (root: string): Promise<SiteEntry[]> => {
 /** Replace only Hebrew fallback routes for which the course has a checked-in catalog. */
 export const addHebrewRoutes = async (
   bilingualEntries: SiteEntry[],
-  originals: readonly SiteEntry[],
+  english: readonly SiteEntry[],
   root: string,
   placeHtml: (html: string, relativeHome: string) => string,
 ): Promise<SiteEntry[]> => {
   const { sourcePages, downloads } = await hebrewIntentTemplateEntries(root, placeHtml);
   const templates = new Map(sourcePages.map(({ path, content }) => [path, content]));
   const byPath = new Map([...bilingualEntries, ...downloads].map((entry) => [entry.path, entry]));
-  for (const entry of originals) {
+  for (const entry of english) {
     const path = entry.path;
     if (!path.endsWith('.html') || !hasHebrewPage(path, root)) continue;
-    const en = byPath.get('en/' + path);
-    const englishAvailable =
-      en && 'content' in en && !/<meta\s+http-equiv="refresh"/iu.test(en.content);
-    const choices = SUPPORTED_LOCALES.filter(({ code }) => code !== 'en' || englishAvailable);
     const home = '../'.repeat(path.split('/').length - 1);
     const source =
       templates.get(path) ??
       ('content' in entry ? entry.content : await readFile(entry.from, 'utf8'));
     const pageEntries = await hebrewPageEntries(source, path, root, (page) =>
-      addLanguageSwitch(page, path, 'he', home, false, home, choices),
+      addLanguageSwitch(page, path, 'he', home, home),
     );
     for (const localized of pageEntries) byPath.set(localized.path, localized);
   }

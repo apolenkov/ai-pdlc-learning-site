@@ -1,15 +1,15 @@
 {
-  "Границы уточним в работе.": "נבהיר את הגבולות במהלך העבודה.",
-  "Заполняется на шаге 3.": "יש למלא בשלב 3.",
-  "Источник: письмо владельца продукта": "מקור: מכתב של בעל המוצר",
-  "Клиентам нравится кнопка. Точный эффект покажем позже.": "ללקוחות אהוב את הכפתור. נציג את האפקט המדויק בהמשך.",
-  "Клиенты видят кнопку «Очистить».": "לקוחות רואים את כפתור \"מחיקה\".",
-  "Нужна кнопка «Очистить» в калькуляторе.": "צריך כפתור \"מחיקה\" במחשבון.",
-  "Помощник (аналитик): не определён": "עוזר (אנליסט): לא מוגדר",
-  "Скачать .md (weak-intent.md)": "להוריד את הקובץ .md (weak-intent.md)",
-  "Скачать weak-intent.md": "להוריד את הקובץ weak-intent.md",
-  "Слабая запись намерения: кнопка «Очистить»": "ניסוח כוונה חלש: הכפתור ״ניקוי״",
-  "Слабая запись намерения: кнопка «Очистить» · Пример · AI PDLC Learning": "ניסוח כוונה חלש: הכפתור ״ניקוי״ · דוגמה · AI PDLC Learning",
-  "Слабая запись: в проблеме уже стоит готовое решение, эффект не назван числом, границ нет, вопросы без адресатов. Такой документ рецензент возвращает владельцу продукта. Люди вымышлены. Исходное обращение:": "תיעוד חלש: כבר יש פתרון לבעיה, האפקט לא מצויין במספר, אין גבולות, שאלות ללא נמען. עורך חוזר את המסמך לבעל המוצר. האנשים הם דמויי. ההתחלה:",
-  "Слабый образец записи намерения: так не пишем.": "דוגמה חלשה של תיעוד כוונה: לא ככה כותבים."
+  "We will clarify the boundaries during the work.": "נבהיר את הגבולות במהלך העבודה.",
+  "To be filled in during step 3.": "יש למלא בשלב 3.",
+  "Source: Product owner’s email": "מקור: מכתב של בעל המוצר",
+  "Customers like the button. We will show the exact effect later.": "ללקוחות אהוב את הכפתור. נציג את האפקט המדויק בהמשך.",
+  "Customers see a “Clear” button.": "לקוחות רואים את כפתור \"מחיקה\".",
+  "We need a “Clear” button in the calculator.": "צריך כפתור \"מחיקה\" במחשבון.",
+  "Assistant (analyst): Not determined": "עוזר (אנליסט): לא מוגדר",
+  "Download .md (weak-intent.md)": "להוריד את הקובץ .md (weak-intent.md)",
+  "Download weak-intent.md": "להוריד את הקובץ weak-intent.md",
+  "Weak Intent: a “Clear” Button": "ניסוח כוונה חלש: הכפתור ״ניקוי״",
+  "Weak Intent: a “Clear” Button · Example · AI PDLC Learning": "ניסוח כוונה חלש: הכפתור ״ניקוי״ · דוגמה · AI PDLC Learning",
+  "This is a weak Intent: the problem already contains a proposed solution, the effect has no measure, there are no boundaries, and questions have no owners. A reviewer returns this document to the Product owner. The people are fictional. Original request:": "תיעוד חלש: כבר יש פתרון לבעיה, האפקט לא מצויין במספר, אין גבולות, שאלות ללא נמען. עורך חוזר את המסמך לבעל המוצר. האנשים הם דמויי. ההתחלה:",
+  "A weak Intent example that shows what to avoid.": "דוגמה חלשה של תיעוד כוונה: לא ככה כותבים."
 }

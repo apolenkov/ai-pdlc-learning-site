@@ -104,20 +104,20 @@ body[data-stage]:not(.route-page) .proof>span{color:var(--green);font:800 .9rem/
 .level-choice__options{display:flex;flex-wrap:wrap;align-items:start;gap:4px 24px}
 .level-choice__options details{min-width:0;max-width:70ch}
 .level-choice__options p{margin:0 0 8px}
-/* Lesson video: «Видео к уроку» is the heading; the film label under it is a small caption, not a second, larger heading. */
+/* Lesson video: "Lesson video" is the heading; the film label under it is a small caption, not a second, larger heading. */
 body[data-stage]:not(.route-page) .lesson-goal>.lesson-video .lesson-video__intro{color:var(--muted);font-size:.875rem;font-weight:500;line-height:1.4}
 
-/* Page end: «К учебному маршруту» on its own line, then back on the left and forward on the right. */
+/* Page end: "Back to the learning path" on its own line, then back on the left and forward on the right. */
 @media(min-width:761px){
   body[data-stage]:not(.route-page) .footer-nav{flex-wrap:wrap;row-gap:4px}
   body[data-stage]:not(.route-page) .footer-nav>a:first-child:not(#prev-stage){flex-basis:100%}
   body[data-stage]:not(.route-page) .footer-nav>#next-stage{margin-left:auto}
 }
-/* «Роли и ограничения» is a reference disclosure, not one more big card. */
+/* "Roles and limits" is a reference disclosure, not one more big card. */
 #guide-content>details.beginner-extra.card{padding:0}
 #guide-content>details.beginner-extra.card>summary{padding:12px 16px;font-size:1rem}
 
-/* A GitLab form mockup: one frame (the window), one «Учебный пример» label (in the caption), the width of a real form. */
+/* A GitLab form mockup: one frame (the window), one "Training example" label (in the caption), the width of a real form. */
 .step-list .step-mockup{max-width:40rem;border:0;border-radius:0;background:none}
 .step-list .step-mockup__frame{padding:0;background:none}
 .step-list .step-mockup figcaption{padding:8px 0 0}
@@ -126,7 +126,7 @@ body[data-stage]:not(.route-page) .lesson-goal>.lesson-video .lesson-video__intr
 .step-list .mode-b ol{display:grid;gap:7px;margin:10px 0 0;padding-left:1.35rem}
 .step-list .mode-b li{padding-left:3px;font-size:.9rem}
 
-/* A figure with «Назад / Далее»: the buttons look like the other step buttons and sit above the panels. */
+/* A figure with "Back / Next": the buttons look like the other step buttons and sit above the panels. */
 .step-copy .course-figure.is-enhanced[data-figure-stepper]>.stepper{grid-area:1/1;margin:0 0 12px}
 .step-copy .course-figure.is-enhanced[data-figure-stepper]>.course-figure__panel{grid-area:2/1}
 .step-copy .course-figure[data-figure-stepper]>p{margin:10px 0 0}
@@ -134,7 +134,7 @@ body[data-stage]:not(.route-page) .lesson-goal>.lesson-video .lesson-video__intr
 .step-copy .course-figure .stepper button{min-height:44px;padding:7px 14px;border:1px solid var(--green);border-radius:var(--course-radius-sm);background:var(--raised);color:var(--green);font-size:.9rem;font-weight:800}
 .step-copy .course-figure .stepper button:disabled{border-color:var(--line);color:var(--muted)}
 
-/* Paragraphs of «Зачем» after the first one: ordinary step text, plaques with air around them. */
+/* Paragraphs of "Why" after the first one: ordinary step text, plaques with air around them. */
 .step-why-more{margin:0 0 12px}
 .step-why-more>div{margin:10px 0 0;color:var(--ink);font-size:.94rem;line-height:1.6}
 .step-why-more .factory-claims{margin:16px 0}
@@ -210,5 +210,5 @@ html:not(.has-course-route) .course-route{position:static;margin:0 auto 16px;tra
   [data-stage="0a"] .course-figure--wide .course-figure__viewport>svg[viewBox^="0 0 1200 "]{width:1200px}
   [data-stage="0a"] .gitlab-workflow .course-figure__viewport>svg{min-width:0;width:min(100%,800px)}
 }
-/* Table cells: a link breaks between words, never inside a word («Требова|ния»). */
+/* Table cells: a link breaks between words, never inside a word. */
 td a,th a{overflow-wrap:break-word}

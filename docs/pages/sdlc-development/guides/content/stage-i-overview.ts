@@ -36,86 +36,86 @@ export type CourseOverview = {
 };
 
 export const overview: CourseOverview = {
-  title: 'Намерение и\u00a0план',
-  stageLabel: 'этап 1 PDLC',
+  title: 'Intent and plan',
+  stageLabel: 'PDLC stage 1',
   intro: [
-    'Этап «Намерение и\u00a0план» отделяет намерение от\u00a0реализации: сначала короткая запись: что за\u00a0проблема, какой эффект ждём, что не\u00a0трогаем, из\u00a0каких изменений состоит результат; затем проверка и\u00a0одно одобрение.',
-    'intent.md\u00a0— файл записи намерения: один короткий документ на\u00a0один запрос. Он лежит в\u00a0Git рядом с\u00a0кодом: Git\u00a0— система хранения версий, она помнит, кто и\u00a0когда менял документ и\u00a0какую версию приняли.',
-    'PDLC\u00a0— жизненный цикл продукта от\u00a0замысла до\u00a0наблюдения. Этап «Намерение и\u00a0план»\u00a0— первый: принятая запись намерения с\u00a0ревизией становится входом этапа «Анализ требований».',
+    'The “Intent and plan” stage separates intent from implementation: first a short record of the problem, the expected effect, what stays untouched, and the changes that make up the outcome; then a review and one approval.',
+    'intent.md is the intent record file: one short document per request. It lives in Git next to the code. Git is a version control system: it remembers who changed the document and when, and which version was accepted.',
+    'PDLC is the product lifecycle from idea to observation. The “Intent and plan” stage comes first: the accepted intent record, with its revision, becomes the input to the “Requirements Analysis” stage.',
   ],
   before: [
-    'Запрос приходит письмом с\u00a0готовым решением: «сделайте кнопку „Очистить“».',
-    'Эффект не\u00a0назван числом, границы неполные.',
-    'Через месяц начинается спор «мы это не\u00a0просили».',
+    'The request arrives by email with a ready-made solution: “add a ‘Clear’ button”.',
+    'The effect is not stated as a number, and the boundaries are incomplete.',
+    "A month later, the “we didn't ask for this” argument begins.",
   ],
   after: [
-    'intent.md в\u00a0Git: проблема словами пользователя.',
-    'Эффект с\u00a0числом и\u00a0сроком проверки: 42 обращения в\u00a0неделю сегодня (учебное значение, вымышлено), цель\u00a0— 25 обращений в\u00a0неделю (учебное значение, вымышлено).',
-    'Границы и\u00a0план изменений названы, одобрение одно\u00a0— владельца продукта.',
+    "intent.md in Git: the problem in the user's words.",
+    'An effect with a number and a review date: 42 requests a week today (a fictional training value), with a target of 25 requests a week (a fictional training value).',
+    'The boundaries and the change plan are stated; there is one approval, from the product owner.',
   ],
   steps: [
     {
-      name: 'Шаг 1 · Проблема и\u00a0эффект',
-      result: 'Проблема словами пользователя, эффект с\u00a0числом и\u00a0сроком проверки.',
-      roles: 'пишет владелец продукта · помогает аналитик',
+      name: 'Step 1 · Problem and impact',
+      result: 'The problem in the user’s words, and the effect with a number and a review date.',
+      roles: 'written by the product owner · the analyst helps',
     },
     {
-      name: 'Шаг 2 · Границы и\u00a0вопросы',
+      name: 'Step 2 · Scope and questions',
       result:
-        'Названы затронутые люди и\u00a0системы, исключения и\u00a0ограничения; у\u00a0каждого вопроса адресат, источник и\u00a0срок.',
-      roles: 'пишет владелец продукта · помогает аналитик',
+        'Affected people and systems, exclusions and constraints are named; every question has an addressee, a source and a due date.',
+      roles: 'written by the product owner · the analyst helps',
     },
     {
-      name: 'Шаг 3 · План изменений',
+      name: 'Step 3 · Change plan',
       result:
-        'Результат разложен на\u00a0изменения с\u00a0идентификаторами change-1…, названы риски с\u00a0запасным ходом.',
-      roles: 'пишет владелец продукта · помогает аналитик · проверяет комментариями техлид',
+        'The outcome is broken down into changes with the identifiers change-1…; risks with a fallback are named.',
+      roles: 'written by the product owner · the analyst helps · the tech lead reviews in comments',
     },
     {
-      name: 'Шаг 4 · Проверка и\u00a0одобрение',
+      name: 'Step 4 · Review and approval',
       result:
-        'Две проверки пройдены, одно одобрение записано, передача в\u00a0анализ содержит ревизию.',
-      roles: 'проверяют комментариями техлид и\u00a0аналитик · одобряет владелец продукта',
+        'Two reviews are complete, one approval is recorded, and the handoff to analysis contains the revision.',
+      roles: 'the tech lead and the analyst review in comments · the product owner approves',
     },
   ],
   required: [
-    'Зачем меняем процесс\u00a0— почему документы живут в\u00a0Git и\u00a0принимаются запросами на\u00a0слияние.',
-    'Markdown, Git и\u00a0GitLab: Markdown\u00a0— формат текста с\u00a0разметкой, Git хранит версии, GitLab ведёт ветки и\u00a0запросы на\u00a0слияние.',
+    'Why we are changing the process — why documents live in Git and are accepted through merge requests.',
+    'Markdown, Git and GitLab: Markdown is a text format with markup, Git stores versions, and GitLab manages branches and merge requests.',
   ],
   recommended: [
-    'SDD и\u00a0OpenSpec\u00a0— SDD (разработка от\u00a0спецификации) строит работу от\u00a0проверяемого документа к\u00a0коду, OpenSpec раскладывает требования отдельными изменениями.',
-    'Мета-репозиторий\u00a0— общая папка продукта: границы продукта, словарь терминов и\u00a0правила работы.',
+    'SDD and OpenSpec — SDD (Specification-Driven Development) builds the work from a verifiable document to code; OpenSpec splits requirements into separate changes.',
+    'Meta-repository — the shared product folder: product boundaries, a glossary and working rules.',
   ],
   levels: [
     {
-      name: 'Уровень 1 · Записано',
-      sign: 'Намерение записано одним intent.md: проблема без\u00a0готового решения, эффект с\u00a0числом или способом измерения, границы названы прямо. Пересказы в\u00a0чатах запись не\u00a0заменяют.',
+      name: 'Level 1 · Written down',
+      sign: 'The intent is written in one intent.md: a problem without a ready-made solution, an effect with a number or a way to measure it, and boundaries stated directly. Retelling it in chats does not replace the record.',
     },
     {
-      name: 'Уровень 2 · Проверяемо',
-      sign: 'У\u00a0каждой строки плана изменений есть результат, роль, зависимость и\u00a0признак готовности; у\u00a0каждого риска назван запасной ход; комментарии техлида и\u00a0аналитика закрыты, одобрение одно\u00a0— владельца продукта.',
+      name: 'Level 2 · Verifiable',
+      sign: 'Every line of the change plan has an outcome, a role, a dependency and a completion criterion; every risk has a fallback; the tech lead’s and analyst’s comments are resolved, and there is one approval — from the product owner.',
     },
     {
-      name: 'Уровень 3 · В репозитории с одобрением',
-      sign: 'Правка пришла через ветку и\u00a0запрос на\u00a0слияние, комментарии закрыты, одобрение одно\u00a0— владельца продукта; передача в\u00a0анализ записана с\u00a0ревизией. Пройти курс\u00a0— достичь этого уровня; эффект проверит этап «Наблюдение» после выпуска.',
+      name: 'Level 3 · In the repository with approval',
+      sign: 'The edit came through a branch and a merge request, the comments are resolved, and there is one approval — from the product owner; the handoff to analysis is recorded with a revision. Completing the course means reaching this level; the “Observation” stage checks the effect after release.',
     },
   ],
   roles: [
     {
-      term: 'Владелец продукта',
+      term: 'Product owner',
       explains:
-        'пишет и\u00a0одобряет запись намерения этапа 1: эффект и\u00a0границы знает тот, кто отвечает за\u00a0продукт; в\u00a0курсе анализа спецификацию одобряет та же\u00a0роль — владелец продукта; это другое решение на\u00a0другом этапе.',
+        'writes and approves the stage 1 intent record: the person responsible for the product knows the effect and the boundaries; in the analysis course the same role — the product owner — approves the specification; that is a different decision at a different stage.',
     },
   ],
   rolesNote:
-    'Запись намерения отвечает за\u00a0эффект и\u00a0границы, спецификация\u00a0— за\u00a0проверяемые требования.',
+    'The intent record covers the effect and the boundaries; the specification covers verifiable requirements.',
   boundary:
-    'В\u00a0рабочем процессе анализ получает запись передачи в\u00a0комментарии к\u00a0одобренному MR: ссылка, полный SHA, путь документа и\u00a0change-N. Принятую ревизию не\u00a0меняют. Учебный курс анализа\u00a0— самостоятельный пример: в\u00a0его подготовке составляют отдельный замысел по\u00a0короткому шаблону, а\u00a0не\u00a0продолжают вашу ветку. Прохождение примера не\u00a0означает выполнение переданного change-N; порядок передачи описан в\u00a0шаге 4 курса намерения.',
+    'In real work, analysis receives a handoff record in a comment on the approved MR: a link, the full SHA, the document path and change-N. The accepted revision is not changed. The analysis course is a separate example: its preparation writes a separate intent from a short template instead of continuing your branch. Completing the example does not mean the handed-over change-N is done; step 4 of the intent course describes the handoff.',
   links: [
-    { label: 'Шаг 1 · Проблема и\u00a0эффект', href: 'i1-effect.html' },
-    { label: 'Шаг 2 · Границы и\u00a0вопросы', href: 'i2-bounds.html' },
-    { label: 'Шаг 3 · План изменений', href: 'i3-plan.html' },
-    { label: 'Шаг 4 · Проверка и\u00a0одобрение', href: 'i4-accept.html' },
-    { label: 'Карта курса анализа', href: 'index.html' },
+    { label: 'Step 1 · Problem and impact', href: 'i1-effect.html' },
+    { label: 'Step 2 · Scope and questions', href: 'i2-bounds.html' },
+    { label: 'Step 3 · Change plan', href: 'i3-plan.html' },
+    { label: 'Step 4 · Review and approval', href: 'i4-accept.html' },
+    { label: 'Analysis course map', href: 'index.html' },
   ],
 };

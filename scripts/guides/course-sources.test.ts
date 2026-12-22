@@ -1,3 +1,5 @@
+import '../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -27,9 +29,10 @@ const learnerTexts = async (): Promise<[name: string, text: string][]> => [
   ['guides/index.html', await readPageSource('guides/index.html')],
 ];
 
+/** The keys of the catalogs are the English source, so both sides of each pair are checked. */
 const catalogTexts = async (): Promise<[name: string, text: string][]> => {
   const files: [string, string][] = [];
-  for (const locale of ['en', 'he']) {
+  for (const locale of ['ru', 'he']) {
     const directory = join(ROOT, 'data/i18n', locale);
     for (const name of await readdir(directory)) {
       if (name.endsWith('.json'))

@@ -4,7 +4,6 @@ import {
   localizeHebrewText,
   type TranslationDictionary,
 } from './core.ts';
-import { englishDynamicText } from './dynamic-text.ts';
 
 const PROTECTED_ELEMENTS = new Set(['code', 'pre', 'script', 'style', 'textarea']);
 const TRANSLATABLE_ATTRIBUTES = [
@@ -25,15 +24,9 @@ type TranslationState = {
 };
 type DynamicTextTranslator = (value: string) => string | undefined;
 export type RuntimeTranslationOptions = {
-  locale?: string;
+  locale: string;
   translateDynamicText?: DynamicTextTranslator;
 };
-declare global {
-  interface Window {
-    courseEnglishDictionary?: TranslationDictionary;
-  }
-}
-
 /**
  * Translate a marked prompt or template as one block. Page enhancements may split its text
  * into several nodes (for example, a span around `--`), so per-node lookup cannot find it.
@@ -164,38 +157,30 @@ const translateNode = (
 
 /** Translate browser-rendered labels and keep later interactive UI in the selected language. */
 export const installRuntimeTranslation = (
-  dictionary?: TranslationDictionary,
-  root: ParentNode = document,
-  options: RuntimeTranslationOptions = {},
+  dictionary: TranslationDictionary,
+  root: ParentNode,
+  options: RuntimeTranslationOptions,
 ): MutationObserver | undefined => {
-  const documentLocale =
-    root instanceof Document ? root.documentElement.lang : root.ownerDocument?.documentElement.lang;
-  const locale = options.locale ?? documentLocale ?? 'en';
-  const translations =
-    dictionary ?? (locale === 'en' ? (window.courseEnglishDictionary ?? {}) : {});
-  if (documentLocale === 'ru' || locale === 'ru' || Object.keys(translations).length === 0)
-    return undefined;
+  if (Object.keys(dictionary).length === 0) return undefined;
   const target = root instanceof Document ? root.documentElement : root;
-  const dynamicText =
-    options.translateDynamicText ??
-    (locale === 'en' ? (value: string) => englishDynamicText(value, translations) : undefined);
+  const { locale, translateDynamicText } = options;
   const state: TranslationState = {
     text: new WeakMap(),
     literals: new WeakMap(),
     attributes: new WeakMap(),
     locale,
-    ...(dynamicText ? { translateDynamicText: dynamicText } : {}),
+    ...(translateDynamicText ? { translateDynamicText } : {}),
   };
-  translateNode(target, translations, state);
+  translateNode(target, dictionary, state);
   const observer = new MutationObserver((records) => {
     for (const record of records) {
       if (record.type === 'characterData' && record.target instanceof Text)
-        translateTextNode(record.target, translations, state);
-      for (const node of record.addedNodes) translateNode(node, translations, state);
+        translateTextNode(record.target, dictionary, state);
+      for (const node of record.addedNodes) translateNode(node, dictionary, state);
       if (record.type === 'attributes' && record.target instanceof Element) {
         if (record.attributeName === 'data-i18n-pre' || record.attributeName === 'data-i18n-inline')
-          translateNode(record.target, translations, state);
-        else translateElementAttributes(record.target, translations, state);
+          translateNode(record.target, dictionary, state);
+        else translateElementAttributes(record.target, dictionary, state);
       }
     }
   });

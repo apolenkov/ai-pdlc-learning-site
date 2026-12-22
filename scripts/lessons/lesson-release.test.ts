@@ -1,3 +1,5 @@
+import '../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
@@ -18,11 +20,7 @@ import * as lessonTest from './lesson-test-support.ts';
 
 const RELEASE = 'release';
 const routeNumbers = courseNames.route.map((step) => [step.id, step.number]);
-const dictionaries = lessonTest.lessonDictionaries('guides/r1-release.html', [
-  'guides-r1-release-01',
-  'guides-r1-release-02',
-  'guides-r1-release-03',
-]);
+const dictionaries = lessonTest.lessonDictionaries('guides/r1-release.html');
 
 const blockMarkers = {
   en: [
@@ -103,16 +101,19 @@ await test('the lesson has exactly five parts: goal, example, task, self-check, 
 
 await test('the five parts are present in Russian, English and Hebrew; the unnumbered lesson is labelled by the Testing and release group', async () => {
   const html = await lessonTest.renderLessonGuide(RELEASE);
+  const english = await lessonTest.renderEnglishLesson(RELEASE);
   assert.equal(
-    lessonTest.lessonRouteLabel({ number: '', group: 'check', title: 'Решение о выпуске' }, 'en'),
+    await lessonTest.englishRouteLabel(RELEASE),
     'Testing and release · Release decision',
   );
   assert.equal(
-    lessonTest.findLessonTranslation('Проверка и выпуск · Решение о выпуске', dictionaries.en),
-    'Testing and release · Release decision',
+    lessonTest
+      .findLessonTranslation('Testing and release · Release decision', dictionaries.ru)
+      ?.replaceAll('\u00a0', ' '),
+    'Проверка и выпуск · Решение о выпуске',
   );
   assert.equal(
-    lessonTest.findLessonTranslation('Проверка и выпуск · Решение о выпуске', dictionaries.he),
+    lessonTest.findLessonTranslation('Testing and release · Release decision', dictionaries.he),
     'בדיקות ושחרור · החלטת שחרור',
   );
   const expectedHeadings = {
@@ -122,7 +123,7 @@ await test('the five parts are present in Russian, English and Hebrew; the unnum
   } as const;
   lessonTest.assertLessonHeading(html, expectedHeadings.ru, 'ru heading');
   for (const locale of ['en', 'he'] as const) {
-    const localized = lessonTest.translateLessonHtml(html, locale, dictionaries);
+    const localized = lessonTest.translateLessonHtml(english, locale, dictionaries);
     lessonTest.assertLessonHeading(localized, expectedHeadings[locale], `${locale}: heading`);
     lessonTest.assertLocalizedLessonFrame(localized, locale, releaseFile);
     assert.doesNotMatch(
@@ -135,6 +136,7 @@ await test('the five parts are present in Russian, English and Hebrew; the unnum
 
 await test('English and Hebrew examples and templates keep line breaks, task question and record fields', async () => {
   const html = await lessonTest.renderLessonGuide(RELEASE);
+  const english = await lessonTest.renderEnglishLesson(RELEASE);
   const ru = lessonTest.fullPreBlocks(html);
   assert.equal(ru.length, 2, 'the example and template full blocks are rendered');
   assert.equal(ru[0]!.split('\n').length, 16);
@@ -148,7 +150,7 @@ await test('English and Hebrew examples and templates keep line breaks, task que
   assert.ok(ru[0]!.includes(learningEnvironment));
   assert.ok(ru[1]!.includes(learningEnvironment));
   for (const locale of ['en', 'he'] as const) {
-    const localized = lessonTest.translateLessonHtml(html, locale, dictionaries);
+    const localized = lessonTest.translateLessonHtml(english, locale, dictionaries);
     assert.doesNotMatch(localized, /[«»]/u, `${locale}: no Russian quotation marks`);
     const blocks = lessonTest.fullPreBlocks(localized);
     assertPreBlockLineStructure(ru, blocks, locale);
@@ -205,8 +207,8 @@ await test('English and Hebrew examples and templates keep line breaks, task que
 });
 
 await test('Hebrew diagram labels keep Hebrew first, formatted numbers and full SHA, and prepositions stay attached', async () => {
-  const html = await lessonTest.renderLessonGuide(RELEASE);
-  const localized = lessonTest.translateLessonHtml(html, 'he', dictionaries);
+  const english = await lessonTest.renderEnglishLesson(RELEASE);
+  const localized = lessonTest.translateLessonHtml(english, 'he', dictionaries);
   const figure = lessonTest.hebrewLessonFigure(localized);
   lessonTest.assertHebrewFigureLabels(figure);
   assert.ok(figure.includes('דוגמה: מבדיקות להחלטת שחרור'), 'Hebrew figure caption is translated');
@@ -255,22 +257,30 @@ await test('the stage 06 maturity map points Practice to the new lesson and the 
     page,
     /stage-maturity__note|guides\/(?:s3-openspec|d1-delivery|p4-metarepository)\.html/u,
   );
-  assert.ok(
-    lessonTest.hasEnglishLessonTranslation('Практика: решение о выпуске →', ['shared-maturity-02']),
+  assert.equal(
+    lessonTest.russianLessonText('Practice: release decision →', 'shared'),
+    'Практика: решение о выпуске →',
   );
   assert.ok(
     lessonTest.hasHebrewLessonTranslation(
-      'Практика: решение о выпуске →',
+      'Practice: release decision →',
       'release-maturity-map.html',
     ),
   );
-  for (const phrase of [
-    'Команда записывает решение продолжить выпуск или остановить его и вернуться к предыдущей версии, указывая наблюдаемые причины и ответственного.',
-    'Свяжите отклонения с решением продолжить выпуск или остановиться и вернуться к предыдущей версии.',
-  ]) {
-    assert.ok(
-      lessonTest.hasEnglishLessonTranslation(phrase, ['shared-maturity-02']),
-      `English maturity map translates: ${phrase}`,
+  for (const [phrase, russian] of [
+    [
+      'The team records the decision to continue the release or stop it and go back to the previous version, stating the observed reasons and the person responsible.',
+      'Команда записывает решение продолжить выпуск или остановить его и вернуться к предыдущей версии, указывая наблюдаемые причины и ответственного.',
+    ],
+    [
+      'Link deviations to the decision to continue the release or stop and go back to the previous version.',
+      'Свяжите отклонения с решением продолжить выпуск или остановиться и вернуться к предыдущей версии.',
+    ],
+  ] as const) {
+    assert.equal(
+      lessonTest.russianLessonText(phrase, 'release-maturity-map'),
+      russian,
+      `Russian maturity map translates: ${phrase}`,
     );
     assert.ok(
       lessonTest.hasHebrewLessonTranslation(phrase, 'release-maturity-map.html'),

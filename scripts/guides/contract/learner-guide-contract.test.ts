@@ -1,3 +1,5 @@
+import '../../i18n/edition/russian.ts';
+
 import { guideContent } from '../guide-content.ts';
 import { type LearnerGuides } from './learner-guide-contract.ts';
 import assert from 'node:assert/strict';

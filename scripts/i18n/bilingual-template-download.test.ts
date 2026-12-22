@@ -12,7 +12,7 @@ import { lintIntent } from '../../standards/sdlc-analysis-standard/tools/intent-
 const guideRoot = resolve(process.cwd(), 'docs/pages/sdlc-development/guides');
 const sortedMarkdownParts = async (directory: string): Promise<string[]> =>
   (await readdir(resolve(guideRoot, directory)))
-    .filter((name) => name.endsWith('.md'))
+    .filter((name) => name.endsWith('.md') && !name.endsWith('.ru.md'))
     .sort()
     .map((name) => resolve(guideRoot, directory, name));
 const metarepositoryTemplateLiterals = (value: string): { tokens: string[]; product: string } => {
@@ -28,8 +28,8 @@ const metarepositoryTemplateLiterals = (value: string): { tokens: string[]; prod
 await test('the authored analysis template translates its downloadable pre while preserving its literals', async () => {
   const templatePath = 'examples/credit-calculator-intents/intent-template';
   const [russian, english] = await Promise.all([
+    readFile(resolve(guideRoot, templatePath + '.ru.md'), 'utf8'),
     readFile(resolve(guideRoot, templatePath + '.md'), 'utf8'),
-    readFile(resolve(guideRoot, templatePath + '.en.md'), 'utf8'),
   ]);
   const russianPre = extractMarkdownLiteralRuns(russian).filter((node) => node.tag === 'pre');
   const englishPre = extractMarkdownLiteralRuns(english).filter((node) => node.tag === 'pre');
@@ -70,7 +70,7 @@ await test('built English downloads serve translated analysis and metarepository
     'utf8',
   );
   const authored = await readFile(
-    resolve(guideRoot, 'examples/credit-calculator-intents/intent-template.en.md'),
+    resolve(guideRoot, 'examples/credit-calculator-intents/intent-template.md'),
     'utf8',
   );
   assert.equal(
@@ -88,8 +88,8 @@ await test('built English downloads serve translated analysis and metarepository
     'utf8',
   );
   const expectedMetarepository = [
-    readFile(resolve(guideRoot, 'metarepository.en.md'), 'utf8'),
-    ...(await sortedMarkdownParts('metarepository-en')).map((path) => readFile(path, 'utf8')),
+    readFile(resolve(guideRoot, 'metarepository.md'), 'utf8'),
+    ...(await sortedMarkdownParts('metarepository')).map((path) => readFile(path, 'utf8')),
   ];
   assert.equal(metarepositoryDownload, (await Promise.all(expectedMetarepository)).join(''));
   const metarepositoryTemplate = extractMarkdownLiteralRuns(metarepositoryDownload).find(
@@ -102,8 +102,8 @@ await test('built English downloads serve translated analysis and metarepository
 
 await test('the metarepository task-contract template translates only its numbered learner prompt', async () => {
   const [russian, english] = await Promise.all([
+    readFile(resolve(guideRoot, 'metarepository/01-steps.ru.md'), 'utf8'),
     readFile(resolve(guideRoot, 'metarepository/01-steps.md'), 'utf8'),
-    readFile(resolve(guideRoot, 'metarepository-en/01-steps.md'), 'utf8'),
   ]);
   const russianPre = extractMarkdownLiteralRuns(russian).filter((node) => node.tag === 'pre');
   const englishPre = extractMarkdownLiteralRuns(english).filter((node) => node.tag === 'pre');
@@ -147,7 +147,7 @@ await test('the metarepository task-contract template translates only its number
 
 await test('a filled English analysis template passes intent-lint in analysis mode', async () => {
   const authored = await readFile(
-    resolve(guideRoot, 'examples/credit-calculator-intents/intent-template.en.md'),
+    resolve(guideRoot, 'examples/credit-calculator-intents/intent-template.md'),
     'utf8',
   );
   const template = extractMarkdownLiteralRuns(authored).find((node) => node.tag === 'pre');

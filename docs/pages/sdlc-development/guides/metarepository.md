@@ -1,138 +1,138 @@
-# Мета-репозиторий продукта
+# Product Metarepository
 
-Метарепозиторий помогает человеку и агенту начать задачу с нужным контекстом: выбрать продукт, найти действующие требования, проверить исходные версии кода и понять условия приёмки. Требования и изменения хранит общий Store (хранилище требований), а код, проверки и выпуск остаются в репозиториях кода.
+A metarepository gives people and agents the context they need to start a task: identify the product, find current requirements, check the source versions of its code, and understand acceptance conditions. A shared Store holds requirements and changes. Code, checks, and releases remain in the code repositories.
 
-**Поправка к ролику.** Кадр настройки навыков снят на прежней версии OpenSpec. Для учебного OpenSpec 2.3.0 выполните эту команду в корне репозитория кода:
+**Video correction.** The skill setup scene was recorded with an earlier version of OpenSpec. In the course version (2.3.0), run this command from the root of the code repository:
 
 ```sh
 openspec init --tools claude,codex --scope project
 ```
 
-Учебный пример: продукт <code class="meta-token">a</code>, два репозитория кода (<code class="meta-token">web</code> и <code class="meta-token">api</code>) и общий Store <code class="meta-token">product-specs</code>. Репозитории кода ссылаются на Store указателем и своих specs/ и changes/ не хранят (в OpenSpec это режим store-only). Метарепозиторий и Store — два разных Git-репозитория. Имена <code class="meta-token">meta-repo</code>, <code class="meta-token">a</code>, <code class="meta-token">web</code>, <code class="meta-token">api</code>, <code class="meta-token">product-specs</code> и <code class="meta-token">EXP-001</code> условные; замените их реальными.
+Learning example: product <code class="meta-token">a</code>, two code repositories (<code class="meta-token">web</code> and <code class="meta-token">api</code>) and a shared Store <code class="meta-token">product-specs</code>. The code repositories point to the Store and do not keep their own specs/ or changes/ directories. In OpenSpec, this is store-only mode. The metarepository and Store are two separate Git repositories. The names <code class="meta-token">meta-repo</code>, <code class="meta-token">a</code>, <code class="meta-token">web</code>, <code class="meta-token">api</code>, <code class="meta-token">product-specs</code> and <code class="meta-token">EXP-001</code> are placeholders. Replace them with real names.
 
-Store — механизм OpenSpec для требований, общих для нескольких репозиториев кода. Остальное — рабочая договорённость команды: контекст и ссылки — в метарепозитории, общие требования — в Store, закреплённые версии сервисов — в карточке продукта (см. [«Как работает команда продукта»](s4-team.html)).
+Store is an OpenSpec mechanism for requirements shared across code repositories. The rest is a team working agreement: keep context and links in the metarepository, shared requirements in Store, and pinned service versions in the product record (see [“How the product team works”](s4-team.html)).
 
-**Что вы получите.** Найдёте свой продукт, источник требований и решений, проверенную версию кода каждого сервиса и свяжете запросы изменения: требования — до кода, архив — после.
+**What you will learn.** You will locate your product, its source of requirements and decisions, and the verified code version for each service. You will link the change requests in order: requirements first, code next, and archive last.
 
-**Перед началом.** Пройдите подготовку [Markdown и Git](p2-git.html) и [SDD и OpenSpec](p3-sdd.html). Нужны ссылка на задачу, адреса метарепозитория, Store и репозиториев кода и доступ к ним. Общедоступного рабочего <code class="meta-token">meta-repo</code> в примере нет; адрес и права уточните у организатора.
+**Before you start.** Complete the preparation guides [Markdown and Git](p2-git.html) and [SDD and OpenSpec](p3-sdd.html). You will need a task link, the addresses of the metarepository, Store, and code repositories, and access to them. The example does not provide a public working <code class="meta-token">meta-repo</code> . Ask the organizer for its address and access.
 
-## Пять понятий {#purpose}
+## Five concepts {#purpose}
 
-**Продукт** — бизнес-объект: пользователи, задачи и границы. Продукт <code class="meta-token">a</code> включает компоненты <code class="meta-token">web</code> и <code class="meta-token">api</code>; он не равен ни одному репозиторию.
+**Product** — a business entity defined by its users, tasks, and boundaries. A product <code class="meta-token">a</code> includes components <code class="meta-token">web</code> and <code class="meta-token">api</code>; it is not the same as any single repository.
 
-**Репозиторий кода** — Git-репозиторий исходников одного компонента: ветки, тесты, CI, свои правила и запросы на слияние. У <code class="meta-token">web</code> и <code class="meta-token">api</code> они разные, поэтому проверять, сливать и подтверждать выпуск нужно по отдельности. Монорепозиторий объединяет несколько компонентов в одном Git-репозитории; метарепозиторий может ссылаться и на него.
+**Code repository** — a Git repository for one component's source code, branches, tests, CI, rules, and merge requests. The <code class="meta-token">web</code> and <code class="meta-token">api</code> repositories are separate, so review, merge, and release approval happen independently. A monorepository combines multiple components in one Git repository. A metarepository can point to that repository too.
 
-**Метарепозиторий** — общий контекст, правила работы и ссылки между артефактами. Отвечает на вопросы «что меняем», «на основании чего» и «где результат», но не хранит вторые копии требований и исходников.
+**Meta-repository** — shared context, working rules, and links between artifacts. It answers what is changing, why, and where the result lives, without keeping duplicate requirements or source code.
 
-**Store** — отдельный от метарепозитория репозиторий с общими спецификациями и изменениями для нескольких репозиториев кода. По договорённости курса его имя — `<продукт>-specs`. В примере <code class="meta-token">product-specs</code> — один источник требований для <code class="meta-token">web</code> и <code class="meta-token">api</code>.
+**Store** — a repository separate from the metarepository, holding specifications and changes shared by multiple code repositories. In this course, its name follows the convention `<продукт>-specs`. In the example <code class="meta-token">product-specs</code> is the single source of requirements for <code class="meta-token">web</code> and <code class="meta-token">api</code>.
 
-**Рабочее пространство** — локальная среда исполнителя: каталоги, инструменты и настройки. Может включать метарепозиторий, Store и рабочие копии репозиториев кода; открытые рядом каталоги сами не синхронизируются и прав агенту не дают. В OpenSpec для такой связки есть workset — см. ниже.
+**Workspace** — a contributor's local environment of directories, tools, and settings. It can contain the metarepository, Store, and code repository checkouts. Merely opening directories side by side does not synchronize them or grant an agent access. OpenSpec provides a workset for this arrangement, described below.
 
-## Как связаны продукт, репозитории кода и Store {#map}
+## How the product, code repositories, and Store fit together {#map}
 
-<figure class="meta-diagram" aria-label="Метарепозиторий продукта a, два репозитория кода и общий Store требований">
+<figure class="meta-diagram" aria-label="The product metarepository, two code repositories, and a shared requirements Store">
   <div class="meta-root">
     <h3 class="meta-token">meta-repo</h3>
-    <p>Контекст продукта <code class="meta-token">a</code>, правила и ссылки: README.md, AGENTS.md, CONTEXT.md, product.yaml, services.lock.yaml.</p>
+    <p>Product context <code class="meta-token">a</code>, rules, and links: README.md, AGENTS.md, CONTEXT.md, product.yaml, services.lock.yaml.</p>
   </div>
   <div class="meta-branches">
     <article class="meta-branch">
-      <div class="meta-scope"><h3>Продукт <code class="meta-token">a</code></h3><p>Компоненты <code class="meta-token">web</code> и <code class="meta-token">api</code>.</p></div>
-      <p class="meta-link">Контекст и критерии — из метарепозитория; код и выпуск — в репозиториях кода.</p>
-      <div class="meta-repo"><h3>Репозитории кода</h3><p><code class="meta-token">web</code> и <code class="meta-token">api</code>: у каждого свой SHA, MR и проверки.</p></div>
+      <div class="meta-scope"><h3>Product <code class="meta-token">a</code></h3><p>Components <code class="meta-token">web</code> and <code class="meta-token">api</code>.</p></div>
+      <p class="meta-link">Context and criteria come from the metarepository. Code and releases live in the code repositories.</p>
+      <div class="meta-repo"><h3>Code repositories</h3><p><code class="meta-token">web</code> and <code class="meta-token">api</code>: each has its own SHA, MR, and checks.</p></div>
     </article>
     <article class="meta-branch">
-      <div class="meta-scope"><h3>Store <code class="meta-token">product-specs</code></h3><p>Отдельный Git-репозиторий: openspec/specs и openspec/changes.</p></div>
-      <p class="meta-link">В <code>openspec/config.yaml</code> каждого репозитория кода — указатель на этот Store.</p>
-      <div class="meta-repo"><h3>Один источник требований</h3><p><code class="meta-token">web</code> и <code class="meta-token">api</code> читают одни specs; второй копии нет.</p></div>
+      <div class="meta-scope"><h3>Store <code class="meta-token">product-specs</code></h3><p>A separate Git repository: openspec/specs and openspec/changes.</p></div>
+      <p class="meta-link">In <code>openspec/config.yaml</code> of each code repository, a pointer refers to this Store.</p>
+      <div class="meta-repo"><h3>One source of requirements</h3><p><code class="meta-token">web</code> and <code class="meta-token">api</code> read the same specs. There is no second copy.</p></div>
     </article>
   </div>
-  <figcaption>Один продукт, два репозитория кода и один Store. Метарепозиторий даёт контекст и ссылки. OpenSpec сам не делает clone, pull и push.</figcaption>
+  <figcaption>One product, two code repositories, and one Store. The metarepository provides context and links. OpenSpec does not run clone, pull, or push for you.</figcaption>
 </figure>
 
-Связи показывают передачу контекста и прослеживаемость: у <code class="meta-token">web</code> и <code class="meta-token">api</code> свои ревизии, MR и evidence.
+The links show context handoffs and traceability. The <code class="meta-token">web</code> and <code class="meta-token">api</code> each have their own revisions, MR, and evidence.
 
-## Store: конфигурация и подключение {#store}
+## Store setup and connection {#store}
 
-Store нужен, когда требования общие для нескольких репозиториев кода. С одним репозиторием кода он не нужен: достаточно папки `openspec/` в самом репозитории — так OpenSpec работает по умолчанию.
+Use Store when requirements are shared across multiple code repositories. With a single code repository, it is unnecessary. The `openspec/` directory in the repository is enough. That is OpenSpec's default mode.
 
-По договорённости курса Store создают один на продукт и один раз. В репозитории кода остаётся одна строка `store:`, а на каждой машине Store регистрируют один раз.
+By course convention, create one Store per product. Each code repository keeps one `store:` line, and each machine registers the Store once.
 
-**Создайте Store — это делает один человек.** Store создают вне другого Git-репозитория: внутри него `openspec store setup` остановится с ошибкой `Store setup path is inside another Git repository`. В терминале:
+**Create the Store once. One person does this.** Create Store outside any other Git repository. Inside another repository, `openspec store setup` stops with this error `Store setup path is inside another Git repository`. In the terminal:
 
 ```sh
 openspec store setup product-specs --path ~/openspec/product-specs
 ```
 
-Увидите: вопрос `Create this store?` — нажмите Enter; затем `Store ready: product-specs`, `OpenSpec root: ready`, `Registry: registered`.
+You will see the prompt `Create this store?` — press Enter, then expect `Store ready: product-specs`, `OpenSpec root: ready`, `Registry: registered`.
 
-**Отправьте Store в GitLab.** В GitLab: создайте пустой проект `product-specs` без README и скопируйте адрес Clone with SSH. В терминале: подключите этот адрес:
+**Push the Store to GitLab.** In GitLab, create an empty project `product-specs` without a README and copy its Clone with SSH address. In a terminal, add that address as the remote:
 
 ```sh
 git -C ~/openspec/product-specs remote add origin <адрес>
 ```
 
-Затем отправьте первый коммит:
+Then push the first commit:
 
 ```sh
 git -C ~/openspec/product-specs push -u origin HEAD
 ```
 
-**Подключите Store на другой машине.** В GitLab: откройте `product-specs` → Code → Clone with SSH и скопируйте адрес. В терминале: клонируйте store:
+**Connect the Store on another machine.** In GitLab, open `product-specs` → Code → Clone with SSH and copy the address. In a terminal, clone the Store:
 
 ```sh
 git clone <адрес> ~/openspec/product-specs
 ```
 
-Зарегистрируйте клон:
+Register the checkout:
 
 ```sh
 openspec store register ~/openspec/product-specs
 ```
 
-Увидите: `Store registered: product-specs`, `Registry: registered`.
+You will see: `Store registered: product-specs`, `Registry: registered`.
 
-**Свяжите репозиторий кода.** Из корня репозитория кода создайте каталог конфигурации:
+**Connect the code repository.** From the root of the code repository, create the configuration directory:
 
 ```sh
 mkdir -p openspec
 ```
 
-Запишите строку store:
+Add the store: line:
 
 ```sh
 printf 'store: product-specs\n' > openspec/config.yaml
 ```
 
-Организатор один раз устанавливает навыки для всех инструментов команды. Для Claude Code и Codex выполните в корне каждого репозитория кода:
+The organizer installs skills for the team's tools once. For Claude Code and Codex, run this from the root of each code repository:
 
 ```sh
 openspec init --tools claude,codex --scope project
 ```
 
-Проверьте строку `Config: openspec/config.yaml (exists)`. Флаг `--scope project` сохраняет навыки в рабочей копии. Без него на новой установке навыки попадут в домашнюю папку.
+Check the line `Config: openspec/config.yaml (exists)`. The flag `--scope project` keeps the skills in the checkout. Without it, a new installation places them in the home directory.
 
-1. Откройте MR в репозиторий кода с `openspec/config.yaml`, каталогом `.agents/skills/` и содержимым `.claude/skills/`. Там CLI создаёт ссылки на навыки, а если ссылки запрещены, копии. Проверьте, что `SKILL.md` каждого навыка открывается.
-2. После клонирования коллеги регистрируют Store на своих компьютерах. Навыки они получают из Git.
-3. Перед обновлением выполните `openspec update --dry-run`. Набор навыков задаёт профиль на вашей машине. Сверьте с командой, какие проектные навыки CLI добавит, обновит и удалит. Обновление проектного набора сохраняет глобальные навыки. Если в плане есть заметка `Legacy OpenSpec artifacts were found`, посмотрите и план очистки: `openspec update --dry-run --force`.
-4. Если список соответствует плану, выполните `openspec update`, проверьте изменения в Git и откройте отдельный MR. Если CLI спросит, где хранить навыки, выберите `Keep in this project`. При таком выборе включите в MR `openspec/config.yaml` с записью `skillsScope: project`. Если CLI предложит перенос или удаление файлов вне списка, сначала сверьте их с командой.
-5. Если после `Kept` CLI перечислил команды `/opsx` версии 1.x внутри репозитория, они отличаются от сгенерированных и могут содержать правки команды. Перенесите нужные инструкции в навык и только потом удалите эти файлы в том же MR. Файлы, о которых CLI пишет `in your home folder`, в MR не входят: перед удалением проверьте, не нужны ли они в других проектах.
+1. Open an MR in the code repository with `openspec/config.yaml`, the directory `.agents/skills/` and the contents of `.claude/skills/`. The CLI creates links to the skills there, or copies them if links are disabled. Check that the `SKILL.md` file of each skill opens.
+2. After cloning, colleagues register the Store on their computers. They get the skills from Git.
+3. Before updating, run `openspec update --dry-run`. The skill set is determined by your machine's profile. Review with the team which project skills the CLI will add, update, and remove. Updating project skills leaves global skills as they are. If the plan includes the note `Legacy OpenSpec artifacts were found`, review the cleanup plan too: `openspec update --dry-run --force`.
+4. If the list matches the plan, run `openspec update`, inspect the changes in Git, and open a separate MR. If the CLI asks where to keep the skills, choose `Keep in this project`. If you make this choice, include in the MR `openspec/config.yaml` with `skillsScope: project`. If the CLI proposes moving or deleting files outside the list, check with the team first.
+5. If, after `Kept` the CLI lists `/opsx` version 1.x commands inside the repository, they differ from the generated files and may contain team changes. Move any needed instructions into a skill before deleting these files in the same MR. Files the CLI describes as `in your home folder`, are not part of the MR. Before deleting them, check whether other projects need them.
 
-**Создайте первое изменение из репозитория кода.** Строка `store:` направляет команду в store:
+**Create the first change from the code repository.** The `store:` line directs the command to the Store:
 
 ```sh
 openspec new change exp-001-export
 ```
 
-Увидите: `Using OpenSpec root: product-specs (…)` и `Created change 'exp-001-export' at …/product-specs/openspec/changes/exp-001-export/`.
+You will see: `Using OpenSpec root: product-specs (…)` and `Created change 'exp-001-export' at …/product-specs/openspec/changes/exp-001-export/`.
 
-**Отправьте изменение в Store.** Пока вы его не закоммитили и не отправили, оно лежит только в вашем клоне, и коллеги его не увидят. Закоммитьте изменение в отдельной ветке Store и отправьте её на сервер. В шаге 5 откройте из этой ветки MR с требованиями. В терминале: создайте ветку:
+**Push the change to the Store.** Until you commit and push the change, it exists only in your checkout and colleagues cannot see it. Commit the change on a separate Store branch and push it to the server. In step 5, open an MR for the requirements from this branch. In a terminal, create the branch:
 
 ```sh
 git -C ~/openspec/product-specs switch -c change/exp-001-export
 ```
 
-Добавьте изменение в коммит:
+Add the change to a commit:
 
 ```sh
 git -C ~/openspec/product-specs add openspec/changes/exp-001-export
@@ -142,29 +142,29 @@ git -C ~/openspec/product-specs add openspec/changes/exp-001-export
 git -C ~/openspec/product-specs commit -m "feat: exp-001 export"
 ```
 
-Отправьте ветку:
+Push the branch:
 
 ```sh
 git -C ~/openspec/product-specs push -u origin change/exp-001-export
 ```
 
-В GitLab: создайте MR из этой ветки в `main` Store.
+In GitLab, open an MR from this branch into `main` Store.
 
-**Проверьте store:**
+**Check the Store:**
 
 ```sh
 openspec store doctor product-specs
 ```
 
-Увидите: `OpenSpec root: ok`, `Metadata: ok`, `Issues: none`.
+You will see: `OpenSpec root: ok`, `Metadata: ok`, `Issues: none`.
 
-**Два предупреждения.** Сначала строка `store:`, потом `openspec init`: иначе init создаст свои `specs/` и `changes/`, и OpenSpec напишет `…declares store 'product-specs', but this directory is a real OpenSpec root; the declaration is ignored.`
+**Two cautions.** Add the `store:` line before running `openspec init`: otherwise, init will create its own `specs/` and `changes/`, and OpenSpec will report `…declares store 'product-specs', but this directory is a real OpenSpec root; the declaration is ignored.`
 
-Одно имя Store — одна папка на машине: второй клон или worktree Store под тем же id не регистрируется (`already registered … One checkout per store id`). Поэтому ветки Store — требований и архива — переключаются в этом единственном клоне по очереди, а репозитории кода на вашей машине читают ту ветку, которая открыта сейчас.
+Use one checkout directory per Store on each machine. A second Store clone or worktree with the same ID cannot be registered (`already registered … One checkout per store id`). Switch between the requirements and archive branches in that one checkout. Code repositories on your machine read whichever Store branch is currently checked out.
 
-Store в OpenSpec — бета: команды и форматы могут меняться между версиями. Сам OpenSpec не скачивает и не отправляет store: перед работой — `git pull`, после — commit и `git push`.
+OpenSpec Store support is in beta, so commands and formats may change between versions. OpenSpec does not fetch or push the Store itself. Before work, run `git pull`, then commit and `git push`.
 
-Store и репозиторий кода можно открыть в одном окне VS Code или Cursor командами `openspec workset create` и `openspec workset open`. Workset — это рабочее пространство в терминах OpenSpec, тоже бета; открытие в Claude Code и Codex сейчас отключено.
+You can open the Store and code repository in one VS Code or Cursor window with `openspec workset create` and `openspec workset open`. A workset is OpenSpec's term for this workspace and is also in beta. Opening worksets in Claude Code and Codex is currently disabled.
 
-Порядок выбора корня OpenSpec: явный `--store`, затем собственные `specs`/`changes` репозитория, затем строка `store:`, затем машинный `defaultStore`.
+OpenSpec selects its root in this order: an explicit `--store`, then the repository's own `specs`/`changes` repository, then the `store:` line, then the machine's `defaultStore`.
 

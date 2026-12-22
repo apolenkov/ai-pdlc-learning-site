@@ -34,12 +34,12 @@ export const markdownTargets = (markdown: string): string[] => {
 };
 
 /**
- * The site serves an English `X.en.md` as `X.md` in its own tree, so a link to `Y.en.md` inside it
- * must name `Y.md` there; on GitHub the same file keeps the link to `Y.en.md`.
+ * The site serves a Russian `X.ru.md` as `X.md` in its own tree, so a link to `Y.ru.md` inside it
+ * must name `Y.md` there; on GitHub the same file keeps the link to `Y.ru.md`.
  */
 export const siteMarkdownLinks = (markdown: string): string =>
   mapTargets(markdown, (target) =>
     hasScheme(target) || target.startsWith('/')
       ? target
-      : target.replace(/^(.*?)\.en\.md(?=#|$)/u, '$1.md'),
+      : target.replace(/^(.*?)\.ru\.md(?=#|$)/u, '$1.md'),
   );

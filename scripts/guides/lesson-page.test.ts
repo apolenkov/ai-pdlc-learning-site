@@ -1,3 +1,5 @@
+import '../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createContext, runInContext } from 'node:vm';
@@ -120,12 +122,15 @@ await test('a lesson loads its own scripts only and stays within the script budg
 });
 
 await test('the dictionary of a lesson keeps what scripts still write and drops what the HTML has', () => {
-  for (const locale of ['en/course-translations/guides-', 'he/course-translations/guides/']) {
-    const dictionary = site.get(`${locale}s4a-new.js`)!;
-    for (const label of ['Скопировано', 'Начинаем требования для нового продукта'])
-      assert.ok(dictionary.includes(label), `${locale}: ${label}`);
-    assert.equal(dictionary.includes('Финальная самопроверка'), false, locale);
-  }
+  const dictionary = site.get('he/course-translations/guides/s4a-new.js')!;
+  for (const label of ['Copied', 'Step 6a · Starting requirements for a new product'])
+    assert.ok(dictionary.includes(`"${label}"`), label);
+  assert.equal(dictionary.includes('"Final self-check"'), false);
+  assert.equal(
+    [...site.keys()].some((path) => path.startsWith('en/course-translations/')),
+    false,
+    'the English page is the source and carries no dictionary',
+  );
 });
 
 await test('the reserve script gives the page the height of the menu and the strip', () => {

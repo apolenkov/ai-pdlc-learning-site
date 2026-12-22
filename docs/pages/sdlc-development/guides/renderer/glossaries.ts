@@ -2,33 +2,33 @@ import type { GuideId } from '../../../../../scripts/learner-guide-types.ts';
 
 export const submissionNotes: Record<GuideId, string> = {
   architecture:
-    'Файл design.md в папке изменения limit-credit-amount: два варианта, критерии, решение, последствия и проверка; статус «предложено» до утверждения архитектором.',
+    'The design.md file in the limit-credit-amount change folder: two options, criteria, decision, consequences, and a check; status “proposed” until the architect approves it.',
   delivery:
-    'Ссылки на MR кода и задач и отдельный MR архива в main личных форков, полные SHA и фактические доказательства проверок. Практикум не входит в приёмку курса анализа.',
+    'Links to the code and task MRs and a separate archive MR in the main branches of the personal forks, full SHA values, and actual evidence of the checks. The workshop is not part of analysis course acceptance.',
   testing:
-    'Файл verification.md в папке изменения limit-credit-amount: план проверок очистки результатов и восстановления, итог на ревизии, вопрос владельцу продукта о сбое системы банка и описание намеренной ошибки в коде.',
+    'File verification.md in the limit-credit-amount change folder: verification plan for clearing results and restoring them, the outcome at the revision, a question for the product owner about the bank system failure, and a description of an intentional error in the code.',
   release:
-    'Файл release.md в папке изменения limit-credit-amount: версия и полный SHA, учебная среда, проверки до выпуска со ссылкой на verification.md, проверка после выпуска, кто решил, условие возврата, проверенный способ вернуться и решение: продолжить выпуск или остановить и вернуться.',
+    'File release.md in the limit-credit-amount change folder: version and full SHA, learning environment, checks before release with a link to verification.md, post-release check, who decided, return condition, tested way back, and decision: continue the release or stop and go back.',
   observation:
-    'Файл observation.md в папке изменения limit-credit-amount: результат из замысла, мера, источник числа, значение до, цель, когда и кто смотрит, что увидели, другое объяснение с проверкой, решение и новый замысел.',
+    'File observation.md in the limit-credit-amount change folder: outcome from the intent, measure, source of the number, baseline value, target, when and who looks, what was observed, another explanation with a check, decision, and new intent.',
   '4-team':
-    'Понимание целевой картины: роли и одобрение, раскладка репозиториев, права и шаблон запроса. Ничего не нужно сдавать.',
+    'An understanding of the target picture: roles and approval, repository layout, permissions and the MR template. There is nothing to submit.',
   '4-new':
-    'Окружение метарепозитория и принятое add-monthly-payment: только ADDED-требования credit-calculator, ответы и открытые вопросы владельцу продукта в proposal.md, открытые задачи реализации в tasks.md. На актуальной версии нужны одно одобрение владельца продукта и комментарии аналитика и техлида; код и архив — этап разработки.',
-  '0': 'Объясните переход от запроса к согласованному результату.',
-  '0a': 'На компьютере: intent.md и четыре записи истории. В GitLab: ссылка на один принятый Merge Request и полученная на компьютер общая версия. Если часть в GitLab не выполнялась, отметьте только результат на компьютере.',
-  '1': 'Своя ветка с уточнённой specification.md и новым сценарием ошибки. Добавьте в Jira ссылку на результат и только фактически выполненные проверки.',
-  '2': 'Накопительная specification.md сохраняет пять сценариев шага 1 курса и добавляет три сценария сброса. В Jira — MR в личную ветку шага 1 курса, одно одобрение владельца продукта и комментарии аналитика и техлида на актуальной версии; архитектор оставляет комментарий по признакам или при споре. Укажите итоговое состояние веток для шага\u00a03\u00a0«Изменение в OpenSpec».',
-  sdd: 'Результат — понимание подхода SDD, карты файлов OpenSpec, правил стандарта анализа и маршрута курса; практики и Git здесь нет.',
-  '3': 'В Jira — только ссылка на запрос в личную ветку назначения. На актуальной версии — одно одобрение владельца продукта и комментарии аналитика и техлида; архитектор оставляет комментарий по признакам или при споре. Без необходимого одобрения приёмка ожидается; точную версию организатор выводит из принятого запроса.',
+    'The meta-repository environment and the accepted add-monthly-payment: only credit-calculator ADDED requirements, answers and open questions for the product owner in proposal.md, open implementation tasks in tasks.md. The current version needs one approval from the product owner and comments from the analyst and tech lead; code and archive belong to the development stage.',
+  '0': 'Explain the path from a request to an agreed result.',
+  '0a': 'On your computer: intent.md and four history entries. In GitLab: a link to one accepted Merge Request, plus the shared version pulled to your computer. If you skipped the GitLab part, report only the result on your computer.',
+  '1': 'Your own branch with the refined specification.md and a new error scenario. Add to Jira a link to the result and only the checks you actually performed.',
+  '2': 'The cumulative specification.md keeps the five course step 1 scenarios and adds three reset scenarios. In Jira, record an MR into the personal course step 1 branch, one product owner approval, and comments from the analyst and the tech lead on the current version. The architect comments only if a trigger applies or there is a dispute. State the final branch state for step 3, “Change in OpenSpec”.',
+  sdd: "Outcome: an understanding of the SDD approach, the OpenSpec file map, the analysis standard's rules and the course route; there's no practice or Git here.",
+  '3': 'In Jira — only the link to the request into your personal target branch. On the current version — one approval from the product owner and comments from the analyst and tech lead. The architect comments when the review criteria call for it or when there is a dispute. Without the required approval, acceptance stays pending. The organizer gets the exact version from the accepted request.',
   '3-star':
-    'Согласованный limit-credit-amount в Store, каждое фактическое унаследованное изменение (Change), отчёт подготовки и ссылка на актуальный MR в выданную базу. Код не менялся.',
-  i1: 'Начало intent.md: разделы «Проблема», «Результат» и «Признаки успеха»; проблема словами пользователя, у эффекта число со сроком проверки или способ измерения.',
-  i2: 'Дописанные разделы «Границы» и «Открытые вопросы» и шапка; у каждого вопроса адресат и источник.',
-  i3: 'Разделы «План изменений» и «Риски»: строки с идентификаторами change-1…, у каждого риска запасной ход.',
-  i4: 'Принятый intent.md: две проверки пройдены, комментарии закрыты, одно одобрение владельца продукта, передача в анализ с ревизией.',
+    'The agreed limit-credit-amount in Store, every actual inherited Change, the setup report and a link to the current MR to the assigned base. The code was not changed.',
+  i1: "Opening sections of intent.md: “Problem”, “Outcome”, and “Success Measures”. The problem is in the user's words, and the impact has a number with a check date or a measurement method.",
+  i2: 'Completed “Boundaries” and “Open questions” sections and header; each question has an addressee and a source.',
+  i3: 'The “Change Plan” and “Risks” sections: lines with the identifiers change-1…, and a fallback for each risk.',
+  i4: 'An accepted intent.md: both checks passed, comments resolved, one approval from the product owner, and a handoff to analysis with the revision.',
   '4-legacy':
-    'Принятое baseline-current-state: ADDED-требования по трём компонентам, разрешённые расхождения, открытые вопросы в proposal.md и подтверждённые сверки в tasks.md. После принятия архив выполняет разработчик или организатор.',
+    'Accepted baseline-current-state: ADDED requirements for three components, resolved discrepancies, open questions in proposal.md and confirmed checks in tasks.md. After acceptance, the developer or organizer archives it.',
 };
 
 export { beginnerGlossaries } from './glossaries/beginner.ts';

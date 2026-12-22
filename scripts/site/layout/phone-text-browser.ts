@@ -4,6 +4,8 @@
  */
 export type ScaleMode = 'adjust' | 'root' | 'frozen';
 
+let percentNow = 100;
+
 type Box = { left: number; right: number; top: number; bottom: number };
 type Line = Box & {
   text: string;
@@ -48,12 +50,16 @@ const isVisible = (el: Element): boolean =>
   el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
   !isForScreenReaders(el);
 
-const blockOf = (el: Element): Element => {
+const climb = (el: Element, passes: RegExp): Element => {
   let node = el;
-  while (node.parentElement && getComputedStyle(node).display.startsWith('inline'))
+  while (node.parentElement && passes.test(getComputedStyle(node).display))
     node = node.parentElement;
   return node;
 };
+/** The paragraph a line belongs to, also from inside a badge or a piece of code within it. */
+const blockOf = (el: Element): Element => climb(el, /^(?:inline|contents)/u);
+/** The box that sets the length of the line. */
+const lineBoxOf = (el: Element): Element => climb(el, /^(?:inline|contents)$/u);
 
 const floatingOf = (el: Element): Element | null =>
   boxesAround(el).find((node) => getComputedStyle(node).position === 'fixed') ?? null;
@@ -171,6 +177,77 @@ const checkTargets = (problems: Set<string>): void => {
   }
 };
 
+const CODE = 'code, pre, kbd, samp';
+/** Addresses, paths and names from code may continue on the next line at any place. */
+const IDENTIFIER = /[/_@#=<>{}\\]|\w\.\w/u;
+/** A column below this part of the screen is too narrow for text: stack it instead of splitting words. */
+const NARROW = 0.44;
+
+const isBroken = (range: Range): boolean =>
+  new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size > 1;
+
+/** What stays on one line when nothing may split: no-break spaces glue words, a hyphen lets them part. */
+const RUN = /[^ \t\r\n\f-]+/gu;
+
+const runAround = (node: Text, start: number, end: number): Range => {
+  const range = document.createRange();
+  range.setStart(node, start);
+  range.setEnd(node, end);
+  for (const run of node.data.matchAll(RUN))
+    if (run.index <= start && run.index + run[0].length >= end) {
+      range.setStart(node, run.index);
+      range.setEnd(node, run.index + run[0].length);
+    }
+  return range;
+};
+
+/**
+ * Splitting is the last resort: it may happen only when the word, with the characters glued to it, is wider
+ * than its line, and the line itself is not a narrow column. Where a dictionary exists the word gets a
+ * hyphen; a system without one (Linux, some Android phones) breaks it as it is.
+ */
+const isUnavoidable = (range: Range, el: HTMLElement): boolean => {
+  const block = lineBoxOf(el);
+  const { paddingLeft, paddingRight } = getComputedStyle(block);
+  const line = block.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight);
+  const right = block.getBoundingClientRect().right - parseFloat(paddingRight);
+  const left = block.getBoundingClientRect().left + parseFloat(paddingLeft);
+  const styled = [...new Set([el, ...(block instanceof HTMLElement ? [block] : [])])];
+  const before = styled.map(({ style }) => style.cssText);
+  for (const { style } of styled) style.setProperty('hyphens', 'manual', 'important');
+  const hyphenated = !isBroken(range);
+  for (const { style } of styled) {
+    style.setProperty('overflow-wrap', 'normal', 'important');
+    style.setProperty('word-break', 'normal', 'important');
+  }
+  const { startContainer: node, startOffset, endOffset } = range;
+  const run = node instanceof Text ? runAround(node, startOffset, endOffset) : range;
+  const { width } = run.getBoundingClientRect();
+  const word = range.getBoundingClientRect();
+  for (const [index, { style }] of styled.entries()) style.cssText = before[index] ?? '';
+  const overflows = width > line - 0.5 || word.right > right + 0.5 || word.left < left - 0.5;
+  // Twice the size leaves half a line even in a full-width block, so the column width is not judged there.
+  const roomy = percentNow > 160 || line > document.documentElement.clientWidth * NARROW;
+  return hyphenated || (overflows && roomy);
+};
+
+/** Words and numbers cut in two by a line end without a hyphen. */
+const findSplitWords = (problems: Set<string>): void => {
+  const range = document.createRange();
+  for (const [node, el] of textNodes(`${SKIPPED}, ${CODE}`)) {
+    if (!(el instanceof HTMLElement) || !isVisible(el)) continue;
+    for (const token of node.data.matchAll(/\S+/gu)) {
+      if (IDENTIFIER.test(token[0])) continue;
+      for (const word of token[0].matchAll(/[\p{L}\p{N}]{2,}/gu)) {
+        range.setStart(node, token.index + word.index);
+        range.setEnd(node, token.index + word.index + word[0].length);
+        if (isBroken(range) && !isUnavoidable(range, el))
+          problems.add(`split word: ${word[0]} — ${placeOf(el)}`);
+      }
+    }
+  }
+};
+
 export const findProblems = (mode: ScaleMode): string[] => {
   const problems = new Set<string>();
   const { scrollWidth, clientWidth } = document.documentElement;
@@ -178,26 +255,8 @@ export const findProblems = (mode: ScaleMode): string[] => {
   if (excess > 1) problems.add(`page is ${excess}px too wide`);
   findOverlaps(collectLines(problems), mode, problems);
   checkTargets(problems);
+  findSplitWords(problems);
   return [...problems];
-};
-
-/**
- * Words cut in two by a line end, outside code, tables and drawings. Identifiers and paths (META_URL,
- * stage-4-code) may break at any place; at the usual text size plain words may not.
- */
-export const findSplitWords = (): string[] => {
-  const split = new Set<string>();
-  const range = document.createRange();
-  for (const [node, el] of textNodes(`${SKIPPED}, code, pre, table`)) {
-    if (!isVisible(el)) continue;
-    for (const word of node.data.matchAll(/(?<![^\s«“"(])\p{L}{3,}(?![^\s»”").,;:!?])/gu)) {
-      range.setStart(node, word.index);
-      range.setEnd(node, word.index + word[0].length);
-      const tops = new Set([...range.getClientRects()].map(({ top }) => Math.round(top)));
-      if (tops.size > 1) split.add(`split: ${word[0]} — ${placeOf(el)}`);
-    }
-  }
-  return [...split];
 };
 
 const freezeLineBoxes = (percent: number): void => {
@@ -214,13 +273,23 @@ const freezeLineBoxes = (percent: number): void => {
   }
 };
 
+/** Scripts that measure the page answer to a resize in the next frame. */
+const settle = async (): Promise<void> => {
+  dispatchEvent(new Event('resize'));
+  await new Promise((done) => setTimeout(done, 60));
+  await new Promise((done) => requestAnimationFrame(done));
+};
+
 /** Enlarge the text of the page; 100 puts everything back. */
 export const applyScale = async (mode: ScaleMode, percent: number): Promise<void> => {
+  percentNow = percent;
   document.getElementById(SCALE_STYLE)?.remove();
   for (const el of document.querySelectorAll<HTMLElement>('[data-phone-style]')) {
     el.style.cssText = el.dataset.phoneStyle ?? '';
     delete el.dataset.phoneStyle;
   }
+  // Without this pause sizes in rem still follow the old root, and frozen text would grow twice.
+  await settle();
   if (percent !== 100 && mode === 'frozen') freezeLineBoxes(percent);
   else if (percent !== 100) {
     const style = document.createElement('style');
@@ -231,7 +300,5 @@ export const applyScale = async (mode: ScaleMode, percent: number): Promise<void
         : `html { -webkit-text-size-adjust: ${percent}% !important; text-size-adjust: ${percent}% !important; }`;
     document.head.append(style);
   }
-  dispatchEvent(new Event('resize'));
-  await new Promise((done) => setTimeout(done, 60));
-  await new Promise((done) => requestAnimationFrame(done));
+  await settle();
 };

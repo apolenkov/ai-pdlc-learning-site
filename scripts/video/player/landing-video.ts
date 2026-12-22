@@ -10,6 +10,7 @@ import {
   type CaptionLanguage,
 } from '../captions/caption-delivery.ts';
 
+import { LANGUAGE_NAMES } from '../../i18n/bilingual-locales.ts';
 import { GUIDE_VIDEOS, pagesWithVideo } from './guide-video.ts';
 import { courseNavigationRow } from '../../site/navigation/site-navigation-contract.ts';
 import {
@@ -170,32 +171,24 @@ const landingFigure = (
   edition?: CaptionFiles,
 ): string => {
   const copy =
-    locale === 'en'
+    locale === 'he'
       ? {
+          aria: `סיור בדף הבית של הקורס, ${minutes === 1 ? 'דקה' : `${minutes} דקות`} ו־${seconds === 1 ? 'שנייה' : `${seconds} שניות`}`,
+          captions: 'כתוביות בעברית',
+          chapters: 'פרקים',
+          description: 'סיור בדף הבית: מפת PDLC, הקורסים וחומרי העזר',
+        }
+      : {
           aria: `Video: one route through the course home page, ${minutes} min ${seconds} sec`,
           captions: 'English captions',
           chapters: 'Chapters',
           description: 'Course home overview: PDLC map, courses, and reference guides',
-        }
-      : locale === 'he'
-        ? {
-            aria: `סיור בדף הבית של הקורס, ${minutes === 1 ? 'דקה' : `${minutes} דקות`} ו־${seconds === 1 ? 'שנייה' : `${seconds} שניות`}`,
-            captions: 'כתוביות בעברית',
-            chapters: 'פרקים',
-            description: 'סיור בדף הבית: מפת PDLC, הקורסים וחומרי העזר',
-          }
-        : {
-            aria: `Видео: один маршрут по главной странице, ${minutes} мин ${seconds} с`,
-            captions: 'Русские субтитры',
-            chapters: 'Главы',
-            description: 'Обзор главной: карта PDLC, курсы и справка',
-          };
+        };
   const url = (file: string): string => `${mediaBase}${encodeURIComponent(file)}`;
-  const labels = { ru: 'Русский', en: 'English', he: 'עברית' };
   const trackMarkup = edition
     ? CAPTION_LANGUAGES.map(
         (language) =>
-          `<track kind="subtitles" srclang="${language}" label="${labels[language]}" src="${url(edition[language])}"${language === locale ? ' default' : ''}>`,
+          `<track kind="subtitles" srclang="${language}" label="${LANGUAGE_NAMES[language]}" src="${url(edition[language])}"${language === locale ? ' default' : ''}>`,
       ).join('\n        ')
     : `<track kind="${captions.kind}" srclang="${captions.srclang}" label="${copy.captions}" src="${url(captions.file)}" default>`;
   return `<figure class="hero-media"><video controls preload="metadata" playsinline width="640" height="360" poster="${url(poster.file)}" ${edition ? `dir="${locale === 'he' ? 'rtl' : 'ltr'}" ` : ''}aria-label="${copy.aria}">

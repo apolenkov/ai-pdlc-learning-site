@@ -1,3 +1,5 @@
+import '../../i18n/edition/russian.ts';
+
 import { readChapters } from '../../../docs/pages/sdlc-development/guides/assets/video/chapters.ts';
 import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';

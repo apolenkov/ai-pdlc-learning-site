@@ -15,32 +15,6 @@ const INTENT_HEADER_BREAK = new RegExp(
 /** The line under the title of each example page: what the file is and which course step uses it. */
 export const EXAMPLE_CAPTIONS: Readonly<Record<string, string>> = {
   'examples/credit-calculator-intents/README.md':
-    'Материалы учебного кредитного калькулятора: обращение, шаблоны и образцы.',
-  'examples/credit-calculator-intents/intent-2-credit-limit.md':
-    'Замысел 2: вход шага 5 «Контекст продукта» курса анализа.',
-  'examples/credit-calculator-intents/intent-template.md':
-    'Короткий шаблон замысла для курса анализа: подготовка «Зачем меняем процесс», шаг «Составьте замысел изменения».',
-  'examples/credit-calculator-intents/intents/clear-calculation-result.md':
-    'Разобранный замысел курса анализа: шаги 1–3 уточняют его по частям.',
-  'examples/credit-calculator-intents/request-and-answers.md':
-    'Учебное обращение и ответы инициатора: исходный материал курса «Намерение и план» и курса анализа.',
-  'examples/intent-markdown/intent.md':
-    'Пример файла intent.md к подготовке «Markdown, Git, GitLab».',
-  'examples/intent-plan/intent-template.md': 'Шаблон записи намерения курса «Намерение и план».',
-  'examples/intent-plan/strong-intent.md':
-    'Сильный образец записи намерения курса «Намерение и план».',
-  'examples/intent-plan/weak-complete-intent.md':
-    'Слабый полный пример к шагу 4 «Проверка и одобрение» курса «Намерение и план»: так не пишем.',
-  'examples/intent-plan/weak-intent.md': 'Слабый образец записи намерения: так не пишем.',
-  'examples/legacy-calculator/observed-2026.md':
-    'Наблюдения аналитика к шагу 6б «Описываем действующий продукт» курса анализа.',
-  'examples/legacy-calculator/baseline-current-state.md':
-    'Готовый разбор шести расхождений и предпросмотр главной спецификации к шагу 6б «Описываем действующий продукт» курса анализа.',
-};
-
-/** English captions for the translated example pages. */
-export const EN_EXAMPLE_CAPTIONS: Readonly<Record<string, string>> = {
-  'examples/credit-calculator-intents/README.md':
     'Learning materials for the fictional credit calculator, including requests, templates, and examples.',
   'examples/credit-calculator-intents/intent-2-credit-limit.md':
     'A second independent request for step 5, “Product Context,” of the analysis course.',
@@ -65,6 +39,35 @@ export const EN_EXAMPLE_CAPTIONS: Readonly<Record<string, string>> = {
     'A worked resolution of the six discrepancies and a preview of the main specification for step 6b, “Describing an Existing Product.”',
 };
 
+/** Hebrew has its own texts here because its example files are written in Hebrew, not translated. */
+type ExampleLocale = 'en' | 'he';
+const LABELS = {
+  en: {
+    horizontalScroll: 'horizontal scrolling',
+    diagram: 'Diagram. Scroll horizontally in a narrow window',
+    diagramAlt: (name: string) => `Diagram from a Mermaid block in ${name}; source text is below`,
+    diagramSource: 'Mermaid source',
+    table: 'Table',
+    download: 'Download',
+    pageType: 'Example',
+    actions: 'Page actions',
+    footer: '← Back to the learning path',
+    skipLink: 'Skip to main content',
+  },
+  he: {
+    horizontalScroll: 'גלילה אופקית',
+    diagram: 'תרשים. גללו אופקית בחלון צר',
+    diagramAlt: (name: string) => `תרשים מתוך בלוק Mermaid בקובץ ${name}; הטקסט המקורי מופיע למטה`,
+    diagramSource: 'מקור Mermaid',
+    table: 'טבלה',
+    download: 'הורדה',
+    pageType: 'דוגמה',
+    actions: 'פעולות בדף',
+    footer: '← חזרה למסלול הלימוד',
+    skipLink: 'דילוג לתוכן הראשי',
+  },
+} as const;
+
 export const examplePagePath = (markdownPath: string): string =>
   markdownPath.replace(/\.md$/u, '.html');
 
@@ -75,33 +78,9 @@ const parseExampleMarkdown = (
   markdown: string,
   markdownPath: string,
   markdownName: string,
-  locale: 'ru' | 'en' | 'he',
+  locale: ExampleLocale,
 ): { body: string; title: string } => {
-  const localeLabels = {
-    ru: {
-      horizontalScroll: 'прокрутка по горизонтали',
-      diagram: 'Схема с прокруткой при узком окне',
-      diagramAlt: (name: string) => `Схема из блока mermaid файла ${name}; исходный текст — ниже`,
-      diagramSource: 'Исходный текст схемы (Mermaid)',
-    },
-    en: {
-      horizontalScroll: 'horizontal scrolling',
-      diagram: 'Diagram. Scroll horizontally in a narrow window',
-      diagramAlt: (name: string) => `Diagram from a Mermaid block in ${name}; source text is below`,
-      diagramSource: 'Mermaid source',
-    },
-    he: {
-      horizontalScroll: 'גלילה אופקית',
-      diagram: 'תרשים. גללו אופקית בחלון צר',
-      diagramAlt: (name: string) =>
-        `תרשים מתוך בלוק Mermaid בקובץ ${name}; הטקסט המקורי מופיע למטה`,
-      diagramSource: 'מקור Mermaid',
-    },
-  }[locale];
-  const horizontalScrollLabel = localeLabels.horizontalScroll;
-  const diagramLabel = localeLabels.diagram;
-  const diagramAlt = localeLabels.diagramAlt(markdownName);
-  const diagramSourceLabel = localeLabels.diagramSource;
+  const labels = LABELS[locale];
   let title = '';
   let sectionTitle = '';
   let diagrams = 0;
@@ -116,16 +95,16 @@ const parseExampleMarkdown = (
       },
       table(token) {
         if (!markdownPath.startsWith('examples/intent-plan/')) return false;
-        const label = escapeHtml(sectionTitle || (locale === 'en' ? 'Table' : 'Таблица'));
+        const label = escapeHtml(sectionTitle || labels.table);
         const table = defaultRenderer.table.call(this, token);
-        return `<div class="intent-plan-table-scroll" role="region" aria-label="${label}: ${horizontalScrollLabel}" tabindex="0">\n${table}</div>\n`;
+        return `<div class="intent-plan-table-scroll" role="region" aria-label="${label}: ${labels.horizontalScroll}" tabindex="0">\n${table}</div>\n`;
       },
       // A mermaid block shows its pre-rendered SVG (<name>.mermaid-N.svg next to the file); the source stays readable under a disclosure.
       code({ text, lang }) {
         if (lang !== 'mermaid') return false;
         diagrams += 1;
         const svg = escapeHtml(`${base}.mermaid-${diagrams}.svg`);
-        return `<figure class="meta-diagram" tabindex="0" aria-label="${diagramLabel}"><img src="${svg}" alt="${escapeHtml(diagramAlt)}"></figure>\n<details class="meta-diagram__source"><summary>${diagramSourceLabel}</summary><pre><code>${escapeHtml(text)}\n</code></pre></details>\n`;
+        return `<figure class="meta-diagram" tabindex="0" aria-label="${labels.diagram}"><img src="${svg}" alt="${escapeHtml(labels.diagramAlt(markdownName))}"></figure>\n<details class="meta-diagram__source"><summary>${labels.diagramSource}</summary><pre><code>${escapeHtml(text)}\n</code></pre></details>\n`;
       },
       // A task item keeps its state checkbox inside the same label as the text: the disabled control then has an accessible name.
       listitem({ tokens, task }) {
@@ -141,7 +120,7 @@ const parseExampleMarkdown = (
       link({ href, tokens }) {
         const match = relativeMarkdown.exec(href);
         const target = match
-          ? `${match[1]!.replace(/(?:\.en)?\.md$/iu, '.html')}${match[2] ?? ''}`
+          ? `${match[1]!.replace(/(?:\.ru)?\.md$/iu, '.html')}${match[2] ?? ''}`
           : href;
         if (href === 'https://jira.example.invalid/browse/PILOT-001')
           return this.parser.parseInline(tokens);
@@ -159,7 +138,7 @@ export const renderExamplePage = (
   markdownPath: string,
   guideRoot: string,
   caption = EXAMPLE_CAPTIONS[markdownPath] ?? '',
-  locale: 'ru' | 'en' | 'he' = 'ru',
+  locale: ExampleLocale = 'en',
 ): string => {
   const markdownName = markdownPath.split('/').at(-1)!;
   const { body: parsedBody, title } = parseExampleMarkdown(
@@ -183,60 +162,31 @@ export const renderExamplePage = (
     const [intro, ...sections] = article.split(/(?=<h2>)/u);
     article = `${intro}<div class="intent-summary-sections">${sections.map((section) => `<section>${section}</section>`).join('')}</div>`;
   }
-  const localeLabels = {
-    ru: {
-      download: 'Скачать',
-      pageType: 'Пример',
-      actions: 'Действия со страницей',
-      footer: '← К учебному маршруту',
-      skipLink: 'К основному содержанию',
-    },
-    en: {
-      download: 'Download',
-      pageType: 'Example',
-      actions: 'Page actions',
-      footer: '← Back to the learning path',
-      skipLink: 'Skip to main content',
-    },
-    he: {
-      download: 'הורדה',
-      pageType: 'דוגמה',
-      actions: 'פעולות בדף',
-      footer: '← חזרה למסלול הלימוד',
-      skipLink: 'דילוג לתוכן הראשי',
-    },
-  }[locale];
-  const {
-    download: downloadLabel,
-    pageType,
-    actions: actionsLabel,
-    footer: footerLabel,
-    skipLink: skipLinkLabel,
-  } = localeLabels;
-  const download = `<a class="meta-download" href="${name}" download aria-label="${downloadLabel} .md (${name})" title="${downloadLabel} ${name}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>${downloadLabel} .md</a>`;
+  const labels = LABELS[locale];
+  const download = `<a class="meta-download" href="${name}" download aria-label="${labels.download} .md (${name})" title="${labels.download} ${name}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>${labels.download} .md</a>`;
   return `<!doctype html>
 <!-- Generated from ${name} by scripts/site/pages/example-pages.ts. -->
-<html lang="${locale}" data-atmos data-section="analysis">
+${locale === 'he' ? '<html lang="he"' : '<html lang="en"'} data-atmos data-section="analysis">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>${escapeHtml(title || markdownName)} · ${pageType} · AI PDLC Learning</title>
+  <title>${escapeHtml(title || markdownName)} · ${labels.pageType} · AI PDLC Learning</title>
   <link rel="stylesheet" data-site-nav-styles href="../site-nav.css">
   <link rel="stylesheet" data-atmos-styles href="../atmosphere.css">
   <link rel="stylesheet" href="${guideRoot}metarepository.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">${skipLinkLabel}</a>
+  <a class="skip-link" href="#main-content">${labels.skipLink}</a>
   ${renderSiteNavigation({ section: 'sdlc' })}
   <div class="page-shell">
   <main id="main-content" class="meta-shell" tabindex="-1">
     <article class="meta-content meta-content--example">
-${h1 ? `<div class="meta-title">${h1}<nav class="meta-tools" aria-label="${actionsLabel}">${download}</nav></div>` : `<nav class="meta-tools" aria-label="${actionsLabel}">${download}</nav>`}
+${h1 ? `<div class="meta-title">${h1}<nav class="meta-tools" aria-label="${labels.actions}">${download}</nav></div>` : `<nav class="meta-tools" aria-label="${labels.actions}">${download}</nav>`}
     <p class="meta-note">${escapeHtml(caption)}</p>
 ${article}
     </article>
-    <footer class="meta-footer"><a href="${guideRoot}index.html">${footerLabel}</a></footer>
+    <footer class="meta-footer"><a href="${guideRoot}index.html">${labels.footer}</a></footer>
   </main>
   </div>
 </body>

@@ -1,17 +1,12 @@
-# Учебные запросы кредитного калькулятора
+# Credit Calculator Learning Requests
 
-Материалы по учебному кредитному калькулятору. На каждый самостоятельный запрос
-к продукту готовят свою запись намерения, например `intents/clear-calculation-result.md`. В курсе «Намерение и план»
-запись ведут по шаблону из списка ниже. В курсе анализа шаги 1–3 уточняют первый запрос,
-а шаг 5 «Контекст продукта» берёт второй: лимит суммы.
+Materials for the fictional credit calculator. Each independent product request gets its own Intent, for example `intents/clear-calculation-result.md`. In the “Intent and Plan” course, use the template linked below. In the analysis course, steps 1–3 refine the first request, while step 5, “Product Context,” uses the second request about the amount limit.
 
-- [Исходное обращение и ответы](request-and-answers.md) — материал для собственной формулировки.
-- [Шаблон intent.md курса «Намерение и план»](../intent-plan/intent-template.md)
-- [Короткий шаблон курса анализа](intent-template.md)
-- [Сильный образец](../intent-plan/strong-intent.md) — образец записи намерения курса «Намерение и план».
-- [Разобранный пример курса анализа](intents/clear-calculation-result.md) — как уточняют замысел на шагах 1–3 курса анализа.
-- [Лимит суммы из системы банка](intent-2-credit-limit.md) — следующий запрос для шага 5 курса анализа.
+- [Original request and answers](request-and-answers.md) — source material for writing your own Intent.
+- [Intent and Plan course template (intent.md)](../intent-plan/intent-template.md)
+- [Short analysis course template](intent-template.md)
+- [Strong example](../intent-plan/strong-intent.md) — an Intent example for the “Intent and Plan” course.
+- [Worked analysis course example](intents/clear-calculation-result.md) — how the Intent is refined over steps 1–3 of the analysis course.
+- [Amount limit from the bank system](intent-2-credit-limit.md) — the next request for step 5 of the analysis course.
 
-В папке `intents/` по одной записи на самостоятельный запрос. Новый урок уточняет
-ту же запись: смысл согласуют с инициатором и владельцем решения, прежние версии
-видны в истории Git.
+The `intents/` folder contains one Intent per independent request. A new lesson refines that same Intent. Its meaning is agreed with the initiator and decision owner, and earlier versions remain visible in Git history.

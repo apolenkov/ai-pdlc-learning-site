@@ -2,21 +2,21 @@ import type { LearnerStep } from '../../../../../scripts/learner-guide-types.ts'
 
 export const steps: LearnerStep[] = [
   {
-    title: 'Пустой репозиторий и\u00a0своя копия',
-    why: 'Личная копия и\u00a0ветка сохраняют ваш результат отдельно от общей базы. Организатор выдаёт адрес пустого репозитория; придуманный адрес использовать нельзя.',
+    title: 'Empty repository and your own copy',
+    why: 'Your personal copy and branch keep your result separate from the shared baseline. The organizer provides the address of an empty repository; do not use a made-up address.',
     actions: [
-      'Получите у\u00a0организатора пустой репозиторий: только <code>README.md</code>. Создайте форк — личную копию на сервере — и\u00a0скопируйте его на компьютер по <a href="s4-product.html#step-02">шагу 5 «Контекст продукта», раздел «Создайте форк метарепозитория и скопируйте его через VS Code»</a>, используя выданный адрес. Из этого раздела нужны только пункты про форк и копирование.',
-      'Откройте свою копию в\u00a0VS Code. Проверьте, что <code>origin</code> указывает на ваш форк, а\u00a0Source Control (Управление версиями) не содержит несохранённых правок.',
-      'Создайте личную ветку через VS Code: нажмите имя текущей ветки в\u00a0строке состояния → <strong>Create new branch</strong> → введите <code>course/&lt;LOGIN&gt;/stage-4-new</code>; вместо <code>&lt;LOGIN&gt;</code> используйте свой логин. Общая <code>main</code> защищена — в\u00a0неё не пишут.',
+      'Get an empty repository from the organizer: only <code>README.md</code>. Create a fork — your personal copy on the server — and clone it to your computer following <a href="s4-product.html#step-02">step 5 “Product Context”, section “Create a Fork of the Meta-Repository and Clone It via VS Code”</a>, using the address you were given. From that section, you only need the steps about forking and cloning.',
+      'Open your copy in VS Code. Check that <code>origin</code> points to your fork, and Source Control has no uncommitted changes.',
+      'Create a personal branch via VS Code: click the current branch name in the status bar → <strong>Create new branch</strong> → enter <code>course/&lt;LOGIN&gt;/stage-4-new</code>; instead of <code>&lt;LOGIN&gt;</code> use your own username. The shared <code>main</code> is protected — no one writes to it.',
     ],
     links: [],
     example: {
-      label: 'Личная ветка · терминал VS Code',
+      label: 'Personal branch · VS Code terminal',
       content: 'git switch -c course/<LOGIN>/stage-4-new',
     },
-    result: 'Своя копия открыта в\u00a0VS Code, выбрана личная ветка нового проекта.',
+    result: "Your copy is open in VS Code, with the new project's personal branch checked out.",
     trouble:
-      'Если адрес или права не выданы, запросите их у\u00a0организатора. Если Source Control не пуст, сначала сохраните свои правки; чужие не сбрасывайте.',
+      "If you have not been given the address or permissions, request them from the organizer. If Source Control is not empty, save your own changes first; do not discard anyone else's.",
     advanced: null,
     nextUse: { href: '#step-03' },
   },

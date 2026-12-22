@@ -1,8 +1,10 @@
+import '../../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
 
-import { pluralRu } from '../../../docs/pages/sdlc-development/guides/renderer/common.ts';
+import { countOf } from '../../../docs/pages/sdlc-development/guides/renderer/common.ts';
 import { truncateContext } from '../../../docs/pages/sdlc-development/guides/renderer/copy-buttons.ts';
 import {
   keepFlagsTogether,
@@ -14,7 +16,7 @@ import { guideContent } from '../guide-content.ts';
 import { GUIDE_IDS, renderGuide } from '../learner-guide-test-support.ts';
 import { mediaBlock, rule } from '../../lib/css-test-support.ts';
 
-const lines = (count: number): string => `${count} ${pluralRu(count, 'строка', 'строки', 'строк')}`;
+const lines = (count: number): string => countOf(count, '# строка|# строки|# строк');
 
 await test('a count picks the Russian noun form: 1, 2–4, 5–20, 21, 22–24, 11–14', () => {
   assert.equal(lines(1), '1 строка');
@@ -38,14 +40,16 @@ await test('«Показать полностью» carries the right noun form 
     const html = await renderGuide(id);
     for (const match of html.matchAll(/Показать полностью · (\d+) ([а-я]+)</gu)) {
       seen += 1;
-      assert.equal(
-        match[2],
-        pluralRu(Number(match[1]), 'строка', 'строки', 'строк'),
-        `${id}: ${match[0]}`,
-      );
+      assert.equal(`${match[1]} ${match[2]}`, lines(Number(match[1])), `${id}: ${match[0]}`);
     }
   }
   assert.ok(seen > 0, 'at least one long example renders the label');
+});
+
+await test('a count in English has one form for one and one for the rest', () => {
+  assert.equal(countOf(1, '# line|# lines'), '1 line');
+  for (const count of [0, 2, 5, 11, 21])
+    assert.equal(countOf(count, '# line|# lines'), `${count} lines`);
 });
 
 await test('a command flag is one part, so it cannot wrap between its dashes', () => {
@@ -103,12 +107,11 @@ const ENHANCEMENTS =
 
 await test('the scheme hint scrolls with each scrolling viewport on phones and tablets', async () => {
   const css = await readFile(ENHANCEMENTS, 'utf8');
-  const scheme = 'content: "Схема шире экрана — прокрутите её вправо"';
   const phone = rule(
     mediaBlock(css, /max-width:\s*719px/u),
     /\.course-figure__viewport[^{]*::before/u,
   );
-  assert.match(phone.body, new RegExp(scheme, 'u'));
+  assert.match(phone.body, /content:\s*var\(--caption-wide-diagram\)/u);
   assert.match(phone.body, /position:\s*sticky/u);
   assert.match(
     phone.selector,
@@ -122,7 +125,7 @@ await test('the scheme hint scrolls with each scrolling viewport on phones and t
   );
   assert.match(
     mediaBlock(css, /min-width:\s*720px.*max-width:\s*1040px/u),
-    /\.course-figure__viewport[^{]*::before\s*\{[^}]*"Схема шире экрана — прокрутите её вправо"/u,
+    /\.course-figure__viewport[^{]*::before\s*\{[^}]*var\(--caption-wide-diagram\)/u,
     'the tablet range keeps the scheme hint: the column is still narrower than the scheme',
   );
   assert.equal(
@@ -137,13 +140,27 @@ await test('the scheme hint scrolls with each scrolling viewport on phones and t
   );
 });
 
+await test('a caption drawn by the style is in the language of the page', async () => {
+  const css = await readFile(ENHANCEMENTS, 'utf8');
+  const captions = {
+    ':root': ['The diagram is wider than the screen', 'The table is wider than the screen'],
+    ':root:lang(ru)': ['Схема шире экрана', 'Таблица шире экрана'],
+    ':root:lang(he)': ['התרשים רחב מהמסך', 'הטבלה רחבה מהמסך'],
+  };
+  for (const [selector, [diagram, table]] of Object.entries(captions)) {
+    const line = css.split('\n').find((item) => item.startsWith(`${selector} { --caption`)) ?? '';
+    assert.ok(line.includes(`--caption-wide-diagram: "${diagram}`), selector);
+    assert.ok(line.includes(`--caption-wide-table: "${table}`), selector);
+  }
+});
+
 await test('a wide table gets its own hint on the scrolling table, not on the viewport', async () => {
   const css = await readFile(ENHANCEMENTS, 'utf8');
   const table = rule(
     mediaBlock(css, /max-width:\s*554px/u),
     /\.course-figure__table[^{]*::before/u,
   );
-  assert.match(table.body, /content:\s*"Таблица шире экрана — прокрутите её вправо"/u);
+  assert.match(table.body, /content:\s*var\(--caption-wide-table\)/u);
   assert.match(table.body, /position:\s*sticky/u);
   assert.doesNotMatch(table.selector, /viewport/u, 'the hint lives on the scrolling table itself');
   assert.equal(
@@ -164,7 +181,7 @@ await test('the long-example label keeps its number and noun together', async ()
   const html = await renderGuide('2');
   assert.match(html, /Показать полностью · \d+ [а-я]+</u);
   const source = await readFile('docs/pages/sdlc-development/guides/renderer/examples.ts', 'utf8');
-  assert.match(source, /· \$\{lines\.length\}\\u00a0\$\{pluralRu\(/u);
+  assert.match(source, /· \$\{countOf\(lines\.length, '#(?:\\u00a0|\u00a0)/u);
 });
 
 await test('a wrapped step-toc link keeps its number on the first line', async () => {

@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5f6f8">
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
-<title>Кредитный калькулятор — описание · Пример · AI PDLC Learning</title>
+<title>Credit Calculator — Description · Example · AI PDLC Learning</title>
 <style>
 :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; color: #24334b; background: #f5f6f8; line-height: 1.65; }
 * { box-sizing: border-box; }
@@ -41,127 +41,118 @@ a:focus-visible { outline: 3px solid #245eb6; outline-offset: 4px; }
 .skip-link { position: absolute; left: 20px; top: -12rem; padding: 10px 16px; background: #fff; z-index: 1; }
 .skip-link:focus { top: 12px; }
 @media (max-width: 760px) { main { margin: 16px; padding: 24px 18px; } h1 { font-size: 26px; } .page-meta div { grid-template-columns: 1fr; gap: 0; } th, td { padding: 8px; font-size: 13px; } .table-hint { display: block; margin: 0 0 8px; color: #47576d; font-size: 13px; } .table-scroll table { min-width: 480px; } }
+/* With enlarged phone text a heading word can be wider than the screen: it takes a hyphen. */
+@media (max-width: 480px) { h1 { font-size: 24px; } h2 { font-size: 20px; } th, td { min-width: 9em; overflow-wrap: break-word; } main > :not(.table-scroll) { overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 10 4 4; } }
 @media print { :root { background: #fff; } main { border: 0; margin: 0; padding: 0; } .export-header, .skip-link { display: none; } }
 </style>
 </head>
 <body>
-<a class="skip-link" href="#page-content">Перейти к тексту страницы</a>
-<header class="export-header">Экспорт страницы Confluence · Розничные продукты / RETAIL<a class="export-back" href="../../index.html">← К учебному маршруту</a></header>
+<a class="skip-link" href="#page-content">Skip to page content</a>
+<header class="export-header">Confluence page export · Retail Products / RETAIL<a class="export-back" href="../../index.html">← Back to the learning path</a></header>
 <main id="page-content" tabindex="-1">
-<h1>Кредитный калькулятор — описание</h1>
+<h1>Credit Calculator — Description</h1>
 <blockquote>
-<p>Учебный пример, все имена и даты вымышлены.</p>
+<p>Learning example. All names and dates are fictional.</p>
 </blockquote>
-<dl class="page-meta"><div><dt>Пространство</dt><dd>Розничные продукты (RETAIL)</dd></div><div><dt>Заголовок страницы</dt><dd>Кредитный калькулятор — описание</dd></div><div><dt>Создана</dt><dd>10.02.2021, Ирина Гордеева</dd></div><div><dt>Последнее изменение</dt><dd>14.06.2023, Олег Сидоренко</dd></div><div><dt>Метки</dt><dd>кредиты, калькулятор, розница</dd></div><div><dt>Статус</dt><dd>действующая (обновляется по мере доработок)</dd></div></dl><h2>История изменений</h2>
-<p class="table-hint">Таблицу можно прокрутить вправо.</p>
-<div class="table-scroll" role="region" aria-label="История изменений: прокрутка по горизонтали" tabindex="0">
+<dl class="page-meta"><div><dt>Space</dt><dd>Retail Products (RETAIL)</dd></div><div><dt>Page title</dt><dd>Credit Calculator — Description</dd></div><div><dt>Created</dt><dd>10.02.2021, Irina Gordeeva</dd></div><div><dt>Last updated</dt><dd>14.06.2023, Oleg Sidorenko</dd></div><div><dt>Labels</dt><dd>loans, calculator, retail</dd></div><div><dt>Status</dt><dd>Active (updated as changes are released)</dd></div></dl><h2>Change History</h2>
+<p class="table-hint">The table can be scrolled to the right.</p>
+<div class="table-scroll" role="region" aria-label="Change history: horizontal scrolling" tabindex="0">
 <table>
 <thead>
 <tr>
-<th>Версия</th>
-<th>Дата</th>
-<th>Автор</th>
-<th>Что изменилось</th>
+<th>Version</th>
+<th>Date</th>
+<th>Author</th>
+<th>Change</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>1</td>
 <td>10.02.2021</td>
-<td>Ирина Гордеева</td>
-<td>Страница создана: в текст перенесены требования из ТЗ версии 1.0.</td>
+<td>Irina Gordeeva</td>
+<td>Page created. Requirements from Specification version 1.0 were transferred into the text.</td>
 </tr>
 <tr>
 <td>2</td>
 <td>06.09.2021</td>
-<td>Ирина Гордеева</td>
-<td>Добавлены подписи полей и пример расчёта при нулевой ставке.</td>
+<td>Irina Gordeeva</td>
+<td>Field labels and a zero-rate calculation example were added.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>15.03.2022</td>
-<td>Олег Сидоренко</td>
-<td>Начальные значения изменены на 3&nbsp;000&nbsp;000&nbsp;₽, 16%, 240 месяцев (доработка DEMO-1210).</td>
+<td>Oleg Sidorenko</td>
+<td>Initial values changed to 3,000,000&nbsp;₽, 16%, and 240 months (change DEMO-1210).</td>
 </tr>
 <tr>
-<td>3а</td>
+<td>3a</td>
 <td>20.03.2023</td>
-<td>Олег Сидоренко</td>
-<td>Раздел «Ограничения значений» обновлён под доработку DEMO-1402.</td>
+<td>Oleg Sidorenko</td>
+<td>The “Value Constraints” section was updated for change DEMO-1402.</td>
 </tr>
 <tr>
 <td>4</td>
 <td>14.06.2023</td>
-<td>Олег Сидоренко</td>
-<td>Прекращена поддержка Internet Explorer 11 (доработка DEMO-1421): обновлён раздел о браузерах.</td>
+<td>Oleg Sidorenko</td>
+<td>Internet Explorer 11 support ended (change DEMO-1421). The browser section was updated.</td>
 </tr>
 </tbody></table>
 </div>
-<h2>Назначение страницы</h2>
-<p>Калькулятор — рабочий инструмент оператора колл-центра: оператор считает платёж во
-время разговора с клиентом и сразу называет сумму. Страница описывает, как работает
-калькулятор: какие поля есть на экране, как считается платёж и что видит
-пользователь. Страница — описание текущего поведения, а не задание на доработку:
-новые требования оформляются отдельными задачами и попадают сюда после выпуска.</p>
-<h2>Экран калькулятора</h2>
+<h2>Page Purpose</h2>
+<p>The calculator is a work tool for a call centre operator. During a call with a customer, the operator calculates the payment and immediately quotes the amount. This page describes how the calculator works: which fields are on screen, how the payment is calculated, and what the user sees. It describes current behaviour and is not a change request. New requirements are recorded as separate tasks and added here after release.</p>
+<h2>Calculator Screen</h2>
 <ul>
-<li>Поля ввода: «Сумма кредита, ₽», «Ставка, % годовых», «Срок, месяцев».</li>
-<li>Кнопка «Рассчитать»; результат показывается под кнопкой одной строкой.</li>
-<li>При открытии страницы в полях: 3&nbsp;000&nbsp;000&nbsp;₽, 16% годовых, 240 месяцев.</li>
+<li>Input fields: “Loan amount, ₽,” “Annual rate, %,” and “Term, months.”</li>
+<li>A “Calculate” button. The result appears on one line below the button.</li>
+<li>When the page opens, the fields contain 3,000,000&nbsp;₽, 16% per year, and 240 months.</li>
 </ul>
-<h2>Расчёт платежа</h2>
+<h2>Payment Calculation</h2>
 <ul>
-<li>При положительной ставке платёж считается по аннуитетной формуле.</li>
-<li>При ставке 0% годовых платёж равен сумме кредита, делённой на срок в месяцах.
-Пример: 120&nbsp;000&nbsp;₽, 0%, 12 месяцев → платёж 10&nbsp;000&nbsp;₽.</li>
-<li>На экране один результат — ежемесячный платёж; общая сумма выплат, переплата и
-график платежей не показываются.</li>
+<li>At a positive rate, the payment is calculated using the annuity formula.</li>
+<li>At an annual rate of 0%, the payment equals the loan amount divided by the term in months. Example: 120,000&nbsp;₽, 0%, 12 months → payment of 10,000&nbsp;₽.</li>
+<li>The screen shows one result, the monthly payment. Total payments, overpayment, and a payment schedule are not shown.</li>
 </ul>
-<h2>Ограничения значений</h2>
+<h2>Value Constraints</h2>
 <ul>
-<li>Срок: целое число месяцев от 6 до 360 (доработка DEMO-1402).</li>
-<li>Сумма кредита: минимальная и максимальная сумма не ограничены.</li>
-<li>Ставка: 0% годовых допускается; отрицательная ставка не допускается.</li>
+<li>Term: a whole number of months from 6 to 360 (change DEMO-1402).</li>
+<li>Loan amount: there is no minimum or maximum.</li>
+<li>Rate: 0% per year is allowed; a negative rate is not allowed.</li>
 </ul>
-<h2>Поддерживаемые браузеры</h2>
+<h2>Supported Browsers</h2>
 <ul>
-<li>Google Chrome, Mozilla Firefox, Safari и другие современные браузеры.</li>
-<li>Internet Explorer не поддерживается: с 14.06.2023 страница в нём не проверяется.</li>
+<li>Google Chrome, Mozilla Firefox, Safari, and other modern browsers.</li>
+<li>Internet Explorer is not supported. The page has not been tested in it since 2023-06-14.</li>
 </ul>
-<h2>Хранение данных</h2>
+<h2>Data Storage</h2>
 <ul>
-<li>Расчёт выполняется по нажатию кнопки «Рассчитать» в браузере пользователя;
-введённые значения и результаты никуда не отправляются.</li>
-<li>Результаты расчётов между визитами не сохраняются; при повторном открытии страницы
-отображаются начальные значения.</li>
+<li>The calculation runs in the user’s browser when they click “Calculate.” Entered values and results are not sent anywhere.</li>
+<li>Calculation results are not saved between visits. The initial values appear when the page is reopened.</li>
 </ul>
-<h2>Связанные материалы</h2>
+<h2>Related Materials</h2>
 <ul>
-<li><a href="tz-2021.docx" download>ТЗ версии 1.0 от 01.02.2021 (скачать документ Word)</a>.</li>
-<li>Доработка DEMO-1210 «Новые начальные значения» (2022).</li>
-<li>Доработка DEMO-1421 «Прекращение поддержки Internet Explorer» (2023).</li>
-<li>Доработка DEMO-1402 «Ограничение срока 6–360 месяцев» (2023).</li>
+<li>Specification version 1.0, dated 2021-02-01 (<a href="tz-2021.docx" download>download the English Word document</a>).</li>
+<li>Change DEMO-1210 “New Initial Values” (2022).</li>
+<li>Change DEMO-1421 “End of Internet Explorer Support” (2023).</li>
+<li>Change DEMO-1402 “Term Limit of 6–360 Months” (2023).</li>
 </ul>
-<h2>Комментарии</h2>
-<p><strong>Марина Образцова · 14.03.2023</strong></p>
-<p>Коллеги, по сумме мы всё-таки договорились: минимум 10&nbsp;000&nbsp;₽. В текст страницы это
-не внесли — заведу отдельную задачу.</p>
+<h2>Comments</h2>
+<p><strong>Marina Obraztsova · 2023-03-14</strong></p>
+<p>Colleagues, we have agreed on the amount after all: the minimum is 10,000&nbsp;₽. This has not been added to the page text. I will create a separate task.</p>
 <blockquote>
-<p><strong>Олег Сидоренко · 15.03.2023</strong></p>
-<p>Понял. Обновлю текст страницы при следующей правке.</p>
+<p><strong>Oleg Sidorenko · 2023-03-15</strong></p>
+<p>Understood. I will update the page text in the next revision.</p>
 </blockquote>
-<p><strong>Тестирование · 21.09.2023</strong></p>
-<p>Проверяли срок 1,5 месяца: появляется сообщение, но прежний платёж остаётся на
-экране. Так задумано?</p>
+<p><strong>Testing · 2023-09-21</strong></p>
+<p>We tested a term of 1.5 months. A message appears, but the previous payment remains on screen. Is this expected?</p>
 <blockquote>
-<p><strong>Олег Сидоренко · 22.09.2023</strong></p>
-<p>В ТЗ версии 1.0 было очищение результата, сделано иначе. Уточняю, что с этим
-делаем; страницу пока не меняю.</p>
+<p><strong>Oleg Sidorenko · 2023-09-22</strong></p>
+<p>Specification version 1.0 said to clear the result, but it was implemented differently. I am checking what to do about this. I am not changing the page yet.</p>
 </blockquote>
-<p><strong>Ирина Гордеева · 12.11.2023</strong></p>
-<p>Предлагаю считать платёж сразу при вводе, без кнопки: меньше нажатий.</p>
+<p><strong>Irina Gordeeva · 2023-11-12</strong></p>
+<p>I suggest calculating the payment as soon as values are entered, without a button. That means fewer clicks.</p>
 <blockquote>
-<p><strong>Олег Сидоренко · 13.11.2023</strong></p>
-<p>Обсудим отдельной задачей. Пока оставляем кнопку — так и в ТЗ.</p>
+<p><strong>Oleg Sidorenko · 2023-11-13</strong></p>
+<p>Let us discuss this in a separate task. For now, keep the button, as specified in the requirements.</p>
 </blockquote>
 
 </main>

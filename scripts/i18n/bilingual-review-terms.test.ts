@@ -1,18 +1,11 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-const CATALOGS = 'data/i18n/en';
+import { russianPairs } from './russian-catalog-test-support.ts';
+
 const englishTargets = (): Array<[string, string]> =>
-  readdirSync(CATALOGS)
-    .filter((name) => name.endsWith('.json'))
-    .flatMap((name) => {
-      const catalog: unknown = JSON.parse(readFileSync(`${CATALOGS}/${name}`, 'utf8'));
-      assert.ok(catalog && typeof catalog === 'object' && !Array.isArray(catalog));
-      return Object.entries(catalog).filter(
-        (entry): entry is [string, string] => typeof entry[1] === 'string',
-      );
-    });
+  russianPairs().map(({ english, russian }) => [russian.replaceAll('\u00a0', ' '), english]);
 
 await test('English copy names the connection check and the resources page the same way', () => {
   const pairs = englishTargets();

@@ -1,0 +1,126 @@
+/* Room for enlarged phone text. Some in-app browsers grow the letters and leave the line boxes as they were,
+   so a label, a heading and the text under it need a gap that the taller letters may use. Generated pages
+   (maturity maps) and lessons share these rules, hence the `:root` prefix: page styles load after this file. */
+@media (max-width: 480px) {
+  /* Gaps of the presentation stay as they are when the text grows: the words need that room. */
+  :root:root {
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px;
+    --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px; --space-20: 80px;
+  }
+
+  /* A word or a file name wider than the whole line continues on the next one. Nothing else wraps inside a
+     word: the line is as wide as the screen. Tables and code blocks keep their own rules and scroll. */
+  :root:root body :not(nav, nav *, table, table *, pre, pre *) { overflow-wrap: anywhere; }
+  :root:root body table { overflow-wrap: break-word; }
+  :root:root body :not(nav, nav *, code, pre, pre *) { hyphens: auto; hyphenate-limit-chars: 10 4 4; }
+  :root:root body .model-label { overflow-wrap: break-word; }
+  /* Laid out as a row, the text of a button shrinks to single letters. */
+  :root .step-copy .step-link { display: inline-block; padding-block: 10px; }
+  :root .beginner-extra > summary { display: block; }
+  :root:root body :is(.step-result code, .step-why code, .intent-page p code, .nobr-flag, .meta-token, .hero-title span) {
+    display: inline-block; max-width: 100%; white-space: normal;
+  }
+  /* The longest word of a heading fits the line at 160 %: Chrome does not hyphenate capitalised English words. */
+  :root body :is(.hero, .stage-maturity__intro, .intro--intent) h1 { font-size: 1.5rem; line-height: 1.2; }
+  :root body .route-card h2 { font-size: 1.25rem; line-height: 1.2; }
+  :root .step-list .step-copy > h3 { font-size: 1.25rem; }
+  :root .route-page .route-card { padding: 16px; }
+
+  :root body :is(.model-label, .intro-actions a, .repo-link) { white-space: normal; }
+  :root .repo-title { flex-wrap: wrap; }
+  :root :is(.repo-core, .repo-services) { grid-template-columns: minmax(0, 1fr); }
+
+  /* Label above a heading. */
+  :root body :is(.eyebrow, .reference-kicker, .maturity-kicker, .route-kind) { display: block; margin-bottom: 14px; }
+  :root body .slide .eyebrow { margin-bottom: 20px; }
+  :root body .reference-intro h1 { font-size: 1.75rem; line-height: 1.2; }
+  :root:root body #slide-1 .hero-title { margin-bottom: 28px; font-size: 1.5rem; line-height: 1.2; }
+  :root .slide-title { line-height: 1.15; }
+
+  /* Heading and the text under it. */
+  :root :is(.route-card, .team-practice, .maturity-levels__head) :is(h2, h3) + p,
+  :root :is(.route-card, .team-practice) p + p { margin-top: 14px; }
+  :root .hero h1 + p { margin-top: 20px; }
+  :root .intro--intent h1 { line-height: 1.2; }
+  :root .intro--intent h1 + p { margin-top: 22px; }
+  :root .slide h3 { margin-bottom: 14px; }
+  :root .route-outcome li > strong { display: block; margin-bottom: 10px; }
+  :root :is(.file-tile, .process-layer-label) > span { margin-top: 8px; }
+  :root .file-grid { grid-template-columns: minmax(0, 1fr); }
+  :root .maturity-ribbon li { gap: 8px; }
+  :root .process-tile { gap: 8px; }
+  :root .spec-anatomy { grid-template-columns: minmax(0, 1fr); }
+  :root .spec-anatomy strong { margin-bottom: 8px; }
+  :root .loop li { grid-template-columns: max-content minmax(0, 1fr); overflow-wrap: anywhere; }
+  :root .loop-arrow { grid-column: 2; line-height: 1.4; }
+  /* The circle grows with its number. */
+  :root .step-list .step-number { width: max-content; min-width: 36px; height: auto; min-height: 36px; padding: 4px; border-radius: 999px; }
+  :root .step-variant-tag { margin-bottom: 14px; }
+  /* The copy button stands above its command: inside the block, larger letters pushed it over the text. */
+  :root .terminal-copy > .example-toolbar { justify-content: flex-end; margin-bottom: 6px; }
+  :root .terminal-copy .copy-example { position: static; }
+  :root .terminal-copy.terminal-copy pre { padding-top: 11px; }
+  :root .level-card h4 { margin-bottom: 12px; }
+  :root .route-links small { margin-top: 10px; }
+  :root .bottleneck-callout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  :root :is(.service-item, .maturity-ribbon) { grid-template-columns: minmax(0, 1fr); }
+  :root .visual-kicker { display: grid; gap: 6px; }
+  :root .course-figure__table caption { width: calc(100vw - 112px); }
+  :root .step-instructions { --action-list-indent: 22px; }
+  :root :is(.course-figure__sequence, .workspace-map__flow, .step-actions li > :is(ul, ol)) { padding-inline: 22px 0; }
+  :root :is(.level-head, .context-version) { display: flex; flex-wrap: wrap; }
+  /* Questions and answers: the answer goes under its question. */
+  :root .meta-content--example > table:not(:has(th:nth-child(3))),
+  :root .meta-content--example > table:not(:has(th:nth-child(3))) :is(tbody, tr, td) { display: block; }
+  :root .meta-content--example > table:not(:has(th:nth-child(3))) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  :root .meta-content--example > table:not(:has(th:nth-child(3))) td:first-child { padding-bottom: 0; border-bottom: 0; font-weight: 700; }
+  :root .bottleneck-callout { padding: 14px; }
+  :root .loop li { gap: 10px; padding: 12px; }
+  :root .mockup-gitlab { padding: 12px 8px; }
+  :root .step-copy .mockup-gitlab__reviewers { padding: 0; }
+  :root .course-figure { padding-inline: 10px; }
+  :root:root :is(.team-practice, .route-outcome > div) ol { padding-inline: 22px 0; }
+  :root .specification-bridge { padding: 16px 12px; }
+  :root .opening-context { grid-template-columns: minmax(0, 1fr); }
+  :root .comparison th:first-child { width: 14.5rem; }
+  :root:root body .catalog-card h3 { overflow-wrap: break-word; }
+  :root .step-instructions h4 { margin-block: 18px 12px; }
+
+  /* Lists and notes. */
+  :root .course-map__facts span { margin-bottom: 8px; }
+  :root .step-git-note { margin-top: 16px; }
+  :root .step-actions li > :is(ul, ol) { margin-block: 12px; }
+  :root .mockup-gitlab__path { margin-bottom: 16px; }
+  :root .course-route__status { padding-block: 4px 2px; }
+
+  :root .resource-card > header > * { min-width: 0; max-width: 100%; }
+  :root .mockup-state { flex-wrap: wrap; white-space: normal; }
+
+  /* Five sections as five lines: the name and its count do not share half a phone. */
+  :root .reference-section--glossary .reference-group-index { grid-template-columns: minmax(0, 1fr); }
+  :root .reference-section--glossary .reference-group-index a {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; min-height: 44px;
+  }
+  :root :is(.reference-glossary-group, .reference-role-group) > header { flex-wrap: wrap; gap: 10px; }
+  :root .reference-role-map > div { grid-template-columns: minmax(0, 1fr); }
+  :root .reference-role-map dt { padding-bottom: 4px; border: 0; }
+  :root .reference-role-map dd { padding-top: 4px; }
+  /* The caption moves above the value when half a row is too narrow for both. */
+  :root #roles-c4 .reference-table tbody td { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: 2px 12px; }
+  :root .meta-content--example > table :is(th, td) { overflow-wrap: anywhere; }
+
+  /* Two columns of half a phone split the words: a row becomes a block with its step on top. */
+  :root #step-resources :is(.reference-table, tbody, tr, th, td) { display: block; }
+  :root #step-resources thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  :root #step-resources tbody th { padding-bottom: 0; border-bottom: 0; }
+
+  /* A finger needs 24px (WCAG 2.5.8). */
+  :root :is(.site-crumbs, .slide-links, .footer-nav, .reference-links, .resource-index, .resource-links, .resource-group) a,
+  :root .repo-link, :root .meta-content li > label { display: inline-block; min-height: 24px; }
+}
+@media (max-width: 345px) {
+  :root body :is(.hero, .stage-maturity__intro, .intro--intent) h1,
+  :root:root body #slide-1 .hero-title { font-size: 1.3125rem; }
+  :root .course-route__current > :first-child { display: none; }
+  :root body .route-card h2, :root .route-page :is(h2, h3), :root .step-list .step-copy > h3 { font-size: 1.125rem; }
+}

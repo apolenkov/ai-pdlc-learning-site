@@ -68,7 +68,7 @@ export const mountPreviews = (doc: Document, motion: boolean): void => {
     const title = card.querySelector('h4')?.textContent?.trim();
     badge.setAttribute(
       'aria-label',
-      `Ролик ${link.textContent ?? ''}${title ? ` · ${title}` : ''}`,
+      `Video ${link.textContent ?? ''}${title ? ` · ${title}` : ''}`,
     );
     badge.innerHTML = `<span aria-hidden="true">▶</span> ${escapeHtml(link.textContent ?? '')}`;
     card.append(badge);

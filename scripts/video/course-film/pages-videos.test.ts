@@ -17,6 +17,7 @@ import {
 import type { VideoSpec } from '../player/guide-video-spec.ts';
 import { LANDING_VIDEO } from '../player/landing-video.ts';
 import { findTranslation } from '../../i18n/core.ts';
+import { loadCatalog } from '../../i18n/edition/catalogs.ts';
 import { hebrewDictionary } from '../../i18n/hebrew/catalogs.ts';
 import {
   addCourseFilmFixture,
@@ -126,11 +127,13 @@ const scriptConfig = (
   const goal = spec.extra
     ? ` data-goal="${
         locale === 'en'
-          ? (spec.extra.goalEn ?? spec.extra.goal)
-          : locale === 'he'
-            ? (findTranslation(spec.extra.goal, hebrewDictionary(spec.page, sourceRoot)) ??
-              spec.extra.goal)
-            : spec.extra.goal
+          ? spec.extra.goal
+          : (findTranslation(
+              spec.extra.goal,
+              locale === 'he'
+                ? hebrewDictionary(spec.page, sourceRoot)
+                : loadCatalog(sourceRoot, 'ru', 'video-player'),
+            ) ?? spec.extra.goal)
       }"`
     : '';
   return `<script type="application/json" id="${filmChaptersId(spec)}" data-file="${file}" data-vtt="${vtt}" data-asset-base="../../media/guides/assets/video/"${goal}>[]</script>`;

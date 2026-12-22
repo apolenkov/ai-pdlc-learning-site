@@ -4,138 +4,138 @@ import type { LearnerGuide } from '../../../../../scripts/learner-guide-types.ts
 const designExample = `# Design: limit-credit-amount
 
 ## Context
-Учебное ограничение: доступ к системе банка закрыт, границы странице отдаёт сервис калькулятора. Формула и локальный расчёт остаются в браузере. Требование: intent-2-credit-limit.md; изменение: proposal.md.
+Learning constraint: access to the bank system is closed; the calculator service gives the page the limits. The formula and local calculation stay in the browser. Requirement: intent-2-credit-limit.md; change: proposal.md.
 
 ## Goals / Non-Goals
-Goals: проверять сумму по границам 10 000–100 000 000 ₽ включительно, полученным от сервиса; вне диапазона ошибка и «—»; формула не меняется.
-Non-Goals: менять формулу, хранить введённые значения и решать за владельца продукта поведение при сбое.
+Goals: check the amount against the limits 10 000–100 000 000 ₽ inclusive received from the service; outside the range an error and “—”; the formula does not change.
+Non-Goals: changing the formula, storing entered values, and deciding for the product owner what to show when the failure occurs.
 
 ## Decisions
-Вопрос: где проверять сумму?
-Вариант А. Страница проверяет сумму сама по полученным границам: сумма не уходит из браузера, ответ сразу; минус — страница может держать устаревшие границы.
-Вариант Б. Сервис проверяет сумму по свежим границам: границы всегда новые; минусы — сумма уходит на сервер, без связи проверки нет.
-Критерии и оценка:
-- Данные человека: А — сумма остаётся в браузере; Б — сумма уходит на сервер.
-- Свежесть границ: А — границы могут устареть; Б — границы всегда новые.
-- Работа без связи: А — проверка работает; Б — без связи проверки нет.
-- Проверяемость: А — проверяется в браузере без сети; Б — нужен доступный сервис.
-Решение: А.
+Question: where is the amount checked?
+Option A. The page checks the amount itself using the received limits: the amount does not leave the browser, the answer is immediate; downside — the page may hold stale limits.
+Option B. The service checks the amount against fresh limits: the limits are always new; downsides — the amount goes to the server, and without a connection there is no check.
+Criteria and assessment:
+- Personal data: A — the amount stays in the browser; B — the amount goes to the server.
+- Freshness of limits: A — limits may become stale; B — limits are always new.
+- Working offline: A — the check works; B — without a connection there is no check.
+- Verifiability: A — checked in the browser without a network; B — a reachable service is required.
+Decision: A.
 
-### ADR-001: Проверять сумму на странице по границам сервиса
+### ADR-001: Check the amount on the page using limits from the service
 Status: proposed
-Context: система банка закрыта для страницы, сервис калькулятора отдаёт границы; расчёт идёт в браузере.
-Decision: страница получает границы у сервиса и сама проверяет сумму; формула остаётся в браузере.
-Consequences: плюсы — сумма не уходит из браузера, ответ сразу; минусы — границы могут устареть, проверку нужно сопровождать.
+Context: the bank system is closed to the page, the calculator service provides the limits; the calculation runs in the browser.
+Decision: the page gets the limits from the service and checks the amount itself; the formula stays in the browser.
+Consequences: pros — the amount does not leave the browser, the answer is immediate; cons — limits may become stale, and the check must be maintained.
 
 ## Risks / Trade-offs
-- [Цена выбранного варианта: устаревшие границы на странице] → обновлять границы по согласованному правилу и проверить сценарий смены лимита.
-- [Сервис границ недоступен] → показать согласованную ошибку после ответа владельца продукта; границы из кода не подставлять.
-Пересмотреть, если: границы станут меняться так часто, что страница не успеет их обновить, или появится требование проверять сумму на сервере.
+- [Cost of the chosen option: stale limits on the page] → refresh the limits by an agreed rule and check the scenario where the limit changes.
+- [The limits service is unavailable] → show an agreed error after the product owner answers; do not enter limits from code.
+Revisit if: the limits start changing faster than the page can refresh them, or a requirement appears to check the amount on the server.
 
 ## Migration Plan
-1. Подключить страницу к сервису границ. 2. Добавить проверку суммы на странице. 3. Проверить сценарии и откат.
-Проверка: 10 000 и 100 000 000 ₽ считаются; 9 999 и 100 000 001 ₽ дают ошибку и «—».
+1. Connect the page to the limits service. 2. Add the amount check on the page. 3. Check scenarios and rollback.
+Check: 10 000 and 100 000 000 ₽ are calculated; 9 999 and 100 000 001 ₽ produce an error and “—”.
 
 ## Open Questions
-Что показывать при сбое системы банка? Решает владелец продукта; поведение не придумываем.`;
+What to show when the bank system fails? The product owner decides; we do not invent behavior.`;
 
 const designTemplate = `# Design: limit-credit-amount
 
 ## Context
-Учебное ограничение: доступ к системе банка закрыт, границы странице отдаёт сервис калькулятора. Формула и локальный расчёт остаются в браузере. Требование: intent-2-credit-limit.md; изменение: proposal.md.
+Learning constraint: access to the bank system is closed; the calculator service gives the page the limits. The formula and local calculation stay in the browser. Requirement: intent-2-credit-limit.md; change: proposal.md.
 
 ## Goals / Non-Goals
 Goals: <...> Non-Goals: <...>
 
 ## Decisions
-Вопрос: когда калькулятор получает новые лимиты?
-Вариант А. При каждом открытии страницы: плюсы <...>, минусы <...>.
-Вариант Б. По расписанию с хранением последних значений: плюсы <...>, минусы <...>.
-Критерии и оценка:
-- Свежесть границ: А — <...>; Б — <...>.
-- Работа без связи: А — <...>; Б — <...>.
-- Сложность сопровождения: А — <...>; Б — <...>.
-- Проверяемость: А — <...>; Б — <...>.
-Решение: <А или Б>.
+Question: when does the calculator get new limits?
+Option A. On every page open: pros <...>, cons <...>.
+Option B. On a schedule while storing the latest values: pros <...>, cons <...>.
+Criteria and assessment:
+- Freshness of limits: A — <...>; B — <...>.
+- Working offline: A — <...>; B — <...>.
+- Maintenance complexity: A — <...>; B — <...>.
+- Verifiability: A — <...>; B — <...>.
+Decision: <A or B>.
 
-### ADR-001: <название решения>
+### ADR-001: <decision title>
 Status: proposed
-Context: <действующие силы и ограничения словами>
-Decision: <что выбираем и что делаем>
-Consequences: плюсы — <...>; минусы — <...>.
+Context: <driving forces and constraints in plain words>
+Decision: <what we choose and do>
+Consequences: pros — <...>; cons — <...>.
 
 ## Risks / Trade-offs
-- [Цена выбранного варианта: <...>] → <что делаем>
-- [<внешний риск>] → <что делаем>
-Пересмотреть, если: <изменение требований или ограничений>
+- [Cost of the chosen option: <...>] → <what we do>
+- [<external risk>] → <what we do>
+Revisit if: <requirements or constraints change>
 
 ## Migration Plan
-1. <шаг>
-Проверка: 10 000 и 100 000 000 ₽ считаются; 9 999 и 100 000 001 ₽ дают ошибку и «—».
+1. <step>
+Check: 10 000 and 100 000 000 ₽ are calculated; 9 999 and 100 000 001 ₽ produce an error and “—”.
 
 ## Open Questions
-Что показывать при сбое системы банка? Решает владелец продукта; поведение не придумываем.`;
+What to show when the bank system fails? The product owner decides; we do not invent behavior.`;
 
 export const stage: LearnerGuide = {
   title: courseNames.guides.architecture.title,
   summary:
-    'Вы запишете одно архитектурное решение для limit-credit-amount в design.md OpenSpec по формату ADR (Architecture Decision Record — короткая запись решения). По этому файлу архитектор проверит решение до кода, а разработчик поймёт, что делать.',
+    'You will record one architectural decision for limit-credit-amount in OpenSpec design.md in ADR format (Architecture Decision Record: a short decision record). The architect will use this file to review the decision before code, and the developer will understand what to do.',
   output:
-    'Файл openspec/changes/limit-credit-amount/design.md: одно архитектурное решение о том, когда калькулятор получает новые лимиты, — два варианта, оценка по критериям, ADR, последствия, проверка и условия пересмотра; статус «предложено» до утверждения архитектором.',
+    'File openspec/changes/limit-credit-amount/design.md: one architectural decision about when the calculator receives new limits — two options, criterion assessment, ADR, consequences, check, and revisit conditions; status “proposed” until the architect approves it.',
   check: [
-    'В design.md два настоящих варианта и короткая оценка А и Б по каждому критерию?',
-    'В design.md записана проверка: 10 000 и 100 000 000 ₽ считаются, 9 999 и 100 000 001 ₽ дают ошибку и «—»; формула и локальный расчёт не меняются?',
-    'В ADR есть заголовок «ADR-001: …», статус, контекст словами, решение и последствия — и хорошие, и плохие? Риски называют цену выбранного варианта?',
-    'Указаны статус, ссылки на требование и изменение, условия пересмотра «Пересмотреть, если»?',
-    'Сохранены разделы design.md OpenSpec: контекст, цели / вне цели, решения, риски и компромиссы, план миграции, открытые вопросы?',
+    'Does design.md have two real options and a short assessment of A and B for each criterion?',
+    'Does design.md record a check: 10 000 and 100 000 000 ₽ are calculated, 9 999 and 100 000 001 ₽ produce an error and “—”; the formula and local calculation do not change?',
+    'Does the ADR have a heading “ADR-001: …”, a status, context in plain words, a decision, and consequences — both good and bad? Do the risks name the cost of the chosen option?',
+    'Are the status, links to the requirement and change, and the revisit condition “Revisit if” stated?',
+    'Does it keep the OpenSpec design.md sections: context, goals / non-goals, decisions, risks and trade-offs, migration plan, open questions?',
   ],
   checkAnswer:
-    '<p><strong>Разобранный ответ.</strong> В задании два варианта. <strong>А — при каждом открытии страницы:</strong> границы запрашиваются при открытии, они свежие, пока сервис доступен; без связи новых границ нет. <strong>Б — по расписанию с хранением последних значений:</strong> страница берёт сохранённые границы и работает без связи, но между обновлениями они могут устареть; нужны хранение и задание обновления. А лучше, когда связь есть и важна свежесть границ; Б — когда нужна работа без связи и допустимо отставание. Поведение при сбое решает владелец продукта — это остаётся открытым вопросом.</p>',
+    '<p><strong>Worked answer.</strong> The task has two options. <strong>A — on every page open:</strong> the limits are requested on opening, they are fresh while the service is available; without a connection there are no new limits. <strong>B — on a schedule while storing the latest values:</strong> the page uses the stored limits and works offline, but the limits may become stale between updates; storage and an update job are needed. A is better when there is a connection and fresh limits matter; B is better when working offline is needed and a delay is acceptable. The product owner decides the behavior on failure — it remains an open question.</p>',
   next: 'delivery',
   tools: ['VS Code', 'OpenSpec CLI', 'Markdown'],
   roles: [
-    'Архитектор проверяет решение и утверждает ADR; владелец продукта подтверждает смысл требований; модель готовит черновик по запросу.',
+    'The architect reviews the decision and approves the ADR; the product owner confirms the meaning of the requirements; the model prepares a draft on request.',
   ],
-  corporate: 'Храните design.md в папке изменения OpenSpec в Git рядом с требованиями.',
+  corporate: 'Keep design.md in the OpenSpec change folder in Git next to the requirements.',
   workaround:
-    'Если система банка ещё не выдаёт границы, запишите открытый вопрос и не подставляйте вымышленные значения.',
+    'If the bank system does not provide the limits yet, record an open question and do not substitute invented values.',
   steps: [
     {
-      title: 'Одно решение в design.md',
+      title: 'One decision in design.md',
       links: [
-        ['ADR: шаблон Найгарда (adr.github.io)', 'https://adr.github.io/adr-templates/'],
+        ['ADR: Nygard template (adr.github.io)', 'https://adr.github.io/adr-templates/'],
         [
-          'OpenSpec: схема spec-driven и design.md',
+          'OpenSpec: spec-driven schema and design.md',
           'https://openspec.dev/docs/schemas/spec-driven',
         ],
       ],
       actions: [
-        'Откройте свой черновик <code>openspec/changes/limit-credit-amount/design.md</code>, созданный на шаге 5 курса, и сверьте его с шаблоном из блока «Шаблон · design.md»: дополните недостающее, уже написанное сохраните. Если файла нет, создайте его из шаблона. Остальные файлы изменения и код не меняйте. Факты и требования — в <a href="examples/credit-calculator-intents/intent-2-credit-limit.html">замысле «Лимит суммы из системы банка»</a> (<a href="examples/credit-calculator-intents/intent-2-credit-limit.md" download>Скачать .md</a>). В терминале:<pre><code>npm exec openspec -- instructions design --change limit-credit-amount</code></pre>Команда показывает разделы OpenSpec, но файл не создаёт и блок ADR не добавляет: его добавляет этот урок.',
-        'Решите сами, когда калькулятор получает новые лимиты. Схема и пример разбирают другое решение: где проверять сумму; в свой файл его не переносите. Сравните два варианта из шаблона — при каждом открытии страницы и по расписанию с хранением последних значений — по критериям: свежесть границ, работа без связи, сложность сопровождения, проверяемость. Выберите вариант и запишите решение, последствия и проверку в <code>design.md</code>. Модель (ИИ) по вашему запросу готовит только черновик по вашим фактам и шаблону: не выбирает вариант за вас, не придумывает требования и не меняет файлы без вашей команды.',
-        'Проверьте файл по самопроверке на этой странице. Автор ставит статус «предложено»; архитектор утверждает ADR, владелец продукта подтверждает, что решение не меняет смысл требований. Требования, формулу и код на этом уроке не меняйте.',
-        'Сохраните изменённый <code>design.md</code> коммитом и проведите через запрос на слияние (Merge Request, MR) с комментарием архитектора. В практикуме разработки нужна принятая версия требований — новый <code>PLANNING_SHA</code> после этого MR.',
+        'Open your draft <code>openspec/changes/limit-credit-amount/design.md</code>, created in course step 5, and compare it with the template in the “Template · design.md” block: add what is missing and keep what is already written. If the file does not exist, create it from the template. Do not change the other change files or the code. Facts and requirements are in <a href="examples/credit-calculator-intents/intent-2-credit-limit.html">the intent “Amount limit from the bank system”</a> (<a href="examples/credit-calculator-intents/intent-2-credit-limit.md" download>Download .md</a>). In the terminal:<pre><code>npm exec openspec -- instructions design --change limit-credit-amount</code></pre>The command shows the OpenSpec sections but does not create the file and does not add the ADR block: this lesson adds it.',
+        'Decide yourself when the calculator gets new limits. The diagram and the example show a different decision: where the amount is checked; do not copy it into your file. Compare the two options from the template — on every page open and on a schedule while storing the latest values — by these criteria: freshness of limits, working offline, maintenance complexity, verifiability. Choose an option and record the decision, consequences, and check in <code>design.md</code>. On your request, the model (AI) prepares only a draft from your facts and template: it does not choose an option for you, invent requirements, or change files without your command.',
+        'Check the file with the self-check on this page. The author sets the status “proposed”; the architect approves the ADR, and the product owner confirms that the decision does not change the meaning of the requirements. Do not change the requirements, formula, or code in this lesson.',
+        "Save the changed <code>design.md</code> with a commit and take it through a merge request (Merge Request, MR) with the architect's comment. The development workshop needs the accepted version of the requirements — the new <code>PLANNING_SHA</code> after this MR.",
       ],
       example: {
-        label: 'Пример · design.md для limit-credit-amount (учебный)',
+        label: 'Example · design.md for limit-credit-amount (practice)',
         i18nPre: 'template',
         content: designExample,
       },
       examples: [
         {
-          label: 'Шаблон · design.md (дополните им свой черновик)',
+          label: 'Template · design.md (use it to complete your draft)',
           i18nPre: 'template',
           content: designTemplate,
         },
       ],
       result:
-        'В <code>openspec/changes/limit-credit-amount/design.md</code> лежит одно архитектурное решение: два варианта, оценка по критериям, ADR, последствия, проверка и условия пересмотра; остальные файлы изменения и код не тронуты.',
+        'In <code>openspec/changes/limit-credit-amount/design.md</code> there is one architectural decision: two options, criterion assessment, ADR, consequences, check, and revisit conditions; the other change files and code are untouched.',
       trouble:
-        'Если в файле нет двух вариантов, критериев или проверки, дополните его. Если решение противоречит требованиям, вернитесь к требованиям и согласуйте новое решение с архитектором и владельцем продукта.',
+        'If the file lacks two options, criteria, or a check, add them. If the decision conflicts with the requirements, return to the requirements and agree on a new decision with the architect and product owner.',
       advanced: null,
       figure: {
-        html: '<figure class="course-figure course-figure--wide"><div class="course-figure__viewport" role="group" tabindex="0" aria-label="Схема с прокруткой при узком окне"><svg viewBox="0 0 1200 190" role="img" aria-labelledby="arch-fig-t arch-fig-d"><title id="arch-fig-t">От контекста к решению и проверке</title><desc id="arch-fig-d">Учебное ограничение: доступ к системе банка закрыт, границы странице отдаёт сервис калькулятора. Два варианта: страница проверяет сумму сама или сервис проверяет её по свежим границам. Критерии: данные человека, свежесть границ, работа без связи, проверяемость. Решение: страница проверяет сумму сама, статус предложено. Проверка: границы 10 000 и 100 000 000 ₽ включительно, вне диапазона ошибка и «—».</desc><defs><marker id="arch-fig-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#216650"/></marker></defs><g><rect x="20" y="24" width="208" height="140" rx="12" fill="#fffdf8" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="32" y="54">Контекст</text><text class="course-figure__small" x="32" y="84">лимиты из системы</text><text class="course-figure__small" x="32" y="106">банка; внешняя</text><text class="course-figure__small" x="32" y="128">зависимость</text></g><path d="M228 94H260" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#arch-fig-arrow)"/><g><rect x="262" y="24" width="208" height="140" rx="12" fill="#fffdf8" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="274" y="54">Два варианта</text><text class="course-figure__small" x="274" y="84">А: проверка</text><text class="course-figure__small" x="274" y="106">на странице</text><text class="course-figure__small" x="274" y="128">Б: в сервисе</text></g><path d="M470 94H502" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#arch-fig-arrow)"/><g><rect x="504" y="24" width="208" height="140" rx="12" fill="#fffdf8" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="516" y="54">Критерии</text><text class="course-figure__small" x="516" y="80">данные человека,</text><text class="course-figure__small" x="516" y="102">свежесть границ,</text><text class="course-figure__small" x="516" y="124">работа без связи,</text><text class="course-figure__small" x="516" y="146">проверяемость</text></g><path d="M712 94H744" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#arch-fig-arrow)"/><g><rect x="746" y="24" width="208" height="140" rx="12" fill="#e3f0ea" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="758" y="54">Решение</text><text class="course-figure__small" x="758" y="84">А: проверка</text><text class="course-figure__small" x="758" y="106">на странице</text><text class="course-figure__small" x="758" y="128">статус: предложено</text></g><path d="M954 94H986" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#arch-fig-arrow)"/><g><rect x="988" y="24" width="196" height="140" rx="12" fill="#fffdf8" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="1000" y="54">Проверка</text><text class="course-figure__small" x="1000" y="84">границы 10 000 и</text><text class="course-figure__small" x="1000" y="106">100 000 000 ₽;</text><text class="course-figure__small" x="1000" y="128">вне — ошибка и «—»</text></g></svg></div><figcaption>Пример: от контекста к решению и проверке, один выбор и его последствия.</figcaption></figure>',
+        html: '<figure class="course-figure course-figure--wide"><div class="course-figure__viewport" role="group" tabindex="0" aria-label="The diagram scrolls in a narrow window"><svg viewBox="0 0 1200 190" role="img" aria-labelledby="arch-fig-t arch-fig-d"><title id="arch-fig-t">From context to decision and check</title><desc id="arch-fig-d">Learning constraint: access to the bank system is closed; the calculator service gives the page the limits. Two options: the page checks the amount itself or the service checks it against fresh limits. Criteria: personal data, freshness of limits, working offline, verifiability. Decision: the page checks the amount itself, status proposed. Check: limits 10 000 and 100 000 000 ₽ inclusive, out of range an error and “—”.</desc><defs><marker id="arch-fig-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#216650"/></marker></defs><g><rect x="20" y="24" width="208" height="140" rx="12" fill="#fffdf8" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="32" y="54">Context</text><text class="course-figure__small" x="32" y="84">limits from the bank</text><text class="course-figure__small" x="32" y="106">system; external</text><text class="course-figure__small" x="32" y="128">dependency</text></g><path d="M228 94H260" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#arch-fig-arrow)"/><g><rect x="262" y="24" width="208" height="140" rx="12" fill="#fffdf8" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="274" y="54">Two options</text><text class="course-figure__small" x="274" y="84">A: check</text><text class="course-figure__small" x="274" y="106">on the page</text><text class="course-figure__small" x="274" y="128">B: in the service</text></g><path d="M470 94H502" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#arch-fig-arrow)"/><g><rect x="504" y="24" width="208" height="140" rx="12" fill="#fffdf8" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="516" y="54">Criteria</text><text class="course-figure__small" x="516" y="80">personal data,</text><text class="course-figure__small" x="516" y="102">freshness of limits,</text><text class="course-figure__small" x="516" y="124">working offline,</text><text class="course-figure__small" x="516" y="146">verifiability</text></g><path d="M712 94H744" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#arch-fig-arrow)"/><g><rect x="746" y="24" width="208" height="140" rx="12" fill="#e3f0ea" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="758" y="54">Decision</text><text class="course-figure__small" x="758" y="84">A: check</text><text class="course-figure__small" x="758" y="106">on the page</text><text class="course-figure__small" x="758" y="128">status: proposed</text></g><path d="M954 94H986" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#arch-fig-arrow)"/><g><rect x="988" y="24" width="196" height="140" rx="12" fill="#fffdf8" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="1000" y="54">Check</text><text class="course-figure__small" x="1000" y="84">limits 10 000 and</text><text class="course-figure__small" x="1000" y="106">100 000 000 ₽;</text><text class="course-figure__small" x="1000" y="128">outside — error and “—”</text></g></svg></div><figcaption>Example: from context to decision and check, one choice and its consequences.</figcaption></figure>',
       },
-      nextUse: { href: 'd1-delivery.html', label: 'Практикум разработки' },
+      nextUse: { href: 'd1-delivery.html', label: 'Development workshop' },
     },
   ],
 };

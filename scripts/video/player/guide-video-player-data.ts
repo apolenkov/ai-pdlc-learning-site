@@ -13,7 +13,6 @@ export const playerData = (
   spec: VideoSpec,
   manifest: VideoManifest,
   video: VideoManifest,
-  locale: 'en' | 'ru',
   tracks: { vtt: string; chapters: string },
   chaptersBytes: Buffer,
   hasPoster: boolean,
@@ -27,22 +26,15 @@ export const playerData = (
     ...(assetBase ? [['asset-base', assetBase]] : []),
     ['vtt', basename(tracks.vtt)],
     ...(captions ? CAPTION_LANGUAGES.map((lang) => [`vtt-${lang}`, captions[lang]]) : []),
-    ['aria', locale === 'en' ? (spec.ariaEn ?? spec.aria) : spec.aria],
+    ['aria', spec.aria],
     ['steps', spec.steps ? '1' : '0'],
-    ...(spec.playerTitle
-      ? [
-          [
-            'player-title',
-            locale === 'en' ? (spec.playerTitleEn ?? spec.playerTitle) : spec.playerTitle,
-          ],
-        ]
-      : []),
+    ...(spec.playerTitle ? [['player-title', spec.playerTitle]] : []),
     ...(hasPoster ? [['poster', basename(spec.poster)]] : []),
     ...(extra
       ? [
           ['slot', extra.anchor],
           ['id', extra.id],
-          ['goal', locale === 'en' ? (extra.goalEn ?? extra.goal) : extra.goal],
+          ['goal', extra.goal],
         ]
       : []),
   ]
@@ -52,5 +44,5 @@ export const playerData = (
     '<',
     '\\u003c',
   );
-  return `${guideVideoOverlay(spec.page, extra?.id, locale)}${creditTemplate(suffix, video.audio ?? manifest.audio, locale)}<script type="application/json" id="guide-video-chapters${suffix}" ${attrs}>${chapters}</script>`;
+  return `${guideVideoOverlay(spec.page, extra?.id)}${creditTemplate(suffix, video.audio ?? manifest.audio)}<script type="application/json" id="guide-video-chapters${suffix}" ${attrs}>${chapters}</script>`;
 };

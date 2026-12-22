@@ -8,8 +8,8 @@
   --resource-template-bg: #fbfaf4;
 }
 .resources-page .reference-intro h1 { max-width: 18ch; }
-/* Критерий PASS пакета: на 1440 нет текста мельче 13 px. Кикер приходит из общего help-reference.css (.75rem),
-   поэтому поднимаем его здесь по контейнеру страницы, общий файл не трогаем. */
+/* At 1440 no text is smaller than 13 px. The kicker comes from the shared help-reference.css (.75rem),
+   so it is raised here through the page container and the shared file stays as it is. */
 .resources-page .reference-kicker { font-size: .82rem; }
 .resource-index { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .resource-index a { min-height: 44px; padding: 11px 14px; border: 1px solid var(--reference-line); border-radius: 999px; background: var(--course-white); color: var(--reference-ink); font-size: .82rem; font-weight: 800; text-decoration: none; }
@@ -37,13 +37,13 @@ span.resource-card__action:hover { background: none; }
 .resource-card__request h4 { margin: 0 0 8px; font-size: 1.05rem; letter-spacing: -.02em; }
 .resource-card__request > p { margin: 0 0 12px; color: var(--reference-muted); }
 .resource-request__links { font-size: .88rem; }
-/* Кнопки не наследуют шрифт страницы: браузер рисует их Arial (находка lint:ui, правило font-family). */
+/* Buttons do not inherit the page font: without this rule the browser draws them in Arial. */
 .resources-page button { font-family: inherit; }
 .copy-request { display: inline-flex; min-height: 44px; align-items: center; margin-top: 12px; padding: 10px 16px; border: 1px solid var(--reference-blue); border-radius: 8px; background: var(--course-white); color: var(--reference-blue); font-size: .85rem; font-weight: 850; cursor: pointer; }
 .copy-request:hover, .copy-request:focus-visible { background: var(--reference-blue-soft); }
 .copy-status { display: block; min-height: 1.4em; margin-top: 6px; color: var(--reference-muted); font-size: .85rem; }
 .resource-request-template { margin: 8px 0 0; padding: 12px 14px; border: 1px solid var(--reference-line); border-radius: 8px; background: var(--course-paper-tint); color: var(--reference-ink); font: .82rem/1.5 var(--course-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace); white-space: pre-wrap; overflow-wrap: anywhere; }
-/* Текст заявки — 70 строк: открытой остаётся кнопка «Скопировать» и порядок шагов, текст раскрывается по клику. */
+/* The request text is 70 lines long: the "Copy" button and the order of steps stay open, the text opens on a click. */
 .request-more { margin-top: 10px; border: 1px solid var(--reference-line); border-radius: 8px; background: var(--course-paper-tint); }
 .request-more > summary { padding: 12px 14px; cursor: pointer; color: var(--reference-ink); font-size: .88rem; font-weight: 850; }
 .request-more > summary:hover, .request-more > summary:focus-visible { background: var(--reference-blue-soft); }
@@ -82,8 +82,8 @@ code { font-family: var(--course-font-mono, ui-monospace, SFMono-Regular, Menlo,
 :where(.resources-page a):focus-visible { outline: 3px solid var(--reference-blue); outline-offset: 3px; }
 :where(.copy-request, .resource-more > summary, .request-more > summary, .resource-request-template):focus-visible { outline: 3px solid var(--reference-blue); outline-offset: 3px; }
 
-/* Длинный список инструментов (18 пунктов) раскладывается на всю ширину в три колонки,
-   иначе под средней и правой карточками остаётся пустое поле ~940×1070 px. */
+/* The long list of tools (18 items) takes the full width in three columns;
+   otherwise an empty field of about 940×1070 px stays under the middle and right cards. */
 @media (min-width: 1100px) {
   .resource-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .resource-groups > .resource-group:first-child { grid-column: 1 / -1; }
@@ -91,7 +91,7 @@ code { font-family: var(--course-font-mono, ui-monospace, SFMono-Regular, Menlo,
   .resource-groups > .resource-group:first-child .resource-links li { break-inside: avoid; }
 }
 
-/* Снимок панели Extensions обрезан до 425 px: подпись встаёт рядом, чтобы карточка не пустовала справа. */
+/* The capture of the Extensions panel is cropped to 425 px: the caption stands beside it, so the card is not empty on the right. */
 .resource-shot { margin: 12px 0; }
 @media (min-width: 900px) {
   .resource-shot { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 20px; align-items: start; }

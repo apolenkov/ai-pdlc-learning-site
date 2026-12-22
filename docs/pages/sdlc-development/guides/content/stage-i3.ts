@@ -5,137 +5,140 @@ import { intentFigure } from './intent-figure.ts';
 export const stage: LearnerGuide = {
   title: courseNames.guides['i3'].title,
   summary:
-    'Вход\u00a0— intent.md после шагов 1–2: проблема, эффект, границы, вопросы. Выход\u00a0— заполнены разделы «План изменений» и\u00a0«Риски»: результат разложен на\u00a0самостоятельные изменения с\u00a0идентификаторами change-1…, у\u00a0каждого заданы результат, роль, зависимость и\u00a0признак готовности, названы риски с\u00a0запасным ходом.',
+    'Input: intent.md after steps 1–2: problem, effect, boundaries, questions. Output: the "Change plan" and "Risks" sections are filled in: the outcome is broken down into independent changes with the identifiers change-1…, each with an outcome, a role, a dependency and a done criterion, and the risks are named, each with a fallback.',
   output:
-    'Разделы «План изменений» и\u00a0«Риски» заполнены: каждое изменение опирается на\u00a0обращение или подтверждённый ответ, у\u00a0каждой строки идентификатор, зависимости названы по\u00a0смыслу, у\u00a0каждого риска есть запасной ход, числа эффекта помечены как учебные.',
+    'The “Change Plan” and “Risks” sections are filled in. Each change rests on the request or on a confirmed answer, and each line has an identifier. Only dependencies that follow from the meaning are named. Each risk has a fallback, and the impact numbers are marked as training data.',
   check: [
-    'План разложен на\u00a0самостоятельные изменения: у\u00a0каждого результат, роль, зависимость и\u00a0признак готовности.',
-    'В\u00a0плане нет календарных обещаний; строки\u00a0— продуктовые изменения, а\u00a0не\u00a0технические задачи реализации.',
-    'Каждая строка\u00a0— будущее изменение этапа «Анализ требований», идентификаторы change-1… на\u00a0месте.',
-    'Зависимости названы по\u00a0смыслу: где связи нет, порядок назван решением владельца.',
-    'Для каждого риска записано, что мы сделаем, если он возникнет.',
-    'Пишет владелец продукта, аналитик помогает, техлид комментирует реализуемость плана.',
+    'The plan is broken down into standalone changes, each with an outcome, a role, a dependency and a done criterion.',
+    'The plan has no calendar commitments. Its lines are product changes, not technical implementation tasks.',
+    'Each line is a future change for the “Requirements Analysis” stage, and the identifiers change-1… are in place.',
+    "Only dependencies that follow from the meaning are named. Where there is no link, the order is marked as the owner's decision.",
+    'Each risk has a plan for what to do if it occurs.',
+    'The product owner writes, the analyst helps, and the tech lead comments on whether the plan can be built.',
   ],
   next: 'i4',
-  tools: ['Браузер', 'Markdown'],
-  roles: ['Пишет владелец продукта, аналитик помогает, техлид комментирует реализуемость плана.'],
+  tools: ['Browser', 'Markdown'],
+  roles: [
+    'The product owner writes, the analyst helps, and the tech lead comments on whether the plan can be built.',
+  ],
   corporate:
-    'Ведите intent.md в\u00a0Git рядом с\u00a0кодом: история версий показывает, кто и\u00a0когда менял документ.',
+    'Keep intent.md in Git next to the code: the version history shows who changed the document and when.',
   workaround:
-    'Если строка опирается на\u00a0догадку, а\u00a0не\u00a0на\u00a0ответ, верните вопрос владельцу продукта и\u00a0оставьте его в\u00a0«Открытых вопросах».',
+    'If a line rests on a guess instead of an answer, send the question back to the product owner and keep it under “Open Questions”.',
   learning: [
-    'Разложить результат на\u00a0самостоятельные изменения: у\u00a0каждого результат, роль, зависимость и\u00a0признак готовности.',
-    'Назвать у\u00a0каждого риска запасной ход.',
+    'Break the result down into standalone changes, each with an outcome, a role, a dependency and a done criterion.',
+    'Name a fallback for each risk.',
   ],
   steps: [
     {
-      title: 'Что такое план изменений',
-      why: 'План изменений\u00a0— перечень самостоятельных изменений, из\u00a0которых состоит результат: у\u00a0каждого названы результат для\u00a0человека, роль исполнителя, зависимость и\u00a0признак готовности. Календарных обещаний в\u00a0плане нет: план фиксирует состав и\u00a0порядок изменений. Это продуктовые изменения (что меняется для\u00a0человека), а\u00a0не\u00a0технические задачи реализации (как писать код). Каждая строка плана станет отдельным изменением OpenSpec на этапе «Анализ требований».',
+      title: 'What a change plan is',
+      why: 'A change plan is a list of the standalone changes that make up the result. Each change names the outcome for a person, the role of whoever does the work, a dependency and a done criterion. The plan makes no calendar commitments. It records which changes there are and in what order. These are product changes (what changes for a person), not technical implementation tasks (how to write the code). Each line of the plan will become a separate OpenSpec change at the “Requirements Analysis” stage.',
       actions: [
-        'Прочитайте результат из\u00a0<a href="i1-effect.html">шага 1 курса «Проблема и\u00a0эффект»</a> и\u00a0спросите: из\u00a0каких самостоятельных изменений он состоит.',
-        'Запишите каждое изменение строкой: изменение, результат, роль, зависимость, признак готовности.',
-        'Проверьте: в\u00a0плане нет календарных обещаний и\u00a0технических задач реализации.',
+        'Read the Outcome from <a href="i1-effect.html">step 1 of the “Problem and Impact” course</a> and ask which standalone changes it consists of.',
+        'Write each change as one line: change, outcome, role, dependency, done criterion.',
+        'Check that the plan has no calendar commitments and no technical implementation tasks.',
       ],
       result:
-        'Понятен состав плана: самостоятельные изменения с\u00a0результатом, ролью, зависимостью и\u00a0признаком готовности.',
+        'You know what goes into the plan: standalone changes, each with an outcome, a role, a dependency and a done criterion.',
       trouble:
-        'Если тянет записать дату, передайте вопрос о\u00a0сроке владельцу продукта: план хранит только состав и\u00a0порядок изменений.',
+        'If you feel like writing down a date, pass the deadline question to the product owner. The plan holds only the list of changes and their order.',
       advanced: null,
       links: [
-        ['Обращение и\u00a0ответы', 'examples/credit-calculator-intents/request-and-answers.html'],
+        ['Request and answers', 'examples/credit-calculator-intents/request-and-answers.html'],
       ],
       example: {
-        label: 'Кто что делает на\u00a0шаге 3 курса «План изменений»',
+        label: 'Who does what in course step 3, “Change Plan”',
         content:
-          'Пишет: владелец продукта\nПомогает: аналитик (разбиение и\u00a0проверяемость)\nПроверяет комментариями: техлид (реализуемость плана)\nОдобряет: владелец продукта, одно одобрение\u00a0— на\u00a0шаге 4 курса «Проверка и\u00a0одобрение»',
+          'Writes: product owner\nHelps: analyst (breakdown and verifiability)\nReviews in comments: tech lead (feasibility of the plan)\nApproves: product owner, one approval — in step 4 of the course, “Review and approval”',
       },
       nextUse: { href: '#step-02' },
     },
     {
-      title: 'Три изменения калькулятора',
-      why: 'Одно намерение «Понятный результат кредитного расчёта» делится на три самостоятельных изменения: «Ошибка ввода», «Сброс формы», «Срок в\u00a0годах» — они на схеме и\u00a0в блоке ниже. По\u00a0смыслу они независимы; порядок принят по\u00a0решению владельца продукта (условие учебного примера).',
+      title: 'Three calculator changes',
+      why: "One intent, “Clear loan calculation result”, splits into three standalone changes: “Input error”, “Form reset” and “Term in years”. They appear in the diagram and in the block below. In meaning they are independent. Their order is the product owner's decision (a condition of the training example).",
       actions: [
-        'Прочитайте обращение и\u00a0ответы: что происходит со\u00a0старым результатом, что значит начать заново, как связаны годы и\u00a0месяцы.',
-        'Сопоставьте три строки плана с\u00a0ответами: каждая строка опирается на\u00a0обращение или подтверждённый ответ.',
-        'Записывайте только зависимости по\u00a0смыслу: где связи нет, ставьте прочерк и\u00a0называйте порядок решением владельца.',
+        'Read the request and the answers: what happens to the old result, what starting over means, and how years and months relate.',
+        'Match the three plan lines to the answers. Each line must rest on the request or on a confirmed answer.',
+        "Record only dependencies that follow from the meaning. Where there is no link, put a dash and state that the order is the owner's decision.",
       ],
       result:
-        'Три строки плана опираются на\u00a0обращение и\u00a0ответы, зависимости названы по\u00a0смыслу.',
+        'All three plan lines rest on the request and the answers, and the only dependencies named are ones that follow from the meaning.',
       trouble:
-        'Если строка опирается на\u00a0догадку, а\u00a0не\u00a0на\u00a0ответ, верните вопрос владельцу продукта и\u00a0оставьте его в\u00a0«Открытых вопросах».',
+        'If a line rests on a guess instead of an answer, send the question back to the product owner and keep it under “Open Questions”.',
       advanced: null,
       figure: {
         html: intentFigure({
           id: 'i3-fig',
-          title: 'План изменений учебного примера',
-          desc: 'Три самостоятельных изменения калькулятора с идентификаторами change-1, change-2 и change-3; порядок между ними задаёт владелец продукта.',
+          title: 'Change plan for the training example',
+          desc: 'Three standalone calculator changes with the identifiers change-1, change-2 and change-3. The product owner sets their order.',
           caption:
-            'Три самостоятельных изменения: технической зависимости между ними нет, порядок после change-1 — решение владельца продукта.',
+            "Three standalone changes with no technical dependency between them. The order after change-1 is the product owner's decision.",
           arrows: false,
           rows: [
             [
               {
-                title: 'change-1 · Ошибка ввода',
-                lines: ['клиент видит, какое', 'поле исправить'],
+                title: 'change-1 · Input error',
+                lines: ['the customer sees which', 'field to fix'],
               },
               {
-                title: 'change-2 · Сброс формы',
-                lines: ['форма возвращается', 'к исходным значениям'],
+                title: 'change-2 · Form reset',
+                lines: ['the form returns', 'to its initial values'],
               },
               {
-                title: 'change-3 · Срок в годах',
-                lines: ['2 года и 24 месяца', 'дают один срок расчёта'],
+                title: 'change-3 · Term in years',
+                lines: ['2 years and 24 months', 'give one calculation term'],
               },
             ],
           ],
         }),
       },
       links: [
-        ['Обращение и\u00a0ответы', 'examples/credit-calculator-intents/request-and-answers.html'],
-        ['Сильная запись намерения', 'examples/intent-plan/strong-intent.html'],
+        ['Request and answers', 'examples/credit-calculator-intents/request-and-answers.html'],
+        ['Strong Intent record', 'examples/intent-plan/strong-intent.html'],
       ],
       example: {
-        label: 'План изменений учебного примера, кратко',
+        label: 'Change plan for the training example, in brief',
         content:
-          'change-1 · Ошибка ввода · клиент видит, что расчёт не\u00a0выполнен, и\u00a0понимает, какое поле исправить · зависит от: нет\nchange-2 · Сброс формы · форма возвращается к\u00a0исходным значениям из\u00a0обращения, расчёт сам не\u00a0запускается · зависит от: нет, порядок после change-1\u00a0— решение владельца\nchange-3 · Срок в\u00a0годах · два года и\u00a024 месяца дают одинаковый срок расчёта · зависит от: нет, порядок после change-2\u00a0— решение владельца',
+          'change-1 · Input error · the customer sees that the calculation did not run and understands which field to correct · depends on: none\nchange-2 · Form reset · the form returns to the initial values from the request; no calculation starts by itself · depends on: none; the order after change-1 is the owner’s decision\nchange-3 · Term in years · two years and 24 months give the same calculation term · depends on: none; the order after change-2 is the owner’s decision',
       },
       nextUse: { href: '#step-03' },
     },
     {
-      title: 'Риски',
-      why: 'Риск может помешать эффекту. Запишите, что сделаете, если он сбудется.',
+      title: 'Risks',
+      why: 'A risk can get in the way of the impact. Write down what you will do if it materializes.',
       example: {
-        label: 'Риски учебного примера (числа вымышлены)',
+        label: 'Risks of the training example (numbers are fictional)',
         i18nPre: 'template',
         content:
-          'Риск: клиенты не поймут сообщение у неверно заполненного поля.\nЗапасной ход: уточните текст с поддержкой; адресат указан в разделе «Открытые вопросы».\n\nРиск: клиенты поймут срок в годах иначе, чем срок в месяцах.\nЗапасной ход: до анализа владелец продукта подтверждает трактовку.\n\nРиск: к марту число обращений останется выше 25 в неделю.\nЗапасной ход: откройте раздел «Признаки успеха» и проверьте способ подсчета обращений. Сейчас их 42 в неделю, к марту должно быть не больше 25; оба числа вымышлены для упражнения. Источник данных — журнал обращений поддержки.',
+          'Risk: customers will not understand the message at an incorrectly filled field.\nFallback: clarify the text with support; the addressee is given in the “Open Questions” section.\n\nRisk: customers will read a term in years differently from a term in months.\nFallback: before the analysis, the product owner confirms the interpretation.\n\nRisk: by March the number of requests will stay above 25 per week.\nFallback: open the “Success Measures” section and check how requests are counted. Today there are 42 per week; by March there should be no more than 25; both numbers are fictional, for the exercise. The data source is the support request log.',
       },
       actions: [
-        'Выпишите, что мешает эффекту: непонятный текст, разночтение срока, число не\u00a0подтвердится к\u00a0сроку.',
-        'К\u00a0каждому риску добавьте запасной ход: кто уточняет текст, кто подтверждает решение, откуда берём число.',
-        'Свяжите риски с\u00a0разделами: вопросы\u00a0— с\u00a0«Открытыми вопросами», число\u00a0— с\u00a0«Признаками успеха».',
+        'List what stands in the way of the impact: unclear wording, different readings of the term, and the number not being confirmed by the deadline.',
+        'Add a fallback to each risk: who works out the wording, who confirms the decision, and where the number comes from.',
+        'Link the risks to sections: questions to “Open Questions” and the number to “Success Signals”.',
       ],
-      result: 'Раздел «Риски» называет помехи эффекту и\u00a0запасной ход для\u00a0каждой.',
-      trouble:
-        'Если риск записан без\u00a0запасного хода, допишите ход или верните вопрос владельцу продукта.',
+      result:
+        'The “Risks” section names what stands in the way of the impact and gives a fallback for each.',
+      trouble: 'If a risk has no fallback, add one or send the question back to the product owner.',
       advanced: null,
-      links: [['Сильная запись намерения', 'examples/intent-plan/strong-intent.html']],
+      links: [['Strong Intent record', 'examples/intent-plan/strong-intent.html']],
       nextUse: { href: '#step-04' },
     },
     {
-      title: 'Заполните план и\u00a0готовьтесь к\u00a0проверке',
-      why: 'Перенесите три изменения и\u00a0риски в\u00a0свой intent.md по\u00a0шаблону: у\u00a0каждой строки устойчивый идентификатор change-1, change-2, change-3\u00a0— по\u00a0нему этап «Анализ требований» сошлётся на\u00a0свой пункт плана и\u00a0ревизию принятого документа. Копий не\u00a0делаем: документ один, история хранится в\u00a0Git.',
+      title: 'Fill in the plan and get ready for review',
+      why: "Copy the three changes and the risks into your intent.md using the template. Each line has a stable identifier: change-1, change-2 or change-3. The “Requirements Analysis” stage uses it to point to its plan item and to the revision of the approved document. Don't make copies: there is one document, and its history lives in Git.",
       actions: [
-        'Заполните раздел «План изменений»: идентификатор, изменение, результат, роль, зависимость, признак готовности.',
-        'Заполните раздел «Риски»: помеха эффекту и\u00a0запасной ход.',
-        'Проверьте документ по\u00a0<a href="#lesson-check">самопроверке</a>.',
+        'Fill in the “Change Plan” section: identifier, change, outcome, role, dependency, done criterion.',
+        'Fill in the “Risks” section: what stands in the way of the impact, and the fallback.',
+        'Check the document against the <a href="#lesson-check">self-check</a>.',
       ],
-      result: 'Разделы «План изменений» и\u00a0«Риски» заполнены, идентификаторы на\u00a0месте.',
+      result:
+        'The “Change Plan” and “Risks” sections are filled in, and the identifiers are in place.',
       trouble:
-        'Если строка плана не\u00a0тянет на\u00a0отдельное изменение анализа, разделите или укрупните строки и\u00a0повторите проверку.',
+        "If a plan line isn't big enough to be its own change in analysis, split or merge lines and check again.",
       advanced: null,
-      links: [['Шаблон intent', 'examples/intent-plan/intent-template.html']],
-      nextUse: { href: 'i4-accept.html', label: 'Проверка и одобрение' },
+      links: [['Intent template', 'examples/intent-plan/intent-template.html']],
+      nextUse: { href: 'i4-accept.html', label: 'Review and approval' },
     },
   ],
 };

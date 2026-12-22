@@ -1,3 +1,5 @@
+import '../../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';
@@ -225,7 +227,7 @@ await Promise.all([
     );
     assert.match(
       howto,
-      /<button type="button" class="map-howto__reset" data-route-reset hidden>Сбросить прогресс<\/button>/u,
+      /<button type="button" class="map-howto__reset" data-route-reset data-label="Сбросить весь прогресс самопроверки в этом браузере\?" hidden>Сбросить прогресс<\/button>/u,
     );
     assert.doesNotMatch(map, /course-route|data-route-background/u);
   }),

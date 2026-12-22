@@ -2,35 +2,36 @@ import type { StageMap } from './types.ts';
 
 export const stage = {
   number: '03',
-  title: 'Архитектура и дизайн',
-  evidence: 'Решения, схема связей, критерии выбора и принятые ADR в репозитории.',
+  title: 'Architecture and design',
+  evidence:
+    'Decisions, relationship diagrams, selection criteria, and accepted ADRs in the repository.',
   levels: [
     {
-      title: 'Решение объяснено',
+      title: 'The decision is explained',
       practice:
-        'Для существенного технического выбора записаны задача, ограничения, рассмотренные варианты и причина выбора. Небольшие изменения без архитектурного влияния отмечены как таковые.',
-      ai: 'ИИ помогает разложить запрос на ограничения и возможные варианты, но не добавляет предположения к исходным требованиям.',
+        'For a significant technical choice, document the problem, constraints, options considered, and reason for the choice. Record small changes with no architectural impact as such.',
+      ai: 'AI helps identify constraints and possible options in a request, but does not add assumptions to the original requirements.',
       check:
-        'Аналитик сверяет ограничения с принятыми требованиями, а технический автор подтверждает реализуемость выбранного варианта.',
-      next: 'Добавить к решению его последствия и способ проверить их после реализации.',
+        'The analyst checks constraints against the accepted requirements, and the technical author confirms that the selected option is feasible.',
+      next: 'Document the decision’s consequences and how to verify them after implementation.',
     },
     {
-      title: 'Последствия проверяемы',
+      title: 'Consequences are verifiable',
       practice:
-        'Для сравниваемых вариантов названы критерии, ограничения и компромиссы. В решении указаны влияния на данные, безопасность, надежность и сопровождение, если они затронуты.',
-      ai: 'ИИ составляет черновое сравнение вариантов по заданным критериям и выделяет допущения и вопросы без ответа.',
+        'State the criteria, constraints, and trade-offs for each option being compared. Record impacts on data, security, reliability, and maintainability where applicable.',
+      ai: 'AI drafts an option comparison using the supplied criteria and identifies assumptions and unanswered questions.',
       check:
-        'Ответственные специалисты подтверждают оценки и проверяют, что выбранный вариант удовлетворяет ограничениям. Непроверенные оценки помечены явно.',
-      next: 'Связать принятое решение с требованием, ревизией и условиями его пересмотра.',
+        'Responsible specialists confirm the assessments and check that the chosen option meets the constraints. Label unverified assessments clearly.',
+      next: 'Link the accepted decision to the requirement, revision, and conditions for reconsidering it.',
     },
     {
-      title: 'Решение связано с изменением',
+      title: 'Decision linked to a change',
       practice:
-        'Принятая запись решения (ADR) хранится в Git с историей и ссылками на требования и изменение. Зафиксированы автор, проверяющие, одобрение и условия пересмотра.',
-      ai: 'ИИ готовит черновик ADR по требованиям и найденным вариантам и проверяет ссылки. Решение и содержание подтверждают люди.',
+        'The accepted architecture decision record (ADR) is stored in Git with history and links to the requirements and change. Record the author, reviewers, approval, and conditions for reconsideration.',
+      ai: 'AI drafts an ADR from the requirements and identified options and checks its links. People confirm the decision and content.',
       check:
-        'Рецензент проверяет основания выбора, последствия, ссылки и критерий пересмотра. Утвержденная ревизия совпадает с ревизией, на которую ссылается изменение.',
-      next: 'Пересматривать ADR при изменении связанных требований или исходных ограничений.',
+        'The reviewer checks the rationale, consequences, links, and reconsideration criteria. The approved revision matches the revision referenced by the change.',
+      next: 'Revisit the ADR when related requirements or original constraints change.',
     },
   ],
 } satisfies StageMap;

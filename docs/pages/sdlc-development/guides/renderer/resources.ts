@@ -7,8 +7,8 @@ export const markGuideResourceLinks = (html: string) =>
     const closingStart = anchor.lastIndexOf('</a>');
     const opening = anchor.slice(0, openingEnd);
     const label = anchor.slice(openingEnd + 1, closingStart);
-    const described = /в новой вкладке/iu.test(label);
-    const description = described ? '' : ' aria-description="Откроется в новой вкладке"';
+    const described = /new tab/iu.test(label);
+    const description = described ? '' : ' aria-description="Opens in a new tab"';
     const arrow = described ? '' : '<span class="guide-newtab" aria-hidden="true">↗</span>';
     return `${opening} target="_blank" rel="noopener noreferrer"${description}>${label}${arrow}</a>`;
   });

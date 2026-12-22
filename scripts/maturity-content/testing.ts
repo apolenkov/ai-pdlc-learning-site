@@ -2,35 +2,35 @@ import type { StageMap } from './types.ts';
 
 export const stage = {
   number: '05',
-  title: 'Тестирование',
-  evidence: 'Критерии приемки, тестовые данные, результаты запусков и зарегистрированные дефекты.',
+  title: 'Testing',
+  evidence: 'Acceptance criteria, test data, run results, and recorded defects.',
   levels: [
     {
-      title: 'Проверяются основные сценарии',
+      title: 'Core scenarios are checked',
       practice:
-        'Для принятого изменения проверяются ожидаемый результат и хотя бы один важный граничный случай. Найденные дефекты записываются со способом воспроизведения.',
-      ai: 'ИИ предлагает сценарии по требованиям и помогает составить тестовые данные. Проверяющий вручную выбирает применимые случаи.',
+        'Check the expected outcome and at least one important boundary case for each accepted change. Record any defects with reproduction steps.',
+      ai: 'AI suggests scenarios from the requirements and helps prepare test data. A reviewer chooses the applicable cases manually.',
       check:
-        'Тестировщик подтверждает шаги воспроизведения и результат на входной ревизии. Непроверенные сценарии явно перечислены.',
-      next: 'Связать риски, критерии приемки и повторяемый набор регрессионных тестов.',
+        'The tester confirms the reproduction steps and result against the input revision. List any untested scenarios explicitly.',
+      next: 'Link risks and acceptance criteria to a repeatable regression test suite.',
     },
     {
-      title: 'Риски покрыты регрессией',
+      title: 'Risks are covered by regression tests',
       practice:
-        'Сценарии выведены из требований и рисков. Ключевые повторяемые проверки автоматизированы и запускаются для каждого изменения; дефекты имеют приоритет и подтвержденное исправление.',
-      ai: 'ИИ предлагает недостающие граничные случаи и черновые автотесты. Команда проверяет ожидаемые результаты и исключает тесты, основанные на неподтвержденных догадках.',
+        'Scenarios are derived from requirements and risks. Key repeatable checks are automated and run for every change. Defects have a priority and a verified fix.',
+      ai: 'AI suggests missing boundary cases and draft automated tests. The team checks expected results and removes tests based on unverified assumptions.',
       check:
-        'Ответственный тестировщик проверяет покрытие критериев, нестабильные проверки и результаты регрессии на конкретной ревизии.',
-      next: 'Согласовать порог достаточных доказательств и порядок решения об остаточных рисках.',
+        'The responsible tester checks criteria coverage, flaky checks, and regression results for a specific revision.',
+      next: 'Agree on sufficient evidence and how to decide about residual risks.',
     },
     {
-      title: 'Результаты обосновывают приемку',
+      title: 'Results support acceptance',
       practice:
-        'План проверок покрывает критерии и значимые риски. Результаты привязаны к ревизии, среде и набору данных; известные дефекты и остаточные риски доступны принимающему лицу.',
-      ai: 'ИИ сопоставляет критерии с результатами и отмечает пробелы. Его выводы остаются подсказками до подтверждения тестировщиком.',
+        'The test plan covers acceptance criteria and significant risks. Results link to a revision, environment, and data set. The accepting person can see known defects and residual risks.',
+      ai: 'AI compares criteria with results and identifies gaps. Its findings remain suggestions until a tester confirms them.',
       check:
-        'Назначенный принимающий человек изучает доказательства и остаточные риски и явно фиксирует решение о готовности или возврате на доработку.',
-      next: 'Передать принятое решение о качестве и идентификатор проверенной ревизии этапу выпуска.',
+        'The designated person reviews the evidence and residual risks and explicitly records whether the change is ready or needs more work.',
+      next: 'Pass the quality decision and verified revision identifier to the release stage.',
     },
   ],
 } satisfies StageMap;

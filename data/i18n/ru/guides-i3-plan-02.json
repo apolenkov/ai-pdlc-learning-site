@@ -1,0 +1,23 @@
+{
+  "Fill in the “Change Plan” section: identifier, change, outcome, role, dependency, done criterion.": "Заполните раздел «План изменений»: идентификатор, изменение, результат, роль, зависимость, признак готовности.",
+  "Fill in the “Risks” section: what stands in the way of the impact, and the fallback.": "Заполните раздел «Риски»: помеха эффекту и запасной ход.",
+  "Check the document against the": "Проверьте документ по",
+  "self-check": "самопроверке",
+  "The “Change Plan” and “Risks” sections are filled in, and the identifiers are in place.": "Разделы «План изменений» и «Риски» заполнены, идентификаторы на месте.",
+  "If a plan line isn't big enough to be its own change in analysis, split or merge lines and check again.": "Если строка плана не тянет на отдельное изменение анализа, разделите или укрупните строки и повторите проверку.",
+  "Intent template": "Шаблон intent",
+  "Review and approval": "Проверка и одобрение",
+  "“Change Plan” is a step in the “Intent and Plan” course.": "«План изменений» — шаг курса «Намерение и план».",
+  "Intent and Plan · Step 3 · Change Plan · AI PDLC Learning": "Намерение и план · Шаг 3 · План изменений · AI PDLC Learning",
+  "Skip to main content": "К основному содержанию",
+  "Main PDLC navigation": "Основная навигация PDLC",
+  "PDLC Map": "Карта PDLC",
+  "Reference": "Справка",
+  "More": "Ещё",
+  "Back to the PDLC map": "К карте PDLC",
+  "Intent and plan · Step 3 · Change plan": "Намерение и план · Шаг 3 · План изменений",
+  "Observable result": "Наблюдаемый результат",
+  "Moving between guides": "Переход между инструкциями",
+  "← Back to the learning path": "← К учебному маршруту",
+  "Next guide →": "Следующий гайд →"
+}

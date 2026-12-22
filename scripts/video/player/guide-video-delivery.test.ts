@@ -1,3 +1,5 @@
+import '../../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import { cp, mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -12,6 +14,7 @@ import {
   sha256,
   BLOCK_R3,
 } from './guide-video.ts';
+import { importEnglishEdition } from '../../i18n/edition/english.ts';
 import { guideContent } from '../../guides/guide-content.ts';
 import {
   assertGuideVideoAssets,
@@ -21,6 +24,10 @@ import {
   readFilmChapters,
   readMasterManifest,
 } from './guide-video-test-support.ts';
+
+const english = await importEnglishEdition<typeof import('./guide-video.ts')>(
+  new URL('./guide-video.ts', import.meta.url).href,
+);
 
 await test('block-0 English pages receive translated captions and chapter titles', async (t) => {
   const root = await mkdtemp(join(tmpdir(), 'guide-video-en-'));
@@ -61,7 +68,7 @@ await test('block-0 English pages receive translated captions and chapter titles
     '<html lang="en"><head></head><body><main id="guide-content"></main></body></html>',
   );
 
-  assert.equal(await addGuideVideo(out, root, BLOCK_0, 'en', siteRoot), true);
+  assert.equal(await english.addGuideVideo(out, root, english.BLOCK_0, 'en', siteRoot), true);
   const html = await readFile(join(out, 'guides/p1-zachem.html'), 'utf8');
   assert.match(html, /data-file="block-0-720p\.mp4"/u, 'without an EN dub, use the RU video');
   assert.match(
@@ -147,7 +154,7 @@ await test('a pinned English dub may select its own verified caption timings', a
   await mkdir(join(output, 'guides'), { recursive: true });
   await writeFile(page, '<html lang="en"><head></head><body><main></main></body></html>');
 
-  assert.equal(await addGuideVideo(output, root, BLOCK_0, 'en', siteRoot), true);
+  assert.equal(await english.addGuideVideo(output, root, english.BLOCK_0, 'en', siteRoot), true);
   const html = await readFile(page, 'utf8');
   assert.match(html, /data-file="block-0-dub\.mp4"/u);
   assert.match(html, /data-vtt="block-0-dub\.en\.vtt"/u);

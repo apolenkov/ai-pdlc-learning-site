@@ -38,7 +38,6 @@ export const addLanguageSwitch = (
   path: string,
   locale: SiteLocale,
   relativeHome: string,
-  withTranslation = false,
   assetHome = relativeHome,
   choices: readonly (typeof SUPPORTED_LOCALES)[number][] = SUPPORTED_LOCALES,
 ): string => {
@@ -62,11 +61,7 @@ export const addLanguageSwitch = (
           `$1${markup}$2`,
         )
     : withLanguage.replace(/(<header\b[^>]*>)/iu, `$1${markup}`);
-  const runtimeTags =
-    locale === PRIMARY_LOCALE && withTranslation
-      ? `<script src="${assetHome}course-translations/${path.replace(/\.html$/u, '').replaceAll('/', '-')}.js"></script><script src="${assetHome}runtime-translator.js"></script>`
-      : '';
-  const navigationTags = `<link rel="stylesheet" href="${assetHome}language-switch.css">${runtimeTags}<script defer src="${assetHome}language-switch.js"></script>`;
+  const navigationTags = `<link rel="stylesheet" href="${assetHome}language-switch.css"><script defer src="${assetHome}language-switch.js"></script>`;
   const switched = withSwitch.replace(/<head\b[^>]*>/iu, (head) => `${head}${navigationTags}`);
   return addLanguageMetadata(switched, path, locale, choices);
 };
@@ -89,18 +84,12 @@ const addLanguageMetadata = (
   const metadata = `<link rel="canonical" href="${canonicalUrl}">${alternatives}<link rel="alternate" hreflang="x-default" href="${primaryUrl}">`;
   const withAlternates = html.replace('</head>', `${metadata}\n</head>`);
   const openGraphLocale = SUPPORTED_LOCALES.find((item) => item.code === locale)!.ogLocale;
-  const ogValues = [
-    ['og:url', canonicalUrl],
-    ['og:locale', openGraphLocale],
-  ];
-  const withOpenGraph = ogValues
-    .reduce((current, [property, content]) => {
-      const tag = new RegExp(`<meta[^>]*property=["']${property}["'][^>]*>`, 'giu');
-      return current
-        .replace(tag, '')
-        .replace('</head>', `<meta property="${property}" content="${content}">\n</head>`);
-    }, withAlternates)
-    .replace(/<meta[^>]*property=["']og:locale:alternate["'][^>]*>/giu, '');
+  const withOpenGraph = withAlternates
+    .replace(/<meta[^>]*property=["']og:(?:url|locale|locale:alternate)["'][^>]*>/giu, '')
+    .replace(
+      '</head>',
+      `<meta property="og:url" content="${canonicalUrl}">\n<meta property="og:locale" content="${openGraphLocale}">\n</head>`,
+    );
   const alternateLocales = availableLocales
     .filter((item) => item.code !== locale)
     .map((item) => `<meta property="og:locale:alternate" content="${item.ogLocale}">`)
