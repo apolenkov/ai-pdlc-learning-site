@@ -13,5 +13,5 @@
     "version": "0dc595da4642"
   },
   "duration": 89.5,
-  "note": "Registry (проект 6656): пакеты pdlc-guide-short-video / pdlc-guide-short-master, версия = первые 12 знаков sha256; readback MATCH 24.10. TASK-671: звук только из голоса (озвучка без музыки и SFX), видео побайтно прежнее, AAC-LC 48 кГц моно, около −16 LUFS; мастер 1080p — прежний микс (вне этапа)"
+  "note": "Registry: пакеты pdlc-guide-short-video / pdlc-guide-short-master, версия = первые 12 знаков sha256; readback MATCH 24.10. Звук только из голоса (озвучка без музыки и SFX), видео побайтно прежнее, AAC-LC 48 кГц моно, около −16 LUFS; мастер 1080p — прежний микс (вне этапа)"
 }

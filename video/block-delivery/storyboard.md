@@ -1,6 +1,6 @@
 # Раскадровка ролика 7 «Практика разработки по согласованным требованиям» (delivery), версия 3 (только текст, до озвучки)
 
-Статус: ПРЕДЛОЖЕНИЕ на утверждение, 12.10.2026. Седьмой ролик серии: 1 — зачем меняем анализ, 2 — Markdown/Git/GitLab, 3 — SDD/OpenSpec, 4 — R1, 5 — R2, 6 — R4 («Требования в контексте продукта», customdev-8e). Страница: `docs/pages/sdlc-development/guides/practicum-delivery.html` (ключ `delivery`). Папка — `video/block-delivery/**` (после «ок»), свой worktree; стиль и процесс — как у роликов 3–5 (D28/D29/D35/D39, D41, D42).
+Статус: ПРЕДЛОЖЕНИЕ на утверждение, 12.10.2026. Седьмой ролик серии: 1 — зачем меняем анализ, 2 — Markdown/Git/GitLab, 3 — SDD/OpenSpec, 4 — R1, 5 — R2, 6 — R4 («Требования в контексте продукта»). Страница: `docs/pages/sdlc-development/guides/practicum-delivery.html` (ключ `delivery`). Папка — `video/block-delivery/**` (после «ок»), свой worktree; стиль и процесс — как у роликов 3–5 (D28/D29/D35/D39, D41, D42).
 
 ## Как найден гайд
 

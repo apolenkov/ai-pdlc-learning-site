@@ -1,4 +1,4 @@
-/* Помощники сцен «Один маршрут» (TASK-577): фигуры без лиц, иконки, линии с отрисовкой. Детерминированно: только S.tl. */
+/* Помощники сцен «Один маршрут»: фигуры без лиц, иконки, линии с отрисовкой. Детерминированно: только S.tl. */
 window.F = (function () {
   const NS = "http://www.w3.org/2000/svg";
   const C = { ok: "#3ccf91", acc: "#ff7a59", accS: "#ffb59f", info: "#7cc4ff", text: "#eef0f3", t2: "#a3a9b4", line: "#2a2f3a" };
@@ -34,7 +34,7 @@ window.F = (function () {
   const arrowHead = (svg, x, y, ang, col, size) => { const g = document.createElementNS(NS, "path"); const s = size || 14; g.setAttribute("d", `M ${-s} ${-s * 0.7} L 0 0 L ${-s} ${s * 0.7}`); g.setAttribute("fill", "none"); g.setAttribute("stroke", col || C.ok); g.setAttribute("stroke-width", 5); g.setAttribute("stroke-linecap", "round"); g.setAttribute("stroke-linejoin", "round"); g.setAttribute("transform", `translate(${x} ${y}) rotate(${ang})`); g.style.opacity = 0; svg.appendChild(g); return g; };
   return { C, icon, person, setPos, layer, path, draw, arrowHead, ICONS };
 })();
-/* Помощники сцен длинных роликов TASK-577. Детерминированно: только S.tl, без Math.random/Date. */
+/* Помощники сцен длинных роликов. Детерминированно: только S.tl, без Math.random/Date. */
 window.Long = (function () {
   const NAMES = ["Намерение", "Анализ", "Архитектура", "Реализация", "Тестирование", "Выпуск", "Наблюдение"];
   const W = 1728, PITCH = W / 7;

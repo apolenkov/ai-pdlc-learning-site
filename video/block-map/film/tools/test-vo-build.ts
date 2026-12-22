@@ -57,7 +57,7 @@ const writeFixture = (dir: string) => {
     if (n !== '0m') copyFileSync(audio, `${dir}/assets/vo/block-${n}.mp3`);
     writeFileSync(`${dir}/assets/vo/block-${n}.alignment.json`, alignment);
   }
-  writeFileSync(`${dir}/terms.json`, JSON.stringify([['Привет', 'CustomDev']]));
+  writeFileSync(`${dir}/terms.json`, JSON.stringify([['Привет', 'OpenSpec']]));
   return { audio, alignment };
 };
 const checkChapters = (dir: string, manifest: Scene[]) => {
@@ -135,7 +135,7 @@ await test('v4 build normalizes derived audio, preserves sources and puts chapte
     run('build-captions');
     checkChapters(dir, manifest);
     const vtt = readFileSync(`${dir}/renders/block-map.vtt`, 'utf8');
-    assert.match(vtt, /CustomDev/);
+    assert.match(vtt, /OpenSpec/);
     assert.doesNotMatch(vtt, /Привет/);
     run('build-titles');
     assert.match(readFileSync(`${dir}/compositions/scene-t3.html`, 'utf8'), /Ветки после шага 5/);

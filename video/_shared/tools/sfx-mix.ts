@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Video sound (TASK-588): SFX from video/_shared/sfx on top of the finished mp4's voiceover. The picture is not re-encoded.
+// Video sound: SFX from video/_shared/sfx on top of the finished mp4's voiceover. The picture is not re-encoded.
 // node video/_shared/tools/sfx-mix.ts <film dir> <source.mp4> <out.mp4>
 // Reads <film>/sfx.json, <film>/scenes.json, <film>/assets/vo/scene-NN.alignment.json; the master is brought to −16 LUFS (single standard),
 // true peak ≤ −1.5 dBTP (alimiter). Writes <out>.sfx.json next to it — the report for sfx-gate.ts.
 //
-// Video with music (v3.3, decision 008 "sound"): the `--music <file>` flag is added, then the master goes
+// Video with music (v3.3): the `--music <file>` flag is added, then the master goes
 // through two-pass loudnorm (linear gain and a limiter on TP), and the music ducks under the voice:
-// --music-offset <s> position in the track sounding at 0 s of the video (the beat grid comes from 588/hero-v33/grid.py)
+// --music-offset <s> position in the track sounding at 0 s of the video (the beat grid comes from a script kept outside Git)
 // --music-gain <dB> bed level; --music-fade <s> — fade-out at the end (default 1.5)
 // --sfx-gain <dB> effects bus level
 // --duck-threshold <l> --duck-ratio <n> --duck-attack <ms> --duck-release <ms> — sidechaincompress under the voice

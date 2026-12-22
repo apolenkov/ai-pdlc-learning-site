@@ -1,4 +1,4 @@
-// Layout of a video's sound events (TASK-588): a pure function with no I/O so it can be tested.
+// Layout of a video's sound events: a pure function with no I/O so it can be tested.
 export interface Alignment {
   characters: string[];
   character_start_times_seconds: number[];

@@ -1,4 +1,4 @@
-// TASK-911 (v6): new web cut of the overview film. Scenes 1–4 from the published 720p v5b (8045d033), scenes 5–6 fresh
+// v6: new web cut of the overview film. Scenes 1–4 from the published 720p v5b (8045d033), scenes 5–6 fresh
 // renders, sound = the v5b voice-only track with the removed sentence cut out of scene 5.
 //   node assemble.ts <v5b web mp4> [film dir]      film dir defaults to the one this script lives in (../..)
 // Inputs: <film>/renders/scene-05.mp4 and scene-06.mp4 (tools/scene.ts N render). Output: <film>/renders/v6-build/.

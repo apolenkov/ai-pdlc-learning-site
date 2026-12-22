@@ -104,7 +104,7 @@ const finite = (value: unknown, field: string) => {
     fail(`${field}: требуется конечное число (number)`);
   return value;
 };
-if (PLAN.format !== 1) fail('vo-tail-plan.json: неизвестный format'); // TASK-685: film duration comes from the accepted plan (cross-checked against the map below)
+if (PLAN.format !== 1) fail('vo-tail-plan.json: неизвестный format'); // film duration comes from the accepted plan (cross-checked against the map below)
 finite(total, 'computedFilmSeconds');
 if (Math.abs(total - PLAN.filmSeconds) > 1e-9)
   fail(`длительность ${total} != ${PLAN.filmSeconds} с`);
