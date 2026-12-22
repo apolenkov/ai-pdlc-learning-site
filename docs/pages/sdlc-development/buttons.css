@@ -14,7 +14,7 @@
     font-family: var(--course-font-body);
     font-size: var(--course-text-body);
     font-weight: 600;
-    line-height: 24px;
+    line-height: 1.5;
     text-align: center;
     text-decoration: none;
     cursor: pointer;
@@ -120,7 +120,7 @@
     padding-block: 12px;
     padding-inline: 12px;
     font-size: var(--course-text-small);
-    line-height: 20px;
+    line-height: 1.45;
   }
 
   @media (width >= 760px) {
