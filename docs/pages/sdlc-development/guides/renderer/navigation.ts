@@ -2,6 +2,7 @@ import routeSteps from '../route-steps.json' with { type: 'json' };
 import courseNames from '../../course-names.json' with { type: 'json' };
 import type { GuideId, LearnerGuide } from '../../../../../scripts/learner-guide-types.ts';
 import { guideInfo, routeLabel } from './common.ts';
+import { escapeAttribute } from './html-text.ts';
 
 const stageHref = (stageId: string) => guideInfo(stageId).file;
 const routeStages = routeSteps;
@@ -68,12 +69,12 @@ const nextLinks = (id: GuideId, stage: LearnerGuide): { href: string; text: stri
 export const renderFooterLinks = (id: GuideId, stage: LearnerGuide): string => {
   const prevStage = routeById(routePrev[id]);
   const previous = prevStage
-    ? `<a class="footer-nav__prev" id="prev-stage" rel="prev" href="${stageHref(prevStage.id)}">← ${routeLabel(prevStage, true)}</a>`
+    ? `<a class="footer-nav__prev" id="prev-stage" rel="prev" href="${escapeAttribute(stageHref(prevStage.id))}">← ${escapeAttribute(routeLabel(prevStage, true))}</a>`
     : '';
   const next = nextLinks(id, stage)
     .map(
       ({ href, text }, index) =>
-        `<a${index === 0 ? ' id="next-stage"' : ''} href="${href}">${text}</a>`,
+        `<a${index === 0 ? ' id="next-stage"' : ''} href="${escapeAttribute(href)}">${escapeAttribute(text)}</a>`,
     )
     .join('');
   return previous + next;

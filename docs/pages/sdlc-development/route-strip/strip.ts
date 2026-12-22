@@ -18,7 +18,13 @@ import {
 
 type State = ReturnType<typeof routeState>;
 const GROUPS: Group[] = ['prep', 'practice', 'after', 'check'];
-const attr = (text: string): string => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+/** Labels are plain text: escaped the same way inside an attribute and between tags. */
+const attr = (text: string): string =>
+  text
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
 
 const chevron = (offset: number): string =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="${offset < 0 ? 'm14 6-6 6 6 6' : 'm10 6 6 6-6 6'}"/></svg>`;
@@ -44,7 +50,7 @@ const neighbor = (steps: RouteStep[], index: number, offset: -1 | 1): RouteStep 
 const renderCompact = (steps: RouteStep[], current: RouteStep, checked: boolean): string => {
   const index = steps.indexOf(current);
   const label = routeLabelFor(current);
-  return `<a class="course-route__current" href="${current.href}" title="${attr(label)}"${checked ? ` aria-label="${attr(label)} — ${routeCheckedLabel()}"` : ''}>${renderSymbol(current, checked)}<span>${label}</span></a>${renderArrow('course-route__arrow', neighbor(steps, index, -1), -1, routeText('Назад'))}${renderArrow('course-route__arrow', neighbor(steps, index, 1), 1, routeText('Вперёд'))}`;
+  return `<a class="course-route__current" href="${current.href}" title="${attr(label)}"${checked ? ` aria-label="${attr(label)} — ${routeCheckedLabel()}"` : ''}>${renderSymbol(current, checked)}<span>${attr(label)}</span></a>${renderArrow('course-route__arrow', neighbor(steps, index, -1), -1, routeText('Назад'))}${renderArrow('course-route__arrow', neighbor(steps, index, 1), 1, routeText('Вперёд'))}`;
 };
 
 // The desktop strip carries the same prev/next step arrows at its edges as the compact row.
@@ -100,8 +106,8 @@ export const renderStrip = (steps: RouteStep[], state: State, currentId: string 
   const firstStep = startStep(steps);
   const next = current ? undefined : resumeStep(steps, state.states);
   const go = next
-    ? `${englishRoute() ? 'Continue:' : 'Продолжить:'} ${routeLabelFor(next)}`
-    : `${englishRoute() ? 'Start:' : 'Начните:'} ${routeLabelFor(firstStep)}`;
+    ? `${englishRoute() ? 'Continue:' : 'Продолжить:'} ${attr(routeLabelFor(next))}`
+    : `${englishRoute() ? 'Start:' : 'Начните:'} ${attr(routeLabelFor(firstStep))}`;
   const target = next ?? firstStep;
   // Intent has no films of its own yet (manifest durations, as in analysis): a prep-only sum misleads, so the minutes stay hidden until the first intent manifest lands.
   const isIntentView = steps.some((step) => step.course === 'intent');
@@ -110,7 +116,7 @@ export const renderStrip = (steps: RouteStep[], state: State, currentId: string 
   const split = `<span class="course-route__passed">${englishRoute() ? 'completed' : 'пройдено'} ${routeMinutes(state.passedSeconds)} · </span>${englishRoute() ? 'remaining' : 'осталось'} ${routeMinutes(state.leftSeconds)} ${englishRoute() ? 'videos' : 'роликов'}`;
   const minutesSuffix = (text: string): string => (showMinutes ? `<span>${text}</span>` : '');
   const status = current
-    ? `<strong title="${attr(routeLabelFor(current))}">${current.number ? `<span class="course-route__status-group">${routeGroup(GROUP_WORDS[current.group])} · </span>` : ''}${routeLabelFor(current)}</strong>${minutesSuffix(split)}`
+    ? `<strong title="${attr(routeLabelFor(current))}">${current.number ? `<span class="course-route__status-group">${routeGroup(GROUP_WORDS[current.group])} · </span>` : ''}${attr(routeLabelFor(current))}</strong>${minutesSuffix(split)}`
     : state.passedSeconds
       ? `<strong><a href="${target.href}">${go}</a></strong>${minutesSuffix(split)}`
       : `<strong><a href="${target.href}">${go}</a></strong>${minutesSuffix(`${englishRoute() ? 'the full route' : 'весь маршрут'} ${routeMinutes(total)} ${englishRoute() ? 'videos' : 'роликов'}`)}`;

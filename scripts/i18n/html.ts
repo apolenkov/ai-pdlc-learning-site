@@ -10,6 +10,8 @@ import {
   type TranslationDictionary,
 } from './core.ts';
 
+import { keepFlagsTogether } from '../../docs/pages/sdlc-development/guides/renderer/inline-code.ts';
+
 export type { TranslationDictionary } from './core.ts';
 export { normalizeTranslationText, translateTree } from './core.ts';
 
@@ -169,6 +171,16 @@ const joinFlaggedPrompts = (html: string, translate: Translate): string =>
     },
   );
 
+/** A translated prompt is plain text again: give its flags the no-wrap spans the source had. */
+const PROMPT_BODY =
+  /(<code\b[^>]*\bdata-i18n-inline="prompt"[^>]*>|<pre\b(?=[^>]*\bdata-i18n-pre=["'](?:prompt|template)["'])[^>]*>)([\s\S]*?)(<\/code>|<\/pre\s*>)/giu;
+const restoreFlagSpans = (html: string): string =>
+  html.replace(
+    PROMPT_BODY,
+    (_whole, opening: string, body: string, closing: string) =>
+      opening + keepFlagsTogether(body.replace(FLAG_SPAN, '$1')) + closing,
+  );
+
 /** Translate visible text runs and safe presentation attributes in HTML. */
 export const translateHtml = (
   html: string,
@@ -210,7 +222,7 @@ export const translateHtml = (
     locale,
   };
   const tokens = translatedMarkedPre.match(/<!--[\s\S]*?-->|<![^>]*>|<[^>]*>|[^<]+/gu) ?? [];
-  return tokens
+  const translated = tokens
     .map((token, index) => {
       const result = translateHtmlToken(token, translate, state);
       const next = tokens[index + 1] ?? '';
@@ -222,6 +234,7 @@ export const translateHtml = (
         : result;
     })
     .join('');
+  return html.includes('<span class="nobr-flag">') ? restoreFlagSpans(translated) : translated;
 };
 
 /** Load and combine checked-in page dictionaries. */

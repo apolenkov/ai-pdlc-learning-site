@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { renderHero } from '../../../docs/pages/sdlc-development/guides/renderer/hero.ts';
+import { resultMarkup } from '../lesson-page.ts';
 
 /**
  * Owner finding (pack14, design review): the hero card "Observable result" turned a long
@@ -17,14 +18,22 @@ await test('a result of exactly 120 characters stays an accent phrase without th
   const output = 'я'.repeat(120);
   const hero = heroWith(output);
   assert.equal(hero.output, output, 'the result text is passed through unchanged');
-  assert.equal(hero.longOutput, false, 'a 120-character result must not be marked as long');
+  assert.equal(
+    resultMarkup(hero),
+    `<strong>${output}</strong>`,
+    'a 120-character result must not be marked as long',
+  );
 });
 
 await test('a result of 121 characters is marked as long and keeps its text', () => {
   const output = 'я'.repeat(121);
   const hero = heroWith(output);
   assert.equal(hero.output, output, 'the result text is passed through unchanged');
-  assert.equal(hero.longOutput, true, 'a 121-character result is an explanation');
+  assert.equal(
+    resultMarkup(hero),
+    `<strong data-output="long">${output}</strong>`,
+    'a 121-character result is an explanation',
+  );
 });
 
 await test('the long result rule renders the card as an explanation, not a heading', async () => {
