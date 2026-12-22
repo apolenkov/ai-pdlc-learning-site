@@ -33,7 +33,7 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npx --yes npm@12.2.0 ci --ignore-scripts --no-audit --no-fund
-      # Course images kept in a release (scripts/media-images.json), checked by size and sha256.
+      # Course images kept in a release (scripts/video/release/media-images.json), checked by size and sha256.
       - run: npm run media:fetch
       # The audio tests call ffmpeg and ffprobe. The page width tests measure text in Inter, the first
       # font of the site's stack; on a Mac without Inter the pre-push hook measures the same pages in
@@ -82,7 +82,7 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npx --yes npm@12.2.0 ci --ignore-scripts --no-audit --no-fund
-      # Course images kept in a release (scripts/media-images.json), checked by size and sha256.
+      # Course images kept in a release (scripts/video/release/media-images.json), checked by size and sha256.
       - run: npm run media:fetch
       - run: npm run mutation:credit
       - run: npm run mutation:guard

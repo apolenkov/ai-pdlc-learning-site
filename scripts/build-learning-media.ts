@@ -1,11 +1,11 @@
 import { resolve } from 'node:path';
 
 import { PRIMARY_LOCALE, SOURCE_LOCALE, VIDEO_LOCALES } from './i18n/bilingual-locales.ts';
-import { addCourseFilmEditions } from './course-film-pages.ts';
-import { addGuideVideos, pagesWithVideo } from './guide-video.ts';
+import { addCourseFilmEditions } from './video/course-film/course-film-pages.ts';
+import { addGuideVideos, pagesWithVideo } from './video/player/guide-video.ts';
 import { addHebrewMedia } from './i18n/hebrew/videos.ts';
-import { addLandingVideo, LANDING_VIDEO } from './landing-video.ts';
-import { dropReplacedFilms } from './replaced-films.ts';
+import { addLandingVideo, LANDING_VIDEO } from './video/player/landing-video.ts';
+import { dropReplacedFilms } from './video/course-film/replaced-films.ts';
 import { courseNavigationRow } from './site-navigation-contract.ts';
 
 export async function buildLearningMedia(outputDir: string, root: string): Promise<void> {

@@ -10,7 +10,7 @@ import {
   markingProblems,
   singleManagerProblems,
 } from './frame-copy-scan.ts';
-import { GUIDE_VIDEOS } from '../../guide-video.ts';
+import { GUIDE_VIDEOS } from '../../video/player/guide-video.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
 const contentDir = resolve(root, 'docs/pages/sdlc-development/guides/content');
@@ -20,7 +20,7 @@ const contentDir = resolve(root, 'docs/pages/sdlc-development/guides/content');
  * title of the example person, not a role. In the texts the student sees and hears, the role is
  * called "product owner" (ROLES-TABLE.md, SWEEP-ROLE-0224.md). The guard looks at two corpora: 1)
  * visible guide texts (`docs/pages/sdlc-development/guides/content/*.ts`); 2) what sounds and
- * shows in active films — those embedded into pages (`GUIDE_VIDEOS` in scripts/guide-video.ts):
+ * shows in active films — those embedded into pages (`GUIDE_VIDEOS` in scripts/video/player/guide-video.ts):
  * captions/VTT, narrator lines (`## Narrator text` in the storyboard — the source of the next
  * recording) and the film README. The allowlist is only the person entry from the training
  * example: person's name + job title. An entry is not held by "allow the whole line" but by the

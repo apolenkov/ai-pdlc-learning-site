@@ -1,8 +1,8 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
-import { addGuideVideo, GUIDE_VIDEOS, pagesWithVideo } from '../../guide-video.ts';
-import { addLandingVideo } from '../../landing-video.ts';
+import { addGuideVideo, GUIDE_VIDEOS, pagesWithVideo } from '../../video/player/guide-video.ts';
+import { addLandingVideo } from '../../video/player/landing-video.ts';
 import { translateHtml } from '../html.ts';
 import { findTranslation } from '../core.ts';
 import { hebrewDictionary } from './catalogs.ts';

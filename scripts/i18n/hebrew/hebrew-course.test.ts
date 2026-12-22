@@ -3,7 +3,7 @@ import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { test } from 'node:test';
 import { normalizeTranslationText } from '../core.ts';
 import { compareCaptionQuantities } from './hebrew-vtt-quantities.ts';
-import { GUIDE_VIDEOS } from '../../guide-video.ts';
+import { GUIDE_VIDEOS } from '../../video/player/guide-video.ts';
 import { buildLearningSite } from '../../build-learning-pages.ts';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

@@ -35,7 +35,7 @@ jobs:
       - run: npx --yes npm@12.2.0 ci --ignore-scripts --no-audit --no-fund
       # The build cuts films with separate voices from their MP4 pair (stream copy, no re-encoding).
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
-      # Course images kept in a release (scripts/media-images.json), checked by size and sha256.
+      # Course images kept in a release (scripts/video/release/media-images.json), checked by size and sha256.
       - run: npm run media:fetch
       # Lesson videos come from the media release by manifest (size and sha256 checked on download).
       - run: npm run video:fetch
@@ -52,7 +52,7 @@ jobs:
           rm gitleaks.tar.gz
           "${RUNNER_TEMP}/bin/gitleaks" dir --no-banner --redact dist
       # Every film of the course (GUIDE_VIDEOS) is in the site with the size and sha256 of its manifest.
-      - run: node scripts/check-pages-videos.ts dist/site
+      - run: node scripts/video/course-film/check-pages-videos.ts dist/site
       # The uploaded artifact, players and subtitles included: no outside request or build marker. The internal-name
       # fingerprints are private, so names are skipped here; pre-push checks tracked files and check:full also checks the site.
       - run: node scripts/gates/check-published-site.ts dist/site

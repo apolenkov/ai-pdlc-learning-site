@@ -22,7 +22,7 @@ dist/
 .claude/skills/openspec-*
 .claude/commands/opsx/
 
-# Video: mp4 files come from the GitHub release (scripts/fetch-guide-video.ts), never from Git
+# Video: mp4 files come from the GitHub release (scripts/video/release/fetch-guide-video.ts), never from Git
 /docs/pages/sdlc-development/guides/assets/video/*.mp4
 /video/block-0/**/*.mp4
 /video/block-0/film/work/
@@ -221,7 +221,7 @@ video/_shared/music/*.aac
 /video/landing-pdlc/film/assets/brand.svg
 /video/landing-pdlc/film/assets/openspec.png
 
-# Course images come from the course-images-v1 release (scripts/media-images.json, npm run media:fetch).
+# Course images come from the course-images-v1 release (scripts/video/release/media-images.json, npm run media:fetch).
 /docs/pages/sdlc-development/guides/assets/intent-gitlab-mr-approve.png
 /docs/pages/sdlc-development/guides/assets/kilo-installed-extension.png
 /docs/pages/sdlc-development/guides/assets/route-r1-vscode-publish-branch.png

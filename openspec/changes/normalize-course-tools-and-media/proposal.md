@@ -7,7 +7,7 @@ TASK-1338 applies the agreed repository rules to the public course. Python tools
 - Replace supported Python command-line tools with TypeScript while preserving their inputs, outputs, and media workflows.
 - Remove only tools that have no documented or active consumer.
 - Move the README demo GIF to the public `media-v1` release and link it by its verified release asset URL.
-- Keep images over 100 KiB of the site and the film render pages in the `course-images-v1` release: the build downloads them by `scripts/media-images.json` and checks size and sha256 (#82, #83). Fonts, film texts, the sound library, and smaller files stay in the source tree.
+- Keep images over 100 KiB of the site and the film render pages in the `course-images-v1` release: the build downloads them by `scripts/video/release/media-images.json` and checks size and sha256 (#82, #83). Fonts, film texts, the sound library, and smaller files stay in the source tree.
 
 ## Capabilities
 
