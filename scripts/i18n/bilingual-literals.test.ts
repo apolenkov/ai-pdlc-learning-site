@@ -3,6 +3,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 
+import { withoutTags } from '../lib/html-text.ts';
 import { openBuiltSitePage } from '../lib/browser-test-support.ts';
 import { translatedPagePaths } from './bilingual-routes.ts';
 import { EXAMPLE_MARKDOWN } from '../guides/guide-content.ts';
@@ -180,10 +181,9 @@ const sortedMarkdownParts = async (directory: string): Promise<string[]> =>
     .map((name) => resolve(guideRoot, directory, name));
 
 const htmlTextForNumbers = (html: string): string =>
-  html
-    .replace(/<br\b[^>]*>|<\/(?:p|div|li|tr|td|th|h[1-6]|dt|dd|section|article)\s*>/giu, ' ')
-    .replace(/<[^>]*>/gu, '')
-    .replace(/&nbsp;|&#160;/giu, ' ');
+  withoutTags(
+    html.replace(/<br\b[^>]*>|<\/(?:p|div|li|tr|td|th|h[1-6]|dt|dd|section|article)\s*>/giu, ' '),
+  ).replace(/&nbsp;|&#160;/giu, ' ');
 
 const downloadablePreBody = (markdown: string, ordinal: number): string => {
   const pre = extractMarkdownLiteralRuns(markdown).filter((node) => node.tag === 'pre')[ordinal];

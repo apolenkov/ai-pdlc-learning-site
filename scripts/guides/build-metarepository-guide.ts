@@ -7,6 +7,7 @@ import { buildRoute, routeLabel } from '../../docs/pages/sdlc-development/route-
 
 import courseNames from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 
+import { withoutTags } from '../lib/html-text.ts';
 import { escapeHtml, renderSiteNavigation } from '../site/navigation/site-navigation-contract.ts';
 
 const route = buildRoute(courseNames, {});
@@ -51,9 +52,7 @@ export const renderMetarepositoryGuide = (markdown: string): string => {
     renderer: {
       table({ header, rows }) {
         const headings = header.map((cell) => this.parser.parseInline(cell.tokens));
-        const labels = header.map((cell) =>
-          cell.text.replace(/<[^>]*>/gu, '').replace(/[*_`]/gu, ''),
-        );
+        const labels = header.map((cell) => withoutTags(cell.text).replace(/[*_`]/gu, ''));
         return `<table class="meta-table"><thead><tr>${headings.map((heading) => `<th scope="col">${heading}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell, index) => `<td data-label="${escapeHtml(labels[index] ?? '')}">${this.parser.parseInline(cell.tokens)}</td>`).join('')}</tr>`).join('')}</tbody></table>\n`;
       },
       link({ href }) {
@@ -68,10 +67,7 @@ export const renderMetarepositoryGuide = (markdown: string): string => {
         const label = text.replace(/\s+\{#[a-z][a-z0-9-]*\}\s*$/iu, '');
         const base =
           explicitId ??
-          (label
-            .normalize('NFKC')
-            .toLowerCase()
-            .replace(/<[^>]*>/gu, '')
+          (withoutTags(label.normalize('NFKC').toLowerCase())
             .replace(/[^\p{L}\p{N}]+/gu, '-')
             .replace(/^-|-$/gu, '') ||
             'section');

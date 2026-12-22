@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { isGuideId } from '../../docs/pages/sdlc-development/guides/renderer/common.ts';
+import { decodeEntities, withoutTags } from '../lib/html-text.ts';
 import {
   directDisclosureElements,
   loadGuides,
@@ -17,13 +18,7 @@ import {
 const lowerTag = /<\/?[a-z][a-z0-9-]*\b/u;
 const escapedTag = /&lt;\/?[a-z][a-z0-9-]*\b/u;
 const visibleText = (html: string): string =>
-  html
-    .replace(/<[^>]*>/gu, ' ')
-    .replace(/&lt;/gu, '<')
-    .replace(/&gt;/gu, '>')
-    .replace(/&amp;/gu, '&')
-    .replace(/&nbsp;/gu, ' ')
-    .replace(/\s+/gu, ' ');
+  decodeEntities(withoutTags(html, ' ')).replace(/\s+/gu, ' ');
 
 await test('guide pages render markup in results and onward links instead of printing it', async () => {
   const guides = await loadGuides();

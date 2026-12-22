@@ -3,6 +3,8 @@ import { glob, readFile } from 'node:fs/promises';
 import { dirname, relative, resolve } from 'node:path';
 import { test } from 'node:test';
 
+import { decodeEntities } from '../../lib/html-text.ts';
+
 /**
  * Source-checks of docs/COURSE-RULES.md: the learner-visible sources of the whole course
  * keep the owner's wording rules. The structural rules (interface/terminal pairs and the
@@ -35,20 +37,6 @@ const sources = async (): Promise<string[]> => {
   return [...found].sort();
 };
 
-const decodeEntities = (text: string): string =>
-  text
-    .replace(/&#(x[0-9a-f]+|\d+);/giu, (_, code: string) =>
-      String.fromCodePoint(
-        code[0]?.toLowerCase() === 'x' ? parseInt(code.slice(1), 16) : Number(code),
-      ),
-    )
-    .replace(/&nbsp;/giu, ' ')
-    .replace(/&amp;/giu, '&')
-    .replace(/&lt;/giu, '<')
-    .replace(/&gt;/giu, '>')
-    .replace(/&quot;/giu, '"')
-    .replace(/&(?:apos|#39);/giu, "'");
-
 /**
  * Reader-visible copy: text nodes plus the attributes a reader hears or sees.
  * Markup tags, comments, scripts and styles are dropped, so CSS class names, hrefs and
@@ -62,7 +50,10 @@ const visibleHtml = (html: string): string => {
   ]
     .map((match) => match[2])
     .join(' ');
-  return decodeEntities(`${content.replace(/<[^>]+>/gu, ' ')} ${attributes}`);
+  return decodeEntities(`${content.replace(/<[^>]+>/gu, ' ')} ${attributes}`).replaceAll(
+    '\u00a0',
+    ' ',
+  );
 };
 
 const visibleText = (file: string, content: string): string => {

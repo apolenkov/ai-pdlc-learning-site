@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { withoutTags } from '../../lib/html-text.ts';
 import { prose, leafTexts, examples } from './learner-guide-contract-common.ts';
 import type { GuideId, LearnerGuides, LearnerStep } from '../../learner-guide-types.ts';
 
@@ -108,7 +109,7 @@ const assertStepInstructions = (
     for (const command of instruction.matchAll(
       /(?:запусти(?:те)?|выполни(?:те)?|выполняй(?:те)?)\s+Apply\b/giu,
     )) {
-      const prefix = instruction.slice(0, command.index).replace(/<[^>]*>/gu, '');
+      const prefix = withoutTags(instruction.slice(0, command.index));
       assert.match(
         prefix,
         /(?:^|[^\p{L}\p{N}_])не\s+$/iu,

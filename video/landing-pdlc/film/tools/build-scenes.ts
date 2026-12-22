@@ -4,6 +4,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { withoutComments } from '../../../../scripts/lib/html-text.ts';
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 type Scene = {
   id?: string;
@@ -41,9 +43,7 @@ const icons = [
   'activity',
 ];
 const icon = (name: string) =>
-  readFileSync(`${root}/assets/icons/${name}.svg`, 'utf8')
-    .replace(/<!--.*?-->/gs, '')
-    .trim();
+  withoutComments(readFileSync(`${root}/assets/icons/${name}.svg`, 'utf8')).trim();
 const stageIcon = (index: number) => {
   const name = icons[index];
   assert(name, `Нет значка для этапа ${index}`);

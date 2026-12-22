@@ -3,6 +3,7 @@ import { dirname, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
+import { withoutTags } from '../../lib/html-text.ts';
 import { pageOutputPaths } from '../build/pages-route-manifest.ts';
 import { planLearningSite } from '../build/build-learning-pages.ts';
 import { readPageSource } from '../build/page-parts.ts';
@@ -94,8 +95,7 @@ await test('the public build publishes addressable maturity maps for stages 03�
         level,
         new RegExp(`<h3 id="level-${index + 1}">Ступень ${index + 1} · [^<]+</h3>`, 'u'),
       );
-      const textOf = (content: string | undefined): string =>
-        (content ?? '').replace(/<[^>]+>/gu, '').trim();
+      const textOf = (content: string | undefined): string => withoutTags(content ?? '').trim();
       for (const [section, heading] of [
         ['maturity-practice', `Уровень ${index + 1}`],
         ['maturity-ai', `Уровень ${index + 1}-ИИ`],
@@ -168,15 +168,12 @@ await test('English maturity maps preserve stage identity and all three levels',
           new RegExp(`<article class="${section}">([^]*?)<\\/article>`, 'u'),
         )?.[1];
         assert.ok(article, `en/${path} level ${index + 1} includes ${section}`);
-        assert.ok(
-          (article.match(/<p>([^]*?)<\/p>/u)?.[1] ?? '').replace(/<[^>]+>/gu, '').trim().length >=
-            35,
-        );
+        assert.ok(withoutTags(article.match(/<p>([^]*?)<\/p>/u)?.[1] ?? '').trim().length >= 35);
       }
       assert.match(level ?? '', /<p class="maturity-check">[^]*?<\/p>/u);
       const next = level?.match(/<p class="maturity-next">([^]*?)<\/p>/u)?.[1];
       assert.ok(
-        (next ?? '').replace(/<[^>]+>/gu, '').trim().length >= 25,
+        withoutTags(next ?? '').trim().length >= 25,
         `en/${path} level ${index + 1} has a concrete next action`,
       );
     });
