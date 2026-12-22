@@ -1,9 +1,7 @@
 import '../../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { resolve } from 'node:path';
 import { test } from 'node:test';
 import {
   addGuideVideo,
@@ -13,28 +11,16 @@ import {
   BLOCK_SDD,
   readVideoManifest,
 } from './guide-video.ts';
-import { placeFilm } from './guide-video-test-support.ts';
-
-/** A guide page that hosts a film; the credit line is built only for films with a music and sound track. */
-const pageFixture = async (page: string) => {
-  const root = await mkdtemp(join(tmpdir(), 'guide-video-credit-'));
-  const out = join(root, 'out');
-  await mkdir(join(out, 'guides'), { recursive: true });
-  await writeFile(
-    join(out, page),
-    '<html><head></head><body><main id="guide-content"></main></body></html>',
-  );
-  return { root, out };
-};
+import { pageFixture, placeFilm, readPage, removeAfter } from './guide-video-test-support.ts';
 
 await test('a voice-only film shows no «Музыка и звук» line, a film with a background keeps it', async (t) => {
   const { root, out } = await pageFixture('guides/p3-sdd.html');
-  t.after(() => rm(root, { recursive: true, force: true }));
+  removeAfter(t, root);
   await placeFilm(root, BLOCK_SDD, 'block-sdd-720p.mp4', Buffer.from('sdd film'), 'voice-only');
   await placeFilm(root, BLOCK_DARK, 'block-dark-factory-720p.mp4', Buffer.from('dark film'));
   assert.equal(await addGuideVideo(out, root, BLOCK_SDD), true);
   assert.equal(await addGuideVideo(out, root, BLOCK_DARK), true);
-  const html = await readFile(join(out, 'guides/p3-sdd.html'), 'utf8');
+  const html = await readPage(out, 'guides/p3-sdd.html');
   assert.deepEqual(
     [...html.matchAll(/<template id="(guide-video-credit[^"]*)">/gu)].map((match) => match[1]),
     ['guide-video-credit-dark'],
@@ -46,7 +32,7 @@ await test('a voice-only film shows no «Музыка и звук» line, a film
 
 await test('the manifest field audio accepts only "voice-only"', async (t) => {
   const { root } = await pageFixture('guides/p3-sdd.html');
-  t.after(() => rm(root, { recursive: true, force: true }));
+  removeAfter(t, root);
   await placeFilm(root, BLOCK_SDD, 'block-sdd-720p.mp4', Buffer.from('x'), 'music');
   await assert.rejects(readVideoManifest(root, BLOCK_SDD), /audio must be "voice-only"/u);
   await placeFilm(root, BLOCK_SDD, 'block-sdd-720p.mp4', Buffer.from('x'), 'voice-only');
