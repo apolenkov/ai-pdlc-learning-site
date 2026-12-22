@@ -3,6 +3,7 @@
  * The tests live in scripts/guides/rules/course-format-rules.test.ts; the coverage config skips *-test-support.ts.
  */
 import type { LearnerGuide, LearnerStep } from '../../learner-guide-types.ts';
+import { checkTexts } from '../check-texts.ts';
 
 const NBSP = '\u00a0';
 const normalize = (text: string): string => text.replaceAll(NBSP, ' ');
@@ -146,7 +147,7 @@ const pageItems = (value: LearnerGuide): Item[] => {
       (item.platformActions?.gitlab ?? []).join('\n'),
     );
   }
-  add('check', 'check', null, value.check.join('\n'));
+  add('check', 'check', null, checkTexts(value).join('\n'));
   add('output', 'output', null, value.output);
   let offset = 0;
   return items.map((item) => {

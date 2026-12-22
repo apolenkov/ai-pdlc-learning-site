@@ -24,11 +24,26 @@ export const stage: LearnerGuide = {
   steps: [...inputSteps, ...templateSteps, ...branchSteps, ...ruleSteps, ...publishSteps],
   output: `You have seen a good Spec and brought specification.md in line with the training sample: an error rule, five scenarios and no open questions. Your published personal branch is the input to step ${courseStepLabel('2')}.`,
   check: [
-    'A substantive Intent is drafted from the source; the personal task is open and linked to your version of the requirements.',
-    'The work is done in your fork and your personal branch for course step 1; the shared main is unchanged.',
-    'The five sections, the error rule, and all five scenarios match the reference example; the four original scenarios are preserved.',
-    'The resolved question is removed; the exercise has no open questions.',
-    'The version is saved and published, Source Control is empty, and one link to the branch is saved in Jira.',
+    {
+      id: 'intent-from-source',
+      text: 'A substantive Intent is drafted from the source; the personal task is open and linked to your version of the requirements.',
+    },
+    {
+      id: 'personal-branch',
+      text: 'The work is done in your fork and your personal branch for course step 1; the shared main is unchanged.',
+    },
+    {
+      id: 'sections-and-scenarios',
+      text: 'The five sections, the error rule, and all five scenarios match the reference example; the four original scenarios are preserved.',
+    },
+    {
+      id: 'resolved-question-removed',
+      text: 'The resolved question is removed; the exercise has no open questions.',
+    },
+    {
+      id: 'version-published',
+      text: 'The version is saved and published, Source Control is empty, and one link to the branch is saved in Jira.',
+    },
   ],
   next: '2',
   learning: [

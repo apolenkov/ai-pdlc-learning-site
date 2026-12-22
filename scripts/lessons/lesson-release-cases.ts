@@ -1,3 +1,4 @@
+import { replaceCheckText } from './lesson-contract-common.ts';
 import type { SabotageCase } from './lesson-test-support.ts';
 import {
   exampleCommit,
@@ -232,24 +233,31 @@ const selfCheckCases = (): SabotageCase[] => [
   ['self-check count', (guide) => (guide.check = guide.check.slice(0, 4))],
   [
     'self-check item 1',
-    (guide) => (guide.check[0] = guide.check[0]!.replace('версия по SemVer', 'версия')),
+    (guide) => replaceCheckText(guide, 0, (text) => text.replace('версия по SemVer', 'версия')),
   ],
   [
     'self-check item 2',
-    (guide) => (guide.check[1] = guide.check[1]!.replace('привязаны к коммиту', 'привязаны')),
+    (guide) =>
+      replaceCheckText(guide, 1, (text) => text.replace('привязаны к коммиту', 'привязаны')),
   ],
   [
     'self-check item 3',
     (guide) =>
-      (guide.check[2] = 'Условие возврата названо, а способ вернуться проверен до выпуска?'),
+      replaceCheckText(
+        guide,
+        2,
+        () => 'Условие возврата названо, а способ вернуться проверен до выпуска?',
+      ),
   ],
   [
     'self-check item 4',
-    (guide) => (guide.check[3] = guide.check[3]!.replace('его принял человек', 'его принял ИИ')),
+    (guide) =>
+      replaceCheckText(guide, 3, (text) => text.replace('его принял человек', 'его принял ИИ')),
   ],
   [
     'self-check item 5',
-    (guide) => (guide.check[4] = 'Учебная среда названа словами, а события вымышлены?'),
+    (guide) =>
+      replaceCheckText(guide, 4, () => 'Учебная среда названа словами, а события вымышлены?'),
   ],
 ];
 

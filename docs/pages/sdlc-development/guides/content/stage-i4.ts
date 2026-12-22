@@ -9,11 +9,23 @@ export const stage: LearnerGuide = {
   output:
     "The intent record is accepted. The linter has checked the structure and the reviewer has checked the meaning. The tech lead's and the analyst's comments are resolved, the owner's single approval is recorded, and the handoff to the analyst includes the document revision.",
   check: [
-    'The linter has checked the structure: all sections, measurement fields, and change-N identifiers are in place.',
-    'The meaning has been checked: the problem contains no solution, the boundaries and effect can be verified, and the effect has a number or a way to measure it.',
-    "The tech lead's and the analyst's comments are resolved.",
-    'There is one approval, from the product owner, and the status is “accepted”.',
-    'The handoff is recorded: who accepted it, where the decision is, and which revision the approval applies to.',
+    {
+      id: 'linter-structure',
+      text: 'The linter has checked the structure: all sections, measurement fields, and change-N identifiers are in place.',
+    },
+    {
+      id: 'meaning-checked',
+      text: 'The meaning has been checked: the problem contains no solution, the boundaries and effect can be verified, and the effect has a number or a way to measure it.',
+    },
+    { id: 'comments-resolved', text: "The tech lead's and the analyst's comments are resolved." },
+    {
+      id: 'single-approval',
+      text: 'There is one approval, from the product owner, and the status is “accepted”.',
+    },
+    {
+      id: 'handoff-recorded',
+      text: 'The handoff is recorded: who accepted it, where the decision is, and which revision the approval applies to.',
+    },
   ],
   next: '1',
   tools: ['Browser', 'Git', 'GitLab', 'VS Code', 'Node.js 26 LTS'],

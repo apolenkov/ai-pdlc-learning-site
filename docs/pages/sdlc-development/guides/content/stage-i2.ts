@@ -9,11 +9,26 @@ export const stage: LearnerGuide = {
   output:
     'In intent.md, the header and the “Boundaries” and “Open questions” sections are filled in. You named the people and systems affected by the change and stated what falls outside its boundaries. Every open question has an addressee, a source, and a deadline.',
   check: [
-    'The affected people and parts of the product are named, including those whose work changes.',
-    'What we are explicitly not changing is recorded: systems, fees, the formula, and adjacent processes.',
-    'Constraints are named: rules and limits we account for in advance.',
-    'Every open question has an addressee, a source, and a deadline; what is unknown stays a question.',
-    'The difference between the checks is clear: the structure check answers “all sections are present,” while a person checks the meaning.',
+    {
+      id: 'affected-people-parts',
+      text: 'The affected people and parts of the product are named, including those whose work changes.',
+    },
+    {
+      id: 'explicit-non-goals',
+      text: 'What we are explicitly not changing is recorded: systems, fees, the formula, and adjacent processes.',
+    },
+    {
+      id: 'constraints-named',
+      text: 'Constraints are named: rules and limits we account for in advance.',
+    },
+    {
+      id: 'open-question-addressee',
+      text: 'Every open question has an addressee, a source, and a deadline; what is unknown stays a question.',
+    },
+    {
+      id: 'structure-vs-meaning',
+      text: 'The difference between the checks is clear: the structure check answers “all sections are present,” while a person checks the meaning.',
+    },
   ],
   next: 'i3',
   tools: ['Browser', 'Markdown'],

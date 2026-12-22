@@ -27,11 +27,26 @@ export const stage: LearnerGuide = {
   output:
     'Accepted change baseline-current-state: ADDED requirements for three components, analyzed discrepancies and confirmed scenarios. The main specification will appear after archiving at the development stage.',
   check: [
-    'Why is even the first main specification not edited by hand, and which file appears after baseline-current-state is archived?',
-    'Which of the six discrepancies are resolved by observations, a dated decision or the comment rule, and which remain a question for the product owner?',
-    'Why does the known stale-result defect belong in the current state, while its fix goes into a separate change?',
-    'Who checks the scenarios in tasks.md, who independently reviews the draft with a model, and who gives approval and comments? When is an architect needed?',
-    'How does the next request become a new change on top of the main specification?',
+    {
+      id: 'main-spec-not-edited',
+      text: 'Why is even the first main specification not edited by hand, and which file appears after baseline-current-state is archived?',
+    },
+    {
+      id: 'discrepancies-resolved',
+      text: 'Which of the six discrepancies are resolved by observations, a dated decision or the comment rule, and which remain a question for the product owner?',
+    },
+    {
+      id: 'stale-defect-in-current-state',
+      text: 'Why does the known stale-result defect belong in the current state, while its fix goes into a separate change?',
+    },
+    {
+      id: 'review-roles',
+      text: 'Who checks the scenarios in tasks.md, who independently reviews the draft with a model, and who gives approval and comments? When is an architect needed?',
+    },
+    {
+      id: 'next-request-new-change',
+      text: 'How does the next request become a new change on top of the main specification?',
+    },
   ],
   next: 'architecture',
   steps: [

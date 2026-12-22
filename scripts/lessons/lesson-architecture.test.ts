@@ -56,7 +56,7 @@ await test('the lesson has exactly five parts: goal, example, task, self-check, 
   const check = html.match(/<section class="card"><h2 id="lesson-check">[\s\S]*?<\/section>/u)?.[0];
   assert.ok(check, 'the self-check section is rendered');
   assert.equal(
-    (check.match(/<ul class="check">[\s\S]*?<\/ul>/u)?.[0]?.match(/<li>/gu) ?? []).length,
+    (check.match(/<ul class="check">[\s\S]*?<\/ul>/u)?.[0]?.match(/<li\b/gu) ?? []).length,
     5,
   );
   assert.match(

@@ -1,7 +1,7 @@
 // The third navigation level: one line "home → section → page" in the
 // document flow under the fixed menu and course strip.
 import { GROUP_WORDS, routeLabel, type RouteStep } from './model.ts';
-import { STEPS, STEPS_INTENT } from './strip.ts';
+import { STEPS, STEPS_INTENT } from './steps.ts';
 
 const esc = (text: string): string =>
   text

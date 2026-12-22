@@ -48,7 +48,7 @@ await test('the HTML of a lesson holds its header, every step and the whole self
       assert.ok(text(block).length > 20, `${path}: step ${index + 1} has its text`);
     });
     const check = between(html, 'id="lesson-check"', '</ul>');
-    assert.equal(check.match(/<li>/gu)?.length, guide.check.length, `${path}: self-check`);
+    assert.equal(check.match(/<li\b/gu)?.length, guide.check.length, `${path}: self-check`);
     assert.match(html, /<a id="next-stage" href="[^"]+">[^<]+<\/a>/u, path);
     assert.doesNotMatch(html, /guide-supplement|guide-stages/u, path);
   }

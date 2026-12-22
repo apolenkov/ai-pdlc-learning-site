@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
+import type { LearnerCheck } from '../learner-guide-types.ts';
 
 /** Shape shared by the stage lessons: one learning step with a worked example and a ready template. */
 export type GuideShape = {
   summary: string;
   output: string;
-  check: string[];
+  check: LearnerCheck[];
   checkAnswer?: string;
   roles?: string[];
   steps: {
@@ -13,6 +14,15 @@ export type GuideShape = {
     actions: string[];
     links?: [string, string, string?][];
   }[];
+};
+
+export const replaceCheckText = (
+  guide: GuideShape,
+  index: number,
+  replace: (text: string) => string,
+): void => {
+  const item = guide.check[index]!;
+  guide.check[index] = { ...item, text: replace(item.text) };
 };
 
 /** Body of a Markdown section `## title` up to the next section or ADR heading. */

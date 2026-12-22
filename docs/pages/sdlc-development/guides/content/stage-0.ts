@@ -17,10 +17,22 @@ export const stage: LearnerGuide = {
   output:
     'The Intent of the change and the chosen working level of analysis: the need, scope, success measures and handoff of the result are clear.',
   check: [
-    'Can you explain the goal of the changes and where analysis fits in the full cycle?',
-    'Does your Intent match the original request and the confirmed answers?',
-    'Is it clear which requirements will come from the Intent and who approves them?',
-    'Have you named the next course step and the file you will work with?',
+    {
+      id: 'goal-and-analysis-place',
+      text: 'Can you explain the goal of the changes and where analysis fits in the full cycle?',
+    },
+    {
+      id: 'intent-matches-request',
+      text: 'Does your Intent match the original request and the confirmed answers?',
+    },
+    {
+      id: 'requirements-from-intent',
+      text: 'Is it clear which requirements will come from the Intent and who approves them?',
+    },
+    {
+      id: 'next-step-and-file',
+      text: 'Have you named the next course step and the file you will work with?',
+    },
   ],
   next: '0a',
   steps: [

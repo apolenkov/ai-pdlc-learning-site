@@ -1,4 +1,4 @@
-import type { GuideShape } from './lesson-contract-common.ts';
+import { replaceCheckText, type GuideShape } from './lesson-contract-common.ts';
 import { fullRevision, revisitCondition, taskQuestion } from './lesson-testing-contract.ts';
 import type { SabotageCase } from './lesson-test-support.ts';
 
@@ -11,6 +11,7 @@ const template = (guide: GuideShape) => step(guide).examples![0]!.content;
 const setTemplate = (guide: GuideShape, content: string) => {
   step(guide).examples![0]!.content = content;
 };
+
 const replaceExample = (guide: GuideShape, from: string | RegExp, to = '') =>
   setExample(guide, example(guide).replace(from, to));
 const replaceTemplate = (guide: GuideShape, from: string | RegExp, to = '') =>
@@ -194,31 +195,39 @@ const selfCheckCases = (): SabotageCase[] => [
   ['self-check', (guide) => (guide.check = guide.check.slice(0, 2))],
   [
     'self-check item 1',
-    (guide) => (guide.check[0] = guide.check[0]!.replace('требование, условие', 'требование')),
+    (guide) =>
+      replaceCheckText(guide, 0, (text) => text.replace('требование, условие', 'требование')),
   ],
   [
     'self-check item 2',
     (guide) =>
-      (guide.check[1] = guide.check[1]!.replace(
-        ' и для выполняемых проверок указано',
-        ' и указано',
-      )),
+      replaceCheckText(guide, 1, (text) =>
+        text.replace(' и для выполняемых проверок указано', ' и указано'),
+      ),
   ],
   [
     'self-check item 3',
     (guide) =>
-      (guide.check[2] =
-        'Названы границы 10 000 и 100 000 000 ₽ включительно, неверный ввод и сбой системы банка?'),
+      replaceCheckText(
+        guide,
+        2,
+        () =>
+          'Названы границы 10 000 и 100 000 000 ₽ включительно, неверный ввод и сбой системы банка?',
+      ),
   ],
   [
     'self-check item 4',
-    (guide) => (guide.check[3] = guide.check[3]!.replace('внешней системы', 'системы')),
+    (guide) => replaceCheckText(guide, 3, (text) => text.replace('внешней системы', 'системы')),
   ],
   [
     'self-check item 5',
     (guide) =>
-      (guide.check[4] =
-        'Описана ли порча теста: одной правкой испортить код, увидеть падение теста и вернуть правку?'),
+      replaceCheckText(
+        guide,
+        4,
+        () =>
+          'Описана ли порча теста: одной правкой испортить код, увидеть падение теста и вернуть правку?',
+      ),
   ],
   [
     'roles miss the AI draft boundary',

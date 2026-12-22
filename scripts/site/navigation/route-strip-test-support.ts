@@ -47,6 +47,7 @@ const replaceGlobal = (t: TestContext, name: string, descriptor: PropertyDescrip
 };
 const fixtureElements = () => {
   const properties = new Map<string, string>();
+  let redraws = 0;
   const dots = ['1', '2', '3-star'].map(makeDot);
   const compact = { innerHTML: '' };
   const status = { href: 'p1-zachem.html', textContent: 'Начните: Шаг 1' };
@@ -61,6 +62,7 @@ const fixtureElements = () => {
       return this.html;
     }
     set innerHTML(value: string) {
+      redraws += 1;
       this.html = value;
       status.href = 'p1-zachem.html';
       status.textContent = 'Начните: Шаг 1';
@@ -120,6 +122,7 @@ const fixtureElements = () => {
     status,
     compact,
     properties,
+    redraws: () => redraws,
   };
 };
 const fixtureObservers = () => {
@@ -156,6 +159,14 @@ const fixtureObservers = () => {
   }
   return { intersections, resizes, IntersectionObserverStub, ResizeObserverStub };
 };
+const storageStub = (onWrite: () => void) => ({
+  length: 0,
+  key: () => null,
+  getItem: () => null,
+  setItem: onWrite,
+  removeItem: () => undefined,
+});
+
 export const mountFixture = (
   t: TestContext,
   onMap = false,
@@ -174,7 +185,9 @@ export const mountFixture = (
     ResizeObserver: observers.ResizeObserverStub,
     addEventListener: events.addEventListener.bind(events),
     requestAnimationFrame: (callback: FrameRequestCallback) => frames.push(callback),
-    localStorage: { getItem: () => null, setItem: () => writes++ },
+    localStorage: storageStub(() => {
+      writes++;
+    }),
   };
   for (const [name, value] of Object.entries(globals)) replaceGlobal(t, name, { value });
   replaceGlobal(t, 'scrollY', { get: () => scrollY });
@@ -250,5 +263,6 @@ export const mountFixture = (
       flush();
     },
     writes: () => writes,
+    redraws: elements.redraws,
   };
 };

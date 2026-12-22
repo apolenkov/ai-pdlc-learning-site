@@ -2,6 +2,12 @@ import '../../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import {
+  LESSON_CHECKS,
+  PROGRESS_KEY,
+  READING_KEY,
+} from '../../../docs/pages/sdlc-development/route-strip/progress.ts';
+import { memoryStorage, pageShowEvent, storageEvent } from './progress-test-support.ts';
 import { mountFixture } from './route-strip-test-support.ts';
 
 await test('map viewing follows only the nearest intersecting card, survives progress refresh and never writes progress', (t) => {
@@ -81,11 +87,7 @@ await test('the strip pulses the step the reader just left and keeps the load re
   notify([{ target: f.cards[0]!, isIntersecting: true }]);
   assert.deepEqual(pulsed(), [], 'going back flashes nothing');
   f.fire('course-route:update');
-  assert.equal(
-    f.strip.classList.contains('is-live'),
-    false,
-    'a progress refresh does not replay the relay',
-  );
+  assert.equal(f.redraws(), 0, 'a progress refresh does not replay the relay');
 });
 
 for (const onMap of [false, true])
@@ -256,6 +258,41 @@ await test('the map without a course introduction falls back to the pinned panel
   assert.deepEqual(f.nav.placedBefore, [f.sentinel]);
   f.sticky(false);
   assert.equal(f.strip.hidden, false);
+});
+
+await test('the strip redraws only when the set of passed lessons changes', (t) => {
+  const f = mountFixture(t, true);
+  assert.equal(f.redraws(), 0);
+  const checks = LESSON_CHECKS['1'] ?? [];
+  const store = memoryStorage();
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: store });
+  t.after(() =>
+    previous
+      ? Object.defineProperty(globalThis, 'localStorage', previous)
+      : Reflect.deleteProperty(globalThis, 'localStorage'),
+  );
+  f.events.dispatchEvent(storageEvent(READING_KEY));
+  f.events.dispatchEvent(storageEvent('foreign-key'));
+  f.events.dispatchEvent(storageEvent(PROGRESS_KEY));
+  f.events.dispatchEvent(pageShowEvent(false));
+  assert.equal(f.redraws(), 0, 'an empty store leaves the passed set unchanged');
+  assert.equal(f.strip.classList.contains('is-live'), true, 'the strip still plays its entrance');
+  store.setItem(PROGRESS_KEY, JSON.stringify({ version: 1, marks: { '1': [checks[0] ?? ''] } }));
+  f.events.dispatchEvent(storageEvent(PROGRESS_KEY));
+  assert.equal(f.redraws(), 0, 'a partially marked lesson does not redraw the strip');
+  store.setItem(PROGRESS_KEY, JSON.stringify({ version: 1, marks: { '1': checks } }));
+  f.events.dispatchEvent(storageEvent(PROGRESS_KEY));
+  assert.equal(f.redraws(), 1);
+  assert.equal(f.strip.classList.contains('is-live'), false, 'a redraw does not play it again');
+  store.setItem(
+    PROGRESS_KEY,
+    JSON.stringify({ version: 1, marks: { '1': [...checks], 'lesson-added-later': ['x'] } }),
+  );
+  f.events.dispatchEvent(storageEvent(PROGRESS_KEY));
+  assert.equal(f.redraws(), 1, 'another write with the same passed set keeps the strip');
+  f.events.dispatchEvent(storageEvent(null));
+  assert.equal(f.redraws(), 1);
 });
 
 await test('the map CSS lifts the sentinel and keeps its reserve and veil off the hidden panel', async () => {

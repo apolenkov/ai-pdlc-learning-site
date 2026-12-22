@@ -55,11 +55,23 @@ export const stage: LearnerGuide = {
   output:
     'File openspec/changes/limit-credit-amount/observation.md: outcome from the intent, what we measure, where the number comes from, baseline value, target, when and who looks, what was observed, another explanation with a check, decision: keep, improve, or roll back, and new intent.',
   check: [
-    'In observation.md the placeholders are replaced with facts: outcome from the intent, measure, where the number comes from, baseline value, target, when and who looks?',
-    'Is the baseline value not invented: if the intent has no number, is a gap recorded and the way to obtain it named?',
-    'Is your own other explanation of the deviation named in observation.md, and how to check it?',
-    'Is one of the words — keep, improve, or roll back — chosen, and is the person who made the decision named?',
-    'Is a new intent named that follows from the decision?',
+    {
+      id: 'observation-facts-filled',
+      text: 'In observation.md the placeholders are replaced with facts: outcome from the intent, measure, where the number comes from, baseline value, target, when and who looks?',
+    },
+    {
+      id: 'baseline-not-invented',
+      text: 'Is the baseline value not invented: if the intent has no number, is a gap recorded and the way to obtain it named?',
+    },
+    {
+      id: 'other-explanation-named',
+      text: 'Is your own other explanation of the deviation named in observation.md, and how to check it?',
+    },
+    {
+      id: 'decision-and-owner',
+      text: 'Is one of the words — keep, improve, or roll back — chosen, and is the person who made the decision named?',
+    },
+    { id: 'new-intent-named', text: 'Is a new intent named that follows from the decision?' },
   ],
   checkAnswer:
     '<p><strong>Worked answer.</strong> In the task the measure is how many calculations with an in-range amount show an error; the target is 0 errors. Data: 5 of 240 calculations with an in-range amount showed an error, all 5 — for 10 000 ₽ (learning numbers, fictional). The boundary 10 000 ₽ is included by the accepted requirement, and “an in-range amount is calculated as before” is violated. Another explanation: the bank system may have raised the minimum limit; check — compare the limit in the bank system and the log. If the limit is unchanged, the decision is to roll back the change: the included boundary is broken; the new intent is to fix the check of both boundaries. The “baseline” value is absent in the intent — this is a gap; the way is to take the error share for 14 days before release from the anonymized log. A person made the decision.</p>',

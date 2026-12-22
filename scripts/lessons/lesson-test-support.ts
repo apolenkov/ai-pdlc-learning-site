@@ -168,7 +168,7 @@ export const assertRenderedLessonPage = (html: string, resultFile: string): void
   const check = html.match(/<section class="card"><h2 id="lesson-check">[\s\S]*?<\/section>/u)?.[0];
   assert.ok(check, 'the self-check section is rendered');
   assert.equal(
-    (check.match(/<ul class="check">[\s\S]*?<\/ul>/u)?.[0]?.match(/<li>/gu) ?? []).length,
+    (check.match(/<ul class="check">[\s\S]*?<\/ul>/u)?.[0]?.match(/<li\b/gu) ?? []).length,
     5,
   );
   assertClosedWorkedAnswer(check);
@@ -193,7 +193,7 @@ export const assertLocalizedLessonFrame = (
   );
   assert.match(localized, /<ol class="step-actions">/u, `${locale}: task`);
   assert.equal(
-    (localized.match(/<ul class="check">[\s\S]*?<\/ul>/u)?.[0]?.match(/<li>/gu) ?? []).length,
+    (localized.match(/<ul class="check">[\s\S]*?<\/ul>/u)?.[0]?.match(/<li\b/gu) ?? []).length,
     5,
     `${locale}: self-check`,
   );

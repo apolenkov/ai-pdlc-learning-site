@@ -165,7 +165,10 @@ const taskSabotageCases = (): SabotageCase[] => [
   ],
   ['task', (guide) => (guide.steps[0]!.actions = [])],
   ['self-check', (guide) => (guide.check = guide.check.slice(0, 2))],
-  ['self-check question changed', (guide) => (guide.check[2] = 'Всё ли хорошо?')],
+  [
+    'self-check question changed',
+    (guide) => (guide.check[2] = { ...guide.check[2]!, text: 'Всё ли хорошо?' }),
+  ],
   ['worked answer', (guide) => (guide.checkAnswer = '')],
   [
     'worked answer speaks about the example',

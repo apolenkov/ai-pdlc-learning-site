@@ -68,14 +68,6 @@ const NAME_EXCEPTIONS: readonly Exception[] = [
     ],
   },
   {
-    reason: 'Browser storage keys: a new name needs a transfer of the marks learners already have.',
-    files: [
-      'docs/pages/sdlc-development/route-strip/progress.ts',
-      'docs/pages/sdlc-development/route-strip/reading-time.ts',
-      'scripts/site/navigation/route-strip-progress.test.ts',
-    ],
-  },
-  {
     reason:
       'Compares the design tokens with the site they came from; it goes with the move to one set of tokens.',
     files: ['scripts/site/layout/design-tokens-baseline.test.ts'],
