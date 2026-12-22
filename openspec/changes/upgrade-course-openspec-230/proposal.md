@@ -1,6 +1,6 @@
 ## Why
 
-Курс, учебные репозитории и стартовая ветка шага 4 закрепляют OpenSpec 2.2.0. В TASK-1196 переводим весь учебный маршрут на 2.3.0, чтобы команды ученика и проверки CI запускали одну версию.
+Курс, учебные репозитории и стартовая ветка шага 4 закрепляют OpenSpec 2.2.0. Этот change переводит весь учебный маршрут на 2.3.0, чтобы команды ученика и проверки CI запускали одну версию.
 
 ## What Changes
 
@@ -21,4 +21,4 @@
 
 ## Impact
 
-Курс, `ai-pdlc-learning-stage-1`, `ai-pdlc-learning-stage-2`, `ai-pdlc-learning-stage-3`, `ai-pdlc-learning-stage-4-code`, `ai-pdlc-learning-stage-4-requirements` и новая ветка `course/example/stage-4-import-base-openspec-230`. Этот change задает следующий пин после 2.2.0 из `align-openspec-toolchain`. За рендер отвечает TASK-1178.
+Курс, `ai-pdlc-learning-stage-1`, `ai-pdlc-learning-stage-2`, `ai-pdlc-learning-stage-3`, `ai-pdlc-learning-stage-4-code`, `ai-pdlc-learning-stage-4-requirements` и новая ветка `course/example/stage-4-import-base-openspec-230`. Этот change задает следующий пин после 2.2.0 из `align-openspec-toolchain`. Рендер роликов сюда не входит: его ведёт change `en-picture-course-films`.
