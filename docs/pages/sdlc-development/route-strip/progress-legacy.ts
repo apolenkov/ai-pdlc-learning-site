@@ -1,5 +1,5 @@
 // Moving marks and reading time from the v1 storage keys: the order table is frozen at v1 and never follows content edits.
-import { isKnownLesson, type Marks, type Times } from './progress.ts';
+import { isRecord, parseObject, type Marks, type Times } from './progress.ts';
 
 /** Names of self-check items in v1 order. Do not edit when lesson content changes: v1 marks keep this numbering. */
 export const LEGACY_ORDER: Readonly<Record<string, readonly string[]>> = {
@@ -114,35 +114,6 @@ export const LEGACY_ORDER: Readonly<Record<string, readonly string[]>> = {
     'standard-rules-steps',
     'next-metarepository',
   ],
-  i1: [
-    'problem-user-words',
-    'outcome-describes-change',
-    'impact-number',
-    'measurement-method-deadline',
-    'writer-and-approver',
-  ],
-  i2: [
-    'affected-people-parts',
-    'explicit-non-goals',
-    'constraints-named',
-    'open-question-addressee',
-    'structure-vs-meaning',
-  ],
-  i3: [
-    'standalone-changes',
-    'no-calendar-promises',
-    'change-identifiers',
-    'meaningful-dependencies',
-    'risk-response-plan',
-    'plan-roles',
-  ],
-  i4: [
-    'linter-structure',
-    'meaning-checked',
-    'comments-resolved',
-    'single-approval',
-    'handoff-recorded',
-  ],
   metarepo: [
     'task-identifies-context',
     'contract-filled',
@@ -162,24 +133,20 @@ const LEGACY_READING_KEY = /^[a-z]+-course-time:v1$/u;
 export const isLegacyProgressKey = (key: string): boolean => LEGACY_PROGRESS_KEY.test(key);
 export const isLegacyReadingKey = (key: string): boolean => LEGACY_READING_KEY.test(key);
 
-const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
-  !!value && typeof value === 'object' && !Array.isArray(value);
+type LegacyOrder = Readonly<Record<string, readonly string[]>>;
 
-const parseObject = (raw: string): Readonly<Record<string, unknown>> | null => {
-  try {
-    const parsed: unknown = JSON.parse(raw);
-    return isRecord(parsed) ? parsed : null;
-  } catch {
-    return null;
-  }
-};
+const isLegacyLesson = (order: LegacyOrder, lesson: string): boolean =>
+  Object.hasOwn(order, lesson);
 
 export type LegacyProgress = Readonly<{
   checked: Readonly<Record<string, readonly unknown[]>>;
   totals: Readonly<Record<string, unknown>>;
 }>;
 
-export const parseLegacyProgress = (raw: string): LegacyProgress | null => {
+export const parseLegacyProgress = (
+  raw: string,
+  order: LegacyOrder = LEGACY_ORDER,
+): LegacyProgress | null => {
   const parsed = parseObject(raw);
   if (!parsed) return null;
   const keys = Object.keys(parsed);
@@ -194,13 +161,13 @@ export const parseLegacyProgress = (raw: string): LegacyProgress | null => {
   if (!isRecord(checkedValue) || !isRecord(totalsValue)) return null;
   const checked: [string, readonly unknown[]][] = [];
   for (const [lesson, marks] of Object.entries(checkedValue)) {
-    if (!isKnownLesson(lesson) || !Array.isArray(marks)) return null;
+    if (!isLegacyLesson(order, lesson) || !Array.isArray(marks)) return null;
     checked.push([lesson, marks]);
   }
   if (checked.length === 0) return null;
   const totals: [string, unknown][] = [];
   for (const [lesson, total] of Object.entries(totalsValue)) {
-    if (!isKnownLesson(lesson)) return null;
+    if (!isLegacyLesson(order, lesson)) return null;
     totals.push([lesson, total]);
   }
   return { checked: Object.fromEntries(checked), totals: Object.fromEntries(totals) };
@@ -211,32 +178,33 @@ export const parseLegacyReading = (raw: string): Times | null => {
   if (!parsed) return null;
   const entries: [string, number][] = [];
   for (const [lesson, seconds] of Object.entries(parsed)) {
-    if (!isKnownLesson(lesson)) return null;
+    if (!isLegacyLesson(LEGACY_ORDER, lesson)) return null;
     if (typeof seconds !== 'number' || !Number.isFinite(seconds) || seconds < 0) return null;
     entries.push([lesson, seconds]);
   }
   return entries.length > 0 ? Object.fromEntries(entries) : null;
 };
 
-export const convertLegacyProgress = (legacy: LegacyProgress): Marks => {
+export const convertLegacyProgress = (
+  legacy: LegacyProgress,
+  order: LegacyOrder = LEGACY_ORDER,
+): Marks => {
   const entries: [string, readonly string[]][] = [];
   for (const [lesson, rawIndexes] of Object.entries(legacy.checked)) {
-    const order = LEGACY_ORDER[lesson];
-    if (!order) continue;
+    const namesOrder = order[lesson];
+    if (!namesOrder) continue;
     if (Object.hasOwn(legacy.totals, lesson)) {
       const total = legacy.totals[lesson];
-      if (typeof total !== 'number' || total !== order.length) continue;
+      if (typeof total !== 'number' || total !== namesOrder.length) continue;
     }
     const names: string[] = [];
     for (const raw of rawIndexes) {
-      if (typeof raw !== 'number' || !Number.isInteger(raw) || raw < 0 || raw >= order.length)
+      if (typeof raw !== 'number' || !Number.isInteger(raw) || raw < 0 || raw >= namesOrder.length)
         continue;
-      const name = order[raw];
+      const name = namesOrder[raw];
       if (name && !names.includes(name)) names.push(name);
     }
     if (names.length > 0) entries.push([lesson, names]);
   }
   return Object.fromEntries(entries);
 };
-
-export const convertLegacyReading = (legacy: Times): Times => legacy;

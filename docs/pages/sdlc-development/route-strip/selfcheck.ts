@@ -1,17 +1,27 @@
 // Final self-check becomes checkable: marks stay in this browser, a full set gives a short success click
 // and fills the step's dot on the route strip; step 7 ends with the "route passed" card.
 import { groupWord, minutes, routeLabel, routeState, routeTotal, type RouteStep } from './model.ts';
-import { doneStages, hasMarks, type StoreFailure } from './progress.ts';
 import {
-  createProgressSession,
+  blockedResult,
+  doneStages,
+  hasMarks,
+  setMark,
+  type StoreFailure,
+  type StoreResult,
+} from './progress.ts';
+import type { Progress } from './progress.ts';
+import {
+  PROGRESS_EVENT,
   loadProgress,
+  resetProgress,
   safeStorage,
-  storageNotice,
-  type ProgressView,
+  setProgressMark,
+  showStorageNotice,
+  storageNoticeElement,
+  subscribeProgress,
 } from './progress-store.ts';
 import { STEPS } from './steps.ts';
 
-const UPDATE = 'course-route:update';
 const FINAL_STAGE = 'delivery';
 export const escapeHtml = (text: string): string =>
   text.replace(/[&<>"']/gu, (char) => `&#${char.charCodeAt(0)};`);
@@ -61,13 +71,7 @@ const mountFinale = (doc: Document, after: Element): void => {
   };
   draw(false);
   // Marking step 7 complete replays the click on the finale card too.
-  addEventListener(UPDATE, () => draw(done().has(FINAL_STAGE)));
-};
-
-const showNotice = (notice: HTMLElement, reason: StoreFailure | null): void => {
-  const text = storageNotice(reason);
-  notice.textContent = text;
-  notice.hidden = text === null;
+  subscribeProgress(() => draw(done().has(FINAL_STAGE)));
 };
 
 const syncToggles = (
@@ -80,8 +84,8 @@ const syncToggles = (
   });
 };
 
-const markedView = (stageId: string, view: ProgressView): Set<string> =>
-  new Set(view.value.marks[stageId] ?? []);
+const markedView = (stageId: string, progress: Progress): Set<string> =>
+  new Set(progress.marks[stageId] ?? []);
 
 export const enhanceSelfCheck = (doc: Document, stageId: string): void => {
   const section = doc.getElementById('lesson-check')?.closest('section');
@@ -90,18 +94,34 @@ export const enhanceSelfCheck = (doc: Document, stageId: string): void => {
   const names = items.map((item) => item.dataset['check'] ?? '');
   if (names.some((name) => !name)) return;
   const label = routeLabel(STEPS.find((step) => step.id === stageId)!);
-  const session = createProgressSession(safeStorage());
-  const initial = session.load();
-  let marked = markedView(stageId, initial);
+  const store = safeStorage();
+  let memory: Progress | null = null;
+  const read = (): StoreResult<Progress> => {
+    if (memory) return blockedResult(memory);
+    const loaded = loadProgress(store);
+    if (!loaded.ok && loaded.reason === 'blocked') memory = loaded.value;
+    return loaded;
+  };
+  const write = (name: string, on: boolean): StoreResult<Progress> => {
+    if (memory) {
+      const value = setMark(memory, stageId, name, on);
+      memory = value;
+      return blockedResult(value);
+    }
+    const result = setProgressMark(store, stageId, name, on);
+    if (!result.ok && result.reason === 'blocked') memory = result.value;
+    return result;
+  };
+  const initial = read();
+  let marked = markedView(stageId, initial.value);
   const toast = doc.createElement('p');
   toast.className = 'check__toast';
   toast.setAttribute('role', 'status');
-  const notice = doc.createElement('p');
-  notice.className = 'check__notice';
-  notice.setAttribute('role', 'status');
   section.querySelector('ul.check')!.after(toast);
-  toast.after(notice);
-  showNotice(notice, initial.notice);
+  const notice = storageNoticeElement(doc, section, toast);
+  const showNotice = (reason: StoreFailure | null): void =>
+    showStorageNotice(notice, 'marks', reason);
+  showNotice(initial.ok ? null : initial.reason);
   const sync = (celebrate: boolean): void => {
     const complete = names.length > 0 && names.every((name) => marked.has(name));
     toast.textContent = complete ? `${label}: passed — the dot on the route is marked` : '';
@@ -124,12 +144,13 @@ export const enhanceSelfCheck = (doc: Document, stageId: string): void => {
     item.prepend(toggle);
     toggles.push(toggle);
     const flip = (): void => {
-      const view = session.toggle(stageId, name);
-      marked = markedView(stageId, view);
+      // The click sets the state the reader sees; a stale screen never flips a mark saved elsewhere.
+      const view = write(name, !marked.has(name));
+      marked = markedView(stageId, view.value);
       syncToggles(toggles, names, marked);
-      showNotice(notice, view.notice);
+      showNotice(view.ok ? null : view.reason);
       sync(true);
-      dispatchEvent(new CustomEvent(UPDATE));
+      dispatchEvent(new Event(PROGRESS_EVENT));
     };
     toggle.addEventListener('click', flip);
     // The item text toggles too, except its own links.
@@ -138,11 +159,11 @@ export const enhanceSelfCheck = (doc: Document, stageId: string): void => {
     });
   });
   sync(false);
-  addEventListener('storage', () => {
-    const view = session.load();
-    marked = markedView(stageId, view);
+  subscribeProgress(() => {
+    const view = read();
+    marked = markedView(stageId, view.value);
     syncToggles(toggles, names, marked);
-    showNotice(notice, view.notice);
+    showNotice(view.ok ? null : view.reason);
     sync(false);
   });
   if (stageId === FINAL_STAGE) mountFinale(doc, section);
@@ -154,7 +175,6 @@ export const enhanceSelfCheck = (doc: Document, stageId: string): void => {
  */
 export const bindReset = (doc: Document): void => {
   const buttons = [...doc.querySelectorAll<HTMLElement>('[data-route-reset]')];
-  const session = createProgressSession(safeStorage());
   const show = (): void => {
     const any = hasMarks(loadProgress(safeStorage()).value);
     buttons.forEach((button) => (button.hidden = !any));
@@ -163,14 +183,14 @@ export const bindReset = (doc: Document): void => {
     button.addEventListener('click', () => {
       // The question stands in the page: the translator of the browser cannot reach a native dialog.
       if (!confirm(button.dataset['label'])) return;
-      session.reset();
-      dispatchEvent(new CustomEvent(UPDATE));
+      resetProgress(safeStorage());
+      dispatchEvent(new Event(PROGRESS_EVENT));
       // The button hides itself; keep keyboard focus on the map instead of losing it.
       const map = doc.getElementById('course-map');
       map?.setAttribute('tabindex', '-1');
       map?.focus({ preventScroll: true });
     }),
   );
-  addEventListener(UPDATE, show);
+  subscribeProgress(show);
   show();
 };

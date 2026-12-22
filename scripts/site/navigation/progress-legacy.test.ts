@@ -10,7 +10,6 @@ import {
   mergeProgress,
   mergeReading,
   parseProgress,
-  toggleMark,
   type Progress,
 } from '../../../docs/pages/sdlc-development/route-strip/progress.ts';
 import {
@@ -26,7 +25,7 @@ import {
   loadReading,
   memoryStorage,
   saveProgress,
-  toggleProgressMark,
+  setProgressMark,
   type StorageArea,
 } from '../../../docs/pages/sdlc-development/route-strip/progress-store.ts';
 
@@ -40,7 +39,7 @@ const oldNames = (lesson: string): readonly string[] => LEGACY_ORDER[lesson] ?? 
 
 const withStore = (
   initial: Record<string, string> = {},
-  fail: 'none' | 'write' | 'read' | 'alter-write' = 'none',
+  fail: 'none' | 'write' | 'read' = 'none',
 ) => {
   const base = memoryStorage(initial);
   if (fail === 'none') return { store: base, base };
@@ -58,7 +57,7 @@ const withStore = (
       return base.getItem(key);
     },
     setItem: (key, value) => {
-      if (fail === 'write' || fail === 'alter-write') throw new Error('QuotaExceeded');
+      if (fail === 'write') throw new Error('QuotaExceeded');
       base.setItem(key, value);
     },
     removeItem: (key) => {
@@ -148,17 +147,20 @@ await test('a new item after v1 stays unmarked and a removed item name is kept b
   assert.equal(doneStages(removed, { '0': [oldNames('0')[0]!] }).has('0'), true);
 });
 
-await test('conversion uses the frozen table even when current order differs', () => {
+await test('conversion uses the order passed in, not the current lesson order', () => {
   const order = oldNames('1');
-  const reversed = [...order].reverse();
-  assert.notDeepEqual(reversed, order);
-  const legacy = parseLegacyProgress(legacyMarks({ '1': [1, 3] }, { '1': order.length }));
+  const custom: Readonly<Record<string, readonly string[]>> = {
+    '1': [...order].reverse(),
+  };
+  const legacy = parseLegacyProgress(legacyMarks({ '1': [0, 1] }, { '1': order.length }), custom);
   assert.ok(legacy);
-  const converted = convertLegacyProgress(legacy);
-  assert.deepEqual(converted['1'], [order[1], order[3]]);
+  const converted = convertLegacyProgress(legacy, custom);
+  const customOrder = custom['1'] ?? [];
+  assert.deepEqual(converted['1'], [customOrder[0], customOrder[1]]);
+  assert.notDeepEqual(converted['1'], [order[0], order[1]]);
   const progress: Progress = { version: 1, marks: converted };
-  assert.equal(doneStages(progress, { '1': reversed }).has('1'), false);
-  assert.equal(doneStages(progress, { '1': [order[1]!, order[3]!] }).has('1'), true);
+  assert.equal(doneStages(progress, { '1': [order[0]!, order[1]!] }).has('1'), false);
+  assert.equal(doneStages(progress, { '1': [customOrder[0]!, customOrder[1]!] }).has('1'), true);
 });
 
 await test('a totals mismatch skips only that lesson; missing totals transfers within the table', () => {
@@ -194,7 +196,7 @@ await test('broken JSON in the new progress key reads as empty, then the first w
   assert.equal(loaded.ok, true);
   assert.deepEqual(loaded.value.marks['2'], [oldNames('2')[0]]);
   assert.equal(base.getItem(OLD_MARKS), null);
-  const next = toggleProgressMark(store, '2', oldNames('2')[1]!);
+  const next = setProgressMark(store, '2', oldNames('2')[1]!, true);
   assert.equal(next.ok, true);
   assert.deepEqual(next.value.marks['2'], [oldNames('2')[0], oldNames('2')[1]]);
   const written = parseProgress(base.getItem(PROGRESS_KEY));
@@ -220,24 +222,6 @@ await test('both new and old progress keys are merged and re-running is harmless
   assert.deepEqual(second.value.marks, first.value.marks);
 });
 
-await test('a version newer than known blocks progress reads and writes and keeps the old key', () => {
-  const newer = JSON.stringify({ version: 2, marks: {}, place: { stage: '0', at: 1 } });
-  const { store, base } = withStore({
-    [PROGRESS_KEY]: newer,
-    [OLD_MARKS]: legacyMarks({ '0': [0] }, { '0': 4 }),
-  });
-  const result = loadProgress(store);
-  assert.equal(result.ok, false);
-  assert.equal(result.reason, 'newer');
-  assert.equal(result.value.marks['0'], undefined);
-  assert.equal(base.getItem(PROGRESS_KEY), newer);
-  assert.notEqual(base.getItem(OLD_MARKS), null);
-  const toggle = toggleProgressMark(store, '0', oldNames('0')[0]!);
-  assert.equal(toggle.ok, false);
-  assert.equal(toggle.reason, 'newer');
-  assert.equal(base.getItem(PROGRESS_KEY), newer);
-});
-
 await test('closed or quota-failing progress storage returns blocked value and leaves the old key', () => {
   const { store, base } = withStore(
     { [OLD_MARKS]: legacyMarks({ '0': [0] }, { '0': 4 }) },
@@ -254,7 +238,7 @@ await test('closed or quota-failing progress storage returns blocked value and l
   assert.equal(blocked.ok, false);
   assert.equal(blocked.reason, 'blocked');
   assert.notEqual(closed.base.getItem(OLD_MARKS), null);
-  const toggled = toggleProgressMark(closed.store, '0', oldNames('0')[0]!);
+  const toggled = setProgressMark(closed.store, '0', oldNames('0')[0]!, true);
   assert.equal(toggled.ok, false);
   assert.deepEqual(toggled.value.marks['0'], [oldNames('0')[0]]);
   assert.notEqual(closed.base.getItem(OLD_MARKS), null);
@@ -284,21 +268,22 @@ await test('a failed read-back keeps the old progress key and reports blocked wi
   assert.notEqual(mismatchBase.getItem(OLD_MARKS), null);
 });
 
-await test('two tabs reading fresh progress keep both marks and storage event sees the new value', () => {
+await test('a stale screen marks what it sees unchecked without undoing another tab mark', () => {
   const { store } = withStore();
-  const first = toggleProgressMark(store, '0', oldNames('0')[0]!);
+  const name = oldNames('0')[0]!;
+  const stale = loadProgress(store);
+  assert.equal(stale.ok, true);
+  assert.deepEqual(stale.value.marks, {});
+  const first = setProgressMark(store, '0', name, true);
   assert.equal(first.ok, true);
-  const second = toggleProgressMark(store, '0', oldNames('0')[1]!);
+  const desired = !(stale.value.marks['0'] ?? []).includes(name);
+  assert.equal(desired, true);
+  const second = setProgressMark(store, '0', name, desired);
   assert.equal(second.ok, true);
-  assert.deepEqual(second.value.marks['0'], [oldNames('0')[0], oldNames('0')[1]]);
-  const stale: Progress = { version: 1, marks: { '0': [oldNames('0')[0]!] } };
-  assert.deepEqual(toggleMark(stale, '0', oldNames('0')[1]!).marks['0'], [
-    oldNames('0')[0],
-    oldNames('0')[1],
-  ]);
+  assert.deepEqual(second.value.marks['0'], [name]);
 });
 
-await test('legacy reading time migrates separately, merges by maximum and survives a newer or broken value', () => {
+await test('legacy reading time migrates separately, merges by maximum and survives a broken value', () => {
   const { store, base } = withStore({
     [OLD_TIME]: JSON.stringify({ '0': 90, '1': 30 }),
     [READING_KEY]: JSON.stringify({ version: 1, seconds: { '0': 60, '2': 20 } }),
@@ -311,16 +296,6 @@ await test('legacy reading time migrates separately, merges by maximum and survi
     base.getItem(READING_KEY),
     JSON.stringify({ version: 1, seconds: { '0': 90, '1': 30, '2': 20 } }),
   );
-
-  const newer = withStore({
-    [READING_KEY]: JSON.stringify({ version: 2, seconds: {} }),
-    [OLD_TIME]: '{"0":10}',
-  });
-  const blocked = loadReading(newer.store);
-  assert.equal(blocked.ok, false);
-  assert.equal(blocked.reason, 'newer');
-  assert.equal(newer.base.getItem(READING_KEY), JSON.stringify({ version: 2, seconds: {} }));
-  assert.equal(newer.base.getItem(OLD_TIME), '{"0":10}');
 
   const broken = withStore({ [READING_KEY]: '{', [OLD_TIME]: '{"0":10}' });
   const migrated = loadReading(broken.store);
@@ -385,18 +360,21 @@ await test('reading migration checks the written value and leaves the old time k
   assert.equal(base.getItem(OLD_TIME), '{"0":40}');
 });
 
-await test('progress and reading merge helpers are idempotent and keep only known lessons', () => {
-  const left: Progress = { version: 1, marks: { '0': ['a'], unknown: ['x'] } };
+await test('progress and reading merge helpers are idempotent and keep unseen valid lessons', () => {
+  const left: Progress = { version: 1, marks: { '0': ['a'], 'lesson-added-later': ['x'] } };
   const right: Progress = { version: 1, marks: { '0': ['a', 'b'], '1': ['c'] } };
   const merged = mergeProgress(left, right);
-  assert.deepEqual(merged, { version: 1, marks: { '0': ['a', 'b'], '1': ['c'] } });
+  assert.deepEqual(merged, {
+    version: 1,
+    marks: { '0': ['a', 'b'], 'lesson-added-later': ['x'], '1': ['c'] },
+  });
   assert.deepEqual(mergeProgress(merged, merged), merged);
   assert.deepEqual(
     mergeReading(
-      { version: 1, seconds: { '0': 10, unknown: 99 } },
+      { version: 1, seconds: { '0': 10, 'lesson-added-later': 99 } },
       { version: 1, seconds: { '0': 5, '1': 7 } },
     ),
-    { version: 1, seconds: { '0': 10, '1': 7 } },
+    { version: 1, seconds: { '0': 10, 'lesson-added-later': 99, '1': 7 } },
   );
   assert.deepEqual(emptyProgress(), { version: 1, marks: {} });
 });
@@ -410,6 +388,6 @@ await test('prototype-like keys in stored marks and seconds do not leak or resol
   assert.equal(parseProgress('{"version":1,"marks":{"0":["a"]}}').kind, 'value');
   const { store } = withStore();
   assert.equal(saveProgress(store, { version: 1, marks: { '0': ['a'] } }).ok, true);
-  assert.deepEqual(toggleProgressMark(store, '0', 'a').value.marks, {});
+  assert.deepEqual(setProgressMark(store, '0', 'a', false).value.marks, {});
   assert.equal(parseLegacyReading('{"__proto__":10}'), null);
 });

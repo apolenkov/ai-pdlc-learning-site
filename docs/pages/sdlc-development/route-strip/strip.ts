@@ -11,7 +11,7 @@ import {
   type RouteStep,
 } from './model.ts';
 import { doneStages } from './progress.ts';
-import { loadProgress, safeStorage } from './progress-store.ts';
+import { loadProgress, safeStorage, subscribeProgress } from './progress-store.ts';
 import { STEPS, STEPS_INTENT } from './steps.ts';
 
 export { STEPS, STEPS_INTENT };
@@ -382,26 +382,22 @@ export const mountStrip = (doc: Document): HTMLElement | null => {
       if (group) heading.insertAdjacentHTML('afterbegin', groupIcon(group));
     });
   let applyViewing = (): void => {};
-  let passed = doneStages(loadProgress(safeStorage()).value);
+  const passedNow = (): ReadonlySet<string> => doneStages(loadProgress(safeStorage()).value);
+  const samePassed = (left: ReadonlySet<string>, right: ReadonlySet<string>): boolean =>
+    left.size === right.size && [...left].every((id) => right.has(id));
+  let passed = passedNow();
   // The build knows no marks, so only a reader with a finished self-check needs another drawing.
   if (prerendered && passed.size > 0) redraw();
-  addEventListener('course-route:update', () => {
+  subscribeProgress(() => {
     strip.classList.remove('is-live');
-    redraw();
-    // Only the dot that has just been passed pulses, not every passed one.
-    const now = doneStages(loadProgress(safeStorage()).value);
-    for (const step of steps.filter((item) => now.has(item.id) && !passed.has(item.id)))
-      nav.nextElementSibling
-        ?.querySelector(`a[href="${step.href}"]`)
-        ?.parentElement?.classList.add('is-new');
-    passed = now;
-    measure();
-    applyViewing();
-  });
-  addEventListener('storage', () => {
-    strip.classList.remove('is-live');
-    redraw();
-    passed = doneStages(loadProgress(safeStorage()).value);
+    const now = passedNow();
+    if (!samePassed(passed, now)) {
+      redraw();
+      // Only the dot that has just been passed pulses, not every passed one.
+      for (const step of steps.filter((item) => now.has(item.id) && !passed.has(item.id)))
+        strip.querySelector(`a[href="${step.href}"]`)?.parentElement?.classList.add('is-new');
+      passed = now;
+    }
     measure();
     applyViewing();
   });

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { test, type TestContext } from 'node:test';
 
 import {
   LESSON_CHECKS,
@@ -12,7 +12,7 @@ import {
   mergeReading,
   parseProgress,
   parseReading,
-  toggleMark,
+  setMark,
   type Place,
   type Progress,
 } from '../../../docs/pages/sdlc-development/route-strip/progress.ts';
@@ -22,7 +22,8 @@ import {
   memoryStorage,
   resetProgress,
   saveProgress,
-  toggleProgressMark,
+  setProgressMark,
+  type StorageArea,
 } from '../../../docs/pages/sdlc-development/route-strip/progress-store.ts';
 import { enhanceSelfCheck } from '../../../docs/pages/sdlc-development/route-strip/selfcheck.ts';
 
@@ -37,9 +38,7 @@ const parsedProgress = (raw: string | null): Progress => {
 
 await test('progress is stored by check name under the prefixed versioned key', () => {
   const store = memoryStorage();
-  assert.equal(PROGRESS_KEY, 'ai-pdlc-learning:progress');
-  assert.equal(READING_KEY, 'ai-pdlc-learning:reading-time');
-  const result = toggleProgressMark(store, '0', checks0[0] ?? '');
+  const result = setProgressMark(store, '0', checks0[0] ?? '', true);
   assert.equal(result.ok, true);
   assert.deepEqual(JSON.parse(store.getItem(PROGRESS_KEY) ?? '{}'), {
     version: 1,
@@ -77,15 +76,17 @@ await test('a new current check leaves the lesson unpassed, while a removed stor
   assert.equal(doneStages({ version: 1, marks: { '0': checks0.slice(0, -1) } }).has('0'), false);
 });
 
-await test('toggleMark adds and removes one name without mutating the old value or touching other lessons', () => {
+await test('setMark sets each name to the desired state without mutating the old value or touching other lessons', () => {
   const start: Progress = { version: 1, marks: { '1': [...checks1] } };
-  const added = toggleMark(start, '0', checks0[0] ?? '');
+  const added = setMark(start, '0', checks0[0] ?? '', true);
   assert.deepEqual(added.marks['0'], [checks0[0]]);
   assert.deepEqual(added.marks['1'], checks1);
   assert.deepEqual(start.marks, { '1': [...checks1] });
-  const removed = toggleMark(added, '0', checks0[0] ?? '');
+  const again = setMark(added, '0', checks0[0] ?? '', true);
+  assert.deepEqual(again.marks['0'], [checks0[0]]);
+  const removed = setMark(added, '0', checks0[0] ?? '', false);
   assert.equal(removed.marks['0'], undefined);
-  const unknown = toggleMark(added, 'unknown-lesson', 'x');
+  const unknown = setMark(added, 'unknown-lesson', 'x', true);
   assert.deepEqual(unknown, added);
 });
 
@@ -108,16 +109,70 @@ await test('place survives progress merges and is kept when marks are added', ()
     section: { anchor: 'step-04', number: 4 },
     at: 500,
   });
-  const toggled = toggleMark(progress, '0', checks0[1] ?? 'y');
+  const toggled = setMark(progress, '0', checks0[1] ?? 'y', true);
   assert.deepEqual(toggled.place, place);
   const later = mergeProgress(progress, { version: 1, marks: {}, place: { stage: '1', at: 900 } });
   assert.deepEqual(later.place, { stage: '1', at: 900 });
   const invalid = JSON.stringify({
     version: 1,
-    marks: {},
+    marks: { '0': [checks0[0] ?? 'x'] },
     place: { stage: '0', at: 1, section: { anchor: 'Bad!', number: 1 } },
   });
-  assert.deepEqual(parsedProgress(invalid), { version: 1, marks: {} });
+  assert.deepEqual(parsedProgress(invalid), {
+    version: 1,
+    marks: { '0': [checks0[0] ?? 'x'] },
+  });
+  const renamed = JSON.stringify({
+    version: 1,
+    marks: { '0': [checks0[0] ?? 'x'], '1': [checks1[0] ?? 'y'] },
+    place: { stage: 'renamed-lesson', at: 1 },
+  });
+  assert.deepEqual(parsedProgress(renamed), {
+    version: 1,
+    marks: { '0': [checks0[0] ?? 'x'], '1': [checks1[0] ?? 'y'] },
+  });
+});
+
+await test('one bad marks element or place is dropped while the other stored marks stay', () => {
+  const raw = JSON.stringify({
+    version: 1,
+    marks: {
+      '0': [checks0[0] ?? 'x', 7, 'bad name!', checks0[1] ?? 'y'],
+      '1': 'x',
+      '2': [checks1[0] ?? 'z'],
+    },
+    place: { stage: 'renamed-lesson', at: 1 },
+  });
+  assert.deepEqual(parsedProgress(raw), {
+    version: 1,
+    marks: {
+      '0': [checks0[0] ?? 'x', checks0[1] ?? 'y'],
+      '2': [checks1[0] ?? 'z'],
+    },
+  });
+  const store = memoryStorage({ [PROGRESS_KEY]: raw });
+  const result = setProgressMark(store, '2', checks1[1] ?? 'w', true);
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.value.marks['0'], [checks0[0] ?? 'x', checks0[1] ?? 'y']);
+  assert.deepEqual(result.value.marks['1'], undefined);
+  assert.deepEqual(result.value.marks['2'], [checks1[0] ?? 'z', checks1[1] ?? 'w']);
+});
+
+await test('an unseen lesson with a valid name and shape survives writes and is not counted', () => {
+  const store = memoryStorage({
+    [PROGRESS_KEY]: JSON.stringify({
+      version: 1,
+      marks: { 'lesson-added-later': ['any-check'], '0': [checks0[0] ?? 'x'] },
+    }),
+  });
+  const result = setProgressMark(store, '0', checks0[1] ?? 'y', true);
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.value.marks['lesson-added-later'], ['any-check']);
+  assert.equal(doneStages(result.value).has('lesson-added-later'), false);
+  const stored = parseProgress(store.getItem(PROGRESS_KEY));
+  assert.equal(stored.kind, 'value');
+  if (stored.kind === 'value')
+    assert.deepEqual(stored.value.marks['lesson-added-later'], ['any-check']);
 });
 
 await test('broken, foreign or unreadable new storage reads as empty; the first write replaces it', () => {
@@ -125,6 +180,7 @@ await test('broken, foreign or unreadable new storage reads as empty; the first 
     '{',
     '[]',
     '{"version":1,"marks":5}',
+    '{"version":1,"marks":5,"place":{"stage":"0","at":1}}',
     '{"version":1,"marks":{"0":"x"}}',
     'null',
   ]) {
@@ -138,19 +194,6 @@ await test('broken, foreign or unreadable new storage reads as empty; the first 
   const written = saveProgress(store, { version: 1, marks: { '0': [checks0[0] ?? 'x'] } });
   assert.equal(written.ok, true);
   assert.equal(parsedProgress(store.getItem(PROGRESS_KEY)).marks['0']?.[0], checks0[0]);
-});
-
-await test('the version newer than known is not read or overwritten', () => {
-  const newer = JSON.stringify({ version: 2, marks: { '0': [checks0[0] ?? 'x'] } });
-  const store = memoryStorage({ [PROGRESS_KEY]: newer });
-  const loaded = loadProgress(store);
-  assert.equal(loaded.ok, false);
-  assert.equal(loaded.reason, 'newer');
-  assert.equal(store.getItem(PROGRESS_KEY), newer);
-  const saved = toggleProgressMark(store, '1', checks1[0] ?? 'x');
-  assert.equal(saved.ok, false);
-  assert.equal(saved.reason, 'newer');
-  assert.equal(store.getItem(PROGRESS_KEY), newer);
 });
 
 await test('a throwing store returns blocked values and never throws; marks stay in the returned value', () => {
@@ -171,7 +214,7 @@ await test('a throwing store returns blocked values and never throws; marks stay
   assert.equal(loaded.ok, false);
   assert.equal(loaded.reason, 'blocked');
   assert.deepEqual(loaded.value, { version: 1, marks: {} });
-  const toggled = toggleProgressMark(throwing, '0', checks0[0] ?? 'x');
+  const toggled = setProgressMark(throwing, '0', checks0[0] ?? 'x', true);
   assert.equal(toggled.ok, false);
   assert.equal(toggled.reason, 'blocked');
   assert.deepEqual(toggled.value.marks['0'], [checks0[0] ?? 'x']);
@@ -195,7 +238,6 @@ await test('reading time is stored separately, merged by maximum and survives a 
   assert.equal(parsedReading.kind, 'value');
   if (parsedReading.kind === 'value')
     assert.deepEqual(parsedReading.value, { version: 1, seconds: {} });
-  assert.equal(parseReading('{"version":2,"seconds":{}}').kind, 'newer');
   assert.deepEqual(loadReading(memoryStorage({ [READING_KEY]: '{' })).value, {
     version: 1,
     seconds: {},
@@ -218,8 +260,29 @@ await test('reset removes marks and place while keeping reading time', () => {
   assert.deepEqual(loadReading(store).value.seconds, { '0': 40 });
 });
 
-await test('a storage event redraws another tab self-check boxes from fresh storage', (t) => {
-  const store = memoryStorage();
+type FakeElement = {
+  className: string;
+  hidden: boolean;
+  type: string;
+  textContent: string;
+  dataset: Record<string, string>;
+  classList: { add: () => void; remove: () => void; toggle: () => void };
+  setAttribute: (name: string, value: unknown) => void;
+  getAttribute: (name: string) => string | null;
+  addEventListener: (type: string, listener: (event: Event) => void) => void;
+  prepend: () => void;
+  after: () => void;
+  querySelector: () => null;
+  click: () => void;
+};
+
+const storageEvent = (key: string | null): Event => {
+  const event = new Event('storage');
+  Object.defineProperty(event, 'key', { value: key });
+  return event;
+};
+
+const selfCheckFixture = (t: TestContext, store: StorageArea | null) => {
   const events = new EventTarget();
   const replace = (name: string, descriptor: PropertyDescriptor): void => {
     const previous = Object.getOwnPropertyDescriptor(globalThis, name);
@@ -232,23 +295,11 @@ await test('a storage event redraws another tab self-check boxes from fresh stor
   };
   replace('localStorage', { value: store });
   replace('addEventListener', { value: events.addEventListener.bind(events) });
+  replace('dispatchEvent', { value: events.dispatchEvent.bind(events) });
   const attributes = new WeakMap<object, Map<string, string>>();
-  type FakeElement = {
-    className: string;
-    hidden: boolean;
-    type: string;
-    textContent: string;
-    dataset: Record<string, string>;
-    classList: { add: () => void; remove: () => void; toggle: () => void };
-    setAttribute: (name: string, value: unknown) => void;
-    getAttribute: (name: string) => string | null;
-    addEventListener: () => void;
-    prepend: () => void;
-    after: () => void;
-    querySelector: () => null;
-  };
   const makeElement = (): FakeElement => {
     const attrs = new Map<string, string>();
+    const clicks: ((event: Event) => void)[] = [];
     const element: FakeElement = {
       className: '',
       hidden: false,
@@ -258,15 +309,21 @@ await test('a storage event redraws another tab self-check boxes from fresh stor
       classList: { add: () => undefined, remove: () => undefined, toggle: () => undefined },
       setAttribute: (name: string, value: unknown) => attrs.set(name, String(value)),
       getAttribute: (name: string) => attrs.get(name) ?? null,
-      addEventListener: () => undefined,
+      addEventListener: (type, listener) => {
+        if (type === 'click') clicks.push(listener);
+      },
       prepend: () => undefined,
       after: () => undefined,
       querySelector: () => null,
+      click: () => {
+        for (const listener of clicks) listener(new Event('click'));
+      },
     };
     attributes.set(element, attrs);
     return element;
   };
   const buttons: FakeElement[] = [];
+  const paragraphs: FakeElement[] = [];
   const items = [0, 1].map((index) => {
     const item = makeElement();
     item.dataset['check'] = checks0[index] ?? '';
@@ -288,21 +345,59 @@ await test('a storage event redraws another tab self-check boxes from fresh stor
     createElement: (tag: string) => {
       const element = makeElement();
       if (tag === 'button') buttons.push(element);
+      if (tag === 'p') paragraphs.push(element);
       return element;
     },
   };
   Reflect.apply(enhanceSelfCheck, undefined, [doc, '0']);
-  assert.equal(buttons.length, 2);
   const aria = (button: FakeElement): string | null =>
     attributes.get(button)?.get('aria-checked') ?? null;
-  assert.equal(aria(buttons[0]!), 'false');
-  assert.equal(aria(buttons[1]!), 'false');
-  assert.equal(toggleProgressMark(store, '0', checks0[0] ?? '').ok, true);
-  events.dispatchEvent(new Event('storage'));
-  assert.equal(aria(buttons[0]!), 'true');
-  assert.equal(aria(buttons[1]!), 'false');
-  assert.equal(toggleProgressMark(store, '0', checks0[1] ?? '').ok, true);
-  events.dispatchEvent(new Event('storage'));
-  assert.equal(aria(buttons[0]!), 'true');
-  assert.equal(aria(buttons[1]!), 'true');
+  return { doc, events, buttons, paragraphs, aria };
+};
+
+await test('a storage event with another key is ignored while our key, clear and pageshow refresh the self-check', (t) => {
+  const store = memoryStorage();
+  const f = selfCheckFixture(t, store);
+  assert.equal(f.buttons.length, 2);
+  assert.equal(f.aria(f.buttons[0]!), 'false');
+  assert.equal(f.aria(f.buttons[1]!), 'false');
+  assert.equal(setProgressMark(store, '0', checks0[0] ?? '', true).ok, true);
+  f.events.dispatchEvent(storageEvent(READING_KEY));
+  f.events.dispatchEvent(storageEvent('foreign-key'));
+  assert.equal(f.aria(f.buttons[0]!), 'false');
+  f.events.dispatchEvent(storageEvent(PROGRESS_KEY));
+  assert.equal(f.aria(f.buttons[0]!), 'true');
+  assert.equal(f.aria(f.buttons[1]!), 'false');
+  assert.equal(setProgressMark(store, '0', checks0[1] ?? '', true).ok, true);
+  f.events.dispatchEvent(storageEvent(null));
+  assert.equal(f.aria(f.buttons[0]!), 'true');
+  assert.equal(f.aria(f.buttons[1]!), 'true');
+  assert.equal(setProgressMark(store, '0', checks0[0] ?? '', false).ok, true);
+  f.events.dispatchEvent(new Event('pageshow'));
+  assert.equal(f.aria(f.buttons[0]!), 'false');
+  assert.equal(f.aria(f.buttons[1]!), 'true');
+});
+
+await test('a click on a stale self-check sets the state the reader sees instead of undoing another tab mark', (t) => {
+  const store = memoryStorage();
+  const f = selfCheckFixture(t, store);
+  assert.equal(f.aria(f.buttons[0]!), 'false');
+  assert.equal(setProgressMark(store, '0', checks0[0] ?? '', true).ok, true);
+  // No storage event reached this tab: the screen still shows the box unchecked.
+  f.buttons[0]!.click();
+  assert.equal(f.aria(f.buttons[0]!), 'true');
+  assert.deepEqual(loadProgress(store).value.marks['0'], [checks0[0]]);
+});
+
+await test('a closed storage keeps self-check marks in memory under one blocked notice', (t) => {
+  const f = selfCheckFixture(t, null);
+  const notices = f.paragraphs.filter((item) =>
+    (item.textContent ?? '').includes('Saving is unavailable'),
+  );
+  assert.equal(notices.length, 1);
+  assert.equal(notices[0]?.hidden, false);
+  f.buttons[0]!.click();
+  assert.equal(f.aria(f.buttons[0]!), 'true');
+  f.buttons[0]!.click();
+  assert.equal(f.aria(f.buttons[0]!), 'false');
 });

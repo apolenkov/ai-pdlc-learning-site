@@ -19,40 +19,52 @@ export type StoreFailure = 'blocked' | 'newer';
 export type StoreResult<T> =
   Readonly<{ ok: true; value: T }> | Readonly<{ ok: false; reason: StoreFailure; value: T }>;
 
-export const LESSON_CHECKS: Readonly<Record<string, readonly string[]>> = Object.fromEntries(
-  Object.entries(routeChecks),
-);
+export const LESSON_CHECKS: Readonly<Record<string, readonly string[]>> = routeChecks;
 
-const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
+export const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
   !!value && typeof value === 'object' && !Array.isArray(value);
 const isString = (value: unknown): value is string => typeof value === 'string';
 const unique = (items: readonly string[]): string[] => [...new Set(items)];
 const checkName = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/u;
+const lessonKey = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 const anchor = /^[a-z0-9-]+$/u;
 
-export const isKnownLesson = (lesson: string): boolean => Object.hasOwn(LESSON_CHECKS, lesson);
+/** A stored lesson may be unknown to this page yet; only names that are safe keys can be kept. */
+const isLessonKey = (lesson: string): boolean =>
+  lessonKey.test(lesson) && !Object.hasOwn(Object.prototype, lesson);
+
+const isKnownLesson = (lesson: string): boolean => Object.hasOwn(LESSON_CHECKS, lesson);
+export const okResult = <T>(value: T): StoreResult<T> => ({ ok: true, value });
+export const blockedResult = <T>(value: T): StoreResult<T> => ({
+  ok: false,
+  reason: 'blocked',
+  value,
+});
+export const newerResult = <T>(value: T): StoreResult<T> => ({ ok: false, reason: 'newer', value });
 
 export const emptyProgress = (): Progress => ({ version: 1, marks: {} });
 export const emptyReading = (): Reading => ({ version: 1, seconds: {} });
 
-const normalizeMarks = (value: unknown): Marks | null => {
-  if (!isRecord(value)) return null;
+const validNames = (value: unknown): readonly string[] => {
+  if (!Array.isArray(value)) return [];
+  return unique(value.filter(isString).filter((name) => checkName.test(name)));
+};
+
+const normalizeMarks = (value: Readonly<Record<string, unknown>>): Marks => {
   const entries: [string, readonly string[]][] = [];
   for (const [lesson, marks] of Object.entries(value)) {
-    if (!isKnownLesson(lesson)) continue;
-    if (!Array.isArray(marks) || !marks.every(isString)) return null;
-    const valid = unique(marks).filter((name) => checkName.test(name));
-    if (valid.length > 0) entries.push([lesson, valid]);
+    if (!isLessonKey(lesson)) continue;
+    const names = validNames(marks);
+    if (names.length > 0) entries.push([lesson, names]);
   }
   return Object.fromEntries(entries);
 };
 
-const normalizeSeconds = (value: unknown): Times | null => {
-  if (!isRecord(value)) return null;
+const normalizeSeconds = (value: Readonly<Record<string, unknown>>): Times => {
   const entries: [string, number][] = [];
   for (const [lesson, seconds] of Object.entries(value)) {
-    if (!isKnownLesson(lesson)) continue;
-    if (typeof seconds !== 'number' || !Number.isFinite(seconds) || seconds < 0) return null;
+    if (!isLessonKey(lesson)) continue;
+    if (typeof seconds !== 'number' || !Number.isFinite(seconds) || seconds < 0) continue;
     entries.push([lesson, seconds]);
   }
   return Object.fromEntries(entries);
@@ -87,7 +99,7 @@ export type ParsedProgress =
 export type ParsedReading =
   Readonly<{ kind: 'value'; value: Reading }> | Readonly<{ kind: 'newer' }>;
 
-const parseObject = (raw: string | null): Readonly<Record<string, unknown>> | null => {
+export const parseObject = (raw: string | null): Readonly<Record<string, unknown>> | null => {
   if (raw === null || raw === '') return null;
   try {
     const parsed: unknown = JSON.parse(raw);
@@ -102,13 +114,14 @@ export const parseProgress = (raw: string | null): ParsedProgress => {
   if (!parsed) return { kind: 'value', value: emptyProgress() };
   if (typeof parsed.version === 'number' && parsed.version > PROGRESS_VERSION)
     return { kind: 'newer' };
-  if (parsed.version !== PROGRESS_VERSION) return { kind: 'value', value: emptyProgress() };
+  if (parsed.version !== PROGRESS_VERSION || !isRecord(parsed.marks))
+    return { kind: 'value', value: emptyProgress() };
   const marks = normalizeMarks(parsed.marks);
-  if (marks === null) return { kind: 'value', value: emptyProgress() };
-  if (!Object.hasOwn(parsed, 'place')) return { kind: 'value', value: { version: 1, marks } };
-  const place = toPlace(parsed.place);
-  if (place === undefined) return { kind: 'value', value: emptyProgress() };
-  return { kind: 'value', value: { version: 1, marks, place } };
+  const place = Object.hasOwn(parsed, 'place') ? toPlace(parsed.place) : undefined;
+  return {
+    kind: 'value',
+    value: place ? { version: 1, marks, place } : { version: 1, marks },
+  };
 };
 
 export const parseReading = (raw: string | null): ParsedReading => {
@@ -116,10 +129,9 @@ export const parseReading = (raw: string | null): ParsedReading => {
   if (!parsed) return { kind: 'value', value: emptyReading() };
   if (typeof parsed.version === 'number' && parsed.version > READING_VERSION)
     return { kind: 'newer' };
-  if (parsed.version !== READING_VERSION) return { kind: 'value', value: emptyReading() };
-  const seconds = normalizeSeconds(parsed.seconds);
-  if (seconds === null) return { kind: 'value', value: emptyReading() };
-  return { kind: 'value', value: { version: 1, seconds } };
+  if (parsed.version !== READING_VERSION || !isRecord(parsed.seconds))
+    return { kind: 'value', value: emptyReading() };
+  return { kind: 'value', value: { version: 1, seconds: normalizeSeconds(parsed.seconds) } };
 };
 
 const laterPlace = (left: Place | undefined, right: Place | undefined): Place | undefined => {
@@ -128,20 +140,31 @@ const laterPlace = (left: Place | undefined, right: Place | undefined): Place | 
   return right.at > left.at ? right : left;
 };
 
-export const mergeProgress = (left: Progress, right: Progress): Progress => {
+const bothKeys = (left: object, right: object): ReadonlySet<string> =>
+  new Set([...Object.keys(left), ...Object.keys(right)]);
+
+const mergedMarks = (left: Marks, right: Marks): Marks => {
   const entries: [string, readonly string[]][] = [];
-  for (const lesson of Object.keys(LESSON_CHECKS)) {
-    const names = unique([...(left.marks[lesson] ?? []), ...(right.marks[lesson] ?? [])]);
+  for (const lesson of bothKeys(left, right)) {
+    if (!isLessonKey(lesson)) continue;
+    const names = unique([...(left[lesson] ?? []), ...(right[lesson] ?? [])]).filter((name) =>
+      checkName.test(name),
+    );
     if (names.length > 0) entries.push([lesson, names]);
   }
-  const marks = Object.fromEntries(entries);
+  return Object.fromEntries(entries);
+};
+
+export const mergeProgress = (left: Progress, right: Progress): Progress => {
+  const marks = mergedMarks(left.marks, right.marks);
   const place = laterPlace(left.place, right.place);
   return place ? { version: 1, marks, place } : { version: 1, marks };
 };
 
 export const mergeReading = (left: Reading, right: Reading): Reading => {
   const entries: [string, number][] = [];
-  for (const lesson of Object.keys(LESSON_CHECKS)) {
+  for (const lesson of bothKeys(left.seconds, right.seconds)) {
+    if (!isLessonKey(lesson)) continue;
     const seconds = Math.max(left.seconds[lesson] ?? 0, right.seconds[lesson] ?? 0);
     if (seconds > 0) entries.push([lesson, seconds]);
   }
@@ -164,21 +187,24 @@ const sameNames = (left: readonly string[] = [], right: readonly string[] = []):
 };
 
 export const sameProgress = (left: Progress, right: Progress): boolean =>
-  Object.keys(LESSON_CHECKS).every((lesson) =>
+  [...bothKeys(left.marks, right.marks)].every((lesson) =>
     sameNames(left.marks[lesson], right.marks[lesson]),
   ) && samePlace(left.place, right.place);
 
 export const sameReading = (left: Reading, right: Reading): boolean =>
-  Object.keys(LESSON_CHECKS).every(
+  [...bothKeys(left.seconds, right.seconds)].every(
     (lesson) => (left.seconds[lesson] ?? 0) === (right.seconds[lesson] ?? 0),
   );
 
-export const toggleMark = (progress: Progress, lesson: string, name: string): Progress => {
+export const setMark = (
+  progress: Progress,
+  lesson: string,
+  name: string,
+  on: boolean,
+): Progress => {
   if (!isKnownLesson(lesson)) return progress;
   const current = progress.marks[lesson] ?? [];
-  const next = current.includes(name)
-    ? current.filter((item) => item !== name)
-    : unique([...current, name]);
+  const next = on ? unique([...current, name]) : current.filter((item) => item !== name);
   const entries: [string, readonly string[]][] = Object.entries(progress.marks)
     .filter(([id]) => id !== lesson)
     .map(([id, names]) => [id, names]);

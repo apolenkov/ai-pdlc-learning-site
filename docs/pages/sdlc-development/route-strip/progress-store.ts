@@ -2,15 +2,18 @@
 import {
   PROGRESS_KEY,
   READING_KEY,
+  blockedResult,
   emptyProgress,
   emptyReading,
   mergeProgress,
   mergeReading,
+  newerResult,
+  okResult,
   parseProgress,
   parseReading,
   sameProgress,
   sameReading,
-  toggleMark,
+  setMark,
   type Progress,
   type Reading,
   type StoreFailure,
@@ -18,7 +21,6 @@ import {
 } from './progress.ts';
 import {
   convertLegacyProgress,
-  convertLegacyReading,
   isLegacyProgressKey,
   isLegacyReadingKey,
   parseLegacyProgress,
@@ -59,11 +61,11 @@ export const memoryStorage = (initial: Readonly<Record<string, string>> = {}): S
 };
 
 const readStored = (store: StorageArea | null, key: string): StoreResult<string | null> => {
-  if (!store) return { ok: false, reason: 'blocked', value: null };
+  if (!store) return blockedResult(null);
   try {
-    return { ok: true, value: store.getItem(key) };
+    return okResult(store.getItem(key));
   } catch {
-    return { ok: false, reason: 'blocked', value: null };
+    return blockedResult(null);
   }
 };
 
@@ -72,153 +74,154 @@ const writeStored = (
   key: string,
   value: string,
 ): StoreResult<string> => {
-  if (!store) return { ok: false, reason: 'blocked', value };
+  if (!store) return blockedResult(value);
   try {
     store.setItem(key, value);
-    return { ok: true, value };
+    return okResult(value);
   } catch {
-    return { ok: false, reason: 'blocked', value };
+    return blockedResult(value);
   }
 };
 
 const removeStored = (store: StorageArea | null, key: string): StoreResult<null> => {
-  if (!store) return { ok: false, reason: 'blocked', value: null };
+  if (!store) return blockedResult(null);
   try {
     store.removeItem(key);
-    return { ok: true, value: null };
+    return okResult(null);
   } catch {
-    return { ok: false, reason: 'blocked', value: null };
+    return blockedResult(null);
   }
 };
 
 const listKeys = (store: StorageArea | null): StoreResult<readonly string[]> => {
-  if (!store) return { ok: false, reason: 'blocked', value: [] };
+  if (!store) return blockedResult([]);
   try {
     const keys: string[] = [];
     for (let index = 0; index < store.length; index += 1) {
       const key = store.key(index);
       if (key !== null) keys.push(key);
     }
-    return { ok: true, value: keys };
+    return okResult(keys);
   } catch {
-    return { ok: false, reason: 'blocked', value: [] };
+    return blockedResult([]);
   }
 };
 
-export const readProgressValue = (store: StorageArea | null): StoreResult<Progress> => {
-  const raw = readStored(store, PROGRESS_KEY);
-  if (!raw.ok) return { ok: false, reason: 'blocked', value: emptyProgress() };
-  const parsed = parseProgress(raw.value);
-  if (parsed.kind === 'newer') return { ok: false, reason: 'newer', value: emptyProgress() };
-  return { ok: true, value: parsed.value };
+type Parsed<T> = Readonly<{ kind: 'value'; value: T }> | Readonly<{ kind: 'newer' }>;
+
+type ValueSpec<T> = Readonly<{
+  key: string;
+  parse: (raw: string | null) => Parsed<T>;
+  merge: (left: T, right: T) => T;
+  same: (left: T, right: T) => boolean;
+  empty: () => T;
+  isLegacyKey: (key: string) => boolean;
+  parseLegacy: (raw: string) => T | null;
+}>;
+
+const readValue = <T>(spec: ValueSpec<T>, store: StorageArea | null): StoreResult<T> => {
+  const raw = readStored(store, spec.key);
+  if (!raw.ok) return blockedResult(spec.empty());
+  const parsed = spec.parse(raw.value);
+  if (parsed.kind === 'newer') return newerResult(spec.empty());
+  return okResult(parsed.value);
+};
+
+const saveValue = <T>(spec: ValueSpec<T>, store: StorageArea | null, value: T): StoreResult<T> => {
+  const stored = spec.merge(spec.empty(), value);
+  const written = writeStored(store, spec.key, JSON.stringify(stored));
+  if (!written.ok) return blockedResult(stored);
+  const readBack = readValue(spec, store);
+  if (!readBack.ok || !spec.same(readBack.value, stored)) return blockedResult(stored);
+  return okResult(stored);
+};
+
+const loadValue = <T>(spec: ValueSpec<T>, store: StorageArea | null): StoreResult<T> => {
+  const base = readValue(spec, store);
+  if (!base.ok) return base;
+  let current = base.value;
+  const keys = listKeys(store);
+  if (!keys.ok) return blockedResult(current);
+  for (const key of keys.value.filter(spec.isLegacyKey).sort()) {
+    const raw = readStored(store, key);
+    if (!raw.ok) return blockedResult(current);
+    if (raw.value === null) continue;
+    const legacy = spec.parseLegacy(raw.value);
+    if (!legacy) continue;
+    const merged = spec.merge(current, legacy);
+    const saved = saveValue(spec, store, merged);
+    if (!saved.ok) return blockedResult(merged);
+    const removed = removeStored(store, key);
+    if (!removed.ok) return blockedResult(merged);
+    current = merged;
+  }
+  return okResult(current);
+};
+
+const legacyProgress = (raw: string): Progress | null => {
+  const legacy = parseLegacyProgress(raw);
+  return legacy ? { version: 1, marks: convertLegacyProgress(legacy) } : null;
+};
+
+const legacyReading = (raw: string): Reading | null => {
+  const seconds = parseLegacyReading(raw);
+  return seconds ? { version: 1, seconds } : null;
+};
+
+const progressSpec: ValueSpec<Progress> = {
+  key: PROGRESS_KEY,
+  parse: parseProgress,
+  merge: mergeProgress,
+  same: sameProgress,
+  empty: emptyProgress,
+  isLegacyKey: isLegacyProgressKey,
+  parseLegacy: legacyProgress,
+};
+
+const readingSpec: ValueSpec<Reading> = {
+  key: READING_KEY,
+  parse: parseReading,
+  merge: mergeReading,
+  same: sameReading,
+  empty: emptyReading,
+  isLegacyKey: isLegacyReadingKey,
+  parseLegacy: legacyReading,
 };
 
 export const saveProgress = (
   store: StorageArea | null,
   progress: Progress,
-): StoreResult<Progress> => {
-  const value = mergeProgress(emptyProgress(), progress);
-  const written = writeStored(store, PROGRESS_KEY, JSON.stringify(value));
-  if (!written.ok) return { ok: false, reason: 'blocked', value };
-  const readBack = readProgressValue(store);
-  if (!readBack.ok || !sameProgress(readBack.value, value))
-    return { ok: false, reason: 'blocked', value };
-  return { ok: true, value };
-};
+): StoreResult<Progress> => saveValue(progressSpec, store, progress);
 
-export const readReadingValue = (store: StorageArea | null): StoreResult<Reading> => {
-  const raw = readStored(store, READING_KEY);
-  if (!raw.ok) return { ok: false, reason: 'blocked', value: emptyReading() };
-  const parsed = parseReading(raw.value);
-  if (parsed.kind === 'newer') return { ok: false, reason: 'newer', value: emptyReading() };
-  return { ok: true, value: parsed.value };
-};
+export const loadProgress = (store: StorageArea | null): StoreResult<Progress> =>
+  loadValue(progressSpec, store);
 
-export const saveReading = (store: StorageArea | null, reading: Reading): StoreResult<Reading> => {
-  const value = mergeReading(emptyReading(), reading);
-  const written = writeStored(store, READING_KEY, JSON.stringify(value));
-  if (!written.ok) return { ok: false, reason: 'blocked', value };
-  const readBack = readReadingValue(store);
-  if (!readBack.ok || !sameReading(readBack.value, value))
-    return { ok: false, reason: 'blocked', value };
-  return { ok: true, value };
-};
+export const saveReading = (store: StorageArea | null, reading: Reading): StoreResult<Reading> =>
+  saveValue(readingSpec, store, reading);
 
-export const loadProgress = (store: StorageArea | null): StoreResult<Progress> => {
-  const base = readProgressValue(store);
-  if (!base.ok) return base;
-  let current = base.value;
-  const keys = listKeys(store);
-  if (!keys.ok) return { ok: false, reason: 'blocked', value: current };
-  for (const key of keys.value.filter(isLegacyProgressKey).sort()) {
-    const raw = readStored(store, key);
-    if (!raw.ok) return { ok: false, reason: 'blocked', value: current };
-    if (raw.value === null) continue;
-    const legacy = parseLegacyProgress(raw.value);
-    if (!legacy) continue;
-    const merged = mergeProgress(current, { version: 1, marks: convertLegacyProgress(legacy) });
-    const saved = saveProgress(store, merged);
-    if (!saved.ok) return { ok: false, reason: saved.reason, value: merged };
-    const removed = removeStored(store, key);
-    if (!removed.ok) return { ok: false, reason: 'blocked', value: merged };
-    current = merged;
-  }
-  return { ok: true, value: current };
-};
+export const loadReading = (store: StorageArea | null): StoreResult<Reading> =>
+  loadValue(readingSpec, store);
 
-export const loadReading = (store: StorageArea | null): StoreResult<Reading> => {
-  const base = readReadingValue(store);
-  if (!base.ok) return base;
-  let current = base.value;
-  const keys = listKeys(store);
-  if (!keys.ok) return { ok: false, reason: 'blocked', value: current };
-  for (const key of keys.value.filter(isLegacyReadingKey).sort()) {
-    const raw = readStored(store, key);
-    if (!raw.ok) return { ok: false, reason: 'blocked', value: current };
-    if (raw.value === null) continue;
-    const legacy = parseLegacyReading(raw.value);
-    if (!legacy) continue;
-    const merged = mergeReading(current, {
-      version: 1,
-      seconds: convertLegacyReading(legacy),
-    });
-    const saved = saveReading(store, merged);
-    if (!saved.ok) return { ok: false, reason: saved.reason, value: merged };
-    const removed = removeStored(store, key);
-    if (!removed.ok) return { ok: false, reason: 'blocked', value: merged };
-    current = merged;
-  }
-  return { ok: true, value: current };
-};
-
-export const toggleProgressMark = (
+export const setProgressMark = (
   store: StorageArea | null,
   lesson: string,
   name: string,
+  on: boolean,
 ): StoreResult<Progress> => {
   const loaded = loadProgress(store);
   if (!loaded.ok && loaded.reason === 'newer') return loaded;
-  const next = toggleMark(loaded.value, lesson, name);
-  if (!loaded.ok) return { ok: false, reason: 'blocked', value: next };
+  const next = setMark(loaded.value, lesson, name, on);
+  if (!loaded.ok) return blockedResult(next);
   return saveProgress(store, next);
 };
 
 export const resetProgress = (store: StorageArea | null): StoreResult<Progress> => {
-  if (!store) return { ok: false, reason: 'blocked', value: emptyProgress() };
+  if (!store) return blockedResult(emptyProgress());
   const loaded = loadProgress(store);
   if (!loaded.ok) return loaded;
-  const keys = listKeys(store);
-  if (!keys.ok) return { ok: false, reason: 'blocked', value: loaded.value };
-  const removedPrimary = removeStored(store, PROGRESS_KEY);
-  if (!removedPrimary.ok) return { ok: false, reason: 'blocked', value: loaded.value };
-  for (const key of keys.value.filter(isLegacyProgressKey)) {
-    const raw = readStored(store, key);
-    if (!raw.ok) return { ok: false, reason: 'blocked', value: loaded.value };
-    if (raw.value === null || !parseLegacyProgress(raw.value)) continue;
-    const removed = removeStored(store, key);
-    if (!removed.ok) return { ok: false, reason: 'blocked', value: loaded.value };
-  }
-  return { ok: true, value: emptyProgress() };
+  const removed = removeStored(store, PROGRESS_KEY);
+  if (!removed.ok) return blockedResult(loaded.value);
+  return okResult(emptyProgress());
 };
 
 const BLOCKED_MESSAGE =
@@ -228,71 +231,59 @@ const NEWER_MESSAGE = 'Your marks were saved by a newer version of the course. R
 export const storageNotice = (reason: StoreFailure | null): string | null =>
   reason === null ? null : reason === 'newer' ? NEWER_MESSAGE : BLOCKED_MESSAGE;
 
-export type ProgressView = Readonly<{ value: Progress; notice: StoreFailure | null }>;
-export type ProgressSession = Readonly<{
-  load: () => ProgressView;
-  toggle: (lesson: string, name: string) => ProgressView;
-  reset: () => ProgressView;
-}>;
+type Notice = {
+  textContent: string | null;
+  hidden?: boolean | string;
+};
 
-export const createProgressSession = (store: StorageArea | null): ProgressSession => {
-  let memory: StorageArea | null = null;
-  let notice: StoreFailure | null = store === null ? 'blocked' : null;
-  const remember = (value: Progress): StorageArea => {
-    const area = memoryStorage();
-    saveProgress(area, value);
-    memory = area;
-    return area;
-  };
-  const load = (): ProgressView => {
-    if (memory) return { value: loadProgress(memory).value, notice: 'blocked' };
-    if (!store) return { value: emptyProgress(), notice: 'blocked' };
-    const result = loadProgress(store);
-    if (result.ok) {
-      notice = null;
-      return { value: result.value, notice };
-    }
-    if (result.reason === 'newer') {
-      notice = 'newer';
-      return { value: result.value, notice };
-    }
-    notice = 'blocked';
-    remember(result.value);
-    return { value: result.value, notice };
-  };
-  const toggle = (lesson: string, name: string): ProgressView => {
-    if (memory) return { value: toggleProgressMark(memory, lesson, name).value, notice: 'blocked' };
-    if (!store) {
-      const area = remember(emptyProgress());
-      return { value: toggleProgressMark(area, lesson, name).value, notice: 'blocked' };
-    }
-    const result = toggleProgressMark(store, lesson, name);
-    if (result.ok) {
-      notice = null;
-      return { value: result.value, notice };
-    }
-    if (result.reason === 'newer') {
-      notice = 'newer';
-      return { value: result.value, notice };
-    }
-    notice = 'blocked';
-    remember(result.value);
-    return { value: result.value, notice };
-  };
-  const reset = (): ProgressView => {
-    if (memory) return { value: resetProgress(memory).value, notice: 'blocked' };
-    if (!store) return { value: emptyProgress(), notice: 'blocked' };
-    const result = resetProgress(store);
-    if (result.ok) {
-      notice = null;
-      return { value: result.value, notice };
-    }
-    if (result.reason === 'newer') {
-      notice = 'newer';
-      return { value: result.value, notice };
-    }
-    notice = 'blocked';
-    return { value: result.value, notice };
-  };
-  return { load, toggle, reset };
+const noticeReasons = new WeakMap<Notice, Map<string, StoreFailure>>();
+
+/** One visible storage message per page: several consumers may report and clear their own reason. */
+export const showStorageNotice = (
+  notice: Notice,
+  owner: string,
+  reason: StoreFailure | null,
+): void => {
+  let reasons = noticeReasons.get(notice);
+  if (!reasons) {
+    reasons = new Map();
+    noticeReasons.set(notice, reasons);
+  }
+  if (reason === null) reasons.delete(owner);
+  else reasons.set(owner, reason);
+  const active: StoreFailure | null = [...reasons.values()].includes('newer')
+    ? 'newer'
+    : reasons.size > 0
+      ? 'blocked'
+      : null;
+  const text = storageNotice(active);
+  notice.textContent = text;
+  if ('hidden' in notice) notice.hidden = text === null;
+};
+
+export const storageNoticeElement = (
+  doc: Document,
+  section: Element,
+  after: Element,
+): HTMLElement => {
+  const existing = section.querySelector<HTMLElement>('[data-storage-notice]');
+  if (existing) return existing;
+  const notice = doc.createElement('p');
+  notice.className = 'check__notice';
+  notice.setAttribute('role', 'status');
+  notice.dataset['storageNotice'] = '';
+  notice.hidden = true;
+  after.after(notice);
+  return notice;
+};
+
+/** Marks changed locally or in another tab; a restored page re-reads storage as well. */
+export const PROGRESS_EVENT = 'course-route:update';
+
+export const subscribeProgress = (listener: () => void): void => {
+  addEventListener(PROGRESS_EVENT, listener);
+  addEventListener('pageshow', listener);
+  addEventListener('storage', (event) => {
+    if (event.key === PROGRESS_KEY || event.key === null) listener();
+  });
 };

@@ -1,4 +1,5 @@
 import type { Group } from './model.ts';
+import { subscribeProgress } from './progress-store.ts';
 
 // Two meshing gears for the route strip; they turn with page scroll and stand still with reduced motion.
 
@@ -47,6 +48,6 @@ export const spinGears = (root: ParentNode): void => {
     { passive: true },
   );
   // The redrawn strip starts at 0°: put it back to the scroll angle (the strip redraws in an earlier listener).
-  addEventListener('course-route:update', turn);
+  subscribeProgress(turn);
   turn();
 };

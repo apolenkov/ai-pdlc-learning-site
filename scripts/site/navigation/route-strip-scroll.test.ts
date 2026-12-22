@@ -2,6 +2,12 @@ import '../../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import {
+  LESSON_CHECKS,
+  PROGRESS_KEY,
+  READING_KEY,
+} from '../../../docs/pages/sdlc-development/route-strip/progress.ts';
+import { memoryStorage } from '../../../docs/pages/sdlc-development/route-strip/progress-store.ts';
 import { mountFixture } from './route-strip-test-support.ts';
 
 await test('map viewing follows only the nearest intersecting card, survives progress refresh and never writes progress', (t) => {
@@ -256,6 +262,43 @@ await test('the map without a course introduction falls back to the pinned panel
   assert.deepEqual(f.nav.placedBefore, [f.sentinel]);
   f.sticky(false);
   assert.equal(f.strip.hidden, false);
+});
+
+await test('the strip redraws only when the set of passed lessons changes', (t) => {
+  const f = mountFixture(t, true);
+  assert.equal(f.redraws(), 0);
+  const checks = LESSON_CHECKS['1'] ?? [];
+  const store = memoryStorage();
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: store });
+  t.after(() =>
+    previous
+      ? Object.defineProperty(globalThis, 'localStorage', previous)
+      : Reflect.deleteProperty(globalThis, 'localStorage'),
+  );
+  const storage = (key: string | null): Event => {
+    const event = new Event('storage');
+    Object.defineProperty(event, 'key', { value: key });
+    return event;
+  };
+  f.events.dispatchEvent(storage(READING_KEY));
+  f.events.dispatchEvent(storage('foreign-key'));
+  f.events.dispatchEvent(storage(PROGRESS_KEY));
+  assert.equal(f.redraws(), 0, 'an empty store leaves the passed set unchanged');
+  store.setItem(PROGRESS_KEY, JSON.stringify({ version: 1, marks: { '1': [checks[0] ?? ''] } }));
+  f.events.dispatchEvent(storage(PROGRESS_KEY));
+  assert.equal(f.redraws(), 0, 'a partially marked lesson does not redraw the strip');
+  store.setItem(PROGRESS_KEY, JSON.stringify({ version: 1, marks: { '1': checks } }));
+  f.events.dispatchEvent(storage(PROGRESS_KEY));
+  assert.equal(f.redraws(), 1);
+  store.setItem(
+    PROGRESS_KEY,
+    JSON.stringify({ version: 1, marks: { '1': [...checks], 'lesson-added-later': ['x'] } }),
+  );
+  f.events.dispatchEvent(storage(PROGRESS_KEY));
+  assert.equal(f.redraws(), 1, 'another write with the same passed set keeps the strip');
+  f.events.dispatchEvent(storage(null));
+  assert.equal(f.redraws(), 1);
 });
 
 await test('the map CSS lifts the sentinel and keeps its reserve and veil off the hidden panel', async () => {

@@ -5,24 +5,23 @@ import {
   PROGRESS_KEY,
   READING_KEY,
   emptyProgress,
-  parseReading,
   type Progress,
   type Reading,
 } from '../../../docs/pages/sdlc-development/route-strip/progress.ts';
 import { LEGACY_ORDER } from '../../../docs/pages/sdlc-development/route-strip/progress-legacy.ts';
 import {
-  createProgressSession,
   loadProgress,
   loadReading,
   memoryStorage,
-  readProgressValue,
-  readReadingValue,
   resetProgress,
   safeStorage,
   saveProgress,
   saveReading,
+  setProgressMark,
+  showStorageNotice,
   storageNotice,
-  toggleProgressMark,
+  storageNoticeElement,
+  subscribeProgress,
   type StorageArea,
 } from '../../../docs/pages/sdlc-development/route-strip/progress-store.ts';
 
@@ -85,7 +84,7 @@ await test('memory storage supports length, key, removeItem and independent inst
   assert.equal(second.getItem('c'), null);
 });
 
-await test('broken or newer progress storage reads as empty or newer and never throws', () => {
+await test('broken storage reads as empty and never throws', () => {
   for (const raw of [
     '{',
     '[]',
@@ -94,40 +93,30 @@ await test('broken or newer progress storage reads as empty or newer and never t
     '{"version":1,"marks":{"0":[1]}}',
   ]) {
     const store = memoryStorage({ [PROGRESS_KEY]: raw });
-    const result = readProgressValue(store);
+    const result = loadProgress(store);
     assert.equal(result.ok, true, raw);
     assert.deepEqual(result.value, emptyProgress(), raw);
   }
-  const newer = memoryStorage({ [PROGRESS_KEY]: '{"version":7,"marks":{"0":["a"]}}' });
-  const result = readProgressValue(newer);
-  assert.equal(result.ok, false);
-  assert.equal(result.reason, 'newer');
-  assert.deepEqual(result.value, emptyProgress());
-  const throwing = readProgressValue(failing(memoryStorage(), true, false));
+  const throwing = loadProgress(failing(memoryStorage(), true, false));
   assert.equal(throwing.ok, false);
   assert.equal(throwing.reason, 'blocked');
-  assert.deepEqual(readProgressValue(null).value, emptyProgress());
+  assert.deepEqual(loadProgress(null).value, emptyProgress());
 });
 
-await test('broken or newer reading storage reads as empty or newer and never throws', () => {
+await test('broken reading storage reads as empty and never throws', () => {
   for (const raw of [
     '{',
     'null',
     '{"version":1,"seconds":{"0":-1}}',
     '{"version":1,"seconds":{"0":"15"}}',
+    '{"version":1,"seconds":5}',
     '{"seconds":{"0":15}}',
   ]) {
-    const result = readReadingValue(memoryStorage({ [READING_KEY]: raw }));
+    const result = loadReading(memoryStorage({ [READING_KEY]: raw }));
     assert.equal(result.ok, true, raw);
     assert.deepEqual(result.value, { version: 1, seconds: {} }, raw);
   }
-  const newer = readReadingValue(
-    memoryStorage({ [READING_KEY]: '{"version":2,"seconds":{"0":5}}' }),
-  );
-  assert.equal(newer.ok, false);
-  assert.equal(newer.reason, 'newer');
-  assert.equal(parseReading('{"version":2,"seconds":{}}').kind, 'newer');
-  const blocked = readReadingValue(failing(memoryStorage(), true, false));
+  const blocked = loadReading(failing(memoryStorage(), true, false));
   assert.equal(blocked.ok, false);
   assert.equal(blocked.reason, 'blocked');
 });
@@ -179,7 +168,7 @@ await test('writes verify what was stored and report a blocked result rather tha
   if (!failedReading.ok) assert.equal(failedReading.reason, 'blocked');
 });
 
-await test('the newer storage version blocks resets and toggles without touching stored values', () => {
+await test('the newer storage version blocks resets and marks without touching stored values', () => {
   const newerProgress = '{"version":5,"marks":{"0":["a"]}}';
   const newerReading = '{"version":5,"seconds":{"0":9}}';
   const base = memoryStorage({
@@ -200,32 +189,21 @@ await test('the newer storage version blocks resets and toggles without touching
   const reading = loadReading(store);
   assert.equal(reading.ok, false);
   assert.equal(reading.reason, 'newer');
-  const session = createProgressSession(store);
-  const view = session.load();
-  assert.equal(view.notice, 'newer');
-  const toggled = session.toggle('0', firstCheck);
-  assert.equal(toggled.notice, 'newer');
-  assert.deepEqual(toggled.value.marks, {});
+  const marked = setProgressMark(store, '0', firstCheck, true);
+  assert.equal(marked.ok, false);
+  assert.equal(marked.reason, 'newer');
+  assert.deepEqual(marked.value.marks, {});
   assert.equal(store.getItem(PROGRESS_KEY), newerProgress);
   assert.equal(store.getItem(READING_KEY), newerReading);
 });
 
-await test('the progress session keeps marks in memory when storage is closed and shows the notice', () => {
+await test('a blocked store returns the updated value without throwing', () => {
   for (const store of [null, failing(memoryStorage(), true, true)]) {
-    const session = createProgressSession(store);
-    const initial = session.load();
-    assert.equal(initial.notice, 'blocked');
-    assert.deepEqual(initial.value, emptyProgress());
-    const toggled = session.toggle('0', firstCheck);
-    assert.equal(toggled.notice, 'blocked');
-    assert.deepEqual(toggled.value.marks['0'], [firstCheck]);
-    assert.deepEqual(session.load().value.marks['0'], [firstCheck]);
-    assert.equal(session.reset().notice, 'blocked');
-    assert.deepEqual(session.load().value, emptyProgress());
+    const result = setProgressMark(store, '0', firstCheck, true);
+    assert.equal(result.ok, false);
+    assert.equal(result.reason, 'blocked');
+    assert.deepEqual(result.value.marks['0'], [firstCheck]);
   }
-});
-
-await test('the progress session switches to memory when a write fails and keeps working marks there', () => {
   const base = memoryStorage();
   let fail = false;
   const store: StorageArea = {
@@ -240,19 +218,12 @@ await test('the progress session switches to memory when a write fails and keeps
     },
     removeItem: (key) => base.removeItem(key),
   };
-  const session = createProgressSession(store);
-  assert.equal(session.toggle('0', firstCheck).notice, null);
+  assert.deepEqual(setProgressMark(store, '0', firstCheck, true).value.marks['0'], [firstCheck]);
   fail = true;
-  const failed = session.toggle('0', LEGACY_ORDER['0']?.[1] ?? '');
-  assert.equal(failed.notice, 'blocked');
+  const failed = setProgressMark(store, '0', LEGACY_ORDER['0']?.[1] ?? '', true);
+  assert.equal(failed.ok, false);
+  assert.equal(failed.reason, 'blocked');
   assert.deepEqual(failed.value.marks['0'], [firstCheck, LEGACY_ORDER['0']?.[1] ?? '']);
-  const again = session.toggle('0', LEGACY_ORDER['0']?.[2] ?? '');
-  assert.equal(again.notice, 'blocked');
-  assert.deepEqual(again.value.marks['0'], [
-    firstCheck,
-    LEGACY_ORDER['0']?.[1] ?? '',
-    LEGACY_ORDER['0']?.[2] ?? '',
-  ]);
   assert.deepEqual(loadProgress(base).value.marks['0'], [firstCheck]);
 });
 
@@ -277,7 +248,7 @@ await test('reset clears marks and place, removes our old progress key, and leav
   assert.equal(loadReading(store).value.seconds['0'], 120);
 });
 
-await test('the storage notice names blocked storage and a newer version, and nothing for success', () => {
+await test('the storage notice names blocked storage and a newer version, and only one notice element is shared', () => {
   const blocked = storageNotice('blocked');
   const newer = storageNotice('newer');
   assert.ok(blocked && blocked.length > 15);
@@ -285,6 +256,86 @@ await test('the storage notice names blocked storage and a newer version, and no
   assert.notEqual(blocked, newer);
   assert.equal(storageNotice(null), null);
   assert.match(newer, /newer version of the course/u);
+
+  const notice: { textContent: string | null; hidden?: boolean | string } = {
+    textContent: null,
+    hidden: true,
+  };
+  showStorageNotice(notice, 'marks', 'blocked');
+  assert.equal(notice.hidden, false);
+  assert.equal(notice.textContent, blocked);
+  showStorageNotice(notice, 'reading', null);
+  assert.equal(notice.hidden, false, 'the other consumer keeps its reason visible');
+  showStorageNotice(notice, 'reading', 'newer');
+  assert.equal(notice.textContent, newer);
+  showStorageNotice(notice, 'marks', null);
+  assert.equal(notice.textContent, newer);
+  showStorageNotice(notice, 'reading', null);
+  assert.equal(notice.hidden, true);
+  assert.equal(notice.textContent, null);
+
+  let existing: { dataset: Record<string, string> } | null = null;
+  let created = 0;
+  const doc = {
+    createElement: () => {
+      created += 1;
+      return {
+        className: '',
+        hidden: false,
+        dataset: {} as Record<string, string>,
+        textContent: null,
+        setAttribute: () => undefined,
+      };
+    },
+  };
+  const section = {
+    querySelector: (selector: string) => (selector === '[data-storage-notice]' ? existing : null),
+  };
+  const after = {
+    after: (element: { dataset: Record<string, string> }) => {
+      existing = element;
+    },
+  };
+  assert.equal(
+    Reflect.apply(storageNoticeElement, undefined, [doc, section, after]),
+    Reflect.apply(storageNoticeElement, undefined, [doc, section, after]),
+  );
+  assert.equal(created, 1);
+});
+
+await test('the progress subscription listens only to our key, clear, local update and pageshow', (t) => {
+  const events = new EventTarget();
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'addEventListener');
+  Object.defineProperty(globalThis, 'addEventListener', {
+    configurable: true,
+    value: events.addEventListener.bind(events),
+  });
+  t.after(() =>
+    previous
+      ? Object.defineProperty(globalThis, 'addEventListener', previous)
+      : Reflect.deleteProperty(globalThis, 'addEventListener'),
+  );
+  let calls = 0;
+  subscribeProgress(() => {
+    calls += 1;
+  });
+  const fire = (type: string, key?: string | null): void => {
+    const event = new Event(type);
+    if (key !== undefined) Object.defineProperty(event, 'key', { value: key });
+    events.dispatchEvent(event);
+  };
+  fire('storage', PROGRESS_KEY);
+  assert.equal(calls, 1);
+  fire('storage', null);
+  assert.equal(calls, 2);
+  fire('storage', READING_KEY);
+  fire('storage', 'foreign-key');
+  fire('storage');
+  assert.equal(calls, 2);
+  fire('course-route:update');
+  assert.equal(calls, 3);
+  fire('pageshow');
+  assert.equal(calls, 4);
 });
 
 await test('safeStorage returns null when localStorage access throws', (t) => {
@@ -303,15 +354,18 @@ await test('safeStorage returns null when localStorage access throws', (t) => {
   assert.equal(safeStorage(), null);
 });
 
-await test('toggleProgressMark removes a mark and never mutates the previous progress object', () => {
+await test('setProgressMark sets the desired state and never mutates the previous progress object', () => {
   const store = memoryStorage();
-  const first = toggleProgressMark(store, '0', firstCheck);
+  const first = setProgressMark(store, '0', firstCheck, true);
   const before = first.value;
-  const second = toggleProgressMark(store, '0', firstCheck);
+  const again = setProgressMark(store, '0', firstCheck, true);
+  assert.equal(again.ok, true);
+  assert.deepEqual(again.value.marks['0'], [firstCheck]);
+  const second = setProgressMark(store, '0', firstCheck, false);
   assert.equal(second.ok, true);
   assert.deepEqual(second.value.marks, {});
   assert.deepEqual(before.marks, { '0': [firstCheck] });
-  const unknown = toggleProgressMark(store, 'unknown', firstCheck);
+  const unknown = setProgressMark(store, 'unknown', firstCheck, true);
   assert.equal(unknown.ok, true);
   assert.deepEqual(unknown.value.marks, {});
 });
