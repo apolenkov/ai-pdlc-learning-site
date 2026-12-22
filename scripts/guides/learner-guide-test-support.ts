@@ -109,10 +109,9 @@ export const renderGuide = async (
 };
 
 export const renderedStepHtml = (html: string, number: number): string | null => {
-  const displayedNumber = String(number).padStart(2, '0');
   const start = html.search(
     new RegExp(
-      `<li id="[a-z0-9-]+"><span class="step-number" aria-hidden="true">${displayedNumber}</span>`,
+      `<li id="[a-z0-9-]+"><span class="step-number" aria-hidden="true">0?${number}</span>`,
       'u',
     ),
   );

@@ -97,13 +97,9 @@ await test('the stylesheet for the retired scales page is absent from the source
 });
 
 await test('course and guide headings keep a word whole, cards and cells may wrap it', () => {
-  const guidePhone = guide.match(/@media \(max-width: 760px\) \{([\s\S]*?)\n\}/u)?.[1] ?? '';
-  assert.match(
-    guidePhone,
-    /\.hero h1 \{[^}]*overflow-wrap: normal/u,
-    'the guide heading on a phone',
-  );
-  assert.match(guidePhone, /\.hero h1 \{[^}]*hyphens: manual/u, 'the guide heading on a phone');
+  const heroHeading = rule(guide, '.hero h1');
+  assert.match(heroHeading, /overflow-wrap: normal/u, 'the guide heading keeps words whole');
+  assert.match(heroHeading, /hyphens: manual/u, 'the guide heading keeps words whole');
   for (const [source, selector] of [
     [routeHub, '.route-card h2'],
     [routeHub, '.route-outcome h2'],

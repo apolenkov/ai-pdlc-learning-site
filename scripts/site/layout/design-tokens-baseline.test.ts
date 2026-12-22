@@ -34,17 +34,17 @@ const CEILINGS: Readonly<Record<string, Ceilings>> = {
   'corporate-resources.css': { radiusOffScale: 1, literalShadows: 0 },
   'course-motion.css': { radiusOffScale: 0, literalShadows: 1 },
   'route-strip.css': { radiusOffScale: 0, literalShadows: 4 },
-  'guides/assets/video/guide-video.css': { radiusOffScale: 2, literalShadows: 1 },
+  'guides/assets/video/guide-video.css': { radiusOffScale: 0, literalShadows: 0 },
   'guides/guide.css': { radiusOffScale: 0, literalShadows: 0 },
   'guides/learning-enhancements/01-step-shell-and-platforms.css': {
     radiusOffScale: 0,
-    literalShadows: 1,
+    literalShadows: 0,
   },
   'guides/learning-enhancements/02-screenshots-mockups-and-details.css': {
     radiusOffScale: 0,
-    literalShadows: 2,
+    literalShadows: 0,
   },
-  'guides/learning-enhancements/04-calculator.css': { radiusOffScale: 0, literalShadows: 1 },
+  'guides/learning-enhancements/04-calculator.css': { radiusOffScale: 0, literalShadows: 0 },
   'guides/learning-enhancements/07-model-cue-and-learning-path.css': {
     radiusOffScale: 1,
     literalShadows: 0,
@@ -56,7 +56,7 @@ const CEILINGS: Readonly<Record<string, Ceilings>> = {
   'guides/learning-enhancements/09-route-hub-layout.css': { radiusOffScale: 0, literalShadows: 2 },
   'guides/learning-enhancements/10-reading-blocks.css': {
     radiusOffScale: 0,
-    literalShadows: 1,
+    literalShadows: 0,
   },
   'guides/metarepository.css': { radiusOffScale: 1, literalShadows: 0 },
   'help-reference.css': { radiusOffScale: 4, literalShadows: 1 },

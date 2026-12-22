@@ -1,5 +1,6 @@
 {
   "Question: can a book that has a waiting list be renewed? Addressee: head of the lending desk at the city library Source: a reader’s letter (fictional) Deadline: before day 20 of this month": "שאלה: האם אפשר להאריך ספר שיש עליו תור?\nנמען: מנהלת מחלקת ההשאלה בספרייה העירונית\nמקור: מכתב של קורא (בדיוני)\nמועד: עד ה-20 בחודש הנוכחי",
   "Open question (a fictional example from another product)": "שאלה פתוחה (דוגמה בדיונית ממוצר אחר)",
-  "The linter checks the structure; a reviewer checks the meaning. Definitions, the check command and reading its output are in": "הלינטר בודק את המבנה והסוקר בודק את המשמעות. ההגדרות, פקודת הבדיקה וניתוח הפלט מפורטים כאן:"
+  "The linter checks the structure; a reviewer checks the meaning. Definitions, the check command and reading its output are in": "הלינטר בודק את המבנה והסוקר בודק את המשמעות. ההגדרות, פקודת הבדיקה וניתוח הפלט מפורטים כאן:",
+  "Start with step 2": "להתחיל בשלב 2"
 }

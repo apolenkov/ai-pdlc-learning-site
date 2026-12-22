@@ -67,5 +67,6 @@
   "in the change folder: keep what is already written and add the missing rows from the template. If the file does not exist, create it from the template. Do not change other files or the code yet.": "בתיקיית השינוי: את מה שכבר נכתב שמרו, והוסיפו את השורות החסרות לפי התבנית. אם הקובץ אינו קיים, צרו אותו מהתבנית. אל תשנו קבצים אחרים או את הקוד עדיין.",
   "Course map →": "מפת המסלול ←",
   "Expected result": "תוצאה צפויה",
-  "Testing and release · Testing and evidence · AI PDLC Learning": "בדיקות ושחרור · בדיקות והוכחות · AI PDLC Learning"
+  "Testing and release · Testing and evidence · AI PDLC Learning": "בדיקות ושחרור · בדיקות והוכחות · AI PDLC Learning",
+  "Start": "להתחיל"
 }

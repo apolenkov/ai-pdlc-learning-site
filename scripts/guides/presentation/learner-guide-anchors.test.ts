@@ -69,7 +69,8 @@ await test('the novice link targets the preparation heading before access, goals
     const checklist = html.indexOf('<summary>Что подготовить</summary>');
     assert.ok(checklist > start);
     const prep = html.slice(start, checklist);
-    assert.match(prep, /<p>[\s\S]*?<details class="lesson-goal">/u);
+    assert.match(prep, /<p>[\s\S]*?<details class="prep-fold">/u);
+    assert.match(html, /<div class="lesson-top"><section class="lesson-goal"/u);
     if (stage !== '0') assert.match(prep, /id="course-why"/u);
   }
 });

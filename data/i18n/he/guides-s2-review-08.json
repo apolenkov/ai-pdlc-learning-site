@@ -32,5 +32,6 @@
   "Only reset changes are expected; the five step 1 scenarios are preserved.": "צפויים שינויי איפוס; חמשת התרחישים של שלב 1 נשמרו.",
   "The same route via terminal; use it instead of the buttons. Choose UI or terminal for each item.": "אותו מסלול דרך הטרמינל; השתמשו בו במקום הכפתורים. בחרו UI או טרמינל לכל פריט.",
   "You will see the full identifier.": "תראו את המזהה המלא.",
-  "— creates a branch from the change branch and opens an MR back into the change branch. The tech lead comments on feasibility; the analyst reconciles": "— יוצר ענף מהענף של השינוי ופותח MR חזרה לענף השינוי. המוביל הטכני מעיר על ישימות; האנליסט מתאים"
+  "— creates a branch from the change branch and opens an MR back into the change branch. The tech lead comments on feasibility; the analyst reconciles": "— יוצר ענף מהענף של השינוי ופותח MR חזרה לענף השינוי. המוביל הטכני מעיר על ישימות; האנליסט מתאים",
+  "Start with step 2": "להתחיל בשלב 2"
 }

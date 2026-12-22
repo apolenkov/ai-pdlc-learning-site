@@ -217,7 +217,7 @@ await test('Git and Markdown is an independent help guide with a contextual lear
       ...helpHtml.matchAll(
         /<li id="(step-\d+)"><span class="step-number" aria-hidden="true">(\d+)<\/span><div class="step-copy"><h3>([^<]+)/gu,
       ),
-    ].map(([, id, number, title]) => [id, `step-${number}`, title]),
+    ].map(([, id, number, title]) => [id, `step-${(number ?? '').padStart(2, '0')}`, title]),
     expected.map(([id, title]) => [id, id, title]),
   );
   for (const [anchor, meaning] of [
@@ -445,7 +445,7 @@ await test('beginner Git course closes the review gaps: missing commands, terms 
   assert.doesNotMatch(css, /data-stage="0a"\]\s*\.step-toc/u);
   assert.match(
     css,
-    /\.step-toc ol\{[^}]*grid-template-columns:minmax\(0,1fr\)/u,
+    /body:not\(\.route-page\) \.step-toc ol \{[^}]*grid-template-columns: minmax\(0, 1fr\)/u,
     'one-column contents in every step-by-step guide',
   );
 });

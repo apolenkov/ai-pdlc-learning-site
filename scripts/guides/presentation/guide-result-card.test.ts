@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+
 import { renderHero } from '../../../docs/pages/sdlc-development/guides/renderer/hero.ts';
+import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
 import { resultMarkup } from '../lesson-page.ts';
 
 /**
@@ -9,8 +10,8 @@ import { resultMarkup } from '../lesson-page.ts';
  * `stage.output` paragraph into one bold `<strong>` run (up to 14 lines at 1440). The renderer now
  * marks a long result with `data-output="long"` and guide.css sets it as an explanation; authored
  * short `<strong>` runs on the course map stay untouched. These checks pin the boundary (120
- * characters stay an accent phrase, 121 becomes a paragraph) and the CSS contract behind the
- * marker, so removing either fails here.
+ * characters stay an accent phrase, 121 becomes a paragraph) and the rendered look, so removing
+ * either fails here.
  */
 const heroWith = (output: string) => renderHero('3', { title: 'Шаг 3', summary: '', output });
 
@@ -36,12 +37,24 @@ await test('a result of 121 characters is marked as long and keeps its text', ()
   );
 });
 
-await test('the long result rule renders the card as an explanation, not a heading', async () => {
-  const css = await readFile('docs/pages/sdlc-development/guides/guide.css', 'utf8');
-  const rule = css.match(/\.proof strong\[data-output='long'\]\s*\{([^}]*)\}/u)?.[1] ?? '';
-  assert.ok(rule, "the .proof strong[data-output='long'] rule is missing from guide.css");
-  // The result is the point of the lesson, so it reads at body size in the main colour.
-  assert.match(rule, /font-size:\s*\.94rem/u, 'the long result uses the body text size, 15px');
-  assert.match(rule, /font-weight:\s*400/u, 'the long result is not bold, weight 400');
-  assert.match(rule, /color:\s*var\(--ink\)/u, 'the long result uses the main text colour');
+await test('a long result reads as an ordinary body paragraph, not as an accent heading', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'lesson-result-');
+  await page.setViewport({ width: 1440, height: 900 });
+  await page.goto(`${origin}/en/guides/o1-observation.html`, { waitUntil: 'load' });
+  const look = await page.evaluate(() => {
+    const long = document.querySelector('.proof strong[data-output="long"]');
+    if (!long) throw new Error('the long result is missing');
+    const style = getComputedStyle(long);
+    const body = getComputedStyle(document.body);
+    return {
+      fontSize: style.fontSize,
+      fontWeight: style.fontWeight,
+      color: style.color,
+      bodySize: body.fontSize,
+      bodyColor: body.color,
+    };
+  });
+  assert.equal(look.fontSize, look.bodySize, 'the long result uses the body text size');
+  assert.equal(look.fontWeight, '400', 'the long result is not bold');
+  assert.equal(look.color, look.bodyColor, 'the long result uses the main text colour');
 });

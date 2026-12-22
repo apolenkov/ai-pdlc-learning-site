@@ -54,8 +54,7 @@ await test('A5/B9: screenshots follow both action routes and the step navigation
   );
   assert.ok(renderedStepHtml(page, 2)?.startsWith('<li id="step-02">'));
   const nav = '<p class="step-nav">';
-  const end =
-    '<a class="step-next step-next--toc" href="#step-toc">↑ Шаги инструкции</a></p></div></li>';
+  const end = '</p></div></li>';
   assert.equal(
     html.slice(html.indexOf(nav)),
     nav + '<a class="step-next" href="#step-02">Следующий шаг →</a>' + end,

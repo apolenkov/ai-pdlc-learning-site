@@ -11,6 +11,7 @@ import {
   renderCrumbs,
 } from '../../../docs/pages/sdlc-development/route-strip/crumbs.ts';
 import { STEPS_INTENT } from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
+import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
 import { readPageSource } from '../build/page-parts.ts';
 
 // Layout review of the hub pages of the course: each defect was measured at 1440×900 before the
@@ -205,53 +206,75 @@ await test('harness page: scheme at natural size, paragraphs at 72ch, plain benc
   assert.match(css, /\.harness-pair ul \+ p \{ margin-top: 12px; \}/u, '#51');
 });
 
-await test('calculator: readiness conditions are dots, not empty checkboxes (#45)', async () => {
-  const css = await read('guides/learning-enhancements/04-calculator.css');
-  assert.match(
-    css,
-    /\.calculator-page \.readiness-card \.check li::before\{[^}]*border:0;border-radius:50%/u,
+await test('calculator: the empty result reads at body size and readiness markers are dots', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'layout-hubs-');
+  await page.setViewport({ width: 1440, height: 900 });
+  await page.goto(`${origin}/ru/examples/credit-calculator.html`, { waitUntil: 'load' });
+  const initial = await page.evaluate(() => {
+    const output = document.querySelector('#payment');
+    const context = document.querySelector('#payment-context');
+    const strip = document.querySelector('.result .formula-strip');
+    const check = document.querySelector('.readiness-card .check');
+    const dot = document.querySelector('.readiness-card .check li');
+    const eyebrow = document.querySelector('.calculator-page main .eyebrow');
+    const kicker = document.querySelector('.result-kicker');
+    if (!output || !context || !strip || !check || !dot || !eyebrow || !kicker)
+      throw new Error('the calculator review elements are missing');
+    const outputStyle = getComputedStyle(output);
+    const dotStyle = getComputedStyle(dot, '::before');
+    return {
+      output: output.textContent,
+      state: output.getAttribute('data-state'),
+      outputSize: parseFloat(outputStyle.fontSize),
+      outputColor: outputStyle.color,
+      bodySize: parseFloat(getComputedStyle(document.body).fontSize),
+      context: context.textContent,
+      contextSize: parseFloat(getComputedStyle(context).fontSize),
+      strip: getComputedStyle(strip).display,
+      checkStart: parseFloat(getComputedStyle(check).paddingInlineStart),
+      eyebrow: getComputedStyle(eyebrow).textTransform,
+      kicker: getComputedStyle(kicker).textTransform,
+      dotWidth: parseFloat(dotStyle.width),
+      dotHeight: parseFloat(dotStyle.height),
+      dotBorder: parseFloat(dotStyle.borderTopWidth),
+      dotRadius: parseFloat(dotStyle.borderTopLeftRadius),
+      dotColor: dotStyle.backgroundColor,
+    };
+  });
+  assert.equal(initial.output, '—');
+  assert.equal(initial.state, 'empty');
+  assert.equal(
+    initial.outputSize,
+    initial.bodySize,
+    'the dash before calculation is body-size text',
   );
-});
+  assert.equal(initial.outputColor, 'rgb(98, 104, 98)');
+  assert.match(initial.context ?? '', /Платёж появится после расчёта\./u);
+  assert.equal(initial.contextSize, 18, 'the empty-result caption is lead text');
+  assert.equal(initial.strip, 'none', 'the input summary waits for a calculation');
+  assert.equal(initial.eyebrow, 'none');
+  assert.equal(initial.kicker, 'none');
+  assert.equal(initial.checkStart, 0, 'readiness markers start at the heading edge');
+  assert.deepEqual([initial.dotWidth, initial.dotHeight], [6, 6]);
+  assert.equal(initial.dotBorder, 0, 'the readiness marker is not an empty checkbox');
+  assert.ok(initial.dotRadius >= initial.dotWidth, 'the marker is a dot');
+  assert.equal(initial.dotColor, 'rgb(33, 102, 80)');
 
-await test('calculator: the dash before the first calculation is body-size text (#44)', async () => {
-  const css = await read('guides/learning-enhancements/04-calculator.css');
-  const html = await read('examples/credit-calculator.html');
-  assert.match(html, /<output id="payment"[^>]*data-state="empty">—<\/output>/u);
-  assert.match(
-    rule(css, '.calculator-page main .eyebrow,.calculator-page .result-kicker'),
-    /text-transform:none/u,
-    '#20',
+  await page.click('#calculator button[type="submit"]');
+  await page.waitForFunction(
+    () => document.querySelector('#payment')?.getAttribute('data-state') !== 'empty',
   );
-  assert.match(
-    html,
-    /<output id="payment"[^>]*>—<\/output>\s*<p[^>]*>[^<]*<\/p>\s*<div class="formula-strip"/u,
-  );
-  assert.deepEqual(
-    [...html.matchAll(/<b id="summary-([^"]+)">—<\/b>/gu)].map(([, id]) => id),
-    ['principal', 'rate', 'months'],
-  );
-  assert.match(
-    rule(css, '.calculator-page .result output[data-state="empty"]~.formula-strip'),
-    /display:none/u,
-  );
-  assert.match(rule(css, '.calculator-page .formula-strip'), /display:grid/u);
-  assert.match(
-    css,
-    /\.calculator-page \.result output\[data-state="empty"\]\{font-size:1rem;color:var\(--muted\)\}/u,
-  );
-});
-
-await test('the empty payment caption explains the dash and the readiness markers start at the heading edge', async () => {
-  const css = await read('guides/learning-enhancements/04-calculator.css');
-  assert.match(
-    await read('examples/credit-calculator.html'),
-    /id="payment-context">Платёж появится после расчёта\.<\/p>/u,
-  );
-  assert.match(
-    rule(css, '.calculator-page .result output[data-state="empty"]+.result-context'),
-    /font-size:18px/u,
-  );
-  assert.match(rule(css, '.calculator-page .readiness-card .check'), /padding-inline-start:0/u);
+  const calculated = await page.evaluate(() => {
+    const output = document.querySelector('#payment');
+    const strip = document.querySelector('.result .formula-strip');
+    if (!output || !strip) throw new Error('the calculated result is missing');
+    return {
+      outputSize: parseFloat(getComputedStyle(output).fontSize),
+      strip: getComputedStyle(strip).display,
+    };
+  });
+  assert.ok(calculated.outputSize > initial.bodySize, 'a calculated payment is result-size text');
+  assert.equal(calculated.strip, 'grid');
 });
 
 await test('intent hub keeps only the outcome in the header and links to the approval rule in the body', async () => {

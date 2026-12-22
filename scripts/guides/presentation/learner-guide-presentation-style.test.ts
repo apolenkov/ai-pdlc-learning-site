@@ -5,15 +5,13 @@ import { readLearningEnhancementsCss } from '../../site/build/learning-enhanceme
 
 await test('collapsed step blocks share one visible expand marker with keyboard focus', async () => {
   const css = await readLearningEnhancementsCss();
-  for (const selector of [
-    '.step-screenshots>summary::before',
-    '.step-trouble>summary::before',
-    '.step-platforms>summary::before',
-    '.step-screenshots[open]>summary::before',
-  ]) {
-    assert.ok(css.includes(selector), `expand marker rule for ${selector} is missing`);
-  }
-  assert.match(css, /summary:focus-visible\{outline:3px/u);
+  const marker = css.indexOf('> summary::before');
+  assert.ok(marker > 0, 'the shared expand marker rule exists');
+  assert.ok(css.slice(0, marker).includes('.step-screenshots'));
+  assert.ok(css.slice(0, marker).includes('.step-trouble'));
+  assert.ok(css.slice(0, marker).includes('.step-platforms'));
+  assert.ok(css.slice(0, marker).includes('.beginner-extra'));
+  assert.match(css, /summary:focus-visible\s*\{\s*outline:\s*3px/u);
   const source = await readGuideSource();
   assert.match(source, /terminal-copy/u, 'terminal command blocks get a copy button');
   assert.match(

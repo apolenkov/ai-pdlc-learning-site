@@ -1,59 +1,233 @@
 @layer lessons.step-shell-and-platforms {
-/* Detailed learning steps */
-.workspace-map{scroll-margin-top:calc(var(--site-nav-reserve,112px) + 16px)}
-.workspace-map__figure{margin:20px 0}
-.workspace-map__folders{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,.45fr) minmax(0,1fr);gap:20px;align-items:start}
-.workspace-map__folder{min-width:0;border-top:1px solid var(--line);padding-top:16px}
-.workspace-map__folder h3{margin:0 0 8px}
-.workspace-map .workspace-map__path{display:block;overflow-wrap:anywhere;font-size:1rem;line-height:1.4}
-.workspace-map__folder ul{margin-top:16px}
-.workspace-map__connection{display:grid;gap:8px;align-self:center;text-align:center;color:var(--green);font-size:.9em}
-.workspace-map__arrow::before{content:"←";font-size:2rem;line-height:1}
-.workspace-map__figure figcaption{margin-top:20px;color:var(--muted);font-size:.9em}
-.workspace-map__flow{display:grid;gap:8px;padding-left:1.25rem}
-.workspace-map__flow li{padding-left:4px}
-.workspace-map code{overflow-wrap:anywhere;white-space:normal}
-@media(max-width:760px){.workspace-map__folders{grid-template-columns:minmax(0,1fr);gap:16px}.workspace-map__connection{text-align:left;grid-template-columns:auto 1fr;column-gap:12px}.workspace-map__connection>span:last-child{grid-column:2}.workspace-map__arrow{grid-row:1/3}.workspace-map__arrow::before{content:"↑"}}
-a:hover{color:var(--course-green-dark)}
-input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.step-list{display:grid;gap:12px!important;padding:0!important;list-style:none;counter-reset:guide-step}
-.step-list>li{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;padding:16px;border:1px solid var(--line);border-radius:var(--course-radius-md);background:var(--paper);counter-increment:guide-step;scroll-margin-top:16px}
-.step-number{display:grid;width:36px;height:36px;place-items:center;border-radius:50%;background:var(--ink);color:var(--course-white);font:800 13px var(--course-font-mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace)}
-.step-copy{min-width:0}
-.step-copy h3{margin:0 0 5px;font-size:1rem}
-.step-copy p{font-size:.94rem;text-wrap:pretty;overflow-wrap:anywhere}
-.step-discrepancy-table{max-width:100%;margin:12px 0;overflow-x:auto;border:1px solid var(--line);border-radius:8px}
-.step-discrepancy-table table{width:100%;border-collapse:collapse;font-size:.88rem;line-height:1.45}
-.step-discrepancy-table caption{text-align:left;padding:12px;font-weight:700;background:var(--green-soft)}
-.step-discrepancy-table th,.step-discrepancy-table td{padding:10px 12px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}
-.step-discrepancy-table th{background:var(--raised);font-weight:700}
-.step-discrepancy-table tr:last-child td{border-bottom:0}
-.step-discrepancy-table td code{white-space:nowrap}
-.step-discrepancy-table:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-.legacy-repo-tree{max-width:100%;padding:14px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--raised);white-space:pre}
-.legacy-repo-tree code{padding:0;background:transparent;color:var(--ink);white-space:pre;overflow-wrap:normal;font-size:.85rem}
-.step-actions>li:has(.legacy-repo-tree),.step-actions>li:has(.step-discrepancy-table){max-width:none}
-[data-stage="4-legacy"] .step-actions{grid-template-columns:minmax(0,1fr)}
-[data-stage="4-legacy"] .step-actions>li{min-width:0}
-.step-why{max-width:78ch;margin:8px 0!important;padding:9px 11px;border-left:3px solid var(--blue);background:var(--blue-soft);color:var(--ink)!important}
-.step-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
-.step-link{display:inline-flex;align-items:center;min-height:44px;padding:7px 10px;border:1px solid var(--green);border-radius:var(--course-radius-sm);background:var(--raised);font-size:.84rem;font-weight:800;text-decoration:none}
-.step-link::after{margin-left:6px;content:"↗"}
-.step-reference{margin:12px 0 0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--raised)}
-.step-copy>.step-reference{border-color:var(--line-strong)}
-.step-reference__image{position:relative}
-.step-reference__image>a{position:relative;display:block;background:var(--course-white);scroll-margin-top:calc(var(--site-nav-reserve,112px) + 16px)}
-.step-reference__image>a:focus-visible{outline-offset:-3px}
-.step-reference__image>a:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--blue),inset 0 0 0 6px var(--course-white)}
-.step-reference img{display:block;width:100%;height:auto;object-fit:contain}
+.workspace-map {
+  scroll-margin-block-start: calc(var(--course-header-height, var(--site-nav-reserve, 112px)) + var(--course-space-4));
+}
+.workspace-map__figure {
+  margin-block: var(--course-space-6);
+}
+.workspace-map__folders {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(130px, 0.45fr) minmax(0, 1fr);
+  gap: var(--course-space-6);
+  align-items: start;
+}
+.workspace-map__folder {
+  min-width: 0;
+  padding-block-start: var(--course-space-4);
+  border-block-start: 1px solid var(--line);
+}
+.workspace-map__folder h3 {
+  margin-block-end: var(--course-space-2);
+}
+.workspace-map .workspace-map__path {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: var(--course-text-body);
+  line-height: 1.625;
+}
+.workspace-map__folder ul {
+  margin-block-start: var(--course-space-4);
+}
+.workspace-map__connection {
+  display: grid;
+  gap: var(--course-space-2);
+  align-self: center;
+  color: var(--green);
+  font-size: var(--course-text-small);
+  line-height: 1.4286;
+  text-align: center;
+}
+.workspace-map__arrow::before {
+  content: '←';
+  font-size: var(--course-text-h1-xs);
+  line-height: 1;
+}
+.workspace-map__figure figcaption {
+  margin-block-start: var(--course-space-6);
+  color: var(--muted);
+  font-size: var(--course-text-small);
+  line-height: 1.4286;
+}
+.workspace-map__flow {
+  display: grid;
+  gap: var(--course-space-2);
+  padding-inline-start: var(--course-space-6);
+}
+.workspace-map__flow li {
+  padding-inline-start: var(--course-space-1);
+}
+.workspace-map code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (width < 760px) {
+  .workspace-map__folders {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--course-space-4);
+  }
+  .workspace-map__connection {
+    grid-template-columns: auto 1fr;
+    column-gap: var(--course-space-3);
+    text-align: start;
+  }
+  .workspace-map__connection > span:last-child {
+    grid-column: 2;
+  }
+  .workspace-map__arrow {
+    grid-row: 1 / 3;
+  }
+  .workspace-map__arrow::before {
+    content: '↑';
+  }
+}
+
+.step-discrepancy-table {
+  max-width: 100%;
+  margin-block: var(--course-space-3);
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--course-radius-sm);
+}
+.step-discrepancy-table:focus-visible {
+  outline: 3px solid var(--course-blue);
+  outline-offset: 3px;
+}
+.step-discrepancy-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--course-text-small);
+  line-height: 1.4286;
+}
+.step-discrepancy-table caption {
+  padding: var(--course-space-3);
+  background: var(--green-soft);
+  font-weight: 700;
+  text-align: start;
+}
+.step-discrepancy-table th,
+.step-discrepancy-table td {
+  padding: var(--course-space-3);
+  border-block-end: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+.step-discrepancy-table th {
+  background: var(--raised);
+  font-weight: 700;
+}
+.step-discrepancy-table tr:last-child td {
+  border-block-end: 0;
+}
+.step-discrepancy-table td code {
+  white-space: nowrap;
+}
+
+.legacy-repo-tree {
+  max-width: 100%;
+  padding: var(--course-space-4);
+  overflow: auto;
+  border-radius: var(--course-radius-sm);
+  background: var(--quiet);
+  white-space: pre;
+}
+.legacy-repo-tree code {
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  white-space: pre;
+  overflow-wrap: normal;
+  font-size: var(--course-text-small);
+}
+.step-actions > li:has(.legacy-repo-tree),
+.step-actions > li:has(.step-discrepancy-table) {
+  max-width: none;
+}
+[data-stage='4-legacy'] .step-actions {
+  grid-template-columns: minmax(0, 1fr);
+}
+[data-stage='4-legacy'] .step-actions > li {
+  min-width: 0;
+}
+
+.step-why {
+  max-width: var(--course-measure);
+  margin-block: 0 var(--course-space-4);
+  color: var(--muted);
+  font-size: var(--course-text-body);
+  line-height: 1.625;
+}
+.step-why strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.step-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--course-space-2) var(--course-space-6);
+  margin-block-start: var(--course-space-3);
+}
+.step-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--green);
+  font-size: var(--course-text-small);
+  font-weight: 600;
+  line-height: 1.4286;
+  text-decoration: none;
+}
+.step-link:hover {
+  color: var(--course-green-deep);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.step-link--download::after {
+  content: none;
+}
+.step-link:has(.guide-newtab)::after {
+  content: none;
+}
+
+.step-reference {
+  margin-block: var(--course-space-2) 0;
+}
+.step-reference__image {
+  position: relative;
+  /* Screenshots are left-to-right pictures; markers keep their image coordinates in Hebrew. */
+  direction: ltr;
+}
+.step-reference__image > a {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--course-radius-sm);
+  background: var(--paper);
+  scroll-margin-block-start: calc(var(--course-header-height, var(--site-nav-reserve, 112px)) + var(--course-space-4));
+}
+.step-reference__image > a:focus-visible {
+  outline: 3px solid var(--course-blue);
+  outline-offset: -3px;
+}
+.step-reference img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
 }
 
 /* Rules of the course pages for the shared bars: they live in the layer of the bar they change. */
 @layer shell {
-/* Keep scrolling text fully behind the course navigation, without ghost lines. */
-html:has(body.route-page,body[data-stage])::before{height:var(--site-nav-reserve,112px);background:var(--site-nav-veil)}
-a:where(.skip-link,.site-topbar *,.site-crumbs *):hover{color:var(--course-green-dark)}
+html:has(body.route-page, body[data-stage])::before {
+  height: var(--site-nav-reserve, 112px);
+  background: var(--site-nav-veil);
+}
 }
 @layer motion {
-a:where(.course-route *,.route-finale__map):hover{color:var(--course-green-dark)}
+a:where(.course-route *, .route-finale__map):hover {
+  color: var(--course-green-deep);
+}
 }

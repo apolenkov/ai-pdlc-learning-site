@@ -42,7 +42,7 @@ await test('the HTML of a lesson holds its header, every step and the whole self
       text(between(html, '<aside class="proof">', '</aside>')).length > 30,
       `${path}: result`,
     );
-    assert.match(html, /<a class="hero-start" href="#work-steps">/u, path);
+    assert.match(html, /<a class="btn btn--primary" href="#work-steps">/u, path);
     guide.steps.forEach((step, index) => {
       const block = between(html, `<li id="${stepAnchor(step, index)}">`, '</li>');
       assert.ok(text(block).length > 20, `${path}: step ${index + 1} has its text`);
