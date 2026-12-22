@@ -18,8 +18,8 @@ import * as lessonTest from './lesson-test-support.ts';
 const TESTING = 'testing';
 const routeNumbers = courseNames.route.map((step) => [step.id, step.number]);
 const dictionaries = lessonTest.lessonDictionaries('guides/t1-testing.html', [
-  'practice-t1-testing-01',
-  'practice-t1-testing-02',
+  'guides-t1-testing-01',
+  'guides-t1-testing-02',
 ]);
 
 await test('the testing lesson is one unnumbered route step in Testing and release after the development workshop', () => {
@@ -185,7 +185,7 @@ await test('the stage 05 maturity map points Practice to the new lesson and the 
   assert.doesNotMatch(page, /guides\/d1-delivery\.html|Своего урока у этапа пока нет/u);
   assert.ok(
     lessonTest.hasEnglishLessonTranslation('Практика: тестирование и доказательства →', [
-      'top-maturity-03',
+      'shared-maturity-02',
     ]),
   );
   assert.ok(

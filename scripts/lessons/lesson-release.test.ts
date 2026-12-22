@@ -19,9 +19,9 @@ import * as lessonTest from './lesson-test-support.ts';
 const RELEASE = 'release';
 const routeNumbers = courseNames.route.map((step) => [step.id, step.number]);
 const dictionaries = lessonTest.lessonDictionaries('guides/r1-release.html', [
-  'practice-r1-release-01',
-  'practice-r1-release-02',
-  'practice-r1-release-03',
+  'guides-r1-release-01',
+  'guides-r1-release-02',
+  'guides-r1-release-03',
 ]);
 
 const blockMarkers = {
@@ -256,7 +256,7 @@ await test('the stage 06 maturity map points Practice to the new lesson and the 
     /stage-maturity__note|guides\/(?:s3-openspec|d1-delivery|p4-metarepository)\.html/u,
   );
   assert.ok(
-    lessonTest.hasEnglishLessonTranslation('Практика: решение о выпуске →', ['top-maturity-03']),
+    lessonTest.hasEnglishLessonTranslation('Практика: решение о выпуске →', ['shared-maturity-02']),
   );
   assert.ok(
     lessonTest.hasHebrewLessonTranslation(
@@ -269,7 +269,7 @@ await test('the stage 06 maturity map points Practice to the new lesson and the 
     'Свяжите отклонения с решением продолжить выпуск или остановиться и вернуться к предыдущей версии.',
   ]) {
     assert.ok(
-      lessonTest.hasEnglishLessonTranslation(phrase, ['top-maturity-03']),
+      lessonTest.hasEnglishLessonTranslation(phrase, ['shared-maturity-02']),
       `English maturity map translates: ${phrase}`,
     );
     assert.ok(

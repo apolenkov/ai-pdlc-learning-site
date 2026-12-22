@@ -110,15 +110,24 @@ await test('every page dictionary loads independently and pilot selections merge
   }
 
   for (const selected of [
-    ['shared-ui', 'landing'],
-    ['shared-ui', 'course-index-01', 'course-index-02', 'course-index-03', 'course-index-04'],
-    ['shared-ui', 'guide-p1', 'guide-p1-2', 'guide-p1-3', 'guide-p1-4', 'guide-p1-5'],
-    ['shared-ui', 'example-intent-plan'],
+    ['shared-ui', 'index-01'],
+    ['shared-ui', 'guides-index-01', 'guides-index-02', 'guides-index-03', 'guides-index-04'],
+    [
+      'shared-ui',
+      'guides-p1-zachem-05',
+      'guides-p1-zachem-01',
+      'guides-p1-zachem-02',
+      'guides-p1-zachem-03',
+      'guides-p1-zachem-04',
+    ],
+    ['shared-ui', 'guides-examples-intent-plan-strong-intent-01'],
   ])
     assert.ok(Object.keys(loadEnglishDictionary(selected)).length > 0, selected.join(', '));
 
   assert.equal(
-    loadEnglishDictionary(['shared-ui', 'example-intent-plan'])['План изменений'],
+    loadEnglishDictionary(['shared-ui', 'guides-examples-intent-plan-strong-intent-01'])[
+      'План изменений'
+    ],
     'Change Plan',
     'a page dictionary overrides shared-ui wording when both define the same key',
   );
@@ -155,8 +164,8 @@ await test('course terminology preserves the team name and distinguishes GitHub 
   };
 
   const real: Terminology = {
-    roles: loadEnglishDictionary(['reference-roles']),
-    glossary: loadEnglishDictionary(['reference-glossary']),
+    roles: loadEnglishDictionary(['roles-01']),
+    glossary: loadEnglishDictionary(['glossary-02']),
   };
   assertCourseTerminology(real);
   assert.equal(

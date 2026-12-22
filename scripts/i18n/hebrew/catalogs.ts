@@ -2,10 +2,14 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { normalizeTranslationText, type TranslationDictionary } from '../core.ts';
 
-// A catalog is <page file name, / as __>-<part>.json. In `…__observed-2026-01.json` the year is in the
+// A catalog is <page path in lower case, / as ->-<part>.json. In `…-observed-2026-01.json` the year is in the
 // page's own name (observed-2026.md) and 01 is the part number the loader requires, not a date in a path.
 const directory = (root: string): string => join(root, 'data/i18n/he');
-const stem = (page: string): string => page.replace(/\.html$/u, '').replaceAll('/', '__');
+const stem = (page: string): string =>
+  page
+    .replace(/\.html$/u, '')
+    .replaceAll('/', '-')
+    .toLowerCase();
 
 export const hasHebrewPage = (page: string, root: string): boolean =>
   existsSync(join(directory(root), stem(page) + '-01.json'));

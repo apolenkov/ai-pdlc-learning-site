@@ -21,8 +21,8 @@ import * as lessonTest from './lesson-test-support.ts';
 const ARCHITECTURE = 'architecture';
 const routeNumbers = courseNames.route.map((step) => [step.id, step.number]);
 const dictionaries = lessonTest.lessonDictionaries('guides/a1-architecture.html', [
-  'practice-a1-architecture-01',
-  'practice-a1-architecture-02',
+  'guides-a1-architecture-01',
+  'guides-a1-architecture-02',
 ]);
 
 await test('the architecture lesson is one unnumbered route step between requirements and practical work', () => {
@@ -184,7 +184,9 @@ await test('the stage 03 maturity map points Practice to the new lesson', () => 
   );
   assert.doesNotMatch(page, /guides\/s3-openspec\.html|Своего урока у этапа пока нет/u);
   assert.ok(
-    lessonTest.hasEnglishLessonTranslation('Практика: архитектура и дизайн →', ['top-maturity-02']),
+    lessonTest.hasEnglishLessonTranslation('Практика: архитектура и дизайн →', [
+      'shared-maturity-01',
+    ]),
   );
   assert.ok(
     lessonTest.hasHebrewLessonTranslation(

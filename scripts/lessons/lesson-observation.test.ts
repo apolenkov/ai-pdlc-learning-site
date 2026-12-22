@@ -21,9 +21,9 @@ import * as lessonTest from './lesson-test-support.ts';
 
 const OBSERVATION = 'observation';
 const observationCatalogs = [
-  'practice-o1-observation-01',
-  'practice-o1-observation-02',
-  'practice-o1-observation-03',
+  'guides-o1-observation-01',
+  'guides-o1-observation-02',
+  'guides-o1-observation-03',
 ] as const;
 const routeNumbers = courseNames.route.map((step) => [step.id, step.number]);
 const dictionaries = lessonTest.lessonDictionaries(
@@ -251,7 +251,7 @@ await test('Hebrew diagram labels keep Hebrew first and no doubled preposition i
     assert.doesNotMatch(value, /ב־\s+ב-/u, 'no doubled Hebrew preposition before a link');
   for (const part of ['01', '02', '03']) {
     const catalog: unknown = JSON.parse(
-      readFileSync(`data/i18n/he/guides__o1-observation-${part}.json`, 'utf8'),
+      readFileSync(`data/i18n/he/guides-o1-observation-${part}.json`, 'utf8'),
     );
     assert.ok(isStringRecord(catalog), `Hebrew catalog ${part} is a record of strings`);
     for (const [source, value] of Object.entries(catalog)) {
@@ -277,7 +277,7 @@ await test('the stage 07 maturity map points Practice to the new lesson and the 
   );
   assert.ok(
     lessonTest.hasEnglishLessonTranslation('Практика: наблюдение за результатом →', [
-      'top-maturity-03',
+      'shared-maturity-02',
     ]),
   );
   assert.ok(
