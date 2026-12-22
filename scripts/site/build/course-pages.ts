@@ -83,6 +83,7 @@ const SHARED_FILES = [
   'analytics-deck-viewport.css',
   'analytics-process-sdd.css',
   'tokens-base.css',
+  'buttons.css',
   'site-nav-frame.css',
   'site-nav-phone.css',
   'site-nav.css',
@@ -95,6 +96,9 @@ const SHARED_FILES = [
   'harness-levels.css',
   'stage-maturity.css',
   'harness-levels-bpmn.png',
+  'fonts/inter-latin.woff2',
+  'fonts/inter-cyrillic.woff2',
+  'fonts/LICENSE-Inter-OFL.txt',
 ] as const;
 
 const FAVICON =
@@ -140,14 +144,22 @@ const allowNavigationHandlers = (html: string): string => {
       `${start}${policy.replace(/script-src-attr[^;]*;?/u, '')}; script-src-attr 'unsafe-hashes' ${hashes};${end}`,
   );
 };
+// Shared control styles travel with every page the builder places.
+const addButtonsStyle = (html: string, relativeHome: string): string => {
+  const link = `<link rel="stylesheet" href="${relativeHome}buttons.css">`;
+  return html.includes(link) ? html : html.replace('</head>', `  ${link}\n</head>`);
+};
 export const placeHtml = (html: string, relativeHome: string): string =>
   allowNavigationHandlers(
-    addMotion(
-      ensureFavicon(
-        rewriteAtmosStyles(
-          rewriteNavStyles(
-            rewriteHome(
-              withNavigationRow(resolveCourseNames(html), courseNavigationRow()),
+    addButtonsStyle(
+      addMotion(
+        ensureFavicon(
+          rewriteAtmosStyles(
+            rewriteNavStyles(
+              rewriteHome(
+                withNavigationRow(resolveCourseNames(html), courseNavigationRow()),
+                relativeHome,
+              ),
               relativeHome,
             ),
             relativeHome,

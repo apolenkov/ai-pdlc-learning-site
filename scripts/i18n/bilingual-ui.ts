@@ -33,6 +33,17 @@ const languageSwitch = (
   return `<details class="language-switch"><summary>${label}</summary><div role="group" aria-label="${label}">${links}</div></details>`;
 };
 
+const fontPreload = (
+  assetHome: string,
+  file: 'inter-latin.woff2' | 'inter-cyrillic.woff2',
+): string =>
+  `<link rel="preload" href="${assetHome}fonts/${file}" as="font" type="font/woff2" crossorigin>`;
+
+const fontPreloads = (locale: SiteLocale, assetHome: string): string =>
+  locale === 'ru'
+    ? fontPreload(assetHome, 'inter-latin.woff2') + fontPreload(assetHome, 'inter-cyrillic.woff2')
+    : fontPreload(assetHome, 'inter-latin.woff2');
+
 export const addLanguageSwitch = (
   html: string,
   path: string,
@@ -62,7 +73,7 @@ export const addLanguageSwitch = (
         )
     : withLanguage.replace(/(<header\b[^>]*>)/iu, `$1${markup}`);
   // Colour tokens come first on every page: all later stylesheets read them.
-  const navigationTags = `<link rel="stylesheet" href="${assetHome}tokens-base.css"><link rel="stylesheet" href="${assetHome}language-switch.css"><script defer src="${assetHome}language-switch.js"></script>`;
+  const navigationTags = `${fontPreloads(locale, assetHome)}<link rel="stylesheet" href="${assetHome}tokens-base.css"><link rel="stylesheet" href="${assetHome}language-switch.css"><script defer src="${assetHome}language-switch.js"></script>`;
   const switched = withSwitch.replace(/<head\b[^>]*>/iu, (head) => `${head}${navigationTags}`);
   return addLanguageMetadata(switched, path, locale, choices);
 };

@@ -1,0 +1,147 @@
+@layer base {
+  /* The three button kinds of the course look (DESIGN.md) and their states. */
+  .btn {
+    display: inline-flex;
+    box-sizing: border-box;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-block: 12px;
+    padding-inline: 24px;
+    border: 1px solid transparent;
+    border-radius: var(--course-radius-sm);
+    font-family: var(--course-font-body);
+    font-size: var(--course-text-body);
+    font-weight: 600;
+    line-height: 24px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 160ms ease-out,
+      border-color 160ms ease-out,
+      color 160ms ease-out;
+  }
+
+  .btn:focus-visible {
+    outline: 3px solid var(--course-blue);
+    outline-offset: 2px;
+  }
+
+  .btn--primary {
+    border-color: var(--course-green);
+    background: var(--course-green);
+    color: var(--course-white);
+  }
+
+  .btn--primary:hover:not(:disabled):not([aria-disabled='true']) {
+    border-color: var(--course-green-deep);
+    background: var(--course-green-deep);
+  }
+
+  .btn--primary:active:not(:disabled):not([aria-disabled='true']) {
+    border-color: var(--course-green-active);
+    background: var(--course-green-active);
+  }
+
+  .btn--secondary {
+    border-color: var(--course-line-control);
+    background: transparent;
+    color: var(--course-ink-strong);
+  }
+
+  .btn--secondary:hover:not(:disabled):not([aria-disabled='true']) {
+    border-color: var(--course-green);
+    background: var(--course-green-soft);
+    color: var(--course-green-deep);
+  }
+
+  .btn--secondary:active:not(:disabled):not([aria-disabled='true']) {
+    border-color: var(--course-green-active);
+    background: var(--course-green-soft);
+    color: var(--course-green-active);
+  }
+
+  .btn--link {
+    border-color: transparent;
+    background: transparent;
+    color: var(--course-green);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  .btn--link:hover,
+  .btn--link:active {
+    color: var(--course-green-deep);
+    text-decoration-thickness: 2px;
+  }
+
+  /* On the dark poster the action takes the gold role and focus keeps the gold outline. */
+  .btn--primary.btn--poster {
+    border-color: var(--course-poster-gold);
+    background: var(--course-poster-gold);
+    color: var(--course-poster-route);
+  }
+
+  .btn--primary.btn--poster:hover:not(:disabled):not([aria-disabled='true']) {
+    border-color: var(--course-poster-gold-hover);
+    background: var(--course-poster-gold-hover);
+  }
+
+  .btn--primary.btn--poster:active:not(:disabled):not([aria-disabled='true']) {
+    border-color: var(--course-poster-gold-active);
+    background: var(--course-poster-gold-active);
+  }
+
+  .btn--secondary.btn--poster {
+    border-color: var(--course-poster-control);
+    background: transparent;
+    color: var(--course-poster-paper);
+  }
+
+  .btn--secondary.btn--poster:hover:not(:disabled):not([aria-disabled='true']) {
+    border-color: var(--course-poster-mint);
+    background: var(--course-poster-control-hover);
+  }
+
+  .btn--secondary.btn--poster:active:not(:disabled):not([aria-disabled='true']) {
+    border-color: var(--course-poster-mint);
+    background: var(--course-poster-control-active);
+  }
+
+  .btn--poster:focus-visible {
+    outline-color: var(--course-poster-gold);
+  }
+
+  .btn--s {
+    min-height: 44px;
+    padding-block: 12px;
+    padding-inline: 12px;
+    font-size: var(--course-text-small);
+    line-height: 20px;
+  }
+
+  @media (width >= 760px) {
+    /* The small button keeps 36 px only from 760 px; a phone target stays at least 44 px. */
+    .btn--s {
+      min-height: 36px;
+      padding-block: 8px;
+    }
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled='true'] {
+    border-color: transparent;
+    background: var(--course-gray-fill);
+    color: var(--course-gray-ink-muted);
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn {
+      transition: none;
+    }
+  }
+}

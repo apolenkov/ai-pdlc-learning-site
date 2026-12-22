@@ -3,7 +3,9 @@
 This repository is released under the MIT license ([LICENSE](LICENSE)). The MIT license does not cover the
 files named below. Code that arrives through npm keeps its license in `package-lock.json` and is not
 repeated here. The fonts (Inter, JetBrains Mono; SIL OFL 1.1) and the Lucide icons (ISC) in `video/` have their
-license files beside them and are not repeated here.
+license files beside them and are not repeated here. Inter is also published by the site:
+`docs/pages/sdlc-development/fonts/inter-latin.woff2`, `inter-cyrillic.woff2` and
+`LICENSE-Inter-OFL.txt` live there and travel with the build under `fonts/`.
 
 ## hls.js 1.7.4
 
@@ -18,7 +20,7 @@ GSAP is a JavaScript animation library by GreenSock, now a product of Webflow. T
 films load it from `assets/gsap.min.js` and draw their animation with it before the film is rendered.
 
 - Header of every copy: `@license Copyright 2025, GreenSock. All rights reserved. Subject to the terms at
-  https://gsap.com/standard-license.` The license forbids removing proprietary notices, so the header stays in
+https://gsap.com/standard-license.` The license forbids removing proprietary notices, so the header stays in
   every copy.
 - License: Standard "No Charge" GSAP License, effective April 30, 2025, last modified May 30, 2025.
   Canonical text: https://gsap.com/community/standard-license. The numbered sections are copied below.
