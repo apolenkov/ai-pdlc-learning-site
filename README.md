@@ -39,12 +39,12 @@ npm test              # needs Chrome or Chromium, ffmpeg, Python 3 and gitleaks:
 ## How it is built
 
 ```text
-docs/pages/sdlc-development/     HTML, CSS and TypeScript of the course, written in Russian
+docs/pages/sdlc-development/     HTML, CSS and TypeScript of the course, written in English
         │
         │  npm run build:site    TypeScript run directly by Node, no site framework
         ▼
-dist/site/                       English (root), /ru/ and /he/ pages; English and Hebrew come from
-        │                        phrase catalogs in data/i18n/; films are pinned by SHA-256
+dist/site/                       English (root), /ru/ and /he/ pages; Russian and Hebrew come from
+        │                        phrase dictionaries in data/i18n/; films are pinned by SHA-256
         │                        to the media-v1 release
         ▼
 checks on every pull request ──► GitHub Pages, published from main only
@@ -119,7 +119,7 @@ stages/                          учебные комплекты шагов п
 skills/setup-analysis-workspace/   учебный навык подготовки рабочего места
 skills/course-video/              правила производства роликов курса
 video/                           исходники роликов: сцены, раскадровки, субтитры; озвучка и mp4 вне Git
-data/i18n/                       переводы: en/ и he/, файлы названы по странице и номеру части
+data/i18n/                       переводы с английского: ru/ и he/, файлы названы по странице и номеру части
 scripts/                         сборка сайта, предпросмотр, проверки; тест лежит рядом с кодом
 ├─ site/                         build — сборка и предпросмотр, navigation — меню и карта курса,
 │                                pages — отдельные страницы, layout — вёрстка
@@ -195,7 +195,7 @@ npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning-site/
 ### Как внести правку
 
 1. Сделайте fork проекта на GitHub и ветку от `main`.
-2. Правьте исходники в `docs/pages/sdlc-development/`; `dist/` не коммитьте.
+2. Правьте исходники в `docs/pages/sdlc-development/`: они на английском. Русский и иврит правьте в `data/i18n/` и в файлах `*.ru.*` и `*.he.*`; `dist/` не коммитьте.
 3. Запустите `npm test` и `npm run typecheck`, соберите сайт и посмотрите изменённые страницы.
 4. Сообщение коммита по Conventional Commits, например `docs(guides): уточнить шаг 3 в С1`.
 5. Откройте pull request в `main`. Подробнее — в [CONTRIBUTING.md](CONTRIBUTING.md), правила для ИИ-агентов — в [AGENTS.md](AGENTS.md).

@@ -1,12 +1,16 @@
 # Contributing
 
 Changes come in as pull requests. Anyone can send one. The course text is written in
-Russian. English and Hebrew come from phrase catalogs in `data/i18n/`: when you change Russian text, update
-the matching catalog entries too, or `npm test` reports Russian text left on an English page. Some pages and examples keep
-ready-made English (`.en.md`) and Hebrew (`.he.md`) files beside the Russian ones; change those as well, and in an
-English file link to the English version of another file (`other.md`); `npm test` checks it. The Russian
+English. Russian and Hebrew come from phrase dictionaries in `data/i18n/ru` and `data/i18n/he`, keyed by the
+English phrase: when you change English text, change the key and check the translation in both, or `npm test`
+reports an untranslated phrase. Where one English phrase has several Russian texts, the key names the place:
+`Problem and outcome ⟵ text before it`. Russian text in a page source fails `npm test` too, except the places listed in
+`scripts/i18n/english-source.test.ts`. Some pages and examples are files of their own: `intent.md` is English,
+`intent.ru.md` is Russian, `intent.he.md` is Hebrew; change all of them. In a Russian file link to the Russian version
+of another file (`other.ru.md`); `npm test` checks it. A test that reads the Russian course starts with
+`import '…/i18n/edition/russian.ts'`; run one such test with
+`node --import ./scripts/i18n/edition/register.ts --test <file>`. The Russian
 steps are in the [README](README.md#как-внести-правку).
-
 ## Steps
 
 1. Fork the project and branch from `main` (`course/<what-you-change>`).

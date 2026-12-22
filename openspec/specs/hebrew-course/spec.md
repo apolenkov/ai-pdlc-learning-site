@@ -8,7 +8,7 @@
 
 ### Requirement: Hebrew course route
 
-The public site SHALL offer Hebrew on the same route as each Russian course page, retain the query and fragment on a language switch and render the translated text right to left. Code blocks and command examples SHALL retain their original content and left-to-right direction.
+The public site SHALL offer Hebrew on the same route as each English course page, retain the query and fragment on a language switch and render the translated text right to left. Code blocks and command examples SHALL retain their original content and left-to-right direction.
 
 #### Scenario: Read a lesson in Hebrew
 
