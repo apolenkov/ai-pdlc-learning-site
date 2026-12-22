@@ -125,7 +125,7 @@ await test('pre-push forwards ref lines to both outgoing commit checks', () => {
   assert.deepEqual(
     gateSteps('o', 'u')
       .filter((step) => step.refs)
-      .map((step) => step.argv[2]),
+      .map((step) => step.argv.find((part) => part.endsWith('.ts'))),
     ['scripts/gates/corp-guard.ts', 'scripts/gates/pre-push-commitlint.ts'],
   );
 });

@@ -214,6 +214,8 @@ await Promise.all([
         howto.indexOf('id="howto-film"') < howto.indexOf('<ol class="map-howto__steps"'),
       'the film slot sits above the cards',
     );
+    assert.match(howto, /id="howto-film"><p>Ролик обновляется\./u);
+    assert.doesNotMatch(map, /block-map|guide-video-chapters-map/u);
     assert.deepEqual(
       [...howto.matchAll(/<li\b[^>]*><strong>([^<]+)<\/strong>/gu)].map(([, title]) => title),
       ['Что на карте', 'С чего начать', 'Как выбрать маршрут', 'Как вернуться'],
