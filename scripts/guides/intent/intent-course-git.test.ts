@@ -6,6 +6,7 @@ import { copyFile, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'nod
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import test from 'node:test';
+import { decodeHtmlEntities } from '../../../docs/pages/sdlc-development/i18n/core.ts';
 import { guideContent } from '../guide-content.ts';
 
 const createFixture = async (sandbox: string, env: NodeJS.ProcessEnv, csvIntent: string) => {
@@ -61,12 +62,23 @@ const stepUnits = (step: { actions: string[]; advanced?: string | null }): strin
     ...[...(step.advanced ?? '').matchAll(/<li>([^]*?)<\/li>/gu)].map((m) => m[1]!),
   ].map((text) => text.replaceAll('\u00a0', ' '));
 
-/** Runs a command of the lesson; the shell gets a path as `$1`, not as a part of the command. */
+const LINT_PATH = '<абсолютный путь к вашему intent.md>';
+const CLONE_PATH = '<абсолютный путь к рабочей копии аналитика>';
+
+/** Program and arguments of a lesson command. It holds only words and text in double quotes, so no shell is needed. */
+const argvOf = (html: string): string[] => {
+  const command = decodeHtmlEntities(html);
+  const words = [...command.matchAll(/"([^"$`\\]*)"|[^\s"'`$&|;<>()*?~\\]+/gu)];
+  assert.equal(words.map(([word]) => word).join(' '), command, 'a command without shell syntax');
+  return words.map(([word, quoted]) => quoted ?? word);
+};
+
+/** Runs a lesson command as a program with a list of arguments: no shell reads the paths. */
 const runCommand = (
-  command: string,
-  path: string,
+  [program = '', ...args]: string[],
   options: { cwd: string; env: NodeJS.ProcessEnv },
-): string => execFileSync('/bin/sh', ['-c', command, 'sh', path], { ...options, encoding: 'utf8' });
+): string =>
+  execFileSync(program, args, { ...options, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 
 const lintCommandOf = (): string =>
   /<pre><code>(npm run intent:lint [^]*?)<\/code><\/pre>/u.exec(
@@ -91,14 +103,12 @@ await test('published intent commands preserve the CSV intent and the final appr
     const standard = await copyLinter(sandbox);
     let cwd = clone;
     let lintRuns = 0;
-    const lintCommand = lintCommandOf();
+    const lintCommand = argvOf(lintCommandOf());
+    assert.ok(lintCommand.includes(LINT_PATH), 'the lint command names the file to check');
     const runLint = (): void => {
       cwd = standard;
-      const command = lintCommand.replace('&lt;абсолютный путь к вашему intent.md&gt;', () => '$1');
-      assert.match(
-        runCommand(command, resolve(clone, path), { cwd, env }),
-        /intent lint passed \(режим stage1\)/u,
-      );
+      const command = lintCommand.map((word) => (word === LINT_PATH ? resolve(clone, path) : word));
+      assert.match(runCommand(command, { cwd, env }), /intent lint passed \(режим stage1\)/u);
       lintRuns++;
     };
     let finalSha = '';
@@ -124,21 +134,11 @@ await test('published intent commands preserve the CSV intent and the final appr
         const command = /<pre><code>((?:git |cd )[^]*?)<\/code><\/pre>/u.exec(action)?.[1];
         if (!command) continue;
         if (command.startsWith('cd ')) {
-          const restored = runCommand(
-            `${command.replace('&lt;абсолютный путь к рабочей копии аналитика&gt;', () => '$1')} && pwd`,
-            clone,
-            { cwd, env },
-          );
-          cwd = restored.trim();
-          assert.equal(cwd, clone);
+          assert.deepEqual(argvOf(command), ['cd', CLONE_PATH]);
+          cwd = clone;
           continue;
         }
-        const output = execFileSync('/bin/sh', ['-c', command], {
-          cwd,
-          env,
-          encoding: 'utf8',
-          stdio: ['ignore', 'pipe', 'pipe'],
-        });
+        const output = runCommand(argvOf(command), { cwd, env });
         if (command === 'git status --short') assert.equal(output, '');
         if (command === 'git status --short --untracked-files=all')
           assert.equal(output.trim(), `?? ${path}`);
