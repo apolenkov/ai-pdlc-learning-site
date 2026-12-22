@@ -2,7 +2,7 @@ import type { StageMap } from './types.ts';
 
 export const stage = {
   number: '03',
-  title: 'Architecture and Design',
+  title: 'Architecture and design',
   evidence:
     'Decisions, relationship diagrams, selection criteria, and accepted ADRs in the repository.',
   levels: [

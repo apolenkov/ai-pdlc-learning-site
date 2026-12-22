@@ -174,8 +174,6 @@ const read = async (path: string): Promise<string> =>
     throw missing(path, error);
   });
 
-/** A stub on a previous address: forwards to the current page with the #step anchor kept (meta refresh is the fallback without scripts).
- * `removedLabel` marks the address of a page that left the course (retiredPageRedirects): the link names the home it leads to. */
 /** The stubs of removed pages for a menu row: each leads to the home of that build. */
 export const retiredPages = (row: keyof typeof retiredHome): [string, string][] =>
   retiredPageRedirects.map(({ outputPath }) => [
@@ -183,6 +181,8 @@ export const retiredPages = (row: keyof typeof retiredHome): [string, string][] 
     redirectStub(retiredHome[row].target, retiredHome[row].label),
   ]);
 
+/** A stub on a previous address: forwards to the current page with the #step anchor kept (meta refresh is the fallback without scripts).
+ * `removedLabel` marks the address of a page that left the course (retiredPageRedirects): the link names the home it leads to. */
 export const redirectStub = (target: string, removedLabel?: string): string => {
   const title = removedLabel ? 'Section removed' : 'Page moved';
   const body = removedLabel

@@ -45,6 +45,6 @@
   "status: proposed": "סטטוס: מוצע",
   "the page uses the stored limits and works offline, but the limits may become stale between updates; storage and an update job are needed. A is better when there is a connection and fresh limits matter; B is better when working offline is needed and a delay is acceptable. The product owner decides the behavior on failure — it remains an open question.": "העמוד משתמש בגבולות השמורים ועובד ללא חיבור, אך בין עדכונים הגבולות עלולים להתיישן; נדרשים אחסון ומשימת עדכון. א עדיפה כשיש חיבור וחשובה רעננות הגבולות; ב עדיפה כשנדרשת עבודה ללא חיבור ומותר עיכוב. בעל המוצר מחליט כיצד לנהוג בתקלה — זו נשארת שאלה פתוחה.",
   "Development · Architecture and design · AI PDLC Learning": "פיתוח · ארכיטקטורה ותכן · AI PDLC Learning",
-  "“Architecture and Design” is a short lesson after requirements: one architectural decision in design.md and an ADR, two options, criteria, consequences, and a check.": "״ארכיטקטורה ותכן״ — שיעור קצר לאחר הדרישות: החלטה ארכיטקטונית אחת ב‑design.md וב‑ADR, שתי אפשרויות, קריטריונים, השלכות ובדיקה.",
+  "“Architecture and design” is a short lesson after requirements: one architectural decision in design.md and an ADR, two options, criteria, consequences, and a check.": "״ארכיטקטורה ותכן״ — שיעור קצר לאחר הדרישות: החלטה ארכיטקטונית אחת ב‑design.md וב‑ADR, שתי אפשרויות, קריטריונים, השלכות ובדיקה.",
   "Continue “Development workshop” →": "המשיכו ״סדנת פיתוח״ ←"
 }
