@@ -59,9 +59,11 @@ const translateSource = (
   dictionary: TranslationDictionary,
   onUse?: (key: string) => void,
 ): string => {
-  const rewrite = translateScriptRun(phraseLookup(dictionary, onUse), (phrase) =>
-    Object.hasOwn(dictionary, phrase),
-  );
+  const has = (phrase: string): boolean => Object.hasOwn(dictionary, phrase);
+  const rewrite = translateScriptRun(phraseLookup(dictionary, onUse), has, (phrase) => {
+    if (has(phrase)) onUse?.(phrase);
+    return has(phrase) ? dictionary[phrase] : undefined;
+  });
   return extname(path) === '.html'
     ? rewriteHtml(text, rewrite)
     : rewriteScriptText(text, path, rewrite);

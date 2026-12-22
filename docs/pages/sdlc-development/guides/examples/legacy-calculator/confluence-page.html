@@ -39,9 +39,11 @@ th:nth-child(-n+3), td:nth-child(-n+3) { white-space: nowrap; }
 .table-hint { display: none; }
 a { color: var(--course-export-link); text-underline-offset: 3px; }
 a:focus-visible { outline: 3px solid var(--course-export-focus); outline-offset: 4px; }
-.skip-link { position: absolute; left: 20px; top: -60px; padding: 10px 16px; background: var(--course-white); z-index: 1; }
+.skip-link { position: absolute; left: 20px; top: -12rem; padding: 10px 16px; background: var(--course-white); z-index: 1; }
 .skip-link:focus { top: 12px; }
 @media (max-width: 760px) { main { margin: 16px; padding: 24px 18px; } h1 { font-size: 26px; } .page-meta div { grid-template-columns: 1fr; gap: 0; } th, td { padding: 8px; font-size: 13px; } .table-hint { display: block; margin: 0 0 8px; color: var(--course-export-muted); font-size: 13px; } .table-scroll table { min-width: 480px; } }
+/* With enlarged phone text a heading word can be wider than the screen: it takes a hyphen. */
+@media (max-width: 480px) { h1 { font-size: 24px; } h2 { font-size: 20px; } th, td { min-width: 9em; overflow-wrap: break-word; } main > :not(.table-scroll) { overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 14 5 5; } }
 @media print { :root { background: var(--course-white); } main { border: 0; margin: 0; padding: 0; } .export-header, .skip-link { display: none; } }
 }
 </style>

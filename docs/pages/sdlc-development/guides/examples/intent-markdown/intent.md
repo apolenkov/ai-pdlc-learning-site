@@ -22,16 +22,16 @@ The CSV includes **all** report rows even though the user filtered the report to
 Example export file:
 
 ```csv
-Дата;Сумма
+Date;Amount
 01.10.2026;1200
 ```
 
 ```mermaid
 flowchart LR
-  F[Фильтр] --> N{Сколько строк?}
-  N -->|0| D[Кнопка неактивна]
-  N -->|до 10 000| C[Файл CSV]
-  N -->|больше 10 000| S[Сузить фильтр]
+  F[Filter] --> N{How many rows?}
+  N -->|0| D[Button disabled]
+  N -->|up to 10,000| C[CSV file]
+  N -->|more than 10,000| S[Narrow the filter]
 ```
 
 ## Before Approval

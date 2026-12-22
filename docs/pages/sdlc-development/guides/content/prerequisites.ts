@@ -14,11 +14,11 @@ export const prerequisites: GuideContent['prerequisites'] = {
   '2': [
     'Git and a Markdown editor are available. For the main route, the same step 1 “Requirements in Git” working copy is open.',
     'The repository URL and your personal course step 1 branch are kept. The step 2 “Review and agree” branch is created from that branch in the same working copy, without re-cloning or importing.',
-    'Ready to review the latest version: the product owner (approval), the analyst and tech lead (comments); the architect joins when a trigger applies or in a dispute. The reviewing analyst is not the request author: authors do not approve their own requests. The approval rule is described in the preparation module “Why we are changing the process”.',
+    'Ready to review the latest version: the product owner (approval), the analyst and tech lead (comments); the architect joins when a trigger applies or in a dispute. The reviewing analyst is not the request author: authors do not approve their own requests. The approval rule is described in the preparation module “Why change the process”.',
   ],
   '3': [
     'For the main route, the same working copy from course steps 1–2 is open, and its list of changes is empty. A link to the accepted merge request and your personal course step 2 branch are enough. If needed, the organizer provides the exact version.',
-    'Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), and the official OpenSpec CLI are installed; the separate learning sample is used only when starting directly from step 3 “Change in OpenSpec”.',
+    'Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), and the official OpenSpec CLI are installed; the separate learning sample is used only when starting directly from step 3 “Change with OpenSpec”.',
     'The product owner, analyst and tech lead are ready to review the latest version. The architect joins when triggers apply or in a dispute. Implementation is not part of the course step 3 deliverable.',
   ],
   architecture: [
@@ -65,7 +65,7 @@ export const prerequisites: GuideContent['prerequisites'] = {
   ],
   sdd: [
     `You've completed the prep “Markdown, Git, GitLab”, or you already know Git and Markdown.`,
-    `There’s no practice here: you’ll write up a change in step 3 “Change in OpenSpec”, after step ${courseStepLabel('1')} and step ${courseStepLabel('2')}.`,
+    `There’s no practice here: you’ll write up a change in step 3 “Change with OpenSpec”, after step ${courseStepLabel('1')} and step ${courseStepLabel('2')}.`,
   ],
   i1: ['You have read the preparation module “Why We Are Changing the Process”.'],
   i2: [
@@ -75,11 +75,11 @@ export const prerequisites: GuideContent['prerequisites'] = {
   i4: [
     'A completed intent.md with all sections in place.',
     "Node.js 26 LTS and npm are installed: the course sources need version 26 or later. The organizer provides the HTTPS URL of the course source repository and access to it. This is not the site URL, and it is not the practice project from the Git preparation. If you don't have the URL or access, request them before running the linter check.",
-    'In GitLab: open the course source project you were given → Code → Clone with HTTPS, and copy the URL.<br>In the terminal: from your practice projects folder, clone the course into a new folder. Replace the placeholder with the URL you copied:<pre><code>git clone "&lt;HTTPS-адрес от организатора&gt;" course-linter</code></pre>You should see a course-linter folder that contains the standards/sdlc-analysis-standard directory. If course-linter already exists, don\'t overwrite it. The organizer will check that it is the right clone.',
+    'In GitLab: open the course source project you were given → Code → Clone with HTTPS, and copy the URL.<br>In the terminal: from your practice projects folder, clone the course into a new folder. Replace the placeholder with the URL you copied:<pre><code>git clone "&lt;HTTPS address from the organizer&gt;" course-linter</code></pre>You should see a course-linter folder that contains the standards/sdlc-analysis-standard directory. If course-linter already exists, don\'t overwrite it. The organizer will check that it is the right clone.',
     "In the terminal: go to the standard's directory in the course clone:<pre><code>cd course-linter/standards/sdlc-analysis-standard</code></pre>The terminal prompt shows sdlc-analysis-standard. Run the intent:lint command from the first section of this step from here, and give the absolute path to your intent.md, which is in a different working folder.",
   ],
   '3-star': [
-    'The input is one of two: your accepted result of step 3 “Change in OpenSpec” or a verified training kit with a clear origin issued by the organizer.',
+    'The input is one of two: your accepted result of step 3 “Change with OpenSpec” or a verified training kit with a clear origin issued by the organizer.',
     'Saved: the exact planning version from course step 3, the list of main specs, and all open changes with unfinished tasks. Human approval has been obtained or honestly marked as pending.',
     "You have permission to create a task in your team's project and link it to the course training epic.",
     'The organizer published the reviewed requirements base and provided six fields: the issued repository URL (META_REPOSITORY_URL), the issued branch name and base version ID (IMPORT_BASE_BRANCH, IMPORT_BASE_SHA), the original requirements version ID (original PLANNING_SHA), the service version ID (SERVICE_SHA), and a link to the review of the original requirements (REVIEW_REFERENCE).',

@@ -349,12 +349,13 @@ export const KEPT_ON_PAGES: ReadonlySet<string> = new Set([
   ...IDENTIFIERS,
 ]);
 
-/** File name, commit message, command output and merge commit of the Russian practice repository. */
+/** File and branch names, commit messages and command output of the practice: they are the same in the Hebrew edition. */
 export const KEPT_IN_HEBREW: ReadonlySet<string> = new Set([
   'A .gitignore.',
-  'Merge другая-граница',
-  'Первая версия intent',
-  'черновик.txt',
+  'First version of intent',
+  'Merge other-boundary',
+  'draft.txt',
+  'other-boundary',
 ]);
 
 /** Strings of the browser scripts that no reader sees: selectors, keys, events, errors for the developer. */

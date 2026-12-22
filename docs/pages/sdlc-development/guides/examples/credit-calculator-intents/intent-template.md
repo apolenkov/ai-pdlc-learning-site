@@ -1,7 +1,7 @@
 # Short Intent Template for the Analysis Course
 
 Use this template for the analysis course. Save the completed file as
-`intents/clear-calculation-result.md` in your analysis exercises folder. Do not rewrite the accepted Intent from the “Intent and Plan” course. Write success measures as scenarios with an input and expected outcome. Effect measurement, a Change Plan, and risks are included only in the [extended template](../intent-plan/intent-template.md) for the “Intent and Plan” course.
+`intents/clear-calculation-result.md` in your analysis exercises folder. Do not rewrite the accepted Intent from the “Intent and plan” course. Write success measures as scenarios with an input and expected outcome. Effect measurement, a Change Plan, and risks are included only in the [extended template](../intent-plan/intent-template.md) for the “Intent and plan” course.
 
 ```markdown
 # Intent: <outcome the person needs>

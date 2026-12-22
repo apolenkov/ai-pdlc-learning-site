@@ -34,7 +34,7 @@
   "The sole approved source from which new requirements or specifications at a given level originate.": "הנקודה היחידה שאליה מתבססות דרישות או ספציקציות חדשות ברמה הגבוהה.",
   "Shared definitions for terms and abbreviations used in the maps, process materials, and learning path.": "הגדרות אחידות של מונחים וראשי תיבות מהמפות, מהחומרים של התהליך ומהמסלול הלימודי.",
   "Single sign-on across multiple systems with one account.": "כניסה מרכזית למערכות שונות באמצעות חשבון אחד.",
-  "The product development life cycle, from intent through monitoring. Intent and planning is the first stage. Its accepted, versioned Intent record becomes the input to requirements analysis.": "מחזור החיים של המוצר, מהרעיון ועד ההשלמה. השלב \"כוונה ותוכנית\" הוא השלב הראשון: הכוונה שאושרו לאחר בדיקה הופכת לשלב \"ניתוח דרישות\".",
+  "The product development life cycle, from intent through monitoring. Intent and plan is the first stage. Its accepted, versioned Intent record becomes the input to requirements analysis.": "מחזור החיים של המוצר, מהרעיון ועד ההשלמה. השלב \"כוונה ותוכנית\" הוא השלב הראשון: הכוונה שאושרו לאחר בדיקה הופכת לשלב \"ניתוח דרישות\".",
   "Logging": "רישום פעולות.",
   "Blocked": "חסום",
   "An Intent record: one short document for one request, kept in Git alongside the code. It captures the problem in the user's words, a measurable impact with a review date, and the scope.": "תיעוד של כוונה: מסמך קצר אחד לכל בקשה. נמצא ב-Git לצד הקוד; בו מצוין הבעיה של המשתמש, ההשפעה עם מספר ומועד בדיקה, הגבולות.",

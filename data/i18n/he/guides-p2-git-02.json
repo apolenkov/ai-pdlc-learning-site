@@ -19,7 +19,7 @@
   "Main has received the accepted version.": "ה-Main קיבלה את הגרסה שהתקבלה.",
   "Markdown, Git, and GitLab: write intent.md in Markdown, track versions and branches on your computer, then push a branch, open a merge request, review it, make corrections, and accept the shared version.": "Markdown, Git ו-GitLab: intent.md ב-Markdown, היסטוריית גרסאות וענפים במחשב, ולאחר מכן שליחת הענף, Merge Request, סקירה, תיקונים והגרסה המשותפת שאושרה.",
   "A Merge Request (MR) is a request to review the edits between the source branch and the target branch. The MR does not move the changes; Merge does that later. The project defines the target branch and the reviewers; in this example, the target branch is main.": "Merge Request (MR) היא בקשה לבדוק שינויים בין ענף המקור לענף היעד. MR אינו מעביר את השינויים; פעולת Merge עושה זאת מאוחר יותר. הפרויקט קובע את ענף היעד ואת הבודקים. בדוגמה זו ענף היעד הוא main.",
-  "Merge другая-граница": "Merge другая-граница",
+  "Merge other-boundary": "Merge other-boundary",
   "Merge on your computer": "Merge במחשב",
   "Merge updated the target branch in GitLab, but the copy on your computer may still be out of date. Pull brings changes from the linked GitLab branch into the branch on your computer.": "הגרסה Merge עדכנה את הענף המטרה ב-GitLab, אך הגרסה במחשב שלכם עשויה להישאר ישנה. הגרסה Pull מקבלת את השינויים מהענף המקושר GitLab לענף במחשב.",
   "Merge after MR": "Merge, אחרי MR",

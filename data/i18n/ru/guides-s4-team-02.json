@@ -72,5 +72,6 @@
   "Works in:": "Где работает:",
   "Jira; the meta-repository (": "Jira; метарепозиторий (",
   "); the merge request tab": "); вкладка запроса",
-  "In review:": "В ревью:"
+  "In review:": "В ревью:",
+  "openspec/changes/<name>": "openspec/changes/<имя>"
 }

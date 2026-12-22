@@ -44,6 +44,7 @@ const runtimeAssets = [
   ...LEARNING_ENHANCEMENT_PARTS.map((part) => `guides/learning-enhancements/${part}`),
   'tokens-base.css',
   'site-nav-frame.css',
+  'site-nav-phone.css',
   'site-nav.css',
   'next-step.css',
 ] as const;

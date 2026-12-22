@@ -20,7 +20,7 @@ export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
   release: [
     [
       'release.md',
-      'a release record in the change folder: version and full SHA, environment, checks before and after release, return condition, and a tested way back',
+      'a release record in the change folder: version and full SHA, environment, checks before and after release, rollback condition, and a tested way to roll back',
     ],
     [
       'SemVer',
@@ -28,7 +28,7 @@ export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
     ],
     [
       'annotated tag',
-      'a Git tag with author, date, and message; according to Git documentation such tags are meant for release',
+      'a Git tag with author, date, and message; according to Git documentation such tags are meant for releases',
     ],
   ],
   testing: [
@@ -68,7 +68,7 @@ export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
   ],
   '4-team': [
     [
-      'Meta-repository',
+      'Metarepository',
       'the product repository with context, Intents and links to service code; requirements are in Store (in the course example they are together)',
     ],
     [
@@ -117,7 +117,7 @@ export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
       "the team's lead developer: checks feasibility and merges the MR/PR after approval",
     ],
     [
-      'Meta-repository',
+      'Metarepository',
       "the product's shared repository: context, Intents, rules for the model, and links to services. In the course example, it also holds the requirements (openspec/); in the production model, requirements are kept in a separate Store",
     ],
     [
@@ -126,7 +126,7 @@ export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
     ],
     [
       'Intent (intent.md)',
-      'what is needed and why: Problem, Outcome, Boundaries, Success Measures, and Open Questions; in the course on Intent and planning, this file is called the Intent record',
+      'what is needed and why: Problem, Outcome, Boundaries, Success Measures, and Open Questions; in the course on Intent and plan, this file is called the Intent record',
     ],
     ['Analysis', 'clarifying the request and the expected outcome'],
     ['Review', 'peer review of the requirements before acceptance'],
@@ -158,7 +158,7 @@ export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
   i1: [
     [
       'intent.md',
-      'intent record: one short document per request; the analysis course calls this file the concept',
+      'intent record: one short document per request; the analysis course calls this file the Intent',
     ],
     ['Metric', 'the number that shows the impact'],
     ['“Before” value', 'the number today'],
@@ -250,7 +250,7 @@ export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
       'Analysis standard',
       'a set of rules: where to store knowledge, who reviews it and how the process builds up',
     ],
-    ['Meta-repository', 'a shared product repository with links to services'],
+    ['Metarepository', 'a shared product repository with links to services'],
     ['SDD', 'Specification-Driven Development: a testable requirement first, then implementation'],
     ['OpenSpec', 'a format for storing requirements and changes'],
     ['Change', 'a separate folder with the proposal, the requirements delta and the plan'],

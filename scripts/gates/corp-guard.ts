@@ -4,6 +4,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { isArchive } from './archive-signature.ts';
 import { matchPythonRegexes, validatePythonRegexes, type PythonRegexRule } from './python-regex.ts';
 
 const ZERO = '0'.repeat(40);
@@ -16,6 +17,8 @@ const RUNS: Array<[RegExp, TextEncoding]> = [
   [new RegExp(String.raw`(?:[\t\x20-\x7e]\x00|[\x00-\x5f]\x04){4,}`, 'gu'), 'utf-16le'],
   [new RegExp(String.raw`(?:\x00[\t\x20-\x7e]|\x04[\x00-\x5f]){4,}`, 'gu'), 'utf-16be'],
 ];
+const ARCHIVE =
+  'archive or Office file, its text is not checked; read it and add its blob id to guard-allow.tsv';
 const LITERAL_RUN = /(['"`])[^'"`\n]{0,80}\1(?:\s*[,+]\s*(['"`])[^'"`\n]{0,80}\2)+/gu;
 const LITERAL = /(['"`])([^'"`\n]{0,80})\1/gu;
 
@@ -181,7 +184,7 @@ class Guard {
   checkByteBatch(entries: readonly { bytes: Buffer; where: string }[]): void {
     const texts: string[] = [];
     const redactIndexes: number[] = [];
-    const ranges: Array<{ start: number; end: number; context: number }> = [];
+    const ranges: Array<{ start: number; end: number; context: number; archive: boolean }> = [];
     for (const { bytes, where } of entries) {
       const views = textViews(bytes);
       const start = texts.length;
@@ -189,13 +192,14 @@ class Guard {
       const context = texts.length;
       texts.push(where);
       redactIndexes.push(context);
-      ranges.push({ start, end: context, context });
+      ranges.push({ start, end: context, context, archive: isArchive(bytes) });
     }
     if (texts.length === 0) return;
     const matches = matchPythonRegexes(this.rules, texts, redactIndexes);
-    for (const { start, end, context } of ranges) {
+    for (const { start, end, context, archive } of ranges) {
       const redactedContext = matches[context];
       if (!redactedContext) throw new Error('corp-guard: invalid Python regex adapter response');
+      if (archive) this.findings.add(`${ARCHIVE}: ${redactedContext.redacted}`);
       for (let index = start; index < end; index++) {
         const match = matches[index];
         if (!match) throw new Error('corp-guard: invalid Python regex adapter response');

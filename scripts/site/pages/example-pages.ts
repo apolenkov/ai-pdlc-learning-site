@@ -17,26 +17,26 @@ export const EXAMPLE_CAPTIONS: Readonly<Record<string, string>> = {
   'examples/credit-calculator-intents/README.md':
     'Learning materials for the fictional credit calculator, including requests, templates, and examples.',
   'examples/credit-calculator-intents/intent-2-credit-limit.md':
-    'A second independent request for step 5, “Product Context,” of the analysis course.',
+    'A second independent request for step 5, “Product context,” of the analysis course.',
   'examples/credit-calculator-intents/intent-template.md':
     'A short Intent template for the analysis course.',
   'examples/credit-calculator-intents/intents/clear-calculation-result.md':
     'An analysis course example refined over steps 1–3.',
   'examples/credit-calculator-intents/request-and-answers.md':
-    'The source request and initiator answers for the “Intent and Plan” and analysis courses.',
+    'The source request and initiator answers for the “Intent and plan” and analysis courses.',
   'examples/intent-markdown/intent.md':
     'A sample intent.md file for the “Markdown, Git, and GitLab” preparation.',
   'examples/intent-plan/intent-template.md':
-    'The Intent template for the “Intent and Plan” course.',
+    'The Intent template for the “Intent and plan” course.',
   'examples/intent-plan/strong-intent.md':
-    'A strong Intent example for the “Intent and Plan” course.',
+    'A strong Intent example for the “Intent and plan” course.',
   'examples/intent-plan/weak-complete-intent.md':
-    'A complete but weak Intent example for step 4, “Review and Approval.”',
+    'A complete but weak Intent example for step 4, “Review and approval.”',
   'examples/intent-plan/weak-intent.md': 'A weak Intent example that shows what to avoid.',
   'examples/legacy-calculator/observed-2026.md':
     'An analyst’s observations from testing the existing calculator screen.',
   'examples/legacy-calculator/baseline-current-state.md':
-    'A worked resolution of the six discrepancies and a preview of the main specification for step 6b, “Describing an Existing Product.”',
+    'A worked resolution of the six discrepancies and a preview of the main specification for step 6b, “Documenting an existing product.”',
 };
 
 /** Hebrew has its own texts here because its example files are written in Hebrew, not translated. */

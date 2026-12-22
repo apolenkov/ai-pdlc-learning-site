@@ -32,6 +32,7 @@ jobs:
           # Step 1: the checker lives in .github/scripts. Its pins name the commits of the example
           # branches, which stay in the archived repository (stages/README.md), so they are fetched first.
           - stage: stage-1
+            min-tests: 23
             node-version-file: stages/stage-1/.github/scripts/.node-version
             example-branches: https://github.com/apolenkov/ai-pdlc-learning-stage-1
             lychee: true
@@ -42,11 +43,13 @@ jobs:
               npm run check --prefix .github/scripts
               "$RUNNER_TEMP/lychee" --offline --config lychee.toml .
           - stage: stage-2
+            min-tests: 30
             node-version-file: .nvmrc
             commands: |
               npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
               npm run check --prefix scripts
           - stage: stage-3
+            min-tests: 51
             node-version-file: stages/stage-3/.nvmrc
             lychee: true
             commands: |
@@ -55,6 +58,7 @@ jobs:
               npm run test:e2e
               "$RUNNER_TEMP/lychee" --offline --config lychee.toml --root-dir "$PWD" .
           - stage: stage-4-code
+            min-tests: 48
             node-version-file: stages/stage-4-code/.nvmrc
             lychee: true
             commands: |
@@ -64,6 +68,7 @@ jobs:
               npm run test:e2e
               "$RUNNER_TEMP/lychee" --offline --config lychee.toml .
           - stage: stage-4-requirements
+            min-tests: 92
             node-version-file: stages/stage-4-requirements/.nvmrc
             commands: |
               npm ci
@@ -71,6 +76,7 @@ jobs:
           # check-example.ts compares main with the example branch of the archived repository, so only
           # the folder's own checks (types, lint, format, unit tests, standard hash) run here.
           - stage: git-markdown-intent
+            min-tests: 23
             node-version-file: stages/git-markdown-intent/.node-version
             lychee: true
             commands: |
@@ -103,6 +109,12 @@ jobs:
       - name: Checks of the folder
         env:
           COMMANDS: ${{ matrix.commands }}
+          # Every node --test run of the folder fails on a skip, a todo or fewer tests than min-tests.
+          NODE_OPTIONS: >-
+            --test-reporter=spec --test-reporter-destination=stdout
+            --test-reporter=file://${{ github.workspace }}/scripts/gates/test-run-reporter.ts
+            --test-reporter-destination=stderr
+          TEST_MIN_EXECUTED: ${{ matrix.min-tests }}
         run: |
           set -eo pipefail
           while IFS= read -r command; do

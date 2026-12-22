@@ -84,6 +84,7 @@ const SHARED_FILES = [
   'analytics-process-sdd.css',
   'tokens-base.css',
   'site-nav-frame.css',
+  'site-nav-phone.css',
   'site-nav.css',
   'next-step.css',
   'atmosphere.css',

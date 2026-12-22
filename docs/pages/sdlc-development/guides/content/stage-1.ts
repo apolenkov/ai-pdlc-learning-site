@@ -16,7 +16,7 @@ export const stage: LearnerGuide = {
   title: courseNames.guides['1'].title,
   rationale:
     '<p>Problem: requirements lived in Word documents, on Confluence pages, and in task attachments. Confluence has history and version comparison; the difficulty is linking the accepted version of the requirements to specific code and tests and keeping that link current; the course gets to this in steps 5 “Product context” and 7 “Development workshop”. Goal: start with a single specification.md file in your own Git branch. Markdown is plain text that both people and models can read; Git stores versions and shows what changed and why.</p>',
-  summary: `Before this: the preparation “${courseNames.guides.metarepo.short}”. Input: Intent 1 from the preparation “Why we change the process”. In one manual pass, you will refine the error rule and scenario, see a good Spec, and compare your file with it. Save the result for step 2 “Review and agree”.`,
+  summary: `Before this: the preparation “${courseNames.guides.metarepo.short}”. Input: Intent 1 from the preparation “Why change the process”. In one manual pass, you will refine the error rule and scenario, see a good Spec, and compare your file with it. Save the result for step 2 “Review and agree”.`,
   tools: ['Git', 'VS Code', 'Jira'],
   roles: [
     "The analyst turns the product owner's Intent into testable requirements using the training template.",

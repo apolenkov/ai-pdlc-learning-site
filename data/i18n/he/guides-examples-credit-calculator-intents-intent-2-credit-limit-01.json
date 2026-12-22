@@ -4,7 +4,7 @@
   "Are the minimum and maximum amounts included in the allowed range?": "האם הסכומים המינימלי והמקסימלי כלולים בטווח המותר?",
   "Decision owner: Product owner of “Credit Calculator.”": "האחראי להחלטה: הבעלים של המוצר \"מחשבון אשראי\".",
   "Date: 2026-05-19 (fictional).": "תאריך: 19.05.2026 (שם בדוי)",
-  "A second independent request for step 5, “Product Context,” of the analysis course.": "מטרת הקורס 2: הכניסה של המודול 5 \"ניתוח תוכן המוצר\".",
+  "A second independent request for step 5, “Product context,” of the analysis course.": "מטרת הקורס 2: הכניסה של המודול 5 \"ניתוח תוכן המוצר\".",
   "Change Intent: Amount Limit from the Bank System": "כוונת השינוי: תקרת הסכום ממערכת הבנק",
   "Change Intent: Amount Limit from the Bank System · Example · AI PDLC Learning": "כוונת השינוי: תקרת הסכום ממערכת הבנק · דוגמה · AI PDLC Learning",
   "Initiator: Credit department representative.": "היוזם: נציג מחלקת האשראי.",
@@ -20,7 +20,7 @@
   "Download .md (intent-2-credit-limit.md)": "להוריד את הקובץ .md (intent-2-credit-limit.md)",
   "Download intent-2-credit-limit.md": "להוריד את הקובץ intent-2-credit-limit.md",
   "Status: Draft (learning example).": "מצב: טיוטה (דוגמה לימודית).",
-  "Learning example. All people and dates are fictional. A second, independent request for the same calculator. This is the input for step 5, “Product Context,” of the analysis course. The": "דוגמה לימודית, כל השמות והתאריכים הם בדויים. בקשה עצמאית נוספת לאותו מחשבון: כניסה לשלב 5 \"הקשר של המוצר\" של קורס הניתוח. המסמך הזה מצביע על התיקייה של השינויים.",
+  "Learning example. All people and dates are fictional. A second, independent request for the same calculator. This is the input for step 5, “Product context,” of the analysis course. The": "דוגמה לימודית, כל השמות והתאריכים הם בדויים. בקשה עצמאית נוספת לאותו מחשבון: כניסה לשלב 5 \"הקשר של המוצר\" של קורס הניתוח. המסמך הזה מצביע על התיקייה של השינויים.",
   "The bank system’s limit changes: after an agreed refresh, the calculator applies the new value without changing the formula.": "הגבול במערכת הבנק שונה: לאחר עדכון, המחשב מיישם את הערך החדש מבלי לשנות את הנוסחה.",
   "change folder refers to this document.": "."
 }

@@ -44,5 +44,9 @@
   "How to do a review in GitLab": "Как проводить ревью в GitLab",
   "Part of Merge Request !1 in the GitLab practice project. Under the title “Add export limit” are the branches limit-rows into main, the Overview, Commits 2, and Changes 1 tabs, the Approve block, the Ready to merge status with the Merge button, and commit e80077f2 in the discussion. The author's name in the screenshot has been replaced with “Student”.": "Фрагмент Merge Request !1 в учебном проекте GitLab: под заголовком «Добавить предел выгрузки» — ветки limit-rows into main, вкладки Overview, Commits 2 и Changes 1, блок Approve, статус Ready to merge с кнопкой Merge и в обсуждении коммит e80077f2. Имя автора на снимке заменено на «Ученик».",
   "This practice request comes from a different example. Your request will have the branch intent/clear-result. Under the title you can see the branch pair. Below it is Approve, with Merge as a separate button. The discussion shows the commit hash (e80077f2), and that hash is the revision. In the practice project, approval is optional. In your project, the product owner's approval is required.": "Учебный запрос из другого примера: у вашего запроса будет ветка intent/clear-result. Под заголовком видна пара веток, ниже — Approve, отдельно от него Merge, в обсуждении — хеш коммита (e80077f2): это и есть ревизия. В учебном проекте одобрение необязательно; в вашем одобрение владельца продукта нужно.",
-  "Handoff to analysis and life after approval": "Передача в анализ и жизнь после одобрения"
+  "Handoff to analysis and life after approval": "Передача в анализ и жизнь после одобрения",
+  "cd \"<absolute path to the analyst working copy>\"": "cd \"<абсолютный путь к рабочей копии аналитика>\"",
+  "git commit -m \"Prepare intent for approval\"": "git commit -m \"Подготовить намерение к одобрению\"",
+  "npm run intent:lint -- \"<absolute path to your intent.md>\" --mode stage1": "npm run intent:lint -- \"<абсолютный путь к вашему intent.md>\" --mode stage1",
+  "git commit -m \"Add boundaries and plan\"": "git commit -m \"Добавить границы и план\""
 }

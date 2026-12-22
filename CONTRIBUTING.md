@@ -23,6 +23,8 @@ steps are in the [README](README.md#как-внести-правку).
    The `lefthook` hooks check lint, format and types when you commit, the message with commitlint, and run the tests
    before a push; do not bypass them.
    The `corp-guard` hook compares changes with the maintainer's stop list, which is not in the repository.
+   It cannot read archives and Office files, so it stops a new one until the maintainer has read it and added its
+   blob id to `~/.config/customdev-learning/guard-allow.tsv`.
    The pre-push source check also reads the maintainer's private internal-name fingerprints
    (`~/.config/customdev-learning/internal-names.sha256`, or the file named in `CORP_GUARD_FINGERPRINTS`).
    Without them, set `export CORP_GUARD_STOPLIST=none`: the hook says it was skipped, the site check says

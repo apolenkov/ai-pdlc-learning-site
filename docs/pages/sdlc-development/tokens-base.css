@@ -2,6 +2,7 @@
    are, so the place of a rule comes from this list and not from file names or link order. */
 @layer
   tokens,
+  base,
   maturity-map,
   landing,
   guide,
@@ -107,7 +108,7 @@
   --course-poster-paper: #f3f7f2;
   --course-shadow-frame: 0 10px 32px rgb(31 45 42 / .08);
   --course-shadow-card: 0 10px 24px rgb(31 45 42 / .08);
-  /* Подпись: свёрнутая светлее, раскрытая — прежняя (CC BY). */
+  /* The caption: lighter when closed, unchanged when open (CC BY). */
   --course-credit-ink: #b0b0b0;
   --course-credit-ink-open: #9a9a9a;
   /* Values the sections used as literals; moved here unchanged. */

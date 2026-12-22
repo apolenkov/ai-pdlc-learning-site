@@ -7,7 +7,7 @@ export const steps: LearnerStep[] = [
     actions: [
       'In the diagram, find the three levels and the course step for each: 1, 2, 3.',
       'Read how the model helps: “With a model” blocks sit inside course steps 1–3 and are optional; people give approval. Course step 5 is done only with a model.',
-      "Write down your route: prep “Why we're changing the process” → prep “Markdown, Git, GitLab” → prep “SDD and OpenSpec” → prep “Meta-repository” → course step 1 → course step 2 → course step 3 → course step 4 → course step 5 → (step 6 branches: course step 6a | course step 6b) → course step 7.",
+      'Write down your route: prep “Why change the process” → prep “Markdown, Git, GitLab” → prep “SDD and OpenSpec” → prep “Metarepository” → course step 1 → course step 2 → course step 3 → course step 4 → course step 5 → (step 6 branches: course step 6a | course step 6b) → course step 7.',
     ],
     why: "The levels build up: the second inherits the first, and the third inherits the first two. They change how manageable the process is, not the goal of analysis. Completing the course doesn't certify the maturity of a real product.",
     result:

@@ -33,62 +33,20 @@ const ALL_LANGUAGES: Lines = {
   'guides/metarepository.css': 1,
   'harness-levels.css': 1,
 };
-/** Documents that quote the Russian practice repository: file text, branch names and commit messages. */
-const QUOTED_DOCUMENTS: Lines = {
-  'guides/examples/intent-markdown/intent.md': 5,
-  'guides/examples/legacy-calculator/baseline-current-state.md': 154,
-  'guides/metarepository.md': 3,
-  'guides/metarepository/00-sources.md': 18,
-  'guides/metarepository/01-steps.md': 2,
-};
-/** Commands, commit messages, placeholders and file listings of the Russian practice repository. */
+/** Addresses of headings in the Russian practice repository and its files, which its own check reads word for word. */
 const PRACTICE_CODE: Lines = {
-  'corporate-resources/01-corporate-cards.html': 1,
-  'guides/content/prerequisites.ts': 1,
   'guides/content/stage-0-step-process.ts': 1,
-  'guides/content/stage-0a-documents.ts': 5,
-  'guides/content/stage-0a-gitlab-entry-step-push.ts': 2,
-  'guides/content/stage-0a-gitlab-entry-step-working-copy.ts': 7,
-  'guides/content/stage-0a-gitlab-pull.ts': 2,
-  'guides/content/stage-0a-gitlab-review-feedback-merge.ts': 1,
-  'guides/content/stage-0a-local-branches.ts': 8,
-  'guides/content/stage-0a-local-commits.ts': 7,
-  'guides/content/stage-0a-local-git.ts': 6,
-  'guides/content/stage-0a.ts': 1,
-  'guides/content/stage-1-step-publish.ts': 1,
   'guides/content/stage-2-draft-step-check.ts': 1,
-  'guides/content/stage-2-entry.ts': 1,
-  'guides/content/stage-2-review.ts': 2,
-  'guides/content/stage-3-change-step-folder.ts': 1,
   'guides/content/stage-3-change-step-transfer.ts': 1,
   'guides/content/stage-3-preparation-step-rules.ts': 1,
-  'guides/content/stage-3-review-step-commit.ts': 2,
-  'guides/content/stage-3-review-step-handoff.ts': 1,
-  'guides/content/stage-3-star-review-step-handoff-actions.ts': 1,
-  'guides/content/stage-3-star-review-step-handoff-advanced.ts': 1,
-  'guides/content/stage-4-legacy-step-components.ts': 3,
-  'guides/content/stage-4-legacy-step-draft.ts': 1,
-  'guides/content/stage-4-legacy-step-review.ts': 1,
-  'guides/content/stage-4-new-step-review.ts': 1,
-  'guides/content/stage-4-team-step-repositories.ts': 1,
-  'guides/content/stage-4-team-step-setup.ts': 1,
-  'guides/content/stage-4-team-step-team-day.ts': 1,
-  'guides/content/stage-delivery-step-entry.ts': 1,
   'guides/content/stage-delivery-step-preparation.ts': 1,
-  'guides/content/stage-i4-acceptance.ts': 2,
-  'guides/content/stage-i4.ts': 2,
-  'guides/content/stage-release.ts': 1,
   'guides/content/stage-sdd-steps-factory.ts': 1,
-  'guides/renderer/handoff.ts': 2,
-  'guides/renderer/levels0.ts': 1,
-  'guides/renderer/levels0a.ts': 11,
 };
 
 const EXCEPTIONS: Lines = {
   ...ROUTE_CODES,
   ...FILMS,
   ...ALL_LANGUAGES,
-  ...QUOTED_DOCUMENTS,
   ...PRACTICE_CODE,
 };
 

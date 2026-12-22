@@ -1,6 +1,6 @@
 # Complete but Weak Intent: a “Clear” Button
 
-The structure is complete and the linter accepts it (the check command is in [step 4 of the “Review and Approval” course](../../i4-accept.html)), but a reviewer returns the document to the Product owner:
+The structure is complete and the linter accepts it (the check command is in [step 4 of the “Review and approval” course](../../i4-accept.html)), but a reviewer returns the document to the Product owner:
 
 - The “Problem” section already states a solution. It does not include the user’s words or explain what gets in the way.
 - The effect cannot be measured: the metric has no number, the target has no due date, and the measurement method has no source.

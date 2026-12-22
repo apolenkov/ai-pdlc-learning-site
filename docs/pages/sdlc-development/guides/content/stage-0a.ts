@@ -19,7 +19,7 @@ export const stage: LearnerGuide = {
   check: [
     'The intent.md preview shows the heading, sections, the list of boundaries and the task link.',
     'After the computer steps, main says the export button is disabled when the result is empty; the first text is available in the history.',
-    'After steps 1–7, the history contains four Commit entries; черновик.txt exists on the computer outside Git.',
+    'After steps 1–7, the history contains four Commit entries; draft.txt exists on the computer outside Git.',
     'After the shared part, the same MR is merged and main on your computer contains the 10,000-row limit item. If you skipped the GitLab part, check off only the result of the computer steps.',
   ],
   next: 'sdd',

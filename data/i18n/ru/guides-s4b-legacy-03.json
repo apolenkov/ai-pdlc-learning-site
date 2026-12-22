@@ -51,5 +51,6 @@
   "Compare the documents with the observed behavior.": "Сопоставить документы с наблюдаемым поведением.",
   "Resolve the discrepancies between sources.": "Разобрать расхождения по источникам.",
   "Agree on the description of the current state.": "Согласовать описание текущего состояния.",
-  "Before improving an existing product, compare the documents with its observed behavior. Give the team an agreed description and the remaining discrepancies; in step {0}, you can use it to prepare a specific change.": "Перед доработкой действующего продукта сопоставьте документы и наблюдаемое поведение. Передайте команде согласованное описание и оставшиеся расхождения; из него на шаге {0} сможете подготовить конкретное изменение."
+  "Before improving an existing product, compare the documents with its observed behavior. Give the team an agreed description and the remaining discrepancies; in step {0}, you can use it to prepare a specific change.": "Перед доработкой действующего продукта сопоставьте документы и наблюдаемое поведение. Передайте команде согласованное описание и оставшиеся расхождения; из него на шаге {0} сможете подготовить конкретное изменение.",
+  "baseline-current-state/specs/<component>/spec.md": "baseline-current-state/specs/<компонент>/spec.md"
 }

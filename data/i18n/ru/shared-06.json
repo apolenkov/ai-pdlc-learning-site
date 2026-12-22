@@ -1,16 +1,16 @@
 {
   "In VS Code: make sure Source Control is empty. In the terminal:": "В VS Code: проверьте, что Source Control пуст. В терминале:",
   "On branch main and working tree clean; otherwise, save your work and check your steps with the organizer.": "On branch main и working tree clean; иначе сохраните работу и сверьте действия с организатором.",
-  "In VS Code: Git: Merge Branch → другая-граница; to guarantee a fast-forward, use the command. In the terminal:": "В VS Code: Git: Merge Branch → другая-граница; для гарантированной перемотки используйте команду. В терминале:",
+  "In VS Code: Git: Merge Branch → other-boundary; to guarantee a fast-forward, use the command. In the terminal:": "В VS Code: Git: Merge Branch → другая-граница; для гарантированной перемотки используйте команду. В терминале:",
   "Fast-forward; if the branches have diverged, the command stops without merging.": "Fast-forward; при расхождении веток команда остановится без слияния.",
-  "Four commits; main and другая-граница are on the same version.": "Четыре записи; main и другая-граница на одной версии.",
+  "Four commits; main and other-boundary are on the same version.": "Четыре записи; main и другая-граница на одной версии.",
   "Where: GitLab → Clone; agree with your team on whether to use the HTTPS or SSH URL.": "Где: GitLab → Clone; адрес HTTPS или SSH согласуйте с командой.",
   "In VS Code: Command Palette → Git: Clone → URL → folder.": "В VS Code: палитра команд → Git: Clone → адрес → папка.",
   "git remote -v shows two origin lines with this address.": "git remote -v покажет две строки origin с этим адресом.",
   "Choose only one path from the main exercise. Replace “PROJECT URL” with the URL of the approved practice project.": "Выберите только один путь из основного упражнения. «АДРЕС» замените адресом разрешённого учебного проекта.",
-  "Your own с-git folder and an empty project": "Своя папка с-git и пустой проект",
+  "Your own with-git folder and an empty project": "Своя папка с-git и пустой проект",
   "In GitLab: create an empty project without a README.": "В GitLab: создайте пустой проект без README.",
-  "Save the project URL in the “с-git” folder. In the terminal:": "Запомните адрес проекта в папке с-git. В терминале:",
+  "Save the project URL in the “with-git” folder. In the terminal:": "Запомните адрес проекта в папке с-git. В терминале:",
   "origin points to your project.": "origin указывает на ваш проект.",
   "In VS Code: Publish Branch. In the terminal:": "В VS Code: Publish Branch. В терминале:",
   "Four history entries have appeared in GitLab.": "В GitLab появились четыре записи истории.",
@@ -60,7 +60,7 @@
   "Main has received the accepted version.": "Main получила принятую версию.",
   "The accepted main is now on your computer; the fork itself does not change.": "Принятая main получена на компьютер; сам форк не меняется.",
   "The history contains the accepted change; intent.md contains the suggestion to narrow the filter.": "В истории принятая правка, в intent.md — предложение сузить фильтр.",
-  "Input and output: the input to step 1 “Requirements in Git” is your Intent from the “Why we change the process” preparation (or one written from a request); the output is the Intent with its source and a personal issue where you will later add a link to the result.": "Вход и выход: вход шага 1 «Требования в Git» — ваш замысел из подготовки «Зачем меняем процесс» (или составленный по обращению), выход шага — замысел с источником и личная задача, куда вы позже положите ссылку на результат.",
+  "Input and output: the input to step 1 “Requirements in Git” is your Intent from the “Why change the process” preparation (or one written from a request); the output is the Intent with its source and a personal issue where you will later add a link to the result.": "Вход и выход: вход шага 1 «Требования в Git» — ваш замысел из подготовки «Зачем меняем процесс» (или составленный по обращению), выход шага — замысел с источником и личная задача, куда вы позже положите ссылку на результат.",
   "Example: the Intent “the customer understands why the calculation failed” and the task “Clarify the credit calculator result behavior on error”.": "Пример: замысел «клиент понимает, почему расчёт не выполнен» и задача «Уточнить поведение результата кредитного калькулятора при ошибке».",
   "Where: in Jira, first find the issue assigned to you in your team's project. The form": "Где: в Jira сначала найдите выданную вам задачу проекта вашей команды. Форма",
   "(type Task, fields Summary, Priority) is needed only if you have no issue yet.": "(тип Task, поля Summary, Priority) нужна, только если задачи нет.",
@@ -83,5 +83,6 @@
   "working copy": "рабочая копия",
   "branch": "ветка",
   "Working copy: a clone of your fork; the work happens in a personal branch": "Рабочая копия — клон вашего форка, работа — в личной ветке",
-  "; the commands are in “Advanced option” below.": "; команды — в «Продвинутом варианте» ниже."
+  "; the commands are in “Advanced option” below.": "; команды — в «Продвинутом варианте» ниже.",
+  "git config user.name \"Practice Author\"": "git config user.name \"Учебный автор\""
 }

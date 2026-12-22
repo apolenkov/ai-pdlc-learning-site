@@ -56,10 +56,10 @@
   "The calculation, input validation and screen have different requirements. Component names are the same in the change and in the future main spec; the team chooses the breakdown.": "החישוב, בדיקת הקלט והמסך דורשים דרישות שונות. שמות של רכיבים זהים הן בשינוי והן בספציקציה העיקרית העתידית; הבחירה נעשית על ידי המשתמש.",
   "Together with the facilitator, confirm that archiving the baseline created": "ודאו עם המנהל שהגרסה המקורית (baseline) הועברה לארכיב.",
   "Make sure the discrepancies and source references are recorded in": "ודאו שהסטייה וההפניות למקורות רשומות ב-",
-  "FR-2: 1,000,000 ₽, 12%, 36 months": "דרישה ФТ-2: 1 000 000 ₽, ריבית של 12%, 36 חודשים",
-  "FR-5: a whole number from 12 to 240 months": "דרישה ФТ-5: מספר שלם בין 12 ל־240 חודשים",
-  "FR-6: no calculation is performed, the result is cleared, a message is shown": "דרישה ФТ-6: החישוב אינו מתבצע, התוצאה נמחקת ומוצגת הודעה",
-  "FR-7: the minimum and maximum amounts are not restricted": "דרישה ФТ-7: אין מגבלת מינימום או מקסימום לסכום",
+  "FR-2: 1,000,000 ₽, 12%, 36 months": "דרישה FR-2: 1 000 000 ₽, ריבית של 12%, 36 חודשים",
+  "FR-5: a whole number from 12 to 240 months": "דרישה FR-5: מספר שלם בין 12 ל־240 חודשים",
+  "FR-6: no calculation is performed, the result is cleared, a message is shown": "דרישה FR-6: החישוב אינו מתבצע, התוצאה נמחקת ומוצגת הודעה",
+  "FR-7: the minimum and maximum amounts are not restricted": "דרישה FR-7: אין מגבלת מינימום או מקסימום לסכום",
   "Current state draft · model prompt": "גרסה ראשונית של המצב · בקשת למודל",
   "Step 6b · Documenting an existing product · AI PDLC Learning": "צעד 6ב · תיעוד מוצר קיים · AI PDLC Learning"
 }
