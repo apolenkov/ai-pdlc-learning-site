@@ -36,7 +36,6 @@
           e.setAttribute("data-layout-allow-overlap", "");
           e.setAttribute("data-layout-allow-occlusion", "");
         });
-        const brand = el("p-brand"); brand.innerHTML = "<i></i>Custom Dev";
         const sk = el("p-sketch"); sk.innerHTML = (window.SKETCHES || {})["ch-computer"] || ""; if (!sk.innerHTML) throw new Error("scene-poster: нет скетча ch-computer");
         /* статичная карточка с первого кадра; затем плавное растворение в тёмную сцену */
         const all = [...S.root.children];

@@ -54,7 +54,7 @@ window.People = (function () {
   const robotIcon = (px) => { const c = css("--k-ok") || "#3ccf91"; return `<svg class="pp-robot" width="${px || 40}" height="${px || 40}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3.5"/><path d="M3 9.5h18"/><path d="M7.5 13l3 2.5-3 2.5M13 18h4"/></svg>`; };
 
   /* Титульная карточка на светлом фоне в палитре сайта — один стиль с build-poster.ts (feat/no-subs): бумага, панель-рамка, кикер, янтарная черта,
-     название, справа зарисовка тёмными штрихами, внизу «● Custom Dev». Она же первый кадр ролика и постер плеера (кадр 0 готового mp4).
+     название, справа зарисовка тёмными штрихами, внизу «● AI PDLC Learning». Она же первый кадр ролика и постер плеера (кадр 0 готового mp4).
      Статична с t=0, держится o.until (1,9 с), затем o.fade (0,7 с) растворяется в тёмную сцену; оверлей, время не добавляет.
      o: kicker, title (html), lead (необязательно), sketch {name,x,y,w} — рисуется целиком, без анимации штрихов. */
   const PAPER = { bg: "#f4f1e8", surface: "#fffdf8", ink: "#1f2d2a", muted: "#5f6863", line: "#d6d0c4", green: "#216650", amber: "#965b0d", blue: "#3f6f88" };
@@ -76,7 +76,7 @@ window.People = (function () {
     }
     const d = document.createElement("div"); d.className = "pp-poster"; d.setAttribute("data-layout-allow-overlap", ""); // карточка намеренно лежит поверх тёмной сцены
     d.innerHTML = `<div class="pp-grid"></div><div class="pp-frame"></div><div class="pp-kicker">${o.kicker}</div><div class="pp-rule"></div><div class="pp-title">${o.title}</div>` +
-      (o.lead ? `<div class="pp-lead">${o.lead}</div>` : "") + `<div class="pp-brand"><i></i>Custom Dev</div>`;
+      (o.lead ? `<div class="pp-lead">${o.lead}</div>` : "") + `<div class="pp-brand"><i></i>AI PDLC Learning</div>`;
     if (o.sketch) {
       const sk = document.createElement("div"); sk.className = "pp-sk";
       Object.assign(sk.style, { left: o.sketch.x + "px", top: o.sketch.y + "px", width: o.sketch.w + "px" });

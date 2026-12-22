@@ -31,7 +31,6 @@
         el("p-kicker", "Курс анализа · Шаги курса"); el("p-rule");
         el("p-title", "Как работает команда продукта");
         
-        const brand = el("p-brand"); brand.innerHTML = "<i></i>Custom Dev";
         const sk = el("p-sketch"); sk.innerHTML = (window.SKETCHES || {})["team-done"] || ""; if (!sk.innerHTML) throw new Error("scene-poster: нет скетча team-done");
         /* poster overlays the route map: its text sits above scene-0m on purpose (HyperFrames 0.8.172 layout gate) */
         for (const cls of ["p-kicker", "p-title", "p-lead", "p-brand"]) S.root.querySelectorAll("." + cls).forEach((e) => e.setAttribute("data-layout-allow-overlap", ""));
