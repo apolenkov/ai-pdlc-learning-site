@@ -107,5 +107,14 @@
   "Intent and plan · Step 2 · Boundaries and questions": "Намерение и план · Шаг 2 · Границы и вопросы",
   "intent.md after steps 1–2 ·": "intent.md после шагов 1–2 ·",
   "Intent and plan · Step 3 · Change plan": "Намерение и план · Шаг 3 · План изменений",
-  "The completed intent.md after steps 1–3 ·": "Заполненный intent.md после шагов 1–3 ·"
+  "The completed intent.md after steps 1–3 ·": "Заполненный intent.md после шагов 1–3 ·",
+  "Start learning": "Начать обучение",
+  "Instructions": "Инструкции",
+  "Windows, Linux, and macOS": "Windows, Linux и macOS",
+  "Passed": "Пройден",
+  "Git, VS Code, Markdown": "Git, VS Code, Markdown",
+  "Git, VS Code, Jira": "Git, VS Code, Jira",
+  "Git, VS Code, GitLab (Merge Request), Jira": "Git, VS Code, GitLab (Merge Request), Jira",
+  "Git, VS Code, Node.js, OpenSpec CLI, Jira": "Git, VS Code, Node.js, OpenSpec CLI, Jira",
+  "VS Code, OpenSpec CLI, Markdown": "VS Code, OpenSpec CLI, Markdown"
 }

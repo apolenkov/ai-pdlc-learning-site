@@ -45,24 +45,12 @@ const CEILINGS: Readonly<Record<string, Ceilings>> = {
     literalShadows: 2,
   },
   'guides/learning-enhancements/04-calculator.css': { radiusOffScale: 0, literalShadows: 1 },
-  'guides/learning-enhancements/07-model-cue-and-learning-path.css': {
-    radiusOffScale: 1,
-    literalShadows: 0,
-  },
-  'guides/learning-enhancements/08-course-map-and-rhythm.css': {
-    radiusOffScale: 0,
-    literalShadows: 2,
-  },
-  'guides/learning-enhancements/09-route-hub-layout.css': { radiusOffScale: 0, literalShadows: 2 },
   'guides/learning-enhancements/10-reading-blocks.css': {
     radiusOffScale: 0,
     literalShadows: 1,
   },
   'guides/metarepository.css': { radiusOffScale: 1, literalShadows: 0 },
   'help-reference.css': { radiusOffScale: 4, literalShadows: 1 },
-  'landing/panels.css': { radiusOffScale: 0, literalShadows: 2 },
-  'landing/responsive.css': { radiusOffScale: 1, literalShadows: 1 },
-  'landing/route.css': { radiusOffScale: 1, literalShadows: 5 },
   'site-nav-frame.css': { radiusOffScale: 0, literalShadows: 4 },
 };
 const NONE: Ceilings = { radiusOffScale: 0, literalShadows: 0 };

@@ -1,92 +1,755 @@
 @layer lessons.course-map-and-rhythm {
-/* "How to use the map": the steps before the course map, in the same card language. */
-.map-howto{grid-column:1/-1;margin:0 0 20px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--raised)}
-.map-howto h2{margin:0}
-.map-howto__head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin:0 0 12px}
-.map-howto__legend{max-width:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:0 0 14px;color:var(--muted);font-size:.88rem}
-.map-howto__key{display:inline-flex;align-items:center;gap:7px}
-.map-howto__key i{width:11px;height:11px;border:2px solid var(--line);border-radius:50%;background:var(--paper)}
-.map-howto__key.is-passed i{border-color:var(--green);background:var(--green)}
-/* The same check mark the route strip puts beside a number once the self-check passes. */
-.map-howto__key.is-selfchecked i{display:grid;place-items:center;width:14px;height:14px;border:0;background:var(--green);color:var(--course-surface);font:800 11px/1 var(--body)}
-.map-howto__key.is-selfchecked i::before{content:"✓"}
-.map-howto__key.is-current i{width:13px;height:13px;border:3px solid var(--green);box-shadow:0 0 0 3px var(--green-soft)}
-.map-howto__reset{margin-left:auto;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted);font:600 .82rem/1.2 var(--body);cursor:pointer}
-.map-howto__reset:hover{border-color:var(--green);color:var(--green)}
-.map-howto__reset:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.map-howto__film:empty{display:none}
-.map-howto__film{margin:0 0 16px}
-.map-howto__steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:howto}
-.map-howto__steps>li{position:relative;padding:16px 16px 16px 52px;border:1px solid var(--line);border-radius:var(--course-radius-md);background:color-mix(in srgb, var(--course-surface) 96%, transparent);counter-increment:howto}
-.map-howto__steps>li::before{position:absolute;top:14px;left:14px;display:grid;width:1.75rem;height:1.75rem;place-items:center;border-radius:50%;background:var(--green-soft);color:var(--green);font:800 .85rem/1 var(--utility);content:counter(howto)}
-.map-howto__steps strong{display:block;margin:2px 0 6px}
-.map-howto__steps p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.45}
-.map-howto__steps a{color:var(--green);text-underline-offset:.18em}
-/* "Why Markdown and Git": see the machine-readable-course-framing specification. */
-.comparison{grid-column:1/-1;margin:0 0 28px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--raised)}
-.course-surface{margin:0 0 28px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--raised)}
-.course-surface>h2{margin-top:0}
-.comparison>p{max-width:70ch}
-.comparison-scroll{max-width:100%;overflow-x:auto}
-.comparison-scroll:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.comparison table{width:100%;min-width:40rem;border-collapse:collapse;table-layout:fixed;text-align:left}
-.comparison th,.comparison td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}
-.comparison thead th{background:var(--green-soft)}
-.comparison th:first-child{width:22%}
-/* Below 1024 px the table sits at its 40rem minimum: 22 % would split the Russian word for "responsibility". */
-@media (max-width:1023px){.comparison th:first-child{width:11rem}}
-.comparison .sources{font-size:.9rem;color:var(--muted)}
-.course-map{grid-column:1/-1;margin:0 0 28px;padding:24px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb, var(--course-surface) 96%, transparent)}
-.course-map h2{margin:0 0 6px}
-.course-map__lead{margin:0 0 16px;color:var(--muted)}
-.course-map__group+.course-map__group{margin-top:18px}
-.course-map__group h3{margin:0 0 8px;color:var(--muted);font:800 13px/1.3 var(--utility);letter-spacing:.08em;text-transform:uppercase}
-/* Branches and steps share column edges. Only a single card in its group fills the row. */
-.course-map__list{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
-.course-map__list>.course-map__step{flex:0 1 calc((100% - 20px)/3);min-width:0;max-width:none}
-.course-map__list>.course-map__step:only-child{flex-grow:1}
-.course-map__step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--course-white)}
-.course-map__step>.course-map__body:only-child{grid-column:1/-1}
-.course-map__no{display:grid;place-items:center;box-sizing:border-box;min-width:2.2rem;height:2.2rem;padding:0 .45rem;border-radius:var(--course-radius-lg);white-space:nowrap;background:var(--green);color:var(--course-white);font:800 .95rem var(--utility)}
-.course-map__body h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0 0 6px;font-size:1.02rem}
-.course-map__body h4 a{color:var(--ink);font-weight:800;overflow-wrap:normal}
-.course-map__facts{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:0;padding:0;list-style:none;font-size:.9rem}
-.course-map__facts span{display:block;color:var(--muted);font:800 13px/1.3 var(--utility);letter-spacing:.06em;text-transform:uppercase}
-.course-map__branches{flex:1 1 100%;min-width:0;max-width:none;padding:2px 0 0;list-style:none}
-.course-map__branch-note{margin:0 0 8px;padding-left:.7rem;border-left:3px solid var(--green-soft);color:var(--muted);font-size:.9rem}
-.course-map__step--branch{background:var(--green-soft)}
-/* An extra continues its guide: a dashed frame on the page tone and the "Extra" label keep it secondary to the four preparation guides. */
-.course-map__step--extra{border-style:dashed;background:transparent}
-.course-map__kind{margin:0 0 4px;color:var(--muted);font:700 13px/1.3 var(--body)}
-/* A lone card takes the row; its facts read in two columns instead of one long stripe. */
-.course-map__list>.course-map__step:only-child .course-map__facts{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
-@media(max-width:1100px){.course-map__list>.course-map__step{flex:0 1 calc((100% - 10px)/2)}}
-@media(max-width:760px){.course-map__list>.course-map__step,.course-map__branches{flex:1 1 100%}.course-map__list>.course-map__step:only-child .course-map__facts{grid-template-columns:minmax(0,1fr);column-gap:0}.course-map{padding:14px}.course-map__step{gap:10px}.course-map__no{min-width:1.9rem;height:1.9rem;border-radius:var(--course-radius-lg)}}
+  /* Course map pages: flat sections, a route list in the content column, and the how-to block. */
+  .map-howto {
+    padding-block: 48px;
+    border-block-start: 1px solid var(--course-line);
+  }
 
-/* Intent course: the how-to block lives only with its film. */
-.map-howto--film-gated:has(.map-howto__film:empty){display:none}
-.route-page[data-course="intent"] .route-outcome{margin-left:0}
+  #how-to-use-map {
+    display: grid;
+    gap: 12px 16px;
+  }
 
-/* Course map films (route-strip/preview.ts): a badge in the card corner, a faint muted loop behind the card text on hover. */
-.course-map__step.has-film { position: relative; }
-.course-map__step.has-film h4 { padding-inline-end: 72px; }
-/* The badge carries the film length; the static "Video m:ss" row stays for pages without this script. */
-.course-map__step.has-film li[data-film] { display: none; }
-.course-map__film-badge {
-  position: absolute; z-index: 6; top: 12px; inset-inline-end: 12px; display: inline-flex; align-items: center; gap: 5px;
-  padding: 4px 9px; border-radius: 999px; background: var(--course-green); color: var(--course-white);
-  font: 700 13px/1.2 var(--course-font-body, Inter, sans-serif); text-decoration: none; font-variant-numeric: tabular-nums;
-}
-.course-map__step .course-map__film-badge:hover, .course-map__step .course-map__film-badge:focus-visible { background: var(--course-green-deep); color: var(--course-white); }
-.course-map__film-badge:focus-visible { outline: 2px solid var(--course-green); outline-offset: 2px; }
-/* The loop sits behind the card text: films are dark, so it is inverted to paper tones and blurred — motion and colour, no second text over the fields. */
-.course-map__step.has-film > :not(.film-preview, .course-map__film-badge) { position: relative; z-index: 1; }
-.film-preview {
-  position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; contain: paint; clip-path: inset(0 round 12px);
-  opacity: 0; transition: opacity .14s ease; pointer-events: none;
-}
-.film-preview.is-playing { opacity: .35; }
-/* While the loop plays, the title and facts sit on a paper backing: the motion shows around them, the text keeps its contrast. */
-.course-map__step:has(> .film-preview.is-playing) :is(h4, .course-map__facts > li) { background: color-mix(in srgb, var(--course-white) 92%, transparent); border-radius: var(--course-radius-xs); box-shadow: 0 0 0 3px color-mix(in srgb, var(--course-white) 92%, transparent); }
-.film-preview video { display: block; width: 100%; height: 100%; object-fit: cover; filter: invert(1) hue-rotate(180deg) blur(5px); }
+  .map-howto h2 {
+    margin: 0;
+    font-size: var(--course-text-h3);
+    font-weight: 700;
+    line-height: 1.2727;
+    letter-spacing: -0.01em;
+  }
+
+  .map-howto__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    margin: 0;
+  }
+
+  .map-howto__legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    margin: 0;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .map-howto__key {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .map-howto__key i {
+    display: grid;
+    width: 24px;
+    height: 24px;
+    flex: none;
+    place-items: center;
+    border: 1px solid var(--course-line-control);
+    border-radius: var(--course-radius-pill);
+    background: var(--course-paper-1);
+    color: var(--course-ink-strong);
+    font-size: var(--course-text-note);
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .map-howto__key i::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: var(--course-radius-pill);
+    background: currentColor;
+  }
+
+  .map-howto__key.is-passed i {
+    border-color: var(--course-green);
+    background: var(--course-green-soft);
+    color: var(--course-green);
+  }
+
+  .map-howto__key.is-passed i::before {
+    width: auto;
+    height: auto;
+    background: none;
+    content: none;
+  }
+
+  .map-howto__key.is-selfchecked i {
+    border-color: var(--course-green);
+    background: var(--course-green-soft);
+    color: var(--course-green);
+  }
+
+  .map-howto__key.is-selfchecked i::before {
+    width: auto;
+    height: auto;
+    background: none;
+    content: '✓';
+  }
+
+  .map-howto__key.is-current i {
+    border: 3px solid var(--course-green);
+    background: var(--course-paper-1);
+  }
+
+  .map-howto__key.is-current i::before {
+    content: none;
+  }
+
+  .map-howto__reset {
+    margin-inline-start: auto;
+  }
+
+  .map-howto__film:empty {
+    display: none;
+  }
+
+  .map-howto__film {
+    margin: 0;
+  }
+
+  .map-howto__film p {
+    margin: 0;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .map-howto__steps {
+    display: grid;
+    gap: 24px 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .map-howto__steps > li {
+    max-width: none;
+    min-width: 0;
+  }
+
+  .map-howto__steps strong {
+    display: block;
+    margin-block-end: 4px;
+    font-size: var(--course-text-lead);
+    font-weight: 600;
+    line-height: 1.5556;
+  }
+
+  .map-howto__steps p {
+    margin: 0;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-body);
+    line-height: 1.625;
+  }
+
+  .map-howto__steps a {
+    color: var(--course-green);
+    text-underline-offset: 0.18em;
+  }
+
+  .map-howto--film-gated:has(.map-howto__film:empty) {
+    display: none;
+  }
+
+  .course-map {
+    padding-block: 48px;
+    border-block-start: 1px solid var(--course-line);
+  }
+
+  .course-map__intro,
+  .course-map__group {
+    display: grid;
+    align-items: start;
+    gap: 16px;
+  }
+
+  .course-map__intro > span {
+    display: none;
+  }
+
+  .course-map__intro h2,
+  .course-map__group h3 {
+    margin: 0;
+    font-size: var(--course-text-h3);
+    font-weight: 700;
+    line-height: 1.2727;
+    letter-spacing: -0.01em;
+  }
+
+  .course-map__group h3 .course-route__icon {
+    display: none;
+  }
+
+  .course-map__intro {
+    margin-block-end: 48px;
+  }
+
+  .course-map__lead {
+    max-width: var(--course-measure);
+    margin: 8px 0 0;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .course-map__group + .course-map__group {
+    margin-block-start: 48px;
+    padding-block-start: 48px;
+    border-block-start: 1px solid var(--course-line);
+  }
+
+  .course-map__list {
+    display: block;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .course-map__list > .course-map__step {
+    max-width: none;
+  }
+
+  .course-map__step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 0 16px;
+    min-width: 0;
+    padding-block-end: 24px;
+  }
+
+  .course-map__step::before {
+    position: absolute;
+    inset-block: 36px 4px;
+    inset-inline-start: 15.5px;
+    width: 1px;
+    background: var(--course-line-control);
+    content: '';
+  }
+
+  .course-map__step:last-child::before {
+    content: none;
+  }
+
+  .course-map__mark {
+    display: grid;
+    grid-column: 1;
+    grid-row: 1;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border: 2px solid var(--course-line-control);
+    border-radius: var(--course-radius-pill);
+    background: var(--course-paper-1);
+    color: var(--course-ink-strong);
+    font-family: var(--course-font-body);
+    font-size: var(--course-text-small);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .course-map__mark .course-map__no {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: 600 var(--course-text-small) / 1 var(--course-font-body);
+    white-space: nowrap;
+  }
+
+  .course-map__icon {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .course-map__step--extra .course-map__mark {
+    border-style: dashed;
+    color: var(--course-ink-muted);
+  }
+
+  .course-map__step--branch .course-map__mark {
+    font-size: var(--course-text-note);
+  }
+
+  .course-map__step--branch .course-map__mark .course-map__no {
+    font-size: var(--course-text-note);
+  }
+
+  .course-map__body {
+    display: grid;
+    grid-column: 2;
+    grid-row: 1;
+    gap: 2px;
+    min-width: 0;
+    align-content: start;
+    padding-block-start: 2px;
+  }
+
+  .course-map__kind {
+    margin: 0 0 2px;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-note);
+    font-weight: 600;
+    line-height: 1.5385;
+  }
+
+  .course-map__body h4 {
+    margin: 0;
+    font-size: var(--course-text-lead);
+    font-weight: 600;
+    line-height: 1.5556;
+  }
+
+  .course-map__body h4 a {
+    color: var(--course-ink-strong);
+    text-decoration: none;
+    overflow-wrap: normal;
+  }
+
+  .course-map__body h4 a:hover {
+    color: var(--course-green-deep);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  .course-map__gain {
+    max-width: var(--course-measure);
+    margin: 0;
+    color: var(--course-ink-strong);
+    font-size: var(--course-text-body);
+    line-height: 1.625;
+  }
+
+  .course-map__who {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    max-width: var(--course-measure);
+    margin: 4px 0 0;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .course-map__who b {
+    font-weight: 400;
+  }
+
+  .course-map__meta {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 2;
+    grid-row: 2;
+    gap: 0 16px;
+    margin-block-start: 4px;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .course-map__films {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .course-map__films li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .course-map__films li[hidden],
+  .course-map__step [hidden] {
+    display: none;
+  }
+
+  .course-map__films li > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .course-map__films a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 24px;
+    color: var(--course-ink-muted);
+    text-decoration: none;
+  }
+
+  .course-map__films a::before {
+    color: var(--course-green);
+    content: '▷';
+  }
+
+  .course-map__films a:hover {
+    color: var(--course-green-deep);
+    text-decoration: underline;
+  }
+
+  .course-map__needs {
+    margin: 0;
+  }
+
+  .course-map__needs b {
+    font-weight: 400;
+  }
+
+  .course-map__passed {
+    display: none;
+    grid-column: 1;
+    grid-row: 1;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border: 2px solid var(--course-green);
+    border-radius: var(--course-radius-pill);
+    background: var(--course-green-soft);
+    color: var(--course-green);
+  }
+
+  .course-map__passed svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .course-map__step[data-passed]:not([data-passed='false']) .course-map__passed {
+    display: grid;
+  }
+
+  .course-map__step[data-passed]:not([data-passed='false']) .course-map__mark {
+    visibility: hidden;
+  }
+
+  .course-map__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .course-map__branches {
+    min-width: 0;
+    list-style: none;
+  }
+
+  .course-map__branch-note {
+    margin: 0 0 8px;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .course-map__list--branches {
+    margin: 0;
+  }
+
+  .course-map__step--extra {
+    background: transparent;
+  }
+
+  /* A film badge and its quiet loop behind the row text when the guide player is embedded. */
+  .course-map__step.has-film {
+    position: relative;
+  }
+
+  .course-map__step.has-film h4 {
+    padding-inline-end: 72px;
+  }
+
+  .course-map__step.has-film li[data-film] {
+    display: none;
+  }
+
+  .course-map__film-badge {
+    position: absolute;
+    z-index: 6;
+    inset-block-start: 12px;
+    inset-inline-end: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: var(--course-radius-pill);
+    background: var(--course-green);
+    color: var(--course-white);
+    font: 700 var(--course-text-note) / 1.2 var(--course-font-body);
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .course-map__step .course-map__film-badge:hover,
+  .course-map__step .course-map__film-badge:focus-visible {
+    background: var(--course-green-deep);
+    color: var(--course-white);
+  }
+
+  .course-map__film-badge:focus-visible {
+    outline: 2px solid var(--course-green);
+    outline-offset: 2px;
+  }
+
+  .course-map__step.has-film > :not(.film-preview, .course-map__film-badge) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .film-preview {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    border-radius: var(--course-radius-sm);
+    contain: paint;
+    clip-path: inset(0 round 8px);
+    opacity: 0;
+    transition: opacity 0.14s ease;
+    pointer-events: none;
+  }
+
+  .film-preview.is-playing {
+    opacity: 0.35;
+  }
+
+  .course-map__step:has(> .film-preview.is-playing) :is(h4, p) {
+    background: color-mix(in srgb, var(--course-white) 92%, transparent);
+    border-radius: var(--course-radius-xs);
+  }
+
+  .film-preview video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: invert(1) hue-rotate(180deg) blur(5px);
+  }
+
+  /* Comparison table: a quiet sheet table that scrolls inside its own region. */
+  .comparison {
+    padding-block: 48px;
+    border-block-start: 1px solid var(--course-line);
+  }
+
+  .comparison > h2 {
+    margin: 0;
+    font-size: var(--course-text-h3);
+    font-weight: 700;
+    line-height: 1.2727;
+    letter-spacing: -0.01em;
+  }
+
+  .comparison > p {
+    max-width: var(--course-measure);
+    margin: 12px 0 0;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-body);
+    line-height: 1.625;
+  }
+
+  .comparison-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-block-start: 16px;
+  }
+
+  @media (width < 760px) {
+    .comparison-pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .comparison-pair p {
+    margin: 0;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-body);
+    line-height: 1.625;
+  }
+
+  .comparison-pair strong {
+    display: block;
+    margin-block-end: 4px;
+    color: var(--course-ink-strong);
+    font-weight: 600;
+  }
+
+  .comparison-row {
+    display: grid;
+    gap: 8px;
+    margin-block-start: 24px;
+  }
+
+  .comparison-row h3 {
+    margin: 0;
+    font-size: var(--course-text-lead);
+    font-weight: 600;
+    line-height: 1.5556;
+  }
+
+  .comparison-scroll {
+    max-width: 100%;
+    margin-block-start: 16px;
+    overflow-x: auto;
+    border-block: 1px solid var(--course-line);
+  }
+
+  .comparison-scroll:focus-visible {
+    outline: 3px solid var(--course-blue);
+    outline-offset: 2px;
+  }
+
+  .comparison table {
+    width: 100%;
+    min-width: 40rem;
+    border-collapse: collapse;
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+    text-align: start;
+  }
+
+  .comparison th,
+  .comparison td {
+    padding: 12px 16px 12px 0;
+    border-block-end: 1px solid var(--course-line);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .comparison thead th {
+    padding-inline-start: 8px;
+    background: var(--course-green-soft);
+    font-weight: 600;
+  }
+
+  .comparison tbody th {
+    font-weight: 600;
+  }
+
+  .comparison .sources {
+    max-width: var(--course-measure);
+    margin-block-start: 16px;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .comparison .video-links {
+    margin-block-start: 8px;
+  }
+
+  @media (width >= 760px) {
+    .map-howto__steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (width >= 1024px) {
+    .map-howto,
+    .course-map,
+    .comparison {
+      padding-block: 64px;
+    }
+
+    #how-to-use-map {
+      grid-template-columns: 184px minmax(0, 1fr);
+      column-gap: 32px;
+    }
+
+    #how-to-use-map .map-howto__head {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    #how-to-use-map .map-howto__legend,
+    #how-to-use-map .map-howto__film,
+    #how-to-use-map .map-howto__steps {
+      grid-column: 2;
+    }
+
+    .map-howto.acceptance-rule {
+      display: block;
+    }
+
+    .course-map__intro,
+    .course-map__group {
+      grid-template-columns: 184px minmax(0, 1fr);
+      column-gap: 32px;
+    }
+
+    .course-map__intro > span {
+      display: block;
+    }
+  }
+
+  @media (width >= 1280px) {
+    #how-to-use-map,
+    .course-map__intro,
+    .course-map__group {
+      grid-template-columns: 232px minmax(0, 1fr);
+      column-gap: 48px;
+    }
+
+    .course-map__step {
+      grid-template-columns: 32px minmax(0, 1fr) 320px;
+    }
+
+    .course-map__meta {
+      display: grid;
+      grid-column: 3;
+      grid-row: 1;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      align-content: start;
+      margin: 0;
+      padding-block-start: 6px;
+    }
+
+    .course-map__needs {
+      grid-column: 2;
+    }
+  }
+  @media (width < 480px) {
+    .course-map__lead {
+      margin-block-start: 12px;
+    }
+
+    .course-map__body h4 a {
+      display: inline-block;
+      min-height: 24px;
+    }
+
+    .course-map__who,
+    .course-map__meta {
+      row-gap: 4px;
+    }
+  }
 }

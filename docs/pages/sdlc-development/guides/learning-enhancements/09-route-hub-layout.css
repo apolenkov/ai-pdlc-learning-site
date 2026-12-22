@@ -1,192 +1,752 @@
 @layer lessons.route-hub-layout {
-/* Layout of the course pages with a map (guides/index.html and guides/intent.html, body.route-page).
-   The rules are only for these two pages: course steps and the shared guide.css do not change.
-   The numbers name layout defects measured at 1440×900. */
+  /* Course home pages (guides/index.html and guides/intent.html). */
+  .route-page > .shell {
+    width: min(1376px, calc(100% - (2 * var(--course-page-gutter))));
+    padding-block: 0 96px;
+  }
 
-.route-page .hero{grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:32px}
-.route-page .hero>.proof{display:grid;gap:8px;padding:18px 22px}
-.route-page .hero>.proof>strong{color:var(--ink);font-size:15px}
-.route-page .hero>.proof>p{max-width:68ch;color:var(--ink);font-size:15px;line-height:1.5}
-.route-page .hero>.proof>span{color:var(--muted);font:700 14px/1.3 var(--body);letter-spacing:0;text-transform:none}
+  .head {
+    display: grid;
+    gap: 16px;
+    padding-block: 24px 48px;
+  }
 
-/* 2. "How to use the map": two columns across the block, without an empty right half;
-   the items of a row have one height. Below 760 px: one column, the height follows the text. */
-.route-page .map-howto__steps{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px}
-@media(max-width:760px){.route-page .map-howto__steps{grid-template-columns:minmax(0,1fr);align-items:start;gap:8px}}
+  .head__body {
+    display: grid;
+    justify-items: start;
+    min-width: 0;
+  }
 
-/* 3. Course map: labels in regular semibold without capitals, 10 px between the "label and value" pairs. */
-.course-map__facts{gap:10px}
-.course-map__facts span{margin-bottom:1px;font:700 13px/1.3 var(--body);letter-spacing:0;text-transform:none}
+  .head__kind {
+    margin: 0 0 4px;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    font-weight: 600;
+    line-height: 1.4286;
+  }
 
-/* 7. The tool chips do not touch the "Result:" line. */
-.route-page .route-card>.route-tools+p{margin-top:12px}
+  .head h1 {
+    max-width: none;
+    margin: 0;
+    font-family: var(--course-font-body);
+    font-size: var(--course-text-h1-xs);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
 
-/* 8, 10. The route steps form a text column: the cards of steps 1–3, of branches 4–6b and of the workshop are as wide
-   as a paragraph line; a branch has its heading above the text, without an empty column under it. */
-.route-page .route-row--solo>.route-card,
-.route-page .r4-entries>.star-route{width:100%;max-width:700px}
-.route-page #implementation.route-outcome{max-width:700px}
-.route-page .r4-entries>.star-route{grid-template-columns:minmax(0,1fr);gap:12px}
+  .head__goal {
+    max-width: var(--course-measure);
+    margin-block-start: 12px;
+    font-size: var(--course-text-lead);
+    font-weight: 400;
+    line-height: 1.5556;
+  }
 
-/* 9. The numbers on the route line at steps 5, 6a, 6b and 7 follow those of steps 1–4. */
-.route-page [data-route-marker]{position:relative}
-.route-page [data-route-marker]::before{box-sizing:border-box;position:absolute;top:24px;left:-83px;display:grid;width:68px;height:68px;place-items:center;border:2px solid var(--green);border-radius:var(--course-radius-lg);background:var(--raised);color:var(--green);font:900 1.15rem var(--utility);box-shadow:0 0 0 8px var(--paper);content:attr(data-route-marker)}
-/* A branch has a 5 px left border, the workshop has 1 px: the indent is counted from the inner edge of the frame. */
-.route-page .r4-entries>.star-route[data-route-marker]::before{left:-87px}
-@media(max-width:1000px){.route-page [data-route-marker]::before{left:-73px;width:58px;height:58px}.route-page .r4-entries>.star-route[data-route-marker]::before{left:-77px}}
-@media(max-width:760px){.route-page [data-route-marker]::before{left:-63px;width:52px;height:52px;border-radius:var(--course-radius-md);font-size:1rem}.route-page .r4-entries>.star-route[data-route-marker]::before{left:-67px}}
+  .head__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-block-start: 24px;
+  }
 
-/* 11. The workshop: a plain numbered list, the number in line with the text, no frames. */
-.route-page #implementation ol{display:block;margin:12px 0 0;padding-left:1.6em;list-style:decimal}
-.route-page #implementation li{margin:0;padding:0 0 0 2px;border:0;background:none;color:var(--muted);font-size:.9rem}
-.route-page #implementation li strong{color:var(--ink);font-size:inherit}
-.route-page #implementation li+li{margin-top:8px}
-.route-page #implementation li::before{content:none}
-.route-page #implementation li::marker{color:var(--green);font-weight:850}
+  .head__actions .btn {
+    margin: 0;
+  }
 
-/* 12. The section chips of the route cover the line instead of letting it through. */
-.route-page .route-board .route-block-title{position:relative;z-index:1}
+  .head__lead {
+    max-width: var(--course-measure);
+    margin-block-start: 24px;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-body);
+    line-height: 1.625;
+  }
 
-/* 14. The dictionary of roles: the explanation is as wide as a paragraph, without the 40 px indent. */
-.route-page .course-surface dd{max-width:68ch;margin:4px 0 0}
+  .head__lead + .head__lead {
+    margin-block-start: 8px;
+  }
 
-@media(max-width:760px){
-  .route-page .hero{grid-template-columns:minmax(0,1fr)}
+  .btn__arrow {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  [dir='rtl'] .btn__arrow {
+    transform: scaleX(-1);
+  }
+
+  .facts {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .facts div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    min-width: 0;
+  }
+
+  .facts dt {
+    flex: 0 0 104px;
+    min-width: min-content;
+    color: var(--course-ink-muted);
+  }
+
+  .facts dd {
+    flex: 1 1 180px;
+    min-width: min-content;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  :lang(he) .head h1 {
+    letter-spacing: 0;
+  }
+
+  .route-page .course-surface,
+  .route-page .course-introduction,
+  .route-page .git-rationale,
+  .route-page .learning-path,
+  .route-page .route-board,
+  .route-page .route-outcome {
+    margin: 0;
+    padding-block: 48px;
+    border: 0;
+    border-block-start: 1px solid var(--course-line);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .route-page
+    :is(
+      .course-surface,
+      .course-introduction,
+      .git-rationale,
+      .learning-path,
+      .route-board,
+      .route-outcome
+    )
+    h2 {
+    margin: 0 0 12px;
+    font-size: var(--course-text-h3);
+    font-weight: 700;
+    line-height: 1.2727;
+    letter-spacing: -0.01em;
+  }
+
+  .route-page
+    :is(.course-surface, .course-introduction, .git-rationale, .learning-path, .route-outcome)
+    p {
+    max-width: var(--course-measure);
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-body);
+    line-height: 1.625;
+  }
+
+  .route-page .course-surface h3 {
+    margin: 24px 0 8px;
+    font-size: var(--course-text-lead);
+    font-weight: 600;
+    line-height: 1.5556;
+  }
+
+  .route-page .course-surface ul {
+    display: grid;
+    gap: 8px;
+    max-width: var(--course-measure);
+    padding-inline-start: 20px;
+  }
+
+  .route-page .course-surface li {
+    font-size: var(--course-text-body);
+    line-height: 1.625;
+  }
+
+  .route-page .course-surface dd {
+    max-width: var(--course-measure);
+    margin: 4px 0 0;
+  }
+
+  .route-page .route-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 0;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .route-page .route-legend .model-label {
+    color: var(--course-blue);
+    font-weight: 600;
+  }
+
+  .route-page .model-icon {
+    width: 20px;
+    height: 20px;
+    vertical-align: -4px;
+  }
+
+  /* Lower course-home blocks: flat prose, headings and lists without card frames. */
+  .route-page .git-rationale > p,
+  .route-page .git-rationale-lead,
+  .route-page .git-rationale-note {
+    max-width: var(--course-measure);
+    color: var(--course-ink-muted);
+  }
+
+  .route-page .sdlc-overview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 16px 0;
+    padding: 0;
+    list-style: none;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .route-page .sdlc-overview li {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .route-page .sdlc-overview__current {
+    color: var(--course-green);
+    font-weight: 600;
+  }
+
+  .route-page .git-rationale-flow {
+    display: grid;
+    gap: 24px 32px;
+    margin: 24px 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .route-page .git-rationale-flow > li {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .route-page .git-rationale-stage {
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-note);
+    font-weight: 600;
+    line-height: 1.5385;
+  }
+
+  .route-page .git-rationale-flow h3 {
+    margin: 4px 0 8px;
+    font-size: var(--course-text-lead);
+    font-weight: 600;
+    line-height: 1.5556;
+  }
+
+  .route-page .git-rationale-flow p {
+    max-width: var(--course-measure);
+    margin: 8px 0 0;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-body);
+    line-height: 1.625;
+  }
+
+  .route-page .context-sources,
+  .route-page .context-version,
+  .route-page .context-repository {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .route-page .context-repository ul {
+    margin: 0;
+    padding-inline-start: 20px;
+  }
+
+  .route-page .context-repository li {
+    margin: 0;
+  }
+
+  .route-page .context-repository li + li {
+    margin-block-start: 4px;
+  }
+
+  .route-page .intro-icon {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+
+  .route-page .learning-path > ol {
+    display: grid;
+    gap: 12px 24px;
+    margin: 12px 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .route-page .learning-path > ol > li {
+    min-width: 0;
+  }
+
+  .route-page .learning-path > ol > li::after {
+    content: none;
+  }
+
+  .route-page .learning-path > ol a {
+    display: grid;
+    gap: 4px;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--course-green);
+    font-size: var(--course-text-body);
+    line-height: 1.625;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  .route-page .learning-path > ol a:hover {
+    color: var(--course-green-deep);
+    text-decoration-thickness: 2px;
+  }
+
+  .route-page .learning-path__note {
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .route-page .route-preparation-details {
+    margin: 16px 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .route-page .route-preparation-details > summary {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    color: var(--course-ink-strong);
+    font-size: var(--course-text-body);
+    font-weight: 600;
+    line-height: 1.625;
+    cursor: pointer;
+  }
+
+  .route-page .route-preparation-details > summary::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    margin-inline: 3px 4px;
+    border: solid var(--course-green);
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+    transition: transform 160ms ease-out;
+  }
+
+  [dir='rtl'] .route-page .route-preparation-details > summary::before {
+    transform: rotate(135deg);
+  }
+
+  .route-page .route-preparation-details[open] > summary::before {
+    transform: rotate(45deg);
+  }
+
+  .route-page .route-preparation-body {
+    padding: 0;
+  }
+
+  .route-page .route-preparation-body > p,
+  .route-page .route-preparation-body > .route-before,
+  .route-page .route-preparation-body > ul {
+    max-width: var(--course-measure);
+  }
+
+  .route-page .route-preparation-body .warning {
+    max-width: var(--course-measure);
+    margin-block: 16px;
+    padding: 12px 16px;
+    border: 0;
+    border-inline-start: 3px solid var(--course-risk);
+    border-radius: 0;
+    background: var(--course-risk-surface);
+  }
+
+  .route-page .route-board {
+    display: block;
+  }
+
+  .route-page .route-block-title {
+    margin: 24px 0 8px;
+    padding: 0;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-note);
+    font-weight: 600;
+    line-height: 1.5385;
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+
+  .route-page .route-block-title span {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+  }
+
+  .route-page .route-board::before {
+    content: none;
+  }
+
+  .route-page .route-row {
+    display: block;
+  }
+
+  .route-page .route-marker {
+    display: none;
+  }
+
+  .route-page .route-card,
+  .route-page .team-practice,
+  .route-page .star-route,
+  .route-page .specification-bridge {
+    display: block;
+    margin: 0;
+    padding: 16px 0;
+    border: 0;
+    border-block-start: 1px solid var(--course-line);
+    border-radius: 0;
+    background: none;
+  }
+
+  .route-page .route-card:first-child {
+    border-block-start: 0;
+  }
+
+  .route-page .route-card h2,
+  .route-page .team-practice h2,
+  .route-page .star-route h2,
+  .route-page .specification-bridge h2 {
+    margin: 4px 0 8px;
+    font-size: var(--course-text-lead);
+    font-weight: 600;
+    line-height: 1.5556;
+    letter-spacing: 0;
+  }
+
+  .route-page :is(.route-card, .team-practice, .star-route, .specification-bridge) p {
+    max-width: var(--course-measure);
+    margin: 8px 0 0;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-body);
+    line-height: 1.625;
+    overflow-wrap: anywhere;
+  }
+
+  .route-page .route-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+  }
+
+  .route-page .route-kind,
+  .route-page .route-inherits {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-note);
+    font-weight: 600;
+    line-height: 1.5385;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .route-page .route-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin: 8px 0;
+    padding: 0;
+    list-style: none;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .route-page .route-tools li {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+
+  .route-page .route-open {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    margin-block-start: 8px;
+    padding: 0;
+    border: 0;
+    color: var(--course-green);
+    font-size: var(--course-text-body);
+    font-weight: 600;
+    line-height: 1.625;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    overflow-wrap: normal;
+  }
+
+  .route-page .route-open > span:first-child {
+    min-width: 0;
+  }
+
+  .route-page .route-open > span:last-child {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .route-page .route-open:hover {
+    color: var(--course-green-deep);
+    text-decoration-thickness: 2px;
+  }
+
+  .route-page .specification-bridge__steps,
+  .route-page .route-outcome ol {
+    display: grid;
+    gap: 8px 24px;
+    margin: 12px 0 0;
+    padding-inline-start: 20px;
+    list-style: decimal;
+  }
+
+  .route-page .specification-bridge__steps li,
+  .route-page .route-outcome li {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-body);
+    line-height: 1.625;
+  }
+
+  .route-page .specification-bridge__steps li::before,
+  .route-page .route-outcome li::before {
+    content: none;
+  }
+
+  .route-page .specification-bridge__steps strong,
+  .route-page .specification-bridge__steps li > span,
+  .route-page .route-outcome strong {
+    display: block;
+    color: var(--course-ink-strong);
+    font-weight: 600;
+  }
+
+  .route-page .specification-bridge__note {
+    padding-block-start: 12px;
+    border-block-start: 1px solid var(--course-line);
+  }
+
+  .route-page .route-outcome {
+    display: block;
+  }
+
+  .route-page .route-outcome > * {
+    min-width: 0;
+  }
+
+  .route-page #implementation > div {
+    display: block;
+  }
+
+  .route-page #implementation ol {
+    display: block;
+    padding-inline-start: 20px;
+    list-style: decimal;
+  }
+
+  .route-page .route-outcome li {
+    margin-block-start: 8px;
+  }
+
+  .route-page .route-outcome li span {
+    display: block;
+  }
+
+  .route-page .team-practice,
+  .route-page .star-route {
+    margin-block-start: 16px;
+  }
+
+  .route-page .r4-entries {
+    display: block;
+    margin: 0;
+  }
+
+  .route-page .specification-bridge {
+    margin-block: 8px;
+  }
+
+  @media (width >= 480px) {
+    .head h1 {
+      font-size: var(--course-text-h1-s);
+      line-height: 1.2;
+    }
+  }
+
+  @media (width >= 760px) {
+    .head {
+      padding-block: 32px 48px;
+    }
+
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 48px;
+    }
+
+    .facts div {
+      display: block;
+    }
+
+    .route-page .git-rationale-flow {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .route-page .learning-path > ol {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .route-page .specification-bridge__steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      list-style: none;
+      padding-inline-start: 0;
+    }
+  }
+
+  @media (width >= 1024px) {
+    .head h1 {
+      font-size: var(--course-text-h1);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    .route-page .course-surface,
+    .route-page .course-introduction,
+    .route-page .git-rationale,
+    .route-page .learning-path,
+    .route-page .route-board,
+    .route-page .route-outcome {
+      padding-block: 64px;
+    }
+  }
+
+  @media (width >= 1280px) {
+    .head {
+      grid-template-columns: 232px minmax(0, 1fr);
+      gap: 0 48px;
+      padding-block: 48px;
+    }
+
+    .head__body {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .facts {
+      grid-column: 1;
+      grid-row: 1;
+      display: grid;
+      gap: 16px;
+      align-content: start;
+      margin-block-start: 40px;
+    }
+
+    .facts div {
+      display: block;
+    }
+  }
+
+  @media (width < 480px) {
+    .head__kind {
+      margin-block-end: 12px;
+    }
+
+    .facts div {
+      row-gap: 4px;
+    }
+
+    .route-page .head__actions {
+      align-items: flex-start;
+    }
+
+    .route-page .route-card-head + h2 {
+      margin-block-start: 12px;
+    }
+  }
 }
-.course-map__facts>li:has(>b){font-size:13px;color:var(--muted)}
-@media(min-width:1101px){
-  .route-page #implementation.route-outcome{max-width:none;grid-template-columns:minmax(0,1fr)}
-  .route-page #implementation>div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:32px;align-items:start}
-  .route-page #implementation>div>:not(ol){grid-column:1}
-  .route-page #implementation ol{grid-column:2;grid-row:1/span 4;margin-top:0}
-}
 
-.route-page [aria-labelledby="star-route-title"] ol{padding-inline-start:1.4em;margin:6px 0 12px}
-.route-page [aria-labelledby="star-route-title"] li+li{margin-block-start:6px}
-@media(min-width:1101px){
-  .route-page .r4-entries>[aria-labelledby="star-route-title"]{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
-}
-}
-
-/* Exceptions of these pages to the shared frame and to later layers. */
 @layer overrides {
-/* The root already reserves the visible bars. Keep the rest of the menu height for a direction change during the jump. */
-html.has-course-route body.route-page:has([data-global-nav]) :is(#content,[id]){
-  scroll-margin-top:max(0px,calc(var(--route-origin-top,76px) - var(--route-top,0px)))
-}
-}
+  html[data-atmos]:has(body.route-page) body::before,
+  html[data-atmos]:has(body.route-page) body::after {
+    display: none;
+  }
 
-/* Base map and route rules keep the shared guide layer they came from in guide.css. */
-@layer guide {
-.route { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.route > div { padding: 16px; border-left: 4px solid var(--accent); background: var(--paper); }
-.route .workaround { border-color: var(--amber); }
-.route strong { display: block; margin-bottom: 6px; }
-.route span { color: var(--muted); font-size: .82rem; }
+  html body.route-page .facts dt,
+  html body.route-page .facts dd {
+    overflow-wrap: normal;
+  }
 
-/* Three cumulative base steps with parallel AI additions. */
-.route-page .hero { grid-template-columns: minmax(0, 1fr) 20rem; }
-.route-board { position: relative; display: grid; gap: 12px; }
-.route-board::before { position: absolute; z-index: 0; top: 36px; bottom: 36px; left: 34px; width: 2px; background: var(--line-strong); content: ""; }
-.route-row { position: relative; z-index: 1; display: grid; grid-template-columns: 68px minmax(0, 1fr) 52px minmax(0, .86fr); gap: 14px; align-items: stretch; }
-.route-marker { display: grid; width: 68px; height: 68px; place-items: center; align-self: center; border: 2px solid var(--green); border-radius: var(--course-radius-lg); background: var(--raised); color: var(--green); font: 900 1.15rem var(--utility); box-shadow: 0 0 0 8px var(--paper); }
-.route-card { display: flex; flex-direction: column; min-width: 0; min-height: 210px; padding: 22px; border: 1px solid var(--line); border-radius: var(--course-radius-lg); background: color-mix(in srgb, var(--course-surface) 96%, transparent); }
-.route-card > .route-open { align-self: stretch; margin-top: auto; }
-.route-card > .route-tools { align-self: flex-start; }
-.route-card > :has(+ .route-open) { margin-bottom: 18px; }
-.route-card--base { border-left: 5px solid var(--green); }
-.route-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.route-kind { color: var(--muted); font: 800 13px var(--utility); letter-spacing: .07em; text-transform: uppercase; }
-.route-inherits { padding: 4px 7px; border-radius: var(--course-radius-sm); background: var(--course-paper-dim); color: var(--muted); font: 700 13px var(--utility); }
-.route-card h2 { margin: 24px 0 8px; overflow-wrap: normal; hyphens: manual; font: 700 1.65rem/1 var(--display); letter-spacing: -.02em; }
-.route-card p { overflow-wrap: anywhere; }
-.route-card p { margin: 0; color: var(--muted); font-size: .91rem; }
-.route-tools { display: flex; flex-wrap: wrap; gap: 6px; align-self: end; margin: 19px 0 0; padding: 0; list-style: none; }
-.route-tools li { padding: 4px 7px; border-radius: var(--course-radius-sm); background: var(--green-soft); color: var(--green); font: 750 13px var(--utility); }
-.route-open { display: flex; align-items: center; min-height: 44px; align-self: end; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .86rem; font-weight: 850; text-decoration: none; overflow-wrap: normal; }
-.route-open > span:first-child { min-width: 0; }
-.route-open > span:last-child { flex: none; white-space: nowrap; }
-.route-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 16px 82px; color: var(--muted); font-size: 13px; }
-.route-legend span { display: inline-flex; align-items: center; gap: 7px; }
-.route-legend i { width: 18px; height: 4px; border-radius: var(--course-radius-xs); background: var(--green); }
-.route-legend span:last-child i { background: var(--blue); }
-.team-practice {
-  display: grid;
-  grid-template-columns: minmax(14rem, .7fr) minmax(0, 1.3fr);
-  gap: 24px;
-  align-items: center;
-  margin: 0 0 18px 82px;
-  padding: 18px 22px;
-  border: 1px solid var(--line);
-  border-left: 5px solid var(--green);
-  border-radius: var(--course-radius-lg);
-  background: color-mix(in srgb, var(--course-surface) 96%, transparent);
-}
-.team-practice h2 { margin: 4px 0 0; font: 700 1.25rem/1.08 var(--display); }
-.team-practice p, .route-outcome p { margin: 0; color: var(--muted); font-size: .9rem; }
-.specification-bridge {
-  display: grid;
-  grid-template-columns: minmax(15rem, .72fr) minmax(0, 1.28fr);
-  gap: 22px;
-  align-items: center;
-  margin: 0 0 18px 82px;
-  padding: 20px 22px;
-  border: 1px solid color-mix(in srgb, var(--course-green) 28%, transparent);
-  border-left: 5px solid var(--blue);
-  border-radius: var(--course-radius-lg);
-  background: linear-gradient(135deg, var(--course-blue-haze), color-mix(in srgb, var(--course-surface) 96%, transparent));
-}
-.specification-bridge h2 { margin: 4px 0 8px; font: 700 1.3rem/1.08 var(--display); }
-.specification-bridge p { margin: 0; color: var(--muted); font-size: .87rem; }
-.specification-bridge__steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: bridge; }
-.specification-bridge__steps li { display: grid; gap: 4px; min-width: 0; padding: 11px 12px 12px; border: 1px solid color-mix(in srgb, var(--course-blue) 22%, transparent); border-radius: var(--course-radius-md); background: color-mix(in srgb, var(--course-surface) 82%, transparent); counter-increment: bridge; }
-.specification-bridge__steps li::before { color: var(--blue); content: "0" counter(bridge); font: 850 13px var(--utility); }
-.specification-bridge__steps strong { font-size: .82rem; overflow-wrap: anywhere; }
-.specification-bridge__steps span { color: var(--muted); font-size: 13px; line-height: 1.34; }
-@media (max-width: 519px) { .specification-bridge__steps { grid-template-columns: minmax(0, 1fr); } }
-.specification-bridge__note { grid-column: 1 / -1; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--course-blue) 20%, transparent); }
-.specification-bridge__note strong { color: var(--ink); }
-.star-route { margin-top: 18px; border-left-color: var(--amber); }
-.r4-entries { display: grid; gap: 18px; margin: 18px 0; }
-.r4-entries .star-route { margin-top: 0; margin-bottom: 0; align-items: start; }
-.route-outcome { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 28px; align-items: center; margin: 18px 0 0 82px; padding: 24px; border: 1px solid var(--green); border-radius: var(--course-radius-lg); background: var(--green-soft); }
-.route-outcome > * { min-width: 0; }
-.route-outcome h2 { overflow-wrap: normal; hyphens: manual; margin: 5px 0 8px; font: 700 1.55rem/1.06 var(--display); }
-.route-outcome ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: outcome; }
-.route-outcome li { min-width: 0; padding: 12px; border: 1px solid color-mix(in srgb, var(--course-green) 22%, transparent); border-radius: var(--course-radius-md); background: color-mix(in srgb, var(--course-surface) 80%, transparent); counter-increment: outcome; overflow-wrap: normal; word-break: normal; hyphens: manual; }
-#implementation.route-outcome > div { grid-column: 1 / -1; }
-#implementation.route-outcome ol { grid-template-columns: 1fr; }
-.shell #implementation.route-outcome li { max-width: none; }
-.route-outcome li::before { display: block; margin-bottom: 4px; color: var(--green); content: "0" counter(outcome); font: 850 13px var(--utility); }
-.route-outcome strong { font-size: .86rem; overflow-wrap: normal; }
-.route-outcome li span { display: block; color: var(--muted); font-size: 13px; line-height: 1.35; overflow-wrap: normal; }
+  .route-page .course-map__group h3 .course-route__icon {
+    display: none;
+  }
 
-@media (max-width: 1000px) {
-  .route-row { grid-template-columns: 58px minmax(0, 1fr) 32px minmax(0, .86fr); }
-  .route-marker { width: 58px; height: 58px; border-radius: var(--course-radius-lg); }
-  .route-board::before { left: 29px; }
-  .route-legend { margin-left: 72px; }
-  .team-practice { margin-left: 72px; }
-  .specification-bridge { margin-left: 72px; }
-  .route-outcome { grid-template-columns: minmax(0, 1fr); margin-left: 72px; }
-}
-@media (max-width: 760px) {
-  .route-page .hero, .route { grid-template-columns: 1fr; }
-  .route-board { gap: 20px; }
-  .route-board::before { left: 26px; }
-  .route-row { grid-template-columns: 52px minmax(0, 1fr); gap: 10px; }
-  .route-card-head { flex-wrap: wrap; }
-  .route-marker { width: 52px; height: 52px; border-radius: var(--course-radius-md); }
-  .route-legend { margin-left: 62px; }
-  .team-practice { grid-template-columns: 1fr; margin-left: 62px; }
-  .specification-bridge { grid-template-columns: 1fr; margin-left: 62px; }
-  .specification-bridge__note { grid-column: auto; }
-  .route-outcome { grid-template-columns: minmax(0, 1fr); margin-left: 62px; }
-  .route-outcome ol { grid-template-columns: 1fr; }
-}
-@media (max-width: 560px) {
-  .route-outcome h2 { font-size: clamp(1.15rem, 6vw, 1.55rem); }
-  /* The wrapped chip row ("Jira") must not touch the "Result:" line. */
-  .route-tools + p { margin-top: 12px; }
-}
+  /* The root already reserves the visible bars. Keep the rest of the menu height for a direction change during the jump. */
+  html.has-course-route body.route-page:has([data-global-nav]) :is(#content, [id]) {
+    scroll-margin-top: max(0px, calc(var(--route-origin-top, 76px) - var(--route-top, 0px)));
+  }
 }

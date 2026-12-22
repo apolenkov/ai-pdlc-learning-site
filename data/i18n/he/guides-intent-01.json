@@ -59,5 +59,21 @@
   "— why documents live in Git and are accepted through merge requests.": "– מדוע המסמכים נמצאים ב-Git ומתקבלים באמצעות בקשות לשילוב?",
   "— a standalone training example based on the same calculator inquiry, not a continuation of your branch. In its": "– דוגמה עצמאית לשימוש באותו כלי, ולא המשך של הזרם שלכם. בתוכן:",
   "Course map": "מפת המסלול",
-  "Required ⟵ Preparation": "בהחלט"
+  "Required ⟵ Preparation": "בהחלט",
+  "Start learning": "להתחלת הקורס",
+  "Instructions": "הוראות",
+  "Windows, Linux, and macOS": "Windows, Linux ו-macOS",
+  "Passed": "הושלם",
+  "Stage 02: step 1 “Requirements in Git”": "שלב 02: שלב 1 «דרישות ב-Git»",
+  "Git, VS Code, Markdown": "Git, VS Code, Markdown",
+  "Git, VS Code, Jira": "Git, VS Code, Jira",
+  "Git, VS Code, GitLab (Merge Request), Jira": "Git, VS Code, GitLab (Merge Request), Jira",
+  "Git, VS Code, Node.js, OpenSpec CLI, Jira": "Git, VS Code, Node.js, OpenSpec CLI, Jira",
+  "VS Code, OpenSpec CLI, Markdown": "VS Code, OpenSpec CLI, Markdown",
+  "Git, Markdown, and access to the product repositories": "Git, Markdown, גישה למאגרי המוצר",
+  "VS Code, Kilo Code, company-provided model, Git, OpenSpec, Node.js, Jira": "VS Code, Kilo Code, מודל ארגוני, Git, OpenSpec, Node.js, Jira",
+  "VS Code, Kilo Code, company-provided model, Git, OpenSpec": "VS Code, Kilo Code, מודל ארגוני, Git, OpenSpec",
+  "The beginning of intent.md from step 1": "התחלה של intent.md, המבוססת על 1",
+  "intent.md after steps 1–2": "intent.md, לאחר שלב 1–2",
+  "The completed intent.md after steps 1–3": "קובץ intent.md לאחר מילוי בשלבים 1–3"
 }

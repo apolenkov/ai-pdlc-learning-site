@@ -67,5 +67,21 @@
   "Intent and plan · Step 3 · Change plan": "Намерение и план · Шаг 3 · План изменений",
   "The completed intent.md after steps 1–3 ·": "Заполненный intent.md после шагов 1–3 ·",
   "For product owners; the tech lead and the analyst as reviewers": "Владельцам продукта; техлиду и аналитику как проверяющим",
-  "Reset all self-check progress in this browser?": "Сбросить весь прогресс самопроверки в этом браузере?"
+  "Reset all self-check progress in this browser?": "Сбросить весь прогресс самопроверки в этом браузере?",
+  "Start learning": "Начать обучение",
+  "Instructions": "Инструкции",
+  "Windows, Linux, and macOS": "Windows, Linux и macOS",
+  "Passed": "Пройден",
+  "Stage 02: step 1 “Requirements in Git”": "Этап 02: шаг 1 «Требования в Git»",
+  "Git, VS Code, Markdown": "Git, VS Code, Markdown",
+  "Git, VS Code, Jira": "Git, VS Code, Jira",
+  "Git, VS Code, GitLab (Merge Request), Jira": "Git, VS Code, GitLab (Merge Request), Jira",
+  "Git, VS Code, Node.js, OpenSpec CLI, Jira": "Git, VS Code, Node.js, OpenSpec CLI, Jira",
+  "VS Code, OpenSpec CLI, Markdown": "VS Code, OpenSpec CLI, Markdown",
+  "Git, Markdown, and access to the product repositories": "Git, Markdown, доступ к репозиториям продукта",
+  "VS Code, Kilo Code, company-provided model, Git, OpenSpec, Node.js, Jira": "VS Code, Kilo Code, корпоративная модель, Git, OpenSpec, Node.js, Jira",
+  "VS Code, Kilo Code, company-provided model, Git, OpenSpec": "VS Code, Kilo Code, корпоративная модель, Git, OpenSpec",
+  "The beginning of intent.md from step 1": "Начало intent.md с шага 1",
+  "intent.md after steps 1–2": "intent.md после шагов 1–2",
+  "The completed intent.md after steps 1–3": "Заполненный intent.md после шагов 1–3"
 }
