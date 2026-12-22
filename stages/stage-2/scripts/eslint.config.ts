@@ -21,8 +21,27 @@ const folderStructure = createFolderStructure({
   longPathsInfo: false,
 });
 
+// sonarjs looks for assertions only in some files, and only in the second argument.
+const emptyTest = {
+  selector:
+    "CallExpression:matches([callee.name=/^(test|it)$/], [callee.property.name=/^(test|it)$/]) > :function > BlockStatement[body.length=0]",
+  message: "Do not leave a test body empty; assert the behaviour or remove the test.",
+};
+const standard = standardEslintConfig({ rootDir: import.meta.dirname });
+// A later entry replaces the whole list, so repeat the standard selectors for tests.
+const testSelectors = standard
+  .filter(({ files }) => files?.includes("**/*.test.ts"))
+  .flatMap(({ rules }) => {
+    const entry = rules?.["no-restricted-syntax"];
+    return Array.isArray(entry) ? entry.slice(1) : [];
+  });
+
 export default defineConfig([
-  ...standardEslintConfig({ rootDir: import.meta.dirname }),
+  ...standard,
+  {
+    files: ["**/*.test.ts"],
+    rules: { "no-restricted-syntax": ["error", ...testSelectors, emptyTest] },
+  },
   {
     files: ["**/*.ts"],
     // The copied standard stays unchanged, so these extra rules cover only this repository's own code.

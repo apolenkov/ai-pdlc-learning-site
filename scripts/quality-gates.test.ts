@@ -81,16 +81,8 @@ const cases = [
   ['file', '// source line\n'.repeat(501), 'max-lines'],
 ] as const;
 
-await test('lint rejects semantic errors, limit violations and inline bypass while accepting safe code', async (t) => {
-  const project = await isolatedProject(t);
-  const directory = join(project, 'scripts');
-
-  const paths: string[] = [];
-  for (const [name, source] of cases) {
-    const path = join(directory, `${name}.ts`);
-    await writeFile(path, source);
-    paths.push(path);
-  }
+// Lints the fixtures with the repository config and returns the error rules of each file.
+const lintRules = (project: string, paths: string[]) => {
   const result = runTool(project, 'eslint/bin/eslint.js', [
     '--flag',
     'unstable_native_nodejs_ts_config',
@@ -121,12 +113,91 @@ await test('lint rejects semantic errors, limit violations and inline bypass whi
     }
     rulesByFile.set(row.filePath, rules);
   }
+  return rulesByFile;
+};
+
+await test('lint rejects semantic errors, limit violations and inline bypass while accepting safe code', async (t) => {
+  const project = await isolatedProject(t);
+  const directory = join(project, 'scripts');
+
+  const paths: string[] = [];
+  for (const [name, source] of cases) {
+    const path = join(directory, `${name}.ts`);
+    await writeFile(path, source);
+    paths.push(path);
+  }
+  const rulesByFile = lintRules(project, paths);
   for (const [name, , expectedRule] of cases) {
     const path = join(directory, `${name}.ts`);
     assert.ok(rulesByFile.has(path), `${name}: fixture must be included`);
     const rules = rulesByFile.get(path) ?? [];
     if (expectedRule) assert.ok(rules.includes(expectedRule), `${name}: missing ${expectedRule}`);
     else assert.deepEqual(rules, [], 'safe source must pass');
+  }
+});
+
+// Every root directory that holds tests; stages/ folders carry their own configurations.
+const testDirectories = [
+  'scripts',
+  'video/block-0/film/assets/rec',
+  'standards/sdlc-analysis-standard/checks',
+];
+const assertImport = "import assert from 'node:assert/strict';\n";
+const weakTests = [
+  ['good', assertImport + testImport + "await test('sum', () => assert.equal(1 + 1, 2));\n", null],
+  [
+    'duplicate-title',
+    assertImport +
+      testImport +
+      "await test('same', () => assert.equal(1 + 1, 2));\nawait test('same', () => assert.equal(2 + 2, 4));\n",
+    'sonarjs/no-duplicate-test-title',
+  ],
+  [
+    'no-assertion',
+    assertImport +
+      testImport +
+      "await test('sum', () => assert.equal(1 + 1, 2));\nawait test('idle', () => String(1));\n",
+    'sonarjs/assertions-in-tests',
+  ],
+  [
+    'trivial',
+    assertImport + testImport + "await test('trivial', () => assert.ok(true));\n",
+    'sonarjs/no-trivial-assertions',
+  ],
+  // The next files import no assertion library.
+  ['empty', testImport + "await test('empty', () => {});\n", restricted],
+  ['comment', testImport + "await test('later', () => {\n  // nothing yet\n});\n", restricted],
+  [
+    'options',
+    testImport + "await test('slow', { timeout: 5 }, async () => {\n  // nothing yet\n});\n",
+    restricted,
+  ],
+  [
+    'subtest',
+    testImport +
+      "await test('outer', async t => {\n  t.assert.ok(process.env);\n  await t.test('inner', () => {});\n});\n",
+    restricted,
+  ],
+] as const;
+
+await test('lint rejects duplicate, empty and trivial tests in every test directory', async (t) => {
+  const project = await isolatedProject(t);
+  const fixtures: { path: string; expectedRule: string | null }[] = [];
+  for (const directory of testDirectories) {
+    await mkdir(join(project, directory), { recursive: true });
+    for (const [name, source, expectedRule] of weakTests) {
+      const path = join(project, directory, `${name}.test.ts`);
+      await writeFile(path, source);
+      fixtures.push({ path, expectedRule });
+    }
+  }
+  const rulesByFile = lintRules(
+    project,
+    fixtures.map(({ path }) => path),
+  );
+  for (const { path, expectedRule } of fixtures) {
+    assert.ok(rulesByFile.has(path), `${path}: fixture must be included`);
+    assert.deepEqual(rulesByFile.get(path), expectedRule ? [expectedRule] : [], path);
   }
 });
 
