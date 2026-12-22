@@ -36,7 +36,6 @@ span.resource-card__action:hover { background: none; }
 .resource-card__request { margin-top: 16px; padding: 18px 20px; border-top: 1px solid var(--reference-line); background: var(--resource-template-bg); overflow-wrap: anywhere; }
 .resource-card__request h4 { margin: 0 0 8px; font-size: 1.05rem; letter-spacing: -.02em; }
 .resource-card__request > p { margin: 0 0 12px; color: var(--reference-muted); }
-.resource-request__links { font-size: .88rem; }
 /* Кнопки не наследуют шрифт страницы: браузер рисует их Arial (находка lint:ui, правило font-family). */
 .resources-page button { font-family: inherit; }
 .copy-request { display: inline-flex; min-height: 44px; align-items: center; margin-top: 12px; padding: 10px 16px; border: 1px solid var(--reference-blue); border-radius: 8px; background: var(--course-white); color: var(--reference-blue); font-size: .85rem; font-weight: 850; cursor: pointer; }
@@ -54,7 +53,7 @@ span.resource-card__action:hover { background: none; }
 .resource-card > dl > div { min-width: 0; padding: 18px 20px; }
 .resource-card > dl > div + div { border-left: 1px solid var(--reference-line); }
 .resource-card dt, .resource-more dt { margin-bottom: 6px; color: var(--reference-green); font-size: .82rem; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
-.resource-card dd { margin: 0; color: var(--reference-muted); overflow-wrap: anywhere; }
+.resource-card dd, .resource-more dd { margin: 0; color: var(--reference-muted); overflow-wrap: anywhere; }
 .resource-steps { display: grid; gap: 8px; margin: 0; padding-left: 1.25rem; }
 
 .resource-more { border-top: 1px solid var(--reference-line); }
@@ -65,7 +64,6 @@ span.resource-card__action:hover { background: none; }
 .resource-more dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
 .resource-more dl > div { min-width: 0; padding: 16px 20px; }
 .resource-more dl > div + div { border-left: 1px solid var(--reference-line); }
-.resource-more dd { margin: 0; color: var(--reference-muted); overflow-wrap: anywhere; }
 
 .resource-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
 .resource-group h3 { padding: 18px 20px; border-bottom: 1px solid var(--reference-line); background: var(--course-paper-tint); }

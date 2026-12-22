@@ -127,12 +127,6 @@ a.route-stage:hover,
 a.route-stage:focus-visible {
   background: color-mix(in srgb, var(--catalog-mint) 8%, transparent);
 }
-.route-stage--pending {
-  cursor: default;
-}
-a.route-stage--pending {
-  cursor: pointer;
-}
 a.route-stage:focus-visible {
   outline: 3px solid var(--course-white);
   outline-offset: 4px;
@@ -335,11 +329,6 @@ a.route-stage:focus-visible .route-stage__chip {
   .route-stage--future {
     padding-inline: 0;
   }
-}
-.route-stage__cta--soon {
-  background: color-mix(in srgb, var(--course-white) 6%, transparent);
-  color: color-mix(in srgb, var(--course-poster-paper) 62%, transparent);
-  font-weight: 700;
 }
 .route-stage__cta--course {
   background: color-mix(in srgb, var(--catalog-gold) 15%, transparent);

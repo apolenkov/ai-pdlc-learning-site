@@ -33,13 +33,7 @@
   --course-paper-tint: #f8faf7;
   --course-line-green: #a9bdb5;
   /* the "was" side of the was/now compare block */
-  --course-gray-line: #b9b2a4;
-  --course-gray-line-soft: #d8d3c8;
-  --course-gray-fill: #eceae4;
-  --course-gray-ink: #55504a;
-  --course-gray-ink-muted: #6d675c;
   --course-scheme-line: #173229;
-  --course-ink-caption: #5b6b63;
   /* Roles for the remaining colour literals. Each value is the approved colour of its
      cluster; the split steps below keep every replacement inside the token within
      ΔE2000 ≤ 2. */
@@ -90,7 +84,6 @@
   --course-paper-template: #fbfaf4;
   --course-ink-soft: #5b6560;
   --course-paper-dim: #efede6;
-  --course-paper-shade: #e8e3d8;
   --course-paper-soft: #faf8f2;
   --course-ink-warm: #5f5545;
   --course-paper-mid: #ece8de;
@@ -118,8 +111,6 @@
   --course-surface-blue-mist: #f1f6f7;
   --course-surface-teal-mist: #e4f0f2;
   --course-blue-haze: rgba(229, 238, 243, .76);
-  --course-blue-shade: #dde7ed;
-  --course-blue-shade-deep: #dbe5eb;
   /* Ambers and the marker of annotated screenshots. */
   --course-surface-amber-pale: #fbf5e8;
   --course-amber-deep: #8a5a12;
@@ -148,7 +139,6 @@
   /* Translucent shades and lights. */
   --course-shade-ink-7: rgb(31 45 42 / .07);
   --course-shade-ink-8: rgb(31 45 42 / .08);
-  --course-shade-ink-28: rgba(31, 45, 42, .28);
   --course-shade-forest-24: rgb(20 28 24 / .24);
   --course-shade-forest-52: rgb(20 28 24 / .52);
   --course-light-42: rgb(255 255 255 / .42);
@@ -180,20 +170,11 @@
   --course-map-raised: #fffdf7;
   --course-map-soft: #ebe7dc;
   --course-map-muted: #5b625e;
-  --course-map-disabled: #7b817c;
   --course-map-line: #d5d0c4;
   --course-map-blue-soft: #ddeaf1;
-  --course-map-amber-soft: #f8e8c7;
-  --course-map-red: #9b4536;
   --course-map-focus: #215d7a;
-  --course-map-row: #f9f5eb;
-  --course-map-na: #f4f3ee;
-  --course-map-unassessed: #efefec;
   --course-map-tree: #faf8f1;
-  --course-map-current: #f8f2e7;
-  --course-map-current-na: #f3eee4;
   --course-map-warning: #fff6e4;
-  --course-map-warning-ai: #f4f2e8;
   --course-map-shade: rgb(40 50 47 / .08);
   --course-map-muted-strong: #46534d;
   --course-map-blue-strong: #255f7b;

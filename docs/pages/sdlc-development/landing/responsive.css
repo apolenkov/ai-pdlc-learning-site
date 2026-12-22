@@ -211,6 +211,12 @@
    раскрываем сразу: те же keyframes без задержки; «Будущее» остаётся
    пунктиром как направление, а не этап (данные не меняем). */
 @media (max-width: 760px) {
+  .volume-route.is-ready .route-stage:not(.route-stage--future) .route-stage__glyph,
+  .volume-route.is-live .route-stage:not(.route-stage--future) .route-stage__glyph {
+    animation: route-node-ignite 1ms linear 0s both;
+  }
+}
+@media (max-width: 760px), (prefers-reduced-motion: reduce) {
   .volume-route.is-ready .route-stage__agent,
   .volume-route.is-ready .route-stage__role,
   .volume-route.is-live .route-stage__agent,
@@ -218,10 +224,6 @@
     visibility: visible;
     opacity: 1;
     animation: none;
-  }
-  .volume-route.is-ready .route-stage:not(.route-stage--future) .route-stage__glyph,
-  .volume-route.is-live .route-stage:not(.route-stage--future) .route-stage__glyph {
-    animation: route-node-ignite 1ms linear 0s both;
   }
   /* Связки 01→02 … 07→Будущее раскрываем так же сразу: со стаггером
      (--i × 0,8 с + 0,52 с) линия 05→06 рисовалась лишь к ~4 с, и до этого
@@ -250,20 +252,6 @@
     background: var(--course-green-ink);
     color: var(--course-white);
     box-shadow: 0 0 0 6px color-mix(in srgb, var(--catalog-mint) 13%, transparent);
-    animation: none;
-  }
-  .volume-route.is-ready .route-stage__agent,
-  .volume-route.is-live .route-stage__agent,
-  .volume-route.is-ready .route-stage__role,
-  .volume-route.is-live .route-stage__role {
-    visibility: visible;
-    opacity: 1;
-    animation: none;
-  }
-  .volume-route.is-ready .route-track > li:not(:last-child)::after,
-  .volume-route.is-live .route-track > li:not(:last-child)::after {
-    opacity: 1;
-    transform: scaleX(1);
     animation: none;
   }
   .volume-route.is-ready .route-stage__cta--course,
