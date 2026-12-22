@@ -4,7 +4,7 @@ const PROTECTED_TREE_KEYS =
   /^(?:command|code|path|url|href|src|id|anchor|slug|parameter|flag|placeholderValue)$/iu;
 
 const ENTITIES: Readonly<Record<string, string>> = {
-  nbsp: ' ',
+  nbsp: '\u00a0',
   amp: '&',
   quot: '"',
   apos: "'",
@@ -12,17 +12,20 @@ const ENTITIES: Readonly<Record<string, string>> = {
   gt: '>',
 };
 
+/** The text a browser shows for the character references used in the course sources. */
+export const decodeHtmlEntities = (value: string): string =>
+  value.replace(
+    /&(?:#(\d+)|#x([\da-f]+)|(nbsp|amp|quot|apos|lt|gt));/giu,
+    (_entity, decimal?: string, hexadecimal?: string, name?: string) =>
+      name === undefined
+        ? String.fromCodePoint(Number.parseInt((decimal ?? hexadecimal)!, decimal ? 10 : 16))
+        : ENTITIES[name.toLowerCase()]!,
+  );
+
 /** Match source text independent of line breaks, indentation, or HTML non-breaking spaces. */
 export const normalizeTranslationText = (value: string): string =>
-  value
-    .replace(
-      /&(?:#(\d+)|#x([\da-f]+)|(nbsp|amp|quot|apos|lt|gt));/giu,
-      (_entity, decimal?: string, hexadecimal?: string, name?: string) =>
-        name === undefined
-          ? String.fromCodePoint(Number.parseInt((decimal ?? hexadecimal)!, decimal ? 10 : 16))
-          : ENTITIES[name.toLowerCase()]!,
-    )
-    .replace(/[\t\n\r\u00a0 ]+/gu, ' ')
+  decodeHtmlEntities(value)
+    .replace(/[\t\n\r \u00a0]+/gu, ' ')
     .trim()
     .normalize('NFC');
 

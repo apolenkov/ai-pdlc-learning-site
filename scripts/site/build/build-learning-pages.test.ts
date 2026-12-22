@@ -340,11 +340,9 @@ await Promise.all([
     }
   }),
 
-  test('the guide scripts are classic browser scripts without module imports', async () => {
-    for (const name of ['guide-stages', 'guide-data']) {
-      const script = await readFile(join(outputDir, 'ru/guides', `${name}.js`), 'utf8');
-      assert.doesNotMatch(script, /^\s*import\s/mu, `${name}.js must run without a module loader`);
-    }
+  test('the guide script is a classic browser script without module imports', async () => {
+    const script = await readFile(join(outputDir, 'ru/guides/guide-data.js'), 'utf8');
+    assert.doesNotMatch(script, /^\s*import\s/mu, 'guide-data.js must run without a module loader');
   }),
 
   test('building does not modify any source file', async () => {

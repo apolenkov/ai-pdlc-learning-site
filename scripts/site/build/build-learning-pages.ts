@@ -26,11 +26,11 @@ import { renderComparisonTable } from '../pages/comparison-table.ts';
 import { EN_EXAMPLE_CAPTIONS, examplePagePath, renderExamplePage } from '../pages/example-pages.ts';
 import {
   EXAMPLE_MARKDOWN,
-  GUIDE_SCRIPTS,
-  readGuideScriptSource,
+  readGuideScript,
   PUBLIC_GUIDE_BINARY_ASSETS,
   PUBLIC_GUIDE_DOCUMENT_ASSETS,
 } from '../../guides/guide-content.ts';
+import { fillLessonPage, placeLessonRoute } from '../../guides/lesson-page.ts';
 import { readLandingCss, LEARNING_ENHANCEMENT_PARTS } from './learning-enhancements-css.ts';
 import { renderStageMaturityPages } from '../pages/stage-maturity-pages.ts';
 import { pageRedirects, retiredHome, retiredPageRedirects } from './pages-route-manifest.ts';
@@ -402,7 +402,9 @@ export const planLearningSite = async (): Promise<SiteEntry[]> => {
     if (name === 'index.html') content = renderComparisonTable(content);
     write(
       `guides/${name}`,
-      name.endsWith('.html') ? placeHtml(content, '../') : rewriteHome(content, '../'),
+      name.endsWith('.html')
+        ? placeLessonRoute(placeHtml(fillLessonPage(content), '../'))
+        : rewriteHome(content, '../'),
     );
   }
   write(
@@ -419,9 +421,7 @@ export const planLearningSite = async (): Promise<SiteEntry[]> => {
       englishAssets.set(`guides/${name}`, await readMetarepositoryEnglishMarkdown());
     } else await copy(resolve(ROOT, GUIDES, name), `guides/${name}`);
   await addExamplePages(englishSources, write);
-  for (const name of GUIDE_SCRIPTS) {
-    write(`guides/${name}.js`, await readGuideScriptSource(name));
-  }
+  write('guides/guide-data.js', await readGuideScript());
   write('favicon.svg', FAVICON);
   write('favicon.ico', FAVICON);
   if (courseNavigationRow() !== 'public')

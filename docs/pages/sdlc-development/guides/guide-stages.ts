@@ -1,4 +1,4 @@
-import type { LearnerGuides } from '../../../../scripts/learner-guide-types.ts';
+import type { GuideContent, LearnerGuides } from '../../../../scripts/learner-guide-types.ts';
 import { stage as stage0 } from './content/stage-0.ts';
 import { stage as stage1 } from './content/stage-1.ts';
 import { stage as stage2 } from './content/stage-2.ts';
@@ -44,6 +44,10 @@ const stages: LearnerGuides = {
   i4: stageI4,
 };
 
-Object.assign(globalThis, {
-  guideContent: { stages, prerequisites, accessPreparation, guideReferences },
-});
+/** The whole course text. Only the build and its checks read it: a page carries its own lesson, not this data. */
+export const guideContent: GuideContent = {
+  stages,
+  prerequisites,
+  accessPreparation,
+  guideReferences,
+};

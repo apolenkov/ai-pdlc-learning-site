@@ -3,7 +3,6 @@ import { LEARNING_ENHANCEMENT_PARTS } from './learning-enhancements-css.ts';
 import { examplePagePath } from '../pages/example-pages.ts';
 import {
   EXAMPLE_MARKDOWN,
-  GUIDE_SCRIPTS,
   PUBLIC_GUIDE_BINARY_ASSETS,
   PUBLIC_GUIDE_DOCUMENT_ASSETS,
 } from '../../guides/guide-content.ts';
@@ -58,7 +57,7 @@ const rootSiteFiles = [
   ...pageOutputPaths,
   ...pageRedirects.map(({ outputPath }) => outputPath),
   ...runtimeAssets,
-  ...GUIDE_SCRIPTS.map((name) => `guides/${name}.js`),
+  'guides/guide-data.js',
   ...PUBLIC_GUIDE_BINARY_ASSETS.map((asset) => `guides/${asset}`),
   ...PUBLIC_GUIDE_DOCUMENT_ASSETS.map((asset) => `guides/${asset}`),
   ...EXAMPLE_MARKDOWN.map((asset) => `guides/${examplePagePath(asset)}`),

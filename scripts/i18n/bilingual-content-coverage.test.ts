@@ -8,7 +8,7 @@ import type { Page } from 'puppeteer-core';
 
 import { openBuiltSitePage } from '../lib/browser-test-support.ts';
 import { buildLearningSite } from '../site/build/build-learning-pages.ts';
-import { translatedPagePaths } from './bilingual-routes.ts';
+import { englishDictionaryFor, translatedPagePaths } from './bilingual-routes.ts';
 import { examplePagePath } from '../site/pages/example-pages.ts';
 import { EXAMPLE_MARKDOWN, PUBLIC_GUIDE_BINARY_ASSETS } from '../guides/guide-content.ts';
 import { pageOutputPaths } from '../site/build/pages-route-manifest.ts';
@@ -239,7 +239,8 @@ await test('every English-translated route renders without untranslated Russian 
     await openStablePage(page, origin + '/en/' + route);
     const englishLiteralTokens = literalTokensForRoute(route, 'en');
     const result = await scanEnglishPage(page, englishLiteralTokens);
-    const dictionary = await page.evaluate(() => window.courseEnglishDictionary ?? {});
+    // A lesson page carries only the entries its scripts need, so labels are checked against the whole catalog.
+    const dictionary = englishDictionaryFor(route, siteRoot);
     for (const { aria, firstLine } of result.terminalCopyLabels) {
       const context = truncateContext(firstLine);
       const fullLabel = findTranslation(`Скопировать: ${context}`, dictionary);

@@ -27,48 +27,54 @@ const labelOf = (stageId: string, short = true): string => {
   if (!step) throw new Error(`Unknown course step: ${stageId}`);
   return routeLabel(step, short);
 };
-export const mountFooter = (id: GuideId, stage: LearnerGuide): void => {
-  document.querySelectorAll<HTMLElement>('[data-stage-link]').forEach((link) => {
-    const target = link.dataset.stageLink;
-    if (target) link.textContent = labelOf(target);
-    if (target === id) link.setAttribute('aria-current', 'page');
-  });
-  const next = document.querySelector<HTMLAnchorElement>('#next-stage');
-  if (!next) return;
-  const prevStage = routeById(routePrev[id]);
-  if (prevStage) {
-    next.insertAdjacentHTML(
-      'beforebegin',
-      `<a class="footer-nav__prev" id="prev-stage" rel="prev" href="${stageHref(prevStage.id)}">← ${routeLabel(prevStage, true)}</a>`,
-    );
-  }
+/** The link that leads on from the lesson: the next step, a branch of it or the page the course ends on. */
+const nextLinks = (id: GuideId, stage: LearnerGuide): { href: string; text: string }[] => {
   const branches = courseNames.branches.filter((branch) => branch.of === id);
-  if (branches.length) {
-    next.href = stageHref(branches[0]!.id);
-    next.textContent = `${labelOf(branches[0]!.id)} →`;
-    next.insertAdjacentHTML(
-      'afterend',
-      branches
-        .slice(1)
-        .map((branch) => `<a href="${stageHref(branch.id)}">${labelOf(branch.id)} →</a>`)
-        .join(''),
+  if (branches.length)
+    return branches.map((branch) => ({
+      href: stageHref(branch.id),
+      text: `${labelOf(branch.id)} →`,
+    }));
+  const currentIndex = routeStages.findIndex((entry) => entry.id === id);
+  const following = routeStages[currentIndex + 1];
+  const nextId =
+    stage.next ?? (following?.group === 'check' && !following.course ? following.id : null);
+  if (nextId) {
+    const entry = routeById(nextId)!;
+    // Intent guide titles are bare: the course name comes from the route entry, as in the strip.
+    const course = entryCourse(entry);
+    const label = routeLabel(
+      {
+        number: entry.number,
+        group: entry.group,
+        title: guideInfo(nextId).title,
+        ...(course === undefined ? {} : { course }),
+      },
+      true,
     );
-  } else {
-    const currentIndex = routeStages.findIndex((entry) => entry.id === id);
-    const following = routeStages[currentIndex + 1];
-    const nextId =
-      stage.next ?? (following?.group === 'check' && !following.course ? following.id : null);
-    if (nextId) {
-      const entry = routeById(nextId)!;
-      next.href = stageHref(nextId);
-      // Intent guide titles are bare: the course name comes from the route entry, as in the strip.
-      const course = entryCourse(entry);
-      next.textContent = `${routeLabel({ number: entry.number, group: entry.group, title: guideInfo(nextId).title, ...(course === undefined ? {} : { course }) }, true)} →`;
-    } else {
-      next.href =
-        id === 'observation' ? 'index.html#course-map' : '../examples/credit-calculator.html';
-      next.textContent =
-        id === 'observation' ? 'Карта курса →' : 'Открыть исходную версию калькулятора →';
-    }
+    return [{ href: stageHref(nextId), text: `${label} →` }];
   }
+  return id === 'observation'
+    ? [{ href: 'index.html#course-map', text: 'Карта курса →' }]
+    : [
+        {
+          href: '../examples/credit-calculator.html',
+          text: 'Открыть исходную версию калькулятора →',
+        },
+      ];
+};
+
+/** Links of the lesson footer after «back to the route»: the previous step and the way on. */
+export const renderFooterLinks = (id: GuideId, stage: LearnerGuide): string => {
+  const prevStage = routeById(routePrev[id]);
+  const previous = prevStage
+    ? `<a class="footer-nav__prev" id="prev-stage" rel="prev" href="${stageHref(prevStage.id)}">← ${routeLabel(prevStage, true)}</a>`
+    : '';
+  const next = nextLinks(id, stage)
+    .map(
+      ({ href, text }, index) =>
+        `<a${index === 0 ? ' id="next-stage"' : ''} href="${href}">${text}</a>`,
+    )
+    .join('');
+  return previous + next;
 };

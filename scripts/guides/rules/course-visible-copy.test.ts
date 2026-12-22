@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test from 'node:test';
-import { runInNewContext } from 'node:vm';
 
+import { isGuideId } from '../../../docs/pages/sdlc-development/guides/renderer/common.ts';
+import { renderLesson } from '../../../docs/pages/sdlc-development/guides/renderer/lesson.ts';
 import { withoutComments, withoutElements } from '../../lib/html-text.ts';
-import { guideContent, readGuideSource } from '../guide-content.ts';
+import { guideContent } from '../guide-content.ts';
 import { readPageSource } from '../../site/build/page-parts.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
@@ -51,39 +52,15 @@ await test('visible course pages use titles instead of numbered block labels', a
         : await readFile(resolve(directory, file), 'utf8'),
       violations,
     );
-  // The HTML shells receive their instructional copy from both browser scripts.
-  const source = await readGuideSource();
-  for (const stage of Object.keys(guideContent.stages)) {
-    const output: string[] = [];
-    const element = () => ({
-      setAttribute: () => undefined,
-      addEventListener: () => undefined,
-      querySelectorAll: () => [],
-      insertAdjacentHTML: (_position: string, html: string) => output.push(html),
-      set innerHTML(value: string) {
-        output.push(value);
-      },
-      set textContent(value: string) {
-        output.push(value);
-      },
-    });
-    runInNewContext(
-      source,
-      {
-        document: {
-          body: { dataset: { stage }, append: () => undefined },
-          createElement: element,
-          getElementById: element,
-          querySelector: element,
-          querySelectorAll: () => [],
-          title: '',
-        },
-        location: { hash: '' },
-      },
-      { timeout: 1000 },
+  // The page shells get their lesson from the course data.
+  for (const stage of Object.keys(guideContent.stages).filter(isGuideId))
+    checkVisibleCourseText(
+      `rendered guide ${stage}`,
+      Object.values(renderLesson(guideContent, stage, ''))
+        .flatMap((part) => (typeof part === 'string' ? part : Object.values(part)))
+        .join('\n'),
+      violations,
     );
-    checkVisibleCourseText(`rendered guide ${stage}`, output.join('\n'), violations);
-  }
   assert.deepEqual(
     violations,
     [],

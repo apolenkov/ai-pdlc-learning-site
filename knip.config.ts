@@ -11,7 +11,6 @@ const config: KnipConfig = {
     'docs/pages/sdlc-development/guides/assets/video/guide-video.ts',
     'docs/pages/sdlc-development/guides/assets/video/landing-captions.ts',
     'docs/pages/sdlc-development/guides/guide-data.ts',
-    'docs/pages/sdlc-development/guides/guide-stages.ts',
     'docs/pages/sdlc-development/landing.js',
     'scripts/i18n/hebrew/runtime.ts',
     'scripts/i18n/runtime-entry.ts',

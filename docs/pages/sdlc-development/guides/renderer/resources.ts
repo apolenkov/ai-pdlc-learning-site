@@ -1,4 +1,3 @@
-export const sanitizePublishedGuide = (html: string) => html;
 const guideResourceLinkPattern =
   /<a\b(?=[^>]*\bhref="((?:\.\.\/corporate-resources\.html|https:\/\/gitlab\.example\.invalid\/)[^"]*)")[^>]*>[\s\S]*?<\/a>/gu;
 export const markGuideResourceLinks = (html: string) =>

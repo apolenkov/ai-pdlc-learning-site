@@ -2,31 +2,34 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { build } from 'esbuild';
 
-import { translateHtml } from '../html.ts';
+import { translatePage } from '../page-dictionary.ts';
 import type { SiteEntry } from '../bilingual-routes.ts';
 import { SUPPORTED_LOCALES } from '../bilingual-locales.ts';
 import { addLanguageSwitch } from '../bilingual-ui.ts';
 import { hasHebrewPage, hebrewDictionary } from './catalogs.ts';
+import { hebrewDynamicText } from './dynamic-text.ts';
 import { hebrewIntentTemplateEntries } from './intent-templates.ts';
 
 const hebrewRuntimePath = 'he/hebrew-runtime.js';
 const hebrewStylePath = 'he/hebrew.css';
 
-const hebrewPageEntries = (
+const hebrewPageEntries = async (
   source: string,
   path: string,
   root: string,
   chrome: (content: string) => string,
-): SiteEntry[] => {
-  const dictionary = hebrewDictionary(path, root);
+): Promise<SiteEntry[]> => {
+  const { html, dictionary } = await translatePage(
+    source,
+    'he',
+    hebrewDictionary(path, root),
+    hebrewDynamicText,
+  );
   const home = '../'.repeat(path.split('/').length - 1);
   const dataPath = 'course-translations/' + path.replace(/\.html$/u, '.js');
   const payload = JSON.stringify(dictionary).replaceAll('<', '\\u003c');
   const tags = `<link rel="stylesheet" href="${home}hebrew.css"><script defer src="${home}${dataPath}"></script><script defer src="${home}hebrew-runtime.js"></script>`;
-  const page = chrome(translateHtml(source, 'he', dictionary)).replace(
-    '</head>',
-    (end) => tags + end,
-  );
+  const page = chrome(html).replace('</head>', (end) => tags + end);
   return [
     { path: 'he/' + path, content: page },
     { path: 'he/' + dataPath, content: `window.courseHebrewDictionary=Object.freeze(${payload});` },
@@ -71,7 +74,7 @@ export const addHebrewRoutes = async (
     const source =
       templates.get(path) ??
       ('content' in entry ? entry.content : await readFile(entry.from, 'utf8'));
-    const pageEntries = hebrewPageEntries(source, path, root, (page) =>
+    const pageEntries = await hebrewPageEntries(source, path, root, (page) =>
       addLanguageSwitch(page, path, 'he', home, false, home, choices),
     );
     for (const localized of pageEntries) byPath.set(localized.path, localized);

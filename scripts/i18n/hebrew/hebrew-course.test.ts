@@ -16,7 +16,10 @@ const protectedBlocks = (html: string): string[] =>
     const marker =
       /^<(?:pre\b[^>]*\sdata-i18n-pre="(?:prompt|template)"|code\b[^>]*\sdata-i18n-inline="prompt")/u;
     if (!marker.test(block)) return block;
-    return block.replace(/(>)[^<>]+(?=<)/gu, '$1');
+    // A translated prompt is one run of text; the no-wrap spans around flags belong to the source text.
+    return block
+      .replace(/<span class="nobr-flag">([^<]*)<\/span>/gu, '$1')
+      .replace(/(>)[^<>]+(?=<)/gu, '$1');
   });
 
 const isChapter = (value: unknown): value is Record<string, unknown> =>

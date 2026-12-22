@@ -7,7 +7,10 @@ import { truncateContext } from '../../../docs/pages/sdlc-development/guides/ren
 import {
   keepFlagsTogether,
   splitFlags,
+  tightenCodePunctuation,
 } from '../../../docs/pages/sdlc-development/guides/renderer/inline-code.ts';
+import { renderLesson } from '../../../docs/pages/sdlc-development/guides/renderer/lesson.ts';
+import { guideContent } from '../guide-content.ts';
 import { GUIDE_IDS, renderGuide } from '../learner-guide-test-support.ts';
 import { mediaBlock, rule } from '../../lib/css-test-support.ts';
 
@@ -89,39 +92,10 @@ await test('the preparation card is marked, so its two paragraphs get spacing', 
   }
 });
 
-/** A host element that answers every selector the guide script asks main for, and records what the enhancers do to it. */
-const enhancedHost = () => {
-  const replaced: string[] = [];
-  const classes: string[] = [];
-  const flagText = {
-    nodeType: 3,
-    nodeValue: 'openspec init --tools none',
-    replaceWith: () => replaced.push('flag'),
-  };
-  const colonText = { nodeType: 3, nodeValue: ': команда создаёт структуру' };
-  const host = {
-    childNodes: [flagText],
-    nextSibling: colonText,
-    closest: () => null,
-    querySelectorAll: () => [],
-    classList: { add: (name: string) => classes.push(name) },
-    dataset: {},
-    hasAttribute: () => false,
-    getAttribute: () => null,
-    setAttribute: () => undefined,
-    addEventListener: () => undefined,
-  };
-  return { host, replaced, classes } satisfies { host: unknown } & Record<string, unknown>;
-};
-
-await test('the guide script runs both inline-code enhancers on the rendered body', async () => {
-  const { host, replaced, classes } = enhancedHost();
-  await renderGuide('3', undefined, { containers: [host], classes: {} });
-  assert.ok(replaced.length > 0, 'keepFlagsTogether is called: the --flag text node is replaced');
-  assert.ok(
-    classes.includes('code--tight'),
-    'tightenCodePunctuation is called: the chip is marked',
-  );
+await test('a lesson keeps its flags whole and its chips tight before punctuation', () => {
+  const { body } = renderLesson(guideContent, '3', '');
+  assert.match(body, /<span class="nobr-flag">--[a-z-]+<\/span>/u);
+  assert.match(body, /<code class="code--tight">[^<]+<\/code>[:;,.!?)»]/u);
 });
 
 const ENHANCEMENTS =
@@ -205,59 +179,29 @@ await test('a wrapped step-toc link keeps its number on the first line', async (
   );
 });
 
-/** The enhancer only calls querySelectorAll on its root, so a stub with that method stands in for a ParentNode. */
-const isDomRoot = (value: { querySelectorAll: unknown }): value is ParentNode =>
-  typeof value.querySelectorAll === 'function';
-
-/** A host element: matches a selector by tag, reports an svg ancestor through closest, records what replaces its text node. */
-const flagHost = (tag: string, insideSvg: boolean) => {
-  const wrapped: string[] = [];
-  const text = {
-    nodeType: 3,
-    nodeValue: 'openspec init --tools none',
-    replaceWith: (fragment: { parts: unknown[] }) => {
-      wrapped.push(...fragment.parts.map((part) => JSON.stringify(part)));
-    },
-  };
-  return {
-    tag,
-    wrapped,
-    childNodes: [text],
-    closest: (selector: string) => (insideSvg && selector.includes('svg') ? {} : null),
-  };
-};
-
-await test('a flag is wrapped in a figcaption but never inside an svg', () => {
-  const caption = flagHost('figcaption', false);
-  const svgText = flagHost('text', true);
-  const hosts = [caption, svgText];
-  // The root answers like the DOM: «*» matches every host, a narrower selector only the tags it names.
-  const root = {
-    querySelectorAll: (selector: string) =>
-      hosts.filter((host) => selector === '*' || selector.split(/\s*,\s*/u).includes(host.tag)),
-  };
-  const previous = Reflect.get(globalThis, 'document');
-  Reflect.set(globalThis, 'document', {
-    createDocumentFragment: () => {
-      const parts: unknown[] = [];
-      return { parts, append: (part: unknown) => parts.push(part) };
-    },
-    createElement: () => ({ className: '', textContent: '' }),
-  });
-  try {
-    assert.ok(isDomRoot(root));
-    keepFlagsTogether(root);
-  } finally {
-    Reflect.set(globalThis, 'document', previous);
-  }
-  assert.ok(caption.wrapped.length > 0, 'the figcaption text gets the nowrap flag span');
-  assert.ok(
-    caption.wrapped.some((part) => part.includes('nobr-flag') && part.includes('--tools')),
-    'the span carries the flag text',
-  );
+await test('a flag is wrapped in text and code but never inside an svg, a script or an attribute', () => {
   assert.equal(
-    svgText.wrapped.length,
-    0,
-    'svg text must stay a plain text node: a span would drop the flag from the scheme',
+    keepFlagsTogether('<figcaption title="x --tools">openspec init --tools none</figcaption>'),
+    '<figcaption title="x --tools">openspec init <span class="nobr-flag">--tools</span> none</figcaption>',
   );
+  for (const html of [
+    '<svg><text>openspec init --tools none</text></svg>',
+    '<style>:root{--ink:#000}</style>',
+    '<!-- --tools -->',
+  ])
+    assert.equal(keepFlagsTogether(html), html);
+  assert.match(keepFlagsTogether('<svg><path/></svg><p>--all</p>'), /nobr-flag/u);
+});
+
+await test('only an inline chip right before punctuation loses its right padding', () => {
+  assert.equal(
+    tightenCodePunctuation('<code>AGENTS.md</code>: правила, <code class="x">a</code>.'),
+    '<code class="code--tight">AGENTS.md</code>: правила, <code class="x code--tight">a</code>.',
+  );
+  for (const html of [
+    '<code>AGENTS.md</code> — правила',
+    '<code>a</code><b>:</b>',
+    '<pre><code>git status</code>: x</pre>',
+  ])
+    assert.equal(tightenCodePunctuation(html), html);
 });

@@ -196,6 +196,8 @@ body[data-stage]:not(.route-page) .proof>strong{font-size:1rem;color:var(--ink)}
 @media(min-width:761px){
   html.has-course-route body[data-stage]:not(.route-page) .site-crumbs{padding-top:32px}
 }
+/* Without scripts nothing measures the route strip, so it stays in the page flow instead of covering the text. */
+html:not(.has-course-route) .course-route{position:static;margin:0 auto 16px;transform:none;max-width:100%}
 .step-link--download::after{content:none}
 /* A resource link already carries its own ↗ (markGuideResourceLinks): the step link adds no second one. */
 .step-link:has(.guide-newtab)::after{content:none}

@@ -1,5 +1,6 @@
 export {
   attachHebrewPrefix,
+  decodeHtmlEntities,
   findTranslation,
   localizeHebrewText,
   normalizeTranslationText,
