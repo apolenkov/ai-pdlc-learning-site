@@ -57,7 +57,7 @@ const protectedPhrases = (source: string): string[] => {
 const literalIdentifiers = (source: string): string[] =>
   [
     ...source.matchAll(
-      /`([^`]+)`|(?:граница-[бв]|другая-граница|черновик\.txt|(?:без|с)-git|ФТ-\d+|Проверка Pull|Первая версия intent|<(?:REPOSITORY_LINK|STEP_3_REQUEST_LINK)>)/gu,
+      /`([^`]+)`|(?:boundary-[bc]|other-boundary|draft\.txt|with(?:out)?-git|FR-\d+|Pull check|First version of intent|<(?:REPOSITORY_LINK|STEP_3_REQUEST_LINK)>)/gu,
     ),
   ].map(([match, code]) => code ?? match);
 
@@ -137,7 +137,6 @@ const missingEnglishLiterals = (key: string, translated: string): string[] => {
     numbers(isoDates(phrase)).join('|') !== numbers(isoDates(translated)).join('|')
   )
     missing.push('numbers');
-  // A branch or folder of the exercise keeps its Russian name in every language.
   if (
     (translated.match(/[\p{Script=Cyrillic}-]+/gu) ?? []).some(
       (word) => word !== '-' && !phrase.includes(word),

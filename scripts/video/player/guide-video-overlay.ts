@@ -18,7 +18,7 @@ const overlayLabel = (
 ): string => {
   if (host) return `Preparation extra · ${host.title} · ${extraTitle}`;
   if (current) return routeLabel(current);
-  return onIntentPage ? 'Video: Intent and Plan course' : 'Video: course map';
+  return onIntentPage ? 'Video: Intent and plan course' : 'Video: course map';
 };
 
 const routeEnding = (next: readonly Step[], current: Step | undefined): string => {

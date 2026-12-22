@@ -122,8 +122,8 @@
   },
   "guides": {
     "0": {
-      "title": "Why Change the Process and How Analysis Works",
-      "short": "Why we are changing the process",
+      "title": "Why change the process and how analysis works",
+      "short": "Why change the process",
       "gain": "Understand why the process is changing and have documented an intent (intent.md)",
       "needs": "Browser",
       "file": "p1-zachem.html",
@@ -142,7 +142,7 @@
       "audience": "Analysts moving from an intent to a specification"
     },
     "2": {
-      "title": "Review and Agree on Requirements",
+      "title": "Review and agree on requirements",
       "short": "Review and agree on requirements",
       "gain": "Requirements reviewed and accepted: product owner approval and comments from an analyst and tech lead",
       "needs": "Git, VS Code, GitLab (Merge Request), Jira",
@@ -152,7 +152,7 @@
       "audience": "Analysts, product owners, and technical requirements reviewers"
     },
     "3": {
-      "title": "Document a Change with OpenSpec",
+      "title": "Document a change with OpenSpec",
       "short": "Change with OpenSpec",
       "gain": "An accepted OpenSpec change, ready to be used in product context",
       "needs": "Git, VS Code, Node.js, OpenSpec CLI, Jira",
@@ -172,7 +172,7 @@
       "audience": "Analysts, tech leads, and architects after course step 5 or 6"
     },
     "delivery": {
-      "title": "Build from Agreed Requirements",
+      "title": "Build from agreed requirements",
       "short": "Development workshop",
       "gain": "Code and an archive for the accepted change",
       "needs": "VS Code, Kilo Code, company-provided model, Git, OpenSpec",
@@ -182,7 +182,7 @@
       "audience": "Developers and analysts who verify behavior against scenarios"
     },
     "4-team": {
-      "title": "How a Product Team Works",
+      "title": "How a product team works",
       "short": "Product team",
       "gain": "See the target setup: roles, repositories, and access",
       "needs": "Browser",
@@ -212,7 +212,7 @@
       "audience": "Analysts working on an existing product"
     },
     "sdd": {
-      "title": "What Are SDD and OpenSpec?",
+      "title": "What are SDD and OpenSpec?",
       "short": "SDD and OpenSpec",
       "gain": "Understand the SDD approach and the OpenSpec standard",
       "needs": "Browser",
@@ -222,7 +222,7 @@
       "audience": "Analysts before hands-on requirements work"
     },
     "3-star": {
-      "title": "Requirements in Product Context",
+      "title": "Requirements in product context",
       "short": "Product context",
       "gain": "An accepted change in the product metarepository",
       "needs": "VS Code, Kilo Code, company-provided model, Git, OpenSpec, Node.js, Jira",
@@ -345,8 +345,8 @@
       "id": "dark",
       "code": "П3+",
       "after": "sdd",
-      "title": "The Factory: A Possible Future",
-      "short": "The Factory: A Possible Future",
+      "title": "The Factory: a possible future",
+      "short": "The Factory: a possible future",
       "href": "p3-sdd.html#step-06",
       "gain": "Where the process can lead: a continuous improvement loop with people retaining responsibility for review.",
       "goal": "explain how the self-improvement loop works and why review stays with people",

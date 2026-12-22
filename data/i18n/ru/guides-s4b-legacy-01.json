@@ -101,5 +101,6 @@
   "Check your decisions against the list:": "Проверьте свои решения по списку:",
   "Term: observations outrank documents — a whole number of months from 1, with no upper limit; the term limit is a separate change.": "Срок: наблюдения важнее документов — целое число месяцев от 1, верхней границы нет; ограничение срока — отдельное изменение.",
   "Initial values: 3,000,000 ₽, 16%, 240 months, result “—”.": "Начальные значения: 3 000 000 ₽, 16%, 240 месяцев, результат «—».",
-  "Error: as is now — a generic message and the previous result stay on screen; this is a known defect fixed by Intent 1. Also check an empty amount, a negative rate, and a rate above 100.": "Ошибка: как есть сейчас — общее сообщение и прежний результат на экране; это известный дефект, его исправляет замысел 1. Проверьте также пустую сумму, отрицательную ставку и ставку больше 100."
+  "Error: as is now — a generic message and the previous result stay on screen; this is a known defect fixed by Intent 1. Also check an empty amount, a negative rate, and a rate above 100.": "Ошибка: как есть сейчас — общее сообщение и прежний результат на экране; это известный дефект, его исправляет замысел 1. Проверьте также пустую сумму, отрицательную ставку и ставку больше 100.",
+  "specs/<component>/spec.md": "specs/<компонент>/spec.md"
 }

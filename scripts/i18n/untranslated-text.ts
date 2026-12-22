@@ -49,7 +49,9 @@ export const englishOnPage = (html: string, locale: Locale): string[] => {
     .filter((token) => tagName(token) !== 'meta' || TEXT_META.test(token))
     .map((token) => (token.startsWith('<') ? token.replace(ARIA_CODES, '') : token))
     .join('');
-  rewriteTextRuns(visible, ({ source }) => {
+  // Code is the same in every edition, unless the Russian catalog has a text for it.
+  rewriteTextRuns(visible, ({ kind, source }) => {
+    if (kind === 'code') return undefined;
     const text = normalizeTranslationText(source);
     if (ENGLISH.test(text) && !OWN_LETTERS[locale].test(text)) found.add(text);
     return undefined;

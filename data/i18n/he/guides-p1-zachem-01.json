@@ -40,7 +40,7 @@
   "The architect is not always involved, only when the change touches data, integrations, security or performance. The architect writes design.md and leaves a comment.": "הארכיטקט מצטרף כשהשינוי נוגע לנתונים, לממשקים עם מערכות אחרות, לאבטחה או לביצועים. הוא כותב design.md ומשאיר הערה.",
   "Architect: writes design.md (ADR) and leaves a comment when a trigger applies (data, integrations, security, performance) or when there is a dispute.": "הארכיטקט כותב design.md ‏(ADR) ומשאיר הערה כשמתקיים אחד התנאים (נתונים, ממשקים, אבטחה, ביצועים) או כשיש מחלוקת.",
   "Architect: on a trigger or a dispute": "הארכיטקט מצטרף כשמתקיים אחד התנאים או כשיש מחלוקת",
-  "Architect: the preparation section “Why we are changing the process”, course step 2 and the example": "הארכיטקט: יחידת ההכנה ״למה משנים את התהליך״ ושלב 2 בקורס, וכן הדוגמה של",
+  "Architect: the preparation section “Why change the process”, course step 2 and the example": "הארכיטקט: יחידת ההכנה ״למה משנים את התהליך״ ושלב 2 בקורס, וכן הדוגמה של",
   "Architecture": "ארכיטקטורה",
   "To archive": "לארכיב",
   "The Intent describes the problem without prescribing a solution. It names the outcome, the scope and observable signs of success. Every question has an addressee, and the header names the source of the request. This Intent becomes the input for the requirements in step 1 “Requirements in Git” and for the review that follows in step 2 “Review and agree on requirements”.": "מסמך הכוונה מתאר את הבעיה בלי להקדים פתרון, ומפרט את התוצאה, הגבולות וסימני ההצלחה שניתן לראות. לכל שאלה מצוין למי להפנות אותה. בכותרת מופיע מקור הפנייה. מסמך זה ישמש בסיס לדרישות בשלב 1 ״דרישות ב־Git״ ולבדיקה בשלב 2 ״בדיקה והסכמה״.",

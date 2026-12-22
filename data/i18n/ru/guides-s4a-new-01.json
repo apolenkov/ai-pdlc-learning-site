@@ -71,7 +71,7 @@
   "using the block below. The analyst helps clarify the meaning of the five answers and keeps them in this file.": "по блоку ниже. Аналитик помогает уточнить смысл пяти ответов, сохраняя их в этом файле.",
   "Give the model the second block: create": "Передайте модели второй блок: создать",
   ". One capability —": ". Одна возможность —",
-  ", as in step 5 “Product Context”; the team decides how to split it into components.": ", как на шаге 5 «Контекст продукта»; разбиение по компонентам выбирает команда.",
+  ", as in step 5 “Product context”; the team decides how to split it into components.": ", как на шаге 5 «Контекст продукта»; разбиение по компонентам выбирает команда.",
   "Product owner's answers to the model's questions (for the exercise):": "Ответы владельца продукта на вопросы модели (учебные):",
   "initial values 3,000,000 ₽, 16%, 240 months; the payment is in whole rubles. 120,000 ₽ / 0% / 12 months → 10,000 ₽; 10,001 ₽ / 0% / 2 months → 5,001 ₽. There are no amount or term limits yet; nothing is stored. These are the product owner's answers, not observations: the product does not exist yet. Record the answers in": "начальные значения 3 000 000 ₽, 16%, 240 месяцев; платёж — целые рубли. 120 000 ₽ / 0% / 12 месяцев → 10 000 ₽; 10 001 ₽ / 0% / 2 месяца → 5 001 ₽. Ограничений суммы и срока пока нет; ничего не хранится. Это ответы владельца продукта, а не наблюдения: продукта ещё нет. Запишите ответы в",
   "If the product owner has not decided yet, leave an open question in": "Если владелец продукта ещё не решил вопрос, оставьте открытый вопрос в",
@@ -79,5 +79,7 @@
   "contains only ADDED requirements. In": "содержит только ADDED-требования. В",
   "implementation tasks are open.": "задачи реализации открыты.",
   "is not needed: there is no integration with an external system and no other triggers or dispute, so no architect is required. In course step 5, there is such a trigger — the bank's system.": "не нужен: связи с внешней системой нет, других признаков и спора нет — архитектор не требуется. На шаге 5 курса такой признак есть — система банка.",
-  "Product owner's intent · intent-0-monthly-payment.md": "Замысел владельца продукта · intent-0-monthly-payment.md"
+  "Product owner's intent · intent-0-monthly-payment.md": "Замысел владельца продукта · intent-0-monthly-payment.md",
+  "docs: describe the first payment calculation": "docs: описать первый расчёт платежа",
+  "git commit -m \"docs: describe the first payment calculation\"": "git commit -m \"docs: описать первый расчёт платежа\""
 }

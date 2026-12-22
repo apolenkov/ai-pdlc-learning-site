@@ -11,7 +11,7 @@
                 <tr><th scope="row">5. Product context</th><td data-label="Requirements">Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), npm, and the OpenSpec CLI; VS Code with Kilo Code and an approved model; permission to create a task in your team project and link it to the course epic.</td></tr>
                 <tr><th scope="row">6a. Starting requirements for a new product</th><td data-label="Requirements">An empty repository provided by the organizer; Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), the OpenSpec CLI, and VS Code with Kilo Code and a model.</td></tr>
                 <tr><th scope="row">6b. Documenting an existing product</th><td data-label="Requirements">A legacy baseline provided by the organizer; Git for your copy, Word, a text export from Confluence, and VS Code with Kilo Code and a model.</td></tr>
-                <tr><th scope="row">7. Development practicum</th><td data-label="Requirements">The accepted Step 5 baseline and two folders, a requirements fork and a code copy. Git, the OpenSpec CLI, and VS Code with Kilo Code and a model are required.</td></tr>
+                <tr><th scope="row">7. Development workshop</th><td data-label="Requirements">The accepted Step 5 baseline and two folders, a requirements fork and a code copy. Git, the OpenSpec CLI, and VS Code with Kilo Code and a model are required.</td></tr>
               </tbody>
             </table>
           </div>
@@ -38,7 +38,7 @@
                 <li>Sign in to GitLab using <strong>SAML Single Sign-On</strong>.</li>
                 <li>Create a token: avatar → <strong>Edit profile</strong> → <strong>Access tokens</strong> → <strong>Add new token</strong>; name <code>course-git</code>, set a short expiry, and choose scopes <code>read_repository</code> and <code>write_repository</code>; copy the token now. It is shown only once.</li>
                 <li>At the first <code>clone</code> or <code>push</code>: <strong>Username</strong> — your company GitLab username, <strong>Password</strong> — the token, not your domain password.</li>
-                <li>Check repository access: <code>git ls-remote https://&lt;адрес GitLab&gt;/&lt;логин&gt;/&lt;репозиторий&gt;.git</code>. You should see the repository refs, including branches and tags. If you get an access error, check the token and SAML sign-in.</li>
+                <li>Check repository access: <code>git ls-remote https://&lt;GitLab address&gt;/&lt;username&gt;/&lt;repository&gt;.git</code>. You should see the repository refs, including branches and tags. If you get an access error, check the token and SAML sign-in.</li>
                 <li>Check the credential manager: <code>git config --global --get credential.helper</code>. You should see the helper name, for example <code>manager</code> on Windows or <code>osxkeychain</code> on macOS. An empty response means Git will ask for your username and token each time.</li>
                 <li>Fetch updates for remote branches: <code>git fetch</code>. The command should finish without errors and show any new branches.</li>
                 <li>Check your branch: <code>git status --short --branch</code>. Your branch status shows how far it is ahead of or behind <code>origin</code>.</li>

@@ -2,7 +2,7 @@ import type { StepLevel } from './level-types.ts';
 
 export const levels1: Record<string, StepLevel> = {
   'step-01': {
-    novice: `<ul><li>Input and output: the input to step 1 “Requirements in Git” is your Intent from the “Why we change the process” preparation (or one written from a request); the output is the Intent with its source and a personal issue where you will later add a link to the result.</li><li>Example: the Intent “the customer understands why the calculation failed” and the task “Clarify the credit calculator result behavior on error”.</li><li>Where: in Jira, first find the issue assigned to you in your team's project. The form <strong>Create Issue</strong> (type Task, fields Summary, Priority) is needed only if you have no issue yet.</li></ul>`,
+    novice: `<ul><li>Input and output: the input to step 1 “Requirements in Git” is your Intent from the “Why change the process” preparation (or one written from a request); the output is the Intent with its source and a personal issue where you will later add a link to the result.</li><li>Example: the Intent “the customer understands why the calculation failed” and the task “Clarify the credit calculator result behavior on error”.</li><li>Where: in Jira, first find the issue assigned to you in your team's project. The form <strong>Create Issue</strong> (type Task, fields Summary, Priority) is needed only if you have no issue yet.</li></ul>`,
     known: `<p>Artifacts: <code>intents/clear-calculation-result.md</code> (the accepted Intent) and a personal issue in your team's project, with the course training epic as its parent. The issue holds the status, the discussion and a link to the branch; the requirements text is not stored in it.</p>`,
   },
   'step-02': {

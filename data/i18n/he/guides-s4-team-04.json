@@ -22,7 +22,7 @@
   "writes": "כותב",
   "writes design.md and comments on the MR when needed": "כותב design.md ומגיב ל-MR לפי הצורך",
   "writes code; another model reviews it in a new read-only task": "כותב קוד; מודל אחר בודק במשימה חדשה רק לקריאה",
-  "optionally, a draft Intent, as in the “Why we are changing the process” preparation": "לפי הצורך – טיוטת רעיון, כמו בהכנת \"למה אנחנו משנים את התהליך\"",
+  "optionally, a draft Intent, as in the “Why change the process” preparation": "לפי הצורך – טיוטת רעיון, כמו בהכנת \"למה אנחנו משנים את התהליך\"",
   "optional, read-only": "לפי הצורך, רק לקריאה",
   "edits or comments, a decision (for a significant one, an architecture decision record, ADR)": "תיקונים או הערות, החלטה (במקרים משמעותיים - תיעוד של החלטה ארכיטקטונית, ADR)",
   "the accepted Intent, the provided base, the task in Jira": "תוכנית שהתקבלה, בסיס נתונים, משימה ב-Jira",

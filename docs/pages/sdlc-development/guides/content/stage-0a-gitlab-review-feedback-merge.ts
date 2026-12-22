@@ -12,7 +12,7 @@ export const steps: LearnerStep[] = [
     actions: [
       'In VS Code: in the same limit-rows branch, replace the item with “- If there are more than 10,000 rows, the system suggests narrowing the filter”, save intent.md and check the diff in Source Control.<br>In the terminal:<pre><code>git diff -- intent.md</code></pre>',
       'In VS Code: select intent.md via <strong>Stage Changes</strong>.<br>In the terminal:<pre><code>git add intent.md</code></pre>Staged Changes contains only intent.md.',
-      'In VS Code: make <strong>Commit</strong> with the reason “Clarify behavior above the limit” (Clarify behavior above the limit).<br>In the terminal:<pre><code>git commit -m &quot;Уточнить поведение сверх предела&quot;</code></pre>A commit with the fix is created.',
+      'In VS Code: make <strong>Commit</strong> with the reason “Clarify behavior above the limit” (Clarify behavior above the limit).<br>In the terminal:<pre><code>git commit -m &quot;Clarify behavior above the limit&quot;</code></pre>A commit with the fix is created.',
       'In VS Code: click <strong>Push</strong> (send).<br>In the terminal:<pre><code>git push</code></pre>The same MR is updated; the new wording is visible in Changes.',
       'In GitLab: open the same MR, check the wording in Changes and reply to the comment. Do not create a second request. If the reviewer asked for another review, click <strong>Re-request review</strong> (request review again) next to their name; once agreed, click <strong>Resolve thread</strong> (resolve thread). Under the project rules, approval and comments must apply to the latest version.',
     ],

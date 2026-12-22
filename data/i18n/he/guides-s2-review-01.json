@@ -24,7 +24,7 @@
   "1. Is there anything beyond the Intent?": "1. האם יש כאן תכנון מורכב מדי?",
   "1. Is there anything beyond the Intent? → Intent: “Outcome” and “Boundaries”. 2. Is anything missing? → Every check and promise in the Intent needs a scenario. 3. Do the numbers match the Intent? → Compare the values in the rules and scenarios with the numbers in the Intent. 4. Are there any contradictions? → Compare the behavior in the draft with the rules in the Intent. 5. Is previously accepted content untouched? → For each “−” line in the diff, ask: why was it removed?": "1. האם יש עוד מידע מעבר לתוכנית? ← התוכנית: \"תוצאה\" ו\"גבולות\". 2. האם חסר משהו? ← כל בדיקה והבטחה של התוכנית צריכות להיות מיוצגות בסצנה. 3. האם המספרים תואמים לתוכנית? ← השוו את הערכים בכללים ובסצנות עם המספרים של התוכנית. 4. האם יש סתירות? ← השוו את ההתנהגות בסקיצה עם הכללים של התוכנית. 5. האם הוסר משהו שכבר הוסף? ← עבור כל שורה עם סימן \"−\" בהבדל, שאלו: מדוע הוסר?",
   "2. Is anything missing?": "2. האם חסר משהו?",
-  "3 · Document a Change with OpenSpec →": "3 · מיישמים שינוי ב-OpenSpec ←",
+  "3 · Document a change with OpenSpec →": "3 · מיישמים שינוי ב-OpenSpec ←",
   "3. Do the numbers match the Intent?": "3. האם המספרים תואמים את התכנון?",
   "4. Are there any contradictions?": "4. האם יש סתירות?",
   "5. Is previously accepted content untouched?": "5. האם זה כבר נעשה?",

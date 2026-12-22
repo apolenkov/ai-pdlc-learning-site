@@ -9,7 +9,7 @@
   "The assigned reviewer checks the diff and test results. Merge is allowed only after the required approval and passing project checks.": "המעריך המוסמך בודק את diff ואת תוצאות הבדיקות. רק לאחר אישור חובה ובדיקות מעקב, ניתן לאפשר את השילוב.",
   "The responsible person checks the accepted revision against the approved diff and check results, then records the acceptance decision.": "האדם האחראי משווה את הגרסה שהתקבלה עם הגרסה המאושרת (diff) ואת תוצאות הבדיקות, ולאחר מכן מתעד את ההחלטה לקבל.",
   "Before changing code, the developer checks the change against the accepted requirement. They show the product owner or reviewer what was done and what remains.": "לפני השינוי, המפתח בודק את השינוי מול הדרישה המקובלת. התוצאה מוצגת לבעל המוצר או למבקר, יחד עם תיאור של מה שנעשה ומה נותר.",
-  "Go to the development practicum →": "להתקדם למעבדה לפיתוח ←",
+  "Go to the development workshop →": "להתקדם למעבדה לפיתוח ←",
   "The reviewer checks the result against the requirement using a working example and lists any untested cases.": "המבקר בודק את התוצאה מול הדרישה ומסמן בנפרד מקרים שלא נבדקו.",
   "Work in a branch using small commits. The merge request links to the requirement, automated tests run for the change, and a reviewer examines the diff.": "העבודה מתבצעת באמצעות שינויים קטנים. בקשת השילוב מתארת את הקשר לדרישה, ובדיקות אוטומטיות מופעלות עבור השינוי, והבודק בוחן את diff.",
   "Split the change into reviewable commits and add repeatable automated checks.": "לחלק את השינוי ל-קוממיז ניתנים לניהול ולהוסיף בדיקות אוטומטיות חוזרות.",

@@ -42,11 +42,20 @@ const place = (run: TextRun, found: string, markup: boolean): string => {
   return leading + (markup ? placeTranslation(run, text) : text) + trailing;
 };
 
-/** Translate a run as a whole, or the texts between its placeholders when the whole has no entry. */
+/**
+ * Translate a run as a whole, or the texts between its placeholders when the whole has no entry.
+ * Code stays as it is unless the catalog names it: a commit message, a placeholder, a comment.
+ */
 export const translateScriptRun =
-  (lookup: PhraseLookup, has: (phrase: string) => boolean): RewriteRun =>
+  (lookup: PhraseLookup, has: (phrase: string) => boolean, code: PhraseLookup): RewriteRun =>
   (run, markup) => {
     const phrase = normalizeTranslationText(catalogText(run.source));
+    if (run.kind === 'code') {
+      const found = code(phrase);
+      if (found === undefined) return undefined;
+      const placed = place(run, found, markup);
+      return run.source.includes('&quot;') ? placed.replaceAll('"', '&quot;') : placed;
+    }
     const words = run.source.replace(PLACEHOLDER, '').replace(/&[#\w]+;/gu, '');
     if (!/\p{L}/u.test(words) && !has(phrase)) return undefined;
     if (!run.source.includes(OPEN) || has(phrase)) {

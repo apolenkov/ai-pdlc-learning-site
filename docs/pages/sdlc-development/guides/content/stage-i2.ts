@@ -5,7 +5,7 @@ import { intentFigure } from './intent-figure.ts';
 export const stage: LearnerGuide = {
   title: courseNames.guides['i2'].title,
   summary:
-    'Input: the beginning of intent.md with <a href="i1-effect.html">course step 1 “Problem and impact”</a>: Problem, Outcome, Success Measures.',
+    'Input: the beginning of intent.md with <a href="i1-effect.html">course step 1 “Problem and outcome”</a>: Problem, Outcome, Success Measures.',
   output:
     'In intent.md, the header and the “Boundaries” and “Open questions” sections are filled in. You named the people and systems affected by the change and stated what falls outside its boundaries. Every open question has an addressee, a source, and a deadline.',
   check: [
@@ -43,10 +43,10 @@ export const stage: LearnerGuide = {
       figure: {
         html: intentFigure({
           id: 'i2-fig',
-          title: 'What step 2 of the course, “Boundaries and Questions,” adds',
+          title: 'What step 2 of the course, “Boundaries and questions,” adds',
           desc: 'At the start of intent.md, add the document header, the boundaries, and the open questions. For each question, name who will answer it, give its source, and set a deadline.',
           caption:
-            'Step 2 of the course, “Boundaries and Questions,” adds three parts to the beginning of intent.md: boundaries, questions with an addressee, and the header.',
+            'Step 2 of the course, “Boundaries and questions,” adds three parts to the beginning of intent.md: boundaries, questions with an addressee, and the header.',
           arrows: true,
           rows: [
             [

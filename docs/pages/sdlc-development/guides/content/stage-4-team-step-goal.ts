@@ -2,7 +2,7 @@ import type { LearnerStep } from '../../../../../scripts/learner-guide-types.ts'
 
 export const steps: LearnerStep[] = [
   {
-    title: 'Why step 5 “Product Context” is needed: problem → goal',
+    title: 'Why step 5 “Product context” is needed: problem → goal',
     actions: [
       'Find five signs of the target picture: one source for each kind of information; approval on a specific version; the model sees the same context as people; a “requirement → code → release” chain with full version IDs (SHA is the version ID in Git); rules are written down in the repository and in the MR template, and GitLab checks what it can.',
       'Ask yourself which team member needs which part of the picture. The next step shows the roles.',

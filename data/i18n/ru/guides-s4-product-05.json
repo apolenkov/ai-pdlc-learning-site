@@ -11,7 +11,7 @@
   "The organizer built and verified the baseline: the six handout fields point to the organizer's meta-repository and branch, not to your history from course step 3. Fork, clone, and branch selection follow the items above; record the set of changes, the final scenarios, and the numbers only from the kit's actual files, without carrying over the results of your course step 3.": "Базу собрал и проверил организатор: шесть полей выдачи указывают на его метарепозиторий и ветку, а не на вашу историю шага 3 курса. Форк, копия и выбор ветки — по пунктам выше; состав изменений, итоговые сценарии и числа фиксируйте только по фактическим файлам комплекта, без переноса итогов вашего шага 3 курса.",
   "Your own copy: fork and local copy": "Своя копия: форк и копия на компьютере",
   "Shared metarepository → your fork on the server → working copy on your computer; then the issued branch is selected.": "Общий метарепозиторий → ваш форк на сервере → рабочая копия на компьютере; дальше выбирается выданная ветка.",
-  "Meta-repository": "Метарепозиторий",
+  "Metarepository": "Метарепозиторий",
   "shared · on the server": "общий · на сервере",
   "accepted requirements": "принятые требования",
   "assigned branch for analysis": "выданная ветка для анализа",

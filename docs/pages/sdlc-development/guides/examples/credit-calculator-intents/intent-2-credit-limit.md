@@ -1,7 +1,7 @@
 # Change Intent: Amount Limit from the Bank System
 
 > Learning example. All people and dates are fictional.
-> A second, independent request for the same calculator. This is the input for step 5, “Product Context,” of the analysis course. The `limit-credit-amount` change folder refers to this document.
+> A second, independent request for the same calculator. This is the input for step 5, “Product context,” of the analysis course. The `limit-credit-amount` change folder refers to this document.
 
 Initiator: Credit department representative.  
 Decision owner: Product owner of “Credit Calculator.”  
