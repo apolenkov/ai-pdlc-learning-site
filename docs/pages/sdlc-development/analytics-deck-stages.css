@@ -109,7 +109,8 @@
       line-height: 1.15;
     }
 
-    .opening-context {
+    .opening-context,
+    .two-column {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-6);
@@ -213,11 +214,14 @@
     .process-tile { min-width: 0; padding: var(--space-2) var(--space-3); }
     .process-layer-label { display: grid; align-content: center; gap: .15rem; }
     .process-layer-label strong { color: var(--color-green); font-size: .8rem; }
-    .process-layer-label span { color: var(--color-text-secondary); font-size: 0.75rem; line-height: 1.2; }
+    .process-layer-label span,
+    .maturity-ribbon span,
+    .service-item span { color: var(--color-text-secondary); font-size: 0.75rem; line-height: 1.2; }
     .process-tile { display: grid; align-content: center; gap: .2rem; border-left: 1px solid color-mix(in srgb, var(--color-line) 76%, transparent); }
     .process-tile b { color: var(--color-text-primary); font-size: 0.75rem; }
     .process-tile span,
-    .meta-flow article small { color: var(--color-text-secondary); font-size: 0.75rem; line-height: 1.25; }
+    .meta-flow article small,
+    .meta-guide small { color: var(--color-text-secondary); font-size: 0.75rem; line-height: 1.25; }
     .process-tile-pair { display: grid; gap: var(--space-1, .25rem); min-width: 0; }
     .process-tile-pair .process-tile + .process-tile { border-top: 1px solid color-mix(in srgb, var(--color-line) 76%, transparent); }
     @media (max-width: 720px) {

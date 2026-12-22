@@ -79,7 +79,7 @@
   /* Questions and answers: the answer goes under its question. */
   :root .meta-content--example > table:not(:has(th:nth-child(3))),
   :root .meta-content--example > table:not(:has(th:nth-child(3))) :is(tbody, tr, td) { display: block; }
-  :root .meta-content--example > table:not(:has(th:nth-child(3))) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  :root :is(.meta-content--example > table:not(:has(th:nth-child(3))), #step-resources) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   :root .meta-content--example > table:not(:has(th:nth-child(3))) td:first-child { padding-bottom: 0; border-bottom: 0; font-weight: 700; }
   :root .bottleneck-callout { padding: 14px; }
   :root .loop li { gap: 10px; padding: 12px; }
@@ -117,7 +117,6 @@
 
   /* Two columns of half a phone split the words: a row becomes a block with its step on top. */
   :root #step-resources :is(.reference-table, tbody, tr, th, td) { display: block; }
-  :root #step-resources thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   :root #step-resources tbody th { padding-bottom: 0; border-bottom: 0; }
 
   /* A finger needs 24px (WCAG 2.5.8). */

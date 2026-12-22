@@ -1,9 +1,9 @@
 @layer hebrew {
-html[lang='he'] :is(pre, code, kbd, samp, textarea, .terminal, .terminal-block) {
+html[lang='he'] :is(pre, code, kbd, samp, textarea) {
   direction: ltr;
   unicode-bidi: isolate;
 }
-html[lang='he'] :is(pre, textarea, .terminal, .terminal-block) {
+html[lang='he'] :is(pre, textarea) {
   text-align: left;
 }
 html[lang='he']

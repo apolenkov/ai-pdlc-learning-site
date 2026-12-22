@@ -7,7 +7,6 @@
 .map-howto__key{display:inline-flex;align-items:center;gap:7px}
 .map-howto__key i{width:11px;height:11px;border:2px solid var(--line);border-radius:50%;background:var(--paper)}
 .map-howto__key.is-passed i{border-color:var(--green);background:var(--green)}
-.map-howto__key.is-optional i{border-style:dashed}
 /* The same check mark the route strip puts beside a number once the self-check passes. */
 .map-howto__key.is-selfchecked i{display:grid;place-items:center;width:14px;height:14px;border:0;background:var(--green);color:var(--course-surface);font:800 11px/1 var(--body)}
 .map-howto__key.is-selfchecked i::before{content:"✓"}

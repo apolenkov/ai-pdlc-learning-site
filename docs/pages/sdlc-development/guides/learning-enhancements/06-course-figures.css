@@ -12,13 +12,12 @@
 }
 .course-figure svg { display: block; width: 100%; height: auto; margin: 0; }
 .course-figure svg text { fill: var(--course-ink); font: 16px var(--course-font-body); }
-.course-figure .arrow { fill: none; stroke: var(--course-muted); stroke-width: 2; }
 .course-figure figcaption { margin-top: 16px; color: var(--course-muted); font-size: .875rem; }
 .course-figure .lane { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--course-line); border-left-width: 4px; border-radius: var(--course-radius-md); }
 .course-figure .lane p { margin: 6px 0 0; }
 .course-figure .lane--now { border-left-color: var(--course-green); background: var(--course-green-soft); }
-.course-figure .pick, .course-figure .stepper { display: none; gap: 12px; align-items: center; flex-wrap: wrap; }
-.course-figure.is-enhanced .pick, .course-figure.is-enhanced .stepper { display: flex; }
+.course-figure .stepper { display: none; gap: 12px; align-items: center; flex-wrap: wrap; }
+.course-figure.is-enhanced .stepper { display: flex; }
 .course-figure.is-enhanced [data-pane][hidden] { display: none !important; }
 .course-figure button, .course-figure [role="button"] { min-height: 44px; padding: 8px 16px; border: 2px solid var(--course-line); border-radius: var(--course-radius-md); background: var(--course-paper-1); color: var(--course-ink); font: inherit; cursor: pointer; }
 .course-figure [aria-pressed="true"] { border-color: var(--course-green); background: var(--course-green-soft); font-weight: 700; }
@@ -49,7 +48,7 @@
 .course-figure__table caption { margin-bottom: 12px; text-align: left; font-weight: 700; }
 .course-figure__table th, .course-figure__table td { padding: 12px; border: 1px solid var(--course-line); overflow-wrap: normal; text-align: left; vertical-align: top; }
 @media (min-width: 720px) { .course-figure__table tbody th[scope="row"] { white-space: nowrap; } }
-/* P11-768: at 720-1040 the table used to squeeze its columns instead of scrolling, and words broke
+/* At 720-1040 the table used to squeeze its columns instead of scrolling, and words broke
    without a hyphen. The row header wraps as well, and a table wider than the figure scrolls inside
    it: the same pattern the phone layout already uses. */
 @media (max-width: 1040px) { .course-figure__table { display: block; max-width: 100%; overflow-x: auto; } }

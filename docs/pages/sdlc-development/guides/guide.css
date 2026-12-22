@@ -186,10 +186,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
 .route-outcome strong { font-size: .86rem; overflow-wrap: normal; }
 .route-outcome li span { display: block; color: var(--muted); font-size: 13px; line-height: 1.35; overflow-wrap: normal; }
 
-.calculator { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.calculator label { display: grid; gap: 6px; font-weight: 760; }
-.calculator input { min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--course-radius-md); background: var(--course-white); font: inherit; }
-.calculator button { min-height: 44px; border: 0; border-radius: var(--course-radius-md); background: var(--green); color: var(--course-white); font: 800 1rem inherit; cursor: pointer; }
 .result { display: grid; min-height: 180px; place-items: center; border: 1px solid var(--green); border-radius: var(--course-radius-lg); background: var(--green-soft); text-align: center; }
 .result output { color: var(--green); font-size: 2.5rem; font-weight: 850; font-variant-numeric: tabular-nums; }
 
@@ -204,7 +200,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
 }
 @media (max-width: 760px) {
   .shell { width: min(100% - 28px, 1180px); padding-top: 14px; }
-  .hero, .route-page .hero, .grid, .route, .calculator { grid-template-columns: 1fr; }
+  .hero, .route-page .hero, .grid, .route { grid-template-columns: 1fr; }
   .hero { gap: 18px; padding: 24px 18px; }
   /* Keep balanced natural lines, while the longest Russian guide title still
      fits at the narrowest supported phone width. */

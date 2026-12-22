@@ -49,12 +49,6 @@
     .bottleneck-callout strong { font-weight: 760; }
     .bottleneck-callout strong { color: var(--color-green); }
 
-    .two-column {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-6);
-    }
-
     .sdd-loop-column {
       display: grid;
       align-content: center;
@@ -84,7 +78,8 @@
 
     .definition strong { color: var(--color-green-bright); }
 
-    .spec-anatomy {
+    .spec-anatomy,
+    .file-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-2);

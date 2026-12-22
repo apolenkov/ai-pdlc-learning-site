@@ -1,5 +1,10 @@
 /* The cascade order of the whole site. A later layer wins over an earlier one whatever the selectors
-   are, so the place of a rule comes from this list and not from file names or link order. */
+   are, so the place of a rule comes from this list and not from file names or link order.
+
+   A few short sets of declarations repeat on purpose: text hidden from the eye only, a two-column grid, a link in
+   a row 44px tall, a wide table that scrolls. Each copy sits in the layer of its own component or in its own width
+   range. One shared rule would have a single place in this list, and another rule would win over it on some page.
+   Copies inside one layer and one width range are joined. */
 @layer
   tokens,
   base,
@@ -64,11 +69,11 @@
   /* Neutral steps that the guides used as local literals. */
   --course-line-strong: #aeb7b1;
   --course-graphite: #17231f;
-  /* 589: steps that pages carried as literals; values unchanged, notation tokenized */
+  /* Steps that pages carried as literals. */
   --course-white: #fff;
   --course-paper-tint: #f8faf7;
   --course-line-green: #a9bdb5;
-  /* the "was" side of the was/now compare block */
+  /* The dashed line of the route on the landing page. */
   --course-scheme-line: #173229;
   /* Roles for the remaining colour literals. Each value is the approved colour of its
      cluster; the split steps below keep every replacement inside the token within
@@ -121,7 +126,6 @@
   --course-ink-soft: #5b6560;
   --course-paper-dim: #efede6;
   --course-paper-soft: #faf8f2;
-  --course-ink-warm: #5f5545;
   --course-paper-mid: #ece8de;
   --course-line-warm: #d8d5ca;
   --course-paper-reference: #f6f3eb;
@@ -191,7 +195,6 @@
   --course-deck-ink: #1a202a;
   --course-deck-ink-raised: #242d3a;
   --course-deck-text: #1b2028;
-  --course-deck-text-on-green: #bfe8d1;
   --course-deck-text-muted: #686760;
   --course-deck-dark-muted: #9ba5b5;
   --course-deck-line: #d8d2c6;
@@ -200,7 +203,6 @@
   --course-deck-green-bright: #4fc58e;
   --course-deck-amber: #f4ae2b;
   --course-deck-coral: #a94e3b;
-  --course-deck-dot: #d8d5cb;
   --course-deck-line-96: rgb(216 210 198 / .96);
   /* Maturity map. */
   --course-map-raised: #fffdf7;
@@ -209,14 +211,12 @@
   --course-map-line: #d5d0c4;
   --course-map-blue-soft: #ddeaf1;
   --course-map-focus: #215d7a;
-  --course-map-tree: #faf8f1;
   --course-map-warning: #fff6e4;
   --course-map-shade: rgb(40 50 47 / .08);
   --course-map-muted-strong: #46534d;
   --course-map-blue-strong: #255f7b;
   --course-map-forest-strong: #18563f;
   --course-map-amber-strong: #8b5d13;
-  --course-map-amber-ink-strong: #5d410e;
   --course-map-focus-strong: #1d5675;
   --course-map-blue-mist: #ddeaef;
   /* Example of a page exported from a wiki. */

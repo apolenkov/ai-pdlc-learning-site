@@ -196,8 +196,7 @@ html:has([data-global-nav])::before {
   outline-offset: 2px;
 }
 
-.site-home,
-.site-current {
+.site-home {
   display: inline-flex;
   min-height: 36px;
   align-items: center;
@@ -206,9 +205,6 @@ html:has([data-global-nav])::before {
   font-size: 13px;
   font-weight: 800;
   white-space: nowrap;
-}
-
-.site-home {
   gap: 7px;
   border: 1px solid var(--site-nav-line);
   background: var(--site-nav-bg);
@@ -219,8 +215,6 @@ html:has([data-global-nav])::before {
 .site-home:hover,
 .site-home[aria-current] { border-color: var(--site-nav-accent); background: var(--site-nav-accent-soft); color: var(--site-nav-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--site-nav-accent) 11%, transparent); }
 .site-home svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
-.site-current { min-width: 0; padding-inline: 4px; color: var(--site-nav-muted); white-space: normal; }
-.site-current::before { margin-right: 7px; color: var(--site-nav-line); content: "/"; }
 
 /* Deep materials do not repeat the catalog's three-card groups. They keep one
    concrete return destination in the shared frame, which also works after a

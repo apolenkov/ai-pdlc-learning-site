@@ -93,8 +93,6 @@ html:has(.deck-topbar)::before { height: 12px; background: var(--site-nav-veil);
   font-variant-numeric: proportional-nums;
   letter-spacing: 0;
 }
-.deck-topbar .site-current { font-size: 0; white-space: nowrap; }
-.deck-topbar .site-current::after { content: "SDD / OpenSpec"; font-size: 13px; }
 .deck-topbar .site-catalog-return { padding-inline: 8px; }
 
 /* On the narrow edge of the supported desktop range, preserve one calm row
@@ -210,10 +208,7 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
 @media (max-width: 560px) {
   :root { --site-nav-reserve: 100px; }
   .site-topbar { gap: 8px; margin-bottom: 18px; padding: 8px; border-radius: 12px; }
-  .site-home,
-  .site-current { min-height: 34px; padding: 6px 8px; font-size: 13px; }
-  .site-current { flex-basis: 100%; }
-  .site-current::before { display: none; }
+  .site-home { min-height: 34px; padding: 6px 8px; font-size: 13px; }
 }
 
 @media (max-width: 640px) {

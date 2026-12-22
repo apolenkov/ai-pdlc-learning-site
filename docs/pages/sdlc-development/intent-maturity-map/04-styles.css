@@ -1,5 +1,5 @@
 @layer maturity-map {
-body { --site-shell-max: 1408px; --color-muted: var(--course-map-muted-strong); --color-blue: var(--course-map-blue-strong); --color-forest: var(--course-map-forest-strong); --color-amber: var(--course-map-amber-strong); --color-amber-ink: var(--course-map-amber-ink-strong); --color-focus: var(--course-map-focus-strong); }/* The course rewrites data-section on export, so the intent header keys on its own class. */
+body { --site-shell-max: 1408px; --color-muted: var(--course-map-muted-strong); --color-blue: var(--course-map-blue-strong); --color-forest: var(--course-map-forest-strong); --color-amber: var(--course-map-amber-strong); --color-focus: var(--course-map-focus-strong); }/* The course rewrites data-section on export, so the intent header keys on its own class. */
 .intro.intro--intent { display: block; }
 .intro-actions { gap: var(--space-3); justify-content: flex-start; }
 .intent-page p a { display: inline; }

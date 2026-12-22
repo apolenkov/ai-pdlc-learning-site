@@ -36,8 +36,6 @@
     }
     .maturity-ribbon li { display: grid; gap: .15rem; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-small); background: var(--color-paper-raised); }
     .maturity-ribbon strong { color: var(--color-green); font-family: var(--font-mono); font-size: .82rem; }
-    .maturity-ribbon span,
-    .service-item span { color: var(--color-text-secondary); font-size: 0.75rem; line-height: 1.2; }
 
     .level-grid,
     .rollout-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
@@ -70,7 +68,6 @@
     .repo-title h3 { margin: 0; font-size: 1rem; }
     .repo-title span { color: var(--color-green); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 800; }
     .repo-link { color: var(--color-green); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 800; text-underline-offset: .18em; }
-    .file-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
     .file-tile { padding: var(--space-2); border-left: 2px solid var(--color-green); background: var(--color-paper); }
     .file-tile code { display: block; overflow-wrap: anywhere; color: var(--color-green); font-size: 0.75rem; font-weight: 800; }
     .file-tile span { display: block; margin-top: .18rem; color: var(--color-text-secondary); font-size: 0.75rem; line-height: 1.2; }
@@ -80,7 +77,6 @@
     .meta-guide { display: grid; gap: .22rem; padding: var(--space-2) var(--space-3); border-left: 2px solid var(--color-amber); background: var(--course-surface-amber-pale); }
     .meta-guide strong { color: var(--color-text-primary); font-size: 0.75rem; }
     .meta-guide span { color: var(--color-green); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; }
-    .meta-guide small { color: var(--color-text-secondary); font-size: 0.75rem; line-height: 1.25; }
 
     .rollout-card { position: relative; display: grid; align-content: start; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-paper-raised); }
     .rollout-card:not(:last-child)::after { position: absolute; top: 50%; right: -.85rem; content: "→"; color: var(--color-green); font-weight: 900; transform: translateY(-50%); }
