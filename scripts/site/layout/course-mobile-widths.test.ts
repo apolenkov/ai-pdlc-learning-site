@@ -118,13 +118,7 @@ const assertExpandedMenu = async (page: Page, file: string, width: number): Prom
     true,
     `${file} at ${width}: expanded menu exposes every page control`,
   );
-  const homeRoutes = new Set([
-    'index.html',
-    ...siteLocaleCodes.map((locale) => `${locale}/index.html`),
-  ]);
-  await page.focus(
-    homeRoutes.has(file) ? '[data-nav-item="help"]' : '[data-global-nav] .site-catalog-return',
-  );
+  await page.focus('[data-global-nav] [data-nav-item="reference"]');
   await page.keyboard.press('Escape');
   assert.deepEqual(
     await page.$eval('.site-nav-more', (el) => ({

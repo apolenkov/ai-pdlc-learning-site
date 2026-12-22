@@ -39,11 +39,17 @@ await test('the alternate navigation build replaces stale files and emits a loca
     else process.env.COURSE_NAV = previous;
     await rm(sandbox, { recursive: true, force: true });
   });
-  process.env.COURSE_NAV = 'customdev';
+  process.env.COURSE_NAV = 'nested';
   const output = join(sandbox, 'nested', 'site');
   await buildLearningSite(output);
   const home = await readFile(join(output, 'index.html'), 'utf8');
   assert.ok(home.includes('location.replace("guides/index.html" + location.hash)'));
+  const menu = await readFile(join(output, 'guides/index.html'), 'utf8');
+  assert.match(menu, /data-nav-item="map"[^>]*href="\.\.\/\.\.\/#sdlc"/u);
+  assert.ok(menu.includes('data-nav-item="intent" href="../guides/intent.html"'));
+  assert.ok(menu.includes('data-nav-item="analysis" href="../guides/index.html"'));
+  assert.ok(menu.includes('data-nav-item="reference" href="../../#help"'));
+  assert.doesNotMatch(menu, /class="language-switch"/u);
   const stale = join(output, 'stale');
   await writeFile(stale, 'stale');
   await buildLearningSite(output);

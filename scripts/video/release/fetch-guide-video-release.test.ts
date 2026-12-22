@@ -29,7 +29,7 @@ const serve = async (t: test.TestContext, asset: Buffer): Promise<string> => {
   return `http://127.0.0.1:${address.port}/releases/download/media-v1/asset.mp4`;
 };
 
-const fetchInto = async (t: test.TestContext, url: string, row = 'customdev') => {
+const fetchInto = async (t: test.TestContext, url: string, row = 'nested') => {
   const root = await mkdtemp(join(tmpdir(), 'fetch-release-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   await mkdir(join(root, GUIDE_VIDEO_DIR), { recursive: true });

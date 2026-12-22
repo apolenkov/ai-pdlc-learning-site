@@ -305,7 +305,7 @@ await test('the intent course page carries the generated intent map', async () =
   );
 });
 
-await test('intent pages return to the PDLC map like every course page', async () => {
+await test('intent pages use the shared menu and mark the intent section', async () => {
   const intentFiles = [
     'docs/pages/sdlc-development/guides/intent.html',
     'docs/pages/sdlc-development/guides/i1-effect.html',
@@ -315,9 +315,18 @@ await test('intent pages return to the PDLC map like every course page', async (
   ];
   for (const file of intentFiles) {
     const html = await readSource(file);
-    assert.match(html, /data-catalog-return/u, `${file} keeps the catalog return`);
-    assert.ok(html.includes('К карте PDLC'), `${file} returns to the PDLC map`);
-    assert.ok(!html.includes('· Анализ'), `${file} does not point at analysis`);
+    const nav = /<nav\b[^>]*data-global-nav[\s\S]*?<\/nav>/u.exec(html)?.[0] ?? '';
+    assert.ok(nav, `${file} has the shared menu`);
+    assert.match(
+      nav,
+      /data-nav-item="map"[^>]*href="__COURSE_ROOT__#sdlc"/u,
+      `${file} returns to the map`,
+    );
+    const mark = file.endsWith('/intent.html') ? 'page' : 'location';
+    assert.match(nav, new RegExp(`data-nav-item="intent"[^>]*aria-current="${mark}"`, 'u'), file);
+    assert.match(nav, /data-nav-item="analysis"/u, `${file}: menu names analysis`);
+    assert.doesNotMatch(html, /data-catalog-return|site-catalog-return/u, file);
+    assert.ok(!html.includes('К карте PDLC'), `${file} has no second map link`);
   }
 });
 

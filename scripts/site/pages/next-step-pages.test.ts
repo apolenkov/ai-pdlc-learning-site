@@ -46,6 +46,10 @@ const NAVIGATION_EXCEPTIONS = new Map<string, string>([
     'analytics-process-sdd.html',
     'presentation deck: its Next button turns slides, not a course step; the return to the map is checked',
   ],
+  [
+    'observation-maturity-map.html',
+    'the last maturity map of the route: there is no next stage, and its menu returns to the map',
+  ],
 ]);
 
 type Anchor = { attrs: string; href: string; id: string; text: string };
@@ -90,9 +94,9 @@ const isReturnToMap = (entryPath: string, href: string): boolean => {
 };
 
 const stageNextText: Record<Locale, RegExp> = {
-  ru: /^(?:Следующий этап:|К началу:)/u,
-  en: /^(?:Next stage:|To the start:)/u,
-  he: /^(?:השלב הבא:|שלב הבא:|להתחלה:)/u,
+  ru: /^Следующий этап:/u,
+  en: /^Next stage:/u,
+  he: /^(?:השלב הבא:|שלב הבא:)/u,
 };
 
 const hasReturnToMap = (entryPath: string, html: string): boolean =>
@@ -151,8 +155,8 @@ const assertPageNavigation = (locale: Locale, page: string, html: string): void 
   const entryPath = `${locale}/${page}`;
   if (page !== 'index.html')
     assert.ok(hasReturnToMap(entryPath, html), `${entryPath}: return to the map is missing`);
-  if (page === 'analytics-process-sdd.html') {
-    assert.ok(exception, 'the deck exception has an explicit reason');
+  if (page === 'analytics-process-sdd.html' || page === 'observation-maturity-map.html') {
+    assert.ok(exception, 'every next-step exception has an explicit reason');
     return;
   }
   assert.ok(hasNextStep(entryPath, page, html, locale), `${entryPath}: next step is missing`);
@@ -169,7 +173,7 @@ const normalized = (value: string): string => value.replace(/\s+/gu, ' ').trim()
 await test('every content page on three languages has a map return and a next step', () => {
   assert.equal(contentPages.length, 48, 'the public content inventory has 48 pages');
   assert.equal(NEXT_STEP_PAGE_PATHS.length, 18, 'eighteen example and reference targets');
-  assert.equal(NAVIGATION_EXCEPTIONS.size, 2, 'only two service pages keep an explicit reason');
+  assert.equal(NAVIGATION_EXCEPTIONS.size, 3, 'three service pages keep an explicit reason');
   for (const [page, reason] of NAVIGATION_EXCEPTIONS) assert.ok(reason.trim().length > 0, page);
   for (const locale of LOCALES)
     for (const page of contentPages)
@@ -262,22 +266,19 @@ await test('example and reference next links follow the first route step that li
   }
 });
 
-await test('the last maturity map returns to the stage map without inventing a next stage', () => {
-  const labels = {
-    ru: 'К началу: карта этапов →',
-    en: 'To the start: stage map →',
-    he: 'להתחלה: מפת השלבים ←',
-  } as const;
+await test('the last maturity map has no map link in its route nav and returns through the menu', () => {
   for (const locale of LOCALES) {
     const path = `${locale}/observation-maturity-map.html`;
     const html = contentHtml(path);
     const nav = /<nav class="stage-maturity__next"[^>]*>([\s\S]*?)<\/nav>/u.exec(html)?.[1];
     assert.ok(nav, `${path}: maturity route nav`);
     const links = anchorsIn(nav);
-    const last = links.at(-1);
-    assert.ok(last?.href, `${path}: start link is present`);
-    assert.equal(resolveLink(path, last.href).path, `${locale}/index.html`);
-    assert.equal(normalized(last.text), labels[locale]);
+    assert.equal(links.length, 1, `${path}: only the previous stage remains`);
+    assert.match(links[0]?.text ?? '', /^(?:← Предыдущий этап:|← Previous stage:|→ שלב קודם:)/u);
+    assert.ok(
+      links.every((link) => resolveLink(path, link.href).path !== `${locale}/index.html`),
+      `${path}: no second map link in the route nav`,
+    );
     assert.ok(hasReturnToMap(path, html), `${path}: map return`);
   }
 });

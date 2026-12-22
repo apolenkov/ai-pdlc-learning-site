@@ -54,20 +54,11 @@ button:focus-visible {
 [id] {
   scroll-margin-top: 28px;
 }
-.catalog-frame {
-  width: 100%;
-  min-height: var(--site-nav-reserve);
-  margin: 0;
-  padding: 24px 0;
-}
-.catalog-frame .site-topbar.site-topbar--root {
-  margin-bottom: 0 !important;
-}
 /* SHELL-UNIFY: the shell width is the shared contract in site-nav.css. */
 .catalog-main {
   width: min(var(--site-shell-max), calc(100% - 2 * var(--site-page-gutter)));
   margin-inline: auto;
-  padding: 4px 0 76px;
+  padding-block: calc(var(--site-nav-reserve) + 4px) 76px;
 }
 .catalog-hero {
   padding: 24px;

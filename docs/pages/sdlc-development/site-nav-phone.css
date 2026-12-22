@@ -165,7 +165,7 @@
 /* The bar pins its height with !important, and an earlier layer wins such a contest: this rule stays with the bar. */
 @layer shell {
 @media (max-width: 480px) {
-  :root .deck-topbar.site-topbar[data-expanded="false"]:has(.site-page-actions .site-catalog-return) {
+  :root .deck-topbar.site-topbar[data-expanded="false"] {
     flex-flow: row wrap !important; height: auto !important;
   }
 }

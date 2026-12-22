@@ -23,11 +23,7 @@
 }
 @media (max-width: 860px) {
   .catalog-main {
-    padding-top: 6px;
-  }
-  .catalog-frame {
-    padding-top: 14px;
-    padding-bottom: 14px;
+    padding-top: calc(var(--site-nav-reserve) + 6px);
   }
   .panel-heading {
     display: block;

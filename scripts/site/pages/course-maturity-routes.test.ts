@@ -132,10 +132,10 @@ await test('the public build publishes addressable maturity maps for stages 03�
       /<a href="\.\/guides\/index\.html#maturity-levels">/u,
       `${path} links to accepted analysis levels`,
     );
-    assert.match(
+    assert.doesNotMatch(
       html,
-      /<nav class="stage-maturity__next"[^>]*><a href="\.\/#sdlc">← Карта PDLC<\/a>/u,
-      `${path} has a return link to the PDLC map`,
+      /<nav class="stage-maturity__next"[^>]*>[\s\S]*?<a[^>]*href="\.\/#sdlc"/u,
+      `${path} keeps the map link in the shared menu only`,
     );
   }
 
@@ -180,7 +180,7 @@ await test('English maturity maps preserve stage identity and all three levels',
       );
     });
     assert.match(page.content, /href="\.\/guides\/index\.html#maturity-levels"/u);
-    assert.match(page.content, /href="\.\/#sdlc">← PDLC map<\/a>/u);
+    assert.doesNotMatch(page.content, /href="\.\/#sdlc">← PDLC map<\/a>/u);
   }
 });
 
@@ -269,7 +269,7 @@ await test('maturity maps label nearby practice honestly and name stages without
 await test('maturity maps retain working shared navigation in both course build modes', async () => {
   const original = process.env.COURSE_NAV;
   try {
-    for (const mode of ['public', 'customdev'] as const) {
+    for (const mode of ['public', 'nested'] as const) {
       process.env.COURSE_NAV = mode;
       const plan = await planLearningSite();
       const locales: readonly ('' | 'en' | 'ru')[] = mode === 'public' ? ['en', 'ru'] : [''];
@@ -287,11 +287,11 @@ await test('maturity maps retain working shared navigation in both course build 
           /data-global-nav/u,
           `${mode}${suffix} map includes shared navigation`,
         );
-        if (mode === 'customdev')
+        if (mode === 'nested')
           assert.doesNotMatch(
             map.content,
             /class="language-switch"/u,
-            'CustomDev build remains single-language',
+            'nested build remains single-language',
           );
         assert.ok(
           map.content.includes(`href="${stylesheetHome}site-nav.css"`),
@@ -302,12 +302,20 @@ await test('maturity maps retain working shared navigation in both course build 
           `${mode}${suffix} page stylesheet resolves from the map route`,
         );
         assert.ok(
-          map.content.includes(`data-nav-item="home" href="${mapHome}#sdlc"`),
+          map.content.includes(`data-nav-item="map" href="${mapHome}#sdlc"`),
           `${mode}${suffix} navigation returns to the appropriate PDLC map`,
         );
         assert.ok(
-          map.content.includes(`data-nav-item="help" href="${mapHome}#help"`),
-          `${mode}${suffix} navigation opens help from the appropriate site root`,
+          map.content.includes('data-nav-item="intent" href="./guides/intent.html"'),
+          `${mode}${suffix} navigation opens the intent course from the site root`,
+        );
+        assert.ok(
+          map.content.includes('data-nav-item="analysis" href="./guides/index.html"'),
+          `${mode}${suffix} navigation opens the analysis course from the site root`,
+        );
+        assert.ok(
+          map.content.includes(`data-nav-item="reference" href="${mapHome}#help"`),
+          `${mode}${suffix} navigation opens help from the catalog root`,
         );
       }
     }

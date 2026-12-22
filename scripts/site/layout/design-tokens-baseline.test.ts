@@ -60,10 +60,10 @@ const CEILINGS: Readonly<Record<string, Ceilings>> = {
   },
   'guides/metarepository.css': { radiusOffScale: 1, literalShadows: 0 },
   'help-reference.css': { radiusOffScale: 4, literalShadows: 1 },
-  'landing/panels.css': { radiusOffScale: 0, literalShadows: 3 },
+  'landing/panels.css': { radiusOffScale: 0, literalShadows: 2 },
   'landing/responsive.css': { radiusOffScale: 1, literalShadows: 1 },
   'landing/route.css': { radiusOffScale: 1, literalShadows: 5 },
-  'site-nav-frame.css': { radiusOffScale: 0, literalShadows: 5 },
+  'site-nav-frame.css': { radiusOffScale: 0, literalShadows: 4 },
 };
 const NONE: Ceilings = { radiusOffScale: 0, literalShadows: 0 };
 

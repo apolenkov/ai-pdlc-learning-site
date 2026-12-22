@@ -39,7 +39,7 @@ export const pageOutputPaths = [
 
 /**
  * Addresses of sections that left the course. Their stub leads to the home of the build's menu row
- * (retiredHome): the landing in the public build, the CustomDev PDLC map one level above the course.
+ * (retiredHome): the landing in the public build, the PDLC map one level above the nested course.
  */
 export const retiredPageRedirects = [
   { outputPath: 'environment-scales.html' },
@@ -49,8 +49,8 @@ export const retiredPageRedirects = [
 /** Where a retired address leads and what its link says, per menu row (COURSE_NAV). */
 export const retiredHome = {
   public: { target: './', label: 'open the PDLC map' },
-  customdev: { target: '../', label: 'open the PDLC map' },
-} as const satisfies Record<'public' | 'customdev', { target: string; label: string }>;
+  nested: { target: '../', label: 'open the PDLC map' },
+} as const satisfies Record<'public' | 'nested', { target: string; label: string }>;
 
 /** Previous addresses of the course pages and of the retired AI stages: each one is a stub that forwards to the current page and keeps the #step anchor. */
 export const pageRedirects = [

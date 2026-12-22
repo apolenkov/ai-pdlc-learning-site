@@ -147,23 +147,6 @@ html:has([data-global-nav])::before {
   gap: 7px;
 }
 
-/* External page frames own the spacing below the shared bar. Keeping that
-   spacing on the child margin would collapse the frame and move the bar. */
-.site-frame { padding-bottom: 0; }
-.site-frame > .site-topbar { margin-bottom: 0 !important; }
-
-/* Some deck pages wrap the fixed bar in a low-z-index frame. That frame
-   becomes a stacking context, so the document-wide veil (z-index: 999) can
-   paint over every navigation label even though the bar itself declares 1000.
-   Lift the whole frame above the veil; the fixed bar remains the only
-   interactive element in this layer. */
-.site-frame:has([data-global-nav]),
-.catalog-frame:has([data-global-nav]) {
-  position: relative;
-  z-index: 1001;
-  isolation: isolate;
-}
-
 .site-topbar__identity { flex-wrap: wrap; }
 .site-page-actions { justify-content: flex-end; }
 
@@ -213,37 +196,6 @@ html:has([data-global-nav])::before {
 .site-home:hover,
 .site-home[aria-current] { border-color: var(--site-nav-accent); background: var(--site-nav-accent-soft); color: var(--site-nav-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--site-nav-accent) 11%, transparent); }
 .site-home svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
-
-/* Deep materials do not repeat the catalog's three-card groups. They keep one
-   concrete return destination in the shared frame, which also works after a
-   direct URL entry and is not dependent on browser history. */
-.site-catalog-return {
-  display: inline-flex;
-  min-width: 0;
-  min-height: 36px;
-  align-items: center;
-  gap: 2px;
-  padding: 7px 9px;
-  border: 1px solid color-mix(in srgb, var(--site-nav-line) 92%, transparent);
-  border-radius: var(--course-radius-sm);
-  background: var(--site-nav-bg);
-  color: var(--site-nav-muted);
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
-}
-
-.site-catalog-return:hover {
-  border-color: color-mix(in srgb, var(--site-nav-accent) 48%, var(--site-nav-line));
-  background: var(--site-nav-accent-soft);
-  color: var(--site-nav-accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--site-nav-accent) 11%, transparent);
-}
-
-.site-catalog-return:focus-visible { outline: 3px solid var(--site-nav-focus); outline-offset: 2px; }
 
 /* The narrow-screen disclosure lives in the same row as the home link.
    Hidden on desktop: the full destination row is unchanged there. */
