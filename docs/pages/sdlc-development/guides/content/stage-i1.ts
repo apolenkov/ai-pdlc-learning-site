@@ -8,11 +8,26 @@ export const stage: LearnerGuide = {
   output:
     "The “Problem”, “Outcome”, and “Success Measures” sections are filled in. The user's problem is clear and has no ready-made solution, the impact is given with a number and a check date, and every number has a recorded measurement method.",
   check: [
-    "The problem is written in the user's words and contains no ready-made solution.",
-    'The outcome describes what a person will be able to do after the change.',
-    'The impact is stated as a number: metric, “before” value, target, check date, measurement method, responsible person.',
-    'No unknown number is made up; instead, the measurement method, the responsible person, and the deadline are recorded.',
-    'It is clear who writes and who approves: the product owner writes, and the analyst helps with questions.',
+    {
+      id: 'problem-user-words',
+      text: "The problem is written in the user's words and contains no ready-made solution.",
+    },
+    {
+      id: 'outcome-describes-change',
+      text: 'The outcome describes what a person will be able to do after the change.',
+    },
+    {
+      id: 'impact-number',
+      text: 'The impact is stated as a number: metric, “before” value, target, check date, measurement method, responsible person.',
+    },
+    {
+      id: 'measurement-method-deadline',
+      text: 'No unknown number is made up; instead, the measurement method, the responsible person, and the deadline are recorded.',
+    },
+    {
+      id: 'writer-and-approver',
+      text: 'It is clear who writes and who approves: the product owner writes, and the analyst helps with questions.',
+    },
   ],
   next: 'i2',
   tools: ['Markdown'],

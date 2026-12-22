@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 
+import { checkTexts } from '../guides/check-texts.ts';
 import {
   assertIntentLinks,
   assertLessonFrame,
@@ -135,9 +136,10 @@ const assertTemplate = (content: string): void => {
 };
 
 const assertSelfCheckList = (guide: GuideShape): void => {
-  assert.equal(guide.check.length, selfCheckPatterns.length, 'self-check has five items');
+  const texts = checkTexts(guide);
+  assert.equal(texts.length, selfCheckPatterns.length, 'self-check has five items');
   selfCheckPatterns.forEach((pattern, index) =>
-    assert.match(guide.check[index]!, pattern, `self-check item ${index + 1}`),
+    assert.match(texts[index]!, pattern, `self-check item ${index + 1}`),
   );
 };
 
@@ -397,7 +399,7 @@ export const checkLessonParts = (guide: GuideShape): void => {
   assert.match(guide.summary, /остановить его и вернуться/u, 'goal names the two decisions');
   assert.doesNotMatch(guide.summary, /ограничить/iu);
   assert.doesNotMatch(guide.output, /ограничить/iu);
-  assert.doesNotMatch(guide.check.join('\n'), /ограничить/iu);
+  assert.doesNotMatch(checkTexts(guide).join('\n'), /ограничить/iu);
   assert.doesNotMatch(guide.checkAnswer!, /ограничить/iu);
   assert.doesNotMatch(guide.roles!.join('\n'), /ограничить/iu);
 };

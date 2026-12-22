@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
+import type { LearnerCheck } from '../learner-guide-types.ts';
+import { checkTexts } from '../guides/check-texts.ts';
 
 /** Shape shared by the stage lessons: one learning step with a worked example and a ready template. */
 export type GuideShape = {
   summary: string;
   output: string;
-  check: string[];
+  check: LearnerCheck[];
   checkAnswer?: string;
   roles?: string[];
   steps: {
@@ -69,7 +71,7 @@ export const assertLessonFrame = (
   assert.match(step.example.label, /Пример/u);
   assert.ok(step.examples?.length, 'task: the ready template is present');
   assert.ok(step.actions.length > 0, 'task: actions are present');
-  assert.equal(guide.check.length, options.checkItems, 'self-check item count');
+  assert.equal(checkTexts(guide).length, options.checkItems, 'self-check item count');
   assert.ok(guide.checkAnswer?.trim(), 'self-check: worked answer is present');
 };
 

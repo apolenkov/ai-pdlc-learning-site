@@ -2,6 +2,7 @@ import '../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
 import test, { type TestContext } from 'node:test';
+import { checkTexts } from './check-texts.ts';
 import { guideContent } from './guide-content.ts';
 import {
   assertVsCodeCloneNames,
@@ -183,7 +184,7 @@ await test('step 1 and step 2 run VS Code-first: no visible terminal route or ma
           guide.title,
           guide.summary,
           guide.output,
-          ...guide.check,
+          ...checkTexts(guide),
           ...guide.steps.flatMap((step) => [
             step.title,
             step.result,
@@ -294,7 +295,7 @@ await test('step 3 continues the accepted step 2 result VS Code-first without a 
       const visible = [
         guide.summary,
         guide.output,
-        ...guide.check,
+        ...checkTexts(guide),
         ...guide.steps.flatMap((step) => [
           step.title,
           step.result,

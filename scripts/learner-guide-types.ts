@@ -44,6 +44,7 @@ export type LearnerMockup = {
   reply?: string;
   footnote?: string;
 };
+export type LearnerCheck = Readonly<{ id: string; text: string }>;
 export type LearnerStep = {
   /** Stable published destination when a guide's teaching order changes. */
   anchor?: string;
@@ -85,7 +86,7 @@ export type LearnerGuide = {
   rationale?: string;
   steps: LearnerStep[];
   output: string;
-  check: string[];
+  check: LearnerCheck[];
   /** Worked answer to the self-check questions; rendered in a closed disclosure. */
   checkAnswer?: string;
   learning?: string[];

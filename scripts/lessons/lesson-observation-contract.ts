@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 
+import { checkTexts } from '../guides/check-texts.ts';
 import {
   assertIntentLinks,
   assertLessonFrame,
@@ -204,7 +205,7 @@ const assertTemplate = (content: string): void => {
 
 const assertSelfCheckEvidence = (guide: GuideShape): void => {
   const { example, template } = lessonParts(guide);
-  const asks = guide.check.join('\n');
+  const asks = checkTexts(guide).join('\n');
   assert.match(asks, /заполнителей/u, 'self-check asks for filled facts, not empty placeholders');
   assert.match(
     asks,

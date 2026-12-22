@@ -8,6 +8,7 @@ import { ROUTE_RESERVE_SCRIPT } from '../../docs/pages/sdlc-development/route-st
 import { stepAnchor } from '../../docs/pages/sdlc-development/guides/renderer/common.ts';
 import { withoutTags } from '../lib/html-text.ts';
 import { planLearningSite } from '../site/build/build-learning-pages.ts';
+import { checkTexts } from './check-texts.ts';
 import { guideContent } from './guide-content.ts';
 import { fillLessonPage, lessonIdOf, placeLessonRoute } from './lesson-page.ts';
 
@@ -48,7 +49,7 @@ await test('the HTML of a lesson holds its header, every step and the whole self
       assert.ok(text(block).length > 20, `${path}: step ${index + 1} has its text`);
     });
     const check = between(html, 'id="lesson-check"', '</ul>');
-    assert.equal(check.match(/<li>/gu)?.length, guide.check.length, `${path}: self-check`);
+    assert.equal(check.match(/<li\b/gu)?.length, checkTexts(guide).length, `${path}: self-check`);
     assert.match(html, /<a id="next-stage" href="[^"]+">[^<]+<\/a>/u, path);
     assert.doesNotMatch(html, /guide-supplement|guide-stages/u, path);
   }

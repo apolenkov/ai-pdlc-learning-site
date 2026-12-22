@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { checkTexts } from '../check-texts.ts';
 import { withoutTags } from '../../lib/html-text.ts';
 import { prose, leafTexts, examples } from './learner-guide-contract-common.ts';
 import type { GuideId, LearnerGuides, LearnerStep } from '../../learner-guide-types.ts';
@@ -104,7 +105,7 @@ const assertStepInstructions = (
     step.model?.prompt ?? '',
     step.model?.does ?? '',
     ...(step.model?.check ?? []),
-    ...guide.check,
+    ...checkTexts(guide),
   ]) {
     for (const command of instruction.matchAll(
       /(?:запусти(?:те)?|выполни(?:те)?|выполняй(?:те)?)\s+Apply\b/giu,
@@ -132,7 +133,7 @@ const assertStepInstructions = (
 /** Checks that hold for every guide: outcome, steps, advanced variants, forbidden wording. */
 export const assertEveryGuide = (guides: LearnerGuides): void => {
   for (const [id, guide] of Object.entries(guides)) {
-    assert.ok(guide.summary && guide.output && guide.check.length, `${id}: missing outcome`);
+    assert.ok(guide.summary && guide.output && checkTexts(guide).length, `${id}: missing outcome`);
     assert.doesNotMatch(
       prose(guide),
       /\/Users\/[^/\s]+\//u,

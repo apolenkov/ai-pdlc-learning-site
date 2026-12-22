@@ -17,10 +17,22 @@ export const stage: LearnerGuide = {
   output:
     'One intent.md, four history entries and a boundary accepted on your computer. After the shared part: one accepted Merge Request (MR) and an updated main on your computer.',
   check: [
-    'The intent.md preview shows the heading, sections, the list of boundaries and the task link.',
-    'After the computer steps, main says the export button is disabled when the result is empty; the first text is available in the history.',
-    'After steps 1–7, the history contains four Commit entries; draft.txt exists on the computer outside Git.',
-    'After the shared part, the same MR is merged and main on your computer contains the 10,000-row limit item. If you skipped the GitLab part, check off only the result of the computer steps.',
+    {
+      id: 'preview-heading-sections',
+      text: 'The intent.md preview shows the heading, sections, the list of boundaries and the task link.',
+    },
+    {
+      id: 'empty-result-disabled',
+      text: 'After the computer steps, main says the export button is disabled when the result is empty; the first text is available in the history.',
+    },
+    {
+      id: 'history-four-commits',
+      text: 'After steps 1–7, the history contains four Commit entries; draft.txt exists on the computer outside Git.',
+    },
+    {
+      id: 'shared-part-merged',
+      text: 'After the shared part, the same MR is merged and main on your computer contains the 10,000-row limit item. If you skipped the GitLab part, check off only the result of the computer steps.',
+    },
   ],
   next: 'sdd',
   steps: [

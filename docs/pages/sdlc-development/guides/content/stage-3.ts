@@ -25,13 +25,34 @@ export const stage: LearnerGuide = {
   output:
     "Accepted change add-reset-and-years-term and a personal merge request without code; approval of the latest version follows the acceptance rule. Main route: 7 requirements, 23 scenarios, 12 incomplete tasks, all 8 scenarios from course step 2 transferred. Entry from the training sample: the state of the starter repository's main spec (main) and the actual contents of the change are confirmed.",
   check: [
-    'The main route of course step 3 continues the accepted personal branch of course step 2 in the same working copy; the entry from the training sample is explicitly separated.',
-    "OpenSpec is initialized in the existing documents repository; the model's instructions are not presented as its work.",
-    "On the end-to-end route, the manual change contains 7 requirements, 23 scenarios and 12 incomplete tasks, and 8/8 scenarios from course step 2 are traceable. If you started from the course sample, the state of the starter repository's main spec (main) and the actual counts of the future change are confirmed, without claiming 8/8.",
-    'On the end-to-end route, specification.md is deleted only after the traceability table is checked. The course sample does not have this file, and README/AGENTS/messages point to the main state and the active change.',
-    'Strict format check <code>openspec validate --strict</code> passed, but people confirmed the meaning and completeness: validate checks only the form.',
-    'The merge request was merged into the previous personal branch after the latest version was approved under the acceptance rule.',
-    'Implementation, archiving, delta transfer and code were not done; the entire actual set of changes is handed over in course step 5.',
+    {
+      id: 'continues-step-two',
+      text: 'The main route of course step 3 continues the accepted personal branch of course step 2 in the same working copy; the entry from the training sample is explicitly separated.',
+    },
+    {
+      id: 'openspec-initialized',
+      text: "OpenSpec is initialized in the existing documents repository; the model's instructions are not presented as its work.",
+    },
+    {
+      id: 'change-counts-traceable',
+      text: "On the end-to-end route, the manual change contains 7 requirements, 23 scenarios and 12 incomplete tasks, and 8/8 scenarios from course step 2 are traceable. If you started from the course sample, the state of the starter repository's main spec (main) and the actual counts of the future change are confirmed, without claiming 8/8.",
+    },
+    {
+      id: 'spec-removed-after-table',
+      text: 'On the end-to-end route, specification.md is deleted only after the traceability table is checked. The course sample does not have this file, and README/AGENTS/messages point to the main state and the active change.',
+    },
+    {
+      id: 'validate-form-review-meaning',
+      text: 'Strict format check <code>openspec validate --strict</code> passed, but people confirmed the meaning and completeness: validate checks only the form.',
+    },
+    {
+      id: 'mr-merged-after-approval',
+      text: 'The merge request was merged into the previous personal branch after the latest version was approved under the acceptance rule.',
+    },
+    {
+      id: 'handoff-without-implementation',
+      text: 'Implementation, archiving, delta transfer and code were not done; the entire actual set of changes is handed over in course step 5.',
+    },
   ],
   next: '4-team',
   learning: [

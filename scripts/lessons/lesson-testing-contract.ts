@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 
+import { checkTexts } from '../guides/check-texts.ts';
 import {
   assertIntentLinks,
   assertLessonFrame,
@@ -137,9 +138,10 @@ const assertTemplate = (content: string): void => {
 
 const assertSelfCheckEvidence = (guide: GuideShape): void => {
   const { example, template } = lessonParts(guide);
-  assert.equal(guide.check.length, selfCheckPatterns.length, 'self-check has five items');
+  const texts = checkTexts(guide);
+  assert.equal(texts.length, selfCheckPatterns.length, 'self-check has five items');
   selfCheckPatterns.forEach((pattern, index) =>
-    assert.match(guide.check[index]!, pattern, `self-check item ${index + 1}`),
+    assert.match(texts[index]!, pattern, `self-check item ${index + 1}`),
   );
   for (const content of [example, template]) {
     assert.ok(content.includes(tableHeader), 'six columns are present');

@@ -28,7 +28,7 @@ const guide = (steps: readonly LearnerStep[]): LearnerGuide => ({
   summary: 'Кратко',
   steps: [...steps],
   output: 'Итог',
-  check: ['Проверено'],
+  check: [{ id: 'checked', text: 'Проверено' }],
 });
 
 await test('guide steps keep the interface line and the terminal line in pairs (COURSE-RULES rule 1)', () => {

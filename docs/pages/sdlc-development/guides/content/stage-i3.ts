@@ -9,12 +9,27 @@ export const stage: LearnerGuide = {
   output:
     'The “Change Plan” and “Risks” sections are filled in. Each change rests on the request or on a confirmed answer, and each line has an identifier. Only dependencies that follow from the meaning are named. Each risk has a fallback, and the impact numbers are marked as training data.',
   check: [
-    'The plan is broken down into standalone changes, each with an outcome, a role, a dependency and a done criterion.',
-    'The plan has no calendar commitments. Its lines are product changes, not technical implementation tasks.',
-    'Each line is a future change for the “Requirements Analysis” stage, and the identifiers change-1… are in place.',
-    "Only dependencies that follow from the meaning are named. Where there is no link, the order is marked as the owner's decision.",
-    'Each risk has a plan for what to do if it occurs.',
-    'The product owner writes, the analyst helps, and the tech lead comments on whether the plan can be built.',
+    {
+      id: 'standalone-changes',
+      text: 'The plan is broken down into standalone changes, each with an outcome, a role, a dependency and a done criterion.',
+    },
+    {
+      id: 'no-calendar-promises',
+      text: 'The plan has no calendar commitments. Its lines are product changes, not technical implementation tasks.',
+    },
+    {
+      id: 'change-identifiers',
+      text: 'Each line is a future change for the “Requirements Analysis” stage, and the identifiers change-1… are in place.',
+    },
+    {
+      id: 'meaningful-dependencies',
+      text: "Only dependencies that follow from the meaning are named. Where there is no link, the order is marked as the owner's decision.",
+    },
+    { id: 'risk-response-plan', text: 'Each risk has a plan for what to do if it occurs.' },
+    {
+      id: 'plan-roles',
+      text: 'The product owner writes, the analyst helps, and the tech lead comments on whether the plan can be built.',
+    },
   ],
   next: 'i4',
   tools: ['Browser', 'Markdown'],

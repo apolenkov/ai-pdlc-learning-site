@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 
+import { checkTexts } from '../guides/check-texts.ts';
 import {
   assertLessonFrame,
   lessonParts,
@@ -130,8 +131,8 @@ const assertTemplate = (content: string): void => {
 
 const assertSelfCheckEvidence = (guide: GuideShape): void => {
   const { example, template } = lessonParts(guide);
-  assert.equal(guide.check.length, 5, 'five self-check items');
-  const asks = guide.check.join('\n');
+  assert.equal(checkTexts(guide).length, 5, 'five self-check items');
+  const asks = checkTexts(guide).join('\n');
   // Every question is answered by lines present in both the example and the template.
   if (/два настоящих варианта/u.test(asks))
     for (const content of [example, template]) {
@@ -206,7 +207,10 @@ export const checkLessonParts = (guide: GuideShape): void => {
   assert.match(actionText, /коммитом/u, 'the changed design.md is saved with a commit');
   assert.match(actionText, /запрос на слияние \(Merge Request, MR\) с комментарием архитектора/u);
   assert.match(actionText, /PLANNING_SHA/u, 'the practicum takes the new planning SHA');
-  assert.ok(guide.check.length >= 4 && guide.check.length <= 6, 'self-check: 4–6 items');
+  assert.ok(
+    checkTexts(guide).length >= 4 && checkTexts(guide).length <= 6,
+    'self-check: 4–6 items',
+  );
   assert.ok(guide.checkAnswer?.trim(), 'self-check: worked answer is present');
   assert.match(guide.checkAnswer!, /В задании два варианта/u);
   assert.match(guide.checkAnswer!, /при каждом открытии страницы/iu);

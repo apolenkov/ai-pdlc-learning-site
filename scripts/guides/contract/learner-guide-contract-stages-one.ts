@@ -1,5 +1,6 @@
 // jscpd:ignore-start — both stage modules use the same contract assertions and guide types.
 import assert from 'node:assert/strict';
+import { checkTexts } from '../check-texts.ts';
 import { pairViolations } from '../rules/course-rules-test-support.ts';
 import {
   prose,
@@ -177,7 +178,7 @@ export const assertNoManualSha = (guides: LearnerGuides): void => {
       guide.title,
       guide.summary,
       guide.output,
-      ...guide.check,
+      ...checkTexts(guide),
       ...guide.steps.flatMap((step) => [
         step.title,
         step.why ?? '',
