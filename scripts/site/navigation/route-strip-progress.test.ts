@@ -279,6 +279,7 @@ type FakeElement = {
   after: () => void;
   querySelector: () => null;
   click: () => void;
+  cloneNode: () => { textContent: string; querySelectorAll: () => never[] };
 };
 
 const selfCheckFixture = (t: TestContext, store: StorageArea | null, stage = '0') => {
@@ -317,6 +318,10 @@ const selfCheckFixture = (t: TestContext, store: StorageArea | null, stage = '0'
       click: () => {
         for (const listener of clicks) listener(new Event('click'));
       },
+      cloneNode: () => ({
+        textContent: element.textContent,
+        querySelectorAll: () => [] as never[],
+      }),
     };
     attributes.set(element, attrs);
     return element;
@@ -347,6 +352,7 @@ const selfCheckFixture = (t: TestContext, store: StorageArea | null, stage = '0'
   const reset = makeElement();
   const doc = {
     visibilityState: 'visible',
+    body: { dataset: {} },
     defaultView: events,
     addEventListener: () => undefined,
     querySelector: () => null,

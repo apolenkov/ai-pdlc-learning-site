@@ -10,7 +10,7 @@ import {
   type Times,
 } from './progress.ts';
 import { loadReading, safeStorage, saveReading, type StorageArea } from './progress-store.ts';
-import { STEPS } from './steps.ts';
+import { STEPS, STEPS_INTENT } from './steps.ts';
 import { showStorageNotice, storageNoticeElement } from './storage-notice.ts';
 
 export { READING_KEY };
@@ -39,10 +39,11 @@ export const addSeconds = (
 const spent = (seconds: number): string =>
   seconds < 60 ? 'under a minute' : `about ${Math.round(seconds / 60)} min`;
 
-/** Only stages of the route count towards the total, so a renamed or removed step leaves no stale minutes. */
+/** Only stages of the course the page belongs to count towards its total. */
 export const renderReading = (times: Times, stageId: string): string => {
   const here = times[stageId] ?? 0;
-  const route = STEPS.reduce((sum, step) => sum + (times[step.id] ?? 0), 0);
+  const steps = STEPS.some((step) => step.id === stageId) ? STEPS : STEPS_INTENT;
+  const route = steps.reduce((sum, step) => sum + (times[step.id] ?? 0), 0);
   return `On this step, you spent ${spent(here)}; on the full route, ${spent(route)}. Time stays in this browser and is not sent anywhere; it counts while the tab is visible.`;
 };
 
@@ -51,7 +52,9 @@ const TICK_MS = 15_000;
 
 export const trackReading = (doc: Document, stageId: string): void => {
   const section = doc.getElementById('lesson-check')?.closest('section');
-  if (!section || !STEPS.some((step) => step.id === stageId)) return;
+  const known =
+    STEPS.some((step) => step.id === stageId) || STEPS_INTENT.some((step) => step.id === stageId);
+  if (!section || !known) return;
   const note = doc.createElement('p');
   note.className = 'reading-time';
   // Under the self-check list, above the collapsed handoff, so opening it does not push the note away.

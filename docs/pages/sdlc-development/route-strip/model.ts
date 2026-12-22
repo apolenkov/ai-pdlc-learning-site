@@ -13,6 +13,8 @@ export type RouteStep = {
   seconds: number | null;
   branchOf: string | null;
   course?: string;
+  /** Required lessons complete the course; optional ones add to it. Computed from the step, never stored by hand. */
+  required: boolean;
 };
 type StepState = 'passed' | 'current' | 'ahead';
 type Names = {
@@ -63,6 +65,7 @@ export const buildRoute = (
     seconds: durations[id] ?? null,
     branchOf,
     ...(course ? { course } : {}),
+    required: group !== 'prep' && branchOf === null,
   });
   return names.route
     .filter((entry) => inCourse(entry, courseId))
@@ -76,27 +79,21 @@ export const buildRoute = (
     ]);
 };
 
-/** Passed = every step before the current one in reading order (a sibling branch is not "before") + steps with all self-checks marked. */
+/** Passed = all the lesson's current self-checks are marked; position on the route gives no state. */
 export const routeState = (
   steps: RouteStep[],
   currentId: string | null,
   done: ReadonlySet<string>,
 ) => {
   const current = steps.find((step) => step.id === currentId);
-  const index = current ? steps.indexOf(current) : -1;
   const states: Record<string, StepState> = {};
   let passedSeconds = 0;
   let leftSeconds = 0;
-  steps.forEach((step, at) => {
-    const sibling = current?.branchOf != null && step.branchOf === current.branchOf;
-    const before = at < index && !(sibling && step !== current);
-    const state: StepState =
-      step === current ? 'current' : before || done.has(step.id) ? 'passed' : 'ahead';
-    states[step.id] = state;
-    // A branch passed only by position may be one the reader skipped: its minutes count nowhere.
-    if (state === 'passed' && step.branchOf && !done.has(step.id)) return;
-    if (state === 'passed') passedSeconds += step.seconds ?? 0;
-    else leftSeconds += step.seconds ?? 0;
+  steps.forEach((step) => {
+    const passed = done.has(step.id);
+    states[step.id] = step === current ? 'current' : passed ? 'passed' : 'ahead';
+    if (passed) passedSeconds += step.seconds ?? 0;
+    else if (step.required) leftSeconds += step.seconds ?? 0;
   });
   return { states, done, group: current?.group ?? null, passedSeconds, leftSeconds };
 };

@@ -31,7 +31,7 @@ await test('a lesson strip names the groups in words, links every step and marks
     html,
     /<strong title="Шаг\u00a02\u00a0· Проверяем и согласуем">Шаг\u00a02\u00a0· Проверяем и согласуем<\/strong>/u,
   );
-  assert.match(html, /<span class="course-route__completed">1 из 4 пройдено<\/span>/u);
+  assert.match(html, /<span class="course-route__completed">0 из 4 пройдено<\/span>/u);
   assert.match(
     html,
     /<button class="btn btn--s course-route__toc" type="button" popovertarget="step-toc">/u,
@@ -51,6 +51,31 @@ await test('a lesson strip names the groups in words, links every step and marks
     'the strip has no second link to the map',
   );
   assert.doesNotMatch(html, /Начните:|Продолжить:/u, 'the strip no longer continues a map route');
+});
+
+await test('a group is complete only when all its required lessons are marked, and all of preparation for the prep group', () => {
+  const completed = (done: string[]): string => {
+    const html = at('2', done);
+    return html.match(/<span class="course-route__completed">([^<]+)<\/span>/u)?.[1] ?? '';
+  };
+  assert.equal(completed([]), '0 из 4 пройдено');
+  assert.equal(completed(['0', '0a', 'sdd']), '0 из 4 пройдено');
+  assert.equal(completed(['0', '0a', 'sdd', 'metarepo']), '1 из 4 пройдено');
+  assert.equal(completed(['1', '2', '3', '4-team', '3-star']), '1 из 4 пройдено');
+  assert.equal(
+    completed(['1', '2', '3', '4-team', '3-star', '4-new', '4-legacy']),
+    '1 из 4 пройдено',
+  );
+  assert.equal(completed(['architecture', 'delivery']), '1 из 4 пройдено');
+  assert.equal(completed(['testing', 'release', 'observation']), '1 из 4 пройдено');
+  assert.equal(completed(steps.map((step) => step.id)), '4 из 4 пройдено');
+});
+
+await test('the intent course counts its four steps and the shared preparation as two groups', () => {
+  const intent = buildRoute(courseNames, {}, 'intent');
+  const done = new Set(intent.filter((step) => step.course === 'intent').map((step) => step.id));
+  const html = renderStrip(intent, routeState(intent, 'i1', done), 'i1');
+  assert.match(html, /<span class="course-route__completed">1 из 2 пройдено<\/span>/u);
 });
 
 await test('a lesson name is plain text for the strip, not markup', () => {

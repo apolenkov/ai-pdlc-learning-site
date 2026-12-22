@@ -18,7 +18,7 @@ import {
   setProgressMark,
   subscribeProgress,
 } from './progress-store.ts';
-import { STEPS } from './steps.ts';
+import { STEPS, STEPS_INTENT } from './steps.ts';
 import { showStorageNotice, storageNoticeElement } from './storage-notice.ts';
 
 const FINAL_STAGE = 'delivery';
@@ -83,16 +83,42 @@ const syncToggles = (
   });
 };
 
+/** Lessons of the course the page belongs to: preparation is shared, intent steps keep their own course. */
+const stepsOf = (doc: Document): RouteStep[] =>
+  doc.body.dataset['course'] === 'intent' ? STEPS_INTENT : STEPS;
+
 const markedView = (stageId: string, progress: Progress): Set<string> =>
   new Set(progress.marks[stageId] ?? []);
+
+/** The name of the check without a nested answer: a closed worked-answer block stays out of the label. */
+const checkLabel = (item: Element, index: number): string => {
+  const copy = item.cloneNode(true);
+  if (typeof Element !== 'undefined' && copy instanceof Element)
+    copy.querySelectorAll('details').forEach((node) => node.remove());
+  return copy.textContent?.trim() || `Item ${index + 1}`;
+};
+
+const hasSelectedText = (doc: Document): boolean => {
+  const selection = typeof doc.getSelection === 'function' ? doc.getSelection() : null;
+  return !!selection && !selection.isCollapsed && selection.toString().trim() !== '';
+};
+
+const BLOCKED_CLICK = ['a', 'button', 'summary', 'details', 'input', 'label', 'select'].join(', ');
+
+/** Clicks inside controls and on selected text never change a mark; only the toggle and the free item do. */
+const togglesMark = (doc: Document, target: EventTarget | null): boolean =>
+  !(typeof Element !== 'undefined' && target instanceof Element && target.closest(BLOCKED_CLICK)) &&
+  !hasSelectedText(doc);
 
 export const enhanceSelfCheck = (doc: Document, stageId: string): void => {
   const section = doc.getElementById('lesson-check')?.closest('section');
   const items = [...(section?.querySelectorAll<HTMLLIElement>('ul.check > li') ?? [])];
-  if (!section || !items.length || !STEPS.some((step) => step.id === stageId)) return;
+  const steps = stepsOf(doc);
+  const step = steps.find((entry) => entry.id === stageId);
+  if (!section || !items.length || !step) return;
   const names = items.map((item) => item.dataset['check'] ?? '');
   if (names.some((name) => !name)) return;
-  const label = routeLabel(STEPS.find((step) => step.id === stageId)!);
+  const label = routeLabel(step);
   const store = safeStorage();
   let memory: Progress | null = null;
   const read = (): StoreResult<Progress> => {
@@ -137,7 +163,7 @@ export const enhanceSelfCheck = (doc: Document, stageId: string): void => {
     toggle.type = 'button';
     toggle.className = 'check__toggle';
     toggle.setAttribute('role', 'checkbox');
-    toggle.setAttribute('aria-label', item.textContent?.trim() ?? `Item ${index + 1}`);
+    toggle.setAttribute('aria-label', checkLabel(item, index));
     toggle.setAttribute('aria-checked', String(marked.has(name)));
     item.classList.add('is-checkable');
     item.prepend(toggle);
@@ -152,9 +178,9 @@ export const enhanceSelfCheck = (doc: Document, stageId: string): void => {
       dispatchEvent(new Event(PROGRESS_EVENT));
     };
     toggle.addEventListener('click', flip);
-    // The item text toggles too, except its own links.
+    // The item text toggles too, except nested controls and a text selection.
     item.addEventListener('click', (event) => {
-      if (event.target instanceof Element && !event.target.closest('a, button')) flip();
+      if (togglesMark(doc, event.target)) flip();
     });
   });
   sync(false);

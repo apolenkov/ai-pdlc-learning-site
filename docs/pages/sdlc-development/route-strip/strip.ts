@@ -50,8 +50,12 @@ const renderEdge = (steps: RouteStep[], position: RouteStep | undefined, offset:
     offset < 0 ? 'Back' : 'Next',
   );
 
-const isCompleted = (steps: RouteStep[], state: State, group: Group): boolean =>
-  steps.every((step) => step.group !== group || state.states[step.id] === 'passed');
+/** A group is completed by its required lessons; preparation has no required lesson, so all four of its lessons count. */
+const isCompleted = (steps: RouteStep[], state: State, group: Group): boolean => {
+  const members = steps.filter((step) => step.group === group);
+  const counted = group === 'prep' ? members : members.filter((step) => step.required);
+  return counted.length > 0 && counted.every((step) => state.done.has(step.id));
+};
 
 const renderStep = (
   steps: RouteStep[],
