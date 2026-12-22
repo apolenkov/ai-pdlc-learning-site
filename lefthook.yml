@@ -3,7 +3,7 @@ pre-commit:
   jobs:
     # Real corporate addresses, mail and names never enter Git; stop list outside the repository (README).
     - name: corp-guard
-      run: node scripts/corp-guard.ts pre-commit
+      run: node scripts/gates/corp-guard.ts pre-commit
     - name: filenames
       run: node_modules/.bin/ls-lint
     # The copied standard is hash-pinned: an edit to standards/ stops the commit here.
@@ -32,7 +32,7 @@ pre-commit:
 commit-msg:
   jobs:
     - name: corp-guard
-      run: node scripts/corp-guard.ts commit-msg {1}
+      run: node scripts/gates/corp-guard.ts commit-msg {1}
     - name: commitlint
       run: npx commitlint --edit {1}
 pre-push:

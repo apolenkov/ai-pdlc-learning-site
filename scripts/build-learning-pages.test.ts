@@ -9,8 +9,8 @@ import { fileURLToPath } from 'node:url';
 import { mountCrumbs } from '../docs/pages/sdlc-development/route-strip/crumbs.ts';
 import { assertSafeOutputDir, buildLearningSite } from './build-learning-pages.ts';
 import { SITE_FILE_LIST } from './site-file-list.ts';
-import { hasInternalName, publishedTextProblems } from './published-text.ts';
-import { outsideRequests, walk } from './site-requests.ts';
+import { hasInternalName, publishedTextProblems } from './gates/published-text.ts';
+import { outsideRequests, walk } from './gates/site-requests.ts';
 import { pageOutputPaths, retiredPageRedirects } from './pages-route-manifest.ts';
 import { updateSiteNavigation } from './update-site-navigation.ts';
 

@@ -6,7 +6,7 @@ import test from 'node:test';
 
 import { buildLearningSite } from './build-learning-pages.ts';
 import { pageOutputPaths, retiredPageRedirects } from './pages-route-manifest.ts';
-import { walk } from './site-requests.ts';
+import { walk } from './gates/site-requests.ts';
 import { SITE_FILE_LIST } from './site-file-list.ts';
 
 await test('retired public addresses redirect to the correct locale home and keep fragments', async (t) => {

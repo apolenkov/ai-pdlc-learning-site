@@ -5,13 +5,13 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
-import { fullSteps, gateSteps } from '../.lefthook/pre-push/local-checks.ts';
-import { asCommandResult } from './lib/command-test-support.ts';
+import { fullSteps, gateSteps } from '../../.lefthook/pre-push/local-checks.ts';
+import { asCommandResult } from '../lib/command-test-support.ts';
 
-import manifest from '../package.json' with { type: 'json' };
+import manifest from '../../package.json' with { type: 'json' };
 
 const run = promisify(execFile);
-const root = resolve(import.meta.dirname, '..');
+const root = resolve(import.meta.dirname, '../..');
 const cruiser = join(root, 'node_modules/dependency-cruiser/bin/dependency-cruiser.mjs');
 const config = join(root, '.dependency-cruiser.ts');
 

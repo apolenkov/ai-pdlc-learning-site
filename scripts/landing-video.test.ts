@@ -8,8 +8,8 @@ import { buildLearningSite } from './build-learning-pages.ts';
 import { fetchGuideVideo } from './fetch-guide-video.ts';
 import { addLandingVideo, LANDING_VIDEO, readLandingVideoManifest } from './landing-video.ts';
 import { mediaUrl } from './media-release.ts';
-import { publishedTextProblems } from './published-text.ts';
-import { outsideRequests } from './site-requests.ts';
+import { publishedTextProblems } from './gates/published-text.ts';
+import { outsideRequests } from './gates/site-requests.ts';
 import { cuesOf } from './video-caption-preservation-helpers.ts';
 import { GUIDE_VIDEO_DIR, sha256, verifyVideoAsset } from './video-manifest.ts';
 

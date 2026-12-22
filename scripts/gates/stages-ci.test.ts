@@ -7,7 +7,7 @@ import { parse } from 'yaml';
 
 // The workflow that checks the folders under stages/: one matrix entry per folder with a package.json.
 const WORKFLOW = '.github/workflows/stages.yml';
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = new URL('../..', import.meta.url).pathname;
 
 const record = (value: unknown, what: string): Record<string, unknown> => {
   assert.ok(typeof value === 'object' && value !== null && !Array.isArray(value), what);

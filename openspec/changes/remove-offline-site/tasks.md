@@ -13,7 +13,7 @@
 
 ## 3. Зависимости и гейты
 
-- [x] 3.1 `npm uninstall jszip`; убрать `mutation:offline` из `package.json`, `lefthook.yml`, `scripts/boundaries-gate.test.ts`.
+- [x] 3.1 `npm uninstall jszip`; убрать `mutation:offline` из `package.json`, `lefthook.yml`, `scripts/gates/boundaries-gate.test.ts`.
 - [x] 3.2 `stryker.guard.config.json`: диапазон `122-191` → `121-190`.
 
 ## 4. Приёмка

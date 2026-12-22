@@ -4,10 +4,10 @@ import { mkdir, mkdtemp, rename, rm, symlink, unlink, writeFile } from 'node:fs/
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { gateSteps } from '../.lefthook/pre-push/local-checks.ts';
+import { gateSteps } from '../../.lefthook/pre-push/local-checks.ts';
 
 // corp-guard.ts on throwaway repositories with a synthetic stop list: no real address is used here.
-const GUARD = join(process.cwd(), 'scripts', 'corp-guard.ts');
+const GUARD = join(process.cwd(), 'scripts', 'gates/corp-guard.ts');
 const HOST = 'secret.example.invalid';
 const ZERO = '0'.repeat(40);
 // A git identity of its own: a runner or a fresh machine may have none, and then git refuses to
@@ -113,7 +113,7 @@ await test('pre-push checks directory names against anchored rules', async (t) =
 await test('pre-push invokes the TypeScript corporate guard', () => {
   const [first] = gateSteps('o', 'u');
   assert.deepEqual(first, {
-    argv: ['node', 'scripts/corp-guard.ts', 'pre-push', 'o', 'u'],
+    argv: ['node', 'scripts/gates/corp-guard.ts', 'pre-push', 'o', 'u'],
     refs: true,
   });
 });
@@ -417,7 +417,7 @@ await test('the git calls of these tests ignore GIT_* of the shell that runs the
       '--test',
       '--test-reporter=tap',
       '--test-name-pattern=a new branch is checked against its whole history|published history is what the target server lists now',
-      join(process.cwd(), 'scripts', 'corp-guard.test.ts'),
+      join(process.cwd(), 'scripts', 'gates/corp-guard.test.ts'),
     ],
     {
       encoding: 'utf8',

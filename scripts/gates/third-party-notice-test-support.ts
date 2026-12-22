@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-export const ROOT = resolve(import.meta.dirname, '..');
+export const ROOT = resolve(import.meta.dirname, '../..');
 export const NOTICE_FILE = 'THIRD_PARTY_NOTICES.md';
 
 const GSAP_FILE = /(?:^|\/)gsap(?:\.min)?\.js$/;

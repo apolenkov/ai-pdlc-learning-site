@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 
-const CHANGES = resolve(import.meta.dirname, '../openspec/changes');
+const CHANGES = resolve(import.meta.dirname, '../../openspec/changes');
 
 /**
  * A task line as OpenSpec 2.3.0 reads it (`dist/utils/task-progress.js`): any list marker

@@ -21,7 +21,7 @@ const gitleaks = (...args: string[]): Step => ({ argv: ['gitleaks', ...args] });
 /** Corp-guard runs first. All remaining checks must pass before Git can send refs. */
 export const gateSteps = (remote: string, address: string): Step[] => [
   // Corp-guard checks every outgoing commit before the other checks.
-  { argv: script('corp-guard.ts', 'pre-push', remote, address), refs: true },
+  { argv: script('gates/corp-guard.ts', 'pre-push', remote, address), refs: true },
   gitleaks('git', '--no-banner', '--redact'),
   gitleaks('dir', '--no-banner', '--redact', '.'),
   npm('audit:high'),
@@ -31,14 +31,14 @@ export const gateSteps = (remote: string, address: string): Step[] => [
   npm('format:check'),
   npm('typecheck'),
   npm('spec:check'),
-  { argv: script('check-published-site.ts', '--sources-only', '.') },
+  { argv: script('gates/check-published-site.ts', '--sources-only', '.') },
   npm('unused'),
   npm('copies'),
   npm('test:fast'),
   // Exactly the pushed commits: from the remote sha, without what <remote>/main already has; on a new branch, the commits
   // the destination server (git ls-remote, asked only then) does not have; on an empty server or without arguments,
   // the whole history.
-  { argv: script('pre-push-commitlint.ts', remote, address), refs: true },
+  { argv: script('gates/pre-push-commitlint.ts', remote, address), refs: true },
 ];
 
 export const fullSteps = (output: string | undefined): Step[] => [
@@ -50,7 +50,7 @@ export const fullSteps = (output: string | undefined): Step[] => [
   npm('build:site'),
   // The site just built (PAGES_OUTPUT_DIR or dist/site): no outside request, marker or internal name. The names
   // come from the private fingerprint file. This build has no films, so every tracked text file is checked for names too.
-  { argv: script('check-published-site.ts', output || 'dist/site', '.') },
+  { argv: script('gates/check-published-site.ts', output || 'dist/site', '.') },
   gitleaks('dir', '--no-banner', '--redact', output || 'dist'),
 ];
 

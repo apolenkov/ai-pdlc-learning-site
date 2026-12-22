@@ -5,10 +5,10 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
-import { fullSteps, gateSteps } from '../.lefthook/pre-push/local-checks.ts';
+import { fullSteps, gateSteps } from '../../.lefthook/pre-push/local-checks.ts';
 
 const run = promisify(execFile);
-const root = resolve(import.meta.dirname, '..');
+const root = resolve(import.meta.dirname, '../..');
 
 /** Exit status of `gitleaks dir` over a one-file directory. */
 async function scan(text: string) {
@@ -113,7 +113,9 @@ await test('pre-push scans history and tree, full checks scan the artifact', () 
 
 await test('push checks tracked names without a build, full checks include the site', () => {
   const check = (steps: ReturnType<typeof gateSteps>) =>
-    steps.find((step) => step.argv.includes('scripts/check-published-site.ts'))?.argv.slice(-2);
+    steps
+      .find((step) => step.argv.includes('scripts/gates/check-published-site.ts'))
+      ?.argv.slice(-2);
   assert.deepEqual(check(gateSteps('o', 'u')), ['--sources-only', '.']);
   assert.deepEqual(check(fullSteps(undefined)), ['dist/site', '.']);
   assert.deepEqual(check(fullSteps('built')), ['built', '.']);
@@ -124,6 +126,6 @@ await test('pre-push forwards ref lines to both outgoing commit checks', () => {
     gateSteps('o', 'u')
       .filter((step) => step.refs)
       .map((step) => step.argv[2]),
-    ['scripts/corp-guard.ts', 'scripts/pre-push-commitlint.ts'],
+    ['scripts/gates/corp-guard.ts', 'scripts/gates/pre-push-commitlint.ts'],
   );
 });

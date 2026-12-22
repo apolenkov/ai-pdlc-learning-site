@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
-const GUARD = join(process.cwd(), 'scripts', 'corp-guard.ts');
+const GUARD = join(process.cwd(), 'scripts', 'gates/corp-guard.ts');
 
 const guardRepo = async (t: test.TestContext, rules: string) => {
   const root = await mkdtemp(join(tmpdir(), 'corp-guard-regex-'));

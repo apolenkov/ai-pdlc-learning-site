@@ -3,7 +3,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 
-import { PUBLIC_BASE_PATH, SITE_ORIGIN } from './bilingual-locales.ts';
+import { PUBLIC_BASE_PATH, SITE_ORIGIN } from '../bilingual-locales.ts';
 
 /* The release keeps its pre-rename repository path: GitHub redirects it, and the films are fetched before the rename. */
 export const MEDIA_RELEASE =
@@ -192,6 +192,8 @@ export const outsideRequests = async (siteDir: string): Promise<string[]> => {
 
 // The check used to run from this file; a stale command must not report a clean site without looking.
 if (import.meta.main) {
-  console.error('site-requests.ts is a module: run scripts/check-published-site.ts <site dir>');
+  console.error(
+    'site-requests.ts is a module: run scripts/gates/check-published-site.ts <site dir>',
+  );
   process.exit(2);
 }

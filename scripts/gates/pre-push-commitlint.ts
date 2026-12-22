@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
  * message names the remote, never its address, which may carry credentials.
  */
 const ZERO = '0'.repeat(40);
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 // spawnSync stops at 1 MiB of output by default and reports it as a failure: a server with many
 // refs lists more than that.
 const MAX_BUFFER = 256 * 1024 * 1024;
@@ -25,7 +25,8 @@ const MAX_BUFFER = 256 * 1024 * 1024;
 // are history and are not rewritten; they were written in other repositories under other rules.
 // Commits reachable from a tip are not linted; every commit above a tip, and the join commit, are.
 const IMPORTED_TIPS_FILE =
-  process.env.PRE_PUSH_COMMITLINT_IMPORTED ?? resolve(ROOT, 'scripts', 'imported-history.json');
+  process.env.PRE_PUSH_COMMITLINT_IMPORTED ??
+  resolve(ROOT, 'scripts', 'gates/imported-history.json');
 
 export interface LintRange {
   from?: string;

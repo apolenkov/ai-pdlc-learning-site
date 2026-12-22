@@ -7,8 +7,8 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
 
-import manifest from '../package.json' with { type: 'json' };
-import { asCommandResult } from './lib/command-test-support.ts';
+import manifest from '../../package.json' with { type: 'json' };
+import { asCommandResult } from '../lib/command-test-support.ts';
 
 const run = promisify(execFile);
 
