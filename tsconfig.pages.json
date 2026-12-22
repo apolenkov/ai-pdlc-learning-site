@@ -4,6 +4,8 @@
     "resolveJsonModule": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
+    // The types of eslint-plugin-project-structure import a path that its own dependency does not export.
+    "skipLibCheck": true,
     // The hash-pinned standards copy uses ES2023+ array methods (toSorted in verify-hash.ts).
     "lib": [
       "ES2024",
