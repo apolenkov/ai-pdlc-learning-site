@@ -1,6 +1,9 @@
+import '../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { guideContent, readGuideSource } from './guide-content.ts';
+import { guideContent } from './guide-content.ts';
+import { readGuideSource } from './learner-guide-test-support.ts';
 import { readPageSource } from '../site/build/page-parts.ts';
 
 const assertKiloDefault = (kiloSetup: string) => {
@@ -11,8 +14,8 @@ const assertKiloDefault = (kiloSetup: string) => {
   );
   assert.match(
     kiloSetup,
-    /Node\.js 22\.20\.0\+ и OpenSpec CLI нужны начиная с шага 3/u,
-    'Node.js 22.20.0+ and OpenSpec must begin with step 3',
+    /Node\.js 26 LTS \(минимум для OpenSpec — 22\.20\.0\) и OpenSpec CLI нужны начиная с шага 3/u,
+    'Node.js and OpenSpec must begin with step 3',
   );
   assert.match(
     kiloSetup,
@@ -180,7 +183,7 @@ await test('the installation request covers domain tools only', async () => {
   );
   assert.match(
     resource,
-    /Для шагов 1–2 вам нужны Git и VS Code[\s\S]{0,240}Kilo Code потребуется для выбранных блоков «С моделью» в шагах 1–3 и для шага 5[\s\S]{0,160}Начиная с шага 3 также нужны Node\.js 22\.20\.0\+ и OpenSpec/u,
+    /Для шагов 1–2 вам нужны Git и VS Code[\s\S]{0,240}Kilo Code потребуется для выбранных блоков «С моделью» в шагах 1–3 и для шага 5[\s\S]{0,160}Начиная с шага 3 также нужны Node\.js 26 LTS \(минимум для OpenSpec — 22\.20\.0\) и OpenSpec/u,
     'the request must distinguish learner requirements by stage and keep Kilo optional',
   );
 });
@@ -285,7 +288,6 @@ await test('each guide reference card keeps one canonical resource link and one 
 });
 
 await test('onUI stays out of learner prerequisites and preparation notes', async () => {
-  await readGuideSource();
   const env = guideContent;
   for (const [id, items] of Object.entries(env.prerequisites)) {
     assert.doesNotMatch(

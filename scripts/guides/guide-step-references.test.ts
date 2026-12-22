@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
+import { withoutTags } from '../lib/html-text.ts';
 import names from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { renderGuide } from './learner-guide-test-support.ts';
 import { readLearningEnhancementsCss } from '../site/build/learning-enhancements-css.ts';
@@ -26,22 +27,22 @@ function missingReferences(
 ): string[] {
   const ids = stepIds(html);
   const missing: string[] = [];
-  const prose = html
-    .replace(/\s*\n\s*/gu, ' ')
-    .replace(/<(pre|script|style)\b[^>]*>[\s\S]*?<\/\1>/giu, ' ')
-    .replace(/<a\b[^>]*\bhref="([^"]*)"[^>]*>/giu, (_, href: string) => {
-      const target = href.split(/[?#]/u)[0]?.split('/').pop() || page;
-      const anchor = /#(step-\d+)$/u.exec(href)?.[1];
-      const targetIds = target === page ? ids : idsByFile.get(target);
-      if (anchor && targetIds && !targetIds.has(anchor)) missing.push(`${href}: no ${anchor}`);
-      return target !== page && pages.has(target) ? linkMark(target) : '';
-    })
-    .replace(
-      /<\/?(?:h[1-6]|p|div|section|li|summary|td|th|figcaption|button|title|desc|text|br)\b[^>]*>/giu,
-      '\n',
-    )
-    .replace(/<[^>]+>/gu, '')
-    .replace(/&(?:nbsp|#160|#xa0);/giu, ' ');
+  const prose = withoutTags(
+    html
+      .replace(/\s*\n\s*/gu, ' ')
+      .replace(/<(pre|script|style)\b[^>]*>[\s\S]*?<\/\1>/giu, ' ')
+      .replace(/<a\b[^>]*\bhref="([^"]*)"[^>]*>/giu, (_, href: string) => {
+        const target = href.split(/[?#]/u)[0]?.split('/').pop() || page;
+        const anchor = /#(step-\d+)$/u.exec(href)?.[1];
+        const targetIds = target === page ? ids : idsByFile.get(target);
+        if (anchor && targetIds && !targetIds.has(anchor)) missing.push(`${href}: no ${anchor}`);
+        return target !== page && pages.has(target) ? linkMark(target) : '';
+      })
+      .replace(
+        /<\/?(?:h[1-6]|p|div|section|li|summary|td|th|figcaption|button|title|desc|text|br)\b[^>]*>/giu,
+        '\n',
+      ),
+  ).replace(/&(?:nbsp|#160|#xa0);/giu, ' ');
   for (const sentence of prose.split(/[.!?](?=\s|$)|\n/u)) {
     const linked = [...sentence.matchAll(/⟦([^⟧]+)⟧/gu)].map(([, file]) => idsByFile.get(file!));
     const text = sentence.replace(/⟦[^⟧]+⟧/gu, '');

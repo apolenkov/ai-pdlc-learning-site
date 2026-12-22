@@ -1,8 +1,9 @@
 {
-  ". Store — бета-возможность: её ограничения и команды описаны в": ". Store — יכולת בטא: מגבלותיה ופקודותיה מתוארות ב-",
-  ". В учебном маршруте вы нажимаете Merge в своём форке; в настоящей команде это делает техлид.": ". במסלול הלימוד אתם לוחצים Merge בעותק שלכם; בצוות אמיתי זה עושה המוביל הטכני.",
-  "; синхронизации нет — перед работой забирайте изменения через": "; אין סנכרון — לפני העבודה משכו שינויים דרך",
-  "В учебном форке слияние без одобрения не блокируется: поэтому правило — одобрение владельца продукта и комментарии двоих — записано в шаблоне запроса и в договорённости команды. Доступность правил одобрения и владельцев кода по редакциям GitLab сверяйте в": "בעותק הלימוד מיזוג ללא אישור אינו חסום, לכן הכלל — אישור אחד של בעל המוצר והערות משני בודקים — כתוב בתבנית הבקשה ובהסכמת הצוות. בדקו זמינות כללי אישור ובעלי קוד לפי מהדורת GitLab ב-",
-  "документации GitLab": "תיעוד GitLab",
-  "документации OpenSpec": "תיעוד OpenSpec"
+  ". Store is a beta feature: its limits and commands are described in": ". Store — יכולת בטא: מגבלותיה ופקודותיה מתוארות ב-",
+  ". In the learning route you click Merge in your own fork; in a real team the tech lead does it.": ". במסלול הלימוד אתם לוחצים Merge בעותק שלכם; בצוות אמיתי זה עושה המוביל הטכני.",
+  "; there is no sync — pull changes before work via": "; אין סנכרון — לפני העבודה משכו שינויים דרך",
+  "The learning fork does not block merging without approval, so the rule — one product owner approval and comments from two reviewers — is written in the request template and team agreement. Check approval rules and code owners availability by GitLab edition in the": "בעותק הלימוד מיזוג ללא אישור אינו חסום, לכן הכלל — אישור אחד של בעל המוצר והערות משני בודקים — כתוב בתבנית הבקשה ובהסכמת הצוות. בדקו זמינות כללי אישור ובעלי קוד לפי מהדורת GitLab ב-",
+  "GitLab documentation": "תיעוד GitLab",
+  "OpenSpec documentation": "תיעוד OpenSpec",
+  "Meta-repository": "מאגר־על"
 }

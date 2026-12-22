@@ -1,6 +1,7 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { normalizeTranslationText, type TranslationDictionary } from '../core.ts';
+import { loadCatalog } from '../edition/catalogs.ts';
 
 // A catalog is <page path in lower case, / as ->-<part>.json. In `…-observed-2026-01.json` the year is in the
 // page's own name (observed-2026.md) and 01 is the part number the loader requires, not a date in a path.
@@ -14,44 +15,29 @@ const stem = (page: string): string =>
 export const hasHebrewPage = (page: string, root: string): boolean =>
   existsSync(join(directory(root), stem(page) + '-01.json'));
 
-const loadParts = (folder: string, files: string[], name: string): TranslationDictionary => {
-  const translations: Record<string, string> = {};
-  for (const file of files) {
-    if (file.replace(/-\d+\.json$/u, '') !== name) continue;
-    const catalog: unknown = JSON.parse(readFileSync(join(folder, file), 'utf8'));
-    if (!catalog || typeof catalog !== 'object' || Array.isArray(catalog))
-      throw new TypeError('Invalid Hebrew catalog: ' + file);
-    for (const [source, value] of Object.entries(catalog)) {
-      if (typeof value !== 'string' || !value.trim())
-        throw new TypeError('Empty Hebrew translation: ' + file + ': ' + source);
-      const key = normalizeTranslationText(source);
-      if (Object.hasOwn(translations, key) && translations[key] !== value)
-        throw new Error('Conflicting Hebrew translation: ' + file + ': ' + source);
-      translations[key] = value;
-    }
-  }
-  return translations;
-};
+/** Keys are kept as the text runs read them: without no-break spaces and line breaks. */
+const loadPhrases = (root: string, name: string): TranslationDictionary =>
+  Object.fromEntries(
+    Object.entries(loadCatalog(root, 'he', name)).map(([source, value]) => {
+      if (!value.trim()) throw new TypeError(`Empty Hebrew translation: ${name}: ${source}`);
+      return [normalizeTranslationText(source), value];
+    }),
+  );
 
 // A standalone forward arrow is its own text node. The back arrow is mirrored in hebrew.css instead:
 // pages are translated at build time and again in the browser, so a pair here would cancel itself.
 const STANDALONE_ARROW: TranslationDictionary = { '→': '←' };
 
-export const hebrewSharedDictionary = (root: string): TranslationDictionary => {
-  const folder = directory(root);
-  const files = readdirSync(folder).sort();
-  return {
-    ...STANDALONE_ARROW,
-    ...loadParts(folder, files, 'shared'),
-  };
-};
+export const hebrewSharedDictionary = (root: string): TranslationDictionary => ({
+  ...STANDALONE_ARROW,
+  ...loadPhrases(root, 'shared'),
+});
 
-export const hebrewDictionary = (page: string, root: string): TranslationDictionary => {
-  const folder = directory(root);
-  const files = readdirSync(folder).sort();
-  return {
-    ...STANDALONE_ARROW,
-    ...loadParts(folder, files, 'shared'),
-    ...loadParts(folder, files, stem(page)),
-  };
-};
+/** The shared phrases and the ones of a catalog by its name. */
+export const hebrewCatalog = (name: string, root: string): TranslationDictionary => ({
+  ...hebrewSharedDictionary(root),
+  ...loadPhrases(root, name),
+});
+
+export const hebrewDictionary = (page: string, root: string): TranslationDictionary =>
+  hebrewCatalog(stem(page), root);

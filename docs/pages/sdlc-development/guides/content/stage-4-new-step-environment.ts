@@ -2,30 +2,31 @@ import type { LearnerStep } from '../../../../../scripts/learner-guide-types.ts'
 
 export const steps: LearnerStep[] = [
   {
-    title: 'Окружение с\u00a0моделью',
-    why: 'OpenSpec создаёт структуру изменения, а\u00a0контекст и\u00a0правила помогают модели не придумывать продукт. Владелец продукта и\u00a0техлид утверждают подготовленные черновики до первого запроса.',
+    title: 'Environment with the model',
+    why: 'OpenSpec creates the change structure, while the context and rules keep the model from inventing the product. The product owner and tech lead approve the prepared drafts before the first request.',
     actions: [
-      'Во встроенном терминале VS Code запустите команду ниже из корня своей копии. Она создаёт <code>openspec/config.yaml</code> со <code>schema: spec-driven</code> и\u00a0языковым контекстом <code>ru</code>, папки <code>openspec/specs/</code> и <code>openspec/changes/archive/</code>.',
-      'Флаг <code>--scope project</code> сохраняет навыки в\u00a0проекте. Откройте в\u00a0проводнике VS Code файл маршрутизатора <code>.agents/skills/openspec/SKILL.md</code>. Перезапустите VS Code. Дальше обращайтесь к\u00a0модели обычным текстом.',
-      `Передайте модели запрос ниже. Владелец продукта проверяет и\u00a0утверждает <code>README.md</code>: что это за продукт и\u00a0с\u00a0чего начать. Техлид утверждает <code>AGENTS.md</code>. Аналитик сверяет термины в <code>CONTEXT.md</code> и пять частей шаблона (<a href="p1-zachem.html#step-04">шаг «Составьте замысел» подготовки «Зачем меняем процесс»</a>: шапка с автором, владельцем решения, состоянием и источником, затем проблема, результат, границы, признаки успеха, открытые вопросы).`,
-      'Просмотрите разницу файлов в\u00a0Source Control. Сохраните окружение коммитом в\u00a0своей ветке; требования и\u00a0код на этом шаге не пишите.',
+      'In the VS Code integrated terminal, run the command below from the root of your copy. It creates <code>openspec/config.yaml</code> with <code>schema: spec-driven</code> and language context <code>ru</code>, folders <code>openspec/specs/</code> and <code>openspec/changes/archive/</code>.',
+      'The flag <code>--scope project</code> saves the skills in the project. In the VS Code Explorer, open the router file <code>.agents/skills/openspec/SKILL.md</code>. Restart VS Code. From then on, address the model in plain text.',
+      `Give the model the prompt below. The product owner reviews and approves <code>README.md</code>: what the product is and where to start. The tech lead approves <code>AGENTS.md</code>. The analyst checks the terms in <code>CONTEXT.md</code> and the five parts of the template (<a href="p1-zachem.html#step-04">the “Write the Intent” step of the “Why We Are Changing the Process” preparation</a>: a header with the author, decision owner, status, and source, followed by Problem, Outcome, Boundaries, Success Measures, and Open Questions).`,
+      'Review the file diff in Source Control. Save the environment as a commit in your branch; do not write requirements or code at this step.',
     ],
     links: [],
     examples: [
       {
-        label: 'Инициализация · терминал VS Code',
+        label: 'Initialization · VS Code terminal',
         content: 'openspec init --tools kilocode --scope project --language ru --no-animation .',
       },
       {
-        label: 'Запрос модели · подготовка окружения',
+        label: 'Model prompt · environment setup',
         content:
-          'Подготовь окружение нового кредитного калькулятора в корне этой копии. OpenSpec уже инициализирован.\n\nСоздай черновик README.md: что это за продукт и с чего начать; его проверит владелец продукта.\nСоздай CONTEXT.md с терминами: кредитный калькулятор, кредит, входные данные, ежемесячный платёж, сервис — по образцу словаря шага 5. Описывай смысл терминов, не придумывай поведение продукта.\nСоздай AGENTS.md: правила для модели, которые утвердит техлид. Требования должны иметь источник; неясности — вопросы владельцу продукта; код и главную спецификацию руками не писать.\nСоздай intents/intent-template.md по шаблону курса: шапка — «Инициатор», «Владелец решения», «Состояние» (черновик; после принятия — принят), «Источник»; затем пять частей с заголовками «## Проблема», «## Результат», «## Границы», «## Признаки успеха», «## Открытые вопросы». Под каждым заголовком — один вопрос-подсказка: кто сталкивается и чем это мешает; что человек сможет сделать; что входит в работу и что остаётся как есть; по какому наблюдаемому признаку поймём, что получилось; какие ответы не подтверждены и у кого их уточнить.\n\nТребований и кода не пиши. Покажи черновики для проверки владельцем продукта, аналитиком и техлидом.',
+          'Prepare the environment for the new credit calculator in the root of this copy. OpenSpec is already initialized.\n\nCreate a draft README.md: what the product is and how to get started; the product owner will review it.\nCreate CONTEXT.md with the terms credit calculator, loan, input data, monthly payment, and service, following the glossary from Step 5. Describe what the terms mean; do not invent product behavior.\nCreate AGENTS.md with rules for the model, for the tech lead to approve. Every requirement must have a source; unclear points must become questions for the product owner; do not write code or the main specification by hand.\nCreate intents/intent-template.md following the course template: the header contains “Initiator,” “Decision owner,” “Status” (draft; accepted after approval), and “Source”; then five sections with the headings “## Problem,” “## Outcome,” “## Boundaries,” “## Success Measures,” and “## Open Questions.” Under each heading, include one guiding question: who is affected and how it gets in their way; what the person will be able to do; what is included in the work and what stays as it is; what observable sign will show that it worked; which answers are unconfirmed and whom to ask.\n\nDo not write requirements or code. Show the drafts for review by the product owner, analyst, and tech lead.',
         i18nPre: 'prompt',
       },
     ],
-    result: 'Окружение проверено людьми и\u00a0сохранено отдельным коммитом в\u00a0личной ветке.',
+    result:
+      'The environment has been reviewed by people and saved as a separate commit in the personal branch.',
     trouble:
-      'Если OpenSpec не найден, подготовьте CLI по <a href="../corporate-resources.html#tools">справке инструментов</a>. Если Kilo не видит навыки после перезапуска, сообщите организатору, есть ли в\u00a0рабочей копии файл <code>.agents/skills/openspec/SKILL.md</code>. Если модель пишет требования или код, остановите её и\u00a0верните к\u00a0запросу окружения.',
+      'If OpenSpec is not found, set up the CLI following <a href="../corporate-resources.html#tools">the tools guide</a>. If Kilo does not see the skills after the restart, tell the organizer whether the working copy contains the file <code>.agents/skills/openspec/SKILL.md</code>. If the model starts writing requirements or code, stop it and bring it back to the environment prompt.',
     advanced: null,
     nextUse: { href: '#step-04' },
   },

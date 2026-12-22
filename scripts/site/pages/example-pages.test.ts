@@ -1,3 +1,5 @@
+import '../../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
@@ -6,15 +8,15 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { test } from 'node:test';
 
 import { buildLearningSite } from '../build/build-learning-pages.ts';
-import {
-  EN_EXAMPLE_CAPTIONS,
-  EXAMPLE_CAPTIONS,
-  examplePagePath,
-  renderExamplePage,
-} from './example-pages.ts';
+import { EXAMPLE_CAPTIONS, examplePagePath, renderExamplePage } from './example-pages.ts';
+import { importEnglishEdition } from '../../i18n/edition/english.ts';
 import { EXAMPLE_MARKDOWN, guideContent } from '../../guides/guide-content.ts';
 import { renderGuide } from '../../guides/learner-guide-test-support.ts';
 import { markdownTargets } from '../../lib/markdown-links.ts';
+
+const english = await importEnglishEdition<typeof import('./example-pages.ts')>(
+  new URL('./example-pages.ts', import.meta.url).href,
+);
 
 await test('an example page is UTF-8 HTML with a download link and Markdown links turned into page links', () => {
   const html = renderExamplePage(
@@ -97,8 +99,7 @@ await test('the built site has a page for every example file and no link opens a
   const out = await mkdtemp(join(tmpdir(), 'example-pages-'));
   try {
     await buildLearningSite(out);
-    // Every Russian example remains at its locale path, and an English route either serves
-    // its translation or explicitly redirects to the Russian page until one exists.
+    // Every example has its own English and Russian page at the address of its language.
     assert.deepEqual(Object.keys(EXAMPLE_CAPTIONS).sort(), [...EXAMPLE_MARKDOWN].sort());
     assert.deepEqual(Object.keys(expectedCaptions).sort(), [...EXAMPLE_MARKDOWN].sort());
     for (const [name, caption] of Object.entries(expectedCaptions)) {
@@ -117,18 +118,13 @@ await test('the built site has a page for every example file and no link opens a
       );
 
       const englishPage = await readFile(resolve(out, 'en', 'guides', pagePath), 'utf8');
-      const target = /<meta http-equiv="refresh" content="0;url=([^"]+)"/u.exec(englishPage)?.[1];
-      if (target) {
-        assert.match(target, new RegExp(`ru/guides/${pagePath.replaceAll('/', '\\/')}`, 'u'), name);
-      } else {
-        assert.match(englishPage, /<html\b[^>]*lang="en"/u, name);
-        const englishCaption = EN_EXAMPLE_CAPTIONS[name];
-        assert.ok(englishCaption, `${name}: an English page needs a translated caption`);
-        assert.ok(
-          englishPage.includes(`<p class="meta-note">${englishCaption}</p>`),
-          `${name}: the English page shows its translated caption`,
-        );
-      }
+      assert.match(englishPage, /<html\b[^>]*lang="en"/u, name);
+      const englishCaption = english.EXAMPLE_CAPTIONS[name];
+      assert.ok(englishCaption, `${name}: an English page needs its caption`);
+      assert.ok(
+        englishPage.includes(`<p class="meta-note">${englishCaption}</p>`),
+        `${name}: the English page shows its caption`,
+      );
       const legacyPage = await readFile(resolve(out, 'guides', pagePath), 'utf8');
       assert.match(
         legacyPage,
@@ -178,16 +174,16 @@ await test('intent header fields render on separate lines', () => {
   );
 });
 
-await test('a link to an English file leads to the same page as a link to the Russian one', () => {
-  const markdown = 'See [one](../b/c.en.md#x) and [two](d.md).\n';
-  const english = renderExamplePage(markdown, 'a.md', '../', 'Caption', 'en');
-  assert.match(english, /href="\.\.\/b\/c\.html#x"/u);
-  assert.match(english, /href="d\.html"/u);
-  assert.doesNotMatch(english, /\.en\.html/u);
+await test('a link to a Russian file leads to the same page as a link to the English one', () => {
+  const markdown = 'См. [один](../b/c.ru.md#x) и [два](d.md).\n';
+  const html = renderExamplePage(markdown, 'a.md', '../', 'Подпись');
+  assert.match(html, /href="\.\.\/b\/c\.html#x"/u);
+  assert.match(html, /href="d\.html"/u);
+  assert.doesNotMatch(html, /\.ru\.html/u);
 });
 
 await test('English intent headers get separate lines and the English table fallback', () => {
-  const header = renderExamplePage(
+  const header = english.renderExamplePage(
     '# Intent\n\nInitiator: A\nDecision owner: B\nAssistant (analyst): C\nStatus: draft\nSource: D\nDate: today\nAcceptance: E\n',
     'intent-template.md',
     '../',
@@ -200,7 +196,7 @@ await test('English intent headers get separate lines and the English table fall
     /Initiator: A<br>\s*Decision owner: B<br>\s*Assistant \(analyst\): C<br>\s*Status: draft<br>\s*Source: D<br>\s*Date: today<br>\s*Acceptance: E/u,
   );
 
-  const table = renderExamplePage(
+  const table = english.renderExamplePage(
     '| A | B |\n| --- | --- |\n| 1 | 2 |\n',
     'examples/intent-plan/intent-template.md',
     '../',

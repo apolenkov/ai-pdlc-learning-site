@@ -2,46 +2,46 @@ import type { LearnerStep } from '../../../../../scripts/learner-guide-types.ts'
 
 export const steps: LearnerStep[] = [
   {
-    title: 'Запрос на слияние для intent.md: одобрение и ревизия',
-    why: 'Запрос на слияние (MR) собирает пару веток, комментарии и одно одобрение владельца продукта. Ревизия — хеш последнего коммита, который одобрили. Состояние «принят» записывают в итоговый коммит заранее. До финального Approve это только подготовленная запись, а не факт принятия: она действует после одобрения именно этой ревизии. После финального одобрения intent.md не меняют, включая поле состояния; факт одобрения и SHA записывают в обсуждении MR. Merge — отдельное действие по правилам проекта; затем Pull обновляет main. Граница: запрос создан → согласован → слит → main обновлена.',
+    title: 'Merge request for intent.md: approval and revision',
+    why: 'A merge request (MR) combines a pair of branches, comments and one approval from the product owner. A revision is the hash of the last commit that was approved. The “accepted” status is recorded in the final commit in advance. Until the final Approve it is only a prepared record, not a fact of acceptance: it takes effect after exactly this revision is approved. After the final approval, intent.md is not changed, including the status field; the approval and the SHA are recorded in the MR discussion. Merge is a separate action under the project rules; then Pull updates main. Boundary: request created → approved → merged → main updated.',
     actions: [
-      'В GitLab: откройте MR и проверьте пару «intent/clear-result into main» и участников проверки.',
-      'В GitLab: прочитайте комментарии техлида и аналитика; ответьте в каждой нити и закройте решённые. Если нужны смысловые правки, владелец продукта уточняет текст, аналитик сохраняет их в этой же ветке.',
-      'В VS Code: после согласования смысла аналитик меняет только поле состояния на «Состояние: принят» в intents/clear-result/intent.md. Это подготовка итоговой версии, принятие ещё ожидается.',
-      'Повторите проверку линтером из <a href="#step-01">раздела «Две проверки»</a> для итогового файла в отдельном терминале линтера и проверьте смысл; ожидайте intent lint passed (режим stage1).',
-      'В VS Code: в рабочей папке аналитика добавьте в Staged Changes только intents/clear-result/intent.md и сверьте правки. Зафиксируйте итоговый текст коммитом «Подготовить намерение к одобрению» и отправьте его в ту же ветку MR через Push; новый MR не нужен.',
-      'В GitLab: во вкладке Commits откройте последний коммит и скопируйте полный SHA (40 знаков); сверьте его с последним коммитом MR. При расхождении финальное одобрение не запрашивайте.',
-      'В GitLab: аналитик нажимает ↻ «Запросить повторное ревью» у единственного назначенного Reviewer — техлида — и в комментарии упоминает через @ владельца продукта и остальных участников, указывает полный SHA и просит финальное одобрение. Проверяющие сверяют итоговый текст и закрывают оставшиеся нити.',
-      'В GitLab: владелец продукта, не автор MR, проверяет итоговую ревизию с «Состояние: принят» и нажимает Approve; одобрение одно. После финального одобрения intent.md не меняют, включая поле состояния. Merge выполняют отдельно по правилам проекта; затем Pull обновляет main. Граница: запрос создан → согласован → слит → main обновлена.',
+      'In GitLab: open the MR and check the branch pair “intent/clear-result into main” and the review participants.',
+      'In GitLab: read the comments of the tech lead and the analyst; reply in every thread and close the resolved ones. If the meaning needs changes, the product owner clarifies the text and the analyst saves the changes in the same branch.',
+      'In VS Code: once the content is agreed, the analyst changes only the status field in intents/clear-result/intent.md, to “Status: accepted”. This prepares the final version. Acceptance is still pending.',
+      'Repeat the linter check from <a href="#step-01">the “Two checks” section</a> on the final file in a separate linter terminal, and check the meaning. You should see intent lint passed (stage1 mode).',
+      'In VS Code: in the analyst’s working folder, add only intents/clear-result/intent.md to Staged Changes and check the edits. Commit the final text with the message “Prepare the intent for approval” and send it to the same MR branch with Push; a new MR is not needed.',
+      'In GitLab: on the Commits tab, open the last commit and copy the full SHA (40 characters); compare it with the last commit of the MR. If they differ, do not request the final approval.',
+      'In GitLab: the analyst clicks ↻ “Re-request review” next to the only assigned Reviewer, the tech lead. In a comment, the analyst @-mentions the product owner and the other participants, gives the full SHA, and asks for final approval. The reviewers check the final text and resolve any remaining threads.',
+      'In GitLab: the product owner, who is not the MR author, checks the final revision with “Status: accepted” and clicks Approve; there is one approval. After the final approval, intent.md is not changed, including the status field. Merge is done separately under the project rules; then Pull updates main. Boundary: request created → approved → merged → main updated.',
     ],
     gitNote:
-      'Для правки поля в редакторе, ответа в нити и её закрытия, запроса ревью и одобрения в GitLab команда Git не нужна.',
+      "Editing the field in the editor, replying in a thread and resolving it, requesting a review, and approving in GitLab don't require a Git command.",
     result:
-      'Запрос открыт из ветки intent/clear-result в main, нитей нет, одобрение владельца продукта записано, ревизия (хеш) выписана. Если после одобрения появится новый коммит, что вы запишете и у кого попросите новое одобрение?',
+      "The request is open from the intent/clear-result branch into main, there are no open threads, the product owner's approval is recorded, and the revision (hash) is written down. If a new commit appears after approval, what will you record, and whom will you ask for a new approval?",
     trouble:
-      'Если после одобрения появился коммит, прежнее одобрение его не покрывает: повторите проверки и финальное одобрение для нового SHA. Если владелец продукта сам создал MR или не видит Approve, организатор проверяет автора запроса и настройки GitLab. Не ослабляйте запрет самоодобрения: технический MR создаёт аналитик, а смысл остаётся за владельцем продукта.',
+      "If a commit appears after approval, the earlier approval doesn't cover it. Repeat the checks and the final approval for the new SHA. If the product owner created the MR or can't see Approve, the organizer checks who authored the request and the GitLab settings. Don't loosen the self-approval restriction. The analyst creates the technical MR, and the product owner stays responsible for the content.",
     advanced:
-      '<p>Команды итогового коммита, одобрения и границы после Merge. Выполняйте из рабочей копии аналитика. Граница: запрос создан → согласован → слит → main обновлена.</p><ol>' +
-      '<li>В VS Code: вернитесь в\u00a0рабочую папку аналитика с\u00a0intents/clear-result/intent.md и\u00a0откройте терминал этой папки, не\u00a0клона курса.<br>В терминале: перейдите в\u00a0корень репозитория документов; замените заполнитель своим абсолютным путём:<pre><code>cd "&lt;абсолютный путь к рабочей копии аналитика&gt;"</code></pre>Ожидайте приглашение терминала с\u00a0именем рабочей папки аналитика.</li>' +
-      '<li>В GitLab: откройте MR и\u00a0проверьте пару «intent/clear-result into main» и\u00a0участников проверки.<br>В терминале: посмотрите коммиты своей ветки:<pre><code>git log --oneline main..intent/clear-result</code></pre>Ожидайте только коммиты этого намерения.</li>' +
-      '<li>В VS Code: в\u00a0Source Control добавьте в\u00a0Staged Changes только intents/clear-result/intent.md.<br>В терминале: подготовьте итоговую версию:<pre><code>git add intents/clear-result/intent.md</code></pre>В\u00a0индексе только согласованные правки этого файла.</li>' +
-      '<li>В VS Code: откройте документ в\u00a0Staged Changes и\u00a0сверьте состояние и\u00a0все смысловые правки.<br>В терминале: прочитайте итоговый diff:<pre><code>git diff --cached -- intents/clear-result/intent.md</code></pre>Ожидайте согласованные правки и\u00a0«Состояние: принят», без\u00a0посторонних файлов.</li>' +
-      '<li>В VS Code: нажмите Commit с\u00a0сообщением «Подготовить намерение к одобрению».<br>В терминале: зафиксируйте итоговый текст:<pre><code>git commit -m "Подготовить намерение к одобрению"</code></pre>Ожидайте новый коммит; он ещё не\u00a0одобрен.</li>' +
-      '<li>В VS Code: Source Control → … → Push отправляет итоговый коммит.<br>В терминале: обновите ту\u00a0же ветку MR:<pre><code>git push</code></pre>Ожидайте обновление intent/clear-result; новый MR не\u00a0нужен.</li>' +
-      '<li>В GitLab: во\u00a0вкладке Commits откройте последний коммит и\u00a0скопируйте полный SHA (40 знаков); в\u00a0Changes проверьте итоговый файл. Сокращение хеша в\u00a0интерфейсе может иметь разную длину.<br>В терминале: получите полный хеш последнего локального коммита:<pre><code>git rev-parse HEAD</code></pre>Сверьте его с\u00a0последним коммитом MR. При расхождении финальное одобрение пока не\u00a0запрашивайте, проверьте отправку и\u00a0ветку.</li>' +
-      '<li>В GitLab: запросите повторное ревью у Reviewer — техлида, упомяните через @ владельца продукта и участников, укажите полный SHA. Владелец продукта, не автор MR, проверяет итоговую ревизию и нажимает Approve. Команда Git не нужна.</li>' +
-      '<li>В GitLab: после одобрения участник с правом выполняет Merge по правилам проекта; затем в рабочей копии обновите main. В VS Code: выберите main. В терминале:<pre><code>git switch main</code></pre>Текущая ветка — main.</li>' +
-      '<li>В VS Code: выполните Pull из main; для перемотки без merge-коммита используйте терминал. В терминале:<pre><code>git pull --ff-only</code></pre>Ожидайте fast-forward или Already up to date: main обновлена.</li>' +
+      '<p>Commands for the final commit, approval and the boundary after Merge. Run them from the analyst’s working copy. Boundary: request created → approved → merged → main updated.</p><ol>' +
+      '<li>In VS Code: go back to the analyst\'s working folder with intents/clear-result/intent.md and open a terminal in that folder, not in the course clone.<br>In the terminal: go to the root of the documents repository. Replace the placeholder with your absolute path:<pre><code>cd "&lt;абсолютный путь к рабочей копии аналитика&gt;"</code></pre>The terminal prompt should show the name of the analyst\'s working folder.</li>' +
+      '<li>In GitLab: open the MR and check the branch pair “intent/clear-result into main” and the review participants.<br>In the terminal: view the commits on your branch:<pre><code>git log --oneline main..intent/clear-result</code></pre>You should see only the commits for this intent.</li>' +
+      '<li>In VS Code: in Source Control, add only intents/clear-result/intent.md to Staged Changes.<br>In the terminal: stage the final version:<pre><code>git add intents/clear-result/intent.md</code></pre>The index contains only the agreed edits to this file.</li>' +
+      '<li>In VS Code: open the document in Staged Changes and check the status and every content edit.<br>In the terminal: read the final diff:<pre><code>git diff --cached -- intents/clear-result/intent.md</code></pre>You should see the agreed edits and “Status: accepted”, with no unrelated files.</li>' +
+      '<li>In VS Code: click Commit with the message “Prepare intent for approval”.<br>In the terminal: commit the final text:<pre><code>git commit -m "Подготовить намерение к одобрению"</code></pre>You should see a new commit. It isn\'t approved yet.</li>' +
+      "<li>In VS Code: Source Control → … → Push sends the final commit.<br>In the terminal: update the same MR branch:<pre><code>git push</code></pre>intent/clear-result should be updated. You don't need a new MR.</li>" +
+      "<li>In GitLab: on the Commits tab, open the last commit and copy the full SHA (40 characters). Check the final file in Changes. The short hash shown in the interface can vary in length.<br>In the terminal: get the full hash of the last local commit:<pre><code>git rev-parse HEAD</code></pre>Compare it with the last commit in the MR. If they don't match, don't request final approval yet. Check the push and the branch.</li>" +
+      '<li>In GitLab: request a re-review from Reviewer — the tech lead, mention the product owner and the participants with @, and give the full SHA. The product owner, who is not the MR author, checks the final revision and clicks Approve. No Git command is needed.</li>' +
+      '<li>In GitLab: after approval, a participant with the right permission runs Merge under the project rules; then update main in your working copy. In VS Code: select main. In the terminal:<pre><code>git switch main</code></pre>The current branch is main.</li>' +
+      '<li>In VS Code: run Pull from main; to fast-forward without a merge commit, use the terminal. In the terminal:<pre><code>git pull --ff-only</code></pre>You should see fast-forward or Already up to date: main is updated.</li>' +
       '</ol>',
-    links: [['Как проводить ревью в GitLab', 'https://docs.gitlab.com/tutorials/reviews/']],
+    links: [['How to do a review in GitLab', 'https://docs.gitlab.com/tutorials/reviews/']],
     screenshots: [
       {
         src: 'assets/intent-gitlab-mr-approve.png',
         width: 1757,
         height: 1395,
-        alt: 'Фрагмент Merge Request !1 в учебном проекте GitLab: под заголовком «Добавить предел выгрузки» — ветки limit-rows into main, вкладки Overview, Commits 2 и Changes 1, блок Approve, статус Ready to merge с кнопкой Merge и в обсуждении коммит e80077f2. Имя автора на снимке заменено на «Ученик».',
+        alt: "Part of Merge Request !1 in the GitLab practice project. Under the title “Add export limit” are the branches limit-rows into main, the Overview, Commits 2, and Changes 1 tabs, the Approve block, the Ready to merge status with the Merge button, and commit e80077f2 in the discussion. The author's name in the screenshot has been replaced with “Student”.",
         caption:
-          'Учебный запрос из другого примера: у вашего запроса будет ветка intent/clear-result. Под заголовком видна пара веток, ниже — Approve, отдельно от него Merge, в обсуждении — хеш коммита (e80077f2): это и есть ревизия. В учебном проекте одобрение необязательно; в вашем одобрение владельца продукта нужно.',
+          "This practice request comes from a different example. Your request will have the branch intent/clear-result. Under the title you can see the branch pair. Below it is Approve, with Merge as a separate button. The discussion shows the commit hash (e80077f2), and that hash is the revision. In the practice project, approval is optional. In your project, the product owner's approval is required.",
         previews: [
           { src: 'assets/intent-gitlab-mr-approve-600.webp', width: 600 },
           { src: 'assets/intent-gitlab-mr-approve-1200.webp', width: 1200 },
@@ -51,26 +51,27 @@ export const steps: LearnerStep[] = [
     nextUse: { href: '#step-05' },
   },
   {
-    title: 'Передача в\u00a0анализ и\u00a0жизнь после одобрения',
-    why: 'Аналитик оформляет передачу в комментарии к одобренному MR. Там он указывает, кто принял работу, ссылку на MR, полный SHA, путь к intent.md и выбранный change-N. Каждое изменение анализа ссылается на этот пункт плана и принятую ревизию. Копии документа не нужны: история хранится в Git. Учебный курс анализа — самостоятельный пример. Его прохождение не означает выполнение переданного change-N. Пройти курс намерения — достичь уровня 3 «В репозитории с одобрением». Эффект проверит этап «Наблюдение», курс его не гарантирует.',
+    title: 'Handoff to analysis and life after approval',
+    why: "The analyst records the handoff in a comment on the approved MR. The comment states who accepted the work, the link to the MR, the full SHA, the path to intent.md, and the selected change-N. Every analysis change refers to this plan item and to the accepted revision. You don't need copies of the document, because the history is kept in Git. The analysis practice course is a standalone example. Finishing it doesn't mean the handed-off change-N is done. Finishing the intent course means reaching level 3, “In the repository with approval”. The effect is checked at the “Observation” stage, and the course doesn't guarantee it.",
     actions: [
-      'В GitLab: после финального одобрения аналитик добавляет комментарий в\u00a0Overview того\u00a0же MR по\u00a0образцу «Запись передачи»; подставляет свои ссылку, полный SHA, путь и\u00a0change-N. Так фиксируется, кто принял намерение в\u00a0анализ; принятый файл остаётся без\u00a0изменений.',
-      'В GitLab: по\u00a0записанному SHA откройте документ, проверьте наличие выбранного change-N и\u00a0одобрение этой ревизии. В\u00a0рабочем процессе перенесите ссылку на\u00a0эту запись, SHA, путь и\u00a0change-N во\u00a0входные данные каждого соответствующего изменения анализа.',
-      'Новую потребность оформляйте новой записью намерения. Смысл принятой записи без\u00a0владельца продукта не\u00a0меняйте; согласованная правка требует нового коммита и\u00a0одобрения новой ревизии.',
+      'In GitLab: after the final approval, the analyst adds a comment on the Overview tab of the same MR, using the “Handoff record” template, and fills in their own link, full SHA, path, and change-N. This records who accepted the intent into analysis. The accepted file stays unchanged.',
+      'In GitLab: open the document at the recorded SHA. Check that the selected change-N is in it and that this revision is approved. In your workflow, copy the link to this record, the SHA, the path, and the change-N into the inputs of each related analysis change.',
+      "Write up a new need as a new intent record. Don't change the content of an accepted record without the product owner. An agreed edit needs a new commit and approval of the new revision.",
     ],
-    gitNote: 'Для записи передачи в комментарии и проверки ссылок в GitLab команда Git не нужна.',
+    gitNote:
+      "Recording the handoff in a comment and checking the links in GitLab don't require a Git command.",
     result:
-      'Передача записана с\u00a0ревизией, правила жизни после одобрения понятны. Курс анализа можно пройти как самостоятельный учебный пример без переноса своей ветки.',
+      'The handoff is recorded with the revision, and you understand the rules for life after approval. You can take the analysis course as a standalone practice example without bringing your branch over.',
     trouble:
-      'Если ревизия не\u00a0названа, добавьте полный SHA в\u00a0комментарий передачи, не\u00a0меняя intent.md. При несовпадении с\u00a0одобренным коммитом вернитесь к\u00a0проверке ревизии.',
+      "If the revision isn't given, add the full SHA to the handoff comment without changing intent.md. If it doesn't match the approved commit, go back to checking the revision.",
     advanced: null,
-    links: [['Самостоятельный учебный пример анализа', 'p1-zachem.html#step-04']],
+    links: [['Standalone analysis practice example', 'p1-zachem.html#step-04']],
     example: {
-      label: 'Запись передачи (учебный образец, значения замените своими)',
+      label: 'Handoff record (practice template; replace the values with your own)',
       i18nPre: 'template',
       content:
-        'Принял в анализ: аналитик команды калькулятора\nРешение: ссылка на этот одобренный MR\nРевизия: e80077f2a3b4c5d6e7f80123456789abcdef0123 (вымышленный SHA)\nДокумент: intents/clear-result/intent.md\nПункт плана: change-1 — ошибка ввода и старый платёж\nОдобрение: владелец продукта одобрил эту ревизию; комментарии закрыты\nИсточник для изменения анализа: этот MR, SHA, путь документа и change-1',
+        'Accepted for analysis by: calculator team analyst\nDecision: link to this approved MR\nRevision: e80077f2a3b4c5d6e7f80123456789abcdef0123 (fictional SHA)\nDocument: intents/clear-result/intent.md\nPlan item: change-1 — input error and previous payment\nApproval: the product owner approved this revision; comments are resolved\nSource for the analysis change: this MR, SHA, document path, and change-1',
     },
-    nextUse: { href: 'index.html', label: 'карта курса анализа' },
+    nextUse: { href: 'index.html', label: 'analysis course map' },
   },
 ];

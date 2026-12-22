@@ -1,3 +1,5 @@
+import '../../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
@@ -54,6 +56,16 @@ await test('on a guide the strip names the groups in words, links every step and
   );
   assert.equal([...html.matchAll(/class="course-route__icon /gu)].length, 4);
   assert.doesNotMatch(html, /course-route__bar/u, 'steps show progress');
+});
+
+await test('a lesson name is plain text for the strip, not markup', () => {
+  const named = steps.map((step) => (step.id === '2' ? { ...step, title: 'A < B & "C"' } : step));
+  const render = (id: string | null, done: string[] = []) =>
+    renderStrip(named, routeState(named, id, new Set(done)), id);
+  for (const html of [render('2'), render(null, ['0', '1'])]) {
+    assert.doesNotMatch(html, /A < B/u);
+    assert.match(html, /A &lt; B &amp; &quot;C&quot;<\/(?:strong|a|span)>/u);
+  }
 });
 
 await test('on the map nothing is current and the strip invites to start with preparation', () => {

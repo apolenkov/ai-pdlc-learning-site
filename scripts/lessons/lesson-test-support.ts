@@ -2,9 +2,11 @@ import assert from 'node:assert/strict';
 
 import { renderStrip, STEPS } from '../../docs/pages/sdlc-development/route-strip/strip.ts';
 import { routeState } from '../../docs/pages/sdlc-development/route-strip/model.ts';
-import { routeStepLabelFor } from '../../docs/pages/sdlc-development/route-strip/locale.ts';
 import { findTranslation } from '../i18n/core.ts';
-import { loadEnglishDictionary, translateHtml } from '../i18n/html.ts';
+import { withoutTags } from '../lib/html-text.ts';
+import { translateHtml } from '../i18n/html.ts';
+import { loadCatalog } from '../i18n/edition/catalogs.ts';
+import { importEnglishEdition } from '../i18n/edition/english.ts';
 import { hebrewDictionary } from '../i18n/hebrew/catalogs.ts';
 import { renderGuide } from '../guides/learner-guide-test-support.ts';
 import {
@@ -20,25 +22,40 @@ export { fullPreBlocks };
 export const lessonSteps = STEPS;
 
 export type LessonDictionaries = {
-  en: Readonly<Record<string, string>>;
+  ru: Readonly<Record<string, string>>;
   he: Readonly<Record<string, string>>;
 };
 
-/** English and Hebrew dictionaries of one guide page, exactly as the build loads them. */
-export const lessonDictionaries = (
-  page: string,
-  catalogs: readonly string[],
-): LessonDictionaries => ({
-  en: loadEnglishDictionary([...catalogs, 'shared-ui']),
+/** Russian and Hebrew dictionaries of one guide page, keyed by the English text of the source. */
+export const lessonDictionaries = (page: string): LessonDictionaries => ({
+  ru: loadCatalog(process.cwd(), 'ru', page.replace(/\.html$/u, '').replaceAll('/', '-')),
   he: hebrewDictionary(page, process.cwd()),
 });
 
-/** Render the guide page in the requested language with its page dictionary. */
+/** The guide page in English, as its source has it. */
+export const renderEnglishLesson = async (stageId: string): Promise<string> => {
+  const support = await importEnglishEdition<
+    typeof import('../guides/learner-guide-test-support.ts')
+  >(new URL('../guides/learner-guide-test-support.ts', import.meta.url).href);
+  return support.renderGuide(stageId);
+};
+
+/** The English lesson content, for the texts a rendered page does not show on their own. */
+export const englishGuideContent = async (): Promise<
+  typeof import('../guides/guide-content.ts').guideContent
+> =>
+  (
+    await importEnglishEdition<typeof import('../guides/guide-content.ts')>(
+      new URL('../guides/guide-content.ts', import.meta.url).href,
+    )
+  ).guideContent;
+
+/** The English guide page in the requested language: itself, or with its Hebrew dictionary. */
 export const translateLessonHtml = (
-  html: string,
+  english: string,
   locale: 'en' | 'he',
   dictionaries: LessonDictionaries,
-): string => translateHtml(html, locale, dictionaries[locale]);
+): string => (locale === 'en' ? english : translateHtml(english, locale, dictionaries.he));
 
 export type SabotageCase = [name: string, mutate: (guide: GuideShape) => void];
 
@@ -94,13 +111,21 @@ export const lessonStrip = (stageId: string): string =>
 
 export const renderLessonGuide = (
   stageId: string,
-  footer?: Parameters<typeof renderGuide>[3],
-): Promise<string> => renderGuide(stageId, undefined, undefined, footer);
+  footer?: Parameters<typeof renderGuide>[2],
+): Promise<string> => renderGuide(stageId, undefined, footer);
 
-export const lessonRouteLabel = (
-  step: Parameters<typeof routeStepLabelFor>[0],
-  locale: Parameters<typeof routeStepLabelFor>[1],
-): string => routeStepLabelFor(step, locale);
+/** The label of a route step without a number, as the English page writes it. */
+export const englishRouteLabel = async (stageId: string): Promise<string> => {
+  const { STEPS: steps } = await importEnglishEdition<
+    typeof import('../../docs/pages/sdlc-development/route-strip/strip.ts')
+  >(new URL('../../docs/pages/sdlc-development/route-strip/strip.ts', import.meta.url).href);
+  const { routeLabel } = await importEnglishEdition<
+    typeof import('../../docs/pages/sdlc-development/guides/renderer/common.ts')
+  >(new URL('../../docs/pages/sdlc-development/guides/renderer/common.ts', import.meta.url).href);
+  const step = steps.find((item) => item.id === stageId);
+  assert.ok(step);
+  return routeLabel(step).replaceAll('\u00a0', ' ');
+};
 
 export const findLessonTranslation = (
   text: string,
@@ -113,8 +138,9 @@ export const lessonMaturityPage = (path: string): string => {
   return page.content;
 };
 
-export const hasEnglishLessonTranslation = (text: string, catalogs: readonly string[]) =>
-  Boolean(findTranslation(text, loadEnglishDictionary(catalogs)));
+/** The Russian text of an English phrase in one catalog. */
+export const russianLessonText = (text: string, catalog: string): string | undefined =>
+  findTranslation(text, loadCatalog(process.cwd(), 'ru', catalog));
 
 export const hasHebrewLessonTranslation = (text: string, page: string) =>
   Boolean(findTranslation(text, hebrewDictionary(page, process.cwd())));
@@ -130,7 +156,7 @@ export const homeStage = async (index: number): Promise<string> => {
 export const homeStageLinks = (stage: string): (string | undefined)[][] =>
   [...stage.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gu)].map(([, href, text]) => [
     href,
-    text!.replace(/<[^>]+>/gu, '').trim(),
+    withoutTags(text!).trim(),
   ]);
 
 /** Five-part lesson page: example and template blocks, one figure, self-check and result file. */

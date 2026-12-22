@@ -1,3 +1,5 @@
+import '../../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';
@@ -10,6 +12,7 @@ import { mountCrumbs } from '../../../docs/pages/sdlc-development/route-strip/cr
 import { assertSafeOutputDir, buildLearningSite } from './build-learning-pages.ts';
 import { SITE_FILE_LIST } from './site-file-list.ts';
 import { hasInternalName, publishedTextProblems } from '../../gates/published-text.ts';
+import { withoutTags } from '../../lib/html-text.ts';
 import { outsideRequests, walk } from '../../gates/site-requests.ts';
 import { pageOutputPaths, retiredPageRedirects } from './pages-route-manifest.ts';
 import { updateSiteNavigation } from '../navigation/update-site-navigation.ts';
@@ -224,7 +227,7 @@ await Promise.all([
     );
     assert.match(
       howto,
-      /<button type="button" class="map-howto__reset" data-route-reset hidden>Сбросить прогресс<\/button>/u,
+      /<button type="button" class="map-howto__reset" data-route-reset data-label="Сбросить весь прогресс самопроверки в этом браузере\?" hidden>Сбросить прогресс<\/button>/u,
     );
     assert.doesNotMatch(map, /course-route|data-route-background/u);
   }),
@@ -287,9 +290,9 @@ await Promise.all([
       assert.ok(url.href.startsWith(site.href), value);
       const path = url.pathname.slice(site.pathname.length);
       const target = join(outputDir, path.endsWith('/') || !path ? path + 'index.html' : path);
-      assert.ok((await stat(target)).isFile(), value);
       if (url.hash)
         assert.ok((await readFile(target, 'utf8')).includes(`id="${url.hash.slice(1)}"`), value);
+      else assert.ok((await stat(target)).isFile(), value);
     }
   }),
 
@@ -315,7 +318,7 @@ await Promise.all([
       assert.ok(hero, locale);
       assert.doesNotMatch(hero, /<a\b/u, locale);
       const paragraphs = [...hero.matchAll(/<p class="catalog-lede">([\s\S]*?)<\/p>/gu)].map(
-        (match) => match[1]!.replace(/<[^>]+>/gu, '').trim(),
+        (match) => withoutTags(match[1]!).trim(),
       );
       assert.equal(paragraphs.length, 3, locale);
       for (const paragraph of paragraphs)
@@ -339,11 +342,9 @@ await Promise.all([
     }
   }),
 
-  test('the guide scripts are classic browser scripts without module imports', async () => {
-    for (const name of ['guide-stages', 'guide-data']) {
-      const script = await readFile(join(outputDir, 'ru/guides', `${name}.js`), 'utf8');
-      assert.doesNotMatch(script, /^\s*import\s/mu, `${name}.js must run without a module loader`);
-    }
+  test('the guide script is a classic browser script without module imports', async () => {
+    const script = await readFile(join(outputDir, 'ru/guides/guide-data.js'), 'utf8');
+    assert.doesNotMatch(script, /^\s*import\s/mu, 'guide-data.js must run without a module loader');
   }),
 
   test('building does not modify any source file', async () => {

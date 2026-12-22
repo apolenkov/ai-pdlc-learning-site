@@ -31,7 +31,6 @@
         el("p-kicker", "Курс анализа · Подготовка"); el("p-rule");
         el("p-title", "Зачем меняем процесс и как устроен анализ");
         
-        const brand = el("p-brand"); brand.innerHTML = "<i></i>Custom Dev";
         const sk = el("p-sketch"); sk.innerHTML = (window.SKETCHES || {})["intro-idea"] || ""; if (!sk.innerHTML) throw new Error("scene-poster: нет скетча intro-idea");
         /* статичная карточка с первого кадра; затем плавное растворение в тёмную сцену */
         const all = [...S.root.children];

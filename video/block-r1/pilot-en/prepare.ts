@@ -97,8 +97,9 @@ export default async function prepare(target: string, source: string) {
     const path = join(compositions, entry);
     const english = (await readFile(path, 'utf8'))
       .replace(
-        /<script>([\s\S]*?)<\/script>/g,
-        (_: string, script: string) => `<script>${translateScript(script, translate)}</script>`,
+        /(<script\b[^>]*>)([\s\S]*?)(<\/script\b[^>]*>)/gi,
+        (_: string, open: string, script: string, close: string) =>
+          open + translateScript(script, translate) + close,
       )
       .replace(/^\s*Kit\.subtitles\(S,.*?\);\s*$/gm, '');
     await writeFile(path, english);

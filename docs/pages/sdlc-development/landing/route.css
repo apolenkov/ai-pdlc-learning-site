@@ -86,7 +86,7 @@
   content: '';
   pointer-events: none;
 }
-/* The 07 → Будущее connector is a direction marker, not a shipped stage. */
+/* The 07 → Future connector is a direction marker, not a shipped stage. */
 .route-track > li:nth-last-child(2)::after {
   background: repeating-linear-gradient(
     90deg,
@@ -348,7 +348,7 @@ a.route-stage:focus-visible .route-stage__chip {
 .volume-route.is-live .route-stage__glyph {
   animation: route-node-ignite 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 0.8s) both;
 }
-/* «Будущее» stays dashed after ignite: it is a direction, not a shipped stage. */
+/* "Future" stays dashed after ignite: it is a direction, not a shipped stage. */
 .route-stage--future .route-stage__glyph,
 .volume-route.is-live .route-stage--future .route-stage__glyph {
   border: 2px dashed color-mix(in srgb, var(--catalog-mint) 55%, transparent);

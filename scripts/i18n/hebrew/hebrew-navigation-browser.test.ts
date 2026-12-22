@@ -48,14 +48,14 @@ const exampleNames = (page: Page) =>
 
 const assertExampleNames = async (page: Page, origin: string, path: string): Promise<void> => {
   const heDictionary = hebrewDictionary(path.slice(1), process.cwd());
-  await page.goto(origin + '/ru' + path, { waitUntil: 'networkidle0' });
-  const ruNames = await exampleNames(page);
-  assert.ok(ruNames.length > 0, `${path}: expected named example controls in RU`);
+  await page.goto(origin + '/en' + path, { waitUntil: 'networkidle0' });
+  const englishNames = await exampleNames(page);
+  assert.ok(englishNames.length > 0, `${path}: expected named example controls in EN`);
 
   await page.goto(origin + '/he' + path, { waitUntil: 'networkidle0' });
   const heNames = await exampleNames(page);
-  assert.equal(heNames.length, ruNames.length, `${path}: same example controls in HE`);
-  for (const [index, source] of ruNames.entries()) {
+  assert.equal(heNames.length, englishNames.length, `${path}: same example controls in HE`);
+  for (const [index, source] of englishNames.entries()) {
     for (const attribute of ['aria', 'title'] as const) {
       const sourceValue = source[attribute];
       const actualValue = heNames[index]![attribute];
@@ -64,7 +64,7 @@ const assertExampleNames = async (page: Page, origin: string, path: string): Pro
         continue;
       }
       const exact = findTranslation(sourceValue, heDictionary);
-      const action = /^Скопировать: ([\s\S]*)$/u.exec(sourceValue);
+      const action = /^Copy: ([\s\S]*)$/u.exec(sourceValue);
       const contextual = action && findTranslation(action[1]!, heDictionary);
       const expected = exact ?? (action && contextual ? `העתקה: ${contextual}` : undefined);
       assert.ok(expected, `${path} example ${index + 1}: full HE ${attribute} translation missing`);

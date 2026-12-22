@@ -1,6 +1,9 @@
+import '../i18n/edition/russian.ts';
+
 import { type LearnerGuides } from './contract/learner-guide-contract.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { withoutTags } from '../lib/html-text.ts';
 import { loadGuides, renderGuide, renderedStepHtml } from './learner-guide-test-support.ts';
 
 const LEVEL_TITLES = [
@@ -19,8 +22,7 @@ const levelBlocks = (rendered: string, index: number, kind: string): RegExpMatch
 
 const assertStepLevels = (stage: LearnerGuides['0'], html: string) => {
   const plain = (fragment: string) =>
-    fragment
-      .replace(/<[^>]+>/gu, '')
+    withoutTags(fragment)
       .replace(/&lt;/gu, '<')
       .replace(/&gt;/gu, '>')
       .replace(/&amp;/gu, '&')

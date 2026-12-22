@@ -1,0 +1,10 @@
+{
+  "Need fixes? Go back to the same branch: edit → Commit → Push → re-review of the same request. After the Merge, get the shared version with Pull. The steps below cover all of these actions.": "Нужны исправления? Вернитесь в ту же ветку: правка → Commit → Push → повторная проверка того же запроса. После Merge получите общую версию через Pull. Все эти действия есть в шагах инструкции ниже.",
+  "The computer practice ends with a document that has a version history. To collaborate, you need a GitLab address, access and the project rules. The specific practice repositories and participants are set in": "Практика на компьютере завершается документом с историей версий. Для совместной работы нужны адрес GitLab, доступ и правила проекта. Конкретные учебные репозитории и участники заданы в",
+  "analysis route": "маршруте анализа",
+  "; the commands are described in": "; команды описаны в",
+  "the Git and VS Code reference": "справке по Git и VS Code",
+  "Moving between guides": "Переход между инструкциями",
+  "← Back to the learning path": "← К учебному маршруту",
+  "Next guide →": "Следующий гайд →"
+}

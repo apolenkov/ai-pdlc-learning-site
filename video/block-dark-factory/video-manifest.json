@@ -1,9 +1,9 @@
 {
   "file": "block-dark-factory-720p.mp4",
-  "sha256": "54d6a1940967fc6aee41376765902aea5fcc2c8a8b35a39abe0007fdded19da3",
-  "size": 4473493,
-  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/54d6a1940967-block-dark-factory-720p.mp4",
-  "version": "54d6a1940967",
+  "sha256": "f08bc39a432ea8e51ceb61780d7787313bfa6f59bbe9552f953428cc88264d5a",
+  "size": 4464166,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/f08bc39a432e-block-dark-factory-720p.mp4",
+  "version": "f08bc39a432e",
   "audio": "voice-only",
   "master": {
     "file": "block-dark-factory-1080p.mp4",
@@ -12,14 +12,14 @@
     "lost": "утерян до сдачи Mac 25.11.2026: файла нет ни на Диске, ни локально; пин сохранён"
   },
   "duration": 174.3,
-  "note": "TASK-671: звук только из голоса (озвучка без музыки и SFX), видео побайтно прежнее, AAC-LC 48 кГц моно, около −16 LUFS; мастер 1080p — прежний микс (вне этапа)",
+  "note": "Звук только из голоса (озвучка без музыки и SFX), видео побайтно прежнее, AAC-LC 48 кГц моно, около −16 LUFS; мастер 1080p — прежний микс (вне этапа)",
   "localized": {
     "en": {
       "video": {
-        "file": "aa275e4cc216-block-dark-factory.deepgram.en.mp4",
-        "sha256": "aa275e4cc216990d1f4ed2c5c438666f75a7b9bbd1982fcec7c3837266734abc",
-        "size": 5079962,
-        "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/aa275e4cc216-block-dark-factory.deepgram.en.mp4",
+        "file": "d4f951bb0a34-block-dark-factory.deepgram.en.mp4",
+        "sha256": "d4f951bb0a34529418fcd8c63e281b5ea5ec000162723fdd354241bfb3e86ed7",
+        "size": 5070642,
+        "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/d4f951bb0a34-block-dark-factory.deepgram.en.mp4",
         "audio": "voice-only"
       },
       "captions": {

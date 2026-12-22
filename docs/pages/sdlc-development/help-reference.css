@@ -141,7 +141,7 @@ body.reference-page { min-width: 320px; margin: 0; background: var(--course-page
   .reference-intro h1 { font-size: clamp(2rem, 8.8vw, 2.5rem); }
 }
 
-/* Роль ≠ человек, состав команды продукта и шаблон «роль → кто держит» */
+/* A role is not a person: the product team and the template "role → who holds it" */
 .reference-panel { margin-top: 24px; overflow: hidden; border: 1px solid var(--reference-line); border-radius: var(--course-radius-sm); background: var(--reference-raised); }
 .reference-panel + .reference-section { margin-top: 24px; }
 .reference-panel > header { padding: 17px 20px; }

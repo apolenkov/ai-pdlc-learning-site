@@ -41,7 +41,7 @@
 
     .level-grid,
     .rollout-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
-    /* Колонка: ссылка «Инструкция шага» встаёт вниз карточки, на одну линию у всех трёх. */
+    /* A column: the "Step instructions" link sits at the bottom of the card, on one line in all three. */
     .level-card { display: flex; flex-direction: column; min-width: 0; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-paper-raised); }
     .level-card.is-new { border: 2px solid var(--color-green); }
     .level-card.is-ai { border-color: var(--course-blue-mid); background: var(--course-surface-blue-pale); }

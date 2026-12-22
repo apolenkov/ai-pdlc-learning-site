@@ -1,4 +1,4 @@
-// TASK-911 (v6): new web cut of the overview film. Scenes 1–4 from the published 720p v5b (8045d033), scenes 5–6 fresh
+// v6: new web cut of the overview film. Scenes 1–4 from the published 720p v5b (f20cbda3), scenes 5–6 fresh
 // renders, sound = the v5b voice-only track with the removed sentence cut out of scene 5.
 //   node assemble.ts <v5b web mp4> [film dir]      film dir defaults to the one this script lives in (../..)
 // Inputs: <film>/renders/scene-05.mp4 and scene-06.mp4 (tools/scene.ts N render). Output: <film>/renders/v6-build/.
@@ -57,7 +57,7 @@ for (const file of [pub, film + '/renders/scene-05.mp4', film + '/renders/scene-
 }
 if (
   run('shasum', ['-a', '256', pub], 'capture').split(' ')[0] !==
-  '8045d033de61641ee77b54b77aa073f9c9db75d2385ecd4ee52dade27283cb43'
+  'f20cbda3b3607656e4bc879320df3befb4b3b77ed3805492249c9759a2be4907'
 )
   fail('не v5b: ' + pub);
 mkdirSync(out, { recursive: true });

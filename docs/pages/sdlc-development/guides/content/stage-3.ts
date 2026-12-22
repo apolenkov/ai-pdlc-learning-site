@@ -8,37 +8,37 @@ import { steps as reviewSteps } from './stage-3-review.ts';
 
 export const stage: LearnerGuide = {
   corporate:
-    'Работайте в\u00a0разрешённой корпоративной системе Git. Команда OpenSpec создаёт структуру документов; инструкции для модели уже лежат в\u00a0репозитории, инициализация их не запускает.',
+    'Work in an approved corporate Git system. The OpenSpec command creates the document structure; the model instructions are already in the repository, and initialization does not invoke them.',
   workaround:
-    'Если Node.js или OpenSpec CLI недоступны, остановитесь и\u00a0запросите подготовку среды. Не создавайте структуру вручную наугад и\u00a0не переносите материалы в\u00a0другой сервис.',
+    'If Node.js or the OpenSpec CLI is unavailable, stop and request environment setup. Do not create the structure manually by guesswork, and do not move the materials to another service.',
   title: courseNames.guides['3'].title,
   rationale:
-    '<p>Проблема: изменение действующих требований правили прямо в документе Word или на странице Confluence, и история изменений терялась. Цель: оформлять изменение отдельной папкой OpenSpec — зачем меняем, что меняется и какие работы и проверки нужны. Принятое изменение переносится в главную спецификацию в Git, поэтому видно, чем новая версия отличается от прежней, а модель получает ясную структуру.</p>',
-  summary: `Перед этим: подготовка «SDD и OpenSpec» и шаг\u00a02\u00a0«Проверяем и согласуем». Вход — ваш принятый результат шага\u00a0${courseStepLabel('2')} и тот же <a href="examples/credit-calculator-intents/intents/clear-calculation-result.html">замысел</a> (<a href="examples/credit-calculator-intents/intents/clear-calculation-result.md" download>Скачать .md</a>). В одной рабочей папке подготовьте изменение OpenSpec: сохраните восемь сценариев шага 2 курса и\u00a0добавьте срок в\u00a0годах. Код и реализация по задачам относятся к\u00a0этапу разработки.`,
-  tools: ['Git', 'Node.js', 'OpenSpec CLI', 'VS Code', 'Jira'],
+    '<p>Problem: changes to current requirements were edited directly in a Word document or on a Confluence page, and the change history was lost. Goal: capture each change as a separate OpenSpec folder — why we are changing it, what changes, and what work and checks are needed. The accepted change is transferred to the main spec in Git, so you can see how the new version differs from the previous one, and the model gets a clear structure.</p>',
+  summary: `Before this: preparation “SDD and OpenSpec” and step 2 “Review and agree on requirements.” Start with your accepted result from course step ${courseStepLabel('2')} and the same <a href="examples/credit-calculator-intents/intents/clear-calculation-result.html">intent</a> (<a href="examples/credit-calculator-intents/intents/clear-calculation-result.md" download>Download .md</a>). In one working folder, prepare an OpenSpec change: keep the eight scenarios from course step 2 and add the term in years. Code and task implementation belong to the development stage.`,
+  tools: ['Git', 'Node.js 26 LTS', 'OpenSpec CLI', 'VS Code', 'Jira'],
   roles: [
-    'Аналитик читает status/instructions OpenSpec и\u00a0вручную пишет требования и\u00a0план.',
-    'Владелец продукта сверяет требования с\u00a0замыслом («это то, что я\u00a0просил»), аналитик — смысл и\u00a0полноту, техлид — реализуемость. Нужно одобрение владельца продукта и комментарии аналитика и техлида; архитектор комментирует по признакам или при споре и решает спор. Подробнее — <a href="index.html#acceptance-rule">правило приёмки и запроса на слияние</a>.',
-    'Блок «С\u00a0моделью» шага 5 «Контекст продукта» (<a href="#step-09">раздел «Зафиксируйте передачу в шаг\u00a05» на этой странице</a>) — необязательное упражнение после принятия ручной работы шага 3.',
+    'The analyst reads the OpenSpec status/instructions and writes the requirements and plan manually.',
+    "The product owner checks the requirements against the intent (“this is what I asked for”), the analyst checks meaning and completeness, the tech lead checks feasibility. The product owner's approval and the analyst's and tech lead's comments are required; the architect comments on triggers or a dispute and resolves the dispute. Details — <a href=\"index.html#acceptance-rule\">acceptance rule and merge request guide</a>.",
+    'The “With a model” block of step 5 “Product context” (<a href="#step-09">section “Record the handoff to step 5” on this page</a>) — an optional exercise after the manual work of step 3 has been accepted.',
   ],
   steps: [...preparationSteps, ...changeSteps, ...reviewSteps],
   output:
-    'Принятое изменение add-reset-and-years-term и\u00a0личный запрос без кода; одобрение последней версии — по правилу приёмки. Основной маршрут: 7 требований, 23 сценария, 12 незавершённых задач, все 8 сценариев шага 2 курса перенесены. Вход с\u00a0учебного образца: подтверждены состояние главной спецификации (main) стартового репозитория и\u00a0фактический состав изменения.',
+    "Accepted change add-reset-and-years-term and a personal merge request without code; approval of the latest version follows the acceptance rule. Main route: 7 requirements, 23 scenarios, 12 incomplete tasks, all 8 scenarios from course step 2 transferred. Entry from the training sample: the state of the starter repository's main spec (main) and the actual contents of the change are confirmed.",
   check: [
-    'Основной маршрут шага 3 курса продолжает принятую личную ветку шага 2 курса в\u00a0той же рабочей копии; вход с\u00a0учебного образца явно отделён.',
-    'OpenSpec инициализирован в\u00a0существующем репозитории документов; инструкции для модели не выдаются за её работу.',
-    'В\u00a0сквозном маршруте ручное изменение содержит 7 требований, 23 сценария и\u00a012 незавершённых задач, а\u00a08/8 сценариев шага 2 курса прослеживаются; если вы пришли с\u00a0учебного образца — подтверждено состояние главной спецификации (main) стартового репозитория и\u00a0фактические числа будущего изменения без заявления 8/8.',
-    'В\u00a0сквозном маршруте specification.md удалена только после проверки таблицы связей; в\u00a0учебном образце её нет, а\u00a0README/AGENTS/сообщения ведут к\u00a0состоянию main и\u00a0активному изменению.',
-    'Строгая проверка формы <code>openspec validate --strict</code> пройдена, но смысл и полноту подтвердили люди: validate проверяет только форму.',
-    'Запрос принят в предыдущую личную ветку после одобрения последней версии по правилу приёмки.',
-    'Реализация, архивирование, перенос разницы и\u00a0код не выполнялись; на\u00a0шаге 5 курса передаётся весь фактический набор изменений.',
+    'The main route of course step 3 continues the accepted personal branch of course step 2 in the same working copy; the entry from the training sample is explicitly separated.',
+    "OpenSpec is initialized in the existing documents repository; the model's instructions are not presented as its work.",
+    "On the end-to-end route, the manual change contains 7 requirements, 23 scenarios and 12 incomplete tasks, and 8/8 scenarios from course step 2 are traceable. If you started from the course sample, the state of the starter repository's main spec (main) and the actual counts of the future change are confirmed, without claiming 8/8.",
+    'On the end-to-end route, specification.md is deleted only after the traceability table is checked. The course sample does not have this file, and README/AGENTS/messages point to the main state and the active change.',
+    'Strict format check <code>openspec validate --strict</code> passed, but people confirmed the meaning and completeness: validate checks only the form.',
+    'The merge request was merged into the previous personal branch after the latest version was approved under the acceptance rule.',
+    'Implementation, archiving, delta transfer and code were not done; the entire actual set of changes is handed over in course step 5.',
   ],
   next: '4-team',
   learning: [
-    'Разделить назначение файлов изменения.',
-    'Перенести требования без потерь.',
-    'Передать проверенный комплект с\u00a0открытыми задачами реализации.',
+    'Separate the purposes of the change files.',
+    'Transfer the requirements without loss.',
+    'Hand over the verified set with open implementation tasks.',
   ],
   application:
-    'Можно постоянно вести комплекты OpenSpec без модели: запрос, требования и\u00a0план остаются связаны. Передайте проверенный комплект разработчику с\u00a0открытыми задачами реализации. Шаг\u00a05\u00a0«Контекст продукта» — работа с контекстом нескольких репозиториев продукта.',
+    'You can maintain OpenSpec sets on an ongoing basis without a model: the request, requirements and plan stay linked. Hand the reviewed set to a developer with the implementation tasks open. Step 5 “Product context” covers working with the context of multiple product repositories.',
 };

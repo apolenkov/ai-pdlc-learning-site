@@ -27,11 +27,14 @@ const isChapter = (value: unknown): value is Chapter => {
   );
 };
 
+/** The film's own closing frame is not a chapter; a film made from the Russian script names it in Russian. */
+const END_FRAME = new Set(['End screen', 'Конечная заставка']);
+
 export const readChapters = (text: string): Chapter[] | null => {
   try {
     const parsed: unknown = JSON.parse(text);
     if (!Array.isArray(parsed) || !parsed.every(isChapter)) return null;
-    const chapters = parsed.filter((chapter) => chapter.title !== 'Конечная заставка');
+    const chapters = parsed.filter((chapter) => !END_FRAME.has(chapter.title));
     return chapters.length ? chapters : null;
   } catch {
     return null;

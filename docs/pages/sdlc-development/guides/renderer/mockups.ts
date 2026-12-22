@@ -22,7 +22,7 @@ const renderGithubReview = (mockup: LearnerMockup): string => {
         `<span class="mockup-tabs__tab${index === 0 ? ' mockup-tabs__tab--active' : ''}">${tab}</span>`,
     )
     .join('');
-  return `<div class="mockup-window"><p class="mockup-window__bar">${escapeHtml(mockup.title)}</p><div class="mockup-pr"><p class="mockup-pr__branches"><span class="mockup-pr__status">Open</span><code>${escapeHtml(mockup.source ?? '')}</code><span aria-hidden="true">→</span><code>${escapeHtml(mockup.base ?? '')}</code></p><div class="mockup-tabs">${tabs}</div><div class="mockup-pr__body"><div class="mockup-conversation"><p class="mockup-conversation__label">Лента обсуждения</p><p class="mockup-conversation__cue">Комментарии, статусы проверок и история коммитов MR</p></div><div class="mockup-reviewers"><p class="mockup-reviewers__title">Reviewers</p><ul class="mockup-reviewers__list">${rows}</ul></div></div><p class="mockup-pr__footnote">${escapeHtml(mockup.footnote ?? '')}</p></div></div>`;
+  return `<div class="mockup-window"><p class="mockup-window__bar">${escapeHtml(mockup.title)}</p><div class="mockup-pr"><p class="mockup-pr__branches"><span class="mockup-pr__status">Open</span><code>${escapeHtml(mockup.source ?? '')}</code><span aria-hidden="true">→</span><code>${escapeHtml(mockup.base ?? '')}</code></p><div class="mockup-tabs">${tabs}</div><div class="mockup-pr__body"><div class="mockup-conversation"><p class="mockup-conversation__label">Discussion thread</p><p class="mockup-conversation__cue">Comments, check statuses and MR commit history</p></div><div class="mockup-reviewers"><p class="mockup-reviewers__title">Reviewers</p><ul class="mockup-reviewers__list">${rows}</ul></div></div><p class="mockup-pr__footnote">${escapeHtml(mockup.footnote ?? '')}</p></div></div>`;
 };
 
 const renderJiraIssue = (mockup: LearnerMockup): string => {
@@ -32,7 +32,7 @@ const renderJiraIssue = (mockup: LearnerMockup): string => {
         `<div class="mockup-jira__field"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`,
     )
     .join('');
-  return `<div class="mockup-window"><p class="mockup-window__bar">${escapeHtml(mockup.title)}</p><div class="mockup-jira"><p class="mockup-jira__head"><span class="mockup-jira__type">Task</span><code class="mockup-jira__key">DEMO-…</code><span class="mockup-jira__status">${escapeHtml(mockup.status ?? '')}</span></p><p class="mockup-jira__summary">${escapeHtml(mockup.summary ?? '')}</p><dl class="mockup-jira__fields">${fields}</dl><p class="mockup-jira__label">Описание</p><p class="mockup-jira__description">${escapeHtml(mockup.description ?? '')}</p><p class="mockup-pr__footnote">${escapeHtml(mockup.footnote ?? '')}</p></div></div>`;
+  return `<div class="mockup-window"><p class="mockup-window__bar">${escapeHtml(mockup.title)}</p><div class="mockup-jira"><p class="mockup-jira__head"><span class="mockup-jira__type">Task</span><code class="mockup-jira__key">DEMO-…</code><span class="mockup-jira__status">${escapeHtml(mockup.status ?? '')}</span></p><p class="mockup-jira__summary">${escapeHtml(mockup.summary ?? '')}</p><dl class="mockup-jira__fields">${fields}</dl><p class="mockup-jira__label">Description</p><p class="mockup-jira__description">${escapeHtml(mockup.description ?? '')}</p><p class="mockup-pr__footnote">${escapeHtml(mockup.footnote ?? '')}</p></div></div>`;
 };
 
 const renderHandoffChecklist = (mockup: LearnerMockup): string => {
@@ -48,8 +48,8 @@ const renderHandoffChecklist = (mockup: LearnerMockup): string => {
 const renderKiloPanel = (mockup: LearnerMockup): string => {
   const messages = (
     [
-      ['Запрос', 'prompt', mockup.prompt],
-      ['Ответ модели · схема', 'reply', mockup.reply],
+      ['Request', 'prompt', mockup.prompt],
+      ['Model response · diagram', 'reply', mockup.reply],
     ] satisfies [string, string, string | undefined][]
   )
     .map(
@@ -80,7 +80,7 @@ const renderGitlabRequest = (mockup: LearnerMockup): string => {
   const path = fork ? 'Fork project' : 'Merge requests → New merge request';
   const cues = fork
     ? ''
-    : `<p class="mockup-gitlab__cue">${escapeHtml(mockup.footnote ?? 'Source — новая ветка шага 2 курса. Target — ваша предыдущая личная ветка шага 1 курса.')}</p>`;
+    : `<p class="mockup-gitlab__cue">${escapeHtml(mockup.footnote ?? 'Source is the new course step 2 branch. Target is your previous personal course step 1 branch.')}</p>`;
   return `<div class="mockup-window"><p class="mockup-window__bar">${escapeHtml(mockup.title)}</p><div class="mockup-gitlab"><p class="mockup-gitlab__path">${path}</p><dl class="mockup-gitlab__fields${fork ? '' : ' mockup-gitlab__fields--branches'}">${rows}</dl>${cues}<span class="mockup-gitlab__button">${fork ? 'Fork project' : 'Compare branches and continue'}</span></div></div>`;
 };
 
@@ -120,5 +120,5 @@ export const renderMockup = (mockup: LearnerMockup | undefined): string => {
       break;
   }
   if (!body) return '';
-  return `<figure class="step-mockup"><div class="step-mockup__frame">${body}</div><figcaption><strong>Учебный пример · вымышленные данные.</strong> ${escapeHtml(mockup?.caption ?? '')}</figcaption></figure>`;
+  return `<figure class="step-mockup"><div class="step-mockup__frame">${body}</div><figcaption><strong>Training example · fictional data.</strong> ${escapeHtml(mockup?.caption ?? '')}</figcaption></figure>`;
 };

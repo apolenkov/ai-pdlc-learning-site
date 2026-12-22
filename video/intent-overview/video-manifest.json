@@ -1,9 +1,9 @@
 {
   "file": "intent-overview-720p.mp4",
-  "sha256": "a55d5039d6903d7d2243aad1a16ba25b9e158679389e0551e413444ca52bd395",
-  "size": 1003404,
-  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/a55d5039d690-intent-overview-720p.mp4",
-  "version": "a55d5039d690",
+  "sha256": "24827a81e0b7d7dd2cf5de82b87c542ab6efe94b7a8c1fb6ceadc239e24a07e4",
+  "size": 1003477,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/24827a81e0b7-intent-overview-720p.mp4",
+  "version": "24827a81e0b7",
   "audio": "voice-only",
   "master": {
     "file": "intent-overview-1080p.mp4",
@@ -12,14 +12,14 @@
     "lost": "утерян до сдачи Mac 25.11.2026: файла нет ни на Диске, ни локально; пин сохранён"
   },
   "duration": 40.9,
-  "note": "TASK-671: звук только из голоса (озвучка без музыки и SFX), видео побайтно прежнее, AAC-LC 48 кГц моно, около −16 LUFS; мастер 1080p — прежний микс (вне этапа)",
+  "note": "Звук только из голоса (озвучка без музыки и SFX), видео побайтно прежнее, AAC-LC 48 кГц моно, около −16 LUFS; мастер 1080p — прежний микс (вне этапа)",
   "localized": {
     "en": {
       "video": {
-        "file": "9fd2c64b3db8-intent-overview.deepgram.en.mp4",
-        "sha256": "9fd2c64b3db85cef052741ca18a2dafadcd1fdf3c6cb729c3eb881b2169c4025",
-        "size": 1206113,
-        "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/9fd2c64b3db8-intent-overview.deepgram.en.mp4",
+        "file": "1e5c00041fd2-intent-overview.deepgram.en.mp4",
+        "sha256": "1e5c00041fd2a491d4a62d21ab25f6ac629ac486c67618b03b231363a4cd559d",
+        "size": 1206193,
+        "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/1e5c00041fd2-intent-overview.deepgram.en.mp4",
         "audio": "voice-only"
       },
       "captions": {

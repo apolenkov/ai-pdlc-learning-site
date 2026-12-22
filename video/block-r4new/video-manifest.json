@@ -1,17 +1,17 @@
 {
   "file": "block-r4new-720p.mp4",
-  "sha256": "db745ed23015577ab8b97ed0ad0201c48e1a98e3c1a9f3c1c11d3232def9c106",
-  "size": 7061502,
-  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/db745ed23015-block-r4new-720p.mp4",
-  "version": "db745ed23015",
+  "sha256": "7f11a92efadc41103e31697d85abc7832bc535a502f92753d7577f4e6a2de079",
+  "size": 7051183,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/7f11a92efadc-block-r4new-720p.mp4",
+  "version": "7f11a92efadc",
   "audio": "voice-only",
   "localized": {
     "en": {
       "video": {
-        "file": "7127840831e1-block-r4new.deepgram.en.mp4",
-        "sha256": "7127840831e19b6f1e88428bb32b670940566dfb48246760dd5981e9be6f7fd6",
-        "size": 8029279,
-        "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/7127840831e1-block-r4new.deepgram.en.mp4",
+        "file": "00a49bf1b18d-block-r4new.deepgram.en.mp4",
+        "sha256": "00a49bf1b18da4457af0d66525ab5b5965931b8db21f51d58010919a80b539e0",
+        "size": 8018960,
+        "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/00a49bf1b18d-block-r4new.deepgram.en.mp4",
         "audio": "voice-only"
       },
       "captions": {
@@ -28,5 +28,5 @@
     "lost": "утерян до сдачи Mac 25.11.2026: файла нет ни на Диске, ни локально; пин сохранён"
   },
   "duration": 270.3,
-  "note": "TASK-1104: сцена 03 пересобрана с --scope project (TASK-1072), звук без изменений (копия дорожки прежнего пина). TASK-671: звук только из голоса (озвучка без музыки и SFX), видео побайтно прежнее, AAC-LC 48 кГц моно, около −16 LUFS; мастер 1080p — прежний микс (вне этапа)"
+  "note": "Сцена 03 пересобрана с --scope project, звук без изменений (копия дорожки прежнего пина). Звук только из голоса (озвучка без музыки и SFX), видео побайтно прежнее, AAC-LC 48 кГц моно, около −16 LUFS; мастер 1080p — прежний микс (вне этапа)"
 }

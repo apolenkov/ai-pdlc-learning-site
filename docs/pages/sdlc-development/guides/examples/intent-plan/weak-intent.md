@@ -1,37 +1,35 @@
-# Слабая запись намерения: кнопка «Очистить»
+# Weak Intent: a “Clear” Button
 
-Слабая запись: в проблеме уже стоит готовое решение, эффект не назван числом,
-границ нет, вопросы без адресатов. Такой документ рецензент возвращает владельцу продукта.
-Люди вымышлены. Исходное обращение:
-[обращение и ответы](../credit-calculator-intents/request-and-answers.md).
+This is a weak Intent: the problem already contains a proposed solution, the effect has no measure, there are no boundaries, and questions have no owners. A reviewer returns this document to the Product owner. The people are fictional. Original request:
+[request and answers](../credit-calculator-intents/request-and-answers.md).
 
-Инициатор: представитель кредитного отдела
-Владелец решения: владелец продукта
-Помощник (аналитик): не определён
-Состояние: черновик
-Источник: письмо владельца продукта
+Initiator: Credit department representative  
+Decision owner: Product owner  
+Assistant (analyst): Not determined  
+Status: Draft  
+Source: Product owner’s email
 
-## Проблема
+## Problem
 
-Нужна кнопка «Очистить» в калькуляторе.
+We need a “Clear” button in the calculator.
 
-## Результат
+## Outcome
 
-Клиенты видят кнопку «Очистить».
+Customers see a “Clear” button.
 
-## Признаки успеха
+## Success Measures
 
-Клиентам нравится кнопка. Точный эффект покажем позже.
+Customers like the button. We will show the exact effect later.
 
-## Границы
+## Boundaries
 
-Границы уточним в работе.
+We will clarify the boundaries during the work.
 
-## Открытые вопросы
+## Open Questions
 
-- Какую кнопку добавить?
-- Где её поставить?
+- What button should we add?
+- Where should we put it?
 
-## План изменений
+## Change Plan
 
-Заполняется на шаге 3.
+To be filled in during step 3.

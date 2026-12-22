@@ -5,121 +5,122 @@ import { steps as acceptanceSteps } from './stage-i4-acceptance.ts';
 
 export const stage: LearnerGuide = {
   title: courseNames.guides['i4'].title,
-  summary: 'Вход\u00a0— intent.md с заполненными разделами.',
+  summary: 'Input: intent.md with the sections filled in.',
   output:
-    'Запись намерения принята: структура проверена линтером, смысл\u00a0— рецензентом; комментарии техлида и аналитика закрыты, одно одобрение владельца записано, передача аналитику содержит ревизию документа.',
+    "The intent record is accepted. The linter has checked the structure and the reviewer has checked the meaning. The tech lead's and the analyst's comments are resolved, the owner's single approval is recorded, and the handoff to the analyst includes the document revision.",
   check: [
-    'Структура проверена линтером: все разделы, поля измерения и\u00a0идентификаторы change-N на\u00a0месте.',
-    'Смысл проверен: проблема без\u00a0решения, границы и\u00a0эффект проверяемы, у\u00a0эффекта есть число или способ измерения.',
-    'Комментарии техлида и\u00a0аналитика закрыты.',
-    'Одобрение одно\u00a0— владельца продукта; состояние\u00a0— «принят».',
-    'Передача записана: кто принял, где решение, к\u00a0какой ревизии относится одобрение.',
+    'The linter has checked the structure: all sections, measurement fields, and change-N identifiers are in place.',
+    'The meaning has been checked: the problem contains no solution, the boundaries and effect can be verified, and the effect has a number or a way to measure it.',
+    "The tech lead's and the analyst's comments are resolved.",
+    'There is one approval, from the product owner, and the status is “accepted”.',
+    'The handoff is recorded: who accepted it, where the decision is, and which revision the approval applies to.',
   ],
   next: '1',
-  tools: ['Браузер', 'Git', 'GitLab', 'VS Code', 'Node.js 26+'],
+  tools: ['Browser', 'Git', 'GitLab', 'VS Code', 'Node.js 26 LTS'],
   roles: [
-    'Проверяют комментариями техлид и\u00a0аналитик; одобряет владелец продукта: одобрение одно.',
+    'The tech lead and the analyst review with comments. The product owner approves, and there is only one approval.',
   ],
-  corporate: 'Держите intent.md в\u00a0ветке и\u00a0откройте запрос на\u00a0слияние.',
+  corporate: 'Keep intent.md in a branch and open a merge request.',
   workaround:
-    'Если смысл меняют после комментариев, верните изменение владельцу продукта и\u00a0повторите круг.',
+    'If the meaning changes after the comments, send the change back to the product owner and repeat the round.',
   learning: [
-    'Отличить автоматическую проверку структуры линтером от\u00a0смысловой (рецензент).',
-    'Записать передачу: кто принял, где решение, к\u00a0какой ревизии относится одобрение.',
+    "Tell apart the linter's automated structure check and the meaning check (done by the reviewer).",
+    'Record the handoff: who accepted it, where the decision is, and which revision the approval applies to.',
   ],
   steps: [
     {
-      title: 'Две проверки: структура и\u00a0смысл',
-      why: 'Структурная проверка отвечает на\u00a0вопрос «все разделы есть, поля заполнены»: её выполняет линтер\u00a0— автоматическая проверка формы документа. Линтер проверяет шапку, разделы, поля измерения и\u00a0идентификаторы change-1… Смысловую проверку выполняет рецензент. Рецензент\u00a0— человек, который читает документ и\u00a0проверяет: проблема описана, а\u00a0не\u00a0решение; границы и\u00a0эффект проверяемы; у\u00a0эффекта есть число или способ измерения. Если значения «до» нет, оформляйте его как на\u00a0<a href="i1-effect.html">шаге 1 курса «Проблема и\u00a0эффект»</a>. Линтер смысла не\u00a0видит: полный, но\u00a0слабый документ проходит структуру, рецензент возвращает его.',
+      title: 'Two checks: structure and meaning',
+      why: 'The structure check answers the question “Are all sections present and all fields filled in?” It is done by the linter, an automated check of the document\'s form. The linter checks the header, the sections, the measurement fields, and the identifiers change-1… The meaning check is done by the reviewer. The reviewer is a person who reads the document and checks three things: it describes a problem, not a solution; the boundaries and the effect can be verified; and the effect has a number or a way to measure it. If there is no “before” value, record it as shown in <a href="i1-effect.html">step 1 of the “Problem and Effect” course</a>. The linter can\'t see meaning. A complete but weak document passes the structure check, and the reviewer sends it back.',
       actions: [
-        'Проверьте структуру линтером. В терминале: из каталога standards/sdlc-analysis-standard клона репозитория курса запустите проверку своего intent.md в\u00a0режиме stage1\u00a0— для намерения этапа 1:<pre><code>npm run intent:lint -- "&lt;абсолютный путь к вашему intent.md&gt;" --mode stage1</code></pre>Успех\u00a0— строка intent lint passed (режим stage1). Если линтер назвал нарушения, исправьте названные разделы и\u00a0запустите проверку снова.',
-        'Пройдите по\u00a0чек-листу смысла: проблема сформулирована без\u00a0решения, границы проверяемы, у\u00a0эффекта есть число и\u00a0срок или способ измерения.',
-        'Разделите выводы: структуру правит автор, смысл возвращается владельцу продукта.',
+        'Check the structure with the linter. In the terminal: from the standards/sdlc-analysis-standard directory of your course repository clone, run the check on your intent.md in stage1 mode, which is for a stage 1 intent:<pre><code>npm run intent:lint -- "&lt;абсолютный путь к вашему intent.md&gt;" --mode stage1</code></pre>Success is the line intent lint passed (stage1 mode). If the linter reports violations, fix the sections it names and run the check again.',
+        'Go through the meaning checklist: the problem is stated without a solution, the boundaries can be verified, and the effect has a number with a deadline, or a way to measure it.',
+        'Sort your findings: the author fixes structure problems, and meaning problems go back to the product owner.',
       ],
-      result: 'Понятна разница проверок: линтер видит форму, рецензент видит смысл.',
+      result:
+        'You understand the difference between the checks: the linter sees form, and the reviewer sees meaning.',
       trouble:
-        'Если линтер не\u00a0нашёл нарушений, а\u00a0проблема читается как решение, правьте проблему: такую ошибку ловит только рецензент.',
+        'If the linter found no violations but the problem reads like a solution, fix the problem. Only the reviewer catches this kind of error.',
       advanced: null,
       links: [],
       nextUse: { href: '#step-02' },
     },
     {
-      title: 'Полный, но\u00a0слабый: структура в\u00a0порядке, рецензент возвращает',
-      why: 'Учебный пример weak-complete-intent заполнен целиком: шапка, все разделы, поля измерения, идентификаторы (change-1 и\u00a0далее)\u00a0— линтер структуры нарушений не\u00a0находит. Смысл слабый: в\u00a0разделе «Проблема» стоит решение (кнопка «Очистить»), эффект формальный (удобство кнопки без\u00a0числа и\u00a0срока), границы без\u00a0конкретики (что не\u00a0меняем\u00a0— неясно). Рецензент возвращает документ владельцу продукта: проблему переписать без\u00a0решения, эффект назвать числом со\u00a0сроком или способом измерения.',
+      title: 'Complete but weak: the structure is fine, but the reviewer sends it back',
+      why: "The practice example weak-complete-intent is fully filled in: the header, all sections, the measurement fields, and the identifiers (change-1 onward). The structure linter finds no violations. The meaning is weak, though. The “Problem” section contains a solution (a “Clear” button). The effect is only a formality (the button is convenient, with no number or deadline). The boundaries are vague (it's unclear what stays unchanged). The reviewer returns the document to the product owner with two requests: rewrite the problem without a solution, and state the effect as a number with a deadline or a way to measure it.",
       actions: [
-        'Откройте слабый полный пример и\u00a0убедитесь, что линтер его пропускает: разделы, поля, идентификаторы\u00a0— всё на\u00a0месте.',
-        'Найдите три смысловые ошибки: решение в\u00a0проблеме, неизмеримый эффект, границы без\u00a0конкретики.',
-        'Сравните с\u00a0сильным примером: проблема без\u00a0решения, эффект с\u00a0числом и\u00a0сроком проверки.',
+        'Open the weak complete example and confirm that it passes the linter. The sections, fields, and identifiers are all in place.',
+        "Find the three meaning errors: a solution in the problem, an effect that can't be measured, and vague boundaries.",
+        'Compare it with the strong example: a problem without a solution, and an effect with a number and a date for checking it.',
       ],
       result:
-        'Видно, как полный документ возвращается: линтер нарушений не\u00a0находит, смысл слабый.',
+        'You can see how a complete document gets sent back: the linter finds no violations, but the meaning is weak.',
       trouble:
-        'Если слабый пример кажется приемлемым, перечитайте проблему вслух: решение вместо проблемы читается как заказ кнопки.',
+        'If the weak example seems acceptable, read the problem aloud. With a solution in place of a problem, it reads like an order for a button.',
       advanced: null,
       links: [
-        ['Слабый полный пример', 'examples/intent-plan/weak-complete-intent.html'],
-        ['Сильная запись намерения', 'examples/intent-plan/strong-intent.html'],
+        ['Weak complete example', 'examples/intent-plan/weak-complete-intent.html'],
+        ['Strong Intent record', 'examples/intent-plan/strong-intent.html'],
       ],
       nextUse: { href: '#step-03' },
     },
     {
-      title: 'intent.md в репозиторий: ветка, MR, комментарии, одно одобрение',
-      why: 'Владелец продукта пишет смысл intent.md и одобряет его; он не создаёт MR и не добавляет коммиты, иначе GitLab не даст одобрить собственный запрос. Технический автор MR — другой человек, аналитик: он сохраняет текст в Git, отправляет ветку и открывает запрос под своей учётной записью. Техлид комментирует реализуемость плана, аналитик — достаточно ли сведений для анализа. Здесь публикуем черновик; итоговое состояние и одно одобрение оформим в следующем разделе. Граница: запрос создан → согласован → слит → main обновлена.',
+      title: 'intent.md into the repository: branch, MR, comments, one approval',
+      why: 'The product owner writes the meaning of intent.md and approves it; they do not create the MR and do not add commits, otherwise GitLab will not let them approve their own request. The technical MR author is another person, the analyst: they save the text in Git, push the branch and open the request under their own account. The tech lead comments on whether the plan is feasible, the analyst on whether there is enough information for analysis. Here we publish a draft; the final state and the single approval come in the next section. Boundary: request created → approved → merged → main updated.',
       actions: [
-        'В рабочей копии аналитика, а не в клоне курса с линтером, обновите main и создайте ветку intent/clear-result.',
-        'Сохраните документ шагов 1–3 как новый файл intents/clear-result/intent.md с состоянием «черновик»; прежнее намерение про CSV не меняйте. Закоммитьте только этот файл и отправьте ветку.',
-        'В GitLab: аналитик под своей учётной записью открывает Merge requests → New merge request: Source branch — intent/clear-result, Target branch — main; укажите путь intents/clear-result/intent.md, назначьте Reviewer — техлида, пригласите владельца продукта для одобрения через @-упоминание. Нажмите Create merge request. В комментарии к запросу напишите, достаточно ли данных для анализа.',
+        'In the analyst’s working copy, not in the course clone with the linter, update main and create the branch intent/clear-result.',
+        'Save the document from steps 1–3 as a new file intents/clear-result/intent.md with the status “draft”; do not change the earlier CSV intent. Commit only this file and push the branch.',
+        'In GitLab: the analyst, under their own account, opens Merge requests → New merge request: Source branch — intent/clear-result, Target branch — main. Enter the path intents/clear-result/intent.md, assign Reviewer — the tech lead, and mention the product owner with @ to request approval. Click Create merge request. In a comment, say whether you have enough information for the analysis.',
       ],
       gitNote:
-        'Для сохранения текста в редакторе, создания MR и назначения проверяющих в GitLab команда Git не нужна.',
+        "Saving text in the editor, creating the MR, and assigning reviewers in GitLab don't require a Git command.",
       result:
-        'Ветка с новым intents/clear-result/intent.md отправлена, MR открыт аналитиком; прежнее намерение сохранено. Запрос создан: комментарии, согласование, слияние и обновление main — в следующем разделе.',
+        'The branch with the new intents/clear-result/intent.md is pushed and the analyst has opened the MR; the earlier intent is kept. The request is created: comments, approval, merge and the main update are in the next section.',
       trouble:
-        'Если смысл меняют после комментариев, верните изменение владельцу продукта и повторите круг.',
+        'If the meaning changes after the comments, send the change back to the product owner and repeat the round.',
       advanced:
-        '<p>Команды ветки и запроса. Выполняйте из рабочей копии аналитика; выбирайте один способ на действие. Граница: запрос создан → согласован → слит → main обновлена.</p><ol>' +
-        '<li>В GitLab: откройте проект из\u00a0подготовки «Markdown, Git и GitLab» или выданный организатором. Сверьте main и\u00a0исходный проект; при работе через форк также сверьте целевой проект MR. Аналитик отправляет ветку и\u00a0создаёт MR под своей учётной записью, владелец продукта\u00a0— отдельный проверяющий с\u00a0ролью Developer. Владелец продукта здесь не создаёт MR и не добавляет коммиты: иначе GitLab не даст ему одобрить запрос (запрет самоодобрения и запрет одобрения участниками коммитов). Доступность Approve и эти запреты заранее проверяет организатор.<br>В терминале: проверьте адрес рабочей копии аналитика:<pre><code>git remote -v</code></pre>Ожидайте адрес выбранного проекта; при несовпадении откройте нужную копию.</li>' +
-        '<li>В VS Code: откройте Source Control; до\u00a0копирования документа список изменений пуст.<br>В терминале: проверьте чистоту рабочей копии:<pre><code>git status --short</code></pre>Ожидайте пустой вывод. Если есть правки, сохраните их в\u00a0своей прежней ветке по\u00a0подготовке к\u00a0Git или попросите организатора выдать чистую копию.</li>' +
-        '<li>В VS Code: нажмите имя ветки в\u00a0строке состояния и\u00a0выберите main.<br>В терминале: переключитесь на\u00a0main:<pre><code>git switch main</code></pre>Текущая ветка\u00a0— main; если её нет, уточните исходную ветку у\u00a0организатора.</li>' +
-        '<li>В VS Code: Source Control → … → Pull обновляет текущую main; при расхождении истории попросите организатора помочь.<br>В терминале: получите main без\u00a0создания merge-коммита:<pre><code>git pull --ff-only</code></pre>Ожидайте fast-forward или Already up to date. При ошибке не\u00a0создавайте ветку, пока организатор не\u00a0проверит исходную версию.</li>' +
-        '<li>В VS Code: имя ветки → Create new branch → intent/clear-result. До\u00a0создания убедитесь, что такое имя свободно.<br>В терминале: создайте ветку:<pre><code>git switch -c intent/clear-result</code></pre>Ожидайте сообщение о\u00a0новой ветке intent/clear-result; существующую ветку не\u00a0перезаписывайте, согласуйте другое имя.</li>' +
-        '<li>В VS Code: в\u00a0Explorer создайте отдельную папку intents/clear-result и\u00a0сохраните в\u00a0ней свой документ шагов 1–3 как intent.md. Состояние пока «черновик». Этот путь отличается от\u00a0намерения про CSV из\u00a0Git-подготовки; прежний документ сохраняется. Если новый путь уже занят, согласуйте с\u00a0организатором другое имя и\u00a0замените его во\u00a0всех командах этого упражнения.</li>' +
-        '<li>В VS Code: Source Control показывает новый intents/clear-result/intent.md.<br>В терминале: проверьте новый путь:<pre><code>git status --short --untracked-files=all</code></pre>Ожидайте только ?? intents/clear-result/intent.md. Если видите M у\u00a0прежнего намерения, проверьте путь сохранения; не\u00a0добавляйте чужие изменения.</li>' +
-        '<li>В VS Code: в\u00a0Source Control нажмите + только у\u00a0intents/clear-result/intent.md.<br>В терминале: добавьте только новый документ:<pre><code>git add intents/clear-result/intent.md</code></pre>Файл перейдёт в\u00a0Staged Changes; untracked-файл обычный git diff не\u00a0показывает.</li>' +
-        '<li>В VS Code: откройте файл в\u00a0Staged Changes и\u00a0проверьте весь текст.<br>В терминале: проверьте подготовленное изменение:<pre><code>git diff --cached -- intents/clear-result/intent.md</code></pre>Ожидайте новый файл с\u00a0текстом намерения; исходный документ про CSV не\u00a0меняется.</li>' +
-        '<li>В VS Code: введите сообщение «Добавить границы и план» и\u00a0нажмите Commit.<br>В терминале: сохраните версию:<pre><code>git commit -m "Добавить границы и план"</code></pre>Ожидайте коммит с\u00a0одним новым файлом.</li>' +
-        '<li>В VS Code: нажмите Publish Branch.<br>В терминале: отправьте ветку:<pre><code>git push -u origin intent/clear-result</code></pre>Ожидайте публикацию ветки и\u00a0настройку upstream; ветка появится в\u00a0GitLab Repository → Branches.</li>' +
-        '<li>В GitLab: аналитик создаёт MR из intent/clear-result в main, назначает Reviewer — техлида и приглашает владельца продукта и аналитика. При работе через форк проверьте оба проекта; в GitHub такой запрос называется Pull Request. Команда Git не нужна.</li>' +
+        '<p>Branch and request commands. Run them from the analyst’s working copy; pick one way per action. Boundary: request created → approved → merged → main updated.</p><ol>' +
+        "<li>In GitLab: open the project from the “Markdown, Git, and GitLab” preparation, or the one the organizer gave you. Check main and the source project. If you work through a fork, also check the MR's target project. The analyst pushes the branch and creates the MR under their own account. The product owner is a separate reviewer with the Developer role. In this step, the product owner doesn't create the MR or add commits. Otherwise GitLab won't let them approve the request, because self-approval is blocked and so is approval by commit authors. The organizer checks in advance that Approve is available and that these restrictions are on.<br>In the terminal: check the URL of the analyst's working copy:<pre><code>git remote -v</code></pre>You should see the URL of the selected project. If it doesn't match, open the correct copy.</li>" +
+        '<li>In VS Code: open Source Control. Until you copy the document, the list of changes is empty.<br>In the terminal: check that the working copy is clean:<pre><code>git status --short</code></pre>The output should be empty. If there are edits, save them in your earlier branch from the Git preparation, or ask the organizer for a clean copy.</li>' +
+        '<li>In VS Code: click the branch name in the status bar and select main.<br>In the terminal: switch to main:<pre><code>git switch main</code></pre>The current branch is main. If there is no main branch, ask the organizer which branch to start from.</li>' +
+        "<li>In VS Code: Source Control → … → Pull updates the current main. If the histories have diverged, ask the organizer for help.<br>In the terminal: pull main without creating a merge commit:<pre><code>git pull --ff-only</code></pre>You should see fast-forward or Already up to date. If you get an error, don't create a branch until the organizer has checked the starting version.</li>" +
+        "<li>In VS Code: branch name → Create new branch → intent/clear-result. Before you create it, make sure the name isn't already taken.<br>In the terminal: create the branch:<pre><code>git switch -c intent/clear-result</code></pre>You should see a message about the new branch intent/clear-result. Don't overwrite an existing branch. Agree on a different name instead.</li>" +
+        '<li>In VS Code: in Explorer, create a separate folder named intents/clear-result and save your document from steps 1–3 in it as intent.md. The status is still “draft”. This path is different from the CSV intent in the Git preparation, and that earlier document stays as it is. If the new path is already taken, agree on a different name with the organizer and use it in every command in this exercise.</li>' +
+        "<li>In VS Code: Source Control shows the new intents/clear-result/intent.md.<br>In the terminal: check the new path:<pre><code>git status --short --untracked-files=all</code></pre>You should see only ?? intents/clear-result/intent.md. If you see M next to the earlier intent, check where you saved the file. Don't add changes that aren't part of this task.</li>" +
+        "<li>In VS Code: in Source Control, click + next to intents/clear-result/intent.md only.<br>In the terminal: add only the new document:<pre><code>git add intents/clear-result/intent.md</code></pre>The file moves to Staged Changes. A plain git diff doesn't show untracked files.</li>" +
+        '<li>In VS Code: open the file in Staged Changes and check all of the text.<br>In the terminal: check the staged change:<pre><code>git diff --cached -- intents/clear-result/intent.md</code></pre>You should see a new file with the intent text. The original CSV document is unchanged.</li>' +
+        '<li>In VS Code: enter the message “Add boundaries and plan” and click Commit.<br>In the terminal: commit the version:<pre><code>git commit -m "Добавить границы и план"</code></pre>You should see a commit with one new file.</li>' +
+        '<li>In VS Code: click Publish Branch.<br>In the terminal: push the branch:<pre><code>git push -u origin intent/clear-result</code></pre>The branch is published and upstream is set. The branch appears in GitLab under Repository → Branches.</li>' +
+        '<li>In GitLab: the analyst creates an MR from intent/clear-result into main, assigns Reviewer — the tech lead, and invites the product owner and the analyst. If you work through a fork, check both projects; in GitHub this kind of request is called a Pull Request. No Git command is needed.</li>' +
         '</ol>',
       figure: {
         html: intentFigure({
           id: 'i4-fig',
-          title: 'Путь intent.md к одобрению',
-          desc: 'Запрос создан из ветки intent/clear-result в main аналитиком, согласован после комментариев и одного одобрения владельца продукта, слит по правилам проекта; затем main обновлена на компьютере.',
+          title: 'How intent.md gets to approval',
+          desc: 'The analyst created the request from branch intent/clear-result into main; it is approved after the comments and one approval from the product owner, merged under the project rules; then main is updated on the computer.',
           caption:
-            'Граница принятия: запрос создан → согласован → слит → main обновлена. Одобрение привязано к последнему коммиту; после новой правки его запрашивают заново.',
+            'Acceptance boundary: request created → approved → merged → main updated. The approval is tied to the latest commit; after a new change it is requested again.',
           arrows: true,
           rows: [
             [
               {
-                title: 'Запрос создан',
-                lines: ['ветка intent/clear-result', 'аналитик открыл MR'],
+                title: 'Request created',
+                lines: ['branch intent/clear-result', 'the analyst opened the MR'],
               },
-              { title: 'Согласован', lines: ['комментарии закрыты', 'одобрение владельца'] },
-              { title: 'Слит', lines: ['отдельное действие', 'по правилам проекта'] },
-              { title: 'main обновлена', lines: ['Pull после Merge', 'в рабочей копии'] },
+              { title: 'Approved', lines: ['comments closed', 'owner’s approval'] },
+              { title: 'Merged', lines: ['a separate action', 'under the project rules'] },
+              { title: 'main updated', lines: ['Pull after Merge', 'in the working copy'] },
             ],
           ],
         }),
       },
       links: [
-        ['Ветка, MR и одобрение в GitLab', 'p2-git.html'],
-        ['Как проводить ревью в GitLab', 'https://docs.gitlab.com/tutorials/reviews/'],
+        ['Branch, MR, and approval in GitLab', 'p2-git.html'],
+        ['How to do a review in GitLab', 'https://docs.gitlab.com/tutorials/reviews/'],
       ],
       example: {
-        label: 'Кто что делает на\u00a0шаге 4 курса «Проверка и\u00a0одобрение»',
+        label: 'Who does what in course step 4, “Review and Approval”',
         content:
-          'Пишет смысл: владелец продукта\nТехнический автор MR: аналитик под своей учётной записью\nПроверяет комментариями: техлид и\u00a0аналитик\nОдобряет: владелец продукта, не\u00a0автор MR, одно одобрение',
+          'Writes the meaning: product owner\nTechnical MR author: analyst under their own account\nReviews in comments: tech lead and analyst\nApproves: product owner, not the MR author, one approval',
       },
       nextUse: { href: '#step-04' },
     },

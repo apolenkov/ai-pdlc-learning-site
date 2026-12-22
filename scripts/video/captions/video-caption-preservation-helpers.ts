@@ -331,6 +331,7 @@ const consumeNumberWord = (
 };
 
 const numberFacts = (text: string): string[] => {
+  // A removed phrase leaves a space: the words around it must not join into a new one.
   const normalized = text
     .toLocaleLowerCase('ru-RU')
     .replace(/(?<![\p{L}\p{N}])веб и апи вместе(?![\p{L}\p{N}])/gu, 'one')
@@ -338,35 +339,35 @@ const numberFacts = (text: string): string[] => {
     .replace(/\bfrom (?:the )?scratch\b/gu, 'zero')
     .replace(/\bfrom the beginning\b/gu, 'zero')
     .replace(/(?<=\d)[–—-](?=\d)/gu, ' ')
-    .replace(/\b(?:first|second|finally)(?=\s*[,;])/gu, '')
+    .replace(/\b(?:first|second|finally)(?=\s*[,;])/gu, ' ')
     .replace(
       /\bfirst(?=\s+(?:ask|look|start|record|write|consider|create|open|take|choose|describe|remember|show|use|find|save|move|run|follow|note)\b)/gu,
-      '',
+      ' ',
     )
     // “first” can be a sequencing adverb (the Russian source often says “before that”).
-    .replace(/\bfirst(?=\s*[.!?])/gu, '')
-    .replace(/\bthe first to notice\b/gu, '')
-    .replace(/\bfirst(?=\s+(?:a|an|the)\b[^.!?]*\bthen\b)/gu, '')
+    .replace(/\bfirst(?=\s*[.!?])/gu, ' ')
+    .replace(/\bthe first to notice\b/gu, ' ')
+    .replace(/\bfirst(?=\s+(?:a|an|the)\b[^.!?]*\bthen\b)/gu, ' ')
     .replace(
       /\b(approved|accepted|confirmed|mentioned|described|covered|shown|done|checked)\s+first\b/gu,
       '$1',
     )
-    .replace(/\bno one\b/gu, '')
-    .replace(/\bnobody\b/gu, '')
-    .replace(/\bno-one\b/gu, '')
-    .replace(/\bone another\b/gu, '')
-    .replace(/\badd one\b/gu, '')
-    .replace(/\b(?:a|an|the|this|that|another)\s+one\b/gu, '')
+    .replace(/\bno one\b/gu, ' ')
+    .replace(/\bnobody\b/gu, ' ')
+    .replace(/\bno-one\b/gu, ' ')
+    .replace(/\bone another\b/gu, ' ')
+    .replace(/\badd one\b/gu, ' ')
+    .replace(/\b(?:a|an|the|this|that|another)\s+one\b/gu, ' ')
     .replace(/\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\s+one\b/gu, '$1')
     .replace(
       /\bonce\s+(?=(?:authorized|approved|accepted|complete|completed|created|submitted|opened|saved|selected|ready|pushed)\b)/gu,
-      '',
+      ' ',
     )
-    .replace(/\bonce work began\b/gu, '')
-    .replace(/\bonce approval is\b/gu, '')
+    .replace(/\bonce work began\b/gu, ' ')
+    .replace(/\bonce approval is\b/gu, ' ')
     .replace(
       /\b(?:a|an|the|this|that|another)\s+(?:approved|accepted|proposed|relevant|correct|wrong|same|other|last|original)\s+one\b|\b(?:existing|new|same|other|former|latter|original)\s+one\b/gu,
-      '',
+      ' ',
     );
   const tokens =
     normalized.match(

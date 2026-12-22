@@ -1,7 +1,11 @@
+import '../../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import { glob, readFile } from 'node:fs/promises';
 import { dirname, relative, resolve } from 'node:path';
 import { test } from 'node:test';
+
+import { decodeEntities } from '../../lib/html-text.ts';
 
 /**
  * Source-checks of docs/COURSE-RULES.md: the learner-visible sources of the whole course
@@ -31,23 +35,12 @@ const routeData = new Set([`${pages}/course-names.json`, `${pages}/guides/route-
 const sources = async (): Promise<string[]> => {
   const found = new Set<string>();
   for (const pattern of patterns)
-    for await (const file of glob(pattern, { cwd: root })) if (!skip.has(file)) found.add(file);
+    for await (const file of glob(pattern, { cwd: root })) {
+      // `intent.md` already reads as its Russian pair here, so the pair itself is not a second source.
+      if (!skip.has(file) && !/\.ru\.\w+$/u.test(file)) found.add(file);
+    }
   return [...found].sort();
 };
-
-const decodeEntities = (text: string): string =>
-  text
-    .replace(/&#(x[0-9a-f]+|\d+);/giu, (_, code: string) =>
-      String.fromCodePoint(
-        code[0]?.toLowerCase() === 'x' ? parseInt(code.slice(1), 16) : Number(code),
-      ),
-    )
-    .replace(/&nbsp;/giu, ' ')
-    .replace(/&amp;/giu, '&')
-    .replace(/&lt;/giu, '<')
-    .replace(/&gt;/giu, '>')
-    .replace(/&quot;/giu, '"')
-    .replace(/&(?:apos|#39);/giu, "'");
 
 /**
  * Reader-visible copy: text nodes plus the attributes a reader hears or sees.
@@ -62,7 +55,10 @@ const visibleHtml = (html: string): string => {
   ]
     .map((match) => match[2])
     .join(' ');
-  return decodeEntities(`${content.replace(/<[^>]+>/gu, ' ')} ${attributes}`);
+  return decodeEntities(`${content.replace(/<[^>]+>/gu, ' ')} ${attributes}`).replaceAll(
+    '\u00a0',
+    ' ',
+  );
 };
 
 const visibleText = (file: string, content: string): string => {

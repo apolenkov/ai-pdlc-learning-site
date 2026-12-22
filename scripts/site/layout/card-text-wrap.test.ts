@@ -13,8 +13,9 @@ const [reference, guide, metarepository, mapRhythm] = await Promise.all([
   read('guides/learning-enhancements/08-course-map-and-rhythm.css'),
 ]);
 const rule = (source: string, selector: string): string =>
-  source.match(new RegExp(`^\\s*${selector.replace(/[.*]/gu, '\\$&')} \\{([^}]*)\\}`, 'mu'))?.[1] ??
-  '';
+  source.match(
+    new RegExp(`^\\s*${selector.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')} \\{([^}]*)\\}`, 'mu'),
+  )?.[1] ?? '';
 
 /** A declaration that lets a word lose letters at the line end. */
 const BREAKS_WORD = /(?:overflow-wrap|word-break)\s*:\s*(?:anywhere|break-word|break-all)\b/u;

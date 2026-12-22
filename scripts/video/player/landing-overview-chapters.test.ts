@@ -85,13 +85,13 @@ await test('overview: манифест sections пинует web v6 и master v5
     'master-пин совпадает с MEDIA.sha256 (рендер v5b 1080p)',
   );
   assert.equal(manifest['version'], sha256.slice(0, 12));
-  assert.equal(num(manifest, 'size'), 3395213);
+  assert.equal(num(manifest, 'size'), 3384185);
   assert.equal(num(master, 'size'), 18841011);
   assert.equal(manifest['url'], mediaUrl('landing-overview.mp4', sha256));
   // The 1080p master was lost before the Mac handover: its pin stays, the release URL is gone.
   assertMasterPin(master);
   assert.equal(num(manifest, 'duration'), 87.3);
-  const cues = [...read('landing-overview-sections.vtt').matchAll(/-->/gu)].length;
+  const cues = read('landing-overview-sections.vtt').split(' --> ').length - 1;
   assert.equal(cues, 21, 'субтитры — 21 реплика');
   // The removed section is gone from the voice text, subtitles, chapters and scene 5 frames.
   for (const file of [

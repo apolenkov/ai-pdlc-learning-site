@@ -2,20 +2,20 @@ import type { LearnerStep } from '../../../../../scripts/learner-guide-types.ts'
 
 export const steps: LearnerStep[] = [
   {
-    title: 'Разделите текущее состояние на три компонента',
-    why: 'У\u00a0расчёта, проверки ввода и\u00a0экрана разные требования. Имена компонентов одинаковы в\u00a0изменении и\u00a0в\u00a0будущей главной спецификации; разбиение выбирает команда.',
+    title: 'Split the current state into three components',
+    why: 'The calculation, input validation and screen have different requirements. Component names are the same in the change and in the future main spec; the team chooses the breakdown.',
     actions: [
-      'Используйте три компонента: <code>payment-calculation</code> — расчёт платежа; <code>input-validation</code> — допустимые значения и\u00a0ошибки; <code>calculator-screen</code> — поля, результат и\u00a0работа страницы.',
+      'Use three components: <code>payment-calculation</code> — payment calculation; <code>input-validation</code> — valid values and errors; <code>calculator-screen</code> — fields, result and page behavior.',
       '<pre class="legacy-repo-tree" tabindex="0"><code>credit-calculator/                        метарепозиторий продукта — общая папка в Git\n├── AGENTS.md                             правила работы для модели\n├── README.md                             что лежит в репозитории и с чего начать\n├── docs/\n│   └── legacy/                           исходные документы; только читать, это источник\n│       ├── tz-2021.docx                  старое ТЗ версии 1.0 (Word)\n│       ├── confluence-page.html          экспорт страницы Confluence\n│       └── observed-2026.md              наблюдения аналитика\n├── intents/                              смысл доработок от владельца продукта; пусто\n└── openspec/\n    ├── config.yaml                       настройки OpenSpec\n    ├── specs/                            главная спецификация; пусто\n    └── changes/                          папки изменений в работе; пусто</code></pre>',
-      '<p>Исходное состояние — база от организатора: папки и\u00a0правила, требований и\u00a0изменений нет. Результат <a href="#step-04">шага 4 «Поручите модели черновик baseline-current-state»</a> — первое изменение в <code>openspec/changes/</code>:</p><pre class="legacy-repo-tree" tabindex="0"><code>openspec/\n└── changes/\n    └── baseline-current-state/       изменение, которое создаёт ученик\n        ├── proposal.md               зачем изменение и что в него входит\n        ├── tasks.md                  сверка каждого сценария с продуктом\n        └── specs/                    ADDED-требования по компонентам\n            ├── payment-calculation/spec.md\n            ├── input-validation/spec.md\n            └── calculator-screen/spec.md</code></pre>',
-      '<code>AGENTS.md</code> — правила для модели; <code>README.md</code> — вход для человека; <code>docs/legacy/</code> — исходные документы только для чтения; <code>intents/</code> — будущие запросы владельца продукта, пока пусто.',
-      '<code>openspec/specs/</code> — главная спецификация, пока пусто; <code>openspec/changes/</code> — место первого изменения. Модель создаст <code>baseline-current-state/specs/&lt;компонент&gt;/spec.md</code> внутри папки изменений.',
+      '<p>Starting state: the base from the organizer, with folders and rules and no requirements or changes. Result <a href="#step-04">step 4 “Ask the model to draft baseline-current-state”</a> — the first change in <code>openspec/changes/</code>:</p><pre class="legacy-repo-tree" tabindex="0"><code>openspec/\n└── changes/\n    └── baseline-current-state/       изменение, которое создаёт ученик\n        ├── proposal.md               зачем изменение и что в него входит\n        ├── tasks.md                  сверка каждого сценария с продуктом\n        └── specs/                    ADDED-требования по компонентам\n            ├── payment-calculation/spec.md\n            ├── input-validation/spec.md\n            └── calculator-screen/spec.md</code></pre>',
+      '<code>AGENTS.md</code> — rules for the model; <code>README.md</code> — entry point for people; <code>docs/legacy/</code> — read-only source documents; <code>intents/</code> — future product owner requests; empty for now.',
+      '<code>openspec/specs/</code> — main spec; empty for now; <code>openspec/changes/</code> — location of the first change. The model will create <code>baseline-current-state/specs/&lt;компонент&gt;/spec.md</code> inside the changes folder.',
     ],
     links: [],
     result:
-      'Вы можете отнести каждое требование к\u00a0компоненту и\u00a0показать, где лежат источники, изменение и\u00a0будущая главная спецификация.',
+      'You can assign each requirement to a component and show where the sources, the change, and the future main spec live.',
     trouble:
-      'Если требование попало в\u00a0два компонента, выберите одно место и\u00a0при необходимости добавьте ссылку. Пока не создавайте файлы в\u00a0openspec/specs/: их создаст OpenSpec после архива.',
+      'If a requirement fits two components, choose one place and add a reference if needed. Do not create files in openspec/specs/ yet: OpenSpec will create them after archiving.',
     advanced: null,
     nextUse: { href: '#step-04' },
   },

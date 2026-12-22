@@ -41,7 +41,7 @@
         const tile = (p, at, ttl, sub, off, cls) => {
           const a = Kit.aside(S, { parent: p, tail: false, html: '<div class="pr-t">' + ttl + "</div>" + (sub ? '<div class="pr-c">' + sub + "</div>" : "") });
           if (cls) a.el.classList.add(cls);
-          a.show(at); read(ttl.replace(/<[^>]+>/g, "") + " " + (sub || ""), at, off);
+          a.show(at); read(a.el.querySelector(".pr-t").textContent + " " + (sub || ""), at, off);
           return a;
         };
         const arrow = (p, at, ch = "→") => { const a = div("pr-arr", ch, p); hide(a); Kit.popIn(S, a, at); return a; };

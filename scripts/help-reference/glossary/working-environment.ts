@@ -2,92 +2,92 @@ import type { ReferenceGlossaryGroup } from '../types.ts';
 
 export const workingEnvironment: ReferenceGlossaryGroup = {
   key: 'working-environment',
-  label: 'Рабочая среда и источники',
-  description: 'Средства, публикация, шлюзы и эксплуатационные ограничения.',
+  label: 'Work environment and sources',
+  description: 'Tools, publishing, gateways, and operational constraints.',
   entries: [
     {
       term: 'SSO',
-      definition: 'Единый корпоративный вход в разные системы под одной учётной записью.',
+      definition: 'Single sign-on across multiple systems with one account.',
     },
     {
       term: 'AI harness',
       definition:
-        'Harness: агентская среда, все, что окружает ИИ-агента в работе: инструменты, правила, автоматические проверки и журнал. Корпоративная среда, которая объединяет модели, агентов, документы, инструменты, изолированные рабочие среды, политики и наблюдаемость.',
+        "Harness: an agent's working environment and everything around it, including tools, rules, automated checks, and logs. An enterprise harness brings together models, agents, documents, tools, isolated workspaces, policies, and observability.",
     },
     {
-      term: 'Изолированная среда',
+      term: 'Isolated environment',
       definition:
-        'Отдельная среда для одной задачи или сессии: создается по шаблону, с ограниченными правами, после работы ее можно удалить.',
+        'A separate environment for one task or session, created from a template with limited permissions and removable when the work is done.',
     },
     {
       term: 'Model gateway',
       definition:
-        'Единая точка доступа к разрешённым моделям. Выбирает модель по политике, задаче, данным, качеству, стоимости и доступности.',
+        'A single access point for authorized models. It selects a model based on policy, task, data, quality, cost, and availability.',
     },
     {
-      term: 'Источник',
+      term: 'Source of truth',
       definition:
-        'Единственная утверждённая точка, из которой исходят новые требования или спецификации на уровне.',
+        'The sole approved source from which new requirements or specifications at a given level originate.',
     },
     {
-      term: 'Публикуемое представление',
+      term: 'Published view',
       definition:
-        'Односторонний вид источника для чтения или распространения; правки в представлении не изменяют источник автоматически.',
+        'A one-way view of a source for reading or distribution. Edits to the view do not automatically change the source.',
     },
     {
-      term: 'Черновик',
+      term: 'Draft',
       definition:
-        'Рабочая версия в дополнительном средстве, которая должна быть проверена и перенесена в основной источник.',
+        'A working version in a secondary tool that must be reviewed and transferred to the primary source.',
     },
     {
       term: 'Confluence',
       definition:
-        'В описанном процессе — зеркало принятой версии из Git только для чтения. Редактирование и управление версиями выполняются в GitLab или GitHub.',
+        'In the described process, a read-only mirror of the accepted version in Git. Editing and version control happen in GitLab or GitHub.',
     },
     {
-      term: 'Git-репозиторий спецификаций',
+      term: 'Git repository for specifications',
       definition:
-        'Основной источник спецификаций с первого уровня: хранит рабочую версию, историю изменений и подтверждения через запросы на слияние.',
+        'The primary source for specifications at the first level. It stores the working version, change history, and approvals through merge requests.',
     },
     {
       term: 'Word/DOCX',
       definition:
-        'Справочный обменный формат: экспорт или вложение; не участвует в оценке зрелости и не служит источником требований.',
+        'A reference and exchange format for exports or attachments. It is not used for maturity assessment or as a source of requirements.',
     },
     {
-      term: 'Шлюз ИИ',
+      term: 'AI gateway',
       definition:
-        'Разрешённый маршрут облачных запросов к моделям с заданными правилами доступа и обработки данных.',
+        'An authorized route for cloud model requests with defined access and data-handling rules.',
     },
     {
-      term: 'DLP / защитные правила ИИ',
+      term: 'DLP / AI safeguards',
       definition:
-        'Меры контроля данных и поведения маршрута; профиль и фактическое включение подтверждаются отдельно.',
+        'Controls for data and route behavior. The policy profile and actual enforcement must be verified separately.',
     },
     {
-      term: 'Обезличивание / синтетика',
+      term: 'De-identification / synthetic data',
       definition:
-        'Подготовка данных для безопасного эксперимента; сама по себе не утверждает облачный маршрут.',
+        'Preparing data for a safe experiment. This alone does not approve a cloud route.',
     },
     {
-      term: 'Односторонняя публикация',
+      term: 'One-way publishing',
       definition:
-        'Направление Git → Confluence без обещания автоматизации и без обратной записи из Confluence в Git.',
+        'A Git-to-Confluence flow with no promise of automation and no write-back from Confluence to Git.',
     },
     {
-      term: 'Заблокировано',
+      term: 'Blocked',
       definition:
-        'Ручной статус Jira: есть подтверждённая причина, из-за которой группа не может считаться готовой.',
+        'A manual Jira status indicating a confirmed reason why a group cannot be considered ready.',
     },
     {
-      term: 'Рабочее пространство (workspace)',
+      term: 'Workspace',
       definition:
-        'Локальная среда исполнителя: каталоги, инструменты и настройки. Может включать метарепозиторий, Store и рабочие копии репозиториев кода.',
+        "A contributor's local environment of directories, tools, and settings. It may contain the metarepository, Store, and working copies of code repositories.",
     },
     {
       term: 'VDI',
       definition:
-        'Виртуальный рабочий стол: вы работаете на удаленном компьютере через окно на своем.',
+        'Virtual desktop infrastructure: you work on a remote computer through a window on your own device.',
     },
   ],
 };

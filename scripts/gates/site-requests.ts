@@ -4,6 +4,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 
 import { PUBLIC_BASE_PATH, SITE_ORIGIN } from '../i18n/bilingual-locales.ts';
+import { elementBodies, withoutComments } from '../lib/html-text.ts';
 
 /* The release keeps its pre-rename repository path: GitHub redirects it, and the films are fetched before the rename. */
 export const MEDIA_RELEASE =
@@ -139,10 +140,7 @@ const SCRIPT_REQUEST = new RegExp(
 const scriptRequests = (text: string): string[] =>
   [...text.matchAll(SCRIPT_REQUEST)].map((match) => match.slice(1).find(Boolean)!);
 
-const blocks = (text: string, tag: string): string =>
-  [...text.matchAll(new RegExp(`<${tag}\\b[^>]*>([^]*?)</${tag}>`, 'giu'))]
-    .map(([, body]) => body)
-    .join('\n');
+const blocks = (text: string, tag: string): string => elementBodies(text, tag).join('\n');
 
 /** Outside requests of one file of the built site, by its extension; `name` is its path inside the site. */
 export const fileRequests = (name: string, text: string): string[] => {
@@ -153,7 +151,7 @@ export const fileRequests = (name: string, text: string): string[] => {
   };
   if (['html', 'htm', 'svg'].includes(extension)) {
     // Only live markup, style and script count: a code sample in the lesson text and a comment are inert.
-    const live = text.replace(/<!--[^]*?-->/gu, '');
+    const live = withoutComments(text);
     add(tagRequests(live), name);
     add(cssRequests(blocks(live, 'style')), name);
     const scripts = blocks(live, 'script');

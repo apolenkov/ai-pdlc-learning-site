@@ -3,7 +3,7 @@ schema: spec-driven
 context: |
   Repo: ai-pdlc-learning — исходники открытого курса «Учебный маршрут анализа»
   (гайды, примеры, стандарт анализа, ролики). Корпоративные данные и навыки
-  живут в закрытом customdev и сюда не попадают (docs/BOUNDARIES.md).
+  живут в закрытом командном репозитории и сюда не попадают (docs/BOUNDARIES.md).
   Language: ru
   All artifacts must be written in ru.
   Keep OpenSpec structural headings and SHALL/MUST keywords in English.

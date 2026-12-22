@@ -107,6 +107,13 @@ html[lang='he'] .git-process-map li::after {
   right: auto;
   left: -8px;
 }
+@media (min-width: 761px) {
+  /* The arrow stands in the gap between two cards. */
+  html[lang='he'] .git-process-map li::after {
+    right: calc(100% + 1px);
+    left: auto;
+  }
+}
 html[lang='he'] .git-rationale-flow > li::after {
   right: auto;
   left: -26px;

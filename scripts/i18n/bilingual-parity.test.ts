@@ -1,30 +1,17 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
-import { resolve } from 'node:path';
 import test from 'node:test';
 
-import { checkTranslationPair, scanTranslationCatalog } from './bilingual-parity-support.ts';
+import { checkTranslationPair } from './bilingual-parity-support.ts';
+import { russianPairs } from './russian-catalog-test-support.ts';
 
-const isTranslationCatalog = (value: unknown): value is Record<string, string> =>
-  typeof value === 'object' &&
-  value !== null &&
-  !Array.isArray(value) &&
-  Object.values(value).every((translation: unknown) => typeof translation === 'string');
+/** Keys have single spaces; a placeholder inside a command is a word to translate. */
+const comparable = (russian: string): string =>
+  russian.replace(/\s+/gu, ' ').replaceAll('<имя>', '<name>');
 
-const catalogDirectory = resolve(import.meta.dirname, '../../data/i18n/en');
-
-await test('all page catalog source-to-English pairs preserve Latin terms, identifiers, code, and numeric values', () => {
-  const findings = readdirSync(catalogDirectory)
-    .filter((filename) => filename.endsWith('.json'))
-    .sort()
-    .flatMap((filename) => {
-      const entries: unknown = JSON.parse(
-        readFileSync(resolve(catalogDirectory, filename), 'utf8'),
-      );
-      assert.ok(isTranslationCatalog(entries), filename);
-      return scanTranslationCatalog(filename, entries);
-    });
-
+await test('every Russian text and its English source have the same Latin terms, identifiers, code, and numeric values', () => {
+  const findings = russianPairs().flatMap(({ catalog, english, russian }) =>
+    checkTranslationPair(catalog, comparable(russian), english),
+  );
   assert.deepEqual(findings, [], JSON.stringify(findings, null, 2));
 });
 

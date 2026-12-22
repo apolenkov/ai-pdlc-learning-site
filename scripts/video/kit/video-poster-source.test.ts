@@ -71,6 +71,21 @@ for (const film of LESSON_FILMS) {
   });
 }
 
+/** The course map film was withdrawn, its title card stays as it was rendered. */
+for (const film of LESSON_FILMS.filter((name) => name !== 'block-map')) {
+  await test(`lesson film ${film}: the title card in the film has no brand caption`, () => {
+    const card = readFileSync(
+      resolve(ROOT, `video/${film}/film/compositions/scene-poster.html`),
+      'utf8',
+    );
+    assert.ok(card.includes('el("p-title"'), `${film}: the title card has no title`);
+    assert.ok(
+      !card.includes('el("p-brand"'),
+      `${film}: the title card is the first frame of the film and its poster, the caption must stay off`,
+    );
+  });
+}
+
 await test('landing poster source keeps the brand caption', () => {
   const config = posterConfig('landing-overview');
   assert.notEqual(

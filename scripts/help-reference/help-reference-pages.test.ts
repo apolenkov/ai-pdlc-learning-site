@@ -1,3 +1,5 @@
+import '../i18n/edition/russian.ts';
+
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
@@ -326,8 +328,11 @@ await test('reference pages use the desktop canvas without horizontal-scroll aff
   const narrowBlocks = [
     ...styles.matchAll(/@media\s*\(max-width:\s*([^)]*)\)\s*\{((?:[^{}]|\{[^{}]*\})*)\}/gu),
   ];
-  assert.equal(narrowBlocks.length, 1, 'exactly one max-width block');
-  assert.equal(narrowBlocks[0]![1], '719px');
+  assert.deepEqual(
+    [...new Set(narrowBlocks.map(([, width]) => width))],
+    ['719px'],
+    'one narrow breakpoint for the whole sheet, in every layer',
+  );
   assert.match(
     narrowBlocks[0]![2]!,
     /\.reference-role-grid \{ grid-template-columns: minmax\(0, 1fr\)/u,

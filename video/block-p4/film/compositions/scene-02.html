@@ -28,7 +28,7 @@
     <script>
       (function () {
         const S = Kit.scene("02"), t = S.t, DUR = 31.5;
-        // TASK-670: DUR and alignment rebuilt from the normalized approved narration.
+        // DUR and alignment rebuilt from the normalized approved narration.
         // Reading-time guards remain active; full-frame visual acceptance is a separate gate.
         // Count only fully revealed, stationary text; transitions do not count as reading time.
         const read = (text, at, off, reveal = 0.6) => {
@@ -43,7 +43,7 @@
         const tile = (p, at, ttl, sub, off, cls) => {
           const a = Kit.aside(S, { parent: p, tail: false, html: '<div class="pr-t">' + ttl + "</div>" + (sub ? '<div class="pr-c">' + sub + "</div>" : "") });
           if (cls) a.el.classList.add(cls);
-          a.show(at); read(ttl.replace(/<[^>]+>/g, "") + " " + (sub || ""), at, off);
+          a.show(at); read(a.el.querySelector(".pr-t").textContent + " " + (sub || ""), at, off);
           return a;
         };
         const arrow = (p, at, ch = "→") => { const a = div("pr-arr", ch, p); hide(a); Kit.popIn(S, a, at); return a; };
@@ -53,7 +53,7 @@
 
 
         const s1 = S.stage(); gsap.set(s1, { autoAlpha: 1 });
-        // W3b (TASK-685): часть 2 объединяет «Как устроен» и «Где источник истины» — план 1 (дерево и правила),
+        // W3b: часть 2 объединяет «Как устроен» и «Где источник истины» — план 1 (дерево и правила),
         // план 2 (сведения → основное место) с фразы «Требования — в store». Строка «ссылки и версии» стоит над обоими
         // планами (место прежней плашки) и видна до конца сцены.
         const T_SRC = t("Требования —");

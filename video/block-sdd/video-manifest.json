@@ -1,17 +1,17 @@
 {
   "file": "block-sdd-720p.mp4",
-  "sha256": "e2026aa107d850f0ea72aa4292c09a863f8e4a93305f7251085493242fc9ec27",
-  "size": 5755354,
-  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/e2026aa107d8-block-sdd-720p.mp4",
-  "version": "e2026aa107d8",
+  "sha256": "fc5c0a438f086e9c660f2e68c8d46dc0ca2578a96a7c861980cc17511c4e050d",
+  "size": 5748006,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/fc5c0a438f08-block-sdd-720p.mp4",
+  "version": "fc5c0a438f08",
   "audio": "voice-only",
   "localized": {
     "en": {
       "video": {
-        "file": "08c4f4701693-block-sdd.deepgram.en.mp4",
-        "sha256": "08c4f47016935cbd3fd55c72296bf2a3e924de3a64d20e29f1cb1a933d345c7d",
-        "size": 5603941,
-        "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/08c4f4701693-block-sdd.deepgram.en.mp4",
+        "file": "e1c45cca85c1-block-sdd.deepgram.en.mp4",
+        "sha256": "e1c45cca85c1f0caeeccc08cac92606a307dc518f284e37c9bcb48386fbf81a2",
+        "size": 5596600,
+        "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/e1c45cca85c1-block-sdd.deepgram.en.mp4",
         "audio": "voice-only"
       },
       "captions": {
@@ -28,5 +28,5 @@
     "lost": "утерян до сдачи Mac 25.11.2026: файла нет ни на Диске, ни локально; пин сохранён"
   },
   "duration": 237.5,
-  "note": "TASK-671: звук только из голоса (озвучка без музыки и SFX), видео побайтно прежнее, AAC-LC 48 кГц моно, около −16 LUFS; мастер 1080p — прежний микс (вне этапа)"
+  "note": "Звук только из голоса (озвучка без музыки и SFX), видео побайтно прежнее, AAC-LC 48 кГц моно, около −16 LUFS; мастер 1080p — прежний микс (вне этапа)"
 }

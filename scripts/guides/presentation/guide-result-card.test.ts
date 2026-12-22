@@ -1,13 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import {
-  mountHero,
-  type HeroHeading,
-  type HeroProof,
-  type HeroStage,
-  type HeroSummary,
-} from '../../../docs/pages/sdlc-development/guides/renderer/hero.ts';
+import { renderHero } from '../../../docs/pages/sdlc-development/guides/renderer/hero.ts';
+import { resultMarkup } from '../lesson-page.ts';
 
 /**
  * Owner finding (pack14, design review): the hero card "Observable result" turned a long
@@ -17,35 +12,27 @@ import {
  * characters stay an accent phrase, 121 becomes a paragraph) and the CSS contract behind the
  * marker, so removing either fails here.
  */
-const mount = (output: string) => {
-  Object.defineProperty(globalThis, 'document', { configurable: true, value: { title: '' } });
-  const attributes = new Map<string, string>();
-  const heading: HeroHeading = { textContent: '' };
-  const summary: HeroSummary = { innerHTML: '', insertAdjacentHTML: () => undefined };
-  const proof: HeroProof = {
-    textContent: '',
-    setAttribute: (name: string, value: string) => attributes.set(name, value),
-  };
-  const stage: HeroStage = { title: 'Шаг 3', summary: '', output };
-  mountHero('3', stage, heading, summary, proof);
-  return { attributes, proof };
-};
+const heroWith = (output: string) => renderHero('3', { title: 'Шаг 3', summary: '', output });
 
 await test('a result of exactly 120 characters stays an accent phrase without the long marker', () => {
   const output = 'я'.repeat(120);
-  const { attributes, proof } = mount(output);
-  assert.equal(proof.textContent, output, 'the result text is passed through unchanged');
-  assert.equal(attributes.size, 0, 'a 120-character result must not be marked as long');
+  const hero = heroWith(output);
+  assert.equal(hero.output, output, 'the result text is passed through unchanged');
+  assert.equal(
+    resultMarkup(hero),
+    `<strong>${output}</strong>`,
+    'a 120-character result must not be marked as long',
+  );
 });
 
-await test('a result of 121 characters gets data-output="long" and keeps its text', () => {
+await test('a result of 121 characters is marked as long and keeps its text', () => {
   const output = 'я'.repeat(121);
-  const { attributes, proof } = mount(output);
-  assert.equal(proof.textContent, output, 'the result text is passed through unchanged');
-  assert.deepEqual(
-    [...attributes],
-    [['data-output', 'long']],
-    'a 121-character result is an explanation and is marked exactly once',
+  const hero = heroWith(output);
+  assert.equal(hero.output, output, 'the result text is passed through unchanged');
+  assert.equal(
+    resultMarkup(hero),
+    `<strong data-output="long">${output}</strong>`,
+    'a 121-character result is an explanation',
   );
 });
 

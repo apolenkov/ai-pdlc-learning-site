@@ -263,7 +263,7 @@
     }
 
     .slide-title { margin-bottom: 0; }
-    /* Подзаголовок не прилипает ко второй строке заголовка слайда. */
+    /* The subtitle keeps its distance from the second line of the slide title. */
     .slide-title + .lead { margin-top: var(--space-4); }
     .slide-title span { color: var(--color-green); }
     .slide--dark .slide-title span { color: var(--color-green); }

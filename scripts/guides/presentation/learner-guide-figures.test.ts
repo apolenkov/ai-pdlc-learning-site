@@ -1,7 +1,9 @@
+import '../../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { assertLearnerGuideContract } from '../contract/learner-guide-contract.ts';
-import { loadGuides, renderGuide } from '../learner-guide-test-support.ts';
+import { loadGuides, renderGuide, runGuideScript } from '../learner-guide-test-support.ts';
 
 // A minimal DOM event harness stores attributes and invokes the real renderer listeners.
 class Node {
@@ -95,7 +97,7 @@ const assertAuthoredFigureControls = async () => {
 
   const roles = authoredFigure(guides['0'].steps[1]!.figure!.html);
   const life = authoredFigure(guides['0'].steps[4]!.figure!.html);
-  await renderGuide('0', undefined, {
+  await runGuideScript('0', {
     containers: [roles, life],
     classes: { HTMLButtonElement: Button },
   });
@@ -140,6 +142,12 @@ const assertSyntheticFigureControls = async () => {
     node.owner = pick;
     node.dataset.pane = String(index + 1);
   });
+  const lines = [new Node(), new Node()];
+  lines[0]!.textContent = 'Аналитик';
+  lines[1]!.textContent = 'пишет спецификацию';
+  choices[1]!.textContent = 'Аналитикпишет спецификацию';
+  choices[1]!.selectors.set('text', lines);
+  choices[1]!.setAttribute('aria-label', 'Роль');
   pick.selectors.set('[data-pick]', choices);
   pick.selectors.set('[data-pane]', pickPanes);
   const stepper = new Node();
@@ -155,11 +163,16 @@ const assertSyntheticFigureControls = async () => {
   stepper.selectors.set('button[data-step-prev]', [prev]);
   stepper.selectors.set('button[data-step-next]', [next]);
   stepper.selectors.set('[data-step-count]', [count]);
-  await renderGuide('0', undefined, {
+  await runGuideScript('0', {
     containers: [pick, stepper],
     classes: { HTMLButtonElement: Button },
   });
   assert.ok(pick.classes.has('is-enhanced') && stepper.classes.has('is-enhanced'));
+  assert.equal(
+    choices[1]!.getAttribute('aria-label'),
+    'Аналитик пишет спецификацию · Роль',
+    'the lines of a drawn card are read as separate words',
+  );
   assert.deepEqual(
     pickPanes.map((pane) => pane.hidden),
     [false, true],

@@ -4,133 +4,136 @@ import { intentFigure } from './intent-figure.ts';
 
 export const stage: LearnerGuide = {
   title: courseNames.guides['i1'].title,
-  summary: 'Вход\u00a0— исходное обращение и\u00a0ответы на\u00a0вопросы.',
+  summary: 'Input: the original request and the answers to the questions.',
   output:
-    'Разделы «Проблема», «Результат» и\u00a0«Признаки успеха» заполнены: видна проблема пользователя без\u00a0готового решения, назван эффект с\u00a0числом и\u00a0сроком проверки, для\u00a0каждого числа записан способ измерения.',
+    "The “Problem”, “Outcome”, and “Success Measures” sections are filled in. The user's problem is clear and has no ready-made solution, the impact is given with a number and a check date, and every number has a recorded measurement method.",
   check: [
-    'Проблема записана словами пользователя, готового решения в\u00a0ней нет.',
-    'Результат описывает, что человек сможет сделать после изменения.',
-    'Эффект назван числом: метрика, значение «до», цель, срок проверки, способ измерения, ответственный.',
-    'Неизвестное число не\u00a0выдумано: записан способ измерения, ответственный и\u00a0срок.',
-    'Понятно, кто пишет и\u00a0кто одобряет: пишет владелец продукта, аналитик помогает вопросами.',
+    "The problem is written in the user's words and contains no ready-made solution.",
+    'The outcome describes what a person will be able to do after the change.',
+    'The impact is stated as a number: metric, “before” value, target, check date, measurement method, responsible person.',
+    'No unknown number is made up; instead, the measurement method, the responsible person, and the deadline are recorded.',
+    'It is clear who writes and who approves: the product owner writes, and the analyst helps with questions.',
   ],
   next: 'i2',
   tools: ['Markdown'],
   roles: [
-    'Файл intent.md пишет и\u00a0одобряет владелец продукта; аналитик помогает вопросами, границами и\u00a0проверяемостью.',
+    'The product owner writes and approves intent.md; the analyst helps with questions, boundaries, and verifiability.',
   ],
   corporate:
-    'Ведите intent.md в\u00a0Git рядом с\u00a0кодом: история версий показывает, кто и\u00a0когда менял документ.',
+    'Keep intent.md in Git next to the code: the version history shows who changed the document and when.',
   workaround:
-    'Если числа нет и\u00a0взять его негде, не\u00a0выдумывайте: укажите способ измерения, ответственного и\u00a0срок.',
+    "If there is no number and no way to get one, don't make one up. Specify the measurement method, the responsible person, and the deadline.",
   learning: [
-    'Записать проблему словами пользователя: готового решения в\u00a0ней нет.',
-    'Назвать эффект числом: метрика, значение «до», цель, срок проверки, способ измерения, ответственный.',
+    "Write down the problem in the user's words, without a ready-made solution.",
+    'State the impact as a number: metric, “before” value, target, check date, measurement method, responsible person.',
   ],
   steps: [
     {
-      title: 'Проблема → цель: письмо с\u00a0решением и\u00a0запись намерения',
-      why: 'Проблема\u00a0— запрос приходит письмом с\u00a0готовым решением («сделайте кнопку „Очистить“»), эффект не\u00a0назван, границы неполные, через месяц начинается спор «мы это не\u00a0просили». Цель\u00a0— intent.md в\u00a0Git: проблема словами пользователя, эффект с\u00a0числом и\u00a0сроком проверки, границы. Файл intent.md\u00a0— запись намерения: один короткий документ на\u00a0один запрос, он лежит рядом с\u00a0кодом и\u00a0читается одинаково людьми и\u00a0моделью.',
+      title: 'Problem → goal: an email with a solution and an intent record',
+      why: "Problem: a request arrives by email with a ready-made solution (“add a ‘Clear’ button”). It doesn't name the impact, its boundaries are incomplete, and a month later an argument starts: “we didn't ask for this.” Goal: intent.md in Git, with the problem in the user's words, the impact as a number with a check date, and the boundaries. The intent.md file is an intent record: one short document per request. It sits next to the code, and people and the model read it the same way.",
       actions: [
-        'Откройте <a href="../examples/credit-calculator.html">учебный калькулятор</a>: рассчитайте платёж при 120 000 ₽, 0% и 12 месяцах, затем замените срок на 1,5 месяца. Старый платёж останется на экране, а сообщение будет общим.',
-        'Прочитайте исходное обращение кредитного калькулятора и\u00a0ответы на\u00a0вопросы.',
-        'Найдите в\u00a0письме готовое решение, пропущенный эффект и\u00a0неполные границы.',
-        'Сравните письмо и\u00a0запись намерения: в\u00a0записи проблема записана словами пользователя, эффект назван числом со\u00a0сроком проверки, границы названы отдельно.',
+        'Open <a href="../examples/credit-calculator.html">the practice calculator</a>: calculate the payment for 120,000 ₽ at 0% over 12 months, then change the term to 1.5 months. The old payment will stay on the screen, and the message will be generic.',
+        'Read the original loan calculator request and the answers to the questions.',
+        'In the email, find the ready-made solution, the missing impact, and the incomplete boundaries.',
+        "Compare the email with the intent record. The record states the problem in the user's words, gives the impact as a number with a check date, and lists the boundaries separately.",
       ],
       result:
-        'Понятна разница: письмо просит решение, запись намерения фиксирует проблему, эффект и\u00a0границы.',
+        'You understand the difference: the email asks for a solution, while the intent record captures the problem, the impact, and the boundaries.',
       trouble:
-        'Если обращение короткое и\u00a0эффекта в\u00a0нём нет, не\u00a0придумывайте число: запишите вопрос к\u00a0владельцу продукта. Раздел «Признаки успеха» заполняется в\u00a0<a href="#step-03">пункте 3 ниже</a>.',
+        'If the request is short and names no impact, don\'t invent a number. Write down a question for the product owner. You fill in the “Success Measures” section in <a href="#step-03">item 3 below</a>.',
       advanced: null,
       links: [
         [
-          'Подход Anthropic: шесть этапов полного цикла',
+          "Anthropic's approach: six stages of the full cycle",
           'https://claude.com/resources/articles/the-ai-native-sdlc-playbook',
         ],
-        ['Обращение и\u00a0ответы', 'examples/credit-calculator-intents/request-and-answers.html'],
-        ['Шаблон intent', 'examples/intent-plan/intent-template.html'],
+        ['Request and answers', 'examples/credit-calculator-intents/request-and-answers.html'],
+        ['Intent template', 'examples/intent-plan/intent-template.html'],
       ],
       nextUse: { href: '#step-02' },
     },
     {
-      title: 'Почему пишет владелец',
-      why: 'Эффект и\u00a0границы знает владелец продукта, поэтому он пишет и\u00a0одобряет intent.md. В\u00a0курсе анализа спецификацию одобряет та же\u00a0роль, но это другое решение на\u00a0другом этапе.',
+      title: 'Why the owner writes it',
+      why: 'The product owner knows the impact and the boundaries, so they write and approve intent.md. In the analysis course, the same role approves the specification, but that is a different decision at a different stage.',
       actions: [
-        'Отделите помощь от\u00a0решения: вопросы и\u00a0заготовки готовит аналитик или агент, смысл подтверждает владелец продукта.',
+        'Separate help from decisions: the analyst or the agent prepares questions and drafts, and the product owner confirms the meaning.',
       ],
       result:
-        'Названы автор смысла и\u00a0порядок принятия: пишет владелец продукта, аналитик помогает.',
+        'The author of the meaning and the approval order are named: the product owner writes, and the analyst helps.',
       trouble:
-        'Если смысл правит не\u00a0владелец, верните правку владельцу продукта: изменение смысла без\u00a0него теряет автора решения.',
+        'If someone other than the owner edits the meaning, send the edit back to the product owner. A change in meaning made without them loses the author of the decision.',
       advanced: null,
       links: [],
       example: {
-        label: 'Кто что делает',
+        label: 'Who does what',
         content:
-          'Пишет: владелец продукта\nПомогает: аналитик (вопросы, границы, проверяемость)\nПроверяет комментариями: техлид и\u00a0аналитик\nОдобряет: владелец продукта, одно одобрение',
+          'Writes: product owner\nHelps: analyst (questions, boundaries, verifiability)\nReviews in comments: tech lead and analyst\nApproves: product owner, one approval',
       },
       nextUse: { href: '#step-03' },
     },
     {
-      title: 'Проблема словами пользователя и\u00a0эффект с\u00a0числом',
-      why: 'Проблема без\u00a0готового решения оставляет выбор способа команде, а\u00a0эффект с\u00a0числом позволяет проверить результат. Кроме слов из словаря нужны цель (число, к\u00a0которому идём), способ измерения (откуда берём число) и\u00a0ответственный (кто смотрит число в\u00a0срок).',
+      title: "The problem in the user's words and the impact as a number",
+      why: 'A problem without a ready-made solution leaves the choice of approach to the team, and an impact with a number makes the result verifiable. Besides the glossary terms, you need a target (the number we are working toward), a measurement method (where the number comes from), and a responsible person (who checks the number on the check date).',
       actions: [
-        'Запишите проблему словами пользователя: кто сталкивается, что происходит сейчас, чем это мешает. Решение в\u00a0проблему не\u00a0включайте.',
-        'Запишите результат: что человек сможет сделать после изменения.',
-        'Запишите признаки успеха с\u00a0измерением: метрика, значение «до», цель, срок проверки, способ измерения, ответственный. Нет значения «до»\u00a0— записывайте способ измерения, ответственного и\u00a0срок; критичный пробел становится условием одобрения или поводом вернуть документ владельцу.',
-        'Сами перепишите просьбу «Добавьте поле „срок в годах“». Опишите проблему, назовите число и срок проверки эффекта, укажите границу изменения. Пометьте числа в ответе как учебные.',
+        "Write down the problem in the user's words: who runs into it, what happens now, and how it gets in the way. Don't include a solution in the problem.",
+        'Write down the outcome: what a person will be able to do after the change.',
+        'Write down the success signals with measurements: metric, “before” value, target, check date, measurement method, responsible person. If there is no “before” value, record the measurement method, the responsible person, and the deadline. A critical gap becomes a condition for approval or a reason to send the document back to the owner.',
+        'Rewrite the request “Add a ‘term in years’ field” yourself. Describe the problem, give a number and a check date for the impact, and state the boundary of the change. Mark the numbers in your answer as practice values.',
       ],
       result:
-        'Проблема сформулирована без\u00a0решения, результат описывает возможность человека, эффект измерим или назван способ измерения.',
+        'The problem is stated without a solution, the outcome describes what a person can do, and the impact is measurable or has a named measurement method.',
       trouble:
-        'Если числа нет и\u00a0взять его негде, не\u00a0выдумывайте: укажите способ измерения, ответственного и\u00a0срок. Пустое место без\u00a0способа измерения остаётся пробелом: критичный пробел блокирует одобрение.',
+        "If there is no number and no way to get one, don't make one up. Specify the measurement method, the responsible person, and the deadline. A blank with no measurement method remains a gap, and a critical gap blocks approval.",
       advanced: null,
       figure: {
         html: intentFigure({
           id: 'i1-fig',
-          title: 'Три раздела начала intent.md',
-          desc: 'Проблема словами пользователя, результат как возможность человека и признаки успеха с числом и сроком проверки; готового решения в проблеме нет.',
+          title: 'The three opening sections of intent.md',
+          desc: "The problem in the user's words, the outcome as something a person can do, and success signals with a number and a check date; the problem contains no ready-made solution.",
           caption:
-            'Три раздела шага 1 курса «Проблема и\u00a0эффект»: проблема без готового решения, результат как возможность человека, признаки успеха с числом.',
+            'The three sections of course step 1, “Problem and Impact”: a problem without a ready-made solution, the outcome as something a person can do, and success signals with a number.',
           arrows: true,
           rows: [
             [
-              { title: 'Проблема', lines: ['словами пользователя', 'без готового решения'] },
-              { title: 'Результат', lines: ['что человек сможет', 'после изменения'] },
+              { title: 'Problem', lines: ["in the user's words", 'without a ready-made solution'] },
+              { title: 'Outcome', lines: ['what a person will be able to do', 'after the change'] },
               {
-                title: 'Признаки успеха',
-                lines: ['метрика, «до», цель, срок', 'способ измерения, ответственный'],
+                title: 'Success Measures',
+                lines: [
+                  'metric, “before”, target, check date',
+                  'measurement method, responsible person',
+                ],
               },
             ],
           ],
         }),
       },
       links: [
-        ['Обращение и\u00a0ответы', 'examples/credit-calculator-intents/request-and-answers.html'],
+        ['Request and answers', 'examples/credit-calculator-intents/request-and-answers.html'],
       ],
       example: {
-        label: 'Слабый → сильный: одна правка в\u00a0три строки',
+        label: 'Weak → strong: one edit in three lines',
         content:
-          'Слабый вариант: нужна кнопка «Очистить»\nСильный вариант: после неверного ввода клиент видит старый платёж, из-за этого 42 обращения в\u00a0неделю (учебное значение, вымышлено), цель\u00a0— 25 к\u00a0марту\nГраница: не\u00a0меняем формулу; план изменений раскроем на\u00a0шаге 3 курса «План изменений»',
+          'Weak version: we need a “Clear” button\nStrong version: after invalid input, the customer sees the old payment; this causes 42 requests a week (a fictional training value), the target is 25 by March\nBoundary: we do not change the formula; the change plan is worked out in step 3 of the course, “Change plan”',
       },
       nextUse: { href: '#step-04' },
     },
     {
-      title: 'Сохраните начало и\u00a0проверьте себя',
-      why: 'Сохраните начало intent.md и\u00a0проверьте его по\u00a0<a href="#lesson-check">самопроверке</a>. Достигнут ли эффект, проверит этап «Наблюдение» после выпуска; курс результата не\u00a0гарантирует.',
+      title: 'Save the opening sections and check yourself',
+      why: 'Save the opening sections of intent.md and check them with the <a href="#lesson-check">self-check</a>. The “Observation” stage after release will show whether the impact was achieved; the course does not guarantee the result.',
       actions: [
-        'Скачайте шаблон intent.md по\u00a0ссылке «Шаблон intent» и\u00a0сохраните его как intent.md в\u00a0рабочей папке\u00a0— это ваш файл на\u00a0все четыре шага.',
-        'Сохраните разделы «Проблема», «Результат» и\u00a0«Признаки успеха» в\u00a0своём intent.md.',
-        'Проверьте запись по\u00a0<a href="#lesson-check">самопроверке</a>.',
-        'Отложите раздел «План изменений»: он заполняется на\u00a0<a href="i3-plan.html">шаге 3 курса «План изменений»</a>, здесь он остаётся заголовком.',
+        'Download the intent.md template from the “Intent template” link and save it as intent.md in your working folder. You will use this file for all four steps.',
+        'Save the “Problem”, “Outcome”, and “Success Measures” sections in your intent.md.',
+        'Check the record with the <a href="#lesson-check">self-check</a>.',
+        'Leave the “Change plan” section for later. You fill it in at <a href="i3-plan.html">course step 3, “Change Plan”</a>; here it stays as just a heading.',
       ],
       result:
-        'Начало intent.md готово и\u00a0проходит проверку по\u00a0<a href="#lesson-check">самопроверке</a>. К плану изменений вы вернётесь на <a href="i3-plan.html">шаге 3 курса «План изменений»</a>.',
+        'The opening sections of intent.md are ready and pass the <a href="#lesson-check">self-check</a>. You will return to the change plan at <a href="i3-plan.html">course step 3, “Change Plan”</a>.',
       trouble:
-        'Если проверка находит готовое решение в\u00a0проблеме или число без\u00a0способа измерения, правьте раздел и\u00a0повторяйте проверку.',
+        'If the check finds a ready-made solution in the problem or a number without a measurement method, fix the section and run the check again.',
       advanced: null,
-      links: [['Шаблон intent', 'examples/intent-plan/intent-template.html']],
-      nextUse: { href: 'i2-bounds.html', label: 'Границы и вопросы' },
+      links: [['Intent template', 'examples/intent-plan/intent-template.html']],
+      nextUse: { href: 'i2-bounds.html', label: 'Boundaries and questions' },
     },
   ],
 };

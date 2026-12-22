@@ -1,3 +1,5 @@
+import '../../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { type GuideId } from '../contract/learner-guide-contract.ts';
@@ -11,7 +13,7 @@ import {
   leadThenClosedLazyScreenshots,
 } from '../learner-guide-test-support.ts';
 
-await test('no route step shows a GitHub screenshot: the learner platform is the team GitLab group', async () => {
+await test('no route step shows a GitHub screenshot: learners work in the team GitLab group', async () => {
   const guides = await loadGuides();
   for (const [id, guide] of Object.entries(guides)) {
     for (const step of guide.steps) {
@@ -19,7 +21,7 @@ await test('no route step shows a GitHub screenshot: the learner platform is the
         assert.doesNotMatch(
           shot.src,
           /github/iu,
-          `${id}: step "${step.title}" still shows a GitHub capture`,
+          `${id}: step "${step.title}" shows a GitHub capture`,
         );
       }
     }

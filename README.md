@@ -22,7 +22,7 @@ One fictional product runs through the whole course: a credit calculator.
 | What the analyst writes | An Intent: the problem, the outcome, the boundaries (formula, fees and other bank systems stay out) and the answers agreed with the initiator.                                                                         |
 | How it is accepted      | 120,000 ₽ at 0% for 12 months gives 10,000 ₽. Changing the term to 1.5 months removes the old payment and shows a message by the field. Reset restores the initial values. Two years and 24 months give the same term. |
 
-Read it in full: [request and answers](docs/pages/sdlc-development/guides/examples/credit-calculator-intents/request-and-answers.en.md) → [worked Intent](docs/pages/sdlc-development/guides/examples/credit-calculator-intents/intents/clear-calculation-result.en.md).
+Read it in full: [request and answers](docs/pages/sdlc-development/guides/examples/credit-calculator-intents/request-and-answers.md) → [worked Intent](docs/pages/sdlc-development/guides/examples/credit-calculator-intents/intents/clear-calculation-result.md).
 The calculator itself ships with the course, with unit tests and mutation testing.
 
 ## Try it
@@ -39,12 +39,12 @@ npm test              # needs Chrome or Chromium, ffmpeg, Python 3 and gitleaks:
 ## How it is built
 
 ```text
-docs/pages/sdlc-development/     HTML, CSS and TypeScript of the course, written in Russian
+docs/pages/sdlc-development/     HTML, CSS and TypeScript of the course, written in English
         │
         │  npm run build:site    TypeScript run directly by Node, no site framework
         ▼
-dist/site/                       English (root), /ru/ and /he/ pages; English and Hebrew come from
-        │                        phrase catalogs in data/i18n/; films are pinned by SHA-256
+dist/site/                       English (root), /ru/ and /he/ pages; Russian and Hebrew come from
+        │                        phrase dictionaries in data/i18n/; films are pinned by SHA-256
         │                        to the media-v1 release
         ▼
 checks on every pull request ──► GitHub Pages, published from main only
@@ -79,7 +79,7 @@ Coding agents write code and documents with the author: at `1515650`
 participation, not a share of the code.
 All 46 pull requests merged since this GitHub repository was created on
 2026-11-23, up to that commit, were merged from the author's account.
-More: [how it was made](docs/how-it-was-made.en.md).
+More: [how it was made](docs/how-it-was-made.md).
 
 ## What else is here
 
@@ -107,7 +107,8 @@ Markdown, Git, GitLab, SDD и OpenSpec на одном учебном приме
 docs/pages/sdlc-development/     исходники сайта курса (HTML, CSS, TS), единственный источник
 ├─ guides/                       учебный маршрут: введение, С1–С4, практикум, гайд Git и Markdown
 │  ├─ guide-stages.ts            тексты и шаги всех гайдов (данные)
-│  ├─ guide-data.ts              отрисовка гайдов в браузере
+│  ├─ renderer/                  отрисовка уроков: сборка записывает готовый текст в HTML
+│  ├─ guide-data.ts              поведение страницы гайда в браузере: копирование, схемы, раскрытие блоков
 │  ├─ assets/ examples/          снимки экрана и учебные примеры
 │  └─ metarepository.md + metarepository/01-steps.md  техническое руководство по метарепозиторию (текст собирается из двух файлов)
 ├─ examples/credit-calculator.*  исходная версия учебного калькулятора
@@ -119,7 +120,7 @@ stages/                          учебные комплекты шагов п
 skills/setup-analysis-workspace/   учебный навык подготовки рабочего места
 skills/course-video/              правила производства роликов курса
 video/                           исходники роликов: сцены, раскадровки, субтитры; озвучка и mp4 вне Git
-data/i18n/                       переводы: en/ и he/, файлы названы по странице и номеру части
+data/i18n/                       переводы с английского: ru/ и he/, файлы названы по странице и номеру части
 scripts/                         сборка сайта, предпросмотр, проверки; тест лежит рядом с кодом
 ├─ site/                         build — сборка и предпросмотр, navigation — меню и карта курса,
 │                                pages — отдельные страницы, layout — вёрстка
@@ -195,7 +196,7 @@ npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning-site/
 ### Как внести правку
 
 1. Сделайте fork проекта на GitHub и ветку от `main`.
-2. Правьте исходники в `docs/pages/sdlc-development/`; `dist/` не коммитьте.
+2. Правьте исходники в `docs/pages/sdlc-development/`: они на английском. Русский и иврит правьте в `data/i18n/` и в файлах `*.ru.*` и `*.he.*`; `dist/` не коммитьте.
 3. Запустите `npm test` и `npm run typecheck`, соберите сайт и посмотрите изменённые страницы.
 4. Сообщение коммита по Conventional Commits, например `docs(guides): уточнить шаг 3 в С1`.
 5. Откройте pull request в `main`. Подробнее — в [CONTRIBUTING.md](CONTRIBUTING.md), правила для ИИ-агентов — в [AGENTS.md](AGENTS.md).

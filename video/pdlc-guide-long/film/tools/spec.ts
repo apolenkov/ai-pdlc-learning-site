@@ -1,5 +1,5 @@
 // Scene spec for "In detail" · PDLC guide: what is on screen and when (phrases come from the scene voiceover, looked up as in Kit.timeOf).
-// ph is the voiceover phrase at which the element appears. Roles strictly per 590: decides / approves / endorses / accepts / permits.
+// ph is the voiceover phrase at which the element appears. Roles strictly by the role rule: decides / approves / endorses / accepts / permits.
 const stage = (
   n: number,
   title: string,

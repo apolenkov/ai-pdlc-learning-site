@@ -44,8 +44,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
 /* Course head: the fixed menu, the route strip and the crumb already carry the
    page's top chrome, so the hero frame keeps its 32px side/bottom padding but
    only 16px on top — the H1 stays within ~200px of the top of a step page.
-   The grid rows start at the top: a tall «наблюдаемый
-   результат» panel must not push the H1 down. */
+   The grid rows start at the top: a tall "observable result" panel must not
+   push the H1 down. */
 .hero {
   position: relative;
   display: grid;
@@ -72,7 +72,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
 }
 .proof strong, .proof span { overflow-wrap: anywhere; }
 .proof strong { font-size: .98rem; }
-/* Длинный «наблюдаемый результат» (data-output ставит renderer/hero.ts) — пояснение, а не акцент: */
+/* A long "observable result" (renderer/hero.ts sets data-output) is an explanation, not an accent: */
 .proof strong[data-output='long'] { color: var(--ink); font-size: .94rem; font-weight: 400; line-height: 1.45; }
 .proof span { color: var(--muted); font: 700 13px var(--utility); text-transform: uppercase; }
 .proof p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.38; }
@@ -226,7 +226,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media (max-width: 560px) {
   .route-outcome h2 { font-size: clamp(1.15rem, 6vw, 1.55rem); }
-  /* The wrapped chip row («Jira») must not touch the «Результат:» line. */
+  /* The wrapped chip row ("Jira") must not touch the "Result:" line. */
   .route-tools + p { margin-top: 12px; }
 }
 
@@ -235,7 +235,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
 /* The smallest phones: these limits hold against every later layer. */
 @layer overrides {
 @media (max-width: 360px) {
-  /* «Мета‑репозиторий» keeps a non-breaking hyphen, so the shared hero title must shrink to fit 320 px. */
+  /* The Russian word for "metarepository" keeps a non-breaking hyphen, so the shared hero title must shrink to fit 320 px. */
   body[data-stage="delivery"] .hero h1,
   body[data-stage="metarepo"] .hero h1,
   body[data-stage="testing"] .hero h1,

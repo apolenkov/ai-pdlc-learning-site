@@ -1,9 +1,9 @@
 import { fileURLToPath } from 'node:url';
 
-import '../../docs/pages/sdlc-development/guides/guide-stages.ts';
+import { guideContent } from '../../docs/pages/sdlc-development/guides/guide-stages.ts';
 import { bundleBrowserScript } from '../lib/bundle-browser-script.ts';
-// Importing guide-stages.ts runs the data loader once.
-export const guideContent = globalThis.guideContent;
+
+export { guideContent };
 
 /** Screenshot paths (relative to guides/) per guide, in step order. */
 const guideScreenshotsById: Record<string, string[]> = Object.fromEntries(
@@ -59,16 +59,11 @@ export const EXAMPLE_MARKDOWN: readonly string[] = [
   ...PUBLIC_GUIDE_DOCUMENT_ASSETS,
 ].filter((asset) => asset.startsWith('examples/') && asset.endsWith('.md'));
 
-/** Guide scripts in load order: the data first, then the renderer (files guides/<name>.ts and .js). */
-export const GUIDE_SCRIPTS = ['guide-stages', 'guide-data'] as const;
-
-/** Source text of every guide script, as the browser sees it. */
-export const readGuideSource = async (): Promise<string> =>
-  (await Promise.all(GUIDE_SCRIPTS.map(readGuideScriptSource))).join('\n');
-
-/** Bundle each entry once as a classic script, including its static JSON and TS imports. */
-export const readGuideScriptSource = (name: (typeof GUIDE_SCRIPTS)[number]): Promise<string> =>
+/** The script of every guide page. The lesson text is in the HTML; this only makes the page respond. */
+export const readGuideScript = (): Promise<string> =>
   bundleBrowserScript(
     fileURLToPath(new URL('../..', import.meta.url)),
-    fileURLToPath(new URL(`../../docs/pages/sdlc-development/guides/${name}.ts`, import.meta.url)),
+    fileURLToPath(
+      new URL('../../docs/pages/sdlc-development/guides/guide-data.ts', import.meta.url),
+    ),
   );

@@ -2,36 +2,37 @@ import type { StageMap } from './types.ts';
 
 export const stage = {
   number: '04',
-  title: 'Реализация',
-  goal: 'Реализовать принятое изменение по требованиям и подтвердить сценарии проверками. Приёмка остаётся за людьми.',
-  evidence: 'Ветка и запрос на слияние, проверяемые изменения кода, тесты и принятая ревизия.',
+  title: 'Implementation',
+  goal: 'Implement the accepted change against the requirements and confirm the scenarios with checks. People keep the acceptance decision.',
+  evidence:
+    'A branch and merge request, verifiable code changes, tests, and the accepted revision.',
   levels: [
     {
-      title: 'Изменение проверяется вручную',
+      title: 'The change is reviewed manually',
       practice:
-        'Перед правкой разработчик сверяет изменение с принятым требованием. Результат показывается владельцу продукта или проверяющему вместе с описанием того, что сделано и что осталось.',
-      ai: 'ИИ может объяснить участок кода или предложить черновик изменения; разработчик проверяет каждый измененный файл и запускает подходящие проверки.',
+        'Before changing code, the developer checks the change against the accepted requirement. They show the product owner or reviewer what was done and what remains.',
+      ai: 'AI can explain a section of code or suggest a change draft. The developer reviews each changed file and runs relevant checks.',
       check:
-        'Проверяющий сверяет результат с требованием на рабочем примере и отдельно отмечает непроверенные случаи.',
-      next: 'Разбить изменение на обозримые коммиты и добавить повторяемые автоматические проверки.',
+        'The reviewer checks the result against the requirement using a working example and lists any untested cases.',
+      next: 'Split the change into reviewable commits and add repeatable automated checks.',
     },
     {
-      title: 'Изменение проходит проверки',
+      title: 'The change passes checks',
       practice:
-        'Работа ведется в ветке небольшими коммитами. Запрос на слияние описывает связь с требованием, автоматические тесты запускаются для изменения, а проверяющий изучает diff.',
-      ai: 'ИИ готовит план правки и черновые тесты по критериям приемки. Он указывает, что не проверил и где нужны данные или решение человека.',
+        'Work in a branch using small commits. The merge request links to the requirement, automated tests run for the change, and a reviewer examines the diff.',
+      ai: 'AI prepares a change plan and draft tests from the acceptance criteria. It states what it did not check and where data or a human decision is needed.',
       check:
-        'Назначенный рецензент проверяет diff и результаты тестов. Слияние разрешено только после обязательного одобрения и зеленых проверок проекта.',
-      next: 'Связать принятую ревизию, требования и результаты проверок в одной передаче.',
+        'The assigned reviewer checks the diff and test results. Merge is allowed only after the required approval and passing project checks.',
+      next: 'Link the accepted revision, requirements, and check results in one handoff.',
     },
     {
-      title: 'Результат прослеживается',
+      title: 'The result is traceable',
       practice:
-        'Запрос на слияние связывает требование, коммиты, тесты и решение о приемке. Автоматические проверки обязательны, права слияния определены, принятая ревизия доступна в истории Git.',
-      ai: 'ИИ может подготовить описание запроса и сводку изменений, а также выявить пропущенные критерии. Он не одобряет запрос и не сливает изменение.',
+        'The merge request links the requirement, commits, tests, and acceptance decision. Automated checks are required, merge permissions are defined, and the accepted revision is available in Git history.',
+      ai: 'AI can prepare the merge request description and a change summary and identify missing criteria. It does not approve or merge the change.',
       check:
-        'Ответственный человек сверяет принятую ревизию с одобренным diff и результатами проверок, затем фиксирует решение о приемке.',
-      next: 'Использовать проверяемую ревизию как вход для оценки качества и регрессии на этапе тестирования.',
+        'The responsible person checks the accepted revision against the approved diff and check results, then records the acceptance decision.',
+      next: 'Use the verifiable revision as input for quality assessment and regression testing.',
     },
   ],
 } satisfies StageMap;

@@ -73,8 +73,8 @@ await test('build-poster escapes a hostile sketch name instead of breaking the s
   });
   assert.equal(hostile.status, 0);
   // A raw closing tag would both break the page and confirm the injection.
-  assert.equal(hostile.html.match(/<\/script>/gu)?.length, 1);
-  assert.equal(hostile.html.match(/<script>/gu)?.length, 1);
+  assert.equal(hostile.html.split('</script>').length, 2);
+  assert.equal(hostile.html.split('<script>').length, 2);
   assert.doesNotThrow(() => new Script(scriptBody(hostile.html)));
   assert.match(hostile.html, /bad\\"name/u);
 });
@@ -82,10 +82,10 @@ await test('build-poster escapes a hostile sketch name instead of breaking the s
 await test('build-poster keeps the brand mark by default and drops it with brand false', () => {
   const withBrand = buildPoster({ kicker: 'Курс анализа', title: 'Заголовок' });
   assert.equal(withBrand.status, 0);
-  assert.match(withBrand.html, /<i><\/i>Custom Dev/u);
+  assert.match(withBrand.html, /<i><\/i>AI PDLC Learning/u);
   const withoutBrand = buildPoster({ kicker: 'Курс анализа', title: 'Заголовок', brand: false });
   assert.equal(withoutBrand.status, 0);
-  assert.doesNotMatch(withoutBrand.html, /<i><\/i>Custom Dev/u);
+  assert.doesNotMatch(withoutBrand.html, /<i><\/i>AI PDLC Learning/u);
   assert.doesNotThrow(() => new Script(scriptBody(withoutBrand.html)));
 });
 
@@ -94,6 +94,6 @@ await test('block-map film poster regenerates with the original brand caption', 
   const poster: unknown = JSON.parse(readFileSync(join(film, 'poster.json'), 'utf8'));
   const run = buildPoster(poster);
   assert.equal(run.status, 0, run.stderr);
-  assert.match(run.html, /<i><\/i>Custom Dev/u);
+  assert.match(run.html, /<i><\/i>AI PDLC Learning/u);
   assert.equal(run.html, readFileSync(join(film, 'compositions/scene-poster.html'), 'utf8'));
 });

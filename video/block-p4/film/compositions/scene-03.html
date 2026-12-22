@@ -28,7 +28,7 @@
     <script>
       (function () {
         const S = Kit.scene("03"), t = S.t, DUR = 61.6;
-        // W3b (TASK-685): «Store шаг за шагом» — шесть шагов цепочки store; терминал на каждой машине, строки копятся и
+        // W3b: «Store шаг за шагом» — шесть шагов цепочки store; терминал на каждой машине, строки копятся и
         // уезжают вверх целыми строками. Команды и вывод — из research/EXPERIMENT-LOG.md (B3, G3, C1, C2, D1, D2, B6).
         // Count only fully revealed, stationary text; transitions do not count as reading time.
         const read = (text, at, off, reveal = 0.6) => {

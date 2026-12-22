@@ -1,5 +1,6 @@
 import type { Chapter, PlayerElements } from './player-types.ts';
 import { clock, lead, label } from './player-common.ts';
+import { playerCopy, playerLocale, type PlayerLocale } from './player-copy.ts';
 
 const escapeHtml = (value: string): string =>
   value
@@ -8,39 +9,14 @@ const escapeHtml = (value: string): string =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 
-const COPY = {
-  en: {
-    lessonHeading: 'Lesson video',
-    stepHeading: 'Video for this step',
-    trackLabel: 'English',
-    chaptersLabel: 'Video chapters',
-  },
-  he: {
-    lessonHeading: 'סרטון השיעור',
-    stepHeading: 'סרטון לצעד הזה',
-    trackLabel: 'עברית',
-    chaptersLabel: 'פרקי הסרטון',
-  },
-  ru: {
-    lessonHeading: 'Видео к уроку',
-    stepHeading: 'Ролик к шагу',
-    trackLabel: 'Русский',
-    chaptersLabel: 'Главы видео',
-  },
-} as const;
-
-const renderSubtitleTracks = (
-  options: DOMStringMap,
-  locale: keyof typeof COPY,
-  base: URL,
-): string => {
+const renderSubtitleTracks = (options: DOMStringMap, locale: PlayerLocale, base: URL): string => {
   const files = { ru: options.vttRu, en: options.vttEn, he: options.vttHe };
-  const languages: (keyof typeof COPY)[] =
+  const languages: PlayerLocale[] =
     files.ru && files.en && files.he ? (['ru', 'en', 'he'] as const) : [locale];
   return languages
     .map(
       (language) =>
-        `<track kind="subtitles" srclang="${language}" label="${COPY[language].trackLabel}" src="${new URL(files[language] ?? options.vtt ?? 'block-0a.vtt', base).href}"${language === locale ? ' default' : ''}>`,
+        `<track kind="subtitles" srclang="${language}" label="${playerCopy(language).trackLabel}" src="${new URL(files[language] ?? options.vtt ?? 'block-0a.vtt', base).href}"${language === locale ? ' default' : ''}>`,
     )
     .join('');
 };
@@ -62,19 +38,10 @@ export const createVideoSection = (
 ): PlayerElements => {
   const suffix = data.dataset.id ? `-${data.dataset.id}` : '';
   const options = data.dataset;
-  const english = document.documentElement?.lang.toLowerCase().startsWith('en') ?? false;
-  const hebrew = document.documentElement?.lang === 'he';
-  const locale = hebrew ? 'he' : english ? 'en' : 'ru';
-  const copy = COPY[locale];
-  const chapterLabel = (chapter: Chapter): string =>
-    escapeHtml(
-      hebrew && chapter.step
-        ? `${stepMode ? 'צעד' : 'חלק'} ${chapter.step} · ${chapter.title}`
-        : label(chapter, stepMode),
-    );
-  const aria = escapeHtml(
-    options.aria ?? (hebrew ? copy.lessonHeading : 'Видео к уроку: Markdown, Git и GitLab с нуля'),
-  );
+  const locale = playerLocale();
+  const copy = playerCopy(locale);
+  const chapterLabel = (chapter: Chapter): string => escapeHtml(label(chapter, stepMode));
+  const aria = escapeHtml(options.aria ?? copy.defaultAria);
   const section = document.createElement('section');
   section.className = `card card--wide lesson-video${slot ? ' lesson-video--step' : ''}`;
   section.id = `lesson-video${suffix}`;
@@ -85,7 +52,7 @@ export const createVideoSection = (
     <div class="lesson-video__layout">
       <div class="lesson-video__stage">
         <div class="lesson-video__frame">
-        <video controls preload="metadata" playsinline${options.poster ? ` poster="${new URL(options.poster, base).href}"` : ''} aria-label="${aria}" aria-keyshortcuts="n p c" tabindex="0" dir="${hebrew ? 'rtl' : 'ltr'}">
+        <video controls preload="metadata" playsinline${options.poster ? ` poster="${new URL(options.poster, base).href}"` : ''} aria-label="${aria}" aria-keyshortcuts="n p c" tabindex="0" dir="${locale === 'he' ? 'rtl' : 'ltr'}">
           ${renderSubtitleTracks(options, locale, base)}
         </video>
         </div>

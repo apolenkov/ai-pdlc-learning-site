@@ -17,7 +17,7 @@
 .step-model__body li{max-width:78ch;color:var(--ink)}
 .step-model .example-toolbar h4{margin:0}
 
-/* Four-course-block labels plus the visually secondary optional С3 branch on
+/* Four-course-block labels plus the visually secondary optional S3 branch on
    the guide index. */
 .shell .route-block-title{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .step-result code,.step-why code{white-space:nowrap}
@@ -68,7 +68,7 @@
 
 .terminal-copy .copy-status{grid-column:1/-1}
 
-/* Первый снимок шага открыт и крупный; остальные лежат в раскрываемом блоке. Только десктоп: на телефоне остаётся прежняя раскладка. */
+/* The first capture of a step is open and large; the others are in a disclosure. Desktop only: a phone keeps the previous layout. */
 @media(min-width:761px){
   .step-list>li{max-width:none}
   .step-reference--lead{width:min(100%,1200px,var(--shot-w,100%))}

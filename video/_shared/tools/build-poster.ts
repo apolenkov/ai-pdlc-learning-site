@@ -2,7 +2,7 @@
 // Reel title card and player poster are built from poster.json ({ kicker, title, lead?, sketch?, brand?, filmBrand? }).
 // node tools/build-poster.ts -> compositions/scene-poster.html, filmBrand overrides brand for the reel frame.
 // node tools/build-poster.ts --snapshot -> same reel composition plus player poster snapshots in work/poster/.
-// "brand": false drops the "● Custom Dev" label from the player poster and, if filmBrand is unset, from the reel frame.
+// "brand": false drops the "● AI PDLC Learning" label from the player poster and, if filmBrand is unset, from the reel frame.
 // The card lies as an overlay over the reel start (build-index.ts includes it if compositions/scene-poster.html exists), adds no time:
 // holds for HOLD seconds, then smoothly dissolves into the dark scene.
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, copyFileSync } from 'node:fs';
@@ -72,7 +72,7 @@ const posterHtml = (brand: unknown) => `<template id="scene-poster-template">
         el("p-kicker", ${J(cfg.kicker)}); el("p-rule");
         el("p-title", ${J(cfg.title)});
         ${cfg.lead ? `const lead = el("p-lead", ${J(cfg.lead)}); lead.style.top = "640px";` : ''}
-        ${brand === false ? '' : `const brand = el("p-brand"); brand.innerHTML = "<i></i>Custom Dev";`}
+        ${brand === false ? '' : `const brand = el("p-brand"); brand.innerHTML = "<i></i>AI PDLC Learning";`}
         ${cfg.sketch ? `const sk = el("p-sketch"); sk.innerHTML = ${cfg.sketch === 'route' ? J(ROUTE) : `(window.SKETCHES || {})[${J(cfg.sketch)}] || ""`}; if (!sk.innerHTML) throw new Error(${J(`scene-poster: нет скетча ${cfg.sketch}`)});` : ''}
         /* постер лежит поверх начала ролика намеренно: текст постера помечаем для layout-гейта HyperFrames */
         for (const cls of ["p-kicker", "p-title", "p-lead", "p-brand"]) S.root.querySelectorAll("." + cls).forEach((e) => e.setAttribute("data-layout-allow-overlap", ""));

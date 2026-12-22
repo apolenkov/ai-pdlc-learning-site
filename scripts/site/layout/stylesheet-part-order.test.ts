@@ -3,6 +3,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 
+import { withoutComments } from '../../lib/html-text.ts';
 import { deckStylesheetPart } from './analytics-deck-source.ts';
 import { planLearningSite } from '../build/build-learning-pages.ts';
 import { readPageSource } from '../build/page-parts.ts';
@@ -56,7 +57,7 @@ function leadingImports(css: string): string[] {
 await test('the analytics deck links every part once in cascade order', async () => {
   const html = await readPageSource(join(pages, 'analytics-process-sdd.html'));
   const links: string[] = [];
-  for (const [tag] of html.replaceAll(/<!--[^]*?-->/gu, '').matchAll(/<link\b[^>]*>/giu)) {
+  for (const [tag] of withoutComments(html).matchAll(/<link\b[^>]*>/giu)) {
     const part = deckStylesheetPart(tag);
     if (part) links.push(part);
   }

@@ -167,18 +167,18 @@ export const badge = (number: string): string =>
 const stepItem = (item: MapItem): string => {
   assert.ok(item.audience.trim(), `Course map: empty audience for ${item.code}`);
   const before = item.previous
-    ? `<li><span>${item.needs === null ? 'Продолжение гайда' : 'Перед этим'}</span>${escapeHtml(item.previous)}</li>`
+    ? `<li><span>${item.needs === null ? 'Continue the guide' : 'Before this'}</span>${escapeHtml(item.previous)}</li>`
     : '';
-  const needs = item.needs === null ? '' : `<b>Нужно</b> ${escapeHtml(item.needs)} · `;
+  const needs = item.needs === null ? '' : `<b>You need</b> ${escapeHtml(item.needs)} · `;
   const key = item.extraId ? `guides/${item.film}#${item.extraId}` : `guides/${item.film}`;
   const film =
     item.duration === null || !item.film
       ? ''
-      : `<li data-film="${key}" hidden><span>Ролик</span><a href="${item.film}#lesson-video${item.extraId ? `-${item.extraId}` : ''}">${formatDuration(item.duration)}</a></li>`;
+      : `<li data-film="${key}" hidden><span>Video</span><a href="${item.film}#lesson-video${item.extraId ? `-${item.extraId}` : ''}">${formatDuration(item.duration)}</a></li>`;
   const marker = item.number ? badge(item.number) : '';
   // An extra is an addition to its guide, not a fifth preparation part (hubs-03): it says so above its title.
-  const kind = item.modifier === 'extra' ? '<p class="course-map__kind">Дополнение</p>' : '';
-  return `<li class="course-map__step${item.modifier ? ` course-map__step--${item.modifier}` : ''}" id="map-${escapeHtml(item.code)}" data-route-id="${escapeHtml(item.routeId)}">${marker}<div class="course-map__body">${kind}<h4><a href="${item.href}">${escapeHtml(item.title).replaceAll('\u2011', '\u2011<wbr>')}</a></h4><ul class="course-map__facts">${film}<li><span>Что получите</span>${escapeHtml(item.gain)}</li>${before}<li>${needs}<b>Для кого</b> ${escapeHtml(item.audience)}</li></ul></div></li>`;
+  const kind = item.modifier === 'extra' ? '<p class="course-map__kind">Additional guide</p>' : '';
+  return `<li class="course-map__step${item.modifier ? ` course-map__step--${item.modifier}` : ''}" id="map-${escapeHtml(item.code)}" data-route-id="${escapeHtml(item.routeId)}">${marker}<div class="course-map__body">${kind}<h4><a href="${item.href}">${escapeHtml(item.title).replaceAll('\u2011', '\u2011<wbr>')}</a></h4><ul class="course-map__facts">${film}<li><span>What you will learn</span>${escapeHtml(item.gain)}</li>${before}<li>${needs}<b>Who this is for</b> ${escapeHtml(item.audience)}</li></ul></div></li>`;
 };
 
 /** The map names a film only where the player is embedded: addGuideVideo reveals the line of its page with the mp4 for the hover preview, so a build without the mp4 keeps it hidden. */
@@ -199,7 +199,7 @@ export const renderCourseMap = async (
   const stepOf = (id: string) => route.find((step) => step.id === id)!;
   const before = (id: string): string | null => {
     if (id === 'i1')
-      return 'подготовка «Markdown, Git и GitLab»; SDD и мета‑репозиторий — по желанию';
+      return 'preparation: “Markdown, Git, and GitLab”; SDD and the meta-repository are optional';
     const index = entries.findIndex((entry) => entry.id === id);
     const branch = names.branches.find((entry) => entry.id === id);
     const prevId = branch?.of ?? entries[index - 1]?.id;
@@ -250,7 +250,7 @@ export const renderCourseMap = async (
         const nested: string[] = [];
         for (const branch of branches) nested.push(await guideItem(branch.id, 'branch'));
         items.push(
-          `<li class="course-map__branches"><p class="course-map__branch-note">Ветви шага ${stepOf(branches[0]!.id).branchOf} после шага ${stepOf(entry.id).number}: выберите вход по ситуации: «новый продукт», «действующий продукт» или оба.</p><ol class="course-map__list course-map__list--branches" role="list">${nested.join('')}</ol></li>`,
+          `<li class="course-map__branches"><p class="course-map__branch-note">Step ${stepOf(branches[0]!.id).branchOf} branches after Step ${stepOf(entry.id).number}. Choose the path that fits: “new product,” “existing product,” or both.</p><ol class="course-map__list course-map__list--branches" role="list">${nested.join('')}</ol></li>`,
         );
       }
     }
@@ -260,9 +260,11 @@ export const renderCourseMap = async (
   }
   const lead =
     courseId === 'intent'
-      ? 'После «Markdown, Git и GitLab» можно перейти к шагу 1. За четыре шага вы опишете проблему, эффект и границы, составите план и передадите его на проверку и одобрение.'
-      : 'Подготовка: 4 гайда и дополнение о фабрике. Шаги 1–7, ветви 6а/6б.';
-  return `${MAP_START}\n<section class="course-map" id="course-map" aria-labelledby="course-map-title"><h2 id="course-map-title">Карта курса</h2><p class="course-map__lead">${lead}</p>${blocks.join('')}</section>\n${MAP_END}`;
+      ? 'After “Markdown, Git, and GitLab”, you can go to step 1. In four steps, you will describe the problem, the effect, and the boundaries, draw up a plan, and submit it for review and approval.'
+      : 'Preparation: 4 guides and an optional guide on the factory. Steps 1–7, with paths 6a and 6b.';
+  return `${MAP_START}
+<section class="course-map" id="course-map" aria-labelledby="course-map-title"><h2 id="course-map-title">Course map</h2><p class="course-map__lead">${lead}</p>${blocks.join('')}</section>
+${MAP_END}`;
 };
 
 const hasStringFields = (value: unknown, fields: readonly string[]): boolean =>

@@ -59,7 +59,7 @@
           row.innerHTML = `<div class="tn">${r.n}</div>`;
           tree.el.appendChild(row);
           if (k) { hide(row); Kit.popIn(S, row, r.at); }
-          read(r.n.replace(/<[^>]*>/g, "").replace(/[├└│─]/g, " "), r.at, DUR);
+          read(row.querySelector(".tn").textContent.replace(/[├└│─]/g, " "), r.at, DUR);
           rows.push(row);
         });
         tree.show(T[0].at);

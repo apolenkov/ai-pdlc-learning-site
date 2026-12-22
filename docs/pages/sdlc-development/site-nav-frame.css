@@ -1,6 +1,6 @@
 @layer shell {
 :root {
-  color-scheme: light; /* только светлая тема: см. DESIGN.md */
+  color-scheme: light; /* light theme only: see DESIGN.md */
   --course-space-1: 4px;
   --course-space-2: 8px;
   --course-space-3: 12px;

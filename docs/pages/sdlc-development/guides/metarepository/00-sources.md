@@ -1,16 +1,16 @@
-## Где находится источник истины {#sources}
+## Where the source of truth lives {#sources}
 
-| Сведения | Основное место | Что хранит метарепозиторий |
+| Details | Primary location | What the metarepository stores |
 | --- | --- | --- |
-| Запрос, приоритет, статус | Jira или действующий трекер | Ссылку, идентификатор и уточнённый контекст |
-| Принятые требования | Store <code class="meta-token">product-specs</code>: `openspec/specs` в коммите | Ссылку на store и коммит требований; текст не дублируется |
-| Исходники, тесты, CI, MR | Репозитории кода <code class="meta-token">web</code> и <code class="meta-token">api</code>, у каждого свои | Ссылки, ветки и SHA каждого сервиса |
-| Существенное решение | ADR у владельца решения | Общий ADR или ссылку на продуктовый |
-| Результат проверки и выпуска | CI, MR и система выпуска каждого сервиса | Краткий вывод, ревизию каждого репозитория и ссылки |
+| Request, priority, status | Jira or the current tracker | Link, identifier, and clarified context |
+| Accepted requirements | Store <code class="meta-token">product-specs</code>: `openspec/specs` in the commit | Link to the Store and requirements commit; do not duplicate the text |
+| Source code, tests, CI, and MR | Code repositories <code class="meta-token">web</code> and <code class="meta-token">api</code>, each with its own | Links, branches, and SHA values for each service |
+| Significant decision | ADR owned by the decision maker | Shared ADR or link to the product ADR |
+| Verification and release outcome | CI, MR, and release system for each service | Concise conclusion, revision for each repository, and links |
 
-Если у продукта уже есть свой метарепозиторий или store, требования и история решений остаются там; в новом достаточно указателя на источник и его владельца. Действующая спецификация остаётся в store. Если в метарепозитории уже есть `openspec/`, сам метарепозиторий можно сделать store командой `openspec store register <путь> --yes`, где `<путь>` — корень метарепозитория; команда создаёт файл `.openspec-store/store.yaml`, его нужно закоммитить. Временная выдержка указывает источник, ревизию и назначение и не становится второй канонической версией.
+If the product already has a metarepository or Store, keep requirements and decision history there. A new repository needs only a pointer to the source and its owner. The active specification remains in the Store. If the metarepository already has `openspec/`, you can make the metarepository itself a Store with `openspec store register <путь> --yes`, where `<путь>` is the metarepository root. The command creates the file `.openspec-store/store.yaml`, which must be committed. This short extract points to the source, revision, and purpose. It does not become a second canonical version.
 
-## Минимальная структура {#structure}
+## Minimal structure {#structure}
 
 ```text
 meta-repo/                     # контекст, правила и ссылки
@@ -39,20 +39,20 @@ api/                           # репозиторий кода
 └── …
 ```
 
-Это плоская схема одного продукта; у каждого репозитория кода свои адрес, ветки, тесты, CI и SHA. `products/<p>/` — только контекст и ссылки; store там не создаём: `openspec store setup` внутри другого Git-репозитория не работает, а store продукта — отдельный репозиторий `<продукт>-specs`. `product.yaml` и `services.lock.yaml` — договорённость курса: поля и правила обновления описываются явно. Связь между репозиториями — через ссылки, указатели и обычные Git-действия; OpenSpec не переносит и не копирует папки между репозиториями.
+This is a flat layout for one product. Each code repository has its own address, branches, tests, CI, and SHA. `products/<p>/` holds context and links only. Do not create a Store there: `openspec store setup` does not work inside another Git repository. The product Store is a separate repository, `<продукт>-specs`. `product.yaml` and `services.lock.yaml` are a course convention: document their fields and update rules explicitly. Repositories are linked through pointers, references, and standard Git operations. OpenSpec does not move or copy directories between repositories.
 
-## README.md, AGENTS.md и CONTEXT.md {#readme-agents}
+## README.md, AGENTS.md, and CONTEXT.md {#readme-agents}
 
-- **`README.md` — куда идти и как начать задачу.** Продукт, владелец контекста, ссылки на трекер, store и репозитории кода, первый шаг.
-- **`AGENTS.md` — порядок работы и границы контекста.** Доступные каталоги, команды проверок, сетевые обращения, права записи и какие инструкции читать в репозиториях кода.
-- **`CONTEXT.md` — границы продукта и словарь.** Что входит в продукт и как понимать его термины; читается на первом шаге.
+- **`README.md` — where to go and how to start a task.** Product, context owner, links to the tracker, Store, and code repositories, and the first step.
+- **`AGENTS.md` — working order and context boundaries.** Available directories, check commands, network access, write permissions, and which instructions to read in code repositories.
+- **`CONTEXT.md` — product boundaries and vocabulary.** What the product includes and how to interpret its terminology. Read this in step 1.
 
-`AGENTS.md` объясняет правила, но не служит границей безопасности: ограничения задают права файловой системы, настройки исполнителя, сетевые доступы и права токенов. Доступ к каталогу репозитория кода не означает разрешения на `push`, слияние или выпуск.
+`AGENTS.md` describes working rules but is not a security boundary. Restrictions come from filesystem permissions, executor settings, network access, and token permissions. Access to a code repository directory does not grant permission to `push`, merge, or release.
 
-## Кто готовит точку входа {#setup}
+## Who prepares the entry point {#setup}
 
-1. **Границы — в README и карточке.** Владелец контекста, ссылки на трекер, store и репозитории кода. По ID задачи понятно, с каким продуктом и сервисами работать.
-2. **Store — в репозиториях кода и на машинах.** Создать или подключить <code class="meta-token">product-specs</code> по шагам раздела [«Store: конфигурация и подключение»](#store), указать его в `openspec/config.yaml` и зарегистрировать на каждой машине.
-3. **Исходное состояние — в карточке.** Адреса <code class="meta-token">web</code> и <code class="meta-token">api</code> и полный SHA проверенного коммита каждого: `main` — изменяющийся указатель, нужен конкретный коммит, у каждого репозитория свой.
-4. **Правила — в AGENTS и настройках.** Каталоги, проверки, сеть и права записи согласованы; правила в файле не заменяют права среды.
-5. **Одна задача — с командой продукта.** Путь от запроса до MR и доказательств приёмки по каждому репозиторию; структуру расширять заранее не нужно.
+1. **Boundaries belong in the README and task record.** The context owner and links to the tracker, Store, and code repositories. The task ID identifies the product and services involved.
+2. **Connect Store to the code repositories and workstations.** Create or connect <code class="meta-token">product-specs</code> using the steps in [“Store setup and connection”](#store), point to it in `openspec/config.yaml` and register it on each machine.
+3. **Record the starting state in the task.** Addresses <code class="meta-token">web</code> and <code class="meta-token">api</code> and the full SHA of the verified commit for each repository: `main` is a moving pointer. Record a specific commit. Each repository has its own.
+4. **Keep rules in AGENTS and settings.** Agree on directories, checks, network access, and write permissions. A rules file does not replace environment permissions.
+5. **One task at a time with the product team.** The path from request to MR and acceptance evidence for each repository; no need to expand the structure in advance.

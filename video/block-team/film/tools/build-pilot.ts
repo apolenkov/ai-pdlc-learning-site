@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// TASK-685: reproducible pilot entry point including BOTH scene 05 and overlay t5.
+// Reproducible pilot entry point including BOTH scene 05 and overlay t5.
 // node tools/build-pilot.ts [--out-dir <absolute-or-relative-dir>]
 // The canonical root helper --only 5 intentionally excludes titles; never use it for this pilot.
 declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {

@@ -1,5 +1,8 @@
+import '../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { withoutTags } from '../lib/html-text.ts';
 import { loadGuides, renderGuide } from './learner-guide-test-support.ts';
 import { steps as setup } from '../../docs/pages/sdlc-development/guides/content/stage-4-team-step-setup.ts';
 import { steps as repositories } from '../../docs/pages/sdlc-development/guides/content/stage-4-team-step-repositories.ts';
@@ -113,7 +116,7 @@ await test('archive stages new files and updates main after Merge before compari
     'git rev-parse main refs/remotes/origin/main',
   ]);
   assert.match(
-    archiveActions.replace(/<[^>]*>/gu, ''),
+    withoutTags(archiveActions),
     /Обычный git diff новые untracked-файлы не показывает/u,
   );
   assert.match(archiveActions, /HEAD остаётся на ветке архива/u);

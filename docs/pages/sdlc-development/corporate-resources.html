@@ -1,35 +1,35 @@
 <!doctype html>
-<html lang="ru" data-atmos data-section="help">
+<html lang="en" data-atmos data-section="help">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Корпоративные ресурсы, доступы и официальные внешние источники курса AI PDLC Learning.">
+  <meta name="description" content="Company systems, access information, and official external resources for the AI PDLC Learning course.">
   <meta name="theme-color" content="#f4f1e8">
-  <title>Ресурсы · AI PDLC Learning</title>
+  <title>Resources · AI PDLC Learning</title>
   <link rel="stylesheet" data-site-nav-styles href="./site-nav.css">
   <link rel="stylesheet" href="./help-reference.css">
   <link rel="stylesheet" href="./corporate-resources.css">
   <link rel="stylesheet" data-atmos-styles href="./atmosphere.css">
 </head>
 <body class="reference-page resources-page">
-  <a class="skip-link" href="#main-content">К содержанию</a>
-  <nav class="site-topbar" data-global-nav data-expanded="false" onkeydown="if(event.key==='Escape'&&this.getAttribute('data-expanded')==='true'){this.setAttribute('data-expanded','false');document.documentElement.style.removeProperty('--site-nav-reserve');var more=this.querySelector('.site-nav-more');if(more){more.setAttribute('aria-expanded','false');more.focus()}}" aria-label="Основная навигация PDLC"><div class="site-topbar__identity"><a class="site-home" data-global-home data-home-link data-nav-item="home" href="__COURSE_ROOT__#sdlc">Карта PDLC</a><a class="site-global-link" data-nav-item="help" href="__COURSE_ROOT__#help" aria-current="location">Справка</a><button class="site-nav-more" type="button" aria-expanded="false" onclick="var nav=this.closest('nav');var open=nav.getAttribute('data-expanded')!=='true';nav.setAttribute('data-expanded',open);this.setAttribute('aria-expanded',open);var root=document.documentElement.style;if(open){root.setProperty('--site-nav-reserve',nav.getBoundingClientRect().height+2*(parseFloat(getComputedStyle(nav).top)||0)+'px')}else{root.removeProperty('--site-nav-reserve')}">Ещё</button></div><div class="site-page-actions"><a class="site-catalog-return" data-catalog-return href="__COURSE_ROOT__#sdlc"><span aria-hidden="true">←</span><span>К карте PDLC</span></a></div></nav>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav class="site-topbar" data-global-nav data-expanded="false" onkeydown="if(event.key==='Escape'&&this.getAttribute('data-expanded')==='true'){this.setAttribute('data-expanded','false');document.documentElement.style.removeProperty('--site-nav-reserve');var more=this.querySelector('.site-nav-more');if(more){more.setAttribute('aria-expanded','false');more.focus()}}" aria-label="Main PDLC navigation"><div class="site-topbar__identity"><a class="site-home" data-global-home data-home-link data-nav-item="home" href="__COURSE_ROOT__#sdlc">PDLC Map</a><a class="site-global-link" data-nav-item="help" href="__COURSE_ROOT__#help" aria-current="location">Reference</a><button class="site-nav-more" type="button" aria-expanded="false" onclick="var nav=this.closest('nav');var open=nav.getAttribute('data-expanded')!=='true';nav.setAttribute('data-expanded',open);this.setAttribute('aria-expanded',open);var root=document.documentElement.style;if(open){root.setProperty('--site-nav-reserve',nav.getBoundingClientRect().height+2*(parseFloat(getComputedStyle(nav).top)||0)+'px')}else{root.removeProperty('--site-nav-reserve')}">More</button></div><div class="site-page-actions"><a class="site-catalog-return" data-catalog-return href="__COURSE_ROOT__#sdlc"><span aria-hidden="true">←</span><span>Back to the PDLC map</span></a></div></nav>
   <main id="main-content" class="reference-shell" tabindex="-1">
     <header class="reference-intro">
-      <p class="reference-kicker">Справка · рабочие источники</p>
-      <h1>Ресурсы</h1>
-      <p>Корпоративные системы и постоянные официальные источники, к которым обращаются в учебном маршруте и работе.</p>
+      <p class="reference-kicker">Reference · workplace resources</p>
+      <h1>Resources</h1>
+      <p>Company systems and official resources used in the learning path and at work.</p>
     </header>
 
-    <nav class="resource-index" aria-label="Быстрые переходы к ресурсам">
-      <a href="#jira">Jira</a><a href="#git">GitLab</a><a href="#confluence">Confluence</a><a href="#ai">Корпоративный ИИ</a><a href="#tools">Инструменты и установка</a><a href="#installation-request">Заявка на установку ПО</a><a href="#external-resources">Внешние источники</a>
+    <nav class="resource-index" aria-label="Quick links to resources">
+      <a href="#jira">Jira</a><a href="#git">GitLab</a><a href="#confluence">Confluence</a><a href="#ai">Company AI</a><a href="#tools">Tools and installation</a><a href="#installation-request">Software installation request</a><a href="#external-resources">External resources</a>
     </nav>
 
     <section id="corporate-resources" class="resource-section" aria-labelledby="corporate-resources-title">
       <header class="resource-section__header">
-        <p class="reference-kicker">Доступ внутри компании</p>
-        <h2 id="corporate-resources-title">Корпоративные ресурсы</h2>
-        <p>Для каждой системы указано, где взять адрес, как получить доступ, обходной путь и простая проверка готовности. Комплект инструментов и доступов для каждого шага — в таблице ниже; гайд «Что такое SDD и OpenSpec» читается в браузере, без Jira, Git и OpenSpec CLI.</p>
+        <p class="reference-kicker">Internal access</p>
+        <h2 id="corporate-resources-title">Company resources</h2>
+        <p>For each system, this page explains where to find its address, how to get access, what to do if access is unavailable, and how to check readiness. The tools and access needed at each step appear in the table below. The “What Are SDD and OpenSpec?” guide can be read in a browser without Jira, Git, or the OpenSpec CLI.</p>
       </header>
       <div class="resource-list">
 <!-- page-part: 01-corporate-cards.html -->
@@ -54,7 +54,7 @@
           const text = source.textContent || '';
           try {
             await navigator.clipboard.writeText(text);
-            status.textContent = 'Текст заявки скопирован.';
+            status.textContent = 'Request text copied.';
           } catch {
             const selection = window.getSelection();
             if (selection) {
@@ -65,7 +65,7 @@
             }
             source.focus();
             source.scrollIntoView({ block: 'nearest' });
-            status.textContent = 'Не удалось скопировать автоматически. Текст выделен — нажмите Ctrl/Cmd+C.';
+            status.textContent = 'Automatic copying failed. The text is selected: press Ctrl/Cmd+C.';
           }
         });
       });

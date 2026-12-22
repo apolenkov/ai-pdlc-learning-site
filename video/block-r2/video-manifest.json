@@ -1,17 +1,17 @@
 {
   "file": "block-r2-720p.mp4",
-  "sha256": "751609204433b7744a0829360b01cfe4cf8980cd9b6fd14f8d40491f3997b5d2",
-  "size": 7493599,
-  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/751609204433-block-r2-720p.mp4",
-  "version": "751609204433",
+  "sha256": "c28a14e9649bbb4599f39679d9749c25cad381a4d65a97670094eb9c6b54a16a",
+  "size": 7483883,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/c28a14e9649b-block-r2-720p.mp4",
+  "version": "c28a14e9649b",
   "audio": "voice-only",
   "localized": {
     "en": {
       "video": {
-        "file": "fd5c023fc775-block-r2.deepgram.en.mp4",
-        "sha256": "fd5c023fc775c9e57207d0fe6129080397307fc1fecbc6cbe8a11cd5d6c993a6",
-        "size": 7303095,
-        "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/fd5c023fc775-block-r2.deepgram.en.mp4",
+        "file": "f10b3a5a10db-block-r2.deepgram.en.mp4",
+        "sha256": "f10b3a5a10db0f291c1ac19cc2d19e17a52219aa0a3f90e60be4d7c58ba1055c",
+        "size": 7293386,
+        "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/f10b3a5a10db-block-r2.deepgram.en.mp4",
         "audio": "voice-only"
       },
       "captions": {
@@ -28,5 +28,5 @@
     "lost": "утерян до сдачи Mac 25.11.2026: файла нет ни на Диске, ни локально; пин сохранён"
   },
   "duration": 284.5,
-  "note": "TASK-686: переозвучен только блок 6 — архитектор пишет design.md (ADR), расхождение с решением 16.10 устранено; речь остальных блоков и их active MP3 сохранены побайтно (новый вход выровнен по громкости до −19 LUFS штатным vo-levels --apply, разброс сцен 0,0 дБ). Полный перерендер hyperframes@0.8.172 и авторская голова фильма 0,1 с: строгая проверка позиций не допускает lag 0 (метод team/p4 TASK-685); заставки t1–t7 видны с первого кадра (STATIC-правка build-titles), пустых/тёмных кадров нет. Звук только голос: AAC-LC 48 кГц моно 128k копией, I −16,2 LUFS, TP −2,2 dBTP, LRA 2,9 LU; 720p и мастер 1080p собраны из одной voice-only сборки. Эталон раньше кандидата: независимый native-only two-pass reference из нового raw. QC 20/20 PASS (P3–P10, P9), position 11/11 EXACT PASS, ASR PASS; скан Y_max 720p: 8535 кадров, кадров <60 — 0. Файлы локальные; загрузка в Registry и readback — за координатором выпуска (URL вычислены по версии и до загрузки могут не существовать)"
+  "note": "Переозвучен только блок 6 — архитектор пишет design.md (ADR), расхождение с решением 16.10 устранено; речь остальных блоков и их active MP3 сохранены побайтно (новый вход выровнен по громкости до −19 LUFS штатным vo-levels --apply, разброс сцен 0,0 дБ). Полный перерендер hyperframes@0.8.172 и авторская голова фильма 0,1 с: строгая проверка позиций не допускает lag 0 (метод block-team и block-p4); заставки t1–t7 видны с первого кадра (STATIC-правка build-titles), пустых/тёмных кадров нет. Звук только голос: AAC-LC 48 кГц моно 128k копией, I −16,2 LUFS, TP −2,2 dBTP, LRA 2,9 LU; 720p и мастер 1080p собраны из одной voice-only сборки. Эталон раньше кандидата: независимый native-only two-pass reference из нового raw. QC 20/20 PASS (P3–P10, P9), position 11/11 EXACT PASS, ASR PASS; скан Y_max 720p: 8535 кадров, кадров <60 — 0. Файлы локальные; загрузка в Registry и readback — за координатором выпуска (URL вычислены по версии и до загрузки могут не существовать)"
 }

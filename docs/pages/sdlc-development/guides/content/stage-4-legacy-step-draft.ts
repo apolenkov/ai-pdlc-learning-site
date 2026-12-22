@@ -2,24 +2,24 @@ import type { LearnerStep } from '../../../../../scripts/learner-guide-types.ts'
 
 export const steps: LearnerStep[] = [
   {
-    title: 'Поручите модели черновик baseline-current-state',
-    why: 'Модель собирает проверяемые требования из источников. Она перечисляет расхождения, но решение остаётся за вами: иначе черновик незаметно смешает текущий продукт и\u00a0желаемые доработки.',
+    title: 'Have the model draft baseline-current-state',
+    why: 'The model compiles verifiable requirements from the sources. It lists the discrepancies, but the decision stays with you: otherwise the draft will quietly mix the current product with the desired improvements.',
     actions: [
-      'Откройте Kilo в\u00a0вашей копии базы. Передайте модели два текста документов и\u00a0наблюдения; отправьте запрос из блока ниже.',
-      'Проверьте, что созданы только файлы <code>openspec/changes/baseline-current-state/</code>: <code>proposal.md</code>, <code>tasks.md</code> и <code>specs/&lt;компонент&gt;/spec.md</code>. В\u00a0разнице требований нужны разделы <code>## ADDED Requirements</code> и\u00a0сценарии <code>#### Scenario:</code> с <code>WHEN</code> и <code>THEN</code>.',
-      'Убедитесь, что расхождения и\u00a0ссылки на источники записаны в <code>proposal.md</code>; модель не выбрала решения за вас и\u00a0не внесла будущие доработки в\u00a0текущее состояние.',
+      'Open Kilo in your copy of the base. Give the model the texts of the two documents and the observations; send the prompt from the block below.',
+      'Check that the only files created are <code>openspec/changes/baseline-current-state/</code>: <code>proposal.md</code>, <code>tasks.md</code> and <code>specs/&lt;компонент&gt;/spec.md</code>. The requirements delta must include the sections <code>## ADDED Requirements</code> and scenarios <code>#### Scenario:</code> with <code>WHEN</code> and <code>THEN</code>.',
+      'Make sure the discrepancies and source references are recorded in <code>proposal.md</code>; the model did not make decisions for you or add future enhancements to the current state.',
     ],
     example: {
-      label: 'Черновик текущего состояния · запрос модели',
+      label: 'Current state draft · model prompt',
       i18nPre: 'prompt',
       content:
-        'Прочитай AGENTS.md и README.md выданной базы. Используй только переданные тексты ТЗ 2021 и страницы Confluence из docs/legacy/ и наблюдения аналитика observed-2026.md.\nСоздай первое изменение openspec/changes/baseline-current-state/ с proposal.md, tasks.md и ADDED-требованиями по компонентам payment-calculation, input-validation, calculator-screen. Не меняй openspec/specs/, документы-источники и код.\nОпиши только текущее состояние, включая известные дефекты. На каждое требование и сценарий укажи источник. Сценарии оформляй #### Scenario: и - **WHEN** / - **THEN**. Не придумывай проверки, которых нет в источниках.\nВ proposal.md выпиши все найденные расхождения в таблицу ТЗ / Confluence / наблюдения / решение (пока пустое) и открытые вопросы. Не решай расхождения самостоятельно; перечисли варианты и запроси решение человека.\nВ tasks.md составь план сверки каждого сценария с наблюдениями аналитика; задачи оставь открытыми. Реализации нет. Никаких новых ограничений, исправлений дефектов и одобрения людей.',
+        "Read AGENTS.md and README.md in the provided repository. Use only the supplied texts of the 2021 specification and the Confluence page in docs/legacy/, along with the analyst's observations in observed-2026.md.\nCreate the first change in openspec/changes/baseline-current-state/ with proposal.md, tasks.md, and ADDED requirements for the payment-calculation, input-validation, and calculator-screen components. Do not change openspec/specs/, source documents, or code.\nDescribe only the current state, including known defects. Cite a source for every requirement and scenario. Format scenarios as #### Scenario: and - **WHEN** / - **THEN**. Do not invent checks that are absent from the sources.\nIn proposal.md, list every discrepancy you find in a table with columns Specification / Confluence / observations / decision (leave blank for now), followed by open questions. Do not resolve discrepancies yourself; list the options and ask a person to decide.\nIn tasks.md, plan a check of each scenario against the analyst's observations and leave the tasks open. Do not implement anything. Do not add constraints, fix defects, or approve anything on behalf of people.",
     },
     links: [],
     result:
-      'В\u00a0папке изменения есть черновики требований, таблица расхождений и\u00a0открытый план сверки. Главная спецификация пока пустая.',
+      'The change folder contains draft requirements, a discrepancy table, and an open reconciliation plan. The main spec is still empty.',
     trouble:
-      'Если модель сразу разрешила расхождения или исправила известный дефект, верните её к\u00a0исходникам. В\u00a0этой задаче нужно записать текущее состояние и\u00a0вопросы; исправление старого результата относится к\u00a0замыслу 1, минимум суммы — к\u00a0замыслу 2.',
+      'If the model resolved discrepancies right away or fixed a known defect, steer it back to the sources. This task is to record the current state and questions; fixing the previous result belongs to Intent 1, the minimum amount to Intent 2.',
     advanced: null,
     nextUse: { href: '#step-05' },
   },

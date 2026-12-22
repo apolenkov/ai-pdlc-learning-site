@@ -3,24 +3,30 @@ import routeSteps from '../guides/route-steps.json' with { type: 'json' };
 import { groupIcon } from './gears.ts';
 import { renderSymbol } from './symbol.ts';
 import { courseMapHref, fallbackStep, resumeStep, startStep } from './intent.ts';
-import { GROUP_WORDS, asGroup, routeState, type Group, type RouteStep } from './model.ts';
-import { doneStages, readProgress, safeStorage } from './progress.ts';
 import {
-  englishRoute,
-  routeCheckedLabel,
-  routeGroup,
-  routeLabelFor,
-  routeMinutes,
-  routeNumber,
-  routeSpokenLabel,
-  routeText,
-} from './locale.ts';
+  GROUP_WORDS,
+  asGroup,
+  minutes,
+  routeLabel,
+  routeState,
+  type Group,
+  type RouteStep,
+} from './model.ts';
+import { doneStages, readProgress, safeStorage } from './progress.ts';
 
 type State = ReturnType<typeof routeState>;
 const GROUPS: Group[] = ['prep', 'practice', 'after', 'check'];
-const attr = (text: string): string => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+/** Labels are plain text: escaped the same way inside an attribute and between tags. */
+const attr = (text: string): string =>
+  text
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
 
-const checkedLabel = routeCheckedLabel();
+/** What a screen reader hears after the name of a step. */
+const SPOKEN = { passed: ' — passed', current: ' — you are here', ahead: '' } as const;
+const CHECKED = ' — self-check complete';
 const chevron = (offset: number): string =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="${offset < 0 ? 'm14 6-6 6 6 6' : 'm10 6 6 6-6 6'}"/></svg>`;
 
@@ -31,7 +37,7 @@ const renderArrow = (
   label: string,
 ): string =>
   step
-    ? `<a class="${cls}" href="${step.href}" aria-label="${label}: ${attr(routeLabelFor(step))}">${chevron(offset)}</a>`
+    ? `<a class="${cls}" href="${step.href}" aria-label="${label}: ${attr(routeLabel(step))}">${chevron(offset)}</a>`
     : `<span class="${cls}" role="link" aria-disabled="true" aria-label="${label}">${chevron(offset)}</span>`;
 
 // 6a/6b are alternatives, not a sequence: an arrow out of a branch leaves the
@@ -44,8 +50,8 @@ const neighbor = (steps: RouteStep[], index: number, offset: -1 | 1): RouteStep 
 
 const renderCompact = (steps: RouteStep[], current: RouteStep, checked: boolean): string => {
   const index = steps.indexOf(current);
-  const label = routeLabelFor(current);
-  return `<a class="course-route__current" href="${current.href}" title="${attr(label)}"${checked ? ` aria-label="${attr(label)} — ${checkedLabel}"` : ''}>${renderSymbol(current, checked)}<span>${label}</span></a>${renderArrow('course-route__arrow', neighbor(steps, index, -1), -1, routeText('Назад'))}${renderArrow('course-route__arrow', neighbor(steps, index, 1), 1, routeText('Вперёд'))}`;
+  const label = routeLabel(current);
+  return `<a class="course-route__current" href="${current.href}" title="${attr(label)}"${checked ? ` aria-label="${attr(label)}${CHECKED}"` : ''}>${renderSymbol(current, checked)}<span>${attr(label)}</span></a>${renderArrow('course-route__arrow', neighbor(steps, index, -1), -1, 'Back')}${renderArrow('course-route__arrow', neighbor(steps, index, 1), 1, 'Next')}`;
 };
 
 // The desktop strip carries the same prev/next step arrows at its edges as the compact row.
@@ -54,7 +60,7 @@ const renderEdge = (steps: RouteStep[], position: RouteStep | undefined, offset:
     `course-route__edge course-route__edge--${offset < 0 ? 'prev' : 'next'}`,
     position ? neighbor(steps, steps.indexOf(position), offset) : undefined,
     offset,
-    routeText(offset < 0 ? 'Назад' : 'Вперёд'),
+    offset < 0 ? 'Back' : 'Next',
   );
 
 export const renderStrip = (steps: RouteStep[], state: State, currentId: string | null): string => {
@@ -72,19 +78,16 @@ export const renderStrip = (steps: RouteStep[], state: State, currentId: string 
             ? `1–${members.length}`
             : '1'
           : nums.length > 1
-            ? `${routeNumber(nums[0]!)}–${routeNumber(nums.at(-1)!)}`
-            : nums[0] && routeNumber(nums[0]);
+            ? `${nums[0]}–${nums.at(-1)}`
+            : nums[0];
       const items = members
         .map((step) => {
           const at = steps.indexOf(step);
           const mark = state.states[step.id] ?? 'ahead';
           const checked = state.done.has(step.id);
-          const spoken = [routeSpokenLabel(mark), checked ? checkedLabel : '']
-            .filter(Boolean)
-            .map((label) => ` — ${label}`)
-            .join('');
-          const groupName = routeGroup(GROUP_WORDS[step.group]);
-          const label = routeLabelFor(step).replace(
+          const spoken = SPOKEN[mark] + (checked ? CHECKED : '');
+          const groupName = GROUP_WORDS[step.group];
+          const label = routeLabel(step).replace(
             new RegExp(`^${groupName}[\\s\\u00a0]*·[\\s\\u00a0]*`, 'u'),
             '',
           );
@@ -94,29 +97,27 @@ export const renderStrip = (steps: RouteStep[], state: State, currentId: string 
           return `<li data-route-id="${step.id}" class="course-route__step is-${mark}${step.branchOf ? ' is-branch' : ''}${mark === 'ahead' && current && at < steps.indexOf(current) ? ' is-traversed' : ''}" style="--i:${at}"><a class="course-route__dot" href="${step.href}" data-title="${attr(title)}" title="${attr(title)}${spoken}" aria-label="${attr(title)}${spoken}"${mark === 'current' ? ' aria-current="step"' : ''}>${renderSymbol(step, checked)}<span class="course-route__sr">${attr(title)}${spoken}</span></a></li>`;
         })
         .join('');
-      return `<li class="course-route__group course-route__group--${group}${state.group === group ? ' is-now' : ''}"><a class="course-route__word" href="${mapHref}" title="${attr(routeGroup(GROUP_WORDS[group]))} — ${englishRoute() ? 'course map' : 'карта курса'}">${groupIcon(group)}<span class="course-route__group-name">${routeGroup(GROUP_WORDS[group])}</span><span class="course-route__range" aria-hidden="true">${range ?? ''}</span></a><ol class="course-route__steps">${items}</ol></li>`;
+      return `<li class="course-route__group course-route__group--${group}${state.group === group ? ' is-now' : ''}"><a class="course-route__word" href="${mapHref}" title="${attr(GROUP_WORDS[group])} — course map">${groupIcon(group)}<span class="course-route__group-name">${GROUP_WORDS[group]}</span><span class="course-route__range" aria-hidden="true">${range ?? ''}</span></a><ol class="course-route__steps">${items}</ol></li>`;
     })
     .join('');
   // On the map: continue from the first unpassed step; the intent map starts at i1.
   const firstStep = startStep(steps);
   const next = current ? undefined : resumeStep(steps, state.states);
-  const go = next
-    ? `${englishRoute() ? 'Continue:' : 'Продолжить:'} ${routeLabelFor(next)}`
-    : `${englishRoute() ? 'Start:' : 'Начните:'} ${routeLabelFor(firstStep)}`;
+  const go = next ? `Continue: ${attr(routeLabel(next))}` : `Start: ${attr(routeLabel(firstStep))}`;
   const target = next ?? firstStep;
   // Intent has no films of its own yet (manifest durations, as in analysis): a prep-only sum misleads, so the minutes stay hidden until the first intent manifest lands.
   const isIntentView = steps.some((step) => step.course === 'intent');
   const hasIntentFilms = steps.some((step) => step.course === 'intent' && step.seconds != null);
   const showMinutes = !isIntentView || hasIntentFilms;
-  const split = `<span class="course-route__passed">${englishRoute() ? 'completed' : 'пройдено'} ${routeMinutes(state.passedSeconds)} · </span>${englishRoute() ? 'remaining' : 'осталось'} ${routeMinutes(state.leftSeconds)} ${englishRoute() ? 'videos' : 'роликов'}`;
+  const split = `<span class="course-route__passed">completed ${minutes(state.passedSeconds)} · </span>remaining ${minutes(state.leftSeconds)} videos`;
   const minutesSuffix = (text: string): string => (showMinutes ? `<span>${text}</span>` : '');
   const status = current
-    ? `<strong title="${attr(routeLabelFor(current))}">${current.number ? `<span class="course-route__status-group">${routeGroup(GROUP_WORDS[current.group])} · </span>` : ''}${routeLabelFor(current)}</strong>${minutesSuffix(split)}`
+    ? `<strong title="${attr(routeLabel(current))}">${current.number ? `<span class="course-route__status-group">${GROUP_WORDS[current.group]} · </span>` : ''}${attr(routeLabel(current))}</strong>${minutesSuffix(split)}`
     : state.passedSeconds
       ? `<strong><a href="${target.href}">${go}</a></strong>${minutesSuffix(split)}`
-      : `<strong><a href="${target.href}">${go}</a></strong>${minutesSuffix(`${englishRoute() ? 'the full route' : 'весь маршрут'} ${routeMinutes(total)} ${englishRoute() ? 'videos' : 'роликов'}`)}`;
+      : `<strong><a href="${target.href}">${go}</a></strong>${minutesSuffix(`the full route ${minutes(total)} videos`)}`;
   const position = current ?? target;
-  return `<nav class="course-route" aria-label="${englishRoute() ? 'Course route' : 'Маршрут курса'}">${renderEdge(steps, position, -1)}<ol class="course-route__groups">${groups}</ol>${renderEdge(steps, position, 1)}<p class="course-route__status">${status}</p><div class="course-route__compact">${renderCompact(steps, position, state.done.has(position.id))}</div></nav>`;
+  return `<nav class="course-route" aria-label="Course route">${renderEdge(steps, position, -1)}<ol class="course-route__groups">${groups}</ol>${renderEdge(steps, position, 1)}<p class="course-route__status">${status}</p><div class="course-route__compact">${renderCompact(steps, position, state.done.has(position.id))}</div></nav>`;
 };
 
 // Generated by scripts/course-map.ts --write: the strip ships the route, not the whole course-names.json.
@@ -304,7 +305,7 @@ const bindViewing = (
     const status = strip.querySelector<HTMLAnchorElement>('.course-route__status a');
     if (current && status) {
       status.href = current.href;
-      status.textContent = routeLabelFor(current);
+      status.textContent = routeLabel(current);
     }
     const compact = strip.querySelector<HTMLElement>('.course-route__compact');
     if (current && compact) compact.innerHTML = renderCompact(steps, current, done.has(current.id));
@@ -326,9 +327,7 @@ const bindViewing = (
       const link = dot.querySelector('a');
       if (dotId === id) link?.setAttribute('aria-current', 'step');
       else link?.removeAttribute('aria-current');
-      const spoken =
-        (dotId === id ? ` — ${routeSpokenLabel('current')}` : '') +
-        (done.has(dotId) ? ` — ${checkedLabel}` : '');
+      const spoken = (dotId === id ? SPOKEN.current : '') + (done.has(dotId) ? CHECKED : '');
       for (const attribute of ['title', 'aria-label'])
         link?.setAttribute(attribute, `${link.dataset['title']}${spoken}`);
     });
@@ -362,6 +361,15 @@ const bindViewing = (
   return applyViewing;
 };
 
+/** The strip of a lesson page before any progress is known: the build puts it into the HTML, so nothing moves when the script starts. */
+export const renderLessonStrip = (stageId: string, course: string | undefined): string => {
+  const steps = course === 'intent' ? STEPS_INTENT : STEPS;
+  return renderStrip(steps, routeState(steps, stageId, new Set()), stageId).replace(
+    'class="course-route"',
+    'class="course-route is-live"',
+  );
+};
+
 /** The current step comes from body[data-stage]; the guides map has none. Pages outside the route get no strip. */
 export const mountStrip = (doc: Document): HTMLElement | null => {
   const stage = doc.body.dataset['stage'] ?? null;
@@ -371,10 +379,17 @@ export const mountStrip = (doc: Document): HTMLElement | null => {
   const nav = doc.querySelector<HTMLElement>('[data-global-nav]');
   if (!nav) return null;
   const currentId = onMap ? null : stage;
-  nav.insertAdjacentHTML('afterend', currentStrip(steps, currentId));
-  const strip = nav.nextElementSibling;
+  // A lesson already carries its strip (renderLessonStrip); the maps and the metarepository page get it here.
+  const prerendered = nav.parentElement?.querySelector<HTMLElement>(':scope > .course-route');
+  if (!prerendered) nav.insertAdjacentHTML('afterend', currentStrip(steps, currentId));
+  const strip = prerendered ?? nav.nextElementSibling;
   if (!(strip instanceof HTMLElement)) return null;
   strip.classList.add('is-live');
+  const redraw = (): void => {
+    const template = doc.createElement('template');
+    template.innerHTML = currentStrip(steps, currentId);
+    strip.innerHTML = template.content.firstElementChild!.innerHTML;
+  };
   const measure = bindSticky(doc, nav, strip, onMap);
   if (onMap)
     doc.querySelectorAll<HTMLElement>('.course-map__group > h3').forEach((heading, index) => {
@@ -383,11 +398,11 @@ export const mountStrip = (doc: Document): HTMLElement | null => {
     });
   let applyViewing = (): void => {};
   let passed = doneStages(readProgress(safeStorage()));
+  // The build knows no marks, so only a reader with a finished self-check needs another drawing.
+  if (prerendered && passed.size > 0) redraw();
   addEventListener('course-route:update', () => {
     strip.classList.remove('is-live');
-    const template = doc.createElement('template');
-    template.innerHTML = currentStrip(steps, currentId);
-    strip.innerHTML = template.content.firstElementChild!.innerHTML;
+    redraw();
     // Only the dot that has just been passed pulses, not every passed one.
     const now = doneStages(readProgress(safeStorage()));
     for (const step of steps.filter((item) => now.has(item.id) && !passed.has(item.id)))

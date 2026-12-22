@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Video pins from finished files: ../video-manifest.json and ../MEDIA.sha256 (paths as on disk, `shasum -c` passes from video/landing-route)
 // node tools/pin-media.ts after tools/assemble.ts, make-vtt and make-chapters; poster copied to ../landing-route-poster.webp
-// Landing player (TASK-923) takes mp4 url, poster, subtitles and chapters from the manifest; each file has sha256 and size
+// The landing player takes mp4 url, poster, subtitles and chapters from the manifest; each file has sha256 and size
 declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
   parse<T = unknown>(text: string): T;
 };
@@ -23,7 +23,7 @@ const pin = (rel: string) => ({
   size: statSync(resolve(dir, rel)).size,
 });
 const POSTER_SRC = 'film/renders/final/landing-route-poster.webp';
-const cues = (rel: string) => (readFileSync(resolve(dir, rel), 'utf8').match(/-->/g) ?? []).length;
+const cues = (rel: string) => readFileSync(resolve(dir, rel), 'utf8').split(' --> ').length - 1;
 
 // all inputs read and hashed before the first write: on error no mix of two builds is left behind
 const scenes: { n: number; duration: number }[] = JSON.parse(

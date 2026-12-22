@@ -100,10 +100,6 @@
         font-weight: 700;
         text-align: left;
       }
-      .matrix td:nth-child(2)::before { content: "Скорость"; }
-      .matrix td:nth-child(3)::before { content: "Качество ФС"; }
-      .matrix td:nth-child(4)::before { content: "Прозрачность"; }
-      .matrix td:nth-child(5)::before { content: "Связь с кодом"; }
       .matrix tr.target td:not(:first-child)::before { color: var(--color-dark-muted); }
       /* A phone sheet under the fixed menu and 8px from the other edges: the desktop
          centring (left/top 50% and the -50% shift) must go with it. */

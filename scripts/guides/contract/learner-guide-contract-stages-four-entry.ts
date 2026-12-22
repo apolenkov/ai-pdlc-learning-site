@@ -76,9 +76,7 @@ const assertStageFourClone = (fourthEntryActions: string, fourthEntryVisible: st
     'step 5 step 1 must select the organizer-issued base branch, not a login-derived name',
   );
   const commands = fourthEntryVisible.flatMap((action) =>
-    [...action.matchAll(/<pre><code>([^<]*(?:&lt;[^;]*&gt;[^<]*)*)<\/code><\/pre>/gu)].map(
-      (match) => match[1],
-    ),
+    [...action.matchAll(/<pre><code>([^<]*)<\/code><\/pre>/gu)].map((match) => match[1]),
   );
   assert.deepEqual(commands, [
     'git clone &lt;FORK_REPOSITORY_URL&gt;',

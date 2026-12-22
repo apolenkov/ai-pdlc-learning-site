@@ -28,9 +28,10 @@ const config: IConfiguration = {
       name: 'not-to-private-or-generated',
       severity: 'error',
       comment:
-        'Public sources must not reach into build output or corporate material (docs/BOUNDARIES.md).',
+        'Public sources must not reach into build output or folders outside the repository: private material lives there (docs/BOUNDARIES.md).',
       from: {},
-      to: { path: '^(dist|coverage|\\.worktrees)/|(^|/)customdev/' },
+      // A linked worktree finds its packages in the node_modules of the main copy, above the project.
+      to: { path: '^(dist|coverage|\\.worktrees)/|^\\.\\./', pathNot: '(^|/)node_modules/' },
     },
     {
       name: 'browser-code-not-to-node-core',
