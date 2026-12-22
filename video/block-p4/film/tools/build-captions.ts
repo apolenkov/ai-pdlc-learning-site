@@ -43,6 +43,10 @@ const backSub = (s: string) =>
     .replace(/(?<![\p{L}\p{N}])(в|во|к|ко|с|со|у|о|об|от|по|на|до|за|из)[ \t]+/giu, '$1\u00a0');
 const manifest: Scene[] = JSON.parse(readFileSync(`${root}/scenes.json`, 'utf8'));
 const num = (s: Scene) => s.kind !== 'title';
+const hasSceneNumber = (
+  scene: { readonly n?: number | string },
+  title: { readonly of?: number },
+): boolean => typeof scene.n === 'number' && typeof title.of === 'number' && scene.n === title.of;
 
 // per scene: old start (without title cards), new speech start and title cards
 let oldT = 0,
@@ -258,7 +262,7 @@ let trimmed = 0;
 for (const title of tailTitles) {
   const plan = trimPlan.get(title.id!);
   if (!plan) fail(`нет tail-плана для ${title.id}`);
-  const next = scenes.find((s) => String(s.n) === String(title.of));
+  const next = scenes.find((s) => hasSceneNumber(s, title));
   if (!next) fail(`нет сцены ${title.of} для ${title.id}`);
   const prev = scenes[scenes.indexOf(next) - 1];
   if (!prev) fail(`нет предыдущей сцены для ${title.id}`);
@@ -302,7 +306,7 @@ for (const title of tailTitles) {
 if (trimmed !== 2) fail(`ожидались ровно два END-среза, получено ${trimmed}`);
 if (cues.length !== PLAN.cueCount) fail(`реплик ${cues.length}, ожидалось ${PLAN.cueCount}`);
 for (const [i, title] of tailTitles.entries()) {
-  const sc = scenes.find((s) => String(s.n) === String(title.of));
+  const sc = scenes.find((s) => hasSceneNumber(s, title));
   if (!sc || Math.abs(sc.titleStart - PLAN.chaptersVoiceStarts[i]!) > 1e-9)
     fail(`главы должны остаться voice-based: ${title.id} != ${PLAN.chaptersVoiceStarts[i]!}`);
 }

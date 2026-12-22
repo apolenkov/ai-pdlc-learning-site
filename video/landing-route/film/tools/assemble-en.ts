@@ -177,7 +177,9 @@ const duration = run(
   'capture',
 );
 if (frames !== '2118') fail('Unexpected frame count: ' + frames);
-if (Math.abs(Number(duration) - 70.6) > 0.08) fail('Unexpected video duration: ' + duration);
+const durationSeconds = Number(duration);
+if (!Number.isFinite(durationSeconds) || Math.abs(durationSeconds - 70.6) > 0.08)
+  fail('Unexpected video duration: ' + duration);
 run('ffmpeg', ['-hide_banner', '-v', 'error', '-xerror', '-i', output, '-f', 'null', '-']);
 const finalLog = work + '/final-loudness.json';
 run(
