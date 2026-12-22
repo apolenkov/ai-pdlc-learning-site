@@ -3,9 +3,11 @@
 //   node video/_shared/fetch-rec.ts block-0
 // Files in the "missing" list aren't published: they're derived (*.v3.*), built by derive-*.sh and retime-*.ts from the sources.
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { readIfExists } from '../../scripts/lib/read-if-exists.ts';
 
 const video = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const film = process.argv[2];
@@ -17,11 +19,8 @@ const {
   JSON.parse(readFileSync(`${video}/${film}/rec-manifest.json`, 'utf8'));
 for (const f of files) {
   const dest = `${video}/${film}/${f.path}`;
-  if (
-    existsSync(dest) &&
-    createHash('sha256').update(readFileSync(dest)).digest('hex') === f.sha256
-  )
-    continue;
+  const ready = readIfExists(dest);
+  if (ready && createHash('sha256').update(ready).digest('hex') === f.sha256) continue;
   if (!f.url) {
     console.log(`не опубликовано, запись у автора: ${f.path}`);
     continue;
