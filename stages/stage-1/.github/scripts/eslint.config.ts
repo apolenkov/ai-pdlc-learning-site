@@ -50,6 +50,12 @@ const silentTests = [
     message: "Skip a test only under a real condition.",
   },
 ];
+// sonarjs looks for assertions only in some files, and only in the second argument.
+const emptyTest = {
+  selector:
+    "CallExpression:matches([callee.name=/^(test|it)$/], [callee.property.name=/^(test|it)$/], [callee.callee.object.name=/^(test|it)$/][callee.callee.property.name=/^(each|for)$/]) > :function > BlockStatement[body.length=0]",
+  message: "Do not leave a test body empty; assert the behaviour or remove the test.",
+};
 const namedExport = { selector: "ExportDefaultDeclaration", message: "Use a named export." };
 const namedColor = {
   selector:
@@ -202,7 +208,7 @@ export default defineConfig(
       "sonarjs/async-test-assertions": "error",
       "sonarjs/no-incompatible-assertion-types": "error",
       "sonarjs/hooks-before-test-cases": "error",
-      "no-restricted-syntax": ["error", namedExport, namedColor, ...silentTests],
+      "no-restricted-syntax": ["error", namedExport, namedColor, ...silentTests, emptyTest],
     },
   },
   {

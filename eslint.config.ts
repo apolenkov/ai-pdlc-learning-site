@@ -6,11 +6,24 @@ import tseslint from 'typescript-eslint';
 
 import { testSyntaxRules } from './standards/test-syntax.ts';
 
+// sonarjs looks for assertions only in files that import an assertion library, and only in the second argument.
+const emptyTestRule = {
+  selector:
+    'CallExpression:matches([callee.name=/^(test|it)$/], [callee.property.name=/^(test|it)$/], [callee.callee.object.name=/^(test|it)$/][callee.callee.property.name=/^(each|for)$/]) > :function > BlockStatement[body.length=0]',
+  message: 'Do not leave a test body empty; assert the behaviour or remove the test.',
+};
+
 export default defineConfig([
   // Keep the course rules below. The full preset migration is tracked in standards.local.json.
   {
     files: ['**/*.test.ts'],
-    rules: { 'no-restricted-syntax': ['error', ...testSyntaxRules] },
+    rules: {
+      'no-restricted-syntax': ['error', ...testSyntaxRules, emptyTestRule],
+      // Reject weak tests: a repeated title, a test without assertions and a constant assertion.
+      'sonarjs/no-duplicate-test-title': 'error',
+      'sonarjs/assertions-in-tests': 'error',
+      'sonarjs/no-trivial-assertions': 'error',
+    },
   },
   // Dependencies, generated files and nested checkouts would duplicate or misattribute source diagnostics.
   globalIgnores([
