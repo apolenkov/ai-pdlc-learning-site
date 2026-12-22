@@ -1,6 +1,11 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+import {
+  htmlTokens,
+  isClosingTag,
+  tagName,
+} from '../../docs/pages/sdlc-development/guides/renderer/html-text.ts';
 import type { SiteEntry } from './bilingual-routes.ts';
 import { findTranslation, normalizeTranslationText, type TranslationDictionary } from './core.ts';
 import { loadCatalog, sourceCatalog } from './edition/catalogs.ts';
@@ -21,16 +26,29 @@ const TEXT_META =
 /** These attributes name an element or a state. */
 const ARIA_CODES =
   /\saria-(?:labelledby|describedby|controls|owns|current|live|hidden|haspopup|expanded|pressed)="[^"]*"/gu;
-/** Text that names its own language, such as a link of the language menu. */
-const OTHER_LANGUAGE = /<(\w+)\b[^>]*\slang="(\w+)"[^>]*>[^<]*<\/\1>/gu;
+/** Text that names its own language, such as a link of the language menu: a tag with `lang`, its text, the closing tag. */
+const isOtherLanguage = (tokens: readonly string[], at: number, locale: Locale): boolean => {
+  const [open = '', , close = ''] = tokens.slice(at, at + 3);
+  const language = /\slang="(\w+)"/u.exec(open)?.[1];
+  return (
+    language !== undefined &&
+    language !== locale &&
+    isClosingTag(close) &&
+    tagName(close) === tagName(open)
+  );
+};
 
 /** Visible strings of a built page without a letter of its language. */
 export const englishOnPage = (html: string, locale: Locale): string[] => {
   const found = new Set<string>();
-  const visible = html
-    .replace(/<meta\b[^>]*>/gu, (tag) => (TEXT_META.test(tag) ? tag : ''))
-    .replace(ARIA_CODES, '')
-    .replace(OTHER_LANGUAGE, (text, _name, language) => (language === locale ? text : ''));
+  const tokens = htmlTokens(html);
+  const visible = tokens
+    .filter(
+      (_token, index) => ![0, 1, 2].some((back) => isOtherLanguage(tokens, index - back, locale)),
+    )
+    .filter((token) => tagName(token) !== 'meta' || TEXT_META.test(token))
+    .map((token) => (token.startsWith('<') ? token.replace(ARIA_CODES, '') : token))
+    .join('');
   // Code is the same in every edition, unless the Russian catalog has a text for it.
   rewriteTextRuns(visible, ({ kind, source }) => {
     if (kind === 'code') return undefined;

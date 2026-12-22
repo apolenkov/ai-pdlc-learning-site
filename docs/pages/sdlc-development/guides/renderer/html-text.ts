@@ -1,5 +1,5 @@
 /** Splits rendered HTML into comments, tags and text runs, so a build step can edit one kind and keep the rest. */
-const HTML_TOKEN = /<!--[\s\S]*?-->|<\/?[a-z](?:[^>"']+|"[^"]*"|'[^']*')*>|[^<]+|</giu;
+const HTML_TOKEN = /<!--[\s\S]*?-->|<\/?[a-z](?:[^>"']|"[^"]*"|'[^']*')*>|[^<]+|</giu;
 
 export const htmlTokens = (html: string): string[] => html.match(HTML_TOKEN) ?? [];
 

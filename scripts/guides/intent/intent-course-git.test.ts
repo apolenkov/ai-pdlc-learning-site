@@ -61,6 +61,13 @@ const stepUnits = (step: { actions: string[]; advanced?: string | null }): strin
     ...[...(step.advanced ?? '').matchAll(/<li>([^]*?)<\/li>/gu)].map((m) => m[1]!),
   ].map((text) => text.replaceAll('\u00a0', ' '));
 
+/** Runs a command of the lesson; the shell gets a path as `$1`, not as a part of the command. */
+const runCommand = (
+  command: string,
+  path: string,
+  options: { cwd: string; env: NodeJS.ProcessEnv },
+): string => execFileSync('/bin/sh', ['-c', command, 'sh', path], { ...options, encoding: 'utf8' });
+
 const lintCommandOf = (): string =>
   /<pre><code>(npm run intent:lint [^]*?)<\/code><\/pre>/u.exec(
     guideContent.stages.i4.steps[0]!.actions[0]!,
@@ -87,12 +94,9 @@ await test('published intent commands preserve the CSV intent and the final appr
     const lintCommand = lintCommandOf();
     const runLint = (): void => {
       cwd = standard;
-      const command = lintCommand.replace(
-        '&lt;абсолютный путь к вашему intent.md&gt;',
-        resolve(clone, path),
-      );
+      const command = lintCommand.replace('&lt;абсолютный путь к вашему intent.md&gt;', () => '$1');
       assert.match(
-        execFileSync('/bin/sh', ['-c', command], { cwd, env, encoding: 'utf8' }),
+        runCommand(command, resolve(clone, path), { cwd, env }),
         /intent lint passed \(режим stage1\)/u,
       );
       lintRuns++;
@@ -120,13 +124,10 @@ await test('published intent commands preserve the CSV intent and the final appr
         const command = /<pre><code>((?:git |cd )[^]*?)<\/code><\/pre>/u.exec(action)?.[1];
         if (!command) continue;
         if (command.startsWith('cd ')) {
-          const restored = execFileSync(
-            '/bin/sh',
-            [
-              '-c',
-              `${command.replace('&lt;абсолютный путь к рабочей копии аналитика&gt;', clone)} && pwd`,
-            ],
-            { cwd, env, encoding: 'utf8' },
+          const restored = runCommand(
+            `${command.replace('&lt;абсолютный путь к рабочей копии аналитика&gt;', () => '$1')} && pwd`,
+            clone,
+            { cwd, env },
           );
           cwd = restored.trim();
           assert.equal(cwd, clone);
