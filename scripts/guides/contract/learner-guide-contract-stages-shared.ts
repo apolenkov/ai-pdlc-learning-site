@@ -133,7 +133,7 @@ const assertStepInstructions = (
 /** Checks that hold for every guide: outcome, steps, advanced variants, forbidden wording. */
 export const assertEveryGuide = (guides: LearnerGuides): void => {
   for (const [id, guide] of Object.entries(guides)) {
-    assert.ok(guide.summary && guide.output && checkTexts(guide).length, `${id}: missing outcome`);
+    assert.ok(guide.summary && guide.output && guide.check.length, `${id}: missing outcome`);
     assert.doesNotMatch(
       prose(guide),
       /\/Users\/[^/\s]+\//u,

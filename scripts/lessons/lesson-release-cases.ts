@@ -1,4 +1,4 @@
-import type { GuideShape } from './lesson-contract-common.ts';
+import { replaceCheckText } from './lesson-contract-common.ts';
 import type { SabotageCase } from './lesson-test-support.ts';
 import {
   exampleCommit,
@@ -228,15 +228,6 @@ const templateWordingCases = (): SabotageCase[] => [
     },
   ],
 ];
-
-const replaceCheckText = (
-  guide: GuideShape,
-  index: number,
-  replace: (text: string) => string,
-): void => {
-  const item = guide.check[index]!;
-  guide.check[index] = { ...item, text: replace(item.text) };
-};
 
 const selfCheckCases = (): SabotageCase[] => [
   ['self-check count', (guide) => (guide.check = guide.check.slice(0, 4))],

@@ -1,4 +1,4 @@
-import type { GuideShape } from './lesson-contract-common.ts';
+import { replaceCheckText, type GuideShape } from './lesson-contract-common.ts';
 import { fullRevision, revisitCondition, taskQuestion } from './lesson-testing-contract.ts';
 import type { SabotageCase } from './lesson-test-support.ts';
 
@@ -10,14 +10,6 @@ const setExample = (guide: GuideShape, content: string) => {
 const template = (guide: GuideShape) => step(guide).examples![0]!.content;
 const setTemplate = (guide: GuideShape, content: string) => {
   step(guide).examples![0]!.content = content;
-};
-const replaceCheckText = (
-  guide: GuideShape,
-  index: number,
-  replace: (text: string) => string,
-): void => {
-  const item = guide.check[index]!;
-  guide.check[index] = { ...item, text: replace(item.text) };
 };
 
 const replaceExample = (guide: GuideShape, from: string | RegExp, to = '') =>
