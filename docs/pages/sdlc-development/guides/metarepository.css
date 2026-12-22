@@ -1,5 +1,9 @@
 /* Brand green, same as the course strip: metarepo is an analysis page (DESIGN.md). */
 :root { color-scheme: light; --meta-accent: var(--course-green); --meta-soft: var(--course-green-soft); --meta-line: #aecdc0; }
+/* Captions drawn by the style: English is the base, the other languages replace it. */
+:root { --caption-branch: "From the shared context ↓"; --caption-wide-diagram: "The diagram is wider than the screen — scroll it to the right"; }
+:root:lang(ru) { --caption-branch: "Из общего контекста ↓"; --caption-wide-diagram: "Схема шире экрана — прокрутите её вправо"; }
+:root:lang(he) { --caption-branch: "מההקשר המשותף ↓"; --caption-wide-diagram: "התרשים רחב מהמסך – גללו אותו שמאלה"; }
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--course-ink); font: 400 1rem/1.65 var(--course-font-body); }
 a { color: var(--meta-accent); text-underline-offset: .2em; }
@@ -72,7 +76,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, pre:focus-visible 
 @media (max-width: 700px) {
   .meta-toc ol, .meta-products, .meta-branches { grid-template-columns: 1fr; }
   .meta-root::after, .meta-branches::before { display: none; }
-  .meta-branch::before { content: "Из общего контекста ↓"; position: static; display: block; margin-bottom: 14px; transform: none; font-size: .9rem; line-height: 1.5; }
+  .meta-branch::before { content: var(--caption-branch); position: static; display: block; margin-bottom: 14px; transform: none; font-size: .9rem; line-height: 1.5; }
   .meta-table, .meta-table tbody { display: block; width: 100%; }
   .meta-table thead { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .meta-table tr { display: block; margin-bottom: 16px; border: 1px solid var(--course-line); border-radius: var(--course-radius-md); background: var(--course-surface); }
@@ -118,7 +122,7 @@ img { max-width: 100%; height: auto; }
 @media (max-width: 719px) {
   .meta-diagram:has(> img) { overflow-x: auto; }
   .meta-diagram > img { min-width: 725px; }
-  .meta-diagram:has(> img)::before { content: "Схема шире экрана — прокрутите её вправо"; display: block; position: sticky; left: 0; margin-bottom: 12px; color: var(--course-muted); font-size: .875rem; }
+  .meta-diagram:has(> img)::before { content: var(--caption-wide-diagram); display: block; position: sticky; left: 0; margin-bottom: 12px; color: var(--course-muted); font-size: .875rem; }
 }
 
 .meta-content .check { list-style: none; padding-left: 0; }

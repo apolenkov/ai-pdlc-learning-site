@@ -78,20 +78,25 @@
 .step-why .factory-verdict, .factory-verdict { margin: 22px 0 0; padding: 18px 20px; border-left: 6px solid #e0a526; border-radius: 0 var(--course-radius-md) var(--course-radius-md) 0; background: #fbf5e8; color: var(--course-graphite) !important; font-size: 1.3rem !important; font-weight: 700; line-height: 1.35; }
 @media (max-width: 640px) { .factory-claims { grid-template-columns: 1fr; } .factory-verdict { font-size: 1.1rem; } }
 
+/* Captions drawn by the style: English is the base, the other languages replace it. */
+:root { --caption-wide-diagram: "The diagram is wider than the screen — scroll it to the right"; --caption-wide-table: "The table is wider than the screen — scroll it to the right"; }
+:root:lang(ru) { --caption-wide-diagram: "Схема шире экрана — прокрутите её вправо"; --caption-wide-table: "Таблица шире экрана — прокрутите её вправо"; }
+:root:lang(he) { --caption-wide-diagram: "התרשים רחב מהמסך – גללו אותו שמאלה"; --caption-wide-table: "הטבלה רחבה מהמסך – גללו אותה שמאלה"; }
+
 /* Keep diagrams readable and make their horizontal continuation visible.
    The hint is a rule of the scrolling element itself: a wide scheme or a wide table scrolls on a phone,
    and on a tablet the scheme keeps scrolling until the content column fits its 1040px. */
 @media (max-width: 719px) {
   /* The hint sits inside each scrolling viewport, right above its scheme, so a stepper or a multi-scheme figure never moves it away from the scheme. A viewport around a table gets no hint of its own: the table scrolls inside its own box. */
-  .course-figure__viewport:not(:has(> table)):not(.layout-shift__narrow)::before { content: "Схема шире экрана — прокрутите её вправо"; display: block; position: sticky; left: 0; margin-bottom: 12px; color: var(--course-muted); font-size: .875rem; }
+  .course-figure__viewport:not(:has(> table)):not(.layout-shift__narrow)::before { content: var(--caption-wide-diagram); display: block; position: sticky; left: 0; margin-bottom: 12px; color: var(--course-muted); font-size: .875rem; }
   .course-figure__viewport > svg { min-width: 1040px; max-width: none; }
 }
 @media (min-width: 720px) and (max-width: 1040px) {
-  .course-figure__viewport:not(:has(> table)):not(.layout-shift__narrow)::before { content: "Схема шире экрана — прокрутите её вправо"; display: block; position: sticky; left: 0; margin-bottom: 12px; color: var(--course-muted); font-size: .875rem; }
+  .course-figure__viewport:not(:has(> table)):not(.layout-shift__narrow)::before { content: var(--caption-wide-diagram); display: block; position: sticky; left: 0; margin-bottom: 12px; color: var(--course-muted); font-size: .875rem; }
 }
 /* A table scrolls inside its own box (see 06-course-figures.css) while the column is narrower than its columns: below 555px a three-column table needs its 409px. */
 @media (max-width: 554px) {
-  .course-figure__table::before { content: "Таблица шире экрана — прокрутите её вправо"; display: block; position: sticky; left: 0; margin-bottom: 12px; color: var(--course-muted); font-size: .875rem; }
+  .course-figure__table::before { content: var(--caption-wide-table); display: block; position: sticky; left: 0; margin-bottom: 12px; color: var(--course-muted); font-size: .875rem; }
 }
 .course-figure--delivery .course-figure__sequence { display: none; }
 @media (max-width: 719px) {

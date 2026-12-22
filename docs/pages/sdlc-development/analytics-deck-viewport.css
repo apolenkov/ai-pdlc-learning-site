@@ -9,7 +9,6 @@
       .deck-topbar { position: sticky; top: var(--space-2); width: calc(100% - var(--space-4)); margin-bottom: var(--space-2); }
       .deck-brand { flex: 1 1 auto; max-width: none; min-width: 0; }
       .deck-brand-label { font-size: 0; }
-      .deck-brand-label::after { content: "Аналитика"; font-size: 0.75rem; letter-spacing: 0.02em; }
       .control-button { padding: var(--space-2); }
       .control-button span { display: none; }
       .counter { min-width: 3.7rem; }
@@ -143,10 +142,6 @@
         font-weight: 700;
         text-align: left;
       }
-      .matrix td:nth-child(2)::before { content: "Скорость"; }
-      .matrix td:nth-child(3)::before { content: "Качество ФС"; }
-      .matrix td:nth-child(4)::before { content: "Прозрачность"; }
-      .matrix td:nth-child(5)::before { content: "Связь с кодом"; }
       .matrix tr.target td:not(:first-child)::before { color: var(--color-dark-muted); }
       .matrix td:not(:first-child) .dots { justify-self: end; }
       /* A phone sheet under the fixed menu and 8px from the other edges: the desktop

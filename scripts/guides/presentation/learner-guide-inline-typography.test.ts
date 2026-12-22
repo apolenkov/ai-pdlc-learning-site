@@ -133,12 +133,11 @@ const ENHANCEMENTS =
 
 await test('the scheme hint scrolls with each scrolling viewport on phones and tablets', async () => {
   const css = await readFile(ENHANCEMENTS, 'utf8');
-  const scheme = 'content: "Схема шире экрана — прокрутите её вправо"';
   const phone = rule(
     mediaBlock(css, /max-width:\s*719px/u),
     /\.course-figure__viewport[^{]*::before/u,
   );
-  assert.match(phone.body, new RegExp(scheme, 'u'));
+  assert.match(phone.body, /content:\s*var\(--caption-wide-diagram\)/u);
   assert.match(phone.body, /position:\s*sticky/u);
   assert.match(
     phone.selector,
@@ -152,7 +151,7 @@ await test('the scheme hint scrolls with each scrolling viewport on phones and t
   );
   assert.match(
     mediaBlock(css, /min-width:\s*720px.*max-width:\s*1040px/u),
-    /\.course-figure__viewport[^{]*::before\s*\{[^}]*"Схема шире экрана — прокрутите её вправо"/u,
+    /\.course-figure__viewport[^{]*::before\s*\{[^}]*var\(--caption-wide-diagram\)/u,
     'the tablet range keeps the scheme hint: the column is still narrower than the scheme',
   );
   assert.equal(
@@ -167,13 +166,27 @@ await test('the scheme hint scrolls with each scrolling viewport on phones and t
   );
 });
 
+await test('a caption drawn by the style is in the language of the page', async () => {
+  const css = await readFile(ENHANCEMENTS, 'utf8');
+  const captions = {
+    ':root': ['The diagram is wider than the screen', 'The table is wider than the screen'],
+    ':root:lang(ru)': ['Схема шире экрана', 'Таблица шире экрана'],
+    ':root:lang(he)': ['התרשים רחב מהמסך', 'הטבלה רחבה מהמסך'],
+  };
+  for (const [selector, [diagram, table]] of Object.entries(captions)) {
+    const line = css.split('\n').find((item) => item.startsWith(`${selector} { --caption`)) ?? '';
+    assert.ok(line.includes(`--caption-wide-diagram: "${diagram}`), selector);
+    assert.ok(line.includes(`--caption-wide-table: "${table}`), selector);
+  }
+});
+
 await test('a wide table gets its own hint on the scrolling table, not on the viewport', async () => {
   const css = await readFile(ENHANCEMENTS, 'utf8');
   const table = rule(
     mediaBlock(css, /max-width:\s*554px/u),
     /\.course-figure__table[^{]*::before/u,
   );
-  assert.match(table.body, /content:\s*"Таблица шире экрана — прокрутите её вправо"/u);
+  assert.match(table.body, /content:\s*var\(--caption-wide-table\)/u);
   assert.match(table.body, /position:\s*sticky/u);
   assert.doesNotMatch(table.selector, /viewport/u, 'the hint lives on the scrolling table itself');
   assert.equal(

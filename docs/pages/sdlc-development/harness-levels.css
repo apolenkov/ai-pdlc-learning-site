@@ -1,4 +1,8 @@
 /* Harness levels and Dark Factory: on top of help-reference.css, only what it does not have. */
+/* Captions drawn by the style: English is the base, the other languages replace it. */
+:root { --caption-level: "Level"; }
+:root:lang(ru) { --caption-level: "Ступень"; }
+:root:lang(he) { --caption-level: "שלב"; }
 .reference-panel > header { border: 0; background: transparent; padding-bottom: 0; }
 .harness-lead { margin: 0; padding: 16px 20px; color: var(--reference-ink); font-size: .92rem; }
 .harness-quote { margin: 0; padding: 14px 18px; border-left: 4px solid var(--reference-green); border-radius: 0 var(--course-radius-sm) var(--course-radius-sm) 0; background: var(--course-green-soft); color: var(--reference-ink); font-size: .9rem; line-height: 1.55; }
@@ -17,7 +21,7 @@
 
 .harness-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 16px; margin: 0; list-style: none; counter-reset: step; }
 .harness-steps > li { position: relative; min-width: 0; overflow-wrap: anywhere; padding: 16px 18px; border: 1px solid var(--reference-line); border-radius: var(--course-radius-sm); background: var(--course-white); }
-.harness-steps > li::before { display: block; margin-bottom: 6px; color: var(--reference-green); font-size: .72rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; counter-increment: step; content: "Ступень " counter(step); }
+.harness-steps > li::before { display: block; margin-bottom: 6px; color: var(--reference-green); font-size: .72rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; counter-increment: step; content: var(--caption-level) " " counter(step); }
 .harness-steps h3 { margin: 0; color: var(--reference-blue); font-size: 1rem; letter-spacing: -.015em; }
 .harness-steps p { margin: 8px 0 0; color: var(--reference-ink); font-size: .84rem; }
 .harness-steps p.harness-human { padding-top: 8px; border-top: 1px solid var(--reference-line); }
