@@ -174,7 +174,7 @@ const checkPlayer = (
     const video = section?.querySelector('video');
     if (!video) return { ok: false, why: 'no video for route-label geometry' };
     const recorded = video.getBoundingClientRect();
-    const visible = [...section.querySelectorAll('.lesson-video__intro, .lesson-video__corner')]
+    const visible = [...section.querySelectorAll('.lesson-video__corner')]
       .filter(element => {
         const style = getComputedStyle(element);
         return element.getClientRects().length && !element.hidden

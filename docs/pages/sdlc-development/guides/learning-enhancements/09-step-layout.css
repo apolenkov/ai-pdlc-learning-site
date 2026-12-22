@@ -105,7 +105,6 @@ body[data-stage]:not(.route-page) .proof>span{color:var(--green);font:800 .9rem/
 .level-choice__options{display:flex;flex-wrap:wrap;align-items:start;gap:4px 24px}
 .level-choice__options details{min-width:0;max-width:70ch}
 .level-choice__options p{margin:0 0 8px}
-/* Lesson video: "Lesson video" is the heading; the film label under it is a small caption, not a second, larger heading. */
 
 /* Page end: "Back to the learning path" on its own line, then back on the left and forward on the right. */
 @media(min-width:761px){

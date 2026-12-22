@@ -6,7 +6,6 @@
   --course-space-3: 12px;
   --course-space-4: 16px;
   --course-space-6: 24px;
-  --course-space-8: 32px;
   --course-radius-xs: 4px;
   --course-radius-sm: 8px;
   --course-radius-md: 12px;
@@ -48,7 +47,6 @@
   --deck-control-font: var(--course-font-body);
   --deck-control-font-size: clamp(13px, .84vw, .9rem);
   --deck-control-font-weight: 700;
-  --deck-slide-radius: 28px;
 }
 
 /* The menu floats 12px below the viewport edge, so the band must still cover
