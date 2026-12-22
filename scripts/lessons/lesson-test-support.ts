@@ -12,8 +12,8 @@ import {
   fullPreBlocks,
   type GuideShape,
 } from './lesson-contract-common.ts';
-import { readPageSource } from '../page-parts.ts';
-import { renderStageMaturityPages } from '../stage-maturity-pages.ts';
+import { readPageSource } from '../site/build/page-parts.ts';
+import { renderStageMaturityPages } from '../site/pages/stage-maturity-pages.ts';
 
 export { fullPreBlocks };
 

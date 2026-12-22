@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import routeSteps from '../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
-import { resolveCourseNames } from '../course-names.ts';
+import { resolveCourseNames } from '../site/navigation/course-names.ts';
 import { renderGuide } from './learner-guide-test-support.ts';
 import {
   BARE_FORMS,
@@ -15,7 +15,7 @@ import {
   svgNodes,
   visibleText,
 } from './learner-guide-step-reference-rules.ts';
-import { readPageSource } from '../page-parts.ts';
+import { readPageSource } from '../site/build/page-parts.ts';
 
 /*
  * Runs of the "step N 'Name'" rule across the course. The tables and checker live in

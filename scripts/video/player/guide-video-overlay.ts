@@ -6,7 +6,7 @@ import {
   routeLabel,
 } from '../../../docs/pages/sdlc-development/guides/renderer/common.ts';
 import { routeTextFor } from '../../../docs/pages/sdlc-development/route-strip/locale.ts';
-import { escapeHtml } from '../../site-navigation-contract.ts';
+import { escapeHtml } from '../../site/navigation/site-navigation-contract.ts';
 
 const englishTitles: Record<string, string> = {
   '0': 'Why Change the Process',

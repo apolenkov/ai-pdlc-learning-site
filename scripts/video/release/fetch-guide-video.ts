@@ -14,7 +14,7 @@ import {
 } from '../player/guide-video.ts';
 import { COURSE_FILM_VOICES, readCourseFilms } from '../course-film/course-film-catalog.ts';
 import { publishedVideos } from '../player/landing-video.ts';
-import { courseNavigationRow } from '../../site-navigation-contract.ts';
+import { courseNavigationRow } from '../../site/navigation/site-navigation-contract.ts';
 import { hashFile, type VideoAsset } from './video-manifest.ts';
 
 /**

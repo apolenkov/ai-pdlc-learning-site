@@ -6,7 +6,7 @@ import { build } from 'esbuild';
 import { readChapters } from '../../../docs/pages/sdlc-development/guides/assets/video/chapters.ts';
 import { parsePilotManifest, type PilotFilm } from './pilot-video-manifest.ts';
 import { media, MIME } from './pilot-video-media.ts';
-import { resolveRequest, serve } from '../../preview-pages.ts';
+import { resolveRequest, serve } from '../../site/build/preview-pages.ts';
 
 const [siteRootArg, pilotRootArg, portArg = '4178'] = process.argv.slice(2);
 if (!siteRootArg || !pilotRootArg) {

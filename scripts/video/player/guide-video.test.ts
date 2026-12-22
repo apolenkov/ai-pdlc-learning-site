@@ -16,7 +16,7 @@ import {
   GUIDE_VIDEOS,
 } from './guide-video.ts';
 import { fixture, playerFixture, placeFilm } from './guide-video-test-support.ts';
-import { readPageSource } from '../../page-parts.ts';
+import { readPageSource } from '../../site/build/page-parts.ts';
 
 await test('without the mp4 the built page is untouched', async (t) => {
   const { root, out, page } = await fixture(false);

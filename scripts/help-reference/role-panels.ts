@@ -1,4 +1,4 @@
-import { escapeHtml } from '../site-navigation-contract.ts';
+import { escapeHtml } from '../site/navigation/site-navigation-contract.ts';
 
 const productRoleMapRows = [
   'Владелец продукта',

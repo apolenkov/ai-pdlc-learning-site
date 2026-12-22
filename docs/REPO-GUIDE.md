@@ -6,26 +6,26 @@
 - `dist/` — только результат сборки, не правится вручную и не коммитится. `guides/metarepository.html` не существует в исходниках:
   страница строится из двух файлов: `guides/metarepository.md` и `guides/metarepository/01-steps.md`.
 - Карта курса на `guides/intent.html` тоже не в странице: между пустыми маркерами `<!-- course-map:start/end -->`
-  сборка вставляет генерируемую часть `guides/intent/course-map.html` (пишет `scripts/course-map.ts --write`),
+  сборка вставляет генерируемую часть `guides/intent/course-map.html` (пишет `scripts/site/navigation/course-map.ts --write`),
   чтобы страница оставалась ниже лимита agent-size-guard. Правьте страницу, часть не трогайте.
   Так же устроена карта на `guides/index.html`: часть `guides/index/course-map.html`.
 - Большие страницы (`guides/index.html`, `corporate-resources.html`, `intent-maturity-map.html`,
   `analytics-process-sdd.html`) — каркас и части: маркер `<!-- page-part: имя -->` в каркасе сборка заменяет
   файлом `<страница>/имя` без одного завершающего перевода строки. Правьте каркас или часть; выросшую часть
-  делите на две. Каждый HTML-исходник и каждая часть — не больше 20 000 байт (тест `scripts/page-parts.test.ts`).
-  Тесты читают страницу целиком через `readPageSource` из `scripts/page-parts.ts`, не каркас.
+  делите на две. Каждый HTML-исходник и каждая часть — не больше 20 000 байт (тест `scripts/site/build/page-parts.test.ts`).
+  Тесты читают страницу целиком через `readPageSource` из `scripts/site/build/page-parts.ts`, не каркас.
 - Роли и термины правьте в `scripts/help-reference/`. Затем запустите `npm run help:build`, чтобы обновить `roles.html`, `glossary.html` и их части.
 - Тексты шагов учебников лежат в `guides/content/*.ts`: один модуль на шаг, модуль этапа собирает шаги.
   Модуль не больше 20 000 байт (лимит agent-size-guard, тест `scripts/guides/guide-content-size.test.ts`):
   выросший шаг выносите в новый модуль, крупный рисунок или длинное поле шага — в свой файл.
 - Стили guides правятся в частях `guides/learning-enhancements/*.css`: `learning-enhancements.css` собирается
-  из них и в дереве исходников его нет; новый файл-часть добавляйте в `scripts/learning-enhancements-css.ts`
-  и в `guideOrder` теста `scripts/stylesheet-part-order.test.ts`.
-- Общая навигация задаётся в `scripts/site-navigation-contract.ts`. После изменения запустите
-  `node scripts/update-site-navigation.ts`.
+  из них и в дереве исходников его нет; новый файл-часть добавляйте в `scripts/site/build/learning-enhancements-css.ts`
+  и в `guideOrder` теста `scripts/site/layout/stylesheet-part-order.test.ts`.
+- Общая навигация задаётся в `scripts/site/navigation/site-navigation-contract.ts`. После изменения запустите
+  `node scripts/site/navigation/update-site-navigation.ts`.
 - Прежние MP4 уроков и главной сборка скачивает и сверяет, но на сайт не кладёт: плееры открывают ролики курса
   (`scripts/video/course-film/replaced-films.ts`). Постеры прежних уроков на сайт тоже не кладутся.
-- Маршруты сайта перечислены в `scripts/pages-route-manifest.ts`, ресурсы гайдов — в `scripts/guides/guide-content.ts`.
+- Маршруты сайта перечислены в `scripts/site/build/pages-route-manifest.ts`, ресурсы гайдов — в `scripts/guides/guide-content.ts`.
   Новая страница или файл, которых нет в этих списках, не попадут в сайт: сборка и тесты это проверяют.
 
 - Крупные картинки сайта и роликов перечислены в `scripts/video/release/media-images.json` (путь, размер, sha256), их копии лежат в GitHub Release `course-images-v1`. Недостающие на место кладет `npm run media:fetch`; он сам запускается перед `video:prepare` и `build:site`. Чтобы заменить картинку, загрузите новую в релиз под именем `<первые 12 знаков sha256>-<имя>` (`gh release upload course-images-v1 <файл>`) и обновите ее строку в перечне: пока этого нет, загрузка останавливается и файл не трогает;

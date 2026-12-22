@@ -11,7 +11,7 @@ import {
 } from '../captions/caption-delivery.ts';
 
 import { GUIDE_VIDEOS, pagesWithVideo } from './guide-video.ts';
-import { courseNavigationRow } from '../../site-navigation-contract.ts';
+import { courseNavigationRow } from '../../site/navigation/site-navigation-contract.ts';
 import {
   GUIDE_VIDEO_DIR,
   readVideoManifest,

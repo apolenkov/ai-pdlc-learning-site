@@ -18,7 +18,7 @@ import { crumbItems } from '../../../docs/pages/sdlc-development/route-strip/cru
 import { routeState, GROUP_WORDS } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { resolve } from 'node:path';
-import { readPageSource } from '../../page-parts.ts';
+import { readPageSource } from '../../site/build/page-parts.ts';
 import './learner-guide-presentation.test/outcome-grid.ts';
 import './learner-guide-presentation.test/course-map-prev.ts';
 

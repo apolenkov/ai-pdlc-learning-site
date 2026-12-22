@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import { bundleBrowserScript } from '../../lib/bundle-browser-script.ts';
 import { publishCaptionEdition } from '../captions/caption-delivery.ts';
-import { revealCourseMapFilm } from '../../course-map.ts';
+import { revealCourseMapFilm } from '../../site/navigation/course-map.ts';
 import { playerData } from './guide-video-player-data.ts';
 import type { VideoSpec } from './guide-video-spec.ts';
 import {

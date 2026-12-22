@@ -5,7 +5,7 @@ import { steps as setup } from '../../docs/pages/sdlc-development/guides/content
 import { steps as repositories } from '../../docs/pages/sdlc-development/guides/content/stage-4-team-step-repositories.ts';
 import { steps as timeline } from '../../docs/pages/sdlc-development/guides/content/stage-4-team-step-timeline.ts';
 import { steps as legacySources } from '../../docs/pages/sdlc-development/guides/content/stage-4-legacy-step-source-copy.ts';
-import { readPageSource } from '../page-parts.ts';
+import { readPageSource } from '../site/build/page-parts.ts';
 
 await test('team CI selects both a change and its registered Store without prompting', () => {
   const actions = setup[0]!.actions.join('\n');

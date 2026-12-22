@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import test from 'node:test';
 
-import { buildLearningSite } from '../build-learning-pages.ts';
+import { buildLearningSite } from '../site/build/build-learning-pages.ts';
 import { compareLiteralNodes, extractMarkdownLiteralRuns } from './bilingual-literals.ts';
 import { siteMarkdownLinks } from '../lib/markdown-links.ts';
 import { lintIntent } from '../../standards/sdlc-analysis-standard/tools/intent-lint.ts';

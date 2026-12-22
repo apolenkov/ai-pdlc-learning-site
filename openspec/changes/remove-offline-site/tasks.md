@@ -1,10 +1,10 @@
 ## 1. Сборка и список файлов
 
-- [x] 1.1 Создать `scripts/site-file-list.ts` с `SITE_FILE_LIST` (содержимое прежнего `OFFLINE_SITE_ALLOWLIST`).
+- [x] 1.1 Создать `scripts/site/build/site-file-list.ts` с `SITE_FILE_LIST` (содержимое прежнего `OFFLINE_SITE_ALLOWLIST`).
 - [x] 1.2 Перевести `build-learning-pages.test.ts` и `harness-levels.test.ts` на `SITE_FILE_LIST`.
-- [x] 1.3 Убрать вызов `writeOfflineArchive` из `scripts/build-learning-pages.ts`.
+- [x] 1.3 Убрать вызов `writeOfflineArchive` из `scripts/site/build/build-learning-pages.ts`.
 - [x] 1.4 Удалить `scripts/offline-site.ts`, `scripts/offline-site.test.ts`, `stryker.offline.config.json`; убрать офлайн-тест из
-      `scripts/site-navigation-contract.test.ts`.
+      `scripts/site/navigation/site-navigation-contract.test.ts`.
 
 ## 2. Карта курса и документы
 

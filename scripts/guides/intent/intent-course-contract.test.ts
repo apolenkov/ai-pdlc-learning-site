@@ -24,12 +24,12 @@ import {
   renderCourseMap,
   renderRouteSteps,
   ROUTE_STEPS,
-} from '../../course-map.ts';
+} from '../../site/navigation/course-map.ts';
 import { guideContent } from '../guide-content.ts';
-import { pageOutputPaths } from '../../pages-route-manifest.ts';
+import { pageOutputPaths } from '../../site/build/pages-route-manifest.ts';
 import { overview } from '../../../docs/pages/sdlc-development/guides/content/stage-i-overview.ts';
-import { assertMapSteps } from '../../course-names-contract-fixtures.ts';
-import { readPageSource } from '../../page-parts.ts';
+import { assertMapSteps } from '../../site/navigation/course-names-contract-fixtures.ts';
+import { readPageSource } from '../../site/build/page-parts.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
 const readSource = (path: string): Promise<string> => readFile(resolve(root, path), 'utf8');
@@ -260,14 +260,14 @@ await test('the intent course page carries the generated intent map', async () =
   assert.match(
     slot[1]!,
     /^\s*<!--[^]*?-->\s*$/u,
-    'only the generated-part note sits between the markers: the build replaces everything between them, so authored text there would disappear (scripts/build-learning-pages.ts)',
+    'only the generated-part note sits between the markers: the build replaces everything between them, so authored text there would disappear (scripts/site/build/build-learning-pages.ts)',
   );
   const names = await readCourseNames(root);
   const generated = await renderCourseMap(names, root, 'intent');
   assert.equal(
     await readIntentMapPart(root),
     generated,
-    `run: node scripts/course-map.ts --write (${INTENT_MAP_PART})`,
+    `run: node scripts/site/navigation/course-map.ts --write (${INTENT_MAP_PART})`,
   );
   const intent = await readIntentPageSource(root);
   assert.equal(
@@ -380,7 +380,11 @@ await test('intent route minutes follow the release switch and are shown once th
   // The films are published (Registry readback 5/5): the generated and the committed route carry the manifest durations.
   const released = await renderRouteSteps(names);
   assert.ok(minutesOf(released).every((seconds) => (seconds ?? 0) > 0));
-  assert.equal(await readSource(ROUTE_STEPS), released, 'run: node scripts/course-map.ts --write');
+  assert.equal(
+    await readSource(ROUTE_STEPS),
+    released,
+    'run: node scripts/site/navigation/course-map.ts --write',
+  );
   // What the browser strip renders from the committed route: the minutes of the films are on the intent map and the steps.
   for (const id of [null, 'i1', 'i4']) {
     const html = renderStrip(STEPS_INTENT, routeState(STEPS_INTENT, id, new Set()), id);

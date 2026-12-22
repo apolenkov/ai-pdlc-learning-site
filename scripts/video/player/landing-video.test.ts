@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 
-import { buildLearningSite } from '../../build-learning-pages.ts';
+import { buildLearningSite } from '../../site/build/build-learning-pages.ts';
 import { fetchGuideVideo } from '../release/fetch-guide-video.ts';
 import { addLandingVideo, LANDING_VIDEO, readLandingVideoManifest } from './landing-video.ts';
 import { mediaUrl } from '../release/media-release.ts';

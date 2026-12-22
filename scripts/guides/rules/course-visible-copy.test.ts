@@ -5,7 +5,7 @@ import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 
 import { guideContent, readGuideSource } from '../guide-content.ts';
-import { readPageSource } from '../../page-parts.ts';
+import { readPageSource } from '../../site/build/page-parts.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
 

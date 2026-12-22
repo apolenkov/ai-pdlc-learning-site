@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { dirname, posix } from 'node:path';
 import { build } from 'esbuild';
 
-import { examplePagePath } from '../example-pages.ts';
+import { examplePagePath } from '../site/pages/example-pages.ts';
 import { siteMarkdownLinks } from '../lib/markdown-links.ts';
 import { EXAMPLE_MARKDOWN } from '../guides/guide-content.ts';
 import { LANGUAGE_SWITCH_CSS, languageSwitchScript } from './bilingual-language-switch.ts';

@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import { readFile, rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
-import { readIntentPageSource } from '../../course-map.ts';
+import { readIntentPageSource } from '../../site/navigation/course-map.ts';
 import { addGuideVideo } from '../../video/player/guide-video.ts';
 import { fixture, playerFixture } from '../../video/player/guide-video-test-support.ts';
 import { renderGuide } from '../learner-guide-test-support.ts';
-import { readPageSource } from '../../page-parts.ts';
+import { readPageSource } from '../../site/build/page-parts.ts';
 
 const SITE_DIR = resolve(import.meta.dirname, '../../..', 'docs/pages/sdlc-development');
 const GUIDES_DIR = join(SITE_DIR, 'guides');

@@ -7,7 +7,7 @@ import { buildRoute, routeLabel } from '../../docs/pages/sdlc-development/route-
 
 import courseNames from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 
-import { escapeHtml, renderSiteNavigation } from '../site-navigation-contract.ts';
+import { escapeHtml, renderSiteNavigation } from '../site/navigation/site-navigation-contract.ts';
 
 const route = buildRoute(courseNames, {});
 const index = route.findIndex((step) => step.id === 'metarepo');

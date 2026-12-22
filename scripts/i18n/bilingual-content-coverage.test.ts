@@ -7,11 +7,11 @@ import test from 'node:test';
 import type { Page } from 'puppeteer-core';
 
 import { openBuiltSitePage } from '../lib/browser-test-support.ts';
-import { buildLearningSite } from '../build-learning-pages.ts';
+import { buildLearningSite } from '../site/build/build-learning-pages.ts';
 import { translatedPagePaths } from './bilingual-routes.ts';
-import { examplePagePath } from '../example-pages.ts';
+import { examplePagePath } from '../site/pages/example-pages.ts';
 import { EXAMPLE_MARKDOWN, PUBLIC_GUIDE_BINARY_ASSETS } from '../guides/guide-content.ts';
-import { pageOutputPaths } from '../pages-route-manifest.ts';
+import { pageOutputPaths } from '../site/build/pages-route-manifest.ts';
 import { truncateContext } from '../../docs/pages/sdlc-development/guides/renderer/copy-buttons.ts';
 import { findTranslation } from './core.ts';
 

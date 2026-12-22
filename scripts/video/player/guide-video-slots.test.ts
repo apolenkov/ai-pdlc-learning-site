@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { addGuideVideo, BLOCK_MAP, INTENT_OVERVIEW } from './guide-video.ts';
 import { placeFilm } from './guide-video-test-support.ts';
-import { readLearningEnhancementsCss } from '../../learning-enhancements-css.ts';
+import { readLearningEnhancementsCss } from '../../site/build/learning-enhancements-css.ts';
 
 await test('video chapter parsing rejects malformed, invalid and empty usable data before mounting a player', () => {
   const chapter = { n: 1, title: 'Шаг', step: 1, start: 0, speechStart: 0, end: 5 };

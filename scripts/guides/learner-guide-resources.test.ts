@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { guideContent, readGuideSource } from './guide-content.ts';
-import { readPageSource } from '../page-parts.ts';
+import { readPageSource } from '../site/build/page-parts.ts';
 
 const assertKiloDefault = (kiloSetup: string) => {
   assert.match(

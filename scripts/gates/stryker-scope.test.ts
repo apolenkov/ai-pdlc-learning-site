@@ -7,7 +7,7 @@ const ROOT = resolve(import.meta.dirname, '../..');
 const SCOPES = [
   {
     config: 'stryker.guard.config.json',
-    file: 'scripts/build-learning-pages.ts',
+    file: 'scripts/site/build/build-learning-pages.ts',
     mutated: [
       'const hashes',
       'export const planLearningSite',
@@ -21,7 +21,7 @@ const SCOPES = [
   },
   {
     config: 'stryker.course-map.config.json',
-    file: 'scripts/course-map.ts',
+    file: 'scripts/site/navigation/course-map.ts',
     mutated: [
       'export const spliceCourseMap',
       'export const renderRouteSteps',

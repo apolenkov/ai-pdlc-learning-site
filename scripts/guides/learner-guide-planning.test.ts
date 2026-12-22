@@ -8,7 +8,7 @@ import {
   visibleStepText,
 } from './contract/learner-guide-contract.ts';
 import { loadGuides, renderGuide, renderedStepHtml } from './learner-guide-test-support.ts';
-import { readPageSource } from '../page-parts.ts';
+import { readPageSource } from '../site/build/page-parts.ts';
 
 await test('C13 preserves branch checks before creation and scopes the step 3 alternate entry', async () => {
   const guides = await loadGuides();

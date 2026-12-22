@@ -2,13 +2,13 @@ import { type LearnerGuides } from './contract/learner-guide-contract.ts';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { readLearningEnhancementsCss } from '../learning-enhancements-css.ts';
+import { readLearningEnhancementsCss } from '../site/build/learning-enhancements-css.ts';
 import { guideContent } from './guide-content.ts';
 import { loadGuides, renderGuide } from './learner-guide-test-support.ts';
 import { renderStrip, STEPS } from '../../docs/pages/sdlc-development/route-strip/strip.ts';
 import { crumbItems } from '../../docs/pages/sdlc-development/route-strip/crumbs.ts';
 import { routeState } from '../../docs/pages/sdlc-development/route-strip/model.ts';
-import { readPageSource } from '../page-parts.ts';
+import { readPageSource } from '../site/build/page-parts.ts';
 
 const assertDownloadableMarkdownExample = async (stage: LearnerGuides['0a']) => {
   const extra = stage.steps[0]!.advanced ?? '';

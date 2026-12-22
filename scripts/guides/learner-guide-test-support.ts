@@ -3,7 +3,7 @@ import { createContext, runInContext } from 'node:vm';
 import { guideContent, readGuideScriptSource } from './guide-content.ts';
 import { semanticCopy } from './contract/learner-guide-contract-common.ts';
 import { type LearnerGuides } from './contract/learner-guide-contract.ts';
-import { escapeHtml } from '../site-navigation-contract.ts';
+import { escapeHtml } from '../site/navigation/site-navigation-contract.ts';
 
 // These assertions inspect instructional meaning rather than prose line breaks.
 // Command/document fixtures remain raw; build-protected-pages tests exercise the

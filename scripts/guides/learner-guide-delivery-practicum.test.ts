@@ -5,7 +5,7 @@ import { loadGuides, renderGuide, renderedStepHtml } from './learner-guide-test-
 import { renderStrip, STEPS } from '../../docs/pages/sdlc-development/route-strip/strip.ts';
 import { crumbItems } from '../../docs/pages/sdlc-development/route-strip/crumbs.ts';
 import { routeState } from '../../docs/pages/sdlc-development/route-strip/model.ts';
-import { readPageSource } from '../page-parts.ts';
+import { readPageSource } from '../site/build/page-parts.ts';
 
 await test('the delivery practicum renders seven role-led steps after step 5 and an archive after merge', async () => {
   const guide = (await loadGuides()).delivery;

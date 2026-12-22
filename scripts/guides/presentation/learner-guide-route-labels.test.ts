@@ -5,9 +5,9 @@ import { resolve } from 'node:path';
 import test from 'node:test';
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import routeSteps from '../../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
-import { resolveCourseNames } from '../../course-names.ts';
+import { resolveCourseNames } from '../../site/navigation/course-names.ts';
 import { renderGuide } from '../learner-guide-test-support.ts';
-import { readPageSource } from '../../page-parts.ts';
+import { readPageSource } from '../../site/build/page-parts.ts';
 
 const names: Record<string, { title: string; short: string; file: string }> = courseNames.guides;
 const normalize = (value: string): string => value.replace(/\s+/gu, ' ').trim();

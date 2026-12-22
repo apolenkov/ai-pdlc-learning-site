@@ -3,7 +3,7 @@ import test from 'node:test';
 import { readFile } from 'node:fs/promises';
 import names from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { renderGuide } from './learner-guide-test-support.ts';
-import { readLearningEnhancementsCss } from '../learning-enhancements-css.ts';
+import { readLearningEnhancementsCss } from '../site/build/learning-enhancements-css.ts';
 
 const pages = new Set(Object.values(names.guides).map(({ file }) => file));
 const linkMark = (file: string) => `⟦${file}⟧`;

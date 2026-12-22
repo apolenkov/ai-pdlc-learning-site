@@ -10,7 +10,7 @@ import {
   renderedStepHtml,
   disclosureText,
 } from './learner-guide-test-support.ts';
-import { readPageSource } from '../page-parts.ts';
+import { readPageSource } from '../site/build/page-parts.ts';
 
 await test('legacy entry teaches the first Change, preserves the step 5 rail and separates archive from analysis', async () => {
   const html = await renderGuide('4-legacy');

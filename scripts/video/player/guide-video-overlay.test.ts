@@ -6,10 +6,10 @@ import { runInNewContext } from 'node:vm';
 import route from '../../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
 import { routeLabel } from '../../../docs/pages/sdlc-development/guides/renderer/common.ts';
 import { bundleTestScript } from '../../lib/browser-test-support.ts';
-import { buildLearningSite } from '../../build-learning-pages.ts';
+import { buildLearningSite } from '../../site/build/build-learning-pages.ts';
 import { addGuideVideo, GUIDE_VIDEOS, GUIDE_VIDEO_DIR, sha256 } from './guide-video.ts';
 import { fixture, mp4 } from './guide-video-test-support.ts';
-import { escapeHtml } from '../../site-navigation-contract.ts';
+import { escapeHtml } from '../../site/navigation/site-navigation-contract.ts';
 
 const nextPages: Record<string, string[]> = {
   'p1-zachem.html': ['p2-git.html'],

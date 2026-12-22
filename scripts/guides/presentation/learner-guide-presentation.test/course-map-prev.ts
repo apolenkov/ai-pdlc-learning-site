@@ -10,8 +10,8 @@ import courseNames from '../../../../docs/pages/sdlc-development/course-names.js
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import test from 'node:test';
-import { readIntentPageSource } from '../../../course-map.ts';
-import { readPageSource } from '../../../page-parts.ts';
+import { readIntentPageSource } from '../../../site/navigation/course-map.ts';
+import { readPageSource } from '../../../site/build/page-parts.ts';
 
 await test('the map and back arrows follow the course order, with a separate prerequisite on the first intent card', async () => {
   const pages = {

@@ -36,7 +36,7 @@ export const PUBLIC_GUIDE_BINARY_ASSETS: readonly string[] = [
 /**
  * Course documents copied unchanged into the published site.
  * `metarepository.md` is the exception: the build assembles it from its parts in
- * `scripts/build-learning-pages.ts` before writing the download.
+ * `scripts/site/build/build-learning-pages.ts` before writing the download.
  */
 export const PUBLIC_GUIDE_DOCUMENT_ASSETS = [
   'metarepository.md',
@@ -53,7 +53,7 @@ export const PUBLIC_GUIDE_DOCUMENT_ASSETS = [
   'examples/intent-markdown/intent.md',
 ] as const;
 
-/** Every example file written in Markdown: each one also gets a readable HTML page (scripts/example-pages.ts). */
+/** Every example file written in Markdown: each one also gets a readable HTML page (scripts/site/pages/example-pages.ts). */
 export const EXAMPLE_MARKDOWN: readonly string[] = [
   ...PUBLIC_GUIDE_BINARY_ASSETS,
   ...PUBLIC_GUIDE_DOCUMENT_ASSETS,

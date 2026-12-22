@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { type GuideId, type LearnerGuides } from './contract/learner-guide-contract.ts';
-import { readLearningEnhancementsCss } from '../learning-enhancements-css.ts';
+import { readLearningEnhancementsCss } from '../site/build/learning-enhancements-css.ts';
 import {
   loadGuides,
   renderGuide,
