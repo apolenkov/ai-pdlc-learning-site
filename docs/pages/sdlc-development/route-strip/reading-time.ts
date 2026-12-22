@@ -1,6 +1,6 @@
 // Reading time per guide: counted only while the tab is visible, kept only in this browser, never sent.
 import { safeStorage } from './progress.ts';
-import { STEPS } from './strip.ts';
+import { STEPS } from './steps.ts';
 
 export const READING_KEY = 'customdev-course-time:v1';
 export type Times = Record<string, number>;

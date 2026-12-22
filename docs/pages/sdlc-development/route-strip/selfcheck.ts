@@ -10,7 +10,7 @@ import {
   safeStorage,
   writeChecked,
 } from './progress.ts';
-import { STEPS } from './strip.ts';
+import { STEPS } from './steps.ts';
 
 const UPDATE = 'course-route:update';
 const FINAL_STAGE = 'delivery';
