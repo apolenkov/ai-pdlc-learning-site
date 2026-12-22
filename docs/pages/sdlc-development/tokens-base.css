@@ -35,6 +35,7 @@
   atmosphere,
   motion,
   next-step,
+  buttons,
   hebrew,
   overrides;
 
@@ -62,7 +63,7 @@
   --course-amber-text: #8f5610;
   /* Control-only border: 3.11:1 on #fffdf8, 3.16:1 on #fff. Dividers keep --course-line. */
   --course-line-control: #8a938d;
-  /* Control-only border for paper/subtle fills: 3.91:1 on #f3f0e8, 4.38:1 on #fffdf8. */
+  /* Control-only border for every light surface: 4.38:1 on #fffdf8, 3.94:1 on #f4f1e8, 3.80:1 on #e3f0ea, 3.70:1 on #eceae4. */
   --course-line-control-paper: #6f7a75;
   --course-risk: #9b4a3d;
   /* Poster palette (course films, catalog hero): paper-0, ink-strong and green above, plus this amber for text on paper (4.9:1 on paper-0, 5.4:1 on paper-1). */

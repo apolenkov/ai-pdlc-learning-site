@@ -3,6 +3,12 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 
+import {
+  buttonState,
+  parseStyleRules,
+  resolveStyleProperty,
+  type ButtonStateName,
+} from '../../lib/css-test-support.ts';
 import { planLearningSite } from '../build/build-learning-pages.ts';
 
 type Sheet = Readonly<{ name: string; css: string }>;
@@ -30,7 +36,7 @@ function topLevel(css: string): string[] {
 const PLAYER = 'guides/assets/video/guide-video.css';
 const PAGES = resolve(import.meta.dirname, '../../../docs/pages/sdlc-development');
 
-async function publishedSheets(): Promise<Sheet[]> {
+async function readPublishedSheets(): Promise<Sheet[]> {
   const sheets: Sheet[] = [{ name: PLAYER, css: await readFile(resolve(PAGES, PLAYER), 'utf8') }];
   for (const entry of await planLearningSite()) {
     if (!/\.(?:css|html)$/u.test(entry.path)) continue;
@@ -43,8 +49,23 @@ async function publishedSheets(): Promise<Sheet[]> {
   return sheets;
 }
 
+let publishedPromise: Promise<Sheet[]> | undefined;
+const publishedSheets = (): Promise<Sheet[]> => {
+  publishedPromise ??= readPublishedSheets();
+  return publishedPromise;
+};
+
 const ORDER = /^@layer\s+([^{]+)$/u;
 const BLOCK = /^@layer\s+([\w.-]+)$/u;
+
+const layerOrderOf = (sheets: readonly Sheet[]): string[] => {
+  const tokens = sheets.find(({ name }) => name === 'tokens-base.css');
+  assert.ok(tokens, 'missing tokens-base.css');
+  const order = ORDER.exec(topLevel(tokens.css)[0] ?? '')?.[1]?.split(/\s*,\s*/u) ?? [];
+  assert.ok(order.length > 1, 'tokens-base.css starts with the layer order');
+  assert.equal(new Set(order).size, order.length, 'a layer is listed once');
+  return order;
+};
 
 await test('the cascade order is one list and every published rule sits in a layer of it', async () => {
   const sheets = await publishedSheets();
@@ -54,11 +75,7 @@ await test('the cascade order is one list and every published rule sits in a lay
       sheets.some((sheet) => sheet.name === name),
       `${name} is checked`,
     );
-  const tokens = sheets.find(({ name }) => name === 'tokens-base.css');
-  assert.ok(tokens, 'missing tokens-base.css');
-  const order = ORDER.exec(topLevel(tokens.css)[0] ?? '')?.[1]?.split(/\s*,\s*/u) ?? [];
-  assert.ok(order.length > 1, 'tokens-base.css starts with the layer order');
-  assert.equal(new Set(order).size, order.length, 'a layer is listed once');
+  const order = layerOrderOf(sheets);
 
   const used = new Set<string>();
   for (const { name, css } of sheets) {
@@ -72,4 +89,50 @@ await test('the cascade order is one list and every published rule sits in a lay
     }
   }
   assert.deepEqual([...used].sort(), [...order].sort(), 'every listed layer is in use');
+});
+
+const LINK_RULE_SHEETS = [
+  'guides/guide.css',
+  'landing.css',
+  'guides/learning-enhancements/01-step-shell-and-platforms.css',
+] as const;
+const BUTTON_KINDS = ['primary', 'secondary', 'link'] as const;
+const BUTTON_STATES: readonly ButtonStateName[] = ['rest', 'hover', 'active', 'focus', 'disabled'];
+
+await test('button colours win over link rules from guide, landing and lesson sheets in every state', async () => {
+  const sheets = await publishedSheets();
+  const order = layerOrderOf(sheets);
+  const allRules = [];
+  const buttonRules = [];
+  let nextOrder = 0;
+  for (const name of ['buttons.css', ...LINK_RULE_SHEETS]) {
+    const sheet = sheets.find((item) => item.name === name);
+    assert.ok(sheet, `missing ${name}`);
+    const parsed = parseStyleRules(sheet.css, { startOrder: nextOrder });
+    allRules.push(...parsed);
+    if (name === 'buttons.css') buttonRules.push(...parsed);
+    const last = parsed.at(-1);
+    if (last) nextOrder = last.order + 1;
+  }
+  assert.ok(
+    allRules.some(
+      (item) =>
+        item.layer !== 'buttons' &&
+        item.declarations.has('color') &&
+        /(^|[\s,])a(?=[:.#[\s,]|$)/u.test(item.selector),
+    ),
+    'the link rules of the other sheets are part of the cascade',
+  );
+  for (const kind of BUTTON_KINDS)
+    for (const poster of [false, true])
+      for (const state of BUTTON_STATES) {
+        const element = buttonState(kind, poster, state);
+        const label = `${kind}${poster ? ' poster' : ''} ${state}`;
+        const expected = resolveStyleProperty(buttonRules, element, 'color', order);
+        assert.ok(expected, `${label}: buttons.css sets a colour`);
+        const actual = resolveStyleProperty(allRules, element, 'color', order);
+        assert.ok(actual, `${label}: a colour rule matches`);
+        assert.equal(actual.layer, 'buttons', `${label}: ${actual.layer} wins over buttons`);
+        assert.equal(actual.declarations.get('color'), expected.declarations.get('color'), label);
+      }
 });

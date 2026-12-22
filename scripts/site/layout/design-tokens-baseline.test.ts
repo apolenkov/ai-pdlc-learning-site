@@ -4,6 +4,12 @@ import { relative, resolve } from 'node:path';
 import test from 'node:test';
 
 import { measure, rawColorsOf, rootTokens, type CoreMetrics } from './design-tokens-metrics.ts';
+import {
+  buttonState,
+  parseStyleRules,
+  resolveStyleProperty,
+  type ButtonStateName,
+} from '../../lib/css-test-support.ts';
 import { LANGUAGE_SWITCH_CSS } from '../../i18n/bilingual-language-switch.ts';
 
 const PAGES = resolve(import.meta.dirname, '../../../docs/pages/sdlc-development');
@@ -166,4 +172,104 @@ await test('the route strip and the guide use the tokens of the contract, not lo
   const guide = readFileSync(resolve(PAGES, 'guides/guide.css'), 'utf8');
   assert.match(guide, /--line-strong: var\(--course-line-strong\)/u);
   assert.match(guide, /--graphite: var\(--course-graphite\)/u);
+});
+
+type Rgb = readonly [number, number, number];
+type ButtonKind = 'primary' | 'secondary' | 'link';
+
+const LIGHT_SURFACES = [
+  '--course-paper-1',
+  '--course-paper-0',
+  '--course-green-soft',
+  '--course-gray-fill',
+] as const;
+const POSTER_SURFACES = ['--course-poster-route'] as const;
+const BUTTON_KINDS: readonly ButtonKind[] = ['primary', 'secondary', 'link'];
+const BUTTON_STATES: readonly ButtonStateName[] = ['rest', 'hover', 'active', 'focus', 'disabled'];
+
+const parseColor = (value: string): Rgb => {
+  const hex = value.trim().replace(/^#/u, '');
+  const full = hex.length === 3 ? [...hex].map((part) => `${part}${part}`).join('') : hex;
+  assert.match(full, /^[0-9a-f]{6}$/iu, `colour ${value}`);
+  const channel = (offset: number): number => Number.parseInt(full.slice(offset, offset + 2), 16);
+  return [channel(0), channel(2), channel(4)];
+};
+
+const tokenColor = (value: string, tokens: ReadonlyMap<string, string>): Rgb | undefined => {
+  if (value.trim() === 'transparent') return undefined;
+  const name = /var\((--course-[\w-]+)\)/u.exec(value)?.[1];
+  assert.ok(name, `colour must use a course token: ${value}`);
+  const color = tokens.get(name);
+  assert.ok(color, `missing token ${name}`);
+  return parseColor(color);
+};
+
+const channelLuminance = (value: number): number => {
+  const channel = value / 255;
+  return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+};
+
+const luminance = ([red, green, blue]: Rgb): number =>
+  0.2126 * channelLuminance(red) +
+  0.7152 * channelLuminance(green) +
+  0.0722 * channelLuminance(blue);
+
+const contrastRatio = (foreground: Rgb, background: Rgb): number => {
+  const foregroundLuminance = luminance(foreground);
+  const backgroundLuminance = luminance(background);
+  const lighter = Math.max(foregroundLuminance, backgroundLuminance);
+  const darker = Math.min(foregroundLuminance, backgroundLuminance);
+  return (lighter + 0.05) / (darker + 0.05);
+};
+
+await test('every button kind and state has the required contrast on its allowed surfaces', () => {
+  const tokens = rootTokens(readFileSync(resolve(PAGES, TOKENS), 'utf8'));
+  const rules = parseStyleRules(readFileSync(resolve(PAGES, 'buttons.css'), 'utf8'));
+  const layers = ['buttons'];
+  const valueOf = (state: ReturnType<typeof buttonState>, property: string): string | undefined =>
+    resolveStyleProperty(rules, state, property, layers)?.declarations.get(property);
+  const failures: string[] = [];
+  const requireContrast = (
+    label: string,
+    foreground: string,
+    background: Rgb,
+    minimum: number,
+  ): void => {
+    const color = tokenColor(foreground, tokens);
+    assert.ok(color, `${label}: colour ${foreground}`);
+    const ratio = contrastRatio(color, background);
+    if (ratio < minimum) failures.push(`${label}: ${ratio.toFixed(2)} < ${minimum}`);
+  };
+
+  for (const kind of BUTTON_KINDS)
+    for (const poster of [false, true]) {
+      for (const state of BUTTON_STATES) {
+        if (kind === 'link' && state === 'disabled') continue;
+        const element = buttonState(kind, poster, state);
+        const label = `${kind}${poster ? ' poster' : ''} ${state}`;
+        const foreground = valueOf(element, 'color');
+        assert.ok(foreground, `${label}: text colour`);
+        const backgroundRaw = valueOf(element, 'background-color') ?? 'transparent';
+        const ownBackground = tokenColor(backgroundRaw, tokens);
+        const surfaces = poster ? POSTER_SURFACES : LIGHT_SURFACES;
+        for (const surfaceName of surfaces) {
+          const surface = tokenColor(`var(${surfaceName})`, tokens);
+          assert.ok(surface, `${label}: surface ${surfaceName}`);
+          requireContrast(`${label} on ${surfaceName}`, foreground, ownBackground ?? surface, 4.5);
+          if (kind === 'secondary' && state !== 'disabled') {
+            const border = valueOf(element, 'border-color');
+            assert.ok(border, `${label}: border colour`);
+            requireContrast(`${label} border on ${surfaceName}`, border, surface, 3);
+            if (ownBackground)
+              requireContrast(`${label} border on its fill`, border, ownBackground, 3);
+          }
+          if (state === 'focus') {
+            const outline = valueOf(element, 'outline-color');
+            assert.ok(outline, `${label}: outline colour`);
+            requireContrast(`${label} focus on ${surfaceName}`, outline, surface, 3);
+          }
+        }
+      }
+    }
+  assert.deepEqual(failures, [], failures.join('\n'));
 });

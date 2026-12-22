@@ -6,6 +6,7 @@ import { dirname, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
+import { usesCourseFont } from '../../i18n/bilingual-ui.ts';
 import { planLearningSite } from './build-learning-pages.ts';
 import type { SiteEntry } from './course-pages.ts';
 
@@ -79,20 +80,30 @@ await test('the site publishes the Inter files and the license in every language
   }
 });
 
-await test('every course page links buttons.css from the published site', async () => {
+await test('course pages link buttons.css and pages without the course font do not', async () => {
   const plan = await planLearningSite();
   const published = new Set(plan.map((entry) => entry.path));
   let checked = 0;
+  let withoutCourseFont = 0;
   for (const entry of plan) {
     if (!entry.path.endsWith('.html')) continue;
     const html = await entryText(entry);
     if (REDIRECT.test(html)) continue;
-    checked += 1;
-    const link = linksOf(html, 'stylesheet').find((attributes) =>
+    const buttonsLink = linksOf(html, 'stylesheet').find((attributes) =>
       attributes.get('href')?.endsWith('buttons.css'),
     );
-    assert.ok(link, `${entry.path}: buttons.css link`);
-    const href = link.get('href') ?? '';
+    if (!usesCourseFont(html)) {
+      withoutCourseFont += 1;
+      assert.equal(
+        buttonsLink,
+        undefined,
+        `${entry.path}: page without course font has no buttons`,
+      );
+      continue;
+    }
+    checked += 1;
+    assert.ok(buttonsLink, `${entry.path}: buttons.css link`);
+    const href = buttonsLink.get('href') ?? '';
     const target = publishedPath(entry.path, href);
     assert.ok(
       target && published.has(target),
@@ -100,23 +111,30 @@ await test('every course page links buttons.css from the published site', async 
     );
   }
   assert.ok(checked > 50, `checked pages: ${checked}`);
+  assert.ok(withoutCourseFont > 0, `pages without course font: ${withoutCourseFont}`);
 });
 
-await test('published pages preload Inter files according to their language', async () => {
+await test('course pages preload Inter files according to their language and others do not', async () => {
   const plan = await planLearningSite();
   const published = new Set(plan.map((entry) => entry.path));
   let checked = 0;
+  let withoutCourseFont = 0;
   for (const entry of plan) {
     if (!entry.path.endsWith('.html')) continue;
     const html = await entryText(entry);
     if (REDIRECT.test(html)) continue;
-    const language = HTML_LANGUAGE.exec(html)?.[1];
-    assert.ok(language, `${entry.path}: html language`);
     const preloads = linksOf(html, 'preload').filter(
       (attributes) =>
         attributes.get('as') === 'font' && attributes.get('href')?.includes('fonts/inter-'),
     );
     const hrefs = preloads.map((attributes) => attributes.get('href') ?? '');
+    if (!usesCourseFont(html)) {
+      withoutCourseFont += 1;
+      assert.deepEqual(hrefs, [], `${entry.path}: page without course font preloads no font`);
+      continue;
+    }
+    const language = HTML_LANGUAGE.exec(html)?.[1];
+    assert.ok(language, `${entry.path}: html language`);
     assert.ok(
       hrefs.some((href) => href.endsWith('fonts/inter-latin.woff2')),
       `${entry.path}: latin preload`,
@@ -137,6 +155,7 @@ await test('published pages preload Inter files according to their language', as
     checked += 1;
   }
   assert.ok(checked > 50, `checked pages: ${checked}`);
+  assert.ok(withoutCourseFont > 0, `pages without course font: ${withoutCourseFont}`);
 });
 
 await test('the third-party notices name the site fonts and the license beside them', async () => {

@@ -38,7 +38,7 @@ line-height no lower than 1.05 (tighter only for Display in the presentation).
 ## Colour
 
 Contrast in the table is measured on the sheet; on the quiet surface; on the
-green surface.
+green surface; on the disabled fill.
 
 | Role                          | Variable                      | Value     | Contrast               |
 | ----------------------------- | ----------------------------- | --------- | ---------------------- |
@@ -51,8 +51,8 @@ green surface.
 | Action under the pointer      | `--course-green-deep`         | `#1a5443` | white on it 8.78       |
 | Action pressed                | `--course-green-active`       | `#143f33` | white on it 11.74      |
 | Section line                  | `--course-line`               | `#d6d0c4` | decoration             |
-| Control border on the sheet   | `--course-line-control`       | `#8a938d` | 3.11                   |
-| Control border on quiet paper | `--course-line-control-paper` | `#6f7a75` | 3.94 on quiet paper    |
+| Control border on the sheet     | `--course-line-control`       | `#8a938d` | 3.11                   |
+| Control border on every surface | `--course-line-control-paper` | `#6f7a75` | 4.38; 3.94; 3.80; 3.70 |
 | Focus                         | `--course-blue`               | `#3f6f88` | 5.38; 4.84             |
 | Error                         | `--course-risk`               | `#9b4a3d` | 6.00                   |
 | Disabled: fill                | `--course-gray-fill`          | `#eceae4` | —                      |
@@ -191,15 +191,16 @@ Classes: `.btn` with `.btn--primary`, `.btn--secondary` or `.btn--link`; small a
 
 | State    | Primary                          | Secondary                                               | Link                      |
 | -------- | -------------------------------- | ------------------------------------------------------- | ------------------------- |
-| Rest     | fill `#216650`, white text       | border 1 px `#8a938d`, transparent fill, text `#1f2d2a` | `#216650`, 1 px underline |
+| Rest     | fill `#216650`, white text       | border 1 px `#6f7a75`, transparent fill, text `#1f2d2a` | `#216650`, 1 px underline |
 | Hover    | fill `#1a5443`                   | border `#216650`, fill `#e3f0ea`, text `#1a5443`        | `#1a5443`, 2 px underline |
 | Pressed  | fill `#143f33`                   | border and text `#143f33`, fill `#e3f0ea`               | as on hover               |
 | Focus    | 3 px `#3f6f88` outline, offset 2 | same                                                    | same                      |
 | Disabled | fill `#eceae4`, text `#6d675c`   | same                                                    | does not exist            |
 
 On the poster, primary: fill `#ffd98a`, hover `#ffe6b3`, pressed `#f2c66b`, text
-`#172b26`. Secondary: border `#7f9b90`, text `#f3f7f2`, hover border `#b1eccb` and
-fill `#223a34`, pressed fill `#2c4841`. Focus `#ffd98a`.
+`#172b26`. Secondary: border `#7f9b90`, text `#f3f7f2`, hover border `#b1eccb`,
+fill `#223a34`, text `#f3f7f2`, pressed fill `#2c4841`, text `#f3f7f2`. Link:
+`#b1eccb`, hover and pressed text `#f3f7f2`. Focus `#ffd98a`.
 
 Primary button targets:
 

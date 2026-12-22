@@ -1,4 +1,4 @@
-@layer base {
+@layer buttons {
   /* The three button kinds of the course look (DESIGN.md) and their states. */
   .btn {
     display: inline-flex;
@@ -46,7 +46,7 @@
   }
 
   .btn--secondary {
-    border-color: var(--course-line-control);
+    border-color: var(--course-line-control-paper);
     background: transparent;
     color: var(--course-ink-strong);
   }
@@ -104,15 +104,30 @@
   .btn--secondary.btn--poster:hover:not(:disabled):not([aria-disabled='true']) {
     border-color: var(--course-poster-mint);
     background: var(--course-poster-control-hover);
+    color: var(--course-poster-paper);
   }
 
   .btn--secondary.btn--poster:active:not(:disabled):not([aria-disabled='true']) {
     border-color: var(--course-poster-mint);
     background: var(--course-poster-control-active);
+    color: var(--course-poster-paper);
+  }
+
+  .btn--link.btn--poster {
+    color: var(--course-poster-mint);
+  }
+
+  .btn--link.btn--poster:hover:not(:disabled):not([aria-disabled='true']),
+  .btn--link.btn--poster:active:not(:disabled):not([aria-disabled='true']) {
+    color: var(--course-poster-paper);
   }
 
   .btn--poster:focus-visible {
     outline-color: var(--course-poster-gold);
+  }
+
+  .btn[hidden] {
+    display: none;
   }
 
   .btn--s {
