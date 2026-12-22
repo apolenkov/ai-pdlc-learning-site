@@ -19,7 +19,7 @@ let outputDir = '';
 
 const sourceFingerprint = async (): Promise<string> => {
   const hash = createHash('sha256');
-  for (const base of ['docs', 'scripts', 'standards', 'skills']) {
+  for (const base of ['data', 'docs', 'scripts', 'standards', 'skills']) {
     for (const file of (await walk(resolve(ROOT, base))).sort())
       hash.update(file).update(await readFile(file));
   }

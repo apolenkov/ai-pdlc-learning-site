@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 
-const CATALOGS = 'scripts/i18n/catalogs';
+const CATALOGS = 'data/i18n/en';
 const englishTargets = (): Array<[string, string]> =>
   readdirSync(CATALOGS)
     .filter((name) => name.endsWith('.json'))

@@ -238,7 +238,7 @@ await test('route strip, back/next navigation, lesson list and next-step block p
   assert.match(intentPage.labels.en, /^Continue: Step 5 · Product context →$/u);
 
   const sharedHebrew = await import('node:fs/promises').then(({ readFile }) =>
-    readFile('scripts/i18n/hebrew/catalogs/shared-03.json', 'utf8'),
+    readFile('data/i18n/he/shared-03.json', 'utf8'),
   );
   assert.ok(sharedHebrew.includes('Разработка · Архитектура и дизайн'));
 });

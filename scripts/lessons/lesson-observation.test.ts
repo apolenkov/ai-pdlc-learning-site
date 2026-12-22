@@ -251,7 +251,7 @@ await test('Hebrew diagram labels keep Hebrew first and no doubled preposition i
     assert.doesNotMatch(value, /ב־\s+ב-/u, 'no doubled Hebrew preposition before a link');
   for (const part of ['01', '02', '03']) {
     const catalog: unknown = JSON.parse(
-      readFileSync(`scripts/i18n/hebrew/catalogs/guides__o1-observation-${part}.json`, 'utf8'),
+      readFileSync(`data/i18n/he/guides__o1-observation-${part}.json`, 'utf8'),
     );
     assert.ok(isStringRecord(catalog), `Hebrew catalog ${part} is a record of strings`);
     for (const [source, value] of Object.entries(catalog)) {

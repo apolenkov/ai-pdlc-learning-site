@@ -11,7 +11,7 @@ const isTranslationCatalog = (value: unknown): value is Record<string, string> =
   !Array.isArray(value) &&
   Object.values(value).every((translation: unknown) => typeof translation === 'string');
 
-const catalogDirectory = resolve(import.meta.dirname, 'catalogs');
+const catalogDirectory = resolve(import.meta.dirname, '../../data/i18n/en');
 
 await test('all page catalog source-to-English pairs preserve Latin terms, identifiers, code, and numeric values', () => {
   const findings = readdirSync(catalogDirectory)

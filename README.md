@@ -44,7 +44,7 @@ docs/pages/sdlc-development/     HTML, CSS and TypeScript of the course, written
         │  npm run build:site    TypeScript run directly by Node, no site framework
         ▼
 dist/site/                       English (root), /ru/ and /he/ pages; English and Hebrew come from
-        │                        phrase catalogs in scripts/i18n/; films are pinned by SHA-256
+        │                        phrase catalogs in data/i18n/; films are pinned by SHA-256
         │                        to the media-v1 release
         ▼
 checks on every pull request ──► GitHub Pages, published from main only

@@ -392,6 +392,7 @@ await test('active source trees contain no retired team name except the external
       '--others',
       '--exclude-standard',
       '--',
+      'data',
       'docs/pages',
       'scripts',
       'video/block-0a/film',

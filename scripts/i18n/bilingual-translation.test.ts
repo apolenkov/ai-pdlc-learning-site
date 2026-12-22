@@ -95,7 +95,7 @@ await test('Russian stays byte-identical and dynamic data keeps its structure', 
 });
 
 await test('every page dictionary loads independently and pilot selections merge cleanly', () => {
-  const catalogFiles = readdirSync(new URL('./catalogs/', import.meta.url)).filter((name) =>
+  const catalogFiles = readdirSync(new URL('../../data/i18n/en/', import.meta.url)).filter((name) =>
     name.endsWith('.json'),
   );
   assert.ok(catalogFiles.length > 0);

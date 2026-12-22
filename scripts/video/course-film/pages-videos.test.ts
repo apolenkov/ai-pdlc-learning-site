@@ -384,7 +384,7 @@ await test('Pages verifies localized tracks against manifests in one shared medi
   const sourceRoot = process.cwd();
   const root = await mkdtemp(resolve(tmpdir(), 'pages-videos-'));
   t.after(() => rm(root, { recursive: true, force: true }));
-  await symlink(resolve('scripts'), resolve(root, 'scripts'));
+  for (const folder of ['scripts', 'data']) await symlink(resolve(folder), resolve(root, folder));
   const guideBytes = await createGuideFixture(sourceRoot, root);
   const hebrewTrackFiles = await createLandingFixture(sourceRoot, root);
   const siteRoot = resolve(root, 'dist/site');

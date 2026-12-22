@@ -107,7 +107,7 @@ const missingTerms = (source: string, translated: string): string[] => {
 };
 
 await test('Hebrew catalogs preserve Latin terms, code literals and numbers from the source', async () => {
-  const dir = 'scripts/i18n/hebrew/catalogs';
+  const dir = 'data/i18n/he';
   const failures: string[] = [];
   for (const file of (await readdir(dir)).sort()) {
     const catalog: unknown = JSON.parse(await text(join(dir, file)));
@@ -259,7 +259,7 @@ await test('Hebrew arrows follow the right-to-left reading direction', async () 
   assert.deepEqual(expectedArrows('Проблема → цель', 'בעיה ← מטרה'), ['←']);
   assert.deepEqual(expectedArrows('Settings → Providers', 'Settings → Providers'), ['→']);
   assert.deepEqual(expectedArrows('Правка → Commit → Push', 'תיקון ← Commit ← Push'), ['←', '←']);
-  const folder = 'scripts/i18n/hebrew/catalogs';
+  const folder = 'data/i18n/he';
   const wrong: string[] = [];
   for (const file of await readdir(folder)) {
     const catalog: unknown = JSON.parse(await text(join(folder, file)));
