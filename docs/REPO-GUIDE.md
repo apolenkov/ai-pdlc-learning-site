@@ -2,7 +2,10 @@
 
 ## Структура и источники
 
-- Исходники сайта: `docs/pages/sdlc-development/`. Тексты гайдов — `guides/guide-stages.ts`, отрисовка — `guides/guide-data.ts`.
+- Исходники сайта: `docs/pages/sdlc-development/`. Тексты гайдов — `guides/guide-stages.ts`, отрисовка — `guides/renderer/`.
+  Сборка (`scripts/guides/lesson-page.ts`) записывает готовый урок, крошки и полосу маршрута в HTML каждого языка.
+  В браузере работает только `guides/guide-data.ts`: копирование, схемы, раскрытие блоков. Словарь перевода урока
+  содержит лишь строки, которые ещё выводят скрипты (`scripts/i18n/page-dictionary.ts`).
 - `dist/` — только результат сборки, не правится вручную и не коммитится. `guides/metarepository.html` не существует в исходниках:
   страница строится из двух файлов: `guides/metarepository.md` и `guides/metarepository/01-steps.md`.
 - Карта курса на `guides/intent.html` тоже не в странице: между пустыми маркерами `<!-- course-map:start/end -->`
