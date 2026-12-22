@@ -4,6 +4,7 @@ import { createContext, runInContext } from 'node:vm';
 
 import { ROUTE_RESERVE_SCRIPT } from '../../docs/pages/sdlc-development/route-strip/reserve.ts';
 import { stepAnchor } from '../../docs/pages/sdlc-development/guides/renderer/common.ts';
+import { withoutTags } from '../lib/html-text.ts';
 import { planLearningSite } from '../site/build/build-learning-pages.ts';
 import { guideContent } from './guide-content.ts';
 import { fillLessonPage, lessonIdOf, placeLessonRoute } from './lesson-page.ts';
@@ -26,7 +27,7 @@ const between = (html: string, start: string, end: string): string => {
   const at = html.indexOf(start);
   return at < 0 ? '' : html.slice(at, html.indexOf(end, at));
 };
-const text = (html: string): string => html.replace(/<[^>]*>/gu, ' ').trim();
+const text = (html: string): string => withoutTags(html, ' ').trim();
 
 await test('every lesson of the common renderer is built in three languages', () => {
   assert.equal(lessons.length, 19 * LOCALES.length);

@@ -7,6 +7,7 @@ import {
 } from '../../docs/pages/sdlc-development/guides/renderer/lesson.ts';
 import { readMetarepositoryGuide } from './build-metarepository-guide.ts';
 import { bundleBrowserScript } from '../lib/bundle-browser-script.ts';
+import { withoutTags } from '../lib/html-text.ts';
 import { guideContent, readGuideScript } from './guide-content.ts';
 import { semanticCopy } from './contract/learner-guide-contract-common.ts';
 import { type LearnerGuides } from './contract/learner-guide-contract.ts';
@@ -169,8 +170,7 @@ export const supplementSections = (step: string): RenderedDisclosure[] => {
 };
 
 export const disclosureText = (html: string): string =>
-  html
-    .replace(/<[^>]*>/gu, ' ')
+  withoutTags(html, ' ')
     .replace(/\s+\(в новой вкладке\)/giu, '')
     .replace(/\s+↗/gu, '')
     .replace(/\s+/gu, ' ')
