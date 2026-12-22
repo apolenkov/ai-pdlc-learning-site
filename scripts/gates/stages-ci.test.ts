@@ -33,7 +33,12 @@ const entries = list(
     stage: text(fields['stage'], 'stage'),
     commands: text(fields['commands'], 'commands'),
     nodeVersionFile: text(fields['node-version-file'], 'node-version-file'),
+    minTests: fields['min-tests'],
   };
+});
+
+await test('every matrix entry sets the least number of tests its runs must execute', () => {
+  for (const { stage, minTests } of entries) assert.ok(Number(minTests) > 0, stage);
 });
 
 const tracked = (pattern: string): string[] => {

@@ -1,5 +1,7 @@
 node_modules
 .DS_Store
+# Written to the repository root when the quality gate tests lint the stage configs.
+/projectStructure.cache.json
 *.log
 .env*
 dist/
