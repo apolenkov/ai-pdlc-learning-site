@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
+
+import { matchPythonRegexes } from './python-regex.ts';
 
 const GUARD = join(process.cwd(), 'scripts', 'gates/corp-guard.ts');
 
@@ -72,4 +74,27 @@ await test('stop-list escaped punctuation keeps Python stdlib regex semantics', 
   assert.equal(result.status, 1, result.stderr);
   assert.match(result.stderr, /^ {2}name: /mu);
   assert.doesNotMatch(result.stderr, /Ivan Petrov|acme-corp|foo@bar|x#y|under_score/u);
+});
+
+await test('a request of several megabytes reaches Python whole and leaves no file behind', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'corp-guard-request-'));
+  const previous = process.env.TMPDIR;
+  t.after(async () => {
+    if (previous === undefined) delete process.env.TMPDIR;
+    else process.env.TMPDIR = previous;
+    await rm(root, { recursive: true, force: true });
+  });
+  process.env.TMPDIR = root;
+  const filler = 'neutral text\n'.repeat(20_000);
+  const texts = Array.from({ length: 16 }, (_, index) => `${filler}Zorbex ${index}`);
+  const matches = matchPythonRegexes(
+    [{ label: 'name', pattern: 'Zorbex \\d+$', flags: '' }],
+    [...texts, filler],
+    [],
+  );
+  assert.deepEqual(
+    matches.map(({ labels }) => labels),
+    [...texts.map(() => ['name']), []],
+  );
+  assert.deepEqual(await readdir(root), []);
 });
