@@ -1,3 +1,4 @@
+import type { Hero } from '../../docs/pages/sdlc-development/guides/renderer/hero.ts';
 import { renderLesson } from '../../docs/pages/sdlc-development/guides/renderer/lesson.ts';
 import { isGuideId } from '../../docs/pages/sdlc-development/guides/renderer/common.ts';
 import { decodeHtmlEntities } from '../../docs/pages/sdlc-development/i18n/core.ts';
@@ -28,6 +29,10 @@ const fill = (html: string, part: RegExp, text: string): string => {
 
 const SUPPLEMENT = /<template id="guide-supplement">([\s\S]*?)<\/template>/u;
 
+/** The observable result of the lesson; the marker switches a long one to body text (guide.css). */
+export const resultMarkup = ({ output, longOutput }: Pick<Hero, 'output' | 'longOutput'>): string =>
+  `<strong${longOutput ? ' data-output="long"' : ''}>${escapeHtml(output)}</strong>`;
+
 /** Put the whole lesson into its page shell, so the page reads without scripts. */
 export const fillLessonPage = (shell: string): string => {
   const id = lessonIdOf(shell);
@@ -41,10 +46,7 @@ export const fillLessonPage = (shell: string): string => {
       /<p class="hero-summary"><\/p>/u,
       `<p class="hero-summary">${hero.summary}</p>${rationale}${hero.actions}`,
     ],
-    [
-      /<strong><\/strong>(?=<\/aside>)/u,
-      `<strong${hero.longOutput ? ' data-output="long"' : ''}>${escapeHtml(hero.output)}</strong>`,
-    ],
+    [/<strong><\/strong>(?=<\/aside>)/u, resultMarkup(hero)],
     [
       /<main class="grid" id="guide-content" tabindex="-1"><\/main>/u,
       `<main class="grid" id="guide-content" tabindex="-1">${body}</main>`,

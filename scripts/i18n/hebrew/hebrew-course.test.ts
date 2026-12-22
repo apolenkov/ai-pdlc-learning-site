@@ -137,7 +137,13 @@ const missingEnglishLiterals = (key: string, translated: string): string[] => {
     numbers(isoDates(phrase)).join('|') !== numbers(isoDates(translated)).join('|')
   )
     missing.push('numbers');
-  if (/\p{Script=Cyrillic}/u.test(translated)) missing.push('untranslated prose');
+  // A branch or folder of the exercise keeps its Russian name in every language.
+  if (
+    (translated.match(/[\p{Script=Cyrillic}-]+/gu) ?? []).some(
+      (word) => word !== '-' && !phrase.includes(word),
+    )
+  )
+    missing.push('untranslated prose');
   if (foreignCurrency.test(translated)) missing.push('currency');
   return missing;
 };

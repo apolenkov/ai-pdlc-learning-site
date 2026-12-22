@@ -7,6 +7,7 @@ import {
 } from './core.ts';
 import { phraseLookup } from './phrases.ts';
 import { rewriteTextRuns, type TextRun } from './text-runs.ts';
+import { keepFlagsTogether } from '../../docs/pages/sdlc-development/guides/renderer/inline-code.ts';
 
 export type { TranslationDictionary } from './core.ts';
 
@@ -55,6 +56,16 @@ const joinFlaggedPrompts = (html: string, dictionary: TranslationDictionary): st
     },
   );
 
+/** A translated prompt is plain text again: give its flags the no-wrap spans the source had. */
+const PROMPT_BODY =
+  /(<code\b[^>]*\bdata-i18n-inline="prompt"[^>]*>|<pre\b(?=[^>]*\bdata-i18n-pre=["'](?:prompt|template)["'])[^>]*>)([\s\S]*?)(<\/code>|<\/pre\s*>)/giu;
+const restoreFlagSpans = (html: string): string =>
+  html.replace(
+    PROMPT_BODY,
+    (_whole, opening: string, body: string, closing: string) =>
+      opening + keepFlagsTogether(withoutFlagSpans(body)) + closing,
+  );
+
 /** Translate visible text runs and safe presentation attributes in HTML. */
 export const translateHtml = (
   html: string,
@@ -64,11 +75,12 @@ export const translateHtml = (
 ): string => {
   if (Object.keys(dictionary).length === 0) return html;
   const lookup = phraseLookup(dictionary, onUse);
-  return rewriteTextRuns(joinFlaggedPrompts(html, dictionary), (run) => {
+  const translated = rewriteTextRuns(joinFlaggedPrompts(html, dictionary), (run) => {
     const found =
       lookup(run.kind === 'block' ? withoutFlagSpans(run.source) : run.source) ??
       dynamicText?.(decodeHtmlEntities(run.source));
     if (locale === 'he') return hebrewRun(run, found);
     return found === undefined ? undefined : placeTranslation(run, found);
   });
+  return html.includes('<span class="nobr-flag">') ? restoreFlagSpans(translated) : translated;
 };

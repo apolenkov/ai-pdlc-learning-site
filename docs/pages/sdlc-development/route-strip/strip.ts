@@ -16,7 +16,13 @@ import { doneStages, readProgress, safeStorage } from './progress.ts';
 
 type State = ReturnType<typeof routeState>;
 const GROUPS: Group[] = ['prep', 'practice', 'after', 'check'];
-const attr = (text: string): string => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+/** Labels are plain text: escaped the same way inside an attribute and between tags. */
+const attr = (text: string): string =>
+  text
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
 
 /** What a screen reader hears after the name of a step. */
 const SPOKEN = { passed: ' — passed', current: ' — you are here', ahead: '' } as const;
@@ -45,7 +51,7 @@ const neighbor = (steps: RouteStep[], index: number, offset: -1 | 1): RouteStep 
 const renderCompact = (steps: RouteStep[], current: RouteStep, checked: boolean): string => {
   const index = steps.indexOf(current);
   const label = routeLabel(current);
-  return `<a class="course-route__current" href="${current.href}" title="${attr(label)}"${checked ? ` aria-label="${attr(label)}${CHECKED}"` : ''}>${renderSymbol(current, checked)}<span>${label}</span></a>${renderArrow('course-route__arrow', neighbor(steps, index, -1), -1, 'Back')}${renderArrow('course-route__arrow', neighbor(steps, index, 1), 1, 'Next')}`;
+  return `<a class="course-route__current" href="${current.href}" title="${attr(label)}"${checked ? ` aria-label="${attr(label)}${CHECKED}"` : ''}>${renderSymbol(current, checked)}<span>${attr(label)}</span></a>${renderArrow('course-route__arrow', neighbor(steps, index, -1), -1, 'Back')}${renderArrow('course-route__arrow', neighbor(steps, index, 1), 1, 'Next')}`;
 };
 
 // The desktop strip carries the same prev/next step arrows at its edges as the compact row.
@@ -97,7 +103,7 @@ export const renderStrip = (steps: RouteStep[], state: State, currentId: string 
   // On the map: continue from the first unpassed step; the intent map starts at i1.
   const firstStep = startStep(steps);
   const next = current ? undefined : resumeStep(steps, state.states);
-  const go = next ? `Continue: ${routeLabel(next)}` : `Start: ${routeLabel(firstStep)}`;
+  const go = next ? `Continue: ${attr(routeLabel(next))}` : `Start: ${attr(routeLabel(firstStep))}`;
   const target = next ?? firstStep;
   // Intent has no films of its own yet (manifest durations, as in analysis): a prep-only sum misleads, so the minutes stay hidden until the first intent manifest lands.
   const isIntentView = steps.some((step) => step.course === 'intent');
@@ -106,7 +112,7 @@ export const renderStrip = (steps: RouteStep[], state: State, currentId: string 
   const split = `<span class="course-route__passed">completed ${minutes(state.passedSeconds)} · </span>remaining ${minutes(state.leftSeconds)} videos`;
   const minutesSuffix = (text: string): string => (showMinutes ? `<span>${text}</span>` : '');
   const status = current
-    ? `<strong title="${attr(routeLabel(current))}">${current.number ? `<span class="course-route__status-group">${GROUP_WORDS[current.group]} · </span>` : ''}${routeLabel(current)}</strong>${minutesSuffix(split)}`
+    ? `<strong title="${attr(routeLabel(current))}">${current.number ? `<span class="course-route__status-group">${GROUP_WORDS[current.group]} · </span>` : ''}${attr(routeLabel(current))}</strong>${minutesSuffix(split)}`
     : state.passedSeconds
       ? `<strong><a href="${target.href}">${go}</a></strong>${minutesSuffix(split)}`
       : `<strong><a href="${target.href}">${go}</a></strong>${minutesSuffix(`the full route ${minutes(total)} videos`)}`;

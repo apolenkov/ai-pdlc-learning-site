@@ -54,6 +54,29 @@ await test('the HTML of a lesson holds its header, every step and the whole self
   }
 });
 
+await test('a flag in a prompt never wraps between its dashes, in a translation too', () => {
+  for (const locale of LOCALES) {
+    const prompts = lessons
+      .filter((lesson) => lesson.locale === locale)
+      .flatMap(({ html }) => [
+        ...html.matchAll(
+          /<(code|pre)\b[^>]*\bdata-i18n-(?:inline|pre)="prompt"[^>]*>([^]*?)<\/\1>/gu,
+        ),
+      ])
+      .map(([, , body]) => body!);
+    assert.ok(
+      prompts.some((body) => body.includes('<span class="nobr-flag">--')),
+      `${locale}: a prompt with a flag`,
+    );
+    for (const body of prompts)
+      assert.doesNotMatch(
+        body.replace(/<span class="nobr-flag">[^<]*<\/span>/gu, ''),
+        /(?<![\w-])--[a-z]/iu,
+        locale,
+      );
+  }
+});
+
 await test('a lesson in English and Hebrew carries no untranslated heading', () => {
   for (const { path, html, locale } of lessons.filter((lesson) => lesson.locale !== 'ru'))
     for (const [heading] of html.matchAll(
@@ -87,7 +110,10 @@ await test('a lesson loads its own scripts only and stays within the script budg
     const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/gu)].map(([, src]) =>
       new URL(src!, `https://site.test/${path}`).pathname.slice(1),
     );
-    const size = scripts.reduce((sum, name) => sum + Buffer.byteLength(site.get(name)!), 0);
+    const inline = [...html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([^]*?)<\/script>/gu)];
+    const size =
+      scripts.reduce((sum, name) => sum + Buffer.byteLength(site.get(name)!), 0) +
+      inline.reduce((sum, [, code]) => sum + Buffer.byteLength(code!), 0);
     assert.ok(size <= LESSON_SCRIPT_BUDGET, `${path}: ${size} bytes of scripts`);
     const lesson = /([^/]+)\.html$/u.exec(path)![1]!;
     for (const name of scripts.filter((script) => script.includes('course-translations')))
