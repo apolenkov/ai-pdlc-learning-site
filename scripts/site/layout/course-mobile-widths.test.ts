@@ -256,10 +256,12 @@ await test('built course: navigation geometry and expanded More at all supported
         );
         await assertLessonLayout(page, file, route, width, filmPages.get(file) === true);
         assert.deepEqual(failures, [], `${file}: CSS/JS must load`);
+        const expectedPosition =
+          route === 'analytics-process-sdd.html' ? 'fixed' : width >= 1024 ? 'sticky' : 'relative';
         assert.equal(
           await page.$eval('.site-topbar', (el) => getComputedStyle(el).position),
-          'fixed',
-          file,
+          expectedPosition,
+          `${file} at ${width}px`,
         );
         await assertMobileFrame(page, file, width);
         for (const expanded of [false, true]) {

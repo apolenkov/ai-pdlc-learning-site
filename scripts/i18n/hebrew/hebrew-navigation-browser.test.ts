@@ -278,7 +278,7 @@ await test('HE navigation chrome mirrors arrows and keeps the slide counter read
       new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
   );
   const compact = await page.evaluate(() =>
-    [...document.querySelectorAll('.course-route__arrow svg')].map(
+    [...document.querySelectorAll('.course-route__edge svg')].map(
       (node) => getComputedStyle(node).transform,
     ),
   );
@@ -305,7 +305,7 @@ await test('HE navigation chrome mirrors arrows and keeps the slide counter read
   assert.equal(deck.next, MIRRORED, 'deck next chevron points left in RTL');
 });
 
-await test('HE map route strip labels stay Hebrew after viewing updates', async (t) => {
+await test('HE maps have no route strip, the menu reads right to left and the lesson strip stays Hebrew', async (t) => {
   const { page, origin } = await startHarness(t);
   await page.setViewport({ width: 1440, height: 900 });
   for (const path of ['/he/guides/index.html', '/he/guides/intent.html']) {
@@ -315,35 +315,42 @@ await test('HE map route strip labels stay Hebrew after viewing updates', async 
         .getElementById('course-map')
         ?.scrollIntoView({ block: 'center', behavior: 'instant' });
     });
-    await page.waitForFunction(
-      () => {
-        const strip = document.querySelector('.course-route');
-        if (!strip) return false;
-        const labels = [
-          strip.querySelector('.course-route__status')?.textContent ?? '',
-          strip.querySelector('.course-route__compact')?.textContent ?? '',
-          ...[...strip.querySelectorAll('[aria-label]')].map(
-            (node) => node.getAttribute('aria-label') ?? '',
-          ),
-        ];
-        return labels.every((label) => !/[А-Яа-яЁё]/u.test(label));
-      },
-      { timeout: 5000 },
-    );
-    const labels = await page.evaluate(() => {
-      const strip = document.querySelector('.course-route');
-      return [
-        strip?.querySelector('.course-route__status')?.textContent ?? '',
-        strip?.querySelector('.course-route__compact')?.textContent ?? '',
-        strip?.querySelector('.course-route__edge--next')?.getAttribute('aria-label') ?? '',
+    assert.equal(await page.$('.course-route'), null, `${path}: the map has no strip`);
+    const order = await page.evaluate(() => {
+      const items = [
+        ...document.querySelectorAll<HTMLElement>(
+          '.site-topbar__identity > .site-home, .site-topbar__identity > .site-global-link, .language-switch summary',
+        ),
       ];
+      return {
+        direction: getComputedStyle(document.querySelector('.site-topbar') ?? document.body)
+          .direction,
+        lefts: items.map((item) => Math.round(item.getBoundingClientRect().left)),
+        labels: items.map((item) => item.textContent?.trim() ?? ''),
+      };
     });
-    assert.ok(
-      labels.some((label) => /[\u0590-\u05ff]/u.test(label)),
-      path,
+    assert.equal(order.direction, 'rtl', path);
+    assert.deepEqual(
+      order.labels.map((label) => label.split(/\s+/u)[0]),
+      ['מפה', 'כוונה', 'ניתוח', 'עזרה', 'שפה'],
+      `${path}: menu order`,
     );
-    assert.match(labels[2]!, /^(?:קדימה|המשך):/u, `${path}: next arrow label is Hebrew`);
+    assert.ok(
+      order.lefts.every((left, index) => index === 0 || left < (order.lefts[index - 1] ?? -1)),
+      `${path}: menu items run right to left (${order.lefts.join(', ')})`,
+    );
   }
+  await page.goto(origin + '/he/guides/i3-plan.html', { waitUntil: 'networkidle0' });
+  const labels = await page.evaluate(() => {
+    const strip = document.querySelector('.course-route');
+    return [
+      strip?.querySelector('.course-route__status')?.textContent ?? '',
+      strip?.querySelector('.course-route__edge--next')?.getAttribute('aria-label') ?? '',
+    ];
+  });
+  assert.match(labels[0] ?? '', /[\u0590-\u05ff]/u, 'status is Hebrew');
+  assert.doesNotMatch(labels.join(' '), /[А-Яа-яЁё]/u, 'no Cyrillic in the Hebrew strip');
+  assert.match(labels[1] ?? '', /^(?:קדימה|המשך):/u, 'next arrow label is Hebrew');
 });
 
 await test('Confluence export pages link back to the course and keep the language switch compact', async (t) => {

@@ -1,12 +1,9 @@
 import { readAnalyticsDeck } from './analytics-deck-source.ts';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import test from 'node:test';
+import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
 
-const PAGES = resolve(import.meta.dirname, '../../../docs/pages/sdlc-development');
 const DECK = readAnalyticsDeck();
-const NAV = readFileSync(resolve(PAGES, 'site-nav.css'), 'utf8');
 
 /** Body of the first `@media <query> { ... }` block, found by brace balance. */
 const mediaBlock = (css: string, query: string): string => {
@@ -48,18 +45,36 @@ await test('analytics deck: the three-column rows stay three columns above the p
   );
 });
 
-await test('analytics deck: the collapsed counter and Next keep the tighter gap at 320px', () => {
-  assert.match(
-    rule(mediaBlock(NAV, '(max-width: 360px)'), '.deck-topbar .site-page-actions'),
-    /gap:\s*4px/u,
-  );
-});
-
-await test('analytics deck: the counter is centred in the control row (C2, text no longer rides above the buttons)', () => {
-  const counter = rule(NAV, '.deck-topbar .counter');
-  assert.match(counter, /display:\s*flex;/u);
-  assert.match(counter, /align-items:\s*center;/u);
-  assert.match(counter, /justify-content:\s*center;/u);
+await test('analytics deck: the collapsed counter stays centred and keeps its tight gap on a narrow phone', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'analytics-deck-390-');
+  await page.setViewport({ width: 320, height: 800 });
+  await page.goto(`${origin}/ru/analytics-process-sdd.html`, { waitUntil: 'load' });
+  const measured = await page.evaluate(() => {
+    const counter = document.querySelector<HTMLElement>('.counter');
+    const actions = counter?.closest<HTMLElement>('.site-page-actions');
+    if (!counter || !actions) throw new Error('missing deck counter');
+    const counterRect = counter.getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(counter);
+    const textRect = range.getBoundingClientRect();
+    const counterStyle = getComputedStyle(counter);
+    const actionsStyle = getComputedStyle(actions);
+    return {
+      display: counterStyle.display,
+      alignItems: counterStyle.alignItems,
+      justifyContent: counterStyle.justifyContent,
+      gap: Number.parseFloat(actionsStyle.columnGap || actionsStyle.gap),
+      textCentre: (textRect.top + textRect.bottom) / 2,
+      counterCentre: (counterRect.top + counterRect.bottom) / 2,
+      clipped: counter.scrollWidth > counter.clientWidth + 1,
+    };
+  });
+  assert.equal(measured.display, 'flex');
+  assert.equal(measured.alignItems, 'center');
+  assert.equal(measured.justifyContent, 'center');
+  assert.ok(measured.gap <= 4, `gap ${measured.gap}px`);
+  assert.ok(Math.abs(measured.textCentre - measured.counterCentre) <= 1, 'counter text is centred');
+  assert.equal(measured.clipped, false);
 });
 
 await test('analytics deck: the «Проверка» label of the process matrix lines up with its neighbours on a phone (C3)', () => {

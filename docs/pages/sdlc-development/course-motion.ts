@@ -3,11 +3,11 @@
 import { animate } from 'motion/mini';
 import { inView } from 'motion';
 
-import { spinGears } from './route-strip/gears.ts';
 import { mountPreviews } from './route-strip/preview.ts';
 import { trackReading } from './route-strip/reading-time.ts';
 import { bindReset, enhanceSelfCheck } from './route-strip/selfcheck.ts';
 import { mountCrumbs } from './route-strip/crumbs.ts';
+import { mountMapMarks } from './route-strip/map-marks.ts';
 import { mountStrip } from './route-strip/strip.ts';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -49,10 +49,9 @@ const reveal = (): void => {
   }
 };
 
-// The route strip and the crumb line are information, not decoration: mounted with or without motion.
-const strip = mountStrip(document);
+mountStrip(document);
+mountMapMarks(document);
 mountCrumbs(document);
-if (strip && !reduced) spinGears(document);
 const stage = document.body.dataset['stage'];
 if (stage) {
   enhanceSelfCheck(document, stage);

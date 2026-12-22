@@ -1,10 +1,16 @@
-import assert from 'node:assert/strict';
 import { type TestContext } from 'node:test';
 import { mountStrip } from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
+import { memoryStorage } from './progress-test-support.ts';
+import type { StorageArea } from '../../../docs/pages/sdlc-development/route-strip/progress-store.ts';
 
-/** A mounted-strip fixture: stub DOM, stub observers and a route-scoped scroll position for mountStrip.
- * Lives beside the render tests so both halves of the strip contract stay readable.
- */
+type Options = {
+  onMap?: boolean;
+  course?: 'analysis' | 'intent';
+  toc?: boolean;
+  prerender?: boolean;
+  storage?: StorageArea;
+};
+
 const makeClasses = () => {
   const names = new Set<string>();
   return {
@@ -18,24 +24,7 @@ const makeClasses = () => {
     },
   };
 };
-const makeDot = (id: string) => {
-  const attributes = new Map<string, string>();
-  return {
-    dataset: { routeId: id },
-    classList: makeClasses(),
-    attributes,
-    querySelector: () => ({
-      dataset: { title: `Шаг ${id}` },
-      setAttribute: (name: string, value: string) => attributes.set(name, value),
-      removeAttribute: (name: string) => attributes.delete(name),
-    }),
-  };
-};
-type Intersection = {
-  target: object;
-  isIntersecting: boolean;
-  boundingClientRect: { top: number };
-};
+
 const replaceGlobal = (t: TestContext, name: string, descriptor: PropertyDescriptor) => {
   const previous = Object.getOwnPropertyDescriptor(globalThis, name);
   Object.defineProperty(globalThis, name, { configurable: true, ...descriptor });
@@ -45,224 +34,194 @@ const replaceGlobal = (t: TestContext, name: string, descriptor: PropertyDescrip
       : Reflect.deleteProperty(globalThis, name),
   );
 };
-const fixtureElements = () => {
-  const properties = new Map<string, string>();
-  let redraws = 0;
-  const dots = ['1', '2', '3-star'].map(makeDot);
-  const compact = { innerHTML: '' };
-  const status = { href: 'p1-zachem.html', textContent: 'Начните: Шаг 1' };
-  class ElementStub extends EventTarget {
-    hidden = false;
-    height = 54;
-    offsetTop = 12;
-    classList = makeClasses();
-    className = '';
-    html = '';
-    get innerHTML() {
-      return this.html;
-    }
-    set innerHTML(value: string) {
-      redraws += 1;
-      this.html = value;
-      status.href = 'p1-zachem.html';
-      status.textContent = 'Начните: Шаг 1';
-      for (const dot of dots) {
-        dot.classList.remove('is-viewing', 'is-traversed', 'is-new');
-        dot.attributes.clear();
-      }
-    }
-    style = { setProperty: (key: string, value: string) => properties.set(key, value) };
-    get offsetHeight() {
-      return this.hidden ? 0 : this.height;
-    }
-    querySelectorAll = () => dots;
-    querySelector = (selector: string) =>
-      selector === '.course-route__status a'
-        ? status
-        : selector === '.course-route__compact'
-          ? compact
-          : null;
-    setAttribute = () => undefined;
-    placedBefore: unknown[] = [];
-    before = (...nodes: unknown[]) => this.placedBefore.push(...nodes);
-    contains = (element: unknown) => element === this;
-  }
-  const strip = new ElementStub();
-  let insertions = 0;
-  const nav = Object.assign(new ElementStub(), {
-    nextElementSibling: strip,
-    insertAdjacentHTML: () => {
-      if (insertions++) nav.nextElementSibling = new ElementStub();
-    },
-  });
-  nav.height = 80;
-  const introduction = new ElementStub();
-  const sentinel = new ElementStub();
-  const root = { clientHeight: 1000, classList: makeClasses(), style: strip.style };
-  const cards = ['1', '2'].map((id, index) => ({
-    getAttribute: () => id,
-    getBoundingClientRect: () => ({ top: 300 + 150 * index, height: 100 }),
-  }));
-  const detail = { getBoundingClientRect: () => ({ top: 400, height: 200 }) };
-  const detailLink = {
-    getAttribute: (name: string) => (name === 'href' ? 's4-product.html' : null),
-    closest: (selector: string) => (selector.includes('aside') ? detail : null),
-  };
-  return {
-    detail,
-    detailLink,
-    ElementStub,
-    nav,
-    strip,
-    introduction,
-    sentinel,
-    root,
-    cards,
-    dots,
-    status,
-    compact,
-    properties,
-    redraws: () => redraws,
-  };
-};
-const fixtureObservers = () => {
-  const intersections: {
-    notify: (entries: Intersection[]) => void;
-    targets: object[];
-    margin?: string;
-  }[] = [];
-  const resizes: { notify: () => void; targets: object[] }[] = [];
-  class ObserverStub {
-    disconnect = () => undefined;
-  }
-  class IntersectionObserverStub extends ObserverStub {
-    state: (typeof intersections)[number];
-    constructor(notify: (entries: Intersection[]) => void, options?: { rootMargin?: string }) {
-      super();
-      this.state = {
-        notify,
-        targets: [],
-        ...(options?.rootMargin ? { margin: options.rootMargin } : {}),
-      };
-      intersections.push(this.state);
-    }
-    observe = (target: object) => this.state.targets.push(target);
-  }
-  class ResizeObserverStub extends ObserverStub {
-    state: (typeof resizes)[number];
-    constructor(notify: () => void) {
-      super();
-      this.state = { notify, targets: [] };
-      resizes.push(this.state);
-    }
-    observe = (target: object) => this.state.targets.push(target);
-  }
-  return { intersections, resizes, IntersectionObserverStub, ResizeObserverStub };
-};
-const storageStub = (onWrite: () => void) => ({
-  length: 0,
-  key: () => null,
-  getItem: () => null,
-  setItem: onWrite,
-  removeItem: () => undefined,
+
+const completedFrom = (html: string) => ({
+  text: /<span class="course-route__completed"[^>]*>([^<]*)</u.exec(html)?.[1] ?? '',
+  count: /data-completed="(\d+)"/u.exec(html)?.[1] ?? '',
 });
 
-export const mountFixture = (
-  t: TestContext,
-  onMap = false,
-  initialY = 0,
-  options: { introduction?: boolean; course?: 'analysis' | 'intent' } = {},
-) => {
-  const elements = fixtureElements();
-  const observers = fixtureObservers();
-  const events = new EventTarget();
-  const frames: FrameRequestCallback[] = [];
-  let scrollY = initialY;
+const trackStorage = (storage: StorageArea) => {
   let writes = 0;
-  const globals: Record<string, unknown> = {
-    HTMLElement: elements.ElementStub,
-    IntersectionObserver: observers.IntersectionObserverStub,
-    ResizeObserver: observers.ResizeObserverStub,
-    addEventListener: events.addEventListener.bind(events),
-    requestAnimationFrame: (callback: FrameRequestCallback) => frames.push(callback),
-    localStorage: storageStub(() => {
-      writes++;
-    }),
+  const originalSet = storage.setItem.bind(storage);
+  const tracked: StorageArea = {
+    get length() {
+      return storage.length;
+    },
+    key: (index) => storage.key(index),
+    getItem: (key) => storage.getItem(key),
+    setItem: (key, value) => {
+      writes += 1;
+      originalSet(key, value);
+    },
+    removeItem: (key) => storage.removeItem(key),
   };
-  for (const [name, value] of Object.entries(globals)) replaceGlobal(t, name, { value });
-  replaceGlobal(t, 'scrollY', { get: () => scrollY });
-  const doc = {
+  return { tracked, writes: () => writes };
+};
+
+const createStrip = (options: Options) => {
+  const tocButton = {
+    removed: false,
+    remove() {
+      this.removed = true;
+    },
+  };
+  let tocPresent = options.toc ?? true;
+  let html =
+    options.prerender === false
+      ? ''
+      : '<button class="course-route__toc"></button><span class="course-route__completed" data-completed="1">N of 4 completed</span>';
+  let redraws = 0;
+  const completed = {
+    dataset: { completed: options.prerender === false ? '' : '1' },
+    textContent: options.prerender === false ? '' : 'N of 4 completed',
+  };
+  const strip = {
+    hidden: false,
+    classList: makeClasses(),
+    querySelector: (selector: string) => {
+      if (selector === '.course-route__toc')
+        return tocPresent && !tocButton.removed ? tocButton : null;
+      if (selector === '.course-route__completed') return completed;
+      return null;
+    },
+    querySelectorAll: (selector: string) =>
+      selector === '.course-route__completed' ? [completed] : [],
+    insertAdjacentHTML: (_position: string, markup: string) => {
+      tocPresent = /course-route__toc/u.test(markup);
+      tocButton.removed = false;
+      const parsed = completedFrom(markup);
+      completed.textContent = parsed.text;
+      completed.dataset.completed = parsed.count;
+      html = markup;
+    },
+  };
+  Object.defineProperty(strip, 'innerHTML', {
+    get: () => html,
+    set: (value: string) => {
+      redraws += 1;
+      html = value;
+      tocPresent = /course-route__toc/u.test(value);
+      tocButton.removed = false;
+      const parsed = completedFrom(value);
+      completed.textContent = parsed.text;
+      completed.dataset.completed = parsed.count;
+    },
+  });
+  return { strip, completed, tocButton, redraws: () => redraws };
+};
+
+const createDocument = (
+  onMap: boolean,
+  options: Options,
+  ElementStub: new () => EventTarget,
+  nav: unknown,
+  tocButton: { removed: boolean },
+) => {
+  const toc = { id: 'step-toc' };
+  const pageHasToc = options.toc ?? true;
+  return {
     body: {
       dataset: {
         ...(onMap ? {} : { stage: '1' }),
         ...(options.course === 'intent' ? { course: 'intent' } : {}),
       },
     },
-    documentElement: elements.root,
+    documentElement: { classList: makeClasses(), clientHeight: 900 },
     activeElement: null as unknown,
-    createElement: (tag: string) =>
-      tag === 'template'
-        ? { innerHTML: '', content: { firstElementChild: { innerHTML: '' } } }
-        : elements.sentinel,
+    createElement: (tag: string) => {
+      if (tag !== 'template') return new ElementStub();
+      let templateHtml = '';
+      const first = new ElementStub();
+      Object.defineProperty(first, 'innerHTML', {
+        get: () => templateHtml,
+        configurable: true,
+      });
+      return {
+        set innerHTML(value: string) {
+          templateHtml = value;
+        },
+        content: { firstElementChild: first },
+      };
+    },
     getElementById: (id: string) =>
       id === 'course-map'
         ? onMap
           ? {}
           : null
-        : options.introduction === false
-          ? null
-          : elements.introduction,
-    querySelector: () => elements.nav,
-    querySelectorAll: (selector: string) =>
-      selector === '#course-map [data-route-id]'
-        ? elements.cards
-        : selector === '.route-open'
-          ? [elements.detailLink]
-          : [],
+        : id === 'step-toc'
+          ? pageHasToc
+            ? toc
+            : null
+          : null,
+    querySelector: (selector: string) => (selector === '[data-global-nav]' ? nav : null),
+    querySelectorAll: () => [],
+    tocButton,
   };
-  Reflect.apply(mountStrip, undefined, [doc]);
-  const flush = () => {
-    for (const callback of frames.splice(0)) callback(0);
+};
+
+const legacyFields = () => ({
+  intersections: [] as {
+    targets: object[];
+    notify: (
+      entries: {
+        target: object;
+        isIntersecting: boolean;
+        boundingClientRect: { top: number };
+      }[],
+    ) => void;
+    margin?: string;
+  }[],
+  detail: { getBoundingClientRect: () => ({ top: 400, height: 200 }) },
+  status: { href: '', textContent: '' },
+  dots: [] as {
+    dataset: { routeId: string };
+    attributes: Map<string, string>;
+    classList: ReturnType<typeof makeClasses>;
+  }[],
+  compact: { innerHTML: '' },
+});
+
+export const mountFixture = (t: TestContext, onMap = false, options: Options = {}) => {
+  const { tracked, writes } = trackStorage(options.storage ?? memoryStorage());
+  const events = new EventTarget();
+  const { strip, completed, tocButton, redraws } = createStrip(options);
+  class ElementStub extends EventTarget {
+    classList = makeClasses();
+    className = '';
+  }
+  Object.setPrototypeOf(strip, ElementStub.prototype);
+  const parent = {
+    querySelector: (selector: string) =>
+      selector === ':scope > .course-route' && options.prerender !== false ? strip : null,
   };
-  const fire = (type: string) => {
-    events.dispatchEvent(new Event(type));
-    flush();
-  };
-  const sticky = (stuck: boolean) => {
-    const observer = observers.intersections.find((item) =>
-      item.targets.includes(elements.sentinel),
-    );
-    assert.ok(observer, 'the route observes a sentinel to detect sticking');
-    observer.notify([
-      {
-        target: elements.sentinel,
-        isIntersecting: !stuck,
-        boundingClientRect: { top: stuck ? -1 : 1 },
-      },
-    ]);
-    flush();
-  };
+  const nav = Object.assign(new ElementStub(), {
+    parentElement: parent,
+    nextElementSibling: options.prerender === false ? null : strip,
+    insertAdjacentHTML: (position: string, markup: string) => {
+      if (position === 'afterend') {
+        strip.insertAdjacentHTML('beforeend', markup);
+        nav.nextElementSibling = strip;
+      }
+    },
+  });
+  const created = createDocument(onMap, options, ElementStub, nav, tocButton);
+  replaceGlobal(t, 'HTMLElement', { value: ElementStub });
+  replaceGlobal(t, 'addEventListener', { value: events.addEventListener.bind(events) });
+  replaceGlobal(t, 'localStorage', { value: tracked });
+  Reflect.apply(mountStrip, undefined, [created]);
   return {
-    ...elements,
-    ...observers,
+    ElementStub,
+    nav,
+    strip,
+    root: created.documentElement,
+    doc: created,
     events,
-    frames,
-    doc,
-    fire,
-    flush,
-    sticky,
-    scroll: (top: number) => {
-      scrollY = top;
-      fire('scroll');
-    },
-    resizeStrip: () => {
-      for (const observer of observers.resizes.filter((item) =>
-        item.targets.includes(elements.strip),
-      ))
-        observer.notify();
-      flush();
-    },
-    writes: () => writes,
-    redraws: elements.redraws,
+    tocButton,
+    completed,
+    ...legacyFields(),
+    writes,
+    redraws,
+    fire: (type: string) => events.dispatchEvent(new Event(type)),
+    tocVisible: () => strip.querySelector('.course-route__toc') !== null,
   };
 };

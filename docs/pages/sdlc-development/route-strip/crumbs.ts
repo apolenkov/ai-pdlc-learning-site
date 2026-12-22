@@ -120,8 +120,14 @@ export const mountCrumbs = (doc: Document): void => {
   const nav = doc.querySelector<HTMLElement>('[data-global-nav]');
   if (!nav || nav.classList.contains('deck-topbar') || nav.classList.contains('site-topbar--root'))
     return;
-  // A lesson already carries its crumb line (renderLessonCrumbs).
-  if (nav.nextElementSibling?.classList.contains('site-crumbs')) return;
+  // A lesson already carries its crumb line after the route strip (renderLessonCrumbs).
+  const next = nav.nextElementSibling;
+  if (
+    next?.classList.contains('site-crumbs') ||
+    (next?.classList.contains('course-route') &&
+      next.nextElementSibling?.classList.contains('site-crumbs'))
+  )
+    return;
   const home = nav.querySelector<HTMLAnchorElement>('[data-global-home]');
   if (!home) return;
   const items = crumbItems(pageCrumbInput(doc, nav, home));

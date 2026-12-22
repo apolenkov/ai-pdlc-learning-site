@@ -3,7 +3,6 @@ import { renderLesson } from '../../docs/pages/sdlc-development/guides/renderer/
 import { isGuideId } from '../../docs/pages/sdlc-development/guides/renderer/common.ts';
 import { decodeHtmlEntities } from '../../docs/pages/sdlc-development/i18n/core.ts';
 import { renderLessonCrumbs } from '../../docs/pages/sdlc-development/route-strip/crumbs.ts';
-import { ROUTE_RESERVE_SCRIPT } from '../../docs/pages/sdlc-development/route-strip/reserve.ts';
 import { renderLessonStrip } from '../../docs/pages/sdlc-development/route-strip/strip.ts';
 import type { GuideId } from '../learner-guide-types.ts';
 import { escapeHtml } from '../site/navigation/site-navigation-contract.ts';
@@ -59,9 +58,9 @@ export const fillLessonPage = (shell: string): string => {
   );
 };
 
-/** The crumb line, the route strip and the script that makes room for it, as one block of a lesson page. */
+/** The route strip and the crumb line, as one block of a lesson page. */
 const ROUTE_BLOCK =
-  /<nav class="site-crumbs"[\s\S]*?<\/nav><nav class="course-route[\s\S]*?<\/nav><script>[^<]*<\/script>/u;
+  /<nav class="course-route[\s\S]*?<\/nav><nav class="site-crumbs"[\s\S]*?<\/nav>/u;
 export const lessonRouteBlock = (html: string): string => ROUTE_BLOCK.exec(html)?.[0] ?? '';
 
 const SITE_NAV = /<nav\b[^>]*data-global-nav[\s\S]*?<\/nav>/u;
@@ -72,13 +71,16 @@ const renderRoute = (html: string, stage: string): string => {
   if (!home) throw new Error(`Lesson ${stage} has no home link in its menu`);
   const course = bodyData(html, 'course');
   const title = decodeHtmlEntities(/<title>([^<]*)<\/title>/u.exec(html)?.[1] ?? '');
+  const strip = renderLessonStrip(stage, course);
+  const crumbs = renderLessonCrumbs(
+    { stage, course, title },
+    { label: decodeHtmlEntities(home[2] ?? '').trim(), href: home[1] ?? '' },
+  );
   return (
-    renderLessonCrumbs(
-      { stage, course, title },
-      { label: decodeHtmlEntities(home[2] ?? '').trim(), href: home[1] ?? '' },
-    ) +
-    renderLessonStrip(stage, course) +
-    `<script>${ROUTE_RESERVE_SCRIPT}</script>`
+    (html.includes('id="step-toc"')
+      ? strip
+      : strip.replace(/<button\b[^>]*class="[^"]*course-route__toc[^"]*"[\s\S]*?<\/button>/u, '')) +
+    crumbs
   );
 };
 

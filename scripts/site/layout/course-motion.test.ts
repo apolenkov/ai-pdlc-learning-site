@@ -58,48 +58,6 @@ await test('an empty self-check note stays hidden inside a card too', async () =
   assert.doesNotMatch(css, /check__toast:empty[^{]*\{[^}]*display: none/u);
 });
 
-await test('the step-transition flash survives the relay rules that out-specify it', async () => {
-  const { readFile } = await import('node:fs/promises');
-  const css = await readFile(
-    new URL('../../../docs/pages/sdlc-development/route-strip.css', import.meta.url),
-    'utf8',
-  );
-  const relay = css.slice(
-    css.indexOf('@keyframes course-route-relay'),
-    css.indexOf('@keyframes course-route-line'),
-  );
-  assert.deepEqual(
-    [...relay.matchAll(/opacity:\s*([^;]+);/gu)].map((match) => Number(match[1])),
-    [1, 1, 1],
-    'the number stays opaque through the relay delay and every animation keyframe',
-  );
-  assert.doesNotMatch(
-    relay,
-    /box-shadow|border-color|background-color/u,
-    'a passed dot cannot flash the current ring during load',
-  );
-  const fill = css.match(/@keyframes course-route-fill \{([^]*?)\n\}/u)![1]!;
-  assert.match(fill, /to \{ background-color: var\(--route-passed\)/u);
-  assert.doesNotMatch(fill, /box-shadow|border-color/u);
-  // Every mounted strip is `is-live`, and `.is-live .course-route__step …` out-specifies the plain
-  // `.is-new` rule: without its own rule the flash never played on the map (found by the frames).
-  const live =
-    /\.course-route\.is-live \.course-route__step\.is-new > \.course-route__dot > :first-child \{([^}]*)\}/u.exec(
-      css,
-    );
-  assert.ok(live, 'a live strip carries its own is-new rule');
-  assert.match(live[1]!, /course-route-fill \.6s ease-out;/u);
-  // No delay (the reader just moved) and no `both`: a filled flash would stay pinned on a map node.
-  assert.doesNotMatch(live[1]!, /course-route-fill[^;]*both/u);
-  assert.doesNotMatch(live[1]!, /course-route-fill[^;]*calc\(/u);
-  // The same trap in reverse: the live state rules out-specify the reduced-motion reset, so a plain
-  // `animation: none` loses — the breathing ring and the flashes would keep playing (found on review).
-  assert.match(
-    css,
-    /\.course-route__step\.is-new > \.course-route__dot > :first-child \{ animation: none !important; opacity: 1; transform: none; \}/u,
-  );
-});
-
 await test('CSP maps permit exactly the shared navigation handlers without allowing arbitrary inline code', async () => {
   const { createHash } = await import('node:crypto');
   const { NAV_ESCAPE_HANDLER, MORE_TOGGLE_HANDLER } =
