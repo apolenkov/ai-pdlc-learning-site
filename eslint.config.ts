@@ -3,18 +3,6 @@ import type { Rule, Scope } from 'eslint';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 
-import legacy01 from './eslint-legacy.config.json' with { type: 'json' };
-import legacy02 from './eslint-legacy-02.config.json' with { type: 'json' };
-import legacy03 from './eslint-legacy-03.config.json' with { type: 'json' };
-import legacy04 from './eslint-legacy-04.config.json' with { type: 'json' };
-import legacy05 from './eslint-legacy-05.config.json' with { type: 'json' };
-import legacy06 from './eslint-legacy-06.config.json' with { type: 'json' };
-import legacy07 from './eslint-legacy-07.config.json' with { type: 'json' };
-import legacy08 from './eslint-legacy-08.config.json' with { type: 'json' };
-import legacy09 from './eslint-legacy-09.config.json' with { type: 'json' };
-import legacy10 from './eslint-legacy-10.config.json' with { type: 'json' };
-import legacy11 from './eslint-legacy-11.config.json' with { type: 'json' };
-import legacy12 from './eslint-legacy-12.config.json' with { type: 'json' };
 import { standardEslintConfig } from './standards/eslint.ts';
 import { layoutConfig } from './standards/layout.ts';
 import { testSyntaxRules } from './standards/test-syntax.ts';
@@ -46,30 +34,6 @@ const CONFIG_FILES = [
   'video/block-r1/pilot-en/prepare.ts',
   'video/landing-route/pilot-en/prepare.ts',
 ];
-
-// Rules with legacy violations are off only in the listed old files; new and edited files follow the full standard.
-const LEGACY_PARTS = [
-  legacy01,
-  legacy02,
-  legacy03,
-  legacy04,
-  legacy05,
-  legacy06,
-  legacy07,
-  legacy08,
-  legacy09,
-  legacy10,
-  legacy11,
-  legacy12,
-];
-const legacyEntries = LEGACY_PARTS.flatMap((part) => Object.entries(part.rules));
-const legacyRuleNames = [...new Set(legacyEntries.map(([rule]) => rule))];
-const legacyLayers = legacyRuleNames.map((rule) => {
-  const files = legacyEntries.filter(([name]) => name === rule).flatMap(([, list]) => list);
-  const rules: Record<string, 'off'> = {};
-  rules[rule] = 'off';
-  return { files, rules };
-});
 
 // sonarjs looks for assertions only in files that import an assertion library, and only in the second argument.
 const emptyTestRule = {
@@ -124,6 +88,8 @@ const testBody: Rule.RuleModule = {
   }),
 };
 
+// Findings older than the shared standard are counted in eslint-suppressions.json. New ones fail; after a fix run
+// eslint with --prune-suppressions.
 export default defineConfig([
   // Dependencies, generated files and nested checkouts would duplicate or misattribute source diagnostics.
   globalIgnores([
@@ -155,7 +121,6 @@ export default defineConfig([
     literalIgnorePaths: ['video/**'],
     configFiles: CONFIG_FILES,
   }),
-  ...legacyLayers,
   {
     // The hash-pinned shared standard copy is never edited here; its own repository checks these rules.
     files: ['standards/verify-hash.ts'],

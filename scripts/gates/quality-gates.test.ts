@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { copyFile, mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import test, { type TestContext } from 'node:test';
@@ -26,11 +26,6 @@ const isolatedProject = async (t: TestContext) => {
     '.prettierrc.json',
     '.prettierignore',
   ]) {
-    await copyFile(join(ROOT, name), join(project, name));
-  }
-  for (const name of readdirSync(ROOT).filter(
-    (file) => file.startsWith('eslint-legacy') && file.endsWith('.config.json'),
-  )) {
     await copyFile(join(ROOT, name), join(project, name));
   }
   await symlink(join(ROOT, 'node_modules'), join(project, 'node_modules'), 'dir');
