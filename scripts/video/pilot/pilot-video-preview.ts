@@ -10,7 +10,9 @@ import { resolveRequest, serve } from '../../site/build/preview-pages.ts';
 
 const [siteRootArg, pilotRootArg, portArg = '4178'] = process.argv.slice(2);
 if (!siteRootArg || !pilotRootArg) {
-  throw new Error('Usage: node scripts/pilot-video-preview.mjs <built site> <pilot-out> [port]');
+  throw new Error(
+    'Usage: node scripts/video/pilot/pilot-video-preview.ts <built site> <pilot-out> [port]',
+  );
 }
 const siteRoot = resolve(siteRootArg);
 const pilotRoot = resolve(pilotRootArg);
