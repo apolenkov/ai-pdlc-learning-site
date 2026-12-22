@@ -173,6 +173,12 @@ const weakTests = [
     restricted,
   ],
   [
+    'each',
+    'declare const it: { each(values: number[]): (title: string, body: () => void) => Promise<void> };\n' +
+      "await it.each([1])('later %s', () => {});\n",
+    restricted,
+  ],
+  [
     'subtest',
     testImport +
       "await test('outer', async t => {\n  t.assert.ok(process.env);\n  await t.test('inner', () => {});\n});\n",

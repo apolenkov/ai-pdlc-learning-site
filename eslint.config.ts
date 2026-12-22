@@ -9,7 +9,7 @@ import { testSyntaxRules } from './standards/test-syntax.ts';
 // sonarjs looks for assertions only in files that import an assertion library, and only in the second argument.
 const emptyTestRule = {
   selector:
-    'CallExpression:matches([callee.name=/^(test|it)$/], [callee.property.name=/^(test|it)$/]) > :function > BlockStatement[body.length=0]',
+    'CallExpression:matches([callee.name=/^(test|it)$/], [callee.property.name=/^(test|it)$/], [callee.callee.object.name=/^(test|it)$/][callee.callee.property.name=/^(each|for)$/]) > :function > BlockStatement[body.length=0]',
   message: 'Do not leave a test body empty; assert the behaviour or remove the test.',
 };
 
