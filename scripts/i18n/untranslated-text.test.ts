@@ -1,17 +1,21 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
+import { build } from 'esbuild';
+
 import { planLearningSite } from '../site/build/build-learning-pages.ts';
 import { translateHtml } from './html.ts';
 import { KEPT_IN_HEBREW, KEPT_ON_PAGES, PARTS_OF_LABELS, SCRIPT_CODE } from './kept-in-english.ts';
 import {
   assertTranslated,
+  BROWSER_RENDERERS,
   browserScriptTexts,
   editionPages,
   englishOnPage,
   filledLabels,
   hasRussianText,
   untranslatedText,
+  withoutHebrew,
 } from './untranslated-text.ts';
 
 const FOLDERS = { ru: 'ru/', he: 'he/' } as const;
@@ -57,4 +61,27 @@ await test('a label with expressions needs a text for each of its parts', () => 
   assert.equal(hasRussianText('Start: {0}', { 'Start:': 'Начните:' }), true);
   assert.equal(hasRussianText('Start: {0}', {}), false);
   assert.ok(filledLabels('Step {0} · {1}').includes('Step 1 · Requirements in Git'));
+});
+
+await test('the renderers that run in the browser are the ones of the lesson bundle', async () => {
+  const folder = 'docs/pages/sdlc-development/guides/';
+  const { metafile } = await build({
+    entryPoints: [`${folder}guide-data.ts`],
+    bundle: true,
+    write: false,
+    metafile: true,
+    logLevel: 'silent',
+  });
+  const inBundle = Object.values(metafile.outputs)
+    .flatMap(({ inputs }) => Object.entries(inputs))
+    .filter(([path, { bytesInOutput }]) => bytesInOutput > 0 && path.includes('/renderer/'))
+    .map(([path]) => path.slice(`${folder}renderer/`.length));
+  assert.deepEqual([...BROWSER_RENDERERS].sort(), inBundle.sort());
+});
+
+await test('a script finds its Hebrew text in the shared catalog, not in the one of another page', () => {
+  const file = 'docs/pages/sdlc-development/route-strip/selfcheck.ts';
+  assert.equal(withoutHebrew({ file, text: 'Route complete' }), false);
+  // This phrase is only in the catalog of the course map.
+  assert.equal(withoutHebrew({ file, text: 'Analysts working on an existing product' }), true);
 });

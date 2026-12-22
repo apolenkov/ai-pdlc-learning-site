@@ -33,7 +33,11 @@ export const hebrewSharedDictionary = (root: string): TranslationDictionary => (
   ...loadPhrases(root, 'shared'),
 });
 
-export const hebrewDictionary = (page: string, root: string): TranslationDictionary => ({
+/** The shared phrases and the ones of a catalog by its name. */
+export const hebrewCatalog = (name: string, root: string): TranslationDictionary => ({
   ...hebrewSharedDictionary(root),
-  ...loadPhrases(root, stem(page)),
+  ...loadPhrases(root, name),
 });
+
+export const hebrewDictionary = (page: string, root: string): TranslationDictionary =>
+  hebrewCatalog(stem(page), root);

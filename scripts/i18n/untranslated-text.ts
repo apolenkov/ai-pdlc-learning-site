@@ -6,7 +6,7 @@ import { findTranslation, normalizeTranslationText, type TranslationDictionary }
 import { loadCatalog, sourceCatalog } from './edition/catalogs.ts';
 import { rewriteScriptText } from './edition/script-literals.ts';
 import { isCourseSource } from './edition/source.ts';
-import { hebrewDictionary } from './hebrew/catalogs.ts';
+import { hebrewCatalog } from './hebrew/catalogs.ts';
 import { hebrewDynamicText } from './hebrew/dynamic-text.ts';
 import { KEPT_IN_HEBREW, KEPT_ON_PAGES, PARTS_OF_LABELS, SCRIPT_CODE } from './kept-in-english.ts';
 import { rewriteTextRuns } from './text-runs.ts';
@@ -44,6 +44,15 @@ const SITE = 'docs/pages/sdlc-development/';
 /** A word such as `click` or `is-current` is a value for the code, not text. */
 const ONE_CODE_WORD = /^[^A-Z\s]\S*$/u;
 
+const RENDERER = `${SITE}guides/renderer/`;
+/** The build runs the other modules of this folder, so their text is in the pages; a test compares the list with the bundle. */
+export const BROWSER_RENDERERS: ReadonlySet<string> = new Set([
+  'copy-buttons.ts',
+  'figures.ts',
+  'mode-switch.ts',
+  'screenshot-dialog.ts',
+]);
+
 export type ScriptText = Readonly<{ file: string; text: string }>;
 
 /** Strings of the scripts that run in the browser, `{0}` for an expression; lesson texts are in the HTML. */
@@ -54,7 +63,8 @@ export const browserScriptTexts = (): ScriptText[] =>
       (file) =>
         /\.[jt]s$/u.test(file) &&
         isCourseSource(resolve(ROOT, file)) &&
-        !/\/guides\/(?:content|renderer)\//u.test(file),
+        !/\/guides\/content\//u.test(file) &&
+        (!file.includes('/guides/renderer/') || BROWSER_RENDERERS.has(file.slice(RENDERER.length))),
     )
     .flatMap((file) => {
       const texts = new Set<string>();
@@ -124,18 +134,17 @@ const onPages = (pages: readonly LocalizedPage[], locale: Locale): string[] =>
 const withoutRussian = ({ file, text }: ScriptText): boolean =>
   !hasRussianText(text, loadCatalog(ROOT, 'ru', sourceCatalog(file)));
 
-/** The browser translator of a page has the catalog of that page, so a script may rely on any of them. */
-const withoutHebrew = (pages: readonly string[]): ((script: ScriptText) => boolean) => {
-  const dictionary: TranslationDictionary = Object.fromEntries(
-    pages.flatMap((page) => Object.entries(hebrewDictionary(page, ROOT))),
-  );
+/** The browser translator of a page has the shared catalog and the one of that page, as the source file has in Russian. */
+export const withoutHebrew = ({ file, text }: ScriptText): boolean => {
+  if (PARTS_OF_LABELS.has(text)) return false;
+  const dictionary = hebrewCatalog(sourceCatalog(file), ROOT);
   const lookup = (phrase: string): string | undefined => findTranslation(phrase, dictionary);
   // The deck shows the title of a slide note only after this word.
-  const isTranslated = (text: string): boolean =>
-    [text, `Talk: ${text}`].some(
-      (label) => (lookup(label) ?? hebrewDynamicText(label, lookup)) !== undefined,
+  const isTranslated = (label: string): boolean =>
+    [label, `Talk: ${label}`].some(
+      (whole) => (lookup(whole) ?? hebrewDynamicText(whole, lookup)) !== undefined,
     );
-  return ({ text }) => !PARTS_OF_LABELS.has(text) && !filledLabels(text).some(isTranslated);
+  return !filledLabels(text).some(isTranslated);
 };
 
 const inScripts = (locale: Locale, isMissing: (script: ScriptText) => boolean): string[] =>
@@ -151,17 +160,13 @@ export const untranslatedText = (
   entries: readonly SiteEntry[],
   { ru, he }: EditionFolders,
 ): string[] => {
-  const hebrew = he === undefined ? [] : editionPages(entries, he);
   return [
     ...(ru === undefined
       ? []
       : [...onPages(editionPages(entries, ru), 'ru'), ...inScripts('ru', withoutRussian)]),
     ...(he === undefined
       ? []
-      : [
-          ...onPages(hebrew, 'he'),
-          ...inScripts('he', withoutHebrew(hebrew.map(({ path }) => path.slice(he.length)))),
-        ]),
+      : [...onPages(editionPages(entries, he), 'he'), ...inScripts('he', withoutHebrew)]),
   ];
 };
 

@@ -71,6 +71,10 @@ const PATTERNS: readonly Pattern[] = [
       `${steps} שלבים והכנה: כ־${count} דקות של סרטונים, מהכוונה ועד הקוד. קו המסלול למעלה סופר רק את הדרך שלכם: ענפים שלא אושרו אינם נכללים בדקות.`,
   },
   {
+    source: /^the full route ≈ (\d+) min videos$/u,
+    hebrew: ([count = '']) => `המסלול כולו: כ־${count} דקות של סרטונים`,
+  },
+  {
     source: /^(.*) — (passed|you are here|self-check complete)$/u,
     hebrew: ([label = '', status = ''], lookup) =>
       // The label may end with a status of its own: a passed step with its self-check complete.
