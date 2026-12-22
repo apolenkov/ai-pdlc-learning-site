@@ -37,9 +37,9 @@ const links = (html: string): LinkItem[] =>
   });
 
 const expectedLinks = (row: 'public' | 'nested' = 'public'): LinkItem[] => {
-  const map = row === 'nested' ? `${PUBLIC_ROOT}../#sdlc` : `${PUBLIC_ROOT}#sdlc`;
+  const root = row === 'nested' ? `${PUBLIC_ROOT}../` : PUBLIC_ROOT;
   return [
-    { id: 'map', href: map, current: '', label: 'Карта' },
+    { id: 'map', href: `${root}#sdlc`, current: '', label: 'Карта' },
     {
       id: 'intent',
       href: `${PUBLIC_ROOT}guides/intent.html`,
@@ -47,7 +47,7 @@ const expectedLinks = (row: 'public' | 'nested' = 'public'): LinkItem[] => {
       label: 'Намерение и план',
     },
     { id: 'analysis', href: `${PUBLIC_ROOT}guides/index.html`, current: '', label: 'Анализ' },
-    { id: 'reference', href: `${PUBLIC_ROOT}#help`, current: '', label: 'Справка' },
+    { id: 'reference', href: `${root}#help`, current: '', label: 'Справка' },
   ];
 };
 
@@ -95,8 +95,10 @@ await test('the public menu lists five destinations in order and marks the page 
   }
 });
 
-await test('the nested row changes only the map address', () => {
+await test('the nested row points the map and reference at the catalog root', () => {
   const sections: readonly SiteSection[] = ['analysis', 'intent', 'help'];
+  const nestedAddress = (id: string, href: string): string =>
+    id === 'map' ? `${PUBLIC_ROOT}../#sdlc` : id === 'reference' ? `${PUBLIC_ROOT}../#help` : href;
   for (const section of sections) {
     const publicItems = links(renderSiteNavigation({ section }));
     const nestedItems = links(renderSiteNavigation({ section, row: 'nested' }));
@@ -108,11 +110,7 @@ await test('the nested row changes only the map address', () => {
     for (const [index, item] of publicItems.entries()) {
       const nested = nestedItems[index];
       assert.ok(nested, `${section}: ${item.id}`);
-      assert.equal(
-        nested.href,
-        item.id === 'map' ? `${PUBLIC_ROOT}../#sdlc` : item.href,
-        `${section}: ${item.id}`,
-      );
+      assert.equal(nested.href, nestedAddress(item.id, item.href), `${section}: ${item.id}`);
     }
   }
 });
@@ -262,6 +260,61 @@ await test('the menu marks the section page with page and interior pages with lo
   }
 });
 
+const VOID_ELEMENTS = new Set([
+  'area',
+  'base',
+  'br',
+  'col',
+  'embed',
+  'hr',
+  'img',
+  'input',
+  'link',
+  'meta',
+  'param',
+  'source',
+  'track',
+  'wbr',
+]);
+
+const menuDirectlyUnderBody = (html: string): boolean => {
+  const body = /<body\b[^>]*>/u.exec(html);
+  const menu = /<nav\b[^>]*data-global-nav/u.exec(html);
+  if (!body || !menu) return false;
+  const before = html
+    .slice(body.index + body[0].length, menu.index)
+    .replace(/<!--[\s\S]*?-->/gu, '');
+  const stack: string[] = [];
+  for (const [tag, name] of before.matchAll(/<\/?([a-zA-Z][\w:-]*)\b[^>]*>/gu)) {
+    const element = (name ?? '').toLowerCase();
+    if (tag.startsWith('</')) {
+      if (stack.pop() !== element) return false;
+    } else if (!tag.endsWith('/>') && !VOID_ELEMENTS.has(element)) {
+      stack.push(element);
+    }
+  }
+  return stack.length === 0;
+};
+
+await test('every built page keeps the menu as a direct child of body', () => {
+  let checked = 0;
+  for (const [path, html] of builtSite) {
+    if (!path.endsWith('.html') || !html.includes('data-global-nav')) continue;
+    assert.ok(menuDirectlyUnderBody(html), path);
+    checked += 1;
+  }
+  assert.ok(checked > 100, `checked ${checked} pages`);
+});
+
+await test('shared menu phrases do not translate page text outside the menu', () => {
+  const html = pageHtml('ru/corporate-resources.html');
+  assert.match(
+    html,
+    /<a\b[^>]*href="https:\/\/docs\.continue\.dev\/"[^>]*>Continue<\/a>/u,
+    'the product name Continue stays as on the page',
+  );
+});
+
 await test('a built lesson keeps one map link in its whole header and a plain map crumb', () => {
   for (const locale of ['en', 'ru', 'he']) {
     for (const page of ['guides/p1-zachem.html', 'guides/s4b-legacy.html']) {
@@ -269,15 +322,10 @@ await test('a built lesson keeps one map link in its whole header and a plain ma
       const html = pageHtml(path);
       const body = /<body\b[^>]*>/u.exec(html);
       assert.ok(body, path);
+      assert.ok(menuDirectlyUnderBody(html), `${path}: menu is a direct child of body`);
       const after = html.slice(body.index + body[0].length);
       const navStart = after.search(/<nav\b[^>]*data-global-nav/u);
       assert.ok(navStart >= 0, `${path}: menu`);
-      const before = after
-        .slice(0, navStart)
-        .replace(/<!--[\s\S]*?-->/gu, '')
-        .replace(/<a\b[^>]*class="[^"]*skip-link[^"]*"[^>]*>[\s\S]*?<\/a>/u, '')
-        .trim();
-      assert.equal(before, '', `${path}: menu is a direct child of body`);
       const shell = after.indexOf('<div class="shell">', navStart);
       assert.ok(shell > navStart, `${path}: shell`);
       const header = after.slice(navStart, shell);

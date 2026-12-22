@@ -37,6 +37,9 @@ const LABELS: Readonly<Record<MenuLabel, string>> = {
   menu: 'Menu',
 };
 
+/** Text of the shared menu: page dictionaries take only these shared phrases. */
+export const MENU_LABELS: readonly string[] = Object.values(LABELS);
+
 const SECTION_ITEM: Readonly<Record<SiteSection, MenuItemId>> = {
   analysis: 'analysis',
   intent: 'intent',
@@ -55,7 +58,7 @@ const navigationItems = (target: NavigationTarget): readonly NavigationItem[] =>
     {
       id: 'reference',
       label: LABELS.reference,
-      href: target.landing ? '#help' : `${PUBLIC_ROOT}#help`,
+      href: target.landing ? '#help' : `${root}#help`,
     },
   ];
 };
@@ -128,9 +131,10 @@ const preservePageActions = (html: string, navigation: string): string => {
     /<div\b[^>]*class=["'][^"']*site-page-actions[^"']*["'][^>]*>([\s\S]*?)<\/div>\s*<\/nav>/u,
   );
   if (!match) return navigation;
-  const controls = (match[1] ?? '')
-    .replace(/<span\b[^>]*class=["'][^"']*site-current[^"']*["'][^>]*>[\s\S]*?<\/span>/u, '')
-    .replace(/<a\b[^>]*data-catalog-return[^>]*>[\s\S]*?<\/a>/gu, '');
+  const controls = (match[1] ?? '').replace(
+    /<span\b[^>]*class=["'][^"']*site-current[^"']*["'][^>]*>[\s\S]*?<\/span>/u,
+    '',
+  );
   // The deck keeps its slide controls after the generated navigation links.
   return navigation.replace(/<\/div><\/nav>$/u, () => `${controls}</div></nav>`);
 };

@@ -2,8 +2,10 @@ import { existsSync } from 'node:fs';
 import { extname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { MENU_LABELS } from '../../site/navigation/site-navigation-contract.ts';
+import { PRIMARY_LOCALE, SUPPORTED_LOCALES } from '../bilingual-locales.ts';
 import type { TranslationDictionary } from '../core.ts';
-import { phraseLookup } from '../phrases.ts';
+import { CONTEXT_MARK, phraseLookup } from '../phrases.ts';
 import { rewriteTextRuns } from '../text-runs.ts';
 import { loadCatalog, sourceCatalog } from './catalogs.ts';
 import { rewriteScriptText, translateScriptRun, type RewriteRun } from './script-literals.ts';
@@ -22,12 +24,19 @@ const TEXT_SOURCE = /\.(?:html|json|js|ts)$/u;
 const PAGE_WRITERS = /^scripts\/(?:guides|help-reference|maturity-content|site|video\/player)\//u;
 const INLINE_SCRIPT = /(<script\b(?![^>]*\bsrc=)(?![^>]*json)[^>]*>)([\s\S]*?)(<\/script>)/giu;
 
+const menuPhrases = new Set([
+  ...MENU_LABELS,
+  ...SUPPORTED_LOCALES.filter(({ code }) => code === PRIMARY_LOCALE).map(({ label }) => label),
+]);
+const basePhrase = (key: string): string => key.split(CONTEXT_MARK)[0] ?? key;
+const sharedDictionary = loadCatalog(ROOT, EDITION, 'shared');
+const menuDictionary: TranslationDictionary = Object.fromEntries(
+  Object.entries(sharedDictionary).filter(([key]) => menuPhrases.has(basePhrase(key))),
+);
 const dictionaries = new Map<string, TranslationDictionary>();
-/* Shared menu and interface phrases are available on every page; a page catalog overrides them. */
+/* Every page carries the shared menu; its page catalog overrides the menu phrases. */
 const loadDictionary = (name: string): TranslationDictionary =>
-  name === 'shared'
-    ? loadCatalog(ROOT, EDITION, name)
-    : { ...loadCatalog(ROOT, EDITION, 'shared'), ...loadCatalog(ROOT, EDITION, name) };
+  name === 'shared' ? sharedDictionary : { ...menuDictionary, ...loadCatalog(ROOT, EDITION, name) };
 const dictionaryFor = (name: string): TranslationDictionary => {
   const known = dictionaries.get(name) ?? loadDictionary(name);
   dictionaries.set(name, known);

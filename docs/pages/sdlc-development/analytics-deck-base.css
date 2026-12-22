@@ -79,8 +79,6 @@
       color: var(--color-text-primary);
     }
 
-    body.is-presentation .site-frame .deck-topbar { pointer-events: auto; }
-
     body.is-presentation .deck-topbar {
       position: fixed;
       top: var(--space-4);

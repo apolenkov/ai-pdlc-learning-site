@@ -6,21 +6,12 @@ import { fileURLToPath } from 'node:url';
 
 import {
   escapeHtml,
-  renderSiteNavigation,
   replaceSiteNavigation,
   type NavigationTarget,
 } from './site-navigation-contract.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const PAGES = resolve(ROOT, 'docs/pages/sdlc-development');
-
-const NAVIGATION = /<nav\b[^>]*data-global-nav[\s\S]*?<\/nav>/u;
-const BODY = /<body\b[^>]*>/u;
-const SKIP_LINK = /<a\b[^>]*class=["'][^"']*\bskip-link\b[^"']*["'][^>]*>[\s\S]*?<\/a>/u;
-const COMMENT = /<!--[\s\S]*?-->/gu;
-const BLANK = /^[ \t]*$/u;
-const NEWLINE = /^(\r?\n)/u;
-const INDENT = /^[ \t]*/u;
 
 /** Pages of the intent course inside its section; the course home is its page. */
 const INTENT_PAGES = new Set([
@@ -51,64 +42,6 @@ const htmlFiles = async (directory: string): Promise<string[]> =>
     )
   ).flat();
 
-const isDirectBodyChild = (html: string, index: number): boolean => {
-  const body = BODY.exec(html);
-  if (!body) return false;
-  const before = html
-    .slice(body.index + body[0].length, index)
-    .replaceAll(COMMENT, '')
-    .replace(SKIP_LINK, '');
-  return before.trim() === '';
-};
-
-const lineIndent = (html: string, index: number): string => {
-  const lineStart = html.lastIndexOf('\n', index) + 1;
-  return INDENT.exec(html.slice(lineStart, index))?.[0] ?? '';
-};
-
-const removeNavigation = (html: string, match: RegExpExecArray): string => {
-  const lineStart = html.lastIndexOf('\n', match.index) + 1;
-  const start =
-    lineStart > 0 && BLANK.test(html.slice(lineStart, match.index)) ? lineStart - 1 : match.index;
-  return html.slice(0, start) + html.slice(match.index + match[0].length);
-};
-
-const insertAfterSkipLink = (html: string, navigation: string): string => {
-  const skip = SKIP_LINK.exec(html);
-  const body = BODY.exec(html);
-  if (!skip) {
-    if (!body) throw new Error('Page has no body');
-    const at = body.index + body[0].length;
-    return html.slice(0, at) + navigation + html.slice(at);
-  }
-  const at = skip.index + skip[0].length;
-  const rest = html.slice(at);
-  const newline = NEWLINE.exec(rest);
-  if (!newline) return html.slice(0, at) + navigation + rest;
-  const indent = lineIndent(html, skip.index);
-  const lineEnd = newline[1] ?? '\n';
-  return html.slice(0, at) + lineEnd + indent + navigation + rest;
-};
-
-const moveNavigation = (html: string, match: RegExpExecArray, navigation: string): string => {
-  if (isDirectBodyChild(html, match.index)) {
-    return html.slice(0, match.index) + navigation + html.slice(match.index + match[0].length);
-  }
-  return insertAfterSkipLink(removeNavigation(html, match), navigation);
-};
-
-/** Put the menu straight under body, keeping the surrounding markup when it is already there. */
-const placeNavigation = (html: string, target: NavigationTarget): string => {
-  if (target.preservePageActions) {
-    const replaced = replaceSiteNavigation(html, target);
-    const match = NAVIGATION.exec(replaced);
-    return match ? moveNavigation(replaced, match, match[0]) : replaced;
-  }
-  const match = NAVIGATION.exec(html);
-  if (!match) return html;
-  return moveNavigation(html, match, renderSiteNavigation(target));
-};
-
 const withPageTitle = (
   html: string,
   route: ReturnType<typeof buildRoute>,
@@ -137,7 +70,7 @@ export const updateSiteNavigation = async (check: boolean): Promise<string[]> =>
     const deck = file === resolve(PAGES, 'analytics-process-sdd.html');
     const target = targetOfPage(page);
     const next = withPageTitle(
-      placeNavigation(
+      replaceSiteNavigation(
         html,
         deck
           ? { ...target, navClass: 'deck-topbar site-topbar', preservePageActions: true }

@@ -19,7 +19,7 @@
   const setActive = (sectionId) => {
     const activeItem = navItems.find((item) =>
       sectionId === 'sdlc'
-        ? item.getAttribute('data-nav-item') === 'home'
+        ? item.getAttribute('data-nav-item') === 'map'
         : item.getAttribute('href') === `#${sectionId}`,
     );
     navItems.forEach((item) => {

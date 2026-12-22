@@ -314,8 +314,8 @@ await test('maturity maps retain working shared navigation in both course build 
           `${mode}${suffix} navigation opens the analysis course from the site root`,
         );
         assert.ok(
-          map.content.includes('data-nav-item="reference" href="./#help"'),
-          `${mode}${suffix} navigation opens help from the site root`,
+          map.content.includes(`data-nav-item="reference" href="${mapHome}#help"`),
+          `${mode}${suffix} navigation opens help from the catalog root`,
         );
       }
     }

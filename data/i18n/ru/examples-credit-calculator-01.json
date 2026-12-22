@@ -5,8 +5,6 @@
   "Main PDLC navigation": "Основная навигация PDLC",
   "PDLC Map": "Карта PDLC",
   "Reference": "Справка",
-  "More": "Ещё",
-  "Back to the PDLC map": "К карте PDLC",
   "One example · two courses": "Один пример · два курса",
   "Loan calculator": "Кредитный калькулятор",
   "This is the calculator before the changes described in Intent 1 and Intent 2. Errors show a generic message without naming the field, and the previous result remains on screen. Any positive loan amount is allowed. These limitations are intentional. Try the calculator, then describe in the course how you would fix them. This page remains the original version.": "Так калькулятор работает до изменений из записей намерения 1 и 2. При ошибке сообщение общее, без названия поля, а прежний результат остаётся на экране. Сумма кредита может быть любой больше нуля. Эти недостатки оставлены специально, попробуйте сами. В курсе вы описываете, как их исправить; этот экран остаётся исходной версией.",

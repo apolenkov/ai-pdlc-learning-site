@@ -76,8 +76,6 @@ const renderRoute = (html: string, stage: string): string => {
     renderLessonCrumbs(
       { stage, course, title },
       { label: decodeHtmlEntities(home[2] ?? '').trim(), href: home[1] ?? '' },
-      // The menu carries the only map link; the crumb root is plain text.
-      false,
     ) +
     renderLessonStrip(stage, course) +
     `<script>${ROUTE_RESERVE_SCRIPT}</script>`

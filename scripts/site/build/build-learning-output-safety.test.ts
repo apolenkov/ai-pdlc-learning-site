@@ -48,7 +48,7 @@ await test('the alternate navigation build replaces stale files and emits a loca
   assert.match(menu, /data-nav-item="map"[^>]*href="\.\.\/\.\.\/#sdlc"/u);
   assert.ok(menu.includes('data-nav-item="intent" href="../guides/intent.html"'));
   assert.ok(menu.includes('data-nav-item="analysis" href="../guides/index.html"'));
-  assert.ok(menu.includes('data-nav-item="reference" href="../#help"'));
+  assert.ok(menu.includes('data-nav-item="reference" href="../../#help"'));
   assert.doesNotMatch(menu, /class="language-switch"/u);
   const stale = join(output, 'stale');
   await writeFile(stale, 'stale');

@@ -44,8 +44,6 @@
   "Main PDLC navigation": "Основная навигация PDLC",
   "PDLC Map": "Карта PDLC",
   "Reference": "Справка",
-  "More": "Ещё",
-  "Back to the PDLC map": "К карте PDLC",
   "First, we briefly write down the problem, the expected effect, what we leave untouched, and which changes make up the result. Then the record is reviewed, and the product owner approves it.": "Сначала коротко записываем проблему, ожидаемый эффект, что не трогаем и из каких изменений состоит результат. Потом запись проверяют, одобряет её владелец продукта.",
   "PDLC is the product lifecycle from idea to observation. The intent stage comes first: the accepted intent record, with its revision, becomes the input to the “Requirements Analysis” stage.": "PDLC — жизненный цикл продукта от замысла до наблюдения. Этап намерения — первый: принятая запись намерения с ревизией становится входом этапа «Анализ требований».",
   "Start · Step 1 →": "Начать · Шаг 1 →",

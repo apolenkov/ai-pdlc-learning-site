@@ -190,9 +190,4 @@
   color: var(--catalog-green);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--catalog-green) 32%, transparent);
 }
-.site-global-link[data-nav-item='help'][aria-current='page'] {
-  background: var(--catalog-blue-soft);
-  color: var(--catalog-blue);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--catalog-blue) 32%, transparent);
-}
 }

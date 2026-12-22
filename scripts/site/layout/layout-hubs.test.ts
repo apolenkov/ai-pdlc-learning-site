@@ -100,16 +100,11 @@ await test('hub page: steps 5, 6а, 6б and 7 carry a marker on the route line l
   );
 });
 
-await test('the root crumb is plain text when the header already returns to the map', () => {
+await test('the root crumb is plain text because the menu carries the only map link', () => {
   const items = crumbItems({ home: { label: 'Карта PDLC', href: '../#sdlc' }, onMap: true });
-  assert.match(
-    renderCrumbs(items),
-    /^<nav class="site-crumbs"[^>]*><ol><li><a href="\.\.\/#sdlc">Карта PDLC<\/a><\/li>/u,
-    'without a header return the root crumb keeps its link',
-  );
-  const plain = renderCrumbs(items, false);
+  const plain = renderCrumbs(items);
   assert.match(plain, /^<nav class="site-crumbs"[^>]*><ol><li>Карта PDLC<\/li>/u);
-  assert.doesNotMatch(plain, /<a\b/u, 'the header already carries the map return');
+  assert.doesNotMatch(plain, /<a\b/u, 'the menu already carries the map return');
 });
 
 await test('the intent course page names its own course in the crumb line (#13)', () => {

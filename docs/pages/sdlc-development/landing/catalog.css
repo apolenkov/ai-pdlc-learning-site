@@ -60,9 +60,6 @@ button:focus-visible {
   margin: 0;
   padding: 24px 0;
 }
-.catalog-frame .site-topbar.site-topbar--root {
-  margin-bottom: 0 !important;
-}
 /* SHELL-UNIFY: the shell width is the shared contract in site-nav.css. */
 .catalog-main {
   width: min(var(--site-shell-max), calc(100% - 2 * var(--site-page-gutter)));

@@ -149,23 +149,8 @@ html:has([data-global-nav])::before {
   gap: 7px;
 }
 
-/* External page frames own the spacing below the shared bar. Keeping that
-   spacing on the child margin would collapse the frame and move the bar. */
+/* External page frames own the spacing below the shared bar. */
 .site-frame { padding-bottom: 0; }
-.site-frame > .site-topbar { margin-bottom: 0 !important; }
-
-/* Some deck pages wrap the fixed bar in a low-z-index frame. That frame
-   becomes a stacking context, so the document-wide veil (z-index: 999) can
-   paint over every navigation label even though the bar itself declares 1000.
-   Lift the whole frame above the veil; the fixed bar remains the only
-   interactive element in this layer. */
-.site-frame:has([data-global-nav]),
-.catalog-frame:has([data-global-nav]) {
-  position: relative;
-  z-index: 1001;
-  isolation: isolate;
-}
-
 .site-topbar__identity { flex-wrap: wrap; }
 .site-page-actions { justify-content: flex-end; }
 
