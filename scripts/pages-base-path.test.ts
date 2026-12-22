@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { basePathFor, DEFAULT_SITE_NAME, PUBLIC_BASE_PATH } from './bilingual-locales.ts';
+import { basePathFor, DEFAULT_SITE_NAME, PUBLIC_BASE_PATH } from './i18n/bilingual-locales.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
@@ -23,7 +23,7 @@ await test('a CI build takes PAGES_SITE_NAME from the repository name', () => {
     [
       '--input-type=module',
       '--eval',
-      "import { PUBLIC_BASE_PATH } from './scripts/bilingual-locales.ts'; process.stdout.write(PUBLIC_BASE_PATH);",
+      "import { PUBLIC_BASE_PATH } from './scripts/i18n/bilingual-locales.ts'; process.stdout.write(PUBLIC_BASE_PATH);",
     ],
     { cwd: root, env, encoding: 'utf8' },
   );

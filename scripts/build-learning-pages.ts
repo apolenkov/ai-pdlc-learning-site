@@ -45,7 +45,7 @@ import { readPageSource } from './page-parts.ts';
 import { addNextStepNavigation } from './page-next-step.ts';
 import { addSocialPreview } from './social-preview.ts';
 import { addHebrewRoutes } from './i18n/hebrew/routes.ts';
-import { addBilingualRoutes } from './bilingual-routes.ts';
+import { addBilingualRoutes } from './i18n/bilingual-routes.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = 'docs/pages/sdlc-development';

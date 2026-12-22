@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { mock, test } from 'node:test';
 
-import { PUBLIC_BASE_PATH } from './bilingual-locales.ts';
+import { PUBLIC_BASE_PATH } from './i18n/bilingual-locales.ts';
 import { portOf, requestOutcome } from './lib/command-test-support.ts';
 import { parseRange, resolveRequest, send, startPreview } from './preview-pages.ts';
 

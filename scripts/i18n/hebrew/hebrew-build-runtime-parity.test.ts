@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { bundleTestScript, launchTestBrowser } from './lib/browser-test-support.ts';
-import { translateHtml } from './i18n/html.ts';
+import { bundleTestScript, launchTestBrowser } from '../../lib/browser-test-support.ts';
+import { translateHtml } from '../html.ts';
 
 declare global {
   interface Window {
-    CourseRuntime: typeof import('./i18n/runtime.ts');
+    CourseRuntime: typeof import('../runtime.ts');
   }
 }
 

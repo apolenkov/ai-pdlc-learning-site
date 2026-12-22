@@ -11,7 +11,7 @@ import {
   type SiteEntry,
 } from './bilingual-routes.ts';
 import { languageSwitchScript } from './bilingual-language-switch.ts';
-import { buildLearningSite } from './build-learning-pages.ts';
+import { buildLearningSite } from '../build-learning-pages.ts';
 
 const root = process.cwd();
 

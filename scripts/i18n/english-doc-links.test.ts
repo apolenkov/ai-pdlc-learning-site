@@ -5,9 +5,9 @@ import { dirname, relative, resolve, sep } from 'node:path';
 import test from 'node:test';
 
 import { extractMarkdownArtifactIdentifiers } from './bilingual-literals.ts';
-import { markdownTargets } from './lib/markdown-links.ts';
+import { markdownTargets } from '../lib/markdown-links.ts';
 
-const ROOT = resolve(import.meta.dirname, '..');
+const ROOT = resolve(import.meta.dirname, '../..');
 const DOCS = resolve(ROOT, 'docs');
 
 /** Problems of the links in one English file: a missing target, or a Russian file that has an English sibling. */

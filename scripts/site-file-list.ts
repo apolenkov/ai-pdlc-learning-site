@@ -12,7 +12,7 @@ import {
   bilingualStaticFiles,
   SUPPORTED_LOCALES,
   translationScriptFiles,
-} from './bilingual-routes.ts';
+} from './i18n/bilingual-routes.ts';
 import { resolve } from 'node:path';
 
 /** Static files the build copies next to the pages; the guide assets are added by the lists in `SITE_FILE_LIST`. */

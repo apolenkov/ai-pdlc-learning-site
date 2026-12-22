@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 
-import { hebrewIntentTemplateEntries } from './i18n/hebrew/intent-templates.ts';
+import { hebrewIntentTemplateEntries } from './intent-templates.ts';
 
 const root = process.cwd();
 const read = (path: string) => readFile(path, 'utf8');

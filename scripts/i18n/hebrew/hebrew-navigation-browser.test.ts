@@ -6,10 +6,10 @@ import test, { type TestContext } from 'node:test';
 
 import type { Browser, Page } from 'puppeteer-core';
 
-import { launchTestBrowser, startSiteServer } from './lib/browser-test-support.ts';
-import { buildLearningSite } from './build-learning-pages.ts';
-import { hebrewDictionary } from './i18n/hebrew/catalogs.ts';
-import { findTranslation } from './i18n/core.ts';
+import { launchTestBrowser, startSiteServer } from '../../lib/browser-test-support.ts';
+import { buildLearningSite } from '../../build-learning-pages.ts';
+import { hebrewDictionary } from './catalogs.ts';
+import { findTranslation } from '../core.ts';
 
 const SDD_PRESENTATION = '/he/analytics-process-sdd.html';
 

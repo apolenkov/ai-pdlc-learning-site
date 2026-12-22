@@ -1,6 +1,6 @@
 import { resolve } from 'node:path';
 
-import { PRIMARY_LOCALE, SOURCE_LOCALE, VIDEO_LOCALES } from './bilingual-locales.ts';
+import { PRIMARY_LOCALE, SOURCE_LOCALE, VIDEO_LOCALES } from './i18n/bilingual-locales.ts';
 import { addCourseFilmEditions } from './course-film-pages.ts';
 import { addGuideVideos, pagesWithVideo } from './guide-video.ts';
 import { addHebrewMedia } from './i18n/hebrew/videos.ts';

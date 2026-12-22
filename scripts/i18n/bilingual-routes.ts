@@ -4,9 +4,9 @@ import { resolve } from 'node:path';
 import { dirname, posix } from 'node:path';
 import { build } from 'esbuild';
 
-import { examplePagePath } from './example-pages.ts';
-import { siteMarkdownLinks } from './lib/markdown-links.ts';
-import { EXAMPLE_MARKDOWN } from './guide-content.ts';
+import { examplePagePath } from '../example-pages.ts';
+import { siteMarkdownLinks } from '../lib/markdown-links.ts';
+import { EXAMPLE_MARKDOWN } from '../guide-content.ts';
 import { LANGUAGE_SWITCH_CSS, languageSwitchScript } from './bilingual-language-switch.ts';
 import { addLanguageSwitch } from './bilingual-ui.ts';
 import {
@@ -18,8 +18,8 @@ import {
   type SiteLocale,
 } from './bilingual-locales.ts';
 export { SUPPORTED_LOCALES } from './bilingual-locales.ts';
-import { hasHebrewPage } from './i18n/hebrew/catalogs.ts';
-import { loadEnglishDictionary, translateHtml } from './i18n/html.ts';
+import { hasHebrewPage } from './hebrew/catalogs.ts';
+import { loadEnglishDictionary, translateHtml } from './html.ts';
 
 export type SiteEntry = { path: string; content: string } | { path: string; from: string };
 

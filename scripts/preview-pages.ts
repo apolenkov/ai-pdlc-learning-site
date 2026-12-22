@@ -5,7 +5,7 @@ import { extname, resolve, sep } from 'node:path';
 import { pipeline } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 
-import { PUBLIC_BASE_PATH } from './bilingual-locales.ts';
+import { PUBLIC_BASE_PATH } from './i18n/bilingual-locales.ts';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 export const DEFAULT_PORT = 4177;

@@ -7,7 +7,7 @@ import {
   normalizeTranslationText,
   translateHtml,
   translateTree,
-} from './i18n/html.ts';
+} from './html.ts';
 
 const dictionary = {
   'Current title': 'English title',
@@ -95,7 +95,7 @@ await test('Russian stays byte-identical and dynamic data keeps its structure', 
 });
 
 await test('every page dictionary loads independently and pilot selections merge cleanly', () => {
-  const catalogFiles = readdirSync(new URL('./i18n/catalogs/', import.meta.url)).filter((name) =>
+  const catalogFiles = readdirSync(new URL('./catalogs/', import.meta.url)).filter((name) =>
     name.endsWith('.json'),
   );
   assert.ok(catalogFiles.length > 0);

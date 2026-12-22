@@ -6,7 +6,7 @@ import type { Page } from 'puppeteer-core';
 import { addGuideVideos, GUIDE_VIDEO_DIR, GUIDE_VIDEOS, readVideoManifest } from './guide-video.ts';
 import { launchTestBrowser, startSiteServer } from './lib/browser-test-support.ts';
 import { buildLearningSite } from './build-learning-pages.ts';
-import { SUPPORTED_LOCALES } from './bilingual-locales.ts';
+import { SUPPORTED_LOCALES } from './i18n/bilingual-locales.ts';
 import { assertLessonLayout } from './course-mobile-listings.ts';
 
 const siteLocaleCodes = SUPPORTED_LOCALES.map(({ code }) => code);
