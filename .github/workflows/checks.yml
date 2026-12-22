@@ -58,7 +58,20 @@ jobs:
         # The pre-push script lints the explicit from..to range; it skips the history imported from
         # the stage repositories (scripts/gates/imported-history.json), which commitlint --from --to
         # cannot.
-        run: printf 'refs/heads/check %s refs/heads/from %s\n' "$TO_SHA" "$FROM_SHA" | node scripts/gates/pre-push-commitlint.ts
+        run: |
+          from=$(git rev-parse --verify --quiet "${FROM_SHA}^{commit}") || {
+            echo "Unknown from commit: $FROM_SHA" >&2
+            exit 1
+          }
+          to=$(git rev-parse --verify --quiet "${TO_SHA}^{commit}") || {
+            echo "Unknown to commit: $TO_SHA" >&2
+            exit 1
+          }
+          if [ "$(git rev-list --count "$from..$to")" -eq 0 ]; then
+            echo "Empty commit range: $FROM_SHA..$TO_SHA" >&2
+            exit 1
+          fi
+          printf 'refs/heads/check %s refs/heads/from %s\n' "$to" "$from" | node scripts/gates/pre-push-commitlint.ts
       - name: Secrets in history and tree (gitleaks)
         run: |
           curl -fsSL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"

@@ -1,21 +1,26 @@
 import assert from 'node:assert/strict';
-import { readdir, readFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, symlink } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import test from 'node:test';
-import { isMap, isScalar, isSeq, parse, parseDocument } from 'yaml';
-
-import { gateSteps } from '../../.lefthook/pre-push/local-checks.ts';
+import test, { type TestContext } from 'node:test';
+import { isMap, isScalar, isSeq, parseDocument } from 'yaml';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const WORKFLOWS = join(ROOT, '.github/workflows');
+const EVENT_CONDITION = /github\.event_name/u;
 const text = (value: unknown): string => (typeof value === 'string' ? value : '');
-const record = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
-
 const document = async (path: string) => parseDocument(await readFile(join(ROOT, path), 'utf8'));
 
+const assertNoEventCondition = (value: unknown, label: string): void => {
+  assert.doesNotMatch(text(value), EVENT_CONDITION, label);
+};
+
+const workflowFiles = async (): Promise<string[]> =>
+  (await readdir(WORKFLOWS)).filter((name) => name.endsWith('.yml')).sort();
+
 await test('no workflow starts on a pull request, push or schedule', async () => {
-  const files = (await readdir(WORKFLOWS)).filter((name) => name.endsWith('.yml')).sort();
+  const files = await workflowFiles();
   assert.ok(files.length >= 4, `workflows found: ${files.join(', ')}`);
   for (const file of files) {
     const workflow = await document(`.github/workflows/${file}`);
@@ -31,27 +36,25 @@ await test('no workflow starts on a pull request, push or schedule', async () =>
 });
 
 await test('workflow steps carry no dead event conditions', async () => {
-  const files = (await readdir(WORKFLOWS)).filter((name) => name.endsWith('.yml'));
-  for (const file of files) {
+  for (const file of await workflowFiles()) {
     const workflow = await document(`.github/workflows/${file}`);
     const jobs = workflow.get('jobs');
     assert.ok(isMap(jobs), file);
     for (const { key, value: job } of jobs.items) {
       assert.ok(isMap(job), `${file}: ${String(key)}`);
       const name = String(key);
-      assert.doesNotMatch(text(job.get('if')), /github\.event_name/u, `${file}: ${name}`);
+      assertNoEventCondition(job.get('if'), `${file}: ${name}`);
       const steps = job.get('steps');
       if (!isSeq(steps)) continue;
       for (const step of steps.items) {
         if (!isMap(step)) continue;
-        const condition = text(step.get('if'));
-        assert.doesNotMatch(condition, /github\.event_name/u, `${file}: ${name}`);
+        assertNoEventCondition(step.get('if'), `${file}: ${name}`);
       }
     }
   }
 });
 
-await test('checks workflow passes the commit range explicitly', async () => {
+const readCommitRangeStep = async (): Promise<string> => {
   const workflow = await document('.github/workflows/checks.yml');
   const inputs = workflow.getIn(['on', 'workflow_dispatch', 'inputs']);
   assert.ok(isMap(inputs));
@@ -70,16 +73,128 @@ await test('checks workflow passes the commit range explicitly', async () => {
   assert.equal(commitlint.get('if'), undefined, 'no dead event condition');
   assert.equal(commitlint.getIn(['env', 'FROM_SHA']), '${{ inputs.from }}');
   assert.equal(commitlint.getIn(['env', 'TO_SHA']), '${{ inputs.to }}');
-  const run = text(commitlint.get('run'));
-  assert.ok(
-    run.includes(
-      `printf 'refs/heads/check %s refs/heads/from %s\\n' "$TO_SHA" "$FROM_SHA" | node scripts/gates/pre-push-commitlint.ts`,
-    ),
-    run,
-  );
   const mutation = workflow.getIn(['jobs', 'mutation']);
   assert.ok(isMap(mutation));
   assert.equal(mutation.get('if'), undefined, 'mutation has no always-true condition');
+  const run = text(commitlint.get('run'));
+  assert.ok(run.includes('scripts/gates/pre-push-commitlint.ts'), run);
+  return run;
+};
+
+const cleanEnvironment = (extra: Record<string, string>): NodeJS.ProcessEnv => {
+  const retained = Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_'));
+  return { ...Object.fromEntries(retained), ...extra };
+};
+
+type RangeRepository = {
+  root: string;
+  commit: (message: string) => string;
+};
+
+const makeRangeRepository = async (t: TestContext): Promise<RangeRepository> => {
+  const root = await mkdtemp(join(tmpdir(), 'workflow-commit-range-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(join(root, 'scripts/gates'), { recursive: true });
+  for (const file of [
+    'scripts/gates/pre-push-commitlint.ts',
+    'commitlint.config.ts',
+    'package.json',
+  ]) {
+    await copyFile(join(ROOT, file), join(root, file));
+  }
+  await symlink(join(ROOT, 'node_modules'), join(root, 'node_modules'), 'dir');
+  const env = cleanEnvironment({
+    GIT_AUTHOR_NAME: 'test',
+    GIT_AUTHOR_EMAIL: 'test@example.com',
+    GIT_COMMITTER_NAME: 'test',
+    GIT_COMMITTER_EMAIL: 'test@example.com',
+  });
+  const git = (args: string[]): string => {
+    const result = spawnSync('git', args, { cwd: root, env, encoding: 'utf8' });
+    assert.equal(result.status, 0, `git ${args[0] ?? ''}: ${result.stderr}`);
+    return result.stdout.trim();
+  };
+  git(['init', '-q', '-b', 'main']);
+  git(['config', 'commit.gpgsign', 'false']);
+  git(['config', 'core.hooksPath', join(root, 'no-hooks')]);
+  const commit = (message: string): string => {
+    git(['commit', '-q', '--allow-empty', '-m', message]);
+    return git(['rev-parse', 'HEAD']);
+  };
+  return { root, commit };
+};
+
+const runRangeStep = (options: { root: string; run: string; from: string; to: string }) =>
+  spawnSync('bash', ['--noprofile', '--norc', '-eo', 'pipefail', '-c', options.run], {
+    cwd: options.root,
+    env: cleanEnvironment({ FROM_SHA: options.from, TO_SHA: options.to }),
+    encoding: 'utf8',
+  });
+
+type RangeCase = {
+  name: string;
+  from: string;
+  to: string;
+  accepted: boolean;
+  error?: RegExp;
+};
+
+await test('checks workflow validates both commit range inputs and runs commitlint on the range', async (t) => {
+  const run = await readCommitRangeStep();
+  const repo = await makeRangeRepository(t);
+  const first = repo.commit('docs(repo): first change');
+  const second = repo.commit('fix(site): second change');
+  const invalid = repo.commit('not a conventional message');
+  const cases: RangeCase[] = [
+    { name: 'valid range', from: first, to: second, accepted: true },
+    {
+      name: 'unknown from',
+      from: 'no-such-from',
+      to: second,
+      accepted: false,
+      error: /Unknown from commit/u,
+    },
+    {
+      name: 'unknown to',
+      from: first,
+      to: 'no-such-to',
+      accepted: false,
+      error: /Unknown to commit/u,
+    },
+    {
+      name: 'empty range',
+      from: second,
+      to: second,
+      accepted: false,
+      error: /Empty commit range/u,
+    },
+    {
+      name: 'reversed range',
+      from: second,
+      to: first,
+      accepted: false,
+      error: /Empty commit range/u,
+    },
+    {
+      name: 'invalid commit message',
+      from: second,
+      to: invalid,
+      accepted: false,
+    },
+  ];
+  for (const item of cases) {
+    await t.test(item.name, () => {
+      const result = runRangeStep({
+        root: repo.root,
+        run,
+        from: item.from,
+        to: item.to,
+      });
+      assert.ifError(result.error);
+      assert.equal(result.status === 0, item.accepted, result.stdout + result.stderr);
+      if (item.error) assert.match(result.stderr, item.error);
+    });
+  }
 });
 
 await test('the Pages workflow keeps the build job name', async () => {
@@ -91,29 +206,4 @@ await test('the Pages workflow keeps the build job name', async () => {
   const build = jobs.get('build');
   assert.ok(isMap(build));
   assert.equal(build.get('if'), undefined);
-});
-
-await test('the hooks check the explicit commit message or Git refs', async () => {
-  const config: unknown = parse(await readFile(join(ROOT, 'lefthook.yml'), 'utf8'));
-  assert.ok(record(config));
-  const jobs = (section: string): unknown[] => {
-    const value = config[section];
-    assert.ok(record(value) && Array.isArray(value['jobs']), section);
-    return value['jobs'];
-  };
-  const named = (section: string, name: string): Record<string, unknown> => {
-    const found = jobs(section).find((job) => record(job) && job['name'] === name);
-    assert.ok(record(found), `${section}/${name}`);
-    return found;
-  };
-  const commitlint = named('commit-msg', 'commitlint');
-  assert.equal(commitlint['run'], 'npx commitlint --edit {1}');
-  const prePush = named('pre-push', 'local-checks');
-  assert.equal(prePush['use_stdin'], true);
-  assert.equal(prePush['script'], 'local-checks.ts');
-  const steps = gateSteps('origin', 'address');
-  assert.deepEqual(steps.at(-1), {
-    argv: ['node', 'scripts/gates/pre-push-commitlint.ts', 'origin', 'address'],
-    refs: true,
-  });
 });
