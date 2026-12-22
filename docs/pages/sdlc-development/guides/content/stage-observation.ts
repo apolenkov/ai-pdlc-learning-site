@@ -4,115 +4,115 @@ import { observationFigureHtml } from './stage-observation-figure.ts';
 
 const observationExample = `# Observation: limit-credit-amount
 
-Учебный пример: события и числа вымышлены. Настоящей среды выпуска у учебного примера нет; учебная среда — локальный запуск сервиса после npm run dev.
-Предмет примера: мера «сколько расчётов для сумм вне границ показывают платёж».
-Вопрос примера: что показала первая проверка после выпуска и какое решение из неё следует?
-Шаблон и задание разбирают другую меру того же замысла; в свой файл строки примера не переносите.
-Основание записи: результат и мера взяты из замысла этапа 01, а не из ответа модели или кода.
-Результат из замысла: сумма вне границ 10 000–100 000 000 ₽ — ошибка и «—» вместо каждого результата.
-Мера: сколько расчётов для сумм вне границ показывают платёж.
-Откуда число: обезличенный журнал событий учебного сервиса, событие «расчёт».
-Значение до: в замысле нет — пробел; получить: снять тот же показатель за 14 дней до выпуска по журналу (учебное правило).
-Цель: 0 расчётов с платежом для сумм вне границ.
-Когда смотрим: через 14 дней после выпуска, 01.07.2027 (учебная дата, вымышлена).
-Кто смотрит: владелец продукта «Кредитный калькулятор».
-Что увидели: 3 из 40 расчётов с суммой вне границ показали платёж (учебные числа, вымышлены), все три — в первый час после выпуска.
-Другое объяснение: у части клиентов осталась старая страница в кэше; проверить: сверить версию сборки в событии журнала и открыть страницу с очищенным кэшем.
-Черновик записи: ИИ по вашим фактам и шаблону.
-Решение принял: владелец продукта «Кредитный калькулятор».
-Решение: доработать.
-Новый замысел: обновлять старую страницу у клиентов, чтобы новый расчёт открывался без ручного сброса кэша; ссылка на observation.md.`;
+Learning example: events and numbers are fictional. The learning example has no real release environment; the learning environment is a local service run after npm run dev.
+Example subject: the measure “how many calculations for out-of-bound amounts show a payment”.
+Example question: what did the first post-release check show, and what decision follows from it?
+The template and task cover another measure of the same intent; do not copy the example lines into your file.
+Record basis: the outcome and measure are taken from the stage 01 intent, not from a model answer or code.
+Outcome from the intent: an amount outside the boundaries 10 000–100 000 000 ₽ — an error and “—” instead of every result.
+Measure: how many calculations for out-of-bound amounts show a payment.
+Where the number comes from: the anonymized event log of the learning service, the “calculation” event.
+Baseline value: absent in the intent — gap; obtain it: take the same measure for 14 days before release from the log (learning rule).
+Target: 0 calculations with a payment for out-of-bound amounts.
+When we look: 14 days after release, 01.07.2027 (learning date, fictional).
+Who looks: the product owner of “Credit calculator”.
+What we saw: 3 of 40 calculations with an out-of-bound amount showed a payment (learning numbers, fictional), all three in the first hour after release.
+Another explanation: some clients still had the old page in cache; check: compare the build version in the log event and open the page with a cleared cache.
+Record draft: AI from your facts and the template.
+Decision made by: the product owner of “Credit calculator”.
+Decision: improve.
+New intent: update the old page for clients so a new calculation opens without a manual cache reset; see observation.md.`;
 
 const observationTemplate = `# Observation: limit-credit-amount
 
-Учебный пример: события вымышлены. Настоящей среды выпуска у учебного примера нет; учебная среда — <название учебной среды словами>.
-Предмет задания: мера «сколько расчётов с суммой внутри границ показывают ошибку».
-Вопрос задания: что означают ошибки на 10 000 ₽ в расчётах с суммой внутри границ и какое решение принять: оставить, доработать или вернуть?
-Данные задания (учебные, вымышлены): за 14 дней после выпуска 5 из 240 расчётов с суммой внутри границ показали ошибку, все 5 — для суммы 10 000 ₽.
-Схема и пример разбирают другую меру того же замысла — сколько расчётов для сумм вне границ показывают платёж; в свой файл их строки не переносите.
-Основание записи: <откуда взяты результат и мера: из замысла этапа 01, ответа модели или кода>.
-Результат из замысла: <какой результат обещал замысел>.
-Мера: <что измеряем>.
-Откуда число: <обезличенный источник данных и как из него получается число>.
-Значение до: <число из замысла; если числа нет — что записать и как получить>.
-Цель: <значение, к которому идём>.
-Когда смотрим: <дата или срок проверки>.
-Кто смотрит: <человек: роль и имя>.
-Что увидели: <число за период и что оно значит по сравнению с целью>.
-Другое объяснение: <какая ещё причина могла изменить число>; проверить: <чем проверить>.
-Черновик записи: <кто подготовил черновик: человек или ИИ по вашим фактам и шаблону>.
-Решение принял: <человек: роль и имя>.
-Решение: <оставить | доработать | вернуть>.
-Новый замысел: <какой следующий запрос следует из наблюдения и ссылка на observation.md>.`;
+Learning example: events are fictional. The learning example has no real release environment; the learning environment is <name the learning environment in words>.
+Task subject: the measure “how many calculations with an in-range amount show an error”.
+Task question: what do errors at 10 000 ₽ in calculations with an in-range amount mean, and what decision should be made: keep, improve, or roll back?
+Task data (learning, fictional): over 14 days after release, 5 of 240 calculations with an in-range amount showed an error, all 5 — for 10 000 ₽.
+The diagram and example cover another measure of the same intent — how many calculations for out-of-bound amounts show a payment; do not copy their lines into your file.
+Record basis: <where the outcome and measure come from: the stage 01 intent, a model answer, or code>.
+Outcome from the intent: <what outcome the intent promised>.
+Measure: <what we measure>.
+Where the number comes from: <anonymized data source and how the number is obtained from it>.
+Baseline value: <the number from the intent; if there is no number — what to record and how to obtain it>.
+Target: <the value we are aiming for>.
+When we look: <date or review period>.
+Who looks: <a person: role and name>.
+What we saw: <the number over the period and what it means against the target>.
+Another explanation: <what other cause could have changed the number>; check: <how to check>.
+Record draft: <who prepared the draft: a person or AI from your facts and the template>.
+Decision made by: <a person: role and name>.
+Decision: <keep | improve | roll back>.
+New intent: <what next request follows from the observation and the link to observation.md>.`;
 
 const taskQuestion =
-  'Вопрос задания: что означают ошибки на 10 000 ₽ в расчётах с суммой внутри границ и какое решение принять: оставить, доработать или вернуть?';
+  'Exercise question: what do the errors at 10,000 ₽ in calculations with an amount within the limits mean, and which decision should be made: keep, improve or roll back?';
 
 export const stage: LearnerGuide = {
   title: courseNames.guides.observation.title,
   summary:
-    'Вы проверите, дал ли изменение limit-credit-amount обещанный замыслом результат, и решите, что делать дальше: оставить, доработать или вернуть.',
+    'You will check whether the limit-credit-amount change produced the outcome promised by the intent, and decide what to do next: keep, improve, or roll back.',
   output:
-    'Файл openspec/changes/limit-credit-amount/observation.md: результат из замысла, что измеряем, откуда число, значение до, цель, когда и кто смотрит, что увидели, другое объяснение с проверкой, решение: оставить, доработать или вернуть, и новый замысел.',
+    'File openspec/changes/limit-credit-amount/observation.md: outcome from the intent, what we measure, where the number comes from, baseline value, target, when and who looks, what was observed, another explanation with a check, decision: keep, improve, or roll back, and new intent.',
   check: [
-    'В observation.md вместо заполнителей стоят факты: результат из замысла, мера, откуда число, значение до, цель, когда и кто смотрит?',
-    'Значение до не выдумано: если числа в замысле нет, записан пробел и способ его получить?',
-    'Названо ли в observation.md своё другое объяснение отклонения и чем его проверить?',
-    'Выбрано одно из слов — оставить, доработать или вернуть — и указан человек, принявший решение?',
-    'Назван новый замысел, который следует из решения?',
+    'In observation.md the placeholders are replaced with facts: outcome from the intent, measure, where the number comes from, baseline value, target, when and who looks?',
+    'Is the baseline value not invented: if the intent has no number, is a gap recorded and the way to obtain it named?',
+    'Is your own other explanation of the deviation named in observation.md, and how to check it?',
+    'Is one of the words — keep, improve, or roll back — chosen, and is the person who made the decision named?',
+    'Is a new intent named that follows from the decision?',
   ],
   checkAnswer:
-    '<p><strong>Разобранный ответ.</strong> В задании мера — сколько расчётов с суммой внутри границ показывают ошибку; цель — 0 ошибок. Данные: 5 из 240 расчётов с суммой внутри границ показали ошибку, все 5 — на 10 000 ₽ (учебные числа, вымышлены). Граница 10 000 ₽ включена по принятому требованию, а «сумма внутри границ считается как раньше» нарушена. Другое объяснение: система банка могла поднять минимальный лимит; проверить — сверить лимит в системе банка и журнал. Если лимит прежний, решение — вернуть изменение: включённая граница сломана; новый замысел — исправить проверку обеих границ. Значения «до» в замысле нет — это пробел; способ — снять долю ошибок за 14 дней до выпуска по обезличенному журналу. Решение принял человек.</p>',
+    '<p><strong>Worked answer.</strong> In the task the measure is how many calculations with an in-range amount show an error; the target is 0 errors. Data: 5 of 240 calculations with an in-range amount showed an error, all 5 — for 10 000 ₽ (learning numbers, fictional). The boundary 10 000 ₽ is included by the accepted requirement, and “an in-range amount is calculated as before” is violated. Another explanation: the bank system may have raised the minimum limit; check — compare the limit in the bank system and the log. If the limit is unchanged, the decision is to roll back the change: the included boundary is broken; the new intent is to fix the check of both boundaries. The “baseline” value is absent in the intent — this is a gap; the way is to take the error share for 14 days before release from the anonymized log. A person made the decision.</p>',
   next: null,
   tools: ['VS Code', 'Git', 'Node.js 26 LTS', 'OpenSpec CLI', 'Markdown'],
   roles: [
-    'Владелец продукта решает, оставить изменение, доработать или вернуть, и принимает новый замысел; аналитик и разработчик готовят обезличенные данные и черновик записи.',
-    'Модель (ИИ) по вашему запросу готовит только черновик записи по вашим фактам и шаблону и не меняет файлы без вашей команды.',
+    'The product owner decides whether to keep the change, improve it, or roll it back, and accepts the new intent; the analyst and developer prepare anonymized data and a draft record.',
+    'At your request, the model (AI) prepares only a draft record from your facts and the template and does not change files without your command.',
   ],
   corporate:
-    'Храните observation.md в папке изменения OpenSpec рядом с verification.md и release.md: validate принимает файл.',
+    'Keep observation.md in the OpenSpec change folder next to verification.md and release.md: validate accepts the file.',
   workaround:
-    'Если доступа к журналу нет, заполните шаблон по фактам и отметьте, откуда взять число и какой пробел остаётся.',
+    'If there is no access to the log, fill in the template from the facts and mark where to get the number and which gap remains.',
   steps: [
     {
-      title: 'Наблюдение в observation.md',
+      title: 'Observation in observation.md',
       links: [
         [
-          'Google SRE: мониторинг распределённых систем',
+          'Google SRE: monitoring distributed systems',
           'https://sre.google/sre-book/monitoring-distributed-systems/',
         ],
         [
-          'Google SRE: цели уровня сервиса и SLI',
+          'Google SRE: service level objectives and SLI',
           'https://sre.google/sre-book/service-level-objectives/',
         ],
-        ['OpenTelemetry: метрики', 'https://opentelemetry.io/docs/concepts/signals/metrics/'],
+        ['OpenTelemetry: metrics', 'https://opentelemetry.io/docs/concepts/signals/metrics/'],
       ],
       actions: [
-        'Откройте принятое изменение: <code>openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md</code>, <code>tasks.md</code>, свой <code>release.md</code> из урока 06 с решением «продолжить выпуск» или «остановить и вернуться» и замысел «Лимит суммы из системы банка» (<a href="examples/credit-calculator-intents/intent-2-credit-limit.html">текст</a>, <a href="examples/credit-calculator-intents/intent-2-credit-limit.md" download>Скачать .md</a>). Результат и меру берите из замысла этапа 01 (<a href="examples/intent-plan/intent-template.html">шаблон intent</a>, <a href="examples/intent-plan/intent-template.md" download>Скачать .md</a>), а не из ответа модели или кода. Откройте свой <code>observation.md</code> в папке изменения; уже написанное сохраните, недостающее дополните по шаблону. Если файла нет, создайте его из шаблона. Остальные файлы и код не меняйте.',
-        'Заполните в <code>observation.md</code> поля до решения: результат из замысла, меру, откуда число, значение до, цель, когда и кто смотрит. Значение «до» возьмите из замысла; если числа там нет, запишите пробел и назовите, как его получить, число не придумывайте. Персональные данные клиентов в наблюдение не собирают: берите только обезличенные числа.',
-        `${taskQuestion} Данные задания — в шаблоне. Запишите, что увидели, и назовите хотя бы одно другое объяснение отклонения и чем его проверить. Схема и пример разбирают другую меру того же замысла; в свой файл их строки не переносите. Вывод не подсказан: сделайте его по данным и замыслу.`,
-        'Решите сами по данным и замыслу: оставить, доработать или вернуть; решение принимает человек. Запишите решение и новый замысел, который из него следует. Если решение — доработать или вернуть, оформите новый замысел по <a href="examples/intent-plan/intent-template.html">шаблону этапа 01</a> и сошлитесь на <code>observation.md</code>.',
-        'Проверьте форму записи в OpenSpec:<pre><code>npm exec openspec -- validate limit-credit-amount --strict --store sdd-credit-calculator-product-meta</code></pre>Ожидается <code>Change &#39;limit-credit-amount&#39; is valid</code>; команда проверяет форму, а не правильность вывода.',
+        'Open the accepted change: <code>openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md</code>, <code>tasks.md</code>, your <code>release.md</code> from lesson 06 with the decision “continue the release” or “stop and go back” and the intent “Amount limit from the bank system” (<a href="examples/credit-calculator-intents/intent-2-credit-limit.html">text</a>, <a href="examples/credit-calculator-intents/intent-2-credit-limit.md" download>Download .md</a>). Take the outcome and measure from the stage 01 intent (<a href="examples/intent-plan/intent-template.html">intent template</a>, <a href="examples/intent-plan/intent-template.md" download>Download .md</a>), not from a model answer or code. Open your <code>observation.md</code> in the change folder; keep what is already written and add the missing rows from the template. If the file does not exist, create it from the template. Do not change other files or the code.',
+        'Fill in <code>observation.md</code> with the pre-decision fields: outcome from the intent, measure, where the number comes from, baseline value, target, when and who looks. Take the “baseline” value from the intent; if there is no number there, record a gap and name how to obtain it, do not invent the number. Personal data of clients are not collected for observation: use only anonymized numbers.',
+        `${taskQuestion} The exercise data is in the template. Record what you saw and name at least one other explanation for the deviation and how to check it. The diagram and the example analyze a different measure of the same intent; do not copy their rows into your file. The conclusion is not suggested: draw it from the data and the intent.`,
+        'Decide for yourself from the data and the intent: keep, improve, or roll back; a person makes the decision. Record the decision and the new intent that follows from it. If the decision is to improve or roll back, write the new intent using the <a href="examples/intent-plan/intent-template.html">stage 01 template</a> and refer in it to <code>observation.md</code>.',
+        'Check the record form in OpenSpec:<pre><code>npm exec openspec -- validate limit-credit-amount --strict --store sdd-credit-calculator-product-meta</code></pre>Expected <code>Change &#39;limit-credit-amount&#39; is valid</code>; the command checks form, not whether the conclusion is right.',
       ],
       example: {
-        label: 'Пример · observation.md (учебный)',
+        label: 'Example · observation.md (learning)',
         i18nPre: 'template',
         content: observationExample,
       },
       examples: [
         {
-          label: 'Шаблон · observation.md (дополните свой файл)',
+          label: 'Template · observation.md (complete your file)',
           i18nPre: 'template',
           content: observationTemplate,
         },
       ],
       result:
-        'В <code>openspec/changes/limit-credit-amount/observation.md</code> лежит запись наблюдения: результат из замысла, решение и новый замысел.',
+        'In <code>openspec/changes/limit-credit-amount/observation.md</code> there is an observation record: outcome from the intent, decision, and new intent.',
       trouble:
-        'Если данные не подтверждают цель, не подгоняйте запись под решение: проверьте другое объяснение и оставьте решение человеку.',
+        'If the data do not confirm the target, do not bend the record to fit the decision: check the other explanation and leave the decision to a person.',
       advanced: null,
       figure: { html: observationFigureHtml },
-      nextUse: { href: 'index.html#course-map', label: 'Карта курса' },
+      nextUse: { href: 'index.html#course-map', label: 'Course map' },
     },
   ],
 };

@@ -7,7 +7,7 @@ const ROOT = resolve(import.meta.dirname, '../..');
 const SCOPES = [
   {
     config: 'stryker.guard.config.json',
-    file: 'scripts/site/build/build-learning-pages.ts',
+    files: ['scripts/site/build/build-learning-pages.ts', 'scripts/site/build/course-pages.ts'],
     mutated: [
       'const hashes',
       'export const planLearningSite',
@@ -21,7 +21,7 @@ const SCOPES = [
   },
   {
     config: 'stryker.course-map.config.json',
-    file: 'scripts/site/navigation/course-map.ts',
+    files: ['scripts/site/navigation/course-map.ts'],
     mutated: [
       'export const spliceCourseMap',
       'export const renderRouteSteps',
@@ -39,15 +39,21 @@ const checkScope = (source: string): void => {
 };
 
 for (const scope of SCOPES)
-  await test(`${scope.config} mutates the whole file without blanket exclusions`, async () => {
+  await test(`${scope.config} mutates whole files without blanket exclusions`, async () => {
     const config: unknown = JSON.parse(await readFile(resolve(ROOT, scope.config), 'utf8'));
     assert.ok(
       config && typeof config === 'object' && 'mutate' in config && Array.isArray(config.mutate),
     );
-    assert.deepEqual(config.mutate, [scope.file]);
-    const source = await readFile(resolve(ROOT, scope.file), 'utf8');
-    checkScope(source);
-    for (const name of scope.mutated) assert.ok(source.includes(name), name);
+    assert.deepEqual(config.mutate, scope.files);
+    const sources = await Promise.all(
+      scope.files.map((path) => readFile(resolve(ROOT, path), 'utf8')),
+    );
+    for (const source of sources) checkScope(source);
+    for (const name of scope.mutated)
+      assert.ok(
+        sources.some((source) => source.includes(name)),
+        name,
+      );
   });
 
 await test('even a temporary blanket exclusion breaks full-file mutation', () => {

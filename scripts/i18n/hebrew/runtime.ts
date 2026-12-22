@@ -1,4 +1,5 @@
 import type { TranslationDictionary } from '../core.ts';
+import { findTranslation } from '../core.ts';
 import { installRuntimeTranslation } from '../runtime.ts';
 import { hebrewDynamicText } from './dynamic-text.ts';
 
@@ -12,5 +13,6 @@ const dictionary = window.courseHebrewDictionary ?? {};
 
 installRuntimeTranslation(dictionary, document, {
   locale: 'he',
-  translateDynamicText: (value) => hebrewDynamicText(value, dictionary),
+  translateDynamicText: (value) =>
+    hebrewDynamicText(value, (phrase) => findTranslation(phrase, dictionary)),
 });

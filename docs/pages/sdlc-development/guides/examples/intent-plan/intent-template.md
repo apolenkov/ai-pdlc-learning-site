@@ -1,63 +1,52 @@
-# Шаблон intent.md этапа «Намерение и план»
+# intent.md Template for the “Intent and Plan” Course
 
-Шаблон расширяет шаблон курса анализа: шапка и разделы те же, в «Признаках успеха»
-добавлены поля измерения, добавлены «План изменений» и «Риски». Документ пишет
-и одобряет владелец продукта; аналитик помогает и открывает MR под своей учётной записью.
+This template extends the analysis course template. It keeps the same header and sections, adds measurement fields under “Success Measures,” and adds “Change Plan” and “Risks.” The Product owner writes and accepts the document. The analyst helps and opens the MR from their own account.
 
-Структуру проверяет линтер, команда проверки — в
-[шаге 4 курса «Проверка и одобрение»](../../i4-accept.html). Смысл проверяет рецензент:
-описана ли проблема, а не решение. «Состояние: принят» аналитик записывает в итоговый
-коммит перед финальным Approve; порядок одобрения и передачи описан в том же шаге 4.
+The linter checks the structure. See the command for checking it in [step 4 of the “Review and Approval” course](../../i4-accept.html). A reviewer checks the meaning: does it describe a problem instead of a solution? Before the final approval, the analyst records “Status: Accepted” in the final commit. The same step 4 describes approval and handoff order.
 
-Инициатор: <кто сообщил потребность>
-Владелец решения: <кто отвечает за продукт, пишет и одобряет документ>
-Помощник (аналитик): <кто помогает с вопросами и границами, необязательное поле>
-Состояние: черновик
-Источник: <обращение, задача или интервью>
+Initiator: <who reported the need>  
+Decision owner: <who is accountable for the product, writes and accepts the document>  
+Assistant (analyst): <who helps with questions and boundaries; optional field>  
+Status: Draft  
+Source: <request, task, or interview>
 
-## Проблема
+## Problem
 
-Кто сталкивается с проблемой, что происходит сейчас, чем это мешает?
-Какие пользователи и части продукта затронуты? Решение сюда не записываем.
+Who has the problem, what happens now, and how does it get in the way? Which users and parts of the product are affected? Do not record the solution here.
 
-## Результат
+## Outcome
 
-Что человек сможет сделать после изменения? Техническое решение заранее не выбираем.
+What will a person be able to do after the change? Do not choose a technical solution in advance.
 
-## Признаки успеха
+## Success Measures
 
-По какому наблюдаемому результату владелец поймёт, что потребность закрыта?
-Для каждого эффекта указываем измерение:
+What observable result will show the Product owner that the need has been met? State how each effect will be measured:
 
-- Метрика: <число, по которому виден эффект>
-- До: <значение сегодня; если неизвестно — «не определено» с причиной>
-- Цель: <значение, к которому идём>
-- Срок проверки: <дата, когда смотрим результат>
-- Способ измерения: <откуда берём число>
-- Ответственный: <кто смотрит число в срок; допустимо «не определено» с причиной>
+- Metric: <a number that shows the effect>
+- Baseline: <today’s value; if unknown, say “not determined” and why>
+- Target: <the value to reach>
+- Review date: <when to check the result>
+- Measurement method: <where the number comes from>
+- Owner: <who checks the number by the due date; “not determined” with a reason is acceptable>
 
-Нет значения «до» — записываем способ измерения, ответственного и срок.
-Критичный пробел становится условием одобрения или поводом вернуть документ владельцу.
+If there is no baseline value, record the measurement method, owner, and review date. A critical gap becomes an acceptance condition or a reason to return the document to the Product owner.
 
-## Границы
+## Boundaries
 
-Что нужно сохранить? Что явно не входит в работу? Какие системы не меняем?
-Какие ограничения учитываем заранее и откуда взято каждое ограничение?
+What must stay as it is? What is explicitly outside the work? Which systems will not change? Which constraints should be considered in advance, and where did each come from?
 
-## Открытые вопросы
+## Open Questions
 
-Какие ответы ещё не подтверждены? У кого их уточнить (адресат)? Откуда взят вопрос
-(источник)? Когда ждём ответ? Неизвестное остаётся вопросом, предположения
-за решения не выдаём.
+Which answers are still unconfirmed? Who will confirm them (owner)? What is the source of each question? When is the answer expected? Leave unknowns as questions instead of presenting assumptions as decisions.
 
-## План изменений
+## Change Plan
 
-Заполняется на шаге 3 «План изменений». Одна строка на одно изменение.
+Fill this in during step 3, “Change Plan.” Use one row per change.
 
-| Идентификатор | Изменение | Результат | Роль | Зависит от | Признак готовности |
+| Identifier | Change | Outcome | Role | Depends on | Acceptance signal |
 |---|---|---|---|---|---|
-| change-1 | <что меняем> | <что получает человек> | <кто делает> | <от чего зависит> | <когда считаем готовым> |
+| change-1 | <what changes> | <what the person gets> | <who does it> | <what it depends on> | <when it is considered complete> |
 
-## Риски
+## Risks
 
-Что мешает достичь эффекта? Что делаем, если риск сбывается?
+What could prevent the effect from being achieved? What will we do if the risk occurs?

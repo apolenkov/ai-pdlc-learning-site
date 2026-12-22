@@ -101,4 +101,4 @@ export const routeState = (
   return { states, done, group: current?.group ?? null, passedSeconds, leftSeconds };
 };
 
-export const minutes = (seconds: number): string => `≈ ${Math.ceil(seconds / 60)} мин`;
+export const minutes = (seconds: number): string => `≈ ${Math.ceil(seconds / 60)} min`;

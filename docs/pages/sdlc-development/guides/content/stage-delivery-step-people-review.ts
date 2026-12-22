@@ -2,25 +2,25 @@ import type { LearnerStep } from '../../../../../scripts/learner-guide-types.ts'
 
 export const steps: LearnerStep[] = [
   {
-    title: 'Проверяют люди',
-    why: 'Зелёные тесты сами по\u00a0себе не\u00a0доказывают приёмку. Разработчик проверяет разницу и\u00a0тесты, аналитик подтверждает наблюдаемое поведение каждого итогового сценария.',
+    title: 'People verify',
+    why: 'Green tests alone do not prove acceptance. The developer reviews the diff and the tests; the analyst confirms the observable behavior of each final scenario.',
     actions: [
-      'Разработчик — просмотрите diff и\u00a0запустите <code>npm run check</code> в\u00a0папке кода. Сохраните фактический вывод для итогового SHA.',
-      'Аналитик — после <code>npm run dev</code> проверьте сценарии в\u00a0браузере по <code>tasks.md</code> принятого изменения: включённые границы <strong>10 000 / 100 000 000 ₽</strong>, <strong>9 999 / 100 000 001 ₽</strong> вне диапазона, очистку до «—» при ошибке после успеха и\u00a0восстановление после исправления. Ожидания платежа и\u00a0итогов берите дословно из своего tasks.md; унаследованные сценарии проверяйте с\u00a0учётом замен, без фиксированного числа сценариев.',
-      'Вместе — сопоставьте каждый итоговый сценарий с\u00a0тестом или ручной проверкой. Число автотестов не\u00a0равно числу сценариев; зелёные тесты и\u00a0все галочки сами по\u00a0себе не\u00a0доказывают приёмку. Задачи отмечаются только после проверки. Решение по тестированию принимает инженер качества (QA). Модель одобрение не\u00a0даёт; проверка моделью не\u00a0заменяет проверку разработчика.',
-      'Разработчик — подготовьте MR по <a href="https://github.com/apolenkov/ai-pdlc-learning-site/blob/69a6f7ac94cfc84ed04eac8072e5bf4cff2fc8e2/.gitlab/merge_request_templates/default.md">шаблону репозитория кода</a>: изменение, SHA планирования, исходный и\u00a0итоговый SHA сервиса; файлы и\u00a0связанные задачи; проверки кода, хранилища и\u00a0сценариев в\u00a0браузере, проверку планирования; результаты ревью требований и\u00a0задач, кода и\u00a0сценариев; разрешённый охват. Если проверка хранилища не\u00a0выполнена, укажите это явно.',
+      'Developer — review the diff and run <code>npm run check</code> in the code folder. Save the actual output for the final SHA.',
+      'Analyst — after <code>npm run dev</code> check the scenarios in the browser according to <code>tasks.md</code> of the accepted change: the included boundaries <strong>10 000 / 100 000 000 ₽</strong>, <strong>9 999 / 100 000 001 ₽</strong> out of range, clearing to “—” on an error after a success, and recovery after the correction. Take the expected payment and totals verbatim from your tasks.md; check inherited scenarios with the replacements taken into account, without a fixed number of scenarios.',
+      "Together — map each final scenario to a test or a manual check. The number of automated tests does not equal the number of scenarios; green tests and all checkmarks alone do not prove acceptance. Tasks are checked off only after verification. The quality engineer (QA) makes the testing decision. The model does not give approval; a review by the model does not replace the developer's review.",
+      'Developer — prepare an MR for <a href="https://github.com/apolenkov/ai-pdlc-learning-site/blob/69a6f7ac94cfc84ed04eac8072e5bf4cff2fc8e2/.gitlab/merge_request_templates/default.md">the code repository template</a>: the change, the planning SHA, the source and final service SHA; files and linked tasks; code, store, and in-browser scenario checks, and the planning check; review results for requirements and tasks, code, and scenarios; the allowed scope. If the store check was not run, state this explicitly.',
     ],
     result:
-      'Разработчик подтвердил код и\u00a0проверки, аналитик — сценарии; каждый статус выполнения в tasks.md имеет доказательство.',
+      'The developer has confirmed the code and checks, and the analyst has confirmed the scenarios; every completion status in tasks.md has evidence.',
     trouble:
-      'При неподтверждённом сценарии вместе оставьте задачу открытой, укажите причину и\u00a0верните её в\u00a0исходную задачу реализации. Слияние ждёт подтверждения людей.',
+      'If a scenario is not confirmed, together leave the task open, state the reason and return it to the original implementation task. The merge waits for human confirmation.',
     links: [],
     advanced: null,
     example: {
-      label: 'Учебный пример · лист доказательств к запросу (числа и события вымышлены)',
+      label: 'Learning example · evidence sheet for the request (numbers and events are fictional)',
       i18nPre: 'template',
       content:
-        'Учебный пример: числа, SHA и события вымышлены.\nЗапрос кода: ветка course/example/stage-4-demo → main форка кода.\nСсылка на запрос: опубликована в описании (учебная).\nПланирование: PLANNING_SHA a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4.\nСервис: SERVICE_SHA 0f1e2d3c4b5a69788796a5b4c2d1e0f9a8b7c6d5 → итоговый 9f8e7d6c5b4a39281706f5e4d3c2b1a0f9e8d7c6.\nФайлы: src/example.ts, tests/example.test.ts (учебные).\nПроверки: npm run check — успешно; сценарий 42 ₽ — вручную (учебный).\nРевью: разработчик подтвердил код и проверки; аналитик — сценарии; QA — решение о тестировании.\nНе проверено: сбой внешнего сервиса (учебная запись).',
+        'Learning example: the numbers, SHA values, and events are fictional.\nCode request: branch course/example/stage-4-demo → main of the code fork.\nLink to the request: published in the description (learning).\nPlanning: PLANNING_SHA a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4.\nService: SERVICE_SHA 0f1e2d3c4b5a69788796a5b4c2d1e0f9a8b7c6d5 → final 9f8e7d6c5b4a39281706f5e4d3c2b1a0f9e8d7c6.\nFiles: src/example.ts, tests/example.test.ts (learning).\nChecks: npm run check — successful; scenario 42 ₽ — manual (learning).\nReview: the developer confirmed the code and checks; the analyst — the scenarios; QA — the testing decision.\nNot checked: an external service failure (learning entry).',
     },
     nextUse: { href: '#step-06' },
   },

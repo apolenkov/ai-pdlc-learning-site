@@ -1,3 +1,5 @@
+import '../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
@@ -109,7 +111,7 @@ await test('linked analysis template really contains the promised short form', a
   for (const field of ['Инициатор', 'Владелец решения', 'Состояние', 'Источник'])
     assert.ok(form.includes(`${field}:`), field);
   assert.doesNotMatch(form, /## План изменений|## Риски|Срок измерения/u);
-  assert.match(request, /короткому шаблону анализа\]\(intent-template\.md\)/u);
+  assert.match(request, /короткому шаблону анализа\]\(intent-template\.ru\.md\)/u);
   assert.match(
     request,
     /самостоятельный учебный пример[\s\S]*Принятую запись предыдущего курса не меняйте/u,

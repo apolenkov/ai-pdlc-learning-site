@@ -1,27 +1,27 @@
-# Общий фон и навигация
+# Shared background and navigation
 
-Каталог, справка, среда, учебные инструкции, калькулятор и открытые карты команд
-используют `atmosphere.css`: статичные изолинии и оттенок раздела. Анализ —
-зелёный, среда — янтарный, команды — сливовый, справка — синий.
-Сетка учебного маршрута остаётся частью структуры, а не фоновым изображением.
+The catalog, the reference pages, the environment page, the course guides, the calculator and the
+public team maps use `atmosphere.css`: static contour lines and a tint of the section. Analysis is
+green, environment is amber, teams are plum, reference is blue.
+The grid of the learning path stays a part of the structure, not a background picture.
 
-Цветовые основы задаёт `site-nav.css`; локальные палитры guide/env/reference
-ссылаются на эти переменные. Навигация, skip-link и отступы якорей определяются
-там же. Радиусы карточек и панелей зависят от их роли; единство не требует
-одинаковой формы таблицы, кнопки и большой панели.
+`site-nav.css` sets the base colors; the local palettes guide/env/reference refer to these
+variables. Navigation, the skip link and the anchor offsets are defined there too. The radius of a
+card or a panel depends on its role; unity does not require one shape for a table, a button and a
+large panel.
 
-Презентации сохраняют собственные поверхности и управление. Карта зрелости
-сохраняет inline SVG, favicon и действующую CSP. Внешний и inline-варианты
-изолиний имеют одинаковые цвет, толщину и маску. Сайт содержит оба
-файла атмосферы; их наличие проверяется независимо от списка сборщика.
+The presentations keep their own surfaces and controls. The maturity map keeps its inline SVG, its
+favicon and the current CSP. The external and the inline contour lines have the same color, width
+and mask. The site contains both atmosphere files; a check of their presence does not depend on the
+list of the builder.
 
-Проверка: `npm run test:pages`, затем браузерная проверка затронутых страниц
-на desktop/mobile, перехода к содержимому с клавиатуры и режима reduced motion.
+Check: `npm test`, then a browser check of the affected pages on desktop and mobile, of the jump to
+the content from the keyboard and of the reduced motion mode.
 
-## Тема оформления
+## Theme
 
-Только светлая тема: тёмная тема не поддерживается. `:root` в `site-nav.css` и
-защищённых страницах объявляет `color-scheme: light`, чтобы браузер не менял
-собственные элементы управления. Проза на учебных страницах ограничена
-примерно 70 символами в строке; текст не мельче 12 px; h1 — трекинг не плотнее
--.035em и line-height не ниже 1.05 (плотнее только Display в презентации).
+Light theme only: a dark theme is not supported. `:root` in `site-nav.css` and the protected pages
+declare `color-scheme: light`, so that the browser does not change its own controls. Prose on course
+pages is limited to about 70 characters per line; text is not smaller than 12 px; h1 has a tracking
+no tighter than -.035em and a line-height no lower than 1.05 (tighter only for Display in the
+presentation).

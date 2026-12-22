@@ -36,24 +36,21 @@ export type TranslatedPage = {
  */
 export const translatePage = async (
   source: string,
-  locale: 'en' | 'he',
+  locale: string,
   dictionary: TranslationDictionary,
   dynamicText: NonNullable<HtmlTranslationOptions['dynamicText']>,
 ): Promise<TranslatedPage> => {
   const used = new Set<string>();
-  const translate = (html: string): string =>
-    translateHtml(html, locale, dictionary, { dynamicText, used });
-  // The English catalogs also reword their own first version, so an English page takes two passes.
-  const html = locale === 'en' ? translate(translate(source)) : translate(source);
+  const html = translateHtml(source, locale, dictionary, {
+    dynamicText,
+    onUse: (key) => used.add(key),
+  });
   if (!lessonIdOf(source)) return { html, dictionary };
   const rewritten = (await lessonScriptText()) + normalizeTranslationText(lessonRouteBlock(source));
   return {
     html,
     dictionary: Object.fromEntries(
-      Object.entries(dictionary).filter(([key]) => {
-        const text = normalizeTranslationText(key);
-        return !used.has(text) || rewritten.includes(text);
-      }),
+      Object.entries(dictionary).filter(([key]) => !used.has(key) || rewritten.includes(key)),
     ),
   };
 };

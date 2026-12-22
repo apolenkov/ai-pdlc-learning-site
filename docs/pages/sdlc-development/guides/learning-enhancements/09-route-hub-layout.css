@@ -1,6 +1,6 @@
-/* Расположение страниц курса с картой (guides/index.html и guides/intent.html, body.route-page).
-   Правила только для этих двух страниц: шаги курса и общий guide.css не меняются.
-   Номера — дефекты расположения из замера 1440×900. */
+/* Layout of the course pages with a map (guides/index.html and guides/intent.html, body.route-page).
+   The rules are only for these two pages: course steps and the shared guide.css do not change.
+   The numbers name layout defects measured at 1440×900. */
 
 .route-page .hero{grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:32px}
 .route-page .hero>.proof{display:grid;gap:8px;padding:18px 22px}
@@ -8,34 +8,34 @@
 .route-page .hero>.proof>p{max-width:68ch;color:var(--ink);font-size:15px;line-height:1.5}
 .route-page .hero>.proof>span{color:var(--muted);font:700 14px/1.3 var(--body);letter-spacing:0;text-transform:none}
 
-/* 2. «Как пользоваться картой»: две колонки на всю ширину блока, без пустой правой половины;
-   пункты строки одной высоты. До 760 px — один столбец, высота пункта по тексту. */
+/* 2. "How to use the map": two columns across the block, without an empty right half;
+   the items of a row have one height. Below 760 px: one column, the height follows the text. */
 .route-page .map-howto__steps{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px}
 @media(max-width:760px){.route-page .map-howto__steps{grid-template-columns:minmax(0,1fr);align-items:start;gap:8px}}
 
-/* 3. Карта курса: подписи обычным полужирным без капса, между парами «подпись и значение» 10 px. */
+/* 3. Course map: labels in regular semibold without capitals, 10 px between the "label and value" pairs. */
 .course-map__facts{gap:10px}
 .course-map__facts span{margin-bottom:1px;font:700 13px/1.3 var(--body);letter-spacing:0;text-transform:none}
 
-/* 7. Плашки инструментов не прилипают к строке «Результат:». */
+/* 7. The tool chips do not touch the "Result:" line. */
 .route-page .route-card>.route-tools+p{margin-top:12px}
 
-/* 8, 10. Шаги маршрута — колонкой текста: карточки шагов 1–3, ветвей 4–6б и практикума шириной
-   по строке абзаца, у ветвей заголовок над текстом, без пустой колонки под ним. */
+/* 8, 10. The route steps form a text column: the cards of steps 1–3, of branches 4–6b and of the workshop are as wide
+   as a paragraph line; a branch has its heading above the text, without an empty column under it. */
 .route-page .route-row--solo>.route-card,
 .route-page .r4-entries>.star-route{width:100%;max-width:700px}
 .route-page #implementation.route-outcome{max-width:700px}
 .route-page .r4-entries>.star-route{grid-template-columns:minmax(0,1fr);gap:12px}
 
-/* 9. Номера на линии маршрута у шагов 5, 6а, 6б и 7, как у шагов 1–4. */
+/* 9. The numbers on the route line at steps 5, 6a, 6b and 7 follow those of steps 1–4. */
 .route-page [data-route-marker]{position:relative}
 .route-page [data-route-marker]::before{box-sizing:border-box;position:absolute;top:24px;left:-83px;display:grid;width:68px;height:68px;place-items:center;border:2px solid var(--green);border-radius:var(--course-radius-lg);background:var(--raised);color:var(--green);font:900 1.15rem var(--utility);box-shadow:0 0 0 8px var(--paper);content:attr(data-route-marker)}
-/* У ветвей левая граница 5 px, у практикума 1 px: отступ считается от внутреннего края рамки. */
+/* A branch has a 5 px left border, the workshop has 1 px: the indent is counted from the inner edge of the frame. */
 .route-page .r4-entries>.star-route[data-route-marker]::before{left:-87px}
 @media(max-width:1000px){.route-page [data-route-marker]::before{left:-73px;width:58px;height:58px}.route-page .r4-entries>.star-route[data-route-marker]::before{left:-77px}}
 @media(max-width:760px){.route-page [data-route-marker]::before{left:-63px;width:52px;height:52px;border-radius:var(--course-radius-md);font-size:1rem}.route-page .r4-entries>.star-route[data-route-marker]::before{left:-67px}}
 
-/* 11. Практикум: обычный нумерованный список, номер в строке с текстом, без рамок. */
+/* 11. The workshop: a plain numbered list, the number in line with the text, no frames. */
 .route-page #implementation ol{display:block;margin:12px 0 0;padding-left:1.6em;list-style:decimal}
 .route-page #implementation li{margin:0;padding:0 0 0 2px;border:0;background:none;color:var(--muted);font-size:.9rem}
 .route-page #implementation li strong{color:var(--ink);font-size:inherit}
@@ -43,10 +43,10 @@
 .route-page #implementation li::before{content:none}
 .route-page #implementation li::marker{color:var(--green);font-weight:850}
 
-/* 12. Плашки разделов маршрута закрывают линию, а не пропускают её насквозь. */
+/* 12. The section chips of the route cover the line instead of letting it through. */
 .route-page .route-board .route-block-title{position:relative;z-index:1}
 
-/* 14. Словарь ролей: пояснение шириной абзаца, без отступа 40 px. */
+/* 14. The dictionary of roles: the explanation is as wide as a paragraph, without the 40 px indent. */
 .route-page .course-surface dd{max-width:68ch;margin:4px 0 0}
 
 @media(max-width:760px){

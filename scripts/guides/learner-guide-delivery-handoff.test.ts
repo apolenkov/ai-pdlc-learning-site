@@ -1,3 +1,5 @@
+import '../i18n/edition/russian.ts';
+
 import { type GuideId } from './contract/learner-guide-contract.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';

@@ -1,0 +1,9 @@
+{
+  "Confirms that a scenario is permitted and identifies required controls.": "Подтверждает допустимость сценария и обязательные ограничения.",
+  "Policy, prohibited-scenario checks, audit, and incident record.": "Политика, проверки запретных сценариев, аудит и запись об инциденте.",
+  "Keeps platform infrastructure operational, including availability, observability, incidents, quotas, recovery, and rollback. User support is a separate role.": "Работоспособность платформенной инфраструктуры: доступность, наблюдаемость, инциденты, квоты, восстановление и откат. Пользовательскую поддержку не ведёт: это отдельная роль.",
+  "Monitoring, logs, alerts, and service metrics.": "Мониторинг, журналы, оповещения и показатели сервиса.",
+  "Stop, resume, and roll back.": "Остановка, возобновление и откат.",
+  "Confirms recovery.": "Подтверждает восстановление.",
+  "Service-level objectives, incident record, trace, and rollback check.": "Целевые показатели уровня сервиса, инцидент, трассировка и проверка отката."
+}

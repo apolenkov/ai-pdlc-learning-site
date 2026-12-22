@@ -1,70 +1,89 @@
-import { findTranslation, type TranslationDictionary } from '../core.ts';
-
-const duration = (value: string): string =>
-  value.replace(/меньше минуты/giu, 'פחות מדקה').replace(/≈\s*(\d+)\s*мин/giu, 'כ־$1 דקות');
+/** Labels that the page code puts together in the browser, so no dictionary can list them in full. */
+type Lookup = (phrase: string) => string | undefined;
+type Pattern = Readonly<{
+  source: RegExp;
+  hebrew: (parts: readonly string[], lookup: Lookup) => string | undefined;
+}>;
 
 const LABEL_PREFIXES: Readonly<Record<string, string>> = {
-  Начните: 'התחילו',
-  Продолжить: 'המשיכו',
-  Вперёд: 'קדימה',
-  Назад: 'אחורה',
+  Start: 'התחילו',
+  Continue: 'המשיכו',
+  Next: 'קדימה',
+  Back: 'אחורה',
 };
 
-/** Route strip status and neighbour labels prepend a verb to a translated step or course label. */
-const prefixedLabel = (value: string, dictionary: TranslationDictionary): string | undefined => {
-  const match = /^([^:]+):\s+([\s\S]+)$/u.exec(value.trim());
-  const prefix = LABEL_PREFIXES[match?.[1] ?? ''];
-  const translated = findTranslation(match?.[2] ?? '', dictionary);
-  return prefix === undefined || translated === undefined ? undefined : `${prefix}: ${translated}`;
+const STATUSES: Readonly<Record<string, string>> = {
+  passed: 'הושלם',
+  'you are here': 'אתם כאן',
+  'self-check complete': 'הבדיקה העצמית הושלמה',
 };
 
-/** Hebrew text assembled around a translated part. The build and the browser share it, as in English. */
-export const hebrewDynamicText = (
-  value: string,
-  dictionary: TranslationDictionary,
-): string | undefined => {
-  const prefixed = prefixedLabel(value, dictionary);
-  if (prefixed) return prefixed;
-  const title = /^(.*?) · AI PDLC Learning$/u.exec(value.trim());
-  if (title) {
-    const translated = findTranslation(title[1]!, dictionary);
-    if (translated) return translated + ' · AI PDLC Learning';
+const duration = (value: string): string =>
+  value.replace(/under a minute/giu, 'פחות מדקה').replace(/about\s*(\d+)\s*min/giu, 'כ־$1 דקות');
+
+const minutes = (state: string, count: string, unit: string): string => {
+  const verb = state === 'remaining' ? 'נותרו' : 'הושלמו';
+  return `${verb} כ־${count} דקות${unit === ' videos' ? ' של סרטונים' : unit}`;
+};
+
+/** In order: a label takes the first pattern that fits it. */
+const PATTERNS: readonly Pattern[] = [
+  {
+    source: /^(Start|Continue|Next|Back):\s+([\s\S]+)$/u,
+    hebrew: ([verb = '', label = ''], lookup) => {
+      const translated = lookup(label);
+      return translated === undefined ? undefined : `${LABEL_PREFIXES[verb]}: ${translated}`;
+    },
+  },
+  {
+    source: /^(.*?) · AI PDLC Learning$/u,
+    hebrew: ([title = ''], lookup) => {
+      const translated = lookup(title);
+      return translated && `${translated} · AI PDLC Learning`;
+    },
+  },
+  {
+    source: /^Video (\d+:\d{2})(?: · (.+))?$/u,
+    hebrew: ([time = '', title = ''], lookup) =>
+      `סרטון ${time}${title ? ` · ${lookup(title) ?? title}` : ''}`,
+  },
+  {
+    source: /^Copy: ([\s\S]*)$/u,
+    hebrew: ([label = ''], lookup) => `העתקה: ${lookup(label) ?? label}`,
+  },
+  { source: /^([\d\s.,]+) months$/u, hebrew: ([count = '']) => `${count} חודשים` },
+  {
+    source: /^Show all · (\d+) lines?$/u,
+    hebrew: ([count = '']) => `להציג את כל הקוד · ${count} שורות`,
+  },
+  {
+    source: /^(completed|remaining) ≈ (\d+) min( videos| ·)?$/u,
+    hebrew: ([state = '', count = '', unit = '']) => minutes(state, count, unit),
+  },
+  {
+    source: /^(.*) — (passed|you are here|self-check complete)$/u,
+    hebrew: ([label = '', status = ''], lookup) =>
+      // The label may end with a status of its own: a passed step with its self-check complete.
+      `${lookup(label) ?? hebrewDynamicText(label, lookup) ?? label} — ${STATUSES[status]}`,
+  },
+  {
+    source: /^(\d+) of (\d+)$/u,
+    hebrew: ([index = '', total = '']) => `${index} מתוך ${total}`,
+  },
+  {
+    source:
+      /^On this step, you spent (.+?); on the full route, (.+?)\. Time stays in this browser and is not sent anywhere; it counts while the tab is visible\.$/u,
+    hebrew: ([step = '', route = '']) =>
+      `הזמן שלכם בשלב הזה: ${duration(step)}. במסלול כולו: ${duration(route)}. הזמן נשמר רק בדפדפן הזה ואינו נשלח לשום מקום. הספירה פועלת רק כשהלשונית מוצגת.`,
+  },
+];
+
+export const hebrewDynamicText = (value: string, lookup: Lookup): string | undefined => {
+  const text = value.trim();
+  for (const { source, hebrew } of PATTERNS) {
+    const parts = source.exec(text)?.slice(1);
+    const translated = parts && hebrew(parts, lookup);
+    if (translated) return translated;
   }
-  const film = /^Ролик (\d+:\d{2})(?: · (.+))?$/u.exec(value);
-  if (film) {
-    const title = film[2] && (findTranslation(film[2], dictionary) ?? film[2]);
-    return 'סרטון ' + film[1] + (title ? ' · ' + title : '');
-  }
-  const copy = /^Скопировать: ([\s\S]*)$/u.exec(value);
-  if (copy) return 'העתקה: ' + (findTranslation(copy[1]!, dictionary) ?? copy[1]);
-  const months = /^([\d\s.,]+) мес\.$/u.exec(value);
-  if (months) return months[1] + ' חודשים';
-  const progress = /^(пройдено|осталось) ≈ (\d+) мин( роликов| ·)?$/u.exec(value.trim());
-  if (progress)
-    return (
-      (progress[1] === 'осталось' ? 'נותרו ' : 'הושלמו ') +
-      'כ־' +
-      progress[2] +
-      ' דקות' +
-      (progress[3] === ' роликов' ? ' של סרטונים' : (progress[3] ?? ''))
-    );
-  const status = /^(.*) — (пройден|вы смотрите|самопроверка пройдена)$/u.exec(value.trim());
-  if (status) {
-    const step = findTranslation(status[1]!, dictionary) ?? status[1]!;
-    return (
-      step +
-      ' — ' +
-      ({
-        пройден: 'הושלם',
-        'вы смотрите': 'אתם כאן',
-        'самопроверка пройдена': 'הבדיקה העצמית הושלמה',
-      }[status[2]!] ?? '')
-    );
-  }
-  const match =
-    /^На этом шаге вы провели (.+?), на всём маршруте — (.+?)\. Время хранится только в этом браузере и никуда не отправляется; считается, пока вкладка на экране\.$/u.exec(
-      value.trim(),
-    );
-  if (!match) return undefined;
-  return `הזמן שלכם בשלב הזה: ${duration(match[1]!)}. במסלול כולו: ${duration(match[2]!)}. הזמן נשמר רק בדפדפן הזה ואינו נשלח לשום מקום. הספירה פועלת רק כשהלשונית מוצגת.`;
+  return undefined;
 };

@@ -26,20 +26,20 @@ export const renderHero = (id: GuideId, stage: HeroStage): Hero => {
   });
   // The "Download .md" file link moves out of the summary sentence into a button next to "Start ↓";
   // the summary keeps the link to the example page itself. Only step 3 embeds a download this way.
-  const fileLink = / \(<a href="(examples\/[^"]+\.md)"[^>]*download[^>]*>Скачать \.md<\/a>\)/u;
+  const fileLink = / \(<a href="(examples\/[^"]+\.md)"[^>]*download[^>]*>[^<]*<\/a>\)/u;
   const fileHref = fileLink.exec(stage.summary)?.[1] ?? '';
   const stepNumber = String(step.number ?? '').trim();
   // "Start ↓" — preparation and step 3 (decision ca925859) and steps with a letter suffix (6a/6b):
   // inner course steps are named without a suffix; the step-naming test checks this.
   const startLabel =
     ['0', '0a', 'sdd', '3'].includes(id) || !/^[1-9]\d*$/.test(stepNumber)
-      ? 'Начать ↓'
-      : `Начать с шага ${stepNumber} ↓`;
+      ? 'Start ↓'
+      : `Start with step ${stepNumber} ↓`;
   const model = ['3-star', '4-new', '4-legacy', 'delivery'].includes(id)
-    ? `<p class="model-role"><span class="model-label">${modelIcon}С моделью</span></p>`
+    ? `<p class="model-role"><span class="model-label">${modelIcon}With an AI model</span></p>`
     : '';
   const download = fileHref
-    ? `<a class="hero-download" href="${fileHref}" download>Скачать .md · замысел</a>`
+    ? `<a class="hero-download" href="${fileHref}" download>Download .md · Intent</a>`
     : '';
   // "Observable result" is a coherent paragraph from data, not a heading. In the
   // hero 19rem column an accent phrase holds for about four lines (~120 chars);

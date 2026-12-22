@@ -1,3 +1,5 @@
+import '../../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { loadGuides, renderGuide, renderedStepHtml } from '../learner-guide-test-support.ts';

@@ -13,25 +13,25 @@ import { steps as nextChangeSteps } from './stage-4-legacy-step-next-change.ts';
 export const stage: LearnerGuide = {
   title: courseNames.guides['4-legacy'].title,
   rationale:
-    '<p>Проблема: требования к работающему продукту были разбросаны по ТЗ 2021 года в Word, странице Confluence и вложениям к задачам. Цель — описать текущее поведение по компонентам в Markdown и OpenSpec и сверить его с наблюдениями. Git сохраняет версии, поэтому видно, что описано, что подтверждено и что ещё расходится.</p>',
+    '<p>Problem: requirements for the working product were scattered across a 2021 Word specification, a Confluence page, and task attachments. Goal: describe current behavior by component in Markdown and OpenSpec, then compare it with observations. Git keeps the versions, so you can see what has been described, confirmed, and what still differs.</p>',
   summary:
-    'Ветви шага 6 — новый и действующий продукт. Вход — работающий продукт без требований в\u00a0репозитории: ТЗ 2021 в\u00a0Word, страница Confluence и\u00a0наблюдения аналитика. Выход — принятое изменение baseline-current-state с\u00a0ADDED-требованиями по компонентам. Модель готовит черновик, вы разбираете расхождения; независимая проверка моделью предшествует одобрению людей. После архива на этапе разработки это изменение станет главной спецификацией.',
-  tools: ['VS Code', 'Kilo Code', 'корпоративная модель', 'Git', 'OpenSpec', 'Word'],
+    'Step 6 has two paths: a new product and an existing product. Start with a working product whose requirements are not in a repository: the 2021 specification in Word, a Confluence page, and the analyst’s observations. The outcome is an accepted baseline-current-state change with ADDED requirements for each component. The model drafts the change, you resolve discrepancies, and an independent model review comes before human approval. After archiving during the development stage, this change becomes the main specification.',
+  tools: ['VS Code', 'Kilo Code', 'approved company model', 'Git', 'OpenSpec', 'Word'],
   roles: [
-    'Аналитик ведёт разбор, сверяет сценарии с\u00a0наблюдениями и\u00a0записывает решения в\u00a0изменение.',
-    'Владелец продукта отвечает на открытые вопросы и\u00a0подтверждает: «это то, что я\u00a0просил».',
-    'Модель готовит черновики и\u00a0независимо проверяет источники; одобрение за людей она не даёт.',
-    'Одобрение ставит владелец продукта; обязательные комментарии — аналитик и\u00a0техлид; архитектор — по признакам или при споре, спор решает архитектор.',
-    'Разработчик или организатор архивирует принятое изменение baseline-current-state на этапе разработки; это не шаг курса.',
+    'The analyst leads the analysis, checks scenarios against observations, and records decisions in the change.',
+    'The product owner answers open questions and confirms: “this is what I asked for.”',
+    'The model prepares drafts and independently checks the sources; it does not give approval on behalf of people.',
+    'The product owner approves; the analyst and tech lead leave mandatory comments; the architect comments on triggers or a dispute and resolves the dispute.',
+    'The developer or organizer archives the accepted baseline-current-state change at the development stage; this is not a course step.',
   ],
   output:
-    'Принятое изменение baseline-current-state: ADDED-требования по трём компонентам, разобранные расхождения и\u00a0подтверждённые сценарии. Главная спецификация появится после архива на этапе разработки.',
+    'Accepted change baseline-current-state: ADDED requirements for three components, analyzed discrepancies and confirmed scenarios. The main specification will appear after archiving at the development stage.',
   check: [
-    'Почему даже первую главную спецификацию не правят руками и\u00a0какой файл появится после архива baseline-current-state?',
-    'Какие из шести расхождений решаются наблюдениями, датированным решением, правилом комментариев, а\u00a0какие остаются вопросом владельцу продукта?',
-    'Почему известный дефект старого результата входит в\u00a0текущее состояние, а\u00a0его исправление — в\u00a0отдельное изменение?',
-    'Кто сверяет сценарии в\u00a0tasks.md, кто независимо проверяет черновик моделью и\u00a0кто ставит одобрение и\u00a0комментарии? Когда нужен архитектор?',
-    'Как следующее пожелание становится новым изменением поверх главной спецификации?',
+    'Why is even the first main specification not edited by hand, and which file appears after baseline-current-state is archived?',
+    'Which of the six discrepancies are resolved by observations, a dated decision or the comment rule, and which remain a question for the product owner?',
+    'Why does the known stale-result defect belong in the current state, while its fix goes into a separate change?',
+    'Who checks the scenarios in tasks.md, who independently reviews the draft with a model, and who gives approval and comments? When is an architect needed?',
+    'How does the next request become a new change on top of the main specification?',
   ],
   next: 'architecture',
   steps: [
@@ -44,9 +44,9 @@ export const stage: LearnerGuide = {
     ...nextChangeSteps,
   ],
   learning: [
-    'Сопоставить документы с\u00a0наблюдаемым поведением.',
-    'Разобрать расхождения по источникам.',
-    'Согласовать описание текущего состояния.',
+    'Compare the documents with the observed behavior.',
+    'Resolve the discrepancies between sources.',
+    'Agree on the description of the current state.',
   ],
-  application: `Перед доработкой действующего продукта сопоставьте документы и\u00a0наблюдаемое поведение. Передайте команде согласованное описание и\u00a0оставшиеся расхождения; из него на\u00a0шаге\u00a0${courseStepLabel('5')} сможете подготовить конкретное изменение.`,
+  application: `Before improving an existing product, compare the documents with its observed behavior. Give the team an agreed description and the remaining discrepancies; in step ${courseStepLabel('5')}, you can use it to prepare a specific change.`,
 };

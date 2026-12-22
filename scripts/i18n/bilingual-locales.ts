@@ -33,6 +33,9 @@ export const SUPPORTED_LOCALES = [
   },
 ] as const;
 
+/** Every language under its own name, whatever the page language is. */
+export const LANGUAGE_NAMES = { ru: 'Русский', en: 'English', he: 'עברית' } as const;
+
 export type SiteLocale = (typeof SUPPORTED_LOCALES)[number]['code'];
 export type VideoLocale = 'en' | 'ru';
 export const VIDEO_LOCALES: VideoLocale[] = SUPPORTED_LOCALES.flatMap((locale) =>
@@ -54,5 +57,7 @@ export const basePathFor = (siteName: string): string => {
 
 export const PUBLIC_BASE_PATH = basePathFor(process.env.PAGES_SITE_NAME ?? DEFAULT_SITE_NAME);
 export const SITE_URL = `${SITE_ORIGIN}${PUBLIC_BASE_PATH}`;
-export const SOURCE_LOCALE = 'ru' satisfies SiteLocale;
+/** The language of the page sources and of the site root. */
 export const PRIMARY_LOCALE = 'en' satisfies SiteLocale;
+/** Addresses without a language folder were Russian before the site had languages: they still lead there. */
+export const LEGACY_LOCALE = 'ru' satisfies SiteLocale;

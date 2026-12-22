@@ -131,7 +131,7 @@ const verifyVariants = (
     assert.ok(translatedVariant, `${route}: translated variant ${index}.${variantIndex}`);
     assert.ok(
       sourceVariant.marker === 'prompt' || sourceVariant.marker === 'template',
-      `${route}: Russian ${sourceVariant.variant} ${index} has its marker`,
+      `${route}: English ${sourceVariant.variant} ${index} has its marker`,
     );
     assert.equal(
       translatedVariant.marker,
@@ -277,7 +277,7 @@ await test('Hebrew prompt and template blocks match their full catalog entries a
     const sourcePage = await browser.newPage();
     const hebrewPage = await browser.newPage();
     await installClipboardRecorder(hebrewPage);
-    await openPage(sourcePage, `${origin}/ru/${route}`);
+    await openPage(sourcePage, `${origin}/en/${route}`);
     await openPage(hebrewPage, `${origin}/he/${route}`);
 
     await verifyRoute(route, sourcePage, hebrewPage);

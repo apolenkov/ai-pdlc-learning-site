@@ -8,14 +8,10 @@ import type { Page } from 'puppeteer-core';
 
 import { openBuiltSitePage } from '../lib/browser-test-support.ts';
 import { buildLearningSite } from '../site/build/build-learning-pages.ts';
-import { englishDictionaryFor, translatedPagePaths } from './bilingual-routes.ts';
-import { examplePagePath } from '../site/pages/example-pages.ts';
-import { EXAMPLE_MARKDOWN, PUBLIC_GUIDE_BINARY_ASSETS } from '../guides/guide-content.ts';
-import { pageOutputPaths } from '../site/build/pages-route-manifest.ts';
+import { EXAMPLE_MARKDOWN } from '../guides/guide-content.ts';
+import { PUBLIC_COURSE_PAGES } from './public-course-pages.ts';
 import { truncateContext } from '../../docs/pages/sdlc-development/guides/renderer/copy-buttons.ts';
-import { findTranslation } from './core.ts';
 
-const siteRoot = process.cwd();
 const translatableAttributes = [
   'alt',
   'aria-description',
@@ -25,13 +21,6 @@ const translatableAttributes = [
   'placeholder',
   'title',
   'value',
-];
-const sourcePublicPages = [
-  ...pageOutputPaths,
-  ...EXAMPLE_MARKDOWN.map((path) => `guides/${examplePagePath(path)}`),
-  ...PUBLIC_GUIDE_BINARY_ASSETS.filter((path) =>
-    path.endsWith('examples/legacy-calculator/confluence-page.html'),
-  ).map((path) => `guides/${path}`),
 ];
 const publicOrigin = 'https://apolenkov.github.io';
 const projectBase = '/ai-pdlc-learning-site/';
@@ -209,26 +198,30 @@ await test('the active public-source inventory has paired real EN and RU content
     'all generated Markdown examples belong to the inventory',
   );
   assert.equal(
-    sourcePublicPages.filter((path) => path.endsWith('legacy-calculator/confluence-page.html'))
+    PUBLIC_COURSE_PAGES.filter((path) => path.endsWith('legacy-calculator/confluence-page.html'))
       .length,
     1,
     'the legacy Confluence example belongs to the inventory',
   );
-  assert.equal(sourcePublicPages.length, 48);
-  assert.equal(new Set(sourcePublicPages).size, 48, 'the inventory has no duplicate source routes');
+  assert.equal(PUBLIC_COURSE_PAGES.length, 48);
+  assert.equal(
+    new Set(PUBLIC_COURSE_PAGES).size,
+    48,
+    'the inventory has no duplicate source routes',
+  );
 
   const failures: string[] = [];
-  for (const route of sourcePublicPages) {
+  for (const route of PUBLIC_COURSE_PAGES) {
     for (const locale of ['en', 'ru'] as const)
       failures.push(...(await checkLocaleRoute(output, route, locale)));
   }
   assert.deepEqual(failures, [], JSON.stringify(failures.slice(0, 80), null, 2));
 });
 
-await test('every English-translated route renders without untranslated Russian UI or prose', async (t) => {
+await test('every English page renders without Russian UI or prose', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'bilingual-content-');
   const failures: Array<{ route: string; text: string[]; attributes: string[] }> = [];
-  const routes = translatedPagePaths(siteRoot);
+  const routes = PUBLIC_COURSE_PAGES;
   assert.equal(
     routes.length,
     48,
@@ -239,13 +232,8 @@ await test('every English-translated route renders without untranslated Russian 
     await openStablePage(page, origin + '/en/' + route);
     const englishLiteralTokens = literalTokensForRoute(route, 'en');
     const result = await scanEnglishPage(page, englishLiteralTokens);
-    // A lesson page carries only the entries its scripts need, so labels are checked against the whole catalog.
-    const dictionary = englishDictionaryFor(route, siteRoot);
     for (const { aria, firstLine } of result.terminalCopyLabels) {
-      const context = truncateContext(firstLine);
-      const fullLabel = findTranslation(`Скопировать: ${context}`, dictionary);
-      const translatedContext = findTranslation(context, dictionary);
-      const expected = fullLabel ?? `Copy: ${translatedContext ?? context}`;
+      const expected = `Copy: ${truncateContext(firstLine)}`;
       if (aria !== expected) result.attributes.push(`aria-label=${aria}; expected=${expected}`);
     }
     const missingRussianLiteralTokens: string[] = [];

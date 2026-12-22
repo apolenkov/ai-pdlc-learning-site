@@ -55,11 +55,11 @@ const nextLinks = (id: GuideId, stage: LearnerGuide): { href: string; text: stri
     return [{ href: stageHref(nextId), text: `${label} →` }];
   }
   return id === 'observation'
-    ? [{ href: 'index.html#course-map', text: 'Карта курса →' }]
+    ? [{ href: 'index.html#course-map', text: 'Course map →' }]
     : [
         {
           href: '../examples/credit-calculator.html',
-          text: 'Открыть исходную версию калькулятора →',
+          text: 'Open the original calculator →',
         },
       ];
 };

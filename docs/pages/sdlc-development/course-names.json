@@ -1,5 +1,5 @@
 {
-  "teamName": "Команда развития процессов AI PDLC",
+  "teamName": "AI PDLC Process Development Team",
   "route": [
     {
       "id": "0",
@@ -115,211 +115,211 @@
     }
   ],
   "groups": {
-    "prep": "Подготовка",
-    "practice": "Шаги курса",
-    "after": "Разработка",
-    "check": "Проверка и выпуск"
+    "prep": "Preparation",
+    "practice": "Course steps",
+    "after": "Development",
+    "check": "Testing and release"
   },
   "guides": {
     "0": {
-      "title": "Зачем меняем процесс и как устроен анализ",
-      "short": "Зачем меняем процесс",
-      "gain": "Знаете, зачем меняем процесс, и записали замысел (intent.md)",
-      "needs": "Браузер",
+      "title": "Why Change the Process and How Analysis Works",
+      "short": "Why we are changing the process",
+      "gain": "Understand why the process is changing and have documented an intent (intent.md)",
+      "needs": "Browser",
       "file": "p1-zachem.html",
       "oldFile": "block-0.html",
-      "goal": "объяснить, зачем меняется процесс анализа, и записать замысел в intent.md",
-      "audience": "Инициаторам и владельцам решений, аналитикам, техлидам и архитекторам"
+      "goal": "explain why the analysis process is changing and write an intent in intent.md",
+      "audience": "Initiators, decision owners, analysts, tech leads, and architects"
     },
     "1": {
-      "title": "Требования в Git",
-      "short": "Требования в Git",
-      "gain": "Первая версия требований в вашей ветке",
+      "title": "Requirements in Git",
+      "short": "Requirements in Git",
+      "gain": "The first version of the requirements in your branch",
       "needs": "Git, VS Code, Jira",
       "file": "s1-git.html",
       "oldFile": "stage-1.html",
-      "goal": "превратить замысел в проверяемое требование и сохранить спецификацию в своей ветке",
-      "audience": "Аналитикам, которые переходят от замысла к спецификации"
+      "goal": "turn an intent into a verifiable requirement and save the specification in your branch",
+      "audience": "Analysts moving from an intent to a specification"
     },
     "2": {
-      "title": "Проверяем и согласуем требования",
-      "short": "Проверяем и согласуем",
-      "gain": "Требования проверены и приняты: одобрение владельца продукта и комментарии аналитика и техлида",
+      "title": "Review and Agree on Requirements",
+      "short": "Review and agree on requirements",
+      "gain": "Requirements reviewed and accepted: product owner approval and comments from an analyst and tech lead",
       "needs": "Git, VS Code, GitLab (Merge Request), Jira",
       "file": "s2-review.html",
       "oldFile": "stage-2.html",
-      "goal": "проверить требования по пяти вопросам и получить одобрение коллег на последней версии в запросе на слияние",
-      "audience": "Аналитикам, владельцам продукта и техническим проверяющим требований"
+      "goal": "check requirements against five questions and get colleagues’ approval of the latest version in a merge request",
+      "audience": "Analysts, product owners, and technical requirements reviewers"
     },
     "3": {
-      "title": "Оформляем изменение в OpenSpec",
-      "short": "Изменение в OpenSpec",
-      "gain": "Принятое изменение в OpenSpec, готовое к работе в контексте продукта",
+      "title": "Document a Change with OpenSpec",
+      "short": "Change with OpenSpec",
+      "gain": "An accepted OpenSpec change, ready to be used in product context",
       "needs": "Git, VS Code, Node.js, OpenSpec CLI, Jira",
       "file": "s3-openspec.html",
       "oldFile": "stage-3.html",
-      "goal": "перенести принятые требования шага 2 в изменение OpenSpec без потери сценариев и добавить срок в годах",
-      "audience": "Аналитикам после согласования требований; техлидам как проверяющим"
+      "goal": "move the accepted step 2 requirements into an OpenSpec change without losing scenarios and add a term in years",
+      "audience": "Analysts after requirements approval; tech leads as reviewers"
     },
     "architecture": {
-      "title": "Архитектура и дизайн",
-      "short": "Архитектура и дизайн",
-      "gain": "Одно архитектурное решение в design.md: два варианта, критерии, последствия и проверка",
+      "title": "Architecture and design",
+      "short": "Architecture and design",
+      "gain": "One architectural decision in design.md: two options, criteria, consequences, and a check",
       "needs": "VS Code, OpenSpec CLI, Markdown",
       "file": "a1-architecture.html",
       "oldFile": "a1-architecture.html",
-      "goal": "записать одно архитектурное решение для limit-credit-amount в формате ADR и design.md OpenSpec",
-      "audience": "Аналитикам, техлидам и архитекторам после шага 5 или 6 курса анализа"
+      "goal": "record one architecture decision for limit-credit-amount in the ADR format and OpenSpec design.md",
+      "audience": "Analysts, tech leads, and architects after course step 5 or 6"
     },
     "delivery": {
-      "title": "Практика разработки по согласованным требованиям",
-      "short": "Практикум разработки",
-      "gain": "Код и архив по принятому изменению",
-      "needs": "VS Code, Kilo Code, корпоративная модель, Git, OpenSpec",
+      "title": "Build from Agreed Requirements",
+      "short": "Development workshop",
+      "gain": "Code and an archive for the accepted change",
+      "needs": "VS Code, Kilo Code, company-provided model, Git, OpenSpec",
       "file": "d1-delivery.html",
       "oldFile": "practicum-delivery.html",
-      "goal": "проследить реализацию согласованных требований через код, тесты и архив изменения",
-      "audience": "Разработчикам; аналитикам, которые подтверждают поведение по сценариям"
+      "goal": "trace the implementation of agreed requirements through code, tests, and the change archive",
+      "audience": "Developers and analysts who verify behavior against scenarios"
     },
     "4-team": {
-      "title": "Как работает команда продукта",
-      "short": "Команда продукта",
-      "gain": "Видите целевую картину: роли, репозитории, права",
-      "needs": "Браузер",
+      "title": "How a Product Team Works",
+      "short": "Product team",
+      "gain": "See the target setup: roles, repositories, and access",
+      "needs": "Browser",
       "file": "s4-team.html",
       "oldFile": "stage-4-team.html",
-      "goal": "объяснить роли команды продукта, устройство репозиториев и права участников",
-      "audience": "Владельцам продукта, аналитикам, техлидам, архитекторам и разработчикам"
+      "goal": "explain product team roles, repository layout, and participant permissions",
+      "audience": "Product owners, analysts, tech leads, architects, and developers"
     },
     "4-new": {
-      "title": "Начинаем требования для нового продукта",
-      "short": "Начинаем требования для нового продукта",
-      "gain": "Окружение и первое изменение для нового продукта",
-      "needs": "VS Code, Kilo Code, корпоративная модель, Git, OpenSpec",
+      "title": "Starting requirements for a new product",
+      "short": "Starting requirements for a new product",
+      "gain": "A working environment and the first change for a new product",
+      "needs": "VS Code, Kilo Code, company-provided model, Git, OpenSpec",
       "file": "s4a-new.html",
       "oldFile": "stage-4-new.html",
-      "goal": "подготовить окружение и первое изменение требований для нового продукта",
-      "audience": "Аналитикам нового продукта"
+      "goal": "set up the environment and the first requirements change for a new product",
+      "audience": "Analysts working on a new product"
     },
     "4-legacy": {
-      "title": "Описываем действующий продукт",
-      "short": "Описываем действующий продукт",
-      "gain": "Требования действующего продукта в Git",
-      "needs": "VS Code, Kilo Code, корпоративная модель, Git, OpenSpec",
+      "title": "Documenting an existing product",
+      "short": "Documenting an existing product",
+      "gain": "Existing product requirements in Git",
+      "needs": "VS Code, Kilo Code, company-provided model, Git, OpenSpec",
       "file": "s4b-legacy.html",
       "oldFile": "stage-4-legacy.html",
-      "goal": "разобрать старые документы и описать проверяемые требования действующего продукта",
-      "audience": "Аналитикам действующего продукта"
+      "goal": "work through old documents and describe verifiable requirements for an existing product",
+      "audience": "Analysts working on an existing product"
     },
     "sdd": {
-      "title": "Что такое SDD и OpenSpec",
-      "short": "SDD и OpenSpec",
-      "gain": "Понимаете подход SDD и стандарт OpenSpec",
-      "needs": "Браузер",
+      "title": "What Are SDD and OpenSpec?",
+      "short": "SDD and OpenSpec",
+      "gain": "Understand the SDD approach and the OpenSpec standard",
+      "needs": "Browser",
       "file": "p3-sdd.html",
       "oldFile": "sdd-openspec.html",
-      "goal": "объяснить подход SDD, назначение файлов OpenSpec и место изменения в маршруте анализа",
-      "audience": "Аналитикам перед практикой оформления требований"
+      "goal": "explain the SDD approach, the purpose of OpenSpec files, and where a change fits in the analysis route",
+      "audience": "Analysts before hands-on requirements work"
     },
     "3-star": {
-      "title": "Требования в контексте продукта",
-      "short": "Контекст продукта",
-      "gain": "Принятое изменение в метарепозитории продукта",
-      "needs": "VS Code, Kilo Code, корпоративная модель, Git, OpenSpec, Node.js, Jira",
+      "title": "Requirements in Product Context",
+      "short": "Product context",
+      "gain": "An accepted change in the product metarepository",
+      "needs": "VS Code, Kilo Code, company-provided model, Git, OpenSpec, Node.js, Jira",
       "file": "s4-product.html",
       "oldFile": "stage-4.html",
-      "goal": "подготовить изменение в контексте продукта, провести проверку и передать требования разработчику",
-      "audience": "Аналитикам и проверяющим изменения в общем репозитории продукта"
+      "goal": "prepare a change in the product context, review it, and hand the requirements over to a developer",
+      "audience": "Analysts and reviewers working on changes in the shared product repository"
     },
     "0a": {
-      "title": "Markdown, Git и совместная работа в GitLab с нуля",
+      "title": "Markdown, Git, and GitLab collaboration from scratch",
       "short": "Markdown, Git, GitLab",
-      "gain": "Умеете вести файл в Git и отправлять правки в GitLab",
+      "gain": "Can manage a file in Git and submit changes through GitLab",
       "needs": "Git, VS Code, Markdown",
       "file": "p2-git.html",
       "oldFile": "block-0a.html",
-      "goal": "вести документ в Markdown, сохранять историю в Git и отправлять правки на проверку в GitLab",
-      "audience": "Авторам документов и проверяющим, которые начинают работать с Markdown, Git и GitLab"
+      "goal": "keep a document in Markdown, save its history in Git, and submit edits for review in GitLab",
+      "audience": "Document authors and reviewers who are new to Markdown, Git, and GitLab"
     },
     "metarepo": {
-      "title": "Мета‑репозиторий продукта",
-      "short": "Мета‑репозиторий",
-      "gain": "Находите контекст продукта, проверенный SHA и связи между требованиями и кодом",
-      "needs": "Git, Markdown, доступ к репозиториям продукта",
+      "title": "Product metarepository",
+      "short": "Product metarepository",
+      "gain": "Find product context, a verified commit SHA, and links between requirements and code",
+      "needs": "Git, Markdown, and access to the product repositories",
       "file": "p4-metarepository.html",
       "oldFile": "metarepository.html",
-      "goal": "найти контекст продукта, взять проверенную версию кода и связать изменение требований с реализацией",
-      "audience": "Аналитикам, техлидам, архитекторам и разработчикам перед работой в продукте"
+      "goal": "find the product context, take a verified code version, and link a requirements change to its implementation",
+      "audience": "Analysts, tech leads, architects, and developers before working on a product"
     },
     "i1": {
-      "title": "Проблема и эффект",
-      "short": "Проблема и эффект",
-      "gain": "Проблема словами пользователя, эффект с числом и сроком проверки",
-      "needs": "Браузер",
+      "title": "Problem and outcome",
+      "short": "Problem and outcome",
+      "gain": "The problem in the user's words, and the impact with a number and a date to check it by",
+      "needs": "Browser",
       "file": "i1-effect.html",
       "oldFile": "i1-effect.html",
-      "goal": "заполнить в intent.md разделы «Проблема», «Результат» и «Признаки успеха»",
-      "audience": "Владельцам продукта; аналитикам, которые помогают вопросами"
+      "goal": "fill in the “Problem”, “Outcome”, and “Success Measures” sections of intent.md",
+      "audience": "For product owners; analysts who help by asking questions"
     },
     "i2": {
-      "title": "Границы и вопросы",
-      "short": "Границы и вопросы",
-      "gain": "Границы названы, у каждого вопроса есть адресат и источник",
-      "needs": "Начало intent.md с шага 1",
+      "title": "Boundaries and questions",
+      "short": "Boundaries and questions",
+      "gain": "Boundaries are named; every question has an addressee and a source",
+      "needs": "The beginning of intent.md from step 1",
       "file": "i2-bounds.html",
       "oldFile": "i2-bounds.html",
-      "goal": "дописать разделы «Границы» и «Открытые вопросы» и заполнить шапку",
-      "audience": "Владельцам продукта; аналитикам, которые помогают вопросами"
+      "goal": "complete the “Boundaries” and “Open Questions” sections and fill in the header",
+      "audience": "For product owners; analysts who help by asking questions"
     },
     "i3": {
-      "title": "План изменений",
-      "short": "План изменений",
-      "gain": "План изменений с идентификаторами, риски с запасным ходом",
-      "needs": "intent.md после шагов 1–2",
+      "title": "Change plan",
+      "short": "Change plan",
+      "gain": "Change plan with identifiers, risks with a fallback",
+      "needs": "intent.md after steps 1–2",
       "file": "i3-plan.html",
       "oldFile": "i3-plan.html",
-      "goal": "заполнить разделы «План изменений» и «Риски»",
-      "audience": "Владельцам продукта; аналитикам; техлиду как проверяющему"
+      "goal": "fill in the “Change Plan” and “Risks” sections",
+      "audience": "For product owners; analysts; the tech lead as a reviewer"
     },
     "i4": {
-      "title": "Проверка и одобрение",
-      "short": "Проверка и одобрение",
-      "gain": "Принятый intent.md с ревизией и записью передачи в анализ",
-      "needs": "Заполненный intent.md после шагов 1–3",
+      "title": "Review and approval",
+      "short": "Review and approval",
+      "gain": "An accepted intent.md with a revision and a record of the handoff to analysis",
+      "needs": "The completed intent.md after steps 1–3",
       "file": "i4-accept.html",
       "oldFile": "i4-accept.html",
-      "goal": "пройти две проверки, закрыть комментарии, записать одобрение и передачу",
-      "audience": "Владельцам продукта; техлиду и аналитику как проверяющим"
+      "goal": "pass two reviews, resolve the comments, and record the approval and the handoff",
+      "audience": "For product owners; the tech lead and the analyst as reviewers"
     },
     "testing": {
-      "title": "Тестирование и доказательства",
-      "short": "Тестирование и доказательства",
-      "gain": "План проверок в verification.md: что проверяем, чем и какой итог на ревизии",
-      "needs": "Практикум разработки, VS Code, Git, OpenSpec CLI",
+      "title": "Testing and evidence",
+      "short": "Testing and evidence",
+      "gain": "A verification plan in verification.md: what is checked, how, and the outcome at the revision",
+      "needs": "Development workshop, VS Code, Git, OpenSpec CLI",
       "file": "t1-testing.html",
       "oldFile": "t1-testing.html",
-      "goal": "составить план проверок limit-credit-amount из принятых требований и показать, что доказывает результат на конкретной ревизии",
-      "audience": "Разработчикам, аналитикам и инженерам качества после практикума разработки"
+      "goal": "build a verification plan for limit-credit-amount from the accepted requirements and show what the result proves for a specific revision",
+      "audience": "Developers, analysts, and quality engineers after the development workshop"
     },
     "release": {
-      "title": "Решение о выпуске",
-      "short": "Решение о выпуске",
-      "gain": "Запись выпуска в release.md: версия и полный SHA, среда, проверки до и после выпуска, условие возврата и решение",
-      "needs": "Практикум разработки, VS Code, Git, OpenSpec CLI",
+      "title": "Release decision",
+      "short": "Release decision",
+      "gain": "A release record in release.md: version and full SHA, environment, checks before and after release, return condition, and decision",
+      "needs": "Development workshop, VS Code, Git, OpenSpec CLI",
       "file": "r1-release.html",
       "oldFile": "r1-release.html",
-      "goal": "записать выпуск limit-credit-amount в release.md и решить по проверкам до и после выпуска, продолжать выпуск или остановить его и вернуться",
-      "audience": "Разработчикам, аналитикам, инженерам качества и владельцам продукта после урока о проверках"
+      "goal": "record the limit-credit-amount release in release.md and use the checks before and after release to decide whether to continue or to stop and roll back",
+      "audience": "Developers, analysts, quality engineers, and product owners after the lesson about checks"
     },
     "observation": {
-      "title": "Наблюдение за результатом",
-      "short": "Наблюдение за результатом",
-      "gain": "Запись наблюдения в observation.md: результат из замысла, мера, источник, значение до, цель, что увидели, решение и новый замысел",
-      "needs": "Решение о выпуске, VS Code, Git, OpenSpec CLI",
+      "title": "Observing the outcome",
+      "short": "Observing the outcome",
+      "gain": "An observation record in observation.md: outcome from the intent, measure, source, baseline value, target, what was observed, decision, and new intent",
+      "needs": "Release decision, VS Code, Git, OpenSpec CLI",
       "file": "o1-observation.html",
       "oldFile": "o1-observation.html",
-      "goal": "записать в observation.md результат из замысла, меру, значение до, цель, что увидели, решение и новый замысел",
-      "audience": "Владельцам продукта, аналитикам и разработчикам после решения о выпуске"
+      "goal": "record in observation.md the outcome from the intent, the measure, the baseline, the target, what was observed, the decision, and the new intent",
+      "audience": "Product owners, analysts, and developers after the release decision"
     }
   },
   "branches": [
@@ -327,16 +327,16 @@
       "id": "4-new",
       "of": "3-star",
       "code": "С4а",
-      "label": "новый продукт",
-      "number": "6а",
+      "label": "new product",
+      "number": "6a",
       "branchOf": "6"
     },
     {
       "id": "4-legacy",
       "of": "3-star",
       "code": "С4б",
-      "label": "действующий продукт",
-      "number": "6б",
+      "label": "existing product",
+      "number": "6b",
       "branchOf": "6"
     }
   ],
@@ -345,33 +345,33 @@
       "id": "dark",
       "code": "П3+",
       "after": "sdd",
-      "title": "Перспектива: фабрика",
-      "short": "Перспектива: фабрика",
+      "title": "The Factory: A Possible Future",
+      "short": "The Factory: A Possible Future",
       "href": "p3-sdd.html#step-06",
-      "gain": "Куда ведёт процесс: петля самоулучшения, где проверка остаётся за людьми.",
-      "goal": "объяснить, как устроена петля самоулучшения и почему проверка остаётся за людьми",
-      "audience": "Аналитикам после знакомства с SDD и OpenSpec, которые хотят понять перспективу процесса"
+      "gain": "Where the process can lead: a continuous improvement loop with people retaining responsibility for review.",
+      "goal": "explain how the self-improvement loop works and why review stays with people",
+      "audience": "Analysts familiar with SDD and OpenSpec who want to explore where the process could lead"
     }
   ],
-  "courseTitle": "Учебный маршрут анализа",
+  "courseTitle": "Analysis Learning Path",
   "courses": {
     "analysis": {
-      "title": "Учебный маршрут анализа",
+      "title": "Analysis Learning Path",
       "page": "index.html"
     },
     "intent": {
-      "title": "Намерение и план",
+      "title": "Intent and plan",
       "page": "intent.html"
     }
   },
   "lifecycleName": "PDLC",
   "lifecycleStages": [
-    "Намерение и план",
-    "Анализ требований",
-    "Архитектура и дизайн",
-    "Реализация",
-    "Тестирование",
-    "Выпуск",
-    "Наблюдение"
+    "Intent and plan",
+    "Requirements analysis",
+    "Architecture and design",
+    "Implementation",
+    "Testing",
+    "Release",
+    "Monitoring"
   ]
 }

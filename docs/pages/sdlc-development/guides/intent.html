@@ -1,114 +1,115 @@
 <!doctype html>
-<html lang="ru" data-atmos data-section="analysis">
+<html lang="en" data-atmos data-section="analysis">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Курс «Намерение и план»: подготовка, четыре шага записи намерения, уровни и словарь ролей.">
-  <title>Намерение и план · AI PDLC Learning</title>
+  <meta name="description" content="The “Intent and Plan” course: preparation, four steps for writing an intent record, levels, and a glossary of roles.">
+  <title>Intent and Plan · AI PDLC Learning</title>
   <link rel="stylesheet" href="guide.css">
   <link rel="stylesheet" href="learning-enhancements.css">
   <link rel="stylesheet" data-site-nav-styles href="../site-nav.css">
 <link rel="stylesheet" data-atmos-styles href="../atmosphere.css"></head>
 <body class="route-page" data-stage="intent" data-course="intent">
-  <a class="skip-link" href="#guide-content">К основному содержанию</a>
+  <a class="skip-link" href="#guide-content">Skip to main content</a>
   <div class="shell">
-    <nav class="site-topbar" data-global-nav data-expanded="false" onkeydown="if(event.key==='Escape'&&this.getAttribute('data-expanded')==='true'){this.setAttribute('data-expanded','false');document.documentElement.style.removeProperty('--site-nav-reserve');var more=this.querySelector('.site-nav-more');if(more){more.setAttribute('aria-expanded','false');more.focus()}}" aria-label="Основная навигация PDLC"><div class="site-topbar__identity"><a class="site-home" data-global-home data-home-link data-nav-item="home" href="__COURSE_ROOT__#sdlc" aria-current="location">Карта PDLC</a><a class="site-global-link" data-nav-item="help" href="__COURSE_ROOT__#help">Справка</a><button class="site-nav-more" type="button" aria-expanded="false" onclick="var nav=this.closest('nav');var open=nav.getAttribute('data-expanded')!=='true';nav.setAttribute('data-expanded',open);this.setAttribute('aria-expanded',open);var root=document.documentElement.style;if(open){root.setProperty('--site-nav-reserve',nav.getBoundingClientRect().height+2*(parseFloat(getComputedStyle(nav).top)||0)+'px')}else{root.removeProperty('--site-nav-reserve')}">Ещё</button></div><div class="site-page-actions"><a class="site-catalog-return" data-catalog-return href="__COURSE_ROOT__#sdlc"><span aria-hidden="true">←</span><span>К карте PDLC</span></a></div></nav>
+    <nav class="site-topbar" data-global-nav data-expanded="false" onkeydown="if(event.key==='Escape'&&this.getAttribute('data-expanded')==='true'){this.setAttribute('data-expanded','false');document.documentElement.style.removeProperty('--site-nav-reserve');var more=this.querySelector('.site-nav-more');if(more){more.setAttribute('aria-expanded','false');more.focus()}}" aria-label="Main PDLC navigation"><div class="site-topbar__identity"><a class="site-home" data-global-home data-home-link data-nav-item="home" href="__COURSE_ROOT__#sdlc" aria-current="location">PDLC Map</a><a class="site-global-link" data-nav-item="help" href="__COURSE_ROOT__#help">Reference</a><button class="site-nav-more" type="button" aria-expanded="false" onclick="var nav=this.closest('nav');var open=nav.getAttribute('data-expanded')!=='true';nav.setAttribute('data-expanded',open);this.setAttribute('aria-expanded',open);var root=document.documentElement.style;if(open){root.setProperty('--site-nav-reserve',nav.getBoundingClientRect().height+2*(parseFloat(getComputedStyle(nav).top)||0)+'px')}else{root.removeProperty('--site-nav-reserve')}">More</button></div><div class="site-page-actions"><a class="site-catalog-return" data-catalog-return href="__COURSE_ROOT__#sdlc"><span aria-hidden="true">←</span><span>Back to the PDLC map</span></a></div></nav>
     <header class="hero">
       <div>
-        <p class="eyebrow">этап 1 PDLC</p>
-        <h1>Намерение и план</h1>
-        <p>Сначала коротко записываем проблему, ожидаемый эффект, что не трогаем и из каких изменений состоит результат. Потом запись проверяют, одобряет её владелец продукта.</p>
-        <p>intent.md — файл записи намерения: один короткий документ на один запрос. Он лежит в Git рядом с кодом: Git — система хранения версий, она помнит, кто и когда менял документ и какую версию приняли.</p>
-        <p>PDLC — жизненный цикл продукта от замысла до наблюдения. Этап намерения — первый: принятая запись намерения с ревизией становится входом этапа «Анализ требований».</p>
-        <a class="hero-start" href="i1-effect.html">Начать · Шаг 1 →</a>
+        <p class="eyebrow">PDLC stage 1</p>
+        <h1>Intent and plan</h1>
+        <p>First, we briefly write down the problem, the expected effect, what we leave untouched, and which changes make up the result. Then the record is reviewed, and the product owner approves it.</p>
+        <p>intent.md is the intent record file: one short document per request. It lives in Git next to the code. Git is a version control system: it remembers who changed the document and when, and which version was accepted.</p>
+        <p>PDLC is the product lifecycle from idea to observation. The intent stage comes first: the accepted intent record, with its revision, becomes the input to the “Requirements Analysis” stage.</p>
+        <a class="hero-start" href="i1-effect.html">Start · Step 1 →</a>
       </div>
       <aside class="proof">
-        <span>Проверяемый результат обучения</span>
-        <strong>Принятая запись намерения с номером версии в Git (ревизией), которую можно передать в анализ.</strong>
+        <span>Verifiable learning outcome</span>
+        <strong>An accepted intent record with a Git version number (revision) that can be handed off to analysis.</strong>
       </aside>
     </header>
 
     <main id="guide-content" tabindex="-1">
-      <!-- Блок «Как пользоваться картой» с обзорным роликом. Манифест ролика есть (video/intent-overview).
-           Слот #intent-overview-film пуст, пока страница собрана без ролика, и блок скрыт правилом .map-howto--film-gated:has(.map-howto__film:empty);
-           при сборке с PAGES_WITH_VIDEO=1 плеер встраивается в слот, и блок появляется целиком. -->
+      <!-- The block "How to use the map" with the overview film. The manifest of the film exists (video/intent-overview).
+       The slot #intent-overview-film is empty while the page is built without films, and the rule
+       .map-howto--film-gated:has(.map-howto__film:empty) hides the block; a build with
+       PAGES_WITH_VIDEO=1 puts the player into the slot and the whole block appears. -->
       <section class="map-howto map-howto--film-gated" id="how-to-use-map" aria-labelledby="how-to-use-map-title">
         <div class="map-howto__head">
-          <h2 id="how-to-use-map-title">Как пользоваться картой</h2>
+          <h2 id="how-to-use-map-title">How to use the map</h2>
         </div>
-        <p class="map-howto__legend"><span class="map-howto__key"><i aria-hidden="true"></i>точка — гайд</span><span class="map-howto__key is-passed"><i aria-hidden="true"></i>заливка — пройден</span><span class="map-howto__key is-selfchecked"><i aria-hidden="true"></i>галочка — самопроверка пройдена</span><span class="map-howto__key is-current"><i aria-hidden="true"></i>кольцо — вы смотрите</span><span>Та же линия всегда вверху страницы.</span><button type="button" class="map-howto__reset" data-route-reset hidden>Сбросить прогресс</button></p>
+        <p class="map-howto__legend"><span class="map-howto__key"><i aria-hidden="true"></i>dot — guide</span><span class="map-howto__key is-passed"><i aria-hidden="true"></i>filled — completed</span><span class="map-howto__key is-selfchecked"><i aria-hidden="true"></i>check mark — self-check passed</span><span class="map-howto__key is-current"><i aria-hidden="true"></i>ring — you are here</span><span>The same line is always at the top of the page.</span><button type="button" class="map-howto__reset" data-route-reset hidden>Reset progress</button></p>
         <div class="map-howto__film" id="intent-overview-film"></div>
       </section>
 <section class="comparison" aria-labelledby="before-after-title">
-        <h2 id="before-after-title">Проблема → цель</h2>
+        <h2 id="before-after-title">Problem → goal</h2>
         <div class="comparison-row">
-          <div class="comparison-pair"><div><h3>Сейчас</h3><ul>
-          <li>Запрос приходит письмом с готовым решением: «сделайте кнопку „Очистить“».</li>
-          <li>Эффект не назван числом, границы неполные.</li>
-          <li>Через месяц начинается спор «мы это не просили».</li>
+          <div class="comparison-pair"><div><h3>Now</h3><ul>
+          <li>The request arrives by email with a ready-made solution: “add a ‘Clear’ button”.</li>
+          <li>The effect is not stated as a number, and the boundaries are incomplete.</li>
+          <li>A month later, the “we didn't ask for this” argument begins.</li>
         </ul></div>
-          <div><h3>Цель</h3><ul>
-          <li>intent.md в Git: проблема словами пользователя.</li>
-          <li>Сейчас 42 обращения в неделю. К марту — не больше 25. Оба числа учебные.</li>
-          <li>Границы и план изменений названы, одобрение одно — владельца продукта.</li>
+          <div><h3>Goal</h3><ul>
+          <li>intent.md in Git: the problem in the user's words.</li>
+          <li>Support currently receives 42 requests per week. The target for March is 25 or fewer. Both figures are examples.</li>
+          <li>The boundaries and the change plan are stated; there is one approval, from the product owner.</li>
         </ul></div></div>
         </div>
       </section>
       <section class="course-surface" aria-labelledby="course-introduction-title">
-        <h2 id="course-introduction-title">Подготовка</h2>
-        <h3>Обязательно</h3>
+        <h2 id="course-introduction-title">Preparation</h2>
+        <h3>Required</h3>
         <ul>
-          <li><a href="p1-zachem.html">Зачем меняем процесс</a> — почему документы живут в Git и принимаются запросами на слияние.</li>
-          <li><a href="p2-git.html">Markdown, Git и GitLab</a> — Markdown — формат текста с разметкой, Git хранит версии, GitLab ведёт ветки и запросы на слияние.</li>
+          <li><a href="p1-zachem.html">Why we are changing the process</a> — why documents live in Git and are accepted through merge requests.</li>
+          <li><a href="p2-git.html">Markdown, Git and GitLab</a> — Markdown is a text format with markup, Git stores versions, and GitLab manages branches and merge requests.</li>
         </ul>
-        <h3>Рекомендуется</h3>
+        <h3>Recommended</h3>
         <ul>
-          <li><a href="p3-sdd.html">SDD и OpenSpec</a> — SDD (разработка от спецификации) ведёт от проверяемого документа к коду, OpenSpec раскладывает требования отдельными изменениями.</li>
-          <li><a href="p4-metarepository.html">Мета-репозиторий</a> — общая папка продукта: границы продукта, словарь терминов и правила работы.</li>
+          <li><a href="p3-sdd.html">SDD and OpenSpec</a> — SDD (spec-driven development) leads from a verifiable document to code, and OpenSpec breaks requirements down into separate changes.</li>
+          <li><a href="p4-metarepository.html">Meta-repository</a> — the shared product folder: product boundaries, a glossary of terms, and working rules.</li>
         </ul>
-        <p>Карта показывает подготовку по порядку; эти две части можно пропустить и перейти к шагу 1 после «Markdown, Git и GitLab».</p>
+        <p>The map shows the preparation in order; you can skip these two parts and go to step 1 after “Markdown, Git, and GitLab”.</p>
       </section>
-      <nav class="learning-path" aria-label="Маршрут курса">
-        <p class="route-block-title">Маршрут · четыре шага <span>после подготовки, если она нужна</span></p>
-        <ol><li><a href="i1-effect.html"><strong>Шаг 1 · Проблема и эффект</strong></a></li><li><a href="i2-bounds.html"><strong>Шаг 2 · Границы и вопросы</strong></a></li><li><a href="i3-plan.html"><strong>Шаг 3 · План изменений</strong></a></li><li><a href="i4-accept.html"><strong>Шаг 4 · Проверка и одобрение</strong></a></li></ol>
-        <p class="learning-path__note">Один учебный пример на все шаги: кредитный калькулятор. Каждый шаг дописывает свои разделы в один intent.md.</p>
+      <nav class="learning-path" aria-label="Course route">
+        <p class="route-block-title">Route · four steps <span>after preparation, if needed</span></p>
+        <ol><li><a href="i1-effect.html"><strong>Step 1 · Problem and impact</strong></a></li><li><a href="i2-bounds.html"><strong>Step 2 · Scope and questions</strong></a></li><li><a href="i3-plan.html"><strong>Step 3 · Change plan</strong></a></li><li><a href="i4-accept.html"><strong>Step 4 · Review and approval</strong></a></li></ol>
+        <p class="learning-path__note">One training example for all steps: a loan calculator. Each step adds its own sections to a single intent.md.</p>
       </nav>
       <!-- course-map:start -->
       <!-- The course map is generated into guides/intent/course-map.html by `scripts/course-map.ts --write`; the build splices it in, so this page stays below the agent-size-guard limit. -->
 <!-- course-map:end -->
       <section class="course-surface" aria-labelledby="levels-title">
-        <h2 id="levels-title">Как достичь уровня</h2>
-        <p>Курс доводит команду до уровня 3 «В репозитории с одобрением». Признаки всех уровней на <a href="../intent-maturity-map.html">карте зрелости намерения</a>.</p>
+        <h2 id="levels-title">How to reach the level</h2>
+        <p>The course brings the team to level 3, “In the repository with approval”. The signs of all levels are on the <a href="../intent-maturity-map.html">intent maturity map</a>.</p>
       </section>
       <section class="course-surface" aria-labelledby="roles-title">
-        <h2 id="roles-title">Словарь ролей</h2>
+        <h2 id="roles-title">Glossary of roles</h2>
         <dl>
-          <dt>Владелец продукта</dt><dd>пишет и одобряет запись намерения (эффект и границы), а в курсе анализа одобряет спецификацию (проверяемые требования).</dd>
+          <dt>Product owner</dt><dd>writes and approves the intent record (effect and boundaries), and in the analysis course approves the specification (verifiable requirements).</dd>
         </dl>
       </section>
       <section class="course-surface" aria-labelledby="handoff-title">
-        <h2 id="handoff-title">Передача в анализ</h2>
-        <p id="acceptance-rule">Для принятия нужны комментарии техлида (реализуемость плана) и аналитика (хватает ли записи для анализа) на последней версии и одно одобрение владельца продукта. Одобрение относится к ревизии: после правок смысла его нужно получить заново.</p>
-        <p>Аналитик записывает передачу в комментарии к одобренному MR: кто принял, ссылку на MR, полный хеш коммита (SHA), путь к intent.md и идентификатор выбранной строки плана (change-N). Каждое изменение анализа ссылается на свой пункт плана и эту ревизию; принятый документ не меняют. <a href="i4-accept.html#step-05">Порядок и образец записи передачи</a>.</p>
-        <p><a href="index.html">Курс анализа</a> — самостоятельный учебный пример по тому же обращению калькулятора, не продолжение вашей ветки. В его <a href="p1-zachem.html#step-04">подготовке</a> вы составите отдельный замысел по короткому шаблону; переданный change-N при этом не выполняется.</p>
+        <h2 id="handoff-title">Handoff to analysis</h2>
+        <p id="acceptance-rule">Acceptance requires comments from the tech lead (whether the plan is feasible) and the analyst (whether the record is sufficient for analysis) on the latest version, plus one approval from the product owner. Approval applies to a specific revision: after changes to the meaning, it must be obtained again.</p>
+        <p>The analyst records the handoff in a comment on the approved MR: who accepted it, a link to the MR, the full commit hash (SHA), the path to intent.md, and the identifier of the selected plan line (change-N). Each analysis change references its own plan item and this revision; the accepted document is not modified. <a href="i4-accept.html#step-05">Procedure and a sample handoff record</a>.</p>
+        <p><a href="index.html">Analysis course</a> — a standalone training example based on the same calculator inquiry, not a continuation of your branch. In its <a href="p1-zachem.html#step-04">preparation</a> you will draft a separate concept using a short template; the handed-off change-N is not carried out there.</p>
         <ul>
-          <li><a href="i1-effect.html">Шаг 1 · Проблема и эффект</a></li>
-          <li><a href="i2-bounds.html">Шаг 2 · Границы и вопросы</a></li>
-          <li><a href="i3-plan.html">Шаг 3 · План изменений</a></li>
-          <li><a href="i4-accept.html">Шаг 4 · Проверка и одобрение</a></li>
-          <li><a href="index.html">Карта курса анализа</a></li>
+          <li><a href="i1-effect.html">Step 1 · Problem and impact</a></li>
+          <li><a href="i2-bounds.html">Step 2 · Scope and questions</a></li>
+          <li><a href="i3-plan.html">Step 3 · Change plan</a></li>
+          <li><a href="i4-accept.html">Step 4 · Review and approval</a></li>
+          <li><a href="index.html">Analysis course map</a></li>
         </ul>
       </section>
       <section class="route-outcome" aria-labelledby="route-outcome-title">
         <div>
-          <span class="route-kind">Итоговый зачёт</span>
-          <h2 id="route-outcome-title">Намерение принято и готово к передаче в анализ</h2>
-          <p>Шаги 1–4: проблема и эффект, границы и вопросы, план изменений, проверка и одобрение. Курс ведёт до принятой записи; подтверждение эффекта происходит после выпуска, вне курса.</p>
+          <span class="route-kind">Final assessment</span>
+          <h2 id="route-outcome-title">The intent is accepted and ready to be handed off to analysis</h2>
+          <p>Steps 1–4: problem and effect, boundaries and questions, change plan, review and approval. The course takes you up to the accepted record; confirming the effect happens after release, outside the course.</p>
         </div>
         <ol>
-          <li><strong>Запись в Git</strong><span>intent.md по шаблону: разделы заполнены, неизвестное оформлено вопросом с адресатом, источником и сроком.</span></li>
-          <li><strong>Две проверки</strong><span>Линтер структуры видит форму, рецензент — смысл; команда проверки — в <a href="i4-accept.html">шаге 4</a>; комментарии техлида и аналитика закрыты.</span></li>
-          <li><strong>Одобрение и передача</strong><span>Одобрение — по <a href="#acceptance-rule">правилу приёмки</a>; запись передачи называет ревизию и строки плана change-N.</span></li>
+          <li><strong>Record in Git</strong><span>intent.md based on the template: the sections are filled in, and unknowns are written as questions with an addressee, a source, and a deadline.</span></li>
+          <li><strong>Two checks</strong><span>The structure linter checks the form, and the reviewer checks the meaning; the check command is in <a href="i4-accept.html">step 4</a>; the tech lead's and the analyst's comments are resolved.</span></li>
+          <li><strong>Approval and handoff</strong><span>Approval follows <a href="#acceptance-rule">acceptance rule</a>; the handoff record names the revision and the change-N plan lines.</span></li>
         </ol>
       </section>
     </main>

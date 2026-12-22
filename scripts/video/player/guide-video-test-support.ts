@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { GUIDE_VIDEO_DIR, mediaUrl, sha256, type VideoSpec } from './guide-video.ts';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
-import { cp, mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import type { TestContext } from 'node:test';
 import { runInNewContext } from 'node:vm';
 export const mp4 = Buffer.from('fake mp4 bytes');
 
@@ -103,9 +104,28 @@ export const assertMasterPin = (master: object): void => {
   }
 };
 
+/** Remove a throwaway root when its test ends. */
+export const removeAfter = (t: TestContext, root: string): void => {
+  t.after(() => rm(root, { recursive: true, force: true }));
+};
+
+/** The text of a page in the built site. */
+export const readPage = (out: string, file: string): Promise<string> =>
+  readFile(join(out, file), 'utf8');
+
+/** A throwaway repo root with one built guide page that can host a film. */
+export const pageFixture = async (file: string) => {
+  const root = await mkdtemp(join(tmpdir(), 'guide-video-'));
+  const out = join(root, 'out');
+  await mkdir(join(out, 'guides'), { recursive: true });
+  const page = '<html><head></head><body><main id="guide-content"></main></body></html>';
+  await writeFile(join(out, file), page);
+  return { root, out, page };
+};
+
 /** A throwaway repo root with the tracked video files and a built block-0a page. */
 export const fixture = async (withVideo: boolean) => {
-  const root = await mkdtemp(join(tmpdir(), 'guide-video-'));
+  const { root, out, page } = await pageFixture('guides/p2-git.html');
   await copyGuideAssets(root);
   await writeFile(
     join(root, GUIDE_VIDEO_DIR, 'video-manifest.json'),
@@ -117,10 +137,32 @@ export const fixture = async (withVideo: boolean) => {
     }),
   );
   if (withVideo) await writeFile(join(root, GUIDE_VIDEO_DIR, 'block-0a.mp4'), mp4);
-  const out = join(root, 'out');
-  await mkdir(join(out, 'guides'), { recursive: true });
-  const page = '<html><head></head><body><main id="guide-content"></main></body></html>';
-  await writeFile(join(out, 'guides/p2-git.html'), page);
+  return { root, out, page };
+};
+
+/**
+ * A throwaway repo root for a film with its own block folder: the tracked captions, chapters and
+ * poster, a manifest with the fake mp4 and the built page that hosts the film.
+ */
+export const partFilmFixture = async (spec: VideoSpec, file: string, withVideo: boolean) => {
+  const { root, out, page } = await pageFixture(file);
+  await copyGuideAssets(root);
+  const dir = dirname(spec.manifest);
+  const block = basename(dir);
+  await mkdir(join(root, dir), { recursive: true });
+  for (const name of [`${block}.vtt`, `${block}.chapters.json`, `${block}-poster.jpg`])
+    await cp(resolve(dir, name), join(root, dir, name));
+  const video = `${block}-720p.mp4`;
+  await writeFile(
+    join(root, spec.manifest),
+    JSON.stringify({
+      file: video,
+      sha256: sha256(mp4),
+      size: mp4.length,
+      url: mediaUrl(video, sha256(mp4)),
+    }),
+  );
+  if (withVideo) await writeFile(join(root, GUIDE_VIDEO_DIR, video), mp4);
   return { root, out, page };
 };
 

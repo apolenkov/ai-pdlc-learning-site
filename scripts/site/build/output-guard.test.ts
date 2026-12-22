@@ -7,7 +7,8 @@ import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { assertSafeOutputDir, bundleMotion, planLearningSite } from './build-learning-pages.ts';
+import { assertSafeOutputDir, planLearningSite } from './build-learning-pages.ts';
+import { bundleMotion } from './course-pages.ts';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 

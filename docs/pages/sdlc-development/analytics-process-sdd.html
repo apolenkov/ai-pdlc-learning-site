@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Как ускорение генерации кода смещает внимание на спецификацию, проверку и весь путь изменения; SDD связывает цель, границы, условия готовности и подтверждения.">
+  <meta name="description" content="As code generation speeds up, attention shifts to the specification, verification, and the full change lifecycle. SDD connects intent, boundaries, readiness criteria, and evidence.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='seagreen'/%3E%3C/svg%3E">
   <link rel="stylesheet" data-site-nav-styles href="site-nav.css">
-  <title>Обзор SDD и OpenSpec · AI PDLC Learning</title>
+  <title>SDD and OpenSpec Overview · AI PDLC Learning</title>
   <link rel="stylesheet" href="analytics-deck-base.css">
   <link rel="stylesheet" href="analytics-deck-stages.css">
   <link rel="stylesheet" href="analytics-deck-layout.css">
@@ -15,20 +15,20 @@
   <link rel="stylesheet" href="analytics-deck-viewport.css">
 </head>
 <body>
-  <a class="skip-link" href="#content">К содержанию</a>
+  <a class="skip-link" href="#content">Skip to content</a>
 
   <header class="site-frame">
-    <nav class="deck-topbar site-topbar" data-global-nav data-expanded="false" onkeydown="if(event.key==='Escape'&&this.getAttribute('data-expanded')==='true'){this.setAttribute('data-expanded','false');document.documentElement.style.removeProperty('--site-nav-reserve');var more=this.querySelector('.site-nav-more');if(more){more.setAttribute('aria-expanded','false');more.focus()}}" aria-label="Основная навигация PDLC"><div class="site-topbar__identity"><a class="site-home" data-global-home data-home-link data-nav-item="home" href="__COURSE_ROOT__#sdlc" aria-current="location">Карта PDLC</a><a class="site-global-link" data-nav-item="help" href="__COURSE_ROOT__#help">Справка</a><button class="site-nav-more" type="button" aria-expanded="false" onclick="var nav=this.closest('nav');var open=nav.getAttribute('data-expanded')!=='true';nav.setAttribute('data-expanded',open);this.setAttribute('aria-expanded',open);var root=document.documentElement.style;if(open){root.setProperty('--site-nav-reserve',nav.getBoundingClientRect().height+2*(parseFloat(getComputedStyle(nav).top)||0)+'px')}else{root.removeProperty('--site-nav-reserve')}">Ещё</button></div><div class="site-page-actions"><a class="site-catalog-return" data-catalog-return href="__COURSE_ROOT__#sdlc"><span aria-hidden="true">←</span><span>К карте PDLC</span></a>
+    <nav class="deck-topbar site-topbar" data-global-nav data-expanded="false" onkeydown="if(event.key==='Escape'&&this.getAttribute('data-expanded')==='true'){this.setAttribute('data-expanded','false');document.documentElement.style.removeProperty('--site-nav-reserve');var more=this.querySelector('.site-nav-more');if(more){more.setAttribute('aria-expanded','false');more.focus()}}" aria-label="Main PDLC navigation"><div class="site-topbar__identity"><a class="site-home" data-global-home data-home-link data-nav-item="home" href="__COURSE_ROOT__#sdlc" aria-current="location">PDLC Map</a><a class="site-global-link" data-nav-item="help" href="__COURSE_ROOT__#help">Reference</a><button class="site-nav-more" type="button" aria-expanded="false" onclick="var nav=this.closest('nav');var open=nav.getAttribute('data-expanded')!=='true';nav.setAttribute('data-expanded',open);this.setAttribute('aria-expanded',open);var root=document.documentElement.style;if(open){root.setProperty('--site-nav-reserve',nav.getBoundingClientRect().height+2*(parseFloat(getComputedStyle(nav).top)||0)+'px')}else{root.removeProperty('--site-nav-reserve')}">More</button></div><div class="site-page-actions"><a class="site-catalog-return" data-catalog-return href="__COURSE_ROOT__#sdlc"><span aria-hidden="true">←</span><span>Back to the PDLC map</span></a>
 
-      <button class="control-button" id="previous" type="button" aria-label="Назад · Предыдущий слайд" title="Предыдущий слайд">
-        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Назад</span>
+      <button class="control-button" id="previous" type="button" aria-label="Back · Previous slide" title="Previous slide">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span>
       </button>
       <span class="counter" id="counter" aria-live="polite">01 / 07</span>
-      <button class="control-button" id="next" type="button" aria-label="Далее · Следующий слайд" title="Следующий слайд">
-        <span>Далее</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <button class="control-button" id="next" type="button" aria-label="Next · Next slide" title="Next slide">
+        <span>Next</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <button class="control-button control-button--icon" id="overview-toggle" type="button" aria-expanded="false" aria-controls="overview" aria-label="Открыть обзор слайдов" title="Обзор слайдов"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2.2" y="2.2" width="4" height="4" rx=".7" stroke="currentColor" stroke-width="1.3"/><rect x="9.8" y="2.2" width="4" height="4" rx=".7" stroke="currentColor" stroke-width="1.3"/><rect x="2.2" y="9.8" width="4" height="4" rx=".7" stroke="currentColor" stroke-width="1.3"/><rect x="9.8" y="9.8" width="4" height="4" rx=".7" stroke="currentColor" stroke-width="1.3"/></svg><span>Обзор</span></button>
-      <button class="control-button" id="speaker-toggle" type="button" aria-expanded="false" aria-controls="speaker-panel" aria-label="Доклад · Открыть заметки докладчика" title="Заметки докладчика"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6.2h2.2L8 3.8v8.4L5.2 9.8H3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M10.4 6a2.8 2.8 0 0 1 0 4M11.9 4.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Доклад</span></button>
+      <button class="control-button control-button--icon" id="overview-toggle" type="button" aria-expanded="false" aria-controls="overview" aria-label="Open slide overview" title="Slide overview"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2.2" y="2.2" width="4" height="4" rx=".7" stroke="currentColor" stroke-width="1.3"/><rect x="9.8" y="2.2" width="4" height="4" rx=".7" stroke="currentColor" stroke-width="1.3"/><rect x="2.2" y="9.8" width="4" height="4" rx=".7" stroke="currentColor" stroke-width="1.3"/><rect x="9.8" y="9.8" width="4" height="4" rx=".7" stroke="currentColor" stroke-width="1.3"/></svg><span>Overview</span></button>
+      <button class="control-button" id="speaker-toggle" type="button" aria-expanded="false" aria-controls="speaker-panel" aria-label="Talk · Open speaker notes" title="Speaker notes"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6.2h2.2L8 3.8v8.4L5.2 9.8H3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M10.4 6a2.8 2.8 0 0 1 0 4M11.9 4.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Talk</span></button>
     </div></nav>
   </header>
 
@@ -42,29 +42,29 @@
 
   <div class="overview-scrim" id="overview-scrim" aria-hidden="true"></div>
   <aside class="overview" id="overview" role="dialog" aria-modal="true" aria-labelledby="overview-title" aria-hidden="true">
-    <div class="overview-head"><h2 id="overview-title">Обзор</h2><button class="control-button" id="overview-close" type="button">Закрыть</button></div>
+    <div class="overview-head"><h2 id="overview-title">Overview</h2><button class="control-button" id="overview-close" type="button">Close</button></div>
       <div class="overview-grid">
-      <button class="overview-item" type="button" data-jump="1"><span>01</span><strong>Разработка ускорилась. Важен весь путь</strong></button>
-      <button class="overview-item" type="button" data-jump="2"><span>02</span><strong>Разработка, управляемая спецификацией</strong></button>
-      <button class="overview-item" type="button" data-jump="3"><span>03</span><strong>Четыре слоя проверяемого процесса</strong></button>
-      <button class="overview-item" type="button" data-jump="4"><span>04</span><strong>Три уровня зрелости</strong></button>
-      <button class="overview-item" type="button" data-jump="5"><span>05</span><strong>Блоки «С моделью» и одобрение людей</strong></button>
-      <button class="overview-item" type="button" data-jump="6"><span>06</span><strong>Метарепозиторий продукта</strong></button>
-      <button class="overview-item" type="button" data-jump="7"><span>07</span><strong>Внедрение: пример → продукт → портфель</strong></button>
+      <button class="overview-item" type="button" data-jump="1"><span>01</span><strong>Development has sped up. The full lifecycle matters</strong></button>
+      <button class="overview-item" type="button" data-jump="2"><span>02</span><strong>Specification-Driven Development</strong></button>
+      <button class="overview-item" type="button" data-jump="3"><span>03</span><strong>Four layers of a verifiable process</strong></button>
+      <button class="overview-item" type="button" data-jump="4"><span>04</span><strong>Three maturity levels</strong></button>
+      <button class="overview-item" type="button" data-jump="5"><span>05</span><strong>“With a model” sections and human approval</strong></button>
+      <button class="overview-item" type="button" data-jump="6"><span>06</span><strong>Product metarepository</strong></button>
+      <button class="overview-item" type="button" data-jump="7"><span>07</span><strong>Rollout: sample → product → portfolio</strong></button>
     </div>
   </aside>
 
   <div class="speaker-scrim" id="speaker-scrim" aria-hidden="true"></div>
   <div class="speaker-panel" id="speaker-panel" role="dialog" aria-modal="true" aria-labelledby="speaker-title" aria-hidden="true">
     <div class="speaker-head">
-      <div><h2 id="speaker-title">Доклад</h2><p id="speaker-context">Слайд 1 · 35–60 секунд</p></div>
-      <button class="control-button" id="speaker-close" type="button">Закрыть</button>
+      <div><h2 id="speaker-title">Talk</h2><p id="speaker-context">Slide 1 · 35–60 seconds</p></div>
+      <button class="control-button" id="speaker-close" type="button">Close</button>
     </div>
     <div class="speaker-content">
-      <section class="speaker-section" aria-labelledby="speaker-thesis-title"><h3 id="speaker-thesis-title">Главная мысль</h3><p id="speaker-thesis"></p></section>
-      <section class="speaker-section" aria-labelledby="speaker-copy-title"><h3 id="speaker-copy-title">Текст доклада</h3><p id="speaker-copy"></p></section>
-      <section class="speaker-section speaker-section--boundary" aria-labelledby="speaker-boundary-title"><h3 id="speaker-boundary-title">Не утверждаем</h3><p id="speaker-boundary"></p></section>
-      <section class="speaker-section" aria-labelledby="speaker-transition-title"><h3 id="speaker-transition-title">Переход</h3><p id="speaker-transition"></p></section>
+      <section class="speaker-section" aria-labelledby="speaker-thesis-title"><h3 id="speaker-thesis-title">Main point</h3><p id="speaker-thesis"></p></section>
+      <section class="speaker-section" aria-labelledby="speaker-copy-title"><h3 id="speaker-copy-title">Speaker notes</h3><p id="speaker-copy"></p></section>
+      <section class="speaker-section speaker-section--boundary" aria-labelledby="speaker-boundary-title"><h3 id="speaker-boundary-title">We are not claiming</h3><p id="speaker-boundary"></p></section>
+      <section class="speaker-section" aria-labelledby="speaker-transition-title"><h3 id="speaker-transition-title">Transition</h3><p id="speaker-transition"></p></section>
     </div>
   </div>
 

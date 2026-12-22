@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light; /* только светлая тема: см. DESIGN.md */
+  color-scheme: light; /* light theme only: see DESIGN.md */
   /* Shared visual foundation: primitives → semantic roles → frame component.
      Page-specific area colours may vary, but the digest keeps one paper,
      typography, rhythm and fixed navigation contract. */
@@ -92,7 +92,7 @@
   --course-surface-subtle: var(--course-paper-2);
   --course-ink: var(--course-ink-strong);
   --course-muted: var(--course-ink-muted);
-  /* Подпись: свёрнутая светлее, раскрытая — прежняя (CC BY). */
+  /* The caption: lighter when closed, unchanged when open (CC BY). */
   --course-credit-ink: #b0b0b0;
   --course-credit-ink-open: #9a9a9a;
   --course-accent: var(--course-green);

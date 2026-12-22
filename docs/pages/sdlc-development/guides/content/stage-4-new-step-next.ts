@@ -3,19 +3,19 @@ import { courseStepLabel } from './references.ts';
 
 export const steps: LearnerStep[] = [
   {
-    title: 'Дальше — как на\u00a0шаге\u00a05\u00a0«Контекст продукта»',
-    why: 'После архива первого изменения появляется общая база требований с\u00a0историей. Каждый следующий запрос оформляют новым изменением поверх этой базы.',
+    title: 'Next — as in step 5 “Product Context”',
+    why: 'Once the first change is archived, a shared requirements baseline with history appears. Each subsequent request is captured as a new change on top of this baseline.',
     actions: [
-      'Дождитесь реализации, приёмки кода и\u00a0архива первого изменения на этапе разработки. Аналитик сверяет <code>openspec/specs/credit-calculator/spec.md</code> с\u00a0принятым <code>add-monthly-payment</code>.',
-      `Следующие замыслы: 1 — очистка результата при ошибке, 2 — лимит суммы; это новые изменения поверх главной спецификации. Откройте <a href="s4-product.html">шаг\u00a0${courseStepLabel('5')}</a> и\u00a0продолжайте по его правилам.`,
-      'Отличие от шага 5 курса только в\u00a0старте — там базу с\u00a0историей выдал организатор, здесь вы создали её сами.',
+      'Wait for the first change to be implemented, its code accepted, and the change archived in the development stage. The analyst checks <code>openspec/specs/credit-calculator/spec.md</code> with the accepted <code>add-monthly-payment</code>.',
+      `Next intents: 1 — clearing the result on error, 2 — amount limit; these are new changes on top of the main spec. Open <a href="s4-product.html">step ${courseStepLabel('5')}</a> and continue according to its rules.`,
+      'The only difference from course step 5 is the starting point: there, the organizer provided a baseline with history; here, you created it yourself.',
     ],
     links: [],
     result:
-      'Вы переходите к\u00a0обычному циклу шага 5 курса: новый замысел, изменение, независимая проверка и\u00a0одобрение людей.',
+      'You move on to the regular cycle of course step 5: new intent, change, independent review, and human approval.',
     trouble:
-      'Если первое изменение ещё не реализовано или не архивировано, не создавайте главную спецификацию вручную. Согласуйте следующее действие с\u00a0организатором и\u00a0разработчиком; новая база должна отражать принятый и\u00a0проверенный результат.',
+      'If the first change has not been implemented or archived yet, do not create the main spec manually. Agree on the next action with the organizer and the developer; the new baseline must reflect an accepted and verified result.',
     advanced: null,
-    nextUse: { href: 's4-product.html', label: 'Контекст продукта' },
+    nextUse: { href: 's4-product.html', label: 'Product context' },
   },
 ];

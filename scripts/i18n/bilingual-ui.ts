@@ -38,7 +38,6 @@ export const addLanguageSwitch = (
   path: string,
   locale: SiteLocale,
   relativeHome: string,
-  withTranslation = false,
   assetHome = relativeHome,
   choices: readonly (typeof SUPPORTED_LOCALES)[number][] = SUPPORTED_LOCALES,
 ): string => {
@@ -62,11 +61,7 @@ export const addLanguageSwitch = (
           `$1${markup}$2`,
         )
     : withLanguage.replace(/(<header\b[^>]*>)/iu, `$1${markup}`);
-  const runtimeTags =
-    locale === PRIMARY_LOCALE && withTranslation
-      ? `<script src="${assetHome}course-translations/${path.replace(/\.html$/u, '').replaceAll('/', '-')}.js"></script><script src="${assetHome}runtime-translator.js"></script>`
-      : '';
-  const navigationTags = `<link rel="stylesheet" href="${assetHome}language-switch.css">${runtimeTags}<script defer src="${assetHome}language-switch.js"></script>`;
+  const navigationTags = `<link rel="stylesheet" href="${assetHome}language-switch.css"><script defer src="${assetHome}language-switch.js"></script>`;
   const switched = withSwitch.replace(/<head\b[^>]*>/iu, (head) => `${head}${navigationTags}`);
   return addLanguageMetadata(switched, path, locale, choices);
 };

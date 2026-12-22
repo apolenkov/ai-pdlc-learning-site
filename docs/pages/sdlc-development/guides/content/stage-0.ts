@@ -13,14 +13,14 @@ import { steps as levelSteps } from './stage-0-step-level.ts';
 export const stage: LearnerGuide = {
   title: courseNames.guides['0'].title,
   summary:
-    'Проблема: запрос терял смысл по дороге к разработке. Цель — ввести общий процесс: замысел, проверяемые требования и принятая версия в Markdown и Git. Здесь вы увидите, что и почему меняется, роли людей и место анализа, составите замысел (intent.md) и подготовитесь к требованиям. Этот же контекст позволяет работать вместе с ИИ-моделью.',
+    'Problem: a request lost its meaning on the way to development. The goal is a shared process: an Intent, testable requirements and an accepted version in Markdown and Git. Here you will see what changes and why, the roles of people and where analysis fits. You will write an Intent (intent.md) and get ready for requirements. The same context lets you work together with an AI model.',
   output:
-    'Замысел изменения и\u00a0выбранный рабочий уровень анализа: понятны потребность, границы, признаки успеха и передача результата дальше.',
+    'The Intent of the change and the chosen working level of analysis: the need, scope, success measures and handoff of the result are clear.',
   check: [
-    'Можете объяснить цель изменений и\u00a0место анализа в\u00a0полном цикле?',
-    'Ваш замысел соответствует исходному обращению и\u00a0подтверждённым ответам?',
-    'Понятно, какие требования будут получены из замысла и\u00a0кто их принимает?',
-    'Назвали следующий шаг курса и\u00a0файл, с\u00a0которым будете работать?',
+    'Can you explain the goal of the changes and where analysis fits in the full cycle?',
+    'Does your Intent match the original request and the confirmed answers?',
+    'Is it clear which requirements will come from the Intent and who approves them?',
+    'Have you named the next course step and the file you will work with?',
   ],
   next: '0a',
   steps: [
@@ -33,19 +33,19 @@ export const stage: LearnerGuide = {
     ...levelSteps,
   ],
   roles: [
-    'Инициатор — сообщает потребность и\u00a0подтверждает, что смысл записан верно.',
-    'Владелец решения — принимает замысел и ожидаемый результат; в нашем примере это владелец продукта.',
-    'Аналитик — уточняет потребность, пишет проверяемые требования и\u00a0связывает их с\u00a0источниками.',
-    'Техлид — комментирует реализуемость и design.md; одобрение даёт только владелец продукта.',
-    'Архитектор — пишет design.md (ADR) и оставляет комментарий по признакам (данные, интеграции, безопасность, производительность) или при споре.',
-    'Модель — помогает составлять и\u00a0проверять документы; люди отвечают за решения.',
+    'Initiator: states the need and confirms that its meaning is recorded correctly.',
+    'Decision owner: accepts the Intent and the expected outcome. In our example, this is the product owner.',
+    'Analyst: clarifies the need, writes testable requirements, and links them to their sources.',
+    'Tech lead — comments on feasibility and design.md; only the product owner gives approval.',
+    'Architect: writes design.md (ADR) and leaves a comment when a trigger applies (data, integrations, security, performance) or when there is a dispute.',
+    'Model: helps draft and review documents; people own the decisions.',
   ],
-  corporate: 'Материалы курса доступны в\u00a0браузере.',
-  workaround: 'Для чтения схемы достаточно браузера.',
+  corporate: 'The course materials are available in the browser.',
+  workaround: 'A browser is enough to read the diagram.',
   learning: [
-    'Объяснить цель изменения процесса и\u00a0ответственность людей.',
-    'Составить замысел по обращению, отделив ответы от предположений.',
-    'Выбрать рабочий уровень анализа и\u00a0передать его результат дальше.',
+    'Explain the goal of the process change and the responsibilities of people.',
+    'Draft the Intent from the request, separating answers from assumptions.',
+    'Choose a working level of analysis and pass its result on.',
   ],
-  application: `Используйте замысел при уточнении реального запроса: покажите инициатору проблему, ожидаемый результат и\u00a0открытые вопросы. Из принятого замысла в\u00a0шаге\u00a0${courseStepLabel('1')} получите проверяемые требования.`,
+  application: `Use the Intent when clarifying a real request: show the initiator the problem, the expected outcome and the open questions. In step ${courseStepLabel('1')}, turn the accepted Intent into verifiable requirements.`,
 };

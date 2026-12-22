@@ -20,7 +20,7 @@ body:has(.site-topbar) :is(#main-content, #guide-content, #content) {
 }
 
 /* Third navigation level: one compact line under the fixed menu and course
-   strip — «Карта PDLC → раздел → страница». Chrome, not content: quiet muted
+   strip — "PDLC map → section → page". Chrome, not content: quiet muted
    text, underline only on hover. */
 .site-crumbs {
   margin: 0;
@@ -163,8 +163,8 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
   .site-page-actions { width: 100%; justify-content: flex-start; overflow-x: auto; padding-bottom: 2px; }
 }
 
-/* Narrow screens: the frame collapses to one calm row — «Карта PDLC» +
-   «Ещё» (plus the short unified return in the same row). The disclosure
+/* Narrow screens: the frame collapses to one calm row — "PDLC map" +
+   "More" (plus the short unified return in the same row). The disclosure
    is a <button>: natively keyboard-operable, aria-expanded, Escape
    closes via the nav-level handler. Collapsed extras are display:none.
    The open menu never overlays content: both handlers set the reserve to
@@ -191,7 +191,7 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
   /* The deck pins its own heights below 1000px: keep the single row there too. */
   .deck-topbar.site-topbar { height: 64px !important; }
   /* The clip keeps a 6px margin: the focus ring (3px + 2px offset) and the
-     3px hover shadow of «Карта PDLC» and «Ещё» stay whole. */
+     3px hover shadow of "PDLC map" and "More" stay whole. */
   .site-topbar__identity {
     flex: 0 1 auto;
     flex-wrap: nowrap;
@@ -325,7 +325,7 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
 }
 
 @media (max-width: 430px) {
-  /* «Маршрут курса» is longer than the old map label: tighter buttons keep Previous and the counter whole. */
+  /* "Course route" is longer than the old map label: tighter buttons keep Previous and the counter whole. */
   .deck-topbar .site-home,
   .deck-topbar .site-nav-more { padding-inline: 6px; font-size: 12px; }
   .deck-topbar .site-topbar__identity { gap: 4px; }

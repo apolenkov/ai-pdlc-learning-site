@@ -10,32 +10,32 @@ import { steps as publishSteps } from './stage-1-step-publish.ts';
 
 export const stage: LearnerGuide = {
   corporate:
-    'Работайте в\u00a0разрешённой корпоративной системе Git и\u00a0только в\u00a0корпоративных инструментах: Jira, GitLab, VS Code.',
+    'Work in the approved corporate Git system and only with corporate tools: Jira, GitLab, VS Code.',
   workaround:
-    'Если обязательного доступа нет, уточните его у\u00a0организатора обучения. Не переносите материалы в\u00a0неразрешённые сервисы.',
+    'If you lack required access, ask the training organizer. Do not move materials to unapproved services.',
   title: courseNames.guides['1'].title,
   rationale:
-    '<p>Проблема: требования жили в документах Word, на страницах Confluence и во вложениях к задачам. У Confluence есть история и сравнение версий; трудность — связать принятую версию требований с конкретным кодом и тестами и поддерживать эту связь; к ней курс придёт на шагах\u00a05\u00a0«Контекст продукта» и 7\u00a0«Практикум разработки». Цель: начать с одного файла specification.md в своей ветке Git. Markdown — простой текст, который читают и человек, и модель; Git хранит версии и показывает, что изменилось и почему.</p>',
-  summary: `Перед этим: подготовка «${courseNames.guides.metarepo.short}». Вход — замысел 1 из подготовки «Зачем меняем процесс». За один ручной проход вы уточните правило ошибки и\u00a0сценарий, увидите хорошую спецификацию и\u00a0сверите с\u00a0ней свой файл. Сохраните результат для шага\u00a02\u00a0«Проверяем и согласуем».`,
+    '<p>Problem: requirements lived in Word documents, on Confluence pages, and in task attachments. Confluence has history and version comparison; the difficulty is linking the accepted version of the requirements to specific code and tests and keeping that link current; the course gets to this in steps 5 “Product context” and 7 “Development workshop”. Goal: start with a single specification.md file in your own Git branch. Markdown is plain text that both people and models can read; Git stores versions and shows what changed and why.</p>',
+  summary: `Before this: the preparation “${courseNames.guides.metarepo.short}”. Input: Intent 1 from the preparation “Why we change the process”. In one manual pass, you will refine the error rule and scenario, see a good Spec, and compare your file with it. Save the result for step 2 “Review and agree”.`,
   tools: ['Git', 'VS Code', 'Jira'],
   roles: [
-    'Аналитик превращает замысел владельца продукта в\u00a0проверяемые требования по учебному шаблону.',
+    "The analyst turns the product owner's Intent into testable requirements using the training template.",
   ],
   steps: [...inputSteps, ...templateSteps, ...branchSteps, ...ruleSteps, ...publishSteps],
-  output: `Вы увидели хорошую спецификацию и\u00a0привели specification.md к\u00a0учебному образцу: правило ошибки, пять сценариев, открытых вопросов нет. Опубликованная личная ветка — вход шага\u00a0${courseStepLabel('2')}.`,
+  output: `You have seen a good Spec and brought specification.md in line with the training sample: an error rule, five scenarios and no open questions. Your published personal branch is the input to step ${courseStepLabel('2')}.`,
   check: [
-    'Содержательный замысел составлен по источнику; личная задача открыта и\u00a0связана с\u00a0вашей версией требований.',
-    'Работа выполнена в\u00a0своём форке и\u00a0личной ветке шага 1 курса; общая main не изменена.',
-    'Пять разделов, правило ошибки и\u00a0все пять сценариев совпадают с\u00a0учебным образцом; четыре исходных сценария сохранены.',
-    'Решённый вопрос удалён; в\u00a0упражнении открытых вопросов нет.',
-    'Версия сохранена и\u00a0опубликована, Source Control пуст; одна ссылка на ветку сохранена в\u00a0Jira.',
+    'A substantive Intent is drafted from the source; the personal task is open and linked to your version of the requirements.',
+    'The work is done in your fork and your personal branch for course step 1; the shared main is unchanged.',
+    'The five sections, the error rule, and all five scenarios match the reference example; the four original scenarios are preserved.',
+    'The resolved question is removed; the exercise has no open questions.',
+    'The version is saved and published, Source Control is empty, and one link to the branch is saved in Jira.',
   ],
   next: '2',
   learning: [
-    'Записать проверяемое поведение из принятого замысла.',
-    'Связать правило с\u00a0конкретным сценарием.',
-    'Сохранить и\u00a0передать определённую версию требований.',
+    'Write down testable behavior from the accepted Intent.',
+    'Link the rule to a specific scenario.',
+    'Save and share a specific version of the requirements.',
   ],
   application:
-    'Можно постоянно вести требования в\u00a0Git без модели. Передавайте коллегам ссылку на определённую версию и\u00a0сценарии. Шаг\u00a02 курса добавляет проверку черновика и\u00a0согласование правок.',
+    'You can keep requirements in Git on an ongoing basis without a model. Share a link to a specific version and its scenarios with colleagues. Course step 2 adds draft review and approval of edits.',
 };

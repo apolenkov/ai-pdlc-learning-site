@@ -2,7 +2,6 @@
 // document flow under the fixed menu and course strip.
 import { GROUP_WORDS, routeLabel, type RouteStep } from './model.ts';
 import { STEPS, STEPS_INTENT } from './strip.ts';
-import { englishRoute, routeStepLabel, routeText } from './locale.ts';
 
 const esc = (text: string): string =>
   text
@@ -28,23 +27,17 @@ export const crumbItems = (input: CrumbInput): Crumb[] => {
   const items: Crumb[] = [input.home];
   if (input.step && input.stepCourse) {
     items.push(input.stepCourse, {
-      label: englishRoute()
-        ? routeStepLabel(input.step)
-        : `Шаг\u00a0${input.step.number}\u00a0· ${input.step.title}`,
+      label: `Step ${input.step.number} · ${input.step.title}`,
     });
   } else if (input.step) {
-    items.push({ label: routeText('Курс анализа'), href: 'index.html' });
+    items.push({ label: 'Analysis course', href: 'index.html' });
     items.push({
       label: input.step.number
-        ? englishRoute()
-          ? `${routeText(GROUP_WORDS[input.step.group])} · ${routeStepLabel(input.step)}`
-          : `${GROUP_WORDS[input.step.group]}\u00a0· ${routeLabel(input.step)}`
-        : englishRoute()
-          ? routeStepLabel(input.step)
-          : routeLabel(input.step),
+        ? `${GROUP_WORDS[input.step.group]}\u00a0· ${routeLabel(input.step)}`
+        : routeLabel(input.step),
     });
   } else if (input.onMap) {
-    items.push({ label: input.mapCourse || routeText('Курс анализа') });
+    items.push({ label: input.mapCourse || 'Analysis course' });
   } else {
     if (input.section && input.section.href !== input.home.href) items.push(input.section);
     if (input.page) items.push({ label: input.page });
@@ -54,7 +47,7 @@ export const crumbItems = (input: CrumbInput): Crumb[] => {
 
 export const renderCrumbs = (items: Crumb[], linkedHome = true): string => {
   const last = items.length - 1;
-  return `<nav class="site-crumbs" aria-label="${routeText('Путь по сайту')}"><ol>${items
+  return `<nav class="site-crumbs" aria-label="Breadcrumbs"><ol>${items
     .map((item, index) =>
       index === last
         ? `<li aria-current="page">${esc(item.label)}</li>`
@@ -92,10 +85,7 @@ const placeOfStep = ({
 
 /** The crumb line of a lesson page; the build puts it into the HTML. */
 export const renderLessonCrumbs = (place: LessonPlace, home: Crumb, linkedHome: boolean): string =>
-  renderCrumbs(
-    crumbItems({ home: { ...home, label: routeText(home.label) }, ...placeOfStep(place) }),
-    linkedHome,
-  );
+  renderCrumbs(crumbItems({ home, ...placeOfStep(place) }), linkedHome);
 
 /** What the page tells the crumb line: its menu home, route step, map and section. */
 const pageCrumbInput = (doc: Document, nav: HTMLElement, home: HTMLAnchorElement): CrumbInput => {
@@ -105,7 +95,7 @@ const pageCrumbInput = (doc: Document, nav: HTMLElement, home: HTMLAnchorElement
   const course = doc.body.dataset['course'];
   return {
     home: {
-      label: routeText(home.textContent?.trim() || 'Карта PDLC'),
+      label: home.textContent?.trim() || 'PDLC Map',
       href: home.getAttribute('href') ?? '',
     },
     ...placeOfStep({ stage: doc.body.dataset['stage'], course, title: doc.title }),
@@ -114,11 +104,11 @@ const pageCrumbInput = (doc: Document, nav: HTMLElement, home: HTMLAnchorElement
     mapCourse: (course && titleHead(doc.title)) || undefined,
     section: section
       ? {
-          label: routeText(section.textContent?.trim() || ''),
+          label: section.textContent?.trim() || '',
           href: section.getAttribute('href') ?? '',
         }
       : undefined,
-    page: routeText(titleHead(doc.title) || doc.querySelector('h1')?.textContent?.trim() || ''),
+    page: titleHead(doc.title) || doc.querySelector('h1')?.textContent?.trim() || '',
   };
 };
 

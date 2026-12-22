@@ -37,11 +37,7 @@ export const addSocialPreview = (html: string): string => {
     ['property', 'og:image:type', 'image/png'],
     ['property', 'og:image:width', String(OG_IMAGE_WIDTH)],
     ['property', 'og:image:height', String(OG_IMAGE_HEIGHT)],
-    [
-      'property',
-      'og:image:alt',
-      'Карта PDLC: один маршрут из семи этапов от намерения до результата',
-    ],
+    ['property', 'og:image:alt', 'PDLC map: one path through seven stages, from intent to outcome'],
     ['name', 'twitter:card', 'summary_large_image'],
   ]
     .map(

@@ -48,9 +48,8 @@ const makeFormatters = (locale: string) => {
   }
 
   const fields = [principalField, rateField, monthsField] as const;
-  const isEnglish = document.documentElement?.lang === 'en';
   const { money, number, rateNumber, tinyRateNumber } = makeFormatters(
-    isEnglish ? 'en-US' : 'ru-RU',
+    document.documentElement?.lang === 'en' ? 'en-US' : 'ru-RU',
   );
 
   const clearErrors = (): void => {
@@ -60,7 +59,7 @@ const makeFormatters = (locale: string) => {
   const fail = (field: HTMLInputElement): void => {
     clearErrors();
     field.setAttribute('aria-invalid', 'true');
-    error.textContent = isEnglish ? 'Check the values you entered' : 'Проверьте введённые значения';
+    error.textContent = 'Check the values you entered';
     field.focus();
   };
 
@@ -101,14 +100,10 @@ const makeFormatters = (locale: string) => {
     output.removeAttribute('data-state');
     context.textContent =
       annualRate === 0
-        ? isEnglish
-          ? 'The amount is divided by the number of months with no interest.'
-          : 'Сумма делится на количество месяцев без начисления процентов.'
-        : isEnglish
-          ? 'Calculated using the fixed-payment annuity formula.'
-          : 'Расчёт по аннуитетной формуле с постоянным платежом.';
+        ? 'The amount is divided by the number of months with no interest.'
+        : 'Calculated using the fixed-payment annuity formula.';
     summaryPrincipal.textContent = money.format(principal);
     summaryRate.textContent = `${(annualRate > 0 && annualRate < 0.000001 ? tinyRateNumber : rateNumber).format(annualRate)}%`;
-    summaryMonths.textContent = number.format(months) + (isEnglish ? ' months' : ' мес.');
+    summaryMonths.textContent = `${number.format(months)} months`;
   });
 })();

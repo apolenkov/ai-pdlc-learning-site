@@ -2,53 +2,53 @@ import type { ReferenceGlossaryGroup } from '../types.ts';
 
 export const aiFoundations: ReferenceGlossaryGroup = {
   key: 'ai-foundations',
-  label: 'Основы ИИ',
-  description: 'Модели, запросы и базовые способы взаимодействия.',
+  label: 'AI foundations',
+  description: 'Models, prompts, and basic interaction patterns.',
   entries: [
     {
-      term: 'ИИ',
+      term: 'AI',
       definition:
-        'Искусственный интеллект. Здесь: инструменты, которые помогают готовить и проверять результат.',
+        'Artificial intelligence. In this course, tools that help prepare and check work.',
     },
     {
       term: 'LLM',
       definition:
-        'Большая языковая модель: система, которая понимает и создаёт текст, например, помогает структурировать требования или выполнить предварительную проверку.',
+        'Large language model: a system that understands and generates text. It can, for example, help structure requirements or perform an initial review.',
     },
     {
       term: 'ChatGPT',
-      definition: 'Пользовательский сервис для работы с языковыми моделями в диалоговом формате.',
+      definition: 'A user-facing service for working with language models through conversation.',
     },
     {
       term: 'On-prem',
       definition:
-        'Размещение модели и инфраструктуры внутри собственного защищённого контура организации.',
+        "Deploying the model and infrastructure within an organization's own protected environment.",
     },
     {
-      term: 'Облачная модель',
+      term: 'Cloud model',
       definition:
-        'Модель, доступная как внешний облачный сервис через интернет или корпоративный шлюз.',
+        'A model available as an external cloud service over the internet or through an enterprise gateway.',
     },
     {
       term: 'Prompt',
-      definition: 'Инструкция или запрос, который пользователь передаёт модели.',
+      definition: 'An instruction or request that a user gives to a model.',
     },
     {
       term: 'Prompt template',
-      definition: 'Согласованный шаблон запроса к модели для повторяемого результата.',
+      definition: 'An agreed prompt template for producing repeatable results.',
     },
     {
-      term: 'Поиск по корпоративным знаниям (RAG)',
+      term: 'Retrieval-augmented generation (RAG)',
       definition:
-        'Подход, при котором модель формирует ответ с опорой на выбранные внутренние документы и репозитории.',
+        'An approach in which a model grounds its answer in selected internal documents and repositories.',
     },
     {
-      term: 'Навык',
-      definition: 'Готовая инструкция для модели.',
+      term: 'Skill',
+      definition: 'A prepared instruction for a model.',
     },
     {
       term: 'Kilo Code',
-      definition: 'Расширение VS Code для работы с моделью.',
+      definition: 'A VS Code extension for working with a model.',
     },
   ],
 };

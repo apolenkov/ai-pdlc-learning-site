@@ -2,36 +2,36 @@ import type { StageMap } from './types.ts';
 
 export const stage = {
   number: '06',
-  title: 'Выпуск',
+  title: 'Release',
   evidence:
-    'Версия и проверенный коммит в журнале выпуска, результат проверок в CI и подтверждение работы после выпуска.',
+    'The release record contains a version and verified commit, CI check results, and confirmation that the release works.',
   levels: [
     {
-      title: 'Выпуск воспроизводим',
+      title: 'The release is reproducible',
       practice:
-        'Для выпуска указаны версия, проверенный коммит и целевая среда. Команда может связать опубликованный результат с изменением в репозитории.',
-      ai: 'Модель собирает черновик записи выпуска по коммитам и данным CI, отмечает отсутствующие версии и ссылки.',
+        'Record the version, verified commit, and target environment for each release. The team can link the published result to a repository change.',
+      ai: 'A model drafts a release record from commits and CI data and identifies missing versions and links.',
       check:
-        'По записи можно однозначно определить версию, коммит и среду. Ответственный человек сверил ссылки с CI и фактическим выпуском.',
-      next: 'Добавьте проверку результата в целевой среде и зафиксируйте, кто её выполнил.',
+        'The record identifies the version, commit, and environment unambiguously. A responsible person checks the links against CI and the actual release.',
+      next: 'Check the result in the target environment and record who performed the check.',
     },
     {
-      title: 'Результат проверен после выпуска',
+      title: 'The result is checked after release',
       practice:
-        'После выпуска команда проверяет критичные пользовательские сценарии в целевой среде и фиксирует успешный результат или обнаруженное отклонение.',
-      ai: 'Модель сопоставляет перечень сценариев с результатами проверок и подготавливает список непроверенных пунктов и замечаний.',
+        'After release, the team checks critical user scenarios in the target environment and records success or any detected deviation.',
+      ai: 'A model compares the scenario list with check results and prepares a list of unchecked items and findings.',
       check:
-        'Для каждого критичного сценария есть результат, версия и ссылка на проверку. Человек подтвердил выпуск либо записал, что требует исправления.',
-      next: 'Свяжите отклонения с решением продолжить выпуск или остановиться и вернуться к предыдущей версии.',
+        'Each critical scenario has a result, version, and link to its check. A person confirms the release or records what needs fixing.',
+      next: 'Link deviations to the decision to continue the release or stop and go back to the previous version.',
     },
     {
-      title: 'Решение о выпуске прослеживается',
+      title: 'The release decision is traceable',
       practice:
-        'Команда записывает решение продолжить выпуск или остановить его и вернуться к предыдущей версии, указывая наблюдаемые причины и ответственного.',
-      ai: 'Модель сводит результаты CI и проверок после выпуска, выделяет изменения по сравнению с ожидаемым поведением и предлагает варианты следующего шага.',
+        'The team records the decision to continue the release or stop it and go back to the previous version, stating the observed reasons and the person responsible.',
+      ai: 'A model summarizes CI and post-release check results, highlights deviations from expected behavior, and suggests next steps.',
       check:
-        'В записи решения есть версия, фактические сигналы, выбранное действие и его владелец. Решение и возврат версии, если он потребовался, подтвердил человек.',
-      next: 'Используйте наблюдения после выпуска для проверки эффекта изменения на этапе «Наблюдение».',
+        'The decision record names the version, observed signals, chosen action, and its owner. A person confirms the decision and any rollback.',
+      next: 'Use post-release observations to check the effect of the change during the Observation stage.',
     },
   ],
 } satisfies StageMap;

@@ -2,10 +2,6 @@ import { renderLesson } from '../../docs/pages/sdlc-development/guides/renderer/
 import { isGuideId } from '../../docs/pages/sdlc-development/guides/renderer/common.ts';
 import { decodeHtmlEntities } from '../../docs/pages/sdlc-development/i18n/core.ts';
 import { renderLessonCrumbs } from '../../docs/pages/sdlc-development/route-strip/crumbs.ts';
-import {
-  withRouteLanguage,
-  type RouteTextLocale,
-} from '../../docs/pages/sdlc-development/route-strip/locale.ts';
 import { ROUTE_RESERVE_SCRIPT } from '../../docs/pages/sdlc-development/route-strip/reserve.ts';
 import { renderLessonStrip } from '../../docs/pages/sdlc-development/route-strip/strip.ts';
 import type { GuideId } from '../learner-guide-types.ts';
@@ -68,40 +64,27 @@ export const lessonRouteBlock = (html: string): string => ROUTE_BLOCK.exec(html)
 
 const SITE_NAV = /<nav\b[^>]*data-global-nav[\s\S]*?<\/nav>/u;
 
-const renderRoute = (
-  html: string,
-  stage: string,
-  locale: RouteTextLocale,
-  dictionary: Readonly<Record<string, string>>,
-): string => {
+const renderRoute = (html: string, stage: string): string => {
   const nav = SITE_NAV.exec(html)?.[0] ?? '';
   const home = /<a\b[^>]*data-global-home[^>]*\bhref="([^"]*)"[^>]*>([^<]*)<\/a>/u.exec(nav);
   if (!home) throw new Error(`Lesson ${stage} has no home link in its menu`);
   const course = bodyData(html, 'course');
   const title = decodeHtmlEntities(/<title>([^<]*)<\/title>/u.exec(html)?.[1] ?? '');
-  return withRouteLanguage(
-    { locale, dictionary },
-    () =>
-      renderLessonCrumbs(
-        { stage, course, title },
-        { label: decodeHtmlEntities(home[2]!).trim(), href: home[1]! },
-        // The menu of a lesson either leads back to the catalog or its crumb line does.
-        !nav.includes('data-catalog-return'),
-      ) +
-      renderLessonStrip(stage, course) +
-      `<script>${ROUTE_RESERVE_SCRIPT}</script>`,
+  return (
+    renderLessonCrumbs(
+      { stage, course, title },
+      { label: decodeHtmlEntities(home[2]!).trim(), href: home[1]! },
+      // The menu of a lesson either leads back to the catalog or its crumb line does.
+      !nav.includes('data-catalog-return'),
+    ) +
+    renderLessonStrip(stage, course) +
+    `<script>${ROUTE_RESERVE_SCRIPT}</script>`
   );
 };
 
-/** Put the crumbs and the route strip under the menu of a lesson page in the given language, over the ones it has. */
-export const placeLessonRoute = (
-  html: string,
-  locale: RouteTextLocale = 'ru',
-  dictionary: Readonly<Record<string, string>> = {},
-): string => {
+/** Put the crumbs and the route strip under the menu of a lesson page, over the ones it has. */
+export const placeLessonRoute = (html: string): string => {
   const stage = lessonIdOf(html);
   if (!stage) return html;
-  return html
-    .replace(ROUTE_BLOCK, '')
-    .replace(SITE_NAV, (nav) => nav + renderRoute(html, stage, locale, dictionary));
+  return html.replace(ROUTE_BLOCK, '').replace(SITE_NAV, (nav) => nav + renderRoute(html, stage));
 };

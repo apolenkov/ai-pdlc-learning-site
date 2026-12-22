@@ -42,8 +42,8 @@ export const addTerminalCopyButtons = (html: string): string =>
   html.replace(/<pre\b([^>]*)>([\s\S]*?)<\/pre>/gu, (block, attributes: string, body: string) => {
     if (!isTerminalBlock(attributes, body)) return block;
     // The caption repeated the command below, so only the screen-reader name stays (owner, A).
-    const label = escapeAttribute(`Скопировать: ${contextLabel(body) || 'текст команды'}`);
-    return `<div class="terminal-copy"><div class="example-toolbar"><strong></strong><button type="button" class="copy-example" aria-label="${label}">Скопировать</button></div><pre${attributes} tabindex="0">${body}</pre><span class="copy-status" role="status" aria-live="polite"></span></div>`;
+    const label = escapeAttribute(`Copy: ${contextLabel(body) || 'command text'}`);
+    return `<div class="terminal-copy"><div class="example-toolbar"><strong></strong><button type="button" class="copy-example" aria-label="${label}">Copy</button></div><pre${attributes} tabindex="0">${body}</pre><span class="copy-status" role="status" aria-live="polite"></span></div>`;
   });
 
 /**
@@ -51,7 +51,7 @@ export const addTerminalCopyButtons = (html: string): string =>
  * block.
  */
 const COPIED_MS = 2000;
-const COPIED_LABEL = 'Скопировано ✓';
+const COPIED_LABEL = 'Copied ✓';
 
 const showCopied = (button: HTMLButtonElement): void => {
   const idle = button.dataset['idleLabel'] ?? button.textContent ?? '';
@@ -72,11 +72,11 @@ const copyExample = async (button: HTMLButtonElement): Promise<void> => {
   try {
     await navigator.clipboard.writeText(code.textContent ?? '');
     status.removeAttribute('data-copy-state');
-    status.textContent = 'Скопировано';
+    status.textContent = 'Copied';
     showCopied(button);
   } catch {
     status.setAttribute('data-copy-state', 'error');
-    status.textContent = 'Не удалось скопировать. Выделите текст блока и скопируйте вручную.';
+    status.textContent = 'Copying failed. Select the block text and copy it manually.';
   }
 };
 
