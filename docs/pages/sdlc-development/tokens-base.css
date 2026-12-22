@@ -1,10 +1,10 @@
 /* The cascade order of the whole site. A later layer wins over an earlier one whatever the selectors
    are, so the place of a rule comes from this list and not from file names or link order.
 
-   A few short sets of declarations repeat on purpose: text hidden from the eye only, a two-column grid, a link in
-   a row 44px tall, a wide table that scrolls. Each copy sits in the layer of its own component or in its own width
-   range. One shared rule would have a single place in this list, and another rule would win over it on some page.
-   Copies inside one layer and one width range are joined. */
+   A few short sets of declarations repeat on purpose, for example text hidden from the eye only, a two-column grid,
+   a link in a row 44px tall, a wide table that scrolls. Each copy sits in the layer of its own component or in its
+   own width range. One shared rule would have a single place in this list, and another rule would win over it on
+   some page. Copies inside one layer and one width range are joined. */
 @layer
   tokens,
   base,
@@ -39,7 +39,8 @@
   overrides;
 
 @layer tokens {
-/* Raw colour values of the site live here and nowhere else: every other stylesheet takes them through var().
+/* Raw colour values of the site live here and nowhere else in the stylesheets: every other file takes them through
+   var(). Colours drawn inside an inline SVG stay with the drawing.
    Pages keep their own role names (--color-*, --catalog-*, --resource-*) as aliases of these values. */
 :root {
   /* Shared visual foundation: primitives → semantic roles → frame component.
