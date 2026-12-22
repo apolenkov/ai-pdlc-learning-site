@@ -149,5 +149,6 @@
   "Information security": "Информационная безопасность",
   "Data classes, permissions, network boundaries, tools, and high-risk actions.": "Классы данных, права, границы сети, инструменты и действия повышенного риска.",
   "Policies, access matrix, and audit.": "Политики, матрица прав и аудит.",
-  "Approve or reject risky scenarios.": "Одобрение/отклонение рисковых сценариев."
+  "Approve or reject risky scenarios.": "Одобрение/отклонение рисковых сценариев.",
+  "Scroll the table sideways to see all columns.": "Прокрутите таблицу вбок, чтобы увидеть все столбцы."
 }

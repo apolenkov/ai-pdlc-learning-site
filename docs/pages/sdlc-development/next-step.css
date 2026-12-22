@@ -1,41 +1,46 @@
 @layer next-step {
-/* Page-end next-step navigation shared with the lesson footer block. */
-.footer-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 16px;
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line, var(--course-line, var(--course-map-line)));
-}
-.footer-nav a {
-  display: inline-flex;
-  min-height: 44px;
-  max-width: 100%;
-  align-items: center;
-  font-weight: 800;
-  overflow-wrap: anywhere;
-  text-align: start;
-}
-.footer-nav > a:last-child {
-  text-align: end;
-}
-main.grid > .footer-nav {
-  grid-column: 1 / -1;
-}
-@media (max-width: 760px) {
   .footer-nav {
-    flex-direction: column;
-    gap: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--course-space-3) var(--course-space-6);
+    margin-block-start: var(--course-space-6);
+    padding-block-start: var(--course-space-4);
+    border-block-start: 1px solid var(--course-line);
   }
-  .footer-nav > a:last-child {
-    text-align: start;
+
+  .footer-nav > * {
+    max-width: 100%;
+  }
+
+  main.grid > .footer-nav {
+    grid-column: 1 / -1;
+  }
+
+  @media (width < 760px) {
+    .footer-nav {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .footer-nav > :last-child {
+      text-align: start;
+    }
+  }
+
+  @media print {
+    .footer-nav {
+      display: none !important;
+    }
   }
 }
-@media print {
-  .footer-nav {
-    display: none !important;
+
+@layer overrides {
+  @media (width < 480px) {
+    :root:root body .footer-nav .btn {
+      display: inline-flex;
+      min-height: 44px;
+    }
   }
-}
 }

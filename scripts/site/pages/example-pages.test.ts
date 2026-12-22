@@ -31,7 +31,7 @@ await test('an example page is UTF-8 HTML with a download link and Markdown link
   assert.match(html, /href="https:\/\/example\.com\/a\.md"/u);
   assert.match(
     html,
-    /<a class="meta-download" href="a\.md" download aria-label="Скачать \.md \(a\.md\)"/u,
+    /<a class="btn btn--secondary btn--s meta-download" href="a\.md" download aria-label="Скачать \.md \(a\.md\)"/u,
   );
   // The download names itself on screen, and the line under the title is the page's own caption.
   assert.match(html, /<\/svg>Скачать \.md<\/a>/u);

@@ -49,14 +49,17 @@ await test('preparation guide four ships from Markdown with adjacent steps and t
   const guide = page('ru/guides/p4-metarepository.html');
   assert.match(guide, /<body data-stage="metarepo">/u);
   const hero = guide.match(/<header class="hero">([^]*?)<\/header>/u)![1]!;
-  const start = hero.match(/<a class="hero-start" href="#([^"]+)">Начать ↓<\/a>/u)![1]!;
+  const start = hero.match(
+    /<a class="btn btn--primary hero-start" href="#([^"]+)">Начать ↓<\/a>/u,
+  )?.[1];
+  assert.ok(start, 'the hero start link is present');
   assert.equal(start, 'find-product');
   assert.ok(guide.includes(`<h2 id="${start}">`));
   assert.match(hero, /class="proof"><span>Наблюдаемый результат<\/span><strong>[^<]+<\/strong>/u);
   assert.doesNotMatch(hero, /meta-tools| download|window\.print/u);
   assert.match(
     guide,
-    /class="terminal-copy">[^]*?class="copy-example">Скопировать<\/button>[^]*?<pre tabindex="0"><code/u,
+    /class="terminal-copy">[^]*?class="btn btn--link btn--s copy-example">Скопировать<\/button>[^]*?<pre tabindex="0"><code/u,
   );
   for (const [locale, note, description] of [
     ['ru', 'Поправка к ролику.', 'Кадр настройки навыков снят на прежней версии OpenSpec.'],
@@ -76,7 +79,7 @@ await test('preparation guide four ships from Markdown with adjacent steps and t
     assert.ok(correction?.[2]?.trim().startsWith(description), locale);
     assert.match(
       correction?.[3] ?? '',
-      /class="copy-example"[^]*?<code[^>]*>openspec init --tools claude,codex --scope project\n/u,
+      /class="btn btn--link btn--s copy-example"[^]*?<code[^>]*>openspec init --tools claude,codex --scope project\n/u,
     );
   }
   assert.match(guide, /rel="prev" href="p3-sdd.html"/u);

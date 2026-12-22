@@ -1,19 +1,22 @@
         <article id="step-resources" class="resource-card resource-card--corporate">
           <header><h3 id="step-needs-title">Requirements by course step</h3></header>
           <div class="reference-table-wrap">
-            <table class="reference-table" aria-labelledby="step-needs-title">
-              <thead><tr><th scope="col" style="position: static">Step</th><th scope="col" style="position: static">Requirements</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">1. Requirements in Git</th><td data-label="Requirements"><a href="#jira">Jira</a> and <a href="#git">GitLab</a>: account and access; <a href="#tools">Git and VS Code</a>; for “With a model” sections — <a href="#kilo-vscode">Kilo Code</a>.</td></tr>
-                <tr><th scope="row">2. Review and agree on requirements</th><td data-label="Requirements">Same setup as Step 1. Continue in the same working copy.</td></tr>
-                <tr><th scope="row">3. Change with OpenSpec</th><td data-label="Requirements">Same setup as Step 1, plus <a href="#tools">Node.js 26 LTS (OpenSpec minimum: 22.20.0) and the OpenSpec CLI</a>.</td></tr>
-                <tr><th scope="row">4. Product team</th><td data-label="Requirements">Browser only. Git and the OpenSpec CLI are not needed for this step.</td></tr>
-                <tr><th scope="row">5. Product context</th><td data-label="Requirements">Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), npm, and the OpenSpec CLI; VS Code with Kilo Code and an approved model; permission to create a task in your team project and link it to the course epic.</td></tr>
-                <tr><th scope="row">6a. Starting requirements for a new product</th><td data-label="Requirements">An empty repository provided by the organizer; Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), the OpenSpec CLI, and VS Code with Kilo Code and a model.</td></tr>
-                <tr><th scope="row">6b. Documenting an existing product</th><td data-label="Requirements">A legacy baseline provided by the organizer; Git for your copy, Word, a text export from Confluence, and VS Code with Kilo Code and a model.</td></tr>
-                <tr><th scope="row">7. Development workshop</th><td data-label="Requirements">The accepted Step 5 baseline and two folders, a requirements fork and a code copy. Git, the OpenSpec CLI, and VS Code with Kilo Code and a model are required.</td></tr>
-              </tbody>
-            </table>
+            <p class="reference-table-hint">Scroll the table sideways to see all columns.</p>
+            <div class="reference-table-scroll" role="region" aria-labelledby="step-needs-title" tabindex="0">
+              <table class="reference-table" aria-labelledby="step-needs-title">
+                <thead><tr><th scope="col" style="position: static">Step</th><th scope="col" style="position: static">Requirements</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">1. Requirements in Git</th><td data-label="Requirements"><a href="#jira">Jira</a> and <a href="#git">GitLab</a>: account and access; <a href="#tools">Git and VS Code</a>; for “With a model” sections — <a href="#kilo-vscode">Kilo Code</a>.</td></tr>
+                  <tr><th scope="row">2. Review and agree on requirements</th><td data-label="Requirements">Same setup as Step 1. Continue in the same working copy.</td></tr>
+                  <tr><th scope="row">3. Change with OpenSpec</th><td data-label="Requirements">Same setup as Step 1, plus <a href="#tools">Node.js 26 LTS (OpenSpec minimum: 22.20.0) and the OpenSpec CLI</a>.</td></tr>
+                  <tr><th scope="row">4. Product team</th><td data-label="Requirements">Browser only. Git and the OpenSpec CLI are not needed for this step.</td></tr>
+                  <tr><th scope="row">5. Product context</th><td data-label="Requirements">Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), npm, and the OpenSpec CLI; VS Code with Kilo Code and an approved model; permission to create a task in your team project and link it to the course epic.</td></tr>
+                  <tr><th scope="row">6a. Starting requirements for a new product</th><td data-label="Requirements">An empty repository provided by the organizer; Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), the OpenSpec CLI, and VS Code with Kilo Code and a model.</td></tr>
+                  <tr><th scope="row">6b. Documenting an existing product</th><td data-label="Requirements">A legacy baseline provided by the organizer; Git for your copy, Word, a text export from Confluence, and VS Code with Kilo Code and a model.</td></tr>
+                  <tr><th scope="row">7. Development workshop</th><td data-label="Requirements">The accepted Step 5 baseline and two folders, a requirements fork and a code copy. Git, the OpenSpec CLI, and VS Code with Kilo Code and a model are required.</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </article>
         <article id="jira" class="resource-card resource-card--corporate">
@@ -60,7 +63,7 @@
           <section class="resource-card__request" aria-labelledby="ai-access-request-title">
             <h4 id="ai-access-request-title">Request text for the model administrator</h4>
             <p>In your request for access to the company LLM, state the course purpose and project. Add your company username and the assigned course task.</p>
-            <button class="copy-request" type="button" data-copy="#ai-access-request-template">Copy request text</button>
+            <button class="btn btn--link btn--s copy-request" type="button" data-copy="#ai-access-request-template">Copy request text</button>
             <span class="copy-status" role="status" aria-live="polite"></span>
             <pre id="ai-access-request-template" class="resource-request-template" tabindex="0" data-i18n-pre="template">Corporate LLM access request
 

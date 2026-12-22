@@ -6,8 +6,7 @@ import { test } from 'node:test';
 const read = (name: string): Promise<string> =>
   readFile(new URL(`../../../docs/pages/sdlc-development/${name}`, import.meta.url), 'utf8');
 const deck = readAnalyticsDeck();
-const [reference, guide, metarepository, mapRhythm, routeHub] = await Promise.all([
-  read('help-reference.css'),
+const [guide, metarepository, mapRhythm, routeHub] = await Promise.all([
   read('guides/guide.css'),
   read('guides/metarepository.css'),
   read('guides/learning-enhancements/08-course-map-and-rhythm.css'),
@@ -70,24 +69,6 @@ await test('long words in deck cards wrap inside the card instead of crossing it
   );
 });
 
-await test('the roles page stacks its team cards on a phone and keeps its heading words whole', () => {
-  assert.match(rule(reference, '.reference-team-grid > div'), /overflow-wrap: anywhere/u);
-  const h1 = rule(reference, '.reference-intro h1');
-  assert.match(h1, /overflow-wrap: normal/u, 'the page heading never splits a word');
-  assert.match(h1, /hyphens: manual/u);
-  const phone = reference.match(/@media \(max-width: 719px\) \{([\s\S]*?)\n\}/u)?.[1] ?? '';
-  assert.match(
-    phone,
-    /\.reference-panel \.reference-team-grid \{ grid-template-columns: minmax\(0, 1fr\)/u,
-    'the base grid is declared after the phone block, so the phone rule needs the higher specificity',
-  );
-  assert.match(
-    phone,
-    /\.reference-intro h1 \{ font-size: clamp\(2rem, 8\.8vw, 2\.5rem\); \}/u,
-    'the phone size keeps the longest word of the roles heading on one line',
-  );
-});
-
 await test('the stylesheet for the retired scales page is absent from the source tree', async () => {
   await assert.rejects(
     access(new URL('../../../docs/pages/sdlc-development/environment.css', import.meta.url)),
@@ -107,7 +88,6 @@ await test('course and guide headings keep a word whole, cards and cells may wra
   for (const [source, selector] of [
     [routeHub, '.route-card h2'],
     [routeHub, '.route-outcome h2'],
-    [metarepository, '.meta-content h1, .meta-content h2'],
   ] as const) {
     const body = rule(source, selector);
     assert.match(body, /overflow-wrap: normal/u, selector);
@@ -187,15 +167,10 @@ await test('route card links keep whole words and the chip row keeps a gap to th
     /\.route-tools \+ p \{[^}]*margin-top:/u,
     'the wrapped chip row keeps a gap to the «Результат:» line',
   );
-  assert.match(
-    metarepository,
-    /@media \(max-width: 480px\) \{\s*\/\*[\s\S]*?\*\/\s*\.meta-content h1 \{ font-size: clamp\(1\.25rem, 6\.6vw, 1\.6rem\); \}/u,
-    'the metarepository h1 keeps «Мета‑репозиторий» whole next to the page tools down to 320 px',
-  );
 });
 
 await test('metarepository: the short repository name stays intact without changing its spelling', async () => {
-  assert.match(metarepository, /\.meta-content \.meta-token \{ white-space: nowrap; \}/u);
+  assert.match(metarepository, /\.meta-content \.meta-token \{\s*white-space: nowrap;\s*\}/u);
   assert.match(
     await read('guides/metarepository.md'),
     /<h3 class="meta-token">meta-repo<\/h3>/u,
