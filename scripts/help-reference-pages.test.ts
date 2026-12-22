@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import puppeteer from 'puppeteer-core';
 import { buildLearningSite } from './build-learning-pages.ts';
-import { findChrome } from './find-chrome.ts';
+import { findChrome } from './lib/find-chrome.ts';
 import { readPageSource } from './page-parts.ts';
 
 const ROOT = resolve('.');

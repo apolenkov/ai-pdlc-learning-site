@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { bundleTestScript, launchTestBrowser } from './browser-test-support.ts';
+import { bundleTestScript, launchTestBrowser } from './lib/browser-test-support.ts';
 import { translateHtml } from './i18n/html.ts';
 
 declare global {

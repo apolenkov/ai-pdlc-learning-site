@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 
 import '../docs/pages/sdlc-development/guides/guide-stages.ts';
-import { bundleBrowserScript } from './bundle-browser-script.ts';
+import { bundleBrowserScript } from './lib/bundle-browser-script.ts';
 // Importing guide-stages.ts runs the data loader once.
 export const guideContent = globalThis.guideContent;
 

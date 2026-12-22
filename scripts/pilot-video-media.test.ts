@@ -7,7 +7,7 @@ import { syncBuiltinESMExports } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { mock, test } from 'node:test';
-import { portOf, requestOutcome } from './command-test-support.ts';
+import { portOf, requestOutcome } from './lib/command-test-support.ts';
 import { media } from './pilot-video-media.ts';
 
 // A sparse file: far more than the socket buffers of both sides hold, so the player always leaves

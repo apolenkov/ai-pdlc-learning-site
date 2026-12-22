@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 import route from '../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
 import { routeLabel } from '../docs/pages/sdlc-development/guides/renderer/common.ts';
-import { bundleTestScript } from './browser-test-support.ts';
+import { bundleTestScript } from './lib/browser-test-support.ts';
 import { buildLearningSite } from './build-learning-pages.ts';
 import { addGuideVideo, GUIDE_VIDEOS, GUIDE_VIDEO_DIR, sha256 } from './guide-video.ts';
 import { fixture, mp4 } from './guide-video-test-support.ts';

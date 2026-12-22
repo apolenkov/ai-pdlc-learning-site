@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { levels0a } from '../docs/pages/sdlc-development/guides/renderer/levels0a.ts';
 import { guideContent } from './guide-content.ts';
-import { isolatedGitEnv } from './git-test-env.ts';
+import { isolatedGitEnv } from './lib/git-test-env.ts';
 import { steps as reviewSteps } from '../docs/pages/sdlc-development/guides/content/stage-0a-gitlab-review-feedback-merge.ts';
 
 const decode = (value: string) =>

@@ -6,7 +6,7 @@ import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
 import { fullSteps, gateSteps } from '../.lefthook/pre-push/local-checks.ts';
-import { asCommandResult } from './command-test-support.ts';
+import { asCommandResult } from './lib/command-test-support.ts';
 
 import manifest from '../package.json' with { type: 'json' };
 

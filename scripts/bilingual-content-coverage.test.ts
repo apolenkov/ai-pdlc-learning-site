@@ -6,7 +6,7 @@ import test from 'node:test';
 
 import type { Page } from 'puppeteer-core';
 
-import { openBuiltSitePage } from './browser-test-support.ts';
+import { openBuiltSitePage } from './lib/browser-test-support.ts';
 import { buildLearningSite } from './build-learning-pages.ts';
 import { translatedPagePaths } from './bilingual-routes.ts';
 import { examplePagePath } from './example-pages.ts';

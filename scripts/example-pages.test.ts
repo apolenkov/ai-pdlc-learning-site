@@ -14,7 +14,7 @@ import {
 } from './example-pages.ts';
 import { EXAMPLE_MARKDOWN, guideContent } from './guide-content.ts';
 import { renderGuide } from './learner-guide-test-support.ts';
-import { markdownTargets } from './markdown-links.ts';
+import { markdownTargets } from './lib/markdown-links.ts';
 
 await test('an example page is UTF-8 HTML with a download link and Markdown links turned into page links', () => {
   const html = renderExamplePage(

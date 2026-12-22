@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import test from 'node:test';
 import type { Page } from 'puppeteer-core';
 
-import { launchTestBrowser, startSiteServer } from './browser-test-support.ts';
+import { launchTestBrowser, startSiteServer } from './lib/browser-test-support.ts';
 import { buildLearningSite } from './build-learning-pages.ts';
 
 const assertMenuLinkHit = async (page: Page, locale: 'en' | 'ru'): Promise<void> => {

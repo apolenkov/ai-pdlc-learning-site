@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test from 'node:test';
 
-import { launchTestBrowser, startSiteServer } from './browser-test-support.ts';
+import { launchTestBrowser, startSiteServer } from './lib/browser-test-support.ts';
 import { buildLearningSite } from './build-learning-pages.ts';
 
 await test('speaker notes stay English while navigating all seven deck slides', async (t) => {

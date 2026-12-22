@@ -9,7 +9,7 @@ import {
   splitFlags,
 } from '../docs/pages/sdlc-development/guides/renderer/inline-code.ts';
 import { GUIDE_IDS, renderGuide } from './learner-guide-test-support.ts';
-import { mediaBlock, rule } from './css-test-support.ts';
+import { mediaBlock, rule } from './lib/css-test-support.ts';
 
 const lines = (count: number): string => `${count} ${pluralRu(count, 'строка', 'строки', 'строк')}`;
 

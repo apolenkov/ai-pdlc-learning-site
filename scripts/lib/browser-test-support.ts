@@ -7,9 +7,9 @@ import type { TestContext } from 'node:test';
 import puppeteer, { type Browser, type Page } from 'puppeteer-core';
 import { build } from 'esbuild';
 
-import { buildLearningSite } from './build-learning-pages.ts';
+import { buildLearningSite } from '../build-learning-pages.ts';
 import { findChrome } from './find-chrome.ts';
-import { serve } from './preview-pages.ts';
+import { serve } from '../preview-pages.ts';
 
 /** Launch the system browser with the sandbox flag needed in CI containers. */
 export const launchTestBrowser = async (): Promise<Browser> =>

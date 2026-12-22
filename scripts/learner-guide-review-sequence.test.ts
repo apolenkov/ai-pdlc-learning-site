@@ -3,7 +3,7 @@ import { mkdtemp, mkdir, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { gitCommand } from './git-test-env.ts';
+import { gitCommand } from './lib/git-test-env.ts';
 import { steps as branch } from '../docs/pages/sdlc-development/guides/content/stage-1-step-branch.ts';
 import { steps as entry } from '../docs/pages/sdlc-development/guides/content/stage-2-entry.ts';
 import { steps as review } from '../docs/pages/sdlc-development/guides/content/stage-2-review.ts';

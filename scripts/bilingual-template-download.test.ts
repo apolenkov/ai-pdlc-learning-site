@@ -6,7 +6,7 @@ import test from 'node:test';
 
 import { buildLearningSite } from './build-learning-pages.ts';
 import { compareLiteralNodes, extractMarkdownLiteralRuns } from './bilingual-literals.ts';
-import { siteMarkdownLinks } from './markdown-links.ts';
+import { siteMarkdownLinks } from './lib/markdown-links.ts';
 import { lintIntent } from '../standards/sdlc-analysis-standard/tools/intent-lint.ts';
 
 const guideRoot = resolve(process.cwd(), 'docs/pages/sdlc-development/guides');

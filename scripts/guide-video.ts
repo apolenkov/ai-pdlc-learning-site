@@ -2,7 +2,7 @@ import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { bundleBrowserScript } from './bundle-browser-script.ts';
+import { bundleBrowserScript } from './lib/bundle-browser-script.ts';
 import { publishCaptionEdition } from './caption-delivery.ts';
 import { revealCourseMapFilm } from './course-map.ts';
 import { playerData } from './guide-video-player-data.ts';

@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import { readPageSource } from './page-parts.ts';
-import { mediaBlock, rule } from './css-test-support.ts';
+import { mediaBlock, rule } from './lib/css-test-support.ts';
 
 // The course map is a wrapping flex row of cards a third wide. A short last row used to grow its
 // cards (1440: three cards at 446px, then two at 674px), so the columns of the rows did not line up;

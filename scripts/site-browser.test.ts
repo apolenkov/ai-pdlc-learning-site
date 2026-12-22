@@ -7,7 +7,7 @@ import test, { after, before } from 'node:test';
 
 import type { Browser, Page } from 'puppeteer-core';
 
-import { launchTestBrowser, startSiteServer } from './browser-test-support.ts';
+import { launchTestBrowser, startSiteServer } from './lib/browser-test-support.ts';
 import { buildLearningSite } from './build-learning-pages.ts';
 
 let siteDir = '';

@@ -6,7 +6,7 @@ import test from 'node:test';
 
 import type { Page } from 'puppeteer-core';
 
-import { launchTestBrowser, startSiteServer } from './browser-test-support.ts';
+import { launchTestBrowser, startSiteServer } from './lib/browser-test-support.ts';
 import { buildLearningSite } from './build-learning-pages.ts';
 import { hebrewDictionary } from './i18n/hebrew/catalogs.ts';
 import { localizeHebrewText, normalizeTranslationText } from './i18n/core.ts';

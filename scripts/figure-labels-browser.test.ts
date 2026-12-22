@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import puppeteer, { type Page } from 'puppeteer-core';
 
 import { buildLearningSite } from './build-learning-pages.ts';
-import { findChrome } from './find-chrome.ts';
+import { findChrome } from './lib/find-chrome.ts';
 
 const LANGUAGES = ['ru', 'en', 'he'] as const;
 

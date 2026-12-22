@@ -15,7 +15,7 @@
     "**/*.d.ts",
     "**/node_modules/**",
     "**/.worktrees/**",
-    "scripts/*-test-support.ts",
+    "scripts/**/*-test-support.ts",
     "scripts/learner-guide-contract*.ts",
     "**/*-types.ts"
   ],

@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 
 import type { Page } from 'puppeteer-core';
 
-import { launchTestBrowser } from './browser-test-support.ts';
+import { launchTestBrowser } from './lib/browser-test-support.ts';
 import { buildLearningSite } from './build-learning-pages.ts';
 
 const LANGUAGES = ['ru', 'en', 'he'] as const;
