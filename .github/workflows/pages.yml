@@ -34,7 +34,16 @@ jobs:
       # The lockfile is written by npm from packageManager; `prepare` (lefthook install) is not needed here.
       - run: npx --yes npm@12.2.0 ci --ignore-scripts --no-audit --no-fund
       # The build cuts films with separate voices from their MP4 pair (stream copy, no re-encoding).
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+      # A package mirror can hang: each attempt has two minutes.
+      - name: ffmpeg
+        timeout-minutes: 8
+        run: |
+          for attempt in 1 2 3; do
+            if sudo timeout -k 10 120 sh -c 'apt-get update -qq && apt-get install -y -qq --no-install-recommends ffmpeg'; then exit 0; fi
+            echo "Attempt $attempt did not finish; a package mirror may hang."
+            sudo dpkg --configure -a
+          done
+          exit 1
       # Course images kept in a release (scripts/video/release/media-images.json), checked by size and sha256.
       - run: npm run media:fetch
       # Lesson videos come from the media release by manifest (size and sha256 checked on download).
