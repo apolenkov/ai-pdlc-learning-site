@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
+import { parse, stringify } from 'yaml';
 import { fullSteps, gateSteps } from '../../.lefthook/pre-push/local-checks.ts';
 
 const run = promisify(execFile);
@@ -26,7 +27,7 @@ async function scan(text: string) {
 
 await test('the tree scan fails on a synthetic token and passes on clean text', async () => {
   // Assembled at runtime so no scanner flags this source file.
-  const token = `ghp_${'aB3dE5gH7jK9mN1pQ3sT5vW7yZ9bD1fH3jL5'}`;
+  const token = 'ghp_' + 'aB3dE5gH7jK9mN1pQ3sT5vW7yZ9bD1fH3jL5';
   assert.equal(await scan('nothing secret here\n'), 0);
   assert.notEqual(await scan(`token = ${token}\n`), 0);
 });
@@ -50,10 +51,19 @@ await test('pre-push runs the gate with the refs Git sends, also for a push of a
   await git('config', 'user.email', 'gate@example.invalid');
   await git('config', 'user.name', 'gate');
   await git('config', 'commit.gpgsign', 'false');
-  await writeFile(
-    join(dir, 'work/lefthook.yml'),
-    await readFile(join(root, 'lefthook.yml'), 'utf8'),
+  // The project checks of a push run in the real repository; this fixture keeps only the ref-forwarding job.
+  const config: unknown = parse(await readFile(join(root, 'lefthook.yml'), 'utf8'));
+  assert.ok(config !== null && typeof config === 'object' && 'pre-push' in config);
+  const prePush: unknown = config['pre-push'];
+  assert.ok(prePush !== null && typeof prePush === 'object' && 'jobs' in prePush);
+  const jobs: unknown = prePush.jobs;
+  assert.ok(Array.isArray(jobs));
+  const gateJobs = jobs.filter(
+    (job: unknown) =>
+      job !== null && typeof job === 'object' && 'name' in job && job.name === 'local-checks',
   );
+  assert.ok(gateJobs.length > 0);
+  await writeFile(join(dir, 'work/lefthook.yml'), stringify({ 'pre-push': { jobs: gateJobs } }));
   await mkdir(join(dir, 'work/.lefthook/pre-push'), { recursive: true });
   await writeFile(
     join(dir, 'work', GATE),

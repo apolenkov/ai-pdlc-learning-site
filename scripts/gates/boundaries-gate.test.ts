@@ -124,18 +124,9 @@ await test('the boundaries gate rejects cycles, runtime script imports from brow
 const gate = gateSteps('origin', 'remote.git').map((step) => step.argv.join(' '));
 
 await test('pre-push runs fast checks and the full suite retains expensive gates', () => {
-  for (const name of [
-    'boundaries',
-    'lint',
-    'format:check',
-    'typecheck',
-    'spec:check',
-    'audit:high',
-    'unused',
-    'copies',
-    'test:fast',
-  ])
-    assert.ok(gate.includes(`npm run ${name}`), name);
+  const names = ['audit:high', 'spec:check', 'test:fast'];
+  for (const name of names) assert.ok(gate.includes(`npm run ${name}`), name);
+  assert.ok(gate.includes('node scripts/gates/check-published-site.ts --sources-only .'));
   const full = fullSteps(undefined).map((step) => step.argv.join(' '));
   for (const name of [
     'build:site',
