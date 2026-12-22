@@ -73,7 +73,7 @@ git fetch https://github.com/apolenkov/ai-pdlc-learning-git-markdown-intent refs
 В этом репозитории проверки комплектов идут в одном workflow
 [stages.yml](../.github/workflows/stages.yml): по строке матрицы на папку с `package.json`. Проверки сайта
 (`checks.yml`) папки `stages/` не читают: у каждой свои правила кода, имён файлов и проверок. Тест
-`scripts/stages-ci.test.ts` падает, если новая папка с `package.json` не попала в матрицу.
+`scripts/gates/stages-ci.test.ts` падает, если новая папка с `package.json` не попала в матрицу.
 
 Папки `.github/workflows` внутри комплектов не запускаются в этом репозитории: GitHub читает только корневую папку.
 Они остаются затем, чтобы выгруженный комплект проверял себя сам.
