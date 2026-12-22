@@ -100,41 +100,59 @@ await test('enlarged phone text never overlaps, leaves the screen or splits a wo
 });
 
 /** The probe itself: every kind of broken text has an example that must be reported. */
-const BROKEN: Readonly<Record<string, readonly [html: string, report: RegExp]>> = {
-  'a line cut from below': [
-    '<p style="height:20px;overflow:hidden;width:120px">Two lines of a longer text</p>',
-    /cut by .*Two lines/u,
-  ],
-  'a cut cell inside a scroller': [
-    '<div style="overflow-x:auto"><div style="width:60px;overflow:hidden;white-space:nowrap">Requirements</div></div>',
-    /cut by .*Requirements/u,
-  ],
-  'lines of one paragraph over each other': [
-    '<p style="font-size:32px;line-height:16px;width:200px">Lines of one paragraph</p>',
-    /overlap: Lines of one/u,
-  ],
-  'labels of a drawing over each other': [
-    '<svg width="200" height="60"><text x="10" y="30">First label</text><text x="30" y="34">Second label</text></svg>',
-    /overlap: First label × Second label/u,
-  ],
-  'a thin link outside a sentence': [
-    '<p><a href="#a" style="font-size:12px">Alone</a></p>',
-    /small target .*Alone/u,
-  ],
-  'words with a slash split in a narrow column': [
-    '<p style="width:60px;overflow-wrap:anywhere">development/maintenance</p>',
-    /split word: development/u,
-  ],
-  'a heading under the menu after a jump': [
-    '<nav style="position:fixed;top:0;left:0;right:0;height:60px;background:#fff"><a href="#stage" style="display:block;height:40px">Stage</a></nav><div style="height:1500px"></div><h2 id="stage">Stage</h2><div style="height:1500px"></div>',
-    /hidden after a jump: #stage/u,
-  ],
-  'a floating button over the text': [
-    '<p>Covered words</p><button style="position:fixed;left:0;top:10px;height:40px;width:200px">Back</button>',
-    /covered: .*Covered words|covered: .*Back/u,
-  ],
-  'a page wider than the screen': ['<p style="width:500px">Wide</p>', /page is \d+px too wide/u],
-};
+const BROKEN: Readonly<Record<string, readonly [html: string, report: RegExp, mode?: ScaleMode]>> =
+  {
+    'a scroller cut by its parent': [
+      '<div style="height:20px;overflow:hidden"><div style="overflow:auto;height:100px"><p>First<br>Second</p></div></div>',
+      /cut by .*Second/u,
+    ],
+    'lines of a paragraph over each other with frozen line boxes': [
+      '<p style="font-size:32px;line-height:16px">First<br>Second</p>',
+      /overlap: First × Second/u,
+      'frozen',
+    ],
+    'a thin link under a line of text': [
+      '<div>Title<br><a href="/next" style="font-size:12px">Go</a></div>',
+      /small target .*Go/u,
+    ],
+    'a heading of a section under the menu after a jump': [
+      '<nav style="position:fixed;top:0;left:0;right:0;height:60px;background:#fff"><a href="#part" style="display:block;height:40px">Part</a></nav><div style="height:1500px"></div><section id="part"><div style="height:900px"><h2 style="margin:0">Part</h2></div></section><div style="height:1500px"></div>',
+      /hidden after a jump: #part/u,
+    ],
+    'a line cut from below': [
+      '<p style="height:20px;overflow:hidden;width:120px">Two lines of a longer text</p>',
+      /cut by .*Two lines/u,
+    ],
+    'a cut cell inside a scroller': [
+      '<div style="overflow-x:auto"><div style="width:60px;overflow:hidden;white-space:nowrap">Requirements</div></div>',
+      /cut by .*Requirements/u,
+    ],
+    'lines of one paragraph over each other': [
+      '<p style="font-size:32px;line-height:16px;width:200px">Lines of one paragraph</p>',
+      /overlap: Lines of one/u,
+    ],
+    'labels of a drawing over each other': [
+      '<svg width="200" height="60"><text x="10" y="30">First label</text><text x="30" y="34">Second label</text></svg>',
+      /overlap: First label × Second label/u,
+    ],
+    'a thin link outside a sentence': [
+      '<p><a href="#a" style="font-size:12px">Alone</a></p>',
+      /small target .*Alone/u,
+    ],
+    'words with a slash split in a narrow column': [
+      '<p style="width:60px;overflow-wrap:anywhere">development/maintenance</p>',
+      /split word: development/u,
+    ],
+    'a heading under the menu after a jump': [
+      '<nav style="position:fixed;top:0;left:0;right:0;height:60px;background:#fff"><a href="#stage" style="display:block;height:40px">Stage</a></nav><div style="height:1500px"></div><h2 id="stage">Stage</h2><div style="height:1500px"></div>',
+      /hidden after a jump: #stage/u,
+    ],
+    'a floating button over the text': [
+      '<p>Covered words</p><button style="position:fixed;left:0;top:10px;height:40px;width:200px">Back</button>',
+      /covered: .*Covered words|covered: .*Back/u,
+    ],
+    'a page wider than the screen': ['<p style="width:500px">Wide</p>', /page is \d+px too wide/u],
+  };
 
 await test('the probe reports every kind of broken text', async (t) => {
   const browser = await launchTestBrowser();
@@ -142,10 +160,10 @@ await test('the probe reports every kind of broken text', async (t) => {
   const page = await browser.newPage();
   await installPhoneText(page);
   await setPhoneWidth(page, 360);
-  for (const [name, [html, report]] of Object.entries(BROKEN)) {
+  for (const [name, [html, report, mode = 'adjust']] of Object.entries(BROKEN)) {
     await page.goto(
       `data:text/html,${encodeURIComponent(`<!doctype html><meta name="viewport" content="width=device-width"><body>${html}`)}`,
     );
-    assert.match((await phoneProblems(page, 'adjust')).join('\n'), report, name);
+    assert.match((await phoneProblems(page, mode)).join('\n'), report, name);
   }
 });

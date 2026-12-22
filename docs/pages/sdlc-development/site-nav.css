@@ -259,11 +259,11 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
      counter is not painted below the clipped navigation frame. */
   .deck-topbar.site-topbar[data-expanded="false"]:has(.site-page-actions .site-catalog-return) {
     display: flex;
-    flex-flow: row wrap !important;
+    flex-flow: row nowrap !important;
     align-items: center;
     gap: 4px;
     top: 2px !important;
-    height: auto !important;
+    height: 60px !important;
     min-height: 60px !important;
     overflow: visible;
   }

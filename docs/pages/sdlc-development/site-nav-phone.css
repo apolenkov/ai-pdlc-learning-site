@@ -64,6 +64,9 @@
   :root .route-links small { margin-top: 10px; }
   :root .bottleneck-callout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   :root :is(.service-item, .maturity-ribbon) { grid-template-columns: minmax(0, 1fr); }
+  :root .deck-topbar.site-topbar[data-expanded="false"]:has(.site-page-actions .site-catalog-return) {
+    flex-flow: row wrap !important; height: auto !important;
+  }
   :root .visual-kicker { display: grid; gap: 6px; }
   :root .course-figure__table caption { width: calc(100vw - 112px); }
   :root .step-instructions { --action-list-indent: 22px; }

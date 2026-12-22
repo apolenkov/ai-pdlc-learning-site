@@ -84,29 +84,28 @@ const paintedPart = (el: Element, { left, right, top, bottom }: Box): Box | null
   return part.right - part.left > 2 && part.bottom - part.top > 2 ? part : null;
 };
 
-/** A clipped line is lost for the reader; a line in a scroller is reachable. */
-const lostPart = (el: Element, box: Box): string | null => {
-  const slack = (box.bottom - box.top) * 0.2 + 1;
-  let alongX = true;
-  let alongY = true;
+/** A clipped line is lost for the reader. A line in a scroller is reachable when the scroller itself is not cut. */
+const lostPart = (el: Element, line: Box): string | null => {
+  const box = { left: line.left, right: line.right, top: line.top, bottom: line.bottom };
+  const slack = (line.bottom - line.top) * 0.2 + 1;
   for (const node of boxesAround(el)) {
     const { overflowX, overflowY, contain } = getComputedStyle(node);
     const clip = node.getBoundingClientRect();
     const paint = /paint|content|strict/u.test(contain);
-    alongX &&= !isScroller(overflowX);
-    alongY &&= !isScroller(overflowY);
+    if (isScroller(overflowX)) Object.assign(box, { left: clip.left, right: clip.right });
+    if (isScroller(overflowY)) Object.assign(box, { top: clip.top, bottom: clip.bottom });
     const outX = box.left < clip.left - 1.5 || box.right > clip.right + 1.5;
     const outY = box.top < clip.top - slack || box.bottom > clip.bottom + slack;
-    if (alongX && outX && (paint || isClip(overflowX))) return `cut by ${placeOf(node)}`;
-    if (alongY && outY && (paint || isClip(overflowY))) return `cut by ${placeOf(node)}`;
+    if ((outX && (paint || isClip(overflowX))) || (outY && (paint || isClip(overflowY))))
+      return `cut by ${placeOf(node)}`;
   }
   // An emulated phone widens innerWidth to fit a page that is too wide; the real width stays here.
   const screenWidth = document.documentElement.clientWidth;
-  return alongX && (box.left < -1.5 || box.right > screenWidth + 1.5) ? 'off screen' : null;
+  return box.left < -1.5 || box.right > screenWidth + 1.5 ? 'off screen' : null;
 };
 
-function* textNodes(skipped: string): Generator<[Text, Element]> {
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+function* textNodes(skipped: string, root: Element = document.body): Generator<[Text, Element]> {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const node = walker.currentNode;
     const el = node.parentElement;
@@ -138,34 +137,56 @@ const collectLines = (problems: Set<string>): Line[] => {
   return lines.sort((a, b) => a.top - b.top);
 };
 
-/** Letters fill about four fifths of a text box: a smaller overlap is only the empty edges of two boxes. */
-const covers = (a: Line, b: Line): boolean => {
+/** The part of a line that another one may take: letters fill about four fifths of a text box, the rest is empty edges. */
+const EDGE = 0.2;
+/**
+ * Frozen line boxes squeeze the lines of one paragraph in every browser, and no style can help there. Lines
+ * that lose half of their height are unreadable all the same.
+ */
+const SQUEEZED = 0.5;
+
+const covers = (a: Line, b: Line, allowed: number): boolean => {
   const across = Math.min(a.right, b.right) - Math.max(a.left, b.left);
   const down = Math.min(a.bottom, b.bottom) - b.top;
-  const letters = Math.min(a.bottom - a.top, b.bottom - b.top) * 0.2;
-  return across > 3 && down > Math.max(3, letters);
+  const height = Math.min(a.bottom - a.top, b.bottom - b.top);
+  return across > 3 && down > Math.max(3, height * allowed);
 };
 
 const findOverlaps = (lines: Line[], mode: ScaleMode, problems: Set<string>): void => {
   for (const [index, a] of lines.entries())
     for (const b of lines.slice(index + 1)) {
       if (b.top >= a.bottom) break;
-      // Frozen line boxes squeeze the lines of one paragraph in every browser: no style can help there.
-      if (mode === 'frozen' && a.block === b.block) continue;
-      if (covers(a, b))
+      if (covers(a, b, mode === 'frozen' && a.block === b.block ? SQUEEZED : EDGE))
         problems.add(
           `${a.floating === b.floating ? 'overlap' : 'covered'}: ${a.text} × ${b.text} — ${a.place} × ${b.place}`,
         );
     }
 };
 
-/** A link among the words of a sentence is exempt from the 24px target size (WCAG 2.5.8), a link on its own is not. */
+const LETTER = /[\p{L}\p{N}]/u;
+
+/**
+ * A link among the words of a sentence is exempt from the 24px target size (WCAG 2.5.8), a link on its own is
+ * not. A line break or a nested block ends the sentence.
+ */
 const isInSentence = (el: Element): boolean => {
   if (getComputedStyle(el).display !== 'inline') return false;
   const block = blockOf(el);
-  const links = [...block.querySelectorAll('a[href]')].map((link) => link.textContent).join('');
-  const letters = (text: string): number => text.match(/[\p{L}\p{N}]/gu)?.length ?? 0;
-  return letters(block.textContent) > letters(links);
+  const walker = document.createTreeWalker(block, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+  let words = false;
+  let link = false;
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (node === el) link = true;
+    else if (node instanceof Element) {
+      const ends =
+        node.tagName === 'BR' || !/^(?:inline|contents)/u.test(getComputedStyle(node).display);
+      if (ends && link) return words;
+      if (ends) words = false;
+    } else if (node instanceof Text && !node.parentElement?.closest('a[href]'))
+      words ||= LETTER.test(node.data);
+  }
+  return words;
 };
 
 const checkTargets = (problems: Set<string>): void => {
@@ -185,8 +206,13 @@ const checkTargets = (problems: Set<string>): void => {
 
 const firstLineOf = (target: Element): DOMRect | undefined => {
   const range = document.createRange();
-  range.selectNodeContents(target);
-  return [...range.getClientRects()].find(({ width, height }) => width > 4 && height > 4);
+  for (const [node, el] of textNodes(SKIPPED, target)) {
+    if (!isVisible(el)) continue;
+    range.selectNodeContents(node);
+    const line = [...range.getClientRects()].find(({ width, height }) => width > 4 && height > 4);
+    if (line) return line;
+  }
+  return undefined;
 };
 
 /** After a jump to an anchor its first line must not hide under the menu. */
