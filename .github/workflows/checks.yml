@@ -1,20 +1,23 @@
-# Source checks for manual dispatch: the "source-checks job" of the source-quality
-# spec. The pre-push hook (lefthook.yml) runs the fast source checks locally; here they also cover a
-# change made in the web editor or from a fork, where no local hook runs. The corp-guard stop list is
-# private and stays in the local hook; pages.yml builds the site and checks the published files.
+# Source checks of the source-quality spec, started by manual dispatch. The full check on a
+# developer machine is `npm run check:full`; the pre-push hook (lefthook.yml) runs the fast checks
+# locally. The corp-guard stop list is private and stays in the local hook; pages.yml builds the
+# site and checks the published files.
 name: checks
 
 on:
   workflow_dispatch:
+    inputs:
+      from:
+        description: Commit to check from (not included)
+        required: true
+        type: string
+      to:
+        description: Commit to check to (included)
+        required: true
+        type: string
 
 permissions:
   contents: read
-
-concurrency:
-  # A new commit of a pull request replaces the run of the older one. Manual runs have a group of
-  # their own, so none of them is cancelled or dropped while it waits.
-  group: ${{ github.event_name == 'pull_request' && format('checks-pr-{0}', github.ref) || format('checks-run-{0}', github.run_id) }}
-  cancel-in-progress: true
 
 env:
   GITLEAKS_VERSION: 8.30.1
@@ -27,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # Full history: gitleaks scans every commit and commitlint reads the pull request range.
+          # Full history: gitleaks scans every commit and commitlint reads the explicit range.
           fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -48,14 +51,27 @@ jobs:
             sudo dpkg --configure -a
           done
           exit 1
-      - name: Commit messages of the pull request (Conventional Commits)
-        if: github.event_name == 'pull_request'
+      - name: Commit messages (Conventional Commits)
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        # The pre-push script lints the same range; it skips the history imported from the stage
-        # repositories (scripts/gates/imported-history.json), which commitlint --from --to cannot.
-        run: printf 'refs/heads/pr %s refs/heads/main %s\n' "$HEAD_SHA" "$BASE_SHA" | node scripts/gates/pre-push-commitlint.ts
+          FROM_SHA: ${{ inputs.from }}
+          TO_SHA: ${{ inputs.to }}
+        # The pre-push script lints the explicit from..to range; it skips the history imported from
+        # the stage repositories (scripts/gates/imported-history.json), which commitlint --from --to
+        # cannot.
+        run: |
+          from=$(git rev-parse --verify --quiet "${FROM_SHA}^{commit}") || {
+            echo "Unknown from commit: $FROM_SHA" >&2
+            exit 1
+          }
+          to=$(git rev-parse --verify --quiet "${TO_SHA}^{commit}") || {
+            echo "Unknown to commit: $TO_SHA" >&2
+            exit 1
+          }
+          if [ "$(git rev-list --count "$from..$to")" -eq 0 ]; then
+            echo "Empty commit range: $FROM_SHA..$TO_SHA" >&2
+            exit 1
+          fi
+          printf 'refs/heads/check %s refs/heads/from %s\n' "$to" "$from" | node scripts/gates/pre-push-commitlint.ts
       - name: Secrets in history and tree (gitleaks)
         run: |
           curl -fsSL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
@@ -77,9 +93,8 @@ jobs:
       # Unit, contract and browser tests (system Chrome of the runner) with the coverage thresholds of .c8rc.json.
       - run: npm run test:coverage
 
-  # Each Stryker run takes a few minutes, so all three run only on manual dispatch.
+  # Each Stryker run takes a few minutes.
   mutation:
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

@@ -47,26 +47,38 @@ dist/site/                       English (root), /ru/ and /he/ pages; Russian an
         │                        phrase dictionaries in data/i18n/; films are pinned by SHA-256
         │                        to the media-v1 release
         ▼
-checks on every pull request ──► GitHub Pages, published from main only
+npm run check:full ──► pages.yml (manual, main only) ──► GitHub Pages
 ```
 
 ## Quality gates
 
-| Check                                                                                                                            | Pull request (`checks`, `pages`, `pr-title`) | Local pre-push hook |
-| -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ------------------- |
-| ESLint, Prettier, TypeScript (strict)                                                                                            | yes                                          | yes                 |
-| Module boundaries (dependency-cruiser)                                                                                           | yes                                          | yes                 |
-| OpenSpec specs (`openspec validate --strict`)                                                                                    | yes                                          | yes                 |
-| 1,100+ tests (build, calculator, hooks, text and layout of the pages in headless Chrome); coverage floor 72% lines, 78% branches | yes                                          | fast tests only     |
-| Secrets in history and tree (gitleaks), `npm audit` (high)                                                                       | yes                                          | yes                 |
-| Commit messages (commitlint, Conventional Commits)                                                                               | yes, and the pull request title              | yes                 |
-| Mutation testing (Stryker): calculator, build output guard, course map                                                           | no (manual `workflow_dispatch` only)         | no                  |
-| Built site: no outside requests, no internal names                                                                               | requests and artifact scan                   | source names only   |
-| Films on the built pages match their manifests                                                                                   | yes                                          | no                  |
+Run the full check on your Mac with `npm run check:full` before sending a pull request. Nothing in
+GitHub Actions starts by itself: every workflow runs only by manual dispatch.
 
-The [checks](.github/workflows/checks.yml) workflow runs on pull requests and manual dispatch
-(`workflow_dispatch`), without `push` or `schedule`. On a pull request the required `source-checks`
-job runs; the heavy `mutation` job runs only on manual dispatch.
+| Check                                                                                                                            | Local hooks                | `npm run check:full`       | `pages.yml` (manual)                     |
+| -------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | -------------------------- | ---------------------------------------- |
+| ESLint, Prettier, TypeScript (strict)                                                                                            | yes                        | —                          | —                                        |
+| Module boundaries (dependency-cruiser)                                                                                           | yes                        | —                          | —                                        |
+| OpenSpec specs (`npm run spec:check`)                                                                                            | yes                        | —                          | —                                        |
+| 1,100+ tests (build, calculator, hooks, text and layout of the pages in headless Chrome); coverage floor 72% lines, 78% branches | fast tests only            | yes (`test:coverage`)      | publication checks                       |
+| Secrets in history and tree (gitleaks), `npm audit` (high)                                                                       | yes                        | gitleaks on the built site | gitleaks on the built site               |
+| Commit messages (commitlint, Conventional Commits)                                                                               | yes (commit-msg, pre-push) | —                          | — (`checks` workflow, explicit range)    |
+| Mutation testing (Stryker): calculator, build output guard, course map                                                           | no                         | yes                        | no                                       |
+| Built site: no outside requests, no build marker or other owner route                                                            | source names only          | yes                        | yes (internal-name fingerprints skipped) |
+| Films on the built pages match their manifests and captions                                                                      | no                         | no                         | yes                                      |
+
+The [checks](.github/workflows/checks.yml) workflow is manual dispatch only (`workflow_dispatch`); it
+does not start on a pull request, push or schedule. Its commit message step checks the explicit
+`from`–`to` range given by the two required inputs; the script also skips the imported stage history
+(`scripts/gates/imported-history.json`). The heavy `mutation` job runs only when this workflow is
+dispatched. The corp-guard stop list and the internal-name fingerprints are private and checked
+only by the local hooks.
+
+The [pages](.github/workflows/pages.yml) workflow is manual dispatch only. Run it from the repository
+Actions tab (workflow `pages`, Run workflow): on `main` it builds the site with films and publishes it;
+on another branch it builds and checks without publishing. Its job `build` reports the required
+`build` status. The workflow downloads the films, builds the site and compares the published files
+with their manifests and captions.
 
 ## How this project was made
 
@@ -89,7 +101,7 @@ More: [how it was made](docs/how-it-was-made.md).
 - `AGENTS.md` and `skills/`: instructions and skills for the AI coding agents that the course shows at work.
 - `standards/sdlc-analysis-standard/`: the analyst workspace standard and its checks.
 - `stages/`: the starting kits of the practice steps, six folders that were repositories of their own. Their commits are kept unchanged, and each folder keeps its own checks ([stages workflow](.github/workflows/stages.yml)). To work in one kit as a repository, export it with `git subtree split`, as [stages/README.md](stages/README.md) describes; do not fork this whole repository for it.
-- `video/`: sources of the course films, frozen with the published films; their briefs and notes are the agents' working files and may name task numbers and local paths. The mp4 files and voice-over are in the [media-v1 release](https://github.com/apolenkov/ai-pdlc-learning-site/releases/tag/media-v1).
+- `video/`: sources of the course films, frozen with the published films; [video/README.md](video/README.md) lists every film folder, whether it is published and where its media live. Their briefs and notes are the agents' working files and may name task numbers and local paths. The mp4 files and voice-over are in the [media-v1 release](https://github.com/apolenkov/ai-pdlc-learning-site/releases/tag/media-v1).
 
 MIT [license](LICENSE). Third-party code keeps its own license: GSAP is named with its license text in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); the fonts and icons in `video/` have their license files beside them; see [docs/BOUNDARIES.md](docs/BOUNDARIES.md).
 How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -170,13 +182,22 @@ npm run build:site
 
 ### Проверки и публикация
 
-[Workflow checks](.github/workflows/checks.yml) запускается на pull request и вручную (`workflow_dispatch`), без `push` и расписания.
-На pull request job `source-checks` повторяет проверки исходников из хука pre-push: lint, форматирование, типы, границы модулей, OpenSpec, тесты с покрытием, gitleaks и npm audit.
-Три мутационных прогона Stryker вынесены в job `mutation` и запускаются только вручную (`workflow_dispatch`).
-На pull request commitlint проверяет его коммиты и заголовок. Стоп-лист `corp-guard` и отпечатки имён закрытые: их проверяют только локальные хуки.
-[Workflow Pages](.github/workflows/pages.yml) скачивает ролики, собирает сайт и сверяет готовые файлы с манифестами.
-Для pull request он проверяет сборку. Из `main` публикует её на [GitHub Pages](https://apolenkov.github.io/ai-pdlc-learning-site/).
-В настройках репозитория для Pages выберите источник GitHub Actions.
+Полный прогон проверок идёт локально на своём Mac командой `npm run check:full`: покрытие и пороги
+тестов, три мутационных прогона Stryker, сборка сайта, проверки опубликованных файлов и сканирование
+артефакта. Что нужно компьютеру — в [CONTRIBUTING.md](CONTRIBUTING.md).
+Хук pre-push запускает быстрые проверки исходников, commit-msg проверяет сообщение коммита.
+GitHub Actions запускаются только вручную (`workflow_dispatch`), на pull request ничего не стартует.
+
+[Workflow checks](.github/workflows/checks.yml) запускается вручную и проверяет коммиты по явному
+диапазону `from` → `to` из двух обязательных входов, пропуская историю импортированных этапов.
+Тяжёлый job `mutation` запускается только вместе с этим workflow. Стоп-лист `corp-guard` и отпечатки
+имён закрытые: их проверяют только локальные хуки.
+
+[Workflow Pages](.github/workflows/pages.yml) запускается вручную: скачивает ролики, собирает сайт и
+сверяет готовые файлы с манифестами и субтитрами. Job `build` даёт обязательный статус `build`.
+Запуск: вкладка Actions → workflow `pages` → Run workflow. На `main` он публикует сайт на
+[GitHub Pages](https://apolenkov.github.io/ai-pdlc-learning-site/), на другой ветке только собирает и
+проверяет. В настройках репозитория для Pages выберите источник GitHub Actions.
 
 ### Как посмотреть свою правку
 
@@ -197,7 +218,7 @@ npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning-site/
 
 1. Сделайте fork проекта на GitHub и ветку от `main`.
 2. Правьте исходники в `docs/pages/sdlc-development/`: они на английском. Русский и иврит правьте в `data/i18n/` и в файлах `*.ru.*` и `*.he.*`; `dist/` не коммитьте.
-3. Запустите `npm test` и `npm run typecheck`, соберите сайт и посмотрите изменённые страницы.
+3. Запустите `npm test` и `npm run typecheck`, соберите сайт и посмотрите изменённые страницы; перед сдачей выполните полный прогон `npm run check:full`.
 4. Сообщение коммита по Conventional Commits, например `docs(guides): уточнить шаг 3 в С1`.
 5. Откройте pull request в `main`. Подробнее — в [CONTRIBUTING.md](CONTRIBUTING.md), правила для ИИ-агентов — в [AGENTS.md](AGENTS.md).
 

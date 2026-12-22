@@ -4,7 +4,7 @@
 (токены, DOM, иконки, время по alignment, сцена, шапка, субтитры, Markdown, редактор, карточка
 клавиш, кадр записи экрана, итоговые карточки, подсказка, плитки пути, схема Git).
 Раньше файл жил копией в каждом `video/<ролик>/film/kit/kit.js` (30 копий), генератора не существовало,
-копии разошлись. Инвентарь 30 копий, расхождения и причины — `kit/targets/INVENTORY.md`.
+копии разошлись и переведены на общий источник с вариантами; текущий инвентарь — `kit/targets/INVENTORY.md`.
 
 ## Структура
 
@@ -20,7 +20,7 @@ video/_shared/
     parts/05-stage.js       итоговые карточки, подсказка, плитки пути, схема Git, окно Kit
     variants/<X>.json       варианты роликов B–I: построчные патчи над эталоном
     targets/lane-N.txt      списки полос (четыре-пять роликов), источник списка порождаемых копий
-    targets/INVENTORY.md    снимок 30 опубликованных копий: sha, вариант, причина расхождения
+    targets/INVENTORY.md    инвентарь порождаемых копий: ролик, полоса, вариант, sha256 тела
     targets/films.json      конфиги роликов: { "<ролик>": { "variant": "B", "bodySha256": "…" } }
     README.md, tokens.css, components.css, people.js, sketch.js, sketch.css — общие файлы,
                             их материализует `npm run video:prepare` (`video/_shared/sync.ts`);
@@ -59,9 +59,9 @@ node video/_shared/sync.ts --check        # сверить остальные о
   — полное значение поля `bodySha256` из `kit/variants/<X>.json` (для A — `REFERENCE_SHA256`), поле
   обязательно. Без конфига ролик порождается эталоном (вариант A), ожидаемая sha — `REFERENCE_SHA256`.
 
-> **Важно про SHA:** не берите `bodySha256` из `kit/targets/INVENTORY.md` — в снимке у пяти `landing-*`
-> примечание ¹ смешивает sha файла с баннером и sha тела без баннера. Источник истины для `films.json` —
-> поле `bodySha256` в `kit/variants/<X>.json` и `REFERENCE_SHA256` в `build-kit.ts`.
+> **Важно про SHA:** в `kit/targets/INVENTORY.md` указаны только первые 12 знаков `bodySha256`. Источник
+> истины для `films.json` — полное поле `bodySha256` в `kit/variants/<X>.json` и `REFERENCE_SHA256`
+> в `build-kit.ts`.
 
 - Критерий перевода копии на порождаемую: тело сгенерированного `film/kit/kit.js` (без баннера)
   побайтно равно текущей опубликованной копии, то есть sha256 совпадает с sha ролика в конфиге.
