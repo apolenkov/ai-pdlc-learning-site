@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+import { planLearningSite } from '../site/build/build-learning-pages.ts';
+import { translateHtml } from './html.ts';
+import { KEPT_IN_HEBREW, KEPT_ON_PAGES, PARTS_OF_LABELS, SCRIPT_CODE } from './kept-in-english.ts';
+import {
+  assertTranslated,
+  browserScriptTexts,
+  editionPages,
+  englishOnPage,
+  filledLabels,
+  hasRussianText,
+  untranslatedText,
+} from './untranslated-text.ts';
+
+const FOLDERS = { ru: 'ru/', he: 'he/' } as const;
+const entries = await planLearningSite();
+
+await test('every string of the Russian and the Hebrew edition is translated or named as English', () => {
+  assert.ok(editionPages(entries, FOLDERS.ru).length > 40);
+  assert.ok(editionPages(entries, FOLDERS.he).length > 40);
+  assert.ok(browserScriptTexts().length > 60);
+  assert.deepEqual(untranslatedText(entries, FOLDERS), []);
+});
+
+await test('the list of English names has no string that the site does not have', () => {
+  const shown = new Set([
+    ...editionPages(entries, FOLDERS.ru).flatMap(({ html }) => englishOnPage(html, 'ru')),
+    ...editionPages(entries, FOLDERS.he).flatMap(({ html }) => englishOnPage(html, 'he')),
+  ]);
+  assert.deepEqual(
+    [...KEPT_ON_PAGES, ...KEPT_IN_HEBREW].filter((text) => !shown.has(text)),
+    [],
+  );
+  const written = new Set(browserScriptTexts().map(({ text }) => text));
+  assert.deepEqual(
+    [...SCRIPT_CODE, ...PARTS_OF_LABELS].filter((text) => !written.has(text)),
+    [],
+  );
+});
+
+await test('one lost entry of a dictionary stops the build and names the page and the string', () => {
+  const html = '<main><p>Course map</p><p>Open the file</p><code>git status</code></main>';
+  const page = (dictionary: Record<string, string>) => [
+    { path: 'ru/page.html', content: translateHtml(html, 'ru', dictionary) },
+  ];
+  const full = { 'Course map': 'Карта курса', 'Open the file': 'Откройте файл' };
+  assert.doesNotThrow(() => assertTranslated(page(full), { ru: 'ru/' }));
+  assert.throws(
+    () => assertTranslated(page({ 'Course map': 'Карта курса' }), { ru: 'ru/' }),
+    /for 1 strings[^]*\nru\/page\.html: Open the file$/u,
+  );
+});
+
+await test('a label with expressions needs a text for each of its parts', () => {
+  assert.equal(hasRussianText('Start: {0}', { 'Start:': 'Начните:' }), true);
+  assert.equal(hasRussianText('Start: {0}', {}), false);
+  assert.ok(filledLabels('Step {0} · {1}').includes('Step 1 · Requirements in Git'));
+});

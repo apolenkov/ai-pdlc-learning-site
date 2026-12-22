@@ -81,5 +81,6 @@
   "Save a separate training document as": "שמרו מסמך לימוד נפרד כ-",
   "Authors and decisions are preserved": "שמות המחברים וההחלטות נשמרים",
   "Specs": "מפרטים",
-  "Compare this with the new path: Intent → requirements → peer review → acceptance by approval → version in Git. Note which loss each step prevents.": "השוו למסלול החדש: מסמך כוונה ← דרישות ← סקירת עמיתים ← קבלה באישור מפורש ← גרסה ב־Git. איזה מידע כל שלב מונע מאיתנו לאבד?"
+  "Compare this with the new path: Intent → requirements → peer review → acceptance by approval → version in Git. Note which loss each step prevents.": "השוו למסלול החדש: מסמך כוונה ← דרישות ← סקירת עמיתים ← קבלה באישור מפורש ← גרסה ב־Git. איזה מידע כל שלב מונע מאיתנו לאבד?",
+  "All stages": "כל השלבים"
 }

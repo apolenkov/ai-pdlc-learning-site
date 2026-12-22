@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { addBilingualRoutes } from '../../i18n/bilingual-routes.ts';
 import { importRussianEdition } from '../../i18n/edition/hooks.ts';
 import { addHebrewRoutes } from '../../i18n/hebrew/routes.ts';
+import { assertTranslated } from '../../i18n/untranslated-text.ts';
 import { courseNavigationRow } from '../navigation/site-navigation-contract.ts';
 import { addNextStepNavigation } from '../pages/page-next-step.ts';
 import { placeHtml, planCoursePages, type SiteEntry } from './course-pages.ts';
@@ -108,11 +109,17 @@ const addRussianNextSteps = async (
 export const planLearningSite = async (): Promise<SiteEntry[]> => {
   const russian = await planRussianPages();
   // The team edition has one language and no language folders.
-  if (courseNavigationRow() !== 'public') return addRussianNextSteps(russian, false);
+  if (courseNavigationRow() !== 'public') {
+    const site = await addRussianNextSteps(russian, false);
+    assertTranslated(site, { ru: '' });
+    return site;
+  }
   const english = await planCoursePages();
   const bilingual = await addBilingualRoutes(english, russian, ROOT);
   const localized = await addHebrewRoutes(bilingual, english, ROOT, placeHtml);
-  return addNextStepNavigation(await addRussianNextSteps(localized, true), ROOT);
+  const site = addNextStepNavigation(await addRussianNextSteps(localized, true), ROOT);
+  assertTranslated(site, { ru: 'ru/', he: 'he/' });
+  return site;
 };
 
 /** Build the whole course site into `outputDir`. Sources are only read, never written. */
