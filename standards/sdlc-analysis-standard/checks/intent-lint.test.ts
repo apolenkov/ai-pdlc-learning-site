@@ -26,12 +26,12 @@ const ruleOf =
 
 const oldIntent = join(
   examplesRoot,
-  'credit-calculator-intents/intents/clear-calculation-result.md',
+  'credit-calculator-intents/intents/clear-calculation-result.ru.md',
 );
-const oldIntentLimit = join(examplesRoot, 'credit-calculator-intents/intent-2-credit-limit.md');
-const strongIntent = join(examplesRoot, 'intent-plan/strong-intent.md');
-const weakIntent = join(examplesRoot, 'intent-plan/weak-intent.md');
-const weakCompleteIntent = join(examplesRoot, 'intent-plan/weak-complete-intent.md');
+const oldIntentLimit = join(examplesRoot, 'credit-calculator-intents/intent-2-credit-limit.ru.md');
+const strongIntent = join(examplesRoot, 'intent-plan/strong-intent.ru.md');
+const weakIntent = join(examplesRoot, 'intent-plan/weak-intent.ru.md');
+const weakCompleteIntent = join(examplesRoot, 'intent-plan/weak-complete-intent.ru.md');
 const stageTemplate = join(standardRoot, 'templates/intent.md');
 
 await test('analysis-course intents pass the analysis mode without edits', async () => {
