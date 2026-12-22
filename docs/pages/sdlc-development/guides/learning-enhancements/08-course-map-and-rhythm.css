@@ -139,11 +139,11 @@
 
 /* Course map films (route-strip/preview.ts): a badge in the card corner, a faint muted loop behind the card text on hover. */
 .course-map__step.has-film { position: relative; }
-.course-map__step.has-film h4 { padding-right: 72px; }
+.course-map__step.has-film h4 { padding-inline-end: 72px; }
 /* The badge carries the film length; the static "Video m:ss" row stays for pages without this script. */
 .course-map__step.has-film li[data-film] { display: none; }
 .course-map__film-badge {
-  position: absolute; z-index: 6; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 5px;
+  position: absolute; z-index: 6; top: 12px; inset-inline-end: 12px; display: inline-flex; align-items: center; gap: 5px;
   padding: 4px 9px; border-radius: 999px; background: var(--course-green); color: var(--course-white);
   font: 700 13px/1.2 var(--course-font-body, Inter, sans-serif); text-decoration: none; font-variant-numeric: tabular-nums;
 }
