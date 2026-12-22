@@ -1,3 +1,4 @@
+@layer corporate {
 :root {
   /* Shared color tokens. */
   --resource-warn-line: var(--course-alert-line);
@@ -115,3 +116,4 @@ code { font-family: var(--course-font-mono, ui-monospace, SFMono-Regular, Menlo,
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}

@@ -1,3 +1,4 @@
+@layer motion {
 /* Light-theme motion is enabled by course-motion.ts. */
 
 [data-motion="pre"] { opacity: 0; transform: translateY(8px); }
@@ -273,4 +274,5 @@ html.has-course-route [data-global-nav].is-route-menu-hidden:not(:focus-within) 
   .check__toggle { transition: none; }
   .is-celebrating .check__toggle[aria-checked="true"], .is-celebrating .check__toast,
   .route-finale.is-celebrating, .route-finale.is-celebrating .route-finale__codes > li.is-marked { animation: none; }
+}
 }

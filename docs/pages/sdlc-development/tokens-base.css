@@ -1,3 +1,38 @@
+/* The cascade order of the whole site. A later layer wins over an earlier one whatever the selectors
+   are, so the place of a rule comes from this list and not from file names or link order. */
+@layer
+  tokens,
+  maturity-map,
+  landing,
+  guide,
+  lessons.step-shell-and-platforms,
+  lessons.screenshots-mockups-and-details,
+  lessons.outcomes-route-and-practice,
+  lessons.step-controls,
+  lessons.route-navigation-and-gitlab-panels,
+  lessons.course-figures,
+  lessons.model-cue-and-learning-path,
+  lessons.course-map-and-rhythm,
+  lessons.route-hub-layout,
+  lessons.step-layout,
+  lessons.calculator,
+  course-home,
+  help,
+  harness,
+  corporate,
+  metarepository,
+  stage-maturity,
+  deck,
+  video,
+  language-switch,
+  shell,
+  atmosphere,
+  motion,
+  next-step,
+  hebrew,
+  overrides;
+
+@layer tokens {
 /* Raw colour values of the site live here and nowhere else: every other stylesheet takes them through var().
    Pages keep their own role names (--color-*, --catalog-*, --resource-*) as aliases of these values. */
 :root {
@@ -183,4 +218,16 @@
   --course-map-amber-ink-strong: #5d410e;
   --course-map-focus-strong: #1d5675;
   --course-map-blue-mist: #ddeaef;
+  /* Example of a page exported from a wiki. */
+  --course-export-ink: #24334b;
+  --course-export-paper: #f5f6f8;
+  --course-export-line: #d5dde6;
+  --course-export-muted: #47576d;
+  --course-export-ink-strong: #17263c;
+  --course-export-line-strong: #b3c5d6;
+  --course-export-panel: #f7f9fc;
+  --course-export-head: #edf2f7;
+  --course-export-focus: #245eb6;
+  --course-export-link: #174d8a;
+}
 }

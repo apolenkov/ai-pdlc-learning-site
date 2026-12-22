@@ -1,3 +1,4 @@
+@layer video {
 /* Player block of the block-0a lesson video; tokens come from guides/guide.css. */
 .lesson-video__layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr); gap: 24px; align-items: start; }
 .lesson-video__stage { min-width: 0; }
@@ -52,3 +53,4 @@
 .lesson-video__credit summary::marker { content: ""; }
 .lesson-video__credit summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .lesson-video__credit a { color: inherit; text-decoration: underline; }
+}

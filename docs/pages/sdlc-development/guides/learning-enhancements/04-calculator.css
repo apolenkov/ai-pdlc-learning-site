@@ -1,3 +1,24 @@
+/* Controls that every lesson step shares: copy buttons, example toolbars, panel headings. */
+@layer lessons.step-controls {
+.example-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.copy-example{min-height:44px;padding:6px 12px;border:1px solid var(--green);border-radius:8px;background:var(--raised);color:var(--green);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.copy-example:hover{background:var(--green-soft)}
+.copy-example:focus-visible,.step-example pre:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.copy-status{display:block;min-height:1.4em;font-size:.85rem;color:var(--ink)}
+.step-example pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.route-before{display:grid;gap:6px;margin:10px 0 0;padding-left:1.25rem;color:var(--ink)}
+.route-before li{padding-left:2px}
+.step-trouble>summary,.step-screenshots>summary,.step-platforms>summary,.beginner-extra>summary,.step-model>summary{display:flex;min-height:44px;align-items:center}
+.beginner-extra--secondary>summary::before{content:"";position:absolute;inset-inline-start:3px;top:0;bottom:0;margin-block:auto;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid currentColor}
+.beginner-extra--secondary[open]>summary::before{transform:rotate(90deg)}
+.beginner-extra--secondary>summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.beginner-extra--secondary>summary{padding-inline-start:30px}
+.beginner-extra--secondary>summary::before{inset-inline-start:12px}
+.step-level .beginner-extra__body{padding-bottom:4px}
+.step-level .beginner-extra__body>p{color:var(--ink);font-size:1rem}
+}
+
+@layer lessons.calculator {
 /* Calculator: compact input sheet with a result receipt. */
 .calculator-page .shell{width:min(var(--site-shell-max),calc(100% - (2 * var(--site-page-gutter))));padding-bottom:48px}
 .calculator-page .calculator-hero{grid-template-columns:minmax(0,1fr) 18rem;gap:32px;align-items:center}
@@ -47,25 +68,10 @@
 @media(max-width:900px){.calculator-page .shell{width:min(100% - 28px,1180px)}.calculator-page .calculator-hero{grid-template-columns:1fr}.calculator-page .calculator-layout{grid-template-columns:1fr}.calculator-page .workbench-head{align-items:start;flex-direction:column}.calculator-page .workbench-head>p{text-align:left}}
 @media(max-width:560px){.calculator-page .field-grid,.calculator-page .formula-strip{grid-template-columns:1fr}.calculator-page .field-grid label:first-child{grid-column:auto}.calculator-page .result output{font-size:clamp(2.35rem,13vw,3.3rem)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.calculator-page .calc-form button{transition:none}}
-.example-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
-.copy-example{min-height:44px;padding:6px 12px;border:1px solid var(--green);border-radius:8px;background:var(--raised);color:var(--green);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
-.copy-example:hover{background:var(--green-soft)}
-.copy-example:focus-visible,.step-example pre:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-.copy-status{display:block;min-height:1.4em;font-size:.85rem;color:var(--ink)}
-.step-example pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+}
 
-
-.route-before{display:grid;gap:6px;margin:10px 0 0;padding-left:1.25rem;color:var(--ink)}
-.route-before li{padding-left:2px}
-
-.step-trouble>summary,.step-screenshots>summary,.step-platforms>summary,.beginner-extra>summary,.step-model>summary{display:flex;min-height:44px;align-items:center}
-.beginner-extra--secondary>summary::before{content:"";position:absolute;inset-inline-start:3px;top:0;bottom:0;margin-block:auto;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid currentColor}
-.beginner-extra--secondary[open]>summary::before{transform:rotate(90deg)}
-.beginner-extra--secondary>summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.beginner-extra--secondary>summary{padding-inline-start:30px}
-.beginner-extra--secondary>summary::before{inset-inline-start:12px}
-.step-level .beginner-extra__body{padding-bottom:4px}
-.step-level .beginner-extra__body>p{color:var(--ink);font-size:1rem}
-
-
+/* Exceptions of these pages to the shared frame and to later layers. */
+@layer overrides {
+.calculator-page .calc-form .form-error{overflow-wrap:anywhere}
 body.calculator-page:has(.site-topbar) :is(#content,#content [id]){scroll-margin-top:calc(var(--site-nav-reserve) + 16px)}
+}

@@ -1,10 +1,16 @@
+/* Links and focus of the article; the shared controls take the same from the last block of this file. */
+@layer guide {
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, pre:focus-visible { outline: 3px solid var(--course-blue); outline-offset: 4px; border-radius: var(--course-radius-xs); }
+}
+
+@layer metarepository {
 /* Brand green, same as the course strip: metarepo is an analysis page (DESIGN.md). */
 :root { color-scheme: light; --meta-accent: var(--course-green); --meta-soft: var(--course-green-soft); --meta-line: var(--course-mint-border); }
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--course-ink); font: 400 1rem/1.65 var(--course-font-body); }
 a { color: var(--meta-accent); text-underline-offset: .2em; }
-a:hover { text-decoration-thickness: 2px; }
-a:focus-visible, button:focus-visible, summary:focus-visible, pre:focus-visible { outline: 3px solid var(--course-blue); outline-offset: 4px; border-radius: var(--course-radius-xs); }
+a:where(body[data-stage] *):hover { color: var(--course-green-dark); }
 /* Article sits on the same 1408 surface as the guides; prose keeps its own measure (p: 78ch). */
 .page-shell { width: min(var(--site-shell-max), calc(100% - 2 * var(--site-page-gutter))); margin-inline: auto; padding-top: calc(var(--site-nav-reserve) - 8px); }
 @media (max-width: 1023px) { .page-shell { width: 100%; } .meta-shell { margin-inline: 16px; } }
@@ -85,7 +91,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, pre:focus-visible 
   .meta-content h1 { font-size: clamp(1.25rem, 6.6vw, 1.6rem); }
 }
 @media (max-width: 600px) {
-  :root { --site-nav-reserve: max(164px, 11rem); }
   .meta-shell { padding: 16px 18px 28px; }
   .meta-toc, .meta-diagram { padding: 18px 16px; }
   .meta-content h2 { margin-top: 36px; }
@@ -94,7 +99,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, pre:focus-visible 
 }
 @media print {
   @page { size: A4; margin: 16mm; }
-  html, body { background: var(--course-white) !important; font-size: 10pt; }
+  html, body { font-size: 10pt; }
+  html { background: var(--course-white) !important; }
   html::before, html::after, body::before, body::after, [data-global-nav], .skip-link, .meta-tools, .meta-footer, .meta-route { display: none !important; }
   .meta-shell { margin: 0; padding: 0; border: 0; background: none; }
   .meta-content { margin-top: 0; }
@@ -184,3 +190,16 @@ img { max-width: 100%; height: auto; }
 @media(min-width:761px){#metarepository-guide .terminal-copy pre{padding-inline-end:9.5rem}}
 @media(max-width:760px){#metarepository-guide .terminal-copy pre{padding-top:48px}}
 @media print{body[data-stage="metarepo"] :is(.copy-example,.hero-start){display:none}}
+}
+
+/* Exceptions of these pages to the shared frame and to later layers. */
+@layer overrides {
+a:where(.skip-link, .site-topbar *, .course-route :not(.course-route__word), .hero-start):hover { text-decoration-thickness: 2px; }
+:is(a, button, summary):where(.skip-link, .site-topbar *, .site-crumbs *, .course-route *, .hero-start, .copy-example, .check__toggle):focus-visible { border-radius: var(--course-radius-xs); }
+@media (max-width: 600px) {
+  /* A lesson with the course strip takes the height of the strip from course-motion.css. */
+  :root:not(:has(body[data-stage])) { --site-nav-reserve: max(164px, 11rem); }
+}
+.terminal-copy pre code { font-size: .9rem; }
+.meta-content .reading-time { margin: 12px 0; }
+}

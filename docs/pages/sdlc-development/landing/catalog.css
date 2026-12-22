@@ -1,3 +1,4 @@
+@layer landing {
 :root {
   color-scheme: light;
   --catalog-paper: var(--site-nav-veil);
@@ -127,4 +128,5 @@ h1 {
 }
 .catalog-hero__text .catalog-lede + .catalog-lede {
   margin-top: 8px;
+}
 }

@@ -1,3 +1,4 @@
+@layer stage-maturity {
 .stage-maturity,
 .stage-maturity * {
   box-sizing: border-box;
@@ -153,4 +154,5 @@ body {
   *::after {
     scroll-behavior: auto !important;
   }
+}
 }

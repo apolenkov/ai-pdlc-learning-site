@@ -1,3 +1,4 @@
+@layer harness {
 /* Ступени harness и Dark Factory: поверх help-reference.css, только то, чего в нём нет. */
 .reference-panel > header { border: 0; background: transparent; padding-bottom: 0; }
 
@@ -53,4 +54,5 @@
   .harness-stages > li { grid-template-columns: minmax(0, 1fr); }
   .harness-stages > li > :not(:last-child) { border-right: 0; border-bottom: 1px solid var(--reference-line); }
   .harness-steps, .harness-pair, .harness-prose, .harness-stages, .harness-compare, .harness-figure { padding: 12px; }
+}
 }

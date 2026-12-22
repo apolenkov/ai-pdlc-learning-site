@@ -1,3 +1,4 @@
+@layer deck {
     .stage::after {
       position: absolute;
       top: 50%;
@@ -260,3 +261,4 @@
       grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: var(--space-2);
     }
+}

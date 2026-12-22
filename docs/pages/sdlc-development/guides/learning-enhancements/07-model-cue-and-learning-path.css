@@ -1,8 +1,10 @@
+@layer lessons.model-cue-and-learning-path {
 /* Shared, labelled model cue: the icon never carries the meaning alone. */
 .model-icon{display:inline-block;width:22px;height:22px;flex:none;vertical-align:middle}
 .step-model>summary .model-icon{margin-right:8px}
 .model-label{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-weight:800;white-space:nowrap}
-.model-role{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 14px;font-size:.9rem}
+.route-legend .model-label{gap:7px}
+.model-role{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 14px}
 
 .git-rationale{margin:0 0 32px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--raised)}
 .git-rationale h2{margin:0 0 12px;font-size:1.7rem}
@@ -56,7 +58,7 @@
 /* The route uses the same stage codes in the overview and the detailed path. */
 .route-row--r4 .r4-entries{grid-column:2/-1;margin:0}
 .route-row--r4>.route-marker{align-self:start;margin-top:24px}
-.platform-note{margin-top:16px;color:var(--muted);font-size:.85rem}
+.platform-note{color:var(--muted)}
 .course-figure figcaption{min-width:0;max-width:min(100%,76ch);white-space:normal;overflow-wrap:anywhere}
 
 .route-row--r4 .star-route{margin-left:0}
@@ -77,10 +79,11 @@
 .sdlc-overview__current span { display: block; font-size: 13px; margin-top: .15rem; }
 
 .hero h1 { font-size: clamp(2.5rem, 4vw, 4rem); max-width: 24ch; }
+.route-page .hero h1 { max-width: 850px; }
 
 /* Level choice card: links sit under the option text. */
 .level-choice__links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px!important}
 
 .layout-shift .layout-shift__narrow { display: none; }
 @media (max-width: 519px) { .layout-shift .layout-shift__wide { display: none; } .layout-shift .layout-shift__narrow { display: block; } .course-figure--wide.layout-shift .layout-shift__narrow > svg { min-width: 0; width: 100%; } }
-
+}

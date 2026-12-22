@@ -1,3 +1,4 @@
+@layer lessons.step-layout {
 /* Step layout: one reading column per step, compact command blocks. */
 /* Every text block of a step keeps one measure, so the frames line up at one right edge.
    Course figures, screenshots and blocks with a table keep the full width of the step. */
@@ -193,9 +194,6 @@ body[data-stage]:not(.route-page) .proof>strong{font-size:1rem;color:var(--ink)}
 .step-reference__image>a.shot-crop{overflow:hidden}
 .step-reference__image>a.shot-crop>img{position:absolute;left:var(--image-left);top:var(--image-top);width:var(--image-width);max-width:none;height:auto}
 
-@media(min-width:761px){
-  html.has-course-route body[data-stage]:not(.route-page) .site-crumbs{padding-top:32px}
-}
 .step-link--download::after{content:none}
 /* A resource link already carries its own ↗ (markGuideResourceLinks): the step link adds no second one. */
 .step-link:has(.guide-newtab)::after{content:none}
@@ -210,3 +208,11 @@ body[data-stage]:not(.route-page) .proof>strong{font-size:1rem;color:var(--ink)}
 }
 /* Table cells: a link breaks between words, never inside a word («Требова|ния»). */
 td a,th a{overflow-wrap:break-word}
+}
+
+/* Exceptions of these pages to the shared frame and to later layers. */
+@layer overrides {
+@media(min-width:761px){
+  html.has-course-route body[data-stage]:not(.route-page) .site-crumbs{padding-top:32px}
+}
+}

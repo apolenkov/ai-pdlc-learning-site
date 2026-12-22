@@ -1,3 +1,4 @@
+@layer landing {
 .catalog-layout {
   display: block;
   margin-top: 24px;
@@ -193,4 +194,5 @@
   background: var(--catalog-blue-soft);
   color: var(--catalog-blue);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--catalog-blue) 32%, transparent);
+}
 }

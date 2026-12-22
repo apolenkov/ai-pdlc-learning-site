@@ -1,3 +1,4 @@
+@layer course-home {
 /* Course home only (guides/index.html). Loaded after guide.css. */
 /* Route backdrop of the course home: decoration above the result card, hidden from readers. */
 .hero-route { display: none; } /* shown only from 1001 px: no fractional width falls between two queries */
@@ -12,8 +13,10 @@
   .route-page .hero:has(.hero-route) > .proof { grid-area: 1 / 2; align-self: end; box-shadow: var(--course-shadow-card); }
   .hero-route { display: block; grid-area: 1 / 2; align-self: start; width: 100%; height: auto; margin-top: 8px; pointer-events: none; }
 }
+/* The link of an extra route keeps its colour under the pointer. */
+.star-route .route-open { color: var(--green); }
 /* Three analysis maturity levels; each leads to its course step. */
-.maturity-levels { margin-bottom: 16px; padding: 22px 26px; border: 1px solid var(--line); border-radius: var(--course-radius-md); background: color-mix(in srgb, var(--course-surface) 96%, transparent); }
+.maturity-levels { padding: 22px 26px; border: 1px solid var(--line); border-radius: var(--course-radius-md); background: color-mix(in srgb, var(--course-surface) 96%, transparent); }
 .maturity-levels__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; }
 .maturity-levels h2 { margin: 0; font: 700 1.5rem/1.15 var(--display); }
 .maturity-levels__head p { margin: 0; color: var(--muted); font-size: .9rem; }
@@ -27,3 +30,4 @@
 .maturity-levels__list span { color: var(--muted); font-size: .9rem; line-height: 1.4; }
 .maturity-levels__list em { color: var(--green); font-size: .9rem; font-style: normal; font-weight: 800; }
 @media (max-width: 760px) { .maturity-levels { padding: 18px; } .maturity-levels__list { grid-template-columns: minmax(0, 1fr); } }
+}

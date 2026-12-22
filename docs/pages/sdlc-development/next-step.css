@@ -1,3 +1,4 @@
+@layer next-step {
 /* Page-end next-step navigation shared with the lesson footer block. */
 .footer-nav {
   display: flex;
@@ -36,4 +37,5 @@ main.grid > .footer-nav {
   .footer-nav {
     display: none !important;
   }
+}
 }

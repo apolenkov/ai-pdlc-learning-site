@@ -1,3 +1,4 @@
+@layer help {
 :root {
   --reference-paper: var(--course-page-bg);
   --reference-raised: var(--course-surface);
@@ -159,3 +160,11 @@ body.reference-page { min-width: 320px; margin: 0; background: var(--course-page
 .reference-role-map dt { padding: 13px 18px; border-right: 1px solid var(--reference-line); color: var(--reference-ink); font-size: .88rem; font-weight: 800; }
 .reference-role-map dd { display: flex; align-items: center; margin: 0; padding: 13px 18px; }
 .reference-role-map__slot { flex: 1; min-height: 22px; border-bottom: 1px dashed var(--course-line-control); color: var(--reference-muted); font-size: .78rem; }
+}
+
+/* The stacked roles table keeps whole words in every language. */
+@layer overrides {
+@media (max-width: 719px) {
+  #roles-c4 .reference-table tbody :is(th, td) { overflow-wrap: normal; }
+}
+}

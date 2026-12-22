@@ -1,4 +1,14 @@
 export const LANGUAGE_SWITCH_CSS = `
+/* An open menu may leave the bar: the rule sits in the layer of the bar. */
+@layer shell {
+.site-topbar:has(.language-switch[open]) {
+  contain: none;
+  overflow: visible;
+  z-index: 2147483647 !important;
+}
+.site-topbar:has(.language-switch[open]) .site-topbar__identity { overflow: visible; }
+}
+@layer language-switch {
 .language-switch {
   position: relative;
   z-index: 50;
@@ -33,12 +43,6 @@ export const LANGUAGE_SWITCH_CSS = `
   background: var(--course-white);
   box-shadow: 0 5px 18px var(--course-shade-graphite-20);
 }
-.site-topbar:has(.language-switch[open]) {
-  contain: none;
-  overflow: visible;
-  z-index: 2147483647 !important;
-}
-.site-topbar:has(.language-switch[open]) .site-topbar__identity { overflow: visible; }
 .site-page-actions:has(.language-switch[open]) {
   contain: none !important;
   overflow: visible !important;
@@ -58,7 +62,10 @@ export const LANGUAGE_SWITCH_CSS = `
   outline: 2px solid var(--course-green);
 }
 .language-switch a[aria-current="page"] { font-weight: 750; }
+}
 
+/* Two rows of the bar on wide phones: rules of the bar as well. */
+@layer shell {
 @media (min-width: 481px) and (max-width: 40rem) {
   html:not(:has(body[data-stage])):has(.site-topbar .site-page-actions .site-catalog-return) {
     --site-nav-reserve: 132px !important;
@@ -87,6 +94,7 @@ export const LANGUAGE_SWITCH_CSS = `
     margin-block-start: var(--site-nav-reserve);
     padding-block-start: 0;
   }
+}
 }
 `;
 

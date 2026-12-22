@@ -1,3 +1,4 @@
+@layer shell {
 :root {
   color-scheme: light; /* только светлая тема: см. DESIGN.md */
   --course-space-1: 4px;
@@ -272,3 +273,4 @@ html:has([data-global-nav])::before {
 }
 .site-nav-more:hover { border-color: var(--site-nav-accent); background: var(--site-nav-accent-soft); color: var(--site-nav-accent); }
 .site-nav-more[aria-expanded="true"] { background: var(--site-nav-accent-soft); color: var(--site-nav-accent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--site-nav-accent) 32%, transparent); }
+}

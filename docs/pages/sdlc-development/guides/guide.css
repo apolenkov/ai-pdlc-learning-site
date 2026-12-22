@@ -1,3 +1,4 @@
+@layer guide {
 :root {
   color-scheme: light;
   --paper: var(--course-page-bg);
@@ -110,7 +111,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
 
 /* Three cumulative base steps with parallel AI additions. */
 .route-page .hero { grid-template-columns: minmax(0, 1fr) 20rem; }
-.route-page .hero h1 { max-width: 850px; }
 .route-board { position: relative; display: grid; gap: 12px; }
 .route-board::before { position: absolute; z-index: 0; top: 36px; bottom: 36px; left: 34px; width: 2px; background: var(--line-strong); content: ""; }
 .route-row { position: relative; z-index: 1; display: grid; grid-template-columns: 68px minmax(0, 1fr) 52px minmax(0, .86fr); gap: 14px; align-items: stretch; }
@@ -172,7 +172,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
 .specification-bridge__note { grid-column: 1 / -1; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--course-blue) 20%, transparent); }
 .specification-bridge__note strong { color: var(--ink); }
 .star-route { margin-top: 18px; border-left-color: var(--amber); }
-.star-route .route-open { color: var(--green); }
 .r4-entries { display: grid; gap: 18px; margin: 18px 0; }
 .r4-entries .star-route { margin-top: 0; margin-bottom: 0; align-items: start; }
 .route-outcome { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 28px; align-items: center; margin: 18px 0 0 82px; padding: 24px; border: 1px solid var(--green); border-radius: var(--course-radius-lg); background: var(--green-soft); }
@@ -231,6 +230,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
   .route-tools + p { margin-top: 12px; }
 }
 
+}
+
+/* The smallest phones: these limits hold against every later layer. */
+@layer overrides {
 @media (max-width: 360px) {
   /* «Мета‑репозиторий» keeps a non-breaking hyphen, so the shared hero title must shrink to fit 320 px. */
   body[data-stage="delivery"] .hero h1,
@@ -242,4 +245,5 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
   body[data-stage="testing"] .check li,
   body[data-stage="release"] .check li,
   body[data-stage="observation"] .check li { overflow-wrap: anywhere; }
+}
 }

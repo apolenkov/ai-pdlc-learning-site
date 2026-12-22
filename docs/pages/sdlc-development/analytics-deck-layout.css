@@ -1,3 +1,4 @@
+@layer deck {
     .local-flow .stage {
       min-height: 8rem;
       align-content: start;
@@ -138,3 +139,4 @@
       border-radius: var(--radius-panel);
       background: var(--color-ink-raised);
     }
+}

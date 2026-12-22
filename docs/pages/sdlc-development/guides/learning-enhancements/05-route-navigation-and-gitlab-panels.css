@@ -1,3 +1,4 @@
+@layer lessons.route-navigation-and-gitlab-panels {
 /* Optional step disclosures render as one quiet row of closed siblings after the result. */
 .step-copy>details{margin-top:12px}
 .step-copy>details>summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
@@ -32,7 +33,7 @@
 /* Optional-stage banner after the hero summary and muted optional footer link. */
 .git-process{grid-column:1/-1;margin:0 0 20px;padding:18px 20px;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;background:var(--raised)}
 .git-process h2{margin:0 0 12px;font:700 1.25rem/1.2 var(--display)}
-.git-process-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none;counter-reset:git-step}
+.git-process-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:0 0 0 1.25rem;list-style:none;counter-reset:git-step}
 .git-process-map li{min-width:0;padding:10px;border:1px solid var(--line);border-radius:8px;counter-increment:git-step;scroll-margin-top:var(--site-nav-reserve,112px)}
 .git-process-map li::before{content:counter(git-step,decimal-leading-zero);display:block;color:var(--green);font:800 13px var(--utility)}
 .git-process-map strong,.git-process-map span{display:block}
@@ -55,7 +56,7 @@
 .step-toc a{display:block;padding:6px 0;color:var(--ink)}
 .step-toc a:hover{color:var(--green)}
 .step-list>li{scroll-margin-top:calc(var(--site-nav-reserve,112px) + 16px)}
-.step-toc a:focus-visible,.footer-nav a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.step-toc a:focus-visible,.footer-nav a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 /* Every collapsed block shows the same triangle marker: closed points right, open points down. */
 .step-trouble>summary::before,.step-screenshots>summary::before,.step-platforms>summary::before,.beginner-extra:not(.beginner-extra--secondary)>summary::before,.step-model>summary::before{content:"";flex:none;width:0;height:0;margin-right:10px;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid currentColor}
 .step-trouble[open]>summary::before,.step-screenshots[open]>summary::before,.step-platforms[open]>summary::before,.beginner-extra[open]:not(.beginner-extra--secondary)>summary::before,.step-model[open]>summary::before{transform:rotate(90deg)}
@@ -84,15 +85,15 @@
 
 /* Static teaching panels use GitLab field names and keep every branch readable. */
 .mockup-gitlab{padding:16px;font:400 .9rem/1.5 var(--body)}
-.mockup-gitlab__path{margin:0 0 12px;font-weight:750}
+.mockup-gitlab__path{margin:0;font-weight:750}
 .mockup-gitlab__fields{display:grid;gap:12px;margin:0 0 16px}
 .mockup-gitlab__fields--branches{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mockup-gitlab__field{min-width:0}
 .mockup-gitlab__field dt{margin-bottom:4px;font-weight:750}
 .mockup-gitlab__field dd{margin:0;padding:10px 12px;border:1px solid var(--line-strong);border-radius:var(--course-radius-xs);background:var(--paper);overflow-wrap:anywhere}
-.mockup-gitlab__cue{margin:0 0 12px}
+.mockup-gitlab__cue{margin:0}
 .mockup-gitlab__button{display:inline-block;padding:8px 14px;border-radius:var(--course-radius-xs);background:var(--green);color:var(--course-white);font-weight:750}
-.mockup-gitlab__reviewers{display:grid;gap:0;list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--course-radius-xs)}
+.mockup-gitlab__reviewers{display:grid;gap:8px;list-style:none;margin:0;padding:0 0 0 1.25rem;border:1px solid var(--line);border-radius:var(--course-radius-xs)}
 .mockup-gitlab__reviewer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px;overflow-wrap:anywhere}
 .mockup-gitlab__reviewer+.mockup-gitlab__reviewer{border-top:1px solid var(--line)}
 .mockup-gitlab__note{grid-column:1/-1;color:var(--muted)}
@@ -107,4 +108,12 @@
 .step-mockup:has(.mockup-gitlab) .mockup-window__bar,.mockup-gitlab .mockup-gitlab__reviewer{max-width:none}
 /* guide.css `.card p{margin:0}` outranks the single-class rule above: restore the gap under the reviewers. */
 .mockup-gitlab .mockup-gitlab__approved{margin:12px 0 0;color:var(--green)}
+}
 
+/* The default focus ring of a fold: a panel with a ring of its own keeps it. */
+@layer guide {
+summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+}
+@layer overrides {
+.shell .route-block-title{overflow-wrap:anywhere}
+}

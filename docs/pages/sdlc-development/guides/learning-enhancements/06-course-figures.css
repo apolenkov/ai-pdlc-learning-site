@@ -1,3 +1,4 @@
+@layer lessons.course-figures {
 /* Shared course diagrams: trusted, open illustrations ahead of the actions. */
 .course-figure {
   margin: 20px 0;
@@ -82,4 +83,4 @@
   .course-figure__stages li { font-size: .8125rem; overflow-wrap: anywhere; }
 }
 .course-figure button:hover:not(:disabled) { border-color: var(--course-green); background: var(--course-green-soft); }
-
+}

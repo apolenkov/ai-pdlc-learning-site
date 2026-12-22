@@ -1,3 +1,4 @@
+@layer lessons.route-hub-layout {
 /* Расположение страниц курса с картой (guides/index.html и guides/intent.html, body.route-page).
    Правила только для этих двух страниц: шаги курса и общий guide.css не меняются.
    Номера — дефекты расположения из замера 1440×900. */
@@ -65,8 +66,12 @@
 @media(min-width:1101px){
   .route-page .r4-entries>[aria-labelledby="star-route-title"]{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
 }
+}
 
+/* Exceptions of these pages to the shared frame and to later layers. */
+@layer overrides {
 /* The root already reserves the visible bars. Keep the rest of the menu height for a direction change during the jump. */
 html.has-course-route body.route-page:has([data-global-nav]) :is(#content,[id]){
   scroll-margin-top:max(0px,calc(var(--route-origin-top,76px) - var(--route-top,0px)))
+}
 }

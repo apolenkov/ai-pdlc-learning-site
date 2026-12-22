@@ -1,5 +1,6 @@
 @import url("./site-nav-frame.css");
 
+@layer shell {
 /* Reserve the space formerly occupied by the nav in pages whose markup puts
    it inside `.shell`. The nav itself is fixed, while the following content
    keeps its original visual start position and cannot slide underneath it. */
@@ -359,4 +360,5 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
 @media (max-width: 700px) {
   /* The caption stays one full-width line above the stacked rows. */
   :root .intent-table caption { display: block; width: 100%; }
+}
 }

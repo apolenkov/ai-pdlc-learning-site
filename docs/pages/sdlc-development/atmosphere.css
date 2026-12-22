@@ -1,3 +1,4 @@
+@layer atmosphere {
 :root {
   /* Shared color tokens. */
   --atmos-teams-tint: var(--course-team-plum-8);
@@ -42,3 +43,4 @@ html[data-atmos] .atmos-topo {
 }
 html[data-atmos] .atmos-topo .line  { fill: none; stroke: var(--atmos-topo-line); stroke-width: 1.2; }
 html[data-atmos] .atmos-topo .index { fill: none; stroke: color-mix(in srgb, var(--course-green) 32%, transparent); stroke-width: 1.6; }
+}

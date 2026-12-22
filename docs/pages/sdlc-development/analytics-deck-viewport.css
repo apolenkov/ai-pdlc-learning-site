@@ -1,3 +1,4 @@
+@layer deck {
     /* P11-768: just above the tablet breakpoint the seven stage columns keep 12px padding and one
        stage word no longer fits; the tablet padding carries over while the slide is still narrow. */
     @media (min-width: 1024px) and (max-width: 1180px) {
@@ -188,3 +189,4 @@
       .slide:last-child { break-after: auto; }
       .slide::after { display: none; }
     }
+}

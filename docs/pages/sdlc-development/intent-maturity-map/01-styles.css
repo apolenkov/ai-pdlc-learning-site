@@ -1,3 +1,4 @@
+@layer maturity-map {
 :root {
   color-scheme: light;
   --color-paper: var(--course-paper-0);
@@ -60,7 +61,6 @@ h3 { font-size: 1rem; }
 .source-note { color: var(--color-muted); font-size: .88rem; }
 .source-note p { margin-bottom: var(--space-2); }
 .skip-link { position: fixed; top: -80px; left: var(--space-4); z-index: 100; min-height: 44px; padding: var(--space-2) var(--space-4); border: 2px solid var(--color-focus); border-radius: var(--radius-control); background: var(--color-raised); color: var(--color-ink); font-weight: 800; box-shadow: var(--shadow); }
-.skip-link:focus-visible { top: var(--space-4); }
 #main-content { scroll-margin-top: calc(var(--site-nav-reserve, 112px) + var(--space-3)); }
 [id^="activity-pair-"], [id^="view-"] { scroll-margin-top: calc(var(--site-nav-reserve, 112px) + var(--tabs-sticky-height) + var(--space-3)); }
 .footer-note { margin-top: var(--space-6); color: var(--color-muted); font-size: .8rem; overflow-wrap: anywhere; word-break: break-word; }
@@ -70,3 +70,10 @@ h3 { font-size: 1rem; }
 .panel-heading p { color: var(--color-muted); margin-bottom: 0; font-size: .9rem; }
 .panel-heading p a { display: inline; }
 [data-view-panel][hidden] { display: none; }
+}
+
+/* The skip link of this page differs from the shared one of site-nav-frame.css. */
+@layer overrides {
+.skip-link:hover { color: var(--color-forest); }
+.skip-link:focus-visible { top: var(--space-4); }
+}

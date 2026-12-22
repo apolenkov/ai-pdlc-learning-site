@@ -7,41 +7,43 @@
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
 <title>Кредитный калькулятор — описание · Пример · AI PDLC Learning</title>
 <style>
-:root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; color: #24334b; background: #f5f6f8; line-height: 1.65; }
+@layer guide {
+:root { --line: var(--course-map-line); color-scheme: light; font-family: Arial, Helvetica, sans-serif; color: var(--course-export-ink); background: var(--course-export-paper); line-height: 1.65; }
 * { box-sizing: border-box; }
 body { margin: 0; }
-.export-header { padding: 18px max(24px, calc((100% - 1120px) / 2)); border-bottom: 1px solid #d5dde6; background: #fff; color: #47576d; font-size: 15px; }
+.export-header { padding: 18px max(24px, calc((100% - 1120px) / 2)); border-bottom: 1px solid var(--course-export-line); background: var(--course-white); color: var(--course-export-muted); font-size: 15px; }
 .export-header .language-switch { vertical-align: middle; margin-inline-end: 12px; }
 .export-back { display: inline-block; margin-inline-start: 16px; font-weight: 700; }
-main { max-width: 1120px; margin: 32px auto 56px; padding: 40px 48px; background: #fff; border: 1px solid #d5dde6; border-radius: 8px; overflow-wrap: anywhere; }
+main { max-width: 1120px; margin: 32px auto 56px; padding: 40px 48px; background: var(--course-white); border: 1px solid var(--course-export-line); border-radius: 8px; overflow-wrap: anywhere; }
 h1, h2 { overflow-wrap: normal; hyphens: manual; }
-h1 { font-size: 32px; line-height: 1.25; margin: 0 0 24px; text-wrap: balance; color: #17263c; }
-h2 { font-size: 23px; line-height: 1.4; margin: 36px 0 14px; color: #17263c; scroll-margin-top: 24px; }
+h1 { font-size: 32px; line-height: 1.25; margin: 0 0 24px; text-wrap: balance; color: var(--course-export-ink-strong); }
+h2 { font-size: 23px; line-height: 1.4; margin: 36px 0 14px; color: var(--course-export-ink-strong); scroll-margin-top: 24px; }
 p, ul { margin: 12px 0; }
 ul { padding-left: 25px; }
 li + li { margin-top: 8px; }
-blockquote { margin: 20px 0; border-left: 3px solid #b3c5d6; padding: 4px 20px; color: #47576d; background: #f7f9fc; }
+blockquote { margin: 20px 0; border-left: 3px solid var(--course-export-line-strong); padding: 4px 20px; color: var(--course-export-muted); background: var(--course-export-panel); }
 blockquote p { margin: 6px 0; }
-.page-meta { margin: 26px 0; padding: 22px 24px; background: #f7f9fc; border: 1px solid #d5dde6; border-radius: 4px; font-size: 15px; }
+.page-meta { margin: 26px 0; padding: 22px 24px; background: var(--course-export-panel); border: 1px solid var(--course-export-line); border-radius: 4px; font-size: 15px; }
 .page-meta div { display: grid; grid-template-columns: 185px minmax(0, 1fr); gap: 16px; padding: 4px 0; }
-.page-meta dt { color: #47576d; }
+.page-meta dt { color: var(--course-export-muted); }
 .page-meta dd { margin: 0; min-width: 0; }
 table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
-th, td { padding: 12px 14px; text-align: left; vertical-align: top; border: 1px solid #d5dde6; }
-th { background: #edf2f7; font-weight: 700; }
+th, td { padding: 12px 14px; text-align: left; vertical-align: top; border: 1px solid var(--course-export-line); }
+th { background: var(--course-export-head); font-weight: 700; }
 th:nth-child(1) { width: 10%; }
 th:nth-child(2) { width: 14%; }
 th:nth-child(3) { width: 19%; }
 .table-scroll { overflow-x: auto; }
 th:nth-child(-n+3), td:nth-child(-n+3) { white-space: nowrap; }
-.table-scroll:focus-visible { outline: 3px solid #245eb6; outline-offset: 2px; }
+.table-scroll:focus-visible { outline: 3px solid var(--course-export-focus); outline-offset: 2px; }
 .table-hint { display: none; }
-a { color: #174d8a; text-underline-offset: 3px; }
-a:focus-visible { outline: 3px solid #245eb6; outline-offset: 4px; }
-.skip-link { position: absolute; left: 20px; top: -60px; padding: 10px 16px; background: #fff; z-index: 1; }
+a { color: var(--course-export-link); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--course-export-focus); outline-offset: 4px; }
+.skip-link { position: absolute; left: 20px; top: -60px; padding: 10px 16px; background: var(--course-white); z-index: 1; }
 .skip-link:focus { top: 12px; }
-@media (max-width: 760px) { main { margin: 16px; padding: 24px 18px; } h1 { font-size: 26px; } .page-meta div { grid-template-columns: 1fr; gap: 0; } th, td { padding: 8px; font-size: 13px; } .table-hint { display: block; margin: 0 0 8px; color: #47576d; font-size: 13px; } .table-scroll table { min-width: 480px; } }
-@media print { :root { background: #fff; } main { border: 0; margin: 0; padding: 0; } .export-header, .skip-link { display: none; } }
+@media (max-width: 760px) { main { margin: 16px; padding: 24px 18px; } h1 { font-size: 26px; } .page-meta div { grid-template-columns: 1fr; gap: 0; } th, td { padding: 8px; font-size: 13px; } .table-hint { display: block; margin: 0 0 8px; color: var(--course-export-muted); font-size: 13px; } .table-scroll table { min-width: 480px; } }
+@media print { :root { background: var(--course-white); } main { border: 0; margin: 0; padding: 0; } .export-header, .skip-link { display: none; } }
+}
 </style>
 </head>
 <body>

@@ -95,7 +95,7 @@ await test('every styled page links the colour tokens before any other style', a
   assert.ok(styled > 48, `styled pages: ${styled}`);
 });
 
-await test('the published guide stylesheet imports every part once in numbered order', async () => {
+await test('the published guide stylesheet imports every part once', async () => {
   const files = await partFiles(join(pages, 'guides/learning-enhancements'));
   assert.deepEqual(files, [...guideOrder].sort(), 'guide part files');
   const plan = await planLearningSite();

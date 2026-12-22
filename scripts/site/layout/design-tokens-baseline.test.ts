@@ -14,6 +14,12 @@ const STYLESHEETS = readdirSync(PAGES, { recursive: true, encoding: 'utf8' })
   .filter((file) => file.endsWith('.css'))
   .map((file) => file.replaceAll('\\', '/'))
   .sort();
+/** Pages with a style block of their own. */
+const STYLED_PAGES = readdirSync(PAGES, { recursive: true, encoding: 'utf8' })
+  .filter((file) => file.endsWith('.html'))
+  .map((file) => file.replaceAll('\\', '/'))
+  .filter((file) => readFileSync(resolve(PAGES, file), 'utf8').includes('<style'))
+  .sort();
 
 type Ceilings = Omit<CoreMetrics, 'rawColors'>;
 /** Radii off the scale and shadows spelled out in a rule may only get rarer; a file without a line has none.
@@ -101,7 +107,7 @@ const TOKEN_CONTRACT: Readonly<Record<string, string>> = {
 };
 
 await test('a stylesheet takes every colour from the token file', () => {
-  const now = measure(PAGES, STYLESHEETS);
+  const now = measure(PAGES, [...STYLESHEETS, ...STYLED_PAGES]);
   assert.ok((now[TOKENS]?.rawColors ?? 0) > 0, `${TOKENS} holds the colour values`);
   const raw = Object.entries(now)
     .filter(([file, { rawColors }]) => file !== TOKENS && rawColors > 0)
@@ -117,11 +123,14 @@ await test('every shared colour that a stylesheet reads is defined', () => {
       [...read(file).matchAll(/(--course-[\w-]+)\s*:/gu)].map(([, name]) => name),
     ),
   );
-  const missing = [...STYLESHEETS.map(read), LANGUAGE_SWITCH_CSS].flatMap((css) =>
-    [...css.matchAll(/var\((--course-[\w-]+)\)/gu)]
-      .map(([, name]) => name!)
-      .filter((name) => !defined.has(name)),
-  );
+  const missing = [...STYLESHEETS, ...STYLED_PAGES]
+    .map(read)
+    .concat(LANGUAGE_SWITCH_CSS)
+    .flatMap((css) =>
+      [...css.matchAll(/var\((--course-[\w-]+)\)/gu)]
+        .map(([, name]) => name!)
+        .filter((name) => !defined.has(name)),
+    );
   assert.deepEqual([...new Set(missing)], []);
 });
 

@@ -1,3 +1,4 @@
+@layer landing {
 .route-sub {
   flex: 1 1 auto;
 }
@@ -434,4 +435,5 @@ a.route-stage:focus-visible .route-stage__chip {
   color: var(--catalog-route);
   text-wrap: balance;
   animation: none;
+}
 }

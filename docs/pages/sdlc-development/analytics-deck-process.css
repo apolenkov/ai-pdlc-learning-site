@@ -1,3 +1,4 @@
+@layer deck {
     .card-copy { margin: 0; color: var(--color-text-secondary); font-size: clamp(0.82rem, 1vw, 1rem); text-wrap: pretty; }
 
     body.is-presentation #slide-1 {
@@ -95,3 +96,4 @@
     .roadmap-time { color: var(--color-coral); font-family: var(--font-mono); font-size: clamp(0.75rem, 0.8vw, 0.84rem); font-weight: 740; letter-spacing: 0.08em; text-transform: uppercase; }
     .evidence { margin-top: auto; padding-top: var(--space-3); border-top: 1px solid var(--color-line); color: var(--color-text-primary); font-size: clamp(0.75rem, 0.88vw, 0.92rem); font-weight: 650; text-wrap: pretty; }
     .evidence-label { color: var(--color-green); }
+}

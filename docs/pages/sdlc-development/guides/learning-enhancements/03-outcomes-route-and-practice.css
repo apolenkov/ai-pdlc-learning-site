@@ -1,3 +1,4 @@
+@layer lessons.outcomes-route-and-practice {
 .step-screenshots{margin-top:12px;border:1px solid var(--line);border-radius:var(--course-radius-md);background:var(--raised)}
 .step-screenshots summary{padding:11px 13px;color:var(--green);font-size:.84rem;font-weight:850;cursor:pointer;user-select:none}
 .step-screenshots[open] summary{border-bottom:1px solid var(--line)}
@@ -6,7 +7,6 @@ details.step-screenshots:not([open])>.step-screenshot-grid{display:none}
 .step-screenshots .step-reference{margin:0;border:1px solid var(--line);border-radius:var(--course-radius-md)}
 .step-trouble{margin:12px 0 0;padding:9px 11px;border-left:3px solid var(--amber);background:var(--course-amber-surface)}
 .step-trouble>summary{color:var(--course-amber-brown)}
-.step-trouble p{margin-top:3px!important;color:var(--course-ink-warm)!important;font-size:.86rem!important}
 .step-result{margin-top:10px!important;padding-left:11px;border-left:3px solid var(--green);color:var(--ink)!important}
 .step-copy>p:not(.step-result){max-width:78ch}
 .step-result strong{color:var(--green)}
@@ -46,4 +46,4 @@ details.step-screenshots:not([open])>.step-screenshot-grid{display:none}
   .step-platforms>div{grid-template-columns:1fr}
   .beginner-glossary>div{grid-template-columns:1fr;gap:3px}
 }
-
+}
