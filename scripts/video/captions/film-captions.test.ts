@@ -29,8 +29,7 @@ await test('no caption line of any film ends with a short preposition', async ()
       .split('\n')
       .map((line, index) => ({ text: line.trimEnd(), number: index + 1 }))
       .filter(
-        ({ text }) =>
-          !text.includes('-->') && /[\s\u00a0](?:в|к|с|у|о|от|по|на|до|за|из)$/iu.test(text),
+        ({ text }) => !text.includes('-->') && /\s(?:в|к|с|у|о|от|по|на|до|за|из)$/iu.test(text),
       );
     assert.deepEqual(
       hanging,

@@ -3,8 +3,8 @@ import type { LearnerGuides } from '../../learner-guide-types.ts';
 export type { GuideId, LearnerGuides } from '../../learner-guide-types.ts';
 export {
   assertVsCodeCloneNames,
-  visibleStepText,
   stepDisclosures,
+  visibleStepText,
 } from './learner-guide-contract-common.ts';
 import { semanticCopy } from './learner-guide-contract-common.ts';
 import { assertEveryGuide } from './learner-guide-contract-stages-shared.ts';

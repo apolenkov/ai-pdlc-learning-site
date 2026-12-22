@@ -220,19 +220,19 @@ const KIND_WORDS = [
   'спис[а-яё]*',
 ].join('|');
 const kindAfter = new RegExp(
-  `(?<![а-яёА-ЯЁ])(?<kind>${KIND_WORDS})[^.!?,;:<>—–]{0,24}?(?<![а-яёА-ЯЁ])(?<dir>ниже|выше)(?![а-яёА-ЯЁ])`,
+  `(?<![а-яё])(?<kind>${KIND_WORDS})[^.!?,;:<>—–]{0,24}?(?<![а-яё])(?<dir>ниже|выше)(?![а-яё])`,
   'giu',
 );
 const kindBefore = new RegExp(
-  `(?<![а-яёА-ЯЁ])(?<dir>ниже|выше)(?![а-яёА-ЯЁ])[^.!?,;:<>—–]{0,24}?(?<kind>${KIND_WORDS})`,
+  `(?<![а-яё])(?<dir>ниже|выше)(?![а-яё])[^.!?,;:<>—–]{0,24}?(?<kind>${KIND_WORDS})`,
   'giu',
 );
 const kindRule = (kind: string): KindRule | undefined =>
   KINDS.find((entry) => entry.kind.test(kind.toLowerCase()));
 const quotedRef =
-  /«(?<name>[^»]{2,80})»[^.!?,;:<>—–]{0,24}?(?<![а-яёА-ЯЁ])(?<dir>ниже|выше)(?![а-яёА-ЯЁ])/giu;
+  /«(?<name>[^»]{2,80})»[^.!?,;:<>—–]{0,24}?(?<![а-яё])(?<dir>ниже|выше)(?![а-яё])/giu;
 const quotedRefReverse =
-  /(?<![а-яёА-ЯЁ])(?<dir>ниже|выше)(?![а-яёА-ЯЁ])[^.!?,;:<>—–]{0,24}?«(?<name>[^»]{2,80})»/giu;
+  /(?<![а-яё])(?<dir>ниже|выше)(?![а-яё])[^.!?,;:<>—–]{0,24}?«(?<name>[^»]{2,80})»/giu;
 const PAGE_REFERENCE = /на\s+(?:этой\s+)?страниц|href="#/u;
 
 /**
@@ -307,7 +307,7 @@ const kindViolation = (
 };
 
 const quotedViolation = (
-  item: Item,
+  _item: Item,
   items: readonly Item[],
   target: string,
   dir: string,

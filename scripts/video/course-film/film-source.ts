@@ -44,7 +44,7 @@ const loadFromSite = async (): Promise<HlsLibrary> => {
 export const filmSource = (video: FilmElement): string | undefined =>
   requested.get(video) ?? (video.src || video.querySelector('source')?.src);
 
-const appleBrowser = (): boolean => globalThis.navigator?.vendor?.startsWith('Apple') === true;
+const appleBrowser = (): boolean => globalThis.navigator?.vendor?.startsWith('Apple') ?? false;
 
 export type FileRequest = (
   url: string,

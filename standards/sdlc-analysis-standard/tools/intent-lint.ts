@@ -231,9 +231,7 @@ const fieldValue = (
         .map(escapeRegExp)
         .join('|')})[\\p{Zs}\\t]*:`
     : '';
-  const stop = stops.length
-    ? `(?=${followingField}|${boundary}|$)`
-    : `(?=${boundary}|$)`;
+  const stop = stops.length ? `(?=${followingField}|${boundary}|$)` : `(?=${boundary}|$)`;
   const value = new RegExp(
     `${fieldPrefix(field)}[\\p{Zs}\\t]*([^\\r\\n\\u2028\\u2029]*?)${stop}`,
     'mu',
@@ -251,7 +249,15 @@ const splitRow = (line: string): string[] => {
   return cells;
 };
 
-const allSectionLabels = (rules: LanguageRules): string[] => Object.values(rules.sections);
+const allSectionLabels = (rules: LanguageRules): string[] => [
+  rules.sections.problem,
+  rules.sections.outcome,
+  rules.sections.boundaries,
+  rules.sections.success,
+  rules.sections.questions,
+  rules.sections.plan,
+  rules.sections.risks,
+];
 
 const startsField = (text: string, field: string): boolean =>
   new RegExp(fieldPrefix(field), 'mu').test(text);
@@ -315,7 +321,7 @@ const lintSections = (
 
 const hasReason = (value: string, undefinedPattern: RegExp, reasonPattern: RegExp): boolean => {
   const match = undefinedPattern.exec(value);
-  if (match === null || match.index === undefined) return true;
+  if (match === null) return true;
   return reasonPattern.test(value.slice(match.index + match[0].length));
 };
 

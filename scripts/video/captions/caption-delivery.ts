@@ -172,6 +172,9 @@ function pairEnglish(ru: Cue[], en: Cue[], pairs: Edits['pairs'], slug: string):
   return matched;
 }
 
+const screenText = (language: TranslatedLanguage, caption: string): string =>
+  `${language === 'en' ? 'On screen: ' : 'על המסך: '}${caption}`;
+
 const rightToLeft = (text: string): string =>
   text
     .split('\n')
@@ -233,10 +236,11 @@ function render(
       );
       ids.add(id);
       previousEnd = end;
-      const text: string = `${language === 'en' ? 'On screen: ' : 'על המסך: '}${screen[language]}`;
+      const caption: string = language === 'en' ? screen.en : screen.he;
+      const text = screenText(language, caption);
       const lines = text.split('\n');
       assert.ok(
-        screen[language].trim() &&
+        caption.trim() &&
           lines.length <= 2 &&
           lines.every((line) => line.trim() && (language !== 'en' || [...line].length <= 42)) &&
           [...text].length * 1000 <= 20 * (end - start),

@@ -17,7 +17,7 @@ function fail(message: string): never {
   process.exit(1);
 }
 
-function run(command: string, args: string[], mode: string = 'inherit'): string {
+function run(command: string, args: string[], mode = 'inherit'): string {
   const fd = mode === 'inherit' || mode === 'capture' ? undefined : openSync(mode, 'w');
   const result = spawnSync(command, args, {
     encoding: 'utf8',
@@ -177,7 +177,7 @@ const duration = run(
   'capture',
 );
 if (frames !== '2118') fail('Unexpected frame count: ' + frames);
-if (!(Math.abs(Number(duration) - 70.6) <= 0.08)) fail('Unexpected video duration: ' + duration);
+if (Math.abs(Number(duration) - 70.6) > 0.08) fail('Unexpected video duration: ' + duration);
 run('ffmpeg', ['-hide_banner', '-v', 'error', '-xerror', '-i', output, '-f', 'null', '-']);
 const finalLog = work + '/final-loudness.json';
 run(

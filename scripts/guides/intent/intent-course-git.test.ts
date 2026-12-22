@@ -38,7 +38,8 @@ const isolatedEnv = (): NodeJS.ProcessEnv => {
     GIT_CONFIG_GLOBAL: '/dev/null',
     GIT_TERMINAL_PROMPT: '0',
   };
-  for (const name of ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE']) delete env[name];
+  for (const name of ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE'])
+    Reflect.deleteProperty(env, name);
   return env;
 };
 

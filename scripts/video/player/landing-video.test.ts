@@ -201,7 +201,7 @@ await test('English landing video uses verified English captions and chapter tra
   process.env.COURSE_NAV = 'public';
   t.after(() => {
     for (const [name, value] of Object.entries(original)) {
-      if (value === undefined) delete process.env[name];
+      if (value === undefined) Reflect.deleteProperty(process.env, name);
       else process.env[name] = value;
     }
   });
@@ -233,7 +233,7 @@ await test('public build embeds the verified release and its local tracks only w
   const original = { ...process.env };
   t.after(() => {
     for (const name of ['PAGES_WITH_VIDEO', 'COURSE_NAV']) {
-      if (original[name] === undefined) delete process.env[name];
+      if (original[name] === undefined) Reflect.deleteProperty(process.env, name);
       else process.env[name] = original[name];
     }
   });

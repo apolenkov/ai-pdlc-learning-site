@@ -84,8 +84,8 @@ import {
   parseTruePeakDb,
 } from './voice-only-p6.ts';
 
-export * from './voice-only-plan.ts';
 export * from './voice-only-p6.ts';
+export * from './voice-only-plan.ts';
 
 export const COMMAND_TIMEOUT_MS = 1_200_000;
 export const MAX_BUFFER = 64 * 1024 * 1024;
@@ -218,10 +218,7 @@ function encodePass2(
 ) {
   const requested = o.encoder ?? DEFAULT_ENCODER;
   const ceilingDb = o.preEncoderCeilingDb ?? null;
-  must(
-    AUDIO_ENCODERS.includes(requested),
-    `кодер ${String(requested)} не из ${AUDIO_ENCODERS.join('|')}`,
-  );
+  must(AUDIO_ENCODERS.includes(requested), `кодер ${requested} не из ${AUDIO_ENCODERS.join('|')}`);
   const encode = (enc: AudioEncoder, logPath: string): Pass2 => {
     const argv2 = buildPass2Argv(c, plan, measured, paths.out, enc, ceilingDb, o.audioBitrate);
     assertArgv(argv2, 'pass2');
@@ -267,9 +264,7 @@ function encodePass2(
     last: encode(FALLBACK_ENCODER, paths.log2),
   };
 }
-export interface Receipt {
-  [k: string]: unknown;
-}
+export type Receipt = Record<string, unknown>;
 export function runVoiceOnly(
   c: Config,
   o: Options,

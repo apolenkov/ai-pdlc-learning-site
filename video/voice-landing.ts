@@ -58,7 +58,7 @@ const pair = (mp3: string, alignment: string) => ({ mp3, alignment });
 const v3Pair = (name: string, id: string) =>
   pair(resolve(v3Dir(name), `block-${id}.mp3`), resolve(v3Dir(name), `block-${id}.alignment.json`));
 const scenePair = (name: string, id: string) => {
-  const nn = String(id).padStart(2, '0');
+  const nn = id.padStart(2, '0');
   return pair(
     resolve(voDir(name), `scene-${nn}.mp3`),
     resolve(voDir(name), `scene-${nn}.alignment.json`),
@@ -282,7 +282,7 @@ const buildVo = (name: string, cfg: Partial<Film> = {}) => {
   const lastId = String(Math.max(...scenes.map((s) => Number(s.n))));
   mkdirSync(voDir(name), { recursive: true });
   for (const id of ids) {
-    const nn = String(id).padStart(2, '0');
+    const nn = id.padStart(2, '0');
     const mp3 = resolve(v3Dir(name), `block-${id}.mp3`);
     const align = resolve(v3Dir(name), `block-${id}.alignment.json`);
     if (!pairOk(mp3, align)) throw new Error(`${name}: нет озвучки для блока ${id}`);
@@ -299,7 +299,7 @@ const buildVo = (name: string, cfg: Partial<Film> = {}) => {
     const speechEnd = alignData.character_end_times_seconds.at(-1)!;
     const tail = id === lastId ? (cfg.finalTail ?? FINAL_TAIL) : (cfg.tail ?? TAIL);
     const duration = Math.ceil((Math.max(audioDuration, speechEnd) + tail) * 10) / 10;
-    const scene = scenes.find((s) => String(s.n) === String(id));
+    const scene = scenes.find((s) => String(s.n) === id);
     if (!scene) throw new Error(`${name}: сцена ${id} не найдена в scenes.json`);
     scene.audio = `assets/vo/scene-${nn}.mp3`;
     scene.audioDuration = Number(audioDuration.toFixed(2));

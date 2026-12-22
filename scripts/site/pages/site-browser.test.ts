@@ -302,8 +302,8 @@ await Promise.all([
         assert.ok(value.includes('"Markdown, Git ו-GitLab"'), `${name}: straight prep quotes`);
         assert.ok(value.includes('"כוונה ותוכנית"'), `${name}: straight course quotes`);
         assert.ok(value.includes('למתחילים'), `${name}: names beginners`);
-        assert.match(value, /לבעלי[\s\u00a0]+מוצר/u, `${name}: indefinite product owners`);
-        assert.doesNotMatch(value, /לבעלי[\s\u00a0]+המוצר/u, `${name}: no definite article`);
+        assert.match(value, /לבעלי\s+מוצר/u, `${name}: indefinite product owners`);
+        assert.doesNotMatch(value, /לבעלי\s+המוצר/u, `${name}: no definite article`);
       }
     } finally {
       await page.close();

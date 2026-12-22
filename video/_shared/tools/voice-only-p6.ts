@@ -19,14 +19,14 @@ export function p6(
   const { integratedMin: lo, integratedMax: hi, truePeakMax: tpMax } = P6_WINDOW;
   const reasons: string[] = [];
   const outside = (v: number): boolean => !(v >= lo && v <= hi);
-  if (!(encodedTruePeakDb <= tpMax))
+  if (encodedTruePeakDb > tpMax)
     reasons.push(`true peak готового файла ${encodedTruePeakDb} > ${tpMax}`);
   if (outside(encodedIntegratedLufs))
     reasons.push(`громкость I готового файла ${encodedIntegratedLufs} вне [${lo}, ${hi}]`);
   const i = Number(o['output_i']);
   const tp = Number(o['output_tp']);
   if (outside(i)) reasons.push(`output_i ${i} вне [${lo}, ${hi}]`);
-  if (!(tp <= tpMax)) reasons.push(`output_tp ${tp} > ${tpMax}`);
+  if (tp > tpMax) reasons.push(`output_tp ${tp} > ${tpMax}`);
   return { pass: reasons.length === 0, reasons };
 }
 

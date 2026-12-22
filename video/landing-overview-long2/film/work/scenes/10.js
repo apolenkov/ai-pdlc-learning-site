@@ -1,4 +1,5 @@
 const g1 = el("s8-g"), g2 = el("s8-g"), g3 = el("s8-g");
+const MUTED = "#a3a9b4";
 gsap.set([g2, g3], { autoAlpha: 0 });
 const h1 = L.head("Куда идти <span>по роли</span>");
 const names = ["Намерение и план", "Анализ требований", "Архитектура и дизайн", "Реализация", "Тестирование", "Выпуск", "Наблюдение"];
@@ -19,7 +20,7 @@ const roles = [
 const FX = (i) => 190 + 250 * i, FY = 150;
 const prev = [];
 roles.forEach(([lab, at0, tg, col, tEnd], i) => {
-  const f = el("s8-f", F.person(120, "#a3a9b4", 5) + "<div class='f-lab' style='color:" + F.C.text + "'>" + lab + "</div>" + (i === 0 ? "<div class='f-tag now'>курс анализа</div>" : ""), g1);
+  const f = el("s8-f", F.person(120, MUTED, 5) + "<div class='f-lab' style='color:" + F.C.text + "'>" + lab + "</div>" + (i === 0 ? "<div class='f-tag now'>курс анализа</div>" : ""), g1);
   F.setPos(f, FX(i) - 120, FY); show(f, at0 - 0.15, 10);
   if (i === 0) { const tg1 = f.querySelector(".f-tag"); gsap.set(tg1, { autoAlpha: 0 }); tl.fromTo(tg1, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, t("курса анализа")); }
   tl.to(f.querySelector("svg"), { stroke: col, duration: 0.3 }, at0);

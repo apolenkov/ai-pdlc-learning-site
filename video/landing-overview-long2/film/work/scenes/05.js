@@ -1,4 +1,5 @@
 L.head("Главное условие — <span>репозиторий</span>");
+const MUTED = "#a3a9b4";
 const g1 = el("s5-g"), g2 = el("s5-g");
 gsap.set(g2, { autoAlpha: 0 });
 const sv = F.layer(g1);
@@ -7,7 +8,7 @@ const chips = [["mail", "Письма", 200, -2], ["link", "Чаты", 316, 1.5]
   const c = el("s5-chip", F.icon(ic, 40, F.C.t2) + txt, g1); c.style.top = top + "px"; c.style.transform = "rotate(" + rot + "deg)"; show(c, 0.5 + i * 0.25, 12); return c;
 });
 const cap = el("s5-cap", "агент на ощупь:<br>зацепиться не за что", g1); show(cap, 1.3);
-const wob = [226, 342, 458].map((y) => F.path(sv, `M 616 ${y} C 690 ${y}, 700 456, 740 456`, "#a3a9b4", 3, "10 12"));
+const wob = [226, 342, 458].map((y) => F.path(sv, `M 616 ${y} C 690 ${y}, 700 456, 740 456`, MUTED, 3, "10 12"));
 wob.forEach((p, i) => { gsap.set(p, { strokeDashoffset: 0, autoAlpha: 0 }); tl.to(p, { autoAlpha: 1, duration: 0.3 }, 0.9 + i * 0.15); });
 tl.to(wob, { strokeDashoffset: -88, duration: 5, ease: "none" }, 0.9);
 const ag = el("s5-ag", People.robotIcon(64), g1); show(ag, 0.8);

@@ -112,7 +112,7 @@ const fixture = (o: Opts = {}) => {
     music_frac: 0.9,
     end_silence_s: 0.1,
     ...o.metrics,
-  }).flatMap(([metric, value]) => (value === undefined ? [] : [{ metric, value }]));
+  }).map(([metric, value]) => ({ metric, value }));
   const list: unknown[] = o.junkMetric === undefined ? metrics : [...metrics, o.junkMetric];
   const earshot = write(
     'earshot.sh',

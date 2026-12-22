@@ -364,7 +364,7 @@ for (const producer of ['build-vo', 'build-captions']) {
               .slice(0, -1)
               .reduce((value, key) => value[key]!, plan);
             const key = path.at(-1)!;
-            if (mutation === 'missing') delete parent[key];
+            if (mutation === 'missing') Reflect.deleteProperty(parent, key);
             else parent[key] = String(parent[key]);
             writeFileSync(planFile, JSON.stringify(plan));
             const guard = noWritesGuard(dir),

@@ -118,7 +118,7 @@ for (const { nn, duration } of scenes) {
     ],
     'capture',
   );
-  if (!(Math.abs(Number(dur) - want / 30) < 0.02))
+  if (Math.abs(Number(dur) - want / 30) >= 0.02)
     fail(`СТОП: сцена ${nn} длится ${dur} с, ждём ${want / 30} с`);
 }
 const alignments = readdirSync(vo).filter(

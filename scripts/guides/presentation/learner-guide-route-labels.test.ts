@@ -330,7 +330,7 @@ await test('prose has zero unquoted "шаг N ·" references in every guide and 
   await t.test('catalog', () => assertRouteLabels(catalog, 'catalog'));
   for (const step of routeSteps) {
     await t.test(step.id, async () => {
-      assertRouteLabels(await renderGuide(step.id), `${step.id}`);
+      assertRouteLabels(await renderGuide(step.id), step.id);
     });
   }
 });

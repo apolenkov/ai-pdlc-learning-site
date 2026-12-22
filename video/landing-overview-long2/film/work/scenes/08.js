@@ -1,4 +1,5 @@
 const g1 = el("t8-g");
+const PANEL = "#171a21";
 L.head("Команды и поддержка <span>· 2 материала</span>");
 // карточки раздела главной #teams: названия и строки — со страницы (catalog.html)
 const mk = (ic, lab, ttl, body, x, tags) => {
@@ -16,6 +17,6 @@ show(atlas, t("два материала") - 0.2, 14);
 show(support, t("два материала") + 0.3, 14);
 // «оба открываются по коду доступа»
 [atlas, support].forEach((c) => { tl.to(c, { borderColor: F.C.acc, duration: 0.3 }, t("оба")); tl.to(c, { borderColor: F.C.line, duration: 0.35 }, t("Атлас") - 0.1); });
-const on = (c, at, off) => { tl.to(c, { borderColor: F.C.ok, backgroundColor: "rgba(60,207,145,.10)", duration: 0.3 }, at); if (off != null) tl.to(c, { borderColor: F.C.line, backgroundColor: "#171a21", duration: 0.35 }, off); };
+const on = (c, at, off) => { tl.to(c, { borderColor: F.C.ok, backgroundColor: "rgba(60,207,145,.10)", duration: 0.3 }, at); if (off != null) tl.to(c, { borderColor: F.C.line, backgroundColor: PANEL, duration: 0.35 }, off); };
 on(atlas, t("Атлас"), t("Карта «") - 0.1);
 on(support, t("Карта «"));
