@@ -41,7 +41,7 @@
   "После одобрения и разбора нитей": "After approval and resolving threads",
   "Правило приёмки и запрос на слияние (MR)": "Acceptance rule and merge request (MR)",
   "Правило приёмки и путь запроса на слияние": "Acceptance rule and merge request flow",
-  "Практика OpenSpec обязательна: перед ней поставьте Node.js (актуальную LTS) и OpenSpec CLI (заявка и согласование ИБ и ИТ — по предупреждению ниже). Шаги 1–3 курса идут в одной учебной папке; для шага 5 «Контекст продукта» предусмотрена отдельная копия репозитория требований.": "OpenSpec practice is mandatory: first install a current LTS Node.js and the OpenSpec CLI (request and security/IT approval follow the warning below). Steps 1–3 of the course run in one learning folder; step 5 “Product Context” uses a separate copy of the requirements repository.",
+  "Практика OpenSpec обязательна: перед ней поставьте Node.js 26 LTS (минимум для OpenSpec — 22.20.0) и OpenSpec CLI (заявка и согласование ИБ и ИТ — по предупреждению ниже). Шаги 1–3 курса идут в одной учебной папке; для шага 5 «Контекст продукта» предусмотрена отдельная копия репозитория требований.": "OpenSpec practice is mandatory: first install Node.js 26 LTS (OpenSpec minimum: 22.20.0) and the OpenSpec CLI (request and security/IT approval follow the warning below). Steps 1–3 of the course run in one learning folder; step 5 “Product Context” uses a separate copy of the requirements repository.",
   "Проверка моделью — не одобрение": "A model review is not approval",
   "Сначала подготовка →": "Start with preparation →",
   "Этап 02: шаг 1 «Требования в Git»": "Stage 02: step 1 “Requirements in Git”",

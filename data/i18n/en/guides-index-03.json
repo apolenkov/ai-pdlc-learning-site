@@ -33,7 +33,6 @@
   "Устройство решения — как будет сделано. Задачи — шаги реализации.": "Design describes how it will be done. Tasks are the implementation steps.",
   "Прослеживаемость · изменение": "Traceable · change",
   "После шага 2 «Проверяем и согласуем»": "After Step 2, “Review and Agree”",
-  "В той же папке подготовьте изменение в OpenSpec: перенесите все восемь сценариев шага 2 курса в действующее изменение и добавьте срок в годах. Требования пока описывают будущее поведение; задачи реализации остаются незавершёнными. Нужны Node.js 22.20.0+ и OpenSpec CLI.": "In the same folder, prepare an OpenSpec change. Copy all eight scenarios from course Step 2 into it and add the term in years. The requirements describe future behavior; implementation tasks remain unchecked. Node.js 22.20.0+ and the OpenSpec CLI are required.",
   "Исходное состояние и изменение": "Current state and change",
   "полный add-reset-and-years-term и одобрение людей в запросе на слияние — вход для шага 4 «Команда продукта», затем для шага 5 «Контекст продукта».": "The complete add-reset-and-years-term change and its approved merge request are the starting point for Step 4, “Product Team,” then Step 5, “Product Context.”",
   "аналитик переносит требования; команда проверяет по": "The analyst transfers the requirements. The team reviews them according to the",

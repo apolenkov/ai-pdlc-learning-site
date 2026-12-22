@@ -21,7 +21,6 @@
   "Удаление подготовлено к Commit; исходная версия остаётся в принятой ветке шага 2 и истории Git.": "The deletion is prepared for Commit; the original version remains in the accepted step 2 branch and in Git history.",
   "Удалите исходник": "Delete the source",
   "Установите зависимости проекта. В терминале:": "Install the project dependencies. In the terminal:",
-  "Установлены Git, Node.js 22.20.0+ и официальный OpenSpec CLI; отдельный учебный образец используют только при старте сразу с шага 3 «Изменение в OpenSpec».": "Git, Node.js 22.20.0+ and the official OpenSpec CLI are installed; the separate training sample is used only when starting directly at step 3 “Change in OpenSpec”.",
   "Уточнения согласуют с владельцем.": "Clarifications are agreed with the owner.",
   "Учебный образец на GitHub для старта с шага 3 «Изменение в OpenSpec» →": "Training sample on GitHub for starting at step 3 “Change in OpenSpec” →",
   "Учебный образец — подготовленная точка входа с приложением и собственным проверяемым состоянием, а не ваша история шагов 1–2 курса. Для каждого действия выберите UI или терминал, не выполняйте оба способа подряд.": "The training sample is a prepared entry point with the application and its own verifiable state, not your history from course steps 1–2. For each action, choose UI or terminal; do not do both in a row.",

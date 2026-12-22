@@ -4,7 +4,7 @@
   "Для этого гайда:": "For this guide:",
   "До выпуска": "Before release",
   "До выпуска выберите версию по SemVer: MAJOR — несовместимые изменения, MINOR — новые возможности с сохранением совместимости, PATCH — исправления с сохранением совместимости. Полный SHA коммита этого выпуска возьмите из": "Before release, choose the version by SemVer: MAJOR — incompatible changes, MINOR — new features with backward compatibility, PATCH — fixes with backward compatibility. Take the full SHA of this release commit from",
-  "Доступны VS Code, Git, Node.js 22.20.0+ и OpenSpec CLI; в папке кода открыт проверенный коммит.": "VS Code, Git, Node.js 22.20.0+, and OpenSpec CLI are available; the verified commit is open in the code folder.",
+  "Доступны VS Code, Git, Node.js 26 LTS (минимум для OpenSpec — 22.20.0) и OpenSpec CLI; в папке кода открыт проверенный коммит.": "VS Code, Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), and OpenSpec CLI are available; the verified commit is open in the code folder.",
   "Если доступ пока не готов": "If access is not ready yet",
   "Если кода или verification.md нет, заполните шаблон по фактам и явно отметьте непроверенные пункты.": "If code or verification.md is unavailable, fill in the template from the facts and explicitly mark unverified items.",
   "Если коммит выпуска — merge-коммит (слияние ветки в main, как после MR), укажите основную ветвь:": "If the release commit is a merge commit (a branch merged into main, as after an MR), name the mainline parent:",

@@ -4,7 +4,7 @@
   "граница": "boundary",
   "Дальше: Карта курса": "Next: Course map",
   "Для сбоя внешней системы поведение не выдумано, а записано как вопрос владельцу продукта?": "For an external system failure, is the behavior not invented but recorded as a question for the product owner?",
-  "Доступны VS Code, Git, Node.js 22.20.0+ и OpenSpec CLI; тесты и ручная проверка из практикума выполнены или честно отмечены как непроверенные.": "VS Code, Git, Node.js 22.20.0+, and OpenSpec CLI are available; the tests and manual check from the workshop have been run or honestly marked as not checked.",
+  "Доступны VS Code, Git, Node.js 26 LTS (минимум для OpenSpec — 22.20.0) и OpenSpec CLI; тесты и ручная проверка из практикума выполнены или честно отмечены как непроверенные.": "VS Code, Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), and OpenSpec CLI are available; the tests and manual check from the workshop have been run or honestly marked as not checked.",
   "Если кода или требований нет, заполните шаблон по фактам и отметьте непроверенные строки и вопросы.": "If the code or requirements are unavailable, fill in the template from the facts and mark unverified rows and questions.",
   "Замысел «Лимит суммы из системы банка» →": "Intent “Amount limit from the bank system” →",
   "замысле «Лимит суммы из системы банка»": "intent “Amount limit from the bank system”",
