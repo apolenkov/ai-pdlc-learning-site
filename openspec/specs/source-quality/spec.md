@@ -1,7 +1,7 @@
 # source-quality Specification
 
 ## Purpose
-Требования к качеству авторского исходного кода: типизированный lint без подавлений, лимиты сложности и размера, проверка форматирования в хуках и в source-checks.
+Требования к качеству авторского исходного кода: типизированный lint без подавлений, лимиты сложности и размера, проверка форматирования в локальных хуках и полном локальном прогоне.
 
 ## Requirements
 
@@ -28,9 +28,11 @@ at most 500 lines. TS7 SHALL remain the compiler; parser compatibility SHALL be 
 
 ### Requirement: Verify authored source formatting in the delivery route
 
-Normal hooks and the existing source-checks job SHALL check authored source with
+Normal hooks and the local `pre-push` route SHALL check authored source with
 the shared Prettier configuration. A formatting violation SHALL fail the route.
-Behavioral tests SHALL continue to validate the course after source changes.
+The route SHALL NOT depend on automatic CI: GitHub Actions workflows run only
+by manual dispatch. Behavioral tests SHALL continue to validate the course after
+source changes.
 
 #### Scenario: Incorrectly formatted source is submitted
 

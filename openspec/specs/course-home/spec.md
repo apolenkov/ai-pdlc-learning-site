@@ -19,7 +19,7 @@
 #### Scenario: Read the catalog without video files
 
 - **WHEN** сайт собран без скачивания MP4
-- **THEN** главная и offline ZIP содержат 12 записей с доступными ссылками на тексты гайдов
+- **THEN** главная содержит 12 записей с доступными ссылками на тексты гайдов
 
 #### Scenario: Read on desktop and phone
 
