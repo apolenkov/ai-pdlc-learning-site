@@ -48,6 +48,7 @@ const runtimeAssets = [
   'analytics-process-sdd.css',
   ...LEARNING_ENHANCEMENT_PARTS.map((part) => `guides/learning-enhancements/${part}`),
   'site-nav-frame.css',
+  'phone-text.css',
   'site-nav.css',
   'next-step.css',
 ] as const;

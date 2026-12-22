@@ -59,6 +59,24 @@ export const LANGUAGE_SWITCH_CSS = `
 }
 .language-switch a[aria-current="page"] { font-weight: 750; }
 
+/* A phone row has no room for the whole word at an enlarged text size: the code of the page language stands
+   in for it, and the word stays in the accessible name. */
+@media (max-width: 480px) {
+  .language-switch { margin-inline-start: 0; }
+  .language-switch summary {
+    display: inline-flex;
+    min-block-size: 36px;
+    align-items: center;
+    padding: .25rem .5rem;
+    font-size: 0 !important;
+  }
+  .language-switch summary::after { font-size: .875rem; }
+  html:lang(en) .language-switch summary::after { content: "EN▾" / "EN"; }
+  html:lang(ru) .language-switch summary::after { content: "RU▾" / "RU"; }
+  html:lang(he) .language-switch summary::after { content: "HE▾" / "HE"; }
+  .language-switch [role="group"] { max-inline-size: calc(100vw - 2rem); }
+}
+
 @media (min-width: 481px) and (max-width: 40rem) {
   html:not(:has(body[data-stage])):has(.site-topbar .site-page-actions .site-catalog-return) {
     --site-nav-reserve: 132px !important;
@@ -100,8 +118,27 @@ const syncLanguageLinks = () => {
   });
 };
 
+// Enlarged text can take the phone menu to a second row; the page then starts below the real height.
+// A lesson measures the menu together with its course strip, so the strip keeps that value itself.
+const keepNavigationReserve = () => {
+  const nav = document.querySelector('[data-global-nav]');
+  const root = document.documentElement;
+  if (!nav || root.classList.contains('has-course-route')) return;
+  const phone = matchMedia('(max-width: 480px)');
+  const fit = () => {
+    const height = nav.offsetHeight;
+    if (phone.matches && height > 58) {
+      root.style.setProperty('--site-nav-reserve', height + 2 * nav.offsetTop + 'px', 'important');
+    } else if (nav.getAttribute('data-expanded') !== 'true') {
+      root.style.removeProperty('--site-nav-reserve');
+    }
+  };
+  new ResizeObserver(fit).observe(nav);
+};
+
 const installLanguageSwitch = () => {
   syncLanguageLinks();
+  keepNavigationReserve();
   document.querySelectorAll('.language-switch').forEach((menu) => {
     menu.addEventListener('toggle', syncLanguageLinks);
   });

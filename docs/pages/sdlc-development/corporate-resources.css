@@ -111,7 +111,7 @@ code { font-family: var(--course-font-mono, ui-monospace, SFMono-Regular, Menlo,
 
 @media (max-width: 560px) {
   .reference-shell { width: min(100% - 24px, var(--site-shell-max, 1408px)); }
-  .resources-page .reference-intro h1 { font-size: clamp(2.25rem, 13vw, 3.25rem); }
+  .resources-page .reference-intro h1 { font-size: clamp(2rem, 8.8vw, 2.5rem); }
   .resource-card__action, .action-group { width: 100%; }
   .copy-request { width: 100%; justify-content: center; }
 }

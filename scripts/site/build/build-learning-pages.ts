@@ -88,6 +88,7 @@ const SHARED_FILES = [
   'analytics-deck-viewport.css',
   'analytics-process-sdd.css',
   'site-nav-frame.css',
+  'phone-text.css',
   'site-nav.css',
   'next-step.css',
   'atmosphere.css',
