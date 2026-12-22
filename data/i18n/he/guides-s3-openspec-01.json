@@ -29,7 +29,7 @@
   ". Keys and connection settings stay out of the chat and Git.": ". המפתחות וההגדרות של החיבור נשארים מחוץ לצ'אט ול-Git.",
   ". Do not add logins, cache or personal settings to Git. Then proceed to working with the change.": ". אל תכניסו שם משתמש, היסטוריה או הגדרות אישיות ל-Git. לאחר מכן, עברו לעבודה עם השינויים.",
   ". Do not archive an unimplemented change, the file in": ". אל תיצרו ארכיון של שינוי שלא בוצע, הקובץ יאסף",
-  ". Both personal branches and the merge request stay in your fork — your own copy of the repository on the server. Node.js 22.20.0+ and": ". שתי הענפים הפרטיים והבקשה נשארים בגרסת ה-עותק שלכם – העתק של המאגר בשרת. Node.js 22.20.0+ ו-",
+  ". Both personal branches and the merge request stay in your fork — your own copy of the repository on the server. Node.js 26 LTS (OpenSpec minimum: 22.20.0) and": ". שתי הענפים הפרטיים והבקשה נשארים בגרסת ה-עותק שלכם – העתק של המאגר בשרת. Node.js 26 LTS (המינימום ל-OpenSpec: 22.20.0) ו-",
   ". Do not change the shared main. The requirements and plan are accepted, implementation is not done; the change remains active.": ". אין לשנות את הגרסה הכללית main. הדרישות והתוכנית אושרו, אך הביצוע לא הושלם; השינוי עדיין פעיל.",
   ". They keep empty folders in Git. Look for the model instructions in": ". שמרו תיקיות ריקות ב-Git. הוראות עבור המודל ניתן למצוא ב-",
   ". If": ". אנא",

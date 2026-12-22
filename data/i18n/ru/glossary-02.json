@@ -1,7 +1,7 @@
 {
   "An open-weight model from Moonshot AI. On-prem deployment requires a high-performance GPU cluster and a separate assessment of quality, cost, and security.": "Открытая по весам модель Moonshot AI. Для размещения on-prem требуются высокопроизводительный GPU-кластер и отдельная оценка качества, стоимости и безопасности.",
-  "GPT-6.2 Sol and GPT-6.2 Astra": "GPT-6.2 Sol и GPT-6.2 Astra",
-  "OpenAI cloud models. Sol suits everyday work, while Astra suits complex tasks. Reasoning effort is a separate setting.": "Облачные модели OpenAI. Sol подходит для повседневной работы, Astra — для сложных задач. Глубина рассуждения задаётся отдельно.",
+  "GPT-6.2 Sol and GPT-6.3 Astra": "GPT-6.2 Sol и GPT-6.3 Astra",
+  "OpenAI cloud models. Sol suits everyday work, while Astra suits complex tasks. Reasoning effort is a separate setting. Versions are as of 22 December 2026.": "Облачные модели OpenAI. Sol подходит для повседневной работы, Astra — для сложных задач. Глубина рассуждения задаётся отдельно. Версии указаны на 22.12.2026.",
   "Reasoning effort": "Reasoning effort",
   "A setting that controls how deeply a model reasons. A higher setting may improve quality on complex tasks, but usually increases time and cost.": "Настройка глубины рассуждения модели. Более высокий режим может повысить качество на сложных задачах, но обычно увеличивает время и стоимость.",
   "Open-weight": "Open-weight",

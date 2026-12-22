@@ -3,7 +3,7 @@
   "boundary": "גבול",
   "Next: Course map": "המשך: מפת המסלול",
   "For an external system failure, is the behavior not invented but recorded as a question for the product owner?": "בתקלת מערכת חיצונית, האם ההתנהגות אינה מומצאת אלא נרשמת כשאלה לבעל המוצר?",
-  "VS Code, Git, Node.js 22.20.0+, and OpenSpec CLI are available; the tests and manual check from the workshop have been run or honestly marked as not checked.": "זמינים VS Code, Git, Node.js 22.20.0+ ו‑OpenSpec CLI; הבדיקות והבדיקה הידנית מהסדנה בוצעו או סומנו בכנות כלא נבדקו.",
+  "VS Code, Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), and OpenSpec CLI are available; the tests and manual check from the workshop have been run or honestly marked as not checked.": "זמינים VS Code, Git, Node.js 26 LTS (המינימום ל-OpenSpec: 22.20.0) ו‑OpenSpec CLI; הבדיקות והבדיקה הידנית מהסדנה בוצעו או סומנו בכנות כלא נבדקו.",
   "If the code or requirements are unavailable, fill in the template from the facts and mark unverified rows and questions.": "אם הקוד או הדרישות אינם זמינים, מלאו את התבנית לפי העובדות וסמנו שורות ושאלות שלא נבדקו.",
   "Intent “Amount limit from the bank system” →": "מסמך הכוונה ״מגבלת הסכום ממערכת הבנק״ ←",
   "intent “Amount limit from the bank system”": "במסמך הכוונה ״מגבלת הסכום ממערכת הבנק״",

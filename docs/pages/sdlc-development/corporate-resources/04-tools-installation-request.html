@@ -1,7 +1,7 @@
           <section class="resource-card__request" aria-labelledby="installation-request-title">
             <span id="installation-request" class="anchor-alias" aria-hidden="true"></span>
             <h4 id="installation-request-title">Software installation request (Windows / VDI)</h4>
-            <p><strong>Request the workstation setup for the course steps you will take.</strong> Open the software installation request system (find its address in the company instructions) and list each tool separately so information security, IT, and the budget owner can see the full setup. Steps 1–2 require Git and VS Code. Kilo Code is needed for optional “With a model” sections in Steps 1–3 and for Step 5, which requires a model. Starting with Step 3, you also need Node.js 22.20.0+ and OpenSpec. Authors and reviewers use onUI. Learners do not need it.</p>
+            <p><strong>Request the workstation setup for the course steps you will take.</strong> Open the software installation request system (find its address in the company instructions) and list each tool separately so information security, IT, and the budget owner can see the full setup. Steps 1–2 require Git and VS Code. Kilo Code is needed for optional “With a model” sections in Steps 1–3 and for Step 5, which requires a model. Starting with Step 3, you also need Node.js 26 LTS (OpenSpec minimum: 22.20.0) and OpenSpec. Authors and reviewers use onUI. Learners do not need it.</p>
             <ol class="resource-steps">
               <li>Software name → list the tools from “Requirements by course step” for the steps you will take. Authors and reviewers should list onUI.</li>
               <li>Official vendor website → copy the relevant link from the “Official websites” list in the request text below.</li>
@@ -17,7 +17,7 @@
 Software name:
   required full-course workstation package (Steps 1–5, 6a or 6b, and the development practicum):
     Git for Windows / Git Bash
-    Node.js LTS (22.20.0 or newer) and npm
+    Node.js 26 LTS (OpenSpec minimum: 22.20.0) and npm
     OpenSpec 2.3.0
     VS Code
     Kilo Code extension for VS Code — primary tool for “With a model” sections in Steps 1–3 and for Step 5
@@ -59,7 +59,7 @@ Component purposes:
 
 For Steps 1–2: git --version; VS Code opens the working folder.
 For “With a model” sections: Kilo Code responds in the same project.
-From Step 3 onward: node --version (22.20.0+); npm --version; openspec --version (2.3.0).
+From Step 3 onward: node --version (v26; OpenSpec minimum: 22.20.0); npm --version; openspec --version (2.3.0).
 onUI (authors and reviewers only) selects an element and copies a report.
 Do not request tsx, TypeScript, or Vite separately: the project installs local versions with npm ci
 from package-lock.json. This workflow does not use make.</pre>

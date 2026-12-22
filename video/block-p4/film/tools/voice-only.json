@@ -1,5 +1,5 @@
 {
- "method": "TASK-671 pilot r2: two-pass loudnorm, voice only, no music, no SFX",
+ "method": "Pilot r2: two-pass loudnorm, voice only, no music, no SFX",
  "loudnorm": {
   "I": -16,
   "TP": -2.5,

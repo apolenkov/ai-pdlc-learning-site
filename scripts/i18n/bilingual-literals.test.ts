@@ -101,12 +101,12 @@ const translatedInlinePromptAllowlist = new Map<string, ReadonlyMap<number, Read
   [
     'corporate-resources.html',
     new Map(
-      [43, 49].map((ordinal) => [
+      [46, 52].map((ordinal) => [
         ordinal,
         new Set(['Ответь ровно: подключение работает', 'Reply exactly: connection works']),
       ]),
     ).set(
-      36,
+      39,
       new Set(['/openspec покажи состояние изменения', '/openspec show the change status']),
     ),
   ],

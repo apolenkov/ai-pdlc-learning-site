@@ -31,7 +31,6 @@
         el("p-kicker", "Курс анализа · Шаги курса"); el("p-rule");
         el("p-title", "Оформляем изменение в OpenSpec");
         
-        const brand = el("p-brand"); brand.innerHTML = "<i></i>Custom Dev";
         const sk = el("p-sketch"); sk.innerHTML = (window.SKETCHES || {})["merge"] || ""; if (!sk.innerHTML) throw new Error("scene-poster: нет скетча merge");
         /* статичная карточка с первого кадра; затем плавное растворение в тёмную сцену */
         /* poster overlays the route map: its text sits above scene-0m on purpose (HyperFrames 0.8.172 layout gate) */

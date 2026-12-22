@@ -12,6 +12,7 @@ of another file (`other.ru.md`); `npm test` checks it. A test that reads the Rus
 `import '…/i18n/edition/russian.ts'`; run one such test with
 `node --import ./scripts/i18n/edition/register.ts --test <file>`. The Russian
 steps are in the [README](README.md#как-внести-правку).
+
 ## Steps
 
 1. Fork the project and branch from `main` (`course/<what-you-change>`).
@@ -51,5 +52,6 @@ Only the local hooks run the `corp-guard` check and read the internal-name finge
 ## What is not accepted
 
 - Passwords, tokens, personal data, internal exports, material from private projects (see [docs/BOUNDARIES.md](docs/BOUNDARIES.md)).
+- Task numbers of a private tracker and paths of your machine: say what the work was about instead. `npm test` names the file.
 - Screenshots with real names, accounts and session URLs.
 - Changes to the license or the authorship terms: the maintainer decides them.

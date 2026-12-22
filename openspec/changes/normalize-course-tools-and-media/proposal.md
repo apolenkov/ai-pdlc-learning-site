@@ -1,6 +1,6 @@
 ## Why
 
-TASK-1338 applies the agreed repository rules to the public course. Python tools still power repository hooks and film workflows, while the course demo GIF is stored in Git even though GitHub Releases already hold the published media.
+This change applies the agreed repository rules to the public course. Python tools still power repository hooks and film workflows, while the course demo GIF is stored in Git even though GitHub Releases already hold the published media.
 
 ## What Changes
 

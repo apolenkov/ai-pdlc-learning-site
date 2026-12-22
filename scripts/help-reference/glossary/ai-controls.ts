@@ -43,9 +43,9 @@ export const aiControls: ReferenceGlossaryGroup = {
         'An open-weight model from Moonshot AI. On-prem deployment requires a high-performance GPU cluster and a separate assessment of quality, cost, and security.',
     },
     {
-      term: 'GPT-6.2 Sol and GPT-6.2 Astra',
+      term: 'GPT-6.2 Sol and GPT-6.3 Astra',
       definition:
-        'OpenAI cloud models. Sol suits everyday work, while Astra suits complex tasks. Reasoning effort is a separate setting.',
+        'OpenAI cloud models. Sol suits everyday work, while Astra suits complex tasks. Reasoning effort is a separate setting. Versions are as of 22 December 2026.',
     },
     {
       term: 'Reasoning effort',

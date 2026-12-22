@@ -1,4 +1,7 @@
 import { spawnSync } from 'node:child_process';
+import { closeSync, mkdtempSync, openSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 export interface PythonRegexRule {
   readonly label: string;
@@ -73,20 +76,40 @@ function parseResponse(value: unknown): AdapterResponse {
   return { results };
 }
 
-// A batch takes well under a second; a stuck pipe must fail the check instead of hanging a push.
+// A batch takes well under a second; a stuck adapter must fail the check instead of hanging a push.
 const ADAPTER_TIMEOUT_MS = 120_000;
+
+/**
+ * Python reads the request from a private file. Through a pipe, the end of a request over 200 KB
+ * sometimes never reached Python, and the check waited for its whole time limit.
+ */
+function spawnAdapter(request: string) {
+  const folder = mkdtempSync(join(tmpdir(), 'corp-guard-'));
+  try {
+    const path = join(folder, 'request.json');
+    writeFileSync(path, request, { mode: 0o600 });
+    const input = openSync(path, 'r');
+    try {
+      return spawnSync('python3', ['-I', '-c', ADAPTER], {
+        stdio: [input, 'pipe', 'pipe'],
+        encoding: 'utf8',
+        maxBuffer: 512 * 1024 * 1024,
+        timeout: ADAPTER_TIMEOUT_MS,
+      });
+    } finally {
+      closeSync(input);
+    }
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+}
 
 function runAdapter(
   rules: readonly PythonRegexRule[],
   texts: readonly string[],
   redactIndexes: readonly number[],
 ): AdapterResponse {
-  const result = spawnSync('python3', ['-I', '-c', ADAPTER], {
-    input: JSON.stringify({ rules, texts, redactIndexes }),
-    encoding: 'utf8',
-    maxBuffer: 512 * 1024 * 1024,
-    timeout: ADAPTER_TIMEOUT_MS,
-  });
+  const result = spawnAdapter(JSON.stringify({ rules, texts, redactIndexes }));
   if (result.error) {
     throw new Error(`corp-guard: Python 3 regex adapter failed: ${result.error.message}`);
   }

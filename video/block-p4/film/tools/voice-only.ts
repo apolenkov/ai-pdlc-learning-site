@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// "Voice only" audio for block-p4 (TASK-671 D1/D3, TASK-685): no music and no SFX.
-// Pilot method r2 (audio671-binding/voice-only-pilot-r2/PASS2-EXACT.json), values are p4-specific:
+// "Voice only" audio for block-p4: no music and no SFX.
+// Pilot method r2 (PASS2-EXACT.json, kept by the maintainer outside Git), values are p4-specific:
 // the voice bus is rebuilt from assets/vo/scene-*.mp3 by scene starts in scenes.json
 // (anullsrc for the whole film length, adelay in 48 kHz samples, amix normalize=0); the voice offset in the bare HyperFrames
 // render versus the plan was measured by cross-correlation and equals 0, so the delay = scene start × 48000;
@@ -24,7 +24,7 @@ export const LOUDNORM = { I: -16, TP: -2.5, LRA: 11 };
 export const FADE_IN: Record<string, number> = { 3: 0.01, 4: 0.01 };
 const HEAD =
   JSON.parse<{ headSeconds?: number }>(readFileSync(`${root}/tools/vo-tail-plan.json`, 'utf8'))
-    .headSeconds ?? 0; // authored film head 0.1 s (TASK-685)
+    .headSeconds ?? 0; // authored film head 0.1 s
 
 type Scene = { n: number | string; overlay?: boolean; duration: number; audioDuration?: number };
 export function plan(scenes: Scene[]) {
@@ -138,7 +138,7 @@ const r = json(p2.stderr);
 const rel = (x: string) => x.replace(`${root}/`, '');
 writeFileSync(
   `${root}/tools/voice-only.json`,
-  `${JSON.stringify({ method: 'TASK-671 pilot r2: two-pass loudnorm, voice only, no music, no SFX', loudnorm: LOUDNORM, sampleRate: SR, ...p, pass1: m, pass2: r, argv1: argv1.map(rel), argv2: argv2.map(rel) }, null, 1)}\n`,
+  `${JSON.stringify({ method: 'Pilot r2: two-pass loudnorm, voice only, no music, no SFX', loudnorm: LOUDNORM, sampleRate: SR, ...p, pass1: m, pass2: r, argv1: argv1.map(rel), argv2: argv2.map(rel) }, null, 1)}\n`,
 );
 console.log(
   `pass1 I ${m.input_i} TP ${m.input_tp} LRA ${m.input_lra}; pass2 I ${r.output_i} TP ${r.output_tp} (${r.normalization_type})`,

@@ -7,7 +7,7 @@
   "In VS Code: read Staged Changes. In Terminal:": "ב-VS Code: קראו את Staged Changes. בטרמינל:",
   "The version must match the one pinned in": "הגרסה חייבת להיות זהה לזו שנעוצה ב-",
   "Main specs": "מפרטים ראשיים",
-  "Git, a current LTS Node.js, npm, OpenSpec via npm exec, and VS Code with Kilo Code and an approved model are available. The preparation skill installs dependencies after the repository is copied.": "זמינים Git, Node.js (LTS עדכני), npm, OpenSpec דרך npm exec ו-VS Code עם Kilo Code ומודל מאושר. הסקיל של ההכנה מתקין תלויות לאחר העתקת המאגר.",
+  "Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), npm, OpenSpec via npm exec, and VS Code with Kilo Code and an approved model are available. The preparation skill installs dependencies after the repository is copied.": "זמינים Git, Node.js 26 LTS (המינימום ל-OpenSpec: 22.20.0), npm, OpenSpec דרך npm exec ו-VS Code עם Kilo Code ומודל מאושר. הסקיל של ההכנה מתקין תלויות לאחר העתקת המאגר.",
   "Changes in progress": "שינויים פעילים",
   "Source requests": "בקשות מקור",
   "A Kilo task drafts the change; a fresh Kilo task without draft history (or another approved model) independently checks the files before people. Acceptance requires the product owner's approval and comments from the analyst and tech lead; the architect is mandatory (the bank-system integration is a trigger). Details —": "משימת Kilo מכינה את השינוי; משימת Kilo חדשה ללא היסטוריית הטיוטה (או מודל מאושר אחר) בודקת את הקבצים באופן בלתי תלוי לפני אנשים. לקבלה נדרשים אישור בעל המוצר והערות האנליסט והמוביל הטכני; האדריכל חובה (הסימן — חיבור למערכת הבנק). פירוט —",

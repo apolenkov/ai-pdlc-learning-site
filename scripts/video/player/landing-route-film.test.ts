@@ -125,7 +125,7 @@ await test('landing-route: chapters.vtt совпадает с chapters.json', ()
   });
 });
 
-await test('landing-route: в тексте, субтитрах и сценах нет CustomDev, команды развития и аудита', () => {
+await test('landing-route: в тексте, субтитрах и сценах нет имени закрытого сайта, команды развития и аудита', () => {
   const files = [
     'landing-route.vtt',
     'landing-route.chapters.vtt',

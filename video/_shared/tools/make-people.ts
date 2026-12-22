@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// People and agent-robot sketches for landing reels (TASK-577), in the course-film style.
+// People and agent-robot sketches for landing reels, in the course-film style.
 // node video/_shared/tools/make-people.ts <film dir> → <film>/assets/sketches/*.svg (then: node tools/build-sketches.ts in film).
 // People come from ready course sketches block-0 (strokes class="s" pathLength="1"), the robot and pairs are assembled from them.
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';

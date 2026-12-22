@@ -107,7 +107,7 @@ const addRussianNextSteps = async (
 /** Reads the course sources and returns every file of the site; nothing is written, so a missing source fails before any output is touched. */
 export const planLearningSite = async (): Promise<SiteEntry[]> => {
   const russian = await planRussianPages();
-  // The CustomDev site has one language and no language folders.
+  // The team edition has one language and no language folders.
   if (courseNavigationRow() !== 'public') return addRussianNextSteps(russian, false);
   const english = await planCoursePages();
   const bilingual = await addBilingualRoutes(english, russian, ROOT);

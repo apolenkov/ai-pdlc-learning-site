@@ -18,7 +18,7 @@ export const prerequisites: GuideContent['prerequisites'] = {
   ],
   '3': [
     'For the main route, the same working copy from course steps 1–2 is open, and its list of changes is empty. A link to the accepted merge request and your personal course step 2 branch are enough. If needed, the organizer provides the exact version.',
-    'Git, a current LTS Node.js, and the official OpenSpec CLI are installed; the separate learning sample is used only when starting directly from step 3 “Change in OpenSpec”.',
+    'Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), and the official OpenSpec CLI are installed; the separate learning sample is used only when starting directly from step 3 “Change in OpenSpec”.',
     'The product owner, analyst and tech lead are ready to review the latest version. The architect joins when triggers apply or in a dispute. Implementation is not part of the course step 3 deliverable.',
   ],
   architecture: [
@@ -32,17 +32,17 @@ export const prerequisites: GuideContent['prerequisites'] = {
   ],
   testing: [
     'The development workshop is complete: the accepted limit-credit-amount and code are in your personal branch or fork; the code revision is available via git rev-parse HEAD.',
-    'VS Code, Git, Node.js 22.20.0+, and OpenSpec CLI are available; the tests and manual check from the workshop have been run or honestly marked as not checked.',
+    'VS Code, Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), and OpenSpec CLI are available; the tests and manual check from the workshop have been run or honestly marked as not checked.',
     'The analyst and quality engineer (QA) are ready to confirm the expected results and the outcome at the revision.',
   ],
   release: [
     'Lesson 05 is complete: verification.md is filled in, check outcomes are tied to the code revision or honestly marked as not checked.',
-    'VS Code, Git, Node.js 22.20.0+, and OpenSpec CLI are available; the verified commit is open in the code folder.',
+    'VS Code, Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), and OpenSpec CLI are available; the verified commit is open in the code folder.',
     'The product owner is ready to decide on release and return; the analyst and developer have prepared the facts.',
   ],
   observation: [
     'Lesson 06 is complete: release.md is filled in: Decision basis, Version, Commit, Environment, Before release, After release, Record draft, Decision made by, Return condition, Way back tested before release, Decision: continue the release or stop and go back; the change intent and the anonymized event log are available.',
-    'VS Code, Git, Node.js 22.20.0+, and OpenSpec CLI are available; observation.md is in the change folder next to release.md.',
+    'VS Code, Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), and OpenSpec CLI are available.',
     'The product owner is ready to look at the outcome and decide whether to keep the change, improve it, or roll it back.',
   ],
   '4-team': [
@@ -51,7 +51,7 @@ export const prerequisites: GuideContent['prerequisites'] = {
   ],
   '4-new': [
     'The organizer has provided an empty repository: only README.md; the address and source branch are known.',
-    'Git, a current LTS Node.js, OpenSpec CLI, and VS Code with Kilo and an approved model are available.',
+    'Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), OpenSpec CLI, and VS Code with Kilo and an approved model are available.',
     'The product owner is ready to write the intent and answer questions, the analyst leads the work, and the tech lead approves the rules for the model.',
   ],
   '4-legacy': [
@@ -74,7 +74,7 @@ export const prerequisites: GuideContent['prerequisites'] = {
   i3: ['intent.md after steps 1–2: problem, impact, boundaries and questions.'],
   i4: [
     'A completed intent.md with all sections in place.',
-    "Node.js 26+ and npm are installed. The organizer provides the HTTPS URL of the course source repository and access to it. This is not the site URL, and it is not the practice project from the Git preparation. If you don't have the URL or access, request them before running the linter check.",
+    "Node.js 26 LTS and npm are installed: the course sources need version 26 or later. The organizer provides the HTTPS URL of the course source repository and access to it. This is not the site URL, and it is not the practice project from the Git preparation. If you don't have the URL or access, request them before running the linter check.",
     'In GitLab: open the course source project you were given → Code → Clone with HTTPS, and copy the URL.<br>In the terminal: from your practice projects folder, clone the course into a new folder. Replace the placeholder with the URL you copied:<pre><code>git clone "&lt;HTTPS-адрес от организатора&gt;" course-linter</code></pre>You should see a course-linter folder that contains the standards/sdlc-analysis-standard directory. If course-linter already exists, don\'t overwrite it. The organizer will check that it is the right clone.',
     "In the terminal: go to the standard's directory in the course clone:<pre><code>cd course-linter/standards/sdlc-analysis-standard</code></pre>The terminal prompt shows sdlc-analysis-standard. Run the intent:lint command from the first section of this step from here, and give the absolute path to your intent.md, which is in a different working folder.",
   ],
@@ -83,7 +83,7 @@ export const prerequisites: GuideContent['prerequisites'] = {
     'Saved: the exact planning version from course step 3, the list of main specs, and all open changes with unfinished tasks. Human approval has been obtained or honestly marked as pending.',
     "You have permission to create a task in your team's project and link it to the course training epic.",
     'The organizer published the reviewed requirements base and provided six fields: the issued repository URL (META_REPOSITORY_URL), the issued branch name and base version ID (IMPORT_BASE_BRANCH, IMPORT_BASE_SHA), the original requirements version ID (original PLANNING_SHA), the service version ID (SERVICE_SHA), and a link to the review of the original requirements (REVIEW_REFERENCE).',
-    'Git, a current LTS Node.js, npm, OpenSpec via npm exec, and VS Code with Kilo Code and an approved model are available. The preparation skill installs dependencies after the repository is copied.',
+    'Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), npm, OpenSpec via npm exec, and VS Code with Kilo Code and an approved model are available. The preparation skill installs dependencies after the repository is copied.',
     'A full run of the setup skill is allowed inside the training copy of the requirements: it may create a missing local link to the store, and it changes another folder only after the old and new paths are confirmed.',
   ],
 };

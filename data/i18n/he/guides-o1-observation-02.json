@@ -22,7 +22,7 @@
   "Is one of the words — keep, improve, or roll back — chosen, and is the person who made the decision named?": "האם נבחרה אחת המילים — להשאיר, לשפר או להחזיר — וצוין האדם שקיבל את ההחלטה?",
   "Next: Course map": "המשך: מפת המסלול",
   "Data": "נתונים",
-  "VS Code, Git, Node.js 22.20.0+, and OpenSpec CLI are available; observation.md is in the change folder next to release.md.": "זמינים VS Code, Git, Node.js 22.20.0+ ו-OpenSpec CLI; observation.md נמצא בתיקיית השינוי לצד release.md.",
+  "VS Code, Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), and OpenSpec CLI are available.": "זמינים VS Code, Git, Node.js 26 LTS (המינימום ל-OpenSpec: 22.20.0) ו-OpenSpec CLI.",
   "If the data do not confirm the target, do not bend the record to fit the decision: check the other explanation and leave the decision to a person.": "אם הנתונים אינם מאשרים את היעד, אל תתאימו את הרשומה להחלטה: בדקו את ההסבר האחר והשאירו את ההחלטה לאדם.",
   "Intent “Amount limit from the bank system” →": "מסמך הכוונה ״מגבלת הסכום ממערכת הבנק״ ←",
   "An observation record in observation.md: outcome from the intent, measure, source, baseline value, target, what was observed, decision, and new intent": "רשומת ניטור ב-observation.md: תוצאה מהכוונה, מדד, מקור, ערך התחלתי, יעד, מה ראינו, החלטה וכוונה חדשה",

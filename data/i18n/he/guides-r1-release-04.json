@@ -3,7 +3,7 @@
   "Next: Course map": "המשך: מפת המסלול",
   "For this guide:": "להנחיה זו:",
   "Before release": "לפני השחרור",
-  "VS Code, Git, Node.js 22.20.0+, and OpenSpec CLI are available; the verified commit is open in the code folder.": "זמינים VS Code, Git, Node.js 22.20.0+ ו‑OpenSpec CLI; בתיקיית הקוד פתוח קומיט מאומת.",
+  "VS Code, Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), and OpenSpec CLI are available; the verified commit is open in the code folder.": "זמינים VS Code, Git, Node.js 26 LTS (המינימום ל-OpenSpec: 22.20.0) ו‑OpenSpec CLI; בתיקיית הקוד פתוח קומיט מאומת.",
   "If access is not ready yet": "אם הגישה עדיין לא מוכנה",
   "If it didn't work": "אם לא הצליח",
   "Intent “Amount limit from the bank system” →": "מסמך הכוונה ״מגבלת הסכום ממערכת הבנק״ ←",

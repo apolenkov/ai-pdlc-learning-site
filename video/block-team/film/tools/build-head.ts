@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// TASK-685: voice intro of 0.1 s (3 frames) declared before the render for the first line.
+// Voice intro of 0.1 s (3 frames) declared before the render for the first line.
 // The position validator (position-check) requires lag strictly inside (0, N-L), so line 0m starts
 // at 0.1 s from the root; the picture and scene durations do not change. Run after build-index.ts:
 //   node tools/build-index.ts && node tools/build-head.ts

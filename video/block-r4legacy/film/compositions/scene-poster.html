@@ -31,7 +31,6 @@
         el("p-kicker", "Курс анализа · Шаги курса"); el("p-rule");
         el("p-title", "Описываем действующий продукт");
         
-        const brand = el("p-brand"); brand.innerHTML = "<i></i>Custom Dev";
         const sk = el("p-sketch"); sk.innerHTML = (window.SKETCHES || {})["thinking"] || ""; if (!sk.innerHTML) throw new Error("scene-poster: нет скетча thinking");
         /* статичная карточка с первого кадра; затем плавное растворение в тёмную сцену */
         const all = [...S.root.children];

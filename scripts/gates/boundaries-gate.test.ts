@@ -25,7 +25,9 @@ const clean = {
 
 /** Cruises a synthetic project with the repository's own rules and reports the exit status. */
 async function cruise(files: Record<string, string>) {
-  const project = await mkdtemp(join(tmpdir(), 'boundaries-gate-'));
+  // One folder deeper than the temporary one, so that a case can add a neighbouring folder («../»).
+  const parent = await mkdtemp(join(tmpdir(), 'boundaries-gate-'));
+  const project = join(parent, 'project');
   try {
     const all = {
       'tsconfig.pages.json':
@@ -43,7 +45,7 @@ async function cruise(files: Record<string, string>) {
       }),
     );
   } finally {
-    await rm(project, { recursive: true, force: true });
+    await rm(parent, { recursive: true, force: true });
   }
 }
 
@@ -86,6 +88,14 @@ await test('the boundaries gate rejects cycles, runtime script imports from brow
         ...clean,
         'dist/out.ts': 'export const o = 1;\n',
         'scripts/a.ts': "import { o } from '../dist/out.ts';\nexport const a = o;\n",
+      },
+    ],
+    [
+      'not-to-private-or-generated',
+      {
+        ...clean,
+        '../private-site/names.ts': 'export const o = 1;\n',
+        'scripts/a.ts': "import { o } from '../../private-site/names.ts';\nexport const a = o;\n",
       },
     ],
     [

@@ -64,7 +64,7 @@ export const stage: LearnerGuide = {
   checkAnswer:
     '<p><strong>Worked answer.</strong> In the task the measure is how many calculations with an in-range amount show an error; the target is 0 errors. Data: 5 of 240 calculations with an in-range amount showed an error, all 5 — for 10 000 ₽ (learning numbers, fictional). The boundary 10 000 ₽ is included by the accepted requirement, and “an in-range amount is calculated as before” is violated. Another explanation: the bank system may have raised the minimum limit; check — compare the limit in the bank system and the log. If the limit is unchanged, the decision is to roll back the change: the included boundary is broken; the new intent is to fix the check of both boundaries. The “baseline” value is absent in the intent — this is a gap; the way is to take the error share for 14 days before release from the anonymized log. A person made the decision.</p>',
   next: null,
-  tools: ['VS Code', 'Git', 'Node.js 22.20.0+', 'OpenSpec CLI', 'Markdown'],
+  tools: ['VS Code', 'Git', 'Node.js 26 LTS', 'OpenSpec CLI', 'Markdown'],
   roles: [
     'The product owner decides whether to keep the change, improve it, or roll it back, and accepts the new intent; the analyst and developer prepare anonymized data and a draft record.',
     'At your request, the model (AI) prepares only a draft record from your facts and the template and does not change files without your command.',
