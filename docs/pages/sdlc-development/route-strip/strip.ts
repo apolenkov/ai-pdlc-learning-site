@@ -10,7 +10,8 @@ import {
   type Group,
   type RouteStep,
 } from './model.ts';
-import { doneStages, readProgress, safeStorage } from './progress.ts';
+import { doneStages } from './progress.ts';
+import { loadProgress, safeStorage } from './progress-store.ts';
 import { STEPS, STEPS_INTENT } from './steps.ts';
 
 export { STEPS, STEPS_INTENT };
@@ -124,7 +125,7 @@ export const renderStrip = (steps: RouteStep[], state: State, currentId: string 
 const currentStrip = (steps: RouteStep[], currentId: string | null): string =>
   renderStrip(
     steps,
-    routeState(steps, currentId, doneStages(readProgress(safeStorage()))),
+    routeState(steps, currentId, doneStages(loadProgress(safeStorage()).value)),
     currentId,
   );
 
@@ -260,7 +261,7 @@ const bindViewing = (
   doc: Document,
   strip: HTMLElement,
   steps: RouteStep[],
-  passed: () => Set<string>,
+  passed: () => ReadonlySet<string>,
 ): (() => void) => {
   const cards = new Map<Element, string>();
   doc.querySelectorAll<HTMLElement>('#course-map [data-route-id]').forEach((card) => {
@@ -381,19 +382,26 @@ export const mountStrip = (doc: Document): HTMLElement | null => {
       if (group) heading.insertAdjacentHTML('afterbegin', groupIcon(group));
     });
   let applyViewing = (): void => {};
-  let passed = doneStages(readProgress(safeStorage()));
+  let passed = doneStages(loadProgress(safeStorage()).value);
   // The build knows no marks, so only a reader with a finished self-check needs another drawing.
   if (prerendered && passed.size > 0) redraw();
   addEventListener('course-route:update', () => {
     strip.classList.remove('is-live');
     redraw();
     // Only the dot that has just been passed pulses, not every passed one.
-    const now = doneStages(readProgress(safeStorage()));
+    const now = doneStages(loadProgress(safeStorage()).value);
     for (const step of steps.filter((item) => now.has(item.id) && !passed.has(item.id)))
       nav.nextElementSibling
         ?.querySelector(`a[href="${step.href}"]`)
         ?.parentElement?.classList.add('is-new');
     passed = now;
+    measure();
+    applyViewing();
+  });
+  addEventListener('storage', () => {
+    strip.classList.remove('is-live');
+    redraw();
+    passed = doneStages(loadProgress(safeStorage()).value);
     measure();
     applyViewing();
   });

@@ -1,35 +1,47 @@
 // Reading time per guide: counted only while the tab is visible, kept only in this browser, never sent.
-import { safeStorage } from './progress.ts';
+import {
+  READING_KEY,
+  addReadingSeconds,
+  type StoreFailure,
+  type StoreResult,
+  type Times,
+} from './progress.ts';
+import {
+  loadReading,
+  safeStorage,
+  saveReading,
+  storageNotice,
+  type StorageArea,
+} from './progress-store.ts';
 import { STEPS } from './steps.ts';
 
-export const READING_KEY = 'customdev-course-time:v1';
-export type Times = Record<string, number>;
-export type Store = Pick<Storage, 'getItem' | 'setItem'> | null;
+export { READING_KEY };
+export type { Times };
 
-export const readTimes = (store: Pick<Storage, 'getItem'> | null): Times => {
-  try {
-    const parsed: unknown = JSON.parse(store?.getItem(READING_KEY) ?? '{}');
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
-    return Object.fromEntries(
-      Object.entries(parsed).filter(
-        (entry): entry is [string, number] => Number.isFinite(entry[1]) && entry[1] >= 0,
-      ),
-    );
-  } catch {
-    return {};
-  }
+/** Read the current time from this browser, including any value just moved from the old key. */
+export const readTimes = (store: StorageArea | null): Times => {
+  const result = loadReading(store);
+  return result.value.seconds;
 };
 
-export const addSeconds = (store: Store, stageId: string, seconds: number): Times => {
-  const times = readTimes(store);
-  if (seconds <= 0) return times;
-  const next = { ...times, [stageId]: (times[stageId] ?? 0) + seconds };
-  try {
-    store?.setItem(READING_KEY, JSON.stringify(next));
-  } catch {
-    // shortcut: a full or blocked storage just forgets the time; the page keeps working.
+/** Add visible time to one lesson; a failed write still returns the value the page keeps in memory. */
+export const addSeconds = (
+  store: StorageArea | null,
+  stageId: string,
+  seconds: number,
+): StoreResult<Times> => {
+  const loaded = loadReading(store);
+  if (!loaded.ok && loaded.reason === 'newer')
+    return { ok: false, reason: 'newer', value: loaded.value.seconds };
+  if (seconds <= 0) {
+    return loaded.ok
+      ? { ok: true, value: loaded.value.seconds }
+      : { ok: false, reason: 'blocked', value: loaded.value.seconds };
   }
-  return next;
+  const next = addReadingSeconds(loaded.value.seconds, stageId, seconds);
+  if (!loaded.ok) return { ok: false, reason: 'blocked', value: next };
+  const saved = saveReading(store, { version: 1, seconds: next });
+  return saved.ok ? { ok: true, value: next } : { ok: false, reason: 'blocked', value: next };
 };
 
 /**
@@ -54,9 +66,14 @@ export const trackReading = (doc: Document, stageId: string): void => {
   if (!section || !STEPS.some((step) => step.id === stageId)) return;
   const note = doc.createElement('p');
   note.className = 'reading-time';
+  const notice = doc.createElement('p');
+  notice.className = 'reading-time__notice';
+  notice.setAttribute('role', 'status');
+  notice.hidden = true;
   // Under the self-check list, above the collapsed handoff, so opening it does not push the note away.
   section.insertBefore(note, section.querySelector(':scope > #implementation'));
-  countReading(doc, stageId, note);
+  note.after(notice);
+  countReading(doc, stageId, note, Date.now, safeStorage(), notice);
 };
 
 /** The counting half of trackReading, kept apart from the DOM so a test can drive it with a fake page and clock. */
@@ -67,22 +84,58 @@ export const countReading = (
   stageId: string,
   note: { textContent: string | null },
   now: () => number = Date.now,
-  store: Store = safeStorage(),
+  store: StorageArea | null = safeStorage(),
+  notice?: { textContent: string | null; hidden?: boolean | string },
 ): void => {
   let since = page.visibilityState === 'visible' ? now() : 0;
+  let memory: Times | null = null;
+  const setNotice = (reason: StoreFailure | null): void => {
+    if (!notice) return;
+    const text = storageNotice(reason);
+    notice.textContent = text;
+    if ('hidden' in notice) notice.hidden = text === null;
+  };
+  const show = (result: StoreResult<Times>): void => {
+    note.textContent = renderReading(result.value, stageId);
+    setNotice(result.ok ? null : result.reason);
+  };
+  const add = (seconds: number): StoreResult<Times> => {
+    if (memory !== null) {
+      const next = addReadingSeconds(memory, stageId, seconds);
+      memory = next;
+      return { ok: false, reason: 'blocked', value: next };
+    }
+    const result = addSeconds(store, stageId, seconds);
+    if (!result.ok && result.reason === 'blocked') memory = result.value;
+    return result;
+  };
   const flush = (): void => {
     if (since) {
       const at = now();
       const seconds = Math.min(at - since, TICK_MS * 2) / 1000;
       since = at;
-      note.textContent = renderReading(addSeconds(store, stageId, seconds), stageId);
-    } else note.textContent = renderReading(readTimes(store), stageId);
+      show(add(seconds));
+    } else {
+      const result = loadReading(store);
+      if (!result.ok && result.reason === 'blocked') memory = result.value.seconds;
+      show(
+        result.ok
+          ? { ok: true, value: result.value.seconds }
+          : { ok: false, reason: result.reason, value: result.value.seconds },
+      );
+    }
   };
   page.addEventListener('visibilitychange', () => {
     flush();
     since = page.visibilityState === 'visible' ? now() : 0;
   });
   page.defaultView?.addEventListener('pagehide', flush);
+  page.defaultView?.addEventListener('storage', () => {
+    if (memory !== null) return;
+    const result = loadReading(store);
+    note.textContent = renderReading(result.value.seconds, stageId);
+    setNotice(result.ok ? null : result.reason);
+  });
   setInterval(flush, TICK_MS);
   flush();
 };

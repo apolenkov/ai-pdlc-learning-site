@@ -156,6 +156,14 @@ const fixtureObservers = () => {
   }
   return { intersections, resizes, IntersectionObserverStub, ResizeObserverStub };
 };
+const storageStub = (onWrite: () => void) => ({
+  length: 0,
+  key: () => null,
+  getItem: () => null,
+  setItem: onWrite,
+  removeItem: () => undefined,
+});
+
 export const mountFixture = (
   t: TestContext,
   onMap = false,
@@ -174,7 +182,9 @@ export const mountFixture = (
     ResizeObserver: observers.ResizeObserverStub,
     addEventListener: events.addEventListener.bind(events),
     requestAnimationFrame: (callback: FrameRequestCallback) => frames.push(callback),
-    localStorage: { getItem: () => null, setItem: () => writes++ },
+    localStorage: storageStub(() => {
+      writes++;
+    }),
   };
   for (const [name, value] of Object.entries(globals)) replaceGlobal(t, name, { value });
   replaceGlobal(t, 'scrollY', { get: () => scrollY });
