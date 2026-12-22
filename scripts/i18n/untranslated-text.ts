@@ -1,6 +1,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+import {
+  htmlTokens,
+  tagName,
+} from '../../docs/pages/sdlc-development/guides/renderer/html-text.ts';
 import type { SiteEntry } from './bilingual-routes.ts';
 import { findTranslation, normalizeTranslationText, type TranslationDictionary } from './core.ts';
 import { loadCatalog, sourceCatalog } from './edition/catalogs.ts';
@@ -27,8 +31,9 @@ const OTHER_LANGUAGE = /<(\w+)\b[^>]*\slang="(\w+)"[^>]*>[^<]*<\/\1>/gu;
 /** Visible strings of a built page without a letter of its language. */
 export const englishOnPage = (html: string, locale: Locale): string[] => {
   const found = new Set<string>();
-  const visible = html
-    .replace(/<meta\b[^>]*>/gu, (tag) => (TEXT_META.test(tag) ? tag : ''))
+  const visible = htmlTokens(html)
+    .filter((token) => tagName(token) !== 'meta' || TEXT_META.test(token))
+    .join('')
     .replace(ARIA_CODES, '')
     .replace(OTHER_LANGUAGE, (text, _name, language) => (language === locale ? text : ''));
   rewriteTextRuns(visible, ({ source }) => {

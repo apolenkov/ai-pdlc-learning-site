@@ -1,5 +1,5 @@
 import { decodeHtmlEntities } from '../../i18n/core.ts';
-import { escapeAttribute } from './html-text.ts';
+import { escapeAttribute, htmlTokens } from './html-text.ts';
 
 /**
  * The caption names the block's own action: the page repeats the "Via terminal" disclosure nine
@@ -22,7 +22,11 @@ export const truncateContext = (action: string): string => {
 
 const contextLabel = (body: string): string => {
   const firstLine =
-    decodeHtmlEntities(body.replace(/<[^>]*>/gu, ''))
+    decodeHtmlEntities(
+      htmlTokens(body)
+        .filter((token) => !token.startsWith('<'))
+        .join(''),
+    )
       .split('\n')
       .map((line) => line.trim())
       .find((line) => line.length > 0) ?? '';
