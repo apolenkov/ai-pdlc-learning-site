@@ -39,9 +39,15 @@ jobs:
       # font of the site's stack; on a Mac without Inter the pre-push hook measures the same pages in
       # SF Pro. Without Inter the runner would measure DejaVu Sans, a Linux fallback wider than both.
       - name: ffmpeg and the Inter font
+        # A package mirror can hang: each attempt has two minutes.
+        timeout-minutes: 8
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-inter
+          for attempt in 1 2 3; do
+            if sudo timeout -k 10 120 sh -c 'apt-get update -qq && apt-get install -y -qq --no-install-recommends ffmpeg fonts-inter'; then exit 0; fi
+            echo "Attempt $attempt did not finish; a package mirror may hang."
+            sudo dpkg --configure -a
+          done
+          exit 1
       - name: Commit messages of the pull request (Conventional Commits)
         if: github.event_name == 'pull_request'
         env:

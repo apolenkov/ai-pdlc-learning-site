@@ -1,17 +1,17 @@
 {
   "file": "block-0-720p.mp4",
-  "sha256": "7b2e852df98f43b79eae0bfbed76435eec8bdab25a3ad478cb2b7504ee51fa80",
-  "size": 10293390,
-  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/7b2e852df98f-block-0-720p.mp4",
-  "version": "7b2e852df98f",
+  "sha256": "3b9cb7dd519e9ca4dbf602edde61c724f57be05eac4f09a9a752b399d49fd40b",
+  "size": 10285909,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/3b9cb7dd519e-block-0-720p.mp4",
+  "version": "3b9cb7dd519e",
   "audio": "voice-only",
   "localized": {
     "en": {
       "video": {
-        "file": "9a4c50c2dac8-block-0.deepgram.en.mp4",
-        "sha256": "9a4c50c2dac8bb72f7ed901f2add8f644f29fdb9de26d4df3ce23c899e500c12",
-        "size": 9736622,
-        "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/9a4c50c2dac8-block-0.deepgram.en.mp4",
+        "file": "b278eaf15d1e-block-0.deepgram.en.mp4",
+        "sha256": "b278eaf15d1e1acf7486a8c50db4e26b1e7e2fca80d9be292898f887737c5fc4",
+        "size": 9729148,
+        "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/b278eaf15d1e-block-0.deepgram.en.mp4",
         "audio": "voice-only"
       },
       "captions": {

@@ -1,9 +1,9 @@
 {
   "file": "block-p4-720p.mp4",
-  "sha256": "6d7a307f1f5c86702c8cbeb87b89598c2f7134f57a05e7637078817c0dc09faa",
-  "size": 5521426,
-  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/6d7a307f1f5c-block-p4-720p.mp4",
-  "version": "6d7a307f1f5c",
+  "sha256": "1c6c83003e58ebefe563676f5e113da87828752f3e21e17bc961520fea907a94",
+  "size": 5512453,
+  "url": "https://github.com/apolenkov/ai-pdlc-learning/releases/download/media-v1/1c6c83003e58-block-p4-720p.mp4",
+  "version": "1c6c83003e58",
   "audio": "voice-only",
   "master": {
     "file": "block-p4-1080p.mp4",

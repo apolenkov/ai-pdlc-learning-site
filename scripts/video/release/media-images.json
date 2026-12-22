@@ -106,13 +106,13 @@
   },
   {
     "path": "video/block-0/course-film/poster.jpg",
-    "sha256": "c7bc75284bbb9c27a36a37c5bb4fb9ed97c63a5871fedb37710e473f98cc2d7b",
-    "size": 158099
+    "sha256": "095098eddbd35edbe98e90c91076ff5fdc4c56adc7a3f593acc62f30dde8f8ef",
+    "size": 151298
   },
   {
     "path": "video/block-dark-factory/course-film/poster.jpg",
-    "sha256": "4c2ae4a964efe55b204cc8e8b127706f8199a68c66a2681cb2d5787fb6e8d18e",
-    "size": 117910
+    "sha256": "4e888befd2f5fb709c27f59b639ddf91bc460cb4c39fd24002f3250f85792440",
+    "size": 111286
   },
   {
     "path": "video/block-delivery/block-delivery-poster.jpg",
@@ -121,8 +121,8 @@
   },
   {
     "path": "video/block-delivery/course-film/poster.jpg",
-    "sha256": "c25decc3642bfa4493f8a12e825fe28b3f6b8b4cb841750a0d68ef134c24095b",
-    "size": 154637
+    "sha256": "7447d64db6dd2083dae17556d109849c477bce7a2d403d9bb4b780f189265f14",
+    "size": 147944
   },
   {
     "path": "video/block-i1/course-film/poster.jpg",
@@ -171,13 +171,13 @@
   },
   {
     "path": "video/block-p4/course-film/poster.jpg",
-    "sha256": "4e9ec8124fe4c1d7a1c67d4d6c05523a279e639e9058c61934c377eaa351e632",
-    "size": 142319
+    "sha256": "66d336d94bce9d36bf821c6851ceea25332ca16c0bdad41f7d281c25a0d96191",
+    "size": 136417
   },
   {
     "path": "video/block-r1/course-film/poster.jpg",
-    "sha256": "b18d2f9437db192aeb0ea742d8e5d94c4e00eb51b214e39c4336459c0538d387",
-    "size": 103235
+    "sha256": "ed7119f4925e1f64aaacc8ab22a0c67366732d7362e8524b1be848606914828c",
+    "size": 100879
   },
   {
     "path": "video/block-r2/block-r2-poster.jpg",
@@ -186,8 +186,8 @@
   },
   {
     "path": "video/block-r2/course-film/poster.jpg",
-    "sha256": "a1633e1afe055a0785bba5de5e43c8031faafe81754a66b78f41e4ef5d07a43c",
-    "size": 157525
+    "sha256": "a7e16381c2bb5bf981b38cb0266c5a47326990a5c9f51af1062e2ed38032f48e",
+    "size": 151394
   },
   {
     "path": "video/block-r3/block-r3-poster.jpg",
@@ -196,8 +196,8 @@
   },
   {
     "path": "video/block-r3/course-film/poster.jpg",
-    "sha256": "2adee847b7bda82ee0a6f1b4d443bfa721159c3d19558f48e434d7a8f26e0df7",
-    "size": 140457
+    "sha256": "379fe3cff76181bb3c3df81614e5d4a901a6b3d91fbadd4edbfaa4548e2fe45c",
+    "size": 133369
   },
   {
     "path": "video/block-r4/block-r4-poster.jpg",
@@ -206,8 +206,8 @@
   },
   {
     "path": "video/block-r4/course-film/poster.jpg",
-    "sha256": "8d26cc4bca7019d2582b5e03ce6f8fcb047b5d81838ba0a726e96785aaf7c5cc",
-    "size": 138981
+    "sha256": "d8a399c68aace86f3ebbe4f2aad5eabf7825de454568bbf045e5dad9ed4acb26",
+    "size": 131675
   },
   {
     "path": "video/block-r4legacy/block-r4legacy-poster.jpg",
@@ -216,8 +216,8 @@
   },
   {
     "path": "video/block-r4legacy/course-film/poster.jpg",
-    "sha256": "96006c6df2f6b6a423c926121c5c01d4357be8c22afff3c4dfbe383512047d45",
-    "size": 137377
+    "sha256": "992a7b450c3b0208dcae5dbda2463795d9a1a74d4593d28e3770fdcf3bd50e25",
+    "size": 131340
   },
   {
     "path": "video/block-r4new/block-r4new-poster.jpg",
@@ -226,8 +226,8 @@
   },
   {
     "path": "video/block-r4new/course-film/poster.jpg",
-    "sha256": "f3c3bf138d724f2e08afe3782309c1c7d296b65fc0ebe0952e00eebb1f054c91",
-    "size": 148705
+    "sha256": "c1b9cff18a2d02268bd78c77163f42fb50aef4f677f207a7e6015a9fb541ef5b",
+    "size": 142238
   },
   {
     "path": "video/block-sdd/block-sdd-poster.jpg",
@@ -236,8 +236,8 @@
   },
   {
     "path": "video/block-sdd/course-film/poster.jpg",
-    "sha256": "1d27fc89b78636e778c8705df1d347502d4e5c954e45bed234ba0ab493e385f7",
-    "size": 136179
+    "sha256": "bb4841b6cf3a759b82c031dc0e5c36e6728776983be617a708a5dc6a28f90751",
+    "size": 129992
   },
   {
     "path": "video/block-team/block-team-poster.jpg",
@@ -246,8 +246,8 @@
   },
   {
     "path": "video/block-team/course-film/poster.jpg",
-    "sha256": "568dc441ed82aac5852ba9c58fc18aed37e3a9cc4789b75e88fd50843011f76a",
-    "size": 140905
+    "sha256": "c6647f535d6b3a99a6cc5ad4ab8c056b16bbd292510df7aa4ea9adac0e0cd1f9",
+    "size": 133975
   },
   {
     "path": "video/landing-overview-sections/film/assets/page/page.jpg",
