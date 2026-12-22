@@ -1,0 +1,205 @@
+/* Raw colour values of the site live here and nowhere else: every other stylesheet takes them through var().
+   Pages keep their own role names (--color-*, --catalog-*, --resource-*) as aliases of these values. */
+:root {
+  /* Shared visual foundation: primitives → semantic roles → frame component.
+     Page-specific area colours may vary, but the digest keeps one paper,
+     typography, rhythm and fixed navigation contract. */
+  --course-paper-0: #f4f1e8;
+  --course-paper-1: #fffdf8;
+  --course-paper-2: #eef3ef;
+  --course-ink-strong: #1f2d2a;
+  --course-ink-muted: #626862;
+  --course-line: #d6d0c4;
+  --course-green: #216650;
+  --course-green-soft: #e3f0ea;
+  --course-blue: #3f6f88;
+  --course-blue-soft: #e8f0f5;
+  --course-amber-soft: #fff0d1;
+  --course-amber: #a86716;
+  /* Text-only amber: 5.3:1 on amber tints, 6.0:1 on white. Fills/icons keep --course-amber. */
+  --course-amber-text: #8f5610;
+  /* Control-only border: 3.11:1 on #fffdf8, 3.16:1 on #fff. Dividers keep --course-line. */
+  --course-line-control: #8a938d;
+  /* Control-only border for paper/subtle fills: 3.91:1 on #f3f0e8, 4.38:1 on #fffdf8. */
+  --course-line-control-paper: #6f7a75;
+  --course-risk: #9b4a3d;
+  /* Poster palette (course films, catalog hero): paper-0, ink-strong and green above, plus this amber for text on paper (4.9:1 on paper-0, 5.4:1 on paper-1). */
+  --course-amber-ink: #965b0d;
+  /* Neutral steps that the guides used as local literals. */
+  --course-line-strong: #aeb7b1;
+  --course-graphite: #17231f;
+  /* 589: steps that pages carried as literals; values unchanged, notation tokenized */
+  --course-white: #fff;
+  --course-paper-tint: #f8faf7;
+  --course-line-green: #a9bdb5;
+  /* the "was" side of the was/now compare block */
+  --course-gray-line: #b9b2a4;
+  --course-gray-line-soft: #d8d3c8;
+  --course-gray-fill: #eceae4;
+  --course-gray-ink: #55504a;
+  --course-gray-ink-muted: #6d675c;
+  --course-scheme-line: #173229;
+  --course-ink-caption: #5b6b63;
+  /* Roles for the remaining colour literals. Each value is the approved colour of its
+     cluster; the split steps below keep every replacement inside the token within
+     ΔE2000 ≤ 2. */
+  --course-green-ink: #2e8a68;
+  /* Split of green-ink: the hover step of the green action button. */
+  --course-green-deep: #1a5443;
+  /* Split of green-ink: the reference badge border and its translucent overlay. */
+  --course-reference-border-green: #3d6758;
+  --course-surface-quiet: #f5f8f1;
+  --course-surface-blue: #eef4f8;
+  --course-reference-ink: #315f79;
+  /* Split of reference-ink: the table-head slate of the help reference. */
+  --course-reference-slate: #496674;
+  --course-team-plum: #765474;
+  /* Split of team-plum: the darker ink step on the team pages. */
+  --course-team-plum-ink: #563e55;
+  --course-team-soft: #f1e8ef;
+  /* Split of team-soft: the blush background of the gap label. */
+  --course-team-soft-blush: #f6e1dd;
+  --course-tint-warm: #fffaf0;
+  --course-warning-ink: #7a2a1f;
+  /* Split of warning-ink: the pending block heading keeps its own amber step. */
+  --course-pending-ink: #694a1a;
+  --course-line-muted: #c7afc2;
+  /* Split of line-muted: the pending dotted frame on the team pages. */
+  --course-team-line: #c4b79f;
+  /* Poster island (catalog + pdlc only): the poster palette does not extend to canon pages. */
+  --course-poster-route: #172b26;
+  /* Split of poster-route: the video backdrop step of the poster island. */
+  --course-video-bg: #0b0e11;
+  --course-poster-mint: #b1eccb;
+  --course-poster-mint-pale: #dbf0e2;
+  /* Split of poster-mint-pale: the quiet mint hover of the pdlc bridge. */
+  --course-poster-mint-quiet: #d3e8de;
+  --course-poster-gold: #ffd98a;
+  --course-poster-paper: #f3f7f2;
+  --course-shadow-frame: 0 10px 32px rgb(31 45 42 / .08);
+  --course-shadow-card: 0 10px 24px rgb(31 45 42 / .08);
+  /* Подпись: свёрнутая светлее, раскрытая — прежняя (CC BY). */
+  --course-credit-ink: #b0b0b0;
+  --course-credit-ink-open: #9a9a9a;
+  /* Values the sections used as literals; moved here unchanged. */
+  /* Neutral papers, inks and lines. */
+  --course-paper-warm: #f7f4ec;
+  --course-line-blue: #648da5;
+  --course-line-blue-soft: #9bb6c5;
+  --course-mask-ink: #000;
+  --course-paper-template: #fbfaf4;
+  --course-ink-soft: #5b6560;
+  --course-paper-dim: #efede6;
+  --course-paper-shade: #e8e3d8;
+  --course-paper-soft: #faf8f2;
+  --course-ink-warm: #5f5545;
+  --course-paper-mid: #ece8de;
+  --course-line-warm: #d8d5ca;
+  --course-paper-reference: #f6f3eb;
+  --course-nav-muted: #576460;
+  /* Greens and mints. */
+  --course-surface-green-pale: #e4eee9;
+  --course-glow-green-0: rgba(43, 122, 88, 0);
+  --course-glow-green-22: rgba(43, 122, 88, .22);
+  --course-surface-green-mist: #edf5f0;
+  --course-green-press: #1a5541;
+  --course-green-dark: #174b3c;
+  --course-green-dark-link: #174d3d;
+  --course-green-slate: #23473d;
+  --course-green-haze: rgba(225, 238, 231, .72);
+  --course-green-tint: #edf6f1;
+  --course-green-tint-deep: #dcece4;
+  --course-mint-mark: #8ad6bb;
+  --course-mint-line: #bfd8cd;
+  --course-mint-border: #aecdc0;
+  /* Blues. */
+  --course-blue-mid: #4f7f99;
+  --course-surface-blue-pale: #edf4f7;
+  --course-surface-blue-mist: #f1f6f7;
+  --course-surface-teal-mist: #e4f0f2;
+  --course-blue-haze: rgba(229, 238, 243, .76);
+  --course-blue-shade: #dde7ed;
+  --course-blue-shade-deep: #dbe5eb;
+  /* Ambers and the marker of annotated screenshots. */
+  --course-surface-amber-pale: #fbf5e8;
+  --course-amber-deep: #8a5a12;
+  --course-marker: #ff8a00;
+  --course-marker-backdrop: rgba(20, 24, 28, .78);
+  --course-marker-glow: rgba(255, 138, 0, .2);
+  --course-marker-ink: #161616;
+  --course-amber-surface: #fff5df;
+  --course-amber-brown: #76511e;
+  --course-amber-text-dark: #5c4a1b;
+  --course-amber-bright: #e0a526;
+  /* Language switch. */
+  --course-switch-line: #62736c;
+  --course-switch-hover: #e5f1ec;
+  --course-shade-graphite-13: #17231f22;
+  --course-shade-graphite-20: #17231f33;
+  /* Risk and alert. */
+  --course-alert-line: #d47b76;
+  --course-alert-accent: #b42318;
+  --course-alert-surface: #fff1f0;
+  --course-alert-ink: #8a1c1c;
+  --course-alert-ink-strong: #7f1d1d;
+  --course-risk-surface: #faece8;
+  --course-risk-ink: #63342b;
+  --course-risk-tint: #fff8f6;
+  /* Translucent shades and lights. */
+  --course-shade-ink-7: rgb(31 45 42 / .07);
+  --course-shade-ink-8: rgb(31 45 42 / .08);
+  --course-shade-ink-28: rgba(31, 45, 42, .28);
+  --course-shade-forest-24: rgb(20 28 24 / .24);
+  --course-shade-forest-52: rgb(20 28 24 / .52);
+  --course-light-42: rgb(255 255 255 / .42);
+  --course-light-6: rgb(255 255 255 / .06);
+  --course-shade-black-2: rgb(0 0 0 / .025);
+  --course-shade-black-28: rgb(0 0 0 / .28);
+  --course-shade-black-20: rgb(0 0 0 / .2);
+  --course-team-plum-8: rgb(118 84 116 / .08);
+  --course-poster-route-17: rgba(23, 43, 38, .17);
+  --course-overlay-70: rgba(20, 24, 28, .7);
+  /* Presentation deck. */
+  --course-deck-paper: #f3f0e8;
+  --course-deck-paper-raised: #fcfaf4;
+  --course-deck-ink: #1a202a;
+  --course-deck-ink-raised: #242d3a;
+  --course-deck-text: #1b2028;
+  --course-deck-text-on-green: #bfe8d1;
+  --course-deck-text-muted: #686760;
+  --course-deck-dark-muted: #9ba5b5;
+  --course-deck-line: #d8d2c6;
+  --course-deck-line-dark: #3a4656;
+  --course-deck-green: #126f5e;
+  --course-deck-green-bright: #4fc58e;
+  --course-deck-amber: #f4ae2b;
+  --course-deck-coral: #a94e3b;
+  --course-deck-dot: #d8d5cb;
+  --course-deck-line-96: rgb(216 210 198 / .96);
+  /* Maturity map. */
+  --course-map-raised: #fffdf7;
+  --course-map-soft: #ebe7dc;
+  --course-map-muted: #5b625e;
+  --course-map-disabled: #7b817c;
+  --course-map-line: #d5d0c4;
+  --course-map-blue-soft: #ddeaf1;
+  --course-map-amber-soft: #f8e8c7;
+  --course-map-red: #9b4536;
+  --course-map-focus: #215d7a;
+  --course-map-row: #f9f5eb;
+  --course-map-na: #f4f3ee;
+  --course-map-unassessed: #efefec;
+  --course-map-tree: #faf8f1;
+  --course-map-current: #f8f2e7;
+  --course-map-current-na: #f3eee4;
+  --course-map-warning: #fff6e4;
+  --course-map-warning-ai: #f4f2e8;
+  --course-map-shade: rgb(40 50 47 / .08);
+  --course-map-muted-strong: #46534d;
+  --course-map-blue-strong: #255f7b;
+  --course-map-forest-strong: #18563f;
+  --course-map-amber-strong: #8b5d13;
+  --course-map-amber-ink-strong: #5d410e;
+  --course-map-focus-strong: #1d5675;
+  --course-map-blue-mist: #ddeaef;
+}

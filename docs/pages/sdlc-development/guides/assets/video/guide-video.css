@@ -6,7 +6,7 @@
 /* Fade the list bottom while more chapters are below; inactive without scroll-timeline support or overflow. */
 @property --chapters-fade { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @keyframes chapters-fade { from, 92% { --chapters-fade: 48px; } to { --chapters-fade: 0px; } }
-.lesson-video__chapters { mask-image: linear-gradient(to bottom, #000 calc(100% - var(--chapters-fade)), rgb(0 0 0 / .2)); animation: chapters-fade linear both; animation-timeline: scroll(self); }
+.lesson-video__chapters { mask-image: linear-gradient(to bottom, var(--course-mask-ink) calc(100% - var(--chapters-fade)), var(--course-shade-black-20)); animation: chapters-fade linear both; animation-timeline: scroll(self); }
 /* The chapter list is a scroll box, so its buttons keep the focus ring inside the row: an outside ring is cut by overflow and dimmed by the fade mask. While the keyboard is inside the list the fade steps aside. */
 .lesson-video__chapters:focus-within { mask-image: none; }
 .lesson-video__chapters button:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }

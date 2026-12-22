@@ -1,15 +1,17 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-/** Design-token metrics of the core pages: the numbers may only go down. */
+/** Design-token metrics of a stylesheet: the numbers may only go down. */
 export type CoreMetrics = Readonly<{
   rawColors: number;
   radiusOffScale: number;
+  /** Shadows whose geometry is spelled out in the rule instead of taken from a token. */
   literalShadows: number;
-  colorTokenDefs: number;
 }>;
 
 const COLOR = /#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3})\b|\b(?:rgba?|hsla?)\([^)]*\)/giu;
+const NAMED = /:[^;{}]*?(?<![\w-])(?:white|black)(?![\w-])/giu;
+const COMMENT = /\/\*[^]*?\*\//gu;
 const DEFINITION = /^\s*--[\w-]+\s*:/u;
 const RADIUS = /border-radius\s*:\s*([^;}]+)/u;
 const IN_SCALE = /^(?:0|4px|8px|12px|16px|999px|50%|inherit|var\(.*\))$/u;
@@ -28,20 +30,23 @@ export const measure = (
       let rawColors = 0;
       let radiusOffScale = 0;
       let literalShadows = 0;
-      let colorTokenDefs = 0;
-      for (const raw of cssOf(file, readFileSync(resolve(root, file), 'utf8')).split('\n')) {
-        if (/^\s*(?:--color-[\w-]+)\s*:/u.test(raw)) colorTokenDefs += 1;
-        if (DEFINITION.test(raw)) continue;
-        const line = raw.replace(/\/\*.*?\*\//gu, '');
-        rawColors += line.match(COLOR)?.length ?? 0;
+      const css = cssOf(file, readFileSync(resolve(root, file), 'utf8')).replace(COMMENT, '');
+      for (const line of css.split('\n')) {
+        // A colour is raw inside a custom property too: only the token file may hold values.
+        rawColors += (line.match(COLOR)?.length ?? 0) + (line.match(NAMED)?.length ?? 0);
+        if (DEFINITION.test(line)) continue;
         const radius = RADIUS.exec(line)?.[1]?.trim();
         if (radius && !IN_SCALE.test(radius)) radiusOffScale += 1;
         const shadow = /box-shadow\s*:\s*([^;}]+)/u.exec(line)?.[1]?.trim();
-        if (shadow && !shadow.startsWith('none') && !shadow.includes('var(--')) literalShadows += 1;
+        if (shadow && !/^(?:none|inherit|var\(--)/u.test(shadow)) literalShadows += 1;
       }
-      return [file, { rawColors, radiusOffScale, literalShadows, colorTokenDefs }];
+      return [file, { rawColors, radiusOffScale, literalShadows }];
     }),
   );
+
+/** Raw colours of a stylesheet kept as text, for the sheets that the build generates. */
+export const rawColorsOf = (css: string): number =>
+  css.replace(COMMENT, '').match(COLOR)?.length ?? 0;
 
 /** Custom properties of the first :root block, in order. */
 export const rootTokens = (css: string): ReadonlyMap<string, string> => {

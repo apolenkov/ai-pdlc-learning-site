@@ -5,15 +5,15 @@
   --catalog-ink: var(--site-nav-ink);
   --catalog-muted: var(--site-nav-muted);
   --catalog-line: var(--site-nav-line);
-  --catalog-route: #172b26;
-  --catalog-mint: #b1eccb;
-  --catalog-gold: #ffd98a;
+  --catalog-route: var(--course-poster-route);
+  --catalog-mint: var(--course-poster-mint);
+  --catalog-gold: var(--course-poster-gold);
   --catalog-green: var(--site-nav-accent);
   --catalog-green-soft: var(--site-nav-accent-soft);
   --catalog-blue: var(--site-nav-focus);
-  --catalog-blue-soft: #e8f0f5;
-  --catalog-shadow: 0 10px 32px rgb(31 45 42 / 0.08);
-  --catalog-shadow-small: 0 10px 24px rgb(31 45 42 / 0.08);
+  --catalog-blue-soft: var(--course-blue-soft);
+  --catalog-shadow: 0 10px 32px var(--course-shade-ink-8);
+  --catalog-shadow-small: 0 10px 24px var(--course-shade-ink-8);
   font-family:
     Inter,
     ui-sans-serif,

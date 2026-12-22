@@ -247,8 +247,8 @@
   .volume-route.is-ready .route-stage__glyph,
   .volume-route.is-live .route-stage__glyph {
     border: 2px solid var(--catalog-mint);
-    background: #2e8a68;
-    color: #fff;
+    background: var(--course-green-ink);
+    color: var(--course-white);
     box-shadow: 0 0 0 6px color-mix(in srgb, var(--catalog-mint) 13%, transparent);
     animation: none;
   }

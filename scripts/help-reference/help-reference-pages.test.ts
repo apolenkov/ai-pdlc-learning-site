@@ -315,7 +315,7 @@ await test('reference pages use the desktop canvas without horizontal-scroll aff
   );
   assert.match(
     styles,
-    /body\.reference-page \{[^}]*background: var\(--course-page-bg, #f6f3eb\);/u,
+    /body\.reference-page \{[^}]*background: var\(--course-page-bg, var\(--course-paper-reference\)\);/u,
   );
   assert.match(
     styles,

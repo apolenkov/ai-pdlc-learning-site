@@ -66,7 +66,8 @@ export const addLanguageSwitch = (
     locale === PRIMARY_LOCALE && withTranslation
       ? `<script src="${assetHome}course-translations/${path.replace(/\.html$/u, '').replaceAll('/', '-')}.js"></script><script src="${assetHome}runtime-translator.js"></script>`
       : '';
-  const navigationTags = `<link rel="stylesheet" href="${assetHome}language-switch.css">${runtimeTags}<script defer src="${assetHome}language-switch.js"></script>`;
+  // Colour tokens come first on every page: all later stylesheets read them.
+  const navigationTags = `<link rel="stylesheet" href="${assetHome}tokens-base.css"><link rel="stylesheet" href="${assetHome}language-switch.css">${runtimeTags}<script defer src="${assetHome}language-switch.js"></script>`;
   const switched = withSwitch.replace(/<head\b[^>]*>/iu, (head) => `${head}${navigationTags}`);
   return addLanguageMetadata(switched, path, locale, choices);
 };

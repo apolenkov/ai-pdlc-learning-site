@@ -1,8 +1,8 @@
 :root {
   /* Shared color tokens. */
-  --atmos-teams-tint: rgb(118 84 116 / .08);
-  --atmos-mask-ink: #000;
-  --atmos-topo-line: rgb(23 43 38 / .17);
+  --atmos-teams-tint: var(--course-team-plum-8);
+  --atmos-mask-ink: var(--course-mask-ink);
+  --atmos-topo-line: var(--course-poster-route-17);
 }
 /* Shared section background: the same contour texture as the catalog, tinted by
    section. Opt-in per page via <html data-atmos data-section="...">.
@@ -10,7 +10,7 @@
    'none') use the inline `data-atmos="inline"` variant; others use the shared
    SVG file. */
 html[data-atmos] {
-  background: var(--course-page-bg, var(--color-paper, #f4f1e8));
+  background: var(--course-page-bg, var(--color-paper, var(--course-paper-0)));
 }
 html[data-atmos] body { background: transparent !important; }
 

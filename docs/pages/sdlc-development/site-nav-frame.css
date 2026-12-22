@@ -1,80 +1,5 @@
 :root {
   color-scheme: light; /* только светлая тема: см. DESIGN.md */
-  /* Shared visual foundation: primitives → semantic roles → frame component.
-     Page-specific area colours may vary, but the digest keeps one paper,
-     typography, rhythm and fixed navigation contract. */
-  --course-paper-0: #f4f1e8;
-  --course-paper-1: #fffdf8;
-  --course-paper-2: #eef3ef;
-  --course-ink-strong: #1f2d2a;
-  --course-ink-muted: #626862;
-  --course-line: #d6d0c4;
-  --course-green: #216650;
-  --course-green-soft: #e3f0ea;
-  --course-blue: #3f6f88;
-  --course-blue-soft: #e8f0f5;
-  --course-amber-soft: #fff0d1;
-  --course-amber: #a86716;
-  /* Text-only amber: 5.3:1 on amber tints, 6.0:1 on white. Fills/icons keep --course-amber. */
-  --course-amber-text: #8f5610;
-  /* Control-only border: 3.11:1 on #fffdf8, 3.16:1 on #fff. Dividers keep --course-line. */
-  --course-line-control: #8a938d;
-  /* Control-only border for paper/subtle fills: 3.91:1 on #f3f0e8, 4.38:1 on #fffdf8. */
-  --course-line-control-paper: #6f7a75;
-  --course-risk: #9b4a3d;
-  /* Poster palette (course films, catalog hero): paper-0, ink-strong and green above, plus this amber for text on paper (4.9:1 on paper-0, 5.4:1 on paper-1). */
-  --course-amber-ink: #965b0d;
-  /* Neutral steps that the guides used as local literals. */
-  --course-line-strong: #aeb7b1;
-  --course-graphite: #17231f;
-  /* 589: steps that pages carried as literals; values unchanged, notation tokenized */
-  --course-white: #fff;
-  --course-paper-tint: #f8faf7;
-  --course-line-green: #a9bdb5;
-  /* the "was" side of the was/now compare block */
-  --course-gray-line: #b9b2a4;
-  --course-gray-line-soft: #d8d3c8;
-  --course-gray-fill: #eceae4;
-  --course-gray-ink: #55504a;
-  --course-gray-ink-muted: #6d675c;
-  --course-scheme-line: #173229;
-  --course-ink-caption: #5b6b63;
-  /* Roles for the remaining colour literals. Each value is the approved colour of its
-     cluster; the split steps below keep every replacement inside the token within
-     ΔE2000 ≤ 2. */
-  --course-green-ink: #2e8a68;
-  /* Split of green-ink: the hover step of the green action button. */
-  --course-green-deep: #1a5443;
-  /* Split of green-ink: the reference badge border and its translucent overlay. */
-  --course-reference-border-green: #3d6758;
-  --course-surface-quiet: #f5f8f1;
-  --course-surface-blue: #eef4f8;
-  --course-reference-ink: #315f79;
-  /* Split of reference-ink: the table-head slate of the help reference. */
-  --course-reference-slate: #496674;
-  --course-team-plum: #765474;
-  /* Split of team-plum: the darker ink step on the team pages. */
-  --course-team-plum-ink: #563e55;
-  --course-team-soft: #f1e8ef;
-  /* Split of team-soft: the blush background of the gap label. */
-  --course-team-soft-blush: #f6e1dd;
-  --course-tint-warm: #fffaf0;
-  --course-warning-ink: #7a2a1f;
-  /* Split of warning-ink: the pending block heading keeps its own amber step. */
-  --course-pending-ink: #694a1a;
-  --course-line-muted: #c7afc2;
-  /* Split of line-muted: the pending dotted frame on the team pages. */
-  --course-team-line: #c4b79f;
-  /* Poster island (catalog + pdlc only): the poster palette does not extend to canon pages. */
-  --course-poster-route: #172b26;
-  /* Split of poster-route: the video backdrop step of the poster island. */
-  --course-video-bg: #0b0e11;
-  --course-poster-mint: #b1eccb;
-  --course-poster-mint-pale: #dbf0e2;
-  /* Split of poster-mint-pale: the quiet mint hover of the pdlc bridge. */
-  --course-poster-mint-quiet: #d3e8de;
-  --course-poster-gold: #ffd98a;
-  --course-poster-paper: #f3f7f2;
   --course-space-1: 4px;
   --course-space-2: 8px;
   --course-space-3: 12px;
@@ -85,16 +10,11 @@
   --course-radius-sm: 8px;
   --course-radius-md: 12px;
   --course-radius-lg: 16px;
-  --course-shadow-frame: 0 10px 32px rgb(31 45 42 / .08);
-  --course-shadow-card: 0 10px 24px rgb(31 45 42 / .08);
   --course-page-bg: var(--course-paper-0);
   --course-surface: var(--course-paper-1);
   --course-surface-subtle: var(--course-paper-2);
   --course-ink: var(--course-ink-strong);
   --course-muted: var(--course-ink-muted);
-  /* Подпись: свёрнутая светлее, раскрытая — прежняя (CC BY). */
-  --course-credit-ink: #b0b0b0;
-  --course-credit-ink-open: #9a9a9a;
   --course-accent: var(--course-green);
   --course-accent-soft: var(--course-green-soft);
   /* One font stack for body copy, headings and code on every site page. */
@@ -164,7 +84,7 @@ html:has([data-global-nav])::before {
   border: 0;
   border-radius: var(--course-radius-sm);
   background: var(--site-nav-accent);
-  color: #fff;
+  color: var(--course-white);
   box-shadow: var(--course-shadow-frame);
   font-weight: 800;
   text-decoration: none;

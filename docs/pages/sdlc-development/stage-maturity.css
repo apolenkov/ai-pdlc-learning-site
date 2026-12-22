@@ -5,7 +5,7 @@
 body {
   margin: 0;
   min-width: 320px;
-  color: var(--color-ink, #1f2d2a);
+  color: var(--color-ink, var(--course-ink-strong));
   font-family:
     Inter,
     ui-sans-serif,
@@ -16,11 +16,11 @@ body {
   line-height: 1.5;
 }
 .stage-maturity a {
-  color: var(--color-focus, #215d7a);
+  color: var(--color-focus, var(--course-map-focus));
   text-underline-offset: 3px;
 }
 .stage-maturity a:hover {
-  color: var(--color-forest, #216650);
+  color: var(--color-forest, var(--course-green));
 }
 .stage-maturity {
   width: min(1120px, 100% - 32px);
@@ -31,10 +31,10 @@ body {
 .maturity-pair,
 .stage-maturity__levels-head {
   padding: clamp(18px, 3vw, 30px);
-  border: 1px solid var(--color-line, #d5d0c4);
+  border: 1px solid var(--color-line, var(--course-map-line));
   border-radius: var(--radius-panel, 12px);
-  background: var(--color-raised, #fffdf7);
-  box-shadow: var(--shadow, 0 10px 30px rgb(40 50 47 / 8%));
+  background: var(--color-raised, var(--course-map-raised));
+  box-shadow: var(--shadow, 0 10px 30px var(--course-map-shade));
 }
 .stage-maturity__intro h1 {
   max-width: 850px;
@@ -44,11 +44,11 @@ body {
 }
 .stage-maturity__intro > p:not(.maturity-kicker) {
   max-width: 760px;
-  color: var(--color-muted, #5b625e);
+  color: var(--color-muted, var(--course-map-muted));
   font-size: 1.05rem;
 }
 .stage-maturity__intro > .stage-maturity__goal {
-  color: var(--color-ink, #1f2d2a);
+  color: var(--color-ink, var(--course-ink-strong));
 }
 .stage-maturity__intro > .stage-maturity__note {
   margin: 11px 0 0;
@@ -56,7 +56,7 @@ body {
 }
 .maturity-kicker {
   margin: 0 0 8px;
-  color: var(--color-forest, #216650);
+  color: var(--color-forest, var(--course-green));
   font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -73,7 +73,7 @@ body {
 }
 .stage-maturity__rule {
   margin: 20px 0;
-  border-inline-start: 4px solid var(--color-forest, #216650);
+  border-inline-start: 4px solid var(--color-forest, var(--course-green));
 }
 .stage-maturity__rule h2,
 .stage-maturity__levels h2 {
@@ -89,7 +89,7 @@ body {
 }
 .stage-maturity__levels-head p {
   margin: 0;
-  color: var(--color-muted, #5b625e);
+  color: var(--color-muted, var(--course-map-muted));
 }
 .maturity-pair {
   display: block;
@@ -114,20 +114,20 @@ body {
   border-radius: var(--radius-cell, 8px);
 }
 .maturity-practice {
-  background: var(--color-forest-soft, #e3f0ea);
+  background: var(--color-forest-soft, var(--course-green-soft));
 }
 .maturity-ai {
-  background: var(--color-blue-soft, #ddeaef);
+  background: var(--color-blue-soft, var(--course-map-blue-mist));
 }
 .maturity-check {
   margin: 12px 0 0;
   padding: 16px;
   border-radius: var(--radius-cell, 8px);
-  background: var(--color-warning-surface, #fff6e4);
+  background: var(--color-warning-surface, var(--course-map-warning));
 }
 .maturity-next {
   padding-top: 12px;
-  border-top: 1px solid var(--color-line, #d5d0c4);
+  border-top: 1px solid var(--color-line, var(--course-map-line));
 }
 .stage-maturity__next {
   justify-content: space-between;

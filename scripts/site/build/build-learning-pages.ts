@@ -87,6 +87,7 @@ const SHARED_FILES = [
   'analytics-deck-responsive.css',
   'analytics-deck-viewport.css',
   'analytics-process-sdd.css',
+  'tokens-base.css',
   'site-nav-frame.css',
   'site-nav.css',
   'next-step.css',

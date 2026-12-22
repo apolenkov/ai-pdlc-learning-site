@@ -6,17 +6,17 @@ export const LANGUAGE_SWITCH_CSS = `
   flex: 0 0 auto;
   margin-inline-start: .25rem;
   align-self: center;
-  color: #17231f;
+  color: var(--course-graphite);
   font: 600 .875rem/1.2 system-ui, sans-serif;
 }
 .language-switch summary {
   cursor: pointer;
   list-style: none;
-  border: 1px solid #62736c;
+  border: 1px solid var(--course-switch-line);
   border-radius: 999px;
-  background: #fff;
+  background: var(--course-white);
   padding: .5rem .75rem;
-  box-shadow: 0 2px 8px #17231f22;
+  box-shadow: 0 2px 8px var(--course-shade-graphite-13);
 }
 .language-switch summary::-webkit-details-marker { display: none; }
 .language-switch [role="group"] {
@@ -28,10 +28,10 @@ export const LANGUAGE_SWITCH_CSS = `
   gap: .2rem;
   min-inline-size: max-content;
   padding: .3rem;
-  border: 1px solid #62736c;
+  border: 1px solid var(--course-switch-line);
   border-radius: .65rem;
-  background: #fff;
-  box-shadow: 0 5px 18px #17231f33;
+  background: var(--course-white);
+  box-shadow: 0 5px 18px var(--course-shade-graphite-20);
 }
 .site-topbar:has(.language-switch[open]) {
   contain: none;
@@ -54,8 +54,8 @@ export const LANGUAGE_SWITCH_CSS = `
 }
 .language-switch a:hover,
 .language-switch a:focus-visible {
-  background: #e5f1ec;
-  outline: 2px solid #216650;
+  background: var(--course-switch-hover);
+  outline: 2px solid var(--course-green);
 }
 .language-switch a[aria-current="page"] { font-weight: 750; }
 

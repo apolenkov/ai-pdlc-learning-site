@@ -6,7 +6,7 @@ import { test } from 'node:test';
 /** Player styles of the course lessons and the shared light-theme tokens they read. */
 const PLAYER_CSS = 'docs/pages/sdlc-development/guides/assets/video/guide-video.css';
 const GUIDE_CSS = 'docs/pages/sdlc-development/guides/guide.css';
-const TOKENS_CSS = 'docs/pages/sdlc-development/site-nav-frame.css';
+const TOKENS_CSS = 'docs/pages/sdlc-development/tokens-base.css';
 
 /** Bodies of every rule whose selector list contains `selector`; enough to read the focus rules of the player CSS. */
 const ruleBodies = (css: string, selector: string): string[] =>
@@ -17,7 +17,7 @@ const ruleBodies = (css: string, selector: string): string[] =>
 /** A light-theme colour token of the shared stylesheet; a token change has to answer to the ring checks. */
 const tokenColour = (tokens: string, name: string): string => {
   const found = tokens.match(new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, 'iu'));
-  assert.ok(found, `--${name} is defined in site-nav.css`);
+  assert.ok(found, `--${name} is defined in tokens-base.css`);
   return found[1]!;
 };
 

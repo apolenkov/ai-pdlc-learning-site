@@ -6,7 +6,7 @@
   gap: 4px 16px;
   margin-top: 24px;
   padding-top: 20px;
-  border-top: 1px solid var(--line, var(--course-line, #d5d0c4));
+  border-top: 1px solid var(--line, var(--course-line, var(--course-map-line)));
 }
 .footer-nav a {
   display: inline-flex;

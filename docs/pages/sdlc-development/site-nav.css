@@ -26,7 +26,7 @@ body:has(.site-topbar) :is(#main-content, #guide-content, #content) {
   margin: 0;
   padding: 0 0 var(--course-space-1, 4px);
   font: 500 13px/1.45 var(--course-font-body, system-ui, sans-serif);
-  color: var(--course-muted, #576460);
+  color: var(--course-muted, var(--course-nav-muted));
 }
 .site-crumbs ol {
   display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;

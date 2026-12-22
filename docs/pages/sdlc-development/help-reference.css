@@ -10,7 +10,7 @@
 }
 
 * { box-sizing: border-box; }
-body.reference-page { min-width: 320px; margin: 0; background: var(--course-page-bg, #f6f3eb); color: var(--reference-ink); font-family: var(--course-font-body, Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif); line-height: 1.5; }
+body.reference-page { min-width: 320px; margin: 0; background: var(--course-page-bg, var(--course-paper-reference)); color: var(--reference-ink); font-family: var(--course-font-body, Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif); line-height: 1.5; }
 /* EXPORT: self-contained shell — the learning build does not own a site-nav contract. */
 .reference-shell { width: min(var(--site-shell-max, 1408px), calc(100% - (2 * var(--site-page-gutter, 16px)))); margin: 0 auto; padding: var(--site-nav-reserve, 112px) 0 76px; }
 .reference-intro { max-width: 100%; padding: 24px 28px 28px; border: 1px solid var(--reference-line); border-radius: 12px; background: var(--course-white); margin-bottom: 24px; }

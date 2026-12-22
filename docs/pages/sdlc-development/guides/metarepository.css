@@ -1,5 +1,5 @@
 /* Brand green, same as the course strip: metarepo is an analysis page (DESIGN.md). */
-:root { color-scheme: light; --meta-accent: var(--course-green); --meta-soft: var(--course-green-soft); --meta-line: #aecdc0; }
+:root { color-scheme: light; --meta-accent: var(--course-green); --meta-soft: var(--course-green-soft); --meta-line: var(--course-mint-border); }
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--course-ink); font: 400 1rem/1.65 var(--course-font-body); }
 a { color: var(--meta-accent); text-underline-offset: .2em; }
@@ -94,7 +94,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, pre:focus-visible 
 }
 @media print {
   @page { size: A4; margin: 16mm; }
-  html, body { background: white !important; font-size: 10pt; }
+  html, body { background: var(--course-white) !important; font-size: 10pt; }
   html::before, html::after, body::before, body::after, [data-global-nav], .skip-link, .meta-tools, .meta-footer, .meta-route { display: none !important; }
   .meta-shell { margin: 0; padding: 0; border: 0; background: none; }
   .meta-content { margin-top: 0; }
@@ -133,7 +133,7 @@ img { max-width: 100%; height: auto; }
   --line: var(--course-line);
   --green: var(--course-green);
   --green-soft: var(--course-green-soft);
-  --graphite: #17231f;
+  --graphite: var(--course-graphite);
   --body: var(--course-font-body);
   --utility: var(--course-font-mono);
 }

@@ -132,10 +132,10 @@
     /* Колонка: ссылка «Инструкция шага» встаёт вниз карточки, на одну линию у всех трёх. */
     .level-card { display: flex; flex-direction: column; min-width: 0; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-paper-raised); }
     .level-card.is-new { border: 2px solid var(--color-green); }
-    .level-card.is-ai { border-color: #4f7f99; background: #edf4f7; }
+    .level-card.is-ai { border-color: var(--course-blue-mid); background: var(--course-surface-blue-pale); }
     .level-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-3); }
-    .level-number { display: grid; min-width: 2.8rem; width: auto; height: 2.4rem; padding-inline: .35rem; place-items: center; border-radius: 999px; background: var(--color-green); color: white; font-family: var(--font-mono); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .is-ai .level-number { background: #3f6f88; }
+    .level-number { display: grid; min-width: 2.8rem; width: auto; height: 2.4rem; padding-inline: .35rem; place-items: center; border-radius: 999px; background: var(--color-green); color: var(--course-white); font-family: var(--font-mono); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .is-ai .level-number { background: var(--course-blue); }
     .level-head h3 { margin: 0; font-size: clamp(.92rem, 1.15vw, 1.15rem); line-height: 1.12; }
     .level-head p { margin: .15rem 0 0; color: var(--color-text-secondary); font-size: 0.75rem; line-height: 1.2; }
     .level-actions { display: grid; grid-template-columns: min-content minmax(0, 1fr); gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
@@ -145,10 +145,10 @@
     .level-actions span { color: var(--color-text-primary); font-size: clamp(0.75rem, .82vw, 0.84rem); line-height: 1.25; overflow-wrap: anywhere; text-wrap: pretty; }
     .level-meta { display: flex; flex-wrap: wrap; gap: var(--space-1); }
     .tool-chip, .state-chip { display: inline-flex; align-items: center; min-height: 1.45rem; padding: .16rem .42rem; border-radius: var(--radius-pill); font-size: 0.75rem; font-weight: 760; }
-    .tool-chip { background: #e4eee9; color: var(--color-green); }
+    .tool-chip { background: var(--course-surface-green-pale); color: var(--color-green); }
     .state-chip { border: 1px solid var(--color-line); color: var(--color-text-secondary); }
     .state-chip.is-new { border-color: var(--color-green); color: var(--color-green); }
-    .state-chip.is-human { border-color: #4f7f99; color: #315f79; }
+    .state-chip.is-human { border-color: var(--course-blue-mid); color: var(--course-reference-ink); }
     .guide-link { display: inline-flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-top: auto; padding-top: var(--space-2); border-top: 1px solid var(--color-line); color: var(--color-green); font-size: 0.75rem; font-weight: 800; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 
     .review-lanes { display: grid; gap: var(--space-3); }
@@ -157,7 +157,7 @@
     .review-role { color: var(--color-green); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; }
     .review-step strong { font-size: .82rem; }
     .review-step span { color: var(--color-text-secondary); font-size: 0.75rem; }
-    .review-gate { place-items: center; border-color: var(--color-green); background: #e4eee9; color: var(--color-green); font-size: 0.75rem; font-weight: 800; text-align: center; }
+    .review-gate { place-items: center; border-color: var(--color-green); background: var(--course-surface-green-pale); color: var(--color-green); font-size: 0.75rem; font-weight: 800; text-align: center; }
     .review-arrow { align-self: center; color: var(--color-green); font-weight: 800; }
 
     .repo-map { display: grid; grid-template-columns: 1.12fr .88fr; gap: var(--space-4); }
@@ -175,7 +175,7 @@
     .service-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2); padding: var(--space-2); border: 1px dashed var(--color-line); border-radius: var(--radius-small); }
     .service-item b { color: var(--color-green); font-family: var(--font-mono); font-size: 0.75rem; }
     .service-item span { color: var(--color-text-secondary); font-size: 0.75rem; line-height: 1.2; }
-    .meta-guide { display: grid; gap: .22rem; padding: var(--space-2) var(--space-3); border-left: 2px solid var(--color-amber); background: #fbf5e8; }
+    .meta-guide { display: grid; gap: .22rem; padding: var(--space-2) var(--space-3); border-left: 2px solid var(--color-amber); background: var(--course-surface-amber-pale); }
     .meta-guide strong { color: var(--color-text-primary); font-size: 0.75rem; }
     .meta-guide span { color: var(--color-green); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; }
     .meta-guide small { color: var(--color-text-secondary); font-size: 0.75rem; line-height: 1.25; }

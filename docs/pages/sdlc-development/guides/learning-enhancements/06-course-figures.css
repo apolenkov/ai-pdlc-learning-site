@@ -95,7 +95,7 @@
 .course-figure__dot { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--course-muted); border-radius: 50%; background: var(--course-paper-1); color: var(--course-ink); font-weight: 700; }
 .course-figure__stages [aria-current="step"] { color: var(--course-green); font-weight: 700; }
 @media (max-width: 519px) { .course-figure .course-figure__stages { grid-template-columns: minmax(0, 1fr) !important; gap: 8px; } .course-figure__stages li { grid-template-columns: 38px minmax(0, 1fr); justify-items: start; align-items: center; text-align: left; overflow-wrap: normal; } .course-figure__stages li:not(:last-child)::after { display: none; } }
-.course-figure__stages [aria-current="step"] .course-figure__dot { border-color: var(--course-green); background: var(--course-green); color: #fff; }
+.course-figure__stages [aria-current="step"] .course-figure__dot { border-color: var(--course-green); background: var(--course-green); color: var(--course-white); }
 @media(max-width:760px) {
   .course-figure .course-figure__stages { gap: 8px; }
   .course-figure__stages li { font-size: .8125rem; overflow-wrap: anywhere; }

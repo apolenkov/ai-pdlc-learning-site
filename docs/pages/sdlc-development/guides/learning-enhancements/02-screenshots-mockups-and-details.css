@@ -1,19 +1,19 @@
-.screenshot-marker{position:absolute;left:var(--marker-left);top:var(--marker-top);width:var(--marker-width);height:var(--marker-height);border:3px solid #ff8a00;border-radius:var(--course-radius-sm);box-shadow:0 0 0 2px rgba(20,24,28,.78),0 0 0 5px rgba(255,138,0,.2);pointer-events:none}
-.screenshot-marker span{position:absolute;left:-34px;top:-2px;display:grid;width:25px;height:25px;place-items:center;border-radius:999px;background:#ff8a00;color:#161616;font-size:13px;font-weight:950;line-height:1}
+.screenshot-marker{position:absolute;left:var(--marker-left);top:var(--marker-top);width:var(--marker-width);height:var(--marker-height);border:3px solid var(--course-marker);border-radius:var(--course-radius-sm);box-shadow:0 0 0 2px var(--course-marker-backdrop),0 0 0 5px var(--course-marker-glow);pointer-events:none}
+.screenshot-marker span{position:absolute;left:-34px;top:-2px;display:grid;width:25px;height:25px;place-items:center;border-radius:999px;background:var(--course-marker);color:var(--course-marker-ink);font-size:13px;font-weight:950;line-height:1}
 @media (max-width:899px){.screenshot-marker span{left:-3px}}
 .step-reference figcaption{min-width:0;overflow-wrap:anywhere;padding:9px 12px;color:var(--muted);font-size:13px;line-height:1.45}
 .step-reference figcaption a{font-weight:800;white-space:normal;overflow-wrap:anywhere}
 .step-mockup{margin:12px 0 0;overflow:hidden;border:1px dashed var(--line-strong);border-radius:12px;background:var(--raised)}
 .step-mockup__frame{padding:10px 12px 12px;background:var(--paper)}
-.step-mockup__fiction{display:inline-block;margin:0 0 8px;padding:3px 9px;border:1px solid var(--amber);border-radius:999px;background:#fff5df;color:#76511e;font:800 13px var(--utility);letter-spacing:.06em;text-transform:uppercase}
+.step-mockup__fiction{display:inline-block;margin:0 0 8px;padding:3px 9px;border:1px solid var(--amber);border-radius:999px;background:var(--course-amber-surface);color:var(--course-amber-brown);font:800 13px var(--utility);letter-spacing:.06em;text-transform:uppercase}
 .step-mockup figcaption{padding:9px 12px;color:var(--muted);font-size:13px;line-height:1.45}
-.step-mockup figcaption strong{color:#76511e}
-.mockup-window{overflow:hidden;border:1px solid var(--line);border-radius:var(--course-radius-sm);background:#faf8f2}
-.mockup-window__bar{margin:0;padding:7px 11px;border-bottom:1px solid var(--line);background:#ece8de;color:var(--muted);font:750 13px var(--utility);letter-spacing:.04em}
+.step-mockup figcaption strong{color:var(--course-amber-brown)}
+.mockup-window{overflow:hidden;border:1px solid var(--line);border-radius:var(--course-radius-sm);background:var(--course-paper-soft)}
+.mockup-window__bar{margin:0;padding:7px 11px;border-bottom:1px solid var(--line);background:var(--course-paper-mid);color:var(--muted);font:750 13px var(--utility);letter-spacing:.04em}
 .mockup-pr{padding:12px}
 .mockup-pr__branches{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 10px;font-size:.82rem}
 .mockup-pr__branches code{padding:1px 6px;border:1px solid var(--line);border-radius:var(--course-radius-xs);background:var(--paper);font:700 13px var(--utility);overflow-wrap:anywhere}
-.mockup-pr__status{padding:2px 10px;border-radius:999px;background:var(--green);color:#fff;font:800 13px var(--body)}
+.mockup-pr__status{padding:2px 10px;border-radius:999px;background:var(--green);color:var(--course-white);font:800 13px var(--body)}
 .mockup-tabs{display:flex;flex-wrap:wrap;margin:0 0 10px;border-bottom:1px solid var(--line)}
 .mockup-tabs__tab{padding:5px 10px;color:var(--muted);font:750 13px var(--utility);white-space:nowrap}
 .mockup-tabs__tab--active{color:var(--ink);box-shadow:inset 0 -2px 0 var(--green);font-weight:800}
@@ -61,13 +61,13 @@
 .mockup-kilo__prompt,.mockup-kilo__reply{margin:0 0 10px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:.84rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .mockup-kilo__reply{margin-bottom:0;border-style:dashed;border-color:var(--line-strong);background:var(--raised)}
 @media(max-width:760px){.mockup-pr__body{grid-template-columns:minmax(0,1fr)}.mockup-jira__fields{grid-template-columns:1fr}.mockup-jira__field{grid-template-columns:1fr;gap:2px}.mockup-jira__status{margin-left:0}.mockup-kilo{padding:10px}.mockup-kilo__model{margin-left:0}}
-.step-details{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:#faf8f2}
+.step-details{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--course-paper-soft)}
 .step-details summary{padding:11px 13px;color:var(--green);font-size:.84rem;font-weight:850;cursor:pointer;user-select:none}
 .step-details[open] summary{border-bottom:1px solid var(--line)}
 .step-details>ol{gap:7px!important;padding:13px 18px 10px 2.2rem!important}
 .step-details>ol li{padding-left:3px;color:var(--ink);font-size:.9rem}
-.step-details code{padding:1px var(--course-radius-xs);border-radius:var(--course-radius-xs);background:#ece8de;color:#23473d;font:700 13px var(--course-font-mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);overflow-wrap:anywhere}
-.step-instructions{margin-top:12px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#faf8f2}
+.step-details code{padding:1px var(--course-radius-xs);border-radius:var(--course-radius-xs);background:var(--course-paper-mid);color:var(--course-green-slate);font:700 13px var(--course-font-mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);overflow-wrap:anywhere}
+.step-instructions{margin-top:12px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--course-paper-soft)}
 .step-instructions h4{margin:0 0 8px;color:var(--green);font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
 .step-actions{display:grid;gap:7px!important;margin:0;padding-left:var(--action-list-indent,1.35rem)!important}
 .step-actions li{padding-left:var(--action-text-indent,3px);color:var(--ink);font-size:.9rem}
@@ -79,14 +79,14 @@
 .step-platforms h4{margin:0 0 7px;color:var(--green);font-size:.82rem}
 .step-platforms ol{display:grid;gap:6px;margin:0;padding-left:1.25rem}
 .step-platforms li{font-size:.86rem;overflow-wrap:anywhere}
-.step-instructions code,.step-example code{padding:1px var(--course-radius-xs);border-radius:var(--course-radius-xs);background:#ece8de;color:#23473d;font:700 13px var(--course-font-mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);overflow-wrap:anywhere}
+.step-instructions code,.step-example code{padding:1px var(--course-radius-xs);border-radius:var(--course-radius-xs);background:var(--course-paper-mid);color:var(--course-green-slate);font:700 13px var(--course-font-mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);overflow-wrap:anywhere}
 .step-example{margin-top:12px;padding:11px 12px;border:1px solid var(--line);border-radius:var(--course-radius-md);background:var(--raised)}
 .step-example>summary{padding:0}
 .step-example>strong{display:block;margin-bottom:8px;color:var(--green);font-size:.82rem}
-.step-example pre{max-width:100%;margin:0;padding:11px;overflow:auto;border-radius:8px;background:#ece8de;white-space:pre-wrap;word-break:normal}
+.step-example pre{max-width:100%;margin:0;padding:11px;overflow:auto;border-radius:8px;background:var(--course-paper-mid);white-space:pre-wrap;word-break:normal}
 .step-example pre code{padding:0;background:transparent;color:var(--ink);font-size:.9rem;font-weight:500;line-height:1.6;white-space:pre-wrap}
 /* R-1: a long example opens collapsed with a short preview; the copy button still copies the whole block. */
-pre.example-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:10;overflow:hidden;margin:0;padding:11px 11px 0;border-bottom:11px solid transparent;border-radius:8px;background:#ece8de;color:var(--ink);font:500 13px/1.6 var(--course-font-mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);white-space:pre-wrap}
+pre.example-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:10;overflow:hidden;margin:0;padding:11px 11px 0;border-bottom:11px solid transparent;border-radius:8px;background:var(--course-paper-mid);color:var(--ink);font:500 13px/1.6 var(--course-font-mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);white-space:pre-wrap}
 .example-details{margin-top:6px}
 .example-details>summary{padding:2px 0;color:var(--green);font-size:13px;font-weight:850;cursor:pointer;user-select:none}
 .example-details>summary:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px}

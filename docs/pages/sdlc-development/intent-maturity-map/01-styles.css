@@ -1,33 +1,33 @@
 :root {
   color-scheme: light;
-  --color-paper: #F4F1E8;
-  --color-raised: #FFFDF7;
-  --color-soft: #EBE7DC;
-  --color-ai-surface: #EEF4F8;
-  --color-ink: #1F2D2A;
-  --color-muted: #5B625E;
-  --color-disabled: #7B817C;
-  --color-line: #D5D0C4;
-  --color-forest: #216650;
-  --color-forest-soft: #E3F0EA;
-  --color-blue: #3F6F88;
-  --color-blue-soft: #DDEAF1;
-  --color-amber: #A86716;
-  --color-amber-ink: #694A1A;
-  --color-amber-soft: #F8E8C7;
-  --color-red: #9B4536;
-  --color-focus: #215D7A;
-  --color-white: #FFFFFF;
-  --color-row-highlight: #F9F5EB;
-  --color-row-selected: #F5F8F1;
-  --color-na-surface: #F4F3EE;
-  --color-not-assessed-surface: #EFEFEC;
-  --color-tree-surface: #FAF8F1;
-  --color-current-surface: #F8F2E7;
-  --color-current-na-surface: #F3EEE4;
-  --color-warning-surface: #FFF6E4;
-  --color-warning-ai-surface: #F4F2E8;
-  --color-shadow: rgba(40, 50, 47, .08);
+  --color-paper: var(--course-paper-0);
+  --color-raised: var(--course-map-raised);
+  --color-soft: var(--course-map-soft);
+  --color-ai-surface: var(--course-surface-blue);
+  --color-ink: var(--course-ink-strong);
+  --color-muted: var(--course-map-muted);
+  --color-disabled: var(--course-map-disabled);
+  --color-line: var(--course-map-line);
+  --color-forest: var(--course-green);
+  --color-forest-soft: var(--course-green-soft);
+  --color-blue: var(--course-blue);
+  --color-blue-soft: var(--course-map-blue-soft);
+  --color-amber: var(--course-amber);
+  --color-amber-ink: var(--course-pending-ink);
+  --color-amber-soft: var(--course-map-amber-soft);
+  --color-red: var(--course-map-red);
+  --color-focus: var(--course-map-focus);
+  --color-white: var(--course-white);
+  --color-row-highlight: var(--course-map-row);
+  --color-row-selected: var(--course-surface-quiet);
+  --color-na-surface: var(--course-map-na);
+  --color-not-assessed-surface: var(--course-map-unassessed);
+  --color-tree-surface: var(--course-map-tree);
+  --color-current-surface: var(--course-map-current);
+  --color-current-na-surface: var(--course-map-current-na);
+  --color-warning-surface: var(--course-map-warning);
+  --color-warning-ai-surface: var(--course-map-warning-ai);
+  --color-shadow: var(--course-map-shade);
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -107,7 +107,7 @@ h3 { font-size: 1rem; }
 .map-batch-actions { display: flex; gap: var(--space-2); }
 .map-batch-actions button { min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-forest); border-radius: var(--radius-control); background: var(--color-raised); color: var(--color-forest); font-size: .78rem; font-weight: 800; cursor: pointer; }
 .map-batch-actions button:last-child { background: var(--color-forest); color: var(--color-white); }
-.map-batch-actions button:disabled { border-color: var(--color-line); background: var(--color-na-surface); color: #5b625e; cursor: default; } /* 4,5:1 вместо 3,58:1 у --color-disabled на --color-na-surface */
+.map-batch-actions button:disabled { border-color: var(--color-line); background: var(--color-na-surface); color: var(--course-map-muted); cursor: default; } /* 4,5:1 вместо 3,58:1 у --color-disabled на --color-na-surface */
 .workspace-layout { display: grid; gap: var(--space-6); min-width: 0; }
 .workspace-layout > * { min-width: 0; }
 .analysis-stage { display: grid; gap: var(--space-6); min-width: 0; }

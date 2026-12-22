@@ -45,9 +45,9 @@
 .course-map__list{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
 .course-map__list>.course-map__step{flex:0 1 calc((100% - 20px)/3);min-width:0;max-width:none}
 .course-map__list>.course-map__step:only-child{flex-grow:1}
-.course-map__step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.course-map__step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--course-white)}
 .course-map__step>.course-map__body:only-child{grid-column:1/-1}
-.course-map__no{display:grid;place-items:center;box-sizing:border-box;min-width:2.2rem;height:2.2rem;padding:0 .45rem;border-radius:var(--course-radius-lg);white-space:nowrap;background:var(--green);color:#fff;font:800 .95rem var(--utility)}
+.course-map__no{display:grid;place-items:center;box-sizing:border-box;min-width:2.2rem;height:2.2rem;padding:0 .45rem;border-radius:var(--course-radius-lg);white-space:nowrap;background:var(--green);color:var(--course-white);font:800 .95rem var(--utility)}
 .course-map__body h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0 0 6px;font-size:1.02rem}
 .course-map__body h4 a{color:var(--ink);font-weight:800;overflow-wrap:normal}
 .course-map__code{color:var(--muted);font:800 13px var(--utility)}
@@ -68,14 +68,14 @@
 .course-figure--factory svg { min-width: 1040px; }
 .course-figure--wide svg text.factory-t { fill: var(--course-paper-0); font-size: 15px; font-weight: 700; }
 .course-figure--wide svg text.factory-t--small { font-size: 14px; font-weight: 600; }
-.course-figure--wide svg text.factory-t--big { fill: #8ad6bb; font-size: 21px; }
-.course-figure--wide svg text.factory-s { fill: #bfd8cd; font-size: 13px; }
+.course-figure--wide svg text.factory-t--big { fill: var(--course-mint-mark); font-size: 21px; }
+.course-figure--wide svg text.factory-s { fill: var(--course-mint-line); font-size: 13px; }
 .course-figure--wide svg text.factory-h { fill: var(--course-graphite); font-size: 16px; font-weight: 700; }
-.course-figure--wide svg text.factory-hs { fill: #5c4a1b; font-size: 13px; }
+.course-figure--wide svg text.factory-hs { fill: var(--course-amber-text-dark); font-size: 13px; }
 .factory-claims { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 22px 0; }
 .factory-claims span { display: flex; align-items: center; padding: 16px 18px; border-radius: var(--course-radius-md); background: var(--course-graphite); color: var(--course-paper-0); font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
-.factory-claims span:first-child { background: #fbf5e8; color: var(--course-graphite); box-shadow: inset 0 0 0 2px #e0a526; }
-.step-why .factory-verdict, .factory-verdict { margin: 22px 0 0; padding: 18px 20px; border-left: 6px solid #e0a526; border-radius: 0 var(--course-radius-md) var(--course-radius-md) 0; background: #fbf5e8; color: var(--course-graphite) !important; font-size: 1.3rem !important; font-weight: 700; line-height: 1.35; }
+.factory-claims span:first-child { background: var(--course-surface-amber-pale); color: var(--course-graphite); box-shadow: inset 0 0 0 2px var(--course-amber-bright); }
+.step-why .factory-verdict, .factory-verdict { margin: 22px 0 0; padding: 18px 20px; border-left: 6px solid var(--course-amber-bright); border-radius: 0 var(--course-radius-md) var(--course-radius-md) 0; background: var(--course-surface-amber-pale); color: var(--course-graphite) !important; font-size: 1.3rem !important; font-weight: 700; line-height: 1.35; }
 @media (max-width: 640px) { .factory-claims { grid-template-columns: 1fr; } .factory-verdict { font-size: 1.1rem; } }
 
 /* Keep diagrams readable and make their horizontal continuation visible.

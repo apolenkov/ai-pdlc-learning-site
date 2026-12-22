@@ -67,7 +67,7 @@
 }
 @media (max-width: 1199px) {
   .map-layout, .map-layout.has-details { display: block; }
-  .detail-panel { position: fixed; inset: calc(var(--site-nav-reserve, 112px) + var(--space-4)) var(--space-4) var(--space-4) auto; z-index: 60; width: min(440px, calc(100vw - 32px)); min-height: 0; max-height: none; margin: 0; border-color: var(--color-forest); box-shadow: 0 22px 70px rgba(31, 45, 42, .28); }
+  .detail-panel { position: fixed; inset: calc(var(--site-nav-reserve, 112px) + var(--space-4)) var(--space-4) var(--space-4) auto; z-index: 60; width: min(440px, calc(100vw - 32px)); min-height: 0; max-height: none; margin: 0; border-color: var(--color-forest); box-shadow: 0 22px 70px var(--course-shade-ink-28); }
 }
 @media (max-width: 1023px) and (min-width: 768px) {
   .maturity-guide { display: grid; }
