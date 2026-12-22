@@ -76,30 +76,3 @@
   initializeNavigation();
   window.addEventListener('load', initializeNavigation, { once: true });
 })();
-(() => {
-  const route = document.getElementById('sdlc');
-  if (!(route instanceof HTMLElement)) return;
-  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const playRelay = () => {
-    if (reduced()) {
-      route.classList.remove('is-ready', 'is-live');
-      return;
-    }
-    route.classList.remove('is-live');
-    route.classList.add('is-ready');
-    void route.offsetWidth;
-    route.classList.remove('is-ready');
-    route.classList.add('is-live');
-  };
-  if (reduced() || !('IntersectionObserver' in window)) return;
-  route.classList.add('is-ready');
-  const observer = new IntersectionObserver(
-    (entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      observer.disconnect();
-      playRelay();
-    },
-    { threshold: 0.25 },
-  );
-  observer.observe(route);
-})();
