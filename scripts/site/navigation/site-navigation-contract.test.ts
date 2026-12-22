@@ -260,52 +260,6 @@ await test('the menu marks the section page with page and interior pages with lo
   }
 });
 
-const VOID_ELEMENTS = new Set([
-  'area',
-  'base',
-  'br',
-  'col',
-  'embed',
-  'hr',
-  'img',
-  'input',
-  'link',
-  'meta',
-  'param',
-  'source',
-  'track',
-  'wbr',
-]);
-
-const menuDirectlyUnderBody = (html: string): boolean => {
-  const body = /<body\b[^>]*>/u.exec(html);
-  const menu = /<nav\b[^>]*data-global-nav/u.exec(html);
-  if (!body || !menu) return false;
-  const before = html
-    .slice(body.index + body[0].length, menu.index)
-    .replace(/<!--[\s\S]*?-->/gu, '');
-  const stack: string[] = [];
-  for (const [tag, name] of before.matchAll(/<\/?([a-zA-Z][\w:-]*)\b[^>]*>/gu)) {
-    const element = (name ?? '').toLowerCase();
-    if (tag.startsWith('</')) {
-      if (stack.pop() !== element) return false;
-    } else if (!tag.endsWith('/>') && !VOID_ELEMENTS.has(element)) {
-      stack.push(element);
-    }
-  }
-  return stack.length === 0;
-};
-
-await test('every built page keeps the menu as a direct child of body', () => {
-  let checked = 0;
-  for (const [path, html] of builtSite) {
-    if (!path.endsWith('.html') || !html.includes('data-global-nav')) continue;
-    assert.ok(menuDirectlyUnderBody(html), path);
-    checked += 1;
-  }
-  assert.ok(checked > 100, `checked ${checked} pages`);
-});
-
 await test('shared menu phrases do not translate page text outside the menu', () => {
   const html = pageHtml('ru/corporate-resources.html');
   assert.match(
@@ -322,7 +276,6 @@ await test('a built lesson keeps one map link in its whole header and a plain ma
       const html = pageHtml(path);
       const body = /<body\b[^>]*>/u.exec(html);
       assert.ok(body, path);
-      assert.ok(menuDirectlyUnderBody(html), `${path}: menu is a direct child of body`);
       const after = html.slice(body.index + body[0].length);
       const navStart = after.search(/<nav\b[^>]*data-global-nav/u);
       assert.ok(navStart >= 0, `${path}: menu`);

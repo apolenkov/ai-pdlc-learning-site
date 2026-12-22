@@ -55,7 +55,7 @@ const CEILINGS: Readonly<Record<string, Ceilings>> = {
   'guides/learning-enhancements/09-route-hub-layout.css': { radiusOffScale: 0, literalShadows: 1 },
   'guides/metarepository.css': { radiusOffScale: 1, literalShadows: 0 },
   'help-reference.css': { radiusOffScale: 4, literalShadows: 1 },
-  'landing/panels.css': { radiusOffScale: 0, literalShadows: 3 },
+  'landing/panels.css': { radiusOffScale: 0, literalShadows: 2 },
   'landing/responsive.css': { radiusOffScale: 1, literalShadows: 1 },
   'landing/route.css': { radiusOffScale: 1, literalShadows: 5 },
   'site-nav-frame.css': { radiusOffScale: 0, literalShadows: 4 },

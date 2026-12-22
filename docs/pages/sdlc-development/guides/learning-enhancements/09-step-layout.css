@@ -212,7 +212,9 @@ td a,th a{overflow-wrap:break-word}
 /* Exceptions of these pages to the shared frame and to later layers. */
 @layer overrides {
 @media(min-width:761px){
-  html.has-course-route body[data-stage]:not(.route-page) .site-crumbs{padding-top:calc(var(--site-nav-reserve) + 32px)}
+  html.has-course-route body[data-stage]:not(.route-page) .site-crumbs{padding-top:32px}
+  /* Straight under body nothing else keeps the place of the menu. */
+  html.has-course-route body[data-stage]:not(.route-page) > .site-crumbs{padding-top:calc(var(--site-nav-reserve) + 32px)}
 }
 }
 

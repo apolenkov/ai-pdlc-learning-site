@@ -149,8 +149,6 @@ html:has([data-global-nav])::before {
   gap: 7px;
 }
 
-/* External page frames own the spacing below the shared bar. */
-.site-frame { padding-bottom: 0; }
 .site-topbar__identity { flex-wrap: wrap; }
 .site-page-actions { justify-content: flex-end; }
 

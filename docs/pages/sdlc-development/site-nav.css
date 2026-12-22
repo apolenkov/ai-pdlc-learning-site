@@ -123,13 +123,6 @@ html:has(.deck-topbar)::before { height: 12px; background: var(--site-nav-veil);
    compact safe area below the single global row. */
 body:not(.is-presentation):has(.deck-topbar) .deck > .slide { padding-top: max(var(--slide-top), var(--site-nav-reserve)); }
 
-/* Only the analytical deck's wrapper needs to reserve a document-mode slot
-   for the fixed frame. */
-body:not(.is-presentation):has(> .deck-topbar) > .site-frame {
-  min-height: var(--site-nav-reserve);
-  padding-top: var(--site-nav-reserve) !important;
-}
-
 @media (max-width: 999px) {
   :root { --site-nav-reserve: 136px; }
   .site-topbar { height: auto; min-height: 64px; grid-template-columns: 1fr; }

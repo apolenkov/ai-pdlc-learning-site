@@ -47,9 +47,7 @@ export const LANGUAGE_SWITCH_CSS = `
   contain: none !important;
   overflow: visible !important;
 }
-.catalog-frame:has(.language-switch[open]),
-.shell:has(.language-switch[open]),
-.site-frame:has(.language-switch[open]) { z-index: 2147483647 !important; }
+.shell:has(.language-switch[open]) { z-index: 2147483647 !important; }
 .language-switch a {
   padding: .45rem .6rem;
   border-radius: .4rem;
