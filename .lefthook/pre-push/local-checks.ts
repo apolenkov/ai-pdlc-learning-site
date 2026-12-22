@@ -25,15 +25,8 @@ export const gateSteps = (remote: string, address: string): Step[] => [
   gitleaks('git', '--no-banner', '--redact'),
   gitleaks('dir', '--no-banner', '--redact', '.'),
   npm('audit:high'),
-  npm('standards:check'),
-  npm('lint'),
-  npm('boundaries'),
-  npm('format:check'),
-  npm('typecheck'),
   npm('spec:check'),
   { argv: script('gates/check-published-site.ts', '--sources-only', '.') },
-  npm('unused'),
-  npm('copies'),
   npm('test:fast'),
   // Exactly the pushed commits: from the remote sha, without what <remote>/main already has; on a new branch, the commits
   // the destination server (git ls-remote, asked only then) does not have; on an empty server or without arguments,
@@ -42,7 +35,7 @@ export const gateSteps = (remote: string, address: string): Step[] => [
 ];
 
 export const fullSteps = (output: string | undefined): Step[] => [
-  npm('standards:check'),
+  npm('standards:verify'),
   npm('test:coverage'),
   npm('mutation:credit'),
   npm('mutation:guard'),
@@ -73,12 +66,7 @@ const run = async (): Promise<number> => {
   const status = await runSteps([guard], env, refs);
   if (status !== 0) return status;
 
-  // Both npm lifecycle hooks prepare the same generated files. Keep those writers sequential.
-  const preparesVideo = (step: Step) => ['lint', 'typecheck'].includes(step.argv[2] ?? '');
-  const results = await Promise.all([
-    runSteps(checks.filter(preparesVideo), env, refs),
-    ...checks.filter((step) => !preparesVideo(step)).map((step) => runSteps([step], env, refs)),
-  ]);
+  const results = await Promise.all(checks.map((step) => runSteps([step], env, refs)));
   return results.find((code) => code !== 0) ?? 0;
 };
 

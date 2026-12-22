@@ -1,34 +1,35 @@
+# Repository names on top of standards/ls-lint.yml: a key replaces the shared one everywhere,
+# so it keeps every shared name and adds the repository ones with their reason.
 ls:
-  # Keep GitHub and Lefthook discovery paths, shared video assets, GitLab templates and test companion directories.
-  .dir: kebab-case | regex:\.(github|lefthook) | regex:(_shared|merge_request_templates) | regex:[a-z-]+\.(test|fixtures)
-  .ts: kebab-case
-  .tsx: kebab-case
-  .mts: kebab-case
-  .js: kebab-case
-  .css: kebab-case
-  .html: kebab-case
-  # Preserve conventional repository documents, GitLab Default templates, translated READMEs and the named voice pack.
-  .md: kebab-case | regex:([A-Z_-]+|Default|README\.ru|landing-films-VOICE-PACK)
-  # Asset lookups use letter identifiers and case-sensitive film take names.
-  .json: kebab-case | regex:([B-I]|block-[0-9]+[bm]?-[A-Z](-take[0-9]+)?)
-  .yaml: kebab-case
-  .yml: kebab-case
-  # Keep each bundled font family identifiable in its Open Font License filename.
-  .txt: kebab-case | regex:LICENSE-(Inter|JetBrainsMono)-OFL
-  .tsv: kebab-case
-  .sh: kebab-case
-  .docx: kebab-case
+  .dir: >-
+    kebab-case
+    | regex:\.[a-z0-9]+(-[a-z0-9]+)*
+    | regex:ISSUE_TEMPLATE
+    | regex:[a-z0-9]+(-[a-z0-9]+)*\.(test|fixtures)
+    | regex:\([a-z-]+\)
+    | regex:\[[a-zA-Z.]+\]
+    | regex:[0-9]{14}_[a-z0-9_]+
+    | regex:(group|host)_vars
+    | regex:(issue|merge_request)_templates
+    | regex:META-INF
+    # Shared film sources live once in video/_shared.
+    | regex:_shared
+  .md: >-
+    kebab-case
+    | regex:(SUPPORT|CODE_OF_CONDUCT|PULL_REQUEST_TEMPLATE|pull_request_template|bug_report|feature_request|Default)
+    | regex:(symlink_)?(AGENTS|CLAUDE|SKILL|CONTEXT|DESIGN|PRIVACY|THIRD_PARTY_NOTICES)
+    | regex:(README|CHANGELOG|SECURITY|CONTRIBUTING|REVIEW)
+    # Conventional course documents are uppercase: BOUNDARIES, COURSE-RULES, REPO-GUIDE, CHECKLIST.
+    | regex:([A-Z_-]+|README\.ru|landing-films-VOICE-PACK)
+  # Asset lookups use letter identifiers: film variants B.json .. I.json.
+  .json: kebab-case | regex:([B-I]|block-[0-9]+[bm]?-[A-Z][A-Za-z0-9]*(-take[0-9]+)?)
+  # Case-sensitive film takes in raw alignment names: block-0-Z.alignment.json, block-9-At2.alignment.json and *.norm.alignment.json.
+  .*.json: &alignment-json kebab-case | regex:(block-[0-9]+[bm]?-[A-Z][A-Za-z0-9]*(-take[0-9]+)?)
+  .*.*.json: *alignment-json
+  # Each bundled font family keeps its Open Font License filename: LICENSE-Inter-OFL.txt.
+  .txt: kebab-case | regex:(Dockerfile|Chart|_helpers|migration_lock|AGENTS|LICENSE-(Inter|JetBrainsMono)-OFL)
   # Release verification reads the fixed MEDIA.sha256 manifest name.
-  .sha256: regex:MEDIA
-  .jpg: kebab-case
-  .png: kebab-case
-  .webp: kebab-case
-  .svg: kebab-case
-  .vtt: kebab-case
-  .srt: kebab-case
-  .woff2: kebab-case
-  .wav: kebab-case
-  .flac: kebab-case
+  .sha256: kebab-case | regex:MEDIA
 ignore:
   # Git metadata, dependencies, build products and temporary worktrees.
   - .git

@@ -5,30 +5,36 @@ pre-commit:
     - name: corp-guard
       run: node scripts/gates/corp-guard.ts pre-commit
     - name: filenames
-      run: node_modules/.bin/ls-lint
+      run: node --run ls-lint
     # The copied standard is hash-pinned: an edit to standards/ stops the commit here.
     - name: standards
-      run: npm run --silent standards:check
+      glob: 'standards/**'
+      run: node --run standards:verify
     # Push still checks the entire project, including files affected by changed imports.
     - name: lint
       glob:
-        - "*.{ts,tsx}"
-        - "scripts/*.{js,mjs,cjs}"
-        - "standards/sdlc-analysis-standard/checks/*.{js,mjs,cjs}"
-      run: node node_modules/eslint/bin/eslint.js --flag unstable_native_nodejs_ts_config --max-warnings 0 -- {staged_files}
+        - '*.{ts,tsx}'
+        - 'scripts/*.{js,mjs,cjs}'
+        - 'standards/sdlc-analysis-standard/checks/*.{js,mjs,cjs}'
+      run: node --run lint:staged -- {staged_files}
     - name: format
       glob:
-        - ".lefthook/*.ts"
-        - "scripts/*.{ts,js,mjs,cjs}"
-        - "standards/sdlc-analysis-standard/checks/*.{ts,js,mjs,cjs}"
-        - "video/*.ts"
-        - "docs/pages/sdlc-development/*.ts"
-        - "*.config.ts"
-        - ".dependency-cruiser.ts"
-      run: node_modules/.bin/prettier --check -- {staged_files}
+        - '.lefthook/*.ts'
+        - 'scripts/*.{ts,js,mjs,cjs}'
+        - 'standards/sdlc-analysis-standard/checks/*.{ts,js,mjs,cjs}'
+        - 'video/*.ts'
+        - 'docs/pages/sdlc-development/*.ts'
+        - '*.config.ts'
+        - '.dependency-cruiser.ts'
+      run: node --run format:staged -- {staged_files}
+    - name: spell
+      glob:
+        - '**/*.ts'
+        - '.dependency-cruiser.ts'
+      run: node --run spell:staged -- {staged_files}
     - name: typecheck
-      glob: "*.{ts,mts}"
-      run: npm run --silent typecheck
+      glob: '*.{ts,mts}'
+      run: node --run typecheck:staged
 commit-msg:
   jobs:
     - name: corp-guard
@@ -43,3 +49,35 @@ pre-push:
       use_stdin: true
       script: local-checks.ts
       runner: node
+    # The package scripts named by the shared standard; the first group waits for nothing.
+    - name: project-checks
+      tags:
+        - post-guard
+      group:
+        parallel: true
+        jobs:
+          - name: format
+            run: npm run format
+          - name: layers
+            run: npm run layers
+          - name: ls-lint
+            run: npm run ls-lint
+          - name: unused
+            run: npm run unused
+          - name: copies
+            run: npm run copies
+          - name: spell
+            run: npm run spell
+          - name: standards
+            run: npm run standards:verify
+    # Both prepare the generated video files, so they run one after another.
+    - name: prepared-checks
+      tags:
+        - post-guard
+      group:
+        parallel: false
+        jobs:
+          - name: lint
+            run: npm run lint
+          - name: typecheck
+            run: npm run typecheck

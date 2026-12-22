@@ -1,14 +1,33 @@
-import type { IConfiguration } from 'dependency-cruiser';
+import type { IConfiguration, IForbiddenRuleType } from 'dependency-cruiser';
+
+import { standardLayerRules } from './standards/layout.ts';
+
+// Legacy boundaries: the edition and browser test helpers stay in scripts/lib for now; their imports are counted in standards.local.json.
+const legacyLayerRules: IForbiddenRuleType[] = standardLayerRules.map((rule) => {
+  if (rule.name === 'lib-lowest') {
+    return {
+      ...rule,
+      from: {
+        ...rule.from,
+        path: '^(tools|scripts)/lib/(?!(?:edition-file|browser-test-support)\\.ts$)',
+      },
+    };
+  }
+  if (rule.name === 'code-without-tests') {
+    return {
+      ...rule,
+      from: {
+        ...rule.from,
+        pathNot: `${String(rule.from.pathNot)}|voice-synthesis-test-support\\.ts$`,
+      },
+    };
+  }
+  return rule;
+});
 
 const config: IConfiguration = {
   forbidden: [
-    {
-      name: 'no-circular',
-      severity: 'error',
-      comment: 'Import cycles make modules impossible to load and test in isolation.',
-      from: {},
-      to: { circular: true },
-    },
+    ...legacyLayerRules,
     {
       name: 'browser-code-not-to-node-scripts',
       severity: 'error',
