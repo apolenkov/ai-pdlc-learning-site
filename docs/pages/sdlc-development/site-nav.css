@@ -26,6 +26,8 @@
 .site-crumbs a:hover { color: var(--course-green); text-decoration: underline; text-underline-offset: .18em; }
 .site-crumbs a:focus-visible { outline: 3px solid var(--course-blue); outline-offset: 2px; border-radius: var(--course-radius-xs); }
 .site-crumbs [aria-current] { color: var(--course-ink-strong); }
+/* A page shell already has the side gutters. */
+:is(.shell, .page-shell, .reference-shell, .stage-maturity, main) > .site-crumbs { width: 100%; }
 @media (width < 480px) {
   .site-crumbs ol { flex-wrap: wrap; row-gap: 2px; }
   .site-crumbs li { flex-shrink: 0; max-width: 100%; white-space: nowrap; }
@@ -329,18 +331,5 @@ body:not(.is-presentation):has(.deck-topbar) .deck > .slide { padding-top: max(v
 @media (max-width: 360px) {
   /* Long role names must fit the reference card's single grid track. */
   .reference-role-index a { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* The maturity maps (.intent-page) are generated pages and must not be edited by hand (their inline style is pinned
-   by a CSP hash): the course-side layout fixes for them live in this shared sheet. */
-@media screen and (min-width: 768px) {
-  /* Below the shell width the map keeps the menu's side gutters instead of touching the window edges. */
-  :root .page-shell:has(.intent-page) { max-width: min(var(--site-shell-max, 1408px), calc(100vw - 2 * var(--site-page-gutter, 16px))); }
-}
-/* A long word in a table cell moves to its own line before it is split. */
-:root .intent-table :is(td, th) { overflow-wrap: break-word; }
-@media (max-width: 700px) {
-  /* The caption stays one full-width line above the stacked rows. */
-  :root .intent-table caption { display: block; width: 100%; }
 }
 }

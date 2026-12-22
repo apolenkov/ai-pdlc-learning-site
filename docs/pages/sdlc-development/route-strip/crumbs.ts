@@ -131,7 +131,9 @@ export const mountCrumbs = (doc: Document): void => {
   const home = nav.querySelector<HTMLAnchorElement>('[data-global-home]');
   if (!home) return;
   const items = crumbItems(pageCrumbInput(doc, nav, home));
-  const host = doc.querySelector<HTMLElement>('.shell, .page-shell, .reference-shell, main');
+  const host = doc.querySelector<HTMLElement>(
+    '.shell, .page-shell, .reference-shell, .stage-maturity, main',
+  );
   if (!host) return;
   const crumbs = renderCrumbs(items);
   if (host.contains(nav)) nav.insertAdjacentHTML('afterend', crumbs);

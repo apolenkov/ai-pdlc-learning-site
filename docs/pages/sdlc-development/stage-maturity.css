@@ -35,7 +35,7 @@
   .stage-maturity {
     width: min(1376px, calc(100% - (2 * var(--course-page-gutter))));
     margin-inline: auto;
-    padding-block: var(--site-nav-reserve, 112px) var(--course-space-16);
+    padding-block: 0 var(--course-space-16);
   }
 
   .stage-maturity__intro {
@@ -273,39 +273,11 @@
 }
 
 @layer overrides {
-  :root:root body .stage-maturity .stage-maturity__intro h1 {
-    font-size: var(--course-text-h1-xs);
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-  }
-
   :root:root body .stage-maturity .maturity-kicker {
     margin-bottom: var(--course-space-3);
   }
 
   :root:lang(he) body .stage-maturity :is(h1, h2, h3, h4) {
     letter-spacing: 0;
-  }
-
-  @media (width >= 480px) {
-    :root:root body .stage-maturity .stage-maturity__intro h1 {
-      font-size: var(--course-text-h1-s);
-      line-height: 1.2;
-    }
-  }
-
-  @media (width >= 760px) {
-    :root:root body .stage-maturity :is(.stage-maturity__rule h2, .stage-maturity__levels h2) {
-      font-size: var(--course-text-h1-s);
-      line-height: 1.2;
-    }
-  }
-
-  @media (width >= 1024px) {
-    :root:root body .stage-maturity .stage-maturity__intro h1 {
-      font-size: var(--course-text-h1);
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-    }
   }
 }

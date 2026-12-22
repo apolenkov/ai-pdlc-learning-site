@@ -21,8 +21,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, pre:focus-visible 
 body { margin: 0; min-width: 320px; color: var(--course-ink-strong); font-family: var(--course-font-body); font-size: var(--course-text-body); line-height: 1.625; }
 .page-shell a { color: var(--course-green); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 .page-shell a:hover { color: var(--course-green-deep); text-decoration-thickness: 2px; }
-.page-shell { width: min(1376px, calc(100% - (2 * var(--course-page-gutter)))); margin-inline: auto; padding-block: var(--site-nav-reserve, 112px) var(--course-space-16); }
-.page-shell > .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--course-space-6); align-items: start; max-width: 1096px; margin: 0 auto var(--course-space-12); padding: 0; border: 0; border-radius: 0; background: transparent; }
+.page-shell { width: min(1376px, calc(100% - (2 * var(--course-page-gutter)))); margin-inline: auto; padding-block: 0 var(--course-space-16); }
+.page-shell > .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--course-space-6); align-items: start; max-width: 1096px; margin: var(--course-space-6) auto var(--course-space-12); padding: 0; border: 0; border-radius: 0; background: transparent; }
 .page-shell > .hero > * { min-width: 0; }
 .page-shell > .hero h1 { max-width: var(--course-measure); margin: 0; overflow-wrap: normal; hyphens: manual; font-size: var(--course-text-h1-xs); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
 .page-shell > .hero p { max-width: var(--course-measure); margin: var(--course-space-4) 0 0; color: var(--course-ink-muted); font-size: var(--course-text-lead); line-height: 1.5556; }
@@ -34,6 +34,7 @@ body { margin: 0; min-width: 320px; color: var(--course-ink-strong); font-family
 .page-shell > .hero .proof strong { color: var(--course-ink-strong); font-size: var(--course-text-small); font-weight: 600; line-height: 1.4286; }
 .page-shell > .hero .proof strong[data-output='long'] { color: var(--course-ink-strong); font-size: var(--course-text-small); font-weight: 400; line-height: 1.4286; }
 .meta-shell { max-width: 1096px; margin: 0 auto var(--course-space-16); padding: 0; border: 0; border-radius: 0; background: transparent; }
+.site-crumbs + .meta-shell { margin-block-start: var(--course-space-6); }
 .meta-shell :where(div, article, nav, li, p, dt, dd) { min-width: 0; }
 .meta-title { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--course-space-4); }
 .meta-tools { display: flex; flex: none; gap: var(--course-space-2); padding-block-start: var(--course-space-3); }

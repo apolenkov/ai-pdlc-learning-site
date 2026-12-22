@@ -1,9 +1,0 @@
-@layer maturity-map {
-.readiness-card { display: grid; gap: 2px; align-content: start; min-width: 0; min-height: 88px; padding: var(--space-3); border: 0; background: var(--color-raised); text-align: left; }
-.readiness-card + .readiness-card { border-left: 1px solid var(--color-line); background: var(--color-ai-surface); }
-.readiness-card strong { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
-.readiness-card small { color: var(--color-muted); font-size: .75rem; }
-@media print {
-  .readiness-card { min-height: 34px; }
-}
-}

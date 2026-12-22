@@ -207,20 +207,7 @@
   --course-deck-coral: #a94e3b;
   --course-deck-line-96: rgb(216 210 198 / .96);
   /* Maturity map. */
-  --course-map-raised: #fffdf7;
-  --course-map-soft: #ebe7dc;
-  --course-map-muted: #5b625e;
   --course-map-line: #d5d0c4;
-  --course-map-blue-soft: #ddeaf1;
-  --course-map-focus: #215d7a;
-  --course-map-warning: #fff6e4;
-  --course-map-shade: rgb(40 50 47 / .08);
-  --course-map-muted-strong: #46534d;
-  --course-map-blue-strong: #255f7b;
-  --course-map-forest-strong: #18563f;
-  --course-map-amber-strong: #8b5d13;
-  --course-map-focus-strong: #1d5675;
-  --course-map-blue-mist: #ddeaef;
   /* Example of a page exported from a wiki. */
   --course-export-ink: #24334b;
   --course-export-paper: #f5f6f8;

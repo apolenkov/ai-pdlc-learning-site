@@ -50,11 +50,11 @@
     inset: 0;
     z-index: -2;
     pointer-events: none;
-    /* The tint starts under the menu veil and ramps in below it: no band of another shade under the menu. */
+    /* The tint starts under the menu and ramps in below it: no band of another shade under the menu. */
     background: linear-gradient(
       180deg,
-      transparent calc(var(--site-nav-reserve, 112px) - var(--course-space-3)),
-      var(--atmos-tint) calc(var(--site-nav-reserve, 112px) + var(--course-space-24)),
+      transparent var(--course-header-height),
+      var(--atmos-tint) calc(var(--course-header-height) + var(--course-space-24)),
       transparent 55%
     );
   }

@@ -364,7 +364,7 @@ export const SCRIPT_CODE: ReadonlySet<string> = new Set([
   '(hover: hover) and (pointer: fine)',
   '(prefers-reduced-motion: reduce)',
   '.deck-topbar, .deck-progress, .deck, .skip-link',
-  '.shell, .page-shell, .reference-shell, main',
+  '.shell, .page-shell, .reference-shell, .stage-maturity, main',
   '.step-example, .terminal-copy',
   '.step-list > li, .course-map__step, .route-card',
   '0px 0px -8% 0px',

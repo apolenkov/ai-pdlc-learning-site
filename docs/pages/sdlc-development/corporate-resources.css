@@ -45,7 +45,6 @@
     margin-block-start: var(--course-space-12);
     padding-block: var(--course-space-12);
     border-block-start: 1px solid var(--course-line);
-    scroll-margin-top: calc(var(--site-nav-reserve, 112px) + var(--course-space-6));
   }
 
   .resource-section__header {
@@ -86,7 +85,6 @@
 
   .resource-card,
   .resource-group {
-    scroll-margin-top: calc(var(--site-nav-reserve, 112px) + var(--course-space-6));
     overflow: visible;
     border: 0;
     border-radius: 0;
@@ -105,7 +103,6 @@
 
   .anchor-alias {
     display: block;
-    scroll-margin-top: calc(var(--site-nav-reserve, 112px) + var(--course-space-6));
   }
 
   .resource-card > header {
