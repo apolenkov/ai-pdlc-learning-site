@@ -3,7 +3,10 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 
 await test('outcome cards stack below the text on tablets and preserve whole words', async () => {
-  const css = await readFile('docs/pages/sdlc-development/guides/guide.css', 'utf8');
+  const css = await readFile(
+    'docs/pages/sdlc-development/guides/learning-enhancements/09-route-hub-layout.css',
+    'utf8',
+  );
   const tablet = css.split('@media (max-width: 1000px) {')[1]?.split('@media')[0] ?? '';
   assert.match(tablet, /\.route-outcome\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/u);
   for (const selector of ['li', 'strong', 'li span']) {

@@ -8,7 +8,7 @@ import { renderStrip, STEPS } from '../../../docs/pages/sdlc-development/route-s
 import { routeState } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 
 const css = await readFile(
-  new URL('../../../docs/pages/sdlc-development/course-motion.css', import.meta.url),
+  new URL('../../../docs/pages/sdlc-development/route-strip.css', import.meta.url),
   'utf8',
 );
 const wide = css.match(/@media \(min-width: 1280px\) \{([^@]*?)\n\}/u)?.[1] ?? '';

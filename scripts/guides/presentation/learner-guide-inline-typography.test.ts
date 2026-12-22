@@ -103,7 +103,7 @@ await test('a lesson keeps its flags whole and its chips tight before punctuatio
 });
 
 const ENHANCEMENTS =
-  'docs/pages/sdlc-development/guides/learning-enhancements/08-course-map-and-rhythm.css';
+  'docs/pages/sdlc-development/guides/learning-enhancements/10-reading-blocks.css';
 
 await test('the scheme hint scrolls with each scrolling viewport on phones and tablets', async () => {
   const css = await readFile(ENHANCEMENTS, 'utf8');

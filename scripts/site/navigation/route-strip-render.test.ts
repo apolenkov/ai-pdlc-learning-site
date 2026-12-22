@@ -171,7 +171,7 @@ await test('only the current step carries the current mark, a branch sibling inc
 await test('hovering a step that is not current never draws the current ring', async () => {
   const { readFile } = await import('node:fs/promises');
   const css = await readFile(
-    new URL('../../../docs/pages/sdlc-development/course-motion.css', import.meta.url),
+    new URL('../../../docs/pages/sdlc-development/route-strip.css', import.meta.url),
     'utf8',
   );
   const hover = [...css.matchAll(/([^{}]*\.course-route__dot:hover[^{}]*)\{([^}]*)\}/gu)].filter(

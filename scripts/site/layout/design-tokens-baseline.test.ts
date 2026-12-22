@@ -32,9 +32,10 @@ const CEILINGS: Readonly<Record<string, Ceilings>> = {
   'analytics-deck-stages.css': { radiusOffScale: 0, literalShadows: 4 },
   'analytics-deck-viewport.css': { radiusOffScale: 0, literalShadows: 1 },
   'corporate-resources.css': { radiusOffScale: 1, literalShadows: 0 },
-  'course-motion.css': { radiusOffScale: 0, literalShadows: 5 },
+  'course-motion.css': { radiusOffScale: 0, literalShadows: 1 },
+  'route-strip.css': { radiusOffScale: 0, literalShadows: 4 },
   'guides/assets/video/guide-video.css': { radiusOffScale: 2, literalShadows: 1 },
-  'guides/guide.css': { radiusOffScale: 0, literalShadows: 1 },
+  'guides/guide.css': { radiusOffScale: 0, literalShadows: 0 },
   'guides/learning-enhancements/01-step-shell-and-platforms.css': {
     radiusOffScale: 0,
     literalShadows: 1,
@@ -50,9 +51,13 @@ const CEILINGS: Readonly<Record<string, Ceilings>> = {
   },
   'guides/learning-enhancements/08-course-map-and-rhythm.css': {
     radiusOffScale: 0,
-    literalShadows: 3,
+    literalShadows: 2,
   },
-  'guides/learning-enhancements/09-route-hub-layout.css': { radiusOffScale: 0, literalShadows: 1 },
+  'guides/learning-enhancements/09-route-hub-layout.css': { radiusOffScale: 0, literalShadows: 2 },
+  'guides/learning-enhancements/10-reading-blocks.css': {
+    radiusOffScale: 0,
+    literalShadows: 1,
+  },
   'guides/metarepository.css': { radiusOffScale: 1, literalShadows: 0 },
   'help-reference.css': { radiusOffScale: 4, literalShadows: 1 },
   'landing/panels.css': { radiusOffScale: 0, literalShadows: 3 },
@@ -157,12 +162,12 @@ await test('the token file carries the token contract', () => {
 });
 
 await test('the route strip and the guide use the tokens of the contract, not local copies', () => {
-  const motion = readFileSync(resolve(PAGES, 'course-motion.css'), 'utf8');
+  const strip = readFileSync(resolve(PAGES, 'route-strip.css'), 'utf8');
   assert.match(
-    motion,
+    strip,
     /\.course-route__group--after \.course-route__word \{ color: var\(--course-amber-text\)/u,
   );
-  assert.match(motion, /border: 2px solid var\(--course-line-control\)/u);
+  assert.match(strip, /border: 2px solid var\(--course-line-control\)/u);
   const guide = readFileSync(resolve(PAGES, 'guides/guide.css'), 'utf8');
   assert.match(guide, /--line-strong: var\(--course-line-strong\)/u);
   assert.match(guide, /--graphite: var\(--course-graphite\)/u);

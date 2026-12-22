@@ -6,11 +6,12 @@ import { test } from 'node:test';
 const read = (name: string): Promise<string> =>
   readFile(new URL(`../../../docs/pages/sdlc-development/${name}`, import.meta.url), 'utf8');
 const deck = readAnalyticsDeck();
-const [reference, guide, metarepository, mapRhythm] = await Promise.all([
+const [reference, guide, metarepository, mapRhythm, routeHub] = await Promise.all([
   read('help-reference.css'),
   read('guides/guide.css'),
   read('guides/metarepository.css'),
   read('guides/learning-enhancements/08-course-map-and-rhythm.css'),
+  read('guides/learning-enhancements/09-route-hub-layout.css'),
 ]);
 const rule = (source: string, selector: string): string =>
   source.match(
@@ -104,15 +105,19 @@ await test('course and guide headings keep a word whole, cards and cells may wra
   );
   assert.match(guidePhone, /\.hero h1 \{[^}]*hyphens: manual/u, 'the guide heading on a phone');
   for (const [source, selector] of [
-    [guide, '.route-card h2'],
-    [guide, '.route-outcome h2'],
+    [routeHub, '.route-card h2'],
+    [routeHub, '.route-outcome h2'],
     [metarepository, '.meta-content h1, .meta-content h2'],
   ] as const) {
     const body = rule(source, selector);
     assert.match(body, /overflow-wrap: normal/u, selector);
     assert.match(body, /hyphens: manual/u, selector);
   }
-  assert.match(rule(guide, '.route-card p'), /overflow-wrap: anywhere/u, 'card copy still wraps');
+  assert.match(
+    rule(routeHub, '.route-card p'),
+    /overflow-wrap: anywhere/u,
+    'card copy still wraps',
+  );
 });
 
 await test('no h1/h2 rule in page styles makes a heading break a word', async () => {
@@ -157,17 +162,17 @@ await test('a container that lets words break gives h1 and h2 their own overflow
 
 await test('route card links keep whole words and the chip row keeps a gap to the result line', () => {
   assert.match(
-    rule(guide, '.route-open'),
+    rule(routeHub, '.route-open'),
     /overflow-wrap: normal/u,
     'the card link label wraps at spaces, not inside a word',
   );
   assert.match(
-    guide,
+    routeHub,
     /\.route-open > span:first-child \{ min-width: 0; \}/u,
     'the label column may shrink so the arrow stays inside the card',
   );
   assert.match(
-    guide,
+    routeHub,
     /\.route-open > span:last-child \{ flex: none; white-space: nowrap; \}/u,
     'the arrow never wraps away from the label',
   );
@@ -176,7 +181,7 @@ await test('route card links keep whole words and the chip row keeps a gap to th
     /\.course-map__step>\.course-map__body:only-child\{grid-column:1\/-1\}/u,
     'a map card without a marker spans both grid columns',
   );
-  const guidePhone = guide.match(/@media \(max-width: 560px\) \{([\s\S]*?)\n\}/u)?.[1] ?? '';
+  const guidePhone = routeHub.match(/@media \(max-width: 560px\) \{([\s\S]*?)\n\}/u)?.[1] ?? '';
   assert.match(
     guidePhone,
     /\.route-tools \+ p \{[^}]*margin-top:/u,

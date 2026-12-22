@@ -28,6 +28,20 @@ await test('motion is added to atmosphere pages only, never to pages with their 
   );
 });
 
+await test('route strip styles travel beside motion styles on the same pages only', () => {
+  const placed = placeHtml('<html data-atmos><head></head><body></body></html>', '../');
+  assert.match(
+    placed,
+    /<link rel="stylesheet" href="\.\.\/route-strip\.css">\n {2}<link rel="stylesheet" href="\.\.\/course-motion\.css">\n {2}<script defer src="\.\.\/course-motion\.js"><\/script>/u,
+  );
+  assert.equal(placeHtml(placed, '../').split('route-strip.css').length, 2);
+  for (const source of [
+    '<html><head></head><body></body></html>',
+    '<html data-atmos><head><meta http-equiv="Content-Security-Policy" content="default-src \'self\'"></head><body></body></html>',
+  ])
+    assert.doesNotMatch(placeHtml(source, './'), /route-strip\.css/u, source);
+});
+
 await test('an empty self-check note stays hidden inside a card too', async () => {
   const { readFile } = await import('node:fs/promises');
   const css = await readFile(
@@ -47,7 +61,7 @@ await test('an empty self-check note stays hidden inside a card too', async () =
 await test('the step-transition flash survives the relay rules that out-specify it', async () => {
   const { readFile } = await import('node:fs/promises');
   const css = await readFile(
-    new URL('../../../docs/pages/sdlc-development/course-motion.css', import.meta.url),
+    new URL('../../../docs/pages/sdlc-development/route-strip.css', import.meta.url),
     'utf8',
   );
   const relay = css.slice(
@@ -119,17 +133,19 @@ await test('placement rewrites marked styles and preserves an existing shortcut 
   const source = `<head><meta http-equiv="Content-Security-Policy"><LINK data-site-nav-styles href='old'><link data-atmos-styles href="old"><link rel="shortcut icon" href="custom"></head>`;
   assert.equal(
     placeHtml(source, '../'),
-    `<head><meta http-equiv="Content-Security-Policy"><LINK data-site-nav-styles href='../site-nav.css'><link data-atmos-styles href="../atmosphere.css"><link rel="shortcut icon" href="custom"></head>`,
+    `<head><meta http-equiv="Content-Security-Policy"><LINK data-site-nav-styles href='../site-nav.css'><link data-atmos-styles href="../atmosphere.css"><link rel="shortcut icon" href="custom">  <link rel="stylesheet" href="../buttons.css">
+</head>`,
   );
   assert.equal(
     placeHtml('<head></head>', '../'),
-    '<head>  <link rel="icon" href="../favicon.svg" type="image/svg+xml">\n</head>',
+    '<head>  <link rel="icon" href="../favicon.svg" type="image/svg+xml">\n  <link rel="stylesheet" href="../buttons.css">\n</head>',
   );
 });
 
 await test('pages without navigation keep their policy and unmarked links', () => {
   const source = `<head><meta http-equiv="Content-Security-Policy" content="script-src-attr 'none'"><link href="old"><link   rel='icon' href='own'></head>`;
-  assert.equal(placeHtml(source, './'), source);
+  const expected = `${source.slice(0, -'</head>'.length)}  <link rel="stylesheet" href="./buttons.css">\n</head>`;
+  assert.equal(placeHtml(source, './'), expected);
   const nav = placeHtml(source + '<nav data-global-nav></nav>', './');
   assert.ok(!nav.includes("script-src-attr 'none'"));
   const motion = placeHtml('<html data-atmos><head></head></html>', './');

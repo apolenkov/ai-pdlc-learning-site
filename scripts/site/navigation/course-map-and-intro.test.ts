@@ -21,7 +21,7 @@ const rule = (css: string, selector: string): string => {
 };
 
 await test('both course maps explain the check mark beside a number with the strip’s own sign', async () => {
-  const strip = await site('course-motion.css');
+  const strip = await site('route-strip.css');
   const sign = /content:\s*"([^"]+)"/u.exec(
     rule(strip, '.course-route [data-selfchecked]::after'),
   )?.[1];

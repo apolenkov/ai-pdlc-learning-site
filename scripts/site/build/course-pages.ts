@@ -91,6 +91,7 @@ const SHARED_FILES = [
   'atmosphere.css',
   'atmosphere-contours.svg',
   'course-motion.css',
+  'route-strip.css',
   'help-reference.css',
   'corporate-resources.css',
   'harness-levels.css',
@@ -129,7 +130,7 @@ const addMotion = (html: string, relativeHome: string): string =>
   !html.includes('course-motion.js')
     ? html.replace(
         '</head>',
-        `  <link rel="stylesheet" href="${relativeHome}course-motion.css">\n  <script defer src="${relativeHome}course-motion.js"></script>\n</head>`,
+        `  <link rel="stylesheet" href="${relativeHome}route-strip.css">\n  <link rel="stylesheet" href="${relativeHome}course-motion.css">\n  <script defer src="${relativeHome}course-motion.js"></script>\n</head>`,
       )
     : html;
 // Generated maps pin script hashes; permit only the two shared navigation handlers.

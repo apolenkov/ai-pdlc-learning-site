@@ -17,6 +17,7 @@ export const LEARNING_ENHANCEMENT_PARTS = [
   '08-course-map-and-rhythm.css',
   '09-route-hub-layout.css',
   '09-step-layout.css',
+  '10-reading-blocks.css',
 ] as const;
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');

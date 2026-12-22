@@ -298,7 +298,7 @@ await test('the strip redraws only when the set of passed lessons changes', (t) 
 await test('the map CSS lifts the sentinel and keeps its reserve and veil off the hidden panel', async () => {
   const { readFile } = await import('node:fs/promises');
   const css = await readFile(
-    new URL('../../../docs/pages/sdlc-development/course-motion.css', import.meta.url),
+    new URL('../../../docs/pages/sdlc-development/route-strip.css', import.meta.url),
     'utf8',
   );
   assert.match(css, /\.course-route\[hidden\]\s*\{\s*display:\s*none/u, 'hidden beats flex');

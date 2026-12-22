@@ -28,7 +28,10 @@ import './learner-guide-presentation.test/course-map-prev.ts';
 await test('route outcome items keep natural inline text flow inside each card', async () => {
   const [catalog, css] = await Promise.all([
     readPageSource('docs/pages/sdlc-development/guides/index.html'),
-    readFile('docs/pages/sdlc-development/guides/guide.css', 'utf8'),
+    readFile(
+      'docs/pages/sdlc-development/guides/learning-enhancements/09-route-hub-layout.css',
+      'utf8',
+    ),
   ]);
   const inlineItem = catalog.match(/<li><strong>Код моделью:<\/strong>([^<]+)<\/li>/u)?.[1] ?? '';
   assert.ok(

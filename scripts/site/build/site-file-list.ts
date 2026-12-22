@@ -15,6 +15,7 @@ const runtimeAssets = [
   'atmosphere-contours.svg',
   'atmosphere.css',
   'course-motion.css',
+  'route-strip.css',
   'course-motion.js',
   'examples/credit-calculator.js',
   'favicon.ico',
