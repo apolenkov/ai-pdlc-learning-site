@@ -51,7 +51,7 @@ const assemble = (shell: string, page: string, parts: Reader, root: string): str
   if (map !== undefined) return spliceCourseMap(html, map, label(page, root));
   if (html.includes(MAP_START) && basename(page) !== COURSE_MAP_PART)
     throw new Error(
-      `${label(page, root)}: ${COURSE_MAP_PART} is missing in ${label(partsDirectory(page), root)}/ (node --experimental-strip-types scripts/course-map.ts --write)`,
+      `${label(page, root)}: ${COURSE_MAP_PART} is missing in ${label(partsDirectory(page), root)}/ (node scripts/course-map.ts --write)`,
     );
   return html;
 };

@@ -100,13 +100,7 @@ const check = (
     if (encoded) encodeFinal(wav, mp4, cutFinal);
     const r = spawnSync(
       process.execPath,
-      [
-        '--experimental-strip-types',
-        gate,
-        encoded ? '--last-word-mp4' : '--last-word-only',
-        film,
-        ...(encoded ? [mp4] : []),
-      ],
+      [gate, encoded ? '--last-word-mp4' : '--last-word-only', film, ...(encoded ? [mp4] : [])],
       { encoding: 'utf8' },
     );
     return { code: r.status, output: r.stdout + r.stderr };

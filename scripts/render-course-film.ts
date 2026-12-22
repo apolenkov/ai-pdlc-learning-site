@@ -45,7 +45,7 @@ if (
   process.argv.length > 4
 ) {
   console.error(
-    'Usage: node --experimental-strip-types scripts/render-course-film.ts BLOCK [prepare|check|render|report|all]\nRun heavy phases under the shared render lane; set HYPERFRAMES_BIN and HYPERFRAMES_VERSION to an installed CLI.',
+    'Usage: node scripts/render-course-film.ts BLOCK [prepare|check|render|report|all]\nRun heavy phases under the shared render lane; set HYPERFRAMES_BIN and HYPERFRAMES_VERSION to an installed CLI.',
   );
   process.exit(1);
 }
@@ -386,7 +386,7 @@ try {
     state = {
       source: snapshot,
       commands: [
-        `# prepare cwd: ${root}\n'${process.execPath}' --experimental-strip-types '${join(root, 'scripts/render-course-film.ts')}' ${block} prepare`,
+        `# prepare cwd: ${root}\n'${process.execPath}' '${join(root, 'scripts/render-course-film.ts')}' ${block} prepare`,
       ],
     };
     save(stateFile, state);

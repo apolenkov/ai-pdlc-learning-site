@@ -105,12 +105,12 @@ await test('the course map on the guides index is generated from route and match
   assert.equal(
     index,
     spliceCourseMap(index, await renderCourseMap(names, root)),
-    'run: node --experimental-strip-types scripts/course-map.ts --write',
+    'run: node scripts/course-map.ts --write',
   );
   assert.equal(
     await readFile(resolve(root, ROUTE_STEPS), 'utf8'),
     await renderRouteSteps(names, root),
-    'route-steps.json: run node --experimental-strip-types scripts/course-map.ts --write',
+    'route-steps.json: run node scripts/course-map.ts --write',
   );
   const expected = [
     ...names.route.filter((entry) => entry.course !== 'intent').map((entry) => entry.id),

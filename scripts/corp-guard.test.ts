@@ -77,7 +77,7 @@ const makeRepo = async (t: test.TestContext): Promise<Repo> => {
     return git('rev-parse', 'HEAD');
   };
   const guard = (args: string[], input = ''): Run => {
-    const result = spawnSync(process.execPath, ['--experimental-strip-types', GUARD, ...args], {
+    const result = spawnSync(process.execPath, [GUARD, ...args], {
       cwd: work,
       env,
       input,
@@ -113,7 +113,7 @@ await test('pre-push checks directory names against anchored rules', async (t) =
 await test('pre-push invokes the TypeScript corporate guard', () => {
   const [first] = gateSteps('o', 'u');
   assert.deepEqual(first, {
-    argv: ['node', '--experimental-strip-types', 'scripts/corp-guard.ts', 'pre-push', 'o', 'u'],
+    argv: ['node', 'scripts/corp-guard.ts', 'pre-push', 'o', 'u'],
     refs: true,
   });
 });
@@ -161,7 +161,7 @@ await test('without a stop list the message names the opt-out; CORP_GUARD_STOPLI
     ['commit-msg', join(repo.root, 'msg')],
     ['pre-push', 'origin', 'x'],
   ]) {
-    const result = spawnSync(process.execPath, ['--experimental-strip-types', GUARD, ...args], {
+    const result = spawnSync(process.execPath, [GUARD, ...args], {
       cwd: repo.work,
       // A home without the default stop list: the contributor's machine.
       env: { ...withoutGit(), ...IDENTITY, CORP_GUARD_STOPLIST: 'none', HOME: repo.root },
@@ -184,7 +184,7 @@ await test('a stop list at the default path wins over CORP_GUARD_STOPLIST=none l
   await rename(join(repo.root, 'stoplist.tsv'), join(config, 'stoplist.tsv'));
   await repo.write('notes.md', `see https://${HOST}/x\n`);
   repo.git('add', '-A');
-  const result = spawnSync(process.execPath, ['--experimental-strip-types', GUARD, 'pre-commit'], {
+  const result = spawnSync(process.execPath, [GUARD, 'pre-commit'], {
     cwd: repo.work,
     env: {
       ...withoutGit(),
@@ -414,7 +414,6 @@ await test('the git calls of these tests ignore GIT_* of the shell that runs the
   const result = spawnSync(
     process.execPath,
     [
-      '--experimental-strip-types',
       '--test',
       '--test-reporter=tap',
       '--test-name-pattern=a new branch is checked against its whole history|published history is what the target server lists now',

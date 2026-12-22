@@ -3,7 +3,7 @@ pre-commit:
   jobs:
     # Real corporate addresses, mail and names never enter Git; stop list outside the repository (README).
     - name: corp-guard
-      run: node --experimental-strip-types scripts/corp-guard.ts pre-commit
+      run: node scripts/corp-guard.ts pre-commit
     - name: filenames
       run: node_modules/.bin/ls-lint
     # The copied standard is hash-pinned: an edit to standards/ stops the commit here.
@@ -15,7 +15,7 @@ pre-commit:
         - "*.{ts,tsx}"
         - "scripts/*.{js,mjs,cjs}"
         - "standards/sdlc-analysis-standard/checks/*.{js,mjs,cjs}"
-      run: node --experimental-strip-types node_modules/eslint/bin/eslint.js --flag unstable_native_nodejs_ts_config --max-warnings 0 -- {staged_files}
+      run: node node_modules/eslint/bin/eslint.js --flag unstable_native_nodejs_ts_config --max-warnings 0 -- {staged_files}
     - name: format
       glob:
         - ".lefthook/*.ts"
@@ -32,7 +32,7 @@ pre-commit:
 commit-msg:
   jobs:
     - name: corp-guard
-      run: node --experimental-strip-types scripts/corp-guard.ts commit-msg {1}
+      run: node scripts/corp-guard.ts commit-msg {1}
     - name: commitlint
       run: npx commitlint --edit {1}
 pre-push:
@@ -42,4 +42,4 @@ pre-push:
       # Without it Lefthook gives the job an empty stdin and the outgoing-commit checks see no refs.
       use_stdin: true
       script: local-checks.ts
-      runner: node --experimental-strip-types
+      runner: node

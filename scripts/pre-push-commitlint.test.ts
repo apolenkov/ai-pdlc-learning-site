@@ -66,7 +66,7 @@ const makeRepo = async (t: test.TestContext) => {
     return url;
   };
   const run = (lines: string[], args: string[] = []): { status: number | null; stderr: string } =>
-    spawnSync(process.execPath, ['--experimental-strip-types', OWN, ...args], {
+    spawnSync(process.execPath, [OWN, ...args], {
       cwd: root,
       env,
       input: `${lines.join('\n')}\n`,

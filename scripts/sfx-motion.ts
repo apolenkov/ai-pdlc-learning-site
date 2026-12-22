@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Collect movement times by running existing scene compositions in Chrome; no frames are rendered.
-// node --experimental-strip-types scripts/sfx-motion.ts <film dir> <out events.json>
+// node scripts/sfx-motion.ts <film dir> <out events.json>
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync, unlinkSync } from 'node:fs';
 import { resolve, join } from 'node:path';

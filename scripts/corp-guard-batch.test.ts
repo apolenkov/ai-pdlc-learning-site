@@ -89,7 +89,7 @@ await test('pre-push checks matches across the 32-blob batch edge and redacts ev
   ];
   const result = spawnSync(
     process.execPath,
-    ['--experimental-strip-types', GUARD, 'pre-push', 'origin', 'https://example.invalid/repo.git'],
+    [GUARD, 'pre-push', 'origin', 'https://example.invalid/repo.git'],
     { cwd: work, env, input: `${refs.join('\n')}\n`, encoding: 'utf8' },
   );
   assert.equal(result.status, 1, result.stderr);

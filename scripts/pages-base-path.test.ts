@@ -21,7 +21,6 @@ await test('a CI build takes PAGES_SITE_NAME from the repository name', () => {
   const result = spawnSync(
     process.execPath,
     [
-      '--experimental-strip-types',
       '--input-type=module',
       '--eval',
       "import { PUBLIC_BASE_PATH } from './scripts/bilingual-locales.ts'; process.stdout.write(PUBLIC_BASE_PATH);",

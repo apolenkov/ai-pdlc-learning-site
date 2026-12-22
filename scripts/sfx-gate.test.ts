@@ -121,12 +121,7 @@ const fixture = (o: Opts = {}) => {
   chmodSync(earshot, 0o755);
   const run = spawnSync(
     process.execPath,
-    [
-      '--experimental-strip-types',
-      GATE,
-      files.mp4!,
-      ...(o.noMusic ? [] : ['--music', '--duck', duck]),
-    ],
+    [GATE, files.mp4!, ...(o.noMusic ? [] : ['--music', '--duck', duck])],
     { env: { ...process.env, EARSHOT_BIN: earshot }, encoding: 'utf8' },
   );
   rmSync(dir, { recursive: true, force: true });

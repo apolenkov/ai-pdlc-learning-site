@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Voice-over loudness per scene: ebur128 measurement and alignment to the target.
 //
-// node --experimental-strip-types scripts/vo-levels.ts report, writes nothing
-// node --experimental-strip-types scripts/vo-levels.ts --apply align (volume + libmp3lame -q:a 2)
-// node --experimental-strip-types scripts/vo-levels.ts --film block-0 one video only
-// node --experimental-strip-types scripts/vo-levels.ts --json <path> same table as JSON
+// node scripts/vo-levels.ts report, writes nothing
+// node scripts/vo-levels.ts --apply align (volume + libmp3lame -q:a 2)
+// node scripts/vo-levels.ts --film block-0 one video only
+// node scripts/vo-levels.ts --json <path> same table as JSON
 //
 // Acceptance: scene loudness spread within a video ≤ SPREAD_MAX dB, each scene peak ≤ PEAK_MAX dBTP.
 // Gain = TARGET_LUFS − I, clamped so that Peak + gain ≤ PEAK_CAP; at |gain| < SKIP_DB the file is not

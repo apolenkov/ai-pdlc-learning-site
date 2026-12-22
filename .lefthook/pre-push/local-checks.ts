@@ -12,7 +12,6 @@ export interface Step {
 
 const script = (name: string, ...args: string[]): Step['argv'] => [
   'node',
-  '--experimental-strip-types',
   `scripts/${name}`,
   ...args,
 ];
@@ -105,7 +104,7 @@ export const runSteps = async (
       child.stdin?.end(`${refs}\n`);
     });
     // Never log remote arguments.
-    const label = command === 'node' ? args[1] : step.argv.join(' ');
+    const label = command === 'node' ? args[0] : step.argv.join(' ');
     console.error(
       `[gate] ${label} ${((performance.now() - start) / 1000).toFixed(2)}s exit=${status}`,
     );

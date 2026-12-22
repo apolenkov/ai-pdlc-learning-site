@@ -28,11 +28,10 @@ const runSiteCheck = (site: string, home: string, fingerprints: string, stoplist
   delete env.CORP_GUARD_STOPLIST;
   env.CORP_GUARD_FINGERPRINTS = fingerprints;
   if (stoplist) env.CORP_GUARD_STOPLIST = stoplist;
-  return spawnSync(
-    process.execPath,
-    ['--experimental-strip-types', join(import.meta.dirname, 'check-published-site.ts'), site],
-    { encoding: 'utf8', env },
-  );
+  return spawnSync(process.execPath, [join(import.meta.dirname, 'check-published-site.ts'), site], {
+    encoding: 'utf8',
+    env,
+  });
 };
 
 await test('each way a page can load an outside file is caught', () => {
@@ -259,12 +258,7 @@ await test('tracked film sources are checked for names, with the file at its def
   const check = (mode: string, ...folders: string[]) =>
     spawnSync(
       process.execPath,
-      [
-        '--experimental-strip-types',
-        join(import.meta.dirname, 'check-published-site.ts'),
-        mode,
-        ...folders,
-      ],
+      [join(import.meta.dirname, 'check-published-site.ts'), mode, ...folders],
       { cwd: repo, encoding: 'utf8', env },
     );
   assert.equal(spawnSync('git', ['init', '-q'], { cwd: repo, env }).status, 0);
@@ -284,7 +278,7 @@ await test('tracked film sources are checked for names, with the file at its def
 await test('the old request-check command fails instead of passing without looking', () => {
   const old = spawnSync(
     process.execPath,
-    ['--experimental-strip-types', join(import.meta.dirname, 'site-requests.ts'), '/no-such-site'],
+    [join(import.meta.dirname, 'site-requests.ts'), '/no-such-site'],
     { encoding: 'utf8' },
   );
   assert.equal(old.status, 2);

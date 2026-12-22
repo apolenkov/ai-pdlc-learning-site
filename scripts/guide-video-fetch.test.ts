@@ -193,11 +193,7 @@ for (const [name, fetch] of [
       await writeFile(manifestPath, content);
       const { stdout, stderr } = await run(
         process.execPath,
-        [
-          '--experimental-strip-types',
-          resolve('scripts/fetch-guide-video.ts'),
-          ...(name === 'sources' ? ['--sources'] : []),
-        ],
+        [resolve('scripts/fetch-guide-video.ts'), ...(name === 'sources' ? ['--sources'] : [])],
         { cwd: root, env: { PATH: '', COURSE_NAV: 'customdev' } },
       );
       assert.equal(stdout, '');
@@ -348,7 +344,7 @@ await test('fetch-guide-video preserves the soft failure for the legacy-only bui
   await cp(join(root, GUIDE_VIDEO_DIR, 'video-manifest.json'), join(root, BLOCK_0.manifest));
   const { stdout, stderr } = await run(
     process.execPath,
-    ['--experimental-strip-types', resolve('scripts/fetch-guide-video.ts')],
+    [resolve('scripts/fetch-guide-video.ts')],
     { cwd: root, env: { PATH: '', COURSE_NAV: 'customdev' } },
   );
   assert.equal(stdout, '');
@@ -419,7 +415,7 @@ await test('fetch-guide-video --sources exits 0 with one stderr line when the do
   await cp(resolve(sourcesManifestPath('block-0')), join(root, sourcesManifestPath('block-0')));
   const { stdout, stderr } = await run(
     process.execPath,
-    ['--experimental-strip-types', resolve('scripts/fetch-guide-video.ts'), '--sources'],
+    [resolve('scripts/fetch-guide-video.ts'), '--sources'],
     { cwd: root, env: { PATH: '', COURSE_NAV: 'customdev' } },
   );
   assert.equal(stdout, '');

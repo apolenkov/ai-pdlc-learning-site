@@ -5,8 +5,7 @@ import { resolve, relative, join } from 'node:path';
 const base = fileURLToPath(new URL('.', import.meta.url));
 const film = resolve(base, '..');
 const outArg = process.argv[2];
-if (!outArg)
-  throw new Error('Usage: node --experimental-strip-types prepare-review.ts <external OUT>');
+if (!outArg) throw new Error('Usage: node prepare-review.ts <external OUT>');
 const out = resolve(outArg);
 const repo = resolve(film, '../../..');
 if (!relative(repo, out).startsWith('..'))

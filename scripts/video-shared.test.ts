@@ -176,7 +176,7 @@ await test('у роликов с финальным сведением оста�
     const dir = mkdtempSync(join(tmpdir(), 'mix-ducked-'));
     try {
       writeFileSync(join(dir, 'mix-ducked.ts'), source);
-      const run = spawnSync(process.execPath, ['--experimental-strip-types', 'mix-ducked.ts'], {
+      const run = spawnSync(process.execPath, ['mix-ducked.ts'], {
         cwd: dir,
         encoding: 'utf8',
       });
@@ -233,7 +233,7 @@ await test('film-copies.ts как команда: раскладывает ко�
     );
     writeFileSync(join(dir, '_shared/a.css'), 'one');
     const cli = (...args: string[]) =>
-      spawnSync(process.execPath, ['--experimental-strip-types', script, ...args], {
+      spawnSync(process.execPath, [script, ...args], {
         encoding: 'utf8',
       });
     assert.equal(cli().status, 0);

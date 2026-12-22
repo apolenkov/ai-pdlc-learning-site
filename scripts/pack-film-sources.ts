@@ -139,8 +139,7 @@ export const packFilmSources = async (root: string, film: string): Promise<Packe
   }
 };
 
-const usage = (): void =>
-  console.log('Использование: node --experimental-strip-types scripts/pack-film-sources.ts <film>');
+const usage = (): void => console.log('Использование: node scripts/pack-film-sources.ts <film>');
 
 const main = async (): Promise<void> => {
   const [film] = process.argv.slice(2);

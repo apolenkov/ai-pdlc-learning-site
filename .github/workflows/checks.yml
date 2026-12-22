@@ -49,7 +49,7 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         # The pre-push script lints the same range; it skips the history imported from the stage
         # repositories (scripts/imported-history.json), which commitlint --from --to cannot.
-        run: printf 'refs/heads/pr %s refs/heads/main %s\n' "$HEAD_SHA" "$BASE_SHA" | node --experimental-strip-types scripts/pre-push-commitlint.ts
+        run: printf 'refs/heads/pr %s refs/heads/main %s\n' "$HEAD_SHA" "$BASE_SHA" | node scripts/pre-push-commitlint.ts
       - name: Secrets in history and tree (gitleaks)
         run: |
           curl -fsSL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"

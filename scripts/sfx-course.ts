@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // sfx.json for course videos: events are derived from scenes.json, not from People.focus highlights (the course has none).
-//   node --experimental-strip-types scripts/sfx-course.ts [--check]
+//   node scripts/sfx-course.ts [--check]
 // sfx-mix.ts itself adds swipe and tail subdrop; here — exit from the poster (sub) and hover on explicit focus(...) highlights.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';

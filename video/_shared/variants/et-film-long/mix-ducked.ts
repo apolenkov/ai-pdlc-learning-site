@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Hero v3.5b mix (TASK-588): quiet bed under the voice with 4–6 dB ducking, master −16 LUFS / −4.5 dBTP.
-// node --experimental-strip-types video/<video>/film/mix-ducked.ts \
+// node video/<video>/film/mix-ducked.ts \
 // --voice <voice.wav> --sfx <sfx.wav> --bed <bed.wav> --video <video with picture.mp4> --out <output.mp4> [--stems <dir>]
 // voice.wav and sfx.wav — stems of the v3.3 mix (sfx-mix.ts --stems), bed.wav — the bed (−35 LUFS, sources outside Git,
 // see video/_shared/music/credits.txt). The picture is copied (`-c:v copy`), audio is AAC 192k.

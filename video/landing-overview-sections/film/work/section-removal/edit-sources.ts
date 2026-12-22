@@ -52,7 +52,7 @@ interface Scene extends Record<string, unknown> {
 
 function usage(): never {
   console.log(
-    'Usage: node --experimental-strip-types video/landing-overview-sections/film/work/section-removal/edit-sources.ts <v5b-film-dir>',
+    'Usage: node video/landing-overview-sections/film/work/section-removal/edit-sources.ts <v5b-film-dir>',
   );
   process.exit(0);
 }

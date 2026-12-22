@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Mix two existing recordings with A→B and B→A crossfades, then level the bed to −35 LUFS.
-// node --experimental-strip-types bed-loop.ts --a track-3.mp3 --b track-4.mp3 --duration 191.1 --out bed.wav
+// node bed-loop.ts --a track-3.mp3 --b track-4.mp3 --duration 191.1 --out bed.wav
 import { execFileSync, spawnSync } from 'node:child_process';
 import { renameSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';

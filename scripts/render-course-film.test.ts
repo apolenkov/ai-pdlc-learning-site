@@ -73,7 +73,7 @@ function fixture(t: test.TestContext, block = 'block-sdd') {
   return { dir, film, project: join(dir, 'renders', `${block}-project`), block };
 }
 function run(dir: string, ...args: string[]) {
-  return spawnSync(process.execPath, ['--experimental-strip-types', cli, ...args], {
+  return spawnSync(process.execPath, [cli, ...args], {
     cwd: dir,
     encoding: 'utf8',
   });
@@ -93,7 +93,7 @@ else process.exit(3);
   );
   chmodSync(bin, 0o755);
   return (block: string, phase: string) =>
-    spawnSync(process.execPath, ['--experimental-strip-types', cli, block, phase], {
+    spawnSync(process.execPath, [cli, block, phase], {
       cwd: dir,
       encoding: 'utf8',
       env: { ...process.env, HYPERFRAMES_BIN: bin, HYPERFRAMES_VERSION: '1.0.0' },
@@ -175,7 +175,7 @@ await test('prepare refuses existing outputs and invalid blocks without overwrit
 await test('later phases reject changed source or copied audio and require an explicit installed CLI', (t) => {
   const f = fixture(t);
   assert.equal(run(f.dir, f.block, 'prepare').status, 0);
-  const noCli = spawnSync(process.execPath, ['--experimental-strip-types', cli, f.block, 'check'], {
+  const noCli = spawnSync(process.execPath, [cli, f.block, 'check'], {
     cwd: f.dir,
     encoding: 'utf8',
     env: { ...process.env, HYPERFRAMES_BIN: '', HYPERFRAMES_VERSION: '' },

@@ -2,7 +2,7 @@
   "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
   "testRunner": "command",
   "commandRunner": {
-    "command": "node --experimental-strip-types --test scripts/course-map.test.ts"
+    "command": "node --test scripts/course-map.test.ts"
   },
   "mutate": ["scripts/course-map.ts"],
   "coverageAnalysis": "off",

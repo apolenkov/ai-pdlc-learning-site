@@ -264,7 +264,7 @@ await test('the intent course page carries the generated intent map', async () =
   assert.equal(
     await readIntentMapPart(root),
     generated,
-    `run: node --experimental-strip-types scripts/course-map.ts --write (${INTENT_MAP_PART})`,
+    `run: node scripts/course-map.ts --write (${INTENT_MAP_PART})`,
   );
   const intent = await readIntentPageSource(root);
   assert.equal(
@@ -377,11 +377,7 @@ await test('intent route minutes follow the release switch and are shown once th
   // The films are published (Registry readback 5/5): the generated and the committed route carry the manifest durations.
   const released = await renderRouteSteps(names);
   assert.ok(minutesOf(released).every((seconds) => (seconds ?? 0) > 0));
-  assert.equal(
-    await readSource(ROUTE_STEPS),
-    released,
-    'run: node --experimental-strip-types scripts/course-map.ts --write',
-  );
+  assert.equal(await readSource(ROUTE_STEPS), released, 'run: node scripts/course-map.ts --write');
   // What the browser strip renders from the committed route: the minutes of the films are on the intent map and the steps.
   for (const id of [null, 'i1', 'i4']) {
     const html = renderStrip(STEPS_INTENT, routeState(STEPS_INTENT, id, new Set()), id);

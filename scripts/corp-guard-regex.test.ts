@@ -25,7 +25,7 @@ const guardRepo = async (t: test.TestContext, rules: string) => {
   await writeFile(stoplistPath, rules);
   assert.equal(spawnSync('git', ['init', '-q', '-b', 'main', work], { env }).status, 0);
   const guard = (extraEnv: NodeJS.ProcessEnv = {}) =>
-    spawnSync(process.execPath, ['--experimental-strip-types', GUARD, 'pre-commit'], {
+    spawnSync(process.execPath, [GUARD, 'pre-commit'], {
       cwd: work,
       env: { ...env, ...extraEnv },
       encoding: 'utf8',

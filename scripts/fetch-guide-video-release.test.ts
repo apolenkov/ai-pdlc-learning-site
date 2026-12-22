@@ -38,7 +38,7 @@ const fetchInto = async (t: test.TestContext, url: string, row = 'customdev') =>
   await writeFile(join(root, BLOCK_0.manifest), JSON.stringify(manifest));
   const { stdout, stderr } = await run(
     process.execPath,
-    ['--experimental-strip-types', resolve('scripts/fetch-guide-video.ts')],
+    [resolve('scripts/fetch-guide-video.ts')],
     { cwd: root, env: { ...process.env, COURSE_NAV: row } },
   );
   return { root, stdout, stderr, target: join(root, GUIDE_VIDEO_DIR, 'block-0-720p.mp4') };

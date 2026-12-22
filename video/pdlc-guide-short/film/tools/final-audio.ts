@@ -21,7 +21,6 @@ const run = (cmd: string, args: string[]) =>
 const log = (args: string[]) =>
   spawnSync('ffmpeg', ['-hide_banner', ...args], { encoding: 'utf8' }).stderr;
 run('node', [
-  '--experimental-strip-types',
   `${tools}/sfx-mix.ts`,
   film,
   raw!,
@@ -30,7 +29,6 @@ run('node', [
   `${work}/stems`,
 ]);
 run('node', [
-  '--experimental-strip-types',
   `${tools}/mix-ducked.ts`,
   '--voice',
   `${work}/stems/voice.wav`,

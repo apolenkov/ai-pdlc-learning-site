@@ -22,7 +22,7 @@
   из них и в дереве исходников его нет; новый файл-часть добавляйте в `scripts/learning-enhancements-css.ts`
   и в `guideOrder` теста `scripts/stylesheet-part-order.test.ts`.
 - Общая навигация задаётся в `scripts/site-navigation-contract.ts`. После изменения запустите
-  `node --experimental-strip-types scripts/update-site-navigation.ts`.
+  `node scripts/update-site-navigation.ts`.
 - Прежние MP4 уроков и главной сборка скачивает и сверяет, но на сайт не кладёт: плееры открывают ролики курса
   (`scripts/replaced-films.ts`). Постеры прежних уроков на сайт тоже не кладутся.
 - Маршруты сайта перечислены в `scripts/pages-route-manifest.ts`, ресурсы гайдов — в `scripts/guide-content.ts`.

@@ -157,24 +157,12 @@ await test('the coverage gate counts an unloaded production file as uncovered an
       }
     };
     const gate = () =>
-      run(
-        'node',
-        [
-          c8,
-          '--config',
-          coverageConfig,
-          'node',
-          '--experimental-strip-types',
-          '--test',
-          'scripts/loaded.test.ts',
-        ],
-        {
-          cwd: project,
-          // Clean env: the outer runner's NODE_TEST_CONTEXT/NODE_V8_COVERAGE must not leak into the inner run.
-          env: { PATH: process.env.PATH, HOME: project },
-          timeout: 60_000,
-        },
-      ).then(
+      run('node', [c8, '--config', coverageConfig, 'node', '--test', 'scripts/loaded.test.ts'], {
+        cwd: project,
+        // Clean env: the outer runner's NODE_TEST_CONTEXT/NODE_V8_COVERAGE must not leak into the inner run.
+        env: { PATH: process.env.PATH, HOME: project },
+        timeout: 60_000,
+      }).then(
         () => 0,
         (error: { code?: number }) => error.code ?? 1,
       );

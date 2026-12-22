@@ -70,7 +70,7 @@ await test('film-copies --check: копия без источника назва
     await mkdir(dirname(left), { recursive: true });
     await writeFile(left, copy.text);
     const run = (script: string, ...args: string[]) =>
-      spawnSync(process.execPath, ['--experimental-strip-types', script, ...args], {
+      spawnSync(process.execPath, [script, ...args], {
         cwd: dir,
         encoding: 'utf8',
       });

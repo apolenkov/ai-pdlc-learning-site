@@ -29,15 +29,11 @@ const isolatedProject = async (t: TestContext) => {
 };
 
 const runTool = (project: string, binary: string, args: string[]) => {
-  const result = spawnSync(
-    process.execPath,
-    ['--experimental-strip-types', resolve(ROOT, 'node_modules', binary), ...args],
-    {
-      cwd: project,
-      encoding: 'utf8',
-      timeout: 120_000,
-    },
-  );
+  const result = spawnSync(process.execPath, [resolve(ROOT, 'node_modules', binary), ...args], {
+    cwd: project,
+    encoding: 'utf8',
+    timeout: 120_000,
+  });
   assert.ifError(result.error);
   return result;
 };
