@@ -9,7 +9,7 @@
   "Настройте подключение один раз.": "Set up the connection once.",
   "На шагах 1–2 вам нужны Git и VS Code. Если выбираете блоки «С моделью» внутри шагов 1–3, используйте Kilo Code с корпоративным провайдером модели. Шаг 5 выполняется только с моделью.": "Steps 1–2 require Git and VS Code. If you choose the “With a model” sections within steps 1–3, use Kilo Code with the corporate model provider. Step 5 is completed with a model.",
   "VS Code + Kilo Code — основной инструмент работы с моделью в курсе.": "VS Code + Kilo Code is the course's primary tool for working with a model.",
-  "Node.js 22.20.0+ и OpenSpec CLI нужны начиная с шага 3. В отдельном образце шага 3 project skills для Kilo лежат в": "Node.js 22.20.0+ and the OpenSpec CLI are required starting with step 3. In the separate step 3 sample, Kilo project skills are in",
+  "Node.js 26 LTS (минимум для OpenSpec — 22.20.0) и OpenSpec CLI нужны начиная с шага 3. В отдельном образце шага 3 project skills для Kilo лежат в": "Node.js 26 LTS (OpenSpec minimum: 22.20.0) and the OpenSpec CLI are required starting with step 3. In the separate step 3 sample, Kilo project skills are in",
   ". Там есть маршрутизатор": ". It contains the router",
   ". Если продолжаете со своей базой шагов 1–2 и навыков в ней нет, сообщите организатору. Команда": ". If you continue with your own step 1–2 base and it has no skills, tell the course organizer. The command",
   "создаёт только структуру OpenSpec. Выданная база шага 5 содержит skill подготовки в": "creates only the OpenSpec structure. The provided step 5 base includes the preparation skill in",

@@ -24,11 +24,11 @@ const sources: readonly ReferenceSource[] = [
     url: 'https://genai.owasp.org/resource/state-of-agentic-ai-security-and-governance/',
   },
   {
-    label: 'NIST AI Risk Management Framework',
+    label: 'NIST: AI RMF 1.0 и черновик SI RMF 2.0',
     url: 'https://www.nist.gov/itl/ai-risk-management-framework',
   },
   {
-    label: 'OpenAI: GPT-6 model guidance',
+    label: 'OpenAI: выбор модели',
     url: 'https://developers.openai.com/api/docs/guides/latest-model',
   },
 ];

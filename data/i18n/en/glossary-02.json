@@ -29,8 +29,8 @@
   "DORA: Balancing AI tensions ↗": "DORA: Balancing AI tensions ↗",
   "Thoughtworks: Agentic SDLC ↗": "Thoughtworks: Agentic SDLC ↗",
   "OWASP: State of Agentic AI Security ↗": "OWASP: State of Agentic AI Security ↗",
-  "NIST AI Risk Management Framework ↗": "NIST AI Risk Management Framework ↗",
-  "OpenAI: GPT-6 model guidance ↗": "OpenAI: GPT-6 model guidance ↗",
+  "NIST: AI RMF 1.0 и черновик SI RMF 2.0 ↗": "NIST: AI RMF 1.0 and the SI RMF 2.0 draft ↗",
+  "OpenAI: выбор модели ↗": "OpenAI: choosing a model ↗",
   "Термины и определения": "Terms and definitions",
   "Модели, запросы и базовые способы взаимодействия.": "Models, prompts, and basic interaction patterns.",
   "ИИ": "AI",
@@ -133,6 +133,6 @@
   "Reasoning effort": "Reasoning effort",
   "Полный глоссарий терминов и сокращений для материалов курса AI PDLC Learning.": "A complete glossary of terms and abbreviations used in the AI PDLC Learning course.",
   "Kimi K3.1 Pro": "Kimi K3.1 Pro",
-  "GPT-6.2 Sol и GPT-6.2 Astra": "GPT-6.2 Sol and GPT-6.2 Astra",
-  "Облачные модели OpenAI. Sol подходит для повседневной работы, Astra — для сложных задач. Глубина рассуждения задаётся отдельно.": "OpenAI cloud models. Sol suits everyday work, while Astra suits complex tasks. Reasoning effort is a separate setting."
+  "GPT-6.2 Sol и GPT-6.3 Astra": "GPT-6.2 Sol and GPT-6.3 Astra",
+  "Облачные модели OpenAI. Sol подходит для повседневной работы, Astra — для сложных задач. Глубина рассуждения задаётся отдельно. Версии указаны на 22.12.2026.": "OpenAI cloud models. Sol suits everyday work, while Astra suits complex tasks. Reasoning effort is a separate setting. Versions are as of 22 December 2026."
 }

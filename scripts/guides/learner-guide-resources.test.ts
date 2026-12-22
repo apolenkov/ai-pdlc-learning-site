@@ -11,8 +11,8 @@ const assertKiloDefault = (kiloSetup: string) => {
   );
   assert.match(
     kiloSetup,
-    /Node\.js 22\.20\.0\+ и OpenSpec CLI нужны начиная с шага 3/u,
-    'Node.js 22.20.0+ and OpenSpec must begin with step 3',
+    /Node\.js 26 LTS \(минимум для OpenSpec — 22\.20\.0\) и OpenSpec CLI нужны начиная с шага 3/u,
+    'Node.js and OpenSpec must begin with step 3',
   );
   assert.match(
     kiloSetup,
@@ -180,7 +180,7 @@ await test('the installation request covers domain tools only', async () => {
   );
   assert.match(
     resource,
-    /Для шагов 1–2 вам нужны Git и VS Code[\s\S]{0,240}Kilo Code потребуется для выбранных блоков «С моделью» в шагах 1–3 и для шага 5[\s\S]{0,160}Начиная с шага 3 также нужны Node\.js 22\.20\.0\+ и OpenSpec/u,
+    /Для шагов 1–2 вам нужны Git и VS Code[\s\S]{0,240}Kilo Code потребуется для выбранных блоков «С моделью» в шагах 1–3 и для шага 5[\s\S]{0,160}Начиная с шага 3 также нужны Node\.js 26 LTS \(минимум для OpenSpec — 22\.20\.0\) и OpenSpec/u,
     'the request must distinguish learner requirements by stage and keep Kilo optional',
   );
 });

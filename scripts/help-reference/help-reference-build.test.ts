@@ -80,8 +80,8 @@ await test('the glossary contains the course terms and counts the rows in each s
       'DORA: Balancing AI tensions',
       'Thoughtworks: Agentic SDLC',
       'OWASP: State of Agentic AI Security',
-      'NIST AI Risk Management Framework',
-      'OpenAI: GPT-6 model guidance',
+      'NIST: AI RMF 1.0 и черновик SI RMF 2.0',
+      'OpenAI: выбор модели',
     ],
   );
   for (const { url } of sources)
