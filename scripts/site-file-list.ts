@@ -6,7 +6,7 @@ import {
   GUIDE_SCRIPTS,
   PUBLIC_GUIDE_BINARY_ASSETS,
   PUBLIC_GUIDE_DOCUMENT_ASSETS,
-} from './guide-content.ts';
+} from './guides/guide-content.ts';
 import { pageOutputPaths, pageRedirects } from './pages-route-manifest.ts';
 import {
   bilingualStaticFiles,

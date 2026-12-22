@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import courseNames from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
-import { guideContent } from '../guide-content.ts';
+import { guideContent } from '../guides/guide-content.ts';
 import { hebrewSharedDictionary } from '../i18n/hebrew/catalogs.ts';
 import { planNextSteps } from '../page-next-step.ts';
 import {

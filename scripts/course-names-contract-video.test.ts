@@ -16,8 +16,8 @@ import {
   renderRouteSteps,
 } from './course-map.ts';
 import { assertMapSteps, root, execFileAsync, isRecord } from './course-names-contract-fixtures.ts';
-import { guideContent } from './guide-content.ts';
-import { renderGuide, type GuideFooter } from './learner-guide-test-support.ts';
+import { guideContent } from './guides/guide-content.ts';
+import { renderGuide, type GuideFooter } from './guides/learner-guide-test-support.ts';
 import {
   buildRoute,
   routeLabel,

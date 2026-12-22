@@ -5,7 +5,7 @@ import test from 'node:test';
 
 import { openBuiltSitePage } from '../lib/browser-test-support.ts';
 import { translatedPagePaths } from './bilingual-routes.ts';
-import { EXAMPLE_MARKDOWN } from '../guide-content.ts';
+import { EXAMPLE_MARKDOWN } from '../guides/guide-content.ts';
 import {
   compareLiteralNodes,
   extractMarkdownArtifactIdentifiers,

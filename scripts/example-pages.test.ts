@@ -12,8 +12,8 @@ import {
   examplePagePath,
   renderExamplePage,
 } from './example-pages.ts';
-import { EXAMPLE_MARKDOWN, guideContent } from './guide-content.ts';
-import { renderGuide } from './learner-guide-test-support.ts';
+import { EXAMPLE_MARKDOWN, guideContent } from './guides/guide-content.ts';
+import { renderGuide } from './guides/learner-guide-test-support.ts';
 import { markdownTargets } from './lib/markdown-links.ts';
 
 await test('an example page is UTF-8 HTML with a download link and Markdown links turned into page links', () => {
@@ -224,7 +224,7 @@ await test('a mermaid block shows its pre-rendered diagram, the source stays und
   );
   assert.doesNotMatch(html, /language-mermaid/u);
   // Every mermaid block of a published example has its SVG in the same folder and in the copied assets (013, 15.10).
-  const { PUBLIC_GUIDE_BINARY_ASSETS } = await import('./guide-content.ts');
+  const { PUBLIC_GUIDE_BINARY_ASSETS } = await import('./guides/guide-content.ts');
   for (const name of EXAMPLE_MARKDOWN) {
     const blocks =
       (await readFile(resolve('docs/pages/sdlc-development/guides', name), 'utf8')).match(

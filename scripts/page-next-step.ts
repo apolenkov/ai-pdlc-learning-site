@@ -8,7 +8,7 @@ import routeSteps from '../docs/pages/sdlc-development/guides/route-steps.json' 
 import { routeLabel } from '../docs/pages/sdlc-development/route-strip/model.ts';
 import { routeStepLabelFor } from '../docs/pages/sdlc-development/route-strip/locale.ts';
 import { examplePagePath } from './example-pages.ts';
-import { EXAMPLE_MARKDOWN, guideContent } from './guide-content.ts';
+import { EXAMPLE_MARKDOWN, guideContent } from './guides/guide-content.ts';
 import { hebrewSharedDictionary } from './i18n/hebrew/catalogs.ts';
 import { findTranslation, type TranslationDictionary } from './i18n/core.ts';
 import { loadEnglishDictionary } from './i18n/html.ts';

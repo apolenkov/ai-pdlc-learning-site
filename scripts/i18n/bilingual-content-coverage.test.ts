@@ -10,7 +10,7 @@ import { openBuiltSitePage } from '../lib/browser-test-support.ts';
 import { buildLearningSite } from '../build-learning-pages.ts';
 import { translatedPagePaths } from './bilingual-routes.ts';
 import { examplePagePath } from '../example-pages.ts';
-import { EXAMPLE_MARKDOWN, PUBLIC_GUIDE_BINARY_ASSETS } from '../guide-content.ts';
+import { EXAMPLE_MARKDOWN, PUBLIC_GUIDE_BINARY_ASSETS } from '../guides/guide-content.ts';
 import { pageOutputPaths } from '../pages-route-manifest.ts';
 import { truncateContext } from '../../docs/pages/sdlc-development/guides/renderer/copy-buttons.ts';
 import { findTranslation } from './core.ts';

@@ -6,7 +6,7 @@ import { build } from 'esbuild';
 
 import { examplePagePath } from '../example-pages.ts';
 import { siteMarkdownLinks } from '../lib/markdown-links.ts';
-import { EXAMPLE_MARKDOWN } from '../guide-content.ts';
+import { EXAMPLE_MARKDOWN } from '../guides/guide-content.ts';
 import { LANGUAGE_SWITCH_CSS, languageSwitchScript } from './bilingual-language-switch.ts';
 import { addLanguageSwitch } from './bilingual-ui.ts';
 import {

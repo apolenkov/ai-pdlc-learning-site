@@ -16,7 +16,7 @@
   Тесты читают страницу целиком через `readPageSource` из `scripts/page-parts.ts`, не каркас.
 - Роли и термины правьте в `scripts/help-reference/`. Затем запустите `npm run help:build`, чтобы обновить `roles.html`, `glossary.html` и их части.
 - Тексты шагов учебников лежат в `guides/content/*.ts`: один модуль на шаг, модуль этапа собирает шаги.
-  Модуль не больше 20 000 байт (лимит agent-size-guard, тест `scripts/guide-content-size.test.ts`):
+  Модуль не больше 20 000 байт (лимит agent-size-guard, тест `scripts/guides/guide-content-size.test.ts`):
   выросший шаг выносите в новый модуль, крупный рисунок или длинное поле шага — в свой файл.
 - Стили guides правятся в частях `guides/learning-enhancements/*.css`: `learning-enhancements.css` собирается
   из них и в дереве исходников его нет; новый файл-часть добавляйте в `scripts/learning-enhancements-css.ts`
@@ -25,7 +25,7 @@
   `node scripts/update-site-navigation.ts`.
 - Прежние MP4 уроков и главной сборка скачивает и сверяет, но на сайт не кладёт: плееры открывают ролики курса
   (`scripts/replaced-films.ts`). Постеры прежних уроков на сайт тоже не кладутся.
-- Маршруты сайта перечислены в `scripts/pages-route-manifest.ts`, ресурсы гайдов — в `scripts/guide-content.ts`.
+- Маршруты сайта перечислены в `scripts/pages-route-manifest.ts`, ресурсы гайдов — в `scripts/guides/guide-content.ts`.
   Новая страница или файл, которых нет в этих списках, не попадут в сайт: сборка и тесты это проверяют.
 
 - Крупные картинки сайта и роликов перечислены в `scripts/media-images.json` (путь, размер, sha256), их копии лежат в GitHub Release `course-images-v1`. Недостающие на место кладет `npm run media:fetch`; он сам запускается перед `video:prepare` и `build:site`. Чтобы заменить картинку, загрузите новую в релиз под именем `<первые 12 знаков sha256>-<имя>` (`gh release upload course-images-v1 <файл>`) и обновите ее строку в перечне: пока этого нет, загрузка останавливается и файл не трогает;

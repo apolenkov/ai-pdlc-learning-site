@@ -12,7 +12,7 @@ import {
   sha256,
   BLOCK_R3,
 } from './guide-video.ts';
-import { guideContent } from './guide-content.ts';
+import { guideContent } from './guides/guide-content.ts';
 import {
   assertGuideVideoAssets,
   assertMasterPin,

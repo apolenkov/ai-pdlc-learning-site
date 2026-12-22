@@ -16,7 +16,7 @@
     "**/node_modules/**",
     "**/.worktrees/**",
     "scripts/**/*-test-support.ts",
-    "scripts/learner-guide-contract*.ts",
+    "scripts/guides/contract/*.ts",
     "**/*-types.ts"
   ],
   "reporter": [

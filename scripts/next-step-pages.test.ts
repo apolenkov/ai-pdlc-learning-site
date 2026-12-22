@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import routeSteps from '../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
 import { planLearningSite } from './build-learning-pages.ts';
 import { examplePagePath } from './example-pages.ts';
-import { EXAMPLE_MARKDOWN } from './guide-content.ts';
+import { EXAMPLE_MARKDOWN } from './guides/guide-content.ts';
 import { NEXT_STEP_PAGE_PATHS, planNextSteps } from './page-next-step.ts';
 import { pageOutputPaths } from './pages-route-manifest.ts';
 

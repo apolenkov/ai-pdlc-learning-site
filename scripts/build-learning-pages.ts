@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 import {
   readMetarepositoryGuide,
   readMetarepositoryMarkdown,
-} from './build-metarepository-guide.ts';
+} from './guides/build-metarepository-guide.ts';
 import { renderComparisonTable } from './comparison-table.ts';
 import { EN_EXAMPLE_CAPTIONS, examplePagePath, renderExamplePage } from './example-pages.ts';
 import {
@@ -30,7 +30,7 @@ import {
   readGuideScriptSource,
   PUBLIC_GUIDE_BINARY_ASSETS,
   PUBLIC_GUIDE_DOCUMENT_ASSETS,
-} from './guide-content.ts';
+} from './guides/guide-content.ts';
 import { readLandingCss, LEARNING_ENHANCEMENT_PARTS } from './learning-enhancements-css.ts';
 import { renderStageMaturityPages } from './stage-maturity-pages.ts';
 import { pageRedirects, retiredHome, retiredPageRedirects } from './pages-route-manifest.ts';

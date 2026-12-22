@@ -5,10 +5,10 @@ import { extname, resolve } from 'node:path';
 import test from 'node:test';
 
 import { placeHtml, planLearningSite, redirectStub, retiredPages } from './build-learning-pages.ts';
-import * as metaGuide from './build-metarepository-guide.ts';
+import * as metaGuide from './guides/build-metarepository-guide.ts';
 import { root, execFileAsync, isRecord } from './course-names-contract-fixtures.ts';
 import { resolveCourseNames } from './course-names.ts';
-import { guideContent } from './guide-content.ts';
+import { guideContent } from './guides/guide-content.ts';
 import { pageRedirects, retiredHome, retiredPageRedirects } from './pages-route-manifest.ts';
 import { buildRoute, routeLabel } from '../docs/pages/sdlc-development/route-strip/model.ts';
 import { readPageSource } from './page-parts.ts';

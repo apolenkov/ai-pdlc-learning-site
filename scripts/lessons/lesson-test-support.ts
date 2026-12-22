@@ -6,7 +6,7 @@ import { routeStepLabelFor } from '../../docs/pages/sdlc-development/route-strip
 import { findTranslation } from '../i18n/core.ts';
 import { loadEnglishDictionary, translateHtml } from '../i18n/html.ts';
 import { hebrewDictionary } from '../i18n/hebrew/catalogs.ts';
-import { renderGuide } from '../learner-guide-test-support.ts';
+import { renderGuide } from '../guides/learner-guide-test-support.ts';
 import {
   assertClosedWorkedAnswer,
   fullPreBlocks,

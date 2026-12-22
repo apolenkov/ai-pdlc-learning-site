@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { mountFixture } from './route-strip-test-support.ts';
-import { renderGuide } from './learner-guide-test-support.ts';
+import { renderGuide } from './guides/learner-guide-test-support.ts';
 import {
   renderStrip,
   STEPS,
