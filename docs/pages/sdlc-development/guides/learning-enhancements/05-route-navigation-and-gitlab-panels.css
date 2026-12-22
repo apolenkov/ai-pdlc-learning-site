@@ -9,7 +9,6 @@
 .step-model{border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:var(--course-radius-md);background:var(--blue-soft);color:var(--ink)}
 .step-model>summary{padding:11px 13px;color:var(--blue);font-size:.84rem;font-weight:850;cursor:pointer}
 .step-model[open]>summary{border-bottom:1px solid var(--line)}
-.step-model__icon{flex:none;margin-right:7px}
 .step-model__body{min-width:0;padding:2px 14px 14px;font-size:.9rem;overflow-wrap:anywhere}
 .step-model__body h4{margin:16px 0 8px;color:var(--ink);font-size:.9rem}
 .step-model__body p{max-width:78ch;margin:10px 0;color:var(--ink)}
@@ -98,7 +97,6 @@
 .mockup-gitlab__reviewer+.mockup-gitlab__reviewer{border-top:1px solid var(--line)}
 .mockup-gitlab__note{grid-column:1/-1;color:var(--muted)}
 .mockup-gitlab__approved{display:inline-block;margin:12px 0 0;padding:5px 12px;border:1px solid var(--green);border-radius:var(--course-radius-xs);background:var(--green-soft);color:var(--green);font-weight:750}
-.step-mockup:has(.mockup-gitlab) .step-mockup__fiction{font:750 .875rem/1.5 var(--body);letter-spacing:normal;text-transform:none}
 .step-mockup:has(.mockup-gitlab) .mockup-state{font:750 .875rem/1.5 var(--body)}
 @media(max-width:620px){
   .mockup-gitlab__fields--branches{grid-template-columns:minmax(0,1fr)}
@@ -109,5 +107,4 @@
 .step-mockup:has(.mockup-gitlab) .mockup-window__bar,.mockup-gitlab .mockup-gitlab__reviewer{max-width:none}
 /* guide.css `.card p{margin:0}` outranks the single-class rule above: restore the gap under the reviewers. */
 .mockup-gitlab .mockup-gitlab__approved{margin:12px 0 0;color:var(--green)}
-
 

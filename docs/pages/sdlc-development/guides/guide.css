@@ -28,7 +28,7 @@
 .shell, .hero, .hero > *, .grid, .grid > *, .card { min-width: 0; }
 /* Commands and links can contain an unbroken token. Ordinary Russian copy
    keeps normal word boundaries, rather than acquiring arbitrary word breaks. */
-code, a, .step-command, .step-result { overflow-wrap: anywhere; }
+code, a, .step-result { overflow-wrap: anywhere; }
 html { scroll-behavior: auto; }
 body {
   margin: 0;
@@ -39,7 +39,6 @@ body {
 a { color: var(--accent); text-underline-offset: .18em; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .shell { width: min(var(--site-shell-max), calc(100% - (2 * var(--site-page-gutter)))); margin: 0 auto; padding: 24px 0 64px; }
-
 
 /* Course head: the fixed menu, the route strip and the crumb already carry the
    page's top chrome, so the hero frame keeps its 32px side/bottom padding but
@@ -62,9 +61,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
 .eyebrow, .hero .eyebrow { margin: 0 0 10px; color: var(--accent); font: 900 13px/1.5 var(--body); letter-spacing: .12em; text-transform: uppercase; }
 .hero h1 { margin: 0; font: 700 clamp(2.7rem, 5.5vw, 5rem)/1.05 var(--display); letter-spacing: -.035em; text-wrap: balance; }
 .hero p { max-width: 760px; margin: 17px 0 0; color: var(--muted); font-size: 1.03rem; }
-.platform-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
-.platform-strip span { padding: 6px 9px; border: 1px solid var(--line); border-radius: var(--course-radius-sm); background: var(--raised); color: var(--muted); font: 750 13px var(--utility); }
-.platform-strip .platform-strip__primary { border-color: var(--green); background: var(--green-soft); color: var(--green); }
 .proof {
   display: grid;
   min-width: 0;
@@ -152,7 +148,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
   background: color-mix(in srgb, var(--course-surface) 96%, transparent);
 }
 .team-practice h2 { margin: 4px 0 0; font: 700 1.25rem/1.08 var(--display); }
-.team-practice p { margin: 0; color: var(--muted); font-size: .9rem; }
+.team-practice p, .route-outcome p { margin: 0; color: var(--muted); font-size: .9rem; }
 .specification-bridge {
   display: grid;
   grid-template-columns: minmax(15rem, .72fr) minmax(0, 1.28fr);
@@ -182,7 +178,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
 .route-outcome { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 28px; align-items: center; margin: 18px 0 0 82px; padding: 24px; border: 1px solid var(--green); border-radius: var(--course-radius-lg); background: var(--green-soft); }
 .route-outcome > * { min-width: 0; }
 .route-outcome h2 { overflow-wrap: normal; hyphens: manual; margin: 5px 0 8px; font: 700 1.55rem/1.06 var(--display); }
-.route-outcome p { margin: 0; color: var(--muted); font-size: .9rem; }
 .route-outcome ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: outcome; }
 .route-outcome li { min-width: 0; padding: 12px; border: 1px solid color-mix(in srgb, var(--course-green) 22%, transparent); border-radius: var(--course-radius-md); background: color-mix(in srgb, var(--course-surface) 80%, transparent); counter-increment: outcome; overflow-wrap: normal; word-break: normal; hyphens: manual; }
 #implementation.route-outcome > div { grid-column: 1 / -1; }
@@ -215,8 +210,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
   /* Keep balanced natural lines, while the longest Russian guide title still
      fits at the narrowest supported phone width. */
   .hero h1 { font-size: clamp(2rem, 9vw, 4rem); overflow-wrap: normal; hyphens: manual; }
-  .platform-strip { align-items: stretch; flex-direction: column; }
-  .platform-strip span { width: 100%; }
   .card--wide { grid-column: auto; }
   .route-board { gap: 20px; }
   .route-board::before { left: 26px; }
@@ -232,18 +225,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
   .footer-nav { flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
-
-@media (min-width: 761px) and (max-width: 900px) {
-  /* Three 215–250 px cards: the unbreakable «Мета‑репозиторий» overflows the label column
-     at .86rem and the card heading at 1.25rem, so both shrink instead of crossing the card border. */
-  .route-intro .route-open { font-size: .76rem; }
-}
 @media (max-width: 560px) {
   .route-outcome h2 { font-size: clamp(1.15rem, 6vw, 1.55rem); }
   /* The wrapped chip row («Jira») must not touch the «Результат:» line. */
   .route-tools + p { margin-top: 12px; }
 }
-
 
 @media (max-width: 360px) {
   /* «Мета‑репозиторий» keeps a non-breaking hyphen, so the shared hero title must shrink to fit 320 px. */

@@ -52,12 +52,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible, pre:focus-visible 
 .meta-content--example .meta-title { flex-wrap: wrap; }
 .meta-tools .meta-download { display: inline-flex; gap: 6px; width: auto; padding: 0 12px; font-weight: 600; }
 .meta-diagram { margin: 28px 0; padding: 24px; border: 1px solid var(--meta-line); border-radius: 16px; background: var(--course-surface); }
-.meta-hub, .meta-root { position: relative; padding: 18px 22px; border-left: 4px solid var(--meta-accent); border-radius: 0 var(--course-radius-md) var(--course-radius-md) 0; background: var(--meta-soft); }
+.meta-root { position: relative; padding: 18px 22px; border-left: 4px solid var(--meta-accent); border-radius: 0 var(--course-radius-md) var(--course-radius-md) 0; background: var(--meta-soft); }
 .meta-root::after { content: ""; position: absolute; bottom: -18px; left: 50%; width: 1px; height: 18px; background: var(--meta-accent); }
-.meta-hub h3, .meta-products h3, .meta-root h3, .meta-branch h3 { margin-top: 0; }
-.meta-products, .meta-branches { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 36px; }
+.meta-root h3, .meta-branch h3 { margin-top: 0; }
+.meta-branches { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 36px; }
 .meta-branches::before { content: ""; position: absolute; left: calc(25% - 6px); right: calc(25% - 6px); top: -18px; height: 1px; background: var(--meta-accent); }
-.meta-products > article, .meta-products > div, .meta-branch { position: relative; padding: 18px; border: 1px solid var(--course-blue); border-radius: var(--course-radius-md); background: var(--course-blue-soft); }
+.meta-branch { position: relative; padding: 18px; border: 1px solid var(--course-blue); border-radius: var(--course-radius-md); background: var(--course-blue-soft); }
 .meta-branch::before { content: "↓"; position: absolute; left: 50%; top: -22px; transform: translateX(-50%); color: var(--meta-accent); font-size: 22px; line-height: 24px; }
 .meta-link { padding-block: 12px; color: var(--meta-accent); font-size: .94rem; }
 .meta-link::before { content: "↓ ↑"; display: block; margin-bottom: 6px; font-size: 1.65rem; line-height: 1.2; }
@@ -70,7 +70,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, pre:focus-visible 
 .meta-content summary:hover { color: var(--meta-accent); background: var(--meta-soft); }
 .meta-footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--course-line); }
 @media (max-width: 700px) {
-  .meta-toc ol, .meta-products, .meta-branches { grid-template-columns: 1fr; }
+  .meta-toc ol, .meta-branches { grid-template-columns: 1fr; }
   .meta-root::after, .meta-branches::before { display: none; }
   .meta-branch::before { content: "Из общего контекста ↓"; position: static; display: block; margin-bottom: 14px; transform: none; font-size: .9rem; line-height: 1.5; }
   .meta-table, .meta-table tbody { display: block; width: 100%; }
@@ -107,7 +107,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, pre:focus-visible 
   .meta-content pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; padding: 12pt; break-inside: avoid; }
   .meta-diagram, .meta-branch, .meta-content tr, .meta-content blockquote { break-inside: avoid; }
   .meta-diagram { padding: 14pt; }
-  .meta-products { gap: 14pt; }
   .meta-content th, .meta-content td { padding: 8pt; }
   a { color: inherit; }
 }

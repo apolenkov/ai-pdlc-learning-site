@@ -175,7 +175,7 @@ const assertMobileFrame = async (page: Page, file: string, width: number): Promi
     return {
       bottom: nav.getBoundingClientRect().bottom,
       contentTop: content?.getBoundingClientRect().top,
-      deck: nav.classList.contains('deck-topbar') || nav.classList.contains('site-topbar--deck'),
+      deck: nav.classList.contains('deck-topbar'),
     };
   });
   const limit = frame.deck ? 64 : 124;
