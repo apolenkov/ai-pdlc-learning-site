@@ -25,5 +25,6 @@
   "The filter selects 120 rows": "המסנן סינן 120 שורות",
   "all": "את כל",
   "not affected": "לא מושפע",
-  "report rows even though the user filtered the report to show only the needed rows.": "השורות של הדו\"ח, למרות שהמשתמש בחר רק את השורות הרלוונטיות באמצעות הפילטר."
+  "report rows even though the user filtered the report to show only the needed rows.": "השורות של הדו\"ח, למרות שהמשתמש בחר רק את השורות הרלוונטיות באמצעות הפילטר.",
+  "Boundaries: horizontal scrolling": "גבולות: גלילה אופקית"
 }

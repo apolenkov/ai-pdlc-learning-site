@@ -76,5 +76,6 @@
   "Another contributor should be able to find the original request, reconstruct the chosen context, and see what has been verified. Before handoff, check that links work, the SHA values are recorded, both parts of the change are aligned, verification is distinguished from release, and open questions have owners. Keep concise conclusions and links in the metarepository. Store detailed logs in their designated system.": "חבר אחר צריך למצוא את הבקשה המקורית, לשחזר את ההקשר הנכון ולהבין מה כבר נבדק. לפני העברת הבקשה, יש לוודא: הקישורים זמינים; ה-SHA מצוין; שתי החלקים של השינוי תואמים; התוצאה של הבדיקה שונה מהתוצאה של ההפצה; לשאלות פתוחות יש בעלים. במאגר המרכזי נשמרים סיכומים קומפקטיים וקישורים, בעוד שהלוגים המפורטים נמצאים במאגר המיועד.",
   "If the change has not yet been created in": "אם השינוי עדיין לא נוצר בסעיף",
   "If, after": "לאחר ש-",
-  "If the list matches the plan, run": "אם הרשימה תואמת לתוכנית, בצעו"
+  "If the list matches the plan, run": "אם הרשימה תואמת לתוכנית, בצעו",
+  "Table: horizontal scrolling": "טבלה: גלילה אופקית"
 }

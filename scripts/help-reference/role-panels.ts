@@ -26,15 +26,18 @@ export const roleSchemaPanels =
     <section id="roles-c4" class="reference-panel" aria-labelledby="roles-c4-title">
       <header><div><h2 id="roles-c4-title">Architecture across the C4 levels</h2><p>Levels of <a href="https://c4model.com">Simon Brown's C4 model</a> and how work is assigned across the team.</p></div></header>
       <div class="reference-table-wrap">
-        <table class="reference-table">
-          <thead><tr><th scope="col">Level</th><th scope="col">Author</th><th scope="col">Artifact</th><th scope="col">Approver</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">1. Context</th><td data-label="Author">Architect</td><td data-label="Artifact">ADR</td><td data-label="Approver">Architect (ADR)</td></tr>
-            <tr><th scope="row">2. Containers</th><td data-label="Author">Architect</td><td data-label="Artifact">ADR</td><td data-label="Approver">Architect (ADR)</td></tr>
-            <tr><th scope="row">3. Components</th><td data-label="Author">Architect</td><td data-label="Artifact"><code>design.md</code></td><td data-label="Approver">Product owner</td></tr>
-            <tr><th scope="row">4. Code</th><td data-label="Author">Architect</td><td data-label="Artifact"><code>design.md</code></td><td data-label="Approver">Product owner</td></tr>
-          </tbody>
-        </table>
+        <p class="reference-table-hint">Scroll the table sideways to see all columns.</p>
+        <div class="reference-table-scroll" role="region" aria-labelledby="roles-c4-title" tabindex="0">
+          <table class="reference-table">
+            <thead><tr><th scope="col">Level</th><th scope="col">Author</th><th scope="col">Artifact</th><th scope="col">Approver</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1. Context</th><td data-label="Author">Architect</td><td data-label="Artifact">ADR</td><td data-label="Approver">Architect (ADR)</td></tr>
+              <tr><th scope="row">2. Containers</th><td data-label="Author">Architect</td><td data-label="Artifact">ADR</td><td data-label="Approver">Architect (ADR)</td></tr>
+              <tr><th scope="row">3. Components</th><td data-label="Author">Architect</td><td data-label="Artifact"><code>design.md</code></td><td data-label="Approver">Product owner</td></tr>
+              <tr><th scope="row">4. Code</th><td data-label="Author">Architect</td><td data-label="Artifact"><code>design.md</code></td><td data-label="Approver">Product owner</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
       <ul class="reference-rule-list">
         <li>The analyst and tech lead review <code>design.md</code>.</li>

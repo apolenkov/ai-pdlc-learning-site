@@ -73,5 +73,6 @@
   "OpenSSH for Windows": "OpenSSH עבור Windows",
   "Reply exactly: connection works": "ענו בדיוק: החיבור עובד",
   "Corporate LLM access request Purpose: taking the SDD training course — preparing OpenSpec planning documents (proposal, specifications, design, tasks) and AI review of requirements. Required scenarios: Brainstorming, Research, analysis, planning, implementation, and review. Training use only; not for product code. Budget: access to and use of the approved model for <number of participants> for <training period>. The limit and model are subject to company policy. Project: your team’s project, the course training epic (or the training task issued in that project). Corporate login: <your login> Do not attach passwords, tokens, or keys to the request.": "בקשה לגישה ל-LLM הארגוני\n\nמטרת השימוש: השלמת מסלול הלימוד SDD —\nהכנת מסמכי תכנון OpenSpec (proposal, מפרטים, design, tasks)\nוביקורת דרישות. התרחישים הדרושים: Brainstorming, Research, ניתוח,\nתכנון, מימוש וסקירה. השימוש ללמידה בלבד,\nלא לקוד של מוצר.\n\nלצורך התקציב: גישה ושימוש במודל המאושר עבור <מספר המשתתפים>\nבמהלך <תקופת ההכשרה>. המכסה והמודל בהתאם למדיניות הארגונית.\n\nפרויקט: הפרויקט של הצוות שלכם, אפיק לימוד של הקורס\n(או משימת לימוד שנמסרה לכם בפרויקט הזה).\n\nשם משתמש ארגוני: <שם המשתמש שלך>\n\nאין לצרף לבקשה סיסמאות, טוקנים או מפתחות.",
-  "/openspec show the change status": "/openspec הצג את מצב השינוי"
+  "/openspec show the change status": "/openspec הצג את מצב השינוי",
+  "Scroll the table sideways to see all columns.": "גללו את הטבלה הצידה כדי לראות את כל העמודות."
 }

@@ -61,11 +61,11 @@ export const renderStageMaturityPages = (): { path: string; content: string }[] 
     ) => {
       const nextStage = stageMaps[index + 1];
       const nextLink = nextStage
-        ? `<a href="./${nextStage.path}">Next stage: ${escape(nextStage.stage.title)} →</a>`
+        ? `<a class="btn btn--secondary" href="./${nextStage.path}">Next stage: ${escape(nextStage.stage.title)} →</a>`
         : '';
       const previousStage = stageMaps[index - 1];
       const previousLink = previousStage
-        ? `<a href="./${previousStage.path}">← Previous stage: ${escape(previousStage.stage.title)}</a>`
+        ? `<a class="btn btn--link" href="./${previousStage.path}">← Previous stage: ${escape(previousStage.stage.title)}</a>`
         : '';
       const courseLink = coursePath
         ? `<a href="${coursePath}">${escape(courseLabel ?? 'Open the workshop →')}</a>`

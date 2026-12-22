@@ -16,13 +16,15 @@ const guide = courseNames.guides.metarepo;
 const title = routeLabel({ ...route[index]!, title: guide.title });
 const adjacent = (offset: number, rel: string): string => {
   const step = route[index + offset]!;
-  return `<a rel="${rel}" href="${step.href}">${offset < 0 ? '← ' : ''}${escapeHtml(routeLabel(step, true))}${offset > 0 ? ' →' : ''}</a>`;
+  const kind = offset < 0 ? 'btn--link' : 'btn--secondary';
+  return `<a class="btn ${kind}" rel="${rel}" href="${step.href}">${offset < 0 ? '← ' : ''}${escapeHtml(routeLabel(step, true))}${offset > 0 ? ' →' : ''}</a>`;
 };
-const routeNavigation = `<nav class="meta-route" aria-label="Place in the learning path">${adjacent(-1, 'prev')}<a href="index.html#course-map">Course map</a>${adjacent(1, 'next')}</nav>`;
+const routeNavigation = `<nav class="meta-route" aria-label="Place in the learning path">${adjacent(-1, 'prev')}<a class="btn btn--link" href="index.html#course-map">Course map</a>${adjacent(1, 'next')}</nav>`;
 const icon = (path: string): string =>
   `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${path}</svg>`;
 // The document tools sit beside the route at the end of the guide.
-const pageTools = `<nav class="meta-tools" aria-label="Page actions"><a href="metarepository.md" download aria-label="Download Markdown" title="Download Markdown">${icon('<path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/>')}</a><button type="button" onclick="window.print()" aria-label="Print / PDF" title="Print / PDF">${icon('<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>')}</button></nav>`;
+const pageTools = `<nav class="meta-tools" aria-label="Page actions"><a class="btn btn--secondary btn--s meta-tool" href="metarepository.md" download aria-label="Download Markdown" title="Download Markdown">${icon('<path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/>')}</a><button class="btn btn--secondary btn--s meta-tool" type="button" onclick="window.print()" aria-label="Print / PDF" title="Print / PDF">${icon('<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>')}</button></nav>`;
+const tableScrollLabels = { table: 'Table', scroll: 'horizontal scrolling' };
 
 const printScript = `<script>
     const openedForPrint = new Set();
@@ -39,7 +41,7 @@ const addCopyButtons = (content: string): string =>
     const marker = code.startsWith('<code class="language-markdown"># EXP-001:')
       ? ' data-i18n-pre="template"'
       : '';
-    return `<div class="terminal-copy"><div class="example-toolbar"><button type="button" class="copy-example">Copy</button></div><pre tabindex="0"${marker}>${code}</pre><span class="copy-status" role="status" aria-live="polite"></span></div>`;
+    return `<div class="terminal-copy"><div class="example-toolbar"><button type="button" class="btn btn--link btn--s copy-example">Copy</button></div><pre tabindex="0"${marker}>${code}</pre><span class="copy-status" role="status" aria-live="polite"></span></div>`;
   });
 
 /** The anchor of the title from the time the guide was written in Russian: links to it stay valid. */
@@ -56,7 +58,9 @@ export const renderMetarepositoryGuide = (markdown: string): string => {
       table({ header, rows }) {
         const headings = header.map((cell) => this.parser.parseInline(cell.tokens));
         const labels = header.map((cell) => withoutTags(cell.text).replace(/[*_`]/gu, ''));
-        return `<table class="meta-table"><thead><tr>${headings.map((heading) => `<th scope="col">${heading}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell, index) => `<td data-label="${escapeHtml(labels[index] ?? '')}">${this.parser.parseInline(cell.tokens)}</td>`).join('')}</tr>`).join('')}</tbody></table>\n`;
+        const table = `<table class="meta-table"><thead><tr>${headings.map((heading) => `<th scope="col">${heading}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell, index) => `<td data-label="${escapeHtml(labels[index] ?? '')}">${this.parser.parseInline(cell.tokens)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+        const scrollLabel = `${tableScrollLabels.table}: ${tableScrollLabels.scroll}`;
+        return `<div class="meta-table-wrap"><p class="meta-table-hint" aria-hidden="true"></p><div class="meta-table-scroll" role="region" aria-label="${escapeHtml(scrollLabel)}" tabindex="0">${table}</div></div>\n`;
       },
       link({ href }) {
         const target = Object.values(courseNames.guides).find((item) => item.file === href);
@@ -82,10 +86,14 @@ export const renderMetarepositoryGuide = (markdown: string): string => {
         if (depth === 2) headings.push({ id, html });
         const number = depth === 2 && /^\p{L}+\s+(\d+)\./u.exec(label)?.[1];
         const heading = number ? `<span id="step-${number.padStart(2, '0')}">${html}</span>` : html;
-        return `<h${depth} id="${escapeHtml(id)}">${depth === 1 ? escapeHtml(title) : heading}</h${depth}>\n`;
+        return `<h${depth} id="${escapeHtml(id)}">${depth === 1 ? breakableTitle : heading}</h${depth}>\n`;
       },
     },
   });
+  const breakableTitle = escapeHtml(title).replace(
+    /[\p{L}\p{N}]+(?:\u2011[\p{L}\p{N}]+)+/gu,
+    (word) => `<span class="meta-h1-word">${word.replaceAll('\u2011', '\u2011<wbr>')}</span>`,
+  );
   const content = parser.parse(markdown, { async: false });
   if (titleCount !== 1 || (content.match(/<h1\b/gu) ?? []).length !== 1) {
     throw new Error('Metarepository guide must contain exactly one Markdown H1');
@@ -120,7 +128,7 @@ export const renderMetarepositoryGuide = (markdown: string): string => {
   <a class="skip-link" href="#main-content">Skip to main content</a>
   ${navigation}
   <div class="page-shell">
-  <header class="hero"><div>${h1}${summary}<a class="hero-start" href="#${escapeHtml(start.id)}">Start ↓</a></div><aside class="proof"><span>Observable result</span><strong>${escapeHtml(guide.gain)}</strong></aside></header>
+  <header class="hero"><div>${h1}${summary}<a class="btn btn--primary hero-start" href="#${escapeHtml(start.id)}">Start ↓</a></div><aside class="proof"><span>Observable result</span><strong>${escapeHtml(guide.gain)}</strong></aside></header>
   <main id="main-content" class="meta-shell" tabindex="-1">
     <article id="metarepository-guide" class="meta-content">
 <section class="lesson-goal" aria-label="Preparation video"></section>

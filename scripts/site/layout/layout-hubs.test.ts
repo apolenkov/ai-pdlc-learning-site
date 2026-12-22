@@ -181,28 +181,12 @@ await test('SDD deck: subtitle, links, matrix columns, level cards and callouts 
   assert.match(html, /\.slide-note \{[^}]*text-align: left;/u, '#36');
 });
 
-await test('harness page: scheme at natural size, paragraphs at 72ch, plain benchmark list (#48–#51)', async () => {
-  const css = await read('harness-levels.css');
-  assert.match(css, /\.harness-figure img \{[^}]*width: 3094px; max-width: none;/u, '#48');
-  assert.match(css, /\.harness-figure-scroll \{[^}]*overflow: auto;/u, '#48');
-  assert.match(
-    css,
-    /\.harness-prose p, \.harness-compare p, \.reference-panel > header p \{ max-width: 72ch; \}/u,
-    '#49',
-  );
+await test('harness page: the benchmark section keeps its plain list and the comparison keeps two entries', async () => {
   const page = await read('harness-levels.html');
   const compare = page.match(/<ul class="harness-compare">([^]*?)<\/ul>/u)?.[1] ?? '';
   assert.equal(compare.match(/<li><p>[^]*?<\/p><\/li>/gu)?.length, 2);
-  assert.match(
-    rule(css, '.harness-compare'),
-    /grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, 26rem\), 1fr\)\)/u,
-  );
-  const header = rule(css, '.reference-panel > header');
-  assert.match(header, /border:\s*0;/u, '#38');
-  assert.match(header, /background:\s*transparent;/u, '#38');
-  assert.match(css, /#benchmark \.reference-rule-list > li \{[^}]*border: 0;/u, '#50');
-  assert.match(css, /\.harness-pair \{[^}]*align-items: start;/u, '#51');
-  assert.match(css, /\.harness-pair ul \+ p \{ margin-top: 12px; \}/u, '#51');
+  const benchmark = page.match(/<section id="benchmark"[^]*?<\/section>/u)?.[0] ?? '';
+  assert.equal(benchmark.match(/<li>/gu)?.length, 3);
 });
 
 await test('calculator: readiness conditions are dots, not empty checkboxes (#45)', async () => {

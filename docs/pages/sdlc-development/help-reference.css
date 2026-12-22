@@ -1,170 +1,826 @@
 @layer help {
-:root {
-  --reference-paper: var(--course-page-bg);
-  --reference-raised: var(--course-surface);
-  --reference-ink: var(--course-ink);
-  --reference-muted: var(--course-muted);
-  --reference-line: var(--course-line);
-  --reference-blue: var(--course-blue);
-  --reference-blue-soft: var(--course-blue-soft);
-  --reference-green: var(--course-green);
+  :root {
+    --reference-paper: var(--course-paper-1);
+    --reference-raised: var(--course-paper-0);
+    --reference-ink: var(--course-ink-strong);
+    --reference-muted: var(--course-ink-muted);
+    --reference-line: var(--course-line);
+    --reference-green: var(--course-green);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body.reference-page {
+    min-width: 320px;
+    margin: 0;
+    background: var(--reference-paper);
+    color: var(--reference-ink);
+    font-family: var(--course-font-body);
+    font-size: var(--course-text-body);
+    line-height: 1.625;
+  }
+
+  .reference-page a {
+    color: var(--course-green);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+
+  .reference-page a:hover {
+    color: var(--course-green-deep);
+    text-decoration-thickness: 2px;
+  }
+
+  .reference-page a:focus-visible,
+  .reference-page button:focus-visible,
+  .reference-page summary:focus-visible {
+    outline: 3px solid var(--course-blue);
+    outline-offset: 2px;
+    border-radius: var(--course-radius-xs);
+  }
+
+  .reference-page code {
+    padding: 1px var(--course-space-1);
+    border-radius: var(--course-radius-xs);
+    background: var(--course-paper-0);
+    font-family: var(--course-font-mono);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+    overflow-wrap: anywhere;
+  }
+
+  .reference-shell {
+    box-sizing: border-box;
+    width: min(1376px, calc(100% - (2 * var(--course-page-gutter))));
+    margin-inline: auto;
+    padding-block: var(--site-nav-reserve, 112px) var(--course-space-16);
+  }
+
+  .reference-intro {
+    max-width: none;
+    margin: 0;
+    padding-block: var(--course-space-6) var(--course-space-12);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .reference-kicker {
+    margin: 0 0 var(--course-space-3);
+    color: var(--reference-muted);
+    font-size: var(--course-text-note);
+    font-weight: 600;
+    line-height: 1.5385;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .reference-intro h1 {
+    max-width: 24ch;
+    margin: 0;
+    overflow-wrap: normal;
+    hyphens: manual;
+    font-size: var(--course-text-h1-xs);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .reference-intro > p:not(.reference-kicker) {
+    max-width: var(--course-measure);
+    margin: var(--course-space-4) 0 0;
+    color: var(--reference-muted);
+    font-size: var(--course-text-lead);
+    line-height: 1.5556;
+  }
+
+  .reference-panel,
+  .reference-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--course-space-4);
+    margin: 0;
+    padding-block: var(--course-space-12);
+    border: 0;
+    border-block-start: 1px solid var(--reference-line);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .reference-intro + .reference-panel,
+  .reference-intro + .reference-section {
+    border-block-start: 0;
+  }
+
+  .reference-panel > header,
+  .reference-section__heading {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .reference-panel > header h2,
+  .reference-section__heading h2 {
+    margin: 0;
+    overflow-wrap: normal;
+    hyphens: manual;
+    font-size: var(--course-text-h1-xs);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .reference-panel > header p,
+  .reference-section__heading > p {
+    max-width: var(--course-measure);
+    margin: var(--course-space-2) 0 0;
+    color: var(--reference-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .reference-section__eyebrow {
+    margin: 0 0 var(--course-space-2);
+    color: var(--reference-muted);
+    font-size: var(--course-text-note);
+    font-weight: 600;
+    line-height: 1.5385;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .reference-rule-list {
+    display: grid;
+    gap: var(--course-space-2);
+    margin: 0;
+    padding: 0;
+    padding-inline-start: var(--course-space-6);
+    color: var(--reference-ink);
+    font-size: var(--course-text-body);
+    line-height: 1.625;
+    list-style: disc;
+  }
+
+  .reference-rule-list > li {
+    max-width: var(--course-measure);
+  }
+
+  .reference-rule-list strong {
+    font-weight: 600;
+  }
+
+  .reference-table-wrap {
+    container-type: inline-size;
+    min-width: 0;
+  }
+
+  .reference-table-hint {
+    display: none;
+    margin: var(--course-space-3) 0 var(--course-space-2);
+    color: var(--reference-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .reference-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  .reference-table-scroll:focus-visible {
+    outline: 3px solid var(--course-blue);
+    outline-offset: -3px;
+    border-radius: var(--course-radius-xs);
+  }
+
+  .reference-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    border-spacing: 0;
+    background: transparent;
+    color: var(--reference-ink);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+    text-align: start;
+    table-layout: auto;
+  }
+
+  .reference-table th,
+  .reference-table td {
+    min-width: 0;
+    padding-block: var(--course-space-3);
+    padding-inline: 0 var(--course-space-4);
+    border-block-end: 1px solid var(--reference-line);
+    text-align: start;
+    vertical-align: top;
+    overflow-wrap: break-word;
+  }
+
+  .reference-table thead th {
+    position: static;
+    background: transparent;
+    color: var(--reference-muted);
+    font-size: var(--course-text-note);
+    font-weight: 600;
+    line-height: 1.5385;
+    letter-spacing: 0;
+    text-transform: none;
+    box-shadow: none;
+  }
+
+  .reference-table tbody th {
+    color: var(--reference-ink);
+    font-weight: 600;
+  }
+
+  .reference-table tbody tr:last-child > * {
+    border-block-end: 0;
+  }
+
+  .reference-table-wrap + .reference-rule-list {
+    margin-block-start: var(--course-space-6);
+  }
+
+  @container (width < 760px) {
+    .reference-table-hint {
+      display: block;
+    }
+  }
+
+  .reference-role-index {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--course-space-4);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .reference-role-index a {
+    display: grid;
+    gap: var(--course-space-2);
+    align-content: start;
+    min-width: 0;
+    min-height: 44px;
+    padding-block-start: var(--course-space-4);
+    padding-inline: 0;
+    border: 0;
+    border-block-start: 2px solid var(--reference-green);
+    border-radius: 0;
+    background: none;
+    color: var(--reference-ink);
+    text-decoration: none;
+  }
+
+  .reference-role-index a::before {
+    content: none;
+  }
+
+  .reference-role-index a:hover,
+  .reference-role-index a:focus-visible {
+    color: var(--course-green-deep);
+  }
+
+  .reference-role-index span {
+    font-size: var(--course-text-lead);
+    font-weight: 600;
+    line-height: 1.5556;
+  }
+
+  .reference-role-index small {
+    color: var(--reference-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .reference-role-list,
+  .reference-glossary-list {
+    display: grid;
+    gap: var(--course-space-12);
+    width: 100%;
+    margin-block-start: 32px;
+  }
+
+  .reference-role-group,
+  .reference-glossary-group {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    scroll-margin-top: calc(var(--site-nav-reserve, 112px) + var(--course-space-6));
+  }
+
+  .reference-role-group > header,
+  .reference-glossary-group > header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--course-space-6);
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .reference-role-group > header > div,
+  .reference-glossary-group > header > div {
+    min-width: 0;
+  }
+
+  .reference-role-group > header h3,
+  .reference-glossary-group > header h3 {
+    margin: 0;
+    color: var(--reference-ink);
+    font-size: var(--course-text-h3);
+    font-weight: 700;
+    line-height: 1.2727;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    overflow-wrap: normal;
+    hyphens: manual;
+  }
+
+  .reference-role-group > header p,
+  .reference-glossary-group > header p {
+    margin: var(--course-space-3) 0 0;
+    color: var(--reference-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .reference-role-group > header > span,
+  .reference-glossary-group > header > span {
+    flex: 0 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--reference-muted);
+    font-size: var(--course-text-small);
+    font-weight: 600;
+    line-height: 1.4286;
+  }
+
+  .reference-role-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  .reference-role-card {
+    display: block;
+    min-width: 0;
+    padding-block: var(--course-space-6);
+    border: 0;
+    border-block-start: 1px solid var(--reference-line);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .reference-role-card > header {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .reference-role-card > header h4 {
+    margin: 0;
+    color: var(--reference-ink);
+    font-size: var(--course-text-lead);
+    font-weight: 600;
+    line-height: 1.5556;
+    letter-spacing: 0;
+    overflow-wrap: normal;
+    hyphens: manual;
+  }
+
+  .reference-role-card > header p {
+    max-width: var(--course-measure);
+    margin: var(--course-space-2) 0 0;
+    color: var(--reference-ink);
+    font-size: var(--course-text-body);
+    font-weight: 400;
+    line-height: 1.625;
+  }
+
+  .reference-role-card dl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--course-space-4);
+    margin: var(--course-space-4) 0 0;
+    padding: 0;
+  }
+
+  .reference-role-card dl > div {
+    min-width: 0;
+  }
+
+  .reference-role-card dl > .reference-role-card__evidence {
+    grid-column: 1 / -1;
+  }
+
+  .reference-role-card dt {
+    margin: 0 0 var(--course-space-1);
+    color: var(--reference-muted);
+    font-size: var(--course-text-note);
+    font-weight: 600;
+    line-height: 1.5385;
+  }
+
+  .reference-role-card dd {
+    margin: 0;
+    color: var(--reference-ink);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+    overflow-wrap: break-word;
+  }
+
+  .reference-role-map {
+    margin: var(--course-space-4) 0 0;
+    padding: 0;
+  }
+
+  .reference-role-map > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-block-end: 1px solid var(--reference-line);
+  }
+
+  .reference-role-map > div:last-child {
+    border-block-end: 0;
+  }
+
+  .reference-role-map dt {
+    padding-block: var(--course-space-3);
+    color: var(--reference-ink);
+    font-size: var(--course-text-small);
+    font-weight: 600;
+    line-height: 1.4286;
+  }
+
+  .reference-role-map dd {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding-block: var(--course-space-3);
+  }
+
+  .reference-role-map__slot {
+    flex: 1;
+    min-height: 24px;
+    border-block-end: 1px dashed var(--course-line-control);
+    color: var(--reference-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .reference-team-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--course-space-6);
+    padding: 0;
+    background: transparent;
+  }
+
+  .reference-team-grid > div {
+    min-width: 0;
+    padding: 0;
+    padding-block-start: var(--course-space-4);
+    border: 0;
+    border-block-start: 2px solid var(--reference-green);
+    border-radius: 0;
+    overflow-wrap: break-word;
+  }
+
+  .reference-team-grid h3 {
+    margin: 0;
+    color: var(--reference-ink);
+    font-size: var(--course-text-lead);
+    font-weight: 600;
+    line-height: 1.5556;
+    letter-spacing: 0;
+  }
+
+  .reference-team-grid p {
+    margin: var(--course-space-1) 0 var(--course-space-2);
+    color: var(--reference-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .reference-team-grid ul {
+    display: grid;
+    gap: var(--course-space-1);
+    margin: 0;
+    padding-inline-start: var(--course-space-6);
+    color: var(--reference-ink);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .reference-group-index {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--course-space-4);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .reference-group-index a {
+    display: grid;
+    gap: var(--course-space-1);
+    align-content: start;
+    min-width: 0;
+    min-height: 44px;
+    padding-block-start: var(--course-space-3);
+    padding-inline: 0;
+    border: 0;
+    border-block-start: 2px solid var(--reference-green);
+    border-radius: 0;
+    background: none;
+    color: var(--reference-ink);
+    text-decoration: none;
+  }
+
+  .reference-group-index a:hover,
+  .reference-group-index a:focus-visible {
+    color: var(--course-green-deep);
+  }
+
+  .reference-group-index span {
+    overflow-wrap: break-word;
+    font-size: var(--course-text-small);
+    font-weight: 600;
+    line-height: 1.4286;
+  }
+
+  .reference-group-index small {
+    color: var(--reference-muted);
+    font-size: var(--course-text-note);
+    line-height: 1.5385;
+  }
+
+  .reference-links {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--course-space-2);
+    align-items: start;
+    padding: var(--course-space-4) 0;
+    border: 0;
+    border-block-end: 1px solid var(--reference-line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--reference-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .reference-links > strong {
+    color: var(--reference-muted);
+    font-size: var(--course-text-note);
+    font-weight: 600;
+    line-height: 1.5385;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .reference-links > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--course-space-2) var(--course-space-4);
+  }
+
+  .reference-links a {
+    color: var(--course-green);
+    font-weight: 600;
+    text-underline-offset: 0.22em;
+  }
+
+  .reference-links a:hover {
+    color: var(--course-green-deep);
+  }
+
+  .reference-glossary-group dl {
+    margin: 0;
+  }
+
+  .reference-glossary-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-block-end: 1px solid var(--reference-line);
+    background: transparent;
+  }
+
+  .reference-glossary-row:last-child {
+    border-block-end: 0;
+  }
+
+  .reference-glossary-row dt,
+  .reference-glossary-row dd {
+    min-width: 0;
+    margin: 0;
+    padding-inline: 0;
+    overflow-wrap: break-word;
+  }
+
+  .reference-glossary-row dt {
+    padding-block: var(--course-space-4) var(--course-space-1);
+    color: var(--reference-ink);
+    font-size: var(--course-text-body);
+    font-weight: 600;
+    line-height: 1.625;
+  }
+
+  .reference-glossary-row dd {
+    max-width: var(--course-measure);
+    padding-block: var(--course-space-1) var(--course-space-4);
+    border-inline-start: 0;
+    color: var(--reference-muted);
+    font-size: var(--course-text-body);
+    line-height: 1.625;
+  }
+
+  .reference-glossary-row:hover dt,
+  .reference-glossary-row:hover dd {
+    color: var(--reference-ink);
+  }
+
+  @media (width >= 480px) {
+    .reference-intro h1 {
+      font-size: var(--course-text-h1-s);
+      line-height: 1.2;
+    }
+
+    .reference-role-index,
+    .reference-group-index {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 32px;
+    }
+  }
+
+  @media (width >= 760px) {
+    .reference-panel > header h2,
+    .reference-section__heading h2 {
+      font-size: var(--course-text-h1-s);
+      line-height: 1.2;
+    }
+
+    .reference-role-card dl {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--course-space-6);
+    }
+
+    .reference-team-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 32px;
+    }
+
+    .reference-group-index {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .reference-links {
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: var(--course-space-4);
+    }
+
+    .reference-glossary-row {
+      grid-template-columns: 280px minmax(0, 1fr);
+    }
+
+    .reference-glossary-row dt {
+      padding-block: var(--course-space-4);
+      padding-inline-end: var(--course-space-4);
+    }
+
+    .reference-glossary-row dd {
+      padding-block: var(--course-space-4);
+      border-inline-start: 1px solid var(--reference-line);
+      padding-inline-start: var(--course-space-4);
+    }
+
+    .reference-role-map > div {
+      grid-template-columns: minmax(200px, 34%) minmax(0, 1fr);
+    }
+
+    .reference-role-map dt {
+      padding-inline-end: var(--course-space-4);
+      border-inline-end: 1px solid var(--reference-line);
+    }
+
+    .reference-role-map dd {
+      padding-inline-start: var(--course-space-4);
+    }
+  }
+
+  @media (width >= 1024px) {
+    .reference-intro h1 {
+      max-width: 20ch;
+      font-size: var(--course-text-h1);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    .reference-panel,
+    .reference-section {
+      grid-template-columns: 184px minmax(0, 1fr);
+      column-gap: 32px;
+      row-gap: 0;
+      padding-block: var(--course-space-16);
+    }
+
+    .reference-panel > header,
+    .reference-section > .reference-section__heading {
+      grid-column: 1;
+    }
+
+    .reference-panel > :not(header),
+    .reference-section > :not(.reference-section__heading) {
+      grid-column: 2;
+    }
+  }
+
+  /* The margin column is 184 px here: a long word of a larger heading would cross into the text. */
+  @media (1024px <= width < 1280px) {
+    .reference-panel > header h2,
+    .reference-section__heading h2 {
+      font-size: var(--course-text-h3);
+      line-height: 1.25;
+    }
+  }
+
+  @media (width >= 1280px) {
+    .reference-panel,
+    .reference-section {
+      grid-template-columns: 232px minmax(0, 1fr);
+      column-gap: var(--course-space-12);
+    }
+
+    .reference-role-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--course-space-12);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
 
-* { box-sizing: border-box; }
-body.reference-page { min-width: 320px; margin: 0; background: var(--course-page-bg, var(--course-paper-reference)); color: var(--reference-ink); font-family: var(--course-font-body, Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif); line-height: 1.5; }
-/* EXPORT: self-contained shell — the learning build does not own a site-nav contract. */
-.reference-shell { width: min(var(--site-shell-max, 1408px), calc(100% - (2 * var(--site-page-gutter, 16px)))); margin: 0 auto; padding: var(--site-nav-reserve, 112px) 0 76px; }
-.reference-intro { max-width: 100%; padding: 24px 28px 28px; border: 1px solid var(--reference-line); border-radius: 12px; background: var(--course-white); margin-bottom: 24px; }
-.reference-kicker { margin: 0 0 12px; color: var(--reference-blue); font-size: .75rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
-.reference-intro h1 { max-width: 20ch; margin: 0; overflow-wrap: normal; hyphens: manual; font-size: clamp(2.5rem, 5.2vw, 5rem); line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
-.reference-intro > p:not(.reference-kicker) { max-width: 760px; margin: 18px 0 0; color: var(--reference-muted); font-size: 1.04rem; }
-.reference-section { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-.reference-section__heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 22px; border-bottom: 1px solid var(--reference-line); border-radius: 23px 23px 0 0; background: linear-gradient(120deg, var(--course-paper-tint), var(--course-paper-2)); }
-.reference-section__heading > * { min-width: 0; }
-.reference-section__heading h2 { margin: 0; font-size: 1.25rem; letter-spacing: -.02em; }
-.reference-section__heading > p { max-width: 430px; margin: 0; color: var(--reference-muted); font-size: .82rem; }
-.reference-section__eyebrow { margin: 0 0 4px; color: var(--reference-green); font-size: 0.75rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
-.reference-table-wrap:focus-visible { outline: 3px solid var(--reference-blue); outline-offset: 3px; }
-.reference-table-wrap { overflow: visible; }
-.reference-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; background: transparent; font-size: .86rem; text-align: left; }
-.reference-table th, .reference-table td { font-variant-numeric: tabular-nums; }
-.reference-table th, .reference-table td { min-width: 0; vertical-align: top; padding: 15px 16px; border-bottom: 1px solid var(--reference-line); overflow-wrap: anywhere; }
-.reference-table thead th { position: sticky; z-index: 20; top: var(--site-nav-reserve, 112px); background: var(--course-surface-blue); color: var(--course-reference-slate); box-shadow: 0 1px 0 var(--reference-line), 0 8px 18px color-mix(in srgb, var(--course-ink) 10%, transparent); font-size: 0.75rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; overflow-wrap: normal; word-break: normal; }
-.reference-table tbody th { color: var(--reference-ink); font-weight: 850; }
-.reference-table td { color: var(--reference-muted); }
-#roles-c4 .reference-table td { color: var(--reference-ink); }
-/* C4 has four short rows: a sticky header would hide the first row once the page is scrolled. */
-#roles-c4 .reference-table thead th { position: static; }
-.reference-table tbody tr:last-child > * { border-bottom: 0; }
-.reference-role-row > *, .reference-glossary-row > * { background: var(--course-white); }
-.reference-table tbody tr:hover > * { background: var(--course-green-soft); color: var(--reference-ink); }
-.reference-group-index { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; padding: 14px 22px; border-bottom: 1px solid var(--reference-line); background: var(--course-paper-tint); }
-.reference-group-index a { display: grid; min-width: 0; gap: 5px; align-content: start; padding: 11px 12px; border: 1px solid var(--reference-line); border-radius: 12px; background: var(--reference-raised); color: var(--reference-ink); text-decoration: none; }
-.reference-group-index a:hover, .reference-group-index a:focus-visible { border-color: var(--reference-blue); background: var(--reference-blue-soft); }
-.reference-group-index span { overflow-wrap: anywhere; font-size: .76rem; font-weight: 850; line-height: 1.2; }
-.reference-group-index small { color: var(--reference-muted); font-size: 0.75rem; }
-.reference-links { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 20px; align-items: start; padding: 15px 22px; border-bottom: 1px solid var(--reference-line); background: var(--course-paper-tint); color: var(--reference-muted); font-size: .78rem; }
-.reference-links > strong { color: var(--reference-green); font-size: 0.75rem; letter-spacing: .08em; text-transform: uppercase; }
-.reference-links > div { display: flex; flex-wrap: wrap; gap: 7px 16px; }
-.reference-panel > header a,
-.reference-links a { color: var(--reference-blue); font-weight: 750; text-underline-offset: 3px; }
-.reference-panel > header a:hover,
-.reference-links a:hover { color: var(--reference-green); }
-
-/* Glossary composition mirrors the approved Scales page: a quiet overview,
-   then independent bordered families rather than one continuous table frame. */
-.reference-section--roles .reference-section__heading,
-.reference-section--glossary .reference-section__heading { border: 1px solid var(--reference-line); border-bottom: 0; border-radius: var(--course-radius-lg) var(--course-radius-lg) 0 0; background: var(--course-surface-quiet); }
-.reference-section--glossary .reference-group-index { padding: 0 22px 20px; border: 1px solid var(--reference-line); border-top: 0; border-bottom: 0; background: var(--course-surface-quiet); }
-.reference-section--glossary .reference-group-index a { min-height: 82px; padding: 13px 14px; border-radius: 8px; background: var(--course-white); }
-.reference-section--glossary .reference-group-index span { font-size: .8rem; }
-.reference-section--glossary .reference-links { padding: 15px 22px 18px; border: 1px solid var(--reference-line); border-top: 0; border-radius: 0 0 var(--course-radius-lg) var(--course-radius-lg); background: var(--course-surface-quiet); }
-.reference-glossary-list { display: grid; gap: 28px; width: min(100%, 1000px); margin-top: 30px; }
-.reference-role-group,
-.reference-glossary-group { overflow: hidden; border: 1px solid var(--reference-line); border-radius: var(--course-radius-sm); background: var(--course-white); scroll-margin-top: 104px; }
-.reference-role-group > header,
-.reference-glossary-group > header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 17px 20px; }
-.reference-role-group > header > div,
-.reference-glossary-group > header > div { min-width: 0; }
-.reference-glossary-group > header h3 { margin: 0; color: var(--reference-ink); font-size: 1.08rem; letter-spacing: -.02em; }
-.reference-role-group > header p,
-.reference-glossary-group > header p,
-.reference-panel > header p { margin: 3px 0 0; color: var(--reference-muted); font-size: .8rem; }
-.reference-role-group > header > span,
-.reference-glossary-group > header > span { flex: 0 0 auto; padding: 6px 10px; border: 1px solid color-mix(in srgb, var(--course-reference-border-green) 35%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--course-white) 72%, transparent); color: var(--reference-green); font-size: 0.75rem; font-weight: 850; }
-.reference-glossary-group dl { margin: 0; }
-.reference-glossary-row { display: grid; grid-template-columns: 280px minmax(0, 1fr); border-bottom: 1px solid var(--reference-line); background: var(--course-white); }
-.reference-glossary-row:last-child { border-bottom: 0; }
-.reference-glossary-row dt, .reference-glossary-row dd { min-width: 0; margin: 0; padding: 17px 20px; overflow-wrap: anywhere; }
-.reference-glossary-row dt { color: var(--course-reference-ink); font-size: .9rem; font-weight: 850; }
-.reference-glossary-row dd { border-left: 1px solid var(--reference-line); color: var(--reference-muted); font-size: .88rem; }
-.reference-glossary-row:hover { background: var(--course-paper-tint); }
-.reference-glossary-row:hover dt, .reference-glossary-row:hover dd { color: var(--reference-ink); }
-
-/* Roles use the same approved Scales hierarchy, but the content is shaped as
-   responsibility cards instead of forcing eight fields into narrow columns. */
-.reference-role-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0 22px 22px; border: 1px solid var(--reference-line); border-top: 0; border-radius: 0 0 var(--course-radius-lg) var(--course-radius-lg); background: var(--course-surface-quiet); }
-.reference-role-index a { display: grid; gap: 6px; min-width: 0; min-height: 88px; align-content: center; padding: 15px 16px; border: 1px solid var(--reference-line); border-radius: 8px; background: var(--course-white); color: var(--reference-ink); text-decoration: none; }
-.reference-role-index a::before { width: 34px; height: 3px; border-radius: 999px; background: var(--reference-green); content: ""; }
-.reference-role-index a:nth-child(even)::before { background: var(--reference-blue); }
-.reference-role-index a:hover, .reference-role-index a:focus-visible { border-color: var(--reference-green); background: var(--course-paper-2); }
-.reference-role-index span { font-size: .9rem; font-weight: 850; }
-.reference-role-index small { color: var(--reference-muted); font-size: 0.75rem; }
-.reference-role-list { display: grid; gap: 30px; margin-top: 30px; }
-.reference-role-group > header h3,
-.reference-panel > header h2 { margin: 0; font-size: 1.08rem; letter-spacing: -.02em; }
-.reference-role-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 16px; padding: 16px; background: var(--course-paper-tint); }
-.reference-role-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.reference-role-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--reference-line); border-radius: 8px; background: var(--course-white); }
-.reference-role-card > header { padding: 18px 20px 0; border: 0; border-radius: 0; background: var(--course-white); }
-.reference-role-card > header h4 { margin: 0; color: var(--course-reference-ink); font-size: 1rem; letter-spacing: -.015em; }
-.reference-role-card > header p { margin: 8px 0 0; color: var(--reference-ink); font-size: .86rem; font-weight: 700; line-height: 1.42; }
-.reference-role-card dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 0; padding: 16px 20px; }
-.reference-role-card dl > div { min-width: 0; }
-.reference-role-card dl > .reference-role-card__evidence { grid-column: 1 / -1; }
-.reference-role-card dt { margin: 0 0 5px; color: var(--reference-green); font-size: 13px; font-weight: 600; }
-.reference-role-card dd { margin: 0; color: var(--reference-muted); font-size: .78rem; line-height: 1.42; overflow-wrap: anywhere; }
-.reference-role-card:hover { border-color: var(--course-line-green); box-shadow: var(--course-shadow-card); }
-.reference-role-list .reference-role-row > * { border-right: 0; border-bottom: 0; border-left: 0; border-radius: 0; }
-
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-/* Prose measure: about 70 characters per line. */
-.reference-glossary-row dd { max-width: 72ch; }
-.reference-intro > p:not(.reference-kicker) { max-width: 70ch; }
-
-/* Narrow screens: one column for cards and glossary rows so labels and words stay whole. */
-@media (max-width: 719px) {
-  /* C4: no scrolling and no broken words; every level becomes a card, cells become "label: value" lines (labels come from data-label). */
-  #roles-c4 .reference-table, #roles-c4 .reference-table tbody, #roles-c4 .reference-table tr, #roles-c4 .reference-table th, #roles-c4 .reference-table td { display: block; }
-  #roles-c4 .reference-table thead { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  #roles-c4 .reference-table tbody tr { margin-bottom: 12px; border: 1px solid var(--reference-line); background: var(--course-white); }
-  #roles-c4 .reference-table tbody tr:last-child { margin-bottom: 0; }
-  #roles-c4 .reference-table tbody th { padding: 12px 14px; border-bottom: 1px solid var(--reference-line); background: var(--course-surface-blue); overflow-wrap: normal; word-break: normal; }
-  #roles-c4 .reference-table tbody td { display: grid; grid-template-columns: minmax(6.5rem, 38%) minmax(0, 1fr); gap: 12px; padding: 10px 14px; overflow-wrap: normal; word-break: normal; }
-  #roles-c4 .reference-table tbody tr:last-child > td:last-child, #roles-c4 .reference-table tbody td:last-child { border-bottom: 0; }
-  #roles-c4 .reference-table tbody tr:last-child > *:not(:last-child) { border-bottom: 1px solid var(--reference-line); }
-  #roles-c4 .reference-table tbody td::before { content: attr(data-label); color: var(--course-reference-slate); font-size: 0.75rem; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; }
-  .reference-section__heading { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .reference-group-index { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; }
-  .reference-glossary-row { grid-template-columns: minmax(0, 1fr); }
-  .reference-glossary-row dd { border-top: 1px solid var(--reference-line); border-left: 0; padding-top: 12px; }
-  .reference-glossary-row dt { padding-bottom: 12px; }
-  .reference-role-grid { grid-template-columns: minmax(0, 1fr); padding: 12px; }
-  .reference-role-index { grid-template-columns: minmax(0, 1fr); }
-  .reference-role-card dl { grid-template-columns: minmax(0, 1fr); }
-  .reference-links { grid-template-columns: minmax(0, 1fr); }
-  .reference-links > div { display: grid; gap: 12px; }
-  .reference-panel .reference-team-grid { grid-template-columns: minmax(0, 1fr); padding: 12px; }
-  .reference-role-map > div { grid-template-columns: minmax(0, 1fr); }
-  .reference-role-map dt { border-right: 0; border-bottom: 1px solid var(--reference-line); }
-  .reference-intro h1 { font-size: clamp(2rem, 8.8vw, 2.5rem); }
-}
-
-/* A role is not a person: the product team and the template "role → who holds it" */
-.reference-panel { margin-top: 24px; overflow: hidden; border: 1px solid var(--reference-line); border-radius: var(--course-radius-sm); background: var(--reference-raised); }
-.reference-panel + .reference-section { margin-top: 24px; }
-.reference-panel > header { padding: 17px 20px; }
-.reference-rule-list { display: grid; gap: 12px; margin: 0; padding: 0 20px 17px 40px; list-style: disc; }
-.reference-table-wrap + .reference-rule-list { padding-top: 17px; }
-.reference-rule-list > li { color: var(--reference-ink); font-size: .88rem; line-height: 1.5; }
-.reference-rule-list strong { color: var(--reference-green); }
-.reference-team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 16px; }
-.reference-team-grid > div { min-width: 0; overflow-wrap: anywhere; padding: 16px 18px; border: 1px solid var(--reference-line); border-radius: var(--course-radius-sm); }
-.reference-team-grid h3 { margin: 0; color: var(--reference-blue); font-size: 1rem; letter-spacing: -.015em; }
-.reference-team-grid p { margin: 6px 0 10px; color: var(--reference-muted); font-size: .8rem; }
-.reference-team-grid ul { display: grid; gap: 6px; margin: 0; padding-left: 18px; color: var(--reference-ink); font-size: .86rem; }
-.reference-role-map { margin: 0; padding: 0; }
-.reference-role-map > div { display: grid; grid-template-columns: minmax(200px, 34%) minmax(0, 1fr); border-bottom: 1px solid var(--reference-line); }
-.reference-role-map > div:last-child { border-bottom: 0; }
-.reference-role-map dt { padding: 13px 18px; border-right: 1px solid var(--reference-line); color: var(--reference-ink); font-size: .88rem; font-weight: 800; }
-.reference-role-map dd { display: flex; align-items: center; margin: 0; padding: 13px 18px; }
-.reference-role-map__slot { flex: 1; min-height: 22px; border-bottom: 1px dashed var(--course-line-control); color: var(--reference-muted); font-size: .78rem; }
-}
-
-/* The stacked roles table keeps whole words in every language. */
 @layer overrides {
-@media (max-width: 719px) {
-  #roles-c4 .reference-table tbody :is(th, td) { overflow-wrap: normal; }
-}
+  :root:root body.reference-page .reference-intro h1 {
+    font-size: var(--course-text-h1-xs);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  :root:root body.reference-page :is(.reference-kicker, .reference-section__eyebrow) {
+    margin-bottom: var(--course-space-3);
+  }
+
+  :root:lang(he) body.reference-page :is(h1, h2, h3, h4) {
+    letter-spacing: 0;
+  }
+
+  @media (width >= 480px) {
+    :root:root body.reference-page .reference-intro h1 {
+      font-size: var(--course-text-h1-s);
+      line-height: 1.2;
+    }
+  }
+
+  @media (width >= 760px) {
+    :root:root body.reference-page :is(.reference-panel > header, .reference-section__heading) h2 {
+      font-size: var(--course-text-h1-s);
+      line-height: 1.2;
+    }
+  }
+
+  @media (width >= 1024px) {
+    :root:root body.reference-page .reference-intro h1 {
+      font-size: var(--course-text-h1);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+  }
 }
