@@ -7,7 +7,7 @@
   "Go through the five sections of the training": "יש לבחון את חמשת הסעיפים במפרט.",
   "The sections come from the calculator's training specification.md — it is already in the course step 1 folder. A scenario describes testable behavior, not how the program is built.": "החלקים לקוחים מהמחשבון הלימודי specification.md – הוא כבר נמצא בספר הלימוד 1. התסריט מתאר את ההתנהגות הנבדקת, ולא את תוכנת המחשבון עצמה.",
   "Sections of the training template and their purpose": "חלקי התבנית והמטרה שלהם",
-  "Expand “If you already know”. Step 1 is still required: it is the input for step 1 “Requirements in Git”. New for you:": "פתחו את \"אם אתם כבר יודעים\". שלב 1 עדיין נחוץ: זו נקודת הכניסה לשלב 1, \"דרישות ב-Git\". חדש עבורכם:",
+  "Expand “If you already know this”. Step 1 is still required: it is the input for step 1 “Requirements in Git”. New for you:": "פתחו את \"אם אתם כבר יודעים\". שלב 1 עדיין נחוץ: זו נקודת הכניסה לשלב 1, \"דרישות ב-Git\". חדש עבורכם:",
   "The VS Code editor with specification.md open: the added rule and scenario are marked with change indicators, the file version is not saved yet; the status bar shows the personal branch.": "עורך VS Code עם קובץ specification.md פתוח: הוספת כלל ותסריט מסומנות בתגיות של שינויים, גרסת הקובץ עדיין לא נשמרה; בשורת הסטטוס - ענף פרטי.",
   "Result: 10,000 ₽": "תוצאה: 10 000 ₽",
   "The resolved question is removed; the exercise has no open questions.": "השאלה שנפתרה הוסרה; אין שאלה פתוחה בתרגיל.",

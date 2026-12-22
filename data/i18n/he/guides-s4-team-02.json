@@ -59,7 +59,7 @@
   "The first MR is planning in Store. The second and third are code for the service and task statuses for Store. After both are merged, the fourth MR moves the archive into Store's main.": "הבקשה הראשונה עוסקת בתכנון ב-Store. השנייה והשלישית עוסקות בקוד בשירות ובסטטוסי המשימות ב-Store. לאחר מיזוג שתי התוצאות, הבקשה הרביעית מעבירה את הארכיון אל main Store.",
   "Before this: step 3 “Change with OpenSpec”. Here you will see why step 5 “Product context” is needed, who is responsible for what on the team, how the product repositories are organized, and how to set them up. Next: step 5 “Product context”.": "לפני כן: שלב 3 \"שינוי ב-OpenSpec\". כאן תוכלו לראות למה צריך שלב 5 \"הקשר של המוצר\", מי בצוות אחראי על מה, איך בנויים מאגרי המוצר ואיך להגדיר אותם. בהמשך: שלב 5 \"הקשר של המוצר\".",
   "While requirements sit in documents and emails, people have to retell them and versions get lost. A meta-repository turns each requirement into a single verifiable file with history and ties approval to a version.": "כשהדרישות נמצאות במסמכים ובמיילים, צריך לחזור עליהן, וזה גורם לאובדן גרסאות. מאגר מרכזי מאפשר לבקש באמצעות קובץ אחד עם היסטוריה, והאישור מקושר לגרסה.",
-  "Show all · 24 lines": "הצגת הכל · 26 שורות",
+  "Show all · 24 lines": "הצגת הכל · 24 שורות",
   "Receives:": "מקבל:",
   "The Default.md MR template helps with this.": "עוזר תבנית הבקשה \"Default.md\".",
   "An understanding of the target picture: roles and approval, repository layout, permissions and the MR template. There is nothing to submit.": "הבנת התמונה הממוקדת: תפקידים והסכמה, מבנה המאגרים, הרשאות וטופס בקשה. אין צורך להגיש שום דבר.",

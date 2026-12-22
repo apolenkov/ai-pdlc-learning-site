@@ -38,8 +38,8 @@
   "Document authors and reviewers who are new to Markdown, Git, and GitLab": "לכותבי מסמכים ולבודקים, שמתחילים לעבוד עם Markdown, Git ו-GitLab",
   "For document authors and reviewers who are starting to work with Markdown, Git and GitLab": "לכותבי מסמכים ולבודקים, שמתחילים לעבוד עם Markdown, Git ו-GitLab",
   "Analysis": "ניתוח דרישות",
-  "Requirements": "ניתוח דרישות",
   "Requirements analysis": "ניתוח דרישות",
+  "Analysis of requirements": "ניתוח דרישות",
   "Analyst": "אנליסט",
   "Analysts before hands-on requirements work": "לניתוח לפני תחילת תהליך תיעוד הדרישות",
   "For analysts before they practise writing requirements": "לניתוח לפני תחילת תהליך תיעוד הדרישות",
@@ -163,7 +163,7 @@
   "If it didn't work": "אם לא הצליח",
   "If edits were needed, repeat": "אם יש צורך בשינויים, חזור על",
   "If changes are needed, repeat": "אם יש צורך בשינויים, חזור על",
-  "If you already know": "אם הנושא מוכר לכם",
+  "If you already know this": "אם הנושא מוכר לכם",
   "If this is your first time": "אם זו הפעם הראשונה",
   "More": "עוד"
 }

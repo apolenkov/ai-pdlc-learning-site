@@ -57,7 +57,7 @@ const enhanceStepper = (figure: HTMLElement, panes: HTMLElement[]): void => {
   let index = 0;
   const update = () => {
     show(panes, ordered[index]!.dataset.pane!);
-    count.textContent = `${index + 1} from ${ordered.length}`;
+    count.textContent = `${index + 1} of ${ordered.length}`;
     prev.disabled = index === 0;
     next.disabled = index === ordered.length - 1;
   };

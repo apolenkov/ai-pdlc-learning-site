@@ -118,6 +118,7 @@
   "Testing": "בדיקות",
   "Tech lead": "המוביל הטכני",
   "Only after permission does the developer carry out the plan, check the entire cumulative contract and start the service. Green checks on the initial baseline don't mean the new features are ready.": "רק לאחר ההסמכה, המתכנת מבצע את התוכנית, בודק את החוזה המלא ומפעיל את השירות. בדיקות ירוקות של הבסיס לא אומרות שהפונקציות החדשות כבר מוכנות.",
+  "Requirements": "דרישות",
   "Existing product requirements in Git": "דרישות של המוצר הקיים ב-Git",
   "Requirements reviewed and accepted: product owner approval and comments from an analyst and tech lead": "הדרישות נבדקו ואישרו: אישור של בעל המוצר והערות של אנליסט ומוביל טכני",
   "Three levels": "שלוש דרגות",

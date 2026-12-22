@@ -10,11 +10,11 @@ export const courseStepLabel = (number: string): string => {
 
 export const guideReferences: GuideContent['guideReferences'] = {
   '0': [
-    ['Course Company Resources', '../corporate-resources.html', 'resources'],
+    ['Corporate course resources', '../corporate-resources.html', 'resources'],
     ['Preparation: Markdown, Git, GitLab', 'p2-git.html', 'reference'],
   ],
   '1': [
-    ['Course Company Resources', '../corporate-resources.html', 'resources'],
+    ['Corporate course resources', '../corporate-resources.html', 'resources'],
     [
       'Reference example for step 1 “Requirements in Git” on GitHub',
       'https://github.com/apolenkov/ai-pdlc-learning-site/tree/b8012b57b8c2030addb367a8434d31f4cf731cca',
@@ -22,7 +22,7 @@ export const guideReferences: GuideContent['guideReferences'] = {
     ],
   ],
   '2': [
-    ['Course Company Resources', '../corporate-resources.html', 'resources'],
+    ['Corporate course resources', '../corporate-resources.html', 'resources'],
     [
       'Training sample on GitHub for starting at step 2 “Review and agree”',
       'https://github.com/apolenkov/ai-pdlc-learning-site/tree/1a9e2a6125dc063d8a0a5ab2a33fee29a7c94f07',
@@ -30,7 +30,7 @@ export const guideReferences: GuideContent['guideReferences'] = {
     ],
   ],
   '3': [
-    ['Course Company Resources', '../corporate-resources.html', 'resources'],
+    ['Corporate course resources', '../corporate-resources.html', 'resources'],
     [
       'Training sample on GitHub for starting at step 3 “Change in OpenSpec”',
       'https://github.com/apolenkov/ai-pdlc-learning-site/tree/17d105dc714948f317ef78804df1eec38f3acf8d',
@@ -38,7 +38,7 @@ export const guideReferences: GuideContent['guideReferences'] = {
     ],
   ],
   architecture: [
-    ['Course Company Resources', '../corporate-resources.html', 'resources'],
+    ['Corporate course resources', '../corporate-resources.html', 'resources'],
     [
       'OpenSpec: spec-driven schema and design.md',
       'https://openspec.dev/docs/schemas/spec-driven',
@@ -46,11 +46,11 @@ export const guideReferences: GuideContent['guideReferences'] = {
     ],
   ],
   delivery: [
-    ['Course Company Resources', '../corporate-resources.html#kilo-vscode', 'resources'],
+    ['Corporate course resources', '../corporate-resources.html#kilo-vscode', 'resources'],
     ['Handoff from step 5 “Product context”', 's4-product.html', 'reference'],
   ],
   testing: [
-    ['Course Company Resources', '../corporate-resources.html#tools', 'resources'],
+    ['Corporate course resources', '../corporate-resources.html#tools', 'resources'],
     [
       'Intent “Amount limit from the bank system”',
       'examples/credit-calculator-intents/intent-2-credit-limit.html',
@@ -58,7 +58,7 @@ export const guideReferences: GuideContent['guideReferences'] = {
     ],
   ],
   release: [
-    ['Course Company Resources', '../corporate-resources.html#tools', 'resources'],
+    ['Corporate course resources', '../corporate-resources.html#tools', 'resources'],
     [
       'Intent “Amount limit from the bank system”',
       'examples/credit-calculator-intents/intent-2-credit-limit.html',
@@ -66,7 +66,7 @@ export const guideReferences: GuideContent['guideReferences'] = {
     ],
   ],
   observation: [
-    ['Course Company Resources', '../corporate-resources.html#tools', 'resources'],
+    ['Corporate course resources', '../corporate-resources.html#tools', 'resources'],
     [
       'Intent “Amount limit from the bank system”',
       'examples/credit-calculator-intents/intent-2-credit-limit.html',
@@ -74,19 +74,19 @@ export const guideReferences: GuideContent['guideReferences'] = {
     ],
   ],
   '4-team': [
-    ['Course Company Resources', '../corporate-resources.html#git', 'resources'],
+    ['Corporate course resources', '../corporate-resources.html#git', 'resources'],
     [`step ${courseStepLabel('5')} · practice`, 's4-product.html', 'reference'],
   ],
   '4-new': [
-    ['Course Company Resources', '../corporate-resources.html#kilo-vscode', 'resources'],
+    ['Corporate course resources', '../corporate-resources.html#kilo-vscode', 'resources'],
     [`step ${courseStepLabel('5')} · next request`, 's4-product.html', 'reference'],
   ],
   '4-legacy': [
-    ['Course Company Resources', '../corporate-resources.html#kilo-vscode', 'resources'],
+    ['Corporate course resources', '../corporate-resources.html#kilo-vscode', 'resources'],
     [`step ${courseStepLabel('5')} · next request`, 's4-product.html', 'reference'],
   ],
   sdd: [
-    ['Course Company Resources', '../corporate-resources.html', 'resources'],
+    ['Corporate course resources', '../corporate-resources.html', 'resources'],
     [
       'Presentation “Analysis process, SDD and OpenSpec” (7 slides)',
       '../analytics-process-sdd.html',
@@ -94,7 +94,7 @@ export const guideReferences: GuideContent['guideReferences'] = {
     ],
   ],
   '3-star': [
-    ['Course Company Resources', '../corporate-resources.html#kilo-vscode', 'resources'],
+    ['Corporate course resources', '../corporate-resources.html#kilo-vscode', 'resources'],
     [
       'Training sample meta-repository on GitHub',
       'https://github.com/apolenkov/ai-pdlc-learning-site/tree/587bd5d20f517ca6083f9affc6acf33893796d25',
@@ -102,7 +102,7 @@ export const guideReferences: GuideContent['guideReferences'] = {
     ],
   ],
   '0a': [
-    ['Course Company Resources', '../corporate-resources.html', 'resources'],
+    ['Corporate course resources', '../corporate-resources.html', 'resources'],
     ['To the course home', 'index.html', 'reference'],
   ],
 };

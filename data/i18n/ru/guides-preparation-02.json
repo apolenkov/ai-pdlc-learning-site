@@ -31,7 +31,7 @@
   "Git, a current LTS Node.js, npm, OpenSpec via npm exec, and VS Code with Kilo Code and an approved model are available. The preparation skill installs dependencies after the repository is copied.": "Доступны Git, Node.js (актуальная LTS), npm, OpenSpec через npm exec и VS Code с Kilo Code и утверждённой моделью. Зависимости ставит навык подготовки уже после копирования репозитория.",
   "A full run of the setup skill is allowed inside the training copy of the requirements: it may create a missing local link to the store, and it changes another folder only after the old and new paths are confirmed.": "Разрешён полный запуск навыка подготовки внутри учебной копии требований: он может создать недостающую локальную связь с хранилищем, а чужую папку меняет только после подтверждения старого и нового пути.",
   "Unknown course step:": "Unknown course step:",
-  "Course Company Resources": "Корпоративные ресурсы курса",
+  "Corporate course resources": "Корпоративные ресурсы курса",
   "Preparation: Markdown, Git, GitLab": "Подготовка «Markdown, Git, GitLab»",
   "Reference example for step 1 “Requirements in Git” on GitHub": "Учебный образец шага 1 «Требования в Git» на GitHub",
   "Training sample on GitHub for starting at step 2 “Review and agree”": "Учебный образец на GitHub для старта с шага 2 «Проверяем и согласуем»",

@@ -19,7 +19,7 @@
   "analysis standard).": "בתקן לניתוח דרישות).",
   "status and links": "סטטוס וקישורים",
   "the same Spec in a merge request (Merge Request, MR)": "אותו מפרט בתוך בקשת מיזוג (Merge Request, MR)",
-  "analysis": "של הדרישות",
+  "requirements": "דרישות",
   "clarifying the request and the expected outcome.": "הבהרה של הבקשה והתוצאה הרצויה.",
   "reads files": "קורא קבצים",
   "what is needed and why: Problem, Outcome, Boundaries, Success Measures, and Open Questions; in the course on Intent and planning, this file is called the Intent record.": "מה נדרש ולשם מה: הבעיה, התוצאה, הגבולות, סימני ההצלחה והשאלות הפתוחות. בקורס ״כוונה ותוכנית״ הקובץ נקרא רשומת כוונה.",
@@ -37,7 +37,7 @@
   "✓ Tech Lead": "✓ המוביל הטכני",
   "Meta-repository": "מאגר־על",
   "Review": "ביקורת",
-  "Requirements": "דרישות",
   "Step 3 · Change with OpenSpec": "שלב 3 ״שינוי ב־OpenSpec״",
-  "Next": "הבא"
+  "Next": "הבא",
+  "Analysis of": "ניתוח"
 }

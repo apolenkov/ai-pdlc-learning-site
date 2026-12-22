@@ -32,12 +32,24 @@ await test('labels put together in the browser have a Hebrew text', () => {
     'Step — passed': 'Step — הושלם',
     'Step — you are here': 'Step — אתם כאן',
     'Step — self-check complete': 'Step — הבדיקה העצמית הושלמה',
+    '1 of 5': '1 מתוך 5',
   };
   const lookup = (phrase: string): string | undefined =>
     phrase === 'Change plan' ? phrase : undefined;
   for (const [label, expected] of Object.entries(labels))
     assert.equal(hebrewDynamicText(label, lookup), expected);
   assert.equal(hebrewDynamicText('Start: a title without a translation', lookup), undefined);
+});
+
+await test('a step with two statuses has a Hebrew name and both statuses', () => {
+  assert.equal(
+    hebrew('Preparation 1 · Why we are changing the process — passed — self-check complete'),
+    'הכנה של 1 · מדוע אנחנו משנים את התהליך — הושלם — הבדיקה העצמית הושלמה',
+  );
+  assert.equal(
+    hebrew('Preparation 1 · Why we are changing the process — you are here — self-check complete'),
+    'הכנה של 1 · מדוע אנחנו משנים את התהליך — אתם כאן — הבדיקה העצמית הושלמה',
+  );
 });
 
 await test('the time on a step reads in all three languages', () => {

@@ -22,7 +22,7 @@ export const levelChoices: Record<string, string> = {
   '0a': levelCard(
     'I already know Git and Markdown',
     'Go in order and expand “If this is your first time”.',
-    "Expand “If you already know”. You still need steps 1–7: they build main with intent.md. What's new for you:",
+    "Expand “If you already know this”. You still need steps 1–7: they build main with intent.md. What's new for you:",
     [
       ['step-01', 'intent.md (step 1) →'],
       ['step-06', 'branch for another boundary (step 6, needed for step 7) →'],
@@ -42,7 +42,7 @@ export const levelChoices: Record<string, string> = {
   '1': levelCard(
     'I already know what an Intent and a Spec are',
     'Go in order and expand “If this is your first time”.',
-    'Expand “If you already know”. Step 1 is still required: it is the input for step 1 “Requirements in Git”. New for you:',
+    'Expand “If you already know this”. Step 1 is still required: it is the input for step 1 “Requirements in Git”. New for you:',
     [
       ['step-02', 'Spec template (step 2) →'],
       ['step-03', 'fork and personal branch (step 3) →'],
@@ -53,5 +53,5 @@ export const levelChoices: Record<string, string> = {
 export const renderLevels = (item: LearnerStep, index: number, id: string) => {
   const level = stepLevelsByGuide[id]?.[stepAnchor(item, index)];
   if (!level) return '';
-  return `<details name="level-${index + 1}" class="beginner-extra beginner-extra--secondary step-level step-level--novice"><summary>If this is your first time</summary><div class="beginner-extra__body">${level.novice}</div></details><details name="level-${index + 1}" class="beginner-extra beginner-extra--secondary step-level step-level--known"><summary>If you already know</summary><div class="beginner-extra__body">${level.known}</div></details>${level.reviewer ? `<details name="level-${index + 1}" class="beginner-extra beginner-extra--secondary step-level step-level--reviewer"><summary>If you are reviewing someone else's Intent</summary><div class="beginner-extra__body">${level.reviewer}</div></details>` : ''}`;
+  return `<details name="level-${index + 1}" class="beginner-extra beginner-extra--secondary step-level step-level--novice"><summary>If this is your first time</summary><div class="beginner-extra__body">${level.novice}</div></details><details name="level-${index + 1}" class="beginner-extra beginner-extra--secondary step-level step-level--known"><summary>If you already know this</summary><div class="beginner-extra__body">${level.known}</div></details>${level.reviewer ? `<details name="level-${index + 1}" class="beginner-extra beginner-extra--secondary step-level step-level--reviewer"><summary>If you are reviewing someone else's Intent</summary><div class="beginner-extra__body">${level.reviewer}</div></details>` : ''}`;
 };

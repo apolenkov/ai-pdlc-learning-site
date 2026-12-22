@@ -62,7 +62,7 @@
   "Undo the last entry with a new Commit, without erasing history. In the terminal:": "מבטלים את הרשומה האחרונה באמצעות \"Commit\" חדש, מבלי למחוק את ההיסטוריה. בטרמינל:",
   "Undo an entry with a new entry": "לבטל את השמירה עם השמירה החדשה",
   "Push the branch to GitLab": "לשלוח את הענף ל-GitLab",
-  "Push": "שליחה",
+  "Push": "Push",
   "Push a new change to GitLab, reply to a comment and get the accepted version.": "לשלוח את השינויים החדשים ל-GitLab, להגיב על הערות ולקבל את הגרסה שהתקבלה.",
   "Edit the file and view the difference between versions (diff).": "ערוך את הקובץ ובדוק את ההבדלים בין הגרסאות (diff).",
   "Format Markdown and check its preview.": "צרו את ה-Markdown ובדקו את התצוגה המקדימה שלו.",

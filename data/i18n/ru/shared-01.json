@@ -47,7 +47,7 @@
   "What you check": "Что проверяете вы",
   "What to tell the model": "Что написать модели",
   "If it didn't work": "Если не получилось",
-  "from": "из",
+  "{0} of {1}": "{0} из {1}",
   "The design.md file in the limit-credit-amount change folder: two options, criteria, decision, consequences, and a check; status “proposed” until the architect approves it.": "Файл design.md в папке изменения limit-credit-amount: два варианта, критерии, решение, последствия и проверка; статус «предложено» до утверждения архитектором.",
   "Links to the code and task MRs and a separate archive MR in the main branches of the personal forks, full SHA values, and actual evidence of the checks. The workshop is not part of analysis course acceptance.": "Ссылки на MR кода и задач и отдельный MR архива в main личных форков, полные SHA и фактические доказательства проверок. Практикум не входит в приёмку курса анализа.",
   "File verification.md in the limit-credit-amount change folder: verification plan for clearing results and restoring them, the outcome at the revision, a question for the product owner about the bank system failure, and a description of an intentional error in the code.": "Файл verification.md в папке изменения limit-credit-amount: план проверок очистки результатов и восстановления, итог на ревизии, вопрос владельцу продукта о сбое системы банка и описание намеренной ошибки в коде.",

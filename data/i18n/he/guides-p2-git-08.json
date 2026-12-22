@@ -78,7 +78,7 @@
   "Work only in the с-git practice folder. Set the name and email according to your team's rules; the values here are fictional.": "עבדו רק בתיקיית התרגול ‎с-git. הגדירו שם ודוא״ל לפי כללי הצוות. הערכים כאן בדויים.",
   "Working folder с-git": "תיקיית העבודה с-git",
   "Tell saving a file apart from recording a version in the history.": "להבדיל בין שמירת קובץ לרישום גרסה בהיסטוריה.",
-  "Expand “If you already know”. You still need steps 1–7: they build main with intent.md. What's new for you:": "\"אם כבר יודעים\" – הסבר:\nהשלבים 1–7 עדיין נחוצים: הם משמשים לאיסוף main מ-intent.md. חדש עבורכם:",
+  "Expand “If you already know this”. You still need steps 1–7: they build main with intent.md. What's new for you:": "\"אם כבר יודעים\" – הסבר:\nהשלבים 1–7 עדיין נחוצים: הם משמשים לאיסוף main מ-intent.md. חדש עבורכם:",
   "Result: number !1, branches limit-rows → main and a link to the MR.": "תוצאה: מספר !1, ענפים limit-rows → main וקישור ל-MR.",
   "Result: one tab with two names joined by an arrow; close it with the × button.": "התוצאה: כרטיסייה אחת ובה שני שמות המופרדים בחץ; סוגרים אותה בלחיצה על סמל צלב.",
   "Repository and shared version": "מאגר וגרסה כללית",

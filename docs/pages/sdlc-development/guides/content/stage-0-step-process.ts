@@ -6,7 +6,7 @@ const lifecycleFigure = courseNames.lifecycleStages
     const x = 6 + index * 171;
     const lines = title
       .replace(' and ', '\nand ')
-      .replace('Requirements analysis', 'Requirements\nanalysis')
+      .replace('Requirements analysis', 'Analysis of\nrequirements')
       .split('\n');
     return `<g><rect x="${x}" y="18" width="164" height="96" rx="12" fill="#fffdf8" stroke="#216650"/><text x="${x + 8}" y="52" class="course-figure__title" style="font-size:18px">${lines.map((line, row) => `<tspan x="${x + 8}" dy="${row ? 26 : 0}">${line}</tspan>`).join('')}</text></g>${index < 6 ? `<path d="M${x + 164} 64h7m-3-3 3 3-3 3" stroke="#216650" fill="none"/>` : ''}`;
   })

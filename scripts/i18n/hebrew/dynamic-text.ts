@@ -63,7 +63,12 @@ const PATTERNS: readonly Pattern[] = [
   {
     source: /^(.*) — (passed|you are here|self-check complete)$/u,
     hebrew: ([label = '', status = ''], lookup) =>
-      `${lookup(label) ?? label} — ${STATUSES[status]}`,
+      // The label may end with a status of its own: a passed step with its self-check complete.
+      `${lookup(label) ?? hebrewDynamicText(label, lookup) ?? label} — ${STATUSES[status]}`,
+  },
+  {
+    source: /^(\d+) of (\d+)$/u,
+    hebrew: ([index = '', total = '']) => `${index} מתוך ${total}`,
   },
   {
     source:

@@ -76,5 +76,7 @@
   "The same MR is updated; the new wording is visible in the diff and in the reply to the reviewer.": "הגרסה החדשה של MR שודרגה; ניתן לראות את השינוי ב-diff ובבדיקה של המבצע.",
   "The third commit contains the rules, not secrets or the draft.": "השדה השלישי מכיל את הכללים, ולא את הסודות או את תיק העבודה.",
   "Commit": "Commit",
-  "Next": "הבא"
+  "Next": "הבא",
+  "Push ⟵ true": "שליחה",
+  "Push ⟵ Source Control: Stage (select changes) → Commit": "שליחה"
 }
