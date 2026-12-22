@@ -1,16 +1,10 @@
-import { guideInfo, isGuideId } from './renderer/common.ts';
-import { mountHero } from './renderer/hero.ts';
-import { renderGuideBody } from './renderer/body.ts';
-import { sanitizePublishedGuide, markGuideResourceLinks } from './renderer/resources.ts';
+// Behaviour of a guide page. The build has already put the whole lesson into the HTML
+// (renderer/lesson.ts); this script only makes figures, copy buttons and folds respond.
 import { enhanceFigures } from './renderer/figures.ts';
 import { mountModeSwitches } from './renderer/mode-switch.ts';
 import { mountScreenshotDialog } from './renderer/screenshot-dialog.ts';
-import { addTerminalCopyButtons, mountCopyButtons } from './renderer/copy-buttons.ts';
-import { keepFlagsTogether, tightenCodePunctuation } from './renderer/inline-code.ts';
-import { mountFooter } from './renderer/navigation.ts';
+import { mountCopyButtons } from './renderer/copy-buttons.ts';
 import { hashAnchorId } from './guide-hash.ts';
-
-const publish = (html: string) => sanitizePublishedGuide(markGuideResourceLinks(html));
 
 /** Open every fold around the link target, and the folded preparation card when it is the target. */
 const openFolds = (target: Element): void => {
@@ -23,47 +17,15 @@ const openFolds = (target: Element): void => {
 };
 
 (() => {
-  if (document.body.dataset.stage === 'metarepo') {
-    mountCopyButtons();
-    return;
-  }
-  const content = globalThis.guideContent;
-  const { stages } = content;
-  const body = document.body;
-  const stageId = body.dataset.stage;
-  if (!stageId || !Object.hasOwn(stages, stageId) || !isGuideId(stageId)) return;
-  const id = stageId;
-  const stage = stages[id];
-  const heading = document.querySelector('h1');
-  const summary = document.querySelector('.hero-summary');
-  const proof = document.querySelector('.proof strong');
-  const main = document.getElementById('guide-content');
-  if (!heading || !summary || !proof || !main) return;
-  // The per-stage pages are intentionally compact static shells; keep the
-  // skip destination a programmatic focus target before rendering its cards.
-  main?.setAttribute('tabindex', '-1');
-  mountHero(id, { ...stage, output: guideInfo(id).gain }, heading, summary, proof);
-  const rationaleInHero = ['3-star', '4-team', '4-new', '4-legacy'].includes(id);
-  if (rationaleInHero && stage.rationale) {
-    summary.insertAdjacentHTML(
-      'afterend',
-      publish(`<div id="course-why">${stage.rationale}</div>`),
-    );
-  }
-  const supplement =
-    document.querySelector<HTMLTemplateElement>('#guide-supplement')?.innerHTML ?? '';
-  const guideHtml = renderGuideBody(content, id, supplement, rationaleInHero);
-  main.innerHTML = publish(guideHtml);
-  enhanceFigures(main);
-  mountModeSwitches(main, id);
-  mountScreenshotDialog(main);
-  addTerminalCopyButtons();
-  keepFlagsTogether(main);
-  tightenCodePunctuation(main);
   mountCopyButtons();
-  mountFooter(id, stage);
-  // The course map opens a page straight on a step anchor (#step-05, #step-06): the ids
-  // appear together with the rendered body, so the landing scroll happens here, after render.
+  const stage = document.body.dataset.stage;
+  const main = document.getElementById('guide-content');
+  if (!stage || stage === 'metarepo' || !main) return;
+  enhanceFigures(main);
+  mountModeSwitches(main, stage);
+  mountScreenshotDialog(main);
+  // The course map opens a page straight on a step anchor (#step-05, #step-06): the target may sit
+  // in a closed fold, so the landing scroll happens here, after the folds around it are open.
   const hashId = hashAnchorId(location.hash);
   const target = hashId ? document.getElementById(hashId) : null;
   if (target) openFolds(target);

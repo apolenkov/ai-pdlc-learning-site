@@ -34,7 +34,9 @@ const run = promisify(execFile);
 const assertNoTemps = async (root: string) => {
   const entries = await readdir(root, { recursive: true });
   assert.deepEqual(
-    entries.filter((entry) => /(?:^|[/\\])\.(?:sources|video)-|\.part$/u.test(entry)),
+    entries.filter(
+      (entry) => entry.endsWith('.part') || /(?:^|[/\\])\.(?:sources|video)-/u.test(entry),
+    ),
     [],
   );
 };

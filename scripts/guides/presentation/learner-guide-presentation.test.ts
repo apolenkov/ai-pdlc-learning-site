@@ -1,3 +1,5 @@
+import '../../i18n/edition/russian.ts';
+
 import { renderedStepHtml } from '../learner-guide-test-support.ts';
 import {
   guideInfo,
@@ -6,9 +8,10 @@ import {
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import test from 'node:test';
-import { guideContent, readGuideSource } from '../guide-content.ts';
+import { guideContent } from '../guide-content.ts';
 import {
   loadGuides,
+  readGuideSource,
   renderGuide,
   GUIDE_IDS,
   disclosureText,

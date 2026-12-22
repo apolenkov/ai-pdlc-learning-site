@@ -1,84 +1,84 @@
-# Разбор шести расхождений и предпросмотр baseline-current-state
+# Resolving six discrepancies and previewing baseline-current-state
 
-> Учебный пример, все имена и даты вымышлены.
+> Learning example. All people and dates are fictional.
 
-## Границы срока кредита
+## Loan term limits
 
-**ТЗ:** ФТ-5: целое число от 12 до 240 месяцев
+**Requirements document:** FR-5: a whole number from 12 to 240 months
 
-**Confluence:** Текст: 6–360 (DEMO-1402, запись 20.03.2023); доработка не внедрена
+**Confluence:** Text: 6–360 (DEMO-1402, entry dated 20.03.2023); the enhancement has not been deployed
 
-**Наблюдения:** Принимаются 1 и 361 месяц; дробное значение отклоняется
+**Observations:** 1 and 361 months are accepted; a fractional value is rejected
 
-**Пишем:** Требование «Допустимый срок»: целое число месяцев не меньше 1, верхней границы нет
+**We write:** Requirement “Valid term”: a whole number of months, at least 1, with no upper limit
 
-**Почему:** Правило 1: экран важнее документов. Оба документа обещают ограничение, которого в продукте нет; ограничение срока — отдельное изменение
+**Why:** Rule 1: the screen outranks the documents. Both documents promise a limit that the product does not have; the term limit is a separate change
 
-## Начальные значения
+## Initial values
 
-**ТЗ:** ФТ-2: 1 000 000 ₽, 12%, 36 месяцев
+**Requirements document:** FR-2: 1,000,000 ₽, 12%, 36 months
 
-**Confluence:** История правок 15.03.2022 и текст: 3 000 000 ₽, 16%, 240 месяцев
+**Confluence:** Revision history 15.03.2022 and text: 3,000,000 ₽, 16%, 240 months
 
-**Наблюдения:** 3 000 000 ₽, 16%, 240 месяцев, результат «—»
+**Observations:** 3,000,000 ₽, 16%, 240 months, result “—”
 
-**Пишем:** Требование «Начальные значения»: 3 000 000 ₽, 16% годовых, 240 месяцев, результат «—»
+**We write:** Requirement “Initial values”: 3,000,000 ₽, 16% per annum, 240 months, result “—”
 
-**Почему:** Правило 1: экран и последняя датированная правка совпадают; ТЗ 2021 устарело
+**Why:** Rule 1: the screen and the latest dated edit match; the 2021 requirements document is outdated
 
-## Поведение при ошибке
+## Error behavior
 
-**ТЗ:** ФТ-6: расчёт не выполняется, результат очищается, выводится сообщение
+**Requirements document:** FR-6: no calculation is performed, the result is cleared, a message is shown
 
-**Confluence:** В тексте поведения при ошибке нет; в комментарии 21.09.2023 — вопрос без решения
+**Confluence:** The text does not describe error behavior; the 21.09.2023 comment raises a question with no decision
 
-**Наблюдения:** Появляется сообщение «Проверьте введённые значения» и не говорит, какое поле исправить; прежний результат остаётся на экране
+**Observations:** The message “Check the entered values” appears without saying which field to fix; the previous result stays on screen
 
-**Пишем:** Как есть сейчас: общее сообщение и прежний результат на экране, плюс пометка «известный дефект, исправляет замысел 1»
+**We write:** As is now: a generic message and the previous result on screen, plus the note “known defect, fixed by Intent 1”
 
-**Почему:** Спецификация текущего состояния не выдаёт желаемое за действительное: обещание ТЗ не выполнено, а очищение результата — цель замысла 1, а не факт
+**Why:** The current-state specification does not present the desired as actual: the requirements document's promise is not fulfilled, and clearing the result is the goal of Intent 1, not a fact
 
-## Минимальная сумма
+## Minimum amount
 
-**ТЗ:** ФТ-7: минимальная и максимальная сумма не ограничиваются
+**Requirements document:** FR-7: the minimum and maximum amounts are not restricted
 
-**Confluence:** Текст: сумма не ограничена; комментарий 14.03.2023: «договорились: минимум 10 000 ₽» — в текст не внесён
+**Confluence:** Text: the amount is unlimited; comment of 14.03.2023: “agreed: minimum 10,000 ₽” — not added to the text
 
-**Наблюдения:** Минимум не проверяется: считаются и 500 ₽, и 5 000 000 000 ₽
+**Observations:** The minimum is not checked: both 500 ₽ and 5,000,000,000 ₽ are calculated
 
-**Пишем:** Требование «Сумма без ограничений» — как есть; минимум из комментария в требования не входит
+**We write:** Requirement “Unlimited amount” — as is; the minimum from the comment is not part of the requirements
 
-**Почему:** Правило 3: комментарий — не решение, пока не попал в текст страницы или в продукт. Это вход замысла 2
+**Why:** Rule 3: a comment is not a decision until it makes it into the page text or the product. This is an input for Intent 2
 
-## Поддерживаемые браузеры
+## Supported browsers
 
-**ТЗ:** 6.1: в том числе Internet Explorer 11
+**Requirements document:** 6.1: including Internet Explorer 11
 
-**Confluence:** История правок 14.06.2023: поддержка IE прекращена (доработка DEMO-1421); текст: IE не поддерживается
+**Confluence:** Revision history 14.06.2023: IE support discontinued (enhancement DEMO-1421); text: IE is not supported
 
-**Наблюдения:** Экран о браузерах молчит — проверить нельзя
+**Observations:** The screen says nothing about browsers — cannot be verified
 
-**Пишем:** Требование «Поддерживаемые браузеры»: современные браузеры поддерживаются, поддержка Internet Explorer не заявляется; подтвердить у владельца продукта
+**We write:** Requirement “Supported browsers”: modern browsers are supported, Internet Explorer support is not claimed; confirm with the product owner
 
-**Почему:** Правило 2: экран молчит, поэтому верна последняя датированная запись (14.06.2023), а ТЗ 2021 старше её
+**Why:** Rule 2: the screen says nothing, so the latest dated entry (14.06.2023) is correct, and the 2021 requirements document is older than it
 
-## Назначение калькулятора
+## Calculator purpose
 
-**ТЗ:** Раздел 2: для клиентов сайта банка
+**Requirements document:** Section 2: for customers of the bank's website
 
-**Confluence:** Текст: рабочий инструмент оператора колл-центра; правки об этом в истории нет
+**Confluence:** Text: a working tool for call-center operators; the history has no edit about this
 
-**Наблюдения:** Экран не показывает, кто пользуется калькулятором
+**Observations:** The screen does not show who uses the calculator
 
-**Пишем:** В требования назначение не входит; вопрос — в proposal.md изменения
+**We write:** Purpose is not part of the requirements; the question goes in the change's proposal.md
 
-**Почему:** Правило 4: в истории правок страницы нет записи о смене назначения, поэтому неизвестно, когда и кем решено; последнее изменение страницы не показывает, когда приняли решение. Открытый вопрос владельцу продукта Марине Образцовой, менеджеру проекта
+**Why:** Rule 4: the page's edit history has no entry about the change of purpose, so it is unknown when and by whom it was decided; the page's last edit does not show when the decision was made. Open question for the product owner Marina Obraztsova, project manager
 
-Предпросмотр после архива: ниже требования по компонентам. Эти файлы вручную не создают; модель оформляет их как ADDED в первом изменении.
+Preview after archiving: requirements by component are below. These files are not created by hand; the model writes them as ADDED in the first change.
 
-## Предпросмотр после архива на этапе разработки
+## Preview after archiving at the development stage
 
-Это результат будущего архива, а сейчас требования находятся в изменении `baseline-current-state`. Внизу отдельно показан открытый вопрос из `proposal.md`.
+This is the result of a future archive; for now, the requirements are in the change `baseline-current-state`. Shown separately at the bottom: the open question from `proposal.md`.
 
 ```markdown
 # Предпросмотр: главная спецификация после архива изменения `baseline-current-state`

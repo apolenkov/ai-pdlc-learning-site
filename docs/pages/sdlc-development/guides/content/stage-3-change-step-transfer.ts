@@ -1,50 +1,50 @@
 import type { LearnerStep } from '../../../../../scripts/learner-guide-types.ts';
 
 const traceActions = [
-  'Для каждого действия выберите UI или терминал, второй способ не повторяйте. В VS Code: создайте папку <code>docs/course</code>, если её нет.<br>В терминале:<pre><code>mkdir -p docs/course</code></pre>Папка существует; её прежнее содержимое сохранено.',
-  'В VS Code: создайте <code>docs/course/requirements-traceability.md</code> или откройте существующий файл без перезаписи.<br>В терминале:<pre><code>touch docs/course/requirements-traceability.md</code></pre>Новый файл пуст; существующий текст сохранён. Заполните его по своему режиму входа в редакторе.',
+  "For each action, choose UI or terminal, and don't repeat the action the other way. In VS Code: create the folder <code>docs/course</code>, if it does not exist.<br>In the terminal:<pre><code>mkdir -p docs/course</code></pre>The folder exists; its previous contents are preserved.",
+  'In VS Code: create <code>docs/course/requirements-traceability.md</code> or open the existing file without overwriting it.<br>In the terminal:<pre><code>touch docs/course/requirements-traceability.md</code></pre>The new file is empty; the existing text is preserved. Fill it in according to your entry mode in the editor.',
 ];
 const validation =
-  '<pre><code>openspec validate add-reset-and-years-term --strict</code></pre>Ожидается <code>Change &#39;add-reset-and-years-term&#39; is valid</code>. Если проверка не прошла, исправьте ошибки и повторите команду.';
+  '<pre><code>openspec validate add-reset-and-years-term --strict</code></pre>Expected <code>Change &#39;add-reset-and-years-term&#39; is valid</code>. If the check fails, fix the errors and run the command again.';
 const validateAction =
-  'Выполните строгую проверку формы во встроенном терминале. В терминале:' + validation;
+  'Run a strict format check in the integrated terminal. In the terminal:' + validation;
 const inspectActions = [
-  'В VS Code: проверьте список Source Control, включая новые файлы OpenSpec и таблицу связей.<br>В терминале:<pre><code>git status --short</code></pre>Новые файлы видны как <code>??</code>; откройте каждый в редакторе и прочитайте.',
-  'В VS Code: прочитайте разницу изменённых отслеживаемых файлов в Source Control.<br>В терминале:<pre><code>git diff</code></pre>Видны только незаписанные правки отслеживаемых файлов, не содержимое новых файлов. Проверьте ссылки и полный состав по списку Source Control.',
+  'In VS Code: check the Source Control list, including the new OpenSpec files and the traceability table.<br>In the terminal:<pre><code>git status --short</code></pre>New files appear as <code>??</code>; open each one in the editor and read it.',
+  'In VS Code: read the diff of modified tracked files in Source Control.<br>In the terminal:<pre><code>git diff</code></pre>Only uncommitted changes to tracked files are visible, not the contents of new files. Check the links and the full file set against the Source Control list.',
 ];
 const removeAction =
-  'Только маршрут А и только после подтверждения таблицы 8/8. В VS Code: удалите <code>specification.md</code> в проводнике и выберите его удаление через Stage Changes.<br>В терминале:<pre><code>git rm specification.md</code></pre>Удаление подготовлено к Commit; исходная версия остаётся в принятой ветке шага 2 и истории Git.';
+  'Route A only, and only after the table is confirmed 8/8. In VS Code: delete <code>specification.md</code> in the Explorer and select its deletion via Stage Changes.<br>In the terminal:<pre><code>git rm specification.md</code></pre>The deletion is prepared for Commit; the original version remains in the accepted step 2 branch and in Git history.';
 
 const transferChecks = [
   validateAction,
   ...inspectActions,
   removeAction,
-  'После удаления файла повторите проверку перед коммитом. В терминале:' + validation,
+  'After deleting the file, repeat the check before committing. In the terminal:' + validation,
 ];
 
 export const steps: LearnerStep[] = [
   {
-    title: 'Проверьте перенос и\u00a0удалите specification.md',
+    title: 'Verify the migration and delete specification.md',
     entryMode: {
-      a: 'А — со своим результатом шага\u00a02',
-      b: 'Б — отдельный старт с учебного образца',
+      a: 'A — with your own step 2 result',
+      b: 'B — a separate start from the training sample',
     },
-    variantB: `<h4>Вариант Б — учебный образец</h4><p>Выберите UI или терминал для каждого действия.</p><ol>${traceActions.map((action) => `<li>${action}</li>`).join('')}<li>В VS Code: в таблице сопоставьте подтверждённые в main требования и сценарии с доказательствами, а с активным изменением — только будущий сброс формы, срок в годах и незавершённые задачи реализации. Строки переноса 8/8 не создавайте. Таблица отражает фактический образец.</li><li>В VS Code: обновите README ссылкой на openspec/changes/add-reset-and-years-term. Ссылка ведёт к активному изменению.</li><li>${validateAction}</li>${inspectActions.map((action) => `<li>${action}</li>`).join('')}</ol><p>specification.md не удаляйте: такого рабочего источника в образце нет. Переходите к разнице выбранных правок.</p>`,
+    variantB: `<h4>Option B: course sample</h4><p>Choose UI or terminal for each action.</p><ol>${traceActions.map((action) => `<li>${action}</li>`).join('')}<li>In VS Code: in the table, map the requirements and scenarios confirmed in main to their evidence. Map only the future form reset, the term in years and the incomplete implementation tasks to the active change. Do not create 8/8 transfer rows. The table reflects the actual sample.</li><li>In VS Code: update README with a link to openspec/changes/add-reset-and-years-term. The link points to the active change.</li><li>${validateAction}</li>${inspectActions.map((action) => `<li>${action}</li>`).join('')}</ol><p>Do not delete specification.md: the sample has no such working source. Go to the diff of the selected edits.</p>`,
     actions: [
       ...traceActions,
-      `Заполните таблицу 8/8 в <code>docs/course/requirements-traceability.md</code>: каждый сценарий шага 2 курса → требование/сценарий активного изменения → незавершённая задача → будущая проверка. Запишите репозиторий, запрос на слияние шага 2 курса и\u00a0принятую ветку. Пример заголовка таблицы: <code>| Сценарий шага 2 | Требование и сценарий изменения | Задача tasks.md | Будущая проверка |</code>. Сохраните заполненную таблицу в редакторе.`,
-      'Обновите <code>README.md</code>: замените ссылку на specification.md ссылкой на openspec/changes/add-reset-and-years-term — README читают человек и проверка курса: по нему видно, где сейчас лежат требования. Сохраняйте остальные правила. Если есть <code>ai/request.md</code>, замените ссылку на старый файл ссылкой на актуальное изменение и\u00a0сохраните тот же запрет; отсутствующий файл не создавайте. Обновлённые ссылки видны в редакторе.',
+      `Fill in the 8/8 table in <code>docs/course/requirements-traceability.md</code>: each course step 2 scenario → requirement/scenario of the active change → incomplete task → future check. Record the repository, the course step 2 merge request and the accepted branch. Example table header: <code>| Сценарий шага 2 | Требование и сценарий изменения | Задача tasks.md | Будущая проверка |</code>. Save the completed table in the editor.`,
+      'Update <code>README.md</code>: replace the link to specification.md with a link to openspec/changes/add-reset-and-years-term — README is read by both people and the course check: it shows where the requirements currently live. Keep the other rules. If there is <code>ai/request.md</code>, replace the link to the old file with a link to the current change and keep the same restriction; do not create the missing file. The updated links are visible in the editor.',
       ...transferChecks,
     ],
-    why: 'Таблица переноса связывает каждый сценарий с\u00a0новым требованием, задачей и\u00a0будущей проверкой.',
-    gitNote: 'Для правки таблицы и ссылок в редакторе команда Git не нужна.',
-    result: `spec.md активного изменения в OpenSpec — единственная редактируемая спецификация требований; все ссылки и\u00a0правила ведут к\u00a0активному изменению, состав сопоставлен с\u00a0исходными сценариями по таблице связей.`,
+    why: 'The migration table links each scenario to a new requirement, task and future check.',
+    gitNote: "You don't need a Git command to edit the table and links in the editor.",
+    result: `The spec.md of the active OpenSpec change is the only editable requirements specification. All links and rules point to the active change, and its contents are mapped to the original scenarios in the traceability table.`,
     links: [],
     trouble:
-      'Если хотя бы один сценарий не сопоставлен, ссылка всё ещё ведёт к\u00a0старой спецификации или проверка формы падает, не удаляйте файл. Если уже удалили, восстановите его из принятой ветки шага 2 курса и\u00a0завершите сверку.',
-    advanced: `<p>Откройте терминал в корне той же копии на ветке <code>course/your_login/stage-3-reset-years</code>. Это альтернатива, не повторяйте уже сделанное в UI. Заполнение таблицы и обновление ссылок остаются в редакторе.</p><ol>${[...traceActions, ...transferChecks].map((action) => `<li>${action}</li>`).join('')}<li>В VS Code: проверьте пробелы в разнице файлов Source Control.<br>В терминале:<pre><code>git diff --check</code></pre>Пустой вывод — замечаний нет. Новые файлы и подготовленное удаление отдельно проверяются на следующем шаге перед Commit.</li></ol>`,
+      'If at least one scenario is unmapped, a link still points to the old spec, or the format check fails, do not delete the file. If you have already deleted it, restore it from the accepted course step 2 branch and complete the reconciliation.',
+    advanced: `<p>Open a terminal at the root of the same copy on branch <code>course/your_login/stage-3-reset-years</code>. This is an alternative; do not repeat what you have already done in the UI. Filling in the table and updating the links stay in the editor.</p><ol>${[...traceActions, ...transferChecks].map((action) => `<li>${action}</li>`).join('')}<li>In VS Code: check the whitespace in the Source Control file diff.<br>In the terminal:<pre><code>git diff --check</code></pre>Empty output means no issues. New files and the staged deletion are checked separately in the next step before Commit.</li></ol>`,
     example: {
-      label: 'Маршрут А · так Git показывает подготовленное удаление',
+      label: 'Route A · how Git shows a staged deletion',
       content: 'D  specification.md',
     },
     screenshots: [
@@ -62,13 +62,13 @@ export const steps: LearnerStep[] = [
         ],
         width: 2880,
         height: 1800,
-        alt: 'В\u00a0редакторе VS Code открыт docs/course/requirements-traceability.md с\u00a0таблицей связей восьми сценариев шага 2 курса; в\u00a0Source Control удаление specification.md помещено в\u00a0выбранные к\u00a0сохранению правки, остальные файлы OpenSpec ещё ожидают выбора.',
+        alt: 'The VS Code editor has docs/course/requirements-traceability.md open, showing the traceability table for the eight scenarios from course step 2. In Source Control, the deletion of specification.md is staged, and the other OpenSpec files have not been selected yet.',
         caption:
-          'Сопоставление перед удалением: requirements-traceability.md связывает восемь сценариев шага 2 курса с\u00a0активным изменением. Проверка формы выполнена успешно; удаление specification.md уже выбрано к\u00a0сохранению.',
+          'Mapping before deletion: requirements-traceability.md links the eight course step 2 scenarios to the active change. The structure check passed; the deletion of specification.md is already selected for saving.',
       },
     ],
     figure: {
-      html: '<figure class="course-figure course-figure--wide course-figure--process"><div class="course-figure__viewport" role="group" tabindex="0" aria-label="Схема с\u00a0горизонтальной прокруткой при узком окне"><svg viewBox="0 0 1200 202" role="img" aria-labelledby="r3-transfer-t r3-transfer-d"><title id="r3-transfer-t">Удаление исходника после проверки переноса</title><desc id="r3-transfer-d">Аналитик сопоставляет восемь сценариев, проверяет форму и\u00a0ссылки и\u00a0только затем удаляет specification.md; история шага 2 сохраняет исходник.</desc><defs><marker id="r3-transfer-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#216650"/></marker></defs><g><rect x="24" y="24" width="336" height="158" rx="12" fill="#fffdf8" stroke="#c6c9be" stroke-width="1.5"/><text class="course-figure__title" x="44" y="56">Сопоставьте 8/8</text><text class="course-figure__small" x="44" y="86">docs/course/</text><text class="course-figure__small" x="44" y="110">requirements-traceability.md</text><text class="course-figure__small" x="44" y="134">Сценарий → требование → задача</text><text class="course-figure__small" x="44" y="158">→ будущая проверка.</text></g><path d="M360 115H432" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#r3-transfer-arrow)"/><g><rect x="432" y="24" width="336" height="158" rx="12" fill="#fffdf8" stroke="#c6c9be" stroke-width="1.5"/><text class="course-figure__title" x="452" y="56">Проверьте спецификацию</text><text class="course-figure__small" x="452" y="86">OpenSpec проверяет форму документов</text><text class="course-figure__small" x="452" y="110">Человек — смысл переноса</text><text class="course-figure__small" x="452" y="134">README и\u00a0AGENTS → шаг 3</text><text class="course-figure__small" x="452" y="158">ai/request.md — только если был.</text></g><path d="M768 115H840" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#r3-transfer-arrow)"/><g><rect x="840" y="24" width="336" height="158" rx="12" fill="#e3f0ea" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="860" y="56">Удалите исходник</text><text class="course-figure__small" x="860" y="86">Только после сверки 8/8.</text><text class="course-figure__small" x="860" y="110">specification.md — удаление.</text><text class="course-figure__small" x="860" y="134">Версия шага 2 остаётся в\u00a0истории Git.</text><text class="course-figure__small" x="860" y="158">Удаление выбрано к\u00a0сохранению.</text></g></svg></div><figcaption>Удаление исходника выполняется только после подтверждённой таблицы связей; версия остаётся в\u00a0истории Git.</figcaption></figure>',
+      html: '<figure class="course-figure course-figure--wide course-figure--process"><div class="course-figure__viewport" role="group" tabindex="0" aria-label="The diagram scrolls horizontally in a narrow window"><svg viewBox="0 0 1200 202" role="img" aria-labelledby="r3-transfer-t r3-transfer-d"><title id="r3-transfer-t">Deleting the source after the migration check</title><desc id="r3-transfer-d">The analyst maps the eight scenarios, checks the format and links, and only then deletes specification.md. The step 2 history keeps the original.</desc><defs><marker id="r3-transfer-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#216650"/></marker></defs><g><rect x="24" y="24" width="336" height="158" rx="12" fill="#fffdf8" stroke="#c6c9be" stroke-width="1.5"/><text class="course-figure__title" x="44" y="56">Map 8/8</text><text class="course-figure__small" x="44" y="86">docs/course/</text><text class="course-figure__small" x="44" y="110">requirements-traceability.md</text><text class="course-figure__small" x="44" y="134">Scenario → requirement → task</text><text class="course-figure__small" x="44" y="158">→ a future check.</text></g><path d="M360 115H432" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#r3-transfer-arrow)"/><g><rect x="432" y="24" width="336" height="158" rx="12" fill="#fffdf8" stroke="#c6c9be" stroke-width="1.5"/><text class="course-figure__title" x="452" y="56">Check the specification</text><text class="course-figure__small" x="452" y="86">OpenSpec checks the document format</text><text class="course-figure__small" x="452" y="110">Human — meaning of the migration</text><text class="course-figure__small" x="452" y="134">README and AGENTS → step 3</text><text class="course-figure__small" x="452" y="158">ai/request.md — only if it existed.</text></g><path d="M768 115H840" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#r3-transfer-arrow)"/><g><rect x="840" y="24" width="336" height="158" rx="12" fill="#e3f0ea" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="860" y="56">Delete the source</text><text class="course-figure__small" x="860" y="86">Only after the 8/8 reconciliation.</text><text class="course-figure__small" x="860" y="110">specification.md — deletion.</text><text class="course-figure__small" x="860" y="134">The step 2 version stays in Git history.</text><text class="course-figure__small" x="860" y="158">The deletion is selected for saving.</text></g></svg></div><figcaption>The source is deleted only after the links table is confirmed; the version remains in Git history.</figcaption></figure>',
     },
     nextUse: { href: '#step-07' },
   },

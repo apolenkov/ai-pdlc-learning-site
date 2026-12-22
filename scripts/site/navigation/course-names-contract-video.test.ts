@@ -1,3 +1,5 @@
+import '../../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
@@ -147,7 +149,7 @@ await test('the page footer names the code of the next page like the one of the 
   const names = await readCourseNames();
   for (const [id, stage] of Object.entries(guideContent.stages)) {
     const footer: GuideFooter = { nextHref: '', nextText: '', extraLinks: [] };
-    await renderGuide(id, undefined, undefined, footer);
+    await renderGuide(id, undefined, footer);
     if (stage.next) {
       assert.ok(
         codeOf(names, stage.next),
@@ -181,7 +183,7 @@ await test('the page footer names the code of the next page like the one of the 
 await test('the stage with branches offers every branch forward, in the strip and in the footer', async () => {
   const names = await readCourseNames();
   const footer: GuideFooter = { nextHref: '', nextText: '', extraLinks: [] };
-  await renderGuide('3-star', undefined, undefined, footer);
+  await renderGuide('3-star', undefined, footer);
   const strip = renderStrip(STEPS, routeState(STEPS, '3-star', new Set()), '3-star');
   assert.deepEqual(
     names.branches.map((branch) => [branch.code, branch.label]),

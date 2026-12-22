@@ -4,7 +4,7 @@
     "code": "П1",
     "number": "",
     "group": "prep",
-    "title": "Зачем меняем процесс",
+    "title": "Why we are changing the process",
     "href": "p1-zachem.html",
     "seconds": 406.9,
     "branchOf": null
@@ -24,7 +24,7 @@
     "code": "П3",
     "number": "",
     "group": "prep",
-    "title": "SDD и OpenSpec",
+    "title": "SDD and OpenSpec",
     "href": "p3-sdd.html",
     "seconds": 237.5,
     "branchOf": null
@@ -34,7 +34,7 @@
     "code": "П4",
     "number": "",
     "group": "prep",
-    "title": "Мета‑репозиторий",
+    "title": "Product metarepository",
     "href": "p4-metarepository.html",
     "seconds": 225,
     "branchOf": null
@@ -44,7 +44,7 @@
     "code": "С1",
     "number": "1",
     "group": "practice",
-    "title": "Требования в Git",
+    "title": "Requirements in Git",
     "href": "s1-git.html",
     "seconds": 283.5,
     "branchOf": null
@@ -54,7 +54,7 @@
     "code": "С2",
     "number": "2",
     "group": "practice",
-    "title": "Проверяем и согласуем",
+    "title": "Review and agree on requirements",
     "href": "s2-review.html",
     "seconds": 284.5,
     "branchOf": null
@@ -64,7 +64,7 @@
     "code": "С3",
     "number": "3",
     "group": "practice",
-    "title": "Изменение в OpenSpec",
+    "title": "Change with OpenSpec",
     "href": "s3-openspec.html",
     "seconds": 306.4,
     "branchOf": null
@@ -74,7 +74,7 @@
     "code": "С4-команда",
     "number": "4",
     "group": "practice",
-    "title": "Команда продукта",
+    "title": "Product team",
     "href": "s4-team.html",
     "seconds": 273.2,
     "branchOf": null
@@ -84,7 +84,7 @@
     "code": "С5",
     "number": "5",
     "group": "practice",
-    "title": "Контекст продукта",
+    "title": "Product context",
     "href": "s4-product.html",
     "seconds": 304.7,
     "branchOf": null
@@ -92,9 +92,9 @@
   {
     "id": "4-new",
     "code": "С4а",
-    "number": "6а",
+    "number": "6a",
     "group": "practice",
-    "title": "Начинаем требования для нового продукта",
+    "title": "Starting requirements for a new product",
     "href": "s4a-new.html",
     "seconds": 270.3,
     "branchOf": "6"
@@ -102,9 +102,9 @@
   {
     "id": "4-legacy",
     "code": "С4б",
-    "number": "6б",
+    "number": "6b",
     "group": "practice",
-    "title": "Описываем действующий продукт",
+    "title": "Documenting an existing product",
     "href": "s4b-legacy.html",
     "seconds": 299.7,
     "branchOf": "6"
@@ -114,7 +114,7 @@
     "code": "А1",
     "number": "",
     "group": "after",
-    "title": "Архитектура и дизайн",
+    "title": "Architecture and design",
     "href": "a1-architecture.html",
     "seconds": null,
     "branchOf": null
@@ -124,7 +124,7 @@
     "code": "Д1",
     "number": "7",
     "group": "after",
-    "title": "Практикум разработки",
+    "title": "Development workshop",
     "href": "d1-delivery.html",
     "seconds": 290.3,
     "branchOf": null
@@ -134,7 +134,7 @@
     "code": "Т1",
     "number": "",
     "group": "check",
-    "title": "Тестирование и доказательства",
+    "title": "Testing and evidence",
     "href": "t1-testing.html",
     "seconds": null,
     "branchOf": null
@@ -144,7 +144,7 @@
     "code": "В1",
     "number": "",
     "group": "check",
-    "title": "Решение о выпуске",
+    "title": "Release decision",
     "href": "r1-release.html",
     "seconds": null,
     "branchOf": null
@@ -154,7 +154,7 @@
     "code": "Н1",
     "number": "",
     "group": "check",
-    "title": "Наблюдение за результатом",
+    "title": "Observing the outcome",
     "href": "o1-observation.html",
     "seconds": null,
     "branchOf": null
@@ -164,7 +164,7 @@
     "code": "И1",
     "number": "1",
     "group": "practice",
-    "title": "Проблема и эффект",
+    "title": "Problem and outcome",
     "href": "i1-effect.html",
     "seconds": 193.7,
     "branchOf": null,
@@ -175,7 +175,7 @@
     "code": "И2",
     "number": "2",
     "group": "practice",
-    "title": "Границы и вопросы",
+    "title": "Boundaries and questions",
     "href": "i2-bounds.html",
     "seconds": 181,
     "branchOf": null,
@@ -186,7 +186,7 @@
     "code": "И3",
     "number": "3",
     "group": "practice",
-    "title": "План изменений",
+    "title": "Change plan",
     "href": "i3-plan.html",
     "seconds": 200.6,
     "branchOf": null,
@@ -197,7 +197,7 @@
     "code": "И4",
     "number": "4",
     "group": "practice",
-    "title": "Проверка и одобрение",
+    "title": "Review and approval",
     "href": "i4-accept.html",
     "seconds": 192.3,
     "branchOf": null,

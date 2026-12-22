@@ -99,8 +99,8 @@ pre.example-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line
   .step-reference--narrow figcaption{margin:0;padding:9px 12px 9px 0;align-self:start}
 }
 
-/* Хвост шага: одна строка тихих раскрывающихся ссылок без рамок и цветов (владелица, A).
-   В закрытом виде все плашки стоят в строку, открытая занимает всю ширину. */
+/* The tail of a step: one line of quiet disclosure links without frames or colors.
+   Closed, all of them stand in one line; an open one takes the full width. */
 .step-tail{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:8px}
 .step-tail>details{border:none;background:transparent;padding:0;margin:0;min-width:0}
 .step-tail>details>summary{display:flex;align-items:center;gap:4px;padding:2px 0;border:none;background:transparent;color:var(--blue);font-size:.88rem;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px}

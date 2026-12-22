@@ -1,5 +1,7 @@
 // The guide index owns the comparison copy. Keep the headings, links and
 // both descriptions from each authored row when laying them out as a single table.
+import { withoutComments } from '../../lib/html-text.ts';
+
 export function renderComparisonTable(html: string): string {
   const div = /<!--[\s\S]*?-->|<div\s+((?:[^>"']|"[^"]*"|'[^']*')*)>/giu;
   const attribute = /([^\s=/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s]+)))?/gu;
@@ -24,7 +26,7 @@ export function renderComparisonTable(html: string): string {
   const last = rows.at(-1);
   if (!first || !last) throw new Error('Incomplete comparison row in guides/index.html');
 
-  const headings = ['Тема', first.cells[2], first.cells[4]].map(
+  const headings = ['Topic', first.cells[2], first.cells[4]].map(
     (text) => `<th scope="col">${text}</th>`,
   );
   const body = rows.map(({ start, cells, id }, index, parsedRows) => {
@@ -34,11 +36,7 @@ export function renderComparisonTable(html: string): string {
     const previous = parsedRows[index - 1];
     if (
       previous &&
-      (previous.end > start ||
-        html
-          .slice(previous.end, start)
-          .replace(/<!--[\s\S]*?-->/gu, '')
-          .trim())
+      (previous.end > start || withoutComments(html.slice(previous.end, start)).trim())
     )
       throw new Error('Unexpected content between comparison rows');
     return `<tr${id ? ' ' + id : ''}><th scope="row">${topic}</th><td>${left}</td><td>${right}</td></tr>`;

@@ -2,150 +2,148 @@ import type { ReferenceGlossaryGroup } from '../types.ts';
 
 export const requirementsProcess: ReferenceGlossaryGroup = {
   key: 'requirements-process',
-  label: 'Процесс и требования',
-  description: 'Артефакты, роли и проверяемый путь изменения.',
+  label: 'Process and requirements',
+  description: 'Artifacts, roles, and a verifiable change process.',
   entries: [
     {
-      term: 'User Story',
+      term: 'User story',
       definition:
-        'Краткое описание потребности пользователя и ожидаемой ценности, обычно с критериями приёмки.',
+        'A brief description of a user need and its expected value, usually with acceptance criteria.',
     },
     {
-      term: 'Дизайн решения',
+      term: 'Solution design',
       definition:
-        'Этап PDLC, на котором определяются архитектура, данные, интеграции, интерфейсы и нефункциональные требования будущего решения.',
+        "The PDLC stage where the future solution's architecture, data, integrations, interfaces, and non-functional requirements are defined.",
     },
     {
       term: 'MVP',
       definition:
-        'Минимальная рабочая версия: только тот набор элементов, который нужен для первого практического использования и проверки подхода.',
+        'Minimum viable product: only the elements needed for an initial practical use and to test the approach.',
     },
     {
       term: 'RACI',
       definition:
-        'Матрица ответственности: кто выполняет работу, кто отвечает за результат, кого консультируют и кого информируют.',
+        'A responsibility matrix showing who does the work, who is accountable for the result, who is consulted, and who is informed.',
     },
     {
-      term: 'ПДн',
+      term: 'Personal data',
       definition:
-        'Персональные данные, обработка и передача которых ограничиваются требованиями законодательства и внутренних политик.',
+        'Personal data whose processing and transfer are restricted by legal requirements and internal policies.',
     },
     {
       term: 'Jira',
-      definition: 'Система управления задачами.',
+      definition: 'A work and issue tracking system.',
     },
     {
       term: 'Git',
-      definition:
-        'Система управления версиями, которая хранит историю изменений и позволяет выполнять проверку.',
+      definition: 'A version control system that stores change history and supports review.',
     },
     {
       term: 'OpenSpec',
       definition:
-        'Подход и инструментарий для ведения спецификаций рядом с разработкой и управления изменениями через Git.',
+        'An approach and toolset for keeping specifications alongside development and managing changes through Git.',
     },
     {
       term: 'ADR',
       definition:
-        'Architecture Decision Record — короткая запись об архитектурном решении, его причинах и последствиях.',
+        'Architecture Decision Record: a concise record of an architectural decision, its rationale, and its consequences.',
     },
     {
-      term: 'Метарепозиторий',
+      term: 'Meta-repository',
       definition:
-        'Репозиторий с контекстом продукта и ссылками на репозитории кода. В общем случае требования лежат в отдельном store; в курсе метарепозиторий сам служит store.',
+        'A repository with product context and links to code repositories. Requirements usually live in a separate store. In this course, the metarepository itself serves as the store.',
     },
     {
       term: 'Store',
       definition:
-        'Git-репозиторий (хранилище OpenSpec) с общими спецификациями и изменениями для нескольких репозиториев кода. Обычно отдельный (<продукт>-specs); в курсе — метарепозиторий продукта. В OpenSpec — бета.',
+        'An OpenSpec Git repository that holds specifications and changes shared by multiple code repositories. Usually separate (for example, <product>-specs); in this course, the product metarepository serves as the store. OpenSpec support is in beta.',
     },
     {
       term: 'Spec-driven development',
       definition:
-        'Разработка, в которой согласованная спецификация служит основной точкой управления изменениями.',
+        'Development in which an agreed specification is the primary point of control for changes.',
     },
     {
       term: 'API',
       definition:
-        'Программный интерфейс, через который системы и инструменты обмениваются данными и выполняют разрешённые действия.',
+        'An interface through which systems and tools exchange data and perform authorized actions.',
     },
     {
       term: 'CI/CD',
-      definition: 'Автоматизированный контур сборки, проверок и доставки изменений.',
+      definition: 'An automated pipeline for building, checking, and delivering changes.',
     },
     {
       term: 'Checklist',
-      definition:
-        'Короткий перечень обязательных пунктов, которые нужно проверить перед переходом дальше.',
+      definition: 'A short list of required items to check before proceeding.',
     },
     {
-      term: 'Перекрёстная проверка',
+      term: 'Cross review',
       definition:
-        'Проверка результата другим специалистом того же профиля, например аналитиком другого продукта или команды.',
+        'A review by another specialist with the same role, such as an analyst from another product or team.',
     },
     {
-      term: 'Сравнение версий',
-      definition: 'Наглядное сравнение двух версий документа, спецификации или кода.',
+      term: 'Version comparison',
+      definition:
+        'A side-by-side or otherwise clear comparison of two document, specification, or code versions.',
     },
     {
       term: 'Lead time',
-      definition:
-        'Полное время прохождения работы от появления потребности до готового результата.',
+      definition: 'The total time from a need arising to the completed outcome.',
     },
     {
       term: 'Cycle time',
-      definition: 'Время активной работы над задачей от начала выполнения до завершения.',
+      definition: 'The time spent actively working on a task, from start to completion.',
     },
     {
       term: 'Rework',
       definition:
-        'Повторная работа из-за пропущенных требований, ошибок, изменений или недостаточного качества результата.',
+        'Work that must be repeated because of missed requirements, errors, changes, or inadequate quality.',
     },
     {
-      term: 'Трассируемость',
+      term: 'Traceability',
       definition:
-        'Возможность пройти по связям от потребности и требования до задачи, кода, теста и приёмки.',
+        'The ability to follow links from a need and requirement through a task, code, test, and acceptance.',
     },
     {
-      term: 'Запрос на слияние (Merge Request, MR)',
+      term: 'Merge request (MR)',
       definition:
-        'Предложение влить правки из одной ветки в другую (в GitHub — Pull Request). В запросе люди проверяют разницу, оставляют замечания и комментарии; запрос с требованиями одобряет владелец продукта; запрос с кодом принимает техлид после ревью.',
+        'A proposal to merge changes from one branch into another (called a pull request in GitHub). Reviewers inspect the diff and leave comments. The product owner approves a requirements request; the tech lead accepts a code request after review.',
     },
     {
       term: 'Fork',
       definition:
-        'Личная копия репозитория на сервере GitLab; нужна, когда проект работает через Fork.',
+        'A personal copy of a repository on GitLab, used for projects that use the Fork workflow.',
     },
     {
       term: 'Intent (intent.md)',
       definition:
-        'Запись намерения: один короткий документ на один запрос. Лежит в Git рядом с кодом; в нём проблема словами пользователя, эффект с числом и сроком проверки, границы.',
+        "An Intent record: one short document for one request, kept in Git alongside the code. It captures the problem in the user's words, a measurable impact with a review date, and the scope.",
     },
     {
       term: 'PDLC',
       definition:
-        'Жизненный цикл продукта от замысла до наблюдения. Этап «Намерение и план» — первый: принятая запись намерения с ревизией становится входом этапа «Анализ требований».',
+        'The product development life cycle, from intent through monitoring. Intent and planning is the first stage. Its accepted, versioned Intent record becomes the input to requirements analysis.',
     },
     {
-      term: 'Продукт',
+      term: 'Product',
       definition:
-        'Бизнес-объект: пользователи, задачи и границы. Включает компоненты и не равен ни одному репозиторию.',
+        'A business entity defined by its users, tasks, and boundaries. It includes components and is not the same as any one repository.',
     },
     {
-      term: 'Ревизия',
-      definition: 'Хеш коммита или тег.',
+      term: 'Revision',
+      definition: 'A commit hash or tag.',
     },
     {
       term: 'SHA',
-      definition: 'Полный хеш коммита.',
+      definition: 'The full hash of a commit.',
     },
     {
       term: 'change-N',
-      definition: 'Идентификатор строки плана изменений в intent.md.',
+      definition: 'An identifier for an item in the change plan in intent.md.',
     },
     {
       term: 'design.md',
-      definition: 'Описание устройства решения; пишет архитектор.',
+      definition: 'A description of the solution design, authored by the architect.',
     },
   ],
 };

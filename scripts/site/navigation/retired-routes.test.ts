@@ -7,6 +7,7 @@ import test from 'node:test';
 import { buildLearningSite } from '../build/build-learning-pages.ts';
 import { pageOutputPaths, retiredPageRedirects } from '../build/pages-route-manifest.ts';
 import { walk } from '../../gates/site-requests.ts';
+import { elementBodies } from '../../lib/html-text.ts';
 import { SITE_FILE_LIST } from '../build/site-file-list.ts';
 
 await test('retired public addresses redirect to the correct locale home and keep fragments', async (t) => {
@@ -39,7 +40,7 @@ await test('retired public addresses redirect to the correct locale home and kee
       if (!refreshTarget) throw new Error(`${variant.path}: missing meta refresh target`);
       assert.equal(new URL(refreshTarget, pageUrl).pathname, variant.target);
 
-      const script = /<script>([\s\S]*?)<\/script>/u.exec(stub)?.[1] ?? '';
+      const script = elementBodies(stub, 'script')[0] ?? '';
       const scriptTarget =
         /new URL\("([^"]+)"/u.exec(script)?.[1] ??
         /location\.replace\("([^"]+)"/u.exec(script)?.[1];

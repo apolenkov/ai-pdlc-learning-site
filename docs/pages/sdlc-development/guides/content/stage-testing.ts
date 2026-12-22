@@ -3,116 +3,116 @@ import type { LearnerGuide } from '../../../../../scripts/learner-guide-types.ts
 
 const verificationExample = `# Verification: limit-credit-amount
 
-Проверяемая часть: границы суммы кредита.
-Вопрос примера: какие проверки доказывают границы суммы 10 000 и 100 000 000 ₽ включительно?
-Требование: openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md.
-Ревизия и прогон учебные, вымышлены; SHA полный, 40 знаков.
-Ревизия: 4f2c9a1b0e5d4c3a2f1e0d9c8b7a6f5e4d3c2b1a.
+Checked part: amount boundaries for the loan.
+Example question: which checks prove the amount boundaries of 10 000 and 100 000 000 ₽ inclusive?
+Requirement: openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md.
+The revision and the run are educational and invented; the SHA is full, 40 characters.
+Revision: 4f2c9a1b0e5d4c3a2f1e0d9c8b7a6f5e4d3c2b1a.
 
-## Проверки
+## Checks
 
-| Требование | Условие | Данные | Ожидаемый результат | Где проверяется | Итог на ревизии |
+| Requirement | Condition | Data | Expected result | Where checked | Outcome at the revision |
 | --- | --- | --- | --- | --- | --- |
-| Диапазон суммы | Нижняя граница включена | 10 000 ₽; 0%; 1 месяц | Платёж 10 000 ₽, ошибки нет | автотест | проходит, 4f2c9a1b0e5d4c3a2f1e0d9c8b7a6f5e4d3c2b1a |
-| Диапазон суммы | Верхняя граница включена | 100 000 000 ₽; 0%; 1 месяц | Платёж 100 000 000 ₽, ошибки нет | автотест | проходит, 4f2c9a1b0e5d4c3a2f1e0d9c8b7a6f5e4d3c2b1a |
-| Диапазон суммы | Неверный ввод: ниже минимума | 9 999 ₽; 0%; 12 месяцев | Ошибка и «—» вместо каждого результата | автотест | проходит, 4f2c9a1b0e5d4c3a2f1e0d9c8b7a6f5e4d3c2b1a |
-| Диапазон суммы | Неверный ввод: выше максимума | 100 000 001 ₽; 0%; 12 месяцев | Ошибка и «—» вместо каждого результата | вручную, npm run dev | проходит, 4f2c9a1b0e5d4c3a2f1e0d9c8b7a6f5e4d3c2b1a |
-| Диапазон суммы | Сбой системы банка | система банка недоступна | Требованиями не задано: вопрос владельцу продукта; проверку не выполняем | — (после ответа владельца продукта) | открытый вопрос |
+| Amount range | Lower boundary included | 10 000 ₽; 0%; 1 month | Payment 10 000 ₽, no error | automated test | passes, 4f2c9a1b0e5d4c3a2f1e0d9c8b7a6f5e4d3c2b1a |
+| Amount range | Upper boundary included | 100 000 000 ₽; 0%; 1 month | Payment 100 000 000 ₽, no error | automated test | passes, 4f2c9a1b0e5d4c3a2f1e0d9c8b7a6f5e4d3c2b1a |
+| Amount range | Invalid input: below minimum | 9 999 ₽; 0%; 12 months | Error and “—” instead of every result | automated test | passes, 4f2c9a1b0e5d4c3a2f1e0d9c8b7a6f5e4d3c2b1a |
+| Amount range | Invalid input: above maximum | 100 000 001 ₽; 0%; 12 months | Error and “—” instead of every result | manually, npm run dev | passes, 4f2c9a1b0e5d4c3a2f1e0d9c8b7a6f5e4d3c2b1a |
+| Amount range | Bank system failure | bank system unavailable | Not specified by the requirements: a question for the product owner; we do not run the check | — (after the product owner answers) | open question |
 
-## Намеренная ошибка в коде
+## Intentional code error
 
-Одной правкой внести намеренную ошибку в код: ослабить нижнюю границу, и 10 000 ₽ начинает отклоняться. Автотест на 10 000 ₽ падает. Отменить ошибочную правку — тест снова проходит.
+With one edit, introduce an intentional error in the code: weaken the lower boundary, and 10 000 ₽ starts being rejected. The automated test for 10 000 ₽ fails. Revert the erroneous edit — the test passes again.
 
-## Повторная проверка
+## Recheck
 
-Пересмотреть, если: изменится ревизия кода или принятое требование, а также когда владелец продукта ответит про сбой системы банка.`;
+Revisit if: the code revision or the accepted requirement changes, or when the product owner answers about the bank system failure.`;
 
 const verificationTemplate = `# Verification: limit-credit-amount
 
-Проверяемая часть: <очистка результатов при ошибке после успеха и восстановление после исправления>.
-Вопрос задания: что происходит с результатами при ошибке после успеха и после исправления?
-Требование: openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md.
-Ревизия: <полный SHA из git rev-parse HEAD>.
+Checked part: <clearing results on an error after a successful calculation and restoring them after correction>.
+Task question: what happens to the results on an error after success and after correction?
+Requirement: openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md.
+Revision: <full SHA from git rev-parse HEAD>.
 
-## Проверки
+## Checks
 
-| Требование | Условие | Данные | Ожидаемый результат | Где проверяется | Итог на ревизии |
+| Requirement | Condition | Data | Expected result | Where checked | Outcome at the revision |
 | --- | --- | --- | --- | --- | --- |
-| <название требования> | <условие> | <данные> | <ожидаемый результат из требования> | автотест или вручную, npm run dev | <итог на ревизии> |
-| <название требования> | <условие: неверный ввод> | <данные> | <ожидаемый результат из требования> | <где проверяется> | <итог на ревизии> |
-| <название требования> | <условие: сбой системы банка> | <данные> | <ожидаемый результат из требования или вопрос владельцу продукта> | <где проверяется> | <итог на ревизии> |
+| <requirement name> | <condition> | <data> | <expected result from the requirement> | automated test or manually, npm run dev | <outcome at the revision> |
+| <requirement name> | <condition: invalid input> | <data> | <expected result from the requirement> | <where checked> | <outcome at the revision> |
+| <requirement name> | <condition: bank system failure> | <data> | <expected result from the requirement or a question for the product owner> | <where checked> | <outcome at the revision> |
 
-## Намеренная ошибка в коде
+## Intentional code error
 
-Одной временной правкой внести намеренную ошибку в код: <какое поведение сломано>. Запустить npm run check: тест падает. Отменить ошибочную правку — тест снова проходит. Если тест не упал, автотеста на это поведение нет: записать это и проверить вручную.
+With one temporary edit, introduce an intentional error in the code: <what behavior is broken>. Run npm run check: the test fails. Revert the erroneous edit — the test passes again. If the test does not fail, there is no automated test for this behavior: record that and check manually.
 
-## Повторная проверка
+## Recheck
 
-Пересмотреть, если: изменится ревизия кода или принятое требование, а также когда владелец продукта ответит про сбой системы банка.`;
+Revisit if: the code revision or the accepted requirement changes, or when the product owner answers about the bank system failure.`;
 
 export const stage: LearnerGuide = {
   title: courseNames.guides.testing.title,
   summary:
-    'Вы составите план проверок limit-credit-amount в verification.md по принятым требованиям и покажете, что доказывает результат на ревизии.',
+    'You will build a verification plan for limit-credit-amount in verification.md from the accepted requirements and show what the result proves at the revision.',
   output:
-    'Файл openspec/changes/limit-credit-amount/verification.md: проверки очистки результатов при ошибке после успеха и восстановления, итог на ревизии; сбой системы банка — вопрос владельцу продукта; намеренная ошибка в коде описана.',
+    'File openspec/changes/limit-credit-amount/verification.md: checks for clearing results on an error after success and restoring them, and the outcome at the revision; the bank system failure is a question for the product owner; the intentional code error is described.',
   check: [
-    'В verification.md у каждой проверки есть требование, условие, данные, ожидаемый результат, место проверки и итог на ревизии?',
-    'Ожидаемый результат взят из требования, а не из ответа модели или кода, и для выполняемых проверок указано, где проверяется — автотест или вручную?',
-    'Проверены ли успешный расчёт, очистка всех результатов при неверном вводе после успеха, восстановление после исправления, а сбой системы банка записан отдельно?',
-    'Для сбоя внешней системы поведение не выдумано, а записано как вопрос владельцу продукта?',
-    'Описана ли намеренная ошибка в коде: одной правкой сломать код, увидеть падение теста и отменить ошибочную правку, а если тест не упал — записать, что автотеста нет, и проверить вручную?',
+    'Does every check in verification.md have a requirement, condition, data, expected result, where it is checked, and an outcome at the revision?',
+    'Is the expected result taken from the requirement, not from a model answer or code, and for the checks that are performed, is it stated where they run — automated test or manually?',
+    'Are a successful calculation, clearing all results on an invalid input after success, and restoration after correction checked, while the bank system failure is recorded separately?',
+    'For an external system failure, is the behavior not invented but recorded as a question for the product owner?',
+    'Is the intentional code error described: break the code with one edit, see the test fail, and revert the erroneous edit; and if the test did not fail, record that there is no automated test and check manually?',
   ],
   checkAnswer:
-    '<p><strong>Разобранный ответ.</strong> В задании проверяют очистку результатов при ошибке и восстановление после исправления. Успешный расчёт 10 001 ₽, 0%, 2 месяца даёт платёж 5 001 ₽, общую сумму 10 001 ₽ и переплату 0 ₽. Неверный ввод 9 999 ₽ даёт ошибку и «—» вместо всех результатов; после исправления на 10 001 ₽ расчёт возвращается. Итог привязан к ревизии из <code>git rev-parse HEAD</code>. Сбой системы банка — вопрос владельцу продукта. Для намеренной ошибки в коде ослабьте очистку одного результата одной правкой, увидьте падение <code>npm run check</code> и отмените ошибочную правку; если тест не упал, запишите, что автотеста нет, и проверьте вручную.</p>',
+    '<p><strong>Worked answer.</strong> In the task we check clearing results on an error and restoring them after correction. A successful calculation 10 001 ₽, 0%, 2 months gives a payment of 5 001 ₽, a total of 10 001 ₽, and an overpayment of 0 ₽. An invalid input 9 999 ₽ gives an error and “—” instead of every result; after correcting to 10 001 ₽ the calculation returns. The outcome is tied to the revision from <code>git rev-parse HEAD</code>. The bank system failure is a question for the product owner. For an intentional error in the code, weaken the clearing of one result with one edit and see <code>npm run check</code> and revert the erroneous edit; if the test did not fail, record that there is no automated test and check manually.</p>',
   next: null,
   tools: ['VS Code', 'Git', 'Node.js 26 LTS', 'OpenSpec CLI', 'Markdown'],
   roles: [
-    'Инженер качества (QA) подтверждает достаточность проверок и итог; аналитик — принятые требования; разработчик выполняет проверки и сохраняет вывод.',
-    'Модель (ИИ) по запросу готовит только черновик таблицы по вашим фактам и шаблону; без вашей команды файлы не меняет.',
+    'The quality engineer (QA) confirms that the checks are sufficient and the outcome; the analyst confirms the accepted requirements; the developer runs the checks and saves the output.',
+    'The model (AI), on request, prepares only a draft table from your facts and the template; it does not change files without your command.',
   ],
   corporate:
-    'Храните verification.md в папке изменения OpenSpec рядом с требованиями: validate принимает файл.',
+    'Keep verification.md in the OpenSpec change folder next to the requirements: validate accepts the file.',
   workaround:
-    'Если кода или требований нет, заполните шаблон по фактам и отметьте непроверенные строки и вопросы.',
+    'If the code or requirements are unavailable, fill in the template from the facts and mark unverified rows and questions.',
   steps: [
     {
-      title: 'План проверок в verification.md',
+      title: 'Verification plan in verification.md',
       links: [
         [
-          'ISTQB: анализ граничных значений (Syllabus)',
+          'ISTQB: boundary value analysis (Syllabus)',
           'https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf',
         ],
-        ['Node.js: средство тестов node:test', 'https://nodejs.org/api/test.html'],
+        ['Node.js: the node:test runner', 'https://nodejs.org/api/test.html'],
       ],
       actions: [
-        'Откройте принятое изменение: <code>openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md</code> и <code>tasks.md</code>. Возьмите часть об очистке результатов при ошибке после успеха и восстановлении после исправления. Требования — в <a href="examples/credit-calculator-intents/intent-2-credit-limit.html">замысле «Лимит суммы из системы банка»</a> (<a href="examples/credit-calculator-intents/intent-2-credit-limit.md" download>Скачать .md</a>).',
-        'Решите сами, что доказывает результат. Вопрос задания: что происходит с результатами при ошибке после успеха и после исправления? Схема и пример — о другой части изменения; их строки не переносите. Откройте свой <code>verification.md</code> в папке изменения: уже написанное сохраните, недостающее дополните по шаблону. Если файла нет, создайте его из шаблона. Остальные файлы и код пока не меняйте.',
-        'Заполните строки по требованию: ожидаемый результат берите из требования, а не из ответа модели или кода; укажите условие, данные, где проверяется (автотест или вручную) и итог на ревизии. Сбой внешней системы не выдумывайте: без требования о поведении запишите вопрос владельцу продукта.',
-        'Проверьте на ревизии кода. В VS Code откройте папку кода и терминал. В терминале:<pre><code>git rev-parse HEAD</code></pre>Полный SHA запишите в <code>verification.md</code>. Запустите автотесты:<pre><code>npm run check</code></pre>В столбец итога в <code>verification.md</code> запишите итоговую строку прогона, а не весь вывод. После:<pre><code>npm run dev</code></pre>проверьте сценарий в браузере вручную.',
-        'Проверьте намеренную ошибку в коде: одной временной правкой сломайте в коде очистку одного результата, например переплаты. Запустите:<pre><code>npm run check</code></pre>Если тест упал, отмените ошибочную правку — тест снова проходит. Если тест не упал, автотеста на это поведение нет: проверьте вручную в браузере. Запишите результат в разделе «Намеренная ошибка в коде». Проверьте изменение с файлом в OpenSpec:<pre><code>npm exec openspec -- validate limit-credit-amount --strict --store sdd-credit-calculator-product-meta</code></pre>Ожидается <code>Change &#39;limit-credit-amount&#39; is valid</code>; команда проверяет форму, а не смысл доказательств.',
+        'Open the accepted change: <code>openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md</code> and <code>tasks.md</code>. Take the part about clearing results on an error after success and restoring them after correction. Requirements are in <a href="examples/credit-calculator-intents/intent-2-credit-limit.html">intent “Amount limit from the bank system”</a> (<a href="examples/credit-calculator-intents/intent-2-credit-limit.md" download>Download .md</a>).',
+        'Decide yourself what the result proves. Task question: what happens to the results on an error after success and after correction? The diagram and example cover another part of the change; do not copy their rows into your file. Open your <code>verification.md</code> in the change folder: keep what is already written and add the missing rows from the template. If the file does not exist, create it from the template. Do not change other files or the code yet.',
+        'Fill in the rows from the requirement: take the expected result from the requirement, not from a model answer or code; state the condition, data, where it is checked (automated test or manually) and the outcome at the revision. Do not invent behavior for an external system failure: if the requirements do not specify it, record a question for the product owner.',
+        'Check at the code revision. In VS Code open the code folder and terminal. In the terminal:<pre><code>git rev-parse HEAD</code></pre>Write the full SHA in <code>verification.md</code>. Run the automated tests:<pre><code>npm run check</code></pre>In the outcome column in <code>verification.md</code> write the summary line of the test run, not the whole output. Then:<pre><code>npm run dev</code></pre>check the scenario in the browser manually.',
+        'Check an intentional error in the code: with one temporary edit break the clearing of one result in the code, for example the overpayment. Run:<pre><code>npm run check</code></pre>If the test fails, revert the erroneous edit — the test passes again. If the test does not fail, there is no automated test for this behavior: check manually in the browser. Record the result in the “Intentional code error” section. Check the change with the file in OpenSpec:<pre><code>npm exec openspec -- validate limit-credit-amount --strict --store sdd-credit-calculator-product-meta</code></pre>Expected <code>Change &#39;limit-credit-amount&#39; is valid</code>; the command checks form, not the meaning of the evidence.',
       ],
       example: {
-        label: 'Пример · verification.md для границ суммы (учебный)',
+        label: 'Example · verification.md for amount boundaries (learning)',
         i18nPre: 'template',
         content: verificationExample,
       },
       examples: [
         {
-          label: 'Шаблон · verification.md (дополните свой файл)',
+          label: 'Template · verification.md (complete your file)',
           i18nPre: 'template',
           content: verificationTemplate,
         },
       ],
       result:
-        'В <code>openspec/changes/limit-credit-amount/verification.md</code> записан план проверок очистки результатов и восстановления и итог на ревизии; сбой системы банка — вопрос владельцу продукта; намеренная ошибка в коде описана и выполнена.',
+        'In <code>openspec/changes/limit-credit-amount/verification.md</code> the verification plan for clearing results and restoring them is recorded, together with the outcome at the revision; the bank system failure is a question for the product owner; the intentional code error is described and performed.',
       trouble:
-        'Если ожидаемого результата нет в требовании, это вопрос владельцу продукта. Неподтверждённую проверку не считайте прошедшей; после правки кода повторите её.',
+        'If the expected result is not in the requirement, it is a question for the product owner. Do not mark an unconfirmed check as passed; repeat it after a code change.',
       advanced: null,
       figure: {
-        html: '<figure class="course-figure course-figure--wide"><div class="course-figure__viewport" role="group" tabindex="0" aria-label="Схема с прокруткой при узком окне"><svg viewBox="0 0 1320 200" role="img" aria-labelledby="test-fig-t test-fig-d"><title id="test-fig-t">Пример: от требования к итогу на ревизии</title><desc id="test-fig-d">Пример плана проверок: из принятого требования берут условие и данные, ожидаемый результат, место проверки — автотест или вручную — и итог на конкретной ревизии. Сбой внешней системы остаётся вопросом владельцу продукта.</desc><defs><marker id="test-fig-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#216650"/></marker></defs><g><rect x="6" y="24" width="236" height="152" rx="12" fill="#fffdf8" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="32" y="50">Требование</text><text class="course-figure__small" x="32" y="82">spec.md</text><text class="course-figure__small" x="32" y="104">10 000 и</text><text class="course-figure__small" x="32" y="126">100 000 000 ₽</text></g><path d="M242 100H266" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#test-fig-arrow)"/><g><rect x="274" y="24" width="236" height="152" rx="12" fill="#fffdf8" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="300" y="50">Условие и данные</text><text class="course-figure__small" x="300" y="82">граница</text><text class="course-figure__small" x="300" y="104">неверный ввод</text><text class="course-figure__small" x="300" y="126">сбой системы</text></g><path d="M510 100H534" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#test-fig-arrow)"/><g><rect x="542" y="24" width="236" height="152" rx="12" fill="#fffdf8" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="568" y="50">Ожидаемый</text><text class="course-figure__title" x="568" y="70">результат</text><text class="course-figure__small" x="568" y="98">из требования</text><text class="course-figure__small" x="568" y="120">не из кода</text><text class="course-figure__small" x="568" y="142">и не от модели</text></g><path d="M778 100H802" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#test-fig-arrow)"/><g><rect x="810" y="24" width="236" height="152" rx="12" fill="#fffdf8" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="836" y="50">Где проверяется</text><text class="course-figure__small" x="836" y="82">автотест</text><text class="course-figure__small" x="836" y="104">или вручную</text><text class="course-figure__small" x="836" y="126">npm run dev</text></g><path d="M1046 100H1070" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#test-fig-arrow)"/><g><rect x="1078" y="24" width="236" height="152" rx="12" fill="#e3f0ea" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="1104" y="50">Итог на ревизии</text><text class="course-figure__small" x="1104" y="82">полный SHA</text><text class="course-figure__small" x="1104" y="104">проходит</text><text class="course-figure__small" x="1104" y="126">или открытый вопрос</text></g></svg></div><figcaption>Пример: от требования к итогу на ревизии.</figcaption></figure>',
+        html: '<figure class="course-figure course-figure--wide"><div class="course-figure__viewport" role="group" tabindex="0" aria-label="Diagram scrolls horizontally in a narrow window"><svg viewBox="0 0 1320 200" role="img" aria-labelledby="test-fig-t test-fig-d"><title id="test-fig-t">Example: from requirement to outcome at the revision</title><desc id="test-fig-d">Example verification plan: the accepted requirement gives the condition and data, the expected result, where the check runs — automated test or manually — and the outcome at a specific revision. An external system failure remains a question for the product owner.</desc><defs><marker id="test-fig-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#216650"/></marker></defs><g><rect x="6" y="24" width="236" height="152" rx="12" fill="#fffdf8" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="32" y="50">Requirement</text><text class="course-figure__small" x="32" y="82">spec.md</text><text class="course-figure__small" x="32" y="104">10 000 and</text><text class="course-figure__small" x="32" y="126">100 000 000 ₽</text></g><path d="M242 100H266" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#test-fig-arrow)"/><g><rect x="274" y="24" width="236" height="152" rx="12" fill="#fffdf8" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="300" y="50">Condition and data</text><text class="course-figure__small" x="300" y="82">boundary</text><text class="course-figure__small" x="300" y="104">invalid input</text><text class="course-figure__small" x="300" y="126">system failure</text></g><path d="M510 100H534" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#test-fig-arrow)"/><g><rect x="542" y="24" width="236" height="152" rx="12" fill="#fffdf8" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="568" y="50">The expected</text><text class="course-figure__title" x="568" y="70">result</text><text class="course-figure__small" x="568" y="98">from the requirement</text><text class="course-figure__small" x="568" y="120">not from code</text><text class="course-figure__small" x="568" y="142">and not from a model</text></g><path d="M778 100H802" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#test-fig-arrow)"/><g><rect x="810" y="24" width="236" height="152" rx="12" fill="#fffdf8" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="836" y="50">Where checked</text><text class="course-figure__small" x="836" y="82">automated test</text><text class="course-figure__small" x="836" y="104">or manually</text><text class="course-figure__small" x="836" y="126">npm run dev</text></g><path d="M1046 100H1070" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#test-fig-arrow)"/><g><rect x="1078" y="24" width="236" height="152" rx="12" fill="#e3f0ea" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="1104" y="50">Outcome at revision</text><text class="course-figure__small" x="1104" y="82">full SHA</text><text class="course-figure__small" x="1104" y="104">passes</text><text class="course-figure__small" x="1104" y="126">or an open question</text></g></svg></div><figcaption>Example: from requirement to outcome at the revision.</figcaption></figure>',
       },
-      nextUse: { href: 'index.html', label: 'Карта курса' },
+      nextUse: { href: 'index.html', label: 'Course map' },
     },
   ],
 };

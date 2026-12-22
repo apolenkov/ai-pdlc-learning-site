@@ -1,3 +1,5 @@
+import '../../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import { readFile, rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -5,7 +7,7 @@ import test from 'node:test';
 import { readIntentPageSource } from '../../site/navigation/course-map.ts';
 import { addGuideVideo } from '../../video/player/guide-video.ts';
 import { fixture, playerFixture } from '../../video/player/guide-video-test-support.ts';
-import { renderGuide } from '../learner-guide-test-support.ts';
+import { renderGuide, runGuideScript } from '../learner-guide-test-support.ts';
 import { readPageSource } from '../../site/build/page-parts.ts';
 
 const SITE_DIR = resolve(import.meta.dirname, '../../..', 'docs/pages/sdlc-development');
@@ -42,15 +44,15 @@ await test('every step link of the course map and the intent page opens a render
 
 await test('a guide page opened on a step fragment scrolls to the rendered step', async () => {
   const scrolls: { id: string; block?: string }[] = [];
-  const html = await renderGuide('0', undefined, undefined, undefined, {
-    hash: '#step-05',
-    scrolls,
-  });
-  assert.ok(html.includes('id="step-05"'), 'the anchor target exists in the rendered body');
+  assert.ok(
+    (await renderGuide('0')).includes('id="step-05"'),
+    'the anchor target exists in the lesson HTML',
+  );
+  await runGuideScript('0', undefined, { hash: '#step-05', scrolls });
   assert.deepEqual(
     scrolls,
     [{ id: 'step-05', block: 'start' }],
-    'the landing scroll targets the step after the body is rendered',
+    'the landing scroll targets the step',
   );
 });
 

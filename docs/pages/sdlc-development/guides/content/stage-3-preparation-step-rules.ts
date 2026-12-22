@@ -3,38 +3,38 @@ import { figure } from './stage-3-preparation-figure-rules.ts';
 
 export const steps: LearnerStep[] = [
   {
-    title: 'Обновите правила и\u00a0подготовьте OpenSpec',
+    title: 'Update the rules and prepare OpenSpec',
     entryMode: {
-      a: 'А — со своим результатом шага\u00a02',
-      b: 'Б — отдельный старт с учебного образца',
+      a: 'A — with your own step 2 result',
+      b: 'B — a separate start from the training sample',
     },
     variantB:
-      '<h4>Вариант Б — учебный образец</h4><p>В\u00a0учебном образце шага 3 курса OpenSpec и\u00a0инструкции уже настроены: правка AGENTS.md и\u00a0команда init не нужны — прочитайте <code>AGENTS.md</code> и <code>openspec/config.yaml</code>, затем переходите к\u00a0созданию папки изменения. В <code>.agents/skills/</code> проверьте маршрутизатор <code>openspec</code> и три навыка планирования: <code>openspec-explore</code>, <code>openspec-propose</code>, <code>openspec-update-change</code>. Если пользуетесь OpenCode на личном компьютере, подключите его по корпоративной инструкции.</p>',
+      "<h4>Option B: course sample</h4><p>In the course step 3 sample, OpenSpec and the instructions are already set up, so you don't need to edit AGENTS.md or run init. Read <code>AGENTS.md</code> and <code>openspec/config.yaml</code>, then proceed to creating the change folder. In <code>.agents/skills/</code> check the router <code>openspec</code> and three planning skills: <code>openspec-explore</code>, <code>openspec-propose</code>, <code>openspec-update-change</code>. If you use OpenCode on a personal computer, connect it following the corporate instructions.</p>",
     actions: [
-      'В\u00a0VS Code обновите <code>AGENTS.md</code>: замените только раздел правил текущего этапа блоком ниже; команды, соглашения и\u00a0остальные запреты сохраните. Модель читает <code>AGENTS.md</code> при каждом вызове, поэтому файл задаёт границы этапа: что сейчас можно и\u00a0нельзя, в\u00a0частности нельзя выполнять шаг за\u00a0ученика. Зачем нужен этот файл\u00a0— в\u00a0<a href="p4-metarepository.html#readme-agents">подготовке «Мета-репозиторий», раздел «README.md, AGENTS.md и\u00a0CONTEXT.md»</a>.',
-      'Там же обновите раздел текущего этапа в <code>README.md</code>: замените <code>Текущий этап: шаг 2; требования в specification.md</code> на <code>Текущий этап: шаг 3; переносим восемь сценариев шага 2 в openspec/changes/add-reset-and-years-term; исходник specification.md остаётся до сверки</code>. README читают человек и проверка курса: по нему видно, где сейчас лежат требования. После сверки обновите итоговую ссылку на\u00a0шаге 6.',
-      'Во встроенном терминале VS Code из корня проекта выполните <code>openspec init --tools none --language ru --no-animation .</code>: команда создаёт структуру OpenSpec; <code>--tools none</code> означает «без создания инструкций для модели».',
-      'В проводнике VS Code проверьте настройки <code>openspec/config.yaml</code> и файлы <code>openspec/specs/.gitkeep</code> и <code>openspec/changes/archive/.gitkeep</code>. Они сохраняют пустые папки в\u00a0Git. Инструкции для модели ищите в <code>.agents/skills/</code>. Логины, кеш и\u00a0личные настройки в\u00a0Git не добавляйте. Затем переходите к\u00a0работе с\u00a0изменением.',
+      'In VS Code, update <code>AGENTS.md</code>: replace only the current stage\'s rules section with the block below; keep the commands, conventions and other restrictions. The model reads <code>AGENTS.md</code> on every call, so the file sets the boundaries of the stage: what is and is not allowed right now; in particular, doing the step for the learner is not allowed. Why this file is needed is explained in <a href="p4-metarepository.html#readme-agents">preparation “Meta-repository”, section “README.md, AGENTS.md and CONTEXT.md”</a>.',
+      'In the same place, update the current stage section in <code>README.md</code>: replace <code>Текущий этап: шаг 2; требования в specification.md</code> on <code>Текущий этап: шаг 3; переносим восемь сценариев шага 2 в openspec/changes/add-reset-and-years-term; исходник specification.md остаётся до сверки</code>. README is read by both people and the course check: it shows where the requirements currently live. After reconciliation, update the final link in step 6.',
+      'In the VS Code integrated terminal, from the project root, run <code>openspec init --tools none --language ru --no-animation .</code>: the command creates the OpenSpec structure; <code>--tools none</code> means “without creating instructions for the model”.',
+      'In the VS Code Explorer, check the settings <code>openspec/config.yaml</code> and files <code>openspec/specs/.gitkeep</code> and <code>openspec/changes/archive/.gitkeep</code>. They keep empty folders in Git. Look for the model instructions in <code>.agents/skills/</code>. Do not add logins, cache or personal settings to Git. Then proceed to working with the change.',
     ],
-    why: 'Навыки для модели поставляет организатор. Команда <code>openspec init --tools none</code> не создаёт и\u00a0не меняет навыки.',
+    why: 'The organizer provides the skills for the model. The command <code>openspec init --tools none</code> does not create or modify skills.',
     result:
-      'Правила AGENTS.md согласованы с\u00a0шагом 3 курса; структура OpenSpec подготовлена в\u00a0существующем репозитории документов.',
+      'The AGENTS.md rules are aligned with course step 3; the OpenSpec structure is set up in the existing documents repository.',
     links: [],
     trouble:
-      'Если <code>node</code> или <code>openspec</code> не найдены, инициализация завершилась ошибкой или открыта другая корневая папка, остановитесь и\u00a0передайте точную ошибку организатору. Если в <code>.agents/skills/</code> нет навыков OpenSpec, сообщите организатору, какие файлы видны в\u00a0проводнике. Не создавайте навыки сами.',
+      'If <code>node</code> or <code>openspec</code> are not found, initialization fails, or a different root folder is open, stop and send the exact error to the organizer. If <code>.agents/skills/</code> contains no OpenSpec skills, tell the organizer which files are visible in the Explorer. Do not create the skills yourself.',
     advanced:
-      '<p>В VS Code: откройте встроенный терминал в корне той же рабочей копии на ветке <code>course/your_login/stage-3-reset-years</code>. Это альтернатива основному порядку: правки AGENTS.md и README.md делайте в редакторе, уже выполненный init повторно не запускайте. Команды по шагам:</p><ol><li>Проверьте версию Node. В терминале:<pre><code>node --version</code></pre>Увидите номер версии Node.</li><li>Проверьте версию OpenSpec. В терминале:<pre><code>openspec --version</code></pre>Увидите номер версии OpenSpec.</li><li>В VS Code: проверьте список Source Control.<br>В терминале:<pre><code>git status --short</code></pre>После редактирования ожидаются AGENTS.md и README.md; пустой вывод допустим только до этих правок. Посторонние изменения сначала разберите с организатором.</li><li>Настройте OpenSpec в папке. В терминале:<pre><code>openspec init --tools none --language ru --no-animation .</code></pre>Увидите сообщение о настройке OpenSpec.</li><li>В VS Code: снова проверьте Source Control.<br>В терминале:<pre><code>git status --short</code></pre>Увидите новые файлы OpenSpec в списке изменений.</li></ol>',
+      '<p>In VS Code: open the integrated terminal at the root of the same working copy on the branch <code>course/your_login/stage-3-reset-years</code>. This is an alternative to the main procedure: make the AGENTS.md and README.md edits in the editor, and do not rerun init if it has already been run. Commands by step:</p><ol><li>Check the Node version. In the terminal:<pre><code>node --version</code></pre>You will see the Node version number.</li><li>Check the OpenSpec version. In the terminal:<pre><code>openspec --version</code></pre>You will see the OpenSpec version number.</li><li>In VS Code: check the Source Control list.<br>In the terminal:<pre><code>git status --short</code></pre>After editing, AGENTS.md and README.md are expected; empty output is acceptable only before these edits. Review any unrelated changes with the organizer first.</li><li>Set up OpenSpec in the folder. In the terminal:<pre><code>openspec init --tools none --language ru --no-animation .</code></pre>You will see a message about the OpenSpec setup.</li><li>In VS Code: check Source Control again.<br>In the terminal:<pre><code>git status --short</code></pre>You will see the new OpenSpec files in the list of changes.</li></ol>',
     example: {
-      label: 'Встроенный терминал VS Code · корень репозитория',
+      label: 'VS Code integrated terminal · repository root',
       content: 'openspec init --tools none --language ru --no-animation .',
     },
     examples: [
       {
         label:
-          'Раздел правил шага 3 курса для AGENTS.md (заменяет правила предыдущего этапа; остальной файл сохраняется)',
+          "Course step 3 rules section for AGENTS.md (replaces the previous stage's rules; the rest of the file stays as is)",
         i18nPre: 'template',
         content:
-          'Текущий этап: ручная работа ученика с OpenSpec (шаг 3). Разрешены документы планирования OpenSpec и трассировка требований.\nНа этом этапе приложение не разрабатывается и не проверяется: все унаследованные и новые требования остаются в активном изменении с незавершёнными задачами.\nЗапрещены код, реализация по задачам, архивирование и перенос разницы и закрытие задач реализации. Модель подключается только в отдельном необязательном упражнении после принятия документов шага 3.',
+          "Current stage: the learner's manual work with OpenSpec (course step 3). OpenSpec planning documents and requirements traceability are allowed. At this stage, the application is neither developed nor tested: all inherited and new requirements remain in the active change with incomplete tasks. Code, implementation of tasks, archiving, moving the requirements delta, and closing implementation tasks are prohibited. The model is used only in a separate optional exercise after the step 3 documents are accepted.",
       },
     ],
     screenshots: [
@@ -52,9 +52,9 @@ export const steps: LearnerStep[] = [
         ],
         width: 1152,
         height: 768,
-        alt: 'Проводник VS Code после openspec init --tools none на ветке course/demo/stage-3-reset-years: раскрытый .agents/skills с\u00a0маршрутизатором openspec и\u00a0навыками openspec-explore, openspec-propose и\u00a0openspec-update-change и\u00a0новый корень openspec с\u00a0changes, specs и\u00a0config.yaml; в\u00a0редакторе открыт созданный config.yaml со schema: spec-driven и\u00a0Language: ru.',
+        alt: 'VS Code Explorer after openspec init --tools none on the course/demo/stage-3-reset-years branch: .agents/skills expanded, with the openspec router and the openspec-explore, openspec-propose and openspec-update-change skills, and the new openspec root with changes, specs and config.yaml; the editor shows the created config.yaml with schema: spec-driven and Language: ru.',
         caption:
-          'Реальный кадр после openspec init --tools none на демо-ветке course/demo/stage-3-reset-years: маркер 1 — .agents/skills с\u00a0маршрутизатором openspec и\u00a0тремя навыками планирования, они уже входили в\u00a0рабочую копию; маркер 2 — созданный командой корень openspec с\u00a0открытым config.yaml. Обновление AGENTS.md и\u00a0README.md кадром не подтверждается — проверьте в\u00a0своей рабочей копии.',
+          'Actual screenshot after openspec init --tools none on the demo branch course/demo/stage-3-reset-years: marker 1 — .agents/skills with the openspec router and three planning skills, which were already in the working copy; marker 2 — the openspec root created by the command, with config.yaml open. The screenshot does not confirm updates to AGENTS.md and README.md — check them in your own working copy.',
         markers: [
           {
             label: '1',

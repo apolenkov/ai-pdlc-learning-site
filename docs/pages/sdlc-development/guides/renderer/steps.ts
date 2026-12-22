@@ -15,7 +15,7 @@ const renderWhy = (why: string | undefined): string => {
   if (!why) return '';
   const [lead, ...more] = why.split('<br><br>');
   const paragraphs = more.map((part) => `<div>${part}</div>`).join('');
-  return `<div class="step-why"><strong>Зачем:</strong> ${lead}</div>${paragraphs ? `<div class="step-why-more">${paragraphs}</div>` : ''}`;
+  return `<div class="step-why"><strong>Why:</strong> ${lead}</div>${paragraphs ? `<div class="step-why-more">${paragraphs}</div>` : ''}`;
 };
 
 // Authored extra blocks may contain their own disclosures. Only the outer summary becomes a heading.
@@ -48,11 +48,14 @@ const renderActions = (item: LearnerStep, separateVariants: boolean): string => 
     .join('');
 };
 
+/** The heading an author writes when a second way to do a step has its own title. */
+const VARIANT_B = '<h4>Option B';
+
 const renderVariantB = ({ entryMode, variantB }: LearnerStep): string => {
   if (!variantB) return '';
   const label =
-    entryMode && !/^\s*<h4>Вариант\s+Б(?:\s|<)/iu.test(variantB)
-      ? '<p class="step-variant-tag">Вариант Б</p>'
+    entryMode && !variantB.trimStart().replaceAll('\u00a0', ' ').startsWith(VARIANT_B)
+      ? '<p class="step-variant-tag">Option B</p>'
       : '';
   return `<div class="mode-b" data-mode-b>${label}${variantB}</div>`;
 };
@@ -63,7 +66,7 @@ export const steps = (items: LearnerStep[], id: GuideId, archiveNote: string) =>
       const figure =
         item.figure?.html.replace(
           /^(<figure\b[^>]*>)\s*(<svg\b[\s\S]*?<\/svg>)/u,
-          '$1<div class="course-figure__viewport" role="group" tabindex="0" aria-label="Схема с прокруткой при узком окне">$2</div>',
+          '$1<div class="course-figure__viewport" role="group" tabindex="0" aria-label="Diagram scrolls horizontally in a narrow window">$2</div>',
         ) ?? '';
       const separateVariants = item.entryMode && !item.entryMode.shared;
       const actions = renderActions(item, Boolean(separateVariants));
@@ -73,12 +76,12 @@ export const steps = (items: LearnerStep[], id: GuideId, archiveNote: string) =>
               const confluence = href.endsWith('/confluence-page.html');
               const example = /^examples\/.+\.html$/u.test(href) && !confluence;
               // The Confluence mock has no site menu, so it opens beside the guide instead of replacing it.
-              return `<a class="step-link" href="${href}"${confluence ? ' target="_blank" rel="noopener"' : ''}>${label}</a>${example ? `<a class="step-link step-link--download" href="${href.replace(/\.html$/u, '.md')}" download>Скачать .md · ${escapeHtml(downloadTitle)}</a>` : ''}`;
+              return `<a class="step-link" href="${href}"${confluence ? ' target="_blank" rel="noopener"' : ''}>${label}</a>${example ? `<a class="step-link step-link--download" href="${href.replace(/\.html$/u, '.md')}" download>Download .md · ${escapeHtml(downloadTitle)}</a>` : ''}`;
             })
             .join('')}</div>`
         : '';
       const gitNote = item.gitNote ? `<p class="step-git-note">${item.gitNote}</p>` : '';
-      const instructions = `<div class="step-instructions${separateVariants ? ' step-instructions--mode-a' : ''}">${separateVariants ? '<p class="step-variant-tag">Вариант А</p>' : ''}${actions}${separateVariants ? '' : gitNote}${links}${renderExamples(item)}${id === 'delivery' && index === 6 ? archiveNote.replace('<h3>Когда изменение попадает в главную спецификацию</h3>', '<h4>Когда изменение попадает в главную спецификацию</h4>') : ''}</div>`;
+      const instructions = `<div class="step-instructions${separateVariants ? ' step-instructions--mode-a' : ''}">${separateVariants ? '<p class="step-variant-tag">Option A</p>' : ''}${actions}${separateVariants ? '' : gitNote}${links}${renderExamples(item)}${id === 'delivery' && index === 6 ? archiveNote.replace(/<(\/?)h3>/gu, '<$1h4>') : ''}</div>`;
       const levels = renderLevels(item, index, id);
       const evidence = renderEvidence(item, index + 1);
       const { trouble, secondary } = renderTrouble(item);
@@ -91,14 +94,14 @@ export const steps = (items: LearnerStep[], id: GuideId, archiveNote: string) =>
         renderPlatformActions(item.platformActions),
       ].join('');
       const supplement = optional
-        ? `<details class="step-additional"><summary>Дополнительно</summary><div>${additionalSections(optional)}</div></details>`
+        ? `<details class="step-additional"><summary>Additional</summary><div>${additionalSections(optional)}</div></details>`
         : '';
       const last = index === items.length - 1;
-      const stepNav = `<p class="step-nav"><a class="${last ? 'step-follow-up' : 'step-next'}" href="${escapeHtml(item.nextUse.href)}">${last ? `Дальше: ${escapeHtml(item.nextUse.label ?? '')}` : 'Следующий шаг →'}</a>${items.length >= 4 ? `<a class="step-next step-next--toc" href="#step-toc">↑ Шаги инструкции</a>` : ''}</p>`;
-      return `<li id="${stepAnchor(item, index)}"><span class="step-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><div class="step-copy"><h3>${item.title}</h3>${item.legacyAnchor ? `<span id="${escapeHtml(item.legacyAnchor)}"></span>` : ''}${renderWhy(item.why)}${levels}${figure}${instructions}${renderMockup(item.mockup)}${renderVariantB(item)}${separateVariants ? gitNote : ''}${evidence.lead}<p class="step-result"><strong>Результат:</strong> ${item.result}</p><div class="step-tail">${trouble}${supplement}</div>${stepNav}</div></li>`;
+      const stepNav = `<p class="step-nav"><a class="${last ? 'step-follow-up' : 'step-next'}" href="${escapeHtml(item.nextUse.href)}">${last ? `Next: ${escapeHtml(item.nextUse.label ?? '')}` : 'Next step →'}</a>${items.length >= 4 ? `<a class="step-next step-next--toc" href="#step-toc">↑ Guide steps</a>` : ''}</p>`;
+      return `<li id="${stepAnchor(item, index)}"><span class="step-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><div class="step-copy"><h3>${item.title}</h3>${item.legacyAnchor ? `<span id="${escapeHtml(item.legacyAnchor)}"></span>` : ''}${renderWhy(item.why)}${levels}${figure}${instructions}${renderMockup(item.mockup)}${renderVariantB(item)}${separateVariants ? gitNote : ''}${evidence.lead}<p class="step-result"><strong>Result:</strong> ${item.result}</p><div class="step-tail">${trouble}${supplement}</div>${stepNav}</div></li>`;
     })
     .join('')}</ol>`;
 export const renderStepToc = (items: LearnerStep[]) =>
   items.length === 0
     ? ''
-    : `<nav class="step-toc" id="step-toc" aria-labelledby="step-toc-title"><h2 id="step-toc-title">Шаги инструкции</h2><ol>${items.map((item, index) => `<li><a href="#${stepAnchor(item, index)}">${item.title}</a></li>`).join('')}</ol></nav>`;
+    : `<nav class="step-toc" id="step-toc" aria-labelledby="step-toc-title"><h2 id="step-toc-title">Guide steps</h2><ol>${items.map((item, index) => `<li><a href="#${stepAnchor(item, index)}">${item.title}</a></li>`).join('')}</ol></nav>`;

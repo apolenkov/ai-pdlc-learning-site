@@ -1,22 +1,28 @@
+import '../../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 
-const source = stripTypeScriptTypes(
-  readFileSync(
-    new URL('../../../docs/pages/sdlc-development/examples/credit-calculator.ts', import.meta.url),
-    'utf8',
-  ),
+import { readEnglishSource } from '../../i18n/edition/english.ts';
+
+const calculatorUrl = new URL(
+  '../../../docs/pages/sdlc-development/examples/credit-calculator.ts',
+  import.meta.url,
 );
+const sources = {
+  ru: stripTypeScriptTypes(readFileSync(calculatorUrl, 'utf8')),
+  en: stripTypeScriptTypes(readEnglishSource(calculatorUrl)),
+};
 const money = new Intl.NumberFormat('ru-RU', {
   style: 'currency',
   currency: 'RUB',
   maximumFractionDigits: 0,
 });
 
-function calculator(missingSelector?: string, locale = 'ru') {
+function calculator(missingSelector?: string, locale: 'ru' | 'en' = 'ru') {
   const element = (value = '') => ({
     value,
     textContent: '',
@@ -68,7 +74,7 @@ function calculator(missingSelector?: string, locale = 'ru') {
     '#summary-rate': summaries[1],
     '#summary-months': summaries[2],
   };
-  runInNewContext(source, {
+  runInNewContext(sources[locale], {
     document: {
       documentElement: { lang: locale },
       querySelector: (selector: string) =>

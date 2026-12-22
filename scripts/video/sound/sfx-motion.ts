@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync, unlinkSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { elementBodies, withoutElements } from '../../lib/html-text.ts';
 import {
   hoverByScene,
   planEvents,
@@ -91,14 +92,9 @@ const compositions = ids.map((id) =>
   readFileSync(join(film, `compositions/scene-${id}.html`), 'utf8'),
 );
 const bodies = compositions.map((html) =>
-  html
-    .replace(/^<template[^>]*>/, '')
-    .replace(/<\/template>\s*$/, '')
-    .replace(/<script>[\s\S]*?<\/script>/g, ''),
+  withoutElements(html.replace(/^<template[^>]*>/, '').replace(/<\/template>\s*$/, ''), ['script']),
 );
-const scripts = compositions.flatMap((html) =>
-  [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((match) => match[1]),
-);
+const scripts = compositions.flatMap((html) => elementBodies(html, 'script'));
 const seed = `<script>window.__SFX_EVENTS=[];window.__SFX_ERRORS=[];window.__recordMotion=(scene,t,kind,source)=>{if(Number.isFinite(t))window.__SFX_EVENTS.push({scene,t,kind,source});};window.addEventListener('error',e=>window.__SFX_ERRORS.push(e.message));</script>`;
 const index = readFileSync(join(film, 'index.html'), 'utf8');
 const originalHead = /<head>([\s\S]*?)<\/head>/.exec(index)?.[1];

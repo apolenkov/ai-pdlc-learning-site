@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { withoutTags } from '../../../scripts/lib/html-text.ts';
 import { makeWave, PILOT_SAMPLE_RATE, readWaveFile } from './wave.ts';
 
 const FPS = 30;
@@ -101,8 +102,7 @@ function timestamp(value: number): string {
 }
 
 function scriptLetters(text: string): string {
-  return text
-    .replace(/<[^>]+>/gu, '')
+  return withoutTags(text)
     .toLowerCase()
     .replace(/ß/gu, 'ss')
     .replace(/ς/gu, 'σ')

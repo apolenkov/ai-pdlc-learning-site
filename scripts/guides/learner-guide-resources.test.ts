@@ -1,6 +1,9 @@
+import '../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { guideContent, readGuideSource } from './guide-content.ts';
+import { guideContent } from './guide-content.ts';
+import { readGuideSource } from './learner-guide-test-support.ts';
 import { readPageSource } from '../site/build/page-parts.ts';
 
 const assertKiloDefault = (kiloSetup: string) => {
@@ -285,7 +288,6 @@ await test('each guide reference card keeps one canonical resource link and one 
 });
 
 await test('onUI stays out of learner prerequisites and preparation notes', async () => {
-  await readGuideSource();
   const env = guideContent;
   for (const [id, items] of Object.entries(env.prerequisites)) {
     assert.doesNotMatch(

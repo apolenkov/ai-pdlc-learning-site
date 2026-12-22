@@ -3,8 +3,9 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 
+import { withoutTags } from '../lib/html-text.ts';
 import { openBuiltSitePage } from '../lib/browser-test-support.ts';
-import { translatedPagePaths } from './bilingual-routes.ts';
+import { PUBLIC_COURSE_PAGES } from './public-course-pages.ts';
 import { EXAMPLE_MARKDOWN } from '../guides/guide-content.ts';
 import {
   compareLiteralNodes,
@@ -124,6 +125,24 @@ const translatedInlinePromptAllowlist = new Map<string, ReadonlyMap<number, Read
   ],
 ]);
 
+const setOf = (...ids: number[]) => new Set(ids);
+/** Examples without a marker: the English page shows the English text, the Russian page the Russian one. */
+const exampleTextByRoute = new Map<string, ReadonlySet<number>>([
+  ['guides/p3-sdd.html', setOf(0)],
+  ['guides/s4-team.html', setOf(5, 6)],
+  ['guides/i4-accept.html', setOf(3)],
+  ['guides/i2-bounds.html', setOf(0, 2)],
+  ['guides/p1-zachem.html', setOf(0, 1)],
+  ['guides/s4-product.html', setOf(14, 50)],
+  ['guides/s3-openspec.html', setOf(29, 30, 31, 91)],
+  ['guides/i3-plan.html', setOf(0, 1)],
+  ['guides/s1-git.html', setOf(10, 19, 20)],
+  ['guides/s4a-new.html', setOf(3, 4)],
+  ['guides/p2-git.html', setOf(2)],
+  ['guides/i1-effect.html', setOf(0, 1)],
+  ['guides/s2-review.html', setOf(23, 24, 54)],
+]);
+
 const markAllowedPreNodes = (
   nodes: readonly LiteralNode[],
   allowed: ReadonlyMap<number, 'template' | 'prompt'>,
@@ -173,17 +192,16 @@ const normalizeNumber = (value: string): string => {
   const fraction = unsigned.slice(decimalIndex + 1);
   return `${sign}${integer}.${fraction}`;
 };
-const sortedMarkdownParts = async (directory: string): Promise<string[]> =>
+const sortedMarkdownParts = async (directory: string, extension: RegExp): Promise<string[]> =>
   (await readdir(resolve(guideRoot, directory)))
-    .filter((name) => name.endsWith('.md'))
+    .filter((name) => extension.test(name))
     .sort()
     .map((name) => resolve(guideRoot, directory, name));
 
 const htmlTextForNumbers = (html: string): string =>
-  html
-    .replace(/<br\b[^>]*>|<\/(?:p|div|li|tr|td|th|h[1-6]|dt|dd|section|article)\s*>/giu, ' ')
-    .replace(/<[^>]*>/gu, '')
-    .replace(/&nbsp;|&#160;/giu, ' ');
+  withoutTags(
+    html.replace(/<br\b[^>]*>|<\/(?:p|div|li|tr|td|th|h[1-6]|dt|dd|section|article)\s*>/giu, ' '),
+  ).replace(/&nbsp;|&#160;/giu, ' ');
 
 const downloadablePreBody = (markdown: string, ordinal: number): string => {
   const pre = extractMarkdownLiteralRuns(markdown).filter((node) => node.tag === 'pre')[ordinal];
@@ -197,22 +215,26 @@ const downloadablePreBody = (markdown: string, ordinal: number): string => {
 await test('authored English Markdown preserves source code and artifact identifiers', async () => {
   const pairs = await Promise.all(
     EXAMPLE_MARKDOWN.map(async (sourcePath) => {
-      const englishPath = sourcePath.replace(/\.md$/u, '.en.md');
+      const russianPath = sourcePath.replace(/\.md$/u, '.ru.md');
       const [russian, english] = await Promise.all([
+        readFile(resolve(guideRoot, russianPath), 'utf8'),
         readFile(resolve(guideRoot, sourcePath), 'utf8'),
-        readFile(resolve(guideRoot, englishPath), 'utf8'),
       ]);
       return { sourcePath, russian, english };
     }),
   );
 
   const metarepositoryRussian = [
-    readFile(resolve(guideRoot, 'metarepository.md'), 'utf8'),
-    ...(await sortedMarkdownParts('metarepository')).map((path) => readFile(path, 'utf8')),
+    readFile(resolve(guideRoot, 'metarepository.ru.md'), 'utf8'),
+    ...(await sortedMarkdownParts('metarepository', /\.ru\.md$/u)).map((path) =>
+      readFile(path, 'utf8'),
+    ),
   ];
   const metarepositoryEnglish = [
-    readFile(resolve(guideRoot, 'metarepository.en.md'), 'utf8'),
-    ...(await sortedMarkdownParts('metarepository-en')).map((path) => readFile(path, 'utf8')),
+    readFile(resolve(guideRoot, 'metarepository.md'), 'utf8'),
+    ...(await sortedMarkdownParts('metarepository', /^[^.]+\.md$/u)).map((path) =>
+      readFile(path, 'utf8'),
+    ),
   ];
   const [russianMeta, englishMeta] = await Promise.all([
     Promise.all(metarepositoryRussian),
@@ -257,13 +279,13 @@ await test('authored English Markdown preserves source code and artifact identif
   }
 
   const [russianHtml, englishHtml] = await Promise.all([
+    readFile(resolve(guideRoot, 'examples/legacy-calculator/confluence-page.ru.html'), 'utf8'),
     readFile(resolve(guideRoot, 'examples/legacy-calculator/confluence-page.html'), 'utf8'),
-    readFile(resolve(guideRoot, 'examples/legacy-calculator/confluence-page.en.html'), 'utf8'),
   ]);
   assert.deepEqual(
     numericFacts(htmlTextForNumbers(englishHtml)),
     numericFacts(htmlTextForNumbers(russianHtml)),
-    'confluence-page.en.html: numeric values must be preserved',
+    'confluence-page.html: numeric values must be preserved',
   );
 });
 
@@ -353,6 +375,32 @@ await test('pre translation exceptions preserve executable content and stay opt-
   );
 });
 
+await test('an example without a marker has its own text in each language and the same commands', () => {
+  const russian: LiteralNode[] = [
+    { tag: 'pre', text: '## Проблема\nФайл `intent.md`, папка <имя>\n' },
+  ];
+  const english: LiteralNode[] = [
+    { tag: 'pre', text: '## Problem\nThe file `intent.md`, folder <name>\n' },
+  ];
+  const options = { exampleText: new Set([0]) };
+  assert.deepEqual(compareLiteralNodes(english, russian, options), []);
+  assert.notDeepEqual(
+    compareLiteralNodes(english, russian),
+    [],
+    'only a listed example may differ',
+  );
+  assert.notDeepEqual(
+    compareLiteralNodes([{ tag: 'pre', text: 'The file `plan.md`\n' }], russian, options),
+    [],
+    'a changed file name is still an error',
+  );
+  assert.notDeepEqual(
+    compareLiteralNodes(russian, russian, options),
+    [],
+    'Russian text left on the English page is an error',
+  );
+});
+
 /** Ordinal of a mismatched node among nodes with the same tag, as allowlists count them. */
 const tagOrdinal = (nodes: LiteralNode[], mismatch: LiteralMismatch, tag: 'code' | 'pre') =>
   mismatch.english?.tag === tag
@@ -370,7 +418,7 @@ const russianMarkedLiterals = (route: string, nodes: LiteralNode[]) => {
 await test('the built DOM preserves code and pre text across all 48 EN/RU route pairs', async (t) => {
   const { output, origin, page } = await openBuiltSitePage(t, 'bilingual-literal-dom-');
 
-  const routes = translatedPagePaths(process.cwd());
+  const routes = PUBLIC_COURSE_PAGES;
   assert.equal(routes.length, 48);
   const failures: Array<{ route: string; mismatches: LiteralMismatch[] }> = [];
   for (const route of routes) {
@@ -415,10 +463,12 @@ await test('the built DOM preserves code and pre text across all 48 EN/RU route 
     if (russianMarked) failures.push(russianMarked);
     const allowedPreText = translatedTemplatePreAllowlist.get(route);
     const allowedInlinePromptText = translatedInlinePromptAllowlist.get(route);
+    const exampleText = exampleTextByRoute.get(route);
     const mismatches = compareLiteralNodes(localeNodes[0]!, localeNodes[1]!, {
       rejectUnexpectedMarkers: true,
       ...(allowedPreText && { allowedPreText }),
       ...(allowedInlinePromptText && { allowedInlinePromptText }),
+      ...(exampleText && { exampleText }),
     });
     if (mismatches.length)
       failures.push({

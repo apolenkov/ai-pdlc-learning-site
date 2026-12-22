@@ -11,6 +11,7 @@
 ## Capabilities
 
 ### New Capabilities
+
 - `course-film-render`: безопасная локальная пересборка подписей ролика.
 
 ## Impact

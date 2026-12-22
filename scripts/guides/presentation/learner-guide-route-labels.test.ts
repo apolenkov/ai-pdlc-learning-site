@@ -1,8 +1,11 @@
+import '../../i18n/edition/russian.ts';
+
 import { guideContent } from '../guide-content.ts';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test from 'node:test';
+import { withoutComments } from '../../lib/html-text.ts';
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import routeSteps from '../../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
 import { resolveCourseNames } from '../../site/navigation/course-names.ts';
@@ -26,8 +29,7 @@ const guideProse = (html: string): string =>
     .replace(/<nav\b[^>]*>[^]*?<\/nav>|<h1\b[^>]*>[^]*?<\/h1>/giu, '');
 
 const visibleText = (html: string, includeExamples = false): string =>
-  html
-    .replace(/<!--[^]*?-->/gu, '')
+  withoutComments(html)
     .replace(
       includeExamples
         ? /<(script|style|head)\b[^>]*>[^]*?<\/\1>/giu

@@ -1,23 +1,25 @@
-# Выгрузка отфильтрованных строк в CSV
+# Export Filtered Rows to CSV
 
-## Проблема
-В CSV попадают **все** строки отчёта, хотя пользователь отобрал фильтром только нужные.
+## Problem
 
-> Пользователь: «Я отфильтровал 120 строк, а в файле их 4 000».
+The CSV includes **all** report rows even though the user filtered the report to show only the needed rows.
 
-## Границы
-| Случай | Ожидаемый результат |
+> User: “I filtered 120 rows, but the file has 4,000.”
+
+## Boundaries
+
+| Case | Expected result |
 | --- | --- |
-| Фильтр отобрал 120 строк | В CSV 120 строк и строка заголовков |
-| Фильтр ничего не отобрал | Кнопка выгрузки неактивна |
-| Больше 10 000 строк | Система предлагает сузить фильтр |
+| The filter selects 120 rows | The CSV contains 120 rows and a header row |
+| The filter selects no rows | The export button is disabled |
+| More than 10,000 rows | The system asks the user to narrow the filter |
 
-- Меняется только выгрузка в продукте A.
-- Продукт B *не затронут*.
+- Only export in Product A changes.
+- Product B is *not affected*.
 
-![Кнопка «Выгрузить в CSV» над таблицей отчёта](export-button.svg)
+![The “Export to CSV” button above the report table](export-button.svg)
 
-Пример файла выгрузки:
+Example export file:
 
 ```csv
 Дата;Сумма
@@ -32,9 +34,11 @@ flowchart LR
   N -->|больше 10 000| S[Сузить фильтр]
 ```
 
-## Перед согласованием
-- [x] Проблема описана словами пользователя
-- [ ] Границы подтверждены владельцем решения
+## Before Approval
 
-## Задача
+- [x] The problem is described in the user’s words
+- [ ] The decision owner has confirmed the boundaries
+
+## Task
+
 `[PILOT-001](https://jira.example.invalid/browse/PILOT-001)`

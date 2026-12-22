@@ -23,7 +23,7 @@ const pin = (rel: string) => ({
   size: statSync(resolve(dir, rel)).size,
 });
 const POSTER_SRC = 'film/renders/final/landing-route-poster.webp';
-const cues = (rel: string) => (readFileSync(resolve(dir, rel), 'utf8').match(/-->/g) ?? []).length;
+const cues = (rel: string) => readFileSync(resolve(dir, rel), 'utf8').split(' --> ').length - 1;
 
 // all inputs read and hashed before the first write: on error no mix of two builds is left behind
 const scenes: { n: number; duration: number }[] = JSON.parse(

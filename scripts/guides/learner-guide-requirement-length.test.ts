@@ -1,6 +1,9 @@
+import '../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import { glob, readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { withoutTags } from '../lib/html-text.ts';
 import { guideContent } from './guide-content.ts';
 import { isGuideId } from '../../docs/pages/sdlc-development/guides/renderer/common.ts';
 import { steps as renderSteps } from '../../docs/pages/sdlc-development/guides/renderer/steps.ts';
@@ -103,9 +106,7 @@ await test('the step for writing a delta explains strict headings, scenario step
     item.title.replaceAll('\u00a0', ' ').includes('Соберите накопительные требования и план'),
   );
   assert.ok(step, 'missing requirements step');
-  const text = renderSteps([step], '3', '')
-    .replace(/<[^>]+>/gu, '')
-    .replace(/\s+/gu, ' ');
+  const text = withoutTags(renderSteps([step], '3', '')).replace(/\s+/gu, ' ');
   for (const section of ['ADDED', 'MODIFIED', 'REMOVED', 'RENAMED']) {
     assert.ok(text.includes(`## ${section} Requirements`));
   }

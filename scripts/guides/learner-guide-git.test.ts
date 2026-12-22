@@ -1,3 +1,5 @@
+import '../i18n/edition/russian.ts';
+
 import { type LearnerGuides } from './contract/learner-guide-contract.ts';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';

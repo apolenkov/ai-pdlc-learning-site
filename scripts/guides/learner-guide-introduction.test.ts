@@ -1,6 +1,9 @@
+import '../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { visibleStepText } from './contract/learner-guide-contract.ts';
+import { withoutTags } from '../lib/html-text.ts';
 import { loadGuides, renderGuide, renderedStepHtml } from './learner-guide-test-support.ts';
 import { renderStrip, STEPS } from '../../docs/pages/sdlc-development/route-strip/strip.ts';
 import { routeState } from '../../docs/pages/sdlc-development/route-strip/model.ts';
@@ -317,7 +320,7 @@ await test('feedback F1–F2: every route guide opens with a page-level «Зач
     if (id === 'sdd') continue; // The SDD rationale is longer and makes no mention of Git
     assert.match(why, /Git/u, `guide ${id}: why this format`);
     assert.ok(
-      (why.replace(/<[^>]+>/gu, '').match(/[.!?](?:\s|$)/gu) ?? []).length <= 4,
+      (withoutTags(why).match(/[.!?](?:\s|$)/gu) ?? []).length <= 4,
       `guide ${id}: at most four sentences`,
     );
   }

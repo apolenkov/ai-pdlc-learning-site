@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { test } from 'node:test';
+import { withoutTags } from '../../lib/html-text.ts';
 import { readPageSource } from '../build/page-parts.ts';
 import { steps as factorySteps } from '../../../docs/pages/sdlc-development/guides/content/stage-sdd-steps-factory.ts';
 import { fileURLToPath } from 'node:url';
@@ -29,8 +30,7 @@ interface Box {
 const attr = (tag: string, name: string): string | undefined =>
   new RegExp(`\\s${name}="([^"]*)"`, 'u').exec(tag)?.[1];
 const plain = (html: string): string =>
-  html
-    .replace(/<[^>]*>/gu, '')
+  withoutTags(html)
     .replace(/\\u00a0|&nbsp;/gu, ' ')
     .replace(/&amp;/gu, '&')
     .trim();

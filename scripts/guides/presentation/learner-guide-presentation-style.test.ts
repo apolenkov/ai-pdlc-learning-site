@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readGuideSource } from '../guide-content.ts';
+import { readGuideSource } from '../learner-guide-test-support.ts';
 import { readLearningEnhancementsCss } from '../../site/build/learning-enhancements-css.ts';
 
 await test('collapsed step blocks share one visible expand marker with keyboard focus', async () => {

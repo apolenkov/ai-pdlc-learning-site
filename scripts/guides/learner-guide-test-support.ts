@@ -1,6 +1,14 @@
-import { readMetarepositoryGuide } from './build-metarepository-guide.ts';
+import { resolve } from 'node:path';
 import { createContext, runInContext } from 'node:vm';
-import { guideContent, readGuideScriptSource } from './guide-content.ts';
+import { isGuideId } from '../../docs/pages/sdlc-development/guides/renderer/common.ts';
+import {
+  renderLesson,
+  renderLessonBody,
+} from '../../docs/pages/sdlc-development/guides/renderer/lesson.ts';
+import { readMetarepositoryGuide } from './build-metarepository-guide.ts';
+import { bundleBrowserScript } from '../lib/bundle-browser-script.ts';
+import { withoutTags } from '../lib/html-text.ts';
+import { guideContent, readGuideScript } from './guide-content.ts';
 import { semanticCopy } from './contract/learner-guide-contract-common.ts';
 import { type LearnerGuides } from './contract/learner-guide-contract.ts';
 import { escapeHtml } from '../site/navigation/site-navigation-contract.ts';
@@ -16,99 +24,85 @@ export const loadGuides = (): Promise<LearnerGuides> => {
 
 export type GuideFooter = { nextHref: string; nextText: string; extraLinks: string[] };
 
-export type GuideLanding = { hash?: string; scrolls?: { id: string; block?: string }[] };
+const GUIDES_SOURCE = 'docs/pages/sdlc-development/guides';
 
+/** Everything a lesson is made of as text: the course data, the renderer and the script of the page. */
+export const readGuideSource = async (): Promise<string> =>
+  (
+    await Promise.all(
+      ['guide-stages.ts', 'renderer/lesson.ts', 'guide-data.ts'].map((name) =>
+        bundleBrowserScript(process.cwd(), resolve(GUIDES_SOURCE, name)),
+      ),
+    )
+  ).join('\n');
+
+export type GuideLanding = { hash: string; scrolls: { id: string; block?: string }[] };
+
+/** Run the script of a guide page over stub elements: `containers` answer every query inside the lesson. */
+export const runGuideScript = async (
+  stageId: string,
+  figureDom?: { containers: unknown[]; classes: Record<string, unknown> },
+  landing?: GuideLanding,
+): Promise<void> => {
+  const main = {
+    querySelectorAll: () => figureDom?.containers ?? [],
+    addEventListener: () => undefined,
+    classList: { add: () => undefined },
+    dataset: {},
+  };
+  const target = (id: string) => ({
+    closest: () => null,
+    querySelector: () => null,
+    scrollIntoView: (options?: { block?: string }) =>
+      landing?.scrolls.push(options?.block === undefined ? { id } : { id, block: options.block }),
+  });
+  const element = () => ({
+    setAttribute: () => undefined,
+    addEventListener: () => undefined,
+    append: () => undefined,
+  });
+  const document = {
+    body: { dataset: { stage: stageId }, append: () => undefined },
+    createElement: element,
+    getElementById: (id: string) => (id === 'guide-content' ? main : target(id)),
+    querySelector: element,
+    querySelectorAll: (): never[] => [],
+  };
+  runInContext(
+    await readGuideScript(),
+    createContext({ document, location: { hash: landing?.hash ?? '' }, ...figureDom?.classes }),
+    { timeout: 1000 },
+  );
+};
+
+const readFooter = (links: string, footer: GuideFooter): void => {
+  for (const [link, attributes, text] of links.matchAll(/<a([^>]*)>([^<]*)<\/a>/gu)) {
+    if (!attributes!.includes('id="next-stage"')) {
+      footer.extraLinks.push(link);
+      continue;
+    }
+    footer.nextHref = /href="([^"]*)"/u.exec(attributes!)?.[1] ?? '';
+    footer.nextText = text!;
+  }
+};
+
+/** The lesson as the course data gives it; the typography of commands has its own tests. */
 export const renderGuide = async (
   stageId: string,
   mutateGuides?: (guides: LearnerGuides) => void,
-  figureDom?: { containers: unknown[]; classes: Record<string, unknown> },
   footer?: GuideFooter,
-  landing?: GuideLanding,
 ): Promise<string> => {
   if (stageId === 'metarepo')
     return readMetarepositoryGuide(
       new URL('../../docs/pages/sdlc-development/guides/', import.meta.url).pathname,
     );
-  let renderedGuide = '';
-  const main = {
-    querySelectorAll: () => figureDom?.containers ?? [],
-    setAttribute: () => undefined,
-    addEventListener: () => undefined,
-    classList: { add: () => undefined },
-    dataset: {} as Record<string, string>,
-    set innerHTML(value: string) {
-      renderedGuide = value;
-    },
-    scrollIntoView: () => undefined,
-  };
-  const stubElement = () => ({
-    setAttribute: () => undefined,
-    insertAdjacentHTML: () => undefined,
-    addEventListener: () => undefined,
-    href: '',
-    textContent: '',
-    scrollIntoView: () => undefined,
-  });
-  const heading = stubElement();
-  const proof = stubElement();
-  let afterSummary = '';
-  const summary = {
-    ...stubElement(),
-    innerHTML: '',
-    insertAdjacentHTML: (_position: string, html: string) => {
-      afterSummary = html + afterSummary;
-    },
-  };
-  const nextLink = {
-    ...stubElement(),
-    insertAdjacentHTML: (_position: string, html: string) => {
-      footer?.extraLinks.push(html);
-    },
-  };
-  const documentStub = {
-    body: { dataset: { stage: stageId }, append: () => undefined },
-    createElement: () => stubElement(),
-    createDocumentFragment: () => ({ append: () => undefined }),
-    title: '',
-    getElementById: (id: string) =>
-      id === 'guide-content'
-        ? main
-        : id === 'next-stage'
-          ? nextLink
-          : landing?.scrolls
-            ? {
-                ...stubElement(),
-                closest: () => null,
-                querySelector: () => null,
-                scrollIntoView: (options?: { block?: string }) =>
-                  landing.scrolls?.push(
-                    options?.block === undefined ? { id } : { id, block: options.block },
-                  ),
-              }
-            : stubElement(),
-    querySelector: (selector: string) =>
-      ({ h1: heading, '.hero-summary': summary, '.proof strong': proof, '#next-stage': nextLink })[
-        selector
-      ] ?? stubElement(),
-    querySelectorAll: (): never[] => [],
-  };
-  const globals = {
-    document: documentStub,
-    // Browser environment: the page always has a location (empty in the default render).
-    location: { hash: landing?.hash ?? '' },
-    guideContent: structuredClone(guideContent),
-    ...figureDom?.classes,
-  };
-  const context = createContext(globals);
-  runInContext(await readGuideScriptSource('guide-stages'), context, { timeout: 1000 });
-  mutateGuides?.(globals.guideContent.stages);
-  runInContext(await readGuideScriptSource('guide-data'), context, { timeout: 1000 });
-  if (footer) {
-    footer.nextHref = nextLink.href;
-    footer.nextText = nextLink.textContent;
-  }
-  const hero = `<header class="hero"><h1>${escapeHtml(heading.textContent)}</h1><p class="hero-summary">${summary.innerHTML}</p>${afterSummary}<aside class="proof"><strong>${escapeHtml(proof.textContent)}</strong></aside></header>`;
-  return (hero + renderedGuide)
+  if (!isGuideId(stageId)) throw new Error(`Unknown guide: ${stageId}`);
+  const content = structuredClone(guideContent);
+  mutateGuides?.(content.stages);
+  const { hero, rationale, footerLinks } = renderLesson(content, stageId, '');
+  if (footer) readFooter(footerLinks, footer);
+  const header = `<header class="hero"><h1>${escapeHtml(hero.title)}</h1><p class="hero-summary">${hero.summary}</p>${rationale}${hero.actions}<aside class="proof"><strong>${escapeHtml(hero.output)}</strong></aside></header>`;
+  return (header + renderLessonBody(content, stageId, ''))
     .split(/(<pre\b[\s\S]*?<\/pre>|<code\b[\s\S]*?<\/code>)/giu)
     .map((part) => (/^<(?:pre|code)\b/iu.test(part) ? part : part.replace(/[\u00a0\u202f]/gu, ' ')))
     .join('');
@@ -176,8 +170,7 @@ export const supplementSections = (step: string): RenderedDisclosure[] => {
 };
 
 export const disclosureText = (html: string): string =>
-  html
-    .replace(/<[^>]*>/gu, ' ')
+  withoutTags(html, ' ')
     .replace(/\s+\(в новой вкладке\)/giu, '')
     .replace(/\s+↗/gu, '')
     .replace(/\s+/gu, ' ')

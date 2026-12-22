@@ -1,8 +1,11 @@
+import '../../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test from 'node:test';
 
+import { withoutTags } from '../../lib/html-text.ts';
 import { SITE_FILE_LIST } from '../build/site-file-list.ts';
 import { pageOutputPaths } from '../build/pages-route-manifest.ts';
 
@@ -43,7 +46,7 @@ await test('external links are only the checked sources of the concept', () => {
 await test('the benchmark section describes the method and carries no figures', () => {
   const section = page.match(/<section id="benchmark"[\s\S]*?<\/section>/u)?.[0] ?? '';
   assert.match(section, /время, стоимость и дефекты после ревью/u);
-  assert.doesNotMatch(section.replace(/<[^>]+>/gu, ''), /\d/u, 'no numbers before a real run');
+  assert.doesNotMatch(withoutTags(section), /\d/u, 'no numbers before a real run');
 });
 
 await test('the page keeps the owner analogies and names no private project or person', () => {

@@ -1,10 +1,11 @@
+import '../i18n/edition/russian.ts';
+
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import courseNames from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { guideContent } from '../guides/guide-content.ts';
-import { loadEnglishDictionary } from '../i18n/html.ts';
 import {
   checkLessonParts,
   exampleQuestion,
@@ -20,16 +21,8 @@ import { assertPreBlockLineStructure, assertReadingBudget } from './lesson-contr
 import * as lessonTest from './lesson-test-support.ts';
 
 const OBSERVATION = 'observation';
-const observationCatalogs = [
-  'guides-o1-observation-01',
-  'guides-o1-observation-02',
-  'guides-o1-observation-03',
-] as const;
 const routeNumbers = courseNames.route.map((step) => [step.id, step.number]);
-const dictionaries = lessonTest.lessonDictionaries(
-  'guides/o1-observation.html',
-  observationCatalogs,
-);
+const dictionaries = lessonTest.lessonDictionaries('guides/o1-observation.html');
 const isStringRecord = (value: unknown): value is Record<string, string> =>
   typeof value === 'object' &&
   value !== null &&
@@ -61,7 +54,7 @@ await test('the observation lesson is the last unnumbered route step in Testing 
   );
 });
 
-await test('lesson 07 references lesson 06 release.md fields and decision wording in three languages', () => {
+await test('lesson 07 references lesson 06 release.md fields and decision wording in three languages', async () => {
   const prerequisite = guideContent.prerequisites[OBSERVATION][0]!;
   const action = guideContent.stages[OBSERVATION].steps[0]!.actions[0]!;
   assert.ok(action.includes('продолжить выпуск') && action.includes('остановить и вернуться'));
@@ -107,9 +100,10 @@ await test('lesson 07 references lesson 06 release.md fields and decision wordin
     ],
   };
   for (const field of fields.ru) assert.ok(prerequisite.includes(field), field);
-  const english = lessonTest.findLessonTranslation(prerequisite, dictionaries.en) ?? '';
+  const english = (await lessonTest.englishGuideContent()).prerequisites[OBSERVATION][0]!;
+  assert.equal(lessonTest.russianLessonText(english, 'guides-preparation'), prerequisite);
   for (const field of fields.en) assert.ok(english.includes(field), field);
-  const hebrew = lessonTest.findLessonTranslation(prerequisite, dictionaries.he) ?? '';
+  const hebrew = lessonTest.findLessonTranslation(english, dictionaries.he) ?? '';
   for (const field of fields.he) assert.ok(hebrew.includes(field), field);
 });
 
@@ -156,23 +150,20 @@ await test('the lesson has exactly five parts: goal, example, task, self-check, 
 
 await test('the five parts are present in Russian, English and Hebrew; the unnumbered lesson is labelled by the Testing and release group', async () => {
   const html = await lessonTest.renderLessonGuide(OBSERVATION);
+  const english = await lessonTest.renderEnglishLesson(OBSERVATION);
   assert.equal(
-    lessonTest.lessonRouteLabel(
-      { number: '', group: 'check', title: 'Наблюдение за результатом' },
-      'en',
-    ),
+    await lessonTest.englishRouteLabel(OBSERVATION),
     'Testing and release · Observing the outcome',
   );
   assert.equal(
-    lessonTest.findLessonTranslation(
-      'Проверка и выпуск · Наблюдение за результатом',
-      dictionaries.en,
-    ),
-    'Testing and release · Observing the outcome',
+    lessonTest
+      .findLessonTranslation('Testing and release · Observing the outcome', dictionaries.ru)
+      ?.replaceAll('\u00a0', ' '),
+    'Проверка и выпуск · Наблюдение за результатом',
   );
   assert.equal(
     lessonTest.findLessonTranslation(
-      'Проверка и выпуск · Наблюдение за результатом',
+      'Testing and release · Observing the outcome',
       dictionaries.he,
     ),
     'בדיקות ושחרור · ניטור התוצאה',
@@ -184,20 +175,19 @@ await test('the five parts are present in Russian, English and Hebrew; the unnum
   } as const;
   lessonTest.assertLessonHeading(html, expectedHeadings.ru, 'ru heading');
   for (const locale of ['en', 'he'] as const) {
-    const localized = lessonTest.translateLessonHtml(html, locale, dictionaries);
+    const localized = lessonTest.translateLessonHtml(english, locale, dictionaries);
     lessonTest.assertLessonHeading(localized, expectedHeadings[locale], `${locale}: heading`);
     lessonTest.assertLocalizedLessonFrame(localized, locale, observationFile);
     const text = localized.replace(/<[^>]+>/gu, ' ');
     assert.doesNotMatch(text, /[\u0400-\u04ff]/u, `${locale}: untranslated Russian text`);
   }
-  const englishCatalogs = loadEnglishDictionary(observationCatalogs);
-  for (const [source, target] of Object.entries(englishCatalogs)) {
-    assert.doesNotMatch(target, /[«»]/u, `English catalog has Russian quotes: ${source}`);
-  }
+  for (const source of Object.keys(dictionaries.ru))
+    assert.doesNotMatch(source, /[«»]/u, `English text has Russian quotes: ${source}`);
 });
 
 await test('English and Hebrew examples and templates keep the line structure, task data and task question', async () => {
   const html = await lessonTest.renderLessonGuide(OBSERVATION);
+  const english = await lessonTest.renderEnglishLesson(OBSERVATION);
   const ru = lessonTest.fullPreBlocks(html);
   assert.equal(ru.length, 2, 'the example and template full blocks are rendered');
   assert.ok(ru[0]!.includes(exampleQuestion));
@@ -207,7 +197,7 @@ await test('English and Hebrew examples and templates keep the line structure, t
   assert.ok(ru[1]!.includes(taskData));
   for (const locale of ['en', 'he'] as const) {
     const blocks = lessonTest.fullPreBlocks(
-      lessonTest.translateLessonHtml(html, locale, dictionaries),
+      lessonTest.translateLessonHtml(english, locale, dictionaries),
     );
     assertPreBlockLineStructure(ru, blocks, locale);
     for (const [index, block] of blocks.entries()) {
@@ -241,8 +231,8 @@ await test('English and Hebrew examples and templates keep the line structure, t
 });
 
 await test('Hebrew diagram labels keep Hebrew first and no doubled preposition in the catalogs', async () => {
-  const html = await lessonTest.renderLessonGuide(OBSERVATION);
-  const localized = lessonTest.translateLessonHtml(html, 'he', dictionaries);
+  const english = await lessonTest.renderEnglishLesson(OBSERVATION);
+  const localized = lessonTest.translateLessonHtml(english, 'he', dictionaries);
   const figure = lessonTest.hebrewLessonFigure(localized);
   lessonTest.assertHebrewFigureLabels(figure, (text) => {
     assert.doesNotMatch(text, /\d \d{3}/u, `Hebrew figure number is split by a space: ${text}`);
@@ -275,14 +265,13 @@ await test('the stage 07 maturity map points Practice to the new lesson and the 
     page,
     /stage-maturity__note|guides\/(?:s3-openspec|d1-delivery|p4-metarepository)\.html/u,
   );
-  assert.ok(
-    lessonTest.hasEnglishLessonTranslation('Практика: наблюдение за результатом →', [
-      'shared-maturity-02',
-    ]),
+  assert.equal(
+    lessonTest.russianLessonText('Practice: observing the outcome →', 'shared'),
+    'Практика: наблюдение за результатом →',
   );
   assert.ok(
     lessonTest.hasHebrewLessonTranslation(
-      'Практика: наблюдение за результатом →',
+      'Practice: observing the outcome →',
       'observation-maturity-map.html',
     ),
   );

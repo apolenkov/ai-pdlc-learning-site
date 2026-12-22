@@ -4,96 +4,96 @@ import { releaseFigureHtml } from './stage-release-figure.ts';
 
 const releaseExample = `# Release: limit-credit-amount
 
-Учебный пример: события вымышлены. Настоящей среды выпуска у учебного примера нет; учебная среда — локальный запуск сервиса после npm run dev.
-Предмет примера: выпуск limit-credit-amount, проверка после выпуска прошла без отклонений.
-Вопрос примера: какие поля записи доказывают, что выпуск прошёл, а способ вернуться проверен до выпуска?
-Основание решения: принятое требование, а не ответ модели или кода.
-Версия: 1.4.0 по SemVer (MAJOR.MINOR.PATCH).
-Коммит: 7c2e9a4b1d3f5e6a8c0b2d4f6a8c0e1b3d5f7a9c.
-Среда: учебная — локальный запуск сервиса после npm run dev.
-До выпуска: [verification.md](verification.md) — границы суммы, неверный ввод и очистка результатов пройдены на этом коммите.
-После выпуска: в учебной среде 10 000 и 100 000 000 ₽ считаются, 9 999 и 100 000 001 ₽ дают ошибку и «—», очистка результатов работает; отклонений нет.
-Черновик записи: ИИ по фактам владельца продукта и шаблону.
-Решение принял: владелец продукта «Кредитный калькулятор».
-Условие возврата: если после выпуска хотя бы один сценарий из verification.md не проходит — неверный ввод считает вместо ошибки и «—» или теряется результат.
-Способ вернуться проверен до выпуска: git tag -a v1.4.0 -m "limit-credit-amount 1.4.0"; во временной копии git revert --no-edit 7c2e9a4b1d3f5e6a8c0b2d4f6a8c0e1b3d5f7a9c; npm run check и npm run dev вернули прежнее поведение.
-Решение: продолжить выпуск.`;
+Learning example: events are fictional. The learning example has no real release environment; the learning environment is a local service run after npm run dev.
+Example subject: the limit-credit-amount release passed the post-release check without deviations.
+Example question: which fields prove the release passed, and that the way back was tested before release?
+Decision basis: the accepted requirement, not a model answer or code.
+Version: 1.4.0 as SemVer (MAJOR.MINOR.PATCH).
+Commit: 7c2e9a4b1d3f5e6a8c0b2d4f6a8c0e1b3d5f7a9c.
+Environment: learning — local service run after npm run dev.
+Before release: [verification.md](verification.md) — amount boundaries, invalid input, and clearing results passed at this commit.
+After release: in the learning environment 10 000 and 100 000 000 ₽ are calculated, 9 999 and 100 000 001 ₽ give an error and “—”, clearing results works; no deviations.
+Record draft: AI from the product owner’s facts and the template.
+Decision made by: the product owner of “Credit calculator”.
+Return condition: if after release at least one scenario from verification.md fails — invalid input calculates instead of an error and “—”, or a result is lost.
+Way back tested before release: git tag -a v1.4.0 -m "limit-credit-amount 1.4.0"; in a temporary copy git revert --no-edit 7c2e9a4b1d3f5e6a8c0b2d4f6a8c0e1b3d5f7a9c; npm run check and npm run dev returned the previous behavior.
+Decision: continue the release.`;
 
 const releaseTemplate = `# Release: limit-credit-amount
 
-Учебный пример: события вымышлены. Настоящей среды выпуска у учебного примера нет; учебная среда — <название учебной среды словами>.
-Вопрос задания: что делать, если после выпуска на 9 999 ₽ остался прежний платёж вместо ошибки и «—» — продолжать выпуск или вернуться?
-Основание решения: <какое принятое требование обосновывает решение>.
-Версия: <версия по SemVer: MAJOR.MINOR.PATCH>.
-Коммит: <полный SHA из git rev-parse HEAD>.
-Среда: <учебная среда словами>.
-До выпуска: [verification.md](verification.md) — <какие проверки пройдены на этом коммите>.
-После выпуска: <что проверено в учебной среде после выпуска и какой результат>.
-Черновик записи: <кто готовил черновик и по каким фактам; или «без черновика»>.
-Решение принял: <человек: роль и имя>.
-Условие возврата: <наблюдаемое отклонение, при котором возвращаемся>.
-Способ вернуться проверен до выпуска: <команды и что они показали>.
-Решение: <продолжить выпуск | остановить и вернуться>.`;
+Learning example: events are fictional. The learning example has no real release environment; the learning environment is <name the learning environment in words>.
+Task question: what to do if after release on 9 999 ₽ the previous payment remained instead of an error and “—” — continue the release or go back?
+Decision basis: <which accepted requirement supports the decision>.
+Version: <SemVer version: MAJOR.MINOR.PATCH>.
+Commit: <full SHA from git rev-parse HEAD>.
+Environment: <learning environment in words>.
+Before release: [verification.md](verification.md) — <which checks passed at this commit>.
+After release: <what was checked in the learning environment after release and the result>.
+Record draft: <who prepared the draft and from which facts; or “no draft”>.
+Decision made by: <a person: role and name>.
+Return condition: <observed deviation that makes us return>.
+Way back tested before release: <commands and what they showed>.
+Decision: <continue the release | stop and go back>.`;
 
 export const stage: LearnerGuide = {
   title: courseNames.guides.release.title,
   summary:
-    'Вы решите по принятому требованию, продолжать выпуск limit-credit-amount или остановить его и вернуться, и запишете решение в release.md.',
+    'You will decide from the accepted requirement whether to continue the limit-credit-amount release or stop it and go back, and record the decision in release.md.',
   output:
-    'Файл openspec/changes/limit-credit-amount/release.md: версия и полный SHA, среда, ссылка на verification.md, проверки до и после выпуска, кто решил, условие возврата, проверенный способ вернуться и решение: продолжить выпуск или остановить и вернуться.',
+    'File openspec/changes/limit-credit-amount/release.md: version and full SHA, environment, link to verification.md, checks before and after release, who decided, return condition, a tested way back, and decision: continue the release or stop and go back.',
   check: [
-    'В release.md записаны версия по SemVer, полный SHA этого выпуска и среда словами?',
-    'Ссылка на свой verification.md из урока 05 ведёт в той же папке, а проверки до выпуска привязаны к коммиту?',
-    'Условие возврата — наблюдаемое отклонение, а способ вернуться (git tag, git revert, npm run check, npm run dev) проверен до выпуска и записан?',
-    'Записаны проверка после выпуска, основание из принятого требования и решение продолжить выпуск или остановить и вернуться; его принял человек?',
-    'Учебная среда названа словами, а настоящая среда выпуска и вымышленные события — как учебные?',
+    'Does release.md record the SemVer version, the full SHA of this release, and the environment in words?',
+    'Does the link point to your own verification.md from lesson 05, and are the pre-release checks tied to the commit?',
+    'Is the return condition an observed deviation, and is the way back (git tag, git revert, npm run check, npm run dev) tested before release and recorded?',
+    'Are the post-release check, the basis from the accepted requirement, and the decision to continue the release or stop and go back recorded; did a person make it?',
+    'Is the learning environment named in words, and are the real release environment and fictional events marked as learning?',
   ],
   checkAnswer:
-    '<p><strong>Разобранный ответ.</strong> В задании после выпуска на 9 999 ₽ остался прежний платёж вместо ошибки и «—»: это нарушает принятое требование, поэтому срабатывает условие возврата. Решение — остановить и вернуться к прежней версии. Способ возврата проверен до выпуска: тег на коммите этого выпуска, во временной копии <code>git revert --no-edit &lt;FULL_SHA&gt;</code> отменяет его новым коммитом, затем <code>npm run check</code> и <code>npm run dev</code> показывают прежнее поведение. Решение принимает человек; модель готовит лишь черновик записи. Исправление выходит новой версией по SemVer: содержимое выпущенной версии не меняют.</p>',
+    '<p><strong>Worked answer.</strong> In the task, after release on 9 999 ₽ the previous payment remained instead of an error and “—”: this violates the accepted requirement, so the return condition triggers. The decision is to stop and go back to the previous version. The way back was tested before release: the tag is on this release commit, and in a temporary copy <code>git revert --no-edit &lt;FULL_SHA&gt;</code> cancels it with a new commit, then <code>npm run check</code> and <code>npm run dev</code> show the previous behavior. A person makes the decision; the model prepares only a draft record. The fix ships as a new SemVer version: the contents of a released version are not changed.</p>',
   next: null,
   tools: ['VS Code', 'Git', 'Node.js 26 LTS', 'OpenSpec CLI', 'Markdown'],
   roles: [
-    'Владелец продукта решает выпуск и возврат; аналитик подтверждает результаты по требованию; разработчик собирает, запускает и проверяет возврат.',
-    'Модель (ИИ) по желанию готовит только черновик по вашим фактам и шаблону и без вашей команды файлы не меняет; выпуск и возврат подтверждает человек.',
+    'The product owner decides on release and return; the analyst confirms results against the requirement; the developer builds, runs, and tests the way back.',
+    'At your option, the model (AI) prepares only a draft from your facts and the template and does not change files without your command; a person confirms the release and return.',
   ],
   corporate:
-    'Храните release.md в папке изменения OpenSpec рядом с verification.md и требованиями: validate принимает файл.',
+    'Keep release.md in the OpenSpec change folder next to verification.md and the requirements: validate accepts the file.',
   workaround:
-    'Если кода или verification.md нет, заполните шаблон по фактам и отметьте непроверенные пункты.',
+    'If code or verification.md is unavailable, fill in the template from the facts and mark unverified items.',
   steps: [
     {
-      title: 'Запись выпуска в release.md',
+      title: 'Release record in release.md',
       links: [
-        ['Semantic Versioning: спецификация 2.0.0', 'https://semver.org/'],
+        ['Semantic Versioning: specification 2.0.0', 'https://semver.org/'],
         ['Git: git tag', 'https://git-scm.com/docs/git-tag'],
         ['Git: git revert', 'https://git-scm.com/docs/git-revert'],
       ],
       actions: [
-        'Откройте принятое изменение: <code>openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md</code>, <code>tasks.md</code> и свой <code>verification.md</code> из урока 05. Требования — в <a href="examples/credit-calculator-intents/intent-2-credit-limit.html">замысле «Лимит суммы из системы банка»</a> (<a href="examples/credit-calculator-intents/intent-2-credit-limit.md" download>Скачать .md</a>). Откройте свой <code>release.md</code> в папке изменения: уже написанное сохраните, недостающее дополните по шаблону; если файла нет, создайте его из шаблона. Остальные файлы и код не меняйте.',
-        'До выпуска выберите версию по SemVer: MAJOR — несовместимые изменения, MINOR — новые возможности с сохранением совместимости, PATCH — исправления с сохранением совместимости. Полный SHA выпуска возьмите из <code>git rev-parse HEAD</code>. Способ вернуться проверьте в копии с историей:<pre><code>git clone &lt;папка кода&gt; &lt;временная папка&gt;</code></pre>Затем:<pre><code>cd &lt;временная папка&gt;</code></pre>Тег:<pre><code>git tag -a v&lt;версия&gt; -m "limit-credit-amount &lt;версия&gt;"</code></pre>Отмените его коммит:<pre><code>git revert --no-edit &lt;FULL_SHA&gt;</code></pre>Для merge-коммита (слияние в main, как MR):<pre><code>git revert --no-edit -m 1 &lt;FULL_SHA&gt;</code></pre>Сборка и запуск из практикума:<pre><code>npm run check</code></pre><pre><code>npm run dev</code></pre>Проверьте прежнее поведение и остановите <code>npm run dev</code> перед следующим шагом. Команды, вывод и результат запишите в <code>release.md</code>.',
-        'Запишите в <code>release.md</code> версию, полный SHA, учебную среду словами, ссылку на <code>verification.md</code> относительно <code>release.md</code>, проверки до выпуска на этом коммите, итог репетиции и условие возврата — наблюдаемое отклонение, при котором возвращаетесь. Учебные события вымышлены, настоящей среды выпуска нет. Модель (ИИ) можно не использовать: она готовит лишь черновик по вашим фактам и шаблону; решение принимает человек, файлы без вашей команды модель не меняет.',
-        'Вопрос задания: что делать, если после выпуска на 9 999 ₽ остался прежний платёж вместо ошибки и «—» — продолжать выпуск или вернуться? Сверьте наблюдение с принятым требованием и решите: продолжать выпуск или остановить и вернуться. Схема и пример — о другом выпуске; их строки не переносите. Запишите в <code>release.md</code> проверку после выпуска, основание из требования, кто и что решил.',
-        'Проверьте форму записи в OpenSpec:<pre><code>npm exec openspec -- validate limit-credit-amount --strict --store sdd-credit-calculator-product-meta</code></pre>Ожидается <code>Change &#39;limit-credit-amount&#39; is valid</code>; команда проверяет форму, а не правильность решения о выпуске.',
+        'Open the accepted change: <code>openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md</code>, <code>tasks.md</code> and your <code>verification.md</code> from lesson 05. Requirements are in <a href="examples/credit-calculator-intents/intent-2-credit-limit.html">intent “Amount limit from the bank system”</a> (<a href="examples/credit-calculator-intents/intent-2-credit-limit.md" download>Download .md</a>). Open your <code>release.md</code> in the change folder: keep what is already written and add the missing lines from the template; if the file does not exist, create it from the template. Do not change other files or the code.',
+        'Before release, choose the version by SemVer: MAJOR — incompatible changes, MINOR — new features with backward compatibility, PATCH — fixes with backward compatibility. Take the full SHA of the release from <code>git rev-parse HEAD</code>. Test the way back in a copy with history:<pre><code>git clone &lt;папка кода&gt; &lt;временная папка&gt;</code></pre>Then:<pre><code>cd &lt;временная папка&gt;</code></pre>Tag:<pre><code>git tag -a v&lt;версия&gt; -m "limit-credit-amount &lt;версия&gt;"</code></pre>Cancel its commit:<pre><code>git revert --no-edit &lt;FULL_SHA&gt;</code></pre>For a merge commit (a merge into main, as an MR):<pre><code>git revert --no-edit -m 1 &lt;FULL_SHA&gt;</code></pre>Build and run from the workshop:<pre><code>npm run check</code></pre><pre><code>npm run dev</code></pre>Check the previous behavior and stop <code>npm run dev</code> before the next step. Write the commands, output, and result into <code>release.md</code>.',
+        'Write into <code>release.md</code> the version, full SHA, learning environment in words, and a link to <code>verification.md</code> relative to <code>release.md</code>, pre-release checks at this commit, the rehearsal result and the return condition — the observed deviation that makes you go back. The learning events are fictional; there is no real release environment. You do not have to use the model (AI): it prepares only a draft from your facts and the template; a person decides, and without your command the model does not change files.',
+        'Task question: what to do if after release on 9 999 ₽ the previous payment remained instead of an error and “—” — continue the release or go back? Check the observation against the accepted requirement and decide: continue the release or stop and go back. The diagram and example cover another release; do not copy their lines into your file. Write into <code>release.md</code> the post-release check, the basis from the requirement, and who decided what.',
+        'Check the record form in OpenSpec:<pre><code>npm exec openspec -- validate limit-credit-amount --strict --store sdd-credit-calculator-product-meta</code></pre>Expected <code>Change &#39;limit-credit-amount&#39; is valid</code>; the command checks form, not whether the release decision is right.',
       ],
       example: {
-        label: 'Пример · release.md успешного выпуска (учебный)',
+        label: 'Example · release.md for a successful release (learning)',
         i18nPre: 'template',
         content: releaseExample,
       },
       examples: [
         {
-          label: 'Шаблон · release.md (дополните свой файл)',
+          label: 'Template · release.md (complete your file)',
           i18nPre: 'template',
           content: releaseTemplate,
         },
       ],
       result:
-        'В <code>openspec/changes/limit-credit-amount/release.md</code> лежит заполненная запись: версия и полный SHA, учебная среда, ссылка на verification.md, проверки до и после выпуска, решение человека, условие возврата и проверенный способ вернуться.',
+        'In <code>openspec/changes/limit-credit-amount/release.md</code> there is a completed record: version and full SHA, learning environment, link to verification.md, checks before and after release, the person’s decision, return condition, and a tested way back.',
       trouble:
-        'При отклонении после выпуска не подгоняйте условие возврата под прежнее решение: сверьтесь с требованием и проверенным способом вернуться.',
+        'If a deviation is found after release, do not bend the return condition to fit the earlier decision: check against the requirement and the tested way back.',
       advanced: null,
       figure: { html: releaseFigureHtml },
-      nextUse: { href: 'index.html#course-map', label: 'Карта курса' },
+      nextUse: { href: 'index.html#course-map', label: 'Course map' },
     },
   ],
 };

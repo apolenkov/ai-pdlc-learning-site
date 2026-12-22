@@ -2,82 +2,80 @@ import type { ReferenceGlossaryGroup } from '../types.ts';
 
 export const aiControls: ReferenceGlossaryGroup = {
   key: 'ai-controls',
-  label: 'ИИ-контур и контроль',
-  description: 'Полномочия, безопасность, модели и оценка качества.',
+  label: 'AI environment and controls',
+  description: 'Authority, security, models, and quality evaluation.',
   entries: [
     {
       term: 'Guardrails',
       definition:
-        'Технические и организационные ограничения, которые удерживают работу ИИ в разрешённых границах.',
+        'Technical and organizational constraints that keep AI work within permitted boundaries.',
     },
     {
-      term: 'Резервный сценарий',
+      term: 'Fallback plan',
       definition:
-        'Переход на другую модель, инструмент или ручную обработку при ошибке основного варианта.',
+        'Switching to another model, tool, or manual process when the primary option fails.',
     },
     {
-      term: 'Журналирование',
+      term: 'Logging',
       definition:
-        'Сохранение запросов, ответов, изменений и действий для контроля и последующего разбора.',
+        'Recording prompts, responses, changes, and actions for oversight and later investigation.',
     },
     {
       term: 'Audit trail',
-      definition: 'Полная проверяемая история действий, решений и изменений.',
+      definition: 'A complete, verifiable history of actions, decisions, and changes.',
     },
     {
-      term: 'Откат',
-      definition:
-        'Возврат к предыдущему рабочему состоянию после неудачного или рискованного изменения.',
+      term: 'Rollback',
+      definition: 'Restoring the previous working state after an unsuccessful or risky change.',
     },
     {
-      term: 'Подтверждение человека',
+      term: 'Human approval',
       definition:
-        'Обязательное подтверждение ответственным сотрудником перед выполнением важного или рискованного действия.',
+        'Required approval from a responsible person before an important or risky action is carried out.',
     },
     {
       term: 'Tool use',
-      definition:
-        'Способность модели обращаться к разрешённым инструментам и API для выполнения ограниченных действий.',
+      definition: "A model's ability to use authorized tools and an API for bounded actions.",
     },
     {
       term: 'Kimi K3.1 Pro',
       definition:
-        'Открытая по весам модель Moonshot AI. Для размещения on-prem требуются высокопроизводительный GPU-кластер и отдельная оценка качества, стоимости и безопасности.',
+        'An open-weight model from Moonshot AI. On-prem deployment requires a high-performance GPU cluster and a separate assessment of quality, cost, and security.',
     },
     {
-      term: 'GPT-6.2 Sol и GPT-6.3 Astra',
+      term: 'GPT-6.2 Sol and GPT-6.3 Astra',
       definition:
-        'Облачные модели OpenAI. Sol подходит для повседневной работы, Astra — для сложных задач. Глубина рассуждения задаётся отдельно. Версии указаны на 22.12.2026.',
+        'OpenAI cloud models. Sol suits everyday work, while Astra suits complex tasks. Reasoning effort is a separate setting. Versions are as of 22 December 2026.',
     },
     {
       term: 'Reasoning effort',
       definition:
-        'Настройка глубины рассуждения модели. Более высокий режим может повысить качество на сложных задачах, но обычно увеличивает время и стоимость.',
+        'A setting that controls how deeply a model reasons. A higher setting may improve quality on complex tasks, but usually increases time and cost.',
     },
     {
       term: 'Open-weight',
       definition:
-        'Модель, веса которой можно разместить в собственном контуре в рамках её лицензии. Это не означает, что размещение будет дешёвым или простым.',
+        'A model whose weights may be deployed in your own environment under its license. This does not mean deployment will be inexpensive or straightforward.',
     },
     {
-      term: 'GPU-кластер',
+      term: 'GPU cluster',
       definition:
-        'Группа высокопроизводительных ускорителей и серверов, которые совместно запускают крупную ИИ-модель.',
+        'A group of high-performance accelerators and servers that run a large AI model together.',
     },
     {
       term: 'MoE',
       definition:
-        'Mixture of Experts — архитектура, в которой для каждого запроса активируется только часть параметров модели.',
+        "Mixture of Experts: an architecture that activates only part of a model's parameters for each request.",
     },
     {
-      term: 'Оценка качества ИИ',
+      term: 'AI quality evaluation',
       definition:
-        'Набор повторяемых проверок на типовых задачах организации, который сравнивает качество, риск, время и стоимость моделей и настроек.',
+        'A repeatable set of checks on representative organizational tasks, used to compare model quality, risk, time, and cost.',
     },
     {
-      term: 'ИИ-зрелость',
+      term: 'AI maturity',
       definition:
-        'Степень, в которой организация управляет сценариями ИИ: от неуправляемого использования до масштабируемых агентов с контролем риска.',
+        'How effectively an organization manages AI use cases, from unmanaged use to scalable agents with risk controls.',
     },
   ],
 };

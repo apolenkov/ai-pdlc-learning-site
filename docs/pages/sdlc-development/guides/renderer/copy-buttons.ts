@@ -1,3 +1,6 @@
+import { decodeHtmlEntities } from '../../i18n/core.ts';
+import { escapeAttribute, htmlTokens } from './html-text.ts';
+
 /**
  * The caption names the block's own action: the page repeats the "Via terminal" disclosure nine
  * times, so the first command line is the only per-block context the shared layer gets (R-3).
@@ -17,9 +20,13 @@ export const truncateContext = (action: string): string => {
   return kept ? `${kept}…` : `${action.slice(0, CONTEXT_LIMIT - 3).trimEnd()}…`;
 };
 
-const contextLabel = (pre: HTMLElement): string => {
+const contextLabel = (body: string): string => {
   const firstLine =
-    (pre.textContent ?? '')
+    decodeHtmlEntities(
+      htmlTokens(body)
+        .filter((token) => !token.startsWith('<'))
+        .join(''),
+    )
       .split('\n')
       .map((line) => line.trim())
       .find((line) => line.length > 0) ?? '';
@@ -27,42 +34,28 @@ const contextLabel = (pre: HTMLElement): string => {
 };
 
 /**
- * A terminal block is a real command block: a <pre> that carries a <code> child.
+ * A terminal block is a real command block: a <pre> that carries a <code> child and no tabindex of its own.
  * The R-1 example preview is plain text (no code, aria-hidden) and must stay out of the enhancer —
  * otherwise it gets a second, dead copy button and becomes focusable while hidden.
  */
-/** Structural parameter: the enhancer only needs the element's querySelector. */
-export const isTerminalBlock = (pre: { querySelector: (selector: string) => unknown }): boolean =>
-  pre.querySelector('code') !== null;
+const isTerminalBlock = (attributes: string, body: string): boolean =>
+  !/\stabindex\s*=/u.test(attributes) && /<code\b/u.test(body);
 
-/** Static toolbar skeleton: the label goes in through textContent, never through interpolated HTML. */
-export const TERMINAL_TOOLBAR_HTML =
-  '<div class="example-toolbar"><strong></strong><button type="button" class="copy-example">Скопировать</button></div><span class="copy-status" role="status" aria-live="polite"></span>';
-
-export const addTerminalCopyButtons = (): void => {
-  // Terminal command blocks (<pre><code> inside a collapsed "Via terminal") get the same copy button as exercise blocks.
-  document.querySelectorAll<HTMLElement>('#guide-content pre:not([tabindex])').forEach((pre) => {
-    if (!isTerminalBlock(pre)) return;
-    const context = contextLabel(pre);
-    const wrapper = document.createElement('div');
-    wrapper.className = 'terminal-copy';
-    wrapper.innerHTML = TERMINAL_TOOLBAR_HTML;
+/** Terminal command blocks (<pre><code> inside a collapsed "Via terminal") get the same copy button as exercise blocks. */
+export const addTerminalCopyButtons = (html: string): string =>
+  html.replace(/<pre\b([^>]*)>([\s\S]*?)<\/pre>/gu, (block, attributes: string, body: string) => {
+    if (!isTerminalBlock(attributes, body)) return block;
     // The caption repeated the command below, so only the screen-reader name stays (owner, A).
-    wrapper
-      .querySelector('button')
-      ?.setAttribute('aria-label', `Скопировать: ${context || 'текст команды'}`);
-    pre.setAttribute('tabindex', '0');
-    pre.replaceWith(wrapper);
-    wrapper.children[0]?.after(pre);
+    const label = escapeAttribute(`Copy: ${contextLabel(body) || 'command text'}`);
+    return `<div class="terminal-copy"><div class="example-toolbar"><strong></strong><button type="button" class="copy-example" aria-label="${label}">Copy</button></div><pre${attributes} tabindex="0">${body}</pre><span class="copy-status" role="status" aria-live="polite"></span></div>`;
   });
-};
 
 /**
  * How long the button itself shows "Copied ✓": the eye is on the button, not on a line below the
  * block.
  */
 const COPIED_MS = 2000;
-const COPIED_LABEL = 'Скопировано ✓';
+const COPIED_LABEL = 'Copied ✓';
 
 const showCopied = (button: HTMLButtonElement): void => {
   const idle = button.dataset['idleLabel'] ?? button.textContent ?? '';
@@ -83,11 +76,11 @@ const copyExample = async (button: HTMLButtonElement): Promise<void> => {
   try {
     await navigator.clipboard.writeText(code.textContent ?? '');
     status.removeAttribute('data-copy-state');
-    status.textContent = 'Скопировано';
+    status.textContent = 'Copied';
     showCopied(button);
   } catch {
     status.setAttribute('data-copy-state', 'error');
-    status.textContent = 'Не удалось скопировать. Выделите текст блока и скопируйте вручную.';
+    status.textContent = 'Copying failed. Select the block text and copy it manually.';
   }
 };
 

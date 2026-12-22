@@ -37,13 +37,13 @@ export const addSeconds = (store: Store, stageId: string, seconds: number): Time
  * "≈ 1 min".
  */
 const spent = (seconds: number): string =>
-  seconds < 60 ? 'меньше минуты' : `≈\u00a0${Math.round(seconds / 60)}\u00a0мин`;
+  seconds < 60 ? 'under a minute' : `about ${Math.round(seconds / 60)} min`;
 
 /** Only stages of the route count towards the total, so a renamed or removed step leaves no stale minutes. */
 export const renderReading = (times: Times, stageId: string): string => {
   const here = times[stageId] ?? 0;
   const route = STEPS.reduce((sum, step) => sum + (times[step.id] ?? 0), 0);
-  return `На этом шаге вы провели ${spent(here)}, на всём маршруте — ${spent(route)}. Время хранится только в этом браузере и никуда не отправляется; считается, пока вкладка на экране.`;
+  return `On this step, you spent ${spent(here)}; on the full route, ${spent(route)}. Time stays in this browser and is not sent anywhere; it counts while the tab is visible.`;
 };
 
 // shortcut: a visible tab counts even if the reader stepped away; a gap between ticks (sleep, frozen tab) counts at most two ticks.

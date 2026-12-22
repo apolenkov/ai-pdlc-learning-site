@@ -43,7 +43,7 @@
         const def = (txt, at, off) => {
           const a = Kit.aside(S, { parent: s2, x: 96, y: 470, w: 1100, tail: false, html: `<div class="sc-def">${txt}</div>` });
           a.show(at); if (off != null) a.hide(off);
-          rd(txt.replace(/<[^>]+>/g, ""), at, off != null ? off : T2_OUT);
+          rd(a.el.querySelector(".sc-def").textContent, at, off != null ? off : T2_OUT);
         };
         def("Простой текст с разметкой, понятный человеку и модели", t("простой"), t("Версии") - 0.15);
         def("Запоминает каждое состояние файла: что, когда и почему", t("программа"), t("Общее") - 0.3);

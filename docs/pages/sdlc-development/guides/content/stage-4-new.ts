@@ -12,27 +12,27 @@ import { steps as nextSteps } from './stage-4-new-step-next.ts';
 export const stage: LearnerGuide = {
   title: courseNames.guides['4-new'].title,
   rationale:
-    '<p>Проблема: новый продукт начинался с документа Word или страницы Confluence, а связь требований с будущим кодом появлялась позже. Цель: сразу создать метарепозиторий и записать первое изменение в Markdown и OpenSpec. Git хранит все версии, поэтому история продукта с самого начала доступна людям и модели.</p>',
+    '<p>Problem: a new product started with a Word document or Confluence page, and its requirements were connected to future code only later. Goal: create the metarepository and record the first change in Markdown and OpenSpec from the start. Git keeps every version, so the product history is available to people and the model from day one.</p>',
   summary:
-    'Ветви шага 6 — новый и действующий продукт. Вход — пустой репозиторий от организатора и\u00a0запрос владельца продукта. Выход — окружение метарепозитория и\u00a0принятое изменение add-monthly-payment с\u00a0ADDED-требованиями. Модель готовит черновики, независимая модель проверяет источники, люди дают одобрение. Главная спецификация появится после реализации и\u00a0архива на этапе разработки; дальше вы работаете как на\u00a0шаге\u00a05\u00a0«Контекст продукта».',
-  tools: ['VS Code', 'Kilo Code', 'корпоративная модель', 'Git', 'OpenSpec'],
+    'Step 6 has two paths: a new product and an existing product. Start with an empty repository supplied by the organizer and the product owner’s request. The outcome is a metarepository environment and an accepted add-monthly-payment change with ADDED requirements. The model drafts the materials, an independent model checks the sources, and people approve the result. The main specification is created after implementation and archiving during the development stage; after that, continue as in step 5 “Product context.”',
+  tools: ['VS Code', 'Kilo Code', 'corporate model', 'Git', 'OpenSpec'],
   roles: [
-    'Аналитик ведёт подготовку, сверяет требования с\u00a0замыслом и\u00a0ответами владельца продукта.',
-    'Владелец продукта пишет замысел, отвечает на вопросы и\u00a0утверждает README.md.',
-    'Техлид утверждает AGENTS.md — правила работы модели — и\u00a0проверяет реализуемость требований.',
-    'Владелец продукта даёт одобрение; аналитик и\u00a0техлид оставляют обязательные комментарии. Архитектор подключается по признакам или при споре.',
-    'Модель готовит черновики и\u00a0независимо проверяет источники; одобрение людей она не даёт.',
-    'Разработчик реализует принятое изменение и\u00a0архивирует его после приёмки кода на этапе разработки.',
+    "The analyst leads the preparation and checks the requirements against the intent and the product owner's answers.",
+    'The product owner writes the intent, answers questions, and approves README.md.',
+    "The tech lead approves AGENTS.md — the model's working rules — and checks that the requirements are feasible.",
+    'The product owner gives approval; the analyst and tech lead leave mandatory comments. The architect joins on triggers or a dispute.',
+    'The model prepares drafts and independently checks sources; it does not provide human approval.',
+    'The developer implements the accepted change and archives it after code acceptance in the development stage.',
   ],
   output:
-    'Окружение метарепозитория и\u00a0принятое add-monthly-payment: ADDED-требования credit-calculator, ответы и\u00a0открытые вопросы в\u00a0proposal.md, открытые задачи реализации в\u00a0tasks.md. Код и\u00a0главная спецификация — этап разработки.',
+    'The meta-repository environment and the accepted add-monthly-payment: credit-calculator ADDED requirements, answers and open questions in proposal.md, open implementation tasks in tasks.md. Code and the main spec belong to the development stage.',
   check: [
-    'Есть ли openspec/config.yaml, README.md, CONTEXT.md, утверждённый AGENTS.md и\u00a0шаблон в\u00a0intents/?',
-    'Каждое ADDED-требование и\u00a0сценарий подтверждены замыслом или ответом владельца продукта? Неясности остаются открытыми вопросами в\u00a0proposal.md?',
-    'Задачи реализации в\u00a0tasks.md открыты, кода и\u00a0ручной главной спецификации нет?',
-    'Независимая проверка выполнена в\u00a0новой задаче Kilo без истории? Замечания исправлены в\u00a0исходной задаче?',
-    'Одобрение владельца продукта и\u00a0комментарии аналитика и\u00a0техлида есть на актуальной версии? При признаках или споре подключён архитектор?',
-    `Почему главная спецификация появится после реализации и\u00a0архива и\u00a0как следующий запрос продолжает шаг\u00a0${courseStepLabel('5')}?`,
+    'Are openspec/config.yaml, README.md, CONTEXT.md, an approved AGENTS.md, and the template in intents/ present?',
+    "Is every ADDED requirement and scenario backed by the intent or a product owner's answer? Do ambiguities remain as open questions in proposal.md?",
+    'Are the implementation tasks in tasks.md open, with no code and no manually created main spec?',
+    'Was the independent review done in a new Kilo task with no history? Were the comments fixed in the original task?',
+    "Are the product owner's approval and the analyst's and tech lead's comments on the current version? If triggers apply or there is a dispute, is the architect involved?",
+    `Why will the main spec appear after implementation and archiving, and how does the next request continue step ${courseStepLabel('5')}?`,
   ],
   next: 'architecture',
   steps: [
@@ -44,14 +44,14 @@ export const stage: LearnerGuide = {
     ...nextSteps,
   ],
   corporate:
-    'Организатор выдаёт пустой репозиторий и\u00a0доступ к\u00a0форку; инструменты и\u00a0модель подготовлены по корпоративной справке.',
+    'The organizer provides an empty repository and fork access; the tools and model are set up according to the corporate guide.',
   workaround:
-    'Если доступ не готов, изучите шаги и\u00a0канон ответов на странице. Получите адрес у\u00a0организатора перед практикой.',
+    'If access is not ready, study the steps and the reference answers on the page. Get the address from the organizer before the practice session.',
   learning: [
-    'Подготовить контекст нового продукта.',
-    'Составить первый замысел и\u00a0требования.',
-    'Проверить источники и\u00a0согласовать первую версию.',
+    'Prepare the context for a new product.',
+    'Write the first intent and requirements.',
+    'Check the sources and agree on the first version.',
   ],
   application:
-    'Для нового продукта сначала согласуйте проблему, границы и\u00a0первые требования. Затем используйте этот исходный контекст при следующем запросе по шагу 5 курса; модель не должна придумывать отсутствующие бизнес-ответы.',
+    'For a new product, first agree on the problem, scope, and first requirements. Then use this initial context for the next request in course step 5; the model must not invent missing business answers.',
 };

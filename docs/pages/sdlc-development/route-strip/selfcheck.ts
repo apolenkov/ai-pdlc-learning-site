@@ -47,9 +47,9 @@ export const renderFinale = (
     .join('');
   const passed = allMarked(steps, done);
   const all = passed
-    ? '<p class="route-finale__all">Все шаги отмечены</p>'
-    : '<p class="route-finale__hint">Отметьте самопроверку на каждом шаге — точки маршрута станут зелёными.</p>';
-  return `<section class="card card--wide route-finale${celebrate ? ' is-celebrating' : ''}" aria-labelledby="route-finale-title"><h2 id="route-finale-title">${passed ? 'Маршрут пройден' : 'Маршрут курса'}</h2><p class="route-finale__lead">${routeTotal(steps)} шагов и подготовка: ${minutes(totalSeconds)} роликов от замысла до кода. Линия маршрута вверху считает только ваш путь: ветви без одобрения в её минуты не входят.</p><ol class="route-finale__codes">${labels}</ol>${all}<a class="route-finale__map" href="index.html#course-map">Карта курса</a></section>`;
+    ? '<p class="route-finale__all">All steps are marked</p>'
+    : '<p class="route-finale__hint">Check the self-review box at each step to turn its route marker green.</p>';
+  return `<section class="card card--wide route-finale${celebrate ? ' is-celebrating' : ''}" aria-labelledby="route-finale-title"><h2 id="route-finale-title">${passed ? 'Route complete' : 'Course route'}</h2><p class="route-finale__lead">${routeTotal(steps)} steps and preparation: ${minutes(totalSeconds)} of video from intent to code. The route line at the top counts only your path: branches without approval are not part of its minutes.</p><ol class="route-finale__codes">${labels}</ol>${all}<a class="route-finale__map" href="index.html#course-map">Course map</a></section>`;
 };
 
 const done = (): Set<string> => doneStages(readProgress(safeStorage()));
@@ -77,7 +77,7 @@ export const enhanceSelfCheck = (doc: Document, stageId: string): void => {
   section.querySelector('ul.check')!.after(toast);
   const sync = (celebrate: boolean): void => {
     const complete = marked.size === items.length;
-    toast.textContent = complete ? `${label}: пройден — точка на маршруте отмечена` : '';
+    toast.textContent = complete ? `${label}: passed — the dot on the route is marked` : '';
     if (complete && celebrate) {
       section.classList.remove('is-celebrating');
       void section.offsetWidth; // restart the one-shot animation
@@ -89,7 +89,7 @@ export const enhanceSelfCheck = (doc: Document, stageId: string): void => {
     toggle.type = 'button';
     toggle.className = 'check__toggle';
     toggle.setAttribute('role', 'checkbox');
-    toggle.setAttribute('aria-label', item.textContent?.trim() ?? `Пункт ${index + 1}`);
+    toggle.setAttribute('aria-label', item.textContent?.trim() ?? `Item ${index + 1}`);
     toggle.setAttribute('aria-checked', String(marked.has(index)));
     item.classList.add('is-checkable');
     item.prepend(toggle);
@@ -128,7 +128,8 @@ export const bindReset = (doc: Document): void => {
   };
   buttons.forEach((button) =>
     button.addEventListener('click', () => {
-      if (!confirm('Сбросить весь прогресс самопроверки в этом браузере?')) return;
+      // The question stands in the page: the translator of the browser cannot reach a native dialog.
+      if (!confirm(button.dataset['label'])) return;
       resetChecked(safeStorage());
       dispatchEvent(new CustomEvent(UPDATE));
       // The button hides itself; keep keyboard focus on the map instead of losing it.

@@ -1,13 +1,10 @@
 import assert from 'node:assert/strict';
-import { readdirSync } from 'node:fs';
 import test from 'node:test';
 
-import {
-  loadEnglishDictionary,
-  normalizeTranslationText,
-  translateHtml,
-  translateTree,
-} from './html.ts';
+import { loadCatalog } from './edition/catalogs.ts';
+import { translateHtml } from './html.ts';
+import { normalizeTranslationText, translateTree } from './core.ts';
+import { RUSSIAN_CATALOGS, russianPairs } from './russian-catalog-test-support.ts';
 
 const dictionary = {
   'Current title': 'English title',
@@ -31,7 +28,7 @@ await test('HTML translations change prose and presentation attributes only', ()
     '<button aria-label="An accessible name" data-label="Problem heading" data-route="/ru/lesson">Read the next step</button>' +
     '<a href="/ru/lesson#step-1" id="step-1">Read the next step</a>' +
     '<img alt="A useful hint" width="32" height="18">';
-  const translated = translateHtml(source, 'en', dictionary);
+  const translated = translateHtml(source, 'ru', dictionary);
 
   assert.equal(
     translated,
@@ -47,7 +44,7 @@ await test('code, terminal commands, scripts, styles and textareas remain byte-i
     '<p>Read the next step</p><pre><code>git status --short\n$ npm test</code></pre>' +
     '<script>const message = "Read the next step";</script>' +
     '<style>.chapter { width: 32px; }</style><textarea>A useful hint</textarea>';
-  const translated = translateHtml(source, 'en', dictionary);
+  const translated = translateHtml(source, 'ru', dictionary);
 
   assert.equal(
     translated,
@@ -62,7 +59,7 @@ await test('learner-visible templates and SVG labels are translated without chan
     '<template id="guide-supplement"><p>Read the next step</p></template>' +
     '<svg viewBox="0 0 32 18" width="32"><title>A chapter title</title>' +
     '<text x="4" y="12">Read the next step</text></svg>';
-  const translated = translateHtml(source, 'en', dictionary);
+  const translated = translateHtml(source, 'ru', dictionary);
 
   assert.equal(
     translated,
@@ -72,9 +69,9 @@ await test('learner-visible templates and SVG labels are translated without chan
   );
 });
 
-await test('Russian stays byte-identical and dynamic data keeps its structure', () => {
+await test('a page without a dictionary stays byte-identical and dynamic data keeps its structure', () => {
   const source = '<button aria-label="An accessible name">Read the next step</button>';
-  assert.equal(translateHtml(source, 'ru', dictionary), source);
+  assert.equal(translateHtml(source, 'en', {}), source);
   assert.equal(
     translateHtml('<p>Current title</p>', 'he', { 'Current title': 'Localized title' }),
     '<p>Localized title</p>',
@@ -94,123 +91,108 @@ await test('Russian stays byte-identical and dynamic data keeps its structure', 
   );
 });
 
-await test('every page dictionary loads independently and pilot selections merge cleanly', () => {
-  const catalogFiles = readdirSync(new URL('../../data/i18n/en/', import.meta.url)).filter((name) =>
-    name.endsWith('.json'),
-  );
-  assert.ok(catalogFiles.length > 0);
-
-  for (const filename of catalogFiles) {
-    const dictionary = loadEnglishDictionary([filename]);
-    assert.ok(Object.keys(dictionary).length > 0, filename);
+await test('every Russian catalog loads as one dictionary without empty texts', () => {
+  assert.ok(RUSSIAN_CATALOGS.length > 0);
+  for (const name of RUSSIAN_CATALOGS) {
+    const dictionary = loadCatalog(process.cwd(), 'ru', name);
+    assert.ok(Object.keys(dictionary).length > 0, name);
     for (const [source, target] of Object.entries(dictionary)) {
-      assert.ok(source.length > 0, `${filename}: source text must be non-empty`);
-      assert.ok(target.trim().length > 0, `${filename}: translation is empty for ${source}`);
+      assert.ok(source.length > 0, `${name}: source text must be non-empty`);
+      assert.ok(target.trim().length > 0, `${name}: translation is empty for ${source}`);
     }
   }
+});
 
-  for (const selected of [
-    ['shared-ui', 'index-01'],
-    ['shared-ui', 'guides-index-01', 'guides-index-02', 'guides-index-03', 'guides-index-04'],
-    [
-      'shared-ui',
-      'guides-p1-zachem-05',
-      'guides-p1-zachem-01',
-      'guides-p1-zachem-02',
-      'guides-p1-zachem-03',
-      'guides-p1-zachem-04',
-    ],
-    ['shared-ui', 'guides-examples-intent-plan-strong-intent-01'],
-  ])
-    assert.ok(Object.keys(loadEnglishDictionary(selected)).length > 0, selected.join(', '));
-
-  assert.equal(
-    loadEnglishDictionary(['shared-ui', 'guides-examples-intent-plan-strong-intent-01'])[
-      'План изменений'
-    ],
-    'Change Plan',
-    'a page dictionary overrides shared-ui wording when both define the same key',
+await test('the same English phrase keeps its own Russian text on each page', () => {
+  const texts = (catalog: string): (string | undefined)[] => {
+    const dictionary = loadCatalog(process.cwd(), 'ru', catalog);
+    return ['Problem and outcome', 'Problem and outcome ⟵ Problem and outcome'].map(
+      (key) => dictionary[key],
+    );
+  };
+  assert.deepEqual(texts('guides-index'), ['Проблема и\u00a0эффект', 'Проблема и эффект']);
+  assert.ok(
+    russianPairs().some(
+      ({ english, russian }) => english === 'Change plan' && russian === 'План изменений',
+    ),
   );
 });
 
 await test('course terminology preserves the team name and distinguishes GitHub PR from GitLab MR', () => {
-  const teamSource = 'Команда развития процессов AI PDLC';
-  const teamEnglish = 'AI PDLC Process Development Team';
-  const mergeRequestSource = 'Запрос на слияние (Merge Request, MR)';
-  const mergeRequestEnglish = 'Merge request (MR)';
-  const mergeRequestDescriptionSource =
+  const team = ['AI PDLC Process Development Team', 'Команда развития процессов AI PDLC'] as const;
+  const mergeRequest = ['Merge request (MR)', 'Запрос на слияние (Merge Request, MR)'] as const;
+  const description =
     'Предложение влить правки из одной ветки в другую (в GitHub — Pull Request). В запросе люди проверяют разницу, оставляют замечания и комментарии; запрос с требованиями одобряет владелец продукта; запрос с кодом принимает техлид после ревью.';
 
-  type Terminology = {
-    roles: ReturnType<typeof loadEnglishDictionary>;
-    glossary: ReturnType<typeof loadEnglishDictionary>;
-  };
-  const assertCourseTerminology = ({ roles, glossary }: Terminology): void => {
+  type Terminology = Readonly<Record<'roles' | 'glossary', Readonly<Record<string, string>>>>;
+  const descriptionKey = ({ glossary }: Terminology): string =>
+    Object.keys(glossary).find((key) => glossary[key] === description) ?? '';
+  const assertCourseTerminology = (terminology: Terminology): void => {
     assert.equal(
-      roles[teamSource],
-      teamEnglish,
+      terminology.roles[team[0]],
+      team[1],
       'the process team name has its approved English form',
     );
     assert.equal(
-      glossary[mergeRequestSource],
-      mergeRequestEnglish,
+      terminology.glossary[mergeRequest[0]],
+      mergeRequest[1],
       'the GitLab term remains Merge Request (MR)',
     );
     assert.match(
-      glossary[mergeRequestDescriptionSource] ?? '',
+      descriptionKey(terminology),
       /\bpull request\b[^.]*\bin GitHub\b/iu,
       'the glossary identifies GitHub’s term as Pull Request',
     );
   };
 
   const real: Terminology = {
-    roles: loadEnglishDictionary(['roles-01']),
-    glossary: loadEnglishDictionary(['glossary-02']),
+    roles: loadCatalog(process.cwd(), 'ru', 'roles'),
+    glossary: loadCatalog(process.cwd(), 'ru', 'glossary'),
   };
   assertCourseTerminology(real);
   assert.equal(
-    translateHtml(`<p>${teamSource}</p>`, 'en', real.roles),
-    `<p>${teamEnglish}</p>`,
+    translateHtml(`<p>${team[0]}</p>`, 'ru', real.roles),
+    `<p>${team[1]}</p>`,
     'the real course renderer applies the approved team-name pair',
   );
   assert.equal(
-    translateHtml(`<dt>${mergeRequestSource}</dt>`, 'en', real.glossary),
-    `<dt>${mergeRequestEnglish}</dt>`,
+    translateHtml(`<dt>${mergeRequest[0]}</dt>`, 'ru', real.glossary),
+    `<dt>${mergeRequest[1]}</dt>`,
     'the real course renderer applies the Merge Request pair',
   );
-  assert.match(
-    translateHtml(`<p>${mergeRequestDescriptionSource}</p>`, 'en', real.glossary),
-    /\bpull request\b[^.]*\bin GitHub\b/iu,
+  assert.equal(
+    translateHtml(`<p>${descriptionKey(real)}</p>`, 'ru', real.glossary),
+    `<p>${description}</p>`,
     'the rendered glossary keeps the GitHub Pull Request distinction',
   );
 
-  const wrongTeam = { ...real, roles: { ...real.roles, [teamSource]: 'AI PDLC Team' } };
-  const conflatedLabel = {
-    ...real,
-    glossary: { ...real.glossary, [mergeRequestSource]: 'Pull Request (PR)' },
-  };
-  const conflatedDescription = {
-    ...real,
-    glossary: {
-      ...real.glossary,
-      [mergeRequestDescriptionSource]: real.glossary[mergeRequestDescriptionSource]!.replace(
-        /pull request/iu,
-        'merge request',
-      ),
-    },
-  };
+  const without = (dictionary: Readonly<Record<string, string>>, key: string) =>
+    Object.fromEntries(Object.entries(dictionary).filter(([name]) => name !== key));
+  const otherRoles = without(real.roles, team[0]);
+  const otherTerms = without(real.glossary, descriptionKey(real));
   assert.throws(
-    () => assertCourseTerminology(wrongTeam),
+    () => assertCourseTerminology({ ...real, roles: { ...otherRoles, 'AI PDLC Team': team[1] } }),
     /approved English form/u,
     'the negative control rejects a different process-team name',
   );
   assert.throws(
-    () => assertCourseTerminology(conflatedLabel),
+    () =>
+      assertCourseTerminology({
+        ...real,
+        glossary: { ...real.glossary, [mergeRequest[0]]: 'Запрос на слияние (Pull Request, PR)' },
+      }),
     /GitLab term remains Merge Request/u,
     'the negative control rejects substituting Pull Request (PR) for the GitLab term',
   );
   assert.throws(
-    () => assertCourseTerminology(conflatedDescription),
+    () =>
+      assertCourseTerminology({
+        ...real,
+        glossary: {
+          ...otherTerms,
+          [descriptionKey(real).replace(/pull request/iu, 'merge request')]: description,
+        },
+      }),
     /glossary identifies GitHub’s term as Pull Request/u,
     'the negative control rejects conflating the GitHub term with Merge Request',
   );

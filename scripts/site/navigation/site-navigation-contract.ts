@@ -21,10 +21,10 @@ export type NavigationTarget = Readonly<{
 export type NavigationRow = 'public' | 'customdev';
 type NavigationItem = Readonly<{ id: GlobalNavigationId; label: string; href: string }>;
 
-const HOME_LABEL = `Карта ${courseNames.lifecycleName}`;
+const HOME_LABEL = `${courseNames.lifecycleName} Map`;
 const mapNavigation = (root: string, landing = false): readonly NavigationItem[] => [
   { id: 'home', label: HOME_LABEL, href: landing ? './' : `${root}#sdlc` },
-  { id: 'help', label: 'Справка', href: `${root}#help` },
+  { id: 'help', label: 'Reference', href: `${root}#help` },
 ];
 
 const navigationRow = (row: NavigationRow): readonly NavigationItem[] =>
@@ -41,7 +41,7 @@ export const courseNavigationRow = (value = process.env.COURSE_NAV): NavigationR
 /* Every course page returns to the map: one label and one address per row.
    The section still decides the highlighted global destination. */
 const renderCatalogReturn = (home: string): string =>
-  `<a class="site-catalog-return" data-catalog-return href="${home}"><span aria-hidden="true">←</span><span>К карте ${courseNames.lifecycleName}</span></a>`;
+  `<a class="site-catalog-return" data-catalog-return href="${home}"><span aria-hidden="true">←</span><span>Back to the ${courseNames.lifecycleName} map</span></a>`;
 
 export const escapeHtml = (value: string): string =>
   value
@@ -90,11 +90,11 @@ export const renderSiteNavigation = (target: NavigationTarget): string => {
     })
     .join('');
   const catalogReturn = target.landing ? '' : renderCatalogReturn(items[0]!.href);
-  const more = `<button class="site-nav-more" type="button" aria-expanded="false" onclick="${MORE_TOGGLE_HANDLER}">Ещё</button>`;
+  const more = `<button class="site-nav-more" type="button" aria-expanded="false" onclick="${MORE_TOGGLE_HANDLER}">More</button>`;
   const navClass = target.landing
     ? 'site-topbar site-topbar--root'
     : (target.navClass ?? 'site-topbar');
-  return `<nav class="${escapeHtml(navClass)}" data-global-nav data-expanded="false" onkeydown="${NAV_ESCAPE_HANDLER}" aria-label="Основная навигация ${courseNames.lifecycleName}"><div class="site-topbar__identity">${links}${more}</div><div class="site-page-actions">${catalogReturn}</div></nav>`;
+  return `<nav class="${escapeHtml(navClass)}" data-global-nav data-expanded="false" onkeydown="${NAV_ESCAPE_HANDLER}" aria-label="Main ${courseNames.lifecycleName} navigation"><div class="site-topbar__identity">${links}${more}</div><div class="site-page-actions">${catalogReturn}</div></nav>`;
 };
 
 const preservePageActions = (html: string, navigation: string): string => {

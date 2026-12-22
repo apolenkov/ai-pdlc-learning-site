@@ -12,17 +12,17 @@ const examples = join(repositoryRoot, 'docs/pages/sdlc-development/guides/exampl
 const read = (name: string): Promise<string> => readFile(join(examples, name), 'utf8');
 
 await test('strong English Intent passes both supported modes', async () => {
-  const markdown = await read('strong-intent.en.md');
+  const markdown = await read('strong-intent.md');
   assert.deepEqual(lintIntent(markdown, 'stage1'), []);
   assert.deepEqual(lintIntent(markdown, 'analysis'), []);
 });
 
 await test('complete but semantically weak English Intent passes structural lint', async () => {
-  assert.deepEqual(lintIntent(await read('weak-complete-intent.en.md'), 'stage1'), []);
+  assert.deepEqual(lintIntent(await read('weak-complete-intent.md'), 'stage1'), []);
 });
 
 await test('weak English Intent reports the missing measurement and plan structure', async () => {
-  const markdown = await read('weak-intent.en.md');
+  const markdown = await read('weak-intent.md');
   assert.deepEqual(lintIntent(markdown, 'analysis'), []);
   const violations = lintIntent(markdown, 'stage1');
   const rules = new Set(violations.map(({ rule }) => rule));
@@ -33,7 +33,7 @@ await test('weak English Intent reports the missing measurement and plan structu
 });
 
 await test('a document with English and Russian template markers is rejected as mixed', async () => {
-  const markdown = (await read('strong-intent.en.md'))
+  const markdown = (await read('strong-intent.md'))
     .replace('Initiator:', 'Инициатор:')
     .replace('## Problem', '## Проблема');
   assert.deepEqual(lintIntent(markdown, 'stage1'), [
@@ -42,7 +42,7 @@ await test('a document with English and Russian template markers is rejected as 
 });
 
 await test('a Russian field name inside English header content is not a language marker', async () => {
-  const markdown = (await read('strong-intent.en.md')).replace(
+  const markdown = (await read('strong-intent.md')).replace(
     'Source: Credit department request and initiator’s answers',
     'Source: legacy note uses the Russian label Инициатор: from another document',
   );
@@ -50,7 +50,10 @@ await test('a Russian field name inside English header content is not a language
 });
 
 await test('Russian plan placeholder diagnostic keeps its existing wording', async () => {
-  const markdown = (await read('strong-intent.md')).replace('| change-3 |', '| change-3 | <what>');
+  const markdown = (await read('strong-intent.ru.md')).replace(
+    '| change-3 |',
+    '| change-3 | <what>',
+  );
   assert.deepEqual(
     lintIntent(markdown, 'stage1').filter(({ rule }) => rule === 'placeholder'),
     [{ rule: 'placeholder', message: 'Строка «change-3» содержит заглушку <…>.' }],
@@ -69,11 +72,11 @@ await test('intent-lint CLI handles English files by path in both modes', () => 
       ],
       { cwd: standardRoot, encoding: 'utf8' },
     );
-  const strong = run('strong-intent.en.md');
+  const strong = run('strong-intent.md');
   assert.equal(strong.status, 0);
   assert.equal(strong.stdout, 'intent lint passed (mode stage1)\n');
-  assert.equal(run('strong-intent.en.md', 'analysis').status, 0);
-  const weak = run('weak-intent.en.md');
+  assert.equal(run('strong-intent.md', 'analysis').status, 0);
+  const weak = run('weak-intent.md');
   assert.equal(weak.status, 1);
   assert.match(weak.stderr, /\[measurement-field\] "Success Measures" is missing field "Metric"/u);
   assert.match(weak.stderr, /intent lint: \d+ violations \(mode stage1\)/u);

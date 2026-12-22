@@ -12,7 +12,10 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { basename, join, relative } from 'node:path';
-import { groupWord } from '../../../docs/pages/sdlc-development/guides/renderer/common.ts';
+
+import type * as routeLabels from '../../../docs/pages/sdlc-development/guides/renderer/common.ts';
+import { importRussianEdition } from '../../i18n/edition/hooks.ts';
+import { localizedSource } from '../../i18n/edition/source.ts';
 
 type Step = {
   id: string;
@@ -103,6 +106,19 @@ const parse = <T>(text: string, valid: (value: unknown) => value is T): T => {
 };
 const load = <T>(path: string, valid: (value: unknown) => value is T): T =>
   parse(readFileSync(path, 'utf8'), valid);
+/** A course file with its Russian text: the films are Russian, the page sources are English. */
+const SITE = 'docs/pages/sdlc-development';
+const loadRussian = <T>(name: string, valid: (value: unknown) => value is T): T =>
+  parse(
+    localizedSource(
+      join(import.meta.dirname, '../../..', SITE, name),
+      readFileSync(join(root, SITE, name), 'utf8'),
+    ),
+    valid,
+  );
+const { groupWord } = await importRussianEdition<typeof routeLabels>(
+  new URL(`../../../${SITE}/guides/renderer/common.ts`, import.meta.url).href,
+);
 const stepsShape = (value: unknown): value is Step[] => Array.isArray(value) && value.every(step);
 const scenesShape = (value: unknown): value is Scene[] =>
   Array.isArray(value) && value.every(scene);
@@ -193,8 +209,8 @@ const stop = (s: Step) => ({
 });
 function prepare() {
   for (const path of [project, movie, frames, report]) refuse(path);
-  const steps = load(join(root, 'docs/pages/sdlc-development/guides/route-steps.json'), stepsShape);
-  const names = load(join(root, 'docs/pages/sdlc-development/course-names.json'), namesShape);
+  const steps = loadRussian('guides/route-steps.json', stepsShape);
+  const names = loadRussian('course-names.json', namesShape);
   const mapFile = join(source, 'compositions/scene-0m.html');
   let html = readFileSync(mapFile, 'utf8');
   const match = /const D = (\{[^\n]+\});/u.exec(html);
