@@ -326,12 +326,12 @@ const assertStageTwoReview = (guides: LearnerGuides, secondClose: LearnerStep): 
     '2: the architect comments on triggers or a dispute',
   );
   assert.match(
-    prose(secondReview),
+    secondReview.actions.join(' '),
     /одобрение последней версии запроса/u,
     '2: step 2 reviews must cover the current MR head',
   );
   assert.match(
-    prose(secondReview),
+    [secondReview.why, ...secondReview.actions, secondReview.result].join(' '),
     /комментарии ботов и одобрение предыдущей версии не засчитываются/iu,
     '2: bot comments and stale approvals do not count as human reviews',
   );

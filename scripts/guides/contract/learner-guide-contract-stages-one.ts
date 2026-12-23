@@ -73,8 +73,8 @@ const assertStageOneSave = (guides: LearnerGuides): void => {
   );
   assert.match(
     firstSaveAdvanced,
-    /git diff --cached --check<\/code><\/pre>[^]*?git diff --cached<\/code><\/pre>[^]*?git commit -m &quot;docs: уточнить результат при ошибке ввода&quot;<\/code><\/pre>/u,
-    'step 1 terminal route must inspect the staged diff before the expected commit',
+    /git add specification\.md[^]*?git diff --cached --check<\/code><\/pre>[^]*?git diff --cached<\/code><\/pre>[^]*?git commit -m &quot;docs: уточнить результат при ошибке ввода&quot;<\/code><\/pre>/u,
+    'step 1 terminal route must stage, inspect the staged diff and then commit',
   );
   assert.doesNotMatch(
     examples(firstSave),
@@ -160,7 +160,7 @@ const assertStageOneRequirements = (guides: LearnerGuides, firstPush: LearnerSte
   const r1Edit = guides['1'].steps.find((step) => step.title.startsWith('Уточните правило'));
   assert.ok(r1Edit, 'step 1 requirements step is missing');
   assert.match(
-    prose(r1Edit),
+    r1Edit.actions.join(' '),
     /подраздел[^.]{0,40}«ПРАВИЛА»/iu,
     '1: requirements must keep the «Правила» subsection',
   );

@@ -173,7 +173,7 @@ const assertStageFourSave = (fourth: LearnerGuide): void => {
   );
   assert.match(
     fourthSaveVisible,
-    /принудительную отправку[^.]{0,80}(?:не|останов)/iu,
+    /принудительную отправку[^.]{0,80}останов/iu,
     'step 5 visible route must stop instead of accepting a force push',
   );
   assert.match(
@@ -194,8 +194,8 @@ const assertStageFourSave = (fourth: LearnerGuide): void => {
   assert.deepEqual(pairViolations({ steps: [fourthSave] }), [], 'step 5 save actions are paired');
   assert.match(
     fourthSaveVisible,
-    /Stage Changes[\s\S]*git add openspec\/changes\/limit-credit-amount[\s\S]*Commit[\s\S]*git commit -m[\s\S]*Push[\s\S]*git push -u origin[\s\S]*New merge request[\s\S]*Approve[\s\S]*Merge/u,
-    'step 5 orders staging, commit, publication, MR, approval and merge',
+    /Stage Changes[\s\S]*В терминале:<pre><code>git add openspec\/changes\/limit-credit-amount[\s\S]*git diff --cached[\s\S]*Commit[\s\S]*git commit -m[\s\S]*Push[\s\S]*git push -u origin[\s\S]*New merge request[\s\S]*Approve[\s\S]*Merge/u,
+    'step 5 orders staging, the staged diff, commit, publication, MR, approval and merge',
   );
   const fourthSaveAdvanced = fourthSave.advanced ?? '';
   assert.ok(

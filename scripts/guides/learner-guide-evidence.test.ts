@@ -209,6 +209,11 @@ await test('every screenshot loads lazy: the first is open after the actions, th
         const shots = step.screenshots?.length ?? 0;
         const count = mode === 'as published' || shots !== 1 ? shots : 2; // the duplicate helper doubles a lone capture
         assert.equal(
+          count === 0 && /<img\b|class="step-screenshots"/u.test(block),
+          false,
+          `${label}: a step without captures renders none`,
+        );
+        assert.equal(
           leadThenClosedLazyScreenshots(block, count),
           count > 0,
           `${label}: the first capture is open after the actions, the rest share one closed supplement after the result`,

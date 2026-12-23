@@ -173,6 +173,7 @@ const assertLessonStrip = (lesson: LessonCase): void => {
   assert.ok(dot, `${lesson.id}: the lesson dot is in the strip`);
   assert.match(dot, /course-route__prep/u, `${lesson.id}: own icon instead of a number`);
   assert.doesNotMatch(dot, /course-route__number/u, `${lesson.id}: no step number`);
+  assertRetiredNumber(dot, lesson, ' dot');
 };
 
 const assertLessonFooter = async (lesson: LessonCase): Promise<void> => {
