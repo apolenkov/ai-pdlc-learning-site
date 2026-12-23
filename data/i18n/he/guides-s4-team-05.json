@@ -14,7 +14,7 @@
   "To compare the result with the course baseline, run the overall check in the registered clone at": "כדי להשוות את התוצאה לנקודת הייחוס של הקורס, הריצו את הבדיקה הכללית בעותק הרשום בקומיט",
   ". First confirm that the path in the CLI output points to this clone. Two changes are validated at this revision:": ". תחילה ודאו שהנתיב בפלט של ה־CLI מצביע על העותק הזה. בגרסה הזאת נבדקים שני שינויים:",
   ". At the learner's SHA, the list also includes the learner's change. On an empty root, the command returns exit code 0 and prints": ". ב־SHA של קומיט הלומד, הרשימה כוללת גם את השינוי שלו. בתיקיית שורש ריקה הפקודה מחזירה קוד 0 ומדפיסה",
-  "uses the same 2.3.0 pin as the local dependency in the course bundle. Check the name against the Store metadata. The course bundle uses": "מגדיר את אותה גרסה, 2.3.0, כמו התלות המקומית בחבילת הקורס. בדקו את שם ה־Store במטא־נתונים. בחבילת הקורס השם הוא",
+  "uses the same 2.3.0 pin as the local dependency in the course bundle. Check the name against the Store metadata. The course bundle uses": "מגדיר את אותה גרסה, 2.3.0, כמו התלות המקומיט בחבילת הקורס. בדקו את שם ה־Store במטא־נתונים. בחבילת הקורס השם הוא",
   "In CI, the flag": "ב־CI הדגל",
   "against the version in": "מול הגרסה שמופיעה ב־",
   "If Store registration fails, stop. To check the MR, validate the change by name. For example, from the root of the same clone in the terminal:": "אם רישום ה־Store נכשל, עצרו. כדי לבדוק את ה־MR, אמתו את השינוי לפי שמו. לדוגמה, בטרמינל מהתיקייה הראשית של אותו עותק מקומי:",

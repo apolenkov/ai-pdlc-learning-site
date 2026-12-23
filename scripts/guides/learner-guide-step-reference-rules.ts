@@ -40,6 +40,8 @@ const normalize = (value: string): string =>
 export const visibleText = (html: string): string =>
   normalize(
     withoutComments(html)
+      // The "Steps" heading stands above the numbered list and does not govern its first number.
+      .replace(/<h2>Шаги<\/h2>/gu, ' ')
       .replace(/<(svg|code|pre|script|style|head)\b[^>]*>[^]*?<\/\1>/giu, ' ')
       .split(/(<[^>]*>)/gu)
       .map((part) => (part.startsWith('<') ? ' ' : part))

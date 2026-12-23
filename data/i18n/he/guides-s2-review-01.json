@@ -29,7 +29,7 @@
   "4. Are there any contradictions?": "4. האם יש סתירות?",
   "5. Is previously accepted content untouched?": "5. האם זה כבר נעשה?",
   "; only step 2 changes on top of your step 1 result are expected. In the field": "; צפויות רק שינויים בשלב 2 מעל התוצאה של שלב 1. בשדה",
-  "; if you get an error or a different name, check with the organizer.": "; שגיאה או שם אחר דורשים השוואה עם המנהל.",
+  "; if you get an error or a different name, check with the organizer.": "; שגיאה או שם אחר דורשים השוואה עם המארגן.",
   "; the reviewed course step 2 source branch is kept as the basis for course step 3.": "; הענף המקורי של שלב 2 של הקורס נשמר כבסיס לשלב 3 של הקורס.",
   "Delete source branch: uncheck": "השאירו Delete source branch ללא סימון.",
   "Git and a Markdown editor are available. For the main route, the same step 1 “Requirements in Git” working copy is open.": "הגרסאות Git ו-Markdown זמינות. עבור המסלול הראשי, ניתן להשתמש בגרסה העדכנית של השלב 1, בשם \"דרישות ב-Git\".",
@@ -46,10 +46,10 @@
   "docs: describe form reset": "docs: הסבר על איפוס הגדרות",
   "specification.md: reset": "specification.md: התאמה",
   "stage-2-reset · no changes": "stage-2-reset · אין שינויים",
-  "“Review and agree on requirements” is a guide in the analytical track learning path.": "\"בודקים ומסכימים עם הדרישות\" – מדריך לקורס למידת בינה מלאכותית.",
+  "“Review and agree on requirements” is a guide in the analytical track learning path.": "\"בדיקה והסכמה על הדרישות עם הדרישות\" – מדריך לקורס למידת בינה מלאכותית.",
   "The author selects only the reset requirements, saves the version, and pushes the personal step 2 branch to their fork.": "הסופר בוחר רק את הדרישות של ההתאמה, שומר את הגרסה ושולח את הענף הפרטי של שלב 2 לגרסה שלו.",
   "The author opened a request from the course step 2 branch into the personal course step 1 branch; the reviewer left a comment on a line, and the author responded with an edit in the same branch.": "הכותב פתח בקשת מיזוג מענף שלב 2 בקורס לענף האישי של שלב 1 בקורס; המבקר הותיר הערה בשורה, והכותב הגיב על ידי תיקון באותו ענף.",
   "Analyst · requirements and eight scenarios": "אנליסט: דרישות ושמונה תרחישים",
-  "Analyst and tech lead disagree?": "האנליסט והמנהל הטכני לא הסכימו?",
-  "Analyst, Tech lead — comments": "אנליסט, מנהל טכני - הערות"
+  "Analyst and tech lead disagree?": "האנליסט והמוביל הטכני לא הסכימו?",
+  "Analyst, Tech lead — comments": "אנליסט, המוביל הטכני - הערות"
 }

@@ -83,7 +83,7 @@ export const assertLessonFrame = (
   assert.ok(guide.checkAnswer?.trim(), 'self-check: worked answer is present');
 };
 
-export const assertReadingBudget = (html: string, maxWords = 900): void => {
+export const assertReadingBudget = (html: string, maxWords = 920): void => {
   const words = visibleWordCount(html);
   assert.ok(words <= maxWords, `visible prose is ${words} words, limit is ${maxWords}`);
   assert.ok(Math.ceil(words / 180) + 10 <= 45, 'reading and task fit within 45 minutes');

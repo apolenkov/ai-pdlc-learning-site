@@ -28,7 +28,7 @@ export const steps: LearnerStep[] = [
       'In the diagram, find the product meta-repository, the service repositories and your route for step 5 “Product context”.',
       'Read how the standard expands: training example, one product, portfolio. Each transition has an observable criterion.',
       'Open the full presentation (7 slides) via the link below to see the same diagrams in more detail.',
-      'Practice writing up a change is now in <a href="s3-openspec.html">step 3 “A change in OpenSpec”</a>.',
+      'Practice writing up a change is now in <a href="s3-openspec.html">step 3 “Change with OpenSpec”</a>.',
     ],
     why: "A product often has several microservices, and searching for context across them by hand wastes time. The meta-repository gives a single entry point: product scope, language, rules and pinned service versions. Code doesn't change during analysis.<br><br>The “factory” direction is covered in the next step.",
     result:

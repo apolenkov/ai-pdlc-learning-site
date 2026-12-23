@@ -2,7 +2,7 @@
   "In GitLab: reply in the thread and click Re-request review; once agreed, click Resolve thread.": "ב-GitLab השיבו בשרשור ובקשו Re-request review. לאחר ההסכמה בחרו Resolve thread.",
   "In GitLab: open your MR → Overview →": "ב-GitLab: פתחו את ה-MR ‏←‏ Overview ←",
   "In GitLab: open the same MR, check the wording in Changes and reply to the comment. Do not create a second request. If the reviewer asked for another review, click": "ב-GitLab: פתחו את ה-MR, בדקו את הטקסט ב-Changes, וענו על ההערה. אל תיצרו בקשה שנייה. אם המבקר ביקש סקירה חוזרת, לחצו.",
-  "In GitLab: get the project address, permission to push branches and a reviewer from the organizer. The example's target branch is main with intent.md after the merge on your computer (step 7).": "ב-GitLab: קבלו מהמנהל של הפרויקט את כתובת הפרויקט, את הזכות לשלוח ענפים ואת המבקר. הענף המטרה בדוגמה הוא \"main\" עם קובץ \"intent.md\" לאחר מיזוג במחשב שלכם (שלב 7).",
+  "In GitLab: get the project address, permission to push branches and a reviewer from the organizer. The example's target branch is main with intent.md after the merge on your computer (step 7).": "ב-GitLab: קבלו מהמארגן של הפרויקט את כתובת הפרויקט, את הזכות לשלוח ענפים ואת המבקר. הענף המטרה בדוגמה הוא \"main\" עם קובץ \"intent.md\" לאחר מיזוג במחשב שלכם (שלב 7).",
   "In GitLab: once the conditions are met, a member with the required rights clicks": "ב-GitLab: לאחר שהתנאים מתקיימים, המשתתף עם ההרשאות המתאימות לוחץ על",
   "In GitLab: check Changes, that there is no conflict message, and the new version in Commits; request another review with": "ב-GitLab: בדקו את Changes, וודאו שאין הודעות על התנגשות, ושיש גרסה חדשה ב-Commits; בקשו לבדוק מחדש",
   "In GitLab: check the status": "ב-GitLab: בדקו את המצב",
@@ -66,7 +66,7 @@
   "In VS Code: add the item “- No more than 10,000 rows are exported” to intent.md and save.": "ב-VS Code: הוסיפו את הפריט \"לא ניתן לייצא יותר מ-10,000 שורות\" לקובץ intent.md ושמרו.",
   "In VS Code: add the item “- No more than 10,000 rows are exported” to “Boundaries” in intent.md and save the file. The new item appears in the editor.": "ב-VS Code: הוסיפו את הפריט \"מספר שורות מקסימלי - 10,000\" לקובץ \"intent.md\" ושמרו את הקובץ. ניתן לראות את הפריט החדש בעורך.",
   "In VS Code: add the empty-result item from the main exercise and save the file.": "ב-VS Code: הוסיפו הערה על תוצאה ריקה מהתרגיל הראשי ושמרו את הקובץ.",
-  "In VS Code: if origin is your fork, skip the previous action. Instead, open the terminal and insert the agreed URL of the upstream project. In the terminal:": "ב-VS Code: אם origin הוא העותק המפוצל שלכם, במקום הפעולה הקודמת פתחו טרמינל והזינו את כתובת הפרויקט שאמור לקבל את השינוי. בטרמינל:",
+  "In VS Code: if origin is your fork, skip the previous action. Instead, open the terminal and insert the agreed URL of the upstream project. In the terminal:": "ב-VS Code: אם origin הוא הפורק שלכם, במקום הפעולה הקודמת פתחו טרמינל והזינו את כתובת הפרויקט שאמור לקבל את השינוי. בטרמינל:",
   "In VS Code: if origin is the target project, select Pull; to fast-forward without a separate merge, use the command. In the terminal:": "ב-VS Code: אם origin הוא פרויקט היעד, בחרו Pull. כדי להתקדם ישירות ללא מיזוג נפרד השתמשו בפקודה. בטרמינל:",
   "In VS Code: if origin is the target project, select Pull; to fast-forward, use the command. In the terminal:": "ב-VS Code: אם \"origin\" הוא הפרויקט המטרה, בחרו ב-\"Pull\"; כדי לסובב, השתמשו בפקודה. בטרמינל:",
   "In VS Code: if the branch has a different name, select": "ב-VS Code: אם הענף נקרא אחרת, בחרו"

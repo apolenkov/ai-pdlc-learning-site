@@ -1,5 +1,5 @@
 {
-  "The architect joins when a trigger applies or when the analyst and tech lead disagree; the architect settles the dispute. After edits based on their decision, the product owner approves again and the comments are resolved.": "האדריכל פועל על סמך הסימנים או כאשר האנליסט והמנהל הטכני לא הסכימו; האדריכל מחליט. לאחר תיקונים, בעל המוצר מאשר שוב, והערות מטופלות.",
+  "The architect joins when a trigger applies or when the analyst and tech lead disagree; the architect settles the dispute. After edits based on their decision, the product owner approves again and the comments are resolved.": "הארכיטקט פועל על סמך הסימנים או כאשר האנליסט והמוביל הטכני לא הסכימו; הארכיטקט מחליט. לאחר תיקונים, בעל המוצר מאשר שוב, והערות מטופלות.",
   "Security · performance": "אבטחה · ביצועים",
   "The MR merge block in GitLab: the Approve button, the Ready to merge status, and the Merge button; below, it says the saved version will go into the personal course step 1 branch.": "אזור המיזוג של MR ב-GitLab: הכפתור Approve (\"אישור\"), הסטטוס Ready to merge (\"מוכן למיזוג\") והכפתור Merge (\"מזג\"). בהמשך מצוין שהגרסה שנשמרה תיכלל בענף האישי משלב 1 בקורס.",
   "In GitLab: the author opens": "ב-GitLab: היוצר פותח",
