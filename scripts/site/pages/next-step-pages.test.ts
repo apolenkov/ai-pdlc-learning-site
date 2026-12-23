@@ -180,15 +180,22 @@ await test('every content page on three languages has a map return and a next st
       assertPageNavigation(locale, page, contentHtml(`${locale}/${page}`));
 });
 
-await test('the first page has one entry to each target', () => {
+await test('the first page opens each target once apart from the start note', () => {
   for (const locale of LOCALES) {
     const html = contentHtml(`${locale}/index.html`);
     const main = /<main\b[^>]*>([\s\S]*?)<\/main>/u.exec(html)?.[1] ?? '';
     const targets = anchorsIn(main).flatMap((link) => (link.href ? [link.href] : []));
     assert.ok(targets.length > 10, `${locale}: the first page links are read`);
+    const startNote =
+      /<div class="poster__actions">[\s\S]*?<p class="catalog-lede">([\s\S]*?)<\/p>/u.exec(
+        main,
+      )?.[1] ?? '';
+    const noteTargets = anchorsIn(startNote).flatMap((link) => (link.href ? [link.href] : []));
     // The stage track opens both courses; the sections below keep only other links.
     assert.deepEqual(
-      targets.filter((target, index) => targets.indexOf(target) !== index),
+      targets.filter(
+        (target, index) => targets.indexOf(target) !== index && !noteTargets.includes(target),
+      ),
       [],
       `${locale}: repeated links on the first page`,
     );
