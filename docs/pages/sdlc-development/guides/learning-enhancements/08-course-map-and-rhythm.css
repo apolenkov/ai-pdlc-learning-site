@@ -166,10 +166,6 @@
     letter-spacing: -0.01em;
   }
 
-  .course-map__group h3 .course-route__icon {
-    display: none;
-  }
-
   .course-map__intro {
     margin-block-end: 48px;
   }

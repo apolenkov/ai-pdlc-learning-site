@@ -130,12 +130,15 @@ await test('the facts of a course map row never cover each other on a computer',
 
 const PAGES_WITH_MAIN_BUTTON = ['index.html', 'guides/index.html', 'guides/intent.html'];
 
-/** A reader who has passed the first step: the caption is the longest. Layout shifts are summed from the first paint. */
+/** A reader who has passed the first step of the course on the page: the caption is the longest. Layout shifts are
+ * summed from the first paint. */
 const followReturningReader = (page: Page): Promise<unknown> =>
   page.evaluateOnNewDocument(
-    (key, passed) => {
-      const place = { stage: '1', at: 1, section: { anchor: 'step-02', number: 2 } };
-      localStorage.setItem(key, JSON.stringify({ version: 1, marks: { '1': passed }, place }));
+    (key, checks) => {
+      const stage = location.pathname.endsWith('/intent.html') ? 'i1' : '1';
+      const place = { stage, at: 1, section: { anchor: 'step-02', number: 2 } };
+      const marks = { [stage]: checks[stage] ?? [] };
+      localStorage.setItem(key, JSON.stringify({ version: 1, marks, place }));
       new PerformanceObserver((list) => {
         const shift = list
           .getEntries()
@@ -145,7 +148,7 @@ const followReturningReader = (page: Page): Promise<unknown> =>
       }).observe({ type: 'layout-shift', buffered: true });
     },
     PROGRESS_KEY,
-    LESSON_CHECKS['1'] ?? [],
+    LESSON_CHECKS,
   );
 
 await test('the main button stays on the first phone screen and moves nothing when it appears', async (t) => {
@@ -159,6 +162,8 @@ await test('the main button stays on the first phone screen and moves nothing wh
       await page.goto(`${origin}/${view}`, { waitUntil: 'networkidle0' });
       const shift = await page.evaluate(() => Number(document.documentElement.dataset.shift ?? 0));
       assert.ok(shift < 0.02, `${view}: the page moved by ${shift}`);
+      const caption = await page.$eval('.continue-next', (line) => line.textContent.trim());
+      assert.notEqual(caption, '', `${view}: the button does not name the lesson`);
       await setPhoneWidth(page, 360);
       await applyTextScale(page, 'adjust', 160);
       const bottom = await page.$eval(

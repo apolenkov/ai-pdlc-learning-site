@@ -4,7 +4,7 @@
    A few short sets of declarations repeat on purpose, for example text hidden from the eye only, a two-column grid,
    a link in a row 44px tall, a wide table that scrolls. Each copy sits in the layer of its own component or in its
    own width range. One shared rule would have a single place in this list, and another rule would win over it on
-   some page. Copies inside one layer and one width range are joined. */
+   some page. */
 @layer
   tokens,
   base,

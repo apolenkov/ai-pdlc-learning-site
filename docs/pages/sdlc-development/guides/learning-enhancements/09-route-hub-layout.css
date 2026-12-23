@@ -737,13 +737,4 @@
   html body.route-page .facts dd {
     overflow-wrap: normal;
   }
-
-  .route-page .course-map__group h3 .course-route__icon {
-    display: none;
-  }
-
-  /* The root already reserves the visible bars. Keep the rest of the menu height for a direction change during the jump. */
-  html.has-course-route body.route-page:has([data-global-nav]) :is(#content, [id]) {
-    scroll-margin-top: max(0px, calc(var(--route-origin-top, 76px) - var(--route-top, 0px)));
-  }
 }
