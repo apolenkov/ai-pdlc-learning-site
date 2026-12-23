@@ -1,0 +1,15 @@
+/* The 404 page. Without scripts all three languages are shown; the script leaves the one of the address. */
+@layer help {
+  :root[data-language='en'] .not-found > :not([lang='en']),
+  :root[data-language='ru'] .not-found > :not([lang='ru']),
+  :root[data-language='he'] .not-found > :not([lang='he']) {
+    display: none;
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--course-space-3);
+    margin-block-start: var(--course-space-6);
+  }
+}

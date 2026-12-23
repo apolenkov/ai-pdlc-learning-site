@@ -11,6 +11,7 @@ const LOCALES: readonly string[] = ['en', 'ru', 'he'];
 const LOOK_PAGES: readonly string[] = [
   'roles.html',
   'glossary.html',
+  'reading.html',
   'corporate-resources.html',
   'harness-levels.html',
   'intent-maturity-map.html',
@@ -25,6 +26,7 @@ const LOOK_PAGES: readonly string[] = [
 const PHONE_HEADING_PAGES: readonly string[] = [
   'roles.html',
   'glossary.html',
+  'reading.html',
   'corporate-resources.html',
   'harness-levels.html',
   'intent-maturity-map.html',
@@ -63,6 +65,7 @@ const TABLE_PAGES: readonly TableSelectors[] = [
 const FOOTER_PAGES: readonly string[] = [
   'roles.html',
   'glossary.html',
+  'reading.html',
   'corporate-resources.html',
   'harness-levels.html',
   'guides/examples/intent-plan/strong-intent.html',
@@ -280,7 +283,7 @@ await test('a section heading in the margin does not cross into the text', async
   const { origin, page } = await openBuiltSitePage(t, 'reference-look-');
   const open = pageOpener(page, origin);
   for (const locale of LOCALES)
-    for (const path of ['roles.html', 'glossary.html', 'corporate-resources.html'])
+    for (const path of ['roles.html', 'glossary.html', 'reading.html', 'corporate-resources.html'])
       for (const width of [1024, 1280]) {
         await open(`${locale}/${path}`, width);
         const wide = await page.$$eval(

@@ -106,7 +106,7 @@ export const stage: LearnerGuide = {
   ],
   checkAnswer:
     '<p><strong>Worked answer.</strong> The task has two options. <strong>A — on every page open:</strong> the limits are requested on opening, they are fresh while the service is available; without a connection there are no new limits. <strong>B — on a schedule while storing the latest values:</strong> the page uses the stored limits and works offline, but the limits may become stale between updates; storage and an update job are needed. A is better when there is a connection and fresh limits matter; B is better when working offline is needed and a delay is acceptable. The product owner decides the behavior on failure — it remains an open question.</p>',
-  tools: ['VS Code', 'OpenSpec CLI', 'Markdown'],
+  tools: ['VS Code', 'Git', 'OpenSpec CLI', 'Markdown'],
   roles: [
     'The architect reviews the decision and approves the ADR; the product owner confirms the meaning of the requirements; the model prepares a draft on request.',
   ],

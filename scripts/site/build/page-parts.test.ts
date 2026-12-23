@@ -57,6 +57,7 @@ await test('the large course pages are a shell plus parts and come back whole', 
     'docs/pages/sdlc-development/glossary.html',
     'docs/pages/sdlc-development/guides/index.html',
     'docs/pages/sdlc-development/intent-maturity-map.html',
+    'docs/pages/sdlc-development/reading.html',
     'docs/pages/sdlc-development/roles.html',
   ]);
   for (const page of split) {

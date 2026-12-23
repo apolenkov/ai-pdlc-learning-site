@@ -76,14 +76,14 @@
   "pass two reviews, resolve the comments, and record the approval and the handoff": "пройти две проверки, закрыть комментарии, записать одобрение и передачу",
   "Testing and evidence": "Тестирование и доказательства",
   "A verification plan in verification.md: what is checked, how, and the outcome at the revision": "План проверок в verification.md: что проверяем, чем и какой итог на ревизии",
-  "Development workshop, VS Code, Git, OpenSpec CLI": "Практикум разработки, VS Code, Git, OpenSpec CLI",
+  "Development workshop, VS Code, Git, Node.js, OpenSpec CLI": "Практикум разработки, VS Code, Git, Node.js, OpenSpec CLI",
   "build a verification plan for limit-credit-amount from the accepted requirements and show what the result proves for a specific revision": "составить план проверок limit-credit-amount из принятых требований и показать, что доказывает результат на конкретной ревизии",
   "Release decision": "Решение о выпуске",
   "A release record in release.md: version and full SHA, environment, checks before and after release, return condition, and decision": "Запись выпуска в release.md: версия и полный SHA, среда, проверки до и после выпуска, условие возврата и решение",
   "record the limit-credit-amount release in release.md and use the checks before and after release to decide whether to continue or to stop and roll back": "записать выпуск limit-credit-amount в release.md и решить по проверкам до и после выпуска, продолжать выпуск или остановить его и вернуться",
   "Observing the outcome": "Наблюдение за результатом",
   "An observation record in observation.md: outcome from the intent, measure, source, baseline value, target, what was observed, decision, and new intent": "Запись наблюдения в observation.md: результат из замысла, мера, источник, значение до, цель, что увидели, решение и новый замысел",
-  "Release decision, VS Code, Git, OpenSpec CLI": "Решение о выпуске, VS Code, Git, OpenSpec CLI",
+  "Release decision, VS Code, Git, Node.js, OpenSpec CLI": "Решение о выпуске, VS Code, Git, Node.js, OpenSpec CLI",
   "record in observation.md the outcome from the intent, the measure, the baseline, the target, what was observed, the decision, and the new intent": "записать в observation.md результат из замысла, меру, значение до, цель, что увидели, решение и новый замысел",
   "new product": "новый продукт",
   "6a": "6а",
@@ -135,5 +135,5 @@
   "Instructions for Windows, Linux, and macOS.": "Инструкции для Windows, Linux и macOS.",
   "Learning outcome": "Проверяемый результат обучения",
   "Requirements agreed by the team and ready to hand over to a developer.": "Согласованные требования, которые можно передать разработчику.",
-  "Testing and evidence, VS Code, Git, OpenSpec CLI": "Тестирование и доказательства, VS Code, Git, OpenSpec CLI"
+  "Testing and evidence, VS Code, Git, Node.js, OpenSpec CLI": "Тестирование и доказательства, VS Code, Git, Node.js, OpenSpec CLI"
 }

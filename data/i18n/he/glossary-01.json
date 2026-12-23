@@ -22,7 +22,7 @@
   "Restoring the previous working state after an unsuccessful or risky change.": "חזרה למצב העבודה הקודם לאחר שינוי לא מוצלח או מסוכן.",
   "The ability to follow links from a need and requirement through a task, code, test, and acceptance.": "אפשרות לעקוב מהצורך ומהדרישה דרך המשימה, הקוד, הבדיקה והקבלה.",
   "The time spent actively working on a task, from start to completion.": "הזמן שבו העבודה מתבצעת באופן פעיל, החל מההתחלה ועד לסיום.",
-  "Choose a section or read the definitions in order.": "בחרו חלק או קראו את ההגדרות באופן סדרתי.",
+  "Type a word or choose a section.": "הקלידו מילה או בחרו חלק.",
   "Selected sources": "מקורות נבחרים",
   "Selected terminology sources": "מקורות נבחרים למונחים",
   "Glossary · AI PDLC Learning": "מילון מונחים · AI PDLC Learning",
@@ -75,5 +75,7 @@
   "GPT-6.2 Sol and GPT-6.3 Astra": "GPT-6.2 Sol ו־GPT-6.3 Astra",
   "OpenAI cloud models. Sol suits everyday work, while Astra suits complex tasks. Reasoning effort is a separate setting. Versions are as of 22 December 2026.": "מודלי ענן של OpenAI. ‏Sol מתאים לעבודה יום־יומית, ו־Astra מתאים למשימות מורכבות. את עומק ההסקה מגדירים בנפרד. הגרסאות נכונות ל־22.12.2026.",
   "NIST: AI RMF 1.0 and the SI RMF 2.0 draft ↗": "NIST: AI RMF 1.0 וטיוטת SI RMF 2.0 ↗",
-  "OpenAI: choosing a model ↗": "OpenAI: בחירת מודל ↗"
+  "OpenAI: choosing a model ↗": "OpenAI: בחירת מודל ↗",
+  "Find a term": "חיפוש מונח",
+  "Nothing found. Type only the beginning of the word or clear the field.": "לא נמצא דבר. הקלידו רק את תחילת המילה או נקו את השדה."
 }

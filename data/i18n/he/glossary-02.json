@@ -19,7 +19,7 @@
   "A complete glossary of terms and abbreviations used in the AI PDLC Learning course.": "מילון מלא של מונחים וקיצורים בחומרי הקורס AI PDLC Learning.",
   "The full hash of a commit.": "הגיבוב (hash) המלא של קומיט.",
   "A user-facing service for working with language models through conversation.": "שירות משתמש לעבודה עם מודלים של שפה בפורמט של שיחה.",
-  "A proposal to merge changes from one branch into another (called a pull request in GitHub). Reviewers inspect the diff and leave comments. The product owner approves a requirements request; the tech lead accepts a code request after review.": "הצעה למזג שינויים מענף אחד לענף אחר (ב-GitHub – Pull Request). הסוקרים בודקים את ההבדלים ומשאירים הערות. בעל המוצר מאשר בקשה של דרישות; המוביל הטכני מקבל בקשה של קוד לאחר סקירה.",
+  "A proposal to merge changes from one branch into another (called a pull request, PR, in GitHub). Reviewers inspect the diff and leave comments. The product owner approves a requirements request; the tech lead accepts a code request after review.": "הצעה למזג שינויים מענף אחד לענף אחר (ב-GitHub – Pull Request, PR). הסוקרים בודקים את ההבדלים ומשאירים הערות. בעל המוצר מאשר בקשה של דרישות; המוביל הטכני מקבל בקשה של קוד לאחר סקירה.",
   "A review by another specialist with the same role, such as an analyst from another product or team.": "בדיקה של מומחה אחר באותו תפקיד, למשל אנליסט של מוצר אחר או צוות אחר.",
   "An interface through which systems and tools exchange data and perform authorized actions.": "ממשק תוכנה שדרכו מערכות וכלי עבודה מתקשרים ומבצעים פעולות מורשות.",
   "Process and requirements": "תהליך ודרישות",

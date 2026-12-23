@@ -278,7 +278,7 @@
       "title": "Testing and evidence",
       "short": "Testing and evidence",
       "gain": "A verification plan in verification.md: what is checked, how, and the outcome at the revision",
-      "needs": "Development workshop, VS Code, Git, OpenSpec CLI",
+      "needs": "Development workshop, VS Code, Git, Node.js, OpenSpec CLI",
       "file": "t1-testing.html",
       "oldFile": "t1-testing.html",
       "goal": "build a verification plan for limit-credit-amount from the accepted requirements and show what the result proves for a specific revision"
@@ -287,7 +287,7 @@
       "title": "Release decision",
       "short": "Release decision",
       "gain": "A release record in release.md: version and full SHA, environment, checks before and after release, return condition, and decision",
-      "needs": "Testing and evidence, VS Code, Git, OpenSpec CLI",
+      "needs": "Testing and evidence, VS Code, Git, Node.js, OpenSpec CLI",
       "file": "r1-release.html",
       "oldFile": "r1-release.html",
       "goal": "record the limit-credit-amount release in release.md and use the checks before and after release to decide whether to continue or to stop and roll back"
@@ -296,7 +296,7 @@
       "title": "Observing the outcome",
       "short": "Observing the outcome",
       "gain": "An observation record in observation.md: outcome from the intent, measure, source, baseline value, target, what was observed, decision, and new intent",
-      "needs": "Release decision, VS Code, Git, OpenSpec CLI",
+      "needs": "Release decision, VS Code, Git, Node.js, OpenSpec CLI",
       "file": "o1-observation.html",
       "oldFile": "o1-observation.html",
       "goal": "record in observation.md the outcome from the intent, the measure, the baseline, the target, what was observed, the decision, and the new intent"

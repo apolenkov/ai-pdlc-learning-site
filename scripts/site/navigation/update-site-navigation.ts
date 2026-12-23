@@ -21,7 +21,12 @@ const INTENT_PAGES = new Set([
   'guides/i4-accept.html',
   'intent-maturity-map.html',
 ]);
-const HELP_PAGES = new Set(['roles.html', 'glossary.html', 'corporate-resources.html']);
+const HELP_PAGES = new Set([
+  'roles.html',
+  'glossary.html',
+  'reading.html',
+  'corporate-resources.html',
+]);
 
 const targetOfPage = (page: string): NavigationTarget => {
   if (page === 'index.html') return { section: 'analysis', landing: true };
