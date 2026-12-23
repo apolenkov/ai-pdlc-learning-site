@@ -14,6 +14,17 @@ const show = (panes: HTMLElement[], key: string): void =>
     pane.hidden = pane.dataset.pane !== key;
   });
 
+/** In the phone view the panel opens under a long list, so the page goes to it. */
+const reveal = (pick: HTMLElement, panes: HTMLElement[]): void => {
+  if (!pick.closest('.course-figure__flow')) return;
+  panes
+    .find((pane) => !pane.hidden)
+    ?.scrollIntoView({
+      block: 'nearest',
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+};
+
 const enhancePicker = (figure: HTMLElement, panes: HTMLElement[]): void => {
   const picks = owned<HTMLElement>(figure, '[data-pick]');
   if (
@@ -44,7 +55,10 @@ const enhancePicker = (figure: HTMLElement, panes: HTMLElement[]): void => {
         }
       });
     }
-    pick.addEventListener('click', () => select(pick));
+    pick.addEventListener('click', () => {
+      select(pick);
+      reveal(pick, panes);
+    });
   });
   figure.classList.add('is-enhanced');
   select(picks.find((pick) => pick.getAttribute('aria-pressed') === 'true') ?? picks[0]!);
