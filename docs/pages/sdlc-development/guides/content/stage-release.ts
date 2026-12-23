@@ -11,7 +11,7 @@ Decision basis: the accepted requirement, not a model answer or code.
 Version: 1.4.0 as SemVer (MAJOR.MINOR.PATCH).
 Commit: 4f2c9a1b0e5d4c3a2f1e0d9c8b7a6f5e4d3c2b1a.
 Environment: learning — local service run after npm run dev.
-Before release: [verification.md](verification.md) — amount boundaries, invalid input, and clearing results passed at this commit; the bank system failure stays an open question.
+Before release: [verification.md](verification.md) — amount boundaries and invalid input passed at this commit; the bank system failure stays an open question.
 After release: in the learning environment 10 000 and 100 000 000 ₽ are calculated, 9 999 and 100 000 001 ₽ give an error and “—”, clearing results works; no deviations.
 Record draft: AI from the product owner’s facts and the template.
 Decision made by: the product owner of “Credit calculator”.
