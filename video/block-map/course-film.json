@@ -10,8 +10,8 @@
     "ru": {
       "video": {
         "file": "block-map.ru.mp4",
-        "size": 13092369,
-        "sha256": "3e39442290701a022e68bc9c18edca83aca350e00016aee7e102eb3f2cc25cef"
+        "size": 19757992,
+        "sha256": "283bf48283c4bac2f31251e4988dc703e7650c16046958c23e907cece26ccf79"
       },
       "captions": {
         "ru": {
@@ -34,8 +34,8 @@
     "en": {
       "video": {
         "file": "block-map.en.mp4",
-        "size": 13336341,
-        "sha256": "d66f088f08593ef8541251845dca0098d0428dded62be7b2775824f70a6c1192"
+        "size": 19700837,
+        "sha256": "35fe3fd40a7264c750edfd617b54b5630a52baeb7a2cff915b523249902e7457"
       },
       "captions": {
         "ru": {
