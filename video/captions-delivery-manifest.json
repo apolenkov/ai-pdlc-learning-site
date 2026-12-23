@@ -543,6 +543,23 @@
       "sha256": "7c5e9a6c15c719e6dae8febfcce750b347dd81e9e5277df88b4286e79e46fc9d"
     }
   },
+  "563d14082c1d3348d08465eeb904e49d397a148a7a853193cc9168633f2cb1ed": {
+    "ru": {
+      "file": "block-map.vtt",
+      "size": 3017,
+      "sha256": "6804a9eddadb2fa92b509ec96041926156904acd71dfb8feb827a91ab31b8f58"
+    },
+    "en": {
+      "file": "block-map.ru-audio.en.vtt",
+      "size": 2156,
+      "sha256": "2a5016cf975dd7a8a41798ef8cf73b3adb930fd260b54d8d3206ab1666d9e33d"
+    },
+    "he": {
+      "file": "block-map.ru-audio.he.vtt",
+      "size": 2628,
+      "sha256": "b11824c392839b2040b32647394c4139f8c6959cc9b50024cdbfce8bf3848784"
+    }
+  },
   "66a4c034c19971b9f518c3f6d87149d875ca4bb4f6b5f862e4850c9a989888a4": {
     "ru": {
       "file": "landing-route.vtt",
