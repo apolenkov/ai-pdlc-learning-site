@@ -1,13 +1,17 @@
 import type { readingArticles } from './reading-articles.ts';
 
 type ArticleKey = keyof typeof readingArticles;
+type Lesson = Readonly<{ title: string; lesson: string }>;
 type ShortList = Readonly<{
   title: string;
-  /** `action` is one thing from the article, done in the lesson of its course step. */
-  picks: readonly Readonly<{ article: ArticleKey; action: string }>[];
+  /**
+   * `action` is one thing from the article, done in the lesson of its course step;
+   * `at` names another lesson where the step has no place to do it.
+   */
+  picks: readonly Readonly<{ article: ArticleKey; action: string; at?: Lesson }>[];
 }>;
 
-type ReadingStep = Readonly<{ title: string; lesson: string; articles: readonly ArticleKey[] }>;
+type ReadingStep = Lesson & Readonly<{ articles: readonly ArticleKey[] }>;
 
 /** Three articles per role for a reader who has little time. */
 export const readingShortLists: readonly ShortList[] = [
@@ -48,6 +52,10 @@ export const readingShortLists: readonly ShortList[] = [
         article: 'staleRules',
         action:
           'Take one rule in AGENTS.md and write when it applies and why. If you find no reason, propose removing it.',
+        at: {
+          title: 'Starting requirements for a new product',
+          lesson: 'guides/s4a-new.html#step-03',
+        },
       },
     ],
   },
@@ -63,11 +71,13 @@ export const readingShortLists: readonly ShortList[] = [
         article: 'scalingAgents',
         action:
           'Before adding a second agent, split one current task into parts that do not depend on each other.',
+        at: { title: 'Change plan', lesson: 'guides/i3-plan.html' },
       },
       {
         article: 'securingAgents',
         action:
           'List what your agent can do that cannot be undone, and name who approves each one.',
+        at: { title: 'Product team', lesson: 'guides/s4-team.html#step-04' },
       },
     ],
   },

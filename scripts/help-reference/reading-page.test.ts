@@ -15,7 +15,7 @@ await test('each picked article stands under one course step, three per role com
   }
 });
 
-await test('each short-list article names a task and the lesson of its course step', async () => {
+await test('each short-list article names a task and the lesson where to do it', async () => {
   const html = await readPageSource('reading.html');
   const rows = [
     ...html.matchAll(
@@ -23,12 +23,14 @@ await test('each short-list article names a task and the lesson of its course st
     ),
   ].map(([, article, lesson]) => [article, lesson]);
   const expected = readingShortLists.flatMap(({ picks }) =>
-    picks.map(({ article }) => [
+    picks.map(({ article, at }) => [
       readingArticles[article].url,
-      readingSteps.find(({ articles }) => articles.includes(article))?.lesson,
+      at?.lesson ?? readingSteps.find(({ articles }) => articles.includes(article))?.lesson,
     ]),
   );
   assert.deepEqual(rows, expected);
+  // A task needs a lesson with steps to do; an overview page of the course has none.
+  for (const [, lesson] of rows) assert.match(lesson ?? '', /^guides\//u);
 });
 
 await test('the articles of every course step are folded until the reader opens them', async () => {

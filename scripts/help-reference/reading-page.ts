@@ -13,15 +13,15 @@ const articleDate = ({ published, updated }: ReadingArticle): string =>
     ? `<span>updated</span> <time datetime="${updated}">${updated}</time>`
     : `<time datetime="${published}">${published}</time>`;
 
-const lessonLink = ({ lesson, title }: (typeof readingSteps)[number]): string =>
+const lessonLink = ({ lesson, title }: Readonly<{ lesson: string; title: string }>): string =>
   `<a href="./${escapeHtml(lesson)}">${escapeHtml(title)}</a>`;
 
 type Pick = (typeof readingShortLists)[number]['picks'][number];
 
-const pickRow = ({ article, action }: Pick): string => {
-  const step = readingSteps.find(({ articles }) => articles.includes(article));
-  if (!step) throw new Error(`Reading page: no course step has the article "${article}"`);
-  return `<li>${articleLink(readingArticles[article])}<p><strong>After reading:</strong> <span>${escapeHtml(action)}</span><br><span>Where to do it:</span> ${lessonLink(step)}</p></li>`;
+const pickRow = ({ article, action, at }: Pick): string => {
+  const place = at ?? readingSteps.find(({ articles }) => articles.includes(article));
+  if (!place) throw new Error(`Reading page: no course step has the article "${article}"`);
+  return `<li>${articleLink(readingArticles[article])}<p><strong>After reading:</strong> <span>${escapeHtml(action)}</span><br><span>Where to do it:</span> ${lessonLink(place)}</p></li>`;
 };
 
 const shortLists = (): string =>
