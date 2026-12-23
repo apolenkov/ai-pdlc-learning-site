@@ -13,6 +13,8 @@ export interface RouteStep {
   seconds: number | null;
   branchOf: string | null;
   course?: string;
+  /** The stage as the menu names it; the generated route data carries it for the strip. */
+  stage?: string;
   /** Required lessons complete the course; optional ones add to it. Computed from the step, never stored by hand. */
   required: boolean;
 }

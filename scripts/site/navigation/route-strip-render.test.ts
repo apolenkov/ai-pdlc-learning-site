@@ -5,10 +5,17 @@ import { test } from 'node:test';
 
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { buildRoute, routeState } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
-import { stepsOfPart } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
+import {
+  STEPS,
+  STEPS_INTENT,
+  stepsOfPart,
+} from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
 import { renderStrip } from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
+import { COURSE_STAGES, PREPARATION } from './course-stages.ts';
 
 const steps = buildRoute(courseNames, { '0': 404.3, '1': 281.7, '2': 274.3 });
+/** The route as the pages ship it: each step carries the stage the menu names. */
+const shipped = [...STEPS, ...STEPS_INTENT.filter((step) => step.course === 'intent')];
 const wordsOf = (html: string): (string | undefined)[] =>
   [...html.matchAll(/<span class="course-route__word">([^<]+)<\/span>/gu)].map(([, word]) => word);
 const at = (id: string | null, done: string[] = []) =>
@@ -161,7 +168,7 @@ await test('the current sign and both arrows follow the path, including branches
     ['0', null, 'p2-git.html'],
     ['metarepo', 'p3-sdd.html', 'intent.html'],
     ['2', 's1-git.html', 's3-openspec.html'],
-    ['3-star', 's4-team.html', 'a1-architecture.html'],
+    ['3-star', 's4-team.html', 's4a-new.html'],
     ['4-legacy', 's4-product.html', 'a1-architecture.html'],
     ['delivery', 'a1-architecture.html', 't1-testing.html'],
     ['observation', 'r1-release.html', '../index.html#sdlc'],
@@ -196,4 +203,36 @@ await test('the intent course uses its own steps and neighbours and leads to the
   const last = renderStrip(intent, routeState(intent, 'i4', new Set()), 'i4');
   assert.match(last, /course-route__edge--prev" href="i3-plan\.html"/u);
   assert.match(last, /course-route__edge--next" href="s1-git\.html"/u);
+});
+
+await test('the strip names each stage with the word of the menu, in every place', () => {
+  for (const step of shipped) {
+    const view = step.course === 'intent' ? STEPS_INTENT : STEPS;
+    const stage = [PREPARATION, ...COURSE_STAGES].find(({ lessons }) =>
+      lessons.includes(`guides/${step.href}`),
+    )?.name;
+    assert.ok(stage, step.id);
+    const html = renderStrip(view, routeState(view, step.id, new Set()), step.id);
+    // The catalogs of the menu and of the route differ only in a no-break space.
+    assert.deepEqual(
+      wordsOf(html).map((word) => String(word).replaceAll('\u00a0', ' ')),
+      [stage.replaceAll('\u00a0', ' ')],
+      step.id,
+    );
+    assert.doesNotMatch(html, /Practice|Практика ·|Разработка ·|Проверка и выпуск/u, step.id);
+  }
+});
+
+await test('a stage of one lesson shows its name without a step number', () => {
+  const stripOf = (id: string): string => renderStrip(STEPS, routeState(STEPS, id, new Set()), id);
+  const delivery = stripOf('delivery');
+  assert.match(
+    delivery,
+    /course-route__title-text">Реализация\u00a0· Практикум разработки<\/span>/u,
+  );
+  assert.doesNotMatch(
+    `${delivery}${stripOf('architecture')}${stripOf('testing')}`,
+    /Шаг\s*7|course-route__number/u,
+  );
+  assert.match(stripOf('architecture'), /title-text">Архитектура и дизайн<\/span>/u);
 });

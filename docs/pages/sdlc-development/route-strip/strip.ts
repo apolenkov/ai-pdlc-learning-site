@@ -17,6 +17,23 @@ export { STEPS, STEPS_INTENT };
 
 type State = ReturnType<typeof routeState>;
 
+/** The stage of a step, named as the menu names it: the route data carries the name. */
+const stageWord = (step: RouteStep): string => step.stage ?? GROUP_WORDS[step.group];
+
+/** A lesson without a number follows its stage; a stage and a lesson of one name are said once. */
+const stripLabel = (step: RouteStep): string => {
+  if (step.number) return routeLabel(step);
+  const stage = stageWord(step);
+  return stage === step.title ? stage : `${stage}\u00a0· ${step.title}`;
+};
+
+/** The name of a sign: the stage, then the step; preparation lessons are counted. */
+const signTitle = (step: RouteStep, at: number): string => {
+  if (step.group === 'prep') return `${stageWord(step)} ${at + 1} · ${step.title}`;
+  if (step.number && !step.course) return `${stageWord(step)} · ${routeLabel(step)}`;
+  return stripLabel(step);
+};
+
 /** Labels are plain text: escaped the same way inside an attribute and between tags. */
 const attr = (text: string): string =>
   text
@@ -48,10 +65,11 @@ const edgeTarget = (
 ): Readonly<{ href: string; label: string }> | undefined => {
   if (offset < 0) {
     const previous = previousStep(steps, position.id);
-    return previous ? { href: previous.href, label: routeLabel(previous) } : undefined;
+    return previous ? { href: previous.href, label: stripLabel(previous) } : undefined;
   }
   const next: PathTarget | undefined = nextTargets(steps, position.id)[0];
-  return next ? { href: next.href, label: targetLabel(next, false) } : undefined;
+  if (!next) return undefined;
+  return { href: next.href, label: next.step ? stripLabel(next.step) : targetLabel(next) };
 };
 
 const renderEdge = (steps: RouteStep[], position: RouteStep | undefined, offset: -1 | 1): string =>
@@ -68,16 +86,9 @@ const renderStep = (
   step: RouteStep,
   checked: boolean,
 ): string => {
-  const at = steps.indexOf(step);
   const mark = state.states[step.id] ?? 'ahead';
   const spoken = SPOKEN[mark] + (checked ? CHECKED : '');
-  const groupName = GROUP_WORDS[step.group];
-  const label = routeLabel(step).replace(
-    new RegExp(`^${groupName}[\\s\\u00a0]*·[\\s\\u00a0]*`, 'u'),
-    '',
-  );
-  const prefix = step.number || step.group !== 'prep' ? groupName : `${groupName} ${at + 1}`;
-  const title = `${prefix} · ${label}`;
+  const title = signTitle(step, steps.indexOf(step));
   return `<li data-route-id="${step.id}" class="course-route__step is-${mark}${step.branchOf ? ' is-branch' : ''}"><a class="course-route__dot" href="${step.href}" title="${attr(title)}${spoken}" aria-label="${attr(title)}${spoken}"${mark === 'current' ? ' aria-current="step"' : ''}>${renderSymbol(step, checked)}<span class="course-route__sr">${attr(title)}${spoken}</span></a></li>`;
 };
 
@@ -86,7 +97,7 @@ const renderPart = (steps: RouteStep[], state: State, current: RouteStep): strin
   const items = steps
     .map((step) => renderStep(steps, state, step, state.done.has(step.id)))
     .join('');
-  return `<li class="course-route__group course-route__group--${current.group} is-now"><span class="course-route__word">${GROUP_WORDS[current.group]}</span><ol class="course-route__steps">${items}</ol></li>`;
+  return `<li class="course-route__group course-route__group--${current.group} is-now"><span class="course-route__word">${stageWord(current)}</span><ol class="course-route__steps">${items}</ol></li>`;
 };
 
 const renderContents =
@@ -95,7 +106,7 @@ const renderContents =
 export const renderStrip = (steps: RouteStep[], state: State, currentId: string | null): string => {
   const current = steps.find((step) => step.id === currentId);
   if (!current) return '';
-  const label = routeLabel(current);
+  const label = stripLabel(current);
   const own = steps.filter((step) => partOf(step) === partOf(current));
   const { passed, total } = countUnits(own, state.done);
   const completedText = `${passed} of ${total} completed`;

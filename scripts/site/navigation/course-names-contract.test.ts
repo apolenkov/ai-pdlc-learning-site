@@ -243,7 +243,7 @@ await test('course placeholders use unnumbered preparation and stable course and
   assert.equal(resolveCourseNames('{{CARD_STEP:1}}'), '1 «Требования в Git»');
   assert.equal(
     resolveCourseNames('{{NUMBER:4-new}} / {{NUMBER:4-legacy}} / {{NUMBER:delivery}}'),
-    '6а / 6б / 7',
+    '6а / 6б / ',
   );
 });
 

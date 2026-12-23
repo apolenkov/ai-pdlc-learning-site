@@ -41,7 +41,6 @@
   "The model implements the actual cumulative contract; the analyst answers questions about what the scenarios mean. Permission to code covers the two named folders and the agreed scope.": "המודל מיישם את ההסכם המצטבר בפועל; האנליסט עונה על שאלות לגבי משמעות התרחישים. ההרשאה לקוד מכסה את שתי התיקיות הנקובות ואת ההיקף המוסכם.",
   "Model — writes the code; another model reviews it in a new read-only task. The model does not give approval.": "המודל כותב את הקוד; מודל אחר בודק אותו במשימה חדשה לקריאה בלבד. המודל אינו נותן אישור.",
   "The skill has already prepared the code folder at the pinned service version. First check the two working copies and the pointer; a new fork is needed to push the results.": "המיומנות כבר הכינה את תיקיית הקוד בגרסת השירות המקובעת. תחילה בדקו את שני עותקי העבודה ואת המצביע; כדי לדחוף את התוצאות נדרש פורק חדש.",
-  "Start with step 7 ↓": "להתחיל משלב 7 ↓",
   "The independent review is separated from the implementation history. Findings with files and lines help the developer check that the whole contract is covered.": "בדיקה עצמאית מופרדת מההיסטוריה של היישום. הערות לגבי קבצים ושורות עוזרות למפתח לוודא שכל ההסכם מכוסה.",
   "New Kilo task · independent code review": "משימה חדשה ב-Kilo · בדיקה עצמאית של הקוד",
   "New archive and specification files are now also in the index; if there are mixed edits within these paths, sort them out with the organizer first.": "קבצי הארכיון והמפרטים החדשים נמצאים כעת גם באינדקס; אם יש עריכות מעורבות בתוך הנתיבים האלה, בררו אותן תחילה עם המארגן.",

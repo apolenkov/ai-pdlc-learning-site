@@ -4,7 +4,7 @@
   "I can tell a requirement, implementation and verification apart.": "אני מבדיל בין דרישה, מימוש ובדיקה.",
   "Note the “Human review” point: without it, a change doesn't reach the product.": "שימו לב לנקודת \"סקירה אנושית\": בלעדיה שינוי לא מגיע למוצר.",
   "Errors, Sentry, logs": "שגיאות, Sentry, יומנים",
-  "Before this: the prep “Markdown, Git, GitLab”. Here you'll learn what SDD and OpenSpec are, where requirements and changes live, and what the analysis standard defines. Next: the prep “Metarepository”, then step 1 “Requirements in Git”.": "לפני כן: ההכנה \"Markdown, Git, GitLab\". כאן תלמדו מה הם SDD ו־OpenSpec, איפה נמצאים הדרישות והשינויים, ומה מגדיר תקן הניתוח. הבא: ההכנה \"מאגר־העל\", ואז שלב 1 \"דרישות ב־Git\".",
+  "Before this: the prep “Markdown, Git, GitLab”. Here you'll learn what SDD and OpenSpec are, where requirements and changes live, and what the analysis standard defines. Next: the prep “Metarepository”, then the Intent and plan stage.": "לפני כן: ההכנה \"Markdown, Git, GitLab\". כאן תלמדו מה הם SDD ו־OpenSpec, איפה נמצאים הדרישות והשינויים, ומה מגדיר תקן הניתוח. הבא: ההכנה \"מאגר־העל\", ואז שלב כוונה ותוכנית.",
   "Transition: a separate decision.": "מעבר: החלטה נפרדת.",
   "Transition: the result has been reproduced.": "מעבר: התוצאה שוחזרה.",
   "Outlook: the factory (Dark Factory)": "מבט קדימה: המפעל (Dark Factory)",

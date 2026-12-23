@@ -4,7 +4,6 @@
   "product": "מוצר",
   "completed ≈ 0 min ·": "הושלמו ≈ 0 דקות ·",
   "plain text with markup that both a human and a model can read.": "טקסט פשוט עם סימון, שניתן לקרוא גם על ידי בני אדם וגם על ידי מודל.",
-  "of development": "של הפיתוח",
   "the outcome is what a person will be able to do, not how the program is built;": "התוצאה מתארת מה אדם יוכל לעשות, ולא איך התוכנה בנויה;",
   "decision based on sources": "החלטה על סמך המקורות",
   "risks and disagreement": "סיכונים ומחלוקת",
@@ -43,5 +42,7 @@
   "Intent ⟵ Intent and plan → Requirements analysis → Archit": "כוונה",
   "Metarepository ⟵ SDD and OpenSpec": "מאגר־העל",
   "Start": "התחלה",
-  "← To the preparation": "→ להכנה"
+  "← To the preparation": "→ להכנה",
+  "Stage of": "שלב",
+  "implementation": "המימוש"
 }

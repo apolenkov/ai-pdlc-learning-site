@@ -8,7 +8,8 @@
     "href": "p1-zachem.html",
     "seconds": 406.9,
     "branchOf": null,
-    "required": false
+    "required": false,
+    "stage": "Preparation"
   },
   {
     "id": "0a",
@@ -19,7 +20,8 @@
     "href": "p2-git.html",
     "seconds": null,
     "branchOf": null,
-    "required": false
+    "required": false,
+    "stage": "Preparation"
   },
   {
     "id": "sdd",
@@ -30,7 +32,8 @@
     "href": "p3-sdd.html",
     "seconds": 237.5,
     "branchOf": null,
-    "required": false
+    "required": false,
+    "stage": "Preparation"
   },
   {
     "id": "metarepo",
@@ -41,7 +44,8 @@
     "href": "p4-metarepository.html",
     "seconds": 225,
     "branchOf": null,
-    "required": false
+    "required": false,
+    "stage": "Preparation"
   },
   {
     "id": "1",
@@ -52,7 +56,8 @@
     "href": "s1-git.html",
     "seconds": 283.5,
     "branchOf": null,
-    "required": true
+    "required": true,
+    "stage": "Requirements analysis"
   },
   {
     "id": "2",
@@ -63,7 +68,8 @@
     "href": "s2-review.html",
     "seconds": 284.5,
     "branchOf": null,
-    "required": true
+    "required": true,
+    "stage": "Requirements analysis"
   },
   {
     "id": "3",
@@ -74,7 +80,8 @@
     "href": "s3-openspec.html",
     "seconds": 306.4,
     "branchOf": null,
-    "required": true
+    "required": true,
+    "stage": "Requirements analysis"
   },
   {
     "id": "4-team",
@@ -85,7 +92,8 @@
     "href": "s4-team.html",
     "seconds": 273.2,
     "branchOf": null,
-    "required": true
+    "required": true,
+    "stage": "Requirements analysis"
   },
   {
     "id": "3-star",
@@ -96,7 +104,8 @@
     "href": "s4-product.html",
     "seconds": 304.7,
     "branchOf": null,
-    "required": true
+    "required": true,
+    "stage": "Requirements analysis"
   },
   {
     "id": "4-new",
@@ -107,7 +116,8 @@
     "href": "s4a-new.html",
     "seconds": 270.3,
     "branchOf": "6",
-    "required": false
+    "required": false,
+    "stage": "Requirements analysis"
   },
   {
     "id": "4-legacy",
@@ -118,7 +128,8 @@
     "href": "s4b-legacy.html",
     "seconds": 299.7,
     "branchOf": "6",
-    "required": false
+    "required": false,
+    "stage": "Requirements analysis"
   },
   {
     "id": "architecture",
@@ -129,18 +140,20 @@
     "href": "a1-architecture.html",
     "seconds": null,
     "branchOf": null,
-    "required": true
+    "required": true,
+    "stage": "Architecture and design"
   },
   {
     "id": "delivery",
     "code": "Д1",
-    "number": "7",
+    "number": "",
     "group": "after",
     "title": "Development workshop",
     "href": "d1-delivery.html",
     "seconds": 290.3,
     "branchOf": null,
-    "required": true
+    "required": true,
+    "stage": "Implementation"
   },
   {
     "id": "testing",
@@ -151,7 +164,8 @@
     "href": "t1-testing.html",
     "seconds": null,
     "branchOf": null,
-    "required": true
+    "required": true,
+    "stage": "Testing"
   },
   {
     "id": "release",
@@ -162,7 +176,8 @@
     "href": "r1-release.html",
     "seconds": null,
     "branchOf": null,
-    "required": true
+    "required": true,
+    "stage": "Release"
   },
   {
     "id": "observation",
@@ -173,7 +188,8 @@
     "href": "o1-observation.html",
     "seconds": null,
     "branchOf": null,
-    "required": true
+    "required": true,
+    "stage": "Monitoring"
   },
   {
     "id": "i1",
@@ -185,7 +201,8 @@
     "seconds": 193.7,
     "branchOf": null,
     "course": "intent",
-    "required": true
+    "required": true,
+    "stage": "Intent and plan"
   },
   {
     "id": "i2",
@@ -197,7 +214,8 @@
     "seconds": 181,
     "branchOf": null,
     "course": "intent",
-    "required": true
+    "required": true,
+    "stage": "Intent and plan"
   },
   {
     "id": "i3",
@@ -209,7 +227,8 @@
     "seconds": 200.6,
     "branchOf": null,
     "course": "intent",
-    "required": true
+    "required": true,
+    "stage": "Intent and plan"
   },
   {
     "id": "i4",
@@ -221,6 +240,7 @@
     "seconds": 192.3,
     "branchOf": null,
     "course": "intent",
-    "required": true
+    "required": true,
+    "stage": "Intent and plan"
   }
 ]

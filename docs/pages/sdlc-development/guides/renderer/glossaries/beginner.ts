@@ -122,7 +122,7 @@ export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
     ],
     [
       'Course practice',
-      `from step ${courseStepLabel('1')} to step ${courseStepLabel('5')}, then one of two branches: 6a or 6b. Step 7, the “Development workshop” course, is taken separately, after the analysis course`,
+      `from step ${courseStepLabel('1')} to step ${courseStepLabel('5')}, then one of two branches: 6a or 6b. The Implementation stage, the “Development workshop” course, is taken separately, after the analysis course`,
     ],
     [
       'Intent (intent.md)',

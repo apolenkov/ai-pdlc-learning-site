@@ -197,7 +197,7 @@ await test('introductory blocks lead with open figures and omit implementation',
   assert.equal((life.match(/data-pane=/gu) ?? []).length, 5);
   assert.match(
     renderStrip(STEPS, routeState(STEPS, '1', new Set()), '1'),
-    /course-route__edge--prev" href="p4-metarepository\.html"/u,
+    /course-route__edge--prev" href="i4-accept\.html"/u,
   );
 });
 

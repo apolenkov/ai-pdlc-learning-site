@@ -77,11 +77,11 @@ export const LESSONS: readonly LessonCase[] = [
       prevHref: 's4-product.html',
       nextHref: DELIVERY_LINK,
       dotHref: 'a1-architecture.html',
-      label: /Разработка\s+· Архитектура и дизайн/u,
+      label: /title-text">Архитектура и дизайн</u,
     },
     footer: {
       nextHref: DELIVERY_LINK,
-      nextText: /^7 · Практика разработки по согласованным требованиям →$/u,
+      nextText: /^Разработка · Практика разработки по согласованным требованиям →$/u,
     },
   },
   {
@@ -109,7 +109,7 @@ export const LESSONS: readonly LessonCase[] = [
       prevHref: DELIVERY_LINK,
       nextHref: RELEASE_LINK,
       dotHref: TESTING_LINK,
-      label: /Проверка и выпуск\s+· Тестирование и доказательства/u,
+      label: /Тестирование\s+· Тестирование и доказательства/u,
     },
     footer: {
       nextHref: RELEASE_LINK,
@@ -141,7 +141,7 @@ export const LESSONS: readonly LessonCase[] = [
       prevHref: TESTING_LINK,
       nextHref: OBSERVATION_LINK,
       dotHref: RELEASE_LINK,
-      label: /Проверка и выпуск\s+· Решение о выпуске/u,
+      label: /Выпуск\s+· Решение о выпуске/u,
     },
     footer: {
       nextHref: OBSERVATION_LINK,
@@ -171,7 +171,7 @@ export const LESSONS: readonly LessonCase[] = [
       nextHref: '../index.html#sdlc',
       prevHref: RELEASE_LINK,
       dotHref: OBSERVATION_LINK,
-      label: /Проверка и выпуск\s+· Наблюдение за результатом/u,
+      label: /Наблюдение\s+· Наблюдение за результатом/u,
     },
     footer: {
       nextHref: '../index.html#sdlc',

@@ -72,7 +72,7 @@
   "Initiator and owner: in this preparation —": "Инициатор и владелец: в этой подготовке —",
   "Step 4": "шаг 4",
   "(the change Intent); optionally —": "(замысел изменения); по желанию —",
-  "Analyst: the full route, from preparation through course steps 1–7.": "Аналитик: весь маршрут — подготовка, шаги 1–7 курса.",
+  "Analyst: the full route, from preparation through course steps 1–6 and the Implementation stage.": "Аналитик: весь маршрут — подготовка, шаги 1–6 курса и этап «Реализация».",
   "Tech lead: preparation “Why change the process”,": "Техлид: подготовка «Зачем меняем процесс»,",
   "Step 3 · Change with OpenSpec": "шаг 3 «Изменение в OpenSpec»",
   "(as a reviewer); the “Markdown, Git, GitLab” prep module as needed.": "(как проверяющий); подготовка «Markdown, Git, GitLab» — по необходимости.",

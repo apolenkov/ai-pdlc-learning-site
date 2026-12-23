@@ -124,10 +124,6 @@ await test('the next link appears only after the lesson is passed and follows th
   assert.ok(passed);
   assert.equal(passed.href, 's4-team.html');
   assert.equal(nextText(passed), 'Next: Step\u00a04\u00a0· Product team');
-  const afterFive = nextTargetFor(stepOf(STEPS, '3-star'), STEPS, new Set(['3-star']));
-  assert.ok(afterFive);
-  assert.equal(afterFive.href, 'a1-architecture.html');
-  assert.equal(nextText(afterFive), 'Next: Development\u00a0· Architecture and design');
   const end = nextTargetFor(stepOf(STEPS, 'observation'), STEPS, new Set(['observation']));
   assert.ok(end);
   assert.equal(end.href, '../index.html#sdlc');
@@ -142,6 +138,24 @@ const progressWith = (passed: readonly string[], place?: Place): Progress => ({
   version: 1,
   marks: Object.fromEntries(passed.map((id) => [id, [...(LESSON_CHECKS[id] ?? [])]] as const)),
   ...(place ? { place } : {}),
+});
+
+await test('after step 5 the home page and the analysis page lead to the same lesson', () => {
+  const five = ['1', '2', '3', '4-team', '3-star'];
+  const fromHome = nextTargetFor(stepOf(STEPS, '3-star'), STEPS, new Set(five));
+  const onAnalysis = resumePlace(progressWith(five, placeAt('3-star')), 'analysis');
+  assert.deepEqual([fromHome?.href, onAnalysis?.step.href], ['s4a-new.html', 's4a-new.html']);
+  // With a branch passed both pages keep the last lesson and name the same lesson after it.
+  for (const branch of ['4-new', '4-legacy']) {
+    const passed = [...five, branch];
+    for (const kind of ['latest', 'analysis'] as const) {
+      const found = resumePlace(progressWith(passed, placeAt(branch)), kind);
+      assert.ok(found, kind);
+      const route = resolvePlace({ stage: branch, at: 0 }, 'latest')?.steps ?? [];
+      const next = nextTargetFor(found.step, route, new Set(passed));
+      assert.equal(next?.href, 'a1-architecture.html', `${branch} ${kind}`);
+    }
+  }
 });
 
 await test('a page of one part continues the open lesson, then the first of its own lessons not passed', () => {

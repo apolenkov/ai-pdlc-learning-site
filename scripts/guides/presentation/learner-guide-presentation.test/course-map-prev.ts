@@ -26,21 +26,18 @@ const readGuidePage = (name: string): Promise<string> =>
     resolve(import.meta.dirname, `../../../../docs/pages/sdlc-development/guides/${name}.html`),
   );
 
-await test('the back arrow of a lesson opens the row that stands before it, and a stage starts after the preparation', async () => {
+await test('the back arrow of a lesson opens the row that stands before it, intent starts after the preparation and analysis after intent', async () => {
   const branches = new Map(courseNames.branches.map(({ id, of }) => [id, of]));
   const preparation = mapRows(await readGuidePage('preparation'));
   assert.deepEqual(
     preparation.map(({ id }) => id),
     ['0', '0a', 'sdd', 'metarepo'],
   );
+  const intent = mapRows(await readGuidePage('intent'));
   const pages = [
     { steps: STEPS, rows: preparation, before: undefined },
-    { steps: STEPS, rows: mapRows(await readGuidePage('index')), before: preparation.at(-1) },
-    {
-      steps: STEPS_INTENT,
-      rows: mapRows(await readGuidePage('intent')),
-      before: preparation.at(-1),
-    },
+    { steps: STEPS, rows: mapRows(await readGuidePage('index')), before: intent.at(-1) },
+    { steps: STEPS_INTENT, rows: intent, before: preparation.at(-1) },
   ];
   for (const { steps, rows, before: entry } of pages) {
     assert.ok(rows.length >= preparation.length, 'the page lists its lessons');

@@ -26,7 +26,6 @@
   "Walkthrough": "הדרכה",
   "Annotated Intent": "מסמך כוונה עם הסברים",
   "Development": "פיתוח",
-  "Development · Step 7 · Development workshop": "פיתוח · שלב 7 · סדנת פיתוח",
   "Development — course map": "פיתוח — מפת הקורס",
   "Developer": "מפתח",
   "Implementation": "מימוש",
@@ -142,7 +141,7 @@
   "Step 5 · Product context": "שלב 5 · הקשר המוצר",
   "Step 6a · Starting requirements for a new product": "שלב 6א · דרישות ראשונות למוצר חדש",
   "Step 6b · Documenting an existing product": "שלב 6ב · תיעוד מוצר קיים",
-  "Step 7 · Development workshop": "שלב 7 · סדנת פיתוח",
+  "Development · Development workshop": "פיתוח · סדנת פיתוח",
   "Steps": "השלבים",
   "Guide steps": "שלבי המדריך",
   "Course steps": "שלבי הקורס",
@@ -195,11 +194,13 @@
   "Testing and release · Testing and evidence →": "בדיקות ושחרור · בדיקות והוכחות ←",
   "← Testing and release · Testing and evidence": "→ בדיקות ושחרור · בדיקות והוכחות",
   "→ Testing and release · Testing and evidence": "← בדיקות ושחרור · בדיקות והוכחות",
-  "← 7 · Development workshop": "→ 7 · סדנת פיתוח",
+  "← Development · Development workshop": "→ פיתוח · סדנת פיתוח",
   "Release decision": "החלטת שחרור",
   "Testing and release · Release decision": "בדיקות ושחרור · החלטת שחרור",
   "Testing and release · Release decision →": "בדיקות ושחרור · החלטת שחרור ←",
   "← Testing and release · Release decision": "→ בדיקות ושחרור · החלטת שחרור",
   "→ Testing and release · Release decision": "← בדיקות ושחרור · החלטת שחרור",
-  "Testing and release — course map": "בדיקות ושחרור — מפת הקורס"
+  "Testing and release — course map": "בדיקות ושחרור — מפת הקורס",
+  "Development · Development workshop →": "פיתוח · סדנת פיתוח ←",
+  "→ Development · Development workshop": "← פיתוח · סדנת פיתוח"
 }

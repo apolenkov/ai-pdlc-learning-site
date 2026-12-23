@@ -31,9 +31,6 @@ const overlayLabel = (
   return onIntentPage ? 'Video: Intent and plan course' : 'Video: course map';
 };
 
-const optionalMark = (target: PathTarget): string =>
-  target.optional === true ? ' (optional)' : '';
-
 const stageMap = (target: PathTarget | undefined): boolean =>
   target !== undefined && target.step === undefined && target.href.includes('#sdlc');
 
@@ -46,7 +43,7 @@ const routeEnding = (next: readonly PathTarget[]): string => {
     const links = next
       .map(
         (target) =>
-          `<a href="${escapeHtml(target.href)}">${escapeHtml(followingLabel(target))}${optionalMark(target)}</a>`,
+          `<a href="${escapeHtml(target.href)}">${escapeHtml(followingLabel(target))}</a>`,
       )
       .join(' or ');
     return `Next — ${links}`;

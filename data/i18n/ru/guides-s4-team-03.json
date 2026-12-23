@@ -68,7 +68,7 @@
   "You can see four MRs across three stages and can name the repository and target branch of each one.": "Вы видите четыре запроса в трёх этапах и можете назвать репозиторий и целевую ветку каждого.",
   "If the MR order gets confusing, follow the rule: requirements come before code, and the archive comes after the code and the confirmed task statuses are merged.": "Если порядок запросов путается, держите правило: требования — до кода, архив — после слияния кода и подтверждённых статусов задач.",
   "Step 5 “Product context”: practice": "Шаг 5 «Контекст продукта»: практика",
-  "Step {0}: the end-to-end cycle after step {1}": "Шаг {0}: сквозной цикл после шага {1}",
+  "The Implementation stage: the end-to-end cycle after step {0}": "Этап «Реализация»: сквозной цикл после шага {0}",
   "Three stages, four merge requests for one change": "Три этапа, четыре запроса одного изменения",
   "The first MR is planning in Store. The second and third are code for the service and task statuses for Store. After both are merged, the fourth MR moves the archive into Store's main.": "Первый запрос — планирование в Store. Второй и третий — код в сервис и статусы задач в Store. После слияния обоих результатов четвёртый запрос переносит архив в main Store.",
   "1. Planning · one MR": "1. Планирование · один MR",

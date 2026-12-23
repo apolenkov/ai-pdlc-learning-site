@@ -1,6 +1,6 @@
 // The main button of the first screen: continue from the last open place of the course.
 import { type CoursePart, routeLabel, type RouteStep, stepUnits } from './model.ts';
-import { nextTargets, type PathTarget, targetLabel } from './path.ts';
+import { branchesAfter, nextTargets, type PathTarget, targetLabel } from './path.ts';
 import { doneStages, type Place, type Progress } from './progress.ts';
 import {
   loadProgress,
@@ -94,11 +94,16 @@ export const continueNote = (step: RouteStep, section?: Place['section']): strin
   return `${routeLabel(step)}, section ${section.number}`;
 };
 
+/** After a passed lesson. A branch already passed stands for the choice: the way goes on from it. */
 export const nextTargetFor = (
   step: RouteStep,
   steps: readonly RouteStep[],
   done: ReadonlySet<string>,
-): PathTarget | undefined => (done.has(step.id) ? nextTargets(steps, step.id)[0] : undefined);
+): PathTarget | undefined => {
+  if (!done.has(step.id)) return undefined;
+  const taken = branchesAfter(steps, step.id).find((branch) => done.has(branch.id));
+  return nextTargets(steps, taken?.id ?? step.id)[0];
+};
 
 export const nextText = (target: PathTarget): string => `Next: ${targetLabel(target, false)}`;
 
@@ -161,7 +166,9 @@ const updateContinue = (view: ContinueView, progress: Progress): void => {
   setLabel(view.anchor, CONTINUE_LABEL);
   view.anchor.setAttribute('aria-label', continueLabel(resolved.step, section));
   view.anchor.setAttribute('href', continueHref(resolved.step, view.base, section));
-  const target = nextTargetFor(resolved.step, resolved.steps, doneStages(progress));
+  // The way on runs over the whole route: a page of one part leads where the home page does.
+  const route = resolvePlace({ stage: resolved.step.id, at: 0 }, 'latest')?.steps ?? resolved.steps;
+  const target = nextTargetFor(resolved.step, route, doneStages(progress));
   renderNote(view.nextHost, view.base, {
     text: continueNote(resolved.step, section),
     target,

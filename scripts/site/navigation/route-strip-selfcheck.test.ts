@@ -30,7 +30,7 @@ await test('the finale lists every number, the film minutes and a link back to t
   // Nothing marked yet: the card names the route, it does not claim it is passed.
   assert.match(html, />Маршрут курса</u);
   assert.doesNotMatch(html, /Маршрут пройден/u);
-  assert.match(html, /7 шагов и подготовка: ≈ 54 мин роликов от замысла до кода\./u);
+  assert.match(html, /6 шагов и подготовка: ≈ 54 мин роликов от замысла до кода\./u);
   assert.doesNotMatch(html, /Линия маршрута|ветви без одобрения/u);
   const labels = [...html.matchAll(/<li class="[^"]*" title="[^"]*">([^<]+)<\/li>/gu)].map(
     (match) => match[1],
@@ -48,7 +48,7 @@ await test('the finale lists every number, the film minutes and a link back to t
     '6а',
     '6б',
     'Разработка',
-    '7',
+    'Разработка',
     'Проверка и выпуск',
     'Проверка и выпуск',
     'Проверка и выпуск',

@@ -9,6 +9,7 @@ import {
   partOf,
   type RouteStep,
 } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
+import { COURSE_STAGES, PREPARATION } from './course-stages.ts';
 import { escapeHtml } from './site-navigation-contract.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -250,6 +251,10 @@ export const spliceCourseMap = (html: string, map: string, source: string = INDE
 };
 
 export const ROUTE_STEPS = 'docs/pages/sdlc-development/guides/route-steps.json';
+/** The stage of a lesson page, from the list the menu is made of. */
+const menuStageOf = (page: string): string | undefined =>
+  [PREPARATION, ...COURSE_STAGES].find((stage) => stage.lessons.includes(`guides/${page}`))?.name;
+
 /** Include published intent film durations when generating the route strip. */
 const INTENT_FILMS_RELEASED = true;
 
@@ -275,7 +280,11 @@ export const renderRouteSteps = async (
   const steps = buildRoute(names, seconds);
   for (const step of buildRoute(names, seconds, 'intent'))
     if (!steps.some((entry) => entry.id === step.id)) steps.push(step);
-  return `${JSON.stringify(steps, null, 2)}\n`;
+  const staged = steps.map((step) => {
+    const stage = menuStageOf(step.href);
+    return stage === undefined ? step : { ...step, stage };
+  });
+  return `${JSON.stringify(staged, null, 2)}\n`;
 };
 
 export const INTENT_INDEX = 'docs/pages/sdlc-development/guides/intent.html';

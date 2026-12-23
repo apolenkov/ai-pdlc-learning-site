@@ -1,7 +1,7 @@
 {
   "The Intent of the change and the chosen working level of analysis: the need, scope, success measures and handoff of the result are clear.": "מסמך הכוונה לשינוי ורמת העבודה שנבחרה לניתוח: ברורים הצורך, הגבולות, סימני ההצלחה ואופן העברת התוצאה הלאה.",
   "Change Intents": "מסמכי כוונה לשינויים",
-  "Why change the process → Markdown, Git, GitLab → SDD and OpenSpec → Metarepository → steps 1–5 → two branches of step 6: new product or existing product → workshop, step 7.": "למה משנים את התהליך ← Markdown, Git, GitLab ‏←‏ SDD ו־OpenSpec ← מאגר־העל ← שלבים 1–5 ← שני ענפים בשלב 6: מוצר חדש או מוצר קיים ← סדנת פיתוח בשלב 7.",
+  "Why change the process → Markdown, Git, GitLab → SDD and OpenSpec → Metarepository → the Intent and plan stage → steps 1–5 → two branches of step 6: new product or existing product → the Implementation stage.": "למה משנים את התהליך ← Markdown, Git, GitLab ‏←‏ SDD ו־OpenSpec ← מאגר־העל ← שלב כוונה ותוכנית ← שלבים 1–5 ← שני ענפים בשלב 6: מוצר חדש או מוצר קיים ← שלב המימוש.",
   "Why change the process: from request to result": "למה משנים את התהליך: מהבקשה ועד לתוצאה",
   "Change in": "שינוי ב־",
   "Initiator and owner": "היוזם והאחראי להחלטה",

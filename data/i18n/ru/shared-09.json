@@ -1,6 +1,5 @@
 {
   "optional": "по желанию",
-  "(optional)": "(по желанию)",
   "Still to pass:": "Осталось пройти:",
   "Check that it is Intent 1:": "Проверьте, тот ли это замысел 1:",
   "It is a separate file for the analysis course: intents/clear-calculation-result.md.": "Это отдельный файл для курса анализа: intents/clear-calculation-result.md.",
@@ -34,5 +33,10 @@
   "{0} of {1} steps passed": "Пройдено {0} из {1} шагов",
   "Maturity level: {0}": "Уровень зрелости: {0}",
   "To the preparation": "К подготовке",
-  "A team is at a level when it meets all its criteria and those of the earlier levels. {5}": "Команда на уровне, когда выполняет все его признаки и признаки предыдущих. {5}"
+  "A team is at a level when it meets all its criteria and those of the earlier levels. {5}": "Команда на уровне, когда выполняет все его признаки и признаки предыдущих. {5}",
+  "Requirements analysis": "Анализ требований",
+  "Implementation": "Реализация",
+  "Testing": "Тестирование",
+  "Release": "Выпуск",
+  "Monitoring": "Наблюдение"
 }

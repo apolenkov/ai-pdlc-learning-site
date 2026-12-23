@@ -41,7 +41,7 @@
   "Written by the product owner, with help from the analyst.": "בעל המוצר כותב, ואנליסט מסייע.",
   "The difference between the checks is clear: the structure check answers “all sections are present,” while a person checks the meaning.": "ברור ההבדל בין הבדיקות: בדיקת המבנה עונה \"כל הסעיפים קיימים\", ואת המשמעות בודק אדם.",
   "The difference between the checks is clear: the linter checks structure, and the reviewer checks meaning.": "ההבדל בין הבדיקות ברור: הלינטר בודק את המבנה, והסוקר בודק את המשמעות.",
-  "Practice · Intent and plan · Step 2 · Boundaries and questions — you are here": "תרגול · כוונה ותוכנית · שלב 2 · גבולות ושאלות — אתם כאן",
+  "Intent and plan · Step 2 · Boundaries and questions — you are here": "כוונה ותוכנית · שלב 2 · גבולות ושאלות — אתם כאן",
   "Check the entire intent.md against the": "בדקו את כל קובץ intent.md מול ה-",
   "Read the document as a reviewer would: is the problem stated without a solution, and are the boundaries and impact verifiable?": "קראו את המסמך כסוקר: האם הבעיה מוצגת בלי פתרון, והאם הגבולות וההשפעה ניתנים לאימות?",
   "The “Boundaries” section names people, systems, exclusions, and constraints, with their sources.": "הסעיף \"גבולות\" מציין אנשים, מערכות, חריגים והגבלות עם מקורות.",

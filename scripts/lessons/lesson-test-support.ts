@@ -93,7 +93,7 @@ const expectedLessonRouteNumbers = [
   ['4-team', '4'],
   ['3-star', '5'],
   ['architecture', ''],
-  ['delivery', '7'],
+  ['delivery', ''],
   ['testing', ''],
   ['release', ''],
   ['observation', ''],
@@ -103,7 +103,7 @@ const expectedLessonRouteNumbers = [
   ['i4', '4'],
 ];
 
-/** The final route keeps existing step numbers and all four unnumbered stage lessons. */
+/** The final route keeps the analysis step numbers; every lesson of a one-lesson stage has none. */
 export const assertLessonRouteNumbers = (
   routeNumbers: readonly (readonly string[])[],
   message: string,
@@ -111,8 +111,8 @@ export const assertLessonRouteNumbers = (
   assert.deepEqual(routeNumbers, expectedLessonRouteNumbers, message);
   assert.equal(
     Math.max(...routeNumbers.map(([, number]) => Number.parseInt(number ?? '', 10) || 0)),
-    7,
-    'the course still has seven numbered steps',
+    5,
+    'the plain step numbers end at five; step six is the branch pair',
   );
 };
 

@@ -1,7 +1,7 @@
 {
   "Main specs are the baseline. The change folder contains the proposal, the delta and the tasks, plus design when indicated. After acceptance and implementation, the delta updates the main spec and the folder is kept in the archive.": "המפרטים הראשיים הם נקודת הבסיס. תיקיית השינוי מכילה את ההצעה, את הדלתא ואת המשימות, ובנוסף design לפי טריגרים. לאחר קבלה ומימוש, הדלתא מעדכנת את המפרט הראשי, והתיקייה נשמרת בארכיון.",
   "Main specs.": "המפרטים הראשיים.",
-  "Next: the “Metarepository” preparation, then step 1 “Requirements in Git”.": "הבא: ההכנה \"מאגר־העל\", ואז שלב 1 \"דרישות ב־Git\".",
+  "Next: the “Metarepository” preparation, then the Intent and plan stage.": "הבא: ההכנה \"מאגר־העל\", ואז שלב כוונה ותוכנית.",
   "Next: Metarepository": "בשלב הבא: מאגר־העל",
   "Given / When": "נתון / כאשר",
   "Given: 120,000 ₽, 0%, 12 months.": "נתון: 120,000 ₽, 0%, 12 חודשים.",

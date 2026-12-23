@@ -12,7 +12,7 @@ export const stage: LearnerGuide = {
   workaround:
     "If a term or diagram is still unclear, write down your question and come back to it after step 1 “Requirements in Git”: practice will reinforce the concepts. Don't water a requirement down to a wish.",
   title: courseNames.guides.sdd.title,
-  summary: `Before this: the prep “Markdown, Git, GitLab”. Here you'll learn what SDD and OpenSpec are, where requirements and changes live, and what the analysis standard defines. Next: the prep “Metarepository”, then step 1 “Requirements in Git”.`,
+  summary: `Before this: the prep “Markdown, Git, GitLab”. Here you'll learn what SDD and OpenSpec are, where requirements and changes live, and what the analysis standard defines. Next: the prep “Metarepository”, then the Intent and plan stage.`,
   rationale:
     '<p>The problem: product wishes were passed around in chats and documents, with no way to check them. The goal of SDD is a testable Spec first, then code. There is an analysis standard, and the course teaches you to work by it.</p><p>OpenSpec does this step by step: <strong>proposal</strong> — why we change it, <strong>specs</strong> — what changes in behavior, <strong>tasks</strong> — a list of work items and checks, <strong>validate</strong> — a form check, <strong>archive</strong> — moving the accepted delta into the main spec.</p><p>The model prepares a draft and people check the meaning: review follows the <a href="s2-review.html#acceptance-rule">acceptance rule</a>.</p>',
   tools: [],
@@ -41,7 +41,7 @@ export const stage: LearnerGuide = {
     },
     {
       id: 'next-metarepository',
-      text: `Next: the “Metarepository” preparation, then step ${courseStepLabel('1')}.`,
+      text: 'Next: the “Metarepository” preparation, then the Intent and plan stage.',
     },
   ],
   learning: [

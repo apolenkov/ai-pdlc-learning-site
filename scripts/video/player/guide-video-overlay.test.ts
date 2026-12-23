@@ -24,7 +24,7 @@ const nextPages: Record<string, string[]> = {
   's2-review.html': ['s3-openspec.html'],
   's3-openspec.html': ['s4-team.html'],
   's4-team.html': ['s4-product.html'],
-  's4-product.html': ['a1-architecture.html', 's4a-new.html', 's4b-legacy.html'],
+  's4-product.html': ['s4a-new.html', 's4b-legacy.html'],
   's4a-new.html': ['a1-architecture.html'],
   's4b-legacy.html': ['a1-architecture.html'],
   'd1-delivery.html': ['t1-testing.html'],
@@ -65,16 +65,12 @@ const PAGE_LABELS: Readonly<Record<string, string>> = {
   '../index.html#sdlc': 'Карта этапов',
 };
 
-const optionalLink = (spec: VideoSpec, href: string): boolean =>
-  spec.page === 'guides/s4-product.html' && (href === 's4a-new.html' || href === 's4b-legacy.html');
-
-const expectedLinkLabel = (spec: VideoSpec, href: string): string => {
+const expectedLinkLabel = (href: string): string => {
   const page = PAGE_LABELS[href];
   if (page !== undefined) return page;
   const next = route.find((entry) => entry.href === href);
   assert.ok(next, `${href} is a lesson`);
-  const label = escapeHtml(routeLabel(next).replace(/^Шаг/u, 'шаг'));
-  return optionalLink(spec, href) ? `${label} (по желанию)` : label;
+  return escapeHtml(routeLabel(next).replace(/^Шаг/u, 'шаг'));
 };
 
 const innerText = (html: string): string => html.replace(/<[^>]+>/gu, '');
@@ -85,12 +81,11 @@ const assertOverlayLinks = async (spec: VideoSpec, out: string, overlay: string)
     links.map((link) => link[1]),
     nextPages[spec.page.slice('guides/'.length)],
   );
-  if (spec.page === 'guides/s4-product.html')
-    assert.equal(overlay.match(/\(по желанию\)/gu)?.length, 2);
+  assert.doesNotMatch(overlay, /по желанию/u);
   for (const [, href = '', inner = ''] of links) {
     const path = href.split('#')[0] ?? '';
     assert.ok((await stat(join(out, 'guides', path))).isFile(), `${href} exists`);
-    assert.equal(innerText(inner), expectedLinkLabel(spec, href), `${spec.page}: ${href}`);
+    assert.equal(innerText(inner), expectedLinkLabel(href), `${spec.page}: ${href}`);
   }
   const courseEnd = spec.page === 'guides/o1-observation.html';
   assert.ok(overlay.includes(courseEnd ? 'Конец курса' : 'Дальше — '), spec.page);
