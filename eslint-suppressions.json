@@ -2529,9 +2529,6 @@
     "no-continue": {
       "count": 1
     },
-    "simple-import-sort/imports": {
-      "count": 1
-    },
     "sonarjs/cognitive-complexity": {
       "count": 1
     }
@@ -2968,12 +2965,6 @@
     "@typescript-eslint/no-non-null-assertion": {
       "count": 13
     },
-    "@typescript-eslint/prefer-includes": {
-      "count": 1
-    },
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 2
-    },
     "functional/no-let": {
       "count": 2
     },
@@ -2982,9 +2973,6 @@
     },
     "no-continue": {
       "count": 6
-    },
-    "simple-import-sort/imports": {
-      "count": 1
     },
     "sonarjs/cognitive-complexity": {
       "count": 5
@@ -3046,9 +3034,6 @@
       "count": 1
     },
     "no-nested-ternary": {
-      "count": 1
-    },
-    "simple-import-sort/imports": {
       "count": 1
     },
     "sonarjs/cognitive-complexity": {
@@ -3386,9 +3371,6 @@
       "count": 1
     },
     "max-params": {
-      "count": 1
-    },
-    "simple-import-sort/imports": {
       "count": 1
     },
     "sonarjs/cognitive-complexity": {

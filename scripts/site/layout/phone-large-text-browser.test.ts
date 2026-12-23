@@ -4,19 +4,23 @@ import { test } from 'node:test';
 import type { Page } from 'puppeteer-core';
 
 import {
+  LESSON_CHECKS,
+  PROGRESS_KEY,
+} from '../../../docs/pages/sdlc-development/route-strip/progress.ts';
+import {
   launchTestBrowser,
   openBuiltSitePage,
   restrictPageToOrigin,
 } from '../../lib/browser-test-support.ts';
+import { addFilmControls } from './phone-film-controls.ts';
 import {
   applyTextScale,
   installPhoneText,
   phoneProblems,
+  type ScaleMode,
   setHyphens,
   setPhoneWidth,
-  type ScaleMode,
 } from './phone-text-probe.ts';
-import { addFilmControls } from './phone-film-controls.ts';
 
 /** One page of every type: the map, the course list, lessons, maturity maps, reference, examples, the deck. */
 const PAGES = [
@@ -36,6 +40,8 @@ const PAGES = [
   'analytics-process-sdd.html',
 ];
 const LOCALES = ['en', 'ru', 'he'];
+/** The part of a 740 px phone screen left under the browser bars. */
+const FIRST_SCREEN = 640;
 
 type Scales = readonly (readonly [ScaleMode, number])[];
 const NARROW: Scales = [
@@ -120,6 +126,47 @@ await test('the facts of a course map row never cover each other on a computer',
     );
     assert.deepEqual(overlaps, [], locale);
   }
+});
+
+const PAGES_WITH_MAIN_BUTTON = ['index.html', 'guides/index.html', 'guides/intent.html'];
+
+/** A reader who has passed the first step: the caption is the longest. Layout shifts are summed from the first paint. */
+const followReturningReader = (page: Page): Promise<unknown> =>
+  page.evaluateOnNewDocument(
+    (key, passed) => {
+      const place = { stage: '1', at: 1, section: { anchor: 'step-02', number: 2 } };
+      localStorage.setItem(key, JSON.stringify({ version: 1, marks: { '1': passed }, place }));
+      new PerformanceObserver((list) => {
+        const shift = list
+          .getEntries()
+          .reduce((sum, entry) => sum + Number(Reflect.get(entry, 'value')), 0);
+        const { dataset } = document.documentElement;
+        dataset.shift = String(Number(dataset.shift ?? 0) + shift);
+      }).observe({ type: 'layout-shift', buffered: true });
+    },
+    PROGRESS_KEY,
+    LESSON_CHECKS['1'] ?? [],
+  );
+
+await test('the main button stays on the first phone screen and moves nothing when it appears', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'phone-main-button-');
+  await installPhoneText(page);
+  await followReturningReader(page);
+  for (const locale of LOCALES)
+    for (const path of PAGES_WITH_MAIN_BUTTON) {
+      const view = `${locale}/${path}`;
+      await setPhoneWidth(page, 320);
+      await page.goto(`${origin}/${view}`, { waitUntil: 'networkidle0' });
+      const shift = await page.evaluate(() => Number(document.documentElement.dataset.shift ?? 0));
+      assert.ok(shift < 0.02, `${view}: the page moved by ${shift}`);
+      await setPhoneWidth(page, 360);
+      await applyTextScale(page, 'adjust', 160);
+      const bottom = await page.$eval(
+        '[data-continue]',
+        (button) => button.getBoundingClientRect().bottom,
+      );
+      assert.ok(bottom <= FIRST_SCREEN, `${view}: the main button ends at ${bottom}px`);
+    }
 });
 
 /** The probe itself: every kind of broken text has an example that must be reported. */

@@ -5,20 +5,20 @@ import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
-import { bundleBrowserScript } from '../../lib/bundle-browser-script.ts';
-import { siteMarkdownLinks } from '../../lib/markdown-links.ts';
-import { editionFile } from '../../lib/edition-file.ts';
 import {
   readMetarepositoryGuide,
   readMetarepositoryMarkdown,
 } from '../../guides/build-metarepository-guide.ts';
 import {
   EXAMPLE_MARKDOWN,
-  readGuideScript,
   PUBLIC_GUIDE_BINARY_ASSETS,
   PUBLIC_GUIDE_DOCUMENT_ASSETS,
+  readGuideScript,
 } from '../../guides/guide-content.ts';
 import { fillLessonPage, placeLessonRoute } from '../../guides/lesson-page.ts';
+import { bundleBrowserScript } from '../../lib/bundle-browser-script.ts';
+import { editionFile } from '../../lib/edition-file.ts';
+import { siteMarkdownLinks } from '../../lib/markdown-links.ts';
 import { resolveCourseNames } from '../navigation/course-names.ts';
 import {
   courseNavigationRow,
@@ -31,7 +31,7 @@ import { renderComparisonTable } from '../pages/comparison-table.ts';
 import { examplePagePath, renderExamplePage } from '../pages/example-pages.ts';
 import { addSocialPreview } from '../pages/social-preview.ts';
 import { renderStageMaturityPages } from '../pages/stage-maturity-pages.ts';
-import { readLandingCss, LEARNING_ENHANCEMENT_PARTS } from './learning-enhancements-css.ts';
+import { LEARNING_ENHANCEMENT_PARTS, readLandingCss } from './learning-enhancements-css.ts';
 import { readPageSource } from './page-parts.ts';
 import { pageRedirects, retiredHome, retiredPageRedirects } from './pages-route-manifest.ts';
 
@@ -124,6 +124,9 @@ const ensureFavicon = (html: string, relativeHome: string): string =>
         '</head>',
         `  <link rel="icon" href="${relativeHome}favicon.svg" type="image/svg+xml">\n</head>`,
       );
+/** The first paint waits for the script on the pages where it fills the caption of the main button: nothing moves after it. */
+const motionScript = (html: string, relativeHome: string): string =>
+  `<script defer${/\bdata-continue\b/u.test(html) ? ' blocking="render"' : ''} src="${relativeHome}course-motion.js"></script>`;
 /** Quiet motion (course-motion.ts) is added to the course pages that use the shared atmosphere; pages with their own CSP keep their scripts as they are. */
 const addMotion = (html: string, relativeHome: string): string =>
   /\bdata-atmos\b/u.test(html) &&
@@ -131,7 +134,7 @@ const addMotion = (html: string, relativeHome: string): string =>
   !html.includes('course-motion.js')
     ? html.replace(
         '</head>',
-        `  <link rel="stylesheet" href="${relativeHome}route-strip.css">\n  <link rel="stylesheet" href="${relativeHome}course-motion.css">\n  <script defer src="${relativeHome}course-motion.js"></script>\n</head>`,
+        `  <link rel="stylesheet" href="${relativeHome}route-strip.css">\n  <link rel="stylesheet" href="${relativeHome}course-motion.css">\n  ${motionScript(html, relativeHome)}\n</head>`,
       )
     : html;
 // Generated maps pin script hashes; permit only the two shared navigation handlers.
