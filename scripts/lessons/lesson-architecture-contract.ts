@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 
+import { checkTexts } from '../guides/check-texts.ts';
 import {
   assertLessonFrame,
   lessonParts,
@@ -131,7 +132,7 @@ const assertTemplate = (content: string): void => {
 const assertSelfCheckEvidence = (guide: GuideShape): void => {
   const { example, template } = lessonParts(guide);
   assert.equal(guide.check.length, 5, 'five self-check items');
-  const asks = guide.check.join('\n');
+  const asks = checkTexts(guide).join('\n');
   // Every question is answered by lines present in both the example and the template.
   if (/два настоящих варианта/u.test(asks))
     for (const content of [example, template]) {

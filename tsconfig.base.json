@@ -1,15 +1,6 @@
 {
+  "extends": "./standards/tsconfig-base.json",
   "compilerOptions": {
-    "target": "ES2022",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "allowImportingTsExtensions": true,
-    "strict": true,
-    "verbatimModuleSyntax": true,
-    "erasableSyntaxOnly": true,
-    "noEmit": true,
-    "types": [
-      "node"
-    ]
+    "types": ["node"]
   }
 }

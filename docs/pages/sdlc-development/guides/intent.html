@@ -11,24 +11,31 @@
 <link rel="stylesheet" data-atmos-styles href="../atmosphere.css"></head>
 <body class="route-page" data-stage="intent" data-course="intent">
   <a class="skip-link" href="#guide-content">Skip to main content</a>
+  <nav class="site-topbar" data-global-nav data-expanded="false" onkeydown="if(event.key==='Escape'&&this.getAttribute('data-expanded')==='true'){this.setAttribute('data-expanded','false');var more=this.querySelector('.site-nav-more');if(more){more.setAttribute('aria-expanded','false');more.focus()}}" aria-label="Main PDLC navigation"><div class="site-topbar__identity"><a class="site-home" data-global-home data-home-link data-nav-item="map" href="__COURSE_ROOT__#sdlc">Map</a><a class="site-global-link" data-nav-item="intent" href="__COURSE_ROOT__guides/intent.html" aria-current="page">Intent and plan</a><a class="site-global-link" data-nav-item="analysis" href="__COURSE_ROOT__guides/index.html">Analysis</a><a class="site-global-link" data-nav-item="reference" href="__COURSE_ROOT__#help">Reference</a><button class="site-nav-more" type="button" aria-expanded="false" onclick="var nav=this.closest('nav');var open=nav.getAttribute('data-expanded')!=='true';nav.setAttribute('data-expanded',open);this.setAttribute('aria-expanded',open)">Menu</button></div><div class="site-page-actions"></div></nav>
   <div class="shell">
-    <nav class="site-topbar" data-global-nav data-expanded="false" onkeydown="if(event.key==='Escape'&&this.getAttribute('data-expanded')==='true'){this.setAttribute('data-expanded','false');document.documentElement.style.removeProperty('--site-nav-reserve');var more=this.querySelector('.site-nav-more');if(more){more.setAttribute('aria-expanded','false');more.focus()}}" aria-label="Main PDLC navigation"><div class="site-topbar__identity"><a class="site-home" data-global-home data-home-link data-nav-item="home" href="__COURSE_ROOT__#sdlc" aria-current="location">PDLC Map</a><a class="site-global-link" data-nav-item="help" href="__COURSE_ROOT__#help">Reference</a><button class="site-nav-more" type="button" aria-expanded="false" onclick="var nav=this.closest('nav');var open=nav.getAttribute('data-expanded')!=='true';nav.setAttribute('data-expanded',open);this.setAttribute('aria-expanded',open);var root=document.documentElement.style;if(open){root.setProperty('--site-nav-reserve',nav.getBoundingClientRect().height+2*(parseFloat(getComputedStyle(nav).top)||0)+'px')}else{root.removeProperty('--site-nav-reserve')}">More</button></div><div class="site-page-actions"><a class="site-catalog-return" data-catalog-return href="__COURSE_ROOT__#sdlc"><span aria-hidden="true">←</span><span>Back to the PDLC map</span></a></div></nav>
-    <header class="hero">
-      <div>
-        <p class="eyebrow">PDLC stage 1</p>
+    <header class="head">
+      <div class="head__body">
+        <p class="head__kind">PDLC stage 1</p>
         <h1>Intent and plan</h1>
-        <p>First, we briefly write down the problem, the expected effect, what we leave untouched, and which changes make up the result. Then the record is reviewed, and the product owner approves it.</p>
-        <p>intent.md is the intent record file: one short document per request. It lives in Git next to the code. Git is a version control system: it remembers who changed the document and when, and which version was accepted.</p>
-        <p>PDLC is the product lifecycle from idea to observation. The intent stage comes first: the accepted intent record, with its revision, becomes the input to the “Requirements Analysis” stage.</p>
-        <a class="hero-start" href="i1-effect.html">Start · Step 1 →</a>
+        <p class="head__goal">The “Intent and plan” course: preparation, four steps for writing an intent record, levels, and a glossary of roles.</p>
+        <div class="head__actions">
+          <a class="btn btn--primary hero-start" href="p1-zachem.html">Start learning<svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a>
+          <a class="btn btn--secondary" href="s1-git.html">Stage 02: step 1 “Requirements in Git”</a>
+        </div>
+        <p class="head__lead">First, we briefly write down the problem, the expected effect, what we leave untouched, and which changes make up the result. Then the record is reviewed, and the product owner approves it.</p>
+        <p class="head__lead">intent.md is the intent record file: one short document per request. It lives in Git next to the code. Git is a version control system: it remembers who changed the document and when, and which version was accepted.</p>
+        <p class="head__lead">PDLC is the product lifecycle from idea to observation. The intent stage comes first: the accepted intent record, with its revision, becomes the input to the “Requirements Analysis” stage.</p>
       </div>
-      <aside class="proof">
-        <span>Verifiable learning outcome</span>
-        <strong>An accepted intent record with a Git version number (revision) that can be handed off to analysis.</strong>
-      </aside>
+      <dl class="facts">
+        <div><dt>Verifiable learning outcome</dt><dd>An accepted intent record with a Git version number (revision) that can be handed off to analysis.</dd></div>
+        <div><dt>Instructions</dt><dd>Windows, Linux, and macOS</dd></div>
+      </dl>
     </header>
 
     <main id="guide-content" tabindex="-1">
+      <!-- course-map:start -->
+      <!-- The course map is generated into guides/intent/course-map.html by `scripts/site/navigation/course-map.ts --write`; the build splices it in, so this page stays below the agent-size-guard limit. -->
+<!-- course-map:end -->
       <!-- The block "How to use the map" with the overview film. The manifest of the film exists (video/intent-overview).
        The slot #intent-overview-film is empty while the page is built without films, and the rule
        .map-howto--film-gated:has(.map-howto__film:empty) hides the block; a build with
@@ -37,7 +44,7 @@
         <div class="map-howto__head">
           <h2 id="how-to-use-map-title">How to use the map</h2>
         </div>
-        <p class="map-howto__legend"><span class="map-howto__key"><i aria-hidden="true"></i>dot — guide</span><span class="map-howto__key is-passed"><i aria-hidden="true"></i>filled — completed</span><span class="map-howto__key is-selfchecked"><i aria-hidden="true"></i>check mark — self-check passed</span><span class="map-howto__key is-current"><i aria-hidden="true"></i>ring — you are here</span><span>The same line is always at the top of the page.</span><button type="button" class="map-howto__reset" data-route-reset data-label="Reset all self-check progress in this browser?" hidden>Reset progress</button></p>
+        <p class="map-howto__legend"><span class="map-howto__key"><i aria-hidden="true"></i>dot — guide</span><span class="map-howto__key is-passed"><i aria-hidden="true"></i>filled — completed</span><span class="map-howto__key is-selfchecked"><i aria-hidden="true"></i>check mark — self-check passed</span><span class="map-howto__key is-current"><i aria-hidden="true"></i>ring — you are here</span><button type="button" class="btn btn--link btn--s map-howto__reset" data-route-reset data-label="Reset all self-check progress in this browser?" hidden>Reset progress</button></p>
         <div class="map-howto__film" id="intent-overview-film"></div>
       </section>
 <section class="comparison" aria-labelledby="before-after-title">
@@ -74,9 +81,6 @@
         <ol><li><a href="i1-effect.html"><strong>Step 1 · Problem and outcome</strong></a></li><li><a href="i2-bounds.html"><strong>Step 2 · Scope and questions</strong></a></li><li><a href="i3-plan.html"><strong>Step 3 · Change plan</strong></a></li><li><a href="i4-accept.html"><strong>Step 4 · Review and approval</strong></a></li></ol>
         <p class="learning-path__note">One training example for all steps: a loan calculator. Each step adds its own sections to a single intent.md.</p>
       </nav>
-      <!-- course-map:start -->
-      <!-- The course map is generated into guides/intent/course-map.html by `scripts/course-map.ts --write`; the build splices it in, so this page stays below the agent-size-guard limit. -->
-<!-- course-map:end -->
       <section class="course-surface" aria-labelledby="levels-title">
         <h2 id="levels-title">How to reach the level</h2>
         <p>The course brings the team to level 3, “In the repository with approval”. The signs of all levels are on the <a href="../intent-maturity-map.html">intent maturity map</a>.</p>
@@ -104,7 +108,7 @@
         <div>
           <span class="route-kind">Final assessment</span>
           <h2 id="route-outcome-title">The intent is accepted and ready to be handed off to analysis</h2>
-          <p>Steps 1–4: problem and effect, boundaries and questions, change plan, review and approval. The course takes you up to the accepted record; confirming the effect happens after release, outside the course.</p>
+          <p>Steps 1–4: problem and outcome, boundaries and questions, change plan, review and approval. The course takes you up to the accepted record; confirming the effect happens after release, outside the course.</p>
         </div>
         <ol>
           <li><strong>Record in Git</strong><span>intent.md based on the template: the sections are filled in, and unknowns are written as questions with an addressee, a source, and a deadline.</span></li>

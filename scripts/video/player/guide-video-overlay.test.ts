@@ -175,7 +175,7 @@ await test('an extra film is labelled as the extra, not as the step whose page h
     dark,
     /lesson-video__corner" aria-hidden="true" hidden>Дополнение к подготовке · SDD и OpenSpec · Перспектива: фабрика</u,
   );
-  assert.match(dark, /<a href="p4-metarepository.html">Подготовка\u00a0· Мета‑репозиторий/u);
+  assert.match(dark, /<a href="p4-metarepository.html">Подготовка\u00a0· Мета-репозиторий/u);
   assert.match(
     guideVideoOverlay('guides/p3-sdd.html'),
     /aria-hidden="true" hidden>Подготовка\u00a0· SDD и OpenSpec</u,

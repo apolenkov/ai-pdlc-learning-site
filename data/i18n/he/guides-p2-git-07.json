@@ -1,7 +1,7 @@
 {
   "Colleagues look at the changes and leave comments. The team decides who reviews.": "עמיתים בודקים את השינויים ומגיבים. צוות הבודקים קובע את ההליך.",
   "The command prints the first text without changing the working file. HEAD is the latest entry of the current branch, and HEAD~1 is the entry before it, which is currently the first one.": "הצוות יוצר את הטקסט הראשון, מבלי לשנות את הקובץ הקיים: HEAD – ההודעה האחרונה בענף הנוכחי, HEAD~1 – ההודעה לפני, כרגע זו הראשונה.",
-  "The team works with forks": "הצוות עובד באמצעות ענפים",
+  "The team works with forks": "הצוות עובד באמצעות פורקים",
   "Course commands by task": "פקודות הקורס לפי משימות",
   "Comment": "הערה",
   "Computer · VS Code": "קומפיוטר · VS Code",
@@ -39,7 +39,7 @@
   "One line with the reason “First version of intent”.": "שורה אחת עם הסיבה: \"First version of intent\".",
   "Approval and checks": "אישור ובדיקות",
   "Approval and checks → Conditions met → Member with Merge permission → Merge after MR → !1 merged into main.": "אישור ובדיקות ← תנאים התקיימו ← משתתף עם זכויות Merge ‏←‏ Merge לאחר MR ← !1 משולב ב-main.",
-  "Expected: main with no list of files. Otherwise, contact the project owner.": "מצופה שיהיה קובץ ה-main ללא רשימת קבצים; אחרת, פנו למנהל הפרויקט.",
+  "Expected: main with no list of files. Otherwise, contact the project owner.": "מצופה שיהיה קובץ ה-main ללא רשימת קבצים; אחרת, פנו לבעל הפרויקט.",
   "Expected: main with no file changes.": "מצופה ש-main לא ישתנה.",
   "Expected: main and working tree clean. In the editor, check that “Boundaries” in intent.md contains “Empty result: export button is disabled”. If the example is missing, contact the organizer.": "מצופה שתהיו בענף main ושה-working tree clean. בעורך בדקו שב-intent.md, תחת «גבולות», מופיע «תוצאה ריקה: כפתור הייצוא אינו פעיל». אם הדוגמה חסרה, פנו למארגן.",
   "Expected: working tree clean. Otherwise, save your changes before continuing.": "ודאו שה-working tree clean. אחרת, שמרו את השינויים לפני שתמשיכו.",

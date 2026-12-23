@@ -32,7 +32,10 @@ await test('the map and back arrows follow the course order, with a separate pre
       courseNames.route.find((entry) => entry.id === id)?.code ??
       courseNames.branches.find((branch) => branch.id === id)!.code;
     const mapItem = index.match(new RegExp(`id="map-${code}"[^]*?</li></ul>`, 'u'))![0];
-    const mapPrev = mapItem.match(/Перед этим<\/span>([^<]+)/u)?.[1]?.replace(/\s+/gu, ' ');
+    const mapPrev = mapItem
+      .match(/Перед этим<\/span>([^<]+)/u)?.[1]
+      ?.replace(/\s+/gu, ' ')
+      .trim();
     const steps = course === 'intent' ? STEPS_INTENT : STEPS;
     const strip = renderStrip(steps, routeState(steps, id, new Set()), id);
     const prevHref = strip.match(/course-route__edge--prev" href="([^"]+)"/u)?.[1];
@@ -40,7 +43,6 @@ await test('the map and back arrows follow the course order, with a separate pre
     if (course === 'intent') assert.equal(previous?.id, intentPrev[id], `${code}: prerequisite`);
     if (id === 'i1') {
       assert.equal(prevHref, 'p4-metarepository.html');
-      assert.match(strip, /class="course-route__arrow" href="p4-metarepository.html"/u);
       assert.equal(
         mapPrev,
         'подготовка «Markdown, Git и GitLab»; SDD и мета‑репозиторий — по желанию',

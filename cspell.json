@@ -1,0 +1,20 @@
+{
+  "import": ["./standards/cspell.json"],
+  "dictionaryDefinitions": [
+    {
+      "name": "project-words",
+      "path": "./cspell-words.txt",
+      "addWords": true
+    }
+  ],
+  "dictionaries": ["project-words"],
+  "ignorePaths": [
+    "node_modules/**",
+    "dist/**",
+    "coverage/**",
+    ".cache/**",
+    "stages/**",
+    "scripts/site/build/pages-route-manifest.ts",
+    "scripts/site/navigation/site-navigation-contract.test.ts"
+  ]
+}

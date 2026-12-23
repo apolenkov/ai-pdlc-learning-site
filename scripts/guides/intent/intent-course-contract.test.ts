@@ -5,15 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test from 'node:test';
 
-import {
-  buildRoute,
-  routeLabel,
-  routeState,
-} from '../../../docs/pages/sdlc-development/route-strip/model.ts';
-import {
-  renderStrip,
-  STEPS_INTENT,
-} from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
+import { buildRoute, routeLabel } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import {
   FILM_MANIFESTS,
   formatDuration,
@@ -118,7 +110,7 @@ await test('intent guides are staged, chained i1→i2→i3→i4→analysis, and 
   }
 });
 
-await test('analysis consumers are unchanged: default route and labels stay stable; metarepo uses a non-breaking hyphen', async () => {
+await test('analysis consumers are unchanged: default route and labels stay stable', async () => {
   const names = await readCourseNames();
   const route = buildRoute(names, {});
   assert.deepEqual(
@@ -148,7 +140,7 @@ await test('analysis consumers are unchanged: default route and labels stay stab
     '0': join('Подготовка', '· Зачем меняем процесс'),
     '0a': join('Подготовка', '· Markdown, Git, GitLab'),
     sdd: join('Подготовка', '· SDD и OpenSpec'),
-    metarepo: join('Подготовка', '· Мета‑репозиторий'),
+    metarepo: join('Подготовка', '· Мета-репозиторий'),
     '1': join('1', '· Требования в Git'),
     '2': join('2', '· Проверяем и согласуем'),
     '3': join('3', '· Изменение в OpenSpec'),
@@ -305,7 +297,7 @@ await test('the intent course page carries the generated intent map', async () =
   );
 });
 
-await test('intent pages return to the PDLC map like every course page', async () => {
+await test('intent pages use the shared menu and mark the intent section', async () => {
   const intentFiles = [
     'docs/pages/sdlc-development/guides/intent.html',
     'docs/pages/sdlc-development/guides/i1-effect.html',
@@ -315,30 +307,19 @@ await test('intent pages return to the PDLC map like every course page', async (
   ];
   for (const file of intentFiles) {
     const html = await readSource(file);
-    assert.match(html, /data-catalog-return/u, `${file} keeps the catalog return`);
-    assert.ok(html.includes('К карте PDLC'), `${file} returns to the PDLC map`);
-    assert.ok(!html.includes('· Анализ'), `${file} does not point at analysis`);
+    const nav = /<nav\b[^>]*data-global-nav[\s\S]*?<\/nav>/u.exec(html)?.[0] ?? '';
+    assert.ok(nav, `${file} has the shared menu`);
+    assert.match(
+      nav,
+      /data-nav-item="map"[^>]*href="__COURSE_ROOT__#sdlc"/u,
+      `${file} returns to the map`,
+    );
+    const mark = file.endsWith('/intent.html') ? 'page' : 'location';
+    assert.match(nav, new RegExp(`data-nav-item="intent"[^>]*aria-current="${mark}"`, 'u'), file);
+    assert.match(nav, /data-nav-item="analysis"/u, `${file}: menu names analysis`);
+    assert.doesNotMatch(html, /data-catalog-return|site-catalog-return/u, file);
+    assert.ok(!html.includes('К карте PDLC'), `${file} has no second map link`);
   }
-});
-
-await test('intent strip shows no route minutes until the course has its own films', async () => {
-  const names = await readCourseNames();
-  // Preparation films exist, intent films do not yet: the misleading prep-only sum must stay hidden.
-  const durations = { '0': 404.3, '0a': 300.5, sdd: 233.5 };
-  const steps = buildRoute(names, durations, 'intent');
-  assert.ok(steps.some((step) => step.course === 'intent' && step.seconds == null));
-  const onMap = renderStrip(steps, routeState(steps, null, new Set()), null);
-  assert.doesNotMatch(onMap, /роликов/u, 'no route minutes without intent films (map)');
-  assert.doesNotMatch(onMap, /весь маршрут/u, 'no whole-route line without intent films (map)');
-  const onStep = renderStrip(steps, routeState(steps, 'i1', new Set()), 'i1');
-  assert.doesNotMatch(onStep, /роликов/u, 'no route minutes without intent films (step)');
-  // Once the first intent film lands (manifest duration, as in analysis), the minutes return.
-  const withFilm = buildRoute(names, { ...durations, i1: 180 }, 'intent');
-  const withFilmHtml = renderStrip(withFilm, routeState(withFilm, null, new Set()), null);
-  assert.match(withFilmHtml, /роликов/u, 'minutes return with an intent film');
-  // Analysis keeps its minutes (byte-identical behaviour).
-  const analysis = buildRoute(names, durations);
-  assert.match(renderStrip(analysis, routeState(analysis, null, new Set()), null), /весь маршрут/u);
 });
 
 await test('intent course has no OS-specific note', async () => {
@@ -387,11 +368,6 @@ await test('intent route minutes follow the release switch and are shown once th
     released,
     'run: node scripts/site/navigation/course-map.ts --write',
   );
-  // What the browser strip renders from the committed route: the minutes of the films are on the intent map and the steps.
-  for (const id of [null, 'i1', 'i4']) {
-    const html = renderStrip(STEPS_INTENT, routeState(STEPS_INTENT, id, new Set()), id);
-    assert.match(html, /роликов|весь маршрут|пройдено ≈/u, `minutes on ${id ?? 'the intent map'}`);
-  }
   // The gate is a switch, not dead code: with the films unreleased the intent minutes disappear again.
   const hidden = await renderRouteSteps(names, root, false);
   assert.deepEqual(minutesOf(hidden), [null, null, null, null]);

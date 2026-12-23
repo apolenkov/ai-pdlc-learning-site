@@ -37,7 +37,7 @@ await test('the finale lists every number, the film minutes and a link back to t
     'Зачем',
     'Git',
     'SDD',
-    'Мета‑репозиторий',
+    'Мета-репозиторий',
     '1',
     '2',
     '3',

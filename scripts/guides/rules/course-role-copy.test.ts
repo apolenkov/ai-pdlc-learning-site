@@ -96,7 +96,7 @@ const sourceProblems = (
  * name.
  */
 const exceptionProblems = (
-  file: string,
+  _file: string,
   source: string,
   exception: PersonalityException,
 ): Problem[] => {

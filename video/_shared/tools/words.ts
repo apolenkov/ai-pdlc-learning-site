@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 for (const n of process.argv.slice(2)) {
   const a: Alignment = JSON.parse(
     readFileSync(
-      new URL(`../assets/vo/scene-${String(n).padStart(2, '0')}.alignment.json`, import.meta.url),
+      new URL(`../assets/vo/scene-${n.padStart(2, '0')}.alignment.json`, import.meta.url),
       'utf8',
     ),
   );

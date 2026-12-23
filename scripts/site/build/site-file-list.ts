@@ -15,6 +15,7 @@ const runtimeAssets = [
   'atmosphere-contours.svg',
   'atmosphere.css',
   'course-motion.css',
+  'route-strip.css',
   'course-motion.js',
   'examples/credit-calculator.js',
   'favicon.ico',
@@ -43,10 +44,14 @@ const runtimeAssets = [
   'analytics-process-sdd.css',
   ...LEARNING_ENHANCEMENT_PARTS.map((part) => `guides/learning-enhancements/${part}`),
   'tokens-base.css',
+  'buttons.css',
   'site-nav-frame.css',
   'site-nav-phone.css',
   'site-nav.css',
   'next-step.css',
+  'fonts/inter-latin.woff2',
+  'fonts/inter-cyrillic.woff2',
+  'fonts/LICENSE-Inter-OFL.txt',
 ] as const;
 
 /** Every file of the built site except the stubs of the retired pages: the build test compares the output with it. */

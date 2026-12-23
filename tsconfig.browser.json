@@ -4,13 +4,7 @@
     "resolveJsonModule": true,
     // framer-motion declarations reference HTMLWebViewElement, absent from the DOM library (TS2552).
     "skipLibCheck": true,
-    "lib": [
-      "ES2022",
-      "DOM",
-      "DOM.Iterable"
-    ],
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true
+    "lib": ["ES2024", "DOM", "DOM.Iterable"]
   },
   "include": [
     "docs/pages/sdlc-development/course-motion.ts",

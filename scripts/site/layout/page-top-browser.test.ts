@@ -1,0 +1,91 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+import type { Page } from 'puppeteer-core';
+
+import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
+
+const WIDTHS = [390, 1024, 1440];
+const PAGES = [
+  'index.html',
+  'guides/s4b-legacy.html',
+  'guides/p4-metarepository.html',
+  'guides/index.html',
+  'roles.html',
+  'intent-maturity-map.html',
+];
+const LANDING_LABELS = { en: 'Map', ru: 'Карта', he: 'מפה' };
+const CRUMBS = {
+  'roles.html': ['Map', 'Reference', 'Roles and responsibilities'],
+  'glossary.html': ['Map', 'Reference', 'Glossary'],
+  'corporate-resources.html': ['Map', 'Reference', 'Resources'],
+  'intent-maturity-map.html': ['Map', 'Intent and plan', 'Intent Maturity Map'],
+  'guides/index.html': ['Map', 'Analysis course'],
+  'guides/s4b-legacy.html': [
+    'Map',
+    'Analysis course',
+    'Practice · Step 6b · Documenting an existing product',
+  ],
+};
+
+type PageTop = Readonly<{
+  menuUnderBody: boolean;
+  menuBottom: number;
+  headingTop: number;
+}>;
+
+/** Where the menu with the route strip ends and where the heading starts, in pixels from the top of the window. */
+const readPageTop = (page: Page): Promise<PageTop> =>
+  page.evaluate(() => {
+    const menu = document.querySelector('[data-global-nav]');
+    const bars = [menu, document.querySelector('.course-route')];
+    return {
+      menuUnderBody: menu?.parentElement === document.body,
+      menuBottom: Math.max(...bars.map((bar) => bar?.getBoundingClientRect().bottom ?? 0)),
+      headingTop: document.querySelector('h1')?.getBoundingClientRect().top ?? 0,
+    };
+  });
+
+const readCrumbs = async (page: Page): Promise<string[]> => {
+  await page.waitForSelector('.site-crumbs li');
+  return page.$$eval('.site-crumbs li', (items) =>
+    items.map((item) => (item.textContent ?? '').replace(/\s+/gu, ' ').trim()),
+  );
+};
+
+const readMarkedItems = (page: Page): Promise<string[]> =>
+  page.$$eval('[data-nav-item][aria-current]', (items) =>
+    items.map((item) => `${item.textContent?.trim()}: ${item.getAttribute('aria-current')}`),
+  );
+
+await test('the top of a page', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'page-top-');
+
+  await t.test('the heading starts below the menu, and nothing wraps the menu', async () => {
+    for (const locale of ['en', 'he'])
+      for (const path of PAGES)
+        for (const width of WIDTHS) {
+          await page.setViewport({ width, height: 900 });
+          await page.goto(`${origin}/${locale}/${path}`, { waitUntil: 'load' });
+          const { menuUnderBody, menuBottom, headingTop } = await readPageTop(page);
+          const label = `${locale}/${path} at ${width}px: menu ${menuBottom}, heading ${headingTop}`;
+          assert.ok(menuUnderBody, label);
+          assert.ok(headingTop > menuBottom, label);
+          assert.ok(headingTop < menuBottom + 200, label);
+        }
+  });
+
+  await t.test('the landing marks the map as the current page', async () => {
+    for (const [locale, label] of Object.entries(LANDING_LABELS)) {
+      await page.goto(`${origin}/${locale}/index.html`, { waitUntil: 'load' });
+      assert.deepEqual(await readMarkedItems(page), [`${label}: page`]);
+    }
+  });
+
+  await t.test('the crumbs name the menu section of the page', async () => {
+    for (const [path, expected] of Object.entries(CRUMBS)) {
+      await page.goto(`${origin}/en/${path}`, { waitUntil: 'load' });
+      assert.deepEqual(await readCrumbs(page), expected, path);
+    }
+  });
+});

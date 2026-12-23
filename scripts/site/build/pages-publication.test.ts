@@ -10,13 +10,15 @@ const workflow = parseDocument(
   readFileSync(new URL('../../../.github/workflows/pages.yml', import.meta.url), 'utf8'),
 );
 const steps = workflow.getIn(['jobs', 'build', 'steps']);
-assert.ok(isSeq(steps));
+if (!isSeq(steps)) throw new Error('The Pages build job has no steps list');
 const buildSteps = steps.items.filter(isMap);
 const publicationGate = buildSteps.find((step) => step.get('id') === 'pages-eligibility');
-assert.ok(publicationGate);
+if (publicationGate === undefined) throw new Error('The Pages workflow has no publication gate');
 const gateScript = publicationGate.get('run');
-assert.ok(typeof gateScript === 'string');
+if (typeof gateScript !== 'string') throw new Error('The publication gate has no run script');
 const course = 'apolenkov/ai-pdlc-learning-site';
+const DOLLAR = '$';
+const workflowExpression = (text: string): string => `${DOLLAR}{{ ${text} }}`;
 
 await test('configure, upload and deploy consume the same publication decision', () => {
   const triggers = workflow.get('on');
@@ -24,10 +26,13 @@ await test('configure, upload and deploy consume the same publication decision',
   const keys = triggers.items.map((pair) => (isScalar(pair.key) ? String(pair.key.value) : ''));
   assert.deepEqual(keys, ['workflow_dispatch']);
   assert.equal(publicationGate.get('shell'), 'bash');
-  assert.equal(publicationGate.getIn(['env', 'GH_TOKEN']), '${{ github.token }}');
+  assert.equal(publicationGate.getIn(['env', 'GH_TOKEN']), workflowExpression('github.token'));
   const buildStep = buildSteps.find((step) => step.get('run') === 'npm run build:site');
   assert.ok(buildStep);
-  assert.equal(buildStep.getIn(['env', 'PAGES_SITE_NAME']), '${{ github.event.repository.name }}');
+  assert.equal(
+    buildStep.getIn(['env', 'PAGES_SITE_NAME']),
+    workflowExpression('github.event.repository.name'),
+  );
   const publishedCheck = buildSteps.find((step) => {
     const run = step.get('run');
     return typeof run === 'string' && run.includes('check-published-site.ts');
@@ -35,7 +40,7 @@ await test('configure, upload and deploy consume the same publication decision',
   assert.ok(publishedCheck);
   assert.equal(
     publishedCheck.getIn(['env', 'PAGES_SITE_NAME']),
-    '${{ github.event.repository.name }}',
+    workflowExpression('github.event.repository.name'),
   );
 
   const jobs = workflow.get('jobs');
@@ -57,7 +62,7 @@ await test('configure, upload and deploy consume the same publication decision',
   }
   assert.equal(
     workflow.getIn(['jobs', 'build', 'outputs', 'publish']),
-    '${{ steps.pages-eligibility.outputs.publish }}',
+    workflowExpression('steps.pages-eligibility.outputs.publish'),
   );
   assert.equal(workflow.getIn(['jobs', 'deploy', 'needs']), 'build');
   assert.equal(workflow.getIn(['jobs', 'deploy', 'if']), "needs.build.outputs.publish == 'true'");

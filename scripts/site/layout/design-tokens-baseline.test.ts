@@ -3,8 +3,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import test from 'node:test';
 
-import { measure, rawColorsOf, rootTokens, type CoreMetrics } from './design-tokens-metrics.ts';
 import { LANGUAGE_SWITCH_CSS } from '../../i18n/bilingual-language-switch.ts';
+import { type CoreMetrics, measure, rawColorsOf, rootTokens } from './design-tokens-metrics.ts';
 
 const PAGES = resolve(import.meta.dirname, '../../../docs/pages/sdlc-development');
 /** The only stylesheet that may spell a colour out. */
@@ -31,34 +31,7 @@ const CEILINGS: Readonly<Record<string, Ceilings>> = {
   'analytics-deck-responsive.css': { radiusOffScale: 0, literalShadows: 2 },
   'analytics-deck-stages.css': { radiusOffScale: 0, literalShadows: 4 },
   'analytics-deck-viewport.css': { radiusOffScale: 0, literalShadows: 1 },
-  'corporate-resources.css': { radiusOffScale: 1, literalShadows: 0 },
-  'course-motion.css': { radiusOffScale: 0, literalShadows: 5 },
-  'guides/assets/video/guide-video.css': { radiusOffScale: 2, literalShadows: 1 },
-  'guides/guide.css': { radiusOffScale: 0, literalShadows: 1 },
-  'guides/learning-enhancements/01-step-shell-and-platforms.css': {
-    radiusOffScale: 0,
-    literalShadows: 1,
-  },
-  'guides/learning-enhancements/02-screenshots-mockups-and-details.css': {
-    radiusOffScale: 0,
-    literalShadows: 2,
-  },
-  'guides/learning-enhancements/04-calculator.css': { radiusOffScale: 0, literalShadows: 1 },
-  'guides/learning-enhancements/07-model-cue-and-learning-path.css': {
-    radiusOffScale: 1,
-    literalShadows: 0,
-  },
-  'guides/learning-enhancements/08-course-map-and-rhythm.css': {
-    radiusOffScale: 0,
-    literalShadows: 3,
-  },
-  'guides/learning-enhancements/09-route-hub-layout.css': { radiusOffScale: 0, literalShadows: 1 },
-  'guides/metarepository.css': { radiusOffScale: 1, literalShadows: 0 },
-  'help-reference.css': { radiusOffScale: 4, literalShadows: 1 },
-  'landing/panels.css': { radiusOffScale: 0, literalShadows: 3 },
-  'landing/responsive.css': { radiusOffScale: 1, literalShadows: 1 },
-  'landing/route.css': { radiusOffScale: 1, literalShadows: 5 },
-  'site-nav-frame.css': { radiusOffScale: 0, literalShadows: 5 },
+  'course-motion.css': { radiusOffScale: 0, literalShadows: 1 },
 };
 const NONE: Ceilings = { radiusOffScale: 0, literalShadows: 0 };
 
@@ -77,7 +50,6 @@ const TOKEN_CONTRACT: Readonly<Record<string, string>> = {
   '--course-credit-ink': '#b0b0b0',
   '--course-credit-ink-open': '#9a9a9a',
   '--course-radius-xs': '4px',
-  '--course-shadow-card': '0 10px 24px rgb(31 45 42 / .08)',
   '--course-green-ink': '#2e8a68',
   '--course-reference-border-green': '#3d6758',
   '--course-surface-quiet': '#f5f8f1',
@@ -145,6 +117,35 @@ await test('stylesheets do not use more off-scale radii or spelled-out shadows t
   }
 });
 
+/** The slide deck and its toolbar have a layout of their own. */
+const DECK_SHEETS = /^(?:analytics-deck-.*|site-nav)\.css$/u;
+const BREAKPOINTS = new Set(['480px', '760px', '1024px', '1280px']);
+
+await test('the scales of radii and shadows have no other steps', () => {
+  const css = STYLESHEETS.map((file) => readFileSync(resolve(PAGES, file), 'utf8')).join('\n');
+  const values = (scale: string): (string | undefined)[] =>
+    [...css.matchAll(new RegExp(`--course-${scale}-[\\w]+:\\s*([^;]+);`, 'gu'))].map(
+      ([, value]) => value,
+    );
+  assert.deepEqual(new Set(values('radius')), new Set(['4px', '8px', '12px', '999px']));
+  assert.equal(values('shadow').length, 1);
+});
+
+await test('page layouts change only at the four shared widths', () => {
+  const sheets = STYLESHEETS.filter((file) => !DECK_SHEETS.test(file));
+  const other = sheets.flatMap((file) =>
+    [
+      ...readFileSync(resolve(PAGES, file), 'utf8').matchAll(
+        /@(?:media|container)([^{]*width[^{]*)\{/gu,
+      ),
+    ]
+      .flatMap(([, query]) => query!.match(/[\d.]+(?:px|r?em)/gu) ?? [])
+      .filter((width) => !BREAKPOINTS.has(width))
+      .map((width) => `${file}: ${width}`),
+  );
+  assert.deepEqual(other, []);
+});
+
 await test('the token file carries the token contract', () => {
   // Colours live in the token file; the scales (radii, spacing) stay next to the frame.
   const tokens = new Map(
@@ -157,12 +158,12 @@ await test('the token file carries the token contract', () => {
 });
 
 await test('the route strip and the guide use the tokens of the contract, not local copies', () => {
-  const motion = readFileSync(resolve(PAGES, 'course-motion.css'), 'utf8');
+  const strip = readFileSync(resolve(PAGES, 'route-strip.css'), 'utf8');
   assert.match(
-    motion,
-    /\.course-route__group--after \.course-route__word \{ color: var\(--course-amber-text\)/u,
+    strip,
+    /\.course-route__group--after \.course-route__word \{\s*color: var\(--course-amber-text\)/u,
   );
-  assert.match(motion, /border: 2px solid var\(--course-line-control\)/u);
+  assert.match(strip, /border: 2px solid var\(--course-line-control\)/u);
   const guide = readFileSync(resolve(PAGES, 'guides/guide.css'), 'utf8');
   assert.match(guide, /--line-strong: var\(--course-line-strong\)/u);
   assert.match(guide, /--graphite: var\(--course-graphite\)/u);

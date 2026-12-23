@@ -29,6 +29,7 @@ const guideOrder = [
   '08-course-map-and-rhythm.css',
   '09-route-hub-layout.css',
   '09-step-layout.css',
+  '10-reading-blocks.css',
 ];
 
 async function partFiles(directory: string, prefix = ''): Promise<string[]> {

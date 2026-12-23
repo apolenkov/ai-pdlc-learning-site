@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { checkTexts } from '../check-texts.ts';
 import { pairViolations } from '../rules/course-rules-test-support.ts';
 import { examples, collapsedAction } from './learner-guide-contract-common.ts';
 import type { LearnerGuides, LearnerGuide } from '../../learner-guide-types.ts';
@@ -120,7 +121,7 @@ const assertStageFourScenarios = (
     /повтор[ёе]нн(?:ые|ых)\s+MODIFIED-блоки/iu,
     'step 5 must avoid duplicate counting via repeated MODIFIED blocks',
   );
-  const fourthChecklist = guides['3-star'].check.join(' ');
+  const fourthChecklist = checkTexts(guides['3-star']).join(' ');
   assert.match(
     fourthChecklist,
     /(?:\.workspace.*read-?only|\.workspace.*только для чтения)/iu,

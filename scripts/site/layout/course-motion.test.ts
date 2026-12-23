@@ -28,6 +28,20 @@ await test('motion is added to atmosphere pages only, never to pages with their 
   );
 });
 
+await test('route strip styles travel beside motion styles on the same pages only', () => {
+  const placed = placeHtml('<html data-atmos><head></head><body></body></html>', '../');
+  assert.match(
+    placed,
+    /<link rel="stylesheet" href="\.\.\/route-strip\.css">\n {2}<link rel="stylesheet" href="\.\.\/course-motion\.css">\n {2}<script defer src="\.\.\/course-motion\.js"><\/script>/u,
+  );
+  assert.equal(placeHtml(placed, '../').split('route-strip.css').length, 2);
+  for (const source of [
+    '<html><head></head><body></body></html>',
+    '<html data-atmos><head><meta http-equiv="Content-Security-Policy" content="default-src \'self\'"></head><body></body></html>',
+  ])
+    assert.doesNotMatch(placeHtml(source, './'), /route-strip\.css/u, source);
+});
+
 await test('an empty self-check note stays hidden inside a card too', async () => {
   const { readFile } = await import('node:fs/promises');
   const css = await readFile(
@@ -42,48 +56,6 @@ await test('an empty self-check note stays hidden inside a card too', async () =
   assert.ok(shown >= 0 && hidden > shown);
   assert.match(css, /\.check__toast:empty::before \{ content: none; \}/u);
   assert.doesNotMatch(css, /check__toast:empty[^{]*\{[^}]*display: none/u);
-});
-
-await test('the step-transition flash survives the relay rules that out-specify it', async () => {
-  const { readFile } = await import('node:fs/promises');
-  const css = await readFile(
-    new URL('../../../docs/pages/sdlc-development/course-motion.css', import.meta.url),
-    'utf8',
-  );
-  const relay = css.slice(
-    css.indexOf('@keyframes course-route-relay'),
-    css.indexOf('@keyframes course-route-line'),
-  );
-  assert.deepEqual(
-    [...relay.matchAll(/opacity:\s*([^;]+);/gu)].map((match) => Number(match[1])),
-    [1, 1, 1],
-    'the number stays opaque through the relay delay and every animation keyframe',
-  );
-  assert.doesNotMatch(
-    relay,
-    /box-shadow|border-color|background-color/u,
-    'a passed dot cannot flash the current ring during load',
-  );
-  const fill = css.match(/@keyframes course-route-fill \{([^]*?)\n\}/u)![1]!;
-  assert.match(fill, /to \{ background-color: var\(--route-passed\)/u);
-  assert.doesNotMatch(fill, /box-shadow|border-color/u);
-  // Every mounted strip is `is-live`, and `.is-live .course-route__step …` out-specifies the plain
-  // `.is-new` rule: without its own rule the flash never played on the map (found by the frames).
-  const live =
-    /\.course-route\.is-live \.course-route__step\.is-new > \.course-route__dot > :first-child \{([^}]*)\}/u.exec(
-      css,
-    );
-  assert.ok(live, 'a live strip carries its own is-new rule');
-  assert.match(live[1]!, /course-route-fill \.6s ease-out;/u);
-  // No delay (the reader just moved) and no `both`: a filled flash would stay pinned on a map node.
-  assert.doesNotMatch(live[1]!, /course-route-fill[^;]*both/u);
-  assert.doesNotMatch(live[1]!, /course-route-fill[^;]*calc\(/u);
-  // The same trap in reverse: the live state rules out-specify the reduced-motion reset, so a plain
-  // `animation: none` loses — the breathing ring and the flashes would keep playing (found on review).
-  assert.match(
-    css,
-    /\.course-route__step\.is-new > \.course-route__dot > :first-child \{ animation: none !important; opacity: 1; transform: none; \}/u,
-  );
 });
 
 await test('CSP maps permit exactly the shared navigation handlers without allowing arbitrary inline code', async () => {
@@ -119,17 +91,19 @@ await test('placement rewrites marked styles and preserves an existing shortcut 
   const source = `<head><meta http-equiv="Content-Security-Policy"><LINK data-site-nav-styles href='old'><link data-atmos-styles href="old"><link rel="shortcut icon" href="custom"></head>`;
   assert.equal(
     placeHtml(source, '../'),
-    `<head><meta http-equiv="Content-Security-Policy"><LINK data-site-nav-styles href='../site-nav.css'><link data-atmos-styles href="../atmosphere.css"><link rel="shortcut icon" href="custom"></head>`,
+    `<head><meta http-equiv="Content-Security-Policy"><LINK data-site-nav-styles href='../site-nav.css'><link data-atmos-styles href="../atmosphere.css"><link rel="shortcut icon" href="custom">  <link rel="stylesheet" href="../buttons.css">
+</head>`,
   );
   assert.equal(
     placeHtml('<head></head>', '../'),
-    '<head>  <link rel="icon" href="../favicon.svg" type="image/svg+xml">\n</head>',
+    '<head>  <link rel="icon" href="../favicon.svg" type="image/svg+xml">\n  <link rel="stylesheet" href="../buttons.css">\n</head>',
   );
 });
 
 await test('pages without navigation keep their policy and unmarked links', () => {
   const source = `<head><meta http-equiv="Content-Security-Policy" content="script-src-attr 'none'"><link href="old"><link   rel='icon' href='own'></head>`;
-  assert.equal(placeHtml(source, './'), source);
+  const expected = `${source.slice(0, -'</head>'.length)}  <link rel="stylesheet" href="./buttons.css">\n</head>`;
+  assert.equal(placeHtml(source, './'), expected);
   const nav = placeHtml(source + '<nav data-global-nav></nav>', './');
   assert.ok(!nav.includes("script-src-attr 'none'"));
   const motion = placeHtml('<html data-atmos><head></head></html>', './');

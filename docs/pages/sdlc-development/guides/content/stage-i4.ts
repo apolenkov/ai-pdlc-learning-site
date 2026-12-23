@@ -9,11 +9,23 @@ export const stage: LearnerGuide = {
   output:
     "The intent record is accepted. The linter has checked the structure and the reviewer has checked the meaning. The tech lead's and the analyst's comments are resolved, the owner's single approval is recorded, and the handoff to the analyst includes the document revision.",
   check: [
-    'The linter has checked the structure: all sections, measurement fields, and change-N identifiers are in place.',
-    'The meaning has been checked: the problem contains no solution, the boundaries and effect can be verified, and the effect has a number or a way to measure it.',
-    "The tech lead's and the analyst's comments are resolved.",
-    'There is one approval, from the product owner, and the status is “accepted”.',
-    'The handoff is recorded: who accepted it, where the decision is, and which revision the approval applies to.',
+    {
+      id: 'linter-structure',
+      text: 'The linter has checked the structure: all sections, measurement fields, and change-N identifiers are in place.',
+    },
+    {
+      id: 'meaning-checked',
+      text: 'The meaning has been checked: the problem contains no solution, the boundaries and effect can be verified, and the effect has a number or a way to measure it.',
+    },
+    { id: 'comments-resolved', text: "The tech lead's and the analyst's comments are resolved." },
+    {
+      id: 'single-approval',
+      text: 'There is one approval, from the product owner, and the status is “accepted”.',
+    },
+    {
+      id: 'handoff-recorded',
+      text: 'The handoff is recorded: who accepted it, where the decision is, and which revision the approval applies to.',
+    },
   ],
   next: '1',
   tools: ['Browser', 'Git', 'GitLab', 'VS Code', 'Node.js 26 LTS'],
@@ -30,7 +42,7 @@ export const stage: LearnerGuide = {
   steps: [
     {
       title: 'Two checks: structure and meaning',
-      why: 'The structure check answers the question “Are all sections present and all fields filled in?” It is done by the linter, an automated check of the document\'s form. The linter checks the header, the sections, the measurement fields, and the identifiers change-1… The meaning check is done by the reviewer. The reviewer is a person who reads the document and checks three things: it describes a problem, not a solution; the boundaries and the effect can be verified; and the effect has a number or a way to measure it. If there is no “before” value, record it as shown in <a href="i1-effect.html">step 1 of the “Problem and Effect” course</a>. The linter can\'t see meaning. A complete but weak document passes the structure check, and the reviewer sends it back.',
+      why: 'The structure check answers the question “Are all sections present and all fields filled in?” It is done by the linter, an automated check of the document\'s form. The linter checks the header, the sections, the measurement fields, and the identifiers change-1… The meaning check is done by the reviewer. The reviewer is a person who reads the document and checks three things: it describes a problem, not a solution; the boundaries and the effect can be verified; and the effect has a number or a way to measure it. If there is no “before” value, record it as shown in <a href="i1-effect.html">step 1 of the “Problem and outcome” course</a>. The linter can\'t see meaning. A complete but weak document passes the structure check, and the reviewer sends it back.',
       actions: [
         'Check the structure with the linter. In the terminal: from the standards/sdlc-analysis-standard directory of your course repository clone, run the check on your intent.md in stage1 mode, which is for a stage 1 intent:<pre><code>npm run intent:lint -- "&lt;absolute path to your intent.md&gt;" --mode stage1</code></pre>Success is the line intent lint passed (stage1 mode). If the linter reports violations, fix the sections it names and run the check again.',
         'Go through the meaning checklist: the problem is stated without a solution, the boundaries can be verified, and the effect has a number with a deadline, or a way to measure it.',

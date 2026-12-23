@@ -2,9 +2,7 @@ import '../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createContext, runInContext } from 'node:vm';
 
-import { ROUTE_RESERVE_SCRIPT } from '../../docs/pages/sdlc-development/route-strip/reserve.ts';
 import { stepAnchor } from '../../docs/pages/sdlc-development/guides/renderer/common.ts';
 import { withoutTags } from '../lib/html-text.ts';
 import { planLearningSite } from '../site/build/build-learning-pages.ts';
@@ -42,13 +40,13 @@ await test('the HTML of a lesson holds its header, every step and the whole self
       text(between(html, '<aside class="proof">', '</aside>')).length > 30,
       `${path}: result`,
     );
-    assert.match(html, /<a class="hero-start" href="#work-steps">/u, path);
+    assert.match(html, /<a class="btn btn--primary" href="#work-steps">/u, path);
     guide.steps.forEach((step, index) => {
       const block = between(html, `<li id="${stepAnchor(step, index)}">`, '</li>');
       assert.ok(text(block).length > 20, `${path}: step ${index + 1} has its text`);
     });
     const check = between(html, 'id="lesson-check"', '</ul>');
-    assert.equal(check.match(/<li>/gu)?.length, guide.check.length, `${path}: self-check`);
+    assert.equal(check.match(/<li\b/gu)?.length, guide.check.length, `${path}: self-check`);
     assert.match(html, /<a id="next-stage" href="[^"]+">[^<]+<\/a>/u, path);
     assert.doesNotMatch(html, /guide-supplement|guide-stages/u, path);
   }
@@ -85,11 +83,11 @@ await test('a lesson in English and Hebrew carries no untranslated heading', () 
       assert.doesNotMatch(text(heading + '>'), /[а-яё]{3}/iu, `${path} (${locale})`);
 });
 
-await test('the crumbs and the route strip stand right under the menu, with their place reserved', () => {
+await test('the route strip and the crumbs stand right under the menu without a reserve script', () => {
   for (const { path, html, id } of lessons) {
     assert.match(
       html,
-      /<\/nav><nav class="site-crumbs"[^]*?<\/nav><nav class="course-route is-live"[^]*?<\/nav><script>[^<]*--site-nav-reserve[^<]*<\/script><header class="hero">/u,
+      /<\/a><nav class="site-topbar"[^>]*>[^]*?<\/nav><nav class="course-route"[^]*?<\/nav><nav class="site-crumbs"[^]*?<\/nav><div class="shell"><header class="hero">/u,
       path,
     );
     assert.match(
@@ -131,28 +129,6 @@ await test('the dictionary of a lesson keeps what scripts still write and drops 
     false,
     'the English page is the source and carries no dictionary',
   );
-});
-
-await test('the reserve script gives the page the height of the menu and the strip', () => {
-  const properties = new Map<string, string>();
-  const classes: string[] = [];
-  const document = {
-    currentScript: { previousElementSibling: { offsetHeight: 54 } },
-    querySelector: () => ({ offsetTop: 12, offsetHeight: 64 }),
-    documentElement: {
-      classList: { add: (name: string) => classes.push(name) },
-      style: { setProperty: (name: string, value: string) => properties.set(name, value) },
-    },
-  };
-  runInContext(ROUTE_RESERVE_SCRIPT, createContext({ document }));
-  assert.deepEqual(classes, ['has-course-route']);
-  assert.deepEqual(Object.fromEntries(properties), {
-    '--route-origin-top': '76px',
-    '--route-top': '76px',
-    '--route-height': '54px',
-    '--route-sticky-height': '130px',
-    '--site-nav-reserve': '154px',
-  });
 });
 
 await test('a shell without a place for the lesson stops the build, and other pages stay as they are', () => {

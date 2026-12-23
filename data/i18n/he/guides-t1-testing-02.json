@@ -1,7 +1,7 @@
 {
   "Where checked": "איפה בודקים",
   "boundary": "גבול",
-  "Next: Course map": "המשך: מפת המסלול",
+  "Next: Course map": "הבא: מפת הקורס",
   "For an external system failure, is the behavior not invented but recorded as a question for the product owner?": "בתקלת מערכת חיצונית, האם ההתנהגות אינה מומצאת אלא נרשמת כשאלה לבעל המוצר?",
   "VS Code, Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), and OpenSpec CLI are available; the tests and manual check from the workshop have been run or honestly marked as not checked.": "זמינים VS Code, Git, Node.js 26 LTS (המינימום ל-OpenSpec: 22.20.0) ו‑OpenSpec CLI; הבדיקות והבדיקה הידנית מהסדנה בוצעו או סומנו בכנות כלא נבדקו.",
   "If the code or requirements are unavailable, fill in the template from the facts and mark unverified rows and questions.": "אם הקוד או הדרישות אינם זמינים, מלאו את התבנית לפי העובדות וסמנו שורות ושאלות שלא נבדקו.",
@@ -15,7 +15,7 @@
   "not from code": "לא מהקוד",
   "invalid input": "קלט שגוי",
   "Expected": "מצופה",
-  "open the requirements folder with the accepted change and the code folder after the workshop. Required:": "פתחו את תיקיית הדרישות עם השינוי שהתקבל ואת תיקיית הקוד לאחר הסדנה. נדרשים",
+  "open the requirements folder with the accepted change and the code folder after the workshop. Required:": "פתחו את תיקיית הדרישות עם השינוי שהתקבל ואת תיקיית הקוד לאחר הסדנה. נדרשים:",
   "Open the accepted change:": "פתחו את השינוי שהתקבל:",
   "a verification plan in the change folder: requirement, condition, data, expected result, where it is checked, and the outcome at the revision.": "תוכנית בדיקות בתיקיית השינוי: דרישה, תנאי, נתונים, תוצאה צפויה, איפה בודקים ותוצאה בגרסה.",
   "Example · verification.md for amount boundaries (learning)": "דוגמה · verification.md עבור גבולות הסכום (תרגול)",
@@ -38,7 +38,7 @@
   "You will build a verification plan for limit-credit-amount in verification.md from the accepted requirements and show what the result proves at the revision.": "תכינו תוכנית בדיקות ל‑limit-credit-amount בקובץ verification.md לפי הדרישות שהתקבלו ותראו מה התוצאה מוכיחה בגרסה.",
   "In the outcome column in": "בעמודת התוצאה בקובץ",
   "write the summary line of the test run, not the whole output. Then:": "כתבו את שורת הסיכום של ההרצה, ולא את כל הפלט. לאחר מכן:",
-  "Check an intentional error in the code: with one temporary edit break the clearing of one result in the code, for example the overpayment. Run:": "בדקו טעות מכוונת בקוד: בשינוי זמני אחד שברו בקוד את הניקוי של תוצאה אחת, למשל תשלום עודף. הפעילו:",
+  "Check an intentional error in the code: with one temporary edit break the clearing of one result in the code, for example the overpayment. Run:": "בדקו טעות מכוונת בקוד: בשינוי זמני אחד שברו בקוד את הניקוי של תוצאה אחת, למשל תשלום יתר. הריצו:",
   "Is the expected result taken from the requirement, not from a model answer or code, and for the checks that are performed, is it stated where they run — automated test or manually?": "האם התוצאה הצפויה נלקחת מהדרישה, ולא מתשובת מודל או מהקוד, ולבדיקות שמבוצעות מצוין איפה בודקים — בדיקה אוטומטית או ידנית?",
   "Are a successful calculation, clearing all results on an invalid input after success, and restoration after correction checked, while the bank system failure is recorded separately?": "האם נבדקו חישוב מוצלח, ניקוי כל התוצאות בקלט שגוי לאחר הצלחה, שחזור לאחר תיקון, ותקלת מערכת הבנק נרשמה בנפרד?",
   "Is the intentional code error described: break the code with one edit, see the test fail, and revert the erroneous edit; and if the test did not fail, record that there is no automated test and check manually?": "האם מתוארת טעות מכוונת בקוד: לשבור את הקוד בשינוי אחד, לראות שהבדיקה נכשלת ולבטל את השינוי השגוי, ואם הבדיקה לא נכשלה — לרשום שאין בדיקה אוטומטית ולבדוק ידנית?",
@@ -54,7 +54,7 @@
   "File openspec/changes/limit-credit-amount/verification.md: checks for clearing results on an error after success and restoring them, and the outcome at the revision; the bank system failure is a question for the product owner; the intentional code error is described.": "הקובץ openspec/changes/limit-credit-amount/verification.md: בדיקות לניקוי התוצאות בשגיאה לאחר הצלחה ושחזורן, ותוצאה בגרסה; תקלת מערכת הבנק היא שאלה לבעל המוצר; טעות מכוונת בקוד מתוארת.",
   "the verification plan for clearing results and restoring them is recorded, together with the outcome at the revision; the bank system failure is a question for the product owner; the intentional code error is described and performed.": "נרשמה תוכנית בדיקות לניקוי התוצאות ושחזורן ותוצאה בגרסה; תקלת מערכת הבנק היא שאלה לבעל המוצר; טעות מכוונת בקוד מתוארת ובוצעה.",
   "If the expected result is not in the requirement, it is a question for the product owner. Do not mark an unconfirmed check as passed; repeat it after a code change.": "אם התוצאה הצפויה אינה בדרישה, זו שאלה לבעל המוצר. אל תסמנו בדיקה שלא אושרה כעוברת; חזרו עליה לאחר שינוי בקוד.",
-  "The quality engineer (QA) confirms that the checks are sufficient and the outcome; the analyst confirms the accepted requirements; the developer runs the checks and saves the output.": "מהנדס האיכות (QA) מאשר שהבדיקות מספיקות ואת התוצאה; האנליסט אחראי לדרישות שהתקבלו; המפתח מריץ את הבדיקות ושומר את הפלט.",
+  "The quality engineer (QA) confirms that the checks are sufficient and the outcome; the analyst confirms the accepted requirements; the developer runs the checks and saves the output.": "מהנדס האיכות (QA) מאשר שהבדיקות מספיקות ואת התוצאה; האנליסט מאשר את הדרישות שהתקבלו; המפתח מריץ את הבדיקות ושומר את הפלט.",
   "Decide yourself what the result proves. Task question: what happens to the results on an error after success and after correction? The diagram and example cover another part of the change; do not copy their rows into your file. Open your": "החליטו בעצמכם מה התוצאה מוכיחה. שאלת המשימה: מה קורה לתוצאות בשגיאה לאחר הצלחה ולאחר התיקון? התרשים והדוגמה עוסקים בחלק אחר של השינוי; אין להעביר את השורות שלהם לקובץ שלכם. פתחו את",
   "Fill in the rows from the requirement: take the expected result from the requirement, not from a model answer or code; state the condition, data, where it is checked (automated test or manually) and the outcome at the revision. Do not invent behavior for an external system failure: if the requirements do not specify it, record a question for the product owner.": "מלאו את השורות לפי הדרישה: את התוצאה הצפויה קחו מהדרישה, ולא מתשובת מודל או מהקוד; ציינו תנאי, נתונים, איפה בודקים (בדיקה אוטומטית או ידנית) ותוצאה בגרסה. אל תמציאו התנהגות בתקלת מערכת חיצונית: אם הדרישות אינן קובעות אותה, רשמו שאלה לבעל המוצר.",
   "Check at the code revision. In VS Code open the code folder and terminal. In the terminal:": "בדקו בגרסת הקוד. ב‑VS Code פתחו את תיקיית הקוד ואת הטרמינל. בטרמינל:",
@@ -65,7 +65,8 @@
   "File verification.md in the limit-credit-amount change folder: verification plan for clearing results and restoring them, the outcome at the revision, a question for the product owner about the bank system failure, and a description of an intentional error in the code.": "הקובץ verification.md בתיקיית השינוי limit-credit-amount: תוכנית בדיקות לניקוי התוצאות ושחזורן, תוצאה בגרסה, שאלה לבעל המוצר על תקלת מערכת הבנק ותיאור טעות מכוונת בקוד.",
   "the code is temporarily broken with one edit, the test failure is observed, and the erroneous edit is reverted; if the test does not fail, there is no automated test — the behavior is checked manually.": "הקוד נשבר זמנית בשינוי אחד, רואים שהבדיקה נכשלה ומבטלים את השינוי השגוי; אם הבדיקה לא נכשלה, אין בדיקה אוטומטית — בודקים ידנית.",
   "in the change folder: keep what is already written and add the missing rows from the template. If the file does not exist, create it from the template. Do not change other files or the code yet.": "בתיקיית השינוי: את מה שכבר נכתב שמרו, והוסיפו את השורות החסרות לפי התבנית. אם הקובץ אינו קיים, צרו אותו מהתבנית. אל תשנו קבצים אחרים או את הקוד עדיין.",
-  "Course map →": "מפת המסלול ←",
+  "Course map →": "מפת הקורס ←",
   "Expected result": "תוצאה צפויה",
-  "Testing and release · Testing and evidence · AI PDLC Learning": "בדיקות ושחרור · בדיקות והוכחות · AI PDLC Learning"
+  "Testing and release · Testing and evidence · AI PDLC Learning": "בדיקות ושחרור · בדיקות והוכחות · AI PDLC Learning",
+  "Start": "להתחיל"
 }

@@ -25,11 +25,17 @@ export const stage: LearnerGuide = {
   output:
     'Target picture for step 5 of the course: roles, repository layout, permissions, the merge request template, and the three stages and four merge requests of one change.',
   check: [
-    'I can explain why a product meta-repository is needed.',
-    'I can name six roles and the part each one plays in review.',
-    'I can tell the single-repository layout apart from the “meta-repo and services” layout.',
-    'I know what GitLab CE checks by itself and what relies on agreement and the MR template.',
-    `Next: step ${courseStepLabel('5')}.`,
+    { id: 'why-metarepository', text: 'I can explain why a product meta-repository is needed.' },
+    { id: 'six-roles-review', text: 'I can name six roles and the part each one plays in review.' },
+    {
+      id: 'repository-layouts',
+      text: 'I can tell the single-repository layout apart from the “meta-repo and services” layout.',
+    },
+    {
+      id: 'gitlab-checks-agreement',
+      text: 'I know what GitLab CE checks by itself and what relies on agreement and the MR template.',
+    },
+    { id: 'next-step-five', text: `Next: step ${courseStepLabel('5')}.` },
   ],
   next: '3-star',
   learning: [

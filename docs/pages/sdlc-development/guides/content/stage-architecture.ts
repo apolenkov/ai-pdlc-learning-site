@@ -83,11 +83,26 @@ export const stage: LearnerGuide = {
   output:
     'File openspec/changes/limit-credit-amount/design.md: one architectural decision about when the calculator receives new limits — two options, criterion assessment, ADR, consequences, check, and revisit conditions; status “proposed” until the architect approves it.',
   check: [
-    'Does design.md have two real options and a short assessment of A and B for each criterion?',
-    'Does design.md record a check: 10 000 and 100 000 000 ₽ are calculated, 9 999 and 100 000 001 ₽ produce an error and “—”; the formula and local calculation do not change?',
-    'Does the ADR have a heading “ADR-001: …”, a status, context in plain words, a decision, and consequences — both good and bad? Do the risks name the cost of the chosen option?',
-    'Are the status, links to the requirement and change, and the revisit condition “Revisit if” stated?',
-    'Does it keep the OpenSpec design.md sections: context, goals / non-goals, decisions, risks and trade-offs, migration plan, open questions?',
+    {
+      id: 'two-options-assessed',
+      text: 'Does design.md have two real options and a short assessment of A and B for each criterion?',
+    },
+    {
+      id: 'design-check-boundaries',
+      text: 'Does design.md record a check: 10 000 and 100 000 000 ₽ are calculated, 9 999 and 100 000 001 ₽ produce an error and “—”; the formula and local calculation do not change?',
+    },
+    {
+      id: 'adr-complete',
+      text: 'Does the ADR have a heading “ADR-001: …”, a status, context in plain words, a decision, and consequences — both good and bad? Do the risks name the cost of the chosen option?',
+    },
+    {
+      id: 'adr-links-revisit',
+      text: 'Are the status, links to the requirement and change, and the revisit condition “Revisit if” stated?',
+    },
+    {
+      id: 'design-sections-kept',
+      text: 'Does it keep the OpenSpec design.md sections: context, goals / non-goals, decisions, risks and trade-offs, migration plan, open questions?',
+    },
   ],
   checkAnswer:
     '<p><strong>Worked answer.</strong> The task has two options. <strong>A — on every page open:</strong> the limits are requested on opening, they are fresh while the service is available; without a connection there are no new limits. <strong>B — on a schedule while storing the latest values:</strong> the page uses the stored limits and works offline, but the limits may become stale between updates; storage and an update job are needed. A is better when there is a connection and fresh limits matter; B is better when working offline is needed and a delay is acceptable. The product owner decides the behavior on failure — it remains an open question.</p>',

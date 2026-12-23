@@ -1,8 +1,4 @@
-import {
-  courseNavigationRow,
-  escapeHtml,
-  renderSiteNavigation,
-} from '../navigation/site-navigation-contract.ts';
+import { escapeHtml, renderSiteNavigation } from '../navigation/site-navigation-contract.ts';
 import { stage as architecture } from '../../maturity-content/architecture.ts';
 import { stage as implementation } from '../../maturity-content/implementation.ts';
 import { stage as observation } from '../../maturity-content/observation.ts';
@@ -63,14 +59,13 @@ export const renderStageMaturityPages = (): { path: string; content: string }[] 
       { path, stage, coursePath, courseLabel, courseCheckPath, courseCheckLabel, lessonNote },
       index,
     ) => {
-      const courseHome = courseNavigationRow() === 'customdev' ? '../#sdlc' : './#sdlc';
       const nextStage = stageMaps[index + 1];
       const nextLink = nextStage
-        ? `<a href="./${nextStage.path}">Next stage: ${escape(nextStage.stage.title)} →</a>`
-        : `<a href="./#sdlc">To the start: stage map →</a>`;
+        ? `<a class="btn btn--secondary" href="./${nextStage.path}">Next stage: ${escape(nextStage.stage.title)} →</a>`
+        : '';
       const previousStage = stageMaps[index - 1];
       const previousLink = previousStage
-        ? `<a href="./${previousStage.path}">← Previous stage: ${escape(previousStage.stage.title)}</a>`
+        ? `<a class="btn btn--link" href="./${previousStage.path}">← Previous stage: ${escape(previousStage.stage.title)}</a>`
         : '';
       const courseLink = coursePath
         ? `<a href="${coursePath}">${escape(courseLabel ?? 'Open the workshop →')}</a>`
@@ -113,7 +108,7 @@ export const renderStageMaturityPages = (): { path: string; content: string }[] 
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  ${renderSiteNavigation({ section: 'sdlc' })}
+  ${renderSiteNavigation({ section: 'analysis' })}
   <div class="stage-maturity">
     <header class="stage-maturity__intro">
       <p class="maturity-kicker">Stage ${escape(stage.number)} · PDLC</p>
@@ -131,7 +126,7 @@ export const renderStageMaturityPages = (): { path: string; content: string }[] 
         <div class="stage-maturity__levels-head"><h2 id="levels-title">Three levels</h2><p>AI helps prepare and check materials. People make and approve decisions.</p></div>
         ${levels}
       </section>
-      <nav class="stage-maturity__next" aria-label="Route by stage"><a href="${courseHome}">← PDLC map</a>${previousLink}${nextLink}</nav>
+      <nav class="stage-maturity__next" aria-label="Route by stage">${previousLink}${nextLink}</nav>
     </main>
   </div>
 </body>

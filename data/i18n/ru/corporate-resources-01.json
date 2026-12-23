@@ -7,8 +7,6 @@
   "Main PDLC navigation": "Основная навигация PDLC",
   "PDLC Map": "Карта PDLC",
   "Reference": "Справка",
-  "More": "Ещё",
-  "Back to the PDLC map": "К карте PDLC",
   "Reference · workplace resources": "Справка · рабочие источники",
   "Resources": "Ресурсы",
   "Company systems and official resources used in the learning path and at work.": "Корпоративные системы и постоянные официальные источники, к которым обращаются в учебном маршруте и работе.",
@@ -112,5 +110,6 @@
   "Request text for the model administrator": "Текст обращения к администратору модели",
   "In your request for access to the company LLM, state the course purpose and project. Add your company username and the assigned course task.": "Для учебного маршрута укажите цель и проект в заявке на доступ к корпоративной LLM. Подставьте свой корпоративный логин и выданную учебную задачу.",
   "Copy request text": "Скопировать текст заявки",
-  "git ls-remote https://<GitLab address>/<username>/<repository>.git": "git ls-remote https://<адрес GitLab>/<логин>/<репозиторий>.git"
+  "git ls-remote https://<GitLab address>/<username>/<repository>.git": "git ls-remote https://<адрес GitLab>/<логин>/<репозиторий>.git",
+  "Scroll the table sideways to see all columns.": "Прокрутите таблицу вбок, чтобы увидеть все столбцы."
 }

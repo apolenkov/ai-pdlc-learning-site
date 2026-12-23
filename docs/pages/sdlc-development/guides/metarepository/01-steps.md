@@ -111,15 +111,15 @@ Agree on this order before work begins. Store and code repositories do not suppo
 Another contributor should be able to find the original request, reconstruct the chosen context, and see what has been verified. Before handoff, check that links work, the SHA values are recorded, both parts of the change are aligned, verification is distinguished from release, and open questions have owners. Keep concise conclusions and links in the metarepository. Store detailed logs in their designated system.
 
 <ul class="check">
-<li>The task identifies the product, its owner, the Store with canonical requirements, and the code repositories.</li>
-<li>The contract records the Store commit, starting SHA for each repository, working branch, directory, permitted actions, and acceptance criteria.</li>
-<li><code>rev-parse HEAD</code> in each working copy shows the agreed SHA for that repository.</li>
-<li><code>openspec store doctor product-specs</code> shows <code>Issues: none</code>, and the change is in <code>product-specs/openspec/changes/</code> and has been pushed to GitLab.</li>
-<li>The OpenSpec proposal describes behavior and verifiable scenarios. Its structure and meaning are checked separately.</li>
-<li>The change requests are linked. Each service's code points to the commit with the approved proposal.</li>
-<li>After implementation, active specifications and the Store archive are updated, and the final SHA for each repository is recorded.</li>
-<li>The release outcome is confirmed separately or clearly marked as pending.</li>
-<li>For an external requirements source, keep a pointer rather than creating a second canonical copy.</li>
+<li data-check="task-identifies-context">The task identifies the product, its owner, the Store with canonical requirements, and the code repositories.</li>
+<li data-check="contract-filled">The contract records the Store commit, starting SHA for each repository, working branch, directory, permitted actions, and acceptance criteria.</li>
+<li data-check="head-matches-agreed-sha"><code>rev-parse HEAD</code> in each working copy shows the agreed SHA for that repository.</li>
+<li data-check="store-doctor-and-push"><code>openspec store doctor product-specs</code> shows <code>Issues: none</code>, and the change is in <code>product-specs/openspec/changes/</code> and has been pushed to GitLab.</li>
+<li data-check="proposal-behavior-scenarios">The OpenSpec proposal describes behavior and verifiable scenarios. Its structure and meaning are checked separately.</li>
+<li data-check="change-requests-linked">The change requests are linked. Each service's code points to the commit with the approved proposal.</li>
+<li data-check="active-specs-and-archive">After implementation, active specifications and the Store archive are updated, and the final SHA for each repository is recorded.</li>
+<li data-check="release-confirmed-separately">The release outcome is confirmed separately or clearly marked as pending.</li>
+<li data-check="external-source-pointer">For an external requirements source, keep a pointer rather than creating a second canonical copy.</li>
 </ul>
 
 </section>
@@ -131,7 +131,7 @@ Another contributor should be able to find the original request, reconstruct the
 
 - [How a product team works](s4-team.html) — roles, repository layout, permissions, and request template.
 - [Requirements in product context](s4-product.html) — the analyst learning path in AI PDLC Learning; implementation and release are covered in the next stage.
-- [What are SDD and OpenSpec](p3-sdd.html) — the approach, OpenSpec map, and analysis standard. Practice preparing a change in [“Prepare a change in OpenSpec”](s3-openspec.html).
+- [What are SDD and OpenSpec](p3-sdd.html) — the approach, OpenSpec map, and analysis standard. Practice documenting a change in [“Document a change with OpenSpec”](s3-openspec.html).
 - [Git worktree](https://git-scm.com/docs/git-worktree) — creating and cleaning up separate worktrees.
 - [OpenSpec: spec-driven](https://openspec.dev/docs/schemas/spec-driven) — the standard change artifact schema.
 - [OpenSpec: Stores](https://openspec.dev/docs/stores) — shared specifications and changes for multiple code repositories.

@@ -1,62 +1,341 @@
 @layer harness {
-/* Harness levels and Dark Factory: on top of help-reference.css, only what it does not have. */
-/* Captions drawn by the style: English is the base, the other languages replace it. */
-:root { --caption-level: "Level"; }
-:root:lang(ru) { --caption-level: "Ступень"; }
-:root:lang(he) { --caption-level: "שלב"; }
-.reference-panel > header { border: 0; background: transparent; padding-bottom: 0; }
+  /* Harness levels and Dark Factory: on top of help-reference.css, only what it does not have. */
+  /* Captions drawn by the style: English is the base, the other languages replace it. */
+  :root {
+    --caption-level: 'Level';
+  }
+  :root:lang(ru) {
+    --caption-level: 'Ступень';
+  }
+  :root:lang(he) {
+    --caption-level: 'שלב';
+  }
 
-.harness-stages { display: grid; gap: 10px; margin: 0; padding: 16px; list-style: none; }
-.harness-stages > li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 1.6fr); gap: 0; overflow: hidden; border: 1px solid var(--reference-line); border-radius: var(--course-radius-sm); background: var(--course-white); }
-.harness-stages > li > * { min-width: 0; padding: 12px 14px; overflow-wrap: anywhere; font-size: .84rem; }
-.harness-stages > li > :not(:last-child) { border-right: 1px solid var(--reference-line); }
-.harness-stages h3 { margin: 0; color: var(--reference-blue); font-size: .95rem; letter-spacing: -.015em; }
-.harness-stages small { display: block; margin-top: 4px; color: var(--reference-muted); font-size: .76rem; }
-.harness-stages b { display: block; margin-bottom: 3px; color: var(--reference-green); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
-.harness-stages p { margin: 0; color: var(--reference-ink); }
+  .harness-stages {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
-.harness-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 16px; margin: 0; list-style: none; counter-reset: step; }
-.harness-steps > li { position: relative; min-width: 0; overflow-wrap: anywhere; padding: 16px 18px; border: 1px solid var(--reference-line); border-radius: var(--course-radius-sm); background: var(--course-white); }
-.harness-steps > li::before { display: block; margin-bottom: 6px; color: var(--reference-green); font-size: .72rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; counter-increment: step; content: var(--caption-level) " " counter(step); }
-.harness-steps h3 { margin: 0; color: var(--reference-blue); font-size: 1rem; letter-spacing: -.015em; }
-.harness-steps p { margin: 8px 0 0; color: var(--reference-ink); font-size: .84rem; }
-.harness-steps p.harness-human { padding-top: 8px; border-top: 1px solid var(--reference-line); }
-.harness-steps p.harness-human b { color: var(--reference-green); }
+  .harness-stages > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--course-space-2);
+    padding-block: var(--course-space-6);
+    border: 0;
+    border-block-start: 1px solid var(--course-line);
+    border-radius: 0;
+    background: transparent;
+  }
 
-.harness-prose { display: grid; gap: 12px; padding: 16px; }
-.harness-prose p { margin: 0; color: var(--reference-ink); font-size: .9rem; line-height: 1.55; }
-.harness-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; padding: 16px; }
-.harness-pair > div { min-width: 0; overflow-wrap: anywhere; padding: 16px 18px; border: 1px solid var(--reference-line); border-radius: var(--course-radius-sm); }
-.harness-pair h3 { margin: 0; color: var(--reference-blue); font-size: 1rem; }
-.harness-pair p { margin: 6px 0 0; color: var(--reference-ink); font-size: .86rem; }
-.harness-pair ul { display: grid; gap: 6px; margin: 8px 0 0; padding-left: 18px; color: var(--reference-ink); font-size: .86rem; }
-.harness-pair ul + p { margin-top: 12px; }
+  .harness-stages > li:first-child {
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
 
-.harness-figure { margin: 0; padding: 16px; }
-/* The diagram in its natural size (labels about 13 px): the frame scrolls instead of shrinking the picture to 6 px. */
-.harness-figure-scroll { overflow: auto; max-height: min(75vh, 1660px); border: 1px solid var(--reference-line); border-radius: var(--course-radius-sm); background: var(--course-white); overscroll-behavior-x: contain; }
-.harness-figure-scroll:focus-visible { outline: 3px solid var(--reference-green); outline-offset: 2px; }
-.harness-figure img { display: block; width: 3094px; max-width: none; height: auto; }
-.harness-figure figcaption { margin-bottom: 10px; color: var(--reference-muted); font-size: .8rem; }
+  .harness-stages > li > * {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    overflow-wrap: break-word;
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
 
-.harness-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 10px; margin: 0; padding: 16px; list-style: none; }
-.harness-compare > li { padding: 12px 16px; border: 1px solid var(--reference-line); border-radius: var(--course-radius-sm); color: var(--reference-ink); font-size: .88rem; overflow-wrap: anywhere; }
-/* Paragraphs and list items of the sections: lines of up to 72 characters, not the whole card. */
-.harness-compare p { margin: 0; }
-.harness-prose p, .harness-compare p, .reference-panel > header p { max-width: 72ch; }
-/* The benchmark: three short phrases as a list without frames. */
-#benchmark .reference-rule-list { display: grid; gap: 8px; padding: 16px 16px 16px 38px; list-style: disc; }
-#benchmark .reference-rule-list > li { max-width: 72ch; padding: 0; border: 0; border-radius: 0; }
-#benchmark .reference-rule-list > li::marker { color: var(--reference-green); }
+  .harness-stages h3 {
+    margin: 0;
+    color: var(--course-ink-strong);
+    font-size: var(--course-text-lead);
+    font-weight: 600;
+    line-height: 1.5556;
+    letter-spacing: 0;
+    text-wrap: balance;
+    overflow-wrap: normal;
+    hyphens: manual;
+  }
 
-.harness-compare a, .harness-prose a, .harness-stages a, .harness-figure figcaption a { color: var(--reference-blue); font-weight: 700; text-underline-offset: 3px; }
+  .harness-stages small {
+    display: block;
+    margin-block-start: var(--course-space-1);
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-note);
+    line-height: 1.5385;
+  }
 
-@media (max-width: 899px) {
-  .harness-steps, .harness-pair { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 719px) {
-  .harness-stages > li { grid-template-columns: minmax(0, 1fr); }
-  .harness-stages > li > :not(:last-child) { border-right: 0; border-bottom: 1px solid var(--reference-line); }
-  .harness-steps, .harness-pair, .harness-prose, .harness-stages, .harness-compare, .harness-figure { padding: 12px; }
-}
+  .harness-stages b {
+    display: block;
+    margin-block-end: var(--course-space-1);
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-note);
+    font-weight: 600;
+    line-height: 1.5385;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .harness-stages p {
+    margin: 0;
+    color: var(--course-ink-strong);
+  }
+
+  .harness-steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--course-space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .harness-steps > li {
+    position: relative;
+    min-width: 0;
+    padding: 0;
+    padding-block-start: var(--course-space-4);
+    border: 0;
+    border-block-start: 2px solid var(--course-green);
+    border-radius: 0;
+    background: transparent;
+    overflow-wrap: break-word;
+  }
+
+  .harness-steps > li::before {
+    display: block;
+    margin-block-end: var(--course-space-1);
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-note);
+    font-weight: 600;
+    line-height: 1.5385;
+    letter-spacing: 0;
+    text-transform: none;
+    counter-increment: step;
+    content: var(--caption-level) ' ' counter(step);
+  }
+
+  .harness-steps h3 {
+    margin: 0;
+    color: var(--course-ink-strong);
+    font-size: var(--course-text-lead);
+    font-weight: 600;
+    line-height: 1.5556;
+    letter-spacing: 0;
+    text-wrap: balance;
+    overflow-wrap: normal;
+    hyphens: manual;
+  }
+
+  .harness-steps p {
+    margin: var(--course-space-2) 0 0;
+    color: var(--course-ink-strong);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .harness-steps p.harness-human {
+    padding-block-start: var(--course-space-2);
+    border-block-start: 1px solid var(--course-line);
+  }
+
+  .harness-steps p.harness-human b {
+    color: var(--course-green);
+    font-weight: 600;
+  }
+
+  .harness-prose {
+    display: grid;
+    gap: var(--course-space-3);
+    padding: 0;
+    margin-block-start: var(--course-space-4);
+  }
+
+  .harness-prose p {
+    max-width: var(--course-measure);
+    margin: 0;
+    color: var(--course-ink-strong);
+    font-size: var(--course-text-body);
+    line-height: 1.625;
+  }
+
+  .harness-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--course-space-4);
+    align-items: start;
+    padding: 0;
+    margin-block-start: var(--course-space-6);
+  }
+
+  .harness-pair > div {
+    min-width: 0;
+    padding: 0;
+    padding-block-start: var(--course-space-4);
+    border: 0;
+    border-block-start: 1px solid var(--course-line);
+    border-radius: 0;
+    overflow-wrap: break-word;
+  }
+
+  .harness-pair h3 {
+    margin: 0;
+    color: var(--course-ink-strong);
+    font-size: var(--course-text-lead);
+    font-weight: 600;
+    line-height: 1.5556;
+    letter-spacing: 0;
+    text-wrap: balance;
+    overflow-wrap: normal;
+    hyphens: manual;
+  }
+
+  .harness-pair p {
+    margin: var(--course-space-2) 0 0;
+    color: var(--course-ink-strong);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .harness-pair ul {
+    display: grid;
+    gap: var(--course-space-1);
+    margin: var(--course-space-2) 0 0;
+    padding-inline-start: var(--course-space-6);
+    color: var(--course-ink-strong);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .harness-pair ul + p {
+    margin-block-start: var(--course-space-3);
+  }
+
+  .harness-figure {
+    margin: var(--course-space-6) 0 0;
+    padding: 0;
+  }
+
+  .harness-figure-scroll {
+    overflow: auto;
+    max-height: min(75vh, 1660px);
+    border: 1px solid var(--course-line);
+    border-radius: var(--course-radius-sm);
+    background: var(--course-paper-1);
+    overscroll-behavior-x: contain;
+  }
+
+  .harness-figure-scroll:focus-visible {
+    outline: 3px solid var(--course-blue);
+    outline-offset: -3px;
+    border-radius: var(--course-radius-xs);
+  }
+
+  .harness-figure img {
+    display: block;
+    width: 3094px;
+    max-width: none;
+    height: auto;
+  }
+
+  .harness-figure figcaption {
+    max-width: var(--course-measure);
+    margin-block-end: var(--course-space-3);
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .harness-compare {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--course-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .harness-compare > li {
+    min-width: 0;
+    padding: 0;
+    padding-block-start: var(--course-space-4);
+    border: 0;
+    border-block-start: 1px solid var(--course-line);
+    border-radius: 0;
+    color: var(--course-ink-strong);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+    overflow-wrap: break-word;
+  }
+
+  .harness-compare p {
+    max-width: var(--course-measure);
+    margin: 0;
+  }
+
+  .harness-prose p,
+  .harness-compare p,
+  .reference-panel > header p {
+    max-width: var(--course-measure);
+  }
+
+  #benchmark .reference-rule-list {
+    display: grid;
+    gap: var(--course-space-2);
+    margin: 0;
+    padding: 0;
+    padding-inline-start: var(--course-space-6);
+    list-style: disc;
+  }
+
+  #benchmark .reference-rule-list > li {
+    max-width: var(--course-measure);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  #benchmark .reference-rule-list > li::marker {
+    color: var(--course-green);
+  }
+
+  .harness-compare a,
+  .harness-prose a,
+  .harness-stages a,
+  .harness-figure figcaption a {
+    color: var(--course-green);
+    font-weight: 600;
+    text-underline-offset: 0.22em;
+  }
+
+  .harness-compare a:hover,
+  .harness-prose a:hover,
+  .harness-stages a:hover,
+  .harness-figure figcaption a:hover {
+    color: var(--course-green-deep);
+    text-decoration-thickness: 2px;
+  }
+
+  @media (width >= 760px) {
+    .harness-stages > li {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 1.6fr);
+      column-gap: var(--course-space-6);
+    }
+
+    .harness-steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 32px;
+    }
+
+    .harness-pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 32px;
+    }
+
+    .harness-compare {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 32px;
+    }
+  }
 }

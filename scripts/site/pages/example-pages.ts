@@ -94,10 +94,12 @@ const parseExampleMarkdown = (
         return `<h${depth}>${this.parser.parseInline(tokens)}</h${depth}>\n`;
       },
       table(token) {
-        if (!markdownPath.startsWith('examples/intent-plan/')) return false;
         const label = escapeHtml(sectionTitle || labels.table);
         const table = defaultRenderer.table.call(this, token);
-        return `<div class="intent-plan-table-scroll" role="region" aria-label="${label}: ${labels.horizontalScroll}" tabindex="0">\n${table}</div>\n`;
+        const intentPlan = markdownPath.startsWith('examples/intent-plan/')
+          ? ' intent-plan-table-scroll'
+          : '';
+        return `<div class="meta-table-wrap"><p class="meta-table-hint" aria-hidden="true"></p><div class="meta-table-scroll${intentPlan}" role="region" aria-label="${label}: ${labels.horizontalScroll}" tabindex="0">\n${table}</div></div>\n`;
       },
       // A mermaid block shows its pre-rendered SVG (<name>.mermaid-N.svg next to the file); the source stays readable under a disclosure.
       code({ text, lang }) {
@@ -163,7 +165,7 @@ export const renderExamplePage = (
     article = `${intro}<div class="intent-summary-sections">${sections.map((section) => `<section>${section}</section>`).join('')}</div>`;
   }
   const labels = LABELS[locale];
-  const download = `<a class="meta-download" href="${name}" download aria-label="${labels.download} .md (${name})" title="${labels.download} ${name}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>${labels.download} .md</a>`;
+  const download = `<a class="btn btn--secondary btn--s meta-download" href="${name}" download aria-label="${labels.download} .md (${name})" title="${labels.download} ${name}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>${labels.download} .md</a>`;
   return `<!doctype html>
 <!-- Generated from ${name} by scripts/site/pages/example-pages.ts. -->
 ${locale === 'he' ? '<html lang="he"' : '<html lang="en"'} data-atmos data-section="analysis">
@@ -178,7 +180,7 @@ ${locale === 'he' ? '<html lang="he"' : '<html lang="en"'} data-atmos data-secti
 </head>
 <body>
   <a class="skip-link" href="#main-content">${labels.skipLink}</a>
-  ${renderSiteNavigation({ section: 'sdlc' })}
+  ${renderSiteNavigation({ section: 'analysis' })}
   <div class="page-shell">
   <main id="main-content" class="meta-shell" tabindex="-1">
     <article class="meta-content meta-content--example">

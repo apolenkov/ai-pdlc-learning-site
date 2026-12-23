@@ -4,12 +4,13 @@ import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { TestContext } from 'node:test';
-import puppeteer, { type Browser, type Page } from 'puppeteer-core';
+
 import { build } from 'esbuild';
+import puppeteer, { type Browser, type Page } from 'puppeteer-core';
 
 import { buildLearningSite } from '../site/build/build-learning-pages.ts';
-import { findChrome } from './find-chrome.ts';
 import { serve } from '../site/build/preview-pages.ts';
+import { findChrome } from './find-chrome.ts';
 
 /** Launch the system browser with the sandbox flag needed in CI containers. */
 export const launchTestBrowser = async (): Promise<Browser> =>
@@ -61,6 +62,19 @@ export const openBuiltSitePage = async (
   await restrictPageToOrigin(page, origin);
   return { output, origin, page };
 };
+
+/** Resolves when the browser has drawn the page after the last change. */
+export const waitForPaint = (page: Page): Promise<void> =>
+  page.evaluate(
+    () =>
+      new Promise<void>((done) =>
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            done();
+          }),
+        ),
+      ),
+  );
 
 /** Bundle a browser script for a test page. */
 export const bundleTestScript = async (

@@ -175,7 +175,7 @@ for (const name of ['big.bin', 'missing.bin']) {
       // No timer: the client leaves when the server has the request, and the server opens the file
       // only after it saw the connection close. A file that does not open must not end the process
       // with an unhandled error either.
-      const arrived = deferred<void>();
+      const arrived = deferred<undefined>();
       const handedOver = deferred<ReadStream>();
       const origin = await listen(t, (response) => {
         response.once('close', () => {
@@ -183,7 +183,7 @@ for (const name of ['big.bin', 'missing.bin']) {
           send(stream, response);
           handedOver.resolve(stream);
         });
-        arrived.resolve();
+        arrived.resolve(undefined);
       });
       const request = get(origin);
       request.on('error', () => undefined);

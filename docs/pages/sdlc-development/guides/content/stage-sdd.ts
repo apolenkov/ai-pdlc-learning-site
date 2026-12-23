@@ -24,11 +24,26 @@ export const stage: LearnerGuide = {
   steps: [...basicsSteps, ...standardSteps, ...maturityRouteSteps, ...factorySteps],
   output: `An understanding of the SDD approach, the OpenSpec file map, the analysis standard rules and the course route; you do not need Git or the OpenSpec CLI for this. You practise writing up a change in step ${courseStepLabel('3')}.`,
   check: [
-    'I can tell a requirement, implementation and verification apart.',
-    'I can name the purpose of proposal.md, the requirements delta, design.md and tasks.md, and tell current requirements from a proposed change.',
-    'I know the limits <code>openspec validate</code>: it checks the form; review checks meaning and completeness against the <a href="index.html#acceptance-rule">acceptance rule</a>.',
-    'I can name what the analysis standard defines and the course step for each rule.',
-    `Next: the “Metarepository” preparation, then step ${courseStepLabel('1')}.`,
+    {
+      id: 'requirement-implementation-verification',
+      text: 'I can tell a requirement, implementation and verification apart.',
+    },
+    {
+      id: 'proposal-and-delta-purpose',
+      text: 'I can name the purpose of proposal.md, the requirements delta, design.md and tasks.md, and tell current requirements from a proposed change.',
+    },
+    {
+      id: 'validate-form-review-meaning',
+      text: 'I know the limits <code>openspec validate</code>: it checks the form; review checks meaning and completeness against the <a href="index.html#acceptance-rule">acceptance rule</a>.',
+    },
+    {
+      id: 'standard-rules-steps',
+      text: 'I can name what the analysis standard defines and the course step for each rule.',
+    },
+    {
+      id: 'next-metarepository',
+      text: `Next: the “Metarepository” preparation, then step ${courseStepLabel('1')}.`,
+    },
   ],
   next: 'metarepo',
   learning: [

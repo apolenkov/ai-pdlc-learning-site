@@ -42,11 +42,26 @@ export const stage: LearnerGuide = {
   output:
     'File openspec/changes/limit-credit-amount/release.md: version and full SHA, environment, link to verification.md, checks before and after release, who decided, return condition, a tested way back, and decision: continue the release or stop and go back.',
   check: [
-    'Does release.md record the SemVer version, the full SHA of this release, and the environment in words?',
-    'Does the link point to your own verification.md from lesson 05, and are the pre-release checks tied to the commit?',
-    'Is the return condition an observed deviation, and is the way back (git tag, git revert, npm run check, npm run dev) tested before release and recorded?',
-    'Are the post-release check, the basis from the accepted requirement, and the decision to continue the release or stop and go back recorded; did a person make it?',
-    'Is the learning environment named in words, and are the real release environment and fictional events marked as learning?',
+    {
+      id: 'release-fields',
+      text: 'Does release.md record the SemVer version, the full SHA of this release, and the environment in words?',
+    },
+    {
+      id: 'verification-link-commit',
+      text: 'Does the link point to your own verification.md from lesson 05, and are the pre-release checks tied to the commit?',
+    },
+    {
+      id: 'return-path-tested',
+      text: 'Is the return condition an observed deviation, and is the way back (git tag, git revert, npm run check, npm run dev) tested before release and recorded?',
+    },
+    {
+      id: 'post-release-decision',
+      text: 'Are the post-release check, the basis from the accepted requirement, and the decision to continue the release or stop and go back recorded; did a person make it?',
+    },
+    {
+      id: 'learning-environment-named',
+      text: 'Is the learning environment named in words, and are the real release environment and fictional events marked as learning?',
+    },
   ],
   checkAnswer:
     '<p><strong>Worked answer.</strong> In the task, after release on 9 999 ₽ the previous payment remained instead of an error and “—”: this violates the accepted requirement, so the return condition triggers. The decision is to stop and go back to the previous version. The way back was tested before release: the tag is on this release commit, and in a temporary copy <code>git revert --no-edit &lt;FULL_SHA&gt;</code> cancels it with a new commit, then <code>npm run check</code> and <code>npm run dev</code> show the previous behavior. A person makes the decision; the model prepares only a draft record. The fix ships as a new SemVer version: the contents of a released version are not changed.</p>',

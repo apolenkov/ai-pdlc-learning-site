@@ -29,7 +29,7 @@ const ALL_LANGUAGES: Lines = {
   'guides/assets/video/chapters.ts': 1,
   'guides/assets/video/player-copy.ts': 11,
   'og-cover.svg': 1,
-  'guides/learning-enhancements/08-course-map-and-rhythm.css': 1,
+  'guides/learning-enhancements/10-reading-blocks.css': 1,
   'guides/metarepository.css': 1,
   'harness-levels.css': 1,
 };

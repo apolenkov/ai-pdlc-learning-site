@@ -4,6 +4,7 @@ import { readAnalyticsDeck } from './analytics-deck-source.ts';
 import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
+import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
 import { withoutTags } from '../../lib/html-text.ts';
 
 // 768px sits between the phone and desktop layouts, where these blocks broke words between
@@ -33,9 +34,6 @@ const longestWord = (text: string, size: number, breaks = /\s+/u): number =>
       .map((word) => estimate(word, size)),
   );
 
-const escape = (selector: string): string => selector.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
-const rule = (source: string, selector: string): string =>
-  source.match(new RegExp(`^\\s*${escape(selector)} \\{([^}]*)\\}`, 'mu'))?.[1] ?? '';
 const media = (source: string, query: string): string => {
   const start = source.indexOf(`@media (${query}) {`);
   if (start < 0) return '';
@@ -67,29 +65,31 @@ const tableColumns = (source: string, caption: string, count = 3, breaks = /\s+/
   return columns.map((column) => Math.max(...column));
 };
 
-const guideCss = await read('guides/learning-enhancements/06-course-figures.css');
 const guideReview = await read('guides/content/stage-3-star-review-step-check.ts');
 const guideTeam = await read('guides/content/stage-4-team-step-timeline.ts');
 const guideStandard = await read('guides/content/stage-sdd-steps-standard.ts');
 const deck = readAnalyticsDeck();
 
-await test('a course table wraps its words and scrolls instead of squeezing a column at 720-1040', () => {
-  assert.match(
-    rule(guideCss, '.course-figure__table th, .course-figure__table td'),
-    /overflow-wrap: normal/u,
-    'a table cell must not cut a word between letters',
-  );
-  const tablet = media(guideCss, 'min-width: 720px) and (max-width: 1040px');
-  assert.match(
-    media(guideCss, 'max-width: 1040px'),
-    /\.course-figure__table \{ display: block; max-width: 100%; overflow-x: auto; \}/u,
-    'a table wider than the figure scrolls inside it',
-  );
-  assert.match(
-    tablet,
-    /\.course-figure__table tbody th\[scope="row"\] \{ white-space: normal; \}/u,
-    'the row header may wrap, otherwise it squeezes the other columns',
-  );
+await test('a course table wraps its words and scrolls inside its own box on narrow screens', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'course-tables-');
+  await page.setViewport({ width: 768, height: 1024 });
+  await page.goto(`${origin}/ru/guides/s4-team.html`, { waitUntil: 'load' });
+  const table = await page.evaluate(() => {
+    const element = document.querySelector('.course-figure__table');
+    const cell = element?.querySelector('th, td');
+    if (!element || !cell) throw new Error('a course table is missing');
+    const style = getComputedStyle(element);
+    return {
+      display: style.display,
+      overflowX: style.overflowX,
+      cellWrap: getComputedStyle(cell).overflowWrap,
+      pageFits: document.documentElement.scrollWidth <= innerWidth + 1,
+    };
+  });
+  assert.equal(table.display, 'block', 'a table wider than the figure scrolls inside it');
+  assert.equal(table.overflowX, 'auto', 'a table wider than the figure scrolls inside it');
+  assert.equal(table.cellWrap, 'normal', 'a table cell must not cut a word between letters');
+  assert.equal(table.pageFits, true, 'the scrolling table does not widen the page');
 });
 
 await test('the two wide course tables need less than the figure width at 768', () => {
@@ -108,15 +108,7 @@ await test('the two wide course tables need less than the figure width at 768', 
   }
 });
 
-await test('the four-column team table keeps tight cells at 720-1040 so it does not scroll sideways', () => {
-  // In the 720-1040 band the cells keep 6px on each side, so a table whose longest words fit the
-  // figure content box never scrolls. Measured in headless Chrome: the content box is 554px at 768
-  // and 574px at 720, the table needed 587px with 12px cells and 539px with 6px cells.
-  assert.match(
-    media(guideCss, 'min-width: 720px) and (max-width: 1040px'),
-    /\.course-figure__table th, \.course-figure__table td \{ padding-inline: 6px; \}/u,
-    'cells in the tablet band are tight enough for a four-column table',
-  );
+await test('no column of the four-column team table takes more than half of a tablet page', () => {
   const columns = tableColumns(guideTeam, 'Кто ведёт каждый этап', 4, /[\s-]+/u);
   assert.equal(columns.length, 4, 'the team table has four columns');
   assert.ok(columns.every((width) => width > 0 && width < 554 / 2));

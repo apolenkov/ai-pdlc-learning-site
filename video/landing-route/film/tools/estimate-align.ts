@@ -33,7 +33,7 @@ for (const m of md.matchAll(/^\*\*(\d+)\. [^*]+\*\* (.+)$/gm)) {
     st: number[] = [],
     en: number[] = [];
   let acc = 0;
-  chars.forEach((c, i) => {
+  chars.forEach((_c, i) => {
     st.push(+(lead + (acc / sum) * total).toFixed(3));
     acc += w[i]!;
     en.push(+(lead + (acc / sum) * total).toFixed(3));

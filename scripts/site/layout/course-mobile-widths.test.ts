@@ -1,17 +1,19 @@
 import assert from 'node:assert/strict';
-import { mkdir, mkdtemp, readFile, readdir, rm, stat } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test, { type TestContext } from 'node:test';
+
 import type { Page } from 'puppeteer-core';
+
+import { SUPPORTED_LOCALES } from '../../i18n/bilingual-locales.ts';
+import { launchTestBrowser, startSiteServer } from '../../lib/browser-test-support.ts';
 import {
   addGuideVideos,
   GUIDE_VIDEO_DIR,
   GUIDE_VIDEOS,
   readVideoManifest,
 } from '../../video/player/guide-video.ts';
-import { launchTestBrowser, startSiteServer } from '../../lib/browser-test-support.ts';
 import { buildLearningSite } from '../build/build-learning-pages.ts';
-import { SUPPORTED_LOCALES } from '../../i18n/bilingual-locales.ts';
 import { assertLessonLayout } from './course-mobile-listings.ts';
 
 const siteLocaleCodes = SUPPORTED_LOCALES.map(({ code }) => code);
@@ -118,13 +120,7 @@ const assertExpandedMenu = async (page: Page, file: string, width: number): Prom
     true,
     `${file} at ${width}: expanded menu exposes every page control`,
   );
-  const homeRoutes = new Set([
-    'index.html',
-    ...siteLocaleCodes.map((locale) => `${locale}/index.html`),
-  ]);
-  await page.focus(
-    homeRoutes.has(file) ? '[data-nav-item="help"]' : '[data-global-nav] .site-catalog-return',
-  );
+  await page.focus('[data-global-nav] [data-nav-item="reference"]');
   await page.keyboard.press('Escape');
   assert.deepEqual(
     await page.$eval('.site-nav-more', (el) => ({
@@ -156,7 +152,10 @@ const lessonFilmAvailability = async (t: TestContext): Promise<Map<string, boole
     }
     for (const file of expectedFilms)
       await t.test(`${spec.page}: #lesson-video (${file})`, async (film) => {
-        if (!localFilms.has(file)) return film.skip('Local film missing');
+        if (!localFilms.has(file)) {
+          film.skip('Local film missing');
+          return;
+        }
         assert.ok((await stat(resolve(GUIDE_VIDEO_DIR, file))).size > 0, file);
       });
   }
@@ -258,14 +257,21 @@ await test('built course: navigation geometry and expanded More at all supported
       for (const width of [320, 390, 768, 1024, 1440]) {
         await page.setViewport({ width, height: 1000 });
         await page.evaluate(
-          () => new Promise((done) => requestAnimationFrame(() => done(undefined))),
+          () =>
+            new Promise((done) =>
+              requestAnimationFrame(() => {
+                done(undefined);
+              }),
+            ),
         );
         await assertLessonLayout(page, file, route, width, filmPages.get(file) === true);
         assert.deepEqual(failures, [], `${file}: CSS/JS must load`);
+        const expectedPosition =
+          route === 'analytics-process-sdd.html' ? 'fixed' : width >= 1024 ? 'sticky' : 'relative';
         assert.equal(
           await page.$eval('.site-topbar', (el) => getComputedStyle(el).position),
-          'fixed',
-          file,
+          expectedPosition,
+          `${file} at ${width}px`,
         );
         await assertMobileFrame(page, file, width);
         for (const expanded of [false, true]) {
@@ -307,6 +313,10 @@ await test('built course: navigation geometry and expanded More at all supported
     console.log(`Checked ${checked} built pages at five widths, including visible More menus`);
   } finally {
     await browser.close();
-    await new Promise<void>((done) => server.close(() => done()));
+    await new Promise<void>((done) =>
+      server.close(() => {
+        done();
+      }),
+    );
   }
 });

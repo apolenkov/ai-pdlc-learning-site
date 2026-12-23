@@ -57,11 +57,26 @@ export const stage: LearnerGuide = {
   output:
     'File openspec/changes/limit-credit-amount/verification.md: checks for clearing results on an error after success and restoring them, and the outcome at the revision; the bank system failure is a question for the product owner; the intentional code error is described.',
   check: [
-    'Does every check in verification.md have a requirement, condition, data, expected result, where it is checked, and an outcome at the revision?',
-    'Is the expected result taken from the requirement, not from a model answer or code, and for the checks that are performed, is it stated where they run — automated test or manually?',
-    'Are a successful calculation, clearing all results on an invalid input after success, and restoration after correction checked, while the bank system failure is recorded separately?',
-    'For an external system failure, is the behavior not invented but recorded as a question for the product owner?',
-    'Is the intentional code error described: break the code with one edit, see the test fail, and revert the erroneous edit; and if the test did not fail, record that there is no automated test and check manually?',
+    {
+      id: 'verification-columns',
+      text: 'Does every check in verification.md have a requirement, condition, data, expected result, where it is checked, and an outcome at the revision?',
+    },
+    {
+      id: 'expected-from-requirement',
+      text: 'Is the expected result taken from the requirement, not from a model answer or code, and for the checks that are performed, is it stated where they run — automated test or manually?',
+    },
+    {
+      id: 'core-cases-checked',
+      text: 'Are a successful calculation, clearing all results on an invalid input after success, and restoration after correction checked, while the bank system failure is recorded separately?',
+    },
+    {
+      id: 'failure-question-recorded',
+      text: 'For an external system failure, is the behavior not invented but recorded as a question for the product owner?',
+    },
+    {
+      id: 'intentional-code-error',
+      text: 'Is the intentional code error described: break the code with one edit, see the test fail, and revert the erroneous edit; and if the test did not fail, record that there is no automated test and check manually?',
+    },
   ],
   checkAnswer:
     '<p><strong>Worked answer.</strong> In the task we check clearing results on an error and restoring them after correction. A successful calculation 10 001 ₽, 0%, 2 months gives a payment of 5 001 ₽, a total of 10 001 ₽, and an overpayment of 0 ₽. An invalid input 9 999 ₽ gives an error and “—” instead of every result; after correcting to 10 001 ₽ the calculation returns. The outcome is tied to the revision from <code>git rev-parse HEAD</code>. The bank system failure is a question for the product owner. For an intentional error in the code, weaken the clearing of one result with one edit and see <code>npm run check</code> and revert the erroneous edit; if the test did not fail, record that there is no automated test and check manually.</p>',

@@ -150,7 +150,8 @@ await test('guide titles and redirects match their stable routes', async () => {
     const html =
       id === 'metarepo' ? meta : await readFile(resolve(directory, 'guides', route), 'utf8');
     assert.ok(html.includes(`data-stage="${id}"`), `${route}: stable data key`);
-    assert.equal(html.match(/<h1[^>]*>([^]*?)<\/h1>/u)?.[1], heading, `${route}: H1`);
+    const h1 = html.match(/<h1[^>]*>([^]*?)<\/h1>/u)?.[1];
+    assert.equal(h1?.replaceAll(/<\/?(?:span|wbr)[^>]*>/gu, ''), heading, `${route}: H1`);
     assert.ok(html.includes(`<title>${heading} · `), `${route}: document title`);
     const old = guideName.oldFile;
     assert.deepEqual(
@@ -179,10 +180,10 @@ await test('guide titles and redirects match their stable routes', async () => {
       retiredPageRedirects.some((item) => item.outputPath === outputPath),
       `${outputPath}: a removed-section stub`,
     );
-  // The public build leads to the landing; CustomDev keeps its bookmarks on the PDLC map above the course.
+  // The public build leads to the landing; nested keeps its bookmarks on the PDLC map above the course.
   for (const [row, target, label] of [
     ['public', './', 'открыть карту PDLC'],
-    ['customdev', '../', 'открыть карту PDLC'],
+    ['nested', '../', 'открыть карту PDLC'],
   ] as const) {
     assert.deepEqual(retiredHome[row], { target, label }, row);
     // What the build writes for this row, not a stub assembled here.
@@ -222,13 +223,13 @@ await test('the build plan selects the landing, its assets and the retired-page 
   try {
     for (const [row, target] of [
       ['public', './ru/'],
-      ['customdev', '../'],
+      ['nested', '../'],
     ] as const) {
       process.env.COURSE_NAV = row;
       const plan = await planLearningSite();
       const index = plan.find((entry) => entry.path === 'index.html');
       assert.ok(index && 'content' in index);
-      if (row === 'customdev') assert.equal(index.content, redirectStub('guides/index.html'));
+      if (row === 'nested') assert.equal(index.content, redirectStub('guides/index.html'));
       else assert.match(index.content, /<ol class="route-track"/u);
       for (const asset of ['landing.css', 'landing.js'])
         assert.equal(

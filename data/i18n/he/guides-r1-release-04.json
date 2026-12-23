@@ -1,7 +1,7 @@
 {
   "Release": "שחרור",
-  "Next: Course map": "המשך: מפת המסלול",
-  "For this guide:": "להנחיה זו:",
+  "Next: Course map": "המשך: מפת הקורס",
+  "For this guide:": "למדריך זה:",
   "Before release": "לפני השחרור",
   "VS Code, Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), and OpenSpec CLI are available; the verified commit is open in the code folder.": "זמינים VS Code, Git, Node.js 26 LTS (המינימום ל-OpenSpec: 22.20.0) ו‑OpenSpec CLI; בתיקיית הקוד פתוח קומיט מאומת.",
   "If access is not ready yet": "אם הגישה עדיין לא מוכנה",
@@ -9,5 +9,6 @@
   "Intent “Amount limit from the bank system” →": "מסמך הכוונה ״מגבלת הסכום ממערכת הבנק״ ←",
   "Release record in release.md": "רשומת שחרור ב‑release.md",
   "A release record in release.md: version and full SHA, environment, checks before and after release, return condition, and decision": "רשומת שחרור ב‑release.md: גרסה ו‑SHA מלא, סביבה, בדיקות לפני ואחרי השחרור, תנאי החזרה והחלטה",
-  "Write into": "רשמו בקובץ"
+  "Write into": "רשמו ב",
+  "Start": "להתחיל"
 }

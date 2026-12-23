@@ -11,7 +11,7 @@ const config: KnipConfig = {
     'docs/pages/sdlc-development/guides/assets/video/guide-video.ts',
     'docs/pages/sdlc-development/guides/assets/video/landing-captions.ts',
     'docs/pages/sdlc-development/guides/guide-data.ts',
-    'docs/pages/sdlc-development/landing.js',
+    'docs/pages/sdlc-development/landing.ts',
     'scripts/i18n/hebrew/runtime.ts',
 
     // Standalone maintenance tools run by hand.
@@ -87,7 +87,10 @@ const config: KnipConfig = {
   ],
   // Each folder under stages/ was its own repository with its own package.json and checks.
   ignore: ['stages/**'],
-  // Files being edited in parallel: their unused export keywords are noted in the task report.
+  // One copied shared layout module exports a constant and a type used only inside that file.
+  ignoreIssues: {
+    'standards/layout.ts': ['exports', 'types'],
+  },
 };
 
 export default config;

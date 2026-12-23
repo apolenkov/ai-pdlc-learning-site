@@ -6,7 +6,12 @@ export type ScaleMode = 'adjust' | 'root' | 'frozen';
 
 let percentNow = 100;
 
-type Box = { left: number; right: number; top: number; bottom: number };
+interface Box {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
 type Line = Box & {
   text: string;
   place: string;
@@ -153,10 +158,14 @@ const covers = (a: Line, b: Line, allowed: number): boolean => {
   return across > 3 && down > Math.max(3, height * allowed);
 };
 
+/** An ellipsis makes the browser report one line of text twice: in full and shortened. */
+const isSameLine = (a: Line, b: Line): boolean => a.node === b.node && a.top === b.top;
+
 const findOverlaps = (lines: Line[], mode: ScaleMode, problems: Set<string>): void => {
   for (const [index, a] of lines.entries())
     for (const b of lines.slice(index + 1)) {
       if (b.top >= a.bottom) break;
+      if (isSameLine(a, b)) continue;
       if (covers(a, b, mode === 'frozen' && a.block === b.block ? SQUEEZED : EDGE))
         problems.add(
           `${a.floating === b.floating ? 'overlap' : 'covered'}: ${a.text} × ${b.text} — ${a.place} × ${b.place}`,
@@ -194,8 +203,10 @@ const checkTargets = (problems: Set<string>): void => {
   const controls = 'a[href], button, summary, input, select, [role="button"]';
   for (const el of document.querySelectorAll(controls)) {
     if (!isVisible(el) || el.closest('svg') || isInSentence(el)) continue;
-    // A tap on the label works as a tap on its field.
-    const target = el.closest('label') ?? el;
+    // A tap on the label works as a tap on its field; an inline label is lower than the field in it.
+    const label = el.closest('label');
+    const heightOf = (node: Element): number => node.getBoundingClientRect().height;
+    const target = label && heightOf(label) > heightOf(el) ? label : el;
     const box = target.getBoundingClientRect();
     const about = `${short(el.getAttribute('aria-label') ?? el.textContent)} — ${placeOf(el)}`;
     const lost = lostPart(target, box);

@@ -69,7 +69,8 @@ await test('the novice link targets the preparation heading before access, goals
     const checklist = html.indexOf('<summary>Что подготовить</summary>');
     assert.ok(checklist > start);
     const prep = html.slice(start, checklist);
-    assert.match(prep, /<p>[\s\S]*?<details class="lesson-goal">/u);
+    assert.match(prep, /<p>[\s\S]*?<details class="prep-fold"/u);
+    assert.match(html, /<div class="lesson-top"><section class="lesson-goal"/u);
     if (stage !== '0') assert.match(prep, /id="course-why"/u);
   }
 });
@@ -88,36 +89,28 @@ await test('a page fragment for a hidden player section reveals the section befo
     'without a fragment the player waits for metadata',
   );
 
-  assert.equal(main.goalFold.open, false, 'the lesson starts with the film folded');
+  assert.equal(main.disclosure.open, false, 'the lesson starts with the film folded');
   const filmLink = playerFixture(player, undefined, '#lesson-video');
-  assert.equal(filmLink.goalFold.open, true, 'a direct film link opens its preparation disclosure');
+  assert.equal(filmLink.disclosure.open, true, 'a direct film link opens the film');
   assert.deepEqual(
     filmLink.scrolls.map(({ block }) => block),
     ['start'],
   );
-  filmLink.goalFold.open = false;
   filmLink.disclosure.open = false;
   filmLink.clickLink('#lesson-video');
-  assert.equal(filmLink.goalFold.open, true, 'the repeated link reopens the lesson goal');
-  assert.equal(filmLink.disclosure.open, true, 'the repeated link reopens the film inside it');
+  assert.equal(filmLink.disclosure.open, true, 'the repeated link reopens the film');
   main.video.dispatchEvent(new Event('loadedmetadata'));
   main.watch.dispatchEvent(new Event('click'));
-  assert.equal(main.goalFold.open, true, 'watching a step opens the film before playback');
+  assert.equal(main.disclosure.open, true, 'watching a step opens the film before playback');
 
-  main.goalFold.dispatchEvent(new Event('toggle'));
+  main.disclosure.dispatchEvent(new Event('toggle'));
   assert.equal(main.video.paused, false, 'opening the card allows playback');
-  main.goalFold.open = false;
-  main.goalFold.dispatchEvent(new Event('toggle'));
-  assert.equal(main.video.paused, true, 'closing the playing film pauses it');
-  main.goalFold.open = true;
-  main.goalFold.dispatchEvent(new Event('toggle'));
-  assert.equal(main.video.paused, true, 'reopening the card leaves the film paused');
-
-  main.watch.dispatchEvent(new Event('click'));
-  assert.equal(main.video.paused, false);
   main.disclosure.open = false;
   main.disclosure.dispatchEvent(new Event('toggle'));
-  assert.equal(main.video.paused, true, 'closing the inner film also pauses playback');
+  assert.equal(main.video.paused, true, 'closing the playing film pauses it');
+  main.disclosure.open = true;
+  main.disclosure.dispatchEvent(new Event('toggle'));
+  assert.equal(main.video.paused, true, 'reopening the card leaves the film paused');
 
   // intent.html opens the extra film on #lesson-video-dark; such a page must land on a visible block, not a hidden section.
   const extra = playerFixture(player, 'step-06', '#lesson-video-dark', 'dark');

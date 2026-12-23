@@ -10,7 +10,6 @@ const stepLevelsByGuide: Record<string, Record<string, StepLevel>> = {
   '0': levels0,
   '1': levels1,
 };
-export const hasLevels = (id: string): boolean => id in stepLevelsByGuide;
 const levelCard = (
   knownTitle: string,
   noviceText: string,

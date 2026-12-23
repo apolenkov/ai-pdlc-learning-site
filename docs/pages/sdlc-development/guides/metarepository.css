@@ -1,209 +1,191 @@
 /* Links and focus of the article; the shared controls take the same from the last block of this file. */
 @layer guide {
-a:hover { text-decoration-thickness: 2px; }
-a:focus-visible, button:focus-visible, summary:focus-visible, pre:focus-visible { outline: 3px solid var(--course-blue); outline-offset: 4px; border-radius: var(--course-radius-xs); }
+  a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, pre:focus-visible { outline: 3px solid var(--course-blue); outline-offset: 2px; border-radius: var(--course-radius-xs); }
 }
 
 @layer metarepository {
-/* Brand green, same as the course strip: metarepo is an analysis page (DESIGN.md). */
-:root { color-scheme: light; --meta-accent: var(--course-green); --meta-soft: var(--course-green-soft); --meta-line: var(--course-mint-border); }
-/* Captions drawn by the style: English is the base, the other languages replace it. */
-:root { --caption-branch: "From the shared context ↓"; --caption-wide-diagram: "The diagram is wider than the screen — scroll it to the right"; }
-:root:lang(ru) { --caption-branch: "Из общего контекста ↓"; --caption-wide-diagram: "Схема шире экрана — прокрутите её вправо"; }
-:root:lang(he) { --caption-branch: "מההקשר המשותף ↓"; --caption-wide-diagram: "התרשים רחב מהמסך – גללו אותו שמאלה"; }
-* { box-sizing: border-box; }
-body { margin: 0; color: var(--course-ink); font: 400 1rem/1.65 var(--course-font-body); }
-a { color: var(--meta-accent); text-underline-offset: .2em; }
-a:where(body[data-stage] *):hover { color: var(--course-green-dark); }
-/* Article sits on the same 1408 surface as the guides; prose keeps its own measure (p: 78ch). */
-.page-shell { width: min(var(--site-shell-max), calc(100% - 2 * var(--site-page-gutter))); margin-inline: auto; padding-top: calc(var(--site-nav-reserve) - 8px); }
-@media (max-width: 1023px) { .page-shell { width: 100%; } .meta-shell { margin-inline: 16px; } }
-/* Same head budget as the guide hero: the title keeps the 1408 card,
-   but its top air is trimmed so the H1 stays within ~200px of the page top. */
-.meta-shell { margin: 0 0 64px; padding: 16px 40px 40px; border: 1px solid var(--course-line); border-radius: 12px; background: var(--course-surface); }
+  :root { color-scheme: light; }
+  /* Captions drawn by the style: English is the base, the other languages replace it. */
+  :root {
+    --caption-branch: 'From the shared context ↓';
+    --caption-wide-diagram: 'The diagram is wider than the screen — scroll it to the right';
+    --caption-table-scroll: 'Scroll the table sideways to see all columns';
+  }
+  :root:lang(ru) {
+    --caption-branch: 'Из общего контекста ↓';
+    --caption-wide-diagram: '\000421\000445\000435\00043c\000430\000020\000448\000438\000440\000435\000020\00044d\00043a\000440\000430\00043d\000430\000020\002014\000020\00043f\000440\00043e\00043a\000440\000443\000442\000438\000442\000435\000020\000435\000451\000020\000432\00043f\000440\000430\000432\00043e';
+    --caption-table-scroll: '\00041f\000440\00043e\00043a\000440\000443\000442\000438\000442\000435\000020\000442\000430\000431\00043b\000438\000446\000443\000020\000432\000431\00043e\00043a\00002c\000020\000447\000442\00043e\000431\00044b\000020\000443\000432\000438\000434\000435\000442\00044c\000020\000432\000441\000435\000020\000441\000442\00043e\00043b\000431\000446\00044b';
+  }
+:root:lang(he) { --caption-branch: 'מההקשר המשותף ↓'; --caption-wide-diagram: 'התרשים רחב מהמסך – גללו אותו שמאלה'; --caption-table-scroll: 'גללו את הטבלה הצידה כדי לראות את כל העמודות'; }* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; color: var(--course-ink-strong); font-family: var(--course-font-body); font-size: var(--course-text-body); line-height: 1.625; }
+.page-shell a { color: var(--course-green); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+.page-shell a:hover { color: var(--course-green-deep); text-decoration-thickness: 2px; }
+.page-shell { width: min(1376px, calc(100% - (2 * var(--course-page-gutter)))); margin-inline: auto; padding-block: 0 var(--course-space-16); }
+.page-shell > .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--course-space-6); align-items: start; max-width: 1096px; margin: var(--course-space-6) auto var(--course-space-12); padding: 0; border: 0; border-radius: 0; background: transparent; }
+.page-shell > .hero > * { min-width: 0; }
+.page-shell > .hero h1 { max-width: var(--course-measure); margin: 0; overflow-wrap: normal; hyphens: manual; font-size: var(--course-text-h1-xs); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+.page-shell > .hero p { max-width: var(--course-measure); margin: var(--course-space-4) 0 0; color: var(--course-ink-muted); font-size: var(--course-text-lead); line-height: 1.5556; }
+.page-shell > .hero .hero-start { margin-block-start: var(--course-space-6); }
+.page-shell > .hero .meta-h1-word { white-space: nowrap; }
+.page-shell > .hero wbr { display: none; }
+.page-shell > .hero .proof { display: grid; min-width: 0; gap: var(--course-space-2); padding: var(--course-space-4) 0 0; border: 0; border-block-start: 1px solid var(--course-line); border-radius: 0; background: transparent; }
+.page-shell > .hero .proof span { color: var(--course-ink-muted); font-family: var(--course-font-mono); font-size: var(--course-text-note); font-weight: 600; line-height: 1.5385; letter-spacing: 0; text-transform: none; }
+.page-shell > .hero .proof strong { color: var(--course-ink-strong); font-size: var(--course-text-small); font-weight: 600; line-height: 1.4286; }
+.page-shell > .hero .proof strong[data-output='long'] { color: var(--course-ink-strong); font-size: var(--course-text-small); font-weight: 400; line-height: 1.4286; }
+.meta-shell { max-width: 1096px; margin: 0 auto var(--course-space-16); padding: 0; border: 0; border-radius: 0; background: transparent; }
+.site-crumbs + .meta-shell { margin-block-start: var(--course-space-6); }
 .meta-shell :where(div, article, nav, li, p, dt, dd) { min-width: 0; }
-.meta-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-.meta-tools { display: flex; flex: none; gap: 6px; padding-top: 12px; }
-.meta-tools a, .meta-tools button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--course-line); border-radius: 8px; background: transparent; color: var(--meta-accent); cursor: pointer; text-decoration: none; }
-.meta-tools a:hover, .meta-tools button:hover { border-color: var(--meta-accent); background: var(--meta-soft); }
-.meta-footer, .meta-route { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; }
-.meta-footer .meta-route { flex: 1; }
-.meta-footer a, .meta-route a { display: inline-flex; align-items: center; min-height: 44px; }
-/* Chrome links stay clean; underlines appear on hover. Prose links keep theirs (1.4.1). */
-.meta-tools a, .meta-route a, .meta-footer > a, .meta-toc a { text-decoration: none; }
-.meta-tools a:hover, .meta-route a:hover, .meta-footer > a:hover, .meta-toc a:hover { text-decoration: underline; }
-.meta-toc { margin-block: 28px 40px; padding: 20px 24px; border: 1px solid var(--meta-line); border-radius: 12px; background: var(--course-surface); }
-.meta-toc p { margin: 0 0 12px; font-weight: 700; }
-.meta-toc ol { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 36px; margin: 0; padding-left: 1.4em; }
-.meta-toc a { display: inline-block; vertical-align: top; padding-block: 4px; overflow-wrap: anywhere; }
-.meta-content { margin-top: 8px; overflow-wrap: anywhere; }
-.meta-content h1, .meta-content h2, .meta-content h3 { text-wrap: balance; line-height: 1.2; }
+.meta-title { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--course-space-4); }
+.meta-tools { display: flex; flex: none; gap: var(--course-space-2); padding-block-start: var(--course-space-3); }
+.meta-tools .btn { padding-inline: var(--course-space-3); }
+.meta-footer, .meta-route { display: flex; flex-wrap: wrap; gap: var(--course-space-2) var(--course-space-6); align-items: center; }
+.meta-footer .meta-route { flex: 1 1 100%; }
+.meta-footer .btn, .meta-route .btn { max-width: 100%; }
+.meta-toc { margin-block: var(--course-space-6) 32px; padding-block: var(--course-space-4); border: 0; border-block: 1px solid var(--course-line); border-radius: 0; background: transparent; }
+.meta-toc p { margin: 0 0 var(--course-space-3); color: var(--course-ink-strong); font-size: var(--course-text-small); font-weight: 600; line-height: 1.4286; }
+.meta-toc ol { display: block; columns: 2; column-gap: 32px; margin: 0; padding-inline-start: var(--course-space-6); }
+.meta-toc li { break-inside: avoid; padding-block: var(--course-space-1); }
+.meta-toc a { display: inline-block; padding-block: 0; vertical-align: baseline; overflow-wrap: anywhere; color: var(--course-ink-strong); font-size: var(--course-text-small); line-height: 1.4286; text-decoration: none; }
+.meta-toc a:hover { color: var(--course-green-deep); text-decoration: underline; }
+.meta-content { container-type: inline-size; margin-block-start: var(--course-space-2); overflow-wrap: break-word; }
+.meta-content h1, .meta-content h2, .meta-content h3 { text-wrap: balance; overflow-wrap: normal; hyphens: manual; font-weight: 700; }
 .meta-content h1, .meta-content h2 { overflow-wrap: normal; hyphens: manual; }
-.meta-content h1 { max-width: 24ch; margin: 0 0 24px; font-size: clamp(2rem, 4.5vw, 3.5rem); letter-spacing: -.025em; }
-.meta-content h2 { margin: 48px 0 20px; padding-top: 22px; border-top: 1px solid var(--course-line); font-size: clamp(1.55rem, 2.5vw, 2rem); }
-.meta-content h3 { margin: 28px 0 12px; font-size: 1.2rem; }
-.meta-content p { max-width: 78ch; margin: 12px 0; text-wrap: pretty; }
-.meta-content li + li { margin-top: 8px; }
-.meta-content .meta-toc li { margin-top: 0; }
-.meta-content ul, .meta-content ol { padding-left: 1.4em; }
-.meta-content blockquote { margin: 24px 0; padding: 8px 20px; border-left: 4px solid var(--meta-accent); background: var(--meta-soft); }
+.meta-content h1 { max-width: var(--course-measure); margin: 0 0 var(--course-space-6); font-size: var(--course-text-h1-xs); line-height: 1.25; letter-spacing: -0.02em; }
+.meta-content h2 { margin: var(--course-space-12) 0 var(--course-space-4); padding-block-start: var(--course-space-4); border-block-start: 1px solid var(--course-line); font-size: var(--course-text-h1-xs); line-height: 1.25; letter-spacing: -0.02em; }
+.meta-content h3 { margin: 32px 0 var(--course-space-3); font-size: var(--course-text-h3); line-height: 1.2727; letter-spacing: -0.01em; }
+.meta-content p { max-width: var(--course-measure); margin: var(--course-space-3) 0; color: var(--course-ink-strong); font-size: var(--course-text-body); line-height: 1.625; text-wrap: pretty; }
+.meta-content li + li { margin-block-start: var(--course-space-2); }
+.meta-content .meta-toc li { margin-block-start: 0; }
+.meta-content ul, .meta-content ol { padding-inline-start: var(--course-space-6); }
+.meta-content blockquote { max-width: var(--course-measure); margin: var(--course-space-6) 0; padding: var(--course-space-3) var(--course-space-4); border: 0; border-radius: var(--course-radius-sm); background: var(--course-paper-0); }
 .meta-content input { font: inherit; }
-.meta-content code { font: .92em/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
-.meta-content :not(pre) > code { padding: .08em .2em; border-radius: var(--course-radius-xs); background: var(--meta-soft); overflow-wrap: anywhere; }
-.meta-content pre { max-width: 100%; padding: 20px; overflow-x: auto; border: 1px solid var(--course-line); border-radius: var(--course-radius-md); background: var(--course-surface); tab-size: 2; }
-.meta-content pre code { display: block; }
-.meta-content table { width: 100%; margin-block: 24px; table-layout: fixed; border-collapse: collapse; text-align: left; }
-.meta-content th, .meta-content td { padding: 12px 14px; border-bottom: 1px solid var(--course-line); vertical-align: top; }
-.meta-content th { background: var(--meta-soft); }
-/* Example pages: short sections read as one document, lists keep the prose measure; the metarepository page keeps its chapters. */
-.meta-content--example h1 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); }
-.meta-content--example h2 { margin: 28px 0 6px; font-size: 1.35rem; padding-top: 0; border-top: 0; }
-.meta-content--example ul, .meta-content--example ol { max-width: 78ch; }
+.meta-content code { font-family: var(--course-font-mono); font-size: var(--course-text-small); line-height: 1.5714; }
+.meta-content :not(pre) > code { padding: 1px var(--course-space-1); border-radius: var(--course-radius-xs); background: var(--course-paper-0); overflow-wrap: anywhere; }
+.meta-content pre { max-width: 100%; margin: var(--course-space-3) 0; padding: var(--course-space-4); overflow-x: auto; border: 0; border-radius: var(--course-radius-sm); background: var(--course-paper-0); color: var(--course-ink-strong); font-family: var(--course-font-mono); font-size: var(--course-text-small); line-height: 1.5714; tab-size: 2; white-space: pre-wrap; overflow-wrap: anywhere; }
+.meta-content pre code { display: block; font-size: inherit; line-height: inherit; }
+.meta-table-wrap { container-type: inline-size; margin-block: var(--course-space-6); }
+.meta-table-hint { display: none; margin: var(--course-space-3) 0 var(--course-space-2); color: var(--course-ink-muted); font-size: var(--course-text-small); line-height: 1.4286; }
+.meta-table-hint::before { content: var(--caption-table-scroll); }
+.meta-table-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+.meta-table-scroll:focus-visible { outline: 3px solid var(--course-blue); outline-offset: -3px; border-radius: var(--course-radius-xs); }
+
+  @container (width < 760px) {.meta-table-hint { display: block; }
+  }
+.meta-content img { max-width: 100%; height: auto; }
+.meta-content table { width: 100%; min-width: 760px; margin: 0; table-layout: auto; border-collapse: collapse; border-spacing: 0; text-align: start; font-size: var(--course-text-small); line-height: 1.4286; }
+.meta-content th, .meta-content td { padding-block: var(--course-space-3); padding-inline: 0 var(--course-space-4); border-block-end: 1px solid var(--course-line); vertical-align: top; text-align: start; overflow-wrap: break-word; }
+.meta-content th { background: transparent; color: var(--course-ink-strong); font-weight: 600; }
+.meta-content td { color: var(--course-ink-strong); }
 .meta-content--example .meta-title { flex-wrap: wrap; }
-.meta-tools .meta-download { display: inline-flex; gap: 6px; width: auto; padding: 0 12px; font-weight: 600; }
-.meta-diagram { margin: 28px 0; padding: 24px; border: 1px solid var(--meta-line); border-radius: 16px; background: var(--course-surface); }
-.meta-root { position: relative; padding: 18px 22px; border-left: 4px solid var(--meta-accent); border-radius: 0 var(--course-radius-md) var(--course-radius-md) 0; background: var(--meta-soft); }
-.meta-root::after { content: ""; position: absolute; bottom: -18px; left: 50%; width: 1px; height: 18px; background: var(--meta-accent); }
-.meta-root h3, .meta-branch h3 { margin-top: 0; }
-.meta-branches { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 36px; }
-.meta-branches::before { content: ""; position: absolute; left: calc(25% - 6px); right: calc(25% - 6px); top: -18px; height: 1px; background: var(--meta-accent); }
-.meta-branch { position: relative; padding: 18px; border: 1px solid var(--course-blue); border-radius: var(--course-radius-md); background: var(--course-blue-soft); }
-.meta-branch::before { content: "↓"; position: absolute; left: 50%; top: -22px; transform: translateX(-50%); color: var(--meta-accent); font-size: 22px; line-height: 24px; }
-.meta-link { padding-block: 12px; color: var(--meta-accent); font-size: .94rem; }
-.meta-link::before { content: "↓ ↑"; display: block; margin-bottom: 6px; font-size: 1.65rem; line-height: 1.2; }
-.meta-repo { padding-top: 12px; border-top: 1px solid var(--course-line); }
-.meta-diagram:focus-visible { outline: 3px solid var(--meta-accent); outline-offset: 3px; }
-.meta-diagram > img { display: block; margin-inline: auto; }
-.meta-diagram figcaption { margin-top: 18px; color: var(--course-muted); font-size: .94rem; }
-.meta-content details { margin-block: 20px; border-block: 1px solid var(--course-line); }
-.meta-content summary { min-height: 44px; padding: 10px 4px; font-weight: 650; cursor: pointer; }
-.meta-content summary:hover { color: var(--meta-accent); background: var(--meta-soft); }
-.meta-footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--course-line); }
-@media (max-width: 700px) {
-  .meta-toc ol, .meta-branches { grid-template-columns: 1fr; }
-  .meta-root::after, .meta-branches::before { display: none; }
-  .meta-branch::before { content: var(--caption-branch); position: static; display: block; margin-bottom: 14px; transform: none; font-size: .9rem; line-height: 1.5; }
-  .meta-table, .meta-table tbody { display: block; width: 100%; }
-  .meta-table thead { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .meta-table tr { display: block; margin-bottom: 16px; border: 1px solid var(--course-line); border-radius: var(--course-radius-md); background: var(--course-surface); }
-  .meta-table td { display: block; padding: 12px 16px; }
-  .meta-table td:last-child { border-bottom: 0; }
-  .meta-table td::before { content: attr(data-label); display: block; margin-bottom: 4px; font-weight: 700; }
-}
-@media (max-width: 480px) {
-  /* The non-breaking Russian word for "metarepository" stays whole next to the 70 px page tools down to 320 px. */
-  .meta-content h1 { font-size: clamp(1.25rem, 6.6vw, 1.6rem); }
-}
-@media (max-width: 600px) {
-  .meta-shell { padding: 16px 18px 28px; }
-  .meta-toc, .meta-diagram { padding: 18px 16px; }
-  .meta-content h2 { margin-top: 36px; }
-  .meta-content pre { padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .meta-content th, .meta-content td { padding: 10px 6px; }
-}
-@media print {
-  @page { size: A4; margin: 16mm; }
-  html, body { font-size: 10pt; }
-  html { background: var(--course-white) !important; }
-  html::before, html::after, body::before, body::after, [data-global-nav], .skip-link, .meta-tools, .meta-footer, .meta-route { display: none !important; }
-  .meta-shell { margin: 0; padding: 0; border: 0; background: none; }
-  .meta-content { margin-top: 0; }
-  .meta-toc { margin: 0 0 24pt; padding: 12pt; break-inside: avoid; }
-  .meta-content h1 { font-size: 23pt; max-width: none; }
-  .meta-content h2 { margin-top: 24pt; padding-top: 12pt; font-size: 17pt; }
-  .meta-content h3 { font-size: 12pt; }
-  .meta-content h1, .meta-content h2, .meta-content h3 { break-after: avoid; }
-  .meta-content p { orphans: 3; widows: 3; }
-  .meta-content pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; padding: 12pt; break-inside: avoid; }
-  .meta-diagram, .meta-branch, .meta-content tr, .meta-content blockquote { break-inside: avoid; }
-  .meta-diagram { padding: 14pt; }
-  .meta-content th, .meta-content td { padding: 8pt; }
-  a { color: inherit; }
-}
-
-/* Example images (e.g. the export button mock) never push the page wider than the screen. */
-img { max-width: 100%; height: auto; }
-
-@media (max-width: 719px) {
-  .meta-diagram:has(> img) { overflow-x: auto; }
-  .meta-diagram > img { min-width: 725px; }
-  .meta-diagram:has(> img)::before { content: var(--caption-wide-diagram); display: block; position: sticky; left: 0; margin-bottom: 12px; color: var(--course-muted); font-size: .875rem; }
-}
-
-.meta-content .check { list-style: none; padding-left: 0; }
-.meta-content .check li { position: relative; padding-left: 36px; }
-/* The film player mounts here; without the film the slot stays out of the layout. */
+.meta-content--example .meta-title > h1 { max-width: none; }
+.meta-content--example .meta-note { max-width: var(--course-measure); margin: var(--course-space-3) 0; color: var(--course-ink-muted); font-size: var(--course-text-small); line-height: 1.4286; }
+.meta-content--example ul, .meta-content--example ol { max-width: var(--course-measure); }
+.meta-content:not(#metarepository-guide) > :not(.meta-title, .meta-table-wrap, .intent-plan-table-scroll, pre, figure, details) { max-width: var(--course-measure); }
+.meta-content:not(#metarepository-guide) > .intent-summary-sections { max-width: none; }
+.meta-content--example h2 { margin-block: 32px var(--course-space-2); padding-block-start: 0; border-block-start: 0; font-size: var(--course-text-h1-xs); line-height: 1.25; }
+.meta-content--example h3 { margin-block: var(--course-space-6) var(--course-space-2); }
+.meta-content--example > .meta-note { width: fit-content; padding: 0; border: 0; background: transparent; }
+.meta-content .check { padding-inline-start: 0; list-style: none; }
+.meta-content .check li { position: relative; padding-block-end: var(--course-space-2); padding-inline-start: 32px; }
+.meta-content .check li + li { margin-block-start: var(--course-space-2); }
 .meta-content > .lesson-goal:empty { display: none; }
-/* The film player (assets/video/guide-video.css) reads the guide tokens of guide.css; this page does not load it. */
-.meta-content {
-  --raised: var(--course-surface);
-  --ink: var(--course-ink);
-  --muted: var(--course-muted);
-  --line: var(--course-line);
-  --green: var(--course-green);
-  --green-soft: var(--course-green-soft);
-  --graphite: var(--course-graphite);
-  --body: var(--course-font-body);
-  --utility: var(--course-font-mono);
-}
-
+.meta-content { --raised: var(--course-paper-1); --ink: var(--course-ink-strong); --muted: var(--course-ink-muted); --line: var(--course-line); --green: var(--course-green); --green-soft: var(--course-green-soft); --graphite: var(--course-graphite); --body: var(--course-font-body); --utility: var(--course-font-mono); }
 .meta-content .meta-token { white-space: nowrap; }
-
-/* Example tables size columns to their content; the metarepository guide keeps its established table layout. */
-.meta-content:not(#metarepository-guide) table { table-layout: auto; }
-@media (min-width: 1100px) { .meta-content:not(#metarepository-guide) th, .meta-content:not(#metarepository-guide) td { overflow-wrap: break-word; } }
-@media screen {
-  .intent-plan-table-scroll { overflow-x: auto; margin-block: 24px; }
-  .intent-plan-table-scroll > table { margin-block: 0; }
-  .intent-plan-table-scroll:focus-visible { outline: 3px solid var(--meta-accent); outline-offset: 3px; }
-}
-@media screen and (width < 1100px) {
-  .intent-plan-table-scroll { overflow-wrap: normal; }
-  .meta-content .intent-plan-table-scroll code { overflow-wrap: normal; }
-}
-/* Example checklists show their boxes without list dots, and a source block under the diagram adds no second line. */
-.meta-content:not(#metarepository-guide) ul:has(> li > label > input[type="checkbox"]) { padding-left: 0; list-style: none; }
-.meta-content:not(#metarepository-guide) li > label > input[type="checkbox"] {
-  appearance: none; display: inline-grid; place-content: center; width: 1em; height: 1em;
-  margin: 0 8px 0 0; border: 2px solid var(--course-green); border-radius: var(--course-radius-xs);
-  background: var(--course-surface); opacity: 1; vertical-align: -2px;
-}
+.meta-content .terminal-copy { position: relative; display: block; max-width: 100%; margin: var(--course-space-3) 0; padding: var(--course-space-2) var(--course-space-4) var(--course-space-4); border: 0; border-radius: var(--course-radius-sm); background: var(--course-paper-0); }
+.meta-content .terminal-copy .example-toolbar { display: flex; align-items: center; justify-content: flex-end; margin: 0 0 var(--course-space-1); }
+.meta-content .terminal-copy .copy-example { position: static; inset: auto; z-index: auto; }
+.meta-content .terminal-copy pre { margin: 0; padding: 0; border-radius: 0; background: transparent; }
+.meta-content .copy-status { display: block; min-height: var(--course-space-6); margin-block-start: var(--course-space-1); color: var(--course-ink-muted); font-size: var(--course-text-small); line-height: 1.4286; }
+.meta-content details { margin-block: var(--course-space-6); border-block: 1px solid var(--course-line); }
+.meta-content summary { min-height: 44px; padding-block: var(--course-space-3); padding-inline: var(--course-space-1); color: var(--course-ink-strong); font-size: var(--course-text-body); font-weight: 600; line-height: 1.625; cursor: pointer; }
+.meta-content summary:hover { color: var(--course-green-deep); }
+.meta-footer { margin-block-start: var(--course-space-12); padding-block-start: var(--course-space-4); border-block-start: 1px solid var(--course-line); }
+.meta-diagram { margin: var(--course-space-6) 0; padding: var(--course-space-4); border: 1px solid var(--course-line); border-radius: var(--course-radius-sm); background: var(--course-paper-1); }
+.meta-diagram:focus-visible { outline: 3px solid var(--course-blue); outline-offset: -3px; border-radius: var(--course-radius-xs); }
+.meta-diagram > img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.meta-diagram figcaption { margin-block-start: var(--course-space-3); color: var(--course-ink-muted); font-size: var(--course-text-small); line-height: 1.4286; }
+.meta-root { position: relative; padding: var(--course-space-3) var(--course-space-4); border: 0; border-block-start: 2px solid var(--course-green); border-radius: 0; background: transparent; }
+.meta-root::after { position: absolute; inset-block-end: calc(-1 * var(--course-space-4)); inset-inline-start: 50%; width: 1px; height: var(--course-space-4); background: var(--course-line-control); content: ''; }
+.meta-root h3, .meta-branch h3 { margin-block-start: 0; }
+.meta-branches { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--course-space-6); margin-block-start: 32px; }
+.meta-branches::before { position: absolute; inset-inline: calc(25% - 6px); inset-block-start: calc(-1 * var(--course-space-4)); height: 1px; background: var(--course-line-control); content: ''; }
+.meta-branch { position: relative; padding: var(--course-space-4); border: 0; border-block-start: 1px solid var(--course-line); border-radius: 0; background: transparent; }
+.meta-branch::before { content: var(--caption-branch); display: block; margin-block-end: var(--course-space-3); color: var(--course-green); font-size: var(--course-text-small); line-height: 1.4286; }
+.meta-link { padding-block: var(--course-space-3); color: var(--course-green); font-size: var(--course-text-small); line-height: 1.4286; }
+.meta-link::before { display: block; margin-block-end: var(--course-space-1); font-size: var(--course-text-h3); line-height: 1.2727; }
+.meta-repo { padding-block-start: var(--course-space-3); border-block-start: 1px solid var(--course-line); }
+.meta-content details.meta-diagram__source { border-block-start: 0; }
+.meta-content--example .intent-summary-sections { max-width: none; }
+.meta-content:not(#metarepository-guide) ul:has(> li > label > input[type='checkbox']) { padding-inline-start: 0; list-style: none; }
+.meta-content:not(#metarepository-guide) li > label > input[type='checkbox'] { appearance: none; display: inline-grid; place-content: center; width: 1em; height: 1em; margin: 0 var(--course-space-2) 0 0; border: 2px solid var(--course-green); border-radius: var(--course-radius-xs); background: var(--course-paper-1); opacity: 1; vertical-align: -2px; }
 .meta-content:not(#metarepository-guide) li > label > input:checked { background: var(--course-green); }
-.meta-content:not(#metarepository-guide) li > label > input:checked::before {
-  content: ""; width: .25em; height: .5em; border: solid var(--course-surface);
-  border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg);
-}
-@media (forced-colors: active) {
-  .meta-content:not(#metarepository-guide) li > label > input[type="checkbox"] { appearance: auto; }
-}
-.meta-diagram + details { border-top: 0; }
-/* The table of contents reads down each column, and each number sits on the line of its link. */
-.meta-toc ol { display: block; columns: 2; column-gap: 36px; }
-.meta-toc li { break-inside: avoid; padding-block: 4px; }
-.meta-toc a { padding-block: 0; vertical-align: baseline; }
-@media (max-width: 700px) { .meta-toc ol { columns: 1; } }
-/* Example pages (not the metarepository guide): the title takes the line it needs, and lists, quotes and headings keep the prose measure; tables, code and diagrams keep the full width. */
-.meta-content:not(#metarepository-guide) .meta-title>h1 { max-width: none; font-size: clamp(1.75rem, 3.2vw, 2.5rem); }
-.meta-content:not(#metarepository-guide) > :not(.meta-title, table, .intent-plan-table-scroll, pre, figure, details) { max-width: 78ch; }
+.meta-content:not(#metarepository-guide) li > label > input:checked::before { width: var(--course-space-1); height: var(--course-space-2); border: solid var(--course-paper-1); border-width: 0 2px 2px 0; content: ''; transform: translateY(-1px) rotate(45deg); }
+  @media (forced-colors: active) {.meta-content:not(#metarepository-guide) li > label > input[type='checkbox'] { appearance: auto; }
+  }
 
-@media (min-width: 1100px) {
-  .meta-content:not(#metarepository-guide) > .intent-summary-sections { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 32px; max-width: none; }
-  .intent-summary-sections :is(p, ul) { margin-block: 6px; }
-}
-.meta-content--example>.meta-note{width:fit-content;padding:4px 10px;border-left:3px solid var(--meta-accent);background:var(--meta-soft)}
-@media(min-width:761px){#metarepository-guide .terminal-copy pre{padding-inline-end:9.5rem}}
-@media(max-width:760px){#metarepository-guide .terminal-copy pre{padding-top:48px}}
-@media print{body[data-stage="metarepo"] :is(.copy-example,.hero-start){display:none}}
+  @container (width < 760px) {.meta-diagram:has(> img) { overflow-x: auto; }
+.meta-diagram > img { min-width: 725px; }
+.meta-diagram:has(> img)::before { content: var(--caption-wide-diagram); display: block; position: sticky; inset-inline-start: 0; margin-block-end: var(--course-space-3); color: var(--course-ink-muted); font-size: var(--course-text-small); line-height: 1.4286; }
+  }
+
+  @media (width >= 760px) {.meta-footer .meta-route { flex: 1 1 auto; }
+.meta-content h2 { font-size: var(--course-text-h1-s); line-height: 1.2; }
+.meta-content--example h2 { font-size: var(--course-text-h1-s); line-height: 1.2; }
+.meta-branches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--course-space-6); margin-block-start: 32px; }
+.meta-branches::before { display: block; }
+.meta-branch::before { content: '↓'; position: absolute; inset-inline-start: 50%; inset-block-start: calc(-1 * var(--course-space-6)); display: block; margin: 0; transform: translateX(-50%); color: var(--course-green); font-size: var(--course-text-h3); line-height: 1.2727; }
+  }
+
+  @media (width >= 1024px) {.page-shell > .hero { grid-template-columns: minmax(0, 1fr) 320px; column-gap: 32px; }
+.meta-content--example .intent-summary-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.meta-content--example .intent-summary-sections :is(p, ul) { margin-block: var(--course-space-2); }
+  }
+
+  @media (width < 760px) {.page-shell > .hero h1 { text-wrap: wrap; }
+.page-shell > .hero .meta-h1-word { white-space: normal; }
+.page-shell > .hero wbr { display: inline; }
+.meta-toc ol { columns: 1; }
+.meta-root::after, .meta-branches::before { display: none; }
+.meta-branch::before { position: static; display: block; margin-block-end: var(--course-space-3); transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {html { scroll-behavior: auto; }
+  }
+
+  @media print {@page { size: A4; margin: 16mm; }
+html, body { font-size: 10pt; }
+html { background: var(--course-white) !important; }
+html::before, html::after, body::before, body::after, [data-global-nav], .skip-link, .meta-tools, .meta-footer, .meta-route { display: none !important; }
+.meta-shell { margin: 0; padding: 0; border: 0; background: none; }
+.meta-content { margin-top: 0; }
+.meta-toc { margin: 0 0 24pt; padding: 12pt; break-inside: avoid; }
+.meta-content h1 { max-width: none; font-size: 23pt; }
+.meta-content h2 { margin-top: 24pt; padding-top: 12pt; font-size: 17pt; }
+.meta-content h3 { font-size: 12pt; }
+.meta-content h1, .meta-content h2, .meta-content h3 { break-after: avoid; }
+.meta-content p { orphans: 3; widows: 3; }
+.meta-content pre { padding: 12pt; overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere; break-inside: avoid; }
+.meta-diagram, .meta-branch, .meta-content tr, .meta-content blockquote { break-inside: avoid; }
+.meta-diagram { padding: 14pt; }
+.meta-content th, .meta-content td { padding: 8pt; }
+a { color: inherit; }
+body[data-stage='metarepo'] :is(.copy-example, .hero-start) { display: none; }
+  }
 }
 
 /* Exceptions of these pages to the shared frame and to later layers. */
 @layer overrides {
-a:where(.skip-link, .site-topbar *, .course-route :not(.course-route__word), .hero-start):hover { text-decoration-thickness: 2px; }
-:is(a, button, summary):where(.skip-link, .site-topbar *, .site-crumbs *, .course-route *, .hero-start, .copy-example, .check__toggle):focus-visible { border-radius: var(--course-radius-xs); }
-@media (max-width: 600px) {
-  /* A lesson with the course strip takes the height of the strip from course-motion.css. */
-  :root:not(:has(body[data-stage])) { --site-nav-reserve: max(164px, 11rem); }
-}
-.terminal-copy pre code { font-size: .9rem; }
-.meta-content :is(.reading-time, .check__toast:not(:empty)) { margin: 12px 0; }
+  :root:root body .page-shell .reading-time, :root:root body .meta-content .reading-time { margin-block-start: var(--course-space-3); color: var(--course-ink-muted); font-size: var(--course-text-small); line-height: 1.4286; }
+:root:root body .page-shell > .hero h1, :root:root body .meta-content h1 { font-size: var(--course-text-h1-xs); line-height: 1.25; letter-spacing: -0.02em; }
+:root:lang(he) body .page-shell :is(h1, h2, h3, h4), :root:lang(he) body .meta-content :is(h1, h2, h3, h4) { letter-spacing: 0; }
+
+  @media (width >= 480px) {:root:root body .page-shell > .hero h1, :root:root body .meta-content h1 { font-size: var(--course-text-h1-s); line-height: 1.2; }
+  }
+
+  @media (width >= 760px) {:root:root body .meta-content h2, :root:root body .meta-content--example h2 { font-size: var(--course-text-h1-s); line-height: 1.2; }
+  }
+
+  @media (width >= 1024px) {:root:root body .page-shell > .hero h1, :root:root body .meta-content h1 { font-size: var(--course-text-h1); line-height: 1.15; letter-spacing: -0.025em; }
+  }
 }

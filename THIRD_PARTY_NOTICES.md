@@ -2,8 +2,10 @@
 
 This repository is released under the MIT license ([LICENSE](LICENSE)). The MIT license does not cover the
 files named below. Code that arrives through npm keeps its license in `package-lock.json` and is not
-repeated here. The fonts (Inter, JetBrains Mono; SIL OFL 1.1) and the Lucide icons (ISC) in `video/` have their
-license files beside them and are not repeated here.
+repeated here. The fonts (Inter 4.001, https://github.com/rsms/inter; JetBrains Mono; SIL OFL 1.1) and the
+Lucide icons (ISC) in `video/` have their license files beside them and are not repeated here. Inter is also
+published by the site: `docs/pages/sdlc-development/fonts/inter-latin.woff2`, `inter-cyrillic.woff2` and
+`LICENSE-Inter-OFL.txt` live there and travel with the build under `fonts/`.
 
 ## hls.js 1.7.4
 

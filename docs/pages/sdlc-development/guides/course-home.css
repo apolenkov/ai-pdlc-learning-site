@@ -1,33 +1,131 @@
 @layer course-home {
-/* Course home only (guides/index.html). Loaded after guide.css. */
-/* Route backdrop of the course home: decoration above the result card, hidden from readers. */
-.hero-route { display: none; } /* shown only from 1001 px: no fractional width falls between two queries */
-.hero-route__relief { fill: none; stroke: var(--green); stroke-opacity: .07; stroke-width: 1.5; }
-.hero-route__path { fill: none; stroke: var(--green); stroke-opacity: .35; stroke-width: 3; stroke-dasharray: 2 8; stroke-linecap: round; }
-.hero-route circle { fill: var(--raised); stroke: var(--green); stroke-opacity: .55; stroke-width: 2; }
-.hero-route circle.is-start { fill: var(--green); }
-.hero-route text { fill: var(--green); fill-opacity: .85; font: 800 14px var(--body); text-anchor: middle; }
-.hero-route text.is-start { fill: var(--raised); fill-opacity: 1; }
-@media (min-width: 1001px) {
-  .route-page .hero:has(.hero-route) { background: linear-gradient(90deg, color-mix(in srgb, var(--course-surface) 96%, transparent) 45%, color-mix(in srgb, var(--green-soft) 70%, transparent)); }
-  .route-page .hero:has(.hero-route) > .proof { grid-area: 1 / 2; align-self: end; box-shadow: var(--course-shadow-card); }
-  .hero-route { display: block; grid-area: 1 / 2; align-self: start; width: 100%; height: auto; margin-top: 8px; pointer-events: none; }
+  /* Course home only (guides/index.html and guides/intent.html). */
+  .route-page {
+    color: var(--course-ink-strong);
+    font-family: var(--course-font-body);
+    font-size: var(--course-text-body);
+    line-height: 1.625;
+  }
+
+  .maturity-levels {
+    display: grid;
+    gap: 16px;
+    padding-block: 48px;
+    border-block-start: 1px solid var(--course-line);
+  }
+
+  .maturity-levels__head {
+    min-width: 0;
+  }
+
+  .maturity-levels h2 {
+    margin: 0;
+    font-size: var(--course-text-h3);
+    font-weight: 700;
+    line-height: 1.2727;
+    letter-spacing: -0.01em;
+  }
+
+  .maturity-levels__head p {
+    max-width: var(--course-measure);
+    margin: 4px 0 0;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .maturity-levels__list {
+    display: grid;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .maturity-levels__list li {
+    min-width: 0;
+    padding-block-start: 16px;
+    border-block-start: 2px solid var(--course-green);
+  }
+
+  .maturity-levels__list a {
+    display: grid;
+    gap: 4px;
+    height: 100%;
+    align-content: start;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .maturity-levels__list a:hover strong {
+    color: var(--course-green-deep);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  .maturity-levels__list small {
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    font-weight: 400;
+    line-height: 1.4286;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .maturity-levels__list strong {
+    font-size: var(--course-text-lead);
+    font-weight: 600;
+    line-height: 1.5556;
+  }
+
+  .maturity-levels__list span {
+    margin-block: 4px 8px;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-body);
+    line-height: 1.625;
+  }
+
+  .maturity-levels__list em {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+    color: var(--course-green);
+    font-size: var(--course-text-body);
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1.625;
+  }
+
+  .star-route .route-open {
+    color: var(--course-green);
+  }
+
+  @media (width >= 760px) {
+    .maturity-levels__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px 32px;
+    }
+  }
+
+  @media (width >= 1024px) {
+    .maturity-levels {
+      grid-template-columns: 184px minmax(0, 1fr);
+      column-gap: 32px;
+      padding-block: 64px;
+    }
+  }
+
+  @media (width >= 1280px) {
+    .maturity-levels {
+      grid-template-columns: 232px minmax(0, 1fr);
+      column-gap: 48px;
+    }
+  }
 }
-/* The link of an extra route keeps its colour under the pointer. */
-.star-route .route-open { color: var(--green); }
-/* Three analysis maturity levels; each leads to its course step. */
-.maturity-levels { padding: 22px 26px; border: 1px solid var(--line); border-radius: var(--course-radius-md); background: color-mix(in srgb, var(--course-surface) 96%, transparent); }
-.maturity-levels__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; }
-.maturity-levels h2 { margin: 0; font: 700 1.5rem/1.15 var(--display); }
-.maturity-levels__head p { margin: 0; color: var(--muted); font-size: .9rem; }
-.maturity-levels__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; }
-.maturity-levels__list a { display: grid; height: 100%; align-content: start; gap: 6px; padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: var(--course-radius-md); background: var(--raised); color: inherit; text-decoration: none; }
-.maturity-levels__list li:nth-child(2) a { border-left-color: var(--blue); }
-.maturity-levels__list li:nth-child(3) a { border-left-color: var(--amber); }
-.maturity-levels__list a:hover { border-color: var(--green); }
-.maturity-levels__list small { color: var(--muted); font: 800 12px var(--body); letter-spacing: .1em; text-transform: uppercase; }
-.maturity-levels__list strong { font-size: 1.05rem; }
-.maturity-levels__list span { color: var(--muted); font-size: .9rem; line-height: 1.4; }
-.maturity-levels__list em { color: var(--green); font-size: .9rem; font-style: normal; font-weight: 800; }
-@media (max-width: 760px) { .maturity-levels { padding: 18px; } .maturity-levels__list { grid-template-columns: minmax(0, 1fr); } }
+
+@layer overrides {
+  /* The course sheet is paper; the shared atmosphere contours stay on its surface. */
+  html[data-atmos]:has(body.route-page) {
+    background: var(--course-paper-1);
+  }
 }

@@ -83,6 +83,7 @@ const SHARED_FILES = [
   'analytics-deck-viewport.css',
   'analytics-process-sdd.css',
   'tokens-base.css',
+  'buttons.css',
   'site-nav-frame.css',
   'site-nav-phone.css',
   'site-nav.css',
@@ -90,11 +91,15 @@ const SHARED_FILES = [
   'atmosphere.css',
   'atmosphere-contours.svg',
   'course-motion.css',
+  'route-strip.css',
   'help-reference.css',
   'corporate-resources.css',
   'harness-levels.css',
   'stage-maturity.css',
   'harness-levels-bpmn.png',
+  'fonts/inter-latin.woff2',
+  'fonts/inter-cyrillic.woff2',
+  'fonts/LICENSE-Inter-OFL.txt',
 ] as const;
 
 const FAVICON =
@@ -125,7 +130,7 @@ const addMotion = (html: string, relativeHome: string): string =>
   !html.includes('course-motion.js')
     ? html.replace(
         '</head>',
-        `  <link rel="stylesheet" href="${relativeHome}course-motion.css">\n  <script defer src="${relativeHome}course-motion.js"></script>\n</head>`,
+        `  <link rel="stylesheet" href="${relativeHome}route-strip.css">\n  <link rel="stylesheet" href="${relativeHome}course-motion.css">\n  <script defer src="${relativeHome}course-motion.js"></script>\n</head>`,
       )
     : html;
 // Generated maps pin script hashes; permit only the two shared navigation handlers.
@@ -140,14 +145,22 @@ const allowNavigationHandlers = (html: string): string => {
       `${start}${policy.replace(/script-src-attr[^;]*;?/u, '')}; script-src-attr 'unsafe-hashes' ${hashes};${end}`,
   );
 };
+// Shared control styles travel with every page the builder places.
+const addButtonsStyle = (html: string, relativeHome: string): string => {
+  const link = `<link rel="stylesheet" href="${relativeHome}buttons.css">`;
+  return html.includes(link) ? html : html.replace('</head>', `  ${link}\n</head>`);
+};
 export const placeHtml = (html: string, relativeHome: string): string =>
   allowNavigationHandlers(
-    addMotion(
-      ensureFavicon(
-        rewriteAtmosStyles(
-          rewriteNavStyles(
-            rewriteHome(
-              withNavigationRow(resolveCourseNames(html), courseNavigationRow()),
+    addButtonsStyle(
+      addMotion(
+        ensureFavicon(
+          rewriteAtmosStyles(
+            rewriteNavStyles(
+              rewriteHome(
+                withNavigationRow(resolveCourseNames(html), courseNavigationRow()),
+                relativeHome,
+              ),
               relativeHome,
             ),
             relativeHome,
@@ -161,11 +174,10 @@ export const placeHtml = (html: string, relativeHome: string): string =>
   );
 
 /** One minified ES module with Motion's animate, inView and scroll; the budget is 50 KB. */
-export const bundleMotion = (): Promise<string> =>
-  bundleBrowserScript(ROOT, resolve(ROOT, SOURCE, 'course-motion.ts'), {
-    minify: true,
-    target: 'es2020',
-  });
+const bundlePageScript = (name: string): Promise<string> =>
+  bundleBrowserScript(ROOT, resolve(ROOT, SOURCE, name), { minify: true, target: 'es2020' });
+
+export const bundleMotion = (): Promise<string> => bundlePageScript('course-motion.ts');
 
 const missing = (path: string, error: unknown): unknown =>
   error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT'
@@ -229,7 +241,7 @@ export const planCoursePages = async (): Promise<SiteEntry[]> => {
   if (courseNavigationRow() === 'public') {
     write('index.html', addSocialPreview(placeHtml(await read(source('index.html')), './')));
     write('landing.css', await readLandingCss());
-    write('landing.js', await read(source('landing.js')));
+    write('landing.js', await bundlePageScript('landing.ts'));
     await copy(source('og-cover.png'), 'og-cover.png');
     await copy(source('og-cover-en.png'), 'og-cover-en.png');
   } else {

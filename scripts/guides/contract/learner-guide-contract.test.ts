@@ -1,5 +1,6 @@
 import '../../i18n/edition/russian.ts';
 
+import { checkTexts } from '../check-texts.ts';
 import { guideContent } from '../guide-content.ts';
 import { type LearnerGuides } from './learner-guide-contract.ts';
 import assert from 'node:assert/strict';
@@ -26,7 +27,7 @@ await test('instructional normalization preserves raw data, protected fields and
   const guide = raw['1'];
   const step = guide.steps[0]!;
   step.title = 'Два\u00a0слова <pre>сырой\u00a0код</pre> <code>ещё\u202fкод</code>';
-  guide.check = ['Проверка\u202fпрозы'];
+  guide.check = [{ id: 'normalized-prose', text: 'Проверка\u202fпрозы' }];
   step.advanced = 'Продвинутый\u00a0вариант';
   step.example = { label: 'Пример', content: 'Сырой\u00a0документ' };
   step.model = { prompt: 'Сырой\u202fзапрос', does: 'Модель помогает', check: [] };
@@ -42,7 +43,7 @@ await test('instructional normalization preserves raw data, protected fields and
     normalized['1'].steps[0]!.title,
     'Два слова <pre>сырой\u00a0код</pre> <code>ещё\u202fкод</code>',
   );
-  assert.deepEqual(normalized['1'].check, ['Проверка прозы']);
+  assert.deepEqual(checkTexts(normalized['1']), ['Проверка прозы']);
   assert.deepEqual(
     [
       normalized['1'].steps[0]!.advanced,
@@ -265,7 +266,9 @@ await test('instructional checks reject a visible or relocated OpenCode launch i
 await test('instructional checks reject terminal commands escaping the collapsed diagnostics', async () => {
   const expanded = await loadGuides();
   expanded['1'].steps[4]!.actions.push(
-    '<details><summary>Через терминал</summary>' + expanded['1'].steps[4]!.advanced + '</details>',
+    '<details><summary>Через терминал</summary>' +
+      (expanded['1'].steps[4]!.advanced ?? '') +
+      '</details>',
   );
   assert.throws(
     () => assertLearnerGuideContract(expanded),

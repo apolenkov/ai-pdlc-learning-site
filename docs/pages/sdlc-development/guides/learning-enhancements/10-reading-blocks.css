@@ -1,0 +1,156 @@
+@layer lessons.course-map-and-rhythm {
+/* Captions drawn by the style: English is the base, the other languages replace it. */
+:root {
+  --caption-wide-diagram: 'The diagram is wider than the screen — scroll it to the right';
+  --caption-wide-table: 'The table is wider than the screen — scroll it to the right';
+}
+:root:lang(ru) {
+  --caption-wide-diagram: 'Схема шире экрана — прокрутите её вправо'; --caption-wide-table: 'Таблица шире экрана — прокрутите её вправо';
+}
+:root:lang(he) {
+  --caption-wide-diagram: 'התרשים רחב מהמסך – גללו אותו שמאלה';
+  --caption-wide-table: 'הטבלה רחבה מהמסך – גללו אותה שמאלה';
+}
+
+body:not(.route-page, .calculator-page) .course-figure {
+  container-type: inline-size;
+}
+@container (width < 1024px) {
+  .course-figure__viewport:not(:has(> table)):not(.layout-shift__narrow)::before {
+    content: var(--caption-wide-diagram);
+    display: block;
+    position: sticky;
+    inset-inline-start: 0;
+    margin-block-end: var(--course-space-3);
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+}
+@container (width < 760px) {
+  .course-figure__viewport > svg {
+    max-width: none;
+  }
+  .course-figure__viewport:not(.layout-shift__narrow) > svg {
+    min-width: 1040px;
+  }
+  .course-figure__table::before {
+    content: var(--caption-wide-table);
+    display: block;
+    position: sticky;
+    inset-inline-start: 0;
+    margin-block-end: var(--course-space-3);
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+}
+
+.course-figure--delivery .course-figure__sequence {
+  display: none;
+}
+@media (width < 760px) {
+  .course-figure--delivery .course-figure__viewport,
+  .course-figure--delivery figcaption {
+    display: none !important;
+  }
+  .course-figure--delivery .course-figure__sequence {
+    display: grid;
+    gap: var(--course-space-4);
+    margin: 0;
+    padding-inline-start: var(--course-space-6);
+  }
+  .course-figure__sequence li {
+    padding-inline-start: var(--course-space-1);
+  }
+  .course-figure__sequence strong,
+  .course-figure__sequence span {
+    display: block;
+  }
+}
+
+.mode-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--course-space-2);
+  margin-block: var(--course-space-1) var(--course-space-3);
+}
+.mode-switch__label {
+  margin-inline-end: var(--course-space-1);
+  color: var(--muted);
+  font-size: var(--course-text-small);
+  line-height: 1.4286;
+}
+.mode-switch__btn {
+  min-height: 44px;
+  padding: var(--course-space-2) var(--course-space-3);
+  border: 1px solid var(--course-line-control-paper);
+  border-radius: var(--course-radius-pill);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--course-text-small);
+  font-weight: 600;
+  line-height: 1.4286;
+  cursor: pointer;
+}
+@media (width >= 760px) {
+  .mode-switch__btn {
+    min-height: 36px;
+  }
+}
+.mode-switch__btn:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+.mode-switch__btn[aria-pressed='true'] {
+  border-color: var(--green);
+  background: transparent;
+  color: var(--green);
+  font-weight: 700;
+}
+.mode-switch__btn:focus-visible {
+  outline: 3px solid var(--course-blue);
+  outline-offset: 2px;
+}
+.mode-b {
+  margin-block-start: var(--course-space-4);
+}
+.step-variant-tag {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--course-text-small);
+  font-weight: 600;
+  line-height: 1.4286;
+}
+.mode-b > h4 {
+  margin-block: 0 var(--course-space-2);
+  color: var(--ink);
+  font-size: var(--course-text-body);
+  line-height: 1.5;
+}
+.mode-b ol {
+  margin: 0;
+  padding-inline-start: var(--course-space-6);
+}
+.mode-b li {
+  margin-block-end: var(--course-space-2);
+}
+#guide-content.mode-enhanced[data-mode='a'] [data-mode-b],
+#guide-content.mode-enhanced[data-mode='b'] .step-actions--mode-a,
+#guide-content.mode-enhanced[data-mode='b'] .step-instructions--mode-a {
+  display: none;
+}
+
+/* Inline-code typography (renderer/inline-code.ts) and the two preparation paragraphs. */
+.nobr-flag {
+  white-space: nowrap;
+}
+#guide-content code.code--tight {
+  padding-inline-end: 1px;
+}
+.prep-panel > p + p {
+  margin-block-start: var(--course-space-3);
+}
+}

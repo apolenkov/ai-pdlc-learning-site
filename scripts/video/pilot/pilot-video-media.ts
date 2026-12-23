@@ -19,6 +19,7 @@ function rangeOf(header: string | undefined, size: number) {
   if (Number.isSafeInteger(start) && Number.isSafeInteger(end) && start <= end && end < size) {
     return { start, end };
   }
+  return undefined;
 }
 
 export async function media(

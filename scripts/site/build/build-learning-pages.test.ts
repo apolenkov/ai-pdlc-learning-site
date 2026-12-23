@@ -138,17 +138,13 @@ await Promise.all([
       const [, href, label] = /<a [^>]*data-global-home[^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/u.exec(
         html,
       )!;
-      assert.match(html, /data-catalog-return href="\.\.\/#sdlc"/u);
+      assert.doesNotMatch(html, /data-catalog-return|site-catalog-return/u);
+      assert.equal((html.match(/data-nav-item="map"[^>]*href="\.\.\/#sdlc"/gu) ?? []).length, 1);
       let rendered = '';
       const home = { textContent: label, getAttribute: () => href };
       const nav = {
         classList: { contains: () => false },
-        querySelector: (selector: string) =>
-          selector === '[data-global-home]'
-            ? home
-            : selector === '[data-catalog-return]'
-              ? {}
-              : null,
+        querySelector: (selector: string) => (selector === '[data-global-home]' ? home : null),
         insertAdjacentHTML: (_position: string, markup: string) => {
           rendered = markup;
         },
@@ -172,8 +168,8 @@ await Promise.all([
         expected,
         page,
       );
-      assert.match(rendered, /<li>Карта PDLC<\/li>/u);
-      assert.doesNotMatch(rendered, /<a href="\.\.\/#sdlc">Карта PDLC<\/a>/u);
+      assert.match(rendered, /<li>Карта<\/li>/u);
+      assert.doesNotMatch(rendered, /<a\b[^>]*href="\.\.\/#sdlc"/u);
       if (page === 'intent') {
         doc.title = 'Проверка названия · AI PDLC Learning';
         Reflect.apply(mountCrumbs, undefined, [doc]);
@@ -227,7 +223,7 @@ await Promise.all([
     );
     assert.match(
       howto,
-      /<button type="button" class="map-howto__reset" data-route-reset data-label="Сбросить весь прогресс самопроверки в этом браузере\?" hidden>Сбросить прогресс<\/button>/u,
+      /<button type="button" class="btn btn--link btn--s map-howto__reset" data-route-reset data-label="Сбросить весь прогресс самопроверки в этом браузере\?" hidden>Сбросить прогресс<\/button>/u,
     );
     assert.doesNotMatch(map, /course-route|data-route-background/u);
   }),
@@ -243,10 +239,12 @@ await Promise.all([
     assert.doesNotMatch(html + css, /custom ?dev|контур|grafana|site-offline/iu);
     const band = /<section [^>]*id="sdlc"[^>]*>([^]*?)<\/section>/u.exec(html)![1]!;
     assert.match(band, /PDLC \(product development life cycle\): 7 stages/u);
-    const stages = [...band.matchAll(/<li\b[^>]*>([^]*?)<\/li>/gu)].map(([, stage]) => stage!);
+    const stages = [...band.matchAll(/<li class="stage[^"]*"[^>]*>([^]*?)<\/li>/gu)].map(
+      ([, stage]) => stage!,
+    );
     assert.deepEqual(
-      stages.map((stage) => /class="route-stage__number">([^<]+)/u.exec(stage)?.[1]),
-      ['01', '02', '03', '04', '05', '06', '07', '→'],
+      stages.map((stage) => /class="stage__mark"[^>]*>([^<]+)/u.exec(stage)?.[1]),
+      ['1', '2', '3', '4', '5', '6', '7', undefined],
     );
     assert.deepEqual(
       stages.map((stage) => /<a [^>]*href="([^"]+)"/u.exec(stage)?.[1]),
@@ -261,18 +259,14 @@ await Promise.all([
         undefined,
       ],
     );
-    assert.match(
-      stages[7]!,
-      /<div class="route-stage route-stage--future">[^]*?<strong>Future<\/strong>/u,
-    );
+    assert.match(stages[7]!, /<h3>Future<\/h3>/u);
+    assert.match(band, /<li class="stage stage--future">/u);
     assert.deepEqual(
       [...html.matchAll(/<section [^>]*id="([^"]+)"/gu)].map(([, id]) => id),
       ['sdlc', 'intent', 'analysis', 'help'],
     );
     assert.deepEqual(
-      [...html.matchAll(/<a [^>]*class="catalog-card[^"]*"[^>]*href="([^"]+)"/gu)].map(
-        (match) => match[1],
-      ),
+      [...html.matchAll(/<h3 class="row__title"><a href="([^"]+)"/gu)].map((match) => match[1]),
       [
         '/ai-pdlc-learning-site/en/intent-maturity-map.html',
         '/ai-pdlc-learning-site/en/guides/index.html#maturity-levels',
@@ -297,7 +291,7 @@ await Promise.all([
   }),
 
   test('the landing hero gives audience, start and outcome in three short paragraphs per language', async () => {
-    const expected = {
+    const expected: Record<string, readonly [string, ...string[]]> = {
       ru: ['Начать обучение', 'аналитиков', 'Начните', 'согласованные требования'],
       en: ['Start learning', 'analysts', 'Start with', 'agreed requirements'],
       he: ['להתחלת הקורס', 'לאנליסטים', 'התחילו', 'דרישות מוסכמות'],
@@ -305,25 +299,40 @@ await Promise.all([
     for (const [locale, [start, ...keywords]] of Object.entries(expected)) {
       const html = await readFile(join(outputDir, locale, 'index.html'), 'utf8');
       assert.match(html, /<!-- landing-film: the film of the public landing goes here -->/u);
-      const first = html.split('<ol class="route-track"')[1]?.split('</li>')[0];
-      assert.ok(first?.includes(`>${start}</span>`), locale);
+      const poster = /<div class="poster">([\s\S]*?)<!-- landing-film/u.exec(html)?.[1] ?? '';
+      assert.ok(poster.length > 0, locale);
+      assert.match(poster, /class="btn btn--primary btn--poster"/u, locale);
+      const buttonText = withoutTags(
+        /<a[^>]*class="btn btn--primary btn--poster"[^>]*>([\s\S]*?)<\/a>/u.exec(poster)?.[1] ?? '',
+      ).trim();
+      assert.ok(buttonText.startsWith(start), `${locale}: ${buttonText}`);
+      assert.match(
+        poster,
+        /class="btn btn--primary btn--poster"[^>]*href="[^"]*guides\/p1-zachem\.html"/u,
+        locale,
+      );
+      const nav = /<nav\b[^>]*data-global-nav[\s\S]*?<\/nav>/u.exec(html)?.[0] ?? '';
+      assert.ok(nav, locale);
+      const main = html.replace(nav, '');
       for (const page of ['intent', 'index']) {
         assert.equal(
-          html.split(`guides/${page}.html"`).length,
+          nav.split(`guides/${page}.html"`).length,
           2,
-          `${locale}: one entry to ${page}`,
+          `${locale}: one menu entry to ${page}`,
+        );
+        assert.equal(
+          main.split(`guides/${page}.html"`).length,
+          2,
+          `${locale}: one main entry to ${page}`,
         );
       }
-      const hero = /<header class="catalog-hero">([\s\S]*?)<\/header>/u.exec(html)?.[1];
-      assert.ok(hero, locale);
-      assert.doesNotMatch(hero, /<a\b/u, locale);
-      const paragraphs = [...hero.matchAll(/<p class="catalog-lede">([\s\S]*?)<\/p>/gu)].map(
-        (match) => withoutTags(match[1]!).trim(),
+      const leads = [...poster.matchAll(/<p class="catalog-lede">([\s\S]*?)<\/p>/gu)].map((match) =>
+        withoutTags(match[1]!).trim(),
       );
-      assert.equal(paragraphs.length, 3, locale);
-      for (const paragraph of paragraphs)
+      assert.equal(leads.length, 3, locale);
+      for (const paragraph of leads)
         assert.ok(paragraph.length > 30 && paragraph.length <= 180, `${locale}: ${paragraph}`);
-      const plain = paragraphs.join(' ');
+      const plain = leads.join(' ');
       for (const keyword of keywords)
         assert.ok(plain.includes(keyword), `${locale}: the hero names ${keyword}`);
     }
@@ -335,10 +344,11 @@ await Promise.all([
       assert.match(html, /data-section="help"/u, page);
       assert.match(
         html,
-        /data-nav-item="help" href="\.\/#help" aria-current="location">Справка/u,
+        /data-nav-item="reference" href="\.\/#help" aria-current="location">Справка/u,
         page,
       );
-      assert.match(html, /data-catalog-return href="\.\/#sdlc"/u, page);
+      assert.doesNotMatch(html, /data-catalog-return|site-catalog-return/u, page);
+      assert.equal((html.match(/data-nav-item="map"[^>]*href="\.\/#sdlc"/gu) ?? []).length, 1);
     }
   }),
 

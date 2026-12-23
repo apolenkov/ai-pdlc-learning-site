@@ -1,18 +1,18 @@
 {
   "Change archive": "ארכיון שינויים",
   "In VS Code: choose Stage Changes only for": "ב-VS Code: בחרו Stage Changes רק עבור",
-  "In VS Code: click Publish Branch or Push to your fork. In the terminal:": "ב-VS Code: לחצו Publish Branch או Push לעותק שלכם. בטרמינל:",
+  "In VS Code: click Publish Branch or Push to your fork. In the terminal:": "ב-VS Code: לחצו Publish Branch או Push לפורק שלכם. בטרמינל:",
   "In VS Code: open the folder": "ב-VS Code: פתחו את התיקייה",
   "In VS Code: review the selected changes. In Terminal:": "ב-VS Code: בדקו את השינויים הנבחרים. בטרמינל:",
   "In VS Code: read Staged Changes. In Terminal:": "ב-VS Code: קראו את Staged Changes. בטרמינל:",
-  "The version must match the one pinned in": "הגרסה חייבת להיות זהה לזו שנעוצה ב-",
-  "Main specs": "מפרטים ראשיים",
-  "Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), npm, OpenSpec via npm exec, and VS Code with Kilo Code and an approved model are available. The preparation skill installs dependencies after the repository is copied.": "זמינים Git, Node.js 26 LTS (המינימום ל-OpenSpec: 22.20.0), npm, OpenSpec דרך npm exec ו-VS Code עם Kilo Code ומודל מאושר. הסקיל של ההכנה מתקין תלויות לאחר העתקת המאגר.",
+  "The version must match the one pinned in": "הגרסה חייבת להיות זהה לזו המקובעת ב-",
+  "Main specs": "המפרטים הראשיים",
+  "Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), npm, OpenSpec via npm exec, and VS Code with Kilo Code and an approved model are available. The preparation skill installs dependencies after the repository is copied.": "זמינים Git, Node.js 26 LTS (המינימום ל-OpenSpec: 22.20.0), npm, OpenSpec דרך npm exec ו-VS Code עם Kilo Code ומודל מאושר. מיומנות ההכנה מתקינה תלויות לאחר שכפול המאגר.",
   "Changes in progress": "שינויים פעילים",
   "Source requests": "בקשות מקור",
-  "A Kilo task drafts the change; a fresh Kilo task without draft history (or another approved model) independently checks the files before people. Acceptance requires the product owner's approval and comments from the analyst and tech lead; the architect is mandatory (the bank-system integration is a trigger). Details —": "משימת Kilo מכינה את השינוי; משימת Kilo חדשה ללא היסטוריית הטיוטה (או מודל מאושר אחר) בודקת את הקבצים באופן בלתי תלוי לפני אנשים. לקבלה נדרשים אישור בעל המוצר והערות האנליסט והמוביל הטכני; האדריכל חובה (הסימן — חיבור למערכת הבנק). פירוט —",
-  "On the old learning instance, assign one Reviewer — the product owner; they click Approve after checking the request. Add the list of required comments to the MR description: the analyst, not the MR author, checks meaning and completeness; the tech lead checks feasibility; the architect checks the bank-system integration (mandatory because of it; state this trigger). Invite them with @-mentions in an Overview comment: each responds on their own point on the current version. Four Reviewer roles are not needed; the MR author does not approve their own request. The shared rule is in": "בסביבת הלימוד הישנה הקצו Reviewer אחד — בעל המוצר; הוא לוחץ Approve לאחר בדיקת הבקשה. הוסיפו לתיאור ה-MR רשימת הערות חובה: אנליסט, לא מחבר הבקשה, — משמעות ושלמות; המוביל הטכני — ישימות; האדריכל — חיבור למערכת הבנק (חובה בגללו; ציינו את הסימן הזה). הזמינו אותם ב-@-אזכורים בתגובת Overview: כל אחד עונה על הנקודה שלו על הגרסה הנוכחית. ארבעה תפקידי Reviewer אינם נדרשים; מחבר ה-MR אינו מאשר את בקשתו. הכלל המשותף נמצא ב-",
-  "Model skills": "סקילי המודל",
+  "A Kilo task drafts the change; a fresh Kilo task without draft history (or another approved model) independently checks the files before people. Acceptance requires the product owner's approval and comments from the analyst and tech lead; the architect is mandatory (the bank-system integration is a trigger). Details —": "משימת Kilo מכינה את טיוטת השינוי; משימת Kilo חדשה ללא היסטוריית הטיוטה (או מודל מאושר אחר) בודקת את הקבצים באופן עצמאי לפני אנשים. לקבלה נדרשים אישור בעל המוצר והערות האנליסט והמוביל הטכני; הארכיטקט חובה (האינטגרציה עם מערכת הבנק היא הטריגר). פירוט —",
+  "On the old learning instance, assign one Reviewer — the product owner; they click Approve after checking the request. Add the list of required comments to the MR description: the analyst, not the MR author, checks meaning and completeness; the tech lead checks feasibility; the architect checks the bank-system integration (mandatory because of it; state this trigger). Invite them with @-mentions in an Overview comment: each responds on their own point on the current version. Four Reviewer roles are not needed; the MR author does not approve their own request. The shared rule is in": "בסביבת התרגול הישנה הקצו Reviewer אחד — בעל המוצר; הוא לוחץ Approve לאחר בדיקת הבקשה. הוסיפו לתיאור ה-MR את רשימת ההערות הנדרשות: האנליסט, שאינו מחבר הבקשה, בודק משמעות ושלמות; המוביל הטכני בודק היתכנות; הארכיטקט בודק את האינטגרציה עם מערכת הבנק (חובה בגללה; ציינו את הטריגר הזה). הזמינו אותם באזכורי @ בתגובת Overview: כל אחד עונה על הנקודה שלו על הגרסה הנוכחית. אין צורך בארבעה תפקידי Reviewer; מחבר ה-MR אינו מאשר את בקשתו. הכלל המשותף נמצא ב-",
+  "Model skills": "מיומנויות המודל",
   "Repository description": "תיאור המאגר",
-  "Rules for the model": "כללי עבודה עבור המודל"
+  "Rules for the model": "כללים למודל"
 }

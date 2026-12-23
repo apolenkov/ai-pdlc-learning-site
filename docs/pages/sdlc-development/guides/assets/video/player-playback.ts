@@ -3,12 +3,9 @@ import { lead } from './player-common.ts';
 
 export const createPlayback = (elements: PlayerElements, chapters: Chapter[]) => {
   const { section, video, buttons, disclosure } = elements;
-  const goal = section.closest<HTMLDetailsElement>('details.lesson-goal');
-  for (const fold of [goal, disclosure]) {
-    fold?.addEventListener('toggle', () => {
-      if (!fold.open && !video.paused) video.pause();
-    });
-  }
+  disclosure?.addEventListener('toggle', () => {
+    if (!disclosure.open && !video.paused) video.pause();
+  });
   let stopAt: number | null = null;
   let timer = 0;
   const current = () => {
@@ -22,7 +19,6 @@ export const createPlayback = (elements: PlayerElements, chapters: Chapter[]) =>
     const chapter = chapters[index]!;
     stopAt = untilEnd ? chapter.end : null;
     video.currentTime = lead(chapter);
-    if (goal) goal.open = true;
     if (disclosure) disclosure.open = true;
     section.scrollIntoView({
       block: 'start',

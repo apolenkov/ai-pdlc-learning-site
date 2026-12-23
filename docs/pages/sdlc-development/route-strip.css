@@ -1,0 +1,375 @@
+@layer motion {
+  /* Route strip: a 48 px row under the menu. It sticks at the top when the menu
+   scrolls away; from 1024 px the menu sticks above it. */
+  .course-route {
+    position: sticky;
+    z-index: 15;
+    inset-block-start: 0;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--course-space-4);
+    width: 100%;
+    min-height: var(--course-space-12);
+    padding-inline: max(var(--course-page-gutter), calc((100% - var(--site-shell-max)) / 2));
+    border-block-end: 1px solid var(--course-line);
+    background: var(--course-paper-1);
+    color: var(--course-ink-strong);
+    font-family: var(--course-font-body);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .course-route[hidden] {
+    display: none;
+  }
+  .course-route *,
+  .course-route *::before,
+  .course-route *::after {
+    box-sizing: border-box;
+  }
+  .course-route ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The old no-script fallback in 09-step-layout keeps higher specificity;
+   this view always sticks, scripts or not. */
+  html:has([data-global-nav]) .course-route.course-route {
+    position: sticky;
+    margin: 0;
+    max-width: none;
+    transform: none;
+  }
+
+  @media (width >= 1024px) {
+    .course-route {
+      inset-block-start: var(--course-space-16);
+    }
+    html.is-header-tall .course-route {
+      inset-block-start: 0;
+    }
+  }
+
+  .course-route__edge {
+    display: grid;
+    flex: none;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: var(--course-radius-sm);
+    color: var(--course-ink-muted);
+    text-decoration: none;
+    transition:
+      background-color 160ms ease-out,
+      color 160ms ease-out;
+  }
+  .course-route__edge svg {
+    width: 18px;
+    height: 18px;
+  }
+  .course-route__edge:hover {
+    color: var(--course-green-deep);
+    background: var(--course-green-soft);
+  }
+  .course-route__edge[aria-disabled] {
+    color: var(--course-line-control);
+    pointer-events: none;
+  }
+  @media (width >= 1024px) {
+    .course-route__edge {
+      min-width: 32px;
+      min-height: 32px;
+    }
+  }
+
+  .course-route__title {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 10px;
+    order: -1;
+    min-width: 0;
+    margin: 0;
+  }
+  .course-route__title-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    color: var(--course-ink-strong);
+    font-size: var(--course-text-small);
+    font-weight: 600;
+    line-height: 1.4286;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    scrollbar-width: none;
+  }
+  .course-route__title-text::-webkit-scrollbar {
+    display: none;
+  }
+
+  .course-route__sign,
+  .course-route__dot {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--course-line-control);
+    border-radius: var(--course-radius-pill);
+    background: var(--course-paper-1);
+    color: var(--course-ink-strong);
+    font-size: var(--course-text-note);
+    font-weight: 600;
+    line-height: 1.3846;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    transition:
+      background-color 160ms ease-out,
+      border-color 160ms ease-out,
+      color 160ms ease-out;
+  }
+
+  .course-route__sign {
+    border-color: var(--course-green);
+    background: var(--course-green);
+    color: var(--course-white);
+  }
+
+  .course-route__number,
+  .course-route__prep {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    white-space: nowrap;
+    font-variant-numeric: inherit;
+  }
+  .course-route__number:has(.course-route__suffix) {
+    padding-inline: 2px;
+  }
+  .course-route__suffix {
+    font-weight: 400;
+  }
+  .course-route__prep svg {
+    display: block;
+    width: 15px;
+    height: 15px;
+  }
+
+  .course-route [data-selfchecked] {
+    position: relative;
+  }
+  .course-route [data-selfchecked]::after {
+    content: "✓";
+    position: absolute;
+    inset-inline-end: -5px;
+    inset-block-end: -4px;
+    display: grid;
+    place-items: center;
+    width: 14px;
+    height: 14px;
+    border-radius: var(--course-radius-pill);
+    background: var(--course-green);
+    color: var(--course-white);
+    font-family: var(--course-font-body);
+    font-size: var(--course-text-note);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .course-route__step {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+  .course-route__steps {
+    display: flex;
+    align-items: center;
+    gap: var(--course-space-2);
+  }
+  .course-route__step + .course-route__step::before {
+    content: '';
+    position: absolute;
+    inset-inline-end: 100%;
+    inset-block-start: 50%;
+    width: var(--course-space-2);
+    height: 1px;
+    background: var(--course-line-control);
+  }
+  .course-route__step.is-passed > .course-route__dot {
+    border-color: var(--course-green);
+    background: var(--course-green-soft);
+    color: var(--course-green);
+  }
+  .course-route__step.is-current > .course-route__dot {
+    border-color: var(--course-green);
+    background: var(--course-green);
+    color: var(--course-white);
+  }
+  .course-route__step:not(.is-current) > .course-route__dot:hover {
+    border-color: var(--course-green);
+    background: var(--course-green-soft);
+    color: var(--course-green-deep);
+  }
+  .course-route :is(a, button):focus-visible {
+    outline: 3px solid var(--course-blue);
+    outline-offset: 2px;
+  }
+  .course-route__dot:focus-visible {
+    border-radius: var(--course-radius-pill);
+  }
+  .course-route__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .course-route__groups {
+    display: none;
+    align-items: center;
+    gap: var(--course-space-4);
+    min-width: 0;
+  }
+  .course-route__group {
+    display: flex;
+    align-items: center;
+    gap: var(--course-space-2);
+    min-width: 0;
+  }
+  .course-route__word {
+    color: var(--course-green);
+    font-size: var(--course-text-note);
+    font-weight: 600;
+    line-height: 1.3846;
+    white-space: nowrap;
+  }
+  .course-route__group--practice .course-route__word {
+    color: var(--course-blue);
+  }
+  .course-route__group--after .course-route__word {
+    color: var(--course-amber-text);
+  }
+  .course-route__group--check .course-route__word {
+    color: var(--course-green);
+  }
+  .course-route__group.is-now > .course-route__word {
+    color: var(--course-ink-strong);
+  }
+
+  .course-route__status {
+    display: none;
+    flex: 0 1 auto;
+    min-width: 0;
+    margin: 0;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-note);
+    line-height: 1.3846;
+    text-align: end;
+  }
+  .course-route__status strong {
+    display: block;
+    max-inline-size: 100%;
+    overflow: hidden;
+    color: var(--course-ink-strong);
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .course-route__completed {
+    white-space: nowrap;
+  }
+
+  .course-route__toc {
+    flex: none;
+    margin: 0;
+    border-color: transparent;
+    background: transparent;
+    color: var(--course-ink-strong);
+    white-space: nowrap;
+  }
+  .course-route__toc:hover:not(:disabled):not([aria-disabled='true']) {
+    border-color: transparent;
+    background: var(--course-green-soft);
+    color: var(--course-green-deep);
+  }
+  .course-route__toc svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+  }
+
+  @media (width < 1024px) {
+    .course-route {
+      gap: var(--course-space-1);
+    }
+    .course-route__toc {
+      min-inline-size: 44px;
+      min-block-size: 44px;
+      margin-inline-end: calc(-1 * var(--course-space-2));
+      padding: 0;
+    }
+    .course-route__toc-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  @media (width >= 1024px) {
+    .course-route__title {
+      display: none;
+    }
+    .course-route__groups {
+      display: flex;
+      flex: 1 1 auto;
+    }
+  }
+
+  @media (width >= 1024px) and (width < 1280px) {
+    .course-route__group:not(.is-now) > .course-route__word {
+      display: none;
+    }
+  }
+
+  @media (width >= 1280px) {
+    .course-route__status {
+      display: grid;
+      flex: none;
+      justify-items: end;
+      gap: 2px;
+    }
+    .course-route__toc {
+      display: none !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .course-route__edge,
+    .course-route__sign,
+    .course-route__dot {
+      transition: none;
+    }
+  }
+
+  @media print {
+    .course-route {
+      display: none;
+    }
+  }
+}

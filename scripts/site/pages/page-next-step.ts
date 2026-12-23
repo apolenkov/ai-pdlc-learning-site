@@ -218,7 +218,7 @@ export const planNextSteps = (): NextStepPlan => {
 const keepArrow = (label: string): string => label.replace(/ (?=[←→]$)/u, '\u00a0');
 
 const pageNavigation = (page: string, next: NextStepLink, labels: NavigationLabels): string =>
-  `<nav class="footer-nav" aria-label="${escapeHtml(labels.aria)}"><a href="${escapeHtml(relativeHref(page, 'guides/index.html'))}">${escapeHtml(labels.back)}</a><a id="next-stage" href="${escapeHtml(next.href)}">${escapeHtml(keepArrow(nextStepLabel(next, labels)))}</a></nav>`;
+  `<nav class="footer-nav" aria-label="${escapeHtml(labels.aria)}"><a class="btn btn--link" href="${escapeHtml(relativeHref(page, 'guides/index.html'))}">${escapeHtml(labels.back)}</a><a class="btn btn--secondary" id="next-stage" href="${escapeHtml(next.href)}">${escapeHtml(keepArrow(nextStepLabel(next, labels)))}</a></nav>`;
 
 const RETURN_FOOTER = /\s*<footer class="meta-footer">([\s\S]*?)<\/footer>/u;
 

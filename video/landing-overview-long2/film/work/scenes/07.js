@@ -1,4 +1,5 @@
 const g1 = el("e7-g");
+const PANEL = "#171a21";
 L.head("Среда и контуры <span>· 4 материала</span>");
 // карточки раздела главной #environment: названия и строки — со страницы (catalog.html)
 const cards = [
@@ -13,7 +14,7 @@ const cards = [
 // появление по списку в первой фразе
 [t("шкалы"), t("контуры,"), t("логи"), t("обоснование")].forEach((w, i) => show(cards[i], w - 0.1, 14));
 // пояснения по строкам карточек
-const on = (c, at, off) => { tl.to(c, { borderColor: F.C.ok, backgroundColor: "rgba(60,207,145,.10)", duration: 0.3 }, at); if (off != null) tl.to(c, { borderColor: F.C.line, backgroundColor: "#171a21", duration: 0.35 }, off); };
+const on = (c, at, off) => { tl.to(c, { borderColor: F.C.ok, backgroundColor: "rgba(60,207,145,.10)", duration: 0.3 }, at); if (off != null) tl.to(c, { borderColor: F.C.line, backgroundColor: PANEL, duration: 0.35 }, off); };
 on(cards[0], t("Шкалы зрелости"), t("контуры показывают") - 0.1);
 on(cards[1], t("контуры показывают"), t("Логи и обоснование") - 0.2);
 // последняя фраза: две карточки открываются по коду доступа

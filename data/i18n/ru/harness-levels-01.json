@@ -5,8 +5,6 @@
   "Main PDLC navigation": "Основная навигация PDLC",
   "PDLC Map": "Карта PDLC",
   "Reference": "Справка",
-  "More": "Ещё",
-  "Back to the PDLC map": "К карте PDLC",
   "Roadmap · from the basics to Dark Factory": "Направление · от базы к Dark Factory",
   "Harness levels and Dark Factory": "Ступени harness и Dark Factory",
   "A harness is the working environment around an AI agent: tools, rules, automated checks, and a log. First, a person completes the local harness, then local orchestration. Only then does it make sense to consider Dark Factory.": "Harness — агентская среда: то, что окружает ИИ-агента в работе, — инструменты, правила, автоматические проверки и журнал. Сначала человек проходит локальный harness сам, потом оркестрацию, и только затем разговор о Dark Factory становится осмысленным.",

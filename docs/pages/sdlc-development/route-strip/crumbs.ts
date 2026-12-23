@@ -1,7 +1,7 @@
 // The third navigation level: one line "home → section → page" in the
 // document flow under the fixed menu and course strip.
 import { GROUP_WORDS, routeLabel, type RouteStep } from './model.ts';
-import { STEPS, STEPS_INTENT } from './strip.ts';
+import { STEPS, STEPS_INTENT } from './steps.ts';
 
 const esc = (text: string): string =>
   text
@@ -45,13 +45,13 @@ export const crumbItems = (input: CrumbInput): Crumb[] => {
   return items;
 };
 
-export const renderCrumbs = (items: Crumb[], linkedHome = true): string => {
+export const renderCrumbs = (items: Crumb[]): string => {
   const last = items.length - 1;
   return `<nav class="site-crumbs" aria-label="Breadcrumbs"><ol>${items
     .map((item, index) =>
       index === last
         ? `<li aria-current="page">${esc(item.label)}</li>`
-        : index === 0 && !linkedHome
+        : index === 0
           ? `<li>${esc(item.label)}</li>`
           : `<li><a href="${esc(item.href ?? '')}">${esc(item.label)}</a></li>`,
     )
@@ -84,14 +84,18 @@ const placeOfStep = ({
 };
 
 /** The crumb line of a lesson page; the build puts it into the HTML. */
-export const renderLessonCrumbs = (place: LessonPlace, home: Crumb, linkedHome: boolean): string =>
-  renderCrumbs(crumbItems({ home, ...placeOfStep(place) }), linkedHome);
+export const renderLessonCrumbs = (place: LessonPlace, home: Crumb): string =>
+  renderCrumbs(crumbItems({ home, ...placeOfStep(place) }));
+
+const currentMenuItem = (nav: HTMLElement): HTMLAnchorElement | null => {
+  const item = nav.querySelector<HTMLAnchorElement>('[data-nav-item][aria-current]');
+  const mark = item?.getAttribute('aria-current');
+  return mark === 'page' || mark === 'location' ? item : null;
+};
 
 /** What the page tells the crumb line: its menu home, route step, map and section. */
 const pageCrumbInput = (doc: Document, nav: HTMLElement, home: HTMLAnchorElement): CrumbInput => {
-  const section = nav.querySelector<HTMLAnchorElement>(
-    `[data-nav-item="${doc.documentElement.dataset['section'] ?? ''}"]`,
-  );
+  const section = currentMenuItem(nav);
   const course = doc.body.dataset['course'];
   return {
     home: {
@@ -116,14 +120,22 @@ export const mountCrumbs = (doc: Document): void => {
   const nav = doc.querySelector<HTMLElement>('[data-global-nav]');
   if (!nav || nav.classList.contains('deck-topbar') || nav.classList.contains('site-topbar--root'))
     return;
-  // A lesson already carries its crumb line (renderLessonCrumbs).
-  if (nav.nextElementSibling?.classList.contains('site-crumbs')) return;
+  // A lesson already carries its crumb line after the route strip (renderLessonCrumbs).
+  const next = nav.nextElementSibling;
+  if (
+    next?.classList.contains('site-crumbs') ||
+    (next?.classList.contains('course-route') &&
+      next.nextElementSibling?.classList.contains('site-crumbs'))
+  )
+    return;
   const home = nav.querySelector<HTMLAnchorElement>('[data-global-home]');
   if (!home) return;
   const items = crumbItems(pageCrumbInput(doc, nav, home));
-  const host = doc.querySelector<HTMLElement>('.shell, .page-shell, .reference-shell, main');
+  const host = doc.querySelector<HTMLElement>(
+    '.shell, .page-shell, .reference-shell, .stage-maturity, main',
+  );
   if (!host) return;
-  const crumbs = renderCrumbs(items, !nav.querySelector('[data-catalog-return]'));
+  const crumbs = renderCrumbs(items);
   if (host.contains(nav)) nav.insertAdjacentHTML('afterend', crumbs);
   else host.insertAdjacentHTML('afterbegin', crumbs);
 };

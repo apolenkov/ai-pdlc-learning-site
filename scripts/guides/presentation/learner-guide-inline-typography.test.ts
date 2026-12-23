@@ -14,7 +14,7 @@ import {
 import { renderLesson } from '../../../docs/pages/sdlc-development/guides/renderer/lesson.ts';
 import { guideContent } from '../guide-content.ts';
 import { GUIDE_IDS, renderGuide } from '../learner-guide-test-support.ts';
-import { mediaBlock, rule } from '../../lib/css-test-support.ts';
+import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
 
 const lines = (count: number): string => countOf(count, '# строка|# строки|# строк');
 
@@ -103,36 +103,43 @@ await test('a lesson keeps its flags whole and its chips tight before punctuatio
 });
 
 const ENHANCEMENTS =
-  'docs/pages/sdlc-development/guides/learning-enhancements/08-course-map-and-rhythm.css';
+  'docs/pages/sdlc-development/guides/learning-enhancements/10-reading-blocks.css';
 
-await test('the scheme hint scrolls with each scrolling viewport on phones and tablets', async () => {
-  const css = await readFile(ENHANCEMENTS, 'utf8');
-  const narrow = rule(
-    mediaBlock(css, /^\(max-width:\s*1040px\)$/u),
-    /\.course-figure__viewport[^{]*::before/u,
-  );
-  assert.match(narrow.body, /content:\s*var\(--caption-wide-diagram\)/u);
-  assert.match(narrow.body, /position:\s*sticky/u);
-  assert.match(
-    narrow.selector,
-    /:not\(:has\(> table\)\)/u,
-    'a viewport around a table gets no scheme label: the table carries its own',
-  );
-  assert.match(
-    narrow.selector,
-    /\.layout-shift__narrow/u,
-    'the narrow-layout scheme fits the phone, so it is never called wider than the screen',
-  );
-  assert.equal(
-    (css.match(/\.course-figure__viewport[^{]*::before/gu) ?? []).length,
-    1,
-    'one scheme-hint range covers phones and tablets: the column is narrower than the scheme',
-  );
-  assert.doesNotMatch(
-    css,
-    /\.course-figure:has\(\.course-figure__viewport\)::before/u,
-    'the figure-level hint falls into the tail of a stepper grid',
-  );
+await test('the scheme and table hints are measured inside narrow scrolling figures', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'lesson-hints-');
+  await page.setViewport({ width: 390, height: 844 });
+  await page.goto(`${origin}/ru/guides/s1-git.html`, { waitUntil: 'load' });
+  const diagram = await page.evaluate(() => {
+    const viewport = [...document.querySelectorAll('.course-figure__viewport')].find(
+      (node) => node.querySelector('svg') !== null,
+    );
+    if (!viewport) throw new Error('a diagram viewport is missing');
+    const before = getComputedStyle(viewport, '::before');
+    return { content: before.content, position: before.position };
+  });
+  assert.match(diagram.content, /Схема шире экрана/u);
+  assert.equal(diagram.position, 'sticky');
+
+  await page.goto(`${origin}/ru/guides/p1-zachem.html`, { waitUntil: 'load' });
+  const table = await page.evaluate(() => {
+    const element = document.querySelector('.course-figure__table');
+    if (!element) throw new Error('a wide table is missing');
+    const before = getComputedStyle(element, '::before');
+    return { content: before.content, position: before.position };
+  });
+  assert.match(table.content, /Таблица шире экрана/u);
+  assert.equal(table.position, 'sticky');
+
+  await page.setViewport({ width: 1440, height: 900 });
+  await page.goto(`${origin}/ru/guides/s1-git.html`, { waitUntil: 'load' });
+  const wide = await page.evaluate(() => {
+    const viewport = [...document.querySelectorAll('.course-figure__viewport')].find(
+      (node) => node.querySelector('svg') !== null,
+    );
+    if (!viewport) throw new Error('a diagram viewport is missing');
+    return getComputedStyle(viewport, '::before').content;
+  });
+  assert.equal(wide, 'none', 'the wide reading column needs no scroll hint');
 });
 
 await test('a caption drawn by the style is in the language of the page', async () => {
@@ -143,33 +150,19 @@ await test('a caption drawn by the style is in the language of the page', async 
     ':root:lang(he)': ['התרשים רחב מהמסך', 'הטבלה רחבה מהמסך'],
   };
   for (const [selector, [diagram, table]] of Object.entries(captions)) {
-    const line = css.split('\n').find((item) => item.startsWith(`${selector} { --caption`)) ?? '';
-    assert.ok(line.includes(`--caption-wide-diagram: "${diagram}`), selector);
-    assert.ok(line.includes(`--caption-wide-table: "${table}`), selector);
+    const at = css.indexOf(`${selector} {`);
+    assert.ok(at >= 0, selector);
+    const block = css.slice(at, css.indexOf('}', at));
+    assert.ok(block.includes(`--caption-wide-diagram: '${diagram}`), selector);
+    assert.ok(block.includes(`--caption-wide-table: '${table}`), selector);
   }
-});
-
-await test('a wide table gets its own hint on the scrolling table, not on the viewport', async () => {
-  const css = await readFile(ENHANCEMENTS, 'utf8');
-  const table = rule(
-    mediaBlock(css, /max-width:\s*554px/u),
-    /\.course-figure__table[^{]*::before/u,
-  );
-  assert.match(table.body, /content:\s*var\(--caption-wide-table\)/u);
-  assert.match(table.body, /position:\s*sticky/u);
-  assert.doesNotMatch(table.selector, /viewport/u, 'the hint lives on the scrolling table itself');
-  assert.equal(
-    (css.match(/\.course-figure__table[^{]*::before/gu) ?? []).length,
-    1,
-    'one table-hint rule: a table never shows two labels',
-  );
 });
 
 await test('the inline-code and preparation rules ship with the stylesheet', async () => {
   const css = await readFile(ENHANCEMENTS, 'utf8');
   assert.match(css, /\.nobr-flag\s*\{\s*white-space:\s*nowrap/u);
-  assert.match(css, /code\.code--tight\s*\{\s*padding-right:/u);
-  assert.match(css, /\.prep-panel > p \+ p\s*\{\s*margin-top:/u);
+  assert.match(css, /#guide-content code\.code--tight\s*\{\s*padding-inline-end:/u);
+  assert.match(css, /\.prep-panel > p \+ p\s*\{\s*margin-block-start:/u);
 });
 
 await test('the long-example label keeps its number and noun together', async () => {
@@ -179,16 +172,21 @@ await test('the long-example label keeps its number and noun together', async ()
   assert.match(source, /· \$\{countOf\(lines\.length, '#(?:\\u00a0|\u00a0)/u);
 });
 
-await test('a wrapped step-toc link keeps its number on the first line', async () => {
-  const css = await readFile(
-    'docs/pages/sdlc-development/guides/learning-enhancements/05-route-navigation-and-gitlab-panels.css',
-    'utf8',
-  );
-  assert.match(
-    css,
-    /\.step-toc a\{display:block;/u,
-    'an inline-block link puts the marker on its last line',
-  );
+await test('the contents link stays a full block row that can wrap its title', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'lesson-toc-link-');
+  await page.setViewport({ width: 390, height: 844 });
+  await page.goto(`${origin}/ru/guides/s1-git.html`, { waitUntil: 'load' });
+  const link = await page.evaluate(() => {
+    const toc = document.getElementById('step-toc');
+    if (!toc) throw new Error('the contents are missing');
+    toc.showPopover();
+    const first = toc.querySelector('a');
+    if (!first) throw new Error('the first contents link is missing');
+    const style = getComputedStyle(first);
+    return { display: style.display, whiteSpace: style.whiteSpace };
+  });
+  assert.equal(link.display, 'block');
+  assert.notEqual(link.whiteSpace, 'nowrap');
 });
 
 await test('a flag is wrapped in text and code but never inside an svg, a script or an attribute', () => {

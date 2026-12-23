@@ -48,7 +48,7 @@ const compositionLiterals = (html: string): readonly { text: string; line: numbe
         j += 2;
         continue;
       }
-      buf += html[j];
+      buf += html[j] ?? '';
       j += 1;
     }
     out.push({ text: buf, line: lineAt(html, i) });

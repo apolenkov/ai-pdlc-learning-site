@@ -50,32 +50,6 @@ const NAME_EXCEPTIONS: readonly Exception[] = [
     ],
   },
   {
-    reason:
-      'The second menu mode (COURSE_NAV) is still called by this name; it goes when the mode is renamed.',
-    files: [
-      'README.md',
-      'scripts/site/build/build-learning-output-safety.test.ts',
-      'scripts/site/build/pages-route-manifest.ts',
-      'scripts/site/navigation/course-names-contract.test.ts',
-      'scripts/site/navigation/site-navigation-contract.test.ts',
-      'scripts/site/navigation/site-navigation-contract.ts',
-      'scripts/site/pages/analytics-deck-language-switch.test.ts',
-      'scripts/site/pages/course-maturity-routes.test.ts',
-      'scripts/site/pages/stage-maturity-pages.ts',
-      'scripts/video/player/landing-video.test.ts',
-      'scripts/video/release/fetch-guide-video-release.test.ts',
-      'scripts/video/release/guide-video-fetch.test.ts',
-    ],
-  },
-  {
-    reason: 'Browser storage keys: a new name needs a transfer of the marks learners already have.',
-    files: [
-      'docs/pages/sdlc-development/route-strip/progress.ts',
-      'docs/pages/sdlc-development/route-strip/reading-time.ts',
-      'scripts/site/navigation/route-strip-progress.test.ts',
-    ],
-  },
-  {
     reason: 'Sources of a film that is being updated.',
     files: [
       'video/_shared/terms/block-map.json',

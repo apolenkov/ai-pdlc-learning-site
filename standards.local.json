@@ -1,4 +1,36 @@
 {
-  "eslint": "From the shared preset only testSyntaxRules and three test rules (sonarjs/no-duplicate-test-title, sonarjs/assertions-in-tests, sonarjs/no-trivial-assertions) apply; adoption of the remaining shared rules is deferred, not rejected. Measurement on base 96a1aaba with the full preset connected (standardEslintConfig over the local config, project tsconfig.eslint.json): `npm run lint` reported 22,950 errors in 984 files, no parse errors; largest groups: no-magic-numbers 7,919, restrict-template-expressions 4,761. Adoption is a separate task. Local ESLint rules remain active.",
-  "scripts.spell": "A first cspell run (10.7.0, shared standards/cspell.json, scope: .lefthook, scripts, standards copies and root configs) reports 893 unknown words across 149 distinct terms in existing code: ffmpeg filter names (loudnorm, aresample), Hebrew test fixtures (the shared config ignores Cyrillic only), and tool names (gsap, deepgram, ffprobe). A project word list needs the owner's review of this vocabulary, so the mandatory spell script and its hook calls stay out until that list exists."
+  "profile": "site",
+  "tsconfigFiles": ["tsconfig.eslint.json", "tsconfig.browser.json", "tsconfig.pages.json"],
+  "eslint": {
+    "@typescript-eslint/no-floating-promises:.dependency-cruiser.ts": "Stricter than the standard: void does not silence a promise and a node:test call is awaited too.",
+    "@typescript-eslint/no-floating-promises:.lefthook/**": "Stricter than the standard: void does not silence a promise and a node:test call is awaited too.",
+    "@typescript-eslint/no-floating-promises:commitlint.config.ts": "Stricter than the standard: void does not silence a promise and a node:test call is awaited too.",
+    "@typescript-eslint/no-floating-promises:docs/**": "Stricter than the standard: void does not silence a promise and a node:test call is awaited too.",
+    "@typescript-eslint/no-floating-promises:eslint.config.ts": "Stricter than the standard: void does not silence a promise and a node:test call is awaited too.",
+    "@typescript-eslint/no-floating-promises:knip.config.ts": "Stricter than the standard: void does not silence a promise and a node:test call is awaited too.",
+    "@typescript-eslint/no-floating-promises:scripts/**": "Stricter than the standard: void does not silence a promise and a node:test call is awaited too.",
+    "@typescript-eslint/no-floating-promises:video/**": "Stricter than the standard: void does not silence a promise and a node:test call is awaited too.",
+    "@typescript-eslint/no-magic-numbers:video/**": "Film storyboards state seconds and screen coordinates as literals; literalIgnorePaths in eslint.config.ts exempts video/.",
+    "ignores:stages/**": "Published stage snapshots keep their own repository configuration and checks.",
+    "ignores:video/_shared/assets/**": "Copied third-party gsap.min.js library files (**/gsap.min.js) are not our code.",
+    "no-restricted-syntax:commitlint.config.ts": "Commitlint reads its configuration from the default export.",
+    "no-restricted-syntax:knip.config.ts": "Knip reads its configuration from the default export.",
+    "no-restricted-syntax:scripts/gates/test-run-reporter.ts": "node:test loads the custom reporter from its default export.",
+    "no-restricted-syntax:video/block-*/pilot-en/prepare.ts": "The shared pilot loader reads each film scene handler from its default export.",
+    "no-restricted-syntax:video/landing-route/pilot-en/prepare.ts": "The shared pilot loader reads the film scene handler from its default export.",
+    "project-structure/folder-structure:stages/**": "Published stage snapshots are not part of the site folder layout.",
+    "project-structure/folder-structure:stages/**/.*": "Published stage snapshots keep their own hidden settings files.",
+    "project-structure/folder-structure:stages/**/.*/**": "Published stage snapshots keep their own hidden folders and checks.",
+    "project-structure/folder-structure:stages/*/.agents/skills/.*": "Published stage snapshots keep their own agent skill markers.",
+    "project-structure/folder-structure:stages/*/.github/scripts/.*": "Published stage snapshots keep their own hidden GitHub check settings.",
+    "sonarjs/no-duplicate-string:video/**": "Film storyboard scene scripts repeat on-screen phrases as literals; literalIgnorePaths in eslint.config.ts exempts video/."
+  },
+  "tsconfig": {
+    "skipLibCheck": "framer-motion declarations reference HTMLWebViewElement, absent from the DOM library (TS2552), and eslint-plugin-project-structure types import a path its dependency does not export."
+  },
+  "layers": {
+    "code-without-tests": "One existing import from a test support module into shared test fixtures under a *.test folder; the exception names that import (1 dependency).",
+    "lib-lowest": "Four existing imports from two scripts/lib helpers into edition and site build modules; moving them would touch 18 test imports; the exception names those four imports (4 dependencies).",
+    "no-circular": "Stricter than the standard: a cycle through type-only imports fails too."
+  }
 }

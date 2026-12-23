@@ -45,7 +45,7 @@
     Object.defineProperty(window, "Kit", {
       configurable: true,
       get: () => undefined,
-      set: (K) => Object.defineProperty(window, "Kit", { value: reg(K), writable: true, configurable: true }),
+      set(K) { Object.defineProperty(window, "Kit", { value: reg(K), writable: true, configurable: true }); },
     });
   }
 })();

@@ -82,8 +82,8 @@ if (plan.format !== 1) fail('vo-tail-plan.json: неизвестный format');
 if (TITLE !== plan.titleDurationSeconds) fail('vo-tail-plan.json: titleDurationSeconds != 2');
 if (
   !plan.clock ||
-  !(plan.clock.indexDurationRoundingSeconds > 0) ||
-  !(plan.clock.oneDecodedSampleSeconds > 0)
+  plan.clock.indexDurationRoundingSeconds <= 0 ||
+  plan.clock.oneDecodedSampleSeconds <= 0
 )
   fail('vo-tail-plan.json: clock guard отсутствует');
 // Required static facts must never pass comparisons as undefined, NaN or numeric strings.

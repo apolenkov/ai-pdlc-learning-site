@@ -110,7 +110,7 @@ try {
       menu: '.site-topbar',
       route: '.course-route',
       home: '.site-topbar .site-home',
-      back: '.site-topbar .site-catalog-return',
+      back: '.site-topbar [data-nav-item="map"]',
       first: '.course-route__group--prep .course-route__step:first-child .course-route__dot',
       current: '.course-route__step.is-current .course-route__dot',
       ahead: '.course-route__group--practice .course-route__step.is-ahead',

@@ -4,6 +4,9 @@
 *.pdf binary
 *.zip binary
 
+# written by `eslint --suppress-all` and `eslint --prune-suppressions`; not edited by hand
+eslint-suppressions.json linguist-generated=true
+
 # Built by npm run help:build from scripts/help-reference/.
 docs/pages/sdlc-development/roles.html linguist-generated=true
 docs/pages/sdlc-development/glossary.html linguist-generated=true

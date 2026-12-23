@@ -78,59 +78,88 @@ const manifests = {
   'video/block-dark-factory/video-manifest.json': { duration: 3599.6 },
 };
 
-const MAP_HEAD =
-  `${MAP_START}\n<section class="course-map" id="course-map" aria-labelledby="course-map-title"><h2 id="course-map-title">Карта курса</h2>` +
-  '<p class="course-map__lead">Подготовка: 4 гайда и дополнение о фабрике. Шаги 1–7, ветви 6а/6б.</p>';
+const MAP_HEAD = `${MAP_START}\n<section class="course-map" id="course-map" aria-labelledby="course-map-title"><div class="course-map__intro"><span aria-hidden="true"></span><div><h2 id="course-map-title">Карта курса</h2><p class="course-map__lead">Подготовка: 4 гайда и дополнение о фабрике. Шаги 1–7, ветви 6а/6б.</p></div></div>`;
 
-const step = (
-  modifier: string,
-  code: string,
-  number: string,
-  id: string,
-  title: string,
-  facts: string,
-) =>
-  `<li class="course-map__step${modifier}" id="map-${code}" data-route-id="${id}">${number ? `<span class="course-map__no">${number}</span>` : ''}<div class="course-map__body">${title}<ul class="course-map__facts">${facts}</ul></div></li>`;
+const MARK_LIGHTBULB =
+  '<span class="course-map__mark" aria-hidden="true"><svg class="course-map__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18h6m-5 4h4m-5-8a6 6 0 1 1 6 0c-1 1-1 2-1 4h-4c0-2 0-3-1-4Z"/></svg></span>';
+const MARK_PLUS =
+  '<span class="course-map__mark" aria-hidden="true"><svg class="course-map__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span>';
+const PASSED =
+  '<span class="course-map__passed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span class="course-map__sr">Пройден</span></span>';
+
+type FixtureStep = Readonly<{
+  modifier: string;
+  code: string;
+  number: string;
+  id: string;
+  marker: string;
+  body: string;
+  meta: string;
+}>;
+
+const step = (item: FixtureStep): string =>
+  `<li class="course-map__step${item.modifier}" id="map-${item.code}" data-route-id="${item.id}">${item.marker}<div class="course-map__body">${item.body}</div><div class="course-map__meta">${item.meta}</div>${PASSED}</li>`;
+
+const numberMark = (number: string): string =>
+  `<span class="course-map__mark" aria-hidden="true"><span class="course-map__no">${number}</span></span>`;
 
 const MAP_PREP =
   '<div class="course-map__group"><h3>Подготовка</h3><ol class="course-map__list" role="list">' +
-  step(
-    '',
-    'П1',
-    '',
-    '0',
-    '<h4><a href="g0.html">T0</a></h4>',
-    '<li data-film="guides/g0.html" hidden><span>Ролик</span><a href="g0.html#lesson-video">3:07</a></li><li><span>Что получите</span>G0</li><li><b>Нужно</b> N0 · <b>Для кого</b> aud0</li>',
-  ) +
-  step(
-    ' course-map__step--extra',
-    'П1+',
-    '',
-    '0',
-    '<p class="course-map__kind">Дополнение</p><h4><a href="extra.html#dark">Extra &lt;T&gt;</a></h4>',
-    '<li data-film="guides/extra.html#dark" hidden><span>Ролик</span><a href="extra.html#lesson-video-dark">60:00</a></li><li><span>Что получите</span>EG</li><li><span>Продолжение гайда</span>Подготовка\u00a0· S0</li><li><b>Для кого</b> auddark</li>',
-  ) +
+  step({
+    modifier: '',
+    code: 'П1',
+    number: '',
+    id: '0',
+    marker: MARK_LIGHTBULB,
+    body:
+      '<h4><a href="g0.html">T0</a></h4><p class="course-map__gain">G0</p>' +
+      '<p class="course-map__who"><span class="course-map__audience"><b>Для кого</b> aud0</span></p>',
+    meta:
+      '<ul class="course-map__films"><li data-film="guides/g0.html" hidden><span>Ролик</span><a href="g0.html#lesson-video">3:07</a></li></ul>' +
+      '<p class="course-map__needs"><b>Нужно</b> N0</p>',
+  }) +
+  step({
+    modifier: ' course-map__step--extra',
+    code: 'П1+',
+    number: '',
+    id: '0',
+    marker: MARK_PLUS,
+    body:
+      '<p class="course-map__kind">Дополнение</p><h4><a href="extra.html#dark">Extra &lt;T&gt;</a></h4>' +
+      '<p class="course-map__gain">EG</p><p class="course-map__who"><span class="course-map__before"><span>Продолжение гайда</span> Подготовка\u00a0· S0</span><span class="course-map__audience"><b>Для кого</b> auddark</span></p>',
+    meta: '<ul class="course-map__films"><li data-film="guides/extra.html#dark" hidden><span>Ролик</span><a href="extra.html#lesson-video-dark">60:00</a></li></ul>',
+  }) +
   '</ol></div>';
 
 const MAP_PRACTICE =
   '<div class="course-map__group"><h3>Практика &amp; тесты</h3><ol class="course-map__list" role="list">' +
-  step(
-    '',
-    'С1',
-    '1',
-    '1',
-    '<h4><a href="g1.html">T1</a></h4>',
-    '<li data-film="guides/g1.html" hidden><span>Ролик</span><a href="g1.html#lesson-video">1:05</a></li><li><span>Что получите</span>G1</li><li><span>Перед этим</span>Подготовка\u00a0· S0</li><li><b>Нужно</b> N1 · <b>Для кого</b> aud1</li>',
-  ) +
+  step({
+    modifier: '',
+    code: 'С1',
+    number: '1',
+    id: '1',
+    marker: numberMark('1'),
+    body:
+      '<h4><a href="g1.html">T1</a></h4><p class="course-map__gain">G1</p>' +
+      '<p class="course-map__who"><span class="course-map__before"><span>Перед этим</span> Подготовка\u00a0· S0</span><span class="course-map__audience"><b>Для кого</b> aud1</span></p>',
+    meta:
+      '<ul class="course-map__films"><li data-film="guides/g1.html" hidden><span>Ролик</span><a href="g1.html#lesson-video">1:05</a></li></ul>' +
+      '<p class="course-map__needs"><b>Нужно</b> N1</p>',
+  }) +
   '<li class="course-map__branches"><p class="course-map__branch-note">Ветви шага 2 после шага 1: выберите вход по ситуации: «новый продукт», «действующий продукт» или оба.</p><ol class="course-map__list course-map__list--branches" role="list">' +
-  step(
-    ' course-map__step--branch',
-    'С1а',
-    '2а',
-    '4-new',
-    '<h4><a href="g4n.html">T4n</a></h4>',
-    '<li data-film="guides/g4n.html" hidden><span>Ролик</span><a href="g4n.html#lesson-video">1:02</a></li><li><span>Что получите</span>G4n</li><li><span>Перед этим</span>1\u00a0· S1</li><li><b>Нужно</b> N4n · <b>Для кого</b> aud4n</li>',
-  ) +
+  step({
+    modifier: ' course-map__step--branch',
+    code: 'С1а',
+    number: '2а',
+    id: '4-new',
+    marker: numberMark('2а'),
+    body:
+      '<h4><a href="g4n.html">T4n</a></h4><p class="course-map__gain">G4n</p>' +
+      '<p class="course-map__who"><span class="course-map__before"><span>Перед этим</span> 1\u00a0· S1</span><span class="course-map__audience"><b>Для кого</b> aud4n</span></p>',
+    meta:
+      '<ul class="course-map__films"><li data-film="guides/g4n.html" hidden><span>Ролик</span><a href="g4n.html#lesson-video">1:02</a></li></ul>' +
+      '<p class="course-map__needs"><b>Нужно</b> N4n</p>',
+  }) +
   '</ol></li></ol></div>';
 
 const expectedFilmDirs: Record<string, string> = {

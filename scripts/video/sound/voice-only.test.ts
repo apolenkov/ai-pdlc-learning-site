@@ -229,6 +229,21 @@ await test('loudnorm: один полный JSON, строгие десятич�
   assert.equal(p6({ output_i: '-17.2', output_tp: '-1.0' }, -2.4, -16.2).reasons.length, 2);
 });
 
+await test('p6: N/A, отсутствующий output_tp и нечисловой true peak — отказ, а не проход', () => {
+  for (const o of [
+    { output_i: 'N/A', output_tp: '-2.50' },
+    { output_i: '-16.31', output_tp: 'N/A' },
+    { output_i: '-16.31' },
+  ]) {
+    const verdict = p6(o, -2.4, -16.2);
+    assert.equal(verdict.pass, false, JSON.stringify(o));
+    assert.ok(verdict.reasons.length > 0, JSON.stringify(o));
+  }
+  const nonFinitePeak = p6({ output_i: '-16.31', output_tp: '-2.50' }, Number.NaN, -16.2);
+  assert.equal(nonFinitePeak.pass, false);
+  assert.ok(nonFinitePeak.reasons.length > 0);
+});
+
 await test('--audio-encoder: по умолчанию aac; aac_at принимается; прочее отклоняется', () => {
   const c = parseConfig(loadFixture().config, 'pin', '/cfg');
   assert.equal(buildOptions(c, 'pin', {}).encoder, 'aac');

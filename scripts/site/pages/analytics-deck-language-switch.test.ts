@@ -98,8 +98,8 @@ await test('analytics deck mobile navigation', async (t) => {
   try {
     process.env.COURSE_NAV = 'public';
     await buildLearningSite(resolve(output, 'ai-pdlc-learning-site'));
-    process.env.COURSE_NAV = 'customdev';
-    await buildLearningSite(resolve(output, 'customdev'));
+    process.env.COURSE_NAV = 'nested';
+    await buildLearningSite(resolve(output, 'nested'));
   } finally {
     if (previousNavigation === undefined) delete process.env.COURSE_NAV;
     else process.env.COURSE_NAV = previousNavigation;
@@ -139,14 +139,14 @@ await test('analytics deck mobile navigation', async (t) => {
     });
 
     for (const width of [390, 439])
-      for (const variant of ['ru', 'en', 'customdev']) {
+      for (const variant of ['ru', 'en', 'nested']) {
         await t.test(
           `Previous is clickable with More closed in ${variant} at ${width}px`,
           async () => {
-            const route = variant === 'customdev' ? variant : `ai-pdlc-learning-site/${variant}`;
+            const route = variant === 'nested' ? variant : `ai-pdlc-learning-site/${variant}`;
             await page.setViewport({ width, height: 844 });
             await page.goto(`${origin}/${route}/analytics-process-sdd.html`, { waitUntil: 'load' });
-            assert.equal(Boolean(await page.$('.language-switch')), variant !== 'customdev');
+            assert.equal(Boolean(await page.$('.language-switch')), variant !== 'nested');
             await assertPreviousSlideClick(page);
           },
         );

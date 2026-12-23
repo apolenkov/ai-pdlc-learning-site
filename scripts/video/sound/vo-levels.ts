@@ -195,11 +195,11 @@ for (const r of reports) {
     r.film.padEnd(21),
     String(r.scenes).padStart(4),
     `${Math.min(...b.lufs).toFixed(1)}…${Math.max(...b.lufs).toFixed(1)}`.padStart(15),
-    `${b.spread.toFixed(1)}`.padStart(10),
-    `${b.peakMax.toFixed(1)}`.padStart(8),
+    b.spread.toFixed(1).padStart(10),
+    b.peakMax.toFixed(1).padStart(8),
     `${Math.min(...a.lufs).toFixed(1)}…${Math.max(...a.lufs).toFixed(1)}`.padStart(18),
-    `${a.spread.toFixed(1)}`.padStart(13),
-    `${a.peakMax.toFixed(1)}`.padStart(9),
+    a.spread.toFixed(1).padStart(13),
+    a.peakMax.toFixed(1).padStart(9),
     `  ${[...new Set(r.gains.map((g) => g.gain))].sort((x, y) => x - y).join(', ')}`,
   ].join(' ');
   console.log(row);

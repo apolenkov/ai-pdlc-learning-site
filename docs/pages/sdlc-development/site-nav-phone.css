@@ -3,7 +3,7 @@
    (maturity maps) and lessons share these rules, so they sit in the last layer, and the `:root` prefix
    makes them win over the other exceptions of that layer. A rule that yields to a page sits in the layer of that page. */
 @layer overrides {
-@media (max-width: 480px) {
+@media (width < 480px) {
   /* Gaps of the presentation stay as they are when the text grows: the words need that room. */
   :root:root {
     --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px;
@@ -22,9 +22,9 @@
     display: inline-block; max-width: 100%; white-space: normal;
   }
   /* The longest word of a heading fits the line at 160 %: Chrome does not hyphenate capitalised English words. */
-  :root body :is(.hero, .stage-maturity__intro, .intro--intent) h1 { font-size: 1.5rem; line-height: 1.2; }
-  :root body .route-card h2 { font-size: 1.25rem; line-height: 1.2; }
-  :root .step-list .step-copy > h3 { font-size: 1.25rem; }
+  :root body .hero h1 { font-size: var(--course-text-h1-xs); line-height: 1.2; }
+  :root body .route-card h2 { font-size: var(--course-text-lead); line-height: 1.2; }
+  :root .step-list .step-copy > h3 { font-size: var(--course-text-lead); }
   :root .route-page .route-card { padding: 16px; }
 
   :root body :is(.model-label, .intro-actions a, .repo-link) { white-space: normal; }
@@ -34,8 +34,7 @@
   /* Label above a heading. */
   :root body :is(.eyebrow, .reference-kicker, .maturity-kicker, .route-kind) { display: block; margin-bottom: 14px; }
   :root body .slide .eyebrow { margin-bottom: 20px; }
-  :root body .reference-intro h1 { font-size: 1.75rem; line-height: 1.2; }
-  :root:root body #slide-1 .hero-title { margin-bottom: 28px; font-size: 1.5rem; line-height: 1.2; }
+  :root:root body #slide-1 .hero-title { margin-bottom: 28px; font-size: var(--course-text-h1-xs); line-height: 1.2; }
   :root .slide-title { line-height: 1.15; }
 
   /* Heading and the text under it. */
@@ -49,8 +48,6 @@
   :root .resource-card__request > .resource-steps + p { margin-top: 12px; }
   :root .route-outcome h2 + p { margin-top: 12px; }
   :root .calculator-page :is(.result, .rule-card, .readiness-card) h2 { margin-bottom: 12px; }
-  :root .intro--intent h1 { line-height: 1.2; }
-  :root .intro--intent h1 + p { margin-top: 22px; }
   :root .slide h3 { margin-bottom: 14px; }
   :root .route-outcome li > strong { display: block; margin-bottom: 10px; }
   :root :is(.file-tile, .process-layer-label) > span { margin-top: 8px; }
@@ -89,11 +86,9 @@
   :root .specification-bridge { padding: 16px 12px; }
   :root .opening-context { grid-template-columns: minmax(0, 1fr); }
   :root .comparison th:first-child { width: 14.5rem; }
-  :root:root body .catalog-card h3 { overflow-wrap: break-word; }
   :root .step-instructions h4 { margin-block: 18px 12px; }
 
   /* Lists and notes. */
-  :root .course-map__facts span { margin-bottom: 8px; }
   :root .step-git-note { margin-top: 16px; }
   :root .step-actions li > :is(ul, ol) { margin-block: 12px; }
   :root .mockup-gitlab__path { margin-bottom: 16px; }
@@ -130,25 +125,19 @@
   :root :is(.site-crumbs, .slide-links, .footer-nav, .reference-links, .resource-index, .resource-links, .resource-group) a,
   :root .repo-link, :root .meta-content li > label { display: inline-block; min-height: 24px; }
 }
-@media (max-width: 345px) {
-  :root body :is(.hero, .stage-maturity__intro, .intro--intent) h1,
-  :root:root body #slide-1 .hero-title { font-size: 1.3125rem; }
-  :root .course-route__current > :first-child { display: none; }
-  :root body .route-card h2, :root .route-page :is(h2, h3), :root .step-list .step-copy > h3 { font-size: 1.125rem; }
-}
 }
 
 /* A finger needs 24px (WCAG 2.5.8). The padding of a link in a line of text moves nothing around it;
    any page may set its own. */
 @layer base {
-@media (max-width: 480px) {
+@media (width < 480px) {
   main :is(li, p, td) > a { padding-block: 5px; }
 }
 }
 
 /* The summary of a step and a figure with a picker keep their own layout. */
 @layer lessons.step-layout {
-@media (max-width: 480px) {
+@media (width < 480px) {
   /* Laid out as a row, the text of a button shrinks to single letters. */
   :root .beginner-extra > summary { display: block; }
   :root .course-figure { padding-inline: 10px; }
@@ -157,15 +146,15 @@
 
 /* The copy button stands above its command; the metarepository guide keeps room for it inside the block. */
 @layer metarepository {
-@media (max-width: 480px) {
+@media (width < 480px) {
   :root .terminal-copy.terminal-copy pre { padding-top: 11px; }
 }
 }
 
 /* The bar pins its height with !important, and an earlier layer wins such a contest: this rule stays with the bar. */
 @layer shell {
-@media (max-width: 480px) {
-  :root .deck-topbar.site-topbar[data-expanded="false"]:has(.site-page-actions .site-catalog-return) {
+@media (width < 480px) {
+  :root .deck-topbar.site-topbar[data-expanded="false"] {
     flex-flow: row wrap !important; height: auto !important;
   }
 }

@@ -233,7 +233,7 @@ await test('every published Hebrew track preserves the original cue and chapter 
     );
     for (const [index, cue] of original.entries()) {
       const value = hebrew[index]!.value;
-      const at = film.vtt + ' cue ' + (index + 1);
+      const at = film.vtt + ' cue ' + String(index + 1);
       const quantity = compareCaptionQuantities(cue.value, value);
       assert.deepEqual(quantity.translatedValues, quantity.sourceValues, at);
       // Compare written digits as well on cues outside a financial context.

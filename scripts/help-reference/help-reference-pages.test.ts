@@ -1,14 +1,17 @@
 import '../i18n/edition/russian.ts';
 
+import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import test from 'node:test';
-import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
+
 import puppeteer from 'puppeteer-core';
-import { buildLearningSite } from '../site/build/build-learning-pages.ts';
+
+import { openBuiltSitePage } from '../lib/browser-test-support.ts';
 import { findChrome } from '../lib/find-chrome.ts';
+import { buildLearningSite } from '../site/build/build-learning-pages.ts';
 import { readPageSource } from '../site/build/page-parts.ts';
 
 const ROOT = resolve('.');
@@ -267,85 +270,66 @@ await test('reference pages use the shared fixed navigation and no duplicate con
   }
 });
 
-await test('reference pages use the desktop canvas without horizontal-scroll affordances', async () => {
-  const [roles, glossary, styles] = await Promise.all([
+await test('reference pages use sheet surfaces without frames and read in one column on a phone', async (t) => {
+  const [roles, glossary] = await Promise.all([
     read('docs/pages/sdlc-development/roles.html'),
     read('docs/pages/sdlc-development/glossary.html'),
-    read('docs/pages/sdlc-development/help-reference.css'),
   ]);
-  assert.doesNotMatch(roles, /reference-table-hint/gu);
   assert.match(roles, /Роли и зоны ответственности/u);
   assert.match(glossary, /Термины и определения/u);
-  assert.match(
-    styles,
-    /\.reference-shell \{ width: min\(var\(--site-shell-max, 1408px\)[^}]*margin: 0 auto;/u,
-  );
-  assert.match(
-    styles,
-    /\.reference-role-grid \{ display: grid; grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/u,
-  );
-  assert.match(
-    styles,
-    /\.reference-role-card \{[^}]*border: 1px solid var\(--reference-line\);[^}]*background: var\(--course-white\);/u,
-  );
-  assert.match(
-    styles,
-    /\.reference-glossary-list \{ display: grid; gap: 28px; width: min\(100%, 1000px\);/u,
-  );
-  assert.match(styles, /\.reference-glossary-row dd \{ max-width: 72ch; \}/u);
-  const index = glossary.match(/<nav class="reference-group-index"[^>]*>(.*?)<\/nav>/u)?.[1] ?? '';
+  const index = /<nav class="reference-group-index"[^>]*>(.*?)<\/nav>/u.exec(glossary)?.[1] ?? '';
   assert.equal(index.match(/<small>\d+ термин(?:а|ов)?<\/small><\/a>/gu)?.length, 5);
-  assert.doesNotMatch(index + styles, /reference-bar|--share|reference-group-index a::before/u);
-  assert.match(
-    styles,
-    /\.reference-role-card:last-child:nth-child\(odd\) \{ grid-column: 1 \/ -1; \}/u,
-  );
-  assert.match(styles, /\.reference-role-card dt \{[^}]*font-size: 13px; font-weight: 600; \}/u);
-  assert.match(styles, /\.reference-role-card dl \{[^}]*gap: 16px 24px;/u);
-  assert.doesNotMatch(
-    styles,
-    /\.reference-role-card (?:dl[^{}]*|dt\s*)\{[^}]*(?:border(?:-[a-z]+)?: [1-9]|box-shadow:|text-transform: uppercase)/u,
-  );
-  assert.match(styles, /\* \{ box-sizing: border-box; \}/u);
-  assert.match(
-    styles,
-    /\.reference-glossary-group \{[^}]*border: 1px solid var\(--reference-line\);[^}]*background: var\(--course-white\);/u,
-  );
-  assert.match(
-    styles,
-    /\.reference-glossary-row \{ display: grid; grid-template-columns: 280px minmax\(0, 1fr\);/u,
-  );
-  assert.match(
-    styles,
-    /body\.reference-page \{[^}]*background: var\(--course-page-bg, var\(--course-paper-reference\)\);/u,
-  );
-  assert.match(
-    styles,
-    /\.reference-section \{ border: 0; border-radius: 0; background: transparent; box-shadow: none; \}/u,
-  );
-  assert.doesNotMatch(styles, /tbody tr:nth-child\(even\)/u);
-  assert.match(styles, /--reference-paper: var\(--course-page-bg\);/u);
-  const narrowBlocks = [
-    ...styles.matchAll(/@media\s*\(max-width:\s*([^)]*)\)\s*\{((?:[^{}]|\{[^{}]*\})*)\}/gu),
-  ];
-  assert.deepEqual(
-    [...new Set(narrowBlocks.map(([, width]) => width))],
-    ['719px'],
-    'one narrow breakpoint for the whole sheet, in every layer',
-  );
-  assert.match(
-    narrowBlocks[0]![2]!,
-    /\.reference-role-grid \{ grid-template-columns: minmax\(0, 1fr\)/u,
-  );
-  assert.match(
-    narrowBlocks[0]![2]!,
-    /\.reference-glossary-row \{ grid-template-columns: minmax\(0, 1fr\)/u,
-  );
-  assert.doesNotMatch(
-    styles,
-    /overflow(?:-x)?\s*:\s*(?:auto|scroll)/u,
-    'no horizontal-scroll affordances',
-  );
+  assert.doesNotMatch(index, /reference-bar|--share|reference-group-index a::before/u);
+  const { origin, page } = await openBuiltSitePage(t, 'help-reference-look-');
+  for (const width of [1440, 1024, 390]) {
+    await page.setViewport({ width, height: 900 });
+    await page.goto(`${origin}/ru/roles.html`, { waitUntil: 'load' });
+    const rolesLook = await page.evaluate(() => {
+      const card = document.querySelector('.reference-role-card');
+      const grid = document.querySelector('.reference-role-grid');
+      const hint = document.querySelector('.reference-table-hint');
+      const scroller = document.querySelector('.reference-table-scroll');
+      if (!card || !grid || !hint || !scroller) throw new Error('roles look elements');
+      const style = getComputedStyle(card);
+      return {
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        border: `${style.borderLeftWidth} ${style.borderRightWidth} ${style.borderBottomWidth}`,
+        background: style.backgroundColor,
+        shadow: style.boxShadow,
+        columns: getComputedStyle(grid).gridTemplateColumns.split(' ').length,
+        hint: getComputedStyle(hint).display,
+        scrolls: scroller.scrollWidth > scroller.clientWidth,
+      };
+    });
+    assert.ok(rolesLook.overflow <= 1, `roles ${width}: horizontal page scroll`);
+    assert.equal(rolesLook.border, '0px 0px 0px', `roles ${width}: card frame`);
+    assert.equal(rolesLook.background, 'rgba(0, 0, 0, 0)', `roles ${width}: card surface`);
+    assert.equal(rolesLook.shadow, 'none', `roles ${width}: card shadow`);
+    assert.equal(rolesLook.columns, width >= 1280 ? 2 : 1, `roles ${width}: role columns`);
+    assert.equal(rolesLook.hint, width > 1024 ? 'none' : 'block', `roles ${width}: table hint`);
+    assert.equal(rolesLook.scrolls, width <= 1024, `roles ${width}: table scroll`);
+
+    await page.goto(`${origin}/ru/glossary.html`, { waitUntil: 'load' });
+    const glossaryLook = await page.evaluate(() => {
+      const row = document.querySelector('.reference-glossary-row');
+      const group = document.querySelector('.reference-glossary-group');
+      if (!row || !group) throw new Error('glossary look elements');
+      const rowStyle = getComputedStyle(row);
+      const groupStyle = getComputedStyle(group);
+      return {
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        columns: rowStyle.gridTemplateColumns.split(' ').length,
+        rowBackground: rowStyle.backgroundColor,
+        groupBorder: groupStyle.borderTopWidth,
+        groupShadow: groupStyle.boxShadow,
+      };
+    });
+    assert.ok(glossaryLook.overflow <= 1, `glossary ${width}: horizontal page scroll`);
+    assert.equal(glossaryLook.columns, width >= 760 ? 2 : 1, `glossary ${width}: row columns`);
+    assert.equal(glossaryLook.rowBackground, 'rgba(0, 0, 0, 0)');
+    assert.equal(glossaryLook.groupBorder, '0px');
+    assert.equal(glossaryLook.groupShadow, 'none');
+  }
 });
 
 await test('reference pages land on hash anchors immediately, keeping the reduced-motion guard', async () => {

@@ -16,4 +16,4 @@ For each finding, give its severity (`blocker`, `major`, `minor`, or `nit`), `fi
 
 ## Project checks
 
-From the repository root, run `npm ci`, `npm run typecheck`, and `npm test`. For changes to the course tools, also run `npm run lint` and `npm run format:check`. Inspect the resulting course pages when navigation or generated content changes.
+From the repository root, run `npm ci`, `npm run typecheck`, and `npm test`. For changes to the course tools, also run `npm run lint` and `npm run format`. Inspect the resulting course pages when navigation or generated content changes.

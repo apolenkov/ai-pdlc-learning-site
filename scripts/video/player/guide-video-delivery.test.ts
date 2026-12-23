@@ -102,9 +102,7 @@ await test('block-0 English pages receive translated captions and chapter titles
     englishTimes.every((cue, index) => {
       const previous = englishTimes[index - 1];
       const previousEnd = previous?.[1];
-      return (
-        cue !== undefined && cue[1] > cue[0] && (previousEnd === undefined || cue[0] >= previousEnd)
-      );
+      return cue[1] > cue[0] && (previousEnd === undefined || cue[0] >= previousEnd);
     }),
   );
   assert.ok(

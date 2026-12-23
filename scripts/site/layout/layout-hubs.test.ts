@@ -1,6 +1,5 @@
 import '../../i18n/edition/russian.ts';
 
-import { readAnalyticsDeck } from './analytics-deck-source.ts';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -11,7 +10,9 @@ import {
   renderCrumbs,
 } from '../../../docs/pages/sdlc-development/route-strip/crumbs.ts';
 import { STEPS_INTENT } from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
+import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
 import { readPageSource } from '../build/page-parts.ts';
+import { readAnalyticsDeck } from './analytics-deck-source.ts';
 
 // Layout review of the hub pages of the course: each defect was measured at 1440×900 before the
 // fix; these checks keep the fixed state. Numbers are the defect ids of the review.
@@ -30,86 +31,11 @@ const rule = (css: string, selector: string): string => {
   return match[1]!;
 };
 
-await test('hub pages: result band under the intro, map help in two columns, steps as a text column', async () => {
-  const css = await read('guides/learning-enhancements/09-route-hub-layout.css');
-  // #1: the result card is a band under the intro, the acceptance rule reads in lines up to 68ch.
-  assert.match(
-    rule(css, '.route-page .hero'),
-    /grid-template-columns:minmax\(0,1fr\) minmax\(0,\.7fr\)/u,
-  );
-  assert.match(
-    await read('guides/index.html'),
-    /<\/header>[\s\S]*?<p id="acceptance-rule">Для одобрения/u,
-  );
-  assert.match(rule(css, '.route-page .hero>.proof>p'), /max-width:68ch/u);
-  assert.match(rule(css, '.route-page .hero>.proof>span'), /text-transform:none/u);
-  // #2: "How to use the map" fills the block in two columns (no empty right half);
-  // one column up to 760px, items as tall as their text.
-  assert.match(
-    rule(css, '.route-page .map-howto__steps'),
-    /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/u,
-  );
-  assert.doesNotMatch(rule(css, '.route-page .map-howto__steps'), /max-width/u);
-  // Only the two-column rule and its narrow-screen override: a later one-column rule would bring the empty half back.
-  assert.equal(css.match(/\.route-page \.map-howto__steps\s*\{/gu)?.length, 2);
-  assert.match(
-    css,
-    /@media\(max-width:760px\)\{\.route-page \.map-howto__steps\{grid-template-columns:minmax\(0,1fr\);align-items:start/u,
-  );
-  // #3: map facts labels are plain bold text, pairs 10px apart.
-  assert.match(rule(css, '.course-map__facts span'), /text-transform:none/u);
-  assert.match(rule(css, '.course-map__facts'), /gap:10px/u);
-  // #7: tool chips keep 12px above "Result:".
-  assert.match(rule(css, '.route-page .route-card>.route-tools+p'), /margin-top:12px/u);
-  // #8, #10: step cards, branches and the practicum share one text column.
-  assert.match(
-    css,
-    /\.route-page \.route-row--solo>\.route-card,\s*\.route-page \.r4-entries>\.star-route\{width:100%;max-width:700px\}/u,
-  );
-  assert.match(rule(css, '.route-page #implementation.route-outcome'), /max-width:700px/u);
-  assert.match(
-    css,
-    /@media\(min-width:1101px\)\{\s*\.route-page #implementation\.route-outcome\{max-width:none/u,
-  );
-  assert.match(css, /#implementation ol\{grid-column:2;grid-row:1\/span 4/u);
-  assert.match(
-    css,
-    /\.route-page \.r4-entries>\.star-route\{grid-template-columns:minmax\(0,1fr\)/u,
-  );
-  // #11: the practicum is a plain numbered list.
-  assert.match(rule(css, '.route-page #implementation ol'), /list-style:decimal/u);
-  assert.match(rule(css, '.route-page #implementation li::before'), /content:none/u);
-  // #12: section plates cover the route line.
-  assert.match(rule(css, '.route-page .route-board .route-block-title'), /z-index:1/u);
-  // #14: the role dictionary reads at paragraph width without the 40px indent.
-  assert.match(rule(css, '.route-page .course-surface dd'), /max-width:68ch;margin:4px 0 0/u);
-});
-
-await test('hub page: steps 5, 6а, 6б and 7 carry a marker on the route line like steps 1–4 (#9)', async () => {
-  const html = await read('guides/index.html');
-  for (const id of ['3-star', '4-new', '4-legacy', 'delivery'])
-    assert.match(
-      html,
-      new RegExp(`data-route-marker="\\{\\{NUMBER:${id}\\}\\}"`, 'u'),
-      `marker ${id}`,
-    );
-  const css = await read('guides/learning-enhancements/09-route-hub-layout.css');
-  assert.match(
-    css,
-    /\.route-page \[data-route-marker\]::before\{[^}]*content:attr\(data-route-marker\)/u,
-  );
-});
-
-await test('the root crumb is plain text when the header already returns to the map', () => {
+await test('the root crumb is plain text because the menu carries the only map link', () => {
   const items = crumbItems({ home: { label: 'Карта PDLC', href: '../#sdlc' }, onMap: true });
-  assert.match(
-    renderCrumbs(items),
-    /^<nav class="site-crumbs"[^>]*><ol><li><a href="\.\.\/#sdlc">Карта PDLC<\/a><\/li>/u,
-    'without a header return the root crumb keeps its link',
-  );
-  const plain = renderCrumbs(items, false);
+  const plain = renderCrumbs(items);
   assert.match(plain, /^<nav class="site-crumbs"[^>]*><ol><li>Карта PDLC<\/li>/u);
-  assert.doesNotMatch(plain, /<a\b/u, 'the header already carries the map return');
+  assert.doesNotMatch(plain, /<a\b/u, 'the menu already carries the map return');
 });
 
 await test('the intent course page names its own course in the crumb line (#13)', () => {
@@ -186,92 +112,81 @@ await test('SDD deck: subtitle, links, matrix columns, level cards and callouts 
   assert.match(html, /\.slide-note \{[^}]*text-align: left;/u, '#36');
 });
 
-await test('harness page: scheme at natural size, paragraphs at 72ch, plain benchmark list (#48–#51)', async () => {
-  const css = await read('harness-levels.css');
-  assert.match(css, /\.harness-figure img \{[^}]*width: 3094px; max-width: none;/u, '#48');
-  assert.match(css, /\.harness-figure-scroll \{[^}]*overflow: auto;/u, '#48');
-  assert.match(
-    css,
-    /\.harness-prose p, \.harness-compare p, \.reference-panel > header p \{ max-width: 72ch; \}/u,
-    '#49',
-  );
+await test('harness page: the benchmark section keeps its plain list and the comparison keeps two entries', async () => {
   const page = await read('harness-levels.html');
-  const compare = page.match(/<ul class="harness-compare">([^]*?)<\/ul>/u)?.[1] ?? '';
+  const compare = /<ul class="harness-compare">([^]*?)<\/ul>/u.exec(page)?.[1] ?? '';
   assert.equal(compare.match(/<li><p>[^]*?<\/p><\/li>/gu)?.length, 2);
-  assert.match(
-    rule(css, '.harness-compare'),
-    /grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, 26rem\), 1fr\)\)/u,
-  );
-  const header = rule(css, '.reference-panel > header');
-  assert.match(header, /border:\s*0;/u, '#38');
-  assert.match(header, /background:\s*transparent;/u, '#38');
-  assert.match(css, /#benchmark \.reference-rule-list > li \{[^}]*border: 0;/u, '#50');
-  assert.match(css, /\.harness-pair \{[^}]*align-items: start;/u, '#51');
-  assert.match(css, /\.harness-pair ul \+ p \{ margin-top: 12px; \}/u, '#51');
+  const benchmark = /<section id="benchmark"[^]*?<\/section>/u.exec(page)?.[0] ?? '';
+  assert.equal(benchmark.match(/<li>/gu)?.length, 3);
 });
 
-await test('calculator: readiness conditions are dots, not empty checkboxes (#45)', async () => {
-  const css = await read('guides/learning-enhancements/04-calculator.css');
-  assert.match(
-    css,
-    /\.calculator-page \.readiness-card \.check li::before\{[^}]*border:0;border-radius:50%/u,
+await test('calculator: the empty result reads at body size and readiness markers are dots', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'layout-hubs-');
+  await page.setViewport({ width: 1440, height: 900 });
+  await page.goto(`${origin}/ru/examples/credit-calculator.html`, { waitUntil: 'load' });
+  const initial = await page.evaluate(() => {
+    const output = document.querySelector('#payment');
+    const context = document.querySelector('#payment-context');
+    const strip = document.querySelector('.result .formula-strip');
+    const check = document.querySelector('.readiness-card .check');
+    const dot = document.querySelector('.readiness-card .check li');
+    const eyebrow = document.querySelector('.calculator-page main .eyebrow');
+    const kicker = document.querySelector('.result-kicker');
+    if (!output || !context || !strip || !check || !dot || !eyebrow || !kicker)
+      throw new Error('the calculator review elements are missing');
+    const outputStyle = getComputedStyle(output);
+    const dotStyle = getComputedStyle(dot, '::before');
+    return {
+      output: output.textContent,
+      state: output.getAttribute('data-state'),
+      outputSize: parseFloat(outputStyle.fontSize),
+      outputColor: outputStyle.color,
+      bodySize: parseFloat(getComputedStyle(document.body).fontSize),
+      context: context.textContent,
+      contextSize: parseFloat(getComputedStyle(context).fontSize),
+      strip: getComputedStyle(strip).display,
+      checkStart: parseFloat(getComputedStyle(check).paddingInlineStart),
+      eyebrow: getComputedStyle(eyebrow).textTransform,
+      kicker: getComputedStyle(kicker).textTransform,
+      dotWidth: parseFloat(dotStyle.width),
+      dotHeight: parseFloat(dotStyle.height),
+      dotBorder: parseFloat(dotStyle.borderTopWidth),
+      dotRadius: parseFloat(dotStyle.borderTopLeftRadius),
+      dotColor: dotStyle.backgroundColor,
+    };
+  });
+  assert.equal(initial.output, '—');
+  assert.equal(initial.state, 'empty');
+  assert.equal(
+    initial.outputSize,
+    initial.bodySize,
+    'the dash before calculation is body-size text',
   );
-});
+  assert.equal(initial.outputColor, 'rgb(98, 104, 98)');
+  assert.match(initial.context ?? '', /Платёж появится после расчёта\./u);
+  assert.equal(initial.contextSize, 18, 'the empty-result caption is lead text');
+  assert.equal(initial.strip, 'none', 'the input summary waits for a calculation');
+  assert.equal(initial.eyebrow, 'none');
+  assert.equal(initial.kicker, 'none');
+  assert.equal(initial.checkStart, 0, 'readiness markers start at the heading edge');
+  assert.deepEqual([initial.dotWidth, initial.dotHeight], [6, 6]);
+  assert.equal(initial.dotBorder, 0, 'the readiness marker is not an empty checkbox');
+  assert.ok(initial.dotRadius >= initial.dotWidth, 'the marker is a dot');
+  assert.equal(initial.dotColor, 'rgb(33, 102, 80)');
 
-await test('calculator: the dash before the first calculation is body-size text (#44)', async () => {
-  const css = await read('guides/learning-enhancements/04-calculator.css');
-  const html = await read('examples/credit-calculator.html');
-  assert.match(html, /<output id="payment"[^>]*data-state="empty">—<\/output>/u);
-  assert.match(
-    rule(css, '.calculator-page main .eyebrow,.calculator-page .result-kicker'),
-    /text-transform:none/u,
-    '#20',
+  await page.click('#calculator button[type="submit"]');
+  await page.waitForFunction(
+    () => document.querySelector('#payment')?.getAttribute('data-state') !== 'empty',
   );
-  assert.match(
-    html,
-    /<output id="payment"[^>]*>—<\/output>\s*<p[^>]*>[^<]*<\/p>\s*<div class="formula-strip"/u,
-  );
-  assert.deepEqual(
-    [...html.matchAll(/<b id="summary-([^"]+)">—<\/b>/gu)].map(([, id]) => id),
-    ['principal', 'rate', 'months'],
-  );
-  assert.match(
-    rule(css, '.calculator-page .result output[data-state="empty"]~.formula-strip'),
-    /display:none/u,
-  );
-  assert.match(rule(css, '.calculator-page .formula-strip'), /display:grid/u);
-  assert.match(
-    css,
-    /\.calculator-page \.result output\[data-state="empty"\]\{font-size:1rem;color:var\(--muted\)\}/u,
-  );
-});
-
-await test('the empty payment caption explains the dash and the readiness markers start at the heading edge', async () => {
-  const css = await read('guides/learning-enhancements/04-calculator.css');
-  assert.match(
-    await read('examples/credit-calculator.html'),
-    /id="payment-context">Платёж появится после расчёта\.<\/p>/u,
-  );
-  assert.match(
-    rule(css, '.calculator-page .result output[data-state="empty"]+.result-context'),
-    /font-size:18px/u,
-  );
-  assert.match(rule(css, '.calculator-page .readiness-card .check'), /padding-inline-start:0/u);
-});
-
-await test('intent hub keeps only the outcome in the header and links to the approval rule in the body', async () => {
-  const html = await read('guides/intent.html');
-  const header = html.match(/<header class="hero">([\s\S]*?)<\/header>/u)?.[1];
-  assert.ok(header);
-  assert.match(
-    header,
-    /<aside class="proof">\s*<span>Проверяемый результат обучения<\/span>\s*<strong>Принятая запись намерения[^<]+<\/strong>\s*<\/aside>/u,
-  );
-  assert.equal(html.match(/Для принятия нужны комментарии/gu)?.length, 1);
-  assert.equal(html.match(/id="acceptance-rule"/gu)?.length, 1);
-  assert.match(
-    html,
-    /<main [^>]*>[\s\S]*?<section class="course-surface" aria-labelledby="handoff-title">\s*<h2[^>]*>Передача в анализ<\/h2>\s*<p id="acceptance-rule">Для принятия нужны комментарии[^<]+после правок смысла его нужно получить заново\.<\/p>/u,
-  );
-  assert.match(html, /href="#acceptance-rule"/u);
+  const calculated = await page.evaluate(() => {
+    const output = document.querySelector('#payment');
+    const strip = document.querySelector('.result .formula-strip');
+    if (!output || !strip) throw new Error('the calculated result is missing');
+    return {
+      outputSize: parseFloat(getComputedStyle(output).fontSize),
+      strip: getComputedStyle(strip).display,
+    };
+  });
+  assert.ok(calculated.outputSize > initial.bodySize, 'a calculated payment is result-size text');
+  assert.equal(calculated.strip, 'grid');
 });

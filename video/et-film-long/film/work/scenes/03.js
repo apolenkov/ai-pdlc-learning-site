@@ -1,4 +1,5 @@
 L.head("Шесть задач · <span>по кругу</span>", 0.1);
+const MUTED = "#a3a9b4";
 const svg = F.layer(S.root);
 const CX = 600, CY = 566, R = 220;
 const ang = (i) => (-90 + 60 * i) * Math.PI / 180, P = (i, r) => [CX + (r || R) * Math.cos(ang(i)), CY + (r || R) * Math.sin(ang(i))];
@@ -11,7 +12,7 @@ const tasks = [
   ["Сопровождение", "users", "коуч с дублёром рядом, пока команда не начнёт работать сама", "Команда работает сама, коуч уходит", t("Сопровождение")],
 ];
 // дуги кольца между центрами узлов (по часовой)
-const arcs = tasks.map((_, i) => { const a = P(i), b = P((i + 1) % 6); return F.path(svg, `M ${a[0]} ${a[1]} A ${R} ${R} 0 0 1 ${b[0]} ${b[1]}`, "#a3a9b4", 5); });
+const arcs = tasks.map((_, i) => { const a = P(i), b = P((i + 1) % 6); return F.path(svg, `M ${a[0]} ${a[1]} A ${R} ${R} 0 0 1 ${b[0]} ${b[1]}`, MUTED, 5); });
 const nodes = tasks.map(([name, ic], i) => {
   const [x, y] = P(i);
   const n = el("s3-node", F.icon(ic, 52, F.C.t2, 2)); F.setPos(n, x - 52, y - 52);

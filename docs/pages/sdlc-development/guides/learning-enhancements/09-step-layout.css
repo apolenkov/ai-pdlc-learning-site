@@ -1,221 +1,670 @@
 @layer lessons.step-layout {
-/* Step layout: one reading column per step, compact command blocks. */
-/* Every text block of a step keeps one measure, so the frames line up at one right edge.
-   Course figures, screenshots and blocks with a table keep the full width of the step. */
-.step-list{--step-measure:50rem}
-.step-copy>*:not(.course-figure):not(.step-reference):not(.lesson-video):not(:has(table,.legacy-repo-tree)){max-width:var(--step-measure)}
-.step-copy>*:not(.course-figure):not(.step-reference) :where(p,li){max-width:none}
+/* Lesson layout: one reading column with a margin column for the contents from 1280 px. */
 
-/* The example after the action list lines up with the command plates inside its numbered items. */
-.step-instructions{--action-list-indent:1.35rem;--action-text-indent:3px}
-.step-instructions :is(.terminal-copy,.step-example){max-inline-size:47rem}
-.step-actions:has(>li>.terminal-copy)~.step-example{margin-inline-start:calc(var(--action-list-indent) + var(--action-text-indent));padding:0;border:0;background:none}
-
-/* Terminal commands: one grey code plate with the copy button in its top right corner.
-   The label stays for screen readers and the button name; the plate itself shows the command. */
-.terminal-copy{display:block;position:relative;margin:8px 0;padding:0;border:0;background:none}
-.terminal-copy>.example-toolbar{margin:0}
-.terminal-copy>.example-toolbar>strong{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.terminal-copy .copy-example{position:absolute;top:4px;right:4px;z-index:1;min-height:36px;padding:4px 10px;font-size:.8rem}
-.terminal-copy pre{min-height:44px;padding:11px 9.5rem 11px 12px}
-
-/* A titled example keeps its title and button on one row: a long title wraps, the button stays right. */
-.step-example>.example-toolbar{flex-wrap:nowrap}
-/* A long example title wraps beside the copy button instead of being cut off (lint:ui content-clipping). */
-.step-example>.example-toolbar>:first-child{min-width:0;overflow-wrap:anywhere}
-.step-example>.example-toolbar>.copy-example{flex:none}
-/* Narrow phones: beside the copy button the heading had ~100px and split words; it takes its own line instead. */
-@media(max-width:480px){.step-example>.example-toolbar{flex-wrap:wrap;gap:8px}.step-example>.example-toolbar>:first-child{flex:1 1 100%;overflow-wrap:break-word}}
-
-/* Copy feedback is on the button; the status line is read by screen readers only, unless copying failed. */
-.copy-status:not([data-copy-state="error"]){position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.copy-status[data-copy-state="error"]{margin-top:6px;color:var(--course-risk)}
-.copy-example[data-copied]{background:var(--green-soft)}
-
-@media(max-width:760px){
-  .terminal-copy pre{padding-right:12px;padding-top:48px}
+body:not(.route-page, .calculator-page, [data-stage='metarepo']) .hero h1 {
+  font-size: var(--course-text-h1-xs);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+@media (width >= 480px) {
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) .hero h1 {
+    font-size: var(--course-text-h1-s);
+    line-height: 1.2;
+  }
+}
+@media (width >= 1024px) {
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) .hero h1 {
+    font-size: var(--course-text-h1);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+}
+body:not(.route-page, .calculator-page) .route span {
+  color: var(--muted);
+  font-size: var(--course-text-small);
+  line-height: 1.4286;
 }
 
-/* Step heading and number read as the start of a step, not as one more line of text. */
-.step-list .step-copy>h3{margin:4px 0 8px;font:700 1.375rem/1.25 var(--display);letter-spacing:-.01em}
-.step-list .step-number{width:36px;height:36px;font:800 15px var(--body)}
-
-/* Disclosures of a step are one quiet stack of the same kind: a line on top, no fill, one summary style,
-   and the same look open and closed. Help comes first; the way on is the last line of the step. */
-.step-list :is(.step-copy,.step-tail)>details:not(.example-details),
-.step-list :is(.step-copy,.step-tail)>details:not(.example-details)[open]{margin:8px 0 0;padding:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
-.step-list :is(.step-copy,.step-tail)>details:not(.example-details)>summary{position:relative;display:flex;align-items:center;min-height:44px;padding:10px 0 10px 22px;border:0;color:var(--green);font-size:.9rem;font-weight:800;cursor:pointer}
-.step-list :is(.step-copy,.step-tail)>details:not(.example-details)>summary::before{content:"";display:block;position:absolute;inset-inline-start:4px;top:0;bottom:0;width:0;height:0;margin:auto 0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid currentColor;transform:none}
-.step-list :is(.step-copy,.step-tail)>details:not(.example-details)[open]>summary::before{transform:rotate(90deg)}
-.step-list :is(.step-copy,.step-tail)>details:not(.example-details)>div{padding:0 0 12px 22px;color:var(--ink);font-size:.94rem}
-.step-list :is(.step-copy,.step-tail)>details:not(.example-details)>div :where(p,li){max-width:78ch;color:var(--ink)!important;font-size:.94rem!important}
-.step-list :is(.step-copy,.step-tail)>details:not(.example-details)>div p{margin:0 0 10px!important}
-.step-list :is(.step-copy,.step-tail)>details:not(.example-details)>div>:last-child{margin-bottom:0!important}
-/* The model prompt is a plain code plate inside the disclosure, not a third nested card. */
-.step-list .step-model .step-example{margin-top:8px;padding:0;border:0;background:none}
-.step-list .step-copy>.step-reference{margin-top:16px}
-.step-list .step-copy>.step-screenshots .step-screenshot-grid{padding:0 0 12px 22px}
-.step-nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;margin:16px 0 0!important;padding-top:4px}
-.step-nav>a{display:inline-flex;min-height:44px;align-items:center;margin:0!important;font-weight:800}
-
-/* Hero of a step page: the result is the point of the lesson, so it reads at body size in the main colour. */
-body[data-stage]:not(.route-page) .proof>span{color:var(--green);font:800 .9rem/1.4 var(--body);letter-spacing:0;text-transform:none}
-
-/* Before the first step (step pages only): fewer, denser blocks, so step 01 starts on the second screen. */
-/* Words before practice: a plain list «term — meaning», no frame per word; two columns on a wide screen. */
-#course-terms .beginner-glossary{display:block;columns:2 26rem;column-gap:40px;margin:12px 0 0}
-#course-terms .beginner-glossary>div{display:block;break-inside:avoid;margin:0 0 6px;padding:0;border:0;border-radius:0;background:none}
-#course-terms .beginner-glossary dt{display:inline;color:var(--ink);font-weight:800}
-#course-terms .beginner-glossary dt::after{content:" — ";color:var(--muted);font-weight:400}
-#course-terms .beginner-glossary dd{display:inline;margin:0;color:var(--ink)}
-#course-terms .beginner-glossary+p{margin-top:12px}
-/* Preparation is one card. Its reference material and film open independently of the steps. */
-.lesson-intro{grid-column:1/-1;display:grid;gap:16px;min-width:0}
-.lesson-intro>.card--prep{min-width:0;container-type:inline-size;align-self:start}
-.prep-panel>.git-process{margin:0;padding-inline:0;border:0;background:none}
-@container(max-width:900px){
-  .lesson-goal .lesson-video__layout{grid-template-columns:minmax(0,1fr)}
-  .lesson-goal .lesson-video__chapters{max-height:280px}
+body:not(.route-page, .calculator-page) #guide-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding-block-end: var(--course-space-16);
 }
-.card--prep>.prep-panel{display:block}
-.prep-panel>summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none}
-.prep-panel>summary::-webkit-details-marker{display:none}
-.prep-panel>summary::before{content:"▸";color:var(--green);font-size:.85em;line-height:1;transition:transform .15s ease}
-.prep-panel[open]>summary::before{transform:rotate(90deg)}
-.prep-panel>summary>h2{margin:0;font:700 1.35rem/1.12 var(--display);letter-spacing:-.01em}
-.prep-panel[open]>summary{margin-bottom:14px}
-.prep-panel>:is(.prep-fold,.lesson-goal){margin:0;padding:0;border:0;border-radius:0;background:transparent}
-.prep-panel>:is(.prep-fold,.lesson-goal)>summary,.level-choice summary{min-height:44px;padding-block:10px;color:var(--green);font-weight:700;cursor:pointer}
-.prep-panel>p{color:var(--ink)}
-.prep-panel>p+details{margin-top:8px}
-.prep-panel details[open]>:last-child{margin-bottom:12px}
-.card--prep .workspace-map{padding:0;border:0;background:none}
-.lesson-goal__film{display:none}
-.lesson-goal:has(>.lesson-video:not([hidden])) .lesson-goal__film{display:inline}
-.lesson-intro>.step-toc{grid-column:auto;min-width:0;align-self:start}
-/* The contents beside the intro card is a compact list (28 px rows, 24 px targets), so the steps start near the card's end (L-stepsA-04). */
-.lesson-intro>.step-toc ol{gap:0}
-.lesson-intro>.step-toc a{padding:2px 0}
-@media(min-width:900px){
-  .lesson-intro:has(>.step-toc){grid-template-columns:minmax(0,1fr) minmax(16rem,32%)}
-  .lesson-intro>.step-toc{position:sticky;top:calc(var(--site-nav-reserve,154px) + 12px)}
+body:not(.route-page, .calculator-page) .lesson-top,
+body:not(.route-page, .calculator-page) .lesson-main {
+  min-width: 0;
 }
-.level-choice{grid-column:1/-1}
-.level-choice h2{font-size:1rem;margin:0 0 4px}
-.level-choice__options{display:flex;flex-wrap:wrap;align-items:start;gap:4px 24px}
-.level-choice__options details{min-width:0;max-width:70ch}
-.level-choice__options p{margin:0 0 8px}
-
-/* Page end: "Back to the learning path" on its own line, then back on the left and forward on the right. */
-@media(min-width:761px){
-  body[data-stage]:not(.route-page) .footer-nav{flex-wrap:wrap;row-gap:4px}
-  body[data-stage]:not(.route-page) .footer-nav>a:first-child:not(#prev-stage){flex-basis:100%}
-  body[data-stage]:not(.route-page) .footer-nav>#next-stage{margin-left:auto}
+body:not(.route-page, .calculator-page) .lesson-main {
+  margin-block-start: var(--course-space-12);
 }
-/* "Roles and limits" is a reference disclosure, not one more big card. */
-#guide-content>details.beginner-extra.card{padding:0}
-#guide-content>details.beginner-extra.card>summary{padding:12px 16px;font-size:1rem}
-
-/* A GitLab form mockup: one frame (the window), one "Training example" label (in the caption), the width of a real form. */
-.step-list .step-mockup{max-width:40rem;border:0;border-radius:0;background:none}
-.step-list .step-mockup__frame{padding:0;background:none}
-.step-list .step-mockup figcaption{padding:8px 0 0}
-
-/* Variant B of a step reads like variant A: same list size and indents, a gap under the lead paragraph. */
-.step-list .mode-b ol{display:grid;gap:7px;margin:10px 0 0;padding-left:1.35rem}
-.step-list .mode-b li{padding-left:3px;font-size:.9rem}
-
-/* A figure with "Back / Next": the buttons look like the other step buttons and sit above the panels. */
-.step-copy .course-figure.is-enhanced[data-figure-stepper]>.stepper{grid-area:1/1;margin:0 0 12px}
-.step-copy .course-figure.is-enhanced[data-figure-stepper]>.course-figure__panel{grid-area:2/1}
-.step-copy .course-figure[data-figure-stepper]>p{margin:10px 0 0}
-.step-copy .course-figure[data-figure-stepper]>figcaption{margin-top:10px}
-.step-copy .course-figure .stepper button{min-height:44px;padding:7px 14px;border:1px solid var(--green);border-radius:var(--course-radius-sm);background:var(--raised);color:var(--green);font-size:.9rem;font-weight:800}
-.step-copy .course-figure .stepper button:disabled{border-color:var(--line);color:var(--muted)}
-
-/* Paragraphs of "Why" after the first one: ordinary step text, plaques with air around them. */
-.step-why-more{margin:0 0 12px}
-.step-why-more>div{margin:10px 0 0;color:var(--ink);font-size:.94rem;line-height:1.6}
-.step-why-more .factory-claims{margin:16px 0}
-
-.course-figure--history .course-figure__viewport>svg{width:var(--diagram-width);min-width:var(--diagram-width)}
-
-/* The Git map: arrows sit in a real gap between the stage cards instead of on their borders. */
-@media(min-width:761px){
-  .git-process__fold>.git-process-map{column-gap:24px;padding-inline-start:0}
-  .git-process-map li:not(:nth-child(4)):not(:last-child)::after{left:calc(100% + 1px);right:auto;width:24px;text-align:center;transform:translateY(-50%)}
+body:not(.route-page, .calculator-page) .lesson-top > * + *,
+body:not(.route-page, .calculator-page) .lesson-main > * + * {
+  margin-block-start: var(--course-space-12);
 }
 
-/* Role picker: one row of role buttons, no frame around them, the chosen role keeps only its left stripe. */
-.step-copy .course-figure[data-figure-pick]{padding:0;border:0;background:none;box-shadow:none}
-.step-copy .course-figure[data-figure-pick] .lane{border-width:0 0 0 4px;border-radius:0}
-/* The Git map stands before the steps, so it folds into one line of the eight stages; the cards, diagram and notes open on demand. */
-.git-process:has(>.git-process__fold){padding-block:12px}
-.git-process__fold>summary{display:block;padding:4px 0 4px 22px;position:relative;list-style:none;cursor:pointer}
-.git-process__fold>summary::-webkit-details-marker{display:none}
-.git-process__fold>summary::before{content:"";position:absolute;left:4px;top:11px;border:5px solid transparent;border-left:7px solid var(--green);transition:transform .15s}
-.git-process__fold[open]>summary::before{transform:rotate(90deg);transform-origin:3px 5px}
-.git-process__fold>summary h2{display:inline;margin:0}
-.git-process-strip{display:block;margin-top:6px;color:var(--ink);font-size:.94rem;font-weight:600}
-.git-process-strip>span:not([aria-hidden]){white-space:nowrap}
-.git-process-strip>[aria-hidden]{color:var(--green);font-weight:800}
-.git-process__more{display:inline-block;margin-top:4px;color:var(--green);font-size:.9rem;font-weight:800}
-.git-process__fold[open]>summary{margin-bottom:12px}
-.git-process__fold[open] .git-process__more{display:none}
-.git-process__fold>.gitlab-workflow{margin-top:14px}
-
-body[data-stage]:not(.route-page) .proof>strong{font-size:1rem;color:var(--ink)}
-.step-copy .course-figure.is-enhanced[data-figure-stepper]>p{grid-row:3}
-.step-copy .course-figure.is-enhanced[data-figure-stepper]>p+figcaption{grid-row:4}
-
-.step-additional>div>section{margin:12px 0;padding:0;border:0;background:none}
-.step-additional>div>section>h4{margin:0 0 4px;color:var(--ink);font:700 1rem/1.4 var(--body)}
-
-@media(min-width:1300px){
-  body[data-stage] .hero{grid-template-columns:minmax(0,1fr) 24rem}
-  [data-stage="0"] #step-05 .course-figure.is-enhanced[data-figure-stepper]>.course-figure__panel{grid-area:1/1}
-  [data-stage="0"] #step-05 .course-figure__panel>.course-figure__stages{margin-inline-end:20rem}
-  [data-stage="0"] #step-05 .course-figure.is-enhanced[data-figure-stepper]>.stepper{align-self:start;justify-self:end;z-index:1;margin:16px 0 0}
+/* Contents: a popover below 1280 px, a sticky column in the margin from 1280 px. */
+body:not(.route-page, .calculator-page) .step-toc {
+  position: fixed;
+  inset: auto;
+  inset-block-start: calc(var(--course-header-height) + var(--course-space-2));
+  inset-inline-end: var(--course-page-gutter);
+  box-sizing: border-box;
+  width: min(360px, calc(100vw - (2 * var(--course-page-gutter))));
+  max-block-size: calc(100dvh - var(--course-header-height) - var(--course-space-12));
+  margin: 0;
+  padding: var(--course-space-4);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: var(--course-radius-md);
+  background: var(--course-paper-1);
+  color: var(--course-ink-strong);
+  box-shadow: var(--course-shadow-pop);
+}
+body:not(.route-page, .calculator-page) .step-toc h2 {
+  margin-block: 0 var(--course-space-2);
+  font-size: var(--course-text-body);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+body:not(.route-page, .calculator-page) .step-toc__close {
+  position: absolute;
+  inset-block-start: var(--course-space-1);
+  inset-inline-end: var(--course-space-2);
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--course-radius-sm);
+  background: none;
+  color: var(--course-ink-muted);
+  cursor: pointer;
+}
+body:not(.route-page, .calculator-page) .step-toc__close svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+body:not(.route-page, .calculator-page) .step-toc ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border-inline-start: 1px solid var(--course-line);
+  list-style: none;
+}
+body:not(.route-page, .calculator-page) .step-toc li + li {
+  margin-block-start: 0;
+}
+body:not(.route-page, .calculator-page) .step-toc a {
+  position: relative;
+  display: block;
+  padding-block: var(--course-space-3);
+  padding-inline: var(--course-space-4) var(--course-space-2);
+  color: var(--course-ink-muted);
+  font-size: var(--course-text-body);
+  line-height: 1.375;
+  text-decoration: none;
+}
+body:not(.route-page, .calculator-page) .step-toc a:hover {
+  color: var(--course-green-deep);
+}
+body:not(.route-page, .calculator-page) .step-toc a[aria-current] {
+  color: var(--course-ink-strong);
+  font-weight: 600;
+}
+body:not(.route-page, .calculator-page) .step-toc a[aria-current]::before {
+  content: '';
+  position: absolute;
+  inset-block: var(--course-space-1);
+  inset-inline-start: -2px;
+  width: 3px;
+  background: var(--course-green);
+}
+body:not(.route-page, .calculator-page) .step-toc__time {
+  margin-block-start: var(--course-space-3);
+  color: var(--course-ink-muted);
+  font-size: var(--course-text-note);
+  line-height: 1.5385;
 }
 
-.prep-fold[open]>summary>.terms-count{display:none}
-.mode-switch{grid-column:1/-1}
-.step-copy>.step-mockup{width:min(100%,40rem)}
-#guide-content.mode-enhanced[data-mode="b"] .step-instructions--mode-a+.step-mockup{display:none}
-
-.step-list .step-tail>details.step-trouble[open]>div{border-inline-start:3px solid var(--amber);background:var(--course-amber-soft)}
-.step-list .step-tail>details.step-trouble:not(.example-details)>div,
-.step-list .step-tail>details.step-trouble:not(.example-details)>div p{font-size:15px!important;max-width:78ch}
-.step-additional>div>section.step-model{padding:12px;border-inline-start:3px solid var(--blue);background:var(--blue-soft)}
-.step-additional .step-model__body{padding:0}
-
-.step-reference__image>a.shot-crop{overflow:hidden}
-.step-reference__image>a.shot-crop>img{position:absolute;left:var(--image-left);top:var(--image-top);width:var(--image-width);max-width:none;height:auto}
-
-.step-link--download::after{content:none}
-/* A resource link already carries its own ↗ (markGuideResourceLinks): the step link adds no second one. */
-.step-link:has(.guide-newtab)::after{content:none}
-@media(min-width:1300px){
-  [data-stage="1"] #step-01 .step-links{flex-wrap:nowrap;gap:6px}
-  [data-stage="1"] #step-01 .step-links>.step-link{padding-inline:7px}
-  [data-stage="0a"] .course-figure--history{width:min(100%,calc(var(--diagram-width) + 42px))}
-  [data-stage="0a"] .course-figure--wide svg .course-figure__title{font-size:17px}
-  [data-stage="0a"] .course-figure--wide svg .course-figure__small{font-size:14px}
-  [data-stage="0a"] .course-figure--wide .course-figure__viewport>svg[viewBox^="0 0 1200 "]{width:1200px}
-  [data-stage="0a"] .gitlab-workflow .course-figure__viewport>svg{min-width:0;width:min(100%,800px)}
+@media (width >= 1280px) {
+  body:not(.route-page, .calculator-page) #guide-content {
+    grid-template-columns: 232px minmax(0, 1fr);
+    column-gap: var(--course-space-12);
+    align-items: start;
+  }
+  body:not(.route-page, .calculator-page) .lesson-top {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  body:not(.route-page, .calculator-page) .step-toc {
+    display: block;
+    position: sticky;
+    inset: auto;
+    inset-block-start: calc(var(--course-header-height) + var(--course-space-6));
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: start;
+    width: auto;
+    max-block-size: calc(100dvh - var(--course-header-height) - var(--course-space-16));
+    padding: 0;
+    overflow: auto;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  body:not(.route-page, .calculator-page) .step-toc__close {
+    display: none;
+  }
+  body:not(.route-page, .calculator-page) .step-toc h2 {
+    margin-block-end: var(--course-space-2);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+  body:not(.route-page, .calculator-page) .step-toc a {
+    padding-block: 6px;
+    padding-inline: var(--course-space-4) var(--course-space-2);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+  body:not(.route-page, .calculator-page) .step-toc a[aria-current]::before {
+    inset-block: var(--course-space-1);
+  }
+  body:not(.route-page, .calculator-page) .lesson-main {
+    grid-column: 2;
+    grid-row: 2;
+  }
 }
-/* Table cells: a link breaks between words, never inside a word. */
-td a,th a{overflow-wrap:break-word}
+
+/* Learning goals and film. */
+body:not(.route-page, .calculator-page) .lesson-goal {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+body:not(.route-page, .calculator-page) .lesson-goal h2 {
+  margin-block-end: var(--course-space-3);
+  font-size: var(--course-text-lead);
+  font-weight: 600;
+  line-height: 1.5556;
+  letter-spacing: 0;
+}
+body:not(.route-page, .calculator-page) .lesson-goal ul {
+  display: grid;
+  gap: var(--course-space-2);
+  max-width: var(--course-measure);
+  padding-inline-start: var(--course-space-6);
+}
+body:not(.route-page, .calculator-page) .lesson-goal li::marker {
+  color: var(--course-ink-muted);
+}
+body:not(.route-page, .calculator-page) .lesson-goal > .lesson-video {
+  margin-block-start: var(--course-space-12);
 }
 
-/* Exceptions of these pages to the shared frame and to later layers. */
+/* Level choice and preparation folds. */
+body:not(.route-page, .calculator-page) .level-choice h2 {
+  margin-block-end: var(--course-space-3);
+  font-size: var(--course-text-lead);
+  font-weight: 600;
+  line-height: 1.5556;
+  letter-spacing: 0;
+}
+body:not(.route-page, .calculator-page) .level-choice__options {
+  display: grid;
+  gap: 0;
+  border-block-start: 1px solid var(--course-line);
+}
+body:not(.route-page, .calculator-page) .level-choice__options details {
+  border-block-end: 1px solid var(--course-line);
+}
+body:not(.route-page, .calculator-page) .level-choice__options p {
+  max-width: var(--course-measure);
+  padding-block-end: var(--course-space-3);
+  padding-inline-start: var(--course-space-6);
+  color: var(--course-ink-muted);
+  font-size: var(--course-text-small);
+  line-height: 1.4286;
+}
+body:not(.route-page, .calculator-page) .level-choice__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--course-space-2) var(--course-space-6);
+}
+body:not(.route-page, .calculator-page) .level-choice + .card--prep {
+  margin-block-start: 0;
+}
+body:not(.route-page, .calculator-page) .level-choice + .card--prep .prep-panel {
+  border-block-start: 0;
+}
+body:not(.route-page, .calculator-page) .card--prep {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+body:not(.route-page, .calculator-page) .prep-panel {
+  border-block-start: 1px solid var(--course-line);
+  border-block-end: 1px solid var(--course-line);
+}
+body:not(.route-page, .calculator-page) .prep-panel > summary {
+  min-height: 56px;
+}
+body:not(.route-page, .calculator-page) .prep-panel > summary h2 {
+  margin: 0;
+  font-size: var(--course-text-body);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+body:not(.route-page, .calculator-page) .prep-panel > p,
+body:not(.route-page, .calculator-page) .prep-panel > section,
+body:not(.route-page, .calculator-page) .prep-panel > div {
+  max-width: var(--course-measure);
+  margin-block-start: var(--course-space-3);
+  padding-inline-start: var(--course-space-6);
+}
+body:not(.route-page, .calculator-page) .prep-fold {
+  border-block-start: 1px solid var(--course-line);
+}
+body:not(.route-page, .calculator-page) .prep-fold:last-child {
+  border-block-end: 1px solid var(--course-line);
+}
+body:not(.route-page, .calculator-page) .prep-panel > p + p {
+  margin-block-start: var(--course-space-3);
+}
+body:not(.route-page, .calculator-page) .prep-fold > div,
+body:not(.route-page, .calculator-page) .prep-fold > section {
+  padding-block-end: var(--course-space-3);
+  padding-inline-start: var(--course-space-6);
+}
+body:not(.route-page, .calculator-page) .prep-fold > div > ul,
+body:not(.route-page, .calculator-page) .prep-fold > section ul {
+  max-width: var(--course-measure);
+}
+body:not(.route-page, .calculator-page) .prep-panel > p + details {
+  margin-block-start: var(--course-space-2);
+}
+body:not(.route-page, .calculator-page) .card--prep .workspace-map {
+  margin-block-start: var(--course-space-3);
+  padding-inline-start: var(--course-space-6);
+}
+
+/* One quiet disclosure row for every folded block of a step. */
+body:not(.route-page, .calculator-page) :is(
+    .prep-panel,
+    .prep-fold,
+    .level-choice__options details,
+    .beginner-extra,
+    .step-screenshots,
+    .step-platforms,
+    .step-example,
+    .step-trouble,
+    .step-model,
+    .step-additional,
+    .example-details,
+    .mode-b
+  )
+  > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--course-space-2);
+  min-height: 44px;
+  padding-block: var(--course-space-2);
+  padding-inline: 0;
+  color: var(--course-ink-strong);
+  font-size: var(--course-text-body);
+  font-weight: 600;
+  line-height: 1.5;
+  list-style: none;
+  cursor: pointer;
+}
+body:not(.route-page, .calculator-page) :is(
+    .prep-panel,
+    .prep-fold,
+    .level-choice__options details,
+    .beginner-extra,
+    .step-screenshots,
+    .step-platforms,
+    .step-example,
+    .step-trouble,
+    .step-model,
+    .step-additional,
+    .example-details,
+    .mode-b
+  )
+  > summary:hover {
+  color: var(--course-green-deep);
+}
+body:not(.route-page, .calculator-page) :is(
+    .prep-panel,
+    .prep-fold,
+    .level-choice__options details,
+    .beginner-extra,
+    .step-screenshots,
+    .step-platforms,
+    .step-example,
+    .step-trouble,
+    .step-model,
+    .step-additional,
+    .example-details,
+    .mode-b
+  )
+  > summary::-webkit-details-marker {
+  display: none;
+}
+body:not(.route-page, .calculator-page) :is(
+    .prep-panel,
+    .prep-fold,
+    .level-choice__options details,
+    .beginner-extra,
+    .step-screenshots,
+    .step-platforms,
+    .step-example,
+    .step-trouble,
+    .step-model,
+    .step-additional,
+    .example-details,
+    .mode-b
+  )
+  > summary::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-inline: 3px 4px;
+  border: solid var(--course-green);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+[dir='rtl']
+  body:not(.route-page, .calculator-page)
+  :is(
+    .prep-panel,
+    .prep-fold,
+    .level-choice__options details,
+    .beginner-extra,
+    .step-screenshots,
+    .step-platforms,
+    .step-example,
+    .step-trouble,
+    .step-model,
+    .step-additional,
+    .example-details,
+    .mode-b
+  ):not([open])
+  > summary::before {
+  transform: rotate(135deg);
+}
+body:not(.route-page, .calculator-page) :is(
+    .prep-panel,
+    .prep-fold,
+    .level-choice__options details,
+    .beginner-extra,
+    .step-screenshots,
+    .step-platforms,
+    .step-example,
+    .step-trouble,
+    .step-model,
+    .step-additional,
+    .example-details,
+    .mode-b
+  )[open]
+  > summary::before {
+  transform: rotate(45deg);
+}
+/* Steps. */
+body:not(.route-page, .calculator-page) #work-steps {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+body:not(.route-page, .calculator-page) #work-steps > h2 {
+  margin-block-end: var(--course-space-6);
+}
+body:not(.route-page, .calculator-page) .step-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+body:not(.route-page, .calculator-page) .step-list > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: var(--course-space-4);
+  padding-block: var(--course-space-12);
+  border-block-start: 1px solid var(--course-line);
+}
+body:not(.route-page, .calculator-page) .step-list > li:first-child {
+  padding-block-start: var(--course-space-6);
+  border-block-start: 0;
+}
+body:not(.route-page, .calculator-page) .step-list > li:last-child {
+  padding-block-end: 0;
+}
+body:not(.route-page, .calculator-page) .step-number {
+  display: grid;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  justify-self: start;
+  place-items: center;
+  width: 32px;
+  min-height: 32px;
+  border: 1px solid var(--course-line-control);
+  border-radius: var(--course-radius-pill);
+  background: var(--course-paper-1);
+  color: var(--course-ink-strong);
+  font-size: var(--course-text-small);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+body:not(.route-page, .calculator-page) .step-copy {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+body:not(.route-page, .calculator-page) .step-copy > h3 {
+  margin-block: 0 var(--course-space-2);
+  font-size: var(--course-text-h3);
+  font-weight: 700;
+  line-height: 1.2727;
+  letter-spacing: -0.01em;
+  overflow-wrap: normal;
+  hyphens: manual;
+}
+body:not(.route-page, .calculator-page) .step-copy > * + * {
+  margin-block-start: var(--course-space-4);
+}
+body:not(.route-page, .calculator-page) .step-copy p,
+body:not(.route-page, .calculator-page) .step-copy li {
+  max-width: var(--course-measure);
+}
+body:not(.route-page, .calculator-page) .step-why-more > div {
+  margin-block-start: var(--course-space-3);
+  max-width: var(--course-measure);
+  color: var(--ink);
+  font-size: var(--course-text-body);
+  line-height: 1.625;
+}
+body:not(.route-page, .calculator-page) .step-instructions {
+  --action-list-indent: var(--course-space-6);
+  --action-text-indent: 2px;
+}
+body:not(.route-page, .calculator-page) .step-actions {
+  margin: 0;
+  padding-inline-start: var(--action-list-indent);
+}
+body:not(.route-page, .calculator-page) .step-actions > li + li {
+  margin-block-start: var(--course-space-3);
+}
+body:not(.route-page, .calculator-page) .step-actions li > :is(ul, ol) {
+  margin-block: var(--course-space-2);
+}
+body:not(.route-page, .calculator-page) .step-instructions :is(.terminal-copy, .step-example) {
+  max-inline-size: 100%;
+}
+body:not(.route-page, .calculator-page) .step-example > .example-toolbar {
+  flex-wrap: wrap;
+}
+body:not(.route-page, .calculator-page) .step-example > .example-toolbar > :first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: normal;
+}
+body:not(.route-page, .calculator-page) .step-example > .example-toolbar > .copy-example {
+  flex: none;
+}
+body:not(.route-page, .calculator-page) .step-git-note {
+  max-width: var(--course-measure);
+  color: var(--muted);
+  font-size: var(--course-text-note);
+  line-height: 1.5385;
+}
+body:not(.route-page, .calculator-page) .step-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--course-space-2) var(--course-space-6);
+  align-items: center;
+  margin-block-start: var(--course-space-6);
+}
+body:not(.route-page, .calculator-page) .step-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--course-text-small);
+  font-weight: 600;
+  line-height: 1.4286;
+}
+body:not(.route-page, .calculator-page) .step-additional {
+  margin-block-start: var(--course-space-3);
+}
+body:not(.route-page, .calculator-page) .step-additional > summary {
+  color: var(--muted);
+}
+body:not(.route-page, .calculator-page) .step-additional > div {
+  padding-inline-start: var(--course-space-6);
+}
+body:not(.route-page, .calculator-page) .step-tail > details > div,
+body:not(.route-page, .calculator-page) .step-copy > details > div {
+  padding-block-end: var(--course-space-3);
+  padding-inline-start: var(--course-space-6);
+  color: var(--ink);
+  font-size: var(--course-text-small);
+  line-height: 1.4286;
+}
+body:not(.route-page, .calculator-page) .step-tail > details > div p,
+body:not(.route-page, .calculator-page) .step-copy > details > div p {
+  max-width: var(--course-measure);
+  margin-block-start: var(--course-space-2);
+}
+body:not(.route-page, .calculator-page) .step-platforms > div,
+body:not(.route-page, .calculator-page) .step-screenshots .step-screenshot-grid {
+  padding-inline-start: var(--course-space-6);
+}
+
+/* Step title with the number and the title on one line. */
+.step-title {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: var(--course-space-3);
+  align-items: start;
+}
+
+/* Self-check. */
+body:not(.route-page, .calculator-page) .lesson-main > .card:has(> #lesson-check) {
+  padding-block-start: var(--course-space-12);
+  border-block-start: 1px solid var(--course-line);
+}
+body:not(.route-page, .calculator-page) #lesson-check {
+  margin-block-end: var(--course-space-4);
+}
+body:not(.route-page, .calculator-page) .lesson-outcome {
+  max-width: var(--course-measure);
+  margin-block-end: var(--course-space-4);
+  color: var(--ink);
+  font-size: var(--course-text-body);
+  line-height: 1.625;
+}
+body:not(.route-page, .calculator-page) .check {
+  max-width: var(--course-measure);
+  border-block-start: 1px solid var(--course-line);
+}
+body:not(.route-page, .calculator-page) .check li {
+  border-block-end: 1px solid var(--course-line);
+  font-size: var(--course-text-body);
+  line-height: 1.625;
+}
+body:not(.route-page, .calculator-page) .course-application,
+body:not(.route-page, .calculator-page) .reading-time {
+  max-width: var(--course-measure);
+  margin-block-start: var(--course-space-4);
+  color: var(--course-ink-muted);
+  font-size: var(--course-text-small);
+  line-height: 1.4286;
+}
+body:not(.route-page, .calculator-page) .course-application strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+body:not(.route-page, .calculator-page) .submission-note {
+  margin-block-start: var(--course-space-4);
+}
+body:not(.route-page, .calculator-page) .card--wide.beginner-extra {
+  margin-block-start: var(--course-space-12);
+  padding-block: var(--course-space-4);
+  border-block-start: 1px solid var(--course-line);
+  border-block-end: 1px solid var(--course-line);
+}
+
+@media (width < 1024px) {
+  body:not(.route-page, .calculator-page) .step-list > li {
+    padding-block: calc(var(--course-space-6) + var(--course-space-2));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.route-page, .calculator-page) summary::before {
+    transition: transform 160ms ease-out;
+  }
+}
+}
+
 @layer overrides {
-@media(min-width:761px){
-  html.has-course-route body[data-stage]:not(.route-page) .site-crumbs{padding-top:32px}
+body:not(.route-page, .calculator-page) .reading-time {
+  margin-block: var(--course-space-4) 0;
+  color: var(--course-ink-muted);
+  font-size: var(--course-text-small);
+  line-height: 1.4286;
 }
+/* The lesson sheet fills the viewport; contours belong only to the landing and the poster. */
+html[data-atmos]:has(body:not(.route-page)) {
+  background: var(--course-paper-1);
 }
-
-/* Without scripts nothing measures the route strip, so it stays in the page flow instead of covering the text. */
-@layer motion {
-html:not(.has-course-route) .course-route{position:static;margin:0 auto 16px;transform:none;max-width:100%}
+html[data-atmos]:has(body:not(.route-page)) body::before,
+html[data-atmos]:has(body:not(.route-page)) body::after {
+  display: none;
+}
+@media (width < 480px) {
+  body:not(.route-page, .calculator-page) .step-why code,
+  body:not(.route-page, .calculator-page) .step-result code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
 }

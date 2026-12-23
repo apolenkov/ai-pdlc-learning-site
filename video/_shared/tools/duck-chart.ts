@@ -1,5 +1,9 @@
 import { execFileSync } from 'node:child_process';
 
+const TARGET_PATH_COLOR = '#d24';
+const MUSIC_COLOR = '#888';
+const DUCKED_COLOR = '#1b6ca8';
+
 export interface ChartWord {
   t0: number;
   t1: number;
@@ -84,7 +88,14 @@ function makeSvg(chart: DuckChart): string {
   const bottom = 66;
   const plotWidth = width - left - right;
   const plotHeight = height - top - bottom;
-  const targetPath = levelPath(chart.musicRms, chart.starts, chart.sampleRate, '#d24', 1, -5);
+  const targetPath = levelPath(
+    chart.musicRms,
+    chart.starts,
+    chart.sampleRate,
+    TARGET_PATH_COLOR,
+    1,
+    -5,
+  );
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`,
     '<rect width="100%" height="100%" fill="white"/>',
@@ -97,7 +108,7 @@ function makeSvg(chart: DuckChart): string {
     '<defs>',
     `<clipPath id="plot-clip"><rect x="${left}" y="${top}" width="${plotWidth}" height="${plotHeight}"/></clipPath>`,
     '</defs>',
-    `<g clip-path="url(#plot-clip)">${wordSpans(chart.words).join('')}${levelPath(chart.musicRms, chart.starts, chart.sampleRate, '#888', 1)}${levelPath(chart.duckedRms, chart.starts, chart.sampleRate, '#1b6ca8', 1.3)}${targetPath}</g>`,
+    `<g clip-path="url(#plot-clip)">${wordSpans(chart.words).join('')}${levelPath(chart.musicRms, chart.starts, chart.sampleRate, MUSIC_COLOR, 1)}${levelPath(chart.duckedRms, chart.starts, chart.sampleRate, DUCKED_COLOR, 1.3)}${targetPath}</g>`,
     `<g font-family="Arial, sans-serif" font-size="11"><line x1="${width - 320}" y1="${height - 32}" x2="${width - 295}" y2="${height - 32}" stroke="#888"/><text x="${width - 290}" y="${height - 28}">музыка (до дака)</text><line x1="${width - 182}" y1="${height - 32}" x2="${width - 157}" y2="${height - 32}" stroke="#1b6ca8"/><text x="${width - 152}" y="${height - 28}">музыка (дак под голос)</text></g>`,
     '</svg>',
   ].join('\n');

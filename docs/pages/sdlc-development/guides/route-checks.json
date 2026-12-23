@@ -1,0 +1,153 @@
+{
+  "0": [
+    "goal-and-analysis-place",
+    "intent-matches-request",
+    "requirements-from-intent",
+    "next-step-and-file"
+  ],
+  "1": [
+    "intent-from-source",
+    "personal-branch",
+    "sections-and-scenarios",
+    "resolved-question-removed",
+    "version-published"
+  ],
+  "2": [
+    "continues-step-one",
+    "draft-five-questions",
+    "scenarios-preserved",
+    "mr-targets-previous-branch",
+    "approval-renewed",
+    "merged-after-approval",
+    "comments-moved-to-file",
+    "architect-condition"
+  ],
+  "3": [
+    "continues-step-two",
+    "openspec-initialized",
+    "change-counts-traceable",
+    "spec-removed-after-table",
+    "validate-form-review-meaning",
+    "mr-merged-after-approval",
+    "handoff-without-implementation"
+  ],
+  "0a": [
+    "preview-heading-sections",
+    "empty-result-disabled",
+    "history-four-commits",
+    "shared-part-merged"
+  ],
+  "sdd": [
+    "requirement-implementation-verification",
+    "proposal-and-delta-purpose",
+    "validate-form-review-meaning",
+    "standard-rules-steps",
+    "next-metarepository"
+  ],
+  "metarepo": [
+    "task-identifies-context",
+    "contract-filled",
+    "head-matches-agreed-sha",
+    "store-doctor-and-push",
+    "proposal-behavior-scenarios",
+    "change-requests-linked",
+    "active-specs-and-archive",
+    "release-confirmed-separately",
+    "external-source-pointer"
+  ],
+  "4-team": [
+    "why-metarepository",
+    "six-roles-review",
+    "repository-layouts",
+    "gitlab-checks-agreement",
+    "next-step-five"
+  ],
+  "3-star": [
+    "base-published-fork",
+    "skill-prepared-pair",
+    "versions-verified",
+    "discussion-confirmed-fields",
+    "scenarios-recounted",
+    "independent-review",
+    "handoff-without-transfer"
+  ],
+  "4-new": [
+    "repository-files-present",
+    "requirements-backed",
+    "tasks-open-no-code",
+    "independent-review",
+    "approval-current-version",
+    "main-spec-after-archive"
+  ],
+  "4-legacy": [
+    "main-spec-not-edited",
+    "discrepancies-resolved",
+    "stale-defect-in-current-state",
+    "review-roles",
+    "next-request-new-change"
+  ],
+  "architecture": [
+    "two-options-assessed",
+    "design-check-boundaries",
+    "adr-complete",
+    "adr-links-revisit",
+    "design-sections-kept"
+  ],
+  "delivery": [
+    "code-merged-sha",
+    "scenarios-linked-checks",
+    "tasks-confirmed-merged",
+    "archive-updated",
+    "main-spec-matches"
+  ],
+  "testing": [
+    "verification-columns",
+    "expected-from-requirement",
+    "core-cases-checked",
+    "failure-question-recorded",
+    "intentional-code-error"
+  ],
+  "release": [
+    "release-fields",
+    "verification-link-commit",
+    "return-path-tested",
+    "post-release-decision",
+    "learning-environment-named"
+  ],
+  "observation": [
+    "observation-facts-filled",
+    "baseline-not-invented",
+    "other-explanation-named",
+    "decision-and-owner",
+    "new-intent-named"
+  ],
+  "i1": [
+    "problem-user-words",
+    "outcome-describes-change",
+    "impact-number",
+    "measurement-method-deadline",
+    "writer-and-approver"
+  ],
+  "i2": [
+    "affected-people-parts",
+    "explicit-non-goals",
+    "constraints-named",
+    "open-question-addressee",
+    "structure-vs-meaning"
+  ],
+  "i3": [
+    "standalone-changes",
+    "no-calendar-promises",
+    "change-identifiers",
+    "meaningful-dependencies",
+    "risk-response-plan",
+    "plan-roles"
+  ],
+  "i4": [
+    "linter-structure",
+    "meaning-checked",
+    "comments-resolved",
+    "single-approval",
+    "handoff-recorded"
+  ]
+}

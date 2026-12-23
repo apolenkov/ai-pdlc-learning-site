@@ -1,6 +1,6 @@
-import type { GuideShape } from './lesson-contract-common.ts';
-import { fullRevision, revisitCondition, taskQuestion } from './lesson-testing-contract.ts';
+import { type GuideShape, replaceCheckText } from './lesson-contract-common.ts';
 import type { SabotageCase } from './lesson-test-support.ts';
+import { fullRevision, revisitCondition, taskQuestion } from './lesson-testing-contract.ts';
 
 const step = (guide: GuideShape) => guide.steps[0]!;
 const example = (guide: GuideShape) => step(guide).example!.content;
@@ -11,10 +11,13 @@ const template = (guide: GuideShape) => step(guide).examples![0]!.content;
 const setTemplate = (guide: GuideShape, content: string) => {
   step(guide).examples![0]!.content = content;
 };
-const replaceExample = (guide: GuideShape, from: string | RegExp, to = '') =>
+
+const replaceExample = (guide: GuideShape, from: string | RegExp, to = '') => {
   setExample(guide, example(guide).replace(from, to));
-const replaceTemplate = (guide: GuideShape, from: string | RegExp, to = '') =>
+};
+const replaceTemplate = (guide: GuideShape, from: string | RegExp, to = '') => {
   setTemplate(guide, template(guide).replace(from, to));
+};
 
 const frameCases = (): SabotageCase[] => [
   ['goal', (guide) => (guide.summary = '')],
@@ -24,69 +27,99 @@ const frameCases = (): SabotageCase[] => [
 const exampleCases = (): SabotageCase[] => [
   [
     'example marks the revision and run as invented',
-    (guide) =>
-      replaceExample(guide, /^Ревизия и прогон учебные, вымышлены; SHA полный, 40 знаков\.\n/mu),
+    (guide) => {
+      replaceExample(guide, /^Ревизия и прогон учебные, вымышлены; SHA полный, 40 знаков\.\n/mu);
+    },
   ],
   [
     'example uses a short revision',
-    (guide) => setExample(guide, example(guide).replaceAll(fullRevision, '4f2c9a1')),
+    (guide) => {
+      setExample(guide, example(guide).replaceAll(fullRevision, '4f2c9a1'));
+    },
   ],
   [
     'example requirement path',
-    (guide) =>
+    (guide) => {
       replaceExample(
         guide,
         'Требование: openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md.',
-      ),
+      );
+    },
   ],
   [
     'example six columns',
-    (guide) =>
+    (guide) => {
       replaceExample(
         guide,
         '| Требование | Условие | Данные | Ожидаемый результат | Где проверяется | Итог на ревизии |',
         '| Требование | Условие | Данные | Ожидаемый результат | Где проверяется |',
-      ),
+      );
+    },
   ],
   [
     'example expected result column',
-    (guide) => replaceExample(guide, 'Ожидаемый результат', 'Результат'),
+    (guide) => {
+      replaceExample(guide, 'Ожидаемый результат', 'Результат');
+    },
   ],
   [
     'example boundary row',
-    (guide) => replaceExample(guide, /^\| Диапазон суммы \| Верхняя граница включена.*\n/mu),
+    (guide) => {
+      replaceExample(guide, /^\| Диапазон суммы \| Верхняя граница включена.*\n/mu);
+    },
   ],
   [
     'example successful calculation',
-    (guide) =>
-      setExample(guide, example(guide).replace(/^\| Диапазон суммы \| .*ошибки нет.*\n/gmu, '')),
+    (guide) => {
+      setExample(guide, example(guide).replace(/^\| Диапазон суммы \| .*ошибки нет.*\n/gmu, ''));
+    },
   ],
   [
     'example invalid input row',
-    (guide) => replaceExample(guide, /^\| Диапазон суммы \| Неверный ввод: ниже минимума.*\n/mu),
+    (guide) => {
+      replaceExample(guide, /^\| Диапазон суммы \| Неверный ввод: ниже минимума.*\n/mu);
+    },
   ],
   [
     'example intentional error line',
-    (guide) => replaceExample(guide, /^Одной правкой внести намеренную ошибку в код.*\n/mu),
+    (guide) => {
+      replaceExample(guide, /^Одной правкой внести намеренную ошибку в код.*\n/mu);
+    },
   ],
   [
     'example intentional error heading',
-    (guide) => replaceExample(guide, '## Намеренная ошибка в коде', '## Проверка'),
+    (guide) => {
+      replaceExample(guide, '## Намеренная ошибка в коде', '## Проверка');
+    },
   ],
   [
     'example external failure row',
-    (guide) => replaceExample(guide, /^\| Диапазон суммы \| Сбой системы банка.*\n/mu),
+    (guide) => {
+      replaceExample(guide, /^\| Диапазон суммы \| Сбой системы банка.*\n/mu);
+    },
   ],
   [
     'example external failure place',
-    (guide) => replaceExample(guide, '— (после ответа владельца продукта)', 'вручную'),
+    (guide) => {
+      replaceExample(guide, '— (после ответа владельца продукта)', 'вручную');
+    },
   ],
-  ['example revisit condition', (guide) => replaceExample(guide, revisitCondition)],
+  [
+    'example revisit condition',
+    (guide) => {
+      replaceExample(guide, revisitCondition);
+    },
+  ],
 ];
 
 const templateCases = (): SabotageCase[] => [
   ['template', (guide) => (step(guide).examples = [])],
-  ['template task question', (guide) => replaceTemplate(guide, taskQuestion)],
+  [
+    'template task question',
+    (guide) => {
+      replaceTemplate(guide, taskQuestion);
+    },
+  ],
   [
     'template says to overwrite the file',
     (guide) => {
@@ -95,40 +128,45 @@ const templateCases = (): SabotageCase[] => [
   ],
   [
     'template expected result placeholder',
-    (guide) =>
+    (guide) => {
       setTemplate(
         guide,
         template(guide).replaceAll('<ожидаемый результат из требования>', '<ожидаемый результат>'),
-      ),
+      );
+    },
   ],
   [
     'template check place',
-    (guide) =>
-      setTemplate(guide, template(guide).replaceAll('вручную', '').replaceAll('автотест', '')),
+    (guide) => {
+      setTemplate(guide, template(guide).replaceAll('вручную', '').replaceAll('автотест', ''));
+    },
   ],
   [
     'template failure row',
-    (guide) =>
-      replaceTemplate(guide, /^\| <название требования> \| <условие: сбой системы банка>.*\n/mu),
+    (guide) => {
+      replaceTemplate(guide, /^\| <название требования> \| <условие: сбой системы банка>.*\n/mu);
+    },
   ],
   [
     'template missing automated test fallback',
-    (guide) =>
+    (guide) => {
       replaceTemplate(
         guide,
         'Если тест не упал, автотеста на это поведение нет: записать это и проверить вручную.',
-      ),
+      );
+    },
   ],
   [
     'template repeats the example boundaries',
-    (guide) =>
+    (guide) => {
       setTemplate(
         guide,
         template(guide).replace(
           taskQuestion,
           `${taskQuestion}\nСхема и пример — о другой части изменения — границы суммы 10 000 и 100 000 000 ₽ включительно; их строки не переносите.`,
         ),
-      ),
+      );
+    },
   ],
 ];
 
@@ -194,31 +232,45 @@ const selfCheckCases = (): SabotageCase[] => [
   ['self-check', (guide) => (guide.check = guide.check.slice(0, 2))],
   [
     'self-check item 1',
-    (guide) => (guide.check[0] = guide.check[0]!.replace('требование, условие', 'требование')),
+    (guide) => {
+      replaceCheckText(guide, 0, (text) => text.replace('требование, условие', 'требование'));
+    },
   ],
   [
     'self-check item 2',
-    (guide) =>
-      (guide.check[1] = guide.check[1]!.replace(
-        ' и для выполняемых проверок указано',
-        ' и указано',
-      )),
+    (guide) => {
+      replaceCheckText(guide, 1, (text) =>
+        text.replace(' и для выполняемых проверок указано', ' и указано'),
+      );
+    },
   ],
   [
     'self-check item 3',
-    (guide) =>
-      (guide.check[2] =
-        'Названы границы 10 000 и 100 000 000 ₽ включительно, неверный ввод и сбой системы банка?'),
+    (guide) => {
+      replaceCheckText(
+        guide,
+        2,
+        () =>
+          'Названы границы 10 000 и 100 000 000 ₽ включительно, неверный ввод и сбой системы банка?',
+      );
+    },
   ],
   [
     'self-check item 4',
-    (guide) => (guide.check[3] = guide.check[3]!.replace('внешней системы', 'системы')),
+    (guide) => {
+      replaceCheckText(guide, 3, (text) => text.replace('внешней системы', 'системы'));
+    },
   ],
   [
     'self-check item 5',
-    (guide) =>
-      (guide.check[4] =
-        'Описана ли порча теста: одной правкой испортить код, увидеть падение теста и вернуть правку?'),
+    (guide) => {
+      replaceCheckText(
+        guide,
+        4,
+        () =>
+          'Описана ли порча теста: одной правкой испортить код, увидеть падение теста и вернуть правку?',
+      );
+    },
   ],
   [
     'roles miss the AI draft boundary',
