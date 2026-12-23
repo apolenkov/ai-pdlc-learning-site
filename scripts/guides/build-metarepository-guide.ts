@@ -129,7 +129,7 @@ export const renderMetarepositoryGuide = (markdown: string): string => {
   <a class="skip-link" href="#main-content">Skip to main content</a>
   ${navigation}
   <div class="page-shell">
-  <header class="hero"><div>${h1}${summary}<a class="btn btn--primary hero-start" href="#${escapeHtml(start.id)}">Start ↓</a></div><aside class="proof"><span>Observable result</span><strong>${escapeHtml(guide.gain)}</strong></aside></header>
+  <header class="hero"><div>${h1}${summary}<a class="btn btn--primary hero-start" href="#${escapeHtml(start.id)}">Start ↓</a></div><aside class="proof" aria-labelledby="proof-title"><span id="proof-title">Observable result</span><strong>${escapeHtml(guide.gain)}</strong></aside></header>
   <main id="main-content" class="meta-shell" tabindex="-1">
     <article id="metarepository-guide" class="meta-content">
 <section class="lesson-goal" aria-label="Preparation video"></section>

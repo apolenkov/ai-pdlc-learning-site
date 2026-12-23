@@ -101,8 +101,9 @@ export const renderStrip = (steps: RouteStep[], state: State, currentId: string 
   const completed = groups.filter((group) => isCompleted(steps, state, group));
   const completedText = `${completed.length} of ${groups.length} completed`;
   const status = `<p class="course-route__status"><strong title="${attr(label)}">${attr(label)}</strong><span class="course-route__completed">${completedText}</span></p>`;
-  const title = `<p class="course-route__title" title="${attr(label)}"><span class="course-route__sign" aria-hidden="true">${renderSymbol(current, state.done.has(current.id))}</span><span class="course-route__title-text">${attr(label)}</span></p>`;
-  return `<nav class="course-route" aria-label="Course route">${renderEdge(steps, current, -1)}${title}<ol class="course-route__groups">${groups.map((group) => renderGroup(steps, state, group)).join('')}</ol>${status}${renderEdge(steps, current, 1)}${renderContents}</nav>`;
+  const title = `<p class="course-route__title" title="${attr(label)}"><span class="course-route__sign" aria-hidden="true">${renderSymbol(current, state.done.has(current.id))}</span><span class="course-route__title-text" tabindex="0">${attr(label)}</span></p>`;
+  // The title is first, as on a phone screen: Tab follows what the reader sees.
+  return `<nav class="course-route" aria-label="Course route">${title}${renderEdge(steps, current, -1)}<ol class="course-route__groups">${groups.map((group) => renderGroup(steps, state, group)).join('')}</ol>${status}${renderEdge(steps, current, 1)}${renderContents}</nav>`;
 };
 
 const currentStrip = (steps: RouteStep[], currentId: string): string =>

@@ -55,7 +55,10 @@ await test('preparation guide four ships from Markdown with adjacent steps and t
   assert.ok(start, 'the hero start link is present');
   assert.equal(start, 'find-product');
   assert.ok(guide.includes(`<h2 id="${start}">`));
-  assert.match(hero, /class="proof"><span>Наблюдаемый результат<\/span><strong>[^<]+<\/strong>/u);
+  assert.match(
+    hero,
+    /class="proof" aria-labelledby="proof-title"><span id="proof-title">Наблюдаемый результат<\/span><strong>[^<]+<\/strong>/u,
+  );
   assert.doesNotMatch(hero, /meta-tools| download|window\.print/u);
   assert.match(
     guide,

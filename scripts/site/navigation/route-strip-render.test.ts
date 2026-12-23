@@ -51,6 +51,11 @@ await test('a lesson strip names the groups in words, links every step and marks
     /course-route__word" href=/u,
     'the strip has no second link to the map',
   );
+  assert.match(
+    html,
+    /class="course-route__title"[^]*course-route__edge--prev/u,
+    'Tab meets the step name before the Back arrow, as a phone screen shows them',
+  );
   assert.doesNotMatch(html, /Начните:|Продолжить:/u, 'the strip no longer continues a map route');
 });
 
@@ -128,7 +133,7 @@ await test('preparation has unnumbered signs and one current sign in the title r
   assert.match(preparation, /aria-label="Подготовка 2 · Markdown, Git, GitLab — вы смотрите"/u);
   assert.match(
     html,
-    /<span class="course-route__title-text">Подготовка\u00a0· Markdown, Git, GitLab<\/span>/u,
+    /<span class="course-route__title-text" tabindex="0">Подготовка\u00a0· Markdown, Git, GitLab<\/span>/u,
   );
   assert.doesNotMatch(html, /Подготовка · <\/span>Подготовка|Шаг\s*·/u);
 });

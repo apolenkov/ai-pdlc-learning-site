@@ -139,6 +139,26 @@ await test('analytics deck mobile navigation', async (t) => {
         }
     });
 
+    await t.test('Tab goes from More into the links it opened', async () => {
+      for (const width of [390, 640])
+        for (const locale of ['en', 'ru', 'he']) {
+          await page.setViewport({ width, height: 844 });
+          await page.goto(`${origin}/ai-pdlc-learning-site/${locale}/analytics-process-sdd.html`, {
+            waitUntil: 'load',
+          });
+          await page.focus('.site-nav-more');
+          await page.keyboard.press('Enter');
+          await page.keyboard.press('Tab');
+          assert.equal(
+            await page.evaluate(
+              () => document.activeElement === document.querySelector('.site-global-link'),
+            ),
+            true,
+            `${locale} at ${width}px`,
+          );
+        }
+    });
+
     for (const width of [390, 439])
       for (const variant of ['ru', 'en', 'nested']) {
         await t.test(

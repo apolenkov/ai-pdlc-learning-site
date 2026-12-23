@@ -43,7 +43,8 @@ export const fillLessonPage = (shell: string): string => {
     [/<h1>[^<]*<\/h1>/u, `<h1>${escapeHtml(hero.title)}</h1>`],
     [
       /<p class="hero-summary"><\/p>/u,
-      `<p class="hero-summary">${hero.summary}</p>${rationale}${hero.actions}`,
+      // The buttons come first, where guide.css shows them: Tab follows what the reader sees.
+      `${hero.actions}<p class="hero-summary">${hero.summary}</p>${rationale}`,
     ],
     [/<strong><\/strong>(?=<\/aside>)/u, resultMarkup(hero)],
     [

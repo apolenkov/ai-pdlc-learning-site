@@ -326,6 +326,12 @@ const checkEscapeAndNoScript = async (page: Page, origin: string): Promise<void>
     true,
     'open Menu shows the links',
   );
+  await page.keyboard.press('Tab');
+  assert.equal(
+    await page.evaluate(() => document.activeElement?.classList.contains('site-global-link')),
+    true,
+    'Tab goes from Menu into the links it opened',
+  );
   await page.keyboard.press('Escape');
   assert.deepEqual(
     await page.$eval('.site-topbar', (nav) => ({
