@@ -25,10 +25,7 @@ import {
   type StorageArea,
 } from '../../../docs/pages/sdlc-development/route-strip/progress-store.ts';
 import { trackReading } from '../../../docs/pages/sdlc-development/route-strip/reading-time.ts';
-import {
-  bindReset,
-  enhanceSelfCheck,
-} from '../../../docs/pages/sdlc-development/route-strip/selfcheck.ts';
+import { enhanceSelfCheck } from '../../../docs/pages/sdlc-development/route-strip/selfcheck.ts';
 import { memoryStorage, pageShowEvent, storageEvent } from './progress-test-support.ts';
 
 const checks0 = LESSON_CHECKS['0'] ?? [];
@@ -461,14 +458,4 @@ await test('the finale celebrates only a mark set on this page', (t) => {
   f.events.dispatchEvent(storageEvent(PROGRESS_KEY));
   assert.equal(f.finales.length, drawn + 1, 'another tab refreshes the finale');
   assert.equal(celebrates(), false);
-});
-
-await test('the reset button follows marks made in another tab', (t) => {
-  const store = memoryStorage();
-  const f = selfCheckFixture(t, store);
-  Reflect.apply(bindReset, undefined, [f.doc]);
-  assert.equal(f.reset.hidden, true);
-  assert.equal(setProgressMark(store, '0', checks0[0] ?? '', true).ok, true);
-  f.events.dispatchEvent(storageEvent(PROGRESS_KEY));
-  assert.equal(f.reset.hidden, false);
 });

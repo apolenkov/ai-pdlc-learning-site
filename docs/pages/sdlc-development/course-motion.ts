@@ -5,8 +5,9 @@ import { inView } from 'motion';
 
 import { mountContinue } from './route-strip/continue.ts';
 import { mountPreviews } from './route-strip/preview.ts';
+import { mountProgressPanel } from './route-strip/progress-panel.ts';
 import { trackReading } from './route-strip/reading-time.ts';
-import { bindReset, enhanceSelfCheck } from './route-strip/selfcheck.ts';
+import { enhanceSelfCheck } from './route-strip/selfcheck.ts';
 import { mountCrumbs } from './route-strip/crumbs.ts';
 import { mountMapMarks } from './route-strip/map-marks.ts';
 import { mountStrip } from './route-strip/strip.ts';
@@ -54,12 +55,12 @@ mountStrip(document);
 mountMapMarks(document);
 mountCrumbs(document);
 mountContinue(document);
+mountProgressPanel(document);
 const stage = document.body.dataset['stage'];
 if (stage) {
   enhanceSelfCheck(document, stage);
   trackReading(document, stage);
 }
-bindReset(document);
 mountPreviews(document, !reduced);
 
 if (root.hasAttribute('data-atmos') && !root.hasAttribute('data-no-motion')) {

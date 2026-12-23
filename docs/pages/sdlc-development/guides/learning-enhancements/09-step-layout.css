@@ -611,7 +611,8 @@ body:not(.route-page, .calculator-page) .check li {
   line-height: 1.625;
 }
 body:not(.route-page, .calculator-page) .course-application,
-body:not(.route-page, .calculator-page) .reading-time {
+body:not(.route-page, .calculator-page) .reading-time,
+body:not(.route-page, .calculator-page) .check__marks {
   max-width: var(--course-measure);
   margin-block-start: var(--course-space-4);
   color: var(--course-ink-muted);
@@ -646,6 +647,7 @@ body:not(.route-page, .calculator-page) .card--wide.beginner-extra {
 }
 
 @layer overrides {
+body:not(.route-page, .calculator-page) .check__marks,
 body:not(.route-page, .calculator-page) .reading-time {
   margin-block: var(--course-space-4) 0;
   color: var(--course-ink-muted);

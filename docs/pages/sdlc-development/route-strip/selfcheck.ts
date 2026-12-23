@@ -2,11 +2,10 @@
 // and fills the step's dot on the route strip; the last lesson mounts the final card and its path on.
 import { mountFinale } from './finale.ts';
 import { routeLabel, type RouteStep } from './model.ts';
-import { blockedResult, hasMarks, type Progress, setMark, type StoreResult } from './progress.ts';
+import { blockedResult, type Progress, setMark, type StoreResult } from './progress.ts';
 import {
   loadProgress,
   PROGRESS_EVENT,
-  resetProgress,
   safeStorage,
   setProgressMark,
   subscribeProgress,
@@ -241,30 +240,4 @@ export const enhanceSelfCheck = (doc: Document, stageId: string): void => {
   });
   if (FINAL_STAGES.has(stageId))
     mountFinale(doc, { after: found.section, steps: stepsOf(doc), stageId });
-};
-
-/**
- * "Reset progress" on the map: shown only while marks exist, asks once, then clears every mark in
- * this browser.
- */
-export const bindReset = (doc: Document): void => {
-  const buttons = [...doc.querySelectorAll<HTMLElement>('[data-route-reset]')];
-  const show = (): void => {
-    const any = hasMarks(loadProgress(safeStorage()).value);
-    for (const button of buttons) button.hidden = !any;
-  };
-  buttons.forEach((button) => {
-    button.addEventListener('click', () => {
-      // The question stands in the page: the translator of the browser cannot reach a native dialog.
-      if (!confirm(button.dataset.label)) return;
-      resetProgress(safeStorage());
-      dispatchEvent(new Event(PROGRESS_EVENT));
-      // The button hides itself; keep keyboard focus on the map instead of losing it.
-      const map = doc.getElementById('course-map');
-      map?.setAttribute('tabindex', '-1');
-      map?.focus({ preventScroll: true });
-    });
-  });
-  subscribeProgress(show);
-  show();
 };

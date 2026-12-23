@@ -18,10 +18,27 @@ const openFolds = (target: Element): void => {
   }
 };
 
+const MARKS_NOTE = 'The marks are kept only in this browser.';
+
+/** The same short line as on the maps: marks stay in this browser. */
+const mountMarksNote = (): void => {
+  const list = document
+    .querySelector('#lesson-check')
+    ?.closest('section')
+    ?.querySelector('ul.check');
+  const section = list?.closest('section');
+  if (!list || !section || section.querySelector('.check__marks')) return;
+  const note = document.createElement('p');
+  note.className = 'check__marks';
+  note.textContent = MARKS_NOTE;
+  list.after(note);
+};
+
 (() => {
   mountCopyButtons();
   mountTocCurrent(document);
   mountPlace(document);
+  mountMarksNote();
   const stage = document.body.dataset.stage;
   const main = document.getElementById('guide-content');
   if (!stage || stage === 'metarepo' || !main) return;

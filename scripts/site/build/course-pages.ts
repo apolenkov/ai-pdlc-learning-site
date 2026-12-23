@@ -52,6 +52,7 @@ export const PUBLIC_GUIDE_ASSETS = [
   'course-home.css',
   'index.html',
   'learning-enhancements.css',
+  'progress-panel.css',
   'p1-zachem.html',
   'p2-git.html',
   'p3-sdd.html',
