@@ -107,6 +107,21 @@ await test('enlarged phone text never overlaps, leaves the screen or splits a wo
   assert.deepEqual(problems.flat(), []);
 });
 
+await test('the facts of a course map row never cover each other on a computer', async (t) => {
+  const { output, origin, page } = await openBuiltSitePage(t, 'computer-map-');
+  await addFilmControls(output, LOCALES);
+  await installPhoneText(page);
+  await page.setViewport({ width: 1280, height: 800 });
+  for (const locale of LOCALES) {
+    await page.goto(`${origin}/${locale}/guides/index.html`, { waitUntil: 'load' });
+    await page.waitForSelector('.course-map__step.has-film');
+    const overlaps = (await phoneProblems(page, 'adjust')).filter((text) =>
+      text.includes('overlap'),
+    );
+    assert.deepEqual(overlaps, [], locale);
+  }
+});
+
 /** The probe itself: every kind of broken text has an example that must be reported. */
 const BROKEN: Readonly<Record<string, readonly [html: string, report: RegExp, mode?: ScaleMode]>> =
   {

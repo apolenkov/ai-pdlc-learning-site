@@ -734,13 +734,13 @@
   },
   "docs/pages/sdlc-development/route-strip/preview.ts": {
     "@typescript-eslint/no-unnecessary-condition": {
-      "count": 3
+      "count": 2
     },
     "functional/no-let": {
       "count": 1
     },
     "max-lines-per-function": {
-      "count": 3
+      "count": 2
     }
   },
   "docs/pages/sdlc-development/route-strip/progress-legacy.ts": {

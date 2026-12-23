@@ -1,6 +1,5 @@
-// Course map: a «▶ m:ss» badge on every card whose film is published, and a quiet 4 s loop from the middle
-// of that film behind the card text while the pointer rests on the card. Nothing is downloaded before that; never with sound.
-import { escapeHtml } from './finale.ts';
+// Course map: a quiet 4 s loop from the middle of a published film behind the row text while the pointer rests
+// on the row. Nothing is downloaded before that; never with sound.
 
 const DELAY_MS = 450;
 const LOOP_S = 4;
@@ -64,16 +63,8 @@ export const mountPreviews = (doc: Document, motion: boolean): void => {
     const link = film?.querySelector<HTMLAnchorElement>('a');
     if (!film || !link) return;
     card.classList.add('has-film');
-    const badge = doc.createElement('a');
-    badge.className = 'course-map__film-badge';
-    badge.setAttribute('href', link.getAttribute('href') ?? '');
     const title = card.querySelector('h4')?.textContent?.trim();
-    badge.setAttribute(
-      'aria-label',
-      `Video ${link.textContent ?? ''}${title ? ` · ${title}` : ''}`,
-    );
-    badge.innerHTML = `<span aria-hidden="true">▶</span> ${escapeHtml(link.textContent ?? '')}`;
-    card.append(badge);
+    link.setAttribute('aria-label', `Video ${link.textContent ?? ''}${title ? ` · ${title}` : ''}`);
     if (!hover) return;
     cards.push(card);
     // The whole card is the trigger; the loop runs faintly behind its text, so every field stays readable.

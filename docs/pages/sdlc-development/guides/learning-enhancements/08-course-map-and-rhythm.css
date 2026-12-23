@@ -475,43 +475,7 @@
     position: relative;
   }
 
-  .course-map__step.has-film h4 {
-    padding-inline-end: 72px;
-  }
-
-  .course-map__step.has-film li[data-film] {
-    display: none;
-  }
-
-  .course-map__film-badge {
-    position: absolute;
-    z-index: 6;
-    inset-block-start: 12px;
-    inset-inline-end: 12px;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 4px 9px;
-    border-radius: var(--course-radius-pill);
-    background: var(--course-green);
-    color: var(--course-white);
-    font: 700 var(--course-text-note) / 1.2 var(--course-font-body);
-    text-decoration: none;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .course-map__step .course-map__film-badge:hover,
-  .course-map__step .course-map__film-badge:focus-visible {
-    background: var(--course-green-deep);
-    color: var(--course-white);
-  }
-
-  .course-map__film-badge:focus-visible {
-    outline: 2px solid var(--course-green);
-    outline-offset: 2px;
-  }
-
-  .course-map__step.has-film > :not(.film-preview, .course-map__film-badge) {
+  .course-map__step.has-film > :not(.film-preview) {
     position: relative;
     z-index: 1;
   }
