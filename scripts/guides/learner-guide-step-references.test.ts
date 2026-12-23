@@ -28,6 +28,9 @@ import { readPageSource } from '../site/build/page-parts.ts';
  * governor list in flattened page text (M11).
  */
 
+/** Short lessons of the later stages: they name no course step. */
+const WITHOUT_STEP_REFERENCES: ReadonlySet<string> = new Set(['testing', 'release', 'observation']);
+
 const assertStepReferences = (html: string, page: string): void => {
   assert.deepEqual(
     stepReferenceProblems(visibleText(html), page),
@@ -110,7 +113,7 @@ await test('every guide and the catalog keep the case the preposition requires',
     await t.test(id, () => {
       const text = visibleText(html);
       const found = stepReferences(text);
-      assert.ok(text.length > 1000, `${id}: the page text is read, not an empty scan`);
+      assert.equal(found.length > 0, !WITHOUT_STEP_REFERENCES.has(id), `${id}: step references`);
       references += found.length;
       named += found.filter((reference) => reference.name).length;
       svgReferences += svgNodes(html).reduce(

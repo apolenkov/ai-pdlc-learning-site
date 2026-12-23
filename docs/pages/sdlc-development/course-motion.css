@@ -16,7 +16,7 @@
 .check__toggle {
   position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 24px; height: 24px; padding: 0;
   border: 1.5px solid var(--course-green); border-radius: var(--course-radius-sm); background: var(--course-white);
-  color: var(--course-white); font: 800 13px/1 var(--course-font-body); cursor: pointer;
+  color: var(--course-white); font: 800 var(--course-text-note)/1 var(--course-font-body); cursor: pointer;
   transition: background-color .2s ease, transform .2s ease;
 }
 .check__toggle::after { content: "✓"; opacity: 0; }
@@ -32,7 +32,7 @@
 /* Empty note collapses but stays in the tree: a role="status" region removed by display:none may not announce. */
 .card .check__toast:empty, .check__toast:empty { margin: 0; padding: 0; background: none; }
 .check__toast:empty::before { content: none; }
-.check__toast::before { content: "✓"; display: grid; place-items: center; width: 20px; height: 20px; border-radius: var(--course-radius-pill); background: var(--course-green); color: var(--course-white); font-size: 13px; }
+.check__toast::before { content: "✓"; display: grid; place-items: center; width: 20px; height: 20px; border-radius: var(--course-radius-pill); background: var(--course-green); color: var(--course-white); font-size: var(--course-text-note); }
 /* The success click: squares tick in a wave, the note settles in. One shot, under 600 ms. */
 .is-celebrating .check__toggle[aria-checked="true"] { animation: check-tick .42s cubic-bezier(.3, 1.6, .5, 1) both; }
 .is-celebrating .check li:nth-child(2) .check__toggle { animation-delay: .04s; }
@@ -43,7 +43,7 @@
 @keyframes check-tick { 0% { transform: scale(1); } 45% { transform: scale(1.28); } 100% { transform: scale(1); } }
 @keyframes check-note { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 /* Reading time: a quiet note under the self-check, counted only in this browser. */
-.card .reading-time, .reading-time { margin: 14px 0 0; color: var(--muted, var(--course-ink-soft)); font-size: .9rem; }
+.card .reading-time, .reading-time { margin: 14px 0 0; color: var(--muted, var(--course-ink-soft)); font-size: var(--course-text-small); }
 .reading-time:empty { display: none; }
 
 /* D1: the route passed card. */
@@ -54,7 +54,7 @@
 @keyframes finale-click { 0% { transform: scale(.985); box-shadow: 0 0 0 0 var(--course-green-soft); } 50% { transform: scale(1.01); box-shadow: 0 0 0 8px var(--course-green-soft); } 100% { transform: none; box-shadow: none; } }
 .route-finale__lead, .route-finale__hint, .route-finale__all { margin: 0; color: var(--course-muted); }
 .route-finale ol.route-finale__codes { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.route-finale ol.route-finale__codes > li { width: auto; min-height: 0; margin: 0; padding: 4px 9px; border: 1px solid var(--course-line); border-radius: 999px; background: var(--course-white); font-size: 13px; font-weight: 700; color: var(--course-muted); }
+.route-finale ol.route-finale__codes > li { width: auto; min-height: 0; margin: 0; padding: 4px 9px; border: 1px solid var(--course-line); border-radius: 999px; background: var(--course-white); font-size: var(--course-text-note); font-weight: 700; color: var(--course-muted); }
 .route-finale ol.route-finale__codes > li.is-marked { border-color: var(--course-green); background: var(--course-green); color: var(--course-white); }
 .route-finale__all { font-weight: 800; }
 .route-finale__map { justify-self: start; font-weight: 700; color: var(--course-green); }

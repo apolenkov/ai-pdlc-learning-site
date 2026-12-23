@@ -174,11 +174,10 @@ export const placeHtml = (html: string, relativeHome: string): string =>
   );
 
 /** One minified ES module with Motion's animate, inView and scroll; the budget is 50 KB. */
-export const bundleMotion = (): Promise<string> =>
-  bundleBrowserScript(ROOT, resolve(ROOT, SOURCE, 'course-motion.ts'), {
-    minify: true,
-    target: 'es2020',
-  });
+const bundlePageScript = (name: string): Promise<string> =>
+  bundleBrowserScript(ROOT, resolve(ROOT, SOURCE, name), { minify: true, target: 'es2020' });
+
+export const bundleMotion = (): Promise<string> => bundlePageScript('course-motion.ts');
 
 const missing = (path: string, error: unknown): unknown =>
   error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT'
@@ -242,7 +241,7 @@ export const planCoursePages = async (): Promise<SiteEntry[]> => {
   if (courseNavigationRow() === 'public') {
     write('index.html', addSocialPreview(placeHtml(await read(source('index.html')), './')));
     write('landing.css', await readLandingCss());
-    write('landing.js', await read(source('landing.js')));
+    write('landing.js', await bundlePageScript('landing.ts'));
     await copy(source('og-cover.png'), 'og-cover.png');
     await copy(source('og-cover-en.png'), 'og-cover-en.png');
   } else {

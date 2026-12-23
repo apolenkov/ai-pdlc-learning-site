@@ -107,12 +107,8 @@ await test('the note shows this step and the route total, counting only route st
   );
 });
 
-await test('counting takes only visible time, never twice, and caps a sleep gap at two ticks', () => {
-  mock.timers.enable({ apis: ['setInterval'] });
-  const stage = STEPS[0]!.id;
-  const store = memory();
-  const seconds = (): number => times(store)[stage] ?? 0;
-  let clock = 1_000_000;
+/** The parts of an open lesson page that the counter reads and writes. */
+const openLesson = () => {
   const view = new EventTarget();
   const state: { visibilityState: DocumentVisibilityState; defaultView: EventTarget } = {
     visibilityState: 'visible',
@@ -120,6 +116,16 @@ await test('counting takes only visible time, never twice, and caps a sleep gap 
   };
   const page = Object.assign(new EventTarget(), state);
   const note: { textContent: string | null } = { textContent: '' };
+  return { view, page, note };
+};
+
+await test('counting takes only visible time, never twice, and caps a sleep gap at two ticks', () => {
+  mock.timers.enable({ apis: ['setInterval'] });
+  const stage = STEPS[0]!.id;
+  const store = memory();
+  const seconds = (): number => times(store)[stage] ?? 0;
+  let clock = 1_000_000;
+  const { view, page, note } = openLesson();
   const show = (next: DocumentVisibilityState): void => {
     page.visibilityState = next;
     page.dispatchEvent(new Event('visibilitychange'));
@@ -148,13 +154,7 @@ await test('counting takes only visible time, never twice, and caps a sleep gap 
 await test('a blocked reading store shows the reader message near the note and keeps memory time', () => {
   mock.timers.enable({ apis: ['setInterval'] });
   const stage = STEPS[0]!.id;
-  const view = new EventTarget();
-  const state: { visibilityState: DocumentVisibilityState; defaultView: EventTarget } = {
-    visibilityState: 'visible',
-    defaultView: view,
-  };
-  const page = Object.assign(new EventTarget(), state);
-  const note: { textContent: string | null } = { textContent: '' };
+  const { page, note } = openLesson();
   const notice: { textContent: string | null; hidden?: boolean | string } = {
     textContent: null,
     hidden: true,

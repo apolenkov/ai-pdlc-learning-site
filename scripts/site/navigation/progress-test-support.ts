@@ -25,3 +25,22 @@ export const storageEvent = (key: string | null): Event =>
 /** The event of an ordinary load, or of a page restored by the Back button. */
 export const pageShowEvent = (persisted: boolean): Event =>
   Object.defineProperty(new Event('pageshow'), 'persisted', { value: persisted });
+
+/** A store that keeps something else than what it was given under one key. */
+export const corruptingStorage = (
+  base: StorageArea,
+  spoiled: string,
+  kept: unknown,
+): StorageArea => ({
+  get length() {
+    return base.length;
+  },
+  key: (index) => base.key(index),
+  getItem: (key) => base.getItem(key),
+  setItem: (key, value) => {
+    base.setItem(key, key === spoiled ? JSON.stringify(kept) : value);
+  },
+  removeItem: (key) => {
+    base.removeItem(key);
+  },
+});

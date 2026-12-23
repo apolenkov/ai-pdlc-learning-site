@@ -126,7 +126,6 @@
 @layer overrides {
   /* The course sheet is paper; the shared atmosphere contours stay on its surface. */
   html[data-atmos]:has(body.route-page) {
-    --course-page-bg: var(--course-paper-1);
     background: var(--course-paper-1);
   }
 }

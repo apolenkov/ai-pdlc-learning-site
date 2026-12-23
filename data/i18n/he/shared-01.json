@@ -1,7 +1,7 @@
 {
   ", and the change folder is moved to": ", והתיקייה של השינוי עוברת ל-",
   ", then": ", ואז",
-  ", panels 4–5.": ", לוחות 4–5.",
+  ", panels 4–5.": ", חלוניות 4–5.",
   ". The analyst checks that the main specification matches the accepted change. Where to look: these two folders in the requirements repository; see the diagram —": ". האנליסט בודק שהמפרט הראשי תואם לשינוי שהתקבל. איפה למצוא: שתי התיקיות האלה במאגר הדרישות; ראו בתרשים —",
   ". In the terminal:": ". בטרמינל:",
   ". Or in the terminal:": ". לחלופין, בטרמינל:",

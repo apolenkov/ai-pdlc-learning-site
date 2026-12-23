@@ -3007,9 +3007,6 @@
     },
     "@typescript-eslint/no-non-null-assertion": {
       "count": 1
-    },
-    "simple-import-sort/imports": {
-      "count": 1
     }
   },
   "scripts/lib/bundle-browser-script.ts": {
@@ -3147,10 +3144,10 @@
       "count": 1
     },
     "no-continue": {
-      "count": 7
+      "count": 3
     },
     "sonarjs/cognitive-complexity": {
-      "count": 3
+      "count": 2
     },
     "sonarjs/different-types-comparison": {
       "count": 1

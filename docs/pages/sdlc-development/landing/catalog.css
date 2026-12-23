@@ -192,7 +192,7 @@
     letter-spacing: 0;
   }
 
-  /* The landing film keeps its slot after the poster until its own task lands. */
+  /* The landing film stands under the poster, as wide as the page. */
   .catalog-main > .hero-media {
     width: min(1376px, calc(100% - (2 * var(--course-page-gutter))));
     margin-block-start: 24px;
@@ -231,7 +231,6 @@
 @layer overrides {
   /* The poster keeps its own contours; the page below is a plain sheet. */
   html[data-atmos]:has(body.catalog-page) {
-    --course-page-bg: var(--course-paper-1);
     background: var(--course-paper-1);
   }
 

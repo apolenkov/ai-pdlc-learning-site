@@ -164,6 +164,8 @@ await Promise.all([
   test('mobile breadcrumbs keep the current page name in full without horizontal overflow', async () => {
     const page = await newMobilePage();
     try {
+      // The narrowest phone: the title takes two lines in every language.
+      await page.setViewport({ width: 320, height: 800, isMobile: true, hasTouch: true });
       for (const locale of ['ru', 'en', 'he']) {
         await page.goto(`${baseOrigin}/${locale}/guides/examples/intent-plan/strong-intent.html`, {
           waitUntil: 'networkidle0',
@@ -251,13 +253,13 @@ await Promise.all([
             [],
             `${context}: a line of text crosses the visible bottom edge at ${preview.visibleBottom}px`,
           );
-          assert.equal(preview.paddingTop, 11, `${context}: top padding stays inside the clamp`);
+          assert.equal(preview.paddingTop, 12, `${context}: top padding stays inside the clamp`);
           assert.equal(
             preview.paddingBottom,
             0,
             `${context}: no bottom padding for glyph overflow`,
           );
-          assert.equal(preview.borderBottom, 11, `${context}: bottom frame keeps 11px`);
+          assert.equal(preview.borderBottom, 12, `${context}: bottom frame keeps 12px`);
           // A transparent edge over a border-box background shows the preview's own colour.
           assert.equal(preview.borderBottomColor, 'rgba(0, 0, 0, 0)', context);
           assert.equal(preview.backgroundClip, 'border-box', context);

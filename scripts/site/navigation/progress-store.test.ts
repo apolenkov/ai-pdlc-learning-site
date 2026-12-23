@@ -26,7 +26,12 @@ import {
   storageNotice,
   storageNoticeElement,
 } from '../../../docs/pages/sdlc-development/route-strip/storage-notice.ts';
-import { memoryStorage, pageShowEvent, storageEvent } from './progress-test-support.ts';
+import {
+  corruptingStorage,
+  memoryStorage,
+  pageShowEvent,
+  storageEvent,
+} from './progress-test-support.ts';
 
 const OLD_MARKS = 'sample-course:v1';
 const firstCheck = LEGACY_ORDER['0']?.[0] ?? '';
@@ -126,19 +131,7 @@ await test('broken reading storage reads as empty and never throws', () => {
 
 await test('writes verify what was stored and report a blocked result rather than throwing', () => {
   const base = memoryStorage();
-  const corrupting: StorageArea = {
-    get length() {
-      return base.length;
-    },
-    key: (index) => base.key(index),
-    getItem: (key) => base.getItem(key),
-    setItem: (key, value) => {
-      base.setItem(key, key === PROGRESS_KEY ? JSON.stringify({ version: 1, marks: {} }) : value);
-    },
-    removeItem: (key) => {
-      base.removeItem(key);
-    },
-  };
+  const corrupting = corruptingStorage(base, PROGRESS_KEY, emptyProgress());
   const progress: Progress = { version: 1, marks: { '0': [firstCheck] } };
   const write = saveProgress(corrupting, progress);
   assert.equal(write.ok, false);

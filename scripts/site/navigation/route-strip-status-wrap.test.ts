@@ -9,23 +9,11 @@ import {
   LESSON_CHECKS,
   PROGRESS_KEY,
 } from '../../../docs/pages/sdlc-development/route-strip/progress.ts';
-import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
+import { openBuiltSitePage, waitForPaint } from '../../lib/browser-test-support.ts';
 import { applyTextScale, installPhoneText, setPhoneWidth } from '../layout/phone-text-probe.ts';
 
 type Page = Awaited<ReturnType<typeof openBuiltSitePage>>['page'];
 const lesson = '/en/guides/s1-git.html';
-
-const waitFrames = (page: Page) =>
-  page.evaluate(
-    () =>
-      new Promise<void>((done) =>
-        requestAnimationFrame(() =>
-          requestAnimationFrame(() => {
-            done();
-          }),
-        ),
-      ),
-  );
 
 const openLesson = async (
   page: Page,
@@ -37,7 +25,7 @@ const openLesson = async (
   await page.setViewport({ width, height });
   await page.goto(origin + path, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
-  await waitFrames(page);
+  await waitForPaint(page);
 };
 
 const longestLessonPerLocale = async (output: string): Promise<Record<string, string>> => {
@@ -135,7 +123,7 @@ const checkGeometry = async (page: Page, origin: string): Promise<void> => {
     await page.evaluate(() => {
       scrollTo(0, 600);
     });
-    await waitFrames(page);
+    await waitForPaint(page);
     const sticky = await page.evaluate(() => {
       const nav = document.querySelector('.site-topbar');
       const strip = document.querySelector('.course-route');

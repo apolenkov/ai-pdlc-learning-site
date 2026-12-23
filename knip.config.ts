@@ -11,7 +11,7 @@ const config: KnipConfig = {
     'docs/pages/sdlc-development/guides/assets/video/guide-video.ts',
     'docs/pages/sdlc-development/guides/assets/video/landing-captions.ts',
     'docs/pages/sdlc-development/guides/guide-data.ts',
-    'docs/pages/sdlc-development/landing.js',
+    'docs/pages/sdlc-development/landing.ts',
     'scripts/i18n/hebrew/runtime.ts',
 
     // Standalone maintenance tools run by hand.
