@@ -1,4 +1,10 @@
-## ADDED Requirements
+# reader-progress-ui Specification
+
+## Purpose
+
+Определяет, как читатель продолжает курс с последнего места, видит свой прогресс и управляет им.
+
+## Requirements
 
 ### Requirement: Место чтения
 
