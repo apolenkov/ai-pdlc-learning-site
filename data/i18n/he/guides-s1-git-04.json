@@ -50,7 +50,7 @@
   "Training repository → personal step 1 branch": "מאגר לימודים ← ענף פרטי בשלב 1",
   "The learner creates their own copy on the server, opens it on their computer, and creates a personal branch for specification.md.": "התלמיד יוצר עותק שלו בשרת, פותח אותו במחשב ויוצר ענף אישי לקובץ specification.md.",
   "Committing: Stage both files, Commit with a message following the example, and Push the personal branch to your fork; Jira keeps a single link to the branch. The commands are in “Advanced option” below.": "השמירה – שמירת שתי הקבצים, Stage ו-Commit, עם הודעה לדוגמה ו-Push עם ענף אישי, בתוך הגירסה המשופרת; ב-Jira נשאר רק קישור לענף. הפקודות – ב\"גרסה מתקדמת\" המופיעה בהמשך.",
-  "Fork · your own URL": "Fork · הכתובת שלכם",
+  "Fork · your own URL": "פורק · הכתובת שלכם",
   "Fork form: choose your namespace and project name, check the visibility level, and click Fork project. The Private value in the example does not set corporate policy.": "טופס: בחרו את מרחב השמות ואת שם הפרויקט, בדקו את רמת הגישה ולחצו Fork project. הערך Private בדוגמה אינו קובע מדיניות ארגונית.",
   "The calculation formula stays the same": "הנוסחה לחישוב נשארת זהה",
   "Formula, 0% rate, calculation limits": "נוסחה, שיעור 0%, מגבלות חישוב",
