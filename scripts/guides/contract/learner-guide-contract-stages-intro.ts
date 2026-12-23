@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { nextStep } from '../../../docs/pages/sdlc-development/route-strip/path.ts';
+import { STEPS } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
 import { prose } from './learner-guide-contract-common.ts';
 import type { LearnerGuides } from '../../learner-guide-types.ts';
 
@@ -7,8 +9,16 @@ export const assertIntroBlock = (guides: LearnerGuides): void => {
   /* Route: Preparation → steps 1–5; step 3 is mandatory, so no stage carries an optional branch. */
   const intro = guides.sdd;
   const fourthText = prose(guides['3-star']);
-  assert.equal(guides['2'].next, '3', '2: the primary transition after step 2 leads to step 3');
-  assert.equal(intro.next, 'metarepo', 'sdd: preparation continues with the metarepository guide');
+  assert.equal(
+    nextStep(STEPS, '2')?.id,
+    '3',
+    '2: the primary transition after step 2 leads to step 3',
+  );
+  assert.equal(
+    nextStep(STEPS, 'sdd')?.id,
+    'metarepo',
+    'sdd: preparation continues with the metarepository guide',
+  );
   const introText = prose(intro);
   for (const artifact of ['proposal', 'specs', 'design', 'tasks']) {
     assert.match(

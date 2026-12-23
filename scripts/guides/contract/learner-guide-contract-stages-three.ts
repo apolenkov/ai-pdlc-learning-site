@@ -41,7 +41,7 @@ const assertStageThreeEntry = (guides: LearnerGuides): { id: string; entry: Lear
   );
   assert.doesNotMatch(
     examples(entry),
-    /git clone|git switch -c|git cat-file|stage-[23]-import-base/iu,
+    /git clone|git switch -c|git cat-file|git show --stat|stage-[23]-import-base/iu,
     `${id}: continuous entry must not require another clone or import base`,
   );
   return { id, entry };
@@ -51,13 +51,8 @@ const assertStageThreeTerminal = (id: string, entry: LearnerStep): void => {
   const terminal = entry.advanced ?? '';
   assert.match(
     terminal,
-    /git status --short --branch/u,
-    `${id}: the advanced variant must verify the current learner checkout`,
-  );
-  assert.match(
-    terminal,
-    /git switch -c course\/your_login\/stage-3-reset-years[ \t]*(?:\n|<|#|$)/u,
-    `${id}: the advanced variant creates step 3 from the current reviewed step 2 branch, without a start-point ref`,
+    /git status --short --branch[\s\S]*git switch -c course\/your_login\/stage-3-reset-years[ \t]*(?:\n|<|#|$)[\s\S]*git status --short --branch/u,
+    `${id}: the advanced variant verifies the accepted step 2 branch, creates step 3 from it and checks again`,
   );
   assert.doesNotMatch(
     terminal,
@@ -83,10 +78,14 @@ const assertStageThreeChanges = (guides: LearnerGuides): void => {
     /openspec init/u,
     'manual step 3 must prepare the existing Markdown checkout',
   );
+  const initStep = guides['3'].steps.find(
+    (step) => step.title === 'Обновите правила и подготовьте OpenSpec',
+  );
+  assert.ok(initStep, 'step 3 init step is missing');
   assert.match(
-    third,
+    initStep.example?.content ?? '',
     /openspec init --tools none/u,
-    'manual step 3 init creates only the OpenSpec root and generates no agent tooling',
+    'step 3 visible init command creates only the OpenSpec root and generates no agent tooling',
   );
   assert.doesNotMatch(third, /--tools kilocode/u, 'the false kilocode init flag must not return');
   assert.doesNotMatch(third, /--tools opencode/u, 'the OpenCode init flag stays out of stage 3');
@@ -95,7 +94,19 @@ const assertStageThreeChanges = (guides: LearnerGuides): void => {
     /\.kilocode|opsx/iu,
     'init --tools none creates no .kilocode directory and no /opsx workflow',
   );
-  assert.match(third, /\.agents\/skills\//u, 'step 3 must name the directory for project skills');
+  const initText = prose(initStep);
+  assert.match(initText, /openspec\/config\.yaml/u, 'the init config artifact must be named');
+  assert.match(initText, /openspec\/specs\/\.gitkeep/u, 'the init specs placeholder must be named');
+  assert.match(
+    initText,
+    /\.agents\/skills\//u,
+    'the learner must know where to look for the project skills',
+  );
+  assert.match(
+    initText,
+    /init[^.]{0,160}(?:не созда\p{L}*|не (?:меня\p{L}*|трога\p{L}*|изменя\p{L}*))|(?:не созда\p{L}*|не (?:меня\p{L}*|трога\p{L}*|изменя\p{L}*))[^.]{0,80}init/iu,
+    'the step must state that init does not create or modify the checkout skills',
+  );
   assert.match(
     third,
     /отдельн\p{L}*[^.]{0,120}учебн\p{L}* образ\p{L}*/iu,
@@ -130,6 +141,28 @@ export const assertStageThree = (guides: LearnerGuides): void => {
   assertStageThreeChanges(guides);
 };
 
+const assertStrictMrFields = ({
+  id,
+  content,
+  source,
+  base,
+}: {
+  id: string;
+  content: string;
+  source: string;
+  base: string;
+}): void => {
+  if (id !== '3-star') return;
+  assert.ok(
+    content.split('\n').includes(`source: ${source}`),
+    `${id}: source field uses the strict single-line form`,
+  );
+  assert.ok(
+    content.split('\n').includes(`base: ${base}`),
+    `${id}: base field uses the strict single-line form`,
+  );
+};
+
 /** Each MR example names exactly one source and personal base branch. */
 export const assertMrSourceAndBase = (guides: LearnerGuides): void => {
   for (const [id, source, base] of [
@@ -152,5 +185,6 @@ export const assertMrSourceAndBase = (guides: LearnerGuides): void => {
       base,
       `${id}: incorrect personal MR base field`,
     );
+    assertStrictMrFields({ id, content: fields[0] ?? '', source, base });
   }
 };

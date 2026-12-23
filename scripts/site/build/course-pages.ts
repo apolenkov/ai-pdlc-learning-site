@@ -52,6 +52,7 @@ export const PUBLIC_GUIDE_ASSETS = [
   'course-home.css',
   'index.html',
   'learning-enhancements.css',
+  'progress-panel.css',
   'p1-zachem.html',
   'p2-git.html',
   'p3-sdd.html',
@@ -238,6 +239,7 @@ export const planCoursePages = async (): Promise<SiteEntry[]> => {
 
   for (const name of SHARED_FILES) await copy(source(name), name);
   write('course-motion.js', await bundleMotion());
+  write('map-progress.js', await bundlePageScript('map-progress.ts'));
   if (courseNavigationRow() === 'public') {
     write('index.html', addSocialPreview(placeHtml(await read(source('index.html')), './')));
     write('landing.css', await readLandingCss());

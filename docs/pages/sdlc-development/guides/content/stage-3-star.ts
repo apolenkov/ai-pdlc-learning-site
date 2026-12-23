@@ -64,7 +64,6 @@ export const stage: LearnerGuide = {
     },
   ],
   base: '3',
-  next: 'architecture',
   learning: [
     'Find and link the product sources.',
     'Clarify the requirements with the model and check the answers.',

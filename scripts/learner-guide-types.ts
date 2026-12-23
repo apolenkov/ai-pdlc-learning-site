@@ -92,7 +92,6 @@ export type LearnerGuide = {
   learning?: string[];
   application?: string;
   base?: string;
-  next?: string | null;
   tools?: string[];
   roles?: string[];
   corporate?: string;

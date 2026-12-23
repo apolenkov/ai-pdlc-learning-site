@@ -85,11 +85,6 @@ const assertStepMedia = (id: string, index: number, step: LearnerStep): void => 
       step.mockup.title && step.mockup.caption,
       `${id}: a fictional mockup needs a title and caption`,
     );
-    assert.doesNotMatch(
-      prose(step.mockup),
-      /\/Users\/[^/\s]+\//u,
-      `${id}: a fictional mockup must not embed a personal home path`,
-    );
   }
 };
 

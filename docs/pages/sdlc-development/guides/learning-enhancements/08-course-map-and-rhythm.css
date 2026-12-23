@@ -67,19 +67,6 @@
     background: currentColor;
   }
 
-  .map-howto__key.is-passed i {
-    border-color: var(--course-green);
-    background: var(--course-green-soft);
-    color: var(--course-green);
-  }
-
-  .map-howto__key.is-passed i::before {
-    width: auto;
-    height: auto;
-    background: none;
-    content: none;
-  }
-
   .map-howto__key.is-selfchecked i {
     border-color: var(--course-green);
     background: var(--course-green-soft);
@@ -100,10 +87,6 @@
 
   .map-howto__key.is-current i::before {
     content: none;
-  }
-
-  .map-howto__reset {
-    margin-inline-start: auto;
   }
 
   .map-howto__film:empty {

@@ -1,16 +1,16 @@
 // Reading time per guide: counted only while the tab is visible, kept only in this browser, never sent.
 import {
   addReadingSeconds,
-  blockedResult,
-  newerResult,
+  failedResult,
   okResult,
   type Reading,
   READING_KEY,
+  type StoreFailure,
   type StoreResult,
   type Times,
 } from './progress.ts';
 import { loadReading, safeStorage, saveReading, type StorageArea } from './progress-store.ts';
-import { STEPS } from './steps.ts';
+import { STEPS, STEPS_INTENT } from './steps.ts';
 import { showStorageNotice, storageNoticeElement } from './storage-notice.ts';
 
 export { READING_KEY };
@@ -23,13 +23,15 @@ export const addSeconds = (
   seconds: number,
 ): StoreResult<Times> => {
   const loaded = loadReading(store);
-  if (!loaded.ok && loaded.reason === 'newer') return newerResult(loaded.value.seconds);
+  if (!loaded.ok && loaded.reason === 'newer') return failedResult('newer', loaded.value.seconds);
   if (seconds <= 0)
-    return loaded.ok ? okResult(loaded.value.seconds) : blockedResult(loaded.value.seconds);
+    return loaded.ok
+      ? okResult(loaded.value.seconds)
+      : failedResult(loaded.reason, loaded.value.seconds);
   const next = addReadingSeconds(loaded.value.seconds, stageId, seconds);
-  if (!loaded.ok) return blockedResult(next);
+  if (!loaded.ok) return failedResult(loaded.reason, next);
   const saved = saveReading(store, { version: 1, seconds: next });
-  return saved.ok ? okResult(next) : blockedResult(next);
+  return saved.ok ? okResult(next) : failedResult(saved.reason, next);
 };
 
 /**
@@ -39,10 +41,11 @@ export const addSeconds = (
 const spent = (seconds: number): string =>
   seconds < 60 ? 'under a minute' : `about ${Math.round(seconds / 60)} min`;
 
-/** Only stages of the route count towards the total, so a renamed or removed step leaves no stale minutes. */
+/** Only stages of the course the page belongs to count towards its total. */
 export const renderReading = (times: Times, stageId: string): string => {
   const here = times[stageId] ?? 0;
-  const route = STEPS.reduce((sum, step) => sum + (times[step.id] ?? 0), 0);
+  const steps = STEPS.some((step) => step.id === stageId) ? STEPS : STEPS_INTENT;
+  const route = steps.reduce((sum, step) => sum + (times[step.id] ?? 0), 0);
   return `On this step, you spent ${spent(here)}; on the full route, ${spent(route)}. Time stays in this browser and is not sent anywhere; it counts while the tab is visible.`;
 };
 
@@ -51,7 +54,9 @@ const TICK_MS = 15_000;
 
 export const trackReading = (doc: Document, stageId: string): void => {
   const section = doc.getElementById('lesson-check')?.closest('section');
-  if (!section || !STEPS.some((step) => step.id === stageId)) return;
+  const known =
+    STEPS.some((step) => step.id === stageId) || STEPS_INTENT.some((step) => step.id === stageId);
+  if (!section || !known) return;
   const note = doc.createElement('p');
   note.className = 'reading-time';
   // Under the self-check list, above the collapsed handoff, so opening it does not push the note away.
@@ -78,6 +83,7 @@ export const countReading = (
 ): void => {
   let since = page.visibilityState === 'visible' ? now() : 0;
   let memory: Times | null = null;
+  let memoryReason: StoreFailure = 'blocked';
   const show = (result: StoreResult<Times>): void => {
     note.textContent = renderReading(result.value, stageId);
     if (notice) showStorageNotice(notice, 'reading', result.ok ? null : result.reason);
@@ -86,10 +92,13 @@ export const countReading = (
     if (memory !== null) {
       const next = addReadingSeconds(memory, stageId, seconds);
       memory = next;
-      return blockedResult(next);
+      return failedResult(memoryReason, next);
     }
     const result = addSeconds(store, stageId, seconds);
-    if (!result.ok && result.reason === 'blocked') memory = result.value;
+    if (!result.ok && result.reason !== 'newer') {
+      memory = result.value;
+      memoryReason = result.reason;
+    }
     return result;
   };
   const flush = (): void => {
@@ -99,10 +108,13 @@ export const countReading = (
       since = at;
       show(add(seconds));
     } else if (memory !== null) {
-      show(blockedResult(memory));
+      show(failedResult(memoryReason, memory));
     } else {
       const result = loadReading(store);
-      if (!result.ok && result.reason === 'blocked') memory = result.value.seconds;
+      if (!result.ok && result.reason !== 'newer') {
+        memory = result.value.seconds;
+        memoryReason = result.reason;
+      }
       show(asTimes(result));
     }
   };

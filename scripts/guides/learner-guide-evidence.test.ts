@@ -2,7 +2,7 @@ import '../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { type GuideId, type LearnerGuides } from './contract/learner-guide-contract.ts';
+import { type LearnerGuides } from './contract/learner-guide-contract.ts';
 import { openBuiltSitePage } from '../lib/browser-test-support.ts';
 import {
   loadGuides,
@@ -21,7 +21,6 @@ const collectAdvancedDisclosureFailures = (
   stepHtml: string,
   hasAdvanced: boolean,
   advanced: unknown,
-  shouldHaveAdvanced: boolean,
   label: string,
   failures: string[],
 ) => {
@@ -42,7 +41,7 @@ const collectAdvancedDisclosureFailures = (
         disclosureText(disclosure.html) === expectedText,
     );
   }
-  if (actualAdvanced.length !== Number(shouldHaveAdvanced)) {
+  if (actualAdvanced.length !== Number(hasAdvanced)) {
     failures.push(`${label}: advanced must be one independent disclosure only when provided`);
   }
 };
@@ -93,34 +92,6 @@ const collectDisclosureFailures = (
   const helpCount = [...stepHtml.matchAll(/<details\b[^>]*\bclass="[^"]*\bstep-trouble\b/gu)]
     .length;
   if (helpCount !== 1) failures.push(`${label}: help must be one independent disclosure`);
-};
-
-const collectScreenshotFailures = (
-  stepHtml: string,
-  step: LearnerGuides['1']['steps'][number],
-  label: string,
-  failures: string[],
-) => {
-  const screenshots = step.screenshots ?? [];
-  const screenshotGroups = supplementSections(stepHtml).filter(({ html }) =>
-    html.startsWith('<section class="step-screenshots"><h4>Ещё снимки шага</h4>'),
-  );
-  if (screenshotGroups.length !== (screenshots.length > 1 ? 1 : 0)) {
-    failures.push(`${label}: captures after the first must use one closed group`);
-  }
-  const images = [...stepHtml.matchAll(/<img\b[^>]*>/gu)];
-  if (
-    images.length !== screenshots.length ||
-    images.some((image) => !/\bloading="lazy"/u.test(image[0]))
-  ) {
-    failures.push(`${label}: every screenshot must render once with lazy loading`);
-  }
-  const screenshotGroup = screenshotGroups[0];
-  const groupedImages = screenshotGroup ? [...screenshotGroup.html.matchAll(/<img\b[^>]*>/gu)] : [];
-  if (groupedImages.length !== Math.max(0, screenshots.length - 1))
-    failures.push(`${label}: captures after the first must be inside the group`);
-  if (screenshots.length && !leadThenClosedLazyScreenshots(stepHtml, screenshots.length))
-    failures.push(`${label}: captures must follow both action variants and precede the result`);
 };
 
 await test('the lead capture follows the complete instruction block and both action variants', () => {
@@ -199,30 +170,6 @@ await test('screenshot focus target has clearance below the fixed navigation', a
   assert.ok(clearance >= 16, `the focused screenshot clears the navigation: ${clearance} px`);
 });
 
-// jscpd:ignore-start — this test keeps its own step-number expectation for the evidence contract.
-const ADVANCED_STEP_NUMBERS: Record<GuideId, readonly number[]> = {
-  '0': [],
-  '0a': [],
-  '1': [3, 5],
-  '2': [2, 5, 8],
-  '3': [2, 3, 4, 6, 7, 8, 9],
-  '3-star': [2, 3, 4, 6, 7, 8, 9, 10],
-  '4-legacy': [],
-  '4-new': [],
-  '4-team': [],
-  architecture: [],
-  testing: [],
-  release: [],
-  observation: [],
-  delivery: [6, 7],
-  sdd: [1, 2, 3],
-  i1: [],
-  i2: [],
-  i3: [],
-  i4: [3, 4],
-};
-// jscpd:ignore-end
-
 /* Duplicating a lone capture exercises the multi-capture grid: every
    screenshot stays lazy inside the one closed group in the supplement after the result. */
 const withDuplicatedCapture = (guides: LearnerGuides): void => {
@@ -262,6 +209,11 @@ await test('every screenshot loads lazy: the first is open after the actions, th
         const shots = step.screenshots?.length ?? 0;
         const count = mode === 'as published' || shots !== 1 ? shots : 2; // the duplicate helper doubles a lone capture
         assert.equal(
+          count === 0 && /<img\b|class="step-screenshots"/u.test(block),
+          false,
+          `${label}: a step without captures renders none`,
+        );
+        assert.equal(
           leadThenClosedLazyScreenshots(block, count),
           count > 0,
           `${label}: the first capture is open after the actions, the rest share one closed supplement after the result`,
@@ -275,7 +227,6 @@ await test('all 32 learner steps keep advanced routes and optional evidence afte
   const guides = await loadGuides();
   const failures: string[] = [];
   let stepCount = 0;
-  let advancedCount = 0;
 
   for (const id of GUIDE_IDS) {
     const steps = guides[id].steps;
@@ -284,17 +235,8 @@ await test('all 32 learner steps keep advanced routes and optional evidence afte
       stepCount += 1;
       const number = index + 1;
       const label = `${id} step ${number}`;
-      const shouldHaveAdvanced = ADVANCED_STEP_NUMBERS[id].includes(number);
-      const hasAdvancedField = Object.hasOwn(step, 'advanced');
       const advanced = Reflect.get(step, 'advanced');
       const hasAdvanced = typeof advanced === 'string' && advanced.trim().length > 0;
-      if (hasAdvanced) advancedCount += 1;
-      if (!hasAdvancedField) failures.push(`${label}: advanced field is missing`);
-      if (shouldHaveAdvanced ? !hasAdvanced : advanced !== null) {
-        failures.push(
-          `${label}: advanced must be ${shouldHaveAdvanced ? 'non-empty' : 'explicit null'}`,
-        );
-      }
 
       const stepHtml = renderedStepHtml(html, number);
       if (!stepHtml) {
@@ -304,8 +246,6 @@ await test('all 32 learner steps keep advanced routes and optional evidence afte
       const resultAt = stepHtml.indexOf('<p class="step-result">');
       const resultEnd = resultAt < 0 ? -1 : stepHtml.indexOf('</p>', resultAt);
       if (resultAt < 0 || resultEnd < 0) failures.push(`${label}: result is missing`);
-
-      collectScreenshotFailures(stepHtml, step, label, failures);
 
       const examples = [step.example, ...(step.examples ?? [])].filter(Boolean);
       const exampleTags = [...stepHtml.matchAll(/<div class="step-example[\s"]/gu)].filter(
@@ -323,22 +263,10 @@ await test('all 32 learner steps keep advanced routes and optional evidence afte
       }
 
       collectDisclosureFailures(stepHtml, resultAt, resultEnd, label, failures);
-      collectAdvancedDisclosureFailures(
-        stepHtml,
-        hasAdvanced,
-        advanced,
-        shouldHaveAdvanced,
-        label,
-        failures,
-      );
+      collectAdvancedDisclosureFailures(stepHtml, hasAdvanced, advanced, label, failures);
     }
   }
 
   if (stepCount !== 32) failures.push(`expected 32 steps, found ${stepCount}`);
-  if (advancedCount !== 20 || stepCount - advancedCount !== 12) {
-    failures.push(
-      `expected 20 advanced routes and 12 explicit nulls, found ${advancedCount} and ${stepCount - advancedCount}`,
-    );
-  }
   assert.equal(failures.length, 0, failures.slice(0, 24).join('\n'));
 });

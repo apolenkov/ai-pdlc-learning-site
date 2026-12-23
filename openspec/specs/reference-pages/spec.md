@@ -42,22 +42,6 @@
 - **WHEN** читатель открывает глоссарий
 - **THEN** число терминов в сводке и в каждом разделе совпадает с числом определений в разделе
 
-### Requirement: Course header shows the route backdrop
-
-Шапка главной курса анализа SHALL показывать справа декоративный фон с пунктиром маршрута «П → 1…7 → Д». Фон
-SHALL быть скрыт от чтения с экрана, SHALL NOT перекрывать текст шапки и карточку результата и SHALL NOT
-показываться при ширине 390 px.
-
-#### Scenario: Desktop header
-
-- **WHEN** главную курса открывают на 1440 px
-- **THEN** справа над карточкой результата виден маршрут, а текст и кнопка «Начать» читаются без наложений
-
-#### Scenario: Phone header
-
-- **WHEN** главную курса открывают на 390 px
-- **THEN** фона нет, шапка как прежде, горизонтальной прокрутки нет
-
 ### Requirement: Generated reference sources fit the course file budget
 The help generator SHALL write HTML shells and parts of at most 20,000 UTF-8 bytes each. The course build SHALL assemble both pages at their existing URLs with byte-identical content.
 

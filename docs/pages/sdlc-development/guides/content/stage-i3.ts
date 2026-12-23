@@ -31,7 +31,6 @@ export const stage: LearnerGuide = {
       text: 'The product owner writes, the analyst helps, and the tech lead comments on whether the plan can be built.',
     },
   ],
-  next: 'i4',
   tools: ['Browser', 'Markdown'],
   roles: [
     'The product owner writes, the analyst helps, and the tech lead comments on whether the plan can be built.',

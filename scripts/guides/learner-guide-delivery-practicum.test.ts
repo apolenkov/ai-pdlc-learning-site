@@ -9,6 +9,7 @@ import {
   renderedStepHtml,
 } from './learner-guide-test-support.ts';
 import { renderStrip, STEPS } from '../../docs/pages/sdlc-development/route-strip/strip.ts';
+import { nextStep } from '../../docs/pages/sdlc-development/route-strip/path.ts';
 import { crumbItems } from '../../docs/pages/sdlc-development/route-strip/crumbs.ts';
 import { routeState } from '../../docs/pages/sdlc-development/route-strip/model.ts';
 import { readPageSource } from '../site/build/page-parts.ts';
@@ -48,7 +49,7 @@ await test('the delivery practicum renders seven role-led steps after step 5 and
     /course\/&lt;LOGIN&gt;\/stage-4-limit-credit-amount/u,
     'the personal branch placeholder remains visible in the result',
   );
-  assert.equal(guide.next, 'testing');
+  assert.equal(nextStep(STEPS, 'delivery')?.id, 'testing');
   assert.doesNotMatch(html, /id="implementation"|href="#implementation"/u);
   const review = renderedStepHtml(html, 4)!;
   assert.match(review, /новую задачу Kilo без истории реализации/u);

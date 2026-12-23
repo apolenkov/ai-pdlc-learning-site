@@ -1,0 +1,76 @@
+@layer progress-panel {
+  /* The progress panel and the second line of the main action on both course maps. */
+  .progress-panel {
+    display: grid;
+    gap: var(--course-space-2);
+    justify-items: start;
+    margin: 0;
+    padding-block: var(--course-space-12);
+    border-block-start: 1px solid var(--course-line);
+  }
+
+  .progress-panel h2 {
+    margin: 0;
+    font-size: var(--course-text-h3);
+    font-weight: 700;
+    line-height: 1.2727;
+  }
+
+  .progress-panel p {
+    max-width: var(--course-measure);
+    margin: 0;
+  }
+
+  .progress-panel__summary {
+    color: var(--course-ink-strong);
+    font-size: var(--course-text-body);
+    line-height: 1.625;
+  }
+
+  .progress-panel__note,
+  .progress-panel__message {
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .progress-panel__actions[hidden],
+  .progress-panel__actions [hidden] {
+    display: none;
+  }
+
+  .progress-panel__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--course-space-2) var(--course-space-3);
+  }
+
+  .head__actions .continue {
+    display: grid;
+    gap: var(--course-space-2);
+    justify-items: start;
+  }
+
+  .head__actions .continue-next {
+    min-height: 1.4286em;
+    margin: 0;
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .head__actions .continue-next [data-continue-caption] + a {
+    margin-inline-start: var(--course-space-3);
+  }
+
+  .head__actions .continue-next a {
+    color: var(--course-green);
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+  }
+
+  .head__actions .continue-next a:hover {
+    color: var(--course-green-deep);
+  }
+}

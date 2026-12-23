@@ -17,6 +17,10 @@ import {
   disclosureText,
 } from '../learner-guide-test-support.ts';
 import { renderStrip, STEPS } from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
+import {
+  nextTargets,
+  previousStep,
+} from '../../../docs/pages/sdlc-development/route-strip/path.ts';
 import { crumbItems } from '../../../docs/pages/sdlc-development/route-strip/crumbs.ts';
 import { routeState, GROUP_WORDS } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
@@ -226,7 +230,6 @@ await test('every stage key resolves to its page file from course-names.json', (
 });
 
 await test('every stage page keeps its place in the strip and crumb line, goals stay content', async () => {
-  const order = STEPS.map((step) => step.id);
   for (const id of GUIDE_IDS) {
     const html = await renderGuide(id);
     assert.doesNotMatch(
@@ -236,11 +239,14 @@ await test('every stage page keeps its place in the strip and crumb line, goals 
     );
     const strip = renderStrip(STEPS, routeState(STEPS, id, new Set()), id);
     const step = STEPS.find((entry) => entry.id === id)!;
-    const at = order.indexOf(id);
     const prevHref = strip.match(/course-route__edge--prev" href="([^"]+)"/u)?.[1];
     const nextHref = strip.match(/course-route__edge--next" href="([^"]+)"/u)?.[1];
-    assert.equal(prevHref, STEPS[at - 1]?.href, `${id}: the left strip arrow leads back`);
-    assert.equal(nextHref, STEPS[at + 1]?.href, `${id}: the right strip arrow leads on`);
+    assert.equal(prevHref, previousStep(STEPS, id)?.href, `${id}: the left strip arrow leads back`);
+    assert.equal(
+      nextHref,
+      nextTargets(STEPS, id)[0]?.href,
+      `${id}: the right strip arrow leads on`,
+    );
     const crumbs = crumbItems({ home: { label: 'Карта PDLC', href: '../../' }, step });
     assert.deepEqual(
       crumbs.map((crumb) => crumb.label),

@@ -6,6 +6,8 @@ import { resolve } from 'node:path';
 import test from 'node:test';
 
 import { buildRoute, routeLabel } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
+import { nextStep } from '../../../docs/pages/sdlc-development/route-strip/path.ts';
+import { STEPS_INTENT } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
 import {
   FILM_MANIFESTS,
   formatDuration,
@@ -94,11 +96,17 @@ await test('intent course has no visible codes, «план работ», «тр�
 await test('intent guides are staged, chained i1→i2→i3→i4→analysis, and listed for output', () => {
   for (const id of ['i1', 'i2', 'i3', 'i4'] as const) {
     assert.ok(guideContent.stages[id], `stage ${id} is registered`);
+    assert.ok(
+      !('next' in guideContent.stages[id]),
+      `${id}: the path is the only transition source`,
+    );
   }
-  assert.equal(guideContent.stages.i1.next, 'i2');
-  assert.equal(guideContent.stages.i2.next, 'i3');
-  assert.equal(guideContent.stages.i3.next, 'i4');
-  assert.equal(guideContent.stages.i4.next, '1');
+  for (const [from, to] of [
+    ['i1', 'i2'],
+    ['i2', 'i3'],
+    ['i3', 'i4'],
+  ] as const)
+    assert.equal(nextStep(STEPS_INTENT, from)?.id, to);
   for (const page of [
     'guides/intent.html',
     'guides/i1-effect.html',

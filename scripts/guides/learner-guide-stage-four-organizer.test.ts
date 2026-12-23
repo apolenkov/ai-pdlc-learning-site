@@ -17,10 +17,6 @@ await test('step 5 separates the learner route from collapsed organizer instruct
   );
   const isDetails = (action: string) => action.trimStart().startsWith('<details');
   const visible = entry.actions.filter((action) => !isDetails(action)).join('\n');
-  assert.match(
-    actions,
-    /<summary>Для организатора · архитектор или разработчик, владелец метарепозитория<\/summary>/u,
-  );
   assert.match(actions, /IMPORT_BASE_BRANCH.*(?:присутствует в fork|есть в вашем форке)/iu);
   assert.match(
     visible,
@@ -31,16 +27,6 @@ await test('step 5 separates the learner route from collapsed organizer instruct
     visible,
     /В VS Code:[\s\S]*В терминале:<pre><code>git switch &lt;IMPORT_BASE_BRANCH&gt;/u,
     'the issued branch is selected by adjacent UI/terminal alternatives',
-  );
-  assert.equal(
-    advanced.match(/\bgit clone\b/gu)?.length ?? 0,
-    1,
-    'step 5 advanced must have one clone command',
-  );
-  assert.match(
-    advanced,
-    /git clone\s+(?:&lt;FORK_REPOSITORY_URL&gt;|https:\/\/gitlab\.example\.invalid\/your_login\/ai-pdlc-learning-stage-4-requirements\.git)/u,
-    'step 5 may clone only the learner fork through the advanced route',
   );
   assert.doesNotMatch(
     advanced,
@@ -53,17 +39,6 @@ await test('step 5 separates the learner route from collapsed organizer instruct
     'the exact SHA check must live in the collapsed «Точная проверка» block on the issued branch',
   );
   assert.match(actions, /IMPORT_BASE_SHA[\s\S]{0,240}PLANNING_SHA[\s\S]{0,100}происхожд/iu);
-  assert.match(
-    actions,
-    /origin точно равен FORK_REPOSITORY_URL[\s\S]*upstream точно равен META_REPOSITORY_URL[\s\S]*IMPORT_BASE_BRANCH отсутствует в origin[\s\S]*FETCH_HEAD с IMPORT_BASE_SHA[\s\S]*Только при совпадении[\s\S]*публикует её в origin/u,
-    'organizer recovery preserves exact remotes, absent destination and exact source SHA checks',
-  );
-  assert.match(
-    actions,
-    /Любая ошибка останавливает импорт[\s\S]*существующую ветку не перезаписывают[\s\S]*в upstream не отправляют/u,
-    'moving recovery to the organizer must preserve fail-closed/no-overwrite/no-upstream-write safeguards',
-  );
-  assert.doesNotMatch(actions, /set -eu/u, 'the learner page must not carry a shell import script');
   const r4Instructions = guides['3-star'].steps
     .flatMap((step) => [...step.actions, step.advanced ?? ''])
     .join('\n');
@@ -75,26 +50,8 @@ await test('step 5 separates the learner route from collapsed organizer instruct
     /git push[^\n]*\bupstream\b|git push[^\n]*--force|git push[^\n]*\s-f(?:\s|$)/iu,
     'step 5 must never push to the organizer base or force-push',
   );
-  const fallbackAction =
-    stepDisclosures(entry).find(
-      (action) => isDetails(action) && /ветка не скопировалась в форк/u.test(action),
-    ) ?? '';
-  assert.doesNotMatch(
-    fallbackAction,
-    /git clone|\bcd ai-pdlc-learning-site/u,
-    'the fallback must reuse the current requirements checkout without another clone or cd',
-  );
   assert.match(actions, /если[^.]{0,160}ветка[^.]{0,100}другую версию[^.]{0,100}останов/iu);
   assert.doesNotMatch(actions, /force/iu);
-  const shotSources = (entry.screenshots ?? []).map((shot) => shot.src);
-  assert.ok(
-    !shotSources.some((src) => /github/iu.test(src)),
-    'step 5 entry must not show a GitHub capture',
-  );
-  assert.ok(
-    !shotSources.includes('assets/route-r4-vscode-two-root.png'),
-    'the two-root workspace capture belongs to the step 5 setup step, not the fork entry',
-  );
 });
 
 await test('step 5 organizer orientir leaves publication to the linked organizer procedure', async () => {

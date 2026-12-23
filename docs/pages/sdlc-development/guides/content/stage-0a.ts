@@ -34,7 +34,6 @@ export const stage: LearnerGuide = {
       text: 'After the shared part, the same MR is merged and main on your computer contains the 10,000-row limit item. If you skipped the GitLab part, check off only the result of the computer steps.',
     },
   ],
-  next: 'sdd',
   steps: [
     ...documentsSteps,
     ...local_gitSteps,

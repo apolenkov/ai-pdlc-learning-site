@@ -9,6 +9,9 @@ const PRACTICE_NAMES: readonly (readonly [RegExp, string])[] = [
   [/другая-граница/gu, 'other-boundary'],
   [/граница-б/gu, 'boundary-b'],
   [/граница-в/gu, 'boundary-c'],
+  // This Russian name is also an ordinary word, so only its uses as a folder name are listed.
+  [/(?<=папк[иу] |оставьте для |откройте |cd |" )получено/gu, 'received'],
+  [/TOKEN=пример/gu, 'TOKEN=example'],
   [/Первая версия intent/gu, 'First version of intent'],
   [/Проверка Pull/gu, 'Pull check'],
   [/ФТ-(?=\d)/gu, 'FR-'],

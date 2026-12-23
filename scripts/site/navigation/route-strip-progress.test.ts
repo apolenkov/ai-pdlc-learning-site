@@ -4,7 +4,6 @@ import { test, type TestContext } from 'node:test';
 import {
   addReadingSeconds,
   doneStages,
-  hasMarks,
   LESSON_CHECKS,
   mergeProgress,
   mergeReading,
@@ -25,10 +24,8 @@ import {
   type StorageArea,
 } from '../../../docs/pages/sdlc-development/route-strip/progress-store.ts';
 import { trackReading } from '../../../docs/pages/sdlc-development/route-strip/reading-time.ts';
-import {
-  bindReset,
-  enhanceSelfCheck,
-} from '../../../docs/pages/sdlc-development/route-strip/selfcheck.ts';
+import { enhanceSelfCheck } from '../../../docs/pages/sdlc-development/route-strip/selfcheck.ts';
+import { storageNotice } from '../../../docs/pages/sdlc-development/route-strip/storage-notice.ts';
 import { memoryStorage, pageShowEvent, storageEvent } from './progress-test-support.ts';
 
 const checks0 = LESSON_CHECKS['0'] ?? [];
@@ -92,12 +89,6 @@ await test('setMark sets each name to the desired state without mutating the old
   assert.equal(removed.marks['0'], undefined);
   const unknown = setMark(added, 'unknown-lesson', 'x', true);
   assert.deepEqual(unknown, added);
-});
-
-await test('hasMarks is true only while at least one check is marked', () => {
-  assert.equal(hasMarks({ version: 1, marks: {} }), false);
-  assert.equal(hasMarks({ version: 1, marks: { '0': [] } }), false);
-  assert.equal(hasMarks({ version: 1, marks: { '0': [checks0[0] ?? 'x'] } }), true);
 });
 
 await test('place survives progress merges and is kept when marks are added', () => {
@@ -279,7 +270,46 @@ interface FakeElement {
   after: () => void;
   querySelector: () => null;
   click: () => void;
+  cloneNode: () => { textContent: string; querySelectorAll: () => never[] };
 }
+
+const makeFakeElement = (
+  attributes: WeakMap<object, Map<string, string>>,
+  fakeElements: WeakSet<object>,
+): FakeElement => {
+  const attrs = new Map<string, string>();
+  const clicks: ((event: Event) => void)[] = [];
+  const element: FakeElement = {
+    className: '',
+    hidden: false,
+    type: '',
+    textContent: '',
+    dataset: {},
+    classList: { add: () => undefined, remove: () => undefined, toggle: () => undefined },
+    setAttribute: (name: string, value: unknown) => attrs.set(name, String(value)),
+    getAttribute: (name: string) => attrs.get(name) ?? null,
+    addEventListener: (type, listener) => {
+      if (type === 'click') clicks.push(listener);
+    },
+    prepend: () => undefined,
+    after: () => undefined,
+    querySelector: () => null,
+    click: () => {
+      for (const listener of clicks) listener(new Event('click'));
+    },
+    cloneNode: () => {
+      const copy = {
+        textContent: element.textContent,
+        querySelectorAll: () => [] as never[],
+      };
+      fakeElements.add(copy);
+      return copy;
+    },
+  };
+  fakeElements.add(element);
+  attributes.set(element, attrs);
+  return element;
+};
 
 const selfCheckFixture = (t: TestContext, store: StorageArea | null, stage = '0') => {
   const events = new EventTarget();
@@ -296,31 +326,13 @@ const selfCheckFixture = (t: TestContext, store: StorageArea | null, stage = '0'
   replace('addEventListener', { value: events.addEventListener.bind(events) });
   replace('dispatchEvent', { value: events.dispatchEvent.bind(events) });
   const attributes = new WeakMap<object, Map<string, string>>();
-  const makeElement = (): FakeElement => {
-    const attrs = new Map<string, string>();
-    const clicks: ((event: Event) => void)[] = [];
-    const element: FakeElement = {
-      className: '',
-      hidden: false,
-      type: '',
-      textContent: '',
-      dataset: {},
-      classList: { add: () => undefined, remove: () => undefined, toggle: () => undefined },
-      setAttribute: (name: string, value: unknown) => attrs.set(name, String(value)),
-      getAttribute: (name: string) => attrs.get(name) ?? null,
-      addEventListener: (type, listener) => {
-        if (type === 'click') clicks.push(listener);
-      },
-      prepend: () => undefined,
-      after: () => undefined,
-      querySelector: () => null,
-      click: () => {
-        for (const listener of clicks) listener(new Event('click'));
-      },
-    };
-    attributes.set(element, attrs);
-    return element;
+  const fakeElements = new WeakSet<object>();
+  const ElementStub = {
+    [Symbol.hasInstance]: (value: unknown): boolean =>
+      typeof value === 'object' && value !== null && fakeElements.has(value),
   };
+  replace('Element', { value: ElementStub });
+  const makeElement = (): FakeElement => makeFakeElement(attributes, fakeElements);
   const buttons: FakeElement[] = [];
   const paragraphs: FakeElement[] = [];
   const finales: string[] = [];
@@ -334,6 +346,7 @@ const selfCheckFixture = (t: TestContext, store: StorageArea | null, stage = '0'
   const section = {
     classList: { add: () => undefined, remove: () => undefined },
     offsetWidth: 0,
+    getBoundingClientRect: () => ({ width: 0 }),
     querySelectorAll: (selector: string) => (selector === 'ul.check > li' ? items : []),
     querySelector: (selector: string) =>
       selector === 'ul.check'
@@ -347,8 +360,10 @@ const selfCheckFixture = (t: TestContext, store: StorageArea | null, stage = '0'
   const reset = makeElement();
   const doc = {
     visibilityState: 'visible',
+    body: { dataset: {} },
     defaultView: events,
     addEventListener: () => undefined,
+    getSelection: () => null,
     querySelector: () => null,
     querySelectorAll: () => [reset],
     getElementById: (id: string) =>
@@ -403,9 +418,7 @@ await test('a click on a stale self-check sets the state the reader sees instead
 
 await test('a closed storage keeps self-check marks in memory under one blocked notice', (t) => {
   const f = selfCheckFixture(t, null);
-  const notices = f.paragraphs.filter((item) =>
-    (item.textContent ?? '').includes('Saving is unavailable'),
-  );
+  const notices = f.paragraphs.filter((item) => item.textContent === storageNotice('blocked'));
   assert.equal(notices.length, 1);
   assert.equal(notices[0]?.hidden, false);
   f.buttons[0]!.click();
@@ -418,16 +431,14 @@ await test('self-check and reading time share one notice when the storage is clo
   t.mock.timers.enable({ apis: ['setInterval'] });
   const f = selfCheckFixture(t, null);
   Reflect.apply(trackReading, undefined, [f.doc, '0']);
-  const notices = f.paragraphs.filter((item) =>
-    (item.textContent ?? '').includes('Saving is unavailable'),
-  );
+  const notices = f.paragraphs.filter((item) => item.textContent === storageNotice('blocked'));
   assert.equal(notices.length, 1);
   assert.equal(notices[0]?.hidden, false);
 });
 
 await test('the finale celebrates only a mark set on this page', (t) => {
   const store = memoryStorage();
-  const f = selfCheckFixture(t, store, 'delivery');
+  const f = selfCheckFixture(t, store, 'observation');
   const celebrates = (): boolean => (f.finales.at(-1) ?? '').includes('is-celebrating');
   for (const button of f.buttons) button.click();
   assert.equal(celebrates(), true);
@@ -437,14 +448,4 @@ await test('the finale celebrates only a mark set on this page', (t) => {
   f.events.dispatchEvent(storageEvent(PROGRESS_KEY));
   assert.equal(f.finales.length, drawn + 1, 'another tab refreshes the finale');
   assert.equal(celebrates(), false);
-});
-
-await test('the reset button follows marks made in another tab', (t) => {
-  const store = memoryStorage();
-  const f = selfCheckFixture(t, store);
-  Reflect.apply(bindReset, undefined, [f.doc]);
-  assert.equal(f.reset.hidden, true);
-  assert.equal(setProgressMark(store, '0', checks0[0] ?? '', true).ok, true);
-  f.events.dispatchEvent(storageEvent(PROGRESS_KEY));
-  assert.equal(f.reset.hidden, false);
 });

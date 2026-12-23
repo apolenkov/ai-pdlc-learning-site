@@ -1,9 +1,10 @@
 // The course route strip: 48 px under the menu, a row of signs and the current step.
-import { GROUP_WORDS, routeLabel, routeState, type Group, type RouteStep } from './model.ts';
+import { type Group, GROUP_WORDS, routeLabel, routeState, type RouteStep } from './model.ts';
+import { nextTargets, type PathTarget, previousStep, targetLabel } from './path.ts';
 import { doneStages } from './progress.ts';
 import { loadProgress, safeStorage, subscribeProgress } from './progress-store.ts';
-import { renderSymbol } from './symbol.ts';
 import { STEPS, STEPS_INTENT } from './steps.ts';
+import { renderSymbol } from './symbol.ts';
 
 export { STEPS, STEPS_INTENT };
 
@@ -26,32 +27,41 @@ const chevron = (offset: number): string =>
 
 const renderArrow = (
   cls: string,
-  step: RouteStep | undefined,
+  target: Readonly<{ href: string; label: string }> | undefined,
   offset: number,
   label: string,
 ): string =>
-  step
-    ? `<a class="${cls}" href="${step.href}" aria-label="${label}: ${attr(routeLabel(step))}">${chevron(offset)}</a>`
+  target
+    ? `<a class="${cls}" href="${attr(target.href)}" aria-label="${label}: ${attr(target.label)}">${chevron(offset)}</a>`
     : `<span class="${cls}" role="link" aria-disabled="true" aria-label="${label}">${chevron(offset)}</span>`;
 
-// 6a/6b are alternatives, not a sequence: an arrow out of a branch leaves the
-// whole run — prev to the shared parent, next past the sibling.
-const neighbor = (steps: RouteStep[], index: number, offset: -1 | 1): RouteStep | undefined => {
-  let at = index + offset;
-  while (steps[at]?.branchOf && (offset < 0 || steps[index]?.branchOf)) at += offset;
-  return steps[at];
+const edgeTarget = (
+  steps: RouteStep[],
+  position: RouteStep,
+  offset: -1 | 1,
+): Readonly<{ href: string; label: string }> | undefined => {
+  if (offset < 0) {
+    const previous = previousStep(steps, position.id);
+    return previous ? { href: previous.href, label: routeLabel(previous) } : undefined;
+  }
+  const next: PathTarget | undefined = nextTargets(steps, position.id)[0];
+  return next ? { href: next.href, label: targetLabel(next, false) } : undefined;
 };
 
 const renderEdge = (steps: RouteStep[], position: RouteStep | undefined, offset: -1 | 1): string =>
   renderArrow(
     `course-route__edge course-route__edge--${offset < 0 ? 'prev' : 'next'}`,
-    position ? neighbor(steps, steps.indexOf(position), offset) : undefined,
+    position ? edgeTarget(steps, position, offset) : undefined,
     offset,
     offset < 0 ? 'Back' : 'Next',
   );
 
-const isCompleted = (steps: RouteStep[], state: State, group: Group): boolean =>
-  steps.every((step) => step.group !== group || state.states[step.id] === 'passed');
+/** A group is completed by its required lessons; preparation has no required lesson, so all four of its lessons count. */
+const isCompleted = (steps: RouteStep[], state: State, group: Group): boolean => {
+  const members = steps.filter((step) => step.group === group);
+  const counted = group === 'prep' ? members : members.filter((step) => step.required);
+  return counted.length > 0 && counted.every((step) => state.done.has(step.id));
+};
 
 const renderStep = (
   steps: RouteStep[],
@@ -116,8 +126,8 @@ export const renderLessonStrip = (stageId: string, course: string | undefined): 
 
 /** The current step comes from body[data-stage]; the course map has no strip. */
 export const mountStrip = (doc: Document): HTMLElement | null => {
-  const stage = doc.body.dataset['stage'] ?? null;
-  const steps = doc.body.dataset['course'] === 'intent' ? STEPS_INTENT : STEPS;
+  const stage = doc.body.dataset.stage ?? null;
+  const steps = doc.body.dataset.course === 'intent' ? STEPS_INTENT : STEPS;
   if (!stage || !steps.some((step) => step.id === stage) || doc.getElementById('course-map'))
     return null;
   const nav = doc.querySelector<HTMLElement>('[data-global-nav]');

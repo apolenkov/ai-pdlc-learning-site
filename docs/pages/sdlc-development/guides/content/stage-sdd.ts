@@ -45,7 +45,6 @@ export const stage: LearnerGuide = {
       text: `Next: the “Metarepository” preparation, then step ${courseStepLabel('1')}.`,
     },
   ],
-  next: 'metarepo',
   learning: [
     'Tell a wish, a requirement and an implementation apart.',
     'Name what the analysis standard defines.',

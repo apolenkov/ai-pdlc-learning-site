@@ -45,7 +45,6 @@ export const stage: LearnerGuide = {
       text: 'The version is saved and published, Source Control is empty, and one link to the branch is saved in Jira.',
     },
   ],
-  next: '2',
   learning: [
     'Write down testable behavior from the accepted Intent.',
     'Link the rule to a specific scenario.',

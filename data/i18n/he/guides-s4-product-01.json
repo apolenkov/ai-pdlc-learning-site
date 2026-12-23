@@ -47,5 +47,9 @@
   "OpenSpec · Store": "OpenSpec · מאגר (Store)",
   "OpenSpec: official documentation": "OpenSpec: תיעוד רשמי",
   "VS Code: proposal.md of the new limit-credit-amount change is open in the test copy of the requirements; design.md, tasks.md, and spec.md are visible next to it.": "VS Code: בעותק הבדיקה של הדרישות פתוח proposal.md של השינוי החדש limit-credit-amount; לצידו נראים design.md, tasks.md ו־spec.md.",
-  "design.md is reviewed by the architect": "את design.md בודק הארכיטקט"
+  "design.md is reviewed by the architect": "את design.md בודק הארכיטקט",
+  "6a · Starting requirements for a new product (optional) →": "6א · דרישות ראשונות למוצר חדש (לא חובה) ←",
+  "6b · Documenting an existing product (optional) →": "6ב · תיעוד מוצר קיים (לא חובה) ←",
+  "6a · Starting requirements for a new product (optional)": "6א · דרישות ראשונות למוצר חדש (לא חובה)",
+  "6b · Documenting an existing product (optional)": "6ב · תיעוד מוצר קיים (לא חובה)"
 }

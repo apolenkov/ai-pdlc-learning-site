@@ -219,13 +219,27 @@ await Promise.all([
     );
     assert.match(
       howto,
-      /class="map-howto__legend"[^]*гайд[^]*пройден[^]*галочка — самопроверка пройдена[^]*вы смотрите/u,
+      /class="map-howto__legend"[^]*гайд[^]*пройден: отмечены все пункты самопроверки[^]*вы смотрите/u,
     );
-    assert.match(
-      howto,
-      /<button type="button" class="btn btn--link btn--s map-howto__reset" data-route-reset data-label="Сбросить весь прогресс самопроверки в этом браузере\?" hidden>Сбросить прогресс<\/button>/u,
-    );
+    assert.doesNotMatch(howto, /data-route-reset|map-howto__reset/u);
+    assert.match(map, /id="progress-panel"/u);
+    assert.match(map, />Ваш прогресс<\/h2>/u);
     assert.doesNotMatch(map, /course-route|data-route-background/u);
+  }),
+
+  test('only the two course maps load the progress panel script', async () => {
+    const pages = (await walk(outputDir)).filter((file) => file.endsWith('.html'));
+    assert.ok(pages.length > 40);
+    for (const file of pages) {
+      const html = await readFile(file, 'utf8');
+      const relativePath = relative(outputDir, file);
+      const expected = /^(?:en|ru|he)\/guides\/(?:index|intent)\.html$/u.test(relativePath);
+      assert.equal(
+        html.includes('<script defer src="../map-progress.js"></script>'),
+        expected,
+        relativePath,
+      );
+    }
   }),
 
   test('the root landing keeps seven stages, the future direction and only public destinations', async () => {

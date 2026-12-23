@@ -1,6 +1,6 @@
 // Course map: a «▶ m:ss» badge on every card whose film is published, and a quiet 4 s loop from the middle
 // of that film behind the card text while the pointer rests on the card. Nothing is downloaded before that; never with sound.
-import { escapeHtml } from './selfcheck.ts';
+import { escapeHtml } from './finale.ts';
 
 const DELAY_MS = 450;
 const LOOP_S = 4;
@@ -38,7 +38,9 @@ const play = (card: HTMLElement, src: string): (() => void) => {
   video.addEventListener('playing', () => {
     if (!stopped) frame.classList.add('is-playing');
   });
-  video.addEventListener('error', () => frame.remove()); // a broken film leaves the plain card
+  video.addEventListener('error', () => {
+    frame.remove();
+  }); // a broken film leaves the plain card
   video.src = src;
   frame.append(video);
   card.prepend(frame);
@@ -80,7 +82,7 @@ export const mountPreviews = (doc: Document, motion: boolean): void => {
     card.addEventListener('pointerenter', () => {
       timer = window.setTimeout(() => {
         stopActive();
-        stop = play(card, film.dataset['src'] ?? '');
+        stop = play(card, film.dataset.src ?? '');
         active = stop;
       }, DELAY_MS);
     });
@@ -100,5 +102,7 @@ export const mountPreviews = (doc: Document, motion: boolean): void => {
     )
       stopActive();
   });
-  cards.forEach((card) => seen.observe(card));
+  cards.forEach((card) => {
+    seen.observe(card);
+  });
 };

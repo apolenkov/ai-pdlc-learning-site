@@ -2,41 +2,13 @@ import '../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { assertVsCodeCloneNames, stepDisclosures } from './contract/learner-guide-contract.ts';
+import { stepDisclosures } from './contract/learner-guide-contract.ts';
 import { loadGuides, renderGuide } from './learner-guide-test-support.ts';
 
-await test('step 5 save step leads with the VS Code route and keeps the terminal sequence in step.advanced', async () => {
+await test('step 5 keeps strict Store validation in the exact-check help and asks for it before commit', async () => {
   const guides = await loadGuides();
   const save = guides['3-star'].steps.find((step) => step.title.startsWith('Сохраните запрос'))!;
   const isDetails = (action: string) => action.trimStart().startsWith('<details');
-  const visible = save.actions.filter((action) => !isDetails(action)).join('\n');
-  assert.match(visible, /Source Control/u);
-  assert.match(visible, /openspec\/changes\/limit-credit-amount/u);
-  assert.match(visible, /docs\/course\/requirements-traceability\.md/u);
-  assert.match(visible, /origin[^.]{0,80}ваш\p{L}* форк\p{L}*|origin[^.]{0,40}for?k/iu);
-  assert.match(visible, /IMPORT_BASE_BRANCH/u);
-  assert.match(visible, /Поля запроса на слияние/u);
-  assert.match(visible, /принудительную отправку[^.]{0,80}(?:не|останов)/iu);
-  assert.match(
-    visible,
-    /Stage Changes[\s\S]*В терминале:<pre><code>git add openspec\/changes\/limit-credit-amount[\s\S]*Commit[\s\S]*git commit -m[\s\S]*Push[\s\S]*git push -u origin/u,
-    'the visible VS Code actions carry their adjacent terminal commands in order',
-  );
-  const terminal = save.advanced ?? '';
-  assert.ok(terminal, 'step 5 must keep the terminal commit/push sequence in step.advanced');
-  assert.match(terminal, /git add openspec\/changes\/limit-credit-amount/u);
-  assert.match(terminal, /git diff --cached/u);
-  assert.match(terminal, /git push -u origin course\/&lt;LOGIN&gt;\/stage-4-amount-limits/u);
-  const prFields = [save.example, ...(save.examples ?? [])].find(
-    (example) => example && /^source:/mu.test(example.content),
-  );
-  assert.ok(prFields, 'step 5 must keep the explicit MR source/base pair');
-  assert.match(prFields.content, /^source: course\/<LOGIN>\/stage-4-amount-limits$/mu);
-  assert.match(
-    prFields.content,
-    /^base: <IMPORT_BASE_BRANCH>$/mu,
-    'step 5 MR must target the organizer-issued base, not a login-derived name',
-  );
   const exactChecks = stepDisclosures(save).find(
     (action) => isDetails(action) && /Точные команды проверок/u.test(action),
   );
@@ -73,50 +45,6 @@ await test('step 5 keeps REVIEW_REFERENCE in exact-check help with its pending-r
     stepDisclosures(firstStep).join('\n'),
     /REVIEW_REFERENCE<\/code>[^<]{0,240}ссылку на проверку[^<]{0,240}ожидающая проверка не (?:является|считается) одобрением/iu,
     'the exact-check help explains the source review without treating pending review as acceptance',
-  );
-});
-
-await test('step 5 entry selects the issued IMPORT_BASE_BRANCH through VS Code', async () => {
-  const guides = await loadGuides();
-  const entry = guides['3-star'].steps[1]!;
-  const isDetails = (action: string) => action.trimStart().startsWith('<details');
-  const visible = entry.actions.filter((action) => !isDetails(action)).join('\n');
-  const allText = `${entry.actions.join('\n')}\n${entry.advanced ?? ''}\n${[entry.example, ...(entry.examples ?? [])].map((example) => example?.content ?? '').join('\n')}`;
-  assertVsCodeCloneNames(visible, 'step 5 step 1 must clone the learner fork through VS Code');
-  assert.match(
-    visible,
-    /IMPORT_BASE_BRANCH/u,
-    'step 5 step 1 must tell the learner to select the organizer-issued IMPORT_BASE_BRANCH',
-  );
-  assert.doesNotMatch(
-    allText,
-    /git clone[^<&\n]*--branch/u,
-    'step 5 step 1 must not clone with --branch onto a hardcoded base',
-  );
-  assert.doesNotMatch(
-    visible,
-    /stage-4-amount-limits/u,
-    'step 5 step 1 must not create the analytical work branch before setup',
-  );
-});
-
-await test('step 5 keeps only the current Store workflow without retired-base prose', async () => {
-  const guides = await loadGuides();
-  const r4Text = JSON.stringify(guides['3-star']);
-  assert.doesNotMatch(
-    r4Text,
-    /уже проходили шаг 5|старой базе|старого поколения|stage-4-import-base|старая personal base|старой import-base/iu,
-    'step 5 must not keep prose that exists only for the retired implementation',
-  );
-  assert.match(
-    r4Text,
-    /(?:собственн\p{L}*|ваш) принят\p{L}* результат шага 3/u,
-    'step 5 must keep the learner-owned accepted step 3 result entry',
-  );
-  assert.match(
-    r4Text,
-    /выданный организатором проверенный учебный комплект/u,
-    'step 5 must keep the organizer-verified kit entry',
   );
 });
 

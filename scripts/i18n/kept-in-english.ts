@@ -351,7 +351,6 @@ export const KEPT_ON_PAGES: ReadonlySet<string> = new Set([
 
 /** File and branch names, commit messages and command output of the practice: they are the same in the Hebrew edition. */
 export const KEPT_IN_HEBREW: ReadonlySet<string> = new Set([
-  'A .gitignore.',
   'First version of intent',
   'Merge other-boundary',
   'draft.txt',
@@ -380,13 +379,14 @@ export const SCRIPT_CODE: ReadonlySet<string> = new Set([
   // A default for an item without text: an element always has text content.
   'Item {0}',
   'NFC',
+  'NS_ERROR_DOM_QUOTA_REACHED',
   'PageDown',
   'PageUp',
+  'QuotaExceededError',
   'RUB',
   'Tab',
   'Unknown route group: {0}',
   '[data-figure-pick], [data-figure-stepper]',
-  'a, button',
   'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
   'course-route__edge course-route__edge--{0}',
   'ul.check > li',
