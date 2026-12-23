@@ -5,15 +5,22 @@
         const { S, t, duration } = MapFilm.scene("02");
         const { why, markdown, sdd, stepOne } = window.PAGE_SHOTS.map.frames;
         const T_KNOW = t("Already know") - 0.1, T_ONE = t("Go straight") - 0.1;
-        const map = MapFilm.page(S, MapFilm.stage(S), "map", "Course map: preparation, then step 1", [
-          { show: MapFilm.around(why, sdd) },
-          { at: T_ONE, show: stepOne, over: 1.2 },
-        ]);
-        MapFilm.rings(S, map, [
-          [why, t("Start with preparation")],
-          [MapFilm.around(markdown, sdd), T_KNOW],
-        ], T_ONE);
-        MapFilm.ring(S, map, stepOne, T_ONE + 1.1);
+        const map = MapFilm.page(S, MapFilm.stage(S), {
+          name: "map",
+          alt: "Course map: preparation, then step 1",
+          moves: [
+            { show: MapFilm.around(why, sdd) },
+            { at: T_ONE, show: stepOne, over: 1.2 },
+          ],
+        });
+        MapFilm.rings(S, map, {
+          steps: [
+            [why, t("Start with preparation")],
+            [MapFilm.around(markdown, sdd), T_KNOW],
+          ],
+          end: T_ONE,
+        });
+        MapFilm.ring(S, map, { frame: stepOne, from: T_ONE + 1.1 });
         S.finish(duration);
       })();
     </script>

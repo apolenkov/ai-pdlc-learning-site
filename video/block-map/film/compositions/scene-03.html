@@ -5,17 +5,23 @@
         const { S, t, duration } = MapFilm.scene("03");
         const { stepFive, branchNote, stepSixA, stepSixABefore, stepSixB } = window.PAGE_SHOTS.map.frames;
         const T_BRANCHES = t("the route branches") - 0.2;
-        const map = MapFilm.page(S, MapFilm.stage(S), "map", "Course map: step 5 and branches 6a and 6b", [
-          { show: stepFive },
-          { at: T_BRANCHES, show: MapFilm.around(branchNote, stepSixA, stepSixB), over: 1.2 },
-        ]);
-        MapFilm.ring(S, map, stepFive, t("After step five"), T_BRANCHES);
-        MapFilm.rings(S, map, [
-          [stepSixA, t("Six A")],
-          [stepSixB, t("six B")],
-          [branchNote, t("You can take both")],
-          [stepSixABefore, t("“Before this”")],
-        ]);
+        const map = MapFilm.page(S, MapFilm.stage(S), {
+          name: "map",
+          alt: "Course map: step 5 and branches 6a and 6b",
+          moves: [
+            { show: stepFive },
+            { at: T_BRANCHES, show: MapFilm.around(branchNote, stepSixA, stepSixB), over: 1.2 },
+          ],
+        });
+        MapFilm.ring(S, map, { frame: stepFive, from: t("After step five"), to: T_BRANCHES });
+        MapFilm.rings(S, map, {
+          steps: [
+            [stepSixA, t("Six A")],
+            [stepSixB, t("six B")],
+            [branchNote, t("You can take both")],
+            [stepSixABefore, t("“Before this”")],
+          ],
+        });
         S.finish(duration);
       })();
     </script>

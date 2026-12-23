@@ -30,25 +30,33 @@
         const T_MAP = t("Preparation has") - 0.3, T_STEPS = t("The course steps") - 0.2;
         const T_BRANCHES = t("with two branches") - 0.6, T_SEVEN = t("The development workshop") - 0.2;
         const T_ROW = t("Each row") - 0.3;
-        const map = page(S, stage(S, overview, T_MAP - 0.3), "map", "Course map: preparation, course steps and development", [
-          { show: around(row.why, row.sdd) },
-          { at: T_STEPS, show: row.stepOne, over: 1.2 },
-          { at: T_BRANCHES, show: around(row.branchNote, row.stepSixB), over: 1.4 },
-          { at: T_SEVEN, show: row.stepSeven, over: 1 },
-        ]);
-        ring(S, map, marks(row.why, row.markdown, row.sdd), T_MAP + 0.4, T_STEPS - 0.2);
-        rings(S, map, [[row.stepSixA, t("six A")], [row.stepSixB, t("six B")]], T_SEVEN - 0.1);
-        ring(S, map, row.stepSeven, T_SEVEN + 0.9);
+        const map = page(S, stage(S, overview, T_MAP - 0.3), {
+          name: "map",
+          alt: "Course map: preparation, course steps and development",
+          moves: [
+            { show: around(row.why, row.sdd) },
+            { at: T_STEPS, show: row.stepOne, over: 1.2 },
+            { at: T_BRANCHES, show: around(row.branchNote, row.stepSixB), over: 1.4 },
+            { at: T_SEVEN, show: row.stepSeven, over: 1 },
+          ],
+        });
+        ring(S, map, { frame: marks(row.why, row.markdown, row.sdd), from: T_MAP + 0.4, to: T_STEPS - 0.2 });
+        rings(S, map, { steps: [[row.stepSixA, t("six A")], [row.stepSixB, t("six B")]], end: T_SEVEN - 0.1 });
+        ring(S, map, { frame: row.stepSeven, from: T_SEVEN + 0.9 });
 
-        const guide = page(S, stage(S, map.win.parentElement, T_ROW), "map", "One row of the map: the guide on SDD and OpenSpec", [
-          { show: row.sdd },
-        ]);
-        rings(S, guide, [
-          [row.sddGain, t("what you will get")],
-          [row.sddBefore, t("what to take first")],
-          [row.sddAudience, t("who it is for")],
-          [row.sddFilm, t("how long")],
-        ]);
+        const guide = page(S, stage(S, map.win.parentElement, T_ROW), {
+          name: "map",
+          alt: "One row of the map: the guide on SDD and OpenSpec",
+          moves: [{ show: row.sdd }],
+        });
+        rings(S, guide, {
+          steps: [
+            [row.sddGain, t("what you will get")],
+            [row.sddBefore, t("what to take first")],
+            [row.sddAudience, t("who it is for")],
+            [row.sddFilm, t("how long")],
+          ],
+        });
         S.finish(duration);
       })();
     </script>

@@ -38,7 +38,7 @@
     "prelint": "npm run video:prepare",
     "pretest": "npm run video:prepare",
     "pretest:coverage": "npm run video:prepare",
-    "lint": "node node_modules/eslint/bin/eslint.js --flag unstable_native_nodejs_ts_config --max-warnings 0 \"**/*.{ts,tsx}\" scripts standards/sdlc-analysis-standard/checks",
+    "lint": "node node_modules/eslint/bin/eslint.js --flag unstable_native_nodejs_ts_config --max-warnings 0 \"**/*.{ts,tsx,js,mjs,cjs}\" scripts standards/sdlc-analysis-standard/checks",
     "lint:staged": "node node_modules/eslint/bin/eslint.js --flag unstable_native_nodejs_ts_config --max-warnings 0 --no-warn-ignored --cache --cache-location .cache/eslint-staged",
     "ls-lint": "ls-lint --config standards/ls-lint.yml --config .ls-lint.yml && { [ ! -d backlog ] || ls-lint --config .ls-lint.yml --workdir backlog .; }",
     "layers": "depcruise --config .dependency-cruiser.ts scripts docs/pages standards",

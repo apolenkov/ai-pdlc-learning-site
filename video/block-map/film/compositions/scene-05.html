@@ -4,11 +4,15 @@
       (function () {
         const { S, t, duration } = MapFilm.scene("05");
         const { size, frames } = window.PAGE_SHOTS.hero;
-        const course = MapFilm.page(S, MapFilm.stage(S), "hero", "The course page with the Continue button", [
-          { show: { x: 0, y: 0, w: size.w, h: size.h } },
-          { at: t("You can pause") - 0.3, show: { ...frames.proceed, w: 620 }, over: 1.2 },
-        ]);
-        MapFilm.ring(S, course, frames.proceed, t("return to any step"));
+        const course = MapFilm.page(S, MapFilm.stage(S), {
+          name: "hero",
+          alt: "The course page with the Continue button",
+          moves: [
+            { show: { x: 0, y: 0, w: size.w, h: size.h } },
+            { at: t("You can pause") - 0.3, show: { ...frames.proceed, w: 620 }, over: 1.2 },
+          ],
+        });
+        MapFilm.ring(S, course, { frame: frames.proceed, from: t("return to any step") });
         S.finish(duration);
       })();
     </script>

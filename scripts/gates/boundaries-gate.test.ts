@@ -5,11 +5,12 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
-import { parse } from 'yaml';
-import { fullSteps, gateSteps } from '../../.lefthook/pre-push/local-checks.ts';
-import { asCommandResult } from '../lib/command-test-support.ts';
 
+import { parse } from 'yaml';
+
+import { fullSteps, gateSteps } from '../../.lefthook/pre-push/local-checks.ts';
 import manifest from '../../package.json' with { type: 'json' };
+import { asCommandResult } from '../lib/command-test-support.ts';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -126,6 +127,23 @@ await test('the boundaries gate rejects cycles, runtime script imports from brow
       },
     ],
     [
+      'lib-lowest',
+      {
+        ...clean,
+        'scripts/site/serve.ts': 'export const serve = 1;\n',
+        'scripts/lib/a.ts': "import { serve } from '../site/serve.ts';\nexport const a = serve;\n",
+      },
+    ],
+    [
+      'code-without-tests',
+      {
+        ...clean,
+        'scripts/films.test/shared.ts': 'export const shared = 1;\n',
+        'scripts/a.ts':
+          "import { shared } from './films.test/shared.ts';\nexport const a = shared;\n",
+      },
+    ],
+    [
       'not-to-unresolvable',
       {
         ...clean,
@@ -137,58 +155,6 @@ await test('the boundaries gate rejects cycles, runtime script imports from brow
     const result = await cruise(files);
     assert.notEqual(result.status, 0, `${rule}: ${result.output}`);
     assert.match(result.output, new RegExp(rule, 'u'), `${rule}: ${result.output}`);
-  }
-});
-
-const layerExceptions = {
-  ...clean,
-  'scripts/lib/edition-file.ts':
-    "import { isRussianEdition } from '../i18n/edition/hooks.ts';\nimport { localizedFile } from '../i18n/edition/source.ts';\nexport const editionFile = (path: string): string => (isRussianEdition(path) ? localizedFile(path) : path);\n",
-  'scripts/i18n/edition/hooks.ts':
-    'export const isRussianEdition = (_path: string): boolean => false;\n',
-  'scripts/i18n/edition/source.ts':
-    'export const localizedFile = (path: string): string => path;\n',
-  'scripts/lib/browser-test-support.ts':
-    "import { buildLearningSite } from '../site/build/build-learning-pages.ts';\nimport { serve } from '../site/build/preview-pages.ts';\nimport { findChrome } from './find-chrome.ts';\nexport const start = () => ({ buildLearningSite, serve, findChrome });\n",
-  'scripts/lib/find-chrome.ts': "export const findChrome = (): string => 'chrome';\n",
-  'scripts/site/build/build-learning-pages.ts':
-    'export const buildLearningSite = (): void => {};\n',
-  'scripts/site/build/preview-pages.ts': 'export const serve = (): void => {};\n',
-  'scripts/video/sound/voice-synthesis-test-support.ts':
-    "import { materializeShared } from '../captions/video-captions-generators.test/shared-films.ts';\nexport const shared = materializeShared;\n",
-  'scripts/video/captions/video-captions-generators.test/shared-films.ts':
-    'export const materializeShared = (): void => {};\n',
-};
-
-await test('the boundaries gate allows only the exact layer import exceptions', async () => {
-  const allowed = await cruise(layerExceptions);
-  assert.equal(allowed.status, 0, allowed.output);
-  const cases: [string, RegExp, Record<string, string>][] = [
-    [
-      'lib-lowest',
-      /lib-lowest/u,
-      {
-        ...layerExceptions,
-        'scripts/lib/edition-file.ts':
-          "import { serve } from '../site/build/preview-pages.ts';\nexport const editionFile = serve;\n",
-      },
-    ],
-    [
-      'code-without-tests',
-      /code-without-tests/u,
-      {
-        ...layerExceptions,
-        'scripts/video/sound/voice-synthesis-test-support.ts':
-          "import { other } from '../captions/video-captions-generators.test/other.ts';\nexport const shared = other;\n",
-        'scripts/video/captions/video-captions-generators.test/other.ts':
-          'export const other = (): void => {};\n',
-      },
-    ],
-  ];
-  for (const [rule, pattern, files] of cases) {
-    const result = await cruise(files);
-    assert.notEqual(result.status, 0, `${rule}: ${result.output}`);
-    assert.match(result.output, pattern, `${rule}: ${result.output}`);
   }
 });
 
@@ -228,6 +194,7 @@ await test('pre-push keeps every project check and the fast gates', async () => 
     'ls-lint runs once before push',
   );
   assert.ok(!manifest.scripts.lint.includes('ls-lint'), 'lint does not repeat ls-lint');
+  assert.match(manifest.scripts.lint, /\{ts,tsx,js,mjs,cjs\}/u, 'lint reads scripts of every kind');
   const names = ['audit:high', 'spec:check', 'test:fast'];
   for (const name of names) assert.ok(gate.includes(`npm run ${name}`), name);
   assert.ok(gate.includes('node scripts/gates/check-published-site.ts --sources-only .'));

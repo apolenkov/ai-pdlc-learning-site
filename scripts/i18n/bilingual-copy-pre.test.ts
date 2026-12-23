@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { bundleTestScript, launchTestBrowser } from '../lib/browser-test-support.ts';
+import { bundleTestScript, launchTestBrowser } from '../site/pages/browser-test-support.ts';
 import { translateHtml } from './html.ts';
 
 declare global {
@@ -71,7 +71,9 @@ await test('only explicitly marked prompt and template content translates, and C
       document.querySelector('[data-i18n-pre="template"]')?.textContent === 'Напиши краткий план.',
   );
   await page.addScriptTag({ content: copyBundle });
-  await page.evaluate(() => window.CourseCopyButtons.mountCopyButtons());
+  await page.evaluate(() => {
+    window.CourseCopyButtons.mountCopyButtons();
+  });
   await page.click('.copy-example');
   await page.waitForFunction(() => window.copiedText === 'Напиши краткий план.');
   assert.equal(await page.$eval('#command', (node) => node.textContent), 'git status --short');

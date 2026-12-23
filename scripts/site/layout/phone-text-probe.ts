@@ -1,6 +1,6 @@
 import type { Page } from 'puppeteer-core';
 
-import { bundleTestScript } from '../../lib/browser-test-support.ts';
+import { bundleTestScript } from '../pages/browser-test-support.ts';
 import type * as PhoneText from './phone-text-browser.ts';
 import type { ScaleMode } from './phone-text-browser.ts';
 

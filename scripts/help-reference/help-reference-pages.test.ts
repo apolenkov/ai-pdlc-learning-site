@@ -9,10 +9,10 @@ import { pathToFileURL } from 'node:url';
 
 import puppeteer from 'puppeteer-core';
 
-import { openBuiltSitePage } from '../lib/browser-test-support.ts';
 import { findChrome } from '../lib/find-chrome.ts';
 import { buildLearningSite } from '../site/build/build-learning-pages.ts';
 import { readPageSource } from '../site/build/page-parts.ts';
+import { openBuiltSitePage } from '../site/pages/browser-test-support.ts';
 
 const ROOT = resolve('.');
 

@@ -7,8 +7,8 @@ import test, { after, before } from 'node:test';
 
 import type { Browser, Page } from 'puppeteer-core';
 
-import { launchTestBrowser, startSiteServer } from '../../lib/browser-test-support.ts';
 import { buildLearningSite } from '../build/build-learning-pages.ts';
+import { launchTestBrowser, startSiteServer } from './browser-test-support.ts';
 
 let siteDir = '';
 let baseOrigin = '';
@@ -28,7 +28,10 @@ after(async () => {
   await browser?.close();
   if (server)
     await new Promise<void>((resolve, reject) => {
-      server.close((error) => (error ? reject(error) : resolve()));
+      server.close((error) => {
+        if (error) reject(error);
+        else resolve();
+      });
     });
   if (siteDir) await rm(siteDir, { recursive: true, force: true });
 });

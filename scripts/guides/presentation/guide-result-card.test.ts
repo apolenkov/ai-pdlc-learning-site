@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { renderHero } from '../../../docs/pages/sdlc-development/guides/renderer/hero.ts';
-import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
+import { openBuiltSitePage } from '../../site/pages/browser-test-support.ts';
 import { resultMarkup } from '../lesson-page.ts';
 
 /**

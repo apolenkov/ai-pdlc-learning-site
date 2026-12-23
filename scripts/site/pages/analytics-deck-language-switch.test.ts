@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test from 'node:test';
+
 import type { Page } from 'puppeteer-core';
 
-import { launchTestBrowser, startSiteServer } from '../../lib/browser-test-support.ts';
 import { buildLearningSite } from '../build/build-learning-pages.ts';
+import { closeSiteServer, launchTestBrowser, startSiteServer } from './browser-test-support.ts';
 
 const assertMenuLinkHit = async (page: Page, locale: 'en' | 'ru'): Promise<void> => {
   await page.click('.language-switch summary');
@@ -154,6 +155,6 @@ await test('analytics deck mobile navigation', async (t) => {
     await page.close();
   } finally {
     await browser.close();
-    await new Promise<void>((done) => server.close(() => done()));
+    await closeSiteServer(server);
   }
 });

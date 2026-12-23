@@ -11,7 +11,7 @@ import {
   launchTestBrowser,
   openBuiltSitePage,
   restrictPageToOrigin,
-} from '../../lib/browser-test-support.ts';
+} from '../pages/browser-test-support.ts';
 import { addFilmControls } from './phone-film-controls.ts';
 import {
   applyTextScale,

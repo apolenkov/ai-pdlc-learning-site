@@ -13,7 +13,7 @@ import {
 } from '../../../docs/pages/sdlc-development/route-strip/progress.ts';
 import { fileFailure } from '../../../docs/pages/sdlc-development/route-strip/progress-panel.ts';
 import { storageNotice } from '../../../docs/pages/sdlc-development/route-strip/storage-notice.ts';
-import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
+import { openBuiltSitePage } from '../pages/browser-test-support.ts';
 
 const clearStorage = async (page: Page, origin: string): Promise<void> => {
   await page.goto(`${origin}/en/guides/index.html`, { waitUntil: 'load' });

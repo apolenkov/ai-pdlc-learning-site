@@ -9,8 +9,8 @@ import {
   LESSON_CHECKS,
   PROGRESS_KEY,
 } from '../../../docs/pages/sdlc-development/route-strip/progress.ts';
-import { openBuiltSitePage, waitForPaint } from '../../lib/browser-test-support.ts';
 import { applyTextScale, installPhoneText, setPhoneWidth } from '../layout/phone-text-probe.ts';
+import { openBuiltSitePage, waitForPaint } from '../pages/browser-test-support.ts';
 
 type Page = Awaited<ReturnType<typeof openBuiltSitePage>>['page'];
 const lesson = '/en/guides/s1-git.html';

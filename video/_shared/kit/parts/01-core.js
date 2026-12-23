@@ -1,6 +1,3 @@
-/* Набор компонентов «Студия» для HyperFrames. Детерминирован: нет Math.random, Date.now, fetch.
-   Подключается в корне (index.html) после gsap. API: window.Kit. Подробности в kit/README.md. */
-(function () {
   const gsap = window.gsap;
   const NS = "http://www.w3.org/2000/svg";
 

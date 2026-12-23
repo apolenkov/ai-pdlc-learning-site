@@ -43,7 +43,7 @@ window.MapFilm = (() => {
   }
 
   /** moves: [{ at, show, over }], the first one is the opening view. */
-  function page(S, parent, name, alt, moves, box = WINDOW) {
+  function page(S, parent, { name, alt, moves, box = WINDOW }) {
     const { size } = window.PAGE_SHOTS[name];
     const camera = moves.map(({ at = 0, show, over = 0 }) => ({
       t: at,
@@ -64,7 +64,7 @@ window.MapFilm = (() => {
   }
 
   /** A ring around a frame of the page; it goes away when the next one takes over. */
-  function ring(S, screen, frame, from, to) {
+  function ring(S, screen, { frame, from, to }) {
     const el = document.createElement('div');
     const top = Math.max(0, frame.y - 6);
     el.style.cssText =
@@ -81,9 +81,11 @@ window.MapFilm = (() => {
     if (to !== undefined) S.tl.to(el, { autoAlpha: 0, duration: 0.25 }, to);
   }
 
-  /** Rings that follow each other: [[frame, at], …]. */
-  function rings(S, screen, steps, end) {
-    steps.forEach(([frame, at], i) => ring(S, screen, frame, at, steps[i + 1]?.[1] ?? end));
+  /** Rings that follow each other, steps: [[frame, at], …]. */
+  function rings(S, screen, { steps, end }) {
+    steps.forEach(([frame, from], i) =>
+      ring(S, screen, { frame, from, to: steps[i + 1]?.[1] ?? end }),
+    );
   }
 
   return { scene, stage, around, page, ring, rings };

@@ -1,5 +1,5 @@
-import { isRussianEdition } from '../i18n/edition/hooks.ts';
-import { localizedFile } from '../i18n/edition/source.ts';
+import { isRussianEdition } from './hooks.ts';
+import { localizedFile } from './source.ts';
 
 /** The file to publish as `path`: the Russian edition has its own text of some documents and drawings. */
 export const editionFile = (path: string): string =>

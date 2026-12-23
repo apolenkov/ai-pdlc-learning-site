@@ -10,7 +10,7 @@ import type { Page } from 'puppeteer-core';
 import {
   launchTestBrowser,
   startSiteServer,
-} from '../../../../scripts/lib/browser-test-support.ts';
+} from '../../../../scripts/site/pages/browser-test-support.ts';
 
 const film = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /** A laptop-sized page keeps the text large in the film; two device pixels keep it sharp. */

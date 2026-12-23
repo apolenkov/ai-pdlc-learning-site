@@ -3,8 +3,8 @@ import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test from 'node:test';
 
-import { launchTestBrowser, startSiteServer } from '../../lib/browser-test-support.ts';
 import { buildLearningSite } from '../build/build-learning-pages.ts';
+import { closeSiteServer, launchTestBrowser, startSiteServer } from './browser-test-support.ts';
 
 await test('speaker notes stay English while navigating all seven deck slides', async (t) => {
   const cache = resolve('.cache');
@@ -52,11 +52,14 @@ await test('speaker notes stay English while navigating all seven deck slides', 
       assert.ok(notes.context, `slide ${slide} context is present`);
       assert.equal(notes.labels.length, 4, `slide ${slide} has all speaker-note sections`);
       assert.ok(notes.fields.every(Boolean), `slide ${slide} has all speaker-note fields`);
-      if (slide < 7) await page.$eval('button#next', (button) => button.click());
+      if (slide < 7)
+        await page.$eval('button#next', (button) => {
+          button.click();
+        });
     }
     await page.close();
   } finally {
     await browser.close();
-    await new Promise<void>((done) => server.close(() => done()));
+    await closeSiteServer(server);
   }
 });

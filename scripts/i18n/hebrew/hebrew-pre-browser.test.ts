@@ -6,10 +6,10 @@ import test from 'node:test';
 
 import type { Page } from 'puppeteer-core';
 
-import { launchTestBrowser, startSiteServer } from '../../lib/browser-test-support.ts';
 import { buildLearningSite } from '../../site/build/build-learning-pages.ts';
-import { hebrewDictionary } from './catalogs.ts';
+import { launchTestBrowser, startSiteServer } from '../../site/pages/browser-test-support.ts';
 import { localizeHebrewText, normalizeTranslationText } from '../core.ts';
+import { hebrewDictionary } from './catalogs.ts';
 
 declare global {
   interface Window {
@@ -32,22 +32,22 @@ const ROUTES = [
 const meaningfulText = (value: string): string =>
   value.replace(/^\r?\n/u, '').replace(/\r?\n$/u, '');
 
-type VariantSnapshot = {
+interface VariantSnapshot {
   marker: string | null;
   text: string;
   direction: string;
   variant: 'preview' | 'full';
   ariaHidden: string | null;
   hasCode: boolean;
-};
+}
 
-type ExampleSnapshot = {
+interface ExampleSnapshot {
   variants: VariantSnapshot[];
   fullText: string;
   copyText: string;
   copyButtonId: string;
   copyButtonCount: number;
-};
+}
 
 const openPage = async (page: Page, url: string): Promise<void> => {
   await page.goto(url, { waitUntil: 'networkidle0' });
@@ -268,7 +268,10 @@ await test('Hebrew prompt and template blocks match their full catalog entries a
   t.after(async () => {
     await browser.close();
     await new Promise<void>((resolve, reject) =>
-      server.close((error) => (error ? reject(error) : resolve())),
+      server.close((error) => {
+        if (error) reject(error);
+        else resolve();
+      }),
     );
     await rm(output, { recursive: true, force: true });
   });

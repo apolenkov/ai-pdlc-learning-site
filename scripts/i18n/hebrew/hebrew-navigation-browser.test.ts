@@ -6,12 +6,12 @@ import test, { type TestContext } from 'node:test';
 
 import type { Browser, Page } from 'puppeteer-core';
 
+import { buildLearningSite } from '../../site/build/build-learning-pages.ts';
 import {
   launchTestBrowser,
   startSiteServer,
   waitForPaint,
-} from '../../lib/browser-test-support.ts';
-import { buildLearningSite } from '../../site/build/build-learning-pages.ts';
+} from '../../site/pages/browser-test-support.ts';
 import { findTranslation } from '../core.ts';
 import { hebrewDictionary } from './catalogs.ts';
 

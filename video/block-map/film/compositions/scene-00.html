@@ -14,10 +14,14 @@
         const { S, t, duration } = MapFilm.scene("00", { mode: "intro" });
         const { first, current, next } = window.PAGE_SHOTS.lesson.frames;
         const route = { x: first.x - 60, y: first.y - 4, w: 560, h: first.h + 8 };
-        const strip = MapFilm.page(S, MapFilm.stage(S), "lesson", "Step 1, Requirements in Git: the route strip",
-          [{ show: route }], { x: 60, y: 260, w: 1800, h: 199 });
+        const strip = MapFilm.page(S, MapFilm.stage(S), {
+          name: "lesson",
+          alt: "Step 1, Requirements in Git: the route strip",
+          moves: [{ show: route }],
+          box: { x: 60, y: 260, w: 1800, h: 199 },
+        });
         const times = ["where to start", "where you are now", "where to go next"].map((words) => t(words) - 0.1);
-        MapFilm.rings(S, strip, [first, current, next].map((dot, i) => [dot, times[i]]));
+        MapFilm.rings(S, strip, { steps: [first, current, next].map((dot, i) => [dot, times[i]]) });
         S.root.querySelectorAll(".ask").forEach((ask, i) => {
           gsap.set(ask, { autoAlpha: 0 });
           S.tl.to(ask, { autoAlpha: 1, duration: 0.4, ease: "sine.out" }, times[i]);

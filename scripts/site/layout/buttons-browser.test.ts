@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { test, type TestContext } from 'node:test';
 
-import { launchTestBrowser } from '../../lib/browser-test-support.ts';
+import { launchTestBrowser } from '../pages/browser-test-support.ts';
 
 const PAGES = resolve(import.meta.dirname, '../../../docs/pages/sdlc-development');
 const BUTTONS = ['tokens-base.css', 'buttons.css'];

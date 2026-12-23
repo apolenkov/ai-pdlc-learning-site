@@ -16,8 +16,8 @@ import {
   readGuideScript,
 } from '../../guides/guide-content.ts';
 import { fillLessonPage, placeLessonRoute } from '../../guides/lesson-page.ts';
+import { editionFile } from '../../i18n/edition/edition-file.ts';
 import { bundleBrowserScript } from '../../lib/bundle-browser-script.ts';
-import { editionFile } from '../../lib/edition-file.ts';
 import { siteMarkdownLinks } from '../../lib/markdown-links.ts';
 import { resolveCourseNames } from '../navigation/course-names.ts';
 import {

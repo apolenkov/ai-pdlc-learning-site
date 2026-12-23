@@ -6,7 +6,6 @@ import test, { type TestContext } from 'node:test';
 import type { Page } from 'puppeteer-core';
 
 import { SUPPORTED_LOCALES } from '../../i18n/bilingual-locales.ts';
-import { launchTestBrowser, startSiteServer } from '../../lib/browser-test-support.ts';
 import {
   addGuideVideos,
   GUIDE_VIDEO_DIR,
@@ -14,6 +13,11 @@ import {
   readVideoManifest,
 } from '../../video/player/guide-video.ts';
 import { buildLearningSite } from '../build/build-learning-pages.ts';
+import {
+  closeSiteServer,
+  launchTestBrowser,
+  startSiteServer,
+} from '../pages/browser-test-support.ts';
 import { assertLessonLayout } from './course-mobile-listings.ts';
 
 const siteLocaleCodes = SUPPORTED_LOCALES.map(({ code }) => code);
@@ -313,10 +317,6 @@ await test('built course: navigation geometry and expanded More at all supported
     console.log(`Checked ${checked} built pages at five widths, including visible More menus`);
   } finally {
     await browser.close();
-    await new Promise<void>((done) =>
-      server.close(() => {
-        done();
-      }),
-    );
+    await closeSiteServer(server);
   }
 });

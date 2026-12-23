@@ -23,7 +23,15 @@ export const ROOT = {
   targets: resolve(here, 'kit/targets'),
 };
 const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
-// Part order is fixed: they are fragments of one kit.js closure, the build is their concatenation.
+// The build wraps the parts in one closure; each part alone is valid JavaScript, so the linter reads it.
+const CLOSURE = {
+  open: `/* Набор компонентов «Студия» для HyperFrames. Детерминирован: нет Math.random, Date.now, fetch.
+   Подключается в корне (index.html) после gsap. API: window.Kit. Подробности в kit/README.md. */
+(function () {
+`,
+  close: '})();\n',
+};
+// Part order is fixed: the build joins them inside the closure.
 export const PARTS = ['01-core.js', '02-text.js', '03-editor.js', '04-screen.js', '05-stage.js'];
 // Body without the banner is the reference copy of kit.js, variant A (most common and newest as of 19.10: 13 of 30).
 // Don't change the constant: per-film tweaks come back as variants (kit/variants), not as edits to the parts.
@@ -66,7 +74,11 @@ export const variantNames = (root = ROOT) =>
     .map((file) => file.slice(0, -'.json'.length))
     .sort();
 export const body = (root = ROOT) =>
-  PARTS.map((part) => readFileSync(resolve(root.parts, part), 'utf8')).join('');
+  [
+    CLOSURE.open,
+    ...PARTS.map((part) => readFileSync(resolve(root.parts, part), 'utf8')),
+    CLOSURE.close,
+  ].join('');
 export const bodySha256 = (root = ROOT) => sha256(body(root));
 // Variant hunks are line replacements in the reference body: { start (1-based), remove: [...], add: [...] }.
 export const applyHunks = (text: string, hunks: Hunk[]) => {

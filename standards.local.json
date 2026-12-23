@@ -29,8 +29,6 @@
     "skipLibCheck": "framer-motion declarations reference HTMLWebViewElement, absent from the DOM library (TS2552), and eslint-plugin-project-structure types import a path its dependency does not export."
   },
   "layers": {
-    "code-without-tests": "One existing import from a test support module into shared test fixtures under a *.test folder; the exception names that import (1 dependency).",
-    "lib-lowest": "Four existing imports from two scripts/lib helpers into edition and site build modules; moving them would touch 18 test imports; the exception names those four imports (4 dependencies).",
     "no-circular": "Stricter than the standard: a cycle through type-only imports fails too."
   }
 }
