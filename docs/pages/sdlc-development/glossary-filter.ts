@@ -1,10 +1,11 @@
 // Glossary: narrows the list to the typed words. Without scripts the field stays hidden and every term is shown.
 
-/** Case, the two spellings of the Russian yo, typeset hyphens and spaces and direction marks do not matter to a search. */
+/** Case, the Russian yo, typeset apostrophes, hyphens and spaces and direction marks do not matter to a search. */
 export const searchable = (text: string): string =>
   text
     .toLowerCase()
     .replaceAll('ё', 'е')
+    .replaceAll(/[\u2018\u2019]/gu, "'")
     .replaceAll(/[\u2011\u05BE]/gu, '-')
     .replaceAll(/[\u200E\u200F\u2066-\u2069]/gu, '')
     .replaceAll(/\s+/gu, ' ')
@@ -18,8 +19,11 @@ export const matchesQuery = (text: string, query: string): boolean => {
     .every((word) => haystack.includes(word));
 };
 
+/** The cells of a row and the English name from its address: "AI" finds the term in every language. */
 const textOf = (row: Element): string =>
-  Array.from(row.children, (cell) => cell.textContent).join(' ');
+  [...Array.from(row.children, (cell) => cell.textContent), row.id.replace(/^term-/u, '')].join(
+    ' ',
+  );
 
 /** Hide the rows of a section that do not match; return the number of rows left. */
 const showRows = (group: Element, query: string): number => {

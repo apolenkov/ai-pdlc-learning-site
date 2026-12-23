@@ -11,6 +11,8 @@ await test('a query finds every typed word, whatever the case, the ё and the ty
   const text = 'Приёмка: результат проверяет владелец\u00a0продукта и\u00a0non\u2011functional';
   for (const query of ['', '  ', 'приемка', 'ПРОДУКТА владелец', 'non-functional'])
     assert.ok(matchesQuery(text, query), query);
+  // A phone keyboard types the curly apostrophe.
+  assert.ok(matchesQuery("The user's goal", 'user\u2019s'));
   for (const query of ['архитектор', 'приемка архитектор']) assert.ok(!matchesQuery(text, query));
 });
 
@@ -32,7 +34,8 @@ type Listener = (event: { key?: string }) => void;
 
 /** Two sections of the glossary with the field above them, as far as the script reads them. */
 const createGlossary = () => {
-  const row = (term: string, definition: string) => ({
+  const row = (term: string, definition: string, id = `term-${term.toLowerCase()}`) => ({
+    id,
     hidden: false,
     children: [{ textContent: term }, { textContent: definition }],
   });
@@ -43,7 +46,7 @@ const createGlossary = () => {
   });
   const groups = [
     group([row('LLM', 'Large language model'), row('Prompt', 'A request to a model')]),
-    group([row('Git', 'A version control system')]),
+    group([row('Git', 'A version control system'), row('ИИ', 'Помощник', 'term-ai')]),
   ];
   const attributes = new Set<string>();
   const section = {
@@ -87,8 +90,11 @@ await test('typing narrows the list, says when nothing is found, and Escape brin
   const page = createGlossary();
   Reflect.apply(mountGlossaryFilter, undefined, [page.doc]);
   assert.equal(page.field.hidden, false);
-  assert.deepEqual(page.shown(), ['LLM', 'Prompt', 'Git']);
+  assert.deepEqual(page.shown(), ['LLM', 'Prompt', 'Git', 'ИИ']);
   assert.equal(page.attributes.has('data-filtering'), false);
+  // A translated term is found by its English name too: it stands in the address of the row.
+  page.type('AI');
+  assert.deepEqual(page.shown(), ['ИИ']);
   page.type('model');
   assert.deepEqual(page.shown(), ['LLM', 'Prompt']);
   assert.equal(page.empty.hidden, true);
@@ -97,7 +103,7 @@ await test('typing narrows the list, says when nothing is found, and Escape brin
   assert.deepEqual(page.shown(), []);
   assert.equal(page.empty.hidden, false);
   page.press('Escape');
-  assert.deepEqual(page.shown(), ['LLM', 'Prompt', 'Git']);
+  assert.deepEqual(page.shown(), ['LLM', 'Prompt', 'Git', 'ИИ']);
   assert.equal(page.empty.hidden, true);
   assert.equal(page.attributes.has('data-filtering'), false);
 });
