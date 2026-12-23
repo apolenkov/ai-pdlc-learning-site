@@ -16,18 +16,18 @@
       "captions": {
         "ru": {
           "file": "ru-audio.ru.vtt",
-          "size": 3149,
-          "sha256": "9af76f3fd7ba80342bafab3a77379ba2f4a543bb86a088c180e26a25d072b8f2"
+          "size": 3335,
+          "sha256": "342ef6676fe35ff82bc8888effbed2d3ec91cec3f95ee9d9dffca97965169596"
         },
         "en": {
           "file": "ru-audio.en.vtt",
-          "size": 2386,
-          "sha256": "355bfc8541a6d2f42793a6305296a1e0a61fd72713692780b8b8bbe12f49aa15"
+          "size": 2506,
+          "sha256": "8685ff787d74e8a9f92de589afd5498d8ff642472e0d1bc7b9ecbe6e66239c4a"
         },
         "he": {
           "file": "ru-audio.he.vtt",
-          "size": 2713,
-          "sha256": "4fbb59d7f8c2f868a67ff20d8eda434655dfdaf4cf5dc54d13cb2e6afdc28ab3"
+          "size": 2863,
+          "sha256": "b78499e3d27fdb8ced1b4a4b34dd1aa9af06d1ce3d2793485d4eb41cfc6fa373"
         }
       }
     },
@@ -40,18 +40,18 @@
       "captions": {
         "ru": {
           "file": "en-audio.ru.vtt",
-          "size": 3149,
-          "sha256": "6a183579a62a37fe3b4c2d9a374c5acd05ffa63e046a219c5a2bf268560cc5c9"
+          "size": 3335,
+          "sha256": "74facfd721f9e3577948e227351c751115d5d0265851c7603d44e57e1bdd38e5"
         },
         "en": {
           "file": "en-audio.en.vtt",
-          "size": 2386,
-          "sha256": "2e98d3eda661106cf90d80d941aa6eaddea1c46c3adbb32de591ea794bcf1f46"
+          "size": 2506,
+          "sha256": "6be49fd76d5c980a0f844022509119a54c889fdb5c4f3f8509dc6abf6020bd19"
         },
         "he": {
           "file": "en-audio.he.vtt",
-          "size": 2713,
-          "sha256": "1cb0f9db3d591d2abfb2fb8b6441e93d87e9cee57f6c0f52b4ab429127c64887"
+          "size": 2863,
+          "sha256": "1cab25e6719013dd847b83f558f447a4d1117c6794482ecdc04bef2b530a775c"
         }
       }
     }
@@ -60,12 +60,12 @@
     "en": {
       "file": "chapters.en.json",
       "size": 801,
-      "sha256": "8faf98f952fefe45f6e9ff587d47aea2b6641e4fc5de6cb983056a9f9ed09930"
+      "sha256": "9673688295603c5fea7b2d3751ff3ac0ba1d1ecf69bc91faa358061d00fe358c"
     },
     "he": {
       "file": "chapters.he.json",
       "size": 855,
-      "sha256": "c078d3cff217bec741fbf9666a5fc395a2b302d7fbd930fd6ea3d70415fcd91d"
+      "sha256": "26fbc741b324e0565dd2172c57e54496ca1c45e271d943b68802d1809d472c29"
     }
   }
 }

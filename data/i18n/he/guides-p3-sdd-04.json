@@ -108,5 +108,6 @@
   "Handoff to development.": "מסירה לפיתוח.",
   "After that, one lesson for each stage": "בהמשך – שיעור אחד לכל שלב",
   "Architecture and design → Implementation → Testing → Release → Monitoring": "ארכיטקטורה ותכנון ← מימוש ← בדיקות ← שחרור גרסה ← ניטור",
-  "Each stage takes the result of the previous one, so go in order. “Stages” in the top menu opens any stage.": "כל שלב נשען על תוצאת השלב הקודם, לכן התקדמו לפי הסדר. כל שלב נפתח דרך \"שלבים\" בתפריט העליון."
+  "Each stage takes the result of the previous one, so go in order. “Stages” in the top menu opens any stage.": "כל שלב נשען על תוצאת השלב הקודם, לכן התקדמו לפי הסדר. כל שלב נפתח דרך \"שלבים\" בתפריט העליון.",
+  "Course map": "מפת הקורס"
 }

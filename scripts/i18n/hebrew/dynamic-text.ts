@@ -133,6 +133,14 @@ const PATTERNS: readonly Pattern[] = [
       `${steps} שלבים והכנה: כ־${count} דקות של סרטונים, מהבעיה ועד כוונה מאושרת.`,
   },
   {
+    source: /^(\d+) steps and preparation: from intent to code\.$/u,
+    hebrew: ([steps = '']) => `${steps} שלבים והכנה: מהכוונה ועד הקוד.`,
+  },
+  {
+    source: /^(\d+) steps and preparation: from problem to an accepted intent\.$/u,
+    hebrew: ([steps = '']) => `${steps} שלבים והכנה: מהבעיה ועד כוונה מאושרת.`,
+  },
+  {
     source: /^the full route ≈ (\d+) min videos$/u,
     hebrew: ([count = '']) => `המסלול כולו: כ־${count} דקות של סרטונים`,
   },

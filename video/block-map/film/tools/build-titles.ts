@@ -42,7 +42,7 @@ const split = (text: string, max: number) => {
 const LEADS: Record<number, string> = {
   1: 'Four groups, one row per guide',
   2: 'The first guide and the shortcut',
-  3: 'After step 5: 6a, 6b or both',
+  3: 'Branches after step 5 and the “Before this” line',
   4: 'The top menu and the link below the guide',
   5: 'Pause, then continue where you stopped',
 };

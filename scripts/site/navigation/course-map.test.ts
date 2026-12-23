@@ -1,6 +1,5 @@
 import '../../i18n/edition/russian.ts';
 
-import steps from '../../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
 import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -179,6 +178,14 @@ await test('the intent list has only the steps of its course and no choice of a 
   );
 });
 
+/** Shows every film while one test runs: the lengths of the films off the pages are left out otherwise. */
+const showFilms = (t: TestContext): void => {
+  process.env.FILMS_ON_PAGES = 'all';
+  t.after(() => {
+    delete process.env.FILMS_ON_PAGES;
+  });
+};
+
 /** Film seconds of every step, as the route strip gets them. */
 const routeSeconds = async (source: CourseNames, root: string): Promise<Map<string, unknown>> => {
   const route: unknown = JSON.parse(await renderRouteSteps(source, root));
@@ -189,6 +196,7 @@ const routeSeconds = async (source: CourseNames, root: string): Promise<Map<stri
 };
 
 await test('renderRouteSteps fails on a missing manifest and tolerates a manifest without duration', async (t) => {
+  showFilms(t);
   await assert.rejects(renderRouteSteps(names, await filmRoot(t, {})), { code: 'ENOENT' });
   const noDuration = await filmRoot(t, {
     ...manifests,
@@ -260,7 +268,7 @@ await test('titles break after a nonbreaking hyphen, never inside the word', () 
   assert.equal(source.guides['0']!.title, 'Мета\u2011репозиторий продукта');
 });
 
-await test('the published route and the lists of the three pages match the sources, including release gating', async () => {
+await test('the published route and the lists of the three pages match the sources, including release gating', async (t) => {
   const { readFile } = await import('node:fs/promises');
   const { COURSE_MAP_PAGES, ROUTE_STEPS } = await import('./course-map.ts');
   const root = join(import.meta.dirname, '../../..');
@@ -269,16 +277,16 @@ await test('the published route and the lists of the three pages match the sourc
   const spaced = (text: string): string => text.replaceAll('\u00a0', ' ');
   const published = spaced(await readFile(join(root, ROUTE_STEPS), 'utf8'));
   assert.equal(spaced(await renderRouteSteps(course)), published);
-  const hidden = spaced(await renderRouteSteps(course, root, false));
-  assert.notEqual(hidden, published);
+  assert.doesNotMatch(published, /"seconds": \d/u, 'no film is on the pages: no minutes');
+  showFilms(t);
+  const shown: unknown = JSON.parse(await renderRouteSteps(course));
+  const hidden: unknown = JSON.parse(await renderRouteSteps(course, root, false));
+  assert.ok(Array.isArray(shown));
+  assert.notDeepEqual(hidden, shown);
   assert.deepEqual(
-    JSON.parse(hidden),
-    JSON.parse(
-      spaced(
-        JSON.stringify(
-          steps.map((step) => (step.course === 'intent' ? { ...step, seconds: null } : step)),
-        ),
-      ),
+    hidden,
+    shown.map((step: { course?: string }) =>
+      step.course === 'intent' ? { ...step, seconds: null } : step,
     ),
   );
   for (const part of ['preparation', 'intent', 'analysis'] as const)

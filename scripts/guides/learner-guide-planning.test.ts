@@ -42,7 +42,7 @@ await test('step 3 explains manual planning and the handoff at each action', asy
   const actions = (index: number) => visibleStepText(steps[index]!);
   assert.match(actions(1), /после создания[^.]*stage-3-reset-years/iu);
   assert.match(actions(2), /Инструкции для модели.*?\.agents\/skills\//u);
-  assert.match(actions(2), /README\.md.*?замените.*?шаг 3/iu);
+  assert.match(actions(2), /добавьте строку в <code>README\.md<\/code>.*?шаг 3/iu);
   assert.match(actions(3), /status.*?состояние/u);
   assert.match(actions(3), /instructions.*?подсказк/u);
   assert.match(actions(3), /создайте[\s\S]*?specs[\s\S]*?design[\s\S]*?не нужен[\s\S]*?tasks/u);

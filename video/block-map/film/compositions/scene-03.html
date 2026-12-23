@@ -1,9 +1,9 @@
 <template id="scene-03-template">
-  <div data-composition-id="scene-03" data-width="1920" data-height="1080" data-duration="11.5">
+  <div data-composition-id="scene-03" data-width="1920" data-height="1080" data-duration="15.1">
     <script>
       (function () {
         const { S, t, duration } = MapFilm.scene("03");
-        const { stepFive, branchNote, stepSixA, stepSixB } = window.PAGE_SHOTS.map.frames;
+        const { stepFive, branchNote, stepSixA, stepSixABefore, stepSixB } = window.PAGE_SHOTS.map.frames;
         const T_BRANCHES = t("the route branches") - 0.2;
         const map = MapFilm.page(S, MapFilm.stage(S), {
           name: "map",
@@ -19,6 +19,7 @@
             [stepSixA, t("Six A")],
             [stepSixB, t("six B")],
             [branchNote, t("You can take both")],
+            [stepSixABefore, t("“Before this”")],
           ],
         });
         S.finish(duration);

@@ -9,6 +9,7 @@ import {
   partOf,
   type RouteStep,
 } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
+import { isOnPages } from '../../video/player/films-off-pages.ts';
 import { COURSE_STAGES, PREPARATION } from './course-stages.ts';
 import { escapeHtml } from './site-navigation-contract.ts';
 
@@ -96,7 +97,7 @@ export const pageOf = (names: CourseNames, id: string): string => names.guides[i
 
 const filmDuration = async (id: string, root: string): Promise<number | null> => {
   const path = FILM_MANIFESTS[id];
-  if (!path) return null;
+  if (!path || !isOnPages({ manifest: path })) return null;
   const manifest: unknown = JSON.parse(await readFile(resolve(root, path), 'utf8'));
   // A withdrawn film is not published: no minutes in the route strip.
   if (manifest && typeof manifest === 'object' && 'withdrawn' in manifest) return null;

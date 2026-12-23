@@ -233,11 +233,11 @@ await test('a stage of one lesson shows its name without a step number', () => {
   const delivery = stripOf('delivery');
   assert.match(
     delivery,
-    /course-route__title-text">Реализация\u00a0· Практикум разработки<\/span>/u,
+    /course-route__title-text" tabindex="0">Реализация\u00a0· Практикум разработки<\/span>/u,
   );
   assert.doesNotMatch(
     `${delivery}${stripOf('architecture')}${stripOf('testing')}`,
     /Шаг\s*7|course-route__number/u,
   );
-  assert.match(stripOf('architecture'), /title-text">Архитектура и дизайн<\/span>/u);
+  assert.match(stripOf('architecture'), /title-text" tabindex="0">Архитектура и дизайн<\/span>/u);
 });

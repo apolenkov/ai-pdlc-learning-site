@@ -64,6 +64,13 @@ await test('the finale lists every number, the film minutes and a link back to t
   assert.doesNotMatch(html, /Все шаги отмечены/u);
 });
 
+await test('the finale promises no minutes of film while no film is on the pages', () => {
+  const lead = (route: typeof steps): string | undefined =>
+    /finale__lead">([^<]+)</u.exec(renderFinale(route, new Set(), { totalSeconds: 0 }))?.[1];
+  assert.equal(lead(steps), '6 шагов и подготовка: от замысла до кода.');
+  assert.equal(lead(intentSteps), '4 шага и подготовка: от проблемы до принятого замысла.');
+});
+
 await test('an incomplete finale names the remaining required lessons as links and does not praise the reader', () => {
   const done = new Set(main.filter((id) => id !== '3-star' && id !== 'testing'));
   const html = renderFinale(steps, done, { totalSeconds: 3192 });

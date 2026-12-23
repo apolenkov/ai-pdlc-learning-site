@@ -52,6 +52,10 @@ const intentEnding = (): string =>
 
 const finaleLead = (steps: readonly RouteStep[], totalSeconds: number): string => {
   const count = routeTotal(steps);
+  if (totalSeconds === 0)
+    return isIntent(steps)
+      ? `${count} steps and preparation: from problem to an accepted intent.`
+      : `${count} steps and preparation: from intent to code.`;
   const duration = minutes(totalSeconds);
   return isIntent(steps)
     ? `${count} steps and preparation: ${duration} of video from problem to an accepted intent.`

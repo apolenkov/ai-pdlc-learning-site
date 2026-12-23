@@ -7,7 +7,6 @@ export type Film = {
   tempo?: number;
   tail?: number;
   finalTail?: number;
-  tails?: Record<string, number>;
   lead?: Record<string, number>;
 };
 
@@ -35,12 +34,5 @@ export const FILMS: Film[] = [
   // Overview film for the "Intent and Plan" course (intent-overview): 5 phrases, 30–45 s, for Fable's acceptance.
   { name: 'intent-overview', blocks: 5, sharedFrom: null, tempo: 1.2, tail: 1.0, finalTail: 2.0 },
   // Public main page film: title → PDLC strip → 01 → 02 → "Help", 5 scenes; voice without acceleration, lead — light intro.
-  // tails — silence after the speech of a scene: 2 and 4 show places the voice does not name, 5 waits for the longer English voice.
-  {
-    name: 'landing-route',
-    blocks: 5,
-    sharedFrom: null,
-    lead: { 1: 2.0 },
-    tails: { 2: 3.2, 4: 3.6, 5: 3.0 },
-  },
+  { name: 'landing-route', blocks: 5, sharedFrom: null, lead: { 1: 2.0 } },
 ];

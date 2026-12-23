@@ -300,7 +300,7 @@ await test('intent course has no OS-specific note', async () => {
   }
 });
 
-await test('intent route minutes follow the release switch and are shown once the films are released', async () => {
+await test('intent route minutes follow the release switch and are shown once the films are released', async (t) => {
   type RouteJson = { course?: string; seconds: number | null }[];
   const parse = (json: string): RouteJson => {
     const value: unknown = JSON.parse(json);
@@ -319,16 +319,20 @@ await test('intent route minutes follow the release switch and are shown once th
     parse(json)
       .filter((step) => step.course === 'intent')
       .map((step) => step.seconds);
-  // The films are published (Registry readback 5/5): the generated and the committed route carry the manifest durations.
-  const released = await renderRouteSteps(names);
-  assert.ok(minutesOf(released).every((seconds) => (seconds ?? 0) > 0));
   // The catalogs of the menu and of the route differ only in a no-break space of a stage name.
   const spaced = (text: string): string => text.replaceAll('\u00a0', ' ');
   assert.equal(
     spaced(await readSource(ROUTE_STEPS)),
-    spaced(released),
+    spaced(await renderRouteSteps(names)),
     'run: node scripts/site/navigation/course-map.ts --write',
   );
+  // The films are off the pages now; with them the route carries the lengths of the manifests.
+  process.env.FILMS_ON_PAGES = 'all';
+  t.after(() => {
+    delete process.env.FILMS_ON_PAGES;
+  });
+  const released = await renderRouteSteps(names);
+  assert.ok(minutesOf(released).every((seconds) => (seconds ?? 0) > 0));
   // The gate is a switch, not dead code: with the films unreleased the intent minutes disappear again.
   const hidden = await renderRouteSteps(names, root, false);
   assert.deepEqual(minutesOf(hidden), [null, null, null, null]);

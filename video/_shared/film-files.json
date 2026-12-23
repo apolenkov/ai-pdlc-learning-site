@@ -586,7 +586,6 @@
   "landing-route": [
     "kit/long.css",
     "kit/long.js",
-    "kit/people.js",
     "kit/sketch.css",
     "kit/sketch.js",
     "kit/tokens.css",

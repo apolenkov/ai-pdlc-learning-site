@@ -20,21 +20,21 @@
   "tracks": {
     "captions": {
       "file": "landing-route.vtt",
-      "sha256": "e8899197efa982dd2bb4b3b5b22044b323d15b84dd87719a2da642409163c13b",
-      "size": 1603,
+      "sha256": "5c46b7c43c43dde113df7beb974d45a0574b700b775d266f47b2879ea10e36c7",
+      "size": 2096,
       "kind": "captions",
       "srclang": "ru"
     },
     "chapters": {
       "file": "landing-route.chapters.vtt",
-      "sha256": "a41ba209ca687329cd8ea97766ff0ee98500f5cc22a8d8bde0fd97c63b1e63be",
+      "sha256": "8af7f128161429f5926cf8f5dd8334771b13c5c8ea00d98a16cf0af1bd1251b5",
       "size": 262,
       "kind": "chapters",
       "srclang": "ru"
     },
     "chaptersJson": {
       "file": "landing-route.chapters.json",
-      "sha256": "0c8ed8f83ea2a25145212beb9c14ec152c1e7d7408dbccd144f5f852bc6060c4",
+      "sha256": "1b13ea324acec555cd0840be8a475f83cd19c067e3f60c1e6136362a88b18c73",
       "size": 959
     }
   },
@@ -48,14 +48,14 @@
       },
       "captions": {
         "file": "landing-route.deepgram.en.vtt",
-        "sha256": "9ac0171f7012d9965e8df7738e5c704075eae8764901f68855697d34df25ae82",
-        "size": 1158,
+        "sha256": "c85ec79fb15b7319ae8cc50e12e32f82f6ec9916e07fed1146ab10923180005b",
+        "size": 1526,
         "kind": "captions",
         "srclang": "en"
       },
       "chapters": {
         "file": "landing-route.chapters.en.vtt",
-        "sha256": "d219bc31f4434562c643d1c8a0844bc5837e2cd65083654483ab3a6ffa81b851",
+        "sha256": "655f71fec82f50f358b92e5d11f5dd06ef31d360216c3684075c6f2529e30dff",
         "size": 232,
         "kind": "chapters",
         "srclang": "en"
@@ -63,7 +63,7 @@
     }
   },
   "duration": 70.6,
-  "captions": 14,
+  "captions": 17,
   "chapters": 5,
   "note": "v2 30.11.2026: кадр главной переснят после ai-pdlc-learning#3 (public main 08a31ac3, 1664×2307), камеры сцен сдвинуты по разделам; голос, субтитры, главы и постер — v1. v1 23.11.2026: ролик шапки публичной главной (figure.hero-media). Главы по порядку страницы: Главная, Карта PDLC, Намерение и план, Анализ, Справка. Кадр снят с опубликованной главной (public main 16d112d) инструментом tools/shoot-page.ts. Голос Allan, eleven_v4, 847 знаков; тайминги слов из синтеза ElevenLabs (with-timestamps). −16,2 LUFS, true peak −5,2 dBTP, 2118 кадров, 1280×720, CRF 30."
 }

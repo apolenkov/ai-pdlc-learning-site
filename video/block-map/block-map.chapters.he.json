@@ -17,46 +17,46 @@
     "start": 27.3,
     "titleStart": 27.3,
     "speechStart": 29.3,
-    "end": 50.6
+    "end": 52.5
   },
   {
     "n": 2,
     "title": "מאיפה מתחילים",
     "step": 2,
     "chapter": "מאיפה מתחילים",
-    "start": 50.6,
-    "titleStart": 50.6,
-    "speechStart": 52.6,
-    "end": 62.8
+    "start": 52.5,
+    "titleStart": 52.5,
+    "speechStart": 54.5,
+    "end": 64.7
   },
   {
     "n": 3,
     "title": "בחירת מסלול",
     "step": 3,
     "chapter": "בחירת מסלול",
-    "start": 62.8,
-    "titleStart": 62.8,
-    "speechStart": 64.8,
-    "end": 74.3
+    "start": 64.7,
+    "titleStart": 64.7,
+    "speechStart": 66.7,
+    "end": 79.8
   },
   {
     "n": 4,
     "title": "איך חוזרים למפה",
     "step": 4,
     "chapter": "איך חוזרים למפה",
-    "start": 74.3,
-    "titleStart": 74.3,
-    "speechStart": 76.3,
-    "end": 86.2
+    "start": 79.8,
+    "titleStart": 79.8,
+    "speechStart": 81.8,
+    "end": 91.7
   },
   {
     "n": 5,
     "title": "בקצב שלכם",
     "step": 5,
     "chapter": "בקצב שלכם",
-    "start": 86.2,
-    "titleStart": 86.2,
-    "speechStart": 88.2,
-    "end": 106.6
+    "start": 91.7,
+    "titleStart": 91.7,
+    "speechStart": 93.7,
+    "end": 112.1
   }
 ]

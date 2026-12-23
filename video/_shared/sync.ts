@@ -82,7 +82,7 @@ export const EXCEPT: Record<string, string[]> = {
     'pdlc-guide-long',
     'pdlc-guide-short',
   ],
-  'kit/people.js': ['intent-overview'],
+  'kit/people.js': ['intent-overview', 'landing-route'],
 };
 // General sound-production tools run from the repo root; reels have no copies.
 // Exception: mix-ducked.ts variants for et-film-long and landing-overview-long2 live in film/ and are in EXCEPT.

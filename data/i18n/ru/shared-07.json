@@ -134,6 +134,8 @@
   "On this step, you spent {0}; on the full route, {1}. Time stays in this browser and is not sent anywhere; it counts while the tab is visible.": "На этом шаге вы провели {0}, на всём маршруте — {1}. Время хранится только в этом браузере и никуда не отправляется; считается, пока вкладка на экране.",
   "All steps are marked": "Все шаги отмечены",
   "Check the self-review box at each step to turn its route marker green.": "Отметьте самопроверку на каждом шаге — точки маршрута станут зелёными.",
+  "{0} steps and preparation: from intent to code.": "{0} шагов и подготовка: от замысла до кода.",
+  "{0} steps and preparation: from problem to an accepted intent.": "{0} шага и подготовка: от проблемы до принятого замысла.",
   "{0} steps and preparation: {1} of video from intent to code.": "{0} шагов и подготовка: {1} роликов от замысла до кода.",
   "{0} steps and preparation: {1} of video from problem to an accepted intent.": "{0} шага и подготовка: {1} роликов от проблемы до принятого замысла.",
   "Route complete": "Маршрут пройден",

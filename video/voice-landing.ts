@@ -297,8 +297,7 @@ const buildVo = (name: string, cfg: Partial<Film> = {}) => {
     ]);
     const audioDuration = ffprobeDuration(resolve(voDir(name), `scene-${nn}.mp3`));
     const speechEnd = alignData.character_end_times_seconds.at(-1)!;
-    const usual = id === lastId ? (cfg.finalTail ?? FINAL_TAIL) : (cfg.tail ?? TAIL);
-    const tail = cfg.tails?.[id] ?? usual;
+    const tail = id === lastId ? (cfg.finalTail ?? FINAL_TAIL) : (cfg.tail ?? TAIL);
     const duration = Math.ceil((Math.max(audioDuration, speechEnd) + tail) * 10) / 10;
     const scene = scenes.find((s) => String(s.n) === id);
     if (!scene) throw new Error(`${name}: сцена ${id} не найдена в scenes.json`);

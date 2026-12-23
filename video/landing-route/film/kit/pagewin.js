@@ -1,19 +1,10 @@
-/* Шаблон «окно страницы»: PageWin.begin(L, { cam, spot }) → W. Координаты прямоугольников — в пикселях страницы (ширина 1920); блок R пишет tools/shoot-page.ts.
-   Камера: окно видит страницу с верхней строкой Y и масштабом s (центр колонки x=960 — в центре окна); обе величины считает PageWin.frame из прямоугольников R, место выноски — PageWin.corner.
+/* Шаблон «окно страницы»: PageWin.begin(L, { Y, s, spot }) → W. Координаты прямоугольников — в пикселях страницы (ширина 1920, колонка x 256–1664); блок R пишет tools/shoot-page.ts.
+   Камера: окно видит страницу с верхней строкой Y и масштабом s (центр колонки x=960 — в центре окна).
    Шов между сценами: конечное состояние сцены N (камера и прожектор) = начальное сцены N+1. */
 window.PageWin = (function () {
-  const WW = 1620, WH = 780, PAGE_W = 1664, MAX_SCALE = 1.15, PAD = 24, PAGE = "assets/page/page.jpg";
+  const WW = 1620, WH = 780, PAGE = "assets/page/page.jpg";
   const R = /*RECTS*/{"nav":{"x":256,"y":12,"w":1408,"h":64},"hero":{"x":256,"y":92,"w":1408,"h":452},"h1":{"x":281,"y":193,"w":663,"h":181},"lede":{"x":281,"y":392,"w":663,"h":51},"navLinks":[{"x":269,"y":26,"w":101,"h":36},{"x":377,"y":26,"w":76,"h":36}],"sdlc":{"x":256,"y":568,"w":1408,"h":359},"stages":[{"x":277,"y":642,"w":171,"h":262},{"x":448,"y":642,"w":171,"h":262},{"x":619,"y":642,"w":171,"h":262},{"x":789,"y":642,"w":171,"h":262},{"x":960,"y":642,"w":171,"h":262},{"x":1131,"y":642,"w":171,"h":262},{"x":1302,"y":642,"w":171,"h":262},{"x":1472,"y":642,"w":171,"h":262}],"nodes":[{"x":339,"y":677,"w":46,"h":46},{"x":510,"y":677,"w":46,"h":46},{"x":681,"y":677,"w":46,"h":46},{"x":852,"y":677,"w":46,"h":46},{"x":1022,"y":677,"w":46,"h":46},{"x":1193,"y":677,"w":46,"h":46},{"x":1364,"y":677,"w":46,"h":46},{"x":1535,"y":677,"w":46,"h":46}],"agents":[{"x":285,"y":769,"w":155,"h":29},{"x":467,"y":769,"w":132,"h":29},{"x":643,"y":769,"w":123,"h":29},{"x":814,"y":769,"w":121,"h":29},{"x":968,"y":769,"w":155,"h":29},{"x":1139,"y":769,"w":155,"h":29},{"x":1310,"y":769,"w":155,"h":29},{"x":1477,"y":769,"w":161,"h":29}],"roles":[{"x":327,"y":800,"w":70,"h":18},{"x":475,"y":800,"w":116,"h":18},{"x":654,"y":800,"w":99,"h":18},{"x":827,"y":800,"w":95,"h":18},{"x":1000,"y":800,"w":91,"h":18},{"x":1171,"y":800,"w":90,"h":18},{"x":1340,"y":800,"w":95,"h":18},{"x":1475,"y":800,"w":165,"h":18}],"ctas":[{"x":331,"y":851,"w":64,"h":18},{"x":501,"y":851,"w":64,"h":18},{"x":638,"y":851,"w":132,"h":18},{"x":816,"y":826,"w":117,"h":18},{"x":823,"y":851,"w":104,"h":18},{"x":979,"y":851,"w":132,"h":18},{"x":1150,"y":851,"w":132,"h":18},{"x":1321,"y":851,"w":132,"h":18}],"chips":[{"x":332,"y":875,"w":61,"h":20},{"x":510,"y":875,"w":47,"h":20},{"x":684,"y":875,"w":40,"h":20},{"x":858,"y":875,"w":32,"h":20},{"x":1018,"y":875,"w":54,"h":20},{"x":1178,"y":875,"w":76,"h":20},{"x":1363,"y":875,"w":47,"h":20},{"x":1505,"y":875,"w":105,"h":20}],"intent":{"x":256,"y":951,"w":1408,"h":323},"intentCards":[{"x":281,"y":1072,"w":671,"h":177},{"x":968,"y":1072,"w":671,"h":177}],"analysis":{"x":256,"y":1322,"w":1408,"h":323},"analysisCards":[{"x":281,"y":1443,"w":671,"h":177},{"x":968,"y":1443,"w":671,"h":177}],"help":{"x":256,"y":1693,"w":1408,"h":537},"helpCards":[{"x":281,"y":1815,"w":671,"h":198},{"x":968,"y":1815,"w":671,"h":198},{"x":281,"y":2029,"w":671,"h":177},{"x":968,"y":2029,"w":671,"h":177}]}/*END*/;
   const grow = (r, p) => ({ x: r.x - p, y: r.y - p, w: r.w + 2 * p, h: r.h + 2 * p });
-  // The camera that shows all the rects: no larger than MAX_SCALE and no wider than the page; taller parts are shown from the top.
-  const frame = (...rects) => {
-    const top = Math.min(...rects.map((r) => r.y)), bottom = Math.max(...rects.map((r) => r.y + r.h));
-    const s = Math.max(WW / PAGE_W, Math.min(MAX_SCALE, WH / (bottom - top + 2 * PAD))), seen = WH / s;
-    const Y = Math.min(top - PAD, (top + bottom - seen) / 2);
-    return { Y: Math.max(0, Math.min(Y, R.page.h - seen)), s };
-  };
-  // The place of a callout: the top right corner of a page part, free of text in the header, the strip and the sections.
-  const corner = (r) => ({ to: [r.x + r.w, r.y], side: "below", align: "r", gap: 8 });
   const ARROW = {
     down: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffb59f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg>',
     right: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffb59f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg>',
@@ -93,5 +84,5 @@ window.PageWin = (function () {
     };
     return W;
   }
-  return { begin, R, grow, frame, corner, ARROW };
+  return { begin, R, grow, ARROW };
 })();

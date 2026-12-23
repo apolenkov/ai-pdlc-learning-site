@@ -199,7 +199,7 @@ for (const [name, fetch] of [
           resolve('scripts/video/release/fetch-guide-video.ts'),
           ...(name === 'sources' ? ['--sources'] : []),
         ],
-        { cwd: root, env: { PATH: '', COURSE_NAV: 'nested' } },
+        { cwd: root, env: { PATH: '', COURSE_NAV: 'nested', FILMS_ON_PAGES: 'all' } },
       );
       assert.equal(stdout, '');
       assert.match(stderr, /^fetch-guide-video: skipped[^\r\n]*\n$/u);
@@ -350,7 +350,7 @@ await test('fetch-guide-video preserves the soft failure for the legacy-only bui
   const { stdout, stderr } = await run(
     process.execPath,
     [resolve('scripts/video/release/fetch-guide-video.ts')],
-    { cwd: root, env: { PATH: '', COURSE_NAV: 'nested' } },
+    { cwd: root, env: { PATH: '', COURSE_NAV: 'nested', FILMS_ON_PAGES: 'all' } },
   );
   assert.equal(stdout, '');
   assert.match(stderr, /^fetch-guide-video: skipped/u);
@@ -421,7 +421,7 @@ await test('fetch-guide-video --sources exits 0 with one stderr line when the do
   const { stdout, stderr } = await run(
     process.execPath,
     [resolve('scripts/video/release/fetch-guide-video.ts'), '--sources'],
-    { cwd: root, env: { PATH: '', COURSE_NAV: 'nested' } },
+    { cwd: root, env: { PATH: '', COURSE_NAV: 'nested', FILMS_ON_PAGES: 'all' } },
   );
   assert.equal(stdout, '');
   assert.match(stderr, /^fetch-guide-video: skipped/u);

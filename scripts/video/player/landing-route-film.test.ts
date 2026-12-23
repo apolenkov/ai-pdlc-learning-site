@@ -220,13 +220,7 @@ const recordCalls = (
       querySelector: () => ({ setAttribute: () => undefined }),
     }),
   };
-  const PageWin = {
-    R: rects,
-    grow: (r: unknown): unknown => r,
-    frame: (): unknown => ({}),
-    corner: (): unknown => ({}),
-    begin: (): unknown => W,
-  };
+  const PageWin = { R: rects, grow: (r: unknown): unknown => r, begin: (): unknown => W };
   vm.runInNewContext(read(`film/work/scenes/${id}.js`), {
     t,
     DUR: dur,
@@ -257,8 +251,8 @@ await test('landing-route: выноски сцены не видны однов�
 
     // The stub did not come out empty: the scene has callouts.
     assert.ok(
-      calls.length >= 2,
-      `${what}: ожидалось не меньше 2 выносок, записано ${String(calls.length)}`,
+      calls.length >= 3,
+      `${what}: ожидалось не меньше 3 выносок, записано ${String(calls.length)}`,
     );
 
     // Callouts adjacent by at are never visible at the same time.
