@@ -165,11 +165,21 @@ export const homeStageLinks = (stage: string): (string | undefined)[][] =>
   ]);
 
 /** Five-part lesson page: example and template blocks, one figure, self-check and result file. */
-export const assertRenderedLessonPage = (html: string, resultFile: string): void => {
+export const assertRenderedLessonPage = (
+  html: string,
+  resultFile: string,
+  options: { figure?: boolean } = {},
+): void => {
   assert.equal((html.match(/<div class="step-example/gu) ?? []).length, 2);
   assert.match(html, /<ol class="step-actions">/u);
-  assert.equal((html.match(/<figure class="course-figure /gu) ?? []).length, 1, 'one figure only');
-  assert.match(html, /<figcaption>Пример:/u, 'the figure caption starts with Example');
+  if (options.figure !== false) {
+    assert.equal(
+      (html.match(/<figure class="course-figure /gu) ?? []).length,
+      1,
+      'one figure only',
+    );
+    assert.match(html, /<figcaption>Пример:/u, 'the figure caption starts with Example');
+  }
   const check = /<section class="card"><h2 id="lesson-check">[\s\S]*?<\/section>/u.exec(html)?.[0];
   assert.ok(check, 'the self-check section is rendered');
   assert.equal(

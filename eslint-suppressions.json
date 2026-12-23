@@ -2761,9 +2761,6 @@
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 4
     },
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 4
-    },
     "no-param-reassign": {
       "count": 13
     }
@@ -2812,19 +2809,10 @@
   },
   "scripts/lessons/lesson-observation.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
-      "count": 12
+      "count": 10
     },
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 2
-    },
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 1
-    },
-    "no-nested-ternary": {
-      "count": 1
-    },
-    "simple-import-sort/imports": {
-      "count": 1
     },
     "sonarjs/cognitive-complexity": {
       "count": 1
@@ -2897,13 +2885,10 @@
   },
   "scripts/lessons/lesson-release.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
-      "count": 27
+      "count": 24
     },
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 2
-    },
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 1
     },
     "max-depth": {
       "count": 1
@@ -2974,15 +2959,12 @@
   },
   "scripts/lessons/lesson-testing.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
-      "count": 10
+      "count": 6
     },
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 3
     },
     "@typescript-eslint/prefer-includes": {
-      "count": 1
-    },
-    "@typescript-eslint/prefer-regexp-exec": {
       "count": 1
     },
     "simple-import-sort/imports": {
