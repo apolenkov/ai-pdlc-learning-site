@@ -57,7 +57,6 @@ export const stage: LearnerGuide = {
       text: 'The architect involvement condition is checked; if the architect is involved, design.md and approval of the latest version sit alongside.',
     },
   ],
-  next: '3',
   learning: [
     'Find errors and omissions in the draft.',
     'Fix the requirements while keeping the accepted scenarios.',

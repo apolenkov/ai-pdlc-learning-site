@@ -5,6 +5,7 @@ import routeSteps from '../../docs/pages/sdlc-development/guides/route-steps.jso
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { renderStrip, STEPS } from '../../docs/pages/sdlc-development/route-strip/strip.ts';
+import { nextStep } from '../../docs/pages/sdlc-development/route-strip/path.ts';
 import { routeState } from '../../docs/pages/sdlc-development/route-strip/model.ts';
 import {
   loadGuides,
@@ -270,7 +271,7 @@ await test('step 2 names step 3 as course-names does, and the route has no optio
   const next = routeSteps.find((step) => step.id === '3')!;
   assert.ok(why.includes(`Дальше — шаг ${next.number} «${plain(next.title)}»`));
   assert.equal(
-    guides['0a'].next,
+    nextStep(STEPS, '0a')?.id,
     'sdd',
     'the Markdown and Git guide leads to the SDD and OpenSpec guide',
   );
@@ -296,8 +297,8 @@ await test('the team page is a five-step step 5 sub-page that does not promise p
   const guides = await loadGuides();
   const team = guides['4-team'];
   assert.equal(team.steps.length, 5);
-  assert.equal(guides['3'].next, '4-team');
-  assert.equal(team.next, '3-star');
+  assert.equal(nextStep(STEPS, '3')?.id, '4-team');
+  assert.equal(nextStep(STEPS, '4-team')?.id, '3-star');
   const html = await renderGuide('4-team');
   const rail = renderStrip(STEPS, routeState(STEPS, '4-team', new Set()), '4-team');
   assert.match(rail, /course-route__edge--prev" href="s3-openspec\.html"/u);
@@ -310,8 +311,8 @@ await test('the team page is a five-step step 5 sub-page that does not promise p
   );
   assert.match(
     r4Rail,
-    /course-route__edge--next" href="s4a-new\.html"/u,
-    'step 5 leads on to the first branch of the fork',
+    /course-route__edge--next" href="a1-architecture\.html"/u,
+    'step 5 leads on to the architecture lesson without a branch',
   );
   const text = html.replace(/<[^>]+>/gu, ' ').replace(/\s+/gu, ' ');
   assert.match(text, /Maintainer и выше/u);

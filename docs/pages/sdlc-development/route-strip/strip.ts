@@ -1,5 +1,6 @@
 // The course route strip: 48 px under the menu, a row of signs and the current step.
 import { GROUP_WORDS, routeLabel, routeState, type Group, type RouteStep } from './model.ts';
+import { nextTargets, previousStep, targetLabel, type PathTarget } from './path.ts';
 import { doneStages } from './progress.ts';
 import { loadProgress, safeStorage, subscribeProgress } from './progress-store.ts';
 import { renderSymbol } from './symbol.ts';
@@ -26,26 +27,31 @@ const chevron = (offset: number): string =>
 
 const renderArrow = (
   cls: string,
-  step: RouteStep | undefined,
+  target: Readonly<{ href: string; label: string }> | undefined,
   offset: number,
   label: string,
 ): string =>
-  step
-    ? `<a class="${cls}" href="${step.href}" aria-label="${label}: ${attr(routeLabel(step))}">${chevron(offset)}</a>`
+  target
+    ? `<a class="${cls}" href="${attr(target.href)}" aria-label="${label}: ${attr(target.label)}">${chevron(offset)}</a>`
     : `<span class="${cls}" role="link" aria-disabled="true" aria-label="${label}">${chevron(offset)}</span>`;
 
-// 6a/6b are alternatives, not a sequence: an arrow out of a branch leaves the
-// whole run — prev to the shared parent, next past the sibling.
-const neighbor = (steps: RouteStep[], index: number, offset: -1 | 1): RouteStep | undefined => {
-  let at = index + offset;
-  while (steps[at]?.branchOf && (offset < 0 || steps[index]?.branchOf)) at += offset;
-  return steps[at];
+const edgeTarget = (
+  steps: RouteStep[],
+  position: RouteStep,
+  offset: -1 | 1,
+): Readonly<{ href: string; label: string }> | undefined => {
+  if (offset < 0) {
+    const previous = previousStep(steps, position.id);
+    return previous ? { href: previous.href, label: routeLabel(previous) } : undefined;
+  }
+  const next: PathTarget | undefined = nextTargets(steps, position.id)[0];
+  return next ? { href: next.href, label: targetLabel(next, false) } : undefined;
 };
 
 const renderEdge = (steps: RouteStep[], position: RouteStep | undefined, offset: -1 | 1): string =>
   renderArrow(
     `course-route__edge course-route__edge--${offset < 0 ? 'prev' : 'next'}`,
-    position ? neighbor(steps, steps.indexOf(position), offset) : undefined,
+    position ? edgeTarget(steps, position, offset) : undefined,
     offset,
     offset < 0 ? 'Back' : 'Next',
   );

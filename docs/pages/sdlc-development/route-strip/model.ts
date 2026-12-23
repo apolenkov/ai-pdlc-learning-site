@@ -31,7 +31,7 @@ export const inCourse = (entry: { group: string; course?: string }, courseId: Co
 
 export { GROUP_WORDS, groupWord, routeLabel, stepRefLabel } from '../guides/renderer/common.ts';
 
-export const routeTotal = (steps: RouteStep[]): number =>
+export const routeTotal = (steps: readonly RouteStep[]): number =>
   Math.max(
     0,
     ...steps.filter((step) => step.number).map((step) => Number.parseInt(step.number, 10)),

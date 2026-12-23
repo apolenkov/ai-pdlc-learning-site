@@ -1,6 +1,6 @@
 // Course map: a «▶ m:ss» badge on every card whose film is published, and a quiet 4 s loop from the middle
 // of that film behind the card text while the pointer rests on the card. Nothing is downloaded before that; never with sound.
-import { escapeHtml } from './selfcheck.ts';
+import { escapeHtml } from './finale.ts';
 
 const DELAY_MS = 450;
 const LOOP_S = 4;

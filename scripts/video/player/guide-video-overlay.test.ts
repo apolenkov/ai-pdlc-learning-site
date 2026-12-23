@@ -22,18 +22,18 @@ const nextPages: Record<string, string[]> = {
   's2-review.html': ['s3-openspec.html'],
   's3-openspec.html': ['s4-team.html'],
   's4-team.html': ['s4-product.html'],
-  's4-product.html': ['s4a-new.html', 's4b-legacy.html'],
+  's4-product.html': ['a1-architecture.html', 's4a-new.html', 's4b-legacy.html'],
   's4a-new.html': ['a1-architecture.html'],
   's4b-legacy.html': ['a1-architecture.html'],
   'd1-delivery.html': ['t1-testing.html'],
   't1-testing.html': ['r1-release.html'],
   'r1-release.html': ['o1-observation.html'],
-  'o1-observation.html': ['index.html'],
+  'o1-observation.html': ['index.html#course-map'],
   'index.html': ['p1-zachem.html'],
   'i1-effect.html': ['i2-bounds.html'],
   'i2-bounds.html': ['i3-plan.html'],
   'i3-plan.html': ['i4-accept.html'],
-  'i4-accept.html': ['intent.html'],
+  'i4-accept.html': ['p1-zachem.html', 's1-git.html'],
   'intent.html': ['i1-effect.html'],
 };
 
@@ -86,18 +86,25 @@ await test('all 17 built players use the menu label and link the next route, inc
       links.map((link) => link[1]),
       nextPages[spec.page.slice('guides/'.length)],
     );
+    const customLabels: Readonly<Record<string, string>> =
+      spec.page === 'guides/i4-accept.html'
+        ? {
+            'p1-zachem.html': 'Подготовка к анализу',
+            's1-git.html': 'У меня есть замысел 1 — перейти к шагу 1',
+          }
+        : { 'index.html#course-map': 'Карта курса' };
     for (const [, href, text] of links) {
-      assert.ok((await stat(join(out, 'guides', href!))).isFile(), `${href} exists`);
+      assert.ok((await stat(join(out, 'guides', href!.split('#')[0]!))).isFile(), `${href} exists`);
       const next = route.find((entry) => entry.href === href);
-      assert.equal(
-        text,
-        next ? escapeHtml(routeLabel(next).replace(/^Шаг/u, 'шаг')) : 'К карте курса',
-      );
+      const expected =
+        customLabels[href!] ??
+        (next ? escapeHtml(routeLabel(next).replace(/^Шаг/u, 'шаг')) : 'К карте курса');
+      assert.equal(text, expected, `${spec.page}: ${href}`);
     }
-    // Only the intent course has a film page at the end of its route; the analysis lessons end without a player.
-    const courseEnd = spec.page === 'guides/i4-accept.html';
-    assert.ok(overlay.includes(courseEnd ? 'Конец курса' : 'Дальше — '));
-    if (links.length === 2) assert.ok(overlay.includes('</a> или <a'));
+    // The observation lesson ends with a map link and i4 offers both ways on; all other lessons show the next route.
+    const courseEnd = spec.page === 'guides/o1-observation.html';
+    assert.ok(overlay.includes(courseEnd ? 'Конец курса' : 'Дальше — '), spec.page);
+    if (links.length >= 2) assert.ok(overlay.includes(' или '), spec.page);
   }
 });
 

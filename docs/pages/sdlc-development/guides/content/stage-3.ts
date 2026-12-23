@@ -54,7 +54,6 @@ export const stage: LearnerGuide = {
       text: 'Implementation, archiving, delta transfer and code were not done; the entire actual set of changes is handed over in course step 5.',
     },
   ],
-  next: '4-team',
   learning: [
     'Separate the purposes of the change files.',
     'Transfer the requirements without loss.',

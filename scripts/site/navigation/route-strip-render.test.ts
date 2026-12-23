@@ -132,13 +132,14 @@ await test('preparation has unnumbered signs and one current sign in the title r
   assert.doesNotMatch(html, /Подготовка · <\/span>Подготовка|Шаг\s*·/u);
 });
 
-await test('the current sign and both arrows follow the order, including branches and ends', () => {
+await test('the current sign and both arrows follow the path, including branches and the course map at the end', () => {
   for (const [id, previous, next] of [
     ['0', null, 'p2-git.html'],
     ['2', 's1-git.html', 's3-openspec.html'],
+    ['3-star', 's4-team.html', 'a1-architecture.html'],
     ['4-legacy', 's4-product.html', 'a1-architecture.html'],
     ['delivery', 'a1-architecture.html', 't1-testing.html'],
-    ['observation', 'r1-release.html', null],
+    ['observation', 'r1-release.html', 'index.html#course-map'],
   ] as const) {
     const html = at(id);
     assert.match(html, new RegExp(`class="course-route__sign"[^>]*>`, 'u'));
@@ -160,11 +161,14 @@ await test('the current sign and both arrows follow the order, including branche
   }
 });
 
-await test('the intent course uses its own steps and neighbours', () => {
+await test('the intent course uses its own steps and neighbours and leads to the analysis preparation after i4', () => {
   const intent = buildRoute(courseNames, {}, 'intent');
   const html = renderStrip(intent, routeState(intent, 'i1', new Set()), 'i1');
   assert.match(html, /course-route__edge--prev" href="p4-metarepository\.html"/u);
   assert.match(html, /course-route__edge--next" href="i2-bounds\.html"/u);
   assert.match(html, /aria-current="step"/u);
   assert.doesNotMatch(html, /class="course-route__word" href=/u);
+  const last = renderStrip(intent, routeState(intent, 'i4', new Set()), 'i4');
+  assert.match(last, /course-route__edge--prev" href="i3-plan\.html"/u);
+  assert.match(last, /course-route__edge--next" href="p1-zachem\.html"/u);
 });

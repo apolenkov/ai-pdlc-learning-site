@@ -52,7 +52,6 @@ export const stage: LearnerGuide = {
   corporate:
     "Work in your personal forks of the requirements and the code. The code's origin points to upstream; the fork remote is used for pushing. Fork checks are local.",
   workaround: `If the accepted change from step ${courseStepLabel('5')} is not ready yet, get the verified kit and its accepted SHA from the organizer. Without an approved scope and a confirmed Store, implementation waits.`,
-  next: 'testing',
   steps: [
     ...entrySteps,
     ...preparationSteps,

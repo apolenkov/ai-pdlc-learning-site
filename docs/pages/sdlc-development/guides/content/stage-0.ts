@@ -34,7 +34,6 @@ export const stage: LearnerGuide = {
       text: 'Have you named the next course step and the file you will work with?',
     },
   ],
-  next: '0a',
   steps: [
     ...processSteps,
     ...rolesSteps,

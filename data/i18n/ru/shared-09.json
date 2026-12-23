@@ -1,4 +1,14 @@
 {
   "Saving is unavailable in this browser. Progress and reading time last only on this page until you close it": "Браузер не разрешает сохранение. Прогресс и время чтения живут только на этой странице, пока вы её не закроете",
-  "Your progress was saved by a newer version of the course. Reload the page": "Прогресс сохранён более новой версией курса. Обнови страницу"
+  "Your progress was saved by a newer version of the course. Reload the page": "Прогресс сохранён более новой версией курса. Обнови страницу",
+  "Preparation for analysis": "Подготовка к анализу",
+  "I have Intent 1 — go to step 1": "У меня есть замысел 1 — перейти к шагу 1",
+  "Still to pass:": "Осталось пройти:",
+  "Check that it is Intent 1:": "Проверьте, тот ли это замысел:",
+  "It is a separate file for the analysis course: intents/clear-calculation-result.md.": "Это отдельный файл для курса анализа: intents/clear-calculation-result.md.",
+  "Worked example": "Разобранный пример",
+  "It has five parts: Problem, Outcome, Boundaries, Success Measures, and Open Questions.": "В нём пять частей: «Проблема», «Результат», «Границы», «Признаки успеха» и «Открытые вопросы».",
+  "The header names the initiator, decision owner, status, and source.": "В шапке есть инициатор, владелец решения, состояние и источник.",
+  "The intent.md from step 4 is a different document and does not fit step 1.": "Файл intent.md из шага 4 — другой документ, шагу 1 он не подходит.",
+  "No Intent 1 — write it in preparation, section 4.": "Нет замысла 1 — его пишут в подготовке, раздел 4."
 }

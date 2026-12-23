@@ -5,6 +5,8 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import courseNames from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
+import { nextStep } from '../../docs/pages/sdlc-development/route-strip/path.ts';
+import { STEPS } from '../../docs/pages/sdlc-development/route-strip/steps.ts';
 import { guideContent } from '../guides/guide-content.ts';
 import {
   checkLessonParts,
@@ -38,7 +40,7 @@ await test('the observation lesson is the last unnumbered route step in Testing 
   assert.equal(courseNames.route.find((step) => step.id === OBSERVATION)?.code, 'Н1');
   assert.equal(courseNames.groups.check, 'Проверка и выпуск');
   assert.equal(courseNames.guides[OBSERVATION]?.file, 'o1-observation.html');
-  assert.equal(guideContent.stages[OBSERVATION]?.next, null);
+  assert.equal(nextStep(STEPS, OBSERVATION), undefined);
   const observation = lessonTest.lessonSteps.find((step) => step.id === OBSERVATION);
   assert.ok(observation);
   assert.equal(observation.number, '');
@@ -289,8 +291,8 @@ await test('route strip, back/next navigation and next-step use the lesson from 
   assert.match(strip, /course-route__edge--prev" href="r1-release\.html"/u);
   assert.match(
     strip,
-    /<span class="course-route__edge course-route__edge--next" role="link" aria-disabled="true"/u,
-    'the last lesson has no next arrow',
+    /class="course-route__edge course-route__edge--next" href="index\.html#course-map"/u,
+    'the last lesson leads to the course map',
   );
   assert.match(strip, /course-route__dot" href="o1-observation\.html"[^>]*aria-current="step"/u);
   assert.match(strip, /data-route-id="observation"/u);

@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { Marked } from 'marked';
 
 import { buildRoute, routeLabel } from '../../docs/pages/sdlc-development/route-strip/model.ts';
+import { nextStep, previousStep } from '../../docs/pages/sdlc-development/route-strip/path.ts';
 
 import courseNames from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 
@@ -11,15 +12,15 @@ import { withoutTags } from '../lib/html-text.ts';
 import { escapeHtml, renderSiteNavigation } from '../site/navigation/site-navigation-contract.ts';
 
 const route = buildRoute(courseNames, {});
-const index = route.findIndex((step) => step.id === 'metarepo');
+const current = route.find((step) => step.id === 'metarepo')!;
 const guide = courseNames.guides.metarepo;
-const title = routeLabel({ ...route[index]!, title: guide.title });
-const adjacent = (offset: number, rel: string): string => {
-  const step = route[index + offset]!;
+const title = routeLabel({ ...current, title: guide.title });
+const adjacent = (step: ReturnType<typeof previousStep>, offset: number, rel: string): string => {
+  if (!step) return '';
   const kind = offset < 0 ? 'btn--link' : 'btn--secondary';
   return `<a class="btn ${kind}" rel="${rel}" href="${step.href}">${offset < 0 ? '← ' : ''}${escapeHtml(routeLabel(step, true))}${offset > 0 ? ' →' : ''}</a>`;
 };
-const routeNavigation = `<nav class="meta-route" aria-label="Place in the learning path">${adjacent(-1, 'prev')}<a class="btn btn--link" href="index.html#course-map">Course map</a>${adjacent(1, 'next')}</nav>`;
+const routeNavigation = `<nav class="meta-route" aria-label="Place in the learning path">${adjacent(previousStep(route, 'metarepo'), -1, 'prev')}<a class="btn btn--link" href="index.html#course-map">Course map</a>${adjacent(nextStep(route, 'metarepo'), 1, 'next')}</nav>`;
 const icon = (path: string): string =>
   `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${path}</svg>`;
 // The document tools sit beside the route at the end of the guide.

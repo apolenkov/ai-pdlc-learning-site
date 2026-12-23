@@ -56,6 +56,6 @@ export const steps: LearnerStep[] = [
           'source: course/<LOGIN>/stage-4-amount-limits\nbase: <IMPORT_BASE_BRANCH>\nmerge into shared main: no\nTransfer to code (Apply): not performed',
       },
     ],
-    nextUse: { href: 'd1-delivery.html', label: 'Development workshop' },
+    nextUse: { href: 'a1-architecture.html', label: 'Architecture and design' },
   },
 ];

@@ -5,7 +5,7 @@ import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
 
 await test('the self-check, the last card and the reset question speak Hebrew in the browser', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'hebrew-selfcheck-');
-  await page.goto(`${origin}/he/guides/d1-delivery.html`, { waitUntil: 'load' });
+  await page.goto(`${origin}/he/guides/o1-observation.html`, { waitUntil: 'load' });
   const total = await page.$$eval('button.check__toggle', (toggles) => {
     for (const toggle of toggles) toggle.click();
     return toggles.length;

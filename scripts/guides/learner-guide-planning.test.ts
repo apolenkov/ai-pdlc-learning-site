@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import { guideContent } from './guide-content.ts';
+import { nextStep } from '../../docs/pages/sdlc-development/route-strip/path.ts';
+import { STEPS } from '../../docs/pages/sdlc-development/route-strip/steps.ts';
 import {
   assertLearnerGuideContract,
   stepDisclosures,
@@ -168,8 +170,12 @@ await test('step 3 model review stages new files before reading their diff and k
 
 await test('step 3 keeps the Store transition and includes the optional model exercise locally', async () => {
   const guide = (await loadGuides())['3'];
-  assert.equal(guide.next, '4-team', 'step 3 leads to the team page, which leads on to step 5');
-  assert.equal((await loadGuides())['4-team'].next, '3-star');
+  assert.equal(
+    nextStep(STEPS, '3')?.id,
+    '4-team',
+    'step 3 leads to the team page, which leads on to step 5',
+  );
+  assert.equal(nextStep(STEPS, '4-team')?.id, '3-star');
   const html = await renderGuide('3');
   assert.doesNotMatch(html, /href="stage-[123]-ai\.html"/u);
   assert.doesNotMatch(guide.steps[4]!.actions.join(' '), /add-payment-summary/u);

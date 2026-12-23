@@ -16,6 +16,6 @@ export const steps: LearnerStep[] = [
     trouble:
       'If the baseline is not archived yet, wait for the handoff from the developer or organizer. Do not create the main spec by hand, and do not mix reconstructing the current state with a new enhancement.',
     advanced: null,
-    nextUse: { href: 's4-product.html', label: 'Product context' },
+    nextUse: { href: 'a1-architecture.html', label: 'Architecture and design' },
   },
 ];

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 
 import { minutes } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import { renderReading } from '../../../docs/pages/sdlc-development/route-strip/reading-time.ts';
-import { renderFinale } from '../../../docs/pages/sdlc-development/route-strip/selfcheck.ts';
+import { renderFinale } from '../../../docs/pages/sdlc-development/route-strip/finale.ts';
 import { STEPS } from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
 import { findTranslation } from '../core.ts';
 import { importRussianEdition } from '../edition/hooks.ts';

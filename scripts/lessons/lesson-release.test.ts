@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import courseNames from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
+import { nextStep } from '../../docs/pages/sdlc-development/route-strip/path.ts';
+import { STEPS } from '../../docs/pages/sdlc-development/route-strip/steps.ts';
 import { guideContent } from '../guides/guide-content.ts';
 import {
   checkLessonParts,
@@ -76,7 +78,7 @@ await test('the release lesson is one unnumbered route step in Testing and relea
   assert.equal(courseNames.route.find((step) => step.id === RELEASE)?.group, 'check');
   assert.equal(courseNames.groups.check, 'Проверка и выпуск');
   assert.equal(courseNames.guides[RELEASE]?.file, 'r1-release.html');
-  assert.equal(guideContent.stages[RELEASE]?.next, null);
+  assert.equal(nextStep(STEPS, RELEASE)?.id, 'observation');
   const release = lessonTest.lessonSteps.find((step) => step.id === RELEASE);
   assert.ok(release);
   assert.equal(release.number, '');

@@ -8,6 +8,7 @@ import { readLearningEnhancementsCss } from '../site/build/learning-enhancements
 import { guideContent } from './guide-content.ts';
 import { loadGuides, renderGuide } from './learner-guide-test-support.ts';
 import { renderStrip, STEPS } from '../../docs/pages/sdlc-development/route-strip/strip.ts';
+import { nextStep } from '../../docs/pages/sdlc-development/route-strip/path.ts';
 import { crumbItems } from '../../docs/pages/sdlc-development/route-strip/crumbs.ts';
 import { routeState } from '../../docs/pages/sdlc-development/route-strip/model.ts';
 import { readPageSource } from '../site/build/page-parts.ts';
@@ -188,11 +189,11 @@ await test('the course links Git commands to the eight actions in the standalone
 await test('Git and Markdown is an independent help guide with a contextual learning route link', async () => {
   const guides = await loadGuides();
   assert.equal(
-    guides['0'].next,
+    nextStep(STEPS, '0')?.id,
     '0a',
     'block 0 leads to the Markdown and Git guide, then the SDD overview',
   );
-  assert.equal(guides['0a'].next, 'sdd', 'the guide leads to the SDD and OpenSpec guide');
+  assert.equal(nextStep(STEPS, '0a')?.id, 'sdd', 'the guide leads to the SDD and OpenSpec guide');
   assert.match(
     renderStrip(STEPS, routeState(STEPS, '0', new Set()), '0'),
     /course-route__edge--next" href="p2-git\.html"/u,

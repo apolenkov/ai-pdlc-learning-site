@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { extname, resolve } from 'node:path';
 import test from 'node:test';
 
-import { withoutComments } from '../../lib/html-text.ts';
+import { withoutComments, withoutTags } from '../../lib/html-text.ts';
 import { planLearningSite } from '../build/build-learning-pages.ts';
 import { placeHtml, redirectStub, retiredPages } from '../build/course-pages.ts';
 import * as metaGuide from '../../guides/build-metarepository-guide.ts';
@@ -150,7 +150,11 @@ await test('guide titles and redirects match their stable routes', async () => {
     const html =
       id === 'metarepo' ? meta : await readFile(resolve(directory, 'guides', route), 'utf8');
     assert.ok(html.includes(`data-stage="${id}"`), `${route}: stable data key`);
-    assert.equal(html.match(/<h1[^>]*>([^]*?)<\/h1>/u)?.[1], heading, `${route}: H1`);
+    assert.equal(
+      withoutTags(html.match(/<h1[^>]*>([^]*?)<\/h1>/u)?.[1] ?? ''),
+      heading,
+      `${route}: H1`,
+    );
     assert.ok(html.includes(`<title>${heading} · `), `${route}: document title`);
     const old = guideName.oldFile;
     assert.deepEqual(

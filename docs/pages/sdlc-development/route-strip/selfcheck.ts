@@ -1,9 +1,9 @@
 // Final self-check becomes checkable: marks stay in this browser, a full set gives a short success click
-// and fills the step's dot on the route strip; step 7 ends with the "route passed" card.
-import { groupWord, minutes, routeLabel, routeState, routeTotal, type RouteStep } from './model.ts';
+// and fills the step's dot on the route strip; the last lesson mounts the final card and its path on.
+import { mountFinale } from './finale.ts';
+import { routeLabel, type RouteStep } from './model.ts';
 import {
   blockedResult,
-  doneStages,
   hasMarks,
   setMark,
   type Progress,
@@ -21,57 +21,7 @@ import {
 import { STEPS, STEPS_INTENT } from './steps.ts';
 import { showStorageNotice, storageNoticeElement } from './storage-notice.ts';
 
-const FINAL_STAGE = 'delivery';
-export const escapeHtml = (text: string): string =>
-  text.replace(/[&<>"']/gu, (char) => `&#${char.charCodeAt(0)};`);
-
-/**
- * Chip in the finale card: step number, or the first word of a preparation title ("Why", "SDD");
- * "Markdown, Git, GitLab" gets the shorter "Git".
- */
-const finaleLabel = (step: RouteStep): string =>
-  step.number ||
-  { '0a': 'Git' }[step.id] ||
-  (step.group === 'prep'
-    ? (step.title.split(' ')[0] ?? groupWord(step.group))
-    : groupWord(step.group));
-
-/** Every numbered main step and at least one branch of step 6; preparation can be skipped. */
-export const allMarked = (steps: RouteStep[], done: ReadonlySet<string>): boolean =>
-  steps.filter((step) => step.number && !step.branchOf).every((step) => done.has(step.id)) &&
-  steps.some((step) => step.branchOf === '6' && done.has(step.id));
-
-export const renderFinale = (
-  steps: RouteStep[],
-  done: ReadonlySet<string>,
-  totalSeconds: number,
-  celebrate = false,
-): string => {
-  const labels = steps
-    .map(
-      (step) =>
-        `<li class="${done.has(step.id) ? 'is-marked' : ''}" title="${escapeHtml(routeLabel(step))}">${escapeHtml(finaleLabel(step))}</li>`,
-    )
-    .join('');
-  const passed = allMarked(steps, done);
-  const all = passed
-    ? '<p class="route-finale__all">All steps are marked</p>'
-    : '<p class="route-finale__hint">Check the self-review box at each step to turn its route marker green.</p>';
-  return `<section class="card card--wide route-finale${celebrate ? ' is-celebrating' : ''}" aria-labelledby="route-finale-title"><h2 id="route-finale-title">${passed ? 'Route complete' : 'Course route'}</h2><p class="route-finale__lead">${routeTotal(steps)} steps and preparation: ${minutes(totalSeconds)} of video from intent to code. The route line at the top counts only your path: branches without approval are not part of its minutes.</p><ol class="route-finale__codes">${labels}</ol>${all}<a class="route-finale__map" href="index.html#course-map">Course map</a></section>`;
-};
-
-const done = (): ReadonlySet<string> => doneStages(loadProgress(safeStorage()).value);
-
-const mountFinale = (doc: Document, after: Element): void => {
-  const total = routeState(STEPS, null, new Set()).leftSeconds;
-  const draw = (celebrate: boolean): void => {
-    doc.querySelector('.route-finale')?.remove();
-    after.insertAdjacentHTML('afterend', renderFinale(STEPS, done(), total, celebrate));
-  };
-  draw(false);
-  // Marking step 7 complete replays the click on the finale card too.
-  subscribeProgress((source) => draw(source === 'here' && done().has(FINAL_STAGE)));
-};
+const FINAL_STAGES = new Set(['observation', 'i4']);
 
 const syncToggles = (
   toggles: readonly HTMLButtonElement[],
@@ -191,7 +141,7 @@ export const enhanceSelfCheck = (doc: Document, stageId: string): void => {
     showNotice(view.ok ? null : view.reason);
     sync(false);
   });
-  if (stageId === FINAL_STAGE) mountFinale(doc, section);
+  if (FINAL_STAGES.has(stageId)) mountFinale(doc, section, steps, stageId);
 };
 
 /**

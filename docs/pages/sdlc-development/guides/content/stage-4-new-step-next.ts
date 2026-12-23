@@ -16,6 +16,6 @@ export const steps: LearnerStep[] = [
     trouble:
       'If the first change has not been implemented or archived yet, do not create the main spec manually. Agree on the next action with the organizer and the developer; the new baseline must reflect an accepted and verified result.',
     advanced: null,
-    nextUse: { href: 's4-product.html', label: 'Product context' },
+    nextUse: { href: 'a1-architecture.html', label: 'Architecture and design' },
   },
 ];

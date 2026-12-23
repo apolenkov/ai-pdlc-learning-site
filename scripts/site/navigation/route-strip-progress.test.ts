@@ -433,7 +433,7 @@ await test('self-check and reading time share one notice when the storage is clo
 
 await test('the finale celebrates only a mark set on this page', (t) => {
   const store = memoryStorage();
-  const f = selfCheckFixture(t, store, 'delivery');
+  const f = selfCheckFixture(t, store, 'observation');
   const celebrates = (): boolean => (f.finales.at(-1) ?? '').includes('is-celebrating');
   for (const button of f.buttons) button.click();
   assert.equal(celebrates(), true);
