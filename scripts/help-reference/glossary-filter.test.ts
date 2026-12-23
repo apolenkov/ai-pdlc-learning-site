@@ -44,6 +44,17 @@ await test('every term has its own permanent link, and the field is hidden witho
   assert.match(html, /<script defer src="\.\/glossary-filter\.js"><\/script>/u);
 });
 
+const EVERY_TERM = [
+  'LLM',
+  'Prompt',
+  'ChatGPT',
+  'Merge request (MR)',
+  'On-prem',
+  'One-way publishing',
+  'Git',
+  'ИИ',
+];
+
 type Listener = (event: { key?: string }) => void;
 
 /** Two sections of the glossary with the field above them, as far as the script reads them. */
@@ -61,7 +72,13 @@ const createGlossary = () => {
   const groups = [
     group([row('LLM', 'Large language model'), row('Prompt', 'A request to a model')]),
     group([row('ChatGPT', 'An assistant in the browser')]),
-    group([row('PR', 'Pull request: a proposal to merge a branch')]),
+    group([
+      row(
+        'Merge request (MR)',
+        'A proposal to merge a branch (called a pull request, PR, in GitHub)',
+      ),
+    ]),
+    group([row('On-prem', 'Runs inside the company'), row('One-way publishing', 'A copy')]),
     group([row('Git', 'A version control system'), row('ИИ', 'Помощник', 'term-ai')]),
   ];
   const attributes = new Set<string>();
@@ -106,13 +123,13 @@ await test('typing narrows the list, says when nothing is found, and Escape brin
   const page = createGlossary();
   Reflect.apply(mountGlossaryFilter, undefined, [page.doc]);
   assert.equal(page.field.hidden, false);
-  assert.deepEqual(page.shown(), ['LLM', 'Prompt', 'ChatGPT', 'PR', 'Git', 'ИИ']);
+  assert.deepEqual(page.shown(), EVERY_TERM);
   assert.equal(page.attributes.has('data-filtering'), false);
   // "pr" is a term, so "Prompt" and "proposal" stay out; "pro" is read as the start of a word.
   page.type('pr');
-  assert.deepEqual(page.shown(), ['PR']);
+  assert.deepEqual(page.shown(), ['Merge request (MR)']);
   page.type('pro');
-  assert.deepEqual(page.shown(), ['Prompt', 'PR']);
+  assert.deepEqual(page.shown(), ['Prompt', 'Merge request (MR)']);
   // A translated term is found by its English name too: it stands in the address of the row.
   page.type('AI');
   assert.deepEqual(page.shown(), ['ИИ']);
@@ -120,16 +137,17 @@ await test('typing narrows the list, says when nothing is found, and Escape brin
   assert.deepEqual(page.shown(), ['LLM', 'Prompt']);
   assert.equal(page.empty.hidden, true);
   assert.equal(page.attributes.has('data-filtering'), true);
-  // A part of a joined name is found from three letters on; a preposition of a definition is not a term.
+  // A part of a joined name is found from three letters on.
   page.type('gpt');
   assert.deepEqual(page.shown(), ['ChatGPT']);
-  page.type('in');
-  assert.deepEqual(page.shown(), ['ChatGPT']);
+  // "on" is a word, not an abbreviation: it is read as the start of a name.
+  page.type('on');
+  assert.deepEqual(page.shown(), ['On-prem', 'One-way publishing']);
   page.type('kanban');
   assert.deepEqual(page.shown(), []);
   assert.equal(page.empty.hidden, false);
   page.press('Escape');
-  assert.deepEqual(page.shown(), ['LLM', 'Prompt', 'ChatGPT', 'PR', 'Git', 'ИИ']);
+  assert.deepEqual(page.shown(), EVERY_TERM);
   assert.equal(page.empty.hidden, true);
   assert.equal(page.attributes.has('data-filtering'), false);
 });

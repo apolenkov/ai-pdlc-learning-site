@@ -191,6 +191,9 @@ await test('the first page has one entry to each target', () => {
       ['p1-zachem', 'p2-git', 'p3-sdd', 'p4-metarepository'].map((name) => `./guides/${name}.html`),
       `${locale}: the preparation row`,
     );
+    const help = /<section [^>]*id="help"[\s\S]*?<\/section>/u.exec(main)?.[0] ?? '';
+    assert.match(help, /href="\.\/glossary\.html"/u, `${locale}: the reference section is read`);
+    assert.doesNotMatch(help, /guides\/p\d-/u, `${locale}: it repeats no preparation guide`);
     assert.ok(
       main.indexOf(prep) < main.indexOf('<ol class="route-track"'),
       `${locale}: the preparation stands before the stages`,

@@ -280,7 +280,6 @@ await Promise.all([
       [
         '/ai-pdlc-learning-site/en/intent-maturity-map.html',
         '/ai-pdlc-learning-site/en/guides/index.html#maturity-levels',
-        '/ai-pdlc-learning-site/en/guides/p2-git.html',
         '/ai-pdlc-learning-site/en/roles.html',
         '/ai-pdlc-learning-site/en/glossary.html',
         '/ai-pdlc-learning-site/en/reading.html',

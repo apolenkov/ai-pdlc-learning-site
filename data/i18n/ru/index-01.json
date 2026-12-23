@@ -64,8 +64,6 @@
   "Three successive levels, with criteria for both the team and each course step.": "Три последовательные ступени с критериями команды и шага курса.",
   "Compare maturity levels": "Сверить зрелость",
   "Roles, terminology, writing, and access to tools.": "Роли, термины, работа с текстом, доступ к инструментам.",
-  "Markdown, Git, and GitLab collaboration from scratch": "Markdown, Git и совместная работа в GitLab с нуля",
-  "Write a Markdown document, track its history and branches on your computer, then review it with others in GitLab: submit, discuss, revise, and approve.": "Напишите документ в Markdown, ведите историю версий и ветки на компьютере, затем пройдите совместную проверку в GitLab: отправка, замечания, исправления и принятие.",
   "Open the guide": "Открыть гайд",
   "Roles and responsibilities": "Роли и зоны ответственности",
   "Who owns each responsibility, what they approve, and which artifact records the result.": "Кто за что отвечает, что подтверждает и каким артефактом фиксирует результат.",

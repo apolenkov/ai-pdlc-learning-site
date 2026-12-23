@@ -60,10 +60,15 @@ const matchesRow = (row: Element, query: string, whole: boolean): boolean => {
 const rowsOf = (group: Element): HTMLElement[] =>
   Array.from(group.querySelectorAll<HTMLElement>('.reference-glossary-row'));
 
-/** Two letters are an abbreviation when they are a whole word in the name of some term: "PR". */
+const ABBREVIATION = /(?<![\p{L}\p{N}])\p{Lu}{2}(?![\p{L}\p{N}])/gu;
+
+/** Two letters are an abbreviation when the glossary writes them in capitals: "PR" is, "on" is not. */
 const isAbbreviation = (groups: readonly Element[], query: string): boolean =>
-  searchable(query).length === 2 &&
-  groups.flatMap(rowsOf).some((row) => matchesQuery(nameOf(row), query, true));
+  groups
+    .flatMap(rowsOf)
+    .flatMap((row) => Array.from(row.children, (cell) => cell.textContent))
+    .flatMap((text) => text.match(ABBREVIATION) ?? [])
+    .includes(searchable(query).toUpperCase());
 
 /** Hide the rows of a section that do not match; return the number of rows left. */
 const showRows = (group: Element, query: string, whole: boolean): number => {
