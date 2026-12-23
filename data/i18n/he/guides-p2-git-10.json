@@ -46,7 +46,7 @@
   "select": "בחרו",
   "select an allowed namespace, in": "בחרו namespace מורשה, ובשדה",
   "choosing edits for the next version.": "בחירת השינויים לגרסה הבאה.",
-  "export is disabled.": "הייצוא אינו פעיל.",
+  "button is disabled.": "הייצוא אינו פעיל.",
   "should contain only the new line of intent.md. In the MR description, state the goal “Add export limit” and how to check it: read the “Boundaries” list in intent.md and compare it with the previous version.": "צריך להופיע רק השורה החדשה של intent.md. בתיאור ה־MR ציינו את המטרה \"הוספת מגבלת ייצוא\" ואיך בודקים אותה: קראו את רשימת \"גבולות\" ב-intent.md והשוו אותה לגרסה הקודמת.",
   "other-boundary": "other-boundary",
   "recording the selected version in Git history.": "תיעוד הגרסה שנבחרה בהיסטוריית Git.",
