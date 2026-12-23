@@ -13,7 +13,7 @@
   "Question": "שאלה",
   "Next: Step 3 · Change with OpenSpec": "הבא: שלב 3 · שינוי ב-OpenSpec",
   "Every approval must be on the latest version of the edits. Bot comments and approvals of an earlier version do not count.": "כל אישור צריך להיות על הגירסה הסופית של השינויים. הערות של בוטים ואישור של הגירסה הקודמת לא ייחשבו.",
-  "Input · step 1": "הכניסה · שלב 1",
+  "Input · step 1": "קלט · שלב 1",
   "Input: the branch from step 1 “Requirements in Git” and a Jira task": "קלט: הענף משלב 1 \"דרישות ב-Git\" ומשימה ב-Jira",
   "Select file → Commit": "בחירת קובץ ← Commit",
   "Ready to review the latest version: the product owner (approval), the analyst and tech lead (comments); the architect joins when a trigger applies or in a dispute. The reviewing analyst is not the request author: authors do not approve their own requests. The approval rule is described in the preparation module “Why change the process”.": "מוכנים לבדוק את הגרסה האחרונה: בעל המוצר (אישור), האנליסט והמוביל הטכני (הערות); הארכיטקט מצטרף לפי טריגרים או במחלוקת. האנליסט הבודק אינו מחבר הבקשה: מחבר הבקשה אינו מאשר אותה. כלל האישור מתואר בהכנה \"למה אנחנו משנים את התהליך\".",
@@ -58,7 +58,7 @@
   "Reference result to compare against after fixing the five errors in the practice draft.": "תוצאת ייחוס להשוואה אחרי תיקון חמשת השגיאות בטיוטת התרגול.",
   "For every “−” line in the diff, ask: why was it removed?": "לכל שורה עם \"−\" בהבדל שאלו: למה היא הוסרה?",
   "Every check and promise in the Intent must be covered by a scenario.": "כל בדיקה וכל הבטחה בכוונה חייבות להיות מכוסות בתרחיש.",
-  "The clone is ready.": "העתק מוכן.",
+  "The clone is ready.": "השכפול מוכן.",
   "The button": "הכפתור",
   "Corporate model · Kilo in VS Code": "מודל ארגוני · Kilo ב-VS Code"
 }

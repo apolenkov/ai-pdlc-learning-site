@@ -3,8 +3,8 @@
   "the canonical Git instructions": "ההוראות הקנוניות של Git",
   "the corporate Git resource": "משאב ה-Git הארגוני",
   "on the first diagram. The template helps separate the goal, behavior, unknowns, and definition of done.": "בתרשים הראשון. התבנית עוזרת להפריד בין המטרה, ההתנהגות, מה שלא ידוע ותנאי הגמר.",
-  "with your GitLab login.": "עם שם הכניסה שלכם ל-GitLab.",
-  "observable rule": "כלל שנצפה",
+  "with your GitLab login.": "בשם הכניסה שלכם ל-GitLab.",
+  "observable rule": "כלל שניתן לצפות בו",
   "do not click it: it also pulls changes.": "אל תלחצו עליו: הוא גם מושך שינויים.",
   "not found; check the root with": "לא נמצא; בדקו את השורש באמצעות",
   "remaining ≈ 39 min videos": "נותרו ≈ 39 דקות של סרטונים",
@@ -25,5 +25,5 @@
   "Spec template (step 2) →": "תבנית מפרט (שלב 2) ←",
   "the “Compare with the sample” step": "בשלב \"השוואה לדוגמה\"",
   "— your corporate account.": "— החשבון הארגוני שלכם.",
-  "— the same steps fix authentication errors when cloning and pushing. If Git still rejects your sign-in after that, stop and tell the organizer.": "— אותו סדר פותר שגיאות אימות בשכפול ובדחיפה. אם אחר כך Git עדיין לא מקבל את הכניסה, עצרו והודיעו למארגן."
+  "— the same steps fix authentication errors when cloning and pushing. If Git still rejects your sign-in after that, stop and tell the organizer.": "— אותם צעדים פותרים שגיאות אימות בשכפול ובדחיפה. אם אחר כך Git עדיין לא מקבל את הכניסה, עצרו והודיעו למארגן."
 }
