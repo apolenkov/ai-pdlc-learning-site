@@ -32,13 +32,24 @@ const currentOf = (doc: Document, entries: readonly TocEntry[]): TocEntry | unde
         .filter(({ target }) => target.getBoundingClientRect().top <= READING_LINE_PX)
         .at(-1) ?? entries[0]);
 
+const SECTION_EVENT = 'course-route:section';
+
+const announceSection = (toc: HTMLElement, link: HTMLAnchorElement): void => {
+  const anchor = link.hash.slice(1);
+  if (toc.getAttribute('data-current-section') === anchor) return;
+  toc.setAttribute('data-current-section', anchor);
+  toc.ownerDocument.dispatchEvent(new CustomEvent(SECTION_EVENT));
+};
+
 const markCurrent = (toc: HTMLElement, entries: readonly TocEntry[]): void => {
   const current = currentOf(toc.ownerDocument, entries);
   for (const entry of entries) {
     if (entry === current) entry.link.setAttribute('aria-current', 'location');
     else entry.link.removeAttribute('aria-current');
   }
-  if (current) keepVisible(toc, current.link);
+  if (!current) return;
+  keepVisible(toc, current.link);
+  announceSection(toc, current.link);
 };
 
 /** Marks the section being read in the lesson contents and closes the popover after a choice. */

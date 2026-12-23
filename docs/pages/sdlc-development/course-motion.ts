@@ -3,6 +3,7 @@
 import { animate } from 'motion/mini';
 import { inView } from 'motion';
 
+import { mountContinue } from './route-strip/continue.ts';
 import { mountPreviews } from './route-strip/preview.ts';
 import { trackReading } from './route-strip/reading-time.ts';
 import { bindReset, enhanceSelfCheck } from './route-strip/selfcheck.ts';
@@ -52,6 +53,7 @@ const reveal = (): void => {
 mountStrip(document);
 mountMapMarks(document);
 mountCrumbs(document);
+mountContinue(document);
 const stage = document.body.dataset['stage'];
 if (stage) {
   enhanceSelfCheck(document, stage);

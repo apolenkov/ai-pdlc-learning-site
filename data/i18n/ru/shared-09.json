@@ -12,5 +12,20 @@
   "It has five parts: Problem, Outcome, Boundaries, Success Measures, and Open Questions.": "В нём пять частей: «Проблема», «Результат», «Границы», «Признаки успеха» и «Открытые вопросы».",
   "The header names the initiator, decision owner, status, and source.": "В шапке есть инициатор, владелец решения, состояние и источник.",
   "The intent.md from step 4 is a different document and does not fit step 1.": "Файл intent.md из шага 4 — другой документ, шагу 1 он не подходит.",
-  "No Intent 1 — write it in preparation, section 4.": "Нет замысла 1 — его пишут в подготовке, раздел 4."
+  "No Intent 1 — write it in preparation, section 4.": "Нет замысла 1 — его пишут в подготовке, раздел 4.",
+  "Continue: {0}, section {1}": "Продолжить: {0}, раздел {1}",
+  "Continue: {0}": "Продолжить: {0}",
+  "{0} of {1} required steps passed.": "Пройдено {0} из {1} обязательных шагов.",
+  "Video: {0} min watched, {1} min left.": "Видео: {0} мин просмотрено, {1} мин осталось.",
+  "Added # mark|Added # marks": "Добавлена # отметка|Добавлено # отметки|Добавлено # отметок",
+  "# unknown item skipped|# unknown items skipped": "# незнакомый пункт пропущен|# незнакомых пункта пропущено|# незнакомых пунктов пропущено",
+  "The marks are kept only in this browser.": "Отметки хранятся только в этом браузере.",
+  "File too large": "Файл слишком большой",
+  "File damaged": "Файл повреждён",
+  "Clear marks?": "Стереть отметки?",
+  "Cleared": "Отметки стёрты",
+  "Not JSON": "Не JSON",
+  "Invalid names": "Неверные имена",
+  "Wrong format": "Неверный формат",
+  "Wrong version": "Другая версия"
 }

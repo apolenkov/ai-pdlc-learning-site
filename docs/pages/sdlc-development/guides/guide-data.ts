@@ -6,6 +6,7 @@ import { mountScreenshotDialog } from './renderer/screenshot-dialog.ts';
 import { mountCopyButtons } from './renderer/copy-buttons.ts';
 import { hashAnchorId } from './guide-hash.ts';
 import { mountTocCurrent } from './renderer/toc-current.ts';
+import { mountPlace } from '../route-strip/place.ts';
 
 /** Open every fold around the link target, and the folded preparation card when it is the target. */
 const openFolds = (target: Element): void => {
@@ -20,6 +21,7 @@ const openFolds = (target: Element): void => {
 (() => {
   mountCopyButtons();
   mountTocCurrent(document);
+  mountPlace(document);
   const stage = document.body.dataset.stage;
   const main = document.getElementById('guide-content');
   if (!stage || stage === 'metarepo' || !main) return;
