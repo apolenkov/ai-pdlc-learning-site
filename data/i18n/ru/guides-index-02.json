@@ -14,7 +14,7 @@
   "P": "П",
   "D": "Д",
   "{{LIFECYCLE_NAME}} · A practical path for analysts": "{{LIFECYCLE_NAME}} · практический маршрут аналитика",
-  "Welcome to the {{COURSE_TITLE}}. Learn to document requirements in Git with OpenSpec and agree on them as a team. The course has three parts: preparation, requirements practice, and development. Start by learning why the process is changing.": "Здравствуйте. Вы на курсе «{{COURSE_TITLE}}». Он о том, как описывать требования в Git через OpenSpec и согласовывать их командой. Три части: подготовка, практика, разработка. Начнём с того, зачем меняем процесс.",
+  "Welcome to the {{COURSE_TITLE}}. Learn to document requirements in Git with OpenSpec and agree on them as a team. The course has four parts: preparation, course steps, development, and testing and release. Start by learning why the process is changing.": "Здравствуйте. Вы на курсе «{{COURSE_TITLE}}». Он о том, как описывать требования в Git через OpenSpec и согласовывать их командой. Четыре части: подготовка, шаги курса, разработка, проверка и выпуск. Начнём с того, зачем меняем процесс.",
   "Stage 02: step 1 “Requirements in Git” →": "Этап 02: шаг 1 «Требования в Git» →",
   "Start with preparation →": "Сначала подготовка →",
   "Instructions for Windows, Linux, and macOS.": "Инструкции для Windows, Linux и macOS.",

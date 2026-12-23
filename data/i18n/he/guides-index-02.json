@@ -1,7 +1,7 @@
 {
   "Use one manual review to clarify the error rule and scenario in": "במהלך בדיקה ידנית, יש לברר את חוק השגיאה ואת התרחיש ב-",
   "Why change the process and its tools": "למה משנים את התהליך והכלים?",
-  "Welcome to the Analysis Learning Path. Learn to document requirements in Git with OpenSpec and agree on them as a team. The course has three parts: preparation, requirements practice, and development. Start by learning why the process is changing.": "ברוכים הבאים למסלול ללימוד ניתוח דרישות. כאן לומדים לנסח דרישות ב־Git בעזרת OpenSpec ולהגיע להסכמה עליהן בצוות. המסלול כולל הכנה, תרגול ופיתוח. נתחיל בשאלה למה משנים את תהליך העבודה.",
+  "Welcome to the Analysis Learning Path. Learn to document requirements in Git with OpenSpec and agree on them as a team. The course has four parts: preparation, course steps, development, and testing and release. Start by learning why the process is changing.": "ברוכים הבאים למסלול ללימוד ניתוח דרישות. כאן לומדים לנסח דרישות ב־Git בעזרת OpenSpec ולהגיע להסכמה עליהן בצוות. המסלול כולל ארבעה חלקים: הכנה, שלבי הקורס, פיתוח, ובדיקות ושחרור. נתחיל בשאלה למה משנים את תהליך העבודה.",
   "Changes and history": "שינויים והיסטוריה",
   "Instructions for Windows, Linux, and macOS.": "הוראות ל־Windows, ל־Linux ול־macOS.",
   "Requirements sources with their paths, repositories, and version numbers for the development stage.": "מקורות הדרישות, כולל נתיב, מאגר וגרסה, עבור שלב הפיתוח.",
