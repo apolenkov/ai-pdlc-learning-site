@@ -77,7 +77,7 @@ await test('the release lesson is one unnumbered route step in Testing and relea
   );
   assert.equal(courseNames.route.find((step) => step.id === RELEASE)?.group, 'check');
   assert.equal(courseNames.groups.check, 'Проверка и выпуск');
-  assert.equal(courseNames.guides[RELEASE]?.file, 'r1-release.html');
+  assert.equal(courseNames.guides[RELEASE].file, 'r1-release.html');
   assert.equal(nextStep(STEPS, RELEASE)?.id, 'observation');
   const release = lessonTest.lessonSteps.find((step) => step.id === RELEASE);
   assert.ok(release);

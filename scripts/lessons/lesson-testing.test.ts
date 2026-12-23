@@ -34,7 +34,7 @@ await test('the testing lesson is one unnumbered route step in Testing and relea
     'the testing lesson belongs to the new route group',
   );
   assert.equal(courseNames.groups.check, 'Проверка и выпуск');
-  assert.equal(courseNames.guides[TESTING]?.file, 't1-testing.html');
+  assert.equal(courseNames.guides[TESTING].file, 't1-testing.html');
   assert.equal(nextStep(STEPS, TESTING)?.id, 'release');
   assert.equal(nextStep(STEPS, 'delivery')?.id, TESTING);
   const testing = lessonTest.lessonSteps.find((step) => step.id === TESTING);

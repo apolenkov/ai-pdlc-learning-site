@@ -75,16 +75,21 @@ const intentTargets = (steps: readonly RouteStep[]): readonly PathTarget[] => {
   return targets;
 };
 
+const afterTargets = (steps: readonly RouteStep[], id: string): readonly PathTarget[] => {
+  const next = nextStep(steps, id);
+  const main = next ? [stepTarget(next)] : [];
+  return [...main, ...branchesAfter(steps, id).map((branch) => stepTarget(branch, true))];
+};
+
+const fallbackTargets = (steps: readonly RouteStep[]): readonly PathTarget[] =>
+  intentView(steps) ? [] : [{ href: 'index.html#course-map', label: COURSE_MAP }];
+
 /** The main next target first, then optional branches or the second intent link. */
 export const nextTargets = (steps: readonly RouteStep[], id: string): readonly PathTarget[] => {
   if (indexOf(steps, id) < 0) return [];
   if (id === 'i4' && intentView(steps)) return intentTargets(steps);
-  const targets: PathTarget[] = [];
-  const next = nextStep(steps, id);
-  if (next) targets.push(stepTarget(next));
-  for (const branch of branchesAfter(steps, id)) targets.push(stepTarget(branch, true));
-  if (targets.length > 0) return targets;
-  return intentView(steps) ? [] : [{ href: 'index.html#course-map', label: COURSE_MAP }];
+  const targets = afterTargets(steps, id);
+  return targets.length > 0 ? targets : fallbackTargets(steps);
 };
 
 export const targetLabel = (target: PathTarget, short = true): string =>

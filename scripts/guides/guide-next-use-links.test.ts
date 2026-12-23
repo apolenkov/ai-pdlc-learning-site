@@ -41,6 +41,21 @@ await test('guide pages render markup in results and onward links instead of pri
   assert.deepEqual(violations, [], `markup is printed as text: ${violations.join('; ')}`);
 });
 
+await test('the last step of every lesson has no second onward transition among its links', async () => {
+  const guides = await loadGuides();
+  for (const id of Object.keys(guides).filter(isGuideId)) {
+    const last = guides[id].steps.at(-1);
+    assert.ok(last, `${id}: last step`);
+    for (const [label, href] of last.links) {
+      assert.doesNotMatch(
+        label,
+        /^(?:Continue|Next|Go to|Дальше|Продолжить|Перейти)(?:\s|$)/iu,
+        `${id}: second onward transition ${label} -> ${href}`,
+      );
+    }
+  }
+});
+
 await test('each step keeps one onward link and one help row, and shared Git notes follow the actions', async () => {
   const guides = await loadGuides();
   for (const id of Object.keys(guides).filter(isGuideId)) {

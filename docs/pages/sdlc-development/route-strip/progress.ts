@@ -26,13 +26,13 @@ export const isRecord = (value: unknown): value is Readonly<Record<string, unkno
   !!value && typeof value === 'object' && !Array.isArray(value);
 const isString = (value: unknown): value is string => typeof value === 'string';
 const unique = (items: readonly string[]): string[] => [...new Set(items)];
-const checkName = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/u;
-const lessonKey = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
-const anchor = /^[a-z0-9-]+$/u;
+export const CHECK_NAME = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/u;
+export const LESSON_KEY = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
+export const ANCHOR = /^[a-z0-9-]+$/u;
 
 /** A stored lesson may be unknown to this page yet; only names that are safe keys can be kept. */
 const isLessonKey = (lesson: string): boolean =>
-  lessonKey.test(lesson) && !Object.hasOwn(Object.prototype, lesson);
+  LESSON_KEY.test(lesson) && !Object.hasOwn(Object.prototype, lesson);
 
 const isKnownLesson = (lesson: string): boolean => Object.hasOwn(LESSON_CHECKS, lesson);
 export const okResult = <T>(value: T): StoreResult<T> => ({ ok: true, value });
@@ -48,7 +48,7 @@ export const emptyReading = (): Reading => ({ version: 1, seconds: {} });
 
 const validNames = (value: unknown): readonly string[] => {
   if (!Array.isArray(value)) return [];
-  return unique(value.filter(isString).filter((name) => checkName.test(name)));
+  return unique(value.filter(isString).filter((name) => CHECK_NAME.test(name)));
 };
 
 const normalizeMarks = (value: Readonly<Record<string, unknown>>): Marks => {
@@ -71,7 +71,7 @@ const normalizeSeconds = (value: Readonly<Record<string, unknown>>): Times => {
   return Object.fromEntries(entries);
 };
 
-const toPlace = (value: unknown): Place | undefined => {
+export const toPlace = (value: unknown): Place | undefined => {
   if (!isRecord(value)) return undefined;
   const { stage, at, section } = value;
   if (
@@ -86,7 +86,7 @@ const toPlace = (value: unknown): Place | undefined => {
   if (
     !isRecord(section) ||
     typeof section.anchor !== 'string' ||
-    !anchor.test(section.anchor) ||
+    !ANCHOR.test(section.anchor) ||
     typeof section.number !== 'number' ||
     !Number.isInteger(section.number) ||
     section.number < 0
@@ -146,7 +146,7 @@ const mergedMarks = (left: Marks, right: Marks): Marks => {
   for (const lesson of bothKeys(left, right)) {
     if (!isLessonKey(lesson)) continue;
     const names = unique([...(left[lesson] ?? []), ...(right[lesson] ?? [])]).filter((name) =>
-      checkName.test(name),
+      CHECK_NAME.test(name),
     );
     if (names.length > 0) entries.push([lesson, names]);
   }

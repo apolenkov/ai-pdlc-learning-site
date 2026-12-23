@@ -108,3 +108,18 @@ await test('a click inside a check item link, summary or a text selection change
   await page.click(firstToggle);
   assert.equal(await checked(), 'false', 'the toggle button toggles the mark back');
 });
+
+await test('double and triple click on a check item word keep the mark unchanged', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'reader-progress-multi-');
+  await clearStorage(page, origin);
+  await page.goto(`${origin}/en/guides/p3-sdd.html`, { waitUntil: 'load' });
+  const item = 'li[data-check]';
+  const checked = () =>
+    page.$eval(`${item} button.check__toggle`, (button) => button.getAttribute('aria-checked'));
+  assert.equal(await checked(), 'false');
+  await page.click(item, { count: 2 });
+  assert.equal(await checked(), 'false', 'double click keeps the mark');
+  await page.evaluate(() => window.getSelection()?.removeAllRanges());
+  await page.click(item, { count: 3 });
+  assert.equal(await checked(), 'false', 'triple click keeps the mark');
+});

@@ -219,7 +219,7 @@ await Promise.all([
     );
     assert.match(
       howto,
-      /class="map-howto__legend"[^]*гайд[^]*пройден[^]*галочка — самопроверка пройдена[^]*вы смотрите/u,
+      /class="map-howto__legend"[^]*гайд[^]*пройден: отмечены все пункты самопроверки[^]*вы смотрите/u,
     );
     assert.match(
       howto,

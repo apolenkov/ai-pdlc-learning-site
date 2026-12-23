@@ -85,34 +85,57 @@ await test('a written file reads back as the same marks, place and seconds', () 
   });
 });
 
-await test('unknown check names are skipped and counted while invalid or unknown lessons fail', () => {
+await test('an exported file drops unknown lessons and place and always reads back', () => {
+  const progress: Progress = {
+    version: 1,
+    marks: { '1': [...checks1], unknown: ['x'] },
+    place: { stage: 'unknown', at: 10 },
+  };
+  const reading: Reading = { version: 1, seconds: { '1': 90, unknown: 5 } };
+  const file = buildProgressFile(progress, reading, NOW);
+  assert.equal('place' in file, false);
+  assert.deepEqual(file.marks, { '1': [...checks1] });
+  assert.deepEqual(file.seconds, { '1': 90 });
+  const read = readProgressFile(serializeProgressFile(progress, reading, NOW));
+  assert.equal(read.ok, true);
+  assert.deepEqual(read.value.marks, { '1': [...checks1] });
+  assert.equal(read.value.place, undefined);
+  assert.deepEqual(read.value.seconds, { '1': 90 });
+  assert.equal(read.value.skippedNames, 0);
+});
+
+await test('unknown check names and unknown lessons are skipped and counted', () => {
   const raw = validFile({
     marks: {
       '1': [...checks1.slice(0, 1), 'future-check', 'another-future-check'],
       '0': [checks0[0] ?? 'x'],
+      unknown: ['any', 'other'],
     },
-    seconds: { '1': 60 },
+    seconds: { '1': 60, unknown: 10 },
+    place: { stage: 'unknown', at: 1 },
   });
   const read = readProgressFile(raw);
   assert.equal(read.ok, true);
-  if (!read.ok) return;
   assert.deepEqual(read.value.marks, {
     '1': [checks1[0]],
     '0': [checks0[0]],
   });
-  assert.equal(read.value.skippedNames, 2);
+  assert.deepEqual(read.value.seconds, { '1': 60 });
+  assert.equal(read.value.place, undefined);
+  assert.equal(read.value.skippedNames, 6);
+});
+
+await test('invalid names, shapes and anchors still fail with their reason', () => {
   for (const [bad, reason] of [
-    [validFile({ marks: { unknown: ['any'] } }), 'unknown-lesson'],
     [validFile({ marks: { '1': ['Bad_Name'] } }), 'bad-name'],
     [validFile({ marks: { BadLesson: ['any'] } }), 'bad-name'],
-    [validFile({ seconds: { unknown: 10 } }), 'unknown-lesson'],
     [validFile({ seconds: { '1': 'ten' } }), 'wrong-shape'],
     [validFile({ seconds: { '1': 1.5 } }), 'wrong-shape'],
     [validFile({ marks: { '1': [7] } }), 'wrong-shape'],
     [validFile({ marks: [] }), 'wrong-shape'],
     [validFile({ exportedAt: '' }), 'wrong-shape'],
-    [validFile({ place: { stage: 'nope', at: 1 } }), 'unknown-lesson'],
     [validFile({ place: { stage: '1', at: -1 } }), 'wrong-shape'],
+    [validFile({ place: { stage: 'BadLesson', at: 1 } }), 'bad-name'],
     [
       validFile({ place: { stage: '1', at: 1, section: { anchor: 'step 1', number: 1 } } }),
       'bad-name',
@@ -132,7 +155,7 @@ await test('eight kinds of a bad file return their reason and import writes noth
     [validFile({ version: 2 }), 'wrong-version'],
     [validFile({ marks: { '1': 'not-a-list' } }), 'wrong-shape'],
     [validFile({ marks: { '1': ['Wrong Name'] } }), 'bad-name'],
-    [validFile({ marks: { unknown: ['any'] } }), 'unknown-lesson'],
+    [validFile({ marks: { '1': ['Bad_Name'] } }), 'bad-name'],
     [JSON.stringify([1, 2, 3]), 'wrong-format'],
   ];
   for (const [raw, reason] of bad) {
@@ -156,7 +179,6 @@ await test('importing adds marks, keeps the largest time and the later place wit
   });
   const result = importProgressFile(raw, current, reading);
   assert.equal(result.ok, true);
-  if (!result.ok) return;
   assert.deepEqual(result.value.progress.marks['0'], [...checks0]);
   assert.equal(result.value.progress.marks['1']?.length, 3);
   assert.deepEqual(result.value.progress.marks['2'], LESSON_CHECKS['2']?.slice(0, 1));
@@ -175,7 +197,6 @@ await test('importing adds marks, keeps the largest time and the later place wit
     result.value.reading,
   );
   assert.equal(older.ok, true);
-  if (!older.ok) return;
   assert.deepEqual(older.value.progress.place, result.value.progress.place);
   assert.equal(older.value.progress.marks['1']?.length, 3);
 });
@@ -188,7 +209,6 @@ await test('a prototype-like key from the file does not pollute lessons or check
     '{"format":"ai-pdlc-learning-progress","version":1,"exportedAt":"2026-12-23T10:30:00.000Z","marks":{"1":["to-string","has-own-property"]},"seconds":{}}',
   );
   assert.equal(polluted.ok, true);
-  if (!polluted.ok) return;
   assert.deepEqual(polluted.value.marks, {});
   assert.equal(polluted.value.skippedNames, 2);
   assert.equal(Object.hasOwn(Object.prototype, 'x'), false);

@@ -156,7 +156,7 @@ await test('the current sign and both arrows follow the path, including branches
           /class="course-route__edge course-route__edge--(?:prev|next)" role="link" aria-disabled="true"/gu,
         ) ?? []
       ).length,
-      previous && next ? 0 : 1,
+      arrows.length === 1 ? 1 : 0,
       id,
     );
   }

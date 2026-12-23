@@ -1,5 +1,5 @@
-import type { GuideId, LearnerGuide } from '../../../../../scripts/learner-guide-types.ts';
-import { nextTargets, previousStep, type PathTarget } from '../../route-strip/path.ts';
+import type { GuideId } from '../../../../../scripts/learner-guide-types.ts';
+import { nextTargets, type PathTarget, previousStep } from '../../route-strip/path.ts';
 import { STEPS, STEPS_INTENT } from '../../route-strip/steps.ts';
 import { guideInfo, routeLabel } from './common.ts';
 import { escapeAttribute } from './html-text.ts';
@@ -22,9 +22,11 @@ const targetLabel = (target: PathTarget): string => {
   );
 };
 
+const optionalMark = (target: PathTarget): string =>
+  target.optional === true ? ' (optional)' : '';
+
 /** Links of the lesson footer after «back to the route»: the previous step and the way on. */
-export const renderFooterLinks = (id: GuideId, stage?: LearnerGuide): string => {
-  void stage; // the route path owns transitions; the renderer still passes its stage
+export const renderFooterLinks = (id: GuideId): string => {
   const steps = stepsOf(id);
   const previous = previousStep(steps, id);
   const previousLink = previous
@@ -33,7 +35,7 @@ export const renderFooterLinks = (id: GuideId, stage?: LearnerGuide): string => 
   const next = nextTargets(steps, id)
     .map(
       (target, index) =>
-        `<a${index === 0 ? ' id="next-stage"' : ''} href="${escapeAttribute(target.href)}">${escapeAttribute(`${targetLabel(target)} →`)}</a>`,
+        `<a${index === 0 ? ' id="next-stage"' : ''} href="${escapeAttribute(target.href)}">${escapeAttribute(`${targetLabel(target)}${optionalMark(target)} →`)}</a>`,
     )
     .join('');
   return previousLink + next;

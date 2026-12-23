@@ -4,22 +4,24 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
-import {
-  allMarked,
-  renderFinale,
-} from '../../../docs/pages/sdlc-development/route-strip/finale.ts';
+import { renderFinale } from '../../../docs/pages/sdlc-development/route-strip/finale.ts';
 import { buildRoute, routeLabel } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
+import {
+  allRequiredMarked,
+  nextTargets,
+  targetLabel,
+} from '../../../docs/pages/sdlc-development/route-strip/path.ts';
 
 const steps = buildRoute(courseNames, {});
 const main = steps.filter((step) => step.required).map((step) => step.id);
 const intentSteps = buildRoute(courseNames, {}, 'intent');
 
 await test('the route counts as fully marked with every required step, without preparation and without a branch', () => {
-  assert.equal(allMarked(steps, new Set(main)), true);
-  assert.equal(allMarked(steps, new Set([...main, '4-new'])), true);
-  assert.equal(allMarked(steps, new Set(['4-new', '4-legacy'])), false);
-  assert.equal(allMarked(steps, new Set(main.filter((id) => id !== '2'))), false);
-  assert.equal(allMarked(steps, new Set(main.filter((id) => id !== 'observation'))), false);
+  assert.equal(allRequiredMarked(steps, new Set(main)), true);
+  assert.equal(allRequiredMarked(steps, new Set([...main, '4-new'])), true);
+  assert.equal(allRequiredMarked(steps, new Set(['4-new', '4-legacy'])), false);
+  assert.equal(allRequiredMarked(steps, new Set(main.filter((id) => id !== '2'))), false);
+  assert.equal(allRequiredMarked(steps, new Set(main.filter((id) => id !== 'observation'))), false);
 });
 
 await test('the finale lists every number, the film minutes and a link back to the map', () => {
@@ -28,8 +30,8 @@ await test('the finale lists every number, the film minutes and a link back to t
   // Nothing marked yet: the card names the route, it does not claim it is passed.
   assert.match(html, />Маршрут курса</u);
   assert.doesNotMatch(html, /Маршрут пройден/u);
-  assert.match(html, /ветви без одобрения/u);
-  assert.match(html, /7 шагов и подготовка/u);
+  assert.match(html, /7 шагов и подготовка: ≈ 54 мин роликов от замысла до кода\./u);
+  assert.doesNotMatch(html, /Линия маршрута|ветви без одобрения/u);
   const labels = [...html.matchAll(/<li class="[^"]*" title="[^"]*">([^<]+)<\/li>/gu)].map(
     (match) => match[1],
   );
@@ -93,7 +95,7 @@ await test('the finale says every step is marked only when it is', () => {
 await test('the finale plays the success click only when asked, after the last lesson is marked', () => {
   assert.doesNotMatch(renderFinale(steps, new Set(), 3192), /is-celebrating/u);
   assert.match(
-    renderFinale(steps, new Set(['observation']), 3192, true),
+    renderFinale(steps, new Set(['observation']), { totalSeconds: 3192, celebrate: true }),
     /<section class="card card--wide route-finale is-celebrating"/u,
   );
 });
@@ -101,9 +103,11 @@ await test('the finale plays the success click only when asked, after the last l
 await test('the intent finale offers both ways on and the check that this is Intent 1', () => {
   const html = renderFinale(intentSteps, new Set(), 1200);
   assert.match(html, />Маршрут курса</u);
+  assert.match(html, /4 шагов и подготовка: ≈ 20 мин роликов от проблемы до принятого замысла\./u);
+  assert.doesNotMatch(html, /от замысла до кода|Линия маршрута|ветви/u);
   assert.match(html, /href="p1-zachem\.html">Подготовка к анализу<\/a>/u);
   assert.match(html, /href="s1-git\.html">У меня есть замысел 1 — перейти к шагу 1<\/a>/u);
-  assert.match(html, /Проверьте, тот ли это замысел:/u);
+  assert.match(html, /Проверьте, тот ли это замысел 1:/u);
   assert.match(
     html,
     /href="examples\/credit-calculator-intents\/intents\/clear-calculation-result\.html"/u,
@@ -117,4 +121,21 @@ await test('the intent finale offers both ways on and the check that this is Int
   );
   assert.match(complete, />Маршрут пройден</u);
   assert.doesNotMatch(complete, /Осталось пройти:/u);
+});
+
+await test('the finale ending links have the same addresses and labels as the route path', () => {
+  for (const [pathSteps, stageId] of [
+    [steps, 'observation'],
+    [intentSteps, 'i4'],
+  ] as const) {
+    const html = renderFinale(pathSteps, new Set(), { totalSeconds: 1200, stageId });
+    const links = [
+      ...html.matchAll(/<a class="route-finale__map" href="([^"]+)">([^<]+)<\/a>/gu),
+    ].map(([, href, label]) => [href, label]);
+    assert.deepEqual(
+      links,
+      nextTargets(pathSteps, stageId).map((target) => [target.href, targetLabel(target, false)]),
+      stageId,
+    );
+  }
 });

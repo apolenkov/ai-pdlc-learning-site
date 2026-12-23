@@ -203,7 +203,7 @@ await test('the stage with branches offers every branch forward, in the strip an
   );
   for (const branch of names.branches) {
     const href = pageOf(names, branch.id);
-    const label = `${labelOf(branch.id)} →`;
+    const label = `${labelOf(branch.id)} (по желанию) →`;
     assert.ok(
       strip.includes(`class="course-route__dot" href="${href}"`),
       'the strip links every branch',

@@ -39,7 +39,7 @@ await test('the observation lesson is the last unnumbered route step in Testing 
   assert.equal(courseNames.route.find((step) => step.id === OBSERVATION)?.group, 'check');
   assert.equal(courseNames.route.find((step) => step.id === OBSERVATION)?.code, 'Н1');
   assert.equal(courseNames.groups.check, 'Проверка и выпуск');
-  assert.equal(courseNames.guides[OBSERVATION]?.file, 'o1-observation.html');
+  assert.equal(courseNames.guides[OBSERVATION].file, 'o1-observation.html');
   assert.equal(nextStep(STEPS, OBSERVATION), undefined);
   const observation = lessonTest.lessonSteps.find((step) => step.id === OBSERVATION);
   assert.ok(observation);

@@ -10,7 +10,7 @@ export const steps: LearnerStep[] = [
       'For the next request, such as Intent 2 on the amount limit from the bank\'s system, create a new change on top of the main spec, as on <a href="s4-product.html">step 5 “Product context”</a>. The main spec is never edited by hand.',
       'The organizer set up the metarepository for course step 5 differently: it has a single specification folder <code>openspec/specs/credit-calculator/</code>. The team chooses the split; that is fine.',
     ],
-    links: [['Continue to step 5 “Product context”', 's4-product.html']],
+    links: [],
     result:
       'You know how to move from the accepted current state to a new change: Intent → draft → independent review → human approval.',
     trouble:

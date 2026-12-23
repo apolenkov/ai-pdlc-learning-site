@@ -17,7 +17,6 @@
   "A model review does not count as human approval. The model does not give approval. After acceptance, hand baseline-current-state over to the developer or organizer: they archive it at the development stage right after acceptance; this is not a course step.": "הבדיקה על ידי המודל אינה מהווה אישור של האדם. המודל אינו מעניק אישור. לאחר קבלת האישור, יש להעביר את baseline-current-state למפתח או למארגן: הם מעבירים אותו לארכיון בשלב הפיתוח מיד לאחר הקבלה; זה אינו שלב בקורס.",
   "Verify the observations yourself on": "בדקו בעצמכם על",
   "Check that the only files created are": "ודאו שנוצרו רק קבצים.",
-  "Continue to step 5 “Product context”": "להמשיך בשלב 5 \"הקונטקסט של המוצר\"",
   "Path from three sources to the main specification, scrollable in a narrow window": "המסלול משלוש מקורות להמפרט הראשי, עם התאמה בזמן צרה",
   "Resolve the six discrepancies and check the scenarios": "בחנו את השישה סתירות ובדקו את התרחישים",
   "Section 2: for customers of the bank's website": "סעיף 2: עבור לקוחות של הבנק",

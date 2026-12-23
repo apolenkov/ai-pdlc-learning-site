@@ -117,20 +117,24 @@ await test('required lessons come from the route itself and list the optional on
   assert.ok(steps.filter((step) => step.branchOf).every((step) => !step.required));
 });
 
+const assertCleanStep = (view: typeof STEPS, step: (typeof STEPS)[number]): void => {
+  const state = routeState(view, step.id, new Set());
+  for (const entry of view)
+    assert.equal(
+      state.states[entry.id],
+      entry.id === step.id ? 'current' : 'ahead',
+      `${step.id}: ${entry.id}`,
+    );
+  assert.equal(state.passedSeconds, 0, step.id);
+};
+
 await test('a clean browser has no passed lesson on any of the twenty lessons, even on step 7', () => {
   const views = [STEPS, STEPS_INTENT];
   const seen = new Set<string>();
   for (const view of views)
     for (const step of view) {
       seen.add(step.id);
-      const state = routeState(view, step.id, new Set());
-      for (const entry of view)
-        assert.equal(
-          state.states[entry.id],
-          entry.id === step.id ? 'current' : 'ahead',
-          `${step.id}: ${entry.id}`,
-        );
-      assert.equal(state.passedSeconds, 0, step.id);
+      assertCleanStep(view, step);
     }
   assert.equal(seen.size, 20);
 });

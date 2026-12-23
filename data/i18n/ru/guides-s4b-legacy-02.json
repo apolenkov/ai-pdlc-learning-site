@@ -27,7 +27,6 @@
   ". The main spec is never edited by hand.": ". Главную спецификацию руками не правят.",
   "The organizer set up the metarepository for course step 5 differently: it has a single specification folder": "Метарепозиторий шага 5 курса организатор устроил иначе — там одна папка спецификации",
   ". The team chooses the split; that is fine.": ". Разбиение выбирает команда, это нормально.",
-  "Continue to step 5 “Product context”": "Продолжить на шаге 5 «Контекст продукта»",
   "You know how to move from the accepted current state to a new change: Intent → draft → independent review → human approval.": "Вы знаете, как перейти от принятого текущего состояния к новому изменению: замысел → черновик → независимая проверка → одобрение людей.",
   "If the baseline is not archived yet, wait for the handoff from the developer or organizer. Do not create the main spec by hand, and do not mix reconstructing the current state with a new enhancement.": "Если baseline ещё не архивирован, дождитесь передачи от разработчика или организатора. Не создавайте главную спецификацию вручную и не смешивайте восстановление текущего состояния с новой доработкой.",
   "Product context": "Контекст продукта",

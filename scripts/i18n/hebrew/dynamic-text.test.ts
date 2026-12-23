@@ -36,6 +36,10 @@ await test('labels put together in the browser have a Hebrew text', () => {
     'Step — you are here': 'Step — אתם כאן',
     'Step — self-check complete': 'Step — הבדיקה העצמית הושלמה',
     '1 of 5': '1 מתוך 5',
+    '7 steps and preparation: ≈ 54 min of video from intent to code.':
+      '7 שלבים והכנה: כ־54 דקות של סרטונים, מהכוונה ועד הקוד.',
+    '4 steps and preparation: ≈ 19 min of video from problem to an accepted intent.':
+      '4 שלבים והכנה: כ־19 דקות של סרטונים, מהבעיה ועד כוונה מאושרת.',
   };
   const lookup = (phrase: string): string | undefined =>
     phrase === 'Change plan' ? phrase : undefined;

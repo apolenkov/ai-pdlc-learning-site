@@ -282,6 +282,44 @@ interface FakeElement {
   cloneNode: () => { textContent: string; querySelectorAll: () => never[] };
 }
 
+const makeFakeElement = (
+  attributes: WeakMap<object, Map<string, string>>,
+  fakeElements: WeakSet<object>,
+): FakeElement => {
+  const attrs = new Map<string, string>();
+  const clicks: ((event: Event) => void)[] = [];
+  const element: FakeElement = {
+    className: '',
+    hidden: false,
+    type: '',
+    textContent: '',
+    dataset: {},
+    classList: { add: () => undefined, remove: () => undefined, toggle: () => undefined },
+    setAttribute: (name: string, value: unknown) => attrs.set(name, String(value)),
+    getAttribute: (name: string) => attrs.get(name) ?? null,
+    addEventListener: (type, listener) => {
+      if (type === 'click') clicks.push(listener);
+    },
+    prepend: () => undefined,
+    after: () => undefined,
+    querySelector: () => null,
+    click: () => {
+      for (const listener of clicks) listener(new Event('click'));
+    },
+    cloneNode: () => {
+      const copy = {
+        textContent: element.textContent,
+        querySelectorAll: () => [] as never[],
+      };
+      fakeElements.add(copy);
+      return copy;
+    },
+  };
+  fakeElements.add(element);
+  attributes.set(element, attrs);
+  return element;
+};
+
 const selfCheckFixture = (t: TestContext, store: StorageArea | null, stage = '0') => {
   const events = new EventTarget();
   const replace = (name: string, descriptor: PropertyDescriptor): void => {
@@ -297,35 +335,13 @@ const selfCheckFixture = (t: TestContext, store: StorageArea | null, stage = '0'
   replace('addEventListener', { value: events.addEventListener.bind(events) });
   replace('dispatchEvent', { value: events.dispatchEvent.bind(events) });
   const attributes = new WeakMap<object, Map<string, string>>();
-  const makeElement = (): FakeElement => {
-    const attrs = new Map<string, string>();
-    const clicks: ((event: Event) => void)[] = [];
-    const element: FakeElement = {
-      className: '',
-      hidden: false,
-      type: '',
-      textContent: '',
-      dataset: {},
-      classList: { add: () => undefined, remove: () => undefined, toggle: () => undefined },
-      setAttribute: (name: string, value: unknown) => attrs.set(name, String(value)),
-      getAttribute: (name: string) => attrs.get(name) ?? null,
-      addEventListener: (type, listener) => {
-        if (type === 'click') clicks.push(listener);
-      },
-      prepend: () => undefined,
-      after: () => undefined,
-      querySelector: () => null,
-      click: () => {
-        for (const listener of clicks) listener(new Event('click'));
-      },
-      cloneNode: () => ({
-        textContent: element.textContent,
-        querySelectorAll: () => [] as never[],
-      }),
-    };
-    attributes.set(element, attrs);
-    return element;
+  const fakeElements = new WeakSet<object>();
+  const ElementStub = {
+    [Symbol.hasInstance]: (value: unknown): boolean =>
+      typeof value === 'object' && value !== null && fakeElements.has(value),
   };
+  replace('Element', { value: ElementStub });
+  const makeElement = (): FakeElement => makeFakeElement(attributes, fakeElements);
   const buttons: FakeElement[] = [];
   const paragraphs: FakeElement[] = [];
   const finales: string[] = [];
@@ -339,6 +355,7 @@ const selfCheckFixture = (t: TestContext, store: StorageArea | null, stage = '0'
   const section = {
     classList: { add: () => undefined, remove: () => undefined },
     offsetWidth: 0,
+    getBoundingClientRect: () => ({ width: 0 }),
     querySelectorAll: (selector: string) => (selector === 'ul.check > li' ? items : []),
     querySelector: (selector: string) =>
       selector === 'ul.check'
@@ -355,6 +372,7 @@ const selfCheckFixture = (t: TestContext, store: StorageArea | null, stage = '0'
     body: { dataset: {} },
     defaultView: events,
     addEventListener: () => undefined,
+    getSelection: () => null,
     querySelector: () => null,
     querySelectorAll: () => [reset],
     getElementById: (id: string) =>

@@ -12,7 +12,8 @@ import { withoutTags } from '../lib/html-text.ts';
 import { escapeHtml, renderSiteNavigation } from '../site/navigation/site-navigation-contract.ts';
 
 const route = buildRoute(courseNames, {});
-const current = route.find((step) => step.id === 'metarepo')!;
+const current = route.find((step) => step.id === 'metarepo');
+if (!current) throw new Error('The metarepository step is missing from the route');
 const guide = courseNames.guides.metarepo;
 const title = routeLabel({ ...current, title: guide.title });
 const adjacent = (step: ReturnType<typeof previousStep>, offset: number, rel: string): string => {
@@ -107,7 +108,7 @@ export const renderMetarepositoryGuide = (markdown: string): string => {
   const firstSection = accessibleContent.indexOf('<h2');
   const intro = accessibleContent.slice(0, firstSection).replace(h1, '');
   const summary = intro.match(/<p>[\s\S]*?<\/p>/u)?.[0] ?? '';
-  const start = headings.find(({ id }) => id === 'find-product') ?? headings[0]!;
+  const start = headings.find(({ id }) => id === 'find-product') ?? { id: '', html: '' };
   const navigation = renderSiteNavigation({ section: 'analysis' });
   return `<!doctype html>
 <!-- Generated from metarepository.md by scripts/guides/build-metarepository-guide.ts. -->

@@ -40,7 +40,7 @@ await test('the architecture lesson is one unnumbered route step between require
     ],
     'the two step 6 branches keep their numbers',
   );
-  assert.equal(courseNames.guides[ARCHITECTURE]?.file, 'a1-architecture.html');
+  assert.equal(courseNames.guides[ARCHITECTURE].file, 'a1-architecture.html');
   assert.equal(nextStep(STEPS, ARCHITECTURE)?.id, 'delivery');
   assert.equal(nextStep(STEPS, '4-legacy')?.id, ARCHITECTURE);
   assert.equal(nextStep(STEPS, '4-new')?.id, ARCHITECTURE);

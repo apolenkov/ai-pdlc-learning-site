@@ -65,10 +65,15 @@ const PATTERNS: readonly Pattern[] = [
     hebrew: ([label = ''], lookup) => `${lookup(label) ?? label}: הושלם — הנקודה במסלול סומנה`,
   },
   {
-    source:
-      /^(\d+) steps and preparation: ≈ (\d+) min of video from intent to code\. The route line at the top counts only your path: branches without approval are not part of its minutes\.$/u,
+    source: /^(\d+) steps and preparation: ≈ (\d+) min of video from intent to code\.$/u,
     hebrew: ([steps = '', count = '']) =>
-      `${steps} שלבים והכנה: כ־${count} דקות של סרטונים, מהכוונה ועד הקוד. קו המסלול למעלה סופר רק את הדרך שלכם: ענפים שלא אושרו אינם נכללים בדקות.`,
+      `${steps} שלבים והכנה: כ־${count} דקות של סרטונים, מהכוונה ועד הקוד.`,
+  },
+  {
+    source:
+      /^(\d+) steps and preparation: ≈ (\d+) min of video from problem to an accepted intent\.$/u,
+    hebrew: ([steps = '', count = '']) =>
+      `${steps} שלבים והכנה: כ־${count} דקות של סרטונים, מהבעיה ועד כוונה מאושרת.`,
   },
   {
     source: /^the full route ≈ (\d+) min videos$/u,

@@ -607,14 +607,6 @@
       "count": 1
     }
   },
-  "docs/pages/sdlc-development/guides/renderer/navigation.ts": {
-    "@typescript-eslint/no-meaningless-void-operator": {
-      "count": 1
-    },
-    "simple-import-sort/imports": {
-      "count": 1
-    }
-  },
   "docs/pages/sdlc-development/guides/renderer/preparation.ts": {
     "max-params": {
       "count": 1
@@ -715,14 +707,6 @@
       "count": 2
     }
   },
-  "docs/pages/sdlc-development/route-strip/finale.ts": {
-    "@typescript-eslint/prefer-nullish-coalescing": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 2
-    }
-  },
   "docs/pages/sdlc-development/route-strip/map-marks.ts": {
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 2
@@ -748,11 +732,6 @@
       "count": 1
     }
   },
-  "docs/pages/sdlc-development/route-strip/path.ts": {
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
   "docs/pages/sdlc-development/route-strip/preview.ts": {
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 3
@@ -761,20 +740,6 @@
       "count": 1
     },
     "max-lines-per-function": {
-      "count": 3
-    }
-  },
-  "docs/pages/sdlc-development/route-strip/progress-file.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 8
-    },
-    "max-depth": {
-      "count": 2
-    },
-    "no-continue": {
-      "count": 3
-    },
-    "sonarjs/cognitive-complexity": {
       "count": 3
     }
   },
@@ -832,23 +797,6 @@
     },
     "sonarjs/cognitive-complexity": {
       "count": 2
-    }
-  },
-  "docs/pages/sdlc-development/route-strip/selfcheck.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unused-expressions": {
-      "count": 1
-    },
-    "@typescript-eslint/prefer-nullish-coalescing": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "no-param-reassign": {
-      "count": 1
     }
   },
   "docs/pages/sdlc-development/route-strip/storage-notice.ts": {
@@ -1150,9 +1098,6 @@
     }
   },
   "scripts/guides/build-metarepository-guide.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    },
     "@typescript-eslint/prefer-regexp-exec": {
       "count": 1
     },
@@ -2761,9 +2706,6 @@
     "@typescript-eslint/no-non-null-assertion": {
       "count": 42
     },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    },
     "@typescript-eslint/prefer-regexp-exec": {
       "count": 4
     },
@@ -2816,9 +2758,6 @@
   "scripts/lessons/lesson-observation.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 12
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
     },
     "@typescript-eslint/prefer-regexp-exec": {
       "count": 1
@@ -2902,9 +2841,6 @@
     "@typescript-eslint/no-non-null-assertion": {
       "count": 27
     },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    },
     "@typescript-eslint/prefer-regexp-exec": {
       "count": 1
     },
@@ -2978,9 +2914,6 @@
   "scripts/lessons/lesson-testing.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 10
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
     },
     "@typescript-eslint/prefer-includes": {
       "count": 1
@@ -3665,11 +3598,6 @@
       "count": 1
     }
   },
-  "scripts/site/navigation/progress-file.test.ts": {
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 4
-    }
-  },
   "scripts/site/navigation/progress-legacy.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 11
@@ -3704,23 +3632,9 @@
       "count": 1
     }
   },
-  "scripts/site/navigation/route-path.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    },
-    "no-continue": {
-      "count": 1
-    }
-  },
   "scripts/site/navigation/route-strip-model.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 7
-    },
-    "max-depth": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
     }
   },
   "scripts/site/navigation/route-strip-progress.test.ts": {
@@ -3737,11 +3651,6 @@
   "scripts/site/navigation/route-strip-reading-time.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 8
-    }
-  },
-  "scripts/site/navigation/route-strip-render.test.ts": {
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
     }
   },
   "scripts/site/navigation/route-strip-selfcheck.test.ts": {
@@ -4778,20 +4687,6 @@
   },
   "scripts/video/player/guide-video-foundation.test.ts": {
     "simple-import-sort/imports": {
-      "count": 1
-    }
-  },
-  "scripts/video/player/guide-video-overlay.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 3
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 3
-    },
-    "no-nested-ternary": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
       "count": 1
     }
   },

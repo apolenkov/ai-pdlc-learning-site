@@ -12,6 +12,7 @@ import { bundleTestScript } from '../../lib/browser-test-support.ts';
 import { buildLearningSite } from '../../site/build/build-learning-pages.ts';
 import { escapeHtml } from '../../site/navigation/site-navigation-contract.ts';
 import { addGuideVideo, GUIDE_VIDEO_DIR, GUIDE_VIDEOS, sha256 } from './guide-video.ts';
+import type { VideoSpec } from './guide-video-spec.ts';
 import { fixture, mp4 } from './guide-video-test-support.ts';
 
 const nextPages: Record<string, string[]> = {
@@ -38,75 +39,101 @@ const nextPages: Record<string, string[]> = {
   'intent.html': ['i1-effect.html'],
 };
 
+const pageName = (spec: VideoSpec): string => spec.page.split('/').at(-1) ?? spec.page;
+
+const prepareVideo = async (spec: VideoSpec, root: string): Promise<void> => {
+  const file = `${spec.extra?.id ?? pageName(spec)}.mp4`;
+  await mkdir(dirname(join(root, spec.manifest)), { recursive: true });
+  for (const path of [spec.vtt, spec.chapters]) await cp(path, join(root, path));
+  await writeFile(join(root, GUIDE_VIDEO_DIR, file), mp4);
+  await writeFile(
+    join(root, spec.manifest),
+    JSON.stringify({ file, sha256: sha256(mp4), size: mp4.length, url: 'https://example.test' }),
+  );
+};
+
+const overlayLabelOf = (spec: VideoSpec): string => {
+  if (spec.extra?.id === 'dark')
+    return 'Дополнение к подготовке · SDD и OpenSpec · Перспектива: фабрика';
+  const step = route.find((entry) => spec.page === `guides/${entry.href}`);
+  return step ? routeLabel(step) : 'Видео: карта курса';
+};
+
+const customLinkLabel = (spec: VideoSpec, href: string): string | undefined => {
+  if (spec.page === 'guides/i4-accept.html') {
+    const labels: Readonly<Record<string, string>> = {
+      'p1-zachem.html': 'Подготовка к анализу',
+      's1-git.html': 'У меня есть замысел 1 — перейти к шагу 1',
+    };
+    return labels[href];
+  }
+  return href === 'index.html#course-map' ? 'Карта курса' : undefined;
+};
+
+const optionalLink = (spec: VideoSpec, href: string): boolean =>
+  spec.page === 'guides/s4-product.html' && (href === 's4a-new.html' || href === 's4b-legacy.html');
+
+const expectedLinkLabel = (spec: VideoSpec, href: string): string => {
+  const custom = customLinkLabel(spec, href);
+  if (custom !== undefined) return custom;
+  const next = route.find((entry) => entry.href === href);
+  const label = next ? escapeHtml(routeLabel(next).replace(/^Шаг/u, 'шаг')) : 'К карте курса';
+  return optionalLink(spec, href) ? `${label} (по желанию)` : label;
+};
+
+const innerText = (html: string): string => html.replace(/<[^>]+>/gu, '');
+
+const assertOverlayLinks = async (spec: VideoSpec, out: string, overlay: string): Promise<void> => {
+  const links = [...overlay.matchAll(/<a href="([^"]+)">([\s\S]*?)<\/a>/gu)];
+  assert.deepEqual(
+    links.map((link) => link[1]),
+    nextPages[spec.page.slice('guides/'.length)],
+  );
+  if (spec.page === 'guides/s4-product.html')
+    assert.equal(overlay.match(/\(по желанию\)/gu)?.length, 2);
+  for (const [, href = '', inner = ''] of links) {
+    const path = href.split('#')[0] ?? '';
+    assert.ok((await stat(join(out, 'guides', path))).isFile(), `${href} exists`);
+    assert.equal(innerText(inner), expectedLinkLabel(spec, href), `${spec.page}: ${href}`);
+  }
+  const courseEnd = spec.page === 'guides/o1-observation.html';
+  assert.ok(overlay.includes(courseEnd ? 'Конец курса' : 'Дальше — '), spec.page);
+  if (links.length >= 2) assert.ok(overlay.includes(' или '), spec.page);
+};
+
+const assertOverlayShape = (spec: VideoSpec, html: string, overlay: string): void => {
+  if (spec.playerTitle)
+    assert.ok(
+      html.includes(`data-player-title="${spec.playerTitle}"`),
+      `${spec.manifest}: the slot player carries its own heading`,
+    );
+  const label = escapeHtml(overlayLabelOf(spec));
+  const found = /class="lesson-video__corner"[^>]*>([^<]*)<\/div>/u.exec(overlay)?.[1];
+  assert.equal(found, label, `${spec.manifest}: corner must match the menu`);
+  assert.doesNotMatch(overlay, /lesson-video__intro/u);
+  assert.match(overlay, /class="lesson-video__corner" aria-hidden="true" hidden/u);
+  assert.match(overlay, /class="lesson-video__ending" hidden>/u);
+};
+
+const assertBuiltOverlay = async (spec: VideoSpec, out: string): Promise<void> => {
+  const html = await readFile(join(out, spec.page), 'utf8');
+  const id = `guide-video-overlay${spec.extra ? `-${spec.extra.id}` : ''}`;
+  const overlay = new RegExp(`<template id="${id}">([\\s\\S]*?)</template>`, 'u').exec(html)?.[1];
+  assert.ok(overlay, `${spec.manifest}: overlay is delivered on the built page`);
+  assertOverlayShape(spec, html, overlay);
+  await assertOverlayLinks(spec, out, overlay);
+};
+
 await test('all 17 built players use the menu label and link the next route, including branches and extras', async (t) => {
   const { root, out } = await fixture(true);
   t.after(() => rm(root, { recursive: true, force: true }));
   await buildLearningSite(out);
   assert.equal(GUIDE_VIDEOS.length, 17);
   for (const spec of GUIDE_VIDEOS) {
-    const file = `${spec.extra?.id ?? spec.page.split('/').at(-1)}.mp4`;
-    await mkdir(dirname(join(root, spec.manifest)), { recursive: true });
-    for (const path of [spec.vtt, spec.chapters]) await cp(path, join(root, path));
-    await writeFile(join(root, GUIDE_VIDEO_DIR, file), mp4);
-    await writeFile(
-      join(root, spec.manifest),
-      JSON.stringify({ file, sha256: sha256(mp4), size: mp4.length, url: 'https://example.test' }),
-    );
+    await prepareVideo(spec, root);
     assert.equal(await addGuideVideo(out, root, spec), true);
   }
-  for (const spec of GUIDE_VIDEOS) {
-    const html = await readFile(join(out, spec.page), 'utf8');
-    const id = `guide-video-overlay${spec.extra ? `-${spec.extra.id}` : ''}`;
-    const overlay = new RegExp(`<template id="${id}">([^]*?)</template>`, 'u').exec(html)?.[1];
-    assert.ok(overlay, `${spec.manifest}: overlay is delivered on the built page`);
-    if (spec.playerTitle)
-      assert.ok(
-        html.includes(`data-player-title="${spec.playerTitle}"`),
-        `${spec.manifest}: the slot player carries its own heading`,
-      );
-    const step = route.find((entry) => spec.page === `guides/${entry.href}`);
-    const label = escapeHtml(
-      spec.extra?.id === 'dark'
-        ? 'Дополнение к подготовке · SDD и OpenSpec · Перспектива: фабрика'
-        : step
-          ? routeLabel(step)
-          : 'Видео: карта курса',
-    );
-    for (const name of ['corner']) {
-      assert.equal(
-        new RegExp(`class="lesson-video__${name}"[^>]*>([^<]*)</div>`, 'u').exec(overlay)?.[1],
-        label,
-        `${spec.manifest}: ${name} must match the menu`,
-      );
-    }
-    assert.doesNotMatch(overlay, /lesson-video__intro/u);
-    assert.match(overlay, /class="lesson-video__corner" aria-hidden="true" hidden/u);
-    assert.match(overlay, /class="lesson-video__ending" hidden>/u);
-    const links = [...overlay.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/gu)];
-    assert.deepEqual(
-      links.map((link) => link[1]),
-      nextPages[spec.page.slice('guides/'.length)],
-    );
-    const customLabels: Readonly<Record<string, string>> =
-      spec.page === 'guides/i4-accept.html'
-        ? {
-            'p1-zachem.html': 'Подготовка к анализу',
-            's1-git.html': 'У меня есть замысел 1 — перейти к шагу 1',
-          }
-        : { 'index.html#course-map': 'Карта курса' };
-    for (const [, href, text] of links) {
-      assert.ok((await stat(join(out, 'guides', href!.split('#')[0]!))).isFile(), `${href} exists`);
-      const next = route.find((entry) => entry.href === href);
-      const expected =
-        customLabels[href!] ??
-        (next ? escapeHtml(routeLabel(next).replace(/^Шаг/u, 'шаг')) : 'К карте курса');
-      assert.equal(text, expected, `${spec.page}: ${href}`);
-    }
-    // The observation lesson ends with a map link and i4 offers both ways on; all other lessons show the next route.
-    const courseEnd = spec.page === 'guides/o1-observation.html';
-    assert.ok(overlay.includes(courseEnd ? 'Конец курса' : 'Дальше — '), spec.page);
-    if (links.length >= 2) assert.ok(overlay.includes(' или '), spec.page);
-  }
+  for (const spec of GUIDE_VIDEOS) await assertBuiltOverlay(spec, out);
 });
 
 const overlayPlayer = async () => {
