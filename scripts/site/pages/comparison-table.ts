@@ -41,6 +41,6 @@ export function renderComparisonTable(html: string): string {
       throw new Error('Unexpected content between comparison rows');
     return `<tr${id ? ' ' + id : ''}><th scope="row">${topic}</th><td>${left}</td><td>${right}</td></tr>`;
   });
-  const table = `<div class="comparison-scroll" role="region" aria-labelledby="comparison-title" tabindex="0"><table aria-labelledby="comparison-title"><thead><tr>${headings.join('')}</tr></thead><tbody>${body.join('\n')}</tbody></table></div>`;
+  const table = `<div class="comparison-scroll" role="group" aria-labelledby="comparison-title" tabindex="0"><table aria-labelledby="comparison-title"><thead><tr>${headings.join('')}</tr></thead><tbody>${body.join('\n')}</tbody></table></div>`;
   return html.slice(0, first.start) + table + html.slice(last.end);
 }

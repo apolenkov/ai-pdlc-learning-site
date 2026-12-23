@@ -37,7 +37,8 @@ await test('the HTML of a lesson holds its header, every step and the whole self
   for (const { path, html, guide } of lessons) {
     assert.ok(text(between(html, '<p class="hero-summary">', '</p>')), `${path}: summary`);
     assert.ok(
-      text(between(html, '<aside class="proof">', '</aside>')).length > 30,
+      text(between(html, '<aside class="proof" aria-labelledby="proof-title">', '</aside>'))
+        .length > 30,
       `${path}: result`,
     );
     assert.match(html, /<a class="btn btn--primary" href="#work-steps">/u, path);
