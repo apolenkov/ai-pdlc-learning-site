@@ -477,7 +477,9 @@ pre.example-preview {
   -webkit-line-clamp: 10;
   overflow: hidden;
   margin: 0;
-  padding: var(--course-space-3);
+  padding: var(--course-space-3) var(--course-space-3) 0;
+  /* Text is clipped above the border, so the eleventh line never shows through the bottom gap. */
+  border-block-end: var(--course-space-3) solid transparent;
   border-radius: var(--course-radius-sm);
   background: var(--paper);
   color: var(--ink);
