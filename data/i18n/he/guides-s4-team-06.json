@@ -6,5 +6,18 @@
   "GitLab documentation": "תיעוד GitLab",
   "OpenSpec documentation": "תיעוד OpenSpec",
   "Metarepository": "מאגר־על",
-  "Start with step 4": "התחילו משלב 4"
+  "Start with step 4": "התחילו משלב 4",
+  "Your explanation names the trouble and the change: requirements retold from documents and emails lose versions, while in the meta-repository each requirement is one file with history and an approval of a specific version.": "בהסבר שלכם מופיעות הבעיה והשינוי: דרישות שמספרים מחדש מתוך מסמכים ומיילים מאבדות גרסאות, ובמאגר־העל כל דרישה היא קובץ אחד עם היסטוריה ואישור של גרסה מסוימת.",
+  "Without this reason, collecting the product context looks like extra paperwork.": "בלי הסיבה הזאת, איסוף הקשר המוצר נראה כמו ניירת מיותרת.",
+  "Open the “Problem → goal” diagram and say the difference between its two halves in one sentence.": "פתחו את התרשים \"בעיה ← מטרה\" ואמרו במשפט אחד מה ההבדל בין שני חצאיו.",
+  "The product owner approves the requirements, the analyst comments on meaning and completeness, the tech lead on feasibility. The architect joins on triggers or in a dispute, the developer reviews code in the workshop, the model gives no approval.": "בעל המוצר מאשר את הדרישות, האנליסט מעיר על משמעות ושלמות, והמוביל הטכני על ישימות. הארכיטקט מצטרף לפי טריגרים או במחלוקת, המפתח סוקר קוד בסדנה, והמודל אינו נותן אישור.",
+  "Approving the requirements and accepting the code are separate decisions of different people.": "אישור הדרישות וקבלת הקוד הן החלטות נפרדות של אנשים שונים.",
+  "Open the “Roles at a glance” table and read its “In review” column role by role.": "פתחו את הטבלה \"התפקידים בקצרה\" וקראו את העמודה \"בסקירה\" תפקיד אחר תפקיד.",
+  "One service: code and requirements live in one repository. Product: product-meta keeps context and links, product-specs keeps requirements and changes, and each service keeps its code and a pointer to the requirements:": "שירות אחד: הקוד והדרישות נמצאים במאגר אחד. מוצר: product-meta שומר הקשר וקישורים, product-specs שומר דרישות ושינויים, וכל שירות שומר את הקוד שלו ומצביע לדרישות:",
+  "Several services share the requirements, so they cannot sit next to the code of one of them.": "הדרישות משותפות לכמה שירותים, ולכן אינן יכולות לשבת ליד הקוד של אחד מהם.",
+  "For a requirements change, its task statuses, the archive and the code, name the repository each goes to. In the product layout only the code goes to a service.": "לשינוי דרישות, לסטטוסי המשימות שלו, לארכיון ולקוד, אמרו לאיזה מאגר כל אחד הולך. במבנה של מוצר רק הקוד הולך לשירות.",
+  "GitLab CE 15.10 holds the protected main branch, merge by Maintainer only, a successful pipeline and resolved discussions. The approval, the two comments, no approving your own request and a new approval after new commits rest on the agreement and the MR template.": "GitLab CE 15.10 אוכף בעצמו ענף main מוגן, מיזוג רק על ידי Maintainer, pipeline שעבר ודיונים סגורים. האישור, שתי ההערות, האיסור לאשר בקשה של עצמכם ואישור חדש אחרי קומיטים חדשים נשענים על ההסכמה ועל תבנית הבקשה.",
+  "A rule the platform does not enforce holds only while people follow it.": "כלל שהפלטפורמה אינה אוכפת תקף רק כל עוד אנשים מקיימים אותו.",
+  "Compare the two columns of the diagram again. If your GitLab differs, ask the tech lead and count the rule as manual until the platform is shown to enforce it.": "השוו שוב את שתי העמודות בתרשים. אם ה-GitLab שלכם שונה, שאלו את המוביל הטכני והתייחסו לכלל כידני עד שיוכח שהפלטפורמה אוכפת אותו.",
+  "Use the target picture to discuss roles, permissions and MR order with the team before the first change. Next: step 5 “Product context”.": "השתמשו בתמונה הזאת כדי לדון עם הצוות בתפקידים, בהרשאות ובסדר בקשות המיזוג לפני השינוי הראשון. הלאה: שלב 5 \"הקשר המוצר\"."
 }

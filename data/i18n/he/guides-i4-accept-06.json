@@ -13,5 +13,22 @@
   "Save the document from steps 1–3 as a new file intents/clear-result/intent.md with the status “draft”; do not change the earlier CSV intent. Commit only this file and push the branch.": "שמרו את המסמך משלבים 1–3 כקובץ חדש intents/clear-result/intent.md במצב \"טיוטה\"; אל תשנו את מסמך הכוונה הקודם על CSV. בצעו קומיט רק לקובץ הזה ושלחו את הענף.",
   "In VS Code: in the analyst’s working folder, add only intents/clear-result/intent.md to Staged Changes and check the edits. Commit the final text with the message “Prepare the intent for approval” and send it to the same MR branch with Push; a new MR is not needed.": "ב-VS Code: בתיקיית העבודה של האנליסט הוסיפו ל-Staged Changes רק את intents/clear-result/intent.md ובדקו את התיקונים. תעדו את הטקסט הסופי בקומיט \"הכנת הכוונה לאישור\" ושלחו אותו לאותו ענף של ה-MR באמצעות Push; אין צורך ב-MR חדש.",
   "Commit": "Commit",
-  "Start with step 4": "להתחיל בשלב 4"
+  "Start with step 4": "להתחיל בשלב 4",
+  "The command": "הפקודה",
+  "in stage1 mode ends with a line that starts with": "במצב stage1 מסתיימת בשורה שמתחילה ב-",
+  "The linter finds a missing section or field faster than a person.": "הלינטר מוצא סעיף או שדה חסרים מהר יותר מאדם.",
+  "Each line of the output names a section or a field: fix it and run the check again.": "כל שורה בפלט מציינת סעיף או שדה: תקנו והריצו שוב את הבדיקה.",
+  "A reviewer has read the document and found all three: a problem without a solution, boundaries that can be checked, a measurable effect.": "סוקר קרא את המסמך ומצא את שלושת הדברים: בעיה בלי פתרון, גבולות שאפשר לבדוק והשפעה מדידה.",
+  "The linter passes a complete but weak document.": "הלינטר מעביר מסמך שלם אך חלש.",
+  "Send problems of meaning back to the product owner; the author fixes the structure.": "את בעיות המשמעות החזירו לבעל המוצר; את המבנה מתקן הכותב.",
+  "The request has no open threads: each comment of the tech lead and the analyst has a reply.": "בבקשה אין שרשורים פתוחים: לכל הערה של המוביל הטכני והאנליסט יש תשובה.",
+  "An open thread means that the document may still change after approval.": "שרשור פתוח אומר שהמסמך עוד עשוי להשתנות אחרי האישור.",
+  "Reply in the thread and close it. If the meaning changes, the product owner clarifies the text.": "השיבו בשרשור וסגרו אותו. אם המשמעות משתנה, בעל המוצר מבהיר את הטקסט.",
+  "There is one approval, from the product owner.": "יש אישור אחד, של בעל המוצר.",
+  "One Approve of the product owner on the last commit, where the document already says “Status: accepted”.": "Approve אחד של בעל המוצר על הקומיט האחרון, שבו במסמך כבר כתוב „סטטוס: התקבל”.",
+  "An approval covers only the revision it was given to.": "אישור תקף רק לגרסה שעליה ניתן.",
+  "A commit appeared after approval: repeat the checks and ask for approval of the new SHA.": "אחרי האישור נוסף קומיט: חזרו על הבדיקות ובקשו אישור ל-SHA החדש.",
+  "A comment in the approved request names who accepted it, the link to the request, the full SHA, the path to intent.md and the selected change-N.": "בהערה בבקשה שאושרה מצוינים מי קיבל אותה, הקישור לבקשה, ה-SHA המלא, הנתיב ל-intent.md וה-change-N שנבחר.",
+  "Without the revision, analysis may take a later or unapproved text.": "בלי הגרסה, הניתוח עלול לקחת טקסט מאוחר יותר או טקסט שלא אושר.",
+  "Add the full SHA to the comment. Do not change intent.md.": "הוסיפו את ה-SHA המלא להערה. אל תשנו את intent.md."
 }

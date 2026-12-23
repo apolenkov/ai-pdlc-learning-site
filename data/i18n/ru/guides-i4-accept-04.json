@@ -1,0 +1,12 @@
+{
+  "The request has no open threads: each comment of the tech lead and the analyst has a reply.": "В запросе нет открытых веток обсуждения: на каждый комментарий техлида и аналитика есть ответ.",
+  "An open thread means that the document may still change after approval.": "Открытая ветка значит, что документ может измениться после одобрения.",
+  "Reply in the thread and close it. If the meaning changes, the product owner clarifies the text.": "Ответьте в ветке и закройте её. Если меняется смысл, текст уточняет владелец продукта.",
+  "There is one approval, from the product owner.": "Одобрение одно, от владельца продукта.",
+  "One Approve of the product owner on the last commit, where the document already says “Status: accepted”.": "Один Approve владельца продукта на последнем коммите, где в документе уже стоит «Состояние: принят».",
+  "An approval covers only the revision it was given to.": "Одобрение действует только для той ревизии, которой его дали.",
+  "A commit appeared after approval: repeat the checks and ask for approval of the new SHA.": "После одобрения появился коммит: повторите проверки и попросите одобрить новый SHA.",
+  "A comment in the approved request names who accepted it, the link to the request, the full SHA, the path to intent.md and the selected change-N.": "В комментарии одобренного запроса названы принявший, ссылка на запрос, полный SHA, путь к intent.md и выбранный change-N.",
+  "Without the revision, analysis may take a later or unapproved text.": "Без ревизии анализ может взять более поздний или неодобренный текст.",
+  "Add the full SHA to the comment. Do not change intent.md.": "Добавьте полный SHA в комментарий. intent.md не меняйте."
+}

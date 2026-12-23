@@ -18,7 +18,6 @@
   "Option B": "אפשרות ב'",
   "Option B — the issued training kit": "אפשרות ב' — ערכת התרגול שהונפקה",
   "Correct: accept and replace with an expectation for 10,001 ₽.": "נכון: אשרו והחליפו בציפייה עבור 10,001 ₽.",
-  "The planning version and the service version were verified independently and not derived from each other; they may match or differ; all actual active changes and the allowed empty set of main specs have been carried over.": "גרסאות התכנון והשירות נבדקו באופן עצמאי ואינן נגזרות זו מזו; הן יכולות להיות זהות או שונות; כל השינויים הפעילים בפועל וקבוצת המפרטים הראשיים המותרת — אפילו ריקה — הועברו.",
   "Branch ready": "הענף מוכן",
   "Requirements branch": "ענף הדרישות",
   "The branch is created from the issued base in the same requirements folder; it is not a code branch and not permission to implement.": "הענף נוצר מהבסיס שהונפק באותה תיקיית דרישות; זה אינו ענף קוד ואינו אישור למימוש.",

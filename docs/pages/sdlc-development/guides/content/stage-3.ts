@@ -5,6 +5,7 @@ import type { LearnerGuide } from '../../../../../scripts/learner-guide-types.ts
 import { steps as preparationSteps } from './stage-3-preparation.ts';
 import { steps as changeSteps } from './stage-3-change.ts';
 import { steps as reviewSteps } from './stage-3-review.ts';
+import { check } from './stage-3-check.ts';
 
 export const stage: LearnerGuide = {
   corporate:
@@ -24,41 +25,12 @@ export const stage: LearnerGuide = {
   steps: [...preparationSteps, ...changeSteps, ...reviewSteps],
   output:
     "Accepted change add-reset-and-years-term and a personal merge request without code; approval of the latest version follows the acceptance rule. Main route: 7 requirements, 23 scenarios, 12 incomplete tasks, all 8 scenarios from course step 2 transferred. Entry from the training sample: the state of the starter repository's main spec (main) and the actual contents of the change are confirmed.",
-  check: [
-    {
-      id: 'continues-step-two',
-      text: 'The main route of course step 3 continues the accepted personal branch of course step 2 in the same working copy; the entry from the training sample is explicitly separated.',
-    },
-    {
-      id: 'openspec-initialized',
-      text: "OpenSpec is initialized in the existing documents repository; the model's instructions are not presented as its work.",
-    },
-    {
-      id: 'change-counts-traceable',
-      text: "On the end-to-end route, the manual change contains 7 requirements, 23 scenarios and 12 incomplete tasks, and 8/8 scenarios from course step 2 are traceable. If you started from the course sample, the state of the starter repository's main spec (main) and the actual counts of the future change are confirmed, without claiming 8/8.",
-    },
-    {
-      id: 'spec-removed-after-table',
-      text: 'On the end-to-end route, specification.md is deleted only after the traceability table is checked. The course sample does not have this file, and README/AGENTS/messages point to the main state and the active change.',
-    },
-    {
-      id: 'validate-form-review-meaning',
-      text: 'Strict format check <code>openspec validate --strict</code> passed, but people confirmed the meaning and completeness: validate checks only the form.',
-    },
-    {
-      id: 'mr-merged-after-approval',
-      text: 'The merge request was merged into the previous personal branch after the latest version was approved under the acceptance rule.',
-    },
-    {
-      id: 'handoff-without-implementation',
-      text: 'Implementation, archiving, delta transfer and code were not done; the entire actual set of changes is handed over in course step 5.',
-    },
-  ],
+  check,
   learning: [
     'Separate the purposes of the change files.',
     'Transfer the requirements without loss.',
     'Hand over the verified set with open implementation tasks.',
   ],
   application:
-    'You can maintain OpenSpec sets on an ongoing basis without a model: the request, requirements and plan stay linked. Hand the reviewed set to a developer with the implementation tasks open. Step 5 “Product context” covers working with the context of multiple product repositories.',
+    'You can maintain OpenSpec sets on an ongoing basis without a model: the request, requirements and plan stay linked. Hand the reviewed set to a developer with the implementation tasks open. Step 5 “Product context” takes the whole set of changes from this step and works with the context of multiple product repositories.',
 };

@@ -12,12 +12,9 @@
   "Revision history 15.03.2022 and text: 3,000,000 ₽, 16%, 240 months": "היסטוריית שינויים: 15.03.2022 וטקסט: 3,000,000 ₽, 16%, 240 חודשים",
   "Starting state: the base from the organizer, with folders and rules and no requirements or changes. Result": "מצב התחלתי – בסיס מהמארגן, עם תיקיות וכללים וללא דרישות או שינויים. התוצאה",
   "As is now: a generic message and the previous result on screen, plus the note “known defect, fixed by Intent 1”": "מצב נוכחי: הודעה כללית ותוצאה קודמת על המסך, בנוסף סימון \"תקלה ידועה, מתוקנת על ידי כוונה 1\"",
-  "How does the next request become a new change on top of the main specification?": "איך הבקשה הבאה הופכת לשינוי חדש מעל המפרט הראשי?",
-  "Which of the six discrepancies are resolved by observations, a dated decision or the comment rule, and which remain a question for the product owner?": "אילו משש אי-ההתאמות מוכרעות על ידי תצפיות, החלטה מתוארכת או כלל ההערות, ואילו נשארות שאלה לבעל המוצר?",
   "When the main specification appears": "מתי מופיע המפרט הראשי",
   "A comment is not a decision until the agreement makes it into the page text or the product.": "הערה אינה החלטה עד שההסכמה נכנסת לטקסט הדף או למוצר.",
   "Component": "רכיב",
-  "Who checks the scenarios in tasks.md, who independently reviews the draft with a model, and who gives approval and comments? When is an architect needed?": "מי בודק את התרחישים ב-tasks.md, מי סוקר את הטיוטה באופן עצמאי עם מודל, ומי נותן אישור והערות? מתי נדרש ארכיטקט?",
   "The organizer set up the metarepository for course step 5 differently: it has a single specification folder": "המארגן הקים את מאגר־העל לשלב 5 בקורס אחרת: יש בו תיקיית מפרט אחת",
   "Minimum amount": "סכום מינימלי",
   "The minimum is not checked: both 500 ₽ and 5,000,000,000 ₽ are calculated": "המינימום אינו נבדק: גם 500 ₽ וגם 5,000,000,000 ₽ מחושבים",
@@ -45,7 +42,5 @@
   "Have the model draft baseline-current-state": "הנחו את המודל ליצור טיוטה של baseline-current-state",
   "Once baseline is archived, the team will have a main specification. The next improvement is agreed as a separate change on top of this foundation, preserving the history of what changed and why.": "לאחר ש-baseline אורכב, לצוות יהיה מפרט ראשי. השיפור הבא מסוכם כשינוי נפרד מעל הבסיס הזה, תוך שמירה על היסטוריית מה השתנה ולמה.",
   "After acceptance · the developer or organizer archives it": "אחרי הקבלה · המפתח או המארגן מארכבים אותו",
-  "Why is even the first main specification not edited by hand, and which file appears after baseline-current-state is archived?": "מדוע גם המפרט הראשי הראשון אינו נערך ביד, ואיזה קובץ מופיע אחרי ש-baseline-current-state אורכב?",
-  "Why does the known stale-result defect belong in the current state, while its fix goes into a separate change?": "מדוע התקלה הידועה של תוצאה ישנה שייכת למצב הנוכחי, ותיקונה הולך לשינוי נפרד?",
   "Why:": "למה:"
 }

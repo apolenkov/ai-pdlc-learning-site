@@ -83,7 +83,9 @@ export const steps = (items: LearnerStep[], id: GuideId, archiveNote: string) =>
             .join('')}</div>`
         : '';
       const gitNote = item.gitNote ? `<p class="step-git-note">${item.gitNote}</p>` : '';
-      const instructions = `<div class="step-instructions${separateVariants ? ' step-instructions--mode-a' : ''}">${separateVariants ? '<p class="step-variant-tag">Option A</p>' : ''}${actions}${separateVariants ? '' : gitNote}${links}${renderExamples(item)}${id === 'delivery' && index === 6 ? archiveNote.replace(/<(\/?)h3>/gu, '<$1h4>') : ''}</div>`;
+      const lead = item.exampleBeforeTask ? renderExamples([item.example]) : '';
+      const rest = renderExamples([lead ? undefined : item.example, ...(item.examples ?? [])]);
+      const instructions = `<div class="step-instructions${separateVariants ? ' step-instructions--mode-a' : ''}">${separateVariants ? '<p class="step-variant-tag">Option A</p>' : ''}${lead}${actions}${separateVariants ? '' : gitNote}${links}${rest}${id === 'delivery' && index === 6 ? archiveNote.replace(/<(\/?)h3>/gu, '<$1h4>') : ''}</div>`;
       const levels = renderLevels(item, index, id);
       const evidence = renderEvidence(item, index + 1);
       const { trouble, secondary } = renderTrouble(item);

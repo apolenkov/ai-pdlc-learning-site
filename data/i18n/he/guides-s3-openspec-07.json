@@ -28,7 +28,6 @@
   "The calculation stays local.": "החישוב יישאר מקומי.",
   "Implementation has not been done yet.": "היישום טרם הושלם.",
   "Implementation not done.": "המימוש לא בוצע.",
-  "Implementation, archiving, delta transfer and code were not done; the entire actual set of changes is handed over in course step 5.": "מימוש, ארכוב, העברת הדלתא וקוד לא בוצעו; בשלב 5 של הקורס מועבר כל מערך השינויים בפועל.",
   "Actual screenshot after openspec init": "תמונה אמיתית לאחר openspec init",
   "The step 2 result has already been accepted. Check that everything was carried over: the change's spec.md has 7 requirements and 23 scenarios (8 from step 2 plus new ones), and tasks.md has 12 incomplete tasks. To see where each step 2 scenario ended up, see": "התוצאה של שלב 2 כבר התקבלה. בדקו שהעברתם הכול: בקובץ spec.md של השינוי יש 7 דרישות ו־23 תרחישים (8 משלב 2 והיתר חדשים), וב־tasks.md יש 12 משימות שטרם הושלמו. למיפוי התרחישים משלב 2 ראו",
   "Repository and accepted request.": "מאגר ובקשה שהתקבלה.",

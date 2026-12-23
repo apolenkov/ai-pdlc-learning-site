@@ -12,5 +12,20 @@
   "Observable result": "Наблюдаемый результат",
   "Moving between guides": "Переход между инструкциями",
   "← Back to the learning path": "← К учебному маршруту",
-  "Next guide →": "Следующий гайд →"
+  "Next guide →": "Следующий гайд →",
+  "For the calculator: “I clicked ‘Calculate,’ but the old figure is still there”. It shows who runs into it and what gets in the way, with no button or other solution.": "Для калькулятора: «Я нажал «Рассчитать», а цифра осталась прежней». Видно, кто с этим сталкивается и что ему мешает, без кнопки и другого решения.",
+  "A ready-made solution in the problem makes the choice before the need is understood.": "Готовое решение в проблеме делает выбор раньше, чем понята потребность.",
+  "Take “add a button” out of the problem and ask what gets in the way without it.": "Уберите из проблемы «добавить кнопку» и спросите, что мешает без неё.",
+  "The customer can see that no calculation was performed, understand which field to correct and restore the form.": "Клиент видит, что расчёт не выполнен, понимает, какое поле исправить, и может вернуть форму к исходному виду.",
+  "An ability of a person can be checked after release; a new button only shows that it exists.": "Возможность человека можно проверить после выпуска; новая кнопка показывает только, что она есть.",
+  "Rewrite “we add …” as “the customer can …”.": "Перепишите «мы добавим …» как «клиент сможет …».",
+  "Support requests caused by an old payment: 42 a week before, a target of 25 by March, a check date of 2027-03-31, the support request log and the product owner. The numbers and the date are fictional training values.": "Обращения в поддержку из-за старого платежа: было 42 в неделю, цель — 25 к марту, дата проверки — 31.03.2027, журнал обращений поддержки и владелец продукта. Числа и дата вымышленные, учебные.",
+  "Without a number and a date nobody can say whether the change helped.": "Без числа и даты никто не скажет, помогло ли изменение.",
+  "Add the missing field. Mark a number invented for practice as a training value.": "Добавьте недостающее поле. Число, придуманное для упражнения, пометьте как учебное.",
+  "Where a value is unknown, the field says “not determined” with the reason, and it is clear how to measure it, who does it and by when.": "Где значение неизвестно, в поле стоит «не определено» с причиной и понятно, как его измерить, кто это делает и к какой дате.",
+  "An invented number looks like a fact and leads the decision.": "Придуманное число выглядит фактом и ведёт решение.",
+  "Remove the guess and write how you will get the number. A critical gap blocks approval.": "Уберите догадку и напишите, как получите число. Критичный пробел не даёт одобрить документ.",
+  "The product owner writes and approves intent.md; the analyst helps with questions, boundaries and verifiability.": "Владелец продукта пишет и одобряет intent.md; аналитик помогает вопросами, границами и проверяемостью.",
+  "The owner knows the effect and the boundaries and answers for the meaning.": "Владелец знает эффект и границы и отвечает за смысл.",
+  "If someone else changed the meaning, send the edit back to the product owner.": "Если смысл изменил кто-то другой, верните правку владельцу продукта."
 }

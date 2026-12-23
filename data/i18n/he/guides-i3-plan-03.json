@@ -1,5 +1,26 @@
 {
   "Risk: customers will not understand the message at an incorrectly filled field. Fallback: clarify the text with support; the addressee is given in the “Open Questions” section. Risk: customers will read a term in years differently from a term in months. Fallback: before the analysis, the product owner confirms the interpretation. Risk: by March the number of requests will stay above 25 per week. Fallback: open the “Success Measures” section and check how requests are counted. Today there are 42 per week; by March there should be no more than 25; both numbers are fictional, for the exercise. The data source is the support request log.": "סיכון: הלקוחות לא יבינו את ההודעה ליד שדה שמולא בצורה שגויה.\nתוכנית מגירה: להבהיר את הנוסח עם התמיכה; הנמען מצוין בסעיף \"שאלות פתוחות\".\n\nסיכון: הלקוחות יבינו את התקופה בשנים באופן שונה מהתקופה בחודשים.\nתוכנית מגירה: לפני הניתוח בעל המוצר מאשר את הפרשנות.\n\nסיכון: עד מרץ מספר הפניות יישאר מעל 25 בשבוע.\nתוכנית מגירה: פתחו את הסעיף \"סימני הצלחה\" ובדקו את שיטת ספירת הפניות. כיום יש 42 בשבוע; עד מרץ צריכות להיות לכל היותר 25; שני המספרים בדיוניים, לצורך התרגיל. מקור הנתונים הוא יומן פניות התמיכה.",
   "Risks of the training example (numbers are fictional)": "סיכוני דוגמת הלימוד (המספרים בדיוניים)",
-  "Start with step 3": "להתחיל בשלב 3"
+  "Start with step 3": "להתחיל בשלב 3",
+  "Each line of the plan is a standalone change with an outcome, a role, a dependency and a done criterion.": "כל שורה בתוכנית היא שינוי עצמאי עם תוצאה, תפקיד, תלות וסימן מוכנות.",
+  "In the calculator plan these are change-1 — input error; change-2 — form reset; and change-3 — term in years. Each says what a person gets, who does it, what it depends on and when it is done.": "בתוכנית המחשבון אלה change-1 — שגיאת קלט; change-2 — איפוס טופס; change-3 — תקופה בשנים. בכל אחד כתוב מה האדם מקבל, מי עושה זאת, במה זה תלוי ומתי זה מוכן.",
+  "A standalone change can go to analysis and be accepted on its own.": "שינוי עצמאי אפשר להעביר לניתוח ולקבל בנפרד.",
+  "A line that cannot be accepted alone is merged or split. A line such as “write the code” is a task, not a product change.": "שורה שאי אפשר לקבל לבדה, מאחדים או מפצלים. שורה כמו „לכתוב את הקוד” היא משימה, לא שינוי במוצר.",
+  "The plan has no calendar commitments.": "בתוכנית אין התחייבויות ללוח זמנים.",
+  "No dates or deadlines: only the changes and, where needed, their order.": "אין תאריכים ומועדים: רק השינויים, והסדר ביניהם כשצריך.",
+  "A date in the plan reads as a promise that nobody has estimated.": "תאריך בתוכנית נקרא כהבטחה שאף אחד לא העריך.",
+  "Remove the date from the line and pass the deadline question to the product owner.": "הסירו את התאריך מהשורה והעבירו את שאלת המועד לבעל המוצר.",
+  "Each plan line has its own identifier: change-1, change-2 and so on.": "לכל שורה בתוכנית יש מזהה משלה: change-1, change-2 וכן הלאה.",
+  "The calculator plan has change-1, change-2 and change-3, with no repeats.": "בתוכנית המחשבון יש change-1, change-2 ו-change-3, בלי חזרות.",
+  "Requirements analysis refers to a plan item by this identifier.": "ניתוח הדרישות מפנה אל סעיף בתוכנית לפי המזהה הזה.",
+  "Give each line its own identifier. The linter reports a repeated one.": "תנו לכל שורה מזהה משלה. הלינטר מדווח על מזהה שחוזר.",
+  "In the training example no change depends on another; the order after change-1 is written as the product owner’s decision.": "בדוגמה הלימודית אף שינוי אינו תלוי באחר; הסדר אחרי change-1 נרשם כהחלטה של בעל המוצר.",
+  "A false dependency holds back work that could go in parallel.": "תלות שגויה מעכבת עבודה שאפשר לעשות במקביל.",
+  "Put a dash instead of the dependency and state that the order is the owner’s decision.": "שימו מקף במקום התלות וציינו שבעל המוצר מחליט על הסדר.",
+  "For example: customers do not understand the message, so the text is clarified with support. Every risk has such a line.": "למשל: הלקוחות לא מבינים את ההודעה, ולכן מבהירים את הנוסח עם התמיכה. לכל סיכון יש שורה כזאת.",
+  "A risk without a fallback only says that you are worried.": "סיכון בלי תוכנית מגירה אומר רק שאתם מודאגים.",
+  "Add who does what, or send the question back to the product owner.": "הוסיפו מי עושה מה, או החזירו את השאלה לבעל המוצר.",
+  "The author and the helper are named, and the tech lead is a reviewer. The single approval of the product owner comes in course step 4.": "הכותב והמסייע מצוינים, והמוביל הטכני הוא סוקר. האישור היחיד של בעל המוצר מגיע בשלב 4 בקורס.",
+  "The tech lead finds what cannot be built before analysis starts.": "המוביל הטכני מוצא את מה שאי אפשר לבנות עוד לפני תחילת הניתוח.",
+  "Add the tech lead to the reviewers of the request in course step 4.": "הוסיפו את המוביל הטכני לסוקרי הבקשה בשלב 4 בקורס."
 }

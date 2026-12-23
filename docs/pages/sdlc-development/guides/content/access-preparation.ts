@@ -1,21 +1,25 @@
 import { courseStepLabel } from './references.ts';
 import type { GuideContent } from '../../../../../scripts/learner-guide-types.ts';
 
+/** The same tools for the lessons of testing, release and observation. */
+const toolsPreparation =
+  '<p><strong>For this guide:</strong> you need <a href="../corporate-resources.html#git">Git</a>, <a href="../corporate-resources.html#tools">Node.js and OpenSpec CLI</a> and <a href="../corporate-resources.html#tools">VS Code</a>; the model is optional.</p>';
+
+/** Testing and release also work with the code. */
+const codePreparation = `${toolsPreparation}<p>Open the requirements folder and the code folder.</p>`;
+
 export const accessPreparation: GuideContent['accessPreparation'] = {
   '0': '<p>Open the diagram and read the caption.</p>',
   '1': '<p><strong>Before the first step:</strong> prepare <a href="../corporate-resources.html#jira">Jira</a>, <a href="../corporate-resources.html#git">Git, SSO, and the corporate fork</a>, as well as <a href="../corporate-resources.html#tools">Git and VS Code</a>. <code>main</code> is protected; work only in <code>course/your_login/...</code>. First create a fork, then clone it: <code>origin</code> will become your fork\'s URL, where your personal branches and Merge Requests will stay.</p><p>For the “With the model” blocks, set up once <a href="../corporate-resources.html#kilo-vscode">Kilo Code</a> (a VS Code extension for working with the model) and check that the corporate model responds; then continue in the same folder and branch. Keys and connection settings stay out of the chat and Git; do not give the model secrets or corporate data that are not part of the assignment.</p>',
   '2': '<p><strong>For this guide:</strong> continue in the same working copy. Check <a href="../corporate-resources.html#jira">Jira for the task and discussion</a> and <a href="../corporate-resources.html#git">Git, SSO, and the corporate fork</a>. Both personal branches and the merge request stay in this fork; publish the branches to <code>origin</code>.</p><p>The “With the model” blocks are optional. They require <a href="../corporate-resources.html#kilo-vscode">Kilo in VS Code</a>: if you did not set it up in course step 1, prepare it now. Do not give the model secrets or corporate data that are not in the assignment.</p>',
   '3': '<p><strong>For this guide:</strong> check <a href="../corporate-resources.html#jira">Jira for the change</a> and <a href="../corporate-resources.html#git">Git, SSO and permissions for a personal branch and a merge request</a>. Both personal branches and the merge request stay in your fork — your own copy of the repository on the server. Node.js 26 LTS (OpenSpec minimum: 22.20.0) and <a href="../corporate-resources.html#tools">OpenSpec CLI</a> install before step 3 “Change with OpenSpec”; the commands are in the steps below.</p><p>The “With the model” blocks are optional. They require <a href="../corporate-resources.html#kilo-vscode">Kilo in VS Code</a>: if you did not set it up in course step 1, prepare it now. Do not give the model secrets or corporate data that are not in the assignment.</p>',
   architecture:
-    '<p><strong>For this guide:</strong> open your requirements folder after step 5 “Product context”. You need <a href="../corporate-resources.html#tools">VS Code and OpenSpec CLI</a>; the model is optional and only for a draft.</p>',
+    '<p><strong>For this guide:</strong> you need <a href="../corporate-resources.html#tools">VS Code and OpenSpec CLI</a>; the model is optional.</p>',
   delivery:
     '<p>Together — prepare <a href="../corporate-resources.html#git">Git and personal forks</a>, <a href="../corporate-resources.html#tools">OpenSpec CLI</a> and <a href="../corporate-resources.html#kilo-vscode">VS Code with Kilo and an approved model</a>. Source handoff is in <a href="s4-product.html">step 5 “Product context”</a>; the workshop continues after the accepted change.</p>',
-  testing:
-    '<p><strong>For this guide:</strong> open the requirements folder with the accepted change and the code folder after the workshop. Required: <a href="../corporate-resources.html#git">Git</a>, <a href="../corporate-resources.html#tools">Node.js and OpenSpec CLI</a> and <a href="../corporate-resources.html#tools">VS Code</a>; the model is optional, only for a draft table.</p>',
-  release:
-    '<p><strong>For this guide:</strong> open the requirements folder with the change and the code folder after the workshop. Required: <a href="../corporate-resources.html#git">Git</a>, <a href="../corporate-resources.html#tools">Node.js and OpenSpec CLI</a> and <a href="../corporate-resources.html#tools">VS Code</a>; the model is optional, only for a draft record.</p>',
-  observation:
-    '<p><strong>For this guide:</strong> open the requirements folder with the change, the intent, and the anonymized observation log. Required: <a href="../corporate-resources.html#git">Git</a>, <a href="../corporate-resources.html#tools">Node.js and OpenSpec CLI</a> and <a href="../corporate-resources.html#tools">VS Code</a>; the model is optional, only for a draft record.</p>',
+  testing: codePreparation,
+  release: codePreparation,
+  observation: `${toolsPreparation}<p>Open the requirements folder.</p>`,
   '4-team':
     '<p><strong>For this guide:</strong> you only need a browser. You will need Git, Node.js and OpenSpec CLI in the step 5 “Product context” practice: <a href="../corporate-resources.html#tools">set them up in advance</a>.</p>',
   '4-new':

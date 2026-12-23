@@ -11,7 +11,6 @@
   "HEAD is the latest saved version of the selected branch. Only if you doubt the source, and before creating the branch: in GitLab, open the last reviewed commit of the accepted step 2 MR and copy its SHA.": "ה-HEAD הוא הגרסה השמורה האחרונה של הענף הנבחר. רק אם יש ספק במקור, ולפני יצירת הענף: ב-GitLab פתחו את הקומיט האחרון שנבדק של ה-MR שהתקבל בשלב 2 והעתיקו את ה-SHA שלו.",
   "Jira for the change": "Jira לשינוי",
   "Jira links the accepted result of course step 2 to the result of course step 3: requirements and a plan without implementation.": "Jira מקשר את התוצאה שהתקבלה בשלב 2 של הקורס לתוצאה של שלב 3: דרישות ותוכנית בלי מימוש.",
-  "OpenSpec is initialized in the existing documents repository; the model's instructions are not presented as its work.": "OpenSpec אותחל במאגר המסמכים הקיים; הוראות המודל אינן מוצגות כעבודה שלו.",
   "OpenSpec checks the document format": "OpenSpec בודק את תקינות המסמכים",
   "README and AGENTS → step 3": "קובץ README ו-AGENTS ← שלב 3",
   "Source Control — the list is empty.": "Source Control – הרשימה ריקה.",

@@ -44,6 +44,5 @@
   "Reads specification.md and suggests precise edits to the rule and scenario in Ask mode (the model answers questions and does not change files).": "קורא את specification.md ומציע תיקונים מדויקים לכלל ולתרחיש במצב Ask (המודל עונה על שאלות ואינו משנה קבצים).",
   "Empty output means there are no issues; otherwise, fix the lines and select the fixed files again.": "פלט ריק אומר שאין הערות; אחרת תקנו את השורות ובחרו שוב את הקבצים שתוקנו.",
   "Empty output means there are no unsaved changes.": "פלט ריק אומר שאין שינויים שלא נשמרו.",
-  "The five sections, the error rule, and all five scenarios match the reference example; the four original scenarios are preserved.": "חמשת הסעיפים, כלל השגיאה וכל חמשת התרחישים תואמים לדוגמה; ארבעת התרחישים המקוריים נשמרו.",
   "Five sections: “Goal and boundaries”, “Requirements and scenarios” (subsections “RULES” and “SCENARIOS”), “Design notes”, “Open questions”, “Definition of done”. A scenario is a row in the “Input → Expected result” table; every rule is testable; a scenario sets the input and the expected result.": "חמשת הסעיפים: \"מטרה וגבולות\", \"דרישות ותרחישים\" (תתי-הסעיפים \"כללים\" ו\"תרחישים\"), \"הערות תכנון\", \"שאלות פתוחות\", \"תנאי הגמר\". תרחיש הוא שורה בטבלה \"קלט ← תוצאה צפויה\"; כל כלל ניתן לבדיקה; התרחיש מגדיר את הקלט ואת התוצאה הצפויה."
 }

@@ -7,6 +7,7 @@ import { steps as templateSteps } from './stage-1-step-template.ts';
 import { steps as branchSteps } from './stage-1-step-branch.ts';
 import { steps as ruleSteps } from './stage-1-step-rule.ts';
 import { steps as publishSteps } from './stage-1-step-publish.ts';
+import { check } from './stage-1-check.ts';
 
 export const stage: LearnerGuide = {
   corporate:
@@ -23,28 +24,7 @@ export const stage: LearnerGuide = {
   ],
   steps: [...inputSteps, ...templateSteps, ...branchSteps, ...ruleSteps, ...publishSteps],
   output: `You have seen a good Spec and brought specification.md in line with the training sample: an error rule, five scenarios and no open questions. Your published personal branch is the input to step ${courseStepLabel('2')}.`,
-  check: [
-    {
-      id: 'intent-from-source',
-      text: 'A substantive Intent is drafted from the source; the personal task is open and linked to your version of the requirements.',
-    },
-    {
-      id: 'personal-branch',
-      text: 'The work is done in your fork and your personal branch for course step 1; the shared main is unchanged.',
-    },
-    {
-      id: 'sections-and-scenarios',
-      text: 'The five sections, the error rule, and all five scenarios match the reference example; the four original scenarios are preserved.',
-    },
-    {
-      id: 'resolved-question-removed',
-      text: 'The resolved question is removed; the exercise has no open questions.',
-    },
-    {
-      id: 'version-published',
-      text: 'The version is saved and published, Source Control is empty, and one link to the branch is saved in Jira.',
-    },
-  ],
+  check,
   learning: [
     'Write down testable behavior from the accepted Intent.',
     'Link the rule to a specific scenario.',

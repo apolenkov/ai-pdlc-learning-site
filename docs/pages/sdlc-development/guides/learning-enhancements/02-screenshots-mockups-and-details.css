@@ -383,6 +383,10 @@
   font-weight: 600;
   line-height: 1.4286;
 }
+/* A heading that follows the worked example must not stick to its grey box. */
+.step-instructions > .step-example + h4 {
+  margin-block-start: var(--course-space-6);
+}
 .step-actions {
   display: grid;
   gap: var(--course-space-2);

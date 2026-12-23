@@ -41,5 +41,19 @@
   "Analysis of": "ניתוח של",
   "Intent ⟵ Intent and plan → Requirements analysis → Archit": "כוונה",
   "Metarepository ⟵ SDD and OpenSpec": "מאגר־העל",
-  "Start": "התחלה"
+  "Start": "התחלה",
+  "You name the loss and the goal: a decision got lost between chat, email and the document, so people and the model now read one accepted version. Analysis comes after “Intent and plan” and before “Architecture and design”.": "אתם מצביעים על מה שאבד ועל המטרה: החלטה אבדה בין הצ׳אט, המייל והמסמך, ולכן אנשים והמודל קוראים עכשיו גרסה אחת שאושרה. הניתוח מגיע אחרי „כוונה ותוכנית” ולפני „ארכיטקטורה ותכנון”.",
+  "Without the goal, an Intent and a review look like extra paperwork.": "בלי המטרה, מסמך כוונה וסקירה נראים כניירת מיותרת.",
+  "Take one request of yours and show where its decision got lost. Then find “Requirements analysis” in the cycle diagram.": "קחו בקשה אחת שלכם והראו היכן אבדה ההחלטה. אחר כך מצאו בתרשים המחזור את „ניתוח דרישות”.",
+  "I can say where the request, its meaning, the requirements and the status are stored.": "אני יכול לומר היכן שמורים הבקשה, המשמעות שלה, הדרישות והסטטוס.",
+  "In the training process the task holds the status and the discussion, the Intent holds what is needed and why, the Spec holds the behavior. Links connect them.": "בתהליך הלימודי המשימה מחזיקה את הסטטוס והדיון, מסמך הכוונה את מה שנדרש ולמה, והמפרט את ההתנהגות. קישורים מחברים ביניהם.",
+  "When one decision lives in two places, nobody knows which one is current.": "כשהחלטה אחת נמצאת בשני מקומות, אף אחד לא יודע איזו מהן תקפה.",
+  "Name the source your own team uses. If two sources disagree, find the original request and the latest confirmed decision with its date.": "ציינו את המקור שהצוות שלכם משתמש בו. אם שני מקורות סותרים זה את זה, מצאו את הבקשה המקורית ואת ההחלטה האחרונה שאושרה עם התאריך שלה.",
+  "Every statement comes from the request or a confirmed answer, and the header names that source. What is not confirmed stays a question.": "כל קביעה מגיעה מהבקשה או מתשובה שאושרה, ובכותרת מצוין המקור הזה. מה שלא אושר נשאר שאלה.",
+  "A guess written as a fact gets built as if it had been asked for.": "ניחוש שנכתב כעובדה ממומש כאילו ביקשו אותו.",
+  "Move the guess to “Open Questions” and compare your document with the worked example.": "העבירו את הניחוש אל „שאלות פתוחות” והשוו את המסמך שלכם לדוגמה המפורטת.",
+  "The requirements describe behavior that can be observed, for example: after an invalid term the old payment disappears. The analyst writes them, the tech lead comments, the product owner approves.": "הדרישות מתארות התנהגות שאפשר לראות, למשל: אחרי תקופה לא תקינה התשלום הישן נעלם. האנליסט כותב אותן, המוביל הטכני מעיר, ובעל המוצר מאשר.",
+  "Writing a requirement and approving it are decisions of different roles.": "כתיבת דרישה ואישורה הן החלטות של תפקידים שונים.",
+  "Open the roles list and name for your task who writes, who comments and who approves.": "פתחו את רשימת התפקידים וציינו למשימה שלכם מי כותב, מי מעיר ומי מאשר.",
+  "Use the Intent when clarifying a real request: show the initiator the problem, the expected outcome and the open questions. In step 1 “Requirements in Git”, turn the accepted Intent into verifiable requirements. Next: the preparation “Markdown, Git, GitLab”, where you work with intent.md.": "כשאתם מבררים בקשה אמיתית, השתמשו במסמך הכוונה: הציגו ליוזם את הבעיה, התוצאה הצפויה והשאלות הפתוחות. בשלב 1 ״דרישות ב־Git״ הפכו את מסמך הכוונה שהתקבל לדרישות שאפשר לבדוק. בהמשך: ההכנה „Markdown, Git, GitLab”, שבה תעבדו עם intent.md."
 }

@@ -100,6 +100,7 @@ body { margin: 0; min-width: 320px; color: var(--course-ink-strong); font-family
 .meta-content details { margin-block: var(--course-space-6); border-block: 1px solid var(--course-line); }
 .meta-content summary { min-height: 44px; padding-block: var(--course-space-3); padding-inline: var(--course-space-1); color: var(--course-ink-strong); font-size: var(--course-text-body); font-weight: 600; line-height: 1.625; cursor: pointer; }
 .meta-content summary:hover { color: var(--course-green-deep); }
+  .meta-content .check details { margin-block: var(--course-space-3) 0; border: 0; }
 .meta-footer { margin-block-start: var(--course-space-12); padding-block-start: var(--course-space-4); border-block-start: 1px solid var(--course-line); }
 .meta-diagram { margin: var(--course-space-6) 0; padding: var(--course-space-4); border: 1px solid var(--course-line); border-radius: var(--course-radius-sm); background: var(--course-paper-1); }
 .meta-diagram:focus-visible { outline: 3px solid var(--course-blue); outline-offset: -3px; border-radius: var(--course-radius-xs); }

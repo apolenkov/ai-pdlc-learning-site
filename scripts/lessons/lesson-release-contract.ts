@@ -7,6 +7,7 @@ import {
   lessonParts,
   type GuideShape,
 } from './lesson-contract-common.ts';
+import { fullRevision } from './lesson-testing-contract.ts';
 
 export const releaseFile = 'openspec/changes/limit-credit-amount/release.md';
 export const expectedFromRequirement =
@@ -17,7 +18,8 @@ export const exampleQuestion =
   'Вопрос примера: какие поля записи доказывают, что выпуск прошёл, а способ вернуться проверен до выпуска?';
 export const learningEnvironment =
   'Учебный пример: события вымышлены. Настоящей среды выпуска у учебного примера нет; учебная среда — ';
-export const exampleCommit = '7c2e9a4b1d3f5e6a8c0b2d4f6a8c0e1b3d5f7a9c';
+/** The released commit is the revision the testing lesson has checked. */
+export const exampleCommit = fullRevision;
 
 const selfCheckPatterns = [
   /^В release\.md записаны версия по SemVer, полный SHA этого выпуска и среда словами\?$/u,
@@ -121,7 +123,7 @@ const assertTemplate = (content: string): void => {
   );
   assert.doesNotMatch(
     content,
-    /принятое требование, а не|ИИ по (?:вашим|фактам)|git tag|git revert|npm run check|npm run dev|1\.4\.0|7c2e9a4/u,
+    /принятое требование, а не|ИИ по (?:вашим|фактам)|git tag|git revert|npm run check|npm run dev|1\.4\.0|4f2c9a1/u,
     'template has no ready basis, draft, return commands or example values',
   );
   assert.doesNotMatch(

@@ -14,7 +14,7 @@
   "in the change folder; keep what is already written and add the missing rows from the template. If the file does not exist, create it from the template. Do not change other files or the code.": "в папке изменения; уже написанное сохраните, недостающее дополните по шаблону. Если файла нет, создайте его из шаблона. Остальные файлы и код не меняйте.",
   "Fill in": "Заполните в",
   "with the pre-decision fields: outcome from the intent, measure, where the number comes from, baseline value, target, when and who looks. Take the “baseline” value from the intent; if there is no number there, record a gap and name how to obtain it, do not invent the number. Personal data of clients are not collected for observation: use only anonymized numbers.": "поля до решения: результат из замысла, меру, откуда число, значение до, цель, когда и кто смотрит. Значение «до» возьмите из замысла; если числа там нет, запишите пробел и назовите, как его получить, число не придумывайте. Персональные данные клиентов в наблюдение не собирают: берите только обезличенные числа.",
-  "{0} The exercise data is in the template. Record what you saw and name at least one other explanation for the deviation and how to check it. The diagram and the example analyze a different measure of the same intent; do not copy their rows into your file. The conclusion is not suggested: draw it from the data and the intent.": "{0} Данные задания — в шаблоне. Запишите, что увидели, и назовите хотя бы одно другое объяснение отклонения и чем его проверить. Схема и пример разбирают другую меру того же замысла; в свой файл их строки не переносите. Вывод не подсказан: сделайте его по данным и замыслу.",
+  "{0} The exercise data is in the template. Record what you saw and name at least one other explanation for the deviation and how to check it. Add a line with a link to release.md, and the check result if you ran the check. The diagram and the example analyze a different measure of the same intent; do not copy their rows into your file. The conclusion is not suggested: draw it from the data and the intent.": "{0} Данные задания — в шаблоне. Запишите, что увидели, и назовите хотя бы одно другое объяснение отклонения и чем его проверить. Добавьте строку со ссылкой на release.md и итог проверки, если выполнили её. Схема и пример разбирают другую меру того же замысла; в свой файл их строки не переносите. Вывод не подсказан: сделайте его по данным и замыслу.",
   "Decide for yourself from the data and the intent: keep, improve, or roll back; a person makes the decision. Record the decision and the new intent that follows from it. If the decision is to improve or roll back, write the new intent using the": "Решите сами по данным и замыслу: оставить, доработать или вернуть; решение принимает человек. Запишите решение и новый замысел, который из него следует. Если решение — доработать или вернуть, оформите новый замысел по",
   "stage 01 template": "шаблону этапа 01",
   "and refer in it to": "и сошлитесь на",
@@ -24,7 +24,7 @@
   "Example · observation.md (learning)": "Пример · observation.md (учебный)",
   "Template · observation.md (complete your file)": "Шаблон · observation.md (дополните свой файл)",
   "In": "В",
-  "there is an observation record: outcome from the intent, decision, and new intent.": "лежит запись наблюдения: результат из замысла, решение и новый замысел.",
+  "the decision and the new intent are recorded.": "записаны решение и новый замысел.",
   "If the data do not confirm the target, do not bend the record to fit the decision: check the other explanation and leave the decision to a person.": "Если данные не подтверждают цель, не подгоняйте запись под решение: проверьте другое объяснение и оставьте решение человеку.",
   "Course map": "Карта курса",
   "“Observing the outcome” — a short lesson after the release decision: an observation record in observation.md, outcome from the intent, measure, baseline value, target, what was observed, another explanation, decision, and new intent.": "«Наблюдение за результатом» — короткий урок после решения о выпуске: запись наблюдения в observation.md, результат из замысла, мера, значение до, цель, что увидели, другое объяснение, решение и новый замысел.",
@@ -37,5 +37,10 @@
   "Observable result": "Наблюдаемый результат",
   "Moving between guides": "Переход между инструкциями",
   "← Back to the learning path": "← К учебному маршруту",
-  "Course map →": "Карта курса →"
+  "Course map →": "Карта курса →",
+  "Check the outcome the intent promised, not the release itself.": "Проверять обещанный замыслом результат, а не факт выпуска.",
+  "Name another explanation and how to check it before deciding.": "Называть другое объяснение и способ его проверить до решения.",
+  "For your own change, name the number that shows the promised outcome and when you will check it.": "Для своего изменения назовите число, которое покажет обещанный результат, и когда вы его проверите.",
+  "The release passed. Two weeks later nobody knows whether clients still see a payment for an out-of-bound amount, although the intent promised to remove it.": "Выпуск прошёл. Через две недели никто не знает, видят ли клиенты платёж за сумму вне границ, хотя замысел обещал это убрать.",
+  "Your task": "Ваше задание"
 }

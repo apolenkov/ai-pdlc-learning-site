@@ -79,7 +79,13 @@ What to show when the bank system fails? The product owner decides; we do not in
 export const stage: LearnerGuide = {
   title: courseNames.guides.architecture.title,
   summary:
-    'You will record one architectural decision for limit-credit-amount in OpenSpec design.md in ADR format (Architecture Decision Record: a short decision record). The architect will use this file to review the decision before code, and the developer will understand what to do.',
+    'You will record one architectural decision for limit-credit-amount in OpenSpec design.md in ADR format (a short decision record).',
+  learning: [
+    'Compare two options by the same criteria.',
+    'Record the decision with a condition to revisit it.',
+  ],
+  application:
+    'In a task of your own with two workable ways, record both, compare them by criteria, and name when to revisit the choice.',
   output:
     'File openspec/changes/limit-credit-amount/design.md: one architectural decision about when the calculator receives new limits — two options, criterion assessment, ADR, consequences, check, and revisit conditions; status “proposed” until the architect approves it.',
   check: [
@@ -116,6 +122,9 @@ export const stage: LearnerGuide = {
   steps: [
     {
       title: 'One decision in design.md',
+      why: 'The limits now come from the bank system. One developer checks the amount on the page, another expects the server to. A record with two options settles this before code.',
+      actionHeadings: { 1: 'Your task' },
+      exampleBeforeTask: true,
       links: [
         ['ADR: Nygard template (adr.github.io)', 'https://adr.github.io/adr-templates/'],
         [
@@ -142,7 +151,7 @@ export const stage: LearnerGuide = {
         },
       ],
       result:
-        'In <code>openspec/changes/limit-credit-amount/design.md</code> there is one architectural decision: two options, criterion assessment, ADR, consequences, check, and revisit conditions; the other change files and code are untouched.',
+        'In <code>openspec/changes/limit-credit-amount/design.md</code> there is one architectural decision; the other files are untouched.',
       trouble:
         'If the file lacks two options, criteria, or a check, add them. If the decision conflicts with the requirements, return to the requirements and agree on a new decision with the architect and product owner.',
       advanced: null,

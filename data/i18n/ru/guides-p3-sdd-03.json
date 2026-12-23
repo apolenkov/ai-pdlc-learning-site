@@ -60,13 +60,10 @@
   "; acceptance goes through a Merge Request (MR) in course steps 2 and 3.": "; принятие идёт через запрос на слияние (Merge Request, MR) в шагах 2 и 3 курса.",
   "An understanding of the SDD approach, the OpenSpec file map, the analysis standard rules and the course route; you do not need Git or the OpenSpec CLI for this. You practise writing up a change in step {0}.": "Понимание подхода SDD, карты файлов OpenSpec, правил стандарта анализа и маршрута курса; Git и OpenSpec CLI для этого не нужны. Практика оформления изменения — в шаге {0}.",
   "I can tell a requirement, implementation and verification apart.": "Отличаю требование, реализацию и проверку.",
-  "I can name the purpose of proposal.md, the requirements delta, design.md and tasks.md, and tell current requirements from a proposed change.": "Назову назначение proposal.md, разницы требований, design.md и tasks.md; отличу текущие требования от предлагаемого изменения.",
   "I know the limits": "Знаю границы",
   ": it checks the form; review checks meaning and completeness against the": ": он проверяет форму; смысл и полноту проверяет ревью по",
   "I can name what the analysis standard defines and the course step for each rule.": "Могу назвать, что задаёт стандарт анализа, и шаг курса для каждого правила.",
-  "Next: the “Metarepository” preparation, then step {0}.": "Дальше — подготовка «Мета-репозиторий», затем шаг {0}.",
   "Tell a wish, a requirement and an implementation apart.": "Различить пожелание, требование и реализацию.",
   "Name what the analysis standard defines.": "Назвать, что задаёт стандарт анализа.",
-  "Name what validate checks (the form), who reviews (product owner, analyst, tech lead) and who accepts the change (the decision owner; in the example, the product owner).": "Назвать, что проверяет validate (форму), кто делает ревью (владелец продукта, аналитик, техлид) и кто принимает изменение (владелец решения, в примере — владелец продукта).",
-  "Use testable behavior and the standard to discuss a small enhancement before any code is written. In course step 3, your result from course step 2 is moved into an OpenSpec set; in course step 5, the accepted set is used in the product context.": "Используйте проверяемое поведение и стандарт, чтобы обсуждать небольшую доработку до кода. В шаге 3 курса ваш результат шага 2 курса переносят в комплект OpenSpec; в шаге 5 курса используют принятый комплект в контексте продукта."
+  "Name what validate checks (the form), who reviews (product owner, analyst, tech lead) and who accepts the change (the decision owner; in the example, the product owner).": "Назвать, что проверяет validate (форму), кто делает ревью (владелец продукта, аналитик, техлид) и кто принимает изменение (владелец решения, в примере — владелец продукта)."
 }

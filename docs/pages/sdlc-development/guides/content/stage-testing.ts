@@ -6,6 +6,7 @@ const verificationExample = `# Verification: limit-credit-amount
 Checked part: amount boundaries for the loan.
 Example question: which checks prove the amount boundaries of 10 000 and 100 000 000 ₽ inclusive?
 Requirement: openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md.
+Design: design.md, ADR-001 — the page checks the amount itself using the limits from the service.
 The revision and the run are educational and invented; the SHA is full, 40 characters.
 Revision: 4f2c9a1b0e5d4c3a2f1e0d9c8b7a6f5e4d3c2b1a.
 
@@ -55,7 +56,13 @@ export const stage: LearnerGuide = {
   summary:
     'You will build a verification plan for limit-credit-amount in verification.md from the accepted requirements and show what the result proves at the revision.',
   output:
-    'File openspec/changes/limit-credit-amount/verification.md: checks for clearing results on an error after success and restoring them, and the outcome at the revision; the bank system failure is a question for the product owner; the intentional code error is described.',
+    'File openspec/changes/limit-credit-amount/verification.md: checks for clearing results on an error after success and restoring them, and the outcome at the revision; the intentional code error is described.',
+  learning: [
+    'Turn a requirement into checks with data and an expected result.',
+    'Tie each outcome to a code revision.',
+  ],
+  application:
+    'For one requirement of your own, write the boundary, invalid input, external failure, and where each is checked.',
   check: [
     {
       id: 'verification-columns',
@@ -92,6 +99,9 @@ export const stage: LearnerGuide = {
   steps: [
     {
       title: 'Verification plan in verification.md',
+      why: 'The developer says “it works”. The product owner asks whether 9 999 ₽ still shows the old payment. A table with data, expected result and revision answers that.',
+      actionHeadings: { 1: 'Your task' },
+      exampleBeforeTask: true,
       links: [
         [
           'ISTQB: boundary value analysis (Syllabus)',
@@ -102,7 +112,7 @@ export const stage: LearnerGuide = {
       actions: [
         'Open the accepted change: <code>openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md</code> and <code>tasks.md</code>. Take the part about clearing results on an error after success and restoring them after correction. Requirements are in <a href="examples/credit-calculator-intents/intent-2-credit-limit.html">intent “Amount limit from the bank system”</a> (<a href="examples/credit-calculator-intents/intent-2-credit-limit.md" download>Download .md</a>).',
         'Decide yourself what the result proves. Task question: what happens to the results on an error after success and after correction? The diagram and example cover another part of the change; do not copy their rows into your file. Open your <code>verification.md</code> in the change folder: keep what is already written and add the missing rows from the template. If the file does not exist, create it from the template. Do not change other files or the code yet.',
-        'Fill in the rows from the requirement: take the expected result from the requirement, not from a model answer or code; state the condition, data, where it is checked (automated test or manually) and the outcome at the revision. Do not invent behavior for an external system failure: if the requirements do not specify it, record a question for the product owner.',
+        'Fill in the rows from the requirement: take the expected result from the requirement, not from a model answer or code; state the condition, data, where it is checked (automated test or manually) and the outcome at the revision. Do not invent behavior for an external system failure: if the requirements do not specify it, record a question for the product owner. Add a line with a link to design.md and its ADR.',
         'Check at the code revision. In VS Code open the code folder and terminal. In the terminal:<pre><code>git rev-parse HEAD</code></pre>Write the full SHA in <code>verification.md</code>. Run the automated tests:<pre><code>npm run check</code></pre>In the outcome column in <code>verification.md</code> write the summary line of the test run, not the whole output. Then:<pre><code>npm run dev</code></pre>check the scenario in the browser manually.',
         'Check an intentional error in the code: with one temporary edit break the clearing of one result in the code, for example the overpayment. Run:<pre><code>npm run check</code></pre>If the test fails, revert the erroneous edit — the test passes again. If the test does not fail, there is no automated test for this behavior: check manually in the browser. Record the result in the “Intentional code error” section. Check the change with the file in OpenSpec:<pre><code>npm exec openspec -- validate limit-credit-amount --strict --store sdd-credit-calculator-product-meta</code></pre>Expected <code>Change &#39;limit-credit-amount&#39; is valid</code>; the command checks form, not the meaning of the evidence.',
       ],
@@ -119,7 +129,7 @@ export const stage: LearnerGuide = {
         },
       ],
       result:
-        'In <code>openspec/changes/limit-credit-amount/verification.md</code> the verification plan for clearing results and restoring them is recorded, together with the outcome at the revision; the bank system failure is a question for the product owner; the intentional code error is described and performed.',
+        'In <code>openspec/changes/limit-credit-amount/verification.md</code> every check has an outcome at the revision.',
       trouble:
         'If the expected result is not in the requirement, it is a question for the product owner. Do not mark an unconfirmed check as passed; repeat it after a code change.',
       advanced: null,

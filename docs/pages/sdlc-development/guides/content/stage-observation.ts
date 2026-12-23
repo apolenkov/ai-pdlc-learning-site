@@ -9,6 +9,7 @@ Example subject: the measure “how many calculations for out-of-bound amounts s
 Example question: what did the first post-release check show, and what decision follows from it?
 The template and task cover another measure of the same intent; do not copy the example lines into your file.
 Record basis: the outcome and measure are taken from the stage 01 intent, not from a model answer or code.
+Release: release.md — version 1.4.0, decision: continue the release.
 Outcome from the intent: an amount outside the boundaries 10 000–100 000 000 ₽ — an error and “—” instead of every result.
 Measure: how many calculations for out-of-bound amounts show a payment.
 Where the number comes from: the anonymized event log of the learning service, the “calculation” event.
@@ -18,6 +19,7 @@ When we look: 14 days after release, 01.07.2027 (learning date, fictional).
 Who looks: the product owner of “Credit calculator”.
 What we saw: 3 of 40 calculations with an out-of-bound amount showed a payment (learning numbers, fictional), all three in the first hour after release.
 Another explanation: some clients still had the old page in cache; check: compare the build version in the log event and open the page with a cleared cache.
+Check result: all three came from the previous build, so the return condition in release.md is not met.
 Record draft: AI from your facts and the template.
 Decision made by: the product owner of “Credit calculator”.
 Decision: improve.
@@ -53,7 +55,13 @@ export const stage: LearnerGuide = {
   summary:
     'You will check whether the limit-credit-amount change produced the outcome promised by the intent, and decide what to do next: keep, improve, or roll back.',
   output:
-    'File openspec/changes/limit-credit-amount/observation.md: outcome from the intent, what we measure, where the number comes from, baseline value, target, when and who looks, what was observed, another explanation with a check, decision: keep, improve, or roll back, and new intent.',
+    'File openspec/changes/limit-credit-amount/observation.md: what the intent promised, what was observed, another explanation with a check, the decision and the new intent.',
+  learning: [
+    'Check the outcome the intent promised, not the release itself.',
+    'Name another explanation and how to check it before deciding.',
+  ],
+  application:
+    'For your own change, name the number that shows the promised outcome and when you will check it.',
   check: [
     {
       id: 'observation-facts-filled',
@@ -87,6 +95,9 @@ export const stage: LearnerGuide = {
   steps: [
     {
       title: 'Observation in observation.md',
+      why: 'The release passed. Two weeks later nobody knows whether clients still see a payment for an out-of-bound amount, although the intent promised to remove it.',
+      actionHeadings: { 1: 'Your task' },
+      exampleBeforeTask: true,
       links: [
         [
           'Google SRE: monitoring distributed systems',
@@ -101,7 +112,7 @@ export const stage: LearnerGuide = {
       actions: [
         'Open the accepted change: <code>openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md</code>, <code>tasks.md</code>, your <code>release.md</code> from the “Release decision” lesson with the decision “continue the release” or “stop and go back” and the intent “Amount limit from the bank system” (<a href="examples/credit-calculator-intents/intent-2-credit-limit.html">text</a>, <a href="examples/credit-calculator-intents/intent-2-credit-limit.md" download>Download .md</a>). Take the outcome and measure from the stage 01 intent (<a href="examples/intent-plan/intent-template.html">intent template</a>, <a href="examples/intent-plan/intent-template.md" download>Download .md</a>), not from a model answer or code. Open your <code>observation.md</code> in the change folder; keep what is already written and add the missing rows from the template. If the file does not exist, create it from the template. Do not change other files or the code.',
         'Fill in <code>observation.md</code> with the pre-decision fields: outcome from the intent, measure, where the number comes from, baseline value, target, when and who looks. Take the “baseline” value from the intent; if there is no number there, record a gap and name how to obtain it, do not invent the number. Personal data of clients are not collected for observation: use only anonymized numbers.',
-        `${taskQuestion} The exercise data is in the template. Record what you saw and name at least one other explanation for the deviation and how to check it. The diagram and the example analyze a different measure of the same intent; do not copy their rows into your file. The conclusion is not suggested: draw it from the data and the intent.`,
+        `${taskQuestion} The exercise data is in the template. Record what you saw and name at least one other explanation for the deviation and how to check it. Add a line with a link to release.md, and the check result if you ran the check. The diagram and the example analyze a different measure of the same intent; do not copy their rows into your file. The conclusion is not suggested: draw it from the data and the intent.`,
         'Decide for yourself from the data and the intent: keep, improve, or roll back; a person makes the decision. Record the decision and the new intent that follows from it. If the decision is to improve or roll back, write the new intent using the <a href="examples/intent-plan/intent-template.html">stage 01 template</a> and refer in it to <code>observation.md</code>.',
         'Check the record form in OpenSpec:<pre><code>npm exec openspec -- validate limit-credit-amount --strict --store sdd-credit-calculator-product-meta</code></pre>Expected <code>Change &#39;limit-credit-amount&#39; is valid</code>; the command checks form, not whether the conclusion is right.',
       ],
@@ -118,7 +129,7 @@ export const stage: LearnerGuide = {
         },
       ],
       result:
-        'In <code>openspec/changes/limit-credit-amount/observation.md</code> there is an observation record: outcome from the intent, decision, and new intent.',
+        'In <code>openspec/changes/limit-credit-amount/observation.md</code> the decision and the new intent are recorded.',
       trouble:
         'If the data do not confirm the target, do not bend the record to fit the decision: check the other explanation and leave the decision to a person.',
       advanced: null,

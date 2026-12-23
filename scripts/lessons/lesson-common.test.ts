@@ -200,6 +200,19 @@ await test('every lesson keeps its example and template blocks whole with their 
   for (const lesson of LESSONS) await assertLessonBlocks(lesson);
 });
 
+await test('every lesson names goal, why and use, and shows the worked example before the task', async () => {
+  for (const lesson of LESSONS) {
+    const html = await lessonTest.renderLessonGuide(lesson.id);
+    assert.match(html, /<section class="lesson-goal"/u, `${lesson.id}: goal`);
+    assert.match(html, /<div class="step-why"><strong>Зачем:<\/strong>/u, `${lesson.id}: why`);
+    const example = html.indexOf('<div class="step-example');
+    const task = html.search(/<h4>Ваше\s+задание<\/h4>/u);
+    assert.ok(example >= 0 && example < task, `${lesson.id}: the example stands before the task`);
+    assert.ok(task < html.lastIndexOf('<div class="step-example'), `${lesson.id}: the template`);
+    assert.match(html, /<p class="course-application">/u, `${lesson.id}: where to apply`);
+  }
+});
+
 await test('every lesson route strip, navigation and footer take links and labels from data', async () => {
   for (const lesson of LESSONS) {
     assertLessonStrip(lesson);

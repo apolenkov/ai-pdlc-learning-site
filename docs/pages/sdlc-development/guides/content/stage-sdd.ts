@@ -6,6 +6,7 @@ import { steps as basicsSteps } from './stage-sdd-steps-basics.ts';
 import { steps as standardSteps } from './stage-sdd-steps-standard.ts';
 import { steps as maturityRouteSteps } from './stage-sdd-steps-maturity-route.ts';
 import { steps as factorySteps } from './stage-sdd-steps-factory.ts';
+import { check } from './stage-sdd-check.ts';
 
 export const stage: LearnerGuide = {
   corporate:
@@ -23,33 +24,12 @@ export const stage: LearnerGuide = {
   ],
   steps: [...basicsSteps, ...standardSteps, ...maturityRouteSteps, ...factorySteps],
   output: `An understanding of the SDD approach, the OpenSpec file map, the analysis standard rules and the course route; you do not need Git or the OpenSpec CLI for this. You practise writing up a change in step ${courseStepLabel('3')}.`,
-  check: [
-    {
-      id: 'requirement-implementation-verification',
-      text: 'I can tell a requirement, implementation and verification apart.',
-    },
-    {
-      id: 'proposal-and-delta-purpose',
-      text: 'I can name the purpose of proposal.md, the requirements delta, design.md and tasks.md, and tell current requirements from a proposed change.',
-    },
-    {
-      id: 'validate-form-review-meaning',
-      text: 'I know the limits <code>openspec validate</code>: it checks the form; review checks meaning and completeness against the <a href="index.html#acceptance-rule">acceptance rule</a>.',
-    },
-    {
-      id: 'standard-rules-steps',
-      text: 'I can name what the analysis standard defines and the course step for each rule.',
-    },
-    {
-      id: 'next-metarepository',
-      text: `Next: the “Metarepository” preparation, then step ${courseStepLabel('1')}.`,
-    },
-  ],
+  check,
   learning: [
     'Tell a wish, a requirement and an implementation apart.',
     'Name what the analysis standard defines.',
     'Name what validate checks (the form), who reviews (product owner, analyst, tech lead) and who accepts the change (the decision owner; in the example, the product owner).',
   ],
   application:
-    'Use testable behavior and the standard to discuss a small enhancement before any code is written. In course step 3, your result from course step 2 is moved into an OpenSpec set; in course step 5, the accepted set is used in the product context.',
+    'Use testable behavior and the standard to discuss a small enhancement before any code is written. In course step 3, your result from course step 2 is moved into an OpenSpec set; in course step 5, the accepted set is used in the product context. Next: the “Metarepository” preparation.',
 };

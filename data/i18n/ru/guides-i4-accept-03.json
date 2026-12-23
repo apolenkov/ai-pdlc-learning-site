@@ -67,5 +67,12 @@
   "Moving between guides": "Переход между инструкциями",
   "← Back to the learning path": "← К учебному маршруту",
   "Next guide →": "Следующий гайд →",
-  "Preparation for analysis": "Подготовка к анализу"
+  "Preparation for analysis": "Подготовка к анализу",
+  "The command": "Команда",
+  "in stage1 mode ends with a line that starts with": "в режиме stage1 заканчивается строкой, которая начинается с",
+  "The linter finds a missing section or field faster than a person.": "Линтер находит пропущенный раздел или поле быстрее человека.",
+  "Each line of the output names a section or a field: fix it and run the check again.": "Каждая строка вывода называет раздел или поле: исправьте и запустите проверку ещё раз.",
+  "A reviewer has read the document and found all three: a problem without a solution, boundaries that can be checked, a measurable effect.": "Проверяющий прочитал документ и нашёл все три вещи: проблему без решения, проверяемые границы, измеримый эффект.",
+  "The linter passes a complete but weak document.": "Линтер пропускает полный, но слабый документ.",
+  "Send problems of meaning back to the product owner; the author fixes the structure.": "Замечания по смыслу верните владельцу продукта; структуру исправляет автор."
 }

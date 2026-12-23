@@ -1,7 +1,6 @@
 {
   "Main specs are the baseline. The change folder contains the proposal, the delta and the tasks, plus design when indicated. After acceptance and implementation, the delta updates the main spec and the folder is kept in the archive.": "המפרטים הראשיים הם נקודת הבסיס. תיקיית השינוי מכילה את ההצעה, את הדלתא ואת המשימות, ובנוסף design לפי טריגרים. לאחר קבלה ומימוש, הדלתא מעדכנת את המפרט הראשי, והתיקייה נשמרת בארכיון.",
   "Main specs.": "המפרטים הראשיים.",
-  "Next: the “Metarepository” preparation, then step 1 “Requirements in Git”.": "הבא: ההכנה \"מאגר־העל\", ואז שלב 1 \"דרישות ב־Git\".",
   "Next: Metarepository": "בשלב הבא: מאגר־העל",
   "Given / When": "נתון / כאשר",
   "Given: 120,000 ₽, 0%, 12 months.": "נתון: 120,000 ₽, 0%, 12 חודשים.",
@@ -20,7 +19,6 @@
   "I know the limits": "אני מודע לגבולות",
   "Idea and context of the change.": "הרעיון וההקשר של השינוי.",
   "The assignee prepares the plan and closes it after the result is verified": "האחראי מכין את התוכנית וסוגר אותה אחרי שהתוצאה נבדקה",
-  "Use testable behavior and the standard to discuss a small enhancement before any code is written. In course step 3, your result from course step 2 is moved into an OpenSpec set; in course step 5, the accepted set is used in the product context.": "השתמשו בהתנהגות שאפשר לבדוק ובתקן כדי לדון בשיפור קטן לפני שנכתב קוד. בשלב 3 בקורס התוצאה שלכם משלב 2 עוברת למערך OpenSpec; בשלב 5 בקורס המערך שהתקבל משמש בהקשר המוצר.",
   "History of the accepted change.": "היסטוריית השינוי שהתקבל.",
   "Sources of truth": "מקורות האמת",
   "How we scale the standard": "איך להרחיב את הסטנדרט",
@@ -53,7 +51,6 @@
   "Back: Preparation · Markdown, Git, GitLab": "אחורה: הכנה · Markdown, Git, GitLab",
   "Name what the analysis standard defines.": "לציין מה מגדיר תקן הניתוח.",
   "Name what validate checks (the form), who reviews (product owner, analyst, tech lead) and who accepts the change (the decision owner; in the example, the product owner).": "ציינו מה בודק validate (את המבנה), מי סוקר (בעל המוצר, האנליסט, המוביל הטכני) ומי מקבל את השינוי (האחראי להחלטה; בדוגמה, בעל המוצר).",
-  "I can name the purpose of proposal.md, the requirements delta, design.md and tasks.md, and tell current requirements from a proposed change.": "אני יכול לציין את מטרת proposal.md, את דלתא הדרישות, את design.md ואת tasks.md, ולהבדיל בין הדרישות הנוכחיות לשינוי מוצע.",
   "Find the input data, the action and the expected result in the requirement. If the result can't be observed, refine the wording with your curator.": "מצאו בדרישה את נתוני הקלט, הפעולה והתוצאה הצפויה. אם אי אפשר לראות את התוצאה, חדדו את הניסוח עם המנחה.",
   "In the diagram, find the loop's five inputs and the path around the orbit: context → agents → human review → product.": "בתרשים, מצאו את חמשת הקלטים של הלולאה ואת הנתיב סביב המסלול: הקשר ← סוכנים ← סקירה אנושית ← מוצר.",
   "In the diagram, find the three levels and the course step for each: 1, 2, 3.": "בתרשים, מצאו את שלוש הרמות ואת שלב הקורס לכל אחת: 1, 2, 3.",
