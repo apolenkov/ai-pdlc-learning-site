@@ -6,7 +6,7 @@ export const check: LearnerCheck[] = [
     text: 'The preparation skill left a clean pair of folders: requirements and code.',
     answer: {
       expected:
-        'The report of your run shows the issued base branch and version, the planning and service versions from your card, the list of active changes, <code>root.source = declared</code> and two lines <code>bootstrap: PASS</code>',
+        'The report of your run says that the requirements and code working copies are clean, with no changes. It also shows the issued base branch and version, the planning and service versions from your card, the list of active changes, <code>root.source = declared</code> and two lines <code>bootstrap: PASS</code>',
       reason:
         'Everything you recount later starts from these folders, and a sample on the page proves nothing about your machine.',
       otherwise:

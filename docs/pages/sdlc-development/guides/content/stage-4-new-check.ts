@@ -9,7 +9,7 @@ export const check: LearnerCheck[] = [
         'A separate commit holds openspec/config.yaml, README.md approved by the product owner, CONTEXT.md, AGENTS.md approved by the tech lead and the template: <code>intents/intent-template.md</code>',
       reason: 'The context and the rules keep the model from inventing the product.',
       otherwise:
-        'Give the model the environment prompt again for the missing file, and have the owner of the file read it before the commit.',
+        'If openspec/config.yaml is missing, run the openspec init command from the “Environment with the model” step again. For any other missing file, give the model the environment prompt again, and have the owner of the file read it before the commit.',
       section: 'step-03',
     },
   },
