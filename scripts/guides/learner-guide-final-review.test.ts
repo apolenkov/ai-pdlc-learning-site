@@ -129,8 +129,9 @@ await test('overview diagrams and next destination agree with the full route', a
     'docs/pages/sdlc-development/guides/learning-enhancements/06-course-figures.css',
     'utf8',
   );
-  // Two rows (preparations, then steps) fit the 1440 reading column; narrow screens scroll the 1040 px minimum.
+  // Two rows (preparations, then steps) fit the 1440 reading column; a phone shows the same words as a list.
   assert.match(figure, /viewBox="0 0 1200 \d+"/u, 'the route fits the reading column in two rows');
+  assert.match(figure, /<svg\b[^>]*data-narrow="steps"/u, 'the route has a phone view');
   assert.doesNotMatch(
     figure,
     /<svg\b[^>]*style="[^"]*(?:min-)?width\s*:/iu,
@@ -139,7 +140,7 @@ await test('overview diagrams and next destination agree with the full route', a
   assert.match(
     figureStyles,
     /\.course-figure--wide \.course-figure__viewport > svg \{ min-width: 1040px; max-width: none; \}/u,
-    'narrow screens retain the readable 1040 px diagram width',
+    'a drawing keeps the readable 1040 px width',
   );
   assert.match(
     figure,
