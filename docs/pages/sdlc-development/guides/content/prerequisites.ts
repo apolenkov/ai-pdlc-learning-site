@@ -1,5 +1,5 @@
-import { courseStepLabel } from './references.ts';
 import type { GuideContent } from '../../../../../scripts/learner-guide-types.ts';
+import { courseStepLabel } from './references.ts';
 
 export const prerequisites: GuideContent['prerequisites'] = {
   '0': [
@@ -8,13 +8,15 @@ export const prerequisites: GuideContent['prerequisites'] = {
   ],
   '1': [
     'Git and a Markdown editor are available.',
+    'On Windows or a virtual desktop (VDI), <a href="../corporate-resources.html#installation-request">submit an installation request</a> and get approval from information security and IT before you install anything.',
+    'You can create a fork, your own copy of the repository on the server. If forks are not allowed, tell the organizer.',
     "You have access to the training repository and to your team's project in Jira.",
     'The training repository is private: if the link does not open, request access from the organizer.',
   ],
   '2': [
     'Git and a Markdown editor are available. For the main route, the same step 1 “Requirements in Git” working copy is open.',
     'The repository URL and your personal course step 1 branch are kept. The step 2 “Review and agree” branch is created from that branch in the same working copy, without re-cloning or importing.',
-    'Ready to review the latest version: the product owner (approval), the analyst and tech lead (comments); the architect joins when a trigger applies or in a dispute. The reviewing analyst is not the request author: authors do not approve their own requests. The acceptance rule is on the <a href="index.html#acceptance-rule">course map</a>.',
+    'Ready to review the latest version: the product owner (approval), the analyst and tech lead (comments); the architect joins when a trigger applies or in a dispute. The reviewing analyst is not the request author: authors do not approve their own requests. The acceptance rule is in <a href="#acceptance-rule">section 7</a>.',
   ],
   '3': [
     'For the main route, the same working copy from course steps 1–2 is open, and its list of changes is empty. A link to the accepted merge request and your personal course step 2 branch are enough. If needed, the organizer provides the exact version.',
@@ -60,6 +62,7 @@ export const prerequisites: GuideContent['prerequisites'] = {
     'Kilo with an approved model is available in VS Code; the product owner, analyst, and tech lead are ready to review the result; the architect joins when triggers apply or in case of disagreement.',
   ],
   '0a': [
+    'On Windows or a virtual desktop (VDI), <a href="../corporate-resources.html#installation-request">submit an installation request</a> and get approval from information security and IT before you install anything.',
     'Set up Git, VS Code and a new practice folder outside your work repositories.',
     'For the shared part, get the address of a specific GitLab training repository, access to it, and a reviewer.',
   ],

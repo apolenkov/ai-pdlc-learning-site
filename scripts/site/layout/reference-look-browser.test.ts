@@ -375,20 +375,13 @@ await test('the next step is one secondary button or link and help pages have no
       assert.equal(footer.primary, 0, `${locale}/${path}: no filled button on help`);
     }
   await open('en/implementation-maturity-map.html', 1024);
-  const maturity = await page.evaluate(() => {
-    const nav = document.querySelector('.stage-maturity__next');
-    const primary = [...document.querySelectorAll('.btn--primary')].filter(
-      (button) => button.checkVisibility() && !button.closest('nav[data-global-nav]'),
-    ).length;
-    return {
-      secondary: nav ? nav.querySelectorAll('.btn--secondary').length : 0,
-      linkKind: nav ? nav.querySelectorAll('.btn--link').length : 0,
-      primary,
-    };
-  });
-  assert.equal(maturity.secondary, 1);
-  assert.equal(maturity.linkKind, 1);
-  assert.equal(maturity.primary, 0);
+  const maturity = await page.evaluate(() => ({
+    parts: document.querySelectorAll('.part-switch a').length,
+    buttons: [...document.querySelectorAll('.stage-maturity .btn')].filter((button) =>
+      button.checkVisibility(),
+    ).length,
+  }));
+  assert.deepEqual(maturity, { parts: 2, buttons: 0 }, 'the switch is the only next step');
 });
 
 await test('example and metarepository pages keep a readable column, full-width title and quiet code blocks', async (t) => {

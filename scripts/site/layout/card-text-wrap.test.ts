@@ -140,7 +140,7 @@ await test('metarepository: the short repository name stays intact without chang
 });
 
 await test('course map heading links override arbitrary word wrapping', () => {
-  const heading = rule(mapRhythm, '.course-map__body h4 a');
+  const heading = rule(mapRhythm, '.course-map__body h3 a');
   assert.match(heading, /overflow-wrap:\s*normal/u);
   assert.doesNotMatch(heading, BREAKS_WORD);
 });

@@ -1,9 +1,11 @@
 import type { LearnerStep } from '../../../../../scripts/learner-guide-types.ts';
+import { acceptanceRule } from './stage-2-acceptance-rule.ts';
 
 export const approval: LearnerStep = {
   title: 'Approval; triggers or a dispute bring in the architect',
+  rule: acceptanceRule,
   actions: [
-    'In GitLab, select the product owner in Reviewers. Use @ to invite the analyst and tech lead to comment on the MR. To approve the latest version, the product owner clicks <strong>Approve</strong>. The author does not approve their own request; in training, the curator and team members can take these roles. The shared review and acceptance rule is in <a href="index.html#acceptance-rule">the acceptance rule and merge request guide</a>.',
+    'In GitLab, select the product owner in Reviewers. Use @ to invite the analyst and tech lead to comment on the MR. To approve the latest version, the product owner clicks <strong>Approve</strong>. The author does not approve their own request; in training, the curator and team members can take these roles. The shared review and acceptance rule is in <a href="#acceptance-rule">the acceptance rule and merge request guide</a>.',
     'In GitLab: check the architect triggers: data, integrations, security, performance or a dispute. For any trigger, mention the architect via @ in an MR comment and state in the specification.md header “Architectural review: requested (trigger)”; without triggers — “not required”. If the analyst and tech lead disagree, mark the “dispute” trigger and call the architect in the same MR thread.',
     'When a trigger applies or there is a dispute, the architect writes <code>design.md</code> — creates a branch from the change branch and opens an MR back into the change branch. The tech lead comments on feasibility; the analyst reconciles <code>design.md</code> with the specification, moves the accepted behavior into specification.md and adds a link to <code>design.md</code> in the header.',
     "In GitLab: intent 1 has none of the four triggers. If there is no dispute either, <code>design.md</code> and the architect's involvement are not needed; approval under the acceptance rule applies.",

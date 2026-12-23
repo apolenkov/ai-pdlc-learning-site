@@ -1,16 +1,9 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readdir, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import test from 'node:test';
-import { pathToFileURL } from 'node:url';
 
-import puppeteer, { type Page } from 'puppeteer-core';
+import type { Page } from 'puppeteer-core';
 
-import { buildLearningSite } from '../build/build-learning-pages.ts';
-import { findChrome } from '../../lib/find-chrome.ts';
-
-const LANGUAGES = ['ru', 'en', 'he'] as const;
+import { FIGURE_LANGUAGES, openFigurePages } from './figure-pages-test-support.ts';
 
 /** Labels that leave their figure or cross the side of a box, measured in the page. */
 const misplacedLabels = async (page: Page): Promise<string[]> =>
@@ -44,25 +37,14 @@ const misplacedLabels = async (page: Page): Promise<string[]> =>
   });
 
 await test('figure labels stay inside their boxes in every language', async (t) => {
-  const siteDir = await mkdtemp(join(tmpdir(), 'figure-labels-browser-'));
-  t.after(() => rm(siteDir, { recursive: true, force: true }));
-  await buildLearningSite(siteDir);
-  const browser = await puppeteer.launch({
-    executablePath: await findChrome(),
-    headless: true,
-    args: process.env.CI === 'true' ? ['--no-sandbox'] : [],
-  });
-  t.after(() => browser.close());
-  const page = await browser.newPage();
-  await page.setViewport({ width: 1440, height: 900 });
+  const { page, filesOf, open } = await openFigurePages(t, 'figure-labels-browser-');
 
-  for (const language of LANGUAGES) {
-    const guides = join(siteDir, language, 'guides');
-    const files = (await readdir(guides)).filter((file) => file.endsWith('.html'));
+  for (const language of FIGURE_LANGUAGES) {
+    const files = await filesOf(language);
     let measured = 0;
     const misplaced: string[] = [];
     for (const file of files) {
-      await page.goto(pathToFileURL(join(guides, file)).href, { waitUntil: 'load' });
+      await open(language, file);
       measured += await page.$$eval('.course-figure svg text', (labels) => labels.length);
       misplaced.push(
         ...(await misplacedLabels(page)).map((label) => `${language}/guides/${file}: ${label}`),

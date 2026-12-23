@@ -51,6 +51,7 @@ const runtimeAssets = [
   'buttons.css',
   'site-nav-frame.css',
   'site-nav-phone.css',
+  'site-nav-stages.css',
   'site-nav.css',
   'next-step.css',
   'fonts/inter-latin.woff2',

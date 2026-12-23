@@ -9,10 +9,10 @@ import {
   renderedStepHtml,
 } from './learner-guide-test-support.ts';
 import { renderStrip, STEPS } from '../../docs/pages/sdlc-development/route-strip/strip.ts';
+import { movedAnchor } from '../../docs/pages/sdlc-development/guides/moved-anchors.ts';
 import { nextStep } from '../../docs/pages/sdlc-development/route-strip/path.ts';
 import { crumbItems } from '../../docs/pages/sdlc-development/route-strip/crumbs.ts';
 import { routeState } from '../../docs/pages/sdlc-development/route-strip/model.ts';
-import { readPageSource } from '../site/build/page-parts.ts';
 
 await test('the delivery practicum renders seven role-led steps after step 5 and an archive after merge', async () => {
   const guide = (await loadGuides()).delivery;
@@ -41,9 +41,9 @@ await test('the delivery practicum renders seven role-led steps after step 5 and
   );
   const crumbs = crumbItems({
     home: { label: 'Карта PDLC', href: '../../' },
-    step: STEPS.find((step) => step.id === 'delivery'),
+    stage: { label: 'Реализация', href: 'd1-delivery.html' },
   });
-  assert.equal(crumbs.at(-1)?.label, 'Разработка\u00a0· Шаг\u00a07\u00a0· Практикум разработки');
+  assert.equal(crumbs.at(-1)?.label, 'Реализация', 'the only page of a stage is its last crumb');
   assert.match(
     renderedStepHtml(html, 2)!,
     /course\/&lt;LOGIN&gt;\/stage-4-limit-credit-amount/u,
@@ -95,9 +95,11 @@ await test('the delivery practicum renders seven role-led steps after step 5 and
     /Аналитик —[\s\S]*specs\/credit-calculator\/spec\.md[\s\S]*changes\/archive\//u,
   );
   assert.match(archive, /p1-zachem\.html#step-05/u);
-  const catalog = await readPageSource('guides/index.html');
-  const heading = /<h4>(?:(?!<\/h4>)[^])*id="implementation"[^]*?<\/h4>/u.exec(catalog)?.[0] ?? '';
-  assert.match(heading, /href="d1-delivery\.html"/u, 'the old link opens the practicum on the map');
+  assert.equal(
+    movedAnchor('/ru/guides/index.html', 'implementation'),
+    'd1-delivery.html',
+    'the old link of the map opens the practicum',
+  );
 });
 
 await test('the practicum preserves copied implementation instructions and delivery safeguards', async () => {

@@ -2,28 +2,27 @@ import assert from 'node:assert/strict';
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
 import { build } from 'esbuild';
 
 import { CAPTION_LANGUAGES } from '../captions/caption-delivery.ts';
-import { courseFilmChapters } from './course-film-chapters.ts';
-import { packageFilm } from './course-film-hls.ts';
-import { HLS_LIBRARY } from './film-source.ts';
+import { defaultCourseVoice, type PilotFilm, type Voice } from '../pilot/pilot-video-manifest.ts';
+import { LANDING_VIDEO } from '../player/landing-video.ts';
+import { GUIDE_VIDEO_DIR, verifyVideoAsset } from '../release/video-manifest.ts';
 import {
   COURSE_FILM_MEDIA,
   COURSE_FILM_VOICES,
+  type CourseFilm,
+  type CourseFilmLocale,
   filmAsset,
   filmChaptersId,
-  filmPreview,
   filmSupportingAssets,
   filmVideo,
   readCourseFilms,
-  type CourseFilm,
-  type CourseFilmLocale,
 } from './course-film-catalog.ts';
-import { mapKey } from '../player/guide-video.ts';
-import { LANDING_VIDEO } from '../player/landing-video.ts';
-import { defaultCourseVoice, type PilotFilm, type Voice } from '../pilot/pilot-video-manifest.ts';
-import { GUIDE_VIDEO_DIR, verifyVideoAsset } from '../release/video-manifest.ts';
+import { courseFilmChapters } from './course-film-chapters.ts';
+import { packageFilm } from './course-film-hls.ts';
+import { HLS_LIBRARY } from './film-source.ts';
 
 export const COURSE_FILM_DATA = 'course-film-editions';
 export const COURSE_FILM_PLAYER = 'course-film-audio.js';
@@ -139,32 +138,6 @@ async function copyCourseFilm(media: string, root: string, film: CourseFilm): Pr
   }
 }
 
-/** Both course maps preview the lesson films, whether or not the map page has a film of its own. */
-async function pointMapPreviews(
-  output: string,
-  media: string,
-  films: readonly CourseFilm[],
-): Promise<void> {
-  const previews = new Map(
-    films.flatMap((film) => (film.guide ? [[mapKey(film.guide), film] as const] : [])),
-  );
-  for (const locale of CAPTION_LANGUAGES)
-    for (const map of ['guides/index.html', 'guides/intent.html']) {
-      const page = resolve(output, locale, map);
-      const base = courseFilmBase(page, media);
-      const html = await readFile(page, 'utf8');
-      const pointed = html.replace(
-        /<li data-film="([^"]+)" data-src="[^"]+"[^>]*>/gu,
-        (tag, key: string) => {
-          const film = previews.get(key);
-          const file = film && filmPreview(film, defaultCourseVoice(locale));
-          return file ? setAttribute(tag, 'data-src', base + file) : tag;
-        },
-      );
-      await writeFile(page, pointed);
-    }
-}
-
 export async function addCourseFilmEditions(output: string, root: string): Promise<void> {
   const films = await readCourseFilms(root);
   const media = resolve(output, COURSE_FILM_MEDIA);
@@ -176,7 +149,6 @@ export async function addCourseFilmEditions(output: string, root: string): Promi
     outfile: resolve(media, COURSE_FILM_PLAYER),
     format: 'esm',
   });
-  await pointMapPreviews(output, media, films);
   for (const [route, onPage] of courseFilmPages(films)) {
     const page = resolve(output, route);
     const locale = CAPTION_LANGUAGES.find((language) => route.startsWith(`${language}/`)) ?? 'en';

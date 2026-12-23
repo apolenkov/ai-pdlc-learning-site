@@ -36,7 +36,7 @@
   "the team's lead developer: checks feasibility and merges the MR/PR after approval": "ведущий разработчик команды: проверяет реализуемость и сливает запрос после одобрения",
   "the product's shared repository: context, Intents, rules for the model, and links to services. In the course example, it also holds the requirements (openspec/); in the production model, requirements are kept in a separate repository (Store)": "общий репозиторий продукта: контекст, замыслы, правила для модели и ссылки на сервисы. В учебном примере в нём же лежат требования (openspec/); в рабочей модели требования лежат в отдельном репозитории (Store)",
   "Course practice": "Практика курса",
-  "from step {0} to step {1}, then one of two branches: 6a or 6b. Step 7, the “Development workshop” course, is taken separately, after the analysis course": "от шага {0} до шага {1}, затем — одна из ветвей: 6а или 6б. Шаг 7 курса «Практикум разработки» идёт отдельно, после курса анализа",
+  "from step {0} to step {1}, then one of two branches: 6a or 6b. The Implementation stage, the “Development workshop” course, is taken separately, after the analysis course": "от шага {0} до шага {1}, затем — одна из ветвей: 6а или 6б. Этап «Реализация», курс «Практикум разработки», идёт отдельно, после курса анализа",
   "what is needed and why: Problem, Outcome, Boundaries, Success Measures, and Open Questions; in the course on Intent and plan, this file is called the Intent record": "что нужно и зачем: проблема, результат, границы, признаки успеха, открытые вопросы; в курсе про намерение и план этот файл называют записью намерения",
   "Analysis": "Анализ",
   "clarifying the request and the expected outcome": "уточнение запроса и ожидаемого результата",

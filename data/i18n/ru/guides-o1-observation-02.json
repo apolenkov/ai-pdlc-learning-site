@@ -36,11 +36,12 @@
   "Testing and release · Observing the outcome": "Проверка и выпуск · Наблюдение за результатом",
   "Observable result": "Наблюдаемый результат",
   "Moving between guides": "Переход между инструкциями",
-  "← Back to the learning path": "← К учебному маршруту",
   "Course map →": "Карта курса →",
   "Check the outcome the intent promised, not the release itself.": "Проверять обещанный замыслом результат, а не факт выпуска.",
   "Name another explanation and how to check it before deciding.": "Называть другое объяснение и способ его проверить до решения.",
   "For your own change, name the number that shows the promised outcome and when you will check it.": "Для своего изменения назовите число, которое покажет обещанный результат, и когда вы его проверите.",
   "The release passed. Two weeks later nobody knows whether clients still see a payment for an out-of-bound amount, although the intent promised to remove it.": "Выпуск прошёл. Через две недели никто не знает, видят ли клиенты платёж за сумму вне границ, хотя замысел обещал это убрать.",
-  "Your task": "Ваше задание"
+  "Your task": "Ваше задание",
+  "← To the stage map": "← К карте этапов",
+  "Stage map": "Карта этапов"
 }

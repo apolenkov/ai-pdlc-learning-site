@@ -3,137 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The “Intent and plan” course: preparation, four steps for writing an intent record, levels, and a glossary of roles.">
+  <meta name="description" content="Describe the problem, the outcome, and the boundaries, draw up a plan, and get the product owner’s approval.">
   <title>Intent and plan · AI PDLC Learning</title>
   <link rel="stylesheet" href="guide.css">
   <link rel="stylesheet" href="learning-enhancements.css">
+  <link rel="stylesheet" href="course-home.css">
   <link rel="stylesheet" href="progress-panel.css">
   <link rel="stylesheet" data-site-nav-styles href="../site-nav.css">
-<link rel="stylesheet" data-atmos-styles href="../atmosphere.css">
-  <script defer src="__COURSE_ROOT__map-progress.js"></script></head>
+  <link rel="stylesheet" data-atmos-styles href="../atmosphere.css">
+  <script defer src="__COURSE_ROOT__map-progress.js"></script>
+</head>
 <body class="route-page" data-stage="intent" data-course="intent">
   <a class="skip-link" href="#guide-content">Skip to main content</a>
-  <nav class="site-topbar" data-global-nav data-expanded="false" onkeydown="if(event.key==='Escape'&&this.getAttribute('data-expanded')==='true'){this.setAttribute('data-expanded','false');var more=this.querySelector('.site-nav-more');if(more){more.setAttribute('aria-expanded','false');more.focus()}}" aria-label="Main PDLC navigation"><div class="site-topbar__identity"><a class="site-home" data-global-home data-home-link data-nav-item="map" href="__COURSE_ROOT__#sdlc">Map</a><a class="site-global-link" data-nav-item="intent" href="__COURSE_ROOT__guides/intent.html" aria-current="page">Intent and plan</a><a class="site-global-link" data-nav-item="analysis" href="__COURSE_ROOT__guides/index.html">Analysis</a><a class="site-global-link" data-nav-item="reference" href="__COURSE_ROOT__#help">Reference</a><button class="site-nav-more" type="button" aria-expanded="false" onclick="var nav=this.closest('nav');var open=nav.getAttribute('data-expanded')!=='true';nav.setAttribute('data-expanded',open);this.setAttribute('aria-expanded',open)">Menu</button></div><div class="site-page-actions"></div></nav>
+  <nav class="site-topbar" data-global-nav data-place="1 learning page" data-expanded="false" onkeydown="if(event.key==='Escape'&&this.getAttribute('data-expanded')==='true'){this.setAttribute('data-expanded','false');var more=this.querySelector('.site-nav-more');if(more){more.setAttribute('aria-expanded','false');more.focus()}}" aria-label="Main PDLC navigation"><div class="site-topbar__identity"><a class="site-home" data-global-home data-home-link data-nav-item="map" href="__COURSE_ROOT__#sdlc">Map</a><button class="site-stages-open" type="button" popovertarget="site-stages" data-nav-item="stages" aria-current="true">Stages</button><ul class="site-stages" id="site-stages" popover role="list" aria-label="Stages"><li><a class="site-stages__prep" href="__COURSE_ROOT__guides/preparation.html"><b>Preparation</b><span>4 lessons</span></a></li><li class="site-stages__row is-current"><span class="site-stages__sign" aria-hidden="true">1</span><span class="site-stages__title"><b id="menu-stage-1">Intent and plan</b><span>4 steps</span></span><span class="site-stages__parts"><a id="menu-stage-1-learning" href="__COURSE_ROOT__guides/intent.html" aria-current="page" aria-labelledby="menu-stage-1-learning menu-stage-1">Learning</a><a id="menu-stage-1-levels" href="__COURSE_ROOT__intent-maturity-map.html" aria-labelledby="menu-stage-1-levels menu-stage-1">Maturity level</a></span></li><li class="site-stages__row"><span class="site-stages__sign" aria-hidden="true">2</span><span class="site-stages__title"><b id="menu-stage-2">Requirements analysis</b><span>6 steps</span></span><span class="site-stages__parts"><a id="menu-stage-2-learning" href="__COURSE_ROOT__guides/index.html" aria-labelledby="menu-stage-2-learning menu-stage-2">Learning</a><a id="menu-stage-2-levels" href="__COURSE_ROOT__analysis-maturity-map.html" aria-labelledby="menu-stage-2-levels menu-stage-2">Maturity level</a></span></li><li class="site-stages__row"><span class="site-stages__sign" aria-hidden="true">3</span><span class="site-stages__title"><b id="menu-stage-3">Architecture and design</b><span>1 lesson</span></span><span class="site-stages__parts"><a id="menu-stage-3-learning" href="__COURSE_ROOT__guides/a1-architecture.html" aria-labelledby="menu-stage-3-learning menu-stage-3">Learning</a><a id="menu-stage-3-levels" href="__COURSE_ROOT__architecture-maturity-map.html" aria-labelledby="menu-stage-3-levels menu-stage-3">Maturity level</a></span></li><li class="site-stages__row"><span class="site-stages__sign" aria-hidden="true">4</span><span class="site-stages__title"><b id="menu-stage-4">Implementation</b><span>1 lesson</span></span><span class="site-stages__parts"><a id="menu-stage-4-learning" href="__COURSE_ROOT__guides/d1-delivery.html" aria-labelledby="menu-stage-4-learning menu-stage-4">Learning</a><a id="menu-stage-4-levels" href="__COURSE_ROOT__implementation-maturity-map.html" aria-labelledby="menu-stage-4-levels menu-stage-4">Maturity level</a></span></li><li class="site-stages__row"><span class="site-stages__sign" aria-hidden="true">5</span><span class="site-stages__title"><b id="menu-stage-5">Testing</b><span>1 lesson</span></span><span class="site-stages__parts"><a id="menu-stage-5-learning" href="__COURSE_ROOT__guides/t1-testing.html" aria-labelledby="menu-stage-5-learning menu-stage-5">Learning</a><a id="menu-stage-5-levels" href="__COURSE_ROOT__testing-maturity-map.html" aria-labelledby="menu-stage-5-levels menu-stage-5">Maturity level</a></span></li><li class="site-stages__row"><span class="site-stages__sign" aria-hidden="true">6</span><span class="site-stages__title"><b id="menu-stage-6">Release</b><span>1 lesson</span></span><span class="site-stages__parts"><a id="menu-stage-6-learning" href="__COURSE_ROOT__guides/r1-release.html" aria-labelledby="menu-stage-6-learning menu-stage-6">Learning</a><a id="menu-stage-6-levels" href="__COURSE_ROOT__release-maturity-map.html" aria-labelledby="menu-stage-6-levels menu-stage-6">Maturity level</a></span></li><li class="site-stages__row"><span class="site-stages__sign" aria-hidden="true">7</span><span class="site-stages__title"><b id="menu-stage-7">Monitoring</b><span>1 lesson</span></span><span class="site-stages__parts"><a id="menu-stage-7-learning" href="__COURSE_ROOT__guides/o1-observation.html" aria-labelledby="menu-stage-7-learning menu-stage-7">Learning</a><a id="menu-stage-7-levels" href="__COURSE_ROOT__observation-maturity-map.html" aria-labelledby="menu-stage-7-levels menu-stage-7">Maturity level</a></span></li></ul><a class="site-global-link" data-nav-item="reference" href="__COURSE_ROOT__#help">Reference</a><button class="site-nav-more" type="button" aria-expanded="false" onclick="var nav=this.closest('nav');var open=nav.getAttribute('data-expanded')!=='true';nav.setAttribute('data-expanded',open);this.setAttribute('aria-expanded',open)">Menu</button></div><div class="site-page-actions"></div></nav>
   <div class="shell">
     <header class="head">
       <div class="head__body">
-        <p class="head__kind">PDLC stage 1</p>
         <h1>Intent and plan</h1>
-        <p class="head__goal">The “Intent and plan” course: preparation, four steps for writing an intent record, levels, and a glossary of roles.</p>
-        <div class="head__actions">
-          <div class="continue">
-            <a class="btn btn--primary hero-start" href="p1-zachem.html" data-continue>Start learning<svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a>
-            <p class="continue-next" data-continue-next></p>
-          </div>
-          <a class="btn btn--secondary" href="s1-git.html">Analysis course: step 1 “Requirements in Git”</a>
-        </div>
-        <p class="head__lead">First, we briefly write down the problem, the expected effect, what we leave untouched, and which changes make up the result. Then the record is reviewed, and the product owner approves it.</p>
-        <p class="head__lead">intent.md is the intent record file: one short document per request. It lives in Git next to the code. Git is a version control system: it remembers who changed the document and when, and which version was accepted.</p>
-        <p class="head__lead">PDLC is the product lifecycle from idea to observation. The intent stage comes first: the accepted intent record, with its revision, becomes the input to the “Requirements Analysis” stage.</p>
+        <p class="head__goal">Describe the problem, the outcome, and the boundaries, draw up a plan, and get the product owner’s approval.</p>
+        <div class="head__actions"><a class="btn btn--primary hero-start" href="i1-effect.html" data-continue>Start<svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a></div>
+        <p class="head__first"><a href="preparation.html">New here? Preparation first: 4 lessons →</a></p>
       </div>
-      <dl class="facts">
-        <div><dt>Verifiable learning outcome</dt><dd>An accepted intent record with a Git version number (revision) that can be handed off to analysis.</dd></div>
-        <div><dt>Instructions</dt><dd>Windows, Linux, and macOS</dd></div>
-      </dl>
     </header>
 
     <main id="guide-content" tabindex="-1">
       <!-- course-map:start -->
-      <!-- The course map is generated into guides/intent/course-map.html by `scripts/site/navigation/course-map.ts --write`; the build splices it in, so this page stays below the agent-size-guard limit. -->
+      <!-- The list of steps is generated into guides/intent/course-map.html by `scripts/site/navigation/course-map.ts --write`; the build splices it in. -->
 <!-- course-map:end -->
-      <section class="progress-panel" id="progress-panel" aria-labelledby="progress-panel-title">
-        <h2 id="progress-panel-title">Your progress</h2>
-        <p class="progress-panel__summary"><span id="pp-steps"></span> <span id="pp-video"></span></p>
-        <p class="progress-panel__note">Progress is kept only in this browser.</p>
-        <div class="progress-panel__actions" id="pp-actions" hidden>
-          <button type="button" class="btn btn--secondary btn--s" id="pp-save">Save to a file</button>
-          <button type="button" class="btn btn--secondary btn--s" id="pp-load">Load from a file</button>
-          <button type="button" class="btn btn--secondary btn--s" id="pp-clear">Clear progress</button>
-          <button type="button" class="btn btn--secondary btn--s" id="pp-confirm" hidden>Clear all progress</button>
-          <button type="button" class="btn btn--secondary btn--s" id="pp-cancel" hidden>Cancel</button>
-          <input type="file" accept="application/json,.json" id="pp-file" hidden>
-        </div>
+      <section class="progress-panel" id="progress-panel" aria-label="Your progress">
+        <details class="map-fold">
+          <summary id="pp-steps">Your progress</summary>
+          <p class="progress-panel__note">Progress is kept only in this browser.</p>
+          <div class="progress-panel__actions" id="pp-actions" hidden>
+            <button type="button" class="btn btn--secondary btn--s" id="pp-save">Save to a file</button>
+            <button type="button" class="btn btn--secondary btn--s" id="pp-load">Load from a file</button>
+            <button type="button" class="btn btn--secondary btn--s" id="pp-clear">Clear progress</button>
+            <button type="button" class="btn btn--secondary btn--s" id="pp-confirm" hidden>Clear all progress</button>
+            <button type="button" class="btn btn--secondary btn--s" id="pp-cancel" hidden>Cancel</button>
+            <input type="file" accept="application/json,.json" id="pp-file" hidden>
+          </div>
+        </details>
         <p class="progress-panel__message" role="status" id="pp-message"></p>
-      </section>
-      <!-- The block "How to use the map" with the overview film. The manifest of the film exists (video/intent-overview).
-       The slot #intent-overview-film is empty while the page is built without films, and the rule
-       .map-howto--film-gated:has(.map-howto__film:empty) hides the block; a build with
-       PAGES_WITH_VIDEO=1 puts the player into the slot and the whole block appears. -->
-      <section class="map-howto map-howto--film-gated" id="how-to-use-map" aria-labelledby="how-to-use-map-title">
-        <div class="map-howto__head">
-          <h2 id="how-to-use-map-title">How to use the map</h2>
-        </div>
-        <p class="map-howto__legend"><span class="map-howto__key"><i aria-hidden="true"></i>dot — guide</span><span class="map-howto__key is-selfchecked"><i aria-hidden="true"></i>completed: every self-check item is marked</span><span class="map-howto__key is-current"><i aria-hidden="true"></i>ring — you stopped here</span></p>
-        <div class="map-howto__film" id="intent-overview-film"></div>
-      </section>
-<section class="comparison" aria-labelledby="before-after-title">
-        <h2 id="before-after-title">Problem → goal</h2>
-        <div class="comparison-row">
-          <div class="comparison-pair"><div><h3>Now</h3><ul>
-          <li>The request arrives by email with a ready-made solution: “add a ‘Clear’ button”.</li>
-          <li>The effect is not stated as a number, and the boundaries are incomplete.</li>
-          <li>A month later, the “we didn't ask for this” argument begins.</li>
-        </ul></div>
-          <div><h3>Goal</h3><ul>
-          <li>intent.md in Git: the problem in the user's words.</li>
-          <li>Support currently receives 42 requests per week. The target for March is 25 or fewer. Both figures are examples.</li>
-          <li>The boundaries and the change plan are stated; there is one approval, from the product owner.</li>
-        </ul></div></div>
-        </div>
-      </section>
-      <section class="course-surface" aria-labelledby="course-introduction-title">
-        <h2 id="course-introduction-title">Preparation</h2>
-        <h3>Required</h3>
-        <ul>
-          <li><a href="p1-zachem.html">Why change the process</a> — why documents live in Git and are accepted through merge requests.</li>
-          <li><a href="p2-git.html">Markdown, Git and GitLab</a> — Markdown is a text format with markup, Git stores versions, and GitLab manages branches and merge requests.</li>
-        </ul>
-        <h3>Recommended</h3>
-        <ul>
-          <li><a href="p3-sdd.html">SDD and OpenSpec</a> — SDD (spec-driven development) leads from a verifiable document to code, and OpenSpec breaks requirements down into separate changes.</li>
-          <li><a href="p4-metarepository.html">Metarepository</a> — the shared product folder: product boundaries, a glossary of terms, and working rules.</li>
-        </ul>
-        <p>The map shows the preparation in order; you can skip these two parts and go to step 1 after “Markdown, Git, and GitLab”.</p>
-      </section>
-      <nav class="learning-path" aria-label="Course route">
-        <p class="route-block-title">Route · four steps <span>after preparation, if needed</span></p>
-        <ol><li><a href="i1-effect.html"><strong>Step 1 · Problem and outcome</strong></a></li><li><a href="i2-bounds.html"><strong>Step 2 · Boundaries and questions</strong></a></li><li><a href="i3-plan.html"><strong>Step 3 · Change plan</strong></a></li><li><a href="i4-accept.html"><strong>Step 4 · Review and approval</strong></a></li></ol>
-        <p class="learning-path__note">One training example for all steps: a loan calculator. Each step adds its own sections to a single intent.md.</p>
-      </nav>
-      <section class="course-surface" aria-labelledby="levels-title">
-        <h2 id="levels-title">How to reach the level</h2>
-        <p>The course brings the team to level 3, “In the repository with approval”. The signs of all levels are on the <a href="../intent-maturity-map.html">intent maturity map</a>.</p>
-      </section>
-      <section class="course-surface" aria-labelledby="roles-title">
-        <h2 id="roles-title">Glossary of roles</h2>
-        <dl>
-          <dt>Product owner</dt><dd>writes and approves the intent record (effect and boundaries), and in the analysis course approves the specification (verifiable requirements).</dd>
-        </dl>
-      </section>
-      <section class="course-surface" aria-labelledby="handoff-title">
-        <h2 id="handoff-title">Handoff to analysis</h2>
-        <p id="acceptance-rule">Acceptance requires comments from the tech lead (whether the plan is feasible) and the analyst (whether the record is sufficient for analysis) on the latest version, plus one approval from the product owner. Approval applies to a specific revision: after changes to the meaning, it must be obtained again.</p>
-        <p>The analyst records the handoff in a comment on the approved MR: who accepted it, a link to the MR, the full commit hash (SHA), the path to intent.md, and the identifier of the selected plan line (change-N). Each analysis change references its own plan item and this revision; the accepted document is not modified. <a href="i4-accept.html#step-05">Procedure and a sample handoff record</a>.</p>
-        <p><a href="index.html">Analysis course</a> — a standalone training example based on the same calculator inquiry, not a continuation of your branch. In its <a href="p1-zachem.html#step-04">preparation</a> you will draft a separate concept using a short template; the handed-off change-N is not carried out there.</p>
-        <ul>
-          <li><a href="i1-effect.html">Step 1 · Problem and outcome</a></li>
-          <li><a href="i2-bounds.html">Step 2 · Boundaries and questions</a></li>
-          <li><a href="i3-plan.html">Step 3 · Change plan</a></li>
-          <li><a href="i4-accept.html">Step 4 · Review and approval</a></li>
-          <li><a href="index.html">Analysis course map</a></li>
-        </ul>
-      </section>
-      <section class="route-outcome" aria-labelledby="route-outcome-title">
-        <div>
-          <span class="route-kind">Final assessment</span>
-          <h2 id="route-outcome-title">The intent is accepted and ready to be handed off to analysis</h2>
-          <p>Steps 1–4: problem and outcome, boundaries and questions, change plan, review and approval. The course takes you up to the accepted record; confirming the effect happens after release, outside the course.</p>
-        </div>
-        <ol>
-          <li><strong>Record in Git</strong><span>intent.md based on the template: the sections are filled in, and unknowns are written as questions with an addressee, a source, and a deadline.</span></li>
-          <li><strong>Two checks</strong><span>The structure linter checks the form, and the reviewer checks the meaning; the check command is in <a href="i4-accept.html">step 4</a>; the tech lead's and the analyst's comments are resolved.</span></li>
-          <li><strong>Approval and handoff</strong><span>Approval follows <a href="#acceptance-rule">acceptance rule</a>; the handoff record names the revision and the change-N plan lines.</span></li>
-        </ol>
       </section>
     </main>
   </div>

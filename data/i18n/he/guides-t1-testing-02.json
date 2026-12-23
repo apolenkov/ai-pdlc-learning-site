@@ -73,5 +73,6 @@
   "Tie each outcome to a code revision.": "לקשור כל תוצאה לגרסת קוד.",
   "For one requirement of your own, write the boundary, invalid input, external failure, and where each is checked.": "לדרישה אחת שלכם כתבו את הגבול, את הקלט השגוי, את הכשל החיצוני ואיפה כל אחד נבדק.",
   "The developer says “it works”. The product owner asks whether 9 999 ₽ still shows the old payment. A table with data, expected result and revision answers that.": "המפתח אומר ״זה עובד״. בעל המוצר שואל אם ב־9,999 ₽ עדיין מוצג התשלום הקודם. על כך עונה טבלה עם נתונים, תוצאה צפויה וגרסה.",
-  "Your task": "המשימה שלכם"
+  "Your task": "המשימה שלכם",
+  "← To the stage map": "→ למפת השלבים"
 }

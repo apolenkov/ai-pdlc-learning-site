@@ -1,6 +1,6 @@
+import type { LearnerStep } from '../../../../../scripts/learner-guide-types.ts';
 import { approval } from './stage-2-approval.ts';
 import { merge } from './stage-2-merge.ts';
-import type { LearnerStep } from '../../../../../scripts/learner-guide-types.ts';
 
 export const steps: LearnerStep[] = [
   {
@@ -54,7 +54,7 @@ export const steps: LearnerStep[] = [
     actions: [
       'In GitLab: the author opens <strong>Merge requests → New merge request</strong> in your fork: source <code>course/your_login/stage-2-reset</code>, target <code>course/your_login/stage-1-error-result</code>. Check both branches and click <strong>Create merge request</strong>.',
       'In GitLab: add the Jira issue link, the eight expected scenarios, and the checks you actually ran to the request description. In Jira, replace the input link with a single link to this request.',
-      'In GitLab: open <strong>Changes</strong>; only step 2 changes on top of your step 1 result are expected. In the field <strong>Reviewers</strong> assign the product owner. Invite the others using @ as described in <a href="index.html#acceptance-rule">the acceptance rule and merge request guide</a>; give the link to the organizer.',
+      'In GitLab: open <strong>Changes</strong>; only step 2 changes on top of your step 1 result are expected. In the field <strong>Reviewers</strong> assign the product owner. Invite the others using @ as described in <a href="#acceptance-rule">the acceptance rule and merge request guide</a>; give the link to the organizer.',
       'In GitLab: the reviewer reads the full file and Changes, clicks the comment button on a specific line, writes what is unclear, why it gets in the way of the review, and what to clarify, then submits the comment.',
       'In VS Code: the author moves the agreed behavior into specification.md in the same step 2 branch. Repeat file selection, the diff check, Commit, and Push using the commands from <a href="#step-05">of the save step</a>. The edit will appear in the same request. In the next step, send it for re-review.',
     ],

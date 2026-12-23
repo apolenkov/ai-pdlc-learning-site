@@ -30,9 +30,10 @@ await test('the self-check, the last card and the reset question speak Hebrew in
     { timeout: 5000 },
   );
   assert.equal(
-    await page.$eval('#progress-panel h2', (heading) => heading.textContent.trim()),
+    await page.$eval('#progress-panel', (panel) => panel.getAttribute('aria-label')),
     'ההתקדמות שלכם',
   );
+  await page.click('#pp-steps');
   await page.click('#pp-clear');
   await page.waitForFunction(
     () => document.querySelector<HTMLElement>('#pp-confirm')?.hidden === false,
@@ -48,5 +49,8 @@ await test('the self-check, the last card and the reset question speak Hebrew in
     { timeout: 5000 },
   );
   assert.equal(dialogs, 0, 'the confirmation stands in the panel, not in a browser dialog');
-  assert.match(await page.$eval('#pp-steps', (node) => node.textContent), /^הושלמו 0 מתוך 10/u);
+  assert.match(
+    await page.$eval('#pp-steps', (node) => node.textContent),
+    /^הושלמו 0 מתוך 6 שלבים$/u,
+  );
 });

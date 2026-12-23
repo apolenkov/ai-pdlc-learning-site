@@ -53,29 +53,22 @@ function links(html: string) {
   });
 }
 
-/** Outside the map only these links open a guide, in page order: the button, the line for those who know Git and SDD, the maturity levels, and the Git map. */
-const GUIDE_LINKS_OUTSIDE_MAP = [
-  'p1-zachem.html',
-  's1-git.html',
-  's1-git.html',
-  's2-review.html',
-  's3-openspec.html',
-  'p2-git.html#git-process-title',
-];
+/** Outside the list of steps only the main button opens a lesson. */
+const GUIDE_LINKS_OUTSIDE_MAP = ['s1-git.html'];
+const ANALYSIS = new Set(['1', '2', '3', '4-team', '3-star', '4-new', '4-legacy']);
 
 function assertIndexGuides(source: string) {
   const index = source.replace(/<template\b[^>]*>[^]*?<\/template>/giu, '');
   const map = /<!-- course-map:start -->([^]*?)<!-- course-map:end -->/u.exec(index)?.[1];
   assert.ok(map, 'the course index has a map');
-  const mapLinks = [...withoutComments(map).matchAll(/<h4\b[^>]*>([^]*?)<\/h4>/giu)].flatMap(
+  const mapLinks = [...withoutComments(map).matchAll(/<h3\b[^>]*>([^]*?)<\/h3>/giu)].flatMap(
     ([, heading]) => links(heading!),
   );
   for (const [id, { file, title }] of Object.entries(guideNames)) {
-    if (/^i\d$/u.test(id)) continue;
     assert.deepEqual(
       mapLinks.filter((link) => link.href === file).map((link) => link.label),
-      [title],
-      `${file}: one map heading links to the stable route under the guide title`,
+      ANALYSIS.has(id) ? [title] : [],
+      `${file}: one map heading links to the stable route of an analysis step, none to another lesson`,
     );
   }
   const files = new Set(Object.values(guideNames).map(({ file }) => file));
@@ -88,7 +81,7 @@ function assertIndexGuides(source: string) {
   );
 }
 
-await test('the course index names each guide at its stable route once, in the map', async () => {
+await test('the analysis page names each of its steps at its stable route once, in the map', async () => {
   for (const [id, route] of Object.entries(routes))
     assert.equal(guideNames[id]!.file, route, `${id}: registry file matches the stable route`);
   const index = resolveCourseNames(
@@ -143,13 +136,17 @@ await test('guide titles and redirects match their stable routes', async () => {
       stub.includes('href="s1-git.html"'),
     'a stub forwards, keeps the #step anchor and has a link',
   );
-  // The retired analysis map opens the levels block; its own anchor replaces the old one, not a second «#».
-  assert.deepEqual(
+  assert.equal(
     pageRedirects.find((item) => item.outputPath === 'analysis-maturity-map.html'),
-    { outputPath: 'analysis-maturity-map.html', target: 'guides/index.html#maturity-levels' },
+    undefined,
+    'the analysis has a maturity page of its own',
   );
-  const anchored = redirectStub('guides/index.html#maturity-levels');
-  assert.ok(anchored.includes('location.replace("guides/index.html#maturity-levels");'), anchored);
+  // The anchor of a target replaces the old one, not a second «#».
+  const anchored = redirectStub('guides/s2-review.html#acceptance-rule');
+  assert.ok(
+    anchored.includes('location.replace("guides/s2-review.html#acceptance-rule");'),
+    anchored,
+  );
   assert.ok(!anchored.includes('location.hash'), 'an anchored target drops the old anchor');
   for (const outputPath of ['environment-scales.html', 'environment-contours.html'])
     assert.ok(
@@ -246,7 +243,7 @@ await test('course placeholders use unnumbered preparation and stable course and
   assert.equal(resolveCourseNames('{{CARD_STEP:1}}'), '1 «Требования в Git»');
   assert.equal(
     resolveCourseNames('{{NUMBER:4-new}} / {{NUMBER:4-legacy}} / {{NUMBER:delivery}}'),
-    '6а / 6б / 7',
+    '6а / 6б / ',
   );
 });
 
@@ -257,18 +254,14 @@ await test('published catalog resolves the course goal and step names without pl
   );
   assert.ok(
     html.includes(
-      'Научитесь описывать требования в Git через OpenSpec и согласовывать их командой.',
+      'Опишете требования в Git, согласуете их с командой и подготовите к передаче разработчику.',
     ),
   );
-  assert.match(
-    html,
-    /После шага 5\u00a0«Контекст продукта» выберите ветвь шага 6: 6а\u00a0«[^»]+» или 6б\u00a0«[^»]+»; можно обе\./u,
-  );
+  assert.match(html, /Шаг 6 выберите по ситуации: новый продукт, уже существующий или оба\./u);
   assert.doesNotMatch(
     html,
     /\{\{(?:COURSE_TITLE|STEP|SHORT_STEP|CARD_STEP|NUMBER)|map-howto__route/u,
   );
-  assert.match(html, /map-howto__legend/u);
   assert.throws(() => resolveCourseNames('{{STEP:missing}}'), /Unknown course step/u);
 });
 

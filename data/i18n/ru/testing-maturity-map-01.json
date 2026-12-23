@@ -1,19 +1,15 @@
 {
-  "Testing": "Тестирование",
-  "Acceptance criteria, test data, run results, and recorded defects.": "Критерии приемки, тестовые данные, результаты запусков и зарегистрированные дефекты.",
   "Core scenarios are checked": "Проверяются основные сценарии",
   "Check the expected outcome and at least one important boundary case for each accepted change. Record any defects with reproduction steps.": "Для принятого изменения проверяются ожидаемый результат и хотя бы один важный граничный случай. Найденные дефекты записываются со способом воспроизведения.",
   "AI suggests scenarios from the requirements and helps prepare test data. A reviewer chooses the applicable cases manually.": "ИИ предлагает сценарии по требованиям и помогает составить тестовые данные. Проверяющий вручную выбирает применимые случаи.",
   "The tester confirms the reproduction steps and result against the input revision. List any untested scenarios explicitly.": "Тестировщик подтверждает шаги воспроизведения и результат на входной ревизии. Непроверенные сценарии явно перечислены.",
-  "Link risks and acceptance criteria to a repeatable regression test suite.": "Связать риски, критерии приемки и повторяемый набор регрессионных тестов.",
   "Risks are covered by regression tests": "Риски покрыты регрессией",
   "Scenarios are derived from requirements and risks. Key repeatable checks are automated and run for every change. Defects have a priority and a verified fix.": "Сценарии выведены из требований и рисков. Ключевые повторяемые проверки автоматизированы и запускаются для каждого изменения; дефекты имеют приоритет и подтвержденное исправление.",
   "AI suggests missing boundary cases and draft automated tests. The team checks expected results and removes tests based on unverified assumptions.": "ИИ предлагает недостающие граничные случаи и черновые автотесты. Команда проверяет ожидаемые результаты и исключает тесты, основанные на неподтвержденных догадках.",
   "The responsible tester checks criteria coverage, flaky checks, and regression results for a specific revision.": "Ответственный тестировщик проверяет покрытие критериев, нестабильные проверки и результаты регрессии на конкретной ревизии.",
-  "Agree on sufficient evidence and how to decide about residual risks.": "Согласовать порог достаточных доказательств и порядок решения об остаточных рисках.",
   "Results support acceptance": "Результаты обосновывают приемку",
   "The test plan covers acceptance criteria and significant risks. Results link to a revision, environment, and data set. The accepting person can see known defects and residual risks.": "План проверок покрывает критерии и значимые риски. Результаты привязаны к ревизии, среде и набору данных; известные дефекты и остаточные риски доступны принимающему лицу.",
   "AI compares criteria with results and identifies gaps. Its findings remain suggestions until a tester confirms them.": "ИИ сопоставляет критерии с результатами и отмечает пробелы. Его выводы остаются подсказками до подтверждения тестировщиком.",
   "The designated person reviews the evidence and residual risks and explicitly records whether the change is ready or needs more work.": "Назначенный принимающий человек изучает доказательства и остаточные риски и явно фиксирует решение о готовности или возврате на доработку.",
-  "Pass the quality decision and verified revision identifier to the release stage.": "Передать принятое решение о качестве и идентификатор проверенной ревизии этапу выпуска."
+  "Check the acceptance criteria, test data, run results, and recorded defects.": "Проверяйте по критериям приёмки, тестовым данным, результатам запусков и записанным дефектам."
 }

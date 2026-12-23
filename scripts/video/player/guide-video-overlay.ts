@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+
 import names from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import {
   routeLabel,
@@ -30,22 +31,19 @@ const overlayLabel = (
   return onIntentPage ? 'Video: Intent and plan course' : 'Video: course map';
 };
 
-const optionalMark = (target: PathTarget): string =>
-  target.optional === true ? ' (optional)' : '';
-
-const courseMap = (target: PathTarget | undefined): boolean =>
-  target !== undefined && target.step === undefined && target.href.includes('#course-map');
+const stageMap = (target: PathTarget | undefined): boolean =>
+  target !== undefined && target.step === undefined && target.href.includes('#sdlc');
 
 const routeEnding = (next: readonly PathTarget[]): string => {
   const first = next[0];
-  if (next.length === 1 && courseMap(first) && first) {
+  if (next.length === 1 && stageMap(first) && first) {
     return `End of course · <a href="${escapeHtml(first.href)}">${escapeHtml(followingLabel(first))}</a>`;
   }
   if (next.length) {
     const links = next
       .map(
         (target) =>
-          `<a href="${escapeHtml(target.href)}">${escapeHtml(followingLabel(target))}${optionalMark(target)}</a>`,
+          `<a href="${escapeHtml(target.href)}">${escapeHtml(followingLabel(target))}</a>`,
       )
       .join(' or ');
     return `Next — ${links}`;

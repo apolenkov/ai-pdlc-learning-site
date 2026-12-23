@@ -31,5 +31,7 @@
   "The change is handed over without implementation: the code is unchanged and .workspace stays read-only.": "השינוי נמסר בלי מימוש: הקוד לא השתנה ו-.workspace נשאר לקריאה בלבד.",
   "The developer has one message with five fields: store name, requirements folder path, planning version, service version and the list of active changes. Tasks stay open; nothing is archived or synced.": "אצל המפתח הודעה אחת עם חמישה שדות: שם המאגר, נתיב תיקיית הדרישות, גרסת התכנון, גרסת השירות ורשימת השינויים הפעילים. המשימות פתוחות; לא בוצעו ארכוב או סנכרון.",
   "Code is changed only later, in the development stage, after a separate permission.": "את הקוד משנים רק בהמשך, בשלב הפיתוח, אחרי הרשאה נפרדת.",
-  "Stop the handoff and fix it by hand: take the code and the copies from .workspace out of the request. Do not archive the change and do not force-push.": "עצרו את המסירה ותקנו ביד: הוציאו מהבקשה את הקוד ואת העותקים מ-.workspace. אל תארכבו את השינוי ואל תעשו force push."
+  "Stop the handoff and fix it by hand: take the code and the copies from .workspace out of the request. Do not archive the change and do not force-push.": "עצרו את המסירה ותקנו ביד: הוציאו מהבקשה את הקוד ואת העותקים מ-.workspace. אל תארכבו את השינוי ואל תעשו force push.",
+  "Step 6a “Starting requirements for a new product”": "שלב 6א \"דרישות ראשונות למוצר חדש\"",
+  "Next: Step 6a “Starting requirements for a new product”": "הבא: שלב 6א \"דרישות ראשונות למוצר חדש\""
 }

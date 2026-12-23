@@ -40,7 +40,7 @@ export const check: LearnerCheck[] = [
   },
   {
     id: 'validate-form-review-meaning',
-    text: 'I know the limits <code>openspec validate</code>: it checks the form; review checks meaning and completeness against the <a href="index.html#acceptance-rule">acceptance rule</a>.',
+    text: 'I know the limits <code>openspec validate</code>: it checks the form; review checks meaning and completeness against the <a href="s2-review.html#acceptance-rule">acceptance rule</a>.',
     answer: {
       expected:
         'A change can pass the command and still miss a scenario or say the wrong number. Only people find that.',

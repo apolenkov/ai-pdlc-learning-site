@@ -23,7 +23,6 @@
   "Is the header complete — initiator, decision owner, status, source (request, task or interview) — and is the problem described without a solution, with no wording like “add a button”?": "האם הכותרת כוללת יוזם, אחראי להחלטה, סטטוס ומקור (פנייה, משימה או ריאיון)? האם הבעיה מתוארת בלי לקבוע את הפתרון מראש, למשל בניסוח כמו ״להוסיף כפתור״?",
   "Header: initiator, decision owner, status, source. Five parts: Problem, Outcome, Boundaries, Success Measures, Open Questions. Anything unconfirmed stays a question, not a fact. Blank template for your own file": "בכותרת: היוזם, האחראי להחלטה, הסטטוס והמקור. חמשת החלקים הם הבעיה, התוצאה, הגבולות, סימני ההצלחה והשאלות הפתוחות. כל פרט שטרם אומת נשאר שאלה פתוחה, ולא עובדה. תבנית ריקה לקובץ שלכם",
   "Development stage, outside this course": "שלב הפיתוח, מחוץ לקורס הזה",
-  "Development stage, outside the analysis course — covered in step 7 “Development workshop”: when an implemented change is archived, its folder stays in the archive. The files and Git history show who changed the requirements, when and why.": "זהו שלב בפיתוח, מחוץ לקורס הניתוח. לומדים עליו בשלב 7 ״סדנת פיתוח״. אחרי העברת השינוי שמומש לארכיון, תיקייתו נשמרת שם. הקבצים וההיסטוריה ב־Git מראים מי שינה את הדרישות, מתי ומדוע.",
   "I already know the development lifecycle and the analysis roles": "אני כבר מכיר את מחזור החיים של הפיתוח ואת תפקידי הניתוח",
   "in Git": "ב־Git",
   "in your own analysis exercises folder. Do not overwrite the course's accepted Intent document. Compare your new document with the worked example and explain each difference.": "בתיקיית התרגילים שלכם לניתוח דרישות. אל תדרסו את מסמך הכוונה שהתקבל בקורס. השוו את המסמך החדש לדוגמה המוסברת והסבירו כל הבדל.",
@@ -48,7 +47,6 @@
   "what is out of scope is stated;": "מצוין מה מחוץ לתחום;",
   "the product's shared repository: context, Intents, rules for the model, and links to services. In the course example, it also holds the requirements (openspec/); in the production model, requirements are kept in a separate repository (Store).": "המאגר המשותף של המוצר: ההקשר, מסמכי הכוונה, כללי המודל והקישורים לשירותים. בדוגמת הקורס גם הדרישות נמצאות בו (openspec/); במודל העבודה הדרישות נשמרות במאגר נפרד (Store).",
   "remaining ≈ 54 min videos": "נותרו ≈ 54 דקות של סרטונים",
-  "from step 1 “Requirements in Git” to step 5 “Product context”, then one of two branches: 6a or 6b. Step 7, the “Development workshop” course, is taken separately, after the analysis course.": "משלב 1 ״דרישות ב־Git״ ועד שלב 5 ״הקשר המוצר״, ומשם לאחד משני הענפים: 6א או 6ב. שלב 7, הקורס ״סדנת פיתוח״, נלמד בנפרד, אחרי קורס ניתוח הדרישות.",
   "change folder and approval (step 5) →": "תיקיית השינוי והאישור (שלב 5) ←",
   "writes design.md if needed": "כותב design.md לפי הצורך",
   "writes the Spec": "כותב מפרט",
@@ -61,5 +59,8 @@
   "the success criterion can be observed or measured;": "ניתן לראות או למדוד את סימן ההצלחה;",
   "acceptance by people": "קבלה בידי בני אדם",
   "the problem is described without a ready-made solution;": "הבעיה מתוארת ללא פתרון מוכן;",
-  "peer review of the requirements before acceptance.": "סקירת עמיתים של הדרישות לפני אישור."
+  "peer review of the requirements before acceptance.": "סקירת עמיתים של הדרישות לפני אישור.",
+  "Four preparations → the Intent and plan stage → steps 1–5 → step 6 branches: new or existing product → the Implementation stage. On a narrow screen, the diagram scrolls within its block.": "ארבע יחידות הכנה ← שלב כוונה ותוכנית ← שלבים 1–5 ← שני הענפים של שלב 6: מוצר חדש או מוצר קיים ← שלב המימוש. במסך צר אפשר לגלול את התרשים בתוך המסגרת.",
+  "Development stage, outside the analysis course — covered in the Implementation stage: when an implemented change is archived, its folder stays in the archive. The files and Git history show who changed the requirements, when and why.": "זהו שלב בפיתוח, מחוץ לקורס הניתוח. לומדים עליו בשלב המימוש. אחרי העברת השינוי שמומש לארכיון, תיקייתו נשמרת שם. הקבצים וההיסטוריה ב־Git מראים מי שינה את הדרישות, מתי ומדוע.",
+  "from step 1 “Requirements in Git” to step 5 “Product context”, then one of two branches: 6a or 6b. The Implementation stage, the “Development workshop” course, is taken separately, after the analysis course.": "משלב 1 ״דרישות ב־Git״ ועד שלב 5 ״הקשר המוצר״, ומשם לאחד משני הענפים: 6א או 6ב. שלב המימוש, הקורס ״סדנת פיתוח״, נלמד בנפרד, אחרי קורס ניתוח הדרישות."
 }

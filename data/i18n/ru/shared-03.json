@@ -71,7 +71,7 @@
   "Agreed source first → folders and branch → plan → separate permission to write code. These commands check the preparation and the plan; they don't do the implementation.": "Сначала согласованный источник → папки и ветка → план → отдельное разрешение на код. Эти команды проверяют подготовку и план, а не выполняют реализацию.",
   "Only after permission does the developer carry out the plan, check all accepted requirements and start the service. Green checks on the initial baseline don't mean the new features are ready.": "Только после разрешения разработчик выполняет план, проверяет все принятые требования и запускает сервис. Зелёные проверки исходной основы не означают, что новые функции уже готовы.",
   "Open the URL from the terminal and check the agreed scenarios in the browser. If the branch, root or SHA does not match, stop. Do not discard other people's edits.": "Откройте адрес из терминала и проверьте согласованные сценарии в браузере. При несовпадении ветки, root или SHA остановитесь; не сбрасывайте чужие правки.",
-  "step 7 “Development workshop”": "шаг 7 «Практикум разработки»",
+  "the Implementation stage": "этап «Реализация»",
   "Detailed commands for the developer handoff": "Подробные команды передачи разработчику",
   "Next comes": "Дальше —",
   ": code, independent review, acceptance by the developer and the analyst, merge into main of the forks, and archive.": ": код, независимая проверка, приёмка разработчиком и аналитиком, слияние в main форков и архив.",

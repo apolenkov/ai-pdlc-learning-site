@@ -40,9 +40,6 @@
   "You will see that main is selected.": "תראו שה-main נבחר.",
   "Delete training and service folders only with separate permission, after verifying that all changes are preserved outside the folders being deleted. A clean status is not enough: also check unpublished commits, untracked files and any needed ignored files. A linked Git worktree (an extra working folder) is removed with": "מחקו תיקיות לימוד ושירות רק באישור נפרד, לאחר שווידאתם שכל השינויים מחוץ לתיקיות שנמחקות נשמרו. status נקי אינו מספיק: בדקו גם קומיטים שטרם נשלחו, קובצי untracked וקובצי ignored הדרושים. את ה-Git worktree המקושר (תיקיית עבודה נוספת) מוחקים באמצעות",
   "Fork": "פורק",
-  "Step 7 · Build from agreed requirements": "שלב 7 · בנייה לפי דרישות מוסכמות",
-  "Step 7 · Build from agreed requirements · AI PDLC Learning": "שלב 7 · בנייה לפי דרישות מוסכמות · AI PDLC Learning",
-  "Step 7 · Development workshop": "שלב 7 · סדנת פיתוח",
   "Development stage; the analyst provides support.": "שלב הפיתוח; האנליסט מסייע.",
   "the analyst checks": "האנליסט בודק",
   "without force; first find out how it relates to the main repository. Leave a working set with unsaved code or tasks in place.": "ללא force; תחילה בדקו כיצד הוא קשור למאגר הראשי. השאירו במקום עותק עבודה עם קוד או משימות שלא נשמרו.",
@@ -66,5 +63,7 @@
   "code and scenarios": "קוד ותרחישים",
   "is stored only": "יש רק",
   "do not use: the main spec must be updated.": "לא להשתמש בו: יש לעדכן את המפרט הראשי.",
-  "do not reassign. The prepared code folder (checkout) is described in": "אל תקצו מחדש. תיקיית הקוד המוכנה (checkout) מתוארת ב-"
+  "do not reassign. The prepared code folder (checkout) is described in": "אל תקצו מחדש. תיקיית הקוד המוכנה (checkout) מתוארת ב-",
+  "Development · Build from agreed requirements": "פיתוח · בנייה לפי דרישות מוסכמות",
+  "Development · Build from agreed requirements · AI PDLC Learning": "פיתוח · בנייה לפי דרישות מוסכמות · AI PDLC Learning"
 }

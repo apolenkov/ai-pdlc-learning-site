@@ -13,6 +13,8 @@ export interface RouteStep {
   seconds: number | null;
   branchOf: string | null;
   course?: string;
+  /** The stage as the menu names it; the generated route data carries it for the strip. */
+  stage?: string;
   /** Required lessons complete the course; optional ones add to it. Computed from the step, never stored by hand. */
   required: boolean;
 }
@@ -23,8 +25,42 @@ interface Names {
   guides: Record<string, { short: string; file: string }>;
 }
 
+/** The pages of the course that show their own steps; every other stage is one lesson. */
+export type CoursePart = 'preparation' | 'intent' | 'analysis';
+
+/** The part of the course a step belongs to: a page, the strip and the counts show only its steps. */
+export const partOf = (step: Pick<RouteStep, 'id' | 'group' | 'course'>): string => {
+  if (step.group === 'prep') return 'preparation';
+  if (step.course === 'intent') return 'intent';
+  return step.group === 'practice' ? 'analysis' : step.id;
+};
+
+/** Steps as a reader counts them: the branches of one step are one unit, passed by either branch. */
+export const stepUnits = <Step extends Pick<RouteStep, 'id' | 'branchOf'>>(
+  steps: readonly Step[],
+): Step[][] => {
+  const units = new Map<string, Step[]>();
+  for (const step of steps) {
+    const key = step.branchOf === null ? step.id : `branch-${step.branchOf}`;
+    units.set(key, [...(units.get(key) ?? []), step]);
+  }
+  return [...units.values()];
+};
+
+/** Passed and all steps of a part: 6a or 6b passes step 6. */
+export const countUnits = (
+  steps: readonly RouteStep[],
+  done: ReadonlySet<string>,
+): Readonly<{ passed: number; total: number }> => {
+  const units = stepUnits(steps);
+  return {
+    passed: units.filter((unit) => unit.some((step) => done.has(step.id))).length,
+    total: units.length,
+  };
+};
+
 /** Steps of one course view: preparation is shared, other steps keep their own course. */
-export const inCourse = (entry: { group: string; course?: string }, courseId: CourseId): boolean =>
+const inCourse = (entry: { group: string; course?: string }, courseId: CourseId): boolean =>
   entry.course === 'intent'
     ? courseId === 'intent'
     : entry.group === 'prep' || courseId === 'analysis';
@@ -98,6 +134,6 @@ export const routeState = (
   return { states, done, group: current?.group ?? null, passedSeconds, leftSeconds };
 };
 
-export const minuteCount = (seconds: number): number => Math.ceil(seconds / 60);
+const minuteCount = (seconds: number): number => Math.ceil(seconds / 60);
 
 export const minutes = (seconds: number): string => `≈ ${minuteCount(seconds)} min`;

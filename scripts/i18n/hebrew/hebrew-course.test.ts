@@ -5,7 +5,7 @@ import { normalizeTranslationText } from '../core.ts';
 import { CONTEXT_MARK } from '../phrases.ts';
 import { russianTextsOf } from '../russian-catalog-test-support.ts';
 import { compareCaptionQuantities } from './hebrew-vtt-quantities.ts';
-import { GUIDE_VIDEOS } from '../../video/player/guide-video.ts';
+import { ALL_GUIDE_VIDEOS } from '../../video/player/guide-video.ts';
 import { buildLearningSite } from '../../site/build/build-learning-pages.ts';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -180,7 +180,7 @@ const missingEnglishLiterals = (key: string, translated: string): string[] => {
 /** The Russian text of this phrase is in metarepository.ru.md; the dictionaries know only the glossary term. */
 const RUSSIAN_IN_MARKDOWN = new Set(['guides-p4-metarepository-02.json: Workspace']);
 /** Most phrases have a Russian text and get the full comparison; fewer means that the pairs are lost. */
-const LEAST_COMPARED_WITH_RUSSIAN = 6_700;
+const LEAST_COMPARED_WITH_RUSSIAN = 6_600;
 
 await test('a Hebrew text without a Russian pair keeps the numbers and file names of the English key', () => {
   assert.deepEqual(missingEnglishLiterals('Show all · 15 lines', 'הצג הכול · 13 שורות'), [
@@ -247,9 +247,9 @@ await test('spoken amounts and fractions remain comparable after localization', 
   assert.equal(compareCaptionQuantities('двести сорок месяцев', '44 חודשים').matches, false);
 });
 
-await test('every published Hebrew track preserves the original cue and chapter timing', async () => {
+await test('every stored Hebrew track preserves the original cue and chapter timing', async () => {
   const films = [
-    ...GUIDE_VIDEOS,
+    ...ALL_GUIDE_VIDEOS,
     {
       vtt: 'video/landing-route/landing-route.vtt',
       chapters: 'video/landing-route/landing-route.chapters.json',

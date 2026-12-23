@@ -6,7 +6,7 @@
   "Rule 3: a comment is not a decision until it makes it into the page text or the product. This is an input for Intent 2": "כלל 3: הערה אינה החלטה עד שהיא נכנסת לטקסט הדף או למוצר. זהו קלט לכוונה 2",
   "Rule 4: the page's edit history has no entry about the change of purpose, so it is unknown when and by whom it was decided; the page's last edit does not show when the decision was made. Open question for the product owner Marina Obraztsova, project manager": "כלל 4: בהיסטוריית העריכות של הדף אין רשומה על שינוי המטרה, ולכן לא ידוע מתי ועל ידי מי הוחלט; העריכה האחרונה בדף אינה מראה מתי התקבלה ההחלטה. שאלה פתוחה לבעלת המוצר מרינה אובראצובה, מנהלת הפרויקט",
   "Acceptance rule": "כלל קבלת השינוי",
-  "Practice · Step 6b · Documenting an existing product — you are here": "תרגול · שלב 6ב · תיעוד מוצר קיים — אתם כאן",
+  "Requirements analysis · Step 6b · Documenting an existing product — you are here": "ניתוח דרישות · שלב 6ב · תיעוד מוצר קיים — אתם כאן",
   "Preview after archiving at the development stage": "תצוגה מקדימה אחרי ארכוב בשלב הפיתוח",
   "Preview after archiving: requirements by component are below. These files are not created by hand; the model writes them as ADDED in the first change.": "תצוגה מקדימה לאחר ארכוב: להלן הדרישות לפי רכיב. קבצים אלו אינם נוצרים באופן ידני; המודל יוצר אותם כ-ADDED בשינוי הראשון.",
   "Apply four rules:": "יש ליישם את ארבעת הכללים:",

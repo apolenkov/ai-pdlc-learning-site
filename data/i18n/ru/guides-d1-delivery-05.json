@@ -19,15 +19,12 @@
   "Update the specification after the verified implementation.": "Обновить спецификацию после проверенной реализации.",
   "Implement the change according to the accepted requirements: code, scenario verification, and a main spec update. Completing the analysis does not by itself mean the code is done.": "Реализуйте изменение по принятым требованиям: код, проверка сценариев, обновление главной спецификации. Завершение анализа само по себе не означает выполненный код.",
   "A workshop after step 5: code with a model, independent review, acceptance by the developer and analyst, merging personal forks into main, and archiving in OpenSpec.": "Практикум после шага 5: код моделью, независимая проверка, приёмка разработчиком и аналитиком, слияние в main личных форков и архив OpenSpec.",
-  "Step 7 · Build from agreed requirements · AI PDLC Learning": "Шаг 7 · Практика разработки по согласованным требованиям · AI PDLC Learning",
   "Skip to main content": "К основному содержанию",
   "Main PDLC navigation": "Основная навигация PDLC",
   "PDLC Map": "Карта PDLC",
   "Reference": "Справка",
-  "Step 7 · Build from agreed requirements": "Шаг 7 · Практика разработки по согласованным требованиям",
   "Observable result": "Наблюдаемый результат",
   "Moving between guides": "Переход между инструкциями",
-  "← Back to the learning path": "← К учебному маршруту",
   "Course map →": "Карта курса →",
   "Testing and evidence": "Тестирование и доказательства",
   "The code and tests are merged into main of your code fork.": "Код и тесты слиты в main вашего форка кода.",
@@ -53,5 +50,8 @@
   "The shared main and the pinned service version are unchanged.": "Общая main и закреплённая версия сервиса не менялись.",
   "Your merge requests went into main of your forks, and services.lock.yaml still names the service commit you started from.": "Ваши запросы на слияние ушли в main ваших форков, а services.lock.yaml всё ещё называет тот коммит сервиса, с которого вы начали.",
   "The shared main and the pinned version are the starting point for everyone; updating the pin is a separate organizer action.": "Общая main и закреплённая версия — отправная точка для всех; обновление версии — отдельное действие организатора.",
-  "Do not rewrite the shared history. Tell the organizer what was changed and where, and take the edit of the pin out of your request.": "Не переписывайте общую историю. Сообщите организатору, что и где изменено, и уберите правку версии из своего запроса."
+  "Do not rewrite the shared history. Tell the organizer what was changed and where, and take the edit of the pin out of your request.": "Не переписывайте общую историю. Сообщите организатору, что и где изменено, и уберите правку версии из своего запроса.",
+  "Development · Build from agreed requirements · AI PDLC Learning": "Разработка · Практика разработки по согласованным требованиям · AI PDLC Learning",
+  "Development · Build from agreed requirements": "Разработка · Практика разработки по согласованным требованиям",
+  "← To the stage map": "← К карте этапов"
 }

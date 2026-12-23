@@ -20,7 +20,7 @@ export const referenceDocument = (
 </head>
 <body class="reference-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
-  ${renderSiteNavigation({ section: 'help' })}
+  ${renderSiteNavigation({ place: 'help' })}
   <main id="main-content" class="reference-shell" tabindex="-1">
     ${body}
   </main>

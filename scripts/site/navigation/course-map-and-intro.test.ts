@@ -20,43 +20,19 @@ const rule = (css: string, selector: string): string => {
   return found[2]!;
 };
 
-await test('both course maps explain the check mark beside a number with the strip’s own sign', async () => {
-  const strip = await site('route-strip.css');
-  const sign = /content:\s*"([^"]+)"/u.exec(
-    rule(strip, '.course-route [data-selfchecked]::after'),
-  )?.[1];
-  assert.equal(sign, '✓');
+await test('the whole row of a lesson is its link, and the focus ring goes around the row', async () => {
   const css = await enhancements('08-course-map-and-rhythm.css');
-  assert.match(
-    rule(css, '.map-howto__key.is-selfchecked i::before'),
-    new RegExp(`content:\\s*["']${sign}["']`, 'u'),
-  );
-  for (const page of ['guides/index.html', 'guides/intent.html']) {
-    const legend = (await site(page)).match(/<p class="map-howto__legend">([\s\S]*?)<\/p>/u)?.[1];
-    assert.ok(legend, page);
-    assert.match(
-      legend,
-      /<span class="map-howto__key is-selfchecked"><i aria-hidden="true"><\/i>пройден: отмечены все пункты самопроверки<\/span>/u,
-      page,
-    );
-    assert.doesNotMatch(legend, /is-passed|заливка|галочка/u, page);
-  }
-  assert.doesNotMatch(css, /\.map-howto__key\.is-passed/u);
+  assert.match(rule(css, '.course-map__step'), /position:\s*relative/u);
+  const area = rule(css, '.course-map__body h3 a::after');
+  assert.match(area, /position:\s*absolute/u);
+  assert.match(area, /inset:\s*0/u);
+  assert.match(rule(css, '.course-map__body h3 a:focus-visible::after'), /outline:\s*3px solid/u);
 });
 
-await test('the intent page pins its introduction heading for the deferred map strip', async () => {
-  assert.match(
-    await site('guides/intent.html'),
-    /<section class="course-surface" aria-labelledby="course-introduction-title">\s*<h2 id="course-introduction-title">Подготовка<\/h2>/u,
-  );
-});
-
-await test('the extra card on the course map is visibly secondary to the preparation guides', async () => {
-  const css = await enhancements('08-course-map-and-rhythm.css');
-  const extra = rule(css, '.course-map__step--extra .course-map__mark');
-  assert.match(extra, /border-style:\s*dashed/u);
-  assert.match(rule(css, '.course-map__step--extra'), /background:\s*transparent/u);
-  assert.match(rule(css, '.course-map__kind'), /color:\s*var\(--course-ink-muted\)/u);
+await test('the links under the first screen are easy to hit, their text keeps the usual line height', async () => {
+  const css = await enhancements('09-route-hub-layout.css');
+  assert.match(rule(css, '.head__first a,\n  .course-next__link'), /min-height:\s*44px/u);
+  assert.doesNotMatch(rule(css, '.course-next p'), /line-height|min-height/u);
 });
 
 await test('the lesson stack starts with its learning goals and keeps the contents beside the reading column', async () => {

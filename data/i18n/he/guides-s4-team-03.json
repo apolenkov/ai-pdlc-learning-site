@@ -47,7 +47,7 @@
   "Step 5": "שלב 5",
   "Step 5 “Product context” is the course goal. To understand why it matters, look at the whole product team: the product owner, analyst, tech lead, architect, developer, and model. Everyone works with one metarepository instead of second-hand summaries.": "שלב 5 \"הקשר המוצר\" הוא מטרת הקורס. כדי להבין למה הוא חשוב, הסתכלו על כל צוות המוצר: בעל המוצר, אנליסט, מוביל טכני, ארכיטקט, מפתח ומודל. כולם עובדים עם מאגר־על אחד, ולא עם סיכומים מיד שנייה.",
   "Step 5 “Product context”: practice": "שלב 5 \"הקשר המוצר\": תרגול",
-  "Step 7 “Development workshop”: the end-to-end cycle after step 5 “Product context”": "שלב 7 \"סדנת הפיתוח\": המחזור המלא אחרי שלב 5 \"הקשר המוצר\"",
+  "The Implementation stage: the end-to-end cycle after step 5 “Product context”": "שלב המימוש: המחזור המלא אחרי שלב 5 \"הקשר המוצר\"",
   "Six product team roles": "ששת התפקידים של צוות המוצר",
   "an analyst who is not the merge request author: meaning and completeness": "אנליסט, ולא יוצר הבקשה - משמעות ושלמות",
   "architect: when triggers apply or when there is a dispute.": "ארכיטקט: כשמתקיימים טריגרים או כשיש מחלוקת.",

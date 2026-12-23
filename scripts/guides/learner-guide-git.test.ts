@@ -141,16 +141,10 @@ const assertGitBranchesAndFigures = (
 };
 
 await test('the course links Git commands to the eight actions in the standalone guide', async () => {
-  const [index, guide, resources] = await Promise.all([
-    readPageSource('docs/pages/sdlc-development/guides/index.html'),
+  const [guide, resources] = await Promise.all([
     readFile('docs/pages/sdlc-development/guides/p2-git.html', 'utf8'),
     readPageSource('docs/pages/sdlc-development/corporate-resources.html'),
   ]);
-  assert.match(
-    index,
-    /href="p2-git\.html#git-process-title"/u,
-    'preparation must lead to the Git map',
-  );
   const map = guide.match(/<ol class="git-process-map"[\s\S]*?<\/ol>/u)?.[0] ?? '';
   assert.ok(map, 'the Git process map must be available in the standalone guide');
   assert.equal((map.match(/<li id="git-process-[a-z-]+">/gu) ?? []).length, 8);
@@ -263,13 +257,13 @@ await test('Git and Markdown is an independent help guide with a contextual lear
   assert.ok(markdown, '0a: the standalone course teaches Markdown');
   assert.match(markdown.why ?? '', /заголовок[\s\S]*спис[\s\S]*пустая строка/u);
   assert.match(markdown.why ?? '', /построчно/u);
-  const guidesIndex = await readPageSource('docs/pages/sdlc-development/guides/index.html');
+  const preparation = await readPageSource('docs/pages/sdlc-development/guides/preparation.html');
   assert.match(
-    guidesIndex,
+    preparation,
     /href="p2-git\.html"/u,
     'the preparation links to the standalone guide',
   );
-  assert.match(guidesIndex, /href="p3-sdd\.html"/u);
+  assert.match(preparation, /href="p3-sdd\.html"/u);
 });
 
 await test('links into the Git and Markdown guide quote the current heading of their step', () => {
@@ -440,9 +434,10 @@ await test('beginner Git course closes the review gaps: missing commands, terms 
   );
   const crumbs = crumbItems({
     home: { label: 'Карта PDLC', href: '../../' },
+    stage: { label: 'Подготовка', href: 'preparation.html' },
     step: STEPS.find((step) => step.id === '0a'),
   });
-  assert.equal(crumbs.at(-1)?.label, 'Подготовка\u00a0· Markdown, Git, GitLab');
+  assert.equal(crumbs.at(-1)?.label, 'Markdown, Git, GitLab');
   assert.match(
     await readFile('docs/pages/sdlc-development/guides/p2-git.html', 'utf8'),
     /<nav class="footer-nav"[\s\S]*id="next-stage" href="p3-sdd\.html"/u,

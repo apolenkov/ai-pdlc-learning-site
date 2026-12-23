@@ -54,7 +54,6 @@
   "only implemented Changes": "רק Changes שמומשו",
   "clean main of the requirements fork": "main נקי של פורק הדרישות",
   "clean status, switching": "status נקי, מעבר",
-  "Start with step 7": "להתחיל בשלב 7",
   "The code and tests are merged into main of your code fork.": "הקוד והבדיקות מוזגו ל-main של פורק הקוד שלכם.",
   "After updating main from your fork, this command prints two identical lines, equal to the latest main commit in GitLab:": "אחרי עדכון main מהפורק שלכם, הפקודה הזאת מדפיסה שתי שורות זהות, השוות לקומיט האחרון של main ב-GitLab:",
   "A commit that stays only on your disk is lost together with the folder.": "קומיט שנשאר רק בדיסק שלכם יאבד יחד עם התיקייה.",
@@ -73,5 +72,7 @@
   "Stop at the first error and read the output. Check the order of dependencies, do not skip the specification update and do not move folders by hand.": "עצרו בשגיאה הראשונה וקראו את הפלט. בדקו את סדר התלויות, אל תדלגו על עדכון המפרט ואל תעבירו תיקיות ביד.",
   "The main specification matches the accepted change.": "המפרט הראשי תואם לשינוי שהתקבל.",
   "The amount range and its error scenarios from the accepted change are in the file:": "טווח הסכום ותרחישי השגיאה מהשינוי שהתקבל נמצאים בקובץ:",
-  "The next change is written on top of this file, so a lost scenario stays lost.": "השינוי הבא נכתב מעל הקובץ הזה, ולכן תרחיש שאבד יישאר אבוד."
+  "The next change is written on top of this file, so a lost scenario stays lost.": "השינוי הבא נכתב מעל הקובץ הזה, ולכן תרחיש שאבד יישאר אבוד.",
+  "Start": "להתחיל",
+  "← To the stage map": "→ למפת השלבים"
 }

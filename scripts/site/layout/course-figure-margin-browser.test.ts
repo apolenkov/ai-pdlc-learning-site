@@ -1,16 +1,10 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readdir, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import test from 'node:test';
-import { pathToFileURL } from 'node:url';
 
 import type { Page } from 'puppeteer-core';
 
-import { buildLearningSite } from '../build/build-learning-pages.ts';
-import { launchTestBrowser, openBuiltSitePage } from '../pages/browser-test-support.ts';
-
-const LANGUAGES = ['ru', 'en', 'he'] as const;
+import { openBuiltSitePage } from '../pages/browser-test-support.ts';
+import { FIGURE_LANGUAGES, openFigurePages } from './figure-pages-test-support.ts';
 
 interface LabelBox {
   label: string;
@@ -84,21 +78,14 @@ const measureLabels = async (page: Page): Promise<LabelBox[]> =>
   });
 
 await test('every figure label keeps at least 10% width slack in Arial', async (t) => {
-  const siteDir = await mkdtemp(join(tmpdir(), 'course-figure-margin-'));
-  t.after(() => rm(siteDir, { recursive: true, force: true }));
-  await buildLearningSite(siteDir);
-  const browser = await launchTestBrowser();
-  t.after(() => browser.close());
-  const page = await browser.newPage();
-  await page.setViewport({ width: 1440, height: 900 });
-  for (const language of LANGUAGES) {
-    const guides = join(siteDir, language, 'guides');
-    const files = (await readdir(guides)).filter((file) => file.endsWith('.html'));
+  const { page, filesOf, open } = await openFigurePages(t, 'course-figure-margin-');
+  for (const language of FIGURE_LANGUAGES) {
+    const files = await filesOf(language);
     let measured = 0;
     const narrow: string[] = [];
     const panes = new Set<string>();
     for (const file of files) {
-      await page.goto(pathToFileURL(join(guides, file)).href, { waitUntil: 'load' });
+      await open(language, file);
       await page.evaluate(() => {
         document.documentElement.style.setProperty('--course-font-body', 'Arial');
         document.documentElement.style.setProperty('--course-font-mono', '"Courier New"');
@@ -153,28 +140,26 @@ const PHONES = [
   { width: 360, scale: '160%' },
 ] as const;
 
-await test('the phone view of a diagram fits the screen, with enlarged text too', async (t) => {
-  const siteDir = await mkdtemp(join(tmpdir(), 'course-figure-phone-'));
-  t.after(() => rm(siteDir, { recursive: true, force: true }));
-  await buildLearningSite(siteDir);
-  const browser = await launchTestBrowser();
-  t.after(() => browser.close());
-  const page = await browser.newPage();
-  const pages = (await readdir(siteDir, { recursive: true })).filter((file) =>
-    /^(?:ru|en|he)\/guides\/[^/]+\.html$/u.test(file),
-  );
-  let measured = 0;
-  for (const file of pages) {
-    await page.goto(pathToFileURL(join(siteDir, file)).href, { waitUntil: 'load' });
-    measured += await page.$$eval('.course-figure__flow', (flows) => flows.length);
-    for (const { width, scale } of PHONES) {
-      await page.setViewport({ width, height: 900 });
-      await page.evaluate((size) => {
-        document.documentElement.style.fontSize = size;
-      }, scale);
-      assert.deepEqual(await unreadableFlows(page), [], `${width}px ${scale} ${file}`);
-    }
+/** The open page on every phone: the diagrams that do not fit. */
+const checkOnPhones = async (page: Page, name: string): Promise<void> => {
+  for (const { width, scale } of PHONES) {
+    await page.setViewport({ width, height: 900 });
+    await page.evaluate((size) => {
+      document.documentElement.style.fontSize = size;
+    }, scale);
+    assert.deepEqual(await unreadableFlows(page), [], `${width}px ${scale} ${name}`);
   }
+};
+
+await test('the phone view of a diagram fits the screen, with enlarged text too', async (t) => {
+  const { page, filesOf, open } = await openFigurePages(t, 'course-figure-phone-');
+  let measured = 0;
+  for (const language of FIGURE_LANGUAGES)
+    for (const file of await filesOf(language)) {
+      await open(language, file);
+      measured += await page.$$eval('.course-figure__flow', (flows) => flows.length);
+      await checkOnPhones(page, `${language}/${file}`);
+    }
   assert.ok(measured > 0, 'the phone views are found');
 });
 
@@ -195,7 +180,7 @@ const wideView = (page: Page) =>
 
 await test('a wide screen shows the picture, from right to left in Hebrew', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'course-figure-wide-');
-  for (const language of LANGUAGES)
+  for (const language of FIGURE_LANGUAGES)
     for (const width of [1440, 1024]) {
       await page.setViewport({ width, height: 900 });
       await page.goto(`${origin}/${language}/guides/s4b-legacy.html`, { waitUntil: 'load' });
@@ -237,7 +222,7 @@ await test('a card picked on a phone brings its description to the screen', asyn
 await test('no diagram of the Git lesson hides a part of itself on a computer', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'course-figure-fit-');
   await page.setViewport({ width: 1440, height: 900 });
-  for (const language of LANGUAGES) {
+  for (const language of FIGURE_LANGUAGES) {
     await page.goto(`${origin}/${language}/guides/p2-git.html`, { waitUntil: 'load' });
     const hidden = await page.$$eval('main details', (folds) => {
       for (const fold of folds) fold.setAttribute('open', '');
@@ -251,7 +236,7 @@ await test('no diagram of the Git lesson hides a part of itself on a computer', 
 
 await test('the skip link of the presentation stands above the menu', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'deck-skip-link-');
-  for (const language of LANGUAGES)
+  for (const language of FIGURE_LANGUAGES)
     for (const width of [1440, 320]) {
       await page.setViewport({ width, height: 900 });
       await page.goto(`${origin}/${language}/analytics-process-sdd.html`, { waitUntil: 'load' });

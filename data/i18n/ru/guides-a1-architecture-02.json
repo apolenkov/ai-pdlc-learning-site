@@ -42,5 +42,6 @@
   "Record the decision with a condition to revisit it.": "Записывать решение с условием пересмотра.",
   "In a task of your own with two workable ways, record both, compare them by criteria, and name when to revisit the choice.": "В своей задаче с двумя способами запишите оба, сравните по критериям и назовите, когда вернуться к выбору.",
   "The limits now come from the bank system. One developer checks the amount on the page, another expects the server to. A record with two options settles this before code.": "Границы суммы теперь приходят из системы банка. Один разработчик проверяет сумму на странице, другой ждёт проверку на сервере. Запись с двумя вариантами решает это до кода.",
-  "Your task": "Ваше задание"
+  "Your task": "Ваше задание",
+  "← To the stage map": "← К карте этапов"
 }

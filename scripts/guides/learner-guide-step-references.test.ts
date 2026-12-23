@@ -230,21 +230,3 @@ await test('the checker accepts the valid reference forms', async () => {
   });
   assertStepReferences(html, 'valid synthetic prose');
 });
-
-await test('the catalog step tokens keep the case word before the token', async () => {
-  const source = await readPageSource(
-    resolve(import.meta.dirname, '../../docs/pages/sdlc-development/guides/index.html'),
-  );
-  const tokens = [...source.matchAll(/\{\{SHORT_STEP:([^}]+)\}\}/gu)];
-  // A floor, not a count: outside the generated map only the choice of a path names steps, by three tokens.
-  assert.ok(tokens.length >= 3, `the catalog must use the short step token, saw ${tokens.length}`);
-  // {{SHORT_STEP:N}} renders "N 'Name'" without a case word: a preposition before it dangles.
-  const problems = [...source.matchAll(/([\p{L}]+)\s*\{\{SHORT_STEP:([^}]+)\}\}/gu)]
-    .filter((match) => PREPOSITION_FORMS[match[1]!.toLowerCase()])
-    .map((match) => `${match[1]} {{SHORT_STEP:${match[2]}}}`);
-  assert.deepEqual(
-    problems,
-    [],
-    'a preposition before {{SHORT_STEP}} needs the case word before the token',
-  );
-});

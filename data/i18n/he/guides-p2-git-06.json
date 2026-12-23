@@ -44,7 +44,6 @@
   "Fix intent.md in the same branch": "תקנו את intent.md באותו ענף",
   "History: Source Control Graph.": "ההיסטוריה מוצגת ב-Source Control Graph.",
   "Source files": "קובצי מקור",
-  "To the course home →": "לעמוד הבית של הקורס ←",
   "Cloning a project in GitLab": "שכפול הפרויקט ב-GitLab",
   "Clone the shared repository. From now on, push your branch to it. Merging into the shared branch is a separate step.": "שכפלו את המאגר המשותף. מכאן והלאה דחפו אליו את הענף שלכם. מיזוג לענף המשותף הוא שלב נפרד.",
   "Once you've finished the main step, extend the same intent.md. Download": "כשסיימתם את השלב הראשי, הרחיבו את אותו intent.md. הורידו",

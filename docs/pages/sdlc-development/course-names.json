@@ -65,7 +65,7 @@
       "id": "delivery",
       "code": "Д1",
       "group": "after",
-      "number": "7"
+      "number": ""
     },
     {
       "id": "testing",
@@ -260,7 +260,7 @@
       "title": "Change plan",
       "short": "Change plan",
       "gain": "Change plan with identifiers, risks with a fallback",
-      "needs": "intent.md after steps 1–2",
+      "needs": "intent.md after steps 1 and 2",
       "file": "i3-plan.html",
       "oldFile": "i3-plan.html",
       "goal": "fill in the “Change Plan” and “Risks” sections"
@@ -269,7 +269,7 @@
       "title": "Review and approval",
       "short": "Review and approval",
       "gain": "An accepted intent.md with a revision and a record of the handoff to analysis",
-      "needs": "The completed intent.md after steps 1–3",
+      "needs": "The completed intent.md after steps 1, 2 and 3",
       "file": "i4-accept.html",
       "oldFile": "i4-accept.html",
       "goal": "pass two reviews, resolve the comments, and record the approval and the handoff"

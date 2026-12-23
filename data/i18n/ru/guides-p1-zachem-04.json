@@ -30,7 +30,6 @@
   "Preparation · Why change the process and how analysis works": "Подготовка · Зачем меняем процесс и как устроен анализ",
   "Observable result": "Наблюдаемый результат",
   "Moving between guides": "Переход между инструкциями",
-  "← Back to the learning path": "← К учебному маршруту",
   "Markdown, Git, and GitLab collaboration from scratch →": "Markdown, Git и совместная работа в GitLab с нуля →",
   "Links to tasks, code, and tests are maintained manually. An approval workflow does not check whether they are complete.": "Ссылки на задачи, код и тесты ведут вручную. Цепочка согласования их полноту не проверяет.",
   "Confluence is convenient in a browser. If the current process already provides the needed links and checks, changing formats alone will not improve it.": "Confluence удобен для работы в браузере. Если процесс уже даёт нужные связи и проверки, смена формата сама по себе ничего не улучшит.",
@@ -56,5 +55,6 @@
   "The requirements describe behavior that can be observed, for example: after an invalid term the old payment disappears. The analyst writes them, the tech lead comments, the product owner approves.": "Требования описывают поведение, которое можно наблюдать, например: после неверного срока старый платёж исчезает. Пишет их аналитик, техлид комментирует, одобряет владелец продукта.",
   "Writing a requirement and approving it are decisions of different roles.": "Написать требование и одобрить его — решения разных ролей.",
   "Open the roles list and name for your task who writes, who comments and who approves.": "Откройте список ролей и назовите для своей задачи, кто пишет, кто комментирует и кто одобряет.",
-  "Use the Intent when clarifying a real request: show the initiator the problem, the expected outcome and the open questions. In step {0}, turn the accepted Intent into verifiable requirements. Next: the preparation “Markdown, Git, GitLab”, where you work with intent.md.": "Используйте замысел при уточнении реального запроса: покажите инициатору проблему, ожидаемый результат и открытые вопросы. Из принятого замысла в шаге {0} получите проверяемые требования. Дальше: подготовка «Markdown, Git, GitLab», где вы работаете с intent.md."
+  "Use the Intent when clarifying a real request: show the initiator the problem, the expected outcome and the open questions. In step {0}, turn the accepted Intent into verifiable requirements. Next: the preparation “Markdown, Git, GitLab”, where you work with intent.md.": "Используйте замысел при уточнении реального запроса: покажите инициатору проблему, ожидаемый результат и открытые вопросы. Из принятого замысла в шаге {0} получите проверяемые требования. Дальше: подготовка «Markdown, Git, GitLab», где вы работаете с intent.md.",
+  "← To the preparation": "← К подготовке"
 }

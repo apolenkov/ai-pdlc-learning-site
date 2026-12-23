@@ -56,5 +56,9 @@
   "The request is marked Merged, your Jira task holds one link to it, the step 2 branch is still on the server, and the target is your step 1 branch:": "הבקשה מסומנת Merged, במשימה ב-Jira יש קישור אחד אליה, ענף שלב 2 נשאר בשרת, והיעד הוא הענף שלכם משלב 1:",
   "The shared main stays untouched, and step 3 starts from the step 2 branch.": "ה-main המשותף נשאר ללא שינוי, ושלב 3 מתחיל מענף שלב 2.",
   "With a wrong target, stop and ask the organizer; do not force-push. A deleted branch comes back with this command:": "אם היעד שגוי, עצרו ושאלו את המארגן; אל תעשו force push. ענף שנמחק חוזר בפקודה:",
-  "The request was merged into the personal course step 1 branch after approval.": "הבקשה מוזגה לענף האישי של שלב 1 של הקורס לאחר האישור."
+  "The request was merged into the personal course step 1 branch after approval.": "הבקשה מוזגה לענף האישי של שלב 1 של הקורס לאחר האישור.",
+  "For approval, the latest version needs comments from an analyst on meaning and completeness and from a tech lead on feasibility, plus one product owner approval (“This is what I asked for”). The tech lead accepts the code. Involve an architect when data, integrations, security, or performance require it, or when there is a disagreement. Record the decision in": "לאישור, הגרסה האחרונה צריכה הערות של אנליסט על משמעות ושלמות ושל המוביל הטכני על היתכנות, וכן אישור אחד מבעל המוצר (\"זה מה שביקשתי\"). המוביל הטכני מאשר את הקוד. שלבו ארכיטקט כשנתונים, אינטגרציות, אבטחה או ביצועים דורשים זאת, או כשיש מחלוקת. רשמו את ההחלטה ב-",
+  ". Code, archiving the change, and updating the main specification belong to the next stage: development.": ". הקוד, העברת השינוי לארכיון ועדכון המפרט הראשי שייכים לשלב הבא: פיתוח.",
+  "Diagram: from a merge request to acceptance": "תרשים: מבקשת מיזוג ועד קבלה",
+  "Acceptance rule and merge request flow": "כלל הקבלה ומסלול בקשת המיזוג"
 }

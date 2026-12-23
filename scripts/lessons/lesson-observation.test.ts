@@ -226,32 +226,13 @@ await test('Hebrew diagram labels keep Hebrew first and no doubled preposition i
   }
 });
 
-await test('the stage 07 maturity map points Practice to the new lesson and the first page has two unique links', async () => {
-  const page = lessonTest.lessonMaturityPage('observation-maturity-map.html');
-  assert.match(
-    page,
-    /<a href="\.\/guides\/o1-observation\.html">Практика: наблюдение за результатом →<\/a>/u,
-  );
-  assert.doesNotMatch(
-    page,
-    /stage-maturity__note|guides\/(?:s3-openspec|d1-delivery|p4-metarepository)\.html/u,
-  );
-  assert.equal(
-    lessonTest.russianLessonText('Practice: observing the outcome →', 'shared'),
-    'Практика: наблюдение за результатом →',
-  );
-  assert.ok(
-    lessonTest.hasHebrewLessonTranslation(
-      'Practice: observing the outcome →',
-      'observation-maturity-map.html',
-    ),
-  );
+await test('the stage 07 card opens the lesson and the maturity map leaves links to the switch', async () => {
+  lessonTest.assertMapLeavesLinksToSwitch('observation-maturity-map.html');
   const stage07 = await lessonTest.homeStage(6);
   assert.doesNotMatch(stage07, /route-stage--pending/u);
-  const links = lessonTest.homeStageLinks(stage07);
-  assert.deepEqual(links, [
-    ['./guides/o1-observation.html', 'Урок →'],
-    ['./observation-maturity-map.html', 'Карта зрелости'],
+  assert.deepEqual(lessonTest.homeStageLinks(stage07), [
+    ['./guides/o1-observation.html', 'Обучение →'],
+    ['./observation-maturity-map.html', 'Уровень зрелости'],
   ]);
 });
 

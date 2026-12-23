@@ -98,15 +98,14 @@ await test('handoff lives in the MR, while analysis is explicitly a standalone e
   }
   assert.match(handoff.example!.content, /Ревизия: [a-f0-9]{40} /u);
   assert.match(text, /принятый файл остаётся без изменений/u);
-  for (const file of [
-    'docs/pages/sdlc-development/guides/intent.html',
-    'docs/pages/sdlc-development/guides/content/stage-0-step-intent.ts',
-  ]) {
-    const source = plain((await readSource(file)).replaceAll('\\u00a0', ' '));
-    assert.match(source, /самостоятельный учебный пример/u, file);
-    assert.match(source, /не продолжение/u, file);
-    assert.match(source, /change-N/u, file);
-  }
+  assert.match(text, /самостоятельный учебный пример без переноса своей ветки/u);
+  assert.match(text, /не означает выполнение переданного change-N/u);
+  const analysis = plain(
+    await readSource('docs/pages/sdlc-development/guides/content/stage-0-step-intent.ts'),
+  ).replaceAll('\\u00a0', ' ');
+  assert.match(analysis, /самостоятельный учебный пример/u);
+  assert.match(analysis, /не продолжение/u);
+  assert.match(analysis, /change-N/u);
 });
 
 await test('linter prerequisites explain who provides the clone and its working directory', () => {

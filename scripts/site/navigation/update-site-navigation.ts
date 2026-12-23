@@ -4,6 +4,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { COURSE_STAGES, placeOfPage } from './course-stages.ts';
 import {
   escapeHtml,
   replaceSiteNavigation,
@@ -13,14 +14,6 @@ import {
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const PAGES = resolve(ROOT, 'docs/pages/sdlc-development');
 
-/** Pages of the intent course inside its section; the course home is its page. */
-const INTENT_PAGES = new Set([
-  'guides/i1-effect.html',
-  'guides/i2-bounds.html',
-  'guides/i3-plan.html',
-  'guides/i4-accept.html',
-  'intent-maturity-map.html',
-]);
 const HELP_PAGES = new Set([
   'roles.html',
   'glossary.html',
@@ -29,13 +22,24 @@ const HELP_PAGES = new Set([
 ]);
 
 const targetOfPage = (page: string): NavigationTarget => {
-  if (page === 'index.html') return { section: 'analysis', landing: true };
-  if (page === 'guides/intent.html') return { section: 'intent', sectionPage: true };
-  if (INTENT_PAGES.has(page)) return { section: 'intent' };
-  if (page === 'guides/index.html') return { section: 'analysis', sectionPage: true };
-  if (HELP_PAGES.has(page)) return { section: 'help' };
-  return { section: 'analysis' };
+  if (page === 'index.html') return { landing: true };
+  return { place: HELP_PAGES.has(page) ? 'help' : placeOfPage(page) };
 };
+
+/** The landing shows each stage as a card; the two links of a card come from the list of stages. */
+const withStageLinks = (html: string): string =>
+  COURSE_STAGES.reduce((page, { number, learning, levels }) => {
+    const card = new RegExp(
+      `(<span class="stage__mark" aria-hidden="true">${number}</span>[\\s\\S]*?<p class="stage__links">)[\\s\\S]*?</p>`,
+      'u',
+    );
+    if (!card.test(page)) throw new Error(`The landing has no card of stage ${number}`);
+    return page.replace(
+      card,
+      (_whole, open: string) =>
+        `${open}<a href="./${learning}">Learning →</a><a href="./${levels}">Maturity level</a></p>`,
+    );
+  }, html);
 
 const htmlFiles = async (directory: string): Promise<string[]> =>
   (
@@ -62,7 +66,7 @@ const withPageTitle = (
     .replace(/(<h1\b[^>]*>)[^]*?<\/h1>/u, (_whole, open: string) => `${open}${title}</h1>`);
 };
 
-/** Rewrite the shared navigation block of every source page; pages without one are skipped. */
+/** Rewrite the shared navigation block of every source page and the stage links of the landing; pages without a menu are skipped. */
 export const updateSiteNavigation = async (check: boolean): Promise<string[]> => {
   const stale: string[] = [];
   const route = buildRoute(courseNames, {});
@@ -74,7 +78,7 @@ export const updateSiteNavigation = async (check: boolean): Promise<string[]> =>
     const page = relative(PAGES, file).split(sep).join('/');
     const deck = file === resolve(PAGES, 'analytics-process-sdd.html');
     const target = targetOfPage(page);
-    const next = withPageTitle(
+    const titled = withPageTitle(
       replaceSiteNavigation(
         html,
         deck
@@ -84,6 +88,7 @@ export const updateSiteNavigation = async (check: boolean): Promise<string[]> =>
       route,
       guides,
     );
+    const next = target.landing ? withStageLinks(titled) : titled;
     if (next === html) continue;
     stale.push(file);
     if (!check) await writeFile(file, next, 'utf8');

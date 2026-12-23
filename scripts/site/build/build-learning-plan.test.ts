@@ -86,14 +86,14 @@ await test('preparation guide four ships from Markdown with adjacent steps and t
     );
   }
   assert.match(guide, /rel="prev" href="p3-sdd.html"/u);
-  assert.match(guide, /rel="next" href="s1-git.html"/u);
+  assert.match(guide, /rel="next" href="intent.html"/u);
   assert.match(guide, /href="metarepository.md" download/u);
   assert.match(
     guide,
     /<section id="lesson-check"[^]*?<ul class="check">[^]*?<\/ul>[^]*?<\/section>/u,
   );
-  // p1 and p2 lost their extra link past the next preparation; the course map and p3's footer lead here.
-  for (const name of ['index', 'p3-sdd'])
+  // p1 and p2 lost their extra link past the next preparation; the preparation page and p3's footer lead here.
+  for (const name of ['preparation', 'p3-sdd'])
     assert.match(page(`ru/guides/${name}.html`), /href="p4-metarepository.html"/u);
   for (const name of ['p1-zachem', 'p2-git', 'p3-sdd'])
     assert.doesNotMatch(

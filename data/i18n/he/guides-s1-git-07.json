@@ -28,5 +28,9 @@
   "Your Jira task holds one link to your branch.": "במשימה שלכם ב-Jira יש קישור אחד לענף שלכם.",
   "The link opens your step 1 branch in your fork. The requirements text is not copied into the task.": "הקישור פותח את ענף שלב 1 בפורק שלכם. טקסט הדרישות לא הועתק למשימה.",
   "A copy in the task becomes a second version of the requirements and soon goes out of date.": "עותק במשימה הופך לגרסה שנייה של הדרישות ומתיישן מהר.",
-  "Replace the copy or the extra links with one link to the branch.": "החליפו את העותק או את הקישורים המיותרים בקישור אחד לענף."
+  "Replace the copy or the extra links with one link to the branch.": "החליפו את העותק או את הקישורים המיותרים בקישור אחד לענף.",
+  "On Windows or a virtual desktop (VDI),": "ב-Windows או בשולחן עבודה וירטואלי (VDI)",
+  "submit an installation request": "הגישו בקשת התקנה",
+  "and get approval from information security and IT before you install anything.": "וקבלו אישור מאבטחת המידע ומה-IT לפני כל התקנה.",
+  "You can create a fork, your own copy of the repository on the server. If forks are not allowed, tell the organizer.": "אתם יכולים ליצור פורק, העותק שלכם של המאגר בשרת. אם אסור ליצור פורקים, דווחו למארגן."
 }

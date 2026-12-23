@@ -22,7 +22,7 @@ export const assertMapSteps = (html: string, names: CourseNames, expected: reado
   const steps = mapSteps(html);
   assert.deepEqual(
     steps.map(([code]) => code).sort(),
-    [...expected.map((id) => codeOf(names, id)), ...names.extras.map((extra) => extra.code)].sort(),
+    expected.map((id) => codeOf(names, id)).sort(),
   );
   for (const id of expected) {
     assert.deepEqual(

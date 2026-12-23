@@ -1,10 +1,7 @@
 import '../../i18n/edition/russian.ts';
 
 import { renderedStepHtml } from '../learner-guide-test-support.ts';
-import {
-  guideInfo,
-  routeLabel,
-} from '../../../docs/pages/sdlc-development/guides/renderer/common.ts';
+import { guideInfo } from '../../../docs/pages/sdlc-development/guides/renderer/common.ts';
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import test from 'node:test';
@@ -22,25 +19,11 @@ import {
   previousStep,
 } from '../../../docs/pages/sdlc-development/route-strip/path.ts';
 import { crumbItems } from '../../../docs/pages/sdlc-development/route-strip/crumbs.ts';
-import { routeState, GROUP_WORDS } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
+import { routeState } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { resolve } from 'node:path';
 import { readPageSource } from '../../site/build/page-parts.ts';
 import './learner-guide-presentation.test/course-map-prev.ts';
-
-await test('route outcome items keep natural inline text flow inside each card', async () => {
-  const css = await readFile(
-    'docs/pages/sdlc-development/guides/learning-enhancements/09-route-hub-layout.css',
-    'utf8',
-  );
-  const itemRule = css.match(/\.route-outcome li\s*\{([^}]*)\}/u)?.[1] ?? '';
-  assert.ok(itemRule, 'the .route-outcome li rule is missing');
-  assert.doesNotMatch(
-    itemRule,
-    /display:\s*(?:inline-)?(?:grid|flex)\b/u,
-    'a grid/flex item turns every direct text and inline child into a separate track, breaking the sentence flow',
-  );
-});
 
 await test('guide footer links stack vertically at phone widths', async () => {
   const css = await readFile('docs/pages/sdlc-development/guides/guide.css', 'utf8');
@@ -77,18 +60,26 @@ await test('the lesson reading column sits beside a 232 px contents margin from 
   );
 });
 
-await test('the shared installation warning stays once on the catalog and out of individual guides', async () => {
-  const catalog = await readPageSource('docs/pages/sdlc-development/guides/index.html');
-  assert.equal(
-    catalog.match(/machine-install-warning/gu)?.length ?? 0,
-    1,
-    'the catalog keeps exactly one shared installation warning',
-  );
+await test('the installation request stands in the lessons that install first, with the full rule on the resources page', async () => {
+  for (const name of ['preparation', 'intent', 'index'])
+    assert.doesNotMatch(
+      await readPageSource(`docs/pages/sdlc-development/guides/${name}.html`),
+      /machine-install-warning|installation-request/u,
+      `${name}: the page with the lessons does not repeat the rule`,
+    );
+  for (const id of ['0a', '1'] as const)
+    assert.match(
+      guideContent.prerequisites[id].join('\n'),
+      /Windows[^<]*VDI[\s\S]*href="\.\.\/corporate-resources\.html#installation-request"[\s\S]*согласован/u,
+      `${id}: the request comes before the installation`,
+    );
+  const resources = await readPageSource('docs/pages/sdlc-development/corporate-resources.html');
+  assert.match(resources, /id="installation-request"/u);
   assert.match(
-    catalog,
-    /<aside class="warning machine-install-warning"[^>]*><strong>Установка инструментов:<\/strong>[\s\S]*?Git, Node\.js, OpenSpec, Kilo Code или VS Code[\s\S]*?Windows и в VDI[\s\S]*?заявк[\s\S]*?согласование служб информационной безопасности \(ИБ\)[\s\S]*?информационных технологий \(ИТ\)[\s\S]*?заявку на установку ПО[\s\S]*?Kilo Code в VS Code[\s\S]*?OpenCode[^.]*только на личном компьютере с macOS или Linux[\s\S]*?официальн[\s\S]*?<\/aside>/iu,
+    resources,
+    /OpenCode[^.]*только на личном компьютере с macOS или Linux/u,
+    'the limit for OpenCode stays with the tools',
   );
-  assert.match(catalog, /corporate-resources\.html#installation-request/u);
   const source = await readGuideSource();
   const rendered = await renderGuide('1');
   assert.doesNotMatch(
@@ -117,8 +108,8 @@ await test('the shared installation warning stays once on the catalog and out of
     }
     assert.doesNotMatch(
       html,
-      /machine-install-warning|installation-request/iu,
-      `${id}: the rendered guide must not repeat the catalog installation warning`,
+      /machine-install-warning/iu,
+      `${id}: the rendered guide has no separate installation warning`,
     );
     assert.match(
       html,
@@ -234,11 +225,19 @@ await test('every stage page keeps its place in the strip and crumb line, goals 
       nextTargets(STEPS, id)[0]?.href,
       `${id}: the right strip arrow leads on`,
     );
-    const crumbs = crumbItems({ home: { label: 'Карта PDLC', href: '../../' }, step });
+    const crumbs = crumbItems({
+      home: { label: 'Карта PDLC', href: '../../' },
+      stage: { label: 'Анализ требований', href: 'index.html' },
+      step,
+    });
     assert.deepEqual(
       crumbs.map((crumb) => crumb.label),
-      ['Карта PDLC', 'Курс анализа', `${GROUP_WORDS[step.group]}\u00a0· ${routeLabel(step)}`],
-      `${id}: the crumb line names site, course and stage`,
+      [
+        'Карта PDLC',
+        'Анализ требований',
+        step.number ? `Шаг\u00a0${step.number}\u00a0· ${step.title}` : step.title,
+      ],
+      `${id}: the crumb line names site, stage and lesson`,
     );
     assert.match(strip, /aria-current="step"/u, `${id}: the current step is marked`);
     assert.match(

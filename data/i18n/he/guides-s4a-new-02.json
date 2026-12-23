@@ -35,7 +35,6 @@
   "Once the first change is archived, a shared requirements baseline with history appears. Each subsequent request is captured as a new change on top of this baseline.": "לאחר שהשינוי הראשון אורכב, נוצר בסיס דרישות משותף עם היסטוריה. כל בקשה לאחר מכן נרשמת כשינוי חדש מעל הבסיס הזה.",
   "After acceptance · implementation and archive in the development stage": "אחרי הקבלה · מימוש וארכוב בשלב הפיתוח",
   "Once the change is accepted, the developer prepares a plan and gets separate permission to write code; implementation and acceptance belong to the development stage.": "לאחר שהשינוי מתקבל, המפתח מכין תכנית ומקבל הרשאה נפרדת לכתיבת קוד; המימוש והקבלה שייכים לשלב הפיתוח.",
-  "Practice · Step 6a · Starting requirements for a new product — you are here": "תרגול · שלב 6א · דרישות ראשונות למוצר חדש — אתם כאן",
   "The first change has been accepted with independent review and human approval; implementation is still ahead.": "אושר השינוי הראשון עם בדיקה עצמאית והסכמה של אנשים; היישום עדיין לפנינו.",
   "Problem: a new product started with a Word document or Confluence page, and its requirements were connected to future code only later. Goal: create the metarepository and record the first change in Markdown and OpenSpec from the start. Git keeps every version, so the product history is available to people and the model from day one.": "בעיה: מוצר חדש התחיל במסמך Word או בדף Confluence, והדרישות שלו חוברו לקוד העתידי רק אחר כך. מטרה: ליצור את מאגר־העל ולרשום את השינוי הראשון ב-Markdown וב-OpenSpec מההתחלה. Git שומר כל גרסה, כך שההיסטוריה של המוצר זמינה לאנשים ולמודל מהיום הראשון.",
   "Check the sources and agree on the first version.": "בדקו את המקורות והסכימו על הגרסה הראשונה.",
@@ -44,5 +43,6 @@
   "Review the file diff in Source Control. Save the environment as a commit in your branch; do not write requirements or code at this step.": "סקרו את ההבדלים בין הקבצים ב-Source Control. שמרו את הסביבה בקומיט בענף שלכם; בשלב הזה אל תכתבו דרישות או קוד.",
   "Empty repository": "מאגר ריק",
   "Empty repository and your own copy": "מאגר ריק והעותק שלכם",
-  "Empty repository → environment → intent 0 → first change → development: code, archive → main spec.": "מאגר ריק ← סביבה ← כוונה 0 ← השינוי הראשון ← פיתוח: קוד, ארכוב ← מפרט ראשי."
+  "Empty repository → environment → intent 0 → first change → development: code, archive → main spec.": "מאגר ריק ← סביבה ← כוונה 0 ← השינוי הראשון ← פיתוח: קוד, ארכוב ← מפרט ראשי.",
+  "Requirements analysis · Step 6a · Starting requirements for a new product — you are here": "ניתוח דרישות · שלב 6א · דרישות ראשונות למוצר חדש — אתם כאן"
 }

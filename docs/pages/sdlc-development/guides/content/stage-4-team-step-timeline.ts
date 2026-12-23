@@ -17,7 +17,7 @@ export const steps: LearnerStep[] = [
     links: [
       ['Step 5 “Product context”: practice', 's4-product.html'],
       [
-        `Step ${courseStepLabel('7')}: the end-to-end cycle after step ${courseStepLabel('5')}`,
+        `The Implementation stage: the end-to-end cycle after step ${courseStepLabel('5')}`,
         'd1-delivery.html',
       ],
     ],

@@ -208,12 +208,14 @@ On the poster, primary: fill `#ffd98a`, hover `#ffe6b3`, pressed `#f2c66b`, text
 fill `#223a34`, text `#f3f7f2`, pressed fill `#2c4841`, text `#f3f7f2`. Link:
 `#b1eccb`, hover and pressed text `#f3f7f2`. Focus `#ffd98a`.
 
-Primary button targets:
+Primary button targets. After the first lesson the button says “Continue”: on the landing it
+opens the last lesson of the whole course, on the other pages only a lesson of that page.
 
 | Screen     | Primary button                             | Secondary                         |
 | ---------- | ------------------------------------------ | --------------------------------- |
-| Landing    | “Start learning” → `guides/p1-zachem.html` | —                                 |
-| Course map | “Start learning” → `guides/p1-zachem.html` | link “Go to step 1” → `s1-git.html` |
+| Landing    | “Start learning” → `guides/preparation.html` | —                               |
+| Preparation | “Start” → `p1-zachem.html`                 | —                                 |
+| Page of a stage | “Start” → its first step                 | line “New here? Preparation first” → `preparation.html` |
 | Lesson     | “Start with step 1” → `#work-steps`        | link “What to prepare”            |
 
 - A transition is `<a>`; an action in place is `<button>`. An arrow is an SVG 16 px
@@ -230,22 +232,8 @@ Primary button targets:
 
 ## Page composition
 
-**Menu.** Sticks to the top from 1024 px across the full width, a 1 px line below, no
-frame and no shadow. Below 1024 px the menu scrolls away and only the 48 px route
-strip sticks. Items 14/20, 600, gap 24 px. The current item uses text colour and a
-3 px underline, `aria-current`. On a phone the visible items are Map, Menu and the
-language code RU/EN/HE; the full word of the language control stays in its accessible
-name. Everything else is inside Menu as 48 px rows. The menu is 56 px on a phone and
-64 px from 760 px.
-
-**Route strip.** Under the menu, sticks. The sign is a circle of 28 px: ahead — a
-frame, current — a dark fill, passed — light green, passed self-check — also a check
-mark. From 1280 px group names and the status in two lines are visible; from 1024 px
-only the current group name and the Contents button; up to 1023 px the current sign,
-the title, two arrows and the Contents button. The strip is 48 px wide everywhere;
-its status is two lines of 18 px, the second “N of 4 completed”. Below 1024 px the
-groups are hidden; the step and the arrows remain. The course map has no strip: its
-route is on the screen already.
+**Menu, stages list, part switch, path and route strip.** See
+[DESIGN-NAVIGATION.md](DESIGN-NAVIGATION.md).
 
 **Lesson first screen.** Path, h1, goal, primary button — in that order; at 390 × 844
 all of them are visible without scrolling. Facts (film, what is needed, what comes
@@ -265,13 +253,16 @@ disclosure row with an arrow, no frame.
 **Diagram and film.** Sizes, places and the phone look are in
 [DESIGN-MEDIA.md](DESIGN-MEDIA.md).
 
-**Course map.** The group name is in the margin, the steps are in a column: circle,
-title, what you get; the film length or “No video” and what you need are under them, from
-1280 px on the right. A line joins the circles. A passed step has a check mark, the
-lesson opened last has a ring and the line “You stopped here”. The steps are listed on
-the page once. “How to use the map” with the legend of signs, the maturity levels, the
-acceptance diagram and the installation warning are folded rows; a link to a folded
-block opens it.
+**Pages with lessons.** The preparation, “Intent and plan” and “Requirements analysis” look the
+same: the name, the result, the primary button, the line about the preparation, the list
+of their own steps and the progress. A row is a circle with the number, the title, what
+you get and what you need; the need is on the right from 1024 px, under the text below it.
+A line joins the circles. A passed step has a check mark, the lesson opened last has a
+ring and the line “You stopped here”. The whole row is the link. Each step is listed
+once. The progress is one closed row with the count; the file and the reset are inside.
+There are no films, maturity levels or acceptance rule: a film and its length are in the
+lesson, the levels on their map, the rule in the lesson about the review. The page takes no
+more than a screen and a half at 1440 × 900.
 
 **Movement.** A change of colour and an arrow turn take 160 ms, `ease-out`. A step
 appearing on scroll shifts no more than 8 px. With `prefers-reduced-motion: reduce`
@@ -279,20 +270,18 @@ there is no movement.
 
 ## Shared background and special pages
 
-The catalog, the reference pages, the environment page, the course guides, the
-calculator and the public team maps use `atmosphere.css`: static contour lines and a
-tint of the section. Analysis is green, environment is amber, teams are plum,
-reference is blue. The grid of the learning path stays part of the structure, not a
-background picture. `site-nav.css` sets the base colours; the local palettes
+The catalog, the reference pages, the course guides, the maturity pages and the
+calculator use `atmosphere.css`: an even paper surface without lines, gradients or a tint
+of the section. The grid of the learning path stays part of the structure, not a
+background picture. Contour lines are only in the dark header of the landing. `site-nav.css` sets the base colours; the local palettes
 guide/env/reference refer to these variables. Navigation, the skip link and the anchor
 offsets are defined there too. The radius of a card or a panel depends on its role;
 unity does not require one shape for a table, a button and a large panel.
 
-Presentations keep their own surfaces, sizes and controls. The maturity map keeps its
-inline SVG, favicon and current CSP. The site contains both atmosphere files
-(`atmosphere.css` and `atmosphere-contours.svg`); a check of their presence does not
-depend on the list of the builder. The external and inline contour lines have the
-same colour, width and mask.
+Presentations keep their own surfaces, sizes and controls. The intent maturity map keeps
+its favicon and current CSP. The site contains `atmosphere.css` and
+`atmosphere-contours.svg`; a check of their presence does not depend on the list of the
+builder.
 
 ## Verification
 

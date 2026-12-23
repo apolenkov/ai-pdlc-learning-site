@@ -35,6 +35,10 @@ const skippedItems = (count: string): string =>
 const importResult = ([added = '', skipped = '']: readonly string[]): string =>
   skipped === '' ? addedItems(added) : `${addedItems(added)}; ${skippedItems(skipped)}`;
 
+/** A stage name the page has already put into Hebrew, such as the one read from the menu, stays. */
+const named = (phrase: string, lookup: Lookup): string | undefined =>
+  lookup(phrase) ?? (/[\u0590-\u05ff]/u.test(phrase) ? phrase : undefined);
+
 /** In order: a label takes the first pattern that fits it. */
 const PATTERNS: readonly Pattern[] = [
   {
@@ -53,8 +57,8 @@ const PATTERNS: readonly Pattern[] = [
     },
   },
   {
-    source: /^(\d+) of (\d+) required steps passed\.$/u,
-    hebrew: ([passed = '', total = '']) => `הושלמו ${passed} מתוך ${total} שלבי חובה.`,
+    source: /^(\d+) of (\d+) steps passed$/u,
+    hebrew: ([passed = '', total = '']) => `הושלמו ${passed} מתוך ${total} שלבים`,
   },
   {
     source: /^([\s\S]+?), self-check$/u,
@@ -71,9 +75,11 @@ const PATTERNS: readonly Pattern[] = [
     },
   },
   {
-    source: /^Video: (\d+) min in passed lessons, (\d+) min left\.$/u,
-    hebrew: ([watched = '', left = '']) =>
-      `וידאו: ${watched} דקות בשלבים שהושלמו, נותרו ${left} דקות.`,
+    source: /^Maturity level: (.+)$/u,
+    hebrew: ([stage = ''], lookup) => {
+      const translated = named(stage, lookup);
+      return translated === undefined ? undefined : `רמת בשלות: ${translated}`;
+    },
   },
   {
     source: /^Added (\d+) progress items?(?:; (\d+) unknown items? skipped)?$/u,
@@ -129,13 +135,6 @@ const PATTERNS: readonly Pattern[] = [
   {
     source: /^the full route ≈ (\d+) min videos$/u,
     hebrew: ([count = '']) => `המסלול כולו: כ־${count} דקות של סרטונים`,
-  },
-  {
-    source: /^(.+) \(optional\)$/u,
-    hebrew: ([label = ''], lookup) => {
-      const translated = lookup(label);
-      return translated && `${translated} (לא חובה)`;
-    },
   },
   {
     source: /^(.*) — (passed|you are here|self-check complete)$/u,

@@ -54,5 +54,6 @@
   "Record the decision with a condition to revisit it.": "לתעד החלטה עם תנאי לבחינה מחדש.",
   "In a task of your own with two workable ways, record both, compare them by criteria, and name when to revisit the choice.": "במשימה שלכם עם שתי דרכים ישימות תעדו את שתיהן, השוו לפי קריטריונים וציינו מתי לבחון את הבחירה מחדש.",
   "The limits now come from the bank system. One developer checks the amount on the page, another expects the server to. A record with two options settles this before code.": "גבולות הסכום מגיעים עכשיו ממערכת הבנק. מפתח אחד בודק את הסכום בעמוד, אחר מצפה שהשרת יבדוק. רשומה עם שתי אפשרויות מכריעה בזה לפני הקוד.",
-  "Your task": "המשימה שלכם"
+  "Your task": "המשימה שלכם",
+  "← To the stage map": "→ למפת השלבים"
 }

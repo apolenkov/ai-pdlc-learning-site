@@ -1,0 +1,250 @@
+@layer shell {
+/* The «Stages» item of the menu: a button with a list under it. Each stage has the same two links. */
+.site-stages-open {
+  position: relative;
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--course-space-2);
+  min-height: 44px;
+  margin-inline: calc(-1 * var(--course-space-2));
+  padding: 0 var(--course-space-2);
+  border: 0;
+  background: none;
+  /* The links of the menu inherit its ink too: the button must not look paler than they do. */
+  color: inherit;
+  font-family: var(--course-font-body);
+  font-size: var(--course-text-small);
+  font-weight: 600;
+  line-height: 1.4286;
+  white-space: nowrap;
+  cursor: pointer;
+  anchor-name: --site-stages;
+  transition: color 160ms ease-out;
+}
+.site-stages-open::after {
+  border-inline: 4px solid transparent;
+  border-block-start: 5px solid currentColor;
+  content: "";
+  transition: transform 160ms ease-out;
+}
+.site-stages-open:has(+ .site-stages:popover-open)::after { transform: rotate(180deg); }
+.site-stages-open:hover { color: var(--course-green-deep); }
+.site-stages-open[aria-current]::before {
+  position: absolute;
+  inset-inline: var(--course-space-2);
+  inset-block-end: 0;
+  height: 3px;
+  background: var(--course-green);
+  content: "";
+}
+.site-topbar :is(.site-stages-open, .site-stages a):focus-visible { outline-offset: -3px; }
+
+.site-stages {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--course-ink-strong);
+  font-size: var(--course-text-small);
+  line-height: 1.4286;
+  list-style: none;
+}
+.site-stages b { font-size: var(--course-text-body); font-weight: 600; line-height: 1.5; }
+.site-stages :is(.site-stages__title, .site-stages__prep) > span { color: var(--course-ink-muted); }
+.site-stages__prep {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--course-space-3);
+  min-height: 48px;
+}
+.site-stages__prep:hover b { color: var(--course-green-deep); text-decoration: underline; }
+.site-stages__prep[aria-current] b {
+  text-decoration: underline 3px var(--course-green);
+  text-underline-offset: .4em;
+}
+.site-stages__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0 var(--course-space-3);
+  align-items: center;
+  margin: 0;
+  border-block-start: 1px solid var(--course-line);
+}
+.site-stages__sign {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border: 2px solid var(--course-line-control);
+  border-radius: var(--course-radius-pill);
+  font-weight: 600;
+  line-height: 1;
+}
+.is-current > .site-stages__sign {
+  border-color: var(--course-green);
+  background: var(--course-green);
+  color: var(--course-white);
+}
+.site-stages__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--course-space-3);
+  min-width: 0;
+}
+.site-stages__parts { display: flex; flex-wrap: wrap; gap: 0 var(--course-space-6); }
+/* The menus of the pages and of the deck set their own link colour: these links keep one look in both. */
+.site-topbar .site-stages .site-stages__parts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--course-green);
+  font-weight: 600;
+  text-decoration: underline 1px;
+  text-underline-offset: .22em;
+}
+.site-topbar .site-stages .site-stages__parts a:hover { color: var(--course-green-deep); text-decoration-thickness: 2px; }
+.site-topbar .site-stages .site-stages__parts a[aria-current] {
+  color: var(--course-ink-strong);
+  text-decoration: underline 3px var(--course-green);
+  text-underline-offset: .4em;
+}
+
+/* The slide deck keeps the controls of its bar lower and heavier. */
+.deck-topbar .site-stages-open {
+  min-height: 36px;
+  margin-inline: 0;
+  padding: 7px 9px;
+  border-radius: var(--course-radius-sm);
+  color: var(--site-nav-muted);
+  font-weight: 800;
+}
+.deck-topbar .site-stages-open:hover { background: var(--site-nav-accent-soft); color: var(--site-nav-accent); }
+
+@media (width >= 760px) {
+  .site-stages-open { display: inline-flex; }
+  .site-stages {
+    position: fixed;
+    inset: auto;
+    inset-block-start: var(--course-space-16);
+    inset-inline-start: max(var(--course-page-gutter), calc((100vw - var(--site-shell-max)) / 2));
+    box-sizing: border-box;
+    width: min(44rem, calc(100vw - 2 * var(--course-page-gutter)));
+    max-height: calc(100dvh - var(--course-header-height));
+    padding: var(--course-space-2);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-radius: var(--course-radius-md);
+    background: var(--course-paper-1);
+    box-shadow: var(--course-shadow-pop);
+  }
+  /* The list stands under its button at any height of the menu; without anchors the place above stays. */
+  @supports (inset-block-start: anchor(end)) {
+    .site-stages {
+      position-anchor: --site-stages;
+      inset-block-start: anchor(end);
+      /* Not past the far edge: on a narrow screen the list moves back towards the near one. */
+      inset-inline-start: min(anchor(start), calc(100vw - var(--course-page-gutter) - min(44rem, 100vw - 2 * var(--course-page-gutter))));
+    }
+  }
+  .site-stages__prep { padding-inline: var(--course-space-2); }
+  .site-stages__row {
+    grid-template-columns: 2rem minmax(0, 1fr) max-content;
+    gap: 0 var(--course-space-6);
+    min-height: 48px;
+    padding-inline: var(--course-space-2);
+  }
+  .site-stages__row.is-current { background: var(--course-green-soft); }
+}
+
+/* On a phone the common Menu button opens the same list in the flow of the page. */
+@media (width < 760px) {
+  .site-topbar .site-global-link { order: 5; }
+  .site-topbar[data-expanded="true"] .site-stages {
+    position: static;
+    display: block;
+    flex: 0 0 100%;
+    order: 4;
+    width: auto;
+    overflow: visible;
+  }
+  .site-stages__prep { border-block-start: 1px solid var(--course-line); }
+  .site-stages__row { padding-block-start: var(--course-space-2); }
+  .site-stages__parts { grid-column: 2; }
+  /* The bar of the deck is fixed on the screen: the long list scrolls inside it. */
+  .deck-topbar[data-expanded="true"] .site-stages { max-height: 60dvh; overflow: auto; }
+}
+@media (width < 760px) and (scripting: none) {
+  .site-topbar .site-stages {
+    position: static;
+    display: block;
+    flex: 0 0 100%;
+    order: 4;
+    width: auto;
+  }
+}
+
+/* The switch between the two parts of a stage, above the heading of its pages. Two parts that do not fit
+   side by side in whole words stand one under the other; a word is never split. */
+.part-switch {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  margin-block-start: var(--course-space-4);
+  overflow: clip;
+  border: 1px solid var(--course-line-control-paper);
+  border-radius: var(--course-radius-sm);
+  font-family: var(--course-font-body);
+  font-size: var(--course-text-small);
+  line-height: 1.4286;
+}
+/* The links of a lesson may break anywhere: a long address needs it, a name of a part does not. */
+.part-switch a,
+.site-stages a {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+.part-switch a {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: var(--course-space-2) var(--course-space-6);
+  border-block: 3px solid transparent;
+  color: var(--course-green);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+.part-switch a:hover { color: var(--course-green-deep); text-decoration: underline; }
+.part-switch a[aria-current] {
+  border-block-end-color: var(--course-green);
+  background: var(--course-green-soft);
+  color: var(--course-ink-strong);
+}
+.part-switch a:focus-visible { outline: 3px solid var(--course-blue); outline-offset: -3px; }
+
+@media (width < 760px) {
+  /* A lesson inside a course starts with its own heading; the page of the course keeps the switch. */
+  .part-switch--lesson { display: none; }
+}
+@media (width < 480px) {
+  .part-switch { width: auto; }
+  .part-switch a { padding-inline: var(--course-space-2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-stages-open,
+  .site-stages-open::after { transition: none; }
+}
+@media print {
+  .part-switch { display: none; }
+}
+}

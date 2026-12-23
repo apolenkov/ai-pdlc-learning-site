@@ -7,12 +7,12 @@ import { createContext, runInContext } from 'node:vm';
 import { planLearningSite } from '../build/build-learning-pages.ts';
 import {
   courseNavigationRow,
+  type MenuPlace,
   NAV_ESCAPE_HANDLER,
   type NavigationTarget,
   PUBLIC_ROOT,
   renderSiteNavigation,
   replaceSiteNavigation,
-  type SiteSection,
   withNavigationRow,
 } from './site-navigation-contract.ts';
 
@@ -25,52 +25,57 @@ type LinkItem = Readonly<{
 
 const clean = (text: string): string => text.replaceAll('\u00a0', ' ');
 
-const links = (html: string): LinkItem[] =>
-  [...html.matchAll(/<a\b([^>]*)>([^<]+)<\/a>/gu)].map(([, attributes, label]) => {
-    const attrs = attributes ?? '';
-    return {
-      id: /data-nav-item="([^"]+)"/u.exec(attrs)?.[1] ?? '',
-      href: /href="([^"]+)"/u.exec(attrs)?.[1] ?? '',
-      current: /aria-current="([^"]+)"/u.exec(attrs)?.[1] ?? '',
-      label: clean(label ?? ''),
-    };
-  });
+/** The items of the menu row; the stages item is a button, the links of its list have no item name. */
+const items = (html: string): LinkItem[] =>
+  [...html.matchAll(/<(?:a|button)\b([^>]*data-nav-item="[^>]*)>([^<]+)<\/(?:a|button)>/gu)].map(
+    ([, attributes, label]) => {
+      const attrs = attributes ?? '';
+      return {
+        id: /data-nav-item="([^"]+)"/u.exec(attrs)?.[1] ?? '',
+        href: /href="([^"]+)"/u.exec(attrs)?.[1] ?? '',
+        current: /aria-current="([^"]+)"/u.exec(attrs)?.[1] ?? '',
+        label: clean(label ?? ''),
+      };
+    },
+  );
 
-const expectedLinks = (row: 'public' | 'nested' = 'public'): LinkItem[] => {
+const expectedItems = (row: 'public' | 'nested' = 'public'): LinkItem[] => {
   const root = row === 'nested' ? `${PUBLIC_ROOT}../` : PUBLIC_ROOT;
   return [
     { id: 'map', href: `${root}#sdlc`, current: '', label: 'Карта' },
-    {
-      id: 'intent',
-      href: `${PUBLIC_ROOT}guides/intent.html`,
-      current: '',
-      label: 'Намерение и план',
-    },
-    { id: 'analysis', href: `${PUBLIC_ROOT}guides/index.html`, current: '', label: 'Анализ' },
+    { id: 'stages', href: '', current: '', label: 'Этапы' },
     { id: 'reference', href: `${root}#help`, current: '', label: 'Справка' },
   ];
 };
 
-const withCurrent = (items: LinkItem[], id: string, mark: string): LinkItem[] =>
-  items.map((item) => (item.id === id ? { ...item, current: mark } : item));
+const INTENT_COURSE: MenuPlace = { stage: 1, part: 'learning', mark: 'page' };
+const ANALYSIS_LESSON: MenuPlace = { stage: 2, part: 'learning', mark: 'location' };
+const RELEASE_LEVELS: MenuPlace = { stage: 6, part: 'levels', mark: 'page' };
 
-await test('the landing menu lists the four destinations in order and marks the map page', () => {
-  const html = renderSiteNavigation({ section: 'analysis', landing: true });
+const withCurrent = (row: LinkItem[], id: string, mark: string): LinkItem[] =>
+  row.map((item) => (item.id === id ? { ...item, current: mark } : item));
+
+/** A page, the menu item it marks and the mark. */
+const MENU_CASES: readonly (readonly [NavigationTarget, string, string])[] = [
+  [{ place: ANALYSIS_LESSON }, 'stages', 'true'],
+  [{ place: INTENT_COURSE }, 'stages', 'true'],
+  [{ place: RELEASE_LEVELS }, 'stages', 'true'],
+  [{ place: 'help' }, 'reference', 'location'],
+  [{}, 'none', ''],
+];
+
+const stagesList = (html: string): string => {
+  const list = /<ul class="site-stages"[\s\S]*?<\/ul>/u.exec(html)?.[0];
+  assert.ok(list, 'the menu has the list of stages');
+  return list;
+};
+
+await test('the landing menu lists the three items in order and marks the map page', () => {
+  const html = renderSiteNavigation({ landing: true });
   assert.match(html, /class="site-topbar site-topbar--root"/u);
-  assert.deepEqual(links(html), [
+  assert.deepEqual(items(html), [
     { id: 'map', href: './', current: 'page', label: 'Карта' },
-    {
-      id: 'intent',
-      href: `${PUBLIC_ROOT}guides/intent.html`,
-      current: '',
-      label: 'Намерение и план',
-    },
-    {
-      id: 'analysis',
-      href: `${PUBLIC_ROOT}guides/index.html`,
-      current: '',
-      label: 'Анализ',
-    },
+    { id: 'stages', href: '', current: '', label: 'Этапы' },
     { id: 'reference', href: '#help', current: '', label: 'Справка' },
   ]);
   assert.match(html, /<button class="site-nav-more"[^>]*>Меню<\/button>/u);
@@ -78,17 +83,11 @@ await test('the landing menu lists the four destinations in order and marks the 
   assert.equal(withNavigationRow(html, 'nested'), html);
 });
 
-await test('the public menu lists five destinations in order and marks the page or its section', () => {
-  const cases: readonly (readonly [NavigationTarget, string, string])[] = [
-    [{ section: 'analysis' }, 'analysis', 'location'],
-    [{ section: 'analysis', sectionPage: true }, 'analysis', 'page'],
-    [{ section: 'intent' }, 'intent', 'location'],
-    [{ section: 'intent', sectionPage: true }, 'intent', 'page'],
-    [{ section: 'help' }, 'reference', 'location'],
-  ];
-  for (const [target, id, mark] of cases) {
+await test('the public menu lists its items in order and marks the stages or the reference', () => {
+  for (const [target, id, mark] of MENU_CASES) {
     const html = renderSiteNavigation(target);
-    assert.deepEqual(links(html), withCurrent(expectedLinks(), id, mark), target.section);
+    const name = JSON.stringify(target);
+    assert.deepEqual(items(html), withCurrent(expectedItems(), id, mark), name);
     assert.match(html, /<button class="site-nav-more"[^>]*>Меню<\/button>/u);
     assert.equal(html.match(/data-catalog-return|site-catalog-return/gu), null);
     assert.doesNotMatch(html, /data-nav-item="environment"|#environment|Среда\s+и\s+контуры/u);
@@ -96,22 +95,11 @@ await test('the public menu lists five destinations in order and marks the page 
 });
 
 await test('the nested row points the map and reference at the catalog root', () => {
-  const sections: readonly SiteSection[] = ['analysis', 'intent', 'help'];
-  const nestedAddress = (id: string, href: string): string =>
-    id === 'map' ? `${PUBLIC_ROOT}../#sdlc` : id === 'reference' ? `${PUBLIC_ROOT}../#help` : href;
-  for (const section of sections) {
-    const publicItems = links(renderSiteNavigation({ section }));
-    const nestedItems = links(renderSiteNavigation({ section, row: 'nested' }));
-    assert.deepEqual(
-      publicItems.map(({ id, label, current }) => ({ id, label, current })),
-      nestedItems.map(({ id, label, current }) => ({ id, label, current })),
-      section,
-    );
-    for (const [index, item] of publicItems.entries()) {
-      const nested = nestedItems[index];
-      assert.ok(nested, `${section}: ${item.id}`);
-      assert.equal(nested.href, nestedAddress(item.id, item.href), `${section}: ${item.id}`);
-    }
+  for (const [target, id, mark] of MENU_CASES) {
+    const nested = renderSiteNavigation({ ...target, row: 'nested' });
+    assert.deepEqual(items(nested), withCurrent(expectedItems('nested'), id, mark), id);
+    // The stages belong to the course, so their pages keep their addresses in both rows.
+    assert.equal(stagesList(nested), stagesList(renderSiteNavigation(target)), id);
   }
 });
 
@@ -155,17 +143,18 @@ await test('a built public page turns into the same page written for the nested 
       page(
         `<nav class="deck-topbar site-topbar" data-global-nav><div class="site-page-actions">${deckControls}</div></nav>`,
       ),
-      { section: 'analysis', row, navClass: 'deck-topbar site-topbar', preservePageActions: true },
+      { row, navClass: 'deck-topbar site-topbar', preservePageActions: true },
     );
-  const sections: readonly SiteSection[] = ['analysis', 'help'];
-  for (const section of sections) {
-    const pub = replaceSiteNavigation(page('<nav data-global-nav></nav>'), { section });
+  const places: readonly MenuPlace[] = [INTENT_COURSE, ANALYSIS_LESSON, RELEASE_LEVELS, 'help'];
+  for (const place of places) {
+    const name = JSON.stringify(place);
+    const pub = replaceSiteNavigation(page('<nav data-global-nav></nav>'), { place });
     const own = replaceSiteNavigation(page('<nav data-global-nav></nav>'), {
-      section,
+      place,
       row: 'nested',
     });
-    assert.equal(withNavigationRow(pub, 'nested'), own, section);
-    assert.equal(withNavigationRow(pub, 'public'), pub, section);
+    assert.equal(withNavigationRow(pub, 'nested'), own, name);
+    assert.equal(withNavigationRow(pub, 'public'), pub, name);
   }
   assert.equal(withNavigationRow(deck('public'), 'nested'), deck('nested'));
   assert.match(deck('nested'), /Обзор<\/button><\/div><\/nav>/u);
@@ -190,13 +179,13 @@ const pageNav = (path: string): string => {
   return nav;
 };
 
-await test('every built page lists the five menu items in their language', () => {
+await test('every built page lists the menu items in its language', () => {
   const expected: Readonly<
     Record<string, Readonly<{ links: readonly string[]; language: string }>>
   > = {
-    en: { links: ['Map', 'Intent and plan', 'Analysis', 'Reference'], language: 'Language' },
-    ru: { links: ['Карта', 'Намерение и план', 'Анализ', 'Справка'], language: 'Язык' },
-    he: { links: ['מפה', 'כוונה ותוכנית', 'ניתוח דרישות', 'עזרה'], language: 'שפה' },
+    en: { links: ['Map', 'Stages', 'Reference'], language: 'Language' },
+    ru: { links: ['Карта', 'Этапы', 'Справка'], language: 'Язык' },
+    he: { links: ['מפה', 'שלבים', 'עזרה'], language: 'שפה' },
   };
   for (const [locale, wanted] of Object.entries(expected)) {
     const pages = [...builtSite].filter(
@@ -205,10 +194,11 @@ await test('every built page lists the five menu items in their language', () =>
     );
     for (const [path] of pages) {
       const nav = pageNav(path);
-      const labels = [...nav.matchAll(/<a\b[^>]*data-nav-item="[^"]+"[^>]*>([^<]+)<\/a>/gu)].map(
-        ([, label]) => clean(label ?? ''),
+      assert.deepEqual(
+        items(nav).map(({ label }) => label),
+        [...wanted.links],
+        `${path}: menu items`,
       );
-      assert.deepEqual(labels, [...wanted.links], `${path}: menu items`);
       const language =
         /<details class="language-switch"><summary>([^<]+)<\/summary>/u.exec(nav)?.[1] ?? '';
       assert.equal(language, wanted.language, `${path}: language item`);
@@ -222,33 +212,43 @@ await test('every built page lists the five menu items in their language', () =>
   }
 });
 
-await test('the menu marks the section page with page and interior pages with location', () => {
-  const cases: readonly (readonly [string, string, string])[] = [
-    ['index.html', 'map', 'page'],
-    ['guides/intent.html', 'intent', 'page'],
-    ['guides/i1-effect.html', 'intent', 'location'],
-    ['intent-maturity-map.html', 'intent', 'location'],
-    ['guides/index.html', 'analysis', 'page'],
-    ['guides/s4b-legacy.html', 'analysis', 'location'],
-    ['guides/p4-metarepository.html', 'analysis', 'location'],
-    ['analytics-process-sdd.html', 'analysis', 'location'],
-    ['roles.html', 'reference', 'location'],
-    ['glossary.html', 'reference', 'location'],
-    ['reading.html', 'reference', 'location'],
-    ['corporate-resources.html', 'reference', 'location'],
-  ];
-  for (const locale of ['en', 'ru', 'he']) {
-    for (const [page, id, mark] of cases) {
+/** A page, its marks on the menu row and the marks inside the stages list. */
+const course = (page: string): string => `../guides/${page}.html`;
+const PAGE_MARKS: readonly (readonly [string, readonly string[], readonly string[]])[] = [
+  ['index.html', ['map page'], []],
+  ['guides/intent.html', ['stages true'], [`${course('intent')} page`]],
+  ['guides/i1-effect.html', ['stages true'], [`${course('intent')} location`]],
+  ['intent-maturity-map.html', ['stages true'], ['./intent-maturity-map.html page']],
+  ['analysis-maturity-map.html', ['stages true'], ['./analysis-maturity-map.html page']],
+  ['guides/index.html', ['stages true'], [`${course('index')} page`]],
+  ['guides/s4b-legacy.html', ['stages true'], [`${course('index')} location`]],
+  ['guides/t1-testing.html', ['stages true'], [`${course('t1-testing')} page`]],
+  ['guides/preparation.html', ['stages true'], [`${course('preparation')} page`]],
+  ['guides/p4-metarepository.html', ['stages true'], [`${course('preparation')} location`]],
+  ['analytics-process-sdd.html', [], []],
+  ['roles.html', ['reference location'], []],
+  ['glossary.html', ['reference location'], []],
+  ['reading.html', ['reference location'], []],
+  ['corporate-resources.html', ['reference location'], []],
+];
+
+await test('the menu marks the current item and, in its list, the page or the course around it', () => {
+  for (const locale of ['en', 'ru', 'he'])
+    for (const [page, row, listed] of PAGE_MARKS) {
       const nav = pageNav(`${locale}/${page}`);
-      const current = [...nav.matchAll(/<a\b([^>]*)>([^<]+)<\/a>/gu)].flatMap(([, attributes]) => {
-        const attrs = attributes ?? '';
-        const item = /data-nav-item="([^"]+)"/u.exec(attrs)?.[1];
-        const aria = /aria-current="([^"]+)"/u.exec(attrs)?.[1];
-        return item === undefined || aria === undefined ? [] : [{ id: item, aria }];
-      });
-      assert.deepEqual(current, [{ id, aria: mark }], `${locale}/${page}`);
+      const current = items(nav).filter((item) => item.current);
+      assert.deepEqual(
+        current.map((item) => `${item.id} ${item.current}`),
+        row,
+        `${locale}/${page}`,
+      );
+      const marked = stagesList(nav).matchAll(/href="([^"]+)" aria-current="([^"]+)"/gu);
+      assert.deepEqual(
+        [...marked].map((match) => match.slice(1).join(' ')),
+        listed,
+        `${locale}/${page}: stages list`,
+      );
     }
-  }
 });
 
 await test('shared menu phrases do not translate page text outside the menu', () => {
@@ -262,7 +262,10 @@ await test('shared menu phrases do not translate page text outside the menu', ()
 
 await test('a built lesson keeps one map link in its whole header and a plain map crumb', () => {
   for (const locale of ['en', 'ru', 'he']) {
-    for (const page of ['guides/p1-zachem.html', 'guides/s4b-legacy.html']) {
+    for (const [page, stage] of [
+      ['guides/p1-zachem.html', 'preparation'],
+      ['guides/s4b-legacy.html', 'index'],
+    ] as const) {
       const path = `${locale}/${page}`;
       const html = pageHtml(path);
       const body = /<body\b[^>]*>/u.exec(html);
@@ -281,11 +284,8 @@ await test('a built lesson keeps one map link in its whole header and a plain ma
       assert.ok(crumbs, `${path}: crumbs`);
       assert.match(crumbs, /<ol><li>[^<]+<\/li>/u, `${path}: plain map crumb`);
       assert.doesNotMatch(crumbs, /<a\b[^>]*href="[^"]*#sdlc"/u, `${path}: no map link crumb`);
-      assert.match(
-        header,
-        /data-nav-item="analysis"[^>]*aria-current="location"/u,
-        `${path}: analysis section`,
-      );
+      const link = new RegExp(`</li><li><a href="[^"]*${stage}\\.html">[^<]+</a></li>`, 'u');
+      assert.match(crumbs, link, `${path}: the stage is the second crumb`);
     }
   }
 });

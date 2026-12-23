@@ -28,34 +28,17 @@
 
   /* The shared preparation stands before the first stage. */
   .stages__prep {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 24px;
     margin-block-start: 16px;
-  }
-
-  .stages__prep h3 {
-    font-size: var(--course-text-body);
-    font-weight: 600;
-    line-height: 1.625;
-  }
-
-  .stages__prep ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 24px;
-    list-style: none;
   }
 
   .stages__prep a {
     display: inline-flex;
-    min-height: 32px;
+    min-height: 44px;
     align-items: center;
     color: var(--course-poster-paper);
-    font-size: var(--course-text-small);
+    font-size: var(--course-text-body);
     font-weight: 600;
-    line-height: 1.4286;
+    line-height: 1.625;
     text-decoration: underline;
     text-underline-offset: 0.22em;
   }
@@ -198,14 +181,14 @@
 
   .stage__links a {
     display: inline-flex;
-    min-height: 32px;
+    min-height: 44px;
     align-items: center;
     color: var(--course-poster-paper);
     text-decoration: underline;
     text-underline-offset: 0.22em;
   }
 
-  /* One main action per stage: the maturity map after it is a quieter link. */
+  /* The two links are the same for every stage; the lessons come first, the maturity level is quieter. */
   .stage__links a + a {
     color: var(--course-poster-muted);
     font-weight: 400;
@@ -225,6 +208,10 @@
   }
 
   @media (width >= 760px) and (width < 1024px) {
+    .stage__links a {
+      min-height: 32px;
+    }
+
     .route-track {
       grid-template-columns: 1fr 1fr;
       grid-auto-flow: column;

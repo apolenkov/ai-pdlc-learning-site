@@ -16,8 +16,8 @@ export const stage: LearnerGuide = {
     'If you lack required access, ask the training organizer. Do not move materials to unapproved services.',
   title: courseNames.guides['1'].title,
   rationale:
-    '<p>Problem: requirements lived in Word documents, on Confluence pages, and in task attachments. Confluence keeps history and compares versions, but it is hard to link the accepted version there to the code and tests; steps 5 “Product context” and 7 “Development workshop” deal with this.</p><p>Goal: start with one specification.md file in your own Git branch. Markdown is plain text that both people and models can read; Git keeps versions and shows what changed and why.</p>',
-  summary: `Before this: the preparation “${courseNames.guides.metarepo.short}”. Input: Intent 1 from the preparation “Why change the process”. In one manual pass, you will refine the error rule and scenario, see a good Spec, and compare your file with it. Save the result for step 2 “Review and agree”.`,
+    '<p>Problem: requirements lived in Word documents, on Confluence pages, and in task attachments. Confluence keeps history and compares versions, but it is hard to link the accepted version there to the code and tests; step 5 “Product context” and the Implementation stage deal with this.</p><p>Goal: start with one specification.md file in your own Git branch. Markdown is plain text that both people and models can read; Git keeps versions and shows what changed and why.</p>',
+  summary: `Before this: the Intent and plan stage. Input: Intent 1 from the preparation “Why change the process”. In one manual pass, you will refine the error rule and scenario, see a good Spec, and compare your file with it. Save the result for step 2 “Review and agree”.`,
   tools: ['Git', 'VS Code', 'Jira'],
   roles: [
     "The analyst turns the product owner's Intent into testable requirements using the training template.",

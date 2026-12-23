@@ -22,9 +22,6 @@ const targetLabel = (target: PathTarget): string => {
   );
 };
 
-const optionalMark = (target: PathTarget): string =>
-  target.optional === true ? ' (optional)' : '';
-
 /** Links of the lesson footer after «back to the route»: the previous step and the way on. */
 export const renderFooterLinks = (id: GuideId): string => {
   const steps = stepsOf(id);
@@ -35,7 +32,7 @@ export const renderFooterLinks = (id: GuideId): string => {
   const next = nextTargets(steps, id)
     .map(
       (target, index) =>
-        `<a${index === 0 ? ' id="next-stage"' : ''} href="${escapeAttribute(target.href)}">${escapeAttribute(`${targetLabel(target)}${optionalMark(target)} →`)}</a>`,
+        `<a${index === 0 ? ' id="next-stage"' : ''} href="${escapeAttribute(target.href)}">${escapeAttribute(`${targetLabel(target)} →`)}</a>`,
     )
     .join('');
   return previousLink + next;

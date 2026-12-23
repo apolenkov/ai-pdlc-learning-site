@@ -1,11 +1,10 @@
-import { courseStepLabel } from './references.ts';
-import courseNames from '../../course-names.json' with { type: 'json' };
 import type { LearnerGuide } from '../../../../../scripts/learner-guide-types.ts';
-
-import { steps as preparationSteps } from './stage-3-preparation.ts';
+import courseNames from '../../course-names.json' with { type: 'json' };
+import { courseStepLabel } from './references.ts';
 import { steps as changeSteps } from './stage-3-change.ts';
-import { steps as reviewSteps } from './stage-3-review.ts';
 import { check } from './stage-3-check.ts';
+import { steps as preparationSteps } from './stage-3-preparation.ts';
+import { steps as reviewSteps } from './stage-3-review.ts';
 
 export const stage: LearnerGuide = {
   corporate:
@@ -19,7 +18,7 @@ export const stage: LearnerGuide = {
   tools: ['Git', 'Node.js 26 LTS', 'OpenSpec CLI', 'VS Code', 'Jira'],
   roles: [
     'The analyst reads the OpenSpec status/instructions and writes the requirements and plan manually.',
-    "The product owner checks the requirements against the intent (“this is what I asked for”), the analyst checks meaning and completeness, the tech lead checks feasibility. The product owner's approval and the analyst's and tech lead's comments are required; the architect comments on triggers or a dispute and resolves the dispute. Details — <a href=\"index.html#acceptance-rule\">acceptance rule and merge request guide</a>.",
+    "The product owner checks the requirements against the intent (“this is what I asked for”), the analyst checks meaning and completeness, the tech lead checks feasibility. The product owner's approval and the analyst's and tech lead's comments are required; the architect comments on triggers or a dispute and resolves the dispute. Details — <a href=\"s2-review.html#acceptance-rule\">acceptance rule and merge request guide</a>.",
     'The “With a model” block of step 5 “Product context” (<a href="#step-09">section “Record the handoff to step 5” on this page</a>) — an optional exercise after the manual work of step 3 has been accepted.',
   ],
   steps: [...preparationSteps, ...changeSteps, ...reviewSteps],

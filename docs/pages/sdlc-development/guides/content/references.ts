@@ -1,6 +1,6 @@
-import routeSteps from '../route-steps.json' with { type: 'json' };
-import { stepRefLabel } from '../renderer/common.ts';
 import type { GuideContent } from '../../../../../scripts/learner-guide-types.ts';
+import { stepRefLabel } from '../renderer/common.ts';
+import routeSteps from '../route-steps.json' with { type: 'json' };
 
 export const courseStepLabel = (number: string): string => {
   const step = routeSteps.find((entry) => entry.number === number);
@@ -103,6 +103,6 @@ export const guideReferences: GuideContent['guideReferences'] = {
   ],
   '0a': [
     ['Corporate course resources', '../corporate-resources.html', 'resources'],
-    ['To the course home', 'index.html', 'reference'],
+    ['To the preparation page', 'preparation.html', 'reference'],
   ],
 };

@@ -196,48 +196,20 @@ await test('Hebrew diagram labels keep Hebrew first, formatted numbers and full 
   assert.match('ב\u2011ב-release.md', doubledHebrewPrefix);
 });
 
-await test('the stage 06 maturity map points Practice to the new lesson and the first page has two unique links', async () => {
-  const page = lessonTest.lessonMaturityPage('release-maturity-map.html');
-  assert.match(page, /<a href="\.\/guides\/r1-release\.html">Практика: решение о выпуске →<\/a>/u);
-  assert.doesNotMatch(
-    page,
-    /stage-maturity__note|guides\/(?:s3-openspec|d1-delivery|p4-metarepository)\.html/u,
-  );
+await test('the stage 06 card opens the lesson and the maturity map leaves links to the switch', async () => {
+  lessonTest.assertMapLeavesLinksToSwitch('release-maturity-map.html');
+  const phrase =
+    'The team records the decision to continue the release or stop it and go back to the previous version, stating the observed reasons and the person responsible.';
   assert.equal(
-    lessonTest.russianLessonText('Practice: release decision →', 'shared'),
-    'Практика: решение о выпуске →',
+    lessonTest.russianLessonText(phrase, 'release-maturity-map'),
+    'Команда записывает решение продолжить выпуск или остановить его и вернуться к предыдущей версии, указывая наблюдаемые причины и ответственного.',
   );
-  assert.ok(
-    lessonTest.hasHebrewLessonTranslation(
-      'Practice: release decision →',
-      'release-maturity-map.html',
-    ),
-  );
-  for (const [phrase, russian] of [
-    [
-      'The team records the decision to continue the release or stop it and go back to the previous version, stating the observed reasons and the person responsible.',
-      'Команда записывает решение продолжить выпуск или остановить его и вернуться к предыдущей версии, указывая наблюдаемые причины и ответственного.',
-    ],
-    [
-      'Link deviations to the decision to continue the release or stop and go back to the previous version.',
-      'Свяжите отклонения с решением продолжить выпуск или остановиться и вернуться к предыдущей версии.',
-    ],
-  ] as const) {
-    assert.equal(
-      lessonTest.russianLessonText(phrase, 'release-maturity-map'),
-      russian,
-      `Russian maturity map translates: ${phrase}`,
-    );
-    assert.ok(
-      lessonTest.hasHebrewLessonTranslation(phrase, 'release-maturity-map.html'),
-      `Hebrew maturity map translates: ${phrase}`,
-    );
-  }
+  assert.ok(lessonTest.hasHebrewLessonTranslation(phrase, 'release-maturity-map.html'));
   const stage06 = await lessonTest.homeStage(5);
   const links = lessonTest.homeStageLinks(stage06);
   assert.deepEqual(links, [
-    ['./guides/r1-release.html', 'Урок →'],
-    ['./release-maturity-map.html', 'Карта зрелости'],
+    ['./guides/r1-release.html', 'Обучение →'],
+    ['./release-maturity-map.html', 'Уровень зрелости'],
   ]);
 });
 

@@ -26,6 +26,7 @@ import {
   NAV_ESCAPE_HANDLER,
   PUBLIC_ROOT,
   withNavigationRow,
+  withPartSwitch,
 } from '../navigation/site-navigation-contract.ts';
 import { examplePagePath, renderExamplePage } from '../pages/example-pages.ts';
 import { addSocialPreview } from '../pages/social-preview.ts';
@@ -52,6 +53,7 @@ export const PUBLIC_GUIDE_ASSETS = [
   'index.html',
   'learning-enhancements.css',
   'progress-panel.css',
+  'preparation.html',
   'p1-zachem.html',
   'p2-git.html',
   'p3-sdd.html',
@@ -86,6 +88,7 @@ const SHARED_FILES = [
   'buttons.css',
   'site-nav-frame.css',
   'site-nav-phone.css',
+  'site-nav-stages.css',
   'site-nav.css',
   'next-step.css',
   'atmosphere.css',
@@ -162,7 +165,7 @@ export const placeHtml = (html: string, relativeHome: string): string =>
           rewriteAtmosStyles(
             rewriteNavStyles(
               rewriteHome(
-                withNavigationRow(resolveCourseNames(html), courseNavigationRow()),
+                withPartSwitch(withNavigationRow(resolveCourseNames(html), courseNavigationRow())),
                 relativeHome,
               ),
               relativeHome,

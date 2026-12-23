@@ -46,5 +46,6 @@
   "The change is handed over without implementation: the code is unchanged and .workspace stays read-only.": "Изменение передано без реализации: код не менялся, а .workspace остаётся только для чтения.",
   "The developer has one message with five fields: store name, requirements folder path, planning version, service version and the list of active changes. Tasks stay open; nothing is archived or synced.": "У разработчика одно сообщение с пятью полями: имя хранилища, путь к папке требований, версия планирования, версия сервиса и список действующих изменений. Задачи открыты; архивации и синхронизации не было.",
   "Code is changed only later, in the development stage, after a separate permission.": "Код меняют только позже, на этапе разработки, после отдельного разрешения.",
-  "Stop the handoff and fix it by hand: take the code and the copies from .workspace out of the request. Do not archive the change and do not force-push.": "Остановите передачу и исправьте вручную: уберите из запроса код и копии из .workspace. Изменение не архивируйте, force push не делайте."
+  "Stop the handoff and fix it by hand: take the code and the copies from .workspace out of the request. Do not archive the change and do not force-push.": "Остановите передачу и исправьте вручную: уберите из запроса код и копии из .workspace. Изменение не архивируйте, force push не делайте.",
+  "Step 6a “Starting requirements for a new product”": "Шаг 6а «Начинаем требования для нового продукта»"
 }

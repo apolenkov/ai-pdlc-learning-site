@@ -19,8 +19,11 @@ const stepCourse = (step: { id: string; course?: string }): string =>
 const titles = new Map(
   routeSteps.map((step) => [`${stepCourse(step)}|${step.number}`, normalize(step.title)]),
 );
+// A step with branches is called by its bare number too: step 6 is 6a or 6b.
 const hasNumber = (number: string): boolean =>
-  titles.has(`analysis|${number}`) || titles.has(`intent|${number}`);
+  titles.has(`analysis|${number}`) ||
+  titles.has(`analysis|${number}а`) ||
+  titles.has(`intent|${number}`);
 // Navigation keeps its existing wording under Q-0030; its route contract has separate coverage.
 const guideProse = (html: string): string =>
   html
@@ -60,7 +63,7 @@ const visibleText = (html: string, includeExamples = false): string =>
           : String.fromCodePoint(Number.parseInt(decimal || hex, decimal ? 10 : 16)),
     );
 
-await test('course pages use seven analysis steps, four intent steps and unnumbered preparation', async (t) => {
+await test('course pages use six analysis steps, four intent steps and unnumbered preparation', async (t) => {
   assert.deepEqual(
     routeSteps.map(({ id, number, branchOf }) => [id, number, branchOf]),
     [
@@ -76,7 +79,7 @@ await test('course pages use seven analysis steps, four intent steps and unnumbe
       ['4-new', '6а', '6'],
       ['4-legacy', '6б', '6'],
       ['architecture', '', null],
-      ['delivery', '7', null],
+      ['delivery', '', null],
       ['testing', '', null],
       ['release', '', null],
       ['observation', '', null],
@@ -85,7 +88,7 @@ await test('course pages use seven analysis steps, four intent steps and unnumbe
       ['i3', '3', null],
       ['i4', '4', null],
     ],
-    'RENUMBER-MAP: preparation has no number; branches share step 6; delivery is step 7; intent steps follow the analysis route with their own course',
+    'RENUMBER-MAP: preparation has no number; branches share step 6; delivery is a stage without a number; intent steps follow the analysis route with their own course',
   );
   for (const step of routeSteps) {
     await t.test(step.id, async () => {
@@ -105,7 +108,7 @@ await test('course pages use seven analysis steps, four intent steps and unnumbe
   }
 });
 
-await test('course catalog uses seven steps and conditional preparation', async () => {
+await test('the page of the analysis numbers its steps and offers the preparation first', async () => {
   const catalog = resolveCourseNames(
     await readPageSource(
       resolve(import.meta.dirname, '../../../docs/pages/sdlc-development/guides/index.html'),
@@ -114,7 +117,7 @@ await test('course catalog uses seven steps and conditional preparation', async 
   const text = visibleText(catalog, true);
   assert.doesNotMatch(text, /шаг(?:а|е|и|у|ов|ах)?\s+(?:8|9[аб]?|10)(?=\s*(?:курса|·))/iu);
   assert.doesNotMatch(text, /(?:10|десять)\s+шагов|из\s+(?:10|десяти)/iu);
-  assert.match(text, /Уже знаете Git и SDD\?\s+Сразу к шагу 1\s«Требования в Git»/u);
+  assert.match(text, /Впервые здесь\?\s+Сначала подготовка:\s4\sурока/u);
 });
 
 const assertRouteLabels = (html: string, page: string): void => {
@@ -241,7 +244,7 @@ await test('rendered guides name internal steps and reference only existing card
     async () => {
       const html = await renderGuide('0', (guides) => {
         guides['0'].steps[0]!.actions.push(
-          'Повторите шаги 1–7. Затем откройте шаг 7 курса или шаг 6а курса. После шага 3 «Изменение в OpenSpec» — продолжайте.',
+          'Повторите шаги 1–7. Затем откройте шаг 5 курса или шаг 6а курса. После шага 3 «Изменение в OpenSpec» — продолжайте.',
         );
       });
       assertInnerStepLabels(html, '0');
@@ -350,7 +353,7 @@ await test('real course prose uses the quoted step reference form', async () => 
       /станет входом требований шага 1 «Требования в Git» и последующей проверки шага 2 «Проверяем и согласуем»/u,
     ],
     ['на шаге 2 продолжите', /на шаге 2 «Проверяем и согласуем» вы продолжите в той же папке/u],
-    ['шагах 5 и 7', /на шагах 5 «Контекст продукта» и 7 «Практикум разработки»/u],
+    ['шаг 5 и этап', /на шаге 5 «Контекст продукта» и на этапе «Реализация»/u],
     ['вход: ветка шага 1', /Вход: ветка шага 1 «Требования в Git» и задача в Jira/u],
     ['задача шага 5 в Jira', /Откройте задачу шага 5 «Контекст продукта» в Jira/u],
     ['передача в шаг 5', /Зафиксируйте передачу в шаг 5 «Контекст продукта»/u],

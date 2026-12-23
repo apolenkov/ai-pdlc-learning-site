@@ -1,5 +1,6 @@
+import '../player/all-films-on-pages.ts';
+
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -11,7 +12,6 @@ import {
   GUIDE_VIDEO_DIR,
   GUIDE_VIDEOS,
   localizedTrackPaths,
-  mapKey,
   readVideoManifest,
 } from '../player/guide-video.ts';
 import type { VideoSpec } from '../player/guide-video-spec.ts';
@@ -21,10 +21,12 @@ import { loadCatalog } from '../../i18n/edition/catalogs.ts';
 import { hebrewDictionary } from '../../i18n/hebrew/catalogs.ts';
 import {
   addCourseFilmFixture,
+  checkFilmsTakenOff,
   checkRussianDefaultMismatch,
   localizedLandingFixture,
 } from './course-film-pages-test-support.ts';
 import { filmChaptersId } from './course-film-catalog.ts';
+import { sha256 as digest } from '../release/video-manifest.ts';
 
 const workflowRuns = async (): Promise<string[]> => {
   const flow: unknown = parse(await readFile('.github/workflows/pages.yml', 'utf8'));
@@ -40,8 +42,6 @@ const workflowRuns = async (): Promise<string[]> => {
       : [],
   );
 };
-
-const digest = (bytes: Buffer): string => createHash('sha256').update(bytes).digest('hex');
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   !!value && typeof value === 'object' && !Array.isArray(value);
@@ -151,7 +151,6 @@ const addHebrewGuideFixture = async (
   spec: VideoSpec,
   baseFile: string,
   pageConfigs: Map<string, string[]>,
-  mapRows: Map<'en' | 'ru' | 'he', Map<string, string[]>>,
 ): Promise<void> => {
   const tracks = hebrewTrackPaths(spec);
   for (const sourceTrack of [tracks.vtt, tracks.chapters]) {
@@ -165,15 +164,6 @@ const addHebrewGuideFixture = async (
   const configs = pageConfigs.get(pageKey) ?? [];
   configs.push(scriptConfig(spec, 'he', baseFile, basename(tracks.vtt), sourceRoot));
   pageConfigs.set(pageKey, configs);
-  const mapPage =
-    spec.page.startsWith('guides/i') || spec.page === 'guides/intent.html'
-      ? 'guides/intent.html'
-      : 'guides/index.html';
-  const rows = mapRows.get('he')!.get(mapPage) ?? [];
-  rows.push(
-    `<li data-film="${mapKey(spec)}" data-src="../../media/guides/assets/video/${baseFile}"></li>`,
-  );
-  mapRows.get('he')!.set(mapPage, rows);
 };
 
 const createGuideFixture = async (
@@ -185,11 +175,6 @@ const createGuideFixture = async (
   await mkdir(guideMedia, { recursive: true });
   const guideBytes = new Map<string, Buffer>();
   const pageConfigs = new Map<string, string[]>();
-  const mapRows = new Map<'en' | 'ru' | 'he', Map<string, string[]>>([
-    ['en', new Map()],
-    ['ru', new Map()],
-    ['he', new Map()],
-  ]);
   for (const [index, spec] of GUIDE_VIDEOS.entries()) {
     const manifestPath = resolve(sourceRoot, spec.manifest);
     const sourceManifest: unknown = JSON.parse(await readFile(manifestPath, 'utf8'));
@@ -237,18 +222,8 @@ const createGuideFixture = async (
         ),
       );
       pageConfigs.set(pageKey, configs);
-
-      const mapPage =
-        spec.page.startsWith('guides/i') || spec.page === 'guides/intent.html'
-          ? 'guides/intent.html'
-          : 'guides/index.html';
-      const rows = mapRows.get(locale)!.get(mapPage) ?? [];
-      rows.push(
-        `<li data-film="${mapKey(spec)}" data-src="../../media/guides/assets/video/${stringValue(localeManifest.file)}"></li>`,
-      );
-      mapRows.get(locale)!.set(mapPage, rows);
     }
-    await addHebrewGuideFixture(sourceRoot, root, guideMedia, spec, baseFile, pageConfigs, mapRows);
+    await addHebrewGuideFixture(sourceRoot, root, guideMedia, spec, baseFile, pageConfigs);
   }
 
   for (const [key, configs] of pageConfigs) {
@@ -258,19 +233,6 @@ const createGuideFixture = async (
       page,
       `<html><body><script src="../../media/guides/assets/video/guide-video.js"></script>${configs.join('')}</body></html>`,
     );
-  }
-
-  for (const locale of ['en', 'ru', 'he'] as const) {
-    for (const [mapPage, rows] of mapRows.get(locale)!) {
-      const path = resolve(siteRoot, locale, mapPage);
-      await mkdir(dirname(path), { recursive: true });
-      const pageKey = `${locale}/${mapPage}`;
-      const configs = pageConfigs.get(pageKey) ?? [];
-      await writeFile(
-        path,
-        `<html><body><ul>${rows.join('')}</ul>${configs.join('')}<script src="../../media/guides/assets/video/guide-video.js"></script></body></html>`,
-      );
-    }
   }
 
   return guideBytes;
@@ -402,11 +364,8 @@ await test('Pages verifies localized tracks against manifests in one shared medi
   assert.ok(at('video:fetch') >= 0 && at('video:fetch') < at('build:site'), 'videos come first');
   assert.ok(at('build:site') >= 0 && at('build:site') < lines.indexOf(command));
 
-  const run = () =>
-    spawnSync('sh', ['-c', command], {
-      cwd: root,
-      encoding: 'utf8',
-    });
+  const run = (env = process.env) =>
+    spawnSync('sh', ['-c', command], { cwd: root, encoding: 'utf8', env });
   const complete = run();
   assert.equal(complete.status, 0, complete.stderr);
   const validNewVideo = await readFile(newVideo);
@@ -481,5 +440,5 @@ await test('Pages verifies localized tracks against manifests in one shared medi
   assert.notEqual(run().status, 0, 'landing captions and chapters cannot be swapped');
   await writeFile(landingPage, validLanding);
   assert.equal(run().status, 0);
-  process.stdout.write('Shared guide media and EN/RU/HE tracks verified.\n');
+  checkFilmsTakenOff(run);
 });

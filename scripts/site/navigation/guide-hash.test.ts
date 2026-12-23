@@ -4,6 +4,7 @@ import {
   hashAnchorId,
   mountLinkedFolds,
 } from '../../../docs/pages/sdlc-development/guides/guide-hash.ts';
+import { useGlobals } from './progress-test-support.ts';
 
 await test('course-map anchors decode the hash before the DOM lookup', () => {
   assert.equal(hashAnchorId('#step-05'), 'step-05');
@@ -41,18 +42,6 @@ const element = (nearest: object | null) => {
 };
 type PageElement = ReturnType<typeof element>;
 
-const useGlobals = (t: TestContext, values: Readonly<Record<string, unknown>>): void => {
-  for (const [name, value] of Object.entries(values)) {
-    const previous = Object.getOwnPropertyDescriptor(globalThis, name);
-    Object.defineProperty(globalThis, name, { configurable: true, value });
-    t.after(() =>
-      previous
-        ? Object.defineProperty(globalThis, name, previous)
-        : Reflect.deleteProperty(globalThis, name),
-    );
-  }
-};
-
 /** Opens the page at `hash` with one target inside two nested folds. */
 const openPage = (t: TestContext, hash: string) => {
   useGlobals(t, { location: { hash }, Element: { [Symbol.hasInstance]: () => true } });
@@ -61,7 +50,7 @@ const openPage = (t: TestContext, hash: string) => {
   const target = element(inner);
   const clicks: ((event: { target: PageElement }) => void)[] = [];
   const doc = {
-    getElementById: (id: string) => (id === 'maturity-levels' ? target : null),
+    getElementById: (id: string) => (id === 'progress-panel' ? target : null),
     addEventListener: (_type: string, listener: (event: { target: PageElement }) => void) => {
       clicks.push(listener);
     },
@@ -74,7 +63,7 @@ const openPage = (t: TestContext, hash: string) => {
 };
 
 await test('a page opened on a link into a closed fold opens every fold around it and scrolls there', (t) => {
-  const { outer, inner, target } = openPage(t, '#maturity-levels');
+  const { outer, inner, target } = openPage(t, '#progress-panel');
   assert.deepEqual([inner.open, outer.open, target.scrolled], [true, true, 1]);
 });
 
@@ -82,6 +71,6 @@ await test('a click on a link opens the closed fold, and an unknown target chang
   const { outer, inner, target, click } = openPage(t, '');
   click('#nowhere');
   assert.deepEqual([inner.open, outer.open, target.scrolled], [false, false, 0]);
-  click('#maturity-levels');
+  click('#progress-panel');
   assert.deepEqual([inner.open, outer.open], [true, true]);
 });

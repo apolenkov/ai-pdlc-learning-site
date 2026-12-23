@@ -3,7 +3,6 @@
   "an artificial intelligence program; it works with the sources available to it, and a human verifies the result.": "תוכנה של בינה מלאכותית; עובדת עם המקורות הזמינים לה, והתוצאה נבדקת על ידי אדם.",
   "completed ≈ 0 min ·": "הושלמו ≈ 0 דקות ·",
   "plain text with markup that both a human and a model can read.": "טקסט פשוט עם סימון, שניתן לקרוא גם על ידי בני אדם וגם על ידי מודל.",
-  "of development": "של הפיתוח",
   "the outcome is what a person will be able to do, not how the program is built;": "התוצאה מתארת מה אדם יוכל לעשות, ולא איך התוכנה בנויה;",
   "decision based on sources": "החלטה על סמך המקורות",
   "risks and disagreement": "סיכונים ומחלוקת",
@@ -55,5 +54,8 @@
   "The requirements describe behavior that can be observed, for example: after an invalid term the old payment disappears. The analyst writes them, the tech lead comments, the product owner approves.": "הדרישות מתארות התנהגות שאפשר לראות, למשל: אחרי תקופה לא תקינה התשלום הישן נעלם. האנליסט כותב אותן, המוביל הטכני מעיר, ובעל המוצר מאשר.",
   "Writing a requirement and approving it are decisions of different roles.": "כתיבת דרישה ואישורה הן החלטות של תפקידים שונים.",
   "Open the roles list and name for your task who writes, who comments and who approves.": "פתחו את רשימת התפקידים וציינו למשימה שלכם מי כותב, מי מעיר ומי מאשר.",
-  "Use the Intent when clarifying a real request: show the initiator the problem, the expected outcome and the open questions. In step 1 “Requirements in Git”, turn the accepted Intent into verifiable requirements. Next: the preparation “Markdown, Git, GitLab”, where you work with intent.md.": "כשאתם מבררים בקשה אמיתית, השתמשו במסמך הכוונה: הציגו ליוזם את הבעיה, התוצאה הצפויה והשאלות הפתוחות. בשלב 1 ״דרישות ב־Git״ הפכו את מסמך הכוונה שהתקבל לדרישות שאפשר לבדוק. בהמשך: ההכנה „Markdown, Git, GitLab”, שבה תעבדו עם intent.md."
+  "Use the Intent when clarifying a real request: show the initiator the problem, the expected outcome and the open questions. In step 1 “Requirements in Git”, turn the accepted Intent into verifiable requirements. Next: the preparation “Markdown, Git, GitLab”, where you work with intent.md.": "כשאתם מבררים בקשה אמיתית, השתמשו במסמך הכוונה: הציגו ליוזם את הבעיה, התוצאה הצפויה והשאלות הפתוחות. בשלב 1 ״דרישות ב־Git״ הפכו את מסמך הכוונה שהתקבל לדרישות שאפשר לבדוק. בהמשך: ההכנה „Markdown, Git, GitLab”, שבה תעבדו עם intent.md.",
+  "← To the preparation": "→ להכנה",
+  "Stage of": "שלב",
+  "implementation": "המימוש"
 }

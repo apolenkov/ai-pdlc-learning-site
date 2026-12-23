@@ -37,5 +37,8 @@
   "Name another explanation and how to check it before deciding.": "לציין הסבר אחר ואת הדרך לבדוק אותו לפני ההחלטה.",
   "For your own change, name the number that shows the promised outcome and when you will check it.": "לשינוי שלכם קבעו את המספר שמראה את התוצאה שהובטחה ומתי תבדקו אותו.",
   "The release passed. Two weeks later nobody knows whether clients still see a payment for an out-of-bound amount, although the intent promised to remove it.": "השחרור עבר. כעבור שבועיים איש אינו יודע אם לקוחות עדיין רואים תשלום לסכום מחוץ לגבולות, אף שהכוונה הבטיחה להסיר זאת.",
-  "Your task": "המשימה שלכם"
+  "Your task": "המשימה שלכם",
+  "← To the stage map": "→ למפת השלבים",
+  "Next: Stage map": "הבא: מפת השלבים",
+  "Stage map →": "מפת השלבים ←"
 }

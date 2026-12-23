@@ -6,11 +6,14 @@ import { test } from 'node:test';
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import {
   buildRoute,
+  countUnits,
   GROUP_WORDS,
   minutes,
+  partOf,
   routeLabel,
   routeState,
   routeTotal,
+  stepUnits,
 } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import { STEPS, STEPS_INTENT } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
 
@@ -26,7 +29,7 @@ const steps = buildRoute(courseNames, durations);
 const states = (current: string | null, done: string[] = []) =>
   routeState(steps, current, new Set(done)).states;
 
-await test('the route keeps preparation unnumbered and follows steps 1–7 with both branches of step 6', () => {
+await test('the route keeps preparation unnumbered and follows steps 1–6 with both branches of step 6', () => {
   assert.deepEqual(
     steps.map((step) => step.code),
     [
@@ -65,9 +68,9 @@ await test('the route keeps preparation unnumbered and follows steps 1–7 with 
   });
   assert.deepEqual(
     steps.map((step) => step.number),
-    ['', '', '', '', '1', '2', '3', '4', '5', '6а', '6б', '', '7', '', '', ''],
+    ['', '', '', '', '1', '2', '3', '4', '5', '6а', '6б', '', '', '', '', ''],
   );
-  assert.equal(routeTotal(steps), 7);
+  assert.equal(routeTotal(steps), 6);
   assert.equal(routeTotal(steps.filter((step) => !step.number)), 0);
   assert.equal(routeLabel(steps[1]!), 'Подготовка\u00a0· Markdown, Git, GitLab');
   assert.equal(routeLabel(steps[1]!, true), 'Подготовка\u00a0· Markdown, Git, GitLab');
@@ -91,7 +94,7 @@ const assertCleanStep = (view: typeof STEPS, step: (typeof STEPS)[number]): void
   assert.equal(state.passedSeconds, 0, step.id);
 };
 
-await test('a clean browser has no passed lesson on any of the twenty lessons, even on step 7', () => {
+await test('a clean browser has no passed lesson on any of the twenty lessons, even on the development workshop', () => {
   const views = [STEPS, STEPS_INTENT];
   const seen = new Set<string>();
   for (const view of views)
@@ -113,7 +116,7 @@ await test('only a lesson with all its marks is passed, wherever it stands on th
 });
 
 await test('marked minutes count passed lessons only, optional ones included; left minutes count required unpassed ones', () => {
-  // Marked 1 and 6a while step 7 is open: exactly those two films count as passed.
+  // Marked 1 and 6a while the development workshop is open: exactly those two films count as passed.
   const marked = routeState(steps, 'delivery', new Set(['1', '4-new']));
   assert.equal(marked.passedSeconds, 120);
   assert.equal(marked.leftSeconds, 480);
@@ -186,8 +189,33 @@ await test('registry numbers remain stable when only part of the route is displa
       ['4-new', '6а'],
       ['4-legacy', '6б'],
       ['0', ''],
-      ['delivery', '7'],
+      ['delivery', ''],
     ],
   );
-  assert.equal(routeTotal(reordered), 7);
+  assert.equal(routeTotal(reordered), 6);
+});
+
+await test('each step belongs to one part, and the branches of step 6 are one unit of it', () => {
+  const partsOf = (view: typeof steps): Record<string, string[]> => {
+    const parts: Record<string, string[]> = {};
+    for (const step of view) (parts[partOf(step)] ??= []).push(step.id);
+    return parts;
+  };
+  const preparation = ['0', '0a', 'sdd', 'metarepo'];
+  assert.deepEqual(partsOf(steps), {
+    preparation,
+    analysis: ['1', '2', '3', '4-team', '3-star', '4-new', '4-legacy'],
+    architecture: ['architecture'],
+    delivery: ['delivery'],
+    testing: ['testing'],
+    release: ['release'],
+    observation: ['observation'],
+  });
+  assert.deepEqual(partsOf(STEPS_INTENT), { preparation, intent: ['i1', 'i2', 'i3', 'i4'] });
+  const analysis = steps.filter((step) => partOf(step) === 'analysis');
+  assert.deepEqual(
+    stepUnits(analysis).map((unit) => unit.map(({ id }) => id)),
+    [['1'], ['2'], ['3'], ['4-team'], ['3-star'], ['4-new', '4-legacy']],
+  );
+  assert.deepEqual(countUnits(analysis, new Set(['1', '4-legacy', '0'])), { passed: 2, total: 6 });
 });

@@ -65,7 +65,7 @@ Generated HTML SHALL be updated only by the course reference generator (`npm run
 #### Scenario: Ученик открывает шаг 1 курса о намерении
 
 - **WHEN** ученик читает карточку, а затем открывает урок
-- **THEN** карточка называет подготовку по Git и две необязательные части, а обе ссылки назад в уроке ведут на четвёртую подготовку
+- **THEN** карточка называет, что нужно для урока, а обе ссылки назад в уроке ведут на четвёртую подготовку
 
 #### Scenario: Ученик завершает шаг 5
 
@@ -93,15 +93,71 @@ Generated HTML SHALL be updated only by the course reference generator (`npm run
 
 ### Requirement: One course menu with one map link
 
-Каждая публичная страница курса SHALL показывать одно меню из пунктов Map, Intent and plan, Analysis, Reference и Language; на телефоне видны Map, Menu и язык, остальное — внутри Menu. Ссылка на карту в шапке SHALL быть одна; текущая страница SHALL иметь `aria-current="page"`, раздел — `aria-current="location"`.
+Каждая публичная страница курса SHALL показывать одно меню из пунктов Map, Stages, Reference и Language; на телефоне видны Map, Menu и язык, остальное — внутри Menu. Ссылка на карту в шапке SHALL быть одна; текущая страница SHALL иметь `aria-current="page"`, раздел или курс вокруг урока — `aria-current="location"`, пункт Stages на страницах этапов — `aria-current="true"`.
 
 #### Scenario: Read the menu on three languages
 
 - **WHEN** a reader opens a course page in English, Russian or Hebrew at 1440 or 390 pixels
-- **THEN** the menu shows the five items in order, contains exactly one link to the map, and marks the current page or section with aria-current
+- **THEN** the menu shows the four items in order, contains exactly one link to the map, and marks the current page or section with aria-current
 - **AND** menu links lead to the pages of the open page's language
 
 #### Scenario: Open a page in the nested mode
 
 - **WHEN** the site is built in the nested mode with the menu row `nested`
-- **THEN** the menu has the same items and only the map address differs
+- **THEN** the menu has the same items and only the addresses of the map and the reference differ
+
+### Requirement: Stages list with two parts of each stage
+
+Пункт Stages SHALL открывать список: подготовка и семь этапов. У каждого этапа SHALL быть две одинаковые ссылки — Learning («Обучение») и Maturity level («Уровень зрелости»), обе на существующие страницы. У подготовки ссылка одна — на `guides/preparation.html`. Рядом с названием SHALL стоять число уроков или шагов цифрой, одинаково на трёх языках. Меню, главная, страницы зрелости и путь по сайту SHALL брать этапы из одного файла данных.
+
+#### Scenario: Open a part of any stage
+
+- **WHEN** читатель открывает Stages на компьютере или Menu на телефоне и выбирает часть этапа
+- **THEN** открывается страница этой части на языке текущей страницы
+
+#### Scenario: See the current stage
+
+- **WHEN** список открыт на странице этапа, его уроке или его карте зрелости
+- **THEN** строка этапа и открытая часть отмечены, а отмеченная ссылка в списке одна
+
+#### Scenario: Use the list with a keyboard
+
+- **WHEN** читатель открывает список клавишей Enter и нажимает Escape
+- **THEN** список закрывается, фокус возвращается на кнопку, а Tab в открытом списке идёт по ссылкам сверху вниз
+
+### Requirement: Switch between learning and maturity level
+
+Каждая страница этапа SHALL показывать над заголовком переключатель из двух ссылок: Learning и Maturity level; открытая часть отмечена. Других ссылок между обучением этапа и его картой зрелости SHALL NOT быть ни на странице обучения, ни на карте. На телефоне урок внутри курса SHALL открываться без переключателя.
+
+#### Scenario: Compare the team with the levels of a stage
+
+- **WHEN** читатель на странице обучения этапа выбирает Maturity level
+- **THEN** открывается карта зрелости того же этапа, и тот же переключатель ведёт обратно
+
+#### Scenario: Read the switch with large text
+
+- **WHEN** ширина экрана 360 px, а размер текста 160 %
+- **THEN** ссылки стоят одна под другой, слова не разорваны
+
+### Requirement: The route strip shows one part of the course
+
+Полоса сверху урока SHALL показывать только его часть курса: четыре урока подготовки или шаги своего этапа. Счёт пройденного SHALL идти по этой части.
+
+#### Scenario: Read the strip of a lesson of the preparation
+
+- **WHEN** открыт урок подготовки
+- **THEN** в полосе четыре знака подготовки и «0 из 4», шагов этапа нет
+
+#### Scenario: Read the strip of a step
+
+- **WHEN** открыт шаг этапа «Анализ требований»
+- **THEN** в полосе шаги этого этапа и «0 из 6», уроков подготовки нет; стрелка назад на первом шаге ведёт в последний урок подготовки
+
+### Requirement: Path names the stage
+
+Путь по сайту SHALL вести от карты через этап к странице: у урока второе звено — этап или подготовка со ссылкой на страницу обучения, последнее — урок. На карте зрелости после карты SHALL стоять «Уровень зрелости: <этап>» без ссылки на обучение.
+
+#### Scenario: Read the path of a lesson
+
+- **WHEN** открыт урок курса «Намерение и план»
+- **THEN** путь: карта, «Намерение и план», шаг и название урока

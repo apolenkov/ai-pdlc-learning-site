@@ -1,6 +1,6 @@
+import type { GuideId } from '../../../../../../scripts/learner-guide-types.ts';
 import courseNames from '../../../course-names.json' with { type: 'json' };
 import { courseStepLabel } from '../../content/references.ts';
-import type { GuideId } from '../../../../../../scripts/learner-guide-types.ts';
 
 export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
   observation: [
@@ -122,7 +122,7 @@ export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
     ],
     [
       'Course practice',
-      `from step ${courseStepLabel('1')} to step ${courseStepLabel('5')}, then one of two branches: 6a or 6b. Step 7, the “Development workshop” course, is taken separately, after the analysis course`,
+      `from step ${courseStepLabel('1')} to step ${courseStepLabel('5')}, then one of two branches: 6a or 6b. The Implementation stage, the “Development workshop” course, is taken separately, after the analysis course`,
     ],
     [
       'Intent (intent.md)',
@@ -261,7 +261,7 @@ export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
     ['Scenario', 'a testable example: data, action, expected result'],
     [
       'Form check',
-      'a check of document structure with OpenSpec tools; review checks the meaning against the <a href="index.html#acceptance-rule">acceptance rule</a>',
+      'a check of document structure with OpenSpec tools; review checks the meaning against the <a href="s2-review.html#acceptance-rule">acceptance rule</a>',
     ],
   ],
 };

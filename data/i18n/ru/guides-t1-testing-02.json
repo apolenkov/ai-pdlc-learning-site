@@ -46,12 +46,12 @@
   "Testing and release · Testing and evidence": "Проверка и выпуск · Тестирование и доказательства",
   "Observable result": "Наблюдаемый результат",
   "Moving between guides": "Переход между инструкциями",
-  "← Back to the learning path": "← К учебному маршруту",
   "Course map →": "Карта курса →",
   "Release decision": "Решение о выпуске",
   "Turn a requirement into checks with data and an expected result.": "Превращать требование в проверки с данными и ожидаемым результатом.",
   "Tie each outcome to a code revision.": "Привязывать каждый итог к ревизии кода.",
   "For one requirement of your own, write the boundary, invalid input, external failure, and where each is checked.": "Для своего требования запишите границу, неверный ввод, внешний сбой и где каждый проверяется.",
   "The developer says “it works”. The product owner asks whether 9 999 ₽ still shows the old payment. A table with data, expected result and revision answers that.": "Разработчик говорит «работает». Владелец продукта спрашивает, не остался ли на 9 999 ₽ прежний платёж. Ответит таблица с данными, ожидаемым результатом и ревизией.",
-  "Your task": "Ваше задание"
+  "Your task": "Ваше задание",
+  "← To the stage map": "← К карте этапов"
 }

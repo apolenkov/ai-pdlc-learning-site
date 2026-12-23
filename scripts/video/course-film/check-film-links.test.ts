@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
 
-import { PLAYER, intentFilmLinksProblem, sourceFilmRows, trackOk } from './check-film-links.ts';
+import { GUIDE_VIDEOS } from '../player/guide-video.ts';
+import { filmPages, PLAYER, trackOk } from './check-film-links.ts';
 
 /** Contract model of a track element: a real .vtt src, readyState 2 = LOADED, 3 = ERROR; cues are parsed only on success. */
 type TrackModel = { src: string; readyState: number; cues: { length: number } | null };
@@ -108,34 +107,22 @@ await test('the player probe embeds the same caption predicate as trackOk', () =
   );
 });
 
-await test('the intent film-link gate expects the rows of the source map part, never the page it checks', async () => {
-  const source = await readFile(
-    resolve(
-      import.meta.dirname,
-      '../../..',
-      'docs/pages/sdlc-development/guides/intent/course-map.html',
-    ),
-    'utf8',
+await test('the gate walks every published lesson film once, by course, and no page with a list of lessons', () => {
+  const intent = filmPages('intent');
+  assert.deepEqual(intent, [
+    'guides/i1-effect.html',
+    'guides/i2-bounds.html',
+    'guides/i3-plan.html',
+    'guides/i4-accept.html',
+  ]);
+  const all = [...filmPages('analysis'), ...intent];
+  assert.deepEqual(
+    [...all].sort(),
+    GUIDE_VIDEOS.filter(({ extra }) => !extra)
+      .map(({ page }) => page)
+      .sort(),
   );
-  assert.equal(
-    sourceFilmRows(source),
-    8,
-    'four preparation films (the П2 film is withdrawn) and four step films are on the intent map',
-  );
-  const links = (count: number): string[] =>
-    Array.from({ length: count }, (_, index) => `i${index}.html#lesson-video`);
-  assert.equal(intentFilmLinksProblem(links(8), source), null, 'every source row is revealed');
-  assert.match(
-    intentFilmLinksProblem(links(7), source) ?? '',
-    /7 film links on the intent map, expected 8/u,
-  );
-  assert.match(
-    intentFilmLinksProblem(links(0), source) ?? '',
-    /0 film links on the intent map, expected 8/u,
-  );
-  assert.match(
-    intentFilmLinksProblem(links(9), '<ul></ul>') ?? '',
-    /no film rows/u,
-    'an empty source map is no gate',
-  );
+  assert.equal(new Set(all).size, all.length);
+  for (const list of ['preparation', 'intent', 'index'])
+    assert.ok(!all.includes(`guides/${list}.html`), list);
 });

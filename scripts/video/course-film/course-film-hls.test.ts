@@ -7,11 +7,10 @@ import { test } from 'node:test';
 import { promisify } from 'node:util';
 
 import {
+  type CourseFilm,
   filmHlsNames,
-  filmPreview,
   filmVideo,
   readCourseFilms,
-  type CourseFilm,
 } from './course-film-catalog.ts';
 import { checkPackagedFilm, packageFilm, peakBitRate } from './course-film-hls.ts';
 import { makeFilmPair } from './course-film-pages-test-support.ts';
@@ -30,7 +29,6 @@ await test('one picture and two voices are cut from an MP4 pair without changing
   await checkPackagedFilm(film, sources, media);
 
   assert.match(filmVideo(film, 'ru'), /\.ru\.m3u8$/u);
-  assert.match(filmPreview(film, 'ru'), /-preview\.mp4$/u);
   const master = await readFile(resolve(media, filmVideo(film, 'en')), 'utf8');
   assert.match(master, /CODECS="avc1\.6400[0-9a-f]{2},mp4a\.40\.2",RESOLUTION=320x180,/u);
   assert.match(master, /LANGUAGE="en".*-voice-en\.m3u8"/u);

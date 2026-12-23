@@ -68,6 +68,6 @@
   "An understanding of the target picture: roles and approval, repository layout, permissions and the MR template. There is nothing to submit.": "הבנת תמונת היעד: תפקידים ואישור, מבנה המאגרים, הרשאות ותבנית הבקשה. אין מה להגיש.",
   "After new commits, approval must be given again.": "אחרי קומיטים חדשים יש לתת אישור מחדש.",
   "Look at the MR template. It reminds you about product owner approval, comments from two people and the rule against approving your own MR. The file is in the analysis standard. In a product repository, it goes in": "עיינו בתבנית הבקשה: היא מזכירה את אישור בעל המוצר, את ההערות של שני אנשים ואת האיסור לאשר בקשה של עצמכם. הקובץ נמצא בסטנדרט הניתוח. במאגר המוצר הוא ממוקם ב-",
-  "Practice · Step 4 · Product team — you are here": "תרגול · שלב 4 · צוות המוצר — אתם כאן",
+  "Requirements analysis · Step 4 · Product team — you are here": "ניתוח דרישות · שלב 4 · צוות המוצר — אתם כאן",
   "Problem → goal: from emails and documents to a meta-repository": "בעיה ← מטרה: ממיילים ומסמכים למאגר־על"
 }

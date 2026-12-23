@@ -58,6 +58,18 @@
     padding: 16px 24px;
   }
 
+  /* The rule every acceptance of the course follows: the lessons link to it. */
+  .acceptance-rule {
+    max-width: var(--course-measure);
+    margin-block: var(--course-space-4);
+    padding-inline-start: var(--course-space-4);
+    border-inline-start: 3px solid var(--course-green);
+  }
+  .acceptance-rule h4,
+  .acceptance-rule > p {
+    margin-block: 0 var(--course-space-2);
+  }
+
   /* The answer of a self-check row belongs to the row: no second frame and no row cursor. */
   .check .beginner-extra {
     cursor: auto;

@@ -1,220 +1,20 @@
 @layer lessons.course-map-and-rhythm {
-  /* Course map pages: flat sections with the heading in the margin and folded help under the map. */
-  .map-howto {
-    display: grid;
-    gap: 12px 16px;
-    padding-block: 32px;
-    border-block-start: 1px solid var(--course-line);
-  }
-
-  .map-howto > * {
-    min-width: 0;
-  }
-
-  .map-howto > p {
-    max-width: var(--course-measure);
-    margin: 0;
-  }
-
-  .map-howto .route-before {
-    max-width: var(--course-measure);
-    margin: 0;
-  }
-
-  .map-folds {
-    padding-block-end: 24px;
-  }
-
-  .map-folds .map-fold[open] {
-    padding-block-end: 16px;
-  }
-
-  .map-fold > :not(summary, figure) {
-    margin-block-end: 16px;
-  }
-
-  .map-fold > p {
-    color: var(--course-ink-muted);
-  }
-
-  /* The fold with a film says so while it is closed. */
-  .map-fold:has(> .map-howto__film:not(:empty)) > summary::after {
-    color: var(--course-green);
-    content: '▷';
-  }
-
-  .map-howto h2 {
-    margin: 0;
-    font-size: var(--course-text-h3);
-    font-weight: 700;
-    line-height: 1.2727;
-    letter-spacing: -0.01em;
-  }
-
-  .map-howto__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 24px;
-    margin: 0;
-  }
-
-  .map-howto__legend {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 24px;
-    margin: 0;
-    color: var(--course-ink-muted);
-    font-size: var(--course-text-small);
-    line-height: 1.4286;
-  }
-
-  .map-howto__key {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .map-howto__key i {
-    display: grid;
-    width: 24px;
-    height: 24px;
-    flex: none;
-    place-items: center;
-    border: 1px solid var(--course-line-control);
-    border-radius: var(--course-radius-pill);
-    background: var(--course-paper-1);
-    color: var(--course-ink-strong);
-    font-size: var(--course-text-note);
-    font-style: normal;
-    font-weight: 600;
-    line-height: 1;
-  }
-
-  .map-howto__key i::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: var(--course-radius-pill);
-    background: currentColor;
-  }
-
-  .map-howto__key.is-selfchecked i {
-    border-color: var(--course-green);
-    background: var(--course-green-soft);
-    color: var(--course-green);
-  }
-
-  .map-howto__key.is-selfchecked i::before {
-    width: auto;
-    height: auto;
-    background: none;
-    content: '✓';
-  }
-
-  .map-howto__key.is-current i {
-    border: 3px solid var(--course-green);
-    background: var(--course-paper-1);
-  }
-
-  .map-howto__key.is-current i::before {
-    content: none;
-  }
-
-  .map-howto__film:empty {
-    display: none;
-  }
-
-  .map-howto__film {
-    margin: 0;
-  }
-
-  .map-howto__film p {
-    margin: 0;
-    color: var(--course-ink-muted);
-    font-size: var(--course-text-small);
-    line-height: 1.4286;
-  }
-
-  .map-howto__steps {
-    display: grid;
-    gap: 24px 32px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .map-howto__steps > li {
-    max-width: none;
-    min-width: 0;
-  }
-
-  .map-howto__steps strong {
-    display: block;
-    margin-block-end: 4px;
-    font-size: var(--course-text-lead);
-    font-weight: 600;
-    line-height: 1.5556;
-  }
-
-  .map-howto__steps p {
-    margin: 0;
-    color: var(--course-ink-muted);
-    font-size: var(--course-text-body);
-    line-height: 1.625;
-  }
-
-  .map-howto__steps a {
-    color: var(--course-green);
-    text-underline-offset: 0.18em;
-  }
-
-  .map-howto--film-gated:has(.map-howto__film:empty) {
-    display: none;
-  }
-
+  /* The list of lessons on the page of a stage: a number, a name, what it gives and what it needs. */
   .course-map {
-    padding-block: 32px;
+    padding-block: var(--course-space-6);
     border-block-start: 1px solid var(--course-line);
   }
 
-  .course-map__intro,
-  .course-map__group {
-    display: grid;
-    align-items: start;
-    gap: 16px;
-  }
-
-  .course-map__intro > span {
-    display: none;
-  }
-
-  .course-map__intro h2,
-  .course-map__group h3 {
-    margin: 0;
+  .course-map > h2 {
+    margin: 0 0 var(--course-space-4);
     font-size: var(--course-text-h3);
     font-weight: 700;
     line-height: 1.2727;
     letter-spacing: -0.01em;
   }
 
-  .course-map__intro {
-    margin-block-end: 24px;
-  }
-
-  .course-map__lead {
-    max-width: var(--course-measure);
-    margin: 8px 0 0;
-    color: var(--course-ink-muted);
-    font-size: var(--course-text-small);
-    line-height: 1.4286;
-  }
-
-  .course-map__group + .course-map__group {
-    margin-block-start: 16px;
-    padding-block-start: 24px;
-    border-block-start: 1px solid var(--course-line);
+  .course-map > ol {
+    max-width: 72rem;
   }
 
   .course-map__list {
@@ -251,7 +51,8 @@
     content: none;
   }
 
-  .course-map__mark {
+  .course-map__mark,
+  .course-map__passed {
     display: grid;
     grid-column: 1;
     grid-row: 1;
@@ -262,9 +63,6 @@
     border-radius: var(--course-radius-pill);
     background: var(--course-paper-1);
     color: var(--course-ink-strong);
-    font-family: var(--course-font-body);
-    font-size: var(--course-text-small);
-    font-variant-numeric: tabular-nums;
   }
 
   .course-map__mark .course-map__no {
@@ -274,30 +72,8 @@
     background: none;
     color: inherit;
     font: 600 var(--course-text-small) / 1 var(--course-font-body);
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
-  }
-
-  .course-map__icon {
-    width: 16px;
-    height: 16px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.75;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .course-map__step--extra .course-map__mark {
-    border-style: dashed;
-    color: var(--course-ink-muted);
-  }
-
-  .course-map__step--branch .course-map__mark {
-    font-size: var(--course-text-note);
-  }
-
-  .course-map__step--branch .course-map__mark .course-map__no {
-    font-size: var(--course-text-note);
   }
 
   .course-map__body {
@@ -310,31 +86,41 @@
     padding-block-start: 2px;
   }
 
-  .course-map__kind {
-    margin: 0 0 2px;
-    color: var(--course-ink-muted);
-    font-size: var(--course-text-note);
-    font-weight: 600;
-    line-height: 1.5385;
-  }
-
-  .course-map__body h4 {
+  .course-map__body h3 {
     margin: 0;
     font-size: var(--course-text-lead);
     font-weight: 600;
     line-height: 1.5556;
   }
 
-  .course-map__body h4 a {
+  .course-map__body h3 a {
+    display: inline-block; /* the link is as high as its line, 24 px or more on a phone */
     color: var(--course-ink-strong);
     text-decoration: none;
     overflow-wrap: normal;
   }
 
-  .course-map__body h4 a:hover {
+  /* The whole row is the link of its lesson. */
+  .course-map__body h3 a::after {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--course-radius-sm);
+    content: '';
+  }
+
+  .course-map__step:hover h3 a {
     color: var(--course-green-deep);
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
+    text-decoration: underline 2px;
+    text-underline-offset: 0.22em;
+  }
+
+  .course-map__body h3 a:focus-visible {
+    outline: none;
+  }
+
+  .course-map__body h3 a:focus-visible::after {
+    outline: 3px solid var(--course-blue);
+    outline-offset: 2px;
   }
 
   .course-map__gain {
@@ -345,80 +131,26 @@
     line-height: 1.625;
   }
 
-  /* The label is a word of the text, its colon is only punctuation between two neighbours. */
-  .course-map__needs > b::after {
-    content: ':';
-  }
-
-  .course-map__meta {
-    display: flex;
-    flex-wrap: wrap;
+  .course-map__needs {
     grid-column: 2;
-    grid-row: 2;
-    gap: 0 16px;
-    margin-block-start: 4px;
+    margin: var(--course-space-1) 0 0;
     color: var(--course-ink-muted);
     font-size: var(--course-text-small);
     line-height: 1.4286;
-  }
-
-  .course-map__films {
-    display: grid;
-    gap: 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .course-map__films li {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin: 0;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .course-map__films li[hidden],
-  .course-map__step [hidden] {
-    display: none;
-  }
-
-  .course-map__films a {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    min-height: 24px;
-    color: var(--course-ink-muted);
-    text-decoration: none;
-  }
-
-  .course-map__films a::before {
-    color: var(--course-green);
-    content: '▷';
-  }
-
-  .course-map__films a:hover {
-    color: var(--course-green-deep);
-    text-decoration: underline;
-  }
-
-  .course-map__needs {
-    margin: 0;
   }
 
   .course-map__needs b {
     font-weight: 400;
   }
 
+  /* The label is a word of the text, its colon is only punctuation between two neighbours. */
+  .course-map__needs > b::after {
+    content: ':';
+  }
+
   .course-map__passed {
     display: none;
-    grid-column: 1;
-    grid-row: 1;
-    width: 32px;
-    height: 32px;
-    place-items: center;
-    border: 2px solid var(--course-green);
-    border-radius: var(--course-radius-pill);
+    border-color: var(--course-green);
     background: var(--course-green-soft);
     color: var(--course-green);
   }
@@ -446,9 +178,9 @@
     display: none;
     margin: 0;
     color: var(--course-green);
-    font-size: var(--course-text-note);
+    font-size: var(--course-text-small);
     font-weight: 600;
-    line-height: 1.5385;
+    line-height: 1.4286;
   }
 
   .course-map__step[data-here] .course-map__here {
@@ -480,176 +212,16 @@
     line-height: 1.4286;
   }
 
-  .course-map__list--branches {
-    margin: 0;
-  }
-
-  .course-map__step--extra {
-    background: transparent;
-  }
-
-  /* A film badge and its quiet loop behind the row text when the guide player is embedded. */
-  .course-map__step.has-film {
-    position: relative;
-  }
-
-  .course-map__step.has-film > :not(.film-preview) {
-    position: relative;
-    z-index: 1;
-  }
-
-  .film-preview {
-    position: absolute;
-    z-index: 0;
-    inset: 0;
-    overflow: hidden;
-    border-radius: var(--course-radius-sm);
-    contain: paint;
-    clip-path: inset(0 round 8px);
-    opacity: 0;
-    transition: opacity 0.14s ease;
-    pointer-events: none;
-  }
-
-  .film-preview.is-playing {
-    opacity: 0.35;
-  }
-
-  .course-map__step:has(> .film-preview.is-playing) :is(h4, p) {
-    background: color-mix(in srgb, var(--course-white) 92%, transparent);
-    border-radius: var(--course-radius-xs);
-  }
-
-  .film-preview video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: invert(1) hue-rotate(180deg) blur(5px);
-  }
-
-  /* Two columns with the same rows: how it is now and the goal. */
-  .comparison {
-    padding-block: 48px;
-    border-block-start: 1px solid var(--course-line);
-  }
-
-  .comparison > h2 {
-    margin: 0;
-    font-size: var(--course-text-h3);
-    font-weight: 700;
-    line-height: 1.2727;
-    letter-spacing: -0.01em;
-  }
-
-  .comparison-pair {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin-block-start: 16px;
-  }
-
-  @media (width < 760px) {
-    .comparison-pair {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  .comparison-row {
-    display: grid;
-    gap: 8px;
-    margin-block-start: 24px;
-  }
-
-  .comparison-row h3 {
-    margin: 0;
-    font-size: var(--course-text-lead);
-    font-weight: 600;
-    line-height: 1.5556;
-  }
-
-  @media (width >= 760px) {
-    .map-howto__steps {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
   @media (width >= 1024px) {
-    .course-map {
-      padding-block: 48px 32px;
-    }
-
-    .comparison {
-      padding-block: 64px;
-    }
-
-    .map-howto,
-    .course-map__intro,
-    .course-map__group {
-      grid-template-columns: 184px minmax(0, 1fr);
-      column-gap: 32px;
-    }
-
-    .map-howto > :not(.map-howto__head) {
-      grid-column: 2;
-    }
-
-    /* The heading stands in the margin at the first line of its section, not in the middle of it. */
-    .map-howto__head {
-      align-self: start;
-    }
-
-    .map-howto .route-before {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 48px;
-      max-width: none;
-    }
-
-    .course-map__intro > span {
-      display: block;
-    }
-  }
-
-  @media (width >= 1280px) {
-    .map-howto,
-    .course-map__intro,
-    .course-map__group {
-      grid-template-columns: 232px minmax(0, 1fr);
-      column-gap: 48px;
-    }
-
     .course-map__step {
-      grid-template-columns: 32px minmax(0, 1fr) 360px;
-    }
-
-    .course-map__meta {
-      display: grid;
-      grid-column: 3;
-      grid-row: 1;
-      grid-template-columns: 104px minmax(0, 1fr);
-      gap: 12px;
-      align-items: start;
-      align-content: start;
-      margin: 0;
-      padding-block-start: 6px;
+      grid-template-columns: 32px minmax(0, 1fr) 20rem;
     }
 
     .course-map__needs {
-      grid-column: 2;
-    }
-  }
-  @media (width < 480px) {
-    .course-map__lead {
-      margin-block-start: 12px;
-    }
-
-    .course-map__body h4 a {
-      display: inline-block;
-      min-height: 24px;
-    }
-
-    .course-map__meta {
-      row-gap: 4px;
+      grid-column: 3;
+      grid-row: 1;
+      margin: 0;
+      padding-block-start: 6px;
     }
   }
 }

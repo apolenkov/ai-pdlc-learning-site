@@ -12,15 +12,15 @@ import {
   pinCaptionEdition,
   readCaptionPins,
 } from './caption-delivery.ts';
-import { publishedVideos } from '../player/landing-video.ts';
+import { storedVideos } from '../player/landing-video.ts';
 import { readVideoManifest } from '../release/video-manifest.ts';
 
-await test('all published MP4s regenerate their three pinned subtitle variants', async () => {
+await test('all stored MP4s regenerate their three pinned subtitle variants', async () => {
   const root = resolve(import.meta.dirname, '../../..');
   const pins = await readCaptionPins(root);
   assert.ok(pins);
   const fingerprints = new Set<string>();
-  for (const { manifest } of publishedVideos()) {
+  for (const { manifest } of storedVideos()) {
     const film = await readVideoManifest(root, { manifest });
     for (const mp4 of [film, film.localized?.en?.video]) {
       if (!mp4) continue;

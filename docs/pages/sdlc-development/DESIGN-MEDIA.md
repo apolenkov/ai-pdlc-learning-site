@@ -62,5 +62,5 @@ under the video if the film has music.
 - In a lesson — the “Lesson video” section after “What you will learn”, below the
   first screen: it does not move the goal or the button; the duration in the facts
   leads to it.
-- On the map — in “How to use the map”, before the rows.
+- A page with a list of lessons has no film and no film length.
 - At 390 px the video is 358 × 201, the chapters are under it.

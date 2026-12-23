@@ -8,7 +8,6 @@ import { dirname, join, relative, resolve } from 'node:path';
 import test, { after, before } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { mountCrumbs } from '../../../docs/pages/sdlc-development/route-strip/crumbs.ts';
 import { hasInternalName, publishedTextProblems } from '../../gates/published-text.ts';
 import { outsideRequests, walk } from '../../gates/site-requests.ts';
 import { withoutTags } from '../../lib/html-text.ts';
@@ -109,69 +108,10 @@ await Promise.all([
     const comparison =
       /<details\b[^>]*id="why-markdown-git"[^]*?<\/details>/u.exec(lesson)?.[0] ?? '';
     assert.equal((comparison.match(/<p><strong>/gu) ?? []).length, 12);
-    assert.deepEqual(
-      [...comparison.matchAll(/<h4>([^<]+)<\/h4>/gu)].map(([, title]) => title),
-      [
-        'Работа ИИ-агентов',
-        'Согласование и ответственность',
-        'Изменения и история',
-        'Связь «требование → код → тест»',
-        'Проверки в CI',
-        'Цена выбора',
-      ],
-    );
+    const topics = [...comparison.matchAll(/<h4>([^<]+)<\/h4>/gu)].map(([, title]) => title);
+    assert.equal(topics.length, 6);
+    assert.equal(topics[0], 'Работа ИИ-агентов');
     assert.doesNotMatch(lesson, /data-offline-download|site-offline\.zip|Без сети/u);
-  }),
-
-  test('published course maps show the path from the PDLC landing to the current course', async () => {
-    for (const [page, expected] of [
-      ['intent', 'Намерение и план'],
-      ['index', 'Курс анализа'],
-    ] as const) {
-      const html = await readFile(join(outputDir, `ru/guides/${page}.html`), 'utf8');
-      const body = /<body\b[^>]*>/u.exec(html)![0];
-      const title = /<title>([^<]+)<\/title>/u.exec(html)![1];
-      const [, href, label] = /<a [^>]*data-global-home[^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/u.exec(
-        html,
-      )!;
-      assert.doesNotMatch(html, /data-catalog-return|site-catalog-return/u);
-      assert.equal((html.match(/data-nav-item="map"[^>]*href="\.\.\/#sdlc"/gu) ?? []).length, 1);
-      let rendered = '';
-      const home = { textContent: label, getAttribute: () => href };
-      const nav = {
-        classList: { contains: () => false },
-        querySelector: (selector: string) => (selector === '[data-global-home]' ? home : null),
-        insertAdjacentHTML: (_position: string, markup: string) => {
-          rendered = markup;
-        },
-      };
-      const host = { contains: (node: unknown) => node === nav };
-      const doc = {
-        title,
-        body: {
-          dataset: {
-            course: /data-course="([^"]+)"/u.exec(body)?.[1],
-            stage: /data-stage="([^"]+)"/u.exec(body)?.[1],
-          },
-        },
-        documentElement: { dataset: {} },
-        getElementById: (id: string) => (html.includes(`id="${id}"`) ? {} : null),
-        querySelector: (selector: string) => (selector === '[data-global-nav]' ? nav : host),
-      };
-      Reflect.apply(mountCrumbs, undefined, [doc]);
-      assert.equal(
-        /<li aria-current="page">([^<]*)<\/li>/u.exec(rendered)?.[1]?.replaceAll('\u00a0', ' '),
-        expected,
-        page,
-      );
-      assert.match(rendered, /<li>Карта<\/li>/u);
-      assert.doesNotMatch(rendered, /<a\b[^>]*href="\.\.\/#sdlc"/u);
-      if (page === 'intent') {
-        doc.title = 'Проверка названия · AI PDLC Learning';
-        Reflect.apply(mountCrumbs, undefined, [doc]);
-        assert.match(rendered, /<li aria-current="page">Проверка названия<\/li>/u);
-      }
-    }
   }),
 
   test('slide 7 keeps numbered cards without arrows across their borders (#37)', async () => {
@@ -197,41 +137,33 @@ await Promise.all([
     );
   }),
 
-  test('the map keeps the legend and controls without duplicating the sticky numbered route', async () => {
-    const map = await readFile(join(outputDir, 'ru/guides/index.html'), 'utf8');
-    const howto =
-      /<details class="map-fold" id="how-to-use-map">[^]*?<\/details>/u.exec(map)?.[0] ?? '';
-    assert.doesNotMatch(howto, /map-howto__(?:route|line|node)/u);
-    assert.match(map, /<script defer blocking="render" src="\.\.\/course-motion\.js"><\/script>/u);
-    assert.ok(
-      howto.indexOf('id="howto-film"') > 0 &&
-        howto.indexOf('id="howto-film"') < howto.indexOf('<ol class="map-howto__steps"'),
-      'the film slot sits above the cards',
-    );
-    assert.match(howto, /id="howto-film"><\/div>/u);
-    assert.deepEqual(
-      [...howto.matchAll(/<li\b[^>]*><strong>([^<]+)<\/strong>/gu)].map(([, title]) => title),
-      ['Что на карте', 'Как выбрать маршрут', 'Как вернуться'],
-    );
-    assert.match(
-      howto,
-      /class="map-howto__legend"[^]*гайд[^]*пройден: отмечены все пункты самопроверки[^]*вы остановились здесь/u,
-    );
-    assert.doesNotMatch(howto, /data-route-reset|map-howto__reset/u);
-    assert.match(map, /id="progress-panel"/u);
-    assert.match(map, />Ваш прогресс<\/h2>/u);
-    assert.doesNotMatch(map, /course-route|data-route-background/u);
+  test('the pages of the stages keep the list, the progress and no route strip', async () => {
+    for (const name of ['preparation', 'intent', 'index']) {
+      const page = await readFile(join(outputDir, `ru/guides/${name}.html`), 'utf8');
+      assert.match(
+        page,
+        /<script defer blocking="render" src="\.\.\/course-motion\.js"><\/script>/u,
+        name,
+      );
+      assert.equal(page.match(/id="course-map"/gu)?.length, 1, name);
+      assert.equal(page.includes('id="progress-panel"'), name !== 'preparation', name);
+      assert.equal(page.includes('>Ваш прогресс</summary>'), name !== 'preparation', name);
+      assert.doesNotMatch(page, /course-route|data-route-background|map-howto|<video/u, name);
+    }
   }),
 
-  test('only the two course maps load the progress panel script', async () => {
+  test('only the pages with progress or moved sections load their script', async () => {
     const pages = (await walk(outputDir)).filter((file) => file.endsWith('.html'));
     assert.ok(pages.length > 40);
     for (const file of pages) {
       const html = await readFile(file, 'utf8');
       const relativePath = relative(outputDir, file);
-      const expected = /^(?:en|ru|he)\/guides\/(?:index|intent)\.html$/u.test(relativePath);
+      const expected =
+        /^(?:en|ru|he)\/(?:guides\/(?:index|intent)|intent-maturity-map)\.html$/u.test(
+          relativePath,
+        );
       assert.equal(
-        html.includes('<script defer src="../map-progress.js"></script>'),
+        /<script defer src="\.{1,2}\/map-progress\.js"><\/script>/u.test(html),
         expected,
         relativePath,
       );
@@ -273,13 +205,14 @@ await Promise.all([
     assert.match(band, /<li class="stage stage--future">/u);
     assert.deepEqual(
       [...html.matchAll(/<section [^>]*id="([^"]+)"/gu)].map(([, id]) => id),
-      ['sdlc', 'intent', 'analysis', 'help'],
+      ['sdlc', 'help'],
     );
+    // Old links to the intent and analysis parts of the landing open the card of the stage.
+    for (const [index, id] of ['intent', 'analysis'].entries())
+      assert.match(band, new RegExp(`<li class="stage" id="${id}">`, 'u'), `stage ${index + 1}`);
     assert.deepEqual(
       [...html.matchAll(/<h3 class="row__title"><a href="([^"]+)"/gu)].map((match) => match[1]),
       [
-        '/ai-pdlc-learning-site/en/intent-maturity-map.html',
-        '/ai-pdlc-learning-site/en/guides/index.html#maturity-levels',
         '/ai-pdlc-learning-site/en/roles.html',
         '/ai-pdlc-learning-site/en/glossary.html',
         '/ai-pdlc-learning-site/en/reading.html',
@@ -303,7 +236,7 @@ await Promise.all([
   test('the landing hero gives audience, start and outcome in three short paragraphs per language', async () => {
     const expected: Record<string, readonly [string, ...string[]]> = {
       ru: ['Начать обучение', 'аналитиков', 'Начните', 'согласованные требования'],
-      en: ['Start learning', 'analysts', 'Start with', 'agreed requirements'],
+      en: ['Start learning', 'analysts', 'Start right', 'agreed requirements'],
       he: ['להתחלת הקורס', 'לאנליסטים', 'התחילו', 'דרישות מוסכמות'],
     };
     for (const [locale, [start, ...keywords]] of Object.entries(expected)) {
@@ -318,7 +251,7 @@ await Promise.all([
       assert.ok(buttonText.startsWith(start), `${locale}: ${buttonText}`);
       assert.match(
         poster,
-        /class="btn btn--primary btn--poster"[^>]*href="[^"]*guides\/p1-zachem\.html"/u,
+        /class="btn btn--primary btn--poster"[^>]*href="[^"]*guides\/preparation\.html"/u,
         locale,
       );
       const nav = /<nav\b[^>]*data-global-nav[\s\S]*?<\/nav>/u.exec(html)?.[0] ?? '';

@@ -11,7 +11,8 @@ import {
 } from '../captions/caption-delivery.ts';
 
 import { LANGUAGE_NAMES } from '../../i18n/bilingual-locales.ts';
-import { GUIDE_VIDEOS, pagesWithVideo } from './guide-video.ts';
+import { isOnPages } from './films-off-pages.ts';
+import { ALL_GUIDE_VIDEOS, pagesWithVideo } from './guide-video.ts';
 import { courseNavigationRow } from '../../site/navigation/site-navigation-contract.ts';
 import {
   GUIDE_VIDEO_DIR,
@@ -32,9 +33,20 @@ type LocalizedLandingVideo = {
   chapters: Track;
 };
 
-// Fetch and release verification share this list. Only guide players participate in the course map.
-export const publishedVideos = () => {
-  const films = GUIDE_VIDEOS.map(({ page, manifest }) => ({
+/** The landing exists in the public build only, and its film can be off the page. */
+const landingVideoOnPage = (): boolean =>
+  courseNavigationRow() === 'public' && isOnPages(LANDING_VIDEO);
+
+interface PublishedVideo {
+  page: string;
+  manifest: string;
+  outputDir: string;
+}
+
+// Only guide players participate in the course map.
+/** The films with pinned captions, whether or not a page shows them now. */
+export const storedVideos = (): PublishedVideo[] => {
+  const films = ALL_GUIDE_VIDEOS.map(({ page, manifest }) => ({
     page,
     manifest,
     outputDir: 'media/guides/assets/video',
@@ -42,6 +54,9 @@ export const publishedVideos = () => {
   if (courseNavigationRow() === 'public') films.push(LANDING_VIDEO);
   return films;
 };
+
+/** The films the site shows: the build downloads only these. */
+export const publishedVideos = (): PublishedVideo[] => storedVideos().filter(isOnPages);
 
 type Asset = Pick<VideoManifest, 'file' | 'sha256' | 'size'>;
 type TrackKind = 'captions' | 'chapters';
@@ -210,7 +225,7 @@ export const addLandingVideo = async (
   locale: CaptionLanguage = 'ru',
   siteRoot?: string,
 ): Promise<boolean> => {
-  if (!pagesWithVideo() || courseNavigationRow() !== 'public') return false;
+  if (!pagesWithVideo() || !landingVideoOnPage()) return false;
   const manifest = await readLandingVideoManifest(root).catch(absent);
   if (!manifest) return false;
   const selected = landingTracks(manifest, locale);

@@ -50,5 +50,14 @@
   "Compare with the table of five errors in “If it didn’t work”. A draft from your own model may have other errors.": "Сверьтесь с таблицей пяти ошибок в блоке «Если не получилось». В черновике вашей модели ошибки могут быть другими.",
   "Eight scenarios. The new ones: reset after a calculation, after an error and repeated. Each ends with 3,000,000 ₽, 16%, 240 months, no errors and “—”.": "Восемь сценариев. Новые: сброс после расчёта, после ошибки и повторный. Каждый заканчивается значениями 3 000 000 ₽, 16%, 240 месяцев, без ошибок и с «—».",
   "The file is cumulative: a lost scenario silently cancels an accepted requirement.": "Файл накопительный: потерянный сценарий молча отменяет принятое требование.",
-  "Compare the file with your step 1 branch and restore every scenario of step 1 that was changed or removed.": "Сравните файл с веткой шага 1 и верните каждый изменённый или удалённый сценарий шага 1."
+  "Compare the file with your step 1 branch and restore every scenario of step 1 that was changed or removed.": "Сравните файл с веткой шага 1 и верните каждый изменённый или удалённый сценарий шага 1.",
+  "For approval, the latest version needs comments from an analyst on meaning and completeness and from a tech lead on feasibility, plus one product owner approval (“This is what I asked for”). The tech lead accepts the code. Involve an architect when data, integrations, security, or performance require it, or when there is a disagreement. Record the decision in": "Для одобрения требований нужны комментарии аналитика (смысл и полнота) и техлида (реализуемость) на последней версии и одно одобрение владельца продукта («это то, что я просил»). Код принимает техлид. Архитектор подключается, если затронуты данные, интеграции, безопасность или производительность, или при споре; решение — в",
+  ". Code, archiving the change, and updating the main specification belong to the next stage: development.": ". Код, архив изменения и обновление главной спецификации — следующий этап, разработка.",
+  "Diagram: from a merge request to acceptance": "Схема: от запроса на слияние до приёмки",
+  "Acceptance rule and merge request flow": "Правило приёмки и путь запроса на слияние",
+  "1 · Merge request (MR)": "1 · Запрос на слияние (MR)",
+  "source → step target branch": "source → целевая ветка шага",
+  "not the shared main (in step 6a — the fork's main)": "не общая main (в шаге 6а — main форка)",
+  "the step names its branches": "шаг называет свои ветки",
+  "3 · Acceptance": "3 · Принятие"
 }

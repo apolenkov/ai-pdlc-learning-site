@@ -50,7 +50,7 @@
   "The AGENTS.md rules are aligned with course step 3; the OpenSpec structure is set up in the existing documents repository.": "כללי AGENTS.md מיושרים לשלב 3 של הקורס; מבנה OpenSpec מוכן במאגר המסמכים הקיים.",
   "Stage rules": "כללי השלב",
   "Stage rules and the OpenSpec root": "כללי השלב והשורש של OpenSpec",
-  "Practice · Step 3 · Change with OpenSpec — you are here": "תרגול · שלב 3 · שינוי ב־OpenSpec — אתם כאן",
+  "Requirements analysis · Step 3 · Change with OpenSpec — you are here": "ניתוח דרישות · שלב 3 · שינוי ב־OpenSpec — אתם כאן",
   "Previous folders are kept.": "תיקיות קודמות נשמרות.",
   "The attribute is not affected.": "התכונה לא מושפעת.",
   "Accepting the change request is not enough: after implementation, the delta is transferred to the main spec using OpenSpec tools. This exercise does not run the transfer.": "קבלת בקשת השינוי אינה מספיקה: לאחר המימוש, הדלתא מועברת למפרט הראשי בעזרת כלי OpenSpec. התרגיל הזה אינו מבצע את ההעברה.",

@@ -14,6 +14,7 @@ import {
   nextTargets,
   previousStep,
   requiredSteps,
+  targetLabel,
 } from '../../../docs/pages/sdlc-development/route-strip/path.ts';
 import { STEPS, STEPS_INTENT } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
 import { guideContent } from '../../guides/guide-content.ts';
@@ -23,26 +24,26 @@ const analysisNext: Readonly<Record<string, string>> = {
   '0': 'p2-git.html',
   '0a': 'p3-sdd.html',
   sdd: 'p4-metarepository.html',
-  metarepo: 's1-git.html',
+  metarepo: 'intent.html',
   '1': 's2-review.html',
   '2': 's3-openspec.html',
   '3': 's4-team.html',
   '4-team': 's4-product.html',
-  '3-star': 'a1-architecture.html',
+  '3-star': 's4a-new.html',
   '4-new': 'a1-architecture.html',
   '4-legacy': 'a1-architecture.html',
   architecture: 'd1-delivery.html',
   delivery: 't1-testing.html',
   testing: 'r1-release.html',
   release: 'o1-observation.html',
-  observation: 'index.html#course-map',
+  observation: '../index.html#sdlc',
 };
 
 const intentNext: Readonly<Record<string, string>> = {
   i1: 'i2-bounds.html',
   i2: 'i3-plan.html',
   i3: 'i4-accept.html',
-  i4: 'p1-zachem.html',
+  i4: 's1-git.html',
 };
 
 await test('one path leads every analysis lesson to its next and previous lesson', () => {
@@ -58,40 +59,42 @@ await test('one path leads every analysis lesson to its next and previous lesson
   assert.equal(nextStep(STEPS, 'observation'), undefined);
 });
 
-await test('step 5 leads to architecture as the main next step and offers the two branches beside it', () => {
+await test('step 5 leads to 6a or 6b, both lead to architecture and the way back from it is step 5', () => {
   assert.deepEqual(
-    nextTargets(STEPS, '3-star').map(({ href, optional }) => [href, optional === true]),
-    [
-      ['a1-architecture.html', false],
-      ['s4a-new.html', true],
-      ['s4b-legacy.html', true],
-    ],
+    nextTargets(STEPS, '3-star').map(({ href }) => href),
+    ['s4a-new.html', 's4b-legacy.html'],
   );
   assert.deepEqual(
     branchesAfter(STEPS, '3-star').map((step) => step.id),
     ['4-new', '4-legacy'],
   );
   assert.deepEqual(branchesAfter(STEPS, '4-new'), []);
-  assert.deepEqual(
-    nextTargets(STEPS, '4-new').map(({ href }) => href),
-    ['a1-architecture.html'],
-  );
-  assert.deepEqual(
-    nextTargets(STEPS, '4-legacy').map(({ href }) => href),
-    ['a1-architecture.html'],
-  );
+  for (const id of ['4-new', '4-legacy'])
+    assert.deepEqual(
+      nextTargets(STEPS, id).map(({ href }) => href),
+      ['a1-architecture.html'],
+      id,
+    );
+  assert.equal(previousStep(STEPS, 'architecture')?.id, '3-star');
 });
 
-await test('the intent path ends with the analysis preparation and the second link to step 1', () => {
+await test('the way back from step 1 of analysis is the last lesson of intent', () => {
+  assert.equal(previousStep(STEPS, '1')?.id, 'i4');
+  assert.match(renderFooterLinks('1'), /id="prev-stage" rel="prev" href="i4-accept\.html"/u);
+});
+
+await test('the intent path ends with one link to step 1 of analysis, the preparation with one link to intent', () => {
   for (const [id, href] of Object.entries(intentNext))
     assert.equal(nextTargets(STEPS_INTENT, id)[0]?.href, href, `${id}: next`);
   assert.deepEqual(
-    nextTargets(STEPS_INTENT, 'i4').map(({ href, label }) => [href, label]),
-    [
-      ['p1-zachem.html', 'Подготовка к анализу'],
-      ['s1-git.html', 'У меня есть замысел 1 — перейти к шагу 1'],
-    ],
+    nextTargets(STEPS_INTENT, 'i4').map((target) => [target.href, targetLabel(target, false)]),
+    [['s1-git.html', 'Шаг\u00a01\u00a0· Требования в Git']],
   );
+  for (const steps of [STEPS, STEPS_INTENT])
+    assert.deepEqual(
+      nextTargets(steps, 'metarepo').map((target) => [target.href, targetLabel(target)]),
+      [['intent.html', 'Намерение и\u00a0план']],
+    );
   assert.equal(previousStep(STEPS_INTENT, 'i1')?.id, 'metarepo');
   assert.equal(previousStep(STEPS_INTENT, 'i4')?.id, 'i3');
 });
@@ -147,12 +150,11 @@ await test('required lessons are listed explicitly; optional lessons stay outsid
   assert.equal(allRequiredMarked(STEPS_INTENT, new Set(['i1', 'i2', 'i3'])), false);
 });
 
-await test('the optional branches 6a and 6b carry the optional mark in the lesson footer', () => {
+await test('the lesson footer of step 5 offers 6a first and 6b, neither as optional', () => {
   const html = renderFooterLinks('3-star');
-  assert.match(html, /href="a1-architecture\.html">[^<]* →<\/a>/u);
-  assert.match(html, /href="s4a-new\.html">[^<]*\(по желанию\) →<\/a>/u);
-  assert.match(html, /href="s4b-legacy\.html">[^<]*\(по желанию\) →<\/a>/u);
-  assert.doesNotMatch(renderFooterLinks('1'), /по желанию|optional/u);
+  assert.match(html, /id="next-stage" href="s4a-new\.html">6а[^<]* →<\/a>/u);
+  assert.match(html, /href="s4b-legacy\.html">6б[^<]* →<\/a>/u);
+  assert.doesNotMatch(html, /a1-architecture|по желанию|optional/u);
 });
 
 await test('the worked Intent 1 exists at the address used by the last card', async () => {

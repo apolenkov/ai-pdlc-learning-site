@@ -127,5 +127,10 @@
   "The request shows Merged, and after Pull": "הבקשה מציגה Merged, ואחרי Pull בקובץ",
   "on main says “If there are more than 10,000 rows, the system suggests narrowing the filter”.": "שב-main כתוב „אם יש יותר מ־10,000 שורות, המערכת מציעה לצמצם את המסנן”.",
   "Merge changes main in GitLab only. Your computer gets the change with Pull.": "המיזוג משנה את main רק ב-GitLab. המחשב שלכם מקבל את השינוי ב-Pull.",
-  "The item is missing after Pull: check that the request is merged. If you work through a fork, keep origin as it is and get main from the target project with the command from step 14:": "הפריט חסר אחרי Pull: בדקו שהבקשה מוזגה. אם אתם עובדים דרך פורק, אל תשנו את origin: קבלו את main מפרויקט היעד בפקודה משלב 14:"
+  "The item is missing after Pull: check that the request is merged. If you work through a fork, keep origin as it is and get main from the target project with the command from step 14:": "הפריט חסר אחרי Pull: בדקו שהבקשה מוזגה. אם אתם עובדים דרך פורק, אל תשנו את origin: קבלו את main מפרויקט היעד בפקודה משלב 14:",
+  "← To the preparation": "→ להכנה",
+  "On Windows or a virtual desktop (VDI),": "ב-Windows או בשולחן עבודה וירטואלי (VDI)",
+  "submit an installation request": "הגישו בקשת התקנה",
+  "and get approval from information security and IT before you install anything.": "וקבלו אישור מאבטחת המידע ומה-IT לפני כל התקנה.",
+  "To the preparation page →": "לדף ההכנה ←"
 }
