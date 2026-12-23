@@ -44,7 +44,7 @@
   "Step 7 · Build from agreed requirements": "שלב 7 · בנייה לפי דרישות מוסכמות",
   "Step 7 · Build from agreed requirements · AI PDLC Learning": "שלב 7 · בנייה לפי דרישות מוסכמות · AI PDLC Learning",
   "Step 7 · Development workshop": "שלב 7 · סדנת פיתוח",
-  "Development stage; the analyst provides support. The bottom row reads from right to left.": "שלב הפיתוח; האנליסט מסייע. השורה התחתונה נקראת מימין לשמאל.",
+  "Development stage; the analyst provides support.": "שלב הפיתוח; האנליסט מסייע.",
   "the analyst checks": "האנליסט בודק",
   "without force; first find out how it relates to the main repository. Leave a working set with unsaved code or tasks in place.": "ללא force; תחילה בדקו כיצד הוא קשור למאגר הראשי. השאירו במקום עותק עבודה עם קוד או משימות שלא נשמרו.",
   "in your fork of the requirements repository (": "בפורק שלכם של מאגר הדרישות (",

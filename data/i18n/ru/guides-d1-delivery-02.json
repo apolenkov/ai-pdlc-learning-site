@@ -47,7 +47,7 @@
   "7. Main spec": "7. Главная спецификация",
   "updated by the archive": "обновлена архивом",
   "the analyst checks": "аналитик сверяет",
-  "Development stage; the analyst provides support. The bottom row reads from right to left.": "Этап разработки; аналитик сопровождает. Нижний ряд читается справа налево.",
+  "Development stage; the analyst provides support.": "Этап разработки; аналитик сопровождает.",
   "Saving and merging: two requests, the forks' main, and the update": "Сохранение и слияние: два запроса, main форков и обновление",
   "Two results — code and requirements — are saved as separate commits and pushed to personal branches. Two merge requests into the main branches of personal forks pass review and confirmation, then Merge. After that, local main branches are updated from the forks, and two pairs of full SHA values are compared with GitLab.": "Два результата — код и требования — сохраняются отдельными коммитами и отправляются в личные ветки. Два запроса на слияние в main личных форков проходят ревью и подтверждение, затем Merge. После этого локальные main обновляются из форков, а две пары полных SHA сверяются с GitLab.",
   "Two results": "Два результата",
