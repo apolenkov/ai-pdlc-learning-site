@@ -56,7 +56,7 @@
   "Clarifications are agreed with the owner.": "הבהרות מסוכמות עם הבעלים.",
   "Training sample on GitHub for starting at step 3 “Change with OpenSpec” →": "דוגמה לימודית ב-GitHub להתחלה משלב 3 \"שינוי ב-OpenSpec\" ←",
   "The training sample is a prepared entry point with the application and its own verifiable state, not your history from course steps 1–2. For each action, choose UI or terminal; do not do both in a row.": "הדוגמה הלימודית היא נקודת התחלה מוכנה עם היישום והמצב הניתן לבדיקה שלו, ולא ההיסטוריה שלכם משלבים 1–2 של הקורס. לכל פעולה בחרו UI או טרמינל; אל תעשו את שתי הדרכים ברצף.",
-  "Training example: course step 3 request fields in a fork.": "דוגמה לימודית: שדות בקשת הצעד 3 בגרסה המותאמת.",
+  "Training example: course step 3 request fields in a fork.": "דוגמה לימודית: שדות בקשת שלב 3 של הקורס בפורק.",
   "The learner selects only the planning documents, reads their diff and saves the version with a message.": "התלמיד בוחר רק מסמכי תכנון, קורא את ההבדלים ושומר את הגרסה עם הסבר.",
   "The learner updates the rules and README, runs init and checks the created files without changing the application.": "התלמיד מעדכן את הכללים ו-README, מבצע את init ובודק את הקבצים שנוצרו מבלי לשנות את היישום.",
   "The learner hands off the accepted planning version with its provenance, the set of main specs and all active changes; the organizer prepares the step 5 baseline.": "הלומד מוסר את גרסת התכנון שהתקבלה עם מקורה, את מכלול המפרטים הראשיים ואת כל השינויים הפעילים; המארגן מכין את הבסיס לשלב 5.",

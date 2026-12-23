@@ -27,7 +27,7 @@
   "Course step 2 continues the published course step 1 branch in the same working copy; a separate late start is clearly marked.": "שלב 2 של הקורס ממשיך את ענף שלב 1 שפורסם, באותו עותק עבודה; התחלה נפרדת ומאוחרת מסומנת במפורש.",
   "Step 2 → Merge Request → step 1 branch": "שלב 2 ← בקשת מיזוג ← ענף שלב 1",
   "This is a prepared training sample, not your step 1 history. Replace your_login with your own login.": "זוהי דוגמה לימודית מוכנה, ולא ההיסטוריה שלכם משלב 1. החליפו את your_login בשם המשתמש שלכם.",
-  "with no file lines and no suffix in square brackets. Then follow the main steps for creating the step 2 branch.": "בלי שורות קבצים ובלי סיומת בסוגריים מרובעים. לאחר מכן בצעו את הצעדים הראשיים ליצירת הענף של שלב 2.",
+  "with no file lines and no suffix in square brackets. Then follow the main steps for creating the step 2 branch.": "בלי שורות קבצים ובלי סיומת בסוגריים מרובעים. לאחר מכן בצעו את השלבים הראשיים ליצירת הענף של שלב 2.",
   "with no file lines and no suffix in square brackets. How to save —": "בלי שורות קבצים ובלי סיומת בסוגריים מרובעים. סדר השמירה —",
   "with no file lines and no suffix in square brackets. If you see": "בלי שורות קבצים ובלי סיומת בסוגריים מרובעים. אם אתם רואים",
   "with no file lines: the new branch is not published yet. Next, edit": "בלי שורות קבצים: הענף החדש עדיין לא פורסם. לאחר מכן ערכו את",
