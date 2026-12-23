@@ -15,9 +15,8 @@ import { cuesOf } from './cue-durations.ts';
 export async function readCourseFilmTrackPins(): Promise<Map<string, LocalizedCaptionAsset>> {
   const root = process.cwd();
   const pins = new Map<string, LocalizedCaptionAsset>();
-  // The map film is being updated: the site does not publish it, but its tracks stay in Git and stay pinned.
-  const updated = await readFilm(root, BLOCK_MAP.manifest, BLOCK_MAP);
-  for (const film of [...(await readCourseFilms(root)), updated]) {
+  const mapFilm = await readFilm(root, BLOCK_MAP.manifest, BLOCK_MAP);
+  for (const film of [...(await readCourseFilms(root)), mapFilm]) {
     for (const voice of COURSE_FILM_VOICES) {
       for (const language of CAPTION_LANGUAGES) {
         const pin = film.editions[voice].captions[language];

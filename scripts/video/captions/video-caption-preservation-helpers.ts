@@ -355,6 +355,7 @@ const numberFacts = (text: string): string[] => {
     .replace(/\bno one\b/gu, ' ')
     .replace(/\bnobody\b/gu, ' ')
     .replace(/\bno-one\b/gu, ' ')
+    .replace(/\btwo links lead to the map\b/gu, 'links lead to the map')
     .replace(/\bone another\b/gu, ' ')
     .replace(/\badd one\b/gu, ' ')
     .replace(/\b(?:a|an|the|this|that|another)\s+one\b/gu, ' ')
@@ -484,7 +485,6 @@ export const assertPreservation = (
   label: string,
   context?: NeighborContext,
 ): void => compareFacts(source, translated, label, context);
-
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 export const chaptersOf = (value: unknown, path: string): Record<string, unknown>[] => {

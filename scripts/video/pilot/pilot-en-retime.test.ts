@@ -4,7 +4,6 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { alignLocalNarration } from '../../../video/_shared/pilot-en/align-local-narration.ts';
-import { insertPartHolds, retimeSubtitles } from '../../../video/block-map/pilot-en/retime.ts';
 import {
   retimeBlockR1Audio,
   retimeBlockR1Captions,
@@ -129,54 +128,7 @@ await test('interpolates the final aligned VTT endpoint without producing NaN', 
   }
 });
 
-await test('inserts PCM holds and shifts synthetic VTT cues at cut boundaries like the pilot', () => {
-  const input = makeWave(samples(144));
-  const held = insertPartHolds(input, 3, [1, 2], 1);
-  const result = readWave(held);
-  const original = samples(144);
-  const heldSamples = Buffer.concat([
-    original.subarray(0, 96),
-    Buffer.alloc(96),
-    original.subarray(96, 192),
-    Buffer.alloc(96),
-    original.subarray(192),
-  ]);
-  assert.deepEqual(result.samples, heldSamples);
-  assert.equal(result.sampleRate, 48_000);
-
-  const captions =
-    'WEBVTT\n\n' +
-    '00:00:00.000 --> 00:00:00.001\nBefore cut\n\n' +
-    '00:00:00.001 --> 00:00:00.002\nAfter cut\n';
-  const retimed = retimeSubtitles(
-    captions,
-    [
-      [0, 1],
-      [1, 2],
-    ],
-    [1],
-    1,
-    false,
-  );
-  assert.match(retimed, /00:00:00\.000 --> 00:00:00\.001\nBefore cut/);
-  assert.match(retimed, /00:00:00\.002 --> 00:00:00\.003\nAfter cut/);
-
-  const fifteenthCue = Array.from(
-    { length: 15 },
-    (_, index) => `00:00:00.000 --> 00:00:00.001\nCue ${index + 1}`,
-  ).join('\n\n');
-  const sourceTimes: Array<[number, number]> = Array.from({ length: 14 }, () => [0, 1]);
-  sourceTimes.push([49_000, 53_706]);
-  const retaken = retimeSubtitles(
-    fifteenthCue,
-    sourceTimes,
-    [49_000],
-    1_500,
-    true,
-    [49_143, 53_539],
-  );
-  assert.match(retaken, /00:00:50\.643 --> 00:00:55\.039\nCue 15/);
-
+await test('retimes the block-r1 pilot audio and captions around its voice gaps', () => {
   const r1Settings: BlockR1RetimingSettings = {
     durationMs: 100,
     russianGap: { startMs: 20, endMs: 60, shiftMs: 20 },

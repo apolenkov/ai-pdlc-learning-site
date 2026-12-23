@@ -27,7 +27,6 @@ const CONFIG_FILES = [
   'commitlint.config.ts',
   'scripts/gates/test-run-reporter.ts',
   'video/block-0/pilot-en/prepare.ts',
-  'video/block-map/pilot-en/prepare.ts',
   'video/block-r1/pilot-en/prepare.ts',
   'video/landing-route/pilot-en/prepare.ts',
 ];
