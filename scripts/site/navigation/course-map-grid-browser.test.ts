@@ -79,6 +79,14 @@ await test('course map rows keep their layout at 1440, 1024 and 390 px', async (
     }
     if (width >= 1280) {
       assert.ok(geometry.metaX > geometry.bodyX + geometry.bodyWidth, 'meta sits right of body');
+      const edges = await page.$$eval('#course-map .course-map__meta', (cells) =>
+        cells.map((cell) => Math.round(cell.getBoundingClientRect().right)),
+      );
+      assert.equal(
+        new Set(edges).size,
+        1,
+        `${width} px: branches end at the edge of the other rows`,
+      );
     } else {
       assert.ok(
         Math.abs(geometry.metaX - geometry.bodyX) < 2 && geometry.metaY > geometry.bodyY,
