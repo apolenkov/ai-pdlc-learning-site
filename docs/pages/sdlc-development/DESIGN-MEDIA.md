@@ -4,17 +4,37 @@ Complements [DESIGN.md](DESIGN.md): colours, sizes and radii are set there.
 
 ## Diagram
 
-Across the whole wide column. A row of three to five blocks is an HTML list with the
-diagram name and description in `aria-label`: on a wide screen a line with dots, on a
-phone a column. A complex diagram stays an SVG: text 14 units at a width of 1200, the
-picture is not narrower than 1040 px; below it scrolls inside its own area with focus
-from the keyboard.
+A picture from 1024 px, a list of cards below. Nothing scrolls sideways on a phone at
+390 px, or at 360 px with text at 160 %. Only a screenshot is made larger by a tap.
 
-In Hebrew the SVG and its scroll area keep `direction: ltr`, otherwise labels leave
-their blocks. A Hebrew line is pressed to the right edge of the block:
-`text-anchor="end"`, `x` is the right edge minus the same field as on the left; the
-line itself is wrapped in U+2067 and U+2069 so that the number and the dot do not
-move away.
+A row of three to five blocks may be a plain HTML list with the diagram name and
+description in `aria-label`: on a wide screen a line with dots, on a phone a column.
+
+A complex diagram is an SVG across the whole wide column: text 14 units at a width of
+1200, the picture is not narrower than 1040 px. It has a `<title>`, a `<desc>` and
+`data-narrow`:
+
+- `data-narrow="steps"` — an order: the cards stand in a column with an arrow
+  between them;
+- `data-narrow="cards"` — no order: the same column without arrows.
+
+The build makes the list from the labels of the SVG (`scripts/guides/figure-flow.ts`),
+so no word is written twice and a translation is made once. The list is also the full
+text of the picture for a screen reader.
+
+- A card is a `<g>` with a `<rect>` and its `<text>`. The first line has the class
+  `course-figure__title`, a file or a folder has `course-figure__file`.
+- The order of the elements in the SVG is the reading order. The caption of an arrow
+  stands before the card the arrow leads to.
+- A sentence on two lines: the second `<text>` has `data-continues`.
+- A turned label sits in a turned `<g>`; the `<text>` itself has no `transform`.
+- A label does not say “on the left” or “below”: on a phone the place is different.
+- A card of the list: a 1 px line, radius 8, padding 12 and 16 px, title 16 px, lines
+  14 px, gap 12 px. The result has `--course-green-soft`. A card that opens a panel is
+  a button.
+
+In Hebrew a diagram with `data-narrow` goes from right to left: the style mirrors the
+picture and turns each label back. The coordinates are the same in every language.
 
 ## Film
 

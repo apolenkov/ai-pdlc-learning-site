@@ -21,6 +21,9 @@
 - Тексты шагов учебников лежат в `guides/content/*.ts`: один модуль на шаг, модуль этапа собирает шаги.
   Модуль не больше 20 000 байт (лимит agent-size-guard, тест `scripts/guides/guide-content-size.test.ts`):
   выросший шаг выносите в новый модуль, крупный рисунок или длинное поле шага — в свой файл.
+- Узкий вид схемы сборка делает сама из подписей SVG с `data-narrow` (`scripts/guides/figure-flow.ts`), второй раз слова
+  не пишутся. Правила разметки — в `DESIGN-MEDIA.md`. Схемы, которые на телефоне ещё листаются вбок, перечислены в
+  `scripts/guides/pending-figures/`; тест `scripts/guides/figure-flow.test.ts` не даёт добавить новую.
 - Стили guides правятся в частях `guides/learning-enhancements/*.css`: `learning-enhancements.css` собирается
   из них и в дереве исходников его нет; новый файл-часть добавляйте в `scripts/site/build/learning-enhancements-css.ts`
   и в `guideOrder` теста `scripts/site/layout/stylesheet-part-order.test.ts`.
