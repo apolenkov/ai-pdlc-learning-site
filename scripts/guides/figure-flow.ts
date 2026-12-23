@@ -13,13 +13,15 @@ import {
  *
  * - a `<g>` with a `<rect>` and `<text>` is one card, together with everything inside it;
  * - `<text>` outside a card, such as the caption of an arrow, stands before the next card;
- * - `<text data-continues>` goes on with the line before it, as does a text at the same height.
+ * - `<text data-continues>` goes on with the line before it, as does a text at the same height;
+ * - `<text data-returns="id">` is the caption of the last arrow, which leads back to the card with this id.
  */
 type SvgElement = Readonly<{ tag: string; children: (SvgElement | string)[] }>;
 type Line = Readonly<{ html: string; name: boolean; file: boolean; x: number; y: number }>;
 type Item = Readonly<{ captions: readonly SvgElement[]; card: string }>;
 
 const RESULT_FILL = '#e3f0ea';
+const TITLE_CLASS = 'course-figure__title';
 
 const attribute = (tag: string, name: string): string | undefined =>
   new RegExp(`\\s${name}="([^"]*)"`, 'u').exec(tag)?.[1];
@@ -65,7 +67,7 @@ const lineOf = (text: SvgElement): Line => {
   const file = kind.includes('course-figure__file');
   return {
     html: file ? `<code>${words(text).join(' ')}</code>` : spans(words(text)),
-    name: kind.includes('course-figure__title'),
+    name: kind.includes(TITLE_CLASS),
     file,
     x: Number(attribute(text.tag, 'x')),
     y: Number(attribute(text.tag, 'y')),
@@ -122,6 +124,16 @@ const isCard = (node: SvgElement): boolean =>
   descendants(node, 'rect').length > 0 &&
   descendants(node, 'text').length > 0;
 
+/** The card an arrow goes back to is far above in the list, so its name stands again after the last caption. */
+const returnMarkup = (root: SvgElement, captions: readonly SvgElement[]): string => {
+  const id = captions.map(({ tag }) => attribute(tag, 'data-returns')).find(Boolean);
+  if (id === undefined) return '';
+  const target = descendants(root, 'g').find(({ tag }) => attribute(tag, 'id') === id);
+  if (!target) throw new Error(`An arrow returns to a card that does not exist: ${id}`);
+  const name = descendants(target, 'text').filter(({ tag }) => tag.includes(TITLE_CLASS));
+  return `<div class="course-figure__card course-figure__card--return">${rowsMarkup(name)}</div>`;
+};
+
 /** Cards in the order of the picture, each with the captions that stand before it. */
 const itemsOf = (root: SvgElement): Item[] => {
   const items: Item[] = [];
@@ -137,12 +149,14 @@ const itemsOf = (root: SvgElement): Item[] => {
     }
   };
   visit(root);
-  return captions.length > 0 ? [...items, { captions, card: '' }] : items;
+  return captions.length > 0 ? [...items, { captions, card: returnMarkup(root, captions) }] : items;
 };
 
 const flowMarkup = (svg: string, kind: string, titleId: string): string => {
   const items = itemsOf(parseSvg(svg));
   if (!items.some(({ card }) => card)) throw new Error(`The diagram ${titleId} has no cards`);
+  if (kind === 'steps' && !items.at(-1)?.card)
+    throw new Error(`The last arrow of ${titleId} leads nowhere: add data-returns`);
   const list = kind === 'steps' ? 'ol' : 'ul';
   const rows = items.map(
     ({ captions, card }) =>

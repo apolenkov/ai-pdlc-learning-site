@@ -360,13 +360,19 @@
   margin: 0;
 }
 /* An arrow leads to the next step; the caption of the arrow stands beside it. */
-ol.course-figure__flow > li + li {
+ol.course-figure__flow > li + li,
+.course-figure__flow > li:has(> .course-figure__card--return) {
   grid-template-columns: max-content minmax(0, 1fr);
 }
-ol.course-figure__flow > li + li::before {
+ol.course-figure__flow > li + li::before,
+.course-figure__flow > li:has(> .course-figure__card--return)::before {
   content: '↓';
   color: var(--course-green);
   font-weight: 700;
+}
+/* The last arrow goes back up to a card of the list. */
+.course-figure__flow > li:has(> .course-figure__card--return)::before {
+  content: '↑';
 }
 .course-figure .course-figure__card {
   display: grid;
@@ -392,6 +398,10 @@ ol.course-figure__flow > li + li::before {
 .course-figure .course-figure__card[aria-pressed='true'] {
   border-color: var(--course-green);
   background: var(--course-green-soft);
+}
+.course-figure .course-figure__card--return {
+  border-style: dashed;
+  background: transparent;
 }
 .course-figure__card > strong {
   color: var(--ink);

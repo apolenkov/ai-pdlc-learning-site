@@ -65,9 +65,30 @@ await test('a card that opens a panel is a button of the same panel', () => {
   );
 });
 
+await test('an arrow that goes back ends the list with the name of its card', () => {
+  const title = '<text class="course-figure__title" x="1" y="1">Context</text>';
+  const back = (id: string): string =>
+    picture(
+      'steps',
+      `<g id="start"><rect/>${title}<text x="1" y="2">in one place</text></g>` +
+        `<g><text data-returns="${id}" x="5" y="9">new signals</text></g>`,
+    );
+  assert.ok(
+    flow(addFigureFlows(back('start'))).endsWith(
+      '<li><div class="course-figure__caption"><span>new signals</span></div>' +
+        '<div class="course-figure__card course-figure__card--return"><strong>Context</strong></div></li></ol>',
+    ),
+  );
+  assert.throws(() => addFigureFlows(back('lost')), /does not exist: lost/u);
+});
+
 await test('a diagram that cannot give a phone view stops the build', () => {
   const build = (html: string) => () => addFigureFlows(html);
   assert.throws(build(picture('steps', '<text x="1" y="1">Alone</text>')), /has no cards/u);
+  assert.throws(
+    build(picture('steps', card('<text x="1" y="1">Step</text>') + '<text x="1" y="9">on</text>')),
+    /leads nowhere/u,
+  );
   assert.throws(
     build(picture('steps', card('<text transform="rotate(9)" x="1" y="1">Turned</text>'))),
     /Turn the group/u,
