@@ -7,7 +7,7 @@
   "In GitLab: add the Jira issue link, the eight expected scenarios, and the checks you actually ran to the request description. In Jira, replace the input link with a single link to this request.": "ב-GitLab: הוסיפו בתיאור הבקשה קישור למשימה ב-Jira, שמונה תרחישים צפויים ובדיקות שבוצעו בפועל. ב-Jira, החליפו את הקישור המקורי בקישור זה.",
   "In GitLab: before": "ב-GitLab: לפני",
   "In GitLab: the reviewer reads the full file and Changes, clicks the comment button on a specific line, writes what is unclear, why it gets in the way of the review, and what to clarify, then submits the comment.": "ב-GitLab: המעריך קורא את כל הקובץ, וב-Changes, עבור שורה ספציפית, הוא לוחץ על כפתור הערות, כותב שהוא לא מבין למה זה מפריע למעריך, ומבקש הבהרה, ולאחר מכן שולח את ההערה.",
-  "In GitLab: create a Fork of the training repository": "ב-GitLab: צרו רפרזטור ללימוד בשם Fork",
+  "In GitLab: create a Fork of the training repository": "ב-GitLab: צרו Fork של מאגר הלימוד",
   "Jira records the course step 1 input, the course step 2 goal, and the approval required under the acceptance rule.": "ב-Jira רשומים הכניסה לשלב 1 של הקורס, המטרה של שלב 2, והצורך באישור לפי כללי קבלה.",
   "Jira records the merged request and the kept branch": "ב-Jira, הבקשה והענף שנשמרו רשומים.",
   "In VS Code: the author moves the agreed behavior into specification.md in the same step 2 branch. Repeat file selection, the diff check, Commit, and Push using the commands from": "ב-VS Code: המחבר מעביר את ההתנהגות המוסכמת לקובץ specification.md באותה ענף, כמו בשלב 2. יש לבחור שוב את הקבצים, לבדוק את ההבדלים, לבצע Commit ו-Push לפי ההוראות.",

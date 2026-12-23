@@ -25,7 +25,7 @@
   "optionally, a draft Intent, as in the “Why change the process” preparation": "לפי הצורך – טיוטת כוונה, כמו בהכנת \"למה אנחנו משנים את התהליך\"",
   "optional, read-only": "לפי הצורך, רק לקריאה",
   "edits or comments, a decision (for a significant one, an architecture decision record, ADR)": "תיקונים או הערות, החלטה (במקרים משמעותיים - תיעוד של החלטה ארכיטקטונית, ADR)",
-  "the accepted Intent, the provided base, the task in Jira": "תוכנית שהתקבלה, בסיס נתונים, משימה ב-Jira",
+  "the accepted Intent, the provided base, the task in Jira": "הכוונה שהתקבלה, בסיס העבודה שסופק, המשימה ב-Jira",
   "checks feasibility; maintains": "בודק את ההיתכנות; מנהל",
   "completed ≈ 30 min ·": "סיימנו ≈ 30 דקות ·",
   "analysis of options": "בדיקת אפשרויות",

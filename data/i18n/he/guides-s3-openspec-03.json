@@ -26,7 +26,7 @@
   "In VS Code: after fixes, update the contents and links in the table before the new Commit. Repeat the checks and saving with the commands from": "ב-VS Code: לאחר התיקונים, עדכנו את הרשימה והקשרים בטבלה עד ל-Commit החדש. חזרו על הבדיקות והשמירה באמצעות הפקודות מתוך",
   "In VS Code: once publishing is allowed, click Publish Branch or Push to origin. In the terminal:": "ב-VS Code: לאחר אישור הפרסום, לחצו על \"Publish Branch\" או \"Push\" ל-origin. בטרמינל:",
   "In VS Code: after creating it, check the name": "ב-VS Code: לאחר יצירה, בדקו את השם.",
-  "In VS Code: when the organizer asks, open the latest commit in the history. More precisely In the terminal:": "ב-VS Code: בעת קבלת בקשה מהארגוני, פתחו את ה-קומיט האחרון בהיסטוריה. במדויק, בטרמינל:",
+  "In VS Code: when the organizer asks, open the latest commit in the history. More precisely In the terminal:": "ב-VS Code: כשהמארגן מבקש, פתחו את ה-קומיט האחרון בהיסטוריה. במדויק, בטרמינל:",
   "In VS Code: check the branch name in the status bar and that Source Control is empty. In the terminal:": "ב-VS Code: בדקו את שם היציאה בשדה הסטטוס וב-Source Control. בטרמינל:",
   "In VS Code: check the whitespace in the Source Control file diff.": "ב-VS Code: בדקו את המרחקים בין קבצים ב-Source Control.",
   "In VS Code: check the commit contents in the history. In the terminal:": "ב-VS Code: בדקו את ההרכב של הקומיט בהיסטוריה. בטרמינל:",

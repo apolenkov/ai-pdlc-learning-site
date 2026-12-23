@@ -69,6 +69,6 @@
   "A document on your computer and a shared review in GitLab": "מסמך במחשב ובבדיקה משותפת ב-GitLab.",
   "More: clone your project into the “received” folder, then Pull": "בנוסף: קבצי ה-Clone ו-Pull הוסבו לתיקייה.",
   "Extra: a table, an image, code and a Mermaid diagram": "בנוסף: טבלה, תמונה, קוד ותרשים של Mermaid",
-  "Extra: three boundary options and a rollback with a new Commit": "בנוסף: שלושה אפשרויות לגבול וחזרה באמצעות Commit חדש.",
+  "Extra: three boundary options and a rollback with a new Commit": "בנוסף: שלוש אפשרויות לגבול וחזרה באמצעות Commit חדש.",
   "Branch → MR → review": "ענף ← MR ← סקירה"
 }

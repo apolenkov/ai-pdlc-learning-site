@@ -22,7 +22,7 @@
   "line before running": "– ואז,",
   ", rules, and links: README.md, AGENTS.md, CONTEXT.md, product.yaml, services.lock.yaml.": ", – כללים וקישורים: README.md, AGENTS.md, CONTEXT.md, product.yaml, services.lock.yaml.",
   ", inspect the changes in Git, and open a separate MR. If the CLI asks where to keep the skills, choose": ", בדקו את השינויים ב-Git ופתחו בקשת מיזוג נפרדת (MR). אם ה-CLI שואל היכן לשמור את המיומנויות, בחרו",
-  ", you can make the metarepository itself a Store with": ", ניתן ליצור מאגר־העל באמצעות פקודת \"store\"",
+  ", you can make the metarepository itself a Store with": ", אפשר להפוך את מאגר־העל עצמו ל-Store בעזרת",
   ", merge, or release.": ", מיזוג או פריסה.",
   ", create it from the code repository checkout. The": ", ליצור אותו מהגרסה העובדת של מאגר הקוד: השורה",
   ", each with its own": ", לכל אחד יש את שלהם",

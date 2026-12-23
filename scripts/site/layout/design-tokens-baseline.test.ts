@@ -118,6 +118,21 @@ await test('stylesheets do not use more off-scale radii or spelled-out shadows t
   }
 });
 
+/** The slide deck and its toolbar have a layout of their own. */
+const DECK_SHEETS = /^(?:analytics-deck-.*|site-nav)\.css$/u;
+const BREAKPOINTS = new Set(['480px', '760px', '1024px', '1280px']);
+
+await test('page layouts change only at the four shared widths', () => {
+  const sheets = STYLESHEETS.filter((file) => !DECK_SHEETS.test(file));
+  const other = sheets.flatMap((file) =>
+    [...readFileSync(resolve(PAGES, file), 'utf8').matchAll(/@media([^{]*width[^{]*)\{/gu)]
+      .flatMap(([, query]) => query!.match(/[\d.]+(?:px|r?em)/gu) ?? [])
+      .filter((width) => !BREAKPOINTS.has(width))
+      .map((width) => `${file}: ${width}`),
+  );
+  assert.deepEqual(other, []);
+});
+
 await test('the token file carries the token contract', () => {
   // Colours live in the token file; the scales (radii, spacing) stay next to the frame.
   const tokens = new Map(

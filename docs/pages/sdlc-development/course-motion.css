@@ -32,7 +32,7 @@
 /* Empty note collapses but stays in the tree: a role="status" region removed by display:none may not announce. */
 .card .check__toast:empty, .check__toast:empty { margin: 0; padding: 0; background: none; }
 .check__toast:empty::before { content: none; }
-.check__toast::before { content: "✓"; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--course-green); color: var(--course-white); font-size: 13px; }
+.check__toast::before { content: "✓"; display: grid; place-items: center; width: 20px; height: 20px; border-radius: var(--course-radius-pill); background: var(--course-green); color: var(--course-white); font-size: 13px; }
 /* The success click: squares tick in a wave, the note settles in. One shot, under 600 ms. */
 .is-celebrating .check__toggle[aria-checked="true"] { animation: check-tick .42s cubic-bezier(.3, 1.6, .5, 1) both; }
 .is-celebrating .check li:nth-child(2) .check__toggle { animation-delay: .04s; }

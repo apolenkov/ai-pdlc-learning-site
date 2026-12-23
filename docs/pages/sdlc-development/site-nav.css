@@ -319,17 +319,4 @@ body:not(.is-presentation):has(.deck-topbar) .deck > .slide { padding-top: max(v
   .deck-topbar .site-nav-more { padding-inline: 6px; font-size: 12px; }
   .deck-topbar .site-topbar__identity { gap: 4px; }
 }
-
-/* Keep the narrow map and guide bridge inside their mobile content columns.
-   Their local layouts intentionally use compact multi-column cards; the
-   shared frame owns the final viewport-width constraint. */
-@media (max-width: 767px) {
-  body.route-page .specification-bridge__steps { min-width: 0; }
-  body.route-page .specification-bridge__steps > li > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
-}
-
-@media (max-width: 360px) {
-  /* Long role names must fit the reference card's single grid track. */
-  .reference-role-index a { grid-template-columns: minmax(0, 1fr); }
-}
 }

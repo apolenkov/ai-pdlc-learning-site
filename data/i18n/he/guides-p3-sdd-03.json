@@ -33,7 +33,7 @@
   "There’s no practice here: you’ll write up a change in step 3 “Change with OpenSpec”, after step 1 “Requirements in Git” and step 2 “Review and agree on requirements”.": "אין נוהל מוגדר: עיצוב השינוי מתבצע בשלב 3 \"שינוי ב-OpenSpec\", לאחר שלבים 1 \"דרישות ב-Git\" ו-2 \"בדיקה והסכמה על הדרישות\".",
   "Presentation “Analysis process, SDD and OpenSpec” (7 slides) →": "מצגת \"תהליך אנליטי, SDD ו-OpenSpec\" (7 שקופיות) ←",
   "Full presentation (7 slides)": "המצגת בשלמותה (7 שקפים)",
-  "The problem: product wishes were passed around in chats and documents, with no way to check them. The goal of SDD is a testable Spec first, then code. There is an analysis standard, and the course teaches you to work by it.": "בעיה: בקשות למוצר הועברו דרך צ'אטים ומסמכים, ואין דרך לבדוק אותן. מטרת ה-SDD היא קודם כל לבדוק את המפרט, ואז את הקוד. יש סטנדרט ניתוח, והקורס מלמד איך לעבוד לפי הסטנדרט.",
+  "The problem: product wishes were passed around in chats and documents, with no way to check them. The goal of SDD is a testable Spec first, then code. There is an analysis standard, and the course teaches you to work by it.": "בעיה: בקשות למוצר הועברו דרך צ'אטים ומסמכים, ואין דרך לבדוק אותן. מטרת ה-SDD היא קודם מפרט שאפשר לבדוק, ורק אחר כך קוד. יש סטנדרט ניתוח, והקורס מלמד איך לעבוד לפי הסטנדרט.",
   "Role-based review": "בדיקה לפי תפקידים",
   "Form check": "בדיקת מבנה",
   "Human review": "בדיקה על ידי אדם",

@@ -14,7 +14,7 @@ const NAMED = /:[^;{}]*?(?<![\w-])(?:white|black)(?![\w-])/giu;
 const COMMENT = /\/\*[^]*?\*\//gu;
 const DEFINITION = /^\s*--[\w-]+\s*:/u;
 const RADIUS = /border-radius\s*:\s*([^;}]+)/u;
-const IN_SCALE = /^(?:0|4px|8px|12px|16px|999px|50%|inherit|var\(.*\))$/u;
+const IN_SCALE = /^(?:0|4px|8px|12px|999px|inherit|var\(.*\))$/u;
 
 /** Colours spelled out as a value or as a name; the text comes without comments. */
 const countColors = (css: string): number =>

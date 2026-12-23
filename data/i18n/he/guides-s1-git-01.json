@@ -71,11 +71,11 @@
   "In the section": "בסעיף",
   "The diff must contain only these three changes.": "יש לבצע רק שלושה שינויים אלו.",
   "Your specification.md matches the course step 1 training sample; your personal branch is published, Source Control is empty, and the link is saved in Jira. This is the input to step 2 “Review and agree on requirements”.": "קובץ specification.md שלכם תואם לדוגמה הלימודית של שלב 1. הענף האישי פורסם, Source Control ריק והקישור נשמר ב-Jira. זו נקודת הפתיחה לשלב 2, \"בדיקה והסכמה על הדרישות\".",
-  "Your fork is cloned: the ai-pdlc-learning-stage-1 root is open in VS Code; the current branch is course/your_login/stage-1-error-result.": "הגרסה שלך מותאמת: הקוד `ai-pdlc-learning-stage-1` פתוח ב-VS Code; הענף הנוכחי הוא `course/your_login/stage-1-error-result`.",
+  "Your fork is cloned: the ai-pdlc-learning-stage-1 root is open in VS Code; the current branch is course/your_login/stage-1-error-result.": "הפורק שלכם שוכפל: תיקיית השורש `ai-pdlc-learning-stage-1` פתוחה ב-VS Code; הענף הנוכחי הוא `course/your_login/stage-1-error-result`.",
   "Your copy on the server": "העתק שלכם בשרת",
   "The version is saved and published, Source Control is empty, and one link to the branch is saved in Jira.": "הגרסה נשמרה ופורסמה, Source Control ריק, וקישור אחד לענף נשמר ב-Jira.",
   "Step 1 version": "גרסה של שלב 1",
-  "The error rule and the fifth scenario are visible. Move agreements from Jira into the file before selecting changes.": "ניתן לראות את חוק השגיאה ואת הסצנריו החמישי. העבירו את ההתקיימויות מ-Jira לקובץ לפני בחירת השינויים.",
+  "The error rule and the fifth scenario are visible. Move agreements from Jira into the file before selecting changes.": "כלל השגיאה והתרחיש החמישי נראים. העבירו את ההסכמות מ-Jira לקובץ לפני בחירת השינויים.",
   "Only the changes that will go into the version are visible, including your own Intent.": "ניתן לראות רק את השינויים שיוכנסו לגרסה, כולל התכנון המקורי.",
   "organizer's instructions": "בהוראות המארגן"
 }

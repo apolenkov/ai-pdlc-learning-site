@@ -73,7 +73,7 @@ html[lang='he'] .git-process-map li::after {
   right: auto;
   left: -8px;
 }
-@media (min-width: 761px) {
+@media (width >= 760px) {
   /* The arrow stands in the gap between two cards. */
   html[lang='he'] .git-process-map li::after {
     right: calc(100% + 1px);

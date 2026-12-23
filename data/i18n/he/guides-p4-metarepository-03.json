@@ -57,7 +57,7 @@
   "and contains the proposed change and specifications. Submit code requests separately to each affected repository,": "ומכילה את השינוי המוצע ואת המפרט. בקשות לקוד נשלחות בנפרד לכל מאגר הרלוונטי,",
   "file of each skill opens.": "כל הידע פתוח.",
   "of each code repository, a pointer refers to this Store.": "לכל מאגר קוד – הפניה ל-Store הזה.",
-  "record the problem, boundaries, and task link. Until the file is accepted in main, the Jira task links to it on the change branch. Intent is an additional artifact in this working agreement, not a required file in the standard OpenSpec schema.": "אנחנו מתעד את הבעיה, הגבולות והקישור למשימה. עד שהקובץ לא אושר ב-main, הקישור מהמשימה ב-Jira מוביל אליו בענף השינויים. הכוונה הוא ליצור ארכיטקט נוסף של ההסכם שלנו, שאינו חייב להיות קובץ סטנדרטי של OpenSpec.",
+  "record the problem, boundaries, and task link. Until the file is accepted in main, the Jira task links to it on the change branch. Intent is an additional artifact in this working agreement, not a required file in the standard OpenSpec schema.": "תעדו את הבעיה, הגבולות והקישור למשימה. עד שהקובץ מתקבל ב-main, המשימה ב-Jira מקשרת אליו בענף השינוי. הכוונה היא תוצר נוסף בהסכם העבודה הזה, ולא קובץ חובה בסכמה הסטנדרטית של OpenSpec.",
   "of the metarepository. At its root, read": "מאגר־העל. חשוב לקרוא בעיון",
   "line directs the command to Store.": "תבנה את הצוות ל-Store.",
   "line directs the command to the Store:": "מכוון את הצוות ל-store:",

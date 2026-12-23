@@ -1,6 +1,6 @@
 {
   "in VS Code: link the Intent, the accepted request from step 2 of the course, and the branch": "ב־VS Code: קשרו בין מסמך הכוונה, הבקשה שהתקבלה בשלב 2 והענף",
-  "into your personal target branch. In the training fork, you perform the merge; in a team, the tech lead (Maintainer) does,": "לשנאי המטרה האישי שלך. בשנאי הלימוד, אתם מבצעים את השילוב; בצוות – אחראי הטכני (Maintainer).",
+  "into your personal target branch. In the training fork, you perform the merge; in a team, the tech lead (Maintainer) does,": "לענף היעד האישי שלכם. בפורק הלימודי אתם מבצעים את המיזוג; בצוות זה המוביל הטכני (Maintainer),",
   "in the Explorer and select its deletion via Stage Changes.": "מהמחשב ובחרו בה באמצעות \"Stage Changes\".",
   "to your fork; do not use force push. In the terminal:": "בפורק שלכם; אל תשתמשו בהעברה כפויה. בטרמינל:",
   "is not needed in this exercise; record the reason in": "לא נדרש בשלב זה; רשמו את הסיבה בקובץ",

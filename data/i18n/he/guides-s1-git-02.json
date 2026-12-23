@@ -7,7 +7,7 @@
   "Sign-in, the token and credential storage are set up once following": "הכניסה, הטוקן ושמירת פרטי ההתחברות מתבצעים פעם אחת לפי",
   "Input: Intent and personal issue": "כניסה: הכוונה והמשימה האישית",
   "You can explain what each template section is for and where its requirements come from.": "תוכלו להסביר את מטרת הסעיפים בשבב ואת מקור הדרישות.",
-  "You have seen a good Spec and brought specification.md in line with the training sample: an error rule, five scenarios and no open questions. Your published personal branch is the input to step 2 “Review and agree on requirements”.": "ראיתם מפרט טובה והפעלתם את specification.md כדוגמה: כללי שגיאה, חמישה תרחישים, אין שאלות פתוחות. הווט המקורי שפורסם – שלב 2 \"בדיקה והסכמה על הדרישות\".",
+  "You have seen a good Spec and brought specification.md in line with the training sample: an error rule, five scenarios and no open questions. Your published personal branch is the input to step 2 “Review and agree on requirements”.": "ראיתם מפרט טוב והתאמתם את specification.md לדוגמה הלימודית: כלל שגיאה, חמישה תרחישים ואין שאלות פתוחות. הענף האישי שפרסמתם הוא הקלט לשלב 2 „בדיקה והסכמה על הדרישות”.",
   "Choose one method for each action, either the UI or the terminal; do not repeat Commit after using the UI. Open a terminal in the root of the same copy on the branch": "בחר/י אחת מהאפשרויות עבור כל פעולה: UI או טרמינל, אל תחזור/י ל-Commit אחרי UI. פתח/י את הטרמינל בבסיס העותק המתאים, על הסניף.",
   "Where to fork: on the central repository page, click": "איפה ליצור גירסה: בדף המאגר־העל, לחצו",
   "Where: in Explorer (the file list on the left), click": "איפה: במ Explorer (רשימת הקבצים בצד שמאל), לחצו",
