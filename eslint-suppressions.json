@@ -7013,9 +7013,6 @@
     }
   },
   "video/block-map/film/tools/assemble.ts": {
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 1
-    },
     "simple-import-sort/imports": {
       "count": 1
     }
