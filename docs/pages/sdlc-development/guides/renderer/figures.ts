@@ -23,7 +23,10 @@ const enhancePicker = (figure: HTMLElement, panes: HTMLElement[]): void => {
     return;
   const select = (pick: HTMLElement) => {
     show(panes, pick.dataset.pick!);
-    picks.forEach((item) => item.setAttribute('aria-pressed', String(item === pick)));
+    // A card is drawn twice: in the picture and in its phone view.
+    picks.forEach((item) =>
+      item.setAttribute('aria-pressed', String(item.dataset.pick === pick.dataset.pick)),
+    );
   };
   picks.forEach((pick) => {
     const visibleLabel = visibleText(pick);

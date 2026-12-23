@@ -344,4 +344,80 @@
     display: none;
   }
 }
+
+/* The phone view of a diagram (scripts/guides/figure-flow.ts): the same words as a column of cards. */
+.course-figure .course-figure__flow {
+  display: none;
+  gap: var(--course-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.course-figure__flow > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--course-space-2);
+  margin: 0;
+}
+/* An arrow leads to the next step; the caption of the arrow stands beside it. */
+ol.course-figure__flow > li + li {
+  grid-template-columns: max-content minmax(0, 1fr);
+}
+ol.course-figure__flow > li + li::before {
+  content: '↓';
+  color: var(--course-green);
+  font-weight: 700;
+}
+.course-figure .course-figure__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-column: 1 / -1;
+  gap: var(--course-space-2);
+  width: 100%;
+  padding: var(--course-space-3) var(--course-space-4);
+  border: 1px solid var(--course-line);
+  border-radius: var(--course-radius-sm);
+  background: var(--course-paper-1);
+  color: var(--ink);
+  font-size: var(--course-text-small);
+  font-weight: 400;
+  line-height: 1.4286;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.course-figure button.course-figure__card {
+  border-color: var(--course-line-control-paper);
+}
+.course-figure .course-figure__card--result,
+.course-figure .course-figure__card[aria-pressed='true'] {
+  border-color: var(--course-green);
+  background: var(--course-green-soft);
+}
+.course-figure__card > strong {
+  color: var(--ink);
+  font-size: var(--course-text-body);
+}
+.course-figure__card [data-depth='1'] {
+  margin-inline-start: var(--course-space-4);
+}
+.course-figure__card [data-depth='2'] {
+  margin-inline-start: var(--course-space-6);
+}
+.course-figure__caption {
+  display: grid;
+  gap: var(--course-space-1);
+  color: var(--course-green);
+  font-size: var(--course-text-small);
+  font-weight: 600;
+  line-height: 1.4286;
+  overflow-wrap: anywhere;
+}
+@media (width < 1024px) {
+  .course-figure__viewport:has(+ .course-figure__flow) {
+    display: none;
+  }
+  .course-figure .course-figure__flow {
+    display: grid;
+  }
+}
 }

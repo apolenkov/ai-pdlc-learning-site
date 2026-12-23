@@ -41,9 +41,26 @@ html[lang='he'] .intent-plan-table-scroll tbody td:first-child {
 }
 
 /* A closed fold points into the text: to the left in Hebrew. */
-/* Figures keep their left-to-right layout: each label starts at its own x, and words keep the Hebrew order. */
+/* Each label of a figure starts at its own x, and words keep the Hebrew order. */
 html[lang='he'] svg text {
   direction: ltr;
+  unicode-bidi: plaintext;
+}
+/* A diagram with a phone view is drawn from right to left: the picture is mirrored, each label is turned back. */
+html[lang='he'] .course-figure__viewport:has(+ .course-figure__flow) > svg,
+html[lang='he'] .course-figure__viewport:has(+ .course-figure__flow) > svg text {
+  transform: scaleX(-1);
+}
+html[lang='he'] .course-figure__viewport:has(+ .course-figure__flow) > svg text {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* A line of the phone view that is only a path or a file name keeps its own direction and stays on the right. */
+html[lang='he'] :is(.course-figure__card, .course-figure__caption) {
+  text-align: right;
+}
+html[lang='he'] .course-figure__flow :is(strong, span) {
   unicode-bidi: plaintext;
 }
 

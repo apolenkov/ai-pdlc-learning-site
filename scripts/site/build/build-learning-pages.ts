@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { addFigureFlows } from '../../guides/figure-flow.ts';
 import { addBilingualRoutes } from '../../i18n/bilingual-routes.ts';
 import { importRussianEdition } from '../../i18n/edition/hooks.ts';
 import { addHebrewRoutes } from '../../i18n/hebrew/routes.ts';
@@ -105,8 +106,7 @@ const addRussianNextSteps = async (
   return steps.addNextStepNavigation(entries, ROOT, { locales: ['ru'], localized });
 };
 
-/** Reads the course sources and returns every file of the site; nothing is written, so a missing source fails before any output is touched. */
-export const planLearningSite = async (): Promise<SiteEntry[]> => {
+const planTranslatedSite = async (): Promise<SiteEntry[]> => {
   const russian = await planRussianPages();
   // The team edition has one language and no language folders.
   if (courseNavigationRow() !== 'public') {
@@ -121,6 +121,17 @@ export const planLearningSite = async (): Promise<SiteEntry[]> => {
   assertTranslated(site, { ru: 'ru/', he: 'he/' });
   return site;
 };
+
+/**
+ * Reads the course sources and returns every file of the site; nothing is written, so a missing source fails
+ * before any output is touched. The phone view of a diagram is made last, from its translated labels.
+ */
+export const planLearningSite = async (): Promise<SiteEntry[]> =>
+  (await planTranslatedSite()).map((entry) =>
+    'content' in entry && entry.path.endsWith('.html')
+      ? { ...entry, content: addFigureFlows(entry.content) }
+      : entry,
+  );
 
 /** Build the whole course site into `outputDir`. Sources are only read, never written. */
 export const buildLearningSite = async (outputDir: string): Promise<void> => {

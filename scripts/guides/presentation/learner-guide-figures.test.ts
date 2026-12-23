@@ -246,6 +246,37 @@ await test('figure controls switch owned panels, support role-button keys and st
   await assertAuthoredFigureControls();
 });
 
+await test('a card and its phone view open the same panel and are pressed together', async () => {
+  const figure = new Node();
+  figure.attributes.set('data-figure-pick', '');
+  const picks = ['analyst', 'model', 'analyst', 'model'].map((key, index) => {
+    const pick = index < 2 ? new Node() : new Button();
+    pick.owner = figure;
+    pick.dataset.pick = key;
+    return pick;
+  });
+  const phoneModel = picks.at(-1);
+  assert.ok(phoneModel);
+  const panes = ['analyst', 'model'].map((key) => {
+    const pane = new Node();
+    pane.owner = figure;
+    pane.dataset.pane = key;
+    return pane;
+  });
+  figure.selectors.set('[data-pick]', picks);
+  figure.selectors.set('[data-pane]', panes);
+  await runGuideScript('0', { containers: [figure], classes: { HTMLButtonElement: Button } });
+  phoneModel.fire('click');
+  assert.deepEqual(
+    picks.map((pick) => pick.getAttribute('aria-pressed')),
+    ['false', 'true', 'false', 'true'],
+  );
+  assert.deepEqual(
+    panes.map((pane) => pane.hidden),
+    [true, false],
+  );
+});
+
 await test('standalone guide diagrams render inside keyboard-scrollable viewports', async () => {
   for (const id of ['0', '0a', '1', '2', '3', '4-team']) {
     const html = await renderGuide(id);
