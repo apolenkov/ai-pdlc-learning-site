@@ -131,7 +131,7 @@ await test('English and Hebrew examples and templates keep line counts, record f
       assert.ok(blocks[0]!.includes('1.4.0'));
       assert.doesNotMatch(
         blocks[1]!,
-        /1\.4\.0|7c2e9a4|git tag|git revert|npm run check|npm run dev/u,
+        /1\.4\.0|4f2c9a1|git tag|git revert|npm run check|npm run dev/u,
       );
       assert.ok(blocks[1]!.includes('full SHA from git rev-parse HEAD'));
       assert.ok(blocks[1]!.includes('who prepared the draft'));

@@ -9,6 +9,7 @@ Example subject: the measure “how many calculations for out-of-bound amounts s
 Example question: what did the first post-release check show, and what decision follows from it?
 The template and task cover another measure of the same intent; do not copy the example lines into your file.
 Record basis: the outcome and measure are taken from the stage 01 intent, not from a model answer or code.
+Release: release.md — version 1.4.0, decision: continue the release.
 Outcome from the intent: an amount outside the boundaries 10 000–100 000 000 ₽ — an error and “—” instead of every result.
 Measure: how many calculations for out-of-bound amounts show a payment.
 Where the number comes from: the anonymized event log of the learning service, the “calculation” event.
@@ -18,6 +19,7 @@ When we look: 14 days after release, 01.07.2027 (learning date, fictional).
 Who looks: the product owner of “Credit calculator”.
 What we saw: 3 of 40 calculations with an out-of-bound amount showed a payment (learning numbers, fictional), all three in the first hour after release.
 Another explanation: some clients still had the old page in cache; check: compare the build version in the log event and open the page with a cleared cache.
+Check result: all three came from the previous build, so the return condition in release.md is not met.
 Record draft: AI from your facts and the template.
 Decision made by: the product owner of “Credit calculator”.
 Decision: improve.

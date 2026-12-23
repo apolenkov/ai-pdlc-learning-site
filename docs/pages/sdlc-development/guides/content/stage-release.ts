@@ -9,14 +9,14 @@ Example subject: the limit-credit-amount release passed the post-release check w
 Example question: which fields prove the release passed, and that the way back was tested before release?
 Decision basis: the accepted requirement, not a model answer or code.
 Version: 1.4.0 as SemVer (MAJOR.MINOR.PATCH).
-Commit: 7c2e9a4b1d3f5e6a8c0b2d4f6a8c0e1b3d5f7a9c.
+Commit: 4f2c9a1b0e5d4c3a2f1e0d9c8b7a6f5e4d3c2b1a.
 Environment: learning — local service run after npm run dev.
-Before release: [verification.md](verification.md) — amount boundaries, invalid input, and clearing results passed at this commit.
+Before release: [verification.md](verification.md) — amount boundaries, invalid input, and clearing results passed at this commit; the bank system failure stays an open question.
 After release: in the learning environment 10 000 and 100 000 000 ₽ are calculated, 9 999 and 100 000 001 ₽ give an error and “—”, clearing results works; no deviations.
 Record draft: AI from the product owner’s facts and the template.
 Decision made by: the product owner of “Credit calculator”.
 Return condition: if after release at least one scenario from verification.md fails — invalid input calculates instead of an error and “—”, or a result is lost.
-Way back tested before release: git tag -a v1.4.0 -m "limit-credit-amount 1.4.0"; in a temporary copy git revert --no-edit 7c2e9a4b1d3f5e6a8c0b2d4f6a8c0e1b3d5f7a9c; npm run check and npm run dev returned the previous behavior.
+Way back tested before release: git tag -a v1.4.0 -m "limit-credit-amount 1.4.0"; in a temporary copy git revert --no-edit 4f2c9a1b0e5d4c3a2f1e0d9c8b7a6f5e4d3c2b1a; npm run check and npm run dev returned the previous behavior.
 Decision: continue the release.`;
 
 const releaseTemplate = `# Release: limit-credit-amount

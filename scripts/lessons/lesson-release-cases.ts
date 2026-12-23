@@ -67,7 +67,7 @@ const exampleCases = (): SabotageCase[] => [
   [
     'example full commit SHA',
     (guide) => {
-      replaceExample(guide, exampleCommit, '7c2e9a4');
+      replaceExample(guide, exampleCommit, '4f2c9a1');
     },
   ],
   [

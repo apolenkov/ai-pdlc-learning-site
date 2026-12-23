@@ -6,6 +6,7 @@ const verificationExample = `# Verification: limit-credit-amount
 Checked part: amount boundaries for the loan.
 Example question: which checks prove the amount boundaries of 10 000 and 100 000 000 ₽ inclusive?
 Requirement: openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md.
+Design: design.md, ADR-001 — the page checks the amount itself using the limits from the service.
 The revision and the run are educational and invented; the SHA is full, 40 characters.
 Revision: 4f2c9a1b0e5d4c3a2f1e0d9c8b7a6f5e4d3c2b1a.
 
