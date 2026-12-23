@@ -16,5 +16,5 @@
 
 ## Impact
 
-- Спецификации: добавлена `reader-progress`; изменены `course-layout` и `course-header`. `intent-structure` и `learner-tool-route` не затронуты.
+- Спецификации: добавлены `reader-progress` и `reader-progress-ui`; изменены `course-layout` и `course-header`. `intent-structure` и `learner-tool-route` не затронуты.
 - Код: `docs/pages/sdlc-development/route-strip`, `docs/pages/sdlc-development/guides/renderer`, `docs/pages/sdlc-development/guides/content`, `scripts/site/navigation`, `scripts/guides`, `scripts/lessons`, словари трёх языков.
