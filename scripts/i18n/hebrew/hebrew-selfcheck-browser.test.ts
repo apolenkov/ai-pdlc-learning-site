@@ -20,24 +20,33 @@ await test('the self-check, the last card and the reset question speak Hebrew in
   assert.doesNotMatch(lead, /[a-z]{2}/iu);
 
   await page.goto(`${origin}/he/guides/index.html`, { waitUntil: 'load' });
-  const questions: string[] = [];
-  page.once('dialog', (dialog) => {
-    questions.push(dialog.message());
-    dialog.accept().catch(assert.ifError);
+  let dialogs = 0;
+  page.on('dialog', (dialog) => {
+    dialogs += 1;
+    void dialog.dismiss().catch(() => undefined);
   });
   await page.waitForFunction(
-    () => document.querySelector<HTMLElement>('[data-route-reset]')?.hidden === false,
+    () => document.querySelector<HTMLElement>('#pp-actions')?.hidden === false,
     { timeout: 5000 },
   );
-  // The click waits for the answer to the dialog, so it runs after this call returns.
-  await page.$eval('button[data-route-reset]', (button) => {
-    setTimeout(() => {
-      button.click();
-    });
-  });
+  assert.equal(
+    await page.$eval('#progress-panel h2', (heading) => heading.textContent.trim()),
+    'ההתקדמות שלכם',
+  );
+  await page.click('#pp-clear');
   await page.waitForFunction(
-    () => document.querySelector<HTMLElement>('[data-route-reset]')?.hidden,
+    () => document.querySelector<HTMLElement>('#pp-confirm')?.hidden === false,
     { timeout: 5000 },
   );
-  assert.deepEqual(questions, ['לאפס את כל ההתקדמות בבדיקה העצמית בדפדפן הזה?']);
+  assert.equal(
+    await page.$eval('#pp-confirm', (button) => button.textContent.trim()),
+    'למחוק את כל הסימונים',
+  );
+  await page.click('#pp-confirm');
+  await page.waitForFunction(
+    () => document.querySelector('#pp-message')?.textContent.includes('הסימונים נמחקו'),
+    { timeout: 5000 },
+  );
+  assert.equal(dialogs, 0, 'the confirmation stands in the panel, not in a browser dialog');
+  assert.match(await page.$eval('#pp-steps', (node) => node.textContent), /^הושלמו 0 מתוך 10/u);
 });
