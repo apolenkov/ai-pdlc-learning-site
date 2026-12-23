@@ -56,7 +56,7 @@
   "a browser for reading; to submit intent.md for review, you will need": "браузер для чтения; для отправки intent.md на проверку понадобятся",
   "Git, SSO, and permission to push branches to GitLab": "Git, SSO и право отправлять ветки в GitLab",
   "on your computer.": "на компьютере.",
-  "you only need a browser. You'll need Node.js and the OpenSpec CLI in step 3 “A change in OpenSpec” —": "нужен только браузер. Node.js и OpenSpec CLI понадобятся в шаге 3 «Изменение в OpenSpec» —",
+  "you only need a browser. You'll need Node.js and the OpenSpec CLI in step 3 “Change with OpenSpec” —": "нужен только браузер. Node.js и OpenSpec CLI понадобятся в шаге 3 «Изменение в OpenSpec» —",
   ": on Windows and in VDI, installation requires a request approved by information security and IT.": ": на Windows и в VDI установка идёт по заявке с согласованием служб информационной безопасности и ИТ.",
   "(the model skill is already in the issued baseline; OpenCode is an option only for a personal computer) and check that": "(навык модели уже есть в выданной базе; OpenCode — вариант только для личного компьютера) и проверьте, что",
   "is installed, the step 5 “Product context” baseline has been issued by the organizer, and": "установлен, а база шага 5 «Контекст продукта» выдана организатором, и",
