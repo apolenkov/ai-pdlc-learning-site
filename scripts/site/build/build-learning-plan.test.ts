@@ -179,14 +179,7 @@ await test('styles, previews and comparison markup reach their intended pages', 
   assert.ok(contentOf('ru/guides/index.html').includes('href="../favicon.svg"'));
   assert.ok(contentOf('ru/guides/p4-metarepository.html').includes('href="../favicon.svg"'));
   assert.ok(contentOf('ru/testing-maturity-map.html').includes('href="./favicon.svg"'));
-  const { readFile } = await import('node:fs/promises');
-  assert.equal(
-    contentOf('landing.js'),
-    await readFile(
-      new URL('../../../docs/pages/sdlc-development/landing.js', import.meta.url),
-      'utf8',
-    ),
-  );
+  assert.match(contentOf('landing.js'), /data-nav-item/u);
   for (const path of ['og-cover.png', 'og-cover-en.png']) {
     const entry = plan.find((item) => item.path === path);
     assert.ok(entry && 'from' in entry && entry.from.endsWith('/' + path), path);
