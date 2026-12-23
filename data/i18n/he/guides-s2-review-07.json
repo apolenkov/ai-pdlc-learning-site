@@ -9,6 +9,6 @@
   "Read the supplied specification.md in the accepted branch and the working service instructions. Check the full cumulative contract, not only the latest requirement. Show the folder, branch, differences from current behavior, and implementation and verification plan. Do not change code yet. Wait for separate authorization to implement.": "קרא את specification.md שהועברה בענף שהתקבל ואת הוראות סביבת העבודה. בדוק את כל החוזה המצטבר, ולא רק את הדרישה האחרונה. הצג את התיקייה, הענף, ההבדלים מההתנהגות הקיימת, ואת תוכנית המימוש והבדיקות. אל תשנה קוד עדיין. המתן לאישור נפרד למימוש.",
   "Commit": "Commit",
   "Review": "Review",
-  "Commit ⟵ a separate line of changes.": "קומית",
+  "Commit ⟵ a separate line of changes.": "קומיט",
   "Review ⟵ reviewed draft": "ביקורת"
 }

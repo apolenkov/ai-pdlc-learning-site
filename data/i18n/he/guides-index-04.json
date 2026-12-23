@@ -5,13 +5,13 @@
   "3 · Acceptance": "3 · קבלה",
   "Commit → Push to the same branch": "Commit → Push לאותו ענף",
   "Keep branch? Uncheck Delete source branch": "הסירו סימון מ-Delete source branch אם הענף נדרש",
-  "Merge: learner in a fork, tech lead in a team": "Merge: בעותק הלימוד התלמיד, בצוות המוביל הטכני",
+  "Merge: learner in a fork, tech lead in a team": "Merge: לומד בפורק, המוביל הטכני בצוות",
   "Re-request review and @ the owner": "Re-request review ו-@ לבעל המוצר",
   "source → step target branch": "source ← ענף היעד של השלב",
   "The author does not approve their own request": "המחבר אינו מאשר את בקשתו",
   "Analyst and tech lead — comments": "אנליסט ומוביל טכני — הערות",
-  "The architect writes design.md; code and archive belong to development": "האדריכל כותב design.md; קוד וארכיון — פיתוח",
-  "Architect — on triggers or a dispute": "אדריכל — לפי סימנים או מחלוקת",
+  "The architect writes design.md; code and archive belong to development": "הארכיטקט כותב design.md; קוד וארכיון — פיתוח",
+  "Architect — on triggers or a dispute": "ארכיטקט — לפי טריגרים או מחלוקת",
   "In the same folder, prepare the OpenSpec change: carry over all eight step 2 scenarios into the active change and add the term in years. Requirements describe future behavior; implementation tasks stay open. Node.js and OpenSpec CLI are required.": "באותה תיקייה הכינו את השינוי ב-OpenSpec: העבירו את כל שמונת התרחישים משלב 2 לשינוי הפעיל והוסיפו את התקופה בשנים. הדרישות מתארות התנהגות עתידית; משימות המימוש נשארות פתוחות. נדרשים Node.js ו-OpenSpec CLI.",
   "Product owner — Approve": "בעל המוצר — Approve",
   "Boundaries and roles": "גבולות ותפקידים",
@@ -32,6 +32,6 @@
   "Stage 02: step 1 “Requirements in Git” →": "שלב 02: שלב 1 «דרישות ב-Git» ←",
   "not the shared main (in step 6a — the fork's main)": "לא main המשותף (בשלב 6א — main של העותק)",
   "the step names its branches": "השלב מציין את הענפים שלו",
-  "Course map": "מפת המסלול",
-  "What you will learn": "מה תקבלו"
+  "Course map": "מפת הקורס",
+  "What you will learn": "מה תלמדו"
 }

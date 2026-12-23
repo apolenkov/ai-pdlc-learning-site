@@ -1,6 +1,6 @@
 {
-  "The empty repository, environment, intent 0, and the accepted first change make up the analysis stage. After it, code, acceptance, and archiving happen in the development stage. OpenSpec creates the main spec after archiving.": "מאגר ריק, סביבה, תכנון 0 ושינוי הראשון שהתקבל – שלב ניתוח. לאחר מכן, בשלב הפיתוח, מתבצעים קוד, בדיקה וארכיון. OpenSpec יוצר את המפרט העיקרי לאחר הארכיון.",
-  "A new project's path to the main spec, scrollable in a narrow window": "המסלול של פרויקט חדש לספציפיקציה הראשונית, עם גלילה בחלון צר",
+  "The empty repository, environment, intent 0, and the accepted first change make up the analysis stage. After it, code, acceptance, and archiving happen in the development stage. OpenSpec creates the main spec after archiving.": "מאגר ריק, סביבה, תכנון 0 ושינוי הראשון שהתקבל – שלב ניתוח. לאחר מכן, בשלב הפיתוח, מתבצעים קוד, בדיקה וארכיון. OpenSpec יוצר את המפרט הראשי לאחר הארכיון.",
+  "A new project's path to the main spec, scrollable in a narrow window": "המסלול של פרויקט חדש למפרט הראשונית, עם גלילה בחלון צר",
   "The developer implements the accepted change and archives it after code acceptance in the development stage.": "המפתח מיישם את השינוי שהתקבל ומאחסן אותו לאחר אישור הקוד בשלב הפיתוח.",
   "Your copy is open in VS Code, with the new project's personal branch checked out.": "הענף הפרטי שלך פועל בסביבת עבודה של VS Code, נבחר הענף הפרטי של הפרויקט החדש.",
   "Copy: Product owner's intent · intent-0-monthly-payment.md": "העתקה: תכנון של בעל המוצר · intent-0-monthly-payment.md",
@@ -10,7 +10,7 @@
   "Copy: Personal branch · VS Code terminal": "העתקה: ענף פרטי – סביבת עבודה של VS Code",
   "Next intents: 1 — clearing the result on error, 2 — amount limit; these are new changes on top of the main spec. Open": "הרעיונות הבאים: 1 – ניקוי תוצאה במקרה של שגיאה, 2 – מגבלת סכום; אלו שינויים חדשים מעל המפרט הראשי. פתחו",
   "Create a personal branch via VS Code: click the current branch name in the status bar →": ". צרו ענף אישי באמצעות VS Code: לחצו על שם הענף הנוכחי בשורת הסטטוס ←",
-  "Write the first intent and requirements.": "לגבש את הרעיון והדרישות הראשוניות.",
+  "Write the first intent and requirements.": "לגבש את הכוונה והדרישות הראשוניות.",
   "The tech lead approves AGENTS.md — the model's working rules — and checks that the requirements are feasible.": "המוביל הטכני מאשר את ה-AGENTS.md – כללי הפעולה של המודל – ובודק את היתכנות הדרישות.",
   "The flag": "דגל",
   "Step 6a · Starting requirements for a new product · AI PDLC Learning": "צעד 6א · כתיבת דרישות ראשונות למוצר חדש · AI PDLC Learning",
@@ -32,12 +32,12 @@
   "initial values 3,000,000 ₽, 16%, 240 months; the payment is in whole rubles. 120,000 ₽ / 0% / 12 months → 10,000 ₽; 10,001 ₽ / 0% / 2 months → 5,001 ₽. There are no amount or term limits yet; nothing is stored. These are the product owner's answers, not observations: the product does not exist yet. Record the answers in": "ערכי הפתיחה 3 000 000 ₽, 16%, 240 חודשים; התשלום ברובלים שלמים. 120 000 ₽ / 0% / 12 חודשים ← 10 000 ₽; 10 001 ₽ / 0% / 2 חודשים ← 5 001 ₽. אין עדיין מגבלות על סכום או תקופה; הנתונים אינם נשמרים. אלה תשובות של בעל המוצר, לא תצפיות: המוצר עדיין אינו קיים. רשמו את התשובות ב",
   "is not needed: there is no integration with an external system and no other triggers or dispute, so no architect is required. In course step 5, there is such a trigger — the bank's system.": "לא נדרש: אין קשר למערכת חיצונית, אין סימנים נוספים או סכסוך – לא נדרש ארכיטקט. בשלב 5 של הקורס, יש סימן כזה – מערכת הבנק.",
   "new requirements of the first change.": "דרישות חדשות לשינוי הראשון.",
-  "meta-repository environment:": "סביבת המאגר המרכזי:",
+  "meta-repository environment:": "סביבת המאגר־העל:",
   "transfer of the accepted change into the main spec using OpenSpec after implementation.": "העברת השינוי שאושר לתוך המפרט הראשי באמצעות OpenSpec לאחר היישום.",
   "product owner writes": "בעל המוצר כותב",
-  "using the block below. The analyst helps clarify the meaning of the five answers and keeps them in this file.": "ראו את החלק שמתחת. המנתח מסייע להבהיר את משמעות של חמש התשובות, תוך שמירתן בקובץ זה.",
-  "product behavior with its own spec.": "התנהגות המוצר עם ספציקציה נפרדת.",
-  "get an empty repository from the organizer, prepare": "קבלו מהמנהל מאגר ריק, הכינו",
+  "using the block below. The analyst helps clarify the meaning of the five answers and keeps them in this file.": "ראו את החלק שמתחת. האנליסט מסייע להבהיר את משמעות של חמש התשובות, תוך שמירתן בקובץ זה.",
+  "product behavior with its own spec.": "התנהגות המוצר עם מפרט נפרדת.",
+  "get an empty repository from the organizer, prepare": "קבלו מהמארגן מאגר ריק, הכינו",
   "after the course": "לאחר הקורס",
   "rules for the model": "כללים עבור המודל",
   "accepted requirements transferred using OpenSpec after implementation and archiving.": "הדרישות שהתקבלו, שהועברו באמצעות OpenSpec לאחר היישום והארכיב.",
@@ -56,5 +56,5 @@
   "what is needed and why, using the template: a header (initiator, decision owner, status, source) and five parts — Problem, Outcome, Boundaries, Success Measures, and Open Questions.": "מה צריך ומה המטרה, לפי התבנית: כותרת (יוזם, האחראי להחלטה, מצב, מקור) וחמש חלקים - בעיה, תוצאה, גבולות, סימנים להצלחה, שאלות פתוחות.",
   "intent template": "תבנית לתכנון",
   "the “Write the Intent” step of the “Why We Are Changing the Process” preparation": "השלב \"בניית תוכנית\" ו\"מה הסיבה לשינוי התהליך\"",
-  "step 5 “Product context”, section “Create a Fork of the Meta-Repository and Clone It via VS Code”": ". שלב 5 «הקשר של המוצר», סעיף «צרו ענף של מאגר מרכזי והעתידו באמצעות VS Code»"
+  "step 5 “Product context”, section “Create a Fork of the Meta-Repository and Clone It via VS Code”": ". שלב 5 «הקשר המוצר», סעיף «צרו ענף של מאגר־העל והעתידו באמצעות VS Code»"
 }

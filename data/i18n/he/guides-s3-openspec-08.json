@@ -59,7 +59,7 @@
   "Training example: course step 3 request fields in a fork.": "דוגמה לימודית: שדות בקשת הצעד 3 בגרסה המותאמת.",
   "The learner selects only the planning documents, reads their diff and saves the version with a message.": "התלמיד בוחר רק מסמכי תכנון, קורא את ההבדלים ושומר את הגרסה עם הסבר.",
   "The learner updates the rules and README, runs init and checks the created files without changing the application.": "התלמיד מעדכן את הכללים ו-README, מבצע את init ובודק את הקבצים שנוצרו מבלי לשנות את היישום.",
-  "The learner hands off the accepted planning version with its provenance, the set of main specs and all active changes; the organizer prepares the step 5 baseline.": "התלמיד מעביר את הגרסה שהתקבלה, כולל מקור, את המפרטים העיקריים ואת כל השינויים החלים; המנהל מכין את השלב ה-5.",
+  "The learner hands off the accepted planning version with its provenance, the set of main specs and all active changes; the organizer prepares the step 5 baseline.": "התלמיד מעביר את הגרסה שהתקבלה, כולל מקור, את המפרטים העיקריים ואת כל השינויים החלים; המארגן מכין את השלב ה-5.",
   "The learner checks the accepted step 2 branch and that the list of changes is clean, then creates a personal step 3 branch in the same working copy.": "הסטודנט בודק את הענף שהתקבל, 2, ובודק את טוהר רשימת השינויים, ולאחר מכן יוצר ענף חדש עבור השלב 3 באותה עותק עבודה.",
   "spec.md excerpt · term in months and years": "קטע מתוך spec.md · תקופה בחודשים ובשנים",
   "spec.md excerpt in VS Code with amount and rate checks. The full screenshot also shows the add-reset-and-years-term change tree and the tasks.md task list open alongside.": "קטע מתוך קובץ spec.md ב-VS Code עם בדיקות סכום וריבית. בתמונה המלאה, לצד הקובץ, פתוחים גם העץ \"add-reset-and-years-term\" והרשימה \"tasks.md\".",
