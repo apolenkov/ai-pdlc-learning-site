@@ -50,7 +50,7 @@ const NAME_EXCEPTIONS: readonly Exception[] = [
     ],
   },
   {
-    reason: 'Sources of a film that is being updated.',
+    reason: 'Sources of the course map film keep the old internal name.',
     files: [
       'video/_shared/terms/block-map.json',
       'video/block-map/block-map.en.vtt',
@@ -62,7 +62,6 @@ const NAME_EXCEPTIONS: readonly Exception[] = [
       'video/block-map/course-film/ru-audio.en.vtt',
       'video/block-map/course-film/ru-audio.he.vtt',
       'video/block-map/course-film/ru-audio.ru.vtt',
-      'video/block-map/film/compositions/scene-0m.html',
       'video/block-map/film/index.html',
       'video/block-map/pilot-en/scenes.json',
       'video/block-map/storyboard.md',

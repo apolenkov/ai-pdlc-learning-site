@@ -17,7 +17,7 @@
   "4 · Product team": "4 · צוות המוצר",
   "5 “Product context”": "5 \"הקשר המוצר\"",
   "5 · Product context": "5 · הקשר המוצר",
-  "7 steps plus preparation, covering foundations, practice, and development. Each row links to a guide and shows what you will learn, prerequisites, intended audience, and video length.": "7 שלבים והכנה: יסודות, תרגול ופיתוח. כל שורה היא מדריך: מה תקבלו, מה צריך לעשות קודם, למי זה מיועד ואורך הסרטון.",
+  "The map has four parts: preparation, course steps, development, testing and release. Each row is one guide: what you will get, what to take first, who it is for, and how long the video is.": "במפה ארבעה חלקים: הכנה, שלבי הקורס, פיתוח, בדיקות ושחרור. כל שורה היא מדריך: מה תקבלו, מה צריך לעשות קודם, למי זה מיועד ואורך הסרטון.",
   ": describe why it is needed, what to check, and how to implement it (the": ": תארו למה זה נחוץ, מה בודקים ואיך מיישמים (ה-",
   "; the analyst checks it against the accepted change.": "; האנליסט בודק אותו מול השינוי שהתקבל.",
   "; use a separate archive MR (merge request).": "; השתמשו ב-MR ארכיון נפרד.",
