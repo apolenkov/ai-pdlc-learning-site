@@ -63,6 +63,10 @@ html[lang='he'] :is(.course-figure__card, .course-figure__caption) {
 html[lang='he'] .course-figure__flow :is(strong, span) {
   unicode-bidi: plaintext;
 }
+/* The build marks a line with Hebrew: made of parts, it has no letters of its own to take the direction from. */
+html[lang='he'] .course-figure__flow [dir='rtl'] {
+  unicode-bidi: isolate;
+}
 
 /* Navigation chrome mirrors with the right-to-left reading direction. */
 html[lang='he'] .site-crumbs li + li::before {

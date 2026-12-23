@@ -79,7 +79,7 @@
   "a version control system for files: it shows what changed and why.": "מערכת לניהול גרסאות של קבצים: היא מראה מה השתנה ולמה.",
   "with the line": "עם שורה",
   "create a separate folder": "צרו תיקייה נפרדת",
-  "reports an error, make the commit “Add empty-result boundary” from step 4.": "מחזירה שגיאה, בצעו את הקומיט \"הוספת גבול לתוצאה ריקה\" משלב 4.",
+  "reports an error, make the commit “Add empty-result boundary” from step 4.": "מחזירה שגיאה, בצעו את הקומיט \"Add empty-result boundary\" משלב 4.",
   "the Git and VS Code reference": "מדריך ל-Git ו-VS Code",
   "a comparison of two versions of the text.": "השוואה בין שתי גרסאות של הטקסט.",
   "VS Code terminal in the project folder": "טרמינל VS Code בתיקיית הפרויקט",

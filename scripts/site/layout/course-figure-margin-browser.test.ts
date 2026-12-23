@@ -263,3 +263,69 @@ await test('the skip link of the presentation stands above the menu', async (t) 
       assert.ok(onTop, `${language} ${width}px`);
     }
 });
+
+/** Pairs of neighbouring parts on one line of the phone view: how many there are and which go from left to right. */
+const partOrder = (page: Page): Promise<{ pairs: number; reversed: string[] }> =>
+  page.$$eval('.course-figure__flow [dir="rtl"]', (lines) => {
+    const boxOf = (part: Element): DOMRect => {
+      const range = document.createRange();
+      range.selectNodeContents(part);
+      return range.getBoundingClientRect();
+    };
+    const middle = ({ top, bottom }: DOMRect): number => (top + bottom) / 2;
+    const pairs = lines.flatMap((line) => {
+      const parts = [...line.children].filter((part) => part.matches('span, code'));
+      return parts.flatMap((part, index) => {
+        const next = parts[index + 1];
+        return next ? [{ text: line.textContent, first: boxOf(part), second: boxOf(next) }] : [];
+      });
+    });
+    const onOneLine = pairs.filter(
+      ({ first, second }) => first.width > 0 && Math.abs(middle(first) - middle(second)) < 6,
+    );
+    return {
+      pairs: onOneLine.length,
+      reversed: onOneLine
+        .filter(({ first, second }) => second.right > first.left + 1)
+        .map(({ text }) => text),
+    };
+  });
+
+await test('the parts of a Hebrew line on a phone follow each other from right to left', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'course-figure-hebrew-');
+  await page.setViewport({ width: 360, height: 900 });
+  for (const lesson of ['t1-testing', 'p1-zachem', 's3-openspec', 's4-product']) {
+    await page.goto(`${origin}/he/guides/${lesson}.html`, { waitUntil: 'load' });
+    await page.$$eval('main details', (folds) => {
+      for (const fold of folds) fold.setAttribute('open', '');
+    });
+    const { pairs, reversed } = await partOrder(page);
+    assert.ok(pairs > 0, `${lesson}: lines of several parts are found`);
+    assert.deepEqual(reversed, [], lesson);
+  }
+});
+
+await test('the folder “.git/” in a Hebrew line has its dot on the left', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'course-figure-path-');
+  await page.setViewport({ width: 360, height: 900 });
+  await page.goto(`${origin}/he/guides/p2-git.html`, { waitUntil: 'load' });
+  const lefts = await page.$eval('#course0a-hist1-t-flow', (flow) => {
+    const texts = document.createTreeWalker(flow, NodeFilter.SHOW_TEXT);
+    let node = texts.nextNode();
+    while (node && !node.textContent?.includes('.git/')) node = texts.nextNode();
+    if (!node) return [];
+    const label = node;
+    const start = label.textContent?.indexOf('.git/') ?? 0;
+    return Array.from({ length: '.git/'.length }, (_sign, index) => {
+      const range = document.createRange();
+      range.setStart(label, start + index);
+      range.setEnd(label, start + index + 1);
+      return range.getBoundingClientRect().left;
+    });
+  });
+  assert.equal(lefts.length, '.git/'.length, 'the folder is found');
+  assert.ok(
+    lefts.every((left, index) => index === 0 || left > (lefts[index - 1] ?? left)),
+    `from left to right: ${lefts.join(', ')}`,
+  );
+});

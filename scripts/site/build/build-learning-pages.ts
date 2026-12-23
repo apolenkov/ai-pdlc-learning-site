@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { addFigureFlows } from '../../guides/figure-flow.ts';
 import { addBilingualRoutes } from '../../i18n/bilingual-routes.ts';
 import { importRussianEdition } from '../../i18n/edition/hooks.ts';
+import { isolateFigurePaths } from '../../i18n/hebrew/figure-paths.ts';
 import { addHebrewRoutes } from '../../i18n/hebrew/routes.ts';
 import { assertTranslated } from '../../i18n/untranslated-text.ts';
 import { courseNavigationRow } from '../navigation/site-navigation-contract.ts';
@@ -124,6 +125,9 @@ const planTranslatedSite = async (): Promise<SiteEntry[]> => {
   return [...site, ...(await notFoundEntries(ROOT))];
 };
 
+const withFigures = (path: string, html: string): string =>
+  addFigureFlows(path.startsWith('he/') ? isolateFigurePaths(html) : html);
+
 /**
  * Reads the course sources and returns every file of the site; nothing is written, so a missing source fails
  * before any output is touched. The phone view of a diagram is made last, from its translated labels.
@@ -131,7 +135,7 @@ const planTranslatedSite = async (): Promise<SiteEntry[]> => {
 export const planLearningSite = async (): Promise<SiteEntry[]> =>
   (await planTranslatedSite()).map((entry) =>
     'content' in entry && entry.path.endsWith('.html')
-      ? { ...entry, content: addFigureFlows(entry.content) }
+      ? { ...entry, content: withFigures(entry.path, entry.content) }
       : entry,
   );
 

@@ -14,7 +14,8 @@ import {
  * - a `<g>` with a `<rect>` and `<text>` is one card, together with everything inside it;
  * - `<text>` outside a card, such as the caption of an arrow, stands before the next card;
  * - `<text data-continues>` goes on with the line before it, as does a text at the same height;
- * - `<text data-returns="id">` is the caption of the last arrow, which leads back to the card with this id.
+ * - `<text data-returns="id">` is the caption of an arrow that leads to a card drawn earlier, the one with this
+ *   id: the name of that card stands again after the caption.
  */
 type SvgElement = Readonly<{ tag: string; children: (SvgElement | string)[] }>;
 type Line = Readonly<{ html: string; name: boolean; file: boolean; x: number; y: number }>;
@@ -22,6 +23,9 @@ type Item = Readonly<{ captions: readonly SvgElement[]; card: string }>;
 
 const RESULT_FILL = '#e3f0ea';
 const TITLE_CLASS = 'course-figure__title';
+const HEBREW = /\p{Script=Hebrew}/u;
+/** The end of a part of a path or of a long name: `openspec/|changes/`, `BASE_|BRANCH`; a number such as 8/8 has none. */
+const NAME_PART = /(?<=[\w;…-][/_])(?=[A-Za-z&…])/gu;
 
 const attribute = (tag: string, name: string): string | undefined =>
   new RegExp(`\\s${name}="([^"]*)"`, 'u').exec(tag)?.[1];
@@ -55,10 +59,13 @@ const descendants = (node: SvgElement, name: string): SvgElement[] =>
 /** Texts of a label; each keeps its own element, as the translation of a page goes text by text. */
 const words = (node: SvgElement): string[] =>
   node.children.flatMap((child) =>
-    isElement(child) ? words(child) : [child.trim()].filter(Boolean),
+    isElement(child) ? words(child) : [child.trim().replace(NAME_PART, '<wbr>')].filter(Boolean),
   );
+/** A line with Hebrew goes from right to left, also when it is made of parts or starts with a file name. */
+const wrap = (tag: 'span' | 'strong', body: string, depth = 0): string =>
+  `<${tag}${depth > 0 ? ` data-depth="${depth}"` : ''}${HEBREW.test(body) ? ' dir="rtl"' : ''}>${body}</${tag}>`;
 const spans = (texts: readonly string[]): string =>
-  texts.length === 1 ? texts.join('') : texts.map((text) => `<span>${text}</span>`).join(' ');
+  texts.length === 1 ? texts.join('') : texts.map((text) => wrap('span', text)).join(' ');
 
 const lineOf = (text: SvgElement): Line => {
   if (attribute(text.tag, 'transform') !== undefined)
@@ -74,13 +81,15 @@ const lineOf = (text: SvgElement): Line => {
   };
 };
 
+const continuesLine = ({ tag }: SvgElement): boolean => /\sdata-continues\b/u.test(tag);
+
 /** Lines of a card; a line may have several parts: a file and the note beside it, a wrapped sentence. */
 const rowsOf = (texts: readonly SvgElement[]): Line[][] => {
   const rows: Line[][] = [];
   for (const text of texts) {
     const line = lineOf(text);
     const last = rows.at(-1);
-    if (last && (/\sdata-continues\b/u.test(text.tag) || last[0]?.y === line.y)) last.push(line);
+    if (last && (continuesLine(text) || last[0]?.y === line.y)) last.push(line);
     else rows.push([line]);
   }
   return rows;
@@ -92,11 +101,10 @@ const rowMarkup = (row: readonly Line[], fileColumns: readonly number[]): string
   const body =
     row.length === 1
       ? first.html
-      : row.map(({ html, file }) => (file ? html : `<span>${html}</span>`)).join(' ');
-  if (first.name) return `<strong>${body}</strong>`;
+      : row.map(({ html, file }) => (file ? html : wrap('span', html))).join(' ');
+  if (first.name) return wrap('strong', body);
   // A file inside a folder is drawn further from the edge.
-  const depth = first.file ? fileColumns.indexOf(first.x) : 0;
-  return `<span${depth > 0 ? ` data-depth="${depth}"` : ''}>${body}</span>`;
+  return wrap('span', body, first.file ? fileColumns.indexOf(first.x) : 0);
 };
 
 const rowsMarkup = (texts: readonly SvgElement[]): string => {
@@ -124,9 +132,12 @@ const isCard = (node: SvgElement): boolean =>
   descendants(node, 'rect').length > 0 &&
   descendants(node, 'text').length > 0;
 
-/** The card an arrow goes back to is far above in the list, so its name stands again after the last caption. */
+const returnId = (captions: readonly SvgElement[]): string | undefined =>
+  captions.map(({ tag }) => attribute(tag, 'data-returns')).find(Boolean);
+
+/** The card an arrow goes back to is far above in the list, so its name stands again after the caption. */
 const returnMarkup = (root: SvgElement, captions: readonly SvgElement[]): string => {
-  const id = captions.map(({ tag }) => attribute(tag, 'data-returns')).find(Boolean);
+  const id = returnId(captions);
   if (id === undefined) return '';
   const target = descendants(root, 'g').find(({ tag }) => attribute(tag, 'id') === id);
   if (!target) throw new Error(`An arrow returns to a card that does not exist: ${id}`);
@@ -138,18 +149,28 @@ const returnMarkup = (root: SvgElement, captions: readonly SvgElement[]): string
 const itemsOf = (root: SvgElement): Item[] => {
   const items: Item[] = [];
   let captions: SvgElement[] = [];
+  const close = (card: string): void => {
+    items.push({ captions, card });
+    captions = [];
+  };
+  // An arrow back is a step of its own: what is drawn after it belongs to the next one.
+  const closeReturn = (): void => {
+    if (returnId(captions) !== undefined) close(returnMarkup(root, captions));
+  };
   const visit = (node: SvgElement): void => {
     if (isCard(node)) {
-      items.push({ captions, card: cardMarkup(node) });
-      captions = [];
+      closeReturn();
+      close(cardMarkup(node));
     } else if (tagName(node.tag) === 'text') {
+      if (!continuesLine(node)) closeReturn();
       captions.push(node);
     } else {
       node.children.filter(isElement).forEach(visit);
     }
   };
   visit(root);
-  return captions.length > 0 ? [...items, { captions, card: returnMarkup(root, captions) }] : items;
+  if (captions.length > 0) close(returnMarkup(root, captions));
+  return items;
 };
 
 const flowMarkup = (svg: string, kind: string, titleId: string): string => {

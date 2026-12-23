@@ -65,6 +65,70 @@ await test('a card that opens a panel is a button of the same panel', () => {
   );
 });
 
+await test('an answer that leads back stands right after its question, before the next answer', () => {
+  const question = card('<text class="course-figure__title" x="1" y="9">Dispute?</text>');
+  const html = flow(
+    addFigureFlows(
+      picture(
+        'cards',
+        '<g id="joins"><rect/><text class="course-figure__title" x="1" y="1">Architect</text></g>' +
+          question +
+          '<text data-returns="joins" x="5" y="5">Yes</text><text data-continues x="5" y="6">again</text>' +
+          '<text x="5" y="12">No</text>' +
+          card('<text x="1" y="15">Approval</text>'),
+      ),
+    ),
+  );
+  assert.ok(
+    html.endsWith(
+      '<strong>Dispute?</strong></div></li>' +
+        '<li><div class="course-figure__caption"><span><span>Yes</span> <span>again</span></span></div>' +
+        '<div class="course-figure__card course-figure__card--return"><strong>Architect</strong></div></li>' +
+        '<li><div class="course-figure__caption"><span>No</span></div>' +
+        '<div class="course-figure__card"><span>Approval</span></div></li></ul>',
+    ),
+    html,
+  );
+});
+
+await test('a long name wraps only after a slash or an underscore', () => {
+  const label = (text: string): string =>
+    /<li>.*?<span>(.*?)<\/span>/u.exec(
+      addFigureFlows(picture('cards', card(`<text x="1" y="1">${text}</text>`))),
+    )?.[1] ?? '';
+  assert.equal(label('openspec/changes/'), 'openspec/<wbr>changes/');
+  assert.equal(label('IMPORT_BASE_BRANCH'), 'IMPORT_<wbr>BASE_<wbr>BRANCH');
+  assert.equal(label('course/&lt;LOGIN&gt;/stage-4'), 'course/<wbr>&lt;LOGIN&gt;/<wbr>stage-4');
+  assert.equal(label('specs/…/spec.md'), 'specs/<wbr>…/<wbr>spec.md');
+  for (const whole of ['Commit / Push', 'transfer 8/8', 'services.lock.yaml'])
+    assert.equal(label(whole), whole);
+});
+
+await test('a line with Hebrew is marked as right to left, a line of Latin names is not', () => {
+  const html = flow(
+    addFigureFlows(
+      picture(
+        'cards',
+        card(
+          '<text class="course-figure__title" x="1" y="1">תוצאה</text>' +
+            '<text class="course-figure__title" data-continues x="1" y="2">חלק</text>' +
+            '<text class="course-figure__file" x="1" y="3">specs/</text><text x="9" y="3">תאריך</text>' +
+            '<text x="1" y="4">git push</text><text data-continues x="1" y="5">origin main</text>',
+        ),
+      ),
+    ),
+  );
+  assert.ok(
+    html.includes(
+      '<strong dir="rtl"><span dir="rtl">תוצאה</span> <span dir="rtl">חלק</span></strong>',
+    ),
+  );
+  assert.ok(
+    html.includes('<span dir="rtl"><code>specs/</code> <span dir="rtl">תאריך</span></span>'),
+  );
+  assert.ok(html.includes('<span><span>git push</span> <span>origin main</span></span>'));
+});
+
 await test('an arrow that goes back ends the list with the name of its card', () => {
   const title = '<text class="course-figure__title" x="1" y="1">Context</text>';
   const back = (id: string): string =>
@@ -124,7 +188,7 @@ const diagramsOf = (html: string): { id: string; svg: string; list: string }[] =
 
 /** Labels of the picture that its phone view does not have. */
 const lostLabels = ({ svg, list }: { svg: string; list: string }): string[] => {
-  const shown = new Set(withoutTags(list, '\n').split('\n'));
+  const shown = new Set(withoutTags(list.replaceAll('<wbr>', ''), '\n').split('\n'));
   return elementBodies(svg, 'text')
     .flatMap((label) => label.split(/<[^>]*>/u))
     .map((label) => label.trim())
