@@ -9,8 +9,6 @@
   --course-radius-xs: 4px;
   --course-radius-sm: 8px;
   --course-radius-md: 12px;
-  --course-radius-lg: 16px;
-  --course-page-bg: var(--course-paper-0);
   --course-surface: var(--course-paper-1);
   --course-surface-subtle: var(--course-paper-2);
   --course-ink: var(--course-ink-strong);

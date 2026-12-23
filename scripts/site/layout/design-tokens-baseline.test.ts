@@ -50,7 +50,6 @@ const TOKEN_CONTRACT: Readonly<Record<string, string>> = {
   '--course-credit-ink': '#b0b0b0',
   '--course-credit-ink-open': '#9a9a9a',
   '--course-radius-xs': '4px',
-  '--course-shadow-card': '0 10px 24px rgb(31 45 42 / .08)',
   '--course-green-ink': '#2e8a68',
   '--course-reference-border-green': '#3d6758',
   '--course-surface-quiet': '#f5f8f1',
@@ -122,10 +121,24 @@ await test('stylesheets do not use more off-scale radii or spelled-out shadows t
 const DECK_SHEETS = /^(?:analytics-deck-.*|site-nav)\.css$/u;
 const BREAKPOINTS = new Set(['480px', '760px', '1024px', '1280px']);
 
+await test('the scales of radii and shadows have no other steps', () => {
+  const css = STYLESHEETS.map((file) => readFileSync(resolve(PAGES, file), 'utf8')).join('\n');
+  const values = (scale: string): (string | undefined)[] =>
+    [...css.matchAll(new RegExp(`--course-${scale}-[\\w]+:\\s*([^;]+);`, 'gu'))].map(
+      ([, value]) => value,
+    );
+  assert.deepEqual(new Set(values('radius')), new Set(['4px', '8px', '12px', '999px']));
+  assert.equal(values('shadow').length, 1);
+});
+
 await test('page layouts change only at the four shared widths', () => {
   const sheets = STYLESHEETS.filter((file) => !DECK_SHEETS.test(file));
   const other = sheets.flatMap((file) =>
-    [...readFileSync(resolve(PAGES, file), 'utf8').matchAll(/@media([^{]*width[^{]*)\{/gu)]
+    [
+      ...readFileSync(resolve(PAGES, file), 'utf8').matchAll(
+        /@(?:media|container)([^{]*width[^{]*)\{/gu,
+      ),
+    ]
       .flatMap(([, query]) => query!.match(/[\d.]+(?:px|r?em)/gu) ?? [])
       .filter((width) => !BREAKPOINTS.has(width))
       .map((width) => `${file}: ${width}`),

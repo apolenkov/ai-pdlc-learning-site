@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import type { Page } from 'puppeteer-core';
 
 // Named steps keep the check from passing when either kind of listing disappears.
+/** A listing may hug its text, but not shrink to a sliver of the column. */
+const MIN_EXAMPLE_SHARE = 0.5;
+
 const pairedSteps: Record<string, number[]> = {
   'guides/s1-git.html': [5],
   'guides/s2-review.html': [2, 7],
@@ -105,6 +108,7 @@ const assertListingEdges = async (
         direction,
         startOffset: isRightToLeft ? list.right - right : left - list.left,
         endOffset: isRightToLeft ? left - list.left : list.right - right,
+        share: (right - left) / list.width,
       };
     });
     const expectedLocale = file.startsWith('he/') ? 'he' : file.startsWith('en/') ? 'en' : 'ru';
@@ -116,7 +120,7 @@ const assertListingEdges = async (
     );
     assert.equal(solo.commands, 0);
     assert.ok(
-      Math.abs(solo.startOffset) < 1 && solo.endOffset > -1,
+      Math.abs(solo.startOffset) < 1 && solo.endOffset > -1 && solo.share > MIN_EXAMPLE_SHARE,
       `B12: ${file} standalone intent.md example at ${width}px: ${JSON.stringify(solo)}`,
     );
   }
