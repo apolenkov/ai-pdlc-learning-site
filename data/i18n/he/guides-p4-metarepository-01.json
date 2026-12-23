@@ -5,7 +5,6 @@
   ") and a shared Store": ") ו-Store משותף",
   "). Switch between the requirements and archive branches in that one checkout. Code repositories on your machine read whichever Store branch is currently checked out.": "). עוברים בין ענף הדרישות לענף הארכיון באותו עותק עבודה אחד. מאגרי הקוד במחשב שלכם קוראים את ענף ה-Store שנמצא כרגע ב-checkout.",
   ", a delta specification in": ", מפרט דלתא ב־",
-  ", and the change is in": ", והשינוי נמצא ב־",
   "line, and each machine registers the Store once.": "וכל מכונה רושמת את ה-Store פעם אחת.",
   ", are not part of the MR. Before deleting them, check whether other projects need them.": ", אינם חלק מה-MR. לפני שמוחקים אותם, בדקו אם פרויקטים אחרים צריכים אותם.",
   ", where": ", כאשר",

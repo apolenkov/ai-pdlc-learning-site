@@ -9,6 +9,7 @@ import { steps as intentSteps } from './stage-0-step-intent.ts';
 import { steps as lifecycleSteps } from './stage-0-step-lifecycle.ts';
 import { steps as architectSteps } from './stage-0-step-architect.ts';
 import { steps as levelSteps } from './stage-0-step-level.ts';
+import { check } from './stage-0-check.ts';
 
 export const stage: LearnerGuide = {
   title: courseNames.guides['0'].title,
@@ -16,24 +17,7 @@ export const stage: LearnerGuide = {
     'Problem: a request lost its meaning on the way to development. The goal is a shared process: an Intent, testable requirements and an accepted version in Markdown and Git. Here you will see what changes and why, the roles of people and where analysis fits. You will write an Intent (intent.md) and get ready for requirements. The same context lets you work together with an AI model.',
   output:
     'The Intent of the change and the chosen working level of analysis: the need, scope, success measures and handoff of the result are clear.',
-  check: [
-    {
-      id: 'goal-and-analysis-place',
-      text: 'Can you explain the goal of the changes and where analysis fits in the full cycle?',
-    },
-    {
-      id: 'intent-matches-request',
-      text: 'Does your Intent match the original request and the confirmed answers?',
-    },
-    {
-      id: 'requirements-from-intent',
-      text: 'Is it clear which requirements will come from the Intent and who approves them?',
-    },
-    {
-      id: 'next-step-and-file',
-      text: 'Have you named the next course step and the file you will work with?',
-    },
-  ],
+  check,
   steps: [
     ...processSteps,
     ...rolesSteps,
@@ -58,5 +42,5 @@ export const stage: LearnerGuide = {
     'Draft the Intent from the request, separating answers from assumptions.',
     'Choose a working level of analysis and pass its result on.',
   ],
-  application: `Use the Intent when clarifying a real request: show the initiator the problem, the expected outcome and the open questions. In step ${courseStepLabel('1')}, turn the accepted Intent into verifiable requirements.`,
+  application: `Use the Intent when clarifying a real request: show the initiator the problem, the expected outcome and the open questions. In step ${courseStepLabel('1')}, turn the accepted Intent into verifiable requirements. Next: the preparation “Markdown, Git, GitLab”, where you work with intent.md.`,
 };

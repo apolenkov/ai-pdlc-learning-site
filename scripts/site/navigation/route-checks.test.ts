@@ -5,7 +5,7 @@ import { test } from 'node:test';
 
 import { guideContent } from '../../../docs/pages/sdlc-development/guides/guide-stages.ts';
 import routeSteps from '../../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
-import { METAREPOSITORY_STEPS, renderRouteChecks, ROUTE_CHECKS } from './route-checks.ts';
+import { METAREPOSITORY_CHECK, renderRouteChecks, ROUTE_CHECKS } from './route-checks.ts';
 
 const ROOT = resolve(import.meta.dirname, '../../..');
 const isStringList = (value: unknown): value is string[] =>
@@ -33,9 +33,9 @@ await test('the published route-checks file matches the lesson content and every
 });
 
 await test('the self-check ids of the markdown metarepository guide match both languages and the generated list', async () => {
-  const english = await markdownIds(METAREPOSITORY_STEPS);
+  const english = await markdownIds(METAREPOSITORY_CHECK);
   const russian = await markdownIds(
-    'docs/pages/sdlc-development/guides/metarepository/01-steps.ru.md',
+    'docs/pages/sdlc-development/guides/metarepository/02-check.ru.md',
   );
   assert.ok(english.length > 0);
   assert.deepEqual(russian, english);

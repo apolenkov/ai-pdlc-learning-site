@@ -104,36 +104,3 @@ Agree on this order before work begins. Store and code repositories do not suppo
 
 **Confirm the release separately.** Merging code does not prove it works in the target environment. In `evidence/EXP-001.md` record the release version, verified commit for each service, CI links, and post-release acceptance outcome. If the release is delayed, record that clearly and keep the corresponding tracker status. The final report links the request, specification, code, and observed result.
 
-<section id="lesson-check" aria-labelledby="handoff">
-
-## Check the outcome {#handoff}
-
-Another contributor should be able to find the original request, reconstruct the chosen context, and see what has been verified. Before handoff, check that links work, the SHA values are recorded, both parts of the change are aligned, verification is distinguished from release, and open questions have owners. Keep concise conclusions and links in the metarepository. Store detailed logs in their designated system.
-
-<ul class="check">
-<li data-check="task-identifies-context">The task identifies the product, its owner, the Store with canonical requirements, and the code repositories.</li>
-<li data-check="contract-filled">The contract records the Store commit, starting SHA for each repository, working branch, directory, permitted actions, and acceptance criteria.</li>
-<li data-check="head-matches-agreed-sha"><code>rev-parse HEAD</code> in each working copy shows the agreed SHA for that repository.</li>
-<li data-check="store-doctor-and-push"><code>openspec store doctor product-specs</code> shows <code>Issues: none</code>, and the change is in <code>product-specs/openspec/changes/</code> and has been pushed to GitLab.</li>
-<li data-check="proposal-behavior-scenarios">The OpenSpec proposal describes behavior and verifiable scenarios. Its structure and meaning are checked separately.</li>
-<li data-check="change-requests-linked">The change requests are linked. Each service's code points to the commit with the approved proposal.</li>
-<li data-check="active-specs-and-archive">After implementation, active specifications and the Store archive are updated, and the final SHA for each repository is recorded.</li>
-<li data-check="release-confirmed-separately">The release outcome is confirmed separately or clearly marked as pending.</li>
-<li data-check="external-source-pointer">For an external requirements source, keep a pointer rather than creating a second canonical copy.</li>
-</ul>
-
-</section>
-
-## Continue learning {#references}
-
-- [Why change the process and how analysis works](p1-zachem.html) — change goals, roles, and Intent.
-- [Markdown, Git and collaborating in GitLab from scratch](p2-git.html) — branches, merge requests, and review.
-
-- [How a product team works](s4-team.html) — roles, repository layout, permissions, and request template.
-- [Requirements in product context](s4-product.html) — the analyst learning path in AI PDLC Learning; implementation and release are covered in the next stage.
-- [What are SDD and OpenSpec](p3-sdd.html) — the approach, OpenSpec map, and analysis standard. Practice documenting a change in [“Document a change with OpenSpec”](s3-openspec.html).
-- [Git worktree](https://git-scm.com/docs/git-worktree) — creating and cleaning up separate worktrees.
-- [OpenSpec: spec-driven](https://openspec.dev/docs/schemas/spec-driven) — the standard change artifact schema.
-- [OpenSpec: Stores](https://openspec.dev/docs/stores) — shared specifications and changes for multiple code repositories.
-
-The learning example `standards/sdlc-analysis-standard/examples/product-meta/` keeps `openspec/` inside the metarepository. In this arrangement, the metarepository can also serve as the Store. To register it, see [“Where the source of truth lives”](#sources). The diagram above shows the metarepository and Store in separate repositories. Step 5 of the course uses the “metarepository = Store” arrangement (`sdd-credit-calculator-product-meta`).
