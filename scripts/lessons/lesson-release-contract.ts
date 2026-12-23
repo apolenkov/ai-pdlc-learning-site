@@ -21,7 +21,7 @@ export const exampleCommit = '7c2e9a4b1d3f5e6a8c0b2d4f6a8c0e1b3d5f7a9c';
 
 const selfCheckPatterns = [
   /^В release\.md записаны версия по SemVer, полный SHA этого выпуска и среда словами\?$/u,
-  /^Ссылка на свой verification\.md из урока 05 ведёт в той же папке, а проверки до выпуска привязаны к коммиту\?$/u,
+  /^Ссылка на свой verification\.md из урока «Тестирование и доказательства» ведёт в той же папке, а проверки до выпуска привязаны к коммиту\?$/u,
   /^Условие возврата — наблюдаемое отклонение, а способ вернуться \(git tag, git revert, npm run check, npm run dev\) проверен до выпуска и записан\?$/u,
   /^Записаны проверка после выпуска, основание из принятого требования и решение продолжить выпуск или остановить и вернуться; его принял человек\?$/u,
   /^Учебная среда названа словами, а настоящая среда выпуска и вымышленные события — как учебные\?$/u,
@@ -166,8 +166,8 @@ const assertSelfCheckFields = (example: string, template: string, actions: strin
     );
   assert.match(
     actions,
-    /свой <code>verification\.md<\/code> из урока 05/u,
-    'the learner opens the verification.md from lesson 05',
+    /свой <code>verification\.md<\/code> из урока «Тестирование и доказательства»/u,
+    'the learner opens the verification.md from the testing lesson',
   );
   assert.match(
     actions,
