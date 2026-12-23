@@ -1,7 +1,7 @@
 {
   "One goal, three": "מטרה אחת, שלוש",
   "People give approval": "אישור ניתן על ידי אנשים",
-  "Approval and comments on the latest version of the merge request (MR), following the": "אישור והערות על הגרסה האחרונה של בקשת השילוב (Merge Request, MR) - על",
+  "Approval and comments on the latest version of the merge request (MR), following the": "אישור והערות על הגרסה האחרונה של בקשת המיזוג (Merge Request, MR) - על",
   "Approval and comments": "אישור והערות",
   "Human approval and required pipeline": "אישור של אנשים וקו ייצור חובה",
   "Approval is not tied to a document version.": "אישור אינו קשור לגרסת המסמך.",
@@ -45,7 +45,7 @@
   "Feasibility checked after work starts": "אפשרות ליישום לאחר ההתחלה",
   "Feasibility, security, and testability. Merge after approval and comments.": "מימוש, בדיקות וניתנות לבדיקה; מיזוג לאחר אישור והערות.",
   "Review is optional": "בדיקה לפי בחירה",
-  "Decisions about findings are recorded in the merge request.": "החלטות בנוגע להערות נרשמו בבקשת השילוב.",
+  "Decisions about findings are recorded in the merge request.": "החלטות בנוגע להערות נרשמו בבקשת המיזוג.",
   "Checks the outcome against their request (“This is what I asked for”).": "בודק את התוצאה מול הבקשה שלו (\"זה מה שביקשתי\").",
   "Linked service repositories": "מאגרים קשורים של שירותים",
   "Traceability and decision": "קשרים ופתרון",

@@ -1,6 +1,6 @@
 {
   "A branch and merge request, verifiable code changes, tests, and the accepted revision.": "ענף ובקשת מיזוג, שינויים בקוד, בדיקות וגרסה מקובלת.",
-  "The merge request links the requirement, commits, tests, and acceptance decision. Automated checks are required, merge permissions are defined, and the accepted revision is available in Git history.": "בקשת השילוב מקשרת בין הדרישה, השינויים, הבדיקות וההחלטה על אישור. בדיקות אוטומטיות הן חובה, זכויות השילוב מוגדרות, הגירסה המאושרת זמינה בהיסטוריית Git.",
+  "The merge request links the requirement, commits, tests, and acceptance decision. Automated checks are required, merge permissions are defined, and the accepted revision is available in Git history.": "בקשת המיזוג מקשרת בין הדרישה, השינויים, הבדיקות וההחלטה על אישור. בדיקות אוטומטיות הן חובה, זכויות השילוב מוגדרות, הגירסה המאושרת זמינה בהיסטוריית Git.",
   "Maturity: Implementation · AI PDLC Learning": "בשלות: מימוש · AI PDLC Learning",
   "AI prepares a change plan and draft tests from the acceptance criteria. It states what it did not check and where data or a human decision is needed.": "בינה מלאכותית מכינה תוכנית לשינוי ובדיקות ראשוניות לפי קריטריוני הקבלה. היא מציינת מה לא נבדק והיכן דרושים נתונים או החלטה של אדם.",
   "AI can explain a section of code or suggest a change draft. The developer reviews each changed file and runs relevant checks.": "בינה מלאכותית יכולה להסביר קטע קוד או להציע טיוטת שינוי. המפתח בודק כל קובץ ששונה ומריץ את הבדיקות המתאימות.",
@@ -11,7 +11,7 @@
   "Before changing code, the developer checks the change against the accepted requirement. They show the product owner or reviewer what was done and what remains.": "לפני השינוי, המפתח בודק את השינוי מול הדרישה המקובלת. התוצאה מוצגת לבעל המוצר או למבקר, יחד עם תיאור של מה שנעשה ומה נותר.",
   "Go to the development workshop →": "להתקדם למעבדה לפיתוח ←",
   "The reviewer checks the result against the requirement using a working example and lists any untested cases.": "המבקר בודק את התוצאה מול הדרישה ומסמן בנפרד מקרים שלא נבדקו.",
-  "Work in a branch using small commits. The merge request links to the requirement, automated tests run for the change, and a reviewer examines the diff.": "העבודה מתבצעת באמצעות שינויים קטנים. בקשת השילוב מתארת את הקשר לדרישה, ובדיקות אוטומטיות מופעלות עבור השינוי, והבודק בוחן את diff.",
+  "Work in a branch using small commits. The merge request links to the requirement, automated tests run for the change, and a reviewer examines the diff.": "העבודה מתבצעת באמצעות שינויים קטנים. בקשת המיזוג מתארת את הקשר לדרישה, ובדיקות אוטומטיות מופעלות עבור השינוי, והבודק בוחן את diff.",
   "Split the change into reviewable commits and add repeatable automated checks.": "לחלק את השינוי ל-קוממיז ניתנים לניהול ולהוסיף בדיקות אוטומטיות חוזרות.",
   "Link the accepted revision, requirements, and check results in one handoff.": "לשלב את הגירסה המאושרת, הדרישות ותוצאות הבדיקות בגיבוי אחד.",
   "Next stage: Testing →": "השלב הבא: בדיקות ←",

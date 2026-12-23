@@ -39,8 +39,8 @@
   "Linter": "לינטר",
   "Back: Intent and plan · Step 3 · Change plan": "חזרה: כוונה ותוכנית · שלב 3 · תוכנית שינויים",
   "Find the three meaning errors: a solution in the problem, an effect that can't be measured, and vague boundaries.": "מצאו את שלוש טעויות המשמעות: פתרון בתוך הבעיה, השפעה שאינה ניתנת למדידה וגבולות מעורפלים.",
-  "Intent and plan · Step 4 · Review and approval": "כוונה ותוכנית · שלב 4 · בדיקה ואישור",
-  "Intent and plan · Step 4 · Review and approval · AI PDLC Learning": "כוונה ותוכנית · שלב 4 · בדיקה ואישור · AI PDLC Learning",
+  "Intent and plan · Step 4 · Review and approval": "כוונה ותוכנית · שלב 4 · סקירה ואישור",
+  "Intent and plan · Step 4 · Review and approval · AI PDLC Learning": "כוונה ותוכנית · שלב 4 · סקירה ואישור · AI PDLC Learning",
   "Write up a new need as a new intent record. Don't change the content of an accepted record without the product owner. An agreed edit needs a new commit and approval of the new revision.": "לצורך חדש כותבים רשומת כוונה חדשה. את המשמעות של רשומה שכבר התקבלה משנים רק בהשתתפות בעל המוצר. תיקון שסוכם דורש קומיט חדש ואישור לגרסה החדשה.",
   "There is one approval, from the product owner, and the status is “accepted”.": "יש אישור אחד, של בעל המוצר, והסטטוס הוא \"התקבל\".",
   "You should see fast-forward or Already up to date. If you get an error, don't create a branch until the organizer has checked the starting version.": "צפו ל-fast-forward או Already up to date. במקרה של שגיאה, אל תיצרו ענף לפני שהמארגן בדק את הגרסה המקורית."
