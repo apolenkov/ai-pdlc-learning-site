@@ -70,5 +70,21 @@
   "Then take the stages in order: describe the intent and the plan, and after that the requirements in Git.": "אחר כך עברו על השלבים לפי הסדר: תארו את הכוונה ואת התוכנית, ואחריהן את הדרישות ב-Git.",
   "Write down the lesson you will start with.": "רשמו מאיזה שיעור תתחילו.",
   "You know the order of the lessons and where you start. In “With a model” blocks, bring in the model only after you've got the result by hand.": "אתם יודעים את סדר השיעורים ומאיפה מתחילים. בבלוקים \"עם מודל\", חברו את המודל רק אחרי שהגעתם לתוצאה ידנית.",
-  "If the order is unclear, open “Stages” in the top menu: it shows the preparation and every stage.": "אם הסדר לא ברור, פתחו את \"שלבים\" בתפריט העליון: מופיעים שם ההכנה וכל השלבים."
+  "If the order is unclear, open “Stages” in the top menu: it shows the preparation and every stage.": "אם הסדר לא ברור, פתחו את \"שלבים\" בתפריט העליון: מופיעים שם ההכנה וכל השלבים.",
+  "The order of the course: preparation, then the stages": "סדר הקורס: הכנה, ואחריה השלבים",
+  "Preparation comes first: why the process changes, Git, OpenSpec and the metarepository. Then the stages go in order: intent and plan, requirements analysis, and after them one lesson for each stage from architecture to monitoring.": "תחילה ההכנה: למה משנים את התהליך, Git, OpenSpec ומאגר־העל. אחריה השלבים לפי הסדר: כוונה ותוכנית, ניתוח דרישות, ואחריהם שיעור אחד לכל שלב, מהארכיטקטורה ועד הניטור.",
+  "Why change the process": "למה משנים את התהליך",
+  "SDD and OpenSpec — this guide": "SDD ו־OpenSpec – המדריך הזה",
+  "Metarepository — next": "מאגר־על – הבא בתור",
+  "1 · Intent and plan": "1 · כוונה ותוכנית",
+  "Problem, effect and limits.": "בעיה, השפעה וגבולות.",
+  "A plan for the work.": "תוכנית עבודה.",
+  "Product owner approval.": "אישור בעל המוצר.",
+  "2 · Requirements analysis": "2 · ניתוח דרישות",
+  "Requirements in Git.": "דרישות ב־Git.",
+  "Review and approval.": "סקירה ואישור.",
+  "Handoff to development.": "מסירה לפיתוח.",
+  "After that, one lesson for each stage": "בהמשך – שיעור אחד לכל שלב",
+  "Architecture and design → Implementation → Testing → Release → Monitoring": "ארכיטקטורה ותכנון ← מימוש ← בדיקות ← שחרור גרסה ← ניטור",
+  "Each stage takes the result of the previous one, so go in order. “Stages” in the top menu opens any stage.": "כל שלב נשען על תוצאת השלב הקודם, לכן התקדמו לפי הסדר. כל שלב נפתח דרך \"שלבים\" בתפריט העליון."
 }

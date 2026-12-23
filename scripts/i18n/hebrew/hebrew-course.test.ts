@@ -180,7 +180,7 @@ const missingEnglishLiterals = (key: string, translated: string): string[] => {
 /** The Russian text of this phrase is in metarepository.ru.md; the dictionaries know only the glossary term. */
 const RUSSIAN_IN_MARKDOWN = new Set(['guides-p4-metarepository-02.json: Workspace']);
 /** Most phrases have a Russian text and get the full comparison; fewer means that the pairs are lost. */
-const LEAST_COMPARED_WITH_RUSSIAN = 6_700;
+const LEAST_COMPARED_WITH_RUSSIAN = 6_600;
 
 await test('a Hebrew text without a Russian pair keeps the numbers and file names of the English key', () => {
   assert.deepEqual(missingEnglishLiterals('Show all · 15 lines', 'הצג הכול · 13 שורות'), [

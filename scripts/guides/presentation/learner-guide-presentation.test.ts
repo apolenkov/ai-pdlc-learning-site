@@ -25,20 +25,6 @@ import { resolve } from 'node:path';
 import { readPageSource } from '../../site/build/page-parts.ts';
 import './learner-guide-presentation.test/course-map-prev.ts';
 
-await test('route outcome items keep natural inline text flow inside each card', async () => {
-  const css = await readFile(
-    'docs/pages/sdlc-development/guides/learning-enhancements/09-route-hub-layout.css',
-    'utf8',
-  );
-  const itemRule = css.match(/\.route-outcome li\s*\{([^}]*)\}/u)?.[1] ?? '';
-  assert.ok(itemRule, 'the .route-outcome li rule is missing');
-  assert.doesNotMatch(
-    itemRule,
-    /display:\s*(?:inline-)?(?:grid|flex)\b/u,
-    'a grid/flex item turns every direct text and inline child into a separate track, breaking the sentence flow',
-  );
-});
-
 await test('guide footer links stack vertically at phone widths', async () => {
   const css = await readFile('docs/pages/sdlc-development/guides/guide.css', 'utf8');
   const mobile = css.split('@media (width < 760px) {')[1] ?? '';

@@ -93,7 +93,7 @@ await test('the intent path ends with one link to step 1 of analysis, the prepar
   for (const steps of [STEPS, STEPS_INTENT])
     assert.deepEqual(
       nextTargets(steps, 'metarepo').map((target) => [target.href, targetLabel(target)]),
-      [['intent.html', 'Намерение и план']],
+      [['intent.html', 'Намерение и\u00a0план']],
     );
   assert.equal(previousStep(STEPS_INTENT, 'i1')?.id, 'metarepo');
   assert.equal(previousStep(STEPS_INTENT, 'i4')?.id, 'i3');

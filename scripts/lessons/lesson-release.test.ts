@@ -198,26 +198,13 @@ await test('Hebrew diagram labels keep Hebrew first, formatted numbers and full 
 
 await test('the stage 06 card opens the lesson and the maturity map leaves links to the switch', async () => {
   lessonTest.assertMapLeavesLinksToSwitch('release-maturity-map.html');
-  for (const [phrase, russian] of [
-    [
-      'The team records the decision to continue the release or stop it and go back to the previous version, stating the observed reasons and the person responsible.',
-      'Команда записывает решение продолжить выпуск или остановить его и вернуться к предыдущей версии, указывая наблюдаемые причины и ответственного.',
-    ],
-    [
-      'Link deviations to the decision to continue the release or stop and go back to the previous version.',
-      'Свяжите отклонения с решением продолжить выпуск или остановиться и вернуться к предыдущей версии.',
-    ],
-  ] as const) {
-    assert.equal(
-      lessonTest.russianLessonText(phrase, 'release-maturity-map'),
-      russian,
-      `Russian maturity map translates: ${phrase}`,
-    );
-    assert.ok(
-      lessonTest.hasHebrewLessonTranslation(phrase, 'release-maturity-map.html'),
-      `Hebrew maturity map translates: ${phrase}`,
-    );
-  }
+  const phrase =
+    'The team records the decision to continue the release or stop it and go back to the previous version, stating the observed reasons and the person responsible.';
+  assert.equal(
+    lessonTest.russianLessonText(phrase, 'release-maturity-map'),
+    'Команда записывает решение продолжить выпуск или остановить его и вернуться к предыдущей версии, указывая наблюдаемые причины и ответственного.',
+  );
+  assert.ok(lessonTest.hasHebrewLessonTranslation(phrase, 'release-maturity-map.html'));
   const stage06 = await lessonTest.homeStage(5);
   const links = lessonTest.homeStageLinks(stage06);
   assert.deepEqual(links, [

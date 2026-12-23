@@ -134,7 +134,11 @@ await test('route strip, back/next navigation and next-step block pick the lesso
   await lessonTest.renderLessonGuide('4-legacy', legacyFooter);
   assert.equal(legacyFooter.nextHref, 'a1-architecture.html');
   const deliveryStrip = lessonTest.lessonStrip('delivery');
-  assert.match(deliveryStrip, /data-route-id="architecture"/u);
+  assert.deepEqual(
+    [...deliveryStrip.matchAll(/data-route-id="([^"]+)"/gu)].map(([, id]) => id),
+    ['delivery'],
+    'the strip shows only the lessons of its own stage',
+  );
   assert.match(deliveryStrip, /course-route__edge--prev" href="a1-architecture\.html"/u);
 
   const plan = planNextSteps();

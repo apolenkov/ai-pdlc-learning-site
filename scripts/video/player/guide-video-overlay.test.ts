@@ -61,7 +61,7 @@ const overlayLabelOf = (spec: VideoSpec): string => {
 
 /** Names of the pages that are not lessons. */
 const PAGE_LABELS: Readonly<Record<string, string>> = {
-  'intent.html': 'Намерение и план',
+  'intent.html': 'Намерение и\u00a0план',
   '../index.html#sdlc': 'Карта этапов',
 };
 

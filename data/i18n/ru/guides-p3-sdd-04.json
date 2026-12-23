@@ -15,5 +15,21 @@
   "Then take the stages in order: describe the intent and the plan, and after that the requirements in Git.": "Затем идите по этапам: опишите намерение и план, после этого — требования в Git.",
   "Write down the lesson you will start with.": "Запишите, с какого урока начнёте.",
   "You know the order of the lessons and where you start. In “With a model” blocks, bring in the model only after you've got the result by hand.": "Вы знаете порядок уроков и с чего начинаете. В блоках «С моделью» подключайте модель только после того, как получите результат вручную.",
-  "If the order is unclear, open “Stages” in the top menu: it shows the preparation and every stage.": "Если порядок неясен, откройте «Этапы» в верхнем меню: там подготовка и все этапы."
+  "If the order is unclear, open “Stages” in the top menu: it shows the preparation and every stage.": "Если порядок неясен, откройте «Этапы» в верхнем меню: там подготовка и все этапы.",
+  "The order of the course: preparation, then the stages": "Порядок курса: подготовка, затем этапы",
+  "Preparation comes first: why the process changes, Git, OpenSpec and the metarepository. Then the stages go in order: intent and plan, requirements analysis, and after them one lesson for each stage from architecture to monitoring.": "Сначала подготовка: зачем меняем процесс, Git, OpenSpec и мета-репозиторий. Затем этапы по порядку: намерение и план, анализ требований, после них — по одному уроку на каждый этап от архитектуры до наблюдения.",
+  "Why change the process": "Зачем меняем процесс",
+  "SDD and OpenSpec — this guide": "SDD и OpenSpec — этот урок",
+  "Metarepository — next": "Мета-репозиторий — следующий",
+  "1 · Intent and plan": "1 · Намерение и план",
+  "Problem, effect and limits.": "Проблема, эффект и границы.",
+  "A plan for the work.": "План работ.",
+  "Product owner approval.": "Одобрение владельца продукта.",
+  "2 · Requirements analysis": "2 · Анализ требований",
+  "Requirements in Git.": "Требования в Git.",
+  "Review and approval.": "Ревью и одобрение.",
+  "Handoff to development.": "Передача в разработку.",
+  "After that, one lesson for each stage": "Дальше — по одному уроку на этап",
+  "Architecture and design → Implementation → Testing → Release → Monitoring": "Архитектура и дизайн → Реализация → Тестирование → Выпуск → Наблюдение",
+  "Each stage takes the result of the previous one, so go in order. “Stages” in the top menu opens any stage.": "Каждый этап опирается на результат предыдущего, поэтому идите по порядку. Любой этап открывается через «Этапы» в верхнем меню."
 }

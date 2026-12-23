@@ -73,7 +73,7 @@ export interface LearnerStep {
   advanced: string | null;
   screenshots?: LearnerScreenshot[];
   mockup?: LearnerMockup;
-  /** Trusted static HTML of a rule other lessons link to; it stands right under the heading. */
+  /** Trusted static HTML of a rule other lessons link to; it stands right after the purpose of the step. */
   rule?: string;
   /** Trusted static HTML authored with the course, never user input. */
   figure?: { html: string };

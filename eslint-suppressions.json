@@ -1823,7 +1823,7 @@
       "count": 2
     },
     "@typescript-eslint/prefer-regexp-exec": {
-      "count": 7
+      "count": 6
     },
     "@typescript-eslint/restrict-template-expressions": {
       "count": 2
