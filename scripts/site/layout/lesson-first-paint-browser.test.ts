@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
-import { readFile, readdir } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import test from 'node:test';
 
 import type { Page } from 'puppeteer-core';
 
 import { lessonIdOf } from '../../guides/lesson-page.ts';
-import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
+import { openBuiltSitePage } from '../pages/browser-test-support.ts';
 
 const MAX_SHIFT = 0.1;
 
@@ -21,7 +21,9 @@ const layoutShift = async (page: Page, url: string): Promise<number> => {
           for (const entry of list.getEntries())
             if ('value' in entry && typeof entry.value === 'number') total += entry.value;
         }).observe({ type: 'layout-shift', buffered: true });
-        setTimeout(() => resolve(total), 400);
+        setTimeout(() => {
+          resolve(total);
+        }, 400);
       }),
   );
 };

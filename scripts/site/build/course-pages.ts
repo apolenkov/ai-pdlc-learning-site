@@ -5,9 +5,6 @@ import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
-import { bundleBrowserScript } from '../../lib/bundle-browser-script.ts';
-import { siteMarkdownLinks } from '../../lib/markdown-links.ts';
-import { editionFile } from '../../lib/edition-file.ts';
 import {
   readMetarepositoryGuide,
   readMetarepositoryMarkdown,
@@ -19,6 +16,9 @@ import {
   PUBLIC_GUIDE_DOCUMENT_ASSETS,
 } from '../../guides/guide-content.ts';
 import { fillLessonPage, placeLessonRoute } from '../../guides/lesson-page.ts';
+import { editionFile } from '../../i18n/edition/edition-file.ts';
+import { bundleBrowserScript } from '../../lib/bundle-browser-script.ts';
+import { siteMarkdownLinks } from '../../lib/markdown-links.ts';
 import { resolveCourseNames } from '../navigation/course-names.ts';
 import {
   courseNavigationRow,

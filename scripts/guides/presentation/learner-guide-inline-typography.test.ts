@@ -1,8 +1,8 @@
 import '../../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
-import test from 'node:test';
 import { readFile } from 'node:fs/promises';
+import test from 'node:test';
 
 import { countOf } from '../../../docs/pages/sdlc-development/guides/renderer/common.ts';
 import { truncateContext } from '../../../docs/pages/sdlc-development/guides/renderer/copy-buttons.ts';
@@ -12,9 +12,9 @@ import {
   tightenCodePunctuation,
 } from '../../../docs/pages/sdlc-development/guides/renderer/inline-code.ts';
 import { renderLesson } from '../../../docs/pages/sdlc-development/guides/renderer/lesson.ts';
+import { openBuiltSitePage } from '../../site/pages/browser-test-support.ts';
 import { guideContent } from '../guide-content.ts';
 import { GUIDE_IDS, renderGuide } from '../learner-guide-test-support.ts';
-import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
 
 const lines = (count: number): string => countOf(count, '# строка|# строки|# строк');
 

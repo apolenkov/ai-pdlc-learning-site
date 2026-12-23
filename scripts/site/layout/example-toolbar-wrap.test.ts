@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
+import { openBuiltSitePage } from '../pages/browser-test-support.ts';
 
 await test('a long step example title wraps instead of being cut off', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'example-toolbar-');

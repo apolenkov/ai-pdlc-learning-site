@@ -1,6 +1,8 @@
 // Course ESLint: the shared code standard, the site folder layout and course-only checks.
+import { join } from 'node:path';
+
 import type { Rule, Scope } from 'eslint';
-import { defineConfig, globalIgnores } from 'eslint/config';
+import { defineConfig, globalIgnores, includeIgnoreFile } from 'eslint/config';
 import globals from 'globals';
 
 import { standardEslintConfig } from './standards/eslint.ts';
@@ -14,7 +16,26 @@ const SCENE_GLOBALS: Readonly<Record<string, 'readonly'>> = {
   tl: 'readonly',
   el: 'readonly',
   gsap: 'readonly',
+  // The scene wrapper opens these names, and the film page loads the shared helpers.
+  L: 'readonly',
+  S: 'readonly',
+  DUR: 'readonly',
+  at: 'readonly',
+  show: 'readonly',
+  hide: 'readonly',
+  Kit: 'readonly',
+  People: 'readonly',
+  PageWin: 'readonly',
+  Team: 'readonly',
 };
+// The kit parts are joined into one function; these names are declared in the neighbouring parts.
+const KIT_PART_NAMES = [
+  ...['BLUR', 'C', 'D', 'E', 'ICONS', 'LAYOUT', 'P', 'TILE_ICONS'],
+  ...['arrowDown', 'css', 'esc', 'hide0', 'mk', 'place', 'popIn', 'popOut', 'sv', 'swap'],
+  ...['endOf', 'kinetic', 'scene', 'speechEnd', 'stageIn', 'stageInSoft', 'stageOut', 'timeOf'],
+  ...['header', 'mdClasses', 'mdRender', 'rowsFor', 'sentenceSpans', 'splitSpan', 'subtitles'],
+  ...['editor', 'keycard'],
+];
 const MAX_MODULE_LINES = 500;
 const MAX_TEST_FUNCTION_LINES = 100;
 // Files of the film project run as timers and animations in the browser; their names come from the page.
@@ -88,6 +109,8 @@ const testBody: Rule.RuleModule = {
 // Findings older than the shared standard are counted in eslint-suppressions.json. New ones fail; after a fix run
 // eslint with --prune-suppressions.
 export default defineConfig([
+  // A file outside Git is generated or belongs to a package; its source is checked instead.
+  includeIgnoreFile(join(import.meta.dirname, '.gitignore')),
   // Dependencies, generated files and nested checkouts would duplicate or misattribute source diagnostics.
   globalIgnores([
     'node_modules/**',
@@ -141,6 +164,12 @@ export default defineConfig([
     // The source videos draw storyboard seconds and coordinates into the scene script.
     files: [VIDEO_GLOB],
     languageOptions: { globals: SCENE_GLOBALS },
+  },
+  {
+    files: ['video/_shared/kit/parts/*.js'],
+    languageOptions: {
+      globals: Object.fromEntries(KIT_PART_NAMES.map((name) => [name, 'readonly'])),
+    },
   },
   {
     // Course tests also reject silent test bodies and test registrations without a function.

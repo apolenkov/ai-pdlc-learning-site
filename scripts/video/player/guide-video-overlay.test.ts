@@ -8,9 +8,9 @@ import { runInNewContext } from 'node:vm';
 
 import { routeLabel } from '../../../docs/pages/sdlc-development/guides/renderer/common.ts';
 import route from '../../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
-import { bundleTestScript } from '../../lib/browser-test-support.ts';
 import { buildLearningSite } from '../../site/build/build-learning-pages.ts';
 import { escapeHtml } from '../../site/navigation/site-navigation-contract.ts';
+import { bundleTestScript } from '../../site/pages/browser-test-support.ts';
 import { addGuideVideo, GUIDE_VIDEO_DIR, GUIDE_VIDEOS, sha256 } from './guide-video.ts';
 import type { VideoSpec } from './guide-video-spec.ts';
 import { fixture, mp4 } from './guide-video-test-support.ts';

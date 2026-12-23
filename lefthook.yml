@@ -12,10 +12,7 @@ pre-commit:
       run: node --run standards:verify
     # Push still checks the entire project, including files affected by changed imports.
     - name: lint
-      glob:
-        - '*.{ts,tsx}'
-        - 'scripts/*.{js,mjs,cjs}'
-        - 'standards/sdlc-analysis-standard/checks/*.{js,mjs,cjs}'
+      glob: '*.{ts,tsx,js,mjs,cjs}'
       run: node --run lint:staged -- {staged_files}
     - name: format
       glob:

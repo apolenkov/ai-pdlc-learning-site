@@ -2,19 +2,20 @@ import '../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
+
+import { openBuiltSitePage } from '../site/pages/browser-test-support.ts';
 import { type LearnerGuides } from './contract/learner-guide-contract.ts';
-import { openBuiltSitePage } from '../lib/browser-test-support.ts';
 import {
-  loadGuides,
-  renderGuide,
-  renderedStepHtml,
-  type RenderedDisclosure,
   directDisclosureElements,
-  disclosureText,
   disclosureSummary,
-  supplementSections,
+  disclosureText,
   GUIDE_IDS,
   leadThenClosedLazyScreenshots,
+  loadGuides,
+  type RenderedDisclosure,
+  renderedStepHtml,
+  renderGuide,
+  supplementSections,
 } from './learner-guide-test-support.ts';
 
 const collectAdvancedDisclosureFailures = (
@@ -142,7 +143,7 @@ await test('screenshot links name the capture and expose one keyboard stop', asy
     /tabindex="-1"|>Открыть крупно<\/a>/u,
     'no second zoom link is left in the caption',
   );
-  const zoomContent = figure.match(/<a[^>]*>[\s\S]*?<\/a>/u)?.[0] ?? '';
+  const zoomContent = /<a[^>]*>[\s\S]*?<\/a>/u.exec(figure)?.[0] ?? '';
   assert.doesNotMatch(
     zoomContent,
     /screenshot-marker/u,
@@ -183,7 +184,7 @@ const withDuplicatedCapture = (guides: LearnerGuides): void => {
 const renderedImages = (html: string): { tag: string; loading: string }[] =>
   [...html.matchAll(/<img\b[^>]*>/gu)].map((match) => ({
     tag: match[0],
-    loading: match[0].match(/\bloading="([^"]*)"/u)?.[1] ?? '',
+    loading: /\bloading="([^"]*)"/u.exec(match[0])?.[1] ?? '',
   }));
 
 await test('every screenshot loads lazy: the first is open after the actions, the rest share one closed group', async () => {

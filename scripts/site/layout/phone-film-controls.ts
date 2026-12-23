@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
-import { bundleTestScript } from '../../lib/browser-test-support.ts';
+import { bundleTestScript } from '../pages/browser-test-support.ts';
 
 const FILM = {
   selector: '.hero-media video',

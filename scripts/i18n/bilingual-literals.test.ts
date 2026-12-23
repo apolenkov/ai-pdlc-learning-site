@@ -1,12 +1,11 @@
 import assert from 'node:assert/strict';
-import { readFile, readdir } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 
-import { withoutTags } from '../lib/html-text.ts';
-import { openBuiltSitePage } from '../lib/browser-test-support.ts';
-import { PUBLIC_COURSE_PAGES } from './public-course-pages.ts';
 import { EXAMPLE_MARKDOWN } from '../guides/guide-content.ts';
+import { withoutTags } from '../lib/html-text.ts';
+import { openBuiltSitePage } from '../site/pages/browser-test-support.ts';
 import {
   compareLiteralNodes,
   extractMarkdownArtifactIdentifiers,
@@ -14,6 +13,7 @@ import {
   type LiteralMismatch,
   type LiteralNode,
 } from './bilingual-literals.ts';
+import { PUBLIC_COURSE_PAGES } from './public-course-pages.ts';
 import { isRussianCode } from './russian-catalog-test-support.ts';
 const guideRoot = resolve(process.cwd(), 'docs/pages/sdlc-development/guides');
 const templatePre = (...ids: number[]) => new Map(ids.map((i) => [i, 'template' as const]));
@@ -428,7 +428,7 @@ await test('the built DOM preserves code and pre text across all 48 EN/RU route 
 
   const routes = PUBLIC_COURSE_PAGES;
   assert.equal(routes.length, 48);
-  const failures: Array<{ route: string; mismatches: LiteralMismatch[] }> = [];
+  const failures: { route: string; mismatches: LiteralMismatch[] }[] = [];
   for (const route of routes) {
     const localeNodes: LiteralNode[][] = [];
     for (const locale of ['en', 'ru'] as const) {

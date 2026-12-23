@@ -140,4 +140,3 @@
     timeOf, endOf, speechEnd, layout: LAYOUT, scene, header, subtitles, kinetic, editor, keycard, screen, goals, aside, path, gitGraph,
     stageIn, stageOut, swap, popIn, popOut, icons: ICONS, token: css, mdClasses, mdRender, splitSpan, sentenceSpans,
   };
-})();

@@ -19,6 +19,20 @@
       "count": 1
     }
   },
+  "docs/pages/sdlc-development/analytics-process-sdd/04-deck-script.js": {
+    "@typescript-eslint/no-magic-numbers": {
+      "count": 3
+    },
+    "no-param-reassign": {
+      "count": 2
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 3
+    },
+    "sonarjs/no-duplicate-string": {
+      "count": 1
+    }
+  },
   "docs/pages/sdlc-development/course-motion.ts": {
     "@typescript-eslint/dot-notation": {
       "count": 1
@@ -842,9 +856,6 @@
   "scripts/gates/boundaries-gate.test.ts": {
     "@typescript-eslint/use-unknown-in-catch-callback-variable": {
       "count": 1
-    },
-    "simple-import-sort/imports": {
-      "count": 1
     }
   },
   "scripts/gates/corp-guard-batch.test.ts": {
@@ -1327,16 +1338,10 @@
     "@typescript-eslint/prefer-nullish-coalescing": {
       "count": 2
     },
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 2
-    },
     "max-depth": {
       "count": 3
     },
     "no-continue": {
-      "count": 1
-    },
-    "simple-import-sort/imports": {
       "count": 1
     },
     "sonarjs/cognitive-complexity": {
@@ -1448,9 +1453,6 @@
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 2
     },
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 2
-    },
     "max-depth": {
       "count": 10
     },
@@ -1459,9 +1461,6 @@
     },
     "no-continue": {
       "count": 4
-    },
-    "simple-import-sort/imports": {
-      "count": 1
     },
     "sonarjs/cognitive-complexity": {
       "count": 5
@@ -1888,9 +1887,6 @@
   "scripts/guides/presentation/learner-guide-inline-typography.test.ts": {
     "@typescript-eslint/restrict-template-expressions": {
       "count": 4
-    },
-    "simple-import-sort/imports": {
-      "count": 1
     }
   },
   "scripts/guides/presentation/learner-guide-presentation-order.test.ts": {
@@ -2144,12 +2140,6 @@
     }
   },
   "scripts/i18n/bilingual-content-coverage.test.ts": {
-    "@typescript-eslint/array-type": {
-      "count": 3
-    },
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 1
-    },
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 2
     },
@@ -2162,22 +2152,11 @@
     "no-nested-ternary": {
       "count": 1
     },
-    "simple-import-sort/imports": {
-      "count": 1
-    },
     "sonarjs/cognitive-complexity": {
       "count": 4
     }
   },
-  "scripts/i18n/bilingual-copy-pre.test.ts": {
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 1
-    }
-  },
   "scripts/i18n/bilingual-literals.test.ts": {
-    "@typescript-eslint/array-type": {
-      "count": 1
-    },
     "@typescript-eslint/no-confusing-void-expression": {
       "count": 1
     },
@@ -2185,9 +2164,6 @@
       "count": 9
     },
     "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    },
-    "simple-import-sort/imports": {
       "count": 1
     },
     "sonarjs/cognitive-complexity": {
@@ -2467,12 +2443,6 @@
     }
   },
   "scripts/i18n/hebrew/hebrew-pre-browser.test.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 2
-    },
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 2
-    },
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 3
     },
@@ -2483,9 +2453,6 @@
       "count": 1
     },
     "no-continue": {
-      "count": 1
-    },
-    "simple-import-sort/imports": {
       "count": 1
     },
     "sonarjs/cognitive-complexity": {
@@ -2886,14 +2853,6 @@
       "count": 1
     }
   },
-  "scripts/lib/browser-test-support.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 1
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    }
-  },
   "scripts/lib/bundle-browser-script.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 1
@@ -3133,9 +3092,6 @@
     }
   },
   "scripts/site/layout/analytics-deck-390.test.ts": {
-    "simple-import-sort/imports": {
-      "count": 1
-    },
     "sonarjs/cognitive-complexity": {
       "count": 1
     }
@@ -3197,9 +3153,6 @@
     }
   },
   "scripts/site/layout/course-figure-margin-browser.test.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 1
-    },
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 1
     },
@@ -3258,9 +3211,6 @@
     "max-depth": {
       "count": 10
     },
-    "max-lines-per-function": {
-      "count": 1
-    },
     "max-params": {
       "count": 1
     },
@@ -3285,9 +3235,6 @@
       "count": 1
     },
     "no-continue": {
-      "count": 1
-    },
-    "simple-import-sort/imports": {
       "count": 1
     },
     "sonarjs/cognitive-complexity": {
@@ -3332,14 +3279,8 @@
     }
   },
   "scripts/site/layout/lesson-first-paint-browser.test.ts": {
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 1
-    },
     "@typescript-eslint/no-non-null-assertion": {
       "count": 2
-    },
-    "simple-import-sort/imports": {
-      "count": 1
     },
     "sonarjs/cognitive-complexity": {
       "count": 1
@@ -3661,23 +3602,14 @@
     }
   },
   "scripts/site/pages/analytics-deck-language-switch.test.ts": {
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 1
-    },
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 1
     },
     "max-depth": {
       "count": 1
-    },
-    "simple-import-sort/imports": {
-      "count": 1
     }
   },
   "scripts/site/pages/analytics-deck-speaker-notes.test.ts": {
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 2
-    },
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 7
     },
@@ -3840,9 +3772,6 @@
     }
   },
   "scripts/site/pages/site-browser.test.ts": {
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 2
-    },
     "@typescript-eslint/no-non-null-assertion": {
       "count": 2
     },
@@ -5165,17 +5094,7 @@
       "count": 1
     }
   },
-  "scripts/video/sound/voice-synthesis-intent.test.ts": {
-    "simple-import-sort/imports": {
-      "count": 1
-    }
-  },
-  "scripts/video/sound/voice-synthesis-landing.test.ts": {
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/video/sound/voice-synthesis-test-support.ts": {
+  "scripts/video/sound/voice-synthesis-intent.test/workspace.ts": {
     "@typescript-eslint/no-magic-numbers": {
       "count": 2
     },
@@ -5191,9 +5110,11 @@
     "no-continue": {
       "count": 1
     },
-    "simple-import-sort/imports": {
+    "sonarjs/cognitive-complexity": {
       "count": 1
-    },
+    }
+  },
+  "scripts/video/sound/voice-synthesis-landing.test.ts": {
     "sonarjs/cognitive-complexity": {
       "count": 1
     }
@@ -5386,6 +5307,160 @@
     },
     "sonarjs/cognitive-complexity": {
       "count": 2
+    }
+  },
+  "video/_shared/kit/long.js": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 8
+    },
+    "sonarjs/comment-regex": {
+      "count": 10
+    }
+  },
+  "video/_shared/kit/parts/01-core.js": {
+    "max-params": {
+      "count": 3
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "no-param-reassign": {
+      "count": 4
+    },
+    "no-unused-vars": {
+      "count": 9
+    },
+    "sonarjs/comment-regex": {
+      "count": 6
+    }
+  },
+  "video/_shared/kit/parts/02-text.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    },
+    "no-continue": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 9
+    },
+    "no-param-reassign": {
+      "count": 7
+    },
+    "no-unused-vars": {
+      "count": 5
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 8
+    },
+    "sonarjs/comment-regex": {
+      "count": 13
+    }
+  },
+  "video/_shared/kit/parts/03-editor.js": {
+    "max-lines-per-function": {
+      "count": 2
+    },
+    "max-params": {
+      "count": 2
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "no-param-reassign": {
+      "count": 3
+    },
+    "no-unused-vars": {
+      "count": 3
+    },
+    "no-useless-assignment": {
+      "count": 1
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 2
+    },
+    "sonarjs/comment-regex": {
+      "count": 8
+    }
+  },
+  "video/_shared/kit/parts/04-screen.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 1
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 3
+    },
+    "sonarjs/comment-regex": {
+      "count": 14
+    }
+  },
+  "video/_shared/kit/parts/05-stage.js": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 3
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 2
+    },
+    "sonarjs/comment-regex": {
+      "count": 7
+    }
+  },
+  "video/_shared/kit/people.js": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    },
+    "no-param-reassign": {
+      "count": 4
+    },
+    "sonarjs/comment-regex": {
+      "count": 8
+    }
+  },
+  "video/_shared/kit/sketch.js": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "no-param-reassign": {
+      "count": 1
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    },
+    "sonarjs/comment-regex": {
+      "count": 3
     }
   },
   "video/_shared/pilot-en/align-local-narration.ts": {
@@ -6549,6 +6624,11 @@
       "count": 1
     },
     "simple-import-sort/imports": {
+      "count": 1
+    }
+  },
+  "video/block-dark-factory/film/kit/sketches.js": {
+    "sonarjs/comment-regex": {
       "count": 1
     }
   },
@@ -8259,6 +8339,79 @@
       "count": 1
     }
   },
+  "video/et-film-long/film/work/scenes/01.js": {
+    "functional/no-let": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 1
+    },
+    "sonarjs/comment-regex": {
+      "count": 7
+    }
+  },
+  "video/et-film-long/film/work/scenes/02.js": {
+    "sonarjs/comment-regex": {
+      "count": 3
+    }
+  },
+  "video/et-film-long/film/work/scenes/03.js": {
+    "functional/no-let": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 1
+    },
+    "sonarjs/comment-regex": {
+      "count": 5
+    }
+  },
+  "video/et-film-long/film/work/scenes/04.js": {
+    "no-unused-vars": {
+      "count": 4
+    },
+    "sonarjs/comment-regex": {
+      "count": 4
+    }
+  },
+  "video/et-film-long/film/work/scenes/05.js": {
+    "no-unused-vars": {
+      "count": 1
+    },
+    "sonarjs/comment-regex": {
+      "count": 8
+    }
+  },
+  "video/et-film-long/film/work/scenes/06.js": {
+    "max-params": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 1
+    },
+    "sonarjs/comment-regex": {
+      "count": 4
+    }
+  },
+  "video/et-film-long/film/work/scenes/07.js": {
+    "functional/no-let": {
+      "count": 1
+    },
+    "no-param-reassign": {
+      "count": 1
+    },
+    "sonarjs/comment-regex": {
+      "count": 6
+    }
+  },
+  "video/et-film-long/film/work/scenes/08.js": {
+    "no-unused-vars": {
+      "count": 1
+    },
+    "sonarjs/comment-regex": {
+      "count": 2
+    }
+  },
   "video/landing-hero-team/film/tools/make-vtt.ts": {
     "@typescript-eslint/consistent-type-definitions": {
       "count": 2
@@ -8351,6 +8504,124 @@
       "count": 1
     }
   },
+  "video/landing-overview-long2/film/work/scenes/01.js": {
+    "sonarjs/comment-regex": {
+      "count": 4
+    }
+  },
+  "video/landing-overview-long2/film/work/scenes/02.js": {
+    "sonarjs/comment-regex": {
+      "count": 2
+    }
+  },
+  "video/landing-overview-long2/film/work/scenes/03.js": {
+    "no-unused-vars": {
+      "count": 1
+    },
+    "sonarjs/comment-regex": {
+      "count": 5
+    }
+  },
+  "video/landing-overview-long2/film/work/scenes/04.js": {
+    "max-params": {
+      "count": 2
+    },
+    "no-unused-vars": {
+      "count": 5
+    },
+    "sonarjs/comment-regex": {
+      "count": 3
+    }
+  },
+  "video/landing-overview-long2/film/work/scenes/05.js": {
+    "functional/no-let": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 2
+    },
+    "sonarjs/comment-regex": {
+      "count": 5
+    }
+  },
+  "video/landing-overview-long2/film/work/scenes/06.js": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 3
+    },
+    "sonarjs/comment-regex": {
+      "count": 8
+    }
+  },
+  "video/landing-overview-long2/film/work/scenes/07.js": {
+    "sonarjs/comment-regex": {
+      "count": 4
+    }
+  },
+  "video/landing-overview-long2/film/work/scenes/08.js": {
+    "max-params": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 1
+    },
+    "sonarjs/comment-regex": {
+      "count": 2
+    }
+  },
+  "video/landing-overview-long2/film/work/scenes/09.js": {
+    "max-params": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 1
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    },
+    "sonarjs/comment-regex": {
+      "count": 4
+    }
+  },
+  "video/landing-overview-long2/film/work/scenes/10.js": {
+    "max-params": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 3
+    },
+    "sonarjs/comment-regex": {
+      "count": 5
+    }
+  },
+  "video/landing-overview-sections/film/kit/pagewin.js": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 4
+    },
+    "no-param-reassign": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 2
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    },
+    "sonarjs/comment-regex": {
+      "count": 5
+    }
+  },
   "video/landing-overview-sections/film/tools/estimate-align.ts": {
     "@typescript-eslint/no-misused-spread": {
       "count": 1
@@ -8434,6 +8705,36 @@
       "count": 1
     }
   },
+  "video/landing-overview-sections/film/work/scenes/01.js": {
+    "sonarjs/comment-regex": {
+      "count": 4
+    }
+  },
+  "video/landing-overview-sections/film/work/scenes/02.js": {
+    "sonarjs/comment-regex": {
+      "count": 6
+    }
+  },
+  "video/landing-overview-sections/film/work/scenes/03.js": {
+    "sonarjs/comment-regex": {
+      "count": 2
+    }
+  },
+  "video/landing-overview-sections/film/work/scenes/04.js": {
+    "sonarjs/comment-regex": {
+      "count": 2
+    }
+  },
+  "video/landing-overview-sections/film/work/scenes/05.js": {
+    "sonarjs/comment-regex": {
+      "count": 1
+    }
+  },
+  "video/landing-overview-sections/film/work/scenes/06.js": {
+    "sonarjs/comment-regex": {
+      "count": 3
+    }
+  },
   "video/landing-overview-sections/film/work/section-removal/assemble.ts": {
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 2
@@ -8482,6 +8783,17 @@
       "count": 4
     }
   },
+  "video/landing-pdlc/film/kit/sketches.js": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    },
+    "sonarjs/comment-regex": {
+      "count": 2
+    }
+  },
   "video/landing-pdlc/film/tools/build-captions.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 11
@@ -8528,6 +8840,26 @@
     },
     "simple-import-sort/imports": {
       "count": 1
+    }
+  },
+  "video/landing-route/film/kit/pagewin.js": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 4
+    },
+    "no-param-reassign": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 2
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    },
+    "sonarjs/comment-regex": {
+      "count": 5
     }
   },
   "video/landing-route/film/tools/assemble-en.ts": {
@@ -8674,6 +9006,31 @@
       "count": 1
     }
   },
+  "video/landing-route/film/work/scenes/01.js": {
+    "sonarjs/comment-regex": {
+      "count": 8
+    }
+  },
+  "video/landing-route/film/work/scenes/02.js": {
+    "sonarjs/comment-regex": {
+      "count": 9
+    }
+  },
+  "video/landing-route/film/work/scenes/03.js": {
+    "sonarjs/comment-regex": {
+      "count": 2
+    }
+  },
+  "video/landing-route/film/work/scenes/04.js": {
+    "sonarjs/comment-regex": {
+      "count": 3
+    }
+  },
+  "video/landing-route/film/work/scenes/05.js": {
+    "sonarjs/comment-regex": {
+      "count": 2
+    }
+  },
   "video/landing-route/pilot-en/capture.ts": {
     "max-depth": {
       "count": 1
@@ -8700,6 +9057,20 @@
     },
     "simple-import-sort/imports": {
       "count": 1
+    }
+  },
+  "video/landing-team-long/film/kit/team.js": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 2
+    },
+    "no-unused-vars": {
+      "count": 1
+    },
+    "sonarjs/comment-regex": {
+      "count": 5
     }
   },
   "video/landing-team-long/film/tools/build-vo.ts": {
@@ -8787,6 +9158,72 @@
     },
     "simple-import-sort/imports": {
       "count": 1
+    }
+  },
+  "video/landing-team-long/film/work/scenes/01.js": {
+    "functional/no-let": {
+      "count": 1
+    },
+    "sonarjs/comment-regex": {
+      "count": 2
+    }
+  },
+  "video/landing-team-long/film/work/scenes/02.js": {
+    "sonarjs/comment-regex": {
+      "count": 1
+    }
+  },
+  "video/landing-team-long/film/work/scenes/06.js": {
+    "functional/no-let": {
+      "count": 1
+    },
+    "sonarjs/comment-regex": {
+      "count": 2
+    }
+  },
+  "video/landing-team-long/film/work/scenes/07.js": {
+    "functional/no-let": {
+      "count": 1
+    },
+    "sonarjs/comment-regex": {
+      "count": 3
+    }
+  },
+  "video/landing-team-long/film/work/scenes/08.js": {
+    "max-params": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "video/landing-team-long/film/work/scenes/09.js": {
+    "max-params": {
+      "count": 2
+    }
+  },
+  "video/landing-team-long/film/work/scenes/10.js": {
+    "no-unused-vars": {
+      "count": 3
+    }
+  },
+  "video/landing-team-long/film/work/scenes/11.js": {
+    "sonarjs/comment-regex": {
+      "count": 2
+    }
+  },
+  "video/pdlc-guide-long/film/kit/guide.js": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 2
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    },
+    "sonarjs/comment-regex": {
+      "count": 7
     }
   },
   "video/pdlc-guide-long/film/tools/build.ts": {
@@ -8894,6 +9331,41 @@
       "count": 1
     },
     "max-params": {
+      "count": 1
+    }
+  },
+  "video/pdlc-guide-short/film/work/scenes/02.js": {
+    "sonarjs/comment-regex": {
+      "count": 1
+    }
+  },
+  "video/pdlc-guide-short/film/work/scenes/03.js": {
+    "sonarjs/comment-regex": {
+      "count": 1
+    }
+  },
+  "video/pdlc-guide-short/film/work/scenes/04.js": {
+    "sonarjs/comment-regex": {
+      "count": 1
+    }
+  },
+  "video/pdlc-guide-short/film/work/scenes/05.js": {
+    "sonarjs/comment-regex": {
+      "count": 1
+    }
+  },
+  "video/pdlc-guide-short/film/work/scenes/06.js": {
+    "sonarjs/comment-regex": {
+      "count": 1
+    }
+  },
+  "video/pdlc-guide-short/film/work/scenes/07.js": {
+    "sonarjs/comment-regex": {
+      "count": 1
+    }
+  },
+  "video/pdlc-guide-short/film/work/scenes/08.js": {
+    "sonarjs/comment-regex": {
       "count": 1
     }
   },

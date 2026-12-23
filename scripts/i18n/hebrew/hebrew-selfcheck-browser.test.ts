@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
+import { openBuiltSitePage } from '../../site/pages/browser-test-support.ts';
 
 await test('the self-check, the last card and the reset question speak Hebrew in the browser', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'hebrew-selfcheck-');

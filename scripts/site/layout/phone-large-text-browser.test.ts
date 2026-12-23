@@ -7,7 +7,8 @@ import {
   launchTestBrowser,
   openBuiltSitePage,
   restrictPageToOrigin,
-} from '../../lib/browser-test-support.ts';
+} from '../pages/browser-test-support.ts';
+import { addFilmControls } from './phone-film-controls.ts';
 import {
   applyTextScale,
   installPhoneText,
@@ -16,7 +17,6 @@ import {
   setPhoneWidth,
   type ScaleMode,
 } from './phone-text-probe.ts';
-import { addFilmControls } from './phone-film-controls.ts';
 
 /** One page of every type: the map, the course list, lessons, maturity maps, reference, examples, the deck. */
 const PAGES = [

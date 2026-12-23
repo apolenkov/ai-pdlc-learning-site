@@ -3,7 +3,7 @@ import test, { type TestContext } from 'node:test';
 
 import type { Page } from 'puppeteer-core';
 
-import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
+import { openBuiltSitePage } from '../pages/browser-test-support.ts';
 
 const frame = (page: Page): Promise<void> =>
   page.evaluate(

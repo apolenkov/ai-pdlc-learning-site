@@ -1,16 +1,16 @@
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
-import { join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 
 import type { Page } from 'puppeteer-core';
 
-import { openBuiltSitePage } from '../lib/browser-test-support.ts';
-import { buildLearningSite } from '../site/build/build-learning-pages.ts';
-import { EXAMPLE_MARKDOWN } from '../guides/guide-content.ts';
-import { PUBLIC_COURSE_PAGES } from './public-course-pages.ts';
 import { truncateContext } from '../../docs/pages/sdlc-development/guides/renderer/copy-buttons.ts';
+import { EXAMPLE_MARKDOWN } from '../guides/guide-content.ts';
+import { buildLearningSite } from '../site/build/build-learning-pages.ts';
+import { openBuiltSitePage, waitForPaint } from '../site/pages/browser-test-support.ts';
+import { PUBLIC_COURSE_PAGES } from './public-course-pages.ts';
 
 const translatableAttributes = [
   'alt',
@@ -32,10 +32,7 @@ const pageHref = (locale: 'en' | 'ru', route: string): string =>
 const openStablePage = async (page: Page, url: string): Promise<void> => {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   await page.waitForNetworkIdle({ idleTime: 100, timeout: 5_000 });
-  await page.evaluate(
-    () =>
-      new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
-  );
+  await waitForPaint(page);
 };
 
 const missingLiteralTokens = async (page: Page, tokens: string[]): Promise<string[]> =>
@@ -64,7 +61,7 @@ type CoverageScan = Readonly<{
   text: string[];
   attributes: string[];
   missingLiteralTokens: string[];
-  terminalCopyLabels: Array<{ aria: string; firstLine: string }>;
+  terminalCopyLabels: { aria: string; firstLine: string }[];
 }>;
 
 const scanEnglishPage = async (page: Page, literalTokens: string[]): Promise<CoverageScan> =>
@@ -91,7 +88,7 @@ const scanEnglishPage = async (page: Page, literalTokens: string[]): Promise<Cov
           text.push((node.textContent ?? '').trim());
       }
       const attributes: string[] = [];
-      const terminalCopyLabels: Array<{ aria: string; firstLine: string }> = [];
+      const terminalCopyLabels: { aria: string; firstLine: string }[] = [];
       const terminalCopyLabel = (
         element: Element,
         name: string,
@@ -218,7 +215,7 @@ await test('the active public-source inventory has paired real EN and RU content
 
 await test('every English page renders without Russian UI or prose', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'bilingual-content-');
-  const failures: Array<{ route: string; text: string[]; attributes: string[] }> = [];
+  const failures: { route: string; text: string[]; attributes: string[] }[] = [];
   const routes = PUBLIC_COURSE_PAGES;
   assert.equal(
     routes.length,
