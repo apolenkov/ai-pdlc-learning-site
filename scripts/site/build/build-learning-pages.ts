@@ -8,6 +8,7 @@ import { importRussianEdition } from '../../i18n/edition/hooks.ts';
 import { addHebrewRoutes } from '../../i18n/hebrew/routes.ts';
 import { assertTranslated } from '../../i18n/untranslated-text.ts';
 import { courseNavigationRow } from '../navigation/site-navigation-contract.ts';
+import { notFoundEntries } from '../pages/not-found-page.ts';
 import { addNextStepNavigation } from '../pages/page-next-step.ts';
 import { placeHtml, planCoursePages, type SiteEntry } from './course-pages.ts';
 
@@ -119,7 +120,8 @@ export const planLearningSite = async (): Promise<SiteEntry[]> => {
   const localized = await addHebrewRoutes(bilingual, english, ROOT, placeHtml);
   const site = addNextStepNavigation(await addRussianNextSteps(localized, true), ROOT);
   assertTranslated(site, { ru: 'ru/', he: 'he/' });
-  return site;
+  // One 404.html answers for the whole published site, so it has no copies in the language folders.
+  return [...site, ...(await notFoundEntries(ROOT))];
 };
 
 /** Build the whole course site into `outputDir`. Sources are only read, never written. */

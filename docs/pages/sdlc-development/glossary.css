@@ -60,18 +60,14 @@
 
   /* The term the address names: the surface and a thicker line, not colour alone. */
   .reference-section--glossary .reference-glossary-row:target {
+    margin-inline: calc(-1 * var(--course-space-2));
+    padding-inline: var(--course-space-2);
     background: var(--course-green-soft);
   }
 
   .reference-page .reference-section--glossary .reference-glossary-row:target dt a {
     text-decoration-color: currentcolor;
     text-decoration-thickness: 2px;
-  }
-
-  @media (width >= 760px) {
-    .reference-section--glossary .reference-glossary-row:target dt {
-      padding-inline-start: var(--course-space-2);
-    }
   }
 
   @media (width >= 1024px) {

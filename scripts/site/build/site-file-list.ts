@@ -71,6 +71,9 @@ const rootSiteFiles = [
 
 /** Published files include a complete asset mirror for each locale. Retired route stubs are asserted separately. */
 export const SITE_FILE_LIST = [
+  '404.html',
+  'not-found.css',
+  'not-found.js',
   'he/hebrew-runtime.js',
   'he/hebrew.css',
   ...rootSiteFiles
