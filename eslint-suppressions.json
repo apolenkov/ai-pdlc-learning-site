@@ -8682,35 +8682,13 @@
       "count": 1
     },
     "no-unused-vars": {
-      "count": 2
+      "count": 1
     },
     "sonarjs/cognitive-complexity": {
       "count": 1
     },
     "sonarjs/comment-regex": {
       "count": 5
-    }
-  },
-  "video/landing-route/film/tools/assemble-en.ts": {
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    },
-    "simple-import-sort/imports": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "video/landing-route/film/tools/assemble.ts": {
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 2
-    },
-    "simple-import-sort/imports": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
     }
   },
   "video/landing-route/film/tools/estimate-align.ts": {
@@ -8755,7 +8733,7 @@
       "count": 1
     },
     "@typescript-eslint/no-non-null-assertion": {
-      "count": 11
+      "count": 10
     },
     "@typescript-eslint/no-unnecessary-type-parameters": {
       "count": 1
@@ -8799,11 +8777,6 @@
       "count": 1
     }
   },
-  "video/landing-route/film/tools/pin-media.ts": {
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    }
-  },
   "video/landing-route/film/tools/shoot-page.ts": {
     "max-depth": {
       "count": 1
@@ -8832,42 +8805,6 @@
       "count": 1
     },
     "simple-import-sort/imports": {
-      "count": 1
-    }
-  },
-  "video/landing-route/film/work/scenes/01.js": {
-    "sonarjs/comment-regex": {
-      "count": 8
-    }
-  },
-  "video/landing-route/film/work/scenes/02.js": {
-    "sonarjs/comment-regex": {
-      "count": 9
-    }
-  },
-  "video/landing-route/film/work/scenes/03.js": {
-    "sonarjs/comment-regex": {
-      "count": 2
-    }
-  },
-  "video/landing-route/film/work/scenes/04.js": {
-    "sonarjs/comment-regex": {
-      "count": 3
-    }
-  },
-  "video/landing-route/film/work/scenes/05.js": {
-    "sonarjs/comment-regex": {
-      "count": 2
-    }
-  },
-  "video/landing-route/pilot-en/capture.ts": {
-    "max-depth": {
-      "count": 1
-    },
-    "simple-import-sort/imports": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
       "count": 1
     }
   },

@@ -54,33 +54,16 @@ await test('the landing manifest pins the tracked poster, captions and chapter f
   const deepgramCues = landingVttCues(
     await readFile(join(source, localized!.en.captions.file), 'utf8'),
   );
-  assert.equal(
-    deepgramCues.length,
-    17,
-    'Deepgram landing subtitles map to the 17 synthesized cue slots',
-  );
-  assert.deepEqual(
-    deepgramCues.map((cue) => cue.text),
-    baselineCues.map((cue) => cue.text),
-    'Deepgram track keeps the approved EN cue text',
-  );
+  assert.equal(deepgramCues.length, 14, 'Deepgram landing subtitles follow the 14 spoken phrases');
+  assert.deepEqual(deepgramCues, baselineCues, 'Deepgram track keeps the EN cue text and timing');
   for (const [index, cue] of deepgramCues.entries()) {
-    const baseline = baselineCues[index];
-    assert.ok(baseline);
-    assert.equal(
-      cue.start,
-      baseline.start,
-      `landing cue ${index + 1} keeps its composed start slot`,
-    );
     assert.ok(cue.end > cue.start, `landing cue ${index + 1} has positive duration`);
-    assert.ok(cue.end <= 70.6, `landing cue ${index + 1} ends within the video`);
-    if (index < 16)
-      assert.equal(cue.end, baseline.end, `landing cue ${index + 1} keeps its slot end`);
+    assert.ok(cue.end <= 59.3, `landing cue ${index + 1} ends within the video`);
   }
   assert.equal(
     deepgramCues.at(-1)?.end,
-    70.228,
-    'cue 17 ends when its 3.408-second composed speech ends (66.820 + 3.408), before 0.372 seconds of trailing silence',
+    57.808,
+    'cue 14 ends 0.2 seconds after its last word, before the silent end of the film',
   );
   const chapters = await readFile(join(source, tracks.chapters.file), 'utf8');
   assert.deepEqual(

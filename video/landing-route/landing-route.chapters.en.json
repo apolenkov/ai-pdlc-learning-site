@@ -17,36 +17,36 @@
     "start": 12.5,
     "titleStart": 12.5,
     "speechStart": 12.5,
-    "end": 35.4
+    "end": 35.5
   },
   {
     "n": 3,
     "title": "Intent and Planning",
     "step": null,
     "chapter": "Intent and Planning",
-    "start": 35.4,
-    "titleStart": 35.4,
-    "speechStart": 35.4,
-    "end": 50.3
+    "start": 35.5,
+    "titleStart": 35.5,
+    "speechStart": 35.5,
+    "end": 43.3
   },
   {
     "n": 4,
     "title": "Analysis",
     "step": null,
     "chapter": "Analysis",
-    "start": 50.3,
-    "titleStart": 50.3,
-    "speechStart": 50.3,
-    "end": 58.9
+    "start": 43.3,
+    "titleStart": 43.3,
+    "speechStart": 43.3,
+    "end": 48.7
   },
   {
     "n": 5,
     "title": "Reference guides",
     "step": null,
     "chapter": "Reference guides",
-    "start": 58.9,
-    "titleStart": 58.9,
-    "speechStart": 58.9,
-    "end": 70.6
+    "start": 48.7,
+    "titleStart": 48.7,
+    "speechStart": 48.7,
+    "end": 59.3
   }
 ]

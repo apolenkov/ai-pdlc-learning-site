@@ -9,34 +9,34 @@
   },
   {
     "n": 2,
-    "duration": 22.9,
+    "duration": 23,
     "chapter": "Карта PDLC",
     "title": "Карта PDLC",
     "audio": "assets/vo/scene-02.mp3",
-    "audioDuration": 21.32
+    "audioDuration": 19.76
   },
   {
     "n": 3,
-    "duration": 14.9,
+    "duration": 7.8,
     "chapter": "Намерение и план",
     "title": "Намерение и план",
     "audio": "assets/vo/scene-03.mp3",
-    "audioDuration": 13.33
+    "audioDuration": 6.21
   },
   {
     "n": 4,
-    "duration": 8.6,
+    "duration": 5.4,
     "chapter": "Анализ",
     "title": "Анализ",
     "audio": "assets/vo/scene-04.mp3",
-    "audioDuration": 7.09
+    "audioDuration": 1.77
   },
   {
     "n": 5,
-    "duration": 11.7,
+    "duration": 10.6,
     "chapter": "Справка",
     "title": "Справка",
     "audio": "assets/vo/scene-05.mp3",
-    "audioDuration": 9.1
+    "audioDuration": 7.5
   }
 ]

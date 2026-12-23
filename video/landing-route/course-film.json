@@ -15,18 +15,18 @@
       "captions": {
         "ru": {
           "file": "ru-audio.ru.vtt",
-          "size": 2096,
-          "sha256": "5c46b7c43c43dde113df7beb974d45a0574b700b775d266f47b2879ea10e36c7"
+          "size": 1603,
+          "sha256": "e8899197efa982dd2bb4b3b5b22044b323d15b84dd87719a2da642409163c13b"
         },
         "en": {
           "file": "ru-audio.en.vtt",
-          "size": 1484,
-          "sha256": "74ce4d12b34d00ee86251805ff128123816332fe343c782e3b7d1a90a3cb06d9"
+          "size": 1125,
+          "sha256": "f1628baf4c944740650f1ce00888bc689de3e965c4a035472c227fc9f0e9a542"
         },
         "he": {
           "file": "ru-audio.he.vtt",
-          "size": 1898,
-          "sha256": "fc7a40cee1c788819f789d2f143a6eab41d5f5a131b5014d0685fc50e736082e"
+          "size": 1434,
+          "sha256": "5ca4e2ca92af05829b71a087f2de3c6feaf1201b03e7373672b47e7491ef46e3"
         }
       }
     },
@@ -39,18 +39,18 @@
       "captions": {
         "ru": {
           "file": "en-audio.ru.vtt",
-          "size": 2053,
-          "sha256": "466912b4ebbac86426377a958040baeed09b216160775dcaf43f720b1ec8c21a"
+          "size": 1569,
+          "sha256": "c01cd1ef657824e11e6ee87e93e844c42846b6d117dc4a69acec20080c8f23c4"
         },
         "en": {
           "file": "en-audio.en.vtt",
-          "size": 1484,
-          "sha256": "2882f59643dafcb3c8dddd9dd9906203a08280d3805514702d77ffe752aa3f3e"
+          "size": 1125,
+          "sha256": "5a9541b01e2e391765d39dd6f4225b6ad4e03f256f48317ec6ea6db34df2dff8"
         },
         "he": {
           "file": "en-audio.he.vtt",
-          "size": 1898,
-          "sha256": "de4bb38bb0c99e5a466a42b5bc648c4938593385fae3f6ad77a8bf7b88906dd7"
+          "size": 1434,
+          "sha256": "46f7c62f268b9aece630e6316bf60ba41126edb7a38396f7df0ac54a06efcaef"
         }
       }
     }

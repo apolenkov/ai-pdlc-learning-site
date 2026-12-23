@@ -12,13 +12,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const voiceId = 'zWSsRd3J6WyZFl12aGMB';
 const modelId = 'eleven_v4';
 const sceneSpeeds = [0.85, 1.15, 1.15, 1.15, 1.15];
-const sceneGroups = [
-  [1, 2, 3],
-  [4, 5, 6, 7, 8],
-  [9, 10, 11, 12],
-  [13, 14],
-  [15, 16, 17],
-];
+const sceneGroups = [[1, 2, 3], [4, 5, 6, 7, 8], [9, 10], [11], [12, 13, 14]];
 const sceneDurations = JSON.parse<{ duration: number }[]>(
   readFileSync(join(root, 'scenes.json'), 'utf8'),
 ).map(({ duration }: { duration: number }) => duration);
@@ -32,7 +26,7 @@ const captions = blocks.flatMap((block) => {
 });
 assert.deepEqual(
   captions.map(({ cue }) => cue),
-  Array.from({ length: 17 }, (_, i) => i + 1),
+  Array.from({ length: 14 }, (_, i) => i + 1),
 );
 const texts = sceneGroups.map((group) => group.map((cue) => captions[cue - 1]!.text).join(' '));
 const selectedScenes = process.argv[2]
@@ -45,7 +39,7 @@ writeFileSync(
   [
     '# English narration for the landing film',
     '',
-    'Allan, eleven_v4, language en. Scene 1 uses speed 0.85 to match the original lead; scenes 2–5 use speed 1.15 to fit their scene lengths. Source VTT has 17 cues, grouped by scene.',
+    'Allan, eleven_v4, language en. Scene 1 uses speed 0.85 to match the original lead; scenes 2–5 use speed 1.15 to fit their scene lengths. Source VTT has 14 cues, grouped by scene.',
     '',
     ...texts.map((text, index) => `**${index + 1}. Scene ${index + 1}** ${text}`),
     '',

@@ -65,7 +65,6 @@ const config: KnipConfig = {
     'video/block-0/pilot-en/prepare.ts',
     'video/block-r1/pilot-en/prepare.ts',
     'video/block-r1/pilot-en/retime.ts',
-    'video/landing-route/pilot-en/capture.ts',
     'video/landing-route/pilot-en/prepare.ts',
     'video/voice-intent.ts',
     'video/voice-landing.ts',

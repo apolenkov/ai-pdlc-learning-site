@@ -17,14 +17,8 @@ const cues = original.split(/\n\s*\n/u).flatMap((block) => {
   if (lines.length < 3 || !lines[1]!.includes('-->')) return [];
   return [{ id: lines[0]!, text: lines.slice(2).join(' ').trim() }];
 });
-const groups = [
-  [0, 1, 2],
-  [3, 4, 5, 6, 7],
-  [8, 9, 10, 11],
-  [12, 13],
-  [14, 15, 16],
-];
-const chapters: { end: number; speechStart: number }[] = JSON.parse(
+const groups = [[0, 1, 2], [3, 4, 5, 6, 7], [8, 9], [10], [11, 12, 13]];
+const chapters: { end: number }[] = JSON.parse(
   readFileSync(join(videoRoot, 'landing-route.chapters.json'), 'utf8'),
 );
 const sceneDurations = JSON.parse<{ duration: number }[]>(
@@ -41,7 +35,7 @@ const formatTime = (seconds: number) => {
   return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(remainder).padStart(2, '0')}.${String(normalizedMillis).padStart(3, '0')}`;
 };
 
-assert.equal(cues.length, 17);
+assert.equal(cues.length, 14);
 type Cue = { id: string; text: string; start: number; end: number };
 const generated: Cue[] = [];
 let sceneOffset = 0;
@@ -67,10 +61,9 @@ for (let sceneIndex = 0; sceneIndex < groups.length; sceneIndex += 1) {
     let lastCharacter = phraseStart + cue.text.length - 1;
     while (lastCharacter > firstCharacter && !/[\p{L}\p{N}]/u.test(sceneText[lastCharacter]!))
       lastCharacter -= 1;
-    // The first chapter opens with two seconds of picture before the narrator speaks.
-    const speechOffset = chapters[sceneIndex]!.speechStart;
-    const start = alignment.character_start_times_seconds[firstCharacter]! + speechOffset;
-    const end = alignment.character_end_times_seconds[lastCharacter]! + speechOffset + 0.2;
+    // Every recording starts with its scene; the first one keeps the two silent seconds of the intro.
+    const start = alignment.character_start_times_seconds[firstCharacter]! + sceneOffset;
+    const end = alignment.character_end_times_seconds[lastCharacter]! + sceneOffset + 0.2;
     cursor = phraseStart + cue.text.length;
     sceneCues.push({ id: cue.id, text: cue.text, start, end });
   }
@@ -83,7 +76,7 @@ for (let sceneIndex = 0; sceneIndex < groups.length; sceneIndex += 1) {
   });
   sceneOffset = sceneEnd;
 }
-assert.equal(sceneOffset, chapters.at(-1)!.end);
+assert.ok(Math.abs(sceneOffset - chapters.at(-1)!.end) < 0.001, 'Chapters differ from scenes.json');
 const result =
   'WEBVTT\n\n' +
   generated
