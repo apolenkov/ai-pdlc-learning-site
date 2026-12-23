@@ -48,7 +48,7 @@
   "product-specs/ — openspec/specs/ and changes/": "product-specs/ — openspec/specs/ ו-changes/",
   "service-a/, service-b/ — code and tests": "service-a/, service-b/ – קוד ובדיקות",
   "src/ test/ — code": "src/ test/ – קוד",
-  "tasks.md → main of the requirements fork": "tasks.md ‏←‏ main של פורק הדרישות",
+  "tasks.md → main of the requirements fork": "tasks.md ← ענף main של פורק הדרישות",
   "“All threads resolved” — all discussions are resolved.": "\"All threads resolved\" — כל הדיונים נפתרו.",
   "“Pipelines must succeed” — the merge waits for CI.": "\"Pipelines must succeed\" — המיזוג ממתין ל-CI.",
   "“this is what I asked for” — approval of the requirements, not acceptance of the code": "\"זה בדיוק מה שביקשתי\" - אישור הדרישות, אך לא קבלת הקוד",

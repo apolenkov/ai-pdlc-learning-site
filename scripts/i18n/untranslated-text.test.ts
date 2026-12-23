@@ -44,6 +44,12 @@ await test('the list of English names has no string that the site does not have'
   );
 });
 
+await test('a name with places for a line break and direction marks is one string', () => {
+  assert.deepEqual(englishOnPage('<p>\u2066openspec/<wbr>changes/\u2069</p>', 'he'), [
+    'openspec/changes/',
+  ]);
+});
+
 await test('one lost entry of a dictionary stops the build and names the page and the string', () => {
   const html = '<main><p>Course map</p><p>Open the file</p><code>git status</code></main>';
   const page = (dictionary: Record<string, string>) => [
