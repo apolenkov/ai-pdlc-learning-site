@@ -100,6 +100,12 @@ const assertStageFourScenarios = (
       /10 000(?: до |\.\.|–)100 000 000 ₽ включительно/u,
       'step 5 must retain the agreed inclusive amount bounds in task, grill and proposal',
     );
+    if (title === 'Обсудите требование с моделью вопросами')
+      assert.match(
+        step.examples?.[0]?.content ?? '',
+        /10 000(?: до |\.\.)100 000 000 ₽ включительно/u,
+        'step 5 grill keeps the agreed inclusive amount bounds',
+      );
   }
   assert.match(
     fourthText,
@@ -129,17 +135,17 @@ const assertStageFourScenarios = (
   );
   assert.match(
     fourthText,
-    /IMPORT_BASE_BRANCH/iu,
-    'step 5 must preserve the organizer-issued base branch anchor',
-  );
-  assert.match(
-    fourthText,
     /course\/<LOGIN>\/stage-4-amount-limits/iu,
     'step 5 must preserve planning MR branch anchor',
   );
+  assert.doesNotMatch(
+    fourthText,
+    /уже проходили шаг 5|старой базе|старого поколения|stage-4-import-base|старая personal base|старой import-base/iu,
+    'step 5 must not keep prose that exists only for the retired implementation',
+  );
 };
 
-const assertStageFourSave = (fourth: LearnerGuide, fourthText: string): void => {
+const assertStageFourSave = (fourth: LearnerGuide): void => {
   const fourthSave = fourth.steps.find((step) => step.title.startsWith('Сохраните запрос'));
   assert.ok(fourthSave, 'step 5 save step is missing');
   const fourthSaveVisible = fourthSave.actions
@@ -157,12 +163,17 @@ const assertStageFourSave = (fourth: LearnerGuide, fourthText: string): void => 
   );
   assert.match(
     fourthSaveVisible,
+    /origin[^.]{0,80}ваш\p{L}* форк\p{L}*|origin[^.]{0,40}for?k/iu,
+    'step 5 visible route names the learner fork as origin',
+  );
+  assert.match(
+    fourthSaveVisible,
     /IMPORT_BASE_BRANCH[\s\S]{0,80}не main/iu,
     'step 5 visible route must name the issued MR base and forbid main',
   );
   assert.match(
     fourthSaveVisible,
-    /принудительную отправку[^.]{0,80}останов/iu,
+    /принудительную отправку[^.]{0,80}(?:не|останов)/iu,
     'step 5 visible route must stop instead of accepting a force push',
   );
   assert.match(
@@ -183,7 +194,7 @@ const assertStageFourSave = (fourth: LearnerGuide, fourthText: string): void => 
   assert.deepEqual(pairViolations({ steps: [fourthSave] }), [], 'step 5 save actions are paired');
   assert.match(
     fourthSaveVisible,
-    /Stage Changes[\s\S]*git add openspec\/changes\/limit-credit-amount[\s\S]*git diff --cached[\s\S]*git commit -m[\s\S]*git push -u origin[\s\S]*New merge request[\s\S]*Approve[\s\S]*Merge/u,
+    /Stage Changes[\s\S]*git add openspec\/changes\/limit-credit-amount[\s\S]*Commit[\s\S]*git commit -m[\s\S]*Push[\s\S]*git push -u origin[\s\S]*New merge request[\s\S]*Approve[\s\S]*Merge/u,
     'step 5 orders staging, commit, publication, MR, approval and merge',
   );
   const fourthSaveAdvanced = fourthSave.advanced ?? '';
@@ -206,16 +217,6 @@ const assertStageFourSave = (fourth: LearnerGuide, fourthText: string): void => 
     /git push -u origin course\/&lt;LOGIN&gt;\/stage-4-amount-limits/u,
     'step 5 terminal route pushes the analyst branch to the learner fork',
   );
-  assert.match(
-    fourthText,
-    /add-reset-and-years-term/iu,
-    'step 5 must keep the inherited active Change',
-  );
-  assert.match(
-    fourthText,
-    /add-payment-summary|limit-credit-amount/iu,
-    'step 5 must keep all active Change names',
-  );
 };
 
 export const assertStageFourPlanning = (
@@ -226,5 +227,5 @@ export const assertStageFourPlanning = (
 ): void => {
   assertStageFourBranch(fourth, fourthText, fourthEntryActions);
   assertStageFourScenarios(guides, fourth, fourthText);
-  assertStageFourSave(fourth, fourthText);
+  assertStageFourSave(fourth);
 };

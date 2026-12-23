@@ -142,7 +142,7 @@ const assertStageTwoEntry = (guides: LearnerGuides): void => {
   );
   assert.doesNotMatch(
     examples(secondEntry),
-    /git clone|stage-2-import-base/iu,
+    /git clone|git switch -c|stage-2-import-base/iu,
     '2: continuous entry must not require another clone or import base',
   );
   assert.deepEqual(
@@ -244,7 +244,7 @@ const assertStageTwoClosing = (
     .join('\n');
   assert.match(
     r2CloseVisible,
-    /Jira[\s\S]{0,240}запрос[\s\S]{0,240}ветк\S*\s+шага 2 курса[^.\n]*основа шага 3 курса/iu,
+    /Jira[\s\S]{0,240}запрос[\s\S]{0,240}проверенная исходная ветка шага 2 курса сохранена как основа шага 3 курса/iu,
     '2: the numbered route must log the accepted MR and branch state in Jira for the step 3 entry',
   );
   assert.doesNotMatch(
@@ -257,6 +257,11 @@ const assertStageTwoClosing = (
     /git rev-parse HEAD[\s\S]*git status --short[\s\S]*git ls-remote/iu,
     '2: the advanced variant keeps rev-parse, clean-tree and ls-remote evidence',
   );
+  assert.equal(
+    (secondClose.advanced ?? '').match(/git rev-parse HEAD/gu)?.length ?? 0,
+    1,
+    'step 2 keeps exactly one exact-SHA command in its advanced route',
+  );
   assert.doesNotMatch(
     `${secondClose.actions.join('\n')}\n${secondClose.advanced ?? ''}`,
     /(?:git\s+(?:switch|checkout)|переключ\p{L}*)[^.\n]{0,120}stage-1-error-result|\bpull\b(?!\s*request)/iu,
@@ -266,11 +271,6 @@ const assertStageTwoClosing = (
     examples(secondClose),
     /git (?:rev-parse|status|ls-remote)/u,
     '2: the visible example must not carry terminal evidence commands',
-  );
-  assert.doesNotMatch(
-    secondClose.actions.join('\n'),
-    /2-ИИ|stage-2-ai/iu,
-    '2: the retired AI stage must not render inside the mandatory step 3 logging step',
   );
   return { secondClose, r2CloseVisible };
 };

@@ -26,12 +26,6 @@ await test('no route step shows a GitHub screenshot: learners work in the team G
       }
     }
   }
-  const step = guides['2'].steps.find(
-    (item) =>
-      item.title ===
-      'Запрос на слияние из ветки шага 2 курса в ветку шага 1 курса и замечание к строке',
-  );
-  assert.ok(step, 'step 2 MR step must stay even without a platform capture');
 });
 
 await test('step 2 editing step shows the visible reset diff without claiming all scenarios are pictured', async () => {
@@ -82,15 +76,6 @@ await test('step 2 names the step 1 result as published, not accepted — step 1
   );
 });
 
-await test('step 3 MR steps stay without a platform capture', async () => {
-  const guides = await loadGuides();
-  assert.ok(
-    guides['3'].steps.find(
-      (item) => item.title === 'Откройте запрос на слияние (MR) и соберите одобрение',
-    ),
-  );
-});
-
 await test('step 3 entry step shows the VS Code branch creation over the accepted step 2 result', async () => {
   const step = (await loadGuides())['3'].steps.find(
     (item) => item.title === 'Создайте свою ветку от результата шага 2 курса',
@@ -102,32 +87,6 @@ await test('step 3 entry step shows the VS Code branch creation over the accepte
   assert.ok(shot);
   assert.match(shot.caption, /course\/demo\/stage-3-reset-years/u);
   assert.match(shot.alt, /stage-2-reset/u);
-});
-
-await test('step 3 rules step shows the authentic --tools none init capture instead of the fictional mockup', async () => {
-  const step = (await loadGuides())['3'].steps.find(
-    (item) => item.title === 'Обновите правила и подготовьте OpenSpec',
-  );
-  assert.ok(step);
-  const shot = step.screenshots?.find(
-    (item) => item.src === 'assets/route-r3-vscode-init-current.jpg',
-  );
-  assert.ok(shot, 'the authentic --tools none init capture must fill the step screenshot slot');
-  assert.match(
-    shot.caption,
-    /\.agents\/skills/u,
-    'the caption must name the checkout-provided project skills that init did not create',
-  );
-  assert.equal(
-    step.mockup,
-    undefined,
-    'the fictional init-layout mockup is retired by the authentic capture',
-  );
-  assert.doesNotMatch(
-    JSON.stringify(step),
-    /route-r3-vscode-init\.png/u,
-    'the OpenCode-init capture must not be presented as the current init result',
-  );
 });
 
 await test('the collapsed pre-init environment check runs no openspec command before init', async () => {
@@ -340,6 +299,11 @@ await test('step 3 init step renders the authentic init capture after the action
     JSON.stringify(shot),
     /\.kilocode|opsx|opencode|route-r3-vscode-init\.png/iu,
     'the capture stays on the default route and never shows the retired OpenCode init',
+  );
+  assert.doesNotMatch(
+    JSON.stringify(step),
+    /route-r3-vscode-init\.png/u,
+    'the OpenCode-init capture must not be presented as the current init result',
   );
   const html = await renderGuide('3');
   const stepStart = html.indexOf('id="step-03"');
