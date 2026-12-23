@@ -15,6 +15,7 @@ const isolatedProject = async (t: TestContext) => {
   await mkdir(join(project, 'standards'));
   for (const name of [
     'package.json',
+    '.gitignore',
     'eslint.config.ts',
     'standards.local.json',
     'standards/eslint.ts',
