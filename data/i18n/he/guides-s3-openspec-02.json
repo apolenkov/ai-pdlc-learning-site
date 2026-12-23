@@ -15,7 +15,7 @@
   "OpenSpec checks the document format": "OpenSpec בודק את תקינות המסמכים",
   "README and AGENTS → step 3": "קובץ README ו-AGENTS ← שלב 3",
   "Source Control — the list is empty.": "Source Control – הרשימה ריקה.",
-  "Source Control → selected file": "Source Control ← הקובץ שנבחר",
+  "Source Control → selected file": "ב-Source Control ← הקובץ שנבחר",
   "VS Code Source Control: 14 staged changes for course step 3, including the deletion of specification.md and a new OpenSpec change. On the right is the diff of the selected AGENTS.md edits: only the stage rules are replaced, and the general constraints stay the same.": "ב-VS Code Source Control: 14 שינויים מוכנים משלב 3 בקורס, כולל מחיקת specification.md ושינוי OpenSpec חדש. מימין פתוחים ההבדלים של AGENTS.md שנבחר; הוחלפו רק כללי השלב וההגבלות הכלליות נשמרו.",
   "ai/request.md — if it existed.": "ai/request.md – אם היה קיים.",
   "ai/request.md — only if it existed.": "ai/request.md – רק אם היה קיים.",

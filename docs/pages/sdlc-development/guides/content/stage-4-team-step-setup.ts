@@ -4,7 +4,7 @@ export const steps: LearnerStep[] = [
   {
     title: 'How to set up: permissions, branches, checks, MR template',
     actions: [
-      'Compare the two columns: what GitLab enforces itself and what relies on agreement.',
+      'Compare the two lists of rules: what GitLab enforces itself and what relies on agreement.',
       'Read the permissions matrix: the tech lead merges into main as Maintainer; everyone else works in their own branches.',
       'Look at the MR template. It reminds you about product owner approval, comments from two people and the rule against approving your own MR. The file is in the analysis standard. In a product repository, it goes in <code>.gitlab/merge_request_templates/Default.md</code>.',
       'Review the tech lead and CI setup. You do not need to run commands in this step. File owners: <code>README</code> and Intents: product owner; <code>AGENTS.md</code> and rules for the model: tech lead; <code>CONTEXT.md</code>, <code>product.yaml</code>, <code>services.lock.yaml</code> — the analyst together with the tech lead; skills in <code>.agents/skills/</code> — the tech lead (in a large team, the tooling owner).',

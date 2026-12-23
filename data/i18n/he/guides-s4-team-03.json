@@ -22,7 +22,7 @@
   "Both merged after review": "שניהם מוזגו אחרי סקירה",
   "Required approvals: see": "אישורים נדרשים – לפי",
   "Ask yourself which team member needs which part of the picture. The next step shows the roles.": "שאלו את עצמכם איזה חלק מהתמונה נחוץ לכל אחד בצוות. השלב הבא יציג את התפקידים.",
-  "Compare the two columns: what GitLab enforces itself and what relies on agreement.": "השוו בין שתי העמודות: מה GitLab אוכף, ומה מסתמך על הסכמה.",
+  "Compare the two lists of rules: what GitLab enforces itself and what relies on agreement.": "השוו בין שתי רשימות הכללים: מה GitLab אוכף, ומה מסתמך על הסכמה.",
   "Compare the two layouts: requirements next to one service's code, and a separate meta-repo, Store and code repositories for the product.": "השוו את שני המבנים: דרישות לצד הקוד של שירות אחד, ו-meta-repo נפרד, Store ומאגרי קוד למוצר.",
   "Task statuses": "סטטוסי משימות",
   "This page describes the target picture for the product team: roles, repository layout, permissions and the merge request template.": "העמוד מתאר את תמונת היעד לצוות המוצר: תפקידים, מבנה המאגרים, הרשאות ותבנית בקשת המיזוג.",
