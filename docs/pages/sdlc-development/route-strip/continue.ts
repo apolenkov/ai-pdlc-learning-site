@@ -1,5 +1,5 @@
 // The main button of the first screen: continue from the last open place of the course.
-import { routeLabel, type RouteStep } from './model.ts';
+import { type CoursePart, routeLabel, type RouteStep, stepUnits } from './model.ts';
 import { nextTargets, type PathTarget, targetLabel } from './path.ts';
 import { doneStages, type Place, type Progress } from './progress.ts';
 import {
@@ -8,9 +8,10 @@ import {
   type StorageArea,
   subscribeProgress,
 } from './progress-store.ts';
-import { STEPS, STEPS_INTENT } from './steps.ts';
+import { STEPS, STEPS_INTENT, stepsOfPart } from './steps.ts';
 
-export type ContinueKind = 'analysis' | 'intent' | 'latest';
+/** A page of one part continues its own lessons; the landing and the 404 page take any lesson. */
+export type ContinueKind = CoursePart | 'latest';
 
 export type ContinueOptions = Readonly<{ store?: StorageArea | null }>;
 
@@ -19,31 +20,58 @@ export type ResolvedPlace = Readonly<{
   steps: readonly RouteStep[];
 }>;
 
-const pageKind = (doc: Document): ContinueKind => {
-  if (doc.body.dataset.course === 'intent') return 'intent';
-  return doc.getElementById('course-map') === null ? 'latest' : 'analysis';
-};
+const PARTS: readonly CoursePart[] = ['preparation', 'intent', 'analysis'];
 
-const stepsFor = (kind: ContinueKind): readonly RouteStep[] | undefined => {
-  if (kind === 'analysis') return STEPS;
-  if (kind === 'intent') return STEPS_INTENT;
-  return undefined;
-};
+const pageKind = (doc: Document): ContinueKind =>
+  PARTS.find((part) => part === doc.body.dataset.course) ?? 'latest';
 
 const findPlace = (steps: readonly RouteStep[], stage: string): ResolvedPlace | undefined => {
   const step = steps.find((entry) => entry.id === stage);
   return step ? { step, steps } : undefined;
 };
 
-/** A place counts on a map only when its lesson belongs to that map's course; the landing takes any. */
+/** A place counts on a page only when its lesson belongs to that page; the landing takes any. */
 export const resolvePlace = (
   place: Place | undefined,
   kind: ContinueKind,
 ): ResolvedPlace | undefined => {
   if (!place) return undefined;
-  const steps = stepsFor(kind);
-  if (steps) return findPlace(steps, place.stage);
+  if (kind !== 'latest') return findPlace(stepsOfPart(kind), place.stage);
   return findPlace(STEPS, place.stage) ?? findPlace(STEPS_INTENT, place.stage);
+};
+
+type Resume = ResolvedPlace & Readonly<{ section?: Place['section'] }>;
+
+/** The first step not passed yet after the open one, or before it when the rest is done; 6a or 6b passes step 6. */
+const nextOpenStep = (
+  steps: readonly RouteStep[],
+  done: ReadonlySet<string>,
+  openId: string | undefined,
+): RouteStep | undefined => {
+  const left = stepUnits(steps)
+    .filter((unit) => !unit.some((step) => done.has(step.id)))
+    .flatMap((unit) => unit.slice(0, 1));
+  const from = steps.findIndex((step) => step.id === openId);
+  return left.find((step) => steps.indexOf(step) > from) ?? left[0];
+};
+
+/** On a page of one part: the open lesson until it is passed, then the first one left; nothing before the start. */
+const resumePart = (
+  open: Resume | undefined,
+  done: ReadonlySet<string>,
+  steps: readonly RouteStep[],
+): Resume | undefined => {
+  if (open && !done.has(open.step.id)) return open;
+  if (!open && !steps.some((step) => done.has(step.id))) return undefined;
+  const next = nextOpenStep(steps, done, open?.step.id);
+  return next ? { step: next, steps } : open;
+};
+
+/** The lesson to go on with: the one opened last, or on a page of one part the first one not passed yet. */
+export const resumePlace = (progress: Progress, kind: ContinueKind): Resume | undefined => {
+  const here = resolvePlace(progress.place, kind);
+  const open = here && { ...here, section: progress.place?.section };
+  return kind === 'latest' ? open : resumePart(open, doneStages(progress), stepsOfPart(kind));
 };
 
 export const baseOf = (href: string): string => href.slice(0, href.lastIndexOf('/') + 1);
@@ -121,7 +149,7 @@ type ContinueView = Readonly<{
 }>;
 
 const updateContinue = (view: ContinueView, progress: Progress): void => {
-  const resolved = resolvePlace(progress.place, view.kind);
+  const resolved = resumePlace(progress, view.kind);
   if (!resolved) {
     setLabel(view.anchor, view.label);
     view.anchor.setAttribute('href', view.href);
@@ -129,7 +157,7 @@ const updateContinue = (view: ContinueView, progress: Progress): void => {
     renderNote(view.nextHost, view.base, { text: '', target: undefined });
     return;
   }
-  const section = progress.place?.section;
+  const section = resolved.section;
   setLabel(view.anchor, CONTINUE_LABEL);
   view.anchor.setAttribute('aria-label', continueLabel(resolved.step, section));
   view.anchor.setAttribute('href', continueHref(resolved.step, view.base, section));

@@ -5,14 +5,15 @@ import { STEPS } from './steps.ts';
 export type PathTarget = Readonly<{
   href: string;
   step?: RouteStep;
-  /** Assembled labels such as the transition to the analysis course. */
+  /** The name of a page that is not a lesson. */
   label?: string;
   optional?: boolean;
 }>;
 
-const INTENT_PREPARATION = 'Preparation for analysis';
-const INTENT_STEP_ONE = 'I have Intent 1 — go to step 1';
-const COURSE_MAP = 'Course map';
+/** After the last lesson of the preparation: the page of the first stage. */
+const FIRST_STAGE: PathTarget = { href: 'intent.html', label: 'Intent and plan' };
+/** After the last lesson of the course: the stages on the home page. */
+const STAGE_MAP: PathTarget = { href: '../index.html#sdlc', label: 'Stage map' };
 
 const indexOf = (steps: readonly RouteStep[], id: string): number =>
   steps.findIndex((step) => step.id === id);
@@ -60,20 +61,9 @@ const stepTarget = (step: RouteStep, optional = false): PathTarget => ({
   ...(optional ? { optional: true } : {}),
 });
 
-const intentTargets = (steps: readonly RouteStep[]): readonly PathTarget[] => {
-  const preparation = steps.find((step) => step.id === '0');
-  const firstStep = STEPS.find((step) => step.id === '1');
-  const preparationHref = preparation?.href ?? 'p1-zachem.html';
-  const targets: PathTarget[] = [
-    {
-      href: preparationHref,
-      label: INTENT_PREPARATION,
-      ...(preparation ? { step: preparation } : {}),
-    },
-  ];
-  if (firstStep) targets.push({ href: firstStep.href, step: firstStep, label: INTENT_STEP_ONE });
-  return targets;
-};
+/** After the last step of intent: the first step of analysis. */
+const analysisStart = (): readonly PathTarget[] =>
+  STEPS.filter((step) => step.id === '1').map((step) => stepTarget(step));
 
 const afterTargets = (steps: readonly RouteStep[], id: string): readonly PathTarget[] => {
   const next = nextStep(steps, id);
@@ -81,15 +71,19 @@ const afterTargets = (steps: readonly RouteStep[], id: string): readonly PathTar
   return [...main, ...branchesAfter(steps, id).map((branch) => stepTarget(branch, true))];
 };
 
-const fallbackTargets = (steps: readonly RouteStep[]): readonly PathTarget[] =>
-  intentView(steps) ? [] : [{ href: 'index.html#course-map', label: COURSE_MAP }];
+const isLastPreparation = (steps: readonly RouteStep[], id: string): boolean => {
+  const step = steps[indexOf(steps, id)];
+  const next = nextStep(steps, id);
+  return step?.group === 'prep' && next?.group !== 'prep';
+};
 
-/** The main next target first, then optional branches or the second intent link. */
+/** The main next target first, then optional branches. */
 export const nextTargets = (steps: readonly RouteStep[], id: string): readonly PathTarget[] => {
   if (indexOf(steps, id) < 0) return [];
-  if (id === 'i4' && intentView(steps)) return intentTargets(steps);
+  if (isLastPreparation(steps, id)) return [FIRST_STAGE];
   const targets = afterTargets(steps, id);
-  return targets.length > 0 ? targets : fallbackTargets(steps);
+  if (targets.length > 0) return targets;
+  return intentView(steps) ? analysisStart() : [STAGE_MAP];
 };
 
 export const targetLabel = (target: PathTarget, short = true): string =>

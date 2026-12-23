@@ -10,10 +10,13 @@ const esc = (text: string): string =>
     .replace(/>/gu, '&gt;')
     .replace(/"/gu, '&quot;');
 
-export type Crumb = { label: string; href?: string };
+export interface Crumb {
+  label: string;
+  href?: string;
+}
 /** Part of a stage a page belongs to; the maturity page of a stage is one page. */
 type StagePart = 'learning' | 'levels';
-type CrumbInput = {
+interface CrumbInput {
   home: Crumb;
   /** The stage of the page with a link to its learning page; pages outside the stages have none. */
   stage?: Crumb | undefined;
@@ -22,14 +25,16 @@ type CrumbInput = {
   step?: Pick<RouteStep, 'number' | 'title'> | undefined;
   section?: Crumb | undefined;
   page?: string;
-};
+}
 
 export const crumbItems = (input: CrumbInput): Crumb[] => {
   const items: Crumb[] = [input.home];
   if (input.stage) {
+    // The switch above the heading is the one way between the two parts of a stage.
+    if (input.part === 'levels')
+      return [input.home, { label: `Maturity level: ${input.stage.label}` }];
     items.push(input.stage);
-    if (input.part === 'levels') items.push({ label: 'Maturity level' });
-    else if (input.step?.number)
+    if (input.step?.number)
       items.push({ label: `Step ${input.step.number} · ${input.step.title}` });
     else if (input.step) items.push({ label: input.step.title });
     return items;
@@ -54,14 +59,14 @@ export const renderCrumbs = (items: Crumb[]): string => {
 
 const titleHead = (title: string): string => (title.split('·')[0] ?? '').trim();
 
-type LessonPlace = {
+interface LessonPlace {
   /** Step of the page on the route. */
   step: string | undefined;
   /** The stage as the site menu names it. */
   stage: Crumb;
   /** A lesson inside a course; the page of the stage itself stands on the second level. */
   inside: boolean;
-};
+}
 
 /** The numbered steps of the intent course are outside the analysis view of the route. */
 const stepOf = (id: string | undefined): RouteStep | undefined =>
@@ -88,13 +93,13 @@ const menuStage = (nav: HTMLElement, number: string | undefined): Crumb | undefi
 
 /** What the page tells the crumb line: its menu home, stage and step or its section. */
 const pageCrumbInput = (doc: Document, nav: HTMLElement, home: HTMLAnchorElement): CrumbInput => {
-  const [number, part, mark] = nav.dataset['place']?.split(' ') ?? [];
+  const [number, part, mark] = nav.dataset.place?.split(' ') ?? [];
   const section = nav.querySelector('a[data-nav-item][aria-current="location"]');
   return {
     home: { ...linkCrumb(home), label: home.textContent?.trim() || 'PDLC Map' },
     stage: menuStage(nav, number),
     part: part === 'levels' ? 'levels' : 'learning',
-    step: mark === 'location' ? stepOf(doc.body.dataset['stage']) : undefined,
+    step: mark === 'location' ? stepOf(doc.body.dataset.stage) : undefined,
     section: section ? linkCrumb(section) : undefined,
     page: titleHead(doc.title) || doc.querySelector('h1')?.textContent?.trim() || '',
   };
