@@ -114,6 +114,20 @@ await test('enlarged phone text never overlaps, leaves the screen or splits a wo
   assert.deepEqual(problems.flat(), []);
 });
 
+await test('the opened answers of a step fit a phone with large text', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'phone-opened-answers-');
+  await installPhoneText(page);
+  await setPhoneWidth(page, 360);
+  for (const locale of LOCALES) {
+    await page.goto(`${origin}/${locale}/guides/s2-review.html`, { waitUntil: 'load' });
+    await applyTextScale(page, 'adjust', 160);
+    await page.$$eval('main .step-trouble', (folds) => {
+      for (const fold of folds) fold.setAttribute('open', '');
+    });
+    assert.deepEqual(await phoneProblems(page, 'adjust'), [], locale);
+  }
+});
+
 await test('the facts of a course map row never cover each other on a computer', async (t) => {
   const { output, origin, page } = await openBuiltSitePage(t, 'computer-map-');
   await addFilmControls(output, LOCALES);
