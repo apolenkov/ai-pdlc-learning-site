@@ -10,7 +10,7 @@
   ". The author does not approve their own request; in training, the curator and team members can take these roles. The shared review and acceptance rule is in": ". המחבר אינו מאשר את הבקשה שלו; בהדרכה את התפקידים יכולים למלא המנחה וחברי הצוות. כלל הבדיקה והאישור המשותף נמצא ב-",
   "In GitLab: check the architect triggers: data, integrations, security, performance or a dispute. For any trigger, mention the architect via @ in an MR comment and state in the specification.md header “Architectural review: requested (trigger)”; without triggers — “not required”. If the analyst and tech lead disagree, mark the “dispute” trigger and call the architect in the same MR thread.": "ב-GitLab: בדקו סימני ארכיטקט: נתונים, אינטגרציות, אבטחה, ביצועים או מחלוקת. בכל סימן אזכרו את הארכיטקט דרך @ בתגובה ל-MR וציינו בכותרת specification.md «בדיקה ארכיטקטית: התבקשה (סימן)»; בלי סימנים — «לא נדרשת». אם האנליסט והמוביל הטכני לא הסכימו, ציינו את הסימן «מחלוקת» וקראו לארכיטקט באותו שרשור MR.",
   "In GitLab: intent 1 has none of the four triggers. If there is no dispute either,": "ב-GitLab: לכוונה 1 אין אף אחד מארבעת הסימנים. אם גם אין מחלוקת,",
-  "Your fork does not block a merge without approval: check the approval against the acceptance rule. Next comes step 3 “Change with OpenSpec”, then step 4 “Product team”, then step 5 “Product context”.": "בעותק שלכם מיזוג ללא אישור אינו חסום: בדקו את האישור לפי כלל הקבלה. הלאה — שלב 3 «שינוי ב-OpenSpec», אחר כך שלב 4 «צוות המוצר», ואז שלב 5 «הקשר המוצר».",
+  "Your fork does not block a merge without approval: check the approval against the acceptance rule. Next comes step 3 “Change with OpenSpec”, then step 4 “Product team”, then step 5 “Product context”.": "בפורק שלכם מיזוג ללא אישור אינו חסום: בדקו את האישור לפי כלל הקבלה. הלאה — שלב 3 «שינוי ב-OpenSpec», אחר כך שלב 4 «צוות המוצר», ואז שלב 5 «הקשר המוצר».",
   "Input: your branch from step 1 “Requirements in Git”. You check the model’s draft with five questions and fix what you find. The product owner gives one approval — “this is what I asked for”; the analyst reviews meaning and completeness in comments, and the tech lead reviews feasibility; the architect comments when the criteria apply or when there is a dispute. More:": "כניסה — הענף שלכם משלב 1 «דרישות ב-Git». אתם בודקים את הטיוטה של המודל לפי חמש שאלות ומתקנים את מה שנמצא. בעל המוצר נותן אישור אחד — «זה מה שביקשתי»; האנליסט בודק בתגובות משמעות ושלמות, המוביל הטכני — ישימות; הארכיטקט משאיר הערה לפי סימנים או במחלוקת. פירוט —",
   "assign the product owner. Invite the others using @ as described in": "בחרו בבעל המוצר. תייגו את שאר המשתתפים באמצעות @ לפי",
   "the acceptance rule and merge request guide": "כלל הקבלה ובקשת המיזוג",
@@ -19,7 +19,7 @@
   "Problem: approvals happened in emails and document comments, and later it was unclear which version had been reviewed. Goal: review in a merge request — the product owner approves, the analyst and tech lead comment on the latest version. In GitLab, after an edit the previous approval does not cover the new version: before merging, the tech lead verifies that the latest version is approved, and the product owner approves it again.": "בעיה: אישורים התנהלו בדואר ובתגובות במסמכים, ואחר כך לא היה ברור איזו גרסה נבדקה. מטרה: בדיקה בבקשת מיזוג — בעל המוצר מאשר, האנליסט והמוביל הטכני מעירים על הגרסה האחרונה. ב-GitLab לאחר תיקון האישור הקודם אינו מכסה את הגרסה החדשה: המוביל הטכני בודק לפני המיזוג שהגרסה האחרונה אושרה, ובעל המוצר מאשר אותה מחדש.",
   "; skip this item in the regular route. In Terminal:": "; במסלול הרגיל דלגו על הפריט. בטרמינל:",
   "In GitLab: Merge and logging the result in Jira stay in the browser after the latest version is approved; do not change shared main. Diagnostics on the accepted branch:": "ב-GitLab: Merge ורישום התוצאה ב-Jira נשארים בדפדפן לאחר אישור הגרסה האחרונה; אל תשנו את main המשותף. אבחון על הענף שהתקבל:",
-  "In VS Code: select the file via": "ב-VS Code: בחרו קובץ דרך",
+  "In VS Code: select the file via": "ב-VS Code: בחרו את הקובץ דרך",
   "In VS Code: update origin. In Terminal:": "ב-VS Code: עדכנו את origin. בטרמינל:",
   "In VS Code: open the diff": "ב-VS Code: פתחו את ההשוואה",
   "In VS Code: when the organizer asks, open the latest commit. In Terminal:": "ב-VS Code: לבקשת המארגן פתחו את הקומיט האחרון. בטרמינל:",
@@ -33,5 +33,5 @@
   "The same route via terminal; use it instead of the buttons. Choose UI or terminal for each item.": "אותו מסלול דרך הטרמינל; השתמשו בו במקום הכפתורים. בחרו UI או טרמינל לכל פריט.",
   "You will see the full identifier.": "תראו את המזהה המלא.",
   "— creates a branch from the change branch and opens an MR back into the change branch. The tech lead comments on feasibility; the analyst reconciles": "— יוצר ענף מהענף של השינוי ופותח MR חזרה לענף השינוי. המוביל הטכני מעיר על ישימות; האנליסט מתאים",
-  "Start with step 2": "להתחיל בשלב 2"
+  "Start with step 2": "התחילו משלב 2"
 }
