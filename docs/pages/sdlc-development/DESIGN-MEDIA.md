@@ -28,10 +28,15 @@ text of the picture for a screen reader.
   stands before the card the arrow leads to.
 - A sentence on two lines: the second `<text>` has `data-continues`.
 - A turned label sits in a turned `<g>`; the `<text>` itself has no `transform`.
-- A label does not say “on the left” or “below”: on a phone the place is different.
+- A label or a `<figcaption>` does not say “on the left”, “below” or “the bottom row”: on a
+  phone the place is different, and in Hebrew the side is the opposite one. A `<desc>` that
+  names a side has the opposite side in its Hebrew translation.
+- An arrow that goes back to an earlier card: its caption is the last `<text>`, with
+  `data-returns` and the `id` of that card. The list ends with “↑”, the caption and the
+  name of the card.
 - A card of the list: a 1 px line, radius 8, padding 12 and 16 px, title 16 px, lines
   14 px, gap 12 px. The result has `--course-green-soft`. A card that opens a panel is
-  a button.
+  a button; a tap also scrolls the page to the open panel.
 
 In Hebrew a diagram with `data-narrow` goes from right to left: the style mirrors the
 picture and turns each label back. The coordinates are the same in every language.
