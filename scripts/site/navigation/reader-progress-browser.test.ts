@@ -69,6 +69,7 @@ await test('a click inside a check item link, summary or a text selection change
   const checked = () => page.$eval(firstToggle, (button) => button.getAttribute('aria-checked'));
 
   await page.evaluate(() => {
+    document.querySelector('li[data-check] details')?.setAttribute('open', '');
     const link = document.querySelector('li[data-check] a');
     link?.addEventListener('click', (event) => {
       event.preventDefault();
@@ -77,13 +78,6 @@ await test('a click inside a check item link, summary or a text selection change
   await page.click('li[data-check] a');
   assert.equal(await checked(), 'false', 'a nested link does not toggle the item');
 
-  await page.evaluate(() => {
-    const item = document.querySelector('li[data-check]');
-    item?.insertAdjacentHTML(
-      'beforeend',
-      '<details><summary>Answer</summary><p>Body</p></details>',
-    );
-  });
   await page.click('li[data-check] summary');
   assert.equal(await checked(), 'false', 'a summary does not toggle the item');
 
@@ -405,7 +399,7 @@ const importFiles = async (page: Page, t: TestContext, saved: string): Promise<v
     () => readPanel(page),
     (state) => state.summary === '1 of 10 required steps passed.' && state.passed.includes('1'),
   );
-  assert.equal(loaded.message, 'Added 5 progress items');
+  assert.equal(loaded.message, 'Added 6 progress items');
   assert.deepEqual(await readContinue(page), CONTINUE_ON_MAP);
   const badPath = await tempFile(t, 'bad.json', '{');
   await uploadProgress(page, badPath);

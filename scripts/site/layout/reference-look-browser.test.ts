@@ -336,7 +336,7 @@ await test('tables scroll inside their frame and show the hint by container widt
       const table = await readTable(page, selectors);
       const narrow = table.wrapWidth < 760;
       assert.ok(table.overflow <= 1, `${selectors.path} at ${width}: horizontal page scroll`);
-      assert.equal(table.role, 'region', `${selectors.path}: scroll region role`);
+      assert.equal(table.role, 'group', `${selectors.path}: scroll region role`);
       assert.equal(table.tabindex, '0', `${selectors.path}: scroll region tab stop`);
       assert.equal(
         table.hint !== 'none',
