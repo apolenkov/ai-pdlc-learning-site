@@ -80,7 +80,7 @@ export const readingArticles = {
   },
   staleRules: {
     title: 'Unhobbling agent harnesses',
-    url: 'https://claude.dev/blog/staleRules-agent-harnesses/',
+    url: 'https://claude.dev/blog/unhobbling-agent-harnesses/',
     published: '2026-12-08',
     benefit: 'Which old instructions now get in the way of newer models.',
   },

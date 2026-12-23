@@ -6,17 +6,17 @@
 
 ## Что входит в репозиторий
 
-| Часть                                    | Где лежит                                                                                          |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Гайды, снимки экрана, примеры            | `docs/pages/sdlc-development/guides/`                                                              |
-| Калькулятор                              | `docs/pages/sdlc-development/examples/`                                                            |
-| Презентация SDD                          | `docs/pages/sdlc-development/analytics-process-sdd.html` и её части                                |
-| Ресурсы                                  | `docs/pages/sdlc-development/corporate-resources.html` без списка людей, выдающих доступ           |
-| Справочные страницы                      | `docs/pages/sdlc-development/roles.html`, `glossary.html`; собираются из `scripts/help-reference/` |
-| Стандарт аналитика, навык рабочего места | `standards/sdlc-analysis-standard/`, `skills/setup-analysis-workspace/`                            |
-| Учебные комплекты шагов                  | `stages/` (прежние отдельные репозитории с историей)                                               |
-| Сборка и проверки                        | `scripts/`                                                                                         |
-| Ролики                                   | исходники в `video/`, опубликованные файлы — в релизе `media-v1`                                   |
+| Часть                                    | Где лежит                                                                                                          |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Гайды, снимки экрана, примеры            | `docs/pages/sdlc-development/guides/`                                                                              |
+| Калькулятор                              | `docs/pages/sdlc-development/examples/`                                                                            |
+| Презентация SDD                          | `docs/pages/sdlc-development/analytics-process-sdd.html` и её части                                                |
+| Ресурсы                                  | `docs/pages/sdlc-development/corporate-resources.html` без списка людей, выдающих доступ                           |
+| Справочные страницы                      | `docs/pages/sdlc-development/roles.html`, `glossary.html`, `reading.html`; собираются из `scripts/help-reference/` |
+| Стандарт аналитика, навык рабочего места | `standards/sdlc-analysis-standard/`, `skills/setup-analysis-workspace/`                                            |
+| Учебные комплекты шагов                  | `stages/` (прежние отдельные репозитории с историей)                                                               |
+| Сборка и проверки                        | `scripts/`                                                                                                         |
+| Ролики                                   | исходники в `video/`, опубликованные файлы — в релизе `media-v1`                                                   |
 
 Старые адреса страниц курса сохранены: `guides/stage-N-ai.html` перенаправляют на `guides/stage-N.html`.
 
