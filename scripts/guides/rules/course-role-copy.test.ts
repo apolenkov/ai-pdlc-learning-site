@@ -1,3 +1,5 @@
+import '../../video/player/all-films-on-pages.ts';
+
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
