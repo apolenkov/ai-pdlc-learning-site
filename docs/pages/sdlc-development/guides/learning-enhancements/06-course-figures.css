@@ -102,7 +102,8 @@
 .course-figure__viewport + .course-figure__viewport {
   margin-block-start: var(--course-space-6);
 }
-.course-figure--wide .course-figure__viewport > svg { min-width: 1040px; max-width: none; }
+/* The full width is 1040px; a column that is a little narrower still shows the whole picture. */
+.course-figure--wide .course-figure__viewport > svg { min-width: clamp(1000px, 100%, 1040px); max-width: none; }
 .course-figure--wide svg text {
   font-size: 13px;
   font-weight: 400;
@@ -117,6 +118,10 @@
 .course-figure--wide svg .course-figure__small {
   fill: var(--muted);
   font-size: 13px;
+}
+/* A long row is scaled down more than the other diagrams, so its letters are drawn larger. */
+.course-figure--long svg .course-figure__small {
+  font-size: 14px;
 }
 .course-figure--wide svg .course-figure__quiet {
   font-size: 13px;
@@ -291,6 +296,7 @@
 .course-figure__stages li {
   position: relative;
   display: grid;
+  margin: 0;
   justify-items: center;
   align-content: start;
   gap: var(--course-space-2);
@@ -403,6 +409,10 @@ ol.course-figure__flow > li + li::before,
   border-style: dashed;
   background: transparent;
 }
+/* A file name of 18 letters fits the card of a phone with enlarged text, so it is not cut in the middle. */
+.course-figure__flow code {
+  font-size: min(var(--course-text-small), 5vw);
+}
 .course-figure__card > strong {
   color: var(--ink);
   font-size: var(--course-text-body);
@@ -429,6 +439,10 @@ ol.course-figure__flow > li + li::before,
   .course-figure .course-figure__flow {
     display: grid;
   }
+  /* The lists differ in height: a hidden step would leave an empty screen before the buttons. */
+  .course-figure.is-enhanced[data-figure-stepper] > .course-figure__panel[hidden] {
+    display: none !important;
+  }
 }
 /* A narrow column of a computer hides half of a diagram just like a phone. */
 @container (width < 760px) {
@@ -437,6 +451,9 @@ ol.course-figure__flow > li + li::before,
   }
   .course-figure .course-figure__flow {
     display: grid;
+  }
+  .course-figure.is-enhanced[data-figure-stepper] > .course-figure__panel[hidden] {
+    display: none !important;
   }
 }
 }

@@ -1,7 +1,7 @@
 {
   "Use the table to check who decides what: meaning, feasibility, design and acceptance.": "השתמשו בטבלה כדי לבדוק מי מחליט מה: משמעות, היתכנות, תכנון וקבלה.",
   "Check the diff format at the root of the repository under review.": "בדקו את פורמט ה-diff בשורש המאגר הנבדק.",
-  "Product · meta-repo + Store + code": "המוצר: meta-repo + Store + קוד",
+  "Product · meta-repo + Store + code": "המוצר: meta-repo ‏+‏ Store + קוד",
   "Follow the three stages: planning, implementation and archive. Implementation contains two MRs: code in the service repository and confirmed task statuses in Store. There are four merge requests in total, including planning and archive.": "עקבו אחר שלושת השלבים: תכנון, מימוש וארכוב. המימוש כולל שני MR: קוד במאגר השירות וסטטוסי משימות מאושרים ב-Store. בסך הכול ארבע בקשות מיזוג, כולל תכנון וארכוב.",
   "Read the permissions matrix: the tech lead merges into main as Maintainer; everyone else works in their own branches.": "קראו את מטריצת ההרשאות: המוביל הטכני ממזג ל-main כ-Maintainer; כל השאר עובדים בענפים שלהם.",
   "Empty output and exit code 0 mean there are no whitespace errors.": "פלט ריק וקוד יציאה 0 משמעותם שאין שגיאות רווחים.",

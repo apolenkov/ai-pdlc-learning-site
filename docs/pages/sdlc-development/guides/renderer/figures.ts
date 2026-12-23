@@ -64,6 +64,23 @@ const enhancePicker = (figure: HTMLElement, panes: HTMLElement[]): void => {
   select(picks.find((pick) => pick.getAttribute('aria-pressed') === 'true') ?? picks[0]!);
 };
 
+/**
+ * Change what is above a control and scroll by as much as the control moved: on a phone the steps differ in height,
+ * and the button stays under the finger.
+ */
+export const keepInPlace = (
+  control: Readonly<{ getBoundingClientRect: () => Readonly<{ top: number }> }>,
+  change: () => void,
+  scroll: (top: number) => void = (top) => {
+    scrollBy({ top, behavior: 'instant' });
+  },
+): void => {
+  const before = control.getBoundingClientRect().top;
+  change();
+  const moved = control.getBoundingClientRect().top - before;
+  if (moved !== 0) scroll(moved);
+};
+
 const enhanceStepper = (figure: HTMLElement, panes: HTMLElement[]): void => {
   const prev = owned<HTMLButtonElement>(figure, 'button[data-step-prev]')[0];
   const next = owned<HTMLButtonElement>(figure, 'button[data-step-next]')[0];
@@ -87,11 +104,11 @@ const enhanceStepper = (figure: HTMLElement, panes: HTMLElement[]): void => {
   count.setAttribute('aria-atomic', 'true');
   prev.addEventListener('click', () => {
     index = Math.max(0, index - 1);
-    update();
+    keepInPlace(prev, update);
   });
   next.addEventListener('click', () => {
     index = Math.min(ordered.length - 1, index + 1);
-    update();
+    keepInPlace(next, update);
   });
   figure.classList.add('is-enhanced');
   update();

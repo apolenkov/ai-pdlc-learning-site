@@ -64,7 +64,7 @@
   "You don't need a Git command to read .gitignore rules.": "כדי לקרוא את כללי .gitignore אין צורך בפקודת Git.",
   "Before merge: main": "לפני מיזוג: main",
   "A “Revert …” entry was added, and “Extra item” stays in the history.": "נוספה הרשומה \"Revert …\", וה\"פריט הנוסף\" נשאר בהיסטוריה.",
-  "Add an empty-result boundary": "להוסיף גבול לתוצאה ריקה",
+  "Add empty-result boundary": "Add empty-result boundary",
   "Only the new item was added.": "נוסף רק הפריט החדש.",
   "A document on your computer and a shared review in GitLab": "מסמך במחשב וסקירה משותפת ב־GitLab",
   "More: clone your project into the “received” folder, then Pull": "בנוסף: Clone של הפרויקט שלכם לתיקייה \"received\", ואז Pull",
