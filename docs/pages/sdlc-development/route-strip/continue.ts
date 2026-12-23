@@ -51,10 +51,20 @@ export const baseOf = (href: string): string => href.slice(0, href.lastIndexOf('
 export const continueHref = (step: RouteStep, base: string, section?: Place['section']): string =>
   `${base}${step.href}${section ? `#${section.anchor}` : ''}`;
 
-export const continueLabel = (step: RouteStep, section?: Place['section']): string =>
-  section
-    ? `Continue: ${routeLabel(step)}, section ${section.number}`
-    : `Continue: ${routeLabel(step)}`;
+const CONTINUE_LABEL = 'Continue';
+
+export const continueLabel = (step: RouteStep, section?: Place['section']): string => {
+  if (!section) return `Continue: ${routeLabel(step)}`;
+  if (section.anchor === 'lesson-check') return `Continue: ${routeLabel(step)}, self-check`;
+  return `Continue: ${routeLabel(step)}, section ${section.number}`;
+};
+
+/** The lesson caption beside the main button: the lesson and, when present, its section. */
+export const continueNote = (step: RouteStep, section?: Place['section']): string => {
+  if (!section) return routeLabel(step);
+  if (section.anchor === 'lesson-check') return `${routeLabel(step)}, self-check`;
+  return `${routeLabel(step)}, section ${section.number}`;
+};
 
 export const nextTargetFor = (
   step: RouteStep,
@@ -82,28 +92,52 @@ const renderNext = (host: Element | null, base: string, target: PathTarget | und
   if (!link) host.append(anchor);
 };
 
+const renderNote = (
+  host: Element | null,
+  base: string,
+  content: Readonly<{ text: string; target: PathTarget | undefined }>,
+): void => {
+  if (host) {
+    const caption = host.querySelector('[data-continue-caption]');
+    if (!content.text) caption?.remove();
+    else if (caption) caption.textContent = content.text;
+    else {
+      const span = host.ownerDocument.createElement('span');
+      span.setAttribute('data-continue-caption', '');
+      span.textContent = content.text;
+      host.prepend(span);
+    }
+  }
+  renderNext(host, base, content.target);
+};
+
 type ContinueView = Readonly<{
-  a: HTMLAnchorElement;
-  h: Element | null;
-  b: string;
-  l: string;
-  u: string;
-  k: ContinueKind;
+  anchor: HTMLAnchorElement;
+  nextHost: Element | null;
+  base: string;
+  label: string;
+  href: string;
+  kind: ContinueKind;
 }>;
 
 const updateContinue = (view: ContinueView, progress: Progress): void => {
-  const resolved = resolvePlace(progress.place, view.k);
+  const resolved = resolvePlace(progress.place, view.kind);
   if (!resolved) {
-    setLabel(view.a, view.l);
-    view.a.setAttribute('href', view.u);
-    renderNext(view.h, view.b, undefined);
+    setLabel(view.anchor, view.label);
+    view.anchor.setAttribute('href', view.href);
+    view.anchor.removeAttribute('aria-label');
+    renderNote(view.nextHost, view.base, { text: '', target: undefined });
     return;
   }
   const section = progress.place?.section;
-  setLabel(view.a, continueLabel(resolved.step, section));
-  view.a.setAttribute('href', continueHref(resolved.step, view.b, section));
+  setLabel(view.anchor, CONTINUE_LABEL);
+  view.anchor.setAttribute('aria-label', continueLabel(resolved.step, section));
+  view.anchor.setAttribute('href', continueHref(resolved.step, view.base, section));
   const target = nextTargetFor(resolved.step, resolved.steps, doneStages(progress));
-  renderNext(view.h, view.b, target);
+  renderNote(view.nextHost, view.base, {
+    text: continueNote(resolved.step, section),
+    target,
+  });
 };
 
 export const mountContinue = (doc: Document, options: ContinueOptions = {}): void => {
@@ -112,12 +146,12 @@ export const mountContinue = (doc: Document, options: ContinueOptions = {}): voi
   const store = options.store === undefined ? safeStorage() : options.store;
   const href = anchor.getAttribute('href') ?? '';
   const view: ContinueView = {
-    a: anchor,
-    h: doc.querySelector('[data-continue-next]'),
-    b: baseOf(href),
-    l: anchor.textContent.trim(),
-    u: href,
-    k: pageKind(doc),
+    anchor,
+    nextHost: doc.querySelector('[data-continue-next]'),
+    base: baseOf(href),
+    label: anchor.textContent.trim(),
+    href,
+    kind: pageKind(doc),
   };
   const update = (): void => {
     updateContinue(view, loadProgress(store).value);

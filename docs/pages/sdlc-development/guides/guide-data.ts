@@ -18,12 +18,12 @@ const openFolds = (target: Element): void => {
   }
 };
 
-const MARKS_NOTE = 'The marks are kept only in this browser.';
+const MARKS_NOTE = 'Progress is kept only in this browser.';
 
-/** The same short line as on the maps: marks stay in this browser. */
+/** The same short line as on the maps: progress stays in this browser. */
 const mountMarksNote = (): void => {
   const list = document
-    .querySelector('#lesson-check')
+    .getElementById('lesson-check')
     ?.closest('section')
     ?.querySelector('ul.check');
   const section = list?.closest('section');

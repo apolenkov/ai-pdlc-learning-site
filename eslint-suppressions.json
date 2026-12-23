@@ -800,14 +800,8 @@
     }
   },
   "docs/pages/sdlc-development/route-strip/storage-notice.ts": {
-    "no-nested-ternary": {
-      "count": 2
-    },
     "no-param-reassign": {
       "count": 2
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
     }
   },
   "docs/pages/sdlc-development/route-strip/strip.ts": {
@@ -3603,7 +3597,7 @@
       "count": 16
     },
     "@typescript-eslint/no-unnecessary-condition": {
-      "count": 4
+      "count": 2
     },
     "no-nested-ternary": {
       "count": 1

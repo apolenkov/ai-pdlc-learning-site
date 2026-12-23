@@ -8,6 +8,7 @@
   },
   "include": [
     "docs/pages/sdlc-development/course-motion.ts",
+    "docs/pages/sdlc-development/map-progress.ts",
     "docs/pages/sdlc-development/examples/credit-calculator.ts",
     "docs/pages/sdlc-development/guides/**/*.ts"
   ]

@@ -26,17 +26,24 @@ const minutes = (state: string, count: string, unit: string): string => {
   return `${verb} כ־${count} דקות${unit === ' videos' ? ' של סרטונים' : unit}`;
 };
 
-const addedMarks = (count: string): string =>
-  count === '1' ? 'נוסף סימון אחד' : `נוספו ${count} סימונים`;
+const addedItems = (count: string): string =>
+  count === '1' ? 'נוסף פריט התקדמות אחד' : `נוספו ${count} פריטי התקדמות`;
 
 const skippedItems = (count: string): string =>
   count === '1' ? 'דולג פריט אחד לא מוכר' : `דולגו ${count} פריטים לא מוכרים`;
 
 const importResult = ([added = '', skipped = '']: readonly string[]): string =>
-  skipped === '' ? addedMarks(added) : `${addedMarks(added)}; ${skippedItems(skipped)}`;
+  skipped === '' ? addedItems(added) : `${addedItems(added)}; ${skippedItems(skipped)}`;
 
 /** In order: a label takes the first pattern that fits it. */
 const PATTERNS: readonly Pattern[] = [
+  {
+    source: /^Continue: ([\s\S]+?), self-check$/u,
+    hebrew: ([label = ''], lookup) => {
+      const translated = lookup(label);
+      return translated === undefined ? undefined : `להמשיך: ${translated}, בדיקה עצמית`;
+    },
+  },
   {
     source: /^Continue: ([\s\S]+?)(?:,\s*section (\d+))?$/u,
     hebrew: ([label = '', section = ''], lookup) => {
@@ -50,11 +57,26 @@ const PATTERNS: readonly Pattern[] = [
     hebrew: ([passed = '', total = '']) => `הושלמו ${passed} מתוך ${total} שלבי חובה.`,
   },
   {
-    source: /^Video: (\d+) min watched, (\d+) min left\.$/u,
-    hebrew: ([watched = '', left = '']) => `וידאו: נצפו ${watched} דקות, נותרו ${left} דקות.`,
+    source: /^([\s\S]+?), self-check$/u,
+    hebrew: ([label = ''], lookup) => {
+      const translated = lookup(label);
+      return translated === undefined ? undefined : `${translated}, בדיקה עצמית`;
+    },
   },
   {
-    source: /^Added (\d+) marks?(?:; (\d+) unknown items? skipped)?$/u,
+    source: /^([\s\S]+?), section (\d+)$/u,
+    hebrew: ([label = '', section = ''], lookup) => {
+      const translated = lookup(label);
+      return translated === undefined ? undefined : `${translated}, חלק ${section}`;
+    },
+  },
+  {
+    source: /^Video: (\d+) min in passed lessons, (\d+) min left\.$/u,
+    hebrew: ([watched = '', left = '']) =>
+      `וידאו: ${watched} דקות בשלבים שהושלמו, נותרו ${left} דקות.`,
+  },
+  {
+    source: /^Added (\d+) progress items?(?:; (\d+) unknown items? skipped)?$/u,
     hebrew: importResult,
   },
   {

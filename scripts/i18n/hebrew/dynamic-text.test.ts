@@ -31,10 +31,15 @@ await test('labels put together in the browser have a Hebrew text', () => {
     'Start: Change plan': 'התחילו: Change plan',
     'Continue: Step 3 · Change plan': 'להמשיך: שלב 3 · תוכנית שינויים',
     'Continue: Step 3 · Change plan, section 4': 'להמשיך: שלב 3 · תוכנית שינויים, חלק 4',
+    'Continue: Step 3 · Change plan, self-check': 'להמשיך: שלב 3 · תוכנית שינויים, בדיקה עצמית',
+    'Step 3 · Change plan, section 4': 'שלב 3 · תוכנית שינויים, חלק 4',
+    'Step 3 · Change plan, self-check': 'שלב 3 · תוכנית שינויים, בדיקה עצמית',
     '2 of 10 required steps passed.': 'הושלמו 2 מתוך 10 שלבי חובה.',
-    'Video: 14 min watched, 40 min left.': 'וידאו: נצפו 14 דקות, נותרו 40 דקות.',
-    'Added 12 marks; 2 unknown items skipped': 'נוספו 12 סימונים; דולגו 2 פריטים לא מוכרים',
-    'Added 1 mark; 1 unknown item skipped': 'נוסף סימון אחד; דולג פריט אחד לא מוכר',
+    'Video: 14 min in passed lessons, 40 min left.':
+      'וידאו: 14 דקות בשלבים שהושלמו, נותרו 40 דקות.',
+    'Added 12 progress items; 2 unknown items skipped':
+      'נוספו 12 פריטי התקדמות; דולגו 2 פריטים לא מוכרים',
+    'Added 1 progress item; 1 unknown item skipped': 'נוסף פריט התקדמות אחד; דולג פריט אחד לא מוכר',
     'Show all · 25 lines': 'להציג את כל הקוד · 25 שורות',
     'completed ≈ 7 min ·': 'הושלמו כ־7 דקות ·',
     'remaining ≈ 47 min videos': 'נותרו כ־47 דקות של סרטונים',
@@ -88,11 +93,11 @@ await test('the last card of the course and its messages have a Hebrew text', ()
 await test('a step with two statuses has a Hebrew name and both statuses', () => {
   assert.equal(
     hebrew('Preparation 1 · Why change the process — passed — self-check complete'),
-    'הכנה של 1 · מדוע אנחנו משנים את התהליך — הושלם — הבדיקה העצמית הושלמה',
+    'הכנה 1 · למה משנים את התהליך — הושלם — הבדיקה העצמית הושלמה',
   );
   assert.equal(
     hebrew('Preparation 1 · Why change the process — you are here — self-check complete'),
-    'הכנה של 1 · מדוע אנחנו משנים את התהליך — אתם כאן — הבדיקה העצמית הושלמה',
+    'הכנה 1 · למה משנים את התהליך — אתם כאן — הבדיקה העצמית הושלמה',
   );
 });
 

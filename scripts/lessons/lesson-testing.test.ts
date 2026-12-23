@@ -1,7 +1,7 @@
 import '../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import { test } from 'node:test';
 
 import courseNames from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { guideContent } from '../guides/guide-content.ts';

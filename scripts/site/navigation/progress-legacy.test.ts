@@ -222,14 +222,14 @@ await test('both new and old progress keys are merged and re-running is harmless
   assert.deepEqual(second.value.marks, first.value.marks);
 });
 
-await test('closed or quota-failing progress storage returns blocked value and leaves the old key', () => {
+await test('closed or quota-failing progress storage returns the failure reason and leaves the old key', () => {
   const { store, base } = withStore(
     { [OLD_MARKS]: legacyMarks({ '0': [0] }, { '0': 4 }) },
     'write',
   );
   const result = loadProgress(store);
   assert.equal(result.ok, false);
-  assert.equal(result.reason, 'blocked');
+  assert.equal(result.reason, 'full');
   assert.deepEqual(result.value.marks['0'], [oldNames('0')[0]]);
   assert.notEqual(base.getItem(OLD_MARKS), null);
   assert.equal(base.getItem(PROGRESS_KEY), null);
@@ -319,7 +319,7 @@ await test('a quota failure on reading keeps the old time key and returns the va
   const { store, base } = withStore({ [OLD_TIME]: '{"0":40}' }, 'write');
   const result = loadReading(store);
   assert.equal(result.ok, false);
-  assert.equal(result.reason, 'blocked');
+  assert.equal(result.reason, 'full');
   assert.deepEqual(result.value.seconds, { '0': 40 });
   assert.equal(base.getItem(OLD_TIME), '{"0":40}');
   assert.equal(base.getItem(READING_KEY), null);

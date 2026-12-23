@@ -226,6 +226,21 @@ await Promise.all([
     assert.doesNotMatch(map, /course-route|data-route-background/u);
   }),
 
+  test('only the two course maps load the progress panel script', async () => {
+    const pages = (await walk(outputDir)).filter((file) => file.endsWith('.html'));
+    assert.ok(pages.length > 40);
+    for (const file of pages) {
+      const html = await readFile(file, 'utf8');
+      const relativePath = relative(outputDir, file);
+      const expected = /^(?:en|ru|he)\/guides\/(?:index|intent)\.html$/u.test(relativePath);
+      assert.equal(
+        html.includes('<script defer src="../map-progress.js"></script>'),
+        expected,
+        relativePath,
+      );
+    }
+  }),
+
   test('the root landing keeps seven stages, the future direction and only public destinations', async () => {
     const html = await readFile(join(outputDir, 'index.html'), 'utf8');
     assert.match(html, /<html[^>]*lang="en"/u);
@@ -312,20 +327,16 @@ await Promise.all([
       const nav = /<nav\b[^>]*data-global-nav[\s\S]*?<\/nav>/u.exec(html)?.[0] ?? '';
       assert.ok(nav, locale);
       const main = html.replace(nav, '');
-      // The hero names the intent course as a link, so the page body leads there twice.
-      for (const [page, mainEntries] of [
-        ['intent', 2],
-        ['index', 1],
-      ] as const) {
+      for (const page of ['intent', 'index']) {
         assert.equal(
           nav.split(`guides/${page}.html"`).length,
           2,
           `${locale}: one menu entry to ${page}`,
         );
         assert.equal(
-          main.split(`guides/${page}.html"`).length - 1,
-          mainEntries,
-          `${locale}: main entries to ${page}`,
+          main.split(`guides/${page}.html"`).length,
+          2,
+          `${locale}: one main entry to ${page}`,
         );
       }
       const leads = [...poster.matchAll(/<p class="catalog-lede">([\s\S]*?)<\/p>/gu)].map((match) =>
