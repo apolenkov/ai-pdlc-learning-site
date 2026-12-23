@@ -182,14 +182,12 @@
     line-height: 1.4286;
   }
 
-  .poster__actions .catalog-lede a,
   .poster__actions .continue-next a {
     color: var(--course-poster-mint);
     font-weight: 600;
     text-underline-offset: 0.2em;
   }
 
-  .poster__actions .catalog-lede a:hover,
   .poster__actions .continue-next a:hover {
     color: var(--course-poster-paper);
   }

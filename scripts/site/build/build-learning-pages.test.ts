@@ -313,20 +313,16 @@ await Promise.all([
       const nav = /<nav\b[^>]*data-global-nav[\s\S]*?<\/nav>/u.exec(html)?.[0] ?? '';
       assert.ok(nav, locale);
       const main = html.replace(nav, '');
-      // The hero names the intent course as a link, so the page body leads there twice.
-      for (const [page, mainEntries] of [
-        ['intent', 2],
-        ['index', 1],
-      ] as const) {
+      for (const page of ['intent', 'index']) {
         assert.equal(
           nav.split(`guides/${page}.html"`).length,
           2,
           `${locale}: one menu entry to ${page}`,
         );
         assert.equal(
-          main.split(`guides/${page}.html"`).length - 1,
-          mainEntries,
-          `${locale}: main entries to ${page}`,
+          main.split(`guides/${page}.html"`).length,
+          2,
+          `${locale}: one main entry to ${page}`,
         );
       }
       const leads = [...poster.matchAll(/<p class="catalog-lede">([\s\S]*?)<\/p>/gu)].map((match) =>
