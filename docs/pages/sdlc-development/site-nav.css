@@ -31,7 +31,7 @@
 :is(.shell, .page-shell, .reference-shell, .stage-maturity, main) > .site-crumbs { width: 100%; }
 @media (width < 480px) {
   .site-crumbs ol { flex-wrap: wrap; row-gap: 2px; }
-  .site-crumbs li { flex-shrink: 0; max-width: 100%; white-space: nowrap; }
+  .site-crumbs li { flex-shrink: 0; max-width: 100%; white-space: normal; }
   .site-crumbs li[aria-current] {
     display: block;
     flex: 1 1 100%;
