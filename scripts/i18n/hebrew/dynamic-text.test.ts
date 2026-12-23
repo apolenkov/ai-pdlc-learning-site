@@ -88,11 +88,11 @@ await test('the last card of the course and its messages have a Hebrew text', ()
 await test('a step with two statuses has a Hebrew name and both statuses', () => {
   assert.equal(
     hebrew('Preparation 1 · Why change the process — passed — self-check complete'),
-    'הכנה של 1 · מדוע אנחנו משנים את התהליך — הושלם — הבדיקה העצמית הושלמה',
+    'הכנה 1 · למה משנים את התהליך — הושלם — הבדיקה העצמית הושלמה',
   );
   assert.equal(
     hebrew('Preparation 1 · Why change the process — you are here — self-check complete'),
-    'הכנה של 1 · מדוע אנחנו משנים את התהליך — אתם כאן — הבדיקה העצמית הושלמה',
+    'הכנה 1 · למה משנים את התהליך — אתם כאן — הבדיקה העצמית הושלמה',
   );
 });
 
