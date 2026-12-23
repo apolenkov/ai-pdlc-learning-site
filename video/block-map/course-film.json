@@ -21,8 +21,8 @@
         },
         "en": {
           "file": "ru-audio.en.vtt",
-          "size": 2518,
-          "sha256": "e568159cdd3e4f0be537518b4c1ac328d3d33b7c6374f27df45f40b023e2550e"
+          "size": 2506,
+          "sha256": "8685ff787d74e8a9f92de589afd5498d8ff642472e0d1bc7b9ecbe6e66239c4a"
         },
         "he": {
           "file": "ru-audio.he.vtt",
@@ -45,8 +45,8 @@
         },
         "en": {
           "file": "en-audio.en.vtt",
-          "size": 2518,
-          "sha256": "bb6a7c3955583cf4f6fc9b4bca413b93e63d4f836696fe36300124c43f835d59"
+          "size": 2506,
+          "sha256": "6be49fd76d5c980a0f844022509119a54c889fdb5c4f3f8509dc6abf6020bd19"
         },
         "he": {
           "file": "en-audio.he.vtt",

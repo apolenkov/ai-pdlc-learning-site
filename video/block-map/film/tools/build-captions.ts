@@ -102,8 +102,17 @@ function wrap(text: string): string {
   return `${text.slice(0, space)}\n${text.slice(space + 1)}`;
 }
 
-const format = (text: string, language: Language): string =>
-  wrap(language === 'ru' ? backSub(text) : text);
+/** Branch names as on the pages: the voice says “six A”. */
+const branchNames = (text: string): string =>
+  text.replace(/\bsix ([AB])\b/giu, (_, letter: string) => `6${letter.toLowerCase()}`);
+
+const PAGE_SPELLING: Readonly<Record<Language, (text: string) => string>> = {
+  ru: backSub,
+  en: branchNames,
+  he: (text) => text,
+};
+
+const format = (text: string, language: Language): string => wrap(PAGE_SPELLING[language](text));
 
 const timestamp = (time: number, separator: string): string => {
   const ms = Math.round(time * 1000);
