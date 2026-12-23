@@ -20,6 +20,7 @@ import {
   setProgressMark,
   type StorageArea,
   subscribeProgress,
+  writeProgressState,
 } from '../../../docs/pages/sdlc-development/route-strip/progress-store.ts';
 import {
   showStorageNotice,
@@ -57,6 +58,28 @@ const failing = (base: StorageArea, failRead: boolean, failWrite: boolean): Stor
     if (failWrite) throw new Error('QuotaExceeded');
     base.removeItem(key);
   },
+});
+
+/** A store with room for everything except the value of one key. */
+const fullForKey = (base: StorageArea, crowded: string): StorageArea => ({
+  ...failing(base, false, false),
+  length: base.length,
+  setItem: (key, value) => {
+    if (key === crowded) throw new Error('QuotaExceeded');
+    base.setItem(key, value);
+  },
+});
+
+await test('a joint write fails when only one of its two values has no room', () => {
+  const progress: Progress = { version: 1, marks: { '0': [firstCheck] } };
+  const reading: Reading = { version: 1, seconds: { '0': 15 } };
+  for (const crowded of [PROGRESS_KEY, READING_KEY])
+    assert.deepEqual(
+      writeProgressState(fullForKey(memoryStorage(), crowded), progress, reading),
+      { ok: false, reason: 'full' },
+      crowded,
+    );
+  assert.deepEqual(writeProgressState(memoryStorage(), progress, reading), { ok: true });
 });
 
 await test('storage keys carry the full course prefix and the new format version', () => {
@@ -261,7 +284,8 @@ await test('the storage notice names blocked, full and newer storage, and only o
   assert.ok(newer && newer.length > 15);
   assert.equal(new Set([blocked, full, newer]).size, 3);
   assert.equal(storageNotice(null), null);
-  assert.match(blocked, /allow site data/u);
+  assert.match(blocked, /allow site data/iu);
+  for (const text of [blocked, full]) assert.doesNotMatch(text, /to a file/u);
   assert.match(full, /no free space/u);
   assert.match(newer, /newer version of the course/u);
 

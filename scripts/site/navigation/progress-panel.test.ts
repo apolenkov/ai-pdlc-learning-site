@@ -95,7 +95,7 @@ await test('the Russian edition translates the summary, the file result and the 
     assert.equal(russian.importMessage(count, 0), form, String(count));
   assert.equal(
     russian.fileFailure('not-json'),
-    'Это не файл прогресса курса: текст не является корректным JSON. Выберите файл, сохранённый кнопкой «Save to a file».',
+    'Это не файл прогресса курса: текст не является корректным JSON. Выберите файл, сохранённый кнопкой «Сохранить в файл».',
   );
 });
 
