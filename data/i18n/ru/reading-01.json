@@ -21,7 +21,7 @@
   "Take one rule in AGENTS.md and write when it applies and why. If you find no reason, propose removing it.": "Возьмите одно правило из AGENTS.md и допишите, когда оно действует и зачем. Причины нет — предложите убрать.",
   "For one finished request, write how many days it waited at each stage, and mark the longest wait.": "Для одной готовой задачи запишите, сколько дней она ждала на каждом этапе, и отметьте самое долгое ожидание.",
   "Before adding a second agent, split one current task into parts that do not depend on each other.": "Прежде чем добавить второго агента, разделите одну текущую задачу на части, не зависящие друг от друга.",
-  "List what your agent can do that cannot be undone, and name who approves each one.": "Выпишите действия агента, которые нельзя отменить, и назовите, кто подтверждает каждое.",
+  "List what your agent can do that cannot be undone and write who approves each action, following the permissions matrix in the lesson.": "Выпишите действия агента, которые нельзя отменить, и рядом укажите, кто подтверждает каждое, по образцу матрицы прав в уроке.",
   "For analysts": "Аналитику",
   "For developers": "Разработчику",
   "For managers": "Руководителю",

@@ -76,7 +76,7 @@ export const readingShortLists: readonly ShortList[] = [
       {
         article: 'securingAgents',
         action:
-          'List what your agent can do that cannot be undone, and name who approves each one.',
+          'List what your agent can do that cannot be undone and write who approves each action, following the permissions matrix in the lesson.',
         at: { title: 'Product team', lesson: 'guides/s4-team.html#step-04' },
       },
     ],

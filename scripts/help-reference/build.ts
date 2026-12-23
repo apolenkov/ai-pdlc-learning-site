@@ -93,7 +93,7 @@ const renderGlossaryRow = ({ term, definition }: ReferenceGlossaryEntry): string
 const glossaryFilter = `<div class="glossary-filter" role="search" data-glossary-filter hidden>
         <label for="glossary-query">Find a term</label>
         <input id="glossary-query" type="search" autocomplete="off" spellcheck="false" aria-controls="glossary-list">
-        <p role="status"><span data-glossary-empty hidden>Nothing found. Try another word or clear the field.</span></p>
+        <p role="status"><span data-glossary-empty hidden>Nothing found. Type only the beginning of the word or clear the field.</span></p>
       </div>`;
 
 const renderGlossaryGroup = (group: ReferenceGlossaryGroup): string =>

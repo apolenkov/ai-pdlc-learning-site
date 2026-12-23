@@ -60,6 +60,7 @@ const createGlossary = () => {
   });
   const groups = [
     group([row('LLM', 'Large language model'), row('Prompt', 'A request to a model')]),
+    group([row('ChatGPT', 'An assistant in the browser')]),
     group([row('PR', 'Pull request: a proposal to merge a branch')]),
     group([row('Git', 'A version control system'), row('ИИ', 'Помощник', 'term-ai')]),
   ];
@@ -105,7 +106,7 @@ await test('typing narrows the list, says when nothing is found, and Escape brin
   const page = createGlossary();
   Reflect.apply(mountGlossaryFilter, undefined, [page.doc]);
   assert.equal(page.field.hidden, false);
-  assert.deepEqual(page.shown(), ['LLM', 'Prompt', 'PR', 'Git', 'ИИ']);
+  assert.deepEqual(page.shown(), ['LLM', 'Prompt', 'ChatGPT', 'PR', 'Git', 'ИИ']);
   assert.equal(page.attributes.has('data-filtering'), false);
   // "pr" is a term, so "Prompt" and "proposal" stay out; "pro" is read as the start of a word.
   page.type('pr');
@@ -119,11 +120,16 @@ await test('typing narrows the list, says when nothing is found, and Escape brin
   assert.deepEqual(page.shown(), ['LLM', 'Prompt']);
   assert.equal(page.empty.hidden, true);
   assert.equal(page.attributes.has('data-filtering'), true);
+  // A part of a joined name is found from three letters on; a preposition of a definition is not a term.
+  page.type('gpt');
+  assert.deepEqual(page.shown(), ['ChatGPT']);
+  page.type('in');
+  assert.deepEqual(page.shown(), ['ChatGPT']);
   page.type('kanban');
   assert.deepEqual(page.shown(), []);
   assert.equal(page.empty.hidden, false);
   page.press('Escape');
-  assert.deepEqual(page.shown(), ['LLM', 'Prompt', 'PR', 'Git', 'ИИ']);
+  assert.deepEqual(page.shown(), ['LLM', 'Prompt', 'ChatGPT', 'PR', 'Git', 'ИИ']);
   assert.equal(page.empty.hidden, true);
   assert.equal(page.attributes.has('data-filtering'), false);
 });

@@ -47,12 +47,12 @@
   "One architectural decision in design.md: two options, criteria, consequences, and a check": "החלטה ארכיטקטונית אחת ב‑design.md: שתי אפשרויות, קריטריונים, השלכות ובדיקה",
   "After Step 5 “Product context”, choose a Step 6 path: 6a “Starting requirements for a new product” or 6b “Documenting an existing product”, or take both.": "לאחר שלב 5 \"הקשר המוצר\", בחרו מסלול שלב 6: 6א \"דרישות ראשונות למוצר חדש\" או 6ב \"תיעוד מוצר קיים\", או שניהם.",
   "Build from agreed requirements": "בנייה לפי דרישות מוסכמות",
-  "Review and agree on requirements": "בדיקה והסכמה על הדרישות",
+  "Review and agree on requirements": "סקירה והסכמה על הדרישות",
   "Requirements agreed by the team and ready to hand over to a developer.": "דרישות מוסכמות שאפשר להעביר למפתחים.",
   "Specifications in Git with an owner and version history. With AI, a model proposes changes for a person to approve.": "מפרטים ב-Git עם בעלים והיסטוריית גרסאות. עם בינה מלאכותית, המודל מציע שינויים והאדם מאשר.",
   "A verification plan in verification.md: what is checked, how, and the outcome at the revision": "תוכנית בדיקות ב-verification.md: מה בודקים, איך ומה התוצאה בגרסה",
-  "Development workshop, VS Code, Git, OpenSpec CLI": "סדנת פיתוח, VS Code, Git, OpenSpec CLI",
-  "Development workshop, VS Code, Git, OpenSpec CLI ·": "סדנת פיתוח, VS Code, Git, OpenSpec CLI ·",
+  "Development workshop, VS Code, Git, Node.js, OpenSpec CLI": "סדנת פיתוח, VS Code, Git, Node.js, OpenSpec CLI",
+  "Development workshop, VS Code, Git, Node.js, OpenSpec CLI ·": "סדנת פיתוח, VS Code, Git, Node.js, OpenSpec CLI ·",
   "A release record in release.md: version and full SHA, environment, checks before and after release, return condition, and decision": "רשומת שחרור ב-release.md: גרסה ו-SHA מלא, סביבה, בדיקות לפני ואחרי השחרור, תנאי החזרה והחלטה",
   "Requirements in Git": "דרישות ב-Git",
   "Requirements in product context": "דרישות בהקשר המוצר",
@@ -67,8 +67,8 @@
   "— for course tasks.": "– למשימות הקורס.",
   "— to work with files on your computer.": "– כדי לעבוד עם קבצים במחשב.",
   "An observation record in observation.md: outcome from the intent, measure, source, baseline value, target, what was observed, decision, and new intent": "רשומת ניטור ב-observation.md: תוצאה מהכוונה, מדד, מקור, ערך התחלתי, יעד, מה ראינו, החלטה וכוונה חדשה",
-  "Release decision, VS Code, Git, OpenSpec CLI": "החלטת שחרור, VS Code, Git, OpenSpec CLI",
-  "Release decision, VS Code, Git, OpenSpec CLI ·": "החלטת שחרור, VS Code, Git, OpenSpec CLI ·",
+  "Release decision, VS Code, Git, Node.js, OpenSpec CLI": "החלטת שחרור, VS Code, Git, Node.js, OpenSpec CLI",
+  "Release decision, VS Code, Git, Node.js, OpenSpec CLI ·": "החלטת שחרור, VS Code, Git, Node.js, OpenSpec CLI ·",
   "1 · Merge request (MR)": "1 · בקשת מיזוג (MR)",
   "2 · Review of the latest version": "2 · סקירת הגרסה האחרונה",
   "3 · Acceptance": "3 · קבלה",
@@ -108,5 +108,5 @@
   "The beginning of intent.md from step 1": "תחילת intent.md משלב 1",
   "intent.md after steps 1–2": "intent.md לאחר שלבים 1–2",
   "The completed intent.md after steps 1–3": "קובץ intent.md המלא לאחר שלבים 1–3",
-  "Testing and evidence, VS Code, Git, OpenSpec CLI": "בדיקות והוכחות, VS Code, Git, OpenSpec CLI"
+  "Testing and evidence, VS Code, Git, Node.js, OpenSpec CLI": "בדיקות והוכחות, VS Code, Git, Node.js, OpenSpec CLI"
 }

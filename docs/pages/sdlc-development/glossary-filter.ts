@@ -40,25 +40,36 @@ export const matchesQuery = (text: string, query: string, whole = false): boolea
     .every((word) => standsIn(haystack, word, end));
 };
 
-/** The cells of a row and the English name from its address: "AI" finds the term in every language. */
+/** The term and the English name from its address: "AI" finds the term in every language. */
+const nameOf = (row: Element): string =>
+  searchable(`${row.children[0]?.textContent ?? ''} ${row.id.replace(/^term-/u, '')}`);
+
 const textOf = (row: Element): string =>
-  [...Array.from(row.children, (cell) => cell.textContent), row.id.replace(/^term-/u, '')].join(
-    ' ',
-  );
+  [...Array.from(row.children, (cell) => cell.textContent), nameOf(row)].join(' ');
+
+/** From three letters on, a part of a joined name counts too: "gpt" finds ChatGPT. */
+const matchesRow = (row: Element, query: string, whole: boolean): boolean => {
+  const name = nameOf(row);
+  return searchable(query)
+    .split(' ')
+    .every(
+      (word) => (word.length > 2 && name.includes(word)) || matchesQuery(textOf(row), word, whole),
+    );
+};
 
 const rowsOf = (group: Element): HTMLElement[] =>
   Array.from(group.querySelectorAll<HTMLElement>('.reference-glossary-row'));
 
-/** One or two letters are an abbreviation when some term has them as a whole word: "PR". */
+/** Two letters are an abbreviation when they are a whole word in the name of some term: "PR". */
 const isAbbreviation = (groups: readonly Element[], query: string): boolean =>
-  searchable(query).length <= 2 &&
-  groups.flatMap(rowsOf).some((row) => matchesQuery(textOf(row), query, true));
+  searchable(query).length === 2 &&
+  groups.flatMap(rowsOf).some((row) => matchesQuery(nameOf(row), query, true));
 
 /** Hide the rows of a section that do not match; return the number of rows left. */
 const showRows = (group: Element, query: string, whole: boolean): number => {
   let shown = 0;
   for (const row of rowsOf(group)) {
-    row.hidden = !matchesQuery(textOf(row), query, whole);
+    row.hidden = !matchesRow(row, query, whole);
     if (!row.hidden) shown += 1;
   }
   return shown;
