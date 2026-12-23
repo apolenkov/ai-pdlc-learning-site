@@ -33,7 +33,7 @@
         const map = page(S, stage(S, overview, T_MAP - 0.3), "map", "Course map: preparation, course steps and development", [
           { show: around(row.why, row.sdd) },
           { at: T_STEPS, show: row.stepOne, over: 1.2 },
-          { at: T_BRANCHES, show: around(row.stepFive, row.stepSixB), over: 1.4 },
+          { at: T_BRANCHES, show: around(row.branchNote, row.stepSixB), over: 1.4 },
           { at: T_SEVEN, show: row.stepSeven, over: 1 },
         ]);
         ring(S, map, marks(row.why, row.markdown, row.sdd), T_MAP + 0.4, T_STEPS - 0.2);

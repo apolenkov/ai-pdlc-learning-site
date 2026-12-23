@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Photographs the course pages for the scenes: node tools/capture.ts <built site>, for example dist/site.
+// Photographs the course pages for the scenes: node tools/capture.ts <built site with its films>.
 // Output: assets/page/<shot>.png and assets/film/1-shots.js with the frames that the camera and the rings use.
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
@@ -38,7 +38,6 @@ const SHOTS: Readonly<Record<string, Shot>> = {
       first: '.course-route a.course-route__dot',
       current: '.is-current > .course-route__dot',
       next: '.is-current + .course-route__step > .course-route__dot',
-      status: '.course-route__status',
     },
   },
   footer: {

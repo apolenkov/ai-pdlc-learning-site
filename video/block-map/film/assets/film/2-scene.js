@@ -66,13 +66,14 @@ window.MapFilm = (() => {
   /** A ring around a frame of the page; it goes away when the next one takes over. */
   function ring(S, screen, frame, from, to) {
     const el = document.createElement('div');
+    const top = Math.max(0, frame.y - 6);
     el.style.cssText =
       'position:absolute;box-sizing:border-box;border:3px solid var(--k-accent);border-radius:8px;pointer-events:none';
     Object.assign(el.style, {
       left: `${frame.x - 8}px`,
-      top: `${frame.y - 6}px`,
+      top: `${top}px`,
       width: `${frame.w + 16}px`,
-      height: `${frame.h + 12}px`,
+      height: `${frame.y + frame.h + 6 - top}px`,
     });
     screen.layer.appendChild(el);
     gsap.set(el, { autoAlpha: 0 });
