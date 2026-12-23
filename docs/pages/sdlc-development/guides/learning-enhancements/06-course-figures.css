@@ -419,6 +419,15 @@ ol.course-figure__flow > li + li::before,
   color: var(--ink);
   font-size: var(--course-text-body);
 }
+/* A diagram inside a fold takes the side padding of the fold: with the text at 160 % no word breaks. */
+@media (width < 480px) {
+  .beginner-extra__body:has(> .course-figure) {
+    padding-inline: var(--course-space-2);
+  }
+  .beginner-extra__body > .course-figure {
+    margin-inline: calc(-1 * var(--course-space-4));
+  }
+}
 .course-figure__card [data-depth='1'] {
   margin-inline-start: var(--course-space-4);
 }

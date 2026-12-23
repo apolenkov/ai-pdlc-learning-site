@@ -16,7 +16,8 @@ await test('the self-check, the last card and the reset question speak Hebrew in
     { timeout: 5000 },
   );
   const lead = await page.$eval('.route-finale__lead', (node) => node.textContent ?? '');
-  assert.match(lead, /^\d+ שלבים והכנה: כ־\d+ דקות/u);
+  // The films are off the pages, so the line names no minutes of video.
+  assert.match(lead, /^\d+ שלבים והכנה: \D+\.$/u);
   assert.doesNotMatch(lead, /[a-z]{2}/iu);
 
   await page.goto(`${origin}/he/guides/index.html`, { waitUntil: 'load' });
