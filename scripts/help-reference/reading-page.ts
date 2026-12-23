@@ -13,22 +13,34 @@ const articleDate = ({ published, updated }: ReadingArticle): string =>
     ? `<span>updated</span> <time datetime="${updated}">${updated}</time>`
     : `<time datetime="${published}">${published}</time>`;
 
+const lessonLink = ({ lesson, title }: (typeof readingSteps)[number]): string =>
+  `<a href="./${escapeHtml(lesson)}">${escapeHtml(title)}</a>`;
+
+type Pick = (typeof readingShortLists)[number]['picks'][number];
+
+const pickRow = ({ article, action }: Pick): string => {
+  const step = readingSteps.find(({ articles }) => articles.includes(article));
+  if (!step) throw new Error(`Reading page: no course step has the article "${article}"`);
+  return `<li>${articleLink(readingArticles[article])}<p><strong>After reading:</strong> <span>${escapeHtml(action)}</span><br><span>Where to do it:</span> ${lessonLink(step)}</p></li>`;
+};
+
 const shortLists = (): string =>
   readingShortLists
     .map(
-      ({ title, articles }) =>
-        `<div><h3>${escapeHtml(title)}</h3><ul>${articles.map((key) => `<li>${articleLink(readingArticles[key])}</li>`).join('')}</ul></div>`,
+      ({ title, picks }) =>
+        `<div><h3>${escapeHtml(title)}</h3><ul class="reading-picks">${picks.map(pickRow).join('')}</ul></div>`,
     )
     .join('');
 
 const articleRow = (article: ReadingArticle): string =>
   `<div class="reference-glossary-row"><dt>${articleLink(article)}</dt><dd>${escapeHtml(article.benefit)}<br>${articleDate(article)}</dd></div>`;
 
+/** The articles of a step are folded so that the steps fit a phone; the title stays a link. */
 const stepGroups = (): string =>
   readingSteps
     .map(
-      ({ title, lesson, articles }) =>
-        `<section class="reference-glossary-group"><header><div><h3><a href="./${escapeHtml(lesson)}">${escapeHtml(title)}</a></h3></div></header><dl>${articles.map((key) => articleRow(readingArticles[key])).join('')}</dl></section>`,
+      (step) =>
+        `<section class="reference-glossary-group"><header><div><h3>${lessonLink(step)}</h3></div></header><details class="reading-step"><summary><span>Articles</span> · ${step.articles.length}</summary><dl>${step.articles.map((key) => articleRow(readingArticles[key])).join('')}</dl></details></section>`,
     )
     .join('\n');
 
@@ -42,12 +54,12 @@ const readingDocument = (): string =>
       <p>Articles by Anthropic, picked for the steps of the course. All of them are in English.</p>
     </header>
     <section class="reference-section" aria-labelledby="reading-short-title">
-      <div class="reference-section__heading"><h2 id="reading-short-title">Short on time</h2><p>Three articles for your role.</p></div>
+      <div class="reference-section__heading"><h2 id="reading-short-title">Short on time</h2><p>Pick one article for your role, read it, then do the task under it.</p></div>
       <div class="reference-team-grid">${shortLists()}</div>
     </section>
     <section class="reference-section" aria-labelledby="reading-steps-title">
       <div class="reference-section__heading"><h2 id="reading-steps-title">By course step</h2><p>The name of a step opens its lesson.</p></div>
-      <div class="reference-glossary-list">
+      <div class="reference-glossary-list reading-steps">
         <!-- page-part: steps.html -->
       </div>
     </section>`,
