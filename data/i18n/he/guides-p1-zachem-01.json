@@ -58,7 +58,7 @@
   "All roles write to the shared product folder": "כל בעלי התפקידים כותבים בתיקייה המשותפת של המוצר",
   "The input and output of each role are listed in the table below the diagram, “Role · input · output · where it appears in the course”. For example, the analyst's input is": "הקלט והפלט של כל תפקיד מופיעים בטבלה שמתחת לתרשים: ״תפקיד · קלט · פלט · היכן מופיע בקורס״. לדוגמה, הקלט של האנליסט הוא",
   "Why Markdown and Git instead of a Confluence template and approval workflow": "מדוע Markdown ו־Git ולא תבנית ב־Confluence עם תהליך אישור",
-  "Programs can read requirements in Markdown and OpenSpec. The goal is for AI agents and automation to keep checking code and tests against them, while people check the results and disputed cases.": "תוכנות יכולות לקרוא דרישות ב־Markdown וב־OpenSpec. המטרה היא שסוכני AI ואוטומציה יבדקו שוב ושוב את הקוד והבדיקות מולן, ואנשים יבדקו את התוצאות ואת המקרים שבמחלוקת.",
+  "Programs can read requirements in Markdown and OpenSpec. The goal is for AI agents and automation to keep checking code and tests against them, while people check the results and disputed cases.": "תוכנות יכולות לקרוא דרישות ב־Markdown וב־OpenSpec. המטרה היא שסוכני בינה מלאכותית ואוטומציה יבדקו שוב ושוב את הקוד והבדיקות מולן, ואנשים יבדקו את התוצאות ואת המקרים שבמחלוקת.",
   "Confluence with an approval workflow.": "Confluence עם תהליך אישור.",
   "Markdown, Git, and GitLab.": "Markdown, Git ו־GitLab.",
   "An agent can read and edit pages through approved tools or an API, but its access and the correct version must be arranged separately.": "סוכן יכול לקרוא ולשנות דפים באמצעות כלים מורשים או API, אבל את הגישה ואת הגרסה הנכונה צריך להסדיר בנפרד.",

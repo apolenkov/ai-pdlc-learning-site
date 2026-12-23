@@ -71,7 +71,7 @@ await test('Hebrew diagram labels keep Hebrew first, the right heading order and
   const figure = lessonTest.hebrewLessonFigure(localized);
   lessonTest.assertHebrewFigureLabels(figure);
   const titles = [
-    ...figure.matchAll(/<text class="course-figure__title"[^>]*>([\s\S]*?)<\/text>/gu),
+    ...figure.matchAll(/<text [^>]*class="course-figure__title"[^>]*>([\s\S]*?)<\/text>/gu),
   ].map(([, label]) => label!.trim());
   const resultIndex = titles.indexOf('תוצאה');
   assert.ok(resultIndex >= 0, 'Hebrew expected-result heading starts with the noun');

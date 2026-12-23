@@ -24,11 +24,15 @@ await test('preparation 1 compares Confluence with Markdown and Git, AI agents f
   const text = withoutTags(fold).replace(/\s+/gu, ' ');
   assert.equal(text.match(/Confluence и цепочка согласования\./gu)?.length, 6);
   assert.equal(text.match(/Markdown, Git и GitLab\./gu)?.length, 6);
-  assert.ok(
-    text.indexOf('требования в машиночитаемом виде') < text.indexOf('Работа ИИ-агентов'),
+  assert.match(
+    text,
+    /Требования в Markdown и OpenSpec читают программы.*Работа ИИ-агентов/u,
     'the reason stands before the topics',
   );
-  assert.match(text, /В GitLab CE одобрения необязательны и не блокируют слияние/u);
+  assert.match(
+    text,
+    /В бесплатной редакции GitLab \(CE\) одобрения необязательны и не мешают слиянию/u,
+  );
   assert.equal(fold.match(/href="https:/gu)?.length, 5, 'the sources stay');
   assert.match(fold, /href="d1-delivery\.html"/u);
   const map = await readPageSource('docs/pages/sdlc-development/guides/index.html');

@@ -107,7 +107,7 @@ await test('step 3 puts the first cumulative contract in ADDED when main specs a
     contract.actions.join(' '),
     /7 требований и 23 сценария \(8 из шага 2 и новые\)[\s\S]*12 незавершённых задач/u,
   );
-  assert.match(contract.result, /пересчётом по фактическим файлам/u);
+  assert.match(contract.result, /Вы пересчитали их по самим файлам/u);
 });
 
 await test('step 3 completion requires acceptance; pending reviews stay in troubleshooting', async () => {

@@ -67,7 +67,7 @@
   "— why we change it,": "– למה אנחנו עושים את השינוי,",
   "— how we confirm the implementation matches.": "– איך מוודאים שהיישום תואם.",
   "— how it is done in code;": "– איך זה מיושם בקוד;",
-  "— moving the accepted delta (the changes) into the main spec.": "— העברת הדלתא (השינויים) שהתקבלה למפרט הראשי.",
+  "— moving the accepted delta (the changes) into the main spec.": "— העברת הדלתא (delta, השינויים) שהתקבלה למפרט הראשי.",
   "— a form check,": "– בדיקת המבנה,",
   "— a list of work items and checks,": "— רשימת פריטי עבודה ובדיקות,",
   "— what should happen;": "— מה צריך לקרות;",
