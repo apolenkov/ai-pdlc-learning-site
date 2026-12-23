@@ -38,7 +38,7 @@ const PRACTICE_CODE: Lines = {
   'guides/content/stage-0-step-process.ts': 1,
   'guides/content/stage-2-draft-step-check.ts': 1,
   'guides/content/stage-3-change-step-transfer.ts': 1,
-  'guides/content/stage-3-preparation-step-rules.ts': 1,
+  'guides/content/stage-3-preparation-step-rules.ts': 2,
   'guides/content/stage-delivery-step-preparation.ts': 1,
   'guides/content/stage-sdd-steps-factory.ts': 1,
 };
