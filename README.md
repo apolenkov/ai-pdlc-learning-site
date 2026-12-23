@@ -122,7 +122,7 @@ docs/pages/sdlc-development/     исходники сайта курса (HTML,
 │  ├─ renderer/                  отрисовка уроков: сборка записывает готовый текст в HTML
 │  ├─ guide-data.ts              поведение страницы гайда в браузере: копирование, схемы, раскрытие блоков
 │  ├─ assets/ examples/          снимки экрана и учебные примеры
-│  └─ metarepository.md + metarepository/01-steps.md  техническое руководство по метарепозиторию (текст собирается из двух файлов)
+│  └─ metarepository.md + metarepository/  техническое руководство по метарепозиторию (текст собирается из metarepository.md и всех частей каталога)
 ├─ examples/credit-calculator.*  исходная версия учебного калькулятора
 ├─ corporate-resources.html      системы и инструменты, нужные на этапах курса
 ├─ harness-levels.html           ступени harness и Dark Factory (от базы к фабрике)

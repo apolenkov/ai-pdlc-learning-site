@@ -7,7 +7,7 @@
   В браузере работает только `guides/guide-data.ts`: копирование, схемы, раскрытие блоков. Словарь перевода урока
   содержит лишь строки, которые ещё выводят скрипты (`scripts/i18n/page-dictionary.ts`).
 - `dist/` — только результат сборки, не правится вручную и не коммитится. `guides/metarepository.html` не существует в исходниках:
-  страница строится из двух файлов: `guides/metarepository.md` и `guides/metarepository/01-steps.md`.
+  страница собирается из `guides/metarepository.md` и всех частей каталога `guides/metarepository/`.
 - Карта курса на `guides/intent.html` тоже не в странице: между пустыми маркерами `<!-- course-map:start/end -->`
   сборка вставляет генерируемую часть `guides/intent/course-map.html` (пишет `scripts/site/navigation/course-map.ts --write`),
   чтобы страница оставалась ниже лимита agent-size-guard. Правьте страницу, часть не трогайте.
