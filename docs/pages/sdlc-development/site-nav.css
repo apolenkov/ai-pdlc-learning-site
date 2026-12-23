@@ -42,6 +42,8 @@
     overflow-wrap: break-word;
   }
   .site-crumbs li[aria-current]::before { margin-inline-end: 8px; }
+  /* Two levels only repeat the menu and the heading, and push the main button off the first screen. */
+  .site-crumbs:not(:has(li:nth-child(3))) { display: none; }
 }
 @media print {
   .site-crumbs { display: none; }
