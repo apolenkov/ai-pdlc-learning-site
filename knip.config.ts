@@ -54,7 +54,7 @@ const config: KnipConfig = {
     'video/block-p4/film/mockups/prepare-review.ts',
     'video/block-p4/film/mockups/scene-03/timeline.js',
     'video/block-p4/film/mockups/scene-05/timeline.js',
-    'video/*/film/tools/{assemble,assemble-en,build,build-captions,build-head,build-index,build-pilot,build-poster,build-scenes,build-titles,build-vo,capture,check-film,check-speech,estimate-align,final-audio,lead,make-chapters,make-en-vtt,make-scenes,make-sfx,make-vo-input,make-vtt,mono,pin-media,scene,shoot-page,snap,snapall,synth-alignment,test-build,test-build-vo,test-kit,test-sketch,test-vo-build,test-voice,voice-en,voice-only,voice-p4}.ts',
+    'video/*/film/tools/{assemble,assemble-en,build,build-captions,build-head,build-index,build-pilot,build-poster,build-scenes,build-titles,build-vo,capture,check-film,check-speech,estimate-align,final-audio,lead,make-chapters,make-en-vtt,make-scenes,make-sfx,make-vo-input,make-vtt,mono,pin-media,scene,shoot-page,snap,snapall,synth-alignment,test-build,test-build-vo,test-kit,test-sketch,test-voice,voice-en,voice-only,voice-p4}.ts',
     'video/landing-overview-sections/film/work/section-removal/assemble.ts',
     'video/landing-overview-sections/film/work/section-removal/edit-sources.ts',
     'video/*/film/work/scenes/[0-9][0-9].js',
