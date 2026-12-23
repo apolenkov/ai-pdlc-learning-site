@@ -6,7 +6,7 @@
   "prepare": "הכינו",
   "set them up in advance": "הכינו אותם מראש",
   "confirmation from the product owner on the latest version; reviewer comments do not count as approval.": "אישור של בעל המוצר לגרסה האחרונה. הערות של סוקרים אינן נחשבות לאישור.",
-  "acceptance rule": "כלל קבלה",
+  "acceptance rule": "כלל הקבלה",
   "development workshop": "סדנת פיתוח",
   "a proposal to merge the branch into main: this is where the version is reviewed and the decision recorded; the merge happens after approval.": "הצעה למזג את הענף ל-main: כאן נסקרת הגרסה ונרשמת ההחלטה; המיזוג מתבצע לאחר אישור.",
   "review by another person.": "סקירה על ידי אדם אחר.",
