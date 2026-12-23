@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
-import { join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test, { type TestContext } from 'node:test';
 
 import type { Browser, Page } from 'puppeteer-core';
 
 import { launchTestBrowser, startSiteServer } from '../../lib/browser-test-support.ts';
 import { buildLearningSite } from '../../site/build/build-learning-pages.ts';
-import { hebrewDictionary } from './catalogs.ts';
 import { findTranslation } from '../core.ts';
+import { hebrewDictionary } from './catalogs.ts';
 
 const SDD_PRESENTATION = '/he/analytics-process-sdd.html';
 
@@ -23,7 +23,9 @@ const startHarness = async (
   t.after(
     () =>
       new Promise<void>((resolveClose, reject) => {
-        server.close((error) => (error ? reject(error) : resolveClose()));
+        server.close((error) => {
+          error ? reject(error) : resolveClose();
+        });
       }),
   );
   const browser = await launchTestBrowser();
@@ -114,7 +116,7 @@ const assertCopyState = async (page: Page, origin: string, path: string): Promis
     if (!button) throw new Error('Expected a dynamic copy button');
     const code = button.closest('.terminal-copy')?.querySelector('code');
     if (!code) throw new Error('Expected a code payload for the copy button');
-    button.dataset['he1171CopyTarget'] = 'true';
+    button.dataset.he1171CopyTarget = 'true';
     return { aria: button.getAttribute('aria-label'), payload: code.textContent ?? '' };
   });
   await page.locator('.terminal-copy .copy-example[data-he1171-copy-target="true"]').click();
@@ -275,7 +277,13 @@ await test('HE navigation chrome mirrors arrows and keeps the slide counter read
   await page.setViewport({ width: 390, height: 844 });
   await page.evaluate(
     () =>
-      new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
+      new Promise<void>((done) =>
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            done();
+          }),
+        ),
+      ),
   );
   const compact = await page.evaluate(() =>
     [...document.querySelectorAll('.course-route__edge svg')].map(

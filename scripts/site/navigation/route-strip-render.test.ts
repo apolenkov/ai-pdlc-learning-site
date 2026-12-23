@@ -2,6 +2,7 @@ import '../../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { buildRoute, routeState } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import { renderStrip } from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
@@ -56,7 +57,7 @@ await test('a lesson strip names the groups in words, links every step and marks
 await test('a group is complete only when all its required lessons are marked, and all of preparation for the prep group', () => {
   const completed = (done: string[]): string => {
     const html = at('2', done);
-    return html.match(/<span class="course-route__completed">([^<]+)<\/span>/u)?.[1] ?? '';
+    return /<span class="course-route__completed">([^<]+)<\/span>/u.exec(html)?.[1] ?? '';
   };
   assert.equal(completed([]), '0 из 4 пройдено');
   assert.equal(completed(['0', '0a', 'sdd']), '0 из 4 пройдено');
@@ -117,7 +118,7 @@ await test('no step renders as NaN or undefined, even without film minutes', () 
 
 await test('preparation has unnumbered signs and one current sign in the title row', () => {
   const html = at('0a');
-  const preparation = html.match(/<ol class="course-route__steps">([^]*?)<\/ol>/u)?.[1] ?? '';
+  const preparation = /<ol class="course-route__steps">([^]*?)<\/ol>/u.exec(html)?.[1] ?? '';
   assert.equal((preparation.match(/course-route__dot/g) ?? []).length, 4);
   assert.doesNotMatch(preparation, /course-route__number|Шаг|справка, по желанию|is-optional/u);
   assert.equal(

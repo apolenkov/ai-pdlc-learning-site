@@ -39,7 +39,7 @@ const makeRepo = async (t: test.TestContext) => {
   const root = await mkdtemp(join(tmpdir(), 'pre-push-commitlint-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const env = { ...process.env } as Record<string, string | undefined>;
-  for (const key of Object.keys(env)) if (key.startsWith('GIT_')) delete env[key];
+  for (const key of Object.keys(env)) if (key.startsWith('GIT_')) Reflect.deleteProperty(env, key);
   Object.assign(env, {
     GIT_AUTHOR_NAME: 't',
     GIT_AUTHOR_EMAIL: 't@example.com',

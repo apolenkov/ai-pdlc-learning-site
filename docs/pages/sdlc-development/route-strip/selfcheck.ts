@@ -5,14 +5,14 @@ import { routeLabel, type RouteStep } from './model.ts';
 import {
   blockedResult,
   hasMarks,
-  setMark,
   type Progress,
+  setMark,
   type StoreFailure,
   type StoreResult,
 } from './progress.ts';
 import {
-  PROGRESS_EVENT,
   loadProgress,
+  PROGRESS_EVENT,
   resetProgress,
   safeStorage,
   setProgressMark,
@@ -35,7 +35,7 @@ const syncToggles = (
 
 /** Lessons of the course the page belongs to: preparation is shared, intent steps keep their own course. */
 const stepsOf = (doc: Document): RouteStep[] =>
-  doc.body.dataset['course'] === 'intent' ? STEPS_INTENT : STEPS;
+  doc.body.dataset.course === 'intent' ? STEPS_INTENT : STEPS;
 
 const markedView = (stageId: string, progress: Progress): Set<string> =>
   new Set(progress.marks[stageId] ?? []);
@@ -44,7 +44,9 @@ const markedView = (stageId: string, progress: Progress): Set<string> =>
 const checkLabel = (item: Element, index: number): string => {
   const copy = item.cloneNode(true);
   if (typeof Element !== 'undefined' && copy instanceof Element)
-    copy.querySelectorAll('details').forEach((node) => node.remove());
+    copy.querySelectorAll('details').forEach((node) => {
+      node.remove();
+    });
   return copy.textContent?.trim() || `Item ${index + 1}`;
 };
 
@@ -66,7 +68,7 @@ export const enhanceSelfCheck = (doc: Document, stageId: string): void => {
   const steps = stepsOf(doc);
   const step = steps.find((entry) => entry.id === stageId);
   if (!section || !items.length || !step) return;
-  const names = items.map((item) => item.dataset['check'] ?? '');
+  const names = items.map((item) => item.dataset.check ?? '');
   if (names.some((name) => !name)) return;
   const label = routeLabel(step);
   const store = safeStorage();
@@ -94,15 +96,16 @@ export const enhanceSelfCheck = (doc: Document, stageId: string): void => {
   toast.setAttribute('role', 'status');
   section.querySelector('ul.check')!.after(toast);
   const notice = storageNoticeElement(doc, section, toast);
-  const showNotice = (reason: StoreFailure | null): void =>
+  const showNotice = (reason: StoreFailure | null): void => {
     showStorageNotice(notice, 'marks', reason);
+  };
   showNotice(initial.ok ? null : initial.reason);
   const sync = (celebrate: boolean): void => {
     const complete = names.length > 0 && names.every((name) => marked.has(name));
     toast.textContent = complete ? `${label}: passed — the dot on the route is marked` : '';
     if (complete && celebrate) {
       section.classList.remove('is-celebrating');
-      void section.offsetWidth; // restart the one-shot animation
+      section.offsetWidth; // restart the one-shot animation
       section.classList.add('is-celebrating');
     }
   };
@@ -154,18 +157,18 @@ export const bindReset = (doc: Document): void => {
     const any = hasMarks(loadProgress(safeStorage()).value);
     buttons.forEach((button) => (button.hidden = !any));
   };
-  buttons.forEach((button) =>
+  buttons.forEach((button) => {
     button.addEventListener('click', () => {
       // The question stands in the page: the translator of the browser cannot reach a native dialog.
-      if (!confirm(button.dataset['label'])) return;
+      if (!confirm(button.dataset.label)) return;
       resetProgress(safeStorage());
       dispatchEvent(new Event(PROGRESS_EVENT));
       // The button hides itself; keep keyboard focus on the map instead of losing it.
       const map = doc.getElementById('course-map');
       map?.setAttribute('tabindex', '-1');
       map?.focus({ preventScroll: true });
-    }),
-  );
+    });
+  });
   subscribeProgress(show);
   show();
 };

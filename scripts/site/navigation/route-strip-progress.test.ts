@@ -2,19 +2,19 @@ import assert from 'node:assert/strict';
 import { test, type TestContext } from 'node:test';
 
 import {
-  LESSON_CHECKS,
-  PROGRESS_KEY,
-  READING_KEY,
   addReadingSeconds,
   doneStages,
   hasMarks,
+  LESSON_CHECKS,
   mergeProgress,
   mergeReading,
   parseProgress,
   parseReading,
-  setMark,
   type Place,
   type Progress,
+  PROGRESS_KEY,
+  READING_KEY,
+  setMark,
 } from '../../../docs/pages/sdlc-development/route-strip/progress.ts';
 import {
   loadProgress,
@@ -71,7 +71,7 @@ await test('a new current check leaves the lesson unpassed, while a removed stor
     marks: { '0': [...checks0, 'removed-check-name'] },
   };
   assert.ok(doneStages(progress).has('0'));
-  assert.ok(doneStages(progress, { '0': [...checks0, 'added-check'] }).has('0') === false);
+  assert.ok(!doneStages(progress, { '0': [...checks0, 'added-check'] }).has('0'));
   const withOnlyRemoved: Progress = {
     version: 1,
     marks: { '0': ['removed-check-name'] },
@@ -265,7 +265,7 @@ await test('reset removes marks and place while keeping reading time', () => {
   assert.deepEqual(loadReading(store).value.seconds, { '0': 40 });
 });
 
-type FakeElement = {
+interface FakeElement {
   className: string;
   hidden: boolean;
   type: string;
@@ -280,7 +280,7 @@ type FakeElement = {
   querySelector: () => null;
   click: () => void;
   cloneNode: () => { textContent: string; querySelectorAll: () => never[] };
-};
+}
 
 const selfCheckFixture = (t: TestContext, store: StorageArea | null, stage = '0') => {
   const events = new EventTarget();
@@ -331,7 +331,7 @@ const selfCheckFixture = (t: TestContext, store: StorageArea | null, stage = '0'
   const finales: string[] = [];
   const items = (LESSON_CHECKS[stage] ?? []).map((name, index) => {
     const item = makeElement();
-    item.dataset['check'] = name;
+    item.dataset.check = name;
     item.textContent = `item ${index + 1}`;
     return item;
   });

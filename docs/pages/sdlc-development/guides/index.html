@@ -12,26 +12,29 @@
 <link rel="stylesheet" data-atmos-styles href="../atmosphere.css"></head>
 <body class="route-page">
   <a class="skip-link" href="#guide-content">Skip to main content</a>
-  <nav class="site-topbar" data-global-nav data-expanded="false" onkeydown="if(event.key==='Escape'&&this.getAttribute('data-expanded')==='true'){this.setAttribute('data-expanded','false');document.documentElement.style.removeProperty('--site-nav-reserve');var more=this.querySelector('.site-nav-more');if(more){more.setAttribute('aria-expanded','false');more.focus()}}" aria-label="Main PDLC navigation"><div class="site-topbar__identity"><a class="site-home" data-global-home data-home-link data-nav-item="map" href="__COURSE_ROOT__#sdlc">Map</a><a class="site-global-link" data-nav-item="intent" href="__COURSE_ROOT__guides/intent.html">Intent and plan</a><a class="site-global-link" data-nav-item="analysis" href="__COURSE_ROOT__guides/index.html" aria-current="page">Analysis</a><a class="site-global-link" data-nav-item="reference" href="__COURSE_ROOT__#help">Reference</a><button class="site-nav-more" type="button" aria-expanded="false" onclick="var nav=this.closest('nav');var open=nav.getAttribute('data-expanded')!=='true';nav.setAttribute('data-expanded',open);this.setAttribute('aria-expanded',open);var root=document.documentElement.style;if(open){root.setProperty('--site-nav-reserve',nav.getBoundingClientRect().height+2*(parseFloat(getComputedStyle(nav).top)||0)+'px')}else{root.removeProperty('--site-nav-reserve')}">Menu</button></div><div class="site-page-actions"></div></nav>
+  <nav class="site-topbar" data-global-nav data-expanded="false" onkeydown="if(event.key==='Escape'&&this.getAttribute('data-expanded')==='true'){this.setAttribute('data-expanded','false');var more=this.querySelector('.site-nav-more');if(more){more.setAttribute('aria-expanded','false');more.focus()}}" aria-label="Main PDLC navigation"><div class="site-topbar__identity"><a class="site-home" data-global-home data-home-link data-nav-item="map" href="__COURSE_ROOT__#sdlc">Map</a><a class="site-global-link" data-nav-item="intent" href="__COURSE_ROOT__guides/intent.html">Intent and plan</a><a class="site-global-link" data-nav-item="analysis" href="__COURSE_ROOT__guides/index.html" aria-current="page">Analysis</a><a class="site-global-link" data-nav-item="reference" href="__COURSE_ROOT__#help">Reference</a><button class="site-nav-more" type="button" aria-expanded="false" onclick="var nav=this.closest('nav');var open=nav.getAttribute('data-expanded')!=='true';nav.setAttribute('data-expanded',open);this.setAttribute('aria-expanded',open)">Menu</button></div><div class="site-page-actions"></div></nav>
   <div class="shell">
-    <header class="hero">
-      <svg class="hero-route" viewBox="205 12 570 118" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path class="hero-route__relief" d="M40 50C277 7 474 99 790 40M40 89C277 46 474 139 790 79M40 129C277 86 474 178 790 119M40 168C277 125 474 218 790 158M40 208C277 165 474 257 790 198M40 248C277 205 474 297 790 238M40 287C277 244 474 337 790 277"/><path class="hero-route__path" d="M237 99C268 99 268 46 300 46C331 46 331 99 363 99C395 99 395 46 427 46C458 46 458 99 490 99C521 99 521 46 553 46C584 46 584 99 616 99C647 99 647 46 679 46C711 46 711 99 743 99"/><circle cx="237" cy="99" r="17" class="is-start"/><text x="237" y="104" class="is-start">P</text><circle cx="300" cy="46" r="14"/><text x="300" y="51">1</text><circle cx="363" cy="99" r="14"/><text x="363" y="104">2</text><circle cx="427" cy="46" r="14"/><text x="427" y="51">3</text><circle cx="490" cy="99" r="14"/><text x="490" y="104">4</text><circle cx="553" cy="46" r="14"/><text x="553" y="51">5</text><circle cx="616" cy="99" r="14"/><text x="616" y="104">6</text><circle cx="679" cy="46" r="14"/><text x="679" y="51">7</text><circle cx="743" cy="99" r="17"/><text x="743" y="104">D</text></svg>
-      <div>
-        <p class="eyebrow">{{LIFECYCLE_NAME}} · A practical path for analysts</p>
+    <header class="head">
+      <div class="head__body">
         <h1>{{COURSE_TITLE}}</h1>
-        <p>Welcome to the {{COURSE_TITLE}}. Learn to document requirements in Git with OpenSpec and agree on them as a team. The course has three parts: preparation, requirements practice, and development. Start by learning why the process is changing.</p>
-        <a class="hero-start" href="s1-git.html">Stage 02: step 1 “Requirements in Git” →</a>
-        <a class="hero-download" href="p1-zachem.html">Start with preparation →</a>
-        <p class="platform-note">Instructions for Windows, Linux, and macOS.</p>
+        <p class="head__goal">Analysis course: preparation (why, Markdown and Git, SDD and OpenSpec), requirements practice with a credit calculator, and AI assistance.</p>
+        <div class="head__actions">
+          <a class="btn btn--primary hero-start" href="p1-zachem.html">Start learning<svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a>
+          <a class="btn btn--secondary" href="s1-git.html">Stage 02: step 1 “Requirements in Git”</a>
+          <a class="btn btn--link" href="../examples/credit-calculator.html">Open the original calculator</a>
+        </div>
+        <p class="head__lead">Welcome to the {{COURSE_TITLE}}. Learn to document requirements in Git with OpenSpec and agree on them as a team. The course has three parts: preparation, requirements practice, and development. Start by learning why the process is changing.</p>
       </div>
-      <aside class="proof">
-        <span>Learning outcome</span>
-        <strong>Requirements agreed by the team and ready to hand over to a developer.</strong>
-        <a class="proof-link" href="../examples/credit-calculator.html"><span>Open the original calculator</span><span aria-hidden="true">→</span></a>
-      </aside>
+      <dl class="facts">
+        <div><dt>Learning outcome</dt><dd>Requirements agreed by the team and ready to hand over to a developer.</dd></div>
+        <div><dt>Instructions</dt><dd>Windows, Linux, and macOS</dd></div>
+      </dl>
     </header>
 
     <main id="guide-content" tabindex="-1">
+      <!-- course-map:start -->
+      <!-- The course map is generated into guides/index/course-map.html by `scripts/site/navigation/course-map.ts --write`; the build splices it in, so this page stays below the agent-size-guard limit. -->
+<!-- course-map:end -->
       <section class="maturity-levels" id="maturity-levels" aria-labelledby="maturity-levels-title">
         <div class="maturity-levels__head">
           <h2 id="maturity-levels-title">Three levels of analysis maturity</h2>
@@ -47,7 +50,7 @@
         <div class="map-howto__head">
           <h2 id="how-to-use-map-title">How to use the map</h2>
         </div>
-        <p class="map-howto__legend"><span class="map-howto__key"><i aria-hidden="true"></i>dot — guide</span><span class="map-howto__key is-passed"><i aria-hidden="true"></i>filled marker — completed</span><span class="map-howto__key is-selfchecked"><i aria-hidden="true"></i>check mark — self-check passed</span><span class="map-howto__key is-current"><i aria-hidden="true"></i>ring — you are here</span><span>The same route always appears at the top of the page.</span><button type="button" class="map-howto__reset" data-route-reset data-label="Reset all self-check progress in this browser?" hidden>Reset progress</button></p>
+        <p class="map-howto__legend"><span class="map-howto__key"><i aria-hidden="true"></i>dot — guide</span><span class="map-howto__key is-passed"><i aria-hidden="true"></i>filled marker — completed</span><span class="map-howto__key is-selfchecked"><i aria-hidden="true"></i>check mark — self-check passed</span><span class="map-howto__key is-current"><i aria-hidden="true"></i>ring — you are here</span><button type="button" class="btn btn--link btn--s map-howto__reset" data-route-reset data-label="Reset all self-check progress in this browser?" hidden>Reset progress</button></p>
         <div class="map-howto__film" id="howto-film"><p>The video is being updated. The text below covers the same points.</p></div>
         <ol class="map-howto__steps" role="list">
           <li><strong>What the map shows</strong><p>7 steps plus preparation, covering foundations, practice, and development. Each row links to a guide and shows what you will learn, prerequisites, intended audience, and video length.</p></li>
@@ -61,14 +64,11 @@
         <h2 id="intent-course-title">Stage 1 course: Intent and plan</h2>
         <p>PDLC Stage 1 starts with a short intent: problem, outcome, boundaries, and change plan. Then the intent is reviewed and approved once. <a href="intent.html">Open the “Intent and plan” course →</a></p>
       </section>
-      <!-- course-map:start -->
-      <!-- The course map is generated into guides/index/course-map.html by `scripts/site/navigation/course-map.ts --write`; the build splices it in, so this page stays below the agent-size-guard limit. -->
-<!-- course-map:end -->
 <!-- page-part: 01-why-markdown-git.html -->
 <!-- page-part: 02-practice-route.html -->
       <section id="implementation" class="route-outcome" data-route-marker="{{NUMBER:delivery}}">
         <div>
-          <span class="route-kind">Practicum · development stage</span>
+          <span class="route-kind">Workshop · development stage</span>
           <h2>Build from agreed requirements</h2>
           <p>Input: the accepted limit-credit-amount change from Step {{SHORT_STEP:3-star}} or the set from the organizer. The developer implements it with analyst support. The analyst checks scenarios and verifies the main specification after archiving. This workshop follows the analysis course.</p>
           <ol>
@@ -79,9 +79,9 @@
             <li><strong>Archiving:</strong> after code is merged and tasks are verified, following <a href="p1-zachem.html#step-05">Step 5, “The life of a change,” in “Why change the process”</a>; use a separate archive MR (merge request).</li>
             <li><strong>Main specification:</strong> archiving updates <code>openspec/specs/</code>; the analyst checks it against the accepted change.</li>
           </ol>
-          <a class="route-open" href="d1-delivery.html"><span>Open the end-to-end practicum</span><span aria-hidden="true">→</span></a>
+          <a class="route-open" href="d1-delivery.html"><span>Open the end-to-end workshop</span><span aria-hidden="true">→</span></a>
         </div>
-        <p class="specification-bridge__note">Handoff of sources and permission to code are covered in <a href="s4-product.html">Step {{SHORT_STEP:3-star}}</a>, under “Handoff to development after change acceptance.” Implementation, merging, and archiving are covered in the practicum. The accepted change completes the analysis stage.</p>
+        <p class="specification-bridge__note">Handoff of sources and permission to code are covered in <a href="s4-product.html">Step {{SHORT_STEP:3-star}}</a>, under “Handoff to development after change acceptance.” Implementation, merging, and archiving are covered in the workshop. The accepted change completes the analysis stage.</p>
       </section>
       <section class="route-outcome" aria-labelledby="route-outcome-title">
         <div>

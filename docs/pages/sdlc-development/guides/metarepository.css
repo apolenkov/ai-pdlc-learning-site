@@ -72,6 +72,7 @@ body { margin: 0; min-width: 320px; color: var(--course-ink-strong); font-family
 
   @container (width < 760px) {.meta-table-hint { display: block; }
   }
+.meta-content img { max-width: 100%; height: auto; }
 .meta-content table { width: 100%; min-width: 760px; margin: 0; table-layout: auto; border-collapse: collapse; border-spacing: 0; text-align: start; font-size: var(--course-text-small); line-height: 1.4286; }
 .meta-content th, .meta-content td { padding-block: var(--course-space-3); padding-inline: 0 var(--course-space-4); border-block-end: 1px solid var(--course-line); vertical-align: top; text-align: start; overflow-wrap: break-word; }
 .meta-content th { background: transparent; color: var(--course-ink-strong); font-weight: 600; }
@@ -86,7 +87,8 @@ body { margin: 0; min-width: 320px; color: var(--course-ink-strong); font-family
 .meta-content--example h3 { margin-block: var(--course-space-6) var(--course-space-2); }
 .meta-content--example > .meta-note { width: fit-content; padding: 0; border: 0; background: transparent; }
 .meta-content .check { padding-inline-start: 0; list-style: none; }
-.meta-content .check li { position: relative; padding-inline-start: 32px; }
+.meta-content .check li { position: relative; padding-block-end: var(--course-space-2); padding-inline-start: 32px; }
+.meta-content .check li + li { margin-block-start: var(--course-space-2); }
 .meta-content > .lesson-goal:empty { display: none; }
 .meta-content { --raised: var(--course-paper-1); --ink: var(--course-ink-strong); --muted: var(--course-ink-muted); --line: var(--course-line); --green: var(--course-green); --green-soft: var(--course-green-soft); --graphite: var(--course-graphite); --body: var(--course-font-body); --utility: var(--course-font-mono); }
 .meta-content .meta-token { white-space: nowrap; }

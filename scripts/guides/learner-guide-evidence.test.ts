@@ -3,7 +3,7 @@ import '../i18n/edition/russian.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { type GuideId, type LearnerGuides } from './contract/learner-guide-contract.ts';
-import { readLearningEnhancementsCss } from '../site/build/learning-enhancements-css.ts';
+import { openBuiltSitePage } from '../lib/browser-test-support.ts';
 import {
   loadGuides,
   renderGuide,
@@ -184,10 +184,19 @@ await test('screenshot links name the capture and expose one keyboard stop', asy
   );
 });
 
-await test('screenshot focus target has clearance below the fixed navigation', async () => {
-  const css = await readLearningEnhancementsCss();
-  const rule = css.match(/\.step-reference__image>a\{([^}]+)\}/u)?.[1] ?? '';
-  assert.match(rule, /scroll-margin-top:\s*calc\(var\(--site-nav-reserve,112px\)\s*\+\s*16px\)/u);
+await test('screenshot focus target has clearance below the fixed navigation', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'lesson-shot-anchor-');
+  await page.setViewport({ width: 1440, height: 900 });
+  await page.goto(`${origin}/ru/guides/s1-git.html`, { waitUntil: 'load' });
+  const clearance = await page.evaluate(() => {
+    const link = document.querySelector('.step-reference__image > a');
+    if (!link) throw new Error('a screenshot link is missing');
+    const menu = document.querySelector('.site-topbar');
+    if (!menu) throw new Error('the menu is missing');
+    link.scrollIntoView();
+    return link.getBoundingClientRect().top - menu.getBoundingClientRect().bottom;
+  });
+  assert.ok(clearance >= 16, `the focused screenshot clears the navigation: ${clearance} px`);
 });
 
 // jscpd:ignore-start — this test keeps its own step-number expectation for the evidence contract.

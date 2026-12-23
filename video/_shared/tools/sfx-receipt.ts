@@ -175,7 +175,7 @@ function checkLinks(r: Draft, mp4: string, bad: string[]): void {
 type Draft = Partial<DuckReceipt>;
 // Draft fields do not count as verified: each one is checked by the functions above.
 const isDraft = (value: unknown): value is Draft => typeof value === 'object' && value !== null;
-const isVerified = (r: Draft, bad: string[]): r is DuckReceipt => bad.length === 0;
+const isVerified = (_r: Draft, bad: string[]): _r is DuckReceipt => bad.length === 0;
 
 /** Check of the receipt against the video file. An empty problem list — the receipt is accepted. */
 export function verifyReceipt(raw: unknown, mp4: string): { problems: string[]; r?: DuckReceipt } {

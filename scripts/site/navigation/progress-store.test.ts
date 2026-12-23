@@ -2,24 +2,24 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import {
-  PROGRESS_KEY,
-  READING_KEY,
   emptyProgress,
   type Progress,
+  PROGRESS_KEY,
   type Reading,
+  READING_KEY,
 } from '../../../docs/pages/sdlc-development/route-strip/progress.ts';
 import { LEGACY_ORDER } from '../../../docs/pages/sdlc-development/route-strip/progress-legacy.ts';
 import {
-  PROGRESS_EVENT,
   loadProgress,
   loadReading,
+  PROGRESS_EVENT,
   resetProgress,
   safeStorage,
   saveProgress,
   saveReading,
   setProgressMark,
-  subscribeProgress,
   type StorageArea,
+  subscribeProgress,
 } from '../../../docs/pages/sdlc-development/route-strip/progress-store.ts';
 import {
   showStorageNotice,
@@ -132,9 +132,12 @@ await test('writes verify what was stored and report a blocked result rather tha
     },
     key: (index) => base.key(index),
     getItem: (key) => base.getItem(key),
-    setItem: (key, value) =>
-      base.setItem(key, key === PROGRESS_KEY ? JSON.stringify({ version: 1, marks: {} }) : value),
-    removeItem: (key) => base.removeItem(key),
+    setItem: (key, value) => {
+      base.setItem(key, key === PROGRESS_KEY ? JSON.stringify({ version: 1, marks: {} }) : value);
+    },
+    removeItem: (key) => {
+      base.removeItem(key);
+    },
   };
   const progress: Progress = { version: 1, marks: { '0': [firstCheck] } };
   const write = saveProgress(corrupting, progress);
@@ -154,12 +157,15 @@ await test('writes verify what was stored and report a blocked result rather tha
     },
     key: (index) => readingBase.key(index),
     getItem: (key) => readingBase.getItem(key),
-    setItem: (key, value) =>
+    setItem: (key, value) => {
       readingBase.setItem(
         key,
         key === READING_KEY ? JSON.stringify({ version: 1, seconds: {} }) : value,
-      ),
-    removeItem: (key) => readingBase.removeItem(key),
+      );
+    },
+    removeItem: (key) => {
+      readingBase.removeItem(key);
+    },
   };
   const reading: Reading = { version: 1, seconds: { '0': 30 } };
   const readingWrite = saveReading(corruptReading, reading);
@@ -219,7 +225,9 @@ await test('a blocked store returns the updated value without throwing', () => {
       if (fail) throw new Error('QuotaExceeded');
       base.setItem(key, value);
     },
-    removeItem: (key) => base.removeItem(key),
+    removeItem: (key) => {
+      base.removeItem(key);
+    },
   };
   assert.deepEqual(setProgressMark(store, '0', firstCheck, true).value.marks['0'], [firstCheck]);
   fail = true;

@@ -266,7 +266,9 @@ await test('instructional checks reject a visible or relocated OpenCode launch i
 await test('instructional checks reject terminal commands escaping the collapsed diagnostics', async () => {
   const expanded = await loadGuides();
   expanded['1'].steps[4]!.actions.push(
-    '<details><summary>Через терминал</summary>' + expanded['1'].steps[4]!.advanced + '</details>',
+    '<details><summary>Через терминал</summary>' +
+      (expanded['1'].steps[4]!.advanced ?? '') +
+      '</details>',
   );
   assert.throws(
     () => assertLearnerGuideContract(expanded),

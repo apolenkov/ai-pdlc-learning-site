@@ -4,11 +4,11 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
-import { buildRoute, routeLabel } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import {
   allMarked,
   renderFinale,
 } from '../../../docs/pages/sdlc-development/route-strip/finale.ts';
+import { buildRoute, routeLabel } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 
 const steps = buildRoute(courseNames, {});
 const main = steps.filter((step) => step.required).map((step) => step.id);
@@ -37,7 +37,7 @@ await test('the finale lists every number, the film minutes and a link back to t
     'Зачем',
     'Git',
     'SDD',
-    'Мета‑репозиторий',
+    'Мета-репозиторий',
     '1',
     '2',
     '3',

@@ -112,7 +112,11 @@ const openPage = async ({ page, origin, path, width, height = 900 }: View): Prom
   await page.goto(`${origin}/${path}`, { waitUntil: 'load' });
   await page.evaluate(async () => {
     await document.fonts.ready;
-    await new Promise((done) => requestAnimationFrame(() => done(undefined)));
+    await new Promise((done) =>
+      requestAnimationFrame(() => {
+        done(undefined);
+      }),
+    );
   });
 };
 

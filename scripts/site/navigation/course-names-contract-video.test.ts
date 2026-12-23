@@ -1,25 +1,12 @@
 import '../../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
-import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
-import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, resolve } from 'node:path';
 import test from 'node:test';
 
-import {
-  codeOf,
-  FILM_MANIFESTS,
-  pageOf,
-  readCourseNames,
-  renderCourseMap,
-  spliceCourseMap,
-  ROUTE_STEPS,
-  renderRouteSteps,
-} from './course-map.ts';
-import { assertMapSteps, root, execFileAsync, isRecord } from './course-names-contract-fixtures.ts';
-import { guideContent } from '../../guides/guide-content.ts';
-import { renderGuide, type GuideFooter } from '../../guides/learner-guide-test-support.ts';
+import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import {
   buildRoute,
   routeLabel,
@@ -31,7 +18,20 @@ import {
   STEPS,
   STEPS_INTENT,
 } from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
+import { guideContent } from '../../guides/guide-content.ts';
+import { type GuideFooter, renderGuide } from '../../guides/learner-guide-test-support.ts';
 import { readPageSource } from '../build/page-parts.ts';
+import {
+  codeOf,
+  FILM_MANIFESTS,
+  pageOf,
+  readCourseNames,
+  renderCourseMap,
+  renderRouteSteps,
+  ROUTE_STEPS,
+  spliceCourseMap,
+} from './course-map.ts';
+import { assertMapSteps, execFileAsync, isRecord, root } from './course-names-contract-fixtures.ts';
 
 const numbered = buildRoute(courseNames, {});
 const intentNumbered = buildRoute(courseNames, {}, 'intent');

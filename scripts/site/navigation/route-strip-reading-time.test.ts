@@ -4,15 +4,15 @@ import assert from 'node:assert/strict';
 import { mock, test } from 'node:test';
 
 import {
-  addSeconds,
-  READING_KEY,
-  renderReading,
-  countReading,
-} from '../../../docs/pages/sdlc-development/route-strip/reading-time.ts';
-import {
   loadReading,
   type StorageArea,
 } from '../../../docs/pages/sdlc-development/route-strip/progress-store.ts';
+import {
+  addSeconds,
+  countReading,
+  READING_KEY,
+  renderReading,
+} from '../../../docs/pages/sdlc-development/route-strip/reading-time.ts';
 import { STEPS } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
 import { memoryStorage, storageEvent } from './progress-test-support.ts';
 

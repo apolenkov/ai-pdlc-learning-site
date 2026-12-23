@@ -112,7 +112,7 @@ export const PLAYER = (id: string, withPlay = false): string => `
 const ANALYSIS_PLACEMENT = `JSON.stringify({
   ok: document.querySelectorAll('.lesson-goal > #lesson-video').length === 1
     && document.querySelectorAll('[id="lesson-video"]').length === 1
-    && !document.querySelector('.lesson-goal__links [data-video-link], .lesson-video a[href*=".mp4"]')
+    && !document.querySelector('.lesson-video a[href*=".mp4"]')
     && [...document.querySelectorAll('script[id^="guide-video-chapters"][data-slot]')].every(data =>
       document.getElementById(data.dataset.slot)?.contains(document.getElementById('lesson-video-' + data.dataset.id))),
   why: 'expected one inline primary player, extra players in their slots, and no video-file links'

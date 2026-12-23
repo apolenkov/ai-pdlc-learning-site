@@ -1,5 +1,5 @@
 // The last card of a course: names the marked steps, the remaining required ones and the way on.
-import { groupWord, minutes, routeLabel, routeTotal, type RouteStep } from './model.ts';
+import { groupWord, minutes, routeLabel, type RouteStep, routeTotal } from './model.ts';
 import { allRequiredMarked, remainingRequired } from './path.ts';
 import { doneStages } from './progress.ts';
 import { loadProgress, safeStorage, subscribeProgress } from './progress-store.ts';
@@ -86,5 +86,7 @@ export const mountFinale = (
   };
   draw(false);
   // Marking the last lesson complete replays the click on the finale card too.
-  subscribeProgress((source) => draw(source === 'here' && done().has(stageId)));
+  subscribeProgress((source) => {
+    draw(source === 'here' && done().has(stageId));
+  });
 };

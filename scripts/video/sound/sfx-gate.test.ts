@@ -106,13 +106,17 @@ const fixture = (o: Opts = {}) => {
   if (o.tamper) writeFileSync(files.voice!, wav(0.4));
   const duck = write('duck.json', JSON.stringify(receipt));
   // fake earshot: writes predetermined metrics to --out
-  const metrics = Object.entries({
+  const overrides = o.metrics ?? {};
+  const base = {
     lufs_i: o.lufs ?? -16,
     true_peak: o.tp ?? -4.2,
     music_frac: 0.9,
     end_silence_s: 0.1,
-    ...o.metrics,
-  }).flatMap(([metric, value]) => (value === undefined ? [] : [{ metric, value }]));
+  };
+  const metrics = Object.entries(base).flatMap(([metric, value]) => {
+    const reported = metric in overrides ? overrides[metric] : value;
+    return reported === undefined ? [] : [{ metric, value: reported }];
+  });
   const list: unknown[] = o.junkMetric === undefined ? metrics : [...metrics, o.junkMetric];
   const earshot = write(
     'earshot.sh',

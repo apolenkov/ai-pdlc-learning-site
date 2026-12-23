@@ -5,7 +5,6 @@ import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 
 import routeSteps from '../../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
-import { guideContent } from '../../guides/guide-content.ts';
 import {
   allRequiredMarked,
   branchesAfter,
@@ -15,6 +14,7 @@ import {
   requiredSteps,
 } from '../../../docs/pages/sdlc-development/route-strip/path.ts';
 import { STEPS, STEPS_INTENT } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
+import { guideContent } from '../../guides/guide-content.ts';
 
 const analysisNext: Readonly<Record<string, string>> = {
   '0': 'p2-git.html',

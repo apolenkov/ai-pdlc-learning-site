@@ -125,7 +125,7 @@ await test('intent guides are staged, chained i1→i2→i3→i4→analysis, and 
   }
 });
 
-await test('analysis consumers are unchanged: default route and labels stay stable; metarepo uses a non-breaking hyphen', async () => {
+await test('analysis consumers are unchanged: default route and labels stay stable', async () => {
   const names = await readCourseNames();
   const route = buildRoute(names, {});
   assert.deepEqual(
@@ -155,7 +155,7 @@ await test('analysis consumers are unchanged: default route and labels stay stab
     '0': join('Подготовка', '· Зачем меняем процесс'),
     '0a': join('Подготовка', '· Markdown, Git, GitLab'),
     sdd: join('Подготовка', '· SDD и OpenSpec'),
-    metarepo: join('Подготовка', '· Мета‑репозиторий'),
+    metarepo: join('Подготовка', '· Мета-репозиторий'),
     '1': join('1', '· Требования в Git'),
     '2': join('2', '· Проверяем и согласуем'),
     '3': join('3', '· Изменение в OpenSpec'),

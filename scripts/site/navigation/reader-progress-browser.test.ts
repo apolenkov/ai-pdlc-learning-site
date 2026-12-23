@@ -11,7 +11,9 @@ import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
 
 const clearStorage = async (page: Page, origin: string): Promise<void> => {
   await page.goto(`${origin}/en/guides/index.html`, { waitUntil: 'load' });
-  await page.evaluate(() => localStorage.clear());
+  await page.evaluate(() => {
+    localStorage.clear();
+  });
 };
 
 await test('the intent course saves self-check marks on steps i1 and i4 and keeps them after reload', async (t) => {
@@ -62,7 +64,9 @@ await test('a click inside a check item link, summary or a text selection change
 
   await page.evaluate(() => {
     const link = document.querySelector('li[data-check] a');
-    link?.addEventListener('click', (event) => event.preventDefault());
+    link?.addEventListener('click', (event) => {
+      event.preventDefault();
+    });
   });
   await page.click('li[data-check] a');
   assert.equal(await checked(), 'false', 'a nested link does not toggle the item');

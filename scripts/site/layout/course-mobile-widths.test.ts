@@ -1,17 +1,19 @@
 import assert from 'node:assert/strict';
-import { mkdir, mkdtemp, readFile, readdir, rm, stat } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test, { type TestContext } from 'node:test';
+
 import type { Page } from 'puppeteer-core';
+
+import { SUPPORTED_LOCALES } from '../../i18n/bilingual-locales.ts';
+import { launchTestBrowser, startSiteServer } from '../../lib/browser-test-support.ts';
 import {
   addGuideVideos,
   GUIDE_VIDEO_DIR,
   GUIDE_VIDEOS,
   readVideoManifest,
 } from '../../video/player/guide-video.ts';
-import { launchTestBrowser, startSiteServer } from '../../lib/browser-test-support.ts';
 import { buildLearningSite } from '../build/build-learning-pages.ts';
-import { SUPPORTED_LOCALES } from '../../i18n/bilingual-locales.ts';
 import { assertLessonLayout } from './course-mobile-listings.ts';
 
 const siteLocaleCodes = SUPPORTED_LOCALES.map(({ code }) => code);
@@ -150,7 +152,10 @@ const lessonFilmAvailability = async (t: TestContext): Promise<Map<string, boole
     }
     for (const file of expectedFilms)
       await t.test(`${spec.page}: #lesson-video (${file})`, async (film) => {
-        if (!localFilms.has(file)) return film.skip('Local film missing');
+        if (!localFilms.has(file)) {
+          film.skip('Local film missing');
+          return;
+        }
         assert.ok((await stat(resolve(GUIDE_VIDEO_DIR, file))).size > 0, file);
       });
   }
@@ -252,7 +257,12 @@ await test('built course: navigation geometry and expanded More at all supported
       for (const width of [320, 390, 768, 1024, 1440]) {
         await page.setViewport({ width, height: 1000 });
         await page.evaluate(
-          () => new Promise((done) => requestAnimationFrame(() => done(undefined))),
+          () =>
+            new Promise((done) =>
+              requestAnimationFrame(() => {
+                done(undefined);
+              }),
+            ),
         );
         await assertLessonLayout(page, file, route, width, filmPages.get(file) === true);
         assert.deepEqual(failures, [], `${file}: CSS/JS must load`);
@@ -303,6 +313,10 @@ await test('built course: navigation geometry and expanded More at all supported
     console.log(`Checked ${checked} built pages at five widths, including visible More menus`);
   } finally {
     await browser.close();
-    await new Promise<void>((done) => server.close(() => done()));
+    await new Promise<void>((done) =>
+      server.close(() => {
+        done();
+      }),
+    );
   }
 });

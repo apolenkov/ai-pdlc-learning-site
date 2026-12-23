@@ -20,6 +20,8 @@ for (const key of ['kicker', 'title'])
   if (typeof cfg[key] !== 'string' || !cfg[key].trim())
     throw new Error(`poster.json: нужно поле ${key}`);
 // Built-in "route" sketch for reels without their own sketches: a chain of stations, the last one accented.
+const POSTER_ACCENT = '#ff7a59';
+const POSTER_INK = '#eef0f3';
 const ROUTE = (() => {
   const xs = [60, 190, 320, 450, 580, 710, 840],
     y = [380, 300, 340, 240, 280, 180, 140];
@@ -27,7 +29,7 @@ const ROUTE = (() => {
   const dots = xs
     .map(
       (x, i) =>
-        `<circle cx="${x}" cy="${y[i]}" r="${i === xs.length - 1 ? 26 : 18}" stroke="${i === xs.length - 1 ? '#ff7a59' : '#eef0f3'}" stroke-width="4"/>`,
+        `<circle cx="${x}" cy="${y[i]}" r="${i === xs.length - 1 ? 26 : 18}" stroke="${i === xs.length - 1 ? POSTER_ACCENT : POSTER_INK}" stroke-width="4"/>`,
     )
     .join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${line}" stroke="#a3a9b4" stroke-width="4" stroke-dasharray="2 14"/>${dots}<path d="M 40 440 L 880 440" stroke="#a3a9b4" stroke-width="3"/></svg>`;

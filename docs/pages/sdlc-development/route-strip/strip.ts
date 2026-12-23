@@ -1,10 +1,10 @@
 // The course route strip: 48 px under the menu, a row of signs and the current step.
-import { GROUP_WORDS, routeLabel, routeState, type Group, type RouteStep } from './model.ts';
-import { nextTargets, previousStep, targetLabel, type PathTarget } from './path.ts';
+import { type Group, GROUP_WORDS, routeLabel, routeState, type RouteStep } from './model.ts';
+import { nextTargets, type PathTarget, previousStep, targetLabel } from './path.ts';
 import { doneStages } from './progress.ts';
 import { loadProgress, safeStorage, subscribeProgress } from './progress-store.ts';
-import { renderSymbol } from './symbol.ts';
 import { STEPS, STEPS_INTENT } from './steps.ts';
+import { renderSymbol } from './symbol.ts';
 
 export { STEPS, STEPS_INTENT };
 
@@ -126,8 +126,8 @@ export const renderLessonStrip = (stageId: string, course: string | undefined): 
 
 /** The current step comes from body[data-stage]; the course map has no strip. */
 export const mountStrip = (doc: Document): HTMLElement | null => {
-  const stage = doc.body.dataset['stage'] ?? null;
-  const steps = doc.body.dataset['course'] === 'intent' ? STEPS_INTENT : STEPS;
+  const stage = doc.body.dataset.stage ?? null;
+  const steps = doc.body.dataset.course === 'intent' ? STEPS_INTENT : STEPS;
   if (!stage || !steps.some((step) => step.id === stage) || doc.getElementById('course-map'))
     return null;
   const nav = doc.querySelector<HTMLElement>('[data-global-nav]');

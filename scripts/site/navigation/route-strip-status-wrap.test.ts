@@ -5,12 +5,12 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { test } from 'node:test';
 
-import { applyTextScale, installPhoneText, setPhoneWidth } from '../layout/phone-text-probe.ts';
-import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
 import {
   LESSON_CHECKS,
   PROGRESS_KEY,
 } from '../../../docs/pages/sdlc-development/route-strip/progress.ts';
+import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
+import { applyTextScale, installPhoneText, setPhoneWidth } from '../layout/phone-text-probe.ts';
 
 type Page = Awaited<ReturnType<typeof openBuiltSitePage>>['page'];
 const lesson = '/en/guides/s1-git.html';
@@ -18,7 +18,13 @@ const lesson = '/en/guides/s1-git.html';
 const waitFrames = (page: Page) =>
   page.evaluate(
     () =>
-      new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
+      new Promise<void>((done) =>
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            done();
+          }),
+        ),
+      ),
   );
 
 const openLesson = async (
@@ -126,7 +132,9 @@ const checkGeometry = async (page: Page, origin: string): Promise<void> => {
     assert.equal(geometry.navPosition, width >= 1024 ? 'sticky' : 'relative');
     assert.equal(geometry.headerVariable.trim(), `${expected}px`);
     assert.equal(geometry.scrollPadding, expected + 24);
-    await page.evaluate(() => scrollTo(0, 600));
+    await page.evaluate(() => {
+      scrollTo(0, 600);
+    });
     await waitFrames(page);
     const sticky = await page.evaluate(() => {
       const nav = document.querySelector('.site-topbar');

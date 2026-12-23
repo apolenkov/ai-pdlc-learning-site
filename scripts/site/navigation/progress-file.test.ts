@@ -2,18 +2,18 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import {
-  MAX_PROGRESS_FILE_BYTES,
-  buildProgressFile,
-  importProgressFile,
-  progressFileName,
-  readProgressFile,
-  serializeProgressFile,
-} from '../../../docs/pages/sdlc-development/route-strip/progress-file.ts';
-import {
   LESSON_CHECKS,
   type Progress,
   type Reading,
 } from '../../../docs/pages/sdlc-development/route-strip/progress.ts';
+import {
+  buildProgressFile,
+  importProgressFile,
+  MAX_PROGRESS_FILE_BYTES,
+  progressFileName,
+  readProgressFile,
+  serializeProgressFile,
+} from '../../../docs/pages/sdlc-development/route-strip/progress-file.ts';
 
 const checks1 = LESSON_CHECKS['1'] ?? [];
 const checks0 = LESSON_CHECKS['0'] ?? [];

@@ -8,12 +8,12 @@ import { planLearningSite } from '../build/build-learning-pages.ts';
 import {
   courseNavigationRow,
   NAV_ESCAPE_HANDLER,
+  type NavigationTarget,
   PUBLIC_ROOT,
   renderSiteNavigation,
   replaceSiteNavigation,
-  withNavigationRow,
-  type NavigationTarget,
   type SiteSection,
+  withNavigationRow,
 } from './site-navigation-contract.ts';
 
 type LinkItem = Readonly<{
@@ -88,7 +88,7 @@ await test('the public menu lists five destinations in order and marks the page 
   ];
   for (const [target, id, mark] of cases) {
     const html = renderSiteNavigation(target);
-    assert.deepEqual(links(html), withCurrent(expectedLinks(), id, mark), `${target.section}`);
+    assert.deepEqual(links(html), withCurrent(expectedLinks(), id, mark), target.section);
     assert.match(html, /<button class="site-nav-more"[^>]*>Меню<\/button>/u);
     assert.equal(html.match(/data-catalog-return|site-catalog-return/gu), null);
     assert.doesNotMatch(html, /data-nav-item="environment"|#environment|Среда\s+и\s+контуры/u);
@@ -124,7 +124,7 @@ await test('COURSE_NAV picks the row and refuses an unknown one', () => {
 });
 
 await test('Escape closes the phone menu and returns focus to the Menu button', () => {
-  const state = { removed: '', focused: false };
+  const state = { focused: false };
   const navAttributes = new Map<string, string>([['data-expanded', 'true']]);
   const buttonAttributes = new Map<string, string>([['aria-expanded', 'true']]);
   const button = {
@@ -138,21 +138,11 @@ await test('Escape closes the phone menu and returns focus to the Menu button', 
     setAttribute: (name: string, value: string) => navAttributes.set(name, value),
     querySelector: (selector: string) => (selector === '.site-nav-more' ? button : null),
   };
-  const document = {
-    documentElement: {
-      style: {
-        removeProperty: (name: string) => {
-          state.removed = name;
-        },
-      },
-    },
-  };
-  const context = createContext({ event: { key: 'Escape' }, document, nav });
+  const context = createContext({ event: { key: 'Escape' }, nav });
   runInContext(`(function(){${NAV_ESCAPE_HANDLER}}).call(nav)`, context);
   assert.equal(navAttributes.get('data-expanded'), 'false');
   assert.equal(buttonAttributes.get('aria-expanded'), 'false');
   assert.equal(state.focused, true);
-  assert.equal(state.removed, '--site-nav-reserve');
 });
 
 await test('a built public page turns into the same page written for the nested row', () => {

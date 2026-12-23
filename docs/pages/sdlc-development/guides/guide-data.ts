@@ -5,6 +5,7 @@ import { mountModeSwitches } from './renderer/mode-switch.ts';
 import { mountScreenshotDialog } from './renderer/screenshot-dialog.ts';
 import { mountCopyButtons } from './renderer/copy-buttons.ts';
 import { hashAnchorId } from './guide-hash.ts';
+import { mountTocCurrent } from './renderer/toc-current.ts';
 
 /** Open every fold around the link target, and the folded preparation card when it is the target. */
 const openFolds = (target: Element): void => {
@@ -18,6 +19,7 @@ const openFolds = (target: Element): void => {
 
 (() => {
   mountCopyButtons();
+  mountTocCurrent(document);
   const stage = document.body.dataset.stage;
   const main = document.getElementById('guide-content');
   if (!stage || stage === 'metarepo' || !main) return;
@@ -30,7 +32,7 @@ const openFolds = (target: Element): void => {
   const target = hashId ? document.getElementById(hashId) : null;
   if (target) openFolds(target);
   // A click on the same link again changes no hash, so the fold opens on the click itself.
-  main.addEventListener('click', (event) => {
+  document.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
     const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
     const linked = link && document.getElementById(hashAnchorId(link.hash));

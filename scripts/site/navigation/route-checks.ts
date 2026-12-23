@@ -2,8 +2,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import routeSteps from '../../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
 import { guideContent } from '../../../docs/pages/sdlc-development/guides/guide-stages.ts';
+import routeSteps from '../../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 export const ROUTE_CHECKS = 'docs/pages/sdlc-development/guides/route-checks.json';

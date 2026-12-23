@@ -1,5 +1,5 @@
 // Moving marks and reading time from the v1 storage keys: the order table is frozen at v1 and never follows content edits.
-import { isRecord, parseObject, type Marks, type Times } from './progress.ts';
+import { isRecord, type Marks, parseObject, type Times } from './progress.ts';
 
 /** Names of self-check items in v1 order. Do not edit when lesson content changes: v1 marks keep this numbering. */
 export const LEGACY_ORDER: Readonly<Record<string, readonly string[]>> = {

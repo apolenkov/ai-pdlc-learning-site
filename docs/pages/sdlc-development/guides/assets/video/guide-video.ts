@@ -42,8 +42,6 @@ const mount = (data: HTMLElement): void => {
   // a page opened with such a hash must land on the visible block, not the hidden one.
   const openLinkedFilm = (): void => {
     if (location.hash !== `#${section.id}`) return;
-    const goal = section.closest<HTMLDetailsElement>('details.lesson-goal');
-    if (goal) goal.open = true;
     reveal();
     if (disclosure) disclosure.open = true;
     section.scrollIntoView({ block: 'start' });

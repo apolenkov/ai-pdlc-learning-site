@@ -1,4 +1,5 @@
 const g1 = el("s7-g"), g2 = el("s7-g"), g3 = el("s7-g");
+const MUTED = "#a3a9b4";
 gsap.set([g2, g3], { autoAlpha: 0 });
 const TEAM = "Команда развития процессов AI PDLC"; // course-names.json › teamName
 // --- 1: имя команды и путь по кольцу ---
@@ -12,7 +13,7 @@ const pos = ang.map((a) => [CX + R * Math.cos(a * Math.PI / 180), CY + R * Math.
 const sAt = [t("аудит"), t("план", 1), t("обучение"), t("метрики")];
 const info = [["search", "аудит"], ["doc", "план изменений"], ["users", "обучение по ролям"], ["chart", "метрики до и после"]];
 // дуги между шагами
-const arcs = pos.map((p, i) => { const q = pos[(i + 1) % 4]; return F.path(svg, `M ${p[0] + (i === 3 ? -2 : 0)} ${p[1]} A ${R} ${R} 0 0 1 ${q[0]} ${q[1]}`, "#a3a9b4", 5); });
+const arcs = pos.map((p, i) => { const q = pos[(i + 1) % 4]; return F.path(svg, `M ${p[0] + (i === 3 ? -2 : 0)} ${p[1]} A ${R} ${R} 0 0 1 ${q[0]} ${q[1]}`, MUTED, 5); });
 const st = pos.map((p, i) => { const n = el("s7-st", F.icon(info[i][0], 48, F.C.t2, 2), g1); F.setPos(n, p[0] - 48, p[1] - 48); return n; });
 const lb = pos.map((p, i) => {
   const l = el("s7-sl", info[i][1].replace(" ", "<br>").replace("<br>до", " до"), g1);

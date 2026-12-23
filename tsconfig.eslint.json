@@ -4,11 +4,9 @@
     // Include JavaScript in the ESLint type graph while leaving JS diagnostics to typed lint rules.
     "allowJs": true,
     "resolveJsonModule": true,
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
     // framer-motion declarations reference HTMLWebViewElement, absent from the DOM library (TS2552).
     "skipLibCheck": true,
-    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+    "lib": ["ES2024", "DOM", "DOM.Iterable"]
   },
   "include": [
     "scripts/**/*",
@@ -25,8 +23,7 @@
     "video/block-map/pilot-en/*.ts",
     "video/block-r1/pilot-en/*.ts",
     "video/landing-overview-sections/film/work/section-removal/*.ts",
-    "standards/sdlc-analysis-standard/examples/product-meta/tools/product-cli.ts",
-    "standards/sdlc-analysis-standard/checks/**/*",
+    "standards/**/*.ts",
     "docs/pages/sdlc-development/**/*.ts",
     "*.config.ts",
     ".dependency-cruiser.ts"

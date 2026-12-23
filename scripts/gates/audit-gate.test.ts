@@ -125,7 +125,7 @@ await test('the audit gate fails on a synthetic high or critical advisory and pa
   }
   for (const body of [{}, advisory('moderate')]) {
     const result = await runGate(json(body));
-    assert.equal(result.status, 0, `${result.output}`);
+    assert.equal(result.status, 0, result.output);
   }
 });
 
@@ -134,9 +134,9 @@ await test('the audit gate fails closed when the advisory endpoint is broken', a
     response.statusCode = 503;
     response.end('unavailable');
   });
-  assert.notEqual(unavailable.status, 0, `${unavailable.output}`);
+  assert.notEqual(unavailable.status, 0, unavailable.output);
   const dropped = await runGate((response) => {
     response.destroy();
   });
-  assert.notEqual(dropped.status, 0, `${dropped.output}`);
+  assert.notEqual(dropped.status, 0, dropped.output);
 });

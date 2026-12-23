@@ -16,7 +16,11 @@ const isolatedProject = async (t: TestContext) => {
   for (const name of [
     'package.json',
     'eslint.config.ts',
+    'standards.local.json',
+    'standards/eslint.ts',
+    'standards/layout.ts',
     'standards/test-syntax.ts',
+    'standards/tsconfig-base.json',
     'tsconfig.base.json',
     'tsconfig.eslint.json',
     '.prettierrc.json',
@@ -42,16 +46,31 @@ const runTool = (project: string, binary: string, args: string[]) => {
 const testImport = "import test from 'node:test';\n";
 const restricted = 'no-restricted-syntax';
 const cases = [
-  ['normal.test', testImport + "await test('normal', t => t.assert.equal(1 + 1, 2));", null],
+  [
+    'normal.test',
+    testImport + "await test('normal', (t) => { t.assert.equal(Number(process.env.VALUE), 2); });",
+    null,
+  ],
   ['todo.test', testImport + "await test('pending', t => t.todo());", restricted],
   ['conditional.test', testImport + "if (process.env.CI) await test('ci', () => {});", restricted],
   [
     'only.test',
-    testImport + "await test.only('focused', t => t.assert.equal(1 + 1, 2));",
+    testImport +
+      "await test.only('focused', (t) => { t.assert.equal(Number(process.env.VALUE), 2); });",
     restricted,
   ],
   ['skip.test', testImport + "await test('missing', t => t.skip());", restricted],
   ['safe', 'export const total = 1;\n', null],
+  [
+    'module-let',
+    'let count = 0;\nexport const value = (): number => {\n  count += 1;\n  return count;\n};\n',
+    'functional/no-let',
+  ],
+  [
+    'magic-number',
+    'export const scale = (value: number): number => value * 13;\n',
+    '@typescript-eslint/no-magic-numbers',
+  ],
   [
     'unsafe',
     'const value = JSON.parse("1"); console.log(value);\n',
@@ -153,52 +172,85 @@ const testDirectories = [
   'standards/sdlc-analysis-standard/checks',
 ];
 const assertImport = "import assert from 'node:assert/strict';\n";
+const measured = 'assert.equal(Number(process.env.VALUE), 2);';
 const weakTests = [
-  ['good', assertImport + testImport + "await test('sum', () => assert.equal(1 + 1, 2));\n", null],
+  ['good', assertImport + testImport + `await test('sum', () => {\n  ${measured}\n});\n`, null],
   [
     'duplicate-title',
     assertImport +
       testImport +
-      "await test('same', () => assert.equal(1 + 1, 2));\nawait test('same', () => assert.equal(2 + 2, 4));\n",
-    'sonarjs/no-duplicate-test-title',
+      `await test('same', () => {\n  ${measured}\n});\nawait test('same', () => {\n  ${measured}\n});\n`,
+    ['node-test/no-identical-title', 'sonarjs/no-duplicate-test-title'],
   ],
   [
     'no-assertion',
     assertImport +
       testImport +
-      "await test('sum', () => assert.equal(1 + 1, 2));\nawait test('idle', () => String(1));\n",
+      `await test('sum', () => {\n  ${measured}\n});\nawait test('idle', () => {\n  console.log(Number(process.env.VALUE));\n});\n`,
     'sonarjs/assertions-in-tests',
   ],
   [
     'trivial',
-    assertImport + testImport + "await test('trivial', () => assert.ok(true));\n",
-    'sonarjs/no-trivial-assertions',
+    assertImport + testImport + "await test('trivial', () => {\n  assert.ok(true);\n});\n",
+    ['node-test/no-constant-assertion', 'sonarjs/no-trivial-assertions'],
   ],
   // The next files import no assertion library.
-  ['empty', testImport + "await test('empty', () => {});\n", restricted],
-  ['comment', testImport + "await test('later', () => {\n  // nothing yet\n});\n", restricted],
+  [
+    'empty',
+    testImport + "await test('empty', () => {});\n",
+    [
+      '@typescript-eslint/no-empty-function',
+      'no-restricted-syntax',
+      'no-restricted-syntax',
+      'node-test/prefer-todo',
+    ],
+  ],
+  [
+    'comment',
+    testImport + "await test('later', () => {\n  // nothing yet\n});\n",
+    ['no-restricted-syntax', 'no-restricted-syntax', 'node-test/prefer-todo'],
+  ],
   [
     'options',
     testImport + "await test('slow', { timeout: 5 }, async () => {\n  // nothing yet\n});\n",
-    restricted,
+    ['no-restricted-syntax', 'no-restricted-syntax'],
   ],
   [
     'each',
     'declare const it: { each(values: number[]): (title: string, body: () => void) => Promise<void> };\n' +
       "await it.each([1])('later %s', () => {});\n",
-    restricted,
+    ['@typescript-eslint/no-empty-function', 'no-restricted-syntax'],
   ],
   [
     'subtest',
     testImport +
       "await test('outer', async t => {\n  t.assert.ok(process.env);\n  await t.test('inner', () => {});\n});\n",
-    restricted,
+    [
+      '@typescript-eslint/no-empty-function',
+      'no-restricted-syntax',
+      'no-restricted-syntax',
+      'node-test/prefer-todo',
+    ],
   ],
 ] as const;
 
+const expectedRules = (expected: string | readonly string[] | null): readonly string[] => {
+  if (expected === null) return [];
+  if (typeof expected === 'string') return [expected];
+  return expected;
+};
+
+const assertFixtureRules = (
+  path: string,
+  actual: readonly string[],
+  expected: string | readonly string[] | null,
+): void => {
+  assert.deepEqual(actual, [...expectedRules(expected)].sort(), path);
+};
+
 await test('lint rejects duplicate, empty and trivial tests in every test directory', async (t) => {
   const project = await isolatedProject(t);
-  const fixtures: { path: string; expectedRule: string | null }[] = [];
+  const fixtures: { path: string; expectedRule: string | readonly string[] | null }[] = [];
   for (const directory of testDirectories) {
     await mkdir(join(project, directory), { recursive: true });
     for (const [name, source, expectedRule] of weakTests) {
@@ -213,7 +265,7 @@ await test('lint rejects duplicate, empty and trivial tests in every test direct
   );
   for (const { path, expectedRule } of fixtures) {
     assert.ok(rulesByFile.has(path), `${path}: fixture must be included`);
-    assert.deepEqual(rulesByFile.get(path), expectedRule ? [expectedRule] : [], path);
+    assertFixtureRules(path, [...(rulesByFile.get(path) ?? [])].sort(), expectedRule);
   }
 });
 
@@ -225,20 +277,21 @@ const FOCUSED = 'Do not use only or todo on tests; keep the test running or remo
 const ANY = 'any';
 
 const head = 'import assert from "node:assert/strict";\nimport { test } from "node:test";\n\n';
-const body = '() => {\n  assert.equal(1 + 1, 2);\n}';
+const body = '() => {\n  assert.equal(Number(process.env.VALUE), 2);\n}';
 const run = `await test("adds", ${body});\n`;
 const registrations = [
   ['plain', head + run, null],
   [
     'reference',
     head +
-      `const check = (): void => {\n  assert.equal(1 + 1, 2);\n};\nawait test("adds", check);\n`,
+      `const check = (): void => {\n  assert.equal(Number(process.env.VALUE), 2);\n};\nawait test("adds", check);\n`,
     null,
   ],
   ['options', head + `await test("adds", { timeout: 500 }, ${body});\n`, null],
   [
     'regex',
-    head + 'await test("matches", () => {\n  assert.equal(/^a$/u.test("a"), true);\n});\n',
+    head +
+      'await test("matches", () => {\n  assert.equal(/^a$/u.test(process.env.VALUE ?? ""), true);\n});\n',
     null,
   ],
   ['focused', head + `await test.only("adds", ${body});\n`, FOCUSED],

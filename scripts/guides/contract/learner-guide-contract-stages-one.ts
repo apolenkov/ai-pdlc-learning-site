@@ -154,7 +154,7 @@ const assertStageOneRequirements = (guides: LearnerGuides, firstPush: LearnerSte
     r1ForkPolicy && /beginner-extra--secondary/u.test(r1ForkPolicy),
     '1: the fork-policy fallback must stay as collapsed secondary help',
   );
-  const firstCorporate = String(guides['1'].corporate ?? '');
+  const firstCorporate = guides['1'].corporate ?? '';
   assert.doesNotMatch(
     firstCorporate,
     /OpenCode|Kilo|ИИ\b/iu,

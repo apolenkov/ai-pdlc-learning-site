@@ -5,13 +5,14 @@ import { cp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
-import route from '../../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
+
 import { routeLabel } from '../../../docs/pages/sdlc-development/guides/renderer/common.ts';
+import route from '../../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
 import { bundleTestScript } from '../../lib/browser-test-support.ts';
 import { buildLearningSite } from '../../site/build/build-learning-pages.ts';
-import { addGuideVideo, GUIDE_VIDEOS, GUIDE_VIDEO_DIR, sha256 } from './guide-video.ts';
-import { fixture, mp4 } from './guide-video-test-support.ts';
 import { escapeHtml } from '../../site/navigation/site-navigation-contract.ts';
+import { addGuideVideo, GUIDE_VIDEO_DIR, GUIDE_VIDEOS, sha256 } from './guide-video.ts';
+import { fixture, mp4 } from './guide-video-test-support.ts';
 
 const nextPages: Record<string, string[]> = {
   'p1-zachem.html': ['p2-git.html'],
@@ -56,7 +57,7 @@ await test('all 17 built players use the menu label and link the next route, inc
   for (const spec of GUIDE_VIDEOS) {
     const html = await readFile(join(out, spec.page), 'utf8');
     const id = `guide-video-overlay${spec.extra ? `-${spec.extra.id}` : ''}`;
-    const overlay = html.match(new RegExp(`<template id="${id}">([^]*?)</template>`, 'u'))?.[1];
+    const overlay = new RegExp(`<template id="${id}">([^]*?)</template>`, 'u').exec(html)?.[1];
     assert.ok(overlay, `${spec.manifest}: overlay is delivered on the built page`);
     if (spec.playerTitle)
       assert.ok(
@@ -73,7 +74,7 @@ await test('all 17 built players use the menu label and link the next route, inc
     );
     for (const name of ['corner']) {
       assert.equal(
-        overlay.match(new RegExp(`class="lesson-video__${name}"[^>]*>([^<]*)</div>`, 'u'))?.[1],
+        new RegExp(`class="lesson-video__${name}"[^>]*>([^<]*)</div>`, 'u').exec(overlay)?.[1],
         label,
         `${spec.manifest}: ${name} must match the menu`,
       );
@@ -182,7 +183,7 @@ await test('an extra film is labelled as the extra, not as the step whose page h
     dark,
     /lesson-video__corner" aria-hidden="true" hidden>Дополнение к подготовке · SDD и OpenSpec · Перспектива: фабрика</u,
   );
-  assert.match(dark, /<a href="p4-metarepository.html">Подготовка\u00a0· Мета‑репозиторий/u);
+  assert.match(dark, /<a href="p4-metarepository.html">Подготовка\u00a0· Мета-репозиторий/u);
   assert.match(
     guideVideoOverlay('guides/p3-sdd.html'),
     /aria-hidden="true" hidden>Подготовка\u00a0· SDD и OpenSpec</u,

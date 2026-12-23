@@ -1,18 +1,37 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-const css = await readFile(
-  new URL(
-    '../../../docs/pages/sdlc-development/guides/learning-enhancements/09-step-layout.css',
-    import.meta.url,
-  ),
-  'utf8',
-);
+import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
 
-await test('a long step example title wraps instead of being cut off', () => {
-  const rule = /\.step-example>\.example-toolbar>:first-child\{([^}]*)\}/u.exec(css)?.[1];
-  assert.ok(rule, 'the step example title rule is present');
-  assert.match(rule, /overflow-wrap:anywhere/u);
-  assert.doesNotMatch(rule, /white-space:nowrap|text-overflow:ellipsis|overflow:hidden/u);
+await test('a long step example title wraps instead of being cut off', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'example-toolbar-');
+  await page.setViewport({ width: 390, height: 844 });
+  await page.goto(`${origin}/ru/guides/s1-git.html`, { waitUntil: 'load' });
+  const titles = await page.evaluate(() =>
+    [...document.querySelectorAll('.step-example > .example-toolbar > :first-child')].map(
+      (node) => {
+        const style = getComputedStyle(node);
+        const box = node.getBoundingClientRect();
+        return {
+          text: node.textContent ?? '',
+          overflowWrap: style.overflowWrap,
+          whiteSpace: style.whiteSpace,
+          overflow: style.overflow,
+          textOverflow: style.textOverflow,
+          fits: node.scrollWidth <= node.clientWidth + 1,
+          visible: box.width > 0,
+        };
+      },
+    ),
+  );
+  assert.ok(titles.some((title) => title.visible && title.text.length > 0));
+  for (const title of titles.filter((item) => item.visible)) {
+    assert.ok(
+      title.overflowWrap === 'anywhere' || title.overflowWrap === 'break-word',
+      `${title.text}: the title can wrap`,
+    );
+    assert.equal(title.whiteSpace, 'normal', `${title.text}: the title wraps`);
+    assert.equal(title.fits, true, `${title.text}: the title is not cut off`);
+    assert.notEqual(title.textOverflow, 'ellipsis', `${title.text}: no ellipsis`);
+  }
 });

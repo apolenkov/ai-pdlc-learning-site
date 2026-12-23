@@ -6,11 +6,11 @@ import { test } from 'node:test';
 
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import {
-  GROUP_WORDS,
   buildRoute,
+  GROUP_WORDS,
   minutes,
-  routeState,
   routeLabel,
+  routeState,
   routeTotal,
 } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import { STEPS, STEPS_INTENT } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
@@ -141,7 +141,7 @@ await test('only a lesson with all its marks is passed, wherever it stands on th
   assert.equal(s['4-new'], 'passed');
   assert.equal(s['4-legacy'], 'ahead');
   assert.equal(s['2'], 'ahead');
-  assert.equal(s['delivery'], 'current');
+  assert.equal(s.delivery, 'current');
   assert.equal(routeState(steps, 'delivery', new Set(['delivery'])).passedSeconds, 60);
 });
 

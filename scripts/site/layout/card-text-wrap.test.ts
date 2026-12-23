@@ -25,7 +25,7 @@ const HEADING_SELECTOR = /(?:^|[\s,>+~(])h[12](?=[\s,.:>+~)]|$)/u;
  * the LAST compound of a selector is html, body, main or .meta-content (classes and pseudo-classes allowed on it). */
 const CONTAINER_LAST = /^(?:(?:html|body|main)(?:[.:#[][^\s]*)?|\.meta-content(?:[:[][^\s]*)?)$/u;
 const isContainer = (selector: string): boolean =>
-  selector.split(',').some((part) =>
+  selector.split(/,(?![^(]*\))/u).some((part) =>
     CONTAINER_LAST.test(
       part
         .trim()
@@ -78,24 +78,18 @@ await test('the stylesheet for the retired scales page is absent from the source
 });
 
 await test('course and guide headings keep a word whole, cards and cells may wrap it', () => {
-  const guidePhone = guide.match(/@media \(max-width: 760px\) \{([\s\S]*?)\n\}/u)?.[1] ?? '';
-  assert.match(
-    guidePhone,
-    /\.hero h1 \{[^}]*overflow-wrap: normal/u,
-    'the guide heading on a phone',
+  const heroHeading = rule(
+    guide,
+    "body:not(.route-page, .calculator-page, [data-stage='metarepo']) .hero h1",
   );
-  assert.match(guidePhone, /\.hero h1 \{[^}]*hyphens: manual/u, 'the guide heading on a phone');
-  for (const [source, selector] of [
-    [routeHub, '.route-card h2'],
-    [routeHub, '.route-outcome h2'],
-  ] as const) {
-    const body = rule(source, selector);
-    assert.match(body, /overflow-wrap: normal/u, selector);
-    assert.match(body, /hyphens: manual/u, selector);
-  }
+  assert.match(heroHeading, /overflow-wrap: normal/u, 'the guide heading keeps words whole');
+  assert.match(heroHeading, /hyphens: manual/u, 'the guide heading keeps words whole');
   assert.match(
-    rule(routeHub, '.route-card p'),
-    /overflow-wrap: anywhere/u,
+    rule(
+      routeHub,
+      '.route-page :is(.route-card, .team-practice, .star-route, .specification-bridge) p',
+    ),
+    /overflow-wrap:\s*anywhere/u,
     'card copy still wraps',
   );
 });
@@ -140,32 +134,26 @@ await test('a container that lets words break gives h1 and h2 their own overflow
   );
 });
 
-await test('route card links keep whole words and the chip row keeps a gap to the result line', () => {
+await test('route links keep whole words and the chip row keeps a gap to the result line', () => {
   assert.match(
-    rule(routeHub, '.route-open'),
-    /overflow-wrap: normal/u,
-    'the card link label wraps at spaces, not inside a word',
+    rule(routeHub, '.route-page .route-open'),
+    /overflow-wrap:\s*normal/u,
+    'the link label wraps at spaces, not inside a word',
   );
   assert.match(
     routeHub,
-    /\.route-open > span:first-child \{ min-width: 0; \}/u,
-    'the label column may shrink so the arrow stays inside the card',
+    /\.route-page \.route-open > span:first-child \{\s*min-width: 0;?\s*\}/u,
+    'the label column may shrink so the arrow stays inside the row',
   );
   assert.match(
     routeHub,
-    /\.route-open > span:last-child \{ flex: none; white-space: nowrap; \}/u,
+    /\.route-page \.route-open > span:last-child \{\s*flex: none;\s*white-space: nowrap;?\s*\}/u,
     'the arrow never wraps away from the label',
   );
   assert.match(
-    mapRhythm,
-    /\.course-map__step>\.course-map__body:only-child\{grid-column:1\/-1\}/u,
-    'a map card without a marker spans both grid columns',
-  );
-  const guidePhone = routeHub.match(/@media \(max-width: 560px\) \{([\s\S]*?)\n\}/u)?.[1] ?? '';
-  assert.match(
-    guidePhone,
-    /\.route-tools \+ p \{[^}]*margin-top:/u,
-    'the wrapped chip row keeps a gap to the «Результат:» line',
+    routeHub,
+    /\.route-page :is\(\.route-card, \.team-practice, \.star-route, \.specification-bridge\) p \{[^}]*max-width: var\(--course-measure\)/u,
+    'card copy sits on the text measure',
   );
 });
 
@@ -184,7 +172,7 @@ await test('metarepository: the short repository name stays intact without chang
 });
 
 await test('course map heading links override arbitrary word wrapping', () => {
-  const heading = mapRhythm.match(/\.course-map__body h4 a\{([^}]+)\}/u)?.[1] ?? '';
+  const heading = rule(mapRhythm, '.course-map__body h4 a');
   assert.match(heading, /overflow-wrap:\s*normal/u);
   assert.doesNotMatch(heading, BREAKS_WORD);
 });

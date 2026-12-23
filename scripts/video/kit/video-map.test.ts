@@ -64,22 +64,13 @@ await test('карта маршрута роликов строится из rou
     route: names.route.filter((r: { course?: string }) => r.course !== 'intent'),
   };
   const analysisRoute = route.filter(
-    (entry) =>
-      !(
-        typeof entry === 'object' &&
-        entry !== null &&
-        'course' in entry &&
-        entry.course === 'intent'
-      ),
+    (entry) => !(typeof entry === 'object' && 'course' in entry && entry.course === 'intent'),
   );
   const numbers = ['', '', '', '', '1', '2', '3', '4', '5', '6а', '6б', '', '7', '', '', ''];
   const numberedRoute = analysisRoute.map((entry, i) => ({
     ...entry,
     number: numbers[i]!,
-    branchOf:
-      typeof entry === 'object' && entry !== null && 'branchOf' in entry && entry.branchOf
-        ? '6'
-        : null,
+    branchOf: typeof entry === 'object' && 'branchOf' in entry && entry.branchOf ? '6' : null,
   }));
   const { steps, branches, extras } = stops(analysis, numberedRoute);
   assert.deepEqual(

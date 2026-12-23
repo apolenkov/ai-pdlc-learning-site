@@ -1,10 +1,10 @@
 // Reader progress as a plain JSON file: no personal data, validated field by field before it is merged.
 import {
-  LESSON_CHECKS,
   isRecord,
+  LESSON_CHECKS,
+  type Marks,
   mergeProgress,
   mergeReading,
-  type Marks,
   type Place,
   type Progress,
   type Reading,

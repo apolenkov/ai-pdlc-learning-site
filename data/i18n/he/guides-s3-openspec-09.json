@@ -1,6 +1,6 @@
 {
   "in VS Code: link the Intent, the accepted request from step 2 of the course, and the branch": "ב־VS Code: קשרו בין מסמך הכוונה, הבקשה שהתקבלה בשלב 2 והענף",
-  "into your personal target branch. In the training fork, you perform the merge; in a team, the tech lead (Maintainer) does,": "לשנאי המטרה האישי שלך. בשנאי הלימוד, אתם מבצעים את השילוב; בצוות – אחראי הטכני (Maintainer).",
+  "into your personal target branch. In the training fork, you perform the merge; in a team, the tech lead (Maintainer) does,": "לענף היעד האישי שלכם. בפורק הלימודי אתם מבצעים את המיזוג; בצוות זה המוביל הטכני (Maintainer),",
   "in the Explorer and select its deletion via Stage Changes.": "מהמחשב ובחרו בה באמצעות \"Stage Changes\".",
   "to your fork; do not use force push. In the terminal:": "בפורק שלכם; אל תשתמשו בהעברה כפויה. בטרמינל:",
   "is not needed in this exercise; record the reason in": "לא נדרש בשלב זה; רשמו את הסיבה בקובץ",
@@ -29,10 +29,10 @@
   "context and links": "הקשר וקישורים",
   "with": "ב-",
   "a set of edits saved with the Commit button.": "סט של תיקונים, שנשמר באמצעות כפתור \"Commit\".",
-  "are not found, initialization fails, or a different root folder is open, stop and send the exact error to the organizer. If": "לא נמצאו. ההפעלה הסתיימה עם שגיאה או שפותחה תיקיית שורש אחרת, עצרו והעבירו את השגיאה המדויקת לארגון. אם",
+  "are not found, initialization fails, or a different root folder is open, stop and send the exact error to the organizer. If": "לא נמצאו. ההפעלה הסתיימה עם שגיאה או שפותחה תיקיית שורש אחרת, עצרו והעבירו את השגיאה המדויקת למארגן. אם",
   "does not create or modify skills.": "אינו יוצר או משנה כישורים.",
   "does not create the agent instructions directory.": "אינו יוצר תיקיית הנחיות לסוכן.",
-  "contains no OpenSpec skills, tell the organizer which files are visible in the Explorer. Do not create the skills yourself.": "אין לכם מיומנויות OpenSpec, דווחו לארגון אילו קבצים נראים במחשב. אל תיצרו מיומנויות בעצמכם.",
+  "contains no OpenSpec skills, tell the organizer which files are visible in the Explorer. Do not create the skills yourself.": "אין לכם מיומנויות OpenSpec, דווחו למארגן אילו קבצים נראים במחשב. אל תיצרו מיומנויות בעצמכם.",
   "once. In the terminal:": "פעם אחת בלבד. במסוף: ",
   "means “without creating instructions for the model”.": "מתייחס ל\"ללא יצירת הוראות עבור המודל\".",
   "means an unfinished task.": "משימה שלא הושלמה.",
@@ -73,6 +73,6 @@
   "steps 1–2": "שלבים 1–2",
   "— the status and hint commands. If the tool blocks tasks.md without design.md, give the status and the hint to the organizer. Do not create a dummy document just to satisfy the format, and do not start implementation.": "– פקודות מצב והוראות. אם הכלי חוסם את הקובץ tasks.md ללא הקובץ design.md, העבירו למנהל את המצב וההוראות. אל תיצרו מסמך מזויף לצורך צורה, ואל תפעילו את היישום.",
   "— is the section for new requirements. Edit the file in VS Code. The file in": "– זהו חלק של דרישות חדשות. עברו את הקובץ ב-VS Code. הקובץ ב-",
-  "← 2 · Review and agree on requirements": "→ 2 · בודקים ומסכימים",
+  "← 2 · Review and agree on requirements": "→ 2 · בדיקה והסכמה על הדרישות",
   "→ a future check.": "← בדיקה עתידית."
 }

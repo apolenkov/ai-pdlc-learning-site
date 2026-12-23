@@ -301,4 +301,6 @@ same colour, width and mask.
 - font sizes, radii and the shadow come only from this file;
 - sizes and thresholds are only 9 type sizes, radii 4, 8, 12 and 999 px, one shadow
   and 4 width thresholds (480, 760, 1024, 1280);
+- the sample wiki export (`guides/examples/legacy-calculator/confluence-page.html`) keeps
+  the sizes of the page it imitates and is not counted;
 - with `prefers-reduced-motion` nothing moves.

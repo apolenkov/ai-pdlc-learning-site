@@ -19,7 +19,7 @@
   "One link to the merged request": "Одна ссылка на принятый запрос",
   "stage-2-reset · no changes": "stage-2-reset · правок нет",
   "Stay on the accepted course step 2 branch: you need its result for course step 3. Next is step {0}.": "Оставайтесь на принятой ветке шага 2 курса: её результат нужен для шага 3 курса. Дальше — шаг {0}.",
-  "Preparing a change in OpenSpec": "Изменение в OpenSpec",
+  "Change with OpenSpec": "Изменение в OpenSpec",
   "Commit and push the course step 2 result": "Сохраните и отправьте результат шага 2 курса",
   "In VS Code: in Source Control, open the diff": "В VS Code: в Source Control откройте разницу",
   "Expect only form-reset edits. The five earlier scenarios are kept.": "Ожидаются только правки сброса формы; пять прежних сценариев сохранены.",

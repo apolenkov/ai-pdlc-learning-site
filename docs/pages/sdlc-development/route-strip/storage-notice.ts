@@ -8,10 +8,10 @@ const NEWER_MESSAGE = 'Your progress was saved by a newer version of the course.
 export const storageNotice = (reason: StoreFailure | null): string | null =>
   reason === null ? null : reason === 'newer' ? NEWER_MESSAGE : BLOCKED_MESSAGE;
 
-type Notice = {
+interface Notice {
   textContent: string | null;
   hidden?: boolean | string;
-};
+}
 
 const noticeReasons = new WeakMap<Notice, Map<string, StoreFailure>>();
 
@@ -48,7 +48,7 @@ export const storageNoticeElement = (
   const notice = doc.createElement('p');
   notice.className = 'check__notice';
   notice.setAttribute('role', 'status');
-  notice.dataset['storageNotice'] = '';
+  notice.dataset.storageNotice = '';
   notice.hidden = true;
   after.after(notice);
   return notice;

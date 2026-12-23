@@ -1,4 +1,5 @@
 L.head("Было → <span>стало</span>");
+const BLACK = "#000";
 const names = ["Намерение и план", "Анализ требований", "Архитектура и дизайн", "Реализация", "Тестирование", "Выпуск", "Наблюдение"];
 const gB = el("s3-g"); const OFF = 180, TB = 186;
 const tagB = el("s3-tag f-tag was", "БЫЛО", gB); tagB.style.top = TB - 52 + "px"; show(tagB, 0.2);
@@ -39,7 +40,7 @@ names.forEach((_, i) => {
   const a = el("s3-ag", People.robotIcon(34) + "<i>✓</i>"); F.setPos(a, cx(i) - 92, AY + 14);
   const chk = a.querySelector("i"); gsap.set(chk, { scale: 0 });
   show(a, t("Агент предлагает") + i * 0.3, 10); ags.push(a);
-  const ar = el("f-abs", F.icon("link", 1, "#000"), S.root); ar.remove();
+  const ar = el("f-abs", F.icon("link", 1, BLACK), S.root); ar.remove();
   const hp = el("s3-p", F.person(90, F.C.t2, 5)); F.setPos(hp, cx(i) + 16, AY - 4); show(hp, t("решает человек") + i * 0.33, 10); hum.push(hp);
   tl.to(chk, { scale: 1, duration: 0.3, ease: "back.out(3)" }, t("автопроверки") + i * 0.2);
   const svgA = F.layer(S.root);

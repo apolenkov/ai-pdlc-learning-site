@@ -1,4 +1,11 @@
 @layer hebrew {
+/* Inter has no Hebrew letters: the system font of the reader takes over, and tight tracking harms it. */
+html[lang='he'] {
+  --course-font-body: Inter, "Arial Hebrew", "Segoe UI", Arial, system-ui, sans-serif;
+}
+html[lang='he'] :is(h1, h2, h3, h4) {
+  letter-spacing: 0;
+}
 html[lang='he'] :is(pre, code, kbd, samp, textarea) {
   direction: ltr;
   unicode-bidi: isolate;
@@ -20,32 +27,6 @@ html[lang='he'] :is(td, th, li, h1, h2, h3, p) {
 html[lang='he'] .language-switch [role='group'] {
   direction: rtl;
 }
-/* Place the numbered markers in the RTL grid's reserved first column. */
-html[lang='he'] .route-page {
-  --marker-inset: -83px;
-  --branch-marker-inset: -87px;
-}
-html[lang='he'] .route-page [data-route-marker]::before {
-  left: auto;
-  inset-inline-start: var(--marker-inset);
-}
-html[lang='he'] .route-page .r4-entries > .star-route[data-route-marker]::before {
-  left: auto;
-  inset-inline-start: var(--branch-marker-inset);
-}
-@media (max-width: 1000px) {
-  html[lang='he'] .route-page {
-    --marker-inset: -73px;
-    --branch-marker-inset: -77px;
-  }
-}
-@media (max-width: 760px) {
-  html[lang='he'] .route-page {
-    --marker-inset: -63px;
-    --branch-marker-inset: -67px;
-  }
-}
-
 html[lang='he'] .step-instructions .step-actions {
   padding-inline: var(--action-list-indent) 0;
 }
@@ -60,10 +41,6 @@ html[lang='he'] .intent-plan-table-scroll tbody td:first-child {
 }
 
 /* A closed fold points into the text: to the left in Hebrew. */
-html[lang='he'] .prep-panel:not([open]) > summary::before {
-  transform: rotate(180deg);
-}
-
 /* Figures keep their left-to-right layout: each label starts at its own x, and words keep the Hebrew order. */
 html[lang='he'] svg text {
   direction: ltr;
@@ -103,7 +80,7 @@ html[lang='he'] .git-process-map li::after {
   right: auto;
   left: -8px;
 }
-@media (min-width: 761px) {
+@media (width >= 760px) {
   /* The arrow stands in the gap between two cards. */
   html[lang='he'] .git-process-map li::after {
     right: calc(100% + 1px);

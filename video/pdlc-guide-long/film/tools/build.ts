@@ -197,7 +197,7 @@ const backSub = (s: string) =>
 let vtt = 'WEBVTT\n\n',
   count = 0;
 const GAP = 0.02;
-scenes.forEach((s, i) => {
+scenes.forEach((_s, i) => {
   const a = align[i]!,
     text = a.characters.join('');
   const re = /[^.!?]+[.!?]?/g;

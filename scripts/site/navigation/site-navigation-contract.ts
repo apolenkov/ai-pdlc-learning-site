@@ -95,25 +95,17 @@ const renderLink = (item: NavigationItem, target: NavigationTarget): string => {
 /* The disclosure stays handler-local (no <script> block): re-running
    site-nav:update replaces the <nav> element, so an extra script node
    would duplicate on every run. <button> is natively keyboard-operable;
-   Escape is handled on the nav itself.
-   The open menu reserves its measured height (plus the top inset above and
-   below, as the nested site nav script does), so the page moves down instead
-   of hiding under the menu; closing drops the inline value and the
-   stylesheet reserve (or the route strip's own measure) applies again. */
+   Escape is handled on the nav itself. */
 export const NAV_ESCAPE_HANDLER =
   "if(event.key==='Escape'&&this.getAttribute('data-expanded')==='true')" +
   "{this.setAttribute('data-expanded','false');" +
-  "document.documentElement.style.removeProperty('--site-nav-reserve');" +
   "var more=this.querySelector('.site-nav-more');" +
   "if(more){more.setAttribute('aria-expanded','false');more.focus()}}";
 export const MORE_TOGGLE_HANDLER =
   "var nav=this.closest('nav');" +
   "var open=nav.getAttribute('data-expanded')!=='true';" +
   "nav.setAttribute('data-expanded',open);" +
-  "this.setAttribute('aria-expanded',open);" +
-  'var root=document.documentElement.style;' +
-  "if(open){root.setProperty('--site-nav-reserve',nav.getBoundingClientRect().height+2*(parseFloat(getComputedStyle(nav).top)||0)+'px')}" +
-  "else{root.removeProperty('--site-nav-reserve')}";
+  "this.setAttribute('aria-expanded',open)";
 
 export const renderSiteNavigation = (target: NavigationTarget): string => {
   const links = navigationItems(target)
@@ -127,9 +119,10 @@ export const renderSiteNavigation = (target: NavigationTarget): string => {
 };
 
 const preservePageActions = (html: string, navigation: string): string => {
-  const match = html.match(
-    /<div\b[^>]*class=["'][^"']*site-page-actions[^"']*["'][^>]*>([\s\S]*?)<\/div>\s*<\/nav>/u,
-  );
+  const match =
+    /<div\b[^>]*class=["'][^"']*site-page-actions[^"']*["'][^>]*>([\s\S]*?)<\/div>\s*<\/nav>/u.exec(
+      html,
+    );
   if (!match) return navigation;
   const controls = (match[1] ?? '').replace(
     /<span\b[^>]*class=["'][^"']*site-current[^"']*["'][^>]*>[\s\S]*?<\/span>/u,

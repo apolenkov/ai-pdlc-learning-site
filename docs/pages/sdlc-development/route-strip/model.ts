@@ -3,7 +3,7 @@
 export type Group = 'prep' | 'practice' | 'after' | 'check';
 /** Second course of the registry; entries without it are shared preparation or the analysis course. */
 export type CourseId = 'analysis' | 'intent';
-export type RouteStep = {
+export interface RouteStep {
   id: string;
   code: string;
   number: string;
@@ -15,13 +15,13 @@ export type RouteStep = {
   course?: string;
   /** Required lessons complete the course; optional ones add to it. Computed from the step, never stored by hand. */
   required: boolean;
-};
+}
 type StepState = 'passed' | 'current' | 'ahead';
-type Names = {
+interface Names {
   route: { id: string; code: string; number: string; group: string; course?: string }[];
   branches: { id: string; of: string; code: string; number: string; branchOf: string }[];
   guides: Record<string, { short: string; file: string }>;
-};
+}
 
 /** Steps of one course view: preparation is shared, other steps keep their own course. */
 export const inCourse = (entry: { group: string; course?: string }, courseId: CourseId): boolean =>

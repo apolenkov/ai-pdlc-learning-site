@@ -17,8 +17,8 @@ import {
 } from '../release/video-manifest.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
-export * from '../release/video-manifest.ts';
 export { mediaUrl } from '../release/media-release.ts';
+export * from '../release/video-manifest.ts';
 export type { VideoSpec } from './guide-video-spec.ts';
 export const BLOCK_0A: VideoSpec = {
   page: 'guides/p2-git.html',

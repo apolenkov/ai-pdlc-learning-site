@@ -1,11 +1,11 @@
 // Reading time per guide: counted only while the tab is visible, kept only in this browser, never sent.
 import {
-  READING_KEY,
   addReadingSeconds,
   blockedResult,
   newerResult,
   okResult,
   type Reading,
+  READING_KEY,
   type StoreResult,
   type Times,
 } from './progress.ts';
