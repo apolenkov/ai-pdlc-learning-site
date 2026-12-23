@@ -94,6 +94,7 @@
   }
 
   .course-map__body h3 a {
+    display: inline-block; /* the link is as high as its line, 24 px or more on a phone */
     color: var(--course-ink-strong);
     text-decoration: none;
     overflow-wrap: normal;

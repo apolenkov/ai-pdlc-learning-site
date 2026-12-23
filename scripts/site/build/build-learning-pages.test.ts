@@ -244,7 +244,7 @@ await Promise.all([
   test('the landing hero gives audience, start and outcome in three short paragraphs per language', async () => {
     const expected: Record<string, readonly [string, ...string[]]> = {
       ru: ['Начать обучение', 'аналитиков', 'Начните', 'согласованные требования'],
-      en: ['Start learning', 'analysts', 'Start with', 'agreed requirements'],
+      en: ['Start learning', 'analysts', 'Start right', 'agreed requirements'],
       he: ['להתחלת הקורס', 'לאנליסטים', 'התחילו', 'דרישות מוסכמות'],
     };
     for (const [locale, [start, ...keywords]] of Object.entries(expected)) {
@@ -259,7 +259,7 @@ await Promise.all([
       assert.ok(buttonText.startsWith(start), `${locale}: ${buttonText}`);
       assert.match(
         poster,
-        /class="btn btn--primary btn--poster"[^>]*href="[^"]*guides\/p1-zachem\.html"/u,
+        /class="btn btn--primary btn--poster"[^>]*href="[^"]*guides\/preparation\.html"/u,
         locale,
       );
       const nav = /<nav\b[^>]*data-global-nav[\s\S]*?<\/nav>/u.exec(html)?.[0] ?? '';
