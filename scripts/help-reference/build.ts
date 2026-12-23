@@ -116,7 +116,7 @@ const glossaryDocument = (
       <p>Shared definitions for terms and abbreviations used in the maps, process materials, and learning path.</p>
     </header>
     <section class="reference-section reference-section--glossary" aria-labelledby="glossary-table-title">
-      <div class="reference-section__heading"><div><p class="reference-section__eyebrow">Reference</p><h2 id="glossary-table-title">${termCount(glossaryGroups.reduce((total, group) => total + group.entries.length, 0))} in ${sectionCount(glossaryGroups.length)}</h2></div><p>Choose a section or read the definitions in order.</p></div>
+      <div class="reference-section__heading"><div><p class="reference-section__eyebrow">Reference</p><h2 id="glossary-table-title">${termCount(glossaryGroups.reduce((total, group) => total + group.entries.length, 0))} in ${sectionCount(glossaryGroups.length)}</h2></div><p>Type a word or choose a section.</p></div>
       ${glossaryFilter}
       <nav class="reference-group-index" aria-label="Glossary sections">${glossaryGroups.map((group) => `<a href="#glossary-group-${escapeHtml(group.key)}"><span>${escapeHtml(group.label)}</span><small>${termCount(group.entries.length)}</small></a>`).join('')}</nav>
       ${renderReferenceSources(sources)}
