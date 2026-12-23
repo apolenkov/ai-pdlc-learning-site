@@ -3,8 +3,8 @@
   "delivery": "hls",
   "poster": {
     "file": "poster.jpg",
-    "size": 108415,
-    "sha256": "a4c0c04b95a92228acbdaedf6ff82ba31cb414bbde0f1b6df418fdb7c7a1550a"
+    "size": 84355,
+    "sha256": "7786d413181d51792b3ba4415472ca4d29859db11c5b66e6ea76e0a930fe9523"
   },
   "editions": {
     "ru": {
