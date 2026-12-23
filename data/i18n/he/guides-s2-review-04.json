@@ -7,7 +7,7 @@
   "Any trigger requires the architect": "כל טריגר דורש ארכיטקט",
   "Marina Obraztsova": "מרינה אוברזצובה",
   "The model prepares a draft; the analyst checks it against five questions and edits specification.md.": "המודל מכין טיוטה; האנליסט בודק אותה לפי חמש שאלות ועורך את specification.md.",
-  "The model writes fast, but its draft may add extras, miss a case, change numbers or an accepted rule, or contradict the Intent. That is why review is the key skill.": "המודל כותב מהר, אבל בטיוטה שלו הוא עלול להוסיף מיותר, לפספס מקרה, לשנות מספרים או כלל שהתקבל, או לסתור את הכוונה. לכן הסקירה היא המיומנות המרכזית.",
+  "The model writes fast, but its draft may add extras, miss a case, change numbers or an accepted rule, or contradict the Intent. That is why review is the key skill.": "המודל כותב מהר, אבל בטיוטה שלו הוא עלול להוסיף דברים מיותרים, לפספס מקרה, לשנות מספרים או כלל שהתקבל, או לסתור את הכוונה. לכן הסקירה היא המיומנות המרכזית.",
   "You can keep reviewing and agreeing on requirements this way without a model. Hand off the accepted version and any open questions to development. Next is step 3 “Change with OpenSpec”, where you’ll learn how to link the documents of a single change.": "אפשר להמשיך לעבור על דרישות ולהסכים עליהן כך גם בלי מודל. העבירו לפיתוח את הגרסה שהתקבלה ואת השאלות הפתוחות. הבא: שלב 3 \"שינוי ב-OpenSpec\", שבו תלמדו לקשר בין המסמכים של שינוי אחד.",
   "In course steps 1–2, the spec is a single file": "בשלבים 1–2 של הקורס המפרט הוא קובץ אחד",
   "Back: Step 1 · Requirements in Git": "אחורה: שלב 1 · דרישות ב-Git",

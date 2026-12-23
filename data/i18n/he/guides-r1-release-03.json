@@ -1,5 +1,5 @@
 {
-  "Diagram scrolls horizontally in a narrow window": "תרשים עם גלילה בחלון צר",
+  "Diagram scrolls horizontally in a narrow window": "תרשים עם גלילה אופקית בחלון צר",
   "File release.md in the limit-credit-amount change folder: version and full SHA, learning environment, checks before release with a link to verification.md, post-release check, who decided, return condition, tested way back, and decision: continue the release or stop and go back.": "הקובץ release.md בתיקיית השינוי limit-credit-amount: גרסה ו־SHA מלא, סביבה לימודית, בדיקות לפני השחרור עם קישור ל־verification.md, בדיקה לאחר השחרור, מי החליט, תנאי החזרה, דרך נבדקת לחזרה והחלטה: להמשיך בשחרור או לעצור ולחזור.",
   "Final self-check": "בדיקה עצמית סופית",
   "Keep release.md in the OpenSpec change folder next to verification.md and the requirements: validate accepts the file.": "שמרו את release.md בתיקיית השינוי של OpenSpec לצד verification.md והדרישות: validate מקבל את הקובץ.",
@@ -16,7 +16,7 @@
   "a release record in the change folder: version and full SHA, environment, checks before and after release, rollback condition, and a tested way to roll back.": "רשומת שחרור בתיקיית השינוי: גרסה ו‑SHA מלא, סביבה, בדיקות לפני ואחרי השחרור, תנאי החזרה ודרך חזרה נבדקת.",
   "and": "וגם",
   "and your": "ואת",
-  "from lesson 05. Requirements are in": "מהשיעור 05. הדרישות נמצאות",
+  "from lesson 05. Requirements are in": "משיעור 05. הדרישות נמצאות",
   "not a model": "לא מודל",
   "invalid input": "קלט שגוי",
   "no deviations": "אין חריגות",

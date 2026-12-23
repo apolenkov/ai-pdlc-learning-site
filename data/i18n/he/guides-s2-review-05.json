@@ -57,6 +57,6 @@
   "The reviewed step 2 version is saved.": "גרסת שלב 2 שנבדקה נשמרה.",
   "The repository URL and your personal course step 1 branch are kept. The step 2 “Review and agree” branch is created from that branch in the same working copy, without re-cloning or importing.": "נשמרים כתובת המאגר והענף האישי שלכם משלב 1 של הקורס; ענף שלב 2 \"סקירה והסכמה\" נוצר מהענף הזה באותו עותק עבודה, בלי שכפול או ייבוא חדשים.",
   "The five course step 1 scenarios are kept; the reset added three scenarios without recalculation.": "חמשת התרחישים של שלב 1 של הקורס נשמרו; האיפוס הוסיף שלושה תרחישים בלי חישוב מחדש.",
-  "Commit and push the course step 2 result": "תעדו ודחפו את התוצאה של שלב 2 של הקורס",
-  "Commit the accepted edits to the same course step 2 branch and push them to the existing Merge Request; make sure it shows the new commit.": "תעדו את התיקונים שהתקבלו באותו ענף שלב 2 של הקורס ודחפו אותם לבקשת המיזוג הקיימת; ודאו שהיא מציגה את הקומיט החדש."
+  "Commit and push the course step 2 result": "בצעו קומיט ודחפו את התוצאה של שלב 2 של הקורס",
+  "Commit the accepted edits to the same course step 2 branch and push them to the existing Merge Request; make sure it shows the new commit.": "בצעו קומיט לתיקונים שהתקבלו באותו ענף שלב 2 של הקורס ודחפו אותם לבקשת המיזוג הקיימת; ודאו שהיא מציגה את הקומיט החדש."
 }

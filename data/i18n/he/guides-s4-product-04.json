@@ -27,7 +27,7 @@
   "You have permission to create a task in your team's project and link it to the course training epic.": "יש לכם הרשאה ליצור משימה בפרויקט של הצוות שלכם ולקשר אותה לאפיק התרגול של הקורס.",
   "The task links the request and the working version of the requirements. The range is stored in the change file; Jira holds a link to this source and its status.": "המשימה מקשרת בין הבקשה לבין גרסת העבודה של הדרישות. הטווח נשמר בקובץ השינוי; ב-Jira נשמר קישור למקור הזה ולסטטוס שלו.",
   "Step 5 task in Jira": "המשימה של שלב 5 ב-Jira",
-  "The step 5 task links the report and the change file": "המשימה של שלב 5 מקשרת בין הדיווח לקובץ השינויים.",
+  "The step 5 task links the report and the change file": "המשימה של שלב 5 מקשרת בין הדוח לקובץ השינוי",
   "Implementation tasks remain unchecked: the developer closes them after code review.": "משימות המימוש נשארות לא מסומנות: המפתח סוגר אותן אחרי סקירת הקוד.",
   "Pinned service version (service pin)": "גרסת השירות המקובעת (service pin)",
   "Model comment": "הערת מודל",

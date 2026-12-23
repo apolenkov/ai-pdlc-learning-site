@@ -2,7 +2,7 @@
   "; the command checks form, not the meaning of the evidence.": "; הפקודה בודקת את הצורה, ולא את משמעות הראיות.",
   "; the model is optional, only for a draft table.": "; המודל אופציונלי, רק לטיוטת טבלה.",
   ". Run the automated tests:": ". הפעילו את הבדיקות האוטומטיות:",
-  "· Show 3 terms": "· הצג 3 מילים",
+  "· Show 3 terms": "· הצגת 3 מונחים",
   "ISTQB: boundary value analysis (Syllabus)": "ISTQB: ניתוח ערכי גבול (Syllabus)",
   "Node.js: the node:test runner": "Node.js: כלי הבדיקות node:test",
   "automated test": "בדיקה אוטומטית",

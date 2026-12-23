@@ -20,7 +20,7 @@
   "How to read the route by role": "איך לקרוא את המסלול לפי תפקיד",
   "When you need an architect": "מתי צריך ארכיטקט?",
   "Short Intent template for analysis": "תבנית קצרה למסמך כוונה לניתוח",
-  "Trigger: any of four signals (data, integrations, security, performance) or a disagreement. The outcome of the review is": "טריגר: אחד מארבעת הסימנים (נתונים, ממשקים, אבטחה, ביצועים) או מחלוקת. תוצאת הסקירה היא",
+  "Trigger: any of four signals (data, integrations, security, performance) or a disagreement. The outcome of the review is": "טריגר: אחד מארבעה (נתונים, ממשקים, אבטחה, ביצועים) או מחלוקת. תוצאת הסקירה היא",
   "Who does what: roles": "מי עושה מה: תפקידים",
   "Where we are heading": "לאן אנחנו הולכים",
   "The analysis materials are available: the input is the request and the Intent; the output is a version of the requirements with sources, accepted by people. Git keeps the history, and people confirm the meaning; the other stages show where the result goes next.": "חומרי הניתוח זמינים: הקלט הוא הבקשה ומסמך הכוונה; הפלט הוא גרסה של הדרישות עם המקורות, שאושרה על ידי אנשים. Git שומר את ההיסטוריה, ובני אדם מאשרים את המשמעות. שאר השלבים מראים לאן התוצאה ממשיכה.",
