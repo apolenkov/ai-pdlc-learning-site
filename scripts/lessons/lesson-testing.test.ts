@@ -121,8 +121,8 @@ await test('the stage 05 maturity map points Practice to the new lesson and the 
   const stage05 = await lessonTest.homeStage(4);
   const links = lessonTest.homeStageLinks(stage05);
   assert.deepEqual(links, [
-    ['./testing-maturity-map.html', 'Карта зрелости'],
     ['./guides/t1-testing.html', 'Урок →'],
+    ['./testing-maturity-map.html', 'Карта зрелости'],
   ]);
 });
 

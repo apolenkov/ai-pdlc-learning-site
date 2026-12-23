@@ -50,7 +50,7 @@ await test('the observation lesson is the last unnumbered route step in Testing 
   );
 });
 
-await test('lesson 07 references lesson 06 release.md fields and decision wording in three languages', async () => {
+await test('the observation lesson references release.md fields of the release lesson and decision wording in three languages', async () => {
   const prerequisite = guideContent.prerequisites[OBSERVATION][0]!;
   const action = guideContent.stages[OBSERVATION].steps[0]!.actions[0]!;
   assert.ok(action.includes('продолжить выпуск') && action.includes('остановить и вернуться'));
@@ -218,8 +218,8 @@ await test('the stage 07 maturity map points Practice to the new lesson and the 
   assert.doesNotMatch(stage07, /route-stage--pending/u);
   const links = lessonTest.homeStageLinks(stage07);
   assert.deepEqual(links, [
-    ['./observation-maturity-map.html', 'Карта зрелости'],
     ['./guides/o1-observation.html', 'Урок →'],
+    ['./observation-maturity-map.html', 'Карта зрелости'],
   ]);
 });
 

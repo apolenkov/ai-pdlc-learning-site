@@ -184,7 +184,20 @@ await test('the first page has one entry to each target', () => {
   for (const locale of LOCALES) {
     const html = contentHtml(`${locale}/index.html`);
     const main = /<main\b[^>]*>([\s\S]*?)<\/main>/u.exec(html)?.[1] ?? '';
-    const targets = anchorsIn(main).flatMap((link) => (link.href ? [link.href] : []));
+    // The preparation row before the stages lists its four guides, whatever else links to them.
+    const prep = /<div class="stages__prep">[\s\S]*?<\/div>/u.exec(main)?.[0] ?? '';
+    assert.deepEqual(
+      anchorsIn(prep).map((link) => link.href),
+      ['p1-zachem', 'p2-git', 'p3-sdd', 'p4-metarepository'].map((name) => `./guides/${name}.html`),
+      `${locale}: the preparation row`,
+    );
+    assert.ok(
+      main.indexOf(prep) < main.indexOf('<ol class="route-track"'),
+      `${locale}: the preparation stands before the stages`,
+    );
+    const targets = anchorsIn(main.replace(prep, '')).flatMap((link) =>
+      link.href ? [link.href] : [],
+    );
     assert.ok(targets.length > 10, `${locale}: the first page links are read`);
     // The stage track opens both courses; the sections below keep only other links.
     assert.deepEqual(

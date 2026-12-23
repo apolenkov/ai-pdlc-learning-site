@@ -26,6 +26,45 @@
     line-height: 1.4286;
   }
 
+  /* The shared preparation stands before the first stage. */
+  .stages__prep {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 24px;
+    margin-block-start: 16px;
+  }
+
+  .stages__prep h3 {
+    font-size: var(--course-text-body);
+    font-weight: 600;
+    line-height: 1.625;
+  }
+
+  .stages__prep ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    list-style: none;
+  }
+
+  .stages__prep a {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+    color: var(--course-poster-paper);
+    font-size: var(--course-text-small);
+    font-weight: 600;
+    line-height: 1.4286;
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+
+  .stages__prep a:hover {
+    color: var(--course-poster-gold);
+    text-decoration-thickness: 2px;
+  }
+
   .route-track {
     display: grid;
     margin-block-start: 24px;
@@ -164,6 +203,12 @@
     color: var(--course-poster-paper);
     text-decoration: underline;
     text-underline-offset: 0.22em;
+  }
+
+  /* One main action per stage: the maturity map after it is a quieter link. */
+  .stage__links a + a {
+    color: var(--course-poster-muted);
+    font-weight: 400;
   }
 
   .stage__links a:hover {
