@@ -149,7 +149,7 @@ const keepHeaderHeight = () => {
 // Tab follows what the reader sees on a phone: the links the Menu button opens come after it. The
 // button is hidden on wide screens and CSS sets the row of a phone, so the picture does not change.
 const putMenuButtonFirst = () => {
-  const nav = document.querySelector('[data-global-nav]:not(.deck-topbar)');
+  const nav = document.querySelector('[data-global-nav]');
   const more = nav?.querySelector('.site-nav-more');
   if (more) nav.querySelector('.site-global-link')?.before(more);
 };
