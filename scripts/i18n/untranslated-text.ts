@@ -76,6 +76,7 @@ export const BROWSER_RENDERERS: ReadonlySet<string> = new Set([
   'copy-buttons.ts',
   'figures.ts',
   'mode-switch.ts',
+  'name-breaks.ts',
   'screenshot-dialog.ts',
   'toc-current.ts',
 ]);

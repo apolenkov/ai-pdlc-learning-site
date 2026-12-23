@@ -86,10 +86,10 @@ await test('the reason of a version in the diagram is the message the learner ty
 
 await test('an arrow of a Hebrew team diagram points to the left', () => {
   const hebrew = loadCatalog(ROOT, 'he', 'guides-s4-team');
-  // Between two Latin names the arrow and its sides turn over without the marks.
+  // Between two Latin names the arrow and its sides turn over: a mark or a Hebrew word must follow it.
   assert.match(
     hebrew['tasks.md → main of the requirements fork'] ?? '',
-    /^tasks\.md \u200f←\u200f main /u,
+    /^tasks\.md \u200f?←(?:\u200f| \p{Script=Hebrew}+) main /u,
   );
 });
 

@@ -29,6 +29,8 @@ class Node {
     return selector.startsWith('[data-figure-') ? this.owner : null;
   }
   scrollIntoView = (): void => undefined;
+  // The stub page does not move, so a button that keeps its place has nothing to scroll.
+  getBoundingClientRect = () => ({ top: 0 });
   hasAttribute(name: string) {
     return this.attributes.has(name);
   }

@@ -34,7 +34,7 @@ const mountMarksNote = (): void => {
   const main = document.getElementById('guide-content');
   if (!stage || stage === 'metarepo' || !main) return;
   enhanceFigures(main);
-  breakNames(document.querySelectorAll<HTMLElement>('#guide-content code'));
+  breakNames(document.querySelectorAll<HTMLElement>('code'));
   mountModeSwitches(main, stage);
   mountScreenshotDialog(main);
   mountLinkedFolds(document);

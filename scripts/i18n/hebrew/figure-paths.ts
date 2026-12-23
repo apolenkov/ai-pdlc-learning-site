@@ -13,7 +13,7 @@ const PIECES = /<(code|pre|title|desc)\b[\s\S]*?<\/\1>|<[^>]*>|[^<]+/gu;
 /** Latin letters, digits and signs of one path with placeholders such as `&lt;name&gt;`; the full stop of a sentence stays out. */
 const PATH = /(?<![\w./:])(?:&lt;[^&\s]*&gt;|[\w./])(?:&lt;[^&\s]*&gt;|[\w./…-])*(?<![.-])/gu;
 /** A key of a command and the number of a merge request begin with such a sign. */
-const KEY = /(?<![\w!-])(?:--[A-Za-z][\w-]*|!\d+)/gu;
+const KEY = /(?<![\w-])--[A-Za-z][\w-]*|(?<![\w!])!\d+/gu;
 const HEBREW = /\p{Script=Hebrew}/u;
 
 /** A dot or a slash at the start, a slash at the end, a placeholder before a slash. */

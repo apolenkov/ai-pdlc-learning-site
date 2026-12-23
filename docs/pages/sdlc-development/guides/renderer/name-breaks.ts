@@ -47,5 +47,5 @@ const breakName = (code: NamedCode): void => {
 
 /** Commands in `<pre>` scroll or wrap on their own, and the phone view of a diagram has its places already. */
 export const breakNames = (codes: Iterable<NamedCode>): void => {
-  for (const code of codes) if (!code.closest('pre, svg, .course-figure__flow')) breakName(code);
+  for (const code of codes) if (!code.closest('pre,svg,.course-figure__flow')) breakName(code);
 };
