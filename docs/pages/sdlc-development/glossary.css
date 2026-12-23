@@ -2,6 +2,7 @@
 @layer help {
   .glossary-filter {
     display: grid;
+    align-content: start;
     gap: var(--course-space-1);
     max-width: var(--course-measure);
   }

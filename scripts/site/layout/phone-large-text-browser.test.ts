@@ -114,17 +114,19 @@ await test('enlarged phone text never overlaps, leaves the screen or splits a wo
   assert.deepEqual(problems.flat(), []);
 });
 
-await test('the opened answers of a step fit a phone with large text', async (t) => {
+await test('a lesson with every fold open fits a phone with large text', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'phone-opened-answers-');
   await installPhoneText(page);
   await setPhoneWidth(page, 360);
   for (const locale of LOCALES) {
-    await page.goto(`${origin}/${locale}/guides/s2-review.html`, { waitUntil: 'load' });
-    await applyTextScale(page, 'adjust', 160);
-    await page.$$eval('main .step-trouble', (folds) => {
-      for (const fold of folds) fold.setAttribute('open', '');
-    });
-    assert.deepEqual(await phoneProblems(page, 'adjust'), [], locale);
+    for (const lesson of ['s2-review', 's4-product', 'p2-git']) {
+      await page.goto(`${origin}/${locale}/guides/${lesson}.html`, { waitUntil: 'load' });
+      await applyTextScale(page, 'adjust', 160);
+      await page.$$eval('main details', (folds) => {
+        for (const fold of folds) fold.setAttribute('open', '');
+      });
+      assert.deepEqual(await phoneProblems(page, 'adjust'), [], `${locale}/${lesson}`);
+    }
   }
 });
 

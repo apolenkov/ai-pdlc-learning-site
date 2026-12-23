@@ -15,7 +15,7 @@
   :root:root body :not(nav, nav *, table, table *, pre, pre *) { overflow-wrap: anywhere; }
   :root:root body table { overflow-wrap: break-word; }
   :root:root body :not(nav, nav *, code, pre, pre *) { hyphens: auto; hyphenate-limit-chars: 14 5 5; }
-  :root:root body :is(.model-label, .step-example > .example-toolbar > :first-child) { overflow-wrap: break-word; }
+  :root:root body :is(.model-label, .copy-example, .prep-fold > summary, .prep-fold > summary *, .step-example > .example-toolbar > :first-child) { overflow-wrap: break-word; }
   /* Laid out as a row, the text of a button shrinks to single letters. */
   :root .step-copy .step-link { display: inline-block; padding-block: 10px; }
   :root:root body :is(.step-result code, .step-why code, .intent-page p code, .nobr-flag, .meta-token, .hero-title span) {
