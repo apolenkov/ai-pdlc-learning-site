@@ -79,7 +79,7 @@ What to show when the bank system fails? The product owner decides; we do not in
 export const stage: LearnerGuide = {
   title: courseNames.guides.architecture.title,
   summary:
-    'You will record one architectural decision for limit-credit-amount in OpenSpec design.md in ADR format.',
+    'You will record one architectural decision for limit-credit-amount in OpenSpec design.md in ADR format (a short decision record).',
   learning: [
     'Compare two options by the same criteria.',
     'Record the decision with a condition to revisit it.',
