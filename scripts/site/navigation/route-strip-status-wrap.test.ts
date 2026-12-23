@@ -373,13 +373,17 @@ const checkContentsAndMap = async (page: Page, origin: string): Promise<void> =>
   await page.goto(`${origin}/en/guides/p4-metarepository.html`, { waitUntil: 'load' });
   await page.waitForSelector('.course-route');
   assert.equal(await page.$('.course-route__toc'), null);
-  for (const map of ['/en/guides/index.html', '/en/guides/intent.html']) {
+  for (const map of [
+    '/en/guides/preparation.html',
+    '/en/guides/index.html',
+    '/en/guides/intent.html',
+  ]) {
     await page.goto(origin + map, { waitUntil: 'load' });
     assert.equal(await page.$('.course-route'), null, `${map}: no strip`);
   }
   const checks = LESSON_CHECKS['0'] ?? [];
   const progress = JSON.stringify({ version: 1, marks: { '0': checks } });
-  await page.goto(origin + '/en/guides/index.html', { waitUntil: 'load' });
+  await page.goto(origin + '/en/guides/preparation.html', { waitUntil: 'load' });
   await page.evaluate(
     ([key, value]) => {
       if (key !== undefined && value !== undefined) localStorage.setItem(key, value);

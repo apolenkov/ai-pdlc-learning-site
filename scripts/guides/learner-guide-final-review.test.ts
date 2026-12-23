@@ -5,10 +5,9 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 import { guideContent } from './guide-content.ts';
-import { overview } from '../../docs/pages/sdlc-development/guides/content/stage-i-overview.ts';
 import { steps as intent } from '../../docs/pages/sdlc-development/guides/content/stage-0-step-intent.ts';
 import { steps as level } from '../../docs/pages/sdlc-development/guides/content/stage-0-step-level.ts';
-import { steps as route } from '../../docs/pages/sdlc-development/guides/content/stage-sdd-steps-maturity-route.ts';
+import { steps as route } from '../../docs/pages/sdlc-development/guides/content/stage-sdd-steps-route.ts';
 import { steps as factory } from '../../docs/pages/sdlc-development/guides/content/stage-sdd-steps-factory.ts';
 
 const examples = new URL('../../docs/pages/sdlc-development/guides/examples/', import.meta.url);
@@ -151,12 +150,4 @@ await test('overview diagrams and next destination agree with the full route', a
     /совмещённого учебного Store-примера[\s\S]*product-meta[\s\S]*отдельный Store product-specs/u,
   );
   assert.equal(factory[0]!.nextUse.href, 'p4-metarepository.html');
-  assert.match(
-    plain(overview.boundary),
-    /рабочем процессе[\s\S]*SHA[\s\S]*change-N[\s\S]*самостоятельный пример/u,
-  );
-  assert.match(
-    plain(overview.boundary),
-    /не продолжают вашу ветку[\s\S]*не означает выполнение переданного change-N/u,
-  );
 });

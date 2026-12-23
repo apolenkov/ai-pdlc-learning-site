@@ -18,7 +18,6 @@ import {
   ALL_GUIDE_VIDEOS,
 } from './guide-video.ts';
 import { fixture, playerFixture, placeFilm } from './guide-video-test-support.ts';
-import { readPageSource } from '../../site/build/page-parts.ts';
 
 await test('without the mp4 the built page is untouched', async (t) => {
   const { root, out, page } = await fixture(false);
@@ -41,24 +40,6 @@ await test('the films are hidden unless PAGES_WITH_VIDEO=1: no player and no mp4
   assert.deepEqual([...(await addGuideVideos(out, true, root))], [BLOCK_0.page]);
   assert.ok((await stat(join(out, 'guides/assets/video/block-0-720p.mp4'))).isFile());
   await assert.rejects(stat(join(out, 'guides/assets/video/block-0a.mp4')), { code: 'ENOENT' });
-});
-
-await test('the course map names a film only where its player is embedded', async (t) => {
-  const row = (page: string) => `<li data-film="${page}" hidden><span>Ролик</span>4:47</li>`;
-  const map = `<main>${row('guides/p2-git.html')}${row('guides/p1-zachem.html')}</main>`;
-  for (const withVideo of [false, true]) {
-    const { root, out } = await fixture(withVideo);
-    t.after(() => rm(root, { recursive: true, force: true }));
-    await writeFile(join(out, 'guides/index.html'), map);
-    assert.equal(await addGuideVideo(out, root), withVideo);
-    const html = await readFile(join(out, 'guides/index.html'), 'utf8');
-    assert.equal(
-      html.includes('<li data-film="guides/p2-git.html" data-src="assets/video/'),
-      withVideo,
-      withVideo ? 'embedded film is shown on the map' : 'no mp4: the map hides the film',
-    );
-    assert.ok(html.includes(row('guides/p1-zachem.html')), 'other films stay hidden');
-  }
 });
 
 await test('with the mp4 the player, styles, subtitles and chapters are added to block-0a only', async (t) => {
@@ -210,34 +191,15 @@ await test('the main player is in the lesson goal without file links or a duplic
   }
   // Owner's word 19.10 10:02: no "now playing" line, no key hints and no transcript under the film.
   assert.doesNotMatch(markup, /lesson-video__(now|keys)|Клавиши|Сейчас:|К тексту шага/u);
-  const map = await readPageSource(
-    resolve(import.meta.dirname, '../../..', 'docs/pages/sdlc-development/guides/index.html'),
-  );
-  assert.equal(
-    [
-      ...map.matchAll(
-        /<li data-film="guides\/([^"]+)" hidden><span>Ролик<\/span><a href="\1#lesson-video">\d+:\d\d<\/a><\/li>/gu,
-      ),
-    ].length,
-    // The withdrawn block-0a film (P2) has no row.
-    11,
-    'every film row of the map links to its player',
-  );
 });
 
-await test('П3+: without its manifest the build skips the extra film; with it the page gets one player script, two data blocks and both map rows open', async (t) => {
+await test('П3+: without its manifest the build skips the extra film; with it the page gets one player script and two data blocks', async (t) => {
   const root = await mkdtemp(join(tmpdir(), 'guide-video-dark-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const out = join(root, 'out');
   await mkdir(join(out, 'guides'), { recursive: true });
   const page = '<html><head></head><body><main id="guide-content"></main></body></html>';
   await writeFile(join(out, 'guides/p3-sdd.html'), page);
-  const row = (key: string) =>
-    `<li data-film="${key}" hidden><span>Ролик</span><a href="p3-sdd.html">3:00</a></li>`;
-  await writeFile(
-    join(out, 'guides/index.html'),
-    `<main>${row('guides/p3-sdd.html')}${row('guides/p3-sdd.html#dark')}</main>`,
-  );
 
   assert.equal(
     await addGuideVideo(out, root, BLOCK_DARK),
@@ -304,12 +266,6 @@ await test('П3+: without its manifest the build skips the extra film; with it t
     html.lastIndexOf('id="guide-video-chapters') <
       html.indexOf('<script src="assets/video/guide-video.js">'),
     'both data blocks come before the player script',
-  );
-  const map = await readFile(join(out, 'guides/index.html'), 'utf8');
-  assert.equal(
-    [...map.matchAll(/<li data-film="[^"]+" hidden>/gu)].length,
-    0,
-    'both map rows are open',
   );
 });
 

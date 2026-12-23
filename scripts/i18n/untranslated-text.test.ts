@@ -82,6 +82,12 @@ await test('the renderers that run in the browser are the ones of the lesson bun
 await test('a script finds its Hebrew text in the shared catalog, not in the one of another page', () => {
   const file = 'docs/pages/sdlc-development/route-strip/selfcheck.ts';
   assert.equal(withoutHebrew({ file, text: 'Route complete' }), false);
-  // This phrase is only in the catalog of the course map.
-  assert.equal(withoutHebrew({ file, text: 'Analysts working on an existing product' }), true);
+  // This phrase is only in the catalog of the page of the analysis.
+  assert.equal(
+    withoutHebrew({
+      file,
+      text: 'Choose Step 6 by your situation: a new product, an existing one, or both.',
+    }),
+    true,
+  );
 });

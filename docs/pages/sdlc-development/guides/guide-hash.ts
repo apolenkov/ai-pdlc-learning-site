@@ -21,8 +21,8 @@ const openFolds = (target: Element): void => {
 };
 
 /**
- * The course map opens a lesson straight on a step (#step-05), the landing opens the map on a fold
- * (#maturity-levels): the target may be closed, so the scroll happens after its folds are open.
+ * A link may open a lesson straight on a step (#step-05) or on a part inside a fold: the target may be
+ * closed, so the scroll happens after its folds are open.
  */
 export const mountLinkedFolds = (doc: Document): void => {
   const hashId = hashAnchorId(location.hash);

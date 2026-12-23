@@ -170,12 +170,12 @@ await test('the first page has one entry to each target', () => {
   for (const locale of LOCALES) {
     const html = contentHtml(`${locale}/index.html`);
     const main = /<main\b[^>]*>([\s\S]*?)<\/main>/u.exec(html)?.[1] ?? '';
-    // The preparation row before the stages lists its four guides, whatever else links to them.
-    const prep = /<div class="stages__prep">[\s\S]*?<\/div>/u.exec(main)?.[0] ?? '';
+    // The line before the stages leads to the page of the preparation, like the button of the first screen.
+    const prep = /<p class="stages__prep">[\s\S]*?<\/p>/u.exec(main)?.[0] ?? '';
     assert.deepEqual(
       anchorsIn(prep).map((link) => link.href),
-      ['p1-zachem', 'p2-git', 'p3-sdd', 'p4-metarepository'].map((name) => `./guides/${name}.html`),
-      `${locale}: the preparation row`,
+      ['./guides/preparation.html'],
+      `${locale}: the preparation line`,
     );
     const help = /<section [^>]*id="help"[\s\S]*?<\/section>/u.exec(main)?.[0] ?? '';
     assert.match(help, /href="\.\/glossary\.html"/u, `${locale}: the reference section is read`);

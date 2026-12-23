@@ -3157,7 +3157,7 @@
   },
   "scripts/site/layout/look-home-map-browser.test.ts": {
     "@typescript-eslint/no-unnecessary-condition": {
-      "count": 3
+      "count": 2
     },
     "max-depth": {
       "count": 1
@@ -3166,7 +3166,7 @@
       "count": 1
     },
     "sonarjs/cognitive-complexity": {
-      "count": 2
+      "count": 1
     }
   },
   "scripts/site/layout/page-top-browser.test.ts": {

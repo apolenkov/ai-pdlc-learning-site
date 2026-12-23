@@ -2,10 +2,11 @@
 
 Список роликов, которые публикует сайт, задаёт код: `publishedVideos()` в
 `scripts/video/player/landing-video.ts` — это `GUIDE_VIDEOS` (`scripts/video/player/guide-video.ts`)
-и `LANDING_VIDEO`; в публичной сборке получается 17 роликов. Папки `video/` без публикации —
+и `LANDING_VIDEO`; в публичной сборке получается 16 роликов. Папки `video/` без публикации —
 исходники прежних или командных роликов; `block-0a` в выпуск не входит.
 
-Ролики `landing-route` и `block-map` сняты со страниц: они показывают прежнее меню и прежнюю главную.
+Ролики `landing-route`, `block-map` и `intent-overview` сняты со страниц: они показывают прежние меню,
+главную и страницы этапов, а страница этапа начинается с уроков.
 Исходники, записи и титры остаются. Чтобы вернуть ролик, уберите его строку из
 `scripts/video/player/films-off-pages.ts`.
 
@@ -38,7 +39,7 @@
 | `block-team`                | Шаг С4-команда «Как работает команда продукта» (`s4-team.html`)                   | да       | MP4 RU/EN — релиз `media-v1`; VTT и главы — `course-film/`; постер — `course-film/poster.jpg` (в Git или в `course-images-v1` по `media-images.json`); исходники — `media-v1` по `sources-manifest.json`                           |
 | `et-film`                   | Ранняя версия ролика о команде развития (enabling team)                           | нет      | только субтитры, главы и расшифровка в `video/et-film/`; медиа вне Git                                                                                                                                                             |
 | `et-film-long`              | Команда развития (enabling team): длинная версия                                  | нет      | MP4 и постер — `media-v1` по `video-manifest.json`; VTT, главы и раскадровка — в `video/et-film-long/`; исходники — `media-v1` по `sources-manifest.json`                                                                          |
-| `intent-overview`           | Обзор курса «Намерение и план» (`intent.html`)                                    | да       | MP4 RU/EN — релиз `media-v1`; VTT — `course-film/`; главы — `video/intent-overview/`; постер — `course-film/poster.jpg` (в Git или в `course-images-v1` по `media-images.json`); исходники — `media-v1` по `sources-manifest.json` |
+| `intent-overview`           | Обзор курса «Намерение и план» (`intent.html`)                                    | нет      | MP4 RU/EN — релиз `media-v1`; VTT — `course-film/`; главы — `video/intent-overview/`; постер — `course-film/poster.jpg` (в Git или в `course-images-v1` по `media-images.json`); исходники — `media-v1` по `sources-manifest.json` |
 | `landing-before-after`      | Лендинг командного сайта: «Как было → как стало»                                  | нет      | исходники — `media-v1` по `sources-manifest.json`; VTT/раскадровка — в `video/landing-before-after/`                                                                                                                               |
 | `landing-enabling`          | Лендинг командного сайта: «Что делает команда развития»                           | нет      | исходники — `media-v1` по `sources-manifest.json`; VTT/раскадровка — в `video/landing-enabling/`                                                                                                                                   |
 | `landing-hero`              | Лендинг командного сайта: первый экран и разделы                                  | нет      | исходники — `media-v1` по `sources-manifest.json`; VTT/раскадровка — в `video/landing-hero/`                                                                                                                                       |

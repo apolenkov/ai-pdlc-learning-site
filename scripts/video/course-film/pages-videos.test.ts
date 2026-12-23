@@ -12,7 +12,6 @@ import {
   GUIDE_VIDEO_DIR,
   GUIDE_VIDEOS,
   localizedTrackPaths,
-  mapKey,
   readVideoManifest,
 } from '../player/guide-video.ts';
 import type { VideoSpec } from '../player/guide-video-spec.ts';
@@ -152,7 +151,6 @@ const addHebrewGuideFixture = async (
   spec: VideoSpec,
   baseFile: string,
   pageConfigs: Map<string, string[]>,
-  mapRows: Map<'en' | 'ru' | 'he', Map<string, string[]>>,
 ): Promise<void> => {
   const tracks = hebrewTrackPaths(spec);
   for (const sourceTrack of [tracks.vtt, tracks.chapters]) {
@@ -166,15 +164,6 @@ const addHebrewGuideFixture = async (
   const configs = pageConfigs.get(pageKey) ?? [];
   configs.push(scriptConfig(spec, 'he', baseFile, basename(tracks.vtt), sourceRoot));
   pageConfigs.set(pageKey, configs);
-  const mapPage =
-    spec.page.startsWith('guides/i') || spec.page === 'guides/intent.html'
-      ? 'guides/intent.html'
-      : 'guides/index.html';
-  const rows = mapRows.get('he')!.get(mapPage) ?? [];
-  rows.push(
-    `<li data-film="${mapKey(spec)}" data-src="../../media/guides/assets/video/${baseFile}"></li>`,
-  );
-  mapRows.get('he')!.set(mapPage, rows);
 };
 
 const createGuideFixture = async (
@@ -186,11 +175,6 @@ const createGuideFixture = async (
   await mkdir(guideMedia, { recursive: true });
   const guideBytes = new Map<string, Buffer>();
   const pageConfigs = new Map<string, string[]>();
-  const mapRows = new Map<'en' | 'ru' | 'he', Map<string, string[]>>([
-    ['en', new Map()],
-    ['ru', new Map()],
-    ['he', new Map()],
-  ]);
   for (const [index, spec] of GUIDE_VIDEOS.entries()) {
     const manifestPath = resolve(sourceRoot, spec.manifest);
     const sourceManifest: unknown = JSON.parse(await readFile(manifestPath, 'utf8'));
@@ -238,18 +222,8 @@ const createGuideFixture = async (
         ),
       );
       pageConfigs.set(pageKey, configs);
-
-      const mapPage =
-        spec.page.startsWith('guides/i') || spec.page === 'guides/intent.html'
-          ? 'guides/intent.html'
-          : 'guides/index.html';
-      const rows = mapRows.get(locale)!.get(mapPage) ?? [];
-      rows.push(
-        `<li data-film="${mapKey(spec)}" data-src="../../media/guides/assets/video/${stringValue(localeManifest.file)}"></li>`,
-      );
-      mapRows.get(locale)!.set(mapPage, rows);
     }
-    await addHebrewGuideFixture(sourceRoot, root, guideMedia, spec, baseFile, pageConfigs, mapRows);
+    await addHebrewGuideFixture(sourceRoot, root, guideMedia, spec, baseFile, pageConfigs);
   }
 
   for (const [key, configs] of pageConfigs) {
@@ -259,19 +233,6 @@ const createGuideFixture = async (
       page,
       `<html><body><script src="../../media/guides/assets/video/guide-video.js"></script>${configs.join('')}</body></html>`,
     );
-  }
-
-  for (const locale of ['en', 'ru', 'he'] as const) {
-    for (const [mapPage, rows] of mapRows.get(locale)!) {
-      const path = resolve(siteRoot, locale, mapPage);
-      await mkdir(dirname(path), { recursive: true });
-      const pageKey = `${locale}/${mapPage}`;
-      const configs = pageConfigs.get(pageKey) ?? [];
-      await writeFile(
-        path,
-        `<html><body><ul>${rows.join('')}</ul>${configs.join('')}<script src="../../media/guides/assets/video/guide-video.js"></script></body></html>`,
-      );
-    }
   }
 
   return guideBytes;

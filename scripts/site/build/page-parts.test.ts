@@ -55,7 +55,6 @@ await test('the large course pages are a shell plus parts and come back whole', 
     'docs/pages/sdlc-development/analytics-process-sdd.html',
     'docs/pages/sdlc-development/corporate-resources.html',
     'docs/pages/sdlc-development/glossary.html',
-    'docs/pages/sdlc-development/guides/index.html',
     'docs/pages/sdlc-development/intent-maturity-map.html',
     'docs/pages/sdlc-development/reading.html',
     'docs/pages/sdlc-development/roles.html',
@@ -66,9 +65,13 @@ await test('the large course pages are a shell plus parts and come back whole', 
     assert.doesNotMatch(whole, /<!-- page-part: /u, page);
     assert.ok(whole.length > (await readFile(resolve(ROOT, page), 'utf8')).length, page);
   }
-  // The analysis map is a generated part, spliced like the intent map.
-  const index = await readPageSource('guides/index.html');
-  assert.match(index, /<!-- course-map:start -->\n<section class="course-map" id="course-map"/u);
+  // The list of steps is a generated part of each course page.
+  for (const name of ['preparation', 'intent', 'index'])
+    assert.match(
+      await readPageSource(`guides/${name}.html`),
+      /<!-- course-map:start -->\n<section class="course-map" id="course-map"/u,
+      name,
+    );
 });
 
 await test('no script reads the shell of a split page past the common reader', async () => {

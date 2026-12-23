@@ -16,6 +16,8 @@ const ROUTE_CODES: Lines = {
   'course-names.json': 21,
   'guides/index/course-map.html': 1,
   'guides/intent/course-map.html': 1,
+  'guides/moved-anchors.ts': 10,
+  'guides/preparation/course-map.html': 1,
   'guides/route-steps.json': 20,
 };
 /** Films are recorded in Russian: their captions, chapters and production notes. */

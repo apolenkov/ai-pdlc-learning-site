@@ -14,6 +14,7 @@ import {
   nextTargets,
   previousStep,
   requiredSteps,
+  targetLabel,
 } from '../../../docs/pages/sdlc-development/route-strip/path.ts';
 import { STEPS, STEPS_INTENT } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
 import { guideContent } from '../../guides/guide-content.ts';
@@ -23,7 +24,7 @@ const analysisNext: Readonly<Record<string, string>> = {
   '0': 'p2-git.html',
   '0a': 'p3-sdd.html',
   sdd: 'p4-metarepository.html',
-  metarepo: 's1-git.html',
+  metarepo: 'intent.html',
   '1': 's2-review.html',
   '2': 's3-openspec.html',
   '3': 's4-team.html',
@@ -35,14 +36,14 @@ const analysisNext: Readonly<Record<string, string>> = {
   delivery: 't1-testing.html',
   testing: 'r1-release.html',
   release: 'o1-observation.html',
-  observation: 'index.html#course-map',
+  observation: '../index.html#sdlc',
 };
 
 const intentNext: Readonly<Record<string, string>> = {
   i1: 'i2-bounds.html',
   i2: 'i3-plan.html',
   i3: 'i4-accept.html',
-  i4: 'p1-zachem.html',
+  i4: 's1-git.html',
 };
 
 await test('one path leads every analysis lesson to its next and previous lesson', () => {
@@ -82,16 +83,18 @@ await test('step 5 leads to architecture as the main next step and offers the tw
   );
 });
 
-await test('the intent path ends with the analysis preparation and the second link to step 1', () => {
+await test('the intent path ends with one link to step 1 of analysis, the preparation with one link to intent', () => {
   for (const [id, href] of Object.entries(intentNext))
     assert.equal(nextTargets(STEPS_INTENT, id)[0]?.href, href, `${id}: next`);
   assert.deepEqual(
-    nextTargets(STEPS_INTENT, 'i4').map(({ href, label }) => [href, label]),
-    [
-      ['p1-zachem.html', 'Подготовка к анализу'],
-      ['s1-git.html', 'У меня есть замысел 1 — перейти к шагу 1'],
-    ],
+    nextTargets(STEPS_INTENT, 'i4').map((target) => [target.href, targetLabel(target, false)]),
+    [['s1-git.html', 'Шаг\u00a01\u00a0· Требования в Git']],
   );
+  for (const steps of [STEPS, STEPS_INTENT])
+    assert.deepEqual(
+      nextTargets(steps, 'metarepo').map((target) => [target.href, targetLabel(target)]),
+      [['intent.html', 'Намерение и план']],
+    );
   assert.equal(previousStep(STEPS_INTENT, 'i1')?.id, 'metarepo');
   assert.equal(previousStep(STEPS_INTENT, 'i4')?.id, 'i3');
 });

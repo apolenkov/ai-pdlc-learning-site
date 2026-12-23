@@ -15,8 +15,9 @@ from 760 px.
 ## Stages list
 
 The Stages button opens a pop-up with the preparation and the seven stages. A stage is
-one row: the number, the name, what is inside and the same two links, Learning and
-Maturity level. The row of the current stage has a dark sign and a light green
+one row: the number, the name, how many steps are inside and the same two links, Learning
+and Maturity level. The count is a digit in every language; 6a and 6b are one step. The
+preparation has one link, to its own page. The row of the current stage has a dark sign and a light green
 surface, the current part has a 3 px underline. On a phone Menu shows the same list in
 the page, the two links under the name. It is a list of links, not an application
 menu: no `role="menu"`. The stages, their order and addresses come from one file,
@@ -27,21 +28,23 @@ path read it too.
 
 Two links in one frame above the title of every page of a stage: Learning and Maturity
 level, the current one with a 3 px underline. It is the only link between the two
-parts. If both do not fit on one line in whole words, they stand one under the other.
+parts: the texts of both have none. If both do not fit on one line in whole words, they stand one under the other.
 A lesson inside a course hides the switch on a phone.
 
 ## Path
 
-Map, the stage, then the lesson or “Maturity level”. The page of a stage ends with the
+Map, the stage, then the lesson. A maturity map is “Maturity level: <stage>” right after
+Map: the switch is the only link to the learning. The page of a stage ends with the
 stage.
 
 ## Route strip
 
-Under the menu, sticks. The sign is a circle of 28 px: ahead — a frame, current — a
+Under the menu, sticks. It shows one part of the course: the four lessons of the
+preparation or the steps of the stage, never both. The sign is a circle of 28 px: ahead — a frame, current — a
 dark fill, passed — light green, passed self-check — also a check mark. From 1280 px
-group names and the status in two lines are visible; from 1024 px only the current
-group name and the Contents button; up to 1023 px the current sign, the title, two
+the name of the part and the status in two lines are visible; from 1024 px the name of
+the part and the Contents button; up to 1023 px the current sign, the title, two
 arrows and the Contents button. The strip is 48 px wide everywhere; its status is two
-lines of 18 px, the second “N of 4 completed”. Below 1024 px the groups are hidden;
-the step and the arrows remain. The course map has no strip: its route is on the
-screen already.
+lines of 18 px, the second “N of 4 completed”, counted in this part. Below 1024 px the signs are hidden;
+the step and the arrows remain. A page with a list of lessons has no strip: its steps are
+on the screen already.

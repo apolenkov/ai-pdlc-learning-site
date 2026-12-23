@@ -1,20 +1,15 @@
 import '../../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
-import { dirname, resolve } from 'node:path';
 import test from 'node:test';
-import { fileURLToPath } from 'node:url';
 
 import { withoutTags } from '../../lib/html-text.ts';
 import { pageOutputPaths } from '../build/pages-route-manifest.ts';
 import { planLearningSite } from '../build/build-learning-pages.ts';
-import { readPageSource } from '../build/page-parts.ts';
 import { COURSE_STAGES } from '../navigation/course-stages.ts';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
-const siteSource = resolve(root, 'docs/pages/sdlc-development');
-
 const maturityPages = [
+  'analysis-maturity-map.html',
   'architecture-maturity-map.html',
   'implementation-maturity-map.html',
   'testing-maturity-map.html',
@@ -22,21 +17,37 @@ const maturityPages = [
   'observation-maturity-map.html',
 ] as const;
 
-const assertRussianImplementationRoute = (
-  plan: Awaited<ReturnType<typeof planLearningSite>>,
+/** Every level names its criterion once; a map of the site says who decides at each level or nowhere. */
+const assertLevel = (
+  level: string,
+  { index, name, words }: { index: number; name: string; words: readonly string[] },
 ): void => {
-  const implementation = plan.find(
-    (entry) => entry.path === 'ru/implementation-maturity-map.html' && 'content' in entry,
-  );
-  assert.ok(implementation && 'content' in implementation);
+  const [levelWord = '', withAi = ''] = words;
   assert.match(
-    implementation.content,
-    /<p class="stage-maturity__goal"><strong>Цель:<\/strong> [^<]+<\/p>/u,
-    'the implementation map states the stage goal',
+    level,
+    new RegExp(`<h3 id="level-${index + 1}">${levelWord} ${index + 1} · [^<]+</h3>`, 'u'),
+    name,
   );
+  for (const [section, heading] of [
+    ['maturity-practice', `${levelWord} ${index + 1}`],
+    ['maturity-ai', withAi.replace('#', String(index + 1))],
+  ] as const) {
+    const article = new RegExp(`<article class="${section}">([^]*?)</article>`, 'u').exec(
+      level,
+    )?.[1];
+    assert.ok(article, `${name}: ${section}`);
+    assert.match(article, new RegExp(`<h4>${heading}(?:[^<]*)</h4>`, 'u'), name);
+    const practice = withoutTags(/<p>([^]*?)<\/p>/u.exec(article)?.[1] ?? '').trim();
+    assert.ok(practice.length >= 30, `${name}: a concrete ${section} practice`);
+  }
+  const checks = [...level.matchAll(/<p class="maturity-check">([^]*?)<\/p>/gu)];
+  // The analysis levels are checked by people in one sentence above the levels.
+  assert.equal(checks.length, name.includes('analysis') ? 0 : 1, `${name}: human check`);
+  for (const [, check = ''] of checks) assert.ok(withoutTags(check).trim().length >= 35, name);
+  assert.doesNotMatch(level, /maturity-next|<a\b/u, `${name}: no way out of the levels`);
 };
 
-await test('the public build publishes addressable maturity maps for stages 03–07', async () => {
+await test('the public build publishes addressable maturity maps for stages 02–07', async () => {
   const plan = await planLearningSite();
   const plannedPaths = new Set(plan.map((entry) => entry.path));
 
@@ -59,6 +70,7 @@ await test('the public build publishes addressable maturity maps for stages 03�
   }
 
   const stageIdentity = [
+    ['02', 'Анализ требований', 'analysis-maturity-map.html'],
     ['03', 'Архитектура и дизайн', 'architecture-maturity-map.html'],
     ['04', 'Реализация', 'implementation-maturity-map.html'],
     ['05', 'Тестирование', 'testing-maturity-map.html'],
@@ -72,7 +84,7 @@ await test('the public build publishes addressable maturity maps for stages 03�
     const html = page.content;
     assert.match(
       html,
-      new RegExp(`<h1>Ступени зрелости: ${title}</h1>`, 'u'),
+      new RegExp(`<h1>Уровень зрелости: ${title}</h1>`, 'u'),
       `${path} identifies its PDLC stage`,
     );
     assert.match(
@@ -83,49 +95,18 @@ await test('the public build publishes addressable maturity maps for stages 03�
 
     const levels = [...html.matchAll(/<section class="maturity-pair"[^>]*>([^]*?)<\/section>/gu)];
     assert.equal(levels.length, 3, `${path} has three cumulative levels`);
-    levels.forEach(([, level], index) => {
-      assert.ok(level, `${path} level ${index + 1} has rendered content`);
-      assert.match(
-        level,
-        new RegExp(`<h3 id="level-${index + 1}">Ступень ${index + 1} · [^<]+</h3>`, 'u'),
-      );
-      const textOf = (content: string | undefined): string => withoutTags(content ?? '').trim();
-      for (const [section, heading] of [
-        ['maturity-practice', `Уровень ${index + 1}`],
-        ['maturity-ai', `Уровень ${index + 1}-ИИ`],
-      ] as const) {
-        const article: string | undefined = level.match(
-          new RegExp(`<article class="${section}">([^]*?)<\\/article>`, 'u'),
-        )?.[1];
-        assert.ok(article, `${path} level ${index + 1} includes ${section}`);
-        assert.match(article, new RegExp(`<h4>${heading}(?:[^<]*)</h4>`, 'u'));
-        assert.ok(
-          textOf(article.match(/<p>([^]*?)<\/p>/u)?.[1]).length >= 35,
-          `${path} level ${index + 1} has a concrete ${section} practice`,
-        );
-      }
-      const check = level.match(/<p class="maturity-check">([^]*?)<\/p>/u)?.[1];
-      assert.ok(textOf(check).length >= 35, `${path} level ${index + 1} has a human check`);
-      assert.equal(
-        level.match(/class="maturity-check"/gu)?.length,
-        1,
-        `${path} level ${index + 1} presents one shared human check`,
-      );
-      const next = textOf(
-        level.match(
-          /<p class="maturity-next"><strong>Следующий шаг\.<\/strong> ([^]*?)<\/p>/u,
-        )?.[1],
-      );
-      assert.ok(next.length >= 25, `${path} level ${index + 1} has a concrete next action`);
+    levels.forEach(([, level = ''], index) => {
+      const name = `${path} level ${index + 1}`;
+      assertLevel(level, { index, name, words: ['Уровень', 'Уровень #-ИИ'] });
     });
+    assert.doesNotMatch(html, /ступен/iu, `${path} says «уровень» everywhere`);
   }
-
-  assertRussianImplementationRoute(plan);
 });
 
 await test('English maturity maps preserve stage identity and all three levels', async () => {
   const plan = await planLearningSite();
   const englishStages = [
+    ['02', 'Requirements analysis', 'analysis-maturity-map.html'],
     ['03', 'Architecture and design', 'architecture-maturity-map.html'],
     ['04', 'Implementation', 'implementation-maturity-map.html'],
     ['05', 'Testing', 'testing-maturity-map.html'],
@@ -135,30 +116,15 @@ await test('English maturity maps preserve stage identity and all three levels',
   for (const [number, title, path] of englishStages) {
     const page = plan.find((entry) => entry.path === `en/${path}` && 'content' in entry);
     assert.ok(page && 'content' in page, `en/${path} has a page`);
-    assert.match(page.content, new RegExp(`<h1>Maturity levels: ${title}</h1>`, 'u'));
+    assert.match(page.content, new RegExp(`<h1>Maturity level: ${title}</h1>`, 'u'));
     assert.match(page.content, new RegExp(`Stage ${number} · PDLC`, 'u'));
     const levels = [
       ...page.content.matchAll(/<section class="maturity-pair"[^>]*>([^]*?)<\/section>/gu),
     ];
     assert.equal(levels.length, 3, `en/${path} retains all maturity levels`);
-    levels.forEach(([, level], index) => {
-      assert.match(
-        level ?? '',
-        new RegExp(`<h3 id="level-${index + 1}">Level ${index + 1} · [^<]+</h3>`, 'u'),
-      );
-      for (const section of ['maturity-practice', 'maturity-ai']) {
-        const article = level?.match(
-          new RegExp(`<article class="${section}">([^]*?)<\\/article>`, 'u'),
-        )?.[1];
-        assert.ok(article, `en/${path} level ${index + 1} includes ${section}`);
-        assert.ok(withoutTags(article.match(/<p>([^]*?)<\/p>/u)?.[1] ?? '').trim().length >= 35);
-      }
-      assert.match(level ?? '', /<p class="maturity-check">[^]*?<\/p>/u);
-      const next = level?.match(/<p class="maturity-next">([^]*?)<\/p>/u)?.[1];
-      assert.ok(
-        withoutTags(next ?? '').trim().length >= 25,
-        `en/${path} level ${index + 1} has a concrete next action`,
-      );
+    levels.forEach(([, level = ''], index) => {
+      const name = `en/${path} level ${index + 1}`;
+      assertLevel(level, { index, name, words: ['Level', 'Level # with AI'] });
     });
     assert.doesNotMatch(page.content, /href="\.\/#sdlc">← PDLC map<\/a>/u);
   }
@@ -172,7 +138,6 @@ await test('the PDLC map opens each maturity map and keeps the existing course r
   assert.ok(landing && 'content' in landing);
   assert.ok(englishLanding && 'content' in englishLanding);
   assert.ok(russianLanding && 'content' in russianLanding);
-  const guideHome = await readPageSource(resolve(siteSource, 'guides/index.html'));
 
   for (const path of maturityPages) {
     assert.ok(
@@ -189,29 +154,38 @@ await test('the PDLC map opens each maturity map and keeps the existing course r
     );
   }
 
-  for (const path of ['intent-maturity-map.html', 'analysis-maturity-map.html'])
-    assert.ok(landing.content.includes(`/ai-pdlc-learning-site/en/${path}`), path);
+  assert.ok(landing.content.includes('/ai-pdlc-learning-site/en/intent-maturity-map.html'));
   assert.match(landing.content, /\/ai-pdlc-learning-site\/en\/guides\/index\.html/u);
   assert.match(landing.content, /\/ai-pdlc-learning-site\/en\/guides\/d1-delivery\.html/u);
-  assert.match(guideHome, /id="maturity-levels"/u);
 });
 
-await test('a maturity map leads to the learning of its stage by the switch and to no other page', async () => {
+const ANCHOR = /<a\b[^>]*\shref="([^"]+)"/gu;
+const addressesIn = (html: string): string[] =>
+  [...html.matchAll(ANCHOR)].map(([, href = '']) => href);
+
+await test('the text of a maturity map has no links; the switch leads to the learning of its stage', async () => {
   const plan = await planLearningSite();
   for (const locale of ['en', 'ru', 'he'])
     for (const { levels, learning } of COURSE_STAGES) {
       const path = `${locale}/${levels}`;
       const entry = plan.find((item) => item.path === path && 'content' in item);
       assert.ok(entry && 'content' in entry, path);
-      const main = entry.content
-        .replace(/<nav\b[^>]*data-global-nav[\s\S]*?<\/nav>/u, '')
-        .replace(/<head>[\s\S]*?<\/head>/u, '');
-      const pages = [...main.matchAll(/<a\b[^>]*\shref="([^"#]+\.html)[^"]*"/gu)]
-        .map(([, href = '']) => href)
-        // The template of an intent is a file to copy, not another course page.
-        .filter((href) => !href.includes('examples/'));
-      assert.deepEqual(pages, [`./${learning}`, `./${levels}`], path);
-      assert.doesNotMatch(main, /stage-maturity__(?:next|links|note)/u, path);
+      const body = entry.content
+        .replace(/<head>[\s\S]*?<\/head>/u, '')
+        .replace(/<nav\b[^>]*data-global-nav[\s\S]*?<\/nav>/u, '');
+      const partSwitch = /<nav class="part-switch"[\s\S]*?<\/nav>/gu;
+      const switches = body.match(partSwitch) ?? [];
+      assert.equal(switches.length, 1, `${path}: one switch`);
+      assert.deepEqual(addressesIn(switches.join('')), [`./${learning}`, `./${levels}`], path);
+      // The skip link and the arrow back to the start of the page move inside the page only.
+      assert.deepEqual(
+        addressesIn(body.replace(partSwitch, '')).filter((href) => !/^#[\w-]+$/u.test(href)),
+        [],
+        `${path}: links in the text`,
+      );
+      const main = /<main\b[\s\S]*?<\/main>/u.exec(body)?.[0];
+      assert.ok(main, `${path}: main`);
+      assert.deepEqual(addressesIn(main), [], `${path}: links inside the levels`);
     }
 });
 

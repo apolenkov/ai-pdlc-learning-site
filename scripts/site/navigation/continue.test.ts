@@ -10,15 +10,21 @@ import {
   nextTargetFor,
   nextText,
   resolvePlace,
+  resumePlace,
 } from '../../../docs/pages/sdlc-development/route-strip/continue.ts';
 import type { RouteStep } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import {
   LESSON_CHECKS,
   type Place,
+  type Progress,
   PROGRESS_KEY,
 } from '../../../docs/pages/sdlc-development/route-strip/progress.ts';
 import type { StorageArea } from '../../../docs/pages/sdlc-development/route-strip/progress-store.ts';
-import { STEPS, STEPS_INTENT } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
+import {
+  STEPS,
+  STEPS_INTENT,
+  stepsOfPart,
+} from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
 import { importRussianEdition } from '../../i18n/edition/hooks.ts';
 import { memoryStorage, useWindowEvents } from './progress-test-support.ts';
 
@@ -34,17 +40,21 @@ const placeAt = (stage: string, section?: Place['section']): Place => ({
   ...(section ? { section } : {}),
 });
 
-await test('a place resolves only on the map of its own course; the landing takes the latest of either', () => {
+await test('a place resolves only on the page of its own part; the landing takes the latest of any', () => {
   const analysis = resolvePlace(placeAt('1'), 'analysis');
   assert.ok(analysis);
   assert.equal(analysis.step.id, '1');
-  assert.equal(analysis.steps, STEPS);
-  assert.equal(resolvePlace(placeAt('i1'), 'analysis'), undefined);
+  assert.deepEqual(analysis.steps, stepsOfPart('analysis'));
+  for (const other of ['i1', '0a', 'delivery'])
+    assert.equal(resolvePlace(placeAt(other), 'analysis'), undefined, other);
+  assert.equal(resolvePlace(placeAt('0a'), 'preparation')?.step.id, '0a');
+  assert.equal(resolvePlace(placeAt('1'), 'preparation'), undefined);
   const intent = resolvePlace(placeAt('i4'), 'intent');
   assert.ok(intent);
   assert.equal(intent.step.id, 'i4');
-  assert.equal(intent.steps, STEPS_INTENT);
-  assert.equal(resolvePlace(placeAt('1'), 'intent'), undefined);
+  assert.deepEqual(intent.steps, stepsOfPart('intent'));
+  for (const other of ['1', '0a'])
+    assert.equal(resolvePlace(placeAt(other), 'intent'), undefined, other);
   assert.equal(resolvePlace(placeAt('i1'), 'latest')?.steps, STEPS_INTENT);
   assert.equal(resolvePlace(placeAt('1'), 'latest')?.steps, STEPS);
   assert.equal(resolvePlace(placeAt('0a'), 'latest')?.steps, STEPS);
@@ -120,12 +130,54 @@ await test('the next link appears only after the lesson is passed and follows th
   assert.equal(nextText(afterFive), 'Next: Development\u00a0· Architecture and design');
   const end = nextTargetFor(stepOf(STEPS, 'observation'), STEPS, new Set(['observation']));
   assert.ok(end);
-  assert.equal(end.href, 'index.html#course-map');
-  assert.equal(nextText(end), 'Next: Course map');
+  assert.equal(end.href, '../index.html#sdlc');
+  assert.equal(nextText(end), 'Next: Stage map');
   const intentEnd = nextTargetFor(stepOf(STEPS_INTENT, 'i4'), STEPS_INTENT, new Set(['i4']));
   assert.ok(intentEnd);
-  assert.equal(intentEnd.href, 'p1-zachem.html');
-  assert.equal(nextText(intentEnd), 'Next: Preparation for analysis');
+  assert.equal(intentEnd.href, 's1-git.html');
+  assert.equal(nextText(intentEnd), 'Next: Step\u00a01\u00a0· Requirements in Git');
+});
+
+const progressWith = (passed: readonly string[], place?: Place): Progress => ({
+  version: 1,
+  marks: Object.fromEntries(passed.map((id) => [id, [...(LESSON_CHECKS[id] ?? [])]] as const)),
+  ...(place ? { place } : {}),
+});
+
+await test('a page of one part continues the open lesson, then the first of its own lessons not passed', () => {
+  const resume = (
+    kind: Parameters<typeof resumePlace>[1],
+    passed: readonly string[],
+    place?: Place,
+  ): string | undefined => {
+    const found = resumePlace(progressWith(passed, place), kind);
+    return found && continueHref(found.step, '', found.section);
+  };
+  assert.equal(resume('analysis', []), undefined, 'a new reader starts');
+  assert.equal(
+    resume('analysis', ['0', 'i1'], placeAt('i2')),
+    undefined,
+    'other parts do not count',
+  );
+  assert.equal(
+    resume('analysis', [], placeAt('2', { anchor: 'step-02', number: 2 })),
+    's2-review.html#step-02',
+  );
+  assert.equal(resume('analysis', ['2'], placeAt('2')), 's3-openspec.html', 'the next one');
+  assert.equal(resume('analysis', ['1'], placeAt('i2')), 's2-review.html', 'the first one left');
+  assert.equal(
+    resume('analysis', ['2', '3', '4-team', '3-star', '4-legacy'], placeAt('4-legacy')),
+    's1-git.html',
+    '6b passes step 6, so the skipped first step is left',
+  );
+  assert.equal(
+    resume('analysis', ['1', '2', '3', '4-team', '3-star'], placeAt('3-star')),
+    's4a-new.html',
+  );
+  const all = ['i1', 'i2', 'i3', 'i4'];
+  assert.equal(resume('intent', all, placeAt('i4')), 'i4-accept.html', 'never another part');
+  assert.equal(resume('preparation', ['0'], placeAt('0')), 'p2-git.html');
+  assert.equal(resume('latest', ['1'], placeAt('1')), 's1-git.html', 'the landing keeps the place');
 });
 
 interface StubElement {
@@ -318,4 +370,22 @@ await test('mountContinue does not read a newer stored place and leaves it uncha
   assert.equal(nextHost.querySelector('a'), null);
   assert.equal(nextHost.querySelector('[data-continue-caption]'), null);
   assert.equal(store.getItem(PROGRESS_KEY), raw);
+});
+
+await test('mountContinue on a page of one part offers its own lesson and ignores a place in another part', (t) => {
+  useWindowEvents(t);
+  const saved = (stage: string) =>
+    memoryStorage({
+      [PROGRESS_KEY]: JSON.stringify({ version: 1, marks: {}, place: placeFor(stage) }),
+    });
+  const own = createContinueDocument('Start', 'i1-effect.html');
+  own.doc.body.dataset.course = 'intent';
+  mountButton(own.doc, saved('i3'));
+  assert.equal(own.anchor.textContent, 'Continue');
+  assert.equal(own.anchor.getAttribute('href'), 'i3-plan.html');
+  const other = createContinueDocument('Start', 'i1-effect.html');
+  other.doc.body.dataset.course = 'intent';
+  mountButton(other.doc, saved('1'));
+  assert.equal(other.anchor.textContent, 'Start');
+  assert.equal(other.anchor.getAttribute('href'), 'i1-effect.html');
 });

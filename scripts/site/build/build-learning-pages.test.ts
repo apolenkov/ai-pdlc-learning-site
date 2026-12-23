@@ -145,41 +145,33 @@ await Promise.all([
     );
   }),
 
-  test('the map keeps the legend and controls without duplicating the sticky numbered route', async () => {
-    const map = await readFile(join(outputDir, 'ru/guides/index.html'), 'utf8');
-    const howto =
-      /<details class="map-fold" id="how-to-use-map">[^]*?<\/details>/u.exec(map)?.[0] ?? '';
-    assert.doesNotMatch(howto, /map-howto__(?:route|line|node)/u);
-    assert.match(map, /<script defer blocking="render" src="\.\.\/course-motion\.js"><\/script>/u);
-    assert.ok(
-      howto.indexOf('id="howto-film"') > 0 &&
-        howto.indexOf('id="howto-film"') < howto.indexOf('<ol class="map-howto__steps"'),
-      'the film slot sits above the cards',
-    );
-    assert.match(howto, /id="howto-film"><\/div>/u);
-    assert.deepEqual(
-      [...howto.matchAll(/<li\b[^>]*><strong>([^<]+)<\/strong>/gu)].map(([, title]) => title),
-      ['Что на карте', 'Как выбрать маршрут', 'Как вернуться'],
-    );
-    assert.match(
-      howto,
-      /class="map-howto__legend"[^]*гайд[^]*пройден: отмечены все пункты самопроверки[^]*вы остановились здесь/u,
-    );
-    assert.doesNotMatch(howto, /data-route-reset|map-howto__reset/u);
-    assert.match(map, /id="progress-panel"/u);
-    assert.match(map, />Ваш прогресс<\/h2>/u);
-    assert.doesNotMatch(map, /course-route|data-route-background/u);
+  test('the pages of the stages keep the list, the progress and no route strip', async () => {
+    for (const name of ['preparation', 'intent', 'index']) {
+      const page = await readFile(join(outputDir, `ru/guides/${name}.html`), 'utf8');
+      assert.match(
+        page,
+        /<script defer blocking="render" src="\.\.\/course-motion\.js"><\/script>/u,
+        name,
+      );
+      assert.equal(page.match(/id="course-map"/gu)?.length, 1, name);
+      assert.equal(page.includes('id="progress-panel"'), name !== 'preparation', name);
+      assert.equal(page.includes('>Ваш прогресс</summary>'), name !== 'preparation', name);
+      assert.doesNotMatch(page, /course-route|data-route-background|map-howto|<video/u, name);
+    }
   }),
 
-  test('only the two course maps load the progress panel script', async () => {
+  test('only the pages with progress or moved sections load their script', async () => {
     const pages = (await walk(outputDir)).filter((file) => file.endsWith('.html'));
     assert.ok(pages.length > 40);
     for (const file of pages) {
       const html = await readFile(file, 'utf8');
       const relativePath = relative(outputDir, file);
-      const expected = /^(?:en|ru|he)\/guides\/(?:index|intent)\.html$/u.test(relativePath);
+      const expected =
+        /^(?:en|ru|he)\/(?:guides\/(?:index|intent)|intent-maturity-map)\.html$/u.test(
+          relativePath,
+        );
       assert.equal(
-        html.includes('<script defer src="../map-progress.js"></script>'),
+        /<script defer src="\.{1,2}\/map-progress\.js"><\/script>/u.test(html),
         expected,
         relativePath,
       );

@@ -46,7 +46,6 @@ const PRODUCTS = [
   'SSDF',
   'Temporal',
   'VS Code',
-  'VS Code, Git, OpenSpec CLI',
   'Visual Studio Code',
   'Windows / VDI',
   'Word',
@@ -298,7 +297,6 @@ const IDENTIFIERS = [
   'git tag',
   'intent-1.md',
   'intent-2.md',
-  'intent-template.md',
   'intent.md',
   'intents/',
   'intents/clear-calculation-result.md',
@@ -360,7 +358,6 @@ export const KEPT_IN_HEBREW: ReadonlySet<string> = new Set([
 /** Strings of the browser scripts that no reader sees: selectors, keys, events, errors for the developer. */
 export const SCRIPT_CODE: ReadonlySet<string> = new Set([
   '#course-map [data-route-id]',
-  '(hover: hover) and (pointer: fine)',
   '(prefers-reduced-motion: reduce)',
   '.deck-topbar, .deck-progress, .deck, .skip-link',
   '.shell, .page-shell, .reference-shell, .stage-maturity, main',

@@ -1,6 +1,7 @@
 /**
- * Films that stay in the repository but are not on the site: they show the menu, the landing and the pages
- * of the stages in an earlier form, and a page of a stage starts with its lessons, not with a film. The build leaves out the player, the tracks and the length of a listed film.
+ * Films that stay in the repository but are not on the site: they show the menu, the landing and the
+ * pages of the stages in an earlier form, and a page of a stage starts with its lessons, not with a film.
+ * The build leaves out the player, the tracks and the length of a listed film.
  * To bring a film back, take its line out. `FILMS_ON_PAGES=all` shows every film in a local build and
  * keeps the players of the listed films under test.
  */

@@ -10,10 +10,9 @@ type StepGeometry = Readonly<{
   bodyX: number;
   bodyY: number;
   bodyWidth: number;
-  metaX: number;
-  metaY: number;
+  needsX: number;
+  needsY: number;
   headingLeft: number;
-  headingRight: number;
   headingBottom: number;
   listX: number;
   listY: number;
@@ -22,17 +21,16 @@ type StepGeometry = Readonly<{
 const readGeometry = (page: Page): Promise<StepGeometry> =>
   page.evaluate(() => {
     const step = document.querySelector<HTMLElement>('#course-map .course-map__step');
-    const group = document.querySelector<HTMLElement>('#course-map .course-map__group');
-    const heading = group?.querySelector<HTMLElement>('h3');
-    const list = group?.querySelector<HTMLElement>('.course-map__list');
+    const heading = document.querySelector<HTMLElement>('#course-map > h2');
+    const list = document.querySelector<HTMLElement>('#course-map > .course-map__list');
     const body = step?.querySelector<HTMLElement>('.course-map__body');
-    const meta = step?.querySelector<HTMLElement>('.course-map__meta');
-    if (!step || !group || !heading || !list || !body || !meta)
+    const needs = step?.querySelector<HTMLElement>('.course-map__needs');
+    if (!step || !heading || !list || !body || !needs)
       throw new Error('The course map row is incomplete');
     const box = (element: HTMLElement) => element.getBoundingClientRect();
     const stepBox = box(step);
     const bodyBox = box(body);
-    const metaBox = box(meta);
+    const needsBox = box(needs);
     const headingBox = box(heading);
     const listBox = box(list);
     return {
@@ -40,10 +38,9 @@ const readGeometry = (page: Page): Promise<StepGeometry> =>
       bodyX: bodyBox.x,
       bodyY: bodyBox.y,
       bodyWidth: bodyBox.width,
-      metaX: metaBox.x,
-      metaY: metaBox.y,
+      needsX: needsBox.x,
+      needsY: needsBox.y,
       headingLeft: headingBox.left,
-      headingRight: headingBox.right,
       headingBottom: headingBox.bottom,
       listX: listBox.x,
       listY: listBox.y,
@@ -61,25 +58,14 @@ await test('course map rows keep their layout at 1440, 1024 and 390 px', async (
     );
     assert.ok(overflow <= 1, `${width} px: horizontal overflow ${overflow} px`);
     assert.ok(geometry.stepWidth > 300, `${width} px: row has room for its text`);
+    assert.ok(
+      Math.abs(geometry.listX - geometry.headingLeft) < 2 &&
+        geometry.listY >= geometry.headingBottom - 1,
+      `${width} px: the rows start under the heading`,
+    );
     if (width >= 1024) {
-      assert.ok(
-        geometry.listX >= geometry.headingRight - 1,
-        `${width} px: row starts beside the group heading`,
-      );
-      assert.ok(
-        Math.abs(geometry.listY - geometry.headingBottom) < 40,
-        `${width} px: row heading is on the same band`,
-      );
-    } else {
-      assert.ok(
-        Math.abs(geometry.listX - geometry.headingLeft) < 2 &&
-          geometry.listY >= geometry.headingBottom - 1,
-        `${width} px: row starts under the group heading`,
-      );
-    }
-    if (width >= 1280) {
-      assert.ok(geometry.metaX > geometry.bodyX + geometry.bodyWidth, 'meta sits right of body');
-      const edges = await page.$$eval('#course-map .course-map__meta', (cells) =>
+      assert.ok(geometry.needsX > geometry.bodyX + geometry.bodyWidth, 'needs sit right of body');
+      const edges = await page.$$eval('#course-map .course-map__needs', (cells) =>
         cells.map((cell) => Math.round(cell.getBoundingClientRect().right)),
       );
       assert.equal(
@@ -89,8 +75,8 @@ await test('course map rows keep their layout at 1440, 1024 and 390 px', async (
       );
     } else {
       assert.ok(
-        Math.abs(geometry.metaX - geometry.bodyX) < 2 && geometry.metaY > geometry.bodyY,
-        `${width} px: meta sits under the body`,
+        Math.abs(geometry.needsX - geometry.bodyX) < 2 && geometry.needsY > geometry.bodyY,
+        `${width} px: needs sit under the body`,
       );
     }
   }
@@ -99,7 +85,7 @@ await test('course map rows keep their layout at 1440, 1024 and 390 px', async (
 type RowMarkState = Readonly<{
   marks: number;
   bodies: number;
-  metaLines: number;
+  needs: number;
   passed: number;
   title: boolean;
   markHiddenFromReader: boolean;
@@ -113,9 +99,9 @@ const readRowStates = (page: Page): Promise<readonly RowMarkState[]> =>
       return {
         marks: row.querySelectorAll('.course-map__mark').length,
         bodies: row.querySelectorAll('.course-map__body').length,
-        metaLines: row.querySelectorAll('.course-map__meta').length,
+        needs: row.querySelectorAll('.course-map__needs').length,
         passed: row.querySelectorAll('.course-map__passed').length,
-        title: row.querySelector('h4 a') !== null,
+        title: row.querySelector('h3 a') !== null,
         markHiddenFromReader:
           row.querySelector('.course-map__mark')?.getAttribute('aria-hidden') === 'true',
         passedDisplay: sign ? getComputedStyle(sign).display : 'missing',
@@ -128,11 +114,11 @@ await test('every map row has a place for the passed mark and shows it only with
   await page.setViewport({ width: 1440, height: 900 });
   await page.goto(`${origin}/en/guides/index.html`, { waitUntil: 'networkidle0' });
   const before = await readRowStates(page);
-  assert.ok(before.length >= 10, 'map rows were rendered');
+  assert.equal(before.length, 7, 'six steps, the last one in two branches');
   for (const row of before) {
     assert.equal(row.marks, 1);
     assert.equal(row.bodies, 1);
-    assert.equal(row.metaLines, 1);
+    assert.equal(row.needs, 1);
     assert.equal(row.passed, 1);
     assert.equal(row.title, true);
     assert.equal(row.markHiddenFromReader, true, 'the marker is decorative for a reader');

@@ -358,6 +358,6 @@ await test('the intent map sends the reader to other pages only through the menu
   const body = map.replace(/<nav\b[^>]*data-global-nav[\s\S]*?<\/nav>/u, '');
   assert.doesNotMatch(
     body,
-    /href="[^"]*(?:guides\/(?:index|intent|i\d)[^"]*|-maturity-map)\.html/u,
+    /href="[^"]*(?:guides\/(?:index|intent|preparation|i\d)[^"]*|-maturity-map)\.html/u,
   );
 });

@@ -50,10 +50,9 @@ await test('a page of a stage names its own stage in the crumb line (#13)', () =
     crumbItems({ home, stage, part: 'levels' }).map((item) => [item.label, item.href]),
     [
       [home.label, home.href],
-      ['Намерение и план', 'intent.html'],
-      ['Уровень зрелости', undefined],
+      ['Уровень зрелости: Намерение и план', undefined],
     ],
-    'the maturity page stands under the learning page of its stage',
+    'the switch above the heading is the only link to the learning page',
   );
   // A step of the intent course: home, the intent course page, the step (frame review of 9a144a71, #5).
   const step = STEPS_INTENT.find((item) => item.id === 'i1');

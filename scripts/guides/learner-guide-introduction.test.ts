@@ -299,7 +299,7 @@ await test('feedback J1–J3: own-project path in 0a, SDD rationale and validate
     sdd,
     /проверяет validate[^<]*форму[^<]*ревью[^<]*владелец продукта, аналитик, техлид[^<]*принимает[^<]*владелец решения/u,
   );
-  assert.match(sdd, /ревью — по <a href="index\.html#acceptance-rule">правилу приёмки<\/a>/u);
+  assert.match(sdd, /ревью — по <a href="s2-review\.html#acceptance-rule">правилу приёмки<\/a>/u);
   assert.doesNotMatch(sdd, /другой аналитик/u, 'review retains all three human roles');
 });
 

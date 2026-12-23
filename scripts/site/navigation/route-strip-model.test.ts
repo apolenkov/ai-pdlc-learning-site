@@ -6,11 +6,14 @@ import { test } from 'node:test';
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import {
   buildRoute,
+  countUnits,
   GROUP_WORDS,
   minutes,
+  partOf,
   routeLabel,
   routeState,
   routeTotal,
+  stepUnits,
 } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import { STEPS, STEPS_INTENT } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
 
@@ -190,4 +193,29 @@ await test('registry numbers remain stable when only part of the route is displa
     ],
   );
   assert.equal(routeTotal(reordered), 7);
+});
+
+await test('each step belongs to one part, and the branches of step 6 are one unit of it', () => {
+  const partsOf = (view: typeof steps): Record<string, string[]> => {
+    const parts: Record<string, string[]> = {};
+    for (const step of view) (parts[partOf(step)] ??= []).push(step.id);
+    return parts;
+  };
+  const preparation = ['0', '0a', 'sdd', 'metarepo'];
+  assert.deepEqual(partsOf(steps), {
+    preparation,
+    analysis: ['1', '2', '3', '4-team', '3-star', '4-new', '4-legacy'],
+    architecture: ['architecture'],
+    delivery: ['delivery'],
+    testing: ['testing'],
+    release: ['release'],
+    observation: ['observation'],
+  });
+  assert.deepEqual(partsOf(STEPS_INTENT), { preparation, intent: ['i1', 'i2', 'i3', 'i4'] });
+  const analysis = steps.filter((step) => partOf(step) === 'analysis');
+  assert.deepEqual(
+    stepUnits(analysis).map((unit) => unit.map(({ id }) => id)),
+    [['1'], ['2'], ['3'], ['4-team'], ['3-star'], ['4-new', '4-legacy']],
+  );
+  assert.deepEqual(countUnits(analysis, new Set(['1', '4-legacy', '0'])), { passed: 2, total: 6 });
 });

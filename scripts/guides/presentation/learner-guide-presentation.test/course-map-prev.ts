@@ -8,13 +8,12 @@ import courseNames from '../../../../docs/pages/sdlc-development/course-names.js
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import test from 'node:test';
-import { readIntentPageSource } from '../../../site/navigation/course-map.ts';
 import { readPageSource } from '../../../site/build/page-parts.ts';
 
-/** The guides of a map in page order; a branch row stands after the step it belongs to. */
+/** The lessons of a page in page order. */
 const mapRows = (page: string): { id: string; href: string }[] =>
-  [...page.matchAll(/data-route-id="([^"]+)">[^]*?<h4><a href="([^"#]+)(#[^"]*)?"/gu)].flatMap(
-    ([, id = '', href = '', hash]) => (hash ? [] : [{ id, href }]),
+  [...page.matchAll(/data-route-id="([^"]+)">[^]*?<h3><a href="([^"#]+)"/gu)].map(
+    ([, id = '', href = '']) => ({ id, href }),
   );
 
 const previousHref = (id: string, steps: typeof STEPS): string | undefined =>
@@ -22,25 +21,34 @@ const previousHref = (id: string, steps: typeof STEPS): string | undefined =>
     renderStrip(steps, routeState(steps, id, new Set()), id),
   )?.[1];
 
-await test('the back arrow of a lesson opens the row that stands before it on the course map', async () => {
+const readGuidePage = (name: string): Promise<string> =>
+  readPageSource(
+    resolve(import.meta.dirname, `../../../../docs/pages/sdlc-development/guides/${name}.html`),
+  );
+
+await test('the back arrow of a lesson opens the row that stands before it, and a stage starts after the preparation', async () => {
   const branches = new Map(courseNames.branches.map(({ id, of }) => [id, of]));
+  const preparation = mapRows(await readGuidePage('preparation'));
+  assert.deepEqual(
+    preparation.map(({ id }) => id),
+    ['0', '0a', 'sdd', 'metarepo'],
+  );
   const pages = [
+    { steps: STEPS, rows: preparation, before: undefined },
+    { steps: STEPS, rows: mapRows(await readGuidePage('index')), before: preparation.at(-1) },
     {
-      steps: STEPS,
-      page: await readPageSource(
-        resolve(import.meta.dirname, '../../../../docs/pages/sdlc-development/guides/index.html'),
-      ),
+      steps: STEPS_INTENT,
+      rows: mapRows(await readGuidePage('intent')),
+      before: preparation.at(-1),
     },
-    { steps: STEPS_INTENT, page: await readIntentPageSource() },
   ];
-  for (const { steps, page } of pages) {
-    const rows = mapRows(page);
-    assert.equal(rows.length, steps.length, 'every step of the strip has its row');
+  for (const { steps, rows, before: entry } of pages) {
+    assert.ok(rows.length >= preparation.length, 'the page lists its lessons');
     const line = rows.filter(({ id }) => !branches.has(id));
     for (const { id } of rows) {
       const before = branches.has(id)
         ? rows.find((row) => row.id === branches.get(id))
-        : line[line.findIndex((row) => row.id === id) - 1];
+        : (line[line.findIndex((row) => row.id === id) - 1] ?? entry);
       assert.equal(previousHref(id, steps), before?.href, `${id}: the back arrow`);
     }
   }

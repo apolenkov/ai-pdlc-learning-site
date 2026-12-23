@@ -26,11 +26,13 @@ import {
 const PAGES = [
   'index.html',
   'guides/index.html',
+  'guides/intent.html',
   'guides/p1-zachem.html',
   'guides/s2-review.html',
   'guides/s4-product.html',
   'guides/d1-delivery.html',
   'intent-maturity-map.html',
+  'analysis-maturity-map.html',
   'architecture-maturity-map.html',
   'guides/preparation.html',
   'roles.html',
@@ -104,8 +106,6 @@ await test('enlarged phone text never overlaps, leaves the screen or splits a wo
       const found: string[] = [];
       await page.goto(`${origin}/${locale}/index.html`, { waitUntil: 'load' });
       await page.waitForSelector('select[data-pilot-audio]');
-      await page.goto(`${origin}/${locale}/guides/index.html`, { waitUntil: 'load' });
-      await page.waitForSelector('.course-map__step.has-film');
       for (const path of PAGES)
         for (const problem of await problemsOf(page, `${origin}/${locale}/${path}`))
           found.push(`${locale}/${path} ${problem}`);
@@ -131,14 +131,12 @@ await test('a lesson with every fold open fits a phone with large text', async (
   }
 });
 
-await test('the facts of a course map row never cover each other on a computer', async (t) => {
-  const { output, origin, page } = await openBuiltSitePage(t, 'computer-map-');
-  await addFilmControls(output, LOCALES);
+await test('the texts of a lesson row never cover each other on a computer', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'computer-map-');
   await installPhoneText(page);
   await page.setViewport({ width: 1280, height: 800 });
   for (const locale of LOCALES) {
     await page.goto(`${origin}/${locale}/guides/index.html`, { waitUntil: 'load' });
-    await page.waitForSelector('.course-map__step.has-film');
     const overlaps = (await phoneProblems(page, 'adjust')).filter((text) =>
       text.includes('overlap'),
     );
@@ -148,7 +146,7 @@ await test('the facts of a course map row never cover each other on a computer',
 
 const PAGES_WITH_MAIN_BUTTON = ['index.html', 'guides/index.html', 'guides/intent.html'];
 
-/** A reader who has passed the first step of the course on the page: the caption is the longest. Layout shifts are
+/** A reader who has passed the first step of the course on the page: the button names the next lesson. Layout shifts are
  * summed from the first paint. */
 const followReturningReader = (page: Page): Promise<unknown> =>
   page.evaluateOnNewDocument(
@@ -180,8 +178,8 @@ await test('the main button stays on the first phone screen and moves nothing wh
       await page.goto(`${origin}/${view}`, { waitUntil: 'networkidle0' });
       const shift = await page.evaluate(() => Number(document.documentElement.dataset.shift ?? 0));
       assert.ok(shift < 0.02, `${view}: the page moved by ${shift}`);
-      const caption = await page.$eval('.continue-next', (line) => line.textContent.trim());
-      assert.notEqual(caption, '', `${view}: the button does not name the lesson`);
+      const name = await page.$eval('[data-continue]', (link) => link.getAttribute('aria-label'));
+      assert.ok(name, `${view}: the button does not name the lesson`);
       await setPhoneWidth(page, 360);
       await applyTextScale(page, 'adjust', 160);
       const bottom = await page.$eval(

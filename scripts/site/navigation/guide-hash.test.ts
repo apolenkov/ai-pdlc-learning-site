@@ -61,7 +61,7 @@ const openPage = (t: TestContext, hash: string) => {
   const target = element(inner);
   const clicks: ((event: { target: PageElement }) => void)[] = [];
   const doc = {
-    getElementById: (id: string) => (id === 'maturity-levels' ? target : null),
+    getElementById: (id: string) => (id === 'progress-panel' ? target : null),
     addEventListener: (_type: string, listener: (event: { target: PageElement }) => void) => {
       clicks.push(listener);
     },
@@ -74,7 +74,7 @@ const openPage = (t: TestContext, hash: string) => {
 };
 
 await test('a page opened on a link into a closed fold opens every fold around it and scrolls there', (t) => {
-  const { outer, inner, target } = openPage(t, '#maturity-levels');
+  const { outer, inner, target } = openPage(t, '#progress-panel');
   assert.deepEqual([inner.open, outer.open, target.scrolled], [true, true, 1]);
 });
 
@@ -82,6 +82,6 @@ await test('a click on a link opens the closed fold, and an unknown target chang
   const { outer, inner, target, click } = openPage(t, '');
   click('#nowhere');
   assert.deepEqual([inner.open, outer.open, target.scrolled], [false, false, 0]);
-  click('#maturity-levels');
+  click('#progress-panel');
   assert.deepEqual([inner.open, outer.open], [true, true]);
 });

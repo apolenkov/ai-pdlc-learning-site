@@ -74,18 +74,26 @@ await test('the lesson reading column sits beside a 232 px contents margin from 
   );
 });
 
-await test('the shared installation warning stays once on the catalog and out of individual guides', async () => {
-  const catalog = await readPageSource('docs/pages/sdlc-development/guides/index.html');
-  assert.equal(
-    catalog.match(/machine-install-warning/gu)?.length ?? 0,
-    1,
-    'the catalog keeps exactly one shared installation warning',
-  );
+await test('the installation request stands in the lessons that install first, with the full rule on the resources page', async () => {
+  for (const name of ['preparation', 'intent', 'index'])
+    assert.doesNotMatch(
+      await readPageSource(`docs/pages/sdlc-development/guides/${name}.html`),
+      /machine-install-warning|installation-request/u,
+      `${name}: the page with the lessons does not repeat the rule`,
+    );
+  for (const id of ['0a', '1'] as const)
+    assert.match(
+      guideContent.prerequisites[id].join('\n'),
+      /Windows[^<]*VDI[\s\S]*href="\.\.\/corporate-resources\.html#installation-request"[\s\S]*согласован/u,
+      `${id}: the request comes before the installation`,
+    );
+  const resources = await readPageSource('docs/pages/sdlc-development/corporate-resources.html');
+  assert.match(resources, /id="installation-request"/u);
   assert.match(
-    catalog,
-    /<aside class="warning machine-install-warning"[^>]*><strong>Установка инструментов:<\/strong>[\s\S]*?Git, Node\.js, OpenSpec, Kilo Code или VS Code[\s\S]*?Windows и в VDI[\s\S]*?заявк[\s\S]*?согласование служб информационной безопасности \(ИБ\)[\s\S]*?информационных технологий \(ИТ\)[\s\S]*?заявку на установку ПО[\s\S]*?Kilo Code в VS Code[\s\S]*?OpenCode[^.]*только на личном компьютере с macOS или Linux[\s\S]*?официальн[\s\S]*?<\/aside>/iu,
+    resources,
+    /OpenCode[^.]*только на личном компьютере с macOS или Linux/u,
+    'the limit for OpenCode stays with the tools',
   );
-  assert.match(catalog, /corporate-resources\.html#installation-request/u);
   const source = await readGuideSource();
   const rendered = await renderGuide('1');
   assert.doesNotMatch(
@@ -114,8 +122,8 @@ await test('the shared installation warning stays once on the catalog and out of
     }
     assert.doesNotMatch(
       html,
-      /machine-install-warning|installation-request/iu,
-      `${id}: the rendered guide must not repeat the catalog installation warning`,
+      /machine-install-warning/iu,
+      `${id}: the rendered guide has no separate installation warning`,
     );
     assert.match(
       html,

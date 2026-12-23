@@ -208,12 +208,14 @@ On the poster, primary: fill `#ffd98a`, hover `#ffe6b3`, pressed `#f2c66b`, text
 fill `#223a34`, text `#f3f7f2`, pressed fill `#2c4841`, text `#f3f7f2`. Link:
 `#b1eccb`, hover and pressed text `#f3f7f2`. Focus `#ffd98a`.
 
-Primary button targets:
+Primary button targets. After the first lesson the button says “Continue”: on the landing it
+opens the last lesson of the whole course, on the other pages only a lesson of that page.
 
 | Screen     | Primary button                             | Secondary                         |
 | ---------- | ------------------------------------------ | --------------------------------- |
-| Landing    | “Start learning” → `guides/p1-zachem.html` | —                                 |
-| Course map | “Start learning” → `guides/p1-zachem.html` | link “Go to step 1” → `s1-git.html` |
+| Landing    | “Start learning” → `guides/preparation.html` | —                               |
+| Preparation | “Start” → `p1-zachem.html`                 | —                                 |
+| Page of a stage | “Start” → its first step                 | line “New here? Preparation first” → `preparation.html` |
 | Lesson     | “Start with step 1” → `#work-steps`        | link “What to prepare”            |
 
 - A transition is `<a>`; an action in place is `<button>`. An arrow is an SVG 16 px
@@ -251,13 +253,16 @@ disclosure row with an arrow, no frame.
 **Diagram and film.** Sizes, places and the phone look are in
 [DESIGN-MEDIA.md](DESIGN-MEDIA.md).
 
-**Course map.** The group name is in the margin, the steps are in a column: circle,
-title, what you get; the film length or “No video” and what you need are under them, from
-1280 px on the right. A line joins the circles. A passed step has a check mark, the
-lesson opened last has a ring and the line “You stopped here”. The steps are listed on
-the page once. “How to use the map” with the legend of signs, the maturity levels, the
-acceptance diagram and the installation warning are folded rows; a link to a folded
-block opens it.
+**Pages with lessons.** The preparation, “Intent and plan” and “Requirements analysis” look the
+same: the name, the result, the primary button, the line about the preparation, the list
+of their own steps and the progress. A row is a circle with the number, the title, what
+you get and what you need; the need is on the right from 1024 px, under the text below it.
+A line joins the circles. A passed step has a check mark, the lesson opened last has a
+ring and the line “You stopped here”. The whole row is the link. Each step is listed
+once. The progress is one closed row with the count; the file and the reset are inside.
+There are no films, maturity levels or acceptance rule: a film and its length are in the
+lesson, the levels on their map, the rule in the lesson about the review. The page takes no
+more than a screen and a half at 1440 × 900.
 
 **Movement.** A change of colour and an arrow turn take 160 ms, `ease-out`. A step
 appearing on scroll shifts no more than 8 px. With `prefers-reduced-motion: reduce`
@@ -268,7 +273,7 @@ there is no movement.
 The catalog, the reference pages, the course guides, the maturity pages and the
 calculator use `atmosphere.css`: an even paper surface without lines, gradients or a tint
 of the section. The grid of the learning path stays part of the structure, not a
-background picture. `site-nav.css` sets the base colours; the local palettes
+background picture. Contour lines are only in the dark header of the landing. `site-nav.css` sets the base colours; the local palettes
 guide/env/reference refer to these variables. Navigation, the skip link and the anchor
 offsets are defined there too. The radius of a card or a panel depends on its role;
 unity does not require one shape for a table, a button and a large panel.

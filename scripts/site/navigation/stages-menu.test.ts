@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
+import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { withoutTags } from '../../lib/html-text.ts';
 import { planLearningSite } from '../build/build-learning-pages.ts';
 import { COURSE_STAGES, placeOfPage, PREPARATION } from './course-stages.ts';
@@ -105,12 +106,28 @@ await test('pages outside the stages and the preparation have no switch', () => 
     assert.doesNotMatch(pageHtml(`en/${page}`), /class="part-switch/u, page);
 });
 
-await test('the number of lessons in the menu is the number of lessons of the stage', () => {
-  const counted = (inside: string): number =>
-    inside === 'Workshop' ? 1 : Number(/^(\d+) lessons?$/u.exec(inside)?.[1]);
+await test('the menu counts the steps of each stage: 6a and 6b are one step', () => {
+  const files = new Map(Object.entries(courseNames.guides).map(([id, { file }]) => [id, file]));
+  const branches = new Set(courseNames.branches.map(({ id }) => `guides/${files.get(id) ?? ''}`));
   for (const { name, inside, lessons } of [PREPARATION, ...COURSE_STAGES]) {
     for (const lesson of lessons) assert.ok(site.has(`en/${lesson}`), `${name}: ${lesson}`);
-    assert.equal(counted(inside), lessons.length, name);
+    const steps = new Set(lessons.map((lesson) => (branches.has(lesson) ? 'branch' : lesson)));
+    assert.equal(Number(/^(\d+) (?:lesson|step)s?$/u.exec(inside)?.[1]), steps.size, name);
+  }
+});
+
+await test('the counts of the menu are written with the same digits in every language', () => {
+  const expected = [PREPARATION, ...COURSE_STAGES].map(({ inside }) => inside.split(' ')[0]);
+  for (const locale of LOCALES) {
+    const list = block(pageHtml(`${locale}/glossary.html`), STAGES_LIST, `${locale}: stages list`);
+    const counts = [...list.matchAll(/<\/b><span>([^<]+)<\/span>/gu)].map(
+      ([, count = '']) => count,
+    );
+    assert.deepEqual(
+      counts.map((count) => /^\d+(?=\s)/u.exec(count)?.[0]),
+      expected,
+      locale,
+    );
   }
 });
 

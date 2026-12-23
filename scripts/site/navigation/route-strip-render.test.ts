@@ -5,23 +5,25 @@ import { test } from 'node:test';
 
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { buildRoute, routeState } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
+import { stepsOfPart } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
 import { renderStrip } from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
 
 const steps = buildRoute(courseNames, { '0': 404.3, '1': 281.7, '2': 274.3 });
+const wordsOf = (html: string): (string | undefined)[] =>
+  [...html.matchAll(/<span class="course-route__word">([^<]+)<\/span>/gu)].map(([, word]) => word);
 const at = (id: string | null, done: string[] = []) =>
   renderStrip(steps, routeState(steps, id, new Set(done)), id);
 
-await test('a lesson strip names the groups in words, links every step and marks only the current one', () => {
+await test('a lesson strip names its part in words, links its own steps and marks only the current one', () => {
   const html = at('2');
   assert.match(html, /^<nav class="course-route" aria-label="Маршрут курса"/u);
-  for (const word of ['Подготовка', 'Практика', 'Разработка', 'Проверка и выпуск'])
-    assert.ok(html.includes(`<span class="course-route__word">${word}</span>`), word);
+  assert.deepEqual(wordsOf(html), ['Практика']);
   const links = [...html.matchAll(/<a class="course-route__dot" href="([^"]+)"/gu)].map(
     (m) => m[1],
   );
   assert.deepEqual(
     links,
-    steps.map((step) => step.href),
+    stepsOfPart('analysis').map((step) => step.href),
   );
   assert.equal(html.match(/aria-current="step"/gu)?.length, 1);
   assert.match(
@@ -32,7 +34,7 @@ await test('a lesson strip names the groups in words, links every step and marks
     html,
     /<strong title="Шаг\u00a02\u00a0· Проверяем и согласуем">Шаг\u00a02\u00a0· Проверяем и согласуем<\/strong>/u,
   );
-  assert.match(html, /<span class="course-route__completed">0 из 4 пройдено<\/span>/u);
+  assert.match(html, /<span class="course-route__completed">0 из 6 пройдено<\/span>/u);
   assert.match(
     html,
     /<button class="btn btn--s course-route__toc" type="button" popovertarget="step-toc">/u,
@@ -54,29 +56,50 @@ await test('a lesson strip names the groups in words, links every step and marks
   assert.doesNotMatch(html, /Начните:|Продолжить:/u, 'the strip no longer continues a map route');
 });
 
-await test('a group is complete only when all its required lessons are marked, and all of preparation for the prep group', () => {
-  const completed = (done: string[]): string => {
-    const html = at('2', done);
+await test('the strip counts the passed steps of its own part, and either branch passes step 6', () => {
+  const completed = (id: string, done: string[]): string => {
+    const html = at(id, done);
     return /<span class="course-route__completed">([^<]+)<\/span>/u.exec(html)?.[1] ?? '';
   };
-  assert.equal(completed([]), '0 из 4 пройдено');
-  assert.equal(completed(['0', '0a', 'sdd']), '0 из 4 пройдено');
-  assert.equal(completed(['0', '0a', 'sdd', 'metarepo']), '1 из 4 пройдено');
-  assert.equal(completed(['1', '2', '3', '4-team', '3-star']), '1 из 4 пройдено');
-  assert.equal(
-    completed(['1', '2', '3', '4-team', '3-star', '4-new', '4-legacy']),
-    '1 из 4 пройдено',
-  );
-  assert.equal(completed(['architecture', 'delivery']), '1 из 4 пройдено');
-  assert.equal(completed(['testing', 'release', 'observation']), '1 из 4 пройдено');
-  assert.equal(completed(steps.map((step) => step.id)), '4 из 4 пройдено');
+  assert.equal(completed('2', []), '0 из 6 пройдено');
+  assert.equal(completed('2', ['0', '0a', 'sdd', 'metarepo', 'delivery']), '0 из 6 пройдено');
+  assert.equal(completed('2', ['1', '2', '3', '4-team', '3-star']), '5 из 6 пройдено');
+  for (const branches of [['4-new'], ['4-legacy'], ['4-new', '4-legacy']])
+    assert.equal(
+      completed('2', ['1', '2', '3', '4-team', '3-star', ...branches]),
+      '6 из 6 пройдено',
+      branches.join(', '),
+    );
+  assert.equal(completed('0', ['0', '0a', '1']), '2 из 4 пройдено');
+  assert.equal(completed('delivery', ['architecture', 'testing']), '0 из 1 пройдено');
 });
 
-await test('the intent course counts its four steps and the shared preparation as two groups', () => {
+await test('the preparation and the steps of a stage never stand in one strip', () => {
   const intent = buildRoute(courseNames, {}, 'intent');
-  const done = new Set(intent.filter((step) => step.course === 'intent').map((step) => step.id));
-  const html = renderStrip(intent, routeState(intent, 'i1', done), 'i1');
-  assert.match(html, /<span class="course-route__completed">1 из 2 пройдено<\/span>/u);
+  const stripOf = (view: typeof steps, id: string): string =>
+    renderStrip(view, routeState(view, id, new Set()), id);
+  const hrefsOf = (html: string): (string | undefined)[] =>
+    [...html.matchAll(/<a class="course-route__dot" href="([^"]+)"/gu)].map(([, href]) => href);
+  for (const [view, id, word, files] of [
+    [
+      steps,
+      '0a',
+      'Подготовка',
+      ['p1-zachem.html', 'p2-git.html', 'p3-sdd.html', 'p4-metarepository.html'],
+    ],
+    [
+      intent,
+      'i1',
+      'Практика',
+      ['i1-effect.html', 'i2-bounds.html', 'i3-plan.html', 'i4-accept.html'],
+    ],
+    [steps, 'architecture', 'Разработка', ['a1-architecture.html']],
+    [steps, 'testing', 'Проверка и выпуск', ['t1-testing.html']],
+  ] as const) {
+    const html = stripOf(view, id);
+    assert.deepEqual(hrefsOf(html), files, id);
+    assert.deepEqual(wordsOf(html), [word], id);
+  }
 });
 
 await test('a lesson name is plain text for the strip, not markup', () => {
@@ -93,7 +116,7 @@ await test('only a completed self-check adds a check mark and a spoken descripti
   const saved = new Set(['0a', '2', '3']);
   const strip = at('2', [...saved]);
   const dots = [...strip.matchAll(/<li data-route-id="([^"]+)"[^>]*>(.*?)<\/li>/gu)];
-  assert.equal(dots.length, steps.length);
+  assert.equal(dots.length, stepsOfPart('analysis').length);
   for (const [, id, dot] of dots) {
     assert.ok(id && dot);
     const checked = saved.has(id);
@@ -133,14 +156,15 @@ await test('preparation has unnumbered signs and one current sign in the title r
   assert.doesNotMatch(html, /Подготовка · <\/span>Подготовка|Шаг\s*·/u);
 });
 
-await test('the current sign and both arrows follow the path, including branches and the course map at the end', () => {
+await test('the current sign and both arrows follow the path, including branches, the first stage after the preparation and the stage map at the end', () => {
   for (const [id, previous, next] of [
     ['0', null, 'p2-git.html'],
+    ['metarepo', 'p3-sdd.html', 'intent.html'],
     ['2', 's1-git.html', 's3-openspec.html'],
     ['3-star', 's4-team.html', 'a1-architecture.html'],
     ['4-legacy', 's4-product.html', 'a1-architecture.html'],
     ['delivery', 'a1-architecture.html', 't1-testing.html'],
-    ['observation', 'r1-release.html', 'index.html#course-map'],
+    ['observation', 'r1-release.html', '../index.html#sdlc'],
   ] as const) {
     const html = at(id);
     assert.match(html, new RegExp(`class="course-route__sign"[^>]*>`, 'u'));
@@ -162,7 +186,7 @@ await test('the current sign and both arrows follow the path, including branches
   }
 });
 
-await test('the intent course uses its own steps and neighbours and leads to the analysis preparation after i4', () => {
+await test('the intent course uses its own steps and neighbours and leads to the first analysis step after i4', () => {
   const intent = buildRoute(courseNames, {}, 'intent');
   const html = renderStrip(intent, routeState(intent, 'i1', new Set()), 'i1');
   assert.match(html, /course-route__edge--prev" href="p4-metarepository\.html"/u);
@@ -171,5 +195,5 @@ await test('the intent course uses its own steps and neighbours and leads to the
   assert.doesNotMatch(html, /class="course-route__word" href=/u);
   const last = renderStrip(intent, routeState(intent, 'i4', new Set()), 'i4');
   assert.match(last, /course-route__edge--prev" href="i3-plan\.html"/u);
-  assert.match(last, /course-route__edge--next" href="p1-zachem\.html"/u);
+  assert.match(last, /course-route__edge--next" href="s1-git\.html"/u);
 });

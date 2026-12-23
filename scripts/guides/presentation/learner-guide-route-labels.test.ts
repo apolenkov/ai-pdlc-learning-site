@@ -105,7 +105,7 @@ await test('course pages use seven analysis steps, four intent steps and unnumbe
   }
 });
 
-await test('course catalog uses seven steps and conditional preparation', async () => {
+await test('the page of the analysis numbers its steps and offers the preparation first', async () => {
   const catalog = resolveCourseNames(
     await readPageSource(
       resolve(import.meta.dirname, '../../../docs/pages/sdlc-development/guides/index.html'),
@@ -114,7 +114,7 @@ await test('course catalog uses seven steps and conditional preparation', async 
   const text = visibleText(catalog, true);
   assert.doesNotMatch(text, /шаг(?:а|е|и|у|ов|ах)?\s+(?:8|9[аб]?|10)(?=\s*(?:курса|·))/iu);
   assert.doesNotMatch(text, /(?:10|десять)\s+шагов|из\s+(?:10|десяти)/iu);
-  assert.match(text, /Уже знаете Git и SDD\?\s+Сразу к шагу 1\s«Требования в Git»/u);
+  assert.match(text, /Впервые здесь\?\s+Сначала подготовка:\s4\sурока/u);
 });
 
 const assertRouteLabels = (html: string, page: string): void => {

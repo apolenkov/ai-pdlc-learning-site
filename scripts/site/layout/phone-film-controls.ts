@@ -22,7 +22,7 @@ const replaceIn = async (page: string, pattern: RegExp, next: string): Promise<v
   );
 };
 
-/** A test build has no films. This gives it the controls they bring: the length on every card of the map and the audio list of the home page. */
+/** A test build has no films. This gives it the control they bring: the audio list of the home page. */
 export const addFilmControls = async (
   output: string,
   locales: readonly string[],
@@ -34,11 +34,6 @@ export const addFilmControls = async (
       /<!-- landing-film:[\s\S]*?-->/u,
       `<figure class="hero-media"><video controls width="640" height="360"></video><figcaption>1:10</figcaption></figure>
 <script type="application/json" id="course-film-editions">${JSON.stringify([FILM])}</script><script type="module">${audioList}</script>`,
-    );
-    await replaceIn(
-      resolve(output, locale, 'guides/index.html'),
-      /(?<=<li data-film="[^"]+") hidden(?=>)/gu,
-      ' data-src="film.mp4"',
     );
   }
 };

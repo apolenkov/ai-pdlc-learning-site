@@ -4,74 +4,108 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
+import type { CoursePart } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
+import { stepsOfPart } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
 import { readPageSource } from '../build/page-parts.ts';
+import { COURSE_MAP_PAGES } from './course-map.ts';
 
-const page = await readPageSource('docs/pages/sdlc-development/guides/index.html');
-
-/** The heading of the map row that holds an element with this id. */
-const rowHeading = (id: string): string =>
-  [...page.matchAll(/<h4>[^]*?<\/h4>/gu)]
-    .map(([heading]) => heading)
-    .find((heading) => heading.includes(`id="${id}"`)) ?? '';
-
-await test('the course map is four blocks: the start, the map with progress, the preparation, the acceptance rule', () => {
-  const main = page.slice(page.indexOf('<main'));
-  assert.deepEqual(
-    [...main.matchAll(/<section [^>]*aria-labelledby="([^"]+)"/gu)].map(([, id]) => id),
-    [
-      'course-map-title',
-      'progress-panel-title',
-      'course-introduction-title',
-      'acceptance-rule-title',
+const PAGES: readonly Readonly<{
+  part: CoursePart;
+  start: string;
+  files: readonly string[];
+  sections: readonly string[];
+}>[] = [
+  {
+    part: 'preparation',
+    start: 'p1-zachem.html',
+    files: ['p1-zachem.html', 'p2-git.html', 'p3-sdd.html', 'p4-metarepository.html'],
+    sections: ['course-map', 'course-next'],
+  },
+  {
+    part: 'intent',
+    start: 'i1-effect.html',
+    files: ['i1-effect.html', 'i2-bounds.html', 'i3-plan.html', 'i4-accept.html'],
+    sections: ['course-map', 'progress-panel'],
+  },
+  {
+    part: 'analysis',
+    start: 's1-git.html',
+    files: [
+      's1-git.html',
+      's2-review.html',
+      's3-openspec.html',
+      's4-team.html',
+      's4-product.html',
+      's4a-new.html',
+      's4b-legacy.html',
     ],
-  );
-  assert.equal(page.match(/class="btn btn--primary/gu)?.length, 1, 'one main button');
-  assert.match(
-    page,
-    /<a class="btn btn--primary hero-start" href="p1-zachem\.html" data-continue>/u,
-  );
-  assert.equal(page.match(/id="course-map"/gu)?.length, 1, 'one list of steps');
-  assert.doesNotMatch(page, /Для кого|Перед этим|Продолжение гайда/u);
-});
+    sections: ['course-map', 'progress-panel'],
+  },
+];
 
-await test('every former anchor of the course map is on the page once', () => {
-  const codes = [...courseNames.route, ...courseNames.branches, ...courseNames.extras]
-    .filter(({ id }) => !/^i\d$/u.test(id))
-    .map(({ code }) => `map-${code}`);
-  assert.equal(codes.length, 17);
-  const anchors = [
-    ...codes,
-    ...[
-      'guide-content',
-      'course-map',
-      'course-map-title',
-      'progress-panel',
-      'progress-panel-title',
-    ],
-    ...['how-to-use-map', 'how-to-use-map-title', 'howto-film'],
-    ...['maturity-levels', 'maturity-levels-title'],
-    ...['intent-course', 'intent-course-title', 'course-introduction-title', 'git-process-title'],
-    ...['acceptance-rule', 'acceptance-rule-title'],
-    ...['acceptance-scheme-title', 'acceptance-scheme-desc', 'acceptance-arrow'],
-    ...['why-markdown-git', 'comparison-title', 'git-rationale-title'],
-    ...['specification-bridge-title', 'star-route-title', 'star-route-team-title'],
-    ...['star-route-new-title', 'star-route-legacy-title', 'implementation', 'route-outcome-title'],
-  ];
-  assert.deepEqual(
-    anchors.filter((id) => page.split(` id="${id}"`).length !== 2),
-    [],
-  );
-});
+/** Files of the lessons the links of a text lead to. */
+const lessonLinks = (html: string): string[] =>
+  [...html.matchAll(/<a\b[^>]*\shref="([^"#]+)[^"]*"/gu)]
+    .map(([, href = '']) => href)
+    .filter((href) => Object.values(courseNames.guides).some(({ file }) => file === href));
 
-await test('the anchor of a removed section stands at the step that took its content', () => {
-  for (const [id, file] of [
-    ['why-markdown-git', courseNames.guides['0'].file],
-    ['specification-bridge-title', courseNames.guides['3'].file],
-    ['star-route-title', courseNames.guides['3-star'].file],
-    ['star-route-team-title', courseNames.guides['4-team'].file],
-    ['star-route-new-title', courseNames.guides['4-new'].file],
-    ['star-route-legacy-title', courseNames.guides['4-legacy'].file],
-    ['implementation', courseNames.guides.delivery.file],
-  ] as const)
-    assert.ok(rowHeading(id).includes(`href="${file}"`), `#${id} leads to ${file}`);
-});
+/** The heading of the page and its content, without the menu. */
+const textOf = (html: string): string =>
+  html.slice(html.indexOf('<header class="head"'), html.indexOf('</main>'));
+
+for (const { part, start, files, sections } of PAGES) {
+  const page = await readPageSource(COURSE_MAP_PAGES[part].page);
+  const text = textOf(page);
+
+  await test(`${part}: the page lists only its own steps, each once`, () => {
+    const map = text.slice(text.indexOf('<section class="course-map"'));
+    const list = map.slice(0, map.indexOf('</section>'));
+    assert.deepEqual(lessonLinks(list), files);
+    assert.deepEqual(
+      stepsOfPart(part).map(({ href }) => href),
+      files,
+      'the strip and the page show the same steps',
+    );
+    // Beside the list only the main button and the extra lesson of the preparation lead to lessons.
+    const around = text.replace(list, '');
+    assert.deepEqual(
+      lessonLinks(around),
+      part === 'preparation' ? [start, 'p3-sdd.html'] : [start],
+    );
+  });
+
+  await test(`${part}: the first screen has a name, a result and one main button`, () => {
+    assert.equal(page.match(/<h1\b/gu)?.length, 1);
+    assert.equal(text.match(/class="head__goal"/gu)?.length, 1);
+    assert.equal(page.match(/class="btn btn--primary/gu)?.length, 1, 'one main button');
+    assert.match(
+      page,
+      new RegExp(
+        `<a class="btn btn--primary hero-start" href="${start}" data-continue>Начать`,
+        'u',
+      ),
+    );
+    assert.deepEqual(
+      [...text.matchAll(/<section class="([\w-]+)"/gu)].map(([, name]) => name),
+      sections,
+    );
+    assert.match(page, new RegExp(`<body[^>]* data-course="${part}"`, 'u'));
+  });
+
+  await test(`${part}: the line about the preparation stands on the pages of the stages only`, () => {
+    const lines = text.match(/<p class="head__first">[\s\S]*?<\/p>/gu) ?? [];
+    if (part === 'preparation') assert.deepEqual(lines, []);
+    else {
+      assert.equal(lines.length, 1);
+      assert.match(
+        lines.join(''),
+        /<a href="preparation\.html">Впервые\sздесь\?\sСначала\sподготовка:\s4\sурока\s→<\/a>/u,
+      );
+    }
+  });
+
+  await test(`${part}: no films, no levels and no rule of another page`, () => {
+    assert.doesNotMatch(text, /<video|data-film|lesson-video|map-howto|Карта курса/u);
+    assert.doesNotMatch(text, /maturity-map\.html|acceptance-rule|Для кого|Перед этим/u);
+  });
+}
