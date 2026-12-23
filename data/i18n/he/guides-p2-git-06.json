@@ -38,7 +38,7 @@
   "The name is saved for this folder only.": "השם נשמר רק עבור תיקייה זו.",
   "The current branch name and either a message that there are no changes (working tree clean) or a list of changed files": "שם הענף הנוכחי, וגם הודעה שאין שינויים (working tree clean) או רשימה של קבצים ששונו",
   "Excluded files aren't staged even when you add everything.": "קבצים שהוחרגו אינם מוכנים לקומיט גם כשמוסיפים הכול.",
-  "Fix → Commit → Push": "תיקון ← Commit ← Push",
+  "Fix → Commit → Push": "תיקון ← Commit ‏←‏ Push",
   "The fix stays part of the same Merge Request. A new Commit in the source branch updates the request. After the Push, make sure you review the latest version.": "התיקון נשאר חלק מאותו Merge Request. Commit חדש בענף המקור מעדכן את הבקשה. לאחר Push, ודאו שסקרתם את הגרסה האחרונה.",
   "Fixed intent.md": "התיקון של intent.md",
   "Fixed intent.md → Commit → New entry in limit-rows → Push → Same !1 updated.": "התיקון של intent.md ‏←‏ Commit ← רשומה חדשה ב-limit-rows ‏←‏ Push ← אותה בקשה !1 עודכנה.",
