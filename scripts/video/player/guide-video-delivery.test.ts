@@ -301,8 +301,8 @@ await test('С3 film manifest matches its release assets, subtitles, chapters an
 });
 
 await test('chapters point to page steps explicitly: only a stepped film carries pageStep, and "Просим проверить: запрос на слияние (MR)" opens "Откройте запрос на слияние"', async () => {
-  const { GUIDE_VIDEOS, BLOCK_0A } = await import('./guide-video.ts');
-  for (const spec of [BLOCK_0A, ...GUIDE_VIDEOS]) {
+  const { ALL_GUIDE_VIDEOS, BLOCK_0A } = await import('./guide-video.ts');
+  for (const spec of [BLOCK_0A, ...ALL_GUIDE_VIDEOS]) {
     if (
       spec.extra &&
       !(await stat(resolve(spec.chapters)).then(

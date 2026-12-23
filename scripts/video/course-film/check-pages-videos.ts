@@ -3,6 +3,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 
 import {
+  ALL_GUIDE_VIDEOS,
   GUIDE_VIDEO_DIR,
   GUIDE_VIDEOS,
   localizedTrackPaths,
@@ -15,10 +16,12 @@ import {
   readCaptionPins,
   type CaptionLanguage,
 } from '../captions/caption-delivery.ts';
+import { isOnPages } from '../player/films-off-pages.ts';
 import { LANDING_VIDEO, readLandingVideoManifest } from '../player/landing-video.ts';
 import { defaultCourseVoice } from '../pilot/pilot-video-manifest.ts';
 import {
   filmAsset,
+  filmChaptersId,
   filmPreview,
   filmVideo,
   readCourseFilms,
@@ -271,9 +274,27 @@ const checkLanding = async (locale: CaptionLanguage, atRoot = false) => {
   }
 };
 
-for (const locale of CAPTION_LANGUAGES) await checkLanding(locale);
-await checkLanding('en', true);
-await checkLandingChapterTiming();
-process.stdout.write('Shared landing media and root/EN/RU/HE player tracks verified.\n');
+/** A film off the pages leaves no player and no place for one. */
+const checkFilmsOffPages = async (): Promise<void> => {
+  const places = [
+    ...ALL_GUIDE_VIDEOS.map((spec) => ({ ...spec, mark: `id="${filmChaptersId(spec)}"` })),
+    { ...LANDING_VIDEO, mark: 'class="hero-media"' },
+  ].filter((film) => !isOnPages(film));
+  for (const { page, mark } of places)
+    for (const locale of CAPTION_LANGUAGES) {
+      const path = resolve(outputRoot, locale, page);
+      const html = await readFile(path, 'utf8');
+      assert.ok(!html.includes(mark), `${path} shows a film that is off the pages`);
+    }
+  process.stdout.write(`Films off the pages: ${places.length}, no player left.\n`);
+};
+
+if (isOnPages(LANDING_VIDEO)) {
+  for (const locale of CAPTION_LANGUAGES) await checkLanding(locale);
+  await checkLanding('en', true);
+  await checkLandingChapterTiming();
+  process.stdout.write('Shared landing media and root/EN/RU/HE player tracks verified.\n');
+}
+await checkFilmsOffPages();
 
 await checkCourseFilmPages(outputRoot, films);

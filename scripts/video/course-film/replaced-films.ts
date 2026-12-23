@@ -5,20 +5,29 @@
 import { rm } from 'node:fs/promises';
 import { basename, resolve } from 'node:path';
 
+import { isOnPages } from '../player/films-off-pages.ts';
 import { GUIDE_VIDEOS, readVideoManifest } from '../player/guide-video.ts';
 import { LANDING_VIDEO, readLandingVideoManifest } from '../player/landing-video.ts';
+
+interface Renders {
+  file: string;
+  localized?: { en?: { video?: { file: string } } };
+}
+
+/** Both renders of a film: the original one and the English one, when there is one. */
+const renders = ({ file, localized }: Renders): string[] => {
+  const english = localized?.en?.video?.file;
+  return english === undefined ? [file] : [file, english];
+};
 
 async function replacedFilms(root: string): Promise<string[]> {
   const files = new Set<string>();
   for (const spec of GUIDE_VIDEOS) {
-    const manifest = await readVideoManifest(root, spec);
-    for (const video of [manifest, manifest.localized?.en?.video])
-      if (video) files.add(`media/guides/assets/video/${video.file}`);
-    files.add(`media/guides/assets/video/${basename(spec.poster)}`);
+    const names = [...renders(await readVideoManifest(root, spec)), basename(spec.poster)];
+    for (const name of names) files.add(`media/guides/assets/video/${name}`);
   }
-  const landing = await readLandingVideoManifest(root);
-  for (const video of [landing, landing.localized?.en?.video])
-    if (video) files.add(`${LANDING_VIDEO.outputDir}/${video.file}`);
+  const landing = isOnPages(LANDING_VIDEO) ? renders(await readLandingVideoManifest(root)) : [];
+  for (const name of landing) files.add(`${LANDING_VIDEO.outputDir}/${name}`);
   return [...files];
 }
 

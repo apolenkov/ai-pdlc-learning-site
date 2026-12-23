@@ -9,7 +9,7 @@ import {
   readCaptionPins,
   type Cue,
 } from './caption-delivery.ts';
-import { publishedVideos } from '../player/landing-video.ts';
+import { storedVideos } from '../player/landing-video.ts';
 import { readVideoManifest, sha256, verifyVideoAsset } from '../release/video-manifest.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
@@ -153,7 +153,7 @@ function compareRu(cues: Cue[], timeline: TimedCharacter[]) {
 
 const pins = await readCaptionPins(root);
 const reports = [];
-for (const { manifest } of publishedVideos()) {
+for (const { manifest } of storedVideos()) {
   const folder = resolve(root, dirname(manifest));
   const film = basename(folder);
   if (requested.size && !requested.has(film)) continue;

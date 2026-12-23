@@ -15,7 +15,7 @@ import {
   BLOCK_MAP,
   BLOCK_SDD,
   GUIDE_VIDEO_DIR,
-  GUIDE_VIDEOS,
+  ALL_GUIDE_VIDEOS,
 } from './guide-video.ts';
 import { fixture, playerFixture, placeFilm } from './guide-video-test-support.ts';
 import { readPageSource } from '../../site/build/page-parts.ts';
@@ -247,7 +247,7 @@ await test('П3+: without its manifest the build skips the extra film; with it t
   assert.equal(await readFile(join(out, 'guides/p3-sdd.html'), 'utf8'), page);
   assert.equal(BLOCK_DARK.extra?.id, 'dark');
   assert.deepEqual(
-    GUIDE_VIDEOS.slice(-2),
+    ALL_GUIDE_VIDEOS.slice(-2),
     [BLOCK_DARK, BLOCK_MAP],
     'the extra films go last so video:fetch does not stop before the others',
   );
@@ -320,9 +320,9 @@ await test('block-0a is withdrawn: its manifest has no release URL, says why, an
   assert.equal('url' in manifest, false);
   assert.ok('withdrawn' in manifest && typeof manifest.withdrawn === 'string');
   assert.match(manifest.withdrawn, /^не публикуется/u);
-  assert.equal(GUIDE_VIDEOS.includes(BLOCK_0A), false);
+  assert.equal(ALL_GUIDE_VIDEOS.includes(BLOCK_0A), false);
   assert.equal(
-    GUIDE_VIDEOS.some((spec) => spec.manifest === BLOCK_0A.manifest),
+    ALL_GUIDE_VIDEOS.some((spec) => spec.manifest === BLOCK_0A.manifest),
     false,
   );
   // No page links its player or a chapter of it: the build embeds no player there, the anchor would lead nowhere.

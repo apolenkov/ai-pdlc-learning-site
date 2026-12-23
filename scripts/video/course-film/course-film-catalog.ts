@@ -5,6 +5,7 @@ import { basename, dirname, resolve } from 'node:path';
 import { CAPTION_LANGUAGES, type CaptionLanguage } from '../captions/caption-delivery.ts';
 import { GUIDE_VIDEOS } from '../player/guide-video.ts';
 import type { VideoSpec } from '../player/guide-video-spec.ts';
+import { isOnPages } from '../player/films-off-pages.ts';
 import { LANDING_VIDEO } from '../player/landing-video.ts';
 import { mediaUrl } from '../release/media-release.ts';
 import type { Voice } from '../pilot/pilot-video-manifest.ts';
@@ -126,10 +127,11 @@ export async function readFilm(
   };
 }
 
+/** The course films the site shows; a film off the pages keeps its files and is not read here. */
 export async function readCourseFilms(root: string): Promise<CourseFilm[]> {
   const films = [];
   for (const guide of GUIDE_VIDEOS) films.push(await readFilm(root, guide.manifest, guide));
-  films.push(await readFilm(root, LANDING_VIDEO.manifest));
+  if (isOnPages(LANDING_VIDEO)) films.push(await readFilm(root, LANDING_VIDEO.manifest));
   assert.equal(new Set(films.map((film) => film.name)).size, films.length, 'Duplicate course film');
   return films;
 }

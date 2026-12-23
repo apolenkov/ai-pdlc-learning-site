@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { bundleBrowserScript } from '../../lib/bundle-browser-script.ts';
 import { publishCaptionEdition } from '../captions/caption-delivery.ts';
 import { revealCourseMapFilm } from '../../site/navigation/course-map.ts';
+import { isOnPages } from './films-off-pages.ts';
 import { playerData } from './guide-video-player-data.ts';
 import type { VideoSpec } from './guide-video-spec.ts';
 import {
@@ -310,7 +311,7 @@ const addPlayerToPage = async (
     throw new Error(`${spec.page} has no head/body to add the video player to`);
   await writeFile(page, withVideo, 'utf8');
 };
-export const GUIDE_VIDEOS: readonly VideoSpec[] = [
+export const ALL_GUIDE_VIDEOS: readonly VideoSpec[] = [
   BLOCK_0,
   BLOCK_SDD,
   BLOCK_R1,
@@ -330,6 +331,8 @@ export const GUIDE_VIDEOS: readonly VideoSpec[] = [
   BLOCK_DARK,
   BLOCK_MAP,
 ];
+/** The films the site shows; `films-off-pages.ts` names the ones it does not. */
+export const GUIDE_VIDEOS = ALL_GUIDE_VIDEOS.filter(isOnPages);
 
 /** A course map lives on its course page: the analysis map on guides/index.html, the intent map on guides/intent.html. */
 async function revealFilmRows(outputDir: string, spec: VideoSpec, src: string): Promise<void> {

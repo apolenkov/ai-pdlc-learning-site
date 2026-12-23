@@ -1,4 +1,5 @@
 import '../../i18n/edition/russian.ts';
+import './all-films-on-pages.ts';
 
 import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';

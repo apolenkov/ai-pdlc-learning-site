@@ -1,5 +1,6 @@
+import '../player/all-films-on-pages.ts';
+
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -21,10 +22,12 @@ import { loadCatalog } from '../../i18n/edition/catalogs.ts';
 import { hebrewDictionary } from '../../i18n/hebrew/catalogs.ts';
 import {
   addCourseFilmFixture,
+  checkFilmsTakenOff,
   checkRussianDefaultMismatch,
   localizedLandingFixture,
 } from './course-film-pages-test-support.ts';
 import { filmChaptersId } from './course-film-catalog.ts';
+import { sha256 as digest } from '../release/video-manifest.ts';
 
 const workflowRuns = async (): Promise<string[]> => {
   const flow: unknown = parse(await readFile('.github/workflows/pages.yml', 'utf8'));
@@ -40,8 +43,6 @@ const workflowRuns = async (): Promise<string[]> => {
       : [],
   );
 };
-
-const digest = (bytes: Buffer): string => createHash('sha256').update(bytes).digest('hex');
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   !!value && typeof value === 'object' && !Array.isArray(value);
@@ -402,11 +403,8 @@ await test('Pages verifies localized tracks against manifests in one shared medi
   assert.ok(at('video:fetch') >= 0 && at('video:fetch') < at('build:site'), 'videos come first');
   assert.ok(at('build:site') >= 0 && at('build:site') < lines.indexOf(command));
 
-  const run = () =>
-    spawnSync('sh', ['-c', command], {
-      cwd: root,
-      encoding: 'utf8',
-    });
+  const run = (env = process.env) =>
+    spawnSync('sh', ['-c', command], { cwd: root, encoding: 'utf8', env });
   const complete = run();
   assert.equal(complete.status, 0, complete.stderr);
   const validNewVideo = await readFile(newVideo);
@@ -481,5 +479,5 @@ await test('Pages verifies localized tracks against manifests in one shared medi
   assert.notEqual(run().status, 0, 'landing captions and chapters cannot be swapped');
   await writeFile(landingPage, validLanding);
   assert.equal(run().status, 0);
-  process.stdout.write('Shared guide media and EN/RU/HE tracks verified.\n');
+  checkFilmsTakenOff(run);
 });
