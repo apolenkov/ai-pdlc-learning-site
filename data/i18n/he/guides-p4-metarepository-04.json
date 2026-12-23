@@ -1,10 +1,10 @@
 {
   "— branches, merge requests, and review.": "— ענפים, בקשות מיזוג וסקירה.",
-  "— product boundaries and vocabulary — and": "— גבולות המוצר והמילון — ו",
+  "— product boundaries and vocabulary — and": "— גבולות המוצר והמילון — ו־",
   "— product boundaries and vocabulary.": "— גבולות המוצר והמילון.",
   "are a course convention: document their fields and update rules explicitly. Repositories are linked through pointers, references, and standard Git operations. OpenSpec does not move or copy directories between repositories.": "הם מוסכמה של הקורס: תעדו את השדות ואת כללי העדכון שלהם במפורש. מאגרים מקושרים באמצעות מצביעים, הפניות ופעולות Git רגילות. OpenSpec אינו מעביר או מעתיק תיקיות בין מאגרים.",
   "is a moving pointer. Record a specific commit. Each repository has its own.": "הוא מצביע משתנה. רשמו קומיט ספציפי. לכל מאגר יש משלו.",
-  "means the commit is not available locally; check the task record with the organizer.": "פירושו שהקומיט אינו זמין מקומית; בדקו את רישום המשימה עם המארגן.",
+  "means the commit is not available locally; check the task record with the organizer.": "פירושה שהקומיט אינו זמין מקומית; בדקו את רישום המשימה עם המארגן.",
   "is the metarepository root. The command creates the file": "הוא שורש מאגר־העל. הפקודה יוצרת את הקובץ",
   "— where to go and how to start a task.": "— לאן ללכת ואיך להתחיל משימה.",
   "— a contributor's local environment of directories, tools, and settings. It can contain the metarepository, Store, and code repository checkouts. Merely opening directories side by side does not synchronize them or grant an agent access. OpenSpec provides a workset for this arrangement, described below.": "— סביבה מקומית של תורם: תיקיות, כלים והגדרות. היא יכולה לכלול עותקי עבודה של מאגר־העל, Store ומאגר הקוד. פתיחת תיקיות זו לצד זו אינה מסנכרנת אותן ואינה מעניקה גישה לסוכן. OpenSpec מספק workset לסידור הזה, כמתואר בהמשך.",
@@ -13,7 +13,7 @@
   "— shared context, working rules, and links between artifacts. It answers what is changing, why, and where the result lives, without keeping duplicate requirements or source code.": "— הקשר משותף, כללי עבודה וקישורים בין תוצרים. הוא עונה מה משתנה, למה ואיפה התוצאה נמצאת, בלי לשמור כפילויות של דרישות או קוד מקור.",
   "is the single source of requirements for": "– מקור אחד לדרישות עבור",
   "— a repository separate from the metarepository, holding specifications and changes shared by multiple code repositories. In this course, its name follows the convention": "— מאגר נפרד ממאגר־העל, שמחזיק מפרטים ושינויים משותפים למספר מאגרי קוד. בקורס הזה שמו עוקב אחר המוסכמה",
-  "— the approach, OpenSpec map, and analysis standard. Practice documenting a change in": "— הגישה, מפת OpenSpec ותקן הניתוח. תרגול תיעוד שינוי ב-",
+  "— the approach, OpenSpec map, and analysis standard. Practice documenting a change in": "— הגישה, מפת OpenSpec ותקן הניתוח. תרגלו תיעוד שינוי במדריך",
   "— working order and context boundaries.": "– סדר הפעולה והגבולות של ההקשר.",
   "— roles, repository layout, permissions, and request template.": "– תפקידים, מבנה המאגרים, הרשאות ותבנית הבקשה.",
   "— creating and cleaning up separate worktrees.": "— יצירה וניקוי של worktrees נפרדים.",
@@ -22,5 +22,5 @@
   "— the analyst learning path in AI PDLC Learning; implementation and release are covered in the next stage.": "— מסלול הלמידה של האנליסט ב-AI PDLC Learning; המימוש והשחרור נדונים בשלב הבא.",
   "— change goals, roles, and Intent.": "— מטרות השינוי, תפקידים והכוונה.",
   "← Preparation · SDD and OpenSpec": "→ הכנה · SDD ו-OpenSpec",
-  "→ Code → Clone with SSH and copy the address. In a terminal, clone the Store:": "← Code ← Clone with SSH והעתקו את הכתובת. בטרמינל, שכפלו את ה-Store:"
+  "→ Code → Clone with SSH and copy the address. In a terminal, clone the Store:": "← Code ‏←‏ Clone with SSH והעתיקו את הכתובת. בטרמינל, שכפלו את ה-Store:"
 }
