@@ -30,7 +30,7 @@ export const check: LearnerCheck[] = [
     text: 'After steps 1–7, the history contains four Commit entries.',
     answer: {
       expected:
-        'The command <code>git log --oneline</code> prints four lines, one for each Commit of the lesson.',
+        'Right after step 7 the command <code>git log --oneline</code> prints four lines, one for each Commit of steps 1–7. After the GitLab part there are more lines, and the four Commits of steps 3–6 must be among them.',
       reason: 'Each Commit keeps one reason, so an earlier text can be found again.',
       otherwise:
         'Fewer lines: find the step whose Commit is missing. Edits without a Commit show up in <code>git status --short</code>',
@@ -57,7 +57,7 @@ export const check: LearnerCheck[] = [
         'The request shows Merged, and after Pull <code>intent.md</code> on main says “If there are more than 10,000 rows, the system suggests narrowing the filter”.',
       reason: 'Merge changes main in GitLab only. Your computer gets the change with Pull.',
       otherwise:
-        'The item is missing after Pull: check that the request is merged and that origin points to the project that accepted it.',
+        'The item is missing after Pull: check that the request is merged. If you work through a fork, keep origin as it is and get main from the target project with the command from step 14: <code>git pull --ff-only &quot;TARGET_PROJECT_URL&quot; main</code>',
       section: 'step-14',
     },
   },

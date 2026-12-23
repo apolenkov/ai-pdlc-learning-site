@@ -32,7 +32,7 @@
   "Moving between guides": "Переход между инструкциями",
   "← Back to the learning path": "← К учебному маршруту",
   "Markdown, Git, and GitLab collaboration from scratch →": "Markdown, Git и совместная работа в GitLab с нуля →",
-  "You name the loss and the goal: a decision got lost between chat, email and the document, so people and the model now read one accepted version. Analysis comes after “Intent and plan” and before “Architecture and design”.": "Вы называете потерю и цель: решение терялось между перепиской, письмом и документом, поэтому теперь люди и модель читают одну принятую версию. Анализ идёт после этапа «Намерение и план» и перед этапом «Архитектура и проектирование».",
+  "You name the loss and the goal: a decision got lost between chat, email and the document, so people and the model now read one accepted version. Analysis comes after “Intent and plan” and before “Architecture and design”.": "Вы называете потерю и цель: решение терялось между перепиской, письмом и документом, поэтому теперь люди и модель читают одну принятую версию. Анализ идёт после этапа «Намерение и план» и перед этапом «Архитектура и дизайн».",
   "Without the goal, an Intent and a review look like extra paperwork.": "Без цели замысел и ревью выглядят лишней бумагой.",
   "Take one request of yours and show where its decision got lost. Then find “Requirements analysis” in the cycle diagram.": "Возьмите один свой запрос и покажите, где потерялось решение по нему. Затем найдите на схеме цикла «Анализ требований».",
   "I can say where the request, its meaning, the requirements and the status are stored.": "Могу сказать, где хранятся запрос, его смысл, требования и статус.",

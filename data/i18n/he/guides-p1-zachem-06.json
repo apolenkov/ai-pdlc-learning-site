@@ -43,7 +43,7 @@
   "Intent ⟵ Intent and plan → Requirements analysis → Archit": "כוונה",
   "Metarepository ⟵ SDD and OpenSpec": "מאגר־העל",
   "Start": "התחלה",
-  "You name the loss and the goal: a decision got lost between chat, email and the document, so people and the model now read one accepted version. Analysis comes after “Intent and plan” and before “Architecture and design”.": "אתם מצביעים על מה שאבד ועל המטרה: החלטה אבדה בין הצ׳אט, המייל והמסמך, ולכן אנשים והמודל קוראים עכשיו גרסה אחת שאושרה. הניתוח מגיע אחרי „כוונה ותוכנית” ולפני „ארכיטקטורה ועיצוב”.",
+  "You name the loss and the goal: a decision got lost between chat, email and the document, so people and the model now read one accepted version. Analysis comes after “Intent and plan” and before “Architecture and design”.": "אתם מצביעים על מה שאבד ועל המטרה: החלטה אבדה בין הצ׳אט, המייל והמסמך, ולכן אנשים והמודל קוראים עכשיו גרסה אחת שאושרה. הניתוח מגיע אחרי „כוונה ותוכנית” ולפני „ארכיטקטורה ותכנון”.",
   "Without the goal, an Intent and a review look like extra paperwork.": "בלי המטרה, מסמך כוונה וסקירה נראים כניירת מיותרת.",
   "Take one request of yours and show where its decision got lost. Then find “Requirements analysis” in the cycle diagram.": "קחו בקשה אחת שלכם והראו היכן אבדה ההחלטה. אחר כך מצאו בתרשים המחזור את „ניתוח דרישות”.",
   "I can say where the request, its meaning, the requirements and the status are stored.": "אני יכול לומר היכן שמורים הבקשה, המשמעות שלה, הדרישות והסטטוס.",

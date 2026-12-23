@@ -37,7 +37,8 @@
   "The old item is still there: switch to main and repeat the Merge. If Git refuses, keep your work and compare your steps with the lesson.": "Остался старый пункт: переключитесь на main и повторите слияние. Если Git отказывает, сохраните работу и сверьте свои шаги с уроком.",
   "After steps 1–7, the history contains four Commit entries.": "После шагов 1–7 в истории четыре Commit.",
   "The command": "Команда",
-  "prints four lines, one for each Commit of the lesson.": "печатает четыре строки, по одной на каждый Commit урока.",
+  "Right after step 7 the command": "Сразу после шага 7 команда",
+  "prints four lines, one for each Commit of steps 1–7. After the GitLab part there are more lines, and the four Commits of steps 3–6 must be among them.": "печатает четыре строки, по одной на каждый Commit шагов 1–7. После части в GitLab строк больше, и среди них должны быть четыре Commit из шагов 3–6.",
   "Each Commit keeps one reason, so an earlier text can be found again.": "В каждом Commit одна причина, поэтому прежний текст можно найти.",
   "Fewer lines: find the step whose Commit is missing. Edits without a Commit show up in": "Строк меньше: найдите шаг, где пропущен Commit. Правки без Commit показывает",
   "draft.txt and .env stay on your computer and are not in Git.": "черновик.txt и .env остаются на вашем компьютере и не попадают в Git.",
@@ -48,5 +49,5 @@
   "The request shows Merged, and after Pull": "Запрос показывает Merged, а после Pull файл",
   "on main says “If there are more than 10,000 rows, the system suggests narrowing the filter”.": "в main содержит «Если строк больше 10 000, система предлагает сузить фильтр».",
   "Merge changes main in GitLab only. Your computer gets the change with Pull.": "Слияние меняет main только в GitLab. На компьютер изменение приходит с Pull.",
-  "The item is missing after Pull: check that the request is merged and that origin points to the project that accepted it.": "После Pull пункта нет: проверьте, что запрос слит, а origin указывает на проект, который его принял."
+  "The item is missing after Pull: check that the request is merged. If you work through a fork, keep origin as it is and get main from the target project with the command from step 14:": "После Pull пункта нет: проверьте, что запрос слит. Если вы работаете через форк, origin не меняйте: получите main из целевого проекта командой из шага 14:"
 }

@@ -93,6 +93,6 @@
   "Open the lifecycle description in step 2 and name who checks the form and who checks the meaning.": "פתחו את תיאור מחזור החיים בשלב 2 וציינו מי בודק את המבנה ומי את המשמעות.",
   "Where knowledge is stored, who reviews it and how the process grows. For example, comments and one approval come in course step 2, a change in OpenSpec in course step 3.": "היכן נשמר הידע, מי סוקר אותו ואיך התהליך גדל. למשל, הערות ואישור אחד מופיעים בשלב 2 בקורס, ושינוי ב-OpenSpec בשלב 3 בקורס.",
   "Knowing the step, you return to a rule when you need it.": "כשיודעים את השלב, חוזרים אל הכלל כשצריך אותו.",
-  "Find the rule in the table “What the standard defines and where it appears in the course”, column “Where in the course”.": "מצאו את הכלל בטבלה „מה התקן מגדיר והיכן זה מופיע בקורס”, בעמודה „היכן בקורס”.",
+  "Find the rule in the table “What the standard defines and where it appears in the course”, column “Where in the course”.": "מצאו את הכלל בטבלה „מה מגדיר התקן ואיפה זה מופיע בקורס”, בעמודה „איפה בקורס”.",
   "Use testable behavior and the standard to discuss a small enhancement before any code is written. In course step 3, your result from course step 2 is moved into an OpenSpec set; in course step 5, the accepted set is used in the product context. Next: the “Metarepository” preparation.": "השתמשו בהתנהגות שאפשר לבדוק ובתקן כדי לדון בשיפור קטן לפני שנכתב קוד. בשלב 3 בקורס התוצאה שלכם משלב 2 עוברת למערך OpenSpec; בשלב 5 בקורס המערך שהתקבל משמש בהקשר המוצר. בהמשך: ההכנה „מאגר־העל”."
 }

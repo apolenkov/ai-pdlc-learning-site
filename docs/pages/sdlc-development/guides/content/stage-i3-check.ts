@@ -6,7 +6,7 @@ export const check: LearnerCheck[] = [
     text: 'Each line of the plan is a standalone change with an outcome, a role, a dependency and a done criterion.',
     answer: {
       expected:
-        'In the calculator plan these are change-1, input error, change-2, form reset, and change-3, term in years. Each says what a person gets, who does it, what it depends on and when it is done.',
+        'In the calculator plan these are change-1 — input error; change-2 — form reset; and change-3 — term in years. Each says what a person gets, who does it, what it depends on and when it is done.',
       reason: 'A standalone change can go to analysis and be accepted on its own.',
       otherwise:
         'A line that cannot be accepted alone is merged or split. A line such as “write the code” is a task, not a product change.',
@@ -17,7 +17,7 @@ export const check: LearnerCheck[] = [
     id: 'no-calendar-promises',
     text: 'The plan has no calendar commitments.',
     answer: {
-      expected: 'No dates or terms: only the changes and, where needed, their order.',
+      expected: 'No dates or deadlines: only the changes and, where needed, their order.',
       reason: 'A date in the plan reads as a promise that nobody has estimated.',
       otherwise:
         'Remove the date from the line and pass the deadline question to the product owner.',
