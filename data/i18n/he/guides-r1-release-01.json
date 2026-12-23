@@ -5,13 +5,13 @@
   "# Release: limit-credit-amount Learning example: events are fictional. The learning example has no real release environment; the learning environment is a local service run after npm run dev. Example subject: the limit-credit-amount release passed the post-release check without deviations. Example question: which fields prove the release passed, and that the way back was tested before release? Decision basis: the accepted requirement, not a model answer or code. Version: 1.4.0 as SemVer (MAJOR.MINOR.PATCH). Commit: 7c2e9a4b1d3f5e6a8c0b2d4f6a8c0e1b3d5f7a9c. Environment: learning — local service run after npm run dev. Before release: [verification.md](verification.md) — amount boundaries, invalid input, and clearing results passed at this commit. After release: in the learning environment 10 000 and 100 000 000 ₽ are calculated, 9 999 and 100 000 001 ₽ give an error and “—”, clearing results works; no deviations. Record draft: AI from the product owner’s facts and the template. …": "# Release: limit-credit-amount\n\nדוגמה לימודית: האירועים בדיוניים. לדוגמה הלימודית אין סביבת שחרור אמיתית; הסביבה הלימודית — הרצה מקומית של השירות לאחר npm run dev.\nנושא הדוגמה: שחרור limit-credit-amount, הבדיקה לאחר השחרור עברה ללא חריגות.\nשאלת הדוגמה: אילו שדות מוכיחים שהשחרור עבר, ושהדרך חזרה נבדקה לפני השחרור?\nבסיס ההחלטה: הדרישה שהתקבלה, ולא תשובת מודל או הקוד.\nגרסה: 1.4.0 לפי SemVer (MAJOR.MINOR.PATCH).\nקומיט: 7c2e9a4b1d3f5e6a8c0b2d4f6a8c0e1b3d5f7a9c.\nסביבה: לימודית — הרצה מקומית של השירות לאחר npm run dev.\nלפני השחרור: [verification.md](verification.md) — גבולות הסכום, קלט שגוי וניקוי התוצאות עברו בקומיט הזה.\nאחרי השחרור: בסביבה הלימודית 10,000 ו־100,000,000 ₽ מחושבים, 9,999 ו־100,000,001 ₽ נותנים שגיאה ו־״—״, ניקוי התוצאות עובד; אין חריגות.\nטיוטת הרשומה: מודל בינה מלאכותית לפי העובדות של בעל המוצר והתבנית.\n…",
   "). Open your": "). פתחו את",
   "10 000 ₽": "10,000 ₽",
-  "100 000 000 ₽": "ו־100,000,000 ₽",
+  "100 000 000 ₽": "100,000,000 ₽",
   "; the command checks form, not whether the release decision is right.": "; הפקודה בודקת את הצורה, ולא את נכונות ההחלטה על השחרור.",
   "; the model is optional, only for a draft record.": "; המודל אופציונלי, רק לטיוטת רשומה.",
   "Node.js and OpenSpec CLI": "Node.js ו‑OpenSpec CLI",
   "Semantic Versioning: specification 2.0.0": "Semantic Versioning: מפרט 2.0.0",
   "“Release decision” — a short lesson after the checks: a release record for limit-credit-amount in release.md, version and full SHA, learning environment, checks before and after release, return condition, a tested way back, and decision.": "״החלטת שחרור״ — שיעור קצר לאחר הבדיקות: רשומת שחרור ל‑limit-credit-amount בקובץ release.md, גרסה ו־SHA מלא, סביבה לימודית, בדיקות לפני ואחרי השחרור, תנאי החזרה, דרך נבדקת לחזרה והחלטה.",
   "· Show 3 terms": "· הצג 3 מילים",
-  "In": "בקובץ",
+  "In": "ב‑",
   "The product owner is ready to decide on release and return; the analyst and developer have prepared the facts.": "בעל המוצר מוכן להחליט על שחרור והחזרה; האנליסט והמפתח הכינו את העובדות."
 }
