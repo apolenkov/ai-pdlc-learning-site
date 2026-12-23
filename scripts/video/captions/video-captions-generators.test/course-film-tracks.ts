@@ -8,7 +8,7 @@ import {
   readCourseFilms,
   readFilm,
 } from '../../course-film/course-film-catalog.ts';
-import { BLOCK_MAP } from '../../player/guide-video.ts';
+import { BLOCK_MAP, INTENT_OVERVIEW } from '../../player/guide-video.ts';
 import { LANDING_VIDEO } from '../../player/landing-video.ts';
 import { verifyVideoAsset, type LocalizedCaptionAsset } from '../../release/video-manifest.ts';
 import { cuesOf } from './cue-durations.ts';
@@ -16,9 +16,10 @@ import { cuesOf } from './cue-durations.ts';
 export async function readCourseFilmTrackPins(): Promise<Map<string, LocalizedCaptionAsset>> {
   const root = process.cwd();
   const pins = new Map<string, LocalizedCaptionAsset>();
-  // Both can be off the pages; their tracks stay in the repository.
+  // They can be off the pages; their tracks stay in the repository.
   const stored = [
     await readFilm(root, BLOCK_MAP.manifest, BLOCK_MAP),
+    await readFilm(root, INTENT_OVERVIEW.manifest, INTENT_OVERVIEW),
     await readFilm(root, LANDING_VIDEO.manifest),
   ];
   for (const film of [...(await readCourseFilms(root)), ...stored]) {
