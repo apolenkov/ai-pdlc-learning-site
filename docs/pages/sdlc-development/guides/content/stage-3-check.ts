@@ -31,7 +31,7 @@ export const check: LearnerCheck[] = [
     text: 'The old specification is deleted only after the traceability table is checked.',
     answer: {
       expected:
-        'Each of the eight step 2 scenarios has a row in the table, and only then is the old file gone (the training sample has no such file). The table is <code>docs/course/requirements-traceability.md</code>',
+        'Each of the eight step 2 scenarios has a row in the table, and only then is the old file gone (the training sample has no such file). README.md links to <code>openspec/changes/add-reset-and-years-term</code>, not to the old file. The table is <code>docs/course/requirements-traceability.md</code>',
       reason:
         'After the deletion the change is the only source: a scenario missing from the table is easy to lose.',
       otherwise:
@@ -60,7 +60,7 @@ export const check: LearnerCheck[] = [
         'The request is marked Merged, its target is your step 2 branch (stage-3-base in the training sample), and the approval is on the latest version.',
       reason: 'Only people can confirm that this is what was asked for and that nothing is lost.',
       otherwise:
-        'With no reviewers, leave the request open: acceptance is pending. With a wrong target, fix it before the review.',
+        'With no reviewers, leave the request open: acceptance is pending. With a wrong target, fix it before the review. If it is already merged into the wrong branch, stop and ask the organizer; do not force-push.',
       section: 'step-08',
     },
   },

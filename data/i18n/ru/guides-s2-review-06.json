@@ -41,7 +41,7 @@
   "← Back to the learning path": "← К учебному маршруту",
   "Next guide →": "Следующий гайд →",
   "The errors found by the five questions are fixed.": "Ошибки, найденные по пяти вопросам, исправлены.",
-  "In the practice draft: no confirmation before reset, a scenario for reset after an error, a rate of 16%, a reset without calculation, and the 1.5 months error at the term field.": "В учебном черновике: нет подтверждения перед сбросом, есть сценарий сброса после ошибки, ставка 16%, сброс без расчёта, а ошибка срока 1,5 месяца стоит у поля срока.",
+  "After you fix the practice draft: no confirmation before reset, a scenario for reset after an error, a rate of 16%, a reset without calculation, and the 1.5 months error at the term field.": "После правок учебного черновика: нет подтверждения перед сбросом, есть сценарий сброса после ошибки, ставка 16%, сброс без расчёта, а ошибка срока 1,5 месяца стоит у поля срока.",
   "A model draft reads smoothly and can still add, lose or change things. Each question catches one kind of error.": "Черновик модели читается гладко, но может добавить, потерять или изменить. Каждый вопрос ловит свой вид ошибки.",
   "Compare with the table of five errors in “If it didn’t work”. A draft from your own model may have other errors.": "Сверьтесь с таблицей пяти ошибок в блоке «Если не получилось». В черновике вашей модели ошибки могут быть другими.",
   "Eight scenarios. The new ones: reset after a calculation, after an error and repeated. Each ends with 3,000,000 ₽, 16%, 240 months, no errors and “—”.": "Восемь сценариев. Новые: сброс после расчёта, после ошибки и повторный. Каждый заканчивается значениями 3 000 000 ₽, 16%, 240 месяцев, без ошибок и с «—».",
@@ -59,7 +59,7 @@
   "The approval is newer than the last commit, and the comment threads of the analyst and the tech lead are resolved.": "Одобрение новее последнего коммита, нити аналитика и техлида закрыты.",
   "An approval covers only the text the person has read.": "Одобрение относится только к тому тексту, который человек прочитал.",
   "Click Re-request review and ask the product owner to approve again. Without a reviewer, leave the request open: acceptance is pending.": "Нажмите Re-request review и попросите владельца продукта одобрить ещё раз. Без проверяющего оставьте запрос открытым: приёмка ожидается.",
-  "The request is marked Merged, the step 2 branch is still on the server, and the target is your step 1 branch:": "Запрос помечен Merged, ветка шага 2 осталась на сервере, а цель запроса — ваша ветка шага 1:",
+  "The request is marked Merged, your Jira task holds one link to it, the step 2 branch is still on the server, and the target is your step 1 branch:": "Запрос помечен Merged, в задаче Jira — одна ссылка на него, ветка шага 2 осталась на сервере, а цель запроса — ваша ветка шага 1:",
   "The shared main stays untouched, and step 3 starts from the step 2 branch.": "Общая main остаётся нетронутой, а шаг 3 начинается с ветки шага 2.",
   "With a wrong target, stop and ask the organizer; do not force-push. A deleted branch comes back with this command:": "Если цель не та, остановитесь и спросите организатора; force push не делайте. Удалённую ветку возвращает команда:",
   "The request was merged into the personal course step 1 branch after approval.": "Запрос принят в личную ветку шага 1 курса после одобрения."

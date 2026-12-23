@@ -6,7 +6,7 @@ export const check: LearnerCheck[] = [
     text: 'A substantive Intent is drafted from the source.',
     answer: {
       expected:
-        'Every expectation traces to a line of the request or of the answers in <code>intents/clear-calculation-result.md</code>',
+        'Each expectation in <code>intents/clear-calculation-result.md</code> has a source line in the request or the answers: <code>request-and-answers.md</code>',
       reason:
         'A requirement without a source is your guess, and it gets built as if it had been asked for.',
       otherwise:

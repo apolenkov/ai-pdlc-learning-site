@@ -3,7 +3,7 @@
   "This browser does not allow the course to save anything, so progress and reading time are lost when you leave this page. Allow site data in the browser settings, reload the page and mark the checks again.": "הדפדפן אינו מאפשר לקורס לשמור נתונים, ולכן ההתקדמות וזמן הקריאה יאבדו כשתעזבו את הדף. אפשרו את נתוני האתר בהגדרות הדפדפן, רעננו את הדף וסמנו שוב את הבדיקות.",
   "Browser storage has no free space for this site, so the last changes were not saved and are lost when you leave this page. Free some space in the browser, reload the page and mark the checks again.": "אין באחסון הדפדפן מקום פנוי לאתר הזה, ולכן השינויים האחרונים לא נשמרו ויאבדו כשתעזבו את הדף. פנו מקום בדפדפן, רעננו את הדף וסמנו שוב את הבדיקות.",
   "Your progress was saved by a newer version of the course, and this page cannot change it. Reload the page to continue with that version.": "ההתקדמות נשמרה בגרסה חדשה יותר של הקורס, והדף הזה אינו יכול לשנות אותה. רעננו את הדף כדי להמשיך בגרסה הזאת.",
-  "Worked answer": "תשובה מוסברת",
+  "Worked answer": "תשובה מפורטת",
   "Expected:": "מה אמור לצאת:",
   "Reason:": "הסיבה:",
   "If it differs:": "אם יצא אחרת:"
