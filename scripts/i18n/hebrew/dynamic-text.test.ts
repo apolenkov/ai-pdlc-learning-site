@@ -44,6 +44,7 @@ await test('labels put together in the browser have a Hebrew text', () => {
     'Step 3 · Change plan, self-check': 'שלב 3 · תוכנית שינויים, בדיקה עצמית',
     '2 of 6 steps passed': 'הושלמו 2 מתוך 6 שלבים',
     'Maturity level: Change plan': 'רמת בשלות: Change plan',
+    'Maturity level: ניתוח דרישות': 'רמת בשלות: ניתוח דרישות',
     'Added 12 progress items; 2 unknown items skipped':
       'נוספו 12 פריטי התקדמות; דולגו 2 פריטים לא מוכרים',
     'Added 1 progress item; 1 unknown item skipped': 'נוסף פריט התקדמות אחד; דולג פריט אחד לא מוכר',

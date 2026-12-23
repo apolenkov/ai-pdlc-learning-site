@@ -35,6 +35,10 @@ const skippedItems = (count: string): string =>
 const importResult = ([added = '', skipped = '']: readonly string[]): string =>
   skipped === '' ? addedItems(added) : `${addedItems(added)}; ${skippedItems(skipped)}`;
 
+/** A stage name the page has already put into Hebrew, such as the one read from the menu, stays. */
+const named = (phrase: string, lookup: Lookup): string | undefined =>
+  lookup(phrase) ?? (/[\u0590-\u05ff]/u.test(phrase) ? phrase : undefined);
+
 /** In order: a label takes the first pattern that fits it. */
 const PATTERNS: readonly Pattern[] = [
   {
@@ -73,7 +77,7 @@ const PATTERNS: readonly Pattern[] = [
   {
     source: /^Maturity level: (.+)$/u,
     hebrew: ([stage = ''], lookup) => {
-      const translated = lookup(stage);
+      const translated = named(stage, lookup);
       return translated === undefined ? undefined : `רמת בשלות: ${translated}`;
     },
   },
