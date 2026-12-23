@@ -56,13 +56,16 @@
   "scenarios": "תרחישים",
   "↔ logs ↔ code": "↔ לוגים ↔ קוד",
   "For analysts, product owners, tech leads and architects: how to keep requirements in Git and OpenSpec and review changes.": "לאנליסטים, לבעלי מוצר, למובילים טכניים ולארכיטקטים: איך לנהל דרישות ב-Git וב-OpenSpec ולבדוק שינויים.",
-  "Start with the “Markdown, Git and GitLab from scratch” preparation if these tools are new to you, or go straight to the “Intent and plan” course.": "התחילו מההכנה \"Markdown, Git ו-GitLab\" למתחילים אם אלה כלים חדשים לכם, או ישר מהקורס \"כוונה ותוכנית\".",
+  "Start with the preparation": "התחילו מההכנה",
+  "“Markdown, Git and GitLab from scratch”": "\"Markdown, Git ו-GitLab למתחילים\"",
+  ". If you know these tools, go straight to the course": ". אם אתם מכירים את הכלים — עברו ישר לקורס",
+  "“Intent and plan”": "\"כוונה ותוכנית\"",
   "The outcome is agreed requirements you can hand over to a developer.": "בסופו של דבר תקבלו דרישות מוסכמות שאפשר להעביר למפתחים.",
-  "For analysts, product owners, tech leads and architects: how to keep requirements in Git and OpenSpec and review changes. Start with the “Markdown, Git and GitLab from scratch” preparation if these tools are new to you, or go straight to the “Intent and plan” course. The outcome is agreed requirements you can hand over to a developer.": "לאנליסטים, לבעלי מוצר, למובילים טכניים ולארכיטקטים: איך לנהל דרישות ב-Git וב-OpenSpec ולבדוק שינויים. התחילו מההכנה \"Markdown, Git ו-GitLab\" למתחילים אם אלה כלים חדשים לכם, או ישר מהקורס \"כוונה ותוכנית\". בסופו של דבר תקבלו דרישות מוסכמות שאפשר להעביר למפתחים.",
+  "For analysts, product owners, tech leads and architects: how to keep requirements in Git and OpenSpec and review changes. Start with the preparation “Markdown, Git and GitLab from scratch”. If you know these tools, go straight to the course “Intent and plan”. The outcome is agreed requirements you can hand over to a developer.": "לאנליסטים, לבעלי מוצר, למובילים טכניים ולארכיטקטים: איך לנהל דרישות ב-Git וב-OpenSpec ולבדוק שינויים. התחילו מההכנה \"Markdown, Git ו-GitLab למתחילים\". אם אתם מכירים את הכלים — עברו ישר לקורס \"כוונה ותוכנית\". בסופו של דבר תקבלו דרישות מוסכמות שאפשר להעביר למפתחים.",
   "Intent": "Intent",
   "Spec": "Spec",
   "Instructions": "הוראות",
   "Windows, Linux, and macOS": "Windows, Linux ו-macOS",
   "For analysts, product owners, tech leads and architects: how to keep requirements in Git and OpenSpec and review changes. The outcome is agreed requirements you can hand over to a developer.": "לאנליסטים, לבעלי מוצר, למובילים טכניים ולארכיטקטים: איך לנהל דרישות ב-Git וב-OpenSpec ולבדוק שינויים. בסופו של דבר תקבלו דרישות מוסכמות שאפשר להעביר למפתחים.",
-  "For analysts, product owners, tech leads and architects: how to keep requirements in Git and OpenSpec and review changes. The outcome is agreed requirements you can hand over to a developer. Start with the “Markdown, Git and GitLab from scratch” preparation if these tools are new to you, or go straight to the “Intent and plan” course.": "לאנליסטים, לבעלי מוצר, למובילים טכניים ולארכיטקטים: איך לנהל דרישות ב-Git וב-OpenSpec ולבדוק שינויים. בסופו של דבר תקבלו דרישות מוסכמות שאפשר להעביר למפתחים. התחילו מההכנה \"Markdown, Git ו-GitLab\" למתחילים אם אלה כלים חדשים לכם, או ישר מהקורס \"כוונה ותוכנית\"."
+  "For analysts, product owners, tech leads and architects: how to keep requirements in Git and OpenSpec and review changes. The outcome is agreed requirements you can hand over to a developer. Start with the preparation “Markdown, Git and GitLab from scratch”. If you know these tools, go straight to the course “Intent and plan”.": "לאנליסטים, לבעלי מוצר, למובילים טכניים ולארכיטקטים: איך לנהל דרישות ב-Git וב-OpenSpec ולבדוק שינויים. בסופו של דבר תקבלו דרישות מוסכמות שאפשר להעביר למפתחים. התחילו מההכנה \"Markdown, Git ו-GitLab למתחילים\". אם אתם מכירים את הכלים — עברו ישר לקורס \"כוונה ותוכנית\"."
 }
