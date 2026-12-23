@@ -15,7 +15,6 @@
   "The linter has checked the structure: all sections, measurement fields, and change-N identifiers are in place.": "Структура проверена линтером: все разделы, поля измерения и идентификаторы change-N на месте.",
   "The meaning has been checked: the problem contains no solution, the boundaries and effect can be verified, and the effect has a number or a way to measure it.": "Смысл проверен: проблема без решения, границы и эффект проверяемы, у эффекта есть число или способ измерения.",
   "The tech lead's and the analyst's comments are resolved.": "Комментарии техлида и аналитика закрыты.",
-  "There is one approval, from the product owner, and the status is “accepted”.": "Одобрение одно — владельца продукта; состояние — «принят».",
   "The handoff is recorded: who accepted it, where the decision is, and which revision the approval applies to.": "Передача записана: кто принял, где решение, к какой ревизии относится одобрение.",
   "Browser": "Браузер",
   "Git": "Git",

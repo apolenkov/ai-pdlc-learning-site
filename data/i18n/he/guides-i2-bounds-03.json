@@ -2,5 +2,20 @@
   "Question: can a book that has a waiting list be renewed? Addressee: head of the lending desk at the city library Source: a reader’s letter (fictional) Deadline: before day 20 of this month": "שאלה: האם אפשר להאריך ספר שיש עליו תור?\nנמען: מנהלת מחלקת ההשאלה בספרייה העירונית\nמקור: מכתב של קורא (בדיוני)\nמועד: עד ה-20 בחודש הנוכחי",
   "Open question (a fictional example from another product)": "שאלה פתוחה (דוגמה בדיונית ממוצר אחר)",
   "The linter checks the structure; a reviewer checks the meaning. Definitions, the check command and reading its output are in": "הלינטר בודק את המבנה והסוקר בודק את המשמעות. ההגדרות, פקודת הבדיקה וניתוח הפלט מפורטים כאן:",
-  "Start with step 2": "להתחיל בשלב 2"
+  "Start with step 2": "להתחיל בשלב 2",
+  "Website customers, support and the loan calculator screen. Support is there because its work changes too.": "לקוחות האתר, התמיכה ומסך מחשבון ההלוואה. התמיכה מופיעה כי גם העבודה שלה משתנה.",
+  "A forgotten participant appears after release with a new request.": "משתתף שנשכח מופיע אחרי ההשקה עם בקשה חדשה.",
+  "Go through the request and the answers: who sees the screen and who answers questions about it.": "עברו על הבקשה והתשובות: מי רואה את המסך ומי עונה על שאלות לגביו.",
+  "“Boundaries” says that the formula, the fees, other bank products and adjacent systems stay as they are.": "ב„גבולות” כתוב שהנוסחה, העמלות, מוצרים אחרים של הבנק ומערכות סמוכות נשארים כפי שהם.",
+  "What is not named as excluded is easy to take as included.": "מה שלא צוין כמוחרג, קל לחשוב שהוא כלול.",
+  "Add the exclusion. If you are not sure, ask the product owner and record the question under “Open Questions”.": "הוסיפו את ההחרגה. אם אינכם בטוחים, שאלו את בעל המוצר ורשמו את השאלה תחת „שאלות פתוחות”.",
+  "For example: we calculate in the browser and send no data anywhere, with the source, the request and the answers.": "למשל: מחשבים בדפדפן ולא שולחים נתונים לשום מקום, והמקור הוא הבקשה והתשובות.",
+  "A constraint known in advance does not turn into rework later.": "אילוץ שידוע מראש לא הופך אחר כך לעבודה חוזרת.",
+  "Add where the constraint comes from. Without a source it is a question.": "הוסיפו מאין הגיע האילוץ. בלי מקור זו שאלה.",
+  "Each line names who answers, where the question came from and by when, for example: support, the request, the end of the week.": "בכל שורה מצוין מי עונה, מאין עלתה השאלה ועד מתי, למשל: התמיכה, הבקשה, סוף השבוע.",
+  "Nobody closes a question that has no addressee.": "שאלה בלי נמען אף אחד לא סוגר.",
+  "Add the missing part. With no answer yet, keep it a question and note what blocks it.": "הוסיפו את החלק החסר. כל עוד אין תשובה, השאירו את זה כשאלה וציינו מה חוסם אותה.",
+  "The linter sees that the sections and fields are there. A person reads whether the problem has no solution and the boundaries can be checked.": "הלינטר רואה שהסעיפים והשדות קיימים. אדם קורא אם אין בבעיה פתרון ואם אפשר לבדוק את הגבולות.",
+  "A complete but weak document passes the linter too.": "גם מסמך שלם אך חלש עובר את הלינטר.",
+  "Read your problem aloud: if it sounds like an order for a button, the structure check will not catch it.": "קראו את הבעיה בקול: אם היא נשמעת כמו הזמנה של כפתור, בדיקת המבנה לא תתפוס את זה."
 }

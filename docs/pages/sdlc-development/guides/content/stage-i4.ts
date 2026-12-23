@@ -2,31 +2,14 @@ import courseNames from '../../course-names.json' with { type: 'json' };
 import type { LearnerGuide } from '../../../../../scripts/learner-guide-types.ts';
 import { intentFigure } from './intent-figure.ts';
 import { steps as acceptanceSteps } from './stage-i4-acceptance.ts';
+import { check } from './stage-i4-check.ts';
 
 export const stage: LearnerGuide = {
   title: courseNames.guides['i4'].title,
   summary: 'Input: intent.md with the sections filled in.',
   output:
     "The intent record is accepted. The linter has checked the structure and the reviewer has checked the meaning. The tech lead's and the analyst's comments are resolved, the owner's single approval is recorded, and the handoff to the analyst includes the document revision.",
-  check: [
-    {
-      id: 'linter-structure',
-      text: 'The linter has checked the structure: all sections, measurement fields, and change-N identifiers are in place.',
-    },
-    {
-      id: 'meaning-checked',
-      text: 'The meaning has been checked: the problem contains no solution, the boundaries and effect can be verified, and the effect has a number or a way to measure it.',
-    },
-    { id: 'comments-resolved', text: "The tech lead's and the analyst's comments are resolved." },
-    {
-      id: 'single-approval',
-      text: 'There is one approval, from the product owner, and the status is “accepted”.',
-    },
-    {
-      id: 'handoff-recorded',
-      text: 'The handoff is recorded: who accepted it, where the decision is, and which revision the approval applies to.',
-    },
-  ],
+  check,
   tools: ['Browser', 'Git', 'GitLab', 'VS Code', 'Node.js 26 LTS'],
   roles: [
     'The tech lead and the analyst review with comments. The product owner approves, and there is only one approval.',
