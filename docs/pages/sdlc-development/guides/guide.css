@@ -155,6 +155,11 @@ kbd {
   overflow-wrap: anywhere;
 }
 
+/* A name with a long part (renderer/name-breaks.ts) is smaller on a phone, so its extension stays with it. */
+code.code--long {
+  font-size: min(var(--course-text-small), max(0.75rem, 3.3vw));
+}
+
 pre {
   margin: 0;
   padding: var(--course-space-3) var(--course-space-4);

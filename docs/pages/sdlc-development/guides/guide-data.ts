@@ -4,6 +4,7 @@ import { enhanceFigures } from './renderer/figures.ts';
 import { mountModeSwitches } from './renderer/mode-switch.ts';
 import { mountScreenshotDialog } from './renderer/screenshot-dialog.ts';
 import { mountCopyButtons } from './renderer/copy-buttons.ts';
+import { breakNames } from './renderer/name-breaks.ts';
 import { mountLinkedFolds } from './guide-hash.ts';
 import { mountTocCurrent } from './renderer/toc-current.ts';
 import { mountPlace } from '../route-strip/place.ts';
@@ -33,6 +34,7 @@ const mountMarksNote = (): void => {
   const main = document.getElementById('guide-content');
   if (!stage || stage === 'metarepo' || !main) return;
   enhanceFigures(main);
+  breakNames(document.querySelectorAll<HTMLElement>('#guide-content code'));
   mountModeSwitches(main, stage);
   mountScreenshotDialog(main);
   mountLinkedFolds(document);

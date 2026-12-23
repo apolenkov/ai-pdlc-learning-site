@@ -6,7 +6,7 @@ export const levels0: Record<string, StepLevel> = {
     known: `<p>The analysis materials are available: the input is the request and the Intent; the output is a version of the requirements with sources, accepted by people. Git keeps the history, and people confirm the meaning; the other stages show where the result goes next.</p>`,
   },
   'step-02': {
-    novice: `<ul><li>A role is a responsibility, not a job title: one person can hold several roles.</li><li>The input and output of each role are listed in the table below the diagram, “Role · input · output · where it appears in the course”. For example, the analyst's input is <code>intent.md</code>, and the output is a Spec.</li><li>Where: you select a role on the diagram with the mouse or the keys <kbd>Tab</kbd> and <kbd>Enter</kbd>; an explanation of the role will appear below the diagram.</li></ul>`,
+    novice: `<ul><li>A role is a responsibility, not a job title: one person can hold several roles.</li><li>The input and output of each role are listed in the table below the diagram, “Role · input · output · where it appears in the course”. For example, the analyst's input is <code>intent.md</code>, and the output is a Spec.</li><li class="needs-keyboard">Where: you select a role on the diagram with the mouse or the keys <kbd>Tab</kbd> and <kbd>Enter</kbd>; an explanation of the role will appear below the diagram.</li></ul>`,
     known: `<p>Role artifacts: initiator and owner — <code>intent.md</code> and approval: "this is what I asked for"; analyst: Spec; architect: <code>design.md</code> (when specific triggers apply or in a dispute); the tech lead comments during review. The model reads the files; a human reviews and saves them.</p>`,
   },
   'step-03': {

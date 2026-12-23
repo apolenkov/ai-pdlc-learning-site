@@ -10,6 +10,8 @@
   font-size: var(--course-text-body);
   line-height: 1.625;
   overflow-wrap: anywhere;
+  /* Inter draws `>-` and `<-` as arrows: a name such as `<date>-name` must keep its hyphen. */
+  font-variant-ligatures: none;
 }
 .course-figure svg {
   display: block;
@@ -386,7 +388,7 @@ ol.course-figure__flow > li + li::before,
   grid-column: 1 / -1;
   gap: var(--course-space-2);
   width: 100%;
-  padding: var(--course-space-3) var(--course-space-4);
+  padding: var(--course-space-3);
   border: 1px solid var(--course-line);
   border-radius: var(--course-radius-sm);
   background: var(--course-paper-1);
@@ -409,9 +411,9 @@ ol.course-figure__flow > li + li::before,
   border-style: dashed;
   background: transparent;
 }
-/* A file name of 18 letters fits the card of a phone with enlarged text, so it is not cut in the middle. */
+/* A file name of 18 letters fits a card of 360 px with the text at 160 %, so its extension is not cut off. */
 .course-figure__flow code {
-  font-size: min(var(--course-text-small), 5vw);
+  font-size: min(var(--course-text-small), max(0.75rem, 3.3vw));
 }
 .course-figure__card > strong {
   color: var(--ink);
@@ -442,6 +444,12 @@ ol.course-figure__flow > li + li::before,
   /* The lists differ in height: a hidden step would leave an empty screen before the buttons. */
   .course-figure.is-enhanced[data-figure-stepper] > .course-figure__panel[hidden] {
     display: none !important;
+  }
+}
+/* A phone has neither a mouse nor a Tab key: a hint about them is not shown there. */
+@media (width < 760px) {
+  .needs-keyboard {
+    display: none;
   }
 }
 /* A narrow column of a computer hides half of a diagram just like a phone. */

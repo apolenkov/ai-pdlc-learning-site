@@ -22,6 +22,14 @@ await test('a path with a dot or a slash at its edge keeps its direction inside 
   assert.equal(isolated('specs/&lt;תאריך&gt;/'), '[specs/&lt;תאריך&gt;/]');
 });
 
+await test('a key of a command and the number of a request keep their signs in front', () => {
+  assert.equal(isolated('ללא --skip-specs'), 'ללא [--skip-specs]');
+  assert.equal(isolated('הערה ב-!1'), 'הערה ב-[!1]');
+  assert.equal(isolated('!1 מוזג אל main'), '[!1] מוזג אל main');
+  for (const label of ['תוצאה!', 'ענף limit-rows -- תוצאה', 'Merge Request !1'])
+    assert.equal(isolated(label), label);
+});
+
 await test('other names, slashes and labels without Hebrew stay as they are', () => {
   for (const label of [
     'spec.md — תוצאה',
