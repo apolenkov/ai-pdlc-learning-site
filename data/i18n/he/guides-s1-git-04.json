@@ -1,6 +1,6 @@
 {
   "In VS Code: find the commit in Source Control Graph": "ב-VS Code, מצאו ב-Source Control Graph את הקומיט",
-  ". Choose Checkout (Detached), then Git: Create Branch... and enter": ". בחרו Checkout (Detached), אחר כך Git: Create Branch... והזינו את השם",
+  ". Choose Checkout (Detached) to open that commit, then Git: Create Branch... and enter": ". בחרו Checkout (Detached) כדי לפתוח את הקומיט הזה, אחר כך Git: Create Branch... והזינו את השם",
   "Work in the approved corporate Git system and only with corporate tools: Jira, GitLab, VS Code.": "עבדו במערכת ה-Git הארגונית המאושרת ורק בכלים הארגוניים: Jira, GitLab, VS Code.",
   "Working copy: a clone of your fork; the work happens in a personal branch": "עותק עבודה: שכפול של הפורק שלכם; העבודה מתבצעת בענף אישי.",
   "Go through the five sections of the training": "עברו על חמשת הסעיפים של קובץ התרגול",

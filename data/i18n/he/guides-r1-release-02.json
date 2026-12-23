@@ -36,7 +36,7 @@
   "Testing and release · Release decision · AI PDLC Learning": "בדיקות ושחרור · החלטת שחרור · AI PDLC Learning",
   "Check the previous behavior and stop": "בדקו את ההתנהגות הקודמת ועצרו את",
   "Check the record form in OpenSpec:": "בדקו את צורת הרשומה ב‑OpenSpec:",
-  "The “Testing and evidence” lesson is complete: verification.md is filled in, check outcomes are tied to the code revision or honestly marked as not checked.": "השיעור ״בדיקות והוכחות״ הושלם: verification.md מלא, תוצאות הבדיקות קשורות לגרסת הקוד או מסומנות בכנות כלא נבדקו.",
+  "The “Testing and evidence” lesson is complete: verification.md is filled in, and every check names the code commit or is marked “not checked”.": "השיעור ״בדיקות והוכחות״ הושלם: verification.md מלא, ולכל בדיקה רשום קומיט הקוד או הציון ״לא נבדק״.",
   "Worked answer": "תשובה מפורטת",
   "Worked answer.": "תשובה מפורטת.",
   "Result:": "תוצאה:",

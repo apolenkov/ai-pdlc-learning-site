@@ -4,7 +4,6 @@
   "(Clone Repository) in the Command Palette or click": "(שכפול מאגר) בפלטת הפקודות או לחצו",
   "(Create Branch) → enter": "(ליצור ענף) ← הזינו",
   "(the name of the branch the organizer gave you) exists in your fork, which is your copy on the server. If it is missing, stop and tell the organizer. Open your fork and copy its HTTPS URL. The fork is created in GitLab; you will see your copy of the project on the server.": "(שם הענף שהמארגן מסר) קיים בפורק שלכם, שהוא העותק שלכם בשרת. אם הוא חסר, עצרו והודיעו למארגן. פתחו את הפורק שלכם והעתיקו את כתובת ה־HTTPS שלו. הפורק (Fork) נוצר ב־GitLab; כך תראו את העותק שלכם של הפרויקט בשרת.",
-  "(the model skill is already in the issued baseline; OpenCode is an option only for a personal computer) and check that": "(מיומנות המודל כבר נמצאת בבסיס שהונפק; OpenCode הוא אפשרות רק למחשב אישי) ובדקו ש־",
   "(environment setup: successful),": "(הכנת סביבה: הצלחה),",
   "(make your own copy; the button is at the top right of the project page, next to the counter": "(ליצור עותק משלכם; הכפתור בצד ימין למעלה בדף הפרויקט, ליד המונה",
   "(the name of your fork's remote) a branch that exactly matches the issued": "(זהו שם הכתובת של הפורק שלכם) את הענף שזהה בדיוק לענף שהונפק",

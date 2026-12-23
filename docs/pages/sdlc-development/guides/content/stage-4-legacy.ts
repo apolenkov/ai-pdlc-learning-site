@@ -16,7 +16,7 @@ export const stage: LearnerGuide = {
   rationale:
     '<p>Problem: requirements for the working product were scattered across a 2021 Word specification, a Confluence page, and task attachments. Goal: describe current behavior by component in Markdown and OpenSpec, then compare it with observations. Git keeps the versions, so you can see what has been described, confirmed, and what still differs.</p>',
   summary:
-    'Step 6 has two paths: a new product and an existing product. Start with a working product whose requirements are not in a repository: the 2021 specification in Word, a Confluence page, and the analyst’s observations. The outcome is an accepted baseline-current-state change with ADDED requirements for each component. The model drafts the change, you resolve discrepancies, and an independent model review comes before human approval. After archiving during the development stage, this change becomes the main specification.',
+    'Step 6 has two paths: a new product and an existing product. Start with a working product whose requirements are not in a repository: the 2021 specification in Word, a Confluence page, and the analyst’s observations. The outcome is an accepted baseline-current-state change with requirements marked ADDED (recorded for the first time) for each component. The model drafts the change, you resolve discrepancies, and an independent model review comes before human approval. After archiving during the development stage, this change becomes the main specification.',
   tools: ['VS Code', 'Kilo Code', 'approved company model', 'Git', 'OpenSpec', 'Word'],
   roles: [
     'The analyst leads the analysis, checks scenarios against observations, and records decisions in the change.',

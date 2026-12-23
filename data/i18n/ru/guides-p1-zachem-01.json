@@ -117,7 +117,7 @@
   "the person's words": "слова человека",
   "Clarifications": "Уточнения",
   "Why Markdown and Git instead of a Confluence template and approval workflow": "Почему Markdown и Git, а не шаблон в Confluence с согласованием",
-  "The key is machine-readable requirements. Markdown and OpenSpec provide the source, agents and automation repeatedly check scenarios against code and tests, and people review the evidence and resolve disputed cases.": "Главное — требования в машиночитаемом виде. Markdown и OpenSpec дают исходник, агенты и автоматика повторно сверяют сценарии с кодом и тестами, а люди проверяют доказательства и решают спорные случаи.",
+  "Programs can read requirements in Markdown and OpenSpec. The goal is for AI agents and automation to keep checking code and tests against them, while people check the results and disputed cases.": "Требования в Markdown и OpenSpec читают программы. Цель — чтобы ИИ-агенты и автоматика раз за разом сверяли с ними код и тесты, а результат и спорные случаи проверяли люди.",
   "Confluence with an approval workflow.": "Confluence и цепочка согласования.",
   "Markdown, Git, and GitLab.": "Markdown, Git и GitLab.",
   "development workshop": "практикуме разработки"

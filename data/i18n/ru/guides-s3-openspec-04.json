@@ -7,7 +7,7 @@
   "In VS Code: open the new folder via File → Open Folder. In the terminal, from the parent folder:": "В VS Code: откройте созданную папку через File → Open Folder. В терминале родительской папки:",
   "You will see the terminal prompt with the folder name.": "Увидите приглашение терминала с именем папки.",
   "In VS Code: find the commit in Source Control Graph": "В VS Code: в Source Control Graph найдите коммит",
-  ". Choose Checkout (Detached), then Git: Create Branch... and enter": ". Выберите Checkout (Detached), затем Git: Create Branch... и задайте имя",
+  ". Choose Checkout (Detached) to open that commit, then Git: Create Branch... and enter": ". Выберите Checkout (Detached), чтобы открыть этот коммит, затем Git: Create Branch... и задайте имя",
   "You will see a message about switching to the new branch.": "Увидите сообщение о переключении на новую ветку.",
   "Install the project dependencies. In the terminal:": "Установите зависимости проекта. В терминале:",
   "You will see the packages install without errors.": "Увидите установку пакетов без ошибок.",

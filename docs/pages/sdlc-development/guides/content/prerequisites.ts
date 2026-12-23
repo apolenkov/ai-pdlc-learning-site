@@ -26,8 +26,8 @@ export const prerequisites: GuideContent['prerequisites'] = {
     'VS Code, Git, and OpenSpec CLI are available; the ready template from the lesson can be filled in an editor without a model.',
   ],
   delivery: [
-    "The accepted limit-credit-amount or the organizer's verified kit; the final PLANNING_SHA from step 5 “Product context” and a separate SERVICE_SHA are known.",
-    'Two folders side by side: the personal requirements fork and the prepared code copy; the Store and both bootstrap runs are confirmed.',
+    "The accepted limit-credit-amount or the organizer's verified kit; the IDs of the final requirements version (PLANNING_SHA, step 5 “Product context”) and, separately, of the service code version (SERVICE_SHA) are known.",
+    'Two folders side by side: the personal requirements fork and the prepared code copy; the Store (requirements folder) and both environment setup runs (bootstrap) are confirmed.',
     'The developer and the analyst are ready to verify the result; the implementation scope is explicitly approved.',
   ],
   testing: [
@@ -36,12 +36,12 @@ export const prerequisites: GuideContent['prerequisites'] = {
     'The analyst and quality engineer (QA) are ready to confirm the expected results and the outcome at the revision.',
   ],
   release: [
-    'The “Testing and evidence” lesson is complete: verification.md is filled in, check outcomes are tied to the code revision or honestly marked as not checked.',
+    'The “Testing and evidence” lesson is complete: verification.md is filled in, and every check names the code commit or is marked “not checked”.',
     'VS Code, Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), and OpenSpec CLI are available; the verified commit is open in the code folder.',
     'The product owner is ready to decide on release and return; the analyst and developer have prepared the facts.',
   ],
   observation: [
-    'The “Release decision” lesson is complete: release.md is filled in: Decision basis, Version, Commit, Environment, Before release, After release, Record draft, Decision made by, Return condition, Way back tested before release, Decision: continue the release or stop and go back; the change intent and the anonymized event log are available.',
+    'The “Release decision” lesson is complete: release.md is filled in using the template and says “continue the release” or “stop and go back”. The change intent and the anonymized event log are available.',
     'VS Code, Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), and OpenSpec CLI are available.',
     'The product owner is ready to look at the outcome and decide whether to keep the change, improve it, or roll it back.',
   ],

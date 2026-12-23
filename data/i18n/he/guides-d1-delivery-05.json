@@ -3,7 +3,7 @@
   "does not show new untracked files; if unrelated paths appear, stop.": "אינו מציג קבצי untracked חדשים; אם מופיעים נתיבים לא קשורים, עצרו.",
   "updated by the archive": "עודכן על ידי הארכיון",
   "updated, the change in": "עודכן, השינוי ב-",
-  "leave as the upstream address.": "השאירו ככתובת ה-upstream.",
+  "stays as it is: it points to the original repository (upstream).": "נשאר ללא שינוי: זו כתובת המאגר המקורי (upstream).",
   "remaining ≈ 5 min videos": "נותרו ≈ 5 דקות לסרטונים",
   "transfer of the accepted diff into the main spec using OpenSpec tools.": "העברת ההבדל שהתקבל אל המפרט הראשי באמצעות כלי OpenSpec.",
   "the model writes": "המודל כותב",

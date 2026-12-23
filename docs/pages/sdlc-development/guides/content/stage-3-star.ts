@@ -10,7 +10,7 @@ export const stage: LearnerGuide = {
   title: courseNames.guides['3-star'].title,
   rationale: `<p>Problem: product context was assembled by hand from old Word documents, Confluence pages, task attachments, and other people’s repositories. Goal: collect requirements, domain language, and exact service links in one product metarepository using Markdown, Git, and OpenSpec. The analyst and model work from the same sources instead of finding them again for every change.</p>`,
   summary:
-    'Start with the Jira request, intent 2 “amount limit from the bank system,” and a baseline: either the verified training kit provided by the organizer or your accepted result from step 3 “Change with OpenSpec” (in that case, set the issued baseline fields to your own baseline). The architect is involved because the change connects to the bank system. A skill (a ready-made instruction for the model) prepares the working copy of the code and the requirements store. Implementation, archiving, and updating the main specification belong to the development stage.',
+    'What you need: the Jira request, intent 2 “amount limit from the bank system” and a baseline. The baseline is one of two: the verified training kit provided by the organizer, or your accepted result from step 3 “Change with OpenSpec”. With your own result, put your baseline into the issued baseline fields. The architect takes part because the change connects to the bank system. A skill (a ready-made instruction for the model) prepares the working copy of the code and the requirements store. Code, archiving and the main specification update come later, at the development stage.',
   tools: [
     'VS Code',
     'Kilo Code',

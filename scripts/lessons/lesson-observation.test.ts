@@ -25,6 +25,69 @@ const isStringRecord = (value: unknown): value is Record<string, string> =>
   !Array.isArray(value) &&
   Object.values(value).every((entry: unknown) => typeof entry === 'string');
 
+/** The field names of release.md, as the template of the release lesson writes them. */
+const releaseFields = {
+  ru: [
+    'Основание решения',
+    'Версия',
+    'Коммит',
+    'Среда',
+    'До выпуска',
+    'После выпуска',
+    'Черновик записи',
+    'Решение принял',
+    'Условие возврата',
+    'Способ вернуться проверен до выпуска',
+  ],
+  en: [
+    'Decision basis',
+    'Version',
+    'Commit',
+    'Environment',
+    'Before release',
+    'After release',
+    'Record draft',
+    'Decision made by',
+    'Return condition',
+    'Way back tested before release',
+  ],
+  he: [
+    'בסיס ההחלטה',
+    'גרסה',
+    'קומיט',
+    'סביבה',
+    'לפני השחרור',
+    'אחרי השחרור',
+    'טיוטת הרשומה',
+    'ההחלטה התקבלה על ידי',
+    'תנאי החזרה',
+    'הדרך חזרה נבדקה לפני השחרור',
+  ],
+};
+const releaseDecisions = {
+  ru: 'Решение: <продолжить выпуск | остановить и вернуться>.',
+  en: 'Decision: <continue the release | stop and go back>.',
+  he: 'החלטה: <להמשיך בשחרור | לעצור ולחזור>.',
+};
+
+/** The second pre block of the release lesson page is the release.md template. */
+const assertReleaseTemplate = (html: string, locale: 'ru' | 'en' | 'he'): void => {
+  const lines = lessonTest.fullPreBlocks(html)[1]?.split('\n') ?? [];
+  for (const field of releaseFields[locale])
+    assert.ok(
+      lines.some((line) => line.startsWith(`${field}:`)),
+      `${locale}: ${field}`,
+    );
+  assert.ok(
+    lines.includes(releaseDecisions[locale]),
+    `${locale}: the template offers both decisions`,
+  );
+};
+
+const assertNames = (text: string, parts: readonly string[]): void => {
+  for (const part of ['release.md', ...parts]) assert.ok(text.includes(part), part);
+};
+
 await test('the observation lesson is the last unnumbered route step in Testing and release after the release lesson', () => {
   lessonTest.assertLessonRouteNumbers(
     routeNumbers,
@@ -50,57 +113,26 @@ await test('the observation lesson is the last unnumbered route step in Testing 
   );
 });
 
-await test('the observation lesson references release.md fields of the release lesson and decision wording in three languages', async () => {
+await test('the release.md template keeps the fields, and the observation prerequisite names that lesson and both decisions in three languages', async () => {
   const prerequisite = guideContent.prerequisites[OBSERVATION][0]!;
   const action = guideContent.stages[OBSERVATION].steps[0]!.actions[0]!;
   assert.ok(action.includes('продолжить выпуск') && action.includes('остановить и вернуться'));
-  const fields = {
-    ru: [
-      'Основание решения',
-      'Версия',
-      'Коммит',
-      'Среда',
-      'До выпуска',
-      'После выпуска',
-      'Черновик записи',
-      'Решение принял',
-      'Условие возврата',
-      'Способ вернуться проверен до выпуска',
-      'Решение: продолжить выпуск или остановить и вернуться',
-    ],
-    en: [
-      'Decision basis',
-      'Version',
-      'Commit',
-      'Environment',
-      'Before release',
-      'After release',
-      'Record draft',
-      'Decision made by',
-      'Return condition',
-      'Way back tested before release',
-      'Decision: continue the release or stop and go back',
-    ],
-    he: [
-      'בסיס ההחלטה',
-      'גרסה',
-      'קומיט',
-      'סביבה',
-      'לפני השחרור',
-      'אחרי השחרור',
-      'טיוטת הרשומה',
-      'ההחלטה התקבלה על ידי',
-      'תנאי החזרה',
-      'הדרך חזרה נבדקה לפני השחרור',
-      'החלטה: להמשיך בשחרור או לעצור ולחזור',
-    ],
+  const releaseDictionaries = lessonTest.lessonDictionaries('guides/r1-release.html');
+  const releaseEnglish = await lessonTest.renderEnglishLesson('release');
+  const releaseHtml = {
+    ru: await lessonTest.renderLessonGuide('release'),
+    en: lessonTest.translateLessonHtml(releaseEnglish, 'en', releaseDictionaries),
+    he: lessonTest.translateLessonHtml(releaseEnglish, 'he', releaseDictionaries),
   };
-  for (const field of fields.ru) assert.ok(prerequisite.includes(field), field);
+  assertReleaseTemplate(releaseHtml.ru, 'ru');
+  assertReleaseTemplate(releaseHtml.en, 'en');
+  assertReleaseTemplate(releaseHtml.he, 'he');
   const english = (await lessonTest.englishGuideContent()).prerequisites[OBSERVATION][0]!;
   assert.equal(lessonTest.russianLessonText(english, 'guides-preparation'), prerequisite);
-  for (const field of fields.en) assert.ok(english.includes(field), field);
   const hebrew = lessonTest.findLessonTranslation(english, dictionaries.he) ?? '';
-  for (const field of fields.he) assert.ok(hebrew.includes(field), field);
+  assertNames(prerequisite, ['«Решение о выпуске»', 'продолжить выпуск', 'остановить и вернуться']);
+  assertNames(english, ['“Release decision”', 'continue the release', 'stop and go back']);
+  assertNames(hebrew, ['״החלטת שחרור״', 'להמשיך בשחרור', 'לעצור ולחזור']);
 });
 
 await test('the observation figure, personal-data rule and record basis stay in their one place', () => {

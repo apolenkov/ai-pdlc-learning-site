@@ -23,7 +23,7 @@ const archiveDetails = [
 
 export const archiveStep: LearnerStep = {
   title: 'Archive and main spec',
-  why: 'Archiving runs after the code and verified tasks are merged. It carries the accepted delta into the main spec and keeps the change history.',
+  why: 'Archiving runs after the code and verified tasks are merged. It carries the accepted requirement changes into the main spec and keeps the change history.',
   actionHeadings: {
     1: 'Prepare the branch',
     2: 'Archive the changes',

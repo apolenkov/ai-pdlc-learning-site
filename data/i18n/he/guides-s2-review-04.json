@@ -1,6 +1,6 @@
 {
   "In VS Code: find the commit in Source Control Graph": "ב-VS Code, מצאו ב-Source Control Graph את הקומיט",
-  ". Choose Checkout (Detached), then Git: Create Branch... and enter": ". בחרו Checkout (Detached), אחר כך Git: Create Branch... והזינו את השם",
+  ". Choose Checkout (Detached) to open that commit, then Git: Create Branch... and enter": ". בחרו Checkout (Detached) כדי לפתוח את הקומיט הזה, אחר כך Git: Create Branch... והזינו את השם",
   "Lada Primerova": "לאדה פרימרובה",
   "Extra": "מיותר",
   "Any of the four triggers brings in the architect, even without a dispute. If there are no triggers, check whether the analyst and the tech lead disagree. The architect records the decision in design.md. After the edits, the product owner approves again and the comments are resolved.": "כל אחד מארבעת הטריגרים מכניס את הארכיטקט גם בלי מחלוקת. אם אין טריגרים, בודקים אם האנליסט והמוביל הטכני חלוקים. הארכיטקט מתעד את ההחלטה ב-design.md; לאחר התיקונים בעל המוצר מאשר שוב וההערות מטופלות.",

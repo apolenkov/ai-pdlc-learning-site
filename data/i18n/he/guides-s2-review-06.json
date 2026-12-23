@@ -59,7 +59,7 @@
   "the step 1 “Requirements in Git” training sample": "הדוגמה הלימודית של שלב 1 \"דרישות ב-Git\"",
   "in full in your own course step 2 branch. This is fixed exercise text: everyone gets the same errors.": "במלואה בענף שלכם לשלב 2 של הקורס. זהו טקסט קבוע לתרגיל: לכולם אותן שגיאות.",
   "of the save step": "שלב שמירת השינויים",
-  "is the input to step 3 “Change with OpenSpec”. Accepted model edits become part of the same cumulative result, and people must check them before the request is accepted.": "הוא הקלט לשלב 3 \"שינוי ב-OpenSpec\". תיקוני המודל שהתקבלו הופכים לחלק מאותה תוצאה מצטברת, ואנשים חייבים לבדוק אותם לפני שהבקשה תתקבל.",
+  "is the input to step 3 “Change with OpenSpec”. People check the model's edits before the merge.": "הוא הקלט לשלב 3 \"שינוי ב-OpenSpec\". אנשים בודקים את תיקוני המודל לפני המיזוג.",
   "— behind,": "— פיגור,",
   "— diverged. If there is a suffix, check the version with the organizer; do not create the step 2 branch yet.": "— הסתעפות. אם יש סיומת, בדקו את הגרסה עם המארגן; אל תיצרו עדיין את ענף שלב 2.",
   "← 1 · Requirements in Git": "→ 1 · דרישות ב-Git",

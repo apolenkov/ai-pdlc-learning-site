@@ -17,7 +17,7 @@ export const steps: LearnerStep[] = [
     ],
     why: 'The cumulative spec keeps the course step 2 requirements and adds a term in years. ADDED Requirements means “added requirements”, SHALL means “must”, GIVEN / WHEN / THEN means “Given / When / Then”. Limit the text of each requirement to 500 characters. The heading and scenarios do not count toward this limit. Move examples into scenarios. In tasks.md, the entry <code>- [ ]</code> means an unfinished task.',
     result:
-      'Requirements with “When / Then” scenarios and open tasks with verification methods are recorded in spec.md and tasks.md of the active change; the contents are confirmed by a recount of the actual files.',
+      'Requirements with “When / Then” scenarios and open tasks with verification methods are recorded in spec.md and tasks.md of the active change. You have counted them again in the files themselves.',
     links: [],
     trouble:
       'If <code>openspec validate --strict</code> reports <code>missing a WHEN/GIVEN step</code>, add to the scenario the action <code>WHEN</code> or condition <code>GIVEN</code>. If <code>missing a THEN step</code> specify the expected result in step <code>THEN</code>. The state of the documents and a passing format check do not prove completeness. If your count differs, reread all requirement delta files and tasks.md; do not add dummy scenarios or completed tasks just to match the number.',

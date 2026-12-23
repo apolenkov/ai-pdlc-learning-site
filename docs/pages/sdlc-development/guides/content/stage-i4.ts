@@ -83,7 +83,7 @@ export const stage: LearnerGuide = {
         "<li>In VS Code: in Source Control, click + next to intents/clear-result/intent.md only.<br>In the terminal: add only the new document:<pre><code>git add intents/clear-result/intent.md</code></pre>The file moves to Staged Changes. A plain git diff doesn't show untracked files.</li>" +
         '<li>In VS Code: open the file in Staged Changes and check all of the text.<br>In the terminal: check the staged change:<pre><code>git diff --cached -- intents/clear-result/intent.md</code></pre>You should see a new file with the intent text. The original CSV document is unchanged.</li>' +
         '<li>In VS Code: enter the message “Add boundaries and plan” and click Commit.<br>In the terminal: commit the version:<pre><code>git commit -m "Add boundaries and plan"</code></pre>You should see a commit with one new file.</li>' +
-        '<li>In VS Code: click Publish Branch.<br>In the terminal: push the branch:<pre><code>git push -u origin intent/clear-result</code></pre>The branch is published and upstream is set. The branch appears in GitLab under Repository → Branches.</li>' +
+        '<li>In VS Code: click Publish Branch.<br>In the terminal: push the branch:<pre><code>git push -u origin intent/clear-result</code></pre>The branch is published and linked to its copy on GitLab (upstream). The branch appears in GitLab under Repository → Branches.</li>' +
         '<li>In GitLab: the analyst creates an MR from intent/clear-result into main, assigns Reviewer — the tech lead, and invites the product owner and the analyst. If you work through a fork, check both projects; in GitHub this kind of request is called a Pull Request. No Git command is needed.</li>' +
         '</ol>',
       figure: {

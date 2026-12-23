@@ -22,7 +22,7 @@
   "writes": "пишет",
   "(the model prepares the options), checks dependencies between services and the integration contract, resolves the dispute; the tech lead and the analyst comment": "(варианты готовит модель), проверяет зависимости между сервисами и договор интеграции, решает спор; техлид и аналитик комментируют",
   "draft": "черновик",
-  ", a code snapshot (a read-only copy of the code at the pinned version)": ", снимок кода (копия кода на закреплённой версии, только для чтения)",
+  "(pinned service versions), a code snapshot (a read-only copy of the code at those versions)": "(закреплённые версии сервисов), снимок кода (копия кода на этих версиях, только для чтения)",
   "edits or comments, a decision (for a significant one, an architecture decision record, ADR)": "правки или замечания, решение (при существенном — запись об архитектурном решении, ADR)",
   "meta-repo merge request; the code snapshot is read-only": "запрос метарепозитория; снимок кода — только чтение",
   "responds to comments on": "отвечает на комментарии к",

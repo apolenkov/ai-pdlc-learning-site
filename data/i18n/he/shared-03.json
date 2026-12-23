@@ -97,7 +97,7 @@
   "The same line is always at the top of the page.": "אותה שורה תמיד מופיעה בחלק העליון של הדף.",
   "Testing": "בדיקות",
   "Tech lead": "המוביל הטכני",
-  "Only after permission does the developer carry out the plan, check the entire cumulative contract and start the service. Green checks on the initial baseline don't mean the new features are ready.": "רק לאחר אישור, המפתח מבצע את התוכנית, בודק את כל ההסכם המצטבר ומפעיל את השירות. בדיקות ירוקות בבסיס ההתחלתי אינן אומרות שהתכונות החדשות מוכנות.",
+  "Only after permission does the developer carry out the plan, check all accepted requirements and start the service. Green checks on the initial baseline don't mean the new features are ready.": "רק לאחר אישור, המפתח מבצע את התוכנית, בודק את כל הדרישות שהתקבלו ומפעיל את השירות. בדיקות ירוקות בבסיס ההתחלתי אינן אומרות שהתכונות החדשות מוכנות.",
   "Requirements": "דרישות",
   "Existing product requirements in Git": "דרישות של המוצר הקיים ב-Git",
   "Requirements reviewed and accepted: product owner approval and comments from an analyst and tech lead": "הדרישות נסקרו והתקבלו: אישור של בעל המוצר והערות של אנליסט והמוביל הטכני",

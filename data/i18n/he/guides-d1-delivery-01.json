@@ -38,7 +38,7 @@
   "Analyst — answer the model's questions about what the accepted scenarios mean. If a new product decision is needed, go back to the product owner; do not decide anything for them.": "האנליסט עונה על שאלות של המודל לגבי המשמעות של התרחישים שהתקבלו. אם נדרשת החלטת מוצר חדשה, פנו לבעל המוצר; אל תכריעו עבורו.",
   "Analyst — after": "האנליסט – לאחר",
   "Analyst — check comments about what the scenarios mean against the accepted change. A model review does not replace the developer's review or the analyst's confirmation.": "האנליסט בודק את ההערות לגבי משמעות התרחישים מול השינוי שהתקבל. בדיקה של המודל אינה מחליפה את הבדיקה של המפתח ואת האישור של האנליסט.",
-  "Archiving runs after the code and verified tasks are merged. It carries the accepted delta into the main spec and keeps the change history.": "הארכוב מתבצע לאחר מיזוג הקוד והמשימות המאומתות. הוא מעביר את ההבדל שהתקבל אל המפרט הראשי ושומר את היסטוריית השינויים.",
+  "Archiving runs after the code and verified tasks are merged. It carries the accepted requirement changes into the main spec and keeps the change history.": "הארכוב מתבצע לאחר מיזוג הקוד והמשימות המאומתות. הוא מעביר את השינויים בדרישות שהתקבלו אל המפרט הראשי ושומר את היסטוריית השינויים.",
   "Archive and main spec": "ארכיון והמפרט הראשי",
   "The archive is merged into main of the requirements fork; the main spec is updated with OpenSpec, and the change history is preserved.": "הארכיון ממוזג ל-main של פורק הדרישות; המפרט הראשי מתעדכן באמצעות OpenSpec, והיסטוריית השינויים נשמרת.",
   "Archive the changes": "ארכבו את השינויים",

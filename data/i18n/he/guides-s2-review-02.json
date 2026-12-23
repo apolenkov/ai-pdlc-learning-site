@@ -25,7 +25,7 @@
   "In VS Code: after the fixes, repeat the diff check and Commit using the commands from": "ב-VS Code: אחרי התיקונים חזרו על בדיקת ההבדל ועל Commit לפי הפקודות מתוך",
   "In VS Code: for a separate start, also select the updated transfer.md; on the regular route, skip this item. In the terminal:": "ב-VS Code: בהתחלה נפרדת בחרו גם את transfer.md המעודכן; במסלול הרגיל דלגו על הפריט. בטרמינל:",
   "In VS Code: check the branch in the status bar": "ב-VS Code: בדקו את הענף בשורת הסטטוס",
-  "In VS Code: check upstream tracking via": "ב-VS Code: בדקו את הקישור לענף המרוחק באמצעות",
+  "In VS Code: check which server branch yours is linked to (upstream) via": "ב-VS Code: בדקו לאיזה ענף בשרת מקושר הענף שלכם (upstream) באמצעות",
   "In VS Code: confirm Source Control is empty; in GitLab, open the pushed branch. In the terminal:": "ב-VS Code: ודאו ש-Source Control ריק; ב-GitLab פתחו את הענף שפורסם. במסוף:",
   "In VS Code: check the new branch name and confirm Source Control is empty. In the terminal:": "ב-VS Code: בדקו את שם הענף החדש וודאו ש-Source Control ריק. בטרמינל:",
   "specification.md contains the model's full training draft; it has not been accepted yet and needs your review.": "בקובץ specification.md נמצאת הטיוטה הלימודית המלאה של המודל; היא עדיין לא אושרה ודורשת את בדיקתכם.",

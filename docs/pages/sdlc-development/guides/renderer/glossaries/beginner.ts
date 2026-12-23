@@ -118,7 +118,7 @@ export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
     ],
     [
       'Metarepository',
-      "the product's shared repository: context, Intents, rules for the model, and links to services. In the course example, it also holds the requirements (openspec/); in the production model, requirements are kept in a separate Store",
+      "the product's shared repository: context, Intents, rules for the model, and links to services. In the course example, it also holds the requirements (openspec/); in the production model, requirements are kept in a separate repository (Store)",
     ],
     [
       'Course practice',
@@ -216,7 +216,10 @@ export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
       'confirmation from the product owner on the latest version; reviewer comments do not count as approval',
     ],
     ['OpenSpec', 'the format of requirements and change history'],
-    ['Change', 'the proposal, requirements delta, and plan; design.md — when the criteria apply'],
+    [
+      'Change',
+      'the proposal, the requirements delta (what changes), and the plan; design.md — when the criteria apply',
+    ],
   ],
   '3-star': [
     ['planning-provenance', 'a file with a provenance record: where the planned changes came from'],

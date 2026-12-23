@@ -20,7 +20,12 @@ export const stage: LearnerGuide = {
     '<p>Step 5 “Product context” is the course goal. To understand why it matters, look at the whole product team: the product owner, analyst, tech lead, architect, developer, and model. Everyone works with one metarepository instead of second-hand summaries.</p>',
   tools: [],
   roles: [
-    'The product owner approves the idea and the requirements change; the analyst drives the change; the tech lead checks feasibility, accepts the code and merges as Maintainer; the architect joins when triggers apply or in a dispute, writes design.md (ADR) and may be shared across several products; the developer receives the handoff; the model does not give approvals.',
+    'The product owner approves the idea and the requirements change.',
+    'The analyst drives the change.',
+    'The tech lead checks feasibility, accepts the code and merges as Maintainer.',
+    'The architect joins when data, integrations, security or performance require it, or in a dispute, and writes design.md (ADR). One architect may work on several products.',
+    'The developer receives the accepted change.',
+    'The model does not give approvals.',
   ],
   steps: [...goalSteps, ...teamDaySteps, ...repositoriesSteps, ...setupSteps, ...timelineSteps],
   output:

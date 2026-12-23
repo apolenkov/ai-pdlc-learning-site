@@ -10,7 +10,7 @@ export const merge: LearnerStep = {
   ],
   why: `Your fork does not block a merge without approval: check the approval against the acceptance rule. Next comes step ${courseStepLabel('3')}, then step ${courseStepLabel('4')}, then step ${courseStepLabel('5')}.`,
   gitNote: 'You do not need a Git command to record the result in Jira.',
-  result: `Jira records the merged request and the kept branch <code>stage-2-reset</code> is the input to step ${courseStepLabel('3')}. Accepted model edits become part of the same cumulative result, and people must check them before the request is accepted.`,
+  result: `Jira records the merged request and the kept branch <code>stage-2-reset</code> is the input to step ${courseStepLabel('3')}. People check the model's edits before the merge.`,
   links: [],
   trouble:
     "If the version changed after the model's review, the earlier approval does not cover the new edits. Request a re-review; use @ to ask the product owner to revoke the approval and approve the latest version again. If the branch <code>course/your_login/stage-2-reset</code> was deleted on the server anyway, restore it from the local branch: <code>git push origin course/your_login/stage-2-reset</code>. If the merge request is unavailable or the branch shows someone else's result, stop and check the branches; do not force push and do not use main.",

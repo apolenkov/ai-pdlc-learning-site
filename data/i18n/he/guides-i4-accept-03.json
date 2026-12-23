@@ -6,7 +6,7 @@
   "intent/clear-result should be updated. You don't need a new MR.": "intent/clear-result צריך להתעדכן. אין צורך ב-MR חדש.",
   "You should see a course-linter folder that contains the standards/sdlc-analysis-standard directory. If course-linter already exists, don't overwrite it. The organizer will check that it is the right clone.": "אמורה להופיע תיקייה בשם course-linter ובה התיקייה standards/sdlc-analysis-standard. אם course-linter כבר קיימת, אל תדרסו אותה. המארגן יוודא שזה העותק הנכון.",
   "The terminal prompt should show the name of the analyst's working folder.": "בטרמינל אמור להופיע שם תיקיית העבודה של האנליסט.",
-  "The branch is published and upstream is set. The branch appears in GitLab under Repository → Branches.": "הענף פורסם וה-upstream הוגדר. הענף יופיע ב-GitLab Repository → Branches.",
+  "The branch is published and linked to its copy on GitLab (upstream). The branch appears in GitLab under Repository → Branches.": "הענף פורסם ומקושר לענף ב-GitLab (upstream). הענף יופיע ב-GitLab Repository → Branches.",
   "The output should be empty. If there are edits, save them in your earlier branch from the Git preparation, or ask the organizer for a clean copy.": "הפלט אמור להיות ריק. אם יש עריכות, שמרו אותן בענף הקודם שלכם מההכנה ל-Git, או בקשו מהמארגן עותק נקי ",
   "You should see the agreed edits and “Status: accepted”, with no unrelated files.": "אמורים להופיע השינויים המוסכמים ו\"מצב: אושר\", בלי קבצים לא קשורים.",
   "You should see a message about the new branch intent/clear-result. Don't overwrite an existing branch. Agree on a different name instead.": "המתינו להודעה על הענף החדש intent/clear-result; אל תחליפו את הענף הקיים, הסכימו על שם אחר.",

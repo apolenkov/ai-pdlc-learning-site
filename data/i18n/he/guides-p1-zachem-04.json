@@ -14,7 +14,7 @@
   "Preparation · Markdown, Git, and GitLab collaboration from scratch →": "הכנה · Markdown, Git ועבודה משותפת ב־GitLab מאפס ←",
   "Preparation · Why change the process and how analysis works": "הכנה · למה משנים את התהליך ואיך מנתחים דרישות",
   "Preparation · Why change the process and how analysis works · AI PDLC Learning": "הכנה · למה משנים את התהליך ואיך מנתחים דרישות · AI PDLC Learning",
-  "Preparation explains the approach and the tools. You can skip it if you already work with Markdown and Git and know SDD. Without a model, you can complete steps 1–4 manually. Step 5 adds product context and requires access to a model. This limitation is shown before you start.": "יחידות ההכנה מציגות את הגישה ואת הכלים. תוכלו לדלג עליהן אם אתם כבר עובדים עם Markdown ועם Git ומכירים SDD. את שלבים 1–4 אפשר לבצע ידנית בלי מודל. שלב 5 מוסיף את הקשר המוצר ומחייב גישה למודל. המגבלה מוצגת לפני שמתחילים.",
+  "Preparation explains the approach and the tools. You can skip it if you already work with Markdown and Git and know SDD. You can do steps 1–4 by hand, without a model. Step 5 adds product context and needs a model.": "יחידות ההכנה מציגות את הגישה ואת הכלים. תוכלו לדלג עליהן אם אתם כבר עובדים עם Markdown ועם Git ומכירים SDD. את שלבים 1–4 אפשר לבצע ידנית, בלי מודל. שלב 5 מוסיף את הקשר המוצר, ובשבילו צריך מודל.",
   "Anthropic's approach: six stages of the full cycle; in our process, analysis is a separate stage": "הגישה של Anthropic: שישה שלבים במחזור המלא; בתהליך שלנו הניתוח הוא שלב נפרד",
   "Full route, with horizontal scrolling in narrow windows": "המסלול המלא, עם גלילה אופקית בחלון צר",
   "Is it clear which requirements will come from the Intent and who approves them?": "האם ברור אילו דרישות ייגזרו ממסמך הכוונה ומי יאשר אותן?",

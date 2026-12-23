@@ -46,7 +46,7 @@
   "comment on the Spec and": "הערה למפרט ו־",
   "where files and their change history are stored.": "היכן נשמרים הקבצים והיסטוריית השינויים שלהם.",
   "what is out of scope is stated;": "מצוין מה מחוץ לתחום;",
-  "the product's shared repository: context, Intents, rules for the model, and links to services. In the course example, it also holds the requirements (openspec/); in the production model, requirements are kept in a separate Store.": "המאגר המשותף של המוצר: ההקשר, מסמכי הכוונה, כללי המודל והקישורים לשירותים. בדוגמת הקורס גם הדרישות נמצאות בו (openspec/); במודל העבודה הדרישות נשמרות ב־Store נפרד.",
+  "the product's shared repository: context, Intents, rules for the model, and links to services. In the course example, it also holds the requirements (openspec/); in the production model, requirements are kept in a separate repository (Store).": "המאגר המשותף של המוצר: ההקשר, מסמכי הכוונה, כללי המודל והקישורים לשירותים. בדוגמת הקורס גם הדרישות נמצאות בו (openspec/); במודל העבודה הדרישות נשמרות במאגר נפרד (Store).",
   "remaining ≈ 54 min videos": "נותרו ≈ 54 דקות של סרטונים",
   "from step 1 “Requirements in Git” to step 5 “Product context”, then one of two branches: 6a or 6b. Step 7, the “Development workshop” course, is taken separately, after the analysis course.": "משלב 1 ״דרישות ב־Git״ ועד שלב 5 ״הקשר המוצר״, ומשם לאחד משני הענפים: 6א או 6ב. שלב 7, הקורס ״סדנת פיתוח״, נלמד בנפרד, אחרי קורס ניתוח הדרישות.",
   "change folder and approval (step 5) →": "תיקיית השינוי והאישור (שלב 5) ←",

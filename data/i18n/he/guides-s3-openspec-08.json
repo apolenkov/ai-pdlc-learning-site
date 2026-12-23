@@ -28,7 +28,7 @@
   "The same order in the root of the working copy on the branch": "אותו סדר בשורש עותק העבודה, על הענף",
   "The same order of publishing, review and merge; UI-only actions have an explicit row without a command.": "אותו סדר של פרסום, ביקורת ומיזוג; פעולות UI-only כוללות שורה ברורה ללא פקודה.",
   "Exact variant · JSON": "גרסה מדויקת · JSON",
-  "Requirements with “When / Then” scenarios and open tasks with verification methods are recorded in spec.md and tasks.md of the active change; the contents are confirmed by a recount of the actual files.": "דרישות עם תרחישי \"כאשר / אז\" ומשימות פתוחות עם דרכי בדיקה רשומות ב-spec.md וב-tasks.md של השינוי הפעיל; ההרכב מאומת בספירה חוזרת של הקבצים בפועל.",
+  "Requirements with “When / Then” scenarios and open tasks with verification methods are recorded in spec.md and tasks.md of the active change. You have counted them again in the files themselves.": "דרישות עם תרחישי \"כאשר / אז\" ומשימות פתוחות עם דרכי בדיקה רשומות ב-spec.md וב-tasks.md של השינוי הפעיל. ספרתם אותם מחדש בקבצים עצמם.",
   "Step 3 requirements": "דרישות שלב 3",
   "You will see JSON with the list of active changes; check the contents against the handoff.": "תראו JSON עם רשימת השינויים הפעילים; השוו את התוכן עם ההעברה.",
   "You will see the identifier of the published branch.": "תראו את מזהה הענף שפורסם.",

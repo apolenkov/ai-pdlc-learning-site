@@ -12,7 +12,7 @@ const TOPICS: readonly Topic[] = [
     title: 'Approval and accountability',
     confluence:
       'A Confluence approval workflow can prevent a document from proceeding until required approvals are given, depending on the edition and extensions.',
-    git: 'People make the decisions: one product owner approval and comments on the merge request. Approvals are optional in GitLab CE and do not block a merge, so the course relies on a request template and a manual tech lead review.',
+    git: 'People make the decisions: one product owner approval and comments on the merge request. In the free edition, GitLab CE, approvals are optional and do not block merging. So the tech lead checks by hand, using the request template, that the latest version is approved.',
   },
   {
     title: 'Changes and history',
@@ -66,4 +66,4 @@ const sourcesHtml = SOURCES.map(([label, href]) => `<li><a href="${href}">${labe
   '',
 );
 
-export const comparison = `<details class="beginner-extra" id="why-markdown-git"><summary>Why Markdown and Git instead of a Confluence template and approval workflow</summary><div class="beginner-extra__body"><p>The key is machine-readable requirements. Markdown and OpenSpec provide the source, agents and automation repeatedly check scenarios against code and tests, and people review the evidence and resolve disputed cases.</p>${TOPICS.map(topicHtml).join('')}<p>Tool capabilities:</p><ul>${sourcesHtml}</ul></div></details>`;
+export const comparison = `<details class="beginner-extra" id="why-markdown-git"><summary>Why Markdown and Git instead of a Confluence template and approval workflow</summary><div class="beginner-extra__body"><p>Programs can read requirements in Markdown and OpenSpec. The goal is for AI agents and automation to keep checking code and tests against them, while people check the results and disputed cases.</p>${TOPICS.map(topicHtml).join('')}<p>Tool capabilities:</p><ul>${sourcesHtml}</ul></div></details>`;
