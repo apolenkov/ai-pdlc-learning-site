@@ -108,7 +108,7 @@ await test('the two wide course tables need less than the figure width at 768', 
   }
 });
 
-await test('the four-column team table keeps its cells compact on a tablet', () => {
+await test('no column of the four-column team table takes more than half of a tablet page', () => {
   const columns = tableColumns(guideTeam, 'Кто ведёт каждый этап', 4, /[\s-]+/u);
   assert.equal(columns.length, 4, 'the team table has four columns');
   assert.ok(columns.every((width) => width > 0 && width < 554 / 2));

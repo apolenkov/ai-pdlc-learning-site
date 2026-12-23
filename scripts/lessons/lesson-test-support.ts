@@ -148,7 +148,8 @@ export const hasHebrewLessonTranslation = (text: string, page: string) =>
 export const homeStage = async (index: number): Promise<string> => {
   const first = await readPageSource('docs/pages/sdlc-development/index.html');
   const mark = `<span class="stage__mark" aria-hidden="true">${index + 1}</span>`;
-  return first.split('<li class="stage">').find((stage) => stage.includes(mark)) ?? '';
+  const stages = first.matchAll(/<li class="stage">([^]*?)<\/li>/gu);
+  return [...stages].find(([, stage]) => stage!.includes(mark))?.[1] ?? '';
 };
 
 export const homeStageLinks = (stage: string): (string | undefined)[][] =>
