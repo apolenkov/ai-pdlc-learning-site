@@ -84,6 +84,8 @@ export type LearnerStep = {
   /** Trusted static HTML authored with the course, never user input. */
   figure?: { html: string };
   example?: GuideExample;
+  /** The worked example stands before the actions, so the learner reads it before the task. */
+  exampleBeforeTask?: true;
   examples?: GuideExample[];
   model?: { prompt: string; does: string; check: string[] };
 };
