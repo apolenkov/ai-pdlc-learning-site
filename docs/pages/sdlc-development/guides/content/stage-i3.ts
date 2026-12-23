@@ -92,15 +92,15 @@ export const stage: LearnerGuide = {
             [
               {
                 title: 'change-1 · Input error',
-                lines: ['the customer sees which', 'field to fix'],
+                lines: [['the customer sees which', 'field to fix']],
               },
               {
                 title: 'change-2 · Form reset',
-                lines: ['the form returns', 'to its initial values'],
+                lines: [['the form returns', 'to its initial values']],
               },
               {
                 title: 'change-3 · Term in years',
-                lines: ['2 years and 24 months', 'give one calculation term'],
+                lines: [['2 years and 24 months', 'give one calculation term']],
               },
             ],
           ],
