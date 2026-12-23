@@ -2,7 +2,15 @@
 // Builds subtitles and chapters of the course map film from narration.json and the alignments of both voices.
 //   node tools/build-captions.ts            -> renders/block-map.vtt and renders/block-map.chapters.json
 //   node tools/build-captions.ts --publish  -> video/block-map/*.vtt, chapters and course-film tracks
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  lstatSync,
+  mkdirSync,
+  readFileSync,
+  readlinkSync,
+  renameSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -228,15 +236,23 @@ const writeChapters = ({
   writeFileSync(path, `${JSON.stringify(rows, null, pretty ? 2 : undefined)}\n`);
 };
 
+const linkCopy = (path: string, target: string) => {
+  const existing = lstatSync(path, { throwIfNoEntry: false });
+  if (existing?.isSymbolicLink() && readlinkSync(path) === target) return;
+  const temporary = `${path}.${process.pid}.tmp`;
+  symlinkSync(target, temporary);
+  renameSync(temporary, path);
+};
+
 const publishCaptions = (ruCues: Cue[], enCues: Cue[], timings: ChapterTiming[]) => {
   const home = resolve(root, '..');
   const courseFilm = resolve(home, 'course-film');
   mkdirSync(courseFilm, { recursive: true });
   for (const language of LANGUAGES) {
     const suffix = language === 'ru' ? '' : `.${language}`;
-    const ruTrack = renderVtt(ruCues, language);
-    writeFileSync(resolve(home, `block-map${suffix}.vtt`), ruTrack);
-    writeFileSync(resolve(courseFilm, `ru-audio.${language}.vtt`), ruTrack);
+    const ruName = `block-map${suffix}.vtt`;
+    writeFileSync(resolve(home, ruName), renderVtt(ruCues, language));
+    linkCopy(resolve(courseFilm, `ru-audio.${language}.vtt`), `../${ruName}`);
     writeFileSync(resolve(courseFilm, `en-audio.${language}.vtt`), renderVtt(enCues, language));
     writeChapters({
       path: resolve(home, `block-map.chapters${suffix}.json`),

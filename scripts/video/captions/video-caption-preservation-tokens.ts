@@ -56,9 +56,29 @@ export const protectedTokens = (text: string): string[] => {
     .sort();
 };
 
+const LABEL_NUMBER: Readonly<Record<string, string>> = {
+  one: '1',
+  two: '2',
+  three: '3',
+  four: '4',
+  five: '5',
+  six: '6',
+  seven: '7',
+  eight: '8',
+  nine: '9',
+  ten: '10',
+};
+
+const LETTER_ID: Readonly<Record<string, string>> = { а: 'a', б: 'b', a: 'a', b: 'b' };
+
 export const labelIds = (text: string): string[] =>
-  [...text.matchAll(/(?<![\p{L}\p{N}])\d+[aаbб](?![\p{L}\p{N}])/giu)].map((match) =>
-    match[0]
-      .replace(/[аб]/giu, (letter) => (letter.toLocaleLowerCase('ru-RU') === 'а' ? 'a' : 'b'))
-      .toLocaleLowerCase('en-US'),
-  );
+  [
+    ...text.matchAll(
+      /(?<![\p{L}\p{N}])(?:\d+[aаbб]|(?:one|two|three|four|five|six|seven|eight|nine|ten)[\s-]*[aаbб])(?![\p{L}\p{N}])/giu,
+    ),
+  ].map((match) => {
+    const value = match[0];
+    const letter = (value.at(-1) ?? '').toLocaleLowerCase('ru-RU');
+    const rawNumber = value.slice(0, -1).replace(/[\s-]/gu, '');
+    return `${LABEL_NUMBER[rawNumber.toLowerCase()] ?? rawNumber}${LETTER_ID[letter] ?? letter}`;
+  });
