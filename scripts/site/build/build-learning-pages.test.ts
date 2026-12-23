@@ -8,7 +8,6 @@ import { dirname, join, relative, resolve } from 'node:path';
 import test, { after, before } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { mountCrumbs } from '../../../docs/pages/sdlc-development/route-strip/crumbs.ts';
 import { hasInternalName, publishedTextProblems } from '../../gates/published-text.ts';
 import { outsideRequests, walk } from '../../gates/site-requests.ts';
 import { withoutTags } from '../../lib/html-text.ts';
@@ -123,57 +122,6 @@ await Promise.all([
     assert.doesNotMatch(lesson, /data-offline-download|site-offline\.zip|Без сети/u);
   }),
 
-  test('published course maps show the path from the PDLC landing to the current course', async () => {
-    for (const [page, expected] of [
-      ['intent', 'Намерение и план'],
-      ['index', 'Курс анализа'],
-    ] as const) {
-      const html = await readFile(join(outputDir, `ru/guides/${page}.html`), 'utf8');
-      const body = /<body\b[^>]*>/u.exec(html)![0];
-      const title = /<title>([^<]+)<\/title>/u.exec(html)![1];
-      const [, href, label] = /<a [^>]*data-global-home[^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/u.exec(
-        html,
-      )!;
-      assert.doesNotMatch(html, /data-catalog-return|site-catalog-return/u);
-      assert.equal((html.match(/data-nav-item="map"[^>]*href="\.\.\/#sdlc"/gu) ?? []).length, 1);
-      let rendered = '';
-      const home = { textContent: label, getAttribute: () => href };
-      const nav = {
-        classList: { contains: () => false },
-        querySelector: (selector: string) => (selector === '[data-global-home]' ? home : null),
-        insertAdjacentHTML: (_position: string, markup: string) => {
-          rendered = markup;
-        },
-      };
-      const host = { contains: (node: unknown) => node === nav };
-      const doc = {
-        title,
-        body: {
-          dataset: {
-            course: /data-course="([^"]+)"/u.exec(body)?.[1],
-            stage: /data-stage="([^"]+)"/u.exec(body)?.[1],
-          },
-        },
-        documentElement: { dataset: {} },
-        getElementById: (id: string) => (html.includes(`id="${id}"`) ? {} : null),
-        querySelector: (selector: string) => (selector === '[data-global-nav]' ? nav : host),
-      };
-      Reflect.apply(mountCrumbs, undefined, [doc]);
-      assert.equal(
-        /<li aria-current="page">([^<]*)<\/li>/u.exec(rendered)?.[1]?.replaceAll('\u00a0', ' '),
-        expected,
-        page,
-      );
-      assert.match(rendered, /<li>Карта<\/li>/u);
-      assert.doesNotMatch(rendered, /<a\b[^>]*href="\.\.\/#sdlc"/u);
-      if (page === 'intent') {
-        doc.title = 'Проверка названия · AI PDLC Learning';
-        Reflect.apply(mountCrumbs, undefined, [doc]);
-        assert.match(rendered, /<li aria-current="page">Проверка названия<\/li>/u);
-      }
-    }
-  }),
-
   test('slide 7 keeps numbered cards without arrows across their borders (#37)', async () => {
     const deck = await readFile(join(outputDir, 'ru/analytics-process-sdd.html'), 'utf8');
     const head = deck.slice(0, deck.indexOf('</head>'));
@@ -273,13 +221,14 @@ await Promise.all([
     assert.match(band, /<li class="stage stage--future">/u);
     assert.deepEqual(
       [...html.matchAll(/<section [^>]*id="([^"]+)"/gu)].map(([, id]) => id),
-      ['sdlc', 'intent', 'analysis', 'help'],
+      ['sdlc', 'help'],
     );
+    // Old links to the intent and analysis parts of the landing open the card of the stage.
+    for (const [index, id] of ['intent', 'analysis'].entries())
+      assert.match(band, new RegExp(`<li class="stage" id="${id}">`, 'u'), `stage ${index + 1}`);
     assert.deepEqual(
       [...html.matchAll(/<h3 class="row__title"><a href="([^"]+)"/gu)].map((match) => match[1]),
       [
-        '/ai-pdlc-learning-site/en/intent-maturity-map.html',
-        '/ai-pdlc-learning-site/en/guides/index.html#maturity-levels',
         '/ai-pdlc-learning-site/en/roles.html',
         '/ai-pdlc-learning-site/en/glossary.html',
         '/ai-pdlc-learning-site/en/reading.html',

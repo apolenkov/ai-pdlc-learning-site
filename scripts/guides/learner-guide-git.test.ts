@@ -440,9 +440,10 @@ await test('beginner Git course closes the review gaps: missing commands, terms 
   );
   const crumbs = crumbItems({
     home: { label: 'Карта PDLC', href: '../../' },
+    stage: { label: 'Подготовка', href: 'preparation.html' },
     step: STEPS.find((step) => step.id === '0a'),
   });
-  assert.equal(crumbs.at(-1)?.label, 'Подготовка\u00a0· Markdown, Git, GitLab');
+  assert.equal(crumbs.at(-1)?.label, 'Markdown, Git, GitLab');
   assert.match(
     await readFile('docs/pages/sdlc-development/guides/p2-git.html', 'utf8'),
     /<nav class="footer-nav"[\s\S]*id="next-stage" href="p3-sdd\.html"/u,

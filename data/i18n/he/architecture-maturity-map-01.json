@@ -13,13 +13,11 @@
   "The reviewer checks the rationale, consequences, links, and reconsideration criteria. The approved revision matches the revision referenced by the change.": "הסוקר בודק את נימוקי הבחירה, ההשלכות, הקישורים והקריטריונים לבחינה מחדש. הגרסה שאושרה זהה לגרסה שאליה מפנה השינוי.",
   "Decisions, relationship diagrams, selection criteria, and accepted ADRs in the repository.": "החלטות, תרשים הקשרים, הקריטריונים לבחירה ורשומות ADR שכבר התקבלו במאגר.",
   "Link the accepted decision to the requirement, revision, and conditions for reconsidering it.": "קשרו את ההחלטה שהתקבלה לדרישה ולגרסה המדויקת, וקבעו באילו תנאים יש לבחון את ההחלטה מחדש.",
-  "Next stage: Implementation →": "השלב הבא: מימוש ←",
   "Maturity levels: Architecture and design": "רמות הבשלות של שלב הארכיטקטורה והתכן",
   "Level 1 · The decision is explained": "רמה 1 · ההחלטה מוסברת",
   "Level 2 · Consequences are verifiable": "רמה 2: ההשלכות ניתנות לבדיקה",
   "Level 3 · Decision linked to a change": "רמה 3: ההחלטה קשורה לשינוי",
   "Three team maturity levels for the Architecture and design stage of the PDLC, including how AI can help at each level.": "שלוש רמות בשלות לצוות בשלב הארכיטקטורה והתכן של PDLC, והסיוע שבינה מלאכותית מציעה בכל רמה.",
   "Stage 03 · PDLC": "שלב 03 · PDLC",
-  "Practice: architecture and design →": "תרגול: ארכיטקטורה ותכנון ←",
   "Skip to content": "דילוג לתוכן"
 }

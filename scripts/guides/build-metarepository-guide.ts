@@ -7,6 +7,7 @@ import courseNames from '../../docs/pages/sdlc-development/course-names.json' wi
 import { buildRoute, routeLabel } from '../../docs/pages/sdlc-development/route-strip/model.ts';
 import { nextStep, previousStep } from '../../docs/pages/sdlc-development/route-strip/path.ts';
 import { withoutTags } from '../lib/html-text.ts';
+import { placeOfPage } from '../site/navigation/course-stages.ts';
 import { escapeHtml, renderSiteNavigation } from '../site/navigation/site-navigation-contract.ts';
 
 const route = buildRoute(courseNames, {});
@@ -108,7 +109,9 @@ export const renderMetarepositoryGuide = (markdown: string): string => {
   const summary = /<p>[\s\S]*?<\/p>/u.exec(intro)?.[0] ?? '';
   const start = headings.find(({ id }) => id === 'find-product');
   if (!start) throw new Error('Metarepository guide must keep the find-product section');
-  const navigation = renderSiteNavigation({ section: 'analysis' });
+  const navigation = renderSiteNavigation({
+    place: placeOfPage(`guides/${guide.file}`),
+  });
   return `<!doctype html>
 <!-- Generated from metarepository.md by scripts/guides/build-metarepository-guide.ts. -->
 <html lang="en" data-atmos data-section="analysis">

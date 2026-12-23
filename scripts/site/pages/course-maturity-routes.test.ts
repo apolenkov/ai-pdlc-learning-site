@@ -9,6 +9,7 @@ import { withoutTags } from '../../lib/html-text.ts';
 import { pageOutputPaths } from '../build/pages-route-manifest.ts';
 import { planLearningSite } from '../build/build-learning-pages.ts';
 import { readPageSource } from '../build/page-parts.ts';
+import { COURSE_STAGES } from '../navigation/course-stages.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const siteSource = resolve(root, 'docs/pages/sdlc-development');
@@ -30,17 +31,8 @@ const assertRussianImplementationRoute = (
   assert.ok(implementation && 'content' in implementation);
   assert.match(
     implementation.content,
-    /<a href="\.\/guides\/d1-delivery\.html">Перейти к практикуму разработки/u,
-  );
-  assert.match(
-    implementation.content,
     /<p class="stage-maturity__goal"><strong>Цель:<\/strong> [^<]+<\/p>/u,
     'the implementation map states the stage goal',
-  );
-  assert.match(
-    implementation.content,
-    /<a href="\.\/guides\/d1-delivery\.html#lesson-check">Самопроверка практикума →<\/a>/u,
-    'the implementation map links to the practicum self-check',
   );
 };
 
@@ -126,17 +118,6 @@ await test('the public build publishes addressable maturity maps for stages 03�
       );
       assert.ok(next.length >= 25, `${path} level ${index + 1} has a concrete next action`);
     });
-
-    assert.match(
-      html,
-      /<a href="\.\/guides\/index\.html#maturity-levels">/u,
-      `${path} links to accepted analysis levels`,
-    );
-    assert.doesNotMatch(
-      html,
-      /<nav class="stage-maturity__next"[^>]*>[\s\S]*?<a[^>]*href="\.\/#sdlc"/u,
-      `${path} keeps the map link in the shared menu only`,
-    );
   }
 
   assertRussianImplementationRoute(plan);
@@ -149,7 +130,7 @@ await test('English maturity maps preserve stage identity and all three levels',
     ['04', 'Implementation', 'implementation-maturity-map.html'],
     ['05', 'Testing', 'testing-maturity-map.html'],
     ['06', 'Release', 'release-maturity-map.html'],
-    ['07', 'Observation', 'observation-maturity-map.html'],
+    ['07', 'Monitoring', 'observation-maturity-map.html'],
   ] as const;
   for (const [number, title, path] of englishStages) {
     const page = plan.find((entry) => entry.path === `en/${path}` && 'content' in entry);
@@ -179,7 +160,6 @@ await test('English maturity maps preserve stage identity and all three levels',
         `en/${path} level ${index + 1} has a concrete next action`,
       );
     });
-    assert.match(page.content, /href="\.\/guides\/index\.html#maturity-levels"/u);
     assert.doesNotMatch(page.content, /href="\.\/#sdlc">← PDLC map<\/a>/u);
   }
 });
@@ -209,61 +189,30 @@ await test('the PDLC map opens each maturity map and keeps the existing course r
     );
   }
 
-  assert.match(
-    landing.content,
-    /\/ai-pdlc-learning-site\/en\/guides\/index\.html#maturity-levels/u,
-  );
+  for (const path of ['intent-maturity-map.html', 'analysis-maturity-map.html'])
+    assert.ok(landing.content.includes(`/ai-pdlc-learning-site/en/${path}`), path);
   assert.match(landing.content, /\/ai-pdlc-learning-site\/en\/guides\/index\.html/u);
   assert.match(landing.content, /\/ai-pdlc-learning-site\/en\/guides\/d1-delivery\.html/u);
   assert.match(guideHome, /id="maturity-levels"/u);
 });
 
-await test('maturity maps label nearby practice honestly and name stages without their own lesson', async () => {
+await test('a maturity map leads to the learning of its stage by the switch and to no other page', async () => {
   const plan = await planLearningSite();
-  const page = (path: string): string => {
-    const entry = plan.find((item) => item.path === `ru/${path}` && 'content' in item);
-    assert.ok(entry && 'content' in entry, `ru/${path}`);
-    return entry.content;
-  };
-  assert.match(
-    page('architecture-maturity-map.html'),
-    /href="\.\/guides\/a1-architecture\.html">Практика: архитектура и дизайн →<\/a>/u,
-  );
-  assert.doesNotMatch(
-    page('architecture-maturity-map.html'),
-    /stage-maturity__note|guides\/s3-openspec\.html/u,
-  );
-  assert.match(
-    page('implementation-maturity-map.html'),
-    /href="\.\/guides\/d1-delivery\.html">Перейти к практикуму разработки →<\/a>/u,
-  );
-  assert.doesNotMatch(page('implementation-maturity-map.html'), /stage-maturity__note/u);
-  assert.match(
-    page('testing-maturity-map.html'),
-    /href="\.\/guides\/t1-testing\.html">Практика: тестирование и доказательства →<\/a>/u,
-  );
-  assert.doesNotMatch(
-    page('testing-maturity-map.html'),
-    /stage-maturity__note|guides\/d1-delivery\.html/u,
-  );
-  assert.match(
-    page('release-maturity-map.html'),
-    /href="\.\/guides\/r1-release\.html">Практика: решение о выпуске →<\/a>/u,
-  );
-  assert.doesNotMatch(
-    page('release-maturity-map.html'),
-    /stage-maturity__note|guides\/(?:s3-openspec|d1-delivery|p4-metarepository)\.html/u,
-    'release-maturity-map.html: no misleading practice link',
-  );
-  assert.match(
-    page('observation-maturity-map.html'),
-    /href="\.\/guides\/o1-observation\.html">Практика: наблюдение за результатом →<\/a>/u,
-  );
-  assert.doesNotMatch(
-    page('observation-maturity-map.html'),
-    /stage-maturity__note|guides\/(?:s3-openspec|d1-delivery|p4-metarepository)\.html/u,
-    'observation-maturity-map.html: no misleading practice link or missing-lesson note',
-  );
+  for (const locale of ['en', 'ru', 'he'])
+    for (const { levels, learning } of COURSE_STAGES) {
+      const path = `${locale}/${levels}`;
+      const entry = plan.find((item) => item.path === path && 'content' in item);
+      assert.ok(entry && 'content' in entry, path);
+      const main = entry.content
+        .replace(/<nav\b[^>]*data-global-nav[\s\S]*?<\/nav>/u, '')
+        .replace(/<head>[\s\S]*?<\/head>/u, '');
+      const pages = [...main.matchAll(/<a\b[^>]*\shref="([^"#]+\.html)[^"]*"/gu)]
+        .map(([, href = '']) => href)
+        // The template of an intent is a file to copy, not another course page.
+        .filter((href) => !href.includes('examples/'));
+      assert.deepEqual(pages, [`./${learning}`, `./${levels}`], path);
+      assert.doesNotMatch(main, /stage-maturity__(?:next|links|note)/u, path);
+    }
 });
 
 await test('maturity maps retain working shared navigation in both course build modes', async () => {
@@ -306,11 +255,11 @@ await test('maturity maps retain working shared navigation in both course build 
           `${mode}${suffix} navigation returns to the appropriate PDLC map`,
         );
         assert.ok(
-          map.content.includes('data-nav-item="intent" href="./guides/intent.html"'),
+          map.content.includes('id="menu-stage-1-learning" href="./guides/intent.html"'),
           `${mode}${suffix} navigation opens the intent course from the site root`,
         );
         assert.ok(
-          map.content.includes('data-nav-item="analysis" href="./guides/index.html"'),
+          map.content.includes('id="menu-stage-2-learning" href="./guides/index.html"'),
           `${mode}${suffix} navigation opens the analysis course from the site root`,
         );
         assert.ok(

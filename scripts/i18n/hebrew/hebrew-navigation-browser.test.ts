@@ -322,7 +322,7 @@ await test('HE maps have no route strip, the menu reads right to left and the le
     const order = await page.evaluate(() => {
       const items = [
         ...document.querySelectorAll<HTMLElement>(
-          '.site-topbar__identity > .site-home, .site-topbar__identity > .site-global-link, .language-switch summary',
+          '.site-topbar__identity > :is(.site-home, .site-stages-open, .site-global-link), .language-switch summary',
         ),
       ];
       return {
@@ -335,7 +335,7 @@ await test('HE maps have no route strip, the menu reads right to left and the le
     assert.equal(order.direction, 'rtl', path);
     assert.deepEqual(
       order.labels.map((label) => label.split(/\s+/u)[0]),
-      ['מפה', 'כוונה', 'ניתוח', 'עזרה', 'שפה'],
+      ['מפה', 'שלבים', 'עזרה', 'שפה'],
       `${path}: menu order`,
     );
     assert.ok(

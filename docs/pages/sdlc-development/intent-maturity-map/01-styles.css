@@ -69,21 +69,6 @@
     line-height: 1.5556;
   }
 
-  .intro-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--course-space-1) var(--course-space-6);
-    margin-block-start: var(--course-space-6);
-    font-size: var(--course-text-small);
-    line-height: 1.4286;
-  }
-
-  .intro-actions a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-
   .intent-page > section {
     padding-block: var(--course-space-12);
     border-block-start: 1px solid var(--course-line);
@@ -189,32 +174,6 @@
     font-weight: 700;
   }
 
-  .route-links {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    column-gap: var(--course-space-6);
-  }
-
-  .route-links a {
-    padding-block: var(--course-space-4);
-    border-block-start: 1px solid var(--course-line);
-    font-weight: 700;
-    text-decoration-line: none;
-  }
-
-  .route-links a:hover {
-    text-decoration-line: underline;
-  }
-
-  .route-links small {
-    display: block;
-    margin-block-start: var(--course-space-1);
-    color: var(--course-ink-muted);
-    font-size: var(--course-text-small);
-    font-weight: 400;
-    line-height: 1.4286;
-  }
-
   :root:lang(he) .page-shell :is(h1, h2, h3, h4) {
     letter-spacing: 0;
   }
@@ -263,8 +222,7 @@
       line-height: 1.2;
     }
 
-    .level-grid,
-    .route-links {
+    .level-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }

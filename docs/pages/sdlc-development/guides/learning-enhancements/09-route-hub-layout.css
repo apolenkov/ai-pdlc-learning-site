@@ -427,11 +427,6 @@
 }
 
 @layer overrides {
-  html[data-atmos]:has(body.route-page) body::before,
-  html[data-atmos]:has(body.route-page) body::after {
-    display: none;
-  }
-
   html body.route-page .facts dt,
   html body.route-page .facts dd {
     overflow-wrap: normal;

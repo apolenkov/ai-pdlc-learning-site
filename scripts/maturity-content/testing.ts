@@ -2,7 +2,6 @@ import type { StageMap } from './types.ts';
 
 export const stage = {
   number: '05',
-  title: 'Testing',
   evidence: 'Acceptance criteria, test data, run results, and recorded defects.',
   levels: [
     {

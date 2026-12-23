@@ -5,7 +5,7 @@ import { normalizeTranslationText } from '../core.ts';
 import { CONTEXT_MARK } from '../phrases.ts';
 import { russianTextsOf } from '../russian-catalog-test-support.ts';
 import { compareCaptionQuantities } from './hebrew-vtt-quantities.ts';
-import { GUIDE_VIDEOS } from '../../video/player/guide-video.ts';
+import { ALL_GUIDE_VIDEOS } from '../../video/player/guide-video.ts';
 import { buildLearningSite } from '../../site/build/build-learning-pages.ts';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -247,9 +247,9 @@ await test('spoken amounts and fractions remain comparable after localization', 
   assert.equal(compareCaptionQuantities('двести сорок месяцев', '44 חודשים').matches, false);
 });
 
-await test('every published Hebrew track preserves the original cue and chapter timing', async () => {
+await test('every stored Hebrew track preserves the original cue and chapter timing', async () => {
   const films = [
-    ...GUIDE_VIDEOS,
+    ...ALL_GUIDE_VIDEOS,
     {
       vtt: 'video/landing-route/landing-route.vtt',
       chapters: 'video/landing-route/landing-route.chapters.json',

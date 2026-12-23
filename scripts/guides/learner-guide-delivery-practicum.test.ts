@@ -41,9 +41,9 @@ await test('the delivery practicum renders seven role-led steps after step 5 and
   );
   const crumbs = crumbItems({
     home: { label: 'Карта PDLC', href: '../../' },
-    step: STEPS.find((step) => step.id === 'delivery'),
+    stage: { label: 'Реализация', href: 'd1-delivery.html' },
   });
-  assert.equal(crumbs.at(-1)?.label, 'Разработка\u00a0· Шаг\u00a07\u00a0· Практикум разработки');
+  assert.equal(crumbs.at(-1)?.label, 'Реализация', 'the only page of a stage is its last crumb');
   assert.match(
     renderedStepHtml(html, 2)!,
     /course\/&lt;LOGIN&gt;\/stage-4-limit-credit-amount/u,

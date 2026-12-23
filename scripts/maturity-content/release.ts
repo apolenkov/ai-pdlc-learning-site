@@ -2,7 +2,6 @@ import type { StageMap } from './types.ts';
 
 export const stage = {
   number: '06',
-  title: 'Release',
   evidence:
     'The release record contains a version and verified commit, CI check results, and confirmation that the release works.',
   levels: [

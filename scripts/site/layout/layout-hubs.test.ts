@@ -32,32 +32,34 @@ const rule = (css: string, selector: string): string => {
 };
 
 await test('the root crumb is plain text because the menu carries the only map link', () => {
-  const items = crumbItems({ home: { label: 'Карта PDLC', href: '../#sdlc' }, onMap: true });
+  const stage = { label: 'Анализ требований', href: 'index.html' };
+  const items = crumbItems({ home: { label: 'Карта PDLC', href: '../#sdlc' }, stage });
   const plain = renderCrumbs(items);
   assert.match(plain, /^<nav class="site-crumbs"[^>]*><ol><li>Карта PDLC<\/li>/u);
   assert.doesNotMatch(plain, /<a\b/u, 'the menu already carries the map return');
 });
 
-await test('the intent course page names its own course in the crumb line (#13)', () => {
+await test('a page of a stage names its own stage in the crumb line (#13)', () => {
   const home = { label: 'Карта PDLC', href: '../../' };
+  const stage = { label: 'Намерение и план', href: 'intent.html' };
   assert.deepEqual(
-    crumbItems({ home, onMap: true, mapCourse: 'Намерение и план' }).map((item) => item.label),
+    crumbItems({ home, stage, part: 'learning' }).map((item) => item.label),
     ['Карта PDLC', 'Намерение и план'],
   );
   assert.deepEqual(
-    crumbItems({ home, onMap: true }).map((item) => item.label),
-    ['Карта PDLC', 'Курс анализа'],
-    'the analysis course page keeps its name',
+    crumbItems({ home, stage, part: 'levels' }).map((item) => [item.label, item.href]),
+    [
+      [home.label, home.href],
+      ['Намерение и план', 'intent.html'],
+      ['Уровень зрелости', undefined],
+    ],
+    'the maturity page stands under the learning page of its stage',
   );
   // A step of the intent course: home, the intent course page, the step (frame review of 9a144a71, #5).
   const step = STEPS_INTENT.find((item) => item.id === 'i1');
   assert.ok(step);
   assert.deepEqual(
-    crumbItems({
-      home,
-      step,
-      stepCourse: { label: 'Намерение и план', href: 'intent.html' },
-    }).map((item) => [item.label, item.href]),
+    crumbItems({ home, stage, step }).map((item) => [item.label, item.href]),
     [
       [home.label, home.href],
       ['Намерение и план', 'intent.html'],

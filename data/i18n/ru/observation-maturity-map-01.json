@@ -1,5 +1,4 @@
 {
-  "Observation": "Наблюдение",
   "Recorded pre-release metrics and their sources, post-release measurements, and decisions about detected deviations.": "Зафиксированные до выпуска значения метрик и их источник, результаты измерения после выпуска и решения по обнаруженным отклонениям.",
   "The outcome is measured": "Эффект измеряется",
   "Before release, the team records the target outcome, baseline value or measurement method, data source, review date, and owner.": "До выпуска команда записывает целевой эффект, исходное значение или способ его измерить, источник данных, срок проверки и ответственного.",

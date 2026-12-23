@@ -2,7 +2,6 @@ import type { StageMap } from './types.ts';
 
 export const stage = {
   number: '04',
-  title: 'Implementation',
   goal: 'Implement the accepted change against the requirements and confirm the scenarios with checks. People keep the acceptance decision.',
   evidence:
     'A branch and merge request, verifiable code changes, tests, and the accepted revision.',

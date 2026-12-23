@@ -658,14 +658,6 @@ body:not(.route-page, .calculator-page) .reading-time {
   font-size: var(--course-text-small);
   line-height: 1.4286;
 }
-/* The lesson sheet fills the viewport; contours belong only to the landing and the poster. */
-html[data-atmos]:has(body:not(.route-page)) {
-  background: var(--course-paper-1);
-}
-html[data-atmos]:has(body:not(.route-page)) body::before,
-html[data-atmos]:has(body:not(.route-page)) body::after {
-  display: none;
-}
 @media (width < 480px) {
   body:not(.route-page, .calculator-page) .step-why code,
   body:not(.route-page, .calculator-page) .step-result code {

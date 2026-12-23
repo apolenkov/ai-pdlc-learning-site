@@ -709,9 +709,6 @@
       "count": 3
     },
     "@typescript-eslint/prefer-nullish-coalescing": {
-      "count": 3
-    },
-    "@typescript-eslint/restrict-template-expressions": {
       "count": 1
     },
     "no-nested-ternary": {
@@ -2910,7 +2907,7 @@
   },
   "scripts/site/build/build-learning-pages.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
-      "count": 13
+      "count": 10
     },
     "functional/no-let": {
       "count": 2
@@ -3544,19 +3541,6 @@
       "count": 1
     }
   },
-  "scripts/site/navigation/site-navigation-contract.test.ts": {
-    "no-nested-ternary": {
-      "count": 1
-    }
-  },
-  "scripts/site/navigation/site-navigation-contract.ts": {
-    "no-nested-ternary": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
   "scripts/site/navigation/update-site-navigation.ts": {
     "no-continue": {
       "count": 2
@@ -3683,14 +3667,11 @@
     "max-depth": {
       "count": 4
     },
-    "max-params": {
-      "count": 1
-    },
     "simple-import-sort/imports": {
       "count": 1
     },
     "sonarjs/cognitive-complexity": {
-      "count": 2
+      "count": 1
     }
   },
   "scripts/site/pages/page-next-step.ts": {
@@ -3747,16 +3728,7 @@
     }
   },
   "scripts/site/pages/stage-maturity-pages.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 2
-    },
     "simple-import-sort/imports": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
       "count": 1
     }
   },
@@ -4323,17 +4295,6 @@
       "count": 1
     }
   },
-  "scripts/video/course-film/replaced-films.ts": {
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    },
-    "max-depth": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
   "scripts/video/kit/video-alignment.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 1
@@ -4716,9 +4677,6 @@
   },
   "scripts/video/player/landing-video.ts": {
     "@typescript-eslint/consistent-type-definitions": {
-      "count": 1
-    },
-    "@typescript-eslint/explicit-module-boundary-types": {
       "count": 1
     },
     "@typescript-eslint/no-magic-numbers": {

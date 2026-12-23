@@ -32,6 +32,7 @@ const PAGES = [
   'guides/d1-delivery.html',
   'intent-maturity-map.html',
   'architecture-maturity-map.html',
+  'guides/preparation.html',
   'roles.html',
   'glossary.html',
   'reading.html',

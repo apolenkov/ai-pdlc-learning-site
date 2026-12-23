@@ -2,7 +2,6 @@ import type { StageMap } from './types.ts';
 
 export const stage = {
   number: '07',
-  title: 'Observation',
   evidence:
     'Recorded pre-release metrics and their sources, post-release measurements, and decisions about detected deviations.',
   levels: [

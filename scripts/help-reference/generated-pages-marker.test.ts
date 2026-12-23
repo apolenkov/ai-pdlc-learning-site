@@ -55,7 +55,7 @@ await test('the generator reproduces the course files with their final navigatio
   }
   for (const name of generated) {
     const html = await readPageSource(resolve(directory, name));
-    assert.equal(replaceSiteNavigation(html, { section: 'help' }), html, name);
+    assert.equal(replaceSiteNavigation(html, { place: 'help' }), html, name);
     assert.equal(html, await readPageSource(resolve(pages, name)), name);
   }
 });

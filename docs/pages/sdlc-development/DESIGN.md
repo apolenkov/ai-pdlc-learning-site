@@ -230,22 +230,8 @@ Primary button targets:
 
 ## Page composition
 
-**Menu.** Sticks to the top from 1024 px across the full width, a 1 px line below, no
-frame and no shadow. Below 1024 px the menu scrolls away and only the 48 px route
-strip sticks. Items 14/20, 600, gap 24 px. The current item uses text colour and a
-3 px underline, `aria-current`. On a phone the visible items are Map, Menu and the
-language code RU/EN/HE; the full word of the language control stays in its accessible
-name. Everything else is inside Menu as 48 px rows. The menu is 56 px on a phone and
-64 px from 760 px.
-
-**Route strip.** Under the menu, sticks. The sign is a circle of 28 px: ahead — a
-frame, current — a dark fill, passed — light green, passed self-check — also a check
-mark. From 1280 px group names and the status in two lines are visible; from 1024 px
-only the current group name and the Contents button; up to 1023 px the current sign,
-the title, two arrows and the Contents button. The strip is 48 px wide everywhere;
-its status is two lines of 18 px, the second “N of 4 completed”. Below 1024 px the
-groups are hidden; the step and the arrows remain. The course map has no strip: its
-route is on the screen already.
+**Menu, stages list, part switch, path and route strip.** See
+[DESIGN-NAVIGATION.md](DESIGN-NAVIGATION.md).
 
 **Lesson first screen.** Path, h1, goal, primary button — in that order; at 390 × 844
 all of them are visible without scrolling. Facts (film, what is needed, what comes
@@ -279,20 +265,18 @@ there is no movement.
 
 ## Shared background and special pages
 
-The catalog, the reference pages, the environment page, the course guides, the
-calculator and the public team maps use `atmosphere.css`: static contour lines and a
-tint of the section. Analysis is green, environment is amber, teams are plum,
-reference is blue. The grid of the learning path stays part of the structure, not a
+The catalog, the reference pages, the course guides, the maturity pages and the
+calculator use `atmosphere.css`: an even paper surface without lines, gradients or a tint
+of the section. The grid of the learning path stays part of the structure, not a
 background picture. `site-nav.css` sets the base colours; the local palettes
 guide/env/reference refer to these variables. Navigation, the skip link and the anchor
 offsets are defined there too. The radius of a card or a panel depends on its role;
 unity does not require one shape for a table, a button and a large panel.
 
-Presentations keep their own surfaces, sizes and controls. The maturity map keeps its
-inline SVG, favicon and current CSP. The site contains both atmosphere files
-(`atmosphere.css` and `atmosphere-contours.svg`); a check of their presence does not
-depend on the list of the builder. The external and inline contour lines have the
-same colour, width and mask.
+Presentations keep their own surfaces, sizes and controls. The intent maturity map keeps
+its favicon and current CSP. The site contains `atmosphere.css` and
+`atmosphere-contours.svg`; a check of their presence does not depend on the list of the
+builder.
 
 ## Verification
 

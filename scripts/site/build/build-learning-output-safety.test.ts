@@ -46,8 +46,9 @@ await test('the alternate navigation build replaces stale files and emits a loca
   assert.ok(home.includes('location.replace("guides/index.html" + location.hash)'));
   const menu = await readFile(join(output, 'guides/index.html'), 'utf8');
   assert.match(menu, /data-nav-item="map"[^>]*href="\.\.\/\.\.\/#sdlc"/u);
-  assert.ok(menu.includes('data-nav-item="intent" href="../guides/intent.html"'));
-  assert.ok(menu.includes('data-nav-item="analysis" href="../guides/index.html"'));
+  assert.ok(menu.includes('id="menu-stage-1-learning" href="../guides/intent.html"'));
+  assert.ok(menu.includes('id="menu-stage-2-learning" href="../guides/index.html"'));
+  assert.ok(menu.includes('id="menu-stage-2-levels" href="../analysis-maturity-map.html"'));
   assert.ok(menu.includes('data-nav-item="reference" href="../../#help"'));
   assert.doesNotMatch(menu, /class="language-switch"/u);
   const stale = join(output, 'stale');

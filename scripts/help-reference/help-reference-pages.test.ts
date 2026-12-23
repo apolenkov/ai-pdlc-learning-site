@@ -353,8 +353,11 @@ await test('reference pages land on hash anchors immediately, keeping the reduce
   }
 });
 
-await test('the intent map links to the analysis levels in the course', async () => {
+await test('the intent map sends the reader to other pages only through the menu and the switch', async () => {
   const map = await readPageSource('docs/pages/sdlc-development/intent-maturity-map.html');
-  assert.equal(map.match(/href="guides\/index\.html#maturity-levels"/gu)?.length, 2);
-  assert.doesNotMatch(map, /href="(?:\.\/)?analysis-maturity-map\.html(?:[#?][^"]*)?"/u);
+  const body = map.replace(/<nav\b[^>]*data-global-nav[\s\S]*?<\/nav>/u, '');
+  assert.doesNotMatch(
+    body,
+    /href="[^"]*(?:guides\/(?:index|intent|i\d)[^"]*|-maturity-map)\.html/u,
+  );
 });

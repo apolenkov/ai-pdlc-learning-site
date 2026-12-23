@@ -1,5 +1,4 @@
 {
-  "Testing": "Тестирование",
   "Acceptance criteria, test data, run results, and recorded defects.": "Критерии приемки, тестовые данные, результаты запусков и зарегистрированные дефекты.",
   "Core scenarios are checked": "Проверяются основные сценарии",
   "Check the expected outcome and at least one important boundary case for each accepted change. Record any defects with reproduction steps.": "Для принятого изменения проверяются ожидаемый результат и хотя бы один важный граничный случай. Найденные дефекты записываются со способом воспроизведения.",

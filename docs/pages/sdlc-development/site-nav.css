@@ -1,5 +1,6 @@
 @import url("./site-nav-frame.css");
 @import url("./site-nav-phone.css");
+@import url("./site-nav-stages.css");
 
 @layer shell {
 /* Third navigation level: one compact line under the menu and course strip —

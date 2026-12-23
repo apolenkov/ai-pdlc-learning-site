@@ -1,5 +1,4 @@
 {
-  "Architecture and design": "Архитектура и дизайн",
   "Decisions, relationship diagrams, selection criteria, and accepted ADRs in the repository.": "Решения, схема связей, критерии выбора и принятые ADR в репозитории.",
   "The decision is explained": "Решение объяснено",
   "For a significant technical choice, document the problem, constraints, options considered, and reason for the choice. Record small changes with no architectural impact as such.": "Для существенного технического выбора записаны задача, ограничения, рассмотренные варианты и причина выбора. Небольшие изменения без архитектурного влияния отмечены как таковые.",

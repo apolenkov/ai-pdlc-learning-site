@@ -148,6 +148,18 @@ export const lessonMaturityPage = (path: string): string => {
   return page.content;
 };
 
+/** The switch of the stage leads from the map to the lesson: the map itself has no link and no note. */
+export const assertMapLeavesLinksToSwitch = (path: string): void => {
+  const page = lessonMaturityPage(path);
+  const menu = /<nav\b[^>]*data-global-nav[\s\S]*?<\/nav>/u.exec(page)?.[0];
+  assert.ok(menu, `${path}: the shared menu`);
+  assert.doesNotMatch(
+    page.replace(menu, ''),
+    /<a\b[^>]*href="[^"]*\.html|stage-maturity__note|Своего урока у этапа пока нет/u,
+    path,
+  );
+};
+
 /** The Russian text of an English phrase in one catalog. */
 export const russianLessonText = (text: string, catalog: string): string | undefined =>
   findTranslation(text, loadCatalog(process.cwd(), 'ru', catalog));

@@ -13,14 +13,11 @@
   "The record identifies the version, commit, and environment unambiguously. A responsible person checks the links against CI and the actual release.": "הרשומה מזהה באופן חד-משמעי את הגרסה, הקומיט והסביבה. אדם אחראי בודק את הקישורים מול ה-CI והשחרור בפועל.",
   "After release, the team checks critical user scenarios in the target environment and records success or any detected deviation.": "לאחר השחרור, הצוות בודק תרחישי משתמש קריטיים בסביבת היעד ומתעד הצלחה או כל חריגה שהתגלתה.",
   "Link deviations to the decision to continue the release or stop and go back to the previous version.": "קשרו חריגות להחלטה להמשיך בשחרור או לעצור ולחזור לגרסה הקודמת.",
-  "Next stage: Observation →": "שלב הבא: ניטור ←",
   "Maturity levels: Release": "רמות בשלות: שחרור",
   "Level 1 · The release is reproducible": "רמה 1 · השחרור ניתן לשחזור",
   "Level 2 · The result is checked after release": "רמה 2 · התוצאה נבדקת לאחר השחרור",
   "Level 3 · The release decision is traceable": "רמה 3 · ניתן לעקוב אחר החלטת השחרור",
   "Three team maturity levels for the Release stage of the PDLC, including how AI can help at each level.": "שלוש רמות בשלות של הצוות בשלב השחרור ב-PDLC, וסיוע של בינה מלאכותית בכל רמה.",
   "Stage 06 · PDLC": "שלב 06 · PDLC",
-  "← Previous stage: Testing": "→ שלב קודם: בדיקות",
-  "Practice: release decision →": "תרגול: החלטת שחרור ←",
   "Skip to content": "דילוג לתוכן"
 }

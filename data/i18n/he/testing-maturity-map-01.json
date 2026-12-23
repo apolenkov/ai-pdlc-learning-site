@@ -10,7 +10,6 @@
   "Pass the quality decision and verified revision identifier to the release stage.": "להעביר את ההחלטה בנוגע לאיכות ואת מזהה הגרסה שנבדקה לשלב השחרור.",
   "The test plan covers acceptance criteria and significant risks. Results link to a revision, environment, and data set. The accepting person can see known defects and residual risks.": "תוכנית הבדיקות מכסה את קריטריוני הקבלה והסיכונים החשובים. התוצאות מקושרות לגרסה, לסביבה ולמערך הנתונים; פגמים ידועים וסיכונים נותרים גלויים למי שמקבל את ההחלטה.",
   "Link risks and acceptance criteria to a repeatable regression test suite.": "לקשר את הסיכונים ואת קריטריוני הקבלה למערך בדיקות רגרסיה שניתן להריץ שוב.",
-  "Next stage: Release →": "השלב הבא: שחרור ←",
   "Agree on sufficient evidence and how to decide about residual risks.": "להסכים על סף הוכחה ועל סדר טיפול בסיכונים הנותרים.",
   "Maturity levels: Testing": "רמות בשלות: בדיקות",
   "Level 1 · Core scenarios are checked": "רמה 1: בודקים תרחישים בסיסיים",
@@ -20,7 +19,5 @@
   "The tester confirms the reproduction steps and result against the input revision. List any untested scenarios explicitly.": "הבודק מאשר את שלבי השחזור ואת התוצאה מול הגרסה שהתקבלה לבדיקה. תרחישים שלא נבדקו מפורטים באופן ברור.",
   "Three team maturity levels for the Testing stage of the PDLC, including how AI can help at each level.": "שלוש רמות בשלות לצוות בשלב הבדיקות ב-PDLC, וסיוע של בינה מלאכותית בכל רמה.",
   "Stage 05 · PDLC": "שלב 05 · PDLC",
-  "← Previous stage: Implementation": "→ השלב הקודם: יישום",
-  "Practice: testing and evidence →": "תרגול: בדיקות והוכחות ←",
   "Skip to content": "דילוג לתוכן"
 }

@@ -1,10 +1,7 @@
 import '../../i18n/edition/russian.ts';
 
 import { renderedStepHtml } from '../learner-guide-test-support.ts';
-import {
-  guideInfo,
-  routeLabel,
-} from '../../../docs/pages/sdlc-development/guides/renderer/common.ts';
+import { guideInfo } from '../../../docs/pages/sdlc-development/guides/renderer/common.ts';
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import test from 'node:test';
@@ -22,7 +19,7 @@ import {
   previousStep,
 } from '../../../docs/pages/sdlc-development/route-strip/path.ts';
 import { crumbItems } from '../../../docs/pages/sdlc-development/route-strip/crumbs.ts';
-import { routeState, GROUP_WORDS } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
+import { routeState } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { resolve } from 'node:path';
 import { readPageSource } from '../../site/build/page-parts.ts';
@@ -234,11 +231,19 @@ await test('every stage page keeps its place in the strip and crumb line, goals 
       nextTargets(STEPS, id)[0]?.href,
       `${id}: the right strip arrow leads on`,
     );
-    const crumbs = crumbItems({ home: { label: 'Карта PDLC', href: '../../' }, step });
+    const crumbs = crumbItems({
+      home: { label: 'Карта PDLC', href: '../../' },
+      stage: { label: 'Анализ требований', href: 'index.html' },
+      step,
+    });
     assert.deepEqual(
       crumbs.map((crumb) => crumb.label),
-      ['Карта PDLC', 'Курс анализа', `${GROUP_WORDS[step.group]}\u00a0· ${routeLabel(step)}`],
-      `${id}: the crumb line names site, course and stage`,
+      [
+        'Карта PDLC',
+        'Анализ требований',
+        step.number ? `Шаг\u00a0${step.number}\u00a0· ${step.title}` : step.title,
+      ],
+      `${id}: the crumb line names site, stage and lesson`,
     );
     assert.match(strip, /aria-current="step"/u, `${id}: the current step is marked`);
     assert.match(

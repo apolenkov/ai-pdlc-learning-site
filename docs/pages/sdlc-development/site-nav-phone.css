@@ -25,7 +25,7 @@
   :root body .hero h1 { font-size: var(--course-text-h1-xs); line-height: 1.2; }
   :root .step-list .step-copy > h3 { font-size: var(--course-text-lead); }
 
-  :root body :is(.model-label, .intro-actions a, .repo-link) { white-space: normal; }
+  :root body :is(.model-label, .repo-link) { white-space: normal; }
   :root .repo-title { flex-wrap: wrap; }
   :root :is(.repo-core, .repo-services) { grid-template-columns: minmax(0, 1fr); }
 
@@ -61,7 +61,6 @@
   :root .terminal-copy > .example-toolbar { justify-content: flex-end; margin-bottom: 6px; }
   :root .terminal-copy .copy-example { position: static; }
   :root .level-card h4 { margin-bottom: 12px; }
-  :root .route-links small { margin-top: 10px; }
   :root .bottleneck-callout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   :root :is(.service-item, .maturity-ribbon) { grid-template-columns: minmax(0, 1fr); }
   :root .visual-kicker { display: grid; gap: 6px; }

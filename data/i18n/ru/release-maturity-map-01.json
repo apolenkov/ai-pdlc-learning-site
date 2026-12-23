@@ -1,5 +1,4 @@
 {
-  "Release": "Выпуск",
   "The release record contains a version and verified commit, CI check results, and confirmation that the release works.": "Версия и проверенный коммит в журнале выпуска, результат проверок в CI и подтверждение работы после выпуска.",
   "The release is reproducible": "Выпуск воспроизводим",
   "Record the version, verified commit, and target environment for each release. The team can link the published result to a repository change.": "Для выпуска указаны версия, проверенный коммит и целевая среда. Команда может связать опубликованный результат с изменением в репозитории.",

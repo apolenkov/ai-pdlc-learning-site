@@ -20,12 +20,16 @@ const CRUMBS = {
   'glossary.html': ['Map', 'Reference', 'Glossary'],
   'reading.html': ['Map', 'Reference', 'What to read'],
   'corporate-resources.html': ['Map', 'Reference', 'Resources'],
-  'intent-maturity-map.html': ['Map', 'Intent and plan', 'Intent Maturity Map'],
-  'guides/index.html': ['Map', 'Analysis course'],
+  'intent-maturity-map.html': ['Map', 'Intent and plan', 'Maturity level'],
+  'analysis-maturity-map.html': ['Map', 'Requirements analysis', 'Maturity level'],
+  'guides/index.html': ['Map', 'Requirements analysis'],
+  'guides/preparation.html': ['Map', 'Preparation'],
+  'guides/p4-metarepository.html': ['Map', 'Preparation', 'Product metarepository'],
+  'guides/a1-architecture.html': ['Map', 'Architecture and design'],
   'guides/s4b-legacy.html': [
     'Map',
-    'Analysis course',
-    'Practice · Step 6b · Documenting an existing product',
+    'Requirements analysis',
+    'Step 6b · Documenting an existing product',
   ],
 };
 
@@ -83,7 +87,7 @@ await test('the top of a page', async (t) => {
     }
   });
 
-  await t.test('the crumbs name the menu section of the page', async () => {
+  await t.test('the crumbs name the stage or the section of the page', async () => {
     for (const [path, expected] of Object.entries(CRUMBS)) {
       await page.goto(`${origin}/en/${path}`, { waitUntil: 'load' });
       assert.deepEqual(await readCrumbs(page), expected, path);
