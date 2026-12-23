@@ -32,7 +32,7 @@
   "initial values 3,000,000 ₽, 16%, 240 months; the payment is in whole rubles. 120,000 ₽ / 0% / 12 months → 10,000 ₽; 10,001 ₽ / 0% / 2 months → 5,001 ₽. There are no amount or term limits yet; nothing is stored. These are the product owner's answers, not observations: the product does not exist yet. Record the answers in": "ערכי התחלה 3,000,000 ₽, 16%, 240 חודשים; התשלום ברובלים שלמים. 120,000 ₽ / 0% / 12 חודשים ← 10,000 ₽; 10,001 ₽ / 0% / 2 חודשים ← 5,001 ₽. אין עדיין מגבלות סכום או תקופה; דבר אינו נשמר. אלה תשובות של בעל המוצר, לא תצפיות: המוצר עדיין אינו קיים. רשמו את התשובות ב־",
   "is not needed: there is no integration with an external system and no other triggers or dispute, so no architect is required. In course step 5, there is such a trigger — the bank's system.": "אינו נדרש: אין אינטגרציה עם מערכת חיצונית ואין טריגרים נוספים או מחלוקת, ולכן אין צורך בארכיטקט. בשלב 5 של הקורס יש טריגר כזה — מערכת הבנק.",
   "new requirements of the first change.": "דרישות חדשות לשינוי הראשון.",
-  "meta-repository environment:": "סביבת המאגר־העל:",
+  "meta-repository environment:": "סביבת מאגר־העל:",
   "transfer of the accepted change into the main spec using OpenSpec after implementation.": "העברת השינוי שהתקבל אל המפרט הראשי בעזרת OpenSpec לאחר המימוש.",
   "product owner writes": "בעל המוצר כותב",
   "using the block below. The analyst helps clarify the meaning of the five answers and keeps them in this file.": "בעזרת הבלוק שלמטה. האנליסט מסייע להבהיר את משמעות חמש התשובות ושומר אותן בקובץ הזה.",
