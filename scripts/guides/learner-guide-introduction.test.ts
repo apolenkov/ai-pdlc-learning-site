@@ -272,10 +272,8 @@ await test('feedback rules for the introduction, Markdown/Git and SDD guides: wo
     const terms = rendered.indexOf('id="course-terms"');
     const steps = rendered.indexOf('id="work-steps"');
     const application = rendered.indexOf('class="course-application"');
-    const goal = rendered.slice(
-      rendered.indexOf('class="lesson-goal"'),
-      rendered.indexOf('class="lesson-goal__links"'),
-    );
+    const goalStart = rendered.indexOf('class="lesson-goal"');
+    const goal = rendered.slice(goalStart, rendered.indexOf('</section>', goalStart));
     assert.ok(terms > 0 && terms < steps, `${id}: short glossary stands before the steps`);
     assert.ok(application > steps, `${id}: where to apply it stands after the practice`);
     assert.doesNotMatch(

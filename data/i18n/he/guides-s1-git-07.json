@@ -2,5 +2,6 @@
   "In VS Code: read Staged Changes. In Terminal:": "ב-VS Code: קראו את Staged Changes. בטרמינל:",
   "Commit": "Commit",
   "Review": "Review",
-  "Commit ⟵ a separate line of changes.": "קומית"
+  "Commit ⟵ a separate line of changes.": "קומית",
+  "Start with step 1": "להתחיל בשלב 1"
 }

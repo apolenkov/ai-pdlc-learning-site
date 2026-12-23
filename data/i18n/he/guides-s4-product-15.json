@@ -4,5 +4,6 @@
   "the learning kit. Without installed dependencies, npm may run a global OpenSpec of a different version or fail to choose the executable. If the version does not match, check the installation and CLI path before continuing.": "הערכה הלימודית. ללא התקנת תלויות npm עלול להפעיל OpenSpec גלובלי מגרסה אחרת או להיכשל בבחירת קובץ ההרצה. אם הגרסה אינה תואמת, בדקו את ההתקנה ואת נתיב ה-CLI לפני ההמשך.",
   "Review": "Review",
   "Change": "Change",
-  "Metarepository": "מאגר־על"
+  "Metarepository": "מאגר־על",
+  "Start with step 5": "להתחיל בשלב 5"
 }

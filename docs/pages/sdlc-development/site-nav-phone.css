@@ -86,11 +86,9 @@
   :root .specification-bridge { padding: 16px 12px; }
   :root .opening-context { grid-template-columns: minmax(0, 1fr); }
   :root .comparison th:first-child { width: 14.5rem; }
-  :root:root body .catalog-card h3 { overflow-wrap: break-word; }
   :root .step-instructions h4 { margin-block: 18px 12px; }
 
   /* Lists and notes. */
-  :root .course-map__facts span { margin-bottom: 8px; }
   :root .step-git-note { margin-top: 16px; }
   :root .step-actions li > :is(ul, ol) { margin-block: 12px; }
   :root .mockup-gitlab__path { margin-bottom: 16px; }

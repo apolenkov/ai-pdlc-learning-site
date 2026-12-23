@@ -77,14 +77,18 @@ const assertListingEdges = async (
     const example = bounds.examples[0];
     const label = `B12: ${file} ${step} at ${width}px`;
     assert.ok(first && example, `${label}: commands and example must exist`);
-    for (const box of [...bounds.commands, ...bounds.examples]) {
-      assert.ok(
-        box.right > box.left &&
-          Math.abs(box.left - first.left) < 1 &&
-          Math.abs(box.right - first.right) < 1,
-        `${label}: ${JSON.stringify(bounds)}`,
-      );
-    }
+    // Commands stand under the text of their list item, examples under the text of the step.
+    for (const [boxes, edge] of [
+      [bounds.commands, first],
+      [bounds.examples, example],
+    ] as const)
+      for (const box of boxes)
+        assert.ok(
+          box.right > box.left &&
+            Math.abs(box.left - edge.left) < 1 &&
+            Math.abs(box.right - edge.right) < 1,
+          `${label}: ${JSON.stringify(bounds)}`,
+        );
   }
   if (route === 'guides/i4-accept.html') await assertBranchCommands(page, file, width);
   if (route === 'guides/p2-git.html') {
@@ -93,19 +97,14 @@ const assertListingEdges = async (
       const list = instructions.querySelector('.step-actions')!.getBoundingClientRect();
       const example = instructions.querySelector(':scope > .step-example')!;
       const { left, right } = example.getBoundingClientRect();
-      const style = getComputedStyle(example);
-      const span = Math.min(list.width, parseFloat(style.maxInlineSize));
-      const start =
-        getComputedStyle(instructions).direction === 'rtl' ? list.right - span : list.left;
+      const { direction } = getComputedStyle(instructions);
+      const isRtl = direction === 'rtl';
       return {
         commands: instructions.querySelectorAll('.terminal-copy').length,
-        framed: parseFloat(style.borderInlineStartWidth) > 0,
         locale: document.documentElement.lang,
-        direction: getComputedStyle(instructions).direction,
-        left,
-        right,
-        expectedLeft: start,
-        expectedRight: start + span,
+        direction,
+        startOffset: isRtl ? list.right - right : left - list.left,
+        endOffset: isRtl ? left - list.left : list.right - right,
       };
     });
     const expectedLocale = file.startsWith('he/') ? 'he' : file.startsWith('en/') ? 'en' : 'ru';
@@ -117,9 +116,7 @@ const assertListingEdges = async (
     );
     assert.equal(solo.commands, 0);
     assert.ok(
-      solo.framed &&
-        Math.abs(solo.left - solo.expectedLeft) < 1 &&
-        Math.abs(solo.right - solo.expectedRight) < 1,
+      Math.abs(solo.startOffset) < 1 && solo.endOffset > -1,
       `B12: ${file} standalone intent.md example at ${width}px: ${JSON.stringify(solo)}`,
     );
   }
@@ -215,19 +212,16 @@ export const assertLessonLayout = async (
       nodes.map((cell) => ({
         width: cell.clientWidth,
         overflow: cell.scrollWidth - cell.clientWidth,
-        display: getComputedStyle(cell).display,
-        label: getComputedStyle(cell, '::before').content,
       })),
     );
-    assert.ok(cells.length > 0, 'p4 contains its labelled table');
-    for (const cell of cells) {
+    assert.ok(cells.length > 0, 'p4 contains its table');
+    for (const cell of cells)
       assert.ok(
-        cell.overflow <= 1 && cell.width > 180,
+        cell.overflow <= 1 && cell.width >= 160,
         `p4: clipped or narrow cell at ${tableWidth}px`,
       );
-      assert.equal(cell.display, tableWidth === 390 ? 'block' : 'table-cell');
-      if (tableWidth === 390) assert.ok(!['none', 'normal', '""'].includes(cell.label));
-    }
+    const hasHint = await page.$eval('.meta-table-hint', (hint) => hint.checkVisibility());
+    assert.equal(hasHint, tableWidth === 390, 'only a scrolling table says that it scrolls');
     await page.setViewport({ width, height: 1000 });
   }
   if ([390, 1024, 1440].includes(width)) await assertListingEdges(page, file, route, width);

@@ -9,5 +9,6 @@
   "In VS Code: when the organizer asks, open the latest commit. In Terminal:": "ב-VS Code: לבקשת המארגן פתחו את הקומיט האחרון. בטרמינל:",
   "In VS Code: read Staged Changes. In Terminal:": "ב-VS Code: קראו את Staged Changes. בטרמינל:",
   "Next": "הבא",
-  "Commit": "Commit"
+  "Commit": "Commit",
+  "Start": "להתחיל"
 }

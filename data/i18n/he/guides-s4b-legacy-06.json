@@ -11,5 +11,6 @@
   "Check that every decision names its source, tasks.md contains only the reconciliation actually performed, and the main specification is not edited by hand. Worked example:": "בדקו שכל החלטה מציינת מקור, ש-tasks.md מכיל רק השוואה שבוצעה בפועל, ושאת המפרט הראשי לא עורכים ביד. דוגמה מוכנה:",
   "Term: observations outrank documents — a whole number of months from 1, with no upper limit; the term limit is a separate change.": "תקופה: תצפיות חשובות יותר מהמסמכים — מספר שלם של חודשים מ-1, ללא גבול עליון; הגבלת התקופה היא שינוי נפרד.",
   "acceptance rule and merge request guide": "כלל הקבלה ובקשת המיזוג",
-  "resolution of the six discrepancies and a preview of the main specification": "פתרון שש הסתירות ותצוגה מקדימה של המפרט הראשי"
+  "resolution of the six discrepancies and a preview of the main specification": "פתרון שש הסתירות ותצוגה מקדימה של המפרט הראשי",
+  "Start": "להתחיל"
 }

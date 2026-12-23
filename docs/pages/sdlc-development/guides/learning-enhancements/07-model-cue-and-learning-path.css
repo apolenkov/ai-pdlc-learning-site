@@ -50,11 +50,6 @@
   .lesson-goal ul {
     max-width: 72ch;
   }
-  .lesson-goal__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 24px;
-  }
   .beginner-extra[open],
   .step-trouble[open],
   .step-platforms[open],

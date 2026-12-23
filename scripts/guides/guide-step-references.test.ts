@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { withoutTags } from '../lib/html-text.ts';
 import names from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { renderGuide } from './learner-guide-test-support.ts';
-import { readLearningEnhancementsCss } from '../site/build/learning-enhancements-css.ts';
+import { openBuiltSitePage } from '../lib/browser-test-support.ts';
 
 const pages = new Set(Object.values(names.guides).map(({ file }) => file));
 const linkMark = (file: string) => `⟦${file}⟧`;
@@ -110,25 +110,41 @@ await test('the reference check catches holes, inflections, unknown steps beside
   ]);
 });
 
-await test('the instruction contents list has neither a height limit nor internal scrolling', async () => {
-  const guide = await readFile(
-    new URL('../../docs/pages/sdlc-development/guides/guide.css', import.meta.url),
-    'utf8',
+await test('the instruction contents scroll inside and keep the current item visible', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'lesson-toc-');
+  await page.setViewport({ width: 1440, height: 600 });
+  await page.goto(`${origin}/ru/guides/p2-git.html`, { waitUntil: 'load' });
+  await page.evaluate(() => {
+    document.getElementById('step-10')?.scrollIntoView({ block: 'start' });
+  });
+  await page.evaluate(
+    () =>
+      new Promise<void>((done) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 80))),
+      ),
   );
-  const css = (guide + (await readLearningEnhancementsCss())).replace(/\/\*[\s\S]*?\*\//gu, '');
-  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/gu)].filter(([, selectors]) =>
-    /\.step-toc\s*(?:>\s*)?ol(?:\s|,|$)/u.test(selectors!),
-  );
-  assert.ok(rules.length);
-  for (const [rule, , declarations] of rules) {
-    for (const declaration of declarations!.split(';')) {
-      const [property, value] = declaration.trim().split(/\s*:\s*/u);
-      if (/^(?:max-)?(?:height|block-size)$/u.test(property ?? ''))
-        assert.match(value ?? '', /^(?:none|auto)(?:\s*!important)?$/iu, rule);
-      if (/^overflow(?:-[xy]|-block|-inline)?$/u.test(property ?? ''))
-        assert.doesNotMatch(value ?? '', /(?:auto|scroll|hidden|clip)/iu, rule);
-    }
-  }
+  const state = await page.evaluate(() => {
+    const toc = document.getElementById('step-toc');
+    if (!toc) throw new Error('the contents are missing');
+    const current = toc.querySelector<HTMLAnchorElement>('a[aria-current="location"]');
+    if (!current) throw new Error('the current contents item is not marked');
+    const tocBox = toc.getBoundingClientRect();
+    const itemBox = current.getBoundingClientRect();
+    return {
+      href: current.getAttribute('href'),
+      scrollsInside: toc.scrollHeight > toc.clientHeight,
+      visible:
+        itemBox.top >= tocBox.top - 1 &&
+        itemBox.bottom <= tocBox.bottom + 1 &&
+        itemBox.top >= 0 &&
+        itemBox.bottom <= innerHeight,
+      tocInView: tocBox.top >= 0 && tocBox.bottom <= innerHeight,
+    };
+  });
+  assert.equal(state.href, '#step-10', 'the current step follows the scroll position');
+  assert.equal(state.scrollsInside, true, 'a long contents list scrolls inside its own column');
+  assert.equal(state.visible, true, 'the current contents item stays visible');
+  assert.equal(state.tocInView, true, 'the contents list stays in the viewport');
 });
 
 await test('the Git contents expose fourteen numbered links in reading order', async () => {

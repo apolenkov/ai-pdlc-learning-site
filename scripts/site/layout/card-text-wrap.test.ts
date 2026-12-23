@@ -25,7 +25,7 @@ const HEADING_SELECTOR = /(?:^|[\s,>+~(])h[12](?=[\s,.:>+~)]|$)/u;
  * the LAST compound of a selector is html, body, main or .meta-content (classes and pseudo-classes allowed on it). */
 const CONTAINER_LAST = /^(?:(?:html|body|main)(?:[.:#[][^\s]*)?|\.meta-content(?:[:[][^\s]*)?)$/u;
 const isContainer = (selector: string): boolean =>
-  selector.split(',').some((part) =>
+  selector.split(/,(?![^(]*\))/u).some((part) =>
     CONTAINER_LAST.test(
       part
         .trim()
@@ -78,13 +78,12 @@ await test('the stylesheet for the retired scales page is absent from the source
 });
 
 await test('course and guide headings keep a word whole, cards and cells may wrap it', () => {
-  const guidePhone = guide.match(/@media \(max-width: 760px\) \{([\s\S]*?)\n\}/u)?.[1] ?? '';
-  assert.match(
-    guidePhone,
-    /\.hero h1 \{[^}]*overflow-wrap: normal/u,
-    'the guide heading on a phone',
+  const heroHeading = rule(
+    guide,
+    "body:not(.route-page, .calculator-page, [data-stage='metarepo']) .hero h1",
   );
-  assert.match(guidePhone, /\.hero h1 \{[^}]*hyphens: manual/u, 'the guide heading on a phone');
+  assert.match(heroHeading, /overflow-wrap: normal/u, 'the guide heading keeps words whole');
+  assert.match(heroHeading, /hyphens: manual/u, 'the guide heading keeps words whole');
   assert.match(
     rule(
       routeHub,

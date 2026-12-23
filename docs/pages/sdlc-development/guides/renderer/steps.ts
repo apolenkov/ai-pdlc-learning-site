@@ -10,6 +10,8 @@ import {
   renderPlatformActions,
 } from './examples.ts';
 import { renderLevels } from './levels.ts';
+import { minutes, routeState } from '../../route-strip/model.ts';
+import { STEPS, STEPS_INTENT } from '../../route-strip/steps.ts';
 
 const renderWhy = (why: string | undefined): string => {
   if (!why) return '';
@@ -97,11 +99,19 @@ export const steps = (items: LearnerStep[], id: GuideId, archiveNote: string) =>
         ? `<details class="step-additional"><summary>Additional</summary><div>${additionalSections(optional)}</div></details>`
         : '';
       const last = index === items.length - 1;
-      const stepNav = `<p class="step-nav"><a class="${last ? 'step-follow-up' : 'step-next'}" href="${escapeHtml(item.nextUse.href)}">${last ? `Next: ${escapeHtml(item.nextUse.label ?? '')}` : 'Next step →'}</a>${items.length >= 4 ? `<a class="step-next step-next--toc" href="#step-toc">↑ Guide steps</a>` : ''}</p>`;
-      return `<li id="${stepAnchor(item, index)}"><span class="step-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><div class="step-copy"><h3>${item.title}</h3>${item.legacyAnchor ? `<span id="${escapeHtml(item.legacyAnchor)}"></span>` : ''}${renderWhy(item.why)}${levels}${figure}${instructions}${renderMockup(item.mockup)}${renderVariantB(item)}${separateVariants ? gitNote : ''}${evidence.lead}<p class="step-result"><strong>Result:</strong> ${item.result}</p><div class="step-tail">${trouble}${supplement}</div>${stepNav}</div></li>`;
+      const stepNav = `<p class="step-nav"><a class="${last ? 'step-follow-up' : 'step-next'}" href="${escapeHtml(item.nextUse.href)}">${last ? `Next: ${escapeHtml(item.nextUse.label ?? '')}` : 'Next step →'}</a></p>`;
+      return `<li id="${stepAnchor(item, index)}"><span class="step-number" aria-hidden="true">${index + 1}</span><div class="step-copy"><h3>${item.title}</h3>${item.legacyAnchor ? `<span id="${escapeHtml(item.legacyAnchor)}"></span>` : ''}${renderWhy(item.why)}${levels}${figure}${instructions}${renderMockup(item.mockup)}${renderVariantB(item)}${separateVariants ? gitNote : ''}${evidence.lead}<p class="step-result"><strong>Result:</strong> ${item.result}</p><div class="step-tail">${trouble}${supplement}</div>${stepNav}</div></li>`;
     })
     .join('')}</ol>`;
-export const renderStepToc = (items: LearnerStep[]) =>
-  items.length === 0
-    ? ''
-    : `<nav class="step-toc" id="step-toc" aria-labelledby="step-toc-title"><h2 id="step-toc-title">Guide steps</h2><ol>${items.map((item, index) => `<li><a href="#${stepAnchor(item, index)}">${item.title}</a></li>`).join('')}</ol></nav>`;
+const CLOSE_ICON =
+  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+
+export const renderStepToc = (items: LearnerStep[], id: GuideId) => {
+  if (items.length === 0) return '';
+  const steps = STEPS.some((entry) => entry.id === id) ? STEPS : STEPS_INTENT;
+  const state = routeState(steps, id, new Set());
+  const links = items
+    .map((item, index) => `<li><a href="#${stepAnchor(item, index)}">${item.title}</a></li>`)
+    .join('');
+  return `<nav class="step-toc" id="step-toc" popover aria-labelledby="step-toc-title"><h2 id="step-toc-title">Contents</h2><button class="step-toc__close" type="button" popovertarget="step-toc" popovertargetaction="hide" aria-label="Close">${CLOSE_ICON}</button><ol>${links}<li><a href="#lesson-check">Self-check</a></li></ol><p class="step-toc__time"><span class="step-toc__passed">completed ${minutes(state.passedSeconds)} · </span>remaining ${minutes(state.leftSeconds)} videos</p></nav>`;
+};

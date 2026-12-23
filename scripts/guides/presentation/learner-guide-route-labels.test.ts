@@ -151,7 +151,7 @@ const assertRouteLabels = (html: string, page: string): void => {
 const assertInnerStepLabels = (html: string, page: string): void => {
   const count = [...html.matchAll(/class="step-number"/gu)].length;
   assert.match(html, /id="work-steps"><h2>Шаги<\/h2>/u, `${page}: steps section title`);
-  assert.match(html, /id="step-toc-title">Шаги инструкции<\/h2>/u, `${page}: steps TOC title`);
+  assert.match(html, /id="step-toc-title">Содержание<\/h2>/u, `${page}: steps TOC title`);
   if (html.includes('id="level-choice-title"')) {
     assert.match(
       html,

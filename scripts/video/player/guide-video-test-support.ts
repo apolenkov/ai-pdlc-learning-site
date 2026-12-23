@@ -252,14 +252,12 @@ export const playerFixture = (
       selector === '[data-watch]' ? watch : selector === '[data-again]' ? again : null,
   };
   const video = createVideoStub();
-  const goalFold = Object.assign(new EventTarget(), { open: false });
   const disclosure = Object.assign(new EventTarget(), { open: false });
   const elements: Record<string, unknown> = {
     video,
     ...(!slot && { '.lesson-video__disclosure': disclosure }),
   };
   const section = {
-    closest: (selector: string) => (!slot && selector === 'details.lesson-goal' ? goalFold : null),
     id: '',
     className: '',
     innerHTML: '',
@@ -318,7 +316,6 @@ export const playerFixture = (
     video,
     watch,
     disclosure,
-    goalFold,
   };
 };
 

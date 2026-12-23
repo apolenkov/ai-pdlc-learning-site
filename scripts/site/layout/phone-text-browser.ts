@@ -153,10 +153,14 @@ const covers = (a: Line, b: Line, allowed: number): boolean => {
   return across > 3 && down > Math.max(3, height * allowed);
 };
 
+/** An ellipsis makes the browser report one line of text twice: in full and shortened. */
+const isSameLine = (a: Line, b: Line): boolean => a.node === b.node && a.top === b.top;
+
 const findOverlaps = (lines: Line[], mode: ScaleMode, problems: Set<string>): void => {
   for (const [index, a] of lines.entries())
     for (const b of lines.slice(index + 1)) {
       if (b.top >= a.bottom) break;
+      if (isSameLine(a, b)) continue;
       if (covers(a, b, mode === 'frozen' && a.block === b.block ? SQUEEZED : EDGE))
         problems.add(
           `${a.floating === b.floating ? 'overlap' : 'covered'}: ${a.text} × ${b.text} — ${a.place} × ${b.place}`,

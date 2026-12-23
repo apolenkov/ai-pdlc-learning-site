@@ -71,6 +71,7 @@ export const BROWSER_RENDERERS: ReadonlySet<string> = new Set([
   'figures.ts',
   'mode-switch.ts',
   'screenshot-dialog.ts',
+  'toc-current.ts',
 ]);
 
 export type ScriptText = Readonly<{ file: string; text: string }>;

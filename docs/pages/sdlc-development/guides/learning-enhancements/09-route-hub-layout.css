@@ -2,6 +2,7 @@
   /* Course home pages (guides/index.html and guides/intent.html). */
   .route-page > .shell {
     width: min(1376px, calc(100% - (2 * var(--course-page-gutter))));
+    margin-inline: auto;
     padding-block: 0 96px;
   }
 

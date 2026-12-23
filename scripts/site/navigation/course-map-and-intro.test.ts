@@ -57,10 +57,16 @@ await test('the extra card on the course map is visibly secondary to the prepara
   assert.match(rule(css, '.course-map__kind'), /color:\s*var\(--course-ink-muted\)/u);
 });
 
-await test('the intro card keeps its own height and the contents beside it is compact', async () => {
+await test('the lesson stack starts with its learning goals and keeps the contents beside the reading column', async () => {
   const css = await enhancements('09-step-layout.css');
-  assert.match(rule(css, '.lesson-intro>.card--prep'), /align-self:start/u);
-  assert.match(rule(css, '.lesson-intro>.step-toc ol'), /gap:0/u);
-  // 2 px above and below a 24 px line keeps every link a 24 px target.
-  assert.match(rule(css, '.lesson-intro>.step-toc a'), /padding:2px 0/u);
+  assert.match(
+    css,
+    /body:not\([^)]*\) \.lesson-goal \{[^}]*min-width: 0/u,
+    'the learning goal section is a plain block',
+  );
+  assert.match(
+    css,
+    /body:not\([^)]*\) #guide-content \{[\s\S]*?grid-template-columns: 232px minmax\(0, 1fr\)/u,
+    'the contents stand in the margin column',
+  );
 });

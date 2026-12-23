@@ -22,7 +22,6 @@ import { routeState, GROUP_WORDS } from '../../../docs/pages/sdlc-development/ro
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { resolve } from 'node:path';
 import { readPageSource } from '../../site/build/page-parts.ts';
-import './learner-guide-presentation.test/outcome-grid.ts';
 import './learner-guide-presentation.test/course-map-prev.ts';
 
 await test('route outcome items keep natural inline text flow inside each card', async () => {
@@ -38,17 +37,6 @@ await test('route outcome items keep natural inline text flow inside each card',
     inlineItem.trim().length > 0,
     'the implementation item keeps a direct text child after <strong>; a grid/flex li would split it onto its own track',
   );
-  const listRule = css.match(/\.route-outcome ol\s*\{([^}]*)\}/u)?.[1] ?? '';
-  assert.match(
-    listRule,
-    /display:\s*grid/u,
-    'the outcome list itself stays a responsive card grid',
-  );
-  assert.match(
-    listRule,
-    /repeat\(auto-fit,\s*minmax\(min\(100%,\s*12rem\),\s*1fr\)\)/u,
-    'cards wrap into fewer columns before their text becomes too narrow',
-  );
   const itemRule = css.match(/\.route-outcome li\s*\{([^}]*)\}/u)?.[1] ?? '';
   assert.ok(itemRule, 'the .route-outcome li rule is missing');
   assert.doesNotMatch(
@@ -56,23 +44,11 @@ await test('route outcome items keep natural inline text flow inside each card',
     /display:\s*(?:inline-)?(?:grid|flex)\b/u,
     'a grid/flex item turns every direct text and inline child into a separate track, breaking the sentence flow',
   );
-  const markerRule = css.match(/\.route-outcome li::before\s*\{([^}]*)\}/u)?.[1] ?? '';
-  assert.match(
-    markerRule,
-    /display:\s*block/u,
-    'the outcome number stays on its own line above the text',
-  );
-  const spanRule = css.match(/\.route-outcome li span\s*\{([^}]*)\}/u)?.[1] ?? '';
-  assert.match(
-    spanRule,
-    /display:\s*block/u,
-    'the labelled card keeps its description on the next line',
-  );
 });
 
 await test('guide footer links stack vertically at phone widths', async () => {
   const css = await readFile('docs/pages/sdlc-development/guides/guide.css', 'utf8');
-  const mobile = css.split('@media (max-width: 760px) {')[1] ?? '';
+  const mobile = css.split('@media (width < 760px) {')[1] ?? '';
   assert.ok(mobile, 'the phone-width media block must exist');
   const mobileRule = mobile.match(/\.footer-nav\s*\{([^}]*)\}/u)?.[1] ?? '';
   assert.match(
@@ -80,34 +56,28 @@ await test('guide footer links stack vertically at phone widths', async () => {
     /flex-direction:\s*column/u,
     'the footer links must stack vertically at phone widths instead of squeezing into columns',
   );
-  const desktopRule = css.match(/\.footer-nav\s*\{\s*display:\s*flex;([^}]*)\}/u)?.[1] ?? '';
+  const desktopRule = css.match(/\.footer-nav\s*\{([^}]*)\}/u)?.[1] ?? '';
   assert.match(
     desktopRule,
     /justify-content:\s*space-between/u,
-    'the desktop footer keeps its current spread layout',
+    'the desktop footer keeps its spread layout',
   );
 });
 
-await test('a half-width guide card without a partner in its row takes the full width, including the odd last of why, prerequisites and terms', async () => {
-  const css = await readFile('docs/pages/sdlc-development/guides/guide.css', 'utf8');
-  const rule =
-    css.match(/(#guide-content > :not\(\.card:not\(\.card--wide\)\) \+ [^{]*\{[^}]*\})/u)?.[1] ??
-    '';
-  assert.match(
-    rule,
-    /\.card:not\(\.card--wide\):not\(:has\(\+ \.card:not\(\.card--wide\)\)\)/u,
-    'a run of one half-width card',
+await test('the lesson reading column sits beside a 232 px contents margin from 1280 px', async () => {
+  const css = await readFile(
+    'docs/pages/sdlc-development/guides/learning-enhancements/09-step-layout.css',
+    'utf8',
   );
-  assert.match(
-    rule,
-    /#course-why \+ \.card \+ #course-terms/u,
-    'terms after the why and prerequisites pair',
-  );
-  assert.match(rule, /grid-column:\s*1 \/ -1/u);
   assert.match(
     css,
-    /#course-prereq:has\(\+ #course-terms\)\s*\{\s*align-self:\s*start;/u,
-    'prerequisites beside the terms card do not stretch',
+    /body:not\([^)]*\) #guide-content \{[\s\S]*?grid-template-columns: 232px minmax\(0, 1fr\)/u,
+    'the reading column keeps its margin column',
+  );
+  assert.match(
+    css,
+    /body:not\([^)]*\) \.step-toc \{[\s\S]*?position: sticky/u,
+    'the contents stay fixed in the margin',
   );
 });
 

@@ -95,7 +95,7 @@ await test('the chapter buttons keep the focus ring inside the scroll box and at
     for (const side of radii)
       assert.ok(
         ruleBodies(css, corner).some((body) =>
-          new RegExp(`border-${side}-radius:\\s*11px`, 'u').test(body),
+          new RegExp(`border-${side}-radius:\\s*var\\(--course-radius-sm\\)`, 'u').test(body),
         ),
         `${corner} follows the rounded clip of the list (${side})`,
       );
