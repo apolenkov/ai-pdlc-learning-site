@@ -9,7 +9,7 @@ export type ReferenceRole = Readonly<{
   evidence: string;
 }>;
 
-type ReferenceGlossaryEntry = Readonly<{ term: string; definition: string }>;
+export type ReferenceGlossaryEntry = Readonly<{ term: string; definition: string }>;
 
 export type ReferenceGlossaryGroup = Readonly<{
   key: string;
@@ -19,6 +19,13 @@ export type ReferenceGlossaryGroup = Readonly<{
 }>;
 
 export type ReferenceSource = Readonly<{ label: string; url: string }>;
+
+/** An outside article of the reading page: it has a publication date or the date of its last update. */
+export type ReadingArticle = Readonly<
+  { title: string; url: string; benefit: string } & (
+    { published: string; updated?: never } | { updated: string; published?: never }
+  )
+>;
 
 export type HelpReferenceCatalog = Readonly<{
   roles: readonly ReferenceRole[];

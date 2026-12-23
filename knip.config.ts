@@ -8,11 +8,13 @@ const config: KnipConfig = {
     'docs/pages/sdlc-development/analytics-process-sdd/*.js',
     'docs/pages/sdlc-development/course-motion.ts',
     'docs/pages/sdlc-development/examples/credit-calculator.ts',
+    'docs/pages/sdlc-development/glossary-filter.ts',
     'docs/pages/sdlc-development/guides/assets/video/guide-video.ts',
     'docs/pages/sdlc-development/guides/assets/video/landing-captions.ts',
     'docs/pages/sdlc-development/guides/guide-data.ts',
     'docs/pages/sdlc-development/landing.ts',
     'docs/pages/sdlc-development/map-progress.ts',
+    'docs/pages/sdlc-development/not-found.ts',
     'scripts/i18n/hebrew/runtime.ts',
 
     // Standalone maintenance tools run by hand.

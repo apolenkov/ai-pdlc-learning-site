@@ -49,9 +49,23 @@ function fail(message: string): never {
   throw new Error(`Help reference catalog: ${message}`);
 }
 
+/** The permanent address of a term on the glossary page; every language keeps the English one. */
+export const termAnchor = (term: string): string =>
+  `term-${term
+    .toLowerCase()
+    .replaceAll(/[^\p{L}\p{N}]+/gu, '-')
+    .replaceAll(/^-|-$/gu, '')}`;
+
 const requireVisible = (value: unknown, subject: string): void => {
   if (typeof value !== 'string' || value.trim() === '')
     fail(`${subject} has an empty visible field`);
+};
+
+/** Two terms must not share one address: the link would open only the first of them. */
+const claimAnchor = (anchors: Set<string>, term: string): void => {
+  const anchor = termAnchor(term);
+  if (anchors.has(anchor)) fail(`glossary term "${term}" repeats the address "${anchor}"`);
+  anchors.add(anchor);
 };
 
 const validateRoleCards = (roles: readonly ReferenceRole[]): void => {
@@ -74,6 +88,7 @@ export const validateHelpReferenceCatalog = (catalog: HelpReferenceCatalog): voi
   validateRoleCards(catalog.roles);
   const keys = new Set<string>();
   const terms = new Set<string>();
+  const anchors = new Set<string>();
   for (const { key, label, description, entries } of catalog.glossaryGroups) {
     requireVisible(key, 'glossary group key');
     requireVisible(label, `glossary group "${key}" label`);
@@ -86,6 +101,7 @@ export const validateHelpReferenceCatalog = (catalog: HelpReferenceCatalog): voi
       requireVisible(definition, `glossary term "${term}" definition`);
       if (terms.has(term)) fail(`duplicate glossary term "${term}"`);
       terms.add(term);
+      claimAnchor(anchors, term);
     }
   }
   for (const source of catalog.sources) {

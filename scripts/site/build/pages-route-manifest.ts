@@ -6,6 +6,7 @@ export const pageOutputPaths = [
   'harness-levels.html',
   'roles.html',
   'glossary.html',
+  'reading.html',
   'intent-maturity-map.html',
   'architecture-maturity-map.html',
   'implementation-maturity-map.html',

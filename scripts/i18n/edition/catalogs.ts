@@ -44,6 +44,7 @@ const SOURCE_CATALOGS: readonly (readonly [RegExp, string])[] = [
   [/\/guides\/content\/intent-figure/u, 'guides-p1-zachem'],
   [/^scripts\/help-reference\/role/u, 'roles'],
   [/^scripts\/help-reference\/glossary/u, 'glossary'],
+  [/^scripts\/help-reference\/reading/u, 'reading'],
   [/^scripts\/video\//u, 'video-player'],
 ];
 
