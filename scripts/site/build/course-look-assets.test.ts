@@ -54,6 +54,20 @@ const publishedPath = (pagePath: string, href: string): string | undefined => {
   return url.pathname.slice(SITE.pathname.length);
 };
 
+/** Every page of the site a reader can open, redirects left out. */
+const planPages = async (): Promise<{
+  published: ReadonlySet<string>;
+  pages: readonly { path: string; html: string }[];
+}> => {
+  const plan = await planLearningSite();
+  const pages: { path: string; html: string }[] = [];
+  for (const entry of plan.filter(({ path }) => path.endsWith('.html'))) {
+    const html = await entryText(entry);
+    if (!REDIRECT.test(html)) pages.push({ path: entry.path, html });
+  }
+  return { published: new Set(plan.map(({ path }) => path)), pages };
+};
+
 await test('the site publishes the Inter files and the license in every language folder', async () => {
   const plan = await planLearningSite();
   const byPath = new Map(plan.map((entry) => [entry.path, entry]));
@@ -81,48 +95,33 @@ await test('the site publishes the Inter files and the license in every language
 });
 
 await test('course pages link buttons.css and pages without the course font do not', async () => {
-  const plan = await planLearningSite();
-  const published = new Set(plan.map((entry) => entry.path));
+  const { published, pages } = await planPages();
   let checked = 0;
   let withoutCourseFont = 0;
-  for (const entry of plan) {
-    if (!entry.path.endsWith('.html')) continue;
-    const html = await entryText(entry);
-    if (REDIRECT.test(html)) continue;
+  for (const { path, html } of pages) {
     const buttonsLink = linksOf(html, 'stylesheet').find((attributes) =>
       attributes.get('href')?.endsWith('buttons.css'),
     );
     if (!usesCourseFont(html)) {
       withoutCourseFont += 1;
-      assert.equal(
-        buttonsLink,
-        undefined,
-        `${entry.path}: page without course font has no buttons`,
-      );
+      assert.equal(buttonsLink, undefined, `${path}: page without course font has no buttons`);
       continue;
     }
     checked += 1;
-    assert.ok(buttonsLink, `${entry.path}: buttons.css link`);
+    assert.ok(buttonsLink, `${path}: buttons.css link`);
     const href = buttonsLink.get('href') ?? '';
-    const target = publishedPath(entry.path, href);
-    assert.ok(
-      target && published.has(target),
-      `${entry.path}: buttons.css resolves to a page asset`,
-    );
+    const target = publishedPath(path, href);
+    assert.ok(target && published.has(target), `${path}: buttons.css resolves to a page asset`);
   }
   assert.ok(checked > 50, `checked pages: ${checked}`);
   assert.ok(withoutCourseFont > 0, `pages without course font: ${withoutCourseFont}`);
 });
 
 await test('course pages preload Inter files according to their language and others do not', async () => {
-  const plan = await planLearningSite();
-  const published = new Set(plan.map((entry) => entry.path));
+  const { published, pages } = await planPages();
   let checked = 0;
   let withoutCourseFont = 0;
-  for (const entry of plan) {
-    if (!entry.path.endsWith('.html')) continue;
-    const html = await entryText(entry);
-    if (REDIRECT.test(html)) continue;
+  for (const { path, html } of pages) {
     const preloads = linksOf(html, 'preload').filter(
       (attributes) =>
         attributes.get('as') === 'font' && attributes.get('href')?.includes('fonts/inter-'),
@@ -130,22 +129,22 @@ await test('course pages preload Inter files according to their language and oth
     const hrefs = preloads.map((attributes) => attributes.get('href') ?? '');
     if (!usesCourseFont(html)) {
       withoutCourseFont += 1;
-      assert.deepEqual(hrefs, [], `${entry.path}: page without course font preloads no font`);
+      assert.deepEqual(hrefs, [], `${path}: page without course font preloads no font`);
       continue;
     }
     const language = HTML_LANGUAGE.exec(html)?.[1];
-    assert.ok(language, `${entry.path}: html language`);
+    assert.ok(language, `${path}: html language`);
     assert.ok(
       hrefs.some((href) => href.endsWith('fonts/inter-latin.woff2')),
-      `${entry.path}: latin preload`,
+      `${path}: latin preload`,
     );
     assert.equal(
       hrefs.some((href) => href.endsWith('fonts/inter-cyrillic.woff2')),
       language === 'ru',
-      `${entry.path}: cyrillic preload only on Russian pages`,
+      `${path}: cyrillic preload only on Russian pages`,
     );
     for (const href of hrefs) {
-      const target = publishedPath(entry.path, href);
+      const target = publishedPath(path, href);
       const isFont =
         target !== undefined &&
         (target.endsWith('fonts/inter-latin.woff2') ||

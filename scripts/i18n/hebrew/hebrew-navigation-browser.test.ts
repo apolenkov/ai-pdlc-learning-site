@@ -6,7 +6,11 @@ import test, { type TestContext } from 'node:test';
 
 import type { Browser, Page } from 'puppeteer-core';
 
-import { launchTestBrowser, startSiteServer } from '../../lib/browser-test-support.ts';
+import {
+  launchTestBrowser,
+  startSiteServer,
+  waitForPaint,
+} from '../../lib/browser-test-support.ts';
 import { buildLearningSite } from '../../site/build/build-learning-pages.ts';
 import { findTranslation } from '../core.ts';
 import { hebrewDictionary } from './catalogs.ts';
@@ -275,16 +279,7 @@ await test('HE navigation chrome mirrors arrows and keeps the slide counter read
   assert.equal(desktop.next, MIRRORED, 'strip next chevron points left in RTL');
 
   await page.setViewport({ width: 390, height: 844 });
-  await page.evaluate(
-    () =>
-      new Promise<void>((done) =>
-        requestAnimationFrame(() =>
-          requestAnimationFrame(() => {
-            done();
-          }),
-        ),
-      ),
-  );
+  await waitForPaint(page);
   const compact = await page.evaluate(() =>
     [...document.querySelectorAll('.course-route__edge svg')].map(
       (node) => getComputedStyle(node).transform,

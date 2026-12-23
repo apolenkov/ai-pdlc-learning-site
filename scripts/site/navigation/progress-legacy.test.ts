@@ -27,7 +27,7 @@ import {
   setProgressMark,
   type StorageArea,
 } from '../../../docs/pages/sdlc-development/route-strip/progress-store.ts';
-import { memoryStorage } from './progress-test-support.ts';
+import { corruptingStorage, memoryStorage } from './progress-test-support.ts';
 
 const OLD_MARKS = 'sample-course:v1';
 const OLD_TIME = 'sample-course-time:v1';
@@ -252,19 +252,7 @@ await test('a failed read-back keeps the old progress key and reports blocked wi
   const result = loadProgress(memoryStorage({ [OLD_MARKS]: raw }));
   assert.equal(result.ok, true);
   const mismatchBase = memoryStorage({ [OLD_MARKS]: raw });
-  const mismatch: StorageArea = {
-    get length() {
-      return mismatchBase.length;
-    },
-    key: (index) => mismatchBase.key(index),
-    getItem: (key) => mismatchBase.getItem(key),
-    setItem: (key, value) => {
-      mismatchBase.setItem(key, key === PROGRESS_KEY ? '{}' : value);
-    },
-    removeItem: (key) => {
-      mismatchBase.removeItem(key);
-    },
-  };
+  const mismatch = corruptingStorage(mismatchBase, PROGRESS_KEY, {});
   const failed = loadProgress(mismatch);
   assert.equal(failed.ok, false);
   assert.equal(failed.reason, 'blocked');
@@ -344,22 +332,7 @@ await test('a quota failure on reading keeps the old time key and returns the va
 
 await test('reading migration checks the written value and leaves the old time key when read-back differs', () => {
   const base = memoryStorage({ [OLD_TIME]: '{"0":40}' });
-  const mismatch: StorageArea = {
-    get length() {
-      return base.length;
-    },
-    key: (index) => base.key(index),
-    getItem: (key) => base.getItem(key),
-    setItem: (key, value) => {
-      base.setItem(
-        key,
-        key === READING_KEY ? JSON.stringify({ version: 1, seconds: { '0': 1 } }) : value,
-      );
-    },
-    removeItem: (key) => {
-      base.removeItem(key);
-    },
-  };
+  const mismatch = corruptingStorage(base, READING_KEY, { version: 1, seconds: { '0': 1 } });
   const result = loadReading(mismatch);
   assert.equal(result.ok, false);
   assert.equal(result.reason, 'blocked');
