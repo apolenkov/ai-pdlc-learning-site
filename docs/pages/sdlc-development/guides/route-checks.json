@@ -57,16 +57,14 @@
     "why-metarepository",
     "six-roles-review",
     "repository-layouts",
-    "gitlab-checks-agreement",
-    "next-step-five"
+    "gitlab-checks-agreement"
   ],
   "3-star": [
-    "base-published-fork",
     "skill-prepared-pair",
-    "versions-verified",
     "discussion-confirmed-fields",
     "scenarios-recounted",
     "independent-review",
+    "mr-merged-after-approval",
     "handoff-without-transfer"
   ],
   "4-new": [
@@ -81,8 +79,8 @@
     "main-spec-not-edited",
     "discrepancies-resolved",
     "stale-defect-in-current-state",
-    "review-roles",
-    "next-request-new-change"
+    "scenarios-checked",
+    "review-roles"
   ],
   "architecture": [
     "two-options-assessed",
@@ -96,7 +94,8 @@
     "scenarios-linked-checks",
     "tasks-confirmed-merged",
     "archive-updated",
-    "main-spec-matches"
+    "main-spec-matches",
+    "upstream-and-pin-unchanged"
   ],
   "testing": [
     "verification-columns",

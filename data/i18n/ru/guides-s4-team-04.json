@@ -9,7 +9,6 @@
   "Explain why step 5 “Product context” is needed.": "Объяснить, зачем нужен шаг 5 «Контекст продукта».",
   "Name the team roles and their approvals.": "Назвать роли команды и их одобрение.",
   "Choose a repository layout and name what the tech lead configures.": "Выбрать раскладку репозиториев и назвать, что настраивает техлид.",
-  "Use the target picture to discuss roles, permissions and MR order with the team before the first change.": "Используйте целевую картину, чтобы обсуждать с командой роли, права и порядок запросов до первого изменения.",
   "The target picture for the product team: why we are moving to a metarepository, who is responsible for what, how repositories, permissions, and the request template work, and the three stages and four requests involved in one change.": "Целевая картина команды продукта: зачем мы идём к метарепозиторию, кто в команде за что отвечает, как устроены репозитории, права и шаблон запроса, три этапа и четыре запроса одного изменения.",
   "Step 4 · How a product team works · AI PDLC Learning": "Шаг 4 · Как работает команда продукта · AI PDLC Learning",
   "Skip to main content": "К основному содержанию",
@@ -20,5 +19,18 @@
   "Observable result": "Наблюдаемый результат",
   "Moving between guides": "Переход между инструкциями",
   "← Back to the learning path": "← К учебному маршруту",
-  "Continue “Requirements in product context” →": "Продолжить «Требования в контексте продукта» →"
+  "Continue “Requirements in product context” →": "Продолжить «Требования в контексте продукта» →",
+  "Your explanation names the trouble and the change: requirements retold from documents and emails lose versions, while in the meta-repository each requirement is one file with history and an approval of a specific version.": "В вашем объяснении названы беда и перемена: требования, пересказанные из документов и писем, теряют версии, а в метарепозитории каждое требование — один файл с историей и одобрением конкретной версии.",
+  "Without this reason, collecting the product context looks like extra paperwork.": "Без этой причины сбор контекста продукта кажется лишней бумажной работой.",
+  "Open the “Problem → goal” diagram and say the difference between its two halves in one sentence.": "Откройте схему «Проблема → цель» и назовите разницу двух её половин одним предложением.",
+  "The product owner approves the requirements, the analyst comments on meaning and completeness, the tech lead on feasibility. The architect joins on triggers or in a dispute, the developer reviews code in the workshop, the model gives no approval.": "Владелец продукта одобряет требования, аналитик комментирует смысл и полноту, техлид — реализуемость. Архитектор подключается по признакам или при споре, разработчик ревьюит код в практикуме, модель одобрения не даёт.",
+  "Approving the requirements and accepting the code are separate decisions of different people.": "Одобрение требований и приёмка кода — отдельные решения разных людей.",
+  "Open the “Roles at a glance” table and read its “In review” column role by role.": "Откройте таблицу «Роли коротко» и прочитайте столбец «В ревью» по каждой роли.",
+  "One service: code and requirements live in one repository. Product: product-meta keeps context and links, product-specs keeps requirements and changes, and each service keeps its code and a pointer to the requirements:": "Один сервис: код и требования лежат в одном репозитории. Продукт: product-meta хранит контекст и ссылки, product-specs — требования и изменения, а каждый сервис — свой код и указатель на требования:",
+  "Several services share the requirements, so they cannot sit next to the code of one of them.": "Требования общие для нескольких сервисов, поэтому рядом с кодом одного из них они лежать не могут.",
+  "For a requirements change, its task statuses, the archive and the code, name the repository each goes to. In the product layout only the code goes to a service.": "Для изменения требований, статусов его задач, архива и кода назовите репозиторий, куда идёт каждое. В схеме продукта в сервис идёт только код.",
+  "GitLab CE 15.10 holds the protected main branch, merge by Maintainer only, a successful pipeline and resolved discussions. The approval, the two comments, no approving your own request and a new approval after new commits rest on the agreement and the MR template.": "GitLab CE 15.10 сам держит защищённую ветку main, слияние только от Maintainer, успешный pipeline и закрытые обсуждения. Одобрение, два комментария, запрет одобрять свой запрос и новое одобрение после новых коммитов держатся на договорённости и шаблоне запроса.",
+  "A rule the platform does not enforce holds only while people follow it.": "Правило, которое платформа не обеспечивает, действует, только пока люди ему следуют.",
+  "Compare the two columns of the diagram again. If your GitLab differs, ask the tech lead and count the rule as manual until the platform is shown to enforce it.": "Ещё раз сравните две колонки схемы. Если ваш GitLab отличается, спросите техлида и считайте правило ручным, пока не показано, что платформа его обеспечивает.",
+  "Use the target picture to discuss roles, permissions and MR order with the team before the first change. Next: step 5 “Product context”.": "Обсудите с командой по этой картине роли, права и порядок запросов до первого изменения. Дальше — шаг 5 «Контекст продукта»."
 }

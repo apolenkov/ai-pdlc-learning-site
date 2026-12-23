@@ -26,7 +26,6 @@
   "Commit and merge": "קומיט ומיזוג",
   "Links to the code and task MRs and a separate archive MR in the main branches of the personal forks, full SHA values, and actual evidence of the checks. The workshop is not part of analysis course acceptance.": "קישורים ל-MR של הקוד והמשימות ול-MR הנפרד לארכיון בענפי ה-main של הפורקים האישיים, ערכי SHA מלאים וראיות בפועל של הבדיקות. הסדנה אינה חלק מקבלת קורס הניתוח.",
   "People confirm task completion statuses after verification; the model's suggestions are not approval or acceptance.": "אנשים מאשרים את סטטוסי השלמת המשימות לאחר אימות; הצעות המודל אינן אישור או קבלה.",
-  "Are the task statuses in tasks.md confirmed by checks and merged into main of the requirements fork?": "האם סטטוסי המשימות ב-tasks.md אומתו בבדיקות ומוזגו ל-main של פורק הדרישות?",
   "Tech lead — accepts the MR.": "המוביל הטכני מאשר את ה-MR.",
   "Only empty output allows switching; otherwise, save your work and stop.": "רק פלט ריק מאפשר מעבר; אחרת, שמרו את העבודה והפסיקו.",
   "Only empty output allows switching; do not discard other people's changes or uncommitted changes.": "רק פלט ריק מאפשר מעבר; אל תזרקו שינויים של אחרים או שינויים ללא קומיט.",

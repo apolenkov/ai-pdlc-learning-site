@@ -43,7 +43,6 @@
   "Analyst — check comments about what the scenarios mean against the accepted change. A model review does not replace the developer's review or the analyst's confirmation.": "האנליסט בודק את ההערות לגבי משמעות התרחישים מול השינוי שהתקבל. בדיקה של המודל אינה מחליפה את הבדיקה של המפתח ואת האישור של האנליסט.",
   "Archiving runs after the code and verified tasks are merged. It carries the accepted delta into the main spec and keeps the change history.": "הארכוב מתבצע לאחר מיזוג הקוד והמשימות המאומתות. הוא מעביר את ההבדל שהתקבל אל המפרט הראשי ושומר את היסטוריית השינויים.",
   "Archive and main spec": "ארכיון והמפרט הראשי",
-  "Did the archive update openspec/specs/credit-calculator/spec.md and save the change to openspec/changes/archive/?": "האם הארכוב עדכן את openspec/specs/credit-calculator/spec.md ושמר את השינוי ב-openspec/changes/archive/?",
   "The archive is merged into main of the requirements fork; the main spec is updated with OpenSpec, and the change history is preserved.": "הארכיון ממוזג ל-main של פורק הדרישות; המפרט הראשי מתעדכן באמצעות OpenSpec, והיסטוריית השינויים נשמרת.",
   "Archive the changes": "ארכבו את השינויים",
   "In GitLab: in the code fork, create a request": "ב-GitLab: בפורק הקוד צרו בקשה",

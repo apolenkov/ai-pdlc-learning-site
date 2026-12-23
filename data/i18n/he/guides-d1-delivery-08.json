@@ -1,0 +1,7 @@
+{
+  "Do not merge the archive request and do not edit the specification by hand. The developer reads the archive output and the analyst checks the result again.": "אל תמזגו את בקשת הארכוב ואל תערכו את המפרט ביד. המפתח קורא את פלט הארכוב והאנליסט בודק שוב את התוצאה.",
+  "The shared main and the pinned service version are unchanged.": "ה-main המשותף וגרסת השירות המקובעת לא השתנו.",
+  "Your merge requests went into main of your forks, and services.lock.yaml still names the service commit you started from.": "בקשות המיזוג שלכם נכנסו ל-main של הפורקים שלכם, ו-services.lock.yaml עדיין מציין את קומיט השירות שממנו התחלתם.",
+  "The shared main and the pinned version are the starting point for everyone; updating the pin is a separate organizer action.": "ה-main המשותף והגרסה המקובעת הם נקודת ההתחלה של כולם; עדכון הגרסה הוא פעולה נפרדת של המארגן.",
+  "Do not rewrite the shared history. Tell the organizer what was changed and where, and take the edit of the pin out of your request.": "אל תשכתבו את ההיסטוריה המשותפת. ספרו למארגן מה שונה והיכן, והוציאו את שינוי הגרסה מהבקשה שלכם."
+}
