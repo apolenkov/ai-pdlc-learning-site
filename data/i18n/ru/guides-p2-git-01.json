@@ -3,7 +3,7 @@
   "An intent (intent.md) is a short document: what problem we're solving, what the change includes, and where the task is tracked. It's written before the requirements so that everyone understands the goal the same way. Markdown formats plain text: # followed by a space is a heading, - followed by a space is a list item, [text](address) is a link, and a blank line separates paragraphs. Later, Git will show changes to this text line by line.": "Замысел (intent.md) — короткий документ: какую проблему решаем, что входит в изменение и где задача. Его пишут до требований, чтобы участники одинаково поняли цель. Markdown оформляет обычный текст: # с пробелом — заголовок, - с пробелом — список, [текст](адрес) — ссылка, пустая строка разделяет абзацы. Позднее Git покажет изменения этого текста построчно.",
   "Diagram; in a narrow window, horizontal scrolling is available": "Схема; при узком окне доступна горизонтальная прокрутка",
   "One intent.md: text and preview": "Один intent.md: текст и предпросмотр",
-  "The same file: formatting marks on the left, the readable document on the right.": "Один и тот же файл: слева знаки оформления, справа читаемый документ.",
+  "The same file: first the formatting marks, then the readable document.": "Один и тот же файл: сначала знаки оформления, затем читаемый документ.",
   "The intent.md file": "Файл intent.md",
   "# Export rows to CSV": "# Выгрузка строк в CSV",
   "## Problem": "## Проблема",
