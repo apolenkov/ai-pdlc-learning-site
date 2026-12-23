@@ -347,8 +347,6 @@ await test('the normal build serves Hebrew at each content route with reciprocal
 });
 
 const MIRRORED_ARROW: Readonly<Record<string, string>> = { '→': '←', '←': '→' };
-// Labels of the Git drawing: the arrow names a side of the picture, which is not mirrored.
-const DRAWING_LABELS = new Set(['Comment ←', 'New Push →']);
 const LEFT_TO_RIGHT = String.raw`[\p{Script=Latin}\p{Script=Cyrillic}]`;
 const MENU_PATH_ARROW = new RegExp(
   `(?<=${LEFT_TO_RIGHT}[^\\p{L}]*)[→←](?=[^\\p{L}]*${LEFT_TO_RIGHT})`,
@@ -386,7 +384,7 @@ await test('Hebrew arrows follow the right-to-left reading direction', async () 
     for (const [source, translated] of Object.entries(catalog)) {
       const value = String(translated);
       const actual = arrowsIn(value);
-      if (DRAWING_LABELS.has(source) || actual.length !== arrowsIn(source).length) continue;
+      if (actual.length !== arrowsIn(source).length) continue;
       if (actual.join('') !== expectedArrows(source, value).join(''))
         wrong.push(`${file}: ${value}`);
     }

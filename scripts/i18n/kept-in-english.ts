@@ -351,8 +351,11 @@ export const KEPT_ON_PAGES: ReadonlySet<string> = new Set([
 
 /** File and branch names, commit messages and command output of the practice: they are the same in the Hebrew edition. */
 export const KEPT_IN_HEBREW: ReadonlySet<string> = new Set([
+  'Clone →',
   'First version of intent',
   'Merge other-boundary',
+  'Pull →',
+  'Push ←',
   'draft.txt',
   'other-boundary',
 ]);
