@@ -15,7 +15,7 @@
   :root:root body :not(nav, nav *, table, table *, pre, pre *) { overflow-wrap: anywhere; }
   :root:root body table { overflow-wrap: break-word; }
   :root:root body :not(nav, nav *, code, pre, pre *) { hyphens: auto; hyphenate-limit-chars: 14 5 5; }
-  :root:root body :is(.model-label, .step-example > .example-toolbar > :first-child) { overflow-wrap: break-word; }
+  :root:root body :is(.model-label, .copy-example, .prep-fold > summary, .prep-fold > summary *, .step-example > .example-toolbar > :first-child) { overflow-wrap: break-word; }
   /* Laid out as a row, the text of a button shrinks to single letters. */
   :root .step-copy .step-link { display: inline-block; padding-block: 10px; }
   :root:root body :is(.step-result code, .step-why code, .intent-page p code, .nobr-flag, .meta-token, .hero-title span) {
@@ -73,6 +73,13 @@
   :root .meta-content--example > table:not(:has(th:nth-child(3))) :is(tbody, tr, td) { display: block; }
   :root :is(.meta-content--example > table:not(:has(th:nth-child(3))), #step-resources) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   :root .meta-content--example > table:not(:has(th:nth-child(3))) td:first-child { padding-bottom: 0; border-bottom: 0; font-weight: 700; }
+  /* A table among the answers of a step: each row becomes a block with its question on top. */
+  :root .step-trouble table,
+  :root .step-trouble table :is(caption, tbody, tr, td) { display: block; }
+  :root .step-trouble thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  :root .step-trouble tr { padding-block: 10px; border-top: 1px solid var(--course-line); }
+  :root .step-trouble td { padding: 2px 0; border: 0; overflow-wrap: anywhere; }
+  :root .step-trouble td:first-child { font-weight: 700; }
   :root .bottleneck-callout { padding: 14px; }
   :root .loop li { gap: 10px; padding: 12px; }
   :root .mockup-gitlab { padding: 12px 8px; }

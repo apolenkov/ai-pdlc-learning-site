@@ -99,6 +99,10 @@ body:not(.route-page, .calculator-page) .course-figure {
   font-weight: 600;
   line-height: 1.4286;
 }
+/* One action of a step may run for several paragraphs: the words, the reason, the source. */
+body:not(.route-page, .calculator-page) .step-actions > li > p {
+  margin-block-start: var(--course-space-3);
+}
 .mode-b > h4 {
   margin-block: 0 var(--course-space-2);
   color: var(--ink);
