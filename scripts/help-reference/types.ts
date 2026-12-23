@@ -9,7 +9,7 @@ export type ReferenceRole = Readonly<{
   evidence: string;
 }>;
 
-type ReferenceGlossaryEntry = Readonly<{ term: string; definition: string }>;
+export type ReferenceGlossaryEntry = Readonly<{ term: string; definition: string }>;
 
 export type ReferenceGlossaryGroup = Readonly<{
   key: string;

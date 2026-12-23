@@ -94,6 +94,7 @@ const SHARED_FILES = [
   'course-motion.css',
   'route-strip.css',
   'help-reference.css',
+  'glossary.css',
   'corporate-resources.css',
   'harness-levels.css',
   'stage-maturity.css',
@@ -243,6 +244,7 @@ export const planCoursePages = async (): Promise<SiteEntry[]> => {
   for (const name of SHARED_FILES) await copy(source(name), name);
   write('course-motion.js', await bundleMotion());
   write('map-progress.js', await bundlePageScript('map-progress.ts'));
+  write('glossary-filter.js', await bundlePageScript('glossary-filter.ts'));
   if (courseNavigationRow() === 'public') {
     write('index.html', addSocialPreview(placeHtml(await read(source('index.html')), './')));
     write('landing.css', await readLandingCss());

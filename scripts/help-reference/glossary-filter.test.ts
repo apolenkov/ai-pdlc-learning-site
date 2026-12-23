@@ -1,0 +1,103 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+import {
+  matchesQuery,
+  mountGlossaryFilter,
+} from '../../docs/pages/sdlc-development/glossary-filter.ts';
+import { readPageSource } from '../site/build/page-parts.ts';
+
+await test('a query finds every typed word, whatever the case, the ё and the typeset spaces', () => {
+  const text = 'Приёмка: результат проверяет владелец\u00a0продукта и\u00a0non\u2011functional';
+  for (const query of ['', '  ', 'приемка', 'ПРОДУКТА владелец', 'non-functional'])
+    assert.ok(matchesQuery(text, query), query);
+  for (const query of ['архитектор', 'приемка архитектор']) assert.ok(!matchesQuery(text, query));
+});
+
+await test('every term has its own permanent link, and the field is hidden without scripts', async () => {
+  const html = await readPageSource('glossary.html');
+  const rows = [
+    ...html.matchAll(
+      /<div class="reference-glossary-row" id="(term-[a-z\d-]+)"><dt><a href="#([^"]+)">/gu,
+    ),
+  ];
+  assert.equal(rows.length, [...html.matchAll(/<dt>/gu)].length);
+  assert.equal(new Set(rows.map(([, id]) => id)).size, rows.length);
+  for (const [, id, target] of rows) assert.equal(target, id);
+  assert.match(html, /<div class="glossary-filter" role="search" data-glossary-filter hidden>/u);
+  assert.match(html, /<script defer src="\.\/glossary-filter\.js"><\/script>/u);
+});
+
+type Listener = (event: { key?: string }) => void;
+
+/** Two sections of the glossary with the field above them, as far as the script reads them. */
+const createGlossary = () => {
+  const row = (term: string, definition: string) => ({
+    hidden: false,
+    children: [{ textContent: term }, { textContent: definition }],
+  });
+  const group = (rows: ReturnType<typeof row>[]) => ({
+    hidden: false,
+    rows,
+    querySelectorAll: () => rows,
+  });
+  const groups = [
+    group([row('LLM', 'Large language model'), row('Prompt', 'A request to a model')]),
+    group([row('Git', 'A version control system')]),
+  ];
+  const attributes = new Set<string>();
+  const section = {
+    querySelectorAll: () => groups,
+    toggleAttribute: (name: string, on: boolean) => {
+      if (on) attributes.add(name);
+      else attributes.delete(name);
+    },
+  };
+  const listeners = new Map<string, Listener>();
+  const input = {
+    value: '',
+    addEventListener: (type: string, listener: Listener) => {
+      listeners.set(type, listener);
+    },
+  };
+  const empty = { hidden: true };
+  const field = {
+    hidden: true,
+    querySelector: (selector: string) => (selector === 'input' ? input : empty),
+    closest: () => section,
+  };
+  const type = (value: string): void => {
+    input.value = value;
+    listeners.get('input')?.({});
+  };
+  const press = (key: string): void => {
+    listeners.get('keydown')?.({ key });
+  };
+  const shown = (): string[] =>
+    groups.flatMap(({ hidden, rows }) =>
+      hidden
+        ? []
+        : rows.filter((item) => !item.hidden).map((item) => item.children[0]?.textContent ?? ''),
+    );
+  const doc = { querySelector: () => field };
+  return { doc, field, empty, attributes, type, press, shown };
+};
+
+await test('typing narrows the list, says when nothing is found, and Escape brings everything back', () => {
+  const page = createGlossary();
+  Reflect.apply(mountGlossaryFilter, undefined, [page.doc]);
+  assert.equal(page.field.hidden, false);
+  assert.deepEqual(page.shown(), ['LLM', 'Prompt', 'Git']);
+  assert.equal(page.attributes.has('data-filtering'), false);
+  page.type('model');
+  assert.deepEqual(page.shown(), ['LLM', 'Prompt']);
+  assert.equal(page.empty.hidden, true);
+  assert.equal(page.attributes.has('data-filtering'), true);
+  page.type('kanban');
+  assert.deepEqual(page.shown(), []);
+  assert.equal(page.empty.hidden, false);
+  page.press('Escape');
+  assert.deepEqual(page.shown(), ['LLM', 'Prompt', 'Git']);
+  assert.equal(page.empty.hidden, true);
+  assert.equal(page.attributes.has('data-filtering'), false);
+});

@@ -4,12 +4,13 @@ import { dirname, resolve } from 'node:path';
 import { countOf } from '../../docs/pages/sdlc-development/guides/renderer/common.ts';
 import { SIZE_LIMIT } from '../site/build/page-parts.ts';
 import { escapeHtml } from '../site/navigation/site-navigation-contract.ts';
-import { helpReferenceCatalog, validateHelpReferenceCatalog } from './catalog.ts';
+import { helpReferenceCatalog, termAnchor, validateHelpReferenceCatalog } from './catalog.ts';
 import { readingPages } from './reading-page.ts';
 import { referenceDocument } from './reference-document.ts';
 import { roleSchemaPanels, roleTeamPanels } from './role-panels.ts';
 import type {
   HelpReferenceCatalog,
+  ReferenceGlossaryEntry,
   ReferenceGlossaryGroup,
   ReferenceRole,
   ReferenceSource,
@@ -82,8 +83,25 @@ const rolesDocument = (roles: readonly ReferenceRole[], groups: RoleGroups): str
   );
 };
 
+/** The term is the permanent link to its own row. */
+const renderGlossaryRow = ({ term, definition }: ReferenceGlossaryEntry): string => {
+  const anchor = escapeHtml(termAnchor(term));
+  return `<div class="reference-glossary-row" id="${anchor}"><dt><a href="#${anchor}">${escapeHtml(term)}</a></dt><dd>${escapeHtml(definition)}</dd></div>`;
+};
+
+/** Hidden until its script runs: without scripts the page is the whole list. */
+const glossaryFilter = `<div class="glossary-filter" role="search" data-glossary-filter hidden>
+        <label for="glossary-query">Find a term</label>
+        <input id="glossary-query" type="search" autocomplete="off" spellcheck="false" aria-controls="glossary-list">
+        <p role="status"><span data-glossary-empty hidden>Nothing found. Try another word or clear the field.</span></p>
+      </div>`;
+
 const renderGlossaryGroup = (group: ReferenceGlossaryGroup): string =>
-  `<section id="glossary-group-${escapeHtml(group.key)}" class="reference-glossary-group" aria-labelledby="glossary-group-${escapeHtml(group.key)}-title"><header><div><h3 id="glossary-group-${escapeHtml(group.key)}-title">${escapeHtml(group.label)}</h3><p>${escapeHtml(group.description)}</p></div><span>${termCount(group.entries.length)}</span></header><dl>${group.entries.map((entry) => `<div class="reference-glossary-row"><dt>${escapeHtml(entry.term)}</dt><dd>${escapeHtml(entry.definition)}</dd></div>`).join('')}</dl></section>`;
+  `<section id="glossary-group-${escapeHtml(group.key)}" class="reference-glossary-group" aria-labelledby="glossary-group-${escapeHtml(group.key)}-title"><header><div><h3 id="glossary-group-${escapeHtml(group.key)}-title">${escapeHtml(group.label)}</h3><p>${escapeHtml(group.description)}</p></div><span>${termCount(group.entries.length)}</span></header><dl>${group.entries.map((entry) => renderGlossaryRow(entry)).join('')}</dl></section>`;
+
+/** The head tags that only the glossary needs. */
+const glossaryAssets = `  <link rel="stylesheet" href="./glossary.css">
+  <script defer src="./glossary-filter.js"></script>`;
 
 const glossaryDocument = (
   glossaryGroups: readonly ReferenceGlossaryGroup[],
@@ -99,13 +117,14 @@ const glossaryDocument = (
     </header>
     <section class="reference-section reference-section--glossary" aria-labelledby="glossary-table-title">
       <div class="reference-section__heading"><div><p class="reference-section__eyebrow">Reference</p><h2 id="glossary-table-title">${termCount(glossaryGroups.reduce((total, group) => total + group.entries.length, 0))} in ${sectionCount(glossaryGroups.length)}</h2></div><p>Choose a section or read the definitions in order.</p></div>
+      ${glossaryFilter}
       <nav class="reference-group-index" aria-label="Glossary sections">${glossaryGroups.map((group) => `<a href="#glossary-group-${escapeHtml(group.key)}"><span>${escapeHtml(group.label)}</span><small>${termCount(group.entries.length)}</small></a>`).join('')}</nav>
       ${renderReferenceSources(sources)}
-      <div class="reference-glossary-list" role="group" aria-label="Terms and definitions">
+      <div class="reference-glossary-list" id="glossary-list" role="group" aria-label="Terms and definitions">
         <!-- page-part: sections-1.html --><!-- page-part: sections-2.html -->
       </div>
     </section>`,
-  );
+  ).replace('</head>', () => `${glossaryAssets}\n</head>`);
 
 /** "in five sections": the section count of the glossary heading. */
 const sectionCount = (count: number): string => {
