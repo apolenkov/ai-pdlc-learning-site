@@ -124,11 +124,11 @@ const assertBuiltOverlay = async (spec: VideoSpec, out: string): Promise<void> =
   await assertOverlayLinks(spec, out, overlay);
 };
 
-await test('all 17 built players use the menu label and link the next route, including branches and extras', async (t) => {
+await test('all 18 built players use the menu label and link the next route, including branches and extras', async (t) => {
   const { root, out } = await fixture(true);
   t.after(() => rm(root, { recursive: true, force: true }));
   await buildLearningSite(out);
-  assert.equal(GUIDE_VIDEOS.length, 17);
+  assert.equal(GUIDE_VIDEOS.length, 18);
   for (const spec of GUIDE_VIDEOS) {
     await prepareVideo(spec, root);
     assert.equal(await addGuideVideo(out, root, spec), true);

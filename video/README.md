@@ -2,8 +2,8 @@
 
 Список роликов, которые публикует сайт, задаёт код: `publishedVideos()` в
 `scripts/video/player/landing-video.ts` — это `GUIDE_VIDEOS` (`scripts/video/player/guide-video.ts`)
-и `LANDING_VIDEO`; в публичной сборке получается 18 роликов. Папки `video/` без публикации —
-исходники прежних или командных роликов; `block-map` снят с публикации, `block-0a` в выпуск не входит.
+и `LANDING_VIDEO`; в публичной сборке получается 19 роликов. Папки `video/` без публикации —
+исходники прежних или командных роликов; `block-0a` в выпуск не входит.
 
 Медиа лежат в GitHub Release `media-v1`: MP4 по `video-manifest.json` или по `course-film.json`
 (имя файла с первыми 12 знаками SHA-256), архивы исходников — по `sources-manifest.json`. Постеры
@@ -22,7 +22,7 @@
 | `block-i2`                  | Курс «Намерение и план», шаг И2 «Границы и вопросы» (`i2-bounds.html`)            | да       | MP4 RU/EN — релиз `media-v1`; VTT и главы — `course-film/`; постер — `course-film/poster.jpg` (в Git или в `course-images-v1` по `media-images.json`); исходники — `media-v1` по `sources-manifest.json`                           |
 | `block-i3`                  | Курс «Намерение и план», шаг И3 «План изменений» (`i3-plan.html`)                 | да       | MP4 RU/EN — релиз `media-v1`; VTT и главы — `course-film/`; постер — `course-film/poster.jpg` (в Git или в `course-images-v1` по `media-images.json`); исходники — `media-v1` по `sources-manifest.json`                           |
 | `block-i4`                  | Курс «Намерение и план», шаг И4 «Проверка и одобрение» (`i4-accept.html`)         | да       | MP4 RU/EN — релиз `media-v1`; VTT и главы — `course-film/`; постер — `course-film/poster.jpg` (в Git или в `course-images-v1` по `media-images.json`); исходники — `media-v1` по `sources-manifest.json`                           |
-| `block-map`                 | «Как пользоваться картой курса»; снят с публикации, пока обновляется              | нет      | MP4 RU/EN — релиз `media-v1`; VTT и главы — `course-film/`; постер — `course-film/poster.jpg` (в Git или в `course-images-v1` по `media-images.json`); исходники — `media-v1` по `sources-manifest.json`                           |
+| `block-map`                 | «Как пользоваться картой курса» (`guides/index.html`)                             | да       | MP4 RU/EN — релиз `media-v1`; VTT и главы — `course-film/`; постер — `course-film/poster.jpg` (в Git или в `course-images-v1` по `media-images.json`); исходники — `media-v1` по `sources-manifest.json`                           |
 | `block-p4`                  | Подготовка П4 «Мета-репозиторий продукта» (`p4-metarepository.html`)              | да       | MP4 RU/EN — релиз `media-v1`; VTT и главы — `course-film/`; постер — `course-film/poster.jpg` (в Git или в `course-images-v1` по `media-images.json`); исходники — `media-v1` по `sources-manifest.json`                           |
 | `block-r1`                  | Шаг С1 «Требования в Git» (`s1-git.html`)                                         | да       | MP4 RU/EN — релиз `media-v1`; VTT — `course-film/`; главы — `video/block-r1/`; постер — `course-film/poster.jpg` (в Git или в `course-images-v1` по `media-images.json`); исходники — `media-v1` по `sources-manifest.json`        |
 | `block-r2`                  | Шаг С2 «Проверка и согласование требований» (`s2-review.html`)                    | да       | MP4 RU/EN — релиз `media-v1`; VTT и главы — `course-film/`; постер — `course-film/poster.jpg` (в Git или в `course-images-v1` по `media-images.json`); исходники — `media-v1` по `sources-manifest.json`                           |

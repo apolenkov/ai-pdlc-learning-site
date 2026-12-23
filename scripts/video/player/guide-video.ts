@@ -133,7 +133,6 @@ export const BLOCK_DARK: VideoSpec = {
     goal: 'Watch the Dark Factory video ↓',
   },
 };
-/** Being updated, so it is not in GUIDE_VIDEOS: the course map says the same in text. */
 export const BLOCK_MAP: VideoSpec = {
   page: 'guides/index.html',
   manifest: 'video/block-map/video-manifest.json',
@@ -329,6 +328,7 @@ export const GUIDE_VIDEOS: readonly VideoSpec[] = [
   BLOCK_I4,
   INTENT_OVERVIEW,
   BLOCK_DARK,
+  BLOCK_MAP,
 ];
 
 /** A course map lives on its course page: the analysis map on guides/index.html, the intent map on guides/intent.html. */

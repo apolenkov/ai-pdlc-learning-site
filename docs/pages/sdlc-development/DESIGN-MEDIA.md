@@ -31,6 +31,3 @@ under the video if the film has music.
   leads to it.
 - On the map — in “How to use the map”, before the rows.
 - At 390 px the video is 358 × 201, the chapters are under it.
-- Without a film, in its place is one line 16/26 `--course-ink-muted`, with no frame
-  and no empty window: “The film is being updated. The same is told in the text
-  below.”
