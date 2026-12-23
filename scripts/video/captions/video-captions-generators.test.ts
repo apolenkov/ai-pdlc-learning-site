@@ -144,8 +144,9 @@ const prepareFilm = async (
       full ||
       rel.startsWith('tools/') ||
       rel === 'scenes.json' ||
+      rel === 'narration.json' ||
       rel === 'terms.json' ||
-      (rel.startsWith('assets/vo/') && rel.endsWith('.alignment.json'));
+      /^assets\/vo(?:-en)?\/[^/]+\.alignment\.json$/u.test(rel);
     if (!keep) continue;
     const target = join(film, rel);
     await mkdir(dirname(target), { recursive: true });

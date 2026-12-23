@@ -30,7 +30,6 @@ const routes: Readonly<Record<string, readonly string[]>> = {
   '/': ['landing-route'],
   '/index.html': ['landing-route'],
   '/guides/intent.html': ['intent-overview'],
-  '/guides/index.html': ['block-map'],
   '/guides/s1-git.html': ['block-r1'],
   '/guides/p1-zachem.html': ['block-0'],
   '/guides/p3-sdd.html': ['block-sdd', 'block-dark-factory'],

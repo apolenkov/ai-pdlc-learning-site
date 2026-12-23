@@ -4098,7 +4098,7 @@
       "count": 1
     },
     "sonarjs/cognitive-complexity": {
-      "count": 7
+      "count": 6
     }
   },
   "scripts/video/captions/video-captions-generators.test/course-film-tracks.ts": {
@@ -4511,9 +4511,6 @@
     }
   },
   "scripts/video/pilot/pilot-en-retime.test.ts": {
-    "@typescript-eslint/array-type": {
-      "count": 1
-    },
     "simple-import-sort/imports": {
       "count": 1
     }
@@ -7021,29 +7018,11 @@
     }
   },
   "video/block-map/film/tools/build-captions.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 12
-    },
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
-    "functional/no-let": {
-      "count": 2
-    },
     "max-depth": {
       "count": 1
     },
-    "max-params": {
-      "count": 1
-    },
-    "no-continue": {
-      "count": 5
-    },
-    "no-param-reassign": {
-      "count": 4
-    },
     "sonarjs/cognitive-complexity": {
-      "count": 2
+      "count": 1
     }
   },
   "video/block-map/film/tools/build-titles.ts": {
@@ -7079,86 +7058,6 @@
       "count": 3
     },
     "no-continue": {
-      "count": 1
-    },
-    "simple-import-sort/imports": {
-      "count": 1
-    }
-  },
-  "video/block-map/film/tools/test-vo-build.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 1
-    },
-    "@typescript-eslint/no-misused-spread": {
-      "count": 3
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 13
-    },
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 2
-    },
-    "simple-import-sort/imports": {
-      "count": 1
-    }
-  },
-  "video/block-map/pilot-en/capture.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 1
-    },
-    "simple-import-sort/imports": {
-      "count": 1
-    }
-  },
-  "video/block-map/pilot-en/prepare.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 4
-    },
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 1
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 2
-    }
-  },
-  "video/block-map/pilot-en/retime.ts": {
-    "@typescript-eslint/array-type": {
-      "count": 4
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 13
-    },
-    "max-lines-per-function": {
-      "count": 2
-    },
-    "max-params": {
-      "count": 3
-    },
-    "no-param-reassign": {
-      "count": 4
-    },
-    "simple-import-sort/imports": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
       "count": 1
     }
   },
