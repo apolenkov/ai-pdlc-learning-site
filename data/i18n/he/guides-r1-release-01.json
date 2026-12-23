@@ -8,6 +8,7 @@
   "100 000 000 ₽": "ו־100,000,000 ₽",
   "; the command checks form, not whether the release decision is right.": "; הפקודה בודקת את הצורה, ולא את נכונות ההחלטה על השחרור.",
   "; the model is optional.": "; המודל אופציונלי.",
+  "Open the requirements folder and the code folder.": "פתחו את תיקיית הדרישות ואת תיקיית הקוד.",
   "Node.js and OpenSpec CLI": "Node.js ו‑OpenSpec CLI",
   "Semantic Versioning: specification 2.0.0": "Semantic Versioning: מפרט 2.0.0",
   "“Release decision” — a short lesson after the checks: a release record for limit-credit-amount in release.md, version and full SHA, learning environment, checks before and after release, return condition, a tested way back, and decision.": "״החלטת שחרור״ — שיעור קצר לאחר הבדיקות: רשומת שחרור ל‑limit-credit-amount בקובץ release.md, גרסה ו־SHA מלא, סביבה לימודית, בדיקות לפני ואחרי השחרור, תנאי החזרה, דרך נבדקת לחזרה והחלטה.",

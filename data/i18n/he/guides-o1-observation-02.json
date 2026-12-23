@@ -6,6 +6,7 @@
   "3 of 40 (learning)": "מתוך 40 — 3 (תרגול)",
   "; the command checks form, not whether the conclusion is right.": "; הפקודה בודקת את הצורה, ולא את נכונות המסקנה.",
   "; the model is optional.": "; המודל אופציונלי.",
+  "Open the requirements folder.": "פתחו את תיקיית הדרישות.",
   "Google SRE: monitoring distributed systems": "Google SRE: ניטור מערכות מבוזרות",
   "Google SRE: service level objectives and SLI": "Google SRE: יעדי רמת השירות ו-SLI",
   "Node.js and OpenSpec CLI": "Node.js ו-OpenSpec CLI",

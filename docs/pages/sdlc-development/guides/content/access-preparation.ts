@@ -5,6 +5,9 @@ import type { GuideContent } from '../../../../../scripts/learner-guide-types.ts
 const toolsPreparation =
   '<p><strong>For this guide:</strong> you need <a href="../corporate-resources.html#git">Git</a>, <a href="../corporate-resources.html#tools">Node.js and OpenSpec CLI</a> and <a href="../corporate-resources.html#tools">VS Code</a>; the model is optional.</p>';
 
+/** Testing and release also work with the code. */
+const codePreparation = `${toolsPreparation}<p>Open the requirements folder and the code folder.</p>`;
+
 export const accessPreparation: GuideContent['accessPreparation'] = {
   '0': '<p>Open the diagram and read the caption.</p>',
   '1': '<p><strong>Before the first step:</strong> prepare <a href="../corporate-resources.html#jira">Jira</a>, <a href="../corporate-resources.html#git">Git, SSO, and the corporate fork</a>, as well as <a href="../corporate-resources.html#tools">Git and VS Code</a>. <code>main</code> is protected; work only in <code>course/your_login/...</code>. First create a fork, then clone it: <code>origin</code> will become your fork\'s URL, where your personal branches and Merge Requests will stay.</p><p>For the “With the model” blocks, set up once <a href="../corporate-resources.html#kilo-vscode">Kilo Code</a> (a VS Code extension for working with the model) and check that the corporate model responds; then continue in the same folder and branch. Keys and connection settings stay out of the chat and Git; do not give the model secrets or corporate data that are not part of the assignment.</p>',
@@ -14,9 +17,9 @@ export const accessPreparation: GuideContent['accessPreparation'] = {
     '<p><strong>For this guide:</strong> you need <a href="../corporate-resources.html#tools">VS Code and OpenSpec CLI</a>; the model is optional.</p>',
   delivery:
     '<p>Together — prepare <a href="../corporate-resources.html#git">Git and personal forks</a>, <a href="../corporate-resources.html#tools">OpenSpec CLI</a> and <a href="../corporate-resources.html#kilo-vscode">VS Code with Kilo and an approved model</a>. Source handoff is in <a href="s4-product.html">step 5 “Product context”</a>; the workshop continues after the accepted change.</p>',
-  testing: toolsPreparation,
-  release: toolsPreparation,
-  observation: toolsPreparation,
+  testing: codePreparation,
+  release: codePreparation,
+  observation: `${toolsPreparation}<p>Open the requirements folder.</p>`,
   '4-team':
     '<p><strong>For this guide:</strong> you only need a browser. You will need Git, Node.js and OpenSpec CLI in the step 5 “Product context” practice: <a href="../corporate-resources.html#tools">set them up in advance</a>.</p>',
   '4-new':

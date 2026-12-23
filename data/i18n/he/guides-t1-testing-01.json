@@ -1,6 +1,7 @@
 {
   "; the command checks form, not the meaning of the evidence.": "; הפקודה בודקת את הצורה, ולא את משמעות הראיות.",
   "; the model is optional.": "; המודל אופציונלי.",
+  "Open the requirements folder and the code folder.": "פתחו את תיקיית הדרישות ואת תיקיית הקוד.",
   ". Run the automated tests:": ". הפעילו את הבדיקות האוטומטיות:",
   "· Show 3 terms": "· הצגת 3 מונחים",
   "ISTQB: boundary value analysis (Syllabus)": "ISTQB: ניתוח ערכי גבול (Syllabus)",

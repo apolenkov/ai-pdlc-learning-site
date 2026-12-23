@@ -28,6 +28,8 @@
   "you need": "нужны",
   "VS Code and OpenSpec CLI": "VS Code и OpenSpec CLI",
   "; the model is optional.": "; модель — по желанию.",
+  "Open the requirements folder and the code folder.": "Откройте папку требований и папку кода.",
+  "Open the requirements folder.": "Откройте папку требований.",
   "Together — prepare": "Вместе — подготовьте",
   "Git and personal forks": "Git и личные форки",
   "VS Code with Kilo and an approved model": "VS Code с Kilo и утверждённой моделью",
