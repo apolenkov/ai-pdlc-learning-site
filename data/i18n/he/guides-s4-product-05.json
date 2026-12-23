@@ -33,7 +33,7 @@
   "The setup skill from the requirements folder prepares the “requirements and code” pair at verified versions and configures the shared store with two successful setup runs; the code is not changed.": "מיומנות ההכנה מתיקיית הדרישות מכינה את הזוג \"דרישות וקוד\" בגרסאות מאומתות ומגדירה את המאגר המשותף בשתי הרצות הכנה מוצלחות; הקוד לא משתנה.",
   "The project skill prepared clean working copies of the requirements and code at exact versions, linked the store name to the requirements folder, completed two setup runs and checked that the store points to this folder.": "מיומנות הפרויקט הכינה עותקי עבודה נקיים של הדרישות והקוד בגרסאות המדויקות, קישרה את שם המאגר לתיקיית הדרישות, השלימה שתי הרצות הכנה ובדקה שהמאגר מצביע על התיקייה הזאת.",
   "Skills for the model: ready-made procedures, such as workspace setup.": "מיומנויות עבור המודל: נוהלים מוכנים מראש, למשל הכנת סביבת העבודה.",
-  "Click each item on the left in turn and read all seven panels:": "לחצו על כל פריט משמאל בתורו וקראו את כל שבע החלוניות:",
+  "Click each item of the map in turn and read all seven panels:": "לחצו על כל פריט במפה בתורו וקראו את כל שבע החלוניות:",
   "Back to the model": "חזרה למודל",
   "Back: Step 4 · Product team": "הקודם: שלב 4 · צוות המוצר",
   "Find the architect trigger in Intent 2: the integration with the bank system. Written by": "מצאו בכוונה 2 את הטריגר לארכיטקט: האינטגרציה עם מערכת הבנק. נכתב על ידי",

@@ -1,6 +1,6 @@
 {
   "Training diagram: meta-repository files and panels: what they are, who writes them, and when the model reads them.": "Учебная схема: файлы метарепозитория и панели — что это, кто пишет, когда читает модель.",
-  "Click each item on the left in turn and read all seven panels:": "Нажмите по очереди каждый пункт слева и прочитайте все семь панелей:",
+  "Click each item of the map in turn and read all seven panels:": "Нажмите по очереди каждый пункт карты и прочитайте все семь панелей:",
   "Open the input of step 5 “Product context” —": "Откройте вход шага 5 «Контекст продукта» —",
   "Intent 2 “Amount limit from the bank system”": "замысел 2 «Лимит суммы из системы банка»",
   ": the minimum of 10,000 ₽ and the maximum of 100,000,000 ₽ come from the bank system.": ": минимум 10 000 ₽ и максимум 100 000 000 ₽ берутся из системы банка.",
