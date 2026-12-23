@@ -75,7 +75,7 @@ await test('all Russian and English cue pairs preserve numeric facts and technic
     }
   }
   assert.equal(slugs.filter((slug) => files.includes(`video/${slug}/${slug}.en.vtt`)).length, 19);
-  assert.equal(pairs, 1201);
+  assert.equal(pairs, 1200);
 });
 
 await test('all Russian and English chapter titles preserve numbers and technical identifiers', async () => {

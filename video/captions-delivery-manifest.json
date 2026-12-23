@@ -546,18 +546,18 @@
   "283bf48283c4bac2f31251e4988dc703e7650c16046958c23e907cece26ccf79": {
     "ru": {
       "file": "block-map.vtt",
-      "size": 3335,
-      "sha256": "342ef6676fe35ff82bc8888effbed2d3ec91cec3f95ee9d9dffca97965169596"
+      "size": 3149,
+      "sha256": "9af76f3fd7ba80342bafab3a77379ba2f4a543bb86a088c180e26a25d072b8f2"
     },
     "en": {
       "file": "block-map.ru-audio.en.vtt",
-      "size": 2506,
-      "sha256": "8685ff787d74e8a9f92de589afd5498d8ff642472e0d1bc7b9ecbe6e66239c4a"
+      "size": 2386,
+      "sha256": "355bfc8541a6d2f42793a6305296a1e0a61fd72713692780b8b8bbe12f49aa15"
     },
     "he": {
       "file": "block-map.ru-audio.he.vtt",
-      "size": 2863,
-      "sha256": "b78499e3d27fdb8ced1b4a4b34dd1aa9af06d1ce3d2793485d4eb41cfc6fa373"
+      "size": 2713,
+      "sha256": "4fbb59d7f8c2f868a67ff20d8eda434655dfdaf4cf5dc54d13cb2e6afdc28ab3"
     }
   },
   "66a4c034c19971b9f518c3f6d87149d875ca4bb4f6b5f862e4850c9a989888a4": {

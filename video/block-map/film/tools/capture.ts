@@ -27,7 +27,7 @@ interface Shot {
   readonly frames: Readonly<Record<string, string>>;
 }
 
-/** The lesson goes first: the course page then offers to continue from it. */
+/** The lesson goes first: the course page then offers to continue from it, and the map marks it as the last place. */
 const SHOTS: Readonly<Record<string, Shot>> = {
   lesson: {
     page: 's1-git.html',
@@ -62,14 +62,11 @@ const SHOTS: Readonly<Record<string, Shot>> = {
       markdown: '[id="map-П2"]',
       sdd: '[id="map-П3"]',
       sddGain: '[id="map-П3"] .course-map__gain',
-      sddBefore: '[id="map-П3"] .course-map__before',
-      sddAudience: '[id="map-П3"] .course-map__audience',
       sddFilm: '[id="map-П3"] .course-map__films',
       stepOne: '[id="map-С1"]',
       stepFive: '[id="map-С5"]',
       branchNote: '.course-map__branch-note',
       stepSixA: '[id="map-С4а"]',
-      stepSixABefore: '[id="map-С4а"] .course-map__before',
       stepSixB: '[id="map-С4б"]',
       stepSeven: '[id="map-Д1"]',
     },

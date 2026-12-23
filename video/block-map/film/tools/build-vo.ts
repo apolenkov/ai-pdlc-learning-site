@@ -45,6 +45,8 @@ const TITLES: Readonly<Record<Block, string>> = {
 const INTRO = 'Introduction';
 /** Quiet end of a scene that no part title follows, seconds. */
 const TAILS: Partial<Record<Block, number>> = { '0m': 1.5, '5': 1.5, '6': 4.5 };
+/** Extra pause before a row, seconds: a phrase was cut out of both recordings there and the joint needs air. */
+const JOINTS: Partial<Record<Block, Readonly<Record<number, number>>>> = { '1': { 8: 0.2 } };
 
 interface Track {
   pcm: Int16Array;
@@ -115,7 +117,8 @@ const buildBlock = (block: Block, rows: readonly Row[]): number => {
   const starts = { ru: startsOf('ru'), en: startsOf('en') };
   const pauses = pausesBetweenRows(starts);
   const lengths = VOICES.map((voice) => {
-    const track = withPauses(tracks[voice], starts[voice], pauses[voice]);
+    const waits = pauses[voice].map((len, i) => len + (JOINTS[block]?.[i + 1] ?? 0));
+    const track = withPauses(tracks[voice], starts[voice], waits);
     encode(track.pcm, resolve(voiceDir(voice), `scene-${block}.mp3`));
     const json = JSON.stringify(track.align);
     writeFileSync(resolve(voiceDir(voice), `scene-${block}.alignment.json`), json);
