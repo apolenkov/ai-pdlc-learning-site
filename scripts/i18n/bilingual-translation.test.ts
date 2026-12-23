@@ -122,7 +122,7 @@ await test('course terminology preserves the team name and distinguishes GitHub 
   const team = ['AI PDLC Process Development Team', 'Команда развития процессов AI PDLC'] as const;
   const mergeRequest = ['Merge request (MR)', 'Запрос на слияние (Merge Request, MR)'] as const;
   const description =
-    'Предложение влить правки из одной ветки в другую (в GitHub — Pull Request). В запросе люди проверяют разницу, оставляют замечания и комментарии; запрос с требованиями одобряет владелец продукта; запрос с кодом принимает техлид после ревью.';
+    'Предложение влить правки из одной ветки в другую (в GitHub — Pull Request, PR). В запросе люди проверяют разницу, оставляют замечания и комментарии; запрос с требованиями одобряет владелец продукта; запрос с кодом принимает техлид после ревью.';
 
   type Terminology = Readonly<Record<'roles' | 'glossary', Readonly<Record<string, string>>>>;
   const descriptionKey = ({ glossary }: Terminology): string =>
