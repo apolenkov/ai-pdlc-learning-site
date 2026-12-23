@@ -34,6 +34,7 @@ const PAGES = [
   'architecture-maturity-map.html',
   'roles.html',
   'glossary.html',
+  'reading.html',
   'corporate-resources.html',
   'guides/examples/credit-calculator-intents/request-and-answers.html',
   'guides/examples/legacy-calculator/confluence-page.html',

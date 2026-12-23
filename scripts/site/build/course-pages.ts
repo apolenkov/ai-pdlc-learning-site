@@ -258,6 +258,7 @@ export const planCoursePages = async (): Promise<SiteEntry[]> => {
     ['harness-levels.html', 'harness-levels.html', './'],
     ['roles.html', 'roles.html', './'],
     ['glossary.html', 'glossary.html', './'],
+    ['reading.html', 'reading.html', './'],
     ['intent-maturity-map.html', 'intent-maturity-map.html', './'],
     ['examples/credit-calculator.html', 'examples/credit-calculator.html', '../'],
   ] as const) {

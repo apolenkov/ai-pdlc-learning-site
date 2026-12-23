@@ -18,6 +18,7 @@ const LANDING_LABELS = { en: 'Map', ru: 'Карта', he: 'מפה' };
 const CRUMBS = {
   'roles.html': ['Map', 'Reference', 'Roles and responsibilities'],
   'glossary.html': ['Map', 'Reference', 'Glossary'],
+  'reading.html': ['Map', 'Reference', 'What to read'],
   'corporate-resources.html': ['Map', 'Reference', 'Resources'],
   'intent-maturity-map.html': ['Map', 'Intent and plan', 'Intent Maturity Map'],
   'guides/index.html': ['Map', 'Analysis course'],

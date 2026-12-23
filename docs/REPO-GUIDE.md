@@ -17,7 +17,7 @@
   файлом `<страница>/имя` без одного завершающего перевода строки. Правьте каркас или часть; выросшую часть
   делите на две. Каждый HTML-исходник и каждая часть — не больше 20 000 байт (тест `scripts/site/build/page-parts.test.ts`).
   Тесты читают страницу целиком через `readPageSource` из `scripts/site/build/page-parts.ts`, не каркас.
-- Роли и термины правьте в `scripts/help-reference/`. Затем запустите `npm run help:build`, чтобы обновить `roles.html`, `glossary.html` и их части.
+- Роли и термины правьте в `scripts/help-reference/`. Затем запустите `npm run help:build`, чтобы обновить `roles.html`, `glossary.html`, `reading.html` и их части. Статьи страницы «Что почитать» — в `scripts/help-reference/reading-articles.ts`, подбор по шагам — в `reading-lists.ts`.
 - Тексты шагов учебников лежат в `guides/content/*.ts`: один модуль на шаг, модуль этапа собирает шаги.
   Модуль не больше 20 000 байт (лимит agent-size-guard, тест `scripts/guides/guide-content-size.test.ts`):
   выросший шаг выносите в новый модуль, крупный рисунок или длинное поле шага — в свой файл.

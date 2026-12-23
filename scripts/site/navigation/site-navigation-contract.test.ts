@@ -234,6 +234,7 @@ await test('the menu marks the section page with page and interior pages with lo
     ['analytics-process-sdd.html', 'analysis', 'location'],
     ['roles.html', 'reference', 'location'],
     ['glossary.html', 'reference', 'location'],
+    ['reading.html', 'reference', 'location'],
     ['corporate-resources.html', 'reference', 'location'],
   ];
   for (const locale of ['en', 'ru', 'he']) {

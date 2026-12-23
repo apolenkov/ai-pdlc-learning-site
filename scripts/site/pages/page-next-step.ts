@@ -18,6 +18,7 @@ const REFERENCE_PAGE_PATHS = [
   'corporate-resources.html',
   'glossary.html',
   'harness-levels.html',
+  'reading.html',
   'roles.html',
 ] as const;
 

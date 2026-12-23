@@ -423,11 +423,11 @@ const russianMarkedLiterals = (route: string, nodes: LiteralNode[]) => {
     : undefined;
 };
 
-await test('the built DOM preserves code and pre text across all 48 EN/RU route pairs', async (t) => {
+await test('the built DOM preserves code and pre text across all 49 EN/RU route pairs', async (t) => {
   const { output, origin, page } = await openBuiltSitePage(t, 'bilingual-literal-dom-');
 
   const routes = PUBLIC_COURSE_PAGES;
-  assert.equal(routes.length, 48);
+  assert.equal(routes.length, 49);
   const failures: { route: string; mismatches: LiteralMismatch[] }[] = [];
   for (const route of routes) {
     const localeNodes: LiteralNode[][] = [];
