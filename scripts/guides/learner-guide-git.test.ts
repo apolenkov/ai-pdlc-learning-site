@@ -173,10 +173,16 @@ await test('the course links Git commands to the eight actions in the standalone
     'the folded map names the stages in its summary and opens to the cards',
   );
   assert.match(
-    await readFile('docs/pages/sdlc-development/guides/guide-data.ts', 'utf8'),
+    await readFile('docs/pages/sdlc-development/guides/guide-hash.ts', 'utf8'),
     /closest\('details'\)[^]*?fold\.open = true[^]*?scrollIntoView/u,
     'a link to a stage opens the folded map before scrolling',
   );
+  for (const script of ['guides/guide-data.ts', 'map-progress.ts'])
+    assert.match(
+      await readFile(`docs/pages/sdlc-development/${script}`, 'utf8'),
+      /mountLinkedFolds\(document\)/u,
+      `${script}: folds open by their links`,
+    );
   for (const anchor of ['fork', 'branch', 'change', 'commit', 'push', 'pr', 'review', 'merge']) {
     assert.match(
       resources,

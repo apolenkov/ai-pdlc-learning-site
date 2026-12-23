@@ -236,8 +236,8 @@ await test('the catalog step tokens keep the case word before the token', async 
     resolve(import.meta.dirname, '../../docs/pages/sdlc-development/guides/index.html'),
   );
   const tokens = [...source.matchAll(/\{\{SHORT_STEP:([^}]+)\}\}/gu)];
-  // A floor, not a count: the catalog names its steps by the token (29 after the withdrawn film's chapter left).
-  assert.ok(tokens.length >= 25, `the catalog must use the short step token, saw ${tokens.length}`);
+  // A floor, not a count: outside the generated map only the choice of a path names steps, by three tokens.
+  assert.ok(tokens.length >= 3, `the catalog must use the short step token, saw ${tokens.length}`);
   // {{SHORT_STEP:N}} renders "N 'Name'" without a case word: a preposition before it dangles.
   const problems = [...source.matchAll(/([\p{L}]+)\s*\{\{SHORT_STEP:([^}]+)\}\}/gu)]
     .filter((match) => PREPOSITION_FORMS[match[1]!.toLowerCase()])

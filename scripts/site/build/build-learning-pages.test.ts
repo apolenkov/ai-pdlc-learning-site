@@ -104,16 +104,13 @@ await Promise.all([
     }
   }),
 
-  test('the comparison on the course map leads with AI agents before approval, history and other workflow criteria', async () => {
-    const map = await readFile(join(outputDir, 'ru/guides/index.html'), 'utf8');
-    const comparison = /<section\b[^>]*id="why-markdown-git"[^]*?<\/section>/u.exec(map)?.[0] ?? '';
+  test('the comparison in preparation 1 leads with AI agents before approval, history and other workflow criteria', async () => {
+    const lesson = await readFile(join(outputDir, 'ru/guides/p1-zachem.html'), 'utf8');
+    const comparison =
+      /<details\b[^>]*id="why-markdown-git"[^]*?<\/details>/u.exec(lesson)?.[0] ?? '';
+    assert.equal((comparison.match(/<p><strong>/gu) ?? []).length, 12);
     assert.deepEqual(
-      [...comparison.matchAll(/<th scope="col">([^<]+)<\/th>/gu)].map(([, title]) => title),
-      ['Тема', 'Confluence и цепочка согласования', 'Markdown, Git и GitLab'],
-    );
-    assert.equal((comparison.match(/<td>/gu) ?? []).length, 12);
-    assert.deepEqual(
-      [...comparison.matchAll(/<th scope="row">([^<]+)<\/th>/gu)].map(([, title]) => title),
+      [...comparison.matchAll(/<h4>([^<]+)<\/h4>/gu)].map(([, title]) => title),
       [
         'Работа ИИ-агентов',
         'Согласование и ответственность',
@@ -123,7 +120,7 @@ await Promise.all([
         'Цена выбора',
       ],
     );
-    assert.doesNotMatch(map, /data-offline-download|site-offline\.zip|Без сети/u);
+    assert.doesNotMatch(lesson, /data-offline-download|site-offline\.zip|Без сети/u);
   }),
 
   test('published course maps show the path from the PDLC landing to the current course', async () => {
@@ -202,7 +199,8 @@ await Promise.all([
 
   test('the map keeps the legend and controls without duplicating the sticky numbered route', async () => {
     const map = await readFile(join(outputDir, 'ru/guides/index.html'), 'utf8');
-    const howto = /<section class="map-howto"[^]*?<\/section>/u.exec(map)?.[0] ?? '';
+    const howto =
+      /<details class="map-fold" id="how-to-use-map">[^]*?<\/details>/u.exec(map)?.[0] ?? '';
     assert.doesNotMatch(howto, /map-howto__(?:route|line|node)/u);
     assert.match(map, /<script defer blocking="render" src="\.\.\/course-motion\.js"><\/script>/u);
     assert.ok(
@@ -213,11 +211,11 @@ await Promise.all([
     assert.match(howto, /id="howto-film"><\/div>/u);
     assert.deepEqual(
       [...howto.matchAll(/<li\b[^>]*><strong>([^<]+)<\/strong>/gu)].map(([, title]) => title),
-      ['Что на карте', 'С чего начать', 'Как выбрать маршрут', 'Как вернуться'],
+      ['Что на карте', 'Как выбрать маршрут', 'Как вернуться'],
     );
     assert.match(
       howto,
-      /class="map-howto__legend"[^]*гайд[^]*пройден: отмечены все пункты самопроверки[^]*вы смотрите/u,
+      /class="map-howto__legend"[^]*гайд[^]*пройден: отмечены все пункты самопроверки[^]*вы остановились здесь/u,
     );
     assert.doesNotMatch(howto, /data-route-reset|map-howto__reset/u);
     assert.match(map, /id="progress-panel"/u);
@@ -263,11 +261,11 @@ await Promise.all([
       [
         '/ai-pdlc-learning-site/en/guides/intent.html',
         '/ai-pdlc-learning-site/en/guides/index.html',
-        '/ai-pdlc-learning-site/en/architecture-maturity-map.html',
-        '/ai-pdlc-learning-site/en/implementation-maturity-map.html',
-        '/ai-pdlc-learning-site/en/testing-maturity-map.html',
-        '/ai-pdlc-learning-site/en/release-maturity-map.html',
-        '/ai-pdlc-learning-site/en/observation-maturity-map.html',
+        '/ai-pdlc-learning-site/en/guides/a1-architecture.html',
+        '/ai-pdlc-learning-site/en/guides/d1-delivery.html',
+        '/ai-pdlc-learning-site/en/guides/t1-testing.html',
+        '/ai-pdlc-learning-site/en/guides/r1-release.html',
+        '/ai-pdlc-learning-site/en/guides/o1-observation.html',
         undefined,
       ],
     );

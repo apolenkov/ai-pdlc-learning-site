@@ -16,7 +16,7 @@
   "a release record in the change folder: version and full SHA, environment, checks before and after release, rollback condition, and a tested way to roll back.": "רשומת שחרור בתיקיית השינוי: גרסה ו‑SHA מלא, סביבה, בדיקות לפני ואחרי השחרור, תנאי החזרה ודרך חזרה נבדקת.",
   "and": "וגם",
   "and your": "ואת",
-  "from lesson 05. Requirements are in": "משיעור 05. הדרישות נמצאות",
+  "from the “Testing and evidence” lesson. Requirements are in": "מהשיעור ״בדיקות והוכחות״. הדרישות נמצאות",
   "not a model": "לא מודל",
   "invalid input": "קלט שגוי",
   "no deviations": "אין חריגות",

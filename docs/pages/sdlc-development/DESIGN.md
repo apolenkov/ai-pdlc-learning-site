@@ -210,11 +210,11 @@ fill `#223a34`, text `#f3f7f2`, pressed fill `#2c4841`, text `#f3f7f2`. Link:
 
 Primary button targets:
 
-| Screen     | Primary button                             | Secondary                            |
-| ---------- | ------------------------------------------ | ------------------------------------ |
-| Landing    | “Start learning” → `guides/p1-zachem.html` | —                                    |
-| Course map | “Start learning” → `guides/p1-zachem.html` | “Stage 02: step 1 …” → `s1-git.html` |
-| Lesson     | “Start with step 1” → `#work-steps`        | link “What to prepare”               |
+| Screen     | Primary button                             | Secondary                         |
+| ---------- | ------------------------------------------ | --------------------------------- |
+| Landing    | “Start learning” → `guides/p1-zachem.html` | —                                 |
+| Course map | “Start learning” → `guides/p1-zachem.html` | link “Go to step 1” → `s1-git.html` |
+| Lesson     | “Start with step 1” → `#work-steps`        | link “What to prepare”            |
 
 - A transition is `<a>`; an action in place is `<button>`. An arrow is an SVG 16 px
   after the text, mirrored horizontally in RTL. The symbols “→” and “↓” are not
@@ -266,9 +266,12 @@ disclosure row with an arrow, no frame.
 [DESIGN-MEDIA.md](DESIGN-MEDIA.md).
 
 **Course map.** The group name is in the margin, the steps are in a column: circle,
-title, what you get, what comes before and for whom, “More”; from 1280 px the film and
-tools are on the right. A line joins the circles. The legend of signs is in “How to
-use the map”.
+title, what you get; the film length or “No video” and what you need are under them, from
+1280 px on the right. A line joins the circles. A passed step has a check mark, the
+lesson opened last has a ring and the line “You stopped here”. The steps are listed on
+the page once. “How to use the map” with the legend of signs, the maturity levels, the
+acceptance diagram and the installation warning are folded rows; a link to a folded
+block opens it.
 
 **Movement.** A change of colour and an arrow turn take 160 ms, `ease-out`. A step
 appearing on scroll shifts no more than 8 px. With `prefers-reduced-motion: reduce`

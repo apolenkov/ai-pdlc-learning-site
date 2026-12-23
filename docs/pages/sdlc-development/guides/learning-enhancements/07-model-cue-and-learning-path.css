@@ -18,9 +18,6 @@
     font-weight: 600;
     white-space: nowrap;
   }
-  .route-legend .model-label {
-    gap: 7px;
-  }
   .model-role {
     display: flex;
     align-items: baseline;

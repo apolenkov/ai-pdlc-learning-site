@@ -96,12 +96,8 @@ await test('the delivery practicum renders seven role-led steps after step 5 and
   );
   assert.match(archive, /p1-zachem\.html#step-05/u);
   const catalog = await readPageSource('guides/index.html');
-  const section = catalog.slice(
-    catalog.indexOf('<section id="implementation"'),
-    catalog.indexOf('<section class="route-outcome" aria-labelledby="route-outcome-title"'),
-  );
-  assert.match(section, /class="route-open" href="d1-delivery\.html"/u);
-  assert.match(section, /Практикум · этап разработки/u);
+  const heading = /<h4>(?:(?!<\/h4>)[^])*id="implementation"[^]*?<\/h4>/u.exec(catalog)?.[0] ?? '';
+  assert.match(heading, /href="d1-delivery\.html"/u, 'the old link opens the practicum on the map');
 });
 
 await test('the practicum preserves copied implementation instructions and delivery safeguards', async () => {

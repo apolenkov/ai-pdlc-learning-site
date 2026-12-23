@@ -36,7 +36,7 @@
   "there is one architectural decision: two options, criterion assessment, ADR, consequences, check, and revisit conditions; the other change files and code are untouched.": "נמצאת החלטה ארכיטקטונית אחת: שתי אפשרויות, הערכה לפי קריטריונים, ADR, השלכות, בדיקה ותנאי בחינה מחדש; שאר קבצי השינוי והקוד נותרו ללא שינוי.",
   "limits from the bank": "גבולות ממערכת",
   "on the page": "בעמוד",
-  "open your requirements folder after step 5 “Product context” or branches 6a/6b. You need": "פתחו את תיקיית הדרישות שלכם לאחר שלב 5 ״הקשר המוצר״ או הענפים 6א/6ב. נדרשים",
+  "open your requirements folder after step 5 “Product context”. You need": "פתחו את תיקיית הדרישות שלכם לאחר שלב 5 ״הקשר המוצר״. נדרשים",
   "after this MR.": "החדש לאחר MR זה.",
   "a property used to compare options: security, data locality, complexity, verifiability.": "מאפיין שלפיו משווים אפשרויות: אבטחה, מקומיות הנתונים, מורכבות ויכולת בדיקה.",
   "verifiability": "יכולת בדיקה",

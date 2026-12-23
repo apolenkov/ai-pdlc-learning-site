@@ -1925,7 +1925,7 @@
       "count": 2
     },
     "@typescript-eslint/prefer-regexp-exec": {
-      "count": 8
+      "count": 7
     },
     "@typescript-eslint/restrict-template-expressions": {
       "count": 2
@@ -1944,18 +1944,6 @@
     }
   },
   "scripts/guides/presentation/learner-guide-presentation.test/course-map-prev.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    },
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 3
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "no-continue": {
-      "count": 1
-    },
     "simple-import-sort/imports": {
       "count": 1
     },
@@ -3409,7 +3397,7 @@
       "count": 2
     },
     "@typescript-eslint/no-non-null-assertion": {
-      "count": 9
+      "count": 8
     },
     "@typescript-eslint/restrict-template-expressions": {
       "count": 2
@@ -3460,7 +3448,7 @@
       "count": 3
     },
     "sonarjs/cognitive-complexity": {
-      "count": 4
+      "count": 3
     }
   },
   "scripts/site/navigation/course-names.ts": {
@@ -3599,31 +3587,6 @@
       "count": 1
     }
   },
-  "scripts/site/pages/comparison-table.test.ts": {
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 1
-    },
-    "simple-import-sort/imports": {
-      "count": 1
-    }
-  },
-  "scripts/site/pages/comparison-table.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 4
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "no-continue": {
-      "count": 2
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
   "scripts/site/pages/course-home-levels.test.ts": {
     "simple-import-sort/imports": {
       "count": 1
@@ -3645,7 +3608,7 @@
   },
   "scripts/site/pages/course-step-cards.test.ts": {
     "@typescript-eslint/prefer-regexp-exec": {
-      "count": 2
+      "count": 1
     },
     "simple-import-sort/imports": {
       "count": 1

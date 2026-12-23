@@ -128,8 +128,7 @@
       "needs": "Browser",
       "file": "p1-zachem.html",
       "oldFile": "block-0.html",
-      "goal": "explain why the analysis process is changing and write an intent in intent.md",
-      "audience": "Initiators, decision owners, analysts, tech leads, and architects"
+      "goal": "explain why the analysis process is changing and write an intent in intent.md"
     },
     "1": {
       "title": "Requirements in Git",
@@ -138,8 +137,7 @@
       "needs": "Git, VS Code, Jira",
       "file": "s1-git.html",
       "oldFile": "stage-1.html",
-      "goal": "turn an intent into a verifiable requirement and save the specification in your branch",
-      "audience": "Analysts moving from an intent to a specification"
+      "goal": "turn an intent into a verifiable requirement and save the specification in your branch"
     },
     "2": {
       "title": "Review and agree on requirements",
@@ -148,8 +146,7 @@
       "needs": "Git, VS Code, GitLab (Merge Request), Jira",
       "file": "s2-review.html",
       "oldFile": "stage-2.html",
-      "goal": "check requirements against five questions and get colleagues’ approval of the latest version in a merge request",
-      "audience": "Analysts, product owners, and technical requirements reviewers"
+      "goal": "check requirements against five questions and get colleagues’ approval of the latest version in a merge request"
     },
     "3": {
       "title": "Document a change with OpenSpec",
@@ -158,18 +155,16 @@
       "needs": "Git, VS Code, Node.js, OpenSpec CLI, Jira",
       "file": "s3-openspec.html",
       "oldFile": "stage-3.html",
-      "goal": "move the accepted step 2 requirements into an OpenSpec change without losing scenarios and add a term in years",
-      "audience": "Analysts after requirements approval; tech leads as reviewers"
+      "goal": "move the accepted step 2 requirements into an OpenSpec change without losing scenarios and add a term in years"
     },
     "architecture": {
       "title": "Architecture and design",
       "short": "Architecture and design",
       "gain": "One architectural decision in design.md: two options, criteria, consequences, and a check",
-      "needs": "VS Code, OpenSpec CLI, Markdown",
+      "needs": "VS Code, Git, OpenSpec CLI",
       "file": "a1-architecture.html",
       "oldFile": "a1-architecture.html",
-      "goal": "record one architecture decision for limit-credit-amount in the ADR format and OpenSpec design.md",
-      "audience": "Analysts, tech leads, and architects after course step 5 or 6"
+      "goal": "record one architecture decision for limit-credit-amount in the ADR format and OpenSpec design.md"
     },
     "delivery": {
       "title": "Build from agreed requirements",
@@ -178,8 +173,7 @@
       "needs": "VS Code, Kilo Code, company-provided model, Git, OpenSpec",
       "file": "d1-delivery.html",
       "oldFile": "practicum-delivery.html",
-      "goal": "trace the implementation of agreed requirements through code, tests, and the change archive",
-      "audience": "Developers and analysts who verify behavior against scenarios"
+      "goal": "trace the implementation of agreed requirements through code, tests, and the change archive"
     },
     "4-team": {
       "title": "How a product team works",
@@ -188,8 +182,7 @@
       "needs": "Browser",
       "file": "s4-team.html",
       "oldFile": "stage-4-team.html",
-      "goal": "explain product team roles, repository layout, and participant permissions",
-      "audience": "Product owners, analysts, tech leads, architects, and developers"
+      "goal": "explain product team roles, repository layout, and participant permissions"
     },
     "4-new": {
       "title": "Starting requirements for a new product",
@@ -198,8 +191,7 @@
       "needs": "VS Code, Kilo Code, company-provided model, Git, OpenSpec",
       "file": "s4a-new.html",
       "oldFile": "stage-4-new.html",
-      "goal": "set up the environment and the first requirements change for a new product",
-      "audience": "Analysts working on a new product"
+      "goal": "set up the environment and the first requirements change for a new product"
     },
     "4-legacy": {
       "title": "Documenting an existing product",
@@ -208,8 +200,7 @@
       "needs": "VS Code, Kilo Code, company-provided model, Git, OpenSpec",
       "file": "s4b-legacy.html",
       "oldFile": "stage-4-legacy.html",
-      "goal": "work through old documents and describe verifiable requirements for an existing product",
-      "audience": "Analysts working on an existing product"
+      "goal": "work through old documents and describe verifiable requirements for an existing product"
     },
     "sdd": {
       "title": "What are SDD and OpenSpec?",
@@ -218,8 +209,7 @@
       "needs": "Browser",
       "file": "p3-sdd.html",
       "oldFile": "sdd-openspec.html",
-      "goal": "explain the SDD approach, the purpose of OpenSpec files, and where a change fits in the analysis route",
-      "audience": "Analysts before hands-on requirements work"
+      "goal": "explain the SDD approach, the purpose of OpenSpec files, and where a change fits in the analysis route"
     },
     "3-star": {
       "title": "Requirements in product context",
@@ -228,8 +218,7 @@
       "needs": "VS Code, Kilo Code, company-provided model, Git, OpenSpec, Node.js, Jira",
       "file": "s4-product.html",
       "oldFile": "stage-4.html",
-      "goal": "prepare a change in the product context, review it, and hand the requirements over to a developer",
-      "audience": "Analysts and reviewers working on changes in the shared product repository"
+      "goal": "prepare a change in the product context, review it, and hand the requirements over to a developer"
     },
     "0a": {
       "title": "Markdown, Git, and GitLab collaboration from scratch",
@@ -238,8 +227,7 @@
       "needs": "Git, VS Code, Markdown",
       "file": "p2-git.html",
       "oldFile": "block-0a.html",
-      "goal": "keep a document in Markdown, save its history in Git, and submit edits for review in GitLab",
-      "audience": "Document authors and reviewers who are new to Markdown, Git, and GitLab"
+      "goal": "keep a document in Markdown, save its history in Git, and submit edits for review in GitLab"
     },
     "metarepo": {
       "title": "Product metarepository",
@@ -248,8 +236,7 @@
       "needs": "Git, Markdown, and access to the product repositories",
       "file": "p4-metarepository.html",
       "oldFile": "metarepository.html",
-      "goal": "find the product context, take a verified code version, and link a requirements change to its implementation",
-      "audience": "Analysts, tech leads, architects, and developers before working on a product"
+      "goal": "find the product context, take a verified code version, and link a requirements change to its implementation"
     },
     "i1": {
       "title": "Problem and outcome",
@@ -258,8 +245,7 @@
       "needs": "Browser",
       "file": "i1-effect.html",
       "oldFile": "i1-effect.html",
-      "goal": "fill in the “Problem”, “Outcome”, and “Success Measures” sections of intent.md",
-      "audience": "For product owners; analysts who help by asking questions"
+      "goal": "fill in the “Problem”, “Outcome”, and “Success Measures” sections of intent.md"
     },
     "i2": {
       "title": "Boundaries and questions",
@@ -268,8 +254,7 @@
       "needs": "The beginning of intent.md from step 1",
       "file": "i2-bounds.html",
       "oldFile": "i2-bounds.html",
-      "goal": "complete the “Boundaries” and “Open Questions” sections and fill in the header",
-      "audience": "For product owners; analysts who help by asking questions"
+      "goal": "complete the “Boundaries” and “Open Questions” sections and fill in the header"
     },
     "i3": {
       "title": "Change plan",
@@ -278,8 +263,7 @@
       "needs": "intent.md after steps 1–2",
       "file": "i3-plan.html",
       "oldFile": "i3-plan.html",
-      "goal": "fill in the “Change Plan” and “Risks” sections",
-      "audience": "For product owners; analysts; the tech lead as a reviewer"
+      "goal": "fill in the “Change Plan” and “Risks” sections"
     },
     "i4": {
       "title": "Review and approval",
@@ -288,8 +272,7 @@
       "needs": "The completed intent.md after steps 1–3",
       "file": "i4-accept.html",
       "oldFile": "i4-accept.html",
-      "goal": "pass two reviews, resolve the comments, and record the approval and the handoff",
-      "audience": "For product owners; the tech lead and the analyst as reviewers"
+      "goal": "pass two reviews, resolve the comments, and record the approval and the handoff"
     },
     "testing": {
       "title": "Testing and evidence",
@@ -298,18 +281,16 @@
       "needs": "Development workshop, VS Code, Git, OpenSpec CLI",
       "file": "t1-testing.html",
       "oldFile": "t1-testing.html",
-      "goal": "build a verification plan for limit-credit-amount from the accepted requirements and show what the result proves for a specific revision",
-      "audience": "Developers, analysts, and quality engineers after the development workshop"
+      "goal": "build a verification plan for limit-credit-amount from the accepted requirements and show what the result proves for a specific revision"
     },
     "release": {
       "title": "Release decision",
       "short": "Release decision",
       "gain": "A release record in release.md: version and full SHA, environment, checks before and after release, return condition, and decision",
-      "needs": "Development workshop, VS Code, Git, OpenSpec CLI",
+      "needs": "Testing and evidence, VS Code, Git, OpenSpec CLI",
       "file": "r1-release.html",
       "oldFile": "r1-release.html",
-      "goal": "record the limit-credit-amount release in release.md and use the checks before and after release to decide whether to continue or to stop and roll back",
-      "audience": "Developers, analysts, quality engineers, and product owners after the lesson about checks"
+      "goal": "record the limit-credit-amount release in release.md and use the checks before and after release to decide whether to continue or to stop and roll back"
     },
     "observation": {
       "title": "Observing the outcome",
@@ -318,8 +299,7 @@
       "needs": "Release decision, VS Code, Git, OpenSpec CLI",
       "file": "o1-observation.html",
       "oldFile": "o1-observation.html",
-      "goal": "record in observation.md the outcome from the intent, the measure, the baseline, the target, what was observed, the decision, and the new intent",
-      "audience": "Product owners, analysts, and developers after the release decision"
+      "goal": "record in observation.md the outcome from the intent, the measure, the baseline, the target, what was observed, the decision, and the new intent"
     }
   },
   "branches": [
@@ -349,8 +329,7 @@
       "short": "The Factory: a possible future",
       "href": "p3-sdd.html#step-06",
       "gain": "Where the process can lead: a continuous improvement loop with people retaining responsibility for review.",
-      "goal": "explain how the self-improvement loop works and why review stays with people",
-      "audience": "Analysts familiar with SDD and OpenSpec who want to explore where the process could lead"
+      "goal": "explain how the self-improvement loop works and why review stays with people"
     }
   ],
   "courseTitle": "Analysis Learning Path",

@@ -173,9 +173,7 @@ await test('styles, previews and comparison markup reach their intended pages', 
     ),
   );
   assert.ok(!contentOf('ru/roles.html').includes('analytics-process-sdd.css'));
-  assert.ok(
-    contentOf('ru/guides/index.html').includes('<table aria-labelledby="comparison-title">'),
-  );
+  assert.ok(contentOf('ru/guides/p1-zachem.html').includes(' id="why-markdown-git"><summary>'));
   assert.ok(contentOf('ru/guides/index.html').includes('href="../favicon.svg"'));
   assert.ok(contentOf('ru/guides/p4-metarepository.html').includes('href="../favicon.svg"'));
   assert.ok(contentOf('ru/testing-maturity-map.html').includes('href="./favicon.svg"'));

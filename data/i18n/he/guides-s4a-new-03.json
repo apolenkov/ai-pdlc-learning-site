@@ -53,7 +53,7 @@
   "points to your fork, and Source Control has no uncommitted changes.": "מצביע על הפורק שלכם, ול-Source Control אין שינויים שעדיין לא נכנסו לקומיט.",
   "what is needed and why, using the template: a header (initiator, decision owner, status, source) and five parts — Problem, Outcome, Boundaries, Success Measures, and Open Questions.": "מה צריך ומה המטרה, לפי התבנית: כותרת (יוזם, בעל ההחלטה, סטטוס, מקור) וחמישה חלקים — בעיה, תוצאה, גבולות, מדדי הצלחה, שאלות פתוחות.",
   "intent template": "תבנית הכוונה",
-  "the “Write the Intent” step of the “Why We Are Changing the Process” preparation": "השלב \"כתיבת הכוונה\" מתוך ההכנה \"למה אנחנו משנים את התהליך\"",
+  "the “Write the Intent” step of the “Why change the process” preparation": "השלב \"כתיבת הכוונה\" מתוך ההכנה \"למה משנים את התהליך\"",
   "step 5 “Product context”, section “Create a Fork of the Meta-Repository and Clone It via VS Code”": "שלב 5 \"הקשר המוצר\", סעיף \"צרו פורק של מאגר־העל ושכפלו אותו דרך VS Code\"",
   "Next intents: 1 — clearing the result on error, 2 — amount limit; these are new changes on top of the main spec. They follow the rules of": "הכוונות הבאות: 1 — ניקוי התוצאה בעת שגיאה, 2 — מגבלת סכום; אלה שינויים חדשים מעל המפרט הראשי. הן מתבצעות לפי הכללים של"
 }

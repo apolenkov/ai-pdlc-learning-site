@@ -16,10 +16,10 @@ await test('the analysis levels on the course home lead to steps 1, 2 and 3 in o
   const html = resolveCourseNames(
     await readPageSource(resolve(root, 'docs/pages/sdlc-development/guides/index.html')),
   );
-  const block = /<ol class="maturity-levels__list"[^>]*>([^]*?)<\/ol>/u.exec(html)?.[1];
+  const block = /<details [^>]*id="maturity-levels">[^]*?<ol[^>]*>([^]*?)<\/ol>/u.exec(html)?.[1];
   assert.ok(block, 'the course home has the analysis levels block');
-  const levels = [...block.matchAll(/<a href="([^"]+)">[^]*?<strong>([^<]+)<\/strong>/gu)].map(
-    ([, href, title]) => ({ href, title }),
+  const levels = [...block.matchAll(/<strong>([^<]+)<\/strong>[^]*?<a href="([^"]+)">/gu)].map(
+    ([, title, href]) => ({ href, title }),
   );
   assert.deepEqual(levels, [
     { href: guideInfo('1').file, title: 'Передача требований' },

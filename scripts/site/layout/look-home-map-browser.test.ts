@@ -26,7 +26,9 @@ const readMetrics = (page: Page): Promise<PageMetrics> =>
     const h1 = document.querySelector<HTMLElement>('h1');
     const poster = document.querySelector<HTMLElement>('.poster');
     const primary = document.querySelector<HTMLAnchorElement>('.btn--primary');
-    const secondary = document.querySelector<HTMLAnchorElement>('.btn--secondary');
+    const secondary = document.querySelector<HTMLAnchorElement>(
+      '.head__skip a, .head .btn--secondary',
+    );
     const primaryButtons = [...document.querySelectorAll<HTMLElement>('.btn--primary')];
     const goal = document.querySelector('.head__goal');
     const legend = document.querySelector('.map-howto__legend');
@@ -188,6 +190,7 @@ await test('the analysis map keeps its head facts and help steps responsive', as
     await page.setViewport({ width, height: 900 });
     await waitForLoad(page, `${origin}/en/guides/index.html`);
     const layout = await page.evaluate(() => {
+      document.querySelector('#how-to-use-map')?.setAttribute('open', '');
       const facts = document.querySelector<HTMLElement>('.head .facts');
       const body = document.querySelector<HTMLElement>('.head__body');
       const steps = [
@@ -239,31 +242,25 @@ await test('the hub head facts and lower blocks read as flat text', async (t) =>
   await page.setViewport({ width: 1440, height: 900 });
   await waitForLoad(page, `${origin}/en/guides/index.html`);
   const flat = await page.evaluate(() => {
-    const card = document.querySelector<HTMLElement>('.route-board .route-card');
-    const toolsNext = card?.querySelector<HTMLElement>('.route-tools + p');
-    const list = document.querySelector<HTMLElement>('#implementation ol');
+    const folds = [...document.querySelectorAll<HTMLDetailsElement>('.map-fold')];
+    const list = document.querySelector<HTMLElement>('.map-howto .route-before');
     const facts = [...document.querySelectorAll<HTMLElement>('.head .facts dt')];
-    if (!card || !toolsNext || !list || facts.length < 2)
-      throw new Error('Hub layout is incomplete');
-    const cardStyle = getComputedStyle(card);
-    const toolsStyle = getComputedStyle(toolsNext);
+    if (!list || facts.length < 2) throw new Error('Hub layout is incomplete');
     const listStyle = getComputedStyle(list);
     return {
-      cardDisplay: cardStyle.display,
-      cardRadius: cardStyle.borderRadius,
-      cardBackground: cardStyle.backgroundColor,
-      toolsGap: Number.parseFloat(toolsStyle.marginBlockStart),
-      listDisplay: listStyle.display,
-      listStyle: listStyle.listStyleType,
+      folds: folds.map((fold) => {
+        const style = getComputedStyle(fold);
+        return [fold.open, style.borderRadius, style.backgroundColor];
+      }),
+      listRadius: listStyle.borderRadius,
+      listBackground: listStyle.backgroundColor,
       factLabels: facts.map((item) => (item.textContent ?? '').trim()),
     };
   });
-  assert.equal(flat.cardDisplay, 'block');
-  assert.equal(flat.cardRadius, '0px');
-  assert.equal(flat.cardBackground, 'rgba(0, 0, 0, 0)');
-  assert.ok(flat.toolsGap >= 8, 'tool chips keep a gap to the result paragraph');
-  assert.equal(flat.listDisplay, 'block');
-  assert.equal(flat.listStyle, 'decimal');
+  const closedAndFlat = [false, '0px', 'rgba(0, 0, 0, 0)'];
+  assert.deepEqual(flat.folds, [closedAndFlat, closedAndFlat, closedAndFlat, closedAndFlat]);
+  assert.equal(flat.listRadius, '0px');
+  assert.equal(flat.listBackground, 'rgba(0, 0, 0, 0)');
   assert.equal(flat.factLabels.length, 2);
   assert.ok(flat.factLabels.every((label) => label.length > 4));
 });

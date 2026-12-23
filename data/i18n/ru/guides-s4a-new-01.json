@@ -54,7 +54,7 @@
   ": what the product is and where to start. The tech lead approves": ": что это за продукт и с чего начать. Техлид утверждает",
   ". The analyst checks the terms in": ". Аналитик сверяет термины в",
   "and the five parts of the template (": "и пять частей шаблона (",
-  "the “Write the Intent” step of the “Why We Are Changing the Process” preparation": "шаг «Составьте замысел» подготовки «Зачем меняем процесс»",
+  "the “Write the Intent” step of the “Why change the process” preparation": "шаг «Составьте замысел» подготовки «Зачем меняем процесс»",
   ": a header with the author, decision owner, status, and source, followed by Problem, Outcome, Boundaries, Success Measures, and Open Questions).": ": шапка с автором, владельцем решения, состоянием и источником, затем проблема, результат, границы, признаки успеха, открытые вопросы).",
   "Review the file diff in Source Control. Save the environment as a commit in your branch; do not write requirements or code at this step.": "Просмотрите разницу файлов в Source Control. Сохраните окружение коммитом в своей ветке; требования и код на этом шаге не пишите.",
   "Initialization · VS Code terminal": "Инициализация · терминал VS Code",

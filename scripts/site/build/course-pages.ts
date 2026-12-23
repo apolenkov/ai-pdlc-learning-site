@@ -27,7 +27,6 @@ import {
   PUBLIC_ROOT,
   withNavigationRow,
 } from '../navigation/site-navigation-contract.ts';
-import { renderComparisonTable } from '../pages/comparison-table.ts';
 import { examplePagePath, renderExamplePage } from '../pages/example-pages.ts';
 import { addSocialPreview } from '../pages/social-preview.ts';
 import { renderStageMaturityPages } from '../pages/stage-maturity-pages.ts';
@@ -282,7 +281,7 @@ export const planCoursePages = async (): Promise<SiteEntry[]> => {
   }
 
   for (const name of PUBLIC_GUIDE_ASSETS) {
-    let content =
+    const content =
       name === 'learning-enhancements.css'
         ? LEARNING_ENHANCEMENT_PARTS.map(
             (part) => `@import url("./learning-enhancements/${part}");`,
@@ -292,7 +291,6 @@ export const planCoursePages = async (): Promise<SiteEntry[]> => {
             // generated parts: the published page gets them put back in.
             await readPageSource(resolve(ROOT, GUIDES, name))
           : await read(resolve(ROOT, GUIDES, name));
-    if (name === 'index.html') content = renderComparisonTable(content);
     write(
       `guides/${name}`,
       name.endsWith('.html')

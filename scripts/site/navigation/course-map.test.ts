@@ -30,7 +30,6 @@ const guide = (key: string, file: string) => ({
   file,
   oldFile: `old-${file}`,
   goal: `goal${key}`,
-  audience: `aud${key}`,
 });
 
 const names: CourseNames = {
@@ -50,7 +49,6 @@ const names: CourseNames = {
       href: 'extra.html#dark',
       gain: 'EG',
       goal: 'goaldark',
-      audience: 'auddark',
     },
   ],
   groups: { prep: 'Подготовка', practice: 'Практика & тесты' },
@@ -84,6 +82,7 @@ const MARK_LIGHTBULB =
   '<span class="course-map__mark" aria-hidden="true"><svg class="course-map__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18h6m-5 4h4m-5-8a6 6 0 1 1 6 0c-1 1-1 2-1 4h-4c0-2 0-3-1-4Z"/></svg></span>';
 const MARK_PLUS =
   '<span class="course-map__mark" aria-hidden="true"><svg class="course-map__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span>';
+const HERE = '<p class="course-map__here">Вы остановились здесь</p>';
 const PASSED =
   '<span class="course-map__passed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span class="course-map__sr">Пройден</span></span>';
 
@@ -112,8 +111,8 @@ const MAP_PREP =
     id: '0',
     marker: MARK_LIGHTBULB,
     body:
-      '<h4><a href="g0.html">T0</a></h4><p class="course-map__gain">G0</p>' +
-      '<p class="course-map__who"><span class="course-map__audience"><b>Для кого</b> aud0</span></p>',
+      `${HERE}<h4><a href="g0.html">T0</a><span id="why-markdown-git"></span><span id="comparison-title"></span>` +
+      '<span id="git-rationale-title"></span></h4><p class="course-map__gain">G0</p>',
     meta:
       '<ul class="course-map__films"><li data-film="guides/g0.html" hidden><span>Ролик</span><a href="g0.html#lesson-video">3:07</a></li></ul>' +
       '<p class="course-map__needs"><b>Нужно</b> N0</p>',
@@ -126,7 +125,7 @@ const MAP_PREP =
     marker: MARK_PLUS,
     body:
       '<p class="course-map__kind">Дополнение</p><h4><a href="extra.html#dark">Extra &lt;T&gt;</a></h4>' +
-      '<p class="course-map__gain">EG</p><p class="course-map__who"><span class="course-map__before"><span>Продолжение гайда</span> Подготовка\u00a0· S0</span><span class="course-map__audience"><b>Для кого</b> auddark</span></p>',
+      '<p class="course-map__gain">EG</p>',
     meta: '<ul class="course-map__films"><li data-film="guides/extra.html#dark" hidden><span>Ролик</span><a href="extra.html#lesson-video-dark">60:00</a></li></ul>',
   }) +
   '</ol></div>';
@@ -139,9 +138,7 @@ const MAP_PRACTICE =
     number: '1',
     id: '1',
     marker: numberMark('1'),
-    body:
-      '<h4><a href="g1.html">T1</a></h4><p class="course-map__gain">G1</p>' +
-      '<p class="course-map__who"><span class="course-map__before"><span>Перед этим</span> Подготовка\u00a0· S0</span><span class="course-map__audience"><b>Для кого</b> aud1</span></p>',
+    body: `${HERE}<h4><a href="g1.html">T1</a></h4><p class="course-map__gain">G1</p>`,
     meta:
       '<ul class="course-map__films"><li data-film="guides/g1.html" hidden><span>Ролик</span><a href="g1.html#lesson-video">1:05</a></li></ul>' +
       '<p class="course-map__needs"><b>Нужно</b> N1</p>',
@@ -153,9 +150,7 @@ const MAP_PRACTICE =
     number: '2а',
     id: '4-new',
     marker: numberMark('2а'),
-    body:
-      '<h4><a href="g4n.html">T4n</a></h4><p class="course-map__gain">G4n</p>' +
-      '<p class="course-map__who"><span class="course-map__before"><span>Перед этим</span> 1\u00a0· S1</span><span class="course-map__audience"><b>Для кого</b> aud4n</span></p>',
+    body: `${HERE}<h4><a href="g4n.html">T4n</a><span id="star-route-new-title"></span></h4><p class="course-map__gain">G4n</p>`,
     meta:
       '<ul class="course-map__films"><li data-film="guides/g4n.html" hidden><span>Ролик</span><a href="g4n.html#lesson-video">1:02</a></li></ul>' +
       '<p class="course-map__needs"><b>Нужно</b> N4n</p>',
@@ -237,7 +232,7 @@ await test('renderCourseMap builds groups, extras, branches and hidden film rows
   assert.equal(map, `${MAP_HEAD}${MAP_PREP}${MAP_PRACTICE}</section>\n${MAP_END}`);
 });
 
-await test('renderCourseMap shows no film row for an optional extra whose manifest is absent', async (t) => {
+await test('renderCourseMap says there is no film for an optional extra whose manifest is absent', async (t) => {
   const root = await filmRoot(t, {
     'video/block-0/video-manifest.json': { duration: 187 },
     'video/block-r1/video-manifest.json': { duration: 65 },
@@ -245,7 +240,7 @@ await test('renderCourseMap shows no film row for an optional extra whose manife
   });
   const map = await renderCourseMap(names, root);
   assert.ok(!map.includes('lesson-video-dark'));
-  assert.ok(map.includes('id="map-П1+"'));
+  assert.match(map, /id="map-П1\+"(?:(?!<\/ul>)[^])*<li>Без ролика<\/li><\/ul>/u);
   assert.equal((map.match(/<li data-film=/gu) ?? []).length, 3);
 });
 
@@ -338,7 +333,7 @@ await test('map titles break after a nonbreaking hyphen, never inside the word',
   source.guides['0']!.title = 'Мета\u2011репозиторий продукта';
   for (const course of ['analysis', 'intent'] as const) {
     const map = await renderCourseMap(source, root, course);
-    assert.match(map, /<h4><a[^>]+>Мета\u2011<wbr>репозиторий продукта<\/a><\/h4>/u);
+    assert.match(map, /<h4><a[^>]+>Мета\u2011<wbr>репозиторий продукта<\/a>/u);
     assert.doesNotMatch(map, /<h4>[^]*?Мета\u2011репозиторий/u);
   }
   assert.equal(source.guides['0']!.title, 'Мета\u2011репозиторий продукта');

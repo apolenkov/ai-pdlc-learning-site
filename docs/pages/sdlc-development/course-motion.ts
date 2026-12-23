@@ -16,7 +16,7 @@ const root = document.documentElement;
 
 // Soft appearance of steps and cards. Only blocks below the fold are prepared, and only here,
 // so without this script (or if it fails) everything stays visible.
-const REVEAL = '.step-list > li, .course-map__step, .route-card';
+const REVEAL = '.step-list > li, .course-map__step';
 const reveal = (): void => {
   const below = [...document.querySelectorAll<HTMLElement>(REVEAL)].filter(
     (node) => node.getBoundingClientRect().top > innerHeight,

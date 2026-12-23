@@ -42,5 +42,13 @@
   "The life of one change": "חייו של שינוי אחד",
   "People are responsible for meaning and acceptance; the model sees only the sources available to it.": "אחריות על המשמעות ועל האישור היא של אנשים; המודל רואה רק את המקורות הזמינים לו.",
   "The Intent (intent.md) answers the questions: what does the person need and why. The analysis course is a standalone training example, not a continuation of the “Intent and plan” course branch: here we write a separate Intent using a short template, without a change plan or measurement fields. The accepted record of that course does not change, and this exercise does not fulfill its change-N. In the working process, instead of a training Intent, the analyst receives a link to the approved MR, the full SHA, the document path and change-N.": "מסמך הכוונה (intent.md) עונה על שתי שאלות: מה האדם צריך ולמה. קורס ניתוח הדרישות הוא דוגמה לימודית עצמאית. כאן כותבים מסמך כוונה נפרד לפי תבנית קצרה, ללא תוכנית שינויים ושדות מדידה. העבודה אינה ממשיכה את הענף מהקורס ״כוונה ותוכנית״. הרשומה שהתקבלה באותו קורס נשארת כפי שהיא, והתרגיל אינו מממש את ה־change-N שלה. בתהליך העבודה האנליסט מקבל במקום מסמך התרגול קישור ל־MR שאושר, SHA מלא, נתיב למסמך ומזהה change-N.",
-  "The Intent is ready if:": "מסמך הכוונה מוכן אם:"
+  "The Intent is ready if:": "מסמך הכוונה מוכן אם:",
+  "This approach requires working with files, branches, merge requests (MR), and conflicts. We use it for requirements that are checked alongside development, while Confluence remains useful for overviews.": "גישה זו דורשת עבודה עם קבצים, ענפים, בקשות מיזוג (MR) ופתרון קונפליקטים. אנו בוחרים בה עבור דרישות שבודקים יחד עם הפיתוח, בעוד ש-Confluence נשאר שימושי לסקירות.",
+  "MR (merge request) approvals and availability by GitLab edition": "אישורי MR וזמינות לפי מהדורת GitLab",
+  "GitLab review": "ביקורת ב-GitLab",
+  "Tool capabilities:": "יכולות של הכלים:",
+  "AI agent support": "תמיכת סוכני בינה מלאכותית",
+  "Changes and history": "שינויים והיסטוריה",
+  "Trade-offs": "מה המחיר",
+  "CI checks": "בדיקות ב־CI"
 }

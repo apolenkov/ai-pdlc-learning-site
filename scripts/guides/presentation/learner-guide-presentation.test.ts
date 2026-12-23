@@ -29,17 +29,9 @@ import { readPageSource } from '../../site/build/page-parts.ts';
 import './learner-guide-presentation.test/course-map-prev.ts';
 
 await test('route outcome items keep natural inline text flow inside each card', async () => {
-  const [catalog, css] = await Promise.all([
-    readPageSource('docs/pages/sdlc-development/guides/index.html'),
-    readFile(
-      'docs/pages/sdlc-development/guides/learning-enhancements/09-route-hub-layout.css',
-      'utf8',
-    ),
-  ]);
-  const inlineItem = catalog.match(/<li><strong>Код моделью:<\/strong>([^<]+)<\/li>/u)?.[1] ?? '';
-  assert.ok(
-    inlineItem.trim().length > 0,
-    'the implementation item keeps a direct text child after <strong>; a grid/flex li would split it onto its own track',
+  const css = await readFile(
+    'docs/pages/sdlc-development/guides/learning-enhancements/09-route-hub-layout.css',
+    'utf8',
   );
   const itemRule = css.match(/\.route-outcome li\s*\{([^}]*)\}/u)?.[1] ?? '';
   assert.ok(itemRule, 'the .route-outcome li rule is missing');
@@ -208,15 +200,10 @@ await test('every step but the last links to the next step; step 2 closing keeps
   );
 });
 
-await test('the catalog names the step 5 implementation section by its rendered summary', async () => {
+await test('the step 5 guide keeps the implementation handoff under its anchor', async () => {
   const html = await renderGuide('3-star');
   const summary = html.match(/id="implementation"><summary>([^<]*)<\/summary>/u)?.[1] ?? '';
   assert.ok(summary, 'the rendered step 5 guide must expose the implementation handoff summary');
-  const catalog = await readPageSource('docs/pages/sdlc-development/guides/index.html');
-  assert.ok(
-    catalog.includes(`«${summary}»`),
-    'the catalog must point learners at the section by its rendered name',
-  );
 });
 
 await test('every stage key resolves to its page file from course-names.json', () => {

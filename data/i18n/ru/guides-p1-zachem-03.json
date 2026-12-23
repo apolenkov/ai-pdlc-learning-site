@@ -90,5 +90,9 @@
   "Sources are named and linked; the discussion, the prepared document and the accepted version are kept distinct.": "Источники названы и связаны; обсуждение, подготовленный документ и принятая версия различаются.",
   "source": "источник",
   "meaning": "смысл",
-  "behavior": "поведение"
+  "behavior": "поведение",
+  "Configured CI checks structure, links, and tests, with results shown in the MR. Course exercises run checks locally. CI runs in the product repository (see": "Настроенный CI проверяет структуру, ссылки и тесты, результат виден в MR. В упражнениях курса проверки локальные, CI работает в репозитории продукта (см.",
+  "Approval and accountability": "Согласование и ответственность",
+  "Confluence has page history, version comparison, and comments on selected text. The link to code is a link to a page version.": "Есть история страниц, сравнение версий и комментарии к выделенному тексту; связь с кодом — ссылка на версию страницы.",
+  "Requirements → code → test": "Связь «требование → код → тест»"
 }

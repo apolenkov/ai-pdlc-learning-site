@@ -9,8 +9,6 @@ import {
   STEPS_INTENT,
 } from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
 import { routeState } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
-import { readPageSource } from '../build/page-parts.ts';
-import { fileURLToPath } from 'node:url';
 
 await test('every guide has just its own current dot even with saved progress', () => {
   for (const steps of [STEPS, STEPS_INTENT]) {
@@ -37,22 +35,4 @@ await test('the OpenSpec exercise crops the original and opens the full-resoluti
   assert.ok(shot.includes(`src="${src}"`));
   assert.ok(shot.includes('aspect-ratio:942/690'));
   assert.doesNotMatch(shot, /srcset=/u);
-});
-
-await test('the step five route card separates its inputs, output, and ordered actions', async () => {
-  const source = await readPageSource(
-    fileURLToPath(
-      new URL('../../../docs/pages/sdlc-development/guides/index.html', import.meta.url),
-    ),
-  );
-  const card = source.match(
-    /<aside[^>]+aria-labelledby="star-route-title"[^>]*>([^]*?)<\/aside>/u,
-  )?.[1];
-  assert.ok(card);
-  assert.match(
-    card,
-    /<h2[^>]*>[^<]+<\/h2>\s*<p><strong>Вход<\/strong>[^]*?<p><strong>Выход<\/strong>[^]*?<\/div>\s*<div><strong>Что делаете<\/strong>\s*<ol>/u,
-  );
-  assert.equal(card.match(/<li>/gu)?.length, 3);
-  assert.match(card, /class="route-open" href="s4-product.html"/u);
 });

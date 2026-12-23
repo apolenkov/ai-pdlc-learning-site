@@ -33,5 +33,16 @@
   "Observable result": "Наблюдаемый результат",
   "Moving between guides": "Переход между инструкциями",
   "← Back to the learning path": "← К учебному маршруту",
-  "Markdown, Git, and GitLab collaboration from scratch →": "Markdown, Git и совместная работа в GitLab с нуля →"
+  "Markdown, Git, and GitLab collaboration from scratch →": "Markdown, Git и совместная работа в GitLab с нуля →",
+  "Links to tasks, code, and tests are maintained manually. An approval workflow does not check whether they are complete.": "Ссылки на задачи, код и тесты ведут вручную. Цепочка согласования их полноту не проверяет.",
+  "Confluence is convenient in a browser. If the current process already provides the needed links and checks, changing formats alone will not improve it.": "Удобен для работы в браузере. Если процесс уже даёт нужные связи и проверки, смена формата сама по себе ничего не улучшит.",
+  "This approach requires working with files, branches, merge requests (MR), and conflicts. We use it for requirements that are checked alongside development, while Confluence remains useful for overviews.": "Нужны навыки работы с файлами, ветками, MR и конфликтами. Этот путь мы выбираем для требований, которые проверяются вместе с разработкой, а обзоры удобно оставить в Confluence.",
+  "Confluence page history and version comparison": "история и сравнение страниц Confluence",
+  "Confluence comments on selected text": "комментарии к выделенному тексту Confluence",
+  "CI checks for merge requests (MR)": "проверки MR в CI",
+  "MR (merge request) approvals and availability by GitLab edition": "одобрения MR и доступность по редакциям GitLab",
+  "Tool capabilities:": "Возможности инструментов:",
+  "AI agent support": "Работа ИИ-агентов",
+  "Changes and history": "Изменения и история",
+  "Trade-offs": "Цена выбора"
 }

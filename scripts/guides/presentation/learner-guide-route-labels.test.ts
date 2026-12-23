@@ -114,7 +114,7 @@ await test('course catalog uses seven steps and conditional preparation', async 
   const text = visibleText(catalog, true);
   assert.doesNotMatch(text, /шаг(?:а|е|и|у|ов|ах)?\s+(?:8|9[аб]?|10)(?=\s*(?:курса|·))/iu);
   assert.doesNotMatch(text, /(?:10|десять)\s+шагов|из\s+(?:10|десяти)/iu);
-  assert.match(text, /Подготовка — если ещё не работали с Markdown, Git и SDD/u);
+  assert.match(text, /Уже знаете Git и SDD\?\s+Сразу к шагу 1\s«Требования в Git»/u);
 });
 
 const assertRouteLabels = (html: string, page: string): void => {

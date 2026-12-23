@@ -29,8 +29,8 @@
   "text": "טקסט",
   "intent template": "תבנית intent",
   "stage 01 template": "תבנית שלב 01",
-  "from lesson 06 with the decision “continue the release” or “stop and go back” and the intent “Amount limit from the bank system” (": "משיעור 06 עם ההחלטה ״להמשיך בשחרור״ או ״לעצור ולחזור״ ואת מסמך הכוונה ״מגבלת הסכום ממערכת הבנק״ (",
+  "from the “Release decision” lesson with the decision “continue the release” or “stop and go back” and the intent “Amount limit from the bank system” (": "מהשיעור ״החלטת שחרור״ עם ההחלטה ״להמשיך בשחרור״ או ״לעצור ולחזור״ ואת מסמך הכוונה ״מגבלת הסכום ממערכת הבנק״ (",
   "there is an observation record: outcome from the intent, decision, and new intent.": "נמצאת רשומת ניטור: תוצאה ממסמך הכוונה, החלטה וכוונה חדשה.",
-  "Lesson 06 is complete: release.md is filled in: Decision basis, Version, Commit, Environment, Before release, After release, Record draft, Decision made by, Return condition, Way back tested before release, Decision: continue the release or stop and go back; the change intent and the anonymized event log are available.": "שיעור 06 הושלם: release.md מלא: בסיס ההחלטה, גרסה, קומיט, סביבה, לפני השחרור, אחרי השחרור, טיוטת הרשומה, ההחלטה התקבלה על ידי, תנאי החזרה, הדרך חזרה נבדקה לפני השחרור, החלטה: להמשיך בשחרור או לעצור ולחזור; מסמך הכוונה של השינוי ויומן האירועים האנונימי זמינים.",
+  "The “Release decision” lesson is complete: release.md is filled in: Decision basis, Version, Commit, Environment, Before release, After release, Record draft, Decision made by, Return condition, Way back tested before release, Decision: continue the release or stop and go back; the change intent and the anonymized event log are available.": "השיעור ״החלטת שחרור״ הושלם: release.md מלא: בסיס ההחלטה, גרסה, קומיט, סביבה, לפני השחרור, אחרי השחרור, טיוטת הרשומה, ההחלטה התקבלה על ידי, תנאי החזרה, הדרך חזרה נבדקה לפני השחרור, החלטה: להמשיך בשחרור או לעצור ולחזור; מסמך הכוונה של השינוי ויומן האירועים האנונימי זמינים.",
   "Start": "להתחיל"
 }

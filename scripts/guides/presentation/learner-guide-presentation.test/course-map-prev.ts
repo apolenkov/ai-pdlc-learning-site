@@ -1,5 +1,3 @@
-import routeSteps from '../../../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
-import { routeLabel } from '../../../../docs/pages/sdlc-development/guides/renderer/common.ts';
 import {
   renderStrip,
   STEPS,
@@ -13,47 +11,37 @@ import test from 'node:test';
 import { readIntentPageSource } from '../../../site/navigation/course-map.ts';
 import { readPageSource } from '../../../site/build/page-parts.ts';
 
-await test('the map and back arrows follow the course order, with a separate prerequisite on the first intent card', async () => {
-  const pages = {
-    analysis: await readPageSource(
-      resolve(import.meta.dirname, '../../../../docs/pages/sdlc-development/guides/index.html'),
-    ),
-    // The intent map is a generated part: compare against the page as the build publishes it.
-    intent: await readIntentPageSource(),
-  };
-  const intentPrev: Record<string, string> = { i1: 'metarepo', i2: 'i1', i3: 'i2', i4: 'i3' };
-  for (const id of [
-    ...courseNames.route.map((entry) => entry.id),
-    ...courseNames.branches.map((branch) => branch.id),
-  ]) {
-    const course = id in intentPrev ? 'intent' : 'analysis';
-    const index = pages[course];
-    const code =
-      courseNames.route.find((entry) => entry.id === id)?.code ??
-      courseNames.branches.find((branch) => branch.id === id)!.code;
-    const mapItem = index.match(new RegExp(`id="map-${code}"[^]*?</li></ul>`, 'u'))![0];
-    const mapPrev = mapItem
-      .match(/Перед этим<\/span>([^<]+)/u)?.[1]
-      ?.replace(/\s+/gu, ' ')
-      .trim();
-    const steps = course === 'intent' ? STEPS_INTENT : STEPS;
-    const strip = renderStrip(steps, routeState(steps, id, new Set()), id);
-    const prevHref = strip.match(/course-route__edge--prev" href="([^"]+)"/u)?.[1];
-    const previous = routeSteps.find((entry) => entry.href === prevHref);
-    if (course === 'intent') assert.equal(previous?.id, intentPrev[id], `${code}: prerequisite`);
-    if (id === 'i1') {
-      assert.equal(prevHref, 'p4-metarepository.html');
-      assert.equal(
-        mapPrev,
-        'подготовка «Markdown, Git и GitLab»; SDD и мета‑репозиторий — по желанию',
-      );
-      continue;
+/** The guides of a map in page order; a branch row stands after the step it belongs to. */
+const mapRows = (page: string): { id: string; href: string }[] =>
+  [...page.matchAll(/data-route-id="([^"]+)">[^]*?<h4><a href="([^"#]+)(#[^"]*)?"/gu)].flatMap(
+    ([, id = '', href = '', hash]) => (hash ? [] : [{ id, href }]),
+  );
+
+const previousHref = (id: string, steps: typeof STEPS): string | undefined =>
+  /course-route__edge--prev" href="([^"]+)"/u.exec(
+    renderStrip(steps, routeState(steps, id, new Set()), id),
+  )?.[1];
+
+await test('the back arrow of a lesson opens the row that stands before it on the course map', async () => {
+  const branches = new Map(courseNames.branches.map(({ id, of }) => [id, of]));
+  const pages = [
+    {
+      steps: STEPS,
+      page: await readPageSource(
+        resolve(import.meta.dirname, '../../../../docs/pages/sdlc-development/guides/index.html'),
+      ),
+    },
+    { steps: STEPS_INTENT, page: await readIntentPageSource() },
+  ];
+  for (const { steps, page } of pages) {
+    const rows = mapRows(page);
+    assert.equal(rows.length, steps.length, 'every step of the strip has its row');
+    const line = rows.filter(({ id }) => !branches.has(id));
+    for (const { id } of rows) {
+      const before = branches.has(id)
+        ? rows.find((row) => row.id === branches.get(id))
+        : line[line.findIndex((row) => row.id === id) - 1];
+      assert.equal(previousHref(id, steps), before?.href, `${id}: the back arrow`);
     }
-    assert.equal(
-      mapPrev,
-      // An intent step in the previous slot carries the course name, as everywhere on the intent pages.
-      previous ? routeLabel(previous, true).replace(/\u00a0/gu, ' ') : undefined,
-      `${code}: the strip's prev arrow points at the page the map names`,
-    );
   }
 });

@@ -23,9 +23,7 @@
   }
   /* The longest word of a heading fits the line at 160 %: Chrome does not hyphenate capitalised English words. */
   :root body .hero h1 { font-size: var(--course-text-h1-xs); line-height: 1.2; }
-  :root body .route-card h2 { font-size: var(--course-text-lead); line-height: 1.2; }
   :root .step-list .step-copy > h3 { font-size: var(--course-text-lead); }
-  :root .route-page .route-card { padding: 16px; }
 
   :root body :is(.model-label, .intro-actions a, .repo-link) { white-space: normal; }
   :root .repo-title { flex-wrap: wrap; }
@@ -38,12 +36,10 @@
   :root .slide-title { line-height: 1.15; }
 
   /* Heading and the text under it. */
-  :root :is(.route-card, .team-practice, .maturity-levels__head) :is(h2, h3) + p,
-  :root :is(.route-card, .team-practice) p + p { margin-top: 14px; }
   :root .hero h1 + p { margin-top: 20px; }
   /* Blocks that stood close together: a font with a tall line would touch the next one. */
   :root .card > .lesson-outcome, :root .calculator-page .result-kicker { margin-bottom: 10px; }
-  :root .course-figure__sequence li > span, :root .sdlc-overview__current > span { margin-top: 6px; }
+  :root .course-figure__sequence li > span { margin-top: 6px; }
   :root :is(.course-surface, .comparison) :is(ul, ol) > li + li { margin-top: 10px; }
   :root .resource-card__request > .resource-steps + p { margin-top: 12px; }
   :root .route-outcome h2 + p { margin-top: 12px; }
@@ -72,7 +68,7 @@
   :root .course-figure__table caption { width: calc(100vw - 112px); }
   :root .step-instructions { --action-list-indent: 22px; }
   :root :is(.course-figure__sequence, .workspace-map__flow, .step-actions li > :is(ul, ol)) { padding-inline: 22px 0; }
-  :root :is(.level-head, .context-version) { display: flex; flex-wrap: wrap; }
+  :root .level-head { display: flex; flex-wrap: wrap; }
   /* Questions and answers: the answer goes under its question. */
   :root .meta-content--example > table:not(:has(th:nth-child(3))),
   :root .meta-content--example > table:not(:has(th:nth-child(3))) :is(tbody, tr, td) { display: block; }
@@ -82,10 +78,7 @@
   :root .loop li { gap: 10px; padding: 12px; }
   :root .mockup-gitlab { padding: 12px 8px; }
   :root .step-copy .mockup-gitlab__reviewers { padding: 0; }
-  :root:root .team-practice ol, :root .route-page #implementation ol { padding-inline: 22px 0; }
-  :root .specification-bridge { padding: 16px 12px; }
   :root .opening-context { grid-template-columns: minmax(0, 1fr); }
-  :root .comparison th:first-child { width: 14.5rem; }
   :root .step-instructions h4 { margin-block: 18px 12px; }
 
   /* Lists and notes. */

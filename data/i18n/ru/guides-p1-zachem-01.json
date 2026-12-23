@@ -115,5 +115,10 @@
   "There is a substantive Intent linked to the request; the expected result, scope and open questions are clear.": "Есть содержательный замысел, связанный с обращением; понятны ожидаемый результат, границы и невыясненное.",
   "Issue": "Обращение",
   "the person's words": "слова человека",
-  "Clarifications": "Уточнения"
+  "Clarifications": "Уточнения",
+  "Why Markdown and Git instead of a Confluence template and approval workflow": "Почему Markdown и Git, а не шаблон в Confluence с согласованием",
+  "The key is machine-readable requirements. Markdown and OpenSpec provide the source, agents and automation repeatedly check scenarios against code and tests, and people review the evidence and resolve disputed cases.": "Главное — требования в машиночитаемом виде. Markdown и OpenSpec дают исходник, агенты и автоматика повторно сверяют сценарии с кодом и тестами, а люди проверяют доказательства и решают спорные случаи.",
+  "Confluence with an approval workflow.": "Confluence и цепочка согласования.",
+  "Markdown, Git, and GitLab.": "Markdown, Git и GitLab.",
+  "development workshop": "практикуме разработки"
 }

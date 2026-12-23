@@ -7,7 +7,6 @@ import {
   buildRoute,
   type CourseId,
   inCourse,
-  routeLabel,
 } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import { escapeHtml } from './site-navigation-contract.ts';
 
@@ -25,7 +24,6 @@ interface Guide {
   file: string;
   oldFile: string;
   goal: string;
-  audience: string;
 }
 interface RouteEntry {
   id: string;
@@ -51,7 +49,6 @@ interface Extra {
   href: string;
   gain: string;
   goal: string;
-  audience: string;
 }
 export interface CourseNames {
   courseTitle: string;
@@ -140,6 +137,17 @@ const filmDuration = async (id: string, root: string, optional = false): Promise
   return last.end;
 };
 
+/** Anchors of the sections the page no longer has: each opens the step that now tells the same. */
+const MOVED_ANCHORS: Readonly<Record<string, readonly string[]>> = {
+  '0': ['why-markdown-git', 'comparison-title', 'git-rationale-title'],
+  '3': ['specification-bridge-title'],
+  '4-team': ['star-route-team-title'],
+  '3-star': ['star-route-title'],
+  '4-new': ['star-route-new-title'],
+  '4-legacy': ['star-route-legacy-title'],
+  delivery: ['implementation', 'route-outcome-title'],
+};
+
 interface MapItem {
   code: string;
   number: string;
@@ -147,17 +155,13 @@ interface MapItem {
   title: string;
   href: string;
   gain: string;
-  /**
-   * An extra continues its guide: it names that guide instead of "Before this" and has no "Need"
-   * line.
-   */
+  /** An extra continues its guide, so it has no "Need" line of its own. */
   needs: string | null;
-  audience: string;
-  previous: string | null;
   duration: number | null;
   film?: string;
   extraId?: string;
   modifier?: string | undefined;
+  movedAnchors?: readonly string[];
 }
 
 export const badge = (number: string): string =>
@@ -189,24 +193,18 @@ const markerOf = (number: string, iconId: string): string => {
 const PASSED_MARK =
   '<span class="course-map__passed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span class="course-map__sr">Passed</span></span>';
 
+/** Shown only on the row with `data-here`: the lesson the reader opened last. */
+const HERE_MARK = '<p class="course-map__here">You stopped here</p>';
+
 const filmRow = (item: MapItem): string => {
-  if (item.duration === null || !item.film) return '';
+  if (item.duration === null || !item.film) return '<li>No video</li>';
   const key = item.extraId ? `guides/${item.film}#${item.extraId}` : `guides/${item.film}`;
   const anchor = `${item.film}#lesson-video${item.extraId ? `-${item.extraId}` : ''}`;
   return `<li data-film="${key}" hidden><span>Video</span><a href="${anchor}">${formatDuration(item.duration)}</a></li>`;
 };
 
-const stepFacts = (item: MapItem): string => {
-  const before = item.previous
-    ? `<span class="course-map__before"><span>${item.needs === null ? 'Continue the guide' : 'Before this'}</span> ${escapeHtml(item.previous)}</span>`
-    : '';
-  const audience = `<span class="course-map__audience"><b>Who this is for</b> ${escapeHtml(item.audience)}</span>`;
-  return `<p class="course-map__who">${before}${audience}</p>`;
-};
-
 const stepMeta = (item: MapItem): string => {
-  const film = filmRow(item);
-  const films = film ? `<ul class="course-map__films">${film}</ul>` : '';
+  const films = `<ul class="course-map__films">${filmRow(item)}</ul>`;
   const needs =
     item.needs === null
       ? ''
@@ -218,11 +216,12 @@ const breakableTitle = (title: string): string =>
   escapeHtml(title).replaceAll('\u2011&lt;wbr&gt;', '\u2011').replaceAll('\u2011', '\u2011<wbr>');
 
 const stepItem = (item: MapItem): string => {
-  assert.ok(item.audience.trim(), `Course map: empty audience for ${item.code}`);
   const modifier = item.modifier ? ` course-map__step--${item.modifier}` : '';
   const kind = item.modifier === 'extra' ? '<p class="course-map__kind">Additional guide</p>' : '';
+  const here = item.extraId ? '' : HERE_MARK;
+  const anchors = (item.movedAnchors ?? []).map((id) => `<span id="${id}"></span>`).join('');
   const iconId = item.extraId ? 'extra' : item.routeId;
-  return `<li class="course-map__step${modifier}" id="map-${escapeHtml(item.code)}" data-route-id="${escapeHtml(item.routeId)}">${markerOf(item.number, iconId)}<div class="course-map__body">${kind}<h4><a href="${item.href}">${breakableTitle(item.title)}</a></h4><p class="course-map__gain">${escapeHtml(item.gain)}</p>${stepFacts(item)}</div>${stepMeta(item)}${PASSED_MARK}</li>`;
+  return `<li class="course-map__step${modifier}" id="map-${escapeHtml(item.code)}" data-route-id="${escapeHtml(item.routeId)}">${markerOf(item.number, iconId)}<div class="course-map__body">${kind}${here}<h4><a href="${item.href}">${breakableTitle(item.title)}</a>${anchors}</h4><p class="course-map__gain">${escapeHtml(item.gain)}</p></div>${stepMeta(item)}${PASSED_MARK}</li>`;
 };
 
 /** The map names a film only where the player is embedded: addGuideVideo reveals the line of its page with the mp4 for the hover preview, so a build without the mp4 keeps it hidden. */
@@ -241,14 +240,6 @@ export const renderCourseMap = async (
   const entries = names.route.filter((entry) => inCourse(entry, courseId));
   const route = buildRoute(names, {}, courseId);
   const stepOf = (id: string) => route.find((step) => step.id === id)!;
-  const before = (id: string): string | null => {
-    if (id === 'i1')
-      return 'preparation: “Markdown, Git, and GitLab”; SDD and the meta-repository are optional';
-    const index = entries.findIndex((entry) => entry.id === id);
-    const branch = names.branches.find((entry) => entry.id === id);
-    const prevId = branch?.of ?? entries[index - 1]?.id;
-    return prevId ? routeLabel(stepOf(prevId), true) : null;
-  };
   const guideItem = async (id: string, modifier?: string): Promise<string> =>
     stepItem({
       code: codeOf(names, id),
@@ -258,11 +249,10 @@ export const renderCourseMap = async (
       href: pageOf(names, id),
       gain: names.guides[id]!.gain,
       needs: names.guides[id]!.needs,
-      audience: names.guides[id]!.audience,
-      previous: before(id),
       duration: await filmDuration(id, root),
       film: pageOf(names, id),
       modifier,
+      movedAnchors: courseId === 'analysis' ? (MOVED_ANCHORS[id] ?? []) : [],
     });
   const groups = [...new Set(entries.map((entry) => entry.group))];
   const blocks: string[] = [];
@@ -280,8 +270,6 @@ export const renderCourseMap = async (
             href: extra.href,
             gain: extra.gain,
             needs: null,
-            audience: extra.audience,
-            previous: routeLabel(stepOf(entry.id), true),
             duration: await filmDuration(extra.id, root, true),
             film: extra.href.split('#')[0]!,
             extraId: extra.id,
@@ -345,32 +333,13 @@ export const readCourseNames = async (root: string = ROOT): Promise<CourseNames>
   );
   assert.ok(
     extras.every((entry): entry is Extra =>
-      hasStringFields(entry, [
-        'id',
-        'code',
-        'after',
-        'title',
-        'short',
-        'href',
-        'gain',
-        'goal',
-        'audience',
-      ]),
+      hasStringFields(entry, ['id', 'code', 'after', 'title', 'short', 'href', 'gain', 'goal']),
     ),
   );
   assert.ok(groups.every((entry): entry is [string, string] => typeof entry[1] === 'string'));
   assert.ok(
     guides.every((entry): entry is [string, Guide] =>
-      hasStringFields(entry[1], [
-        'title',
-        'short',
-        'gain',
-        'needs',
-        'file',
-        'oldFile',
-        'goal',
-        'audience',
-      ]),
+      hasStringFields(entry[1], ['title', 'short', 'gain', 'needs', 'file', 'oldFile', 'goal']),
     ),
   );
   if ('courses' in names) {
