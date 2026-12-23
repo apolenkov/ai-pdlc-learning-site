@@ -1,14 +1,10 @@
+@layer harness {
 /* Harness levels and Dark Factory: on top of help-reference.css, only what it does not have. */
 /* Captions drawn by the style: English is the base, the other languages replace it. */
 :root { --caption-level: "Level"; }
 :root:lang(ru) { --caption-level: "Ступень"; }
 :root:lang(he) { --caption-level: "שלב"; }
 .reference-panel > header { border: 0; background: transparent; padding-bottom: 0; }
-.harness-lead { margin: 0; padding: 16px 20px; color: var(--reference-ink); font-size: .92rem; }
-.harness-quote { margin: 0; padding: 14px 18px; border-left: 4px solid var(--reference-green); border-radius: 0 var(--course-radius-sm) var(--course-radius-sm) 0; background: var(--course-green-soft); color: var(--reference-ink); font-size: .9rem; line-height: 1.55; }
-.harness-quote footer { margin-top: 6px; color: var(--reference-muted); font-size: .76rem; }
-.harness-quotes { display: grid; gap: 12px; padding: 16px; }
-.harness-quotes .harness-quote { border-radius: var(--course-radius-sm); }
 
 .harness-stages { display: grid; gap: 10px; margin: 0; padding: 16px; list-style: none; }
 .harness-stages > li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 1.6fr); gap: 0; overflow: hidden; border: 1px solid var(--reference-line); border-radius: var(--course-radius-sm); background: var(--course-white); }
@@ -53,7 +49,7 @@
 #benchmark .reference-rule-list > li { max-width: 72ch; padding: 0; border: 0; border-radius: 0; }
 #benchmark .reference-rule-list > li::marker { color: var(--reference-green); }
 
-.harness-compare a, .harness-prose a, .harness-quote a, .harness-stages a, .harness-figure figcaption a { color: var(--reference-blue); font-weight: 700; text-underline-offset: 3px; }
+.harness-compare a, .harness-prose a, .harness-stages a, .harness-figure figcaption a { color: var(--reference-blue); font-weight: 700; text-underline-offset: 3px; }
 
 @media (max-width: 899px) {
   .harness-steps, .harness-pair { grid-template-columns: minmax(0, 1fr); }
@@ -61,5 +57,6 @@
 @media (max-width: 719px) {
   .harness-stages > li { grid-template-columns: minmax(0, 1fr); }
   .harness-stages > li > :not(:last-child) { border-right: 0; border-bottom: 1px solid var(--reference-line); }
-  .harness-steps, .harness-pair, .harness-prose, .harness-quotes, .harness-stages, .harness-compare, .harness-figure { padding: 12px; }
+  .harness-steps, .harness-pair, .harness-prose, .harness-stages, .harness-compare, .harness-figure { padding: 12px; }
+}
 }

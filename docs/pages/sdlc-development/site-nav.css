@@ -1,15 +1,16 @@
 @import url("./site-nav-frame.css");
 @import url("./site-nav-phone.css");
 
+@layer shell {
 /* Reserve the space formerly occupied by the nav in pages whose markup puts
    it inside `.shell`. The nav itself is fixed, while the following content
    keeps its original visual start position and cannot slide underneath it. */
-.shell:has(> .site-topbar:not(.site-topbar--deck):not(.deck-topbar)) {
+.shell:has(> .site-topbar:not(.deck-topbar)) {
   padding-top: var(--site-nav-reserve);
 }
 
 /* Anchor jumps must clear the persistent frame. */
-body:has(.site-topbar:not(.site-topbar--deck):not(.deck-topbar)) [id] {
+body:has(.site-topbar:not(.deck-topbar)) [id] {
   scroll-margin-top: calc(var(--site-nav-reserve) - 4px);
 }
 
@@ -27,7 +28,7 @@ body:has(.site-topbar) :is(#main-content, #guide-content, #content) {
   margin: 0;
   padding: 0 0 var(--course-space-1, 4px);
   font: 500 13px/1.45 var(--course-font-body, system-ui, sans-serif);
-  color: var(--course-muted, #576460);
+  color: var(--course-muted, var(--course-nav-muted));
 }
 .site-crumbs ol {
   display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
@@ -43,34 +44,10 @@ body:has(.site-topbar) :is(#main-content, #guide-content, #content) {
   .site-crumbs { display: none; }
 }
 
-/* Presentation pages use the same light frame; only their content remains dark. */
-.site-topbar.site-topbar--deck {
-  position: fixed !important;
-  top: 12px !important;
-  left: 50% !important;
-  right: auto !important;
-  width: min(var(--site-shell-max), calc(100vw - (2 * var(--site-page-gutter)))) !important;
-  height: 64px !important;
-  min-height: 64px !important;
-  margin: 0 !important;
-  transform: translateX(-50%) !important;
-  border-color: var(--site-nav-line) !important;
-  background: var(--site-nav-bg) !important;
-  color: var(--site-nav-ink) !important;
-  box-shadow: var(--course-shadow-frame) !important;
-}
-
 /* Slide decks run a dark surface, so their backing band matches it (not paper). */
-html:has(.site-topbar--deck),
 html:has(.deck-topbar) { --site-nav-veil: var(--color-ink, var(--course-graphite)); }
 /* The deck keeps only the strip above its floating bar: no slide text in the gap, no fade over the slide. */
 html:has(.deck-topbar)::before { height: 12px; background: var(--site-nav-veil); }
-
-.site-topbar.site-topbar--deck .site-home { border-color: var(--site-nav-line) !important; background: var(--site-nav-bg) !important; color: var(--site-nav-accent) !important; }
-.site-topbar.site-topbar--deck .site-global-link { color: var(--site-nav-muted) !important; }
-.site-topbar.site-topbar--deck .site-global-link:hover,
-.site-topbar.site-topbar--deck .site-global-link[aria-current] { background: var(--site-nav-accent-soft) !important; color: var(--site-nav-accent) !important; }
-.site-topbar.site-topbar--deck .site-current { color: var(--site-nav-muted) !important; }
 
 /* The analytics deck keeps its slide controls in the single global row. */
 .deck-topbar.site-topbar {
@@ -116,13 +93,7 @@ html:has(.deck-topbar)::before { height: 12px; background: var(--site-nav-veil);
   font-variant-numeric: proportional-nums;
   letter-spacing: 0;
 }
-.deck-topbar .site-current { font-size: 0; white-space: nowrap; }
-.deck-topbar .site-current::after { content: "SDD / OpenSpec"; font-size: 13px; }
 .deck-topbar .site-catalog-return { padding-inline: 8px; }
-/* Wide screens have room for the section name of the catalog return; narrower ones keep one row. */
-@media (max-width: 1279px) {
-  .deck-topbar .site-catalog-return__section { display: none; }
-}
 
 /* On the narrow edge of the supported desktop range, preserve one calm row
    by switching deck-only controls to their already labelled icon form. */
@@ -130,15 +101,11 @@ html:has(.deck-topbar)::before { height: 12px; background: var(--site-nav-veil);
   /* Between 1000 and 1279px the four destinations, the catalog return and the deck controls fit one
      row only with icon controls. Buttons keep their
      aria-label; the catalog return keeps its text for assistive technology, only the arrow stays visible. */
-  .site-topbar--deck #previous > span,
-  .site-topbar--deck #next > span,
   .deck-topbar #previous > span,
   .deck-topbar #next > span,
   .deck-topbar #overview-toggle > span,
   .deck-topbar #speaker-toggle > span { display: none; }
-  .site-topbar--deck .site-catalog-return > span:not([aria-hidden]),
   .deck-topbar .site-catalog-return > span:not([aria-hidden]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .site-topbar--deck .control-button,
   .deck-topbar .control-button { padding-inline: 9px; }
   .deck-topbar .counter { min-width: 3.5rem; padding-inline: 4px; }
 }
@@ -159,7 +126,6 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
 @media (max-width: 999px) {
   :root { --site-nav-reserve: 136px; }
   .site-topbar { height: auto; min-height: 64px; grid-template-columns: 1fr; }
-  .site-topbar.site-topbar--deck,
   .deck-topbar.site-topbar { height: auto !important; min-height: 64px !important; }
   .site-page-actions { width: 100%; justify-content: flex-start; overflow-x: auto; padding-bottom: 2px; }
 }
@@ -242,12 +208,7 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
 @media (max-width: 560px) {
   :root { --site-nav-reserve: 100px; }
   .site-topbar { gap: 8px; margin-bottom: 18px; padding: 8px; border-radius: 12px; }
-  .site-home,
-  .site-section,
-  .site-page-link,
-  .site-current { min-height: 34px; padding: 6px 8px; font-size: 13px; }
-  .site-current { flex-basis: 100%; }
-  .site-current::before { display: none; }
+  .site-home { min-height: 34px; padding: 6px 8px; font-size: 13px; }
 }
 
 @media (max-width: 640px) {
@@ -336,12 +297,6 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
    Their local layouts intentionally use compact multi-column cards; the
    shared frame owns the final viewport-width constraint. */
 @media (max-width: 767px) {
-  body:has(.map-layout) .analysis-stage { grid-template-columns: minmax(0, 1fr); }
-  body:has(.map-layout) .map-layout,
-  body:has(.map-layout) .development-digest { width: 100%; }
-  body:has(.map-layout) .panel-heading { align-items: flex-start; flex-direction: column; }
-  body:has(.map-layout) .panel-heading-actions { width: 100%; }
-  body:has(.map-layout) .map-batch-actions { flex-wrap: wrap; }
   body.route-page .specification-bridge__steps { min-width: 0; }
   body.route-page .specification-bridge__steps > li > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 }
@@ -365,7 +320,6 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
 @media (max-width: 360px) {
   /* Long role names must fit the reference card's single grid track. */
   .reference-role-index a { grid-template-columns: minmax(0, 1fr); }
-  body .reference-chips i { white-space: normal; }
 }
 
 /* The resting phone header, including its top inset, stays within 64px. Enlarged text that does not fit
@@ -397,15 +351,16 @@ body:not(.is-presentation):has(.deck-topbar) .site-frame:has(> .site-topbar) {
   .site-crumbs li[aria-current]::before { margin-inline-end: 8px; }
 }
 
-/* The maturity maps (.workspace-layout, .intent-page) are generated pages and must not be edited by hand (their inline style is pinned
+/* The maturity maps (.intent-page) are generated pages and must not be edited by hand (their inline style is pinned
    by a CSP hash): the course-side layout fixes for them live in this shared sheet. */
 @media screen and (min-width: 768px) {
   /* Below the shell width the map keeps the menu's side gutters instead of touching the window edges. */
-  :root .page-shell:has(.workspace-layout, .intent-page) { max-width: min(var(--site-shell-max, 1408px), calc(100vw - 2 * var(--site-page-gutter, 16px))); }
+  :root .page-shell:has(.intent-page) { max-width: min(var(--site-shell-max, 1408px), calc(100vw - 2 * var(--site-page-gutter, 16px))); }
 }
 /* A long word in a table cell moves to its own line before it is split. */
 :root .intent-table :is(td, th) { overflow-wrap: break-word; }
 @media (max-width: 700px) {
   /* The caption stays one full-width line above the stacked rows. */
   :root .intent-table caption { display: block; width: 100%; }
+}
 }

@@ -1,3 +1,4 @@
+@layer lessons.route-hub-layout {
 /* Layout of the course pages with a map (guides/index.html and guides/intent.html, body.route-page).
    The rules are only for these two pages: course steps and the shared guide.css do not change.
    The numbers name layout defects measured at 1440×900. */
@@ -65,8 +66,12 @@
 @media(min-width:1101px){
   .route-page .r4-entries>[aria-labelledby="star-route-title"]{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
 }
+}
 
+/* Exceptions of these pages to the shared frame and to later layers. */
+@layer overrides {
 /* The root already reserves the visible bars. Keep the rest of the menu height for a direction change during the jump. */
 html.has-course-route body.route-page:has([data-global-nav]) :is(#content,[id]){
   scroll-margin-top:max(0px,calc(var(--route-origin-top,76px) - var(--route-top,0px)))
+}
 }

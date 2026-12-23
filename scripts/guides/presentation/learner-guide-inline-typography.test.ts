@@ -107,31 +107,26 @@ const ENHANCEMENTS =
 
 await test('the scheme hint scrolls with each scrolling viewport on phones and tablets', async () => {
   const css = await readFile(ENHANCEMENTS, 'utf8');
-  const phone = rule(
-    mediaBlock(css, /max-width:\s*719px/u),
+  const narrow = rule(
+    mediaBlock(css, /^\(max-width:\s*1040px\)$/u),
     /\.course-figure__viewport[^{]*::before/u,
   );
-  assert.match(phone.body, /content:\s*var\(--caption-wide-diagram\)/u);
-  assert.match(phone.body, /position:\s*sticky/u);
+  assert.match(narrow.body, /content:\s*var\(--caption-wide-diagram\)/u);
+  assert.match(narrow.body, /position:\s*sticky/u);
   assert.match(
-    phone.selector,
+    narrow.selector,
     /:not\(:has\(> table\)\)/u,
     'a viewport around a table gets no scheme label: the table carries its own',
   );
   assert.match(
-    phone.selector,
+    narrow.selector,
     /\.layout-shift__narrow/u,
     'the narrow-layout scheme fits the phone, so it is never called wider than the screen',
   );
-  assert.match(
-    mediaBlock(css, /min-width:\s*720px.*max-width:\s*1040px/u),
-    /\.course-figure__viewport[^{]*::before\s*\{[^}]*var\(--caption-wide-diagram\)/u,
-    'the tablet range keeps the scheme hint: the column is still narrower than the scheme',
-  );
   assert.equal(
     (css.match(/\.course-figure__viewport[^{]*::before/gu) ?? []).length,
-    2,
-    'exactly two scheme-hint ranges: the phone one and the tablet one',
+    1,
+    'one scheme-hint range covers phones and tablets: the column is narrower than the scheme',
   );
   assert.doesNotMatch(
     css,

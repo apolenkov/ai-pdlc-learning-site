@@ -11,9 +11,11 @@
   <link rel="stylesheet" data-site-nav-styles href="../site-nav.css">
   <link rel="stylesheet" data-atmos-styles href="../atmosphere.css">
   <style>
+    @layer overrides {
     html:has(.calculator-page)::before { content: none; }
     .calculator-page .site-topbar[data-global-nav] { box-shadow: none; }
     #calculator :is(input, button) { font: inherit; scroll-margin-bottom: 8px; }
+    }
   </style>
 </head>
 <body class="calculator-page">

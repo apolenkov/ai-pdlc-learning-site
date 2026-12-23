@@ -1,38 +1,68 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { readdirSync, readFileSync } from 'node:fs';
+import { relative, resolve } from 'node:path';
 import test from 'node:test';
 
-import { measure, rootTokens, type CoreMetrics } from './design-tokens-metrics.ts';
-import { LEARNING_ENHANCEMENT_PARTS } from '../build/learning-enhancements-css.ts';
+import { measure, rawColorsOf, rootTokens, type CoreMetrics } from './design-tokens-metrics.ts';
+import { LANGUAGE_SWITCH_CSS } from '../../i18n/bilingual-language-switch.ts';
 
-const KEYS = [
-  'rawColors',
-  'radiusOffScale',
-  'literalShadows',
-  'colorTokenDefs',
-] as const satisfies readonly (keyof CoreMetrics)[];
 const PAGES = resolve(import.meta.dirname, '../../../docs/pages/sdlc-development');
-/** The course-native styles may only get cleaner. Lower a number when a migration step lands; never raise it. */
-const BASELINE: Readonly<Record<string, CoreMetrics>> = {
-  'guides/learning-enhancements.css': {
-    rawColors: 58,
-    radiusOffScale: 2,
-    literalShadows: 2,
-    colorTokenDefs: 0,
+/** The only stylesheet that may spell a colour out. */
+const TOKENS = 'tokens-base.css';
+/** The sheet of the Hebrew edition is published too, but it lives next to the translation scripts. */
+const HEBREW = relative(PAGES, resolve(import.meta.dirname, '../../i18n/hebrew/hebrew.css'));
+/** Every stylesheet of the pages: a new file is covered without touching this test. */
+const STYLESHEETS = [...readdirSync(PAGES, { recursive: true, encoding: 'utf8' }), HEBREW]
+  .filter((file) => file.endsWith('.css'))
+  .map((file) => file.replaceAll('\\', '/'))
+  .sort();
+/** Pages with a style block of their own. */
+const STYLED_PAGES = readdirSync(PAGES, { recursive: true, encoding: 'utf8' })
+  .filter((file) => file.endsWith('.html'))
+  .map((file) => file.replaceAll('\\', '/'))
+  .filter((file) => readFileSync(resolve(PAGES, file), 'utf8').includes('<style'))
+  .sort();
+
+type Ceilings = Omit<CoreMetrics, 'rawColors'>;
+/** Radii off the scale and shadows spelled out in a rule may only get rarer; a file without a line has none.
+ * The numbers are exact: a rule that goes away takes its number down with it, so nothing can come back unseen. */
+const CEILINGS: Readonly<Record<string, Ceilings>> = {
+  'analytics-deck-base.css': { radiusOffScale: 0, literalShadows: 1 },
+  'analytics-deck-responsive.css': { radiusOffScale: 0, literalShadows: 2 },
+  'analytics-deck-stages.css': { radiusOffScale: 0, literalShadows: 4 },
+  'analytics-deck-viewport.css': { radiusOffScale: 0, literalShadows: 1 },
+  'corporate-resources.css': { radiusOffScale: 1, literalShadows: 0 },
+  'course-motion.css': { radiusOffScale: 0, literalShadows: 5 },
+  'guides/assets/video/guide-video.css': { radiusOffScale: 2, literalShadows: 1 },
+  'guides/guide.css': { radiusOffScale: 0, literalShadows: 1 },
+  'guides/learning-enhancements/01-step-shell-and-platforms.css': {
+    radiusOffScale: 0,
+    literalShadows: 1,
   },
-  'course-motion.css': { rawColors: 11, radiusOffScale: 0, literalShadows: 2, colorTokenDefs: 0 },
-  'guides/guide.css': { rawColors: 6, radiusOffScale: 0, literalShadows: 0, colorTokenDefs: 0 },
-  'site-nav.css': { rawColors: 2, radiusOffScale: 0, literalShadows: 0, colorTokenDefs: 0 },
-  'guides/metarepository.css': {
-    rawColors: 1,
+  'guides/learning-enhancements/02-screenshots-mockups-and-details.css': {
+    radiusOffScale: 0,
+    literalShadows: 2,
+  },
+  'guides/learning-enhancements/04-calculator.css': { radiusOffScale: 0, literalShadows: 1 },
+  'guides/learning-enhancements/07-model-cue-and-learning-path.css': {
     radiusOffScale: 1,
     literalShadows: 0,
-    colorTokenDefs: 0,
   },
+  'guides/learning-enhancements/08-course-map-and-rhythm.css': {
+    radiusOffScale: 0,
+    literalShadows: 3,
+  },
+  'guides/learning-enhancements/09-route-hub-layout.css': { radiusOffScale: 0, literalShadows: 1 },
+  'guides/metarepository.css': { radiusOffScale: 1, literalShadows: 0 },
+  'help-reference.css': { radiusOffScale: 4, literalShadows: 1 },
+  'landing/panels.css': { radiusOffScale: 0, literalShadows: 3 },
+  'landing/responsive.css': { radiusOffScale: 1, literalShadows: 1 },
+  'landing/route.css': { radiusOffScale: 1, literalShadows: 5 },
+  'site-nav-frame.css': { radiusOffScale: 0, literalShadows: 5 },
 };
+const NONE: Ceilings = { radiusOffScale: 0, literalShadows: 0 };
 
-/** Same table as the archived team site (`CUSTOMDEV_DIR`), where the tokens carry the `--customdev-` prefix: the course copy of site-nav.css repeats it value for value. */
+/** Values that the pages, films and checks rely on: a changed colour has to be changed here on purpose. */
 const TOKEN_CONTRACT: Readonly<Record<string, string>> = {
   '--course-paper-0': '#f4f1e8',
   '--course-paper-1': '#fffdf8',
@@ -73,57 +103,57 @@ const TOKEN_CONTRACT: Readonly<Record<string, string>> = {
   '--course-poster-mint-quiet': '#d3e8de',
 };
 
-await test('course styles do not use more raw colours, off-scale radii or literal shadows than the baseline', () => {
-  const parts = LEARNING_ENHANCEMENT_PARTS.map((part) => `guides/learning-enhancements/${part}`);
-  const navParts = ['site-nav-frame.css', 'site-nav-phone.css'];
-  const now = measure(PAGES, [
-    ...Object.keys(BASELINE).filter((file) => file !== 'guides/learning-enhancements.css'),
-    ...navParts,
-    ...parts,
-  ]);
-  // A published stylesheet is the sum of its split parts: measure the parts together, not each alone.
-  const sum = (files: readonly string[]): CoreMetrics => {
-    const total = (key: keyof CoreMetrics): number =>
-      files.reduce((count, file) => count + now[file]![key], 0);
-    return {
-      rawColors: total('rawColors'),
-      radiusOffScale: total('radiusOffScale'),
-      literalShadows: total('literalShadows'),
-      colorTokenDefs: total('colorTokenDefs'),
-    };
-  };
-  const current: Readonly<Record<string, CoreMetrics>> = {
-    ...now,
-    'site-nav.css': sum(['site-nav.css', ...navParts]),
-    'guides/learning-enhancements.css': sum(parts),
-  };
-  for (const [file, base] of Object.entries(BASELINE))
-    for (const key of KEYS)
-      assert.ok(
-        current[file]![key] <= base[key],
-        `${file}: ${key} ${current[file]![key]} > baseline ${base[key]}`,
-      );
+await test('a stylesheet takes every colour from the token file', () => {
+  const now = measure(PAGES, [...STYLESHEETS, ...STYLED_PAGES]);
+  assert.ok((now[TOKENS]?.rawColors ?? 0) > 0, `${TOKENS} holds the colour values`);
+  const raw = Object.entries(now)
+    .filter(([file, { rawColors }]) => file !== TOKENS && rawColors > 0)
+    .map(([file, { rawColors }]) => `${file}: ${rawColors}`);
+  assert.deepEqual(raw, [], `move these colours to ${TOKENS}`);
+  assert.equal(rawColorsOf(LANGUAGE_SWITCH_CSS), 0, 'language-switch.css');
 });
 
-await test('site-nav.css :root carries the token contract', () => {
-  const tokens = rootTokens(readFileSync(resolve(PAGES, 'site-nav-frame.css'), 'utf8'));
+await test('a colour counts as raw when it is spelled as a value or as a name', () => {
+  assert.equal(rawColorsOf('a { color: white; background: #fff; border: 1px solid black; }'), 3);
+  assert.equal(rawColorsOf('.white { white-space: nowrap; color: var(--course-white); }'), 0);
+  assert.equal(rawColorsOf('/* black */ a { color: rgb(0 0 0 / .2); }'), 1);
+});
+
+await test('every shared colour that a stylesheet reads is defined', () => {
+  const read = (file: string): string => readFileSync(resolve(PAGES, file), 'utf8');
+  const defined = new Set(
+    STYLESHEETS.flatMap((file) =>
+      [...read(file).matchAll(/(--course-[\w-]+)\s*:/gu)].map(([, name]) => name),
+    ),
+  );
+  const missing = [...STYLESHEETS, ...STYLED_PAGES]
+    .map(read)
+    .concat(LANGUAGE_SWITCH_CSS)
+    .flatMap((css) =>
+      [...css.matchAll(/var\((--course-[\w-]+)\)/gu)]
+        .map(([, name]) => name!)
+        .filter((name) => !defined.has(name)),
+    );
+  assert.deepEqual([...new Set(missing)], []);
+});
+
+await test('stylesheets do not use more off-scale radii or spelled-out shadows than before', () => {
+  for (const [file, now] of Object.entries(measure(PAGES, STYLESHEETS))) {
+    const ceiling = CEILINGS[file] ?? NONE;
+    for (const key of ['radiusOffScale', 'literalShadows'] as const)
+      assert.equal(now[key], ceiling[key], `${file}: ${key}; lower the ceiling, never raise it`);
+  }
+});
+
+await test('the token file carries the token contract', () => {
+  // Colours live in the token file; the scales (radii, spacing) stay next to the frame.
+  const tokens = new Map(
+    [TOKENS, 'site-nav-frame.css'].flatMap((file) => [
+      ...rootTokens(readFileSync(resolve(PAGES, file), 'utf8')),
+    ]),
+  );
   for (const [name, value] of Object.entries(TOKEN_CONTRACT))
     assert.equal(tokens.get(name), value, name);
-});
-
-await test('the course root tokens equal the customdev ones when CUSTOMDEV_DIR points at the source', (t) => {
-  const source = process.env.CUSTOMDEV_DIR;
-  if (!source) return t.skip('CUSTOMDEV_DIR is not set');
-  const mine = rootTokens(readFileSync(resolve(PAGES, 'site-nav-frame.css'), 'utf8'));
-  const theirs = rootTokens(
-    readFileSync(resolve(source, 'docs/pages/sdlc-development/site-nav.css'), 'utf8'),
-  );
-  // The team site named the same tokens --customdev-*; the course renamed them to --course-*.
-  const renamed = (text: string): string => text.replaceAll('--customdev-', '--course-');
-  assert.deepEqual(
-    [...mine],
-    [...theirs].map(([name, value]) => [renamed(name), renamed(value)]),
-  );
 });
 
 await test('the route strip and the guide use the tokens of the contract, not local copies', () => {

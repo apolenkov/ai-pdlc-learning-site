@@ -1,8 +1,9 @@
-html[lang='he'] :is(pre, code, kbd, samp, textarea, .terminal, .terminal-block) {
+@layer hebrew {
+html[lang='he'] :is(pre, code, kbd, samp, textarea) {
   direction: ltr;
   unicode-bidi: isolate;
 }
-html[lang='he'] :is(pre, textarea, .terminal, .terminal-block) {
+html[lang='he'] :is(pre, textarea) {
   text-align: left;
 }
 html[lang='he']
@@ -46,8 +47,7 @@ html[lang='he'] .route-page .r4-entries > .star-route[data-route-marker]::before
 }
 
 html[lang='he'] .step-instructions .step-actions {
-  /* The shared course stylesheet marks its physical left padding as important. */
-  padding-inline: var(--action-list-indent) 0 !important;
+  padding-inline: var(--action-list-indent) 0;
 }
 html[lang='he'] .step-instructions .step-actions > li {
   padding-inline: var(--action-text-indent) 0;
@@ -107,6 +107,13 @@ html[lang='he'] .git-process-map li::after {
   right: auto;
   left: -8px;
 }
+@media (min-width: 761px) {
+  /* The arrow stands in the gap between two cards. */
+  html[lang='he'] .git-process-map li::after {
+    right: calc(100% + 1px);
+    left: auto;
+  }
+}
 html[lang='he'] .git-rationale-flow > li::after {
   right: auto;
   left: -26px;
@@ -114,4 +121,5 @@ html[lang='he'] .git-rationale-flow > li::after {
 html[lang='he'] .learning-path > ol > li::after {
   right: auto;
   left: -18px;
+}
 }

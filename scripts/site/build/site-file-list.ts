@@ -42,6 +42,7 @@ const runtimeAssets = [
   'analytics-deck-viewport.css',
   'analytics-process-sdd.css',
   ...LEARNING_ENHANCEMENT_PARTS.map((part) => `guides/learning-enhancements/${part}`),
+  'tokens-base.css',
   'site-nav-frame.css',
   'site-nav-phone.css',
   'site-nav.css',

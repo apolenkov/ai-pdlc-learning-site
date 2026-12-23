@@ -76,11 +76,6 @@ const NAME_EXCEPTIONS: readonly Exception[] = [
     ],
   },
   {
-    reason:
-      'Compares the design tokens with the site they came from; it goes with the move to one set of tokens.',
-    files: ['scripts/site/layout/design-tokens-baseline.test.ts'],
-  },
-  {
     reason: 'Sources of a film that is being updated.',
     files: [
       'video/_shared/terms/block-map.json',

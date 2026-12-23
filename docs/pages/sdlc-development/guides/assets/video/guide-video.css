@@ -1,3 +1,4 @@
+@layer video {
 /* Player block of the block-0a lesson video; tokens come from guides/guide.css. */
 .lesson-video__layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr); gap: 24px; align-items: start; }
 .lesson-video__stage { min-width: 0; }
@@ -6,7 +7,7 @@
 /* Fade the list bottom while more chapters are below; inactive without scroll-timeline support or overflow. */
 @property --chapters-fade { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @keyframes chapters-fade { from, 92% { --chapters-fade: 48px; } to { --chapters-fade: 0px; } }
-.lesson-video__chapters { mask-image: linear-gradient(to bottom, #000 calc(100% - var(--chapters-fade)), rgb(0 0 0 / .2)); animation: chapters-fade linear both; animation-timeline: scroll(self); }
+.lesson-video__chapters { mask-image: linear-gradient(to bottom, var(--course-mask-ink) calc(100% - var(--chapters-fade)), var(--course-shade-black-20)); animation: chapters-fade linear both; animation-timeline: scroll(self); }
 /* The chapter list is a scroll box, so its buttons keep the focus ring inside the row: an outside ring is cut by overflow and dimmed by the fade mask. While the keyboard is inside the list the fade steps aside. */
 .lesson-video__chapters:focus-within { mask-image: none; }
 .lesson-video__chapters button:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
@@ -26,8 +27,7 @@
 .lesson-video--step { margin: 12px 0 16px; }
 .lesson-video--step :is(h3, h4, h5, h6) { margin: 0 0 12px; font-size: 1.05rem; }
 .lesson-video__frame { position: relative; container-type: inline-size; }
-.lesson-video__intro, .lesson-video__corner, .lesson-video__ending { position: absolute; margin: 0; pointer-events: none; color: var(--ink); background: var(--raised); border-radius: 6px; font-family: var(--body); }
-.lesson-video__intro { inset: 8px 12px auto; padding: 8px 12px; font-size: clamp(14px, 3.2cqi, 24px); font-weight: 750; line-height: 1.2; }
+.lesson-video__corner, .lesson-video__ending { position: absolute; margin: 0; pointer-events: none; color: var(--ink); background: var(--raised); border-radius: 6px; font-family: var(--body); }
 .lesson-video__corner { top: 10%; left: 8px; width: fit-content; max-width: calc(100% - 16px); padding: 2px 6px; background: color-mix(in srgb, var(--raised) 88%, transparent); font-size: 12px; line-height: 1.2; }
 .lesson-video__ending { inset: 8px 12px auto; box-sizing: border-box; max-height: calc(60% - 8px); overflow-y: auto; padding: 8px 12px; font-size: clamp(12px, 2.4cqi, 20px); font-weight: 700; line-height: 1.3; }
 .lesson-video__ending a { pointer-events: auto; color: var(--green); text-decoration: underline; text-underline-offset: .15em; }
@@ -52,3 +52,4 @@
 .lesson-video__credit summary::marker { content: ""; }
 .lesson-video__credit summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .lesson-video__credit a { color: inherit; text-decoration: underline; }
+}

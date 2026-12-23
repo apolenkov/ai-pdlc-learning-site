@@ -1,3 +1,4 @@
+@layer landing {
 .catalog-layout {
   display: block;
   margin-top: 24px;
@@ -23,11 +24,11 @@
 }
 .catalog-panel--analysis {
   border-color: color-mix(in srgb, var(--catalog-green) 35%, transparent);
-  background: linear-gradient(145deg, #f5f8f1, var(--catalog-green-soft));
+  background: linear-gradient(145deg, var(--course-surface-quiet), var(--catalog-green-soft));
 }
 .catalog-panel--help {
   border-color: color-mix(in srgb, var(--site-nav-focus) 35%, transparent);
-  background: #eef4f8;
+  background: var(--course-surface-blue);
 }
 .catalog-panel + .catalog-panel {
   padding-top: 24px;
@@ -96,7 +97,7 @@
   content: '';
 }
 .catalog-card:hover {
-  background: #fff;
+  background: var(--course-white);
   box-shadow: 0 22px 46px color-mix(in srgb, var(--site-nav-ink) 15%, transparent);
   transform: translateY(-4px);
 }
@@ -193,4 +194,5 @@
   background: var(--catalog-blue-soft);
   color: var(--catalog-blue);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--catalog-blue) 32%, transparent);
+}
 }

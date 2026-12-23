@@ -6,11 +6,10 @@ import { test } from 'node:test';
 const read = (name: string): Promise<string> =>
   readFile(new URL(`../../../docs/pages/sdlc-development/${name}`, import.meta.url), 'utf8');
 const deck = readAnalyticsDeck();
-const [reference, guide, metarepository, cue, mapRhythm] = await Promise.all([
+const [reference, guide, metarepository, mapRhythm] = await Promise.all([
   read('help-reference.css'),
   read('guides/guide.css'),
   read('guides/metarepository.css'),
-  read('guides/learning-enhancements/07-model-cue-and-learning-path.css'),
   read('guides/learning-enhancements/08-course-map-and-rhythm.css'),
 ]);
 const rule = (source: string, selector: string): string =>
@@ -171,19 +170,6 @@ await test('route card links keep whole words and the chip row keeps a gap to th
     guide,
     /\.route-open > span:last-child \{ flex: none; white-space: nowrap; \}/u,
     'the arrow never wraps away from the label',
-  );
-  const narrow =
-    guide.match(/@media \(min-width: 761px\) and \(max-width: 900px\) \{([\s\S]*?)\n\}/u)?.[1] ??
-    '';
-  assert.match(
-    narrow,
-    /\.route-intro \.route-open \{ font-size: \.76rem; \}/u,
-    'the longest label word fits three-column preparation cards',
-  );
-  assert.match(
-    cue,
-    /@media\(min-width:761px\) and \(max-width:900px\)\{\.route-intro \.route-card h3\{font-size:1\.05rem\}\}/u,
-    'the preparation card heading keeps «Мета‑репозиторий» inside the narrow card',
   );
   assert.match(
     mapRhythm,

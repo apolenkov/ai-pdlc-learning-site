@@ -61,7 +61,8 @@ export const addLanguageSwitch = (
           `$1${markup}$2`,
         )
     : withLanguage.replace(/(<header\b[^>]*>)/iu, `$1${markup}`);
-  const navigationTags = `<link rel="stylesheet" href="${assetHome}language-switch.css"><script defer src="${assetHome}language-switch.js"></script>`;
+  // Colour tokens come first on every page: all later stylesheets read them.
+  const navigationTags = `<link rel="stylesheet" href="${assetHome}tokens-base.css"><link rel="stylesheet" href="${assetHome}language-switch.css"><script defer src="${assetHome}language-switch.js"></script>`;
   const switched = withSwitch.replace(/<head\b[^>]*>/iu, (head) => `${head}${navigationTags}`);
   return addLanguageMetadata(switched, path, locale, choices);
 };

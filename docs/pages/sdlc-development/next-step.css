@@ -1,3 +1,4 @@
+@layer next-step {
 /* Page-end next-step navigation shared with the lesson footer block. */
 .footer-nav {
   display: flex;
@@ -6,7 +7,7 @@
   gap: 4px 16px;
   margin-top: 24px;
   padding-top: 20px;
-  border-top: 1px solid var(--line, var(--course-line, #d5d0c4));
+  border-top: 1px solid var(--line, var(--course-line, var(--course-map-line)));
 }
 .footer-nav a {
   display: inline-flex;
@@ -36,4 +37,5 @@ main.grid > .footer-nav {
   .footer-nav {
     display: none !important;
   }
+}
 }

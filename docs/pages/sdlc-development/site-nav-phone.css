@@ -1,11 +1,13 @@
 /* Room for enlarged phone text. Some in-app browsers grow the letters and leave the line boxes as they were,
    so a label, a heading and the text under it need a gap that the taller letters may use. Generated pages
-   (maturity maps) and lessons share these rules, hence the `:root` prefix: page styles load after this file. */
+   (maturity maps) and lessons share these rules, so they sit in the last layer, and the `:root` prefix
+   makes them win over the other exceptions of that layer. A rule that yields to a page sits in the layer of that page. */
+@layer overrides {
 @media (max-width: 480px) {
   /* Gaps of the presentation stay as they are when the text grows: the words need that room. */
   :root:root {
     --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px;
-    --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px; --space-20: 80px;
+    --space-8: 32px; --space-10: 40px; --space-12: 48px;
   }
 
   /* A word or a file name wider than the whole line continues on the next one. Nothing else wraps inside a
@@ -13,10 +15,9 @@
   :root:root body :not(nav, nav *, table, table *, pre, pre *) { overflow-wrap: anywhere; }
   :root:root body table { overflow-wrap: break-word; }
   :root:root body :not(nav, nav *, code, pre, pre *) { hyphens: auto; hyphenate-limit-chars: 14 5 5; }
-  :root:root body .model-label { overflow-wrap: break-word; }
+  :root:root body :is(.model-label, .step-example > .example-toolbar > :first-child) { overflow-wrap: break-word; }
   /* Laid out as a row, the text of a button shrinks to single letters. */
   :root .step-copy .step-link { display: inline-block; padding-block: 10px; }
-  :root .beginner-extra > summary { display: block; }
   :root:root body :is(.step-result code, .step-why code, .intent-page p code, .nobr-flag, .meta-token, .hero-title span) {
     display: inline-block; max-width: 100%; white-space: normal;
   }
@@ -66,14 +67,10 @@
   /* The copy button stands above its command: inside the block, larger letters pushed it over the text. */
   :root .terminal-copy > .example-toolbar { justify-content: flex-end; margin-bottom: 6px; }
   :root .terminal-copy .copy-example { position: static; }
-  :root .terminal-copy.terminal-copy pre { padding-top: 11px; }
   :root .level-card h4 { margin-bottom: 12px; }
   :root .route-links small { margin-top: 10px; }
   :root .bottleneck-callout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   :root :is(.service-item, .maturity-ribbon) { grid-template-columns: minmax(0, 1fr); }
-  :root .deck-topbar.site-topbar[data-expanded="false"]:has(.site-page-actions .site-catalog-return) {
-    flex-flow: row wrap !important; height: auto !important;
-  }
   :root .visual-kicker { display: grid; gap: 6px; }
   :root .course-figure__table caption { width: calc(100vw - 112px); }
   :root .step-instructions { --action-list-indent: 22px; }
@@ -82,13 +79,12 @@
   /* Questions and answers: the answer goes under its question. */
   :root .meta-content--example > table:not(:has(th:nth-child(3))),
   :root .meta-content--example > table:not(:has(th:nth-child(3))) :is(tbody, tr, td) { display: block; }
-  :root .meta-content--example > table:not(:has(th:nth-child(3))) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  :root :is(.meta-content--example > table:not(:has(th:nth-child(3))), #step-resources) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   :root .meta-content--example > table:not(:has(th:nth-child(3))) td:first-child { padding-bottom: 0; border-bottom: 0; font-weight: 700; }
   :root .bottleneck-callout { padding: 14px; }
   :root .loop li { gap: 10px; padding: 12px; }
   :root .mockup-gitlab { padding: 12px 8px; }
   :root .step-copy .mockup-gitlab__reviewers { padding: 0; }
-  :root .course-figure { padding-inline: 10px; }
   :root:root .team-practice ol, :root .route-page #implementation ol { padding-inline: 22px 0; }
   :root .specification-bridge { padding: 16px 12px; }
   :root .opening-context { grid-template-columns: minmax(0, 1fr); }
@@ -121,12 +117,16 @@
 
   /* Two columns of half a phone split the words: a row becomes a block with its step on top. */
   :root #step-resources :is(.reference-table, tbody, tr, th, td) { display: block; }
-  :root #step-resources thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   :root #step-resources tbody th { padding-bottom: 0; border-bottom: 0; }
 
-  /* A finger needs 24px (WCAG 2.5.8). The padding of a link in a line of text moves nothing around it. */
-  :where(main :is(li, p, td) > a) { padding-block: 5px; }
+  /* A film is a line among the facts of its card: a badge in the corner left the heading half a phone. */
+  :root .course-map__film-badge { display: none; }
+  :root .course-map__step.has-film h4 { padding-inline-end: 0; }
+  :root .course-map__step.has-film li[data-film] { display: block; }
+
+  /* A finger needs 24px (WCAG 2.5.8). */
   :root .example-details > summary { min-height: 26px; }
+  :root select[data-pilot-audio] { min-height: 36px; margin-block: 6px; font: inherit; }
   :root :is(.site-crumbs, .slide-links, .footer-nav, .reference-links, .resource-index, .resource-links, .resource-group) a,
   :root .repo-link, :root .meta-content li > label { display: inline-block; min-height: 24px; }
 }
@@ -135,4 +135,38 @@
   :root:root body #slide-1 .hero-title { font-size: 1.3125rem; }
   :root .course-route__current > :first-child { display: none; }
   :root body .route-card h2, :root .route-page :is(h2, h3), :root .step-list .step-copy > h3 { font-size: 1.125rem; }
+}
+}
+
+/* A finger needs 24px (WCAG 2.5.8). The padding of a link in a line of text moves nothing around it;
+   any page may set its own. */
+@layer base {
+@media (max-width: 480px) {
+  main :is(li, p, td) > a { padding-block: 5px; }
+}
+}
+
+/* The summary of a step and a figure with a picker keep their own layout. */
+@layer lessons.step-layout {
+@media (max-width: 480px) {
+  /* Laid out as a row, the text of a button shrinks to single letters. */
+  :root .beginner-extra > summary { display: block; }
+  :root .course-figure { padding-inline: 10px; }
+}
+}
+
+/* The copy button stands above its command; the metarepository guide keeps room for it inside the block. */
+@layer metarepository {
+@media (max-width: 480px) {
+  :root .terminal-copy.terminal-copy pre { padding-top: 11px; }
+}
+}
+
+/* The bar pins its height with !important, and an earlier layer wins such a contest: this rule stays with the bar. */
+@layer shell {
+@media (max-width: 480px) {
+  :root .deck-topbar.site-topbar[data-expanded="false"]:has(.site-page-actions .site-catalog-return) {
+    flex-flow: row wrap !important; height: auto !important;
+  }
+}
 }

@@ -81,7 +81,7 @@ await test('a course table wraps its words and scrolls instead of squeezing a co
   );
   const tablet = media(guideCss, 'min-width: 720px) and (max-width: 1040px');
   assert.match(
-    tablet,
+    media(guideCss, 'max-width: 1040px'),
     /\.course-figure__table \{ display: block; max-width: 100%; overflow-x: auto; \}/u,
     'a table wider than the figure scrolls inside it',
   );

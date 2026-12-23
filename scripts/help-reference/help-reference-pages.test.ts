@@ -317,7 +317,7 @@ await test('reference pages use the desktop canvas without horizontal-scroll aff
   );
   assert.match(
     styles,
-    /body\.reference-page \{[^}]*background: var\(--course-page-bg, #f6f3eb\);/u,
+    /body\.reference-page \{[^}]*background: var\(--course-page-bg, var\(--course-paper-reference\)\);/u,
   );
   assert.match(
     styles,
@@ -328,8 +328,11 @@ await test('reference pages use the desktop canvas without horizontal-scroll aff
   const narrowBlocks = [
     ...styles.matchAll(/@media\s*\(max-width:\s*([^)]*)\)\s*\{((?:[^{}]|\{[^{}]*\})*)\}/gu),
   ];
-  assert.equal(narrowBlocks.length, 1, 'exactly one max-width block');
-  assert.equal(narrowBlocks[0]![1], '719px');
+  assert.deepEqual(
+    [...new Set(narrowBlocks.map(([, width]) => width))],
+    ['719px'],
+    'one narrow breakpoint for the whole sheet, in every layer',
+  );
   assert.match(
     narrowBlocks[0]![2]!,
     /\.reference-role-grid \{ grid-template-columns: minmax\(0, 1fr\)/u,

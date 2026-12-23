@@ -68,10 +68,35 @@ await test('the analytics deck links every part once in cascade order', async ()
 await test('site-nav imports every frame part once before its own rules', async () => {
   const css = await readFile(join(pages, 'site-nav.css'), 'utf8');
   assert.deepEqual(leadingImports(css), navOrder, 'site-nav import order');
-  assert.deepEqual(await partFiles(pages, 'site-nav-'), [...navOrder].sort());
+  assert.deepEqual(await partFiles(pages, 'site-nav-'), navOrder);
 });
 
-await test('the published guide stylesheet imports every part once in numbered order', async () => {
+await test('every styled page links the colour tokens before any other style', async () => {
+  const plan = await planLearningSite();
+  const published = new Set(plan.map(({ path }) => path));
+  let styled = 0;
+  for (const entry of plan) {
+    if (!('content' in entry) || typeof entry.content !== 'string') continue;
+    if (entry.path.endsWith('.css')) {
+      assert.doesNotMatch(entry.content, /@import[^;]*tokens-base\.css/u, entry.path);
+      continue;
+    }
+    if (!entry.path.endsWith('.html')) continue;
+    const first = /<link rel="stylesheet" href="([^"]+)"|<style\b/u.exec(entry.content);
+    if (!first) continue;
+    styled += 1;
+    const href = first[1] ?? '';
+    const target = new URL(href, `https://site.test/ai-pdlc-learning-site/${entry.path}`).pathname;
+    assert.match(target, /\/tokens-base\.css$/u, entry.path);
+    assert.ok(
+      published.has(target.replace('/ai-pdlc-learning-site/', '')),
+      `${entry.path}: ${target}`,
+    );
+  }
+  assert.ok(styled > 48, `styled pages: ${styled}`);
+});
+
+await test('the published guide stylesheet imports every part once', async () => {
   const files = await partFiles(join(pages, 'guides/learning-enhancements'));
   assert.deepEqual(files, [...guideOrder].sort(), 'guide part files');
   const plan = await planLearningSite();
