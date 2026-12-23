@@ -3,19 +3,22 @@ import { readFile } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 
 import { CAPTION_LANGUAGES, type CaptionLanguage } from '../captions/caption-delivery.ts';
+import type { Voice } from '../pilot/pilot-video-manifest.ts';
+import { isOnPages } from '../player/films-off-pages.ts';
 import { GUIDE_VIDEOS } from '../player/guide-video.ts';
 import type { VideoSpec } from '../player/guide-video-spec.ts';
-import { isOnPages } from '../player/films-off-pages.ts';
 import { LANDING_VIDEO } from '../player/landing-video.ts';
 import { mediaUrl } from '../release/media-release.ts';
-import type { Voice } from '../pilot/pilot-video-manifest.ts';
 import { type LocalizedCaptionAsset, type VideoAsset } from '../release/video-manifest.ts';
 
 export const COURSE_FILM_MEDIA = 'media/guides/assets/video';
 export const COURSE_FILM_VOICES = ['en', 'ru'] as const;
 type Pin = LocalizedCaptionAsset;
-type Edition = { video: VideoAsset; captions: Record<CaptionLanguage, Pin> };
-export type CourseFilm = {
+interface Edition {
+  video: VideoAsset;
+  captions: Record<CaptionLanguage, Pin>;
+}
+export interface CourseFilm {
   name: string;
   source: string;
   selector: string;
@@ -25,7 +28,7 @@ export type CourseFilm = {
   guide?: VideoSpec;
   /** One picture and two voices as HLS instead of two MP4 files with the same picture. */
   delivery?: 'hls';
-};
+}
 export type CourseFilmLocale = CaptionLanguage;
 
 export const filmAsset = (film: CourseFilm, pin: Pin): string =>
@@ -34,7 +37,6 @@ const short = (film: CourseFilm, voice: Voice): string =>
   film.editions[voice].video.sha256.slice(0, 12);
 export const filmHlsNames = (film: CourseFilm) => ({
   picture: `${short(film, 'ru')}-picture`,
-  preview: `${short(film, 'ru')}-preview`,
   voices: { ru: `${short(film, 'ru')}-voice-ru`, en: `${short(film, 'en')}-voice-en` },
 });
 /** What the player of one voice opens: the MP4 of the pair or the HLS playlist of that voice. */
@@ -43,14 +45,6 @@ export const filmVideo = (film: CourseFilm, voice: Voice): string => {
   const name = film.delivery === 'hls' ? file.replace(/\.mp4$/u, '.m3u8') : file;
   return `course-films/${film.name}/${short(film, voice)}-${name}`;
 };
-/**
- * The silent preview on the course map. A split film gets a short plain MP4 from its middle: the fragmented
- * picture file states no total length, so Firefox misreads it and Chrome walks it fragment by fragment.
- */
-export const filmPreview = (film: CourseFilm, voice: Voice): string =>
-  film.delivery === 'hls'
-    ? `course-films/${film.name}/${filmHlsNames(film).preview}.mp4`
-    : filmVideo(film, voice);
 export const filmChaptersId = (spec: VideoSpec): string =>
   `guide-video-chapters${spec.extra ? `-${spec.extra.id}` : ''}`;
 

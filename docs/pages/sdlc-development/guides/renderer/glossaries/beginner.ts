@@ -1,6 +1,6 @@
+import type { GuideId } from '../../../../../../scripts/learner-guide-types.ts';
 import courseNames from '../../../course-names.json' with { type: 'json' };
 import { courseStepLabel } from '../../content/references.ts';
-import type { GuideId } from '../../../../../../scripts/learner-guide-types.ts';
 
 export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
   observation: [
@@ -258,7 +258,7 @@ export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
     ['Scenario', 'a testable example: data, action, expected result'],
     [
       'Form check',
-      'a check of document structure with OpenSpec tools; review checks the meaning against the <a href="index.html#acceptance-rule">acceptance rule</a>',
+      'a check of document structure with OpenSpec tools; review checks the meaning against the <a href="s2-review.html#acceptance-rule">acceptance rule</a>',
     ],
   ],
 };

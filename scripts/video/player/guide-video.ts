@@ -4,10 +4,6 @@ import { fileURLToPath } from 'node:url';
 
 import { bundleBrowserScript } from '../../lib/bundle-browser-script.ts';
 import { publishCaptionEdition } from '../captions/caption-delivery.ts';
-import { revealCourseMapFilm } from '../../site/navigation/course-map.ts';
-import { isOnPages } from './films-off-pages.ts';
-import { playerData } from './guide-video-player-data.ts';
-import type { VideoSpec } from './guide-video-spec.ts';
 import {
   GUIDE_VIDEO_DIR,
   GUIDE_VIDEO_MANIFEST,
@@ -16,6 +12,9 @@ import {
   verifyVideoAsset,
   type VideoManifest,
 } from '../release/video-manifest.ts';
+import { isOnPages } from './films-off-pages.ts';
+import { playerData } from './guide-video-player-data.ts';
+import type { VideoSpec } from './guide-video-spec.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 export { mediaUrl } from '../release/media-release.ts';
@@ -209,9 +208,6 @@ export const INTENT_OVERVIEW: VideoSpec = {
     goal: 'Watch the course overview video ↓',
   },
 };
-export const mapKey = (spec: VideoSpec): string =>
-  spec.extra ? `${spec.page}#${spec.extra.id}` : spec.page;
-
 const isMissingFile = (error: NodeJS.ErrnoException): boolean => error.code === 'ENOENT';
 
 const readManifestIfPresent = async (
@@ -334,21 +330,6 @@ export const ALL_GUIDE_VIDEOS: readonly VideoSpec[] = [
 /** The films the site shows; `films-off-pages.ts` names the ones it does not. */
 export const GUIDE_VIDEOS = ALL_GUIDE_VIDEOS.filter(isOnPages);
 
-/** A course map lives on its course page: the analysis map on guides/index.html, the intent map on guides/intent.html. */
-async function revealFilmRows(outputDir: string, spec: VideoSpec, src: string): Promise<void> {
-  for (const mapPath of ['guides/index.html', 'guides/intent.html']) {
-    const map = await readFile(resolve(outputDir, mapPath), 'utf8').catch(
-      (error: NodeJS.ErrnoException) => {
-        if (error.code === 'ENOENT') return undefined;
-        throw error;
-      },
-    );
-    if (map === undefined) continue;
-    const revealed = revealCourseMapFilm(map, mapKey(spec), src);
-    if (revealed !== map) await writeFile(resolve(outputDir, mapPath), revealed, 'utf8');
-  }
-}
-
 /**
  * Adds the lesson video to an already built site, after the build, so
  * `buildSite` and its tests never depend on an untracked local file.
@@ -402,7 +383,6 @@ export const addGuideVideo = async (
     captions,
   );
   await addPlayerToPage(outputDir, spec, data, assetBase);
-  await revealFilmRows(outputDir, spec, `${assetBase}${videoAsset.file}`);
   return true;
 };
 

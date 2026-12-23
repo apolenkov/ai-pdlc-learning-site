@@ -52,7 +52,7 @@ export const steps: LearnerStep[] = [
   },
   {
     title: 'Handoff to analysis and life after approval',
-    why: "The analyst records the handoff in a comment on the approved MR. The comment states who accepted the work, the link to the MR, the full SHA, the path to intent.md, and the selected change-N. Every analysis change refers to this plan item and to the accepted revision. You don't need copies of the document, because the history is kept in Git. The analysis practice course is a standalone example. Finishing it doesn't mean the handed-off change-N is done. Finishing the intent course means reaching level 3, “In the repository with approval”. The effect is checked at the “Observation” stage, and the course doesn't guarantee it.",
+    why: "The analyst records the handoff in a comment on the approved MR. The comment states who accepted the work, the link to the MR, the full SHA, the path to intent.md, and the selected change-N. Every analysis change refers to this plan item and to the accepted revision. You don't need copies of the document, because the history is kept in Git. The analysis practice course is a standalone example. Finishing it doesn't mean the handed-off change-N is done. The effect is checked at the “Observation” stage, and the course doesn't guarantee it.",
     actions: [
       'In GitLab: after the final approval, the analyst adds a comment on the Overview tab of the same MR, using the “Handoff record” template, and fills in their own link, full SHA, path, and change-N. This records who accepted the intent into analysis. The accepted file stays unchanged.',
       'In GitLab: open the document at the recorded SHA. Check that the selected change-N is in it and that this revision is approved. In your workflow, copy the link to this record, the SHA, the path, and the change-N into the inputs of each related analysis change.',
@@ -72,6 +72,6 @@ export const steps: LearnerStep[] = [
       content:
         'Accepted for analysis by: calculator team analyst\nDecision: link to this approved MR\nRevision: e80077f2a3b4c5d6e7f80123456789abcdef0123 (fictional SHA)\nDocument: intents/clear-result/intent.md\nPlan item: change-1 — input error and previous payment\nApproval: the product owner approved this revision; comments are resolved\nSource for the analysis change: this MR, SHA, document path, and change-1',
     },
-    nextUse: { href: 'p1-zachem.html', label: 'Preparation for analysis' },
+    nextUse: { href: 's1-git.html', label: 'Step 1 “Requirements in Git”' },
   },
 ];

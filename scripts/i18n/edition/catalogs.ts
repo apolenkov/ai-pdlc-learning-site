@@ -26,15 +26,14 @@ const GUIDE_PAGES: Readonly<Record<string, string>> = {
   i2: 'i2-bounds',
   i3: 'i3-plan',
   i4: 'i4-accept',
-  'i-overview': 'intent',
 };
 
 /** Sources outside the page folders that hold the text of one page. */
 const SOURCE_CATALOGS: readonly (readonly [RegExp, string])[] = [
   [/^docs\/pages\/sdlc-development\/course-names\.json$/u, 'guides-index'],
   [/^scripts\/site\/navigation\/course-map\.ts$/u, 'guides-index'],
-  // Both generated maps are made of the names above.
-  [/\/guides\/(?:index|intent)\/course-map\.html$/u, 'guides-index'],
+  // The generated lists of lessons are made of the names above.
+  [/\/guides\/(?:preparation|index|intent)\/course-map\.html$/u, 'guides-index'],
   [/^docs\/pages\/sdlc-development\/landing\.js$/u, 'index'],
   [/\/examples\/credit-calculator\.ts$/u, 'examples-credit-calculator'],
   [

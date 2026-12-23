@@ -3,5 +3,9 @@
   "Commit": "Commit",
   "Review": "Review",
   "Commit ⟵ a separate line of changes.": "קומיט",
-  "Start with step 1": "התחילו משלב 1"
+  "Start with step 1": "התחילו משלב 1",
+  "On Windows or a virtual desktop (VDI),": "ב-Windows או בשולחן עבודה וירטואלי (VDI)",
+  "submit an installation request": "הגישו בקשת התקנה",
+  "and get approval from information security and IT before you install anything.": "וקבלו אישור מאבטחת המידע ומה-IT לפני כל התקנה.",
+  "You can create a fork, your own copy of the repository on the server. If forks are not allowed, tell the organizer.": "אתם יכולים ליצור פורק, העותק שלכם של המאגר בשרת. אם אסור ליצור פורקים, דווחו למארגן."
 }

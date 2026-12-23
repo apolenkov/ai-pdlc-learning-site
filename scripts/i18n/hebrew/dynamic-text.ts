@@ -53,8 +53,8 @@ const PATTERNS: readonly Pattern[] = [
     },
   },
   {
-    source: /^(\d+) of (\d+) required steps passed\.$/u,
-    hebrew: ([passed = '', total = '']) => `הושלמו ${passed} מתוך ${total} שלבי חובה.`,
+    source: /^(\d+) of (\d+) steps passed$/u,
+    hebrew: ([passed = '', total = '']) => `הושלמו ${passed} מתוך ${total} שלבים`,
   },
   {
     source: /^([\s\S]+?), self-check$/u,
@@ -71,9 +71,11 @@ const PATTERNS: readonly Pattern[] = [
     },
   },
   {
-    source: /^Video: (\d+) min in passed lessons, (\d+) min left\.$/u,
-    hebrew: ([watched = '', left = '']) =>
-      `וידאו: ${watched} דקות בשלבים שהושלמו, נותרו ${left} דקות.`,
+    source: /^Maturity level: (.+)$/u,
+    hebrew: ([stage = ''], lookup) => {
+      const translated = lookup(stage);
+      return translated === undefined ? undefined : `רמת בשלות: ${translated}`;
+    },
   },
   {
     source: /^Added (\d+) progress items?(?:; (\d+) unknown items? skipped)?$/u,

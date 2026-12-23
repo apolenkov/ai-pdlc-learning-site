@@ -1,10 +1,10 @@
-import { courseStepLabel } from './references.ts';
 import type { LearnerStep } from '../../../../../scripts/learner-guide-types.ts';
+import { courseStepLabel } from './references.ts';
 
 export const merge: LearnerStep = {
   title: 'Merge the request and record the output',
   actions: [
-    'In GitLab: after current approval under the acceptance rule, accept the request into the personal target branch; first verify the target — the personal step 1 branch. If the architect participated, check design.md. Do not change the shared main branch. The shared rule — <a href="index.html#acceptance-rule">acceptance rule and merge request guide</a>.',
+    'In GitLab: after current approval under the acceptance rule, accept the request into the personal target branch; first verify the target — the personal step 1 branch. If the architect participated, check design.md. Do not change the shared main branch. The shared rule — <a href="#acceptance-rule">acceptance rule and merge request guide</a>.',
     'In GitLab: before <strong>Merge</strong> uncheck <strong>Delete source branch</strong>, save <code>course/your_login/stage-2-reset</code>, then click Merge. In Jira, record the link to the merged request and the outcome: course step 2 edits merged into the personal course step 1 branch <code>course/your_login/stage-1-error-result</code>; the reviewed course step 2 source branch is kept as the basis for course step 3.',
     'In VS Code: next, you create the step 3 branch in the same folder from the merged step 2 branch, so stay on <code>course/your_login/stage-2-reset</code>. Check that Source Control is empty; detailed diagnostics are in the “Advanced option” help.',
   ],

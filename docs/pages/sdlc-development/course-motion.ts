@@ -1,14 +1,13 @@
 // Quiet motion for the course site (Motion, vanilla API). Everything here is decoration:
 // no content is hidden unless this script is running, and with reduced motion nothing moves.
-import { animate } from 'motion/mini';
 import { inView } from 'motion';
+import { animate } from 'motion/mini';
 
 import { mountContinue } from './route-strip/continue.ts';
-import { mountPreviews } from './route-strip/preview.ts';
-import { trackReading } from './route-strip/reading-time.ts';
-import { enhanceSelfCheck } from './route-strip/selfcheck.ts';
 import { mountCrumbs } from './route-strip/crumbs.ts';
 import { mountMapMarks } from './route-strip/map-marks.ts';
+import { trackReading } from './route-strip/reading-time.ts';
+import { enhanceSelfCheck } from './route-strip/selfcheck.ts';
 import { mountStrip } from './route-strip/strip.ts';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -25,8 +24,12 @@ const reveal = (): void => {
     node.removeAttribute('data-motion');
   };
   try {
-    below.forEach((node) => node.setAttribute('data-motion', 'pre'));
-    addEventListener('beforeprint', () => below.forEach(show));
+    below.forEach((node) => {
+      node.setAttribute('data-motion', 'pre');
+    });
+    addEventListener('beforeprint', () => {
+      below.forEach(show);
+    });
     below.forEach((node) => {
       inView(
         node,
@@ -38,8 +41,12 @@ const reveal = (): void => {
             { opacity: [0, 1], transform: ['translateY(8px)', 'translateY(0px)'] },
             { duration: 0.55, ease: 'easeOut' },
           ).finished.then(
-            () => show(node),
-            () => show(node),
+            () => {
+              show(node);
+            },
+            () => {
+              show(node);
+            },
           );
         },
         { margin: '0px 0px -8% 0px' },
@@ -54,12 +61,11 @@ mountStrip(document);
 mountMapMarks(document);
 mountCrumbs(document);
 mountContinue(document);
-const stage = document.body.dataset['stage'];
+const stage = document.body.dataset.stage;
 if (stage) {
   enhanceSelfCheck(document, stage);
   trackReading(document, stage);
 }
-mountPreviews(document, !reduced);
 
 if (root.hasAttribute('data-atmos') && !root.hasAttribute('data-no-motion')) {
   if (!reduced) {

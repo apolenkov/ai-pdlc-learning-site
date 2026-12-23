@@ -36,7 +36,6 @@
   "The model writes the code": "המודל כותב את הקוד",
   "Another model reviews the code": "מודל אחר בודק את הקוד",
   "The personal code branch is created from the exact": "ענף הקוד האישי נוצר בדיוק מ-",
-  "Product metarepository": "מאגר־העל של המוצר",
   "Metarepository": "מאגר־העל",
   "The model showed the code and test diff, the results and the unverified items separately for the two repositories.": "המודל הראה את ה-diff של הקוד והבדיקות, את התוצאות ואת מה שלא נבדק, בנפרד עבור שני המאגרים.",
   "The model implements the actual cumulative contract; the analyst answers questions about what the scenarios mean. Permission to code covers the two named folders and the agreed scope.": "המודל מיישם את ההסכם המצטבר בפועל; האנליסט עונה על שאלות לגבי משמעות התרחישים. ההרשאה לקוד מכסה את שתי התיקיות הנקובות ואת ההיקף המוסכם.",

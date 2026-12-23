@@ -16,7 +16,6 @@
   "Input · step 1": "קלט · שלב 1",
   "Input: the branch from step 1 “Requirements in Git” and a Jira task": "קלט: הענף משלב 1 \"דרישות ב-Git\" ומשימה ב-Jira",
   "Select file → Commit": "בחירת קובץ ← Commit",
-  "Ready to review the latest version: the product owner (approval), the analyst and tech lead (comments); the architect joins when a trigger applies or in a dispute. The reviewing analyst is not the request author: authors do not approve their own requests. The acceptance rule is on the": "מוכנים לבדוק את הגרסה האחרונה: בעל המוצר (אישור), האנליסט והמוביל הטכני (הערות); הארכיטקט מצטרף לפי טריגרים או במחלוקת. האנליסט הבודק אינו מחבר הבקשה: מחבר הבקשה אינו מאשר אותה. כלל הקבלה מופיע כאן:",
   "Yes": "כן",
   "Even without a dispute": "גם בלי מחלוקת",
   "Next: Change with OpenSpec": "הבא: שינוי ב-OpenSpec",

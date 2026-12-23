@@ -1,17 +1,17 @@
-import type { LearnerStep, GuideId } from '../../../../../scripts/learner-guide-types.ts';
-import { escapeHtml, stepAnchor } from './common.ts';
-import { renderEvidence } from './screenshots.ts';
-import { renderMockup } from './mockups.ts';
-import {
-  renderExamples,
-  renderAdvanced,
-  renderModel,
-  renderTrouble,
-  renderPlatformActions,
-} from './examples.ts';
-import { renderLevels } from './levels.ts';
+import type { GuideId, LearnerStep } from '../../../../../scripts/learner-guide-types.ts';
 import { minutes, routeState } from '../../route-strip/model.ts';
 import { STEPS, STEPS_INTENT } from '../../route-strip/steps.ts';
+import { escapeHtml, stepAnchor } from './common.ts';
+import {
+  renderAdvanced,
+  renderExamples,
+  renderModel,
+  renderPlatformActions,
+  renderTrouble,
+} from './examples.ts';
+import { renderLevels } from './levels.ts';
+import { renderMockup } from './mockups.ts';
+import { renderEvidence } from './screenshots.ts';
 
 const renderWhy = (why: string | undefined): string => {
   if (!why) return '';
@@ -100,7 +100,7 @@ export const steps = (items: LearnerStep[], id: GuideId, archiveNote: string) =>
         : '';
       const last = index === items.length - 1;
       const stepNav = `<p class="step-nav"><a class="${last ? 'step-follow-up' : 'step-next'}" href="${escapeHtml(item.nextUse.href)}">${last ? `Next: ${escapeHtml(item.nextUse.label ?? '')}` : 'Next step →'}</a></p>`;
-      return `<li id="${stepAnchor(item, index)}"><span class="step-number" aria-hidden="true">${index + 1}</span><div class="step-copy"><h3>${item.title}</h3>${item.legacyAnchor ? `<span id="${escapeHtml(item.legacyAnchor)}"></span>` : ''}${renderWhy(item.why)}${levels}${figure}${instructions}${renderMockup(item.mockup)}${renderVariantB(item)}${separateVariants ? gitNote : ''}${evidence.lead}<p class="step-result"><strong>Result:</strong> ${item.result}</p><div class="step-tail">${trouble}${supplement}</div>${stepNav}</div></li>`;
+      return `<li id="${stepAnchor(item, index)}"><span class="step-number" aria-hidden="true">${index + 1}</span><div class="step-copy"><h3>${item.title}</h3>${item.legacyAnchor ? `<span id="${escapeHtml(item.legacyAnchor)}"></span>` : ''}${item.rule ?? ''}${renderWhy(item.why)}${levels}${figure}${instructions}${renderMockup(item.mockup)}${renderVariantB(item)}${separateVariants ? gitNote : ''}${evidence.lead}<p class="step-result"><strong>Result:</strong> ${item.result}</p><div class="step-tail">${trouble}${supplement}</div>${stepNav}</div></li>`;
     })
     .join('')}</ol>`;
 const CLOSE_ICON =

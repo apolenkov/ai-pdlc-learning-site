@@ -34,16 +34,7 @@
     }
   },
   "docs/pages/sdlc-development/course-motion.ts": {
-    "@typescript-eslint/dot-notation": {
-      "count": 1
-    },
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 4
-    },
     "max-lines-per-function": {
-      "count": 1
-    },
-    "simple-import-sort/imports": {
       "count": 1
     },
     "sonarjs/no-duplicate-string": {
@@ -196,15 +187,7 @@
       "count": 1
     }
   },
-  "docs/pages/sdlc-development/guides/content/prerequisites.ts": {
-    "simple-import-sort/imports": {
-      "count": 1
-    }
-  },
   "docs/pages/sdlc-development/guides/content/references.ts": {
-    "simple-import-sort/imports": {
-      "count": 1
-    },
     "sonarjs/no-duplicate-string": {
       "count": 7
     }
@@ -273,21 +256,6 @@
       "count": 1
     }
   },
-  "docs/pages/sdlc-development/guides/content/stage-2-merge.ts": {
-    "simple-import-sort/imports": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/content/stage-2-review.ts": {
-    "simple-import-sort/imports": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/content/stage-2.ts": {
-    "simple-import-sort/imports": {
-      "count": 1
-    }
-  },
   "docs/pages/sdlc-development/guides/content/stage-3-change-step-folder.ts": {
     "simple-import-sort/imports": {
       "count": 1
@@ -323,22 +291,7 @@
       "count": 1
     }
   },
-  "docs/pages/sdlc-development/guides/content/stage-3-star-review-step-handoff-advanced.ts": {
-    "@typescript-eslint/no-inferrable-types": {
-      "count": 1
-    }
-  },
   "docs/pages/sdlc-development/guides/content/stage-3-star-review.ts": {
-    "simple-import-sort/imports": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/content/stage-3-star.ts": {
-    "simple-import-sort/imports": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/content/stage-3.ts": {
     "simple-import-sort/imports": {
       "count": 1
     }
@@ -381,11 +334,6 @@
       "count": 1
     }
   },
-  "docs/pages/sdlc-development/guides/content/stage-i-overview.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 5
-    }
-  },
   "docs/pages/sdlc-development/guides/content/stage-i1.ts": {
     "@typescript-eslint/dot-notation": {
       "count": 1
@@ -418,30 +366,12 @@
       "count": 1
     }
   },
-  "docs/pages/sdlc-development/guides/content/stage-observation.ts": {
-    "simple-import-sort/imports": {
-      "count": 1
-    }
-  },
   "docs/pages/sdlc-development/guides/content/stage-release.ts": {
     "simple-import-sort/imports": {
       "count": 1
     }
   },
   "docs/pages/sdlc-development/guides/content/stage-sdd-steps-factory.ts": {
-    "simple-import-sort/imports": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/content/stage-sdd-steps-maturity-route.ts": {
-    "simple-import-sort/imports": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/content/stage-sdd.ts": {
-    "@typescript-eslint/dot-notation": {
-      "count": 1
-    },
     "simple-import-sort/imports": {
       "count": 1
     }
@@ -529,9 +459,6 @@
     }
   },
   "docs/pages/sdlc-development/guides/renderer/glossaries/beginner.ts": {
-    "simple-import-sort/imports": {
-      "count": 1
-    },
     "sonarjs/no-duplicate-string": {
       "count": 6
     }
@@ -669,9 +596,6 @@
     "max-lines-per-function": {
       "count": 2
     },
-    "simple-import-sort/imports": {
-      "count": 1
-    },
     "sonarjs/cognitive-complexity": {
       "count": 2
     }
@@ -699,12 +623,6 @@
     }
   },
   "docs/pages/sdlc-development/route-strip/crumbs.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 3
-    },
-    "@typescript-eslint/dot-notation": {
-      "count": 2
-    },
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 3
     },
@@ -741,17 +659,6 @@
     },
     "no-nested-ternary": {
       "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/route-strip/preview.ts": {
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 2
-    },
-    "functional/no-let": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 2
     }
   },
   "docs/pages/sdlc-development/route-strip/progress-legacy.ts": {
@@ -1361,7 +1268,7 @@
   },
   "scripts/guides/intent/intent-course-contract.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
-      "count": 3
+      "count": 2
     },
     "@typescript-eslint/prefer-regexp-exec": {
       "count": 1
@@ -1583,9 +1490,6 @@
     "@typescript-eslint/prefer-includes": {
       "count": 2
     },
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 1
-    },
     "simple-import-sort/imports": {
       "count": 1
     }
@@ -1624,7 +1528,7 @@
       "count": 3
     },
     "@typescript-eslint/prefer-regexp-exec": {
-      "count": 9
+      "count": 8
     },
     "max-depth": {
       "count": 1
@@ -1748,10 +1652,7 @@
       "count": 4
     },
     "@typescript-eslint/no-non-null-assertion": {
-      "count": 6
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 2
+      "count": 5
     },
     "simple-import-sort/imports": {
       "count": 1
@@ -2599,11 +2500,6 @@
       "count": 1
     }
   },
-  "scripts/learner-guide-types.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 8
-    }
-  },
   "scripts/lessons/lesson-architecture-contract.ts": {
     "@typescript-eslint/no-magic-numbers": {
       "count": 5
@@ -2883,11 +2779,6 @@
   },
   "scripts/lib/markdown-links.ts": {
     "max-params": {
-      "count": 1
-    }
-  },
-  "scripts/maturity-content/types.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
       "count": 1
     }
   },
@@ -3366,9 +3257,6 @@
     "@typescript-eslint/no-non-null-assertion": {
       "count": 2
     },
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 1
-    },
     "simple-import-sort/imports": {
       "count": 1
     }
@@ -3390,26 +3278,20 @@
     }
   },
   "scripts/site/navigation/course-map.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 2
-    },
     "@typescript-eslint/no-non-null-assertion": {
-      "count": 8
+      "count": 3
     },
     "@typescript-eslint/restrict-template-expressions": {
-      "count": 2
-    },
-    "@typescript-eslint/use-unknown-in-catch-callback-variable": {
       "count": 1
     },
     "max-depth": {
-      "count": 4
+      "count": 1
     },
     "max-lines-per-function": {
-      "count": 3
+      "count": 1
     },
     "sonarjs/cognitive-complexity": {
-      "count": 3
+      "count": 2
     }
   },
   "scripts/site/navigation/course-names-contract-fixtures.ts": {
@@ -3425,7 +3307,7 @@
   },
   "scripts/site/navigation/course-names-contract-video.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
-      "count": 5
+      "count": 4
     },
     "max-depth": {
       "count": 1
@@ -3442,7 +3324,7 @@
       "count": 5
     },
     "no-continue": {
-      "count": 3
+      "count": 2
     },
     "sonarjs/cognitive-complexity": {
       "count": 3
@@ -3571,15 +3453,7 @@
       "count": 1
     }
   },
-  "scripts/site/pages/course-home-levels.test.ts": {
-    "simple-import-sort/imports": {
-      "count": 1
-    }
-  },
   "scripts/site/pages/course-maturity-routes.test.ts": {
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 5
-    },
     "max-depth": {
       "count": 2
     },
@@ -3725,11 +3599,6 @@
     },
     "@typescript-eslint/restrict-template-expressions": {
       "count": 2
-    }
-  },
-  "scripts/site/pages/stage-maturity-pages.ts": {
-    "simple-import-sort/imports": {
-      "count": 1
     }
   },
   "scripts/video/captions/caption-delivery.test.ts": {
@@ -4028,17 +3897,11 @@
     },
     "functional/no-this-expressions": {
       "count": 1
-    },
-    "simple-import-sort/imports": {
-      "count": 1
     }
   },
   "scripts/video/course-film/check-film-links.ts": {
     "@typescript-eslint/no-magic-numbers": {
-      "count": 7
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
+      "count": 6
     },
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 1
@@ -4047,22 +3910,16 @@
       "count": 2
     },
     "max-lines-per-function": {
-      "count": 3
+      "count": 1
     },
     "max-params": {
-      "count": 2
+      "count": 1
     },
     "no-nested-ternary": {
       "count": 2
     },
-    "simple-import-sort/imports": {
-      "count": 1
-    },
     "sonarjs/cognitive-complexity": {
-      "count": 4
-    },
-    "sonarjs/no-duplicate-string": {
-      "count": 2
+      "count": 3
     }
   },
   "scripts/video/course-film/check-pages-videos.ts": {
@@ -4078,19 +3935,7 @@
     "@typescript-eslint/prefer-nullish-coalescing": {
       "count": 1
     },
-    "@typescript-eslint/prefer-optional-chain": {
-      "count": 2
-    },
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 4
-    },
     "max-lines-per-function": {
-      "count": 1
-    },
-    "no-continue": {
-      "count": 1
-    },
-    "simple-import-sort/imports": {
       "count": 1
     },
     "sonarjs/cognitive-complexity": {
@@ -4103,9 +3948,6 @@
     }
   },
   "scripts/video/course-film/course-film-catalog.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 2
-    },
     "@typescript-eslint/explicit-module-boundary-types": {
       "count": 1
     },
@@ -4117,9 +3959,6 @@
     },
     "max-lines-per-function": {
       "count": 1
-    },
-    "simple-import-sort/imports": {
-      "count": 1
     }
   },
   "scripts/video/course-film/course-film-chapters.ts": {
@@ -4130,29 +3969,17 @@
   "scripts/video/course-film/course-film-hls.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 1
-    },
-    "simple-import-sort/imports": {
-      "count": 1
     }
   },
   "scripts/video/course-film/course-film-hls.ts": {
     "@typescript-eslint/no-magic-numbers": {
-      "count": 7
+      "count": 4
     },
     "@typescript-eslint/restrict-template-expressions": {
       "count": 2
     },
-    "max-lines-per-function": {
-      "count": 1
-    },
     "max-params": {
       "count": 2
-    },
-    "simple-import-sort/imports": {
-      "count": 1
-    },
-    "sonarjs/no-duplicate-string": {
-      "count": 1
     }
   },
   "scripts/video/course-film/course-film-pages-test-support.ts": {
@@ -4175,9 +4002,6 @@
     },
     "max-params": {
       "count": 2
-    },
-    "simple-import-sort/imports": {
-      "count": 1
     },
     "sonarjs/cognitive-complexity": {
       "count": 1
@@ -4219,7 +4043,7 @@
   },
   "scripts/video/course-film/pages-videos.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
-      "count": 9
+      "count": 4
     },
     "@typescript-eslint/restrict-template-expressions": {
       "count": 1
@@ -4493,9 +4317,6 @@
     "no-nested-ternary": {
       "count": 2
     },
-    "simple-import-sort/imports": {
-      "count": 1
-    },
     "sonarjs/cognitive-complexity": {
       "count": 1
     }
@@ -4521,9 +4342,6 @@
     }
   },
   "scripts/video/player/guide-video-slots.test.ts": {
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 1
-    },
     "simple-import-sort/imports": {
       "count": 1
     }
@@ -4592,7 +4410,7 @@
       "count": 1
     },
     "@typescript-eslint/use-unknown-in-catch-callback-variable": {
-      "count": 4
+      "count": 3
     },
     "max-depth": {
       "count": 1
@@ -4603,13 +4421,7 @@
     "max-params": {
       "count": 4
     },
-    "no-continue": {
-      "count": 1
-    },
     "no-nested-ternary": {
-      "count": 1
-    },
-    "simple-import-sort/imports": {
       "count": 1
     },
     "sonarjs/cognitive-complexity": {

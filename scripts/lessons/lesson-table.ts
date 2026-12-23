@@ -168,14 +168,14 @@ export const LESSONS: readonly LessonCase[] = [
       he: ['שאלת הדוגמה:', 'שאלת המשימה:'],
     },
     strip: {
-      nextHref: 'index.html#course-map',
+      nextHref: '../index.html#sdlc',
       prevHref: RELEASE_LINK,
       dotHref: OBSERVATION_LINK,
       label: /Проверка и выпуск\s+· Наблюдение за результатом/u,
     },
     footer: {
-      nextHref: 'index.html#course-map',
-      nextText: /^Карта курса →$/u,
+      nextHref: '../index.html#sdlc',
+      nextText: /^Карта этапов →$/u,
       prevHref: RELEASE_LINK,
     },
   },

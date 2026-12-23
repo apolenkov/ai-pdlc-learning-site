@@ -7,7 +7,6 @@
   "Reference": "Справка",
   "One path from intent to a working product": "Один маршрут от намерения до работающего результата",
   "For analysts, product owners, tech leads and architects: how to keep requirements in Git and OpenSpec and review changes.": "Курс для аналитиков, владельцев продукта, техлидов и архитекторов: как вести требования в Git и OpenSpec и проверять изменения.",
-  "Start with the “Markdown, Git and GitLab from scratch” preparation if these tools are new to you, or go straight to the “Intent and plan” course.": "Начните с подготовки «Markdown, Git и GitLab с нуля», если эти инструменты новые, или сразу с курса «Намерение и план».",
   "The outcome is agreed requirements you can hand over to a developer.": "В результате вы получите согласованные требования, которые можно передать разработчику.",
   "PDLC (product development life cycle): 7 stages": "PDLC (жизненный цикл разработки продукта): 7 этапов",
   "From intent to product monitoring.": "От намерения до наблюдения за продуктом.",
@@ -62,11 +61,9 @@
   "View resources": "Открыть ресурсы",
   "Instructions": "Инструкции",
   "Windows, Linux, and macOS": "Windows, Linux и macOS",
-  "Preparation before the courses": "Подготовка перед курсами",
-  "Why change the process": "Зачем меняем процесс",
-  "SDD and OpenSpec": "SDD и OpenSpec",
-  "Product metarepository": "Мета-репозиторий продукта",
   "What to read": "Что почитать",
   "Anthropic articles by course step, and three to start with for your role.": "Статьи Anthropic к шагам курса и три статьи для начала под вашу роль.",
-  "Learning →": "Обучение →"
+  "Learning →": "Обучение →",
+  "Already know Markdown, Git and GitLab? Start right with the “Intent and plan” stage.": "Уже знаете Markdown, Git и GitLab? Начните сразу с этапа «Намерение и план».",
+  "Preparation: 4 lessons →": "Подготовка: 4 урока →"
 }

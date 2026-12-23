@@ -1,29 +1,19 @@
 @layer lessons.route-hub-layout {
-  /* Course home pages (guides/index.html and guides/intent.html). */
+  /* The pages of the preparation, of the intent and of the analysis. */
   .route-page > .shell {
     width: min(1376px, calc(100% - (2 * var(--course-page-gutter))));
     margin-inline: auto;
-    padding-block: 0 96px;
+    padding-block: 0 var(--course-space-16);
   }
 
   .head {
-    display: grid;
-    gap: 16px;
-    padding-block: 24px 48px;
+    display: block;
+    padding-block: var(--course-space-6);
   }
 
   .head__body {
-    display: grid;
-    justify-items: start;
     min-width: 0;
-  }
-
-  .head__kind {
-    margin: 0 0 4px;
-    color: var(--course-ink-muted);
-    font-size: var(--course-text-small);
-    font-weight: 600;
-    line-height: 1.4286;
+    overflow-wrap: normal;
   }
 
   .head h1 {
@@ -47,39 +37,26 @@
 
   .head__actions {
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 12px 24px;
-    margin-block-start: 24px;
+    margin-block-start: var(--course-space-6);
   }
 
   .head__actions .btn {
     margin: 0;
   }
 
-  .head__lead {
-    max-width: var(--course-measure);
-    margin-block-start: 24px;
-    color: var(--course-ink-muted);
+  .head__first {
+    margin: var(--course-space-2) 0 0;
     font-size: var(--course-text-body);
     line-height: 1.625;
   }
 
-  .head__lead + .head__lead {
-    margin-block-start: 8px;
-  }
-
-  .head__skip {
-    margin-block-start: 8px;
-    color: var(--course-ink-muted);
-    font-size: var(--course-text-small);
-    line-height: 1.4286;
-  }
-
-  .head__skip a {
-    color: var(--course-green);
+  .head__first a,
+  .course-next__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     font-weight: 600;
-    text-underline-offset: 0.2em;
+    overflow-wrap: normal;
   }
 
   .btn__arrow {
@@ -97,129 +74,8 @@
     transform: scaleX(-1);
   }
 
-  .facts {
-    display: grid;
-    gap: 8px;
-    margin: 0;
-    font-size: var(--course-text-small);
-    line-height: 1.4286;
-  }
-
-  .facts div {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px 12px;
-    min-width: 0;
-  }
-
-  .facts dt {
-    flex: 0 0 104px;
-    min-width: min-content;
-    color: var(--course-ink-muted);
-  }
-
-  .facts dd {
-    flex: 1 1 180px;
-    min-width: min-content;
-    margin: 0;
-    font-weight: 600;
-  }
-
   :lang(he) .head h1 {
     letter-spacing: 0;
-  }
-
-  .route-page .course-surface,
-  .route-page .learning-path,
-  .route-page .route-outcome {
-    margin: 0;
-    padding-block: 48px;
-    border: 0;
-    border-block-start: 1px solid var(--course-line);
-    border-radius: 0;
-    background: transparent;
-  }
-
-  .route-page :is(.course-surface, .learning-path, .route-outcome) h2 {
-    margin: 0 0 12px;
-    font-size: var(--course-text-h3);
-    font-weight: 700;
-    line-height: 1.2727;
-    letter-spacing: -0.01em;
-  }
-
-  .route-page :is(.course-surface, .learning-path, .route-outcome) p {
-    max-width: var(--course-measure);
-    color: var(--course-ink-muted);
-    font-size: var(--course-text-body);
-    line-height: 1.625;
-  }
-
-  .route-page .course-surface h3 {
-    margin: 24px 0 8px;
-    font-size: var(--course-text-lead);
-    font-weight: 600;
-    line-height: 1.5556;
-  }
-
-  .route-page .course-surface ul {
-    display: grid;
-    gap: 8px;
-    max-width: var(--course-measure);
-    padding-inline-start: 20px;
-  }
-
-  .route-page .course-surface li {
-    font-size: var(--course-text-body);
-    line-height: 1.625;
-  }
-
-  .route-page .course-surface dd {
-    max-width: var(--course-measure);
-    margin: 4px 0 0;
-  }
-
-  .route-page .learning-path > ol {
-    display: grid;
-    gap: 12px 24px;
-    margin: 12px 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .route-page .learning-path > ol > li {
-    min-width: 0;
-  }
-
-  .route-page .learning-path > ol > li::after {
-    content: none;
-  }
-
-  .route-page .learning-path > ol a {
-    display: grid;
-    gap: 4px;
-    height: 100%;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    color: var(--course-green);
-    font-size: var(--course-text-body);
-    line-height: 1.625;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
-  }
-
-  .route-page .learning-path > ol a:hover {
-    color: var(--course-green-deep);
-    text-decoration-thickness: 2px;
-  }
-
-  .route-page .learning-path__note {
-    color: var(--course-ink-muted);
-    font-size: var(--course-text-small);
-    line-height: 1.4286;
   }
 
   .route-page .map-fold {
@@ -230,6 +86,7 @@
 
   .route-page .map-fold > summary {
     display: flex;
+    width: fit-content;
     min-height: 44px;
     align-items: center;
     gap: 8px;
@@ -260,92 +117,19 @@
     transform: rotate(45deg);
   }
 
-  .route-page .map-fold .warning {
+  /* Under the lessons of the preparation: the extra lesson and the way to the first stage. */
+  .course-next {
+    padding-block: var(--course-space-6);
+    border-block-start: 1px solid var(--course-line);
+  }
+
+  .course-next p {
     max-width: var(--course-measure);
-    margin-block: 16px;
-    padding: 12px 16px;
-    border: 0;
-    border-inline-start: 3px solid var(--course-risk);
-    border-radius: 0;
-    background: var(--course-risk-surface);
-  }
-
-  .route-page .route-block-title {
-    margin: 24px 0 8px;
-    padding: 0;
-    color: var(--course-ink-muted);
-    font-size: var(--course-text-note);
-    font-weight: 600;
-    line-height: 1.5385;
-    letter-spacing: 0.02em;
-    text-transform: none;
-  }
-
-  .route-page .route-block-title span {
     margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    color: inherit;
   }
 
-  .route-page .route-kind {
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    color: var(--course-ink-muted);
-    font-size: var(--course-text-note);
-    font-weight: 600;
-    line-height: 1.5385;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
-  .route-page .route-outcome ol {
-    display: grid;
-    gap: 8px 24px;
-    margin: 12px 0 0;
-    padding-inline-start: 20px;
-    list-style: decimal;
-  }
-
-  .route-page .route-outcome li {
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    color: var(--course-ink-muted);
-    font-size: var(--course-text-body);
-    line-height: 1.625;
-  }
-
-  .route-page .route-outcome li::before {
-    content: none;
-  }
-
-  .route-page .route-outcome strong {
-    display: block;
-    color: var(--course-ink-strong);
-    font-weight: 600;
-  }
-
-  .route-page .route-outcome {
-    display: block;
-  }
-
-  .route-page .route-outcome > * {
-    min-width: 0;
-  }
-
-  .route-page .route-outcome li {
-    margin-block-start: 8px;
-  }
-
-  .route-page .route-outcome li span {
-    display: block;
+  .course-next p + p {
+    margin-block-start: var(--course-space-2);
   }
 
   @media (width >= 480px) {
@@ -355,80 +139,11 @@
     }
   }
 
-  @media (width >= 760px) {
-    .head {
-      padding-block: 32px 48px;
-    }
-
-    .facts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 48px;
-    }
-
-    .facts div {
-      display: block;
-    }
-
-    .route-page .learning-path > ol {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
   @media (width >= 1024px) {
     .head h1 {
       font-size: var(--course-text-h1);
       line-height: 1.15;
       letter-spacing: -0.025em;
     }
-
-    .route-page .course-surface,
-    .route-page .learning-path,
-    .route-page .route-outcome {
-      padding-block: 64px;
-    }
-  }
-
-  @media (width >= 1280px) {
-    .head {
-      grid-template-columns: 232px minmax(0, 1fr);
-      gap: 0 48px;
-      padding-block: 48px;
-    }
-
-    .head__body {
-      grid-column: 2;
-      grid-row: 1;
-    }
-
-    .facts {
-      grid-column: 1;
-      grid-row: 1;
-      display: grid;
-      gap: 16px;
-      align-content: start;
-      margin-block-start: 40px;
-    }
-
-    .facts div {
-      display: block;
-    }
-  }
-
-  @media (width < 480px) {
-    .head__kind {
-      margin-block-end: 12px;
-    }
-
-    .facts div {
-      row-gap: 4px;
-    }
-  }
-}
-
-@layer overrides {
-  html body.route-page .facts dt,
-  html body.route-page .facts dd {
-    overflow-wrap: normal;
   }
 }

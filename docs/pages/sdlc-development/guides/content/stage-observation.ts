@@ -1,5 +1,5 @@
-import courseNames from '../../course-names.json' with { type: 'json' };
 import type { LearnerGuide } from '../../../../../scripts/learner-guide-types.ts';
+import courseNames from '../../course-names.json' with { type: 'json' };
 import { observationFigureHtml } from './stage-observation-figure.ts';
 
 const observationExample = `# Observation: limit-credit-amount
@@ -123,7 +123,7 @@ export const stage: LearnerGuide = {
         'If the data do not confirm the target, do not bend the record to fit the decision: check the other explanation and leave the decision to a person.',
       advanced: null,
       figure: { html: observationFigureHtml },
-      nextUse: { href: 'index.html#course-map', label: 'Course map' },
+      nextUse: { href: '../index.html#sdlc', label: 'Stage map' },
     },
   ],
 };

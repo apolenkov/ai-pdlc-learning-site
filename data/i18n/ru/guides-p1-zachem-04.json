@@ -32,7 +32,6 @@
   "Preparation · Why change the process and how analysis works": "Подготовка · Зачем меняем процесс и как устроен анализ",
   "Observable result": "Наблюдаемый результат",
   "Moving between guides": "Переход между инструкциями",
-  "← Back to the learning path": "← К учебному маршруту",
   "Markdown, Git, and GitLab collaboration from scratch →": "Markdown, Git и совместная работа в GitLab с нуля →",
   "Links to tasks, code, and tests are maintained manually. An approval workflow does not check whether they are complete.": "Ссылки на задачи, код и тесты ведут вручную. Цепочка согласования их полноту не проверяет.",
   "Confluence is convenient in a browser. If the current process already provides the needed links and checks, changing formats alone will not improve it.": "Confluence удобен для работы в браузере. Если процесс уже даёт нужные связи и проверки, смена формата сама по себе ничего не улучшит.",
@@ -44,5 +43,6 @@
   "Tool capabilities:": "Возможности инструментов:",
   "AI agent support": "Работа ИИ-агентов",
   "Changes and history": "Изменения и история",
-  "Trade-offs": "Цена выбора"
+  "Trade-offs": "Цена выбора",
+  "← To the preparation": "← К подготовке"
 }

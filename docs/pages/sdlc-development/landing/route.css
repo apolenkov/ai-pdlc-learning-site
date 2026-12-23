@@ -28,34 +28,17 @@
 
   /* The shared preparation stands before the first stage. */
   .stages__prep {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 24px;
     margin-block-start: 16px;
-  }
-
-  .stages__prep h3 {
-    font-size: var(--course-text-body);
-    font-weight: 600;
-    line-height: 1.625;
-  }
-
-  .stages__prep ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 24px;
-    list-style: none;
   }
 
   .stages__prep a {
     display: inline-flex;
-    min-height: 32px;
+    min-height: 44px;
     align-items: center;
     color: var(--course-poster-paper);
-    font-size: var(--course-text-small);
+    font-size: var(--course-text-body);
     font-weight: 600;
-    line-height: 1.4286;
+    line-height: 1.625;
     text-decoration: underline;
     text-underline-offset: 0.22em;
   }

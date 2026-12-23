@@ -2,39 +2,37 @@ import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 
+import { findTranslation } from '../../i18n/core.ts';
+import { loadCatalog } from '../../i18n/edition/catalogs.ts';
+import { hebrewDictionary } from '../../i18n/hebrew/catalogs.ts';
+import {
+  CAPTION_LANGUAGES,
+  type CaptionLanguage,
+  readCaptionPins,
+} from '../captions/caption-delivery.ts';
+import { defaultCourseVoice } from '../pilot/pilot-video-manifest.ts';
+import { isOnPages } from '../player/films-off-pages.ts';
 import {
   ALL_GUIDE_VIDEOS,
   GUIDE_VIDEO_DIR,
   GUIDE_VIDEOS,
   localizedTrackPaths,
-  mapKey,
   readVideoManifest,
   verifyVideoAsset,
 } from '../player/guide-video.ts';
-import {
-  CAPTION_LANGUAGES,
-  readCaptionPins,
-  type CaptionLanguage,
-} from '../captions/caption-delivery.ts';
-import { isOnPages } from '../player/films-off-pages.ts';
 import { LANDING_VIDEO, readLandingVideoManifest } from '../player/landing-video.ts';
-import { defaultCourseVoice } from '../pilot/pilot-video-manifest.ts';
-import {
-  filmAsset,
-  filmChaptersId,
-  filmPreview,
-  filmVideo,
-  readCourseFilms,
-  type CourseFilm,
-} from './course-film-catalog.ts';
 import {
   checkCourseFilmPages,
   checkGuideFilmConfig,
   checkSiteSize,
 } from './check-course-film-pages.ts';
-import { findTranslation } from '../../i18n/core.ts';
-import { loadCatalog } from '../../i18n/edition/catalogs.ts';
-import { hebrewDictionary } from '../../i18n/hebrew/catalogs.ts';
+import {
+  type CourseFilm,
+  filmAsset,
+  filmChaptersId,
+  filmVideo,
+  readCourseFilms,
+} from './course-film-catalog.ts';
 
 const sourceRoot = process.cwd();
 const outputRoot = resolve(process.argv[2] || 'public');
@@ -68,43 +66,16 @@ const checkDeliveryTracks = async (digest: string, mediaDir: string) => {
     await sharedBytes(pins[lang], resolve(mediaDir, pins[lang].file));
   return pins;
 };
-const guideMaps = new Set<string>();
 const playerConfig = (html: string, file: string): Map<string, string> => {
   const escaped = escape(file);
-  const match = html.match(
-    new RegExp(
-      `<script[^>]*id="guide-video-chapters(?:-[^" ]+)?"[^>]*data-file="${escaped}"[^>]*>`,
-      'u',
-    ),
-  );
+  const match = new RegExp(
+    `<script[^>]*id="guide-video-chapters(?:-[^" ]+)?"[^>]*data-file="${escaped}"[^>]*>`,
+    'u',
+  ).exec(html);
   assert.ok(match, `No player config found for ${file}`);
   return new Map(
     [...match[0].matchAll(/data-([a-z-]+)="([^"]*)"/gu)].map(([, key, value]) => [key!, value!]),
   );
-};
-const checkGuideMapLinks = async (
-  spec: (typeof GUIDE_VIDEOS)[number],
-  locale: 'en' | 'ru' | 'he',
-  video: { file: string },
-) => {
-  let hasMapLink = false;
-  for (const mapName of ['guides/index.html', 'guides/intent.html']) {
-    const mapPage = resolve(outputRoot, locale, mapName);
-    const mapHtml = await readFile(mapPage, 'utf8');
-    const row = mapHtml.match(
-      new RegExp(`<li data-film="${escape(mapKey(spec))}" data-src="([^"]+)"`, 'u'),
-    );
-    if (!row?.[1]) continue;
-    guideMaps.add(`${locale}/${mapName}`);
-    hasMapLink = true;
-    assert.equal(
-      resolve(dirname(mapPage), row[1]),
-      resolve(mediaRoot, 'guides/assets/video', video.file),
-      `${mapPage} points the map preview at the wrong shared media file`,
-    );
-  }
-  if (spec.page !== 'guides/index.html' && spec.page !== 'guides/intent.html')
-    assert.ok(hasMapLink, `No localized course map link for ${video.file}`);
 };
 const hebrewTrackPaths = (spec: (typeof GUIDE_VIDEOS)[number]) => ({
   vtt: spec.vtt.replace(/\.vtt$/u, '.he.vtt'),
@@ -178,9 +149,6 @@ const checkGuide = async (
     html.includes('../../media/guides/assets/video/guide-video.js'),
     `${page} does not load the shared player`,
   );
-  await checkGuideMapLinks(spec, locale, {
-    file: filmPreview(film, defaultCourseVoice(locale)),
-  });
 };
 
 for (const spec of GUIDE_VIDEOS) {
@@ -189,17 +157,14 @@ for (const spec of GUIDE_VIDEOS) {
   for (const locale of ['en', 'ru', 'he'] as const) await checkGuide(spec, locale, film);
   process.stdout.write(`Shared guide media and EN/RU/HE player tracks verified: ${spec.page}\n`);
 }
-for (const lang of CAPTION_LANGUAGES) {
-  assert.ok(guideMaps.has(`${lang}/guides/index.html`), `${lang} overview has no video links`);
-  assert.ok(guideMaps.has(`${lang}/guides/intent.html`), `${lang} intent map has no video links`);
-}
 
 const landingManifest = await readLandingVideoManifest(sourceRoot);
 const landingSourceDir = dirname(resolve(sourceRoot, LANDING_VIDEO.manifest));
 const landingTargetDir = resolve(mediaRoot, LANDING_VIDEO.outputDir.replace(/^media\//u, ''));
 const checkLandingChapters = (figure: string, locale: CaptionLanguage, src: string): void => {
-  const chapter = figure.match(/<track kind="chapters"[^>]*>/u)?.[0];
-  assert.ok(chapter && chapter.includes(`src="${src}"`), `Missing ${locale} landing chapters`);
+  const chapter = /<track kind="chapters"[^>]*>/u.exec(figure)?.[0];
+  assert.ok(chapter, `Missing ${locale} landing chapters`);
+  assert.ok(chapter.includes(`src="${src}"`), `Missing ${locale} landing chapters`);
   if (locale === 'he') assert.ok(chapter.includes('srclang="he" label="פרקים"'));
 };
 
@@ -228,8 +193,9 @@ const checkLandingEdition = (figure: string, atRoot: boolean, locale: CaptionLan
   assert.equal(tags.length, 3);
   for (const lang of CAPTION_LANGUAGES) {
     const tag = tags.find((entry) => entry.includes(`srclang="${lang}"`));
+    assert.ok(tag, `Landing ${locale}: missing ${lang}`);
     assert.ok(
-      tag && tag.includes(`src="${base + filmAsset(film, captions[lang])}"`),
+      tag.includes(`src="${base + filmAsset(film, captions[lang])}"`),
       `Landing ${locale}: missing ${lang}`,
     );
     assert.equal(tag.endsWith(' default>'), lang === locale);
@@ -259,7 +225,7 @@ const checkLanding = async (locale: CaptionLanguage, atRoot = false) => {
   const page = resolve(outputRoot, atRoot ? '' : locale, LANDING_VIDEO.page);
   const html = await readFile(page, 'utf8');
   const pins = await checkDeliveryTracks(video.sha256, landingTargetDir);
-  const figure = html.match(/<figure class="hero-media">[\s\S]*?<\/figure>/u)?.[0];
+  const figure = /<figure class="hero-media">[\s\S]*?<\/figure>/u.exec(html)?.[0];
   assert.ok(figure, `${page} has no localized landing player`);
   const base = atRoot ? './media/landing-route/' : '../media/landing-route/';
   checkLandingEdition(figure, atRoot, locale);

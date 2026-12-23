@@ -65,8 +65,7 @@ html[lang='he'] :is(.deck-topbar .counter, .slide-number) {
 html[lang='he']
   :is(
     .rollout-card:not(:last-child),
-    .git-process-map li:not(:nth-child(4)):not(:last-child),
-    .learning-path > ol > li:not(:last-child)
+    .git-process-map li:not(:nth-child(4)):not(:last-child)
   )::after {
   content: '←';
 }
@@ -84,9 +83,5 @@ html[lang='he'] .git-process-map li::after {
     right: calc(100% + 1px);
     left: auto;
   }
-}
-html[lang='he'] .learning-path > ol > li::after {
-  right: auto;
-  left: -18px;
 }
 }

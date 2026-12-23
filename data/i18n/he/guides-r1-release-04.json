@@ -10,5 +10,6 @@
   "Release record in release.md": "רשומת שחרור ב‑release.md",
   "A release record in release.md: version and full SHA, environment, checks before and after release, return condition, and decision": "רשומת שחרור ב‑release.md: גרסה ו‑SHA מלא, סביבה, בדיקות לפני ואחרי השחרור, תנאי החזרה והחלטה",
   "Write into": "רשמו בקובץ",
-  "Start": "להתחיל"
+  "Start": "להתחיל",
+  "← To the stage map": "→ למפת השלבים"
 }

@@ -67,5 +67,6 @@
   "Moving between guides": "Переход между инструкциями",
   "← Back to the learning path": "← К учебному маршруту",
   "Next guide →": "Следующий гайд →",
-  "Preparation for analysis": "Подготовка к анализу"
+  "The analyst records the handoff in a comment on the approved MR. The comment states who accepted the work, the link to the MR, the full SHA, the path to intent.md, and the selected change-N. Every analysis change refers to this plan item and to the accepted revision. You don't need copies of the document, because the history is kept in Git. The analysis practice course is a standalone example. Finishing it doesn't mean the handed-off change-N is done. The effect is checked at the “Observation” stage, and the course doesn't guarantee it.": "Аналитик оформляет передачу в комментарии к одобренному MR. Там он указывает, кто принял работу, ссылку на MR, полный SHA, путь к intent.md и выбранный change-N. Каждое изменение анализа ссылается на этот пункт плана и принятую ревизию. Копии документа не нужны: история хранится в Git. Учебный курс анализа — самостоятельный пример. Его прохождение не означает выполнение переданного change-N. Эффект проверит этап «Наблюдение», курс его не гарантирует.",
+  "Step 1 “Requirements in Git”": "Шаг 1 «Требования в Git»"
 }

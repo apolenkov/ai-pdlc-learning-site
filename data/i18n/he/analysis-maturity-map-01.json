@@ -1,7 +1,17 @@
 {
-  "Maturity: Requirements analysis · AI PDLC Learning": "בשלות: ניתוח דרישות · AI PDLC Learning",
-  "Maturity levels: Requirements analysis": "רמות בשלות: ניתוח דרישות",
   "Three team maturity levels for the Requirements analysis stage of the PDLC, including how AI can help at each level.": "שלוש רמות בשלות לצוות בשלב ניתוח הדרישות של PDLC, והסיוע שבינה מלאכותית מציעה בכל רמה.",
   "Stage 02 · PDLC": "שלב 02 · PDLC",
-  "Skip to content": "דילוג לתוכן"
+  "Skip to content": "דילוג לתוכן",
+  "Maturity level: Requirements analysis · AI PDLC Learning": "רמת בשלות: ניתוח דרישות · AI PDLC Learning",
+  "Maturity level: Requirements analysis": "רמת בשלות: ניתוח דרישות",
+  "A team is at a level when it meets all its criteria and those of the earlier levels. Start with the nearest level that is not met in full.": "הצוות נמצא ברמה כשהוא עומד בכל הקריטריונים שלה ושל הרמות הקודמות. התחילו מהרמה הקרובה ביותר שעדיין לא מתקיימת במלואה.",
+  "Level 1 · Requirements handoff": "רמה 1 · העברת הדרישות לפיתוח",
+  "Level 2 · Cross review": "רמה 2 · סקירה צולבת",
+  "Level 3 · Single source and SDD": "רמה 3 · מקור אחד ו-SDD",
+  "A consistent template and a clear outcome for development.": "תבנית אחידה ותוצאה ברורה לפיתוח.",
+  "A model finds gaps and drafts questions.": "המודל מאתר פערים ומכין שאלות.",
+  "Another specialist reviews the requirements, and decisions are recorded.": "איש מקצוע נוסף סוקר את הדרישות, וההחלטות מתועדות.",
+  "A model checks the requirements before people do.": "המודל בודק את הדרישות לפני אנשים.",
+  "Specifications in Git with an owner and versions.": "מפרטים ב-Git עם בעלים וגרסאות.",
+  "A model proposes changes, and a person approves them.": "המודל מציע שינויים, והאדם מאשר אותם."
 }

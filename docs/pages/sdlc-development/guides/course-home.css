@@ -1,5 +1,5 @@
 @layer course-home {
-  /* Course home only (guides/index.html and guides/intent.html). */
+  /* The pages of the preparation, of the intent and of the analysis only. */
   .route-page {
     color: var(--course-ink-strong);
     font-family: var(--course-font-body);

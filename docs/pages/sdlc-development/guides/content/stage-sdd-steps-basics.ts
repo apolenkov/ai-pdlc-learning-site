@@ -34,7 +34,7 @@ export const steps: LearnerStep[] = [
       'Using the table, name the author, the reader and when each file is used.',
       `Read the lifecycle: a change is created, and its form is checked by <code>validate</code>, people check the meaning, and after implementation the developer archives the accepted change. More in the prep “Why change the process”, <a href="p1-zachem.html#step-05">step 5 “The life of one change”</a>.`,
     ],
-    why: '<code>openspec validate</code> checks the form of documents; review checks meaning and completeness against the <a href="index.html#acceptance-rule">acceptance rule</a>. <code>design.md</code> is needed if data, integrations (links to other systems), security or performance are affected; if there\'s disagreement, the architect is brought in.',
+    why: '<code>openspec validate</code> checks the form of documents; review checks meaning and completeness against the <a href="s2-review.html#acceptance-rule">acceptance rule</a>. <code>design.md</code> is needed if data, integrations (links to other systems), security or performance are affected; if there\'s disagreement, the architect is brought in.',
     result:
       "You can tell apart current requirements, the proposed delta and the history of accepted changes. In course step 3 you will prepare your own change. In course step 5 the same files live in the product's requirements store.",
     links: [

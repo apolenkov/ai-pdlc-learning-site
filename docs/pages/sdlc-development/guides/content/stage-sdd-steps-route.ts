@@ -1,25 +1,22 @@
-import { courseStepLabel } from './references.ts';
 import type { LearnerStep } from '../../../../../scripts/learner-guide-types.ts';
+import { courseStepLabel } from './references.ts';
 
 export const steps: LearnerStep[] = [
   {
-    title: 'Three maturity levels and your route',
+    title: 'Your route through the course',
     actions: [
-      'In the diagram, find the three levels and the course step for each: 1, 2, 3.',
-      'Read how the model helps: “With a model” blocks sit inside course steps 1–3 and are optional; people give approval. Course step 5 is done only with a model.',
-      'Write down your route: prep “Why change the process” → prep “Markdown, Git, GitLab” → prep “SDD and OpenSpec” → prep “Metarepository” → course step 1 → course step 2 → course step 3 → course step 4 → course step 5 → (step 6 branches: course step 6a | course step 6b) → course step 7.',
+      'Finish the preparation: this guide is followed by “Metarepository”.',
+      'Then take the stages in order: describe the intent and the plan, and after that the requirements in Git.',
+      'Write down the lesson you will start with.',
     ],
-    why: "The levels build up: the second inherits the first, and the third inherits the first two. They change how manageable the process is, not the goal of analysis. Completing the course doesn't certify the maturity of a real product.",
+    why: 'Each step uses the result of the previous one, so the order matters.',
     result:
-      "You can see the whole course route and know what each step adds to the previous one. In “With a model” blocks, bring in the model only after you've got the result by hand.",
+      "You know the order of the lessons and where you start. In “With a model” blocks, bring in the model only after you've got the result by hand.",
     links: [],
     trouble:
-      "If it's unclear why three levels are needed, go back to the standard's table: level 2 adds review by different people, and level 3 adds a managed change.",
+      'If the order is unclear, open “Stages” in the top menu: it shows the preparation and every stage.',
     advanced: null,
     screenshots: [],
-    figure: {
-      html: '<figure class="course-figure course-figure--wide course-figure--process"><div class="course-figure__viewport" role="group" tabindex="0" aria-label="The diagram scrolls horizontally in a narrow window"><svg viewBox="0 0 1200 274" role="img" aria-labelledby="lvl-t lvl-d"><title id="lvl-t">Three maturity levels and the learning route</title><desc id="lvl-d">Maturity levels build up: a template in Git in step 1, reviewer comments and one approval in step 2, and a managed change in OpenSpec in step 3. The model helps within the steps, and people give approval.</desc><defs><marker id="lvl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#216650"/></marker></defs><g><rect x="24" y="24" width="336" height="126" rx="12" fill="#fffdf8" stroke="#c6c9be" stroke-width="1.5"/><text class="course-figure__title" x="44" y="56">Level 1 · Template in Git</text><text class="course-figure__small" x="44" y="86">Goal, scope, scenarios.</text><text class="course-figure__small" x="44" y="110">A file in your branch and a Jira task.</text><text class="course-figure__small" x="44" y="134">Course: 1</text></g><path d="M360 87H432" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#lvl-arrow)"/><g><rect x="432" y="24" width="336" height="126" rx="12" fill="#fffdf8" stroke="#c6c9be" stroke-width="1.5"/><text class="course-figure__title" x="452" y="56">Level 2 · Human approval</text><text class="course-figure__small" x="452" y="86">Product owner — approval;</text><text class="course-figure__small" x="452" y="110">analyst, tech lead — comments.</text><text class="course-figure__small" x="452" y="134">Course: 2</text></g><path d="M768 87H840" fill="none" stroke="#216650" stroke-width="2.5" marker-end="url(#lvl-arrow)"/><g><rect x="840" y="24" width="336" height="126" rx="12" fill="#e3f0ea" stroke="#216650" stroke-width="1.5"/><text class="course-figure__title" x="860" y="56">Level 3 · OpenSpec</text><text class="course-figure__small" x="860" y="86">A managed product change.</text><text class="course-figure__small" x="860" y="110">Traceability down to tasks.</text><text class="course-figure__small" x="860" y="134">Course: 3</text></g><g><rect x="24" y="178" width="1152" height="72" rx="12" fill="#fffdf8" stroke="#c6c9be" stroke-width="1.5"/><text class="course-figure__title" x="44" y="210">The model helps, people decide</text><text class="course-figure__small" x="44" y="236">“With a model” blocks sit inside steps 1–3 and are optional. People give approval. Step 5 is done only with a model.</text></g></svg></div><figcaption>The levels change how manageable the process is, not the goal of analysis; completing the course doesn\'t certify the maturity of a real product.</figcaption></figure>',
-    },
     nextUse: { href: '#step-05' },
   },
   {

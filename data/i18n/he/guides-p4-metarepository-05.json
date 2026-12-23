@@ -1,6 +1,6 @@
 {
   "# EXP-001: <observable outcome> Product: a Source request: <link to the tracker task> Outcome owner and reviewer: <roles and agreed participants> Requirements Store: <address of product-specs, full SHA of the approved requirements commit> Metarepository context: <commit> Code repository web and starting SHA: <address, full SHA> Code repository api and starting SHA: <address, full SHA> Working branch and directory: <for each affected repository: branch, absolute path> Allowed: <operations, directories, commands> Acceptance: <verifiable examples and source of expectations for each repository> Limits and stop conditions: <time, costs, retries, escalation> Outcome: <for each repository: MR, verified SHA, links to checks> Release: <for each service: version and evidence, or “not released yet”>": "# EXP-001: <תוצאה נצפית>\n\nמוצר: a\nבקשת המקור: <קישור למשימת ה-tracker>\nבעל התוצאה והסוקר: <תפקידים ומשתתפים מוסכמים>\nStore הדרישות: <כתובת product-specs, ‏SHA מלא של הקומיט שבו אושרו הדרישות>\nהקשר מאגר־העל: <commit>\nמאגר הקוד web ו-SHA התחלתי: <כתובת, ‏SHA מלא>\nמאגר הקוד api ו-SHA התחלתי: <כתובת, ‏SHA מלא>\nענף עבודה ותיקייה: <לכל מאגר קוד שהושפע: ענף, נתיב מוחלט>\nמותר: <פעולות, תיקיות, פקודות>\nקבלה: <דוגמאות שאפשר לבדוק ומקור הציפיות לכל מאגר>\nגבולות ותנאי עצירה: <זמן, עלויות, ניסיונות חוזרים, הסלמה>\nתוצאה: <לכל מאגר: MR, ‏SHA מאומת, קישורים לבדיקות>\nשחרור: <לכל שירות: גרסה וראיה או „טרם שוחרר”>",
   "Metarepository": "מאגר־על",
-  "Course map": "מפת הקורס",
-  "Preparation · Product metarepository ⟵ Menu": "הכנה · מאגר־העל של המוצר"
+  "Preparation · Product metarepository ⟵ Menu": "הכנה · מאגר־העל של המוצר",
+  "Intent and plan →": "כוונה ותוכנית ←"
 }

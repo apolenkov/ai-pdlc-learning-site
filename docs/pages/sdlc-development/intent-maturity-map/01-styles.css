@@ -46,11 +46,6 @@
     margin: 0;
   }
 
-  .page-shell code {
-    font-family: var(--course-font-mono);
-    font-size: var(--course-text-small);
-  }
-
   .intro {
     padding-block: var(--course-space-6) var(--course-space-12);
   }
@@ -81,31 +76,6 @@
     letter-spacing: -0.02em;
   }
 
-  .intent-page p + p {
-    margin-block-start: var(--course-space-4);
-  }
-
-  .intent-page .source-note {
-    margin-block-start: var(--course-space-4);
-    color: var(--course-ink-muted);
-    font-size: var(--course-text-small);
-    line-height: 1.4286;
-  }
-
-  .intent-rule {
-    display: flex;
-    gap: var(--course-space-3);
-    max-width: var(--course-measure);
-    margin-block-start: var(--course-space-6);
-    padding: var(--course-space-4) var(--course-space-6);
-    border-radius: var(--course-radius-sm);
-    background: var(--course-paper-0);
-  }
-
-  .intent-rule strong {
-    display: block;
-  }
-
   .level-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -118,12 +88,11 @@
     border-block-start: 2px solid var(--course-green);
   }
 
-  .level-badge,
-  .level-card h4 {
+  .level-badge {
     color: var(--course-ink-muted);
-    font-size: var(--course-text-note);
+    font-size: var(--course-text-small);
     font-weight: 600;
-    line-height: 1.5385;
+    line-height: 1.4286;
   }
 
   .level-card h3 {
@@ -143,70 +112,8 @@
     margin-block-start: var(--course-space-2);
   }
 
-  .intent-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: var(--course-text-small);
-    line-height: 1.4286;
-  }
-
-  .intent-table caption {
-    padding-block-end: var(--course-space-4);
-    color: var(--course-ink-muted);
-    text-align: start;
-  }
-
-  .intent-table :is(th, td) {
-    padding: var(--course-space-3) var(--course-space-6) var(--course-space-3) 0;
-    border-block-end: 1px solid var(--course-line);
-    text-align: start;
-    vertical-align: top;
-  }
-
-  .intent-table th {
-    color: var(--course-ink-muted);
-    font-size: var(--course-text-note);
-    font-weight: 600;
-  }
-
-  .intent-table td:first-child {
-    width: 22%;
-    font-weight: 700;
-  }
-
   :root:lang(he) .page-shell :is(h1, h2, h3, h4) {
     letter-spacing: 0;
-  }
-
-  /* Each row of the table becomes a block with the names of the columns inside. */
-  @media (width < 760px) {
-    .intent-table thead {
-      display: none;
-    }
-
-    .intent-table :is(caption, tbody, tr, td),
-    .intent-table td:first-child {
-      display: block;
-      width: 100%;
-    }
-
-    .intent-table tr {
-      padding-block: var(--course-space-3);
-      border-block-end: 1px solid var(--course-line);
-    }
-
-    .intent-table td {
-      padding: var(--course-space-1) 0;
-      border: 0;
-    }
-
-    .intent-table td[data-label]::before {
-      display: block;
-      color: var(--course-ink-muted);
-      font-size: var(--course-text-note);
-      font-weight: 600;
-      content: attr(data-label);
-    }
   }
 
   @media (width >= 480px) {

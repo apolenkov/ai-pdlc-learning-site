@@ -1,8 +1,7 @@
-import courseNames from '../../course-names.json' with { type: 'json' };
 import type { LearnerGuide } from '../../../../../scripts/learner-guide-types.ts';
-
-import { steps as preparationSteps } from './stage-3-star-preparation.ts';
+import courseNames from '../../course-names.json' with { type: 'json' };
 import { steps as planningSteps } from './stage-3-star-planning.ts';
+import { steps as preparationSteps } from './stage-3-star-preparation.ts';
 import { steps as reviewSteps } from './stage-3-star-review.ts';
 
 export const stage: LearnerGuide = {
@@ -23,7 +22,7 @@ export const stage: LearnerGuide = {
   roles: [
     'The organizer separately prepares and publishes the reviewed requirements base with all actual changes and the verified planning and service version IDs, then provides the six handout fields (metarepository URL, base branch, base version, planning version, service version, review link); the organizer does not use your local folder.',
     "The analyst clones a personal fork of the requirements repository, selects the issued branch, runs a single skill that sets up the code copy and the store, answers the model's questions, and makes the decisions.",
-    'A Kilo task drafts the change; a fresh Kilo task without draft history (or another approved model) independently checks the files before people. Acceptance requires the product owner\'s approval and comments from the analyst and tech lead; the architect is mandatory (the bank-system integration is a trigger). Details — <a href="index.html#acceptance-rule">acceptance rule and merge request guide</a>.',
+    'A Kilo task drafts the change; a fresh Kilo task without draft history (or another approved model) independently checks the files before people. Acceptance requires the product owner\'s approval and comments from the analyst and tech lead; the architect is mandatory (the bank-system integration is a trigger). Details — <a href="s2-review.html#acceptance-rule">acceptance rule and merge request guide</a>.',
     'The developer receives an already prepared separate copy of the service and uses it only in the later implementation workshop.',
   ],
   steps: [...preparationSteps, ...planningSteps, ...reviewSteps],

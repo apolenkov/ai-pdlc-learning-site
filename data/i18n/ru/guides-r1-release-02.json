@@ -19,9 +19,9 @@
   "Testing and release · Release decision": "Проверка и выпуск · Решение о выпуске",
   "Observable result": "Наблюдаемый результат",
   "Moving between guides": "Переход между инструкциями",
-  "← Back to the learning path": "← К учебному маршруту",
   "Course map →": "Карта курса →",
   "cd <temporary folder>": "cd <временная папка>",
   "git tag -a v<version> -m \"limit-credit-amount <version>\"": "git tag -a v<версия> -m \"limit-credit-amount <версия>\"",
-  "Observing the outcome": "Наблюдение за результатом"
+  "Observing the outcome": "Наблюдение за результатом",
+  "← To the stage map": "← К карте этапов"
 }

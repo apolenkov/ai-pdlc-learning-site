@@ -11,7 +11,7 @@ export type StagePart = 'learning' | 'levels';
 export type CourseStage = Readonly<{
   number: number;
   name: string;
-  /** What the learning part holds, as the menu says it; a test compares it with `lessons`. */
+  /** What the learning part holds, as the menu says it: 6a and 6b are one step; a test compares it with the route. */
   inside: string;
   /** Pages of the two parts, as output paths relative to the site root. */
   learning: string;
@@ -61,13 +61,13 @@ export const PREPARATION: Omit<CourseStage, 'levels'> = {
 /** The seven stages in order; the names are the ones of the course names file. */
 const STAGE_PAGES: readonly Omit<CourseStage, 'number' | 'name'>[] = [
   {
-    inside: '4 lessons',
+    inside: '4 steps',
     learning: 'guides/intent.html',
     levels: 'intent-maturity-map.html',
     lessons: lessonFiles((step) => step.course === 'intent'),
   },
   {
-    inside: '7 lessons',
+    inside: '6 steps',
     learning: 'guides/index.html',
     levels: 'analysis-maturity-map.html',
     lessons: lessonFiles((step) => step.group === 'practice' && step.course === undefined),
@@ -78,7 +78,7 @@ const STAGE_PAGES: readonly Omit<CourseStage, 'number' | 'name'>[] = [
     levels: 'architecture-maturity-map.html',
   },
   {
-    inside: 'Workshop',
+    inside: '1 lesson',
     ...onePage('guides/d1-delivery.html'),
     levels: 'implementation-maturity-map.html',
   },

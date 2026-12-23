@@ -53,7 +53,7 @@ const languageBlock = (root: string, { code, dir }: (typeof SUPPORTED_LOCALES)[n
       <p class="reference-kicker">${text('Error 404')}</p>
       <h1>${text('Page not found')}</h1>
       <p>${text('The address has a mistake, or the page has moved.')}</p>
-      <div class="not-found__actions"><a class="btn btn--primary" data-continue href="${home}guides/index.html" hidden>${text('Continue')}</a><a class="btn btn--secondary" data-map href="${home}guides/index.html#course-map">${text('Course map')}</a></div>
+      <div class="not-found__actions"><a class="btn btn--primary" data-continue href="${home}guides/index.html" hidden>${text('Continue')}</a><a class="btn btn--secondary" data-map href="${home}index.html#sdlc">${text('Stage map')}</a></div>
     </section>`;
 };
 
