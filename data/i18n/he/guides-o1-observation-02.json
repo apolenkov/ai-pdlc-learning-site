@@ -35,7 +35,7 @@
   "Is a new intent named that follows from the decision?": "האם צוינה כוונה חדשה שנובעת מההחלטה?",
   "Is your own other explanation of the deviation named in observation.md, and how to check it?": "האם צוין ב-observation.md הסבר אחר משלכם לחריגה וכיצד לבדוק אותו?",
   "Open the accepted change:": "פתחו את השינוי שהתקבל:",
-  "Show all · 20 lines": "הצג הכול · 20 שורות",
+  "Show all · 22 lines": "הצג הכול · 22 שורות",
   "Show all · 21 lines": "הצג הכול · 21 שורות",
   "Example · observation.md (learning)": "דוגמה · observation.md (תרגול)",
   "Example observation record: the intent promises an error and “—” for an out-of-bound amount; the measure is how many calculations show a payment; data from the anonymized event log, the baseline value is a gap in the intent; what we saw is 3 of 40 learning calculations, another explanation is the old cache; the decision is to improve and the new intent is to update the old page.": "דוגמה לרשומת ניטור: הכוונה מבטיחה שגיאה ו-״—״ עבור סכום מחוץ לגבולות; המדד — כמה חישובים מציגים תשלום; הנתונים מיומן אירועים אנונימי, הערך \"לפני\" — פער בכוונה; מה ראינו — 3 מתוך 40 חישובי תרגול, הסבר אחר — מטמון ישן; ההחלטה — לשפר והכוונה החדשה לעדכן את הדף הישן.",

@@ -44,7 +44,7 @@
   "Is the intentional code error described: break the code with one edit, see the test fail, and revert the erroneous edit; and if the test did not fail, record that there is no automated test and check manually?": "האם מתוארת טעות מכוונת בקוד: לשבור את הקוד בשינוי אחד, לראות שהבדיקה נכשלת ולבטל את השינוי השגוי, ואם הבדיקה לא נכשלה — לרשום שאין בדיקה אוטומטית ולבדוק ידנית?",
   "The model (AI), on request, prepares only a draft table from your facts and the template; it does not change files without your command.": "המודל (בינה מלאכותית) לפי בקשה מכין רק טיוטת טבלה על סמך העובדות והתבנית שלכם; אינו משנה קבצים בלי הפקודה שלכם.",
   "Intentional code error": "טעות מכוונת בקוד",
-  "Show all · 25 lines": "הצג הכול · 25 שורות",
+  "Show all · 26 lines": "הצג הכול · 26 שורות",
   "Show all · 22 lines": "הצג הכול · 22 שורות",
   "Verification plan in verification.md": "תוכנית בדיקות ב‑verification.md",
   "A verification plan in verification.md: what is checked, how, and the outcome at the revision": "תוכנית בדיקות ב‑verification.md: מה בודקים, איך ומה התוצאה בגרסה",
