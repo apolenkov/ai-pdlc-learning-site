@@ -5,8 +5,6 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import courseNames from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
-import { nextStep } from '../../docs/pages/sdlc-development/route-strip/path.ts';
-import { STEPS } from '../../docs/pages/sdlc-development/route-strip/steps.ts';
 import { guideContent } from '../guides/guide-content.ts';
 import {
   checkLessonParts,
@@ -36,7 +34,7 @@ await test('the observation lesson is the last unnumbered route step in Testing 
   assert.equal(courseNames.route.find((step) => step.id === OBSERVATION)?.code, 'Н1');
   assert.equal(courseNames.groups.check, 'Проверка и выпуск');
   assert.equal(courseNames.guides[OBSERVATION].file, 'o1-observation.html');
-  assert.equal(nextStep(STEPS, OBSERVATION), undefined);
+  assert.equal(lessonTest.nextLessonId(OBSERVATION), undefined);
   const observation = lessonTest.lessonSteps.find((step) => step.id === OBSERVATION);
   assert.ok(observation);
   assert.equal(observation.number, '');

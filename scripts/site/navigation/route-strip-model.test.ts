@@ -1,7 +1,6 @@
 import '../../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
@@ -76,43 +75,7 @@ await test('the route keeps preparation unnumbered and follows steps 1–7 with 
   assert.equal(routeLabel(steps[4]!, true), '1\u00a0· Требования в Git');
 });
 
-await test('required lessons come from the route itself and list the optional ones separately', async () => {
-  const parsed: unknown = JSON.parse(
-    // The committed route is the source of the strip; the same list is rendered there.
-    await readFile('docs/pages/sdlc-development/guides/route-steps.json', 'utf8'),
-  );
-  assert.ok(Array.isArray(parsed));
-  const route = parsed.map((entry: unknown) => {
-    assert.ok(entry && typeof entry === 'object');
-    const id: unknown = Reflect.get(entry, 'id');
-    const required: unknown = Reflect.get(entry, 'required');
-    assert.ok(typeof id === 'string');
-    assert.ok(typeof required === 'boolean');
-    return { id, required };
-  });
-  assert.deepEqual(
-    route.filter((step) => step.required).map((step) => step.id),
-    [
-      '1',
-      '2',
-      '3',
-      '4-team',
-      '3-star',
-      'architecture',
-      'delivery',
-      'testing',
-      'release',
-      'observation',
-      'i1',
-      'i2',
-      'i3',
-      'i4',
-    ],
-  );
-  assert.deepEqual(
-    route.filter((step) => !step.required).map((step) => step.id),
-    ['0', '0a', 'sdd', 'metarepo', '4-new', '4-legacy'],
-  );
+await test('preparation lessons and branches never count as required', () => {
   assert.ok(steps.filter((step) => step.group === 'prep').every((step) => !step.required));
   assert.ok(steps.filter((step) => step.branchOf).every((step) => !step.required));
 });

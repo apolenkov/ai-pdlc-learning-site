@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 
 import { routeState } from '../../docs/pages/sdlc-development/route-strip/model.ts';
+import { nextStep } from '../../docs/pages/sdlc-development/route-strip/path.ts';
 import { renderStrip, STEPS } from '../../docs/pages/sdlc-development/route-strip/strip.ts';
 import { renderGuide } from '../guides/learner-guide-test-support.ts';
 import { findTranslation } from '../i18n/core.ts';
@@ -20,6 +21,9 @@ import {
 export { fullPreBlocks };
 
 export const lessonSteps = STEPS;
+
+/** The lesson after this one on the analysis path; nothing after the last one. */
+export const nextLessonId = (id: string): string | undefined => nextStep(STEPS, id)?.id;
 
 export interface LessonDictionaries {
   ru: Readonly<Record<string, string>>;

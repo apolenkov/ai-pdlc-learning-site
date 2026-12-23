@@ -4,8 +4,6 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import courseNames from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
-import { nextStep } from '../../docs/pages/sdlc-development/route-strip/path.ts';
-import { STEPS } from '../../docs/pages/sdlc-development/route-strip/steps.ts';
 import { guideContent } from '../guides/guide-content.ts';
 import { hebrewSharedDictionary } from '../i18n/hebrew/catalogs.ts';
 import { navigationLabels, nextStepLabel, planNextSteps } from '../site/pages/page-next-step.ts';
@@ -32,9 +30,9 @@ await test('the architecture lesson is one unnumbered route step between require
     'the two step 6 branches keep their numbers',
   );
   assert.equal(courseNames.guides[ARCHITECTURE].file, 'a1-architecture.html');
-  assert.equal(nextStep(STEPS, ARCHITECTURE)?.id, 'delivery');
-  assert.equal(nextStep(STEPS, '4-legacy')?.id, ARCHITECTURE);
-  assert.equal(nextStep(STEPS, '4-new')?.id, ARCHITECTURE);
+  assert.equal(lessonTest.nextLessonId(ARCHITECTURE), 'delivery');
+  assert.equal(lessonTest.nextLessonId('4-legacy'), ARCHITECTURE);
+  assert.equal(lessonTest.nextLessonId('4-new'), ARCHITECTURE);
 });
 
 await test('the architecture lesson renders its long worked example and hero heading', async () => {

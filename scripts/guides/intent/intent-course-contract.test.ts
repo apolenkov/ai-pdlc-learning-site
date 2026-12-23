@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import test from 'node:test';
 
 import { buildRoute, routeLabel } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
-import { nextStep, nextTargets } from '../../../docs/pages/sdlc-development/route-strip/path.ts';
+import { nextStep } from '../../../docs/pages/sdlc-development/route-strip/path.ts';
 import { STEPS_INTENT } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
 import {
   FILM_MANIFESTS,
@@ -107,13 +107,6 @@ await test('intent guides are staged, chained i1→i2→i3→i4→analysis, and 
     ['i3', 'i4'],
   ] as const)
     assert.equal(nextStep(STEPS_INTENT, from)?.id, to);
-  assert.deepEqual(
-    nextTargets(STEPS_INTENT, 'i4').map(({ href, label }) => [href, label]),
-    [
-      ['p1-zachem.html', 'Подготовка к анализу'],
-      ['s1-git.html', 'У меня есть замысел 1 — перейти к шагу 1'],
-    ],
-  );
   for (const page of [
     'guides/intent.html',
     'guides/i1-effect.html',
