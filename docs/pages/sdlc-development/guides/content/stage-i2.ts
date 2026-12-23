@@ -66,7 +66,7 @@ export const stage: LearnerGuide = {
             [
               {
                 title: 'Start · course step 1',
-                lines: ['problem, outcome,', 'success indicators'],
+                lines: [['problem, outcome,', 'success indicators']],
               },
               {
                 title: 'Boundaries',

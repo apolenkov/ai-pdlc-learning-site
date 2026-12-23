@@ -63,7 +63,7 @@
   "Code → service repository": "Код → репозиторий сервиса",
   "The working model keeps the meta-repo and Store separate. The training base for step 5 is an explicitly combined Store example, not the general norm.": "Рабочая модель разделяет meta-repo и Store. Учебная база шага 5 — явно совмещённый Store-пример, а не общая норма.",
   "How to set up: permissions, branches, checks, MR template": "Как настроить: права, ветки, проверки, шаблон запроса",
-  "Compare the two columns: what GitLab enforces itself and what relies on agreement.": "Сравните две колонки: что GitLab проверяет сам и что держится на договорённости.",
+  "Compare the two lists of rules: what GitLab enforces itself and what relies on agreement.": "Сравните два списка правил: что GitLab проверяет сам и что держится на договорённости.",
   "Read the permissions matrix: the tech lead merges into main as Maintainer; everyone else works in their own branches.": "Прочитайте матрицу прав: слияние в main выполняет техлид как Maintainer; остальные работают в своих ветках.",
   "Look at the MR template. It reminds you about product owner approval, comments from two people and the rule against approving your own MR. The file is in the analysis standard. In a product repository, it goes in": "Посмотрите шаблон запроса: он напоминает про одобрение владельца продукта, комментарии двоих и про запрет одобрять свой запрос. Файл лежит в стандарте анализа, в продуктовом репозитории его кладут в",
   "Review the tech lead and CI setup. You do not need to run commands in this step. File owners:": "Разберите настройки техлида и CI. На этом шаге команды выполнять не нужно. Владельцы файлов:",

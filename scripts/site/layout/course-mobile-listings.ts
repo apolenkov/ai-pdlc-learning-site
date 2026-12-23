@@ -180,18 +180,16 @@ export const assertLessonLayout = async (
     await assertChangePlanTable(page);
   if (route === 'guides/p1-zachem.html' && [390, 1440].includes(width)) {
     const diagram = await page.$eval('svg[aria-labelledby~="intro-9-title"]', (svg) => ({
-      width: svg.getBoundingClientRect().width,
+      drawn: svg.checkVisibility(),
+      listed: svg.ownerDocument.querySelector('#intro-9-title-flow')?.checkVisibility() ?? false,
       viewport: svg.parentElement!.clientWidth,
       scroll: svg.parentElement!.scrollWidth,
     }));
     if (width === 1440) {
+      assert.ok(diagram.drawn && !diagram.listed, 'A6: a wide screen shows the drawing');
       assert.ok(diagram.scroll <= diagram.viewport + 1, 'A6: the whole route fits at 1440 px');
     } else {
-      assert.equal(diagram.width, 1040, 'A6: the route keeps its readable width on a phone');
-      assert.ok(
-        diagram.scroll > diagram.viewport,
-        'A6: the narrow viewport scrolls inside the figure',
-      );
+      assert.ok(!diagram.drawn && diagram.listed, 'A6: a phone shows the route as a list');
     }
   }
   if (width === 1440) {

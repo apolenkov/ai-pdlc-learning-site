@@ -110,7 +110,10 @@ export const stage: LearnerGuide = {
           rows: [
             [
               { title: 'Problem', lines: ["in the user's words", 'without a ready-made solution'] },
-              { title: 'Outcome', lines: ['what a person will be able to do', 'after the change'] },
+              {
+                title: 'Outcome',
+                lines: [['what a person will be able to do', 'after the change']],
+              },
               {
                 title: 'Success Measures',
                 lines: [

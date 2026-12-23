@@ -39,7 +39,6 @@
   :root .hero h1 + p { margin-top: 20px; }
   /* Blocks that stood close together: a font with a tall line would touch the next one. */
   :root .card > .lesson-outcome, :root .calculator-page .result-kicker { margin-bottom: 10px; }
-  :root .course-figure__sequence li > span { margin-top: 6px; }
   :root :is(.course-surface, .comparison) :is(ul, ol) > li + li { margin-top: 10px; }
   :root .resource-card__request > .resource-steps + p { margin-top: 12px; }
   :root .route-outcome h2 + p { margin-top: 12px; }
@@ -67,7 +66,7 @@
   :root .visual-kicker { display: grid; gap: 6px; }
   :root .course-figure__table caption { width: calc(100vw - 112px); }
   :root .step-instructions { --action-list-indent: 22px; }
-  :root :is(.course-figure__sequence, .workspace-map__flow, .step-actions li > :is(ul, ol)) { padding-inline: 22px 0; }
+  :root :is(.workspace-map__flow, .step-actions li > :is(ul, ol)) { padding-inline: 22px 0; }
   :root .level-head { display: flex; flex-wrap: wrap; }
   /* Questions and answers: the answer goes under its question. */
   :root .meta-content--example > table:not(:has(th:nth-child(3))),

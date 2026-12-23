@@ -1,7 +1,6 @@
 {
   "reviews the Spec and design.md": "סוקר את המפרט ואת design.md",
   "an artificial intelligence program; it works with the sources available to it, and a human verifies the result.": "תוכנה של בינה מלאכותית; עובדת עם המקורות הזמינים לה, והתוצאה נבדקת על ידי אדם.",
-  "product": "מוצר",
   "completed ≈ 0 min ·": "הושלמו ≈ 0 דקות ·",
   "plain text with markup that both a human and a model can read.": "טקסט פשוט עם סימון, שניתן לקרוא גם על ידי בני אדם וגם על ידי מודל.",
   "of development": "של הפיתוח",

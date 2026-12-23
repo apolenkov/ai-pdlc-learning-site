@@ -42,7 +42,7 @@
   "Current": "Действующий",
   "Workshop": "Практикум",
   "of development": "разработки",
-  "Four preparations → steps 1–5 → step 6 branches: new or existing product → step 7. On a narrow screen, the diagram scrolls within its block.": "Четыре подготовки → шаги 1–5 → ветви шага 6: новый или действующий продукт → шаг 7. На узком экране схема прокручивается внутри блока.",
+  "Four preparations → steps 1–5 → step 6 branches: new or existing product → step 7.": "Четыре подготовки → шаги 1–5 → ветви шага 6: новый или действующий продукт → шаг 7.",
   "Choose your next goal: record requirements in Git, review and approve them, or maintain an OpenSpec document set.": "Выберите ближайшую цель: записывать требования в Git, проверять и согласовывать их либо вести комплект OpenSpec.",
   "State how you will confirm readiness: a specific document, version, scenarios and the planned human review.": "Назовите, чем будете подтверждать готовность: конкретный документ, версия, сценарии и предусмотренная проверка людьми.",
   "Next comes the prep module “Markdown, Git, GitLab”, followed by the prep modules “SDD and OpenSpec” and “Metarepository”. You will take this Intent into step 1, “Requirements in Git”.": "Дальше — подготовка «Markdown, Git, GitLab», затем подготовка «SDD и OpenSpec» и подготовка «Мета-репозиторий»; с этим замыслом вы придёте в шаг 1 «Требования в Git».",

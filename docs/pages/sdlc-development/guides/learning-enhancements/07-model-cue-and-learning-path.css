@@ -65,20 +65,4 @@
     gap: 6px 18px;
     margin-top: 10px !important;
   }
-
-  .layout-shift .layout-shift__narrow {
-    display: none;
-  }
-  @media (width < 480px) {
-    .layout-shift .layout-shift__wide {
-      display: none;
-    }
-    .layout-shift .layout-shift__narrow {
-      display: block;
-    }
-    .course-figure--wide.layout-shift .layout-shift__narrow > svg {
-      min-width: 0;
-      width: 100%;
-    }
-  }
 }
