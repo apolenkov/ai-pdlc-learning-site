@@ -1,5 +1,5 @@
 {
-  ", target: the assigned base branch of the same fork. On the Commits and Changes tabs, check the latest version and the files. Expected: an MR into the assigned base, not into the shared repository.": ", target: ענף הבסיס שהוקצה של אותו פורק. בלשוניות Commits ו-Changes בדקו את הגרסה האחרונה ואת הקבצים. צפוי: MR אל הבסיס שהוקצה, לא אל המאגר המשותף.",
+  ", target: the assigned base branch of the same fork. On the Commits and Changes tabs, check the latest version and the files. Expected: an MR into the assigned base, not into the shared repository.": ", target: ענף הבסיס שהוקצה של אותו פורק. בכרטיסיות Commits ו-Changes בדקו את הגרסה האחרונה ואת הקבצים. צפוי: MR אל הבסיס שהוקצה, לא אל המאגר המשותף.",
   ", and the change is saved in": ", והשינוי נשמר ב-",
   ", in UTF-8. If export is unavailable, get a text copy from the organizer; at the top of the file, include a link to the source page.": ", בפורמט UTF-8. אם אין אפשרות לייצא, בקשו עותק טקסטואלי מהמארגן; בתחילת הקובץ, ציינו קישור לדף המקורי.",
   ", in UTF-8; leave the original Word file unchanged.": ", בפורמט UTF-8; השאירו את קובץ ה-Word המקורי ללא שינוי.",
@@ -24,9 +24,9 @@
   "Git and your copy of the base": "Git והעותק שלכם של הבסיס",
   "OpenSpec creates the files": "OpenSpec יוצר קבצים",
   "The analyst leads the analysis, checks scenarios against observations, and records decisions in the change.": "האנליסט מוביל את הניתוח, בודק תרחישים מול תצפיות ורושם החלטות בשינוי.",
-  "The analyst checks each scenario against": "אנליסט בודק כל תרחיש מול",
-  "In GitLab: after the latest version is approved and comments are resolved, click Merge into the assigned base branch of your fork; if you lack merge rights, the organizer does it. Expected status: Merged; do not edit the accepted revision afterward.": "ב-GitLab: לאחר אישור הגרסה האחרונה וסגירת הערות, לחצו על Merge בתוך הענף הבסיסי של ה-פורק שלכם; אם אין לכם הרשאה לשלב, זה עושה המארגן. מצופה שהסטטוס יהיה Merged; לאחר שהגרסה התקבלה, אל תעריכו אותה יותר.",
-  "Staged Changes contain only the analysis result and the verified sources.": "ב-\"Staged Changes\" יש רק את תוצאות הניתוח ואת המקורות המאושרים.",
+  "The analyst checks each scenario against": "האנליסט בודק כל תרחיש מול",
+  "In GitLab: after the latest version is approved and comments are resolved, click Merge into the assigned base branch of your fork; if you lack merge rights, the organizer does it. Expected status: Merged; do not edit the accepted revision afterward.": "ב-GitLab: לאחר אישור הגרסה האחרונה וסגירת הערות, לחצו על Merge אל ענף הבסיס שהוקצה של הפורק שלכם; אם אין לכם הרשאה לשלב, המארגן עושה זאת. מצופה שהסטטוס יהיה Merged; לאחר שהגרסה התקבלה, אל תערכו אותה יותר.",
+  "Staged Changes contain only the analysis result and the verified sources.": "ב-\"Staged Changes\" יש רק את תוצאות הניתוח ואת המקורות המאומתים.",
   "Kilo with an approved model is available in VS Code; the product owner, analyst, and tech lead are ready to review the result; the architect joins when triggers apply or in case of disagreement.": "ב-VS Code זמין Kilo עם מודל מאושר; בעל המוצר, האנליסט והמוביל הטכני מוכנים לסקור את התוצאה; הארכיטקט מצטרף כשמתקיימים טריגרים או במקרה של מחלוקת.",
   "In VS Code: choose Stage Changes for the change folder and the two exports. In the terminal:": "ב-VS Code: בחרו Stage Changes עבור תיקיית השינוי ושני הייצואים. בטרמינל:",
   "The change folder contains draft requirements, a discrepancy table, and an open reconciliation plan. The main spec is still empty.": "בתיקיית השינוי יש טיוטת דרישות, טבלת אי־התאמות ותוכנית בירור פתוחה. המפרט הראשי עדיין ריק.",
@@ -37,9 +37,9 @@
   "The full contents of new files are visible; the requirements describe the current state, not future changes. If something does not match, fix the file and repeat Stage Changes.": "ניתן לראות את התוכן המלא של הקבצים החדשים. הדרישות מתארות את המצב הנוכחי, ולא שינויים עתידיים. אם משהו אינו תואם, תקנו את הקובץ וחזרו על Stage Changes.",
   "The product owner answers open questions and confirms: “this is what I asked for.”": "בעל המוצר עונה על שאלות פתוחות ומאשר: \"זה מה שביקשתי\".",
   "The legacy path in “Requirements in product context”: assemble the working product’s current state from the specification, Confluence page, and analyst observations. Agree on the first OpenSpec change with the model.": "מסלול ה-legacy ב\"דרישות בהקשר המוצר\": הרכיבו את המצב הנוכחי של המוצר הפעיל מהמפרט, מדף Confluence ומתצפיות האנליסט. הסכימו עם המודל על השינוי הראשון ב-OpenSpec.",
-  "Input and output: the first current-state change": "קלט ופלט: השינוי הראשון במצב הנוכחי",
+  "Input and output: the first current-state change": "קלט ופלט: שינוי המצב הנוכחי הראשון",
   "You know how to move from the accepted current state to a new change: Intent → draft → independent review → human approval.": "אתם יודעים איך לעבור מהמצב הנוכחי שהתקבל לשינוי חדש: כוונה ← טיוטה ← בדיקה עצמאית ← אישור של אנשים.",
-  "You can assign each requirement to a component and show where the sources, the change, and the future main spec live.": "ניתן להפנות כל דרישה לרכיב ולהראות את מקורות המידע, השינוי והמפרט הראשי העתידי.",
+  "You can assign each requirement to a component and show where the sources, the change, and the future main spec live.": "ניתן לשייך כל דרישה לרכיב ולהראות את מקורות המידע, השינוי והמפרט הראשי העתידי.",
   "You distinguish the accepted change, the output of analysis, from the archive at the development stage and the future main spec.": "אתם מפרידים בין השינוי שהתקבל – תוצאת הניתוח – לארכיון בשלב הפיתוח והמפרט הראשי העתידי.",
   "The main spec is never edited by hand, not even the first one. You capture the current state as the first change; once archived at the development stage, it becomes the main spec.": "את המפרט הראשי לעולם אין לערוך ביד, אפילו לא את הראשון. את המצב הנוכחי מתעדים כשינוי הראשון; לאחר ארכוב בשלב הפיתוח הוא הופך למפרט הראשי.",
   "Loan term limits": "גבולות תקופת ההלוואה",
@@ -48,7 +48,7 @@
   "For the Confluence page, save a text export to": "עבור דף Confluence, שמרו ייצוא טקסטואלי אל",
   "Exporting documents and having the model read them does not require a Git command.": "כדי לייצא מסמכים ולהשתמש בהם במודל, אין צורך בפקודת Git.",
   "Available: Word to save the requirements document as plain text, a text export of the Confluence page, and observed-2026.md.": "זמינים: Word לשמירת מסמך הדרישות כטקסט רגיל, ייצוא טקסטואלי של דף Confluence ו-observed-2026.md.",
-  "If the baseline is not archived yet, wait for the handoff from the developer or organizer. Do not create the main spec by hand, and do not mix reconstructing the current state with a new enhancement.": "אם ה-baseline עדיין לא נארכף, המתינו למסירה מהמפתח או מהמארגן. אל תיצרו את המפרט הראשי ביד, ואל תערבבו את שחזור המצב הנוכחי עם שיפור חדש.",
+  "If the baseline is not archived yet, wait for the handoff from the developer or organizer. Do not create the main spec by hand, and do not mix reconstructing the current state with a new enhancement.": "אם ה-baseline עדיין לא אורכב, המתינו למסירה מהמפתח או מהמארגן. אל תיצרו את המפרט הראשי ביד, ואל תערבבו את שחזור המצב הנוכחי עם שיפור חדש.",
   "If the base already contains requirements or changes, confirm with the organizer that it is the legacy base. If you have no access to Word or text export, get a text copy from the organizer and keep the link to the source document.": "אם הבסיס כבר מכיל דרישות או שינויים, ודאו עם המארגן שזהו בסיס ה-legacy. אם אין לכם גישה ל-Word או לייצוא טקסט, בקשו מהמארגן עותק טקסטואלי ושמרו את הקישור למסמך המקור.",
-  "If the sources are not enough to decide, record an open question for the product owner.": "אם המקורות לא מאפשרים להחליט, רשמו את השאלה בפני בעל המוצר."
+  "If the sources are not enough to decide, record an open question for the product owner.": "אם המקורות לא מאפשרים להחליט, רשמו שאלה פתוחה לבעל המוצר."
 }

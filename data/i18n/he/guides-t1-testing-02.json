@@ -15,7 +15,7 @@
   "not from code": "לא מהקוד",
   "invalid input": "קלט שגוי",
   "Expected": "מצופה",
-  "open the requirements folder with the accepted change and the code folder after the workshop. Required:": "פתחו את תיקיית הדרישות עם השינוי שהתקבל ואת תיקיית הקוד לאחר הסדנה. נדרשים",
+  "open the requirements folder with the accepted change and the code folder after the workshop. Required:": "פתחו את תיקיית הדרישות עם השינוי שהתקבל ואת תיקיית הקוד לאחר הסדנה. נדרשים:",
   "Open the accepted change:": "פתחו את השינוי שהתקבל:",
   "a verification plan in the change folder: requirement, condition, data, expected result, where it is checked, and the outcome at the revision.": "תוכנית בדיקות בתיקיית השינוי: דרישה, תנאי, נתונים, תוצאה צפויה, איפה בודקים ותוצאה בגרסה.",
   "Example · verification.md for amount boundaries (learning)": "דוגמה · verification.md עבור גבולות הסכום (תרגול)",

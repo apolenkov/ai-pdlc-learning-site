@@ -20,7 +20,7 @@
   "not a model": "לא מודל",
   "invalid input": "קלט שגוי",
   "no deviations": "אין חריגות",
-  "open the requirements folder with the change and the code folder after the workshop. Required:": "פתחו את תיקיית הדרישות עם השינוי ואת תיקיית הקוד לאחר הסדנה. נדרשים",
+  "open the requirements folder with the change and the code folder after the workshop. Required:": "פתחו את תיקיית הדרישות עם השינוי ואת תיקיית הקוד לאחר הסדנה. נדרשים:",
   "cancels it with a new commit, then": "מבטל אותו בקומיט חדש, ואז",
   "relative to": "ביחס ל",
   "before the next step. Write the commands, output, and result into": "לפני השלב הבא. את הפקודות, הפלט והתוצאה רשמו בקובץ",

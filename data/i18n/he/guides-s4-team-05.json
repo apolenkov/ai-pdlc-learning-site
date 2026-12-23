@@ -6,7 +6,7 @@
   ". If the metadata is missing, confirm the name with the tech lead.": "אם המטא-נתונים חסרים, אשרו את השם עם המוביל הטכני.",
   "and exit code 0. Before the change exists on the provided base, the same command returns exit code 1. For another MR, use the change name from its diff and the name of its Store.": "וקוד יציאה 0. לפני שהשינוי קיים בבסיס שסופק, אותה פקודה מחזירה קוד יציאה 1. ב-MR אחר השתמשו בשם השינוי מה-diff שלו ובשם ה-Store שלו.",
   "To check all specs and active changes, run this from the root of the registered Store:": "כדי לבדוק את כל המפרטים והשינויים הפעילים, הריצו את הפקודה בתיקייה הראשית של ה־Store הרשום:",
-  "Use the named check to gate the MR. For the overall check, verify the count and names of the items validated.": "השתמשו בבדיקה לפי שם כדי לשער את ה-MR. בבדיקה הכללית ודאו את מספר הפריטים שנבדקו ואת שמותיהם.",
+  "Use the named check to gate the MR. For the overall check, verify the count and names of the items validated.": "השתמשו בבדיקה לפי שם כתנאי לאישור ה-MR. בבדיקה הכללית ודאו את מספר הפריטים שנבדקו ואת שמותיהם.",
   "and check": "ובדקו את",
   ". Find the other two SHAs in": "מצאו את שני ה-SHA האחרים ב־",
   "and": "ו־",

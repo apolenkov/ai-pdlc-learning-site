@@ -6,11 +6,11 @@
   "Purpose: not included in the requirements; the edit history has no entry about a change of purpose, and the page's last edit does not show when the decision was made; the question is in proposal.md.": "מטרה: אינה נכללת בדרישות; בהיסטוריית העריכות אין רשומה על שינוי מטרה, והעריכה האחרונה של הדף אינה מראה מתי התקבלה ההחלטה; השאלה ב-proposal.md.",
   "Initial values: 3,000,000 ₽, 16%, 240 months, result “—”.": "ערכים התחלתיים: 3 000 000 ₽, 16%, 240 חודשים, תוצאה «—».",
   "The product owner approves; the analyst and tech lead leave mandatory comments; the architect comments on triggers or a dispute and resolves the dispute.": "בעל המוצר מאשר; האנליסט והמוביל הטכני משאירים הערות חובה; הארכיטקט מעיר לפי טריגרים או במחלוקת ומכריע במחלוקת.",
-  "Error: as is now — a generic message and the previous result stay on screen; this is a known defect fixed by Intent 1. Also check an empty amount, a negative rate, and a rate above 100.": "שגיאה: כמו עכשיו — הודעה כללית והתוצאה הקודמת נשארות על המסך; זו תקלה ידועה שתוקנה בכוונה 1. בדקו גם סכום ריק, ריבית שלילית וריבית מעל 100.",
+  "Error: as is now — a generic message and the previous result stay on screen; this is a known defect fixed by Intent 1. Also check an empty amount, a negative rate, and a rate above 100.": "שגיאה: כמו עכשיו — הודעה כללית והתוצאה הקודמת נשארות על המסך; זו תקלה ידועה שתתוקן בכוונה 1. בדקו גם סכום ריק, ריבית שלילית וריבית מעל 100.",
   "Check your decisions against the list:": "בדקו את ההחלטות שלכם לפי הרשימה:",
   "Check that every decision names its source, tasks.md contains only the reconciliation actually performed, and the main specification is not edited by hand. Worked example:": "בדקו שכל החלטה מציינת את המקור שלה, ש-tasks.md מכיל רק את ההתאמה שבוצעה בפועל, ושהמפרט הראשי אינו נערך ביד. דוגמה פתורה:",
   "Term: observations outrank documents — a whole number of months from 1, with no upper limit; the term limit is a separate change.": "תקופה: תצפיות חשובות יותר מהמסמכים — מספר שלם של חודשים מ-1, ללא גבול עליון; הגבלת התקופה היא שינוי נפרד.",
-  "acceptance rule and merge request guide": "כלל הקבלה ובקשת המיזוג",
+  "acceptance rule and merge request guide": "כלל הקבלה ומדריך בקשת המיזוג",
   "resolution of the six discrepancies and a preview of the main specification": "פתרון שש הסתירות ותצוגה מקדימה של המפרט הראשי",
   "Start": "להתחיל"
 }
