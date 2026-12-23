@@ -1,6 +1,6 @@
 {
   ". In the “Intent and plan” course, use the template linked below. In the analysis course, steps 1–3 refine the first request, while step 5, “Product context,” uses the second request about the amount limit.": ". בקורס \"כוונה ותוכנית\", השתמשו בתבנית המקושרת למטה. בקורס הניתוח, שלבים 1–3 מחדדים את הבקשה הראשונה, ואילו שלב 5, \"הקשר המוצר\", משתמש בבקשה השנייה על מגבלת הסכום.",
-  "The": "ה",
+  "The": "התיקייה",
   "Original request and answers": "הבקשה המקורית והתשובות",
   "Short analysis course template": "תבנית קצרה לקורס ניתוח",
   "Amount limit from the bank system": "מגבלת הסכום ממערכת הבנק",
@@ -13,8 +13,8 @@
   "Credit Calculator Learning Requests": "בקשות לדוגמה למחשבון האשראי",
   "Credit Calculator Learning Requests · Example · AI PDLC Learning": "בקשות לדוגמה למחשבון האשראי · דוגמה · AI PDLC Learning",
   "Intent and plan course template (intent.md)": "תבנית הקורס \"כוונה ותוכנית\" (intent.md)",
-  "folder contains one Intent per independent request. A new lesson refines that same Intent. Its meaning is agreed with the initiator and decision owner, and earlier versions remain visible in Git history.": "תיקייה מכילה כוונה אחת לכל בקשה עצמאית. שיעור חדש מחדד את אותה הכוונה. משמעותה מתואמת עם היוזם ואחראי ההחלטה, והגרסאות הקודמות נשארות גלויות בהיסטוריית Git.",
-  "— how the Intent is refined over steps 1–3 of the analysis course.": "— כיצד הכוונה מחדדת בשלבים 1–3 בקורס הניתוח.",
+  "folder contains one Intent per independent request. A new lesson refines that same Intent. Its meaning is agreed with the initiator and decision owner, and earlier versions remain visible in Git history.": "מכילה כוונה אחת לכל בקשה עצמאית. שיעור חדש מחדד את אותה הכוונה. משמעותה מתואמת עם היוזם ואחראי ההחלטה, והגרסאות הקודמות נשארות גלויות בהיסטוריית Git.",
+  "— how the Intent is refined over steps 1–3 of the analysis course.": "— כיצד הכוונה מחודדת בשלבים 1–3 בקורס הניתוח.",
   "— source material for writing your own Intent.": "— חומר מקור לכתיבת הכוונה שלכם.",
   "— an Intent example for the “Intent and plan” course.": "— דוגמה לכוונה לקורס \"כוונה ותוכנית\".",
   "— the next request for step 5 of the analysis course.": "— הבקשה הבאה לשלב 5 של קורס הניתוח."

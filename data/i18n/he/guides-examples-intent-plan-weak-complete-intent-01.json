@@ -1,5 +1,5 @@
 {
-  "), but a reviewer returns the document to the Product owner:": "), אך המבקר מחזיר את המסמך לבעל המוצר:",
+  "), but a reviewer returns the document to the Product owner:": "), אך סוקר מחזיר את המסמך לבעל המוצר:",
   "Baseline: not determined; no measurements are available": "בסיס: לא נקבע – אין מדידות",
   "Source: Product owner’s email and Support’s answers": "מקור: מכתב של בעל המוצר ותגובות מהתמיכה.",
   "Customers see the button": "הלקוחות רואים את הכפתור",
@@ -18,7 +18,7 @@
   "Complete but Weak Intent: a “Clear” Button": "ניסוח כוונה מלא אך חלש: הכפתור ״ניקוי״",
   "Complete but Weak Intent: a “Clear” Button · Example · AI PDLC Learning": "ניסוח כוונה מלא אך חלש: הכפתור ״ניקוי״ · דוגמה · AI PDLC Learning",
   "The position is selected": "המיקום נבחר",
-  "Set the button position": "מיקום הכפתור",
+  "Set the button position": "קביעת מיקום הכפתור",
   "Assistant (analyst): The analyst helps with questions and boundaries": "מסייע (אנליסט): האנליסט מסייע עם שאלות וגבולות.",
   "There are no risks.": "אין סיכונים.",
   "Download .md (weak-complete-intent.md)": "להוריד את הקובץ .md (weak-complete-intent.md)",
@@ -26,10 +26,10 @@
   "A complete but weak Intent example for step 4, “Review and approval.”": "דוגמה לכוונה מלאה אך חלשה לשלב 4, \"סקירה ואישור\".",
   "Measurement method: check the feedback": "שיטת מדידה: נבדוק לפי משוב",
   "Review date: later": "מועד הבדיקה: בהמשך",
-  "The structure is complete and the linter accepts it (the check command is in": "המבנה שלם והבדיקה האוטומטית מקבלת אותו (פקודת הבדיקה נמצאת ב-",
+  "The structure is complete and the linter accepts it (the check command is in": "המבנה שלם והלינטר מקבל אותו (פקודת הבדיקה נמצאת ב-",
   "Do not change the formula.": "לא משנים את הנוסחה.",
   "Target: customers like it": "יעד: הלקוחות אוהבים את זה",
   "The “Problem” section already states a solution. It does not include the user’s words or explain what gets in the way.": "סעיף \"הבעיה\" כבר מציג פתרון. אין בו את מילות המשתמש ואין הסבר מה מפריע.",
-  "The boundaries and questions are vague. It is unclear what will stay unchanged or who should answer the questions.": "גבולות ושאלות ללא פרטים: לא ברור מה לא משתנה ומי צריך לברר.",
-  "The effect cannot be measured: the metric has no number, the target has no due date, and the measurement method has no source.": "אין אפשרות למדוד: מדד ללא מספר, מטרה ללא זמן, שיטה ללא מקור;"
+  "The boundaries and questions are vague. It is unclear what will stay unchanged or who should answer the questions.": "גבולות ושאלות ללא פרטים: לא ברור מה לא משתנה ומי צריך לענות על השאלות.",
+  "The effect cannot be measured: the metric has no number, the target has no due date, and the measurement method has no source.": "אי אפשר למדוד את ההשפעה: למדד אין מספר, ליעד אין מועד, ולשיטת המדידה אין מקור."
 }

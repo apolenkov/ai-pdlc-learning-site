@@ -1,6 +1,6 @@
 {
-  "the acceptance rule and merge request guide": "כלל הקבלה ובקשת המיזוג",
-  "acceptance rule and merge request guide": "כלל הקבלה ובקשת המיזוג",
+  "the acceptance rule and merge request guide": "כלל הקבלה ומדריך בקשת המיזוג",
+  "acceptance rule and merge request guide": "כלל הקבלה ומדריך בקשת המיזוג",
   "the learning kit. Without installed dependencies, npm may run a global OpenSpec of a different version or fail to choose the executable. If the version does not match, check the installation and CLI path before continuing.": "ערכת התרגול. ללא התקנת תלויות npm עלול להפעיל OpenSpec גלובלי מגרסה אחרת או להיכשל בבחירת קובץ ההרצה. אם הגרסה אינה תואמת, בדקו את ההתקנה ואת נתיב ה-CLI לפני ההמשך.",
   "Review": "סקירה",
   "Change": "שינוי",

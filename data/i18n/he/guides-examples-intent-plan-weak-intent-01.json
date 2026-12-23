@@ -2,7 +2,7 @@
   "We will clarify the boundaries during the work.": "נבהיר את הגבולות במהלך העבודה.",
   "To be filled in during step 3.": "יש למלא בשלב 3.",
   "Source: Product owner’s email": "מקור: מכתב של בעל המוצר",
-  "Customers like the button. We will show the exact effect later.": "ללקוחות ימצא חן הכפתור. נציג את ההשפעה המדויקת בהמשך.",
+  "Customers like the button. We will show the exact effect later.": "הכפתור מוצא חן בעיני הלקוחות. נציג את ההשפעה המדויקת בהמשך.",
   "Customers see a “Clear” button.": "לקוחות רואים כפתור \"ניקוי\".",
   "We need a “Clear” button in the calculator.": "צריך כפתור \"ניקוי\" במחשבון.",
   "Assistant (analyst): Not determined": "עוזר (אנליסט): לא מוגדר",
@@ -11,5 +11,5 @@
   "Weak Intent: a “Clear” Button": "ניסוח כוונה חלש: הכפתור ״ניקוי״",
   "Weak Intent: a “Clear” Button · Example · AI PDLC Learning": "ניסוח כוונה חלש: הכפתור ״ניקוי״ · דוגמה · AI PDLC Learning",
   "This is a weak Intent: the problem already contains a proposed solution, the effect has no measure, there are no boundaries, and questions have no owners. A reviewer returns this document to the Product owner. The people are fictional. Original request:": "זו כוונה חלשה: הבעיה כבר מכילה פתרון מוצע, להשפעה אין מדד, אין גבולות ולשאלות אין אחראים. סוקר מחזיר את המסמך לבעל המוצר. האנשים בדויים. הבקשה המקורית:",
-  "A weak Intent example that shows what to avoid.": "דוגמה חלשה של תיעוד כוונה: לא ככה כותבים."
+  "A weak Intent example that shows what to avoid.": "דוגמה לכוונה חלשה שמראה ממה להימנע."
 }

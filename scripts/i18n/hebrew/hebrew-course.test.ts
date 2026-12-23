@@ -68,7 +68,18 @@ const numbers = (value: string): string[] =>
     .map((number) => number.replace(/[ \u00a0\u202f,](?=\d{3}(?:\D|$))/gu, '').replace(',', '.'))
     .sort();
 
-const missingTerms = (source: string, translated: string): string[] => {
+/** The words of the first list that the second one has fewer times. */
+const wordsOnlyIn = (words: readonly string[], other: readonly string[]): string[] => {
+  const rest = [...other];
+  return words.filter((word) => {
+    const at = rest.indexOf(word);
+    if (at !== -1) rest.splice(at, 1);
+    return at === -1;
+  });
+};
+
+/** English is the original: Hebrew may keep one more Latin word than the Russian text, but only a word of the English one. */
+const missingTerms = (source: string, translated: string, english = ''): string[] => {
   // Catalog keys collapse whitespace, while copyable translations retain their line breaks.
   const normalized = normalizeTranslationText(translated);
   const expectedSource = source
@@ -98,7 +109,9 @@ const missingTerms = (source: string, translated: string): string[] => {
   const targetTerms = latinTerms(
     translated.replace(/([א-ת\p{Script=Cyrillic}])[-־](?=[A-Za-z.@])/gu, '$1'),
   );
-  if (sourceTerms.sort().join('|') !== targetTerms.sort().join('|')) missing.push('Latin tokens');
+  const foreign = wordsOnlyIn(wordsOnlyIn(targetTerms, sourceTerms), latinTerms(english));
+  if (wordsOnlyIn(sourceTerms, targetTerms).length > 0 || foreign.length > 0)
+    missing.push('Latin tokens');
   const sourceTerminals = source.match(/терминал/giu) ?? [];
   const translatedTerminals = translated.match(/טרמינל|מסוף|קונסולה/gu) ?? [];
   if (/В терминале/iu.test(source) && translatedTerminals.length === 0) missing.push('terminal');
@@ -160,6 +173,14 @@ await test('a Hebrew text without a Russian pair keeps the numbers and file name
   assert.deepEqual(missingEnglishLiterals('Tested on 2023-06-14', 'נבדק ב-14.06.2023'), []);
 });
 
+await test('a Hebrew text keeps every Latin word of the Russian one and adds only words of the English one', () => {
+  const russian = 'статья о Git на Хабре';
+  const english = 'an article about Git on Habr';
+  assert.deepEqual(missingTerms(russian, 'מאמר על Git באתר Habr', english), []);
+  assert.deepEqual(missingTerms(russian, 'מאמר על Git באתר Medium', english), ['Latin tokens']);
+  assert.deepEqual(missingTerms(russian, 'מאמר באתר Habr', english), ['Git', 'Latin tokens']);
+});
+
 // Latin words stand out only against Cyrillic, so the Hebrew text is compared with the Russian one of the same phrase.
 await test('Hebrew catalogs preserve Latin terms, code literals and numbers of the Russian text', async () => {
   const dir = 'data/i18n/he';
@@ -184,7 +205,7 @@ await test('Hebrew catalogs preserve Latin terms, code literals and numbers of t
       comparedWithRussian += 1;
       const variants = russian.map((source) => ({
         source,
-        missing: missingTerms(source, translated),
+        missing: missingTerms(source, translated, key),
       }));
       // One English phrase may have several Russian texts; the Hebrew one follows any of them.
       if (variants.every(({ missing }) => missing.length > 0))
