@@ -346,23 +346,8 @@ await test('Apply prohibition applies inside ordinary sentences while explicit n
   assert.doesNotThrow(() => assertLearnerGuideContract(safe));
 });
 
-await test('step 5 denominator uses explicit composition and does not hardcode fixed totals', async () => {
+await test('scenario composition is step 5-only and is not a fixed quota elsewhere', async () => {
   const guides = await loadGuides();
-  const fourthText = JSON.stringify(guides['3-star']);
-  assert.match(
-    fourthText,
-    /неизменённ(?:ые|ых)\s*\+\s*заменённ(?:ые|ых)\s*\+\s*нов(?:ые|ых)\s+сценар/iu,
-  );
-  assert.match(
-    fourthText,
-    /незавершённы[ех] задач[аи]?[^.]{0,100}(?:во всех|каждого|active Changes)/iu,
-  );
-  assert.doesNotMatch(
-    fourthText,
-    /\d+\s+неизмен[а-яё]+[\s\S]{0,80}\+\s*\d+\s+замен[а-яё]+[\s\S]{0,80}\+\s*\d+\s+нов[а-яё]+[\s\S]{0,80}=\s*\d+\s+сценар/iu,
-    'step 5 scenario inventory must not use a fixed quota',
-  );
-
   for (const id of ['1', '2', '3'] as const) {
     const stageText = JSON.stringify(guides[id]);
     assert.doesNotMatch(

@@ -7,6 +7,7 @@ import {
   examples,
   collapsedAction,
   stepDisclosures,
+  assertVsCodeCloneNames,
 } from './learner-guide-contract-common.ts';
 import type { LearnerGuides, LearnerStep } from '../../learner-guide-types.ts';
 // jscpd:ignore-end
@@ -44,14 +45,21 @@ const assertStageOneEntry = (guides: LearnerGuides): LearnerStep => {
   return firstEntry;
 };
 
+const assertStageOneSaveVisible = (firstSave: LearnerStep): void => {
+  const firstSaveVisible = firstSave.actions
+    .filter((action) => !collapsedAction(action))
+    .join('\n');
+  for (const ui of ['Source Control', 'Stage Changes', 'Commit'])
+    assert.ok(
+      firstSaveVisible.includes(ui),
+      `step 1 save visible route must name ${ui} through VS Code Source Control`,
+    );
+};
+
 const assertStageOneSave = (guides: LearnerGuides): void => {
   const firstSave = guides['1'].steps.find((step) => step.title.startsWith('Сверьте с образцом'));
   assert.ok(firstSave, 'step 1 save step is missing');
-  assert.match(
-    firstSave.actions.filter((action) => !collapsedAction(action)).join('\n'),
-    /Source Control/u,
-    'step 1 must run the visible save route through VS Code Source Control',
-  );
+  assertStageOneSaveVisible(firstSave);
   const firstSaveAdvanced = firstSave.advanced ?? '';
   assert.match(
     firstSaveAdvanced,
@@ -65,8 +73,8 @@ const assertStageOneSave = (guides: LearnerGuides): void => {
   );
   assert.match(
     firstSaveAdvanced,
-    /git diff --cached --check<\/code><\/pre>[^]*?git diff --cached<\/code><\/pre>[^]*?git commit -m &quot;docs: уточнить результат при ошибке ввода&quot;<\/code><\/pre>/u,
-    'step 1 terminal route must inspect the staged diff before the expected commit',
+    /git add specification\.md[^]*?git diff --cached --check<\/code><\/pre>[^]*?git diff --cached<\/code><\/pre>[^]*?git commit -m &quot;docs: уточнить результат при ошибке ввода&quot;<\/code><\/pre>/u,
+    'step 1 terminal route must stage, inspect the staged diff and then commit',
   );
   assert.doesNotMatch(
     examples(firstSave),
@@ -88,7 +96,26 @@ const assertStageOnePush = (guides: LearnerGuides, firstEntry: LearnerStep): Lea
     /git rev-parse HEAD[\s\S]*git status --short/u,
     '1: the advanced variant keeps exact-SHA and clean-tree evidence',
   );
+  assert.match(
+    firstPush.advanced ?? '',
+    /git rev-parse HEAD[\s\S]*git status --short[\s\S]*git push -u origin/u,
+    '1: the advanced variant checks the exact SHA and clean tree before pushing',
+  );
+  assert.equal(
+    (firstPush.advanced ?? '').match(/git rev-parse HEAD/gu)?.length ?? 0,
+    1,
+    'step 1 keeps exactly one exact-SHA command in its advanced route',
+  );
   const r1VisibleActions = firstEntry.actions.filter((action) => !collapsedAction(action));
+  assertVsCodeCloneNames(
+    r1VisibleActions.join('\n'),
+    'step 1 entry clones the learner fork through VS Code',
+  );
+  assert.match(
+    r1VisibleActions.join('\n'),
+    /Create new branch|Create Branch|новую ветку/iu,
+    'step 1 entry creates the personal branch through the VS Code UI',
+  );
   const r1ForkIndex = r1VisibleActions.findIndex((action) =>
     /<strong>Fork<\/strong>/u.test(action),
   );
@@ -132,7 +159,11 @@ const assertStageOnePush = (guides: LearnerGuides, firstEntry: LearnerStep): Lea
 const assertStageOneRequirements = (guides: LearnerGuides, firstPush: LearnerStep): void => {
   const r1Edit = guides['1'].steps.find((step) => step.title.startsWith('Уточните правило'));
   assert.ok(r1Edit, 'step 1 requirements step is missing');
-  assert.match(prose(r1Edit), /«ПРАВИЛА»/u, '1: requirements must keep the «Правила» subsection');
+  assert.match(
+    r1Edit.actions.join(' '),
+    /подраздел[^.]{0,40}«ПРАВИЛА»/iu,
+    '1: requirements must keep the «Правила» subsection',
+  );
   assert.match(
     prose(r1Edit),
     /всего пять сценариев/iu,
@@ -168,6 +199,12 @@ export const assertStageOne = (guides: LearnerGuides): void => {
   assertStageOneSave(guides);
   const firstPush = assertStageOnePush(guides, firstEntry);
   assertStageOneRequirements(guides, firstPush);
+  for (const step of guides['1'].steps)
+    assert.doesNotMatch(
+      examples(step),
+      /^git (?:clone|switch|add|commit|push|diff|status|rev-parse)\b/mu,
+      `1 «${step.title}»: terminal commands belong in step.advanced, not a visible example`,
+    );
 };
 
 /** steps 1–2 visible routes never demand a manual full SHA. */

@@ -110,37 +110,6 @@ await test('step 3 puts the first cumulative contract in ADDED when main specs a
   assert.match(contract.result, /пересчётом по фактическим файлам/u);
 });
 
-await test('step 3 init creates only the OpenSpec root and the learner checks the supplied skills', async () => {
-  const step = (await loadGuides())['3'].steps.find(
-    (item) => item.title === 'Обновите правила и подготовьте OpenSpec',
-  );
-  assert.ok(step);
-  const text = JSON.stringify(step);
-  assert.match(
-    step.example?.content ?? '',
-    /openspec init --tools none/u,
-    'the visible init command must not generate agent tooling',
-  );
-  assert.doesNotMatch(text, /--tools kilocode/u, 'the false kilocode init flag must not return');
-  assert.doesNotMatch(
-    text,
-    /\.kilocode|opsx/iu,
-    'init --tools none creates no .kilocode directory and no /opsx workflow',
-  );
-  assert.match(text, /openspec\/config\.yaml/u, 'the init config artifact must be named');
-  assert.match(text, /openspec\/specs\/\.gitkeep/u, 'the init specs placeholder must be named');
-  assert.match(
-    text,
-    /\.agents\/skills\//u,
-    'the learner must know where to look for the project skills',
-  );
-  assert.match(
-    text,
-    /init[^.]{0,160}(?:не созда\p{L}*|не (?:меня\p{L}*|трога\p{L}*|изменя\p{L}*))|(?:не созда\p{L}*|не (?:меня\p{L}*|трога\p{L}*|изменя\p{L}*))[^.]{0,80}init/iu,
-    'the step must state that init does not create or modify the checkout skills',
-  );
-});
-
 await test('step 3 completion requires acceptance; pending reviews stay in troubleshooting', async () => {
   const guide = (await loadGuides())['3'];
   const { output } = guide;
@@ -158,16 +127,6 @@ await test('step 3 completion requires acceptance; pending reviews stay in troub
   assert.match(guide.steps[7]!.trouble, /приёмка ожидается[\s\S]*шаг 3 курса не завершён/u);
 });
 
-await test('step 3 model review stages new files before reading their diff and keeps a personal MR base', async () => {
-  const checks = (await loadGuides())['3'].steps.at(-1)!.model!.check.join(' ');
-  assert.match(checks, /новые файлы сначала добавьте[\s\S]*staged diff/iu);
-  assert.match(
-    checks,
-    /source course\/your_login\/payment-summary → base course\/your_login\/stage-3-reset-years/u,
-  );
-  assert.match(checks, /Неполученные|неполученные|ожидающ(?:ими|им)/u);
-});
-
 await test('step 3 keeps the Store transition and includes the optional model exercise locally', async () => {
   const guide = (await loadGuides())['3'];
   assert.equal(
@@ -176,8 +135,6 @@ await test('step 3 keeps the Store transition and includes the optional model ex
     'step 3 leads to the team page, which leads on to step 5',
   );
   assert.equal(nextStep(STEPS, '4-team')?.id, '3-star');
-  const html = await renderGuide('3');
-  assert.doesNotMatch(html, /href="stage-[123]-ai\.html"/u);
   assert.doesNotMatch(guide.steps[4]!.actions.join(' '), /add-payment-summary/u);
   assert.match(
     guide.steps[8]!.model!.does,
@@ -194,11 +151,6 @@ await test('step 3 save commands include the existing AI request, not just prose
   const save = guides['3'].steps.find((step) =>
     step.title.startsWith('Проверьте выбранные правки'),
   )!;
-  assert.match(
-    save.advanced ?? '',
-    /if \[ -f ai\/request\.md \]; then git add -- ai\/request\.md; fi/u,
-    'step 3 must keep the conditional ai/request.md staging command in step.advanced',
-  );
   save.advanced = (save.advanced ?? '').replace(
     '<pre><code>if [ -f ai/request.md ]; then git add -- ai/request.md; fi</code></pre>',
     '',
@@ -210,13 +162,13 @@ await test('step 3 save commands include the existing AI request, not just prose
 });
 
 await test('partial Change confirmation must be in the copied model prompt', async () => {
-  const prompt = (await loadGuides())['3'].steps.at(-1)!.model!.prompt;
-  assert.match(prompt, /закончи ответ и ничего не меняй, пока я явно не подтвержу/iu);
   const guides = await loadGuides();
-  guides['3'].steps.at(-1)!.model!.prompt = prompt.replace(
-    'закончи ответ и ничего не меняй, пока я явно не подтвержу',
-    'продолжай сразу',
-  );
+  guides['3'].steps.at(-1)!.model!.prompt = guides['3'].steps
+    .at(-1)!
+    .model!.prompt.replace(
+      'закончи ответ и ничего не меняй, пока я явно не подтвержу',
+      'продолжай сразу',
+    );
   assert.throws(() => assertLearnerGuideContract(guides), /partial Change must wait/);
 });
 

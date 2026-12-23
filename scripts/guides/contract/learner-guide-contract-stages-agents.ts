@@ -203,8 +203,13 @@ export const assertStepModels = (guides: LearnerGuides): void => {
   );
   assert.match(
     continuation.check.join('\n'),
-    /staged diff/u,
-    'step 3 model: review must include new untracked planning files',
+    /новые файлы сначала добавьте[\s\S]*staged diff/iu,
+    'step 3 model: review covers new untracked planning files',
+  );
+  assert.match(
+    continuation.check.join('\n'),
+    /Неполученные|неполученные|ожидающ(?:ими|им)/u,
+    'step 3 model: human re-check names pending approvals',
   );
   assert.doesNotMatch(
     `${continuation.prompt}\n${continuation.check.join('\n')}`,

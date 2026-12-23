@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {
   collapsedAction,
+  examples,
   stepDisclosures,
   assertVsCodeCloneNames,
 } from './learner-guide-contract-common.ts';
@@ -98,6 +99,11 @@ const assertStageFourClone = (fourthEntryActions: string, fourthEntryVisible: st
 
 const assertStageFourFallback = (fourthEntry: LearnerStep, fourthEntryActions: string): void => {
   const fourthEntryAdvanced = fourthEntry.actions.join('\n');
+  assert.equal(
+    fourthEntryAdvanced.match(/\bgit clone\b/gu)?.length ?? 0,
+    1,
+    'step 5 entry actions keep one clone command',
+  );
   if (/git clone/u.test(fourthEntryAdvanced)) {
     assert.match(
       fourthEntryAdvanced,
@@ -115,6 +121,11 @@ const assertStageFourFallback = (fourthEntry: LearnerStep, fourthEntryActions: s
       'step 5 terminal clone must not use the meta-repository as origin',
     );
   }
+  assert.doesNotMatch(
+    `${fourthEntryActions}\n${fourthEntry.advanced ?? ''}\n${examples(fourthEntry)}`,
+    /git clone[^<&\n]*--branch/u,
+    'step 5 step 1 must not clone with --branch onto a hardcoded base',
+  );
   const fourthFallback = stepDisclosures(fourthEntry).filter(
     (action) => collapsedAction(action) && /ветка не скопировалась в форк/u.test(action),
   );
@@ -150,6 +161,11 @@ const assertStageFourFallback = (fourthEntry: LearnerStep, fourthEntryActions: s
     organizer,
     /получает ровно эту ветку из upstream[\s\S]*FETCH_HEAD с IMPORT_BASE_SHA[\s\S]*Только при совпадении[\s\S]*от проверенного FETCH_HEAD[\s\S]*публикует её в origin/u,
     'organizer recovery must pin the fetched source before creating and publishing the base',
+  );
+  assert.match(
+    organizer,
+    /origin точно равен FORK_REPOSITORY_URL[\s\S]*upstream точно равен META_REPOSITORY_URL[\s\S]*IMPORT_BASE_BRANCH отсутствует в origin[\s\S]*FETCH_HEAD с IMPORT_BASE_SHA[\s\S]*Только при совпадении[\s\S]*публикует её в origin/u,
+    'organizer recovery preserves exact remotes, absent destination and exact source SHA checks',
   );
   assert.match(
     organizer,

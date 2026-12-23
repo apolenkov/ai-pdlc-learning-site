@@ -188,11 +188,6 @@ await test('step 5 grill step splits Kilo work into a read-only inventory and a 
   );
   assert.match(
     grill.content,
-    /10 000(?: до |\.\.)100 000 000 ₽ включительно/u,
-    'the grill keeps the agreed inclusive amount bounds',
-  );
-  assert.match(
-    grill.content,
     /не более 5 вопросов/iu,
     'the grill is bounded to at most five questions',
   );

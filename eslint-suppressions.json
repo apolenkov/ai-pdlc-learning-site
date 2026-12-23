@@ -1458,10 +1458,10 @@
       "count": 2
     },
     "max-depth": {
-      "count": 13
+      "count": 10
     },
     "max-params": {
-      "count": 3
+      "count": 2
     },
     "no-continue": {
       "count": 4
@@ -1470,7 +1470,7 @@
       "count": 1
     },
     "sonarjs/cognitive-complexity": {
-      "count": 6
+      "count": 5
     }
   },
   "scripts/guides/learner-guide-final-review.test.ts": {
@@ -1489,12 +1489,6 @@
   },
   "scripts/guides/learner-guide-fork-route.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
-      "count": 14
-    },
-    "@typescript-eslint/prefer-includes": {
-      "count": 5
-    },
-    "no-continue": {
       "count": 1
     },
     "simple-import-sort/imports": {
@@ -1591,7 +1585,7 @@
       "count": 2
     },
     "@typescript-eslint/no-non-null-assertion": {
-      "count": 24
+      "count": 22
     },
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 4
@@ -1674,7 +1668,7 @@
   },
   "scripts/guides/learner-guide-stage-four-entry.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
-      "count": 7
+      "count": 6
     },
     "@typescript-eslint/prefer-includes": {
       "count": 1
@@ -1689,9 +1683,6 @@
     },
     "@typescript-eslint/no-non-null-assertion": {
       "count": 2
-    },
-    "@typescript-eslint/prefer-includes": {
-      "count": 1
     },
     "@typescript-eslint/prefer-regexp-exec": {
       "count": 2
@@ -1824,7 +1815,7 @@
   },
   "scripts/guides/learner-guide-vscode-route.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
-      "count": 15
+      "count": 8
     },
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 3
@@ -2697,9 +2688,6 @@
     "@typescript-eslint/no-non-null-assertion": {
       "count": 42
     },
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 4
-    },
     "no-param-reassign": {
       "count": 13
     }
@@ -2748,16 +2736,7 @@
   },
   "scripts/lessons/lesson-observation.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
-      "count": 12
-    },
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 1
-    },
-    "no-nested-ternary": {
-      "count": 1
-    },
-    "simple-import-sort/imports": {
-      "count": 1
+      "count": 10
     },
     "sonarjs/cognitive-complexity": {
       "count": 1
@@ -2830,10 +2809,7 @@
   },
   "scripts/lessons/lesson-release.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
-      "count": 27
-    },
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 1
+      "count": 24
     },
     "max-depth": {
       "count": 1
@@ -2904,12 +2880,9 @@
   },
   "scripts/lessons/lesson-testing.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
-      "count": 10
+      "count": 6
     },
     "@typescript-eslint/prefer-includes": {
-      "count": 1
-    },
-    "@typescript-eslint/prefer-regexp-exec": {
       "count": 1
     },
     "simple-import-sort/imports": {
