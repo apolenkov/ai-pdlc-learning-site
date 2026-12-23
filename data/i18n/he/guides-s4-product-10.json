@@ -76,7 +76,7 @@
   "with your login.": "עם שם המשתמש שלכם.",
   "are linked": "מקושרים",
   "link": "לקשר",
-  "on the left are the meta-repository files;": "בצד שמאל – קבצי המאגר־העל;",
+  "on the left are the meta-repository files;": "בצד שמאל – קבצי מאגר־העל;",
   "contains the requirements and the course context. The historical name Store": "מכיל את הדרישות ואת הקשר הקורס. השם ההיסטורי Store",
   "create": "צרו",
   "is kept for the issued kit; it does not merge meta-repo and Store in the working model. The verified baseline and the kit's links are prepared by the organizer — an architect, tech lead or developer. The training kit is two working copies of repositories side by side: you clone your personal copy of the requirements repository through VS Code from the issued branch, and the skill prepares the code copy. You do not need to create a third folder for this kit.": "נשמר עבור הערכה שהונפקה; הוא אינו מאחד את meta-repo ואת Store במודל העבודה. המארגן — ארכיטקט, המוביל הטכני או מפתח — מכין את הבסיס המאומת ואת הקישורים של הערכה. ערכת התרגול היא שני עותקי עבודה של מאגרים זה לצד זה: אתם משכפלים ב-VS Code את העותק האישי שלכם של מאגר הדרישות מהענף שהונפק, והמיומנות מכינה את עותק הקוד. אין צורך ליצור תיקייה שלישית לערכה הזו.",
