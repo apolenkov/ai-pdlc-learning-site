@@ -25,7 +25,7 @@
   "Open a new Kilo task in the same requirements folder and send the review message. Pass open questions to the product owner.": "פתחו משימת Kilo חדשה באותה תיקיית דרישות ושלחו את הודעת הבדיקה. העבירו שאלות פתוחות לבעל המוצר.",
   "The latest version was approved and merged into the issued base branch.": "הגרסה האחרונה אושרה ומוזגה לענף הבסיס שהונפק.",
   "The request in your fork is marked Merged, its target is your": "הבקשה בפורק שלכם מסומנת Merged, והיעד שלה הוא הענף",
-  ", not main. The product owner approval and the comments of the analyst, the tech lead and the architect are on the latest version.": "שלכם, לא main. אישור בעל המוצר וההערות של האנליסט, המוביל הטכני והארכיטקט נמצאים על הגרסה האחרונה.",
+  ", not main. The product owner approval and the comments of the analyst, the tech lead and the architect are on the latest version.": ", ענף הבסיס שהונפק לכם, ולא main. אישור בעל המוצר וההערות של האנליסט, המוביל הטכני והארכיטקט נמצאים על הגרסה האחרונה.",
   "A review by a model does not replace people, and an approval covers only the text they have read.": "בדיקה של מודל אינה מחליפה אנשים, ואישור חל רק על הטקסט שקראו.",
   "Without reviewers leave the request open: acceptance is pending. After new commits ask for approval again. With a wrong target, stop and ask the organizer; do not force-push.": "אם אין בודקים, השאירו את הבקשה פתוחה: הקבלה ממתינה. אחרי קומיטים חדשים בקשו אישור מחדש. אם היעד שגוי, עצרו ושאלו את המארגן; אל תעשו force push.",
   "The change is handed over without implementation: the code is unchanged and .workspace stays read-only.": "השינוי נמסר בלי מימוש: הקוד לא השתנה ו-.workspace נשאר לקריאה בלבד.",

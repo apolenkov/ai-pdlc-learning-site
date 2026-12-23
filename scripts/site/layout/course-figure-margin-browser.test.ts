@@ -233,3 +233,33 @@ await test('a card picked on a phone brings its description to the screen', asyn
     );
   }
 });
+
+await test('no diagram of the Git lesson hides a part of itself on a computer', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'course-figure-fit-');
+  await page.setViewport({ width: 1440, height: 900 });
+  for (const language of LANGUAGES) {
+    await page.goto(`${origin}/${language}/guides/p2-git.html`, { waitUntil: 'load' });
+    const hidden = await page.$$eval('main details', (folds) => {
+      for (const fold of folds) fold.setAttribute('open', '');
+      return [...document.querySelectorAll('.course-figure__viewport')]
+        .map((view) => view.scrollWidth - view.clientWidth)
+        .filter((overflow) => overflow > 1);
+    });
+    assert.deepEqual(hidden, [], language);
+  }
+});
+
+await test('the skip link of the presentation stands above the menu', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'deck-skip-link-');
+  for (const language of LANGUAGES)
+    for (const width of [1440, 320]) {
+      await page.setViewport({ width, height: 900 });
+      await page.goto(`${origin}/${language}/analytics-process-sdd.html`, { waitUntil: 'load' });
+      await page.focus('.skip-link');
+      const onTop = await page.$eval('.skip-link', (link) => {
+        const { left, top, width: wide, height } = link.getBoundingClientRect();
+        return document.elementFromPoint(left + wide / 2, top + height / 2) === link;
+      });
+      assert.ok(onTop, `${language} ${width}px`);
+    }
+});

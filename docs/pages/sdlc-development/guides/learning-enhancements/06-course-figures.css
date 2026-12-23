@@ -430,4 +430,13 @@ ol.course-figure__flow > li + li::before,
     display: grid;
   }
 }
+/* A narrow column of a computer hides half of a diagram just like a phone. */
+@container (width < 760px) {
+  .course-figure__viewport:has(+ .course-figure__flow) {
+    display: none;
+  }
+  .course-figure .course-figure__flow {
+    display: grid;
+  }
+}
 }

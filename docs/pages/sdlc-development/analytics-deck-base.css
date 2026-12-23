@@ -355,9 +355,9 @@
 @layer overrides {
 .skip-link {
   position: fixed;
-  z-index: 30;
+  z-index: 1100; /* above the sticky menu of the site */
   top: var(--space-3);
-  left: var(--space-3);
+  inset-inline-start: var(--space-3);
   width: 1px;
   height: 1px;
   padding: 0;
