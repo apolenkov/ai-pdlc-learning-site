@@ -6046,9 +6046,6 @@
     "@typescript-eslint/consistent-type-definitions": {
       "count": 3
     },
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 4
-    },
     "@typescript-eslint/no-non-null-assertion": {
       "count": 18
     },
@@ -7067,12 +7064,6 @@
     }
   },
   "video/block-map/film/tools/build-vo.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 4
-    },
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
     "simple-import-sort/imports": {
       "count": 1
     }

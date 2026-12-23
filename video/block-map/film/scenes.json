@@ -1,29 +1,29 @@
 [
   {
     "n": "0m",
-    "duration": 17.3,
-    "chapter": "Вступление",
+    "duration": 19.7,
+    "chapter": "Introduction",
     "step": null,
-    "title": "Приветствие",
-    "audio": "assets/vo/scene-0m.mp3",
+    "title": "Welcome",
+    "audio": "assets/vo-en/scene-0m.mp3",
     "header": {
       "mode": "parts",
       "total": 5
     },
-    "audioDuration": 15.72
+    "audioDuration": 18.1
   },
   {
     "n": 0,
-    "duration": 9.5,
-    "chapter": "Вступление",
+    "duration": 9.6,
+    "chapter": "Introduction",
     "step": null,
-    "title": "Карта курса",
-    "audio": "assets/vo/scene-0.mp3",
+    "title": "Course map",
+    "audio": "assets/vo-en/scene-0.mp3",
     "header": {
       "mode": "parts",
       "total": 5
     },
-    "audioDuration": 7.48
+    "audioDuration": 7.56
   },
   {
     "id": "t1",
@@ -32,9 +32,9 @@
     "overlay": true,
     "tail": true,
     "duration": 2,
-    "chapter": "Что на карте",
+    "chapter": "What the map shows",
     "step": 1,
-    "title": "Что на карте",
+    "title": "What the map shows",
     "audio": null,
     "header": {
       "mode": "parts",
@@ -43,16 +43,16 @@
   },
   {
     "n": 1,
-    "duration": 22.2,
-    "chapter": "Что на карте",
+    "duration": 25.2,
+    "chapter": "What the map shows",
     "step": 1,
-    "title": "Что на карте",
-    "audio": "assets/vo/scene-1.mp3",
+    "title": "What the map shows",
+    "audio": "assets/vo-en/scene-1.mp3",
     "header": {
       "mode": "parts",
       "total": 5
     },
-    "audioDuration": 20.2
+    "audioDuration": 23.18
   },
   {
     "id": "t2",
@@ -61,9 +61,9 @@
     "overlay": true,
     "tail": true,
     "duration": 2,
-    "chapter": "С чего начать",
+    "chapter": "Where to start",
     "step": 2,
-    "title": "С чего начать",
+    "title": "Where to start",
     "audio": null,
     "header": {
       "mode": "parts",
@@ -72,16 +72,16 @@
   },
   {
     "n": 2,
-    "duration": 13.4,
-    "chapter": "С чего начать",
+    "duration": 12.2,
+    "chapter": "Where to start",
     "step": 2,
-    "title": "С чего начать",
-    "audio": "assets/vo/scene-2.mp3",
+    "title": "Where to start",
+    "audio": "assets/vo-en/scene-2.mp3",
     "header": {
       "mode": "parts",
       "total": 5
     },
-    "audioDuration": 9.83
+    "audioDuration": 10.17
   },
   {
     "id": "t3",
@@ -90,9 +90,9 @@
     "overlay": true,
     "tail": true,
     "duration": 2,
-    "chapter": "Как выбрать маршрут",
+    "chapter": "Choosing a route",
     "step": 3,
-    "title": "Как выбрать маршрут",
+    "title": "Choosing a route",
     "audio": null,
     "header": {
       "mode": "parts",
@@ -101,16 +101,16 @@
   },
   {
     "n": 3,
-    "duration": 14.1,
-    "chapter": "Как выбрать маршрут",
+    "duration": 15.1,
+    "chapter": "Choosing a route",
     "step": 3,
-    "title": "Как выбрать маршрут",
-    "audio": "assets/vo/scene-3.mp3",
+    "title": "Choosing a route",
+    "audio": "assets/vo-en/scene-3.mp3",
     "header": {
       "mode": "parts",
       "total": 5
     },
-    "audioDuration": 12.09
+    "audioDuration": 13.01
   },
   {
     "id": "t4",
@@ -119,9 +119,9 @@
     "overlay": true,
     "tail": true,
     "duration": 2,
-    "chapter": "Как вернуться",
+    "chapter": "Returning to the map",
     "step": 4,
-    "title": "Как вернуться",
+    "title": "Returning to the map",
     "audio": null,
     "header": {
       "mode": "parts",
@@ -130,16 +130,16 @@
   },
   {
     "n": 4,
-    "duration": 12.1,
-    "chapter": "Как вернуться",
+    "duration": 11.9,
+    "chapter": "Returning to the map",
     "step": 4,
-    "title": "Как вернуться",
-    "audio": "assets/vo/scene-4.mp3",
+    "title": "Returning to the map",
+    "audio": "assets/vo-en/scene-4.mp3",
     "header": {
       "mode": "parts",
       "total": 5
     },
-    "audioDuration": 10.06
+    "audioDuration": 9.86
   },
   {
     "id": "t5",
@@ -148,9 +148,9 @@
     "overlay": true,
     "tail": true,
     "duration": 2,
-    "chapter": "Свой темп",
+    "chapter": "At your own pace",
     "step": 5,
-    "title": "Свой темп",
+    "title": "At your own pace",
     "audio": null,
     "header": {
       "mode": "parts",
@@ -160,10 +160,10 @@
   {
     "n": 5,
     "duration": 6,
-    "chapter": "Свой темп",
+    "chapter": "At your own pace",
     "step": 5,
-    "title": "Свой темп",
-    "audio": "assets/vo/scene-5.mp3",
+    "title": "At your own pace",
+    "audio": "assets/vo-en/scene-5.mp3",
     "header": {
       "mode": "parts",
       "total": 5
@@ -172,11 +172,11 @@
   },
   {
     "n": 6,
-    "duration": 12.9,
-    "chapter": "Что дальше",
+    "duration": 12.4,
+    "chapter": "What is next",
     "step": null,
-    "title": "Что дальше",
-    "audio": "assets/vo/scene-6.mp3",
+    "title": "What is next",
+    "audio": "assets/vo-en/scene-6.mp3",
     "header": {
       "mode": "parts",
       "total": 5

@@ -38,13 +38,13 @@ const split = (text: string, max: number) => {
   return sp == null ? [text] : [text.slice(0, sp), text.slice(sp + 1)];
 };
 
-// One line under the title: adds something new, does not repeat title words; no Jira, no team name and no word "step".
+// One line under the title: adds something new and does not repeat the title.
 const LEADS: Record<number, string> = {
-  1: 'Три группы и строки гайдов',
-  2: 'Первый гайд и короткий путь',
-  3: 'Ветки после шага 5 и строка «Перед этим»',
-  4: 'Меню и кнопка «К карте PDLC»',
-  5: 'Пауза и возврат к любому шагу',
+  1: 'Four groups, one row per guide',
+  2: 'The first guide and the shortcut',
+  3: 'Branches after step 5 and the “Before this” line',
+  4: 'The top menu and the link below the guide',
+  5: 'Pause, then continue where you stopped',
 };
 
 // By default the card is visible from the first frame (no empty frame at 00:00 of the file or parts); TITLE_ANIMATED=1 enables the appearance.
@@ -57,7 +57,7 @@ function body(t: TitleScene) {
   assert.equal(t.header?.total, 5);
   const title = manifest.find((s) => s.n === t.of)?.title;
   assert(typeof title === 'string' && title.trim(), `Нет названия сцены ${t.of}`);
-  const big = `Часть ${t.step} из ${t.header.total}`;
+  const big = `Part ${t.step} of ${t.header.total}`;
   const lines = split(title, 34);
   return `<template id="scene-${t.id}-template">
   <div data-composition-id="scene-${t.id}" data-width="1920" data-height="1080" data-duration="${D}">

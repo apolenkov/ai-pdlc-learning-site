@@ -1,0 +1,16 @@
+{
+ "variant": "J",
+ "description": "подписи шапки частей по-английски: картинка ролика английская",
+ "bodySha256": "495eaff0c306e22166f3aaac2783f0a858dc13a3961062a592905b06ae58e908",
+ "hunks": [
+  {
+   "start": 148,
+   "remove": [
+    "      ? (m === \"intro\" ? `<b>${total} частей</b>` : m === \"done\" ? `<b>Готово: ${total} из ${total}</b>` : `<b>Часть ${n} из ${total}</b>`)"
+   ],
+   "add": [
+    "      ? (m === \"intro\" ? `<b>${total} parts</b>` : m === \"done\" ? `<b>All ${total} parts</b>` : `<b>Part ${n} of ${total}</b>`)"
+   ]
+  }
+ ]
+}

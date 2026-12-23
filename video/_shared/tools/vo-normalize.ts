@@ -21,13 +21,13 @@ const SOFT_KEEP = 0.15; // not longer — the comma corridor holds, leave it
  * Silence operations: [{ start, end, len }] — replace the silence [start, end] with silence of
  * length len (seconds).
  */
-export const plan = (silences: Gap[], align: Alignment, first: number, last: number) => {
+export const plan = (silences: Gap[], align: Alignment, first: number, last: number): Op[] => {
   const {
     characters: ch,
     character_start_times_seconds: st,
     character_end_times_seconds: en,
   } = align;
-  const ops = [];
+  const ops: Op[] = [];
   const groups = new Map<number, Gap[]>(); // punctuation index → [{ g, d }]
   for (const g of silences) {
     const mid = (g.start + g.end) / 2;
@@ -66,7 +66,7 @@ export const plan = (silences: Gap[], align: Alignment, first: number, last: num
 };
 
 /** New time for old t by operations. */
-export const mapTime = (ops: Op[], t: number) => {
+export const mapTime = (ops: Op[], t: number): number => {
   let delta = 0;
   for (const o of ops) {
     if (t >= o.end) delta += o.len - (o.end - o.start);
@@ -76,7 +76,7 @@ export const mapTime = (ops: Op[], t: number) => {
   return t + delta;
 };
 
-export const apply = (pcm: Int16Array, ops: Op[]) => {
+export const apply = (pcm: Int16Array, ops: Op[]): Int16Array => {
   const parts = [];
   let pos = 0;
   for (const o of ops) {
@@ -101,7 +101,7 @@ export const apply = (pcm: Int16Array, ops: Op[]) => {
   return out;
 };
 
-const decode = (file: string) => {
+export const decode = (file: string): Int16Array => {
   const buf = execFileSync(
     'ffmpeg',
     ['-v', 'error', '-i', file, '-f', 's16le', '-ac', '1', '-ar', String(SR), '-'],
@@ -109,7 +109,7 @@ const decode = (file: string) => {
   );
   return new Int16Array(buf.buffer, buf.byteOffset, buf.length / 2);
 };
-const encode = (pcm: Int16Array, file: string) =>
+export const encode = (pcm: Int16Array, file: string): void => {
   execFileSync(
     'ffmpeg',
     [
@@ -130,8 +130,13 @@ const encode = (pcm: Int16Array, file: string) =>
     ],
     { input: Buffer.from(pcm.buffer, pcm.byteOffset, pcm.byteLength) },
   );
+};
 
-export const normalize = (inFile: string, align: Alignment, outFile: string) => {
+export const normalize = (
+  inFile: string,
+  align: Alignment,
+  outFile: string,
+): { ops: Op[]; align: Alignment } => {
   const pcm = decode(inFile);
   const total = pcm.length / SR;
   const silences = parseSilences(detectSilences(inFile), total);
@@ -187,7 +192,7 @@ if (process.argv[2] === '--selftest') {
   );
 }
 
-type Alignment = {
+export type Alignment = {
   characters: string[];
   character_start_times_seconds: number[];
   character_end_times_seconds: number[];
@@ -196,4 +201,4 @@ type Gap = { start: number; end: number };
 declare const JSON: { parse(text: string): Alignment; stringify: JSON['stringify'] };
 
 type Best = { d: number; i: number };
-type Op = Gap & { len: number };
+export type Op = Gap & { len: number };

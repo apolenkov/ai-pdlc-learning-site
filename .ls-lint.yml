@@ -44,7 +44,7 @@ ls:
     # Conventional course documents are uppercase: BOUNDARIES, COURSE-RULES, REPO-GUIDE, CHECKLIST.
     | regex:([A-Z_-]+|README\.ru|landing-films-VOICE-PACK)
   # Asset lookups use letter identifiers: film variants B.json .. I.json.
-  .json: kebab-case | regex:([B-I]|block-[0-9]+[bm]?-[A-Z](-take[0-9]+)?)
+  .json: kebab-case | regex:([B-J]|block-[0-9]+[bm]?-[A-Z](-take[0-9]+)?)
   # Case-sensitive film takes in raw alignment names: block-0-Z.alignment.json, block-9-At2.alignment.json and *.norm.alignment.json.
   .*.json: &alignment-json kebab-case | regex:(block-[0-9]+[bm]?-[A-Z][A-Za-z0-9]*(-take[0-9]+)?)
   .*.*.json: *alignment-json

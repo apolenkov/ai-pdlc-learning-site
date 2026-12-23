@@ -1,0 +1,188 @@
+{
+  "block-0": [
+    {
+      "ru": "Курс большой, но потеряться в нём не получится:",
+      "en": "The course is large, but you will not get lost.",
+      "he": "הקורס גדול, אבל לא תלכו בו לאיבוד."
+    },
+    {
+      "ru": "карта подскажет, с чего начать,",
+      "en": "The map shows where to start,",
+      "he": "המפה מראה מאיפה להתחיל,"
+    },
+    {
+      "ru": "где вы сейчас и куда идти дальше.",
+      "en": "where you are now, and where to go next.",
+      "he": "איפה אתם עכשיו ולאן להמשיך."
+    }
+  ],
+  "block-1": [
+    {
+      "ru": "На карте четыре группы: подготовка, шаги курса,",
+      "en": "The map has four groups: preparation, course steps,",
+      "he": "במפה ארבע קבוצות: הכנה, שלבי הקורס,"
+    },
+    {
+      "ru": "разработка, проверка и выпуск.",
+      "en": "development, and testing and release.",
+      "he": "פיתוח, בדיקות ושחרור."
+    },
+    {
+      "ru": "Подготовка идёт без номеров.",
+      "en": "Preparation has no numbers.",
+      "he": "להכנה אין מספרים."
+    },
+    {
+      "ru": "Шаги курса — с первого по пятый",
+      "en": "The course steps run from one to five,",
+      "he": "שלבי הקורס ממוספרים מ-1 עד 5,"
+    },
+    {
+      "ru": "и две ветви, шесть-а и шесть-бэ.",
+      "en": "with two branches, six A and six B.",
+      "he": "ואחריהם שני ענפים: 6א ו-6ב."
+    },
+    {
+      "ru": "Практика разработки — шаг семь.",
+      "en": "The development workshop is step seven.",
+      "he": "סדנת הפיתוח היא שלב 7."
+    },
+    {
+      "ru": "Каждая строка — один гайд: что вы получите,",
+      "en": "Each row is one guide: what you will get,",
+      "he": "כל שורה היא מדריך אחד: מה תקבלו,"
+    },
+    {
+      "ru": "что пройти раньше, для кого он",
+      "en": "what to take first, who it is for,",
+      "he": "מה ללמוד לפני כן, למי הוא מיועד"
+    },
+    {
+      "ru": "и сколько длится ролик.",
+      "en": "and how long the video is.",
+      "he": "וכמה זמן נמשך הסרטון."
+    }
+  ],
+  "block-2": [
+    {
+      "ru": "Впервые в курсе — начните с подготовки, «Зачем меняем процесс».",
+      "en": "New to the course? Start with preparation: “Why change the process.”",
+      "he": "פעם ראשונה בקורס? התחילו בהכנה: \"למה משנים את התהליך\"."
+    },
+    {
+      "ru": "Уже знаете Маркдаун, Гит и эс-ди-ди —",
+      "en": "Already know Markdown, Git, and SDD?",
+      "he": "כבר מכירים Markdown, ‏Git ו-SDD?"
+    },
+    {
+      "ru": "можно сразу к шагу один, «Требования в Гит».",
+      "en": "Go straight to step one, “Requirements in Git.”",
+      "he": "עברו ישר לשלב 1, \"דרישות ב-Git\"."
+    }
+  ],
+  "block-3": [
+    {
+      "ru": "После шага пять, «Контекст продукта», маршрут ветвится:",
+      "en": "After step five, “Product context,” the route branches.",
+      "he": "אחרי שלב 5, \"הקשר המוצר\", המסלול מתפצל."
+    },
+    {
+      "ru": "шесть-а — новый продукт, шесть-бэ — действующий;",
+      "en": "Six A is for a new product, six B is for an existing one.",
+      "he": "6א למוצר חדש, 6ב למוצר קיים."
+    },
+    {
+      "ru": "можно пройти оба.",
+      "en": "You can take both.",
+      "he": "אפשר ללמוד את שניהם."
+    },
+    {
+      "ru": "Строка «Перед этим» подскажет, что посмотреть раньше.",
+      "en": "The “Before this” line shows what to take first.",
+      "he": "השורה \"לפני כן\" מראה מה ללמוד קודם."
+    }
+  ],
+  "block-4": [
+    {
+      "ru": "Номер шага стоит вверху каждой его страницы, в линии маршрута.",
+      "en": "The step number is at the top of each of its pages, in the route strip.",
+      "he": "מספר השלב מופיע בראש כל עמוד שלו, בפס המסלול."
+    },
+    {
+      "ru": "К карте ведут пункт верхнего меню «Анализ»",
+      "en": "Two links lead to the map: “Analysis” in the top menu,",
+      "he": "שני קישורים מובילים למפה: \"ניתוח דרישות\" בתפריט העליון"
+    },
+    {
+      "ru": "и ссылка внизу гайда.",
+      "en": "and the link at the bottom of the guide.",
+      "he": "והקישור בתחתית המדריך."
+    }
+  ],
+  "block-5": [
+    {
+      "ru": "Проходите в своём темпе:",
+      "en": "Go at your own pace.",
+      "he": "התקדמו בקצב שלכם."
+    },
+    {
+      "ru": "можно прерваться и вернуться к любому шагу.",
+      "en": "You can pause and return to any step.",
+      "he": "אפשר לעצור ולחזור לכל שלב."
+    }
+  ],
+  "block-6": [
+    {
+      "ru": "Теперь вы знаете, где начать,",
+      "en": "Now you know where to start,",
+      "he": "עכשיו אתם יודעים מאיפה להתחיל,"
+    },
+    {
+      "ru": "как выбрать маршрут и как вернуться.",
+      "en": "how to choose a route, and how to return.",
+      "he": "איך לבחור מסלול ואיך לחזור."
+    },
+    {
+      "ru": "Начните с подготовки: «Зачем меняем процесс».",
+      "en": "Start with preparation: “Why change the process.”",
+      "he": "התחילו בהכנה: \"למה משנים את התהליך\"."
+    }
+  ],
+  "block-0m": [
+    {
+      "ru": "Здравствуйте.",
+      "en": "Welcome.",
+      "he": "שלום."
+    },
+    {
+      "ru": "Вы на курсе «Учебный маршрут анализа».",
+      "en": "You are taking the Analysis Learning Path course.",
+      "he": "אתם בקורס \"מסלול ללימוד ניתוח דרישות\"."
+    },
+    {
+      "ru": "Он о том, как описывать требования в Гите через ОпенСпек",
+      "en": "It teaches how to describe requirements in Git using OpenSpec",
+      "he": "הקורס מלמד לתאר דרישות ב-Git בעזרת OpenSpec"
+    },
+    {
+      "ru": "и согласовывать их командой.",
+      "en": "and agree on them as a team.",
+      "he": "ולהסכים עליהן כצוות."
+    },
+    {
+      "ru": "Четыре части: подготовка, шаги курса,",
+      "en": "The course has four parts: preparation, course steps,",
+      "he": "בקורס ארבעה חלקים: הכנה, שלבי הקורס,"
+    },
+    {
+      "ru": "разработка, проверка и выпуск.",
+      "en": "development, and testing and release.",
+      "he": "פיתוח, בדיקות ושחרור."
+    },
+    {
+      "ru": "Начнём с того, зачем меняем процесс.",
+      "en": "Let us start with why we are changing the process.",
+      "he": "נתחיל בשאלה למה משנים את התהליך."
+    }
+  ]
+}
