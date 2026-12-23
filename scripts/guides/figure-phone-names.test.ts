@@ -6,6 +6,7 @@ import {
   breakNames,
   nameParts,
 } from '../../docs/pages/sdlc-development/guides/renderer/name-breaks.ts';
+import { loadCatalog } from '../i18n/edition/catalogs.ts';
 
 const GUIDES = 'docs/pages/sdlc-development/guides';
 const STYLES = `${GUIDES}/learning-enhancements/06-course-figures.css`;
@@ -69,6 +70,15 @@ await test('the page gets break places in the names of its text, not in command 
   assert.deepEqual([command.parts, command.classes], [[], []]);
 });
 
+await test('code and names on a phone take no added hyphen, whatever their paragraph does', async () => {
+  const css = await readFile('docs/pages/sdlc-development/site-nav-phone.css', 'utf8');
+  const [, added = ''] = css.split('hyphens: auto;');
+  assert.match(
+    added,
+    /:root:root body :is\(code, code \*, pre, pre \*, kbd, \.nobr-flag, \.meta-token\) \{ hyphens: manual; \}/u,
+  );
+});
+
 /** Every paragraph or point that tells a learner to use a mouse or the Tab key. */
 const HINT = /<(p|li)\b[^>]*>[^<]*\bmouse\b[^<]*(?:Tab\b|<kbd>)/gu;
 
@@ -90,4 +100,20 @@ await test('a hint about a mouse and the Tab key is not shown on a phone', async
     await readFile(STYLES, 'utf8'),
     /@media \(width < 760px\) \{\s*\.needs-keyboard \{\s*display: none;/u,
   );
+});
+
+await test('a phone says that a role of a diagram is picked by a tap, in three languages', async () => {
+  const tap = 'Tap a role to see what it does.';
+  for (const [content, lesson] of [
+    ['stage-0-step-roles.ts', 'guides-p1-zachem'],
+    ['stage-4-team-step-team-day.ts', 'guides-s4-team'],
+  ] as const) {
+    const source = await readFile(`${GUIDES}/content/${content}`, 'utf8');
+    assert.ok(source.includes(`<p class="needs-tap">${tap}</p>`), content);
+    assert.ok(loadCatalog(process.cwd(), 'ru', lesson)[tap], `ru ${lesson}`);
+  }
+  assert.ok(loadCatalog(process.cwd(), 'he', 'shared')[tap], 'he');
+  const css = await readFile(STYLES, 'utf8');
+  assert.match(css, /\n\.course-figure \.needs-tap \{\s*display: none;/u);
+  assert.match(css, /@media \(width < 760px\) \{[^@]*\.needs-tap \{\s*display: block;/u);
 });

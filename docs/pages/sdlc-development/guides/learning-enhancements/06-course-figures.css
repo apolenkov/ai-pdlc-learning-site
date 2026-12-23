@@ -446,10 +446,16 @@ ol.course-figure__flow > li + li::before,
     display: none !important;
   }
 }
-/* A phone has neither a mouse nor a Tab key: a hint about them is not shown there. */
+/* A phone has neither a mouse nor a Tab key: a hint about them is not shown there, one about a tap is. */
+.course-figure .needs-tap {
+  display: none;
+}
 @media (width < 760px) {
   .needs-keyboard {
     display: none;
+  }
+  .course-figure .needs-tap {
+    display: block;
   }
 }
 /* A narrow column of a computer hides half of a diagram just like a phone. */

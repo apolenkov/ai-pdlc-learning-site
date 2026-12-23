@@ -62,6 +62,7 @@
   "Product owner, analyst, tech lead, architect, developer and model. Each role has its own input, output, place of work and approval.": "Владелец продукта, аналитик, техлид, архитектор, разработчик и модель; у каждой роли свой вход, выход, место работы и одобрение.",
   "Model": "Модель",
   "Select a role in the diagram with your mouse or by pressing Tab and Enter.": "Выберите роль на схеме мышью или клавишами Tab и Enter.",
+  "Tap a role to see what it does.": "Нажмите роль, чтобы увидеть, что она делает.",
   "Product owner (decision owner)": "Владелец продукта (владелец решения)",
   "Does:": "Делает:",
   "approves the Intent, answers open questions and checks the result against their request": "одобряет замысел, отвечает на открытые вопросы, сверяет итог со своим запросом",

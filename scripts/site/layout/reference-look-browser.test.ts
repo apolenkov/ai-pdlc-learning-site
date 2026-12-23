@@ -5,7 +5,14 @@ import type { Page } from 'puppeteer-core';
 
 import { openBuiltSitePage } from '../pages/browser-test-support.ts';
 
-type TableSelectors = Readonly<{ path: string; wrap: string; scroller: string; hint: string }>;
+/** A scrolling table is a `region` of the page, or a `group` where its section already has its name. */
+type TableSelectors = Readonly<{
+  path: string;
+  wrap: string;
+  scroller: string;
+  hint: string;
+  role: 'region' | 'group';
+}>;
 
 const LOCALES: readonly string[] = ['en', 'ru', 'he'];
 const LOOK_PAGES: readonly string[] = [
@@ -42,24 +49,28 @@ const TABLE_PAGES: readonly TableSelectors[] = [
     wrap: '.reference-table-wrap',
     scroller: '.reference-table-scroll',
     hint: '.reference-table-hint',
+    role: 'group',
   },
   {
     path: 'en/corporate-resources.html',
     wrap: '.reference-table-wrap',
     scroller: '.reference-table-scroll',
     hint: '.reference-table-hint',
+    role: 'region',
   },
   {
     path: 'en/guides/p4-metarepository.html',
     wrap: '.meta-table-wrap',
     scroller: '.meta-table-scroll',
     hint: '.meta-table-hint',
+    role: 'region',
   },
   {
     path: 'en/guides/examples/credit-calculator-intents/request-and-answers.html',
     wrap: '.meta-table-wrap',
     scroller: '.meta-table-scroll',
     hint: '.meta-table-hint',
+    role: 'region',
   },
 ];
 const FOOTER_PAGES: readonly string[] = [
@@ -336,7 +347,7 @@ await test('tables scroll inside their frame and show the hint by container widt
       const table = await readTable(page, selectors);
       const narrow = table.wrapWidth < 760;
       assert.ok(table.overflow <= 1, `${selectors.path} at ${width}: horizontal page scroll`);
-      assert.equal(table.role, 'group', `${selectors.path}: scroll region role`);
+      assert.equal(table.role, selectors.role, `${selectors.path}: scroll region role`);
       assert.equal(table.tabindex, '0', `${selectors.path}: scroll region tab stop`);
       assert.equal(
         table.hint !== 'none',

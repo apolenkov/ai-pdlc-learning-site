@@ -64,6 +64,37 @@ await test('every area of a page has a name of its own in each language', () => 
   assert.deepEqual(findings, []);
 });
 
+/** The role each scrolling table of a page has, and the one its name calls for. */
+const scrollRoles = (html: string) => {
+  const tags = htmlTokens(html).filter((token) => tagName(token) !== '' && !isClosingTag(token));
+  const named = new Set(
+    tags
+      .filter((tag) => tagName(tag) === 'section')
+      .map((tag) => attribute(tag, 'aria-labelledby')),
+  );
+  return tags
+    .filter((tag) => /\sclass="[^"]*\b(?:table|comparison)-scroll\b/u.test(tag))
+    .map((tag) => {
+      const label = attribute(tag, 'aria-labelledby');
+      const expected = label !== undefined && named.has(label) ? 'group' : 'region';
+      return { tag, expected, actual: attribute(tag, 'role') };
+    });
+};
+
+await test('a scrolling table is an area of its own unless its section already has that name', () => {
+  const tables = pages.flatMap(({ path, content }) =>
+    scrollRoles(content).map((table) => ({ path, ...table })),
+  );
+  assert.deepEqual([...new Set(tables.map(({ expected }) => expected))].sort(), [
+    'group',
+    'region',
+  ]);
+  assert.deepEqual(
+    tables.filter(({ expected, actual }) => expected !== actual),
+    [],
+  );
+});
+
 await test('a lesson puts its buttons before the summary, as its first screen shows them', () => {
   const late = pages.filter(({ path, content }) => {
     const summary = content.indexOf('class="hero-summary"');
