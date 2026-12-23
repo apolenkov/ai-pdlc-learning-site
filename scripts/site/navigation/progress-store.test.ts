@@ -73,12 +73,12 @@ const fullForKey = (base: StorageArea, crowded: string): StorageArea => ({
 await test('a joint write fails when only one of its two values has no room', () => {
   const progress: Progress = { version: 1, marks: { '0': [firstCheck] } };
   const reading: Reading = { version: 1, seconds: { '0': 15 } };
-  for (const crowded of [PROGRESS_KEY, READING_KEY])
-    assert.deepEqual(
-      writeProgressState(fullForKey(memoryStorage(), crowded), progress, reading),
-      { ok: false, reason: 'full' },
-      crowded,
-    );
+  for (const crowded of [PROGRESS_KEY, READING_KEY]) {
+    const store = memoryStorage();
+    const result = writeProgressState(fullForKey(store, crowded), progress, reading);
+    assert.deepEqual(result, { ok: false, reason: 'full' }, crowded);
+    assert.deepEqual(loadProgress(store).value, emptyProgress(), 'nothing is half saved');
+  }
   assert.deepEqual(writeProgressState(memoryStorage(), progress, reading), { ok: true });
 });
 

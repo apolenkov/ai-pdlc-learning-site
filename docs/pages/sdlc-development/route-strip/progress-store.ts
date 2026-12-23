@@ -202,7 +202,7 @@ export const failureReason = (...results: readonly StoreResult<unknown>[]): Stor
 
 export type WriteResult = Readonly<{ ok: true }> | Readonly<{ ok: false; reason: StoreFailure }>;
 
-/** Write marks and reading time together; a newer stored version is never touched. */
+/** Write marks and reading time together or not at all; a newer stored version is never touched. */
 export const writeProgressState = (
   store: StorageArea | null,
   progress: Progress,
@@ -215,8 +215,9 @@ export const writeProgressState = (
   const savedProgress = saveProgress(store, progress);
   if (!savedProgress.ok) return { ok: false, reason: savedProgress.reason };
   const savedReading = saveReading(store, reading);
-  if (!savedReading.ok) return { ok: false, reason: savedReading.reason };
-  return { ok: true };
+  if (savedReading.ok) return { ok: true };
+  saveProgress(store, currentProgress.value);
+  return { ok: false, reason: savedReading.reason };
 };
 
 export const setProgressMark = (

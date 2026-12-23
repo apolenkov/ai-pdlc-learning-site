@@ -454,7 +454,7 @@ const checkBlockedStorage = async (page: Page, origin: string): Promise<void> =>
   await blocked.goto(`${origin}/en/guides/index.html`, { waitUntil: 'load' });
   const blockedPanel = await waitForState(
     () => readPanel(blocked),
-    (state) => state.message.includes('does not allow saving'),
+    (state) => state.message === storageNotice('blocked'),
   );
   assert.equal(blockedPanel.message, storageNotice('blocked'));
   assert.equal(blockedPanel.actionsShown, true);

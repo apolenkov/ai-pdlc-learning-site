@@ -25,6 +25,7 @@ import {
 } from '../../../docs/pages/sdlc-development/route-strip/progress-store.ts';
 import { trackReading } from '../../../docs/pages/sdlc-development/route-strip/reading-time.ts';
 import { enhanceSelfCheck } from '../../../docs/pages/sdlc-development/route-strip/selfcheck.ts';
+import { storageNotice } from '../../../docs/pages/sdlc-development/route-strip/storage-notice.ts';
 import { memoryStorage, pageShowEvent, storageEvent } from './progress-test-support.ts';
 
 const checks0 = LESSON_CHECKS['0'] ?? [];
@@ -417,9 +418,7 @@ await test('a click on a stale self-check sets the state the reader sees instead
 
 await test('a closed storage keeps self-check marks in memory under one blocked notice', (t) => {
   const f = selfCheckFixture(t, null);
-  const notices = f.paragraphs.filter((item) =>
-    (item.textContent ?? '').includes('does not allow saving'),
-  );
+  const notices = f.paragraphs.filter((item) => item.textContent === storageNotice('blocked'));
   assert.equal(notices.length, 1);
   assert.equal(notices[0]?.hidden, false);
   f.buttons[0]!.click();
@@ -432,9 +431,7 @@ await test('self-check and reading time share one notice when the storage is clo
   t.mock.timers.enable({ apis: ['setInterval'] });
   const f = selfCheckFixture(t, null);
   Reflect.apply(trackReading, undefined, [f.doc, '0']);
-  const notices = f.paragraphs.filter((item) =>
-    (item.textContent ?? '').includes('does not allow saving'),
-  );
+  const notices = f.paragraphs.filter((item) => item.textContent === storageNotice('blocked'));
   assert.equal(notices.length, 1);
   assert.equal(notices[0]?.hidden, false);
 });

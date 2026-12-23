@@ -3,8 +3,8 @@ import type { StoreFailure } from './progress.ts';
 
 const MESSAGES: Readonly<Record<StoreFailure, string>> = {
   blocked:
-    'This browser does not allow the course to save anything, so progress and reading time are lost when you leave this page. Allow site data in the browser settings and mark the checks again.',
-  full: 'Browser storage has no free space for this site, so the last changes were not saved and are lost when you leave this page. Free some space in the browser and mark the checks again.',
+    'This browser does not allow the course to save anything, so progress and reading time are lost when you leave this page. Allow site data in the browser settings, reload the page and mark the checks again.',
+  full: 'Browser storage has no free space for this site, so the last changes were not saved and are lost when you leave this page. Free some space in the browser, reload the page and mark the checks again.',
   newer:
     'Your progress was saved by a newer version of the course, and this page cannot change it. Reload the page to continue with that version.',
 };
