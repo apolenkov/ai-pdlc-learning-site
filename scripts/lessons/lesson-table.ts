@@ -67,7 +67,7 @@ export const LESSONS: readonly LessonCase[] = [
     routeLabel: {
       ru: 'Разработка · Архитектура и дизайн',
       en: 'Development · Architecture and design',
-      he: 'פיתוח · ארכיטקטורה ותכן',
+      he: 'פיתוח · ארכיטקטורה ותכנון',
     },
     renderedPageFigure: false,
     figureNoScript: false,

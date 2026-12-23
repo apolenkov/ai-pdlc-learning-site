@@ -60,7 +60,7 @@ export const overview: CourseOverview = {
       roles: 'written by the product owner · the analyst helps',
     },
     {
-      name: 'Step 2 · Scope and questions',
+      name: 'Step 2 · Boundaries and questions',
       result:
         'Affected people and systems, exclusions and constraints are named; every question has an addressee, a source and a due date.',
       roles: 'written by the product owner · the analyst helps',
@@ -113,7 +113,7 @@ export const overview: CourseOverview = {
     'In real work, analysis receives a handoff record in a comment on the approved MR: a link, the full SHA, the document path and change-N. The accepted revision is not changed. The analysis course is a separate example: its preparation writes a separate intent from a short template instead of continuing your branch. Completing the example does not mean the handed-over change-N is done; step 4 of the intent course describes the handoff.',
   links: [
     { label: 'Step 1 · Problem and outcome', href: 'i1-effect.html' },
-    { label: 'Step 2 · Scope and questions', href: 'i2-bounds.html' },
+    { label: 'Step 2 · Boundaries and questions', href: 'i2-bounds.html' },
     { label: 'Step 3 · Change plan', href: 'i3-plan.html' },
     { label: 'Step 4 · Review and approval', href: 'i4-accept.html' },
     { label: 'Analysis course map', href: 'index.html' },
