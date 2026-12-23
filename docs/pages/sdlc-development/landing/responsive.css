@@ -1,4 +1,29 @@
 @layer landing {
+  /* With enlarged text the introduction alone fills a phone screen: the main button goes above it. */
+  @media (width < 480px) {
+    .poster__in {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .poster__actions {
+      display: contents;
+    }
+
+    .poster h1 {
+      order: -2;
+    }
+
+    .poster__actions .continue {
+      order: -1;
+      margin-block-start: 24px;
+    }
+
+    .poster__actions .catalog-lede {
+      margin-block-start: 16px;
+    }
+  }
+
   @media (width >= 480px) {
     .poster h1 {
       font-size: var(--course-text-h1);

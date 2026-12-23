@@ -114,11 +114,6 @@
   :root #step-resources :is(.reference-table, tbody, tr, th, td) { display: block; }
   :root #step-resources tbody th { padding-bottom: 0; border-bottom: 0; }
 
-  /* A film is a line among the facts of its card: a badge in the corner left the heading half a phone. */
-  :root .course-map__film-badge { display: none; }
-  :root .course-map__step.has-film h4 { padding-inline-end: 0; }
-  :root .course-map__step.has-film li[data-film] { display: block; }
-
   /* A finger needs 24px (WCAG 2.5.8). */
   :root .example-details > summary { min-height: 26px; }
   :root select[data-pilot-audio] { min-height: 36px; margin-block: 6px; font: inherit; }

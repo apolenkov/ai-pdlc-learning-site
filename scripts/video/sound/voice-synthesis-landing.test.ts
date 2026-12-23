@@ -16,7 +16,7 @@ import {
   workspace,
   writeLandingFilm,
   writeManifest,
-} from './voice-synthesis-test-support.ts';
+} from './voice-synthesis-intent.test/workspace.ts';
 
 await test('voice-landing refuses a missing block without --synthesize and changes nothing', async () => {
   const ws = await workspace();

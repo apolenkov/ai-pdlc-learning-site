@@ -6,7 +6,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
-import { addGuideVideo, BLOCK_MAP, GUIDE_VIDEOS, INTENT_OVERVIEW } from './guide-video.ts';
+import { addGuideVideo, BLOCK_MAP, INTENT_OVERVIEW } from './guide-video.ts';
 import { placeFilm } from './guide-video-test-support.ts';
 import { readLearningEnhancementsCss } from '../../site/build/learning-enhancements-css.ts';
 
@@ -45,10 +45,6 @@ await test('the map film plays in the #howto-film slot of the course map, withou
   const html = await readFile(join(out, 'guides/index.html'), 'utf8');
   assert.match(html, /id="guide-video-chapters-map"[^>]*data-slot="howto-film"/u);
   assert.match(html, /<script src="assets\/video\/guide-video\.js"><\/script><\/body>/u);
-});
-
-await test('the map film is withdrawn while it is updated: the site publishes no copy of it', () => {
-  assert.equal(GUIDE_VIDEOS.includes(BLOCK_MAP), false);
 });
 
 await test('the intent overview film has its slot inside the «Как пользоваться картой» block, which stays hidden until the slot is filled', async (t) => {

@@ -6,8 +6,8 @@ import {
   cp,
   mkdir,
   mkdtemp,
-  readFile,
   readdir,
+  readFile,
   realpath,
   symlink,
   writeFile,
@@ -15,9 +15,9 @@ import {
 import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 
-import { materializeShared } from '../captions/video-captions-generators.test/shared-films.ts';
+import { materializeShared } from '../../captions/video-captions-generators.test/shared-films.ts';
 
-const ROOT = resolve(import.meta.dirname, '../../..');
+const ROOT = resolve(import.meta.dirname, '../../../..');
 const TEMP_DIRS: string[] = [];
 
 // Not an after hook: with top-level `await test(...)` it fires before the following tests.

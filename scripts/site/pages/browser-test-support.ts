@@ -8,9 +8,11 @@ import type { TestContext } from 'node:test';
 import { build } from 'esbuild';
 import puppeteer, { type Browser, type Page } from 'puppeteer-core';
 
-import { buildLearningSite } from '../site/build/build-learning-pages.ts';
-import { serve } from '../site/build/preview-pages.ts';
-import { findChrome } from './find-chrome.ts';
+import { findChrome } from '../../lib/find-chrome.ts';
+import { buildLearningSite } from '../build/build-learning-pages.ts';
+import { serve } from '../build/preview-pages.ts';
+
+const INTERNAL_ERROR = 500;
 
 /** Launch the system browser with the sandbox flag needed in CI containers. */
 export const launchTestBrowser = async (): Promise<Browser> =>
@@ -27,7 +29,7 @@ export const startSiteServer = async (
 ): Promise<{ server: Server; origin: string }> => {
   const server = createServer((request, response) => {
     void serve(siteDir, request, response, basePath).catch(() => {
-      if (!response.headersSent) response.writeHead(500).end();
+      if (!response.headersSent) response.writeHead(INTERNAL_ERROR).end();
       else response.destroy();
     });
   });
@@ -36,6 +38,14 @@ export const startSiteServer = async (
   assert.ok(address && typeof address !== 'string');
   return { server, origin: `http://127.0.0.1:${address.port}` };
 };
+
+/** Resolves when the server has closed its last connection. */
+export const closeSiteServer = (server: Server): Promise<void> =>
+  new Promise((done) => {
+    server.close(() => {
+      done();
+    });
+  });
 
 /** Refuse requests outside the local test site so pages never reach the network. */
 export const restrictPageToOrigin = async (page: Page, origin: string): Promise<void> => {
@@ -90,5 +100,7 @@ export const bundleTestScript = async (
     ...(globalName ? { globalName } : {}),
     write: false,
   });
-  return result.outputFiles[0]!.text;
+  const [output] = result.outputFiles;
+  assert.ok(output);
+  return output.text;
 };

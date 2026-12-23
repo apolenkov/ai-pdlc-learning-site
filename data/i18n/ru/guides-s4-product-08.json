@@ -23,7 +23,7 @@
   "Only planning documents are visible; new files are also included in the staged diff.": "Видны только документы планирования; новые файлы также входят в staged diff.",
   "In VS Code: click Commit with a message": "В VS Code: нажмите Commit с пояснением",
   "The verified version of the documents has been saved.": "Сохранена проверенная версия документов.",
-  "In VS Code: click Publish Branch or Push to origin (your fork's URL); do not use Sync Changes. If you are prompted to force push, stop and check the state. In the terminal:": "В VS Code: нажмите Publish Branch или Push в origin — адрес вашего форка; Sync Changes не используйте. Если предлагается принудительную отправку выполнить, остановитесь и сверьте состояние. В терминале:",
+  "In VS Code: click Publish Branch or Push to origin (your fork's URL); do not use Sync Changes. If you are prompted to force push, stop and check the state. In the terminal:": "В VS Code: нажмите Publish Branch или Push в origin — адрес вашего форка; Sync Changes не используйте. Если предлагают принудительную отправку, остановитесь и сверьте состояние. В терминале:",
   "Your personal branch is published in your fork. Replace LOGIN with your username; do not push again after using the UI.": "Личная ветка опубликована в вашем форке. Замените LOGIN на свой логин; не выполняйте отправку повторно после UI.",
   "In GitLab: create a merge request via Merge requests → New merge request inside the fork, following the “Merge request fields” block: source": "В GitLab: создайте запрос на слияние через Merge requests → New merge request внутри форка по блоку «Поля запроса на слияние»: source",
   ", target — the issued": ", target — выданная",

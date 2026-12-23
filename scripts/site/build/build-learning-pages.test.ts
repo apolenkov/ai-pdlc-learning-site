@@ -9,13 +9,13 @@ import test, { after, before } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import { mountCrumbs } from '../../../docs/pages/sdlc-development/route-strip/crumbs.ts';
-import { assertSafeOutputDir, buildLearningSite } from './build-learning-pages.ts';
-import { SITE_FILE_LIST } from './site-file-list.ts';
 import { hasInternalName, publishedTextProblems } from '../../gates/published-text.ts';
-import { withoutTags } from '../../lib/html-text.ts';
 import { outsideRequests, walk } from '../../gates/site-requests.ts';
-import { pageOutputPaths, retiredPageRedirects } from './pages-route-manifest.ts';
+import { withoutTags } from '../../lib/html-text.ts';
 import { updateSiteNavigation } from '../navigation/update-site-navigation.ts';
+import { assertSafeOutputDir, buildLearningSite } from './build-learning-pages.ts';
+import { pageOutputPaths, retiredPageRedirects } from './pages-route-manifest.ts';
+import { SITE_FILE_LIST } from './site-file-list.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 let outputDir = '';
@@ -106,8 +106,7 @@ await Promise.all([
 
   test('the comparison on the course map leads with AI agents before approval, history and other workflow criteria', async () => {
     const map = await readFile(join(outputDir, 'ru/guides/index.html'), 'utf8');
-    const comparison =
-      map.match(/<section\b[^>]*id="why-markdown-git"[^]*?<\/section>/u)?.[0] ?? '';
+    const comparison = /<section\b[^>]*id="why-markdown-git"[^]*?<\/section>/u.exec(map)?.[0] ?? '';
     assert.deepEqual(
       [...comparison.matchAll(/<th scope="col">([^<]+)<\/th>/gu)].map(([, title]) => title),
       ['Тема', 'Confluence и цепочка согласования', 'Markdown, Git и GitLab'],
@@ -203,16 +202,15 @@ await Promise.all([
 
   test('the map keeps the legend and controls without duplicating the sticky numbered route', async () => {
     const map = await readFile(join(outputDir, 'ru/guides/index.html'), 'utf8');
-    const howto = map.match(/<section class="map-howto"[^]*?<\/section>/u)?.[0] ?? '';
+    const howto = /<section class="map-howto"[^]*?<\/section>/u.exec(map)?.[0] ?? '';
     assert.doesNotMatch(howto, /map-howto__(?:route|line|node)/u);
-    assert.match(map, /<script defer src="\.\.\/course-motion\.js"><\/script>/u);
+    assert.match(map, /<script defer blocking="render" src="\.\.\/course-motion\.js"><\/script>/u);
     assert.ok(
       howto.indexOf('id="howto-film"') > 0 &&
         howto.indexOf('id="howto-film"') < howto.indexOf('<ol class="map-howto__steps"'),
       'the film slot sits above the cards',
     );
-    assert.match(howto, /id="howto-film"><p>Ролик обновляется\./u);
-    assert.doesNotMatch(map, /block-map|guide-video-chapters-map/u);
+    assert.match(howto, /id="howto-film"><\/div>/u);
     assert.deepEqual(
       [...howto.matchAll(/<li\b[^>]*><strong>([^<]+)<\/strong>/gu)].map(([, title]) => title),
       ['Что на карте', 'С чего начать', 'Как выбрать маршрут', 'Как вернуться'],
@@ -413,7 +411,7 @@ await Promise.all([
       if (!file.endsWith('.html')) continue;
       const html = await readFile(file, 'utf8');
       // A redirect stub leaves before the browser asks for an icon.
-      const redirect = /<meta http-equiv="refresh"/u.test(html);
+      const redirect = html.includes('<meta http-equiv="refresh"');
       if (!redirect && !/<link rel="icon" href="[^"]+"/u.test(html))
         outside.push(`${relative(outputDir, file)}: no icon`);
     }

@@ -4,7 +4,7 @@
 // node tools/build-index.ts --only 3 --out work/scene-03/index.html -> one scene (for check/snapshot/render)
 // Title card tN (kind: "title") is built by tools/build-titles.ts into compositions/scene-tN.html, no voiceover.
 // Scene N is wired in as compositions/scene-NN.html; data-start = sum of previous scenes' durations.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -16,6 +16,8 @@ const opt = (k: string) => {
 };
 const only = opt('--only') || null; // "3" or "t3" (title card id)
 const out = resolve(opt('--out') || `${root}/index.html`);
+/** Sums of tenths of a second, without the binary tail. */
+const round = (seconds: number) => Number(seconds.toFixed(3));
 const pad = (n: string | number) => String(n).padStart(2, '0');
 const fid = (s: Scene) => s.id || pad(s.n); // scenes have id = NN, title cards (kind: "title") have id = tN
 
@@ -25,8 +27,8 @@ let start = 0;
 // Overlay title card (overlay: true) sits in the list before its scene, starts with it and adds no time;
 // with tail: true it rides the silent tail of the previous scene, and the part's first phrase is not closed (block-map).
 const placed = manifest.map((s) => {
-  const p = { ...s, start: s.overlay && s.tail ? start - s.duration : start };
-  if (!s.overlay) start += s.duration;
+  const p = { ...s, start: s.overlay && s.tail ? round(start - s.duration) : start };
+  if (!s.overlay) start = round(start + s.duration);
   return p;
 });
 const list =
@@ -39,7 +41,7 @@ if (!list.length) {
   console.error('Сцена не найдена в scenes.json');
   process.exit(1);
 }
-const total = list.reduce((a, s) => a + (s.overlay && only == null ? 0 : s.duration), 0);
+const total = round(list.reduce((a, s) => a + (s.overlay && only == null ? 0 : s.duration), 0));
 
 const active = list.filter((s) => {
   if (!s.planned || existsSync(`${root}/compositions/scene-${fid(s)}.html`)) return true;
@@ -64,6 +66,15 @@ for (const s of active) {
   }
 }
 
+// Helpers shared by the scenes of one film: every script in assets/film, in name order.
+const filmScripts = existsSync(`${root}/assets/film`)
+  ? readdirSync(`${root}/assets/film`)
+      .filter((name) => name.endsWith('.js'))
+      .sort()
+      .map((name) => `    <script src="assets/film/${name}"></script>\n`)
+      .join('')
+  : '';
+
 // Poster card (tools/build-poster.ts): overlay over the first seconds of the whole reel, adds no time; absent in --only mode.
 const poster =
   only == null && existsSync(`${root}/compositions/scene-poster.html`)
@@ -87,7 +98,7 @@ ${manifest.some((s) => s.header) ? `    <script>window.KIT_SCENES = ${JSON.strin
     <script src="kit/kit.js"></script>
     <script src="kit/sketches.js"></script>
     <script src="kit/sketch.js"></script>
-    <style>
+${filmScripts}    <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--k-bg); }
       #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--k-bg); }

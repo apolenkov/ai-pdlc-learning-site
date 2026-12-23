@@ -1,11 +1,12 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+
 import { build } from 'esbuild';
 
-import { findTranslation } from '../core.ts';
-import { translatePage } from '../page-dictionary.ts';
 import type { SiteEntry } from '../bilingual-routes.ts';
 import { addLanguageSwitch } from '../bilingual-ui.ts';
+import { findTranslation } from '../core.ts';
+import { translatePage } from '../page-dictionary.ts';
 import { hasHebrewPage, hebrewDictionary } from './catalogs.ts';
 import { hebrewDynamicText } from './dynamic-text.ts';
 import { hebrewIntentTemplateEntries } from './intent-templates.ts';
@@ -26,7 +27,9 @@ const hebrewPageEntries = async (
   const home = '../'.repeat(path.split('/').length - 1);
   const dataPath = 'course-translations/' + path.replace(/\.html$/u, '.js');
   const payload = JSON.stringify(dictionary).replaceAll('<', '\\u003c');
-  const tags = `<link rel="stylesheet" href="${home}hebrew.css"><script defer src="${home}${dataPath}"></script><script defer src="${home}hebrew-runtime.js"></script>`;
+  // Where the first paint waits for the page script, it waits for the translation of its text too.
+  const blocking = html.includes('blocking="render"') ? ' blocking="render"' : '';
+  const tags = `<link rel="stylesheet" href="${home}hebrew.css"><script defer src="${home}${dataPath}"></script><script defer${blocking} src="${home}hebrew-runtime.js"></script>`;
   const page = chrome(html).replace('</head>', (end) => tags + end);
   return [
     { path: 'he/' + path, content: page },

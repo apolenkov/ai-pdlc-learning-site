@@ -3,7 +3,7 @@ import test from 'node:test';
 
 import type { Page } from 'puppeteer-core';
 
-import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
+import { openBuiltSitePage } from '../pages/browser-test-support.ts';
 
 const WIDTHS = [390, 1024, 1440];
 const PAGES = [

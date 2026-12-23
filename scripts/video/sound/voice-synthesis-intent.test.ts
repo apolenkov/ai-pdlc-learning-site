@@ -12,11 +12,11 @@ import {
   outputOf,
   runScript,
   snapshot,
+  type Workspace,
   workspace,
   writeIntentFilm,
   writeManifest,
-  type Workspace,
-} from './voice-synthesis-test-support.ts';
+} from './voice-synthesis-intent.test/workspace.ts';
 
 // The i1 film's build-vo lays out exactly blocks 0–5.
 const sixBlocks = (change: { scene?: 'different' | 'missing' } = {}) =>

@@ -146,23 +146,28 @@
   },
   {
     "path": "video/block-map/course-film/poster.jpg",
-    "sha256": "a4c0c04b95a92228acbdaedf6ff82ba31cb414bbde0f1b6df418fdb7c7a1550a",
-    "size": 108415
+    "sha256": "7786d413181d51792b3ba4415472ca4d29859db11c5b66e6ea76e0a930fe9523",
+    "size": 84355
   },
   {
-    "path": "video/block-map/film/assets/page/howto.png",
-    "sha256": "87b0d765436843e325c93636e9e98697db1ba4619b26947f763830d88b4bd4e7",
-    "size": 218748
+    "path": "video/block-map/film/assets/page/footer.png",
+    "sha256": "6c9f83e8c7d53df3038952073c6ded669f0003138a2163523b7d62894f8e9d71",
+    "size": 19946
+  },
+  {
+    "path": "video/block-map/film/assets/page/hero.png",
+    "sha256": "c25cb96a5186f911a4264d62d3259d67d48f87d3ea1f6db40747e9834794e7c7",
+    "size": 176631
+  },
+  {
+    "path": "video/block-map/film/assets/page/lesson.png",
+    "sha256": "cb65abf534da63ef9d658d502da9c3bc8aa85ca054a5723356b23bf5e82d5dbb",
+    "size": 48737
   },
   {
     "path": "video/block-map/film/assets/page/map.png",
-    "sha256": "bae9fa51620e43a7ea2d757971b265c38ce9b4cabeedfab8f14397efbc25bb6e",
-    "size": 708680
-  },
-  {
-    "path": "video/block-map/film/assets/page/s1-git-top.png",
-    "sha256": "14b03ad4b4ea6e0f29a1c9cfa451b32d23c167f54cef39ddb6dd647661ed5bdc",
-    "size": 320889
+    "sha256": "b6b385c974c3069b29c6ed76514009e6c94a05de302f821efa9dfb31687920ac",
+    "size": 1252689
   },
   {
     "path": "video/block-p4/block-p4-poster.jpg",

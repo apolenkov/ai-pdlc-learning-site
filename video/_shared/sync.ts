@@ -68,7 +68,6 @@ export const EXCEPT: Record<string, string[]> = {
   ],
   'tools/snap.ts': ['landing-team-long'],
   'tools/synth-alignment.ts': ['block-i1'],
-  'tools/test-build.ts': ['block-map'],
   'tools/test-kit.ts': ['block-0a'],
   'tools/test-sketch.ts': ['block-0', 'block-0a'],
   // Lives in film/'s root, not in tools/: the film's path is video/<film>/film/mix-ducked.ts.

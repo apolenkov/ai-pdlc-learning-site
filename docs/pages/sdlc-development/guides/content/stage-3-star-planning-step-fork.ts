@@ -17,7 +17,7 @@ export const steps: LearnerStep[] = [
     trouble:
       'If the analysis only restates a decision already made or starts writing the change, stop it and return to the confirmed discussion outcome.',
     advanced:
-      '<details class="beginner-extra"><summary>Advanced option · OpenCode · personal computer only</summary><div class="beginner-extra__body"><p>At a real decision point, send the same message unchanged in the continued OpenCode session from <a href="#step-03">of step 3 “Prepare the environment with the project skill”</a> — in the same requirements folder on the branch <code>course/&lt;LOGIN&gt;/stage-4-amount-limits</code>. The result is the same: the options are compared against the store documents and the actual active changes, without editing files or creating a change; you confirm the outcome.</p></div></details>',
+      '<details class="beginner-extra"><summary>Advanced option · OpenCode · personal computer only</summary><div class="beginner-extra__body"><p>At a real decision point, send the same message unchanged in the continued OpenCode session from <a href="#step-03">step 3 “Prepare the environment with the project skill”</a> — in the same requirements folder on the branch <code>course/&lt;LOGIN&gt;/stage-4-amount-limits</code>. The result is the same: the options are compared against the store documents and the actual active changes, without editing files or creating a change; you confirm the outcome.</p></div></details>',
     screenshots: [
       {
         src: 'assets/route-r4-kilo-grill-result-current.jpg',

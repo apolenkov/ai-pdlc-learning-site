@@ -1,97 +1,117 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:01.104
+00:00:00.000 --> 00:00:01.050
 Welcome.
 
-00:00:01.124 --> 00:00:04.491
-You are taking the CustomDev
-Analysis Learning Route course.
+00:00:01.070 --> 00:00:03.807
+You are taking the Analysis
+Learning Path course.
 
-00:00:04.511 --> 00:00:06.891
-It teaches how to describe requirements in Git
+00:00:03.832 --> 00:00:07.346
+It teaches how to describe
+requirements in Git using OpenSpec
 
-00:00:06.911 --> 00:00:09.820
-using OpenSpec and agree them with the team.
+00:00:07.366 --> 00:00:09.327
+and agree on them as a team.
 
-00:00:09.840 --> 00:00:13.196
-Three parts: preparation,
-practice, and development.
+00:00:09.347 --> 00:00:12.456
+The course has four parts:
+preparation, course steps,
 
-00:00:13.216 --> 00:00:16.073
-Let us start with why we are changing the process.
+00:00:12.822 --> 00:00:15.259
+development, and testing and release.
 
-00:00:17.300 --> 00:00:21.170
-The course is extensive, but you will not get lost.
-The map shows
+00:00:15.279 --> 00:00:18.277
+Let us start with why we
+are changing the process.
 
-00:00:21.190 --> 00:00:25.131
-where to start, where you are,
-and where to go next.
+00:00:19.700 --> 00:00:22.744
+The course is large, but
+you will not get lost.
 
-00:00:26.800 --> 00:00:31.220
-The map has three groups:
-preparation, course steps, and development.
+00:00:22.764 --> 00:00:24.657
+The map shows where to start,
 
-00:00:31.240 --> 00:00:33.350
+00:00:24.677 --> 00:00:27.606
+where you are now, and where to go next.
+
+00:00:29.300 --> 00:00:33.076
+The map has four groups:
+preparation, course steps,
+
+00:00:33.097 --> 00:00:35.912
+development, and testing and release.
+
+00:00:35.932 --> 00:00:38.074
 Preparation has no numbers.
 
-00:00:33.370 --> 00:00:38.405
+00:00:38.094 --> 00:00:40.445
 The course steps run from one to five,
+
+00:00:40.465 --> 00:00:43.276
 with two branches, 6a and 6b.
 
-00:00:38.425 --> 00:00:40.238
-Development is step seven.
+00:00:43.296 --> 00:00:45.610
+The development workshop is step seven.
 
-00:00:40.258 --> 00:00:43.371
-Each card is one guide:
-what you will get,
+00:00:45.631 --> 00:00:48.725
+Each row is one guide: what you will get,
 
-00:00:43.391 --> 00:00:47.347
-what to do first, who it is for,
-and the video length.
+00:00:48.745 --> 00:00:50.800
+what to take first, who it is for,
 
-00:00:49.000 --> 00:00:53.467
-New to the course? Start with preparation,
-“Why Change the Process.”
+00:00:50.820 --> 00:00:52.830
+and how long the video is.
 
-00:00:53.487 --> 00:00:56.205
+00:00:54.500 --> 00:00:58.967
+New to the course? Start with
+preparation: “Why change the process.”
+
+00:00:58.987 --> 00:01:01.736
 Already know Markdown, Git, and SDD?
 
-00:00:56.225 --> 00:00:59.078
+00:01:01.756 --> 00:01:04.578
 Go straight to step one,
 “Requirements in Git.”
 
-00:01:02.400 --> 00:01:06.902
-After step five, “Product Context,”
-the route branches: 6a
+00:01:06.700 --> 00:01:10.561
+After step five, “Product
+context,” the route branches.
 
-00:01:06.922 --> 00:01:10.960
-for a new product, 6b for an existing one.
+00:01:10.581 --> 00:01:14.801
+6a is for a new product,
+6b is for an existing one.
+
+00:01:14.821 --> 00:01:16.179
 You can take both.
 
-00:01:10.980 --> 00:01:14.844
-The “Before this” line shows
-what to review first.
+00:01:16.199 --> 00:01:20.063
+The “Before this” line
+shows what to take first.
 
-00:01:16.500 --> 00:01:21.127
-Every page shows its step number.
-Preparation pages have none.
+00:01:21.800 --> 00:01:26.493
+The step number is at the top of each
+of its pages, in the route strip.
 
-00:01:21.147 --> 00:01:24.243
-The top menu links to the map:
-“PDLC Map”
+00:01:26.513 --> 00:01:29.650
+Two links lead to the map:
+“Analysis” in the top menu,
 
-00:01:24.263 --> 00:01:26.910
-and the “Back to PDLC Map” button.
+00:01:29.670 --> 00:01:31.711
+and the link at the bottom of the guide.
 
-00:01:28.600 --> 00:01:33.339
+00:01:33.700 --> 00:01:35.349
 Go at your own pace.
-Pause and return to any step.
 
-00:01:34.600 --> 00:01:39.174
+00:01:35.369 --> 00:01:38.438
+You can pause and return to any step.
+
+00:01:39.700 --> 00:01:41.667
 Now you know where to start,
+
+00:01:41.687 --> 00:01:44.274
 how to choose a route, and how to return.
 
-00:01:39.194 --> 00:01:42.835
+00:01:44.294 --> 00:01:47.935
 Start with preparation:
-“Why Change the Process.”
+“Why change the process.”

@@ -71,7 +71,7 @@ for (const film of LESSON_FILMS) {
   });
 }
 
-/** The course map film was withdrawn, its title card stays as it was rendered. */
+/** The course map film still draws the brand caption on its title card. */
 for (const film of LESSON_FILMS.filter((name) => name !== 'block-map')) {
   await test(`lesson film ${film}: the title card in the film has no brand caption`, () => {
     const card = readFileSync(

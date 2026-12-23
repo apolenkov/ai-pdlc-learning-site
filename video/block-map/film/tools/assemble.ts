@@ -1,68 +1,82 @@
 #!/usr/bin/env node
-// Finishing the final block-map video after the full render (part bumpers are overlays on scenes, so the film renders in one pass).
-//   npx --yes hyperframes@0.8.145 render --output renders/block-map.mp4 --video-frame-format png     # LANE, 1080p, CRF 16
-// node tools/assemble.ts --plan # only check the duration of renders/block-map.mp4 against scenes.json
-// node tools/assemble.ts # renders/block-map-720p.mp4 (crf 31, AAC 64k mono) and renders/block-map.sha256
-import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+// Two films with one picture after the render: node tools/assemble.ts
+// Takes the picture of renders/block-map.mp4 as it is and lays each voice over it by scenes.json, at the loudness
+// of the other course films. Output: renders/block-map.ru.mp4 and renders/block-map.en.mp4.
+import { execFileSync, spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const manifest = (JSON.parse as (source: string) => { duration: number; overlay?: boolean }[])(
-  readFileSync(`${root}/scenes.json`, 'utf8'),
+import { FILM, VOICES, voiceDir, type Voice } from './narration.ts';
+
+interface Scene {
+  readonly n?: string | number;
+  readonly duration: number;
+  readonly overlay?: boolean;
+}
+
+const PICTURE = resolve(FILM, 'renders/block-map.mp4');
+const RATE = 48_000;
+const LOUDNESS = 'loudnorm=I=-16:TP=-2.5:LRA=11';
+type Measured = Readonly<
+  Record<'input_i' | 'input_tp' | 'input_lra' | 'input_thresh' | 'target_offset', string>
+>;
+
+/** Scenes that speak, with their start in the film; part titles lie over the scene before them. */
+const speechStarts = (scenes: readonly Scene[]): { n: string; start: number }[] => {
+  let start = 0;
+  return scenes.flatMap((scene) => {
+    if (scene.overlay) return [];
+    const at = start;
+    start += scene.duration;
+    return [{ n: String(scene.n), start: at }];
+  });
+};
+
+const scenes = (JSON.parse as (text: string) => Scene[])(
+  readFileSync(resolve(FILM, 'scenes.json'), 'utf8'),
 );
-const out1080 = `${root}/renders/block-map.mp4`,
-  out720 = `${root}/renders/block-map-720p.mp4`;
-if (!existsSync(out1080))
-  throw new Error(
-    'Нет renders/block-map.mp4: npx --yes hyperframes@0.8.145 render --output renders/block-map.mp4 --video-frame-format png (под LANE)',
-  );
+const speech = speechStarts(scenes);
+const length = scenes.reduce((sum, scene) => sum + (scene.overlay ? 0 : scene.duration), 0);
 
-const probe = (f: string, entry = 'format=duration') =>
-  execFileSync('ffprobe', ['-v', 'error', '-show_entries', entry, '-of', 'csv=p=0', f], {
+const voiceInputs = (voice: Voice): string[] =>
+  speech.flatMap(({ n }) => ['-i', resolve(voiceDir(voice), `scene-${n}.mp3`)]);
+
+/** All scenes of one voice on a single track as long as the film. */
+const track = (firstInput: number, loudness: string): string => {
+  const placed = speech.map(({ start }, i) => {
+    const delay = Math.round(start * RATE);
+    return `[${firstInput + i}:a]aresample=${RATE},adelay=${delay}S:all=1[s${i}]`;
+  });
+  const all = speech.map((_, i) => `[s${i}]`).join('');
+  const mix = `amix=inputs=${speech.length}:normalize=0,apad=whole_dur=${length.toFixed(3)}`;
+  return [...placed, `${all}${mix},${loudness},aresample=${RATE}[voice]`].join(';');
+};
+
+const measure = (voice: Voice): Measured => {
+  const graph = track(0, `${LOUDNESS}:print_format=json`);
+  const args = ['-hide_banner', ...voiceInputs(voice), '-filter_complex', graph];
+  const { stderr } = spawnSync('ffmpeg', [...args, '-map', '[voice]', '-f', 'null', '-'], {
     encoding: 'utf8',
-  }).trim();
-const planned = manifest.filter((s) => !s.overlay).reduce((a, s) => a + s.duration, 0);
-const actual = Number(probe(out1080));
-console.log(`длительность ${actual.toFixed(2)} с, по scenes.json ${planned.toFixed(2)} с`);
-if (Math.abs(actual - planned) > 0.2)
-  throw new Error('Длительность рендера не совпадает со scenes.json');
-if (process.argv.includes('--plan')) process.exit(0);
+  });
+  const json = /\{[^{}]*"target_offset"[^{}]*\}/u.exec(stderr)?.[0];
+  if (!json) throw new Error(`ffmpeg did not measure the ${voice} voice:\n${stderr}`);
+  return (JSON.parse as (text: string) => Measured)(json);
+};
 
-execFileSync(
-  'ffmpeg',
-  [
-    '-v',
-    'error',
-    '-y',
-    '-i',
-    out1080,
-    '-vf',
-    'scale=1280:720',
-    '-c:v',
-    'libx264',
-    '-crf',
-    '31',
-    '-preset',
-    'slow',
-    '-pix_fmt',
-    'yuv420p',
-    '-c:a',
-    'aac',
-    '-b:a',
-    '64k',
-    '-ac',
-    '1',
-    '-movflags',
-    '+faststart',
-    out720,
-  ],
-  { stdio: 'inherit' },
-);
-const sums = [out1080, out720].map(
-  (f) => `${createHash('sha256').update(readFileSync(f)).digest('hex')}  ${f.split('/').pop()}`,
-);
-writeFileSync(`${root}/renders/block-map.sha256`, `${sums.join('\n')}\n`);
-console.log(sums.join('\n'));
+const build = (voice: Voice): void => {
+  const m = measure(voice);
+  const known = [
+    `measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}`,
+    `measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`,
+  ].join(':');
+  const output = resolve(FILM, `renders/block-map.${voice}.mp4`);
+  execFileSync('ffmpeg', [
+    ...['-v', 'error', '-y', '-i', PICTURE, ...voiceInputs(voice)],
+    ...['-filter_complex', track(1, `${LOUDNESS}:${known}`), '-map', '0:v', '-map', '[voice]'],
+    ...['-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-ac', '1', '-t', length.toFixed(3)],
+    ...['-map_metadata', '-1', '-movflags', '+faststart', output],
+  ]);
+  process.stdout.write(`${output}\n`);
+};
+
+for (const voice of VOICES) build(voice);

@@ -352,9 +352,8 @@ const numberFacts = (text: string): string[] => {
       /\b(approved|accepted|confirmed|mentioned|described|covered|shown|done|checked)\s+first\b/gu,
       '$1',
     )
-    .replace(/\bno one\b/gu, ' ')
-    .replace(/\bnobody\b/gu, ' ')
-    .replace(/\bno-one\b/gu, ' ')
+    .replace(/\b(?:nobody|no[ -]one)\b/gu, ' ')
+    .replace(/\btwo links lead to the map\b/gu, 'links lead to the map')
     .replace(/\bone another\b/gu, ' ')
     .replace(/\badd one\b/gu, ' ')
     .replace(/\b(?:a|an|the|this|that|another)\s+one\b/gu, ' ')

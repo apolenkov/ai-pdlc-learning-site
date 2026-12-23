@@ -57,7 +57,7 @@
   "A single Intent preserves the meaning of the request throughout the route. The reviewed course step 2 requirements are the baseline version that must be carried over without loss.": "כוונה אחת שומרת על משמעות הבקשה לאורך כל המסלול. הדרישות שנבדקו בשלב 2 של הקורס הן גרסת הבסיס שצריך להעביר בלי לאבד דבר.",
   "One approval.": "אישור אחד.",
   "The product owner gives approval.": "אישור נותן בעל המוצר.",
-  "Approval and comments; architect — based on the criteria": "אישור והערות; הארכיטקט – לפי הקריטריונים",
+  "Approval and comments; architect — based on the criteria": "אישור והערות; הארכיטקט – לפי הטריגרים",
   "Approval under the acceptance rule.": "אישור בהתאם לנהלי קבלה.",
   "Approval follows the acceptance rule. When an architect is involved, the decision is recorded in design.md and the accepted behavior in the requirements; after edits, all approvals are given again.": "האישור לפי כלל הקבלה. כשהארכיטקט משתתף, ההחלטה נרשמת ב-design.md וההתנהגות שהתקבלה – בדרישות; אחרי תיקונים כל האישורים ניתנים מחדש.",
   "Expected: stage-2-reset with no file changes; if the state differs, check with the organizer before creating the branch.": "צפוי stage-2-reset בלי שינויים בקבצים; אם המצב שונה, בררו עם המארגן לפני יצירת הענף.",

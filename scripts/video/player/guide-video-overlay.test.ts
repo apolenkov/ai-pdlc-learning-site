@@ -8,9 +8,9 @@ import { runInNewContext } from 'node:vm';
 
 import { routeLabel } from '../../../docs/pages/sdlc-development/guides/renderer/common.ts';
 import route from '../../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
-import { bundleTestScript } from '../../lib/browser-test-support.ts';
 import { buildLearningSite } from '../../site/build/build-learning-pages.ts';
 import { escapeHtml } from '../../site/navigation/site-navigation-contract.ts';
+import { bundleTestScript } from '../../site/pages/browser-test-support.ts';
 import { addGuideVideo, GUIDE_VIDEO_DIR, GUIDE_VIDEOS, sha256 } from './guide-video.ts';
 import type { VideoSpec } from './guide-video-spec.ts';
 import { fixture, mp4 } from './guide-video-test-support.ts';
@@ -124,11 +124,11 @@ const assertBuiltOverlay = async (spec: VideoSpec, out: string): Promise<void> =
   await assertOverlayLinks(spec, out, overlay);
 };
 
-await test('all 17 built players use the menu label and link the next route, including branches and extras', async (t) => {
+await test('all 18 built players use the menu label and link the next route, including branches and extras', async (t) => {
   const { root, out } = await fixture(true);
   t.after(() => rm(root, { recursive: true, force: true }));
   await buildLearningSite(out);
-  assert.equal(GUIDE_VIDEOS.length, 17);
+  assert.equal(GUIDE_VIDEOS.length, 18);
   for (const spec of GUIDE_VIDEOS) {
     await prepareVideo(spec, root);
     assert.equal(await addGuideVideo(out, root, spec), true);

@@ -52,7 +52,6 @@ html[lang='he'] .site-crumbs li + li::before {
   content: '←';
 }
 html[lang='he'] .course-route__edge svg,
-html[lang='he'] .course-route__arrow svg,
 html[lang='he'] .deck-topbar #previous svg,
 html[lang='he'] .deck-topbar #next svg {
   transform: scaleX(-1);

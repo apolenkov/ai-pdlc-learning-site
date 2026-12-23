@@ -28,8 +28,8 @@
         card.appendChild(Object.assign(document.createElement("div"), { className: "p-grid" }));
         card.appendChild(Object.assign(document.createElement("div"), { className: "p-frame" }));
         const parts = [card];
-        el("p-kicker", "Курс анализа"); el("p-rule");
-        el("p-title", "Как пользоваться картой курса");
+        el("p-kicker", "Analysis course"); el("p-rule");
+        el("p-title", "How to use the course map");
         
         const brand = el("p-brand"); brand.innerHTML = "<i></i>AI PDLC Learning";
         const sk = el("p-sketch"); sk.innerHTML = "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 480\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003cpath d=\"M 60 380 L 190 300 L 320 340 L 450 240 L 580 280 L 710 180 L 840 140\" stroke=\"#a3a9b4\" stroke-width=\"4\" stroke-dasharray=\"2 14\"/\u003e\u003ccircle cx=\"60\" cy=\"380\" r=\"18\" stroke=\"#eef0f3\" stroke-width=\"4\"/\u003e\u003ccircle cx=\"190\" cy=\"300\" r=\"18\" stroke=\"#eef0f3\" stroke-width=\"4\"/\u003e\u003ccircle cx=\"320\" cy=\"340\" r=\"18\" stroke=\"#eef0f3\" stroke-width=\"4\"/\u003e\u003ccircle cx=\"450\" cy=\"240\" r=\"18\" stroke=\"#eef0f3\" stroke-width=\"4\"/\u003e\u003ccircle cx=\"580\" cy=\"280\" r=\"18\" stroke=\"#eef0f3\" stroke-width=\"4\"/\u003e\u003ccircle cx=\"710\" cy=\"180\" r=\"18\" stroke=\"#eef0f3\" stroke-width=\"4\"/\u003e\u003ccircle cx=\"840\" cy=\"140\" r=\"26\" stroke=\"#ff7a59\" stroke-width=\"4\"/\u003e\u003cpath d=\"M 40 440 L 880 440\" stroke=\"#a3a9b4\" stroke-width=\"3\"/\u003e\u003c/svg\u003e"; if (!sk.innerHTML) throw new Error("scene-poster: нет скетча route");

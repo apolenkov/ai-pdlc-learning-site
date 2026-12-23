@@ -73,4 +73,25 @@
   .head__actions .continue-next a:hover {
     color: var(--course-green-deep);
   }
+
+  /* With enlarged text the introduction alone fills a phone screen: the main button goes above it. */
+  @media (width < 480px) {
+    .head__actions {
+      display: contents;
+    }
+
+    .head__kind,
+    .head__body h1 {
+      order: -2;
+    }
+
+    .head__actions .continue {
+      order: -1;
+      margin-block-start: 24px;
+    }
+
+    .head__actions .btn:not(.hero-start) {
+      margin-block-start: 16px;
+    }
+  }
 }

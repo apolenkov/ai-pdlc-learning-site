@@ -1,11 +1,12 @@
 import '../../i18n/edition/russian.ts';
 
-import { readAnalyticsDeck } from './analytics-deck-source.ts';
 import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
+
 import { withoutTags } from '../../lib/html-text.ts';
+import { openBuiltSitePage } from '../pages/browser-test-support.ts';
+import { readAnalyticsDeck } from './analytics-deck-source.ts';
 
 // 768px sits between the phone and desktop layouts, where these blocks broke words between
 // letters. The tests pin the layout rules that keep a word whole at 768 and check the width budget

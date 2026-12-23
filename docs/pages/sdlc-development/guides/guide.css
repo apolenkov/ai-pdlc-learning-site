@@ -193,10 +193,6 @@ body:not(.route-page, .calculator-page, [data-stage='metarepo']) .ico {
   stroke-linejoin: round;
 }
 
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) [dir='rtl'] .ico--dir {
-  transform: scaleX(-1);
-}
-
 body:not(.route-page, .calculator-page, [data-stage='metarepo']) .shell {
   width: min(1376px, calc(100% - (2 * var(--course-page-gutter))));
   margin-inline: auto;

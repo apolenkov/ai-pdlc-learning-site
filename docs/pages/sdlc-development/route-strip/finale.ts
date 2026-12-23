@@ -10,7 +10,7 @@ import {
 import { doneStages } from './progress.ts';
 import { loadProgress, safeStorage, subscribeProgress } from './progress-store.ts';
 
-export const escapeHtml = (text: string): string =>
+const escapeHtml = (text: string): string =>
   text.replace(/[&<>"']/gu, (char) => `&#${char.charCodeAt(0)};`);
 
 const PREPARATION_SHORT: Readonly<Record<string, string>> = { '0a': 'Git' };

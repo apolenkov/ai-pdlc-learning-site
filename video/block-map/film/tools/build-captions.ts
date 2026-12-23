@@ -1,226 +1,305 @@
 #!/usr/bin/env node
-// Recomputes subtitles, transcript and chapters of the final video with title cards.
-//   node tools/build-captions.ts
-// Input: scenes.json (order and durations, title cards kind: "title") and assets/vo/scene-N.alignment.json.
-// Output: renders/block-map.srt, .vtt (player track), .transcript.txt, .chapters.json (start = bumper start, speechStart = scene start).
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+// Builds subtitles and chapters of the course map film from narration.json and the alignments of both voices.
+//   node tools/build-captions.ts            -> renders/block-map.vtt and renders/block-map.chapters.json
+//   node tools/build-captions.ts --publish  -> video/block-map/*.vtt, chapters and course-film tracks
+import {
+  lstatSync,
+  mkdirSync,
+  readFileSync,
+  readlinkSync,
+  renameSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-type Span = [number, number];
-type Scene = ({ kind: 'title' } | { kind?: undefined; n: number | string }) & {
+import {
+  type Language,
+  LANGUAGES,
+  readAlignment,
+  readNarration,
+  type Row,
+  rowTimes,
+  type Voice,
+} from './narration.ts';
+
+interface Scene {
+  n: number | string;
   duration: number;
   overlay?: boolean;
   tail?: boolean;
   audio?: string | null;
-  audioHead?: number;
   step?: number | null;
   chapter: string;
   title: string;
-};
-interface Alignment {
-  characters: string[];
-  character_start_times_seconds: number[];
-  character_end_times_seconds: number[];
+  kind?: string;
+}
+interface SpeechScene extends Scene {
+  start: number;
+  titleStart: number;
+}
+interface Cue {
+  start: number;
+  end: number;
+  text: Row;
+}
+interface ChapterTiming {
+  n: number;
+  step: number | null;
+  start: number;
+  titleStart: number;
+  speechStart: number;
+  end: number;
+  titleKey: string;
 }
 
-declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };
+const MAX_LINE = 42;
+const HOLD = 0.35;
+const GAP = 0.02;
+const MIN_CUE = 0.7;
+
+const CHAPTER_TITLES = [
+  { ru: 'Вступление', en: 'Introduction', he: 'מבוא' },
+  { ru: 'Что показывает карта', en: 'What the map shows', he: 'מה מופיע במפה' },
+  { ru: 'С чего начать', en: 'Where to start', he: 'מאיפה מתחילים' },
+  { ru: 'Как выбрать маршрут', en: 'Choosing a route', he: 'בחירת מסלול' },
+  { ru: 'Как вернуться к карте', en: 'Returning to the map', he: 'איך חוזרים למפה' },
+  { ru: 'В своём темпе', en: 'At your own pace', he: 'בקצב שלכם' },
+] as const;
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const R = `${root}/renders/block-map`;
-mkdirSync(dirname(R), { recursive: true });
-const terms: [string, string][] = JSON.parse(readFileSync(`${root}/terms.json`, 'utf8'));
-// voiceover is recorded in Russian, in subtitles as on the pages (terms.json)
-// a short preposition does not stay at the end of a subtitle line: non-breaking space after it
-const backSub = (s: string) =>
+const publish = process.argv.includes('--publish');
+const terms = (JSON.parse as (text: string) => [string, string][])(
+  readFileSync(`${root}/terms.json`, 'utf8'),
+);
+const manifest = (JSON.parse as (text: string) => Scene[])(
+  readFileSync(`${root}/scenes.json`, 'utf8'),
+);
+const narration = readNarration();
+
+/** Spoken term in Russian gets its page spelling; a short preposition sticks to the next word. */
+const backSub = (text: string): string =>
   terms
     .reduce(
       (acc, [from, to]) =>
         acc.replace(new RegExp(`(?<![\\p{L}\\p{N}])${from}(?![\\p{L}\\p{N}])`, 'giu'), to),
-      s,
+      text,
     )
     .replace(/(?<![\p{L}\p{N}])(в|во|к|ко|с|со|у|о|об|от|по|на|до|за|из)[ \t]+/giu, '$1\u00a0');
-const manifest: Scene[] = JSON.parse(readFileSync(`${root}/scenes.json`, 'utf8'));
-const num = (s: Scene) => s.kind !== 'title';
 
-// per scene: old start (without title cards), new speech start and title cards
-let oldT = 0,
-  newT = 0;
-const scenes = [];
-let pendingTitle = null;
-for (const s of manifest) {
-  if (!num(s)) {
-    pendingTitle = {
-      start: s.overlay && s.tail ? newT - s.duration : newT,
-      d: !s.overlay || s.tail ? s.duration : 0,
-    };
-    if (!s.overlay) newT += s.duration;
-    continue;
-  }
-  scenes.push({
-    ...s,
-    oldStart: oldT,
-    speechStart: newT,
-    titleStart: pendingTitle ? pendingTitle.start : newT,
-    end: newT + s.duration,
-    titleDur: pendingTitle ? pendingTitle.d : 0,
-  });
-  oldT += s.duration;
-  newT += s.duration;
-  pendingTitle = null;
+function wrap(text: string): string {
+  if (text.length <= MAX_LINE) return text;
+  const mid = text.length / 2;
+  const candidate = (pattern: RegExp, slack = 0) =>
+    [...text.matchAll(pattern)]
+      .map((match) => match.index)
+      .filter((index) => index <= MAX_LINE + slack && text.length - index - 1 <= MAX_LINE + slack)
+      .sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid))[0];
+  const space = candidate(/ /g) ?? candidate(/ /g, 2) ?? candidate(/\u00a0/g);
+  if (space == null)
+    throw new Error(`A caption row does not fit two lines of ${MAX_LINE}: ${text}`);
+  return `${text.slice(0, space)}\n${text.slice(space + 1)}`;
 }
-const total = newT;
 
-const ts = (t: number, sep: string) => {
-  const ms = Math.round(t * 1000),
-    h = Math.floor(ms / 3600000),
-    m = Math.floor(ms / 60000) % 60,
-    s = Math.floor(ms / 1000) % 60;
-  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}${sep}${String(ms % 1000).padStart(3, '0')}`;
+/** Branch names as on the pages: the voice says “six A”. */
+const branchNames = (text: string): string =>
+  text.replace(/\bsix ([AB])\b/giu, (_, letter: string) => `6${letter.toLowerCase()}`);
+
+const PAGE_SPELLING: Readonly<Record<Language, (text: string) => string>> = {
+  ru: backSub,
+  en: branchNames,
+  he: (text) => text,
 };
-const mmss = (t: number) =>
-  `${String(Math.floor(t / 60)).padStart(2, '0')}:${(t % 60).toFixed(1).padStart(4, '0')}`;
 
-// cues are built from the voiceover (assets/vo/scene-N.alignment.json) with the same split rules as Kit.subtitles,
-// but with a screen limit: cue ≤ 2 lines of ≤ 42 chars so nothing goes off-frame
-const MAX_LINE = 42,
-  MAX_CUE = 80,
-  HOLD = 0.35;
-function sentenceSpans(text: string): Span[] {
-  const out: Span[] = [];
-  let start = 0;
-  for (let i = 0; i < text.length; i++) {
-    if (!'.!?…'.includes(text[i]!)) continue;
-    let j = i;
-    while (j + 1 < text.length && '»"”\')'.includes(text[j + 1]!)) j++;
-    if (j === text.length - 1 || /\s/.test(text[j + 1]!)) {
-      out.push([start, j]);
-      start = j + 1;
-      i = j;
+const format = (text: string, language: Language): string => wrap(PAGE_SPELLING[language](text));
+
+const timestamp = (time: number, separator: string): string => {
+  const ms = Math.round(time * 1000);
+  const hours = Math.floor(ms / 3600000);
+  const minutes = Math.floor(ms / 60000) % 60;
+  const seconds = Math.floor(ms / 1000) % 60;
+  return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}${separator}${String(ms % 1000).padStart(3, '0')}`;
+};
+
+const sceneTimeline = (scenes: Scene[]): { speech: SpeechScene[]; total: number } => {
+  const speech: SpeechScene[] = [];
+  let pendingTitle: { start: number } | null = null;
+  let at = 0;
+  for (const scene of scenes) {
+    if (scene.kind === 'title') {
+      pendingTitle = { start: scene.overlay && scene.tail ? at - scene.duration : at };
+      if (!scene.overlay) at += scene.duration;
+    } else {
+      speech.push({
+        ...scene,
+        start: at,
+        titleStart: pendingTitle ? pendingTitle.start : at,
+      });
+      at += scene.duration;
+      pendingTitle = null;
     }
   }
-  if (text.slice(start).trim()) out.push([start, text.length - 1]);
-  return out.map(([a, b]) => {
-    while (/\s/.test(text[a]!)) a++;
-    while (/\s/.test(text[b]!)) b--;
-    return [a, b];
-  });
-}
-function splitSpan(text: string, a: number, b: number, max: number): Span[] {
-  if (b - a + 1 <= max) return [[a, b]];
-  const cands: Span[] = [];
-  for (let k = a; k < b; k++) {
-    if (',:;'.includes(text[k]!) && text[k + 1] === ' ') cands.push([k, k + 2]);
-    else if (text[k] === ' ' && text[k + 1] === '—' && text[k + 2] === ' ')
-      cands.push([k - 1, k + 1]);
-  }
-  let best = null;
-  for (const [le, rs] of cands) {
-    const l = le - a + 1,
-      r = b - rs + 1;
-    if (l < 10 || r < 10) continue;
-    const sc = Math.abs(l - r);
-    if (!best || sc < best.sc) best = { le, rs, sc };
-  }
-  if (!best) {
-    let k = a + Math.floor((b - a) / 2);
-    while (k > a && text[k] !== ' ') k--;
-    best = { le: k - 1, rs: k + 1 };
-  }
-  return splitSpan(text, a, best.le, max).concat(splitSpan(text, best.rs, b, max));
-}
-function wrap(t: string) {
-  if (t.length <= MAX_LINE) return t;
-  const mid = t.length / 2;
-  const cand = (re: RegExp, slack = 0) =>
-    [...t.matchAll(re)]
-      .map((m) => m.index)
-      .filter((i) => i <= MAX_LINE + slack && t.length - i - 1 <= MAX_LINE + slack)
-      .sort((x, y) => Math.abs(x - mid) - Math.abs(y - mid))[0];
-  const sp = cand(/ /g) ?? cand(/ /g, 2) ?? cand(/\u00a0/g); // slack: 2 chars over the limit instead of a dangling preposition; then a break at the non-breaking space
-  if (sp == null) throw new Error(`Реплику не удалось уложить в 2 строки по ${MAX_LINE}: ${t}`);
-  return `${t.slice(0, sp)}\n${t.slice(sp + 1)}`;
-}
-const cues = [];
-for (const sc of scenes) {
-  if (!sc.audio) continue;
-  const alf = `${root}/assets/vo/scene-${sc.n}.alignment.json`;
-  if (!existsSync(alf)) continue; // voiceover not prepared yet
-  const al: Alignment = JSON.parse(readFileSync(alf, 'utf8'));
-  const text = al.characters
-      .join('')
-      .replace(/(?<![\p{L}\p{N}])(в|во|к|ко|с|со|у|о|об|от|по|на|до|за|из)[ \t]+/giu, (m) =>
-        m.replace(/[ \t]+$/, '\u00a0'),
-      ),
-    st = al.character_start_times_seconds,
-    en = al.character_end_times_seconds;
-  const mine: { sc: typeof sc; a: number; z: number; text: string }[] = [];
-  for (const [a, b] of sentenceSpans(text)) {
-    const parts = splitSpan(text, a, b, MAX_CUE);
-    parts.forEach(([pa, pb], i) =>
-      mine.push({
-        sc,
-        a: sc.speechStart + st[pa]!,
-        z: sc.speechStart + (i < parts.length - 1 ? st[parts[i + 1]![0]]! : en[pb]! + HOLD),
-        text: wrap(backSub(text.slice(pa, pb + 1))),
-      }),
-    );
-  }
-  mine.forEach((c, i) => {
-    if (mine[i + 1]) c.z = Math.min(c.z, mine[i + 1]!.a - 0.02);
-  });
-  cues.push(...mine);
-}
-
-writeFileSync(
-  `${R}.srt`,
-  cues.map((c, i) => `${i + 1}\n${ts(c.a, ',')} --> ${ts(c.z, ',')}\n${c.text}\n`).join('\n'),
-);
-writeFileSync(
-  `${R}.vtt`,
-  `WEBVTT\n\n${cues.map((c) => `${ts(c.a, '.')} --> ${ts(c.z, '.')}\n${c.text}\n`).join('\n')}`,
-);
-
-const lines = [];
-for (const s of scenes) {
-  const head = s.n === 0 || s.step == null ? `Сцена ${s.n}` : `Сцена ${s.n} (часть ${s.step})`;
-  if (s.titleDur)
-    lines.push(
-      `== Заставка перед сценой ${s.n} [${s.chapter}] ${mmss(s.titleStart)}–${mmss(s.speechStart)} ==`,
-      '(без озвучки)',
-      '',
-    );
-  lines.push(`== ${head}: ${s.title} [${s.chapter}] ${mmss(s.speechStart)}–${mmss(s.end)} ==`);
-  const cs = cues.filter((c) => c.sc === s);
-  lines.push(...(cs.length ? cs.map((c) => `[${mmss(c.a)}] ${c.text}`) : ['(без озвучки)']), '');
-}
-writeFileSync(`${R}.transcript.txt`, lines.join('\n'));
-
-// Intro before the first part: a player without a chapter would show "Part 1" from 0:00.
-const parts = scenes
-  .filter((s) => s.step != null)
-  .map((s) => ({
-    n: s.n,
-    title: s.title,
-    step: s.step,
-    chapter: s.chapter,
-    start: +s.titleStart.toFixed(2),
-    titleStart: +s.titleStart.toFixed(2),
-    speechStart: +s.speechStart.toFixed(2),
-    end: +s.end.toFixed(2),
-  }));
-parts.forEach((part, i) => {
-  part.end = parts[i + 1]?.start ?? +total.toFixed(2);
-});
-const intro = {
-  n: 0,
-  title: 'Вступление',
-  step: null,
-  chapter: 'Вступление',
-  start: 0,
-  titleStart: 0,
-  speechStart: 0,
-  end: parts[0]!.start,
+  return { speech, total: at };
 };
-writeFileSync(`${R}.chapters.json`, JSON.stringify([intro, ...parts], null, 2) + '\n');
-console.log(`сцен ${scenes.length}, реплик ${cues.length}, ${total.toFixed(1)} с`);
+
+const sceneCues = (scene: SpeechScene, voice: Voice): Cue[] => {
+  if (!scene.audio) return [];
+  const rows = narration[`block-${scene.n}`];
+  if (!rows) throw new Error(`narration.json has no block-${scene.n}`);
+  const times = rowTimes(rows, voice, readAlignment(voice, `scene-${scene.n}`));
+  return rows.map((row, index) => {
+    const time = times[index];
+    if (!time) throw new Error(`Missing time for block-${scene.n} in ${voice}`);
+    return {
+      start: scene.start + time.start,
+      end: scene.start + time.end + HOLD,
+      text: row,
+    };
+  });
+};
+
+const limitCues = (cues: Cue[]): Cue[] =>
+  cues.map((cue, index) => {
+    const next = cues[index + 1];
+    const end = Math.min(cue.end, next ? next.start - GAP : Infinity);
+    return { ...cue, end: Math.max(end, cue.start + MIN_CUE) };
+  });
+
+const cuesOfVoice = (voice: Voice, scenes: SpeechScene[]): Cue[] =>
+  limitCues(scenes.flatMap((scene) => sceneCues(scene, voice)));
+
+const partTiming = (scene: SpeechScene): ChapterTiming | null =>
+  scene.step == null
+    ? null
+    : {
+        n: Number(scene.n),
+        step: scene.step,
+        start: +scene.titleStart.toFixed(2),
+        titleStart: +scene.titleStart.toFixed(2),
+        speechStart: +scene.start.toFixed(2),
+        end: 0,
+        titleKey: scene.chapter,
+      };
+
+const chapterTimings = (scenes: SpeechScene[], total: number): ChapterTiming[] => {
+  const roundedTotal = +total.toFixed(2);
+  const parts = scenes.flatMap((scene) => {
+    const part = partTiming(scene);
+    return part ? [part] : [];
+  });
+  const bounded = parts.map((part, index) => ({
+    ...part,
+    end: parts[index + 1]?.start ?? roundedTotal,
+  }));
+  const intro: ChapterTiming = {
+    n: 0,
+    step: null,
+    start: 0,
+    titleStart: 0,
+    speechStart: 0,
+    end: bounded[0]?.start ?? roundedTotal,
+    titleKey: 'Introduction',
+  };
+  return [intro, ...bounded];
+};
+
+const chapterTitle = (titleKey: string, language: Language): string => {
+  const row = CHAPTER_TITLES.find((entry) => entry.en === titleKey);
+  if (!row) throw new Error(`No chapter title for ${titleKey}`);
+  return row[language];
+};
+
+const chapterRecords = (timings: ChapterTiming[], language: Language) =>
+  timings.map((timing) => ({
+    n: timing.n,
+    title: chapterTitle(timing.titleKey, language),
+    step: timing.step,
+    chapter: chapterTitle(timing.titleKey, language),
+    start: timing.start,
+    titleStart: timing.titleStart,
+    speechStart: timing.speechStart,
+    end: timing.end,
+  }));
+
+const renderVtt = (cues: Cue[], language: Language): string =>
+  `WEBVTT\n\n${cues
+    .map(
+      (cue) =>
+        `${timestamp(cue.start, '.')} --> ${timestamp(cue.end, '.')}\n${format(cue.text[language], language)}\n`,
+    )
+    .join('\n')}`;
+
+const writeChapters = ({
+  path,
+  timings,
+  language,
+  pretty,
+}: {
+  path: string;
+  timings: ChapterTiming[];
+  language: Language;
+  pretty: boolean;
+}) => {
+  const rows = chapterRecords(timings, language);
+  writeFileSync(path, `${JSON.stringify(rows, null, pretty ? 2 : undefined)}\n`);
+};
+
+const linkCopy = (path: string, target: string) => {
+  const existing = lstatSync(path, { throwIfNoEntry: false });
+  if (existing?.isSymbolicLink() && readlinkSync(path) === target) return;
+  const temporary = `${path}.${process.pid}.tmp`;
+  symlinkSync(target, temporary);
+  renameSync(temporary, path);
+};
+
+const publishCaptions = (ruCues: Cue[], enCues: Cue[], timings: ChapterTiming[]) => {
+  const home = resolve(root, '..');
+  const courseFilm = resolve(home, 'course-film');
+  mkdirSync(courseFilm, { recursive: true });
+  for (const language of LANGUAGES) {
+    const suffix = language === 'ru' ? '' : `.${language}`;
+    const ruName = `block-map${suffix}.vtt`;
+    writeFileSync(resolve(home, ruName), renderVtt(ruCues, language));
+    linkCopy(resolve(courseFilm, `ru-audio.${language}.vtt`), `../${ruName}`);
+    writeFileSync(resolve(courseFilm, `en-audio.${language}.vtt`), renderVtt(enCues, language));
+    writeChapters({
+      path: resolve(home, `block-map.chapters${suffix}.json`),
+      timings,
+      language,
+      pretty: true,
+    });
+  }
+  writeChapters({
+    path: resolve(courseFilm, 'chapters.en.json'),
+    timings,
+    language: 'en',
+    pretty: false,
+  });
+  writeChapters({
+    path: resolve(courseFilm, 'chapters.he.json'),
+    timings,
+    language: 'he',
+    pretty: false,
+  });
+};
+
+const { speech, total } = sceneTimeline(manifest);
+const ruCues = cuesOfVoice('ru', speech);
+const enCues = cuesOfVoice('en', speech);
+const timings = chapterTimings(speech, total);
+
+if (publish) {
+  publishCaptions(ruCues, enCues, timings);
+} else {
+  const renders = resolve(root, 'renders');
+  mkdirSync(renders, { recursive: true });
+  writeFileSync(resolve(renders, 'block-map.vtt'), renderVtt(ruCues, 'ru'));
+  writeChapters({
+    path: resolve(renders, 'block-map.chapters.json'),
+    timings,
+    language: 'ru',
+    pretty: true,
+  });
+}
+console.log(`scenes ${speech.length}, cues ${ruCues.length}, ${total.toFixed(1)} s`);

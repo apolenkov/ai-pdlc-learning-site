@@ -7,56 +7,56 @@
     "start": 0,
     "titleStart": 0,
     "speechStart": 0,
-    "end": 24.8
+    "end": 27.3
   },
   {
     "n": 1,
-    "title": "Что на карте",
+    "title": "Что показывает карта",
     "step": 1,
-    "chapter": "Что на карте",
-    "start": 24.8,
-    "titleStart": 24.8,
-    "speechStart": 26.8,
-    "end": 47
+    "chapter": "Что показывает карта",
+    "start": 27.3,
+    "titleStart": 27.3,
+    "speechStart": 29.3,
+    "end": 52.5
   },
   {
     "n": 2,
     "title": "С чего начать",
     "step": 2,
     "chapter": "С чего начать",
-    "start": 47,
-    "titleStart": 47,
-    "speechStart": 49,
-    "end": 60.4
+    "start": 52.5,
+    "titleStart": 52.5,
+    "speechStart": 54.5,
+    "end": 64.7
   },
   {
     "n": 3,
     "title": "Как выбрать маршрут",
     "step": 3,
     "chapter": "Как выбрать маршрут",
-    "start": 60.4,
-    "titleStart": 60.4,
-    "speechStart": 62.4,
-    "end": 74.5
+    "start": 64.7,
+    "titleStart": 64.7,
+    "speechStart": 66.7,
+    "end": 79.8
   },
   {
     "n": 4,
-    "title": "Как вернуться",
+    "title": "Как вернуться к карте",
     "step": 4,
-    "chapter": "Как вернуться",
-    "start": 74.5,
-    "titleStart": 74.5,
-    "speechStart": 76.5,
-    "end": 86.6
+    "chapter": "Как вернуться к карте",
+    "start": 79.8,
+    "titleStart": 79.8,
+    "speechStart": 81.8,
+    "end": 91.7
   },
   {
     "n": 5,
-    "title": "Свой темп",
+    "title": "В своём темпе",
     "step": 5,
-    "chapter": "Свой темп",
-    "start": 86.6,
-    "titleStart": 86.6,
-    "speechStart": 88.6,
-    "end": 107.5
+    "chapter": "В своём темпе",
+    "start": 91.7,
+    "titleStart": 91.7,
+    "speechStart": 93.7,
+    "end": 112.1
   }
 ]

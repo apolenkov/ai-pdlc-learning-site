@@ -1,7 +1,8 @@
-import { readAnalyticsDeck } from './analytics-deck-source.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
+
+import { openBuiltSitePage } from '../pages/browser-test-support.ts';
+import { readAnalyticsDeck } from './analytics-deck-source.ts';
 
 const DECK = readAnalyticsDeck();
 

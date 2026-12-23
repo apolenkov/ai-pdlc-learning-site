@@ -10,7 +10,7 @@
   "Prepare the environment with the project skill": "הכינו את הסביבה עם מיומנות הפרויקט",
   "Substitute the name of the assigned branch. You should be switched to it; if the branch does not exist, stop and notify the organizer.": "החליפו בשם הענף שהוקצה. אמורים לעבור אליו; אם הענף אינו קיים, עצרו והודיעו למארגן.",
   "Confirm the exercise conditions after checking the files. The architect writes design.md, and the model prepares the draft; in step": "אשרו את תנאי התרגיל לאחר בדיקת הקבצים. הארכיטקט כותב את design.md, והמודל מכין את הטיוטה; בשלב",
-  "The full project skill checks or safely creates the sibling folder": "מיומנות שלמה של הפרויקט בודקת או יוצרת באופן בטוח תיקייה סמוכה",
+  "The full project skill checks or safely creates the sibling folder": "מיומנות הפרויקט המלאה בודקת או יוצרת באופן בטוח את התיקייה הסמוכה",
   "Merge request fields": "שדות בקשת המיזוג",
   "Updated on archiving during the development stage; the archive is not changed during the analysis stage.": "מתעדכן בעת ארכוב בשלב הפיתוח; הארכיון אינו משתנה בשלב הניתוח.",
   "After choosing, confirm the outcome. Work through the decision point only if questions remain after the discussion; do not repeat a decision that has already been made.": "לאחר הבחירה אשרו את התוצאה. עברו על נקודת ההחלטה רק אם נותרו שאלות לאחר הדיון; אל תחזרו על החלטה שכבר התקבלה.",
@@ -39,7 +39,7 @@
   "Check the store status. In the terminal:": "בדקו את מצב המאגר. בטרמינל:",
   "Check the list of active changes in the store. In the terminal:": "בדקו את רשימת השינויים הפעילים במאגר. בטרמינל:",
   "Check the list of stores. In the terminal:": "בדקו את רשימת המאגרים. בטרמינל:",
-  "Advanced option · OpenCode · personal computer only": "גרסה מתקדמת · OpenCode · רק למחשב האישי",
+  "Advanced option · OpenCode · personal computer only": "אפשרות מתקדמת · OpenCode · רק למחשב האישי",
   "Read every line of the created files: the proposal, new and refined requirements, the solution design description and the tasks. The architect writes design.md; the model prepared the draft at the analyst's request; in step": "קראו כל שורה בקבצים שנוצרו: ההצעה, דרישות חדשות ומעודכנות, תיאור תכנון הפתרון והמשימות. הארכיטקט כותב את design.md; המודל הכין את הטיוטה לפי בקשה של האנליסט; בשלב",
   "Read the open questions from the discussion. If all significant decisions have been made, confirm as a human that there is no decision point, record that the step was skipped and move on to creating the change.": "קראו את השאלות הפתוחות מהדיון. אם כל ההחלטות המשמעותיות התקבלו, אשרו כאדם שאין נקודת החלטה, רשמו שהשלב דולג ועברו ליצירת השינוי."
 }

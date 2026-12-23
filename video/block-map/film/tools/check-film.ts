@@ -1,17 +1,23 @@
 #!/usr/bin/env node
 // Checks of the finished film without listening and without a scatter of frames.
-//   node tools/check-film.ts [renders/block-map.mp4]
-// Prints: duration, loudness (ebur128), silences longer than 0.6 s (scene tails), speech-vs-text check (whisper by words)
-// and writes renders/check/title-sheet.png (part title card frames and the crossfade) and renders/check/edges.png (first/last frames).
+//   node tools/check-film.ts [renders/block-map.mp4] [ru|en]
+// Prints: duration, loudness (ebur128), silences longer than 0.6 s (scene tails), speech-vs-text check (whisper
+// by words, text from narration.json in the speech language) and writes renders/check/title-sheet.png (part title
+// card frames and the crossfade) and renders/check/edges.png (first/last frames).
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { blockOrder, parseBlocks } from './voice.ts';
+
+import { BLOCKS, readNarration, type Voice } from './narration.ts';
 
 declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };
 
+const languageArg = process.argv[3] ?? 'ru';
+if (languageArg !== 'ru' && languageArg !== 'en')
+  throw new Error('Usage: node tools/check-film.ts [video] [ru|en]');
+const language: Voice = languageArg;
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const file = resolve(process.argv[2] ?? `${root}/renders/block-map.mp4`);
 const out = `${root}/renders/check`;
@@ -55,7 +61,7 @@ const asr = spawnSync(
     '-m',
     `${homedir()}/.cache/whisper/ggml-large-v3-turbo.bin`,
     '-l',
-    'ru',
+    language,
     '-f',
     wav,
     '-nt',
@@ -65,15 +71,15 @@ const asr = spawnSync(
   ],
   { encoding: 'utf8' },
 ).stdout;
-const words = (s: string) =>
+const words = (s: string): string[] =>
   s
     .toLowerCase()
     .replaceAll('ё', 'е')
-    .match(/[а-я0-9]+/g) ?? [];
-const blocks = parseBlocks(readFileSync(`${root}/../storyboard.md`, 'utf8'));
+    .match(language === 'en' ? /[a-z0-9]+/g : /[а-я0-9]+/g) ?? [];
+const narration = readNarration();
 const ref = words(
-  blockOrder(Object.keys(blocks))
-    .map((k) => blocks[k])
+  BLOCKS.flatMap((block) => narration[`block-${block}`] ?? [])
+    .map((row) => row[language])
     .join(' '),
 );
 const got = words(asr);

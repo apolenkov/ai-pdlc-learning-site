@@ -21,7 +21,7 @@
   "the folder": "התיקייה",
   "writes": "כותב",
   "writes design.md and comments on the MR when needed": "כותב design.md ומגיב ל-MR לפי הצורך",
-  "writes code; another model reviews it in a new read-only task": "כותב קוד; מודל אחר בודק במשימה חדשה רק לקריאה",
+  "writes code; another model reviews it in a new read-only task": "כותב קוד; מודל אחר בודק אותו במשימה חדשה לקריאה בלבד",
   "optionally, a draft Intent, as in the “Why change the process” preparation": "לפי הצורך – טיוטת כוונה, כמו בהכנת \"למה אנחנו משנים את התהליך\"",
   "optional, read-only": "לפי הצורך, רק לקריאה",
   "edits or comments, a decision (for a significant one, an architecture decision record, ADR)": "תיקונים או הערות, החלטה (במקרים משמעותיים - תיעוד של החלטה ארכיטקטונית, ADR)",
@@ -43,11 +43,11 @@
   "what was requested and whether they approve the requirements": "מה התבקש והאם מאשרים את הדרישות",
   "what was agreed.": "מה שסוכם.",
   "step 5 “Product context” · practice →": "שלב 5 \"הקשר המוצר\" · תרגול ←",
-  "step 5 “Product context”": "שלב 5: \"הקשר המוצר\"",
+  "step 5 “Product context”": "שלב 5 \"הקשר המוצר\"",
   "step 2 of the course": "שלב 2 בקורס",
   "— the analyst together with the tech lead; skills in": "– אנליסט יחד עם המוביל הטכני; מיומנויות ב-",
   "— the tech lead (in a large team, the tooling owner).": "– המוביל הטכני (בצוות גדול – בעל הכלים).",
   "— requirements and OpenSpec changes. The Store clone is in": "– דרישות ושינויי OpenSpec. השכפול של ה-Store נמצא ב־",
   "— requirements, service repositories — code. If the metarepository already has": "– דרישות, מאגרי שירותים – קוד. אם למאגר־העל כבר יש",
-  "← 3 · Change with OpenSpec": "→ 3 · שינוי עם OpenSpec"
+  "← 3 · Change with OpenSpec": "→ 3 · שינוי ב־OpenSpec"
 }

@@ -7,7 +7,7 @@ import {
   LESSON_CHECKS,
   PROGRESS_KEY,
 } from '../../../docs/pages/sdlc-development/route-strip/progress.ts';
-import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
+import { openBuiltSitePage } from '../pages/browser-test-support.ts';
 
 const saveProgress = (page: Page, marks: Readonly<Record<string, readonly string[]>>) =>
   page.evaluate(

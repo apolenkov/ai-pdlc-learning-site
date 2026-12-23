@@ -12,10 +12,10 @@ import {
   BLOCK_0,
   BLOCK_0A,
   BLOCK_DARK,
+  BLOCK_MAP,
   BLOCK_SDD,
   GUIDE_VIDEO_DIR,
   GUIDE_VIDEOS,
-  INTENT_OVERVIEW,
 } from './guide-video.ts';
 import { fixture, playerFixture, placeFilm } from './guide-video-test-support.ts';
 import { readPageSource } from '../../site/build/page-parts.ts';
@@ -248,7 +248,7 @@ await test('П3+: without its manifest the build skips the extra film; with it t
   assert.equal(BLOCK_DARK.extra?.id, 'dark');
   assert.deepEqual(
     GUIDE_VIDEOS.slice(-2),
-    [INTENT_OVERVIEW, BLOCK_DARK],
+    [BLOCK_DARK, BLOCK_MAP],
     'the extra films go last so video:fetch does not stop before the others',
   );
 

@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { withoutTags } from '../lib/html-text.ts';
+import test from 'node:test';
+
 import names from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
+import { withoutTags } from '../lib/html-text.ts';
+import { openBuiltSitePage } from '../site/pages/browser-test-support.ts';
 import { renderGuide } from './learner-guide-test-support.ts';
-import { openBuiltSitePage } from '../lib/browser-test-support.ts';
 
 const pages = new Set(Object.values(names.guides).map(({ file }) => file));
 const linkMark = (file: string) => `⟦${file}⟧`;
@@ -88,7 +89,7 @@ await test('references in every rendered guide name existing instruction steps',
             'utf8',
           );
     const supplement =
-      shell.match(/<template id="guide-supplement">([\s\S]*?)<\/template>/u)?.[1] ?? '';
+      /<template id="guide-supplement">([\s\S]*?)<\/template>/u.exec(shell)?.[1] ?? '';
     for (const issue of missingReferences(rendered.get(file)! + supplement, file, idsByFile))
       missing.push(`${file} — ${issue}`);
   }
@@ -149,7 +150,7 @@ await test('the instruction contents scroll inside and keep the current item vis
 
 await test('the Git contents expose fourteen numbered links in reading order', async () => {
   const guide = await renderGuide('0a');
-  const toc = guide.match(/<nav class="step-toc"[^>]*>(.*?)<\/nav>/su)?.[1];
+  const toc = /<nav class="step-toc"[^>]*>(.*?)<\/nav>/su.exec(guide)?.[1];
   assert.ok(toc);
   assert.deepEqual(
     [...toc.matchAll(/href="#(step-\d+)"/gu)].map(([, id]) => id),

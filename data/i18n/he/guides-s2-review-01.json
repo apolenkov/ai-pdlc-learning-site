@@ -17,7 +17,7 @@
   ". Read the diff before saving.": ". לפני השמירה, קראו את ההבדל.",
   ". The edit will appear in the same request. In the next step, send it for re-review.": ". השינוי יופיע באותה בקשה. בשלב הבא, שלחו אותו לבדיקה חוזרת.",
   ". If upstream is missing or different, stop and check the publication with the organizer.": ". אם upstream חסר או שונה, עצרו ובדקו את הפרסום עם המארגן.",
-  ". Check that Source Control is empty; detailed diagnostics are in the “Advanced option” help.": ". ודאו ש-Source Control ריק; אבחון מדויק נמצא בעזרה \"אפשרות מתקדמת\".",
+  ". Check that Source Control is empty; detailed diagnostics are in the “Advanced option” help.": ". ודאו ש-Source Control ריק; אבחון מפורט נמצא בעזרה \"אפשרות מתקדמת\".",
   ". The diff shows exactly what changed; you check what the requirements mean.": ". ההבדל מראה מה בדיוק השתנה, ואת המשמעות של הדרישות אתם בודקים.",
   ". Check both branches and click": ". השוו את שני הענפים ולחצו",
   ". Check the repeated reset against the exercise condition below: it is a clarification for course step 2 and needs its own scenario.": ". השוו את האיפוס החוזר לתנאי התרגיל שלמטה: זו הבהרה לשלב 2 של הקורס, וגם התרחיש שלה נדרש.",
