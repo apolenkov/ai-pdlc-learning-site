@@ -105,7 +105,7 @@ export const renderGuide = async (
   mutateGuides?.(content.stages);
   const { hero, rationale, footerLinks } = renderLesson(content, stageId, '');
   if (footer) readFooter(footerLinks, footer);
-  const header = `<header class="hero"><h1>${escapeHtml(hero.title)}</h1><p class="hero-summary">${hero.summary}</p>${rationale}${hero.actions}<aside class="proof"><strong>${escapeHtml(hero.output)}</strong></aside></header>`;
+  const header = `<header class="hero"><h1>${escapeHtml(hero.title)}</h1>${hero.actions}<p class="hero-summary">${hero.summary}</p>${rationale}<aside class="proof"><strong>${escapeHtml(hero.output)}</strong></aside></header>`;
   return (header + renderLessonBody(content, stageId, ''))
     .split(/(<pre\b[\s\S]*?<\/pre>|<code\b[\s\S]*?<\/code>)/giu)
     .map((part) => (/^<(?:pre|code)\b/iu.test(part) ? part : part.replace(/[\u00a0\u202f]/gu, ' ')))

@@ -128,7 +128,7 @@ await test('preparation has unnumbered signs and one current sign in the title r
   assert.match(preparation, /aria-label="Подготовка 2 · Markdown, Git, GitLab — вы смотрите"/u);
   assert.match(
     html,
-    /<span class="course-route__title-text">Подготовка\u00a0· Markdown, Git, GitLab<\/span>/u,
+    /<span class="course-route__title-text" tabindex="0">Подготовка\u00a0· Markdown, Git, GitLab<\/span>/u,
   );
   assert.doesNotMatch(html, /Подготовка · <\/span>Подготовка|Шаг\s*·/u);
 });

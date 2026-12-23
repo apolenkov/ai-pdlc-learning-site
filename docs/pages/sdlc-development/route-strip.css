@@ -89,7 +89,6 @@
     flex: 1 1 auto;
     align-items: center;
     gap: 10px;
-    order: -1;
     min-width: 0;
     margin: 0;
   }
@@ -108,6 +107,11 @@
   }
   .course-route__title-text::-webkit-scrollbar {
     display: none;
+  }
+  /* A long title scrolls inside the strip: the arrow keys do it once it has focus. */
+  .course-route__title-text:focus-visible {
+    outline: 3px solid var(--course-blue);
+    outline-offset: -3px;
   }
 
   .course-route__sign,
