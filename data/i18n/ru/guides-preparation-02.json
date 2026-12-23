@@ -47,7 +47,7 @@
   "Preparation · AI PDLC Learning": "Подготовка · AI PDLC Learning",
   "Skip to main content": "К основному содержанию",
   "Main PDLC navigation": "Основная навигация PDLC",
-  "Ready to review the latest version: the product owner (approval), the analyst and tech lead (comments); the architect joins when a trigger applies or in a dispute. The reviewing analyst is not the request author: authors do not approve their own requests. The acceptance rule is in": "Готовы проверить последнюю версию: владелец продукта (одобрение), аналитик и техлид (комментарии); архитектор подключается по признакам или при споре. Аналитик-проверяющий не автор запроса: автор свой запрос не одобряет. Правило приёмки — в",
+  "Ready to review the latest version: the product owner (approval), the analyst and tech lead (comments); the architect joins when a trigger applies or in a dispute. The reviewing analyst is not the request author: authors do not approve their own requests. The acceptance rule is in": "Готовы проверить последнюю версию: владелец продукта (одобрение), аналитик и техлид (комментарии); архитектор подключается, если затронуты данные, интеграции, безопасность или производительность, или при споре. Аналитик-проверяющий не автор запроса: автор свой запрос не одобряет. Правило приёмки — в",
   "section 7": "разделе 7",
   "Learn why the process is changing and get to know Git, OpenSpec, and the product metarepository.": "Узнаете, зачем меняем процесс, и освоите Git, OpenSpec и мета-репозиторий продукта.",
   "Start": "Начать",
