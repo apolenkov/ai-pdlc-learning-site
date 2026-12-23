@@ -9,7 +9,8 @@
   <link rel="stylesheet" href="learning-enhancements.css">
   <link rel="stylesheet" href="progress-panel.css">
   <link rel="stylesheet" data-site-nav-styles href="../site-nav.css">
-<link rel="stylesheet" data-atmos-styles href="../atmosphere.css"></head>
+<link rel="stylesheet" data-atmos-styles href="../atmosphere.css">
+  <script defer src="__COURSE_ROOT__map-progress.js"></script></head>
 <body class="route-page" data-stage="intent" data-course="intent">
   <a class="skip-link" href="#guide-content">Skip to main content</a>
   <nav class="site-topbar" data-global-nav data-expanded="false" onkeydown="if(event.key==='Escape'&&this.getAttribute('data-expanded')==='true'){this.setAttribute('data-expanded','false');var more=this.querySelector('.site-nav-more');if(more){more.setAttribute('aria-expanded','false');more.focus()}}" aria-label="Main PDLC navigation"><div class="site-topbar__identity"><a class="site-home" data-global-home data-home-link data-nav-item="map" href="__COURSE_ROOT__#sdlc">Map</a><a class="site-global-link" data-nav-item="intent" href="__COURSE_ROOT__guides/intent.html" aria-current="page">Intent and plan</a><a class="site-global-link" data-nav-item="analysis" href="__COURSE_ROOT__guides/index.html">Analysis</a><a class="site-global-link" data-nav-item="reference" href="__COURSE_ROOT__#help">Reference</a><button class="site-nav-more" type="button" aria-expanded="false" onclick="var nav=this.closest('nav');var open=nav.getAttribute('data-expanded')!=='true';nav.setAttribute('data-expanded',open);this.setAttribute('aria-expanded',open)">Menu</button></div><div class="site-page-actions"></div></nav>
@@ -41,12 +42,13 @@
       <section class="progress-panel" id="progress-panel" aria-labelledby="progress-panel-title">
         <h2 id="progress-panel-title">Your progress</h2>
         <p class="progress-panel__summary"><span id="pp-steps"></span> <span id="pp-video"></span></p>
-        <p class="progress-panel__note">The marks are kept only in this browser.</p>
+        <p class="progress-panel__note">Progress is kept only in this browser.</p>
         <div class="progress-panel__actions" id="pp-actions" hidden>
           <button type="button" class="btn btn--secondary btn--s" id="pp-save">Save to a file</button>
           <button type="button" class="btn btn--secondary btn--s" id="pp-load">Load from a file</button>
-          <button type="button" class="btn btn--secondary btn--s" id="pp-clear">Clear the marks</button>
-          <button type="button" class="btn btn--secondary btn--s" id="pp-confirm" hidden>Clear all marks</button>
+          <button type="button" class="btn btn--secondary btn--s" id="pp-clear">Clear progress</button>
+          <button type="button" class="btn btn--secondary btn--s" id="pp-confirm" hidden>Clear all progress</button>
+          <button type="button" class="btn btn--secondary btn--s" id="pp-cancel" hidden>Cancel</button>
           <input type="file" accept="application/json,.json" id="pp-file" hidden>
         </div>
         <p class="progress-panel__message" role="status" id="pp-message"></p>

@@ -5,14 +5,22 @@ import {
   baseOf,
   continueHref,
   continueLabel,
+  continueNote,
+  mountContinue,
   nextTargetFor,
   nextText,
   resolvePlace,
 } from '../../../docs/pages/sdlc-development/route-strip/continue.ts';
 import type { RouteStep } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
-import { type Place } from '../../../docs/pages/sdlc-development/route-strip/progress.ts';
+import {
+  LESSON_CHECKS,
+  type Place,
+  PROGRESS_KEY,
+} from '../../../docs/pages/sdlc-development/route-strip/progress.ts';
+import type { StorageArea } from '../../../docs/pages/sdlc-development/route-strip/progress-store.ts';
 import { STEPS, STEPS_INTENT } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
 import { importRussianEdition } from '../../i18n/edition/hooks.ts';
+import { memoryStorage, useWindowEvents } from './progress-test-support.ts';
 
 const stepOf = (steps: readonly RouteStep[], id: string): RouteStep => {
   const step = steps.find((entry) => entry.id === id);
@@ -52,6 +60,16 @@ await test('the continue label names the step and its section, and the href keep
     continueLabel(step, section),
     'Continue: Step\u00a03\u00a0· Change with OpenSpec, section 2',
   );
+  assert.equal(
+    continueLabel(step, { anchor: 'lesson-check', number: 4 }),
+    'Continue: Step\u00a03\u00a0· Change with OpenSpec, self-check',
+  );
+  assert.equal(continueNote(step), 'Step\u00a03\u00a0· Change with OpenSpec');
+  assert.equal(continueNote(step, section), 'Step\u00a03\u00a0· Change with OpenSpec, section 2');
+  assert.equal(
+    continueNote(step, { anchor: 'lesson-check', number: 4 }),
+    'Step\u00a03\u00a0· Change with OpenSpec, self-check',
+  );
   assert.equal(continueHref(step, '', section), 's3-openspec.html#step-02');
   assert.equal(continueHref(step, './guides/', undefined), './guides/s3-openspec.html');
   assert.equal(baseOf('./guides/p1-zachem.html'), './guides/');
@@ -65,6 +83,7 @@ await test('the Russian edition builds the continue label and href from its own 
   const russian = await importRussianEdition<{
     continueLabel: typeof continueLabel;
     continueHref: typeof continueHref;
+    continueNote: typeof continueNote;
     resolvePlace: typeof resolvePlace;
   }>(page('continue.ts'));
   const steps = await importRussianEdition<{ STEPS: readonly RouteStep[] }>(page('steps.ts'));
@@ -74,6 +93,15 @@ await test('the Russian edition builds the continue label and href from its own 
   assert.match(
     russian.continueLabel(step, section),
     /^Продолжить: Шаг\u00a03\u00a0· .+, раздел 2$/u,
+  );
+  assert.match(
+    russian.continueLabel(step, { anchor: 'lesson-check', number: 4 }),
+    /^Продолжить: Шаг\u00a03\u00a0· .+, самопроверка$/u,
+  );
+  assert.match(russian.continueNote(step, section), /^Шаг\u00a03\u00a0· .+, раздел 2$/u);
+  assert.match(
+    russian.continueNote(step, { anchor: 'lesson-check', number: 4 }),
+    /^Шаг\u00a03\u00a0· .+, самопроверка$/u,
   );
   assert.equal(russian.continueHref(step, '', section), 's3-openspec.html#step-02');
   assert.equal(russian.resolvePlace(placeAt('i4'), 'analysis'), undefined);
@@ -98,4 +126,196 @@ await test('the next link appears only after the lesson is passed and follows th
   assert.ok(intentEnd);
   assert.equal(intentEnd.href, 'p1-zachem.html');
   assert.equal(nextText(intentEnd), 'Next: Preparation for analysis');
+});
+
+interface StubElement {
+  textContent: string;
+  setAttribute(name: string, value: string): void;
+  getAttribute(name: string): string | null;
+  remove(): void;
+}
+
+const createContinueDocument = (label = 'Start learning', href = 'p1-zachem.html') => {
+  const attrs = new Map<string, string>([['href', href]]);
+  const text = { textContent: label };
+  let next: StubElement | null = null;
+  let caption: StubElement | null = null;
+  const stub = (): StubElement => {
+    const own = new Map<string, string>();
+    return {
+      textContent: '',
+      setAttribute: (name, value) => {
+        own.set(name, value);
+      },
+      getAttribute: (name) => own.get(name) ?? null,
+      remove: () => undefined,
+    };
+  };
+  const anchor = {
+    firstChild: text,
+    get textContent() {
+      return text.textContent;
+    },
+    setAttribute: (name: string, value: string) => {
+      attrs.set(name, value);
+    },
+    getAttribute: (name: string) => attrs.get(name) ?? null,
+    removeAttribute: (name: string) => {
+      attrs.delete(name);
+    },
+  };
+  const nextHost = {
+    ownerDocument: undefined as unknown,
+    querySelector: (selector: string) => {
+      if (selector === 'a') return next;
+      if (selector === '[data-continue-caption]') return caption;
+      return null;
+    },
+    append: (node: StubElement) => {
+      next = node;
+    },
+    prepend: (node: StubElement) => {
+      caption = node;
+    },
+  };
+  const doc = {
+    body: { dataset: {} as Record<string, string> },
+    querySelector: (selector: string) => {
+      if (selector === '[data-continue]') return anchor;
+      if (selector === '[data-continue-next]') return nextHost;
+      return null;
+    },
+    getElementById: (id: string) => (id === 'course-map' ? {} : null),
+    createElement: (tag: string) => {
+      const element = stub();
+      if (tag === 'span') {
+        element.remove = () => {
+          caption = null;
+        };
+      } else if (tag === 'a') {
+        element.remove = () => {
+          next = null;
+        };
+      } else throw new Error(`unexpected element ${tag}`);
+      return element;
+    },
+  };
+  nextHost.ownerDocument = doc;
+  return { doc, anchor, nextHost };
+};
+
+const placeFor = (stage: string, anchor?: string): Place => ({
+  stage,
+  at: 10,
+  ...(anchor ? { section: { anchor, number: 2 } } : {}),
+});
+
+const mountButton = (doc: object, store: StorageArea | null): void => {
+  Reflect.apply(mountContinue, undefined, [doc, { store }]);
+};
+
+await test('mountContinue starts the course when storage is closed and keeps its default', (t) => {
+  useWindowEvents(t);
+  const { doc, anchor } = createContinueDocument();
+  const closed: StorageArea = {
+    length: 0,
+    key: () => null,
+    getItem: () => {
+      throw new Error('SecurityError');
+    },
+    setItem: () => undefined,
+    removeItem: () => undefined,
+  };
+  mountButton(doc, closed);
+  assert.equal(anchor.textContent, 'Start learning');
+  assert.equal(anchor.getAttribute('href'), 'p1-zachem.html');
+  assert.equal(anchor.getAttribute('aria-label'), null);
+  mountButton(doc, null);
+  assert.equal(anchor.textContent, 'Start learning');
+  assert.equal(anchor.getAttribute('href'), 'p1-zachem.html');
+});
+
+await test('mountContinue continues a saved place while a full store still reads it', (t) => {
+  useWindowEvents(t);
+  const checks = LESSON_CHECKS['1'] ?? [];
+  const base = memoryStorage({
+    [PROGRESS_KEY]: JSON.stringify({
+      version: 1,
+      marks: { '1': [...checks] },
+      place: placeFor('1', 'step-02'),
+    }),
+  });
+  let writes = 0;
+  const full: StorageArea = {
+    get length() {
+      return base.length;
+    },
+    key: (index) => base.key(index),
+    getItem: (key) => base.getItem(key),
+    setItem: () => {
+      writes += 1;
+      throw new Error('QuotaExceeded');
+    },
+    removeItem: (key) => {
+      base.removeItem(key);
+    },
+  };
+  const { doc, anchor, nextHost } = createContinueDocument();
+  mountButton(doc, full);
+  assert.equal(anchor.textContent, 'Continue');
+  assert.equal(
+    anchor.getAttribute('aria-label'),
+    'Continue: Step\u00a01\u00a0· Requirements in Git, section 2',
+  );
+  assert.equal(anchor.getAttribute('href'), 's1-git.html#step-02');
+  assert.equal(
+    nextHost.querySelector('[data-continue-caption]')?.textContent,
+    'Step\u00a01\u00a0· Requirements in Git, section 2',
+  );
+  const next = nextHost.querySelector('a');
+  assert.ok(next);
+  assert.equal(next.textContent, 'Next: Step\u00a02\u00a0· Review and agree on requirements');
+  assert.equal(next.getAttribute('href'), 's2-review.html');
+  assert.equal(writes, 0);
+});
+
+await test('mountContinue shows the self-check label without a section number', (t) => {
+  useWindowEvents(t);
+  const store = memoryStorage({
+    [PROGRESS_KEY]: JSON.stringify({
+      version: 1,
+      marks: {},
+      place: placeFor('1', 'lesson-check'),
+    }),
+  });
+  const { doc, anchor, nextHost } = createContinueDocument();
+  mountButton(doc, store);
+  assert.equal(anchor.textContent, 'Continue');
+  assert.equal(
+    anchor.getAttribute('aria-label'),
+    'Continue: Step\u00a01\u00a0· Requirements in Git, self-check',
+  );
+  assert.equal(
+    nextHost.querySelector('[data-continue-caption]')?.textContent,
+    'Step\u00a01\u00a0· Requirements in Git, self-check',
+  );
+  assert.equal(anchor.getAttribute('href'), 's1-git.html#lesson-check');
+});
+
+await test('mountContinue does not read a newer stored place and leaves it unchanged', (t) => {
+  useWindowEvents(t);
+  const raw = JSON.stringify({
+    version: 2,
+    marks: { '1': LESSON_CHECKS['1'] ?? [] },
+    place: placeFor('1', 'step-02'),
+  });
+  const store = memoryStorage({ [PROGRESS_KEY]: raw });
+  const { doc, anchor, nextHost } = createContinueDocument();
+  mountButton(doc, store);
+  assert.equal(anchor.textContent, 'Start learning');
+  assert.equal(anchor.getAttribute('href'), 'p1-zachem.html');
+  assert.equal(anchor.getAttribute('aria-label'), null);
+  assert.equal(nextHost.querySelector('a'), null);
+  assert.equal(nextHost.querySelector('[data-continue-caption]'), null);
+  assert.equal(store.getItem(PROGRESS_KEY), raw);
 });

@@ -1,12 +1,16 @@
 // One visible message per page when the browser cannot save progress or a newer course version saved it.
 import type { StoreFailure } from './progress.ts';
 
-const BLOCKED_MESSAGE =
-  'Saving is unavailable in this browser. Progress and reading time last only on this page until you close it';
-const NEWER_MESSAGE = 'Your progress was saved by a newer version of the course. Reload the page';
+const MESSAGES: Readonly<Record<StoreFailure, string>> = {
+  blocked:
+    'This browser does not allow saving on this page. Progress and reading time last only until you close it; allow site data in the browser settings or save progress with “Save to a file”.',
+  full: 'There is no free space for this site in browser storage, so progress was not saved completely. Free space in the browser or save progress with “Save to a file”.',
+  newer:
+    'Your progress was saved by a newer version of the course, and this page cannot change it. Reload the page to continue with that version.',
+};
 
 export const storageNotice = (reason: StoreFailure | null): string | null =>
-  reason === null ? null : reason === 'newer' ? NEWER_MESSAGE : BLOCKED_MESSAGE;
+  reason === null ? null : MESSAGES[reason];
 
 interface Notice {
   textContent: string | null;
@@ -14,6 +18,13 @@ interface Notice {
 }
 
 const noticeReasons = new WeakMap<Notice, Map<string, StoreFailure>>();
+
+const activeReason = (reasons: ReadonlyMap<string, StoreFailure>): StoreFailure | null => {
+  const values = [...reasons.values()];
+  if (values.includes('newer')) return 'newer';
+  if (values.includes('full')) return 'full';
+  return values.length > 0 ? 'blocked' : null;
+};
 
 /** One visible storage message per page: several consumers may report and clear their own reason. */
 export const showStorageNotice = (
@@ -28,12 +39,7 @@ export const showStorageNotice = (
   }
   if (reason === null) reasons.delete(owner);
   else reasons.set(owner, reason);
-  const active: StoreFailure | null = [...reasons.values()].includes('newer')
-    ? 'newer'
-    : reasons.size > 0
-      ? 'blocked'
-      : null;
-  const text = storageNotice(active);
+  const text = storageNotice(activeReason(reasons));
   notice.textContent = text;
   if ('hidden' in notice) notice.hidden = text === null;
 };

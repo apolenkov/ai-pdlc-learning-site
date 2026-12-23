@@ -4,7 +4,6 @@ import { test, type TestContext } from 'node:test';
 import {
   addReadingSeconds,
   doneStages,
-  hasMarks,
   LESSON_CHECKS,
   mergeProgress,
   mergeReading,
@@ -89,12 +88,6 @@ await test('setMark sets each name to the desired state without mutating the old
   assert.equal(removed.marks['0'], undefined);
   const unknown = setMark(added, 'unknown-lesson', 'x', true);
   assert.deepEqual(unknown, added);
-});
-
-await test('hasMarks is true only while at least one check is marked', () => {
-  assert.equal(hasMarks({ version: 1, marks: {} }), false);
-  assert.equal(hasMarks({ version: 1, marks: { '0': [] } }), false);
-  assert.equal(hasMarks({ version: 1, marks: { '0': [checks0[0] ?? 'x'] } }), true);
 });
 
 await test('place survives progress merges and is kept when marks are added', () => {
@@ -425,7 +418,7 @@ await test('a click on a stale self-check sets the state the reader sees instead
 await test('a closed storage keeps self-check marks in memory under one blocked notice', (t) => {
   const f = selfCheckFixture(t, null);
   const notices = f.paragraphs.filter((item) =>
-    (item.textContent ?? '').includes('Saving is unavailable'),
+    (item.textContent ?? '').includes('does not allow saving'),
   );
   assert.equal(notices.length, 1);
   assert.equal(notices[0]?.hidden, false);
@@ -440,7 +433,7 @@ await test('self-check and reading time share one notice when the storage is clo
   const f = selfCheckFixture(t, null);
   Reflect.apply(trackReading, undefined, [f.doc, '0']);
   const notices = f.paragraphs.filter((item) =>
-    (item.textContent ?? '').includes('Saving is unavailable'),
+    (item.textContent ?? '').includes('does not allow saving'),
   );
   assert.equal(notices.length, 1);
   assert.equal(notices[0]?.hidden, false);

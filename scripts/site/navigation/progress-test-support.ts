@@ -1,3 +1,5 @@
+import type { TestContext } from 'node:test';
+
 import type { StorageArea } from '../../../docs/pages/sdlc-development/route-strip/progress-store.ts';
 
 /** Browser storage kept in memory, so a test can read back what the page wrote. */
@@ -44,3 +46,21 @@ export const corruptingStorage = (
     base.removeItem(key);
   },
 });
+
+/** The window events of a page, restored when the test ends. */
+export const useWindowEvents = (t: TestContext): EventTarget => {
+  const events = new EventTarget();
+  for (const [name, value] of [
+    ['addEventListener', events.addEventListener.bind(events)],
+    ['dispatchEvent', events.dispatchEvent.bind(events)],
+  ] as const) {
+    const previous = Object.getOwnPropertyDescriptor(globalThis, name);
+    Object.defineProperty(globalThis, name, { configurable: true, value });
+    t.after(() =>
+      previous
+        ? Object.defineProperty(globalThis, name, previous)
+        : Reflect.deleteProperty(globalThis, name),
+    );
+  }
+  return events;
+};

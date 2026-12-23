@@ -57,7 +57,7 @@ await test('reading time adds up per stage and survives a broken or hostile stor
   };
   const blocked = addSeconds(throwing, 'delivery', 10);
   assert.equal(blocked.ok, false);
-  assert.equal(blocked.reason, 'blocked');
+  assert.equal(blocked.reason, 'full');
   assert.deepEqual(blocked.value, { delivery: 10 });
   assert.deepEqual(addSeconds(null, 'delivery', 10).value, { delivery: 10 });
 });

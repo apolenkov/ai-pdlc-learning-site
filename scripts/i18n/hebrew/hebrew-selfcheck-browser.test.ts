@@ -40,11 +40,11 @@ await test('the self-check, the last card and the reset question speak Hebrew in
   );
   assert.equal(
     await page.$eval('#pp-confirm', (button) => button.textContent.trim()),
-    'למחוק את כל הסימונים',
+    'למחוק את כל ההתקדמות',
   );
   await page.click('#pp-confirm');
   await page.waitForFunction(
-    () => document.querySelector('#pp-message')?.textContent.includes('הסימונים נמחקו'),
+    () => document.querySelector('#pp-message')?.textContent.includes('ההתקדמות נמחקה'),
     { timeout: 5000 },
   );
   assert.equal(dialogs, 0, 'the confirmation stands in the panel, not in a browser dialog');

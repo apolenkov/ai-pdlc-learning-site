@@ -90,29 +90,16 @@ await test('required lessons come from the route itself and list the optional on
     assert.ok(typeof required === 'boolean');
     return { id, required };
   });
-  assert.deepEqual(
-    route.filter((step) => step.required).map((step) => step.id),
-    [
-      '1',
-      '2',
-      '3',
-      '4-team',
-      '3-star',
-      'architecture',
-      'delivery',
-      'testing',
-      'release',
-      'observation',
-      'i1',
-      'i2',
-      'i3',
-      'i4',
-    ],
+  const ids = (required: boolean): string =>
+    route
+      .filter((step) => step.required === required)
+      .map((step) => step.id)
+      .join(', ');
+  assert.equal(
+    ids(true),
+    '1, 2, 3, 4-team, 3-star, architecture, delivery, testing, release, observation, i1, i2, i3, i4',
   );
-  assert.deepEqual(
-    route.filter((step) => !step.required).map((step) => step.id),
-    ['0', '0a', 'sdd', 'metarepo', '4-new', '4-legacy'],
-  );
+  assert.equal(ids(false), '0, 0a, sdd, metarepo, 4-new, 4-legacy');
   assert.ok(steps.filter((step) => step.group === 'prep').every((step) => !step.required));
   assert.ok(steps.filter((step) => step.branchOf).every((step) => !step.required));
 });
