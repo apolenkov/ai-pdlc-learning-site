@@ -107,13 +107,11 @@ await test('intent guides are staged, chained i1→i2→i3→i4→analysis, and 
     ['i3', 'i4'],
   ] as const)
     assert.equal(nextStep(STEPS_INTENT, from)?.id, to);
-  assert.deepEqual(
-    nextTargets(STEPS_INTENT, 'i4').map(({ href, label }) => [href, label]),
-    [
-      ['p1-zachem.html', 'Подготовка к анализу'],
-      ['s1-git.html', 'У меня есть замысел 1 — перейти к шагу 1'],
-    ],
-  );
+  const ending = nextTargets(STEPS_INTENT, 'i4').map(({ href, label }) => [href, label ?? '']);
+  assert.deepEqual(ending, [
+    ['p1-zachem.html', 'Подготовка к анализу'],
+    ['s1-git.html', 'У меня есть замысел 1 — перейти к шагу 1'],
+  ]);
   for (const page of [
     'guides/intent.html',
     'guides/i1-effect.html',
