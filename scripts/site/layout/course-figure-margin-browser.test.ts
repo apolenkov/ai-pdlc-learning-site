@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import type { Page } from 'puppeteer-core';
 
 import { buildLearningSite } from '../build/build-learning-pages.ts';
-import { launchTestBrowser } from '../pages/browser-test-support.ts';
+import { launchTestBrowser, openBuiltSitePage } from '../pages/browser-test-support.ts';
 
 const LANGUAGES = ['ru', 'en', 'he'] as const;
 
@@ -176,4 +176,60 @@ await test('the phone view of a diagram fits the screen, with enlarged text too'
     }
   }
   assert.ok(measured > 0, 'the phone views are found');
+});
+
+/** What a wide screen shows of a diagram: its two views and the left edges of the first two cards. */
+const wideView = (page: Page) =>
+  page.$eval('svg[aria-labelledby^="legacy-entry-t"]', (svg) => {
+    const list = document.querySelector('#legacy-entry-t-flow');
+    const [first, second] = [...svg.querySelectorAll('g')].map(
+      (card) => card.getBoundingClientRect().left,
+    );
+    return {
+      picture: svg.getBoundingClientRect().width > 0,
+      list: list !== null && getComputedStyle(list).display !== 'none',
+      firstIsOnTheRight: first !== undefined && second !== undefined && first > second,
+      firstIsOnTheLeft: first !== undefined && second !== undefined && first < second,
+    };
+  });
+
+await test('a wide screen shows the picture, from right to left in Hebrew', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'course-figure-wide-');
+  for (const language of LANGUAGES)
+    for (const width of [1440, 1024]) {
+      await page.setViewport({ width, height: 900 });
+      await page.goto(`${origin}/${language}/guides/s4b-legacy.html`, { waitUntil: 'load' });
+      assert.deepEqual(
+        await wideView(page),
+        {
+          picture: true,
+          list: false,
+          firstIsOnTheRight: language === 'he',
+          firstIsOnTheLeft: language !== 'he',
+        },
+        `${language} ${width}px`,
+      );
+    }
+});
+
+await test('a card picked on a phone brings its description to the screen', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'course-figure-pick-');
+  await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+  for (const { width, scale } of PHONES) {
+    await page.setViewport({ width, height: 844 });
+    await page.goto(`${origin}/ru/guides/p1-zachem.html`, { waitUntil: 'load' });
+    await page.evaluate((size) => {
+      document.documentElement.style.fontSize = size;
+    }, scale);
+    await page.click('#rm-t-flow [data-pick="an"]');
+    const panel = await page.$eval('#block0-role-pane-an', (pane) => {
+      const { top, bottom } = pane.getBoundingClientRect();
+      return { open: !pane.hasAttribute('hidden'), top, bottom, screen: innerHeight };
+    });
+    assert.ok(panel.open, `${width}px: the description is open`);
+    assert.ok(
+      panel.top >= 0 && panel.top < panel.screen && panel.bottom <= panel.screen + 1,
+      `${width}px ${scale}: ${JSON.stringify(panel)}`,
+    );
+  }
 });
