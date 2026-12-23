@@ -35,7 +35,7 @@
   "The “new project” path in “Requirements in product context”: set up the metarepository environment with the model, record the intent, and agree on the first change with ADDED requirements. Code and archiving belong to the development stage.": "מסלול „פרויקט חדש” בשלב „דרישות בהקשר המוצר”: הקימו עם המודל את סביבת מאגר־העל, תעדו את הכוונה והסכימו על השינוי הראשון עם דרישות ADDED. הקוד והארכוב שייכים לשלב הפיתוח.",
   "Input and output: environment and first change": "קלט ופלט: הסביבה והשינוי הראשון",
   "You know the outcome of analysis and can tell it apart from the future implementation and archive.": "אתם מודעים לתוצאות הניתוח ומצליחים להבדיל ביניהן בין היישום העתידי לארכיב.",
-  "You move on to the regular cycle of course step 5: new intent, change, independent review, and human approval.": "אתם עוברים לשגרה הרגילה של שלב 5: כוונה חדש, שינוי, בדיקה עצמאית ואישור אנושי.",
+  "You know how each next request will go: new intent, change, independent review, and human approval, as in course step 5.": "אתם יודעים איך תתנהל כל בקשה הבאה: כוונה חדשה, שינוי, סקירה עצמאית ואישור אנושי, כמו בשלב 5 של הקורס.",
   "The main spec is never edited by hand — not even the first one. After the first change is implemented and archived, OpenSpec will create": "את המפרט הראשי לא עורכים ביד – אפילו לא את הראשון. לאחר המימוש והארכיון של השינוי הראשון, OpenSpec תיצור",
   "Next — as in step 5 “Product context”": "בהמשך – כמו בשלב 5 \"הקשר המוצר\"",
   "For each action, use either the UI or the terminal, not both in a row.": "עבור כל פעולה, בחרו ממשק או טרמינל אחד בלבד, ולא שניהם.",

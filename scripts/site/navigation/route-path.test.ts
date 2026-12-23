@@ -156,7 +156,7 @@ await test('the optional branches 6a and 6b carry the optional mark in the lesso
 });
 
 await test('the worked Intent 1 exists at the address used by the last card', async () => {
-  const html = renderFinale(STEPS_INTENT, new Set(), 1200);
+  const html = renderFinale(STEPS_INTENT, new Set(), { totalSeconds: 1200 });
   const href = /route-finale__check[\s\S]*?<a href="([^"]+)"/u.exec(html)?.[1];
   assert.ok(href, 'the last card links to the worked Intent 1');
   assert.equal(existsSync(`docs/pages/sdlc-development/guides/${href}`), false);

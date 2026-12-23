@@ -25,7 +25,7 @@ await test('the route counts as fully marked with every required step, without p
 });
 
 await test('the finale lists every number, the film minutes and a link back to the map', () => {
-  const html = renderFinale(steps, new Set(), 3192);
+  const html = renderFinale(steps, new Set(), { totalSeconds: 3192 });
   assert.match(html, /<section class="card card--wide route-finale"/u);
   // Nothing marked yet: the card names the route, it does not claim it is passed.
   assert.match(html, />Маршрут курса</u);
@@ -66,7 +66,7 @@ await test('the finale lists every number, the film minutes and a link back to t
 
 await test('an incomplete finale names the remaining required lessons as links and does not praise the reader', () => {
   const done = new Set(main.filter((id) => id !== '3-star' && id !== 'testing'));
-  const html = renderFinale(steps, done, 3192);
+  const html = renderFinale(steps, done, { totalSeconds: 3192 });
   assert.match(html, /Осталось пройти:/u);
   assert.match(html, /href="s4-product\.html">Шаг\u00a05\u00a0· Контекст продукта<\/a>/u);
   assert.match(
@@ -80,20 +80,20 @@ await test('an incomplete finale names the remaining required lessons as links a
 
 await test('the finale escapes step titles and numbers', () => {
   const odd = [{ ...steps[0]!, title: 'A "B" <i>', number: '<b>' }];
-  const html = renderFinale(odd, new Set(), 60);
+  const html = renderFinale(odd, new Set(), { totalSeconds: 60 });
   assert.match(html, /title="Шаг\u00a0&#60;b&#62;\u00a0· A &#34;B&#34; &#60;i&#62;"/u);
   assert.match(html, />&#60;b&#62;</u);
   assert.doesNotMatch(html, /<[ib]>/u);
 });
 
 await test('the finale says every step is marked only when it is', () => {
-  const all = renderFinale(steps, new Set(main), 3192);
+  const all = renderFinale(steps, new Set(main), { totalSeconds: 3192 });
   assert.match(all, /Все шаги отмечены/u);
   assert.match(all, />Маршрут пройден</u);
 });
 
 await test('the finale plays the success click only when asked, after the last lesson is marked', () => {
-  assert.doesNotMatch(renderFinale(steps, new Set(), 3192), /is-celebrating/u);
+  assert.doesNotMatch(renderFinale(steps, new Set(), { totalSeconds: 3192 }), /is-celebrating/u);
   assert.match(
     renderFinale(steps, new Set(['observation']), { totalSeconds: 3192, celebrate: true }),
     /<section class="card card--wide route-finale is-celebrating"/u,
@@ -101,9 +101,9 @@ await test('the finale plays the success click only when asked, after the last l
 });
 
 await test('the intent finale offers both ways on and the check that this is Intent 1', () => {
-  const html = renderFinale(intentSteps, new Set(), 1200);
+  const html = renderFinale(intentSteps, new Set(), { totalSeconds: 1200 });
   assert.match(html, />Маршрут курса</u);
-  assert.match(html, /4 шагов и подготовка: ≈ 20 мин роликов от проблемы до принятого замысла\./u);
+  assert.match(html, /4 шага и подготовка: ≈ 20 мин роликов от проблемы до принятого замысла\./u);
   assert.doesNotMatch(html, /от замысла до кода|Линия маршрута|ветви/u);
   assert.match(html, /href="p1-zachem\.html">Подготовка к анализу<\/a>/u);
   assert.match(html, /href="s1-git\.html">У меня есть замысел 1 — перейти к шагу 1<\/a>/u);
@@ -117,7 +117,7 @@ await test('the intent finale offers both ways on and the check that this is Int
   const complete = renderFinale(
     intentSteps,
     new Set(intentSteps.filter((step) => step.required).map((step) => step.id)),
-    1200,
+    { totalSeconds: 1200 },
   );
   assert.match(complete, />Маршрут пройден</u);
   assert.doesNotMatch(complete, /Осталось пройти:/u);

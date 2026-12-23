@@ -1098,16 +1098,10 @@
     }
   },
   "scripts/guides/build-metarepository-guide.ts": {
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 1
-    },
     "functional/no-this-expressions": {
       "count": 3
     },
     "max-lines-per-function": {
-      "count": 1
-    },
-    "simple-import-sort/imports": {
       "count": 1
     },
     "sonarjs/cognitive-complexity": {
@@ -2439,9 +2433,6 @@
   },
   "scripts/i18n/hebrew/dynamic-text.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    },
-    "simple-import-sort/imports": {
       "count": 1
     }
   },

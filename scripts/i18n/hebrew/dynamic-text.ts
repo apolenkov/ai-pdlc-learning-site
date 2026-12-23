@@ -80,6 +80,13 @@ const PATTERNS: readonly Pattern[] = [
     hebrew: ([count = '']) => `המסלול כולו: כ־${count} דקות של סרטונים`,
   },
   {
+    source: /^(.+) \(optional\)$/u,
+    hebrew: ([label = ''], lookup) => {
+      const translated = lookup(label);
+      return translated && `${translated} (לא חובה)`;
+    },
+  },
+  {
     source: /^(.*) — (passed|you are here|self-check complete)$/u,
     hebrew: ([label = '', status = ''], lookup) =>
       // The label may end with a status of its own: a passed step with its self-check complete.

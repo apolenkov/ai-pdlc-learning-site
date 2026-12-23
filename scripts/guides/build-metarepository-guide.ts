@@ -3,11 +3,9 @@ import { resolve } from 'node:path';
 
 import { Marked } from 'marked';
 
+import courseNames from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { buildRoute, routeLabel } from '../../docs/pages/sdlc-development/route-strip/model.ts';
 import { nextStep, previousStep } from '../../docs/pages/sdlc-development/route-strip/path.ts';
-
-import courseNames from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
-
 import { withoutTags } from '../lib/html-text.ts';
 import { escapeHtml, renderSiteNavigation } from '../site/navigation/site-navigation-contract.ts';
 
@@ -107,8 +105,9 @@ export const renderMetarepositoryGuide = (markdown: string): string => {
   if (!h1) throw new Error('Metarepository guide must render an H1');
   const firstSection = accessibleContent.indexOf('<h2');
   const intro = accessibleContent.slice(0, firstSection).replace(h1, '');
-  const summary = intro.match(/<p>[\s\S]*?<\/p>/u)?.[0] ?? '';
-  const start = headings.find(({ id }) => id === 'find-product') ?? { id: '', html: '' };
+  const summary = /<p>[\s\S]*?<\/p>/u.exec(intro)?.[0] ?? '';
+  const start = headings.find(({ id }) => id === 'find-product');
+  if (!start) throw new Error('Metarepository guide must keep the find-product section');
   const navigation = renderSiteNavigation({ section: 'analysis' });
   return `<!doctype html>
 <!-- Generated from metarepository.md by scripts/guides/build-metarepository-guide.ts. -->

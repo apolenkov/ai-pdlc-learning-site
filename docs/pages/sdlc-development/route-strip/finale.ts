@@ -89,17 +89,13 @@ type FinaleOptions = Readonly<{
   stageId?: string;
 }>;
 
-const finaleOptions = (value: number | FinaleOptions): FinaleOptions =>
-  typeof value === 'number' ? { totalSeconds: value } : value;
-
 const lastStepId = (steps: readonly RouteStep[]): string => steps.at(-1)?.id ?? '';
 
 export const renderFinale = (
   steps: readonly RouteStep[],
   done: ReadonlySet<string>,
-  input: number | FinaleOptions,
+  options: FinaleOptions,
 ): string => {
-  const options = finaleOptions(input);
   const passed = allRequiredMarked(steps, done);
   const stageId = options.stageId ?? lastStepId(steps);
   const heading = finaleHeading(passed);
