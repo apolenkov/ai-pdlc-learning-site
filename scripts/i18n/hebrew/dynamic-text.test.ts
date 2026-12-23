@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
+import { htmlTokens } from '../../../docs/pages/sdlc-development/guides/renderer/html-text.ts';
+import { renderFinale } from '../../../docs/pages/sdlc-development/route-strip/finale.ts';
 import { minutes } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import { renderReading } from '../../../docs/pages/sdlc-development/route-strip/reading-time.ts';
-import { renderFinale } from '../../../docs/pages/sdlc-development/route-strip/selfcheck.ts';
 import { STEPS } from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
+import { guideVideoOverlay } from '../../video/player/guide-video-overlay.ts';
 import { findTranslation } from '../core.ts';
 import { importRussianEdition } from '../edition/hooks.ts';
-import { htmlTokens } from '../../../docs/pages/sdlc-development/guides/renderer/html-text.ts';
+import { translatePage } from '../page-dictionary.ts';
 import { hebrewDictionary } from './catalogs.ts';
 import { hebrewDynamicText } from './dynamic-text.ts';
 
@@ -27,6 +29,12 @@ await test('labels put together in the browser have a Hebrew text', () => {
   const labels: Readonly<Record<string, string>> = {
     'Copy: git status': 'העתקה: git status',
     'Start: Change plan': 'התחילו: Change plan',
+    'Continue: Step 3 · Change plan': 'להמשיך: שלב 3 · תוכנית שינויים',
+    'Continue: Step 3 · Change plan, section 4': 'להמשיך: שלב 3 · תוכנית שינויים, חלק 4',
+    '2 of 10 required steps passed.': 'הושלמו 2 מתוך 10 שלבי חובה.',
+    'Video: 14 min watched, 40 min left.': 'וידאו: נצפו 14 דקות, נותרו 40 דקות.',
+    'Added 12 marks; 2 unknown items skipped': 'נוספו 12 סימונים; דולגו 2 פריטים לא מוכרים',
+    'Added 1 mark; 1 unknown item skipped': 'נוסף סימון אחד; דולג פריט אחד לא מוכר',
     'Show all · 25 lines': 'להציג את כל הקוד · 25 שורות',
     'completed ≈ 7 min ·': 'הושלמו כ־7 דקות ·',
     'remaining ≈ 47 min videos': 'נותרו כ־47 דקות של סרטונים',
@@ -36,9 +44,16 @@ await test('labels put together in the browser have a Hebrew text', () => {
     'Step — you are here': 'Step — אתם כאן',
     'Step — self-check complete': 'Step — הבדיקה העצמית הושלמה',
     '1 of 5': '1 מתוך 5',
+    '7 steps and preparation: ≈ 54 min of video from intent to code.':
+      '7 שלבים והכנה: כ־54 דקות של סרטונים, מהכוונה ועד הקוד.',
+    '4 steps and preparation: ≈ 19 min of video from problem to an accepted intent.':
+      '4 שלבים והכנה: כ־19 דקות של סרטונים, מהבעיה ועד כוונה מאושרת.',
   };
-  const lookup = (phrase: string): string | undefined =>
-    phrase === 'Change plan' ? phrase : undefined;
+  const lookup = (phrase: string): string | undefined => {
+    if (phrase === 'Change plan') return phrase;
+    if (phrase === 'Step 3 · Change plan') return 'שלב 3 · תוכנית שינויים';
+    return undefined;
+  };
   for (const [label, expected] of Object.entries(labels))
     assert.equal(hebrewDynamicText(label, lookup), expected);
   assert.equal(hebrewDynamicText('Start: a title without a translation', lookup), undefined);
@@ -49,7 +64,7 @@ await test('the last card of the course and its messages have a Hebrew text', ()
   const lookup = (phrase: string): string | undefined => findTranslation(phrase, page);
   const every = new Set(STEPS.map(({ id }) => id));
   const texts = [new Set<string>(), every].flatMap((done) => {
-    const html = renderFinale(STEPS, done, 3192);
+    const html = renderFinale(STEPS, done, { totalSeconds: 3192 });
     const titles = [...html.matchAll(/ title="([^"]+)"/gu)].map(([, title]) => title!);
     return [...htmlTokens(html).filter((token) => !token.startsWith('<')), ...titles];
   });
@@ -102,4 +117,19 @@ await test('a Hebrew page translated twice stays the same', () => {
     return again !== undefined && again !== value;
   });
   assert.deepEqual(changed, []);
+});
+
+await test('the links after a film are in Hebrew, the optional branches too', async () => {
+  const page = 'guides/s4-product.html';
+  const catalog = hebrewDictionary(page, process.cwd());
+  const lookup = (phrase: string): string | undefined => findTranslation(phrase, catalog);
+  const { html } = await translatePage(guideVideoOverlay(page), 'he', catalog, (value) =>
+    hebrewDynamicText(value, lookup),
+  );
+  const texts = htmlTokens(html).filter((token) => !token.startsWith('<'));
+  assert.equal(texts.filter((text) => text.includes('(לא חובה)')).length, 2);
+  assert.deepEqual(
+    texts.filter((text) => /[a-z]{2}/iu.test(text)),
+    [],
+  );
 });

@@ -48,7 +48,6 @@ export const stage: LearnerGuide = {
       text: 'How does the next request become a new change on top of the main specification?',
     },
   ],
-  next: 'architecture',
   steps: [
     ...currentStateSteps,
     ...sourceCopySteps,

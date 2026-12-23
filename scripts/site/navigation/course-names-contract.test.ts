@@ -1,21 +1,21 @@
 import '../../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
-import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { readFile } from 'node:fs/promises';
 import { extname, resolve } from 'node:path';
 import test from 'node:test';
 
-import { withoutComments } from '../../lib/html-text.ts';
+import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
+import { buildRoute, routeLabel } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
+import * as metaGuide from '../../guides/build-metarepository-guide.ts';
+import { guideContent } from '../../guides/guide-content.ts';
+import { withoutComments, withoutTags } from '../../lib/html-text.ts';
 import { planLearningSite } from '../build/build-learning-pages.ts';
 import { placeHtml, redirectStub, retiredPages } from '../build/course-pages.ts';
-import * as metaGuide from '../../guides/build-metarepository-guide.ts';
-import { root, execFileAsync, isRecord } from './course-names-contract-fixtures.ts';
-import { resolveCourseNames } from './course-names.ts';
-import { guideContent } from '../../guides/guide-content.ts';
-import { pageRedirects, retiredHome, retiredPageRedirects } from '../build/pages-route-manifest.ts';
-import { buildRoute, routeLabel } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import { readPageSource } from '../build/page-parts.ts';
+import { pageRedirects, retiredHome, retiredPageRedirects } from '../build/pages-route-manifest.ts';
+import { resolveCourseNames } from './course-names.ts';
+import { execFileAsync, isRecord, root } from './course-names-contract-fixtures.ts';
 
 const namesPath = 'docs/pages/sdlc-development/course-names.json';
 const numbered = buildRoute(courseNames, {});
@@ -56,7 +56,7 @@ function links(html: string) {
 
 function assertIndexGuides(source: string) {
   const index = source.replace(/<template\b[^>]*>[^]*?<\/template>/giu, '');
-  const map = index.match(/<!-- course-map:start -->([^]*?)<!-- course-map:end -->/u)?.[1];
+  const map = /<!-- course-map:start -->([^]*?)<!-- course-map:end -->/u.exec(index)?.[1];
   assert.ok(map, 'the course index has a map');
   const mapLinks = [...withoutComments(map).matchAll(/<h4\b[^>]*>([^]*?)<\/h4>/giu)].flatMap(
     ([, heading]) => links(heading!),
@@ -71,7 +71,7 @@ function assertIndexGuides(source: string) {
       /<(article|aside)\b[^>]*>[^]*?<\/\1>|<section id="implementation"[^>]*>[^]*?<\/section>/gu,
     ),
   ].map(([html]) => ({
-    heading: html.match(/<h2\b[^>]*>([^<]*)<\/h2>/u)?.[1],
+    heading: /<h2\b[^>]*>([^<]*)<\/h2>/u.exec(html)?.[1],
     headings: [...html.matchAll(/<h([23])\b[^>]*>([^<]*)<\/h\1>/gu)].map((match) => match[2]),
     routes: links(html)
       .filter((link) => link.opensCard)
@@ -116,17 +116,14 @@ await test('the course index names each guide at its stable route and keeps prep
   );
   assertIndexGuides(index);
   const prep = courseNames.guides['0'];
-  assert.throws(
-    () => assertIndexGuides(index + `<article><h3>${prep.title}</h3></article>`),
-    /separate prep heading/u,
-  );
-  assert.throws(
-    () =>
-      assertIndexGuides(
-        index + `<aside><a class="route-open" href="./${prep.file}">Открыть</a></aside>`,
-      ),
-    /duplicate prep card/u,
-  );
+  assert.throws(() => {
+    assertIndexGuides(index + `<article><h3>${prep.title}</h3></article>`);
+  }, /separate prep heading/u);
+  assert.throws(() => {
+    assertIndexGuides(
+      index + `<aside><a class="route-open" href="./${prep.file}">Открыть</a></aside>`,
+    );
+  }, /duplicate prep card/u);
   for (const hidden of [
     index
       .replace('<!-- course-map:start -->', '<template><!-- course-map:start -->')
@@ -135,7 +132,9 @@ await test('the course index names each guide at its stable route and keeps prep
       .replace('<!-- course-map:start -->', '<!-- course-map:start --><template>')
       .replace('<!-- course-map:end -->', '</template><!-- course-map:end -->'),
   ])
-    assert.throws(() => assertIndexGuides(hidden), /has a map|one map heading/u);
+    assert.throws(() => {
+      assertIndexGuides(hidden);
+    }, /has a map|one map heading/u);
 });
 
 await test('guide titles and redirects match their stable routes', async () => {
@@ -150,8 +149,11 @@ await test('guide titles and redirects match their stable routes', async () => {
     const html =
       id === 'metarepo' ? meta : await readFile(resolve(directory, 'guides', route), 'utf8');
     assert.ok(html.includes(`data-stage="${id}"`), `${route}: stable data key`);
-    const h1 = html.match(/<h1[^>]*>([^]*?)<\/h1>/u)?.[1];
-    assert.equal(h1?.replaceAll(/<\/?(?:span|wbr)[^>]*>/gu, ''), heading, `${route}: H1`);
+    assert.equal(
+      withoutTags(/<h1[^>]*>([^]*?)<\/h1>/u.exec(html)?.[1] ?? ''),
+      heading,
+      `${route}: H1`,
+    );
     assert.ok(html.includes(`<title>${heading} · `), `${route}: document title`);
     const old = guideName.oldFile;
     assert.deepEqual(

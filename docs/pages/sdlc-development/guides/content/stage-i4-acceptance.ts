@@ -72,6 +72,6 @@ export const steps: LearnerStep[] = [
       content:
         'Accepted for analysis by: calculator team analyst\nDecision: link to this approved MR\nRevision: e80077f2a3b4c5d6e7f80123456789abcdef0123 (fictional SHA)\nDocument: intents/clear-result/intent.md\nPlan item: change-1 — input error and previous payment\nApproval: the product owner approved this revision; comments are resolved\nSource for the analysis change: this MR, SHA, document path, and change-1',
     },
-    nextUse: { href: 'index.html', label: 'analysis course map' },
+    nextUse: { href: 'p1-zachem.html', label: 'Preparation for analysis' },
   },
 ];

@@ -26,8 +26,37 @@ const minutes = (state: string, count: string, unit: string): string => {
   return `${verb} כ־${count} דקות${unit === ' videos' ? ' של סרטונים' : unit}`;
 };
 
+const addedMarks = (count: string): string =>
+  count === '1' ? 'נוסף סימון אחד' : `נוספו ${count} סימונים`;
+
+const skippedItems = (count: string): string =>
+  count === '1' ? 'דולג פריט אחד לא מוכר' : `דולגו ${count} פריטים לא מוכרים`;
+
+const importResult = ([added = '', skipped = '']: readonly string[]): string =>
+  skipped === '' ? addedMarks(added) : `${addedMarks(added)}; ${skippedItems(skipped)}`;
+
 /** In order: a label takes the first pattern that fits it. */
 const PATTERNS: readonly Pattern[] = [
+  {
+    source: /^Continue: ([\s\S]+?)(?:,\s*section (\d+))?$/u,
+    hebrew: ([label = '', section = ''], lookup) => {
+      const translated = lookup(label);
+      if (translated === undefined) return undefined;
+      return `להמשיך: ${translated}${section ? `, חלק ${section}` : ''}`;
+    },
+  },
+  {
+    source: /^(\d+) of (\d+) required steps passed\.$/u,
+    hebrew: ([passed = '', total = '']) => `הושלמו ${passed} מתוך ${total} שלבי חובה.`,
+  },
+  {
+    source: /^Video: (\d+) min watched, (\d+) min left\.$/u,
+    hebrew: ([watched = '', left = '']) => `וידאו: נצפו ${watched} דקות, נותרו ${left} דקות.`,
+  },
+  {
+    source: /^Added (\d+) marks?(?:; (\d+) unknown items? skipped)?$/u,
+    hebrew: importResult,
+  },
   {
     source: /^(Start|Continue|Next|Back):\s+([\s\S]+)$/u,
     hebrew: ([verb = '', label = ''], lookup) => {
@@ -65,14 +94,26 @@ const PATTERNS: readonly Pattern[] = [
     hebrew: ([label = ''], lookup) => `${lookup(label) ?? label}: הושלם — הנקודה במסלול סומנה`,
   },
   {
-    source:
-      /^(\d+) steps and preparation: ≈ (\d+) min of video from intent to code\. The route line at the top counts only your path: branches without approval are not part of its minutes\.$/u,
+    source: /^(\d+) steps and preparation: ≈ (\d+) min of video from intent to code\.$/u,
     hebrew: ([steps = '', count = '']) =>
-      `${steps} שלבים והכנה: כ־${count} דקות של סרטונים, מהכוונה ועד הקוד. קו המסלול למעלה סופר רק את הדרך שלכם: ענפים שלא אושרו אינם נכללים בדקות.`,
+      `${steps} שלבים והכנה: כ־${count} דקות של סרטונים, מהכוונה ועד הקוד.`,
+  },
+  {
+    source:
+      /^(\d+) steps and preparation: ≈ (\d+) min of video from problem to an accepted intent\.$/u,
+    hebrew: ([steps = '', count = '']) =>
+      `${steps} שלבים והכנה: כ־${count} דקות של סרטונים, מהבעיה ועד כוונה מאושרת.`,
   },
   {
     source: /^the full route ≈ (\d+) min videos$/u,
     hebrew: ([count = '']) => `המסלול כולו: כ־${count} דקות של סרטונים`,
+  },
+  {
+    source: /^(.+) \(optional\)$/u,
+    hebrew: ([label = ''], lookup) => {
+      const translated = lookup(label);
+      return translated && `${translated} (לא חובה)`;
+    },
   },
   {
     source: /^(.*) — (passed|you are here|self-check complete)$/u,

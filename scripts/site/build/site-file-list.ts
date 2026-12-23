@@ -32,6 +32,7 @@ const runtimeAssets = [
   'guides/metarepository.css',
   'guides/course-home.css',
   'guides/learning-enhancements.css',
+  'guides/progress-panel.css',
   'help-reference.css',
   'landing.css',
   'landing.js',

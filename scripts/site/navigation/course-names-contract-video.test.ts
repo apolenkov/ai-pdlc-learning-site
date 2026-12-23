@@ -1,32 +1,37 @@
 import '../../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
-import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
-import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, resolve } from 'node:path';
 import test from 'node:test';
 
+import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
+import {
+  buildRoute,
+  routeLabel,
+  routeState,
+} from '../../../docs/pages/sdlc-development/route-strip/model.ts';
+import { nextTargets } from '../../../docs/pages/sdlc-development/route-strip/path.ts';
+import {
+  renderStrip,
+  STEPS,
+  STEPS_INTENT,
+} from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
+import { guideContent } from '../../guides/guide-content.ts';
+import { type GuideFooter, renderGuide } from '../../guides/learner-guide-test-support.ts';
+import { readPageSource } from '../build/page-parts.ts';
 import {
   codeOf,
   FILM_MANIFESTS,
   pageOf,
   readCourseNames,
   renderCourseMap,
-  spliceCourseMap,
-  ROUTE_STEPS,
   renderRouteSteps,
+  ROUTE_STEPS,
+  spliceCourseMap,
 } from './course-map.ts';
-import { assertMapSteps, root, execFileAsync, isRecord } from './course-names-contract-fixtures.ts';
-import { guideContent } from '../../guides/guide-content.ts';
-import { renderGuide, type GuideFooter } from '../../guides/learner-guide-test-support.ts';
-import {
-  buildRoute,
-  routeLabel,
-  routeState,
-} from '../../../docs/pages/sdlc-development/route-strip/model.ts';
-import { renderStrip, STEPS } from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
-import { readPageSource } from '../build/page-parts.ts';
+import { assertMapSteps, execFileAsync, isRecord, root } from './course-names-contract-fixtures.ts';
 
 const numbered = buildRoute(courseNames, {});
 const intentNumbered = buildRoute(courseNames, {}, 'intent');
@@ -147,22 +152,26 @@ await test('the course map on the guides index is generated from route and match
 
 await test('the page footer names the code of the next page like the one of the previous page', async () => {
   const names = await readCourseNames();
-  for (const [id, stage] of Object.entries(guideContent.stages)) {
+  for (const id of Object.keys(guideContent.stages)) {
     const footer: GuideFooter = { nextHref: '', nextText: '', extraLinks: [] };
     await renderGuide(id, undefined, footer);
-    if (stage.next) {
+    const [target] = nextTargets(id.startsWith('i') ? STEPS_INTENT : STEPS, id);
+    if (target?.step && !target.label) {
+      const targetId = target.step.id;
       assert.ok(
-        codeOf(names, stage.next),
-        `${id}: next page ${stage.next} has a code in course-names.json`,
+        codeOf(names, targetId),
+        `${id}: next page ${targetId} has a code in course-names.json`,
       );
       if (!names.branches.some((branch) => branch.of === id)) {
-        const following = stage.next.startsWith('i') ? intentNumbered : numbered;
+        const following = targetId.startsWith('i') ? intentNumbered : numbered;
         assert.equal(
           footer.nextText,
-          `${routeLabel({ ...following.find((step) => step.id === stage.next)!, title: names.guides[stage.next]!.title }, true)} →`,
+          `${routeLabel({ ...following.find((step) => step.id === targetId)!, title: names.guides[targetId]!.title }, true)} →`,
           'next link: code · title',
         );
       }
+    } else if (target?.label) {
+      assert.equal(footer.nextText, `${target.label} →`);
     }
     const current = names.route.findIndex((entry) => entry.id === id);
     const previous =
@@ -194,7 +203,7 @@ await test('the stage with branches offers every branch forward, in the strip an
   );
   for (const branch of names.branches) {
     const href = pageOf(names, branch.id);
-    const label = `${labelOf(branch.id)} →`;
+    const label = `${labelOf(branch.id)} (по желанию) →`;
     assert.ok(
       strip.includes(`class="course-route__dot" href="${href}"`),
       'the strip links every branch',
@@ -207,8 +216,8 @@ await test('the stage with branches offers every branch forward, in the strip an
   }
   assert.match(
     strip,
-    /course-route__edge--next" href="s4a-new\.html"/u,
-    'the forward arrow enters the fork at its first branch',
+    /course-route__edge--next" href="a1-architecture\.html"/u,
+    'the forward arrow leaves the branch pair for the architecture lesson',
   );
 });
 

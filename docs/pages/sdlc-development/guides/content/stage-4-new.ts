@@ -52,7 +52,6 @@ export const stage: LearnerGuide = {
       text: `Why will the main spec appear after implementation and archiving, and how does the next request continue step ${courseStepLabel('5')}?`,
     },
   ],
-  next: 'architecture',
   steps: [
     ...entrySteps,
     ...repositorySteps,

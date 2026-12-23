@@ -2,6 +2,7 @@ import '../../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { buildRoute, routeState } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import { renderStrip } from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
@@ -31,7 +32,7 @@ await test('a lesson strip names the groups in words, links every step and marks
     html,
     /<strong title="Шаг\u00a02\u00a0· Проверяем и согласуем">Шаг\u00a02\u00a0· Проверяем и согласуем<\/strong>/u,
   );
-  assert.match(html, /<span class="course-route__completed">1 из 4 пройдено<\/span>/u);
+  assert.match(html, /<span class="course-route__completed">0 из 4 пройдено<\/span>/u);
   assert.match(
     html,
     /<button class="btn btn--s course-route__toc" type="button" popovertarget="step-toc">/u,
@@ -51,6 +52,31 @@ await test('a lesson strip names the groups in words, links every step and marks
     'the strip has no second link to the map',
   );
   assert.doesNotMatch(html, /Начните:|Продолжить:/u, 'the strip no longer continues a map route');
+});
+
+await test('a group is complete only when all its required lessons are marked, and all of preparation for the prep group', () => {
+  const completed = (done: string[]): string => {
+    const html = at('2', done);
+    return /<span class="course-route__completed">([^<]+)<\/span>/u.exec(html)?.[1] ?? '';
+  };
+  assert.equal(completed([]), '0 из 4 пройдено');
+  assert.equal(completed(['0', '0a', 'sdd']), '0 из 4 пройдено');
+  assert.equal(completed(['0', '0a', 'sdd', 'metarepo']), '1 из 4 пройдено');
+  assert.equal(completed(['1', '2', '3', '4-team', '3-star']), '1 из 4 пройдено');
+  assert.equal(
+    completed(['1', '2', '3', '4-team', '3-star', '4-new', '4-legacy']),
+    '1 из 4 пройдено',
+  );
+  assert.equal(completed(['architecture', 'delivery']), '1 из 4 пройдено');
+  assert.equal(completed(['testing', 'release', 'observation']), '1 из 4 пройдено');
+  assert.equal(completed(steps.map((step) => step.id)), '4 из 4 пройдено');
+});
+
+await test('the intent course counts its four steps and the shared preparation as two groups', () => {
+  const intent = buildRoute(courseNames, {}, 'intent');
+  const done = new Set(intent.filter((step) => step.course === 'intent').map((step) => step.id));
+  const html = renderStrip(intent, routeState(intent, 'i1', done), 'i1');
+  assert.match(html, /<span class="course-route__completed">1 из 2 пройдено<\/span>/u);
 });
 
 await test('a lesson name is plain text for the strip, not markup', () => {
@@ -92,7 +118,7 @@ await test('no step renders as NaN or undefined, even without film minutes', () 
 
 await test('preparation has unnumbered signs and one current sign in the title row', () => {
   const html = at('0a');
-  const preparation = html.match(/<ol class="course-route__steps">([^]*?)<\/ol>/u)?.[1] ?? '';
+  const preparation = /<ol class="course-route__steps">([^]*?)<\/ol>/u.exec(html)?.[1] ?? '';
   assert.equal((preparation.match(/course-route__dot/g) ?? []).length, 4);
   assert.doesNotMatch(preparation, /course-route__number|Шаг|справка, по желанию|is-optional/u);
   assert.equal(
@@ -107,13 +133,14 @@ await test('preparation has unnumbered signs and one current sign in the title r
   assert.doesNotMatch(html, /Подготовка · <\/span>Подготовка|Шаг\s*·/u);
 });
 
-await test('the current sign and both arrows follow the order, including branches and ends', () => {
+await test('the current sign and both arrows follow the path, including branches and the course map at the end', () => {
   for (const [id, previous, next] of [
     ['0', null, 'p2-git.html'],
     ['2', 's1-git.html', 's3-openspec.html'],
+    ['3-star', 's4-team.html', 'a1-architecture.html'],
     ['4-legacy', 's4-product.html', 'a1-architecture.html'],
     ['delivery', 'a1-architecture.html', 't1-testing.html'],
-    ['observation', 'r1-release.html', null],
+    ['observation', 'r1-release.html', 'index.html#course-map'],
   ] as const) {
     const html = at(id);
     assert.match(html, new RegExp(`class="course-route__sign"[^>]*>`, 'u'));
@@ -129,17 +156,20 @@ await test('the current sign and both arrows follow the order, including branche
           /class="course-route__edge course-route__edge--(?:prev|next)" role="link" aria-disabled="true"/gu,
         ) ?? []
       ).length,
-      previous && next ? 0 : 1,
+      arrows.length === 1 ? 1 : 0,
       id,
     );
   }
 });
 
-await test('the intent course uses its own steps and neighbours', () => {
+await test('the intent course uses its own steps and neighbours and leads to the analysis preparation after i4', () => {
   const intent = buildRoute(courseNames, {}, 'intent');
   const html = renderStrip(intent, routeState(intent, 'i1', new Set()), 'i1');
   assert.match(html, /course-route__edge--prev" href="p4-metarepository\.html"/u);
   assert.match(html, /course-route__edge--next" href="i2-bounds\.html"/u);
   assert.match(html, /aria-current="step"/u);
   assert.doesNotMatch(html, /class="course-route__word" href=/u);
+  const last = renderStrip(intent, routeState(intent, 'i4', new Set()), 'i4');
+  assert.match(last, /course-route__edge--prev" href="i3-plan\.html"/u);
+  assert.match(last, /course-route__edge--next" href="p1-zachem\.html"/u);
 });

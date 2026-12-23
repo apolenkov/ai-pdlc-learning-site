@@ -27,7 +27,6 @@ export const stage: LearnerGuide = {
       text: 'The handoff is recorded: who accepted it, where the decision is, and which revision the approval applies to.',
     },
   ],
-  next: '1',
   tools: ['Browser', 'Git', 'GitLab', 'VS Code', 'Node.js 26 LTS'],
   roles: [
     'The tech lead and the analyst review with comments. The product owner approves, and there is only one approval.',

@@ -173,6 +173,25 @@
     line-height: 1.4286;
   }
 
+  .poster__actions .continue-next {
+    flex-basis: 100%;
+    min-height: 1.4286em;
+    margin: 0;
+    color: var(--course-poster-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  .poster__actions .continue-next a {
+    color: var(--course-poster-mint);
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+  }
+
+  .poster__actions .continue-next a:hover {
+    color: var(--course-poster-paper);
+  }
+
   .poster__arrow {
     width: 16px;
     height: 16px;

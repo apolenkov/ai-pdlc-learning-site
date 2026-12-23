@@ -37,7 +37,6 @@ export const stage: LearnerGuide = {
     },
     { id: 'next-step-five', text: `Next: step ${courseStepLabel('5')}.` },
   ],
-  next: '3-star',
   learning: [
     'Explain why step 5 “Product context” is needed.',
     'Name the team roles and their approvals.',

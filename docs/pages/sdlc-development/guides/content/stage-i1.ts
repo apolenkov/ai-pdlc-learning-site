@@ -29,7 +29,6 @@ export const stage: LearnerGuide = {
       text: 'It is clear who writes and who approves: the product owner writes, and the analyst helps with questions.',
     },
   ],
-  next: 'i2',
   tools: ['Markdown'],
   roles: [
     'The product owner writes and approves intent.md; the analyst helps with questions, boundaries, and verifiability.',

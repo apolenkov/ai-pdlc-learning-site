@@ -32,6 +32,6 @@ export const renderLesson = (content: GuideContent, id: GuideId, supplement: str
         ? markGuideResourceLinks(`<div id="course-why">${stage.rationale}</div>`)
         : '',
     body: tightenCodePunctuation(keepFlagsTogether(addTerminalCopyButtons(body))),
-    footerLinks: renderFooterLinks(id, stage),
+    footerLinks: renderFooterLinks(id),
   };
 };

@@ -36,10 +36,12 @@ await test('both course maps explain the check mark beside a number with the str
     assert.ok(legend, page);
     assert.match(
       legend,
-      /<span class="map-howto__key is-selfchecked"><i aria-hidden="true"><\/i>галочка — самопроверка пройдена<\/span>/u,
+      /<span class="map-howto__key is-selfchecked"><i aria-hidden="true"><\/i>пройден: отмечены все пункты самопроверки<\/span>/u,
       page,
     );
+    assert.doesNotMatch(legend, /is-passed|заливка|галочка/u, page);
   }
+  assert.doesNotMatch(css, /\.map-howto__key\.is-passed/u);
 });
 
 await test('the intent page pins its introduction heading for the deferred map strip', async () => {

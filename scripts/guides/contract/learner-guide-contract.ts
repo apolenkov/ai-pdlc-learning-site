@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { nextStep } from '../../../docs/pages/sdlc-development/route-strip/path.ts';
+import { STEPS } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
 import type { LearnerGuides } from '../../learner-guide-types.ts';
 export type { GuideId, LearnerGuides } from '../../learner-guide-types.ts';
 export {
@@ -68,12 +70,12 @@ export function assertLearnerGuideContract(guides: LearnerGuides): void {
     );
   }
   assert.equal(
-    guides['0'].next,
+    nextStep(STEPS, '0')?.id,
     '0a',
     '0: block 0 leads to the Markdown and Git guide, then the SDD and OpenSpec guide, then step 1',
   );
   assert.equal(
-    guides['0a'].next,
+    nextStep(STEPS, '0a')?.id,
     'sdd',
     '0a: the Markdown and Git guide leads to the SDD and OpenSpec guide',
   );

@@ -30,7 +30,6 @@ export const stage: LearnerGuide = {
       text: 'The difference between the checks is clear: the structure check answers “all sections are present,” while a person checks the meaning.',
     },
   ],
-  next: 'i3',
   tools: ['Browser', 'Markdown'],
   roles: ['Written by the product owner, with help from the analyst.'],
   corporate:

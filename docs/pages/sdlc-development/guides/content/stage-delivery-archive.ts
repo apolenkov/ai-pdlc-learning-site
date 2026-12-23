@@ -54,5 +54,5 @@ export const archiveStep: LearnerStep = {
     content:
       'Learning example: the names, dates, and events are fictional.\nMain specification updated:\n  openspec/specs/demo-component/spec.md\nChange moved to the archive:\n  openspec/changes/archive/2026-01-15-demo-change/\nCheck: npm exec openspec -- validate --all --strict --no-interactive — successful.\ngit status --short --untracked-files=all — only openspec/specs/ and openspec/changes/.',
   },
-  nextUse: { href: 'index.html', label: 'analysis course map' },
+  nextUse: { href: 't1-testing.html', label: 'Testing and evidence' },
 };

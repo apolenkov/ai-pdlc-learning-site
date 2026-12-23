@@ -219,12 +219,11 @@ await Promise.all([
     );
     assert.match(
       howto,
-      /class="map-howto__legend"[^]*гайд[^]*пройден[^]*галочка — самопроверка пройдена[^]*вы смотрите/u,
+      /class="map-howto__legend"[^]*гайд[^]*пройден: отмечены все пункты самопроверки[^]*вы смотрите/u,
     );
-    assert.match(
-      howto,
-      /<button type="button" class="btn btn--link btn--s map-howto__reset" data-route-reset data-label="Сбросить весь прогресс самопроверки в этом браузере\?" hidden>Сбросить прогресс<\/button>/u,
-    );
+    assert.doesNotMatch(howto, /data-route-reset|map-howto__reset/u);
+    assert.match(map, /id="progress-panel"/u);
+    assert.match(map, />Ваш прогресс<\/h2>/u);
     assert.doesNotMatch(map, /course-route|data-route-background/u);
   }),
 

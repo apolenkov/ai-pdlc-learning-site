@@ -386,7 +386,6 @@ export const SCRIPT_CODE: ReadonlySet<string> = new Set([
   'Tab',
   'Unknown route group: {0}',
   '[data-figure-pick], [data-figure-stepper]',
-  'a, button',
   'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
   'course-route__edge course-route__edge--{0}',
   'ul.check > li',
