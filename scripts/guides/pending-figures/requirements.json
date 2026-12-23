@@ -1,0 +1,20 @@
+[
+  "sdd-checkable-t",
+  "sdd-files-t",
+  "std-t",
+  "lvl-t",
+  "goal-t",
+  "r1-input-title",
+  "r1-template-t",
+  "r1-mapping-t",
+  "r1-fork-t",
+  "r1-rule-t",
+  "r1-push-t",
+  "r2-input-title",
+  "r2-branch-t",
+  "r2-five-questions-t",
+  "r2-save-t",
+  "r2-mr-t",
+  "r2-architect-t",
+  "r2-close-t"
+]

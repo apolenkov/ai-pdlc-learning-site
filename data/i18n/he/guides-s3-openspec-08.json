@@ -15,7 +15,6 @@
   "The list of changes must be empty.": "הרשימה של השינויים צריכה להיות ריקה.",
   "The term can be entered in years.": "ניתן להזין את התקופה בשנים.",
   "Strict format check": "בדיקת פורמט קפדנית",
-  "Layout diagram for a narrow window": "תרשים תצורה לחלון צר",
   "Scenario → requirement → task": "תרחיש ← דרישה ← משימה",
   "Same folder · VS Code": "אותה תיקייה · VS Code",
   "The migration table links each scenario to a new requirement, task and future check.": "הטבלה מקשרת כל תרחיש לדרישה, למשימה ובדיקה עתידית.",

@@ -16,7 +16,6 @@
   "Implement the change according to the accepted requirements: code, scenario verification, and a main spec update. Completing the analysis does not by itself mean the code is done.": "ממשו את השינוי לפי הדרישות שהתקבלו: קוד, אימות תרחישים ועדכון המפרט הראשי. סיום הניתוח כשלעצמו אינו אומר שהקוד הושלם.",
   "The session is explicitly allowed both roots and has read both": "לסשן הותרו במפורש שני ה-root והוא קרא את שני קובצי",
   "End-to-end cycle after the accepted change": "מחזור שלם לאחר השינוי שהתקבל",
-  "End-to-end development cycle": "מחזור פיתוח מלא",
   "End-to-end development cycle, scrollable in a narrow window": "מחזור פיתוח מלא, ניתן לגלילה בחלון צר",
   "Copy: Ready pointer · openspec/config.yaml in the code folder": "העתקה: מצביע מוכן – openspec/config.yaml בתיקיית הקוד",
   "Copy: New Kilo task · independent code review": "העתקה: משימה חדשה ב-Kilo · בדיקה עצמאית של הקוד",
