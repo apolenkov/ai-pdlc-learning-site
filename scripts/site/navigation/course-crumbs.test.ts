@@ -4,13 +4,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { mountCrumbs } from '../../../docs/pages/sdlc-development/route-strip/crumbs.ts';
-import { planLearningSite } from '../build/build-learning-pages.ts';
+import { plannedPages } from '../build/planned-pages-test-support.ts';
 
-const site = new Map(
-  (await planLearningSite()).flatMap((entry): [string, string][] =>
-    'content' in entry ? [[entry.path, entry.content]] : [],
-  ),
-);
+const site = await plannedPages();
 
 const captured = (text: string, pattern: RegExp): string => {
   const value = pattern.exec(text)?.[1];

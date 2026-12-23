@@ -142,7 +142,7 @@ export const findLessonTranslation = (
   dictionary: Readonly<Record<string, string>>,
 ): string | undefined => findTranslation(text, dictionary);
 
-export const lessonMaturityPage = (path: string): string => {
+const lessonMaturityPage = (path: string): string => {
   const page = renderStageMaturityPages().find((entry) => entry.path === path);
   assert.ok(page);
   return page.content;

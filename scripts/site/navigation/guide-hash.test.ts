@@ -4,6 +4,7 @@ import {
   hashAnchorId,
   mountLinkedFolds,
 } from '../../../docs/pages/sdlc-development/guides/guide-hash.ts';
+import { useGlobals } from './progress-test-support.ts';
 
 await test('course-map anchors decode the hash before the DOM lookup', () => {
   assert.equal(hashAnchorId('#step-05'), 'step-05');
@@ -40,18 +41,6 @@ const element = (nearest: object | null) => {
   return page;
 };
 type PageElement = ReturnType<typeof element>;
-
-const useGlobals = (t: TestContext, values: Readonly<Record<string, unknown>>): void => {
-  for (const [name, value] of Object.entries(values)) {
-    const previous = Object.getOwnPropertyDescriptor(globalThis, name);
-    Object.defineProperty(globalThis, name, { configurable: true, value });
-    t.after(() =>
-      previous
-        ? Object.defineProperty(globalThis, name, previous)
-        : Reflect.deleteProperty(globalThis, name),
-    );
-  }
-};
 
 /** Opens the page at `hash` with one target inside two nested folds. */
 const openPage = (t: TestContext, hash: string) => {

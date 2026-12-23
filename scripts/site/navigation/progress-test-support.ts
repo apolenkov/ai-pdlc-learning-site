@@ -47,13 +47,9 @@ export const corruptingStorage = (
   },
 });
 
-/** The window events of a page, restored when the test ends. */
-export const useWindowEvents = (t: TestContext): EventTarget => {
-  const events = new EventTarget();
-  for (const [name, value] of [
-    ['addEventListener', events.addEventListener.bind(events)],
-    ['dispatchEvent', events.dispatchEvent.bind(events)],
-  ] as const) {
+/** Browser globals of a page, restored when the test ends. */
+export const useGlobals = (t: TestContext, values: Readonly<Record<string, unknown>>): void => {
+  for (const [name, value] of Object.entries(values)) {
     const previous = Object.getOwnPropertyDescriptor(globalThis, name);
     Object.defineProperty(globalThis, name, { configurable: true, value });
     t.after(() =>
@@ -62,5 +58,14 @@ export const useWindowEvents = (t: TestContext): EventTarget => {
         : Reflect.deleteProperty(globalThis, name),
     );
   }
+};
+
+/** The window events of a page, restored when the test ends. */
+export const useWindowEvents = (t: TestContext): EventTarget => {
+  const events = new EventTarget();
+  useGlobals(t, {
+    addEventListener: events.addEventListener.bind(events),
+    dispatchEvent: events.dispatchEvent.bind(events),
+  });
   return events;
 };

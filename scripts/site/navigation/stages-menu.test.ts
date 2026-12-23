@@ -3,16 +3,12 @@ import { test } from 'node:test';
 
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { withoutTags } from '../../lib/html-text.ts';
-import { planLearningSite } from '../build/build-learning-pages.ts';
+import { plannedPages } from '../build/planned-pages-test-support.ts';
 import { COURSE_STAGES, placeOfPage, PREPARATION } from './course-stages.ts';
 import { PUBLIC_ROOT } from './navigation-html.ts';
 import { renderPartSwitch, renderStagesMenu } from './stages-menu.ts';
 
-const site = new Map(
-  (await planLearningSite()).flatMap((entry): [string, string][] =>
-    'content' in entry ? [[entry.path, entry.content]] : [],
-  ),
-);
+const site = await plannedPages();
 const LOCALES = ['en', 'ru', 'he'];
 const PAIR = COURSE_STAGES.flatMap(({ learning, levels }) => [learning, levels]);
 

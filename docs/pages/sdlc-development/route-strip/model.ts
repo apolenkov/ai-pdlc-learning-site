@@ -60,7 +60,7 @@ export const countUnits = (
 };
 
 /** Steps of one course view: preparation is shared, other steps keep their own course. */
-export const inCourse = (entry: { group: string; course?: string }, courseId: CourseId): boolean =>
+const inCourse = (entry: { group: string; course?: string }, courseId: CourseId): boolean =>
   entry.course === 'intent'
     ? courseId === 'intent'
     : entry.group === 'prep' || courseId === 'analysis';
@@ -134,6 +134,6 @@ export const routeState = (
   return { states, done, group: current?.group ?? null, passedSeconds, leftSeconds };
 };
 
-export const minuteCount = (seconds: number): number => Math.ceil(seconds / 60);
+const minuteCount = (seconds: number): number => Math.ceil(seconds / 60);
 
 export const minutes = (seconds: number): string => `≈ ${minuteCount(seconds)} min`;
