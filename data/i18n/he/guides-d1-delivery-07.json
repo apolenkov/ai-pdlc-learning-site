@@ -10,7 +10,7 @@
   "pull from the fork and origin": "pull מהפורק ומ-origin",
   "upstream main stays unchanged": "upstream main אינו משתנה",
   "OpenSpec archive": "ארכיון OpenSpec",
-  "Archive and the main specification. Full commands are in “Additional”.": "ארכיון והמפרט הראשי. הפקודות המלאות נמצאות ב״בנוסף״.",
+  "Archive and the main specification. Full commands are in “Additional”.": "ארכוב והמפרט הראשי. הפקודות המלאות נמצאות ב״בנוסף״.",
   "Archive branch": "ענף הארכיון",
   "Together — save the two results as separate commits: code and tests in the code repository, task completion statuses in the requirements repository. Record the full SHA of each commit, check a clean status in both folders, do not add unrelated edits, and push the branches to the allowed personal forks. Compare local and remote SHA values in both repositories: a commit only on your disk does not protect the result from folder deletion.": "יחד — שמרו את שתי התוצאות בקומיטים נפרדים: קוד ובדיקות במאגר הקוד, סטטוסי ביצוע המשימות במאגר הדרישות. רשמו את ה-SHA המלא של כל קומיט, בדקו status נקי בשתי התיקיות, אל תוסיפו שינויים זרים ושלחו את הענפים לפורקים האישיים המותרים. השוו SHA מקומיים ומרוחקים בשני המאגרים: קומיט שנמצא רק בדיסק שלכם אינו מגן על התוצאה מפני מחיקת התיקייה.",
   "Two MRs into the forks' main": "שני MR אל ה-main של הפורקים",

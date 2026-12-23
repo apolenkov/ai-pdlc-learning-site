@@ -78,7 +78,23 @@ const wordsOnlyIn = (words: readonly string[], other: readonly string[]): string
   });
 };
 
-/** English is the original: Hebrew may keep one more Latin word than the Russian text, but only a word of the English one. */
+/** Names and terms that Hebrew writes in Latin letters where the Russian text has a word of its own. */
+const HEBREW_KEEPS = new Set(
+  'Habr IT OpenCode OpenSpec SHA diff epic fork hash hooks intent registry store trace'.split(' '),
+);
+
+/** English is the original: Hebrew may add to the Latin words of the Russian text a kept name or a quoted text of the English one. */
+const addedFromEnglish = (translated: string, english: string): string[] => {
+  const phrase = english.split(CONTEXT_MARK)[0] ?? english;
+  const quoted = [...translated.matchAll(/"([^"]+)"/gu)]
+    .map(([, text = '']) => text)
+    .filter((text) => phrase.includes(text));
+  return [
+    ...quoted.flatMap(latinTerms),
+    ...latinTerms(phrase).filter((word) => HEBREW_KEEPS.has(word)),
+  ];
+};
+
 const missingTerms = (source: string, translated: string, english = ''): string[] => {
   // Catalog keys collapse whitespace, while copyable translations retain their line breaks.
   const normalized = normalizeTranslationText(translated);
@@ -109,7 +125,8 @@ const missingTerms = (source: string, translated: string, english = ''): string[
   const targetTerms = latinTerms(
     translated.replace(/([א-ת\p{Script=Cyrillic}])[-־](?=[A-Za-z.@])/gu, '$1'),
   );
-  const foreign = wordsOnlyIn(wordsOnlyIn(targetTerms, sourceTerms), latinTerms(english));
+  const allowed = wordsOnlyIn(addedFromEnglish(translated, english), sourceTerms);
+  const foreign = wordsOnlyIn(wordsOnlyIn(targetTerms, sourceTerms), allowed);
   if (wordsOnlyIn(sourceTerms, targetTerms).length > 0 || foreign.length > 0)
     missing.push('Latin tokens');
   const sourceTerminals = source.match(/терминал/giu) ?? [];
@@ -173,12 +190,18 @@ await test('a Hebrew text without a Russian pair keeps the numbers and file name
   assert.deepEqual(missingEnglishLiterals('Tested on 2023-06-14', 'נבדק ב-14.06.2023'), []);
 });
 
-await test('a Hebrew text keeps every Latin word of the Russian one and adds only words of the English one', () => {
+await test('a Hebrew text keeps the Latin words of the Russian one and adds only kept names and quoted English', () => {
   const russian = 'статья о Git на Хабре';
   const english = 'an article about Git on Habr';
   assert.deepEqual(missingTerms(russian, 'מאמר על Git באתר Habr', english), []);
   assert.deepEqual(missingTerms(russian, 'מאמר על Git באתר Medium', english), ['Latin tokens']);
   assert.deepEqual(missingTerms(russian, 'מאמר באתר Habr', english), ['Git', 'Latin tokens']);
+  assert.deepEqual(missingTerms(russian, 'מאמר על Git ו-Git', english), ['Latin tokens']);
+  const command = 'Type “continue” in the task';
+  assert.deepEqual(missingTerms('Напишите «продолжай»', 'כתבו "continue"', command), []);
+  assert.deepEqual(missingTerms('Напишите «продолжай»', 'כתבו in the task', command), [
+    'Latin tokens',
+  ]);
 });
 
 // Latin words stand out only against Cyrillic, so the Hebrew text is compared with the Russian one of the same phrase.

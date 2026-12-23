@@ -19,7 +19,7 @@
   "GitHub sample →": "דוגמה לימודית ב-GitHub ←",
   "OpenSpec stores →": "מאגרי OpenSpec ←",
   "Trade-offs": "עלות הבחירה",
-  "A Confluence approval workflow can prevent a document from proceeding until required approvals are given, depending on the edition and extensions. Approvals are optional in GitLab CE.": "שרשרת האישורים ב-Confluence עשויה למנוע המשך עבודה על מסמך ללא אישורים חובה, אך זה תלוי במהדורה ובהרחבות. ב-GitLab CE אישורים אינם חובה.",
+  "A Confluence approval workflow can prevent a document from proceeding until required approvals are given, depending on the edition and extensions. Approvals are optional in GitLab CE.": "שרשרת האישורים ב-Confluence עשויה למנוע המשך עבודה על מסמך ללא אישורי חובה, אך זה תלוי במהדורה ובהרחבות. ב-GitLab CE אישורים אינם חובה.",
   "What you do": "מה אתם עושים",
   "What the map shows": "מה מופיע במפה",
   "Step 1 “Requirements in Git” →": "שלב 1 \"דרישות ב-Git\" ←",

@@ -34,7 +34,7 @@
   "Developer — in the terminal, from the requirements root, archive the first change only if it is in the confirmed list:": "מפתח – בטרמינל, מהשורש של הדרישות, ארכבו את השינוי הראשון רק אם הוא נמצא ברשימה המאושרת:",
   "Developer — in the terminal, from the same folder, validate the accepted workshop change:": "המפתח: בטרמינל, בדקו מאותה תיקייה את השינוי שאושר בסדנה:",
   "Developer — in the terminal, verify the archive result:": "המפתח: בטרמינל, בדקו את תוצאת הארכיון:",
-  "Developer — owns the code, review, checks, commits, merge requests (Merge Request, MR), and the archive.": "המפתח אחראי על הקוד, הסקירה, הבדיקות, הקומיטים, בקשות המיזוג (Merge Request, MR) והארכיון.",
+  "Developer — owns the code, review, checks, commits, merge requests (Merge Request, MR), and the archive.": "המפתח אחראי על הקוד, הסקירה, הבדיקות, הקומיטים, בקשות המיזוג (Merge Request, MR) והארכוב.",
   "Developer — switch from the archive branch back to main.": "המפתח: חזרו מענף הארכיון ל-main.",
   "Developer — add your fork as a second remote,": "המפתח: הוסיפו את הפורק שלכם ככתובת שנייה,",
   "Developer — pull the archive merge result from the requirements fork.": "המפתח: משכו את תוצאת מיזוג הארכיון מפורק הדרישות.",

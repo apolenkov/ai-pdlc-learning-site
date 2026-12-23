@@ -29,7 +29,7 @@
   "Intent and plan · Step 3 · Change plan · AI PDLC Learning": "כוונה ותוכנית · שלב 3 · תוכנית שינויים · AI PDLC Learning",
   "Intent and plan · Step 4 · Review and approval →": "כוונה ותוכנית · שלב 4 · סקירה ואישור ←",
   "Start with step 3 ↓": "להתחיל בשלב 3 ↓",
-  "One intent, “Clear loan calculation result”, splits into three standalone changes: “Input error”, “Form reset” and “Term in years”. They appear in the diagram and in the block below. In meaning they are independent. Their order is the product owner's decision (a condition of the training example).": "כוונה אחת, \"ניקוי תוצאת חישוב ההלוואה\", מתפצלת לשלושה שינויים עצמאיים: \"שגיאת קלט\", \"איפוס טופס\" ו\"תקופה בשנים\". הם מוצגים בתרשים ובחלק שמתחת. מבחינת המשמעות הם עצמאיים; הסדר נקבע על ידי בעל המוצר (תנאי של הדוגמה הלימודית).",
+  "One intent, “Clear loan calculation result”, splits into three standalone changes: “Input error”, “Form reset” and “Term in years”. They appear in the diagram and in the block below. In meaning they are independent. Their order is the product owner's decision (a condition of the training example).": "כוונה אחת, \"תוצאת חישוב הלוואה ברורה\", מתפצלת לשלושה שינויים עצמאיים: \"שגיאת קלט\", \"איפוס טופס\" ו\"תקופה בשנים\". הם מוצגים בתרשים ובחלק שמתחת. מבחינת המשמעות הם עצמאיים; הסדר נקבע על ידי בעל המוצר (תנאי של הדוגמה הלימודית).",
   "Copy the three changes and the risks into your intent.md using the template. Each line has a stable identifier: change-1, change-2 or change-3. The “Requirements Analysis” stage uses it to point to its plan item and to the revision of the approved document. Don't make copies: there is one document, and its history lives in Git.": "העבירו את שלושת השינויים והסיכונים לקובץ ה-intent.md שלכם לפי התבנית: לכל שורה יש מזהה קבוע – change-1, change-2, change-3 – שבאמצעותו שלב \"ניתוח דרישות\" מפנה לסעיף שלו בתוכנית ולגרסה של המסמך שאושר. אין לשכפל: יש מסמך אחד, ההיסטוריה מאוחסנת ב-Git.",
   "Each risk has a plan for what to do if it occurs.": "לכל סיכון מתואר מה נעשה אם הוא יתממש.",
   "The product owner writes, the analyst helps, and the tech lead comments on whether the plan can be built.": "בעל המוצר כותב, האנליסט מסייע, והמוביל הטכני מגיב על היתכנות התוכנית.",
@@ -53,6 +53,6 @@
   "Link the risks to sections: questions to “Open Questions” and the number to “Success Signals”.": "קשרו סיכונים לחלקים: שאלות – לחלק \"שאלות פתוחות\", מספר – לחלק \"סימני הצלחה\".",
   "Copy: Who does what in course step 3, “Change Plan”": "העתקה: מי עושה מה בשלב 3 של הקורס, \"תוכנית שינויים\"",
   "Copy: Change plan for the training example, in brief": "העתקה: תוכנית השינויים בדוגמה, בקצרה",
-  "Match the three plan lines to the answers. Each line must rest on the request or on a confirmed answer.": "השוו בין שלוש השורות בתכנית לתשובות: כל שורה מתבססת על הפנייה או על תשובה מאושרת.",
+  "Match the three plan lines to the answers. Each line must rest on the request or on a confirmed answer.": "השוו בין שלוש השורות בתוכנית לתשובות: כל שורה חייבת להתבסס על הפנייה או על תשובה מאושרת.",
   "Three calculator changes": "שלושה שינויים במחשבון"
 }

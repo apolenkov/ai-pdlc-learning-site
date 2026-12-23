@@ -9,7 +9,7 @@
   "List every question that has no confirmed answer.": "רשמו כל שאלה שאין לה תשובה מאושרת.",
   "Boundary": "גבול",
   "Boundary of the training example": "גבול הדוגמה הלימודית",
-  "A boundary is the line that separates the work from what we leave untouched. A constraint is a rule or limit we account for in advance: a law, a system limit, a review deadline. Boundaries and constraints prevent the “we didn't ask for this” argument: everything outside the scope of the work is named explicitly.": "הגבול הוא הקו שמפריד בין מה שאנו עושים לבין מה שלא. ההגבלה היא כלל או מסגרת שאנו לוקחים בחשבון מראש: חוק, גבול של המערכת, מועד אחרון לסקירה. הגבולות וההגבלות מונעות מחלוקת \"אנחנו לא ביקשנו את זה\": כל מה שלא נכלל בפעילות, מצוין במפורש.",
+  "A boundary is the line that separates the work from what we leave untouched. A constraint is a rule or limit we account for in advance: a law, a system limit, a review deadline. Boundaries and constraints prevent the “we didn't ask for this” argument: everything outside the scope of the work is named explicitly.": "הגבול הוא הקו שמפריד בין מה שאנו עושים לבין מה שלא. ההגבלה היא כלל או מסגרת שאנו לוקחים בחשבון מראש: חוק, גבול של המערכת, מועד אחרון לסקירה. הגבולות וההגבלות מונעים מחלוקת \"אנחנו לא ביקשנו את זה\": כל מה שלא נכלל בפעילות, מצוין במפורש.",
   "Next: Change plan": "המשך: תוכנית השינויים",
   "Completed “Boundaries” and “Open questions” sections and header; each question has an addressee and a source.": "הסעיפים \"גבולות\" ו\"שאלות פתוחות\" והכותרת מולאו; לכל שאלה יש נמען ומקור.",
   "Complete the header and get ready for the change plan": "השלימו את הכותרת והתכוננו לתוכנית השינויים",
