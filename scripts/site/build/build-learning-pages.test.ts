@@ -227,6 +227,21 @@ await Promise.all([
     assert.doesNotMatch(map, /course-route|data-route-background/u);
   }),
 
+  test('only the two course maps load the progress panel script', async () => {
+    const pages = (await walk(outputDir)).filter((file) => file.endsWith('.html'));
+    assert.ok(pages.length > 40);
+    for (const file of pages) {
+      const html = await readFile(file, 'utf8');
+      const relativePath = relative(outputDir, file);
+      const expected = /^(?:en|ru|he)\/guides\/(?:index|intent)\.html$/u.test(relativePath);
+      assert.equal(
+        html.includes('<script defer src="../map-progress.js"></script>'),
+        expected,
+        relativePath,
+      );
+    }
+  }),
+
   test('the root landing keeps seven stages, the future direction and only public destinations', async () => {
     const html = await readFile(join(outputDir, 'index.html'), 'utf8');
     assert.match(html, /<html[^>]*lang="en"/u);

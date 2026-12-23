@@ -81,6 +81,18 @@ await test('a changed section is recorded with its number and anchor, while late
   assert.equal(loadProgress(store).value.place?.at, 900);
 });
 
+await test('the self-check link is remembered by its lesson-check anchor', () => {
+  const store = memoryStorage();
+  const toc = fakeToc([{ href: '#step-01' }, { href: '#lesson-check', current: true }]);
+  const { doc } = fakeDoc('1', toc);
+  Reflect.apply(mountPlace, undefined, [doc, { store, now: () => 10 }]);
+  assert.deepEqual(loadProgress(store).value.place, {
+    stage: '1',
+    at: 10,
+    section: { anchor: 'lesson-check', number: 2 },
+  });
+});
+
 await test('an invalid anchor is dropped and the lesson opens without a section', () => {
   const store = memoryStorage();
   const toc = fakeToc([{ href: '#Step 02', current: true }]);

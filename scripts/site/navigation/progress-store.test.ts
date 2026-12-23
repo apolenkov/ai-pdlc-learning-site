@@ -139,7 +139,7 @@ await test('writes verify what was stored and report a blocked result rather tha
   assert.deepEqual(write.value, progress);
   const quota = saveProgress(failing(memoryStorage(), false, true), progress);
   assert.equal(quota.ok, false);
-  assert.equal(quota.reason, 'blocked');
+  assert.equal(quota.reason, 'full');
   assert.deepEqual(quota.value, progress);
   assert.doesNotThrow(() => saveProgress(null, progress));
 
@@ -167,7 +167,7 @@ await test('writes verify what was stored and report a blocked result rather tha
   assert.deepEqual(readingWrite.value, reading);
   const failedReading = saveReading(failing(memoryStorage(), false, true), reading);
   assert.equal(failedReading.ok, false);
-  if (!failedReading.ok) assert.equal(failedReading.reason, 'blocked');
+  if (!failedReading.ok) assert.equal(failedReading.reason, 'full');
 });
 
 await test('the newer storage version blocks resets and marks without touching stored values', () => {
@@ -226,7 +226,7 @@ await test('a blocked store returns the updated value without throwing', () => {
   fail = true;
   const failed = setProgressMark(store, '0', LEGACY_ORDER['0']?.[1] ?? '', true);
   assert.equal(failed.ok, false);
-  assert.equal(failed.reason, 'blocked');
+  assert.equal(failed.reason, 'full');
   assert.deepEqual(failed.value.marks['0'], [firstCheck, LEGACY_ORDER['0']?.[1] ?? '']);
   assert.deepEqual(loadProgress(base).value.marks['0'], [firstCheck]);
 });
@@ -252,13 +252,17 @@ await test('reset clears marks and place, removes our old progress key, and leav
   assert.equal(loadReading(store).value.seconds['0'], 120);
 });
 
-await test('the storage notice names blocked storage and a newer version, and only one notice element is shared', () => {
+await test('the storage notice names blocked, full and newer storage, and only one notice element is shared', () => {
   const blocked = storageNotice('blocked');
+  const full = storageNotice('full');
   const newer = storageNotice('newer');
   assert.ok(blocked && blocked.length > 15);
+  assert.ok(full && full.length > 15);
   assert.ok(newer && newer.length > 15);
-  assert.notEqual(blocked, newer);
+  assert.equal(new Set([blocked, full, newer]).size, 3);
   assert.equal(storageNotice(null), null);
+  assert.match(blocked, /allow site data/u);
+  assert.match(full, /no free space/u);
   assert.match(newer, /newer version of the course/u);
 
   const notice: { textContent: string | null; hidden?: boolean | string } = {
@@ -270,6 +274,10 @@ await test('the storage notice names blocked storage and a newer version, and on
   assert.equal(notice.textContent, blocked);
   showStorageNotice(notice, 'reading', null);
   assert.equal(notice.hidden, false, 'the other consumer keeps its reason visible');
+  showStorageNotice(notice, 'reading', 'full');
+  assert.equal(notice.textContent, full);
+  showStorageNotice(notice, 'marks', 'blocked');
+  assert.equal(notice.textContent, full, 'a full store outranks a blocked reason');
   showStorageNotice(notice, 'reading', 'newer');
   assert.equal(notice.textContent, newer);
   showStorageNotice(notice, 'marks', null);

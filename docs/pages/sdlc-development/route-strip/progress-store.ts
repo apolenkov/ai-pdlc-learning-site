@@ -3,6 +3,8 @@ import {
   blockedResult,
   emptyProgress,
   emptyReading,
+  failedResult,
+  fullResult,
   mergeProgress,
   mergeReading,
   newerResult,
@@ -17,6 +19,7 @@ import {
   sameProgress,
   sameReading,
   setMark,
+  type StoreFailure,
   type StoreResult,
 } from './progress.ts';
 import {
@@ -52,6 +55,11 @@ const readStored = (store: StorageArea | null, key: string): StoreResult<string 
   }
 };
 
+const QUOTA_ERROR_NAMES = new Set(['QuotaExceededError', 'NS_ERROR_DOM_QUOTA_REACHED']);
+
+const isFullError = (error: unknown): boolean =>
+  error instanceof Error && (QUOTA_ERROR_NAMES.has(error.name) || /quota/iu.test(error.message));
+
 const writeStored = (
   store: StorageArea | null,
   key: string,
@@ -61,8 +69,8 @@ const writeStored = (
   try {
     store.setItem(key, value);
     return okResult(value);
-  } catch {
-    return blockedResult(value);
+  } catch (error) {
+    return isFullError(error) ? fullResult(value) : blockedResult(value);
   }
 };
 
@@ -71,8 +79,8 @@ const removeStored = (store: StorageArea | null, key: string): StoreResult<null>
   try {
     store.removeItem(key);
     return okResult(null);
-  } catch {
-    return blockedResult(null);
+  } catch (error) {
+    return isFullError(error) ? fullResult(null) : blockedResult(null);
   }
 };
 
@@ -111,9 +119,10 @@ const readValue = <T>(spec: ValueSpec<T>, store: StorageArea | null): StoreResul
 const saveValue = <T>(spec: ValueSpec<T>, store: StorageArea | null, value: T): StoreResult<T> => {
   const stored = spec.merge(spec.empty(), value);
   const written = writeStored(store, spec.key, JSON.stringify(stored));
-  if (!written.ok) return blockedResult(stored);
+  if (!written.ok) return failedResult(written.reason, stored);
   const readBack = readValue(spec, store);
-  if (!readBack.ok || !spec.same(readBack.value, stored)) return blockedResult(stored);
+  if (!readBack.ok) return failedResult(readBack.reason, stored);
+  if (!spec.same(readBack.value, stored)) return blockedResult(stored);
   return okResult(stored);
 };
 
@@ -131,9 +140,9 @@ const loadValue = <T>(spec: ValueSpec<T>, store: StorageArea | null): StoreResul
     if (!legacy) continue;
     const merged = spec.merge(current, legacy);
     const saved = saveValue(spec, store, merged);
-    if (!saved.ok) return blockedResult(merged);
+    if (!saved.ok) return failedResult(saved.reason, merged);
     const removed = removeStored(store, key);
-    if (!removed.ok) return blockedResult(merged);
+    if (!removed.ok) return failedResult(removed.reason, merged);
     current = merged;
   }
   return okResult(current);
@@ -183,6 +192,33 @@ export const saveReading = (store: StorageArea | null, reading: Reading): StoreR
 export const loadReading = (store: StorageArea | null): StoreResult<Reading> =>
   loadValue(readingSpec, store);
 
+/** The strongest reason why a group of storage results failed, or null when all succeeded. */
+export const failureReason = (...results: readonly StoreResult<unknown>[]): StoreFailure | null => {
+  const reasons = results.flatMap((result) => (result.ok ? [] : [result.reason]));
+  if (reasons.includes('newer')) return 'newer';
+  if (reasons.includes('full')) return 'full';
+  return reasons.length > 0 ? 'blocked' : null;
+};
+
+export type WriteResult = Readonly<{ ok: true }> | Readonly<{ ok: false; reason: StoreFailure }>;
+
+/** Write marks and reading time together; a newer stored version is never touched. */
+export const writeProgressState = (
+  store: StorageArea | null,
+  progress: Progress,
+  reading: Reading,
+): WriteResult => {
+  const currentProgress = loadProgress(store);
+  if (!currentProgress.ok) return { ok: false, reason: currentProgress.reason };
+  const currentReading = loadReading(store);
+  if (!currentReading.ok) return { ok: false, reason: currentReading.reason };
+  const savedProgress = saveProgress(store, progress);
+  if (!savedProgress.ok) return { ok: false, reason: savedProgress.reason };
+  const savedReading = saveReading(store, reading);
+  if (!savedReading.ok) return { ok: false, reason: savedReading.reason };
+  return { ok: true };
+};
+
 export const setProgressMark = (
   store: StorageArea | null,
   lesson: string,
@@ -192,7 +228,7 @@ export const setProgressMark = (
   const loaded = loadProgress(store);
   if (!loaded.ok && loaded.reason === 'newer') return loaded;
   const next = setMark(loaded.value, lesson, name, on);
-  if (!loaded.ok) return blockedResult(next);
+  if (!loaded.ok) return failedResult(loaded.reason, next);
   return saveProgress(store, next);
 };
 
@@ -201,7 +237,7 @@ export const resetProgress = (store: StorageArea | null): StoreResult<Progress> 
   const loaded = loadProgress(store);
   if (!loaded.ok) return loaded;
   const removed = removeStored(store, PROGRESS_KEY);
-  if (!removed.ok) return blockedResult(loaded.value);
+  if (!removed.ok) return failedResult(removed.reason, loaded.value);
   return okResult(emptyProgress());
 };
 

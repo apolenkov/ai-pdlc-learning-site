@@ -2,7 +2,13 @@
 // and fills the step's dot on the route strip; the last lesson mounts the final card and its path on.
 import { mountFinale } from './finale.ts';
 import { routeLabel, type RouteStep } from './model.ts';
-import { blockedResult, type Progress, setMark, type StoreResult } from './progress.ts';
+import {
+  failedResult,
+  type Progress,
+  setMark,
+  type StoreFailure,
+  type StoreResult,
+} from './progress.ts';
 import {
   loadProgress,
   PROGRESS_EVENT,
@@ -81,20 +87,24 @@ type ProgressAccess = Readonly<{
 }>;
 
 const createProgressAccess = (store: Storage | null, stageId: string): ProgressAccess => {
-  let memory: Progress | null = null;
+  type Memory = Readonly<{ progress: Progress; reason: StoreFailure }>;
+  let memory: Memory | null = null;
   const read = (): StoreResult<Progress> => {
-    if (memory) return blockedResult(memory);
+    if (memory) return failedResult(memory.reason, memory.progress);
     const loaded = loadProgress(store);
-    if (!loaded.ok && loaded.reason === 'blocked') memory = loaded.value;
+    if (!loaded.ok && loaded.reason !== 'newer')
+      memory = { progress: loaded.value, reason: loaded.reason };
     return loaded;
   };
   const write = (name: string, on: boolean): StoreResult<Progress> => {
     if (memory) {
-      memory = setMark(memory, stageId, name, on);
-      return blockedResult(memory);
+      const progress = setMark(memory.progress, stageId, name, on);
+      memory = { ...memory, progress };
+      return failedResult(memory.reason, progress);
     }
     const result = setProgressMark(store, stageId, name, on);
-    if (!result.ok && result.reason === 'blocked') memory = result.value;
+    if (!result.ok && result.reason !== 'newer')
+      memory = { progress: result.value, reason: result.reason };
     return result;
   };
   return { read, write };

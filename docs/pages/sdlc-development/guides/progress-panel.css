@@ -34,7 +34,6 @@
     line-height: 1.4286;
   }
 
-  .progress-panel__summary [hidden],
   .progress-panel__actions[hidden],
   .progress-panel__actions [hidden] {
     display: none;
@@ -54,6 +53,16 @@
     color: var(--course-ink-muted);
     font-size: var(--course-text-small);
     line-height: 1.4286;
+  }
+
+  .head__actions .continue-next [data-continue-caption] + a {
+    margin-inline-start: var(--course-space-3);
+  }
+
+  @media (width < 480px) {
+    .head__actions .continue-next {
+      min-height: 4.2858em;
+    }
   }
 
   .head__actions .continue-next a {

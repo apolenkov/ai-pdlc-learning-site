@@ -17,6 +17,7 @@ const runtimeAssets = [
   'course-motion.css',
   'route-strip.css',
   'course-motion.js',
+  'map-progress.js',
   'examples/credit-calculator.js',
   'favicon.ico',
   'favicon.svg',

@@ -16,7 +16,7 @@ export type Marks = Readonly<Record<string, readonly string[]>>;
 export type Progress = Readonly<{ version: 1; marks: Marks; place?: Place }>;
 export type Times = Readonly<Record<string, number>>;
 export type Reading = Readonly<{ version: 1; seconds: Times }>;
-export type StoreFailure = 'blocked' | 'newer';
+export type StoreFailure = 'blocked' | 'full' | 'newer';
 export type StoreResult<T> =
   Readonly<{ ok: true; value: T }> | Readonly<{ ok: false; reason: StoreFailure; value: T }>;
 
@@ -36,12 +36,14 @@ const isLessonKey = (lesson: string): boolean =>
 
 const isKnownLesson = (lesson: string): boolean => Object.hasOwn(LESSON_CHECKS, lesson);
 export const okResult = <T>(value: T): StoreResult<T> => ({ ok: true, value });
-export const blockedResult = <T>(value: T): StoreResult<T> => ({
+export const failedResult = <T>(reason: StoreFailure, value: T): StoreResult<T> => ({
   ok: false,
-  reason: 'blocked',
+  reason,
   value,
 });
-export const newerResult = <T>(value: T): StoreResult<T> => ({ ok: false, reason: 'newer', value });
+export const blockedResult = <T>(value: T): StoreResult<T> => failedResult('blocked', value);
+export const fullResult = <T>(value: T): StoreResult<T> => failedResult('full', value);
+export const newerResult = <T>(value: T): StoreResult<T> => failedResult('newer', value);
 
 export const emptyProgress = (): Progress => ({ version: 1, marks: {} });
 export const emptyReading = (): Reading => ({ version: 1, seconds: {} });
@@ -228,6 +230,3 @@ export const doneStages = (
   }
   return done;
 };
-
-export const hasMarks = ({ marks }: Progress): boolean =>
-  Object.values(marks).some((names) => names.length > 0);

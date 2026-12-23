@@ -1,8 +1,9 @@
 {
   "Your progress": "Ваш прогресс",
-  "The marks are kept only in this browser.": "Отметки хранятся только в этом браузере.",
   "Save to a file": "Сохранить в файл",
   "Load from a file": "Загрузить из файла",
-  "Clear the marks": "Стереть отметки",
-  "Clear all marks": "Стереть все отметки"
+  "Cancel": "Отмена",
+  "Progress is kept only in this browser.": "Прогресс хранится только в этом браузере.",
+  "Clear progress": "Очистить прогресс",
+  "Clear all progress": "Очистить весь прогресс"
 }

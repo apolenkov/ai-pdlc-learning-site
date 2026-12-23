@@ -11,6 +11,8 @@ import {
   PROGRESS_KEY,
   READING_KEY,
 } from '../../../docs/pages/sdlc-development/route-strip/progress.ts';
+import { fileFailure } from '../../../docs/pages/sdlc-development/route-strip/progress-panel.ts';
+import { storageNotice } from '../../../docs/pages/sdlc-development/route-strip/storage-notice.ts';
 import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
 
 const clearStorage = async (page: Page, origin: string): Promise<void> => {
@@ -130,6 +132,7 @@ await test('double and triple click on a check item word keep the mark unchanged
 
 type ContinueState = Readonly<{
   label: string;
+  caption: string;
   href: string;
   next: string | null;
   nextHref: string | null;
@@ -143,13 +146,31 @@ type PanelState = Readonly<{
   passed: readonly string[];
 }>;
 
+const START_ON_MAP: ContinueState = {
+  label: 'Start learning',
+  caption: '',
+  href: 'p1-zachem.html',
+  next: null,
+  nextHref: null,
+};
+
+const CONTINUE_ON_MAP: ContinueState = {
+  label: 'Continue',
+  caption: 'Step 1 · Requirements in Git, section 2',
+  href: 's1-git.html#step-02',
+  next: 'Next: Step 2 · Review and agree on requirements',
+  nextHref: 's2-review.html',
+};
+
 const readContinue = (page: Page): Promise<ContinueState> =>
   page.evaluate(() => {
     const button = document.querySelector<HTMLAnchorElement>('[data-continue]');
     if (!button) throw new Error('The continue button is missing');
+    const caption = document.querySelector('[data-continue-caption]');
     const next = document.querySelector<HTMLAnchorElement>('[data-continue-next] a');
     return {
       label: button.textContent.replace(/\s+/gu, ' ').trim(),
+      caption: caption ? caption.textContent.replace(/\s+/gu, ' ').trim() : '',
       href: button.getAttribute('href') ?? '',
       next: next ? next.textContent.replace(/\s+/gu, ' ').trim() : null,
       nextHref: next ? (next.getAttribute('href') ?? '') : null,
@@ -172,6 +193,15 @@ const readPanel = (page: Page): Promise<PanelState> =>
       ),
     };
   });
+
+const isHidden = (page: Page, selector: string): Promise<boolean> =>
+  page.evaluate((target) => document.querySelector<HTMLElement>(target)?.hidden === true, selector);
+
+const isFocused = (page: Page, selector: string): Promise<boolean> =>
+  page.evaluate((target) => document.activeElement === document.querySelector(target), selector);
+
+const waitConfirmOpen = (page: Page): Promise<unknown> =>
+  page.waitForFunction(() => document.querySelector<HTMLElement>('#pp-confirm')?.hidden === false);
 
 const readOrNull = async <Value>(read: () => Promise<Value>): Promise<Value | null> => {
   try {
@@ -265,7 +295,7 @@ const walkLesson = async (
   );
   assert.equal(
     await page.$eval('.check__marks', (node) => node.textContent.trim()),
-    'The marks are kept only in this browser.',
+    'Progress is kept only in this browser.',
   );
   await page.evaluate(() => {
     document.getElementById('step-02')?.scrollIntoView();
@@ -280,7 +310,7 @@ const walkLesson = async (
   });
   const continued = await waitForState(
     () => readContinue(page),
-    (state) => state.label.startsWith('Continue: Step 1'),
+    (state) => state.label === 'Continue' && state.caption.startsWith('Step 1'),
   );
   const marked = await waitForState(
     () => readPanel(page),
@@ -292,18 +322,14 @@ const walkLesson = async (
 const checkLandingAndIntent = async (page: Page, origin: string): Promise<void> => {
   await page.goto(`${origin}/en/index.html`, { waitUntil: 'load' });
   assert.deepEqual(await readContinue(page), {
-    label: 'Continue: Step 1 · Requirements in Git, section 2',
+    label: 'Continue',
+    caption: 'Step 1 · Requirements in Git, section 2',
     href: './guides/s1-git.html#step-02',
     next: 'Next: Step 2 · Review and agree on requirements',
     nextHref: './guides/s2-review.html',
   });
   await page.goto(`${origin}/en/guides/intent.html`, { waitUntil: 'load' });
-  assert.deepEqual(await readContinue(page), {
-    label: 'Start learning',
-    href: 'p1-zachem.html',
-    next: null,
-    nextHref: null,
-  });
+  assert.deepEqual(await readContinue(page), START_ON_MAP);
 };
 
 const saveProgressFile = async (page: Page, origin: string): Promise<string> => {
@@ -335,28 +361,40 @@ const clearProgress = async (page: Page): Promise<PanelState> => {
     void dialog.dismiss().catch(() => undefined);
   });
   await page.click('#pp-clear');
-  await page.waitForFunction(
-    () => document.querySelector<HTMLElement>('#pp-confirm')?.hidden === false,
+  await waitConfirmOpen(page);
+  assert.equal(
+    await page.$eval('#pp-message', (node) => node.textContent.trim()),
+    'Clear progress?',
   );
-  assert.equal(await page.$eval('#pp-message', (node) => node.textContent.trim()), 'Clear marks?');
+  assert.equal(await isFocused(page, '#pp-confirm'), true, 'the confirmation button takes focus');
+  await page.click('#pp-cancel');
+  assert.equal(await isHidden(page, '#pp-confirm'), true, 'Cancel closes the confirmation');
+  assert.equal(await isFocused(page, '#pp-clear'), true, 'Cancel returns focus to Clear progress');
+  await page.click('#pp-clear');
+  await waitConfirmOpen(page);
+  await page.keyboard.press('Escape');
+  assert.equal(await isHidden(page, '#pp-confirm'), true, 'Escape closes the confirmation');
+  assert.equal(await isFocused(page, '#pp-clear'), true, 'Escape returns focus to Clear progress');
+  await page.click('#pp-clear');
+  await waitConfirmOpen(page);
   await page.click('#pp-confirm');
   const cleared = await waitForState(
     () => readPanel(page),
     (state) => state.summary === '0 of 10 required steps passed.',
   );
   assert.deepEqual(cleared.passed, []);
-  assert.equal(cleared.message, 'Cleared');
+  assert.equal(cleared.message, 'Progress cleared');
+  assert.equal(
+    await isFocused(page, '#pp-clear'),
+    true,
+    'clearing returns focus to Clear progress',
+  );
   assert.equal(dialogs, 0, 'no browser dialog asks about clearing');
   assert.equal(
     await page.evaluate((key) => localStorage.getItem(key), READING_KEY),
     '{"version":1,"seconds":{"1":120}}',
   );
-  assert.deepEqual(await readContinue(page), {
-    label: 'Start learning',
-    href: 'p1-zachem.html',
-    next: null,
-    nextHref: null,
-  });
+  assert.deepEqual(await readContinue(page), START_ON_MAP);
   return cleared;
 };
 
@@ -367,26 +405,18 @@ const importFiles = async (page: Page, t: TestContext, saved: string): Promise<v
     () => readPanel(page),
     (state) => state.summary === '1 of 10 required steps passed.' && state.passed.includes('1'),
   );
-  assert.equal(loaded.message, 'Added 5 marks');
-  assert.deepEqual(await readContinue(page), {
-    label: 'Continue: Step 1 · Requirements in Git, section 2',
-    href: 's1-git.html#step-02',
-    next: 'Next: Step 2 · Review and agree on requirements',
-    nextHref: 's2-review.html',
-  });
+  assert.equal(loaded.message, 'Added 5 progress items');
+  assert.deepEqual(await readContinue(page), CONTINUE_ON_MAP);
   const badPath = await tempFile(t, 'bad.json', '{');
   await uploadProgress(page, badPath);
   const bad = await waitForState(
     () => readPanel(page),
-    (state) => state.message.includes('is not JSON'),
+    (state) => state.message.includes('not a course progress file'),
   );
-  assert.equal(bad.message, 'Not JSON');
+  assert.equal(bad.message, fileFailure('not-json'));
   assert.equal(bad.summary, '1 of 10 required steps passed.');
   assert.deepEqual(bad.passed, ['1']);
-  assert.equal(
-    (await readContinue(page)).label,
-    'Continue: Step 1 · Requirements in Git, section 2',
-  );
+  assert.equal((await readContinue(page)).caption, 'Step 1 · Requirements in Git, section 2');
 };
 
 const checkSecondTab = async (page: Page, origin: string): Promise<void> => {
@@ -424,9 +454,9 @@ const checkBlockedStorage = async (page: Page, origin: string): Promise<void> =>
   await blocked.goto(`${origin}/en/guides/index.html`, { waitUntil: 'load' });
   const blockedPanel = await waitForState(
     () => readPanel(blocked),
-    (state) => state.message.includes('Saving is unavailable'),
+    (state) => state.message.includes('does not allow saving'),
   );
-  assert.match(blockedPanel.message, /^Saving is unavailable in this browser/u);
+  assert.equal(blockedPanel.message, storageNotice('blocked'));
   assert.equal(blockedPanel.actionsShown, true);
   await blocked.close();
 };
@@ -435,24 +465,14 @@ await test('the reader path continues from the map, saves, clears, loads and fol
   const { origin, page } = await openBuiltSitePage(t, 'reader-path-');
   await page.setViewport({ width: 1440, height: 900 });
   const cleanPanel = await openCleanMap(page, origin);
-  assert.deepEqual(await readContinue(page), {
-    label: 'Start learning',
-    href: 'p1-zachem.html',
-    next: null,
-    nextHref: null,
-  });
+  assert.deepEqual(await readContinue(page), START_ON_MAP);
   assert.equal(cleanPanel.summary, '0 of 10 required steps passed.');
-  assert.match(cleanPanel.video, /^Video: 0 min watched, \d+ min left\.$/u);
+  assert.match(cleanPanel.video, /^Video: 0 min in passed lessons, \d+ min left\.$/u);
   assert.deepEqual(cleanPanel.passed, []);
   const { continued, marked } = await walkLesson(page, origin);
-  assert.deepEqual(continued, {
-    label: 'Continue: Step 1 · Requirements in Git, section 2',
-    href: 's1-git.html#step-02',
-    next: 'Next: Step 2 · Review and agree on requirements',
-    nextHref: 's2-review.html',
-  });
+  assert.deepEqual(continued, CONTINUE_ON_MAP);
   assert.equal(marked.summary, '1 of 10 required steps passed.');
-  assert.match(marked.video, /^Video: \d+ min watched, \d+ min left\.$/u);
+  assert.match(marked.video, /^Video: \d+ min in passed lessons, \d+ min left\.$/u);
   await checkLandingAndIntent(page, origin);
   const saved = await saveProgressFile(page, origin);
   await clearProgress(page);

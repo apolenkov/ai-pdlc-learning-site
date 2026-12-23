@@ -379,8 +379,10 @@ export const SCRIPT_CODE: ReadonlySet<string> = new Set([
   // A default for an item without text: an element always has text content.
   'Item {0}',
   'NFC',
+  'NS_ERROR_DOM_QUOTA_REACHED',
   'PageDown',
   'PageUp',
+  'QuotaExceededError',
   'RUB',
   'Tab',
   'Unknown route group: {0}',
