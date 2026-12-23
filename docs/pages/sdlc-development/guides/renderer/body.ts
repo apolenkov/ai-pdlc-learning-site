@@ -8,6 +8,7 @@ import { renderPreparation } from './preparation.ts';
 import { submissionNotes } from './glossaries.ts';
 import { levelChoices } from './levels.ts';
 import { guideHandoff } from './handoff.ts';
+import { checkList, workedAnswer } from './self-check.ts';
 import { steps, renderStepToc } from './steps.ts';
 
 const learningGoal = (stage: LearnerGuide): string =>
@@ -54,7 +55,7 @@ export const renderGuideBody = (
     ${renderStepToc(stage.steps, id)}
     <div class="lesson-main">
     <section class="card card--wide" id="work-steps"><h2>Steps</h2>${steps(stage.steps, id, archiveNote)}</section>
-    <section class="card"><h2 id="lesson-check">Final self-check</h2><p class="lesson-outcome">${escapeHtml(stage.output)}</p><ul class="check">${stage.check.map((item) => `<li data-check="${item.id}">${item.text}</li>`).join('')}</ul>${stage.checkAnswer ? `<details class="beginner-extra beginner-extra--secondary check-answer"><summary>Worked answer</summary><div class="beginner-extra__body">${stage.checkAnswer}</div></details>` : ''}${stage.application ? `<p class="course-application"><strong>Where to apply:</strong> ${stage.application}</p>` : ''}<p class="submission-note">${submissionNote}</p>${id === '3-star' ? '' : implementationHandoff}</section>
+    <section class="card"><h2 id="lesson-check">Final self-check</h2><p class="lesson-outcome">${escapeHtml(stage.output)}</p>${checkList(stage)}${stage.checkAnswer ? workedAnswer(stage.checkAnswer) : ''}${stage.application ? `<p class="course-application"><strong>Where to apply:</strong> ${stage.application}</p>` : ''}<p class="submission-note">${submissionNote}</p>${id === '3-star' ? '' : implementationHandoff}</section>
     ${id === '3-star' ? implementationHandoff : ''}
     ${referenceCard(stage, id, resources)}
     </div>`;

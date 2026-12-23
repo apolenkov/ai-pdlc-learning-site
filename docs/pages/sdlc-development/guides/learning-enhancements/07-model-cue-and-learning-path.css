@@ -61,6 +61,16 @@
     padding: 16px 24px;
   }
 
+  /* The answer of a self-check row belongs to the row: no second frame and no row cursor. */
+  .check .beginner-extra {
+    cursor: auto;
+  }
+  .check .beginner-extra[open] {
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+
   /* Level choice card: links sit under the option text. */
   .level-choice__links {
     display: flex;

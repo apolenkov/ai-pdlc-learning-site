@@ -5,6 +5,7 @@ import type { LearnerGuide } from '../../../../../scripts/learner-guide-types.ts
 import { steps as entrySteps } from './stage-2-entry.ts';
 import { steps as draftSteps } from './stage-2-draft.ts';
 import { steps as reviewSteps } from './stage-2-review.ts';
+import { check } from './stage-2-check.ts';
 
 export const stage: LearnerGuide = {
   corporate:
@@ -23,40 +24,7 @@ export const stage: LearnerGuide = {
   ],
   steps: [...entrySteps, ...draftSteps, ...reviewSteps],
   output: `A cumulative specification.md with eight scenarios in the kept stage-2-reset branch. The request from the course step 2 branch into your course step 1 branch was merged after the latest version was approved. Source Control shows no changes. This accepted course step 2 result is the input to step ${courseStepLabel('3')}.`,
-  check: [
-    {
-      id: 'continues-step-one',
-      text: 'Course step 2 continues the published course step 1 branch in the same working copy; a separate late start is clearly marked.',
-    },
-    {
-      id: 'draft-five-questions',
-      text: 'The draft is checked against five questions: extras, gaps, numbers, contradictions and whether the accepted course step 1 requirements are preserved. Any errors found are fixed.',
-    },
-    {
-      id: 'scenarios-preserved',
-      text: 'The five course step 1 scenarios are kept; the reset added three scenarios without recalculation.',
-    },
-    {
-      id: 'mr-targets-previous-branch',
-      text: 'The Merge Request targets your previous personal course step 1 branch, not main.',
-    },
-    {
-      id: 'approval-renewed',
-      text: 'After the edits, the product owner renewed the approval, and the analyst and the tech lead resolved their threads.',
-    },
-    {
-      id: 'merged-after-approval',
-      text: 'The request was merged into the personal course step 1 branch after approval. The course step 2 branch is kept, and Source Control shows no changes.',
-    },
-    {
-      id: 'comments-moved-to-file',
-      text: 'What was agreed in the comments is moved into the file; Jira is linked to the change with a single link.',
-    },
-    {
-      id: 'architect-condition',
-      text: 'The architect involvement condition is checked; if the architect is involved, design.md and approval of the latest version sit alongside.',
-    },
-  ],
+  check,
   learning: [
     'Find errors and omissions in the draft.',
     'Fix the requirements while keeping the accepted scenarios.',

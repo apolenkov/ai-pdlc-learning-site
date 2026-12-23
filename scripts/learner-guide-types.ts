@@ -44,7 +44,15 @@ export type LearnerMockup = {
   reply?: string;
   footnote?: string;
 };
-export type LearnerCheck = Readonly<{ id: string; text: string }>;
+/** Shown closed under a self-check item. Texts are trusted inline HTML authored with the course. */
+export type LearnerCheckAnswer = Readonly<{
+  expected: string;
+  reason: string;
+  otherwise: string;
+  /** Anchor of the step of the same lesson to go back to when the result differs. */
+  section: string;
+}>;
+export type LearnerCheck = Readonly<{ id: string; text: string; answer?: LearnerCheckAnswer }>;
 export type LearnerStep = {
   /** Stable published destination when a guide's teaching order changes. */
   anchor?: string;

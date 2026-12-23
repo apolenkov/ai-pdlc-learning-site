@@ -33,7 +33,6 @@
   "Comments when involved.": "מעיר כשמשתתף.",
   "The personal branch is published.": "הענף האישי פורסם.",
   "The personal branch is published; do not use force push.": "הענף האישי פורסם; אל תעשו דחיפה כפויה.",
-  "You can maintain OpenSpec sets on an ongoing basis without a model: the request, requirements and plan stay linked. Hand the reviewed set to a developer with the implementation tasks open. Step 5 “Product context” covers working with the context of multiple product repositories.": "אפשר לנהל מערכי OpenSpec באופן שוטף גם בלי מודל: הבקשה, הדרישות והתוכנית נשארות מקושרות. העבירו את המערך שנבדק למפתח עם משימות המימוש פתוחות. שלב 5 \"הקשר המוצר\" עוסק בעבודה עם ההקשר של כמה מאגרי מוצר.",
   "On the main path, the selected edits also include deleting specification.md. Skills from": "במסלול הראשי, התיקונים שנבחרו כוללים גם את מחיקת specification.md. המיומנויות מ-",
   "The organizer provides the skills for the model. The command": "המארגן מספק את המיומנויות למודל. הפקודה",
   "Back: Step 2 · Review and agree on requirements": "אחורה: שלב 2 · סקירה והסכמה על הדרישות",

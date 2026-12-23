@@ -1,7 +1,6 @@
 {
   "In VS Code: find the commit in Source Control Graph": "ב-VS Code, מצאו ב-Source Control Graph את הקומיט",
   ". Choose Checkout (Detached), then Git: Create Branch... and enter": ". בחרו Checkout (Detached), אחר כך Git: Create Branch... והזינו את השם",
-  "The work is done in your fork and your personal branch for course step 1; the shared main is unchanged.": "העבודה נעשתה בפורק שלכם ובענף האישי שלכם לשלב 1 של הקורס; ה-main המשותף לא השתנה.",
   "Work in the approved corporate Git system and only with corporate tools: Jira, GitLab, VS Code.": "עבדו במערכת ה-Git הארגונית המאושרת ורק בכלים הארגוניים: Jira, GitLab, VS Code.",
   "Working copy: a clone of your fork; the work happens in a personal branch": "עותק עבודה: שכפול של הפורק שלכם; העבודה מתבצעת בענף אישי.",
   "Go through the five sections of the training": "עברו על חמשת הסעיפים של קובץ התרגול",
@@ -21,7 +20,6 @@
   "Link the rule to a specific scenario.": "לקשר את הכלל לתרחיש ספציפי.",
   "Copy via VS Code": "העתיקו דרך VS Code",
   "Copy: Reference example · full specification.md": "העתקה: דוגמה לימודית · specification.md במלואו",
-  "A substantive Intent is drafted from the source; the personal task is open and linked to your version of the requirements.": "כוונה מנומקת נוסחה לפי המקור; המשימה האישית פתוחה וקשורה לגרסת הדרישות שלכם.",
   "One version containing both documents has been created.": "נוצרה גרסה אחת הכוללת את שני המסמכים.",
   "Maps the accepted edits to the five scenarios and points out contradictions on specific lines.": "ממפה את התיקונים שהתקבלו לחמשת התרחישים ומצביע על סתירות בשורות מסוימות.",
   "Keep the four original scenarios: after the edit, the document should have five scenarios in total. Read both sections, then move on to reviewing the diff between versions.": "שמרו את ארבעת התרחישים המקוריים: אחרי התיקון צריכים להיות במסמך חמישה תרחישים בסך הכול. קראו את שני הסעיפים ואז עברו לבדיקת ההבדלים בין הגרסאות.",

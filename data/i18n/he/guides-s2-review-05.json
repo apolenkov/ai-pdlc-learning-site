@@ -1,5 +1,4 @@
 {
-  "After the edits, the product owner renewed the approval, and the analyst and the tech lead resolved their threads.": "אחרי התיקונים בעל המוצר חידש את האישור, והאנליסט והמוביל הטכני סגרו את השרשורים שלהם.",
   "After the edits, request a re-review in the MR panel, then reply to and resolve the threads. The product owner approves again, and the analyst and the tech lead comment on the current version. The architect joins if a trigger applies or there is a dispute. The model does not give approval.": "אחרי התיקונים בקשו סקירה חוזרת בחלונית ה-MR, ענו על השרשורים וסגרו אותם; בעל המוצר מאשר מחדש, והאנליסט והמוביל הטכני מוסיפים הערות לגרסה העדכנית. הארכיטקט מצטרף לפי טריגרים או במחלוקת. המודל לא נותן אישור.",
   "After edits, get approval and comments again": "אחרי תיקונים – אישור והערות מחדש",
   "After editing, the VS Code diff shows the reset rule and the start of the scenarios block. Reread all eight scenarios in the file itself, since they don't all fit in the screenshot.": "לאחר העריכה, ההשוואה ב-VS Code מציגה את כלל האיפוס ואת תחילת בלוק התרחישים. קראו שוב את כל שמונה התרחישים בקובץ עצמו, כי הם לא נכנסים כולם לצילום.",

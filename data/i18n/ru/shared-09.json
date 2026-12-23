@@ -31,5 +31,8 @@
   "Added # progress item|Added # progress items": "Добавлен # пункт прогресса|Добавлено # пункта прогресса|Добавлено # пунктов прогресса",
   "Progress is kept only in this browser.": "Прогресс хранится только в этом браузере.",
   "Clear progress?": "Очистить прогресс?",
-  "Progress cleared": "Прогресс очищен"
+  "Progress cleared": "Прогресс очищен",
+  "Expected:": "Ожидается:",
+  "Reason:": "Почему:",
+  "If it differs:": "Если вышло иначе:"
 }

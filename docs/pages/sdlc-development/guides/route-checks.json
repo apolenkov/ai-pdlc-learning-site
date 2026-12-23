@@ -10,20 +10,18 @@
     "personal-branch",
     "sections-and-scenarios",
     "resolved-question-removed",
-    "version-published"
+    "version-published",
+    "task-links-branch"
   ],
   "2": [
-    "continues-step-one",
     "draft-five-questions",
     "scenarios-preserved",
-    "mr-targets-previous-branch",
-    "approval-renewed",
-    "merged-after-approval",
     "comments-moved-to-file",
-    "architect-condition"
+    "architect-condition",
+    "approval-renewed",
+    "merged-after-approval"
   ],
   "3": [
-    "continues-step-two",
     "openspec-initialized",
     "change-counts-traceable",
     "spec-removed-after-table",
