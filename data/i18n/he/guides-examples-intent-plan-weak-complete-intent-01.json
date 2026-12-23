@@ -23,7 +23,7 @@
   "There are no risks.": "אין סיכונים.",
   "Download .md (weak-complete-intent.md)": "להוריד את הקובץ .md (weak-complete-intent.md)",
   "Download weak-complete-intent.md": "להוריד weak-complete-intent.md",
-  "A complete but weak Intent example for step 4, “Review and approval.”": "דוגמה לכוונה מלאה אך חלשה לשלב 4, \"בדיקה ואישור\".",
+  "A complete but weak Intent example for step 4, “Review and approval.”": "דוגמה לכוונה מלאה אך חלשה לשלב 4, \"סקירה ואישור\".",
   "Measurement method: check the feedback": "שיטת מדידה: נבדוק לפי משוב",
   "Review date: later": "מועד הבדיקה: בהמשך",
   "The structure is complete and the linter accepts it (the check command is in": "המבנה שלם והבדיקה האוטומטית מקבלת אותו (פקודת הבדיקה נמצאת ב-",

@@ -56,7 +56,7 @@
   "Formula, 0% rate, calculation limits": "נוסחה, ריבית 0%, מגבלות חישוב",
   "Goal and boundaries": "מטרה וגבולות",
   "Goal and boundaries set the scope; requirements and scenarios define behavior and verification; design notes set constraints; open questions capture unknowns; done criteria define the document's completeness.": "מטרה וגבולות מגדירים את ההיקף, דרישות ותרחישים – התנהגות ובדיקה, הערות תכנון – אילוצים, שאלות פתוחות – מה לא ידוע, תנאי הגמר – שלמות המסמך.",
-  "Read the current diff in Source Control, not just the model's reply; clarify unknown decisions first.": "קראו את ההבדל העדכני ב-Source Control, ולא רק את תשובת המודל; החלטות לא ידועות הבהרו קודם.",
+  "Read the current diff in Source Control, not just the model's reply; clarify unknown decisions first.": "קראו את ההבדל העדכני ב-Source Control, ולא רק את תשובת המודל; הבהירו תחילה החלטות לא ידועות.",
   "Read a scenario as “Given / When / Then”: initial data / action / expected result. In the training file, this is a scenario table with inputs and expected results.": "קראו תרחיש כ\"נתון / כאשר / אז\": נתוני פתיחה / פעולה / תוצאה צפויה. בקובץ התרגול זו טבלת תרחישים עם קלט ותוצאה צפויה.",
   "What still needs deciding": "מה עוד צריך להחליט",
   "What still needs deciding; remove resolved items": "מה עוד צריך להחליט; פתורים מסירים",

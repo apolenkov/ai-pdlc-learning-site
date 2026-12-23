@@ -71,7 +71,7 @@
   "Product owner (decision owner)": "בעל המוצר (האחראי להחלטה)",
   "The product owner approves the idea and the requirements change; the analyst drives the change; the tech lead checks feasibility, accepts the code and merges as Maintainer; the architect joins when triggers apply or in a dispute, writes design.md (ADR) and may be shared across several products; the developer receives the handoff; the model does not give approvals.": "בעל המוצר מאשר את הרעיון ואת שינוי הדרישות; האנליסט מוביל את השינוי; המוביל הטכני בודק היתכנות, מקבל את הקוד וממזג כ-Maintainer; הארכיטקט מצטרף כשמתקיים טריגר או במקרה של מחלוקת, כותב את design.md (ADR) ויכול לשרת כמה מוצרים; המפתח מקבל את המסירה; המודל אינו נותן אישורים.",
   "Product owner, analyst, tech lead, architect, developer and model. Each role has its own input, output, place of work and approval.": "בעל המוצר, אנליסט, המוביל הטכני, ארכיטקט, מפתח ומודל. לכל תפקיד יש קלט, פלט, מקום עבודה ואישור משלו.",
-  "Here is where the training layout moves: step 3 “Change with OpenSpec” → step 5 “Product context”": "כאן עובר המערך של התרגול: שלב 3 \"שינוי עם OpenSpec\" ← שלב 5 \"הקשר המוצר\"",
+  "Here is where the training layout moves: step 3 “Change with OpenSpec” → step 5 “Product context”": "כאן עובר המערך של התרגול: שלב 3 \"שינוי ב־OpenSpec\" ← שלב 5 \"הקשר המוצר\"",
   "Next: Step 5 · Product context": "הבא: שלב 5 · הקשר המוצר",
   "All MRs go to this repository.": "כל הבקשות הולכות למאגר הזה.",
   "You can see four MRs across three stages and can name the repository and target branch of each one.": "אתם רואים ארבע בקשות בשלושה שלבים ויכולים לנקוב בשם המאגר ובענף היעד של כל אחד.",

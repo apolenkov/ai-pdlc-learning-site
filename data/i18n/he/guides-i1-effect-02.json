@@ -1,7 +1,7 @@
 {
   "The three sections of course step 1, “Problem and outcome”: a problem without a ready-made solution, the outcome as something a person can do, and success signals with a number.": "שלושת הסעיפים בשלב 1 של הקורס, \"בעיה ותוצאה\": בעיה בלי פתרון מוכן, התוצאה כמשהו שהאדם יוכל לעשות, וסימני הצלחה עם מספר.",
   "The product owner writes and approves intent.md; the analyst helps with questions, boundaries, and verifiability.": "בעל המוצר כותב ומאשר את קובץ intent.md; האנליסט מסייע בשאלות, גבולות ובדיקות.",
-  "The product owner knows the impact and the boundaries, so they write and approve intent.md. In the analysis course, the same role approves the specification, but that is a different decision at a different stage.": "בעל המוצר מכיר את ההשפעה ואת הגבולות, ולכן הוא כותב ומאשר את intent.md. בקורס הניתוח אותו תפקיד מאשר את המפרט, אך זו החלטה אחרת",
+  "The product owner knows the impact and the boundaries, so they write and approve intent.md. In the analysis course, the same role approves the specification, but that is a different decision at a different stage.": "בעל המוצר מכיר את ההשפעה ואת הגבולות, ולכן הוא כותב ומאשר את intent.md. בקורס הניתוח אותו תפקיד מאשר את המפרט, אך זו החלטה אחרת בשלב אחר.",
   "The impact is stated as a number: metric, “before” value, target, check date, measurement method, responsible person.": "ההשפעה מזוהה במספר: מדד, ערך \"לפני\", מטרה, מועד בדיקה, דרך מדידה, אחראי.",
   "without a ready-made solution": "ללא פתרון מוכן",
   "the date when we review the result.": "התאריך שבו נבדוק את התוצאה.",
@@ -16,7 +16,7 @@
   "the practice calculator": "מחשבון לימוד",
   "the number today.": "המספר היום.",
   "the number that shows the impact.": "המספר שמראה את ההשפעה.",
-  "what a person will be able to do": "מה האדם יוכל",
+  "what a person will be able to do": "מה האדם יוכל לעשות",
   "course step 3, “Change Plan”": "בשלב 3 של הקורס ״תוכנית השינויים״",
   "Start with step 1": "להתחיל בשלב 1"
 }
