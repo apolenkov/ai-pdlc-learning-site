@@ -224,7 +224,8 @@
     list-style: none;
   }
 
-  .course-map__list > .course-map__step {
+  .course-map__list > .course-map__step,
+  .course-map__list > .course-map__branches {
     max-width: none;
   }
 

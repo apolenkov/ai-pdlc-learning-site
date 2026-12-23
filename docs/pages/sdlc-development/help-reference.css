@@ -536,6 +536,7 @@
 
   .reference-team-grid .reading-picks {
     gap: var(--course-space-4);
+    margin-block-start: var(--course-space-3);
   }
 
   .reading-steps {
