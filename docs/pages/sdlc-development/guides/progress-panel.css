@@ -46,8 +46,13 @@
     gap: var(--course-space-2) var(--course-space-3);
   }
 
+  .head__actions .continue {
+    display: grid;
+    gap: var(--course-space-2);
+    justify-items: start;
+  }
+
   .head__actions .continue-next {
-    flex-basis: 100%;
     min-height: 1.4286em;
     margin: 0;
     color: var(--course-ink-muted);
@@ -57,12 +62,6 @@
 
   .head__actions .continue-next [data-continue-caption] + a {
     margin-inline-start: var(--course-space-3);
-  }
-
-  @media (width < 480px) {
-    .head__actions .continue-next {
-      min-height: 4.2858em;
-    }
   }
 
   .head__actions .continue-next a {
