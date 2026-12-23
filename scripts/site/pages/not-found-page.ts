@@ -27,6 +27,12 @@ const STYLES = [
   OWN_STYLES,
 ] as const;
 
+/** The navigation stylesheet is marked: it makes this a course page with the course font and controls. */
+const styleLink = (name: (typeof STYLES)[number]): string => {
+  const marker = name === 'site-nav.css' ? ' data-site-nav-styles' : '';
+  return `  <link rel="stylesheet"${marker} href="${PUBLIC_BASE_PATH}${name}">`;
+};
+
 type Translate = (phrase: string) => string;
 
 const translator = (root: string, locale: SiteLocale): Translate => {
@@ -47,7 +53,7 @@ const languageBlock = (root: string, { code, dir }: (typeof SUPPORTED_LOCALES)[n
       <p class="reference-kicker">${text('Error 404')}</p>
       <h1>${text('Page not found')}</h1>
       <p>${text('The address has a mistake, or the page has moved.')}</p>
-      <div class="not-found__actions"><a class="btn btn--primary" data-continue href="${home}guides/index.html" hidden>${text('Continue')}</a><a class="btn btn--secondary" data-map href="${home}#sdlc">${text('Course map')}</a></div>
+      <div class="not-found__actions"><a class="btn btn--primary" data-continue href="${home}guides/index.html" hidden>${text('Continue')}</a><a class="btn btn--secondary" data-map href="${home}guides/index.html#course-map">${text('Course map')}</a></div>
     </section>`;
 };
 
@@ -60,7 +66,8 @@ export const renderNotFoundPage = (root: string): string => `<!doctype html>
   <meta name="theme-color" content="#f4f1e8">
   <title>Page not found · AI PDLC Learning</title>
   <link rel="icon" href="${PUBLIC_BASE_PATH}favicon.svg" type="image/svg+xml">
-${STYLES.map((name) => `  <link rel="stylesheet" href="${PUBLIC_BASE_PATH}${name}">`).join('\n')}
+  <link rel="preload" href="${PUBLIC_BASE_PATH}fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+${STYLES.map(styleLink).join('\n')}
   <script src="${PUBLIC_BASE_PATH}not-found.js"></script>
 </head>
 <body class="reference-page">

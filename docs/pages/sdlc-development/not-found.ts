@@ -4,10 +4,14 @@ import { loadProgress, safeStorage, type StorageArea } from './route-strip/progr
 
 export type NotFoundLanguage = 'en' | 'ru' | 'he';
 
-/** The language folder right after the site root; an address without one belongs to the English root. */
+/**
+ * The language folder right after the site root. An address under the root without one is an old
+ * bookmark, and those were Russian before the site had languages; anything else is the English root.
+ */
 export const languageOf = (pathname: string, base: string): NotFoundLanguage => {
   const [folder] = pathname.startsWith(base) ? pathname.slice(base.length).split('/') : [];
-  return folder === 'ru' || folder === 'he' ? folder : 'en';
+  if (folder === 'en' || folder === 'ru' || folder === 'he') return folder;
+  return folder ? 'ru' : 'en';
 };
 
 /** The last open place of the course in this language; nothing for a first visit. */

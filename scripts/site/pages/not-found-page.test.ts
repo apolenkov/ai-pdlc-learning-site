@@ -37,7 +37,7 @@ await test('one page speaks three languages and takes everything from the site r
   const links = [...page.matchAll(/\b(?:href|src)="([^"]+)"/gu)].map(([, link = '']) => link);
   for (const link of links) assert.ok(link.startsWith(PUBLIC_BASE_PATH), link);
   for (const locale of ['en', 'ru', 'he'])
-    assert.ok(links.includes(`${PUBLIC_BASE_PATH}${locale}/#sdlc`), locale);
+    assert.ok(links.includes(`${PUBLIC_BASE_PATH}${locale}/guides/index.html#course-map`), locale);
   assert.match(page, /<title>Page not found · AI PDLC Learning<\/title>/u);
   const entries = await notFoundEntries(ROOT);
   assert.deepEqual(
@@ -46,12 +46,14 @@ await test('one page speaks three languages and takes everything from the site r
   );
 });
 
-await test('the language comes from the folder of the address, English without one', () => {
+await test('the language comes from the folder of the address, Russian for an old one without it', () => {
   for (const [path, language] of [
     ['/site/ru/guides/old.html', 'ru'],
     ['/site/he', 'he'],
     ['/site/en/no/such/page', 'en'],
-    ['/site/guides/old.html', 'en'],
+    ['/site/guides/old.html', 'ru'],
+    ['/site/roles.htm', 'ru'],
+    ['/site/', 'en'],
     ['/elsewhere/ru/page.html', 'en'],
   ] as const)
     assert.equal(languageOf(path, base), language, path);
