@@ -64,5 +64,5 @@
 
 #### Scenario: Follow an old link to a removed section
 
-- **WHEN** читатель открывает карту курса по прежней ссылке `#why-markdown-git` или `#star-route`
+- **WHEN** читатель открывает карту курса по прежней ссылке `#why-markdown-git` или `#star-route-title`
 - **THEN** страница открывается у шага, куда перенесён этот смысл: у подготовки 1 или у шага 5

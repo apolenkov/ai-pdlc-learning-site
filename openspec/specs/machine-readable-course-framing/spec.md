@@ -7,7 +7,7 @@
 
 ### Requirement: Lead with machine-readable requirements
 
-Раздел `#why-markdown-git` SHALL начинаться с одной-двух фраз о требованиях Markdown/OpenSpec как машиночитаемом исходнике для сверки реализации и тестов ИИ-агентами и автоматикой. «Работа ИИ-агентов» SHALL быть первым критерием сравнения.
+Раздел `#why-markdown-git` подготовки 1 SHALL начинаться с одной-двух фраз о требованиях Markdown/OpenSpec как машиночитаемом исходнике для сверки реализации и тестов ИИ-агентами и автоматикой. «Работа ИИ-агентов» SHALL быть первым критерием сравнения.
 
 #### Scenario: Read the reason for the format choice
 
