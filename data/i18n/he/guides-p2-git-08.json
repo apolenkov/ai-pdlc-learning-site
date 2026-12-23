@@ -64,7 +64,7 @@
   "Review the document: Changes in !1 → Comment → Note in !1 → Publish → The author sees the note.": "לבדוק את המסמך: Changes ב- !1 ← הערות ← הערה ב- !1 ← פרסם ← ההערה ניכרת לכותב.",
   "Try another boundary option while keeping the main version.": "לבדוק אפשרות אחרת, תוך שמירה על הגרסה המקורית.",
   "Check which files are in Git": "לבדוק אילו קבצים נמצאים ב-Git",
-  "Peer review helps find unclear spots in the document. A participant reads the changes and leaves a comment on a line. The product owner's approval does not merge the branches by itself.": "בדיקה על ידי עמיתים (Peer review) עוזרת למצוא אי בהירויות במסמך. המשתתף קורא את השינויים ומשאיר הערה על השורה. אישור של בעל המוצר עדיין לא משלב את הענפים.",
+  "Peer review helps find unclear spots in the document. A participant reads the changes and leaves a comment on a line. The product owner's approval does not merge the branches by itself.": "בדיקה על ידי עמיתים עוזרת למצוא אי בהירויות במסמך. המשתתף קורא את השינויים ומשאיר הערה על השורה. אישור של בעל המוצר עדיין לא משלב את הענפים.",
   "Check the list of tracked files. In the terminal:": "בדוק את רשימת הקבצים המנוטרים. בטרמינל:",
   "The tech lead and another analyst review it: they read the Merge Request and leave a comment on a line. The product owner approves it.": "הטקסט נבדק בידי מוביל טכני ואנליסט נוסף: הם קוראים את ה-Merge Request ומשאירים הערה לשורה. בעל המוצר מאשר.",
   "Complete the seven steps on your computer and save intent.md with its history. Return to the shared part once you have the address and access.": "בצעו את השבעה שלבים במחשב ושמרו את קובץ ה-intent.md עם ההיסטוריה. חזרו לחלק המשותף לאחר קבלת הכתובת והגישה.",

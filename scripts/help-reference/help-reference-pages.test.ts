@@ -1,15 +1,17 @@
 import '../i18n/edition/russian.ts';
 
+import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import test from 'node:test';
-import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
+
 import puppeteer from 'puppeteer-core';
-import { buildLearningSite } from '../site/build/build-learning-pages.ts';
-import { findChrome } from '../lib/find-chrome.ts';
+
 import { openBuiltSitePage } from '../lib/browser-test-support.ts';
+import { findChrome } from '../lib/find-chrome.ts';
+import { buildLearningSite } from '../site/build/build-learning-pages.ts';
 import { readPageSource } from '../site/build/page-parts.ts';
 
 const ROOT = resolve('.');
@@ -275,7 +277,7 @@ await test('reference pages use sheet surfaces without frames and read in one co
   ]);
   assert.match(roles, /Роли и зоны ответственности/u);
   assert.match(glossary, /Термины и определения/u);
-  const index = glossary.match(/<nav class="reference-group-index"[^>]*>(.*?)<\/nav>/u)?.[1] ?? '';
+  const index = /<nav class="reference-group-index"[^>]*>(.*?)<\/nav>/u.exec(glossary)?.[1] ?? '';
   assert.equal(index.match(/<small>\d+ термин(?:а|ов)?<\/small><\/a>/gu)?.length, 5);
   assert.doesNotMatch(index, /reference-bar|--share|reference-group-index a::before/u);
   const { origin, page } = await openBuiltSitePage(t, 'help-reference-look-');

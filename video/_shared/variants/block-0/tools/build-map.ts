@@ -24,7 +24,7 @@ const loadRoute = (): Step[] =>
       'utf8',
     ),
   );
-const flat = (s: string) => String(s).replaceAll(' ', ' ');
+const flat = (s: string) => s.replaceAll(' ', ' ');
 const J = (value: unknown) =>
   JSON.stringify(value).replace(
     /[<>&\u2028\u2029]/g,

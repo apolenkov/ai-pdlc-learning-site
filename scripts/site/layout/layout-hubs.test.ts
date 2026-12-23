@@ -1,6 +1,5 @@
 import '../../i18n/edition/russian.ts';
 
-import { readAnalyticsDeck } from './analytics-deck-source.ts';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -13,6 +12,7 @@ import {
 import { STEPS_INTENT } from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
 import { openBuiltSitePage } from '../../lib/browser-test-support.ts';
 import { readPageSource } from '../build/page-parts.ts';
+import { readAnalyticsDeck } from './analytics-deck-source.ts';
 
 // Layout review of the hub pages of the course: each defect was measured at 1440×900 before the
 // fix; these checks keep the fixed state. Numbers are the defect ids of the review.
@@ -114,9 +114,9 @@ await test('SDD deck: subtitle, links, matrix columns, level cards and callouts 
 
 await test('harness page: the benchmark section keeps its plain list and the comparison keeps two entries', async () => {
   const page = await read('harness-levels.html');
-  const compare = page.match(/<ul class="harness-compare">([^]*?)<\/ul>/u)?.[1] ?? '';
+  const compare = /<ul class="harness-compare">([^]*?)<\/ul>/u.exec(page)?.[1] ?? '';
   assert.equal(compare.match(/<li><p>[^]*?<\/p><\/li>/gu)?.length, 2);
-  const benchmark = page.match(/<section id="benchmark"[^]*?<\/section>/u)?.[0] ?? '';
+  const benchmark = /<section id="benchmark"[^]*?<\/section>/u.exec(page)?.[0] ?? '';
   assert.equal(benchmark.match(/<li>/gu)?.length, 3);
 });
 

@@ -7,7 +7,7 @@ const titles = new WeakMap<HTMLAnchorElement, string>();
 const applyPassed = (doc: Document): void => {
   const passed = doneStages(loadProgress(safeStorage()).value);
   doc.querySelectorAll<HTMLElement>('#course-map [data-route-id]').forEach((row) => {
-    const id = row.dataset['routeId'];
+    const id = row.dataset.routeId;
     const isPassed = id !== undefined && passed.has(id);
     row.toggleAttribute('data-passed', isPassed);
     const link = row.querySelector<HTMLAnchorElement>('a[href]');
@@ -23,5 +23,7 @@ const applyPassed = (doc: Document): void => {
 export const mountMapMarks = (doc: Document): void => {
   if (doc.querySelector('#course-map [data-route-id]') === null) return;
   applyPassed(doc);
-  subscribeProgress(() => applyPassed(doc));
+  subscribeProgress(() => {
+    applyPassed(doc);
+  });
 };

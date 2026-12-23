@@ -1,4 +1,5 @@
 L.head("Три яруса · <span>метод идёт вниз, опыт — вверх</span>", 0.1);
+const GRAY = "#2a2f3a";
 const svg = F.layer(S.root);
 const TOP = [210, 470, 730], H = 160, cy = (i) => TOP[i] + H / 2;
 const tiers = [["users", "Команда развития", "ведёт общий метод, учит наставников", "lg-card acc", F.C.accS, t("Команда развития")], ["star", "Наставник команды", "доброволец из продуктовой команды", "lg-card ok", F.C.ok, t("Наставник")], ["folder", "Продуктовая команда", "ведёт продукт по методу", "lg-card", F.C.t2, t("Продуктовая")]];
@@ -27,7 +28,7 @@ show(dLab, t("три") + 0.2, 8); show(uLab, t("три") + 0.5, 8);
 const dGray = F.path(svg, `M ${DX} ${Y0} L ${DX} ${Y1}`, "#2a2f3a", 6), uGray = F.path(svg, `M ${UX} ${Y1} L ${UX} ${Y0}`, "#2a2f3a", 6);
 F.draw(tl, dGray, t("три") + 0.2, 0.9, "power1.out"); F.draw(tl, uGray, t("три") + 0.5, 0.9, "power1.out");
 [0, 1, 2].forEach((i) => {
-  const tk = F.path(svg, `M 1200 ${cy(i)} L ${UX} ${cy(i)}`, "#2a2f3a", 4, "4 6"); tk.setAttribute("stroke-dasharray", "0.01 0.012"); tk.setAttribute("pathLength", "1");
+  const tk = F.path(svg, `M 1200 ${cy(i)} L ${UX} ${cy(i)}`, GRAY, 4, "4 6"); tk.setAttribute("stroke-dasharray", "0.01 0.012"); tk.setAttribute("pathLength", "1");
   gsap.set(tk, { strokeDashoffset: 0, opacity: 0 }); tl.to(tk, { opacity: 1, duration: 0.4 }, tiers[i][5]);
 });
 const dHot = F.path(svg, `M ${DX} ${Y0} L ${DX} ${Y1}`, F.C.ok, 8), uHot = F.path(svg, `M ${UX} ${Y1} L ${UX} ${Y0}`, F.C.acc, 8);

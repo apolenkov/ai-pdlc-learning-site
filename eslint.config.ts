@@ -1,11 +1,36 @@
-import js from '@eslint/js';
-import { defineConfig, globalIgnores } from 'eslint/config';
+// Course ESLint: the shared code standard, the site folder layout and course-only checks.
 import type { Rule, Scope } from 'eslint';
-import sonarjs from 'eslint-plugin-sonarjs';
+import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
-import tseslint from 'typescript-eslint';
 
+import { standardEslintConfig } from './standards/eslint.ts';
+import { layoutConfig } from './standards/layout.ts';
 import { testSyntaxRules } from './standards/test-syntax.ts';
+
+const NAMED_EXPORT = { selector: 'ExportDefaultDeclaration', message: 'Use a named export.' };
+const SCENE_GLOBALS: Readonly<Record<string, 'readonly'>> = {
+  t: 'readonly',
+  F: 'readonly',
+  tl: 'readonly',
+  el: 'readonly',
+  gsap: 'readonly',
+};
+const MAX_MODULE_LINES = 500;
+const MAX_TEST_FUNCTION_LINES = 100;
+// Files of the film project run as timers and animations in the browser; their names come from the page.
+const VIDEO_GLOB = 'video/**/*.{js,jsx,mjs,cjs,ts,tsx}';
+// Tool settings and scene loaders read a default export; every other module exports by name.
+const CONFIG_FILES = [
+  'eslint.config.ts',
+  '.dependency-cruiser.ts',
+  'knip.config.ts',
+  'commitlint.config.ts',
+  'scripts/gates/test-run-reporter.ts',
+  'video/block-0/pilot-en/prepare.ts',
+  'video/block-map/pilot-en/prepare.ts',
+  'video/block-r1/pilot-en/prepare.ts',
+  'video/landing-route/pilot-en/prepare.ts',
+];
 
 // sonarjs looks for assertions only in files that import an assertion library, and only in the second argument.
 const emptyTestRule = {
@@ -60,20 +85,9 @@ const testBody: Rule.RuleModule = {
   }),
 };
 
+// Findings older than the shared standard are counted in eslint-suppressions.json. New ones fail; after a fix run
+// eslint with --prune-suppressions.
 export default defineConfig([
-  // Keep the course rules below. The full preset migration is tracked in standards.local.json.
-  {
-    files: ['**/*.test.ts'],
-    plugins: { 'test-body': { rules: { function: testBody } } },
-    rules: {
-      'test-body/function': 'error',
-      'no-restricted-syntax': ['error', ...testSyntaxRules, emptyTestRule],
-      // Reject weak tests: a repeated title, a test without assertions and a constant assertion.
-      'sonarjs/no-duplicate-test-title': 'error',
-      'sonarjs/assertions-in-tests': 'error',
-      'sonarjs/no-trivial-assertions': 'error',
-    },
-  },
   // Dependencies, generated files and nested checkouts would duplicate or misattribute source diagnostics.
   globalIgnores([
     'node_modules/**',
@@ -84,68 +98,73 @@ export default defineConfig([
     'output/**',
     // Each stage folder is a former repository with its own ESLint configuration, run by its own check.
     'stages/**',
+    // Third-party animation library, copied into the film assets as is.
+    '**/gsap.min.js',
+    // Generated copies are materialized by video:prepare from the shared film sources; those sources are checked.
+    'video/*/film/tools/{bb-probe,build-index,build-map,build-poster,build-sketches,json2js,make-people,scene,snap,sync-dur,synth-alignment,test-build,test-header,test-kit,test-sketch,test-vo-gaps,vo-gaps,vo-normalize,voice,words,wrap-scene}.ts',
+    'video/*/film/mix-ducked.ts',
+    'video/intent-overview/film/tools/make-vtt.ts',
+    'video/landing-before-after/film/tools/make-vtt.ts',
+    'video/landing-enabling/film/tools/make-vtt.ts',
+    'video/landing-hero/film/tools/make-vtt.ts',
+    'video/landing-overview/film/tools/make-vtt.ts',
+    'video/landing-team-long/film/tools/make-vtt.ts',
+    'video/pdlc-guide-short/film/tools/make-vtt.ts',
   ]),
+  ...layoutConfig({ rootDir: import.meta.dirname }),
+  ...standardEslintConfig({
+    rootDir: import.meta.dirname,
+    browserGlobals: globals.browser,
+    literalIgnorePaths: ['video/**'],
+    configFiles: CONFIG_FILES,
+  }),
   {
-    files: ['**/*.{ts,tsx}'],
-    languageOptions: { parser: tseslint.parser },
-    plugins: { sonarjs },
-    linterOptions: { noInlineConfig: true },
-    rules: {
-      // Only quote Russian text matched by code. Explain the match on the first line.
-      'sonarjs/comment-regex': [
-        'error',
-        {
-          regularExpression: String.raw`^(?!.*allow-cyrillic: \S)[\s\S]*[\u0400-\u04FF]`,
-          message:
-            'Write comments in English. For Russian lookup text, give an allow-cyrillic: reason on the first line.',
-        },
-      ],
-    },
-  },
-  {
-    // Typed rules require a matching tsconfig.eslint.json project entry. The comment check also covers standalone snippets.
-    files: [
-      'scripts/**/*.{ts,js,mjs,cjs}',
-      '.lefthook/**/*.ts',
-      'video/**/*.ts',
-      'standards/sdlc-analysis-standard/examples/product-meta/tools/product-cli.ts',
-      'standards/sdlc-analysis-standard/checks/**/*.{ts,js,mjs,cjs}',
-      'docs/pages/sdlc-development/**/*.ts',
-      '*.config.ts',
-      '.dependency-cruiser.ts',
-    ],
-    extends: [js.configs.recommended, tseslint.configs.recommendedTypeChecked],
-    languageOptions: {
-      globals: { ...globals.node, ...globals.browser },
-      parserOptions: { project: './tsconfig.eslint.json', tsconfigRootDir: import.meta.dirname },
-    },
-    linterOptions: { noInlineConfig: true, reportUnusedDisableDirectives: 'error' },
+    // Keep the stricter course checks: void promises and unsafe type assertions fail everywhere.
+    files: ['**/*.{ts,tsx,mts,cts}'],
     rules: {
       '@typescript-eslint/no-floating-promises': ['error', { ignoreVoid: false }],
       '@typescript-eslint/no-unsafe-type-assertion': 'error',
-      '@typescript-eslint/ban-ts-comment': [
-        'error',
-        {
-          'ts-ignore': true,
-          'ts-nocheck': true,
-          'ts-expect-error': true,
-          'ts-check': false,
-        },
-      ],
-      // A limit of 10 flags 218 existing functions. Cap each function at 20 paths.
-      complexity: ['error', 20],
-      // A 300-line cap splits 74 existing modules. Keep cohesive files within 500 physical lines.
-      'max-lines': ['error', { max: 500, skipBlankLines: false, skipComments: false }],
-      // A 30-line cap flags 539 functions. Count setup IIFEs too so wrappers cannot evade the 100-line cap.
+    },
+  },
+  {
+    // Every checked TypeScript file belongs to the ESLint program named in standards.local.json.
+    files: ['**/*.{ts,tsx,mts,cts}'],
+    languageOptions: {
+      parserOptions: {
+        project: './tsconfig.eslint.json',
+        projectService: false,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+  },
+  {
+    // The source videos draw storyboard seconds and coordinates into the scene script.
+    files: [VIDEO_GLOB],
+    languageOptions: { globals: SCENE_GLOBALS },
+  },
+  {
+    // Course tests also reject silent test bodies and test registrations without a function.
+    files: ['**/*.test.ts'],
+    plugins: { 'test-body': { rules: { function: testBody } } },
+    rules: {
+      'test-body/function': 'error',
       'max-lines-per-function': [
         'error',
         {
-          max: 100,
+          max: MAX_TEST_FUNCTION_LINES,
           skipBlankLines: false,
           skipComments: false,
           IIFEs: true,
         },
       ],
+      'no-restricted-syntax': ['error', NAMED_EXPORT, ...testSyntaxRules, emptyTestRule],
+    },
+  },
+  {
+    // Keep modules cohesive within the existing physical-line budget.
+    files: ['**/*.{ts,tsx}'],
+    rules: {
+      'max-lines': ['error', { max: MAX_MODULE_LINES, skipBlankLines: false, skipComments: false }],
     },
   },
 ]);

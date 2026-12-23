@@ -57,7 +57,7 @@
   "with current-state requirements for each component. The model prepares a draft, the analyst resolves discrepancies, and the same model checks the sources in a fresh Kilo task. People then approve according to the": "עם הדרישות של מצב נוכחי של הרכיבים. המודל מכין טיוטה, האנליסט מזהה סתירות, והמקורות בודקים את אותה מודל במשימה חדשה של Kilo. לאחר מכן, אנשים נותנים אישור על",
   "you are here": "אנחנו לומדים כאן",
   "what can be verified": "מה ניתן לבדוק",
-  "Step 1 sample on GitHub": "דוגמה לצעד 1 ב-GitHub",
+  "Step 1 sample on GitHub": "דוגמה לשלב 1 ב-GitHub",
   "Step 2 sample on GitHub": "דוגמה מהשלב 2 ב-GitHub",
   "purpose and scope, requirements and scenarios, design notes, open questions, and completion criteria": "מטרות, גבולות, דרישות, תרחישים, הערות לפרויקט, שאלות פתוחות, תנאי סיום",
   "Course steps 1–2 · Git": "שלבי 1–2 · Git",

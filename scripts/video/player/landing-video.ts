@@ -94,8 +94,13 @@ export async function readLandingVideoManifest(
   root = resolve(import.meta.dirname, '../../..'),
 ): Promise<LandingManifest> {
   const manifest = await readVideoManifest(root, LANDING_VIDEO);
-  const { localized: _manifestLocalized, ...baseManifest } = manifest;
-  void _manifestLocalized;
+  const baseManifest = {
+    file: manifest.file,
+    sha256: manifest.sha256,
+    size: manifest.size,
+    url: manifest.url,
+    ...(manifest.audio === undefined ? {} : { audio: manifest.audio }),
+  };
   const raw: unknown = JSON.parse(await readFile(resolve(root, LANDING_VIDEO.manifest), 'utf8'));
   assertRecord(raw);
   const fields = raw;

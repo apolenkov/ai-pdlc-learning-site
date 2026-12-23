@@ -146,7 +146,7 @@ export default async function prepare(target: string, video: string, captures: s
   // The five full-screen part titles occupy a dedicated pause between narration scenes.
   html = html.replace(
     /(<div id="scene-([\da-z]+)"[^>]*data-start=")([\d.]+)(" data-duration=")([\d.]+)"/g,
-    (element, prefix: string, id: string, start, durationAttribute: string, duration: string) => {
+    (_element, prefix: string, id: string, start, durationAttribute: string, duration: string) => {
       const title = /^t([1-5])$/.exec(id);
       const at = title ? partCutsMs[Number(title[1]) - 1]! : Math.round(Number(start) * 1000);
       const previous = partCutsMs.filter((cut: number) => (title ? cut < at : cut <= at)).length;

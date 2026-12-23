@@ -1,7 +1,5 @@
 // Browser storage access for reader progress: every failure comes back as a value, never as an exception.
 import {
-  PROGRESS_KEY,
-  READING_KEY,
   blockedResult,
   emptyProgress,
   emptyReading,
@@ -9,14 +7,16 @@ import {
   mergeReading,
   newerResult,
   okResult,
+  type Parsed,
   parseProgress,
   parseReading,
+  type Progress,
+  PROGRESS_KEY,
+  type Reading,
+  READING_KEY,
   sameProgress,
   sameReading,
   setMark,
-  type Parsed,
-  type Progress,
-  type Reading,
   type StoreResult,
 } from './progress.ts';
 import {
@@ -213,7 +213,9 @@ export type ProgressSource = 'here' | 'elsewhere';
 
 /** Marks changed on this page or in another tab; a page restored by the Back button re-reads storage as well. */
 export const subscribeProgress = (listener: (source: ProgressSource) => void): void => {
-  addEventListener(PROGRESS_EVENT, () => listener('here'));
+  addEventListener(PROGRESS_EVENT, () => {
+    listener('here');
+  });
   addEventListener('pageshow', (event) => {
     // An ordinary load fires this event too, and the page has just read the storage.
     if (event.persisted) listener('elsewhere');

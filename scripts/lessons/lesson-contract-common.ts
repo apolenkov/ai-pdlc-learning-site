@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
+
 import type { LearnerCheck } from '../learner-guide-types.ts';
 
 /** Shape shared by the stage lessons: one learning step with a worked example and a ready template. */
-export type GuideShape = {
+export interface GuideShape {
   summary: string;
   output: string;
   check: LearnerCheck[];
@@ -14,7 +15,7 @@ export type GuideShape = {
     actions: string[];
     links?: [string, string, string?][];
   }[];
-};
+}
 
 export const replaceCheckText = (
   guide: GuideShape,
@@ -99,7 +100,7 @@ export const assertClosedWorkedAnswer = (html: string, summary = 'Разобра
     ),
   );
   assert.doesNotMatch(
-    html.match(/check-answer[^>]*>/u)?.[0] ?? '',
+    /check-answer[^>]*>/u.exec(html)?.[0] ?? '',
     /\sopen(?:\s|=|>)/u,
     'the worked answer starts closed',
   );

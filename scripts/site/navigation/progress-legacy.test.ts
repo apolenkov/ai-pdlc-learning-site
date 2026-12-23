@@ -2,21 +2,21 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import {
-  LESSON_CHECKS,
-  PROGRESS_KEY,
-  READING_KEY,
-  emptyProgress,
   doneStages,
+  emptyProgress,
+  LESSON_CHECKS,
   mergeProgress,
   mergeReading,
   parseProgress,
   type Progress,
+  PROGRESS_KEY,
+  READING_KEY,
 } from '../../../docs/pages/sdlc-development/route-strip/progress.ts';
 import {
-  LEGACY_ORDER,
   convertLegacyProgress,
   isLegacyProgressKey,
   isLegacyReadingKey,
+  LEGACY_ORDER,
   parseLegacyProgress,
   parseLegacyReading,
 } from '../../../docs/pages/sdlc-development/route-strip/progress-legacy.ts';
@@ -258,8 +258,12 @@ await test('a failed read-back keeps the old progress key and reports blocked wi
     },
     key: (index) => mismatchBase.key(index),
     getItem: (key) => mismatchBase.getItem(key),
-    setItem: (key, value) => mismatchBase.setItem(key, key === PROGRESS_KEY ? '{}' : value),
-    removeItem: (key) => mismatchBase.removeItem(key),
+    setItem: (key, value) => {
+      mismatchBase.setItem(key, key === PROGRESS_KEY ? '{}' : value);
+    },
+    removeItem: (key) => {
+      mismatchBase.removeItem(key);
+    },
   };
   const failed = loadProgress(mismatch);
   assert.equal(failed.ok, false);
@@ -346,12 +350,15 @@ await test('reading migration checks the written value and leaves the old time k
     },
     key: (index) => base.key(index),
     getItem: (key) => base.getItem(key),
-    setItem: (key, value) =>
+    setItem: (key, value) => {
       base.setItem(
         key,
         key === READING_KEY ? JSON.stringify({ version: 1, seconds: { '0': 1 } }) : value,
-      ),
-    removeItem: (key) => base.removeItem(key),
+      );
+    },
+    removeItem: (key) => {
+      base.removeItem(key);
+    },
   };
   const result = loadReading(mismatch);
   assert.equal(result.ok, false);

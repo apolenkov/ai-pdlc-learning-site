@@ -246,7 +246,7 @@ const separatePending = (state: NumberState, facts: string[]): void => {
 
 const addLiteral = (raw: string, state: NumberState, facts: string[]): void => {
   if (state.pendingAndBase !== undefined && state.pendingFromLiteral) separatePending(state, facts);
-  let valueText = raw.replace(/%$/u, '').replace(/[\s\u00a0]/gu, '');
+  let valueText = raw.replace(/%$/u, '').replace(/\s/gu, '');
   const commaPositions = [...valueText.matchAll(/,/gu)].map((match) => match.index ?? -1);
   const dotPositions = [...valueText.matchAll(/\./gu)].map((match) => match.index ?? -1);
   const separators = [...commaPositions, ...dotPositions].sort((a, b) => a - b);
@@ -371,7 +371,7 @@ const numberFacts = (text: string): string[] => {
     );
   const tokens =
     normalized.match(
-      /[+-]?(?:\d{1,3}(?:[\s\u00a0,]\d{3})+|\d+)(?:[.,]\d+)?%?|[\p{L}]+(?:[-'][\p{L}]+)*|[,;:!?]/gu,
+      /[+-]?(?:\d{1,3}(?:[\s,]\d{3})+|\d+)(?:[.,]\d+)?%?|[\p{L}]+(?:[-'][\p{L}]+)*|[,;:!?]/gu,
     ) ?? [];
   const facts: string[] = [];
   const state: NumberState = {

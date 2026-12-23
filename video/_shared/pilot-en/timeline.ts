@@ -66,10 +66,11 @@ function seconds(frames: number) {
 
 export async function configureTimeline(target: string, video: string, capture?: string) {
   const narration: Narration | undefined = capture
-    ? await readFile(join(capture, 'local-narration.json'), 'utf8').then<Narration, undefined>(
-        JSON.parse,
+    ? await readFile(join(capture, 'local-narration.json'), 'utf8').then(
+        (text): Narration => JSON.parse<Narration>(text),
         (error: NodeJS.ErrnoException) => {
           if (error.code !== 'ENOENT') throw error;
+          return undefined;
         },
       )
     : undefined;
@@ -109,4 +110,4 @@ export async function configureTimeline(target: string, video: string, capture?:
 
 type Narration = { cuts: number[]; frames: number };
 
-declare const JSON: { parse<T>(this: void, text: string): T; stringify: JSON['stringify'] };
+declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };

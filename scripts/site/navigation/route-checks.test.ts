@@ -5,7 +5,7 @@ import { test } from 'node:test';
 
 import { guideContent } from '../../../docs/pages/sdlc-development/guides/guide-stages.ts';
 import routeSteps from '../../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
-import { METAREPOSITORY_STEPS, ROUTE_CHECKS, renderRouteChecks } from './route-checks.ts';
+import { METAREPOSITORY_STEPS, renderRouteChecks, ROUTE_CHECKS } from './route-checks.ts';
 
 const ROOT = resolve(import.meta.dirname, '../../..');
 const isStringList = (value: unknown): value is string[] =>

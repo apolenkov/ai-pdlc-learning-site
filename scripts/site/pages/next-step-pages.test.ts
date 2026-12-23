@@ -140,7 +140,7 @@ const everyStageOpens = (html: string): boolean => {
   return stages.length === 7 && stages.every((stage) => anchorsIn(stage).some((link) => link.href));
 };
 
-const hasNextStep = (entryPath: string, page: string, html: string, locale: Locale): boolean => {
+const hasNextStep = (_entryPath: string, page: string, html: string, locale: Locale): boolean => {
   if (hasFooterNext(html)) return true;
   if (hasStageNext(html, locale)) return true;
   if (hasMetaRouteNext(html)) return true;

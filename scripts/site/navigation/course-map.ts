@@ -1,16 +1,15 @@
-import { readFile, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { escapeHtml } from './site-navigation-contract.ts';
-
 import {
   buildRoute,
+  type CourseId,
   inCourse,
   routeLabel,
-  type CourseId,
 } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
+import { escapeHtml } from './site-navigation-contract.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const NAMES = 'docs/pages/sdlc-development/course-names.json';
@@ -18,7 +17,7 @@ const INDEX = 'docs/pages/sdlc-development/guides/index.html';
 export const MAP_START = '<!-- course-map:start -->';
 export const MAP_END = '<!-- course-map:end -->';
 
-type Guide = {
+interface Guide {
   title: string;
   short: string;
   gain: string;
@@ -27,23 +26,23 @@ type Guide = {
   oldFile: string;
   goal: string;
   audience: string;
-};
-type RouteEntry = {
+}
+interface RouteEntry {
   id: string;
   code: string;
   number: string;
   group: string;
   course?: string;
-};
-type Branch = {
+}
+interface Branch {
   id: string;
   code: string;
   number: string;
   branchOf: string;
   label: string;
   of: string;
-};
-type Extra = {
+}
+interface Extra {
   id: string;
   code: string;
   after: string;
@@ -53,8 +52,8 @@ type Extra = {
   gain: string;
   goal: string;
   audience: string;
-};
-export type CourseNames = {
+}
+export interface CourseNames {
   courseTitle: string;
   courses?: Record<string, { title: string; page: string }>;
   route: RouteEntry[];
@@ -62,7 +61,7 @@ export type CourseNames = {
   extras: Extra[];
   groups: Record<string, string>;
   guides: Record<string, Guide>;
-};
+}
 
 /** Guide id → manifest of its film, relative to the repository root. */
 export const FILM_MANIFESTS: Record<string, string> = {
@@ -141,7 +140,7 @@ const filmDuration = async (id: string, root: string, optional = false): Promise
   return last.end;
 };
 
-type MapItem = {
+interface MapItem {
   code: string;
   number: string;
   routeId: string;
@@ -159,7 +158,7 @@ type MapItem = {
   film?: string;
   extraId?: string;
   modifier?: string | undefined;
-};
+}
 
 export const badge = (number: string): string =>
   `<span class="course-map__no">${escapeHtml(number)}</span>`;
@@ -183,7 +182,7 @@ const markerOf = (number: string, iconId: string): string => {
   const content =
     number.length > 0
       ? badge(number)
-      : `<svg class="course-map__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON_DRAWINGS[iconId] ?? ICON_DRAWINGS['sdd']}</svg>`;
+      : `<svg class="course-map__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON_DRAWINGS[iconId] ?? ICON_DRAWINGS.sdd}</svg>`;
   return `<span class="course-map__mark" aria-hidden="true">${content}</span>`;
 };
 
@@ -457,7 +456,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv.includes(
   const names = await readCourseNames();
   for (const page of [INDEX, INTENT_INDEX]) {
     const shell = await readFile(resolve(ROOT, page), 'utf8');
-    if (shell.indexOf(MAP_START) < 0 || shell.indexOf(MAP_END) < shell.indexOf(MAP_START))
+    if (!shell.includes(MAP_START) || shell.indexOf(MAP_END) < shell.indexOf(MAP_START))
       throw new Error(`${page}: place ${MAP_START} and ${MAP_END} where the map belongs`);
   }
   await writeFile(resolve(ROOT, INDEX_MAP_PART), await renderCourseMap(names));

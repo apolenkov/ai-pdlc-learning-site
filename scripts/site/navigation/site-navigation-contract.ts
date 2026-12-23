@@ -119,9 +119,10 @@ export const renderSiteNavigation = (target: NavigationTarget): string => {
 };
 
 const preservePageActions = (html: string, navigation: string): string => {
-  const match = html.match(
-    /<div\b[^>]*class=["'][^"']*site-page-actions[^"']*["'][^>]*>([\s\S]*?)<\/div>\s*<\/nav>/u,
-  );
+  const match =
+    /<div\b[^>]*class=["'][^"']*site-page-actions[^"']*["'][^>]*>([\s\S]*?)<\/div>\s*<\/nav>/u.exec(
+      html,
+    );
   if (!match) return navigation;
   const controls = (match[1] ?? '').replace(
     /<span\b[^>]*class=["'][^"']*site-current[^"']*["'][^>]*>[\s\S]*?<\/span>/u,

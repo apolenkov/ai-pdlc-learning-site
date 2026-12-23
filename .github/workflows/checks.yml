@@ -84,11 +84,11 @@ jobs:
           "${RUNNER_TEMP}/bin/gitleaks" git --no-banner --redact
           "${RUNNER_TEMP}/bin/gitleaks" dir --no-banner --redact .
       - run: npm run audit:high
-      - run: npm run standards:check
+      - run: npm run standards:verify
       - run: npm run lint
-      - run: npm run format:check
+      - run: npm run format
       - run: npm run typecheck
-      - run: npm run boundaries
+      - run: npm run layers
       - run: npm run spec:check
       # Unit, contract and browser tests (system Chrome of the runner) with the coverage thresholds of .c8rc.json.
       - run: npm run test:coverage

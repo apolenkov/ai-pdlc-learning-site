@@ -4,6 +4,7 @@ import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, symlink } from 'node:f
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test, { type TestContext } from 'node:test';
+
 import { isMap, isScalar, isSeq, parseDocument } from 'yaml';
 
 const ROOT = resolve(import.meta.dirname, '../..');
@@ -86,10 +87,10 @@ const cleanEnvironment = (extra: Record<string, string>): NodeJS.ProcessEnv => {
   return { ...Object.fromEntries(retained), ...extra };
 };
 
-type RangeRepository = {
+interface RangeRepository {
   root: string;
   commit: (message: string) => string;
-};
+}
 
 const makeRangeRepository = async (t: TestContext): Promise<RangeRepository> => {
   const root = await mkdtemp(join(tmpdir(), 'workflow-commit-range-'));
@@ -131,13 +132,13 @@ const runRangeStep = (options: { root: string; run: string; from: string; to: st
     encoding: 'utf8',
   });
 
-type RangeCase = {
+interface RangeCase {
   name: string;
   from: string;
   to: string;
   accepted: boolean;
   error?: RegExp;
-};
+}
 
 await test('checks workflow validates both commit range inputs and runs commitlint on the range', async (t) => {
   const run = await readCommitRangeStep();

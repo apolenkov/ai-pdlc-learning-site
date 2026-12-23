@@ -68,6 +68,6 @@
   "In VS Code: add the empty-result item from the main exercise and save the file.": "ב-VS Code: הוסיפו הערה על תוצאה ריקה מהתרגיל הראשי ושמרו את הקובץ.",
   "In VS Code: if origin is your fork, skip the previous action. Instead, open the terminal and insert the agreed URL of the upstream project. In the terminal:": "ב-VS Code: אם origin הוא הפורק שלכם, במקום הפעולה הקודמת פתחו טרמינל והזינו את כתובת הפרויקט שאמור לקבל את השינוי. בטרמינל:",
   "In VS Code: if origin is the target project, select Pull; to fast-forward without a separate merge, use the command. In the terminal:": "ב-VS Code: אם origin הוא פרויקט היעד, בחרו Pull. כדי להתקדם ישירות ללא מיזוג נפרד השתמשו בפקודה. בטרמינל:",
-  "In VS Code: if origin is the target project, select Pull; to fast-forward, use the command. In the terminal:": "ב-VS Code: אם \"origin\" הוא הפרויקט המטרה, בחרו ב-\"Pull\"; כדי להתקדם ישירות (fast-forward), השתמשו בפקודה. בטרמינל:",
+  "In VS Code: if origin is the target project, select Pull; to fast-forward, use the command. In the terminal:": "ב-VS Code: אם \"origin\" הוא הפרויקט המטרה, בחרו ב-\"Pull\"; כדי להתקדם ישירות, השתמשו בפקודה. בטרמינל:",
   "In VS Code: if the branch has a different name, select": "ב-VS Code: אם הענף נקרא אחרת, בחרו"
 }

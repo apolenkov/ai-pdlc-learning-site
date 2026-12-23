@@ -45,7 +45,7 @@ const fixture = (t: import('node:test').TestContext) => {
   );
   return { directory, storyboardPath, outDir };
 };
-const response = (text: string, requestId: string = 'request-test') => ({
+const response = (text: string, requestId = 'request-test') => ({
   json: {
     audio_base64: Buffer.from('test audio').toString('base64'),
     alignment: { characters: [...text] },

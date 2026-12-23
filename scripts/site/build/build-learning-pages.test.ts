@@ -326,13 +326,13 @@ await Promise.all([
           `${locale}: one main entry to ${page}`,
         );
       }
-      const ledes = [...poster.matchAll(/<p class="catalog-lede">([\s\S]*?)<\/p>/gu)].map((match) =>
+      const leads = [...poster.matchAll(/<p class="catalog-lede">([\s\S]*?)<\/p>/gu)].map((match) =>
         withoutTags(match[1]!).trim(),
       );
-      assert.equal(ledes.length, 3, locale);
-      for (const paragraph of ledes)
+      assert.equal(leads.length, 3, locale);
+      for (const paragraph of leads)
         assert.ok(paragraph.length > 30 && paragraph.length <= 180, `${locale}: ${paragraph}`);
-      const plain = ledes.join(' ');
+      const plain = leads.join(' ');
       for (const keyword of keywords)
         assert.ok(plain.includes(keyword), `${locale}: the hero names ${keyword}`);
     }

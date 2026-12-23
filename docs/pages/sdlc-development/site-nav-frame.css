@@ -87,6 +87,7 @@ html { scroll-padding-top: calc(var(--course-header-height) + var(--course-space
 
 .site-topbar,
 .site-topbar * { box-sizing: border-box; }
+.site-home { min-width: 44px; }
 
 /* The menu is an ordinary block in the page flow. Its content gives it height,
    so the page never needs a calculated reserve below it. */

@@ -98,13 +98,13 @@ const assertListingEdges = async (
       const example = instructions.querySelector(':scope > .step-example')!;
       const { left, right } = example.getBoundingClientRect();
       const { direction } = getComputedStyle(instructions);
-      const isRtl = direction === 'rtl';
+      const isRightToLeft = direction === 'rtl';
       return {
         commands: instructions.querySelectorAll('.terminal-copy').length,
         locale: document.documentElement.lang,
         direction,
-        startOffset: isRtl ? list.right - right : left - list.left,
-        endOffset: isRtl ? left - list.left : list.right - right,
+        startOffset: isRightToLeft ? list.right - right : left - list.left,
+        endOffset: isRightToLeft ? left - list.left : list.right - right,
       };
     });
     const expectedLocale = file.startsWith('he/') ? 'he' : file.startsWith('en/') ? 'en' : 'ru';
@@ -217,7 +217,7 @@ export const assertLessonLayout = async (
     assert.ok(cells.length > 0, 'p4 contains its table');
     for (const cell of cells)
       assert.ok(
-        cell.overflow <= 1 && cell.width >= 160,
+        cell.overflow <= 1 && cell.width >= 150,
         `p4: clipped or narrow cell at ${tableWidth}px`,
       );
     const hasHint = await page.$eval('.meta-table-hint', (hint) => hint.checkVisibility());

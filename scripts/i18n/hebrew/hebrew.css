@@ -1,4 +1,11 @@
 @layer hebrew {
+/* Inter has no Hebrew letters: the system font of the reader takes over, and tight tracking harms it. */
+html[lang='he'] {
+  --course-font-body: Inter, "Arial Hebrew", "Segoe UI", Arial, system-ui, sans-serif;
+}
+html[lang='he'] :is(h1, h2, h3, h4) {
+  letter-spacing: 0;
+}
 html[lang='he'] :is(pre, code, kbd, samp, textarea) {
   direction: ltr;
   unicode-bidi: isolate;

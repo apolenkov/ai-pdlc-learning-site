@@ -6,7 +6,12 @@ export type ScaleMode = 'adjust' | 'root' | 'frozen';
 
 let percentNow = 100;
 
-type Box = { left: number; right: number; top: number; bottom: number };
+interface Box {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
 type Line = Box & {
   text: string;
   place: string;
@@ -198,8 +203,10 @@ const checkTargets = (problems: Set<string>): void => {
   const controls = 'a[href], button, summary, input, select, [role="button"]';
   for (const el of document.querySelectorAll(controls)) {
     if (!isVisible(el) || el.closest('svg') || isInSentence(el)) continue;
-    // A tap on the label works as a tap on its field.
-    const target = el.closest('label') ?? el;
+    // A tap on the label works as a tap on its field; an inline label is lower than the field in it.
+    const label = el.closest('label');
+    const heightOf = (node: Element): number => node.getBoundingClientRect().height;
+    const target = label && heightOf(label) > heightOf(el) ? label : el;
     const box = target.getBoundingClientRect();
     const about = `${short(el.getAttribute('aria-label') ?? el.textContent)} — ${placeOf(el)}`;
     const lost = lostPart(target, box);

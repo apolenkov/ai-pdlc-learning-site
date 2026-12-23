@@ -2,14 +2,9 @@
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "resolveJsonModule": true,
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
-    // The hash-pinned standards copy uses ES2023+ array methods (toSorted in verify-hash.ts).
-    "lib": [
-      "ES2024",
-      "DOM",
-      "DOM.Iterable"
-    ]
+    // The types of eslint-plugin-project-structure import a path that its own dependency does not export.
+    "skipLibCheck": true,
+    "lib": ["ES2024", "DOM", "DOM.Iterable"]
   },
   "include": [
     "scripts/**/*.ts",

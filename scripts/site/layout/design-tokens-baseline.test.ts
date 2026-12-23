@@ -3,8 +3,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import test from 'node:test';
 
-import { measure, rawColorsOf, rootTokens, type CoreMetrics } from './design-tokens-metrics.ts';
 import { LANGUAGE_SWITCH_CSS } from '../../i18n/bilingual-language-switch.ts';
+import { type CoreMetrics, measure, rawColorsOf, rootTokens } from './design-tokens-metrics.ts';
 
 const PAGES = resolve(import.meta.dirname, '../../../docs/pages/sdlc-development');
 /** The only stylesheet that may spell a colour out. */

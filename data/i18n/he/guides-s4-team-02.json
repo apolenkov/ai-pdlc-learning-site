@@ -64,7 +64,7 @@
   "The Default.md MR template helps with this.": "עוזר תבנית הבקשה \"Default.md\".",
   "An understanding of the target picture: roles and approval, repository layout, permissions and the MR template. There is nothing to submit.": "הבנת התמונה הממוקדת: תפקידים והסכמה, מבנה המאגרים, הרשאות וטופס בקשה. אין צורך להגיש שום דבר.",
   "After new commits, approval must be given again.": "לאחר קומיטים חדשים, האישור מוגדר מחדש.",
-  "Look at the MR template. It reminds you about product owner approval, comments from two people and the rule against approving your own MR. The file is in the analysis standard. In a product repository, it goes in": "עיינו בתבנית ה-MR: היא מזכירה את אישור בעל המוצר, את ההערות של שני אנשים ואת האיסור לאשר MR של עצמכם. הקובץ נמצא בסטנדרט הניתוח. במאגר המוצר הוא ממוקם ב-",
+  "Look at the MR template. It reminds you about product owner approval, comments from two people and the rule against approving your own MR. The file is in the analysis standard. In a product repository, it goes in": "עיינו בתבנית הבקשה: היא מזכירה את אישור בעל המוצר, את ההערות של שני אנשים ואת האיסור לאשר בקשה של עצמכם. הקובץ נמצא בסטנדרט הניתוח. במאגר המוצר הוא ממוקם ב-",
   "Practice · Step 4 · Product team — you are here": "תרגול · שלב 4 · צוות המוצר — אתם כאן",
   "Problem → goal: from emails and documents to a meta-repository": "בעיה ← מטרה: ממיילים ומסמכים למאגר־העל"
 }

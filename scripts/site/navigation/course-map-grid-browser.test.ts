@@ -91,7 +91,7 @@ await test('course map rows keep their layout at 1440, 1024 and 390 px', async (
 type RowMarkState = Readonly<{
   marks: number;
   bodies: number;
-  metas: number;
+  metaLines: number;
   passed: number;
   title: boolean;
   markHiddenFromReader: boolean;
@@ -105,7 +105,7 @@ const readRowStates = (page: Page): Promise<readonly RowMarkState[]> =>
       return {
         marks: row.querySelectorAll('.course-map__mark').length,
         bodies: row.querySelectorAll('.course-map__body').length,
-        metas: row.querySelectorAll('.course-map__meta').length,
+        metaLines: row.querySelectorAll('.course-map__meta').length,
         passed: row.querySelectorAll('.course-map__passed').length,
         title: row.querySelector('h4 a') !== null,
         markHiddenFromReader:
@@ -124,7 +124,7 @@ await test('every map row has a place for the passed mark and shows it only with
   for (const row of before) {
     assert.equal(row.marks, 1);
     assert.equal(row.bodies, 1);
-    assert.equal(row.metas, 1);
+    assert.equal(row.metaLines, 1);
     assert.equal(row.passed, 1);
     assert.equal(row.title, true);
     assert.equal(row.markHiddenFromReader, true, 'the marker is decorative for a reader');
