@@ -1,8 +1,9 @@
 # Course look and feel
 
 The reference for the course pages: the numbers here go into CSS without rounding.
-The source of colours, the type scale, radii, shadows, spacing and the text measure
-is `tokens-base.css`; the font stacks and the frame live in `site-nav-frame.css`.
+The source of colours, the type scale, shadows, wide spacing and the text measure is
+`tokens-base.css`; the font stacks, the frame, small spacing and radii live in
+`site-nav-frame.css`.
 A value that is not here is first added here and then to the styles.
 
 The design adds these tokens: `--course-green-active`, `--course-gray-fill`,
