@@ -49,25 +49,6 @@ const NAME_EXCEPTIONS: readonly Exception[] = [
       'scripts/gates/site-requests.test.ts',
     ],
   },
-  {
-    reason: 'Sources of a film that is being updated.',
-    files: [
-      'video/_shared/terms/block-map.json',
-      'video/block-map/block-map.en.vtt',
-      'video/block-map/block-map.he.vtt',
-      'video/block-map/block-map.vtt',
-      'video/block-map/course-film/en-audio.en.vtt',
-      'video/block-map/course-film/en-audio.he.vtt',
-      'video/block-map/course-film/en-audio.ru.vtt',
-      'video/block-map/course-film/ru-audio.en.vtt',
-      'video/block-map/course-film/ru-audio.he.vtt',
-      'video/block-map/course-film/ru-audio.ru.vtt',
-      'video/block-map/film/compositions/scene-0m.html',
-      'video/block-map/film/index.html',
-      'video/block-map/pilot-en/scenes.json',
-      'video/block-map/storyboard.md',
-    ],
-  },
 ];
 
 export interface PublicNamesReport {
