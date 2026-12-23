@@ -34,7 +34,7 @@
   "Lesson 06 is complete: release.md is filled in: Decision basis, Version, Commit, Environment, Before release, After release, Record draft, Decision made by, Return condition, Way back tested before release, Decision: continue the release or stop and go back; the change intent and the anonymized event log are available.": "שיעור 06 הושלם: release.md מלא: בסיס ההחלטה, גרסה, קומיט, סביבה, לפני השחרור, אחרי השחרור, טיוטת הרשומה, ההחלטה התקבלה על ידי, תנאי החזרה, הדרך חזרה נבדקה לפני השחרור, החלטה: להמשיך בשחרור או לעצור ולחזור; מסמך הכוונה של השינוי ויומן האירועים האנונימי זמינים.",
   "Start": "להתחיל",
   "Check the outcome the intent promised, not the release itself.": "לבדוק את התוצאה שהבטיחה הכוונה, ולא את עצם השחרור.",
-  "Test another explanation before deciding.": "לבדוק הסבר אחר לפני ההחלטה.",
+  "Name another explanation and how to check it before deciding.": "לציין הסבר אחר ואת הדרך לבדוק אותו לפני ההחלטה.",
   "For your own change, name the number that shows the promised outcome and when you will check it.": "לשינוי שלכם קבעו את המספר שמראה את התוצאה שהובטחה ומתי תבדקו אותו.",
   "The release passed. Two weeks later nobody knows whether clients still see a payment for an out-of-bound amount, although the intent promised to remove it.": "השחרור עבר. כעבור שבועיים איש אינו יודע אם לקוחות עדיין רואים תשלום לסכום מחוץ לגבולות, אף שהכוונה הבטיחה להסיר זאת.",
   "Your task": "המשימה שלכם"
