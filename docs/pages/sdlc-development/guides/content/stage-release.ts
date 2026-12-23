@@ -40,7 +40,13 @@ export const stage: LearnerGuide = {
   summary:
     'You will decide from the accepted requirement whether to continue the limit-credit-amount release or stop it and go back, and record the decision in release.md.',
   output:
-    'File openspec/changes/limit-credit-amount/release.md: version and full SHA, environment, link to verification.md, checks before and after release, who decided, return condition, a tested way back, and decision: continue the release or stop and go back.',
+    'File openspec/changes/limit-credit-amount/release.md: what was released and checked, the return condition and tested way back, who decided, and the decision: continue the release or stop and go back.',
+  learning: [
+    'Set a return condition before the release.',
+    'Decide by the requirement whether to continue or go back.',
+  ],
+  application:
+    'Before your next release, write one return condition you can observe, try the way back, and name who decides.',
   check: [
     {
       id: 'release-fields',
@@ -77,6 +83,9 @@ export const stage: LearnerGuide = {
   steps: [
     {
       title: 'Release record in release.md',
+      why: 'It is Friday evening, the release is out, and 9 999 ₽ shows the previous payment. With no return condition and no tried way back, the team argues instead of acting.',
+      actionHeadings: { 1: 'Your task' },
+      exampleBeforeTask: true,
       links: [
         ['Semantic Versioning: specification 2.0.0', 'https://semver.org/'],
         ['Git: git tag', 'https://git-scm.com/docs/git-tag'],
@@ -102,7 +111,7 @@ export const stage: LearnerGuide = {
         },
       ],
       result:
-        'In <code>openspec/changes/limit-credit-amount/release.md</code> there is a completed record: version and full SHA, learning environment, link to verification.md, checks before and after release, the person’s decision, rollback condition, and a tested way to roll back.',
+        'In <code>openspec/changes/limit-credit-amount/release.md</code> a person’s decision and a tested way back are recorded.',
       trouble:
         'If a deviation is found after release, do not bend the return condition to fit the earlier decision: check against the requirement and the tested way back.',
       advanced: null,

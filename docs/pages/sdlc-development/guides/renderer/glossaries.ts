@@ -1,16 +1,12 @@
 import type { GuideId } from '../../../../../scripts/learner-guide-types.ts';
 
 export const submissionNotes: Record<GuideId, string> = {
-  architecture:
-    'The design.md file in the limit-credit-amount change folder: two options, criteria, decision, consequences, and a check; status “proposed” until the architect approves it.',
+  architecture: 'Submit design.md from the limit-credit-amount change folder.',
   delivery:
     'Links to the code and task MRs and a separate archive MR in the main branches of the personal forks, full SHA values, and actual evidence of the checks. The workshop is not part of analysis course acceptance.',
-  testing:
-    'File verification.md in the limit-credit-amount change folder: verification plan for clearing results and restoring them, the outcome at the revision, a question for the product owner about the bank system failure, and a description of an intentional error in the code.',
-  release:
-    'File release.md in the limit-credit-amount change folder: version and full SHA, learning environment, checks before release with a link to verification.md, post-release check, who decided, return condition, tested way back, and decision: continue the release or stop and go back.',
-  observation:
-    'File observation.md in the limit-credit-amount change folder: outcome from the intent, measure, source of the number, baseline value, target, when and who looks, what was observed, another explanation with a check, decision, and new intent.',
+  testing: 'Submit verification.md from the limit-credit-amount change folder.',
+  release: 'Submit release.md from the limit-credit-amount change folder.',
+  observation: 'Submit observation.md from the limit-credit-amount change folder.',
   '4-team':
     'An understanding of the target picture: roles and approval, repository layout, permissions and the MR template. There is nothing to submit.',
   '4-new':

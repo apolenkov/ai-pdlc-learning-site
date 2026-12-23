@@ -10,5 +10,10 @@
   "Release record in release.md": "רשומת שחרור ב‑release.md",
   "A release record in release.md: version and full SHA, environment, checks before and after release, return condition, and decision": "רשומת שחרור ב‑release.md: גרסה ו‑SHA מלא, סביבה, בדיקות לפני ואחרי השחרור, תנאי החזרה והחלטה",
   "Write into": "רשמו בקובץ",
-  "Start": "להתחיל"
+  "Start": "להתחיל",
+  "Set a return condition before the release.": "לקבוע תנאי חזרה לפני השחרור.",
+  "Decide by the requirement whether to continue or go back.": "להחליט לפי הדרישה אם להמשיך או לחזור.",
+  "Before your next release, write one return condition you can observe, try the way back, and name who decides.": "לפני השחרור הבא שלכם כתבו תנאי חזרה אחד שאפשר לראות, נסו את הדרך חזרה וקבעו מי מחליט.",
+  "It is Friday evening, the release is out, and 9 999 ₽ shows the previous payment. With no return condition and no tried way back, the team argues instead of acting.": "ערב סוף השבוע: השחרור יצא, וב־9,999 ₽ מוצג התשלום הקודם. בלי תנאי חזרה ובלי דרך חזרה שנוסתה, הצוות מתווכח במקום לפעול.",
+  "Your task": "המשימה שלכם"
 }

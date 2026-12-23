@@ -53,7 +53,13 @@ export const stage: LearnerGuide = {
   summary:
     'You will check whether the limit-credit-amount change produced the outcome promised by the intent, and decide what to do next: keep, improve, or roll back.',
   output:
-    'File openspec/changes/limit-credit-amount/observation.md: outcome from the intent, what we measure, where the number comes from, baseline value, target, when and who looks, what was observed, another explanation with a check, decision: keep, improve, or roll back, and new intent.',
+    'File openspec/changes/limit-credit-amount/observation.md: what the intent promised, what was observed, another explanation with a check, the decision and the new intent.',
+  learning: [
+    'Check the outcome the intent promised, not the release itself.',
+    'Test another explanation before deciding.',
+  ],
+  application:
+    'For your own change, name the number that shows the promised outcome and when you will check it.',
   check: [
     {
       id: 'observation-facts-filled',
@@ -87,6 +93,9 @@ export const stage: LearnerGuide = {
   steps: [
     {
       title: 'Observation in observation.md',
+      why: 'The release passed. Two weeks later nobody knows whether clients still see a payment for an out-of-bound amount, although the intent promised to remove it.',
+      actionHeadings: { 1: 'Your task' },
+      exampleBeforeTask: true,
       links: [
         [
           'Google SRE: monitoring distributed systems',
@@ -118,7 +127,7 @@ export const stage: LearnerGuide = {
         },
       ],
       result:
-        'In <code>openspec/changes/limit-credit-amount/observation.md</code> there is an observation record: outcome from the intent, decision, and new intent.',
+        'In <code>openspec/changes/limit-credit-amount/observation.md</code> the decision and the new intent are recorded.',
       trouble:
         'If the data do not confirm the target, do not bend the record to fit the decision: check the other explanation and leave the decision to a person.',
       advanced: null,

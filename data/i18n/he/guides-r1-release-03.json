@@ -1,6 +1,6 @@
 {
   "Diagram scrolls horizontally in a narrow window": "תרשים עם גלילה אופקית בחלון צר",
-  "File release.md in the limit-credit-amount change folder: version and full SHA, learning environment, checks before release with a link to verification.md, post-release check, who decided, return condition, tested way back, and decision: continue the release or stop and go back.": "הקובץ release.md בתיקיית השינוי limit-credit-amount: גרסה ו־SHA מלא, סביבה לימודית, בדיקות לפני השחרור עם קישור ל־verification.md, בדיקה לאחר השחרור, מי החליט, תנאי החזרה, דרך נבדקת לחזרה והחלטה: להמשיך בשחרור או לעצור ולחזור.",
+  "Submit release.md from the limit-credit-amount change folder.": "הגישו את release.md מתיקיית השינוי limit-credit-amount.",
   "Final self-check": "בדיקה עצמית סופית",
   "Keep release.md in the OpenSpec change folder next to verification.md and the requirements: validate accepts the file.": "שמרו את release.md בתיקיית השינוי של OpenSpec לצד verification.md והדרישות: validate מקבל את הקובץ.",
   "What to prepare": "מה להכין",
@@ -20,7 +20,7 @@
   "not a model": "לא מודל",
   "invalid input": "קלט שגוי",
   "no deviations": "אין חריגות",
-  "open the requirements folder with the change and the code folder after the workshop. Required:": "פתחו את תיקיית הדרישות עם השינוי ואת תיקיית הקוד לאחר הסדנה. נדרשים:",
+  "you need": "נדרשים",
   "cancels it with a new commit, then": "מבטל אותו בקומיט חדש, ואז",
   "relative to": "ביחס לקובץ",
   "before the next step. Write the commands, output, and result into": "לפני השלב הבא. את הפקודות, הפלט והתוצאה רשמו בקובץ",

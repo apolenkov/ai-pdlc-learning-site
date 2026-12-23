@@ -16,7 +16,7 @@
   "The diagram scrolls in a narrow window": "התרשים נגלל בחלון צר",
   "Are the status, links to the requirement and change, and the revisit condition “Revisit if” stated?": "האם צוינו הסטטוס, קישורים לדרישה ולשינוי ותנאי בחינה מחדש ״לבחון מחדש, אם״?",
   "Learning constraint: access to the bank system is closed; the calculator service gives the page the limits. Two options: the page checks the amount itself or the service checks it against fresh limits. Criteria: personal data, freshness of limits, working offline, verifiability. Decision: the page checks the amount itself, status proposed. Check: limits 10 000 and 100 000 000 ₽ inclusive, out of range an error and “—”.": "אילוץ לימודי: הגישה למערכת הבנק סגורה, שירות המחשבון מספק לעמוד את הגבולות. שתי אפשרויות: העמוד בודק את הסכום בעצמו או השירות בודק אותו לפי גבולות עדכניים. קריטריונים: נתונים אישיים, רעננות הגבולות, עבודה ללא חיבור, יכולת בדיקה. החלטה: העמוד בודק את הסכום בעצמו, סטטוס מוצע. בדיקה: גבולות 10 000 ו-100 000 000 ₽ כולל, מחוץ לטווח שגיאה ו-״—״.",
-  "The design.md file in the limit-credit-amount change folder: two options, criteria, decision, consequences, and a check; status “proposed” until the architect approves it.": "הקובץ design.md בתיקיית השינוי limit-credit-amount: שתי אפשרויות, קריטריונים, החלטה, השלכות ובדיקה; הסטטוס ״מוצע״ עד לאישור הארכיטקט.",
+  "Submit design.md from the limit-credit-amount change folder.": "הגישו את design.md מתיקיית השינוי limit-credit-amount.",
   "File openspec/changes/limit-credit-amount/design.md: one architectural decision about when the calculator receives new limits — two options, criterion assessment, ADR, consequences, check, and revisit conditions; status “proposed” until the architect approves it.": "הקובץ openspec/changes/limit-credit-amount/design.md: החלטה ארכיטקטונית אחת בשאלה מתי המחשבון מקבל מגבלות חדשות — שתי אפשרויות, הערכה לפי קריטריונים, ADR, השלכות, בדיקה ותנאי בחינה מחדש; הסטטוס ״מוצע״ עד לאישור הארכיטקט.",
   "Final self-check": "בדיקה סופית",
   "What to prepare": "מה להכין",
@@ -33,10 +33,10 @@
   "the intent “Amount limit from the bank system”": "במסמך הכוונה ״מגבלת הסכום ממערכת הבנק״",
   "with a commit and take it through a merge request (Merge Request, MR) with the architect's comment. The development workshop needs the accepted version of the requirements — the new": "בקומיט והעבירו אותו דרך בקשת מיזוג (Merge Request, MR) עם הערת הארכיטקט. בסדנת הפיתוח נדרשת גרסה מאושרת של הדרישות —",
   "a short architectural decision record: title, status, context, decision, and consequences.": "תיעוד קצר של החלטה ארכיטקטונית: כותרת, סטטוס, הקשר, החלטה והשלכות.",
-  "there is one architectural decision: two options, criterion assessment, ADR, consequences, check, and revisit conditions; the other change files and code are untouched.": "נמצאת החלטה ארכיטקטונית אחת: שתי אפשרויות, הערכה לפי קריטריונים, ADR, השלכות, בדיקה ותנאי בחינה מחדש; שאר קבצי השינוי והקוד נותרו ללא שינוי.",
+  "there is one architectural decision; the other files are untouched.": "נמצאת החלטה ארכיטקטונית אחת; שאר הקבצים נותרו ללא שינוי.",
   "limits from the bank": "גבולות ממערכת",
   "on the page": "בעמוד",
-  "open your requirements folder after step 5 “Product context” or branches 6a/6b. You need": "פתחו את תיקיית הדרישות שלכם לאחר שלב 5 ״הקשר המוצר״ או הענפים 6א/6ב. נדרשים",
+  "you need": "נדרשים",
   "after this MR.": "החדש לאחר MR זה.",
   "a property used to compare options: security, data locality, complexity, verifiability.": "מאפיין שלפיו משווים אפשרויות: אבטחה, מקומיות הנתונים, מורכבות ויכולת בדיקה.",
   "verifiability": "יכולת בדיקה",
@@ -47,5 +47,10 @@
   "Development · Architecture and design · AI PDLC Learning": "פיתוח · ארכיטקטורה ותכן · AI PDLC Learning",
   "“Architecture and design” is a short lesson after requirements: one architectural decision in design.md and an ADR, two options, criteria, consequences, and a check.": "״ארכיטקטורה ותכן״ — שיעור קצר לאחר הדרישות: החלטה ארכיטקטונית אחת ב‑design.md וב‑ADR, שתי אפשרויות, קריטריונים, השלכות ובדיקה.",
   "Continue “Development workshop” →": "המשיכו אל ״סדנת פיתוח״ ←",
-  "Start": "להתחיל"
+  "Start": "להתחיל",
+  "Compare two options by the same criteria.": "להשוות בין שתי אפשרויות לפי אותם קריטריונים.",
+  "Record the decision with a condition to revisit it.": "לתעד החלטה עם תנאי לבחינה מחדש.",
+  "In a task of your own with two workable ways, record both, compare them by criteria, and name when to revisit the choice.": "במשימה שלכם עם שתי דרכים ישימות תעדו את שתיהן, השוו לפי קריטריונים וציינו מתי לבחון את הבחירה מחדש.",
+  "The limits now come from the bank system. One developer checks the amount on the page, another expects the server to. A record with two options settles this before code.": "גבולות הסכום מגיעים עכשיו ממערכת הבנק. מפתח אחד בודק את הסכום בעמוד, אחר מצפה שהשרת יבדוק. רשומה עם שתי אפשרויות מכריעה בזה לפני הקוד.",
+  "Your task": "המשימה שלכם"
 }

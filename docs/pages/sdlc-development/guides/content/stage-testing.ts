@@ -55,7 +55,13 @@ export const stage: LearnerGuide = {
   summary:
     'You will build a verification plan for limit-credit-amount in verification.md from the accepted requirements and show what the result proves at the revision.',
   output:
-    'File openspec/changes/limit-credit-amount/verification.md: checks for clearing results on an error after success and restoring them, and the outcome at the revision; the bank system failure is a question for the product owner; the intentional code error is described.',
+    'File openspec/changes/limit-credit-amount/verification.md: checks for clearing results on an error after success and restoring them, and the outcome at the revision; the intentional code error is described.',
+  learning: [
+    'Turn a requirement into checks with data and an expected result.',
+    'Tie each outcome to a code revision.',
+  ],
+  application:
+    'For one requirement of your own, write the boundary, invalid input, external failure, and where each is checked.',
   check: [
     {
       id: 'verification-columns',
@@ -92,6 +98,9 @@ export const stage: LearnerGuide = {
   steps: [
     {
       title: 'Verification plan in verification.md',
+      why: 'The developer says “it works”. The product owner asks whether 9 999 ₽ still shows the old payment. A table with data, expected result and revision answers that.',
+      actionHeadings: { 1: 'Your task' },
+      exampleBeforeTask: true,
       links: [
         [
           'ISTQB: boundary value analysis (Syllabus)',
@@ -119,7 +128,7 @@ export const stage: LearnerGuide = {
         },
       ],
       result:
-        'In <code>openspec/changes/limit-credit-amount/verification.md</code> the verification plan for clearing results and restoring them is recorded, together with the outcome at the revision; the bank system failure is a question for the product owner; the intentional code error is described and performed.',
+        'In <code>openspec/changes/limit-credit-amount/verification.md</code> every check has an outcome at the revision.',
       trouble:
         'If the expected result is not in the requirement, it is a question for the product owner. Do not mark an unconfirmed check as passed; repeat it after a code change.',
       advanced: null,

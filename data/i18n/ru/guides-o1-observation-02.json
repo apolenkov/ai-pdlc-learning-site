@@ -24,7 +24,7 @@
   "Example · observation.md (learning)": "Пример · observation.md (учебный)",
   "Template · observation.md (complete your file)": "Шаблон · observation.md (дополните свой файл)",
   "In": "В",
-  "there is an observation record: outcome from the intent, decision, and new intent.": "лежит запись наблюдения: результат из замысла, решение и новый замысел.",
+  "the decision and the new intent are recorded.": "записаны решение и новый замысел.",
   "If the data do not confirm the target, do not bend the record to fit the decision: check the other explanation and leave the decision to a person.": "Если данные не подтверждают цель, не подгоняйте запись под решение: проверьте другое объяснение и оставьте решение человеку.",
   "Course map": "Карта курса",
   "“Observing the outcome” — a short lesson after the release decision: an observation record in observation.md, outcome from the intent, measure, baseline value, target, what was observed, another explanation, decision, and new intent.": "«Наблюдение за результатом» — короткий урок после решения о выпуске: запись наблюдения в observation.md, результат из замысла, мера, значение до, цель, что увидели, другое объяснение, решение и новый замысел.",
@@ -37,5 +37,10 @@
   "Observable result": "Наблюдаемый результат",
   "Moving between guides": "Переход между инструкциями",
   "← Back to the learning path": "← К учебному маршруту",
-  "Course map →": "Карта курса →"
+  "Course map →": "Карта курса →",
+  "Check the outcome the intent promised, not the release itself.": "Проверять обещанный замыслом результат, а не факт выпуска.",
+  "Test another explanation before deciding.": "Проверять другое объяснение до решения.",
+  "For your own change, name the number that shows the promised outcome and when you will check it.": "Для своего изменения назовите число, которое покажет обещанный результат, и когда вы его проверите.",
+  "The release passed. Two weeks later nobody knows whether clients still see a payment for an out-of-bound amount, although the intent promised to remove it.": "Выпуск прошёл. Через две недели никто не знает, видят ли клиенты платёж за сумму вне границ, хотя замысел обещал это убрать.",
+  "Your task": "Ваше задание"
 }
