@@ -39,7 +39,7 @@
   "Not written down — not agreed": "Не записано — не согласовано",
   "Accepted — after approval": "Принято — после одобрения",
   "One check": "Одна проверка",
-  "The change folder holds the meaning of the request and the requirements delta. The architect adds the decision on a trigger or when there is a dispute.": "В папке изменения лежат смысл запроса и разница в требованиях; решение добавляет архитектор по признакам или при споре.",
+  "The change folder holds the meaning of the request and the requirements delta (what changes). The architect adds the decision on a trigger or when there is a dispute.": "В папке изменения лежат смысл запроса и разница в требованиях; решение добавляет архитектор по признакам или при споре.",
   "3. Review: human approval": "3. Проверка: одобрение людей",
   "People's approval": "Одобрение людей",
   "In the training example, the product owner gives the approval and the analyst and tech lead leave comments. The architect joins on a trigger or when there is a dispute.": "В учебном примере одобрение ставит владелец продукта, комментарии — аналитик и техлид; архитектор подключается по признакам или при споре.",

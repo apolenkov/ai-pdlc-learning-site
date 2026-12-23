@@ -31,7 +31,7 @@
   "One source of requirements": "מקור אחד לדרישות",
   "One product, two code repositories, and one Store. The metarepository provides context and links. OpenSpec does not run clone, pull, or push for you.": "מוצר אחד, שני מאגרי קוד ו-Store אחד. מאגר־העל מספק הקשר וקישורים. OpenSpec אינו מריץ clone, pull או push בשבילכם.",
   "One task at a time with the product team.": "משימה אחת בכל פעם עם צוות המוצר.",
-  "Use one checkout directory per Store on each machine. A second Store clone or worktree with the same ID cannot be registered (": "השתמשו בתיקיית checkout אחת לכל Store בכל מכונה. clone שני של Store או worktree עם אותו ID אינו ניתן לרישום (",
+  "Use one checkout directory per Store on each machine. A second Store clone or worktree (an extra working folder) with the same ID cannot be registered (": "השתמשו בתיקיית checkout אחת לכל Store בכל מכונה. clone שני של Store או worktree (תיקיית עבודה נוספת) עם אותו ID אינו ניתן לרישום (",
   "The organizer installs skills for the team's tools once. For Claude Code and Codex, run this from the root of each code repository:": "המארגן מתקין פעם אחת מיומנויות לכלי הצוות. עבור Claude Code ו-Codex, הריצו זאת משורש כל מאגר קוד:",
   "Primary location": "המיקום העיקרי",
   "A separate Git repository: openspec/specs and openspec/changes.": "מאגר Git נפרד: openspec/specs ו-openspec/changes.",

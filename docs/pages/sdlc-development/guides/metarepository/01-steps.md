@@ -2,7 +2,7 @@
 
 Open `README.md` of the metarepository. At its root, read `CONTEXT.md` — product boundaries and vocabulary — and `AGENTS.md`, then in the product record `product.yaml` to find the owners and links. Make sure the task ID points to the right product and that the links to the Store <code class="meta-token">product-specs</code> and both code repositories, <code class="meta-token">web</code> and <code class="meta-token">api</code>, are available. If a link or owner is unknown, ask the organizer before working with code.
 
-## Step 2. Check out the verified code version {#workspace}
+## Step 2. Get the verified code version {#workspace}
 
 Each affected code repository needs a verified revision: a shared Store and change ID do not replace its SHA. For analysis, use the selected code snapshot with read-only access for the agent. A detached `HEAD` alone does not prevent file changes; the execution environment enforces read-only access. Record the SHA for each repository.
 
@@ -88,7 +88,7 @@ Example task `EXP-001`: the user needs to export only filtered rows to CSV. The 
 
 **Prepare the change.** If the change has not yet been created in [“Store setup and connection”](#store), create it from the code repository checkout. The `store:` line directs the command to Store.
 
-Next, an agent follows the [OpenSpec spec-driven schema](https://openspec.dev/docs/schemas/spec-driven) to prepare `proposal.md`, a delta specification in `specs/` and `tasks.md`. `design.md` is authored by the architect when required by the schema or when there is disagreement. EXP-001 affects two services, so a `design.md` is needed. Acceptance covers filtering, an empty result, and CSV format. There are no local `specs` and `changes` directories in the code repositories. The change and its archive live in Store.
+Next, an agent follows the [OpenSpec spec-driven schema](https://openspec.dev/docs/schemas/spec-driven) to prepare `proposal.md`, a delta specification (only the changes) in `specs/` and `tasks.md`. `design.md` is authored by the architect when required by the schema or when there is disagreement. EXP-001 affects two services, so a `design.md` is needed. Acceptance covers filtering, an empty result, and CSV format. There are no local `specs` and `changes` directories in the code repositories. The change and its archive live in Store.
 
 **Push the change to Store.** Commit the change on a separate Store branch and push it. Until then, it exists only in your checkout. In step 5, open an MR for the requirements from this branch. Commands for pushing the branch are in [“Store setup and connection”](#store)).
 
