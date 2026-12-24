@@ -1,15 +1,16 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+
 import { alignLocalNarration } from '../../../video/_shared/pilot-en/align-local-narration.ts';
+import { makeWave, readWave } from '../../../video/_shared/pilot-en/wave.ts';
 import {
+  type BlockR1RetimingSettings,
   retimeBlockR1Audio,
   retimeBlockR1Captions,
-  type BlockR1RetimingSettings,
 } from '../../../video/block-r1/pilot-en/retime.ts';
-import { makeWave, readWave } from '../../../video/_shared/pilot-en/wave.ts';
 
 function fixtureDirectory(prefix: string): string {
   return mkdtempSync(join(tmpdir(), prefix));

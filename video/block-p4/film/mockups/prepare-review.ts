@@ -1,7 +1,7 @@
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { resolve, relative, join } from 'node:path';
 const base = fileURLToPath(new URL('.', import.meta.url));
 const film = resolve(base, '..');
 const outArg = process.argv[2];

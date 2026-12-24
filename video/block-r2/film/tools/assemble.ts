@@ -7,8 +7,8 @@
 // node tools/assemble.ts # renders/block-r2-720p.mp4 (crf 31; mono master — audio copied) and renders/block-r2.sha256
 // A stereo master is not accepted: for "voice only" the audio is AAC-LC mono 48 kHz 128k, no second AAC 64k pass is applied.
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 

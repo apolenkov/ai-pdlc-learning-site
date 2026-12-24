@@ -4,8 +4,8 @@
 // node tools/assemble.ts --plan # only check renders/block-r4legacy.mp4 duration against scenes.json
 // node tools/assemble.ts # renders/block-r4legacy-720p.mp4 (crf 31, AAC 64k mono) and renders/block-r4legacy.sha256
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 

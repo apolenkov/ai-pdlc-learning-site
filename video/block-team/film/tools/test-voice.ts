@@ -1,19 +1,20 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
 import {
-  MODEL,
-  SPEED,
-  VOICE,
   blockOrder,
   generateVoice,
+  MODEL,
   parseBlocks,
   requestBody,
   selectIds,
+  SPEED,
+  VOICE,
 } from './voice.ts';
 
 const tools = dirname(fileURLToPath(import.meta.url));

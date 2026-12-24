@@ -5,6 +5,7 @@ import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
+
 import type { DuckReceipt } from '../../../video/_shared/tools/sfx-receipt.ts';
 
 const GATE = resolve(import.meta.dirname, '../../../video/_shared/tools/sfx-gate.ts');

@@ -1,9 +1,9 @@
-import { aiFoundations } from './glossary/ai-foundations.ts';
-import { requirementsProcess } from './glossary/requirements-process.ts';
 import { aiControls } from './glossary/ai-controls.ts';
+import { aiFoundations } from './glossary/ai-foundations.ts';
 import { deliveryPlanning } from './glossary/delivery-planning.ts';
+import { requirementsProcess } from './glossary/requirements-process.ts';
 import { workingEnvironment } from './glossary/working-environment.ts';
-import { helpReferenceRoles, helpReferenceRoleGroups } from './roles.ts';
+import { helpReferenceRoleGroups, helpReferenceRoles } from './roles.ts';
 import type { HelpReferenceCatalog, ReferenceRole, ReferenceSource } from './types.ts';
 
 const sources: readonly ReferenceSource[] = [

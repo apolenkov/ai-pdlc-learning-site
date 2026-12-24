@@ -358,14 +358,10 @@ const assertActions = (actions: string): void => {
   assert.match(actions, /Модель \(ИИ\)/u, 'the AI boundary is named in the step');
   assert.match(
     actions,
-    /npm exec openspec -- validate limit-credit-amount --strict --store sdd-credit-calculator-product-meta/u,
-    'OpenSpec validation accepts the change with release.md',
+    /npm exec openspec -- validate --all --strict --no-interactive --store sdd-credit-calculator-product-meta/u,
+    'OpenSpec validation rechecks the Store after the archive, with release.md',
   );
-  assert.match(
-    actions,
-    /Change &#39;limit-credit-amount&#39; is valid/u,
-    'expected validation result',
-  );
+  assert.match(actions, /0 failed/u, 'expected validation result');
   assertIntentLinks(actions, {
     html: 'intent page is linked',
     markdown: 'direct markdown is linked',

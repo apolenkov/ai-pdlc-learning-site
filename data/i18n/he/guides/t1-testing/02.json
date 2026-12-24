@@ -15,6 +15,7 @@
   "not from code": "לא מהקוד",
   "invalid input": "קלט שגוי",
   "Expected": "מצופה",
+  "Expected: the summary line shows": "מצופה: בשורת הסיכום",
   "you need": "נדרשים",
   "Open the accepted change:": "פתחו את השינוי שהתקבל:",
   "a verification plan in the change folder: requirement, condition, data, expected result, where it is checked, and the outcome at the revision.": "תוכנית בדיקות בתיקיית השינוי: דרישה, תנאי, נתונים, תוצאה צפויה, איפה בודקים ותוצאה בגרסה.",

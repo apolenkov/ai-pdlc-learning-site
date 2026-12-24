@@ -5,8 +5,8 @@
 // node tools/assemble.ts --plan # only check the duration of renders/block-p4.mp4 against scenes.json
 // node tools/assemble.ts # renders/block-p4-720p.mp4 (crf 31; mono master — audio copied, stereo — AAC 64k mono) and renders/block-p4.sha256
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 

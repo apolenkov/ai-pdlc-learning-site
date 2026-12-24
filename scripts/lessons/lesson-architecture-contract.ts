@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { checkTexts } from '../guides/check-texts.ts';
 import {
   assertLessonFrame,
+  type GuideShape,
   lessonParts,
   section,
-  type GuideShape,
 } from './lesson-contract-common.ts';
 
 export const designFile = 'openspec/changes/limit-credit-amount/design.md';

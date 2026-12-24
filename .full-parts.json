@@ -1,0 +1,8 @@
+{
+  "whole": "npm run check:full",
+  "parts": {
+    "tests": "npm run check:full:tests",
+    "stages": "npm run check:full:stages",
+    "site": "npm run check:full:site"
+  }
+}

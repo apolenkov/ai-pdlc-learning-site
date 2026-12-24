@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+
 import {
   HOVER_DELAY,
   hoverByScene,
-  planEvents,
   phraseStart,
-  timelineScenes,
+  planEvents,
   type SceneEntry,
+  timelineScenes,
 } from '../../../video/_shared/tools/sfx-plan.ts';
 
 const align = (text: string) => ({

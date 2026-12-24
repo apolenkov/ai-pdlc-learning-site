@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+
 import { scene03, scene05, type State } from './scene-data.ts';
 
 // Generates isolated review artifacts only; never imports production timing or audio.

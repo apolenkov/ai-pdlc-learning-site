@@ -11,7 +11,8 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { HARD, NEAR, PUNCT, detectSilences, parseSilences } from './vo-gaps.ts';
+
+import { detectSilences, HARD, NEAR, parseSilences, PUNCT } from './vo-gaps.ts';
 
 export const SR = 44100;
 export const TARGET = { sentence: 0.3, soft: 0.13, off: 0.1, head: 0.08, tail: 0.15 };

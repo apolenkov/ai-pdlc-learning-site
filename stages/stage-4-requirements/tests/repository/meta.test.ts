@@ -14,6 +14,7 @@ import { readLock } from "../../scripts/config.js";
 import {
   assertInheritedTraceability,
   readPlanningProvenance,
+  requireInheritedFile,
 } from "../../scripts/course/course-context.js";
 
 const root = resolve(import.meta.dirname, "../..");
@@ -82,7 +83,11 @@ test("prepared personal context separates planning provenance from the service p
   assert.equal(provenance.source.workspace, ".workspace/planning/stage-3");
   assert.ok(provenance.imports.activeChanges.length >= 1);
   assert.deepEqual(provenance.imports.activeChanges, [...provenance.imports.activeChanges].sort());
-  await Promise.all(provenance.files.map((file) => access(resolve(root, file.path))));
+  await Promise.all(
+    provenance.files.map((file) =>
+      requireInheritedFile(root, file.path, provenance.imports.activeChanges),
+    ),
+  );
   provenance.imports.activeChanges.forEach((change) => {
     assert.ok(
       provenance.files.some(({ path }) => path === `openspec/changes/${change}/tasks.md`),

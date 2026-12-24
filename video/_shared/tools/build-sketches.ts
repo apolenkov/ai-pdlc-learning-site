@@ -2,9 +2,9 @@
 // Builds kit/sketches.js (window.SKETCHES = { name: "<svg…>" }) from assets/sketches/*.svg.
 //   node tools/build-sketches.ts           -> kit/sketches.js
 // node tools/build-sketches.ts --sheet[=name.png] -> also a sheet overview assets/sketches/<name> (default contact-sheet.png; headless Chrome, path in $CHROME)
-import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -47,7 +47,7 @@ const minify = (s: string) => s.replace(/>\s+</g, '><').trim();
 
 /** The text of kit/sketches.js comes from "sketch name, SVG path" pairs in the given order. */
 export const bundle = (sketches: [name: string, file: string][]) =>
-  '/* ГЕНЕРИРУЕТСЯ: node tools/build-sketches.ts из assets/sketches/*.svg. Руками не править. */\n' +
+  '/* GENERATED: node tools/build-sketches.ts from assets/sketches/*.svg. Do not edit by hand. */\n' +
   'window.SKETCHES = {\n' +
   sketches
     .map(

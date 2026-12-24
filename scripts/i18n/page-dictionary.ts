@@ -4,7 +4,7 @@ import { readGuideScript } from '../guides/guide-content.ts';
 import { lessonIdOf, lessonRouteBlock } from '../guides/lesson-page.ts';
 import { bundleBrowserScript } from '../lib/bundle-browser-script.ts';
 import { normalizeTranslationText, type TranslationDictionary } from './core.ts';
-import { translateHtml, type HtmlTranslationOptions } from './html.ts';
+import { type HtmlTranslationOptions, translateHtml } from './html.ts';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const SCRIPTS_OF_A_LESSON = ['course-motion.ts', 'guides/assets/video/guide-video.ts'];

@@ -1,22 +1,29 @@
 version: 2
+
+multi-ecosystem-groups:
+  all-updates:
+    schedule:
+      interval: 'cron'
+      cronjob: '0 9 1,15 * *'
+
 updates:
-  - package-ecosystem: "npm"
-    directory: "/"
+  - package-ecosystem: 'npm'
+    directory: '/'
     schedule:
-      interval: "monthly"
+      interval: 'cron'
+      cronjob: '0 9 1,15 * *'
     open-pull-requests-limit: 1
     cooldown:
       default-days: 7
-    groups:
-      all-updates:
-        patterns: ["*"]
-  - package-ecosystem: "github-actions"
-    directory: "/"
+    patterns: ['*']
+    multi-ecosystem-group: 'all-updates'
+  - package-ecosystem: 'github-actions'
+    directory: '/'
     schedule:
-      interval: "monthly"
+      interval: 'cron'
+      cronjob: '0 9 1,15 * *'
     open-pull-requests-limit: 1
     cooldown:
       default-days: 7
-    groups:
-      all-updates:
-        patterns: ["*"]
+    patterns: ['*']
+    multi-ecosystem-group: 'all-updates'

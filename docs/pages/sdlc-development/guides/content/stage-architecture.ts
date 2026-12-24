@@ -1,5 +1,5 @@
-import courseNames from '../../course-names.json' with { type: 'json' };
 import type { LearnerGuide } from '../../../../../scripts/learner-guide-types.ts';
+import courseNames from '../../course-names.json' with { type: 'json' };
 
 const designExample = `# Design: limit-credit-amount
 

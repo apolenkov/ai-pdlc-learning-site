@@ -3,6 +3,7 @@
   "the post-release check, the basis from the requirement, and who decided what.": "проверку после выпуска, основание из требования, кто и что решил.",
   "Check the record form in OpenSpec:": "Проверьте форму записи в OpenSpec:",
   "Expected": "Ожидается",
+  "Expected: the summary line shows": "Ожидается: в итоговой строке",
   "; the command checks form, not whether the release decision is right.": "; команда проверяет форму, а не правильность решения о выпуске.",
   "Example · release.md for a successful release (learning)": "Пример · release.md успешного выпуска (учебный)",
   "Template · release.md (complete your file)": "Шаблон · release.md (дополните свой файл)",

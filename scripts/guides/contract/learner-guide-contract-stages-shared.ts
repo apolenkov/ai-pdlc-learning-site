@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
-import { checkTexts } from '../check-texts.ts';
-import { withoutTags } from '../../lib/html-text.ts';
-import { prose, leafTexts, examples } from './learner-guide-contract-common.ts';
+
 import type { GuideId, LearnerGuides, LearnerStep } from '../../learner-guide-types.ts';
+import { withoutTags } from '../../lib/html-text.ts';
+import { checkTexts } from '../check-texts.ts';
+import { examples, leafTexts, prose } from './learner-guide-contract-common.ts';
 
 const ADVANCED_STEPS: Record<GuideId, readonly number[]> = {
   '0': [],

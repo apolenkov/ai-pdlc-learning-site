@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+
 import { scene03, scene05 } from './scene-data.ts';
 const base = fileURLToPath(new URL('.', import.meta.url));
 const source = (path: string) => readFileSync(base + path, 'utf8');

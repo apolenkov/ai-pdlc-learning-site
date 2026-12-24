@@ -1,20 +1,21 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+
 import {
   buildFilterGraph,
   buildFreezeFilter,
+  derivedTime,
   planTimeline,
   timelineDuration,
-  derivedTime,
 } from './retime-engine.ts';
-import { getPlan, sceneNames } from './retime-scenes-05-14.ts';
 import {
   getPlan as getV3Plan,
   getPosterFrame,
-  sceneNamesForArgs,
   sceneNames as v3SceneNames,
+  sceneNamesForArgs,
 } from './retime-recordings.ts';
 import { getPlan as getScene01Plan } from './retime-scene-01.ts';
+import { getPlan, sceneNames } from './retime-scenes-05-14.ts';
 
 await test('holds the last source frame to fit the next scene anchor', () => {
   const segments = planTimeline(

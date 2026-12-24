@@ -3,9 +3,10 @@
 // Width 1664 CSS at DPR 2 → assets/page/page.jpg (3328 px). Coordinates in assets/page/rects.json — in units
 // kit/pagewin.js: x = CSS + 128 (page sits in the 1920 frame with 128 offset), y = CSS. Page height
 // script writes into kit/pagewin.css. Animations disabled so the frame doesn't depend on the snapshot moment
-import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
 import puppeteer from 'puppeteer-core';
 
 const url = process.argv[2];

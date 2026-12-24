@@ -1,4 +1,4 @@
-// сцена 3 · Намерение и план · камера Y 773 (s 1,15) → раздел 02 (шов со сценой 4); прожектор на разделе 01
+// scene 3 · Intent and plan · camera Y 773 (s 1.15) → section 02 (seam with scene 4); spotlight on section 01
 const { R } = PageWin;
 const W = PageWin.begin(L, { cam: { Y: 773, s: 1.15 }, spot: R.intent });
 const HDR = [1380, R.intent.y + 48], [C1, C2] = R.intentCards;
@@ -10,4 +10,4 @@ W.ring(C2, c, DUR - 1.4);
 W.call("Курс", { to: HDR, side: "center", at: c + 0.05, until: f - 0.3 });
 W.call("Четыре шага", { to: HDR, side: "center", at: f, until: DUR - 1.4 });
 W.moveCam(DUR - 1.2, 1.1, { Y: 1155, s: 1.15 });
-W.hopSpot(R.analysis, DUR - 1.2, DUR - 0.5);   // проявление 0,4 с заканчивается до конца сцены
+W.hopSpot(R.analysis, DUR - 1.2, DUR - 0.5);   // the 0.4 s fade-in finishes before the end of the scene

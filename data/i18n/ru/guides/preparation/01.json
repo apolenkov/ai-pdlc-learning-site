@@ -24,7 +24,7 @@
   "Jira for the change": "Jira для изменения",
   "Git, SSO and permissions for a personal branch and a merge request": "Git, SSO и права на личную ветку и запрос на слияние",
   ". Both personal branches and the merge request stay in your fork — your own copy of the repository on the server. Node.js 26 LTS (OpenSpec minimum: 22.20.0) and": ". Обе личные ветки и запрос остаются в вашем форке — своей копии репозитория на сервере. Node.js 26 LTS (минимум для OpenSpec — 22.20.0) и",
-  "install before step 3 “Change with OpenSpec”; the commands are in the steps below.": "установите до шага 3 «Изменение в OpenSpec»; команды — в шагах ниже.",
+  "install before step 3 “Change with OpenSpec”; the commands are on the linked resources page.": "установите до шага 3 «Изменение в OpenSpec»; команды — на странице ресурсов по ссылке.",
   "open your requirements folder after step 5 “Product context”. You need": "откройте свою папку требований после шага 5 «Контекст продукта». Нужны",
   "VS Code and OpenSpec CLI": "VS Code и OpenSpec CLI",
   "Together — prepare": "Вместе — подготовьте",

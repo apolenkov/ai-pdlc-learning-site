@@ -1,7 +1,12 @@
+import { readdir, readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+
 import type { PlanningProvenance } from "./planning-provenance.js";
-import { requireFile } from "./planning-provenance.js";
+import { requireInheritedFile } from "./planning-provenance.js";
 
 const TRACEABILITY_COLUMN_COUNT = 7;
+const changesArchiveRoot = "openspec/changes/archive";
+const archivedChangeDir = /^\d{4}-\d{2}-\d{2}-.+$/u;
 
 type TraceabilityRow = Readonly<{
   requirement: string;
@@ -113,14 +118,49 @@ type SpecTraceabilityContext = Readonly<{
   provenance: PlanningProvenance;
 }>;
 
+/**
+ * Requirements that already archived Changes brought into this main spec, read from the
+ * archive folders themselves: they also cover the learner's own Change, which the import
+ * manifest never lists, because `openspec archive` merges such a delta into the main spec.
+ */
+async function archivedRequirementNames(
+  projectRoot: string,
+  mainSpecPath: string,
+  provenance: PlanningProvenance,
+): Promise<ReadonlySet<string>> {
+  const mainSpecsPrefix = `${provenance.imports.mainSpecsRoot}/`;
+  if (!mainSpecPath.startsWith(mainSpecsPrefix)) return new Set();
+  const rest = mainSpecPath.slice(mainSpecsPrefix.length);
+  const entries = await readdir(resolve(projectRoot, changesArchiveRoot)).catch((): string[] => []);
+  const archivedNames = await entries.reduce<Promise<string[]>>(
+    async (previous, entry) => {
+      const names = await previous;
+      if (!archivedChangeDir.test(entry)) return names;
+      const path = `${changesArchiveRoot}/${entry}/specs/${rest}`;
+      const spec = await readFile(resolve(projectRoot, path), "utf8").catch(() => undefined);
+      return spec === undefined ? names : [...names, ...requirementNames(spec, path)];
+    },
+    Promise.resolve([] as string[]),
+  );
+  return new Set(archivedNames);
+}
+
 async function assertSpecTraceability(context: SpecTraceabilityContext): Promise<void> {
   const { projectRoot, specPath, rows, provenance } = context;
   const activeChange = provenance.imports.activeChanges.find((change) =>
     specPath.startsWith(`openspec/changes/${change}/specs/`),
   );
   const owner = activeChange ?? "main specs";
-  const spec = await requireFile(projectRoot, specPath);
+  const spec = await requireInheritedFile(projectRoot, specPath, provenance.imports.activeChanges);
+  const archivedRequirements =
+    activeChange === undefined
+      ? await archivedRequirementNames(projectRoot, specPath, provenance)
+      : new Set<string>();
   requirementNames(spec, specPath).forEach((requirement) => {
+    // After `openspec archive` the main spec also holds the requirements of an archived
+    // Change; that Change owns their rows, so the main-spec owner must not repeat them.
+    // A requirement that only a still-active Change modifies keeps its own main-spec row.
+    if (activeChange === undefined && archivedRequirements.has(requirement)) return;
     assertRequirementRow({ rows, requirement, specPath, owner, activeChange, provenance });
   });
 }

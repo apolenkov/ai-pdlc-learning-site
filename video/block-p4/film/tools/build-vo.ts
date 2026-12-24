@@ -23,11 +23,12 @@ declare const JSON: {
   parse<T = unknown>(input: string): T;
   stringify: typeof globalThis.JSON.stringify;
 };
-import { parseBlocks } from './voice-p4.ts';
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { parseBlocks } from './voice-p4.ts';
 
 const root: Extract<Parameters<typeof copyFileSync>[0], string> = resolve(
   dirname(fileURLToPath(import.meta.url)),

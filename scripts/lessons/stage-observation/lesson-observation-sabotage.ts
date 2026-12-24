@@ -139,7 +139,7 @@ const taskSabotageCases = (): SabotageCase[] => [
   replaceAction(
     'task loses the OpenSpec validation',
     4,
-    'npm exec openspec -- validate limit-credit-amount --strict --store sdd-credit-calculator-product-meta',
+    'npm exec openspec -- validate --all --strict --no-interactive --store sdd-credit-calculator-product-meta',
     'npm exec openspec -- validate',
   ),
   [

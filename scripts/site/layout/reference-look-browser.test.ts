@@ -438,6 +438,9 @@ await test('example and metarepository pages keep a readable column, full-width 
       throw new Error('harness elements are missing');
     return {
       imageWidth: image.getBoundingClientRect().width,
+      frameWidth: scroller.clientWidth,
+      frameScrollHeight: scroller.scrollHeight,
+      frameClientHeight: scroller.clientHeight,
       overflow: getComputedStyle(scroller).overflowX,
       measure: parseFloat(getComputedStyle(prose).maxWidth),
       columns: getComputedStyle(compare).gridTemplateColumns.split(' ').length,
@@ -445,7 +448,12 @@ await test('example and metarepository pages keep a readable column, full-width 
       headerBackground: getComputedStyle(panel).backgroundColor,
     };
   });
-  assert.ok(harness.imageWidth > 3000, 'diagram keeps its natural width');
+  assert.ok(harness.imageWidth > 600, 'the diagram is large enough to read');
+  assert.ok(harness.imageWidth <= harness.frameWidth, 'the diagram is shown whole, not cut off');
+  assert.ok(
+    harness.frameScrollHeight <= harness.frameClientHeight,
+    'nothing is hidden inside the frame: the diagram fits it',
+  );
   assert.equal(harness.overflow, 'auto');
   assert.ok(harness.measure <= 640, 'harness prose measure');
   assert.equal(harness.columns, 2);

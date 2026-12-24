@@ -6,14 +6,15 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readIfExists } from '../../lib/read-if-exists.ts';
+
 import {
-  timelineScenes,
   type SceneEntry,
-  type SfxFileConfig,
   type SfxEventConfig,
+  type SfxFileConfig,
   type SfxKind,
+  timelineScenes,
 } from '../../../video/_shared/tools/sfx-plan.ts';
+import { readIfExists } from '../../lib/read-if-exists.ts';
 import { COURSE_FILM_BLOCKS } from '../course-film/course-film-blocks.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');

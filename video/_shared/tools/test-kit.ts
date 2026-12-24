@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Self-check of the kit's pure functions: timeOf and subtitle splitting. Run: node tools/test-kit.ts
-import { readFileSync } from 'node:fs';
-import vm from 'node:vm';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ctx = {

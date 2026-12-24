@@ -4,6 +4,7 @@
 // Audio: each scene's voice padded with silence to scene duration, then loudnorm −16 LUFS in two passes and a limiter
 // −5.2 dBFS before AAC encoding. Gates: frame count = sum of scenes × 30, both tracks same length, decode without errors,
 // −16 ± 0.5 LUFS, true peak ≤ −4.5 dBTP on the finished file. Poster — frame 0 of the web version, webp 1280×720
+import { spawnSync } from 'node:child_process';
 import {
   appendFileSync,
   copyFileSync,
@@ -13,7 +14,6 @@ import {
   statSync,
   writeFileSync,
 } from 'node:fs';
-import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 
 function fail(message: string): never {

@@ -1,5 +1,6 @@
 import { mkdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+
 import { isMap, isScalar, isSeq, parseDocument } from 'yaml';
 
 const root = new URL('../', import.meta.url);

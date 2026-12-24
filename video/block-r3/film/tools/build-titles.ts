@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Title cards from scenes.json; team and video title — from course-names.json.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 

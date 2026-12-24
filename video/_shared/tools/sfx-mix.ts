@@ -17,16 +17,17 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { isAlignment, isObject, isStrings, parseAs, readAs } from '../json-guards.ts';
 import {
+  type Alignment,
   hoverByScene,
   planEvents,
-  timelineScenes,
-  type Alignment,
   type SceneEntry,
   type SfxFileConfig,
   type SfxKind,
+  timelineScenes,
 } from './sfx-plan.ts';
-import { isAlignment, isObject, isStrings, parseAs, readAs } from '../json-guards.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const SFX = resolve(here, '../sfx');

@@ -53,8 +53,12 @@
 
 - Крупные картинки сайта и роликов перечислены в `scripts/video/release/media-images.json` (путь, размер, sha256), их копии лежат в GitHub Release `course-images-v1`. Недостающие на место кладет `npm run media:fetch`; он сам запускается перед `video:prepare` и `build:site`. Чтобы заменить картинку, загрузите новую в релиз под именем `<первые 12 знаков sha256>-<имя>` (`gh release upload course-images-v1 <файл>`) и обновите ее строку в перечне: пока этого нет, загрузка останавливается и файл не трогает;
 - Учебные комплекты шагов лежат в `stages/`: шесть папок, прежде отдельных репозиториев, влитых вместе с историей (хэши
-  коммитов прежние, на них ссылаются гайды). У каждой свои проверки и правила: корневые проверки сайта папку не читают, её
-  проверяет `.github/workflows/stages.yml` (на GitHub отключён, включить: `gh workflow enable stages.yml`). Слияние такого изменения — обычное (merge commit), не squash и не rebase.
+  коммитов прежние, на них ссылаются гайды). У каждой свои проверки и правила: корневой `npm test` проверок внутри папок
+  не запускает, а лишь сверяется с ними
+  (`scripts/gates/repository/stages-ci.test.ts`, `scripts/gates/quality-gates.test.ts`,
+  `scripts/guides/course-sources.test.ts`); часть тестов внутри папок запускает корневая команда
+  `npm run test:stages`; сами папки целиком проверяет
+  `.github/workflows/stages.yml` (на GitHub отключён, включить: `gh workflow enable stages.yml`). Слияние такого изменения — обычное (merge commit), не squash и не rebase.
   Как выгрузить комплект отдельным репозиторием — в [stages/README.md](../stages/README.md).
 - Ролики: исходники в `video/block-*`; озвучка и mp4 вне Git, в GitHub Release `media-v1` (sha256 — в `sources-manifest.json` и `video-manifest.json`). Озвучку на место кладет `npm run video:fetch-sources`. Общие файлы роликов лежат один раз в `video/_shared`; перед открытием или сборкой ролика выполните `npm run video:prepare` (копии не коммитятся), проверка — `npm run video:check`. Не коммитьте mp4, озвучку и рендеры;
   правила производства — `skills/course-video/SKILL.md`.
@@ -95,4 +99,4 @@ npm test
 npm run typecheck
 ```
 
-По ходу работы запускайте `npm test` и `npm run typecheck`, перед pull request — полный прогон `npm run check:full`. Менялся файл из `mutate` любого `stryker*.json`, его тесты или сам `stryker*.json` — нужен и `npm run check:mutation` (правило — в [CONTRIBUTING.md](CONTRIBUTING.md)). Хуки Git (`lefthook`) не обходите.
+По ходу работы запускайте `npm test` и `npm run typecheck`, перед pull request — полный прогон `npm run check:full`. Прогон разбит на именованные части (`tests`, `stages`, `site`, перечень в `.full-parts.json`), каждая не дольше 10 минут; `check:full` запускает их по две одновременно, одна часть — `npm run check:full:<часть>`. Менялся файл из `mutate` любого `stryker*.json`, его тесты или сам `stryker*.json` — нужен и `npm run check:mutation` (правило — в [CONTRIBUTING.md](CONTRIBUTING.md)). Хуки Git (`lefthook`) не обходите.

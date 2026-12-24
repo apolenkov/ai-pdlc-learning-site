@@ -32,12 +32,13 @@ declare const JSON: {
 };
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
-import test from 'node:test';
-import { BLOCK_IDS, CH, buildVo, parseArgs, planBuildVo, sceneDuration } from './build-vo.ts';
+
+import { BLOCK_IDS, buildVo, CH, parseArgs, planBuildVo, sceneDuration } from './build-vo.ts';
 
 const tools: ReturnType<typeof resolve> = dirname(fileURLToPath(import.meta.url));
 const script = join(tools, 'build-vo.ts');

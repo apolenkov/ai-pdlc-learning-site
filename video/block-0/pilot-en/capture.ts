@@ -1,6 +1,7 @@
-import puppeteer from 'puppeteer-core';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+
+import puppeteer from 'puppeteer-core';
 
 const [endpoint, site, output] = process.argv.slice(2);
 if (

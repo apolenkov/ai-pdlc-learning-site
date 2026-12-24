@@ -51,38 +51,39 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
+
 import {
-  assertArgv,
-  buildPass1Argv,
-  buildPass2Argv,
-  buildPlan,
-  extractLoudnorm,
-  must,
-  parseConfig,
-  parseAudioBitrate,
-  parseMeasured,
-  mp3Samples48,
-  resolveFrom,
-  AUDIO_ENCODERS,
-  ceilingFilter,
-  DEFAULT_ENCODER,
-  FALLBACK_ENCODER,
-  type AudioEncoder,
-  type Config,
-  type Measured,
-  type Mode,
-  type Plan,
-  type Options,
-  type RunResult,
-  type Runner,
-} from './voice-only-plan.ts';
-import {
-  P6_WINDOW,
   buildTruePeakArgv,
   p6,
+  P6_WINDOW,
   parseIntegratedLufs,
   parseTruePeakDb,
 } from './voice-only-p6.ts';
+import {
+  assertArgv,
+  AUDIO_ENCODERS,
+  type AudioEncoder,
+  buildPass1Argv,
+  buildPass2Argv,
+  buildPlan,
+  ceilingFilter,
+  type Config,
+  DEFAULT_ENCODER,
+  extractLoudnorm,
+  FALLBACK_ENCODER,
+  type Measured,
+  type Mode,
+  mp3Samples48,
+  must,
+  type Options,
+  parseAudioBitrate,
+  parseConfig,
+  parseMeasured,
+  type Plan,
+  resolveFrom,
+  type Runner,
+  type RunResult,
+} from './voice-only-plan.ts';
 
 export * from './voice-only-p6.ts';
 export * from './voice-only-plan.ts';

@@ -236,7 +236,7 @@ const actionTailCases = (): SabotageCase[] => [
       replaceAction(
         guide,
         4,
-        'npm exec openspec -- validate limit-credit-amount --strict --store sdd-credit-calculator-product-meta',
+        'npm exec openspec -- validate --all --strict --no-interactive --store sdd-credit-calculator-product-meta',
         'npm exec openspec -- validate',
       );
     },
@@ -244,7 +244,7 @@ const actionTailCases = (): SabotageCase[] => [
   [
     'action 5 names the expected valid result',
     (guide) => {
-      replaceAction(guide, 4, 'Change &#39;limit-credit-amount&#39; is valid', 'valid');
+      replaceAction(guide, 4, '0 failed', 'passed');
     },
   ],
   [

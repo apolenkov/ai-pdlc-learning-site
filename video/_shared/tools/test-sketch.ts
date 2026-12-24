@@ -2,10 +2,11 @@
 // Self-check of sketches: node tools/test-sketch.ts
 // Every SVG: viewBox 640x480, no <text>, ≥6 paths with pathLength="1" and class="s", colors only from kit/tokens.css,
 // at most one accent color; kit/sketches.js matches the SVG.
-import { readdirSync, readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
 import { sketchesJs } from './build-sketches.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');

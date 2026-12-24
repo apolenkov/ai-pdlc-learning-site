@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
+
 import { nextStep } from '../../../docs/pages/sdlc-development/route-strip/path.ts';
 import { STEPS } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
-import { prose } from './learner-guide-contract-common.ts';
 import type { LearnerGuides } from '../../learner-guide-types.ts';
+import { prose } from './learner-guide-contract-common.ts';
 
 /** The intro block owns the transition after step 2 and leads to Store. */
 export const assertIntroBlock = (guides: LearnerGuides): void => {

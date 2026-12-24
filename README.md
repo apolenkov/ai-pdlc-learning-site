@@ -52,7 +52,9 @@ npm run check:full ──► pages.yml (manual, main only) ──► GitHub Page
 
 ## Quality gates
 
-Run the full check on your Mac with `npm run check:full` before sending a pull request. If a file
+Run the full check on your Mac with `npm run check:full` before sending a pull request. It runs the
+named parts listed in `.full-parts.json` two at a time, each part under 10 minutes; one part alone
+runs with `npm run check:full:<part>` (`tests`, `stages`, `site`). If a file
 listed in `mutate` of any `stryker*.json`, its tests or the `stryker*.json` itself changed,
 `npm run check:mutation` is required too ([CONTRIBUTING.md](CONTRIBUTING.md)). Nothing in GitHub
 Actions starts by itself: every workflow
@@ -189,7 +191,10 @@ npm run build:site
 ### Проверки и публикация
 
 Полный прогон проверок идёт локально на своём Mac командой `npm run check:full`: покрытие и пороги
-тестов, сборка сайта, проверки опубликованных файлов и сканирование артефакта. Три мутационных прогона
+тестов, сборка сайта, проверки опубликованных файлов и сканирование артефакта. Прогон состоит из
+именованных частей (`tests`, `stages`, `site` — перечень в `.full-parts.json`), каждая занимает не
+дольше 10 минут, а команда запускает части по две одновременно; одну часть можно прогнать отдельно
+`npm run check:full:<часть>`. Три мутационных прогона
 Stryker идут отдельно командой `npm run check:mutation`; она обязательна, если менялся файл из `mutate`
 любого `stryker*.json`, его тесты или сам `stryker*.json` (правило — в [CONTRIBUTING.md](CONTRIBUTING.md)).
 Что нужно компьютеру — в [CONTRIBUTING.md](CONTRIBUTING.md).

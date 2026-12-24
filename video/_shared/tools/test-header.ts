@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // We check the header DOM and the animation commands; HyperFrames check verifies the geometry.
+import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import assert from 'node:assert/strict';
-import { test } from 'node:test';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const current = readFileSync(`${root}/kit/kit.js`, 'utf8');

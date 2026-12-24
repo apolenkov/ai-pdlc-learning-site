@@ -4,11 +4,11 @@
 
 import { bindCaptionTracks } from './caption-direction.ts';
 import { readChapters } from './chapters.ts';
-import { createVideoSection } from './player-markup.ts';
-import { createPlayback } from './player-playback.ts';
-import { bindVideoKeys } from './player-keys.ts';
 import { addStepControls } from './player-controls.ts';
+import { bindVideoKeys } from './player-keys.ts';
+import { createVideoSection } from './player-markup.ts';
 import { mountVideoOverlay } from './player-overlay.ts';
+import { createPlayback } from './player-playback.ts';
 
 const mount = (data: HTMLElement): void => {
   // The main film opens the lesson; extra films keep their own step or map slot.

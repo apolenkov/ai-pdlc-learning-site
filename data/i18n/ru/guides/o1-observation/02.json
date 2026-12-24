@@ -20,6 +20,7 @@
   "and refer in it to": "и сошлитесь на",
   "Check the record form in OpenSpec:": "Проверьте форму записи в OpenSpec:",
   "Expected": "Ожидается",
+  "Expected: the summary line shows": "Ожидается: в итоговой строке",
   "; the command checks form, not whether the conclusion is right.": "; команда проверяет форму, а не правильность вывода.",
   "Example · observation.md (learning)": "Пример · observation.md (учебный)",
   "Template · observation.md (complete your file)": "Шаблон · observation.md (дополните свой файл)",

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Step title cards from scenes.json (overlays on the first 2 s of the scene).
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 

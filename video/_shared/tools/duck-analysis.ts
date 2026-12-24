@@ -4,8 +4,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 import { monoSamples, readWav, rmsRatio, rmsWindows } from './duck-audio.ts';
-import { writeDuckChart } from './duck-chart.ts';
 import type { ChartWord } from './duck-chart.ts';
+import { writeDuckChart } from './duck-chart.ts';
 
 export interface DuckOptions {
   stems: string;

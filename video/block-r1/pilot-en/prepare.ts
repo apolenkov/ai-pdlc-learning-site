@@ -1,8 +1,9 @@
 declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
   parse<T = unknown>(text: string): T;
 };
-import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+
 import { parse } from '@babel/parser';
 
 const cyrillic = /[А-Яа-яЁё]/u;

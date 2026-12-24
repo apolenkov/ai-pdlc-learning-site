@@ -1,7 +1,7 @@
 {
   ", the pinned service version, is a separate organizer action outside the workshop.": ", закреплённой версии сервиса, — отдельное действие организатора вне практикума.",
   "The archive is merged into main of the requirements fork; the main spec is updated with OpenSpec, and the change history is preserved.": "Архив слит в main форка требований; главная спецификация обновлена средствами OpenSpec, история изменения сохранена.",
-  "If the archive did not update the main specification or the dependency order is broken, the developer stops and examines the output. Do not fix the main specification by hand; the analyst rechecks the contract.": "Если архив не обновил главную спецификацию или нарушен порядок зависимостей, разработчик остановится и разберёт вывод. Главную спецификацию руками не исправляйте; аналитик повторно сверит договор.",
+  "If the archive did not update the main specification or the dependency order is broken, the developer stops and examines the output. Do not fix the main specification by hand: only a placeholder Purpose is replaced there directly, in its own Purpose section; the analyst rechecks the contract.": "Если архив не обновил главную спецификацию или нарушен порядок зависимостей, разработчик остановится и разберёт вывод. Главную спецификацию руками не исправляют: только заглушку Purpose заменяют в ней напрямую, в её собственном разделе Purpose; аналитик повторно сверит договор.",
   "Learning example · archive result (dates and events are fictional)": "Учебный пример · результат архива (даты и события вымышлены)",
   "Learning example: the names, dates, and events are fictional. Main specification updated: openspec/specs/demo-component/spec.md Change moved to the archive: openspec/changes/archive/2026-01-15-demo-change/ Check: npm exec openspec -- validate --all --strict --no-interactive — successful. git status --short --untracked-files=all — only openspec/specs/ and openspec/changes/.": "Учебный пример: имена, даты и события вымышлены.\nГлавная спецификация обновлена:\n  openspec/specs/demo-component/spec.md\nИзменение перенесено в архив:\n  openspec/changes/archive/2026-01-15-demo-change/\nПроверка: npm exec openspec -- validate --all --strict --no-interactive — успешно.\ngit status --short --untracked-files=all — только openspec/specs/ и openspec/changes/.",
   "analysis course map": "карта курса анализа",
@@ -88,6 +88,9 @@
   "You will see main selected; for now it may lag behind the fork.": "Увидите выбранную main; пока она может отставать от форка.",
   "Developer — update main from the code fork specifically, not from upstream origin.": "Разработчик — обновите main именно из форка кода, не из upstream origin.",
   "Expect fast-forward or Already up to date; if they have diverged, stop and do not reset.": "Ожидается fast-forward или Already up to date; при расхождении остановитесь, без reset.",
+  "Developer — reinstall dependencies in the code folder after the update.": "Разработчик — после обновления заново установите зависимости в папке кода.",
+  "In the terminal:": "В терминале:",
+  "Expect the install to finish without errors; only after it run": "Ожидается установка без ошибок; только после неё запускайте",
   "Developer — compare the named code versions.": "Разработчик — сравните именованные версии кода.",
   "In GitLab: in the fork, open the latest commit on main. In the terminal:": "В GitLab: в форке откройте последний коммит main. В терминале:",
   "Expect two identical 40-character lines that match the SHA in GitLab; HEAD is now on main.": "Ожидаются две одинаковые строки из 40 знаков, совпадающие с SHA в GitLab; HEAD теперь на main.",

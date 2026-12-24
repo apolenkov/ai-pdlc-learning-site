@@ -7,11 +7,12 @@ import {
   provenancePath,
   readPlanningProvenance,
   requireFile,
+  requireInheritedFile,
 } from "./planning-provenance.js";
 import { keepsAllTasksPending } from "./planning-tree.js";
 
 export type { PlanningProvenance };
-export { assertInheritedTraceability, capturedSha, readPlanningProvenance };
+export { assertInheritedTraceability, capturedSha, readPlanningProvenance, requireInheritedFile };
 
 function assertTransferShas(
   transfer: string,

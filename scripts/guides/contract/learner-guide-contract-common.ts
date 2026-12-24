@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+
 import type { LearnerStep } from '../../learner-guide-types.ts';
 
 /** Normalize nonbreaking spaces in prose while keeping raw commands and documents unchanged. */
