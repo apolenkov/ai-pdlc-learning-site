@@ -90,5 +90,7 @@
   "the OpenSpec requirements folder referenced by the store: line in the code’s config.yaml; it is not a third repository": "папка требований OpenSpec, на которую указывает строка store: в config.yaml кода; это не третий репозиторий",
   "Fork": "Форк",
   "Fork ⟵ Where to fork: on the central repository page, c": "Fork",
-  "your copy of the repository on the server": "ваша копия репозитория на сервере"
+  "your copy of the repository on the server": "ваша копия репозитория на сервере",
+  "Reading takes about": "Чтение — около",
+  "min; practice takes extra.": "мин; практика займёт ещё время."
 }

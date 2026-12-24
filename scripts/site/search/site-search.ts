@@ -4,9 +4,10 @@ import { close, createIndex } from 'pagefind';
 
 import type { SiteLocale } from '../../i18n/bilingual-locales.ts';
 
-const LABELS: Record<SiteLocale, { open: string; close: string }> = {
+/** `count` replaces the line of Pagefind where its wording does not agree with the number. */
+const LABELS: Record<SiteLocale, { open: string; close: string; count?: string }> = {
   en: { open: 'Search', close: 'Close' },
-  ru: { open: 'Поиск', close: 'Закрыть' },
+  ru: { open: 'Поиск', close: 'Закрыть', count: 'Найдено по запросу «[SEARCH_TERM]»: [COUNT]' },
   he: { open: '\u05D7\u05D9\u05E4\u05D5\u05E9', close: '\u05E1\u05D2\u05D9\u05E8\u05D4' },
 };
 
@@ -15,8 +16,9 @@ const MAGNIFIER =
 
 /** The button of the header; without scripts it stays hidden, as there is nothing it could open. */
 export const searchButton = (locale: SiteLocale): string => {
-  const { open, close: shut } = LABELS[locale];
-  return `<button type="button" class="site-search" aria-haspopup="dialog" data-close-label="${shut}" hidden>${MAGNIFIER}<span class="site-search__label">${open}</span></button>`;
+  const { open, close: shut, count } = LABELS[locale];
+  const counted = count ? ` data-count-label="${count}"` : '';
+  return `<button type="button" class="site-search" aria-haspopup="dialog" data-close-label="${shut}"${counted} hidden>${MAGNIFIER}<span class="site-search__label">${open}</span></button>`;
 };
 
 export const SEARCH_CSS = `
@@ -47,6 +49,10 @@ export const SEARCH_CSS = `
 .site-topbar:not(.deck-topbar) .site-search { margin-inline-start: auto; }
 .site-topbar:not(.deck-topbar) .site-search + .language-switch { margin-inline-start: var(--course-space-3); }
 .deck-topbar .site-search { margin-inline-end: var(--course-space-2); }
+/* The header of the presentation on a phone holds its slide buttons in one row: no room for more. */
+@media (width < 760px) {
+  .deck-topbar .site-search { display: none; }
+}
 .site-search-dialog {
   box-sizing: border-box;
   width: min(720px, calc(100vw - 2 * var(--course-page-gutter)));
@@ -84,6 +90,35 @@ export const SEARCH_CSS = `
 @media (width < 760px) {
   .site-search__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
+}
+/* Outside the layer: the styles of Pagefind are not layered and would otherwise win. */
+.site-search-dialog .pagefind-ui mark {
+  border-radius: var(--course-radius-xs);
+  background: var(--course-green-soft);
+  color: var(--course-ink-strong);
+  font-weight: 700;
+}
+.site-search-dialog .pagefind-ui .pagefind-ui__search-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--course-radius-sm);
+  background: none;
+  color: var(--course-ink-muted);
+  font-size: 0;
+  cursor: pointer;
+}
+.site-search-dialog .pagefind-ui .pagefind-ui__search-clear::after {
+  content: "\\00d7" / "";
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.site-search-dialog .pagefind-ui .pagefind-ui__search-clear:focus-visible {
+  outline: 3px solid var(--course-blue);
+  outline-offset: -3px;
 }
 `;
 
@@ -123,7 +158,9 @@ export const searchScript = `
       if (event.target === element) element.close();
     });
     document.body.append(element);
+    const { countLabel } = button.dataset;
     new window.PagefindUI({
+      ...(countLabel && { translations: { one_result: countLabel, many_results: countLabel } }),
       element: field,
       bundlePath: home + 'pagefind/',
       showImages: false,
@@ -155,12 +192,19 @@ export const searchScript = `
 
 /** Index the text of the main area of every built language page; Pagefind keeps one index for each language. */
 export const indexSite = async (outputDir: string): Promise<void> => {
-  const { index, errors } = await createIndex({ rootSelector: 'main' });
+  const { index, errors } = await createIndex({
+    rootSelector: 'main',
+    // Templates and code would fill the excerpts with placeholders.
+    excludeSelectors: ['pre', 'textarea', '[aria-hidden="true"]'],
+  });
   if (!index) throw new Error(`Search index: ${errors.join('; ')}`);
   try {
-    const added = await index.addDirectory({ path: outputDir, glob: '{en,ru,he}/**/*.html' });
+    // Lesson and reference pages only: the downloadable examples are templates, not text to find.
+    const added = [];
+    for (const glob of ['{en,ru,he}/*.html', '{en,ru,he}/guides/*.html'])
+      added.push(...(await index.addDirectory({ path: outputDir, glob })).errors);
     const written = await index.writeFiles({ outputPath: join(outputDir, 'pagefind') });
-    const problems = [...added.errors, ...written.errors];
+    const problems = [...added, ...written.errors];
     if (problems.length > 0) throw new Error(`Search index: ${problems.join('; ')}`);
   } finally {
     await close();

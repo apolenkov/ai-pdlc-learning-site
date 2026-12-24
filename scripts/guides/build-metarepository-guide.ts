@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { Marked } from 'marked';
 
 import courseNames from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
+import { readingTime } from '../../docs/pages/sdlc-development/guides/renderer/reading-time.ts';
 import { buildRoute, routeLabel } from '../../docs/pages/sdlc-development/route-strip/model.ts';
 import {
   nextTargets,
@@ -147,7 +148,7 @@ export const renderMetarepositoryGuide = (markdown: string): string => {
   <header class="hero"><div>${h1}<div class="hero-actions"><a class="btn btn--primary hero-start" href="#${escapeHtml(start.id)}">Start ↓</a></div>${summary.replace('<p>', '<p class="hero-summary">')}</div><aside class="proof" aria-labelledby="proof-title"><span id="proof-title">Observable result</span><strong>${escapeHtml(guide.gain)}</strong></aside></header>
   <main class="grid" id="guide-content" tabindex="-1">
     <div class="lesson-top">
-      <section class="lesson-goal" aria-labelledby="lesson-goal-title"><h2 id="lesson-goal-title">What you will learn</h2><p>${goal}</p></section>
+      <section class="lesson-goal" aria-labelledby="lesson-goal-title"><h2 id="lesson-goal-title">What you will learn</h2><p>${goal}</p>${readingTime(accessibleContent.slice(firstSection))}</section>
       <div class="meta-content">
 ${intro.replace(summary, '').replace(GOAL, '')}
       </div>

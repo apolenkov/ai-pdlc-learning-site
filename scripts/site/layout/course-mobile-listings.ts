@@ -197,7 +197,8 @@ export const assertLessonLayout = async (
     if (expectsFilm) await page.waitForSelector('.lesson-goal > #lesson-video:not([hidden])');
     if (await page.$('body[data-stage] main.grid#guide-content')) {
       const top = await page.$eval(
-        '#work-steps .step-list > li:first-child',
+        // The metarepository lesson has no numbered steps: it starts with its first section.
+        '#work-steps .step-list > li:first-child, body[data-stage="metarepo"] #purpose',
         (step) => step.getBoundingClientRect().top + scrollY,
       );
       assert.ok(

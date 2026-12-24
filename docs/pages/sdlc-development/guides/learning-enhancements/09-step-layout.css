@@ -211,6 +211,11 @@ body:not(.route-page, .calculator-page) .lesson-goal ul {
   max-width: var(--course-measure);
   padding-inline-start: var(--course-space-6);
 }
+body:not(.route-page, .calculator-page) .lesson-time {
+  margin-block: var(--course-space-2) 0;
+  color: var(--course-ink-muted);
+  font-size: var(--course-text-small);
+}
 body:not(.route-page, .calculator-page) .lesson-goal li::marker {
   color: var(--course-ink-muted);
 }

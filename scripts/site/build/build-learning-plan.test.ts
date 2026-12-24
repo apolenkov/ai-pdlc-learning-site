@@ -68,7 +68,7 @@ await test('preparation guide four ships from Markdown with adjacent steps and t
     const localized = page(`${locale}/guides/p4-metarepository.html`);
     assert.match(
       localized,
-      /<section class="lesson-goal"[^>]*><h2 id="lesson-goal-title">[^<]+<\/h2><p>[^<]+<\/p><\/section>/u,
+      /<section class="lesson-goal"[^>]*><h2 id="lesson-goal-title">[^<]+<\/h2><p>[^<]+<\/p><p class="lesson-time">.*?<\/p><\/section>/u,
       locale,
     );
     assert.match(
