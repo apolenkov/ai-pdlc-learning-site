@@ -12,6 +12,7 @@ import { assertTranslated } from '../../i18n/untranslated-text.ts';
 import { courseNavigationRow } from '../navigation/site-navigation-contract.ts';
 import { notFoundEntries } from '../pages/not-found-page.ts';
 import { addNextStepNavigation } from '../pages/page-next-step.ts';
+import { indexSite } from '../search/site-search.ts';
 import { placeHtml, planCoursePages, type SiteEntry } from './course-pages.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -146,6 +147,7 @@ export const buildLearningSite = async (outputDir: string): Promise<void> => {
   await rm(outputDir, { recursive: true, force: true });
   await mkdir(outputDir, { recursive: true });
   for (const entry of entries) await emit(outputDir, entry);
+  await indexSite(outputDir);
 };
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

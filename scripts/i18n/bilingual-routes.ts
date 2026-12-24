@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { dirname, posix } from 'node:path';
 
+import { SEARCH_CSS, searchScript } from '../site/search/site-search.ts';
 import { LANGUAGE_SWITCH_CSS, languageSwitchScript } from './bilingual-language-switch.ts';
 import { addLanguageSwitch } from './bilingual-ui.ts';
 import {
@@ -244,6 +245,8 @@ export const addBilingualRoutes = async (
   const sharedAssets: SiteEntry[] = [
     { path: 'language-switch.css', content: LANGUAGE_SWITCH_CSS },
     { path: 'language-switch.js', content: languageSwitchScript },
+    { path: 'search.css', content: SEARCH_CSS },
+    { path: 'search.js', content: searchScript },
   ];
   return [
     ...pages.map(({ legacy }) => legacy),

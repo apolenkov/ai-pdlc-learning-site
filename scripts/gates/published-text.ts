@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
+import { gunzipSync } from 'node:zlib';
 
 import { ATTRIBUTE, decodeEntities, TAG, walk } from './site-requests.ts';
 
@@ -153,7 +154,8 @@ const maskPublicAlias = (text: string, markup: boolean): string =>
       );
 
 /* Media and binary documents: their bytes are not text (films and pictures are checked by OCR before release). */
-const BINARY = /\.(?:png|webp|jpe?g|gif|ico|docx|pdf|mp4|webm|mp3|m4a|wav|woff2?|ttf|zip|tar)$/iu;
+const BINARY =
+  /\.(?:png|webp|jpe?g|gif|ico|docx|pdf|mp4|webm|mp3|m4a|wav|woff2?|ttf|zip|tar|pf_index|pf_meta|pagefind)$/iu;
 
 /**
  * Internal names in the text files Git tracks under the given folders, as «file: internal name». Subtitles,
@@ -186,7 +188,10 @@ export const publishedTextProblems = async (
   const problems: string[] = [];
   for (const file of (await walk(siteDir)).sort()) {
     if (BINARY.test(file)) continue;
-    const text = await readFile(file, 'utf8');
+    // A page of the search index is gzip around its text: it is read unpacked, not as bytes that spell
+    // by chance. The word lists and the engine of the index hold no other text.
+    const bytes = await readFile(file);
+    const text = (file.endsWith('.pf_fragment') ? gunzipSync(bytes) : bytes).toString('utf8');
     const name = relative(siteDir, file);
     for (const pattern of FORBIDDEN_TEXT) {
       const checked =

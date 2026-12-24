@@ -233,7 +233,7 @@ html.is-header-tall .site-topbar:not(.deck-topbar) {
 
   .site-home { order: 1; }
   .site-nav-more { order: 2; }
-  .language-switch { order: 3; }
+  .site-search, .language-switch { order: 3; }
   .site-global-link { order: 4; }
 
   .site-topbar[data-expanded="true"] .site-global-link {

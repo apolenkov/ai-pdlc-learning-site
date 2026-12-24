@@ -26,6 +26,8 @@ const runtimeAssets = [
   'og-cover-en.png',
   'language-switch.css',
   'language-switch.js',
+  'search.css',
+  'search.js',
   'corporate-resources.css',
   'harness-levels.css',
   'stage-maturity.css',

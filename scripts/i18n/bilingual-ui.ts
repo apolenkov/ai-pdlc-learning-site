@@ -1,5 +1,7 @@
 import { posix } from 'node:path';
 
+import { searchButton } from '../site/search/site-search.ts';
+
 import {
   PRIMARY_LOCALE,
   PUBLIC_BASE_PATH,
@@ -56,7 +58,7 @@ export const addLanguageSwitch = (
   assetHome = relativeHome,
   choices: readonly (typeof SUPPORTED_LOCALES)[number][] = SUPPORTED_LOCALES,
 ): string => {
-  const markup = languageSwitch(path, locale, relativeHome, choices);
+  const markup = searchButton(locale) + languageSwitch(path, locale, relativeHome, choices);
   const language = SUPPORTED_LOCALES.find((item) => item.code === locale)!;
   const declared = /<html\b([^>]*)>/iu;
   const withLanguage = html.replace(declared, (_tag, attributes: string) => {
@@ -78,7 +80,7 @@ export const addLanguageSwitch = (
     : withLanguage.replace(/(<header\b[^>]*>)/iu, `$1${markup}`);
   // Colour tokens come first on every page: all later stylesheets read them.
   const preloads = usesCourseFont(withLanguage) ? fontPreloads(locale, assetHome) : '';
-  const navigationTags = `${preloads}<link rel="stylesheet" href="${assetHome}tokens-base.css"><link rel="stylesheet" href="${assetHome}language-switch.css"><script defer src="${assetHome}language-switch.js"></script>`;
+  const navigationTags = `${preloads}<link rel="stylesheet" href="${assetHome}tokens-base.css"><link rel="stylesheet" href="${assetHome}language-switch.css"><script defer src="${assetHome}language-switch.js"></script><link rel="stylesheet" href="${assetHome}search.css"><script defer src="${assetHome}search.js"></script>`;
   const switched = withSwitch.replace(/<head\b[^>]*>/iu, (head) => `${head}${navigationTags}`);
   return addLanguageMetadata(switched, path, locale, choices);
 };
