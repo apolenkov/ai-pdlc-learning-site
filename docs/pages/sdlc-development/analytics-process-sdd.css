@@ -4,24 +4,31 @@
 
 /* The deck opens with the same "All stages" path line as its neighbouring
    section pages (DESIGN-NAVIGATION: the path is shown at every width). On the
-   dark canvas the shared row takes the deck palette; from 1000 px its height
+   dark canvas the shared row takes the deck palette; from 1024 px its height
    replaces part of the canvas padding, so the first slide keeps its line. At
-   768–999 px the fixed header wraps to two rows and hides that gap, so the row
-   starts below the whole reserve; below 768 px the row sits in the padding the
+   760–1023 px the fixed header wraps to two rows and hides that gap, so the row
+   starts below the whole reserve; below 760 px the row sits in the padding the
    phone canvas already reserves under the fixed menu. */
 body.is-presentation .deck > .site-crumbs { color: var(--color-text-on-dark); }
 body.is-presentation .deck > .site-crumbs a { color: var(--color-green-bright); }
 body.is-presentation .deck > .site-crumbs [aria-current] { color: var(--color-text-on-dark); }
 body.is-presentation .deck > .site-crumbs li + li::before { color: var(--course-deck-line-96); }
-@media (min-width: 1000px) {
-  body.is-presentation .deck { padding-top: calc(var(--site-nav-reserve) - 2.75rem); }
-}
-@media (min-width: 768px) and (max-width: 999px) {
+@media (min-width: 760px) and (max-width: 1024px) {
   body.is-presentation .deck { padding-top: var(--site-nav-reserve); }
 }
-@media (max-width: 767px) {
+@media (min-width: 1024px) {
+  body.is-presentation .deck { padding-top: calc(var(--site-nav-reserve) - 2.75rem); }
+}
+@media (max-width: 760px) {
   /* The phone canvas already reserves the height of the fixed menu above the
      first card, so the row only needs the side gutter of the deck. */
   body.is-presentation .deck > .site-crumbs { padding-inline: var(--space-4); }
+}
+@media (max-width: 480px) {
+  /* Under 480 px the collapsed menu wraps to its own rows as the text grows,
+     and the fixed pixel reserve of the phone band no longer clears it. Four
+     line heights of the deck grow with the letters together with the menu, so
+     the row always starts below it. */
+  body.is-presentation .deck { padding-top: max(calc(var(--site-nav-reserve) + var(--space-4)), 4lh); }
 }
 }
