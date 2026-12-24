@@ -74,6 +74,9 @@ does not start on a pull request, push or schedule. Its commit message step chec
 dispatched. The corp-guard stop list and the internal-name fingerprints are private and checked
 only by the local hooks.
 
+The `stages` and `codeql` workflows are disabled on GitHub: enable one before you run it, for example
+`gh workflow enable stages.yml`.
+
 The [pages](.github/workflows/pages.yml) workflow is manual dispatch only. Run it from the repository
 Actions tab (workflow `pages`, Run workflow): on `main` it builds the site with films and publishes it;
 on another branch it builds and checks without publishing. The merge does not require its `build`
@@ -187,6 +190,8 @@ npm run build:site
 артефакта. Что нужно компьютеру — в [CONTRIBUTING.md](CONTRIBUTING.md).
 Хук pre-push запускает быстрые проверки исходников, commit-msg проверяет сообщение коммита.
 GitHub Actions запускаются только вручную (`workflow_dispatch`), на pull request ничего не стартует.
+Workflow `stages` и `codeql` на GitHub отключены: перед запуском включите нужный, например
+`gh workflow enable stages.yml`.
 
 [Workflow checks](.github/workflows/checks.yml) запускается вручную и проверяет коммиты по явному
 диапазону `from` → `to` из двух обязательных входов, пропуская историю импортированных этапов.
@@ -194,7 +199,7 @@ GitHub Actions запускаются только вручную (`workflow_dis
 имён закрытые: их проверяют только локальные хуки.
 
 [Workflow Pages](.github/workflows/pages.yml) запускается вручную: скачивает ролики, собирает сайт и
-сверяет готовые файлы с манифестами и субтитрами. Статус её job `build` для слияния не обязателен.
+сверяет готовые файлы с манифестами и субтитрами. Статус его job `build` для слияния не обязателен.
 Запуск: вкладка Actions → workflow `pages` → Run workflow. На `main` он публикует сайт на
 [GitHub Pages](https://apolenkov.github.io/ai-pdlc-learning-site/), на другой ветке только собирает и
 проверяет. В настройках репозитория для Pages выберите источник GitHub Actions.

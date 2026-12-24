@@ -203,7 +203,7 @@ await test('the Pages workflow keeps the build job name', async () => {
   const jobs = workflow.get('jobs');
   assert.ok(isMap(jobs));
   const names = jobs.items.map((pair) => (isScalar(pair.key) ? String(pair.key.value) : ''));
-  assert.ok(names.includes('build'), 'the required status job is named build');
+  assert.ok(names.includes('build'), 'the job that builds the site is named build');
   const build = jobs.get('build');
   assert.ok(isMap(build));
   assert.equal(build.get('if'), undefined);

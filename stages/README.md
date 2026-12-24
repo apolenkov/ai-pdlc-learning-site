@@ -71,7 +71,8 @@ git fetch https://github.com/apolenkov/ai-pdlc-learning-git-markdown-intent refs
 ## Проверки
 
 В этом репозитории проверки комплектов идут в одном workflow
-[stages.yml](../.github/workflows/stages.yml): по строке матрицы на папку с `package.json`. Проверки сайта
+[stages.yml](../.github/workflows/stages.yml): по строке матрицы на папку с `package.json`. На GitHub он отключён,
+перед запуском его включают: `gh workflow enable stages.yml`. Проверки сайта
 (`checks.yml`) папки `stages/` не читают: у каждой свои правила кода, имён файлов и проверок. Тест
 `scripts/gates/stages-ci.test.ts` падает, если новая папка с `package.json` не попала в матрицу.
 
