@@ -8,7 +8,7 @@ import { promisify } from 'node:util';
 
 import { parse } from 'yaml';
 
-import { fullSteps, gateSteps } from '../../../.lefthook/pre-push/local-checks.ts';
+import { fullSteps, gateSteps, mutationSteps } from '../../../.lefthook/pre-push/local-checks.ts';
 import manifest from '../../../package.json' with { type: 'json' };
 import { asCommandResult } from '../../lib/command-test-support.ts';
 
@@ -199,16 +199,20 @@ await test('pre-push keeps every project check and the fast gates', async () => 
   for (const name of names) assert.ok(gate.includes(`npm run ${name}`), name);
   assert.ok(gate.includes('node scripts/gates/published/check-published-site.ts --sources-only .'));
   const full = fullSteps(undefined).map((step) => step.argv.join(' '));
-  for (const name of [
-    'build:site',
-    'test:coverage',
-    'mutation:credit',
-    'mutation:guard',
-    'mutation:course-map',
-  ]) {
+  for (const name of ['build:site', 'test:coverage']) {
     assert.ok(!gate.includes(`npm run ${name}`), name);
     assert.ok(full.includes(`npm run ${name}`), name);
   }
+  const mutation = mutationSteps.map((step) => step.argv.join(' '));
+  for (const name of ['mutation:credit', 'mutation:guard', 'mutation:course-map']) {
+    assert.ok(!gate.includes(`npm run ${name}`), name);
+    assert.ok(
+      !full.includes(`npm run ${name}`),
+      `${name}: mutations run apart from the full check`,
+    );
+    assert.ok(mutation.includes(`npm run ${name}`), name);
+  }
+  assert.equal(manifest.scripts['check:mutation'], 'node scripts/gates/check-mutation.ts');
 });
 
 await test('the coverage gate counts an unloaded production file as uncovered and fails below the floor', async () => {

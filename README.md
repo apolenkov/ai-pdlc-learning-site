@@ -63,7 +63,7 @@ GitHub Actions starts by itself: every workflow runs only by manual dispatch.
 | 1,100+ tests (build, calculator, hooks, text and layout of the pages in headless Chrome); coverage floor 85% lines, 88% branches | fast tests only            | yes (`test:coverage`)      | publication checks                       |
 | Secrets in history and tree (gitleaks), `npm audit` (high)                                                                       | yes                        | gitleaks on the built site | gitleaks on the built site               |
 | Commit messages (commitlint, Conventional Commits)                                                                               | yes (commit-msg, pre-push) | —                          | — (`checks` workflow, explicit range)    |
-| Mutation testing (Stryker): calculator, build output guard, course map                                                           | no                         | yes                        | no                                       |
+| Mutation testing (Stryker): calculator, build output guard, course map                                                           | no                         | no (`check:mutation`)      | no                                       |
 | Built site: no outside requests, no build marker or other owner route                                                            | source names only          | yes                        | yes (internal-name fingerprints skipped) |
 | Films on the built pages match their manifests and captions                                                                      | no                         | no                         | yes                                      |
 
@@ -186,8 +186,8 @@ npm run build:site
 ### Проверки и публикация
 
 Полный прогон проверок идёт локально на своём Mac командой `npm run check:full`: покрытие и пороги
-тестов, три мутационных прогона Stryker, сборка сайта, проверки опубликованных файлов и сканирование
-артефакта. Что нужно компьютеру — в [CONTRIBUTING.md](CONTRIBUTING.md).
+тестов, сборка сайта, проверки опубликованных файлов и сканирование артефакта. Три мутационных прогона
+Stryker идут отдельно командой `npm run check:mutation`. Что нужно компьютеру — в [CONTRIBUTING.md](CONTRIBUTING.md).
 Хук pre-push запускает быстрые проверки исходников, commit-msg проверяет сообщение коммита.
 GitHub Actions запускаются только вручную (`workflow_dispatch`), на pull request ничего не стартует.
 Workflow `stages` и `codeql` на GitHub отключены: перед запуском включите нужный, например
