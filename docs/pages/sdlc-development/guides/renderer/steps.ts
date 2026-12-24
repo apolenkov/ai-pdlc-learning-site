@@ -118,5 +118,10 @@ export const renderStepToc = (items: LearnerStep[], id: GuideId) => {
   const links = items
     .map((item, index) => `<li><a href="#${stepAnchor(item, index)}">${item.title}</a></li>`)
     .join('');
-  return `<nav class="step-toc" id="step-toc" popover aria-labelledby="step-toc-title"><h2 id="step-toc-title">Contents</h2><button class="step-toc__close" type="button" popovertarget="step-toc" popovertargetaction="hide" aria-label="Close">${CLOSE_ICON}</button><ol>${links}<li><a href="#lesson-check">Self-check</a></li></ol><p class="step-toc__time"><span class="step-toc__passed">completed ${minutes(state.passedSeconds)} · </span>remaining ${minutes(state.leftSeconds)} videos</p></nav>`;
+  // With no film on the pages there is nothing to watch, so no line counts minutes.
+  const time =
+    state.leftSeconds > 0
+      ? `<p class="step-toc__time"><span class="step-toc__passed">completed ${minutes(state.passedSeconds)} · </span>remaining ${minutes(state.leftSeconds)} videos</p>`
+      : '';
+  return `<nav class="step-toc" id="step-toc" popover aria-labelledby="step-toc-title"><h2 id="step-toc-title">Contents</h2><button class="step-toc__close" type="button" popovertarget="step-toc" popovertargetaction="hide" aria-label="Close">${CLOSE_ICON}</button><ol>${links}<li><a href="#lesson-check">Self-check</a></li></ol>${time}</nav>`;
 };
