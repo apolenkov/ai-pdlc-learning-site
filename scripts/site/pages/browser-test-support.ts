@@ -15,11 +15,15 @@ import { serve } from '../build/pages/preview-pages.ts';
 
 const INTERNAL_ERROR = 500;
 
+/** Four tests start Chrome at once, so a busy Mac can need far more than the default 30 seconds. */
+const LAUNCH_TIMEOUT_MS = 120_000;
+
 /** Launch the system browser with the sandbox flag needed in CI containers. */
 export const launchTestBrowser = async (): Promise<Browser> =>
   puppeteer.launch({
     executablePath: await findChrome(),
     headless: true,
+    timeout: LAUNCH_TIMEOUT_MS,
     args: process.env.CI === 'true' ? ['--no-sandbox'] : [],
   });
 

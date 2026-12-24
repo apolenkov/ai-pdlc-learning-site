@@ -7,12 +7,9 @@ import { resolve } from 'node:path';
 import test from 'node:test';
 import { pathToFileURL } from 'node:url';
 
-import puppeteer from 'puppeteer-core';
-
-import { findChrome } from '../lib/find-chrome.ts';
 import { buildLearningSite } from '../site/build/build-learning-pages.ts';
 import { readPageSource } from '../site/build/pages/page-parts.ts';
-import { openBuiltSitePage } from '../site/pages/browser-test-support.ts';
+import { launchTestBrowser, openBuiltSitePage } from '../site/pages/browser-test-support.ts';
 
 const ROOT = resolve('.');
 
@@ -105,11 +102,7 @@ await test('rendered reference pages use plain section headings, matching link c
   const pages = await mkdtemp(resolve(tmpdir(), 'course-help-site-'));
   t.after(() => rm(pages, { recursive: true, force: true }));
   await buildLearningSite(pages);
-  const browser = await puppeteer.launch({
-    executablePath: await findChrome(),
-    headless: true,
-    args: process.env.CI === 'true' ? ['--no-sandbox'] : [],
-  });
+  const browser = await launchTestBrowser();
   try {
     const page = await browser.newPage();
     const colors = async (selector: string) => {
