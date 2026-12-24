@@ -104,3 +104,142 @@ test("inherited traceability still demands the change row for a merged requireme
       new RegExp(`missing inherited requirement row for add-first: ${mergedRequirement}`, "u"),
     );
   }));
+
+const lessonMainSpecPath = "openspec/specs/credit-calculator/spec.md";
+const lessonSummarySpecPath =
+  "openspec/changes/add-payment-summary/specs/credit-calculator/spec.md";
+const lessonResetSpecPath =
+  "openspec/changes/add-reset-and-years-term/specs/credit-calculator/spec.md";
+
+const lessonProvenance: PlanningProvenance = {
+  schemaVersion: 1,
+  source: provenance.source,
+  imports: {
+    mainSpecsRoot: "openspec/specs",
+    activeChanges: ["add-payment-summary", "add-reset-and-years-term"],
+  },
+  files: [
+    { path: lessonSummarySpecPath, blob: "b".repeat(40), sha256: "c".repeat(64) },
+    { path: lessonResetSpecPath, blob: "d".repeat(40), sha256: "e".repeat(64) },
+    { path: lessonMainSpecPath, blob: "f".repeat(40), sha256: "a".repeat(64) },
+  ],
+};
+
+const summaryRequirement = "Payment summary received";
+const resetRequirement = "Term in whole years";
+const limitRequirement = "Допустимые границы суммы";
+
+const lessonTable = [
+  "| Requirement | Source | Owner | State | Task | Check | Decision |",
+  "| --- | --- | --- | --- | --- | --- | --- |",
+  `| ${summaryRequirement} | ${sourceRef}:${lessonSummarySpecPath} | ${lessonSummarySpecPath} | ` +
+    "pending implementation | openspec/changes/add-payment-summary/tasks.md: 1.1 | read | pending |",
+  `| ${resetRequirement} | ${sourceRef}:${lessonResetSpecPath} | ${lessonResetSpecPath} | ` +
+    "pending implementation | openspec/changes/add-reset-and-years-term/tasks.md: 2.1 | read | pending |",
+  "",
+].join("\n");
+
+function requirementBlock(requirement: string, note: string): string[] {
+  return [`### Requirement: ${requirement}`, "", note, ""];
+}
+
+async function writeSpecFile(
+  project: string,
+  path: string,
+  lines: readonly string[],
+): Promise<void> {
+  await mkdir(dirname(resolve(project, path)), { recursive: true });
+  await writeFile(resolve(project, path), lines.join("\n"));
+}
+
+const archivedLessonChanges = [
+  { entry: "2026-12-24-add-payment-summary", requirement: summaryRequirement },
+  { entry: "2026-12-25-add-reset-and-years-term", requirement: resetRequirement },
+  { entry: "2026-12-26-limit-credit-amount", requirement: limitRequirement },
+];
+
+async function withThreeArchivedLessonChanges(
+  run: (project: string) => Promise<void>,
+): Promise<void> {
+  const project = await mkdtemp(resolve(tmpdir(), "inherited-traceability-lesson-"));
+  try {
+    await writeSpecFile(project, lessonMainSpecPath, [
+      "## Requirements",
+      "",
+      ...requirementBlock(summaryRequirement, "The archived payment summary change added this."),
+      ...requirementBlock(resetRequirement, "The archived reset change added this."),
+      ...requirementBlock(limitRequirement, "The learner's own archived change added this."),
+    ]);
+    await Promise.all(
+      archivedLessonChanges.map(async ({ entry, requirement }) =>
+        writeSpecFile(
+          project,
+          `openspec/changes/archive/${entry}/specs/credit-calculator/spec.md`,
+          requirementBlock(requirement, "Archived delta copy."),
+        ),
+      ),
+    );
+    await run(project);
+  } finally {
+    await rm(project, { recursive: true, force: true });
+  }
+}
+
+test("inherited traceability accepts the three archives of the archive lesson", () =>
+  withThreeArchivedLessonChanges(async (project) => {
+    await assert.doesNotReject(
+      assertInheritedTraceability(project, lessonTable, lessonProvenance),
+      "the learner's own archived change must not force a main-spec row",
+    );
+  }));
+
+const modifiedRequirement = "Credit amount boundaries";
+const modifiedChangeSpecPath =
+  "openspec/changes/adjust-credit-boundaries/specs/credit-calculator/spec.md";
+
+const modifiedProvenance: PlanningProvenance = {
+  schemaVersion: 1,
+  source: provenance.source,
+  imports: { mainSpecsRoot: "openspec/specs", activeChanges: ["adjust-credit-boundaries"] },
+  files: [
+    { path: modifiedChangeSpecPath, blob: "b".repeat(40), sha256: "c".repeat(64) },
+    { path: lessonMainSpecPath, blob: "f".repeat(40), sha256: "a".repeat(64) },
+  ],
+};
+
+const modifiedTable = [
+  "| Requirement | Source | Owner | State | Task | Check | Decision |",
+  "| --- | --- | --- | --- | --- | --- | --- |",
+  `| ${modifiedRequirement} | ${sourceRef}:${modifiedChangeSpecPath} | ${modifiedChangeSpecPath} | ` +
+    "pending implementation | openspec/changes/adjust-credit-boundaries/tasks.md: 1.1 | read | pending |",
+  "",
+].join("\n");
+
+async function withActiveModifiedRequirement(
+  run: (project: string) => Promise<void>,
+): Promise<void> {
+  const project = await mkdtemp(resolve(tmpdir(), "inherited-traceability-modified-"));
+  try {
+    await writeSpecFile(project, lessonMainSpecPath, [
+      "## Requirements",
+      "",
+      ...requirementBlock(modifiedRequirement, "The main spec holds the requirement already."),
+    ]);
+    await writeSpecFile(project, modifiedChangeSpecPath, [
+      "## MODIFIED Requirements",
+      "",
+      ...requirementBlock(modifiedRequirement, "The active change modifies this requirement."),
+    ]);
+    await run(project);
+  } finally {
+    await rm(project, { recursive: true, force: true });
+  }
+}
+
+test("inherited traceability demands the main-spec row for a requirement only an active change modifies", () =>
+  withActiveModifiedRequirement(async (project) => {
+    await assert.rejects(
+      assertInheritedTraceability(project, modifiedTable, modifiedProvenance),
+      new RegExp(`missing inherited requirement row for main specs: ${modifiedRequirement}`, "u"),
+    );
+  }));
