@@ -253,6 +253,11 @@ await test('the coverage gate counts an unloaded production file as uncovered an
       0,
       `an unloaded production file must pull coverage below the floor: ${unloaded.output}`,
     );
+    assert.match(
+      unloaded.output,
+      /does not meet global threshold/u,
+      `the failure must be the coverage threshold, not a crash of the run: ${unloaded.output}`,
+    );
   } finally {
     await rm(project, { recursive: true, force: true });
   }

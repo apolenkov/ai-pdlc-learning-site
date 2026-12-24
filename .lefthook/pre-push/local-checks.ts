@@ -46,8 +46,8 @@ export const fullSteps = (output: string | undefined): Step[] => [
 
 // The three Stryker runs each take minutes: npm run check:mutation runs them apart from the full check,
 // on a batch whose tests and site the maintainer wants without waiting for mutations.
-// A pull request whose change touches a file in the mutate list of any stryker*.json or its tests
-// requires npm run check:mutation before it is sent.
+// A pull request whose change touches a file in the mutate list of any stryker*.json, its tests
+// or the stryker*.json itself requires npm run check:mutation before it is sent.
 export const mutationSteps: Step[] = [
   npm('mutation:credit'),
   npm('mutation:guard'),
