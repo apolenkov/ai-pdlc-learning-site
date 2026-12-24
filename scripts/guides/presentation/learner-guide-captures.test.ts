@@ -2,16 +2,17 @@ import '../../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
+
 import { type GuideId } from '../contract/learner-guide-contract.ts';
 import {
-  loadGuides,
-  renderGuide,
-  renderedStepHtml,
-  supplementSections,
   disclosureText,
   GUIDE_IDS,
   leadThenClosedLazyScreenshots,
-} from '../learner-guide-test-support.ts';
+  loadGuides,
+  renderedStepHtml,
+  renderGuide,
+  supplementSections,
+} from '../learner-guide/learner-guide-test-support.ts';
 
 await test('no route step shows a GitHub screenshot: learners work in the team GitLab group', async () => {
   const guides = await loadGuides();
@@ -123,7 +124,7 @@ await test('the collapsed pre-init environment check runs no openspec command be
     'pre-init commands render in one advanced section in the closed supplement',
   );
   assert.doesNotMatch(
-    rendered.match(/<details class="step-additional"[^>]*>/u)![0],
+    /<details class="step-additional"[^>]*>/u.exec(rendered)![0],
     /\bopen\b/u,
     'the supplement starts closed',
   );
@@ -396,7 +397,7 @@ await test('procedural steps keep captures while steps 1–2 concept steps use f
       step.mockup ||
       diagramSteps.get(id)?.includes(step.title) ||
       (step.example?.label.includes('specification.md целиком') &&
-        /^# Кредитный калькулятор/u.test(step.example.content))
+        step.example.content.startsWith('# Кредитный калькулятор'))
         ? []
         : [`${id} step ${index + 1}: ${step.title}`],
     ),

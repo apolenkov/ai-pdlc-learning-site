@@ -1,13 +1,13 @@
 // The main button of the first screen: continue from the last open place of the course.
 import { type CoursePart, routeLabel, type RouteStep, stepUnits } from './model.ts';
 import { branchesAfter, nextTargets, type PathTarget, targetLabel } from './path.ts';
-import { doneStages, type Place, type Progress } from './progress.ts';
+import { doneStages, type Place, type Progress } from './progress/progress.ts';
 import {
   loadProgress,
   safeStorage,
   type StorageArea,
   subscribeProgress,
-} from './progress-store.ts';
+} from './progress/progress-store.ts';
 import { STEPS, STEPS_INTENT, stepsOfPart } from './steps.ts';
 
 /** A page of one part continues its own lessons; the landing and the 404 page take any lesson. */

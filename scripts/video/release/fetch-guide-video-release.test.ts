@@ -1,4 +1,4 @@
-import '../player/all-films-on-pages.ts';
+import '../player/pages/all-films-on-pages.ts';
 
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
@@ -9,7 +9,7 @@ import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
 
-import { BLOCK_0, GUIDE_VIDEO_DIR, sha256 } from '../player/guide-video.ts';
+import { BLOCK_0, GUIDE_VIDEO_DIR, sha256 } from '../player/guide-video/guide-video.ts';
 import { MEDIA_RELEASE, mediaUrl } from './media-release.ts';
 
 const run = promisify(execFile);
@@ -25,7 +25,14 @@ const serve = async (t: test.TestContext, asset: Buffer): Promise<string> => {
     } else response.writeHead(404).end();
   });
   await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
-  t.after(() => new Promise<void>((done) => server.close(() => done())));
+  t.after(
+    () =>
+      new Promise<void>((done) =>
+        server.close(() => {
+          done();
+        }),
+      ),
+  );
   const address = server.address();
   assert.ok(address && typeof address === 'object');
   return `http://127.0.0.1:${address.port}/releases/download/media-v1/asset.mp4`;

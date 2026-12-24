@@ -3,7 +3,7 @@ import '../../i18n/edition/russian.ts';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { renderExamplePage } from '../pages/example-pages.ts';
+import { renderExamplePage } from '../pages/examples/example-pages.ts';
 
 await test('every table gets a keyboard-accessible scroll region named for its section', () => {
   const markdown =

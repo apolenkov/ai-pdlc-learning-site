@@ -1,4 +1,3 @@
-import { alignments } from '../../../video/_shared/build-alignment.ts';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import {
@@ -16,14 +15,15 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative, sep } from 'node:path';
 import test from 'node:test';
 
+import { alignments } from '../../../video/_shared/build-alignment.ts';
 import {
-  BANNER,
-  ROOT,
   applyHunks,
+  BANNER,
   configPath,
   generated,
   kitDrift,
   kitFatal,
+  ROOT,
   targetDir,
   targets,
 } from '../../../video/_shared/build-kit.ts';
@@ -39,8 +39,8 @@ import {
   missing,
   shared,
 } from '../../../video/_shared/sync.ts';
+import { materializeShared } from '../captions/support/shared-films.ts';
 import { readImagesManifest } from '../release/media-images.ts';
-import { materializeShared } from '../captions/video-captions-generators.test/shared-films.ts';
 
 // Fixture: lists and variants are copied, generated kit.js is built by a common source
 // into a temp directory. Mutations below touch only the fixture, working copies are untouched.

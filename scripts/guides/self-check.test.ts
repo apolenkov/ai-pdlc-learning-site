@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { stage } from '../../docs/pages/sdlc-development/guides/content/stage-1.ts';
-import { checkList } from '../../docs/pages/sdlc-development/guides/renderer/self-check.ts';
+import { stage } from '../../docs/pages/sdlc-development/guides/content/stage-1/stage-1.ts';
+import { checkList } from '../../docs/pages/sdlc-development/guides/renderer/page/self-check.ts';
 import type { LearnerGuide } from '../learner-guide-types.ts';
 
 const answer = { expected: 'E', reason: 'R', otherwise: 'O', section: 'step-02' };

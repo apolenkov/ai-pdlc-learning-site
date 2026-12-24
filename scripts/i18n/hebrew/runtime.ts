@@ -1,7 +1,7 @@
 import type { TranslationDictionary } from '../core.ts';
 import { findTranslation } from '../core.ts';
 import { installRuntimeTranslation } from '../runtime.ts';
-import { hebrewDynamicText } from './dynamic-text.ts';
+import { hebrewDynamicText } from './text/dynamic-text.ts';
 
 declare global {
   interface Window {

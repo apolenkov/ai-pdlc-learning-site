@@ -8,6 +8,8 @@ import test from 'node:test';
 import { buildRoute, routeLabel } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import { nextStep } from '../../../docs/pages/sdlc-development/route-strip/path.ts';
 import { STEPS_INTENT } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
+import { readPageSource } from '../../site/build/pages/page-parts.ts';
+import { pageOutputPaths } from '../../site/build/pages/pages-route-manifest.ts';
 import {
   INTENT_INDEX,
   INTENT_MAP_PART,
@@ -17,17 +19,15 @@ import {
   renderCourseMap,
   renderRouteSteps,
   ROUTE_STEPS,
-} from '../../site/navigation/course-map.ts';
+} from '../../site/navigation/course-map/course-map.ts';
+import { assertMapSteps } from '../../site/navigation/course-names/course-names-contract-fixtures.ts';
 import { guideContent } from '../guide-content.ts';
-import { pageOutputPaths } from '../../site/build/pages-route-manifest.ts';
-import { assertMapSteps } from '../../site/navigation/course-names-contract-fixtures.ts';
-import { readPageSource } from '../../site/build/page-parts.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
 const readSource = (path: string): Promise<string> => readFile(resolve(root, path), 'utf8');
 const i4Sources = [
-  'docs/pages/sdlc-development/guides/content/stage-i4.ts',
-  'docs/pages/sdlc-development/guides/content/stage-i4-acceptance.ts',
+  'docs/pages/sdlc-development/guides/content/stage-intent/stage-i4.ts',
+  'docs/pages/sdlc-development/guides/content/stage-intent/stage-i4-acceptance.ts',
 ];
 const readI4 = async () => (await Promise.all(i4Sources.map(readSource))).join('\n');
 const NBSP = '\u00a0';
@@ -69,9 +69,9 @@ await test('intent course has no visible codes, «план работ», «тр�
   assert.ok(!/[НСП]1/u.test(labels), 'no Н1/С1/П1 codes in intent strip');
   const sources = await Promise.all(
     [
-      'docs/pages/sdlc-development/guides/content/stage-i1.ts',
-      'docs/pages/sdlc-development/guides/content/stage-i2.ts',
-      'docs/pages/sdlc-development/guides/content/stage-i3.ts',
+      'docs/pages/sdlc-development/guides/content/stage-intent/stage-i1.ts',
+      'docs/pages/sdlc-development/guides/content/stage-intent/stage-i2.ts',
+      'docs/pages/sdlc-development/guides/content/stage-intent/stage-i3.ts',
       ...i4Sources,
     ].map(readSource),
   );
@@ -206,7 +206,7 @@ await test('the intent course verifies structure with the real linter and keeps 
     'the manual structure checklist does not return in place of the linter',
   );
   const linked = [
-    'docs/pages/sdlc-development/guides/content/stage-i2.ts',
+    'docs/pages/sdlc-development/guides/content/stage-intent/stage-i2.ts',
     'docs/pages/sdlc-development/guides/examples/intent-plan/intent-template.md',
     'docs/pages/sdlc-development/guides/examples/intent-plan/weak-complete-intent.md',
   ];
@@ -231,7 +231,7 @@ await test('the intent course page carries the generated intent map', async () =
     !page.includes('<section class="course-map"'),
     'the generated map is a separate part, so the page stays below the size limit',
   );
-  const slot = page.match(/<!-- course-map:start -->([^]*?)<!-- course-map:end -->/u);
+  const slot = /<!-- course-map:start -->([^]*?)<!-- course-map:end -->/u.exec(page);
   assert.ok(slot, 'the hand-written page keeps the map slot between the markers');
   assert.match(
     slot[1]!,
@@ -243,7 +243,7 @@ await test('the intent course page carries the generated intent map', async () =
   assert.equal(
     await readIntentMapPart(root),
     generated,
-    `run: node scripts/site/navigation/course-map.ts --write (${INTENT_MAP_PART})`,
+    `run: node scripts/site/navigation/course-map/course-map.ts --write (${INTENT_MAP_PART})`,
   );
   const intent = await readIntentPageSource(root);
   assert.equal(
@@ -324,7 +324,7 @@ await test('intent route minutes follow the release switch and are shown once th
   assert.equal(
     spaced(await readSource(ROUTE_STEPS)),
     spaced(await renderRouteSteps(names)),
-    'run: node scripts/site/navigation/course-map.ts --write',
+    'run: node scripts/site/navigation/course-map/course-map.ts --write',
   );
   // The films are off the pages now; with them the route carries the lengths of the manifests.
   process.env.FILMS_ON_PAGES = 'all';

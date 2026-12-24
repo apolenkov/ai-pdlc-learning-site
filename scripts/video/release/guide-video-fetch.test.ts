@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
 import {
   chmod,
   copyFile,
   cp,
   mkdir,
   mkdtemp,
-  readFile,
   readdir,
+  readFile,
   rm,
   stat,
   writeFile,
@@ -14,20 +15,20 @@ import {
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { test, type TestContext } from 'node:test';
+import { promisify } from 'node:util';
+
 import {
   BLOCK_0,
-  mediaUrl,
   GUIDE_VIDEO_DIR,
-  sourcesAssetsDir,
-  sourcesManifestPath,
+  mediaUrl,
+  sha256,
   SOURCES_MANIFEST,
   SOURCES_TARGET_DIR,
-  sha256,
-} from '../player/guide-video.ts';
+  sourcesAssetsDir,
+  sourcesManifestPath,
+} from '../player/guide-video/guide-video.ts';
+import { fixture, mp4 } from '../player/guide-video/guide-video-test-support.ts';
 import { fetchGuideVideo, fetchSources } from './fetch-guide-video.ts';
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
-import { mp4, fixture } from '../player/guide-video-test-support.ts';
 
 const run = promisify(execFile);
 
@@ -121,8 +122,10 @@ for (const [name, fetch] of [
 
   for (const content of [mp4, Buffer.from('a clip with a different size')]) {
     await test(`${name}: EACCES preserves an existing clip (${content.length} bytes)`, async (t) => {
-      if (process.platform === 'win32' || process.getuid?.() === 0)
-        return t.skip('chmod 000 does not enforce EACCES on Windows or for root');
+      if (process.platform === 'win32' || process.getuid?.() === 0) {
+        t.skip('chmod 000 does not enforce EACCES on Windows or for root');
+        return;
+      }
       const { root, target, download } = await fetchFixture(t, name);
       await writeFile(target, content);
       await chmod(target, 0);
@@ -208,8 +211,10 @@ for (const [name, fetch] of [
   });
 
   await test(`${name}: cleanup failure does not replace the original error`, async (t) => {
-    if (process.platform === 'win32' || process.getuid?.() === 0)
-      return t.skip('directory permissions do not enforce cleanup failure on Windows or for root');
+    if (process.platform === 'win32' || process.getuid?.() === 0) {
+      t.skip('directory permissions do not enforce cleanup failure on Windows or for root');
+      return;
+    }
     const { root } = await fetchFixture(t, name);
     let work: string | undefined;
     const diagnostic = captureFailure(t);

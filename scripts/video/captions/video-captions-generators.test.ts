@@ -1,25 +1,19 @@
-import '../player/all-films-on-pages.ts';
+import '../player/pages/all-films-on-pages.ts';
 
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { chmod, cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
-import { promisify } from 'node:util';
 import { after, test } from 'node:test';
-import {
-  checkCourseFilmTracks,
-  readCourseFilmTrackPins,
-} from './video-captions-generators.test/course-film-tracks.ts';
-import { cuesOf } from './video-captions-generators.test/cue-durations.ts';
-import { checkAlignmentSources } from './video-captions-generators.test/alignment-sources.ts';
-import { DURATION_EXCEPTIONS } from './video-captions-generators.test/duration-exceptions.ts';
-import { checkEnglishTracks } from './video-captions-generators.test/english-tracks.ts';
-import {
-  generatorOf,
-  hasTerms,
-  materializeShared,
-} from './video-captions-generators.test/shared-films.ts';
+import { promisify } from 'node:util';
+
+import { checkAlignmentSources } from './support/alignment-sources.ts';
+import { checkCourseFilmTracks, readCourseFilmTrackPins } from './support/course-film-tracks.ts';
+import { cuesOf } from './support/cue-durations.ts';
+import { DURATION_EXCEPTIONS } from './support/duration-exceptions.ts';
+import { checkEnglishTracks } from './support/english-tracks.ts';
+import { generatorOf, hasTerms, materializeShared } from './support/shared-films.ts';
 
 const exec = promisify(execFile);
 const VIDEO = 'video';
@@ -51,7 +45,7 @@ const HINT = {
   chapters: 'make-chapters.ts',
 } as const;
 
-type Video = {
+interface Video {
   name: string;
   film: string;
   tracks: string[];
@@ -59,7 +53,7 @@ type Video = {
   generator?: Generator;
   /** Why the clip is outside verification. */
   blockedBy?: string;
-};
+}
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);

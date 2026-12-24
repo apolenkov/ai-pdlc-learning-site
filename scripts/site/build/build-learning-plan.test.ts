@@ -4,10 +4,10 @@ import assert from 'node:assert/strict';
 import { access } from 'node:fs/promises';
 import test from 'node:test';
 
-import { SITE_FILE_LIST } from './site-file-list.ts';
-import { retiredPageRedirects } from './pages-route-manifest.ts';
-import { planLearningSite } from './build-learning-pages.ts';
 import { readEnglishSource } from '../../i18n/edition/english.ts';
+import { planLearningSite } from './build-learning-pages.ts';
+import { retiredPageRedirects } from './pages/pages-route-manifest.ts';
+import { SITE_FILE_LIST } from './site-file-list.ts';
 
 const plan = await planLearningSite();
 
@@ -48,9 +48,9 @@ await test('preparation guide four ships from Markdown with adjacent steps and t
   };
   const guide = page('ru/guides/p4-metarepository.html');
   assert.match(guide, /<body data-stage="metarepo">/u);
-  const hero = guide.match(/<header class="hero">([^]*?)<\/header>/u)![1]!;
-  const start = hero.match(
-    /<a class="btn btn--primary hero-start" href="#([^"]+)">Начать ↓<\/a>/u,
+  const hero = /<header class="hero">([^]*?)<\/header>/u.exec(guide)![1]!;
+  const start = /<a class="btn btn--primary hero-start" href="#([^"]+)">Начать ↓<\/a>/u.exec(
+    hero,
   )?.[1];
   assert.ok(start, 'the hero start link is present');
   assert.equal(start, 'find-product');
@@ -122,7 +122,7 @@ await test('preparation guide four ships from Markdown with adjacent steps and t
 });
 
 await test('redirects preserve fragments unless the destination selects one', async () => {
-  const { redirectStub, retiredPages } = await import('./course-pages.ts');
+  const { redirectStub, retiredPages } = await import('./pages/course-pages.ts');
   const moved = redirectStub('../guide.html');
   assert.ok(moved.includes('content="0;url=../guide.html"'));
   assert.ok(moved.includes('location.replace("../guide.html" + location.hash)'));

@@ -14,7 +14,7 @@
     "coverage/**",
     ".cache/**",
     "stages/**",
-    "scripts/site/build/pages-route-manifest.ts",
+    "scripts/site/build/pages/pages-route-manifest.ts",
     "scripts/site/navigation/site-navigation-contract.test.ts"
   ]
 }

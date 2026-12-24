@@ -7,7 +7,10 @@ const ROOT = resolve(import.meta.dirname, '../..');
 const SCOPES = [
   {
     config: 'stryker.guard.config.json',
-    files: ['scripts/site/build/build-learning-pages.ts', 'scripts/site/build/course-pages.ts'],
+    files: [
+      'scripts/site/build/build-learning-pages.ts',
+      'scripts/site/build/pages/course-pages.ts',
+    ],
     mutated: [
       'const hashes',
       'export const planLearningSite',
@@ -21,7 +24,7 @@ const SCOPES = [
   },
   {
     config: 'stryker.course-map.config.json',
-    files: ['scripts/site/navigation/course-map.ts'],
+    files: ['scripts/site/navigation/course-map/course-map.ts'],
     mutated: [
       'export const spliceCourseMap',
       'export const renderRouteSteps',
@@ -57,5 +60,7 @@ for (const scope of SCOPES)
   });
 
 await test('even a temporary blanket exclusion breaks full-file mutation', () => {
-  assert.throws(() => checkScope('// Stryker disable all\nconst a = 1;\n// Stryker restore all'));
+  assert.throws(() => {
+    checkScope('// Stryker disable all\nconst a = 1;\n// Stryker restore all');
+  });
 });

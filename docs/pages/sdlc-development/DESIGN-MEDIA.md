@@ -19,7 +19,7 @@ not under 1000 px. It has a `<title>`, a `<desc>` and
   between them;
 - `data-narrow="cards"` — no order: the same column without arrows.
 
-The build makes the list from the labels of the SVG (`scripts/guides/figure-flow.ts`),
+The build makes the list from the labels of the SVG (`scripts/guides/figures/figure-flow.ts`),
 so no word is written twice and a translation is made once. The list is also the full
 text of the picture for a screen reader.
 
@@ -46,7 +46,7 @@ text of the picture for a screen reader.
 
 In Hebrew a diagram with `data-narrow` goes from right to left: the style mirrors the
 picture and turns each label back. The coordinates are the same in every language. The build
-keeps a path such as `.git/` from turning over (`scripts/i18n/hebrew/figure-paths.ts`); a
+keeps a path such as `.git/` from turning over (`scripts/i18n/hebrew/text/figure-paths.ts`); a
 translation does not need its own marks for that.
 
 ## Film

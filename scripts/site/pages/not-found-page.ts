@@ -6,11 +6,11 @@ import {
   PUBLIC_BASE_PATH,
   type SiteLocale,
   SUPPORTED_LOCALES,
-} from '../../i18n/bilingual-locales.ts';
+} from '../../i18n/bilingual/bilingual-locales.ts';
 import { loadCatalog } from '../../i18n/edition/catalogs.ts';
 import { hebrewCatalog } from '../../i18n/hebrew/catalogs.ts';
 import { bundleBrowserScript } from '../../lib/bundle-browser-script.ts';
-import type { SiteEntry } from '../build/course-pages.ts';
+import type { SiteEntry } from '../build/pages/course-pages.ts';
 import { escapeHtml } from '../navigation/site-navigation-contract.ts';
 
 const SOURCE = 'docs/pages/sdlc-development';

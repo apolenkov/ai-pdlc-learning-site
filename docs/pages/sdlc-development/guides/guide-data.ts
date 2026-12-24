@@ -1,13 +1,13 @@
 // Behaviour of a guide page. The build has already put the whole lesson into the HTML
 // (renderer/lesson.ts); this script only makes figures, copy buttons and folds respond.
-import { enhanceFigures } from './renderer/figures.ts';
-import { mountModeSwitches } from './renderer/mode-switch.ts';
-import { mountScreenshotDialog } from './renderer/screenshot-dialog.ts';
-import { mountCopyButtons } from './renderer/copy-buttons.ts';
-import { breakNames } from './renderer/name-breaks.ts';
-import { mountLinkedFolds } from './guide-hash.ts';
-import { mountTocCurrent } from './renderer/toc-current.ts';
 import { mountPlace } from '../route-strip/place.ts';
+import { mountLinkedFolds } from './guide-hash.ts';
+import { enhanceFigures } from './renderer/figures/figures.ts';
+import { mountScreenshotDialog } from './renderer/figures/screenshot-dialog.ts';
+import { mountModeSwitches } from './renderer/page/mode-switch.ts';
+import { mountTocCurrent } from './renderer/page/toc-current.ts';
+import { mountCopyButtons } from './renderer/text/copy-buttons.ts';
+import { breakNames } from './renderer/text/name-breaks.ts';
 
 const MARKS_NOTE = 'Progress is kept only in this browser.';
 

@@ -4,16 +4,16 @@ import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 
+import { storedVideos } from '../player/landing/landing-video.ts';
+import { readVideoManifest } from '../release/video-manifest.ts';
 import {
-  CAPTION_LANGUAGES,
   buildCaptionEdition,
+  CAPTION_LANGUAGES,
   parseEditionSpeech,
   parseSpeech,
   pinCaptionEdition,
   readCaptionPins,
 } from './caption-delivery.ts';
-import { storedVideos } from '../player/landing-video.ts';
-import { readVideoManifest } from '../release/video-manifest.ts';
 
 await test('all stored MP4s regenerate their three pinned subtitle variants', async () => {
   const root = resolve(import.meta.dirname, '../../..');

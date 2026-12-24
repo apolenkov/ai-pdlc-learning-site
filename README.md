@@ -70,7 +70,7 @@ GitHub Actions starts by itself: every workflow runs only by manual dispatch.
 The [checks](.github/workflows/checks.yml) workflow is manual dispatch only (`workflow_dispatch`); it
 does not start on a pull request, push or schedule. Its commit message step checks the explicit
 `from`–`to` range given by the two required inputs; the script also skips the imported stage history
-(`scripts/gates/imported-history.json`). The heavy `mutation` job runs only when this workflow is
+(`scripts/gates/repository/imported-history.json`). The heavy `mutation` job runs only when this workflow is
 dispatched. The corp-guard stop list and the internal-name fingerprints are private and checked
 only by the local hooks.
 

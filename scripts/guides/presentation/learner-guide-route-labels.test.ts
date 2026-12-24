@@ -1,16 +1,17 @@
 import '../../i18n/edition/russian.ts';
 
-import { guideContent } from '../guide-content.ts';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test from 'node:test';
-import { withoutComments } from '../../lib/html-text.ts';
+
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import routeSteps from '../../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
-import { resolveCourseNames } from '../../site/navigation/course-names.ts';
-import { renderGuide } from '../learner-guide-test-support.ts';
-import { readPageSource } from '../../site/build/page-parts.ts';
+import { withoutComments } from '../../lib/html-text.ts';
+import { readPageSource } from '../../site/build/pages/page-parts.ts';
+import { resolveCourseNames } from '../../site/navigation/course-names/course-names.ts';
+import { guideContent } from '../guide-content.ts';
+import { renderGuide } from '../learner-guide/learner-guide-test-support.ts';
 
 const names: Record<string, { title: string; short: string; file: string }> = courseNames.guides;
 const normalize = (value: string): string => value.replace(/\s+/gu, ' ').trim();
@@ -44,7 +45,7 @@ const visibleText = (html: string, includeExamples = false): string =>
       if (!part.startsWith('<')) return part.replace(/\s+/gu, ' ');
       if (includeExamples) return ' ';
       // Step links are separate flex buttons with a visible gap, even though anchors are inline.
-      const linkClasses = part.match(/^<a\b[^>]*\bclass=["']([^"']*)/iu)?.[1];
+      const linkClasses = /^<a\b[^>]*\bclass=["']([^"']*)/iu.exec(part)?.[1];
       if (linkClasses?.split(/\s+/u).includes('step-link')) return '\n';
       return /^<\/?(?:address|article|aside|blockquote|br|caption|dd|details|dialog|div|dl|dt|fieldset|figcaption|figure|footer|form|h[1-6]|header|hgroup|hr|li|main|nav|ol|p|section|summary|table|tbody|td|tfoot|th|thead|tr|ul)\b/iu.test(
         part,
@@ -205,7 +206,9 @@ await test('rendered guides name internal steps and reference only existing card
   const rendered = new Map<string, string>();
   for (const id of Object.keys(guideContent.stages)) rendered.set(id, await renderGuide(id));
   for (const [id, html] of rendered) {
-    await t.test(id, () => assertInnerStepLabels(html, id));
+    await t.test(id, () => {
+      assertInnerStepLabels(html, id);
+    });
   }
   await t.test(
     'rejects injected section names, internal numbers, course numbers and titles',
@@ -227,16 +230,20 @@ await test('rendered guides name internal steps and reference only existing card
         const html = await renderGuide('0a', (guides) => {
           guides['0a'].steps[0]!.actions.push(prose);
         });
-        assert.throws(() => assertInnerStepLabels(html, '0a'), error, prose);
+        assert.throws(
+          () => {
+            assertInnerStepLabels(html, '0a');
+          },
+          error,
+          prose,
+        );
       }
-      assert.throws(
-        () =>
-          assertInnerStepLabels(
-            rendered.get('0a')!.replace('<h2>Шаги</h2>', '<h2>Действия</h2>'),
-            '0a',
-          ),
-        /steps section title/u,
-      );
+      assert.throws(() => {
+        assertInnerStepLabels(
+          rendered.get('0a')!.replace('<h2>Шаги</h2>', '<h2>Действия</h2>'),
+          '0a',
+        );
+      }, /steps section title/u);
     },
   );
   await t.test(
@@ -261,7 +268,13 @@ await test('hero prose rejects invalid internal steps, course numbers and route 
     const html = await renderGuide('0a', (guides) => {
       guides['0a'][field] = prose;
     });
-    assert.throws(() => assertInnerStepLabels(html, '0a'), error, `${field}: ${prose}`);
+    assert.throws(
+      () => {
+        assertInnerStepLabels(html, '0a');
+      },
+      error,
+      `${field}: ${prose}`,
+    );
   }
 });
 
@@ -300,7 +313,9 @@ await test('route contract rejects a wrong number, a title extension and a retir
       guides['0a'].steps[0]!.actions.push(prose);
     });
     assert.throws(
-      () => assertRouteLabels(html, 'injected prose'),
+      () => {
+        assertRouteLabels(html, 'injected prose');
+      },
       prose.startsWith('шаг ') ? /navigation-only/u : /retired route codes/u,
       `the rendered mutation must be rejected: ${prose}`,
     );
@@ -311,7 +326,9 @@ await test('route contract rejects a wrong number, a title extension and a retir
     );
   });
   assert.throws(
-    () => assertRouteLabels(unquoted, 'unquoted prose reference'),
+    () => {
+      assertRouteLabels(unquoted, 'unquoted prose reference');
+    },
     /navigation-only/u,
     'the unquoted "N · Title" form is navigation-only',
   );
@@ -330,7 +347,9 @@ await test('prose has zero unquoted "шаг N ·" references in every guide and 
       resolve(import.meta.dirname, '../../../docs/pages/sdlc-development/guides/index.html'),
     ),
   );
-  await t.test('catalog', () => assertRouteLabels(catalog, 'catalog'));
+  await t.test('catalog', () => {
+    assertRouteLabels(catalog, 'catalog');
+  });
   for (const step of routeSteps) {
     await t.test(step.id, async () => {
       assertRouteLabels(await renderGuide(step.id), step.id);

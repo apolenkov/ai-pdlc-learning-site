@@ -5,9 +5,9 @@
 import { rm } from 'node:fs/promises';
 import { basename, resolve } from 'node:path';
 
-import { isOnPages } from '../player/films-off-pages.ts';
-import { GUIDE_VIDEOS, readVideoManifest } from '../player/guide-video.ts';
-import { LANDING_VIDEO, readLandingVideoManifest } from '../player/landing-video.ts';
+import { GUIDE_VIDEOS, readVideoManifest } from '../player/guide-video/guide-video.ts';
+import { LANDING_VIDEO, readLandingVideoManifest } from '../player/landing/landing-video.ts';
+import { isOnPages } from '../player/pages/films-off-pages.ts';
 
 interface Renders {
   file: string;

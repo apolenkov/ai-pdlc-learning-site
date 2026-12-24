@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { Marked } from 'marked';
 
 import courseNames from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
-import { readingTime } from '../../docs/pages/sdlc-development/guides/renderer/reading-time.ts';
+import { readingTime } from '../../docs/pages/sdlc-development/guides/renderer/text/reading-time.ts';
 import { buildRoute, routeLabel } from '../../docs/pages/sdlc-development/route-strip/model.ts';
 import {
   nextTargets,
@@ -12,7 +12,7 @@ import {
   targetLabel,
 } from '../../docs/pages/sdlc-development/route-strip/path.ts';
 import { withoutTags } from '../lib/html-text.ts';
-import { placeOfPage } from '../site/navigation/course-stages.ts';
+import { placeOfPage } from '../site/navigation/course-map/course-stages.ts';
 import { escapeHtml, renderSiteNavigation } from '../site/navigation/site-navigation-contract.ts';
 
 const route = buildRoute(courseNames, {});

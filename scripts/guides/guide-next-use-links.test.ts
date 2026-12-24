@@ -2,14 +2,15 @@ import '../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
+
 import { isGuideId } from '../../docs/pages/sdlc-development/guides/renderer/common.ts';
 import { decodeEntities, withoutTags } from '../lib/html-text.ts';
 import {
   directDisclosureElements,
   loadGuides,
-  renderGuide,
   renderedStepHtml,
-} from './learner-guide-test-support.ts';
+  renderGuide,
+} from './learner-guide/learner-guide-test-support.ts';
 
 /**
  * Owner defect (pack14): the first step of p2-git printed `<a href=…>` as text.
@@ -93,7 +94,7 @@ await test('review and handoff steps keep one Git note outside the list and link
     const page = await renderGuide(id);
     for (const number of numbers) {
       const block = renderedStepHtml(page, number)!;
-      const actions = block.match(/<ol class="step-actions">([\s\S]*?)<\/ol>/u);
+      const actions = /<ol class="step-actions">([\s\S]*?)<\/ol>/u.exec(block);
       assert.ok(actions, `${id} step ${number}: missing action list`);
       assert.doesNotMatch(
         visibleText(actions[1]!),
@@ -102,7 +103,7 @@ await test('review and handoff steps keep one Git note outside the list and link
       const notes = [...block.matchAll(/<p class="step-git-note">([^<]*)<\/p>/gu)];
       assert.equal(notes.length, 1, `${id} step ${number}: expected one shared note`);
       assert.match(notes[0]![1]!, /команда Git не нужна/u);
-      assert.ok(notes[0]!.index >= actions.index! + actions[0].length);
+      assert.ok(notes[0]!.index >= actions.index + actions[0].length);
       if (id === '2') assert.match(actions[1]!, /Commit[^<]*<a href="#step-05">/u);
     }
   }
@@ -122,7 +123,7 @@ await test('the specification and design disclosure appears once, in the standar
     'the help row contains sibling details without wrappers',
   );
   assert.deepEqual(
-    children.map((html) => html.match(/^<details class="([^"]+)"/u)![1]),
+    children.map((html) => /^<details class="([^"]+)"/u.exec(html)![1]),
     ['step-trouble', 'step-additional'],
   );
   assert.ok(children[1]!.includes(`<section class="beginner-extra">${summary}`));

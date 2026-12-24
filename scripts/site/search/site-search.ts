@@ -3,7 +3,7 @@ import { join, posix } from 'node:path';
 
 import { close, createIndex, type PagefindIndex } from 'pagefind';
 
-import { type SiteLocale, SUPPORTED_LOCALES } from '../../i18n/bilingual-locales.ts';
+import { type SiteLocale, SUPPORTED_LOCALES } from '../../i18n/bilingual/bilingual-locales.ts';
 
 /** `count` replaces the line of Pagefind where its wording does not agree with the number. */
 interface Labels {

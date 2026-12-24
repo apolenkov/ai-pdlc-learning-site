@@ -7,7 +7,7 @@ import { build } from 'esbuild';
 
 import { CAPTION_LANGUAGES } from '../captions/caption-delivery.ts';
 import { defaultCourseVoice, type PilotFilm, type Voice } from '../pilot/pilot-video-manifest.ts';
-import { LANDING_VIDEO } from '../player/landing-video.ts';
+import { LANDING_VIDEO } from '../player/landing/landing-video.ts';
 import { GUIDE_VIDEO_DIR, verifyVideoAsset } from '../release/video-manifest.ts';
 import {
   COURSE_FILM_MEDIA,

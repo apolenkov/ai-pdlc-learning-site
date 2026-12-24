@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
-import { readFile, readdir } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test from 'node:test';
 
 import { isGuideId } from '../../../docs/pages/sdlc-development/guides/renderer/common.ts';
-import { renderLesson } from '../../../docs/pages/sdlc-development/guides/renderer/lesson.ts';
+import { renderLesson } from '../../../docs/pages/sdlc-development/guides/renderer/page/lesson.ts';
 import { withoutComments, withoutElements } from '../../lib/html-text.ts';
+import { readPageSource } from '../../site/build/pages/page-parts.ts';
 import { guideContent } from '../guide-content.ts';
-import { readPageSource } from '../../site/build/page-parts.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
 
@@ -53,14 +53,15 @@ await test('visible course pages use titles instead of numbered block labels', a
       violations,
     );
   // The page shells get their lesson from the course data.
-  for (const stage of Object.keys(guideContent.stages).filter(isGuideId))
+  for (const stage of Object.keys(guideContent.stages).filter(isGuideId)) {
+    const { hero, rationale, body, footerLinks } = renderLesson(guideContent, stage, '');
+    const header: Readonly<Record<string, string | boolean>> = { ...hero };
     checkVisibleCourseText(
       `rendered guide ${stage}`,
-      Object.values(renderLesson(guideContent, stage, ''))
-        .flatMap((part) => (typeof part === 'string' ? part : Object.values(part)))
-        .join('\n'),
+      [...Object.values(header), rationale, body, footerLinks].join('\n'),
       violations,
     );
+  }
   assert.deepEqual(
     violations,
     [],

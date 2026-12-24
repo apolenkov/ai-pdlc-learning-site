@@ -1,26 +1,26 @@
 import type { GuideContent, LearnerGuides } from '../../../../scripts/learner-guide-types.ts';
-import { stage as stage0 } from './content/stage-0.ts';
-import { stage as stage1 } from './content/stage-1.ts';
-import { stage as stage2 } from './content/stage-2.ts';
-import { stage as stage3 } from './content/stage-3.ts';
-import { stage as stagedelivery } from './content/stage-delivery.ts';
-import { stage as stageArchitecture } from './content/stage-architecture.ts';
-import { stage as stageTesting } from './content/stage-testing.ts';
-import { stage as stageRelease } from './content/stage-release.ts';
-import { stage as stageObservation } from './content/stage-observation.ts';
-import { stage as stage4_new } from './content/stage-4-new.ts';
-import { stage as stage4_legacy } from './content/stage-4-legacy.ts';
-import { stage as stagesdd } from './content/stage-sdd.ts';
-import { stage as stage4_team } from './content/stage-4-team.ts';
-import { stage as stage3_star } from './content/stage-3-star.ts';
-import { stage as stage0a } from './content/stage-0a.ts';
-import { stage as stageI1 } from './content/stage-i1.ts';
-import { stage as stageI2 } from './content/stage-i2.ts';
-import { stage as stageI3 } from './content/stage-i3.ts';
-import { stage as stageI4 } from './content/stage-i4.ts';
-import { prerequisites } from './content/prerequisites.ts';
 import { accessPreparation } from './content/access-preparation.ts';
+import { prerequisites } from './content/prerequisites.ts';
 import { guideReferences } from './content/references.ts';
+import { stage as stage0 } from './content/stage-0/stage-0.ts';
+import { stage as stage0a } from './content/stage-0a/stage-0a.ts';
+import { stage as stage1 } from './content/stage-1/stage-1.ts';
+import { stage as stage2 } from './content/stage-2/stage-2.ts';
+import { stage as stage3 } from './content/stage-3/stage-3.ts';
+import { stage as stage3_star } from './content/stage-3-star/stage-3-star.ts';
+import { stage as stage4_legacy } from './content/stage-4-legacy/stage-4-legacy.ts';
+import { stage as stage4_new } from './content/stage-4-new/stage-4-new.ts';
+import { stage as stage4_team } from './content/stage-4-team/stage-4-team.ts';
+import { stage as stageArchitecture } from './content/stage-architecture.ts';
+import { stage as stagedelivery } from './content/stage-delivery/stage-delivery.ts';
+import { stage as stageI1 } from './content/stage-intent/stage-i1.ts';
+import { stage as stageI2 } from './content/stage-intent/stage-i2.ts';
+import { stage as stageI3 } from './content/stage-intent/stage-i3.ts';
+import { stage as stageI4 } from './content/stage-intent/stage-i4.ts';
+import { stage as stageObservation } from './content/stage-observation.ts';
+import { stage as stageRelease } from './content/stage-release.ts';
+import { stage as stagesdd } from './content/stage-sdd/stage-sdd.ts';
+import { stage as stageTesting } from './content/stage-testing.ts';
 
 const stages: LearnerGuides = {
   '0': stage0,

@@ -21,7 +21,7 @@ preparation has one link, to its own page. The row of the current stage has a da
 surface, the current part has a 3 px underline. On a phone Menu shows the same list in
 the page, the two links under the name. It is a list of links, not an application
 menu: no `role="menu"`. The stages, their order and addresses come from one file,
-`scripts/site/navigation/course-stages.ts`; the landing, the maturity pages and the
+`scripts/site/navigation/course-map/course-stages.ts`; the landing, the maturity pages and the
 path read it too.
 
 ## Part switch

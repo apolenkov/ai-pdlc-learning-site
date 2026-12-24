@@ -5,16 +5,16 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 import { countOf } from '../../../docs/pages/sdlc-development/guides/renderer/common.ts';
-import { truncateContext } from '../../../docs/pages/sdlc-development/guides/renderer/copy-buttons.ts';
+import { renderLesson } from '../../../docs/pages/sdlc-development/guides/renderer/page/lesson.ts';
+import { truncateContext } from '../../../docs/pages/sdlc-development/guides/renderer/text/copy-buttons.ts';
 import {
   keepFlagsTogether,
   splitFlags,
   tightenCodePunctuation,
-} from '../../../docs/pages/sdlc-development/guides/renderer/inline-code.ts';
-import { renderLesson } from '../../../docs/pages/sdlc-development/guides/renderer/lesson.ts';
+} from '../../../docs/pages/sdlc-development/guides/renderer/text/inline-code.ts';
 import { openBuiltSitePage } from '../../site/pages/browser-test-support.ts';
 import { guideContent } from '../guide-content.ts';
-import { GUIDE_IDS, renderGuide } from '../learner-guide-test-support.ts';
+import { GUIDE_IDS, renderGuide } from '../learner-guide/learner-guide-test-support.ts';
 
 const lines = (count: number): string => countOf(count, '# строка|# строки|# строк');
 
@@ -168,7 +168,10 @@ await test('the inline-code and preparation rules ship with the stylesheet', asy
 await test('the long-example label keeps its number and noun together', async () => {
   const html = await renderGuide('2');
   assert.match(html, /Показать полностью · \d+ [а-я]+</u);
-  const source = await readFile('docs/pages/sdlc-development/guides/renderer/examples.ts', 'utf8');
+  const source = await readFile(
+    'docs/pages/sdlc-development/guides/renderer/figures/examples.ts',
+    'utf8',
+  );
   assert.match(source, /· \$\{countOf\(lines\.length, '#(?:\\u00a0|\u00a0)/u);
 });
 

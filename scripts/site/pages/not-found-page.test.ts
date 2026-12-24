@@ -7,9 +7,9 @@ import {
   mountNotFound,
   resumeHref,
 } from '../../../docs/pages/sdlc-development/not-found.ts';
-import { PROGRESS_KEY } from '../../../docs/pages/sdlc-development/route-strip/progress.ts';
-import { PUBLIC_BASE_PATH } from '../../i18n/bilingual-locales.ts';
-import { memoryStorage } from '../navigation/progress-test-support.ts';
+import { PROGRESS_KEY } from '../../../docs/pages/sdlc-development/route-strip/progress/progress.ts';
+import { PUBLIC_BASE_PATH } from '../../i18n/bilingual/bilingual-locales.ts';
+import { memoryStorage } from '../navigation/progress/progress-test-support.ts';
 import { notFoundEntries, renderNotFoundPage } from './not-found-page.ts';
 
 const ROOT = resolve(import.meta.dirname, '../../..');

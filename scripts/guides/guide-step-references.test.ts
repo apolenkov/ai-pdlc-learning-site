@@ -5,7 +5,7 @@ import test from 'node:test';
 import names from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { withoutTags } from '../lib/html-text.ts';
 import { openBuiltSitePage } from '../site/pages/browser-test-support.ts';
-import { renderGuide } from './learner-guide-test-support.ts';
+import { renderGuide } from './learner-guide/learner-guide-test-support.ts';
 
 const pages = new Set(Object.values(names.guides).map(({ file }) => file));
 const linkMark = (file: string) => `⟦${file}⟧`;

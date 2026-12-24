@@ -1,6 +1,11 @@
 // The last open place of a lesson: recorded when a lesson opens and when the section being read changes.
-import { ANCHOR, type Place, type Progress, type StoreResult } from './progress.ts';
-import { loadProgress, safeStorage, saveProgress, type StorageArea } from './progress-store.ts';
+import { ANCHOR, type Place, type Progress, type StoreResult } from './progress/progress.ts';
+import {
+  loadProgress,
+  safeStorage,
+  saveProgress,
+  type StorageArea,
+} from './progress/progress-store.ts';
 import { STEPS, STEPS_INTENT } from './steps.ts';
 
 type SectionRef = NonNullable<Place['section']>;

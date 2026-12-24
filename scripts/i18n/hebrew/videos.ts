@@ -1,10 +1,14 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
-import { addGuideVideo, GUIDE_VIDEOS, pagesWithVideo } from '../../video/player/guide-video.ts';
-import { addLandingVideo } from '../../video/player/landing-video.ts';
-import { translateHtml } from '../html.ts';
+import {
+  addGuideVideo,
+  GUIDE_VIDEOS,
+  pagesWithVideo,
+} from '../../video/player/guide-video/guide-video.ts';
+import { addLandingVideo } from '../../video/player/landing/landing-video.ts';
 import { findTranslation } from '../core.ts';
+import { translateHtml } from '../html.ts';
 import { hebrewDictionary } from './catalogs.ts';
 
 const translatePlayer = async (file: string, dictionary: Readonly<Record<string, string>>) => {

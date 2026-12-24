@@ -6,9 +6,9 @@ import { dirname, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { usesCourseFont } from '../../i18n/bilingual-ui.ts';
+import { usesCourseFont } from '../../i18n/bilingual/bilingual-ui.ts';
 import { planLearningSite } from './build-learning-pages.ts';
-import type { SiteEntry } from './course-pages.ts';
+import type { SiteEntry } from './pages/course-pages.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const PAGES = resolve(ROOT, 'docs/pages/sdlc-development');

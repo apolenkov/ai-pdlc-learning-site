@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 
 import { sketchVariants } from '../../../video/_shared/build-sketch-variants.ts';
 import { filmCopies, ROOT } from '../../../video/_shared/film-copies.ts';
-import type { materializeShared } from '../captions/video-captions-generators.test/shared-films.ts';
+import type { materializeShared } from '../captions/support/shared-films.ts';
 
 const repo = resolve(import.meta.dirname, '../../..');
 const HELPERS = 'scripts/video/captions/video-captions-generators.test';

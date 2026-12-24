@@ -4,6 +4,8 @@ import { copyFile, mkdir, mkdtemp, readdir, rename, rm, stat } from 'node:fs/pro
 import { dirname, posix, relative, resolve, sep } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 
+import { courseNavigationRow } from '../../site/navigation/site-navigation-contract.ts';
+import { COURSE_FILM_VOICES, readCourseFilms } from '../course-film/course-film-catalog.ts';
 import {
   BLOCK_0A,
   GUIDE_VIDEO_DIR,
@@ -11,10 +13,8 @@ import {
   readVideoManifest,
   sourcesAssetsDir,
   sourcesManifestPath,
-} from '../player/guide-video.ts';
-import { COURSE_FILM_VOICES, readCourseFilms } from '../course-film/course-film-catalog.ts';
-import { publishedVideos } from '../player/landing-video.ts';
-import { courseNavigationRow } from '../../site/navigation/site-navigation-contract.ts';
+} from '../player/guide-video/guide-video.ts';
+import { publishedVideos } from '../player/landing/landing-video.ts';
 import { hashFile, type VideoAsset } from './video-manifest.ts';
 
 /**
@@ -270,16 +270,20 @@ const tarEntries = (tar: string): Promise<string[]> =>
       out += chunk.toString();
     });
     list.on('error', fail);
-    list.on('close', (code) =>
-      code === 0 ? done(out.split('\n').filter(Boolean)) : fail(new Error('tar -t failed')),
-    );
+    list.on('close', (code) => {
+      if (code === 0) done(out.split('\n').filter(Boolean));
+      else fail(new Error('tar -t failed'));
+    });
   });
 
 const untar = (tar: string, dir: string): Promise<void> =>
   new Promise((done, fail) => {
     const extract = spawn('tar', ['-xf', tar, '-C', dir], { stdio: 'ignore' });
     extract.on('error', fail);
-    extract.on('close', (code) => (code === 0 ? done() : fail(new Error('tar -x failed'))));
+    extract.on('close', (code) => {
+      if (code === 0) done();
+      else fail(new Error('tar -x failed'));
+    });
   });
 
 const missingSources = async (

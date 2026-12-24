@@ -15,7 +15,9 @@ const oversized = (sizes: readonly (readonly [string, number])[]): string[] =>
   sizes.filter(([, size]) => size > LIMIT).map(([name, size]) => `${name}: ${size} bytes`);
 
 await test('every guide content module stays within the 20 000-byte size limit', async () => {
-  const names = (await readdir(CONTENT_DIR)).filter((name) => name.endsWith('.ts')).sort();
+  const names = (await readdir(CONTENT_DIR, { recursive: true }))
+    .filter((name) => name.endsWith('.ts'))
+    .sort();
   assert.ok(names.length >= 30, `expected the guide content sources, found ${names.length}`);
   const sizes = await Promise.all(
     names.map(async (name) => [name, (await stat(resolve(CONTENT_DIR, name))).size] as const),

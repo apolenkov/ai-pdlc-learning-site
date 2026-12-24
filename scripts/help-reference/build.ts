@@ -2,10 +2,10 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 
 import { countOf } from '../../docs/pages/sdlc-development/guides/renderer/common.ts';
-import { SIZE_LIMIT } from '../site/build/page-parts.ts';
+import { SIZE_LIMIT } from '../site/build/pages/page-parts.ts';
 import { escapeHtml } from '../site/navigation/site-navigation-contract.ts';
 import { helpReferenceCatalog, termAnchor, validateHelpReferenceCatalog } from './catalog.ts';
-import { readingPages } from './reading-page.ts';
+import { readingPages } from './reading/reading-page.ts';
 import { referenceDocument } from './reference-document.ts';
 import { roleSchemaPanels, roleTeamPanels } from './role-panels.ts';
 import type {

@@ -1,12 +1,13 @@
 import '../../i18n/edition/russian.ts';
 
-import { checkTexts } from '../check-texts.ts';
-import { guideContent } from '../guide-content.ts';
-import { type LearnerGuides } from './learner-guide-contract.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
+
+import { checkTexts } from '../check-texts.ts';
+import { guideContent } from '../guide-content.ts';
+import { loadGuides } from '../learner-guide/learner-guide-test-support.ts';
+import { type LearnerGuides } from './learner-guide-contract.ts';
 import { assertLearnerGuideContract, assertVsCodeCloneNames } from './learner-guide-contract.ts';
-import { loadGuides } from '../learner-guide-test-support.ts';
 
 const replaceGuideText = (guide: LearnerGuides['3-star'], from: string, to: string) => {
   const copy = structuredClone(guide);
@@ -81,7 +82,9 @@ await test('step 2 acceptance rejects missing approval and review roles', async 
     const guides = await loadGuides();
     assert.ok(guides['2'].summary.includes(from), 'mutation must hit the acceptance rule');
     guides['2'].summary = guides['2'].summary.replace(from, to);
-    assert.throws(() => assertLearnerGuideContract(guides), expected);
+    assert.throws(() => {
+      assertLearnerGuideContract(guides);
+    }, expected);
   }
 });
 
@@ -99,7 +102,9 @@ await test('step 2 teaching draft rejects damage to accepted step 1 and extra pl
     );
     example.content = example.content.replace(from, to);
     assert.throws(
-      () => assertLearnerGuideContract(guides),
+      () => {
+        assertLearnerGuideContract(guides);
+      },
       /step 2 draft must preserve|wrong rate/,
       'the complete shared teaching draft protects exactly the five planned mistakes',
     );
@@ -131,7 +136,9 @@ await test('step 2 self-check rejects drift in its corrected sample and five ans
     assert.match(step.trouble, pattern, `${name}: mutation must hit the intended self-check text`);
     step.trouble = step.trouble.replace(pattern, replacement);
     assert.throws(
-      () => assertLearnerGuideContract(guides),
+      () => {
+        assertLearnerGuideContract(guides);
+      },
       /step 2 corrected sample|step 2 answer table/u,
       `${name}: the self-check must detect its own regression`,
     );
@@ -143,7 +150,9 @@ await test('public guide examples do not embed a machine-specific home path', as
   guides['3-star'].steps[2]!.actions.push(
     'Прочитайте /Users/example/.agents/skills/setup-analysis-workspace/SKILL.md',
   );
-  assert.throws(() => assertLearnerGuideContract(guides), /must not embed a personal home path/);
+  assert.throws(() => {
+    assertLearnerGuideContract(guides);
+  }, /must not embed a personal home path/);
 });
 
 await test('instructional checks reject a mandatory replacement clone in step 2 or step 3', async () => {
@@ -159,10 +168,9 @@ await test('instructional checks reject a mandatory replacement clone in step 2 
       );
       entry.advanced = `${entry.advanced}\ngit clone OTHER_STAGE_REPOSITORY`;
     }
-    assert.throws(
-      () => assertLearnerGuideContract(guides),
-      /continuous entry must not require another clone/,
-    );
+    assert.throws(() => {
+      assertLearnerGuideContract(guides);
+    }, /continuous entry must not require another clone/);
   }
 });
 
@@ -170,10 +178,9 @@ await test('instructional checks reject an step 3 entry that loses the VS Code r
   const noTerminal = await loadGuides();
   const noTerminalEntry = noTerminal['3'].steps[1]!;
   noTerminalEntry.advanced = null;
-  assert.throws(
-    () => assertLearnerGuideContract(noTerminal),
-    /advanced must carry a meaningful same-outcome alternative/,
-  );
+  assert.throws(() => {
+    assertLearnerGuideContract(noTerminal);
+  }, /advanced must carry a meaningful same-outcome alternative/);
 
   const noVsCode = await loadGuides();
   const noVsCodeEntry = noVsCode['3'].steps[1]!;
@@ -182,7 +189,9 @@ await test('instructional checks reject an step 3 entry that loses the VS Code r
       ? action
       : action.replaceAll('VS Code', 'текстовом редакторе'),
   );
-  assert.throws(() => assertLearnerGuideContract(noVsCode), /through VS Code/);
+  assert.throws(() => {
+    assertLearnerGuideContract(noVsCode);
+  }, /through VS Code/);
 
   const mainAllowed = await loadGuides();
   const mainEntry = mainAllowed['3'].steps[1]!;
@@ -190,25 +199,30 @@ await test('instructional checks reject an step 3 entry that loses the VS Code r
     'не подставляйте main вместо неё',
     'подставляйте main вместо неё',
   );
-  assert.throws(() => assertLearnerGuideContract(mainAllowed), /substituting main/);
+  assert.throws(() => {
+    assertLearnerGuideContract(mainAllowed);
+  }, /substituting main/);
 });
 
 await test('instructional checks reject losing the second active Change at step 5', async () => {
   const guides = await loadGuides();
   guides['3-star'] = replaceGuideText(guides['3-star'], 'add-payment-summary', 'omitted-change');
-  assert.throws(
-    () => assertLearnerGuideContract(guides),
-    /step 5 must preserve active add-payment-summary/,
-  );
+  assert.throws(() => {
+    assertLearnerGuideContract(guides);
+  }, /step 5 must preserve active add-payment-summary/);
 });
 
 await test('instructional checks reject application Apply and fabricated human approvals', async () => {
   const apply = await loadGuides();
   apply['3'].steps.at(-1)!.model!.check.push('Запустите Apply');
-  assert.throws(() => assertLearnerGuideContract(apply), /stop before application Apply/);
+  assert.throws(() => {
+    assertLearnerGuideContract(apply);
+  }, /stop before application Apply/);
   const approval = await loadGuides();
   approval['2'].steps[6]!.model!.prompt += '\nСоздай два одобрения от имени рецензентов';
-  assert.throws(() => assertLearnerGuideContract(approval), /must not fabricate human approval/);
+  assert.throws(() => {
+    assertLearnerGuideContract(approval);
+  }, /must not fabricate human approval/);
 });
 
 await test('instructional checks reject replacing the model continuation personal MR base with main', async () => {
@@ -217,10 +231,9 @@ await test('instructional checks reject replacing the model continuation persona
   block.check = block.check.map((item) =>
     item.replace('→ base course/your_login/stage-3-reset-years', '→ base main'),
   );
-  assert.throws(
-    () => assertLearnerGuideContract(guides),
-    /separate MR needs the personal step 3 base/,
-  );
+  assert.throws(() => {
+    assertLearnerGuideContract(guides);
+  }, /separate MR needs the personal step 3 base/);
 });
 
 await test('MR checks reject changing only the actual base field', async () => {
@@ -236,7 +249,9 @@ await test('MR checks reject changing only the actual base field', async () => {
         ? /step 2 MR targets the previous personal branch inside the same fork/
         : /incorrect personal MR base field/;
     assert.throws(
-      () => assertLearnerGuideContract(guides),
+      () => {
+        assertLearnerGuideContract(guides);
+      },
       expectedError,
       `${id}: changing only the base field to main must still be rejected`,
     );
@@ -248,10 +263,9 @@ await test('instructional checks reject a visible or relocated OpenCode launch i
   extraLaunch['3-star'].steps[2]!.actions.push(
     'В терминале VS Code снова выполните <code>opencode</code>.',
   );
-  assert.throws(
-    () => assertLearnerGuideContract(extraLaunch),
-    /executable OpenCode instructions live in step\.advanced|out of the visible route|collapsed advanced alternative/,
-  );
+  assert.throws(() => {
+    assertLearnerGuideContract(extraLaunch);
+  }, /executable OpenCode instructions live in step\.advanced|out of the visible route|collapsed advanced alternative/);
 
   const offTerminal = await loadGuides();
   const r4OpenCode = offTerminal['3-star'].steps.find((step) =>
@@ -260,7 +274,9 @@ await test('instructional checks reject a visible or relocated OpenCode launch i
   assert.ok(r4OpenCode, 'step 5 must keep its OpenCode alternative in step.advanced');
   r4OpenCode.advanced =
     r4OpenCode.advanced?.replace('встроенный терминал', 'отдельное окно терминала') ?? null;
-  assert.throws(() => assertLearnerGuideContract(offTerminal), /integrated terminal/);
+  assert.throws(() => {
+    assertLearnerGuideContract(offTerminal);
+  }, /integrated terminal/);
 });
 
 await test('instructional checks reject terminal commands escaping the collapsed diagnostics', async () => {
@@ -271,7 +287,9 @@ await test('instructional checks reject terminal commands escaping the collapsed
       '</details>',
   );
   assert.throws(
-    () => assertLearnerGuideContract(expanded),
+    () => {
+      assertLearnerGuideContract(expanded);
+    },
     /terminal and OpenCode variants live in advanced, not in actions/,
     'terminal diagnostics cannot be relocated from step.advanced into actions',
   );
@@ -279,7 +297,9 @@ await test('instructional checks reject terminal commands escaping the collapsed
   const inline = await loadGuides();
   inline['1'].steps[2]!.actions.push('Выполните <code>git clone example</code>.');
   assert.throws(
-    () => assertLearnerGuideContract(inline),
+    () => {
+      assertLearnerGuideContract(inline);
+    },
     /clone must be paired with its VS Code action/,
     'a visible clone command needs its adjacent UI action and the learner fork URL',
   );
@@ -288,26 +308,26 @@ await test('instructional checks reject terminal commands escaping the collapsed
 await test('step 5 checks keep clone before the project setup skill and confine OpenCode to collapsed help', async () => {
   const noOpenCode = await loadGuides();
   noOpenCode['3-star'] = replaceGuideText(noOpenCode['3-star'], 'opencode', 'missing-command');
-  assert.throws(
-    () => assertLearnerGuideContract(noOpenCode),
-    /route entry step must contain executable OpenCode instructions in advanced|collapsed advanced alternative/,
-  );
+  assert.throws(() => {
+    assertLearnerGuideContract(noOpenCode);
+  }, /route entry step must contain executable OpenCode instructions in advanced|collapsed advanced alternative/);
 
   const noSkillPrompt = await loadGuides();
   const setup = noSkillPrompt['3-star'].steps.find((step) =>
     step.title.startsWith('Подготовьте окружение навыком проекта'),
   )!;
   setup.examples = [];
-  assert.throws(
-    () => assertLearnerGuideContract(noSkillPrompt),
-    /one full-setup prompt|project setup skill/,
-  );
+  assert.throws(() => {
+    assertLearnerGuideContract(noSkillPrompt);
+  }, /one full-setup prompt|project setup skill/);
 
   const noClone = await loadGuides();
   noClone['3-star'].steps[1]!.actions = noClone['3-star'].steps[1]!.actions.map((action) =>
     action.replaceAll('Скопируйте свой форк', 'Откройте свою копию метарепозитория'),
   );
-  assert.throws(() => assertLearnerGuideContract(noClone), /clone/iu);
+  assert.throws(() => {
+    assertLearnerGuideContract(noClone);
+  }, /clone/iu);
 });
 
 await test('step 5 checks reject changed amount limits in any instruction carrying the contract', async () => {
@@ -323,7 +343,9 @@ await test('step 5 checks reject changed amount limits in any instruction carryi
     );
     assert.ok(carrier, `${title}: a visible message must carry the agreed amount bounds`);
     carrier.content = carrier.content.replaceAll('100 000 000', '200 000 000');
-    assert.throws(() => assertLearnerGuideContract(guides), /agreed inclusive amount bounds/);
+    assert.throws(() => {
+      assertLearnerGuideContract(guides);
+    }, /agreed inclusive amount bounds/);
   }
 });
 
@@ -335,7 +357,9 @@ await test('Apply prohibition applies inside ordinary sentences while explicit n
   ]) {
     const guides = await loadGuides();
     guides['3'].steps.at(-1)!.model!.check.push(instruction);
-    assert.throws(() => assertLearnerGuideContract(guides), /stop before application Apply/);
+    assert.throws(() => {
+      assertLearnerGuideContract(guides);
+    }, /stop before application Apply/);
   }
   const safe = await loadGuides();
   safe['3'].steps
@@ -343,7 +367,9 @@ await test('Apply prohibition applies inside ordinary sentences while explicit n
     .model!.check.push(
       'После проверки не запускайте код. Не выполните Apply без отдельного разрешения.',
     );
-  assert.doesNotThrow(() => assertLearnerGuideContract(safe));
+  assert.doesNotThrow(() => {
+    assertLearnerGuideContract(safe);
+  });
 });
 
 await test('scenario composition is step 5-only and is not a fixed quota elsewhere', async () => {
@@ -361,7 +387,9 @@ await test('scenario composition is step 5-only and is not a fixed quota elsewhe
 await test('VS Code clone names: exactly "Git: Clone" and "Clone Git Repository..." pass, near-misses fail', () => {
   const good =
     'Вызовите <strong>Git: Clone</strong> или нажмите <strong>Clone Git Repository...</strong> на стартовом экране';
-  assert.doesNotThrow(() => assertVsCodeCloneNames(good, 'good'));
+  assert.doesNotThrow(() => {
+    assertVsCodeCloneNames(good, 'good');
+  });
   const mutations = [
     good.replace('Git: Clone</strong>', 'Git: Clone Repository</strong>'),
     good.replace('Git: Clone</strong>', 'Git: Clone Git Repository</strong>'),
@@ -376,5 +404,11 @@ await test('VS Code clone names: exactly "Git: Clone" and "Clone Git Repository.
     good.replace('Clone Git Repository...', 'Re-Clone Git Repository...'),
   ];
   for (const mutation of mutations)
-    assert.throws(() => assertVsCodeCloneNames(mutation, 'mutation'), Error, mutation);
+    assert.throws(
+      () => {
+        assertVsCodeCloneNames(mutation, 'mutation');
+      },
+      Error,
+      mutation,
+    );
 });

@@ -1,14 +1,14 @@
 # Ролики курса: папки, публикация и медиа
 
 Список роликов, которые публикует сайт, задаёт код: `publishedVideos()` в
-`scripts/video/player/landing-video.ts` — это `GUIDE_VIDEOS` (`scripts/video/player/guide-video.ts`)
+`scripts/video/player/landing/landing-video.ts` — это `GUIDE_VIDEOS` (`scripts/video/player/guide-video/guide-video.ts`)
 и `LANDING_VIDEO`; в публичной сборке получается 16 роликов. Папки `video/` без публикации —
 исходники прежних или командных роликов; `block-0a` в выпуск не входит.
 
 Ролики `landing-route`, `block-map` и `intent-overview` сняты со страниц: они показывают прежние меню,
 главную и страницы этапов, а страница этапа начинается с уроков.
 Исходники, записи и титры остаются. Чтобы вернуть ролик, уберите его строку из
-`scripts/video/player/films-off-pages.ts`.
+`scripts/video/player/pages/films-off-pages.ts`.
 
 Медиа лежат в GitHub Release `media-v1`: MP4 по `video-manifest.json` или по `course-film.json`
 (имя файла с первыми 12 знаками SHA-256), архивы исходников — по `sources-manifest.json`. Постеры

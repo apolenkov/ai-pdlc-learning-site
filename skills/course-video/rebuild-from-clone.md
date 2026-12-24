@@ -1,7 +1,7 @@
 # Пересборка сцены из чистого клона
 
 - В Git только `*.alignment.json`; озвучку (`film/assets/vo*/`) сначала скачайте: `npm run video:fetch-sources`. После переозвучки:
-  `node scripts/video/release/pack-film-sources.ts <ролик>`, загрузить архив в `media-v1`, закоммитить `sources-manifest.json`.
+  `node scripts/video/release/sources/pack-film-sources.ts <ролик>`, загрузить архив в `media-v1`, закоммитить `sources-manifest.json`.
   Манифест без `url` (`block-0`) не публикуется: архив не загружать. Удалили дубль — уберите его строку из манифеста.
   `MEDIA.sha256` хранит хеши всех mp3 и рендеров. Любую сцену любого ролика перерендерьте из каталога `film`:
   `node tools/scene.ts N render`, склейка с мастером из Registry — по `video-manifest.json` (`master.url`) через ffmpeg.

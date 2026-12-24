@@ -4,8 +4,9 @@ import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
+
 import { helpReferenceCatalog } from '../help-reference/catalog.ts';
-import { readPageSource } from '../site/build/page-parts.ts';
+import { readPageSource } from '../site/build/pages/page-parts.ts';
 import { guideContent } from './guide-content.ts';
 
 const ROOT = resolve(import.meta.dirname, '../..');

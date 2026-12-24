@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { htmlTokens } from '../../../docs/pages/sdlc-development/guides/renderer/html-text.ts';
+import { htmlTokens } from '../../../docs/pages/sdlc-development/guides/renderer/text/html-text.ts';
 
 await test('HTML splits into comments, tags and text, and nothing is lost', () => {
   const html = '<!-- a > b --><a title="1 > 0" href=\'x\'>text</a> 2 < 3<br>';

@@ -2,7 +2,8 @@ import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { extname } from 'node:path';
-import { resolveRequest, send } from '../../site/build/preview-pages.ts';
+
+import { resolveRequest, send } from '../../site/build/pages/preview-pages.ts';
 
 export const MIME: Readonly<Record<string, string>> = {
   '.mp4': 'video/mp4',
