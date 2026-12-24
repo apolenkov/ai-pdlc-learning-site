@@ -29,6 +29,14 @@ const icon = (path: string): string =>
 const pageTools = `<nav class="meta-tools" aria-label="Page actions"><a class="btn btn--secondary btn--s meta-tool" href="metarepository.md" download aria-label="Download Markdown" title="Download Markdown">${icon('<path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/>')}</a><button class="btn btn--secondary btn--s meta-tool" type="button" onclick="window.print()" aria-label="Print / PDF" title="Print / PDF">${icon('<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>')}</button></nav>`;
 const tableScrollLabels = { table: 'Table', scroll: 'horizontal scrolling' };
 
+const CLOSE_ICON = icon('<path d="m6 6 12 12M18 6 6 18"/>');
+/** The same margin contents as on the other lessons (renderer/steps.ts), over the H2 sections. */
+const renderContents = (headings: readonly { id: string; html: string }[]): string =>
+  `<nav class="step-toc" id="step-toc" popover aria-labelledby="step-toc-title"><h2 id="step-toc-title">Contents</h2><button class="step-toc__close" type="button" popovertarget="step-toc" popovertargetaction="hide" aria-label="Close">${CLOSE_ICON}</button><ol>${headings.map(({ id, html }) => `<li><a href="#${escapeHtml(id)}">${html}</a></li>`).join('')}</ol></nav>`;
+
+/** The Markdown paragraph that the page shows as the lesson goal, above the rest of the introduction. */
+const GOAL = /<p><strong>(?:What you will learn|Что вы получите)\.<\/strong>\s*([\s\S]*?)<\/p>/u;
+
 const printScript = `<script>
     const openedForPrint = new Set();
     window.addEventListener('beforeprint', () => {
@@ -89,14 +97,10 @@ export const renderMetarepositoryGuide = (markdown: string): string => {
         if (depth === 2) headings.push({ id, html });
         const number = depth === 2 && /^\p{L}+\s+(\d+)\./u.exec(label)?.[1];
         const heading = number ? `<span id="step-${number.padStart(2, '0')}">${html}</span>` : html;
-        return `<h${depth} id="${escapeHtml(id)}">${depth === 1 ? breakableTitle : heading}</h${depth}>\n`;
+        return `<h${depth} id="${escapeHtml(id)}">${depth === 1 ? escapeHtml(title) : heading}</h${depth}>\n`;
       },
     },
   });
-  const breakableTitle = escapeHtml(title).replace(
-    /[\p{L}\p{N}]+(?:\u2011[\p{L}\p{N}]+)+/gu,
-    (word) => `<span class="meta-h1-word">${word.replaceAll('\u2011', '\u2011<wbr>')}</span>`,
-  );
   const content = parser.parse(markdown, { async: false });
   if (titleCount !== 1 || (content.match(/<h1\b/gu) ?? []).length !== 1) {
     throw new Error('Metarepository guide must contain exactly one Markdown H1');
@@ -109,6 +113,8 @@ export const renderMetarepositoryGuide = (markdown: string): string => {
   const firstSection = accessibleContent.indexOf('<h2');
   const intro = accessibleContent.slice(0, firstSection).replace(h1, '');
   const summary = /<p>[\s\S]*?<\/p>/u.exec(intro)?.[0] ?? '';
+  const goal = GOAL.exec(intro)?.[1];
+  if (!goal) throw new Error('Metarepository guide must say what the reader will learn');
   const start = headings.find(({ id }) => id === 'find-product');
   if (!start) throw new Error('Metarepository guide must keep the find-product section');
   const navigation = renderSiteNavigation({
@@ -131,21 +137,24 @@ export const renderMetarepositoryGuide = (markdown: string): string => {
   <link rel="stylesheet" href="metarepository.css">
 </head>
 <body data-stage="metarepo">
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#guide-content">Skip to main content</a>
   ${navigation}
-  <div class="page-shell">
-  <header class="hero"><div>${h1}${summary}<a class="btn btn--primary hero-start" href="#${escapeHtml(start.id)}">Start ↓</a></div><aside class="proof" aria-labelledby="proof-title"><span id="proof-title">Observable result</span><strong>${escapeHtml(guide.gain)}</strong></aside></header>
-  <main id="main-content" class="meta-shell" tabindex="-1">
+  <div class="shell">
+  <header class="hero"><div>${h1}<div class="hero-actions"><a class="btn btn--primary hero-start" href="#${escapeHtml(start.id)}">Start ↓</a></div>${summary.replace('<p>', '<p class="hero-summary">')}</div><aside class="proof" aria-labelledby="proof-title"><span id="proof-title">Observable result</span><strong>${escapeHtml(guide.gain)}</strong></aside></header>
+  <main class="grid" id="guide-content" tabindex="-1">
+    <div class="lesson-top">
+      <section class="lesson-goal" aria-labelledby="lesson-goal-title"><h2 id="lesson-goal-title">What you will learn</h2><p>${goal}</p></section>
+      <div class="meta-content">
+${intro.replace(summary, '').replace(GOAL, '')}
+      </div>
+    </div>
+    ${renderContents(headings)}
+    <div class="lesson-main">
     <article id="metarepository-guide" class="meta-content">
-<section class="lesson-goal" aria-label="Preparation video"></section>
-${intro.replace(summary, '')}
-    <nav class="meta-toc" aria-label="Guide contents">
-      <p>In this guide</p>
-      <ol>${headings.map(({ id, html }) => `<li><a href="#${escapeHtml(id)}">${html}</a></li>`).join('')}</ol>
-    </nav>
 ${accessibleContent.slice(firstSection)}
     </article>
     <footer class="meta-footer">${routeNavigation}${pageTools}</footer>
+    </div>
   </main>
   </div>
   <script defer src="guide-data.js"></script>

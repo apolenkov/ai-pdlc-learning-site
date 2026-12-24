@@ -70,7 +70,7 @@
   ": replace only the item that starts with": ": замените только пункт, который начинается словами",
   "with the block below; keep the commands, conventions and other restrictions. The practice repository is in Russian, so its lines stay in Russian. The model reads": "блоком ниже; команды, соглашения и остальные запреты сохраните. Учебный репозиторий на русском, поэтому его строки остаются на русском. Модель читает",
   "on every call, so the file sets the boundaries of the stage: what is and is not allowed right now; in particular, doing the step for the learner is not allowed. Why this file is needed is explained in": "при каждом вызове, поэтому файл задаёт границы этапа: что сейчас можно и нельзя, в частности нельзя выполнять шаг за ученика. Зачем нужен этот файл — в",
-  "preparation “Metarepository”, section “README.md, AGENTS.md and CONTEXT.md”": "подготовке «Мета-репозиторий», раздел «README.md, AGENTS.md и CONTEXT.md»",
+  "preparation “Metarepository”, section “README.md, AGENTS.md and CONTEXT.md”": "подготовке «Метарепозиторий», раздел «README.md, AGENTS.md и CONTEXT.md»",
   "In the same place, add this line to": "Там же добавьте строку в",
   "under the title:": "под заголовком:"
 }

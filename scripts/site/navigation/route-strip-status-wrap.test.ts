@@ -378,7 +378,8 @@ const checkContentsAndMap = async (page: Page, origin: string): Promise<void> =>
   assert.ok((await page.$('#step-toc')) !== null);
   await page.goto(`${origin}/en/guides/p4-metarepository.html`, { waitUntil: 'load' });
   await page.waitForSelector('.course-route');
-  assert.equal(await page.$('.course-route__toc'), null);
+  await page.waitForSelector('.course-route__toc');
+  assert.ok((await page.$('#step-toc')) !== null);
   for (const map of [
     '/en/guides/preparation.html',
     '/en/guides/index.html',

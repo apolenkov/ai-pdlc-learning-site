@@ -61,7 +61,6 @@
   "In GitLab, create an empty project": "ב-GitLab, צרו פרויקט ריק בשם",
   "Keep the request and status in Jira. In the": "הבקשה והסטטוס נשארים ב-Jira. ב־",
   "The contract records the Store commit, starting SHA for each repository, working branch, directory, permitted actions, and acceptance criteria.": "החוזה רושם את קומיט ה-Store, SHA התחלתי לכל מאגר, ענף עבודה, תיקייה, פעולות מותרות וקריטריוני קבלה.",
-  "In this guide": "במדריך זה",
   "The context owner and links to the tracker, Store, and code repositories. The task ID identifies the product and services involved.": "בעל ההקשר, וקישורים ל-tracker, ל-Store ולמאגרי הקוד. מזהה המשימה (ID) מציין את המוצר והשירותים המעורבים.",
   "Next: Step 1 · Requirements in Git": "הבא: שלב 1 · דרישות ב-Git",
   "Where the source of truth lives": "היכן נמצא מקור האמת",

@@ -77,10 +77,7 @@ await test('the stylesheet for the retired scales page is absent from the source
 });
 
 await test('course and guide headings keep a word whole', () => {
-  const heroHeading = rule(
-    guide,
-    "body:not(.route-page, .calculator-page, [data-stage='metarepo']) .hero h1",
-  );
+  const heroHeading = rule(guide, 'body:not(.route-page, .calculator-page) .hero h1');
   assert.match(heroHeading, /overflow-wrap: normal/u, 'the guide heading keeps words whole');
   assert.match(heroHeading, /hyphens: manual/u, 'the guide heading keeps words whole');
 });

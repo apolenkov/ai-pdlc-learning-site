@@ -13,7 +13,7 @@
   "Why change the process — why documents live in Git and are accepted through merge requests.": "Зачем меняем процесс — почему документы живут в Git и принимаются запросами на слияние.",
   "Markdown, Git and GitLab: Markdown is a text format with markup, Git stores versions, and GitLab manages branches and merge requests.": "Markdown, Git и GitLab: Markdown — формат текста с разметкой, Git хранит версии, GitLab ведёт ветки и запросы на слияние.",
   "SDD and OpenSpec — SDD (Specification-Driven Development) builds the work from a verifiable document to code; OpenSpec splits requirements into separate changes.": "SDD и OpenSpec — SDD (разработка от спецификации) строит работу от проверяемого документа к коду, OpenSpec раскладывает требования отдельными изменениями.",
-  "Metarepository — the shared product folder: product boundaries, a glossary and working rules.": "Мета-репозиторий — общая папка продукта: границы продукта, словарь терминов и правила работы.",
+  "Metarepository — the shared product folder: product boundaries, a glossary and working rules.": "Метарепозиторий — общая папка продукта: границы продукта, словарь терминов и правила работы.",
   "Level 1 · Written down": "Уровень 1 · Записано",
   "The intent is written in one intent.md: a problem without a ready-made solution, an effect with a number or a way to measure it, and boundaries stated directly. Retelling it in chats does not replace the record.": "Намерение записано одним intent.md: проблема без готового решения, эффект с числом или способом измерения, границы названы прямо. Пересказы в чатах запись не заменяют.",
   "Level 2 · Verifiable": "Уровень 2 · Проверяемо",

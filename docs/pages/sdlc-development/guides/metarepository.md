@@ -2,12 +2,6 @@
 
 A metarepository gives people and agents the context they need to start a task: identify the product, find current requirements, check the source versions of its code, and understand acceptance conditions. A shared Store holds requirements and changes. Code, checks, and releases remain in the code repositories.
 
-**Video correction.** The skill setup scene was recorded with an earlier version of OpenSpec. In the course version (2.3.0), run this command from the root of the code repository:
-
-```sh
-openspec init --tools claude,codex --scope project
-```
-
 Learning example: product <code class="meta-token">a</code>, two code repositories (<code class="meta-token">web</code> and <code class="meta-token">api</code>) and a shared Store <code class="meta-token">product-specs</code>. The code repositories point to the Store and do not keep their own specs/ or changes/ directories. In OpenSpec, this is store-only mode. The metarepository and Store are two separate Git repositories. The names <code class="meta-token">meta-repo</code>, <code class="meta-token">a</code>, <code class="meta-token">web</code>, <code class="meta-token">api</code>, <code class="meta-token">product-specs</code> and <code class="meta-token">EXP-001</code> are placeholders. Replace them with real names.
 
 Store is an OpenSpec mechanism for requirements shared across code repositories. The rest is a team working agreement: keep context and links in the metarepository, shared requirements in Store, and pinned service versions in the product record (see [“How a product team works”](s4-team.html)).
@@ -104,7 +98,7 @@ Add the store: line:
 printf 'store: product-specs\n' > openspec/config.yaml
 ```
 
-The organizer installs skills for the team's tools once. For Claude Code and Codex, run this from the root of each code repository:
+The organizer installs skills for the team's tools once. For Claude Code and Codex, in the course version of OpenSpec (2.3.0), run this from the root of each code repository:
 
 ```sh
 openspec init --tools claude,codex --scope project

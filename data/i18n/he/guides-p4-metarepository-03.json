@@ -25,7 +25,6 @@
   "The learning example": "דוגמת הלימוד",
   "Learning example: product": "דוגמת לימוד: מוצר",
   "What the product includes and how to interpret its terminology. Read this in step 1.": "מה כולל המוצר ואיך לפרש את המינוח שלו. קראו זאת בשלב 1.",
-  "What you will learn.": "מה תלמדו.",
   "What the metarepository stores": "מה מאוחסן במאגר־העל",
   "Step 1. Find your product": "שלב 1: מצאו את המוצר שלכם",
   "Step 2. Get the verified code version": "שלב 2. עברו לגרסת הקוד המאומתת",
@@ -83,7 +82,5 @@
   "filters the rows and creates the file. There is one change across two code repositories, so each repository needs its own checks and merge.": "מסנן את השורות ויוצר את הקובץ. יש שינוי אחד בשני מאגרי קוד, ולכן כל מאגר צריך בדיקות ומיזוג משלו.",
   "read the same specs. There is no second copy.": "קוראים את אותם specs. אין עותק שני.",
   "— a Git repository for one component's source code, branches, tests, CI, rules, and merge requests. The": "— מאגר Git של קוד המקור לרכיב אחד, ובו ענפים, בדיקות, CI, כללים ובקשות מיזוג משלו. ה־",
-  "— a business entity defined by its users, tasks, and boundaries. A product": "— ישות עסקית שמוגדרת על ידי המשתמשים, המשימות והגבולות שלה. המוצר",
-  "Video correction.": "תיקון לסרטון.",
-  "The skill setup scene was recorded with an earlier version of OpenSpec. In the course version (2.3.0), run this command from the root of the code repository:": "הקטע על הגדרת מיומנויות צולם בגרסה קודמת של OpenSpec. בגרסת OpenSpec של הקורס (2.3.0) הריצו את הפקודה הזאת משורש מאגר הקוד:"
+  "— a business entity defined by its users, tasks, and boundaries. A product": "— ישות עסקית שמוגדרת על ידי המשתמשים, המשימות והגבולות שלה. המוצר"
 }

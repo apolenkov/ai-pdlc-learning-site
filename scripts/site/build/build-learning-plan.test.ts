@@ -64,25 +64,23 @@ await test('preparation guide four ships from Markdown with adjacent steps and t
     guide,
     /class="terminal-copy">[^]*?class="btn btn--link btn--s copy-example">Скопировать<\/button>[^]*?<pre tabindex="0"><code/u,
   );
-  for (const [locale, note, description] of [
-    ['ru', 'Поправка к ролику.', 'Кадр настройки навыков снят на прежней версии OpenSpec.'],
-    [
-      'en',
-      'Video correction.',
-      'The skill setup scene was recorded with an earlier version of OpenSpec.',
-    ],
-    ['he', 'תיקון לסרטון.', 'הקטע על הגדרת מיומנויות צולם בגרסה קודמת של OpenSpec.'],
-  ] as const) {
+  for (const locale of ['ru', 'en', 'he']) {
     const localized = page(`${locale}/guides/p4-metarepository.html`);
-    const correction =
-      /<section class="lesson-goal"[^>]*><\/section>\s*<p><strong>([^<]+)<\/strong>([^<]+)<\/p>\s*<div class="terminal-copy">([^]*?)<\/pre>/u.exec(
-        localized,
-      );
-    assert.equal(correction?.[1], note);
-    assert.ok(correction?.[2]?.trim().startsWith(description), locale);
     assert.match(
-      correction?.[3] ?? '',
-      /class="btn btn--link btn--s copy-example"[^]*?<code[^>]*>openspec init --tools claude,codex --scope project\n/u,
+      localized,
+      /<section class="lesson-goal"[^>]*><h2 id="lesson-goal-title">[^<]+<\/h2><p>[^<]+<\/p><\/section>/u,
+      locale,
+    );
+    assert.match(
+      localized,
+      /<nav class="step-toc" id="step-toc"[^]*?<a href="#find-product">/u,
+      locale,
+    );
+    assert.match(localized, /OpenSpec[^<]*\(2\.3\.0\)/u, locale);
+    assert.doesNotMatch(
+      localized,
+      /Video correction|Поправка к ролику|\u05EA\u05D9\u05E7\u05D5\u05DF \u05DC\u05E1\u05E8\u05D8\u05D5\u05DF/u,
+      locale,
     );
   }
   assert.match(guide, /rel="prev" href="p3-sdd.html"/u);

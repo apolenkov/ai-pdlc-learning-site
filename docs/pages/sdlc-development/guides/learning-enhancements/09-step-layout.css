@@ -1,19 +1,19 @@
 @layer lessons.step-layout {
 /* Lesson layout: one reading column with a margin column for the contents from 1280 px. */
 
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) .hero h1 {
+body:not(.route-page, .calculator-page) .hero h1 {
   font-size: var(--course-text-h1-xs);
   line-height: 1.25;
   letter-spacing: -0.02em;
 }
 @media (width >= 480px) {
-  body:not(.route-page, .calculator-page, [data-stage='metarepo']) .hero h1 {
+  body:not(.route-page, .calculator-page) .hero h1 {
     font-size: var(--course-text-h1-s);
     line-height: 1.2;
   }
 }
 @media (width >= 1024px) {
-  body:not(.route-page, .calculator-page, [data-stage='metarepo']) .hero h1 {
+  body:not(.route-page, .calculator-page) .hero h1 {
     font-size: var(--course-text-h1);
     line-height: 1.15;
     letter-spacing: -0.025em;
