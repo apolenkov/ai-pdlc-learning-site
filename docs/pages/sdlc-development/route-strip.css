@@ -109,9 +109,8 @@
   .course-route__stage {
     display: inline-flex;
     align-items: center;
-    /* A finger needs 24px (WCAG 2.5.8); the margins give the two extra pixels back to the strip. */
+    /* A finger needs 24px (WCAG 2.5.8). */
     min-height: 24px;
-    margin-block: -1px;
     color: var(--course-ink-muted);
     font-size: var(--course-text-note);
     font-weight: 600;

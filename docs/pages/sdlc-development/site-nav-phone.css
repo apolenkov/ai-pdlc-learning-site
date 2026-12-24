@@ -205,9 +205,11 @@
 /* Nested steps on a phone: every level used to add its own indent, and a third of the screen stayed empty. */
 @layer overrides {
 @media (width < 480px) {
+  /* The number stands beside the heading, and everything under the heading takes the full width. */
   :root:root body .step-list > li { grid-template-columns: minmax(0, 1fr); }
   :root:root body .step-list > li > * { grid-column: 1; justify-self: start; }
   :root:root body .step-list > li > .step-copy { justify-self: stretch; }
+  :root:root body .step-list > li > .step-copy > h3 { min-height: 36px; padding-block-start: var(--course-space-1); padding-inline-start: calc(36px + var(--course-space-3)); }
   :root:root body :is(.beginner-extra, .step-trouble) { padding-inline: 0; border-inline-width: 0; }
   :root:root body :is(.beginner-extra__body, .beginner-extra__body > div, .step-trouble > div, .terminal-copy),
   :root:root body :is(.step-additional div:not([class]), .step-model__body, .git-process) { padding-inline: 0; }

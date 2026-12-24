@@ -54,7 +54,7 @@ await test('every self-check mark stands on the first line of its item', async (
   const { output, origin, page } = await openBuiltSitePage(t, 'check-marks-');
   await installPhoneText(page);
   const lessons = [...(await builtLessons(join(output, 'en/guides'))), HAND_WRITTEN];
-  assert.ok(lessons.length > 0, 'lessons');
+  assert.equal(lessons.length, 20, 'lessons and the page written by hand');
   const visits = (['en', 'ru', 'he'] as const).flatMap((locale) =>
     VIEWS.flatMap((view) => lessons.map((file) => ({ locale, file, ...view }))),
   );

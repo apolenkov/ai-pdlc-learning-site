@@ -57,7 +57,6 @@ export const restrictPageToOrigin = async (page: Page, origin: string): Promise<
   });
 };
 
-/** Build the site into a temporary directory and open an isolated page on it. */
 /** The names of the built HTML files in a folder whose markup is of the wanted kind. */
 export const builtPages = async (
   folder: string,
@@ -74,6 +73,7 @@ export const builtPages = async (
 export const builtLessons = (guides: string): Promise<string[]> =>
   builtPages(guides, (html) => lessonIdOf(html) !== null);
 
+/** Build the site into a temporary directory and open an isolated page on it. */
 export const openBuiltSitePage = async (
   t: TestContext,
   prefix: string,
