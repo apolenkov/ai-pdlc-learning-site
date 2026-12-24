@@ -1,12 +1,10 @@
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 
 import type { Page } from 'puppeteer-core';
 
-import { lessonIdOf } from '../../guides/lesson-page.ts';
-import { openBuiltSitePage } from '../pages/browser-test-support.ts';
+import { builtLessons, openBuiltSitePage } from '../pages/browser-test-support.ts';
 import { applyTextScale, installPhoneText, setPhoneWidth } from './phone/phone-text-probe.ts';
 
 const MAX_OFFSET = 2;
@@ -52,17 +50,10 @@ const strayMarks = (page: Page): Promise<number> =>
 /** A page with a self-check that is written by hand and is not built from the lesson data. */
 const HAND_WRITTEN = 'p4-metarepository.html';
 
-const lessonFiles = (guides: string): string[] =>
-  readdirSync(guides).filter(
-    (file) =>
-      file === HAND_WRITTEN ||
-      (file.endsWith('.html') && lessonIdOf(readFileSync(join(guides, file), 'utf8')) !== null),
-  );
-
 await test('every self-check mark stands on the first line of its item', async (t) => {
   const { output, origin, page } = await openBuiltSitePage(t, 'check-marks-');
   await installPhoneText(page);
-  const lessons = lessonFiles(join(output, 'en/guides'));
+  const lessons = [...(await builtLessons(join(output, 'en/guides'))), HAND_WRITTEN];
   assert.ok(lessons.length > 0, 'lessons');
   const visits = (['en', 'ru', 'he'] as const).flatMap((locale) =>
     VIEWS.flatMap((view) => lessons.map((file) => ({ locale, file, ...view }))),

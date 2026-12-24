@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import { access, readdir, readFile } from 'node:fs/promises';
+import { access } from 'node:fs/promises';
 import { join } from 'node:path';
 import test from 'node:test';
 
 import type { Page } from 'puppeteer-core';
 
-import { openBuiltSitePage } from '../pages/browser-test-support.ts';
+import { builtPages, openBuiltSitePage } from '../pages/browser-test-support.ts';
 
 const LABELS = {
   en: { all: 'All stages', steps: 'all steps' },
@@ -43,14 +43,7 @@ const readPage = (page: Page): Promise<Seen> =>
     };
   });
 
-const isLesson = async (path: string): Promise<boolean> =>
-  /<body\b[^>]*\sdata-stage="/u.test(await readFile(path, 'utf8'));
-
-const lessonFiles = async (guides: string): Promise<string[]> => {
-  const files = (await readdir(guides)).filter((name) => name.endsWith('.html'));
-  const lessons = await Promise.all(files.map((file) => isLesson(join(guides, file))));
-  return files.filter((_file, index) => lessons[index]);
-};
+const isLesson = (html: string): boolean => /<body\b[^>]*\sdata-stage="/u.test(html);
 
 type Locale = keyof typeof LABELS;
 
@@ -140,7 +133,7 @@ const checkStagesMenu = async (page: Page, width: number, label: string): Promis
 
 await test('the way back, the menu of stages and the text of the course pages', async (t) => {
   const { output, origin, page } = await openBuiltSitePage(t, 'lesson-navigation-');
-  const lessons = await lessonFiles(join(output, 'en/guides'));
+  const lessons = await builtPages(join(output, 'en/guides'), isLesson);
   assert.equal(lessons.length, 21);
   const visits = (['en', 'ru', 'he'] as const).flatMap((locale) =>
     [1440, 360].flatMap((width) =>
