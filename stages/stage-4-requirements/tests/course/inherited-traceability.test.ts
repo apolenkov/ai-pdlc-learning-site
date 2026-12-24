@@ -1,13 +1,18 @@
 import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, resolve } from "node:path";
 import { test } from "node:test";
+import { promisify } from "node:util";
 
 import {
   assertInheritedTraceability,
   type PlanningProvenance,
 } from "../../scripts/course/course-context.js";
+import { commitAll } from "../fixtures/git-fixtures.js";
+
+const run = promisify(execFile);
 
 const mainSpecPath = "openspec/specs/credit-calculator/spec.md";
 const changeSpecPath = "openspec/changes/add-first/specs/credit-calculator/spec.md";
@@ -241,5 +246,72 @@ test("inherited traceability demands the main-spec row for a requirement only an
     await assert.rejects(
       assertInheritedTraceability(project, modifiedTable, modifiedProvenance),
       new RegExp(`missing inherited requirement row for main specs: ${modifiedRequirement}`, "u"),
+    );
+  }));
+
+const provenanceOnDiskPath = "docs/course/planning-provenance.json";
+
+async function writeLateStartFiles(project: string, archivedBeforeImport: boolean): Promise<void> {
+  await writeSpecFile(project, mainSpecPath, [
+    "## Requirements",
+    "",
+    ...requirementBlock(importedRequirement, "Imported from the planning source."),
+    ...requirementBlock(mergedRequirement, "The archived change added this requirement."),
+  ]);
+  if (!archivedBeforeImport) return;
+  const templateArchivePath =
+    "openspec/changes/archive/2026-12-06-enforce-spec-centric-meta-contract/specs/credit-calculator/spec.md";
+  await writeSpecFile(
+    project,
+    templateArchivePath,
+    requirementBlock(mergedRequirement, "Template archive that predates the import."),
+  );
+  await writeSpecFile(
+    project,
+    archivedSpecPath,
+    requirementBlock(mergedRequirement, "Template archive that predates the import."),
+  );
+}
+
+async function withGitImportedProject(
+  archiveBeforeImport: boolean,
+  runProject: (project: string) => Promise<void>,
+): Promise<void> {
+  const project = await mkdtemp(resolve(tmpdir(), "inherited-traceability-git-"));
+  try {
+    await run("git", ["init", "--quiet", project]);
+    await writeLateStartFiles(project, archiveBeforeImport);
+    await commitAll(project, "template history before the import");
+    await mkdir(dirname(resolve(project, provenanceOnDiskPath)), { recursive: true });
+    await writeFile(resolve(project, provenanceOnDiskPath), "{}\n");
+    await commitAll(project, "personal import base records the provenance manifest");
+    if (!archiveBeforeImport) {
+      await writeSpecFile(
+        project,
+        archivedSpecPath,
+        requirementBlock(mergedRequirement, "Archived after the import."),
+      );
+      await commitAll(project, "the learner archives the imported change");
+    }
+    await runProject(project);
+  } finally {
+    await rm(project, { recursive: true, force: true });
+  }
+}
+
+test("inherited traceability ignores template archives that were in the repository before the import", () =>
+  withGitImportedProject(true, async (project) => {
+    await assert.rejects(
+      assertInheritedTraceability(project, fullTable, provenance),
+      new RegExp(`missing inherited requirement row for main specs: ${mergedRequirement}`, "u"),
+      "a pre-import template archive must not exempt the imported requirement from its main-spec row",
+    );
+  }));
+
+test("inherited traceability still exempts requirements archived after the import", () =>
+  withGitImportedProject(false, async (project) => {
+    await assert.doesNotReject(
+      assertInheritedTraceability(project, fullTable, provenance),
+      "an archive created after the import must keep exempting the merged requirement",
     );
   }));
