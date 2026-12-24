@@ -232,10 +232,12 @@
     border-radius: var(--course-radius-xs);
   }
 
+  /* The diagram is shown whole: it scales down to the frame width instead of
+     sitting at its natural 3094 px, where the frame hid the right part and the
+     bottom lanes. The scroll frame and the link below stay for zoomed reading. */
   .harness-figure img {
     display: block;
-    width: 3094px;
-    max-width: none;
+    width: 100%;
     height: auto;
   }
 

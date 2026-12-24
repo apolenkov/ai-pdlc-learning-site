@@ -1,4 +1,23 @@
 @layer overrides {
 /* Cards 01–03 already give the rollout order in both deck layouts. */
 #slide-7 .rollout-card:not(:last-child)::after { content: none; }
+
+/* The deck opens with the same "All stages" path line as its neighbouring
+   section pages (DESIGN-NAVIGATION: the path is shown at every width). On the
+   dark canvas the shared row takes the deck palette; from 768 px its height
+   replaces part of the canvas padding, so the first slide keeps its line, and
+   below 768 px the row sits in the padding the phone canvas already reserves
+   under the fixed menu. */
+body.is-presentation .deck > .site-crumbs { color: var(--color-text-on-dark); }
+body.is-presentation .deck > .site-crumbs a { color: var(--color-green-bright); }
+body.is-presentation .deck > .site-crumbs [aria-current] { color: var(--color-text-on-dark); }
+body.is-presentation .deck > .site-crumbs li + li::before { color: var(--course-deck-line-96); }
+@media (min-width: 768px) {
+  body.is-presentation .deck { padding-top: calc(var(--site-nav-reserve) - 2.75rem); }
+}
+@media (max-width: 767px) {
+  /* The phone canvas already reserves the height of the fixed menu above the
+     first card, so the row only needs the side gutter of the deck. */
+  body.is-presentation .deck > .site-crumbs { padding-inline: var(--space-4); }
+}
 }
