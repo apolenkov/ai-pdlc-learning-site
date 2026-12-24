@@ -34,14 +34,11 @@ await test('the site leaves out the listed films and keeps every other one', asy
   assert.deepEqual(films.sort(), manifests(publishedVideos()).sort());
 });
 
-await test('the landing keeps its place for the film while the film is off', async (t) => {
+await test('the landing keeps the place for its film, on the page or off it', async (t) => {
   const page = await readFile(resolve(root, 'docs/pages/sdlc-development/index.html'), 'utf8');
-  if (isOnPages(LANDING_VIDEO)) {
-    // The film is on the page: replacing the marker needs the downloaded film and a built site.
-    // A source checkout checks the place itself: the marker comment the build replaces is there.
-    assert.match(page, /<!-- landing-film:[\s\S]*?-->/u);
-    return;
-  }
+  assert.match(page, /<!-- landing-film:[\s\S]*?-->/u, 'the comment the build replaces');
+  // Putting the film in needs the downloaded file and a built site.
+  if (isOnPages(LANDING_VIDEO)) return;
   const { PAGES_WITH_VIDEO } = process.env;
   t.after(() => {
     if (PAGES_WITH_VIDEO === undefined) delete process.env.PAGES_WITH_VIDEO;
@@ -50,7 +47,6 @@ await test('the landing keeps its place for the film while the film is off', asy
   process.env.PAGES_WITH_VIDEO = '1';
   // Nothing is read or written: the output folder does not exist.
   assert.equal(await addLandingVideo(resolve(root, '.cache/no-such-site'), root), false);
-  assert.match(page, /<!-- landing-film: /u);
 });
 
 await test('the files of a film off the pages stay in the repository', async () => {
