@@ -158,7 +158,7 @@ await test('route strip, back/next navigation and next-step block pick the lesso
   );
 
   const sharedHebrew = await import('node:fs/promises').then(({ readFile }) =>
-    readFile('data/i18n/he/shared-03.json', 'utf8'),
+    readFile('data/i18n/he/shared/03.json', 'utf8'),
   );
   assert.ok(sharedHebrew.includes('Development · Architecture and design'));
 });

@@ -179,7 +179,7 @@ const missingEnglishLiterals = (key: string, translated: string): string[] => {
 };
 
 /** The Russian text of this phrase is in metarepository.ru.md; the dictionaries know only the glossary term. */
-const RUSSIAN_IN_MARKDOWN = new Set(['guides-p4-metarepository-02.json: Workspace']);
+const RUSSIAN_IN_MARKDOWN = new Set(['guides/p4-metarepository/02.json: Workspace']);
 /** Most phrases have a Russian text and get the full comparison; fewer means that the pairs are lost. */
 const LEAST_COMPARED_WITH_RUSSIAN = 6_600;
 
@@ -210,7 +210,9 @@ await test('Hebrew catalogs preserve Latin terms, code literals and numbers of t
   const dir = 'data/i18n/he';
   const failures: string[] = [];
   let comparedWithRussian = 0;
-  for (const file of (await readdir(dir)).sort()) {
+  for (const file of (await readdir(dir, { recursive: true }))
+    .filter((file) => file.endsWith('.json'))
+    .sort()) {
     const catalog: unknown = JSON.parse(await text(join(dir, file)));
     assert.ok(catalog && typeof catalog === 'object' && !Array.isArray(catalog), file);
     for (const [key, translated] of Object.entries(catalog)) {
@@ -379,7 +381,10 @@ await test('Hebrew arrows follow the right-to-left reading direction', async () 
   assert.deepEqual(expectedArrows('Правка → Commit → Push', 'תיקון ← Commit ← Push'), ['←', '←']);
   const folder = 'data/i18n/he';
   const wrong: string[] = [];
-  for (const file of await readdir(folder)) {
+  const files = (await readdir(folder, { recursive: true })).filter((file) =>
+    file.endsWith('.json'),
+  );
+  for (const file of files) {
     const catalog: unknown = JSON.parse(await text(join(folder, file)));
     assert.ok(catalog && typeof catalog === 'object', file);
     for (const [source, translated] of Object.entries(catalog)) {

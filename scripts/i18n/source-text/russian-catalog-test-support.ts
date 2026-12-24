@@ -8,12 +8,12 @@ import { withEnglishNames } from './practice-names-test-support.ts';
 
 const ROOT = resolve(import.meta.dirname, '../../..');
 
-/** Names of the Russian catalogs, without the number of the part. */
+/** Names of the Russian catalogs, without the number of the part: the part folders name the catalog. */
 export const RUSSIAN_CATALOGS: readonly string[] = [
   ...new Set(
-    readdirSync(resolve(ROOT, 'data/i18n/ru'))
+    readdirSync(resolve(ROOT, 'data/i18n/ru'), { recursive: true, encoding: 'utf8' })
       .filter((name) => name.endsWith('.json'))
-      .map((name) => name.replace(/-\d+\.json$/u, '')),
+      .map((name) => name.replace(/\/\d+\.json$/u, '').replaceAll('/', '-')),
   ),
 ].sort();
 

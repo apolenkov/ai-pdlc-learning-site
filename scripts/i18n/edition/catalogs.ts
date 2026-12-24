@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 
 import type { TranslationDictionary } from '../core.ts';
 
@@ -83,14 +83,32 @@ export const sourceCatalog = (path: string): string => {
   );
 };
 
-const catalogFiles = (directory: string, name: string): string[] =>
-  existsSync(directory)
-    ? readdirSync(directory)
-        .filter(
-          (file) => file.startsWith(`${name}-`) && /^\d+\.json$/u.test(file.slice(name.length + 1)),
-        )
-        .sort()
-    : [];
+/**
+ * The folders of a locale hold one folder per catalog: the folders of the page path, named by its
+ * beginning (`guides/s1-git/`), and the numbered parts inside (`01.json`). A catalog of more than
+ * twelve parts keeps them in folders of adjacent parts (`guides/s4-product/09-15/10.json`).
+ * The catalog name is the folder path with `/` as `-`, as `sourceCatalog` names a page.
+ */
+const catalogFiles = (directory: string, name: string): string[] => {
+  if (!existsSync(directory)) return [];
+  const holdsCatalog = (folders: string[]): boolean => {
+    let joined = '';
+    for (const folder of folders) {
+      joined = joined ? `${joined}-${folder}` : folder;
+      if (joined === name) return true;
+    }
+    return false;
+  };
+  const found: [part: number, file: string][] = [];
+  for (const entry of readdirSync(directory, { recursive: true, encoding: 'utf8' })) {
+    const file = entry.replaceAll('\\', '/');
+    const folders = file.split('/').slice(0, -1);
+    const part = /^(\d+)\.json$/u.exec(file.split('/').pop() ?? '')?.[1];
+    if (part !== undefined && holdsCatalog(folders))
+      found.push([Number(part), join(directory, file)]);
+  }
+  return found.sort(([a], [b]) => a - b).map(([, file]) => file);
+};
 
 const readPart = (path: string): [string, string][] => {
   const part: unknown = JSON.parse(readFileSync(path, 'utf8'));
@@ -102,7 +120,7 @@ const readPart = (path: string): [string, string][] => {
   });
 };
 
-/** All parts of a catalog, `<name>-<part>.json`, as one dictionary. */
+/** All parts of a catalog, in the order of their numbers, as one dictionary. */
 export const loadCatalog = (
   root: string,
   locale: 'ru' | 'he',
@@ -110,12 +128,19 @@ export const loadCatalog = (
 ): TranslationDictionary => {
   const directory = resolve(root, 'data/i18n', locale);
   const dictionary: Record<string, string> = {};
-  for (const file of catalogFiles(directory, name)) {
-    for (const [key, value] of readPart(resolve(directory, file))) {
+  const merge = (file: string): void => {
+    for (const [key, value] of readPart(file)) {
       if (Object.hasOwn(dictionary, key))
-        throw new Error(`${locale}/${file}: the phrase is in two parts: ${JSON.stringify(key)}`);
+        throw new Error(
+          `${locale}/${relative(directory, file)}: the phrase is in two parts: ${JSON.stringify(key)}`,
+        );
       dictionary[key] = value;
     }
-  }
+  };
+  catalogFiles(directory, name).forEach(merge);
   return dictionary;
 };
+
+/** Whether the locale holds any part of the catalog: only pages with a Hebrew catalog get a Hebrew edition. */
+export const hasCatalog = (root: string, locale: 'ru' | 'he', name: string): boolean =>
+  catalogFiles(resolve(root, 'data/i18n', locale), name).length > 0;

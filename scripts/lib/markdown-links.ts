@@ -6,7 +6,7 @@ const PARTS =
   /(^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\2[`~]*[ \t]*$|`[^`\n]*`)|(\]\(\s*<?)([^)\s>]+)|(^[ \t]{0,3}\[[^\]\n]+\]:[ \t]*<?)([^\s>]+)/gmu;
 
 /** Rewrite the target of every link outside code; `map` gets the target with its fragment. */
-const mapTargets = (markdown: string, map: (target: string) => string): string =>
+export const mapTargets = (markdown: string, map: (target: string) => string): string =>
   markdown.replaceAll(
     PARTS,
     (
@@ -31,6 +31,17 @@ export const markdownTargets = (markdown: string): string[] => {
     return target;
   });
   return targets;
+};
+
+/** Paths of the links to files (without fragment) that are not URLs; an anchor names no file. */
+export const fileTargets = (markdown: string): string[] => {
+  const paths: string[] = [];
+  mapTargets(markdown, (target) => {
+    const path = target.split('#')[0] ?? '';
+    if (path && !hasScheme(path)) paths.push(path);
+    return target;
+  });
+  return paths;
 };
 
 /**

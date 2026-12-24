@@ -1520,12 +1520,6 @@
     "@typescript-eslint/restrict-template-expressions": {
       "count": 1
     },
-    "max-depth": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    },
     "sonarjs/no-duplicate-string": {
       "count": 1
     }
@@ -1570,11 +1564,6 @@
   "scripts/i18n/edition/source.ts": {
     "max-params": {
       "count": 2
-    }
-  },
-  "scripts/i18n/hebrew/catalogs.ts": {
-    "simple-import-sort/imports": {
-      "count": 1
     }
   },
   "scripts/i18n/hebrew/hebrew-course.test.ts": {
@@ -2688,20 +2677,6 @@
       "count": 2
     }
   },
-  "scripts/video/captions/delivery/caption-delivery.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    },
-    "max-depth": {
-      "count": 3
-    },
-    "no-continue": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
   "scripts/video/captions/caption-overlaps.test.ts": {
     "max-depth": {
       "count": 3
@@ -2736,11 +2711,14 @@
       "count": 2
     }
   },
-  "scripts/video/captions/film-captions.test.ts": {
-    "max-depth": {
-      "count": 1
+  "scripts/video/captions/delivery/caption-delivery.test.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 2
     },
-    "simple-import-sort/imports": {
+    "max-depth": {
+      "count": 3
+    },
+    "no-continue": {
       "count": 1
     },
     "sonarjs/cognitive-complexity": {
@@ -2752,6 +2730,17 @@
       "count": 1
     },
     "no-continue": {
+      "count": 1
+    }
+  },
+  "scripts/video/captions/film-captions.test.ts": {
+    "max-depth": {
+      "count": 1
+    },
+    "simple-import-sort/imports": {
+      "count": 1
+    },
+    "sonarjs/cognitive-complexity": {
       "count": 1
     }
   },

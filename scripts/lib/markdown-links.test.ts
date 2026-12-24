@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { markdownTargets, siteMarkdownLinks } from './markdown-links.ts';
+import { fileTargets, markdownTargets, siteMarkdownLinks } from './markdown-links.ts';
 
 const sample = [
   'See [one](a.md) and [two](dir/b.ru.md#part), [site](https://example.com/c.md).',
@@ -31,6 +31,18 @@ await test('siteMarkdownLinks renames the links to *.ru.md outside code and noth
       .replace('[ref]: r.ru.md#frag', '[ref]: r.md#frag'),
   );
   assert.deepEqual(markdownTargets(site), ['a.md', 'dir/b.md', 't.md', 'u.md', 'r.md']);
+});
+
+await test('fileTargets takes the paths of links to files and skips code, URLs and anchors', () => {
+  assert.deepEqual(fileTargets(sample), [
+    'a.md',
+    'dir/b.ru.md',
+    't.md',
+    'u.md',
+    'page.html',
+    'z.ru.mdx',
+    'r.ru.md',
+  ]);
 });
 
 await test('siteMarkdownLinks keeps URLs, code and look-alike names', () => {

@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path';
 import test from 'node:test';
 
 import { lintIntent } from '../../../standards/sdlc-analysis-standard/tools/intent-lint.ts';
+import { pageGuideLinks } from '../../guides/build-metarepository-guide.ts';
 import { siteMarkdownLinks } from '../../lib/markdown-links.ts';
 import { buildLearningSite } from '../../site/build/build-learning-pages.ts';
 import { compareLiteralNodes, extractMarkdownLiteralRuns } from '../parity/bilingual-literals.ts';
@@ -91,7 +92,10 @@ await test('built English downloads serve translated analysis and metarepository
     readFile(resolve(guideRoot, 'metarepository.md'), 'utf8'),
     ...(await sortedMarkdownParts('metarepository')).map((path) => readFile(path, 'utf8')),
   ];
-  assert.equal(metarepositoryDownload, (await Promise.all(expectedMetarepository)).join(''));
+  assert.equal(
+    metarepositoryDownload,
+    pageGuideLinks((await Promise.all(expectedMetarepository)).join('')),
+  );
   const metarepositoryTemplate = extractMarkdownLiteralRuns(metarepositoryDownload).find(
     (node) => node.tag === 'pre' && node.text.includes('# EXP-001:'),
   );

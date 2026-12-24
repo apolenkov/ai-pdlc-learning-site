@@ -35,7 +35,7 @@ const catalogTexts = async (): Promise<[name: string, text: string][]> => {
   const files: [string, string][] = [];
   for (const locale of ['ru', 'he']) {
     const directory = join(ROOT, 'data/i18n', locale);
-    for (const name of await readdir(directory)) {
+    for (const name of await readdir(directory, { recursive: true })) {
       if (name.endsWith('.json'))
         files.push([`${locale}/${name}`, await readFile(join(directory, name), 'utf8')]);
     }

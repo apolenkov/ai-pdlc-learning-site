@@ -12,6 +12,7 @@ import {
   targetLabel,
 } from '../../docs/pages/sdlc-development/route-strip/path.ts';
 import { withoutTags } from '../lib/html-text.ts';
+import { mapTargets } from '../lib/markdown-links.ts';
 import { placeOfPage } from '../site/navigation/course-map/course-stages.ts';
 import { escapeHtml, renderSiteNavigation } from '../site/navigation/site-navigation-contract.ts';
 
@@ -170,6 +171,14 @@ ${printScript}
 };
 
 /**
+ * The parts live in `metarepository/`, one level below the page and the download that the build
+ * makes of them in `guides/`; in the sources they reach the neighbouring guides through `../`,
+ * and at build time the target gets back the plain name of the file next to the page.
+ */
+export const pageGuideLinks = (markdown: string): string =>
+  mapTargets(markdown, (target) => target.replace(/^\.\.\//u, ''));
+
+/**
  * The tracked Markdown is split into `metarepository.md` and the ordered parts in
  * `metarepository/`; concatenated they are the single source of the guide text.
  */
@@ -180,7 +189,7 @@ export const readMetarepositoryMarkdown = async (guideDirectory: string): Promis
   const contents = await Promise.all(
     parts.map((name) => readFile(resolve(partsDirectory, name), 'utf8')),
   );
-  return main + contents.join('');
+  return pageGuideLinks(main + contents.join(''));
 };
 
 /** Render the guide page from the tracked Markdown source; the page is build output, never a source file. */
