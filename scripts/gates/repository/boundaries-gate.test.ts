@@ -258,6 +258,11 @@ await test('the coverage gate counts an unloaded production file as uncovered an
       /does not meet global threshold/u,
       `the failure must be the coverage threshold, not a crash of the run: ${unloaded.output}`,
     );
+    assert.match(
+      unloaded.output,
+      /\bloaded\.ts\s*\|\s*100\b/u,
+      `loaded.ts must stay fully covered; a dead inner node --test reports 0%: ${unloaded.output}`,
+    );
   } finally {
     await rm(project, { recursive: true, force: true });
   }
