@@ -1891,7 +1891,7 @@
       "count": 1
     }
   },
-  "scripts/lessons/observation/lesson-observation-contract.ts": {
+  "scripts/lessons/stage-observation/lesson-observation-contract.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 14
     },
@@ -1902,7 +1902,7 @@
       "count": 5
     }
   },
-  "scripts/lessons/observation/lesson-observation-sabotage.ts": {
+  "scripts/lessons/stage-observation/lesson-observation-sabotage.ts": {
     "@typescript-eslint/no-magic-numbers": {
       "count": 2
     },
@@ -1919,7 +1919,7 @@
       "count": 15
     }
   },
-  "scripts/lessons/observation/lesson-observation.test.ts": {
+  "scripts/lessons/stage-observation/lesson-observation.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 10
     },
@@ -1927,7 +1927,7 @@
       "count": 1
     }
   },
-  "scripts/lessons/release/lesson-release-action-cases.ts": {
+  "scripts/lessons/stage-release/lesson-release-action-cases.ts": {
     "@typescript-eslint/no-magic-numbers": {
       "count": 7
     },
@@ -1938,7 +1938,7 @@
       "count": 4
     }
   },
-  "scripts/lessons/release/lesson-release-case-helpers.ts": {
+  "scripts/lessons/stage-release/lesson-release-case-helpers.ts": {
     "@typescript-eslint/explicit-module-boundary-types": {
       "count": 6
     },
@@ -1949,7 +1949,7 @@
       "count": 1
     }
   },
-  "scripts/lessons/release/lesson-release-cases.ts": {
+  "scripts/lessons/stage-release/lesson-release-cases.ts": {
     "@typescript-eslint/no-magic-numbers": {
       "count": 3
     },
@@ -1963,7 +1963,7 @@
       "count": 19
     }
   },
-  "scripts/lessons/release/lesson-release-contract.ts": {
+  "scripts/lessons/stage-release/lesson-release-contract.ts": {
     "@typescript-eslint/no-magic-numbers": {
       "count": 1
     },
@@ -1977,7 +1977,7 @@
       "count": 5
     }
   },
-  "scripts/lessons/release/lesson-release.test.ts": {
+  "scripts/lessons/stage-release/lesson-release.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 24
     },
@@ -1988,7 +1988,7 @@
       "count": 1
     }
   },
-  "scripts/lessons/testing/lesson-testing-cases.ts": {
+  "scripts/lessons/stage-testing/lesson-testing-cases.ts": {
     "@typescript-eslint/no-magic-numbers": {
       "count": 2
     },
@@ -2002,7 +2002,7 @@
       "count": 7
     }
   },
-  "scripts/lessons/testing/lesson-testing-contract.ts": {
+  "scripts/lessons/stage-testing/lesson-testing-contract.ts": {
     "@typescript-eslint/no-magic-numbers": {
       "count": 1
     },
@@ -2016,7 +2016,7 @@
       "count": 1
     }
   },
-  "scripts/lessons/testing/lesson-testing.test.ts": {
+  "scripts/lessons/stage-testing/lesson-testing.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 6
     },

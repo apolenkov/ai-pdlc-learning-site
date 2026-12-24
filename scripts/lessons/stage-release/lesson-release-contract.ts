@@ -7,7 +7,7 @@ import {
   type GuideShape,
   lessonParts,
 } from '../lesson-contract-common.ts';
-import { fullRevision } from '../testing/lesson-testing-contract.ts';
+import { fullRevision } from '../stage-testing/lesson-testing-contract.ts';
 
 export const releaseFile = 'openspec/changes/limit-credit-amount/release.md';
 export const expectedFromRequirement =
