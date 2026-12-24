@@ -180,6 +180,8 @@ export const sourceNameProblems = async (
   return problems;
 };
 
+const SEARCH_FRAGMENT = /\.pf_fragment$/iu;
+
 /** Every forbidden marker, route or internal name in the text files of a built site, as «file: rule». */
 export const publishedTextProblems = async (
   siteDir: string,
@@ -191,7 +193,7 @@ export const publishedTextProblems = async (
     // A page of the search index is gzip around its text: it is read unpacked, not as bytes that spell
     // by chance. The word lists and the engine of the index hold no other text.
     const bytes = await readFile(file);
-    const text = (file.endsWith('.pf_fragment') ? gunzipSync(bytes) : bytes).toString('utf8');
+    const text = (SEARCH_FRAGMENT.test(file) ? gunzipSync(bytes) : bytes).toString('utf8');
     const name = relative(siteDir, file);
     for (const pattern of FORBIDDEN_TEXT) {
       const checked =

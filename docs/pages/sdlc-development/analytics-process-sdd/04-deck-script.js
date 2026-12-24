@@ -191,6 +191,8 @@
 
       document.addEventListener("keydown", event => {
         if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
+        // An open window, such as the search, keeps its keys: the slides behind it stay where they are.
+        if (document.querySelector("dialog[open]")) return;
         if (speakerPanel.classList.contains("is-open")) {
           if (event.key === "Escape") { event.preventDefault(); setSpeaker(false); return; }
           if (event.key === "Tab") trapFocus(event, speakerPanel);

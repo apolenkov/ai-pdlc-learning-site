@@ -27,7 +27,7 @@
   "If the acceptance, SHA or permission is not confirmed, stop together and request the issued kit from the organizer.": "Если принятие, SHA или разрешение не подтверждены, вместе остановитесь и запросите выданный комплект у организатора.",
   "End-to-end development cycle, scrollable in a narrow window": "Сквозной цикл разработки, с прокруткой при узком окне",
   "End-to-end cycle after the accepted change": "Сквозной цикл после принятого изменения",
-  "Accepted change → code by the model → review by another model → review by the developer and analyst → MR and merge into the forks' main → archive → main specification. The bottom row continues from right to left.": "Принятое изменение → код моделью → проверка другой моделью → проверка разработчиком и аналитиком → MR и слияние в main форков → archive → главная спецификация. Нижний ряд продолжается справа налево.",
+  "Accepted change → code by the model → review by another model → review by the developer and analyst → MR and merge into the forks' main → archive → main specification. The bottom row also reads from left to right.": "Принятое изменение → код моделью → проверка другой моделью → проверка разработчиком и аналитиком → MR и слияние в main форков → archive → главная спецификация. Нижний ряд тоже читается слева направо.",
   "1. Accepted change": "1. Принятое изменение",
   "entry point after course step 5": "вход после шага 5 курса",
   "2. Code": "2. Код",

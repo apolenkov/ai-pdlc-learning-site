@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
+import { rename } from 'node:fs/promises';
+import { join } from 'node:path';
 import test from 'node:test';
+
+import type { Page } from 'puppeteer-core';
 
 import { openBuiltSitePage } from '../pages/browser-test-support.ts';
 
@@ -9,6 +13,13 @@ const WORDS = {
   en: 'requirements',
   he: '\u05D3\u05E8\u05D9\u05E9\u05D5\u05EA',
 } as const;
+
+/** A point of the window that lies in its padding: inside, yet on no control. */
+const insideEdge = async (page: Page): Promise<[number, number]> =>
+  page.$eval('.site-search-dialog', (dialog) => {
+    const box = dialog.getBoundingClientRect();
+    return [box.left + 4, box.top + 4] satisfies [number, number];
+  });
 
 await test('the search opens from the header, finds pages of its language and closes by Escape', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'site-search-');
@@ -35,10 +46,57 @@ await test('the search opens from the header, finds pages of its language and cl
       [],
       `${locale}: pages of the same language`,
     );
+    const titles = await page.$$eval('.site-search-dialog .pagefind-ui__result-link', (found) =>
+      found.map((link) => link.textContent.trim()),
+    );
+    assert.deepEqual(
+      titles.filter((title) => !title || title === 'undefined'),
+      [],
+      `${locale}: every result has its title`,
+    );
+    // The first Escape empties the field, the second closes; an empty field closes at once.
     await page.keyboard.press('Escape');
     await page.keyboard.press('Escape');
     assert.equal(await page.$('.site-search-dialog[open]'), null, `${locale}: closed`);
+    await page.click('.site-search');
+    await page.waitForSelector('.site-search-dialog[open]');
+    await page.mouse.click(...(await insideEdge(page)));
+    assert.ok(await page.$('.site-search-dialog[open]'), `${locale}: a click inside keeps it`);
+    await page.click('.site-search-dialog input');
+    await page.keyboard.press('Escape');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.$('.site-search-dialog[open]'), null, `${locale}: closed again`);
   }
+});
+
+await test('a lesson is found under its own heading', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'site-search-title-');
+  await page.goto(`${origin}/ru/${PAGE}`, { waitUntil: 'networkidle0' });
+  const heading = await page.$eval('h1', (found) => found.textContent.trim().replace(/\s+/gu, ' '));
+  await page.click('.site-search');
+  await page.waitForSelector('.site-search-dialog[open] input');
+  await page.type('.site-search-dialog input', heading.split('·').at(-1) ?? heading);
+  await page.waitForFunction(
+    (wanted) =>
+      [...document.querySelectorAll('.pagefind-ui__result-link')].some(
+        (link) => link.textContent.trim().replace(/\s+/gu, ' ') === wanted,
+      ),
+    { timeout: 10_000 },
+    heading,
+  );
+});
+
+await test('a search that did not load says so and loads at the next opening', async (t) => {
+  const { output, origin, page } = await openBuiltSitePage(t, 'site-search-fail-');
+  const script = join(output, 'pagefind/pagefind-ui.js');
+  await rename(script, `${script}.away`);
+  await page.goto(`${origin}/en/${PAGE}`, { waitUntil: 'networkidle0' });
+  await page.click('.site-search');
+  await page.waitForSelector('.site-search-dialog[open] [role="alert"]');
+  await rename(`${script}.away`, script);
+  await page.click('.site-search-dialog__close');
+  await page.click('.site-search');
+  await page.waitForSelector('.site-search-dialog[open] input');
 });
 
 await test('the header of a phone with large text keeps the menu, the search and the language on screen', async (t) => {

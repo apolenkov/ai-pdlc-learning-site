@@ -15,5 +15,5 @@ export const readingTime = (html: string): string => {
   const steps = Math.round(words / WORDS_A_MINUTE / STEP_MINUTES);
   const minutes = Math.max(1, steps) * STEP_MINUTES;
   // The number stands apart, so that each language has one pair of phrases for all lessons.
-  return `<p class="lesson-time">Reading takes about <span>${minutes}</span> min; practice takes extra.</p>`;
+  return `<p class="lesson-time">Reading takes about <span>${minutes}</span> min of text.</p>`;
 };
