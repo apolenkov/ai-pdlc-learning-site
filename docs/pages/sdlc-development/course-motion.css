@@ -13,13 +13,16 @@
 /* Final self-check (route-strip/selfcheck.ts). */
 .check li.is-checkable { cursor: pointer; }
 .check li.is-checkable::before { content: none; }
+/* No block offset: the toggle keeps its static place under the item's own top padding, and the margin
+   centres it on the first line. `font: inherit` makes `1lh` the line of the item. */
 .check__toggle {
-  position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 24px; height: 24px; padding: 0;
+  position: absolute; inset-inline-start: 0; display: grid; place-items: center; width: 24px; height: 24px; padding: 0;
+  margin: calc((1lh - 24px) / 2) 0 0; font: inherit;
   border: 1.5px solid var(--course-green); border-radius: var(--course-radius-sm); background: var(--course-white);
-  color: var(--course-white); font: 800 var(--course-text-note)/1 var(--course-font-body); cursor: pointer;
+  color: var(--course-white); cursor: pointer;
   transition: background-color .2s ease, transform .2s ease;
 }
-.check__toggle::after { content: "✓"; opacity: 0; }
+.check__toggle::after { content: "✓"; opacity: 0; font: 800 var(--course-text-note)/1 var(--course-font-body); }
 .check__toggle[aria-checked="true"] { background: var(--course-green); }
 .check__toggle[aria-checked="true"]::after { opacity: 1; }
 .check__toggle:hover { background: var(--course-green-soft); }
