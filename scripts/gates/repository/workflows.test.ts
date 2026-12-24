@@ -95,7 +95,7 @@ interface RangeRepository {
 const makeRangeRepository = async (t: TestContext): Promise<RangeRepository> => {
   const root = await mkdtemp(join(tmpdir(), 'workflow-commit-range-'));
   t.after(() => rm(root, { recursive: true, force: true }));
-  await mkdir(join(root, 'scripts/gates'), { recursive: true });
+  await mkdir(join(root, 'scripts/gates/repository'), { recursive: true });
   for (const file of [
     'scripts/gates/repository/pre-push-commitlint.ts',
     'commitlint.config.ts',

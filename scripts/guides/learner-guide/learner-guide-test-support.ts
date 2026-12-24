@@ -35,7 +35,7 @@ const GUIDES_SOURCE = 'docs/pages/sdlc-development/guides';
 export const readGuideSource = async (): Promise<string> =>
   (
     await Promise.all(
-      ['guide-stages.ts', 'renderer/lesson.ts', 'guide-data.ts'].map((name) =>
+      ['guide-stages.ts', 'renderer/page/lesson.ts', 'guide-data.ts'].map((name) =>
         bundleBrowserScript(process.cwd(), resolve(GUIDES_SOURCE, name)),
       ),
     )

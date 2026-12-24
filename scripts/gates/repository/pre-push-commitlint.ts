@@ -26,7 +26,7 @@ const MAX_BUFFER = 256 * 1024 * 1024;
 // Commits reachable from a tip are not linted; every commit above a tip, and the join commit, are.
 const IMPORTED_TIPS_FILE =
   process.env.PRE_PUSH_COMMITLINT_IMPORTED ??
-  resolve(ROOT, 'scripts', 'gates/imported-history.json');
+  resolve(ROOT, 'scripts', 'gates/repository/imported-history.json');
 
 export interface LintRange {
   from?: string;

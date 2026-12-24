@@ -31,7 +31,7 @@ const pageTools = `<nav class="meta-tools" aria-label="Page actions"><a class="b
 const tableScrollLabels = { table: 'Table', scroll: 'horizontal scrolling' };
 
 const CLOSE_ICON = icon('<path d="m6 6 12 12M18 6 6 18"/>');
-/** The same margin contents as on the other lessons (renderer/steps.ts), over the H2 sections. */
+/** The same margin contents as on the other lessons (renderer/page/steps.ts), over the H2 sections. */
 const renderContents = (headings: readonly { id: string; html: string }[]): string =>
   `<nav class="step-toc" id="step-toc" popover aria-labelledby="step-toc-title"><h2 id="step-toc-title">Contents</h2><button class="step-toc__close" type="button" popovertarget="step-toc" popovertargetaction="hide" aria-label="Close">${CLOSE_ICON}</button><ol>${headings.map(({ id, html }) => `<li><a href="#${escapeHtml(id)}">${html}</a></li>`).join('')}</ol></nav>`;
 

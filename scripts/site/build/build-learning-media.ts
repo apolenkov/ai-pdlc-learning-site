@@ -21,8 +21,12 @@ const videoCode = async (locale: VideoLocale) => {
   if (locale === 'en') return { ...guideVideo, ...landingVideo };
   const player = new URL('../../video/player/', import.meta.url);
   return {
-    ...(await importRussianEdition<typeof guideVideo>(new URL('guide-video.ts', player).href)),
-    ...(await importRussianEdition<typeof landingVideo>(new URL('landing-video.ts', player).href)),
+    ...(await importRussianEdition<typeof guideVideo>(
+      new URL('guide-video/guide-video.ts', player).href,
+    )),
+    ...(await importRussianEdition<typeof landingVideo>(
+      new URL('landing/landing-video.ts', player).href,
+    )),
   };
 };
 

@@ -7,7 +7,7 @@ import test from 'node:test';
 
 import { lintRanges } from './pre-push-commitlint.ts';
 
-const OWN = join(process.cwd(), 'scripts', 'gates/pre-push-commitlint.ts');
+const OWN = join(process.cwd(), 'scripts', 'gates/repository/pre-push-commitlint.ts');
 const ZERO = '0'.repeat(40);
 const A = 'a'.repeat(40);
 const B = 'b'.repeat(40);

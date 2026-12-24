@@ -387,7 +387,7 @@ export const SCRIPT_CODE: ReadonlySet<string> = new Set([
   'ul.check > li',
 ]);
 
-/** Parts of a longer label; hebrew/dynamic-text.ts translates the label as a whole. */
+/** Parts of a longer label; hebrew/text/dynamic-text.ts translates the label as a whole. */
 export const PARTS_OF_LABELS: ReadonlySet<string> = new Set([
   '— passed',
   '— self-check complete',

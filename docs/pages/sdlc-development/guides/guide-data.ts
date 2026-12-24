@@ -1,5 +1,5 @@
 // Behaviour of a guide page. The build has already put the whole lesson into the HTML
-// (renderer/lesson.ts); this script only makes figures, copy buttons and folds respond.
+// (renderer/page/lesson.ts); this script only makes figures, copy buttons and folds respond.
 import { mountPlace } from '../route-strip/place.ts';
 import { mountLinkedFolds } from './guide-hash.ts';
 import { enhanceFigures } from './renderer/figures/figures.ts';

@@ -7,7 +7,7 @@ import test from 'node:test';
 
 import { matchPythonRegexes } from './python-regex.ts';
 
-const GUARD = join(process.cwd(), 'scripts', 'gates/corp-guard.ts');
+const GUARD = join(process.cwd(), 'scripts', 'gates/corp-guard/corp-guard.ts');
 
 const guardRepo = async (t: test.TestContext, rules: string) => {
   const root = await mkdtemp(join(tmpdir(), 'corp-guard-regex-'));

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
-const GUARD = join(process.cwd(), 'scripts', 'gates/corp-guard.ts');
+const GUARD = join(process.cwd(), 'scripts', 'gates/corp-guard/corp-guard.ts');
 const HOST = 'secret.example.invalid';
 const ZERO = '0'.repeat(40);
 

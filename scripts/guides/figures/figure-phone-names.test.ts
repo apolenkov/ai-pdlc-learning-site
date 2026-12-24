@@ -85,10 +85,10 @@ const HINT = /<(p|li)\b[^>]*>[^<]*\bmouse\b[^<]*(?:Tab\b|<kbd>)/gu;
 await test('a hint about a mouse and the Tab key is not shown on a phone', async () => {
   const sources = await Promise.all(
     [
-      'content/stage-0-step-roles.ts',
-      'content/stage-3-star-preparation-step-map.ts',
-      'content/stage-4-team-step-team-day.ts',
-      'renderer/levels0.ts',
+      'content/stage-0/stage-0-step-roles.ts',
+      'content/stage-3-star/preparation/stage-3-star-preparation-step-map.ts',
+      'content/stage-4-team/stage-4-team-step-team-day.ts',
+      'renderer/levels/levels0.ts',
     ].map((path) => readFile(`${GUIDES}/${path}`, 'utf8')),
   );
   for (const source of sources) {
@@ -105,8 +105,8 @@ await test('a hint about a mouse and the Tab key is not shown on a phone', async
 await test('a phone says that a role of a diagram is picked by a tap, in three languages', async () => {
   const tap = 'Tap a role to see what it does.';
   for (const [content, lesson] of [
-    ['stage-0-step-roles.ts', 'guides-p1-zachem'],
-    ['stage-4-team-step-team-day.ts', 'guides-s4-team'],
+    ['stage-0/stage-0-step-roles.ts', 'guides-p1-zachem'],
+    ['stage-4-team/stage-4-team-step-team-day.ts', 'guides-s4-team'],
   ] as const) {
     const source = await readFile(`${GUIDES}/content/${content}`, 'utf8');
     assert.ok(source.includes(`<p class="needs-tap">${tap}</p>`), content);
