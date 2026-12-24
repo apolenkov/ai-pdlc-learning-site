@@ -52,7 +52,7 @@
   "Fix the requirements while keeping the accepted scenarios.": "תקנו את הדרישות תוך שמירה על התרחישים שהתקבלו.",
   "Fix": "תיקון",
   "Source · step 2": "מקור · שלב 2",
-  "Reference result to compare against after fixing the five errors in the practice draft.": "תוצאת ייחוס להשוואה אחרי תיקון חמש השגיאות בטיוטת התרגול.",
+  "Reference result to compare against after fixing the five errors in the practice draft. The practice files are in Russian.": "תוצאת ייחוס להשוואה אחרי תיקון חמש השגיאות בטיוטת התרגול. קובצי התרגול כתובים ברוסית.",
   "For every “−” line in the diff, ask: why was it removed?": "לכל שורה עם \"−\" בהבדל שאלו: למה היא הוסרה?",
   "Every check and promise in the Intent must be covered by a scenario.": "כל בדיקה וכל הבטחה בכוונה חייבות להיות מכוסות בתרחיש.",
   "The clone is ready.": "השכפול מוכן.",

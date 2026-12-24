@@ -54,7 +54,7 @@
   ": replace": ": החליפו",
   ": replace the link to specification.md with a link to openspec/changes/add-reset-and-years-term — README is read by both people and the course check: it shows where the requirements currently live. Keep the other rules. If there is": ": החליפו את הקישור ל-specification.md בקישור ל-openspec/changes/add-reset-and-years-term – את README קוראים גם אנשים וגם בדיקת הקורס: הוא מראה איפה הדרישות נמצאות כרגע. שמרו את שאר הכללים. אם יש",
   ": replace only the item that starts with": ": החליפו רק את הסעיף שמתחיל במילים",
-  "with the block below; keep the commands, conventions and other restrictions. The model reads": "בבלוק שלמטה; שמרו את הפקודות, המוסכמות ושאר האיסורים. המודל קורא",
+  "with the block below; keep the commands, conventions and other restrictions. The practice repository is in Russian, so its lines stay in Russian. The model reads": "בבלוק שלמטה; שמרו את הפקודות, המוסכמות ושאר האיסורים. מאגר התרגול כתוב ברוסית, ולכן שורותיו נשארות ברוסית. המודל קורא",
   ": each course step 2 scenario → requirement/scenario of the active change → incomplete task → future check. Record the repository, the course step 2 merge request and the accepted branch. Example table header:": ": כל תרחיש משלב 2 של הקורס ← דרישה/תרחיש של השינוי הפעיל ← משימה שלא הושלמה ← בדיקה עתידית. רשמו את המאגר, את בקשת המיזוג של שלב 2 של הקורס ואת הענף שהתקבל. דוגמה לכותרת הטבלה:",
   ": the command creates the OpenSpec structure;": ": הפקודה יוצרת את מבנה ה-OpenSpec;",
   ": context and requirements together, code in": ": הקשר והדרישות יחד, הקוד נמצא ב-",
