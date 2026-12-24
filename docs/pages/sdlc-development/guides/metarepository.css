@@ -44,6 +44,10 @@
     font-size: var(--course-text-body);
     line-height: 1.625;
   }
+  /* The buttons of the lesson frame: a browser gives a button its own small type. */
+  .step-toc button {
+    font: inherit;
+  }
   :is(.page-shell, .meta-content, .meta-footer) a {
     color: var(--course-green);
     text-decoration-thickness: 1px;
@@ -63,6 +67,8 @@
     margin: 0;
     font-weight: 700;
     text-wrap: balance;
+    overflow-wrap: normal;
+    hyphens: manual;
   }
   .shell > .hero p {
     margin-block-end: 0;

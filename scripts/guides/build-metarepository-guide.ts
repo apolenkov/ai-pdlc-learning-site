@@ -59,6 +59,10 @@ const addCopyButtons = (content: string): string =>
 const TITLE_ID = 'мета-репозиторий-продукта';
 
 /** The tracked Markdown is the only content source; raw HTML diagrams are intentional. */
+/** A phone with large text breaks the long word with a hyphen; its own element keeps the sign apart from the word. */
+const breakable = (title: string): string =>
+  title.replace('Метарепозиторий', 'Мета<span>\u00AD</span>репозиторий');
+
 export const renderMetarepositoryGuide = (markdown: string): string => {
   const headings: { id: string; html: string }[] = [];
   const slugs = new Map<string, number>();
@@ -97,7 +101,7 @@ export const renderMetarepositoryGuide = (markdown: string): string => {
         if (depth === 2) headings.push({ id, html });
         const number = depth === 2 && /^\p{L}+\s+(\d+)\./u.exec(label)?.[1];
         const heading = number ? `<span id="step-${number.padStart(2, '0')}">${html}</span>` : html;
-        return `<h${depth} id="${escapeHtml(id)}">${depth === 1 ? escapeHtml(title) : heading}</h${depth}>\n`;
+        return `<h${depth} id="${escapeHtml(id)}">${depth === 1 ? breakable(escapeHtml(title)) : heading}</h${depth}>\n`;
       },
     },
   });
