@@ -36,9 +36,9 @@ export const steps: LearnerStep[] = [
         ],
         width: 2880,
         height: 1800,
-        alt: "VS Code Explorer with the openspec/changes/add-reset-and-years-term folder expanded: specifications, design.md, proposal.md, tasks.md, traceability table; proposal.md is open in the editor, and the status bar shows the screenshot author's personal branch course/wrk/stage-3-reset-years; yours will show your username instead of wrk.",
+        alt: "VS Code Explorer with the openspec/changes/add-reset-and-years-term folder expanded: specifications, design.md, proposal.md, tasks.md, traceability table; proposal.md is open in the editor, and the status bar shows the screenshot author's personal branch course/…/stage-3-reset-years; yours will show your own login.",
         caption:
-          "The historical snapshot of the add-reset-and-years-term change shows proposal.md, the requirements delta, design.md, tasks.md and the traceability table on the snapshot author's personal branch course/wrk/stage-3-reset-years. In this exercise, none of the four criteria are affected, so design.md is not needed; the file being in the snapshot does not mean you need to create it.",
+          "The historical snapshot of the add-reset-and-years-term change shows proposal.md, the requirements delta, design.md, tasks.md and the traceability table on the snapshot author's personal branch course/…/stage-3-reset-years. In this exercise, none of the four criteria are affected, so design.md is not needed; the file being in the snapshot does not mean you need to create it.",
       },
     ],
     figure: {
