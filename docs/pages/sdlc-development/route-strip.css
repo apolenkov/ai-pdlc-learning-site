@@ -346,7 +346,8 @@
     }
     .course-route__title {
       flex: 1 0 min(100%, 13em);
-      padding-block: var(--course-space-1);
+      /* Two lines, these paddings and the border stay within the 48px of the strip. */
+      padding-block: 3px;
     }
     .course-route__toc {
       min-inline-size: 44px;
