@@ -132,6 +132,34 @@
     line-height: 1.5556;
   }
 
+  /* The number and the name are one link to the stage lessons: the same address as Learning. */
+  .stage__title {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* The strip stretches the link over the number and the title line, above the two quiet links. */
+  .stage__title::after {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: 44px;
+    content: '';
+  }
+
+  .stage__title:hover {
+    color: var(--course-poster-gold);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+  }
+
+  .stage:has(.stage__title:hover) .stage__mark {
+    border-color: var(--course-poster-gold);
+    color: var(--course-poster-gold);
+  }
+
   .stage__who {
     display: flex;
     flex-wrap: wrap;
@@ -252,6 +280,11 @@
       min-height: 48px;
       font-size: var(--course-text-body);
       line-height: 1.5;
+    }
+
+    /* The column puts the title under the number: the strip grows to the whole title line. */
+    .stage__title::after {
+      height: 94px;
     }
 
     .stage__who {
