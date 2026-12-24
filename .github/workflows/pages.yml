@@ -1,6 +1,6 @@
 # The course site on GitHub Pages (https://apolenkov.github.io/ai-pdlc-learning-site/).
-# Run this workflow manually to build the site with lesson videos. The `build` job reports the
-# required `build` status; only main can publish it.
+# Run this workflow manually to build the site with lesson videos. The merge does not require the
+# status of the `build` job; only main can publish the site.
 # Repository setting: Settings -> Pages -> Source: GitHub Actions.
 name: pages
 

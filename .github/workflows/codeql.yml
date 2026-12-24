@@ -1,3 +1,4 @@
+# Disabled on GitHub: gh workflow enable codeql.yml, then run it by hand.
 name: CodeQL
 on:
   workflow_dispatch:
