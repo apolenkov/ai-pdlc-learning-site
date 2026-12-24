@@ -6,7 +6,7 @@ export const check: LearnerCheck[] = [
     text: 'The errors found by the five questions are fixed.',
     answer: {
       expected:
-        'After you fix the practice draft: no confirmation before reset, a scenario for reset after an error, a rate of 16%, a reset without calculation, and the 1.5 months error at the term field.',
+        'After you fix the practice draft: no confirmation before reset, a scenario for reset after an error. Also a rate of 16%, a reset without calculation, and the 1.5 months error at the term field.',
       reason:
         'A model draft reads smoothly and can still add, lose or change things. Each question catches one kind of error.',
       otherwise:
@@ -67,7 +67,7 @@ export const check: LearnerCheck[] = [
     text: 'The request was merged into the personal course step 1 branch after approval.',
     answer: {
       expected:
-        'The request is marked Merged, your Jira task holds one link to it, the step 2 branch is still on the server, and the target is your step 1 branch: <code>course/your_login/stage-1-error-result</code>',
+        'The request is marked Merged, your Jira task holds one link to it, the step 2 branch is still on the server. The target is your step 1 branch: <code>course/your_login/stage-1-error-result</code>',
       reason: 'The shared main stays untouched, and step 3 starts from the step 2 branch.',
       otherwise:
         'With a wrong target, stop and ask the organizer; do not force-push. A deleted branch comes back with this command: <code>git push origin course/your_login/stage-2-reset</code>',

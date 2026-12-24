@@ -143,7 +143,7 @@ await test('overview diagrams and next destination agree with the full route', a
   );
   assert.match(
     figure,
-    /Мета-[\s\S]*репозиторий[\s\S]*>1<[^]*>5<[^]*>6а<[^]*Новый[^]*>6б<[^]*Действующий[^]*>Этап<[^]*>реализации</u,
+    /Метарепозиторий[\s\S]*>1<[^]*>5<[^]*>6а<[^]*Новый[^]*>6б<[^]*Действующий[^]*>Этап<[^]*>реализации</u,
   );
   assert.match(route[1]!.figure!.html, /Учебный Store-пример/u);
   assert.match(

@@ -5,7 +5,7 @@
   "Check OpenCode (personal computer only)": "Проверка OpenCode (только личный компьютер)",
   "— the version number should appear. This is needed only if you choose OpenCode instead of Kilo.": "— увидите номер версии; нужна только при выборе этой альтернативы Kilo.",
   "Project checks": "Проверки проекта",
-  "Install dependencies, build, and run tests as instructed in the guide for the repository containing the relevant files. Only authors and reviewers need onUI.": "Установку зависимостей, сборку и тесты выполняйте по инструкции своего гайда в репозитории с нужными файлами; onUI нужен только авторам и проверяющим.",
+  "Install dependencies, build, and run tests as instructed in the guide for the repository containing the relevant files. Only authors and reviewers need onUI.": "Установку зависимостей, сборку и тесты выполняйте по инструкции своего урока в репозитории с нужными файлами; onUI нужен только авторам и проверяющим.",
   "Official resources": "Официальные источники",
   "Open primary documentation when you need an exact command, rule, or research source. External links open in a new tab and do not grant company access.": "Открывайте первичную документацию, когда нужна точная команда, правило или исследование. Все внешние ссылки открываются в новой вкладке и не предоставляют корпоративные права.",
   "Development tools": "Инструменты разработки",

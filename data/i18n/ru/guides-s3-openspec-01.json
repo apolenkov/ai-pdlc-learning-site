@@ -101,5 +101,6 @@
   "A — with your own step 2 result": "А — со своим результатом шага 2",
   "B — a separate start from the training sample": "Б — отдельный старт с учебного образца",
   "Option B: course sample": "Вариант Б — учебный образец",
-  "In the course sample, use the confirmed state of the app and the contents of its README. It has no specification.md migration, and the future form reset and term in years remain in the active change. If the existing main spec contains a requirement that is being changed, put its new wording in the modified requirements section": "В учебном образце используйте подтверждённое состояние приложения и состав его README: переноса specification.md там нет, а будущие сброс формы и срок в годах остаются в активном изменении. Если существующая главная спецификация содержит изменяемое требование, его новую редакцию укажите в разделе изменённых требований"
+  "In the course sample, use the confirmed state of the app and the contents of its README. It has no specification.md migration, and the future form reset and term in years remain in the active change.": "В учебном образце используйте подтверждённое состояние приложения и состав его README: переноса specification.md там нет, а будущие сброс формы и срок в годах остаются в активном изменении.",
+  "If the existing main spec contains a requirement that is being changed, put its new wording in the modified requirements section": "Если существующая главная спецификация содержит изменяемое требование, его новую редакцию укажите в разделе изменённых требований"
 }

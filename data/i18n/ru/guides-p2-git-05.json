@@ -2,7 +2,7 @@
   "(reviewer), choose a colleague and click": "(«Проверяющий») выберите коллегу и нажмите",
   "(create request). GitLab assigns it a number, for example !1. Save the link: the next steps refer to this MR.": "(«Создать запрос»). GitLab присвоит номер, например !1. Сохраните ссылку: следующие шаги относятся к этому MR.",
   "You don't need a Git command to create an MR in GitLab.": "Для создания MR в GitLab команда Git не нужна.",
-  "One MR shows the added line, the author's branch and the target main: under the request title are the branches limit-rows → main, on the right is the Reviewer section, and below are the Commits and Changes tabs.": "В одном MR видны добавленная строка, авторская ветка и целевая main: под заголовком запроса — ветки limit-rows → main, справа — раздел Reviewer, ниже — вкладки Commits и Changes.",
+  "One MR shows the added line, the author's branch and the target main. Under the request title are the branches limit-rows → main, on the right is the Reviewer section, and below are the Commits and Changes tabs.": "В одном MR видны добавленная строка, авторская ветка и целевая main: под заголовком запроса — ветки limit-rows → main, справа — раздел Reviewer, ниже — вкладки Commits и Changes.",
   "If the limit-rows branch didn't appear, first check that the Push went to the right project. If the target branch is unclear or you can't create a request, ask the project owner.": "Если ветка limit-rows не появилась, сначала проверьте, отправлен ли Push в нужный проект. Если непонятна целевая ветка или нет права создать запрос, уточните у владельца проекта.",
   "Creating a Merge Request": "Создание Merge Request",
   "Propose a change": "Предложить изменение",

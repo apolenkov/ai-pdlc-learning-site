@@ -359,7 +359,8 @@ await test('SDD and step 5 pages use the five-part intent, named review and acce
 
 await test('one acceptance rule in the lesson about the review distinguishes manager approval from reviewer comments and the lessons link to it', async () => {
   const lesson = await renderGuide('2');
-  const rule = /id="acceptance-rule"[^>]*>[\s\S]*?<p>([\s\S]*?)<\/p>/u.exec(lesson)?.[1];
+  // The rule runs from its heading to the diagram that opens under it.
+  const rule = /id="acceptance-rule"[^>]*>[\s\S]*?(<p>[\s\S]*?<\/p>)<details/u.exec(lesson)?.[1];
   assert.equal(lesson.match(/id="acceptance-rule"/gu)?.length, 1, 'one acceptance rule');
   for (const name of ['preparation', 'intent', 'index'])
     assert.doesNotMatch(

@@ -30,7 +30,7 @@ export const check: LearnerCheck[] = [
     text: 'The impact is stated as a number: metric, “before” value, target, check date, measurement method, responsible person.',
     answer: {
       expected:
-        'Support requests caused by an old payment: 42 a week before, a target of 25 by March, a check date of 2027-03-31, the support request log and the product owner. The numbers and the date are fictional training values.',
+        'Support requests caused by an old payment: 42 a week before, a target of 25 by March. Also named: a check date of 2027-03-31, the support request log and the product owner. The numbers and the date are fictional training values.',
       reason: 'Without a number and a date nobody can say whether the change helped.',
       otherwise: 'Add the missing field. Mark a number invented for practice as a training value.',
       section: 'step-03',

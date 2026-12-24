@@ -19,7 +19,7 @@ const guideRoot = resolve(process.cwd(), 'docs/pages/sdlc-development/guides');
 const templatePre = (...ids: number[]) => new Map(ids.map((i) => [i, 'template' as const]));
 const translatedTemplatePreAllowlist = new Map<string, ReadonlyMap<number, 'template' | 'prompt'>>([
   ['guides/examples/credit-calculator-intents/intent-template.html', new Map([[0, 'template']])],
-  ['guides/p4-metarepository.html', new Map([[22, 'template']])],
+  ['guides/p4-metarepository.html', new Map([[21, 'template']])],
   [
     'guides/s1-git.html',
     new Map([
@@ -457,13 +457,13 @@ await test('the built DOM preserves code and pre text across all 51 EN/RU route 
       const englishMarkdown = await readFile(join(output, 'en/guides/metarepository.md'), 'utf8');
       const russianMarkdown = await readFile(join(output, 'ru/guides/metarepository.md'), 'utf8');
       assert.equal(
-        localeNodes[0]!.filter((node) => node.tag === 'pre')[22]?.text.trimEnd(),
-        downloadablePreBody(englishMarkdown, 22),
+        localeNodes[0]!.filter((node) => node.tag === 'pre')[21]?.text.trimEnd(),
+        downloadablePreBody(englishMarkdown, 21),
         'the rendered EN task-contract pre matches the downloaded Markdown content',
       );
       assert.equal(
-        localeNodes[1]!.filter((node) => node.tag === 'pre')[22]?.text.trimEnd(),
-        downloadablePreBody(russianMarkdown, 22),
+        localeNodes[1]!.filter((node) => node.tag === 'pre')[21]?.text.trimEnd(),
+        downloadablePreBody(russianMarkdown, 21),
         'the rendered RU task-contract pre matches the downloaded Markdown content',
       );
     }

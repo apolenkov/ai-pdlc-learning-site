@@ -22,7 +22,7 @@
   ". In a course project, after": ". В учебном проекте после",
   "check the local version with": "проверьте локальную версию командой",
   ". It should show the same version.": ". Ожидайте тот же номер.",
-  "When you reach initialization, run the command from the guide in the project root.": "Когда дойдёте до инициализации, выполните команду из гайда в корне проекта.",
+  "When you reach initialization, run the command from the guide in the project root.": "Когда дойдёте до инициализации, выполните команду из инструкции в корне проекта.",
   "If you only need the CLI, choose the standalone installer for your operating system in the": "Если нужен только CLI, выберите автономный установщик для своей ОС в",
   "OpenSpec instructions": "инструкции OpenSpec",
   "and check": "и проверьте",

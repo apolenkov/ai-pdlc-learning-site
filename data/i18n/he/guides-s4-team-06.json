@@ -7,7 +7,7 @@
   "OpenSpec documentation": "תיעוד OpenSpec",
   "Metarepository": "מאגר־על",
   "Start with step 4": "התחילו משלב 4",
-  "Your explanation names the trouble and the change: requirements retold from documents and emails lose versions, while in the meta-repository each requirement is one file with history and an approval of a specific version.": "בהסבר שלכם מופיעות הבעיה והשינוי: דרישות שמספרים מחדש מתוך מסמכים ומיילים מאבדות גרסאות, ובמאגר־העל כל דרישה היא קובץ אחד עם היסטוריה ואישור של גרסה מסוימת.",
+  "Your explanation names the trouble and the change: requirements retold from documents and emails lose versions. In the meta-repository each requirement is one file with history and an approval of a specific version.": "בהסבר שלכם מופיעות הבעיה והשינוי: דרישות שמספרים מחדש מתוך מסמכים ומיילים מאבדות גרסאות, ובמאגר־העל כל דרישה היא קובץ אחד עם היסטוריה ואישור של גרסה מסוימת.",
   "Without this reason, collecting the product context looks like extra paperwork.": "בלי הסיבה הזאת, איסוף הקשר המוצר נראה כמו ניירת מיותרת.",
   "Open the “Problem → goal” diagram and say the difference between its two halves in one sentence.": "פתחו את התרשים \"בעיה ← מטרה\" ואמרו במשפט אחד מה ההבדל בין שני חצאיו.",
   "The product owner approves the requirements, the analyst comments on meaning and completeness, the tech lead on feasibility. The architect joins on triggers or in a dispute, the developer reviews code in the workshop, the model gives no approval.": "בעל המוצר מאשר את הדרישות, האנליסט מעיר על משמעות ושלמות, והמוביל הטכני על ישימות. הארכיטקט מצטרף לפי טריגרים או במחלוקת, המפתח סוקר קוד בסדנה, והמודל אינו נותן אישור.",

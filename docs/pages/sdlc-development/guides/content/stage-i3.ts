@@ -6,7 +6,7 @@ import { check } from './stage-i3-check.ts';
 export const stage: LearnerGuide = {
   title: courseNames.guides['i3'].title,
   summary:
-    'Input: intent.md after steps 1–2: problem, effect, boundaries, questions. Output: the "Change plan" and "Risks" sections are filled in: the outcome is broken down into independent changes with the identifiers change-1…, each with an outcome, a role, a dependency and a done criterion, and the risks are named, each with a fallback.',
+    'Input: intent.md after steps 1–2: problem, effect, boundaries, questions. Output: the "Change plan" and "Risks" sections are filled in: the outcome is broken down into independent changes with the identifiers change-1…. Each has an outcome, a role, a dependency and a done criterion. The risks are named, each with a fallback.',
   output:
     'The “Change Plan” and “Risks” sections are filled in. Each change rests on the request or on a confirmed answer, and each line has an identifier. Only dependencies that follow from the meaning are named. Each risk has a fallback, and the impact numbers are marked as training data.',
   check,

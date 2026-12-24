@@ -23,7 +23,7 @@
   "Get a human review of the current version.": "עברו סקירה אנושית של הגרסה העדכנית.",
   "Missed": "חסר",
   "Contradiction": "סתירה",
-  "It will read specification.md and the diff of the existing request from the course step 2 branch into the course step 1 branch, check the eight scenarios, and suggest targeted fixes in Ask mode.": "הוא יקרא את specification.md ואת ההבדל של הבקשה הקיימת מענף שלב 2 של הקורס לענף שלב 1, יבדוק את שמונת התרחישים ויציע תיקונים ממוקדים במצב Ask.",
+  "It will read specification.md and the diff of the existing request from the course step 2 branch into the course step 1 branch. Then it will check the eight scenarios and suggest targeted fixes in Ask mode.": "הוא יקרא את specification.md ואת ההבדל של הבקשה הקיימת מענף שלב 2 של הקורס לענף שלב 1, יבדוק את שמונת התרחישים ויציע תיקונים ממוקדים במצב Ask.",
   "Empty output means there are no format errors. If messages appear, fix the errors first, then stage the files again.": "פלט ריק פירושו שאין שגיאות פורמט. אם מופיעות הודעות, תקנו קודם את השגיאות ואז בחרו שוב את הקבצים.",
   "Five questions for checking the draft": "חמש שאלות לבדיקת הטיוטה",
   "Five errors in the practice draft": "חמש שגיאות בטיוטת התרגול",

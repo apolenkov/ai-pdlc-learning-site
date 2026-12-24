@@ -1,12 +1,6 @@
-# Мета-репозиторий продукта
+# Метарепозиторий продукта
 
 Метарепозиторий помогает человеку и агенту начать задачу с нужным контекстом: выбрать продукт, найти действующие требования, проверить исходные версии кода и понять условия приёмки. Требования и изменения хранит общий Store (хранилище требований), а код, проверки и выпуск остаются в репозиториях кода.
-
-**Поправка к ролику.** Кадр настройки навыков снят на прежней версии OpenSpec. Для учебного OpenSpec 2.3.0 выполните эту команду в корне репозитория кода:
-
-```sh
-openspec init --tools claude,codex --scope project
-```
 
 Учебный пример: продукт <code class="meta-token">a</code>, два репозитория кода (<code class="meta-token">web</code> и <code class="meta-token">api</code>) и общий Store <code class="meta-token">product-specs</code>. Репозитории кода ссылаются на Store указателем и своих specs/ и changes/ не хранят (в OpenSpec это режим store-only). Метарепозиторий и Store — два разных Git-репозитория. Имена <code class="meta-token">meta-repo</code>, <code class="meta-token">a</code>, <code class="meta-token">web</code>, <code class="meta-token">api</code>, <code class="meta-token">product-specs</code> и <code class="meta-token">EXP-001</code> условные; замените их реальными.
 
@@ -104,7 +98,7 @@ mkdir -p openspec
 printf 'store: product-specs\n' > openspec/config.yaml
 ```
 
-Организатор один раз устанавливает навыки для всех инструментов команды. Для Claude Code и Codex выполните в корне каждого репозитория кода:
+Организатор один раз устанавливает навыки для всех инструментов команды. Для Claude Code и Codex на учебной версии OpenSpec (2.3.0) выполните в корне каждого репозитория кода:
 
 ```sh
 openspec init --tools claude,codex --scope project
@@ -158,7 +152,7 @@ openspec store doctor product-specs
 
 Увидите: `OpenSpec root: ok`, `Metadata: ok`, `Issues: none`.
 
-**Два предупреждения.** Сначала строка `store:`, потом `openspec init`: иначе init создаст свои `specs/` и `changes/`, и OpenSpec напишет `…declares store 'product-specs', but this directory is a real OpenSpec root; the declaration is ignored.`
+**Два предупреждения.** Сначала строка `store:`, потом `openspec init`. Иначе init создаст свои `specs/` и `changes/`, и OpenSpec напишет `…declares store 'product-specs', but this directory is a real OpenSpec root; the declaration is ignored.`
 
 Одно имя Store — одна папка на машине: второй клон Store или его worktree (дополнительная рабочая папка) под тем же id не регистрируется (`already registered … One checkout per store id`). Поэтому ветки Store — требований и архива — переключаются в этом единственном клоне по очереди, а репозитории кода на вашей машине читают ту ветку, которая открыта сейчас.
 

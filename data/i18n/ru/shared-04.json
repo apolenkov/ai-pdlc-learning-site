@@ -39,7 +39,7 @@
   "and": "и",
   "; an explanation of the role will appear below the diagram.": "; под схемой появится пояснение роли.",
   "Role artifacts: initiator and owner —": "Артефакты ролей: инициатор и владелец —",
-  "and approval: \"this is what I asked for\"; analyst: Spec; architect:": "и одобрение «это то, что я просил», аналитик — спецификация, архитектор —",
+  "and approval: \"this is what I asked for\". Analyst: Spec; architect:": "и одобрение «это то, что я просил». Аналитик — спецификация, архитектор —",
   "(when specific triggers apply or in a dispute); the tech lead comments during review. The model reads the files; a human reviews and saves them.": "(по признакам или при споре), техлид — комментарий при проверке. Модель читает файлы, человек проверяет и сохраняет.",
   "Input and output: the input is the request. The output is a set of linked sources that keep the meaning, the requirements and the status separate.": "Вход и выход: вход — обращение; выход — связанные источники, где отдельно лежат смысл, требования и статус.",
   "Example: an email with a request →": "Пример: письмо с просьбой →",

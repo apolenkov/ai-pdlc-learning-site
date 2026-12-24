@@ -6,14 +6,15 @@ import type {
 import { escapeHtml, list } from './common.ts';
 import { renderPreparation } from './preparation.ts';
 import { submissionNotes } from './glossaries.ts';
+import { readingTime } from './reading-time.ts';
 import { levelChoices } from './levels.ts';
 import { guideHandoff } from './handoff.ts';
 import { checkList, workedAnswer } from './self-check.ts';
 import { steps, renderStepToc } from './steps.ts';
 
-const learningGoal = (stage: LearnerGuide): string =>
+const learningGoal = (stage: LearnerGuide, work: string): string =>
   stage.learning?.length
-    ? `<section class="lesson-goal" aria-labelledby="lesson-goal-title"><h2 id="lesson-goal-title">What you will learn</h2>${list(stage.learning)}</section>`
+    ? `<section class="lesson-goal" aria-labelledby="lesson-goal-title"><h2 id="lesson-goal-title">What you will learn</h2>${list(stage.learning)}${readingTime(work)}</section>`
     : '';
 
 const entryModeSwitch = (stage: LearnerGuide): string => {
@@ -49,12 +50,13 @@ export const renderGuideBody = (
     )
     .join('');
   const submissionNote = submissionNotes[id];
-  const goal = learningGoal(stage);
+  const work = steps(stage.steps, id, archiveNote);
+  const goal = learningGoal(stage, work);
   const modeSwitch = entryModeSwitch(stage);
   return `<div class="lesson-top">${goal}${modeSwitch}${levelChoices[id] ?? ''}${renderPreparation(content, id, rationaleInHero, supplement)}</div>
     ${renderStepToc(stage.steps, id)}
     <div class="lesson-main">
-    <section class="card card--wide" id="work-steps"><h2>Steps</h2>${steps(stage.steps, id, archiveNote)}</section>
+    <section class="card card--wide" id="work-steps"><h2>Steps</h2>${work}</section>
     <section class="card"><h2 id="lesson-check">Final self-check</h2><p class="lesson-outcome">${escapeHtml(stage.output)}</p>${checkList(stage)}${stage.checkAnswer ? workedAnswer(stage.checkAnswer) : ''}${stage.application ? `<p class="course-application"><strong>Where to apply:</strong> ${stage.application}</p>` : ''}<p class="submission-note">${submissionNote}</p>${id === '3-star' ? '' : implementationHandoff}</section>
     ${id === '3-star' ? implementationHandoff : ''}
     ${referenceCard(stage, id, resources)}

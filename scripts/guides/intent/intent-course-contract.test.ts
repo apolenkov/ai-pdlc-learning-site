@@ -136,7 +136,7 @@ await test('analysis consumers are unchanged: default route and labels stay stab
     '0': join('Подготовка', '· Зачем меняем процесс'),
     '0a': join('Подготовка', '· Markdown, Git, GitLab'),
     sdd: join('Подготовка', '· SDD и OpenSpec'),
-    metarepo: join('Подготовка', '· Мета-репозиторий'),
+    metarepo: join('Подготовка', '· Метарепозиторий'),
     '1': join('1', '· Требования в Git'),
     '2': join('2', '· Проверяем и согласуем'),
     '3': join('3', '· Изменение в OpenSpec'),

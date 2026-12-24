@@ -1,6 +1,6 @@
 {
   "; new requirements go in": "; новые требования — в",
-  ". For each future behavior, write a \"When / Then\" scenario in spec.md, an incomplete task in": ". Для каждого будущего поведения запишите сценарий «Когда / Тогда» в spec.md, незавершённую задачу в",
+  "For each future behavior, write a \"When / Then\" scenario in spec.md, an incomplete task in": "Для каждого будущего поведения запишите сценарий «Когда / Тогда» в spec.md, незавершённую задачу в",
   "as a line": "строкой",
   "and the verification method next to the task. The numbers 8 of 8 and 23 / 12 refer to option A; in option B, count from your own files.": "и способ проверки рядом с задачей. Числа 8 из 8 и 23 / 12 относятся к варианту А; в варианте Б считайте по своим файлам.",
   "Folder": "Папка",

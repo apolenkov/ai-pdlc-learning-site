@@ -11,6 +11,12 @@ const examplesText = (step: { example?: { content: string }; examples?: { conten
 
 const isDetails = (action: string) => action.trimStart().startsWith('<details');
 
+/** The note may take several paragraphs: all of them are read as one. */
+const submissionNote = (lesson: string): string =>
+  [...lesson.matchAll(/<p class="submission-note">([\s\S]*?)<\/p>/gu)]
+    .map((found) => found[1])
+    .join(' ');
+
 await test('step 1 and step 2 run VS Code-first: no visible terminal route or mandatory SHA entry', async () => {
   const guides = await loadGuides();
   const r1Push = guides['1'].steps.find((step) => step.title.startsWith('Сверьте с образцом'))!;
@@ -50,8 +56,7 @@ await test('step 1 and step 2 run VS Code-first: no visible terminal route or ma
   }
   const notes: Record<string, string> = {};
   for (const id of ['1', '2'] as const) {
-    notes[id] =
-      (await renderGuide(id)).match(/<p class="submission-note">([\s\S]*?)<\/p>/u)?.[1] ?? '';
+    notes[id] = submissionNote(await renderGuide(id));
   }
   assert.ok(Object.values(notes).every(Boolean), 'submissionNotes block must exist');
   for (const id of ['1', '2'] as const) {
@@ -119,8 +124,7 @@ await test('step 3 prerequisites and submission notes accept the branch and MR w
   const { prerequisites } = guideContent;
   const notes: Record<string, string> = {};
   for (const id of ['3'] as const) {
-    notes[id] =
-      (await renderGuide(id)).match(/<p class="submission-note">([\s\S]*?)<\/p>/u)?.[1] ?? '';
+    notes[id] = submissionNote(await renderGuide(id));
   }
   assert.ok(Object.values(notes).every(Boolean), 'submissionNotes block must exist');
 

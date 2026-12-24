@@ -15,7 +15,7 @@ export const check: LearnerCheck[] = [
   },
   {
     id: 'sources-named',
-    text: 'I can say where the request, its meaning, the requirements and the status are stored.',
+    text: 'Can you say where the request, its meaning, the requirements and the status are stored?',
     answer: {
       expected:
         'In the training process the task holds the status and the discussion, the Intent holds what is needed and why, the Spec holds the behavior. Links connect them.',

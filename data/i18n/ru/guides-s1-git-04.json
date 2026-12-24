@@ -45,7 +45,7 @@
   "Link the rule to a specific scenario.": "Связать правило с конкретным сценарием.",
   "Save and share a specific version of the requirements.": "Сохранить и передать определённую версию требований.",
   "You can keep requirements in Git on an ongoing basis without a model. Share a link to a specific version and its scenarios with colleagues. Course step 2 adds draft review and approval of edits.": "Можно постоянно вести требования в Git без модели. Передавайте коллегам ссылку на определённую версию и сценарии. Шаг 2 курса добавляет проверку черновика и согласование правок.",
-  "“Requirements in Git” is a guide in the analytical track learning path.": "«Требования в Git» — гайд учебного маршрута аналитического контура.",
+  "“Requirements in Git” is a guide in the analytical track learning path.": "«Требования в Git» — урок учебного маршрута аналитического контура.",
   "Step 1 · Requirements in Git · AI PDLC Learning": "Шаг 1 · Требования в Git · AI PDLC Learning",
   "Skip to main content": "К основному содержанию",
   "Main PDLC navigation": "Основная навигация PDLC",
@@ -55,7 +55,7 @@
   "Observable result": "Наблюдаемый результат",
   "Moving between guides": "Переход между инструкциями",
   "← Back to the learning path": "← К учебному маршруту",
-  "Next guide →": "Следующий гайд →",
+  "Next guide →": "Следующий урок →",
   "A substantive Intent is drafted from the source.": "Содержательный замысел составлен по источнику.",
   "Each expectation in": "У каждого ожидания в",
   "has a source line in the request or the answers:": "есть строка-источник в запросе или ответах:",
@@ -82,5 +82,5 @@
   "A copy in the task becomes a second version of the requirements and soon goes out of date.": "Копия в задаче становится второй версией требований и быстро устаревает.",
   "Replace the copy or the extra links with one link to the branch.": "Замените копию или лишние ссылки одной ссылкой на ветку.",
   "Before this: the Intent and plan stage. Input: Intent 1 from the preparation “Why change the process”. In one manual pass, you will refine the error rule and scenario, see a good Spec, and compare your file with it. Save the result for step 2 “Review and agree”.": "Перед этим: этап «Намерение и план». Вход — замысел 1 из подготовки «Зачем меняем процесс». За один ручной проход вы уточните правило ошибки и сценарий, увидите хорошую спецификацию и сверите с ней свой файл. Сохраните результат для шага 2 «Проверяем и согласуем».",
-  "Problem: requirements lived in Word documents, on Confluence pages, and in task attachments. Confluence keeps history and compares versions, but it is hard to link the accepted version there to the code and tests; step 5 “Product context” and the Implementation stage deal with this.": "Проблема: требования жили в документах Word, на страницах Confluence и во вложениях к задачам. Confluence хранит историю и сравнивает версии, но связать в нём принятую версию с кодом и тестами трудно; это разберём на шаге 5 «Контекст продукта» и на этапе «Реализация»."
+  "Problem: requirements lived in Word documents, on Confluence pages, and in task attachments. Confluence keeps history and compares versions, but it is hard to link the accepted version there to the code and tests. Step 5 “Product context” and the Implementation stage deal with this.": "Проблема: требования жили в документах Word, на страницах Confluence и во вложениях к задачам. Confluence хранит историю и сравнивает версии, но связать в нём принятую версию с кодом и тестами трудно; это разберём на шаге 5 «Контекст продукта» и на этапе «Реализация»."
 }

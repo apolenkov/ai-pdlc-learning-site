@@ -9,7 +9,7 @@
   "Intent 1": "כוונה 1",
   "Fill in the 8/8 table in": "מלאו את טבלת 8/8 ב-",
   "Course step 3 merge request inside the fork. Source: the personal course step 3 branch; target: the personal course step 2 branch. The screenshot shows demo branches course/demo/… instead of your course/your_login/…": "בקשת מיזוג לשלב 3 של הקורס בפורק. מקור: הענף האישי של שלב 3 של הקורס; יעד: הענף האישי של שלב 2. בתמונה – ענפי הדגמה course/demo/… במקום course/your_login/…",
-  "The merge request shows only the course step 3 changes on top of the personal target branch and was merged after the latest version was approved under the acceptance rule.": "הבקשה מציגה רק את השינויים של שלב 3 של הקורס מעל לענף היעד האישי, ומוזגה לאחר אישור הגרסה האחרונה לפי כלל הקבלה.",
+  "The merge request shows only the course step 3 changes on top of the personal target branch. It was merged after the latest version was approved under the acceptance rule.": "הבקשה מציגה רק את השינויים של שלב 3 של הקורס מעל לענף היעד האישי, ומוזגה לאחר אישור הגרסה האחרונה לפי כלל הקבלה.",
   "The merge request was merged into the previous personal branch after the latest version was approved under the acceptance rule.": "בקשת המיזוג מוזגה לענף האישי הקודם לאחר אישור הגרסה האחרונה לפי כלל הקבלה.",
   "Record the handoff to step 5 “Product context”": "תעדו את ההעברה לשלב 5 \"הקשר המוצר\"",
   "Version identifier": "מזהה הגרסה",

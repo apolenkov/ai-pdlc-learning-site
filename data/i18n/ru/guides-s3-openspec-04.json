@@ -18,7 +18,7 @@
   "In VS Code: click the branch name → Create new branch → course/your_login/stage-3-reset-years. In the terminal:": "В VS Code: нажмите имя ветки → Create new branch → course/your_login/stage-3-reset-years. В терминале:",
   "In VS Code: check the branch name in the status bar and that Source Control is empty. In the terminal:": "В VS Code: проверьте имя ветки в строке состояния и пустой Source Control. В терминале:",
   "You will see the name stage-3-reset-years and an empty list of changes.": "Увидите имя stage-3-reset-years и пустой список изменений.",
-  "After the commands, follow the training sample README from the section “Check the baseline” (“Check the initial state”) and continue this guide from the change of stage rules. Further along the route, transferring the eight scenarios and deleting specification.md do not apply to the sample — record the set of requirements and the counts only from its actual files.": "После команд следуйте README учебного образца от раздела «Сверьте baseline» («Сверьте исходное состояние») и продолжайте этот гайд со смены правил этапа. Дальше по маршруту: перенос восьми сценариев и удаление specification.md к образцу не применяются — состав требований и числа фиксируйте только по его фактическим файлам.",
+  "After the commands, follow the training sample README from the section “Check the baseline” (“Check the initial state”) and continue this guide from the change of stage rules. Further along the route, transferring the eight scenarios and deleting specification.md do not apply to the sample — record the set of requirements and the counts only from its actual files.": "После команд следуйте README учебного образца от раздела «Сверьте baseline» («Сверьте исходное состояние») и продолжайте этот урок со смены правил этапа. Дальше по маршруту: перенос восьми сценариев и удаление specification.md к образцу не применяются — состав требований и числа фиксируйте только по его фактическим файлам.",
   "Your own branch inherits the accepted version from course step 2. Working with the branch —": "Своя ветка наследует принятую версию шага 2 курса. Работа с веткой —",
   "preparation “Markdown, Git, GitLab”: section “Create a branch for another boundary”": "подготовка «Markdown, Git, GitLab»: раздел «Создайте ветку для другой границы»",
   "You don't need a Git command to create a fork in GitLab.": "Для создания форка в GitLab команда Git не нужна.",
@@ -68,9 +68,9 @@
   ". If you use OpenCode on a personal computer, connect it following the corporate instructions.": ". Если пользуетесь OpenCode на личном компьютере, подключите его по корпоративной инструкции.",
   "In VS Code, update": "В VS Code обновите",
   ": replace only the item that starts with": ": замените только пункт, который начинается словами",
-  "with the block below; keep the commands, conventions and other restrictions. The model reads": "блоком ниже; команды, соглашения и остальные запреты сохраните. Модель читает",
+  "with the block below; keep the commands, conventions and other restrictions. The practice repository is in Russian, so its lines stay in Russian. The model reads": "блоком ниже; команды, соглашения и остальные запреты сохраните. Учебный репозиторий на русском, поэтому его строки остаются на русском. Модель читает",
   "on every call, so the file sets the boundaries of the stage: what is and is not allowed right now; in particular, doing the step for the learner is not allowed. Why this file is needed is explained in": "при каждом вызове, поэтому файл задаёт границы этапа: что сейчас можно и нельзя, в частности нельзя выполнять шаг за ученика. Зачем нужен этот файл — в",
-  "preparation “Metarepository”, section “README.md, AGENTS.md and CONTEXT.md”": "подготовке «Мета-репозиторий», раздел «README.md, AGENTS.md и CONTEXT.md»",
+  "preparation “Metarepository”, section “README.md, AGENTS.md and CONTEXT.md”": "подготовке «Метарепозиторий», раздел «README.md, AGENTS.md и CONTEXT.md»",
   "In the same place, add this line to": "Там же добавьте строку в",
   "under the title:": "под заголовком:"
 }

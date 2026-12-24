@@ -1,5 +1,5 @@
 {
-  "“Document a change with OpenSpec” — a guide in the learning path for the analysis track.": "«Оформляем изменение в OpenSpec» — гайд учебного маршрута аналитического контура.",
+  "“Document a change with OpenSpec” — a guide in the learning path for the analysis track.": "«Оформляем изменение в OpenSpec» — урок учебного маршрута аналитического контура.",
   "Step 3 · Document a change with OpenSpec · AI PDLC Learning": "Шаг 3 · Оформляем изменение в OpenSpec · AI PDLC Learning",
   "Skip to main content": "К основному содержанию",
   "Main PDLC navigation": "Основная навигация PDLC",
@@ -9,7 +9,7 @@
   "Observable result": "Наблюдаемый результат",
   "Moving between guides": "Переход между инструкциями",
   "← Back to the learning path": "← К учебному маршруту",
-  "Next guide →": "Следующий гайд →",
+  "Next guide →": "Следующий урок →",
   "openspec new change add-reset-and-years-term --description \"Cumulative specification: form reset and a term in months or years\"": "openspec new change add-reset-and-years-term --description \"Накопительное ТЗ: сброс формы и срок в месяцах или годах\"",
   "Planning source: <REPOSITORY> @ <FULL_SHA>; acceptance: <MR>; no local changes": "Источник планирования: <РЕПОЗИТОРИЙ> @ <ПОЛНЫЙ_ИДЕНТИФИКАТОР>; принятие: <MR>; локальных изменений нет",
   "OpenSpec is initialized in the existing documents repository.": "OpenSpec инициализирован в существующем репозитории документов.",

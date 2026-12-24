@@ -7,7 +7,7 @@ export const levels0: Record<string, StepLevel> = {
   },
   'step-02': {
     novice: `<ul><li>A role is a responsibility, not a job title: one person can hold several roles.</li><li>The input and output of each role are listed in the table below the diagram, “Role · input · output · where it appears in the course”. For example, the analyst's input is <code>intent.md</code>, and the output is a Spec.</li><li class="needs-keyboard">Where: you select a role on the diagram with the mouse or the keys <kbd>Tab</kbd> and <kbd>Enter</kbd>; an explanation of the role will appear below the diagram.</li></ul>`,
-    known: `<p>Role artifacts: initiator and owner — <code>intent.md</code> and approval: "this is what I asked for"; analyst: Spec; architect: <code>design.md</code> (when specific triggers apply or in a dispute); the tech lead comments during review. The model reads the files; a human reviews and saves them.</p>`,
+    known: `<p>Role artifacts: initiator and owner — <code>intent.md</code> and approval: "this is what I asked for". Analyst: Spec; architect: <code>design.md</code> (when specific triggers apply or in a dispute); the tech lead comments during review. The model reads the files; a human reviews and saves them.</p>`,
   },
   'step-03': {
     novice: `<ul><li>Input and output: the input is the request. The output is a set of linked sources that keep the meaning, the requirements and the status separate.</li><li>Example: an email with a request → <code>intent.md</code> (meaning) → <code>specification.md</code> (behavior) → a Jira issue that links to the version.</li><li>On screen: four squares from left to right — "Request", "Intent", "Requirements", "Task".</li></ul>`,
@@ -28,6 +28,6 @@ export const levels0: Record<string, StepLevel> = {
   },
   'step-07': {
     novice: `<ul><li>Input and output: the input is your immediate goal, and the output is the level you chose and your next step.</li><li>Example: goal “record requirements in Git” → start with step 1 “Requirements in Git”.</li><li>Where: the diagram shows the prep modules, steps 1–5, the step 6 branches (6a/6b), and the Implementation stage. Course step 5 needs access to a model. After this guide comes the prep module “Markdown, Git, GitLab”, and the links under the actions lead to it.</li></ul>`,
-    known: `<p>Step 1 “Requirements in Git” — the first version; step 2 “Review and approve” — the reviewed version; step 3 “Change with OpenSpec” — the change package; step 5 “Product context” — working with the model. Without a model, mastering the manual level is enough. Next — <a href="p2-git.html">prep: "Markdown, Git, GitLab"</a>.</p>`,
+    known: `<p>Step 1 “Requirements in Git” — the first version; step 2 “Review and approve” — the reviewed version. Step 3 “Change with OpenSpec” — the change package; step 5 “Product context” — working with the model. Without a model, mastering the manual level is enough. Next — <a href="p2-git.html">prep: "Markdown, Git, GitLab"</a>.</p>`,
   },
 };

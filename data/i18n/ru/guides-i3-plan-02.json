@@ -17,7 +17,7 @@
   "Observable result": "Наблюдаемый результат",
   "Moving between guides": "Переход между инструкциями",
   "← Back to the learning path": "← К учебному маршруту",
-  "Next guide →": "Следующий гайд →",
+  "Next guide →": "Следующий урок →",
   "Each line of the plan is a standalone change with an outcome, a role, a dependency and a done criterion.": "Каждая строка плана — самостоятельное изменение с результатом, ролью, зависимостью и признаком готовности.",
   "In the calculator plan these are change-1 — input error; change-2 — form reset; and change-3 — term in years. Each says what a person gets, who does it, what it depends on and when it is done.": "В плане калькулятора это change-1 — ошибка ввода; change-2 — сброс формы; change-3 — срок в годах. У каждого сказано, что получает человек, кто делает, от чего зависит и когда готово.",
   "A standalone change can go to analysis and be accepted on its own.": "Самостоятельное изменение можно отдельно передать в анализ и отдельно принять.",

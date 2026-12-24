@@ -19,6 +19,7 @@
   "full SHA": "גיבוב SHA מלא",
   "In": "בקובץ",
   "Does every check in verification.md have a requirement, condition, data, expected result, where it is checked, and an outcome at the revision?": "האם בכל בדיקה ב‑verification.md יש דרישה, תנאי, נתונים, תוצאה צפויה, מקום הבדיקה ותוצאה בגרסה?",
-  "In the task we check clearing results on an error and restoring them after correction. A successful calculation 10 001 ₽, 0%, 2 months gives a payment of 5 001 ₽, a total of 10 001 ₽, and an overpayment of 0 ₽. An invalid input 9 999 ₽ gives an error and “—” instead of every result; after correcting to 10 001 ₽ the calculation returns. The outcome is tied to the revision from": "במשימה בודקים את ניקוי התוצאות בשגיאה ואת שחזורן לאחר התיקון. חישוב מוצלח 10,001 ₽, 0%, 2 חודשים נותן תשלום 5,001 ₽, סך הכול 10,001 ₽ ותשלום יתר 0 ₽. קלט שגוי 9,999 ₽ נותן שגיאה ו־״—״ במקום כל תוצאה; לאחר תיקון ל־10,001 ₽ החישוב חוזר. התוצאה קשורה לגרסה מתוך",
+  "In the task we check clearing results on an error and restoring them after correction. A successful calculation 10 001 ₽, 0%, 2 months gives a payment of 5 001 ₽, a total of 10 001 ₽, and an overpayment of 0 ₽. An invalid input 9 999 ₽ gives an error and “—” instead of every result; after correcting to 10 001 ₽ the calculation returns.": "במשימה בודקים את ניקוי התוצאות בשגיאה ואת שחזורן לאחר התיקון. חישוב מוצלח 10,001 ₽, 0%, 2 חודשים נותן תשלום 5,001 ₽, סך הכול 10,001 ₽ ותשלום יתר 0 ₽. קלט שגוי 9,999 ₽ נותן שגיאה ו־״—״ במקום כל תוצאה; לאחר תיקון ל־10,001 ₽ החישוב חוזר.",
+  "The outcome is tied to the revision from": "התוצאה קשורה לגרסה מתוך",
   "Node.js and OpenSpec CLI": "Node.js ו‑OpenSpec CLI"
 }

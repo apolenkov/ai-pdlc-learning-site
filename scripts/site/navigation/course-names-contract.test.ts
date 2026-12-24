@@ -117,7 +117,8 @@ await test('guide titles and redirects match their stable routes', async () => {
       id === 'metarepo' ? meta : await readFile(resolve(directory, 'guides', route), 'utf8');
     assert.ok(html.includes(`data-stage="${id}"`), `${route}: stable data key`);
     assert.equal(
-      withoutTags(/<h1[^>]*>([^]*?)<\/h1>/u.exec(html)?.[1] ?? ''),
+      // A soft hyphen only says where a long word may break.
+      withoutTags(/<h1[^>]*>([^]*?)<\/h1>/u.exec(html)?.[1] ?? '').replaceAll('\u00AD', ''),
       heading,
       `${route}: H1`,
     );

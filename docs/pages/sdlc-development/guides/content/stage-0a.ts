@@ -14,7 +14,7 @@ export const stage: LearnerGuide = {
   summary:
     'Write a short intent (intent.md) in Markdown: what is needed and why. Save its history in Git and try a different boundary in a separate branch. Then, if you have a GitLab training project and a reviewer, send the new change to your colleagues and get the accepted version back.',
   rationale:
-    '<p>Both people and an AI model work with the documents, so we treat documents as code: we write them in Markdown, keep versions in Git, and store requirements in the repository next to the code. The model uses only the sources available to it, and a person checks the result.</p>',
+    '<p>Both people and an AI model work with the documents, so we treat documents as code. We write them in Markdown, keep versions in Git, and store requirements in the repository next to the code. The model uses only the sources available to it, and a person checks the result.</p>',
   output:
     'One intent.md, four history entries and a boundary accepted on your computer. After the shared part: one accepted Merge Request (MR) and an updated main on your computer.',
   check,

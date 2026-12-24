@@ -32,7 +32,7 @@ export const steps: LearnerStep[] = [
     ],
     why: "A product often has several microservices, and searching for context across them by hand wastes time. The meta-repository gives a single entry point: product scope, language, rules and pinned service versions. Code doesn't change during analysis.<br><br>The “factory” direction is covered in the next step.",
     result:
-      'You understand where the route leads: from the combined training Store example to the working two-repository model, with product-meta for context and links and a separate Store product-specs for requirements. The diagram shows the training variant, not a general norm.',
+      'You understand where the route leads: from the combined training Store example to the working two-repository model. That model has product-meta for context and links and a separate Store product-specs for requirements. The diagram shows the training variant, not a general norm.',
     links: [['Full presentation (7 slides)', '../analytics-process-sdd.html']],
     trouble: `If the diagram feels far from practice, come back to it after step ${courseStepLabel('3')}: the connections become clearer once you’ve made your own change.`,
     advanced: null,

@@ -8,7 +8,7 @@
   "A — with your own step 3 result": "А — со своим результатом шага 3",
   "B — with the issued training kit": "Б — с выданным учебным комплектом",
   "Option B — the issued training kit": "Вариант Б — выданный учебный комплект",
-  "The organizer built and verified the baseline: the six handout fields point to the organizer's meta-repository and branch, not to your history from course step 3. Fork, clone, and branch selection follow the items above; record the set of changes, the final scenarios, and the numbers only from the kit's actual files, without carrying over the results of your course step 3.": "Базу собрал и проверил организатор: шесть полей выдачи указывают на его метарепозиторий и ветку, а не на вашу историю шага 3 курса. Форк, копия и выбор ветки — по пунктам выше; состав изменений, итоговые сценарии и числа фиксируйте только по фактическим файлам комплекта, без переноса итогов вашего шага 3 курса.",
+  "The organizer built and verified the baseline: the six handout fields point to the organizer's meta-repository and branch, not to your history from course step 3. Fork, clone, and branch selection follow the items above. Record the set of changes, the final scenarios, and the numbers only from the kit's actual files, without carrying over the results of your course step 3.": "Базу собрал и проверил организатор: шесть полей выдачи указывают на его метарепозиторий и ветку, а не на вашу историю шага 3 курса. Форк, копия и выбор ветки — по пунктам выше; состав изменений, итоговые сценарии и числа фиксируйте только по фактическим файлам комплекта, без переноса итогов вашего шага 3 курса.",
   "Your own copy: fork and local copy": "Своя копия: форк и копия на компьютере",
   "Shared metarepository → your fork on the server → working copy on your computer; then the issued branch is selected.": "Общий метарепозиторий → ваш форк на сервере → рабочая копия на компьютере; дальше выбирается выданная ветка.",
   "Metarepository": "Метарепозиторий",
@@ -25,7 +25,7 @@
   "requirements folder": "папка требований",
   "on your computer": "на вашем компьютере",
   "you select the branch here": "здесь выбираете ветку",
-  "Training diagram: shared meta-repository → your fork → working copy. Details are in the Git and Markdown guide.": "Учебная схема: общий метарепозиторий → ваш форк → рабочая копия; подробности — в гайде Git и Markdown.",
+  "Training diagram: shared meta-repository → your fork → working copy. Details are in the Git and Markdown guide.": "Учебная схема: общий метарепозиторий → ваш форк → рабочая копия; подробности — в уроке Git и Markdown.",
   "In GitLab: open": "В GitLab: откройте",
   "in GitLab, click": "в GitLab, нажмите",
   "Fork": "Fork",
@@ -57,5 +57,5 @@
   "The organizer issued a card with six fields. IMPORT_BASE_SHA is the version ID of the issued base; PLANNING_SHA is the ID of the original requirements version. The current version of the selected branch must match IMPORT_BASE_SHA.": "Организатор выдал карточку с шестью полями. IMPORT_BASE_SHA — номер версии выданной базы; PLANNING_SHA — номер исходной версии требований. Текущая версия выбранной ветки должна совпасть с IMPORT_BASE_SHA.",
   "Training sample meta-repository on GitHub": "Учебный образец метарепозитория на GitHub",
   "You do not need to run a Git command to create a fork in GitLab.": "Для создания форка в GitLab команда Git не нужна.",
-  "You created a fork of the metarepository (your own copy on the server), cloned it into a clean working copy on your computer via VS Code, and selected the issued branch IMPORT_BASE_BRANCH. The shared main branch is protected; you work only in the issued branch.": "Вы создали форк метарепозитория — свою копию на сервере, скопировали его в чистую рабочую копию на компьютере через VS Code и выбрали выданную ветку IMPORT_BASE_BRANCH. Общая главная ветка main защищена; вы работаете только в выданной ветке."
+  "You created a fork of the metarepository (your own copy on the server). You cloned it into a clean working copy on your computer via VS Code and selected the issued branch IMPORT_BASE_BRANCH. The shared main branch is protected; you work only in the issued branch.": "Вы создали форк метарепозитория — свою копию на сервере, скопировали его в чистую рабочую копию на компьютере через VS Code и выбрали выданную ветку IMPORT_BASE_BRANCH. Общая главная ветка main защищена; вы работаете только в выданной ветке."
 }

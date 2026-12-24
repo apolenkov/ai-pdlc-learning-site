@@ -53,7 +53,17 @@ await Promise.all([
       assert.equal(hasInternalName(text, fingerprints), true, text);
   }),
   test('the site is exactly the declared routes and assets', async () => {
-    const files = (await walk(outputDir)).map((file) => relative(outputDir, file)).sort();
+    const files = (await walk(outputDir))
+      .map((file) => relative(outputDir, file))
+      // The search index has names of its own making; its languages are checked below.
+      .filter((file) => !file.startsWith('pagefind/'))
+      .sort();
+    const index: unknown = JSON.parse(
+      await readFile(join(outputDir, 'pagefind/pagefind-entry.json'), 'utf8'),
+    );
+    assert.ok(typeof index === 'object' && index !== null && 'languages' in index);
+    assert.ok(typeof index.languages === 'object' && index.languages !== null);
+    assert.deepEqual(Object.keys(index.languages).sort(), ['en', 'he', 'ru']);
     assert.deepEqual(
       files,
       [...SITE_FILE_LIST, ...retiredPageRedirects.map(({ outputPath }) => outputPath)].sort(),

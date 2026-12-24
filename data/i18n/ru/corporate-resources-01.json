@@ -20,7 +20,7 @@
   "External resources ⟵ Official resources": "Внешние ресурсы",
   "Internal access": "Доступ внутри компании",
   "Company resources": "Корпоративные ресурсы",
-  "For each system, this page explains where to find its address, how to get access, what to do if access is unavailable, and how to check readiness. The tools and access needed at each step appear in the table below. The “What are SDD and OpenSpec?” guide can be read in a browser without Jira, Git, or the OpenSpec CLI.": "Для каждой системы указано, где взять адрес, как получить доступ, обходной путь и простая проверка готовности. Комплект инструментов и доступов для каждого шага — в таблице ниже; гайд «Что такое SDD и OpenSpec» читается в браузере, без Jira, Git и OpenSpec CLI.",
+  "For each system, this page explains where to find its address, how to get access, what to do if access is unavailable, and how to check readiness. The tools and access needed at each step appear in the table below. The “What are SDD and OpenSpec?” guide can be read in a browser without Jira, Git, or the OpenSpec CLI.": "Для каждой системы указано, где взять адрес, как получить доступ, обходной путь и простая проверка готовности. Комплект инструментов и доступов для каждого шага — в таблице ниже; урок «Что такое SDD и OpenSpec» читается в браузере, без Jira, Git и OpenSpec CLI.",
   "Requirements by course step": "Что нужно по шагам",
   "Step": "Шаг",
   "Requirements": "Что нужно",

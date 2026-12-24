@@ -21,7 +21,7 @@
   "invalid input": "קלט שגוי",
   "no deviations": "אין חריגות",
   "you need": "נדרשים",
-  "cancels it with a new commit, then": "מבטל אותו בקומיט חדש, ואז",
+  "cancels it with a new commit. Then": "מבטל אותו בקומיט חדש. אז",
   "relative to": "ביחס לקובץ",
   "before the next step. Write the commands, output, and result into": "לפני השלב הבא. את הפקודות, הפלט והתוצאה רשמו בקובץ",
   "full SHA": "גיבוב SHA מלא",
