@@ -67,19 +67,31 @@ const landings = [
   ['he', '/he/index.html'],
 ] as const;
 
+/** Pixels and text size: a computer, the narrowest row of seven stages and a phone. */
+const screens = [
+  [1440, 100],
+  [1024, 100],
+  [1024, 160],
+  [360, 100],
+  [360, 160],
+] as const;
+
 const targets = landings.flatMap(([locale, path]) =>
-  [1440, 360].map((width) => ({ locale, path, width })),
+  screens.map(([width, text]) => ({ locale, path, width, text })),
 );
 
 const checkLanding = async (
   page: Page,
-  target: { locale: string; path: string; width: number },
+  target: { locale: string; path: string; width: number; text: number },
 ) => {
-  const { locale, path, width } = target;
+  const { locale, path, width, text } = target;
   await page.setViewport({ width, height: 900 });
   await page.goto(baseOrigin + path, { waitUntil: 'networkidle0' });
+  await page.evaluate((percent) => {
+    document.documentElement.style.fontSize = `${percent}%`;
+  }, text);
   const measured = await measureStages(page);
-  const context = `${locale} at ${width} px`;
+  const context = `${locale} at ${width} px, text ${text}%`;
   assert.equal(measured.stageCount, 7, `${context}: the map has exactly seven stages`);
   assert.equal(measured.titleCount, 7, `${context}: the seven names are links`);
   assert.equal(measured.futureLinks, 0, `${context}: the future stage has no link`);

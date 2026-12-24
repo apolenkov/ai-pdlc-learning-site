@@ -159,6 +159,19 @@ const contentHtml = (path: string): string => {
   return entry.content;
 };
 
+const STAGE_NAME = /<h3><a class="stage__title" href="([^"]+)">([\s\S]*?)<\/a><\/h3>/gu;
+
+/** The name of a stage opens its lessons, like the link below it, so it is no second entry. */
+const withoutStageNames = (main: string, at: string): string => {
+  const names = [...main.matchAll(STAGE_NAME)].map(([, href]) => href);
+  const lessons = [...main.matchAll(/<p class="stage__links"><a href="([^"]+)"/gu)].map(
+    ([, href]) => href,
+  );
+  assert.equal(names.length, 7, `${at}: seven names are links`);
+  assert.deepEqual(names, lessons, `${at}: a name opens the lessons of its stage`);
+  return main.replace(STAGE_NAME, '<h3>$2</h3>');
+};
+
 const normalized = (value: string): string => value.replace(/\s+/gu, ' ').trim();
 
 await test('every content page on three languages has a map return and a next step', () => {
@@ -174,7 +187,8 @@ await test('every content page on three languages has a map return and a next st
 await test('the first page has one entry to each target', () => {
   for (const locale of LOCALES) {
     const html = contentHtml(`${locale}/index.html`);
-    const main = /<main\b[^>]*>([\s\S]*?)<\/main>/u.exec(html)?.[1] ?? '';
+    const wholeMain = /<main\b[^>]*>([\s\S]*?)<\/main>/u.exec(html)?.[1] ?? '';
+    const main = withoutStageNames(wholeMain, locale);
     // The line before the stages leads to the page of the preparation, like the button of the first screen.
     const prep = /<p class="stages__prep">[\s\S]*?<\/p>/u.exec(main)?.[0] ?? '';
     assert.deepEqual(
