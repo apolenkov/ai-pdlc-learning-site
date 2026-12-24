@@ -86,6 +86,11 @@ The course SHALL name the model PDLC and its seven stages Намерение и 
 - **WHEN** the learner reads the course introduction
 - **THEN** its lifecycle names match the registry and are distinct from the numbered practice steps
 
+#### Scenario: Open a stage from the map
+
+- **WHEN** the learner presses the number or the name of a stage on the map of the first page
+- **THEN** the lessons of this stage open, the same page as its Learning link, while the future stage stays plain text
+
 ### Requirement: Facts of a step row
 
 У урока в списке SHALL быть номер, название со ссылкой, что получит ученик, «Нужно» и состояние: «Пройден» или «Вы остановились здесь». Длительность ролика SHALL стоять в самом уроке, а не в списке.
