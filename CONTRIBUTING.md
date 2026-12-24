@@ -45,11 +45,12 @@ Every GitHub Actions workflow runs only by manual dispatch (`workflow_dispatch`)
 pull request, push or schedule. The source checks are repeated by the manual [checks](.github/workflows/checks.yml)
 workflow, where commitlint receives the explicit `from`–`to` range from two required inputs; the heavy
 `mutation` job also runs only there. The folders under `stages/` were repositories of their own: each keeps its
-own checks, run by the manual [stages workflow](.github/workflows/stages.yml).
+own checks, run by the manual [stages workflow](.github/workflows/stages.yml). It and `codeql.yml` are disabled
+on GitHub: enable one first, for example `gh workflow enable stages.yml`.
 Only the local hooks run the `corp-guard` check and read the internal-name fingerprints.
 The [pages](.github/workflows/pages.yml) workflow is manual dispatch too: run it from the Actions tab
 (workflow `pages`, Run workflow) on `main` to build and publish the site, or on another branch to build and
-check without publishing. Its job `build` reports the required status `build`.
+check without publishing. The merge does not require the status of its job `build`.
 
 ## What is accepted
 

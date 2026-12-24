@@ -76,8 +76,8 @@ only by the local hooks.
 
 The [pages](.github/workflows/pages.yml) workflow is manual dispatch only. Run it from the repository
 Actions tab (workflow `pages`, Run workflow): on `main` it builds the site with films and publishes it;
-on another branch it builds and checks without publishing. Its job `build` reports the required
-`build` status. The workflow downloads the films, builds the site and compares the published files
+on another branch it builds and checks without publishing. The merge does not require its `build`
+status. The workflow downloads the films, builds the site and compares the published files
 with their manifests and captions.
 
 ## How this project was made
@@ -95,13 +95,13 @@ More: [how it was made](docs/how-it-was-made.md).
 
 ## What else is here
 
-- `openspec/`: requirements for this repository, as accepted specs and change proposals. The course teaches this method, and the repository follows it. The change folders are working records, kept as they were written: they name internal task numbers, the models that did the work and the maintainer's local paths. One accepted spec also cites the task it came from.
+- `openspec/`: requirements for this repository, as accepted specs and change proposals. The course teaches this method, and the repository follows it. The change folders are working records, kept in `openspec/changes/archive/` when the work is done.
 - `docs/decisions/`: architecture decision records, with an English index.
 - Some files keep the name of the private team repository where the course lived before it was published; the reading-progress keys in localStorage use that prefix so learners keep their progress. The build has a second navigation mode for a course nested in another site's catalog (`COURSE_NAV=nested`).
 - `AGENTS.md` and `skills/`: instructions and skills for the AI coding agents that the course shows at work.
 - `standards/sdlc-analysis-standard/`: the analyst workspace standard and its checks.
-- `stages/`: the starting kits of the practice steps, six folders that were repositories of their own. Their commits are kept unchanged, and each folder keeps its own checks ([stages workflow](.github/workflows/stages.yml)). To work in one kit as a repository, export it with `git subtree split`, as [stages/README.md](stages/README.md) describes; do not fork this whole repository for it.
-- `video/`: sources of the course films, frozen with the published films; [video/README.md](video/README.md) lists every film folder, whether it is published and where its media live. Their briefs and notes are the agents' working files and may name task numbers and local paths. The mp4 files and voice-over are in the [media-v1 release](https://github.com/apolenkov/ai-pdlc-learning-site/releases/tag/media-v1).
+- `stages/`: the starting kits of the practice steps, six folders that were repositories of their own. Their commits are kept unchanged, and each folder keeps its own checks ([stages workflow](.github/workflows/stages.yml), disabled on GitHub: enable it first with `gh workflow enable stages.yml`). To work in one kit as a repository, export it with `git subtree split`, as [stages/README.md](stages/README.md) describes; do not fork this whole repository for it.
+- `video/`: sources of the course films, frozen with the published films; [video/README.md](video/README.md) lists every film folder, whether it is published and where its media live. Their briefs and notes are the agents' working files. The mp4 files and voice-over are in the [media-v1 release](https://github.com/apolenkov/ai-pdlc-learning-site/releases/tag/media-v1).
 
 MIT [license](LICENSE). Third-party code keeps its own license: GSAP is named with its license text in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); the fonts and icons in `video/` have their license files beside them; see [docs/BOUNDARIES.md](docs/BOUNDARIES.md).
 How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -194,7 +194,7 @@ GitHub Actions запускаются только вручную (`workflow_dis
 имён закрытые: их проверяют только локальные хуки.
 
 [Workflow Pages](.github/workflows/pages.yml) запускается вручную: скачивает ролики, собирает сайт и
-сверяет готовые файлы с манифестами и субтитрами. Job `build` даёт обязательный статус `build`.
+сверяет готовые файлы с манифестами и субтитрами. Статус её job `build` для слияния не обязателен.
 Запуск: вкладка Actions → workflow `pages` → Run workflow. На `main` он публикует сайт на
 [GitHub Pages](https://apolenkov.github.io/ai-pdlc-learning-site/), на другой ветке только собирает и
 проверяет. В настройках репозитория для Pages выберите источник GitHub Actions.
