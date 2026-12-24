@@ -171,8 +171,7 @@ ${printScript}
 
 /**
  * The tracked Markdown is split into `metarepository.md` and the ordered parts in
- * `metarepository/`; concatenated they are the single source of the guide text. The parts live
- * one folder below the page, so their links to its neighbours lose the leading `../`.
+ * `metarepository/`; concatenated they are the single source of the guide text.
  */
 export const readMetarepositoryMarkdown = async (guideDirectory: string): Promise<string> => {
   const main = await readFile(resolve(guideDirectory, 'metarepository.md'), 'utf8');
@@ -181,7 +180,7 @@ export const readMetarepositoryMarkdown = async (guideDirectory: string): Promis
   const contents = await Promise.all(
     parts.map((name) => readFile(resolve(partsDirectory, name), 'utf8')),
   );
-  return main + contents.join('').replace(/\]\(\.\.\/(?=[^/)]+\))/gu, '](');
+  return main + contents.join('');
 };
 
 /** Render the guide page from the tracked Markdown source; the page is build output, never a source file. */

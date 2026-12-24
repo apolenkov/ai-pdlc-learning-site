@@ -196,12 +196,6 @@ await test('guide titles and redirects match their stable routes', async () => {
   );
 
   assert.ok(markdown.includes(`[${courseNames.guides['3-star'].title}](s4-product.html)`));
-  assert.ok(
-    markdown.includes('](p1-zachem.html)') &&
-      !markdown.includes('](../') &&
-      meta.includes('<a href="p1-zachem.html">'),
-    'a link of a guide part leads to the neighbour of the page in the Markdown and in the HTML',
-  );
 });
 
 await test('the build plan selects the landing, its assets and the retired-page stubs for each row', async () => {

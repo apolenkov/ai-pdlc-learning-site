@@ -17,7 +17,7 @@ import {
 } from '../guide-video.ts';
 import * as videoTest from '../guide-video-test-support.ts';
 
-/** The SDD and OpenSpec film: tracked manifest, captions, chapters and poster under video/block-sdd/, videoTest.mp4 under the shared video dir. */
+/** The SDD and OpenSpec film: tracked manifest, captions, chapters and poster under video/block-sdd/, mp4 under the shared video dir. */
 const sddFixture = async (withVideo: boolean, withPoster = true) => {
   const root = await mkdtemp(join(tmpdir(), 'guide-video-sdd-'));
   await videoTest.copyGuideAssets(root);
@@ -109,7 +109,7 @@ await test('SDD film manifest matches its release assets, subtitles, chapters an
 });
 
 /**
- * The C1 film: tracked manifest, captions, chapters and poster under video/block-r1/, videoTest.mp4 under
+ * The C1 film: tracked manifest, captions, chapters and poster under video/block-r1/, mp4 under
  * the shared video dir.
  */
 const r1Fixture = async (withVideo: boolean, withPoster = true) => {
@@ -180,7 +180,7 @@ await test('С1 film manifest matches its release assets, subtitles, chapters an
 });
 
 /**
- * The C2 film: tracked manifest, captions, chapters and poster under video/block-r2/, videoTest.mp4 under
+ * The C2 film: tracked manifest, captions, chapters and poster under video/block-r2/, mp4 under
  * the shared video dir.
  */
 const r2Fixture = async (withVideo: boolean) => {
