@@ -16,7 +16,6 @@ const folderStructure = createFolderStructure({
     { name: "{kebab-case}.config.ts" },
     { name: ".dependency-cruiser.ts" },
     { name: "check", children: [{ name: KEBAB_TS }] },
-    { name: "check.test", children: [{ name: KEBAB_TS }] },
     { name: "standards", children: [{ name: KEBAB_TS }] },
   ],
   longPathsInfo: false,
