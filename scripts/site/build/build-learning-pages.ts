@@ -11,6 +11,7 @@ import { isolateFigurePaths } from '../../i18n/hebrew/text/figure-paths.ts';
 import { assertTranslated } from '../../i18n/source-text/untranslated-text.ts';
 import { courseNavigationRow } from '../navigation/site-navigation-contract.ts';
 import { addNextStepNavigation } from '../pages/course/page-next-step.ts';
+import { labelTableCells } from '../pages/course/table-cards.ts';
 import { notFoundEntries } from '../pages/not-found-page.ts';
 import { indexSite } from '../search/site-search.ts';
 import { placeHtml, planCoursePages, type SiteEntry } from './pages/course-pages.ts';
@@ -126,8 +127,13 @@ const planTranslatedSite = async (): Promise<SiteEntry[]> => {
   return [...site, ...(await notFoundEntries(ROOT))];
 };
 
-const withFigures = (path: string, html: string): string =>
-  addFigureFlows(path.startsWith('he/') ? isolateFigurePaths(html) : html);
+/** The sample wiki export keeps the look of the page it imitates, and the deck has its own phone view. */
+const OWN_TABLES = /confluence-page\.html$|analytics-process-sdd\.html$/u;
+
+const withFigures = (path: string, html: string): string => {
+  const page = addFigureFlows(path.startsWith('he/') ? isolateFigurePaths(html) : html);
+  return OWN_TABLES.test(path) ? page : labelTableCells(page);
+};
 
 /**
  * Reads the course sources and returns every file of the site; nothing is written, so a missing source fails

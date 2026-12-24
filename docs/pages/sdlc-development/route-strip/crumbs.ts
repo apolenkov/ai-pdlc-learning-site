@@ -15,7 +15,12 @@ const CRUMBS = 'site-crumbs';
 export interface Crumb {
   label: string;
   href?: string;
+  /** What the link opens, said after the label: a phrase of its own for the translation. */
+  note?: string;
 }
+/** The first link of every path: the strip of the seven stages on the home page. */
+const HOME_LABEL = 'All stages';
+const STAGE_NOTE = 'all steps';
 /** Part of a stage a page belongs to; the maturity page of a stage is one page. */
 type StagePart = 'learning' | 'levels';
 interface CrumbInput {
@@ -30,12 +35,12 @@ interface CrumbInput {
 }
 
 export const crumbItems = (input: CrumbInput): Crumb[] => {
-  const items: Crumb[] = [input.home];
+  const home = { ...input.home, label: HOME_LABEL };
+  const items: Crumb[] = [home];
   if (input.stage) {
     // The switch above the heading is the one way between the two parts of a stage.
-    if (input.part === 'levels')
-      return [input.home, { label: `Maturity level: ${input.stage.label}` }];
-    items.push(input.stage);
+    if (input.part === 'levels') return [home, { label: `Maturity level: ${input.stage.label}` }];
+    items.push(input.step ? { ...input.stage, note: STAGE_NOTE } : input.stage);
     if (input.step?.number)
       items.push({ label: `Step ${input.step.number} · ${input.step.title}` });
     else if (input.step) items.push({ label: input.step.title });
@@ -46,15 +51,16 @@ export const crumbItems = (input: CrumbInput): Crumb[] => {
   return items;
 };
 
+const linkText = ({ label, note }: Crumb): string =>
+  note === undefined ? esc(label) : `<span>${esc(label)}</span> · <span>${esc(note)}</span>`;
+
 export const renderCrumbs = (items: Crumb[]): string => {
   const last = items.length - 1;
   return `<nav class="${CRUMBS}" aria-label="Breadcrumbs"><ol>${items
     .map((item, index) =>
       index === last
         ? `<li aria-current="page">${esc(item.label)}</li>`
-        : index === 0
-          ? `<li>${esc(item.label)}</li>`
-          : `<li><a href="${esc(item.href ?? '')}">${esc(item.label)}</a></li>`,
+        : `<li><a href="${esc(item.href ?? '')}">${linkText(item)}</a></li>`,
     )
     .join('')}</ol></nav>`;
 };
@@ -108,7 +114,7 @@ const pageCrumbInput = (doc: Document, nav: HTMLElement, home: HTMLAnchorElement
   const [number, part, mark] = nav.dataset.place?.split(' ') ?? [];
   const section = nav.querySelector('a[data-nav-item][aria-current="location"]');
   return {
-    home: { ...linkCrumb(home), label: home.textContent?.trim() || 'PDLC Map' },
+    home: linkCrumb(home),
     stage: menuStage(nav, number),
     part: part === 'levels' ? 'levels' : 'learning',
     step: mark === 'location' ? stepOf(doc.body.dataset.stage) : undefined,

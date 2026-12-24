@@ -306,8 +306,10 @@ await test('reference pages use sheet surfaces without frames and read in one co
     assert.equal(rolesLook.background, 'rgba(0, 0, 0, 0)', `roles ${width}: card surface`);
     assert.equal(rolesLook.shadow, 'none', `roles ${width}: card shadow`);
     assert.equal(rolesLook.columns, width >= 1280 ? 2 : 1, `roles ${width}: role columns`);
-    assert.equal(rolesLook.hint, width > 1024 ? 'none' : 'block', `roles ${width}: table hint`);
-    assert.equal(rolesLook.scrolls, width <= 1024, `roles ${width}: table scroll`);
+    // Below 760 px a row is a card: nothing scrolls sideways there.
+    const scrolls = width <= 1024 && width >= 760;
+    assert.equal(rolesLook.hint, scrolls ? 'block' : 'none', `roles ${width}: table hint`);
+    assert.equal(rolesLook.scrolls, scrolls, `roles ${width}: table scroll`);
 
     await page.goto(`${origin}/ru/glossary.html`, { waitUntil: 'load' });
     const glossaryLook = await page.evaluate(() => {

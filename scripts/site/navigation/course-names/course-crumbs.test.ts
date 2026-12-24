@@ -66,8 +66,7 @@ await test('published course maps show the path from the PDLC landing to the cur
       expected,
       page,
     );
-    assert.match(rendered, /<li>Карта<\/li>/u);
-    assert.doesNotMatch(rendered, /<a\b[^>]*href="\.\.\/#sdlc"/u);
+    assert.match(rendered, /<ol><li><a href="\.\.\/#sdlc">Все этапы<\/a><\/li>/u);
     // The stage names the page in the path, not the title of the page.
     doc.title = 'Проверка названия · AI PDLC Learning';
     Reflect.apply(mountCrumbs, undefined, [doc]);

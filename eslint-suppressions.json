@@ -416,12 +416,9 @@
   },
   "docs/pages/sdlc-development/route-strip/crumbs.ts": {
     "@typescript-eslint/no-unnecessary-condition": {
-      "count": 3
+      "count": 2
     },
     "@typescript-eslint/prefer-nullish-coalescing": {
-      "count": 1
-    },
-    "no-nested-ternary": {
       "count": 1
     },
     "sonarjs/cognitive-complexity": {
@@ -2609,17 +2606,6 @@
     },
     "sonarjs/cognitive-complexity": {
       "count": 2
-    }
-  },
-  "scripts/site/pages/course/next-step-pages.test.ts": {
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 3
-    },
-    "max-depth": {
-      "count": 4
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
     }
   },
   "scripts/site/pages/examples/analytics-deck-language-switch.test.ts": {

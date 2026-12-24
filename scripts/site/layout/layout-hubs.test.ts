@@ -31,12 +31,14 @@ const rule = (css: string, selector: string): string => {
   return match[1]!;
 };
 
-await test('the root crumb is plain text because the menu carries the only map link', () => {
+await test('the root crumb leads to the seven stages on the home page', () => {
   const stage = { label: 'Анализ требований', href: 'index.html' };
   const items = crumbItems({ home: { label: 'Карта PDLC', href: '../#sdlc' }, stage });
   const plain = renderCrumbs(items);
-  assert.match(plain, /^<nav class="site-crumbs"[^>]*><ol><li>Карта PDLC<\/li>/u);
-  assert.doesNotMatch(plain, /<a\b/u, 'the menu already carries the map return');
+  assert.match(
+    plain,
+    /^<nav class="site-crumbs"[^>]*><ol><li><a href="\.\.\/#sdlc">Все этапы<\/a><\/li>/u,
+  );
 });
 
 await test('a page of a stage names its own stage in the crumb line (#13)', () => {
@@ -44,12 +46,12 @@ await test('a page of a stage names its own stage in the crumb line (#13)', () =
   const stage = { label: 'Намерение и план', href: 'intent.html' };
   assert.deepEqual(
     crumbItems({ home, stage, part: 'learning' }).map((item) => item.label),
-    ['Карта PDLC', 'Намерение и план'],
+    ['Все этапы', 'Намерение и план'],
   );
   assert.deepEqual(
     crumbItems({ home, stage, part: 'levels' }).map((item) => [item.label, item.href]),
     [
-      [home.label, home.href],
+      ['Все этапы', home.href],
       ['Уровень зрелости: Намерение и план', undefined],
     ],
     'the switch above the heading is the only link to the learning page',
@@ -60,7 +62,7 @@ await test('a page of a stage names its own stage in the crumb line (#13)', () =
   assert.deepEqual(
     crumbItems({ home, stage, step }).map((item) => [item.label, item.href]),
     [
-      [home.label, home.href],
+      ['Все этапы', home.href],
       ['Намерение и план', 'intent.html'],
       ['Шаг\u00a01\u00a0· Проблема и эффект', undefined],
     ],

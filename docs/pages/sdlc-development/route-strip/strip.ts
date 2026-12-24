@@ -27,6 +27,26 @@ const stripLabel = (step: RouteStep): string => {
   return stage === step.title ? stage : `${stage}\u00a0· ${step.title}`;
 };
 
+/** The page of the stage of a lesson, from the folder of the lessons; a stage of one lesson has no other page. */
+const STAGE_PAGES: Readonly<Record<string, string>> = {
+  preparation: 'preparation.html',
+  intent: 'intent.html',
+  analysis: 'index.html',
+};
+
+/** The name of the stage as a link to its page, where the stage has one. */
+const stageName = (step: RouteStep, cls: string): string => {
+  const href = STAGE_PAGES[partOf(step)];
+  return href === undefined ? '' : `<a class="${cls}" href="${href}">${attr(stageWord(step))}</a>`;
+};
+
+/** Above the title on a phone: the stage of the lesson; a stage and a lesson of one name are said once. */
+const phoneStage = (step: RouteStep): string =>
+  stageName(step, 'course-route__stage') ||
+  (stageWord(step) === step.title
+    ? ''
+    : `<span class="course-route__stage">${attr(stageWord(step))}</span>`);
+
 /** The name of a sign: the stage, then the step; preparation lessons are counted. */
 const signTitle = (step: RouteStep, at: number): string => {
   if (step.group === 'prep') return `${stageWord(step)} ${at + 1} · ${step.title}`;
@@ -97,7 +117,10 @@ const renderPart = (steps: RouteStep[], state: State, current: RouteStep): strin
   const items = steps
     .map((step) => renderStep(steps, state, step, state.done.has(step.id)))
     .join('');
-  return `<li class="course-route__group course-route__group--${current.group} is-now"><span class="course-route__word">${stageWord(current)}</span><ol class="course-route__steps">${items}</ol></li>`;
+  const word =
+    stageName(current, 'course-route__word') ||
+    `<span class="course-route__word">${stageWord(current)}</span>`;
+  return `<li class="course-route__group course-route__group--${current.group} is-now">${word}<ol class="course-route__steps">${items}</ol></li>`;
 };
 
 const renderContents =
@@ -111,7 +134,7 @@ export const renderStrip = (steps: RouteStep[], state: State, currentId: string 
   const { passed, total } = countUnits(own, state.done);
   const completedText = `${passed} of ${total} completed`;
   const status = `<p class="course-route__status"><strong title="${attr(label)}">${attr(label)}</strong><span class="course-route__completed">${completedText}</span></p>`;
-  const title = `<p class="course-route__title" title="${attr(label)}"><span class="course-route__sign" aria-hidden="true">${renderSymbol(current, state.done.has(current.id))}</span><span class="course-route__title-text" tabindex="0">${attr(label)}</span></p>`;
+  const title = `<p class="course-route__title" title="${attr(label)}"><span class="course-route__sign" aria-hidden="true">${renderSymbol(current, state.done.has(current.id))}</span><span class="course-route__name">${phoneStage(current)}<span class="course-route__title-text">${attr(current.title)}</span></span></p>`;
   // The title is first, as on a phone screen: Tab follows what the reader sees.
   return `<nav class="course-route" aria-label="Course route">${title}${renderEdge(steps, current, -1)}<ol class="course-route__groups">${renderPart(own, state, current)}</ol>${status}${renderEdge(steps, current, 1)}${renderContents}</nav>`;
 };
@@ -133,6 +156,18 @@ const syncContents = (strip: HTMLElement, doc: Document): void => {
 export const renderLessonStrip = (stageId: string, course: string | undefined): string => {
   const steps = course === 'intent' ? STEPS_INTENT : STEPS;
   return renderStrip(steps, routeState(steps, stageId, new Set()), stageId);
+};
+
+/** Enlarged text makes the strip taller than the header it is counted in: an anchor stops below the strip. */
+const keepAnchorsClear = (strip: HTMLElement): void => {
+  const Observer = strip.ownerDocument.defaultView?.ResizeObserver;
+  if (!Observer) return;
+  new Observer(() => {
+    strip.ownerDocument.documentElement.style.setProperty(
+      '--course-route-height',
+      `${strip.offsetHeight}px`,
+    );
+  }).observe(strip);
 };
 
 /** The current step comes from body[data-stage]; the course map has no strip. */
@@ -159,6 +194,7 @@ export const mountStrip = (doc: Document): HTMLElement | null => {
     syncContents(strip, doc);
   };
   syncContents(strip, doc);
+  keepAnchorsClear(strip);
   let passed = passedNow();
   // The build knows no marks, so only a reader with a finished self-check needs another drawing.
   if (prerendered && passed.size > 0) redraw();

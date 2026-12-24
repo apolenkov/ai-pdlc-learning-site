@@ -345,7 +345,8 @@ await test('tables scroll inside their frame and show the hint by container widt
     for (const selectors of TABLE_PAGES) {
       await open(selectors.path, width);
       const table = await readTable(page, selectors);
-      const narrow = table.wrapWidth < 760;
+      // On a phone a row is a card: only a narrow frame on a wider screen scrolls.
+      const narrow = table.wrapWidth < 760 && width >= 760;
       assert.ok(table.overflow <= 1, `${selectors.path} at ${width}: horizontal page scroll`);
       assert.equal(table.role, selectors.role, `${selectors.path}: scroll region role`);
       assert.equal(table.tabindex, '0', `${selectors.path}: scroll region tab stop`);
@@ -369,9 +370,11 @@ await test('the next step is one secondary button or link and help pages have no
     for (const path of FOOTER_PAGES) {
       await open(`${locale}/${path}`, 1024);
       const footer = await readFooter(page);
-      assert.equal(footer.links, 2, `${locale}/${path}: two footer links`);
+      // An example has one way back, to its lesson; a reference page keeps the way to the course too.
+      const back = Number(!path.startsWith('guides/examples/'));
+      assert.equal(footer.links, 1 + back, `${locale}/${path}: footer links`);
       assert.equal(footer.secondary, 1, `${locale}/${path}: one secondary next step`);
-      assert.equal(footer.linkKind, 1, `${locale}/${path}: back link stays a link`);
+      assert.equal(footer.linkKind, back, `${locale}/${path}: back link stays a link`);
       assert.equal(footer.primary, 0, `${locale}/${path}: no filled button on help`);
     }
   await open('en/implementation-maturity-map.html', 1024);

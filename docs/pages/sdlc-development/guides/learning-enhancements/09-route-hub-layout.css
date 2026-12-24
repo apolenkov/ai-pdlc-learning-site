@@ -149,4 +149,90 @@
       letter-spacing: -0.025em;
     }
   }
+
+  /* The list of stages beside the page, on the grid of a lesson: the margin of DESIGN.md. */
+  .stage-aside {
+    display: none;
+  }
+
+  .stage-body {
+    min-width: 0;
+  }
+
+  .stage-aside h2 {
+    margin: 0 0 var(--course-space-2);
+    font-size: var(--course-text-small);
+    font-weight: 600;
+    line-height: 1.4286;
+    letter-spacing: 0;
+  }
+
+  .route-page .stage-aside ol {
+    margin: 0;
+    padding: 0;
+    border-inline-start: 1px solid var(--course-line);
+    list-style: none;
+  }
+
+  .stage-aside a {
+    position: relative;
+    display: block;
+    padding-block: 6px;
+    padding-inline: var(--course-space-4) var(--course-space-2);
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+    text-decoration: none;
+  }
+
+  .stage-aside a:hover {
+    color: var(--course-green-deep);
+  }
+
+  .stage-aside a[aria-current] {
+    color: var(--course-ink-strong);
+    font-weight: 600;
+  }
+
+  .stage-aside a[aria-current]::before {
+    content: '';
+    position: absolute;
+    inset-block: var(--course-space-1);
+    inset-inline-start: -2px;
+    width: 3px;
+    background: var(--course-green);
+  }
+
+  @media (width >= 1024px) {
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 184px minmax(0, 1fr);
+      column-gap: calc(var(--course-space-4) * 2);
+      align-items: start;
+    }
+
+    .stage-aside {
+      display: block;
+      position: sticky;
+      top: calc(var(--course-header-height) + var(--course-space-6));
+      margin-block-start: var(--course-space-6);
+    }
+  }
+
+  @media (width >= 1280px) {
+    .stage-grid {
+      grid-template-columns: 232px minmax(0, 1fr);
+      column-gap: var(--course-space-12);
+    }
+  }
+
+  @media print {
+    .stage-aside {
+      display: none;
+    }
+
+    .stage-grid {
+      display: block;
+    }
+  }
 }

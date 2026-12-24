@@ -89,7 +89,7 @@ const resolveLink = (entryPath: string, href: string): { path: string; fragment:
 
 const isReturnToMap = (entryPath: string, href: string): boolean => {
   const { path, fragment } = resolveLink(entryPath, href);
-  const locale = entryPath.split('/')[0];
+  const [locale = ''] = entryPath.split('/');
   if (path === `${locale}/guides/index.html` || path === `${locale}/guides/intent.html`)
     return true;
   return path === `${locale}/index.html` && fragment === '#sdlc';
@@ -214,6 +214,67 @@ await test('the first page has one entry to each target', () => {
   }
 });
 
+type Step = (typeof routeSteps)[number] | undefined;
+
+/** An example has one way back, to its lesson; a reference page keeps the way to the course too. */
+const isExampleOfStep = (page: string, step: Step): boolean =>
+  /^(?:guides\/)?examples\//u.test(page) && step !== undefined;
+
+const assertWayBack = (path: string, links: readonly Anchor[], toLesson: boolean): void => {
+  assert.equal(links.length, toLesson ? 1 : 2, `${path}: links`);
+  if (toLesson) return;
+  assert.ok(
+    links.some((link) => link.id === '' && link.href && isReturnToMap(path, link.href)),
+    `${path}: back link returns to the learning path`,
+  );
+};
+
+/** The arrow points the way the link goes, mirrored in Hebrew. */
+const assertArrows = (path: string, links: readonly Anchor[], toLesson: boolean): void => {
+  const [locale = ''] = path.split('/');
+  const [ahead, back] = locale === 'he' ? ['←', '→'] : ['→', '←'];
+  const next = links.find((link) => link.id === 'next-stage')?.text ?? '';
+  const other = links.find((link) => link.id === '')?.text ?? back;
+  assert.equal(toLesson ? next.startsWith(back) : next.endsWith(ahead), true, `${path}: ${next}`);
+  assert.ok(locale !== 'he' || other.startsWith(back), `${path}: Hebrew back arrow follows RTL`);
+};
+
+const assertTarget = (path: string, href: string, step: Step): void => {
+  const [locale = ''] = path.split('/');
+  const target = resolveLink(path, href);
+  if (step) {
+    assert.equal(target.path, `${locale}/guides/${step.href}`, `${path}: the referring step`);
+    return;
+  }
+  assert.equal(target.path, `${locale}/index.html`, `${path}: map fallback target`);
+  assert.equal(target.fragment, '#sdlc', `${path}: map fallback anchor`);
+};
+
+/** The language of the words and of the page itself. */
+const assertLanguage = (path: string, html: string, text: string): void => {
+  const [locale = ''] = path.split('/');
+  if (locale === 'ru') return;
+  assert.doesNotMatch(text, /[а-яё]/iu, `${path}: translated`);
+  if (locale === 'he') assert.match(html, /<html\b[^>]*\blang="he"[^>]*\bdir="rtl"/u);
+};
+
+const assertExampleOrReference = (locale: Locale, page: string, step: Step): void => {
+  const path = `${locale}/${page}`;
+  const html = contentHtml(path);
+  const nav = /<nav class="footer-nav"[^>]*>([\s\S]*?)<\/nav>/u.exec(html)?.[1];
+  assert.ok(nav, `${path}: footer nav is present`);
+  const links = anchorsIn(nav);
+  const toLesson = isExampleOfStep(page, step);
+  assertWayBack(path, links, toLesson);
+  const nextLink = links.find((link) => link.id === 'next-stage');
+  assert.ok(nextLink?.href, `${path}: next link exists`);
+  assertTarget(path, nextLink.href, step);
+  assert.equal(normalized(nextLink.text), normalized(labelOf(locale, page)), `${path}: label`);
+  assertArrows(path, links, toLesson);
+  assertLanguage(path, html, nextLink.text);
+  assert.match(html, /<link rel="stylesheet" href="[^"]*next-step\.css">/u);
+};
+
 await test('example and reference next links follow the first route step that links to the page', () => {
   const plan = planNextSteps();
   assert.equal(plan.size, 19);
@@ -230,47 +291,7 @@ await test('example and reference next links follow the first route step that li
   ]);
   for (const next of plan.values()) {
     const step = routeSteps.find((item) => item.id === next.referrer);
-    for (const locale of LOCALES) {
-      const path = `${locale}/${next.page}`;
-      const html = contentHtml(path);
-      const nav = /<nav class="footer-nav"[^>]*>([\s\S]*?)<\/nav>/u.exec(html)?.[1];
-      assert.ok(nav, `${path}: footer nav is present`);
-      const links = anchorsIn(nav);
-      assert.equal(links.length, 2, `${path}: back and next links`);
-      assert.ok(
-        links.some((link) => link.id === '' && link.href && isReturnToMap(path, link.href)),
-        `${path}: back link returns to the learning path`,
-      );
-      const nextLink = links.find((link) => link.id === 'next-stage');
-      assert.ok(nextLink?.href, `${path}: next link exists`);
-      const target = resolveLink(path, nextLink.href);
-      if (step) {
-        assert.equal(
-          target.path,
-          `${locale}/guides/${step.href}`,
-          `${path}: next target is the referring step`,
-        );
-      } else {
-        assert.equal(target.path, `${locale}/index.html`, `${path}: map fallback target`);
-        assert.equal(target.fragment, '#sdlc', `${path}: map fallback anchor`);
-      }
-      assert.equal(
-        normalized(nextLink.text),
-        normalized(labelOf(locale, next.page)),
-        `${path}: label`,
-      );
-      if (locale !== 'ru') assert.doesNotMatch(nextLink.text, /[а-яё]/iu, `${path}: translated`);
-      if (locale === 'en') assert.doesNotMatch(nextLink.text, /back/iu, `${path}: forward wording`);
-      if (locale === 'he') {
-        assert.ok(nextLink.text.endsWith('←'), `${path}: Hebrew next arrow follows RTL`);
-        const back = links.find((link) => link.id === '');
-        assert.ok(back?.text.startsWith('→'), `${path}: Hebrew back arrow follows RTL`);
-        assert.match(html, /<html\b[^>]*\blang="he"[^>]*\bdir="rtl"/u);
-      } else {
-        assert.ok(nextLink.text.endsWith('→'), `${path}: next arrow points forward`);
-      }
-      assert.match(html, /<link rel="stylesheet" href="[^"]*next-step\.css">/u);
-    }
+    for (const locale of LOCALES) assertExampleOrReference(locale, next.page, step);
   }
 });
 
