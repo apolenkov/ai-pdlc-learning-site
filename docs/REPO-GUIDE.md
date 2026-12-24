@@ -92,4 +92,4 @@ npm test
 npm run typecheck
 ```
 
-По ходу работы запускайте `npm test` и `npm run typecheck`, перед pull request — полный прогон `npm run check:full`. Хуки Git (`lefthook`) не обходите.
+По ходу работы запускайте `npm test` и `npm run typecheck`, перед pull request — полный прогон `npm run check:full`. Менялся файл из `mutate` любого `stryker*.json`, его тесты или сам `stryker*.json` — нужен и `npm run check:mutation` (правило — в [CONTRIBUTING.md](CONTRIBUTING.md)). Хуки Git (`lefthook`) не обходите.

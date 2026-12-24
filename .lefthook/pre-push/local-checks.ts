@@ -37,14 +37,21 @@ export const gateSteps = (remote: string, address: string): Step[] => [
 export const fullSteps = (output: string | undefined): Step[] => [
   npm('standards:verify'),
   npm('test:coverage'),
-  npm('mutation:credit'),
-  npm('mutation:guard'),
-  npm('mutation:course-map'),
   npm('build:site'),
   // The site just built (PAGES_OUTPUT_DIR or dist/site): no outside request, marker or internal name. The names
   // come from the private fingerprint file. This build has no films, so every tracked text file is checked for names too.
   { argv: script('gates/published/check-published-site.ts', output || 'dist/site', '.') },
   gitleaks('dir', '--no-banner', '--redact', output || 'dist'),
+];
+
+// The three Stryker runs each take minutes: npm run check:mutation runs them apart from the full check,
+// on a batch whose tests and site the maintainer wants without waiting for mutations.
+// A pull request whose change touches a file in the mutate list of any stryker*.json, its tests
+// or the stryker*.json itself requires npm run check:mutation before it is sent.
+export const mutationSteps: Step[] = [
+  npm('mutation:credit'),
+  npm('mutation:guard'),
+  npm('mutation:course-map'),
 ];
 
 const run = async (): Promise<number> => {

@@ -52,8 +52,11 @@ npm run check:full ──► pages.yml (manual, main only) ──► GitHub Page
 
 ## Quality gates
 
-Run the full check on your Mac with `npm run check:full` before sending a pull request. Nothing in
-GitHub Actions starts by itself: every workflow runs only by manual dispatch.
+Run the full check on your Mac with `npm run check:full` before sending a pull request. If a file
+listed in `mutate` of any `stryker*.json`, its tests or the `stryker*.json` itself changed,
+`npm run check:mutation` is required too ([CONTRIBUTING.md](CONTRIBUTING.md)). Nothing in GitHub
+Actions starts by itself: every workflow
+runs only by manual dispatch.
 
 | Check                                                                                                                            | Local hooks                | `npm run check:full`       | `pages.yml` (manual)                     |
 | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | -------------------------- | ---------------------------------------- |
@@ -63,7 +66,7 @@ GitHub Actions starts by itself: every workflow runs only by manual dispatch.
 | 1,100+ tests (build, calculator, hooks, text and layout of the pages in headless Chrome); coverage floor 85% lines, 88% branches | fast tests only            | yes (`test:coverage`)      | publication checks                       |
 | Secrets in history and tree (gitleaks), `npm audit` (high)                                                                       | yes                        | gitleaks on the built site | gitleaks on the built site               |
 | Commit messages (commitlint, Conventional Commits)                                                                               | yes (commit-msg, pre-push) | —                          | — (`checks` workflow, explicit range)    |
-| Mutation testing (Stryker): calculator, build output guard, course map                                                           | no                         | yes                        | no                                       |
+| Mutation testing (Stryker): calculator, build output guard, course map                                                           | no                         | no (`check:mutation`)      | no                                       |
 | Built site: no outside requests, no build marker or other owner route                                                            | source names only          | yes                        | yes (internal-name fingerprints skipped) |
 | Films on the built pages match their manifests and captions                                                                      | no                         | no                         | yes                                      |
 
@@ -186,8 +189,10 @@ npm run build:site
 ### Проверки и публикация
 
 Полный прогон проверок идёт локально на своём Mac командой `npm run check:full`: покрытие и пороги
-тестов, три мутационных прогона Stryker, сборка сайта, проверки опубликованных файлов и сканирование
-артефакта. Что нужно компьютеру — в [CONTRIBUTING.md](CONTRIBUTING.md).
+тестов, сборка сайта, проверки опубликованных файлов и сканирование артефакта. Три мутационных прогона
+Stryker идут отдельно командой `npm run check:mutation`; она обязательна, если менялся файл из `mutate`
+любого `stryker*.json`, его тесты или сам `stryker*.json` (правило — в [CONTRIBUTING.md](CONTRIBUTING.md)).
+Что нужно компьютеру — в [CONTRIBUTING.md](CONTRIBUTING.md).
 Хук pre-push запускает быстрые проверки исходников, commit-msg проверяет сообщение коммита.
 GitHub Actions запускаются только вручную (`workflow_dispatch`), на pull request ничего не стартует.
 Workflow `stages` и `codeql` на GitHub отключены: перед запуском включите нужный, например
@@ -223,7 +228,7 @@ npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning-site/
 
 1. Сделайте fork проекта на GitHub и ветку от `main`.
 2. Правьте исходники в `docs/pages/sdlc-development/`: они на английском. Русский и иврит правьте в `data/i18n/` и в файлах `*.ru.*` и `*.he.*`; `dist/` не коммитьте.
-3. Запустите `npm test` и `npm run typecheck`, соберите сайт и посмотрите изменённые страницы; перед сдачей выполните полный прогон `npm run check:full`.
+3. Запустите `npm test` и `npm run typecheck`, соберите сайт и посмотрите изменённые страницы; перед сдачей выполните полный прогон `npm run check:full`, а если менялся файл из `mutate` любого `stryker*.json`, его тесты или сам `stryker*.json` — и `npm run check:mutation` (правило в [CONTRIBUTING.md](CONTRIBUTING.md)).
 4. Сообщение коммита по Conventional Commits, например `docs(guides): уточнить шаг 3 в С1`.
 5. Откройте pull request в `main`. Подробнее — в [CONTRIBUTING.md](CONTRIBUTING.md), правила для ИИ-агентов — в [AGENTS.md](AGENTS.md).
 

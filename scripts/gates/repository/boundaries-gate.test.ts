@@ -8,7 +8,7 @@ import { promisify } from 'node:util';
 
 import { parse } from 'yaml';
 
-import { fullSteps, gateSteps } from '../../../.lefthook/pre-push/local-checks.ts';
+import { fullSteps, gateSteps, mutationSteps } from '../../../.lefthook/pre-push/local-checks.ts';
 import manifest from '../../../package.json' with { type: 'json' };
 import { asCommandResult } from '../../lib/command-test-support.ts';
 
@@ -199,16 +199,20 @@ await test('pre-push keeps every project check and the fast gates', async () => 
   for (const name of names) assert.ok(gate.includes(`npm run ${name}`), name);
   assert.ok(gate.includes('node scripts/gates/published/check-published-site.ts --sources-only .'));
   const full = fullSteps(undefined).map((step) => step.argv.join(' '));
-  for (const name of [
-    'build:site',
-    'test:coverage',
-    'mutation:credit',
-    'mutation:guard',
-    'mutation:course-map',
-  ]) {
+  for (const name of ['build:site', 'test:coverage']) {
     assert.ok(!gate.includes(`npm run ${name}`), name);
     assert.ok(full.includes(`npm run ${name}`), name);
   }
+  const mutation = mutationSteps.map((step) => step.argv.join(' '));
+  for (const name of ['mutation:credit', 'mutation:guard', 'mutation:course-map']) {
+    assert.ok(!gate.includes(`npm run ${name}`), name);
+    assert.ok(
+      !full.includes(`npm run ${name}`),
+      `${name}: mutations run apart from the full check`,
+    );
+    assert.ok(mutation.includes(`npm run ${name}`), name);
+  }
+  assert.equal(manifest.scripts['check:mutation'], 'node scripts/gates/check-mutation.ts');
 });
 
 await test('the coverage gate counts an unloaded production file as uncovered and fails below the floor', async () => {
@@ -229,24 +233,35 @@ await test('the coverage gate counts an unloaded production file as uncovered an
       }
     };
     const gate = () =>
-      run('node', [c8, '--config', coverageConfig, 'node', '--test', 'scripts/loaded.test.ts'], {
-        cwd: project,
-        // Clean env: the outer runner's NODE_TEST_CONTEXT/NODE_V8_COVERAGE must not leak into the inner run.
-        env: { PATH: process.env.PATH, HOME: project },
-        timeout: 60_000,
-      }).then(
-        () => 0,
-        (error: { code?: number }) => error.code ?? 1,
+      asCommandResult(
+        run('node', [c8, '--config', coverageConfig, 'node', '--test', 'scripts/loaded.test.ts'], {
+          cwd: project,
+          // Clean env: the outer runner's NODE_TEST_CONTEXT/NODE_V8_COVERAGE must not leak into the inner run.
+          env: { PATH: process.env.PATH, HOME: project },
+          timeout: 60_000,
+        }),
       );
     await write();
-    assert.equal(await gate(), 0, 'a fully covered project passes the floor');
+    const covered = await gate();
+    assert.equal(covered.status, 0, `a fully covered project passes the floor: ${covered.output}`);
     files['scripts/unloaded.ts'] =
       Array.from({ length: 40 }, (_, i) => `export const f${i} = () => ${i};`).join('\n') + '\n';
     await write();
+    const unloaded = await gate();
     assert.notEqual(
-      await gate(),
+      unloaded.status,
       0,
-      'an unloaded production file must pull coverage below the floor',
+      `an unloaded production file must pull coverage below the floor: ${unloaded.output}`,
+    );
+    assert.match(
+      unloaded.output,
+      /does not meet global threshold/u,
+      `the failure must be the coverage threshold, not a crash of the run: ${unloaded.output}`,
+    );
+    assert.match(
+      unloaded.output,
+      /\bloaded\.ts\s*\|\s*100\b/u,
+      `loaded.ts must stay fully covered; a dead inner node --test reports 0%: ${unloaded.output}`,
     );
   } finally {
     await rm(project, { recursive: true, force: true });

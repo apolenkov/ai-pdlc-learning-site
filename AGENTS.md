@@ -17,7 +17,7 @@
 
 Требования и сценарии ведите в OpenSpec (`openspec/`); цель и состояние работы — в своем трекере задач, со ссылкой на change.
 
-По ходу работы запускайте `npm test` и `npm run typecheck`, перед pull request — полный прогон `npm run check:full`. Не обходите хуки Git (`lefthook`).
+По ходу работы запускайте `npm test` и `npm run typecheck`, перед pull request — полный прогон `npm run check:full`. Менялся файл из `mutate` любого `stryker*.json`, его тесты или сам `stryker*.json` — до pull request обязателен `npm run check:mutation` (правило — в [CONTRIBUTING.md](CONTRIBUTING.md)). Не обходите хуки Git (`lefthook`).
 
 ## Правила изменений
 

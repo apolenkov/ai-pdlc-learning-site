@@ -10,6 +10,8 @@ export interface CommandResult {
 
 interface ExecFailure {
   code?: number | string;
+  signal?: string | null;
+  killed?: boolean;
   stdout?: string;
   stderr?: string;
 }
@@ -20,10 +22,17 @@ export const asCommandResult = (
 ): Promise<CommandResult> =>
   run.then(
     ({ stdout, stderr }) => ({ status: 0, output: stdout + stderr }),
-    (error: ExecFailure) => ({
-      status: error.code ?? 1,
-      output: `${error.stdout ?? ''}${error.stderr ?? ''}`,
-    }),
+    (error: ExecFailure) => {
+      // A killed run (signal or timeout) exits with code 1 and empty output; keep the reason visible.
+      const killInfo =
+        error.signal || error.killed
+          ? `signal: ${error.signal ?? 'none'}, killed: ${String(error.killed ?? false)}\n`
+          : '';
+      return {
+        status: error.code ?? 1,
+        output: `${error.stdout ?? ''}${error.stderr ?? ''}${killInfo}`,
+      };
+    },
   );
 
 export const portOf = (server: Server): number => {
