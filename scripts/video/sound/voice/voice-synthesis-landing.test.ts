@@ -18,6 +18,14 @@ import {
   writeManifest,
 } from './support/workspace.ts';
 
+const addFilm = async (ws: Awaited<ReturnType<typeof workspace>>, entry: string): Promise<void> => {
+  const file = join(ws.video, 'voice-landing-films.ts');
+  const source = await readFile(file, 'utf8');
+  const end = source.lastIndexOf('];');
+  assert.ok(end >= 0, 'films list end');
+  await writeFile(file, `${source.slice(0, end)}  ${entry},\n${source.slice(end)}`);
+};
+
 await test('voice-landing refuses a missing block without --synthesize and changes nothing', async () => {
   const ws = await workspace();
   await writeLandingFilm(ws, 'landing-route', [
@@ -91,17 +99,17 @@ await test('voice-landing reports every selected film in one refusal', async () 
   await writeLandingFilm(ws, 'landing-route', [
     { id: '1', text: 'Первый блок.', v3: false, scene: 'missing' },
   ]);
-  await writeLandingFilm(ws, 'landing-overview', [
+  await writeLandingFilm(ws, 'intent-overview', [
     { id: '1', text: 'Первый блок.', v3: false, scene: 'missing' },
   ]);
   const before = await snapshot(ws.video);
-  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route,landing-overview']);
+  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route,intent-overview']);
   await assertRefusedWithoutWrites(
     ws,
     result,
     before,
     'landing-route: блоки 1',
-    'landing-overview: блоки 1',
+    'intent-overview: блоки 1',
     '--synthesize',
   );
 });
@@ -144,13 +152,17 @@ await test('voice-landing reaches the synthesis stub with --force', async () => 
 
 await test('voice-landing refuses a block that could be copied for free', async () => {
   const ws = await workspace();
-  await writeLandingFilm(ws, 'landing-overview', [{ id: '3', text: 'Общий текст.' }]);
-  await writeLandingFilm(ws, 'landing-before-after', [
+  await addFilm(
+    ws,
+    "{ name: 'fixture-reuse', blocks: 1, sharedFrom: 'landing-route', reuse: { 4: { film: 'landing-route', block: '3' } } }",
+  );
+  await writeLandingFilm(ws, 'landing-route', [{ id: '3', text: 'Общий текст.' }]);
+  await writeLandingFilm(ws, 'fixture-reuse', [
     { id: '4', text: 'Общий текст.', v3: false, scene: 'missing' },
   ]);
   const before = await snapshot(ws.video);
-  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-before-after']);
-  await assertRefusedWithoutWrites(ws, result, before, 'landing-before-after', '--synthesize');
+  const result = runScript(ws, 'voice-landing.ts', ['--only=fixture-reuse']);
+  await assertRefusedWithoutWrites(ws, result, before, 'fixture-reuse', '--synthesize');
 });
 
 await test('voice-landing refuses a recreated block with a changed scene even with --synthesize', async () => {
@@ -208,7 +220,7 @@ await test('voice-landing --help and --selftest need no voice-over', async () =>
   assert.match(help.stdout, /--overwrite-scenes/);
   assert.deepEqual(await marks(ws), []);
 
-  await writeLandingFilm(ws, 'landing-overview', [
+  await writeLandingFilm(ws, 'landing-route', [
     { id: '1', text: 'Первый блок.', v3: false, scene: 'missing' },
     { id: '2', text: 'Здесь человек решает.', v3: false, scene: 'missing' },
   ]);
@@ -272,7 +284,7 @@ const writeSceneFiles = async (film: string): Promise<void> => {
 };
 
 const copyTool = async (film: string, name: string): Promise<void> => {
-  const path = `landing-team-long/film/tools/${name}`;
+  const path = `landing-route/film/tools/${name}`;
   // A tool shared by several films is a copy made by video:prepare: take its tracked source.
   const variant = filmCopies().find((copy) => copy.path === path);
   await cp(
@@ -299,25 +311,9 @@ const copyIfPresent = async (source: string, target: string): Promise<void> => {
   }
 };
 
-const installTerms = async (film: string, video: string): Promise<void> => {
-  const sourceFilm = join(import.meta.dirname, '../../../../video/landing-team-long/film');
-  const sourceCourse = join(import.meta.dirname, '../../../../video/landing-team-long');
-  const sources = [
-    join(sourceFilm, 'terms.json'),
-    join(sourceFilm, 'tools/terms.json'),
-    join(sourceCourse, 'terms.json'),
-    join(import.meta.dirname, '../../../../video/_shared/terms/landing-team-long.json'),
-    join(import.meta.dirname, '../../../video/terms.json'),
-  ];
-  const targets = [
-    join(film, 'terms.json'),
-    join(film, 'tools/terms.json'),
-    join(video, 'landing-team-long/terms.json'),
-    join(video, 'terms.json'),
-  ];
-  await Promise.all(
-    sources.flatMap((source) => targets.map((target) => copyIfPresent(source, target))),
-  );
+const installTerms = async (film: string): Promise<void> => {
+  const source = join(import.meta.dirname, '../../../../video/_shared/terms/landing-route.json');
+  await copyIfPresent(source, join(film, 'terms.json'));
 };
 
 const staleVtt =
@@ -328,18 +324,18 @@ const staleVtt =
 const prepareRegenerationFixture = async (
   ws: LandingWorkspace,
 ): Promise<{ film: string; vtt: string }> => {
-  await writeLandingFilm(ws, 'landing-team-long', [
+  await writeLandingFilm(ws, 'landing-route', [
     { id: '1', text: 'Первый блок.' },
     { id: '2', text: 'Второй блок.' },
   ]);
-  const film = join(ws.video, 'landing-team-long/film');
+  const film = join(ws.video, 'landing-route/film');
   await mkdir(join(film, 'compositions'), { recursive: true });
   await mkdir(join(film, 'tools'), { recursive: true });
-  await Promise.all([writeSceneFiles(film), installFilmTools(film), installTerms(film, ws.video)]);
-  const vtt = join(ws.video, 'landing-team-long/landing-team-long.vtt');
+  await Promise.all([writeSceneFiles(film), installFilmTools(film), installTerms(film)]);
+  const vtt = join(ws.video, 'landing-route/landing-route.vtt');
   await writeFile(vtt, staleVtt);
   await writeFile(
-    join(ws.video, 'landing-team-long/landing-team-long.chapters.json'),
+    join(ws.video, 'landing-route/landing-route.chapters.json'),
     JSON.stringify([
       { n: 1, start: 0 },
       { n: 2, start: 1 },
@@ -386,7 +382,7 @@ await test('voice-landing regenerates VTT and chapters from updated scene durati
   const { film, vtt } = await prepareRegenerationFixture(ws);
 
   const before = await readFile(vtt, 'utf8');
-  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-team-long']);
+  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route']);
   assert.equal(result.status, 0, outputOf(result));
 
   const after = await readFile(vtt, 'utf8');
@@ -398,7 +394,7 @@ await test('voice-landing regenerates VTT and chapters from updated scene durati
   }
   const sceneDuration = await firstSceneDuration(join(film, 'scenes.json'));
   const chapterStart = await secondChapterStart(
-    join(ws.video, 'landing-team-long/landing-team-long.chapters.json'),
+    join(ws.video, 'landing-route/landing-route.chapters.json'),
   );
   assert.equal(secondCue, sceneDuration);
   assert.equal(secondCue, chapterStart);

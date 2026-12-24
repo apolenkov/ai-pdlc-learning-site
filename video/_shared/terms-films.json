@@ -17,18 +17,6 @@
   "block-r4new": "terms/block-r4new.json",
   "block-sdd": "terms.json",
   "block-team": "terms.json",
-  "et-film-long": "terms/et-film-long.json",
   "intent-overview": "terms/intent-overview.json",
-  "landing-before-after": "terms/intent-overview.json",
-  "landing-enabling": "terms/intent-overview.json",
-  "landing-hero-team": "terms/intent-overview.json",
-  "landing-hero": "terms/intent-overview.json",
-  "landing-overview-long2": "terms/landing-overview-long2.json",
-  "landing-overview-sections": "terms/landing-overview-long2.json",
-  "landing-overview": "terms/intent-overview.json",
-  "landing-pdlc": "terms.json",
-  "landing-route": "terms/landing-overview-long2.json",
-  "landing-team-long": "terms/landing-team-long.json",
-  "pdlc-guide-long": "terms/pdlc-guide-long.json",
-  "pdlc-guide-short": "terms/block-0.json"
+  "landing-route": "terms/landing-route.json"
 }

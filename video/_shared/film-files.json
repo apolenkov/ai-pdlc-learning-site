@@ -470,18 +470,6 @@
     "tools/vo-normalize.ts",
     "tools/voice.ts"
   ],
-  "et-film-long": [
-    "kit/long.css",
-    "kit/long.js",
-    "kit/people.js",
-    "kit/sketch.css",
-    "kit/sketch.js",
-    "kit/tokens.css",
-    "tools/build-sketches.ts",
-    "tools/snap.ts",
-    "tools/words.ts",
-    "tools/wrap-scene.ts"
-  ],
   "intent-overview": [
     "kit/components.css",
     "kit/sketch.css",
@@ -489,99 +477,6 @@
     "kit/tokens.css",
     "tools/build-sketches.ts",
     "tools/make-vtt.ts"
-  ],
-  "landing-before-after": [
-    "kit/components.css",
-    "kit/people.js",
-    "kit/sketch.css",
-    "kit/sketch.js",
-    "kit/tokens.css",
-    "tools/build-sketches.ts",
-    "tools/make-vtt.ts",
-    "tools/synth-alignment.ts"
-  ],
-  "landing-enabling": [
-    "kit/sketch.css",
-    "kit/sketch.js",
-    "kit/tokens.css",
-    "tools/make-vtt.ts",
-    "tools/synth-alignment.ts"
-  ],
-  "landing-hero": [
-    "kit/components.css",
-    "kit/people.js",
-    "kit/sketch.css",
-    "kit/sketch.js",
-    "kit/tokens.css",
-    "tools/build-sketches.ts",
-    "tools/make-vtt.ts",
-    "tools/synth-alignment.ts"
-  ],
-  "landing-hero-team": [
-    "kit/components.css",
-    "kit/people.js",
-    "kit/sketch.css",
-    "kit/sketch.js",
-    "kit/tokens.css",
-    "tools/build-sketches.ts"
-  ],
-  "landing-overview": [
-    "kit/components.css",
-    "kit/sketch.css",
-    "kit/sketch.js",
-    "kit/tokens.css",
-    "tools/make-vtt.ts",
-    "tools/synth-alignment.ts"
-  ],
-  "landing-overview-long2": [
-    "kit/long.css",
-    "kit/long.js",
-    "kit/people.js",
-    "kit/sketch.css",
-    "kit/sketch.js",
-    "kit/tokens.css",
-    "tools/build-sketches.ts",
-    "tools/snap.ts",
-    "tools/words.ts",
-    "tools/wrap-scene.ts"
-  ],
-  "landing-overview-sections": [
-    "kit/long.css",
-    "kit/long.js",
-    "kit/people.js",
-    "kit/sketch.css",
-    "kit/sketch.js",
-    "kit/tokens.css",
-    "tools/build-sketches.ts",
-    "tools/snap.ts",
-    "tools/words.ts",
-    "tools/wrap-scene.ts"
-  ],
-  "landing-pdlc": [
-    "kit/README.md",
-    "kit/components-cards.md",
-    "kit/components-frame.md",
-    "kit/components.css",
-    "kit/people.js",
-    "kit/sketch.css",
-    "kit/sketch.js",
-    "kit/tokens.css",
-    "tools/bb-probe.ts",
-    "tools/build-index.ts",
-    "tools/build-map.ts",
-    "tools/build-poster.ts",
-    "tools/build-sketches.ts",
-    "tools/json2js.ts",
-    "tools/make-people.ts",
-    "tools/scene.ts",
-    "tools/sync-dur.ts",
-    "tools/test-build.ts",
-    "tools/test-kit.ts",
-    "tools/test-sketch.ts",
-    "tools/test-vo-gaps.ts",
-    "tools/vo-gaps.ts",
-    "tools/vo-normalize.ts",
-    "tools/voice.ts"
   ],
   "landing-route": [
     "kit/long.css",
@@ -591,37 +486,6 @@
     "kit/tokens.css",
     "tools/build-sketches.ts",
     "tools/snap.ts",
-    "tools/words.ts",
-    "tools/wrap-scene.ts"
-  ],
-  "landing-team-long": [
-    "kit/long.css",
-    "kit/long.js",
-    "kit/people.js",
-    "kit/sketch.css",
-    "kit/sketch.js",
-    "kit/tokens.css",
-    "tools/build-sketches.ts",
-    "tools/words.ts",
-    "tools/wrap-scene.ts"
-  ],
-  "pdlc-guide-long": [
-    "kit/sketch.css",
-    "kit/sketch.js",
-    "kit/tokens.css",
-    "tools/snap.ts",
-    "tools/words.ts"
-  ],
-  "pdlc-guide-short": [
-    "kit/long.css",
-    "kit/long.js",
-    "kit/people.js",
-    "kit/sketch.css",
-    "kit/sketch.js",
-    "kit/tokens.css",
-    "tools/build-sketches.ts",
-    "tools/snap.ts",
-    "tools/sync-dur.ts",
     "tools/words.ts",
     "tools/wrap-scene.ts"
   ]

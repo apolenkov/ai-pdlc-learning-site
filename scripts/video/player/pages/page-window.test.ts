@@ -23,7 +23,7 @@ const showCallout = (kit: string, at: string, until: string): void => {
   );
 };
 
-for (const film of ['landing-route', 'landing-overview-sections']) {
+for (const film of ['landing-route']) {
   const kit = readFileSync(resolve(VIDEO, film, 'film/kit/pagewin.js'), 'utf8');
 
   await test(`${film}: a callout with a readable time span is shown`, () => {

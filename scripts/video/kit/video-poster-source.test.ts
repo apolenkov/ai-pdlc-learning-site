@@ -27,9 +27,6 @@ const LESSON_FILMS = [
   'block-team',
 ] as const;
 
-/** Landing posters keep the caption, so they are not in the lesson list. */
-const LANDING_FILMS = ['landing-overview'] as const;
-
 type PosterConfig = { kicker?: unknown; title?: unknown; brand?: unknown };
 
 const isPosterConfig = (value: unknown): value is PosterConfig =>
@@ -86,19 +83,10 @@ for (const film of LESSON_FILMS.filter((name) => name !== 'block-map')) {
   });
 }
 
-await test('landing poster source keeps the brand caption', () => {
-  const config = posterConfig('landing-overview');
-  assert.notEqual(
-    config.brand,
-    false,
-    'landing posters keep the brand caption, do not move them into the lesson list',
-  );
-});
-
-await test('every poster source is classified as a lesson or a landing one', () => {
+await test('every poster source is classified as a lesson one', () => {
   assert.deepEqual(
     filmsWithPosterConfig(),
-    [...LESSON_FILMS, ...LANDING_FILMS].sort(),
-    'a new video with poster.json must be added to LESSON_FILMS or to LANDING_FILMS',
+    [...LESSON_FILMS].sort(),
+    'a new video with poster.json must be added to LESSON_FILMS',
   );
 });

@@ -4,7 +4,7 @@
 
 ## Что внутри
 
-- `film/` — сборка hyperframes 0.8.172 по шаблону «окно страницы» обзорного ролика (`kit/pagewin.*`; `kit/kit.js` — ссылка на файл `landing-overview-sections`, `tools/scene.ts` копирует его в сцену как файл).
+- `film/` — сборка hyperframes 0.8.172 по шаблону «окно страницы» обзорного ролика (`kit/pagewin.*`; `kit/kit.js` собирается из `video/_shared/kit`, вариант I; `tools/scene.ts` копирует его в сцену как файл).
 - `film/assets/page/` — кадр опубликованной главной (public main `08a31ac3`, 1664×2307 CSS × DPR 2; v1 — `16d112d`, 2091) и прямоугольники её частей; оба пишет `film/tools/shoot-page.ts`, он же обновляет блок `R` в `kit/pagewin.js` и высоту страницы в `kit/pagewin.css`. Координат вручную в сценах нет.
 - `film/work/vo-input.md` — текст диктора (5 блоков, 847 знаков); `film/work/scenes/NN.js` — сцены; `compositions/` собирает из них `tools/wrap-scene.ts`.
 - `film/assets/vo/scene-NN.*` — голос Allan, `eleven_v4`, lead 2,0 с у сцены 1; тайминги слов — из синтеза ElevenLabs (with-timestamps). Исходные блоки — `film/assets/vo/`.

@@ -20,9 +20,7 @@ const VIDEO = 'video';
 const SITE_TRACKS = 'docs/pages/sdlc-development/guides/assets/video';
 
 /** Manual tracks: no generator in the tree, not used on the site. */
-const MANUAL: Record<string, string> = {
-  'et-film': 'дорожку выложили вручную, генератора в дереве нет',
-};
+const MANUAL: Record<string, string> = {};
 
 /** "Flicker" threshold: a cue shorter than this is an error with no exceptions. */
 const MIN_HARD_SECONDS = 0.7;

@@ -13,10 +13,10 @@ const VOICE_ONLY = 'voice-only';
  * it (1) deletes that film's line from the list below and (2) lowers PENDING_CEILING by the number of
  * deleted lines. Nothing else changes. Adding a film to the list, or deleting lines without lowering the
  * ceiling, fails the "only shrinks" test. */
-const VOICE_ONLY_PENDING: readonly string[] = ['landing-overview-long2', 'landing-pdlc'];
+const VOICE_ONLY_PENDING: readonly string[] = [];
 
 /** Exactly the current length of VOICE_ONLY_PENDING: a ratchet, lowered together with the list and never raised. */
-const PENDING_CEILING = 2;
+const PENDING_CEILING = 0;
 
 /** Manifest of block-0a lives outside `video/`, next to the course page that shows it. */
 const BLOCK_0A_MANIFEST = [

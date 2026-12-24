@@ -64,8 +64,8 @@ await test('each published sources archive is named by its content in the media 
     published += 1;
     assert.equal(manifest.url, mediaUrl(manifest.file, manifest.sha256), block);
   }
-  // 30 films moved together with this test, block-map before them.
-  assert.ok(published >= 31, `${published} published archives`);
+  // 20 films remain in the tree, block-map before them; block-0 is unpublished.
+  assert.ok(published >= 19, `${published} published archives`);
 });
 
 // fetch-sources stops at «not published» before it can compare an archive without an address with its

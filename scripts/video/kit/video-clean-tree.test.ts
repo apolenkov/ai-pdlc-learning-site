@@ -13,7 +13,7 @@ import { filmCopies, ROOT } from '../../../video/_shared/film-copies.ts';
 import type { materializeShared } from '../captions/support/shared-films.ts';
 
 const repo = resolve(import.meta.dirname, '../../..');
-const HELPERS = 'scripts/video/captions/video-captions-generators.test';
+const HELPERS = 'scripts/video/captions/support';
 
 /** Copy of tracked video files and test helpers into a temporary directory. */
 const cleanTree = async (): Promise<string> => {

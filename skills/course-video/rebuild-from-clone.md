@@ -13,7 +13,7 @@
 - Общие файлы роликов (`tools/*.ts`, `kit/*`, шрифты, GSAP, скетчи, словари, `hyperframes.json`) — эталон в `video/_shared`;
   `npm run video:prepare` раскладывает его по роликам по `film-files.json`, копии в Git не идут; `npm run video:check` и тест
   `scripts/video/kit/video-shared.test.ts` ловят расхождения, устаревшие копии и дубли. Варианты нескольких роликов (`build-index`,
-  `components.css` у landing-роликов, `mix-ducked.ts` с пределом −4,5 dBTP, `sketches.js`, блоки озвучки)
+  `components.css`, `sketches.js`, блоки озвучки)
   раскладывает та же команда по `video/_shared/film-copies*.json` — см. `video/_shared/SHARED.md`.
   `kit/kit.js` собирает `build-kit.ts`, в Git его нет.
 - Записи экрана `block-0` и `block-0a`: 74 из 89 mp4 из `MEDIA.sha256` лежат в Registry (пакеты `block-0a-rec`, `block-0-rec`), список с sha256 — `video/<ролик>/rec-manifest.json`;

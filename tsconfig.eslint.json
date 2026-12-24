@@ -21,7 +21,6 @@
     "video/block-0/film/assets/rec/*.ts",
     "video/block-0a/film/assets/rec/*.ts",
     "video/block-r1/pilot-en/*.ts",
-    "video/landing-overview-sections/film/work/section-removal/*.ts",
     "standards/**/*.ts",
     "docs/pages/sdlc-development/**/*.ts",
     "*.config.ts",

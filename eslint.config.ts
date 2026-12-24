@@ -123,15 +123,9 @@ export default defineConfig([
     // Third-party animation library, copied into the film assets as is.
     '**/gsap.min.js',
     // Generated copies are materialized by video:prepare from the shared film sources; those sources are checked.
-    'video/*/film/tools/{bb-probe,build-index,build-map,build-poster,build-sketches,json2js,make-people,scene,snap,sync-dur,synth-alignment,test-build,test-header,test-kit,test-sketch,test-vo-gaps,vo-gaps,vo-normalize,voice,words,wrap-scene}.ts',
+    'video/*/film/tools/{bb-probe,build-index,build-map,build-poster,build-sketches,json2js,make-people,scene,snap,sync-dur,test-build,test-header,test-kit,test-sketch,test-vo-gaps,vo-gaps,vo-normalize,voice,words,wrap-scene}.ts',
     'video/*/film/mix-ducked.ts',
     'video/intent-overview/film/tools/make-vtt.ts',
-    'video/landing-before-after/film/tools/make-vtt.ts',
-    'video/landing-enabling/film/tools/make-vtt.ts',
-    'video/landing-hero/film/tools/make-vtt.ts',
-    'video/landing-overview/film/tools/make-vtt.ts',
-    'video/landing-team-long/film/tools/make-vtt.ts',
-    'video/pdlc-guide-short/film/tools/make-vtt.ts',
   ]),
   ...layoutConfig({ rootDir: import.meta.dirname }),
   ...standardEslintConfig({
