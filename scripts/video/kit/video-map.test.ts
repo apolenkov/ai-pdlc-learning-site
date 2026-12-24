@@ -1,37 +1,29 @@
-// jscpd:ignore-start — the test suite repeats the standard Node fixture imports.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import {
-  copyFileSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  realpathSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import * as fs from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
-// jscpd:ignore-end
-
-import { writeRussianCourse } from './write-russian-course.ts';
-import { stops, GOALS } from '../../../video/_shared/tools/build-map.ts';
 
 import names from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import route from '../../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
+import { GOALS, stops } from '../../../video/_shared/tools/build-map.ts';
+import { writeRussianCourse } from './write-russian-course.ts';
 
 await test('генератор карты учитывает длительность заставки; без заставки карта видна сразу', () => {
   const root = resolve(import.meta.dirname, '../../..');
   for (const duration of [null, 2.6, 3.4]) {
-    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'map-poster-')));
+    const dir = fs.realpathSync(fs.mkdtempSync(join(tmpdir(), 'map-poster-')));
     try {
-      mkdirSync(join(dir, 'tools'));
-      mkdirSync(join(dir, 'compositions'));
-      copyFileSync(join(root, 'video/_shared/tools/build-map.ts'), join(dir, 'tools/build-map.ts'));
-      writeFileSync(join(dir, 'scenes.json'), JSON.stringify([{ n: '0m', duration: 9.6 }]));
+      fs.mkdirSync(join(dir, 'tools'));
+      fs.mkdirSync(join(dir, 'compositions'));
+      fs.copyFileSync(
+        join(root, 'video/_shared/tools/build-map.ts'),
+        join(dir, 'tools/build-map.ts'),
+      );
+      fs.writeFileSync(join(dir, 'scenes.json'), JSON.stringify([{ n: '0m', duration: 9.6 }]));
       if (duration !== null)
-        writeFileSync(
+        fs.writeFileSync(
           join(dir, 'compositions/scene-poster.html'),
           `<div data-duration="${duration}"></div>`,
         );
@@ -45,13 +37,13 @@ await test('генератор карты учитывает длительно�
         },
       });
       assert.equal(run.status, 0, run.stderr);
-      const html = readFileSync(join(dir, 'compositions/scene-0m.html'), 'utf8');
+      const html = fs.readFileSync(join(dir, 'compositions/scene-0m.html'), 'utf8');
       assert.match(html, /Подготовка/u, 'карта ролика подписана по-русски');
       const time = /tl\.set\(\[title, st\], \{ autoAlpha: 1 \}, ([\d.]+)\)/u.exec(html);
       assert.ok(time, 'нет времени появления карты');
       assert.equal(Number(time[1]), duration ?? 0);
     } finally {
-      rmSync(dir, { recursive: true, force: true });
+      fs.rmSync(dir, { recursive: true, force: true });
     }
   }
 });

@@ -1,22 +1,15 @@
-// jscpd:ignore-start — both stage modules use the same contract assertions and guide types.
 import assert from 'node:assert/strict';
+
+import type { LearnerGuides, LearnerStep } from '../../learner-guide-types.ts';
 import { checkTexts } from '../check-texts.ts';
 import { pairViolations } from '../rules/course-rules-test-support.ts';
-import {
-  prose,
-  examples,
-  collapsedAction,
-  stepDisclosures,
-  assertVsCodeCloneNames,
-} from './learner-guide-contract-common.ts';
-import type { LearnerGuides, LearnerStep } from '../../learner-guide-types.ts';
-// jscpd:ignore-end
+import * as contract from './learner-guide-contract-common.ts';
 
 const assertStageOneEntry = (guides: LearnerGuides): LearnerStep => {
   const firstEntry = guides['1'].steps.find((step) => step.mockup?.kind === 'gitlab-fork');
   assert.ok(firstEntry, 'step 1 entry is missing');
   assert.doesNotMatch(
-    examples(firstEntry),
+    contract.examples(firstEntry),
     /npm|openspec|git clone/iu,
     'step 1 entry needs neither Node nor OpenSpec and no visible terminal clone',
   );
@@ -26,7 +19,7 @@ const assertStageOneEntry = (guides: LearnerGuides): LearnerStep => {
     'step 1 must clone the learner fork after it is created',
   );
   assert.deepEqual(pairViolations({ steps: [firstEntry] }), [], 'step 1 Git actions are paired');
-  for (const action of firstEntry.actions.filter((text) => /git clone/u.test(text))) {
+  for (const action of firstEntry.actions.filter((text) => text.includes('git clone'))) {
     assert.match(
       action,
       /В VS Code:[\s\S]*Git: Clone[\s\S]*В терминале:<pre><code>git clone https:\/\/gitlab\.example\.invalid\/your_login\//u,
@@ -36,7 +29,7 @@ const assertStageOneEntry = (guides: LearnerGuides): LearnerStep => {
   const analysisGuides = Object.fromEntries(
     Object.entries(guides).filter(([id]) => id !== 'delivery'),
   );
-  const allGuideText = prose(analysisGuides);
+  const allGuideText = contract.prose(analysisGuides);
   assert.doesNotMatch(
     allGuideText,
     /CORPORATE_FORK_URL|push_remote|fork_url|remote add fork/u,
@@ -47,7 +40,7 @@ const assertStageOneEntry = (guides: LearnerGuides): LearnerStep => {
 
 const assertStageOneSaveVisible = (firstSave: LearnerStep): void => {
   const firstSaveVisible = firstSave.actions
-    .filter((action) => !collapsedAction(action))
+    .filter((action) => !contract.collapsedAction(action))
     .join('\n');
   for (const ui of ['Source Control', 'Stage Changes', 'Commit'])
     assert.ok(
@@ -77,7 +70,7 @@ const assertStageOneSave = (guides: LearnerGuides): void => {
     'step 1 terminal route must stage, inspect the staged diff and then commit',
   );
   assert.doesNotMatch(
-    examples(firstSave),
+    contract.examples(firstSave),
     /git (?:add|commit|diff|status|push)/u,
     '1: terminal commands must not render as a visible example',
   );
@@ -106,8 +99,8 @@ const assertStageOnePush = (guides: LearnerGuides, firstEntry: LearnerStep): Lea
     1,
     'step 1 keeps exactly one exact-SHA command in its advanced route',
   );
-  const r1VisibleActions = firstEntry.actions.filter((action) => !collapsedAction(action));
-  assertVsCodeCloneNames(
+  const r1VisibleActions = firstEntry.actions.filter((action) => !contract.collapsedAction(action));
+  contract.assertVsCodeCloneNames(
     r1VisibleActions.join('\n'),
     'step 1 entry clones the learner fork through VS Code',
   );
@@ -117,7 +110,7 @@ const assertStageOnePush = (guides: LearnerGuides, firstEntry: LearnerStep): Lea
     'step 1 entry creates the personal branch through the VS Code UI',
   );
   const r1ForkIndex = r1VisibleActions.findIndex((action) =>
-    /<strong>Fork<\/strong>/u.test(action),
+    action.includes('<strong>Fork</strong>'),
   );
   assert.ok(
     r1ForkIndex >= 0 && r1ForkIndex <= 1,
@@ -133,9 +126,11 @@ const assertStageOnePush = (guides: LearnerGuides, firstEntry: LearnerStep): Lea
     /remote add|второй remote|Personal access tokens|Sign in with SAML|credential\.helper/u,
     '1: the numbered route must not carry remote-add or credential setup',
   );
-  const r1SetupHelp = stepDisclosures(firstEntry).filter(
-    (action) => collapsedAction(action) && /Если Git ещё не настроен/u.test(action),
-  );
+  const r1SetupHelp = contract
+    .stepDisclosures(firstEntry)
+    .filter(
+      (action) => contract.collapsedAction(action) && action.includes('Если Git ещё не настроен'),
+    );
   assert.equal(r1SetupHelp.length, 1, '1: Git setup help must live in a single collapsed block');
   assert.match(
     r1SetupHelp[0] ?? '',
@@ -165,7 +160,7 @@ const assertStageOneRequirements = (guides: LearnerGuides, firstPush: LearnerSte
     '1: requirements must keep the «Правила» subsection',
   );
   assert.match(
-    prose(r1Edit),
+    contract.prose(r1Edit),
     /всего пять сценариев/iu,
     '1: requirements must state exactly five scenarios',
   );
@@ -178,11 +173,14 @@ const assertStageOneRequirements = (guides: LearnerGuides, firstPush: LearnerSte
       `1: "${example.label}" must be executable commands, not a comment-only block`,
     );
   }
-  const r1ForkPolicy = stepDisclosures(firstPush).find(
-    (action) => collapsedAction(action) && /Остановитесь и сообщите организатору/u.test(action),
-  );
+  const r1ForkPolicy = contract
+    .stepDisclosures(firstPush)
+    .find(
+      (action) =>
+        contract.collapsedAction(action) && action.includes('Остановитесь и сообщите организатору'),
+    );
   assert.ok(
-    r1ForkPolicy && /beginner-extra--secondary/u.test(r1ForkPolicy),
+    r1ForkPolicy?.includes('beginner-extra--secondary'),
     '1: the fork-policy fallback must stay as collapsed secondary help',
   );
   const firstCorporate = guides['1'].corporate ?? '';
@@ -201,7 +199,7 @@ export const assertStageOne = (guides: LearnerGuides): void => {
   assertStageOneRequirements(guides, firstPush);
   for (const step of guides['1'].steps)
     assert.doesNotMatch(
-      examples(step),
+      contract.examples(step),
       /^git (?:clone|switch|add|commit|push|diff|status|rev-parse)\b/mu,
       `1 «${step.title}»: terminal commands belong in step.advanced, not a visible example`,
     );
@@ -220,8 +218,8 @@ export const assertNoManualSha = (guides: LearnerGuides): void => {
         step.title,
         step.why ?? '',
         step.result,
-        ...step.actions.filter((action) => !collapsedAction(action)),
-        examples(step),
+        ...step.actions.filter((action) => !contract.collapsedAction(action)),
+        contract.examples(step),
       ]),
     ].join('\n');
     assert.doesNotMatch(

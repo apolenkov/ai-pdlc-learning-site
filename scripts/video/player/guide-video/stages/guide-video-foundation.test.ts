@@ -15,19 +15,12 @@ import {
   mediaUrl,
   sha256,
 } from '../guide-video.ts';
-import {
-  assertGuideVideoAssets,
-  assertMasterPin,
-  copyGuideAssets,
-  mp4,
-  readFilmChapters,
-  readMasterManifest,
-} from '../guide-video-test-support.ts';
+import * as videoTest from '../guide-video-test-support.ts';
 
-/** The SDD and OpenSpec film: tracked manifest, captions, chapters and poster under video/block-sdd/, mp4 under the shared video dir. */
+/** The SDD and OpenSpec film: tracked manifest, captions, chapters and poster under video/block-sdd/, videoTest.mp4 under the shared video dir. */
 const sddFixture = async (withVideo: boolean, withPoster = true) => {
   const root = await mkdtemp(join(tmpdir(), 'guide-video-sdd-'));
-  await copyGuideAssets(root);
+  await videoTest.copyGuideAssets(root);
   await mkdir(join(root, 'video/block-sdd'), { recursive: true });
   for (const file of [
     'block-sdd.vtt',
@@ -40,12 +33,12 @@ const sddFixture = async (withVideo: boolean, withPoster = true) => {
     join(root, BLOCK_SDD.manifest),
     JSON.stringify({
       file: 'block-sdd-720p.mp4',
-      sha256: sha256(mp4),
-      size: mp4.length,
-      url: mediaUrl('block-sdd-720p.mp4', sha256(mp4)),
+      sha256: sha256(videoTest.mp4),
+      size: videoTest.mp4.length,
+      url: mediaUrl('block-sdd-720p.mp4', sha256(videoTest.mp4)),
     }),
   );
-  if (withVideo) await writeFile(join(root, GUIDE_VIDEO_DIR, 'block-sdd-720p.mp4'), mp4);
+  if (withVideo) await writeFile(join(root, GUIDE_VIDEO_DIR, 'block-sdd-720p.mp4'), videoTest.mp4);
   const out = join(root, 'out');
   await mkdir(join(out, 'guides'), { recursive: true });
   const page = '<html><head></head><body><main id="guide-content"></main></body></html>';
@@ -53,7 +46,7 @@ const sddFixture = async (withVideo: boolean, withPoster = true) => {
   return { root, out, page };
 };
 
-await test('SDD film: without the mp4 its page is untouched', async (t) => {
+await test('SDD film: without the videoTest.mp4 its page is untouched', async (t) => {
   const { root, out, page } = await sddFixture(false);
   t.after(() => rm(root, { recursive: true, force: true }));
   assert.equal(await addGuideVideo(out, root, BLOCK_SDD), false);
@@ -69,7 +62,7 @@ await test('SDD film: the player gets its file, captions, poster and part mode',
     html,
     /id="guide-video-chapters" data-file="block-sdd-720p\.mp4" data-vtt="block-sdd\.vtt" data-aria="[^"]+" data-steps="0" data-poster="block-sdd-poster\.jpg">\[\{"n":0,/u,
   );
-  await assertGuideVideoAssets(out, 'block-sdd');
+  await videoTest.assertGuideVideoAssets(out, 'block-sdd');
 });
 
 await test('a film without a poster file gets no poster attribute and no copy', async (t) => {
@@ -97,13 +90,13 @@ await test('the player never autoplays and keeps the whole 16:9 frame', async (t
 
 await test('SDD film manifest matches its release assets, subtitles, chapters and poster', async () => {
   const dir = resolve(import.meta.dirname, '../../../../../video/block-sdd');
-  const manifest = await readMasterManifest(dir);
+  const manifest = await videoTest.readMasterManifest(dir);
   assert.match(manifest.sha256, /^[0-9a-f]{64}$/u);
   assert.match(manifest.master.sha256, /^[0-9a-f]{64}$/u);
   assert.ok(manifest.sha256.startsWith(manifest.version));
   assert.equal(manifest.url, mediaUrl(manifest.file, manifest.sha256));
-  assertMasterPin(manifest.master);
-  const chapters = await readFilmChapters(dir, 'block-sdd');
+  videoTest.assertMasterPin(manifest.master);
+  const chapters = await videoTest.readFilmChapters(dir, 'block-sdd');
   assert.deepEqual(
     chapters.map((chapter) => chapter.n),
     [0, 1, 2, 3, 4, 5],
@@ -116,12 +109,12 @@ await test('SDD film manifest matches its release assets, subtitles, chapters an
 });
 
 /**
- * The C1 film: tracked manifest, captions, chapters and poster under video/block-r1/, mp4 under
+ * The C1 film: tracked manifest, captions, chapters and poster under video/block-r1/, videoTest.mp4 under
  * the shared video dir.
  */
 const r1Fixture = async (withVideo: boolean, withPoster = true) => {
   const root = await mkdtemp(join(tmpdir(), 'guide-video-r1-'));
-  await copyGuideAssets(root);
+  await videoTest.copyGuideAssets(root);
   await mkdir(join(root, 'video/block-r1'), { recursive: true });
   for (const file of [
     'block-r1.vtt',
@@ -134,12 +127,12 @@ const r1Fixture = async (withVideo: boolean, withPoster = true) => {
     join(root, BLOCK_R1.manifest),
     JSON.stringify({
       file: 'block-r1-720p.mp4',
-      sha256: sha256(mp4),
-      size: mp4.length,
-      url: mediaUrl('block-r1-720p.mp4', sha256(mp4)),
+      sha256: sha256(videoTest.mp4),
+      size: videoTest.mp4.length,
+      url: mediaUrl('block-r1-720p.mp4', sha256(videoTest.mp4)),
     }),
   );
-  if (withVideo) await writeFile(join(root, GUIDE_VIDEO_DIR, 'block-r1-720p.mp4'), mp4);
+  if (withVideo) await writeFile(join(root, GUIDE_VIDEO_DIR, 'block-r1-720p.mp4'), videoTest.mp4);
   const out = join(root, 'out');
   await mkdir(join(out, 'guides'), { recursive: true });
   const page = '<html><head></head><body><main id="guide-content"></main></body></html>';
@@ -147,7 +140,7 @@ const r1Fixture = async (withVideo: boolean, withPoster = true) => {
   return { root, out, page };
 };
 
-await test('С1 film: without the mp4 its page is untouched', async (t) => {
+await test('С1 film: without the videoTest.mp4 its page is untouched', async (t) => {
   const { root, out, page } = await r1Fixture(false);
   t.after(() => rm(root, { recursive: true, force: true }));
   assert.equal(await addGuideVideo(out, root, BLOCK_R1), false);
@@ -163,18 +156,18 @@ await test('С1 film: the player gets its file, captions, poster and part mode',
     html,
     /id="guide-video-chapters" data-file="block-r1-720p\.mp4" data-vtt="block-r1\.vtt" data-aria="[^"]+" data-steps="0" data-poster="block-r1-poster\.jpg">\[\{"n":0,/u,
   );
-  await assertGuideVideoAssets(out, 'block-r1');
+  await videoTest.assertGuideVideoAssets(out, 'block-r1');
 });
 
 await test('С1 film manifest matches its release assets, subtitles, chapters and poster', async () => {
   const dir = resolve(import.meta.dirname, '../../../../../video/block-r1');
-  const manifest = await readMasterManifest(dir);
+  const manifest = await videoTest.readMasterManifest(dir);
   assert.match(manifest.sha256, /^[0-9a-f]{64}$/u);
   assert.match(manifest.master.sha256, /^[0-9a-f]{64}$/u);
   assert.ok(manifest.sha256.startsWith(manifest.version));
   assert.equal(manifest.url, mediaUrl(manifest.file, manifest.sha256));
-  assertMasterPin(manifest.master);
-  const chapters = await readFilmChapters(dir, 'block-r1');
+  videoTest.assertMasterPin(manifest.master);
+  const chapters = await videoTest.readFilmChapters(dir, 'block-r1');
   assert.deepEqual(
     chapters.map((chapter) => chapter.n),
     [0, 1, 2, 3, 4, 5, 6, 7],
@@ -187,12 +180,12 @@ await test('С1 film manifest matches its release assets, subtitles, chapters an
 });
 
 /**
- * The C2 film: tracked manifest, captions, chapters and poster under video/block-r2/, mp4 under
+ * The C2 film: tracked manifest, captions, chapters and poster under video/block-r2/, videoTest.mp4 under
  * the shared video dir.
  */
 const r2Fixture = async (withVideo: boolean) => {
   const root = await mkdtemp(join(tmpdir(), 'guide-video-r2-'));
-  await copyGuideAssets(root);
+  await videoTest.copyGuideAssets(root);
   await mkdir(join(root, 'video/block-r2'), { recursive: true });
   for (const file of ['block-r2.vtt', 'block-r2.chapters.json', 'block-r2-poster.jpg']) {
     await cp(resolve('video/block-r2', file), join(root, 'video/block-r2', file));
@@ -201,12 +194,12 @@ const r2Fixture = async (withVideo: boolean) => {
     join(root, BLOCK_R2.manifest),
     JSON.stringify({
       file: 'block-r2-720p.mp4',
-      sha256: sha256(mp4),
-      size: mp4.length,
-      url: mediaUrl('block-r2-720p.mp4', sha256(mp4)),
+      sha256: sha256(videoTest.mp4),
+      size: videoTest.mp4.length,
+      url: mediaUrl('block-r2-720p.mp4', sha256(videoTest.mp4)),
     }),
   );
-  if (withVideo) await writeFile(join(root, GUIDE_VIDEO_DIR, 'block-r2-720p.mp4'), mp4);
+  if (withVideo) await writeFile(join(root, GUIDE_VIDEO_DIR, 'block-r2-720p.mp4'), videoTest.mp4);
   const out = join(root, 'out');
   await mkdir(join(out, 'guides'), { recursive: true });
   const page = '<html><head></head><body><main id="guide-content"></main></body></html>';
@@ -214,7 +207,7 @@ const r2Fixture = async (withVideo: boolean) => {
   return { root, out, page };
 };
 
-await test('С2 film: without the mp4 its page is untouched', async (t) => {
+await test('С2 film: without the videoTest.mp4 its page is untouched', async (t) => {
   const { root, out, page } = await r2Fixture(false);
   t.after(() => rm(root, { recursive: true, force: true }));
   assert.equal(await addGuideVideo(out, root, BLOCK_R2), false);
@@ -230,18 +223,18 @@ await test('С2 film: the player gets its file, captions, poster and part mode',
     html,
     /id="guide-video-chapters" data-file="block-r2-720p\.mp4" data-vtt="block-r2\.vtt" data-aria="[^"]+" data-steps="0" data-poster="block-r2-poster\.jpg">\[\{"n":0,/u,
   );
-  await assertGuideVideoAssets(out, 'block-r2');
+  await videoTest.assertGuideVideoAssets(out, 'block-r2');
 });
 
 await test('С2 film manifest matches its release assets, subtitles, chapters and poster', async () => {
   const dir = resolve(import.meta.dirname, '../../../../../video/block-r2');
-  const manifest = await readMasterManifest(dir);
+  const manifest = await videoTest.readMasterManifest(dir);
   assert.match(manifest.sha256, /^[0-9a-f]{64}$/u);
   assert.match(manifest.master.sha256, /^[0-9a-f]{64}$/u);
   assert.ok(manifest.sha256.startsWith(manifest.version));
   assert.equal(manifest.url, mediaUrl(manifest.file, manifest.sha256));
-  assertMasterPin(manifest.master);
-  const chapters = await readFilmChapters(dir, 'block-r2');
+  videoTest.assertMasterPin(manifest.master);
+  const chapters = await videoTest.readFilmChapters(dir, 'block-r2');
   assert.deepEqual(
     chapters.map((chapter) => chapter.n),
     [0, 1, 2, 3, 4, 5, 6, 7],

@@ -1,14 +1,13 @@
-// jscpd:ignore-start — both stage modules use the same contract assertions and guide types.
 import assert from 'node:assert/strict';
+
+import type { LearnerGuides, LearnerStep } from '../../learner-guide-types.ts';
 import { pairViolations } from '../rules/course-rules-test-support.ts';
 import {
-  prose,
-  examples,
   collapsedAction,
+  examples,
+  prose,
   stepDisclosures,
 } from './learner-guide-contract-common.ts';
-import type { LearnerGuides, LearnerStep } from '../../learner-guide-types.ts';
-// jscpd:ignore-end
 
 const scenarioRows = (text: string) =>
   text.split('\n').filter((line) => /^\| (?!Сценарий|---)/u.test(line));
@@ -65,9 +64,10 @@ const assertStageTwoDraft = (guides: LearnerGuides): string => {
 const assertStageTwoCorrections = (guides: LearnerGuides, sample: string): void => {
   const resetStep = guides['2'].steps.find((step) => step.title.startsWith('Проверьте черновик'));
   assert.ok(resetStep, 'step 2 reset step is missing');
-  const corrected = resetStep.trouble.match(
-    /<summary>Полный образец specification\.md · восемь сценариев<\/summary>[\s\S]*?<code>([\s\S]*?)<\/code>/u,
-  )?.[1];
+  const corrected =
+    /<summary>Полный образец specification\.md · восемь сценариев<\/summary>[\s\S]*?<code>([\s\S]*?)<\/code>/u.exec(
+      resetStep.trouble,
+    )?.[1];
   assert.ok(
     corrected,
     'step 2 corrected sample must contain the complete eight-scenario specification',
@@ -85,8 +85,8 @@ const assertStageTwoCorrections = (guides: LearnerGuides, sample: string): void 
     );
   }
   const answers =
-    resetStep.trouble.match(
-      /<table>\s*<caption>Пять ошибок учебного черновика<\/caption>[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/u,
+    /<table>\s*<caption>Пять ошибок учебного черновика<\/caption>[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/u.exec(
+      resetStep.trouble,
     )?.[1] ?? '';
   const answerRows = [...answers.matchAll(/<tr>([\s\S]*?)<\/tr>/gu)].map((match) => match[1]!);
   assert.equal(
@@ -95,7 +95,7 @@ const assertStageTwoCorrections = (guides: LearnerGuides, sample: string): void 
     'step 2 answer table must contain exactly five correction rows',
   );
   assert.deepEqual(
-    answerRows.map((row) => row.match(/^<td>(.*?)<\/td>/u)?.[1]),
+    answerRows.map((row) => /^<td>(.*?)<\/td>/u.exec(row)?.[1]),
     ['Лишнее', 'Пропущено', 'Числа', 'Противоречие', 'Принятое раньше'],
     'step 2 answer table must cover all five review questions',
   );
@@ -204,7 +204,7 @@ const assertStageTwoEntry = (guides: LearnerGuides): void => {
 
 const assertStageTwoSeparateEntry = (guides: LearnerGuides, secondEntry: LearnerStep): void => {
   const r2Separate = stepDisclosures(secondEntry).filter(
-    (action) => collapsedAction(action) && /Отдельный старт/u.test(action),
+    (action) => collapsedAction(action) && action.includes('Отдельный старт'),
   );
   assert.equal(r2Separate.length, 1, '2: the separate-start block must appear exactly once');
   assert.match(

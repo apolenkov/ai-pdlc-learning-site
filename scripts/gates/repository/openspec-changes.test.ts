@@ -92,6 +92,6 @@ await test('a change with every task ticked is archived', async () => {
   assert.deepEqual(
     finished,
     [],
-    `Every task is ticked in: ${finished.join(', ')}. Run \`npx --yes @fission-ai/openspec@2.3.0 archive <name> --yes\` for each.`,
+    `Every task is ticked in: ${finished.join(', ')}. Run \`npx openspec archive <name> --yes\` for each.`,
   );
 });

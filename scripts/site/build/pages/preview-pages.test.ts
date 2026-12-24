@@ -2,14 +2,14 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import fs, { createReadStream, type ReadStream } from 'node:fs';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
-import { createServer, get, type ServerResponse } from 'node:http';
+import { get, type ServerResponse } from 'node:http';
 import { syncBuiltinESMExports } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { mock, test } from 'node:test';
 
 import { PUBLIC_BASE_PATH } from '../../../i18n/bilingual/bilingual-locales.ts';
-import { portOf, requestOutcome } from '../../../lib/command-test-support.ts';
+import { portOf, requestOutcome, serveForTest } from '../../../lib/command-test-support.ts';
 import { parseRange, resolveRequest, send, startPreview } from './preview-pages.ts';
 
 const site = await mkdtemp(join(tmpdir(), 'preview-pages-'));
@@ -142,16 +142,10 @@ const listen = async (
   t: test.TestContext,
   handle: (response: ServerResponse) => void,
 ): Promise<string> => {
-  const server = createServer((_request, response) => {
+  const origin = await serveForTest(t, (_request, response) => {
     handle(response);
   });
-  server.listen(0, '127.0.0.1');
-  await once(server, 'listening');
-  t.after(() => {
-    server.closeAllConnections();
-    server.close();
-  });
-  return `http://127.0.0.1:${portOf(server)}/`;
+  return `${origin}/`;
 };
 
 await test(

@@ -5,7 +5,7 @@ import test from 'node:test';
 
 import { EXAMPLE_MARKDOWN } from '../../guides/guide-content.ts';
 import { withoutTags } from '../../lib/html-text.ts';
-import { openBuiltSitePage } from '../../site/pages/browser-test-support.ts';
+import { openBuiltSitePage, waitForPaint } from '../../site/pages/browser-test-support.ts';
 import { PUBLIC_COURSE_PAGES } from '../public-course-pages.ts';
 import { isRussianCode } from '../source-text/russian-catalog-test-support.ts';
 import {
@@ -399,16 +399,7 @@ await test('the built DOM preserves code and pre text across all 51 EN/RU route 
       const outputPath = locale === 'en' && route === 'index.html' ? route : `${locale}/${route}`;
       await page.goto(`${origin}/${outputPath}`, { waitUntil: 'domcontentloaded' });
       await page.waitForNetworkIdle({ idleTime: 100, timeout: 5_000 });
-      await page.evaluate(
-        () =>
-          new Promise<void>((done) =>
-            requestAnimationFrame(() =>
-              requestAnimationFrame(() => {
-                done();
-              }),
-            ),
-          ),
-      );
+      await waitForPaint(page);
       localeNodes.push(
         await page.$$eval('pre,code:not(pre code)', (elements) =>
           elements.map((element) => {

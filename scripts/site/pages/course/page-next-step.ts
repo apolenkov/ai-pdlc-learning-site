@@ -111,42 +111,83 @@ const valueFor = (record: object, id: string): unknown => {
   return undefined;
 };
 
+interface PendingValue {
+  value: unknown;
+  key: string;
+  source: string;
+}
+interface LinkWalk {
+  readonly stack: PendingValue[];
+  readonly links: GuideLink[];
+}
+
+const visitStringValue = (walk: LinkWalk, value: string, item: PendingValue): void => {
+  if (item.key === 'href') addLink(value, item.source, walk.links);
+  collectFromString(value, item.source, walk.links);
+};
+
+const pushTupleLinks = (walk: LinkWalk, value: readonly unknown[], source: string): void => {
+  if (!isTupleList(value)) return;
+  for (const tuple of value)
+    if (Array.isArray(tuple) && typeof tuple[1] === 'string') addLink(tuple[1], source, walk.links);
+};
+
+const pushArrayChildren = (walk: LinkWalk, value: readonly unknown[], source: string): void => {
+  for (const [index, child] of value.entries())
+    walk.stack.push({ value: child, key: String(index), source: `${source}[${index}]` });
+};
+
+const pushObjectChildren = (walk: LinkWalk, value: object, source: string): void => {
+  for (const [keyName, child] of Object.entries(value))
+    walk.stack.push({ value: child, key: keyName, source: `${source}.${keyName}` });
+};
+
+const visitLinkValue = (walk: LinkWalk, item: PendingValue | undefined): void => {
+  if (!item) return;
+  if (typeof item.value === 'string') {
+    visitStringValue(walk, item.value, item);
+    return;
+  }
+  if (Array.isArray(item.value)) {
+    pushTupleLinks(walk, item.value, item.source);
+    pushArrayChildren(walk, item.value, item.source);
+    return;
+  }
+  if (typeof item.value !== 'object' || item.value === null) return;
+  pushObjectChildren(walk, item.value, item.source);
+};
+
+const initialGuideValues = (id: string, stages: ReadonlyMap<string, unknown>): PendingValue[] => {
+  const stack: PendingValue[] = [];
+  const stage = stages.get(id);
+  if (stage !== undefined) stack.push({ value: stage, key: '', source: `${id}.stage` });
+  const roots: PendingValue[] = [
+    {
+      key: 'prerequisites',
+      value: valueFor(guideContent.prerequisites, id),
+      source: `${id}.prerequisites`,
+    },
+    {
+      key: 'accessPreparation',
+      value: valueFor(guideContent.accessPreparation, id),
+      source: `${id}.accessPreparation`,
+    },
+    {
+      key: 'guideReferences',
+      value: valueFor(guideContent.guideReferences, id),
+      source: `${id}.guideReferences`,
+    },
+  ];
+  for (const root of roots) if (root.value !== undefined) stack.push(root);
+  return stack;
+};
+
 /** Every page link a guide page renders from its stage, preparation card and source list. */
 const linksOfGuide = (id: string, stages: ReadonlyMap<string, unknown>): GuideLink[] => {
   const links: GuideLink[] = [];
-  const stack: { value: unknown; key: string; source: string }[] = [];
-  const stage = stages.get(id);
-  if (stage !== undefined) stack.push({ value: stage, key: '', source: `${id}.stage` });
-  const roots: [string, unknown, string][] = [
-    ['prerequisites', valueFor(guideContent.prerequisites, id), `${id}.prerequisites`],
-    ['accessPreparation', valueFor(guideContent.accessPreparation, id), `${id}.accessPreparation`],
-    ['guideReferences', valueFor(guideContent.guideReferences, id), `${id}.guideReferences`],
-  ];
-  for (const [key, value, source] of roots)
-    if (value !== undefined) stack.push({ value, key, source });
-  while (stack.length > 0) {
-    const item = stack.pop();
-    if (!item) continue;
-    const { value, key, source } = item;
-    if (typeof value === 'string') {
-      if (key === 'href') addLink(value, source, links);
-      collectFromString(value, source, links);
-      continue;
-    }
-    if (Array.isArray(value)) {
-      // A [label, href] pair gives its link here; links inside its texts are read below.
-      if (isTupleList(value))
-        for (const tuple of value)
-          if (Array.isArray(tuple) && typeof tuple[1] === 'string')
-            addLink(tuple[1], source, links);
-      for (const [index, child] of value.entries())
-        stack.push({ value: child, key: String(index), source: `${source}[${index}]` });
-      continue;
-    }
-    if (typeof value !== 'object' || value === null) continue;
-    for (const [keyName, child] of Object.entries(value))
-      stack.push({ value: child, key: keyName, source: `${source}.${keyName}` });
-  }
+  const stack = initialGuideValues(id, stages);
+  const walk: LinkWalk = { stack, links };
+  while (stack.length > 0) visitLinkValue(walk, stack.pop());
   return links;
 };
 
@@ -193,35 +234,44 @@ export const navigationLabels = (locale: Locale, root: string = ROOT): Navigatio
 export const nextStepLabel = ({ step }: NextStepLink, labels: NavigationLabels): string =>
   step ? labels.next(step) : labels.map;
 
-export const planNextSteps = (): NextStepPlan => {
+const recordReferrer = (referrer: Map<string, string>, page: string, id: string): void => {
+  if (!NEXT_STEP_PAGE_PATHS.includes(page) || referrer.has(page)) return;
+  referrer.set(page, id);
+};
+
+const firstReferrers = (): Map<string, string> => {
   const stages = new Map<string, unknown>(Object.entries(guideContent.stages));
   const referrer = new Map<string, string>();
   for (const entry of routeEntries) {
-    for (const link of linksOfGuide(entry.id, stages)) {
-      if (!NEXT_STEP_PAGE_PATHS.includes(link.page) || referrer.has(link.page)) continue;
-      referrer.set(link.page, entry.id);
-    }
+    for (const link of linksOfGuide(entry.id, stages))
+      recordReferrer(referrer, link.page, entry.id);
   }
-  const plan = new Map<string, NextStepLink>();
-  for (const page of NEXT_STEP_PAGE_PATHS) {
-    const referrerId = referrer.get(page);
-    const step = routeEntries.find((entry) => entry.id === referrerId);
-    if (referrerId && step) {
-      plan.set(page, {
-        page,
-        referrer: referrerId,
-        href: relativeHref(page, `guides/${step.href}`),
-        step,
-      });
-      continue;
-    }
-    plan.set(page, {
+  return referrer;
+};
+
+const nextStepLinkOf = (page: string, referrer: ReadonlyMap<string, string>): NextStepLink => {
+  const referrerId = referrer.get(page);
+  const step = routeEntries.find((entry) => entry.id === referrerId);
+  if (referrerId && step) {
+    return {
       page,
-      referrer: null,
-      href: `${relativeHref(page, 'index.html')}#sdlc`,
-      step: null,
-    });
+      referrer: referrerId,
+      href: relativeHref(page, `guides/${step.href}`),
+      step,
+    };
   }
+  return {
+    page,
+    referrer: null,
+    href: `${relativeHref(page, 'index.html')}#sdlc`,
+    step: null,
+  };
+};
+
+export const planNextSteps = (): NextStepPlan => {
+  const referrer = firstReferrers();
+  const plan = new Map<string, NextStepLink>();
+  for (const page of NEXT_STEP_PAGE_PATHS) plan.set(page, nextStepLinkOf(page, referrer));
   return plan;
 };
 
@@ -242,23 +292,60 @@ const withoutReturnFooter = (html: string, page: string): string => {
   return html.replace(footer[0], '');
 };
 
-const addPageNavigation = (
-  html: string,
-  page: string,
-  next: NextStepLink,
-  locale: Locale,
-  labels: NavigationLabels,
-): string => {
-  let content = withoutReturnFooter(html, page);
+interface NextStepUpdate {
+  readonly path: string;
+  readonly page: string;
+  readonly next: NextStepLink;
+  readonly locale: Locale;
+  readonly labels: NavigationLabels;
+}
+
+const addPageNavigation = (html: string, update: NextStepUpdate): string => {
+  let content = withoutReturnFooter(html, update.page);
   if (!content.includes('next-step.css'))
     content = content.replace(
       '</head>',
-      `  <link rel="stylesheet" href="${rootPrefix(page)}next-step.css">\n</head>`,
+      `  <link rel="stylesheet" href="${rootPrefix(update.page)}next-step.css">\n</head>`,
     );
   const end = content.lastIndexOf('</main>');
-  if (end < 0) throw new Error(`No main element for next step: ${locale}/${page}`);
-  const nav = pageNavigation(page, next, labels);
+  if (end < 0) throw new Error(`No main element for next step: ${update.locale}/${update.page}`);
+  const nav = pageNavigation(update.page, update.next, update.labels);
   return `${content.slice(0, end)}  ${nav}\n${content.slice(end)}`;
+};
+
+const updateNextStepPage = (
+  result: readonly BuildEntry[],
+  update: NextStepUpdate,
+): BuildEntry[] => {
+  const index = result.findIndex((entry) => entry.path === update.path);
+  const entry = index < 0 ? undefined : result[index];
+  if (!entry) throw new Error(`Missing content page for next step: ${update.path}`);
+  const content = 'content' in entry ? entry.content : readFileSync(entry.from, 'utf8');
+  const replaced = { path: update.path, content: addPageNavigation(content, update) };
+  return result.map((item, at) => (at === index ? replaced : item));
+};
+
+interface LocaleUpdate {
+  readonly root: string;
+  readonly locale: Locale;
+  readonly localized: boolean;
+  readonly plan: NextStepPlan;
+}
+
+const addLocaleNavigation = (result: readonly BuildEntry[], update: LocaleUpdate): BuildEntry[] => {
+  let nextResult: BuildEntry[] = [...result];
+  const labels = navigationLabels(update.locale, update.root);
+  for (const next of update.plan.values()) {
+    const path = update.localized ? `${update.locale}/${next.page}` : next.page;
+    nextResult = updateNextStepPage(nextResult, {
+      path,
+      page: next.page,
+      next,
+      locale: update.locale,
+      labels,
+    });
+  }
+  return nextResult;
 };
 
 /** Add the lesson footer block to each localized copy of every target page. */
@@ -274,20 +361,8 @@ export const addNextStepNavigation = (
   } = {},
 ): BuildEntry[] => {
   const plan = planNextSteps();
-  const result = entries.slice();
-  for (const locale of locales) {
-    const labels = navigationLabels(locale, root);
-    for (const next of plan.values()) {
-      const path = localized ? `${locale}/${next.page}` : next.page;
-      const index = result.findIndex((entry) => entry.path === path);
-      const entry = index < 0 ? undefined : result[index];
-      if (!entry) throw new Error(`Missing content page for next step: ${path}`);
-      const content = 'content' in entry ? entry.content : readFileSync(entry.from, 'utf8');
-      result[index] = {
-        path,
-        content: addPageNavigation(content, next.page, next, locale, labels),
-      };
-    }
-  }
-  return result;
+  return locales.reduce(
+    (result, locale) => addLocaleNavigation(result, { root, locale, localized, plan }),
+    entries.slice(),
+  );
 };

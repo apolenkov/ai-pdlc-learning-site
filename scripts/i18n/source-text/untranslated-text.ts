@@ -73,12 +73,12 @@ const ONE_CODE_WORD = /^[^A-Z\s]\S*$/u;
 const RENDERER = `${SITE}guides/renderer/`;
 /** The build runs the other modules of this folder, so their text is in the pages; a test compares the list with the bundle. */
 export const BROWSER_RENDERERS: ReadonlySet<string> = new Set([
-  'copy-buttons.ts',
-  'figures.ts',
-  'mode-switch.ts',
-  'name-breaks.ts',
-  'screenshot-dialog.ts',
-  'toc-current.ts',
+  'figures/figures.ts',
+  'figures/screenshot-dialog.ts',
+  'page/mode-switch.ts',
+  'page/toc-current.ts',
+  'text/copy-buttons.ts',
+  'text/name-breaks.ts',
 ]);
 
 export type ScriptText = Readonly<{ file: string; text: string }>;
