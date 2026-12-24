@@ -4749,11 +4749,6 @@
       "count": 1
     }
   },
-  "video/block-dark-factory/film/kit/sketches.js": {
-    "sonarjs/comment-regex": {
-      "count": 1
-    }
-  },
   "video/block-dark-factory/film/tools/assemble.ts": {
     "@typescript-eslint/restrict-template-expressions": {
       "count": 1
