@@ -47,7 +47,7 @@ const minify = (s: string) => s.replace(/>\s+</g, '><').trim();
 
 /** The text of kit/sketches.js comes from "sketch name, SVG path" pairs in the given order. */
 export const bundle = (sketches: [name: string, file: string][]) =>
-  '/* ГЕНЕРИРУЕТСЯ: node tools/build-sketches.ts из assets/sketches/*.svg. Руками не править. */\n' +
+  '/* GENERATED: node tools/build-sketches.ts from assets/sketches/*.svg. Do not edit by hand. */\n' +
   'window.SKETCHES = {\n' +
   sketches
     .map(

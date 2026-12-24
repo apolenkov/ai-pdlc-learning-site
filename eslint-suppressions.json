@@ -6738,31 +6738,6 @@
       "count": 1
     }
   },
-  "video/landing-route/film/work/scenes/01.js": {
-    "sonarjs/comment-regex": {
-      "count": 8
-    }
-  },
-  "video/landing-route/film/work/scenes/02.js": {
-    "sonarjs/comment-regex": {
-      "count": 9
-    }
-  },
-  "video/landing-route/film/work/scenes/03.js": {
-    "sonarjs/comment-regex": {
-      "count": 2
-    }
-  },
-  "video/landing-route/film/work/scenes/04.js": {
-    "sonarjs/comment-regex": {
-      "count": 3
-    }
-  },
-  "video/landing-route/film/work/scenes/05.js": {
-    "sonarjs/comment-regex": {
-      "count": 2
-    }
-  },
   "video/landing-route/pilot-en/capture.ts": {
     "max-depth": {
       "count": 1
