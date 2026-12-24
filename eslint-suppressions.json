@@ -670,11 +670,6 @@
       "count": 2
     }
   },
-  "scripts/gates/repository/boundaries-gate.test.ts": {
-    "@typescript-eslint/use-unknown-in-catch-callback-variable": {
-      "count": 1
-    }
-  },
   "scripts/gates/repository/openspec-changes.test.ts": {
     "max-depth": {
       "count": 2

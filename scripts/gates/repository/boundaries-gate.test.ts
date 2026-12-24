@@ -233,24 +233,25 @@ await test('the coverage gate counts an unloaded production file as uncovered an
       }
     };
     const gate = () =>
-      run('node', [c8, '--config', coverageConfig, 'node', '--test', 'scripts/loaded.test.ts'], {
-        cwd: project,
-        // Clean env: the outer runner's NODE_TEST_CONTEXT/NODE_V8_COVERAGE must not leak into the inner run.
-        env: { PATH: process.env.PATH, HOME: project },
-        timeout: 60_000,
-      }).then(
-        () => 0,
-        (error: { code?: number }) => error.code ?? 1,
+      asCommandResult(
+        run('node', [c8, '--config', coverageConfig, 'node', '--test', 'scripts/loaded.test.ts'], {
+          cwd: project,
+          // Clean env: the outer runner's NODE_TEST_CONTEXT/NODE_V8_COVERAGE must not leak into the inner run.
+          env: { PATH: process.env.PATH, HOME: project },
+          timeout: 60_000,
+        }),
       );
     await write();
-    assert.equal(await gate(), 0, 'a fully covered project passes the floor');
+    const covered = await gate();
+    assert.equal(covered.status, 0, `a fully covered project passes the floor: ${covered.output}`);
     files['scripts/unloaded.ts'] =
       Array.from({ length: 40 }, (_, i) => `export const f${i} = () => ${i};`).join('\n') + '\n';
     await write();
+    const unloaded = await gate();
     assert.notEqual(
-      await gate(),
+      unloaded.status,
       0,
-      'an unloaded production file must pull coverage below the floor',
+      `an unloaded production file must pull coverage below the floor: ${unloaded.output}`,
     );
   } finally {
     await rm(project, { recursive: true, force: true });
