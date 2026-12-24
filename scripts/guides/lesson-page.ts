@@ -1,11 +1,14 @@
 import type { Hero } from '../../docs/pages/sdlc-development/guides/renderer/hero.ts';
 import { renderLesson } from '../../docs/pages/sdlc-development/guides/renderer/lesson.ts';
 import { isGuideId } from '../../docs/pages/sdlc-development/guides/renderer/common.ts';
-import { decodeHtmlEntities } from '../../docs/pages/sdlc-development/i18n/core.ts';
 import { renderLessonCrumbs } from '../../docs/pages/sdlc-development/route-strip/crumbs.ts';
 import { renderLessonStrip } from '../../docs/pages/sdlc-development/route-strip/strip.ts';
 import type { GuideId } from '../learner-guide-types.ts';
-import { escapeHtml, placeOfNavigation } from '../site/navigation/site-navigation-contract.ts';
+import {
+  escapeHtml,
+  navigationLink,
+  placeOfNavigation,
+} from '../site/navigation/site-navigation-contract.ts';
 import { stageLinkOf } from '../site/navigation/stages-menu.ts';
 import { guideContent } from './guide-content.ts';
 
@@ -69,7 +72,7 @@ const SITE_NAV = /<nav\b[^>]*data-global-nav[\s\S]*?<\/nav>/u;
 
 const renderRoute = (html: string, stage: string): string => {
   const nav = SITE_NAV.exec(html)?.[0] ?? '';
-  const home = /<a\b[^>]*data-global-home[^>]*\bhref="([^"]*)"[^>]*>([^<]*)<\/a>/u.exec(nav);
+  const home = navigationLink(nav, 'data-global-home');
   if (!home) throw new Error(`Lesson ${stage} has no home link in its menu`);
   const place = placeOfNavigation(nav);
   if (place === undefined || place === 'help')
@@ -77,7 +80,7 @@ const renderRoute = (html: string, stage: string): string => {
   const strip = renderLessonStrip(stage, bodyData(html, 'course'));
   const crumbs = renderLessonCrumbs(
     { step: stage, stage: stageLinkOf(nav, place), inside: place.mark === 'location' },
-    { label: decodeHtmlEntities(home[2] ?? '').trim(), href: home[1] ?? '' },
+    home,
   );
   return (
     (html.includes('id="step-toc"')

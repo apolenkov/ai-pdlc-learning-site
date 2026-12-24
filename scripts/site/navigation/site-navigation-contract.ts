@@ -1,4 +1,5 @@
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
+import { decodeHtmlEntities } from '../../../docs/pages/sdlc-development/i18n/core.ts';
 import type { StagePlace } from './course-stages.ts';
 import { escapeHtml, PUBLIC_ROOT } from './navigation-html.ts';
 import {
@@ -147,6 +148,18 @@ export const replaceSiteNavigation = (html: string, target: NavigationTarget): s
 export const placeOfNavigation = (nav: string): MenuPlace | undefined => {
   const value = /^<nav\b[^>]*\sdata-place="([^"]*)"/u.exec(nav)?.[1];
   return value === 'help' ? value : parsePlaceMark(value ?? '');
+};
+
+/** A link of a built menu by its attribute. */
+export const navigationLink = (
+  nav: string,
+  attribute: string,
+): { label: string; href: string } | undefined => {
+  const link = new RegExp(`<a\\b[^>]*\\s${attribute}[^>]*\\shref="([^"]*)"[^>]*>([^<]*)</a>`, 'u');
+  const [, href, text] = link.exec(nav) ?? [];
+  return href === undefined || text === undefined
+    ? undefined
+    : { label: decodeHtmlEntities(text).trim(), href };
 };
 
 /** The target of a built navigation block. */
