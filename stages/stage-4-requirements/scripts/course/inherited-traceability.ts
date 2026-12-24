@@ -111,18 +111,43 @@ type SpecTraceabilityContext = Readonly<{
   specPath: string;
   rows: readonly TraceabilityRow[];
   provenance: PlanningProvenance;
+  changeOwnedRequirements: ReadonlySet<string>;
 }>;
 
 async function assertSpecTraceability(context: SpecTraceabilityContext): Promise<void> {
-  const { projectRoot, specPath, rows, provenance } = context;
+  const { projectRoot, specPath, rows, provenance, changeOwnedRequirements } = context;
   const activeChange = provenance.imports.activeChanges.find((change) =>
     specPath.startsWith(`openspec/changes/${change}/specs/`),
   );
   const owner = activeChange ?? "main specs";
   const spec = await requireInheritedFile(projectRoot, specPath, provenance.imports.activeChanges);
   requirementNames(spec, specPath).forEach((requirement) => {
+    // After `openspec archive` the main spec also holds the requirements of an inherited
+    // Change; that Change owns their rows, so the main-spec owner must not repeat them.
+    if (activeChange === undefined && changeOwnedRequirements.has(requirement)) return;
     assertRequirementRow({ rows, requirement, specPath, owner, activeChange, provenance });
   });
+}
+
+async function changeOwnedRequirementNames(
+  projectRoot: string,
+  specPaths: readonly string[],
+  provenance: PlanningProvenance,
+): Promise<ReadonlySet<string>> {
+  const ownedSpecPaths = specPaths.filter((path) =>
+    provenance.imports.activeChanges.some((change) =>
+      path.startsWith(`openspec/changes/${change}/specs/`),
+    ),
+  );
+  const ownedNames = await ownedSpecPaths.reduce(
+    async (previous, path) => {
+      const names = await previous;
+      const spec = await requireInheritedFile(projectRoot, path, provenance.imports.activeChanges);
+      return [...names, ...requirementNames(spec, path)];
+    },
+    Promise.resolve([] as string[]),
+  );
+  return new Set(ownedNames);
 }
 
 export async function assertInheritedTraceability(
@@ -134,8 +159,19 @@ export async function assertInheritedTraceability(
   const specPaths = provenance.files
     .map(({ path }) => path)
     .filter((path) => isInheritedSpecPath(path, provenance));
+  const changeOwnedRequirements = await changeOwnedRequirementNames(
+    projectRoot,
+    specPaths,
+    provenance,
+  );
   await specPaths.reduce(async (previous, specPath) => {
     await previous;
-    await assertSpecTraceability({ projectRoot, specPath, rows, provenance });
+    await assertSpecTraceability({
+      projectRoot,
+      specPath,
+      rows,
+      provenance,
+      changeOwnedRequirements,
+    });
   }, Promise.resolve());
 }

@@ -97,7 +97,7 @@ export const guideReferences: GuideContent['guideReferences'] = {
     ['Corporate course resources', '../corporate-resources.html#kilo-vscode', 'resources'],
     [
       'Training sample meta-repository on GitHub',
-      'https://github.com/apolenkov/ai-pdlc-learning-site/tree/587bd5d20f517ca6083f9affc6acf33893796d25',
+      'https://github.com/apolenkov/ai-pdlc-learning-site/tree/5009ed356bc2cfdf240763c7ae78486e15581be8',
       'reference',
     ],
   ],

@@ -7,7 +7,7 @@
   "You will see empty output if there are no findings.": "תראו פלט ריק, אם אין הערות.",
   "You will see a message about switching to the assigned branch.": "תראו הודעה על מעבר לענף שהוקצה.",
   "You will see a forty-character SHA; compare it with": "תראו SHA בן ארבעים תווים; השוו אותו עם",
-  "You will see a successful check result for the checkout, not for the staging folder.": "תראו תוצאת בדיקה מוצלחת של ה-checkout, לא של תיקיית האיסוף.",
+  "You will see a successful check result for the checkout, not for the staging folder.": "תראו תוצאת בדיקה מוצלחת של ה-checkout, לא של תיקיית ה-staging.",
   "Pointer to the Store": "מצביע ל-Store",
   "Use the condition from the block below as the training prompt for the model. You will record the range in the change file in step 8 and add a link to the change file or MR in Jira after pushing the branch in step 10. The full example is the set with add-reset-and-years-term and add-payment-summary, which includes the payment, total amount, and overpayment. The short route is the set without add-payment-summary. Use only the actual fields and scenarios.": "השתמשו בתנאי מהבלוק שלמטה כבקשה למודל לתרגול. את הטווח תרשמו בקובץ השינוי בשלב 8, ואת הקישור לקובץ השינוי או ל-MR תוסיפו ב-Jira אחרי דחיפת הענף בשלב 10. הדוגמה המלאה היא המערך עם add-reset-and-years-term ו-add-payment-summary, שכולל תשלום, סכום כולל ותשלום יתר. המסלול הקצר הוא המערך בלי add-payment-summary. השתמשו רק בשדות ובתרחישים בפועל.",
   "Clarify the requirements with the model and check the answers.": "הבהירו את הדרישות עם המודל ובדקו את התשובות.",
