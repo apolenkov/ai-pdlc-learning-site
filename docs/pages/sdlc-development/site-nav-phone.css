@@ -210,10 +210,11 @@
   :root:root body .step-list > li > * { grid-column: 1; justify-self: start; }
   :root:root body .step-list > li > .step-copy { justify-self: stretch; }
   :root:root body .step-list > li > .step-copy > h3 { min-height: 36px; padding-block-start: var(--course-space-1); padding-inline-start: calc(36px + var(--course-space-3)); }
-  :root:root body :is(.beginner-extra, .step-trouble) { padding-inline: 0; border-inline-width: 0; }
-  :root:root body :is(.beginner-extra__body, .beginner-extra__body > div, .step-trouble > div, .terminal-copy),
-  :root:root body :is(.step-additional div:not([class]), .step-model__body, .git-process) { padding-inline: 0; }
+  /* Only the lessons: other pages keep the paddings of the same boxes. */
+  :root:root body:has(.step-list) :is(.beginner-extra, .step-trouble) { padding-inline: 0; border-inline-width: 0; }
+  :root:root body:has(.step-list) :is(.beginner-extra__body, .beginner-extra__body > div, .step-trouble > div, .terminal-copy),
+  :root:root body:has(.step-list) :is(.step-additional div:not([class]), .step-model__body, .git-process) { padding-inline: 0; }
   /* A list that carries a command or a table gives it the whole line; the markers go into the text. */
-  :root:root body main :is(ul, ol):has(table, pre) { padding-inline-start: 0; list-style-position: inside; }
+  :root:root body:has(.step-list) main :is(ul, ol):has(table, pre) { padding-inline-start: 0; list-style-position: inside; }
 }
 }

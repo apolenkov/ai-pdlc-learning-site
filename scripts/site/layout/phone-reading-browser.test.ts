@@ -136,6 +136,16 @@ const checkOnPhone = async (
   if (strip) assert.equal(await clippedTitle(page), '', path);
 };
 
+/** The rules of the lesson steps leave the boxes of the other pages alone. */
+const checkForeignBoxes = async (page: Page, address: string): Promise<void> => {
+  await page.goto(address, { waitUntil: 'load' });
+  const paddings = await page.$$eval('.terminal-copy, .beginner-extra__body', (boxes) =>
+    boxes.map((box) => getComputedStyle(box).paddingInlineStart),
+  );
+  assert.ok(paddings.length > 0, address);
+  assert.ok(!paddings.includes('0px'), `${address}: a box lost its padding`);
+};
+
 await test('examples lead back to their lesson, and a phone reads tables and titles whole', async (t) => {
   const site = await openBuiltSitePage(t, 'phone-reading-');
   await site.page.setViewport({ width: 360, height: 740 });
@@ -144,4 +154,5 @@ await test('examples lead back to their lesson, and a phone reads tables and tit
     await checkExamples(site.output, locale, pages);
     for (const path of pages) await checkOnPhone(site, `${locale}/${path}`);
   }
+  await checkForeignBoxes(site.page, `${site.origin}/en/guides/p4-metarepository.html`);
 });
