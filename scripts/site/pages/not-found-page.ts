@@ -14,7 +14,7 @@ import type { SiteEntry } from '../build/pages/course-pages.ts';
 import { escapeHtml } from '../navigation/site-navigation-contract.ts';
 
 const SOURCE = 'docs/pages/sdlc-development';
-/** The catalogs of the page text: data/i18n/<language>/not-found-01.json. */
+/** The catalogs of the page text: data/i18n/<language>/not-found/01.json. */
 const CATALOG = 'not-found';
 /** The only stylesheet of its own; it is published next to the page. */
 const OWN_STYLES = 'not-found.css';

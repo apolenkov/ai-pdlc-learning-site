@@ -1,11 +1,9 @@
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
 import { normalizeTranslationText, type TranslationDictionary } from '../core.ts';
-import { loadCatalog } from '../edition/catalogs.ts';
+import { hasCatalog, loadCatalog } from '../edition/catalogs.ts';
 
-// A catalog is <page path in lower case, / as ->-<part>.json. In `…-observed-2026-01.json` the year is in the
-// page's own name (observed-2026.md) and 01 is the part number the loader requires, not a date in a path.
-const directory = (root: string): string => join(root, 'data/i18n/he');
+// A catalog is the folders of the page path in lower case with the part number as file name: `guides/s1-git/01.json`.
+// In the catalog `…/observed-2026/01.json` the year is in the page's own name (observed-2026.md) and 01 is the
+// part number the loader requires, not a date in a path.
 const stem = (page: string): string =>
   page
     .replace(/\.html$/u, '')
@@ -13,7 +11,7 @@ const stem = (page: string): string =>
     .toLowerCase();
 
 export const hasHebrewPage = (page: string, root: string): boolean =>
-  existsSync(join(directory(root), stem(page) + '-01.json'));
+  hasCatalog(root, 'he', stem(page));
 
 /** Keys are kept as the text runs read them: without no-break spaces and line breaks. */
 const loadPhrases = (root: string, name: string): TranslationDictionary =>
