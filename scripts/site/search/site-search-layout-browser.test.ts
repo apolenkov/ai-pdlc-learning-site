@@ -24,7 +24,7 @@ const GOOD_SHIFT = 0.1;
 const PAUSE_MS = 700;
 
 const headerBoxes = (page: Page): Promise<number[][]> =>
-  page.$$eval('.site-topbar .language-switch, header.site-topbar', (found) =>
+  page.$$eval('.site-topbar .language-switch, .site-topbar', (found) =>
     found.map((element) => {
       const { x, y, width, height } = element.getBoundingClientRect();
       return [x, y, width, height].map(Math.round);
