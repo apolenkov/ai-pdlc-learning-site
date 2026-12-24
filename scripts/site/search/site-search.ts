@@ -174,7 +174,8 @@ export const searchScript = `
         script.remove();
         fail(new Error('search'));
       });
-      document.head.prepend(style);
+      // After the sheets of the page: a sheet put first would declare its layer below all of theirs.
+      document.head.append(style);
       document.head.append(script);
     });
 
@@ -214,6 +215,7 @@ export const searchScript = `
     await load();
     const { countLabel } = button.dataset;
     field.textContent = '';
+    field.removeAttribute('role');
     new window.PagefindUI({
       ...(countLabel && { translations: { one_result: countLabel, many_results: countLabel } }),
       element: field,

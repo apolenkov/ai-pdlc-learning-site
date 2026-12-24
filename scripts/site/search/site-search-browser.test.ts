@@ -21,6 +21,15 @@ const insideEdge = async (page: Page): Promise<[number, number]> =>
     return [box.left + 4, box.top + 4] satisfies [number, number];
   });
 
+/** The colours and spacing that another order of the cascade layers would change. */
+const headerLook = async (page: Page): Promise<string[]> =>
+  page.$$eval('.site-topbar a, .site-crumbs a, .site-crumbs ol', (found) =>
+    found.map((element) => {
+      const { color, paddingInlineStart } = getComputedStyle(element);
+      return `${color} ${paddingInlineStart}`;
+    }),
+  );
+
 await test('the search opens from the header, finds pages of its language and closes by Escape', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'site-search-');
   const fetched: string[] = [];
@@ -28,6 +37,7 @@ await test('the search opens from the header, finds pages of its language and cl
   for (const [locale, word] of Object.entries(WORDS)) {
     fetched.length = 0;
     await page.goto(`${origin}/${locale}/${PAGE}`, { waitUntil: 'networkidle0' });
+    const look = await headerLook(page);
     assert.deepEqual(
       fetched.filter((url) => url.includes('/pagefind/')),
       [],
@@ -54,6 +64,7 @@ await test('the search opens from the header, finds pages of its language and cl
       [],
       `${locale}: every result has its title`,
     );
+    assert.deepEqual(await headerLook(page), look, `${locale}: the page keeps its look`);
     // The first Escape empties the field, the second closes; an empty field closes at once.
     await page.keyboard.press('Escape');
     await page.keyboard.press('Escape');
@@ -62,8 +73,8 @@ await test('the search opens from the header, finds pages of its language and cl
     await page.waitForSelector('.site-search-dialog[open]');
     await page.mouse.click(...(await insideEdge(page)));
     assert.ok(await page.$('.site-search-dialog[open]'), `${locale}: a click inside keeps it`);
+    // The field is empty now: one Escape is enough.
     await page.click('.site-search-dialog input');
-    await page.keyboard.press('Escape');
     await page.keyboard.press('Escape');
     assert.equal(await page.$('.site-search-dialog[open]'), null, `${locale}: closed again`);
   }
