@@ -14,7 +14,7 @@ import {
 
 export const FF_PROBE = '/x/ffprobe';
 export function sandbox() {
-  const root = join(import.meta.dirname, '../../../.cache/voice-only-tests');
+  const root = join(import.meta.dirname, '../../../../.cache/voice-only-tests');
   mkdirSync(root, { recursive: true });
   const dir = mkdtempSync(join(root, 'run-'));
   const files: Record<string, string> = {

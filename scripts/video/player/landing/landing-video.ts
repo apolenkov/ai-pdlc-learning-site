@@ -11,7 +11,7 @@ import {
   type CaptionFiles,
   type CaptionLanguage,
   publishCaptionEdition,
-} from '../../captions/caption-delivery.ts';
+} from '../../captions/delivery/caption-delivery.ts';
 import {
   GUIDE_VIDEO_DIR,
   readVideoManifest,

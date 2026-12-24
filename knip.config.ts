@@ -20,7 +20,7 @@ const config: KnipConfig = {
     // Standalone maintenance tools run by hand.
     'scripts/video/captions/check-caption-timing.ts',
     'scripts/video/pilot/pilot-video-preview.ts',
-    'scripts/video/captions/pin-caption-delivery.ts',
+    'scripts/video/captions/delivery/pin-caption-delivery.ts',
     'scripts/video/course-film/render-course-film.ts',
     'scripts/video/sound/sfx-course.ts',
     'scripts/video/sound/sfx-motion.ts',

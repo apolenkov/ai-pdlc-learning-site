@@ -6,7 +6,7 @@ import {
   readVideoManifest,
   verifyVideoAsset,
   type VideoManifest,
-} from '../release/video-manifest.ts';
+} from '../../release/video-manifest.ts';
 import {
   applySpeechEdits,
   chapter,

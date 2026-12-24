@@ -46,7 +46,7 @@ const sddFixture = async (withVideo: boolean, withPoster = true) => {
   return { root, out, page };
 };
 
-await test('SDD film: without the videoTest.mp4 its page is untouched', async (t) => {
+await test('SDD film: without the mp4 its page is untouched', async (t) => {
   const { root, out, page } = await sddFixture(false);
   t.after(() => rm(root, { recursive: true, force: true }));
   assert.equal(await addGuideVideo(out, root, BLOCK_SDD), false);
@@ -140,7 +140,7 @@ const r1Fixture = async (withVideo: boolean, withPoster = true) => {
   return { root, out, page };
 };
 
-await test('С1 film: without the videoTest.mp4 its page is untouched', async (t) => {
+await test('С1 film: without the mp4 its page is untouched', async (t) => {
   const { root, out, page } = await r1Fixture(false);
   t.after(() => rm(root, { recursive: true, force: true }));
   assert.equal(await addGuideVideo(out, root, BLOCK_R1), false);
@@ -207,7 +207,7 @@ const r2Fixture = async (withVideo: boolean) => {
   return { root, out, page };
 };
 
-await test('С2 film: without the videoTest.mp4 its page is untouched', async (t) => {
+await test('С2 film: without the mp4 its page is untouched', async (t) => {
   const { root, out, page } = await r2Fixture(false);
   t.after(() => rm(root, { recursive: true, force: true }));
   assert.equal(await addGuideVideo(out, root, BLOCK_R2), false);

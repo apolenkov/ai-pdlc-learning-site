@@ -78,14 +78,11 @@ export const renderMetarepositoryGuide = (markdown: string): string => {
         const scrollLabel = `${tableScrollLabels.table}: ${tableScrollLabels.scroll}`;
         return `<div class="meta-table-wrap"><p class="meta-table-hint" aria-hidden="true"></p><div class="meta-table-scroll" role="region" aria-label="${escapeHtml(scrollLabel)}" tabindex="0">${table}</div></div>\n`;
       },
-      link({ href, text }) {
-        // Parts live one folder below the page, so a sibling link carries `../` in the source.
-        const page = href.replace(/^\.\.\/(?=[^/]+$)/u, '');
-        const target = Object.values(courseNames.guides).find((item) => item.file === page);
+      link({ href }) {
+        const target = Object.values(courseNames.guides).find((item) => item.file === href);
         // Short menu names («Markdown, Git, GitLab») read better inside sentences than full titles.
         if (target)
-          return `<a href="${escapeHtml(page)}">${escapeHtml((target as { short?: string }).short ?? target.title)}</a>`;
-        if (page !== href) return `<a href="${escapeHtml(page)}">${escapeHtml(text)}</a>`;
+          return `<a href="${escapeHtml(href)}">${escapeHtml((target as { short?: string }).short ?? target.title)}</a>`;
         return false;
       },
       heading({ depth, text, tokens }) {
@@ -174,7 +171,8 @@ ${printScript}
 
 /**
  * The tracked Markdown is split into `metarepository.md` and the ordered parts in
- * `metarepository/`; concatenated they are the single source of the guide text.
+ * `metarepository/`; concatenated they are the single source of the guide text. The parts live
+ * one folder below the page, so their links to its neighbours lose the leading `../`.
  */
 export const readMetarepositoryMarkdown = async (guideDirectory: string): Promise<string> => {
   const main = await readFile(resolve(guideDirectory, 'metarepository.md'), 'utf8');
@@ -183,7 +181,7 @@ export const readMetarepositoryMarkdown = async (guideDirectory: string): Promis
   const contents = await Promise.all(
     parts.map((name) => readFile(resolve(partsDirectory, name), 'utf8')),
   );
-  return main + contents.join('');
+  return main + contents.join('').replace(/\]\(\.\.\/(?=[^/)]+\))/gu, '](');
 };
 
 /** Render the guide page from the tracked Markdown source; the page is build output, never a source file. */

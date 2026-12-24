@@ -10,7 +10,7 @@ import {
 import { BLOCK_MAP, INTENT_OVERVIEW } from '../../player/guide-video/guide-video.ts';
 import { LANDING_VIDEO } from '../../player/landing/landing-video.ts';
 import { type LocalizedCaptionAsset, verifyVideoAsset } from '../../release/video-manifest.ts';
-import { CAPTION_LANGUAGES } from '../caption-delivery.ts';
+import { CAPTION_LANGUAGES } from '../delivery/caption-delivery.ts';
 import { cuesOf } from './cue-durations.ts';
 
 export async function readCourseFilmTrackPins(): Promise<Map<string, LocalizedCaptionAsset>> {

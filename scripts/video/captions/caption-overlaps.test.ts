@@ -5,7 +5,7 @@ import { test } from 'node:test';
 
 import { storedVideos } from '../player/landing/landing-video.ts';
 import { readVideoManifest } from '../release/video-manifest.ts';
-import { buildCaptionEdition } from './caption-delivery.ts';
+import { buildCaptionEdition } from './delivery/caption-delivery.ts';
 
 /**
  * All caption tracks: every .vtt/.srt under video/ subdirectories + player tracks in the guides'

@@ -71,7 +71,7 @@ await test('long words in deck cards wrap inside the card instead of crossing it
 
 await test('the stylesheet for the retired scales page is absent from the source tree', async () => {
   await assert.rejects(
-    access(new URL('../../../docs/pages/sdlc-development/environment.css', import.meta.url)),
+    access(new URL('../../../../docs/pages/sdlc-development/environment.css', import.meta.url)),
     { code: 'ENOENT' },
     'environment.css went with the section; its scale levels no longer exist',
   );

@@ -10,7 +10,7 @@ import {
   parseEditionSpeech,
   parseSpeech,
   readCaptionPins,
-} from './caption-delivery.ts';
+} from './delivery/caption-delivery.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
 const requested = new Set(process.argv.slice(2));

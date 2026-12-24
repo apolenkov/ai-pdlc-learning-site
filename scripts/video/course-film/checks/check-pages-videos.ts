@@ -9,7 +9,7 @@ import {
   CAPTION_LANGUAGES,
   type CaptionLanguage,
   readCaptionPins,
-} from '../../captions/caption-delivery.ts';
+} from '../../captions/delivery/caption-delivery.ts';
 import { defaultCourseVoice } from '../../pilot/pilot-video-manifest.ts';
 import {
   ALL_GUIDE_VIDEOS,

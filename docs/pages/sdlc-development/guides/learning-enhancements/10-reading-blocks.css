@@ -122,7 +122,7 @@ body:not(.route-page, .calculator-page) .step-actions > li > p {
   display: none;
 }
 
-/* Inline-code typography (renderer/inline-code.ts) and the two preparation paragraphs. */
+/* Inline-code typography (renderer/text/inline-code.ts) and the two preparation paragraphs. */
 .nobr-flag {
   white-space: nowrap;
 }

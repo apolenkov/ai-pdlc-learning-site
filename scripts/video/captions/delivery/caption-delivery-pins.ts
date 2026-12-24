@@ -6,7 +6,7 @@ import {
   type LocalizedCaptionAsset,
   readLocalizedCaptionAsset,
   sha256,
-} from '../release/video-manifest.ts';
+} from '../../release/video-manifest.ts';
 import type { CaptionLanguage, Edition } from './caption-delivery-types.ts';
 
 export const CAPTION_MANIFEST = 'video/captions-delivery-manifest.json';

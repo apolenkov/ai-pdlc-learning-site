@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 
-import { storedVideos } from '../player/landing/landing-video.ts';
-import { readVideoManifest } from '../release/video-manifest.ts';
+import { storedVideos } from '../../player/landing/landing-video.ts';
+import { readVideoManifest } from '../../release/video-manifest.ts';
 import {
   buildCaptionEdition,
   CAPTION_MANIFEST,
@@ -11,7 +11,7 @@ import {
   pinCaptionEdition,
 } from './caption-delivery.ts';
 
-const root = resolve(import.meta.dirname, '../../..');
+const root = resolve(import.meta.dirname, '../../../..');
 const only = new Set(process.argv.slice(2));
 const pins: CaptionPins = {};
 for (const { manifest } of storedVideos()) {

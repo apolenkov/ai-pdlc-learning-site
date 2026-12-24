@@ -3,7 +3,7 @@ import { readdir, readFile, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 import { readChapters } from '../../../../docs/pages/sdlc-development/guides/assets/video/chapters.ts';
-import { CAPTION_LANGUAGES } from '../../captions/caption-delivery.ts';
+import { CAPTION_LANGUAGES } from '../../captions/delivery/caption-delivery.ts';
 import {
   defaultCourseVoice,
   parsePilotFilm,

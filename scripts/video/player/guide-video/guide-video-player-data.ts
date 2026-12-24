@@ -1,6 +1,6 @@
 import { basename } from 'node:path';
 
-import { CAPTION_LANGUAGES, type CaptionFiles } from '../../captions/caption-delivery.ts';
+import { CAPTION_LANGUAGES, type CaptionFiles } from '../../captions/delivery/caption-delivery.ts';
 import type { VideoManifest } from '../../release/video-manifest.ts';
 import { creditTemplate } from './guide-video-credit.ts';
 import { guideVideoOverlay } from './guide-video-overlay.ts';

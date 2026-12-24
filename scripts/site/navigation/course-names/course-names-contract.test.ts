@@ -195,12 +195,12 @@ await test('guide titles and redirects match their stable routes', async () => {
     'p4 course links use the short names',
   );
 
-  assert.ok(markdown.includes(`[${courseNames.guides['3-star'].title}](../s4-product.html)`));
+  assert.ok(markdown.includes(`[${courseNames.guides['3-star'].title}](s4-product.html)`));
   assert.ok(
-    markdown.includes('](../p1-zachem.html)') &&
-      meta.includes('<a href="p1-zachem.html">') &&
-      !meta.includes('href="../p1-zachem.html"'),
-    'a sibling link from a guide part keeps ../ in the source and drops it on the page',
+    markdown.includes('](p1-zachem.html)') &&
+      !markdown.includes('](../') &&
+      meta.includes('<a href="p1-zachem.html">'),
+    'a link of a guide part leads to the neighbour of the page in the Markdown and in the HTML',
   );
 });
 

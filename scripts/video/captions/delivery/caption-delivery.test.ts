@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 
-import { storedVideos } from '../player/landing/landing-video.ts';
-import { readVideoManifest } from '../release/video-manifest.ts';
+import { storedVideos } from '../../player/landing/landing-video.ts';
+import { readVideoManifest } from '../../release/video-manifest.ts';
 import {
   buildCaptionEdition,
   CAPTION_LANGUAGES,
@@ -16,7 +16,7 @@ import {
 } from './caption-delivery.ts';
 
 await test('all stored MP4s regenerate their three pinned subtitle variants', async () => {
-  const root = resolve(import.meta.dirname, '../../..');
+  const root = resolve(import.meta.dirname, '../../../..');
   const pins = await readCaptionPins(root);
   assert.ok(pins);
   const fingerprints = new Set<string>();
@@ -39,7 +39,7 @@ await test('all stored MP4s regenerate their three pinned subtitle variants', as
 });
 
 await test('a Hebrew edit preserves the pinned speech intervals for both audio sources', async () => {
-  const root = resolve(import.meta.dirname, '../../..');
+  const root = resolve(import.meta.dirname, '../../../..');
   const manifest = 'video/block-r3/video-manifest.json';
   const film = await readVideoManifest(root, { manifest });
   const dub = film.localized?.en;
@@ -72,7 +72,7 @@ await test('a Hebrew edit preserves the pinned speech intervals for both audio s
 });
 
 await test('a stale source or unknown cue rejects a speech edit', async (t) => {
-  const root = resolve(import.meta.dirname, '../../..');
+  const root = resolve(import.meta.dirname, '../../../..');
   const temporary = await mkdtemp(resolve(tmpdir(), 'caption-edit-'));
   t.after(() => rm(temporary, { recursive: true, force: true }));
   const path = 'video/block-r3';

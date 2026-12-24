@@ -3,7 +3,7 @@ import { basename, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { bundleBrowserScript } from '../../../lib/bundle-browser-script.ts';
-import { publishCaptionEdition } from '../../captions/caption-delivery.ts';
+import { publishCaptionEdition } from '../../captions/delivery/caption-delivery.ts';
 import {
   GUIDE_VIDEO_DIR,
   GUIDE_VIDEO_MANIFEST,
