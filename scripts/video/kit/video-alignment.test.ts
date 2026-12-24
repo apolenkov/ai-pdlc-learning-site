@@ -1,25 +1,10 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 
-import {
-  alignments,
-  staleAlignments,
-  writeAlignments,
-} from '../../../video/_shared/build-alignment.ts';
-
-await test('части склеиваются в опубликованный alignment байт в байт', () => {
-  const scene = alignments().find(({ path }) =>
-    path.endsWith('landing-team-long/film/assets/vo/scene-02.alignment.json'),
-  );
-  assert.equal(
-    createHash('sha256').update(scene!.text).digest('hex'),
-    '1b4ddfefa800e13b5d3870298897dea13bf59b5a674c70aeba1b3626ea7d6482',
-  );
-});
+import { staleAlignments, writeAlignments } from '../../../video/_shared/build-alignment.ts';
 
 await test('порядок частей числовой, изменённый файл не затирается', () => {
   const root = mkdtempSync(join(tmpdir(), 'alignment-'));

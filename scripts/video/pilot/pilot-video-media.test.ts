@@ -2,12 +2,13 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import fs, { type ReadStream } from 'node:fs';
 import { mkdir, mkdtemp, rm, truncate, writeFile } from 'node:fs/promises';
-import { createServer, get } from 'node:http';
+import { get } from 'node:http';
 import { syncBuiltinESMExports } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { mock, test } from 'node:test';
-import { portOf, requestOutcome } from '../../lib/command-test-support.ts';
+
+import { requestOutcome, serveForTest } from '../../lib/command-test-support.ts';
 import { media } from './pilot-video-media.ts';
 
 // A sparse file: far more than the socket buffers of both sides hold, so the player always leaves
@@ -30,21 +31,13 @@ const site = async (t: test.TestContext): Promise<string> => {
 };
 
 /** A server that answers every request with the media handler of the pilot preview. */
-const listen = async (t: test.TestContext, root: string): Promise<string> => {
-  const server = createServer((request, response) => {
+const listen = (t: test.TestContext, root: string): Promise<string> =>
+  serveForTest(t, (request, response) => {
     const path = new URL(request.url ?? '/', 'http://127.0.0.1').pathname;
     media(root, path, request, response).catch((error: unknown) =>
       response.destroy(error instanceof Error ? error : new Error(String(error))),
     );
   });
-  server.listen(0, '127.0.0.1');
-  await once(server, 'listening');
-  t.after(() => {
-    server.closeAllConnections();
-    server.close();
-  });
-  return `http://127.0.0.1:${portOf(server)}`;
-};
 
 /** Count and keep the files the handler opens; media imports createReadStream by name. */
 const spyOnOpenedFiles = (t: test.TestContext, replacement?: () => ReadStream) => {
@@ -119,7 +112,11 @@ await test(
     assert.ok(stream, 'the server opened the file');
     // The test fails by its timeout when the file is never closed.
     if (!stream.closed)
-      await new Promise<void>((resolveClosed) => stream.once('close', () => resolveClosed()));
+      await new Promise<void>((resolveClosed) =>
+        stream.once('close', () => {
+          resolveClosed();
+        }),
+      );
     assert.equal(stream.destroyed, true);
     // The player left at the start. A file that was sent to the end would close by itself, with or
     // without the fix, and the test would prove nothing.

@@ -1,6 +1,6 @@
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { decodeHtmlEntities } from '../../../docs/pages/sdlc-development/i18n/core.ts';
-import type { StagePlace } from './course-stages.ts';
+import type { StagePlace } from './course-map/course-stages.ts';
 import { escapeHtml, PUBLIC_ROOT } from './navigation-html.ts';
 import {
   parsePlaceMark,

@@ -2,8 +2,13 @@ import '../../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
+
 import { assertLearnerGuideContract } from '../contract/learner-guide-contract.ts';
-import { loadGuides, renderGuide, runGuideScript } from '../learner-guide-test-support.ts';
+import {
+  loadGuides,
+  renderGuide,
+  runGuideScript,
+} from '../learner-guide/learner-guide-test-support.ts';
 
 // A minimal DOM event harness stores attributes and invokes the real renderer listeners.
 class Node {
@@ -233,7 +238,9 @@ await test('figure contract rejects scripts and inaccessible SVGs', async () => 
     ['<figure><p>Схема</p></figure>', /figures must contain an SVG/u],
   ] as const) {
     guides['0'].steps[0]!.figure = { html };
-    assert.throws(() => assertLearnerGuideContract(guides), reason);
+    assert.throws(() => {
+      assertLearnerGuideContract(guides);
+    }, reason);
   }
   guides['0'].steps[0]!.figure = {
     html: '<figure><svg role="img" aria-label="Запрос становится результатом"><rect width="10" height="10"/></svg></figure>',

@@ -13,7 +13,7 @@
 #### Scenario: Every tracked GSAP file is listed
 
 - **GIVEN** в дереве есть отслеживаемые файлы `gsap.min.js`
-- **WHEN** запускается `scripts/gates/third-party-notice.test.ts`
+- **WHEN** запускается `scripts/gates/repository/third-party-notice.test.ts`
 - **THEN** путь каждого файла назван в списке GSAP файла `THIRD_PARTY_NOTICES.md`
 - **AND** каждый путь из этого списка отслеживается git
 

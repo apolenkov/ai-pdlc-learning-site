@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Voiceover package for the three main page films (Allan, eleven_v4, 0.85): one run for all films.
-//   node video/voice-landing.ts [--only=landing-overview,landing-enabling] [--synthesize] [--overwrite-scenes] [--force] [--dry]
+// Voiceover package for the landing films (Allan, eleven_v4, 0.85): one run for all films.
+//   node video/voice-landing.ts [--only=landing-route,intent-overview] [--synthesize] [--overwrite-scenes] [--force] [--dry]
 // Order: parse arguments → --dry/--help/--selftest → assertSourcesRestored → flag check
 // across all selected films → proxy preflight (synthesis only) → voice → vo-normalize →
 // build-vo → sync-dur → make-vtt → make-chapters → build-index.
@@ -387,11 +387,11 @@ const dry = (only: string[]) => {
 
 const usage = () =>
   console.log(
-    'Использование: node video/voice-landing.ts [--only=landing-overview,landing-before-after,landing-enabling] [--synthesize] [--overwrite-scenes] [--force] [--dry]',
+    'Использование: node video/voice-landing.ts [--only=landing-route,intent-overview] [--synthesize] [--overwrite-scenes] [--force] [--dry]',
   );
 
 if (process.argv[2] === '--selftest') {
-  const { blocks, ids } = readBlocks('landing-overview');
+  const { blocks, ids } = readBlocks('landing-route');
   if (!ids.includes('1') || !blocks['2']!.includes('человек'))
     throw new Error('selftest: парсинг не совпадает');
   const unique = new Set(Object.values(blocks));

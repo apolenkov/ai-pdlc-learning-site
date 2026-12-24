@@ -3,8 +3,8 @@ import { test } from 'node:test';
 
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { withoutTags } from '../../lib/html-text.ts';
-import { plannedPages } from '../build/planned-pages-test-support.ts';
-import { COURSE_STAGES, placeOfPage, PREPARATION } from './course-stages.ts';
+import { plannedPages } from '../build/pages/planned-pages-test-support.ts';
+import { COURSE_STAGES, placeOfPage, PREPARATION } from './course-map/course-stages.ts';
 import { PUBLIC_ROOT } from './navigation-html.ts';
 import { renderPartSwitch, renderStagesMenu } from './stages-menu.ts';
 

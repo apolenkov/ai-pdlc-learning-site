@@ -2,11 +2,13 @@ import { readFile } from 'node:fs/promises';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
 import { build } from 'esbuild';
+
 import { readChapters } from '../../../docs/pages/sdlc-development/guides/assets/video/chapters.ts';
+import { resolveRequest, serve } from '../../site/build/pages/preview-pages.ts';
 import { parsePilotManifest, type PilotFilm } from './pilot-video-manifest.ts';
 import { media, MIME } from './pilot-video-media.ts';
-import { resolveRequest, serve } from '../../site/build/preview-pages.ts';
 
 const [siteRootArg, pilotRootArg, portArg = '4178'] = process.argv.slice(2);
 if (!siteRootArg || !pilotRootArg) {

@@ -1,6 +1,6 @@
 # Checks of the folders under stages/. Each folder was its own repository and keeps its own checks
 # (package.json, lint rules, tests); the source checks of the site in checks.yml leave them out.
-# One matrix entry per folder with a package.json; scripts/gates/stages-ci.test.ts fails when a folder is
+# One matrix entry per folder with a package.json; scripts/gates/repository/stages-ci.test.ts fails when a folder is
 # missing here, an action is not pinned to a full SHA or the token can write.
 # Disabled on GitHub: gh workflow enable stages.yml, then run it by hand.
 name: stages

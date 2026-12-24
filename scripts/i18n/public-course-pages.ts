@@ -1,6 +1,6 @@
 import { EXAMPLE_MARKDOWN, PUBLIC_GUIDE_BINARY_ASSETS } from '../guides/guide-content.ts';
-import { pageOutputPaths } from '../site/build/pages-route-manifest.ts';
-import { examplePagePath } from '../site/pages/example-pages.ts';
+import { pageOutputPaths } from '../site/build/pages/pages-route-manifest.ts';
+import { examplePagePath } from '../site/pages/examples/example-pages.ts';
 
 /** Every page of the course that has an English and a Russian address. */
 export const PUBLIC_COURSE_PAGES: readonly string[] = [

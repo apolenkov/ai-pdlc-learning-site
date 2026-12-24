@@ -8,12 +8,12 @@ import { dirname, join, relative, resolve } from 'node:path';
 import test, { after, before } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { hasInternalName, publishedTextProblems } from '../../gates/published-text.ts';
-import { outsideRequests, walk } from '../../gates/site-requests.ts';
+import { hasInternalName, publishedTextProblems } from '../../gates/published/published-text.ts';
+import { outsideRequests, walk } from '../../gates/published/site-requests.ts';
 import { withoutTags } from '../../lib/html-text.ts';
 import { updateSiteNavigation } from '../navigation/update-site-navigation.ts';
 import { assertSafeOutputDir, buildLearningSite } from './build-learning-pages.ts';
-import { pageOutputPaths, retiredPageRedirects } from './pages-route-manifest.ts';
+import { pageOutputPaths, retiredPageRedirects } from './pages/pages-route-manifest.ts';
 import { SITE_FILE_LIST } from './site-file-list.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');

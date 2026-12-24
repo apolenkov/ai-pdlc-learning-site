@@ -20,6 +20,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 /** Scene paths and their joined text: alignment/<film>/<scene>.<number>.json in number order. */
 export const alignments = (shared = here): { path: string; text: string }[] => {
   const root = resolve(shared, 'alignment');
+  if (!existsSync(root)) return [];
   return readdirSync(root).flatMap((film) => {
     const scenes = new Map<string, Alignment>();
     const names = readdirSync(resolve(root, film)).sort((a, b) =>

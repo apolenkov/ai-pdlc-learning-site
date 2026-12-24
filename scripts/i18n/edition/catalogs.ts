@@ -31,7 +31,7 @@ const GUIDE_PAGES: Readonly<Record<string, string>> = {
 /** Sources outside the page folders that hold the text of one page. */
 const SOURCE_CATALOGS: readonly (readonly [RegExp, string])[] = [
   [/^docs\/pages\/sdlc-development\/course-names\.json$/u, 'guides-index'],
-  [/^scripts\/site\/navigation\/course-map\.ts$/u, 'guides-index'],
+  [/^scripts\/site\/navigation\/course-map\/course-map\.ts$/u, 'guides-index'],
   // The generated lists of lessons are made of the names above.
   [/\/guides\/(?:preparation|index|intent)\/course-map\.html$/u, 'guides-index'],
   [/^docs\/pages\/sdlc-development\/landing\.js$/u, 'index'],
@@ -48,7 +48,7 @@ const SOURCE_CATALOGS: readonly (readonly [RegExp, string])[] = [
 ];
 
 const lessonCatalog = (path: string): string | undefined => {
-  const stage = /\/guides\/content\/stage-(.+)\.ts$/u.exec(path)?.[1];
+  const stage = /\/guides\/content\/(?:[^/]+\/)*stage-([^/]+)\.ts$/u.exec(path)?.[1];
   if (stage === undefined) return undefined;
   const id = Object.keys(GUIDE_PAGES)
     .filter((name) => stage === name || stage.startsWith(`${name}-`))

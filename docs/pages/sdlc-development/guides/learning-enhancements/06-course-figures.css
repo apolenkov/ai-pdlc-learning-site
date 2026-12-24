@@ -353,7 +353,7 @@
   }
 }
 
-/* The phone view of a diagram (scripts/guides/figure-flow.ts): the same words as a column of cards. */
+/* The phone view of a diagram (scripts/guides/figures/figure-flow.ts): the same words as a column of cards. */
 .course-figure .course-figure__flow {
   display: none;
   gap: var(--course-space-3);

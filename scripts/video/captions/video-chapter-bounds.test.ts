@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { checkVisualChapterBounds } from './video-captions-generators.test/english-tracks.ts';
+import { checkVisualChapterBounds } from './support/english-tracks.ts';
 
 await test('dub cues stay inside the visual chapter selected by the Russian cue start', () => {
   const chapters = [
@@ -24,19 +24,18 @@ await test('dub cues stay inside the visual chapter selected by the Russian cue 
     chapters,
     20,
   );
-  const checkThrows = (english: typeof validEnglish, message: RegExp) =>
-    assert.throws(
-      () =>
-        checkVisualChapterBounds(
-          'video/sample/sample.en.vtt',
-          'sample',
-          russian,
-          english,
-          chapters,
-          20,
-        ),
-      message,
-    );
+  const checkThrows = (english: typeof validEnglish, message: RegExp) => {
+    assert.throws(() => {
+      checkVisualChapterBounds(
+        'video/sample/sample.en.vtt',
+        'sample',
+        russian,
+        english,
+        chapters,
+        20,
+      );
+    }, message);
+  };
   checkThrows(
     [{ ...validEnglish[0]!, end: 10.01 }, validEnglish[1]!],
     /sample\) cue 1: ends at 10\.010 past next visual chapter "Next scene" start boundary 10\.000 s/u,

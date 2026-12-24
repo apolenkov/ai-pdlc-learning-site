@@ -1,6 +1,10 @@
 // The one 404 page of the site: it speaks the language of the address and offers to resume the course.
 import { continueHref, resolvePlace } from './route-strip/continue.ts';
-import { loadProgress, safeStorage, type StorageArea } from './route-strip/progress-store.ts';
+import {
+  loadProgress,
+  safeStorage,
+  type StorageArea,
+} from './route-strip/progress/progress-store.ts';
 
 export type NotFoundLanguage = 'en' | 'ru' | 'he';
 

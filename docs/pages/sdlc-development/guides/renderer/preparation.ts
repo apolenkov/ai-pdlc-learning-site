@@ -1,7 +1,7 @@
 import type { GuideContent, GuideId } from '../../../../../scripts/learner-guide-types.ts';
 import { countOf, list } from './common.ts';
 import { beginnerGlossaries } from './glossaries.ts';
-import { workspaceMap } from './workspace.ts';
+import { workspaceMap } from './page/workspace.ts';
 
 export const renderPreparation = (
   content: GuideContent,

@@ -2,24 +2,28 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 
+import { storedVideos } from '../player/landing/landing-video.ts';
+import { readVideoManifest, sha256, verifyVideoAsset } from '../release/video-manifest.ts';
 import {
   buildCaptionEdition,
+  type Cue,
   parseEditionSpeech,
   parseSpeech,
   readCaptionPins,
-  type Cue,
-} from './caption-delivery.ts';
-import { storedVideos } from '../player/landing-video.ts';
-import { readVideoManifest, sha256, verifyVideoAsset } from '../release/video-manifest.ts';
+} from './delivery/caption-delivery.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
 const requested = new Set(process.argv.slice(2));
-type TimedCharacter = { character: string; start: number; end: number };
-type Alignment = {
+interface TimedCharacter {
+  character: string;
+  start: number;
+  end: number;
+}
+interface Alignment {
   characters: string[];
   character_start_times_seconds: number[];
   character_end_times_seconds: number[];
-};
+}
 const normalized = (s: string) =>
   s
     .toLowerCase()
@@ -80,9 +84,9 @@ async function wordTimeline(folder: string): Promise<TimedCharacter[]> {
   assert.ok(terms.every(isTerm), film);
   const entries: TimedCharacter[] = [];
   for (const tag of index.matchAll(/<audio\b[^>]*>/gu)) {
-    const source = tag[0].match(/\bsrc="(assets\/vo\/[^"/]+\.mp3)"/u)?.[1];
+    const source = /\bsrc="(assets\/vo\/[^"/]+\.mp3)"/u.exec(tag[0])?.[1];
     if (!source) continue;
-    const offset = Number(tag[0].match(/\bdata-start="([^"]+)"/u)?.[1]);
+    const offset = Number(/\bdata-start="([^"]+)"/u.exec(tag[0])?.[1]);
     assert.ok(Number.isFinite(offset), source);
     const alignPath = source.replace(/\.mp3$/u, '.alignment.json');
     const alignment = readAlignment(JSON.parse(await readFile(resolve(film, alignPath), 'utf8')));

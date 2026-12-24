@@ -4,7 +4,8 @@ import { createReadStream } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pipeline } from 'node:stream/promises';
-import { VOICE_ONLY } from '../player/guide-video-credit.ts';
+
+import { VOICE_ONLY } from '../player/guide-video/guide-video-credit.ts';
 
 const ROOT = resolve(import.meta.dirname, '../../..');
 /** Shared git-ignored download directory for web mp4 files. */

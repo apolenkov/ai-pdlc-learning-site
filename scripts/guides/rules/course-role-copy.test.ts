@@ -1,4 +1,4 @@
-import '../../video/player/all-films-on-pages.ts';
+import '../../video/player/pages/all-films-on-pages.ts';
 
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
@@ -6,13 +6,13 @@ import { readdir, readFile } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
 import test from 'node:test';
 
+import { GUIDE_VIDEOS } from '../../video/player/guide-video/guide-video.ts';
 import {
   frameManagerProblems,
   frameMarkingProblems,
   markingProblems,
   singleManagerProblems,
 } from './frame-copy-scan.ts';
-import { GUIDE_VIDEOS } from '../../video/player/guide-video.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
 const contentDir = resolve(root, 'docs/pages/sdlc-development/guides/content');
@@ -21,8 +21,8 @@ const contentDir = resolve(root, 'docs/pages/sdlc-development/guides/content');
  * Cheap guard against the old role name coming back (decision 590): "project manager" is the job
  * title of the example person, not a role. In the texts the student sees and hears, the role is
  * called "product owner" (ROLES-TABLE.md, SWEEP-ROLE-0224.md). The guard looks at two corpora: 1)
- * visible guide texts (`docs/pages/sdlc-development/guides/content/*.ts`); 2) what sounds and
- * shows in active films — those embedded into pages (`GUIDE_VIDEOS` in scripts/video/player/guide-video.ts):
+ * visible guide texts (`docs/pages/sdlc-development/guides/content/`); 2) what sounds and
+ * shows in active films — those embedded into pages (`GUIDE_VIDEOS` in scripts/video/player/guide-video/guide-video.ts):
  * captions/VTT, narrator lines (`## Narrator text` in the storyboard — the source of the next
  * recording) and the film README. The allowlist is only the person entry from the training
  * example: person's name + job title. An entry is not held by "allow the whole line" but by the
@@ -164,7 +164,9 @@ const activeFilmDirs = (): string[] => {
 
 await test('видимые тексты гайдов не называют роль «менеджер проекта»: только должность при имени человека (590)', async () => {
   const problems: Problem[] = [];
-  const files = (await readdir(contentDir)).filter((file) => file.endsWith('.ts')).sort();
+  const files = (await readdir(contentDir, { recursive: true }))
+    .filter((file) => file.endsWith('.ts'))
+    .sort();
   for (const file of files) {
     const source = await readFile(join(contentDir, file), 'utf8');
     const exceptions = personalityExceptions.filter((item) => item.file === file);

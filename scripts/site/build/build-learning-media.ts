@@ -5,13 +5,13 @@ import {
   PRIMARY_LOCALE,
   VIDEO_LOCALES,
   type VideoLocale,
-} from '../../i18n/bilingual-locales.ts';
+} from '../../i18n/bilingual/bilingual-locales.ts';
 import { importRussianEdition } from '../../i18n/edition/hooks.ts';
-import { addCourseFilmEditions } from '../../video/course-film/course-film-pages.ts';
-import * as guideVideo from '../../video/player/guide-video.ts';
 import { addHebrewMedia } from '../../i18n/hebrew/videos.ts';
-import * as landingVideo from '../../video/player/landing-video.ts';
+import { addCourseFilmEditions } from '../../video/course-film/course-film-pages.ts';
 import { dropReplacedFilms } from '../../video/course-film/replaced-films.ts';
+import * as guideVideo from '../../video/player/guide-video/guide-video.ts';
+import * as landingVideo from '../../video/player/landing/landing-video.ts';
 import { courseNavigationRow } from '../navigation/site-navigation-contract.ts';
 
 const { LANDING_VIDEO } = landingVideo;
@@ -21,8 +21,12 @@ const videoCode = async (locale: VideoLocale) => {
   if (locale === 'en') return { ...guideVideo, ...landingVideo };
   const player = new URL('../../video/player/', import.meta.url);
   return {
-    ...(await importRussianEdition<typeof guideVideo>(new URL('guide-video.ts', player).href)),
-    ...(await importRussianEdition<typeof landingVideo>(new URL('landing-video.ts', player).href)),
+    ...(await importRussianEdition<typeof guideVideo>(
+      new URL('guide-video/guide-video.ts', player).href,
+    )),
+    ...(await importRussianEdition<typeof landingVideo>(
+      new URL('landing/landing-video.ts', player).href,
+    )),
   };
 };
 

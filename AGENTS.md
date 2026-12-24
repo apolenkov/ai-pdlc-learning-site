@@ -17,7 +17,7 @@
 
 Требования и сценарии ведите в OpenSpec (`openspec/`); цель и состояние работы — в своем трекере задач, со ссылкой на change.
 
-Перед завершением запустите `npm test` и `npm run typecheck`. Не обходите хуки Git (`lefthook`).
+По ходу работы запускайте `npm test` и `npm run typecheck`, перед pull request — полный прогон `npm run check:full`. Не обходите хуки Git (`lefthook`).
 
 ## Правила изменений
 

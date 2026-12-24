@@ -6,10 +6,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
+import { readPageSource } from '../site/build/pages/page-parts.ts';
 import { buildHelpReferencePages } from './build.ts';
 import { helpReferenceCatalog } from './catalog.ts';
 import type { HelpReferenceCatalog } from './types.ts';
-import { readPageSource } from '../site/build/page-parts.ts';
 
 await test('the glossary contains the course terms and counts the rows in each section and index link', async () => {
   const { glossaryGroups, sources } = helpReferenceCatalog;

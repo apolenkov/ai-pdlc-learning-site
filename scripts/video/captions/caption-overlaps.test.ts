@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import { readFile, readdir } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 
-import { buildCaptionEdition } from './caption-delivery.ts';
-import { storedVideos } from '../player/landing-video.ts';
+import { storedVideos } from '../player/landing/landing-video.ts';
 import { readVideoManifest } from '../release/video-manifest.ts';
+import { buildCaptionEdition } from './delivery/caption-delivery.ts';
 
 /**
  * All caption tracks: every .vtt/.srt under video/ subdirectories + player tracks in the guides'
@@ -19,7 +19,13 @@ const SITE_VIDEO = 'docs/pages/sdlc-development/guides/assets/video';
 const GAP = 0.02;
 const TIME = /(\d{1,2}):(\d{2}):(\d{2})[.,](\d{3})\s*-->\s*(\d{1,2}):(\d{2}):(\d{2})[.,](\d{3})/u;
 
-type Cue = { start: number; end: number; line: number; screen: boolean; upper: boolean };
+interface Cue {
+  start: number;
+  end: number;
+  line: number;
+  screen: boolean;
+  upper: boolean;
+}
 
 const seconds = (parts: (string | undefined)[]): number =>
   Number(parts[0]) * 3600 + Number(parts[1]) * 60 + Number(parts[2]) + Number(parts[3]) / 1000;

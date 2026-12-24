@@ -1,4 +1,4 @@
-import { renderExample } from './examples.ts';
+import { renderExample } from './figures/examples.ts';
 
 type HandoffKind = 'markdown' | 'repo-local' | 'store';
 

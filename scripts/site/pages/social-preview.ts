@@ -1,4 +1,4 @@
-import { SITE_URL } from '../../i18n/bilingual-locales.ts';
+import { SITE_URL } from '../../i18n/bilingual/bilingual-locales.ts';
 import { decodeEntities, withoutTags } from '../../lib/html-text.ts';
 
 /** Link-preview (Open Graph) tags of the public landing, taken from the page itself: its title and lede. */

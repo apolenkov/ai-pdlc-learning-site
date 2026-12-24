@@ -4,7 +4,7 @@ import { mkdir, readFile, symlink, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { promisify } from 'node:util';
 
-import { CAPTION_LANGUAGES } from '../captions/caption-delivery.ts';
+import { CAPTION_LANGUAGES } from '../captions/delivery/caption-delivery.ts';
 import {
   COURSE_FILM_MEDIA,
   COURSE_FILM_VOICES,

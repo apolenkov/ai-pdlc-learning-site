@@ -4,9 +4,9 @@ import { tmpdir } from 'node:os';
 import { relative, resolve, sep } from 'node:path';
 import test from 'node:test';
 
-import { buildHelpReferencePages } from './build.ts';
+import { readPageSource, SIZE_LIMIT } from '../site/build/pages/page-parts.ts';
 import { replaceSiteNavigation } from '../site/navigation/site-navigation-contract.ts';
-import { readPageSource, SIZE_LIMIT } from '../site/build/page-parts.ts';
+import { buildHelpReferencePages } from './build.ts';
 
 const pages = resolve('docs/pages/sdlc-development');
 const generated = ['glossary.html', 'reading.html', 'roles.html'];

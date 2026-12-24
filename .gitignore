@@ -61,15 +61,10 @@ dist/
 /video/*/film/tools/make-people.ts
 /video/*/film/tools/make-vtt.ts
 # Films with their own caption script keep it in Git.
-!/video/et-film-long/film/tools/make-vtt.ts
-!/video/landing-hero-team/film/tools/make-vtt.ts
-!/video/landing-overview-long2/film/tools/make-vtt.ts
-!/video/landing-overview-sections/film/tools/make-vtt.ts
 !/video/landing-route/film/tools/make-vtt.ts
 /video/*/film/tools/scene.ts
 /video/*/film/tools/snap.ts
 /video/*/film/tools/sync-dur.ts
-/video/*/film/tools/synth-alignment.ts
 /video/*/film/tools/test-build.ts
 /video/*/film/tools/test-header.ts
 /video/*/film/tools/test-kit.ts
@@ -111,10 +106,9 @@ video/_shared/music/*.aac
 
 # Duplicates live once in git (video/_shared/film-copies*.json); video:prepare materializes these.
 /video/.film-copies.json
-# Built from assets/sketches/*.svg; two films keep their bundle in Git.
+# Built from assets/sketches/*.svg; one film keeps its bundle in Git.
 /video/*/film/kit/sketches.js
 !/video/block-dark-factory/film/kit/sketches.js
-!/video/landing-pdlc/film/kit/sketches.js
 /video/block-0/film/meta.json
 /video/block-0a/film/assets/rec/scene-01-preview.clicks.json
 /video/block-0a/film/assets/rec/scene-07-merge.clicks.json
@@ -143,18 +137,6 @@ video/_shared/music/*.aac
 /video/block-sdd/film/package.json
 /video/block-team/film/meta.json
 /video/block-team/film/package.json
-/video/et-film-long/film/mix-ducked.ts
-/video/landing-before-after/film/assets/vo/block-1.alignment.json
-/video/landing-before-after/film/assets/vo/block-4.alignment.json
-/video/landing-before-after/film/assets/vo/scene-01.alignment.json
-/video/landing-before-after/film/assets/vo/scene-04.alignment.json
-/video/landing-overview-long2/film/mix-ducked.ts
-/video/landing-overview/film/assets/vo/block-1.alignment.json
-/video/landing-overview/film/assets/vo/block-3.alignment.json
-/video/landing-overview/film/assets/vo/scene-01.alignment.json
-/video/landing-overview/film/assets/vo/scene-03.alignment.json
-/video/pdlc-guide-short/film/work/scenes/0[2-9].css
-/video/pdlc-guide-short/film/work/scenes/01.css
 /video/block-0/film/assets/vo/block-0[bm].alignment.json
 /video/block-0/film/assets/vo/block-[036].alignment.json
 /video/block-0a/film/assets/vo/block-0[bm].alignment.json
@@ -187,20 +169,8 @@ video/_shared/music/*.aac
 /video/block-sdd/film/assets/vo/block-[0123456].alignment.json
 /video/block-team/film/assets/vo/block-0[bm].alignment.json
 /video/block-team/film/assets/vo/block-[0123456].alignment.json
-/video/et-film-long/film/assets/vo/block-[12345678].alignment.json
 /video/intent-overview/film/assets/vo/block-[12345].alignment.json
-/video/landing-before-after/film/assets/vo/block-[2356].alignment.json
-/video/landing-enabling/film/assets/vo/block-[1234567].alignment.json
-/video/landing-hero/film/assets/vo/block-[123456].alignment.json
-/video/landing-hero-team/film/assets/vo/block-[1234].alignment.json
-/video/landing-overview/film/assets/vo/block-[24567].alignment.json
-/video/landing-overview-long2/film/assets/vo/block-10.alignment.json
-/video/landing-overview-long2/film/assets/vo/block-[123456789].alignment.json
-/video/landing-overview-sections/film/assets/vo/block-[123456].alignment.json
 /video/landing-route/film/assets/vo/block-[12345].alignment.json
-/video/landing-team-long/film/assets/vo/scene-02.alignment.json
-/video/landing-team-long/film/assets/vo/block-1[0123].alignment.json
-/video/landing-team-long/film/assets/vo/block-[123456789].alignment.json
 
 # kit.js is built from video/_shared/kit (video:prepare); hand-written ones are tracked.
 /video/*/film/kit/kit.js
@@ -219,9 +189,6 @@ video/_shared/music/*.aac
 /video/block-*/film/work/
 /video/block-*/film/**/*.mp4
 /video/block-*/film/assets/rec/*.png
-/video/landing-pdlc/film/work/
-/video/landing-pdlc/film/assets/brand.svg
-/video/landing-pdlc/film/assets/openspec.png
 
 # Course images come from the course-images-v1 release (scripts/video/release/media-images.json, npm run media:fetch).
 /docs/pages/sdlc-development/guides/assets/intent-gitlab-mr-approve.png
@@ -275,6 +242,5 @@ video/_shared/music/*.aac
 /video/block-sdd/course-film/poster.jpg
 /video/block-team/block-team-poster.jpg
 /video/block-team/course-film/poster.jpg
-/video/landing-overview-sections/film/assets/page/page.jpg
 /video/landing-route/course-film/poster.jpg
 /video/landing-route/film/assets/page/page.jpg

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
+
 import { fullSteps, gateSteps } from '../../.lefthook/pre-push/local-checks.ts';
 
 /** Each of these needs the files the ones before it leave behind. */
@@ -166,7 +167,7 @@ await test('pre-push scans history and tree, full checks scan the artifact', () 
 await test('push checks tracked names without a build, full checks include the site', () => {
   const check = (steps: ReturnType<typeof gateSteps>) =>
     steps
-      .find((step) => step.argv.includes('scripts/gates/check-published-site.ts'))
+      .find((step) => step.argv.includes('scripts/gates/published/check-published-site.ts'))
       ?.argv.slice(-2);
   assert.deepEqual(check(gateSteps('o', 'u')), ['--sources-only', '.']);
   assert.deepEqual(check(fullSteps(undefined)), ['dist/site', '.']);
@@ -178,6 +179,6 @@ await test('pre-push forwards ref lines to both outgoing commit checks', () => {
     gateSteps('o', 'u')
       .filter((step) => step.refs)
       .map((step) => step.argv.find((part) => part.endsWith('.ts'))),
-    ['scripts/gates/corp-guard.ts', 'scripts/gates/pre-push-commitlint.ts'],
+    ['scripts/gates/corp-guard/corp-guard.ts', 'scripts/gates/repository/pre-push-commitlint.ts'],
   );
 });

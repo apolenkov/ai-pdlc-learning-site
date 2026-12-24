@@ -1,14 +1,15 @@
-import { hasHebrewPage } from '../../i18n/hebrew/catalogs.ts';
-import { LEARNING_ENHANCEMENT_PARTS } from './learning-enhancements-css.ts';
-import { examplePagePath } from '../pages/example-pages.ts';
+import { resolve } from 'node:path';
+
 import {
   EXAMPLE_MARKDOWN,
   PUBLIC_GUIDE_BINARY_ASSETS,
   PUBLIC_GUIDE_DOCUMENT_ASSETS,
 } from '../../guides/guide-content.ts';
-import { pageOutputPaths, pageRedirects } from './pages-route-manifest.ts';
-import { bilingualStaticFiles, SUPPORTED_LOCALES } from '../../i18n/bilingual-routes.ts';
-import { resolve } from 'node:path';
+import { bilingualStaticFiles, SUPPORTED_LOCALES } from '../../i18n/bilingual/bilingual-routes.ts';
+import { hasHebrewPage } from '../../i18n/hebrew/catalogs.ts';
+import { examplePagePath } from '../pages/examples/example-pages.ts';
+import { LEARNING_ENHANCEMENT_PARTS } from './learning-enhancements-css.ts';
+import { pageOutputPaths, pageRedirects } from './pages/pages-route-manifest.ts';
 
 /** Static files the build copies next to the pages; the guide assets are added by the lists in `SITE_FILE_LIST`. */
 const runtimeAssets = [

@@ -17,13 +17,6 @@
   "block-r4new": {"variant":"D","bodySha256":"53be24eac90943ad294cfe82df9bab68007d1d46371652ba466d9e63341da928"},
   "block-sdd": {"variant":"B","bodySha256":"8f0990c28d7ff306d27a4bd2cb31c7e48d568cc18c37066ce78444c74e30b96c"},
   "block-team": {"variant":"B","bodySha256":"8f0990c28d7ff306d27a4bd2cb31c7e48d568cc18c37066ce78444c74e30b96c"},
-  "et-film-long": {"variant":"A","bodySha256":"e82edd4ba7b44f05aa3070a2047e2221ba4e980f4cb9387664b0cee98d24d181"},
   "intent-overview": {"variant":"A","bodySha256":"e82edd4ba7b44f05aa3070a2047e2221ba4e980f4cb9387664b0cee98d24d181"},
-  "landing-overview-long2": {"variant":"A","bodySha256":"e82edd4ba7b44f05aa3070a2047e2221ba4e980f4cb9387664b0cee98d24d181"},
-  "landing-overview-sections": {"variant":"I","bodySha256":"d7271a570df2a3d20891f40a9cd48cd81a782823f494638d2d0e7100a816a435"},
-  "landing-pdlc": {"variant":"A","bodySha256":"e82edd4ba7b44f05aa3070a2047e2221ba4e980f4cb9387664b0cee98d24d181"},
-  "landing-route": {"variant":"I","bodySha256":"d7271a570df2a3d20891f40a9cd48cd81a782823f494638d2d0e7100a816a435"},
-  "landing-team-long": {"variant":"A","bodySha256":"e82edd4ba7b44f05aa3070a2047e2221ba4e980f4cb9387664b0cee98d24d181"},
-  "pdlc-guide-long": {"variant":"A","bodySha256":"e82edd4ba7b44f05aa3070a2047e2221ba4e980f4cb9387664b0cee98d24d181"},
-  "pdlc-guide-short": {"variant":"A","bodySha256":"e82edd4ba7b44f05aa3070a2047e2221ba4e980f4cb9387664b0cee98d24d181"}
+  "landing-route": {"variant":"I","bodySha256":"d7271a570df2a3d20891f40a9cd48cd81a782823f494638d2d0e7100a816a435"}
 }

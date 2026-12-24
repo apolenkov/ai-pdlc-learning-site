@@ -60,7 +60,7 @@ GitHub Actions starts by itself: every workflow runs only by manual dispatch.
 | ESLint, Prettier, TypeScript (strict)                                                                                            | yes                        | —                          | —                                        |
 | Module boundaries (dependency-cruiser)                                                                                           | yes                        | —                          | —                                        |
 | OpenSpec specs (`npm run spec:check`)                                                                                            | yes                        | —                          | —                                        |
-| 1,100+ tests (build, calculator, hooks, text and layout of the pages in headless Chrome); coverage floor 72% lines, 78% branches | fast tests only            | yes (`test:coverage`)      | publication checks                       |
+| 1,100+ tests (build, calculator, hooks, text and layout of the pages in headless Chrome); coverage floor 85% lines, 88% branches | fast tests only            | yes (`test:coverage`)      | publication checks                       |
 | Secrets in history and tree (gitleaks), `npm audit` (high)                                                                       | yes                        | gitleaks on the built site | gitleaks on the built site               |
 | Commit messages (commitlint, Conventional Commits)                                                                               | yes (commit-msg, pre-push) | —                          | — (`checks` workflow, explicit range)    |
 | Mutation testing (Stryker): calculator, build output guard, course map                                                           | no                         | yes                        | no                                       |
@@ -70,7 +70,7 @@ GitHub Actions starts by itself: every workflow runs only by manual dispatch.
 The [checks](.github/workflows/checks.yml) workflow is manual dispatch only (`workflow_dispatch`); it
 does not start on a pull request, push or schedule. Its commit message step checks the explicit
 `from`–`to` range given by the two required inputs; the script also skips the imported stage history
-(`scripts/gates/imported-history.json`). The heavy `mutation` job runs only when this workflow is
+(`scripts/gates/repository/imported-history.json`). The heavy `mutation` job runs only when this workflow is
 dispatched. The corp-guard stop list and the internal-name fingerprints are private and checked
 only by the local hooks.
 

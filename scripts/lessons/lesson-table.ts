@@ -8,19 +8,19 @@ import {
   exampleQuestion as observationExampleQuestion,
   observationFile,
   taskQuestion as observationTaskQuestion,
-} from './lesson-observation-contract.ts';
+} from './stage-observation/lesson-observation-contract.ts';
 import {
   checkLessonParts as checkReleaseLesson,
   exampleQuestion as releaseExampleQuestion,
   releaseFile,
   taskQuestion as releaseTaskQuestion,
-} from './lesson-release-contract.ts';
+} from './stage-release/lesson-release-contract.ts';
 import {
   checkLessonParts as checkTestingLesson,
   exampleQuestion as testingExampleQuestion,
   taskQuestion as testingTaskQuestion,
   verificationFile,
-} from './lesson-testing-contract.ts';
+} from './stage-testing/lesson-testing-contract.ts';
 
 const DELIVERY_LINK = 'd1-delivery.html';
 const TESTING_LINK = 't1-testing.html';

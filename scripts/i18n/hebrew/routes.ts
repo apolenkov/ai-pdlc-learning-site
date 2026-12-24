@@ -3,13 +3,13 @@ import { resolve } from 'node:path';
 
 import { build } from 'esbuild';
 
-import type { SiteEntry } from '../bilingual-routes.ts';
-import { addLanguageSwitch } from '../bilingual-ui.ts';
+import type { SiteEntry } from '../bilingual/bilingual-routes.ts';
+import { addLanguageSwitch } from '../bilingual/bilingual-ui.ts';
 import { findTranslation } from '../core.ts';
 import { translatePage } from '../page-dictionary.ts';
 import { hasHebrewPage, hebrewDictionary } from './catalogs.ts';
-import { hebrewDynamicText } from './dynamic-text.ts';
-import { hebrewIntentTemplateEntries } from './intent-templates.ts';
+import { hebrewDynamicText } from './text/dynamic-text.ts';
+import { hebrewIntentTemplateEntries } from './text/intent-templates.ts';
 
 const hebrewRuntimePath = 'he/hebrew-runtime.js';
 const hebrewStylePath = 'he/hebrew.css';

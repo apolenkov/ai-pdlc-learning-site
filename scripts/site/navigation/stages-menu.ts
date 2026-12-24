@@ -1,4 +1,9 @@
-import { COURSE_STAGES, PREPARATION, type StagePart, type StagePlace } from './course-stages.ts';
+import {
+  COURSE_STAGES,
+  PREPARATION,
+  type StagePart,
+  type StagePlace,
+} from './course-map/course-stages.ts';
 import { escapeHtml, PUBLIC_ROOT } from './navigation-html.ts';
 
 /** Text of the stages list and of the switch between the two parts of a stage. */

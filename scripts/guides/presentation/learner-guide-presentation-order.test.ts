@@ -2,7 +2,12 @@ import '../../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { loadGuides, renderGuide, renderedStepHtml } from '../learner-guide-test-support.ts';
+
+import {
+  loadGuides,
+  renderedStepHtml,
+  renderGuide,
+} from '../learner-guide/learner-guide-test-support.ts';
 
 await test('A5/B9: screenshots follow both action routes and the step navigation closes the step', async () => {
   const page = await renderGuide('1', (guides) => {
@@ -96,7 +101,7 @@ await test('numbered step actions exclude <details> blocks, which render after t
     '<details class="beginner-extra"><summary>Точная проверка</summary><p>SHA</p></details>',
     'Клонируйте свой fork.',
   ]);
-  const actionList = html.match(/<ol class="step-actions">[\s\S]*?<\/ol>/u)?.[0] ?? '';
+  const actionList = /<ol class="step-actions">[\s\S]*?<\/ol>/u.exec(html)?.[0] ?? '';
   assert.equal(
     actionList.match(/<li>/gu)?.length,
     2,

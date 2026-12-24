@@ -8,8 +8,8 @@ import {
   type RouteStep,
 } from './model.ts';
 import { nextTargets, type PathTarget, previousStep, targetLabel } from './path.ts';
-import { doneStages } from './progress.ts';
-import { loadProgress, safeStorage, subscribeProgress } from './progress-store.ts';
+import { doneStages } from './progress/progress.ts';
+import { loadProgress, safeStorage, subscribeProgress } from './progress/progress-store.ts';
 import { STEPS, STEPS_INTENT } from './steps.ts';
 import { renderSymbol } from './symbol.ts';
 

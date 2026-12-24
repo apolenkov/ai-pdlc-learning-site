@@ -56,82 +56,17 @@
     "block-sdd/film/kit/sketches.js",
     "block-team/film/kit/sketches.js"
   ],
-  "_shared/variants/et-film-long/kit/components.css": [
-    "et-film-long/film/kit/components.css",
-    "landing-enabling/film/kit/components.css",
-    "landing-overview-long2/film/kit/components.css",
-    "landing-overview-sections/film/kit/components.css",
-    "landing-route/film/kit/components.css",
-    "landing-team-long/film/kit/components.css",
-    "pdlc-guide-long/film/kit/components.css",
-    "pdlc-guide-short/film/kit/components.css"
-  ],
-  "_shared/variants/et-film-long/kit/sketches.js": [
-    "et-film-long/film/kit/sketches.js",
-    "landing-overview-long2/film/kit/sketches.js"
-  ],
-  "_shared/variants/et-film-long/mix-ducked.ts": [
-    "et-film-long/film/mix-ducked.ts",
-    "landing-overview-long2/film/mix-ducked.ts"
-  ],
-  "_shared/variants/et-film-long/tools/build-index.ts": [
-    "et-film-long/film/tools/build-index.ts",
-    "landing-overview-long2/film/tools/build-index.ts",
-    "pdlc-guide-short/film/tools/build-index.ts"
+  "_shared/variants/landing-route/kit/components.css": [
+    "landing-route/film/kit/components.css"
   ],
   "_shared/variants/intent-overview/tools/build-index.ts": [
-    "intent-overview/film/tools/build-index.ts",
-    "landing-hero-team/film/tools/build-index.ts",
-    "landing-hero/film/tools/build-index.ts"
+    "intent-overview/film/tools/build-index.ts"
   ],
-  "_shared/variants/landing-before-after/kit/sketches.js": [
-    "landing-before-after/film/kit/sketches.js",
-    "landing-hero/film/kit/sketches.js"
-  ],
-  "_shared/variants/landing-overview-sections/kit/sketches.js": [
-    "landing-overview-sections/film/kit/sketches.js",
+  "_shared/variants/landing-route/kit/sketches.js": [
     "landing-route/film/kit/sketches.js"
   ],
-  "_shared/variants/landing-overview-sections/tools/build-index.ts": [
-    "landing-overview-sections/film/tools/build-index.ts",
+  "_shared/variants/landing-route/tools/build-index.ts": [
     "landing-route/film/tools/build-index.ts"
-  ],
-  "_shared/variants/landing-overview/assets/vo/scene-01.alignment.json": [
-    "landing-before-after/film/assets/vo/block-1.alignment.json",
-    "landing-before-after/film/assets/vo/scene-01.alignment.json",
-    "landing-overview/film/assets/vo/block-1.alignment.json",
-    "landing-overview/film/assets/vo/scene-01.alignment.json"
-  ],
-  "_shared/variants/landing-overview/assets/vo/scene-03.alignment.json": [
-    "landing-before-after/film/assets/vo/block-4.alignment.json",
-    "landing-before-after/film/assets/vo/scene-04.alignment.json",
-    "landing-overview/film/assets/vo/block-3.alignment.json",
-    "landing-overview/film/assets/vo/scene-03.alignment.json"
-  ],
-  "_shared/variants/landing-team-long/tools/make-vtt.ts": [
-    "landing-team-long/film/tools/make-vtt.ts",
-    "pdlc-guide-short/film/tools/make-vtt.ts"
-  ],
-  "_shared/variants/pdlc-guide-long/kit/sketches.js": [
-    "pdlc-guide-long/film/kit/sketches.js",
-    "pdlc-guide-short/film/kit/sketches.js"
-  ],
-  "_shared/variants/pdlc-guide-short/work/scenes/01.css": [
-    "pdlc-guide-short/film/work/scenes/01.css",
-    "pdlc-guide-short/film/work/scenes/02.css",
-    "pdlc-guide-short/film/work/scenes/03.css",
-    "pdlc-guide-short/film/work/scenes/04.css",
-    "pdlc-guide-short/film/work/scenes/05.css",
-    "pdlc-guide-short/film/work/scenes/06.css",
-    "pdlc-guide-short/film/work/scenes/07.css",
-    "pdlc-guide-short/film/work/scenes/08.css",
-    "pdlc-guide-short/film/work/scenes/09.css"
-  ],
-  "../docs/pages/sdlc-development/favicon.svg": [
-    "landing-pdlc/film/assets/brand.svg"
-  ],
-  "../docs/pages/sdlc-development/guides/assets/route-r3-vscode-openspec-change.png": [
-    "landing-pdlc/film/assets/openspec.png"
   ],
   "_shared/variants/block-0/kit/sketches.js": [
     "block-0/film/kit/sketches.js"
@@ -141,11 +76,5 @@
   ],
   "_shared/variants/intent-overview/kit/sketches.js": [
     "intent-overview/film/kit/sketches.js"
-  ],
-  "_shared/variants/landing-hero-team/kit/sketches.js": [
-    "landing-hero-team/film/kit/sketches.js"
-  ],
-  "_shared/variants/landing-team-long/kit/sketches.js": [
-    "landing-team-long/film/kit/sketches.js"
   ]
 }

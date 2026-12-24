@@ -1,14 +1,14 @@
-import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
-import { buildRoute, routeLabel } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { COURSE_STAGES, placeOfPage } from './course-stages.ts';
+import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
+import { buildRoute, routeLabel } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
+import { COURSE_STAGES, placeOfPage } from './course-map/course-stages.ts';
 import {
   escapeHtml,
-  replaceSiteNavigation,
   type NavigationTarget,
+  replaceSiteNavigation,
 } from './site-navigation-contract.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');

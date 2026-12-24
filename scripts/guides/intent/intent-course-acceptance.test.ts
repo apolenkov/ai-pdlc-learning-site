@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test from 'node:test';
+
 import { guideContent } from '../guide-content.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
@@ -101,7 +102,7 @@ await test('handoff lives in the MR, while analysis is explicitly a standalone e
   assert.match(text, /самостоятельный учебный пример без переноса своей ветки/u);
   assert.match(text, /не означает выполнение переданного change-N/u);
   const analysis = plain(
-    await readSource('docs/pages/sdlc-development/guides/content/stage-0-step-intent.ts'),
+    await readSource('docs/pages/sdlc-development/guides/content/stage-0/stage-0-step-intent.ts'),
   ).replaceAll('\\u00a0', ' ');
   assert.match(analysis, /самостоятельный учебный пример/u);
   assert.match(analysis, /не продолжение/u);

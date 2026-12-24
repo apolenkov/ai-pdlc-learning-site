@@ -2,7 +2,8 @@ import '../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { renderGuide, renderedStepHtml } from './learner-guide-test-support.ts';
+
+import { renderedStepHtml, renderGuide } from './learner-guide/learner-guide-test-support.ts';
 
 await test('the first step names each downloaded file and keeps it beside its example', async () => {
   for (const [guide, titles] of [

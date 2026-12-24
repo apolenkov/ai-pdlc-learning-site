@@ -1,14 +1,15 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
-import { test } from 'node:test';
-import { normalizeTranslationText } from '../core.ts';
-import { CONTEXT_MARK } from '../phrases.ts';
-import { russianTextsOf } from '../russian-catalog-test-support.ts';
-import { compareCaptionQuantities } from './hebrew-vtt-quantities.ts';
-import { ALL_GUIDE_VIDEOS } from '../../video/player/guide-video.ts';
-import { buildLearningSite } from '../../site/build/build-learning-pages.ts';
+import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { test } from 'node:test';
+
+import { buildLearningSite } from '../../site/build/build-learning-pages.ts';
+import { ALL_GUIDE_VIDEOS } from '../../video/player/guide-video/guide-video.ts';
+import { normalizeTranslationText } from '../core.ts';
+import { CONTEXT_MARK } from '../phrases.ts';
+import { russianTextsOf } from '../source-text/russian-catalog-test-support.ts';
+import { compareCaptionQuantities } from './hebrew-vtt-quantities.ts';
 
 const text = (file: string) => readFile(file, 'utf8');
 

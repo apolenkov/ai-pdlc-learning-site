@@ -2,7 +2,7 @@
 import { isAbsolute, resolve } from 'node:path';
 
 export const SR = 48000;
-export const CONFIG_SCHEMA = 'task671-rollout-config/v1';
+export const CONFIG_SCHEMA = 'voice-only-config/v1';
 export const DELTA16_TO_48 = 3; // expectedDelta16 (16 kHz) → 48 kHz samples
 export const DEFAULT_TRIM_TOLERANCE_S = 0.01; // data-duration rounded to 0.01 s
 export const DURATION_TOLERANCE_S = 0.001;
@@ -135,7 +135,7 @@ export const must = (ok: unknown, why: string): void => {
 export const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 
-// ---------- config (rollout/config.schema.json, task671-rollout-config/v1) ----------
+// ---------- config (rollout/config.schema.json, voice-only-config/v1) ----------
 const str = (o: Record<string, unknown>, k: string, what: string): string => {
   const v = o[k];
   must(typeof v === 'string' && v.length > 0, `${what}.${k} должен быть непустой строкой`);

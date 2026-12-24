@@ -21,11 +21,11 @@
     "build:site": "node scripts/site/build/build-learning-pages.ts",
     "help:build": "node scripts/help-reference/build.ts",
     "site-nav:update": "node scripts/site/navigation/update-site-navigation.ts",
-    "preview": "node scripts/site/build/preview-pages.ts",
-    "test": "npm run standards:verify && TEST_MIN_EXECUTED=1100 node --import ./scripts/i18n/edition/register.ts --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./scripts/gates/test-run-reporter.ts --test-reporter-destination=stderr --test-concurrency=1 \"scripts/**/*.test.ts\" standards/sdlc-analysis-standard/checks/*.test.* video/_shared/pilot-en/*.test.ts video/block-0/film/assets/rec/*.test.ts video/block-0a/film/assets/rec/*.test.ts",
+    "preview": "node scripts/site/build/pages/preview-pages.ts",
+    "test": "npm run standards:verify && TEST_MIN_EXECUTED=1100 node --import ./scripts/i18n/edition/register.ts --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./scripts/gates/test-run-reporter.ts --test-reporter-destination=stderr --test-concurrency=1 \"scripts/**/*.test.ts\" standards/sdlc-analysis-standard/checks/*.test.* video/voice-intent.test.ts video/_shared/pilot-en/*.test.ts video/block-0/film/assets/rec/*.test.ts video/block-0a/film/assets/rec/*.test.ts",
     "check:full": "node scripts/gates/check-full.ts",
-    "test:fast": "TEST_MIN_EXECUTED=70 node --import ./scripts/i18n/edition/register.ts --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./scripts/gates/test-run-reporter.ts --test-reporter-destination=stderr scripts/gates/secret-scan-gate.test.ts scripts/gates/pre-push-commitlint.test.ts scripts/gates/boundaries-gate.test.ts scripts/gates/site-requests.test.ts scripts/site/pages/credit-calculator.test.ts scripts/site/build/output-guard.test.ts scripts/site/navigation/course-map.test.ts",
-    "test:coverage": "TEST_MIN_EXECUTED=1100 c8 node --import ./scripts/i18n/edition/register.ts --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./scripts/gates/test-run-reporter.ts --test-reporter-destination=stderr --test-concurrency=1 \"scripts/**/*.test.ts\" standards/sdlc-analysis-standard/checks/*.test.* video/_shared/pilot-en/*.test.ts video/block-0/film/assets/rec/*.test.ts video/block-0a/film/assets/rec/*.test.ts",
+    "test:fast": "TEST_MIN_EXECUTED=70 node --import ./scripts/i18n/edition/register.ts --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./scripts/gates/test-run-reporter.ts --test-reporter-destination=stderr scripts/gates/secret-scan-gate.test.ts scripts/gates/repository/pre-push-commitlint.test.ts scripts/gates/repository/boundaries-gate.test.ts scripts/gates/published/site-requests.test.ts scripts/site/pages/examples/credit-calculator.test.ts scripts/site/build/output-guard.test.ts scripts/site/navigation/course-map/course-map.test.ts",
+    "test:coverage": "TEST_MIN_EXECUTED=1100 c8 node --import ./scripts/i18n/edition/register.ts --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./scripts/gates/test-run-reporter.ts --test-reporter-destination=stderr --test-concurrency=1 \"scripts/**/*.test.ts\" standards/sdlc-analysis-standard/checks/*.test.* video/voice-intent.test.ts video/_shared/pilot-en/*.test.ts video/block-0/film/assets/rec/*.test.ts video/block-0a/film/assets/rec/*.test.ts",
     "pretypecheck": "npm run video:prepare",
     "typecheck": "node node_modules/typescript-7/bin/tsc -p tsconfig.pages.json && node node_modules/typescript-7/bin/tsc -p tsconfig.browser.json",
     "prepare": "lefthook install && (npm run video:prepare || echo 'video assets are not prepared; the first typecheck will prepare them')",
@@ -47,7 +47,7 @@
     "format": "prettier --check \".lefthook/**/*.ts\" \"{scripts,standards/sdlc-analysis-standard/checks}/**/*.{ts,js,mjs,cjs}\" \"video/**/*.ts\" \"docs/pages/sdlc-development/**/*.ts\" \"*.config.ts\" .dependency-cruiser.ts",
     "format:staged": "prettier --check --ignore-unknown",
     "format:write": "prettier --write \".lefthook/**/*.ts\" \"{scripts,standards/sdlc-analysis-standard/checks}/**/*.{ts,js,mjs,cjs}\" \"video/**/*.ts\" \"docs/pages/sdlc-development/**/*.ts\" \"*.config.ts\" .dependency-cruiser.ts",
-    "spec:check": "npx --yes @fission-ai/openspec@2.3.0 validate --all --strict",
+    "spec:check": "openspec validate --all --strict",
     "standards:verify": "node standards/verify-hash.ts",
     "audit:high": "npm audit --audit-level=high",
     "mutation:credit": "stryker run",
@@ -68,6 +68,7 @@
     "@commitlint/config-conventional": "21.3.0",
     "@commitlint/types": "21.3.0",
     "@eslint/js": "10.0.1",
+    "@fission-ai/openspec": "2.3.0",
     "@ls-lint/ls-lint": "2.3.2",
     "@stryker-mutator/core": "10.1.1",
     "@types/node": "^26.6.11",
@@ -100,6 +101,7 @@
     "deepmerge-ts": "8.0.2",
     "glob": "15.0.5",
     "minimatch": "11.0.13",
-    "semver": "7.8.6"
+    "semver": "7.8.6",
+    "tar": "8.1.9"
   }
 }

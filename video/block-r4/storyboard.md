@@ -4,7 +4,7 @@
 
 ## Как найден гайд
 
-Поле `next` у гайда `sdd` в `docs/pages/sdlc-development/guides/guide-stages.ts` (main 3ed0517c, строка 2143 — `"next": "3-star"`) ведёт на `3-star`. По `scripts/site/navigation/course-names-contract.test.ts` это `stage-4.html`, заголовок в `course-names.json` — «Требования в контексте продукта» (R4, метарепозиторий). Это не «Практика разработки по согласованным требованиям» (`delivery`) и не `4-new`: они идут позже (R4 → практикум реализации). Индекс курса даёт тот же порядок: R1 → R2 → «Как оформить изменение требований» → (необязательно R3) → R4.
+Поле `next` у гайда `sdd` в `docs/pages/sdlc-development/guides/guide-stages.ts` (main 3ed0517c, строка 2143 — `"next": "3-star"`) ведёт на `3-star`. По `scripts/site/navigation/course-names/course-names-contract.test.ts` это `stage-4.html`, заголовок в `course-names.json` — «Требования в контексте продукта» (R4, метарепозиторий). Это не «Практика разработки по согласованным требованиям» (`delivery`) и не `4-new`: они идут позже (R4 → практикум реализации). Индекс курса даёт тот же порядок: R1 → R2 → «Как оформить изменение требований» → (необязательно R3) → R4.
 
 ## Цитаты со страницы (не пересказ; `guide-stages.ts`, ключ `3-star`)
 

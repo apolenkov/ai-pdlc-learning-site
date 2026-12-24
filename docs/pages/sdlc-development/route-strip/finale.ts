@@ -7,8 +7,8 @@ import {
   remainingRequired,
   targetLabel,
 } from './path.ts';
-import { doneStages } from './progress.ts';
-import { loadProgress, safeStorage, subscribeProgress } from './progress-store.ts';
+import { doneStages } from './progress/progress.ts';
+import { loadProgress, safeStorage, subscribeProgress } from './progress/progress-store.ts';
 
 const escapeHtml = (text: string): string =>
   text.replace(/[&<>"']/gu, (char) => `&#${char.charCodeAt(0)};`);

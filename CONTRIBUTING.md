@@ -6,7 +6,7 @@ English phrase: when you change English text, change the key and check the trans
 reports an untranslated phrase. Where one English phrase has several Russian texts, the key names the place:
 `Problem and outcome ⟵ text before it`. A Hebrew key can name the place only for text of the built page: text that the
 browser draws, such as the lesson body, is looked up by the phrase alone. Russian text in a page source fails `npm test` too, except the places listed in
-`scripts/i18n/english-source.test.ts`. Some pages and examples are files of their own: `intent.md` is English,
+`scripts/i18n/source-text/english-source.test.ts`. Some pages and examples are files of their own: `intent.md` is English,
 `intent.ru.md` is Russian, `intent.he.md` is Hebrew; change all of them. In a Russian file link to the Russian version
 of another file (`other.ru.md`); `npm test` checks it. A test that reads the Russian course starts with
 `import '…/i18n/edition/russian.ts'`; run one such test with
@@ -18,7 +18,7 @@ steps are in the [README](README.md#как-внести-правку).
 1. Fork the project and branch from `main` (`course/<what-you-change>`).
 2. Set up: Node.js from `.nvmrc`, then `npm ci`. What else the tests and hooks need is in the table below.
 3. Change the sources (`docs/pages/sdlc-development/`, layout in the [README](README.md)).
-4. Check: `npm test`, `npm run typecheck`, `npm run build:site`, then `npm run preview` and open the pages you changed. Before sending the pull request run the full check on your Mac: `npm run check:full`. When every task of a change in `openspec/changes/` is ticked, archive it with `npx --yes @fission-ai/openspec@2.3.0 archive <name> --yes`; `npm test` fails until you do. A new capability arrives with a placeholder Purpose: replace it in `openspec/specs/<name>/spec.md`, or `npm run spec:check` fails.
+4. Check: `npm test`, `npm run typecheck`, `npm run build:site`, then `npm run preview` and open the pages you changed. Before sending the pull request run the full check on your Mac: `npm run check:full`. When every task of a change in `openspec/changes/` is ticked, archive it with `npx openspec archive <name> --yes`; `npm test` fails until you do. A new capability arrives with a placeholder Purpose: replace it in `openspec/specs/<name>/spec.md`, or `npm run spec:check` fails.
 5. Commit with Conventional Commits, for example `docs(guides): add result check to stage 2`.
    The `lefthook` hooks check lint, format and types when you commit, the message with commitlint, and run the tests
    before a push; do not bypass them.

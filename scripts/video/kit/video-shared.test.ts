@@ -1,4 +1,3 @@
-import { alignments } from '../../../video/_shared/build-alignment.ts';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import {
@@ -16,14 +15,15 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative, sep } from 'node:path';
 import test from 'node:test';
 
+import { alignments } from '../../../video/_shared/build-alignment.ts';
 import {
-  BANNER,
-  ROOT,
   applyHunks,
+  BANNER,
   configPath,
   generated,
   kitDrift,
   kitFatal,
+  ROOT,
   targetDir,
   targets,
 } from '../../../video/_shared/build-kit.ts';
@@ -39,8 +39,8 @@ import {
   missing,
   shared,
 } from '../../../video/_shared/sync.ts';
+import { materializeShared } from '../captions/support/shared-films.ts';
 import { readImagesManifest } from '../release/media-images.ts';
-import { materializeShared } from '../captions/video-captions-generators.test/shared-films.ts';
 
 // Fixture: lists and variants are copied, generated kit.js is built by a common source
 // into a temp directory. Mutations below touch only the fixture, working copies are untouched.
@@ -118,7 +118,7 @@ await test('дубли ловятся по Git-индексу, ссылки не
 
 await test('подготовка общих файлов не требует копий на чистом клоне', () => {
   const all = copies();
-  assert.ok(all.length > 1000, `копий: ${all.length}`);
+  assert.ok(all.length > 700, `копий: ${all.length}`);
   assert.ok(all.every((copy) => copy.source.includes('/video/_shared/')));
   assert.ok(all.some((copy) => copy.rel === 'hyperframes.json'));
   assert.ok(all.some((copy) => copy.rel === 'CLAUDE.md'));
@@ -131,29 +131,20 @@ await test('подготовка учитывает состав ролика и
     copies()
       .filter((copy) => copy.rel === rel)
       .map((copy) => copy.film);
-  assert.equal(filmsFor('tools/scene.ts').includes('landing-hero'), false);
-  assert.equal(filmsFor('tools/scene.ts').includes('landing-pdlc'), true);
+  assert.equal(filmsFor('tools/scene.ts').includes('landing-route'), false);
+  assert.equal(filmsFor('tools/scene.ts').includes('block-0'), true);
   const withoutTestSketch = [
+    'block-0',
+    'block-0a',
     'block-dark-factory',
-    'et-film-long',
     'intent-overview',
-    'landing-before-after',
-    'landing-enabling',
-    'landing-hero',
-    'landing-hero-team',
-    'landing-overview',
-    'landing-overview-long2',
-    'landing-overview-sections',
     'landing-route',
-    'landing-team-long',
-    'pdlc-guide-long',
-    'pdlc-guide-short',
   ];
   for (const film of withoutTestSketch) {
     assert.equal(filmsFor('tools/test-sketch.ts').includes(film), false, film);
   }
   assert.equal(filmsFor('tools/test-sketch.ts').includes('block-i1'), true);
-  assert.equal(filmsFor('tools/test-sketch.ts').includes('landing-pdlc'), true);
+  assert.equal(filmsFor('tools/test-sketch.ts').includes('block-delivery'), true);
 });
 
 await test('film-files.json покрывает все ролики и ссылается только на общие файлы', () => {
@@ -173,32 +164,6 @@ await test('film-files.json покрывает все ролики и ссыла
     }
   }
   for (const rel of known) assert.ok(used.has(rel), `общий файл не входит ни в один ролик: ${rel}`);
-});
-
-await test('у роликов с финальным сведением остаётся свой mix-ducked.ts с пределом −4,5 dBTP', () => {
-  for (const film of ['et-film-long', 'landing-overview-long2']) {
-    const copy = filmCopies().find((item) => item.path === `${film}/film/mix-ducked.ts`);
-    assert.ok(copy !== undefined, film);
-    const source = readFileSync(copy.source, 'utf8');
-    assert.match(source, /const TARGET_TP = -4\.5;/u);
-    const dir = mkdtempSync(join(tmpdir(), 'mix-ducked-'));
-    try {
-      writeFileSync(join(dir, 'mix-ducked.ts'), source);
-      const run = spawnSync(process.execPath, ['mix-ducked.ts'], {
-        cwd: dir,
-        encoding: 'utf8',
-      });
-      assert.notEqual(run.status, 0);
-      assert.doesNotMatch(run.stderr, /MODULE_NOT_FOUND|Cannot find module/u);
-      assert.match(run.stderr, /usage: mix-ducked\.ts/u);
-    } finally {
-      rmSync(dir, { recursive: true, force: true });
-    }
-  }
-  assert.equal(
-    copies().some((copy) => copy.rel === 'mix-ducked.ts'),
-    false,
-  );
 });
 
 await test('копии роликов: пишутся в пустое место, изменённую автором не затирают', () => {
@@ -295,7 +260,7 @@ function copyFilmFixture(sourceFilm: string, destination: string) {
 await test('копирование фикстуры из checkout внутри work сохраняет скрипт сборки', () => {
   const dir = mkdtempSync(join(tmpdir(), 'film-copy-'));
   try {
-    const sourceFilm = join(dir, 'work', 'repo', 'video', 'pdlc-guide-long', 'film');
+    const sourceFilm = join(dir, 'work', 'repo', 'video', 'landing-route', 'film');
     const film = join(dir, 'fixture');
     mkdirSync(join(sourceFilm, 'tools'), { recursive: true });
     writeFileSync(join(sourceFilm, 'tools/build.ts'), 'export {};\n');
@@ -308,22 +273,17 @@ await test('копирование фикстуры из checkout внутри w
   }
 });
 
-await test('сборка pdlc-guide-long берёт словарь из _shared и не затирает его', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'pdlc-build-'));
+await test('сборка берёт словарь из _shared и не затирает его', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'film-build-'));
   try {
     const film = join(dir, 'film');
-    copyFilmFixture(join(ROOT.video, 'pdlc-guide-long/film'), film);
-    await materializeShared('pdlc-guide-long', film);
+    await materializeShared('block-0', film);
     const terms = '[["тест","TEST-ONLY"]]\n';
     writeFileSync(join(film, 'terms.json'), terms);
-    const bin = join(dir, 'bin');
-    mkdirSync(bin, { recursive: true });
-    writeFileSync(join(bin, 'ffprobe'), '#!/bin/sh\nprintf "2.5\\n"\n', { mode: 0o755 });
-    execFileSync(process.execPath, ['tools/build.ts'], {
-      cwd: film,
-      env: { ...process.env, PATH: `${bin}:${process.env.PATH ?? ''}` },
-      stdio: 'pipe',
-    });
+    writeFileSync(join(film, 'scenes.json'), JSON.stringify([{ n: 1, duration: 2 }]));
+    mkdirSync(join(film, 'compositions'), { recursive: true });
+    writeFileSync(join(film, 'compositions/scene-01.html'), '<div></div>\n');
+    execFileSync(process.execPath, ['tools/build-index.ts'], { cwd: film, stdio: 'pipe' });
     assert.equal(readFileSync(join(film, 'terms.json'), 'utf8'), terms);
     assert.match(
       readFileSync(join(film, 'index.html'), 'utf8'),
@@ -393,7 +353,7 @@ await test('kitDrift: конфиг без строки в списках — с�
 
 await test('kitDrift: ролик в двух списках полос — расхождение', () => {
   withFixture((root) => {
-    const list = join(root.targets, 'lane-1.txt');
+    const list = join(root.targets, 'lane-2.txt');
     writeFileSync(list, `${readFileSync(list, 'utf8')}block-r1\n`);
     const found = kitDrift(root);
     assert.ok(

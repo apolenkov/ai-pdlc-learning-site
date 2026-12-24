@@ -2,7 +2,7 @@
   "note": "Reference of the accepted r3 stage3 remux (block-r3-one/stage3-remux/COMMANDS.json + PLAN.json, 24.10.2026). Candidate sha256 fb31b1e163a82e4a0d47fe67ad7cf5cd2d84501f358da6e6fb19dd6b97238824. pass2Argv has the measured values of the real run substituted; the last token <OUT> is the output path.",
   "candidateSha256": "fb31b1e163a82e4a0d47fe67ad7cf5cd2d84501f358da6e6fb19dd6b97238824",
   "config": {
-    "schema": "task671-rollout-config/v1",
+    "schema": "voice-only-config/v1",
     "id": "block-r3",
     "pin": {
       "path": "inputs/target.mp4",

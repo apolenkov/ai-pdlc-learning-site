@@ -5,7 +5,7 @@ import {
   htmlTokens,
   isClosingTag,
   tagName,
-} from '../../../docs/pages/sdlc-development/guides/renderer/html-text.ts';
+} from '../../../docs/pages/sdlc-development/guides/renderer/text/html-text.ts';
 import { planLearningSite } from '../build/build-learning-pages.ts';
 
 /** Elements that a screen reader lists as areas of a page when they are named or always. */

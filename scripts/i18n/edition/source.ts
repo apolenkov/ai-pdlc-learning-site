@@ -3,12 +3,12 @@ import { extname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { MENU_LABELS } from '../../site/navigation/site-navigation-contract.ts';
-import { PRIMARY_LOCALE, SUPPORTED_LOCALES } from '../bilingual-locales.ts';
+import { PRIMARY_LOCALE, SUPPORTED_LOCALES } from '../bilingual/bilingual-locales.ts';
 import type { TranslationDictionary } from '../core.ts';
 import { CONTEXT_MARK, phraseLookup } from '../phrases.ts';
 import { rewriteTextRuns } from '../text-runs.ts';
 import { loadCatalog, sourceCatalog } from './catalogs.ts';
-import { rewriteScriptText, translateScriptRun, type RewriteRun } from './script-literals.ts';
+import { type RewriteRun, rewriteScriptText, translateScriptRun } from './script-literals.ts';
 
 /*
  * The site is written in English. The Russian edition is the same source with its text replaced from

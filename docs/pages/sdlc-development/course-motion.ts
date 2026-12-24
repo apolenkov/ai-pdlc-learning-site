@@ -5,8 +5,8 @@ import { animate } from 'motion/mini';
 
 import { mountContinue } from './route-strip/continue.ts';
 import { mountCrumbs } from './route-strip/crumbs.ts';
-import { mountMapMarks } from './route-strip/map-marks.ts';
-import { trackReading } from './route-strip/reading-time.ts';
+import { mountMapMarks } from './route-strip/progress/map-marks.ts';
+import { trackReading } from './route-strip/progress/reading-time.ts';
 import { enhanceSelfCheck } from './route-strip/selfcheck.ts';
 import { mountStrip } from './route-strip/strip.ts';
 

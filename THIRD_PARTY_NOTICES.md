@@ -20,7 +20,7 @@ GSAP is a JavaScript animation library by GreenSock, now a product of Webflow. T
 films load it from `assets/gsap.min.js` and draw their animation with it before the film is rendered.
 
 - Header of every copy: `@license Copyright 2025, GreenSock. All rights reserved. Subject to the terms at
-  https://gsap.com/standard-license.` The license forbids removing proprietary notices, so the header stays in
+https://gsap.com/standard-license.` The license forbids removing proprietary notices, so the header stays in
   every copy.
 - License: Standard "No Charge" GSAP License, effective April 30, 2025, last modified May 30, 2025.
   Canonical text: https://gsap.com/community/standard-license. The numbered sections are copied below.
@@ -28,19 +28,15 @@ films load it from `assets/gsap.min.js` and draw their animation with it before 
   `npm run build:site`, `grep -rli gsap dist/site` prints nothing.
 - Origin: the canonical source `video/_shared/assets/gsap/gsap.min.js` is byte-identical to
   `dist/gsap.min.js` of the npm package `gsap@3.14.2` (sha256
-  `c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280`). The landing-pdlc variant
-  `video/_shared/assets/gsap-landing-pdlc/gsap.min.js` (sha256
-  `19e3ad578c9c583ddf9bdca2ad87bb55c3d70b331058e28abacab898f799b2ee`) is 2 bytes shorter: it lacks a
-  trailing space in the header comment and the final empty line that the npm file has (72,777 and 72,779 bytes). To check, run `npm pack gsap@3.14.2` in an empty
+  `c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280`). To check, run `npm pack gsap@3.14.2` in an empty
   folder, unpack the archive and run `shasum -a 256 package/dist/gsap.min.js`.
 
 ### Where the copies are
 
-Two source files; `npm run video:prepare` materializes the right one into every film as
+One source file; `npm run video:prepare` materializes it into every film as
 `assets/gsap.min.js` (the copies are git-ignored):
 
 - `video/_shared/assets/gsap/gsap.min.js`
-- `video/_shared/assets/gsap-landing-pdlc/gsap.min.js`
 
 ### License text
 

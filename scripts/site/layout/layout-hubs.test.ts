@@ -10,9 +10,9 @@ import {
   renderCrumbs,
 } from '../../../docs/pages/sdlc-development/route-strip/crumbs.ts';
 import { STEPS_INTENT } from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
-import { readPageSource } from '../build/page-parts.ts';
+import { readPageSource } from '../build/pages/page-parts.ts';
 import { openBuiltSitePage } from '../pages/browser-test-support.ts';
-import { readAnalyticsDeck } from './analytics-deck-source.ts';
+import { readAnalyticsDeck } from './phone/analytics-deck-source.ts';
 
 // Layout review of the hub pages of the course: each defect was measured at 1440×900 before the
 // fix; these checks keep the fixed state. Numbers are the defect ids of the review.

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+
 import { nextStep } from '../../../docs/pages/sdlc-development/route-strip/path.ts';
 import { STEPS } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
 import type { LearnerGuides } from '../../learner-guide-types.ts';
@@ -9,13 +10,13 @@ export {
   visibleStepText,
 } from './learner-guide-contract-common.ts';
 import { semanticCopy } from './learner-guide-contract-common.ts';
-import { assertEveryGuide } from './learner-guide-contract-stages-shared.ts';
 import { assertAgentRoutes, assertStepModels } from './learner-guide-contract-stages-agents.ts';
-import { assertStageOne, assertNoManualSha } from './learner-guide-contract-stages-one.ts';
-import { assertStageTwo } from './learner-guide-contract-stages-two.ts';
-import { assertStageThree, assertMrSourceAndBase } from './learner-guide-contract-stages-three.ts';
-import { assertStageFour } from './learner-guide-contract-stages-four.ts';
 import { assertIntroBlock } from './learner-guide-contract-stages-intro.ts';
+import { assertNoManualSha, assertStageOne } from './learner-guide-contract-stages-one.ts';
+import { assertEveryGuide } from './learner-guide-contract-stages-shared.ts';
+import { assertMrSourceAndBase, assertStageThree } from './learner-guide-contract-stages-three.ts';
+import { assertStageTwo } from './learner-guide-contract-stages-two.ts';
+import { assertStageFour } from './stages-four/learner-guide-contract-stages-four.ts';
 
 /** Instructional regression checks, not proof of a human or runtime walkthrough. */
 export function assertLearnerGuideContract(guides: LearnerGuides): void {

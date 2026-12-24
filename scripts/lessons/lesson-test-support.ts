@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import { routeState } from '../../docs/pages/sdlc-development/route-strip/model.ts';
 import { nextStep } from '../../docs/pages/sdlc-development/route-strip/path.ts';
 import { renderStrip, STEPS } from '../../docs/pages/sdlc-development/route-strip/strip.ts';
-import { renderGuide } from '../guides/learner-guide-test-support.ts';
+import { renderGuide } from '../guides/learner-guide/learner-guide-test-support.ts';
 import { findTranslation } from '../i18n/core.ts';
 import { loadCatalog } from '../i18n/edition/catalogs.ts';
 import { importEnglishEdition } from '../i18n/edition/english.ts';
 import { hebrewDictionary } from '../i18n/hebrew/catalogs.ts';
 import { translateHtml } from '../i18n/html.ts';
 import { withoutTags } from '../lib/html-text.ts';
-import { readPageSource } from '../site/build/page-parts.ts';
-import { renderStageMaturityPages } from '../site/pages/stage-maturity-pages.ts';
+import { readPageSource } from '../site/build/pages/page-parts.ts';
+import { renderStageMaturityPages } from '../site/pages/course/stage-maturity-pages.ts';
 import {
   assertClosedWorkedAnswer,
   fullPreBlocks,
@@ -39,8 +39,8 @@ export const lessonDictionaries = (page: string): LessonDictionaries => ({
 /** The guide page in English, as its source has it. */
 export const renderEnglishLesson = async (stageId: string): Promise<string> => {
   const support = await importEnglishEdition<
-    typeof import('../guides/learner-guide-test-support.ts')
-  >(new URL('../guides/learner-guide-test-support.ts', import.meta.url).href);
+    typeof import('../guides/learner-guide/learner-guide-test-support.ts')
+  >(new URL('../guides/learner-guide/learner-guide-test-support.ts', import.meta.url).href);
   return support.renderGuide(stageId);
 };
 

@@ -1,41 +1,42 @@
 import '../../i18n/edition/russian.ts';
+import './support/course-map-prev.ts';
 
-import { renderedStepHtml } from '../learner-guide-test-support.ts';
-import { guideInfo } from '../../../docs/pages/sdlc-development/guides/renderer/common.ts';
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import test from 'node:test';
-import { guideContent } from '../guide-content.ts';
-import {
-  loadGuides,
-  readGuideSource,
-  renderGuide,
-  GUIDE_IDS,
-  disclosureText,
-} from '../learner-guide-test-support.ts';
-import { renderStrip, STEPS } from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
+
+import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
+import { guideInfo } from '../../../docs/pages/sdlc-development/guides/renderer/common.ts';
+import { crumbItems } from '../../../docs/pages/sdlc-development/route-strip/crumbs.ts';
+import { routeState } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import {
   nextTargets,
   previousStep,
 } from '../../../docs/pages/sdlc-development/route-strip/path.ts';
-import { crumbItems } from '../../../docs/pages/sdlc-development/route-strip/crumbs.ts';
-import { routeState } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
-import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
-import { resolve } from 'node:path';
-import { readPageSource } from '../../site/build/page-parts.ts';
-import './learner-guide-presentation.test/course-map-prev.ts';
+import { renderStrip, STEPS } from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
+import { readPageSource } from '../../site/build/pages/page-parts.ts';
+import { guideContent } from '../guide-content.ts';
+import { renderedStepHtml } from '../learner-guide/learner-guide-test-support.ts';
+import {
+  disclosureText,
+  GUIDE_IDS,
+  loadGuides,
+  readGuideSource,
+  renderGuide,
+} from '../learner-guide/learner-guide-test-support.ts';
 
 await test('guide footer links stack vertically at phone widths', async () => {
   const css = await readFile('docs/pages/sdlc-development/guides/guide.css', 'utf8');
   const mobile = css.split('@media (width < 760px) {')[1] ?? '';
   assert.ok(mobile, 'the phone-width media block must exist');
-  const mobileRule = mobile.match(/\.footer-nav\s*\{([^}]*)\}/u)?.[1] ?? '';
+  const mobileRule = /\.footer-nav\s*\{([^}]*)\}/u.exec(mobile)?.[1] ?? '';
   assert.match(
     mobileRule,
     /flex-direction:\s*column/u,
     'the footer links must stack vertically at phone widths instead of squeezing into columns',
   );
-  const desktopRule = css.match(/\.footer-nav\s*\{([^}]*)\}/u)?.[1] ?? '';
+  const desktopRule = /\.footer-nav\s*\{([^}]*)\}/u.exec(css)?.[1] ?? '';
   assert.match(
     desktopRule,
     /justify-content:\s*space-between/u,
@@ -193,7 +194,7 @@ await test('every step but the last links to the next step; step 2 closing keeps
 
 await test('the step 5 guide keeps the implementation handoff under its anchor', async () => {
   const html = await renderGuide('3-star');
-  const summary = html.match(/id="implementation"><summary>([^<]*)<\/summary>/u)?.[1] ?? '';
+  const summary = /id="implementation"><summary>([^<]*)<\/summary>/u.exec(html)?.[1] ?? '';
   assert.ok(summary, 'the rendered step 5 guide must expose the implementation handoff summary');
 });
 
@@ -217,8 +218,8 @@ await test('every stage page keeps its place in the strip and crumb line, goals 
     );
     const strip = renderStrip(STEPS, routeState(STEPS, id, new Set()), id);
     const step = STEPS.find((entry) => entry.id === id)!;
-    const prevHref = strip.match(/course-route__edge--prev" href="([^"]+)"/u)?.[1];
-    const nextHref = strip.match(/course-route__edge--next" href="([^"]+)"/u)?.[1];
+    const prevHref = /course-route__edge--prev" href="([^"]+)"/u.exec(strip)?.[1];
+    const nextHref = /course-route__edge--next" href="([^"]+)"/u.exec(strip)?.[1];
     assert.equal(prevHref, previousStep(STEPS, id)?.href, `${id}: the left strip arrow leads back`);
     assert.equal(
       nextHref,
@@ -246,7 +247,7 @@ await test('every stage page keeps its place in the strip and crumb line, goals 
       `${id}: the preparation card offers a closed glossary`,
     );
     assert.ok(
-      html.indexOf('class="lesson-goal"') >= 0 &&
+      html.includes('class="lesson-goal"') &&
         html.indexOf('class="lesson-goal"') < html.indexOf('id="work-steps"') &&
         html.indexOf('id="course-terms"') < html.indexOf('id="work-steps"'),
       `${id}: learning goals and words come before the steps`,
@@ -269,7 +270,7 @@ await test('model blocks render closed with copied prompts, actions and human ch
       assert.match(block, /^<section class="step-model"><h4>/u);
       const step = renderedStepHtml(html, guides[id].steps.indexOf(expected[i]!) + 1)!;
       assert.ok(
-        step.indexOf('<details class="step-additional">') >= 0 &&
+        step.includes('<details class="step-additional">') &&
           step.indexOf(block) > step.indexOf('<details class="step-additional">'),
       );
       assert.match(block, /<svg[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/svg>С моделью/u);
@@ -288,7 +289,7 @@ await test('stage pages with four or more steps expose a step table of contents 
   for (const id of GUIDE_IDS) {
     const html = await renderGuide(id);
     const count = guides[id].steps.length;
-    const toc = html.match(/<nav class="step-toc"[\s\S]*?<\/nav>/u)?.[0] ?? '';
+    const toc = /<nav class="step-toc"[\s\S]*?<\/nav>/u.exec(html)?.[0] ?? '';
     if (count < 4) {
       assert.equal(toc, '', `${id}: short pages have no table of contents`);
       continue;

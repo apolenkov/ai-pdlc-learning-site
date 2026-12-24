@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { renderHero } from '../../../docs/pages/sdlc-development/guides/renderer/hero.ts';
+import { renderHero } from '../../../docs/pages/sdlc-development/guides/renderer/page/hero.ts';
 import { openBuiltSitePage } from '../../site/pages/browser-test-support.ts';
 import { resultMarkup } from '../lesson-page.ts';
 

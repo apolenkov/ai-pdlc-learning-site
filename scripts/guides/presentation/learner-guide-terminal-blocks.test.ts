@@ -3,8 +3,8 @@ import '../../i18n/edition/russian.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { addTerminalCopyButtons } from '../../../docs/pages/sdlc-development/guides/renderer/copy-buttons.ts';
-import { GUIDE_IDS, renderGuide } from '../learner-guide-test-support.ts';
+import { addTerminalCopyButtons } from '../../../docs/pages/sdlc-development/guides/renderer/text/copy-buttons.ts';
+import { GUIDE_IDS, renderGuide } from '../learner-guide/learner-guide-test-support.ts';
 
 await test('the R-1 example preview stays out of the terminal enhancer', async () => {
   let previews = 0;

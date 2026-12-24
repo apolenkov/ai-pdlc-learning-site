@@ -1,3 +1,4 @@
+import { keepFlagsTogether } from '../../docs/pages/sdlc-development/guides/renderer/text/inline-code.ts';
 import {
   attachHebrewPrefix,
   decodeHtmlEntities,
@@ -7,7 +8,6 @@ import {
 } from './core.ts';
 import { phraseLookup } from './phrases.ts';
 import { rewriteTextRuns, type TextRun } from './text-runs.ts';
-import { keepFlagsTogether } from '../../docs/pages/sdlc-development/guides/renderer/inline-code.ts';
 
 export type { TranslationDictionary } from './core.ts';
 

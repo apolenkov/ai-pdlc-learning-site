@@ -5,7 +5,7 @@ import {
   matchesQuery,
   mountGlossaryFilter,
 } from '../../docs/pages/sdlc-development/glossary-filter.ts';
-import { readPageSource } from '../site/build/page-parts.ts';
+import { readPageSource } from '../site/build/pages/page-parts.ts';
 
 await test('a query finds every typed word, whatever the case, the ё and the typeset spaces', () => {
   const text = 'Приёмка: результат проверяет владелец\u00a0продукта и\u00a0non\u2011functional';

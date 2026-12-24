@@ -1,31 +1,20 @@
 {
   "all": true,
-  "src": [
-    "scripts",
-    "docs/pages",
-    "standards"
-  ],
-  "include": [
-    "scripts/**/*.ts",
-    "docs/pages/**/*.ts",
-    "standards/**/tools/**/*.ts"
-  ],
+  "src": ["scripts", "docs/pages", "standards"],
+  "include": ["scripts/**/*.ts", "docs/pages/**/*.ts", "standards/**/tools/**/*.ts"],
   "exclude": [
     "**/*.test.*",
     "**/*.d.ts",
     "**/node_modules/**",
     "**/.worktrees/**",
     "scripts/**/*-test-support.ts",
-    "scripts/guides/contract/*.ts",
+    "scripts/guides/contract/**/*.ts",
     "**/*-types.ts"
   ],
-  "reporter": [
-    "text-summary",
-    "text"
-  ],
+  "reporter": ["text-summary", "text"],
   "check-coverage": true,
-  "lines": 72,
-  "branches": 78,
-  "functions": 65,
-  "statements": 72
+  "lines": 85,
+  "branches": 88,
+  "functions": 87,
+  "statements": 85
 }

@@ -2,12 +2,12 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 
-import { CAPTION_LANGUAGES, type CaptionLanguage } from '../captions/caption-delivery.ts';
+import { CAPTION_LANGUAGES, type CaptionLanguage } from '../captions/delivery/caption-delivery.ts';
 import type { Voice } from '../pilot/pilot-video-manifest.ts';
-import { isOnPages } from '../player/films-off-pages.ts';
-import { GUIDE_VIDEOS } from '../player/guide-video.ts';
-import type { VideoSpec } from '../player/guide-video-spec.ts';
-import { LANDING_VIDEO } from '../player/landing-video.ts';
+import { GUIDE_VIDEOS } from '../player/guide-video/guide-video.ts';
+import type { VideoSpec } from '../player/guide-video/guide-video-spec.ts';
+import { LANDING_VIDEO } from '../player/landing/landing-video.ts';
+import { isOnPages } from '../player/pages/films-off-pages.ts';
 import { mediaUrl } from '../release/media-release.ts';
 import { type LocalizedCaptionAsset, type VideoAsset } from '../release/video-manifest.ts';
 

@@ -4,11 +4,12 @@ import assert from 'node:assert/strict';
 import { readFile, rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
-import { readIntentPageSource } from '../../site/navigation/course-map.ts';
-import { addGuideVideo } from '../../video/player/guide-video.ts';
-import { fixture, playerFixture } from '../../video/player/guide-video-test-support.ts';
-import { renderGuide, runGuideScript } from '../learner-guide-test-support.ts';
-import { readPageSource } from '../../site/build/page-parts.ts';
+
+import { readPageSource } from '../../site/build/pages/page-parts.ts';
+import { readIntentPageSource } from '../../site/navigation/course-map/course-map.ts';
+import { addGuideVideo } from '../../video/player/guide-video/guide-video.ts';
+import { fixture, playerFixture } from '../../video/player/guide-video/guide-video-test-support.ts';
+import { renderGuide, runGuideScript } from '../learner-guide/learner-guide-test-support.ts';
 
 const SITE_DIR = resolve(import.meta.dirname, '../../..', 'docs/pages/sdlc-development');
 const GUIDES_DIR = join(SITE_DIR, 'guides');
@@ -36,7 +37,7 @@ await test('every step link of the pages with lessons opens a rendered anchor', 
     links.map((link) => [`${link.page}#${link.step}`, link]),
   ).values()) {
     // The per-stage shell decides which stage the page renders; the anchor must exist in that render.
-    const shell = (await readFile(join(GUIDES_DIR, page), 'utf8')).match(/data-stage="([^"]+)"/u);
+    const shell = /data-stage="([^"]+)"/u.exec(await readFile(join(GUIDES_DIR, page), 'utf8'));
     assert.ok(shell, `${page} declares data-stage`);
     const stage = shell[1]!;
     const html = await renderGuide(stage);

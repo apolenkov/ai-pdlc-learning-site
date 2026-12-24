@@ -8,7 +8,7 @@ import {
   installPhoneText,
   phoneProblems,
   setPhoneWidth,
-} from '../layout/phone-text-probe.ts';
+} from '../layout/phone/phone-text-probe.ts';
 import { openBuiltSitePage } from '../pages/browser-test-support.ts';
 
 const LIST = '#site-stages';

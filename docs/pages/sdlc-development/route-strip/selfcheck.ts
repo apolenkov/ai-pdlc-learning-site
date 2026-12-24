@@ -8,16 +8,16 @@ import {
   setMark,
   type StoreFailure,
   type StoreResult,
-} from './progress.ts';
+} from './progress/progress.ts';
 import {
   loadProgress,
   PROGRESS_EVENT,
   safeStorage,
   setProgressMark,
   subscribeProgress,
-} from './progress-store.ts';
+} from './progress/progress-store.ts';
+import { showStorageNotice, storageNoticeElement } from './progress/storage-notice.ts';
 import { STEPS, STEPS_INTENT } from './steps.ts';
-import { showStorageNotice, storageNoticeElement } from './storage-notice.ts';
 
 const FINAL_STAGES = new Set(['observation', 'i4']);
 const BLOCKED_CLICK = ['a', 'button', 'summary', 'details', 'input', 'label', 'select'].join(', ');

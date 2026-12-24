@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+
 import { extractSpeech, voInputText } from './voice-intent.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -39,8 +40,14 @@ await test('--dry без сети: 4 ролика с числом знаков �
       new RegExp(`^${film}: блоков ${blocks.length} \\([^)]+\\), знаков ${chars}$`, 'm'),
       film,
     );
-    const voInput = readFileSync(resolve(here, `block-${film}/film/work/vo-input.md`), 'utf8');
-    assert.equal(voInput, voInputText(film.slice(1), blocks), `${film}: vo-input из тех же блоков`);
+    // The prepared input is not in Git: it is compared where the film was voiced.
+    const prepared = resolve(here, `block-${film}/film/work/vo-input.md`);
+    if (existsSync(prepared))
+      assert.equal(
+        readFileSync(prepared, 'utf8'),
+        voInputText(film.slice(1), blocks),
+        `${film}: vo-input из тех же блоков`,
+      );
   }
   assert.match(r.stdout, new RegExp(`^итого: блоков \\d+, знаков ${total}$`, 'm'));
 });

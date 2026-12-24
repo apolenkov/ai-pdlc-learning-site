@@ -34,6 +34,10 @@ export const assertVsCodeCloneNames = (text: string, message: string): void => {
   );
 };
 
+/** A pattern, not a string: the Russian edition translates the strings of this module. */
+export const namesForkButton = (action: string): boolean =>
+  /<strong>\s*Fork\s*<\/strong>/u.test(action);
+
 export const prose = (value: unknown): string => JSON.stringify(value).replaceAll('\\n', '\n');
 export const leafTexts = (value: unknown): string[] => {
   if (typeof value === 'string') return [value];

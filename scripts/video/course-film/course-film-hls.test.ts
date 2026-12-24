@@ -1,4 +1,4 @@
-import '../player/all-films-on-pages.ts';
+import '../player/pages/all-films-on-pages.ts';
 
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';

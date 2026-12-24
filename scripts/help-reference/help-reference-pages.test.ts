@@ -11,7 +11,7 @@ import puppeteer from 'puppeteer-core';
 
 import { findChrome } from '../lib/find-chrome.ts';
 import { buildLearningSite } from '../site/build/build-learning-pages.ts';
-import { readPageSource } from '../site/build/page-parts.ts';
+import { readPageSource } from '../site/build/pages/page-parts.ts';
 import { openBuiltSitePage } from '../site/pages/browser-test-support.ts';
 
 const ROOT = resolve('.');

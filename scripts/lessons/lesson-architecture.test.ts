@@ -6,7 +6,11 @@ import test from 'node:test';
 import courseNames from '../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import { guideContent } from '../guides/guide-content.ts';
 import { hebrewSharedDictionary } from '../i18n/hebrew/catalogs.ts';
-import { navigationLabels, nextStepLabel, planNextSteps } from '../site/pages/page-next-step.ts';
+import {
+  navigationLabels,
+  nextStepLabel,
+  planNextSteps,
+} from '../site/pages/course/page-next-step.ts';
 import { checkLessonParts, checkLine, revisitLine } from './lesson-architecture-contract.ts';
 import type { GuideShape } from './lesson-contract-common.ts';
 import * as lessonTest from './lesson-test-support.ts';

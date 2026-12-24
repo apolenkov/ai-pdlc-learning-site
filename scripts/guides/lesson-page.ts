@@ -1,6 +1,6 @@
-import type { Hero } from '../../docs/pages/sdlc-development/guides/renderer/hero.ts';
-import { renderLesson } from '../../docs/pages/sdlc-development/guides/renderer/lesson.ts';
 import { isGuideId } from '../../docs/pages/sdlc-development/guides/renderer/common.ts';
+import type { Hero } from '../../docs/pages/sdlc-development/guides/renderer/page/hero.ts';
+import { renderLesson } from '../../docs/pages/sdlc-development/guides/renderer/page/lesson.ts';
 import { renderLessonCrumbs } from '../../docs/pages/sdlc-development/route-strip/crumbs.ts';
 import { renderLessonStrip } from '../../docs/pages/sdlc-development/route-strip/strip.ts';
 import type { GuideId } from '../learner-guide-types.ts';

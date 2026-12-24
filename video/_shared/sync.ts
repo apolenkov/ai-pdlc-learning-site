@@ -32,60 +32,17 @@ export const ROOT = { shared: here, video };
 // The exceptions are variants that can't be replaced without rebuilding the published film.
 // They stay in the film and aren't part of the agreed duplicate-check set.
 export const EXCEPT: Record<string, string[]> = {
-  'tools/build-index.ts': [
-    'block-0a',
-    'block-p4',
-    'block-r2',
-    'et-film-long',
-    'intent-overview',
-    'landing-before-after',
-    'landing-enabling',
-    'landing-hero',
-    'landing-hero-team',
-    'landing-overview',
-    'landing-overview-long2',
-    'landing-overview-sections',
-    'landing-route',
-    'landing-team-long',
-    'pdlc-guide-short',
-  ],
+  'tools/build-index.ts': ['block-0a', 'block-p4', 'block-r2', 'intent-overview', 'landing-route'],
   'tools/build-map.ts': ['block-0', 'block-0a'],
-  'tools/build-poster.ts': ['block-0a', 'landing-overview'],
-  'tools/make-vtt.ts': [
-    'et-film-long',
-    'landing-hero-team',
-    'landing-overview-long2',
-    'landing-overview-sections',
-    'landing-route',
-    'landing-team-long',
-    'pdlc-guide-short',
-  ],
-  'tools/scene.ts': [
-    'block-0a',
-    'landing-overview-long2',
-    'landing-overview-sections',
-    'landing-route',
-  ],
-  'tools/snap.ts': ['landing-team-long'],
-  'tools/synth-alignment.ts': ['block-i1'],
+  'tools/build-poster.ts': ['block-0a'],
+  'tools/make-vtt.ts': ['landing-route'],
+  'tools/scene.ts': ['block-0a', 'landing-route'],
   'tools/test-kit.ts': ['block-0a'],
   'tools/test-sketch.ts': ['block-0', 'block-0a'],
-  // Lives in film/'s root, not in tools/: the film's path is video/<film>/film/mix-ducked.ts.
-  'mix-ducked.ts': ['et-film-long', 'landing-overview-long2'],
-  'kit/components.css': [
-    'et-film-long',
-    'landing-enabling',
-    'landing-overview-long2',
-    'landing-overview-sections',
-    'landing-route',
-    'landing-team-long',
-    'pdlc-guide-long',
-    'pdlc-guide-short',
-  ],
+  'kit/components.css': ['landing-route'],
   'kit/people.js': ['intent-overview', 'landing-route'],
 };
 // General sound-production tools run from the repo root; reels have no copies.
-// Exception: mix-ducked.ts variants for et-film-long and landing-overview-long2 live in film/ and are in EXCEPT.
 export const CROSS_FILM =
   /^tools\/(?:sfx-.*\.ts|bed-loop\.ts|mix-ducked\.ts|voice-only(?:-plan|-p6)?\.ts|duck(?:-analysis|-audio|-chart)?\.ts|duck\.py)$/u;
 
@@ -136,16 +93,7 @@ export const copies = (root = ROOT) => {
     for (const name of topFiles('assets/fonts', root)) {
       add(sharedSource(`assets/fonts/${name}`, root), film, `assets/fonts/${name}`);
     }
-    add(
-      sharedSource(
-        film === 'landing-pdlc'
-          ? 'assets/gsap-landing-pdlc/gsap.min.js'
-          : 'assets/gsap/gsap.min.js',
-        root,
-      ),
-      film,
-      'assets/gsap.min.js',
-    );
+    add(sharedSource('assets/gsap/gsap.min.js', root), film, 'assets/gsap.min.js');
     if (existsSync(resolve(root.shared, 'film/hyperframes.json')))
       add(sharedSource('film/hyperframes.json', root), film, 'hyperframes.json');
   }

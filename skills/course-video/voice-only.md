@@ -2,7 +2,7 @@
 
 У учебных роликов звук — только озвучка сцен: без фоновой музыки, эффектов и подложки. `sfx-mix --music`, `bed-loop` и `mix-ducked` для курса не использовать. Манифест такого ролика несёт `"audio": "voice-only"`; строка «Музыка и звук» на странице показывается только у роликов без этого поля. Наличие поля у каждого манифеста сторожит `scripts/video/release/video-manifest-voice-only.test.ts`; ролик, ещё не пересобранный, стоит в `VOICE_ONLY_PENDING` (список только сокращается), исключение с причиной — в `VOICE_ONLY_EXCEPTIONS`.
 
-Сборка — `video/_shared/tools/voice-only.ts`, один конфиг на ролик (`task671-rollout-config/v1`: `id`, `pin`, `video.timeBase`, `base.samples48`, `expectedDelta16`, `replicas`, `results.root`; относительные пути — от каталога конфига). Запуск из корня репозитория, вход и ffmpeg проверяются по SHA, результат пишется только в каталог результатов вне Git:
+Сборка — `video/_shared/tools/voice-only.ts`, один конфиг на ролик (`voice-only-config/v1`: `id`, `pin`, `video.timeBase`, `base.samples48`, `expectedDelta16`, `replicas`, `results.root`; относительные пути — от каталога конфига). Запуск из корня репозитория, вход и ffmpeg проверяются по SHA, результат пишется только в каталог результатов вне Git:
 
 ```sh
 node video/_shared/tools/voice-only.ts --from-pin <config.json> --plan-only

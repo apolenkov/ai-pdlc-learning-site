@@ -3,17 +3,17 @@ import { tmpdir } from 'node:os';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { addFigureFlows } from '../../guides/figure-flow.ts';
-import { addBilingualRoutes } from '../../i18n/bilingual-routes.ts';
+import { addFigureFlows } from '../../guides/figures/figure-flow.ts';
+import { addBilingualRoutes } from '../../i18n/bilingual/bilingual-routes.ts';
 import { importRussianEdition } from '../../i18n/edition/hooks.ts';
-import { isolateFigurePaths } from '../../i18n/hebrew/figure-paths.ts';
 import { addHebrewRoutes } from '../../i18n/hebrew/routes.ts';
-import { assertTranslated } from '../../i18n/untranslated-text.ts';
+import { isolateFigurePaths } from '../../i18n/hebrew/text/figure-paths.ts';
+import { assertTranslated } from '../../i18n/source-text/untranslated-text.ts';
 import { courseNavigationRow } from '../navigation/site-navigation-contract.ts';
+import { addNextStepNavigation } from '../pages/course/page-next-step.ts';
 import { notFoundEntries } from '../pages/not-found-page.ts';
-import { addNextStepNavigation } from '../pages/page-next-step.ts';
 import { indexSite } from '../search/site-search.ts';
-import { placeHtml, planCoursePages, type SiteEntry } from './course-pages.ts';
+import { placeHtml, planCoursePages, type SiteEntry } from './pages/course-pages.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 
@@ -88,13 +88,13 @@ const emit = async (outputDir: string, entry: SiteEntry): Promise<void> => {
   else await copyFile(entry.from, target);
 };
 
-type CoursePages = typeof import('./course-pages.ts');
-type NextSteps = typeof import('../pages/page-next-step.ts');
+type CoursePages = typeof import('./pages/course-pages.ts');
+type NextSteps = typeof import('../pages/course/page-next-step.ts');
 
 /** The course in Russian: the same modules, with the text of data/i18n/ru (scripts/i18n/edition/). */
 export const planRussianPages = async (): Promise<SiteEntry[]> => {
   const pages = await importRussianEdition<CoursePages>(
-    new URL('./course-pages.ts', import.meta.url).href,
+    new URL('./pages/course-pages.ts', import.meta.url).href,
   );
   return pages.planCoursePages();
 };
@@ -104,7 +104,7 @@ const addRussianNextSteps = async (
   localized: boolean,
 ): Promise<SiteEntry[]> => {
   const steps = await importRussianEdition<NextSteps>(
-    new URL('../pages/page-next-step.ts', import.meta.url).href,
+    new URL('../pages/course/page-next-step.ts', import.meta.url).href,
   );
   return steps.addNextStepNavigation(entries, ROOT, { locales: ['ru'], localized });
 };

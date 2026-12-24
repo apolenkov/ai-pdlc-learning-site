@@ -10,7 +10,7 @@ import puppeteer, { type Browser, type Page } from 'puppeteer-core';
 
 import { findChrome } from '../../lib/find-chrome.ts';
 import { buildLearningSite } from '../build/build-learning-pages.ts';
-import { serve } from '../build/preview-pages.ts';
+import { serve } from '../build/pages/preview-pages.ts';
 
 const INTERNAL_ERROR = 500;
 
