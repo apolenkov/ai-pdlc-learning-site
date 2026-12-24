@@ -65,7 +65,8 @@ export const SEARCH_CSS = `
   line-height: 1.4286;
   cursor: pointer;
 }
-.site-search[hidden] { display: none; }
+/* The button keeps its place until the script shows it: the header must not move after the first paint. */
+.site-search[hidden] { visibility: hidden; }
 .site-search:hover { color: var(--course-green-deep); }
 .site-search:focus-visible { outline: 3px solid var(--course-blue); outline-offset: -3px; }
 .site-topbar:not(.deck-topbar) .site-search { margin-inline-start: auto; }
@@ -306,6 +307,8 @@ export const indexSite = async (outputDir: string): Promise<void> => {
       'nav',
       'footer',
       'button',
+      // Links drawn as buttons: their labels ran into the next heading of an excerpt.
+      '.btn',
       'svg',
       'pre',
       'textarea',
