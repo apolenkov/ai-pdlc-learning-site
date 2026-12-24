@@ -37,6 +37,9 @@ export const gateSteps = (remote: string, address: string): Step[] => [
 export const fullSteps = (output: string | undefined): Step[] => [
   npm('standards:verify'),
   npm('test:coverage'),
+  // The stage kit unit tests that run on plain Node; a kit file that needs a package of its own waits
+  // until the kit has its npm ci, and is then added to test:stages.
+  npm('test:stages'),
   npm('build:site'),
   // The site just built (PAGES_OUTPUT_DIR or dist/site): no outside request, marker or internal name. The names
   // come from the private fingerprint file. This build has no films, so every tracked text file is checked for names too.
