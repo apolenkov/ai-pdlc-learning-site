@@ -258,7 +258,9 @@ export const searchScript = `
 const INDEXED_FOLDERS = ['', 'guides'];
 
 const indexedPages = async (outputDir: string): Promise<string[]> => {
-  const folders = SUPPORTED_LOCALES.flatMap(({ code }) =>
+  // A build for a single edition has no folders of the other languages.
+  const present = new Set(await readdir(outputDir));
+  const folders = SUPPORTED_LOCALES.filter(({ code }) => present.has(code)).flatMap(({ code }) =>
     INDEXED_FOLDERS.map((folder) => posix.join(code, folder)),
   );
   const found = await Promise.all(
