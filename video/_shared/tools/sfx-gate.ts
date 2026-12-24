@@ -14,9 +14,10 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
-import { verifyReceipt, wavPeakDb, type DuckReceipt } from './sfx-receipt.ts';
-import { checkLastWords, checkLastWordsMp4 } from './sfx-last-word.ts';
+
 import { isObject, readAs } from '../json-guards.ts';
+import { checkLastWords, checkLastWordsMp4 } from './sfx-last-word.ts';
+import { type DuckReceipt, verifyReceipt, wavPeakDb } from './sfx-receipt.ts';
 
 const lastOnlyAt = process.argv.indexOf('--last-word-only');
 const lastMp4At = process.argv.indexOf('--last-word-mp4');

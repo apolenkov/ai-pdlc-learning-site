@@ -2,9 +2,9 @@
 // Builds kit/sketches.js (window.SKETCHES = { name: "<svg…>" }) from assets/sketches/*.svg.
 //   node tools/build-sketches.ts           -> kit/sketches.js
 // node tools/build-sketches.ts --sheet[=name.png] -> also a sheet overview assets/sketches/<name> (default contact-sheet.png; headless Chrome, path in $CHROME)
-import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 

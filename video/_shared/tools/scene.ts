@@ -5,9 +5,9 @@
 //   node tools/scene.ts N render                        -> film/renders/scene-NN.mp4
 // Creates film/work/scene-NN/ (index.html for one scene + copies of assets, kit, compositions).
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, cpSync, rmSync, copyFileSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');

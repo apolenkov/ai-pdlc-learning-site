@@ -4,6 +4,7 @@ declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
 import { execFileSync } from 'node:child_process';
 import { copyFile, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+
 import { configureTimeline } from '../../_shared/pilot-en/timeline.ts';
 
 export default async function prepare(target: string, video: string, captures: string) {

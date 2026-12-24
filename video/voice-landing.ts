@@ -20,11 +20,12 @@ import {
 } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { blockOrder, parseBlocks } from './_shared/tools/voice.ts';
+
 import { normalize } from './_shared/tools/vo-normalize.ts';
+import { blockOrder, parseBlocks } from './_shared/tools/voice.ts';
 import { assertSourcesRestored } from './sources-restored.ts';
 import { checkSynthesis } from './synthesis-guard.ts';
-import { FILMS, type Film } from './voice-landing-films.ts';
+import { type Film, FILMS } from './voice-landing-films.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const STEPS = [

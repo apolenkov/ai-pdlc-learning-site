@@ -8,6 +8,7 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
 import { blockOrder, parseBlocks } from './voice.ts';
 
 declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };

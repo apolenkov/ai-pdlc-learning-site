@@ -1,5 +1,5 @@
-import courseNames from '../../course-names.json' with { type: 'json' };
 import type { LearnerGuide } from '../../../../../scripts/learner-guide-types.ts';
+import courseNames from '../../course-names.json' with { type: 'json' };
 import { releaseFigureHtml } from './stage-release-figure.ts';
 
 const releaseExample = `# Release: limit-credit-amount

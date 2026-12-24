@@ -17,6 +17,7 @@ import { spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
 import { blockOrder, parseBlocks } from './block-i1/film/tools/voice.ts';
 import { assertSourcesRestored } from './sources-restored.ts';
 import { checkSynthesis } from './synthesis-guard.ts';

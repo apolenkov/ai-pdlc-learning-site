@@ -1,5 +1,5 @@
-import courseNames from '../../course-names.json' with { type: 'json' };
 import type { GuideId, LearnerStep } from '../../../../../scripts/learner-guide-types.ts';
+import courseNames from '../../course-names.json' with { type: 'json' };
 
 const INTENT_COURSE_TITLE = 'Intent and plan';
 

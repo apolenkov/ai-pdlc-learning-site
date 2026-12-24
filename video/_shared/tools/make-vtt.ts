@@ -6,7 +6,7 @@
 // node tools/make-vtt.ts [out.vtt] writes the track
 // node tools/make-vtt.ts --selftest verifies cue-end clamping, writes no files
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');

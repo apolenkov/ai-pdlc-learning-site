@@ -7,26 +7,26 @@ import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import {
+  type Block,
   BLOCKS,
   FILM,
   readAlignment,
   readNarration,
-  rowTimes,
-  VOICES,
-  voiceDir,
-  type Block,
   type Row,
+  rowTimes,
   type Voice,
+  voiceDir,
+  VOICES,
 } from './narration.ts';
 import {
+  type Alignment,
   apply,
   decode,
   encode,
   mapTime,
   normalize,
-  SR,
-  type Alignment,
   type Op,
+  SR,
 } from './vo-normalize.ts';
 
 /** Part titles lie on the quiet end of the scene before them. */

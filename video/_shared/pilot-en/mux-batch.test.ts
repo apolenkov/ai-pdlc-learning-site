@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+
 import {
   captionTiming,
+  type Chapter,
   normalizeFfmpegOutput,
   remapChapters,
-  timestamp,
-  type Chapter,
   type Scene,
+  timestamp,
 } from './mux-batch.ts';
 
 await test('ffmpeg inherit mode does not treat null as captured output', () => {

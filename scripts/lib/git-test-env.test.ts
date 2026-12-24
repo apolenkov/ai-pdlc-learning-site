@@ -4,6 +4,7 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
+
 import { isolatedGitEnv } from './git-test-env.ts';
 
 await test('every GIT_* variable is dropped, the rest is kept and the configuration is pinned', () => {

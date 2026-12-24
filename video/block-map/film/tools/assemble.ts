@@ -6,7 +6,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { FILM, VOICES, voiceDir, type Voice } from './narration.ts';
+import { FILM, type Voice, voiceDir, VOICES } from './narration.ts';
 
 interface Scene {
   readonly n?: string | number;

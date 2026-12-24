@@ -5,8 +5,8 @@
 // "brand": false drops the "● AI PDLC Learning" label from the player poster and, if filmBrand is unset, from the reel frame.
 // The card lies as an overlay over the reel start (build-index.ts includes it if compositions/scene-poster.html exists), adds no time:
 // holds for HOLD seconds, then smoothly dissolves into the dark scene.
-import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, copyFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 

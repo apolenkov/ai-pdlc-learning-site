@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
-import { prose, examples, collapsedAction } from './learner-guide-contract-common.ts';
+
 import type { LearnerGuides, LearnerStep } from '../../learner-guide-types.ts';
+import { collapsedAction, examples, prose } from './learner-guide-contract-common.ts';
 
 const assertStageThreeEntry = (guides: LearnerGuides): { id: string; entry: LearnerStep } => {
   const id = '3';

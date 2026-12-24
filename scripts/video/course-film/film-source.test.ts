@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import {
-  filmSource,
-  setFilmSource,
   type FileRequest,
   type FilmElement,
+  filmSource,
   type HlsLibrary,
+  setFilmSource,
 } from './film-source.ts';
 
 const PLAYLIST = 'https://course.test/media/film.ru.m3u8';

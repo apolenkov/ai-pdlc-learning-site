@@ -3,6 +3,7 @@
 // receipt is not proof: it must be tied to the current MP4 and stems and cover all alignment words.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+
 import { hasCharacters, readAs } from '../json-guards.ts';
 
 interface FileRef {

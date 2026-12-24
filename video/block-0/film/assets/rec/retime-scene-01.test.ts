@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+
 import { planScene } from './retime-scene-01.ts';
 
 await test('preserves typing intervals while holding frames to phrase anchors', () => {

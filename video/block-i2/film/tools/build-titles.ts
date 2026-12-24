@@ -4,8 +4,8 @@
 // (the course "Intent and Plan" is not registered yet, the file belongs to W4 —
 // the names live in this film's scenes.json/meta.json).
 // In step 2 there are no overlay bumpers: the title is drawn inside scene 0, the "Next" plate inside scene 5.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 

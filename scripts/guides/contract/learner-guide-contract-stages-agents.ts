@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
-import { prose } from './learner-guide-contract-common.ts';
+
 import type { LearnerGuides } from '../../learner-guide-types.ts';
+import { prose } from './learner-guide-contract-common.ts';
 
 /** step 5 agent route: Kilo as the canonical route, OpenCode as the collapsed alternative. */
 const assertAgentResource = (guides: LearnerGuides): void => {

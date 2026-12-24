@@ -1,6 +1,6 @@
-import type { Chapter } from './player-types.ts';
 import { stepItem } from './player-common.ts';
 import { playerCopy } from './player-copy.ts';
+import type { Chapter } from './player-types.ts';
 
 export const addStepControls = (
   chapters: Chapter[],

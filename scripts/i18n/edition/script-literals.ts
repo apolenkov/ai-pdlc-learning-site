@@ -1,8 +1,8 @@
 import ts from 'typescript';
 
 import { normalizeTranslationText } from '../core.ts';
-import type { PhraseLookup } from '../phrases.ts';
 import { placeTranslation } from '../html.ts';
+import type { PhraseLookup } from '../phrases.ts';
 import { rewriteTextRuns, type TextRun } from '../text-runs.ts';
 
 /*

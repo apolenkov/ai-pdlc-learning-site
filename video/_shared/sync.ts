@@ -7,14 +7,14 @@
 // A film's make-up is set by the film-files.json manifest: films have different tool sets and kit.
 // Dictionaries and sketch sets are set by the terms-films.json and sketch-sets.json manifests.
 // Preparation remembers what it laid out itself in video/.prepared-files.json and deletes only that.
-import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import {
   copyFileSync,
   existsSync,
   mkdirSync,
-  readFileSync,
   readdirSync,
+  readFileSync,
   realpathSync,
   renameSync,
   statSync,

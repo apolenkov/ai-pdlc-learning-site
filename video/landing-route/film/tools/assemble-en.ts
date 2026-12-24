@@ -1,5 +1,6 @@
 // Assemble the English voice track over the published video.
 //   node tools/assemble-en.ts
+import { spawnSync } from 'node:child_process';
 import {
   closeSync,
   existsSync,
@@ -9,7 +10,6 @@ import {
   statSync,
   writeFileSync,
 } from 'node:fs';
-import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 
 function fail(message: string): never {

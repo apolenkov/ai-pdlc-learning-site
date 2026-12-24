@@ -1,6 +1,6 @@
+import { clock, label, lead } from './player-common.ts';
+import { playerCopy, type PlayerLocale, playerLocale } from './player-copy.ts';
 import type { Chapter, PlayerElements } from './player-types.ts';
-import { clock, lead, label } from './player-common.ts';
-import { playerCopy, playerLocale, type PlayerLocale } from './player-copy.ts';
 
 const escapeHtml = (value: string): string =>
   value

@@ -1,5 +1,5 @@
-import type { Chapter, PlayerElements } from './player-types.ts';
 import { lead } from './player-common.ts';
+import type { Chapter, PlayerElements } from './player-types.ts';
 
 export const createPlayback = (elements: PlayerElements, chapters: Chapter[]) => {
   const { section, video, buttons, disclosure } = elements;

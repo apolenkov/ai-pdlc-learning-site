@@ -11,6 +11,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+
 import { isStrings, parseAs } from '../json-guards.ts';
 
 const TARGET_LUFS = -16;

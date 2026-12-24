@@ -2,19 +2,20 @@
 // Collect movement times by running existing scene compositions in Chrome; no frames are rendered.
 // node scripts/video/sound/sfx-motion.ts <film dir> <out events.json>
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync, unlinkSync } from 'node:fs';
-import { resolve, join } from 'node:path';
+import { existsSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { elementBodies, withoutElements } from '../../lib/html-text.ts';
+
 import {
+  type Alignment,
   hoverByScene,
   planEvents,
-  timelineScenes,
-  type Alignment,
   type SceneEntry,
   type SfxEventConfig,
   type SfxFileConfig,
+  timelineScenes,
 } from '../../../video/_shared/tools/sfx-plan.ts';
+import { elementBodies, withoutElements } from '../../lib/html-text.ts';
 
 const [filmArg, outArg] = process.argv.slice(2);
 if (!filmArg || !outArg) throw new Error('usage: sfx-motion.ts <film dir> <out events.json>');

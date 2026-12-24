@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { promisify } from 'node:util';
 
 import { CAPTION_LANGUAGES } from '../captions/delivery/caption-delivery.ts';
+import { GUIDE_VIDEO_DIR, sha256 } from '../release/video-manifest.ts';
 import {
   COURSE_FILM_MEDIA,
   COURSE_FILM_VOICES,
@@ -12,7 +13,6 @@ import {
   readCourseFilms,
 } from './course-film-catalog.ts';
 import { addCourseFilmEditions } from './course-film-pages.ts';
-import { GUIDE_VIDEO_DIR, sha256 } from '../release/video-manifest.ts';
 
 const run = promisify(execFile);
 

@@ -1,7 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
 import {
+  type Anchor,
+  type Click,
   derivedTime,
   extractPoster,
   isMissingFileError,
@@ -10,8 +13,6 @@ import {
   probeDuration,
   renderVideo,
   timelineDuration,
-  type Anchor,
-  type Click,
 } from './retime-engine.ts';
 
 const REC = dirname(fileURLToPath(import.meta.url));

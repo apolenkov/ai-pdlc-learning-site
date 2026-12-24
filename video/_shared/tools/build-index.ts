@@ -4,7 +4,7 @@
 // node tools/build-index.ts --only 3 --out work/scene-03/index.html -> one scene (for check/snapshot/render)
 // Title card tN (kind: "title") is built by tools/build-titles.ts into compositions/scene-tN.html, no voiceover.
 // Scene N is wired in as compositions/scene-NN.html; data-start = sum of previous scenes' durations.
-import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 

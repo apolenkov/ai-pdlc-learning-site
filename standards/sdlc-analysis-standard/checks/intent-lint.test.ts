@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
-import { test } from 'node:test';
 import { join, resolve } from 'node:path';
+import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { lintIntent } from '../tools/intent-lint.ts';
+
 import type { IntentViolation } from '../tools/intent-lint.ts';
+import { lintIntent } from '../tools/intent-lint.ts';
 
 const standardRoot = fileURLToPath(new URL('../', import.meta.url));
 const repositoryRoot = resolve(standardRoot, '../..');

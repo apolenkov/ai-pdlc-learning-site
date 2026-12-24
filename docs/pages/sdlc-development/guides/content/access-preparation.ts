@@ -1,5 +1,5 @@
-import { courseStepLabel } from './references.ts';
 import type { GuideContent } from '../../../../../scripts/learner-guide-types.ts';
+import { courseStepLabel } from './references.ts';
 
 /** The same tools for the lessons of testing, release and observation. */
 const toolsPreparation =

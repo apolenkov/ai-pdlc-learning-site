@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** Measure word-level music ducking from the stems and alignment of one mix. */
 
-import { runDuck, type DuckOptions } from './duck-analysis.ts';
+import { type DuckOptions, runDuck } from './duck-analysis.ts';
 
 function usage(): never {
   console.log(

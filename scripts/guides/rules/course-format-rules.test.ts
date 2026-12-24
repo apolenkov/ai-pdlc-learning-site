@@ -8,8 +8,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { guideContent } from '../guide-content.ts';
 import type { LearnerGuide, LearnerStep } from '../../learner-guide-types.ts';
+import { guideContent } from '../guide-content.ts';
 import { pairViolations, referenceViolations } from './course-rules-test-support.ts';
 
 const step = (overrides: Partial<LearnerStep>): LearnerStep => ({

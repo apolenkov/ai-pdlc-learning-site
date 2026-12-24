@@ -1,10 +1,10 @@
+import { filmSource, setFilmSource } from '../course-film/film-source.ts';
 import {
   defaultCourseVoice,
   parsePilotFilm,
   type PilotFilm,
   type Voice,
 } from './pilot-video-manifest.ts';
-import { filmSource, setFilmSource } from '../course-film/film-source.ts';
 
 type Transaction = {
   time: number;
