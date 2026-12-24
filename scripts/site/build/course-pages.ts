@@ -29,6 +29,7 @@ import {
   withPartSwitch,
 } from '../navigation/site-navigation-contract.ts';
 import { examplePagePath, renderExamplePage } from '../pages/example-pages.ts';
+import { withReferenceCrumbs } from '../pages/reference-crumbs.ts';
 import { addSocialPreview } from '../pages/social-preview.ts';
 import { renderStageMaturityPages } from '../pages/stage-maturity-pages.ts';
 import { LEARNING_ENHANCEMENT_PARTS, readLandingCss } from './learning-enhancements-css.ts';
@@ -273,7 +274,7 @@ export const planCoursePages = async (): Promise<SiteEntry[]> => {
         '</head>',
         () => '<link rel="stylesheet" href="analytics-process-sdd.css">\n</head>',
       );
-    write(to, placeHtml(html, home));
+    write(to, withReferenceCrumbs(placeHtml(html, home)));
   }
   for (const page of renderStageMaturityPages()) write(page.path, placeHtml(page.content, './'));
   write(

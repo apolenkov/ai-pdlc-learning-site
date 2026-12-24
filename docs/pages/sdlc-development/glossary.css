@@ -40,10 +40,20 @@
   [data-filtering] .reference-group-index,
   [data-filtering] .reference-links,
   [data-filtering] .reference-glossary-group > header > span,
-  .glossary-filter[hidden],
   .reference-glossary-group[hidden],
   .reference-section--glossary .reference-glossary-row[hidden] {
     display: none;
+  }
+
+  /* The script shows the field: its place is kept, so the page below does not jump. */
+  .glossary-filter[hidden] {
+    visibility: hidden;
+  }
+
+  @media (scripting: none) {
+    .glossary-filter[hidden] {
+      display: none;
+    }
   }
 
   .reference-page .reference-section--glossary .reference-glossary-row dt a {

@@ -10,6 +10,8 @@ const esc = (text: string): string =>
     .replace(/>/gu, '&gt;')
     .replace(/"/gu, '&quot;');
 
+const CRUMBS = 'site-crumbs';
+
 export interface Crumb {
   label: string;
   href?: string;
@@ -46,7 +48,7 @@ export const crumbItems = (input: CrumbInput): Crumb[] => {
 
 export const renderCrumbs = (items: Crumb[]): string => {
   const last = items.length - 1;
-  return `<nav class="site-crumbs" aria-label="Breadcrumbs"><ol>${items
+  return `<nav class="${CRUMBS}" aria-label="Breadcrumbs"><ol>${items
     .map((item, index) =>
       index === last
         ? `<li aria-current="page">${esc(item.label)}</li>`
@@ -58,6 +60,16 @@ export const renderCrumbs = (items: Crumb[]): string => {
 };
 
 const titleHead = (title: string): string => (title.split('·')[0] ?? '').trim();
+
+interface PlainPage {
+  home: Crumb;
+  section: Crumb | undefined;
+  title: string;
+}
+
+/** The crumb line of a page outside the stages; the build puts it into the HTML. */
+export const renderPageCrumbs = ({ home, section, title }: PlainPage): string =>
+  renderCrumbs(crumbItems({ home, section, page: titleHead(title) }));
 
 interface LessonPlace {
   /** Step of the page on the route. */
@@ -112,9 +124,9 @@ export const mountCrumbs = (doc: Document): void => {
   // A lesson already carries its crumb line after the route strip (renderLessonCrumbs).
   const next = nav.nextElementSibling;
   if (
-    next?.classList.contains('site-crumbs') ||
+    next?.classList.contains(CRUMBS) ||
     (next?.classList.contains('course-route') &&
-      next.nextElementSibling?.classList.contains('site-crumbs'))
+      next.nextElementSibling?.classList.contains(CRUMBS))
   )
     return;
   const home = nav.querySelector<HTMLAnchorElement>('[data-global-home]');
@@ -123,7 +135,8 @@ export const mountCrumbs = (doc: Document): void => {
   const host = doc.querySelector<HTMLElement>(
     '.shell, .page-shell, .reference-shell, .stage-maturity, main',
   );
-  if (!host) return;
+  // A reference page already carries its crumb line (renderPageCrumbs).
+  if (!host || host.firstElementChild?.classList.contains(CRUMBS)) return;
   const crumbs = renderCrumbs(items);
   if (host.contains(nav)) nav.insertAdjacentHTML('afterend', crumbs);
   else host.insertAdjacentHTML('afterbegin', crumbs);

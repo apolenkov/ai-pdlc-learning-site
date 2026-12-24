@@ -20,11 +20,12 @@ const VIEWS = [
   { name: 'computer', width: 1440, height: 900, font: 16 },
   { name: 'phone', width: 360, height: 740, font: 26 },
 ];
+const HEADER = '.site-topbar .language-switch, .site-topbar';
 const GOOD_SHIFT = 0.1;
 const PAUSE_MS = 700;
 
-const headerBoxes = (page: Page): Promise<number[][]> =>
-  page.$$eval('.site-topbar .language-switch, .site-topbar', (found) =>
+const boxesOf = (page: Page, parts: string): Promise<number[][]> =>
+  page.$$eval(parts, (found) =>
     found.map((element) => {
       const { x, y, width, height } = element.getBoundingClientRect();
       return [x, y, width, height].map(Math.round);
@@ -72,12 +73,20 @@ const openView = async (
   return page;
 };
 
-/** The script of the search arrives late, as on a slow line: the header is already drawn. */
-const lateSearch = async (visit: Visit, path: string) => {
+interface LateScript {
+  path: string;
+  /** The file that arrives late. */
+  file: string;
+  /** The elements that must keep their place. */
+  parts: string;
+}
+
+/** A script arrives late, as on a slow line: the page is already drawn. */
+const lateScript = async (visit: Visit, { path, file, parts }: LateScript): Promise<void> => {
   const { origin, view } = visit;
   const held = Promise.withResolvers<HTTPRequest>();
   const page = await openView(visit, (request) => {
-    const late = new URL(request.url()).pathname.endsWith('/search.js');
+    const late = new URL(request.url()).pathname.endsWith(file);
     if (late) held.resolve(request);
     return late;
   });
@@ -86,16 +95,26 @@ const lateSearch = async (visit: Visit, path: string) => {
   await page.waitForSelector('.site-topbar .language-switch');
   // No frame is promised while a script is pending: a pause lets the browser draw.
   await new Promise((done) => setTimeout(done, PAUSE_MS));
-  const before = await headerBoxes(page);
+  const before = await boxesOf(page, parts);
+  assert.ok(before.length > 0, parts);
   await script.continue();
   await loaded;
   await waitForPaint(page);
   assert.deepEqual(
-    await headerBoxes(page),
+    await boxesOf(page, parts),
     before,
-    `${view.name} ${path}: the header keeps its place`,
+    `${view.name} ${path}: ${parts} keeps its place`,
   );
   await page.close();
+};
+
+/** The filter field and the crumb line stand before their scripts arrive. */
+const lateGlossary = async (visit: Visit): Promise<void> => {
+  for (const [file, parts] of [
+    ['/glossary-filter.js', '.reference-group-index'],
+    ['/course-motion.js', '.reference-intro'],
+  ] as const)
+    await lateScript(visit, { path: 'glossary.html', file, parts });
 };
 
 await test('the search moves nothing in the header and the pages load without a jump', async (t) => {
@@ -103,7 +122,7 @@ await test('the search moves nothing in the header and the pages load without a 
   for (const view of VIEWS)
     for (const path of PAGES) {
       const visit = { first, origin, view };
-      await lateSearch(visit, path);
+      await lateScript(visit, { path, file: '/search.js', parts: HEADER });
       const page = await openView(visit, () => false);
       await page.goto(`${origin}/ru/${path}`, { waitUntil: 'networkidle0' });
       await waitForPaint(page);
@@ -111,6 +130,8 @@ await test('the search moves nothing in the header and the pages load without a 
       assert.ok(sum < GOOD_SHIFT, `${view.name} ${path}: layout shift ${sum}`);
       await page.close();
     }
+
+  for (const view of VIEWS) await lateGlossary({ first, origin, view });
 
   // A button label of a page is not a word of its text: it ran into the next heading.
   const fragments = join(output, 'pagefind/fragment');
