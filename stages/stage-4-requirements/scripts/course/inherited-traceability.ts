@@ -1,5 +1,5 @@
 import type { PlanningProvenance } from "./planning-provenance.js";
-import { requireFile } from "./planning-provenance.js";
+import { requireInheritedFile } from "./planning-provenance.js";
 
 const TRACEABILITY_COLUMN_COUNT = 7;
 
@@ -119,7 +119,7 @@ async function assertSpecTraceability(context: SpecTraceabilityContext): Promise
     specPath.startsWith(`openspec/changes/${change}/specs/`),
   );
   const owner = activeChange ?? "main specs";
-  const spec = await requireFile(projectRoot, specPath);
+  const spec = await requireInheritedFile(projectRoot, specPath, provenance.imports.activeChanges);
   requirementNames(spec, specPath).forEach((requirement) => {
     assertRequirementRow({ rows, requirement, specPath, owner, activeChange, provenance });
   });

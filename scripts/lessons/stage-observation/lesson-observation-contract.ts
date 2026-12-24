@@ -338,10 +338,10 @@ export const checkLessonParts = (guide: GuideShape): void => {
   );
   assert.match(
     actionText,
-    /npm exec openspec -- validate limit-credit-amount --strict --store sdd-credit-calculator-product-meta/u,
-    'OpenSpec validation accepts the change with observation.md',
+    /npm exec openspec -- validate --all --strict --no-interactive --store sdd-credit-calculator-product-meta/u,
+    'OpenSpec validation rechecks the Store after the archive, with observation.md',
   );
-  assert.match(actionText, /Change &#39;limit-credit-amount&#39; is valid/u);
+  assert.match(actionText, /0 failed/u);
   const openAt = actionText.indexOf('Откройте принятое изменение');
   const fillAt = actionText.indexOf('Заполните в <code>observation.md</code> поля до решения');
   const dataAt = actionText.indexOf(taskQuestion);

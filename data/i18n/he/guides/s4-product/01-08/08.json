@@ -8,7 +8,7 @@
   "Human decision": "החלטת אדם",
   "The file check came back with links: the store, active changes, result fields and passing expectations below 10,000 ₽. You confirmed the exercise conditions and the list of replacements: two expectations are affected in the full example. The source files are preserved.": "בדיקת הקבצים חזרה עם קישורים: המאגר, השינויים הפעילים, שדות התוצאה וציפיות ההצלחה מתחת ל-10,000 ₽. אישרתם את תנאי התרגיל ואת רשימת ההחלפות: בדוגמה המלאה שתי ציפיות מושפעות. קובצי המקור נשמרים.",
   "Compare the final report with the sample successful report below: the store is checked, both setups succeeded, the planning and service versions match the card, and the working copies are clean. Continue only if everything succeeded.": "השוו את הדוח הסופי לדוגמת הדוח המוצלח שלמטה: המאגר נבדק, שתי ההכנות הצליחו, גרסאות התכנון והשירות תואמות לכרטיס, ועותקי העבודה נקיים. המשיכו רק אם הכול הצליח.",
-  "Verify the base version number. In the terminal:": "ודאו את מספר הגרסה של הבסיס. בטרמינל:",
+  "Save the imported base as a version in the same checkout and read its version number. In the terminal:": "שמרו את הבסיס שיובא כגרסה באותו checkout וקראו את מזהה הגרסה שלו. במסוף:",
   "Your own copy: fork and local copy": "העותק שלכם: פורק ועותק מקומי",
   "Download .md · intent 2": "הורדת .md · כוונה 2",
   "Copy: Sample successful report": "העתקה: דוגמה לדו\"ח מוצלח",

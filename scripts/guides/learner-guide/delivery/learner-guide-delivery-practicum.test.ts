@@ -145,6 +145,7 @@ await test('the practicum preserves copied implementation instructions and deliv
     'git status --short',
     'git switch main',
     'git pull --ff-only fork main',
+    'npm ci',
     'git rev-parse main refs/remotes/fork/main',
     'git status --short',
     'git switch main',

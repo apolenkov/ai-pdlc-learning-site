@@ -4,7 +4,11 @@ import { tmpdir } from "node:os";
 import { dirname, resolve } from "node:path";
 import { test } from "node:test";
 
-import { capturedSha, readPlanningProvenance } from "../../scripts/course/course-context.js";
+import {
+  capturedSha,
+  readPlanningProvenance,
+  requireInheritedFile,
+} from "../../scripts/course/course-context.js";
 
 const manifestPath = "docs/course/planning-provenance.json";
 
@@ -235,3 +239,62 @@ test("capturedSha matches its label as literal text", () => {
   );
   assert.throws(() => capturedSha(`- ${label}: ${sha.slice(1)}\n`, label), /missing full SHA/u);
 });
+
+const inheritedPath = "openspec/changes/add-first/specs/credit-calculator/spec.md";
+
+async function withInheritedTree(run: (project: string) => Promise<void>): Promise<void> {
+  const project = await mkdtemp(resolve(tmpdir(), "inherited-"));
+  try {
+    await run(project);
+  } finally {
+    await rm(project, { recursive: true, force: true });
+  }
+}
+
+test("requireInheritedFile reads an active inherited file in place", () =>
+  withInheritedTree(async (project) => {
+    await mkdir(dirname(resolve(project, inheritedPath)), { recursive: true });
+    await writeFile(resolve(project, inheritedPath), "active copy");
+    const text = await requireInheritedFile(project, inheritedPath, ["add-first", "add-second"]);
+    assert.equal(text, "active copy");
+  }));
+
+test("requireInheritedFile follows a file that openspec archive moved", () =>
+  withInheritedTree(async (project) => {
+    const rest = "specs/credit-calculator/spec.md";
+    await mkdir(
+      resolve(project, "openspec/changes/archive/2026-12-01-add-first/specs/credit-calculator"),
+      {
+        recursive: true,
+      },
+    );
+    await mkdir(
+      resolve(project, "openspec/changes/archive/2026-12-20-add-first/specs/credit-calculator"),
+      {
+        recursive: true,
+      },
+    );
+    await writeFile(
+      resolve(project, "openspec/changes/archive/2026-12-01-add-first", rest),
+      "older archive",
+    );
+    await writeFile(
+      resolve(project, "openspec/changes/archive/2026-12-20-add-first", rest),
+      "newest archive",
+    );
+    const text = await requireInheritedFile(project, inheritedPath, ["add-first"]);
+    assert.equal(text, "newest archive");
+  }));
+
+test("requireInheritedFile stays fail-closed when the file is nowhere", () =>
+  withInheritedTree(async (project) => {
+    await mkdir(resolve(project, "openspec/changes/archive"), { recursive: true });
+    await assert.rejects(
+      requireInheritedFile(project, inheritedPath, ["add-first", "add-second"]),
+      /prepared course context is missing openspec\/changes\/add-first\/specs/u,
+    );
+    await assert.rejects(
+      requireInheritedFile(project, "openspec/changes/add-second/tasks.md", ["add-second"]),
+      /prepared course context is missing openspec\/changes\/add-second\/tasks\.md/u,
+    );
+  }));

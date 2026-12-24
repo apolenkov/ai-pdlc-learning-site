@@ -238,14 +238,10 @@ const assertTaskActions = (actionText: string): void => {
   );
   assert.match(
     actionText,
-    /npm exec openspec -- validate limit-credit-amount --strict --store sdd-credit-calculator-product-meta/u,
-    'OpenSpec validation accepts the change with the file',
+    /npm exec openspec -- validate --all --strict --no-interactive --store sdd-credit-calculator-product-meta/u,
+    'OpenSpec validation rechecks the Store after the archive, with the file',
   );
-  assert.match(
-    actionText,
-    /Change &#39;limit-credit-amount&#39; is valid/u,
-    'expected validation result',
-  );
+  assert.match(actionText, /0 failed/u, 'expected validation result');
   assert.match(
     actionText,
     /Проверьте намеренную ошибку в коде: одной временной правкой сломайте в коде очистку одного результата/iu,

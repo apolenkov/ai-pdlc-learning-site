@@ -1,4 +1,4 @@
-import { access, readFile } from "node:fs/promises";
+import { access, readdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 import { isGitSha, isSha256 } from "../hashes.js";
@@ -195,6 +195,58 @@ export async function requireFile(projectRoot: string, path: string): Promise<st
     );
   });
   return readFile(absolute, "utf8");
+}
+
+const changesRoot = "openspec/changes";
+const archiveRoot = "openspec/changes/archive";
+
+function inheritedFileLocation(
+  path: string,
+  activeChanges: readonly string[],
+): Readonly<{ change: string; rest: string }> | undefined {
+  const change = activeChanges.find((name) => path.startsWith(`${changesRoot}/${name}/`));
+  if (change === undefined) return undefined;
+  return { change, rest: path.slice(`${changesRoot}/${change}/`.length) };
+}
+
+async function readArchivedCopy(
+  projectRoot: string,
+  change: string,
+  rest: string,
+): Promise<string | undefined> {
+  const entries = await readdir(resolve(projectRoot, archiveRoot)).catch((): string[] => []);
+  const archivedChange = entries
+    .map((entry) => (/^\d{4}-\d{2}-\d{2}-(.+)$/u.exec(entry)?.[1] === change ? entry : undefined))
+    .filter((entry): entry is string => entry !== undefined)
+    .toSorted()
+    .toReversed();
+  return archivedChange.reduce<Promise<string | undefined>>(
+    async (latest, entry) =>
+      (await latest) ??
+      (await readFile(resolve(projectRoot, archiveRoot, entry, rest), "utf8").catch(
+        () => undefined,
+      )),
+    Promise.resolve(undefined),
+  );
+}
+
+/**
+ * The same inherited file as before, accepting the location `openspec archive` moved it to:
+ * an archived Change lives on under openspec/changes/archive/<date>-<change>/, and checks that
+ * run after archiving (the pre-push tests of the archive lesson) still find their content there.
+ */
+export async function requireInheritedFile(
+  projectRoot: string,
+  path: string,
+  activeChanges: readonly string[],
+): Promise<string> {
+  const location = inheritedFileLocation(path, activeChanges);
+  if (location === undefined) return requireFile(projectRoot, path);
+  const original = await readFile(resolve(projectRoot, path), "utf8").catch(() => undefined);
+  if (original !== undefined) return original;
+  const archived = await readArchivedCopy(projectRoot, location.change, location.rest);
+  if (archived !== undefined) return archived;
+  return requireFile(projectRoot, path);
 }
 
 // Labels are literal text; escape them so "." and the backticks around a file name match only themselves.
