@@ -1,6 +1,6 @@
 # Product Metarepository
 
-A metarepository gives people and agents the context they need to start a task: identify the product, find current requirements, check the source versions of its code, and understand acceptance conditions. A shared Store holds requirements and changes. Code, checks, and releases remain in the code repositories.
+A metarepository gives people and agents the context they need to start a task. It helps them identify the product, find current requirements, check the source versions of its code, and understand acceptance conditions. A shared Store holds requirements and changes. Code, checks, and releases remain in the code repositories.
 
 Learning example: product <code class="meta-token">a</code>, two code repositories (<code class="meta-token">web</code> and <code class="meta-token">api</code>) and a shared Store <code class="meta-token">product-specs</code>. The code repositories point to the Store and do not keep their own specs/ or changes/ directories. In OpenSpec, this is store-only mode. The metarepository and Store are two separate Git repositories. The names <code class="meta-token">meta-repo</code>, <code class="meta-token">a</code>, <code class="meta-token">web</code>, <code class="meta-token">api</code>, <code class="meta-token">product-specs</code> and <code class="meta-token">EXP-001</code> are placeholders. Replace them with real names.
 
@@ -152,7 +152,7 @@ openspec store doctor product-specs
 
 You will see: `OpenSpec root: ok`, `Metadata: ok`, `Issues: none`.
 
-**Two cautions.** Add the `store:` line before running `openspec init`: otherwise, init will create its own `specs/` and `changes/`, and OpenSpec will report `…declares store 'product-specs', but this directory is a real OpenSpec root; the declaration is ignored.`
+**Two cautions.** Add the `store:` line before running `openspec init`. Otherwise, init will create its own `specs/` and `changes/`, and OpenSpec will report `…declares store 'product-specs', but this directory is a real OpenSpec root; the declaration is ignored.`
 
 Use one checkout directory per Store on each machine. A second Store clone or worktree (an extra working folder) with the same ID cannot be registered (`already registered … One checkout per store id`). Switch between the requirements and archive branches in that one checkout. Code repositories on your machine read whichever Store branch is currently checked out.
 

@@ -6,7 +6,7 @@ export const check: LearnerCheck[] = [
     text: 'I can tell a requirement, implementation and verification apart.',
     answer: {
       expected:
-        'On the calculator: the requirement is that 120,000 ₽ at 0% for 12 months gives 10,000 ₽; the implementation is the code that counts it; the verification is entering these values and comparing the result.',
+        'On the calculator: the requirement is that 120,000 ₽ at 0% for 12 months gives 10,000 ₽. The implementation is the code that counts it. The verification is entering these values and comparing the result.',
       reason: 'A requirement retold from the code cannot show that the code is wrong.',
       otherwise:
         'Find the input data, the action and the expected result. If the result cannot be observed, it is not yet a requirement.',

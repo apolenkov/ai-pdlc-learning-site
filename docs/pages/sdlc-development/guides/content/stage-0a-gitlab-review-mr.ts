@@ -13,7 +13,7 @@ export const steps: LearnerStep[] = [
     ],
     gitNote: "You don't need a Git command to create an MR in GitLab.",
     result:
-      "One MR shows the added line, the author's branch and the target main: under the request title are the branches limit-rows → main, on the right is the Reviewer section, and below are the Commits and Changes tabs.",
+      "One MR shows the added line, the author's branch and the target main. Under the request title are the branches limit-rows → main, on the right is the Reviewer section, and below are the Commits and Changes tabs.",
     trouble:
       "If the limit-rows branch didn't appear, first check that the Push went to the right project. If the target branch is unclear or you can't create a request, ask the project owner.",
     advanced: null,

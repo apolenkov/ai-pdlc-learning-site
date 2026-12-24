@@ -4,7 +4,7 @@ export const steps: LearnerStep[] = [
   {
     title: 'Why step 5 “Product context” is needed: problem → goal',
     actions: [
-      'Find five signs of the target picture:<ul><li>one source for each kind of information</li><li>approval on a specific version</li><li>the model sees the same context as people</li><li>a “requirement → code → release” chain with full version IDs (SHA is the version ID in Git)</li><li>rules are written in the repository and the MR template; GitLab checks what it can</li></ul>',
+      'Find five signs of the target picture:<ul><li><a href="#step-03">one source for each kind of information</a></li><li><a href="#step-04">approval on a specific version</a></li><li><a href="#step-02">the model sees the same context as people</a></li><li><a href="#step-05">a “requirement → code → release” chain with full version IDs (SHA is the version ID in Git)</a></li><li><a href="#step-04">rules are written in the repository and the MR template; GitLab checks what it can</a></li></ul>',
       'Ask yourself which team member needs which part of the picture. The next step shows the roles.',
     ],
     why: 'While requirements sit in documents and emails, people have to retell them and versions get lost. A meta-repository turns each requirement into a single verifiable file with history and ties approval to a version.',

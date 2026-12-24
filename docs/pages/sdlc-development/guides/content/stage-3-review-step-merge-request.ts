@@ -20,7 +20,7 @@ export const steps: LearnerStep[] = [
     ],
     gitNote: "You don't need a Git command to approve in GitLab.",
     result:
-      'The merge request shows only the course step 3 changes on top of the personal target branch and was merged after the latest version was approved under the acceptance rule.',
+      'The merge request shows only the course step 3 changes on top of the personal target branch. It was merged after the latest version was approved under the acceptance rule.',
     links: [],
     trouble:
       "If the target branch is <code>main</code>, the diff contains someone else's history, or the branches are in different repositories, fix the direction of the merge request and check your fork's address before review. If there are no reviewers, leave the merge request open: acceptance is pending and course step 3 is not complete; the model and the format check do not replace human approval.",

@@ -61,7 +61,7 @@ export const steps: LearnerStep[] = [
     why: 'The request and its source and target branches — <a href="p2-git.html#step-10">prep “Markdown, Git, GitLab”: section “Open a Merge Request for intent.md”</a>. Here both branches are personal and live in your fork; the target is the course step 1 branch, not main.',
     gitNote: 'You do not need a Git command to comment on a line in GitLab.',
     result:
-      'The author opened a request from the course step 2 branch into the personal course step 1 branch; the reviewer left a comment on a line, and the author responded with an edit in the same branch.',
+      'The author opened a request from the course step 2 branch into the personal course step 1 branch. The reviewer left a comment on a line, and the author responded with an edit in the same branch.',
     links: [],
     trouble:
       'If your fork has no Merge requests section, turn it on: Settings → General → Visibility, project features, permissions → Merge requests → Save changes. If the merge request shows the original import or the whole history, either the wrong target branch is selected or the branches are published in different repositories. Set the personal course step 1 branch in the same fork as the target instead; if that branch is unavailable, stop and check your fork on the server; do not force push and do not use main.<p>If a comment applies to the whole document, name the section and scenario; do not leave an agreed decision only in the discussion.</p>',

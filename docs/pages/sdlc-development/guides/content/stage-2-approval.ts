@@ -16,7 +16,7 @@ export const approval: LearnerStep = {
   model: {
     prompt:
       'Read specification.md and README.md if it exists; read review/request.md only if that file exists. We are working in my branch course/your_login/stage-2-reset.\nCompare git diff course/your_login/stage-1-error-result...HEAD -- specification.md and the uncommitted changes. The MR already exists; do not create another one.\nCheck 8 scenarios: the 5 from Step 1 and 3 new reset scenarios. “Reset” sets 3,000,000 ₽, 16%, and 240 months; it clears errors and sets the result to “—” without recalculation. Include scenarios after a calculation, after an error, and for a repeated reset.\nReturn findings with the file, location, reason, and proposed change. Do not fix anything without my decision, approve an MR on behalf of people, or claim the program has been tested.',
-    does: 'It will read specification.md and the diff of the existing request from the course step 2 branch into the course step 1 branch, check the eight scenarios, and suggest targeted fixes in Ask mode.',
+    does: 'It will read specification.md and the diff of the existing request from the course step 2 branch into the course step 1 branch. Then it will check the eight scenarios and suggest targeted fixes in Ask mode.',
     check: [
       "Check the current course step 2 branch and the existing request from the course step 2 branch into the course step 1 branch. Do not create a new request. Verify the model's answer against the files and the Changes tab.",
       'Accept or reject each comment and give a reason. Apply only the accepted edits and reread the diff in Source Control.',

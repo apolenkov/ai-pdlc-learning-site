@@ -83,6 +83,6 @@
   "prep “Markdown, Git, GitLab”: section “Open a Merge Request for intent.md”": "подготовка «Markdown, Git, GitLab»: раздел «Откройте Merge Request для intent.md»",
   ". Here both branches are personal and live in your fork; the target is the course step 1 branch, not main.": ". Здесь обе ветки личные и находятся в вашем форке; целевая ветка шага 1 курса, не main.",
   "You do not need a Git command to comment on a line in GitLab.": "Для комментария к строке в GitLab команда Git не нужна.",
-  "The author opened a request from the course step 2 branch into the personal course step 1 branch; the reviewer left a comment on a line, and the author responded with an edit in the same branch.": "Автор открыл запрос из ветки шага 2 курса в личную ветку шага 1 курса; проверяющий оставил замечание к строке, автор ответил правкой в той же ветке.",
+  "The author opened a request from the course step 2 branch into the personal course step 1 branch. The reviewer left a comment on a line, and the author responded with an edit in the same branch.": "Автор открыл запрос из ветки шага 2 курса в личную ветку шага 1 курса; проверяющий оставил замечание к строке, автор ответил правкой в той же ветке.",
   "Shared acceptance rule for steps 2, 3, 5, 6a, and 6b: each step names its branch and what exactly it accepts.": "Общее правило приёмки для шагов 2, 3, 5, 6а и 6б: каждый шаг называет свою ветку и что именно принимает."
 }

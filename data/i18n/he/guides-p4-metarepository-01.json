@@ -36,7 +36,7 @@
   ". The CLI creates links to the skills there, or copies them if links are disabled. Check that the": ". ה-CLI יוצר שם קישורים למיומנויות, או מעתיק אותן אם הקישורים מושבתים. ודאו שהקובץ",
   ". The flag": ". הדגל",
   ": they contain the code, tests, implementation tasks, a link to the approved requirements commit, and their own full SHA. The archive request goes to Store and is completed only after all code requests are merged.": ": הן מכילות קוד, בדיקות ומשימות מימוש, קישור לקומיט הדרישות שאושר ואת ה-SHA המלא שלהן. בקשת הארכוב נשלחת אל Store ומסתיימת רק אחרי שכל בקשות הקוד מוזגו.",
-  ": otherwise, init will create its own": ": אחרת init תיצור משלה את",
+  ". Otherwise, init will create its own": ". אחרת init תיצור משלה את",
   ": the user needs to export only filtered rows to CSV. The web interface": ": המשתמש צריך לייצא רק את השורות המסוננות לקובץ CSV. ממשק האינטרנט",
   ": each has its own SHA, MR, and checks.": ": לכל אחד יש SHA, MR ובדיקות משלו.",
   "; save any uncommitted changes and evidence first.": "; שמרו קודם כל שינויים שעדיין לא נכנסו לקומיט ואת הראיות.",

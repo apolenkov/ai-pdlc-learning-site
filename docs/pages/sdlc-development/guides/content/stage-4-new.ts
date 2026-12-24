@@ -14,7 +14,7 @@ export const stage: LearnerGuide = {
   rationale:
     '<p>Problem: a new product started with a Word document or Confluence page, and its requirements were connected to future code only later. Goal: create the metarepository and record the first change in Markdown and OpenSpec from the start. Git keeps every version, so the product history is available to people and the model from day one.</p>',
   summary:
-    'Step 6 has two paths: a new product and an existing product. Start with an empty repository supplied by the organizer and the product owner’s request. The outcome is a metarepository environment and an accepted add-monthly-payment change with requirements marked ADDED (recorded for the first time). The model drafts the materials, an independent model checks the sources, and people approve the result. The main specification is created after implementation and archiving during the development stage; after that, continue as in step 5 “Product context.”',
+    'Step 6 has two paths: a new product and an existing product. Start with an empty repository supplied by the organizer and the product owner’s request. The outcome is a metarepository environment and an accepted add-monthly-payment change with requirements marked ADDED (recorded for the first time).</p><p class="hero-summary">The model drafts the materials, an independent model checks the sources, and people approve the result. The main specification is created after implementation and archiving during the development stage; after that, continue as in step 5 “Product context.”',
   tools: ['VS Code', 'Kilo Code', 'corporate model', 'Git', 'OpenSpec'],
   roles: [
     "The analyst leads the preparation and checks the requirements against the intent and the product owner's answers.",

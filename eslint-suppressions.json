@@ -1711,9 +1711,6 @@
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 3
     },
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 2
-    },
     "simple-import-sort/imports": {
       "count": 1
     }

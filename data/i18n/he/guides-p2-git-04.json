@@ -52,7 +52,7 @@
   "The history has two entries.": "יש שתי רשומות בהיסטוריה.",
   "The history contains the accepted change; intent.md contains the suggestion to narrow the filter.": "בהיסטוריה נמצא השינוי שהתקבל; ב-intent.md נמצאת ההצעה לצמצם את המסנן.",
   "The history has a third entry that contains only the rules.": "בהיסטוריה יש רשומה שלישית שמכילה רק את הכללים.",
-  "One MR shows the added line, the author's branch and the target main: under the request title are the branches limit-rows → main, on the right is the Reviewer section, and below are the Commits and Changes tabs.": "ב-MR אחד נראים השורה שהוספה, הענף של המחבר וענף היעד main: מתחת לכותרת הבקשה מופיעים הענפים limit-rows → main, מימין סעיף Reviewer, ומתחת הכרטיסיות Commits ו־Changes.",
+  "One MR shows the added line, the author's branch and the target main. Under the request title are the branches limit-rows → main, on the right is the Reviewer section, and below are the Commits and Changes tabs.": "ב-MR אחד נראים השורה שהוספה, הענף של המחבר וענף היעד main: מתחת לכותרת הבקשה מופיעים הענפים limit-rows → main, מימין סעיף Reviewer, ומתחת הכרטיסיות Commits ו־Changes.",
   "The separate branch has a different boundary; the main branch still has the old one.": "בענף נפרד יש גבול אחר; בענף הראשי עדיין יש את הגבול הקודם.",
   "The preview shows a heading and a list instead of # and -.": "בתצוגה מקדימה, במקום הסימנים # ו־-, ניתן לראות כותרת ורשימה.",
   "In the team project": "בפרויקט של הצוות",

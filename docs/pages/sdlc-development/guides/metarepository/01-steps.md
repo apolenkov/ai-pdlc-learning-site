@@ -88,13 +88,17 @@ Example task `EXP-001`: the user needs to export only filtered rows to CSV. The 
 
 **Prepare the change.** If the change has not yet been created in [“Store setup and connection”](#store), create it from the code repository checkout. The `store:` line directs the command to Store.
 
-Next, an agent follows the [OpenSpec spec-driven schema](https://openspec.dev/docs/schemas/spec-driven) to prepare `proposal.md`, a delta specification (only the changes) in `specs/` and `tasks.md`. `design.md` is authored by the architect when required by the schema or when there is disagreement. EXP-001 affects two services, so a `design.md` is needed. Acceptance covers filtering, an empty result, and CSV format. There are no local `specs` and `changes` directories in the code repositories. The change and its archive live in Store.
+Next, an agent follows the [OpenSpec spec-driven schema](https://openspec.dev/docs/schemas/spec-driven) to prepare `proposal.md`, a delta specification (only the changes) in `specs/` and `tasks.md`. `design.md` is authored by the architect when required by the schema or when there is disagreement.
+
+EXP-001 affects two services, so a `design.md` is needed. Acceptance covers filtering, an empty result, and CSV format. There are no local `specs` and `changes` directories in the code repositories. The change and its archive live in Store.
 
 **Push the change to Store.** Commit the change on a separate Store branch and push it. Until then, it exists only in your checkout. In step 5, open an MR for the requirements from this branch. Commands for pushing the branch are in [“Store setup and connection”](#store)).
 
 ## Step 5. Link the change requests and confirm the outcome {#merge-requests}
 
-**Link the change requests: requirements first, code next, and archive last.** The requirements request goes to Store <code class="meta-token">product-specs</code> and contains the proposed change and specifications. Submit code requests separately to each affected repository, <code class="meta-token">web</code> and <code class="meta-token">api</code>: they contain the code, tests, implementation tasks, a link to the approved requirements commit, and their own full SHA. The archive request goes to Store and is completed only after all code requests are merged.
+**Link the change requests: requirements first, code next, and archive last.**
+
+The requirements request goes to Store <code class="meta-token">product-specs</code> and contains the proposed change and specifications. Submit code requests separately to each affected repository, <code class="meta-token">web</code> and <code class="meta-token">api</code>: they contain the code, tests, implementation tasks, a link to the approved requirements commit, and their own full SHA. The archive request goes to Store and is completed only after all code requests are merged.
 
 The product owner approves the requirements. The tech lead accepts code changes in each repository. Approval and acceptance are distinct actions. If requirements change during implementation, review the affected context again.
 

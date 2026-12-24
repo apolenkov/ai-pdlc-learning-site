@@ -70,7 +70,7 @@ export const stage: LearnerGuide = {
     },
   ],
   checkAnswer:
-    '<p><strong>Worked answer.</strong> In the task, after release on 9 999 ₽ the previous payment remained instead of an error and “—”: this violates the accepted requirement, so the return condition triggers. The decision is to stop and go back to the previous version. The way back was tested before release: the tag is on this release commit, and in a temporary copy <code>git revert --no-edit &lt;FULL_SHA&gt;</code> cancels it with a new commit, then <code>npm run check</code> and <code>npm run dev</code> show the previous behavior. A person makes the decision; the model prepares only a draft record. The fix ships as a new SemVer version: the contents of a released version are not changed.</p>',
+    '<p><strong>Worked answer.</strong> In the task, after release on 9 999 ₽ the previous payment remained instead of an error and “—”: this violates the accepted requirement, so the return condition triggers. The decision is to stop and go back to the previous version.</p><p>The way back was tested before release. The tag is on this release commit. In a temporary copy <code>git revert --no-edit &lt;FULL_SHA&gt;</code> cancels it with a new commit. Then <code>npm run check</code> and <code>npm run dev</code> show the previous behavior.</p><p>A person makes the decision; the model prepares only a draft record. The fix ships as a new SemVer version: the contents of a released version are not changed.</p>',
   tools: ['VS Code', 'Git', 'Node.js 26 LTS', 'OpenSpec CLI', 'Markdown'],
   roles: [
     'The product owner decides on release and return; the analyst confirms results against the requirement; the developer builds, runs, and tests the way back.',

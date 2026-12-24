@@ -8,7 +8,9 @@
 | Significant decision | ADR owned by the decision maker | Shared ADR or link to the product ADR |
 | Verification and release outcome | CI, MR, and release system for each service | Concise conclusion, revision for each repository, and links |
 
-If the product already has a metarepository or Store, keep requirements and decision history there. A new repository needs only a pointer to the source and its owner. The active specification remains in the Store. If the metarepository already has `openspec/`, you can make the metarepository itself a Store with `openspec store register <path> --yes`, where `<path>` is the metarepository root. The command creates the file `.openspec-store/store.yaml`, which must be committed. This short extract points to the source, revision, and purpose. It does not become a second canonical version.
+If the product already has a metarepository or Store, keep requirements and decision history there. A new repository needs only a pointer to the source and its owner. The active specification remains in the Store.
+
+If the metarepository already has `openspec/`, you can make the metarepository itself a Store with `openspec store register <path> --yes`, where `<path>` is the metarepository root. The command creates the file `.openspec-store/store.yaml`, which must be committed. This short extract points to the source, revision, and purpose. It does not become a second canonical version.
 
 ## Minimal structure {#structure}
 
@@ -39,7 +41,9 @@ api/                           # code repository
 └── …
 ```
 
-This is a flat layout for one product. Each code repository has its own address, branches, tests, CI, and SHA. `products/<p>/` holds context and links only. Do not create a Store there: `openspec store setup` does not work inside another Git repository. The product Store is a separate repository, `<product>-specs`. `product.yaml` and `services.lock.yaml` are a course convention: document their fields and update rules explicitly. Repositories are linked through pointers, references, and standard Git operations. OpenSpec does not move or copy directories between repositories.
+This is a flat layout for one product. Each code repository has its own address, branches, tests, CI, and SHA. `products/<p>/` holds context and links only. Do not create a Store there: `openspec store setup` does not work inside another Git repository. The product Store is a separate repository, `<product>-specs`. `product.yaml` and `services.lock.yaml` are a course convention: document their fields and update rules explicitly.
+
+Repositories are linked through pointers, references, and standard Git operations. OpenSpec does not move or copy directories between repositories.
 
 ## README.md, AGENTS.md, and CONTEXT.md {#readme-agents}
 

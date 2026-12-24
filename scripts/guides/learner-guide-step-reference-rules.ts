@@ -227,7 +227,7 @@ const sentenceStart = (text: string, index: number): number =>
     0,
   );
 
-const ATTRIBUTION = /(?:в\s+)?(?:гайд[еу]|подготовк[еи]|подготовка|гайд)\s*«([^»]+)»/giu;
+const ATTRIBUTION = /(?:в\s+)?(?:гайд[еу]|урок[еу]?|подготовк[еи]|подготовка|гайд)\s*«([^»]+)»/giu;
 
 /** The guide a reference is attributed to ("… in the guide 'Markdown, Git, GitLab'"). */
 const attributedGuide = (text: string, reference: StepReference): string | null => {

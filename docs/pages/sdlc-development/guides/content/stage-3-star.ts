@@ -9,7 +9,7 @@ export const stage: LearnerGuide = {
   title: courseNames.guides['3-star'].title,
   rationale: `<p>Problem: product context was assembled by hand from old Word documents, Confluence pages, task attachments, and other people’s repositories. Goal: collect requirements, domain language, and exact service links in one product metarepository using Markdown, Git, and OpenSpec. The analyst and model work from the same sources instead of finding them again for every change.</p>`,
   summary:
-    'What you need: the Jira request, intent 2 “amount limit from the bank system” and a baseline. The baseline is one of two: the verified training kit provided by the organizer, or your accepted result from step 3 “Change with OpenSpec”. With your own result, put your baseline into the issued baseline fields. The architect takes part because the change connects to the bank system. A skill (a ready-made instruction for the model) prepares the working copy of the code and the requirements store. Code, archiving and the main specification update come later, at the development stage.',
+    'What you need:</p><ul class="hero-summary"><li>the Jira request;</li><li>intent 2 “amount limit from the bank system”;</li><li>a baseline: the verified training kit provided by the organizer, or your accepted result from step 3 “Change with OpenSpec”.</li></ul><p class="hero-summary">With your own result, put your baseline into the issued baseline fields. The architect takes part because the change connects to the bank system. A skill (a ready-made instruction for the model) prepares the working copy of the code and the requirements store. Code, archiving and the main specification update come later, at the development stage.',
   tools: [
     'VS Code',
     'Kilo Code',
@@ -32,7 +32,7 @@ export const stage: LearnerGuide = {
   workaround:
     'If the access, the store path or the snapshot does not match, stop and report the exact action to the organizer. Do not move data to an unapproved model, do not reassign the store without confirming the exact paths, and do not bypass branch protection.',
   output:
-    'The accepted limit-credit-amount change with design.md inside your fork after an independent model review and human approval under the acceptance rule, a merge request to the assigned base, and a file-verified list of changes, final scenarios and unfinished tasks. The developer has received one message with five fields.',
+    'The accepted limit-credit-amount change with design.md is inside your fork after an independent model review and human approval under the acceptance rule. There is also a merge request to the assigned base and a file-verified list of changes, final scenarios and unfinished tasks. The developer has received one message with five fields.',
   check,
   base: '3',
   learning: [

@@ -21,7 +21,7 @@
   ". Invite the analyst and tech lead using @. The product owner clicks": ". תייגו את האנליסט ואת המוביל הטכני באמצעות @. בעל המוצר לוחץ על",
   ". Eight scenarios carry over the accepted baseline from course step 2; the new behavior is the term in years. Panels 4–5 show archiving the change and updating the main specification after implementation: at course step 3, the change remains active.": ". שמונה תרחישים מעבירים את הבסיס שהתקבל בשלב 2 של הקורס; ההתנהגות החדשה היא התקופה בשנים. חלוניות 4–5 מראות את ארכוב השינוי ואת עדכון המפרט הראשי אחרי המימוש: בשלב 3 של הקורס השינוי נשאר פעיל.",
   ". For each future behavior, record an incomplete task in": ". עבור כל התנהגות עתידית, רשמו משימה שלא הושלמה ב-",
-  ". For each future behavior, write a \"When / Then\" scenario in spec.md, an incomplete task in": ". עבור כל התנהגות עתידית, כתבו תרחיש \"כאשר / אז\" ב-spec.md, משימה לא גמורה ב-",
+  "For each future behavior, write a \"When / Then\" scenario in spec.md, an incomplete task in": "עבור כל התנהגות עתידית, כתבו תרחיש \"כאשר / אז\" ב-spec.md, משימה לא גמורה ב-",
   ". You still fill in the documents manually.": ". עדיין ממלאים את המסמכים באופן ידני.",
   ". The documents of the accepted version remain unchanged.": ". המסמכים של הגרסה שהתקבלה נשארים ללא שינוי.",
   ". If they are not visible, use Kilo Code: Reload Config and Skills. To inspect the accepted change, enter in the chat": ". אם הם אינם מופיעים, ב-Kilo Code בחרו Reload Config and Skills. כדי לבדוק את השינוי שהתקבל, כתבו בצ׳אט",

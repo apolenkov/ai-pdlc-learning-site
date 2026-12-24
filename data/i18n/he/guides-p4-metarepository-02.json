@@ -1,5 +1,6 @@
 {
-  "If the product already has a metarepository or Store, keep requirements and decision history there. A new repository needs only a pointer to the source and its owner. The active specification remains in the Store. If the metarepository already has": "אם למוצר כבר יש מאגר־על או Store, השאירו שם את הדרישות ואת היסטוריית ההחלטות. מאגר חדש צריך רק מצביע למקור ולבעליו. המפרט הפעיל נשאר ב-Store. אם במאגר־העל כבר יש",
+  "If the product already has a metarepository or Store, keep requirements and decision history there. A new repository needs only a pointer to the source and its owner. The active specification remains in the Store.": "אם למוצר כבר יש מאגר־על או Store, השאירו שם את הדרישות ואת היסטוריית ההחלטות. מאגר חדש צריך רק מצביע למקור ולבעליו. המפרט הפעיל נשאר ב-Store.",
+  "If the metarepository already has": "אם במאגר־העל כבר יש",
   "Complete the work in the agreed order.": "השלימו את העבודה בסדר המוסכם.",
   "Commit the change on a separate Store branch and push it. Until then, it exists only in your checkout. In step 5, open an MR for the requirements from this branch. Commands for pushing the branch are in": "בצעו Commit של השינוי בענף נפרד של Store ודחפו אותו. עד אז הוא קיים רק בעותק העבודה שלכם. בשלב 5 פתחו מהענף הזה MR לדרישות. הפקודות לדחיפת הענף נמצאות במדור",
   "Add the store: line:": "הוסיפו את השורה store:",
@@ -20,7 +21,7 @@
   "Concise conclusion, revision for each repository, and links": "מסקנה תמציתית, גרסה לכל מאגר וקישורים",
   "Who prepares the entry point": "מי אחראי על יצירת נקודת כניסה",
   "Place in the learning path": "מיקום במסלול הלימוד",
-  "A metarepository gives people and agents the context they need to start a task: identify the product, find current requirements, check the source versions of its code, and understand acceptance conditions. A shared Store holds requirements and changes. Code, checks, and releases remain in the code repositories.": "מאגר־העל נותן לאנשים ולסוכנים את ההקשר שדרוש כדי להתחיל משימה: לזהות את המוצר, למצוא את הדרישות הנוכחיות, לבדוק את גרסאות המקור של הקוד ולהבין את תנאי הקבלה. Store משותף מחזיק דרישות ושינויים. הקוד, הבדיקות והשחרורים נשארים במאגרי הקוד.",
+  "A metarepository gives people and agents the context they need to start a task. It helps them identify the product, find current requirements, check the source versions of its code, and understand acceptance conditions. A shared Store holds requirements and changes. Code, checks, and releases remain in the code repositories.": "מאגר־העל נותן לאנשים ולסוכנים את ההקשר שדרוש כדי להתחיל משימה: לזהות את המוצר, למצוא את הדרישות הנוכחיות, לבדוק את גרסאות המקור של הקוד ולהבין את תנאי הקבלה. Store משותף מחזיק דרישות ושינויים. הקוד, הבדיקות והשחרורים נשארים במאגרי הקוד.",
   "The product metarepository, two code repositories, and a shared requirements Store": "מאגר־העל של המוצר, שני מאגרי קוד ו-Store משותף לדרישות",
   "Minimal structure": "מבנה מינימלי",
   "Back: Preparation · SDD and OpenSpec": "אחורה: הכנה · SDD ו-OpenSpec",

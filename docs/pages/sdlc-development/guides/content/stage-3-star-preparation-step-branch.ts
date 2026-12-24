@@ -19,7 +19,7 @@ export const steps: LearnerStep[] = [
     trouble:
       'If the full setup is not complete, the requirements folder or the current version has changed, or the branch already exists, stop. Do not switch the code working copy and do not create a change until the branch is checked.',
     advanced:
-      '<details class="beginner-extra"><summary>Via the terminal · requirements folder root</summary><div class="beginner-extra__body"><p>Open the VS Code integrated terminal at the root of the same requirements folder. Use the terminal lines from the “Create a branch” and “Check the branch” items of this step: first create the branch, then check its name and that the working copy is clean. If you already created the branch through VS Code, you do not need to create it again; go to the check.</p></div></details>',
+      '<details class="beginner-extra"><summary>Via the terminal · requirements folder root</summary><div class="beginner-extra__body"><p>Open the VS Code integrated terminal at the root of the same requirements folder. Use the terminal lines from the “Create a branch” and “Check the branch” items of this step. First create the branch, then check its name and that the working copy is clean. If you already created the branch through VS Code, you do not need to create it again; go to the check.</p></div></details>',
     screenshots: [
       {
         src: 'assets/route-r4-vscode-create-branch.png',

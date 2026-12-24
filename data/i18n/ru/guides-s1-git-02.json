@@ -46,7 +46,7 @@
   "You do not need a Git command to save the link in Jira.": "Для записи ссылки в Jira команда Git не нужна.",
   "Your specification.md matches the course step 1 training sample; your personal branch is published, Source Control is empty, and the link is saved in Jira. This is the input to step {0}.": "Ваш specification.md совпадает с учебным образцом шага 1 курса; личная ветка опубликована, Source Control пуст, ссылка сохранена в Jira. Это вход шага {0}.",
   "If the Commit button asks for a name and email, set up your work account according to your team's rules. If the list of changes in Source Control is empty or Git says": "Если кнопка Commit требует имя и почту, настройте свою рабочую учётную запись по правилам команды. Если список изменений в Source Control пуст или Git пишет",
-  ", check that the file is saved and": ", проверьте сохранение файла и",
+  ", check that the file is saved. Also check": ", проверьте сохранение файла. Также проверьте",
   "from the “Advanced option” block.": "из блока «Продвинутый вариант».",
   "If the push is rejected, check your corporate fork URL and the branch name in the VS Code status bar or with": "При отказе отправки проверьте адрес своего корпоративного форка и имя ветки в строке состояния VS Code или через",
   ". Do not force-push. If the branch already holds someone else's work, choose a new personal name.": ". Не используйте принудительную отправку. Если ветка занята чужой работой, выберите новое личное имя.",

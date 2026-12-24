@@ -13,7 +13,7 @@ export const steps: LearnerStep[] = [
     ],
     links: [],
     result:
-      'The personal step 5 task is open in Jira with the setup report attached; the range is not copied to Jira (it will go into the change file in step 8, and the link in step 10); no implementation was done.',
+      'The personal step 5 task is open in Jira with the setup report attached. The range is not copied to Jira (it will go into the change file in step 8, and the link in step 10). No implementation was done.',
     trouble:
       'If the exact task or parent has not been assigned, save the data for the organizer and do not substitute a random key. Do not mark future checks or the implementation as successful.',
     advanced: null,

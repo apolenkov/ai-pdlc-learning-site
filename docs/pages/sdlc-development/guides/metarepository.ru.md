@@ -152,7 +152,7 @@ openspec store doctor product-specs
 
 Увидите: `OpenSpec root: ok`, `Metadata: ok`, `Issues: none`.
 
-**Два предупреждения.** Сначала строка `store:`, потом `openspec init`: иначе init создаст свои `specs/` и `changes/`, и OpenSpec напишет `…declares store 'product-specs', but this directory is a real OpenSpec root; the declaration is ignored.`
+**Два предупреждения.** Сначала строка `store:`, потом `openspec init`. Иначе init создаст свои `specs/` и `changes/`, и OpenSpec напишет `…declares store 'product-specs', but this directory is a real OpenSpec root; the declaration is ignored.`
 
 Одно имя Store — одна папка на машине: второй клон Store или его worktree (дополнительная рабочая папка) под тем же id не регистрируется (`already registered … One checkout per store id`). Поэтому ветки Store — требований и архива — переключаются в этом единственном клоне по очереди, а репозитории кода на вашей машине читают ту ветку, которая открыта сейчас.
 

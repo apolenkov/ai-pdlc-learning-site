@@ -6,7 +6,7 @@ export const check: LearnerCheck[] = [
     text: 'I can explain why a product meta-repository is needed.',
     answer: {
       expected:
-        'Your explanation names the trouble and the change: requirements retold from documents and emails lose versions, while in the meta-repository each requirement is one file with history and an approval of a specific version.',
+        'Your explanation names the trouble and the change: requirements retold from documents and emails lose versions. In the meta-repository each requirement is one file with history and an approval of a specific version.',
       reason: 'Without this reason, collecting the product context looks like extra paperwork.',
       otherwise:
         'Open the “Problem → goal” diagram and say the difference between its two halves in one sentence.',

@@ -15,7 +15,7 @@ export const stage: LearnerGuide = {
   workaround:
     'If your GitLab permissions or settings differ from those described, check with the tech lead and keep the rule in the Merge Request (MR) template: product owner approval plus comments from the analyst and the tech lead. Do not promise the team checks that the platform does not perform.',
   title: courseNames.guides['4-team'].title,
-  summary: `Before this: step ${courseStepLabel('3')}. Here you will see why step 5 “Product context” is needed, who is responsible for what on the team, how the product repositories are organized, and how to set them up. Next: step ${courseStepLabel('5')}.`,
+  summary: `Before this: step ${courseStepLabel('3')}. Here you will see why step 5 “Product context” is needed and who is responsible for what on the team. You will also see how the product repositories are organized, and how to set them up. Next: step ${courseStepLabel('5')}.`,
   rationale:
     '<p>Step 5 “Product context” is the course goal. To understand why it matters, look at the whole product team: the product owner, analyst, tech lead, architect, developer, and model. Everyone works with one metarepository instead of second-hand summaries.</p>',
   tools: [],
