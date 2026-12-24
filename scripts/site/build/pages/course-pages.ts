@@ -27,6 +27,7 @@ import {
   PUBLIC_ROOT,
   withNavigationRow,
   withPartSwitch,
+  withStageAside,
 } from '../../navigation/site-navigation-contract.ts';
 import { renderStageMaturityPages } from '../../pages/course/stage-maturity-pages.ts';
 import { examplePagePath, renderExamplePage } from '../../pages/examples/example-pages.ts';
@@ -166,7 +167,11 @@ export const placeHtml = (html: string, relativeHome: string): string =>
           rewriteAtmosStyles(
             rewriteNavStyles(
               rewriteHome(
-                withPartSwitch(withNavigationRow(resolveCourseNames(html), courseNavigationRow())),
+                withStageAside(
+                  withPartSwitch(
+                    withNavigationRow(resolveCourseNames(html), courseNavigationRow()),
+                  ),
+                ),
                 relativeHome,
               ),
               relativeHome,

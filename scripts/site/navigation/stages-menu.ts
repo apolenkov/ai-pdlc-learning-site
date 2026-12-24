@@ -65,6 +65,16 @@ const renderStage = (
 export const renderStagesMenu = (place: StagePlace | undefined): string =>
   `${renderButton(place)}<ul class="site-stages" id="site-stages" popover role="list" aria-label="${LABELS.stages}">${renderPreparation(place)}${COURSE_STAGES.map((stage) => renderStage(stage, place)).join('')}</ul>`;
 
+const renderAsideStage = (
+  stage: (typeof COURSE_STAGES)[number],
+  place: StagePlace | undefined,
+): string =>
+  `<li><a ${link(stage.learning)}${currentMark(partMark(place, stage.number, 'learning'))}>${escapeHtml(stage.name)}</a></li>`;
+
+/** The column beside the page of a stage: the seven stages, as the contents stand beside a lesson. */
+export const renderStageAside = (place: StagePlace | undefined): string =>
+  `<nav class="stage-aside" aria-labelledby="stage-aside-title" data-pagefind-ignore><h2 id="stage-aside-title">${LABELS.stages}</h2><ol role="list">${COURSE_STAGES.map((stage) => renderAsideStage(stage, place)).join('')}</ol></nav>`;
+
 /** The switch between the two parts of the page's stage; the preparation has one part and no switch. */
 export const renderPartSwitch = (place: StagePlace | undefined): string => {
   const stage = COURSE_STAGES.find(({ number }) => number === place?.stage);

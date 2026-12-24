@@ -9,7 +9,9 @@ import { routeLabel } from '../../../../docs/pages/sdlc-development/route-strip/
 import { EXAMPLE_MARKDOWN, guideContent } from '../../../guides/guide-content.ts';
 import { findTranslation, type TranslationDictionary } from '../../../i18n/core.ts';
 import { hebrewSharedDictionary } from '../../../i18n/hebrew/catalogs.ts';
+import { COURSE_STAGES, PREPARATION } from '../../navigation/course-map/course-stages.ts';
 import { escapeHtml } from '../../navigation/site-navigation-contract.ts';
+import { isExample, withLessonPath } from '../examples/example-crumbs.ts';
 import { examplePagePath } from '../examples/example-pages.ts';
 
 const ROOT = posix.normalize(
@@ -52,6 +54,7 @@ type NavigationLabels = Readonly<{
   back: string;
   aria: string;
   map: string;
+  lesson: string;
   next: (step: LabelledStep) => string;
 }>;
 
@@ -65,6 +68,9 @@ interface NextStepLink {
 
 export type NextStepPlan = ReadonlyMap<string, NextStepLink>;
 export type BuildEntry = { path: string; content: string } | { path: string; from: string };
+
+/** Lesson pages in the order a reader meets them: the stages of the course. */
+const LESSON_ORDER = [PREPARATION, ...COURSE_STAGES].flatMap(({ lessons }) => lessons);
 
 const routeEntries = routeSteps.map((entry) => ({
   id: entry.id,
@@ -210,12 +216,14 @@ const rootPrefix = (pagePath: string): string => {
 const BACK = '← Back to the learning path';
 const ARIA = 'Moving between guides';
 const NEXT = 'Continue';
+const TO_LESSON = '← Back to the lesson';
 
 /** Texts of this edition: English, or Russian when the build loads the module as the Russian edition. */
 const sourceLabels = (): NavigationLabels => ({
   back: BACK,
   aria: ARIA,
   map: 'To the PDLC map →',
+  lesson: TO_LESSON,
   next: (step) => `${NEXT}: ${routeLabel(step)} →`,
 });
 
@@ -224,6 +232,7 @@ const hebrewLabels = (dictionary: TranslationDictionary): NavigationLabels => ({
   back: `→ ${required(dictionary, BACK).replace(/^[←→]\s*/u, '')}`,
   aria: required(dictionary, ARIA),
   map: `${required(dictionary, 'Back to the PDLC map')} ←`,
+  lesson: `→ ${required(dictionary, TO_LESSON).replace(/^[←→]\s*/u, '')}`,
   next: (step) => `${required(dictionary, NEXT)}: ${required(dictionary, routeLabel(step))} ←`,
 });
 
@@ -231,8 +240,10 @@ export const navigationLabels = (locale: Locale, root: string = ROOT): Navigatio
   locale === 'he' ? hebrewLabels(hebrewSharedDictionary(root)) : sourceLabels();
 
 /** What the next-step link of a page says. */
-export const nextStepLabel = ({ step }: NextStepLink, labels: NavigationLabels): string =>
-  step ? labels.next(step) : labels.map;
+export const nextStepLabel = ({ page, step }: NextStepLink, labels: NavigationLabels): string => {
+  if (!step) return labels.map;
+  return isExample(page) ? labels.lesson : labels.next(step);
+};
 
 const recordReferrer = (referrer: Map<string, string>, page: string, id: string): void => {
   if (!NEXT_STEP_PAGE_PATHS.includes(page) || referrer.has(page)) return;
@@ -242,7 +253,10 @@ const recordReferrer = (referrer: Map<string, string>, page: string, id: string)
 const firstReferrers = (): Map<string, string> => {
   const stages = new Map<string, unknown>(Object.entries(guideContent.stages));
   const referrer = new Map<string, string>();
-  for (const entry of routeEntries) {
+  const inOrder = routeEntries.toSorted(
+    (a, b) => LESSON_ORDER.indexOf(`guides/${a.href}`) - LESSON_ORDER.indexOf(`guides/${b.href}`),
+  );
+  for (const entry of inOrder) {
     for (const link of linksOfGuide(entry.id, stages))
       recordReferrer(referrer, link.page, entry.id);
   }
@@ -278,8 +292,13 @@ export const planNextSteps = (): NextStepPlan => {
 // A no-break space keeps the arrow on the line of the last word.
 const keepArrow = (label: string): string => label.replace(/ (?=[←→]$)/u, '\u00a0');
 
+const backLink = (page: string, next: NextStepLink, labels: NavigationLabels): string =>
+  isExample(page) && next.step
+    ? ''
+    : `<a class="btn btn--link" href="${escapeHtml(relativeHref(page, 'guides/index.html'))}">${escapeHtml(labels.back)}</a>`;
+
 const pageNavigation = (page: string, next: NextStepLink, labels: NavigationLabels): string =>
-  `<nav class="footer-nav" aria-label="${escapeHtml(labels.aria)}"><a class="btn btn--link" href="${escapeHtml(relativeHref(page, 'guides/index.html'))}">${escapeHtml(labels.back)}</a><a class="btn btn--secondary" id="next-stage" href="${escapeHtml(next.href)}">${escapeHtml(keepArrow(nextStepLabel(next, labels)))}</a></nav>`;
+  `<nav class="footer-nav" aria-label="${escapeHtml(labels.aria)}">${backLink(page, next, labels)}<a class="btn btn--secondary" id="next-stage" href="${escapeHtml(next.href)}">${escapeHtml(keepArrow(nextStepLabel(next, labels)))}</a></nav>`;
 
 const RETURN_FOOTER = /\s*<footer class="meta-footer">([\s\S]*?)<\/footer>/u;
 
@@ -321,7 +340,17 @@ const updateNextStepPage = (
   const entry = index < 0 ? undefined : result[index];
   if (!entry) throw new Error(`Missing content page for next step: ${update.path}`);
   const content = 'content' in entry ? entry.content : readFileSync(entry.from, 'utf8');
-  const replaced = { path: update.path, content: addPageNavigation(content, update) };
+  const replaced = {
+    path: update.path,
+    content: addPageNavigation(
+      withLessonPath(result, content, {
+        path: update.path,
+        page: update.page,
+        lesson: update.next.step ? posix.basename(update.next.href) : undefined,
+      }),
+      update,
+    ),
+  };
   return result.map((item, at) => (at === index ? replaced : item));
 };
 

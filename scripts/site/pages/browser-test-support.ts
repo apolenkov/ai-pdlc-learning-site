@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -8,6 +8,7 @@ import type { TestContext } from 'node:test';
 import { build } from 'esbuild';
 import puppeteer, { type Browser, type Page } from 'puppeteer-core';
 
+import { lessonIdOf } from '../../guides/lesson-page.ts';
 import { findChrome } from '../../lib/find-chrome.ts';
 import { buildLearningSite } from '../build/build-learning-pages.ts';
 import { serve } from '../build/pages/preview-pages.ts';
@@ -55,6 +56,22 @@ export const restrictPageToOrigin = async (page: Page, origin: string): Promise<
     else void request.abort().catch(() => undefined);
   });
 };
+
+/** The names of the built HTML files in a folder whose markup is of the wanted kind. */
+export const builtPages = async (
+  folder: string,
+  wanted: (html: string) => boolean,
+): Promise<string[]> => {
+  const files = (await readdir(folder)).filter((name) => name.endsWith('.html'));
+  const kept = await Promise.all(
+    files.map(async (file) => wanted(await readFile(join(folder, file), 'utf8'))),
+  );
+  return files.filter((_file, index) => kept[index]);
+};
+
+/** The built pages of a language that come from the lesson data. */
+export const builtLessons = (guides: string): Promise<string[]> =>
+  builtPages(guides, (html) => lessonIdOf(html) !== null);
 
 /** Build the site into a temporary directory and open an isolated page on it. */
 export const openBuiltSitePage = async (

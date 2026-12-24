@@ -20,7 +20,9 @@ const steps = buildRoute(courseNames, { '0': 404.3, '1': 281.7, '2': 274.3 });
 /** The route as the pages ship it: each step carries the stage the menu names. */
 const shipped = [...STEPS, ...STEPS_INTENT.filter((step) => step.course === 'intent')];
 const wordsOf = (html: string): (string | undefined)[] =>
-  [...html.matchAll(/<span class="course-route__word">([^<]+)<\/span>/gu)].map(([, word]) => word);
+  [...html.matchAll(/<(?:span|a) class="course-route__word"[^>]*>([^<]+)</gu)].map(
+    ([, word]) => word,
+  );
 const at = (id: string | null, done: string[] = []) =>
   renderStrip(steps, routeState(steps, id, new Set(done)), id);
 
@@ -60,7 +62,7 @@ await test('a lesson strip names its part in words, links its own steps and mark
   );
   assert.doesNotMatch(
     html,
-    /course-route__word" href=/u,
+    /course-route__word" href="[^"]*#sdlc/u,
     'the strip has no second link to the map',
   );
   assert.match(
@@ -166,7 +168,7 @@ await test('preparation has unnumbered signs and one current sign in the title r
   assert.match(preparation, /aria-label="Подготовка 2 · Markdown, Git, GitLab — вы смотрите"/u);
   assert.match(
     html,
-    /<span class="course-route__title-text" tabindex="0">Подготовка\u00a0· Markdown, Git, GitLab<\/span>/u,
+    /<a class="course-route__stage" href="preparation\.html">Подготовка<\/a><span class="course-route__title-text">Markdown, Git, GitLab<\/span>/u,
   );
   assert.doesNotMatch(html, /Подготовка · <\/span>Подготовка|Шаг\s*·/u);
 });
@@ -207,7 +209,7 @@ await test('the intent course uses its own steps and neighbours and leads to the
   assert.match(html, /course-route__edge--prev" href="p4-metarepository\.html"/u);
   assert.match(html, /course-route__edge--next" href="i2-bounds\.html"/u);
   assert.match(html, /aria-current="step"/u);
-  assert.doesNotMatch(html, /class="course-route__word" href=/u);
+  assert.match(html, /<a class="course-route__word" href="intent\.html">/u);
   const last = renderStrip(intent, routeState(intent, 'i4', new Set()), 'i4');
   assert.match(last, /course-route__edge--prev" href="i3-plan\.html"/u);
   assert.match(last, /course-route__edge--next" href="s1-git\.html"/u);
@@ -236,11 +238,11 @@ await test('a stage of one lesson shows its name without a step number', () => {
   const delivery = stripOf('delivery');
   assert.match(
     delivery,
-    /course-route__title-text" tabindex="0">Реализация\u00a0· Практикум разработки<\/span>/u,
+    /course-route__stage">Реализация<\/span><span class="course-route__title-text">Практикум разработки<\/span>/u,
   );
   assert.doesNotMatch(
     `${delivery}${stripOf('architecture')}${stripOf('testing')}`,
     /Шаг\s*7|course-route__number/u,
   );
-  assert.match(stripOf('architecture'), /title-text" tabindex="0">Архитектура и дизайн<\/span>/u);
+  assert.match(stripOf('architecture'), /title-text">Архитектура и дизайн<\/span>/u);
 });

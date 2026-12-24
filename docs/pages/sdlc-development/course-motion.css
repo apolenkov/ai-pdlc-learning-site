@@ -1,13 +1,14 @@
 @layer motion {
 /* Light-theme motion is enabled by course-motion.ts. */
 
-[data-motion="pre"] { opacity: 0; transform: translateY(8px); }
+/* A block that is about to rise is only shifted: its text is readable before the reader scrolls to it. */
+[data-motion="pre"] { transform: translateY(8px); }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-motion] { opacity: 1 !important; transform: none !important; }
+  [data-motion] { transform: none !important; }
 }
 @media print {
-  [data-motion] { opacity: 1 !important; transform: none !important; }
+  [data-motion] { transform: none !important; }
 }
 
 /* Final self-check (route-strip/selfcheck.ts). */

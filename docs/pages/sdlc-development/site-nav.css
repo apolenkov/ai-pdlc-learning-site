@@ -23,8 +23,8 @@
 }
 .site-crumbs li { display: flex; align-items: center; gap: var(--course-space-2); min-width: 0; }
 .site-crumbs li + li::before { content: "→"; color: var(--course-line); }
-.site-crumbs a { color: inherit; text-decoration: none; }
-.site-crumbs a:hover { color: var(--course-green); text-decoration: underline; text-underline-offset: .18em; }
+.site-crumbs a { color: var(--course-green); text-decoration: underline; text-underline-offset: .18em; }
+.site-crumbs a:hover { color: var(--course-green-deep); text-decoration-thickness: 2px; }
 .site-crumbs a:focus-visible { outline: 3px solid var(--course-blue); outline-offset: 2px; border-radius: var(--course-radius-xs); }
 .site-crumbs [aria-current] { color: var(--course-ink-strong); }
 /* A page shell already has the side gutters. */
@@ -42,8 +42,9 @@
     overflow-wrap: break-word;
   }
   .site-crumbs li[aria-current]::before { margin-inline-end: 8px; }
-  /* On a page of a part two levels only repeat the menu and the heading, and push the main button off the first screen. */
-  body:has(.part-switch) .site-crumbs:not(:has(li:nth-child(3))) { display: none; }
+  /* The page of a stage: the heading right below names it, so the path keeps the way back only and the main button stays on the first screen. */
+  .route-page .site-crumbs { padding-top: var(--course-space-1); }
+  .route-page .site-crumbs li[aria-current]:nth-child(2) { display: none; }
 }
 @media print {
   .site-crumbs { display: none; }

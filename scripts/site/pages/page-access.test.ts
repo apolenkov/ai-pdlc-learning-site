@@ -112,7 +112,9 @@ await test('a lesson puts its buttons before the summary, as its first screen sh
 
 await test('a wide table of a figure takes keyboard focus', () => {
   const tables = pages.flatMap(({ content }) =>
-    [...content.matchAll(/<table class="course-figure__table"[^>]*>/gu)].map(([table]) => table),
+    [...content.matchAll(/<table\b[^>]*class="course-figure__table"[^>]*>/gu)].map(
+      ([table]) => table,
+    ),
   );
   assert.ok(tables.length > 0);
   assert.deepEqual(

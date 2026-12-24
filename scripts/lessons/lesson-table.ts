@@ -77,7 +77,7 @@ export const LESSONS: readonly LessonCase[] = [
       prevHref: 's4-product.html',
       nextHref: DELIVERY_LINK,
       dotHref: 'a1-architecture.html',
-      label: /title-text" tabindex="0">Архитектура и дизайн</u,
+      label: /title-text">Архитектура и дизайн</u,
     },
     footer: {
       nextHref: DELIVERY_LINK,

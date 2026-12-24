@@ -97,6 +97,13 @@
   min-width: 0;
 }
 .site-stages__parts { display: flex; flex-wrap: wrap; gap: 0 var(--course-space-6); }
+/* The whole row opens the learning of its stage: the area of that link is stretched over the row, and the
+   link to the levels lies above it. */
+.site-stages__row a[id$="-learning"]::after { position: absolute; inset: 0; content: ""; }
+.site-stages__row a[id$="-levels"] { position: relative; z-index: 1; }
+.site-stages__row:hover, .site-stages__row:focus-within, .site-stages__prep:hover, .site-stages__prep:focus-visible {
+  background: var(--course-green-soft);
+}
 /* The menus of the pages and of the deck set their own link colour: these links keep one look in both. */
 .site-topbar .site-stages .site-stages__parts a {
   display: inline-flex;

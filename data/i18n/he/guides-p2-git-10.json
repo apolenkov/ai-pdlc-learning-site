@@ -28,6 +28,8 @@
   "Via a fork": "באמצעות פורק",
   "The draft and the ignore rule": "הטיוטה וכלל ההתעלמות",
   "Four commits; main and other-boundary are on the same version.": "ארבעה קומיטים; main ו-other-boundary על אותה גרסה.",
+  "Command": "הפקודה",
+  "Where": "איפה",
   "What you will see": "מה תראו",
   ".gitignore templates for technology stacks and IDE configurations": "תבניות .gitignore לסטאקים טכנולוגיים ולתצורות IDE",
   "Course command cheat sheet": "דף רמזים לפקודות הקורס",

@@ -1,12 +1,10 @@
 import assert from 'node:assert/strict';
-import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import test from 'node:test';
 
 import type { Page } from 'puppeteer-core';
 
-import { lessonIdOf } from '../../guides/lesson-page.ts';
-import { openBuiltSitePage } from '../pages/browser-test-support.ts';
+import { builtLessons, openBuiltSitePage } from '../pages/browser-test-support.ts';
 
 const MAX_SHIFT = 0.1;
 
@@ -30,10 +28,7 @@ const layoutShift = async (page: Page, url: string): Promise<number> => {
 
 await test('a lesson keeps its place while it loads and reads without scripts', async (t) => {
   const { output, origin, page } = await openBuiltSitePage(t, 'lesson-first-paint-');
-  const guides = join(output, 'ru/guides');
-  const files: string[] = [];
-  for (const file of (await readdir(guides)).filter((name) => name.endsWith('.html')))
-    if (lessonIdOf(await readFile(join(guides, file), 'utf8'))) files.push(file);
+  const files = await builtLessons(join(output, 'ru/guides'));
   assert.equal(files.length, 19);
 
   for (const width of [1440, 1024, 390]) {

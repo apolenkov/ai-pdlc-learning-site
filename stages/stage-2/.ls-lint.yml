@@ -1,7 +1,7 @@
 # File and directory names in kebab-case; test files keep the .test.ts suffix.
 ls:
-  # Hidden tool directories keep their leading dot; test support folders keep the .test suffix.
-  .dir: kebab-case | regex:^\.[a-z0-9]+(-[a-z0-9]+)*$ | regex:[a-z0-9]+(-[a-z0-9]+)*\.test$
+  # Hidden tool directories keep their leading dot.
+  .dir: kebab-case | regex:^\.[a-z0-9]+(-[a-z0-9]+)*$
   .ts: kebab-case
   .test.ts: kebab-case
   .config.ts: kebab-case

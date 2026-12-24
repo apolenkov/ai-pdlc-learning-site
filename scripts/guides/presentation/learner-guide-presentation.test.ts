@@ -227,14 +227,14 @@ await test('every stage page keeps its place in the strip and crumb line, goals 
       `${id}: the right strip arrow leads on`,
     );
     const crumbs = crumbItems({
-      home: { label: 'Карта PDLC', href: '../../' },
+      home: { label: 'Все этапы', href: '../../' },
       stage: { label: 'Анализ требований', href: 'index.html' },
       step,
     });
     assert.deepEqual(
       crumbs.map((crumb) => crumb.label),
       [
-        'Карта PDLC',
+        'Все этапы',
         'Анализ требований',
         step.number ? `Шаг\u00a0${step.number}\u00a0· ${step.title}` : step.title,
       ],

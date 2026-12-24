@@ -6,6 +6,7 @@ import {
   parsePlaceMark,
   placeMark,
   renderPartSwitch,
+  renderStageAside,
   renderStagesMenu,
   STAGES_MENU_LABELS,
 } from './stages-menu.ts';
@@ -194,4 +195,21 @@ export const withPartSwitch = (html: string): string => {
   if (!parts) return html;
   if (!PAGE_HOST.test(html)) throw new Error('A stage page has no block for its part switch');
   return html.replace(PAGE_HOST, (host) => host + parts);
+};
+
+/** The pages with a list of lessons: their heading and list, as the page source writes them. */
+const STAGE_PAGE = /<body\b[^>]*\sclass="route-page"/u;
+const STAGE_PAGE_BODY = /<header class="head">[\s\S]*<\/main>/u;
+
+/** Stand the list of stages beside the page of a stage. */
+export const withStageAside = (html: string): string => {
+  if (!STAGE_PAGE.test(html)) return html;
+  const place = placeOfNavigation(/<nav\b[^>]*data-global-nav[^>]*>/u.exec(html)?.[0] ?? '');
+  if (place === 'help' || !STAGE_PAGE_BODY.test(html))
+    throw new Error('A page with a list of lessons has no stage or no heading and list');
+  return html.replace(
+    STAGE_PAGE_BODY,
+    (body) =>
+      `<div class="stage-grid">${renderStageAside(place)}<div class="stage-body">${body}</div></div>`,
+  );
 };

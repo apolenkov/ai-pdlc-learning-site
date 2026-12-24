@@ -1,5 +1,5 @@
 // Quiet motion for the course site (Motion, vanilla API). Everything here is decoration:
-// no content is hidden unless this script is running, and with reduced motion nothing moves.
+// no content is ever hidden, and with reduced motion nothing moves.
 import { inView } from 'motion';
 import { animate } from 'motion/mini';
 
@@ -38,7 +38,7 @@ const reveal = (): void => {
           node.setAttribute('data-motion', 'in');
           animate(
             node,
-            { opacity: [0, 1], transform: ['translateY(8px)', 'translateY(0px)'] },
+            { transform: ['translateY(8px)', 'translateY(0px)'] },
             { duration: 0.55, ease: 'easeOut' },
           ).finished.then(
             () => {

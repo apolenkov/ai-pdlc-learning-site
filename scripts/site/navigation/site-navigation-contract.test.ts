@@ -260,7 +260,7 @@ await test('shared menu phrases do not translate page text outside the menu', ()
   );
 });
 
-await test('a built lesson keeps one map link in its whole header and a plain map crumb', () => {
+await test('the header of a built lesson leads to the map from the menu and from the first crumb', () => {
   for (const locale of ['en', 'ru', 'he']) {
     for (const [page, stage] of [
       ['guides/p1-zachem.html', 'preparation'],
@@ -277,14 +277,17 @@ await test('a built lesson keeps one map link in its whole header and a plain ma
       assert.ok(shell > navStart, `${path}: shell`);
       const header = after.slice(navStart, shell);
       const mapLinks = [...header.matchAll(/<a\b[^>]*href="([^"]*#sdlc)"/gu)];
-      assert.equal(mapLinks.length, 1, `${path}: one map link in the whole header`);
+      assert.equal(mapLinks.length, 2, `${path}: the menu and the path lead to the map`);
       assert.match(header, /data-nav-item="map"[^>]*href="[^"]*#sdlc"/u, path);
       assert.doesNotMatch(header, /data-catalog-return|site-catalog-return/u, path);
       const crumbs = /<nav class="site-crumbs"[^>]*>[\s\S]*?<\/nav>/u.exec(header)?.[0] ?? '';
       assert.ok(crumbs, `${path}: crumbs`);
-      assert.match(crumbs, /<ol><li>[^<]+<\/li>/u, `${path}: plain map crumb`);
-      assert.doesNotMatch(crumbs, /<a\b[^>]*href="[^"]*#sdlc"/u, `${path}: no map link crumb`);
-      const link = new RegExp(`</li><li><a href="[^"]*${stage}\\.html">[^<]+</a></li>`, 'u');
+      assert.match(
+        crumbs,
+        /<ol><li><a href="[^"]*#sdlc">[^<]+<\/a><\/li>/u,
+        `${path}: the first crumb`,
+      );
+      const link = new RegExp(`</li><li><a href="[^"]*${stage}\\.html"><span>`, 'u');
       assert.match(crumbs, link, `${path}: the stage is the second crumb`);
     }
   }

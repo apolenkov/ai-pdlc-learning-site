@@ -174,11 +174,13 @@ export const homeStage = async (index: number): Promise<string> => {
   return [...stages].find(([, stage]) => stage!.includes(mark))?.[1] ?? '';
 };
 
-export const homeStageLinks = (stage: string): (string | undefined)[][] =>
-  [...stage.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gu)].map(([, href, text]) => [
-    href,
-    withoutTags(text!).trim(),
-  ]);
+/** The two named links of a stage card; the number and the name repeat the first of them. */
+export const homeStageLinks = (stage: string): (string | undefined)[][] => {
+  const links = /<p class="stage__links">([\s\S]*?)<\/p>/u.exec(stage)?.[1] ?? '';
+  return [...links.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gu)].map(
+    ([, href, text]) => [href, withoutTags(text!).trim()],
+  );
+};
 
 /** Five-part lesson page: example and template blocks, one figure, self-check and result file. */
 export const assertRenderedLessonPage = (

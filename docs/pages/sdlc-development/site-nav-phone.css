@@ -151,3 +151,70 @@
   }
 }
 }
+/* A table on a phone: each row is a card, the name of the column above its value, a command shown whole.
+   The markup comes from the build (scripts/site/pages/course/table-cards.ts). */
+@layer overrides {
+  @media screen and (width < 760px) {
+    :root:root body table[data-cards],
+    :root:root body table[data-cards] :is(caption, tbody, tr, th, td) {
+      display: block;
+      box-sizing: border-box;
+      width: auto;
+      min-width: 0;
+      max-width: 100%;
+    }
+    :root:root body table[data-cards] thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    :root:root body table[data-cards] tbody tr {
+      padding: var(--course-space-3) var(--course-space-2);
+      border-block-end: 1px solid var(--course-line);
+    }
+    :root:root body table[data-cards] tbody :is(th, td) {
+      padding: var(--course-space-1) 0;
+      border: 0;
+      text-align: start;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    :root:root body table[data-cards] [data-label]::before {
+      content: attr(data-label);
+      display: block;
+      color: var(--course-ink-muted);
+      font-size: var(--course-text-note);
+      font-weight: 600;
+      line-height: 1.5385;
+    }
+    :root:root body table[data-cards] :is(code, pre) {
+      max-width: 100%;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    :root:root body :is(.reference-table-hint, .meta-table-hint),
+    :root:root body table.course-figure__table[data-cards]::before {
+      display: none;
+    }
+  }
+}
+
+/* Nested steps on a phone: every level used to add its own indent, and a third of the screen stayed empty. */
+@layer overrides {
+@media (width < 480px) {
+  /* The number stands beside the heading, and everything under the heading takes the full width. */
+  :root:root body .step-list > li { grid-template-columns: minmax(0, 1fr); }
+  :root:root body .step-list > li > * { grid-column: 1; justify-self: start; }
+  :root:root body .step-list > li > .step-copy { justify-self: stretch; }
+  :root:root body .step-list > li > .step-copy > h3 { min-height: 36px; padding-block-start: var(--course-space-1); padding-inline-start: calc(36px + var(--course-space-3)); }
+  /* Only the lessons: other pages keep the paddings of the same boxes. */
+  :root:root body:has(.step-list) :is(.beginner-extra, .step-trouble) { padding-inline: 0; border-inline-width: 0; }
+  :root:root body:has(.step-list) :is(.beginner-extra__body, .beginner-extra__body > div, .step-trouble > div, .terminal-copy),
+  :root:root body:has(.step-list) :is(.step-additional div:not([class]), .step-model__body, .git-process) { padding-inline: 0; }
+  /* A list that carries a command or a table gives it the whole line; the markers go into the text. */
+  :root:root body:has(.step-list) main :is(ul, ol):has(table, pre) { padding-inline-start: 0; list-style-position: inside; }
+}
+}

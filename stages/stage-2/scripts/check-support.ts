@@ -14,11 +14,11 @@ import {
   type Row,
   scenarioRows,
   SPEC,
-} from "../check.ts";
+} from "./check.ts";
 
 // The tests run against the committed kit: the passing case is the real content, and every failing case
 // breaks one spot in an in-memory copy of it.
-export const repo = localRepo(join(import.meta.dirname, "../.."));
+export const repo = localRepo(join(import.meta.dirname, ".."));
 const SLUG = "apolenkov/ai-pdlc-learning-stage-2";
 const FULL_SHA_LENGTH = 40;
 const HTTP_OK = 200;
@@ -63,7 +63,7 @@ export const cleanGitEnv = (): Record<string, string> =>
   );
 
 export const runLocalRepo = (dir: string): { files: string[]; content: string } => {
-  const moduleUrl = new URL("../check.ts", import.meta.url).href;
+  const moduleUrl = new URL("./check.ts", import.meta.url).href;
   const script = [
     `import { localRepo } from ${JSON.stringify(moduleUrl)};`,
     'const found = localRepo(process.env.KIT_ROOT ?? "");',

@@ -220,7 +220,7 @@ const assertChangePlanBounds = (bounds: ChangePlanBounds): void => {
   );
   assert.equal(bounds.overflow, 'auto');
   assert.equal(bounds.tabIndex, '0');
-  assert.ok(bounds.scroll > bounds.viewport, 'B22: the change plan scrolls inside its region');
+  assert.ok(bounds.scroll <= bounds.viewport + 1, 'B22: a row of the change plan is a card');
   assert.equal(bounds.document, PHONE_WIDTH);
   assert.equal(bounds.id, 'change-1');
   assert.equal(bounds.fragments, 1, 'B22: the identifier stays on one line');
@@ -317,7 +317,7 @@ const assertMetaTable = async (page: Page, width: number): Promise<void> => {
       `p4: clipped or narrow cell at ${tableWidth}px`,
     );
   const hasHint = await page.$eval('.meta-table-hint', (hint) => hint.checkVisibility());
-  assert.equal(hasHint, tableWidth === PHONE_WIDTH, 'only a scrolling table says that it scrolls');
+  assert.equal(hasHint, false, 'a table of cards does not scroll and does not say so');
   await page.setViewport({ width, height: DESKTOP_HEIGHT });
 };
 

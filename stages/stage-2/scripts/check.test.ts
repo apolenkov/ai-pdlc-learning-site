@@ -6,6 +6,20 @@ import { join } from "node:path";
 import { describe, it } from "node:test";
 
 import {
+  annuityPayment,
+  checkOnline,
+  checkUrl,
+  contractProblems,
+  githubSlug,
+  headingSlugs,
+  links,
+  plainInput,
+  resetValues,
+  scenarioRows,
+  SPEC,
+} from "./check.ts";
+import { foldersOverLimit } from "./check-folder-files.ts";
+import {
   baselineStateEdits,
   changed,
   cleanGitEnv,
@@ -29,21 +43,7 @@ import {
   site,
   step1Md,
   step2Md,
-} from "./check.test/support.ts";
-import {
-  annuityPayment,
-  checkOnline,
-  checkUrl,
-  contractProblems,
-  githubSlug,
-  headingSlugs,
-  links,
-  plainInput,
-  resetValues,
-  scenarioRows,
-  SPEC,
-} from "./check.ts";
-import { foldersOverLimit } from "./check-folder-files.ts";
+} from "./check-support.ts";
 
 await describe("markdown helpers", () => {
   it("builds GitHub anchors from Cyrillic headings with punctuation", () => {

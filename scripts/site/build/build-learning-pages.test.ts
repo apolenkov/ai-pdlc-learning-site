@@ -275,8 +275,8 @@ await Promise.all([
         );
         assert.equal(
           main.split(`guides/${page}.html"`).length,
-          2,
-          `${locale}: one main entry to ${page}`,
+          3,
+          `${locale}: the name of the stage and the link below it open ${page}`,
         );
       }
       const leads = [...poster.matchAll(/<p class="catalog-lede">([\s\S]*?)<\/p>/gu)].map((match) =>

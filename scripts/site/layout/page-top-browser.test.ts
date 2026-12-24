@@ -16,19 +16,23 @@ const PAGES = [
 ];
 const LANDING_LABELS = { en: 'Map', ru: 'Карта', he: 'מפה' };
 const CRUMBS = {
-  'roles.html': ['Map', 'Reference', 'Roles and responsibilities'],
-  'glossary.html': ['Map', 'Reference', 'Glossary'],
-  'reading.html': ['Map', 'Reference', 'What to read'],
-  'corporate-resources.html': ['Map', 'Reference', 'Resources'],
-  'intent-maturity-map.html': ['Map', 'Maturity level: Intent and plan'],
-  'analysis-maturity-map.html': ['Map', 'Maturity level: Requirements analysis'],
-  'guides/index.html': ['Map', 'Requirements analysis'],
-  'guides/preparation.html': ['Map', 'Preparation'],
-  'guides/p4-metarepository.html': ['Map', 'Preparation', 'Product metarepository'],
-  'guides/a1-architecture.html': ['Map', 'Architecture and design'],
+  'roles.html': ['All stages', 'Reference', 'Roles and responsibilities'],
+  'glossary.html': ['All stages', 'Reference', 'Glossary'],
+  'reading.html': ['All stages', 'Reference', 'What to read'],
+  'corporate-resources.html': ['All stages', 'Reference', 'Resources'],
+  'intent-maturity-map.html': ['All stages', 'Maturity level: Intent and plan'],
+  'analysis-maturity-map.html': ['All stages', 'Maturity level: Requirements analysis'],
+  'guides/index.html': ['All stages', 'Requirements analysis'],
+  'guides/preparation.html': ['All stages', 'Preparation'],
+  'guides/p4-metarepository.html': [
+    'All stages',
+    'Preparation · all steps',
+    'Product metarepository',
+  ],
+  'guides/a1-architecture.html': ['All stages', 'Architecture and design'],
   'guides/s4b-legacy.html': [
-    'Map',
-    'Requirements analysis',
+    'All stages',
+    'Requirements analysis · all steps',
     'Step 6b · Documenting an existing product',
   ],
 };

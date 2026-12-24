@@ -154,7 +154,7 @@ await test('route strip, back/next navigation and next-step block pick the lesso
   assert.match(intentPage.href, /s4-product\.html$/u);
   assert.match(
     nextStepLabel(intentPage, navigationLabels('ru')).replaceAll('\u00a0', ' '),
-    /^Продолжить: Шаг 5 · Контекст продукта →$/u,
+    /^← К уроку$/u,
   );
 
   const sharedHebrew = await import('node:fs/promises').then(({ readFile }) =>
