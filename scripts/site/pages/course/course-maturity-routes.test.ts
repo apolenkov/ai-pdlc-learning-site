@@ -203,7 +203,7 @@ await test('maturity maps retain working shared navigation in both course build 
         const map = plan.find((entry) => entry.path === pagePath && 'content' in entry);
         assert.ok(map && 'content' in map);
         const stylesheetHome = './';
-        const mapHome = mode === 'public' ? './' : '../../';
+        const mapHome = mode === 'public' ? './' : './../';
         const suffix = locale ? ` ${locale}` : '';
         assert.match(
           map.content,

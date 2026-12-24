@@ -109,9 +109,7 @@ const assertStageOnePush = (guides: LearnerGuides, firstEntry: LearnerStep): Lea
     /Create new branch|Create Branch|новую ветку/iu,
     'step 1 entry creates the personal branch through the VS Code UI',
   );
-  const r1ForkIndex = r1VisibleActions.findIndex((action) =>
-    action.includes('<strong>Fork</strong>'),
-  );
+  const r1ForkIndex = r1VisibleActions.findIndex(contract.namesForkButton);
   assert.ok(
     r1ForkIndex >= 0 && r1ForkIndex <= 1,
     '1: the visible route must lead with the GitLab Fork before any other setup',

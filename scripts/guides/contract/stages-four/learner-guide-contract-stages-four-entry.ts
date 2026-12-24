@@ -5,6 +5,7 @@ import {
   assertVsCodeCloneNames,
   collapsedAction,
   examples,
+  namesForkButton,
   stepDisclosures,
 } from '../learner-guide-contract-common.ts';
 
@@ -15,9 +16,7 @@ const assertStageFourFork = (
   assert.ok(fourthEntry, 'step 5 entry step is missing');
   const fourthEntryActions = [...fourthEntry.actions, ...stepDisclosures(fourthEntry)].join('\n');
   const fourthEntryVisible = fourthEntry.actions.filter((action) => !collapsedAction(action));
-  const forkActionIndex = fourthEntry.actions.findIndex((action) =>
-    action.includes('<strong>Fork</strong>'),
-  );
+  const forkActionIndex = fourthEntry.actions.findIndex(namesForkButton);
   const cloneActionIndex = fourthEntry.actions.findIndex((action) =>
     /скопируйте свой форк/iu.test(action),
   );
@@ -89,12 +88,9 @@ const assertStageFourClone = (fourthEntryActions: string, fourthEntryVisible: st
     'git status --short --branch',
   ]);
   for (const action of fourthEntryVisible) {
-    if (action.includes('Fork</strong>')) assert.match(action, /^В GitLab:/u);
+    if (namesForkButton(action)) assert.match(action, /^В GitLab:/u);
     else assert.match(action, /В (?:GitLab|VS Code):[\s\S]*В терминале:/u);
-    assert.equal(
-      (action.match(/<pre><code>/gu) ?? []).length,
-      action.includes('Fork</strong>') ? 0 : 1,
-    );
+    assert.equal((action.match(/<pre><code>/gu) ?? []).length, namesForkButton(action) ? 0 : 1);
   }
 };
 

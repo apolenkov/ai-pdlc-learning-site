@@ -80,7 +80,9 @@ export const findOverflows = (svg: string, wide: boolean, small = SMALL): string
 
 const root = new URL('../../../../docs/pages/sdlc-development/guides/', import.meta.url);
 const sources = [
-  ...(await readdir(new URL('content/', root))).map((name) => `content/${name}`),
+  ...(await readdir(new URL('content/', root), { recursive: true }))
+    .filter((name) => name.endsWith('.ts'))
+    .map((name) => `content/${name}`),
   ...(await readdir(root)).filter((name) => name.endsWith('.html')),
 ];
 type Figure = Readonly<{ file: string; svg: string; wide: boolean; small: number }>;
