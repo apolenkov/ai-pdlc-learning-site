@@ -10,6 +10,12 @@ export interface Step {
   refs?: true;
 }
 
+/** A named group of full-check steps: `npm run check:full:<name>` runs one part on its own. */
+export interface Part {
+  name: string;
+  steps: Step[];
+}
+
 const script = (name: string, ...args: string[]): Step['argv'] => [
   'node',
   `scripts/${name}`,
@@ -34,18 +40,39 @@ export const gateSteps = (remote: string, address: string): Step[] => [
   { argv: script('gates/repository/pre-push-commitlint.ts', remote, address), refs: true },
 ];
 
-export const fullSteps = (output: string | undefined): Step[] => [
-  npm('standards:verify'),
-  npm('test:coverage'),
-  // The stage kit unit tests that run on plain Node; a kit file that needs a package of its own waits
-  // until the kit has its npm ci, and is then added to test:stages.
-  npm('test:stages'),
-  npm('build:site'),
-  // The site just built (PAGES_OUTPUT_DIR or dist/site): no outside request, marker or internal name. The names
-  // come from the private fingerprint file. This build has no films, so every tracked text file is checked for names too.
-  { argv: script('gates/published/check-published-site.ts', output || 'dist/site', '.') },
-  gitleaks('dir', '--no-banner', '--redact', output || 'dist'),
+// The full check splits into parts of at most ten minutes each. Parts run two at a time:
+// a part runs its own steps in order, and no two parts write the same build directory,
+// temporary directory or port — the tests keep scratch in mkdtemp folders and listen on port 0,
+// only the site part writes dist/, and only the tests part instruments coverage.
+// check-full.ts runs the parts; a part of its own is an npm script named by the part.
+export const fullParts = (output: string | undefined): Part[] => [
+  {
+    name: 'tests',
+    steps: [npm('standards:verify'), npm('test:coverage')],
+  },
+  {
+    name: 'stages',
+    steps: [
+      // The stage kit unit tests that run on plain Node; a kit file that needs a package of its own waits
+      // until the kit has its npm ci, and is then added to test:stages.
+      npm('test:stages'),
+    ],
+  },
+  {
+    name: 'site',
+    steps: [
+      npm('build:site'),
+      // The site just built (PAGES_OUTPUT_DIR or dist/site): no outside request, marker or internal name. The names
+      // come from the private fingerprint file. This build has no films, so every tracked text file is checked for names too.
+      { argv: script('gates/published/check-published-site.ts', output || 'dist/site', '.') },
+      gitleaks('dir', '--no-banner', '--redact', output || 'dist'),
+    ],
+  },
 ];
+
+/** Every full-check step, in part order: the parts partition this list. */
+export const fullSteps = (output: string | undefined): Step[] =>
+  fullParts(output).flatMap((part) => part.steps);
 
 // The three Stryker runs each take minutes: npm run check:mutation runs them apart from the full check,
 // on a batch whose tests and site the maintainer wants without waiting for mutations.
@@ -56,6 +83,40 @@ export const mutationSteps: Step[] = [
   npm('mutation:guard'),
   npm('mutation:course-map'),
 ];
+
+/** Runs tasks with at most `limit` of them at once and reports every exit status in task order. */
+const runPool = async (
+  tasks: readonly (() => Promise<number>)[],
+  limit: number,
+): Promise<number[]> => {
+  const results = new Array<number>(tasks.length);
+  let next = 0;
+  const worker = async (): Promise<void> => {
+    for (;;) {
+      const index = next;
+      next += 1;
+      if (index >= tasks.length) return;
+      const task = tasks[index];
+      if (!task) return;
+      results[index] = await task();
+    }
+  };
+  await Promise.all(Array.from({ length: Math.max(1, Math.min(limit, tasks.length)) }, worker));
+  return results;
+};
+
+/** Full-check parts, two at a time; a failing part does not stop the others, the first failure wins. */
+export const runParts = async (
+  parts: readonly Part[],
+  env: NodeJS.ProcessEnv,
+  limit = 2,
+): Promise<number> => {
+  const codes = await runPool(
+    parts.map((part) => async () => runSteps(part.steps, env)),
+    limit,
+  );
+  return codes.find((code) => code !== 0) ?? 0;
+};
 
 const run = async (): Promise<number> => {
   const [remote = '', address = ''] = process.argv.slice(2);
@@ -76,7 +137,12 @@ const run = async (): Promise<number> => {
   const status = await runSteps([guard], env, refs);
   if (status !== 0) return status;
 
-  const results = await Promise.all(checks.map((step) => runSteps([step], env, refs)));
+  // Two at a time: every check builds scratch repositories and scans trees, and all of them at
+  // once starve the machine the maintainer is still working on.
+  const results = await runPool(
+    checks.map((step) => async () => runSteps([step], env, refs)),
+    2,
+  );
   return results.find((code) => code !== 0) ?? 0;
 };
 
