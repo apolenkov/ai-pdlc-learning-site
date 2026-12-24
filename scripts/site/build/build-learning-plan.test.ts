@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { access } from 'node:fs/promises';
 import test from 'node:test';
 
+import { pageGuideLinks } from '../../guides/build-metarepository-guide.ts';
 import { readEnglishSource } from '../../i18n/edition/english.ts';
 import { planLearningSite } from './build-learning-pages.ts';
 import { retiredPageRedirects } from './pages/pages-route-manifest.ts';
@@ -159,7 +160,7 @@ await test('the English download contains the complete ordered Markdown source',
   let expected = readEnglishSource(new URL('metarepository.md', guides));
   for (const file of (await readdir(parts)).sort())
     if (/^[^.]+\.md$/u.test(file)) expected += readEnglishSource(new URL(file, parts));
-  assert.equal(contentOf('en/guides/metarepository.md'), expected);
+  assert.equal(contentOf('en/guides/metarepository.md'), pageGuideLinks(expected));
 });
 
 await test('styles, previews and comparison markup reach their intended pages', async () => {
