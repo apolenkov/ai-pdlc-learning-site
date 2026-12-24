@@ -38,6 +38,11 @@ const isOtherLanguage = (tokens: readonly string[], at: number, locale: Locale):
   );
 };
 
+/** A place where a long name may continue on the next line: the name stays one string. */
+const isLineBreakPlace = (token: string): boolean => tagName(token) === 'wbr';
+/** Marks of the reading direction are not a part of a name. */
+const DIRECTION_MARKS = /[\u200e\u200f\u2066-\u2069]/gu;
+
 /** Visible strings of a built page without a letter of its language. */
 export const englishOnPage = (html: string, locale: Locale): string[] => {
   const found = new Set<string>();
@@ -46,13 +51,14 @@ export const englishOnPage = (html: string, locale: Locale): string[] => {
     .filter(
       (_token, index) => ![0, 1, 2].some((back) => isOtherLanguage(tokens, index - back, locale)),
     )
+    .filter((token) => !isLineBreakPlace(token))
     .filter((token) => tagName(token) !== 'meta' || TEXT_META.test(token))
     .map((token) => (token.startsWith('<') ? token.replace(ARIA_CODES, '') : token))
     .join('');
   // Code is the same in every edition, unless the Russian catalog has a text for it.
   rewriteTextRuns(visible, ({ kind, source }) => {
     if (kind === 'code') return undefined;
-    const text = normalizeTranslationText(source);
+    const text = normalizeTranslationText(source.replace(DIRECTION_MARKS, ''));
     if (ENGLISH.test(text) && !OWN_LETTERS[locale].test(text)) found.add(text);
     return undefined;
   });
@@ -70,6 +76,7 @@ export const BROWSER_RENDERERS: ReadonlySet<string> = new Set([
   'copy-buttons.ts',
   'figures.ts',
   'mode-switch.ts',
+  'name-breaks.ts',
   'screenshot-dialog.ts',
   'toc-current.ts',
 ]);

@@ -2,31 +2,14 @@ import courseNames from '../../course-names.json' with { type: 'json' };
 import type { LearnerGuide } from '../../../../../scripts/learner-guide-types.ts';
 import { intentFigure } from './intent-figure.ts';
 import { steps as acceptanceSteps } from './stage-i4-acceptance.ts';
+import { check } from './stage-i4-check.ts';
 
 export const stage: LearnerGuide = {
   title: courseNames.guides['i4'].title,
   summary: 'Input: intent.md with the sections filled in.',
   output:
     "The intent record is accepted. The linter has checked the structure and the reviewer has checked the meaning. The tech lead's and the analyst's comments are resolved, the owner's single approval is recorded, and the handoff to the analyst includes the document revision.",
-  check: [
-    {
-      id: 'linter-structure',
-      text: 'The linter has checked the structure: all sections, measurement fields, and change-N identifiers are in place.',
-    },
-    {
-      id: 'meaning-checked',
-      text: 'The meaning has been checked: the problem contains no solution, the boundaries and effect can be verified, and the effect has a number or a way to measure it.',
-    },
-    { id: 'comments-resolved', text: "The tech lead's and the analyst's comments are resolved." },
-    {
-      id: 'single-approval',
-      text: 'There is one approval, from the product owner, and the status is “accepted”.',
-    },
-    {
-      id: 'handoff-recorded',
-      text: 'The handoff is recorded: who accepted it, where the decision is, and which revision the approval applies to.',
-    },
-  ],
+  check,
   tools: ['Browser', 'Git', 'GitLab', 'VS Code', 'Node.js 26 LTS'],
   roles: [
     'The tech lead and the analyst review with comments. The product owner approves, and there is only one approval.',
@@ -100,7 +83,7 @@ export const stage: LearnerGuide = {
         "<li>In VS Code: in Source Control, click + next to intents/clear-result/intent.md only.<br>In the terminal: add only the new document:<pre><code>git add intents/clear-result/intent.md</code></pre>The file moves to Staged Changes. A plain git diff doesn't show untracked files.</li>" +
         '<li>In VS Code: open the file in Staged Changes and check all of the text.<br>In the terminal: check the staged change:<pre><code>git diff --cached -- intents/clear-result/intent.md</code></pre>You should see a new file with the intent text. The original CSV document is unchanged.</li>' +
         '<li>In VS Code: enter the message “Add boundaries and plan” and click Commit.<br>In the terminal: commit the version:<pre><code>git commit -m "Add boundaries and plan"</code></pre>You should see a commit with one new file.</li>' +
-        '<li>In VS Code: click Publish Branch.<br>In the terminal: push the branch:<pre><code>git push -u origin intent/clear-result</code></pre>The branch is published and upstream is set. The branch appears in GitLab under Repository → Branches.</li>' +
+        '<li>In VS Code: click Publish Branch.<br>In the terminal: push the branch:<pre><code>git push -u origin intent/clear-result</code></pre>The branch is published and linked to its copy on GitLab (upstream). The branch appears in GitLab under Repository → Branches.</li>' +
         '<li>In GitLab: the analyst creates an MR from intent/clear-result into main, assigns Reviewer — the tech lead, and invites the product owner and the analyst. If you work through a fork, check both projects; in GitHub this kind of request is called a Pull Request. No Git command is needed.</li>' +
         '</ol>',
       figure: {
@@ -118,8 +101,8 @@ export const stage: LearnerGuide = {
                 lines: ['branch intent/clear-result', 'the analyst opened the MR'],
               },
               { title: 'Approved', lines: ['comments closed', 'owner’s approval'] },
-              { title: 'Merged', lines: ['a separate action', 'under the project rules'] },
-              { title: 'main updated', lines: ['Pull after Merge', 'in the working copy'] },
+              { title: 'Merged', lines: [['a separate action', 'under the project rules']] },
+              { title: 'main updated', lines: [['Pull after Merge', 'in the working copy']] },
             ],
           ],
         }),

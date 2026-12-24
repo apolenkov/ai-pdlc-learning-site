@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 
 import { buildCaptionEdition } from './caption-delivery.ts';
-import { publishedVideos } from '../player/landing-video.ts';
+import { storedVideos } from '../player/landing-video.ts';
 import { readVideoManifest } from '../release/video-manifest.ts';
 
 /**
@@ -140,7 +140,7 @@ function rejectedOverlaps(cues: Cue[]): { previous: Cue; next: Cue }[] {
 await test('published captions overlap only when a screen cue is above a speech cue', async () => {
   const root = resolve(import.meta.dirname, '../../..');
   let screenCues = 0;
-  for (const { manifest } of publishedVideos()) {
+  for (const { manifest } of storedVideos()) {
     const film = await readVideoManifest(root, { manifest });
     for (const mp4 of [film, film.localized?.en?.video]) {
       if (!mp4) continue;

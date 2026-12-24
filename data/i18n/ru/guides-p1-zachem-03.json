@@ -45,6 +45,7 @@
   "Working rules": "Правила работы",
   "A human reviews, edits and saves": "Человек проверяет, правит и сохраняет",
   "Select a role on the diagram with the mouse or the Tab and Enter keys.": "Выберите роль на схеме мышью или клавишами Tab и Enter.",
+  "Tap a role to see what it does.": "Нажмите роль, чтобы увидеть, что она делает.",
   "The initiator describes the need and confirms its meaning. The decision owner accepts the Intent and checks the requirements against it; in our example, this is the product owner. The initiator and the decision owner can be different people. The analyst helps clarify the request.": "Инициатор описывает потребность и подтверждает её смысл. Владелец решения принимает замысел и сверяет с ним требования; в нашем примере это владелец продукта. Инициатор и владелец решения могут быть разными людьми. Аналитик помогает уточнить запрос.",
   "The analyst turns intent into requirements: what exactly must work and how to verify it. The result is a Spec.": "Аналитик превращает смысл в требования: что именно должно работать и как это проверить. Результат — спецификация.",
   "The architect is not always involved, only when the change touches data, integrations, security or performance. The architect writes design.md and leaves a comment.": "Архитектор подключается не всегда, а когда задеты данные, интеграции, безопасность или производительность. Пишет design.md и оставляет комментарий.",
@@ -72,7 +73,7 @@
   "Initiator and owner: in this preparation —": "Инициатор и владелец: в этой подготовке —",
   "Step 4": "шаг 4",
   "(the change Intent); optionally —": "(замысел изменения); по желанию —",
-  "Analyst: the full route, from preparation through course steps 1–7.": "Аналитик: весь маршрут — подготовка, шаги 1–7 курса.",
+  "Analyst: the full route, from preparation through course steps 1–6 and the Implementation stage.": "Аналитик: весь маршрут — подготовка, шаги 1–6 курса и этап «Реализация».",
   "Tech lead: preparation “Why change the process”,": "Техлид: подготовка «Зачем меняем процесс»,",
   "Step 3 · Change with OpenSpec": "шаг 3 «Изменение в OpenSpec»",
   "(as a reviewer); the “Markdown, Git, GitLab” prep module as needed.": "(как проверяющий); подготовка «Markdown, Git, GitLab» — по необходимости.",
@@ -90,5 +91,9 @@
   "Sources are named and linked; the discussion, the prepared document and the accepted version are kept distinct.": "Источники названы и связаны; обсуждение, подготовленный документ и принятая версия различаются.",
   "source": "источник",
   "meaning": "смысл",
-  "behavior": "поведение"
+  "behavior": "поведение",
+  "Configured CI checks structure, links, and tests, with results shown in the MR. Course exercises run checks locally. CI runs in the product repository (see": "Настроенный CI проверяет структуру, ссылки и тесты, результат виден в MR. В упражнениях курса проверки локальные, CI работает в репозитории продукта (см.",
+  "Approval and accountability": "Согласование и ответственность",
+  "Confluence has page history, version comparison, and comments on selected text. The link to code is a link to a page version.": "Есть история страниц, сравнение версий и комментарии к выделенному тексту; связь с кодом — ссылка на версию страницы.",
+  "Requirements → code → test": "Связь «требование → код → тест»"
 }

@@ -1,5 +1,5 @@
-import { courseStepLabel } from './references.ts';
 import type { GuideContent } from '../../../../../scripts/learner-guide-types.ts';
+import { courseStepLabel } from './references.ts';
 
 export const prerequisites: GuideContent['prerequisites'] = {
   '0': [
@@ -8,13 +8,15 @@ export const prerequisites: GuideContent['prerequisites'] = {
   ],
   '1': [
     'Git and a Markdown editor are available.',
+    'On Windows or a virtual desktop (VDI), <a href="../corporate-resources.html#installation-request">submit an installation request</a> and get approval from information security and IT before you install anything.',
+    'You can create a fork, your own copy of the repository on the server. If forks are not allowed, tell the organizer.',
     "You have access to the training repository and to your team's project in Jira.",
     'The training repository is private: if the link does not open, request access from the organizer.',
   ],
   '2': [
     'Git and a Markdown editor are available. For the main route, the same step 1 “Requirements in Git” working copy is open.',
     'The repository URL and your personal course step 1 branch are kept. The step 2 “Review and agree” branch is created from that branch in the same working copy, without re-cloning or importing.',
-    'Ready to review the latest version: the product owner (approval), the analyst and tech lead (comments); the architect joins when a trigger applies or in a dispute. The reviewing analyst is not the request author: authors do not approve their own requests. The approval rule is described in the preparation module “Why change the process”.',
+    'Ready to review the latest version: the product owner (approval), the analyst and tech lead (comments); the architect joins when a trigger applies or in a dispute. The reviewing analyst is not the request author: authors do not approve their own requests. The acceptance rule is in <a href="#acceptance-rule">section 7</a>.',
   ],
   '3': [
     'For the main route, the same working copy from course steps 1–2 is open, and its list of changes is empty. A link to the accepted merge request and your personal course step 2 branch are enough. If needed, the organizer provides the exact version.',
@@ -22,12 +24,12 @@ export const prerequisites: GuideContent['prerequisites'] = {
     'The product owner, analyst and tech lead are ready to review the latest version. The architect joins when triggers apply or in a dispute. Implementation is not part of the course step 3 deliverable.',
   ],
   architecture: [
-    'The limit-credit-amount change is open in your requirements folder after step 5 “Product context” or branches 6a/6b of the analysis course.',
+    'The limit-credit-amount change is open in your requirements folder after step 5 “Product context” of the analysis course.',
     'VS Code, Git, and OpenSpec CLI are available; the ready template from the lesson can be filled in an editor without a model.',
   ],
   delivery: [
-    "The accepted limit-credit-amount or the organizer's verified kit; the final PLANNING_SHA from step 5 “Product context” and a separate SERVICE_SHA are known.",
-    'Two folders side by side: the personal requirements fork and the prepared code copy; the Store and both bootstrap runs are confirmed.',
+    "The accepted limit-credit-amount or the organizer's verified kit; the IDs of the final requirements version (PLANNING_SHA, step 5 “Product context”) and, separately, of the service code version (SERVICE_SHA) are known.",
+    'Two folders side by side: the personal requirements fork and the prepared code copy; the Store (requirements folder) and both environment setup runs (bootstrap) are confirmed.',
     'The developer and the analyst are ready to verify the result; the implementation scope is explicitly approved.',
   ],
   testing: [
@@ -36,12 +38,12 @@ export const prerequisites: GuideContent['prerequisites'] = {
     'The analyst and quality engineer (QA) are ready to confirm the expected results and the outcome at the revision.',
   ],
   release: [
-    'Lesson 05 is complete: verification.md is filled in, check outcomes are tied to the code revision or honestly marked as not checked.',
+    'The “Testing and evidence” lesson is complete: verification.md is filled in, and every check names the code commit or is marked “not checked”.',
     'VS Code, Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), and OpenSpec CLI are available; the verified commit is open in the code folder.',
     'The product owner is ready to decide on release and return; the analyst and developer have prepared the facts.',
   ],
   observation: [
-    'Lesson 06 is complete: release.md is filled in: Decision basis, Version, Commit, Environment, Before release, After release, Record draft, Decision made by, Return condition, Way back tested before release, Decision: continue the release or stop and go back; the change intent and the anonymized event log are available.',
+    'The “Release decision” lesson is complete: release.md is filled in using the template and says “continue the release” or “stop and go back”. The change intent and the anonymized event log are available.',
     'VS Code, Git, Node.js 26 LTS (OpenSpec minimum: 22.20.0), and OpenSpec CLI are available.',
     'The product owner is ready to look at the outcome and decide whether to keep the change, improve it, or roll it back.',
   ],
@@ -60,6 +62,7 @@ export const prerequisites: GuideContent['prerequisites'] = {
     'Kilo with an approved model is available in VS Code; the product owner, analyst, and tech lead are ready to review the result; the architect joins when triggers apply or in case of disagreement.',
   ],
   '0a': [
+    'On Windows or a virtual desktop (VDI), <a href="../corporate-resources.html#installation-request">submit an installation request</a> and get approval from information security and IT before you install anything.',
     'Set up Git, VS Code and a new practice folder outside your work repositories.',
     'For the shared part, get the address of a specific GitLab training repository, access to it, and a reviewer.',
   ],
@@ -67,7 +70,7 @@ export const prerequisites: GuideContent['prerequisites'] = {
     `You've completed the prep “Markdown, Git, GitLab”, or you already know Git and Markdown.`,
     `There’s no practice here: you’ll write up a change in step 3 “Change with OpenSpec”, after step ${courseStepLabel('1')} and step ${courseStepLabel('2')}.`,
   ],
-  i1: ['You have read the preparation module “Why We Are Changing the Process”.'],
+  i1: ['You have read the preparation guide “Why change the process”.'],
   i2: [
     'The beginning of intent.md from step 1 is filled in: problem, outcome, success indicators.',
   ],

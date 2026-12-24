@@ -10,7 +10,7 @@
   "Open Kilo in your copy of the base. Give the model the texts of the two documents and the observations; send the prompt from the block below.": "Откройте Kilo в вашей копии базы. Передайте модели два текста документов и наблюдения; отправьте запрос из блока ниже.",
   "Check that the only files created are": "Проверьте, что созданы только файлы",
   "and": "и",
-  ". The requirements delta must include the sections": ". В разнице требований нужны разделы",
+  ". The requirements delta (the spec.md files) must include the sections": ". В разнице требований (файлах spec.md) нужны разделы",
   "and scenarios": "и сценарии",
   "with": "с",
   "Make sure the discrepancies and source references are recorded in": "Убедитесь, что расхождения и ссылки на источники записаны в",

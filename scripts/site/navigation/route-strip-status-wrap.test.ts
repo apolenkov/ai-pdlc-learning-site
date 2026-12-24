@@ -11,6 +11,7 @@ import {
 } from '../../../docs/pages/sdlc-development/route-strip/progress.ts';
 import { applyTextScale, installPhoneText, setPhoneWidth } from '../layout/phone-text-probe.ts';
 import { openBuiltSitePage, waitForPaint } from '../pages/browser-test-support.ts';
+import { COURSE_STAGES } from './course-stages.ts';
 
 type Page = Awaited<ReturnType<typeof openBuiltSitePage>>['page'];
 const lesson = '/en/guides/s1-git.html';
@@ -326,6 +327,12 @@ const checkEscapeAndNoScript = async (page: Page, origin: string): Promise<void>
     true,
     'open Menu shows the links',
   );
+  await page.keyboard.press('Tab');
+  assert.equal(
+    await page.evaluate(() => document.activeElement?.classList.contains('site-global-link')),
+    true,
+    'Tab goes from Menu into the links it opened',
+  );
   await page.keyboard.press('Escape');
   assert.deepEqual(
     await page.$eval('.site-topbar', (nav) => ({
@@ -347,13 +354,15 @@ const checkEscapeAndNoScript = async (page: Page, origin: string): Promise<void>
   );
   await page.setJavaScriptEnabled(false);
   await page.goto(origin + lesson, { waitUntil: 'load' });
-  const visible = await page.$$eval('.site-global-link', (links) =>
+  const visible = await page.$$eval('.site-global-link, .site-stages a', (links) =>
     links.map((link) => ({
       shown: getComputedStyle(link).display !== 'none' && link.getBoundingClientRect().height > 0,
     })),
   );
+  // Reference, the preparation and both parts of every stage.
+  assert.equal(visible.length, 2 + COURSE_STAGES.length * 2);
   assert.ok(
-    visible.length >= 3 && visible.every((link) => link.shown),
+    visible.every((link) => link.shown),
     'links are shown without script',
   );
   await page.setJavaScriptEnabled(true);
@@ -370,13 +379,17 @@ const checkContentsAndMap = async (page: Page, origin: string): Promise<void> =>
   await page.goto(`${origin}/en/guides/p4-metarepository.html`, { waitUntil: 'load' });
   await page.waitForSelector('.course-route');
   assert.equal(await page.$('.course-route__toc'), null);
-  for (const map of ['/en/guides/index.html', '/en/guides/intent.html']) {
+  for (const map of [
+    '/en/guides/preparation.html',
+    '/en/guides/index.html',
+    '/en/guides/intent.html',
+  ]) {
     await page.goto(origin + map, { waitUntil: 'load' });
     assert.equal(await page.$('.course-route'), null, `${map}: no strip`);
   }
   const checks = LESSON_CHECKS['0'] ?? [];
   const progress = JSON.stringify({ version: 1, marks: { '0': checks } });
-  await page.goto(origin + '/en/guides/index.html', { waitUntil: 'load' });
+  await page.goto(origin + '/en/guides/preparation.html', { waitUntil: 'load' });
   await page.evaluate(
     ([key, value]) => {
       if (key !== undefined && value !== undefined) localStorage.setItem(key, value);

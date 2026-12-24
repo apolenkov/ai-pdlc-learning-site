@@ -8,13 +8,13 @@ import {
   pinCaptionEdition,
   type CaptionPins,
 } from './caption-delivery.ts';
-import { publishedVideos } from '../player/landing-video.ts';
+import { storedVideos } from '../player/landing-video.ts';
 import { readVideoManifest } from '../release/video-manifest.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
 const only = new Set(process.argv.slice(2));
 const pins: CaptionPins = {};
-for (const { manifest } of publishedVideos()) {
+for (const { manifest } of storedVideos()) {
   if (only.size && !only.has(basename(dirname(manifest)))) continue;
   const media = await readVideoManifest(root, { manifest });
   for (const video of [media, media.localized?.en?.video]) {

@@ -1,17 +1,17 @@
-import type { LearnerStep, GuideId } from '../../../../../scripts/learner-guide-types.ts';
-import { escapeHtml, stepAnchor } from './common.ts';
-import { renderEvidence } from './screenshots.ts';
-import { renderMockup } from './mockups.ts';
-import {
-  renderExamples,
-  renderAdvanced,
-  renderModel,
-  renderTrouble,
-  renderPlatformActions,
-} from './examples.ts';
-import { renderLevels } from './levels.ts';
+import type { GuideId, LearnerStep } from '../../../../../scripts/learner-guide-types.ts';
 import { minutes, routeState } from '../../route-strip/model.ts';
 import { STEPS, STEPS_INTENT } from '../../route-strip/steps.ts';
+import { escapeHtml, stepAnchor } from './common.ts';
+import {
+  renderAdvanced,
+  renderExamples,
+  renderModel,
+  renderPlatformActions,
+  renderTrouble,
+} from './examples.ts';
+import { renderLevels } from './levels.ts';
+import { renderMockup } from './mockups.ts';
+import { renderEvidence } from './screenshots.ts';
 
 const renderWhy = (why: string | undefined): string => {
   if (!why) return '';
@@ -62,14 +62,17 @@ const renderVariantB = ({ entryMode, variantB }: LearnerStep): string => {
   return `<div class="mode-b" data-mode-b>${label}${variantB}</div>`;
 };
 
+/** A figure without a viewport of its own gets one, so a wide drawing scrolls inside the page. */
+const renderFigure = ({ figure }: LearnerStep): string =>
+  figure?.html.replace(
+    /^(<figure\b[^>]*>)\s*(<svg\b[\s\S]*?<\/svg>)/u,
+    '$1<div class="course-figure__viewport" role="group" tabindex="0" aria-label="Diagram scrolls horizontally in a narrow window">$2</div>',
+  ) ?? '';
+
 export const steps = (items: LearnerStep[], id: GuideId, archiveNote: string) =>
   `<ol class="step-list step-list--beginner">${items
     .map((item, index) => {
-      const figure =
-        item.figure?.html.replace(
-          /^(<figure\b[^>]*>)\s*(<svg\b[\s\S]*?<\/svg>)/u,
-          '$1<div class="course-figure__viewport" role="group" tabindex="0" aria-label="Diagram scrolls horizontally in a narrow window">$2</div>',
-        ) ?? '';
+      const figure = renderFigure(item);
       const separateVariants = item.entryMode && !item.entryMode.shared;
       const actions = renderActions(item, Boolean(separateVariants));
       const links = item.links.length
@@ -83,7 +86,9 @@ export const steps = (items: LearnerStep[], id: GuideId, archiveNote: string) =>
             .join('')}</div>`
         : '';
       const gitNote = item.gitNote ? `<p class="step-git-note">${item.gitNote}</p>` : '';
-      const instructions = `<div class="step-instructions${separateVariants ? ' step-instructions--mode-a' : ''}">${separateVariants ? '<p class="step-variant-tag">Option A</p>' : ''}${actions}${separateVariants ? '' : gitNote}${links}${renderExamples(item)}${id === 'delivery' && index === 6 ? archiveNote.replace(/<(\/?)h3>/gu, '<$1h4>') : ''}</div>`;
+      const lead = item.exampleBeforeTask ? renderExamples([item.example]) : '';
+      const rest = renderExamples([lead ? undefined : item.example, ...(item.examples ?? [])]);
+      const instructions = `<div class="step-instructions${separateVariants ? ' step-instructions--mode-a' : ''}">${separateVariants ? '<p class="step-variant-tag">Option A</p>' : ''}${lead}${actions}${separateVariants ? '' : gitNote}${links}${rest}${id === 'delivery' && index === 6 ? archiveNote.replace(/<(\/?)h3>/gu, '<$1h4>') : ''}</div>`;
       const levels = renderLevels(item, index, id);
       const evidence = renderEvidence(item, index + 1);
       const { trouble, secondary } = renderTrouble(item);
@@ -100,7 +105,7 @@ export const steps = (items: LearnerStep[], id: GuideId, archiveNote: string) =>
         : '';
       const last = index === items.length - 1;
       const stepNav = `<p class="step-nav"><a class="${last ? 'step-follow-up' : 'step-next'}" href="${escapeHtml(item.nextUse.href)}">${last ? `Next: ${escapeHtml(item.nextUse.label ?? '')}` : 'Next step →'}</a></p>`;
-      return `<li id="${stepAnchor(item, index)}"><span class="step-number" aria-hidden="true">${index + 1}</span><div class="step-copy"><h3>${item.title}</h3>${item.legacyAnchor ? `<span id="${escapeHtml(item.legacyAnchor)}"></span>` : ''}${renderWhy(item.why)}${levels}${figure}${instructions}${renderMockup(item.mockup)}${renderVariantB(item)}${separateVariants ? gitNote : ''}${evidence.lead}<p class="step-result"><strong>Result:</strong> ${item.result}</p><div class="step-tail">${trouble}${supplement}</div>${stepNav}</div></li>`;
+      return `<li id="${stepAnchor(item, index)}"><span class="step-number" aria-hidden="true">${index + 1}</span><div class="step-copy"><h3>${item.title}</h3>${item.legacyAnchor ? `<span id="${escapeHtml(item.legacyAnchor)}"></span>` : ''}${renderWhy(item.why)}${item.rule ?? ''}${levels}${figure}${instructions}${renderMockup(item.mockup)}${renderVariantB(item)}${separateVariants ? gitNote : ''}${evidence.lead}<p class="step-result"><strong>Result:</strong> ${item.result}</p><div class="step-tail">${trouble}${supplement}</div>${stepNav}</div></li>`;
     })
     .join('')}</ol>`;
 const CLOSE_ICON =
@@ -113,5 +118,10 @@ export const renderStepToc = (items: LearnerStep[], id: GuideId) => {
   const links = items
     .map((item, index) => `<li><a href="#${stepAnchor(item, index)}">${item.title}</a></li>`)
     .join('');
-  return `<nav class="step-toc" id="step-toc" popover aria-labelledby="step-toc-title"><h2 id="step-toc-title">Contents</h2><button class="step-toc__close" type="button" popovertarget="step-toc" popovertargetaction="hide" aria-label="Close">${CLOSE_ICON}</button><ol>${links}<li><a href="#lesson-check">Self-check</a></li></ol><p class="step-toc__time"><span class="step-toc__passed">completed ${minutes(state.passedSeconds)} · </span>remaining ${minutes(state.leftSeconds)} videos</p></nav>`;
+  // With no film on the pages there is nothing to watch, so no line counts minutes.
+  const time =
+    state.leftSeconds > 0
+      ? `<p class="step-toc__time"><span class="step-toc__passed">completed ${minutes(state.passedSeconds)} · </span>remaining ${minutes(state.leftSeconds)} videos</p>`
+      : '';
+  return `<nav class="step-toc" id="step-toc" popover aria-labelledby="step-toc-title"><h2 id="step-toc-title">Contents</h2><button class="step-toc__close" type="button" popovertarget="step-toc" popovertargetaction="hide" aria-label="Close">${CLOSE_ICON}</button><ol>${links}<li><a href="#lesson-check">Self-check</a></li></ol>${time}</nav>`;
 };

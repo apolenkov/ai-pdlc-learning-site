@@ -5,12 +5,20 @@ import type { Page } from 'puppeteer-core';
 
 import { openBuiltSitePage } from '../pages/browser-test-support.ts';
 
-type TableSelectors = Readonly<{ path: string; wrap: string; scroller: string; hint: string }>;
+/** A scrolling table is a `region` of the page, or a `group` where its section already has its name. */
+type TableSelectors = Readonly<{
+  path: string;
+  wrap: string;
+  scroller: string;
+  hint: string;
+  role: 'region' | 'group';
+}>;
 
 const LOCALES: readonly string[] = ['en', 'ru', 'he'];
 const LOOK_PAGES: readonly string[] = [
   'roles.html',
   'glossary.html',
+  'reading.html',
   'corporate-resources.html',
   'harness-levels.html',
   'intent-maturity-map.html',
@@ -25,6 +33,7 @@ const LOOK_PAGES: readonly string[] = [
 const PHONE_HEADING_PAGES: readonly string[] = [
   'roles.html',
   'glossary.html',
+  'reading.html',
   'corporate-resources.html',
   'harness-levels.html',
   'intent-maturity-map.html',
@@ -40,29 +49,34 @@ const TABLE_PAGES: readonly TableSelectors[] = [
     wrap: '.reference-table-wrap',
     scroller: '.reference-table-scroll',
     hint: '.reference-table-hint',
+    role: 'group',
   },
   {
     path: 'en/corporate-resources.html',
     wrap: '.reference-table-wrap',
     scroller: '.reference-table-scroll',
     hint: '.reference-table-hint',
+    role: 'region',
   },
   {
     path: 'en/guides/p4-metarepository.html',
     wrap: '.meta-table-wrap',
     scroller: '.meta-table-scroll',
     hint: '.meta-table-hint',
+    role: 'region',
   },
   {
     path: 'en/guides/examples/credit-calculator-intents/request-and-answers.html',
     wrap: '.meta-table-wrap',
     scroller: '.meta-table-scroll',
     hint: '.meta-table-hint',
+    role: 'region',
   },
 ];
 const FOOTER_PAGES: readonly string[] = [
   'roles.html',
   'glossary.html',
+  'reading.html',
   'corporate-resources.html',
   'harness-levels.html',
   'guides/examples/intent-plan/strong-intent.html',
@@ -280,7 +294,7 @@ await test('a section heading in the margin does not cross into the text', async
   const { origin, page } = await openBuiltSitePage(t, 'reference-look-');
   const open = pageOpener(page, origin);
   for (const locale of LOCALES)
-    for (const path of ['roles.html', 'glossary.html', 'corporate-resources.html'])
+    for (const path of ['roles.html', 'glossary.html', 'reading.html', 'corporate-resources.html'])
       for (const width of [1024, 1280]) {
         await open(`${locale}/${path}`, width);
         const wide = await page.$$eval(
@@ -333,7 +347,7 @@ await test('tables scroll inside their frame and show the hint by container widt
       const table = await readTable(page, selectors);
       const narrow = table.wrapWidth < 760;
       assert.ok(table.overflow <= 1, `${selectors.path} at ${width}: horizontal page scroll`);
-      assert.equal(table.role, 'region', `${selectors.path}: scroll region role`);
+      assert.equal(table.role, selectors.role, `${selectors.path}: scroll region role`);
       assert.equal(table.tabindex, '0', `${selectors.path}: scroll region tab stop`);
       assert.equal(
         table.hint !== 'none',
@@ -361,20 +375,13 @@ await test('the next step is one secondary button or link and help pages have no
       assert.equal(footer.primary, 0, `${locale}/${path}: no filled button on help`);
     }
   await open('en/implementation-maturity-map.html', 1024);
-  const maturity = await page.evaluate(() => {
-    const nav = document.querySelector('.stage-maturity__next');
-    const primary = [...document.querySelectorAll('.btn--primary')].filter(
-      (button) => button.checkVisibility() && !button.closest('nav[data-global-nav]'),
-    ).length;
-    return {
-      secondary: nav ? nav.querySelectorAll('.btn--secondary').length : 0,
-      linkKind: nav ? nav.querySelectorAll('.btn--link').length : 0,
-      primary,
-    };
-  });
-  assert.equal(maturity.secondary, 1);
-  assert.equal(maturity.linkKind, 1);
-  assert.equal(maturity.primary, 0);
+  const maturity = await page.evaluate(() => ({
+    parts: document.querySelectorAll('.part-switch a').length,
+    buttons: [...document.querySelectorAll('.stage-maturity .btn')].filter((button) =>
+      button.checkVisibility(),
+    ).length,
+  }));
+  assert.deepEqual(maturity, { parts: 2, buttons: 0 }, 'the switch is the only next step');
 });
 
 await test('example and metarepository pages keep a readable column, full-width title and quiet code blocks', async (t) => {

@@ -57,7 +57,7 @@ export const createVideoSection = (
         </video>
         </div>
       </div>
-      <nav class="lesson-video__chapters" aria-label="${copy.chaptersLabel}"><ol>${chapters
+      <nav class="lesson-video__chapters" aria-label="${slot ? `${copy.chaptersLabel}: ${aria}` : copy.chaptersLabel}"><ol>${chapters
         .map(
           (chapter, index) =>
             `<li><button type="button" data-chapter="${index}"><span class="lesson-video__time">${clock(lead(chapter))}</span><span>${chapterLabel(chapter)}</span></button></li>`,

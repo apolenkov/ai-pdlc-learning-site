@@ -25,9 +25,12 @@ class Node {
   querySelectorAll(selector: string) {
     return this.selectors.get(selector) ?? [];
   }
-  closest() {
-    return this.owner;
+  closest(selector: string): Node | null {
+    return selector.startsWith('[data-figure-') ? this.owner : null;
   }
+  scrollIntoView = (): void => undefined;
+  // The stub page does not move, so a button that keeps its place has nothing to scroll.
+  getBoundingClientRect = () => ({ top: 0 });
   hasAttribute(name: string) {
     return this.attributes.has(name);
   }
@@ -244,6 +247,48 @@ await test('figure controls switch owned panels, support role-button keys and st
   // Exercise the authored course markup as well: mismatched role keys or an
   // incomplete stepper silently leave a figure unenhanced in the real page.
   await assertAuthoredFigureControls();
+});
+
+await test('a card and its phone view open the same panel and are pressed together', async () => {
+  const figure = new Node();
+  figure.attributes.set('data-figure-pick', '');
+  const picks = ['analyst', 'model', 'analyst', 'model'].map((key, index) => {
+    const pick = index < 2 ? new Node() : new Button();
+    if (pick instanceof Button) pick.closest = () => figure;
+    pick.owner = figure;
+    pick.dataset.pick = key;
+    return pick;
+  });
+  const phoneModel = picks.at(-1);
+  assert.ok(phoneModel);
+  const scrolled: string[] = [];
+  const panes = ['analyst', 'model'].map((key) => {
+    const pane = new Node();
+    pane.owner = figure;
+    pane.dataset.pane = key;
+    pane.scrollIntoView = () => {
+      scrolled.push(key);
+    };
+    return pane;
+  });
+  figure.selectors.set('[data-pick]', picks);
+  figure.selectors.set('[data-pane]', panes);
+  await runGuideScript('0', {
+    containers: [figure],
+    classes: { HTMLButtonElement: Button, matchMedia: () => ({ matches: false }) },
+  });
+  picks[1]?.fire('click');
+  assert.deepEqual(scrolled, [], 'the page stays when it opens and on a pick in the picture');
+  phoneModel.fire('click');
+  assert.deepEqual(scrolled, ['model'], 'a pick in the phone view goes to its panel');
+  assert.deepEqual(
+    picks.map((pick) => pick.getAttribute('aria-pressed')),
+    ['false', 'true', 'false', 'true'],
+  );
+  assert.deepEqual(
+    panes.map((pane) => pane.hidden),
+    [true, false],
+  );
 });
 
 await test('standalone guide diagrams render inside keyboard-scrollable viewports', async () => {

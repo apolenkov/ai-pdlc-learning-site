@@ -284,15 +284,11 @@ await test('step 3 separates the working layout from the combined step 5 kit; 4-
     ]) {
       assert.ok(html.includes(path), `${id}: the layout note names ${path}`);
     }
-    const layouts = [
-      ...html.matchAll(/<svg\b[^>]*aria-labelledby="lsn?-r3-t[^>]*>[\s\S]*?<\/svg>/gu),
-    ];
-    assert.equal(layouts.length, 2, 'both desktop and narrow diagrams retain the working model');
-    for (const [layout] of layouts)
-      assert.match(
-        layout,
-        /product-meta\/[\s\S]*product-specs\/[\s\S]*openspec\/specs\/[\s\S]*store: product-specs/u,
-      );
+    // The phone view is made of the labels of this picture.
+    assert.match(
+      /<svg\b[^>]*aria-labelledby="ls-r3-t[^>]*>[\s\S]*?<\/svg>/u.exec(html)?.[0] ?? '',
+      /product-meta\/[\s\S]*product-specs\/[\s\S]*openspec\/specs\/[\s\S]*store: product-specs/u,
+    );
     assert.doesNotMatch(html, /store: product-meta/u);
     assert.match(html, /meta-repo и Store — отдельные репозитории/u);
     assert.match(

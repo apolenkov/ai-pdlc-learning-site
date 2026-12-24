@@ -18,6 +18,7 @@ const runtimeAssets = [
   'route-strip.css',
   'course-motion.js',
   'map-progress.js',
+  'glossary-filter.js',
   'examples/credit-calculator.js',
   'favicon.ico',
   'favicon.svg',
@@ -35,6 +36,7 @@ const runtimeAssets = [
   'guides/learning-enhancements.css',
   'guides/progress-panel.css',
   'help-reference.css',
+  'glossary.css',
   'landing.css',
   'landing.js',
   'analytics-deck-base.css',
@@ -49,6 +51,7 @@ const runtimeAssets = [
   'buttons.css',
   'site-nav-frame.css',
   'site-nav-phone.css',
+  'site-nav-stages.css',
   'site-nav.css',
   'next-step.css',
   'fonts/inter-latin.woff2',
@@ -69,6 +72,9 @@ const rootSiteFiles = [
 
 /** Published files include a complete asset mirror for each locale. Retired route stubs are asserted separately. */
 export const SITE_FILE_LIST = [
+  '404.html',
+  'not-found.css',
+  'not-found.js',
   'he/hebrew-runtime.js',
   'he/hebrew.css',
   ...rootSiteFiles

@@ -3,7 +3,7 @@ import type { LearnerStep } from '../../../../../scripts/learner-guide-types.ts'
 export const steps: LearnerStep[] = [
   {
     title: 'The model writes the code',
-    why: 'The model implements the actual cumulative contract; the analyst answers questions about what the scenarios mean. Permission to code covers the two named folders and the agreed scope.',
+    why: 'The model writes code for all accepted requirements, not only the latest one. The analyst answers questions about what the scenarios mean. Changes are allowed only in the two named folders and within the agreed scope.',
     actions: [
       'Developer — continue in the same model session if it has access to both folders, or open a session in the code folder. The model needs both <code>AGENTS.md</code> and the agreed boundaries of changes. Store does not clone the code itself and does not grant access to the neighboring directory. After separate permission, send the message below with the verified paths and SHA.',
       'Developer — check implementation progress: <strong>How implementation works</strong><ol class="workspace-map__flow"><li>Read the requirements</li><li>Change the code</li><li>Verify with tests and in the browser</li><li>Mark completed tasks</li></ol>People confirm task completion statuses after verification; the model\'s suggestions are not approval or acceptance.',

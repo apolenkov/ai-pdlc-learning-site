@@ -28,14 +28,12 @@
   "The calculation stays local.": "החישוב יישאר מקומי.",
   "Implementation has not been done yet.": "היישום טרם הושלם.",
   "Implementation not done.": "המימוש לא בוצע.",
-  "Implementation, archiving, delta transfer and code were not done; the entire actual set of changes is handed over in course step 5.": "מימוש, ארכוב, העברת הדלתא וקוד לא בוצעו; בשלב 5 של הקורס מועבר כל מערך השינויים בפועל.",
   "Actual screenshot after openspec init": "תמונה אמיתית לאחר openspec init",
   "The step 2 result has already been accepted. Check that everything was carried over: the change's spec.md has 7 requirements and 23 scenarios (8 from step 2 plus new ones), and tasks.md has 12 incomplete tasks. To see where each step 2 scenario ended up, see": "התוצאה של שלב 2 כבר התקבלה. בדקו שהעברתם הכול: בקובץ spec.md של השינוי יש 7 דרישות ו־23 תרחישים (8 משלב 2 והיתר חדשים), וב־tasks.md יש 12 משימות שטרם הושלמו. למיפוי התרחישים משלב 2 ראו",
   "Repository and accepted request.": "מאגר ובקשה שהתקבלה.",
   "Resolves disputes; writes design.md": "מכריע במחלוקת; כותב design.md",
   "Reset keeps the selected mode.": "איפוס שומר על המצב שנבחר.",
   "Reset → initial values.": "איפוס ← ערכי התחלה.",
-  "At the top, the training repository for steps 1–3: specification.md, intents/ and openspec/ in a single repository. The second part of the diagram shows the team's working model: product-meta holds context and links, a separate product-specs holds openspec/specs/ and openspec/changes/, and the service code lives in its own repository with the pointer store: product-specs. The step 5 training exception is described in the caption.": "בחלק העליון מאגר התרגול של שלבים 1–3: specification.md, intents/ ו-openspec/ במאגר אחד. החלק השני של התרשים מראה את מודל העבודה של הצוות: product-meta מחזיק הקשר וקישורים, product-specs נפרד מחזיק את openspec/specs/ ו-openspec/changes/, וקוד השירות יושב במאגר שלו עם המצביע store: product-specs. חריג התרגול של שלב 5 מתואר בכיתוב.",
   "Compare the full identifier with the last reviewed MR commit. If they differ, do not present the local version as the accepted one.": "השוו את המזהה המלא עם הקומיט האחרון שנבדק ב-MR. אם הם שונים, אל תציגו את הגרסה המקומית כגרסה שהתקבלה.",
   "Verifies all scenarios.": "בודק את כל התרחישים.",
   "Checks against the intent.": "בודק מול הכוונה.",
@@ -58,6 +56,6 @@
   "Copy: Substantive contents of the full example": "העתקה: תוכן ממשי של הדוגמה המלאה",
   "Copy: spec.md excerpt · term in months and years": "העתקה: קטע מתוך spec.md · תקופה בחודשים ובשנים",
   "Speed of work": "מהירות פעולה",
-  "On the left, the training repository for steps 1–3: specification.md, intents/ and openspec/ in a single repository. On the right, the team's working model: product-meta holds context and links, a separate product-specs holds openspec/specs/ and openspec/changes/, and each service's code lives in its own repository with the pointer store: product-specs. The step 5 training exception is described in the caption.": "בצד שמאל נמצא מאגר הלימוד של שלבים 1–3: specification.md, intents/ ו-openspec/ באותו מאגר. בצד ימין מודל העבודה של הצוות: product-meta שומר הקשר וקישורים; product-specs נפרד מכיל openspec/specs/ ו-openspec/changes/. קוד השירותים נמצא במאגרים משלהם ומצביע אל store: product-specs. החריג הלימודי בשלב 5 מוסבר בכיתוב.",
+  "On the left, the training repository for steps 1–3: specification.md, intents/ and openspec/ in a single repository. On the right, the team's working model: product-meta holds context and links, a separate product-specs holds openspec/specs/ and openspec/changes/, and each service's code lives in its own repository with the pointer store: product-specs. The step 5 training exception is described in the caption.": "בצד ימין נמצא מאגר הלימוד של שלבים 1–3: specification.md, intents/ ו-openspec/ באותו מאגר. בצד שמאל מודל העבודה של הצוות: product-meta שומר הקשר וקישורים; product-specs נפרד מכיל openspec/specs/ ו-openspec/changes/. קוד השירותים נמצא במאגרים משלהם ומצביע אל store: product-specs. החריג הלימודי בשלב 5 מוסבר בכיתוב.",
   "Next request — new folder.": "בקשה חדשה – תיקייה חדשה"
 }

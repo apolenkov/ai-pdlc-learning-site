@@ -303,8 +303,8 @@ await test('the team page is a five-step step 5 sub-page that does not promise p
   );
   assert.match(
     r4Rail,
-    /course-route__edge--next" href="a1-architecture\.html"/u,
-    'step 5 leads on to the architecture lesson without a branch',
+    /course-route__edge--next" href="s4a-new\.html"/u,
+    'step 5 leads on to the first branch of step 6',
   );
   const text = html.replace(/<[^>]+>/gu, ' ').replace(/\s+/gu, ' ');
   assert.match(text, /Maintainer и выше/u);

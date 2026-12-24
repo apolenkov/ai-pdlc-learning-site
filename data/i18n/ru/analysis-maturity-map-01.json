@@ -1,0 +1,12 @@
+{
+  "Start with the nearest level that is not met in full.": "Начните с ближайшего уровня, где выполнено не всё.",
+  "Requirements handoff": "Передача требований",
+  "Cross review": "Перекрёстная проверка",
+  "Single source and SDD": "Единый источник и SDD",
+  "A consistent template and a clear outcome for development.": "Единый шаблон и понятный результат для разработки.",
+  "A model finds gaps and drafts questions.": "Модель ищет пробелы и готовит вопросы.",
+  "Another specialist reviews the requirements, and decisions are recorded.": "Требования проверяет другой специалист, решения зафиксированы.",
+  "A model checks the requirements before people do.": "Модель проверяет требования до людей.",
+  "Specifications in Git with an owner and versions.": "Спецификации в Git с владельцем и версиями.",
+  "A model proposes changes, and a person approves them.": "Модель предлагает изменения, человек подтверждает."
+}

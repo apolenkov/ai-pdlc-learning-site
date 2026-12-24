@@ -33,7 +33,7 @@ Store — механизм OpenSpec для требований, общих дл
 <figure class="meta-diagram" aria-label="Метарепозиторий продукта a, два репозитория кода и общий Store требований">
   <div class="meta-root">
     <h3 class="meta-token">meta-repo</h3>
-    <p>Контекст продукта <code class="meta-token">a</code>, правила и ссылки: README.md, AGENTS.md, CONTEXT.md, product.yaml, services.lock.yaml.</p>
+    <p>Контекст продукта <code class="meta-token">a</code>, правила и ссылки: README.md, AGENTS.md, CONTEXT.md, product.yaml, services.lock.yaml (закреплённые версии сервисов).</p>
   </div>
   <div class="meta-branches">
     <article class="meta-branch">
@@ -160,7 +160,7 @@ openspec store doctor product-specs
 
 **Два предупреждения.** Сначала строка `store:`, потом `openspec init`: иначе init создаст свои `specs/` и `changes/`, и OpenSpec напишет `…declares store 'product-specs', but this directory is a real OpenSpec root; the declaration is ignored.`
 
-Одно имя Store — одна папка на машине: второй клон или worktree Store под тем же id не регистрируется (`already registered … One checkout per store id`). Поэтому ветки Store — требований и архива — переключаются в этом единственном клоне по очереди, а репозитории кода на вашей машине читают ту ветку, которая открыта сейчас.
+Одно имя Store — одна папка на машине: второй клон Store или его worktree (дополнительная рабочая папка) под тем же id не регистрируется (`already registered … One checkout per store id`). Поэтому ветки Store — требований и архива — переключаются в этом единственном клоне по очереди, а репозитории кода на вашей машине читают ту ветку, которая открыта сейчас.
 
 Store в OpenSpec — бета: команды и форматы могут меняться между версиями. Сам OpenSpec не скачивает и не отправляет store: перед работой — `git pull`, после — commit и `git push`.
 

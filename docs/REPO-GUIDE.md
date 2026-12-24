@@ -7,7 +7,7 @@
   В браузере работает только `guides/guide-data.ts`: копирование, схемы, раскрытие блоков. Словарь перевода урока
   содержит лишь строки, которые ещё выводят скрипты (`scripts/i18n/page-dictionary.ts`).
 - `dist/` — только результат сборки, не правится вручную и не коммитится. `guides/metarepository.html` не существует в исходниках:
-  страница строится из двух файлов: `guides/metarepository.md` и `guides/metarepository/01-steps.md`.
+  страница собирается из `guides/metarepository.md` и всех частей каталога `guides/metarepository/`.
 - Карта курса на `guides/intent.html` тоже не в странице: между пустыми маркерами `<!-- course-map:start/end -->`
   сборка вставляет генерируемую часть `guides/intent/course-map.html` (пишет `scripts/site/navigation/course-map.ts --write`),
   чтобы страница оставалась ниже лимита agent-size-guard. Правьте страницу, часть не трогайте.
@@ -17,10 +17,13 @@
   файлом `<страница>/имя` без одного завершающего перевода строки. Правьте каркас или часть; выросшую часть
   делите на две. Каждый HTML-исходник и каждая часть — не больше 20 000 байт (тест `scripts/site/build/page-parts.test.ts`).
   Тесты читают страницу целиком через `readPageSource` из `scripts/site/build/page-parts.ts`, не каркас.
-- Роли и термины правьте в `scripts/help-reference/`. Затем запустите `npm run help:build`, чтобы обновить `roles.html`, `glossary.html` и их части.
+- Роли и термины правьте в `scripts/help-reference/`. Затем запустите `npm run help:build`, чтобы обновить `roles.html`, `glossary.html`, `reading.html` и их части. Статьи страницы «Что почитать» — в `scripts/help-reference/reading-articles.ts`, подбор по шагам — в `reading-lists.ts`.
 - Тексты шагов учебников лежат в `guides/content/*.ts`: один модуль на шаг, модуль этапа собирает шаги.
   Модуль не больше 20 000 байт (лимит agent-size-guard, тест `scripts/guides/guide-content-size.test.ts`):
   выросший шаг выносите в новый модуль, крупный рисунок или длинное поле шага — в свой файл.
+- Узкий вид схемы сборка делает сама из подписей SVG с `data-narrow` (`scripts/guides/figure-flow.ts`), второй раз слова
+  не пишутся. Правила разметки — в `DESIGN-MEDIA.md`. Схемы, которые на телефоне ещё листаются вбок, перечислены в
+  `scripts/guides/pending-figures/`; тест `scripts/guides/figure-flow.test.ts` не даёт добавить новую.
 - Стили guides правятся в частях `guides/learning-enhancements/*.css`: `learning-enhancements.css` собирается
   из них и в дереве исходников его нет; новый файл-часть добавляйте в `scripts/site/build/learning-enhancements-css.ts`
   и в `guideOrder` теста `scripts/site/layout/stylesheet-part-order.test.ts`.

@@ -155,8 +155,9 @@ await test('the lesson look keeps one primary action and a sticky contents colum
   assert.equal(desktop.hasPopover, true);
   assert.equal(desktop.display, 'block');
   assert.equal(Math.round(desktop.width), 232);
-  assert.equal(desktop.lastIsTime, true);
-  assert.match(desktop.timeText, /мин/u);
+  // The films are off the pages, so the contents end without a line of video minutes.
+  assert.equal(desktop.lastIsTime, false);
+  assert.equal(desktop.timeText, '');
   assert.ok(desktop.links.includes('#lesson-check'));
   const lastSection = await scrollThroughContents(page, desktop);
   assert.equal(lastSection.currentHref, '#lesson-check');

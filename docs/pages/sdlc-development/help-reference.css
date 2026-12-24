@@ -534,6 +534,25 @@
     line-height: 1.4286;
   }
 
+  .reference-team-grid .reading-picks {
+    gap: var(--course-space-4);
+    margin-block-start: var(--course-space-3);
+  }
+
+  .reading-steps {
+    gap: var(--course-space-6);
+  }
+
+  .reading-step > summary {
+    min-height: 44px;
+    padding-block: var(--course-space-3);
+    border-block-end: 1px solid var(--reference-line);
+    font-size: var(--course-text-small);
+    font-weight: 600;
+    line-height: 1.4286;
+    cursor: pointer;
+  }
+
   .reference-group-index {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

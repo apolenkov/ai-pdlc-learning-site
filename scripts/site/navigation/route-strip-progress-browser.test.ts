@@ -31,7 +31,7 @@ await test('the strip of an open lesson follows the progress saved in another ta
   const { origin, page } = await openBuiltSitePage(t, 'strip-progress-');
   await page.goto(`${origin}/ru/guides/s1-git.html`, { waitUntil: 'load' });
   assert.deepEqual(await stripState(page), {
-    completed: '0 из 4 пройдено',
+    completed: '0 из 6 пройдено',
     passed: [],
     hasContents: true,
   });
@@ -42,7 +42,7 @@ await test('the strip of an open lesson follows the progress saved in another ta
 
   await page.waitForSelector('.course-route__step.is-passed[data-route-id="2"]');
   assert.deepEqual(await stripState(page), {
-    completed: '0 из 4 пройдено',
+    completed: '1 из 6 пройдено',
     passed: ['2'],
     hasContents: true,
   });

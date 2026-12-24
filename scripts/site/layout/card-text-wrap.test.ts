@@ -6,11 +6,10 @@ import { test } from 'node:test';
 const read = (name: string): Promise<string> =>
   readFile(new URL(`../../../docs/pages/sdlc-development/${name}`, import.meta.url), 'utf8');
 const deck = readAnalyticsDeck();
-const [guide, metarepository, mapRhythm, routeHub] = await Promise.all([
+const [guide, metarepository, mapRhythm] = await Promise.all([
   read('guides/guide.css'),
   read('guides/metarepository.css'),
   read('guides/learning-enhancements/08-course-map-and-rhythm.css'),
-  read('guides/learning-enhancements/09-route-hub-layout.css'),
 ]);
 const rule = (source: string, selector: string): string =>
   source.match(
@@ -77,21 +76,13 @@ await test('the stylesheet for the retired scales page is absent from the source
   );
 });
 
-await test('course and guide headings keep a word whole, cards and cells may wrap it', () => {
+await test('course and guide headings keep a word whole', () => {
   const heroHeading = rule(
     guide,
     "body:not(.route-page, .calculator-page, [data-stage='metarepo']) .hero h1",
   );
   assert.match(heroHeading, /overflow-wrap: normal/u, 'the guide heading keeps words whole');
   assert.match(heroHeading, /hyphens: manual/u, 'the guide heading keeps words whole');
-  assert.match(
-    rule(
-      routeHub,
-      '.route-page :is(.route-card, .team-practice, .star-route, .specification-bridge) p',
-    ),
-    /overflow-wrap:\s*anywhere/u,
-    'card copy still wraps',
-  );
 });
 
 await test('no h1/h2 rule in page styles makes a heading break a word', async () => {
@@ -134,29 +125,6 @@ await test('a container that lets words break gives h1 and h2 their own overflow
   );
 });
 
-await test('route links keep whole words and the chip row keeps a gap to the result line', () => {
-  assert.match(
-    rule(routeHub, '.route-page .route-open'),
-    /overflow-wrap:\s*normal/u,
-    'the link label wraps at spaces, not inside a word',
-  );
-  assert.match(
-    routeHub,
-    /\.route-page \.route-open > span:first-child \{\s*min-width: 0;?\s*\}/u,
-    'the label column may shrink so the arrow stays inside the row',
-  );
-  assert.match(
-    routeHub,
-    /\.route-page \.route-open > span:last-child \{\s*flex: none;\s*white-space: nowrap;?\s*\}/u,
-    'the arrow never wraps away from the label',
-  );
-  assert.match(
-    routeHub,
-    /\.route-page :is\(\.route-card, \.team-practice, \.star-route, \.specification-bridge\) p \{[^}]*max-width: var\(--course-measure\)/u,
-    'card copy sits on the text measure',
-  );
-});
-
 await test('metarepository: the short repository name stays intact without changing its spelling', async () => {
   assert.match(metarepository, /\.meta-content \.meta-token \{\s*white-space: nowrap;\s*\}/u);
   assert.match(
@@ -172,7 +140,7 @@ await test('metarepository: the short repository name stays intact without chang
 });
 
 await test('course map heading links override arbitrary word wrapping', () => {
-  const heading = rule(mapRhythm, '.course-map__body h4 a');
+  const heading = rule(mapRhythm, '.course-map__body h3 a');
   assert.match(heading, /overflow-wrap:\s*normal/u);
   assert.doesNotMatch(heading, BREAKS_WORD);
 });

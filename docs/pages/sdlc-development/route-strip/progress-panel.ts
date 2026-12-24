@@ -1,6 +1,6 @@
-// Progress on both course maps: passed steps and film minutes, a progress file and a reset.
+// Progress on the page of a stage: its passed steps, a progress file and a reset.
 import { countOf } from '../guides/renderer/common.ts';
-import { minuteCount, routeState, type RouteStep } from './model.ts';
+import { countUnits, type RouteStep } from './model.ts';
 import { doneStages, type Marks, type Progress, type StoreFailure } from './progress.ts';
 import { importProgressFile, progressFileName, serializeProgressFile } from './progress-file.ts';
 import {
@@ -14,10 +14,8 @@ import {
   subscribeProgress,
   writeProgressState,
 } from './progress-store.ts';
-import { STEPS, STEPS_INTENT } from './steps.ts';
+import { stepsOfPart } from './steps.ts';
 import { storageNotice } from './storage-notice.ts';
-
-export type PanelSummary = Readonly<{ steps: string; video: string | undefined }>;
 
 type FileFailure =
   'too-large' | 'not-json' | 'wrong-format' | 'wrong-version' | 'wrong-shape' | 'bad-name';
@@ -42,19 +40,9 @@ const FILE_FAILURES: Readonly<Record<FileFailure, string>> = {
     'This progress file has invalid lesson or check names. Save the progress again from this course with “Save to a file”.',
 };
 
-export const progressSummary = (steps: readonly RouteStep[], progress: Progress): PanelSummary => {
-  const done = doneStages(progress);
-  const required = steps.filter((step) => step.required);
-  const passed = required.filter((step) => done.has(step.id)).length;
-  const state = routeState([...steps], null, done);
-  const total = state.passedSeconds + state.leftSeconds;
-  return {
-    steps: `${passed} of ${required.length} required steps passed.`,
-    video:
-      total <= 0
-        ? undefined
-        : `Video: ${minuteCount(state.passedSeconds)} min in passed lessons, ${minuteCount(state.leftSeconds)} min left.`,
-  };
+export const progressSummary = (steps: readonly RouteStep[], progress: Progress): string => {
+  const { passed, total } = countUnits(steps, doneStages(progress));
+  return `${passed} of ${total} steps passed`;
 };
 
 const countMarks = (marks: Marks): number =>
@@ -70,7 +58,6 @@ export const fileFailure = (reason: FileFailure): string => FILE_FAILURES[reason
 
 type PanelView = Readonly<{
   stepsText: HTMLElement | null;
-  videoText: HTMLElement | null;
   actions: HTMLElement | null;
   saveButton: HTMLButtonElement | null;
   loadButton: HTMLButtonElement | null;
@@ -83,7 +70,6 @@ type PanelView = Readonly<{
 
 const panelView = (doc: Document): PanelView => ({
   stepsText: doc.querySelector<HTMLElement>('#pp-steps'),
-  videoText: doc.querySelector<HTMLElement>('#pp-video'),
   actions: doc.querySelector<HTMLElement>('#pp-actions'),
   saveButton: doc.querySelector<HTMLButtonElement>('#pp-save'),
   loadButton: doc.querySelector<HTMLButtonElement>('#pp-load'),
@@ -111,10 +97,8 @@ const say = (context: PanelContext, text: string): void => {
 const refresh = (context: PanelContext): void => {
   const progress = loadProgress(context.storage);
   const reading = loadReading(context.storage);
-  const summary = progressSummary(context.steps, progress.value);
   const view = context.view;
-  if (view.stepsText) view.stepsText.textContent = summary.steps;
-  if (view.videoText) view.videoText.textContent = summary.video ?? '';
+  if (view.stepsText) view.stepsText.textContent = progressSummary(context.steps, progress.value);
   if (view.message) view.message.textContent = noticeText(failureReason(progress, reading));
 };
 
@@ -247,14 +231,14 @@ const bind = (context: PanelContext): void => {
   });
 };
 
-/** Both maps only: a fresh summary follows marks, files, reset and another tab. */
+/** Stage pages only: a fresh summary follows marks, files, reset and another tab. */
 export const mountProgressPanel = (
   doc: Document,
   options: Readonly<{ store?: StorageArea | null }> = {},
 ): void => {
   if (!doc.querySelector('#progress-panel')) return;
   const view = panelView(doc);
-  const steps = doc.body.dataset.course === 'intent' ? STEPS_INTENT : STEPS;
+  const steps = stepsOfPart(doc.body.dataset.course ?? '');
   const storage = options.store === undefined ? safeStorage() : options.store;
   const context: PanelContext = { document: doc, view, steps, storage };
   if (view.actions) view.actions.hidden = false;

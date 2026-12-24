@@ -71,7 +71,7 @@ await test('Hebrew diagram labels keep Hebrew first, the right heading order and
   const figure = lessonTest.hebrewLessonFigure(localized);
   lessonTest.assertHebrewFigureLabels(figure);
   const titles = [
-    ...figure.matchAll(/<text class="course-figure__title"[^>]*>([\s\S]*?)<\/text>/gu),
+    ...figure.matchAll(/<text [^>]*class="course-figure__title"[^>]*>([\s\S]*?)<\/text>/gu),
   ].map(([, label]) => label!.trim());
   const resultIndex = titles.indexOf('תוצאה');
   assert.ok(resultIndex >= 0, 'Hebrew expected-result heading starts with the noun');
@@ -101,28 +101,11 @@ await test('Hebrew diagram labels keep Hebrew first, the right heading order and
     assert.doesNotMatch(value, /ב־\s+ב-/u, 'no doubled Hebrew preposition before a link');
 });
 
-await test('the stage 05 maturity map points Practice to the new lesson and the first page has two unique links', async () => {
-  const page = lessonTest.lessonMaturityPage('testing-maturity-map.html');
-  assert.match(
-    page,
-    /<a href="\.\/guides\/t1-testing\.html">Практика: тестирование и доказательства →<\/a>/u,
-  );
-  assert.doesNotMatch(page, /guides\/d1-delivery\.html|Своего урока у этапа пока нет/u);
-  assert.equal(
-    lessonTest.russianLessonText('Practice: testing and evidence →', 'shared'),
-    'Практика: тестирование и доказательства →',
-  );
-  assert.ok(
-    lessonTest.hasHebrewLessonTranslation(
-      'Practice: testing and evidence →',
-      'testing-maturity-map.html',
-    ),
-  );
-  const stage05 = await lessonTest.homeStage(4);
-  const links = lessonTest.homeStageLinks(stage05);
-  assert.deepEqual(links, [
-    ['./testing-maturity-map.html', 'Карта зрелости'],
-    ['./guides/t1-testing.html', 'Урок →'],
+await test('the stage 05 card opens the lesson and the maturity map leaves links to the switch', async () => {
+  lessonTest.assertMapLeavesLinksToSwitch('testing-maturity-map.html');
+  assert.deepEqual(lessonTest.homeStageLinks(await lessonTest.homeStage(4)), [
+    ['./guides/t1-testing.html', 'Обучение →'],
+    ['./testing-maturity-map.html', 'Уровень зрелости'],
   ]);
 });
 

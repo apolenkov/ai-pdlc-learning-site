@@ -1,14 +1,16 @@
 import assert from 'node:assert/strict';
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
   buildRoute,
-  type CourseId,
-  inCourse,
-  routeLabel,
+  type CoursePart,
+  partOf,
+  type RouteStep,
 } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
+import { isOnPages } from '../../video/player/films-off-pages.ts';
+import { COURSE_STAGES, PREPARATION } from './course-stages.ts';
 import { escapeHtml } from './site-navigation-contract.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -25,7 +27,6 @@ interface Guide {
   file: string;
   oldFile: string;
   goal: string;
-  audience: string;
 }
 interface RouteEntry {
   id: string;
@@ -51,7 +52,6 @@ interface Extra {
   href: string;
   gain: string;
   goal: string;
-  audience: string;
 }
 export interface CourseNames {
   courseTitle: string;
@@ -77,9 +77,6 @@ export const FILM_MANIFESTS: Record<string, string> = {
   '4-legacy': 'video/block-r4legacy/video-manifest.json',
   metarepo: 'video/block-p4/video-manifest.json',
   delivery: 'video/block-delivery/video-manifest.json',
-  /** Extra of SDD preparation: its manifest appears with the film, so the map shows no film row until then. */
-  dark: 'video/block-dark-factory/video-manifest.json',
-  /** Intent course steps: the manifest appears with the film, so the map shows no row until the upload and fetch land. */
   i1: 'video/block-i1/video-manifest.json',
   i2: 'video/block-i2/video-manifest.json',
   i3: 'video/block-i3/video-manifest.json',
@@ -98,22 +95,11 @@ export const codeOf = (names: CourseNames, id: string): string => {
 /** Page file of a guide, as written in course-names.json. */
 export const pageOf = (names: CourseNames, id: string): string => names.guides[id]!.file;
 
-export const formatDuration = (seconds: number): string => {
-  const whole = Math.round(seconds);
-  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
-};
-
-const filmDuration = async (id: string, root: string, optional = false): Promise<number | null> => {
-  // No manifest yet (intent films land later): the map shows no film row, like the optional extra.
+const filmDuration = async (id: string, root: string): Promise<number | null> => {
   const path = FILM_MANIFESTS[id];
-  if (!path) return null;
-  const text = await readFile(resolve(root, path), 'utf8').catch((error: NodeJS.ErrnoException) => {
-    if (optional && error.code === 'ENOENT') return undefined;
-    throw error;
-  });
-  if (text === undefined) return null;
-  const manifest: unknown = JSON.parse(text);
-  // A withdrawn film is not published: no film row on the map and no minutes in the route strip.
+  if (!path || !isOnPages({ manifest: path })) return null;
+  const manifest: unknown = JSON.parse(await readFile(resolve(root, path), 'utf8'));
+  // A withdrawn film is not published: no minutes in the route strip.
   if (manifest && typeof manifest === 'object' && 'withdrawn' in manifest) return null;
   if (
     manifest &&
@@ -140,174 +126,57 @@ const filmDuration = async (id: string, root: string, optional = false): Promise
   return last.end;
 };
 
-interface MapItem {
-  code: string;
-  number: string;
-  routeId: string;
-  title: string;
-  href: string;
-  gain: string;
-  /**
-   * An extra continues its guide: it names that guide instead of "Before this" and has no "Need"
-   * line.
-   */
-  needs: string | null;
-  audience: string;
-  previous: string | null;
-  duration: number | null;
-  film?: string;
-  extraId?: string;
-  modifier?: string | undefined;
-}
+/** Anchors of the sections the analysis page no longer has: each opens the step that now tells the same. */
+const MOVED_ANCHORS: Readonly<Record<string, readonly string[]>> = {
+  '3': ['specification-bridge-title'],
+  '4-team': ['star-route-team-title'],
+  '3-star': ['star-route-title'],
+  '4-new': ['star-route-new-title'],
+  '4-legacy': ['star-route-legacy-title'],
+};
 
 export const badge = (number: string): string =>
   `<span class="course-map__no">${escapeHtml(number)}</span>`;
 
-const ICON_DRAWINGS: Readonly<Record<string, string>> = {
-  '0': '<path d="M9 18h6m-5 4h4m-5-8a6 6 0 1 1 6 0c-1 1-1 2-1 4h-4c0-2 0-3-1-4Z"/>',
-  '0a': '<path d="M6 3v12m12-6a9 9 0 0 1-9 9"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/>',
-  sdd: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h8"/>',
-  extra: '<path d="M12 5v14M5 12h14"/>',
-  metarepo:
-    '<rect x="8" y="2" width="8" height="6" rx="1"/><path d="M12 8v5M5 16v-3h14v3"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/>',
-  architecture: '<path d="M4 4h16v16H4zM4 9h16M9 9v11"/>',
-  testing:
-    '<path d="M9 3h6M10 3v6l-5 8a2 2 0 0 0 2 4h10a2 2 0 0 0 2-4l-5-8V3"/><path d="m9 15 2 2 4-4"/>',
-  release:
-    '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
-  observation: '<path d="M3 12h4l2-7 4 14 2-7h6"/>',
-};
-
-const markerOf = (number: string, iconId: string): string => {
-  const content =
-    number.length > 0
-      ? badge(number)
-      : `<svg class="course-map__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON_DRAWINGS[iconId] ?? ICON_DRAWINGS.sdd}</svg>`;
-  return `<span class="course-map__mark" aria-hidden="true">${content}</span>`;
-};
-
 const PASSED_MARK =
   '<span class="course-map__passed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span class="course-map__sr">Passed</span></span>';
 
-const filmRow = (item: MapItem): string => {
-  if (item.duration === null || !item.film) return '';
-  const key = item.extraId ? `guides/${item.film}#${item.extraId}` : `guides/${item.film}`;
-  const anchor = `${item.film}#lesson-video${item.extraId ? `-${item.extraId}` : ''}`;
-  return `<li data-film="${key}" hidden><span>Video</span><a href="${anchor}">${formatDuration(item.duration)}</a></li>`;
-};
-
-const stepFacts = (item: MapItem): string => {
-  const before = item.previous
-    ? `<span class="course-map__before"><span>${item.needs === null ? 'Continue the guide' : 'Before this'}</span> ${escapeHtml(item.previous)}</span>`
-    : '';
-  const audience = `<span class="course-map__audience"><b>Who this is for</b> ${escapeHtml(item.audience)}</span>`;
-  return `<p class="course-map__who">${before}${audience}</p>`;
-};
-
-const stepMeta = (item: MapItem): string => {
-  const film = filmRow(item);
-  const films = film ? `<ul class="course-map__films">${film}</ul>` : '';
-  const needs =
-    item.needs === null
-      ? ''
-      : `<p class="course-map__needs"><b>You need</b> ${escapeHtml(item.needs)}</p>`;
-  return `<div class="course-map__meta">${films}${needs}</div>`;
-};
+/** Shown only on the row with `data-here`: the lesson the reader opened last. */
+const HERE_MARK = '<p class="course-map__here">You stopped here</p>';
 
 const breakableTitle = (title: string): string =>
   escapeHtml(title).replaceAll('\u2011&lt;wbr&gt;', '\u2011').replaceAll('\u2011', '\u2011<wbr>');
 
-const stepItem = (item: MapItem): string => {
-  assert.ok(item.audience.trim(), `Course map: empty audience for ${item.code}`);
-  const modifier = item.modifier ? ` course-map__step--${item.modifier}` : '';
-  const kind = item.modifier === 'extra' ? '<p class="course-map__kind">Additional guide</p>' : '';
-  const iconId = item.extraId ? 'extra' : item.routeId;
-  return `<li class="course-map__step${modifier}" id="map-${escapeHtml(item.code)}" data-route-id="${escapeHtml(item.routeId)}">${markerOf(item.number, iconId)}<div class="course-map__body">${kind}<h4><a href="${item.href}">${breakableTitle(item.title)}</a></h4><p class="course-map__gain">${escapeHtml(item.gain)}</p>${stepFacts(item)}</div>${stepMeta(item)}${PASSED_MARK}</li>`;
+/** One lesson: its number, name, what it gives and what it needs. The number of a lesson is its place in the preparation. */
+const stepItem = (names: CourseNames, step: RouteStep, number: string): string => {
+  const guide = names.guides[step.id]!;
+  const anchors = (MOVED_ANCHORS[step.id] ?? []).map((id) => `<span id="${id}"></span>`).join('');
+  return `<li class="course-map__step" id="map-${escapeHtml(step.code)}" data-route-id="${escapeHtml(step.id)}"><span class="course-map__mark" aria-hidden="true">${badge(number)}</span><div class="course-map__body">${HERE_MARK}<h3><a href="${guide.file}">${breakableTitle(guide.title)}</a>${anchors}</h3><p class="course-map__gain">${escapeHtml(guide.gain)}</p></div><p class="course-map__needs"><b>You need</b> ${escapeHtml(guide.needs)}</p>${PASSED_MARK}</li>`;
 };
 
-/** The map names a film only where the player is embedded: addGuideVideo reveals the line of its page with the mp4 for the hover preview, so a build without the mp4 keeps it hidden. */
-export const revealCourseMapFilm = (html: string, page: string, src: string): string =>
-  html.replace(`<li data-film="${page}" hidden>`, `<li data-film="${page}" data-src="${src}">`);
+const LIST_TITLES: Readonly<Record<CoursePart, string>> = {
+  preparation: 'Lessons',
+  intent: 'Steps',
+  analysis: 'Steps',
+};
 
 /**
- * The "Course map" block: built only from `route`, `branches` and `extras`, so numbers and names
- * cannot drift from the page plates.
+ * The list of one part of the course: only its own lessons, each once. It is built from `route` and
+ * `branches`, so numbers and names cannot drift from the lesson pages.
  */
-export const renderCourseMap = async (
-  names: CourseNames,
-  root: string = ROOT,
-  courseId: CourseId = 'analysis',
-): Promise<string> => {
-  const entries = names.route.filter((entry) => inCourse(entry, courseId));
-  const route = buildRoute(names, {}, courseId);
-  const stepOf = (id: string) => route.find((step) => step.id === id)!;
-  const before = (id: string): string | null => {
-    if (id === 'i1')
-      return 'preparation: “Markdown, Git, and GitLab”; SDD and the meta-repository are optional';
-    const index = entries.findIndex((entry) => entry.id === id);
-    const branch = names.branches.find((entry) => entry.id === id);
-    const prevId = branch?.of ?? entries[index - 1]?.id;
-    return prevId ? routeLabel(stepOf(prevId), true) : null;
-  };
-  const guideItem = async (id: string, modifier?: string): Promise<string> =>
-    stepItem({
-      code: codeOf(names, id),
-      number: stepOf(id).number,
-      routeId: id,
-      title: names.guides[id]!.title,
-      href: pageOf(names, id),
-      gain: names.guides[id]!.gain,
-      needs: names.guides[id]!.needs,
-      audience: names.guides[id]!.audience,
-      previous: before(id),
-      duration: await filmDuration(id, root),
-      film: pageOf(names, id),
-      modifier,
-    });
-  const groups = [...new Set(entries.map((entry) => entry.group))];
-  const blocks: string[] = [];
-  for (const group of groups) {
-    const items: string[] = [];
-    for (const entry of entries.filter((item) => item.group === group)) {
-      items.push(await guideItem(entry.id));
-      for (const extra of names.extras.filter((item) => item.after === entry.id)) {
-        items.push(
-          stepItem({
-            code: extra.code,
-            number: '',
-            routeId: entry.id,
-            title: extra.title,
-            href: extra.href,
-            gain: extra.gain,
-            needs: null,
-            audience: extra.audience,
-            previous: routeLabel(stepOf(entry.id), true),
-            duration: await filmDuration(extra.id, root, true),
-            film: extra.href.split('#')[0]!,
-            extraId: extra.id,
-            modifier: 'extra',
-          }),
-        );
-      }
-      const branches = names.branches.filter((item) => item.of === entry.id);
-      if (branches.length) {
-        const nested: string[] = [];
-        for (const branch of branches) nested.push(await guideItem(branch.id, 'branch'));
-        items.push(
-          `<li class="course-map__branches"><p class="course-map__branch-note">Step ${stepOf(branches[0]!.id).branchOf} branches after Step ${stepOf(entry.id).number}. Choose the path that fits: “new product,” “existing product,” or both.</p><ol class="course-map__list course-map__list--branches" role="list">${nested.join('')}</ol></li>`,
-        );
-      }
-    }
-    blocks.push(
-      `<div class="course-map__group"><h3>${escapeHtml(names.groups[group]!)}</h3><ol class="course-map__list" role="list">${items.join('')}</ol></div>`,
-    );
-  }
-  const lead =
-    courseId === 'intent'
-      ? 'After “Markdown, Git, and GitLab”, you can go to step 1. In four steps, you will describe the problem, the effect, and the boundaries, draw up a plan, and submit it for review and approval.'
-      : 'Preparation: 4 guides and an optional guide on the factory. Steps 1–7, with paths 6a and 6b.';
+export const renderCourseMap = (names: CourseNames, part: CoursePart): string => {
+  const steps = buildRoute(names, {}, part === 'intent' ? 'intent' : 'analysis').filter(
+    (step) => partOf(step) === part,
+  );
+  const item = (step: RouteStep): string =>
+    stepItem(names, step, step.number || String(steps.indexOf(step) + 1));
+  const branches = steps.filter((step) => step.branchOf !== null);
+  const choice = branches.length
+    ? `<li class="course-map__branches"><p class="course-map__branch-note">Choose Step ${branches[0]!.branchOf} by your situation: a new product, an existing one, or both.</p><ol class="course-map__list" role="list">${branches.map(item).join('')}</ol></li>`
+    : '';
+  const own = steps.filter((step) => step.branchOf === null);
   return `${MAP_START}
-<section class="course-map" id="course-map" aria-labelledby="course-map-title"><div class="course-map__intro"><span aria-hidden="true"></span><div><h2 id="course-map-title">Course map</h2><p class="course-map__lead">${lead}</p></div></div>${blocks.join('')}</section>
+<section class="course-map" id="course-map" aria-labelledby="course-map-title"><h2 id="course-map-title">${LIST_TITLES[part]}</h2><ol class="course-map__list" role="list">${own.map(item).join('')}${choice}</ol></section>
 ${MAP_END}`;
 };
 
@@ -345,32 +214,13 @@ export const readCourseNames = async (root: string = ROOT): Promise<CourseNames>
   );
   assert.ok(
     extras.every((entry): entry is Extra =>
-      hasStringFields(entry, [
-        'id',
-        'code',
-        'after',
-        'title',
-        'short',
-        'href',
-        'gain',
-        'goal',
-        'audience',
-      ]),
+      hasStringFields(entry, ['id', 'code', 'after', 'title', 'short', 'href', 'gain', 'goal']),
     ),
   );
   assert.ok(groups.every((entry): entry is [string, string] => typeof entry[1] === 'string'));
   assert.ok(
     guides.every((entry): entry is [string, Guide] =>
-      hasStringFields(entry[1], [
-        'title',
-        'short',
-        'gain',
-        'needs',
-        'file',
-        'oldFile',
-        'goal',
-        'audience',
-      ]),
+      hasStringFields(entry[1], ['title', 'short', 'gain', 'needs', 'file', 'oldFile', 'goal']),
     ),
   );
   if ('courses' in names) {
@@ -392,7 +242,7 @@ export const readCourseNames = async (root: string = ROOT): Promise<CourseNames>
   };
 };
 
-/** `node scripts/site/navigation/course-map.ts --write` writes the analysis and intent map parts; the tests fail when either differs from the generated block. */
+/** `node scripts/site/navigation/course-map.ts --write` writes the step lists of the course pages; the tests fail when either differs from the generated block. */
 export const spliceCourseMap = (html: string, map: string, source: string = INDEX): string => {
   const start = html.indexOf(MAP_START);
   const end = html.indexOf(MAP_END);
@@ -402,6 +252,10 @@ export const spliceCourseMap = (html: string, map: string, source: string = INDE
 };
 
 export const ROUTE_STEPS = 'docs/pages/sdlc-development/guides/route-steps.json';
+/** The stage of a lesson page, from the list the menu is made of. */
+const menuStageOf = (page: string): string | undefined =>
+  [PREPARATION, ...COURSE_STAGES].find((stage) => stage.lessons.includes(`guides/${page}`))?.name;
+
 /** Include published intent film durations when generating the route strip. */
 const INTENT_FILMS_RELEASED = true;
 
@@ -427,7 +281,11 @@ export const renderRouteSteps = async (
   const steps = buildRoute(names, seconds);
   for (const step of buildRoute(names, seconds, 'intent'))
     if (!steps.some((entry) => entry.id === step.id)) steps.push(step);
-  return `${JSON.stringify(steps, null, 2)}\n`;
+  const staged = steps.map((step) => {
+    const stage = menuStageOf(step.href);
+    return stage === undefined ? step : { ...step, stage };
+  });
+  return `${JSON.stringify(staged, null, 2)}\n`;
 };
 
 export const INTENT_INDEX = 'docs/pages/sdlc-development/guides/intent.html';
@@ -437,8 +295,17 @@ export const INTENT_INDEX = 'docs/pages/sdlc-development/guides/intent.html';
  * splices this part in. Written by `course-map.ts --write`, never edited by hand.
  */
 export const INTENT_MAP_PART = 'docs/pages/sdlc-development/guides/intent/course-map.html';
-/** The generated analysis map part of guides/index.html, spliced in like the intent map. */
-const INDEX_MAP_PART = 'docs/pages/sdlc-development/guides/index/course-map.html';
+/** The pages with a list of steps and their generated parts. */
+export const COURSE_MAP_PAGES: Readonly<
+  Record<CoursePart, Readonly<{ page: string; part: string }>>
+> = {
+  preparation: {
+    page: 'docs/pages/sdlc-development/guides/preparation.html',
+    part: 'docs/pages/sdlc-development/guides/preparation/course-map.html',
+  },
+  intent: { page: INTENT_INDEX, part: INTENT_MAP_PART },
+  analysis: { page: INDEX, part: 'docs/pages/sdlc-development/guides/index/course-map.html' },
+};
 
 /** The generated intent map part. */
 export const readIntentMapPart = async (root: string = ROOT): Promise<string> =>
@@ -454,12 +321,13 @@ export const readIntentPageSource = async (root: string = ROOT): Promise<string>
 
 if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv.includes('--write')) {
   const names = await readCourseNames();
-  for (const page of [INDEX, INTENT_INDEX]) {
+  for (const name of ['preparation', 'intent', 'analysis'] as const) {
+    const { page, part } = COURSE_MAP_PAGES[name];
     const shell = await readFile(resolve(ROOT, page), 'utf8');
     if (!shell.includes(MAP_START) || shell.indexOf(MAP_END) < shell.indexOf(MAP_START))
       throw new Error(`${page}: place ${MAP_START} and ${MAP_END} where the map belongs`);
+    await mkdir(dirname(resolve(ROOT, part)), { recursive: true });
+    await writeFile(resolve(ROOT, part), renderCourseMap(names, name));
   }
-  await writeFile(resolve(ROOT, INDEX_MAP_PART), await renderCourseMap(names));
-  await writeFile(resolve(ROOT, INTENT_MAP_PART), await renderCourseMap(names, ROOT, 'intent'));
   await writeFile(resolve(ROOT, ROUTE_STEPS), await renderRouteSteps(names));
 }

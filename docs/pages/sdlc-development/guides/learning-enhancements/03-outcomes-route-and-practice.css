@@ -36,33 +36,6 @@
   font-size: var(--course-text-small);
   line-height: 1.4286;
 }
-.route-example {
-  display: grid;
-  gap: var(--course-space-2);
-  align-content: start;
-}
-.route-example__path {
-  display: block;
-  min-width: 0;
-}
-.route-example__path code {
-  overflow-wrap: anywhere;
-}
-.route-example__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--course-space-2) var(--course-space-4);
-  align-items: center;
-}
-.route-example__links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-.route-example a {
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
 .guide-newtab {
   margin-inline-start: var(--course-space-1);
   color: var(--muted);
@@ -106,7 +79,8 @@
   padding-inline-start: var(--course-space-6);
   color: var(--ink);
 }
-.beginner-extra__body h3 {
+.beginner-extra__body h3,
+.beginner-extra__body h4 {
   margin-block: var(--course-space-4) var(--course-space-2);
   font-size: var(--course-text-body);
   font-weight: 600;
@@ -114,6 +88,9 @@
 }
 .beginner-extra__body > :first-child {
   margin-block-start: 0;
+}
+.beginner-extra__body p + p {
+  margin-block-start: var(--course-space-2);
 }
 .beginner-extra__body pre {
   max-width: 100%;

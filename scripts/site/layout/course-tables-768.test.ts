@@ -54,7 +54,7 @@ const tableColumns = (source: string, caption: string, count = 3, breaks = /\s+/
   const html = source.replace(/\\u00a0/gu, ' ').replace(/&nbsp;/gu, ' ');
   const captionAt = html.indexOf(caption);
   assert.ok(captionAt > 0, `${caption} is in the course sources`);
-  const start = html.lastIndexOf('<table class="course-figure__table">', captionAt);
+  const start = html.lastIndexOf('<table class="course-figure__table" tabindex="0">', captionAt);
   const end = html.indexOf('</table>', captionAt);
   assert.ok(start >= 0 && end > start, `${caption}: the table markup is found`);
   const columns: number[][] = Array.from({ length: count }, () => []);

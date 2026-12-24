@@ -3,11 +3,14 @@ import { tmpdir } from 'node:os';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { addFigureFlows } from '../../guides/figure-flow.ts';
 import { addBilingualRoutes } from '../../i18n/bilingual-routes.ts';
 import { importRussianEdition } from '../../i18n/edition/hooks.ts';
+import { isolateFigurePaths } from '../../i18n/hebrew/figure-paths.ts';
 import { addHebrewRoutes } from '../../i18n/hebrew/routes.ts';
 import { assertTranslated } from '../../i18n/untranslated-text.ts';
 import { courseNavigationRow } from '../navigation/site-navigation-contract.ts';
+import { notFoundEntries } from '../pages/not-found-page.ts';
 import { addNextStepNavigation } from '../pages/page-next-step.ts';
 import { placeHtml, planCoursePages, type SiteEntry } from './course-pages.ts';
 
@@ -105,8 +108,7 @@ const addRussianNextSteps = async (
   return steps.addNextStepNavigation(entries, ROOT, { locales: ['ru'], localized });
 };
 
-/** Reads the course sources and returns every file of the site; nothing is written, so a missing source fails before any output is touched. */
-export const planLearningSite = async (): Promise<SiteEntry[]> => {
+const planTranslatedSite = async (): Promise<SiteEntry[]> => {
   const russian = await planRussianPages();
   // The team edition has one language and no language folders.
   if (courseNavigationRow() !== 'public') {
@@ -119,8 +121,23 @@ export const planLearningSite = async (): Promise<SiteEntry[]> => {
   const localized = await addHebrewRoutes(bilingual, english, ROOT, placeHtml);
   const site = addNextStepNavigation(await addRussianNextSteps(localized, true), ROOT);
   assertTranslated(site, { ru: 'ru/', he: 'he/' });
-  return site;
+  // One 404.html answers for the whole published site, so it has no copies in the language folders.
+  return [...site, ...(await notFoundEntries(ROOT))];
 };
+
+const withFigures = (path: string, html: string): string =>
+  addFigureFlows(path.startsWith('he/') ? isolateFigurePaths(html) : html);
+
+/**
+ * Reads the course sources and returns every file of the site; nothing is written, so a missing source fails
+ * before any output is touched. The phone view of a diagram is made last, from its translated labels.
+ */
+export const planLearningSite = async (): Promise<SiteEntry[]> =>
+  (await planTranslatedSite()).map((entry) =>
+    'content' in entry && entry.path.endsWith('.html')
+      ? { ...entry, content: withFigures(entry.path, entry.content) }
+      : entry,
+  );
 
 /** Build the whole course site into `outputDir`. Sources are only read, never written. */
 export const buildLearningSite = async (outputDir: string): Promise<void> => {

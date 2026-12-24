@@ -35,16 +35,20 @@ const plain = (html: string): string =>
     .replace(/&amp;/gu, '&')
     .trim();
 
-const fontSize = (wide: boolean, cls: string, style: string): number | undefined => {
+/** Size of the small lines of a wide diagram; a long row draws them larger. */
+const SMALL = 13;
+const SMALL_OF_LONG = 14;
+/** `small` is given for a wide diagram only. */
+const fontSize = (small: number | undefined, cls: string, style: string): number | undefined => {
   const inline = /font-size:\s*(\d+)px/u.exec(style)?.[1];
   if (inline) return Number(inline);
-  if (!wide) return 16;
+  if (small === undefined) return 16;
   if (/course-figure__title/u.test(cls)) return 16;
-  return /course-figure__(?:small|quiet)/u.test(cls) ? 13 : undefined;
+  return /course-figure__(?:small|quiet)/u.test(cls) ? small : undefined;
 };
 
 /** Labels whose estimated text sticks out of the smallest card that holds their start. */
-export const findOverflows = (svg: string, wide: boolean): string[] => {
+export const findOverflows = (svg: string, wide: boolean, small = SMALL): string[] => {
   const boxes: Box[] = [...svg.matchAll(/<rect\b[^>]*>/gu)].map(([tag]) => ({
     x: Number(attr(tag, 'x') ?? 0),
     y: Number(attr(tag, 'y') ?? 0),
@@ -54,7 +58,7 @@ export const findOverflows = (svg: string, wide: boolean): string[] => {
   const found: string[] = [];
   for (const [, open, body] of svg.matchAll(/(<text\b[^>]*>)(.*?)<\/text>/gu)) {
     const cls = attr(open!, 'class') ?? '';
-    const size = fontSize(wide, cls, attr(open!, 'style') ?? '');
+    const size = fontSize(wide ? small : undefined, cls, attr(open!, 'style') ?? '');
     const x = Number(attr(open!, 'x'));
     const y = Number(attr(open!, 'y'));
     if (!size || Number.isNaN(x) || Number.isNaN(y) || /text-anchor/u.test(open!)) continue;
@@ -78,8 +82,9 @@ const sources = [
   ...(await readdir(new URL('content/', root))).map((name) => `content/${name}`),
   ...(await readdir(root)).filter((name) => name.endsWith('.html')),
 ];
-const figures = async (): Promise<{ file: string; svg: string; wide: boolean }[]> => {
-  const all: { file: string; svg: string; wide: boolean }[] = [];
+type Figure = Readonly<{ file: string; svg: string; wide: boolean; small: number }>;
+const figures = async (): Promise<Figure[]> => {
+  const all: Figure[] = [];
   for (const file of sources) {
     const source = file.endsWith('.html')
       ? await readPageSource(fileURLToPath(new URL(file, root)))
@@ -92,6 +97,10 @@ const figures = async (): Promise<{ file: string; svg: string; wide: boolean }[]
         file,
         svg: match[0],
         wide: open && /^<figure[^>]*course-figure--wide/u.test(before.slice(figure)),
+        small:
+          open && /^<figure[^>]*course-figure--long/u.test(before.slice(figure))
+            ? SMALL_OF_LONG
+            : SMALL,
       });
     }
   }
@@ -101,8 +110,8 @@ const figures = async (): Promise<{ file: string; svg: string; wide: boolean }[]
 await test('every label of a course diagram fits its card, so a neighbour never hides its end', async () => {
   const all = await figures();
   assert.ok(all.length > 40, 'the diagrams are found');
-  const bad = all.flatMap(({ file, svg, wide }) =>
-    findOverflows(svg, wide).map((text) => `${file}: ${text}`),
+  const bad = all.flatMap(({ file, svg, wide, small }) =>
+    findOverflows(svg, wide, small).map((text) => `${file}: ${text}`),
   );
   assert.deepEqual(bad, []);
 });

@@ -1,0 +1,15 @@
+{
+  "Clear the ticks and remove the code or the hand-made specification from your branch before the request.": "До запроса верните задачи в открытые и уберите из своей ветки код или написанную руками спецификацию.",
+  "A new Kilo task without history reviewed the first change.": "Новая задача Kilo без истории проверила первое изменение.",
+  "The findings name a file and a line, the review edited nothing, and the fixes were made in the original task and reviewed again.": "В замечаниях есть файл и строка, проверка ничего не редактировала, а правки сделаны в исходной задаче и проверены снова.",
+  "The task that wrote the change keeps its own reasoning and can pass over a missing source.": "Задача, написавшая изменение, держится своих рассуждений и может пропустить отсутствующий источник.",
+  "Open a new task in the same working copy and give it the review prompt. If it edited files, check those edits separately and repeat the review read-only.": "Откройте новую задачу в той же рабочей копии и дайте ей промпт проверки. Если она правила файлы, проверьте эти правки отдельно и повторите проверку только на чтение.",
+  "The product owner approval and both comments are on the latest version.": "Одобрение владельца продукта и оба комментария стоят на последней версии.",
+  "The request from your stage-4-new branch into main of your fork is marked Merged. The product owner approved and the analyst and tech lead commented on its latest commit; no architect is needed, as there are no triggers.": "Запрос из вашей ветки stage-4-new в main вашего форка помечен Merged. Владелец продукта одобрил, а аналитик и техлид прокомментировали последний коммит; архитектор не нужен: признаков нет.",
+  "An approval covers only the text the person has read, and a model review does not replace it.": "Одобрение относится только к тому тексту, который человек прочитал, и проверка моделью его не заменяет.",
+  "After edits click Re-request review and call the others again. Without the product owner approval leave the request open.": "После правок нажмите Re-request review и позовите остальных снова. Без одобрения владельца продукта оставьте запрос открытым.",
+  "I can explain why there is no main specification yet.": "Могу объяснить, почему главной спецификации пока нет.",
+  "OpenSpec creates it when the developer has implemented the change and archived it; nobody writes it by hand:": "OpenSpec создаст её, когда разработчик реализует изменение и заархивирует его; руками её никто не пишет:",
+  "The main specification describes what the product does, and the product does not do it yet.": "Главная спецификация описывает, что продукт делает, а продукт этого ещё не делает.",
+  "If the file is already in your branch, take it out of the request and keep the requirements in the change folder.": "Если файл уже есть в вашей ветке, уберите его из запроса и держите требования в папке изменения."
+}

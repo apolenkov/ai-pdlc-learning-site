@@ -26,8 +26,8 @@ import {
   NAV_ESCAPE_HANDLER,
   PUBLIC_ROOT,
   withNavigationRow,
+  withPartSwitch,
 } from '../navigation/site-navigation-contract.ts';
-import { renderComparisonTable } from '../pages/comparison-table.ts';
 import { examplePagePath, renderExamplePage } from '../pages/example-pages.ts';
 import { addSocialPreview } from '../pages/social-preview.ts';
 import { renderStageMaturityPages } from '../pages/stage-maturity-pages.ts';
@@ -53,6 +53,7 @@ export const PUBLIC_GUIDE_ASSETS = [
   'index.html',
   'learning-enhancements.css',
   'progress-panel.css',
+  'preparation.html',
   'p1-zachem.html',
   'p2-git.html',
   'p3-sdd.html',
@@ -87,6 +88,7 @@ const SHARED_FILES = [
   'buttons.css',
   'site-nav-frame.css',
   'site-nav-phone.css',
+  'site-nav-stages.css',
   'site-nav.css',
   'next-step.css',
   'atmosphere.css',
@@ -94,6 +96,7 @@ const SHARED_FILES = [
   'course-motion.css',
   'route-strip.css',
   'help-reference.css',
+  'glossary.css',
   'corporate-resources.css',
   'harness-levels.css',
   'stage-maturity.css',
@@ -162,7 +165,7 @@ export const placeHtml = (html: string, relativeHome: string): string =>
           rewriteAtmosStyles(
             rewriteNavStyles(
               rewriteHome(
-                withNavigationRow(resolveCourseNames(html), courseNavigationRow()),
+                withPartSwitch(withNavigationRow(resolveCourseNames(html), courseNavigationRow())),
                 relativeHome,
               ),
               relativeHome,
@@ -243,6 +246,7 @@ export const planCoursePages = async (): Promise<SiteEntry[]> => {
   for (const name of SHARED_FILES) await copy(source(name), name);
   write('course-motion.js', await bundleMotion());
   write('map-progress.js', await bundlePageScript('map-progress.ts'));
+  write('glossary-filter.js', await bundlePageScript('glossary-filter.ts'));
   if (courseNavigationRow() === 'public') {
     write('index.html', addSocialPreview(placeHtml(await read(source('index.html')), './')));
     write('landing.css', await readLandingCss());
@@ -258,6 +262,7 @@ export const planCoursePages = async (): Promise<SiteEntry[]> => {
     ['harness-levels.html', 'harness-levels.html', './'],
     ['roles.html', 'roles.html', './'],
     ['glossary.html', 'glossary.html', './'],
+    ['reading.html', 'reading.html', './'],
     ['intent-maturity-map.html', 'intent-maturity-map.html', './'],
     ['examples/credit-calculator.html', 'examples/credit-calculator.html', '../'],
   ] as const) {
@@ -282,7 +287,7 @@ export const planCoursePages = async (): Promise<SiteEntry[]> => {
   }
 
   for (const name of PUBLIC_GUIDE_ASSETS) {
-    let content =
+    const content =
       name === 'learning-enhancements.css'
         ? LEARNING_ENHANCEMENT_PARTS.map(
             (part) => `@import url("./learning-enhancements/${part}");`,
@@ -292,7 +297,6 @@ export const planCoursePages = async (): Promise<SiteEntry[]> => {
             // generated parts: the published page gets them put back in.
             await readPageSource(resolve(ROOT, GUIDES, name))
           : await read(resolve(ROOT, GUIDES, name));
-    if (name === 'index.html') content = renderComparisonTable(content);
     write(
       `guides/${name}`,
       name.endsWith('.html')

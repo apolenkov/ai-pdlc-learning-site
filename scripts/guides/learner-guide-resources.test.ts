@@ -287,7 +287,7 @@ await test('each guide reference card keeps one canonical resource link and one 
   );
 });
 
-await test('onUI stays out of learner prerequisites and preparation notes', async () => {
+await test('onUI stays out of learner prerequisites and preparation notes', () => {
   const env = guideContent;
   for (const [id, items] of Object.entries(env.prerequisites)) {
     assert.doesNotMatch(
@@ -299,15 +299,4 @@ await test('onUI stays out of learner prerequisites and preparation notes', asyn
   for (const [id, note] of Object.entries(env.accessPreparation)) {
     assert.doesNotMatch(note, /onUI/iu, `${id}: onUI must not appear in learner preparation notes`);
   }
-  const catalog = await readPageSource('docs/pages/sdlc-development/guides/index.html');
-  const machineWarning =
-    catalog.match(
-      /<aside class="warning machine-install-warning"[^>]*>([\s\S]*?)<\/aside>/u,
-    )?.[1] ?? '';
-  assert.ok(machineWarning, 'the shared machine-install warning must exist on the catalog');
-  assert.doesNotMatch(
-    machineWarning,
-    /onUI/iu,
-    'onUI is author/reviewer tooling, not a learner machine prerequisite',
-  );
 });

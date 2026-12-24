@@ -22,11 +22,8 @@ export const renderExample = (
     : code;
   return `<div class="step-example${long ? ' step-example--long' : ''}">${toolbar}${body}<span class="copy-status" role="status" aria-live="polite"></span></div>`;
 };
-export const renderExamples = (item: LearnerStep) =>
-  [item.example, ...(item.examples ?? [])]
-    .filter(Boolean)
-    .map((example) => renderExample(example, 'strong', true, example?.i18nPre))
-    .join('');
+export const renderExamples = (examples: readonly (GuideExample | undefined)[]) =>
+  examples.map((example) => renderExample(example, 'strong', true, example?.i18nPre)).join('');
 export const renderPlatformActions = (platformActions: LearnerStep['platformActions']) =>
   platformActions
     ? `<details class="step-platforms"><summary>Actions in GitLab</summary><div aria-label="Separate actions in GitLab">${([['GitLab · Merge Request', platformActions.gitlab]] satisfies [string, string[]][]).map(([label, actions]) => `<section><h4>${label}</h4><ol>${actions.map((action) => `<li>${action}</li>`).join('')}</ol></section>`).join('')}</div></details>`

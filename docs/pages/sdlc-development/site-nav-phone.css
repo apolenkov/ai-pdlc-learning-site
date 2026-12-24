@@ -15,19 +15,20 @@
   :root:root body :not(nav, nav *, table, table *, pre, pre *) { overflow-wrap: anywhere; }
   :root:root body table { overflow-wrap: break-word; }
   :root:root body :not(nav, nav *, code, pre, pre *) { hyphens: auto; hyphenate-limit-chars: 14 5 5; }
-  :root:root body :is(.model-label, .step-example > .example-toolbar > :first-child) { overflow-wrap: break-word; }
+  /* A command, a name or a hash is read as it is typed: an added hyphen changes it. The property is inherited,
+     so code and names say so themselves. */
+  :root:root body :is(code, code *, pre, pre *, kbd, .nobr-flag, .meta-token) { hyphens: manual; }
+  :root:root body :is(.model-label, .copy-example, .prep-fold > summary, .prep-fold > summary *, .step-example > .example-toolbar > :first-child) { overflow-wrap: break-word; }
   /* Laid out as a row, the text of a button shrinks to single letters. */
   :root .step-copy .step-link { display: inline-block; padding-block: 10px; }
-  :root:root body :is(.step-result code, .step-why code, .intent-page p code, .nobr-flag, .meta-token, .hero-title span) {
+  :root:root body :is(.step-result code, .step-why code, .nobr-flag, .meta-token, .hero-title span) {
     display: inline-block; max-width: 100%; white-space: normal;
   }
   /* The longest word of a heading fits the line at 160 %: Chrome does not hyphenate capitalised English words. */
   :root body .hero h1 { font-size: var(--course-text-h1-xs); line-height: 1.2; }
-  :root body .route-card h2 { font-size: var(--course-text-lead); line-height: 1.2; }
   :root .step-list .step-copy > h3 { font-size: var(--course-text-lead); }
-  :root .route-page .route-card { padding: 16px; }
 
-  :root body :is(.model-label, .intro-actions a, .repo-link) { white-space: normal; }
+  :root body :is(.model-label, .repo-link) { white-space: normal; }
   :root .repo-title { flex-wrap: wrap; }
   :root :is(.repo-core, .repo-services) { grid-template-columns: minmax(0, 1fr); }
 
@@ -38,18 +39,12 @@
   :root .slide-title { line-height: 1.15; }
 
   /* Heading and the text under it. */
-  :root :is(.route-card, .team-practice, .maturity-levels__head) :is(h2, h3) + p,
-  :root :is(.route-card, .team-practice) p + p { margin-top: 14px; }
   :root .hero h1 + p { margin-top: 20px; }
   /* Blocks that stood close together: a font with a tall line would touch the next one. */
   :root .card > .lesson-outcome, :root .calculator-page .result-kicker { margin-bottom: 10px; }
-  :root .course-figure__sequence li > span, :root .sdlc-overview__current > span { margin-top: 6px; }
-  :root :is(.course-surface, .comparison) :is(ul, ol) > li + li { margin-top: 10px; }
   :root .resource-card__request > .resource-steps + p { margin-top: 12px; }
-  :root .route-outcome h2 + p { margin-top: 12px; }
   :root .calculator-page :is(.result, .rule-card, .readiness-card) h2 { margin-bottom: 12px; }
   :root .slide h3 { margin-bottom: 14px; }
-  :root .route-outcome li > strong { display: block; margin-bottom: 10px; }
   :root :is(.file-tile, .process-layer-label) > span { margin-top: 8px; }
   :root .file-grid { grid-template-columns: minmax(0, 1fr); }
   :root .maturity-ribbon li { gap: 8px; }
@@ -64,28 +59,30 @@
   /* The copy button stands above its command: inside the block, larger letters pushed it over the text. */
   :root .terminal-copy > .example-toolbar { justify-content: flex-end; margin-bottom: 6px; }
   :root .terminal-copy .copy-example { position: static; }
-  :root .level-card h4 { margin-bottom: 12px; }
-  :root .route-links small { margin-top: 10px; }
   :root .bottleneck-callout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   :root :is(.service-item, .maturity-ribbon) { grid-template-columns: minmax(0, 1fr); }
   :root .visual-kicker { display: grid; gap: 6px; }
   :root .course-figure__table caption { width: calc(100vw - 112px); }
   :root .step-instructions { --action-list-indent: 22px; }
-  :root :is(.course-figure__sequence, .workspace-map__flow, .step-actions li > :is(ul, ol)) { padding-inline: 22px 0; }
-  :root :is(.level-head, .context-version) { display: flex; flex-wrap: wrap; }
+  :root :is(.workspace-map__flow, .step-actions li > :is(ul, ol)) { padding-inline: 22px 0; }
+  :root .level-head { display: flex; flex-wrap: wrap; }
   /* Questions and answers: the answer goes under its question. */
   :root .meta-content--example > table:not(:has(th:nth-child(3))),
   :root .meta-content--example > table:not(:has(th:nth-child(3))) :is(tbody, tr, td) { display: block; }
   :root :is(.meta-content--example > table:not(:has(th:nth-child(3))), #step-resources) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   :root .meta-content--example > table:not(:has(th:nth-child(3))) td:first-child { padding-bottom: 0; border-bottom: 0; font-weight: 700; }
+  /* A table among the answers of a step: each row becomes a block with its question on top. */
+  :root .step-trouble table,
+  :root .step-trouble table :is(caption, tbody, tr, td) { display: block; }
+  :root .step-trouble thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  :root .step-trouble tr { padding-block: 10px; border-top: 1px solid var(--course-line); }
+  :root .step-trouble td { padding: 2px 0; border: 0; overflow-wrap: anywhere; }
+  :root .step-trouble td:first-child { font-weight: 700; }
   :root .bottleneck-callout { padding: 14px; }
   :root .loop li { gap: 10px; padding: 12px; }
   :root .mockup-gitlab { padding: 12px 8px; }
   :root .step-copy .mockup-gitlab__reviewers { padding: 0; }
-  :root:root .team-practice ol, :root .route-page #implementation ol { padding-inline: 22px 0; }
-  :root .specification-bridge { padding: 16px 12px; }
   :root .opening-context { grid-template-columns: minmax(0, 1fr); }
-  :root .comparison th:first-child { width: 14.5rem; }
   :root .step-instructions h4 { margin-block: 18px 12px; }
 
   /* Lists and notes. */

@@ -1,34 +1,14 @@
 import courseNames from '../../course-names.json' with { type: 'json' };
 import type { LearnerGuide } from '../../../../../scripts/learner-guide-types.ts';
 import { intentFigure } from './intent-figure.ts';
+import { check } from './stage-i1-check.ts';
 
 export const stage: LearnerGuide = {
   title: courseNames.guides['i1'].title,
   summary: 'Input: the original request and the answers to the questions.',
   output:
     "The “Problem”, “Outcome”, and “Success Measures” sections are filled in. The user's problem is clear and has no ready-made solution, the impact is given with a number and a check date, and every number has a recorded measurement method.",
-  check: [
-    {
-      id: 'problem-user-words',
-      text: "The problem is written in the user's words and contains no ready-made solution.",
-    },
-    {
-      id: 'outcome-describes-change',
-      text: 'The outcome describes what a person will be able to do after the change.',
-    },
-    {
-      id: 'impact-number',
-      text: 'The impact is stated as a number: metric, “before” value, target, check date, measurement method, responsible person.',
-    },
-    {
-      id: 'measurement-method-deadline',
-      text: 'No unknown number is made up; instead, the measurement method, the responsible person, and the deadline are recorded.',
-    },
-    {
-      id: 'writer-and-approver',
-      text: 'It is clear who writes and who approves: the product owner writes, and the analyst helps with questions.',
-    },
-  ],
+  check,
   tools: ['Markdown'],
   roles: [
     'The product owner writes and approves intent.md; the analyst helps with questions, boundaries, and verifiability.',
@@ -110,7 +90,10 @@ export const stage: LearnerGuide = {
           rows: [
             [
               { title: 'Problem', lines: ["in the user's words", 'without a ready-made solution'] },
-              { title: 'Outcome', lines: ['what a person will be able to do', 'after the change'] },
+              {
+                title: 'Outcome',
+                lines: [['what a person will be able to do', 'after the change']],
+              },
               {
                 title: 'Success Measures',
                 lines: [

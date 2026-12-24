@@ -122,7 +122,6 @@
   --course-paper-warm: #f7f4ec;
   --course-line-blue: #648da5;
   --course-line-blue-soft: #9bb6c5;
-  --course-mask-ink: #000;
   --course-paper-template: #fbfaf4;
   --course-ink-soft: #5b6560;
   --course-paper-dim: #efede6;
@@ -187,8 +186,6 @@
   --course-shade-black-2: rgb(0 0 0 / .025);
   --course-shade-black-28: rgb(0 0 0 / .28);
   --course-shade-black-20: rgb(0 0 0 / .2);
-  --course-team-plum-8: rgb(118 84 116 / .08);
-  --course-poster-route-17: rgba(23, 43, 38, .17);
   --course-overlay-70: rgba(20, 24, 28, .7);
   /* Presentation deck. */
   --course-deck-paper: #f3f0e8;

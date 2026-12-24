@@ -107,7 +107,7 @@ export const requirementsProcess: ReferenceGlossaryGroup = {
     {
       term: 'Merge request (MR)',
       definition:
-        'A proposal to merge changes from one branch into another (called a pull request in GitHub). Reviewers inspect the diff and leave comments. The product owner approves a requirements request; the tech lead accepts a code request after review.',
+        'A proposal to merge changes from one branch into another (called a pull request, PR, in GitHub). Reviewers inspect the diff and leave comments. The product owner approves a requirements request; the tech lead accepts a code request after review.',
     },
     {
       term: 'Fork',

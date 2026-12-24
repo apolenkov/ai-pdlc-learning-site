@@ -46,7 +46,6 @@ const PRODUCTS = [
   'SSDF',
   'Temporal',
   'VS Code',
-  'VS Code, OpenSpec CLI, Markdown',
   'Visual Studio Code',
   'Windows / VDI',
   'Word',
@@ -160,7 +159,6 @@ const INTERFACE = [
   'Changes',
   'Clone',
   'Clone Git Repository...',
-  'Clone ←',
   'Cmd+K',
   'Cmd+S',
   'Cmd+Shift+P',
@@ -222,9 +220,7 @@ const INTERFACE = [
   'Publish Branch',
   'Publish Branch / Push',
   'Pull',
-  'Pull ←',
   'Push',
-  'Push →',
   'Re-request review',
   'Resolve conflicts',
   'Resolve thread',
@@ -298,7 +294,6 @@ const IDENTIFIERS = [
   'git tag',
   'intent-1.md',
   'intent-2.md',
-  'intent-template.md',
   'intent.md',
   'intents/',
   'intents/clear-calculation-result.md',
@@ -351,6 +346,7 @@ export const KEPT_ON_PAGES: ReadonlySet<string> = new Set([
 
 /** File and branch names, commit messages and command output of the practice: they are the same in the Hebrew edition. */
 export const KEPT_IN_HEBREW: ReadonlySet<string> = new Set([
+  'Add empty-result boundary',
   'First version of intent',
   'Merge other-boundary',
   'draft.txt',
@@ -360,12 +356,11 @@ export const KEPT_IN_HEBREW: ReadonlySet<string> = new Set([
 /** Strings of the browser scripts that no reader sees: selectors, keys, events, errors for the developer. */
 export const SCRIPT_CODE: ReadonlySet<string> = new Set([
   '#course-map [data-route-id]',
-  '(hover: hover) and (pointer: fine)',
   '(prefers-reduced-motion: reduce)',
   '.deck-topbar, .deck-progress, .deck, .skip-link',
   '.shell, .page-shell, .reference-shell, .stage-maturity, main',
   '.step-example, .terminal-copy',
-  '.step-list > li, .course-map__step, .route-card',
+  '.step-list > li, .course-map__step',
   '0px 0px -8% 0px',
   ':scope > #implementation',
   ':scope > .course-route',

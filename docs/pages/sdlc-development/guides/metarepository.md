@@ -33,7 +33,7 @@ Store is an OpenSpec mechanism for requirements shared across code repositories.
 <figure class="meta-diagram" aria-label="The product metarepository, two code repositories, and a shared requirements Store">
   <div class="meta-root">
     <h3 class="meta-token">meta-repo</h3>
-    <p>Product context <code class="meta-token">a</code>, rules, and links: README.md, AGENTS.md, CONTEXT.md, product.yaml, services.lock.yaml.</p>
+    <p>Product context <code class="meta-token">a</code>, rules, and links: README.md, AGENTS.md, CONTEXT.md, product.yaml, services.lock.yaml (pinned service versions).</p>
   </div>
   <div class="meta-branches">
     <article class="meta-branch">
@@ -160,7 +160,7 @@ You will see: `OpenSpec root: ok`, `Metadata: ok`, `Issues: none`.
 
 **Two cautions.** Add the `store:` line before running `openspec init`: otherwise, init will create its own `specs/` and `changes/`, and OpenSpec will report `…declares store 'product-specs', but this directory is a real OpenSpec root; the declaration is ignored.`
 
-Use one checkout directory per Store on each machine. A second Store clone or worktree with the same ID cannot be registered (`already registered … One checkout per store id`). Switch between the requirements and archive branches in that one checkout. Code repositories on your machine read whichever Store branch is currently checked out.
+Use one checkout directory per Store on each machine. A second Store clone or worktree (an extra working folder) with the same ID cannot be registered (`already registered … One checkout per store id`). Switch between the requirements and archive branches in that one checkout. Code repositories on your machine read whichever Store branch is currently checked out.
 
 OpenSpec Store support is in beta, so commands and formats may change between versions. OpenSpec does not fetch or push the Store itself. Before work, run `git pull`, then commit and `git push`.
 

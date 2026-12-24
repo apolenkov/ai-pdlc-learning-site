@@ -1,6 +1,6 @@
+import type { GuideId } from '../../../../../../scripts/learner-guide-types.ts';
 import courseNames from '../../../course-names.json' with { type: 'json' };
 import { courseStepLabel } from '../../content/references.ts';
-import type { GuideId } from '../../../../../../scripts/learner-guide-types.ts';
 
 export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
   observation: [
@@ -118,11 +118,11 @@ export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
     ],
     [
       'Metarepository',
-      "the product's shared repository: context, Intents, rules for the model, and links to services. In the course example, it also holds the requirements (openspec/); in the production model, requirements are kept in a separate Store",
+      "the product's shared repository: context, Intents, rules for the model, and links to services. In the course example, it also holds the requirements (openspec/); in the production model, requirements are kept in a separate repository (Store)",
     ],
     [
       'Course practice',
-      `from step ${courseStepLabel('1')} to step ${courseStepLabel('5')}, then one of two branches: 6a or 6b. Step 7, the “Development workshop” course, is taken separately, after the analysis course`,
+      `from step ${courseStepLabel('1')} to step ${courseStepLabel('5')}, then one of two branches: 6a or 6b. The Implementation stage, the “Development workshop” course, is taken separately, after the analysis course`,
     ],
     [
       'Intent (intent.md)',
@@ -216,7 +216,10 @@ export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
       'confirmation from the product owner on the latest version; reviewer comments do not count as approval',
     ],
     ['OpenSpec', 'the format of requirements and change history'],
-    ['Change', 'the proposal, requirements delta, and plan; design.md — when the criteria apply'],
+    [
+      'Change',
+      'the proposal, the requirements delta (what changes), and the plan; design.md — when the criteria apply',
+    ],
   ],
   '3-star': [
     ['planning-provenance', 'a file with a provenance record: where the planned changes came from'],
@@ -258,7 +261,7 @@ export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
     ['Scenario', 'a testable example: data, action, expected result'],
     [
       'Form check',
-      'a check of document structure with OpenSpec tools; review checks the meaning against the <a href="index.html#acceptance-rule">acceptance rule</a>',
+      'a check of document structure with OpenSpec tools; review checks the meaning against the <a href="s2-review.html#acceptance-rule">acceptance rule</a>',
     ],
   ],
 };

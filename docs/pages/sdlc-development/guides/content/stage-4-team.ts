@@ -7,6 +7,7 @@ import { steps as teamDaySteps } from './stage-4-team-step-team-day.ts';
 import { steps as repositoriesSteps } from './stage-4-team-step-repositories.ts';
 import { steps as setupSteps } from './stage-4-team-step-setup.ts';
 import { steps as timelineSteps } from './stage-4-team-step-timeline.ts';
+import { check } from './stage-4-team-check.ts';
 
 export const stage: LearnerGuide = {
   corporate:
@@ -19,29 +20,21 @@ export const stage: LearnerGuide = {
     '<p>Step 5 “Product context” is the course goal. To understand why it matters, look at the whole product team: the product owner, analyst, tech lead, architect, developer, and model. Everyone works with one metarepository instead of second-hand summaries.</p>',
   tools: [],
   roles: [
-    'The product owner approves the idea and the requirements change; the analyst drives the change; the tech lead checks feasibility, accepts the code and merges as Maintainer; the architect joins when triggers apply or in a dispute, writes design.md (ADR) and may be shared across several products; the developer receives the handoff; the model does not give approvals.',
+    'The product owner approves the idea and the requirements change.',
+    'The analyst drives the change.',
+    'The tech lead checks feasibility, accepts the code and merges as Maintainer.',
+    'The architect joins when data, integrations, security or performance require it, or in a dispute, and writes design.md (ADR). One architect may work on several products.',
+    'The developer receives the accepted change.',
+    'The model does not give approvals.',
   ],
   steps: [...goalSteps, ...teamDaySteps, ...repositoriesSteps, ...setupSteps, ...timelineSteps],
   output:
     'Target picture for step 5 of the course: roles, repository layout, permissions, the merge request template, and the three stages and four merge requests of one change.',
-  check: [
-    { id: 'why-metarepository', text: 'I can explain why a product meta-repository is needed.' },
-    { id: 'six-roles-review', text: 'I can name six roles and the part each one plays in review.' },
-    {
-      id: 'repository-layouts',
-      text: 'I can tell the single-repository layout apart from the “meta-repo and services” layout.',
-    },
-    {
-      id: 'gitlab-checks-agreement',
-      text: 'I know what GitLab CE checks by itself and what relies on agreement and the MR template.',
-    },
-    { id: 'next-step-five', text: `Next: step ${courseStepLabel('5')}.` },
-  ],
+  check,
   learning: [
     'Explain why step 5 “Product context” is needed.',
     'Name the team roles and their approvals.',
     'Choose a repository layout and name what the tech lead configures.',
   ],
-  application:
-    'Use the target picture to discuss roles, permissions and MR order with the team before the first change.',
+  application: `Use the target picture to discuss roles, permissions and MR order with the team before the first change. Next: step ${courseStepLabel('5')}.`,
 };

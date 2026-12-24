@@ -7,7 +7,7 @@
   "In VS Code: open the new folder via File → Open Folder. In the terminal, from the parent folder:": "В VS Code: откройте созданную папку через File → Open Folder. В терминале родительской папки:",
   "You will see the terminal prompt with the folder name.": "Увидите приглашение терминала с именем папки.",
   "In VS Code: find the commit in Source Control Graph": "В VS Code: в Source Control Graph найдите коммит",
-  ". Choose Checkout (Detached), then Git: Create Branch... and enter": ". Выберите Checkout (Detached), затем Git: Create Branch... и задайте имя",
+  ". Choose Checkout (Detached) to open that commit, then Git: Create Branch... and enter": ". Выберите Checkout (Detached), чтобы открыть этот коммит, затем Git: Create Branch... и задайте имя",
   "You will see a message about switching to the new branch.": "Увидите сообщение о переключении на новую ветку.",
   "Install the project dependencies. In the terminal:": "Установите зависимости проекта. В терминале:",
   "You will see the packages install without errors.": "Увидите установку пакетов без ошибок.",
@@ -67,8 +67,10 @@
   "and three planning skills:": "и три навыка планирования:",
   ". If you use OpenCode on a personal computer, connect it following the corporate instructions.": ". Если пользуетесь OpenCode на личном компьютере, подключите его по корпоративной инструкции.",
   "In VS Code, update": "В VS Code обновите",
-  ": replace only the current stage's rules section with the block below; keep the commands, conventions and other restrictions. The model reads": ": замените только раздел правил текущего этапа блоком ниже; команды, соглашения и остальные запреты сохраните. Модель читает",
+  ": replace only the item that starts with": ": замените только пункт, который начинается словами",
+  "with the block below; keep the commands, conventions and other restrictions. The model reads": "блоком ниже; команды, соглашения и остальные запреты сохраните. Модель читает",
   "on every call, so the file sets the boundaries of the stage: what is and is not allowed right now; in particular, doing the step for the learner is not allowed. Why this file is needed is explained in": "при каждом вызове, поэтому файл задаёт границы этапа: что сейчас можно и нельзя, в частности нельзя выполнять шаг за ученика. Зачем нужен этот файл — в",
   "preparation “Metarepository”, section “README.md, AGENTS.md and CONTEXT.md”": "подготовке «Мета-репозиторий», раздел «README.md, AGENTS.md и CONTEXT.md»",
-  "In the same place, update the current stage section in": "Там же обновите раздел текущего этапа в"
+  "In the same place, add this line to": "Там же добавьте строку в",
+  "under the title:": "под заголовком:"
 }

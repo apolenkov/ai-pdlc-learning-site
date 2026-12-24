@@ -11,6 +11,7 @@ import { EXAMPLE_MARKDOWN } from '../../guides/guide-content.ts';
 import * as russian from './page-next-step.ts';
 import { importEnglishEdition } from '../../i18n/edition/english.ts';
 import { pageOutputPaths } from '../build/pages-route-manifest.ts';
+import { COURSE_STAGES, PREPARATION } from '../navigation/course-stages.ts';
 
 const LOCALES = ['ru', 'en', 'he'] as const;
 type Locale = (typeof LOCALES)[number];
@@ -45,10 +46,6 @@ const NAVIGATION_EXCEPTIONS = new Map<string, string>([
   [
     'analytics-process-sdd.html',
     'presentation deck: its Next button turns slides, not a course step; the return to the map is checked',
-  ],
-  [
-    'observation-maturity-map.html',
-    'the last maturity map of the route: there is no next stage, and its menu returns to the map',
   ],
 ]);
 
@@ -93,12 +90,6 @@ const isReturnToMap = (entryPath: string, href: string): boolean => {
   return path === `${locale}/index.html` && fragment === '#sdlc';
 };
 
-const stageNextText: Record<Locale, RegExp> = {
-  ru: /^Следующий этап:/u,
-  en: /^Next stage:/u,
-  he: /^(?:השלב הבא:|שלב הבא:)/u,
-};
-
 const hasReturnToMap = (entryPath: string, html: string): boolean =>
   anchorsIn(html).some((anchor) => anchor.href && isReturnToMap(entryPath, anchor.href));
 
@@ -110,12 +101,10 @@ const hasFooterNext = (html: string): boolean => {
   );
 };
 
-const hasStageNext = (html: string, locale: Locale): boolean => {
-  const nav = /<nav class="stage-maturity__next"[^>]*>([\s\S]*?)<\/nav>/u.exec(html)?.[1];
-  return (
-    nav !== undefined &&
-    anchorsIn(nav).some((anchor) => !!anchor.href && stageNextText[locale].test(anchor.text))
-  );
+/** A maturity map leads to the lessons of its own stage: the other part of the switch. */
+const hasLearningPart = (html: string, learning: string): boolean => {
+  const nav = /<nav class="part-switch"[^>]*>([\s\S]*?)<\/nav>/u.exec(html)?.[1];
+  return nav !== undefined && anchorsIn(nav).some((anchor) => anchor.href === `./${learning}`);
 };
 
 const hasHeroStart = (html: string): boolean =>
@@ -126,11 +115,6 @@ const hasHeroStart = (html: string): boolean =>
 const hasMetaRouteNext = (html: string): boolean =>
   /<nav class="meta-route"[^>]*>[\s\S]*?<a\b[^>]*\brel="next"[^>]*>/u.test(html);
 
-const hasIntentRouteLinks = (html: string): boolean => {
-  const links = /<div class="route-links">([\s\S]*?)<\/div>/u.exec(html)?.[1];
-  return links !== undefined && anchorsIn(links).some((anchor) => !!anchor.href);
-};
-
 const stageTrack = (html: string): string =>
   /<ol class="route-track"[^>]*>([\s\S]*?)<\/ol>/u.exec(html)?.[1] ?? '';
 
@@ -140,14 +124,16 @@ const everyStageOpens = (html: string): boolean => {
   return stages.length === 7 && stages.every((stage) => anchorsIn(stage).some((link) => link.href));
 };
 
-const hasNextStep = (_entryPath: string, page: string, html: string, locale: Locale): boolean => {
+/** Course pages that open their first lesson with the button of the first screen. */
+const COURSE_STARTS = new Set(['guides/index.html', 'guides/intent.html', PREPARATION.learning]);
+
+const hasNextStep = (page: string, html: string): boolean => {
   if (hasFooterNext(html)) return true;
-  if (hasStageNext(html, locale)) return true;
   if (hasMetaRouteNext(html)) return true;
   if (page === 'index.html') return everyStageOpens(html);
-  if ((page === 'guides/index.html' || page === 'guides/intent.html') && hasHeroStart(html))
-    return true;
-  return page === 'intent-maturity-map.html' && hasIntentRouteLinks(html);
+  if (COURSE_STARTS.has(page)) return hasHeroStart(html);
+  const stage = COURSE_STAGES.find(({ levels }) => levels === page);
+  return stage !== undefined && hasLearningPart(html, stage.learning);
 };
 
 const assertPageNavigation = (locale: Locale, page: string, html: string): void => {
@@ -155,11 +141,11 @@ const assertPageNavigation = (locale: Locale, page: string, html: string): void 
   const entryPath = `${locale}/${page}`;
   if (page !== 'index.html')
     assert.ok(hasReturnToMap(entryPath, html), `${entryPath}: return to the map is missing`);
-  if (page === 'analytics-process-sdd.html' || page === 'observation-maturity-map.html') {
+  if (page === 'analytics-process-sdd.html') {
     assert.ok(exception, 'every next-step exception has an explicit reason');
     return;
   }
-  assert.ok(hasNextStep(entryPath, page, html, locale), `${entryPath}: next step is missing`);
+  assert.ok(hasNextStep(page, html), `${entryPath}: next step is missing`);
 };
 
 const contentHtml = (path: string): string => {
@@ -171,9 +157,9 @@ const contentHtml = (path: string): string => {
 const normalized = (value: string): string => value.replace(/\s+/gu, ' ').trim();
 
 await test('every content page on three languages has a map return and a next step', () => {
-  assert.equal(contentPages.length, 48, 'the public content inventory has 48 pages');
-  assert.equal(NEXT_STEP_PAGE_PATHS.length, 18, 'eighteen example and reference targets');
-  assert.equal(NAVIGATION_EXCEPTIONS.size, 3, 'three service pages keep an explicit reason');
+  assert.equal(contentPages.length, 51, 'the public content inventory has 51 pages');
+  assert.equal(NEXT_STEP_PAGE_PATHS.length, 19, 'nineteen example and reference targets');
+  assert.equal(NAVIGATION_EXCEPTIONS.size, 2, 'two service pages keep an explicit reason');
   for (const [page, reason] of NAVIGATION_EXCEPTIONS) assert.ok(reason.trim().length > 0, page);
   for (const locale of LOCALES)
     for (const page of contentPages)
@@ -184,9 +170,25 @@ await test('the first page has one entry to each target', () => {
   for (const locale of LOCALES) {
     const html = contentHtml(`${locale}/index.html`);
     const main = /<main\b[^>]*>([\s\S]*?)<\/main>/u.exec(html)?.[1] ?? '';
-    const targets = anchorsIn(main).flatMap((link) => (link.href ? [link.href] : []));
+    // The line before the stages leads to the page of the preparation, like the button of the first screen.
+    const prep = /<p class="stages__prep">[\s\S]*?<\/p>/u.exec(main)?.[0] ?? '';
+    assert.deepEqual(
+      anchorsIn(prep).map((link) => link.href),
+      ['./guides/preparation.html'],
+      `${locale}: the preparation line`,
+    );
+    const help = /<section [^>]*id="help"[\s\S]*?<\/section>/u.exec(main)?.[0] ?? '';
+    assert.match(help, /href="\.\/glossary\.html"/u, `${locale}: the reference section is read`);
+    assert.doesNotMatch(help, /guides\/p\d-/u, `${locale}: it repeats no preparation guide`);
+    assert.ok(
+      main.indexOf(prep) < main.indexOf('<ol class="route-track"'),
+      `${locale}: the preparation stands before the stages`,
+    );
+    const targets = anchorsIn(main.replace(prep, '')).flatMap((link) =>
+      link.href ? [link.href] : [],
+    );
     assert.ok(targets.length > 10, `${locale}: the first page links are read`);
-    // The stage track opens both courses; the sections below keep only other links.
+    // The stage cards open both parts of each stage; the section below keeps only other links.
     assert.deepEqual(
       targets.filter((target, index) => targets.indexOf(target) !== index),
       [],
@@ -209,7 +211,7 @@ await test('the first page has one entry to each target', () => {
 
 await test('example and reference next links follow the first route step that links to the page', () => {
   const plan = planNextSteps();
-  assert.equal(plan.size, 18);
+  assert.equal(plan.size, 19);
   const unreferenced = [...plan.values()]
     .filter((item) => item.referrer === null)
     .map((item) => item.page)
@@ -218,6 +220,7 @@ await test('example and reference next links follow the first route step that li
     'glossary.html',
     'guides/examples/credit-calculator-intents/README.html',
     'guides/examples/intent-plan/weak-intent.html',
+    'reading.html',
     'roles.html',
   ]);
   for (const next of plan.values()) {
@@ -266,21 +269,26 @@ await test('example and reference next links follow the first route step that li
   }
 });
 
-await test('the last maturity map has no map link in its route nav and returns through the menu', () => {
-  for (const locale of LOCALES) {
-    const path = `${locale}/observation-maturity-map.html`;
-    const html = contentHtml(path);
-    const nav = /<nav class="stage-maturity__next"[^>]*>([\s\S]*?)<\/nav>/u.exec(html)?.[1];
-    assert.ok(nav, `${path}: maturity route nav`);
-    const links = anchorsIn(nav);
-    assert.equal(links.length, 1, `${path}: only the previous stage remains`);
-    assert.match(links[0]?.text ?? '', /^(?:← Предыдущий этап:|← Previous stage:|→ שלב קודם:)/u);
-    assert.ok(
-      links.every((link) => resolveLink(path, link.href).path !== `${locale}/index.html`),
-      `${path}: no second map link in the route nav`,
-    );
-    assert.ok(hasReturnToMap(path, html), `${path}: map return`);
-  }
+await test('every maturity map leads to its lessons and returns to the map through the menu', () => {
+  for (const locale of LOCALES)
+    for (const { levels, learning } of COURSE_STAGES) {
+      const path = `${locale}/${levels}`;
+      const html = contentHtml(path);
+      assert.ok(hasLearningPart(html, learning), `${path}: the lessons of the stage`);
+      const menu = /<nav\b[^>]*data-global-nav[\s\S]*?<\/nav>/u.exec(html)?.[0] ?? '';
+      const main = html.replace(menu, '');
+      assert.ok(
+        anchorsIn(main).every(
+          (link) => resolveLink(path, link.href).path !== `${locale}/index.html`,
+        ),
+        `${path}: no second map link`,
+      );
+      assert.ok(hasReturnToMap(path, menu), `${path}: map return`);
+      const broken = html.replace(/<nav class="part-switch"[\s\S]*?<\/nav>/u, '');
+      assert.throws(() => {
+        assertPageNavigation(locale, levels, broken);
+      }, /next step is missing/u);
+    }
 });
 
 await test('removing the next-step block from one content page turns the check red', () => {

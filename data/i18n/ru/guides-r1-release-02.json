@@ -7,7 +7,7 @@
   "Example · release.md for a successful release (learning)": "Пример · release.md успешного выпуска (учебный)",
   "Template · release.md (complete your file)": "Шаблон · release.md (дополните свой файл)",
   "In": "В",
-  "there is a completed record: version and full SHA, learning environment, link to verification.md, checks before and after release, the person’s decision, rollback condition, and a tested way to roll back.": "лежит заполненная запись: версия и полный SHA, учебная среда, ссылка на verification.md, проверки до и после выпуска, решение человека, условие возврата и проверенный способ вернуться.",
+  "a person’s decision and a tested way back are recorded.": "записаны решение человека и проверенный способ вернуться.",
   "If a deviation is found after release, do not bend the return condition to fit the earlier decision: check against the requirement and the tested way back.": "При отклонении после выпуска не подгоняйте условие возврата под прежнее решение: сверьтесь с требованием и проверенным способом вернуться.",
   "Course map": "Карта курса",
   "“Release decision” — a short lesson after the checks: a release record for limit-credit-amount in release.md, version and full SHA, learning environment, checks before and after release, return condition, a tested way back, and decision.": "«Решение о выпуске» — короткий урок после проверок: запись выпуска limit-credit-amount в release.md, версия и полный SHA, учебная среда, проверки до и после выпуска, условие возврата, проверенный способ вернуться и решение.",
@@ -19,9 +19,14 @@
   "Testing and release · Release decision": "Проверка и выпуск · Решение о выпуске",
   "Observable result": "Наблюдаемый результат",
   "Moving between guides": "Переход между инструкциями",
-  "← Back to the learning path": "← К учебному маршруту",
   "Course map →": "Карта курса →",
   "cd <temporary folder>": "cd <временная папка>",
   "git tag -a v<version> -m \"limit-credit-amount <version>\"": "git tag -a v<версия> -m \"limit-credit-amount <версия>\"",
-  "Observing the outcome": "Наблюдение за результатом"
+  "Observing the outcome": "Наблюдение за результатом",
+  "Set a return condition before the release.": "Задавать условие возврата до выпуска.",
+  "Decide by the requirement whether to continue or go back.": "Решать по требованию, продолжать выпуск или вернуться.",
+  "Before your next release, write one return condition you can observe, try the way back, and name who decides.": "Перед своим выпуском запишите одно наблюдаемое условие возврата, проверьте путь назад и назовите, кто решает.",
+  "It is Friday evening, the release is out, and 9 999 ₽ shows the previous payment. With no return condition and no tried way back, the team argues instead of acting.": "Пятница, вечер: выпуск вышел, а на 9 999 ₽ виден прежний платёж. Без условия возврата и проверенного пути назад команда спорит вместо действий.",
+  "Your task": "Ваше задание",
+  "← To the stage map": "← К карте этапов"
 }

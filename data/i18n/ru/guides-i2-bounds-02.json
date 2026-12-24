@@ -1,0 +1,12 @@
+{
+  "Add the exclusion. If you are not sure, ask the product owner and record the question under “Open Questions”.": "Добавьте исключение. Если не уверены, спросите владельца продукта и запишите вопрос в «Открытые вопросы».",
+  "For example: we calculate in the browser and send no data anywhere, with the source, the request and the answers.": "Например: считаем в браузере и никуда не отправляем данные, источник — запрос и ответы.",
+  "A constraint known in advance does not turn into rework later.": "Ограничение, известное заранее, не обернётся переделкой позже.",
+  "Add where the constraint comes from. Without a source it is a question.": "Добавьте, откуда взято ограничение. Без источника это вопрос.",
+  "Each line names who answers, where the question came from and by when, for example: support, the request, the end of the week.": "В каждой строке названо, кто отвечает, откуда вопрос и к какому сроку, например: поддержка, запрос, конец недели.",
+  "Nobody closes a question that has no addressee.": "Вопрос без адресата никто не закроет.",
+  "Add the missing part. With no answer yet, keep it a question and note what blocks it.": "Добавьте недостающее. Пока ответа нет, оставьте вопросом и укажите, что мешает.",
+  "The linter sees that the sections and fields are there. A person reads whether the problem has no solution and the boundaries can be checked.": "Линтер видит, что разделы и поля на месте. Человек читает, нет ли в проблеме решения и можно ли проверить границы.",
+  "A complete but weak document passes the linter too.": "Полный, но слабый документ тоже проходит линтер.",
+  "Read your problem aloud: if it sounds like an order for a button, the structure check will not catch it.": "Прочитайте проблему вслух: если она звучит как заказ кнопки, проверка структуры этого не поймает."
+}

@@ -24,13 +24,13 @@ await test('the route counts as fully marked with every required step, without p
   assert.equal(allRequiredMarked(steps, new Set(main.filter((id) => id !== 'observation'))), false);
 });
 
-await test('the finale lists every number, the film minutes and a link back to the map', () => {
+await test('the finale lists every number, the film minutes and a link back to the stage map', () => {
   const html = renderFinale(steps, new Set(), { totalSeconds: 3192 });
   assert.match(html, /<section class="card card--wide route-finale"/u);
   // Nothing marked yet: the card names the route, it does not claim it is passed.
   assert.match(html, />Маршрут курса</u);
   assert.doesNotMatch(html, /Маршрут пройден/u);
-  assert.match(html, /7 шагов и подготовка: ≈ 54 мин роликов от замысла до кода\./u);
+  assert.match(html, /6 шагов и подготовка: ≈ 54 мин роликов от замысла до кода\./u);
   assert.doesNotMatch(html, /Линия маршрута|ветви без одобрения/u);
   const labels = [...html.matchAll(/<li class="[^"]*" title="[^"]*">([^<]+)<\/li>/gu)].map(
     (match) => match[1],
@@ -48,7 +48,7 @@ await test('the finale lists every number, the film minutes and a link back to t
     '6а',
     '6б',
     'Разработка',
-    '7',
+    'Разработка',
     'Проверка и выпуск',
     'Проверка и выпуск',
     'Проверка и выпуск',
@@ -60,8 +60,15 @@ await test('the finale lists every number, the film minutes and a link back to t
     steps.map((step) => routeLabel(step)),
   );
   assert.match(html, /≈ 54 мин роликов/u);
-  assert.match(html, /href="index\.html#course-map"/u);
+  assert.match(html, /href="\.\.\/index\.html#sdlc">Карта этапов<\/a>/u);
   assert.doesNotMatch(html, /Все шаги отмечены/u);
+});
+
+await test('the finale promises no minutes of film while no film is on the pages', () => {
+  const lead = (route: typeof steps): string | undefined =>
+    /finale__lead">([^<]+)</u.exec(renderFinale(route, new Set(), { totalSeconds: 0 }))?.[1];
+  assert.equal(lead(steps), '6 шагов и подготовка: от замысла до кода.');
+  assert.equal(lead(intentSteps), '4 шага и подготовка: от проблемы до принятого замысла.');
 });
 
 await test('an incomplete finale names the remaining required lessons as links and does not praise the reader', () => {
@@ -100,13 +107,13 @@ await test('the finale plays the success click only when asked, after the last l
   );
 });
 
-await test('the intent finale offers both ways on and the check that this is Intent 1', () => {
+await test('the intent finale offers step 1 of analysis and the check that this is Intent 1', () => {
   const html = renderFinale(intentSteps, new Set(), { totalSeconds: 1200 });
   assert.match(html, />Маршрут курса</u);
   assert.match(html, /4 шага и подготовка: ≈ 20 мин роликов от проблемы до принятого замысла\./u);
   assert.doesNotMatch(html, /от замысла до кода|Линия маршрута|ветви/u);
-  assert.match(html, /href="p1-zachem\.html">Подготовка к анализу<\/a>/u);
-  assert.match(html, /href="s1-git\.html">У меня есть замысел 1 — перейти к шагу 1<\/a>/u);
+  assert.match(html, /href="s1-git\.html">Шаг\u00a01\u00a0· Требования в Git<\/a>/u);
+  assert.equal(html.match(/class="route-finale__map"/gu)?.length, 1, 'one way on');
   assert.match(html, /Проверьте, тот ли это замысел 1:/u);
   assert.match(
     html,

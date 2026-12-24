@@ -197,7 +197,7 @@ await test('introductory blocks lead with open figures and omit implementation',
   assert.equal((life.match(/data-pane=/gu) ?? []).length, 5);
   assert.match(
     renderStrip(STEPS, routeState(STEPS, '1', new Set()), '1'),
-    /course-route__edge--prev" href="p4-metarepository\.html"/u,
+    /course-route__edge--prev" href="i4-accept\.html"/u,
   );
 });
 
@@ -299,7 +299,7 @@ await test('feedback J1–J3: own-project path in 0a, SDD rationale and validate
     sdd,
     /проверяет validate[^<]*форму[^<]*ревью[^<]*владелец продукта, аналитик, техлид[^<]*принимает[^<]*владелец решения/u,
   );
-  assert.match(sdd, /ревью — по <a href="index\.html#acceptance-rule">правилу приёмки<\/a>/u);
+  assert.match(sdd, /ревью — по <a href="s2-review\.html#acceptance-rule">правилу приёмки<\/a>/u);
   assert.doesNotMatch(sdd, /другой аналитик/u, 'review retains all three human roles');
 });
 

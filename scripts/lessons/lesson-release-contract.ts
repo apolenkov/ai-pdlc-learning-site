@@ -7,6 +7,7 @@ import {
   lessonParts,
   type GuideShape,
 } from './lesson-contract-common.ts';
+import { fullRevision } from './lesson-testing-contract.ts';
 
 export const releaseFile = 'openspec/changes/limit-credit-amount/release.md';
 export const expectedFromRequirement =
@@ -17,11 +18,12 @@ export const exampleQuestion =
   'Вопрос примера: какие поля записи доказывают, что выпуск прошёл, а способ вернуться проверен до выпуска?';
 export const learningEnvironment =
   'Учебный пример: события вымышлены. Настоящей среды выпуска у учебного примера нет; учебная среда — ';
-export const exampleCommit = '7c2e9a4b1d3f5e6a8c0b2d4f6a8c0e1b3d5f7a9c';
+/** The released commit is the revision the testing lesson has checked. */
+export const exampleCommit = fullRevision;
 
 const selfCheckPatterns = [
   /^В release\.md записаны версия по SemVer, полный SHA этого выпуска и среда словами\?$/u,
-  /^Ссылка на свой verification\.md из урока 05 ведёт в той же папке, а проверки до выпуска привязаны к коммиту\?$/u,
+  /^Ссылка на свой verification\.md из урока «Тестирование и доказательства» ведёт в той же папке, а проверки до выпуска привязаны к коммиту\?$/u,
   /^Условие возврата — наблюдаемое отклонение, а способ вернуться \(git tag, git revert, npm run check, npm run dev\) проверен до выпуска и записан\?$/u,
   /^Записаны проверка после выпуска, основание из принятого требования и решение продолжить выпуск или остановить и вернуться; его принял человек\?$/u,
   /^Учебная среда названа словами, а настоящая среда выпуска и вымышленные события — как учебные\?$/u,
@@ -121,7 +123,7 @@ const assertTemplate = (content: string): void => {
   );
   assert.doesNotMatch(
     content,
-    /принятое требование, а не|ИИ по (?:вашим|фактам)|git tag|git revert|npm run check|npm run dev|1\.4\.0|7c2e9a4/u,
+    /принятое требование, а не|ИИ по (?:вашим|фактам)|git tag|git revert|npm run check|npm run dev|1\.4\.0|4f2c9a1/u,
     'template has no ready basis, draft, return commands or example values',
   );
   assert.doesNotMatch(
@@ -166,8 +168,8 @@ const assertSelfCheckFields = (example: string, template: string, actions: strin
     );
   assert.match(
     actions,
-    /свой <code>verification\.md<\/code> из урока 05/u,
-    'the learner opens the verification.md from lesson 05',
+    /свой <code>verification\.md<\/code> из урока «Тестирование и доказательства»/u,
+    'the learner opens the verification.md from the testing lesson',
   );
   assert.match(
     actions,

@@ -15,7 +15,7 @@
   "In VS Code: run": "В VS Code: выполните",
   "in the Command Palette. In the terminal:": "в палитре команд. В терминале:",
   "origin information is updated; empty output is fine.": "Сведения origin обновятся; пустой вывод допустим.",
-  "In VS Code: check upstream tracking via": "В VS Code: проверьте привязку через",
+  "In VS Code: check which server branch yours is linked to (upstream) via": "В VS Code: проверьте, с какой веткой на сервере связана ваша (upstream), через",
   ". In the terminal:": ". В терминале:",
   "Expected": "Ожидается",
   ". If upstream is missing or different, stop and check the publication with the organizer.": ". При отсутствии или другом upstream остановитесь и сверьте публикацию с организатором.",

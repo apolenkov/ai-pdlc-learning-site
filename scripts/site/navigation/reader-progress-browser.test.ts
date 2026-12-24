@@ -69,6 +69,7 @@ await test('a click inside a check item link, summary or a text selection change
   const checked = () => page.$eval(firstToggle, (button) => button.getAttribute('aria-checked'));
 
   await page.evaluate(() => {
+    document.querySelector('li[data-check] details')?.setAttribute('open', '');
     const link = document.querySelector('li[data-check] a');
     link?.addEventListener('click', (event) => {
       event.preventDefault();
@@ -77,13 +78,6 @@ await test('a click inside a check item link, summary or a text selection change
   await page.click('li[data-check] a');
   assert.equal(await checked(), 'false', 'a nested link does not toggle the item');
 
-  await page.evaluate(() => {
-    const item = document.querySelector('li[data-check]');
-    item?.insertAdjacentHTML(
-      'beforeend',
-      '<details><summary>Answer</summary><p>Body</p></details>',
-    );
-  });
   await page.click('li[data-check] summary');
   assert.equal(await checked(), 'false', 'a summary does not toggle the item');
 
@@ -140,26 +134,26 @@ type ContinueState = Readonly<{
 
 type PanelState = Readonly<{
   summary: string;
-  video: string;
   actionsShown: boolean;
   message: string;
   passed: readonly string[];
 }>;
 
 const START_ON_MAP: ContinueState = {
-  label: 'Start learning',
+  label: 'Start',
   caption: '',
-  href: 'p1-zachem.html',
+  href: 's1-git.html',
   next: null,
   nextHref: null,
 };
 
+/** Step 1 is passed, so the page of the stage leads to its next step. */
 const CONTINUE_ON_MAP: ContinueState = {
   label: 'Continue',
-  caption: 'Step 1 · Requirements in Git, section 2',
-  href: 's1-git.html#step-02',
-  next: 'Next: Step 2 · Review and agree on requirements',
-  nextHref: 's2-review.html',
+  caption: '',
+  href: 's2-review.html',
+  next: null,
+  nextHref: null,
 };
 
 const readContinue = (page: Page): Promise<ContinueState> =>
@@ -180,12 +174,10 @@ const readContinue = (page: Page): Promise<ContinueState> =>
 const readPanel = (page: Page): Promise<PanelState> =>
   page.evaluate(() => {
     const steps = document.querySelector('#pp-steps');
-    const video = document.querySelector('#pp-video');
     const actions = document.querySelector<HTMLElement>('#pp-actions');
     const message = document.querySelector('#pp-message');
     return {
       summary: steps ? steps.textContent.replace(/\s+/gu, ' ').trim() : '',
-      video: video ? video.textContent.replace(/\s+/gu, ' ').trim() : '',
       actionsShown: actions !== null && actions.hidden === false,
       message: message ? message.textContent.trim() : '',
       passed: [...document.querySelectorAll('#course-map [data-route-id][data-passed]')].map(
@@ -310,7 +302,7 @@ const walkLesson = async (
   });
   const continued = await waitForState(
     () => readContinue(page),
-    (state) => state.label === 'Continue' && state.caption.startsWith('Step 1'),
+    (state) => state.label === 'Continue' && state.href === 's2-review.html',
   );
   const marked = await waitForState(
     () => readPanel(page),
@@ -329,15 +321,21 @@ const checkLandingAndIntent = async (page: Page, origin: string): Promise<void> 
     nextHref: './guides/s2-review.html',
   });
   await page.goto(`${origin}/en/guides/intent.html`, { waitUntil: 'load' });
-  assert.deepEqual(await readContinue(page), START_ON_MAP);
+  assert.deepEqual(await readContinue(page), { ...START_ON_MAP, href: 'i1-effect.html' });
 };
 
 const saveProgressFile = async (page: Page, origin: string): Promise<string> => {
   await page.goto(`${origin}/en/guides/index.html`, { waitUntil: 'load' });
   await waitForState(
     () => readPanel(page),
-    (state) => state.summary.startsWith('1 of 10'),
+    (state) => state.summary === '1 of 6 steps passed',
   );
+  assert.equal(
+    await page.$eval('#pp-save', (button) => button.checkVisibility()),
+    false,
+    'the actions are folded under the line of progress',
+  );
+  await page.click('#pp-steps');
   await installSaveCapture(page);
   await page.click('#pp-save');
   const saved = await waitForState(
@@ -380,7 +378,7 @@ const clearProgress = async (page: Page): Promise<PanelState> => {
   await page.click('#pp-confirm');
   const cleared = await waitForState(
     () => readPanel(page),
-    (state) => state.summary === '0 of 10 required steps passed.',
+    (state) => state.summary === '0 of 6 steps passed',
   );
   assert.deepEqual(cleared.passed, []);
   assert.equal(cleared.message, 'Progress cleared');
@@ -403,9 +401,9 @@ const importFiles = async (page: Page, t: TestContext, saved: string): Promise<v
   await uploadProgress(page, goodPath);
   const loaded = await waitForState(
     () => readPanel(page),
-    (state) => state.summary === '1 of 10 required steps passed.' && state.passed.includes('1'),
+    (state) => state.summary === '1 of 6 steps passed' && state.passed.includes('1'),
   );
-  assert.equal(loaded.message, 'Added 5 progress items');
+  assert.equal(loaded.message, 'Added 6 progress items');
   assert.deepEqual(await readContinue(page), CONTINUE_ON_MAP);
   const badPath = await tempFile(t, 'bad.json', '{');
   await uploadProgress(page, badPath);
@@ -414,9 +412,9 @@ const importFiles = async (page: Page, t: TestContext, saved: string): Promise<v
     (state) => state.message.includes('not a course progress file'),
   );
   assert.equal(bad.message, fileFailure('not-json'));
-  assert.equal(bad.summary, '1 of 10 required steps passed.');
+  assert.equal(bad.summary, '1 of 6 steps passed');
   assert.deepEqual(bad.passed, ['1']);
-  assert.equal((await readContinue(page)).caption, 'Step 1 · Requirements in Git, section 2');
+  assert.deepEqual(await readContinue(page), CONTINUE_ON_MAP);
 };
 
 const checkSecondTab = async (page: Page, origin: string): Promise<void> => {
@@ -435,7 +433,7 @@ const checkSecondTab = async (page: Page, origin: string): Promise<void> => {
   );
   const two = await waitForState(
     () => readPanel(page),
-    (state) => state.summary === '2 of 10 required steps passed.',
+    (state) => state.summary === '2 of 6 steps passed',
   );
   assert.deepEqual([...two.passed].sort(), ['1', '2']);
   await other.close();
@@ -466,13 +464,11 @@ await test('the reader path continues from the map, saves, clears, loads and fol
   await page.setViewport({ width: 1440, height: 900 });
   const cleanPanel = await openCleanMap(page, origin);
   assert.deepEqual(await readContinue(page), START_ON_MAP);
-  assert.equal(cleanPanel.summary, '0 of 10 required steps passed.');
-  assert.match(cleanPanel.video, /^Video: 0 min in passed lessons, \d+ min left\.$/u);
+  assert.equal(cleanPanel.summary, '0 of 6 steps passed');
   assert.deepEqual(cleanPanel.passed, []);
   const { continued, marked } = await walkLesson(page, origin);
   assert.deepEqual(continued, CONTINUE_ON_MAP);
-  assert.equal(marked.summary, '1 of 10 required steps passed.');
-  assert.match(marked.video, /^Video: \d+ min in passed lessons, \d+ min left\.$/u);
+  assert.equal(marked.summary, '1 of 6 steps passed');
   await checkLandingAndIntent(page, origin);
   const saved = await saveProgressFile(page, origin);
   await clearProgress(page);

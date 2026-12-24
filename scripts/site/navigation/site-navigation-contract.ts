@@ -1,15 +1,23 @@
 import courseNames from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
+import type { StagePlace } from './course-stages.ts';
+import { escapeHtml, PUBLIC_ROOT } from './navigation-html.ts';
+import {
+  parsePlaceMark,
+  placeMark,
+  renderPartSwitch,
+  renderStagesMenu,
+  STAGES_MENU_LABELS,
+} from './stages-menu.ts';
 
-/** Build marker resolved to the relative site root for each page. */
-export const PUBLIC_ROOT = '__COURSE_ROOT__';
+export { escapeHtml, PUBLIC_ROOT };
 
-export type SiteSection = 'analysis' | 'intent' | 'help';
+/** What a page is in the menu: a part of a stage, the reference section or nothing. */
+export type MenuPlace = StagePlace | 'help';
 export type NavigationRow = 'public' | 'nested';
 
 export type NavigationTarget = Readonly<{
-  section: SiteSection;
-  /** True on the section's own page: the item is aria-current="page", not "location". */
-  sectionPage?: boolean;
+  /** Pages outside the stages and the reference (examples, the deck) have no current item. */
+  place?: MenuPlace | undefined;
   /** Optional CSS class used by presentation pages. */
   navClass?: string;
   /** Keep page-specific controls (for example slide controls) in the page-actions row. */
@@ -20,53 +28,49 @@ export type NavigationTarget = Readonly<{
   landing?: boolean;
 }>;
 
-type MenuItemId = 'map' | 'intent' | 'analysis' | 'reference';
+type MenuItemId = 'map' | 'reference';
 type NavigationItem = Readonly<{ id: MenuItemId; label: string; href: string }>;
 type CurrentMark = 'page' | 'location';
 
-/*
- * Keep this order: the translation lookup uses the phrase before as context, so
- * Analysis follows Intent and plan and Reference follows Analysis.
- */
+/* Keep this order: the translation lookup uses the phrase before as context. */
 type MenuLabel = MenuItemId | 'menu';
 const LABELS: Readonly<Record<MenuLabel, string>> = {
   map: 'Map',
-  intent: 'Intent and plan',
-  analysis: 'Analysis',
   reference: 'Reference',
   menu: 'Menu',
 };
 
 /** Text of the shared menu: page dictionaries take only these shared phrases. */
-export const MENU_LABELS: readonly string[] = Object.values(LABELS);
-
-const SECTION_ITEM: Readonly<Record<SiteSection, MenuItemId>> = {
-  analysis: 'analysis',
-  intent: 'intent',
-  help: 'reference',
-};
+export const MENU_LABELS: readonly string[] = [...Object.values(LABELS), ...STAGES_MENU_LABELS];
 
 const mapRoot = (row: NavigationRow): string =>
   row === 'nested' ? `${PUBLIC_ROOT}../` : PUBLIC_ROOT;
 
-const navigationItems = (target: NavigationTarget): readonly NavigationItem[] => {
+const navigationItems = (
+  target: NavigationTarget,
+): Readonly<Record<MenuItemId, NavigationItem>> => {
   const root = mapRoot(target.row ?? 'public');
-  return [
-    { id: 'map', label: LABELS.map, href: target.landing ? './' : `${root}#sdlc` },
-    { id: 'intent', label: LABELS.intent, href: `${PUBLIC_ROOT}guides/intent.html` },
-    { id: 'analysis', label: LABELS.analysis, href: `${PUBLIC_ROOT}guides/index.html` },
-    {
+  return {
+    map: { id: 'map', label: LABELS.map, href: target.landing ? './' : `${root}#sdlc` },
+    reference: {
       id: 'reference',
       label: LABELS.reference,
       href: target.landing ? '#help' : `${root}#help`,
     },
-  ];
+  };
 };
 
 const currentMark = (id: MenuItemId, target: NavigationTarget): CurrentMark | undefined => {
   if (target.landing) return id === 'map' ? 'page' : undefined;
-  if (id !== SECTION_ITEM[target.section]) return undefined;
-  return target.sectionPage ? 'page' : 'location';
+  return id === 'reference' && target.place === 'help' ? 'location' : undefined;
+};
+
+const stagePlace = ({ place, landing }: NavigationTarget): StagePlace | undefined =>
+  landing || place === 'help' ? undefined : place;
+
+const navigationPlace = ({ place, landing }: NavigationTarget): string => {
+  if (landing || place === undefined) return '';
+  return ` data-place="${place === 'help' ? place : placeMark(place)}"`;
 };
 
 /** The row the build writes: `COURSE_NAV=nested` for a course nested in another site's catalog. */
@@ -75,14 +79,6 @@ export const courseNavigationRow = (value = process.env.COURSE_NAV): NavigationR
   if (value === 'nested') return 'nested';
   throw new Error(`COURSE_NAV must be public or nested, not ${value}`);
 };
-
-export const escapeHtml = (value: string): string =>
-  value
-    .replaceAll('&', '&amp;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;');
 
 const renderLink = (item: NavigationItem, target: NavigationTarget): string => {
   const isMap = item.id === 'map';
@@ -108,14 +104,17 @@ export const MORE_TOGGLE_HANDLER =
   "this.setAttribute('aria-expanded',open)";
 
 export const renderSiteNavigation = (target: NavigationTarget): string => {
-  const links = navigationItems(target)
-    .map((item) => renderLink(item, target))
-    .join('');
+  const items = navigationItems(target);
+  const links = [
+    renderLink(items.map, target),
+    renderStagesMenu(stagePlace(target)),
+    renderLink(items.reference, target),
+  ].join('');
   const menu = `<button class="site-nav-more" type="button" aria-expanded="false" onclick="${MORE_TOGGLE_HANDLER}">${escapeHtml(LABELS.menu)}</button>`;
   const navClass = target.landing
     ? 'site-topbar site-topbar--root'
     : (target.navClass ?? 'site-topbar');
-  return `<nav class="${escapeHtml(navClass)}" data-global-nav data-expanded="false" onkeydown="${NAV_ESCAPE_HANDLER}" aria-label="Main ${courseNames.lifecycleName} navigation"><div class="site-topbar__identity">${links}${menu}</div><div class="site-page-actions"></div></nav>`;
+  return `<nav class="${escapeHtml(navClass)}" data-global-nav${navigationPlace(target)} data-expanded="false" onkeydown="${NAV_ESCAPE_HANDLER}" aria-label="Main ${courseNames.lifecycleName} navigation"><div class="site-topbar__identity">${links}${menu}</div><div class="site-page-actions"></div></nav>`;
 };
 
 const preservePageActions = (html: string, navigation: string): string => {
@@ -132,9 +131,6 @@ const preservePageActions = (html: string, navigation: string): string => {
   return navigation.replace(/<\/div><\/nav>$/u, () => `${controls}</div></nav>`);
 };
 
-const pageSectionName = (section: SiteSection): 'analysis' | 'help' =>
-  section === 'help' ? 'help' : 'analysis';
-
 /** Replace the canonical global navigation block, preserving the page body. */
 export const replaceSiteNavigation = (html: string, target: NavigationTarget): string => {
   const rendered = renderSiteNavigation(target);
@@ -142,41 +138,29 @@ export const replaceSiteNavigation = (html: string, target: NavigationTarget): s
     target.preservePageActions ? preservePageActions(html, rendered) : rendered,
   );
   if (!next.includes('data-global-nav')) throw new Error('Navigation not found in HTML');
-  // The page section (styles, atmosphere) follows the menu section, so the two cannot drift apart.
-  const pageSection = pageSectionName(target.section);
+  // The page section follows the menu, so the two cannot drift apart.
+  const pageSection = target.place === 'help' ? 'help' : 'analysis';
   return next.replace(/(<html\b[^>]*\bdata-section=")[a-z]+"/u, `$1${pageSection}"`);
 };
 
-const menuIdOf = (tag: string): MenuItemId | undefined => {
-  const id = /data-nav-item="([^"]+)"/u.exec(tag)?.[1];
-  return id === 'map' || id === 'intent' || id === 'analysis' || id === 'reference'
-    ? id
-    : undefined;
+/** The place a built menu names; the crumb line of the build reads the same mark. */
+export const placeOfNavigation = (nav: string): MenuPlace | undefined => {
+  const value = /^<nav\b[^>]*\sdata-place="([^"]*)"/u.exec(nav)?.[1];
+  return value === 'help' ? value : parsePlaceMark(value ?? '');
 };
 
-/** The target of a built navigation block: its current item names the page section and mark. */
-const targetOfNavigation = (nav: string, row: NavigationRow): NavigationTarget => {
-  const landing = /class="[^"]*\bsite-topbar--root\b/u.test(nav);
-  const deck = /^<nav class="[^"]*\bdeck-topbar\b/u.test(nav);
-  const anchors = nav.match(/<a\b[^>]*>/gu) ?? [];
-  const current = anchors.find(
-    (tag) => menuIdOf(tag) !== undefined && /\saria-current="/u.test(tag),
-  );
-  const id = current === undefined ? undefined : menuIdOf(current);
-  const section: SiteSection =
-    id === 'intent' ? 'intent' : id === 'reference' ? 'help' : 'analysis';
-  const sectionPage = current !== undefined && /\saria-current="page"/u.test(current);
-  return {
-    section,
-    ...(sectionPage ? { sectionPage: true } : {}),
-    ...(deck ? { navClass: 'deck-topbar site-topbar', preservePageActions: true } : {}),
-    row,
-    ...(landing ? { landing: true } : {}),
-  };
-};
+/** The target of a built navigation block. */
+const targetOfNavigation = (nav: string, row: NavigationRow): NavigationTarget => ({
+  place: placeOfNavigation(nav),
+  ...(/^<nav class="[^"]*\bdeck-topbar\b/u.test(nav)
+    ? { navClass: 'deck-topbar site-topbar', preservePageActions: true }
+    : {}),
+  row,
+  ...(/^<nav class="[^"]*\bsite-topbar--root\b/u.test(nav) ? { landing: true } : {}),
+});
 
 /**
- * Rewrite the built page's menu as `row`. The section, its page mark and the deck controls
+ * Rewrite the built page's menu as `row`. Its place in the menu and the deck controls
  * are read from the page itself, so every page gets the canonical menu of its build.
  */
 export const withNavigationRow = (html: string, row: NavigationRow): string => {
@@ -185,4 +169,16 @@ export const withNavigationRow = (html: string, row: NavigationRow): string => {
   const target = targetOfNavigation(nav, row);
   if (target.landing && row !== 'public') return html;
   return replaceSiteNavigation(html, target);
+};
+
+/** The first block of a stage page: the switch stands on top of it, above the heading. */
+const PAGE_HOST = /<div class="(?:shell|page-shell|stage-maturity)(?: [^"]*)?">/u;
+
+/** Put the switch between the two parts of a stage on each page of that stage. */
+export const withPartSwitch = (html: string): string => {
+  const place = placeOfNavigation(/<nav\b[^>]*data-global-nav[^>]*>/u.exec(html)?.[0] ?? '');
+  const parts = place === 'help' ? '' : renderPartSwitch(place);
+  if (!parts) return html;
+  if (!PAGE_HOST.test(html)) throw new Error('A stage page has no block for its part switch');
+  return html.replace(PAGE_HOST, (host) => host + parts);
 };

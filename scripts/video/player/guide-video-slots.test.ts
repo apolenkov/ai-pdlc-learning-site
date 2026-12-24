@@ -4,11 +4,13 @@ import { readChapters } from '../../../docs/pages/sdlc-development/guides/assets
 import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { test } from 'node:test';
+import { FILMS_OFF_PAGES } from './films-off-pages.ts';
 import { addGuideVideo, BLOCK_MAP, INTENT_OVERVIEW } from './guide-video.ts';
 import { placeFilm } from './guide-video-test-support.ts';
 import { readLearningEnhancementsCss } from '../../site/build/learning-enhancements-css.ts';
+import { readPageSource } from '../../site/build/page-parts.ts';
 
 await test('video chapter parsing rejects malformed, invalid and empty usable data before mounting a player', () => {
   const chapter = { n: 1, title: 'Шаг', step: 1, start: 0, speechStart: 0, end: 5 };
@@ -30,7 +32,7 @@ await test('video chapter parsing rejects malformed, invalid and empty usable da
   }
 });
 
-await test('the map film plays in the #howto-film slot of the course map, without a manifest the map stays as it was', async (t) => {
+await test('the map film plays in its #howto-film slot, without a manifest the page stays as it was', async (t) => {
   const root = await mkdtemp(join(tmpdir(), 'guide-video-map-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const out = join(root, 'out');
@@ -47,22 +49,22 @@ await test('the map film plays in the #howto-film slot of the course map, withou
   assert.match(html, /<script src="assets\/video\/guide-video\.js"><\/script><\/body>/u);
 });
 
-await test('the intent overview film has its slot inside the «Как пользоваться картой» block, which stays hidden until the slot is filled', async (t) => {
+await test('the films about the pages of the stages have no place on these pages', async () => {
+  for (const name of ['index', 'intent']) {
+    const page = await readPageSource(`docs/pages/sdlc-development/guides/${name}.html`);
+    assert.doesNotMatch(page, /howto-film|intent-overview-film|map-howto|lesson-video/u, name);
+  }
+  assert.doesNotMatch(await readLearningEnhancementsCss(), /map-howto|film-gated/u);
+  for (const film of [BLOCK_MAP, INTENT_OVERVIEW])
+    assert.ok(FILMS_OFF_PAGES.includes(film.manifest), film.manifest);
+});
+
+await test('the intent overview film plays in its slot when a page gives it one', async (t) => {
   const root = await mkdtemp(join(tmpdir(), 'guide-video-intent-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const out = join(root, 'out');
   await mkdir(join(out, 'guides'), { recursive: true });
-  const page = await readFile(resolve('docs/pages/sdlc-development/guides/intent.html'), 'utf8');
-  const block = page.match(
-    /<section class="map-howto map-howto--film-gated"[^]*?<\/section>/u,
-  )?.[0];
-  assert.ok(block, 'the how-to block is on the intent page');
-  assert.match(block, /<div class="map-howto__film" id="intent-overview-film"><\/div>/u);
-  const css = await readLearningEnhancementsCss();
-  assert.match(
-    css,
-    /\.map-howto--film-gated:has\(\.map-howto__film:empty\)\s*\{\s*display:\s*none/u,
-  );
+  const page = '<html><head></head><body><div id="intent-overview-film"></div></body></html>';
   await writeFile(join(out, 'guides/intent.html'), page);
   assert.equal(await addGuideVideo(out, root, INTENT_OVERVIEW), false, 'no mp4, no player');
   await placeFilm(root, INTENT_OVERVIEW, 'intent-overview-720p.mp4', Buffer.from('intent film'));

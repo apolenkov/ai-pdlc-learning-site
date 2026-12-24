@@ -42,7 +42,7 @@ await test('step 3 explains manual planning and the handoff at each action', asy
   const actions = (index: number) => visibleStepText(steps[index]!);
   assert.match(actions(1), /после создания[^.]*stage-3-reset-years/iu);
   assert.match(actions(2), /Инструкции для модели.*?\.agents\/skills\//u);
-  assert.match(actions(2), /README\.md.*?замените.*?шаг 3/iu);
+  assert.match(actions(2), /добавьте строку в <code>README\.md<\/code>.*?шаг 3/iu);
   assert.match(actions(3), /status.*?состояние/u);
   assert.match(actions(3), /instructions.*?подсказк/u);
   assert.match(actions(3), /создайте[\s\S]*?specs[\s\S]*?design[\s\S]*?не нужен[\s\S]*?tasks/u);
@@ -107,7 +107,7 @@ await test('step 3 puts the first cumulative contract in ADDED when main specs a
     contract.actions.join(' '),
     /7 требований и 23 сценария \(8 из шага 2 и новые\)[\s\S]*12 незавершённых задач/u,
   );
-  assert.match(contract.result, /пересчётом по фактическим файлам/u);
+  assert.match(contract.result, /Вы пересчитали их по самим файлам/u);
 });
 
 await test('step 3 completion requires acceptance; pending reviews stay in troubleshooting', async () => {
@@ -357,20 +357,26 @@ await test('SDD and step 5 pages use the five-part intent, named review and acce
     );
 });
 
-await test('one acceptance rule on the course page distinguishes manager approval from reviewer comments and the five stage pages link to it', async () => {
-  const index = await readPageSource(
-    resolve(import.meta.dirname, '../../docs/pages/sdlc-development/guides/index.html'),
-  );
-  const rule = index.match(/<p id="acceptance-rule">([\s\S]*?)<\/p>/u)?.[1];
-  assert.equal(index.match(/id="acceptance-rule"/gu)?.length, 1, 'one acceptance rule');
+await test('one acceptance rule in the lesson about the review distinguishes manager approval from reviewer comments and the lessons link to it', async () => {
+  const lesson = await renderGuide('2');
+  const rule = /id="acceptance-rule"[^>]*>[\s\S]*?<p>([\s\S]*?)<\/p>/u.exec(lesson)?.[1];
+  assert.equal(lesson.match(/id="acceptance-rule"/gu)?.length, 1, 'one acceptance rule');
+  for (const name of ['preparation', 'intent', 'index'])
+    assert.doesNotMatch(
+      await readPageSource(
+        resolve(import.meta.dirname, `../../docs/pages/sdlc-development/guides/${name}.html`),
+      ),
+      /acceptance-rule/u,
+      `${name}: the rule has one place`,
+    );
   assert.ok(rule);
   assert.match(rule, /одно одобрение владельца продукта/u);
   assert.match(rule, /комментарии аналитика[\s\S]*техлида[\s\S]*последней версии/u);
-  assert.match(rule, /Архитектор[\s\S]*производительности/u, 'architect triggers remain explicit');
+  assert.match(rule, /Архитектор[\s\S]*производительность/u, 'architect triggers remain explicit');
   for (const id of ['2', '3', '3-star', '4-new', '4-legacy'] as const) {
     const text = JSON.stringify(guideContent.stages[id]);
     assert.ok(
-      text.includes('index.html#acceptance-rule'),
+      text.includes(id === '2' ? 'href=\\"#acceptance-rule' : 's2-review.html#acceptance-rule'),
       `stage ${id} links to the acceptance rule`,
     );
     assert.ok(

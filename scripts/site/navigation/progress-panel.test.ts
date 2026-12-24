@@ -15,7 +15,7 @@ import {
   progressSummary,
 } from '../../../docs/pages/sdlc-development/route-strip/progress-panel.ts';
 import type { StorageArea } from '../../../docs/pages/sdlc-development/route-strip/progress-store.ts';
-import { STEPS, STEPS_INTENT } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
+import { stepsOfPart } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
 import { storageNotice } from '../../../docs/pages/sdlc-development/route-strip/storage-notice.ts';
 import { importRussianEdition } from '../../i18n/edition/hooks.ts';
 import { memoryStorage, useWindowEvents } from './progress-test-support.ts';
@@ -27,26 +27,18 @@ const withMarks = (...lessons: readonly string[]): Progress => ({
   ),
 });
 
-await test('the summary counts required steps and adds film minutes by passed and required lessons', () => {
-  const clean = progressSummary(STEPS, withMarks());
-  assert.equal(clean.steps, '0 of 10 required steps passed.');
-  assert.equal(clean.video, 'Video: 0 min in passed lessons, 30 min left.');
-  const one = progressSummary(STEPS, withMarks('1'));
-  assert.equal(one.steps, '1 of 10 required steps passed.');
-  assert.equal(one.video, 'Video: 5 min in passed lessons, 25 min left.');
-  const withBranch = progressSummary(STEPS, withMarks('1', '4-new'));
-  assert.equal(withBranch.steps, '1 of 10 required steps passed.');
-  assert.equal(withBranch.video, 'Video: 10 min in passed lessons, 25 min left.');
-  const intent = progressSummary(STEPS_INTENT, withMarks());
-  assert.equal(intent.steps, '0 of 4 required steps passed.');
-  assert.equal(intent.video, 'Video: 0 min in passed lessons, 13 min left.');
-});
-
-await test('a route without film minutes leaves the video part out', () => {
-  const silent = STEPS.map((step) => ({ ...step, seconds: null }));
-  const summary = progressSummary(silent, withMarks('1'));
-  assert.equal(summary.steps, '1 of 10 required steps passed.');
-  assert.equal(summary.video, undefined);
+await test('the summary counts the steps of its page, and either branch passes step 6', () => {
+  const analysis = stepsOfPart('analysis');
+  assert.equal(progressSummary(analysis, withMarks()), '0 of 6 steps passed');
+  assert.equal(progressSummary(analysis, withMarks('1')), '1 of 6 steps passed');
+  assert.equal(progressSummary(analysis, withMarks('1', '4-new')), '2 of 6 steps passed');
+  assert.equal(
+    progressSummary(analysis, withMarks('1', '4-new', '4-legacy')),
+    '2 of 6 steps passed',
+    'both branches are one step',
+  );
+  assert.equal(progressSummary(analysis, withMarks('0', 'i1', 'delivery')), '0 of 6 steps passed');
+  assert.equal(progressSummary(stepsOfPart('intent'), withMarks('i1')), '1 of 4 steps passed');
 });
 
 await test('the file result names mark and skip counts and each error has plain words', () => {
@@ -78,9 +70,10 @@ await test('the Russian edition translates the summary, the file result and the 
     importMessage: typeof importMessage;
     fileFailure: typeof fileFailure;
   }>(page('progress-panel.ts'));
-  const summary = russian.progressSummary(STEPS, withMarks('1'));
-  assert.equal(summary.steps, 'Пройдено 1 из 10 обязательных шагов.');
-  assert.equal(summary.video, 'Видео: 5 мин роликов в пройденных уроках, 25 мин осталось.');
+  assert.equal(
+    russian.progressSummary(stepsOfPart('analysis'), withMarks('1')),
+    'Пройдено 1 из 6 шагов',
+  );
   assert.equal(
     russian.importMessage(12, 2),
     'Добавлено 12 пунктов прогресса; 2 незнакомых пункта пропущено',
@@ -145,7 +138,6 @@ const createPanelDocument = () => {
   };
   const elements = new Map<string, FakeElement>([
     ['#pp-steps', makeElement()],
-    ['#pp-video', makeElement()],
     ['#pp-actions', makeElement(true)],
     ['#pp-save', makeElement()],
     ['#pp-load', makeElement()],
@@ -160,7 +152,7 @@ const createPanelDocument = () => {
       return activeElement;
     },
     body: {
-      dataset: {} as Record<string, string>,
+      dataset: { course: 'analysis' },
       append: () => undefined,
     },
     querySelector: (selector: string) =>
@@ -238,7 +230,7 @@ await test('a mounted panel reports blocked storage on load, save and file impor
   Reflect.apply(mountProgressPanel, undefined, [doc, { store: blockedStore }]);
   assert.equal(at('#pp-actions').hidden, false);
   assert.equal(at('#pp-message').textContent, storageNotice('blocked'));
-  assert.equal(at('#pp-steps').textContent, '0 of 10 required steps passed.');
+  assert.equal(at('#pp-steps').textContent, '0 of 6 steps passed');
   at('#pp-save').click();
   assert.equal(links.length, 0, 'a closed store downloads no empty file');
   const file = at('#pp-file');
@@ -246,7 +238,7 @@ await test('a mounted panel reports blocked storage on load, save and file impor
   file.dispatch('change');
   await settle();
   assert.equal(at('#pp-message').textContent, storageNotice('blocked'));
-  assert.equal(at('#pp-steps').textContent, '0 of 10 required steps passed.');
+  assert.equal(at('#pp-steps').textContent, '0 of 6 steps passed');
   assert.equal(at('#pp-message').textContent.includes('Added'), false);
 });
 
@@ -261,7 +253,7 @@ await test('a mounted panel reports a full store without claiming the file was a
   file.dispatch('change');
   await settle();
   assert.equal(at('#pp-message').textContent, storageNotice('full'));
-  assert.equal(at('#pp-steps').textContent, '0 of 10 required steps passed.');
+  assert.equal(at('#pp-steps').textContent, '0 of 6 steps passed');
   assert.equal(base.getItem(PROGRESS_KEY), null);
   assert.equal(base.getItem(READING_KEY), null);
 });
@@ -286,7 +278,7 @@ await test('a mounted panel never writes over a newer reading key and reports it
   assert.equal(at('#pp-message').textContent, storageNotice('newer'));
   assert.equal(store.getItem(PROGRESS_KEY), progressRaw);
   assert.equal(store.getItem(READING_KEY), readingRaw);
-  assert.equal(at('#pp-steps').textContent, '1 of 10 required steps passed.');
+  assert.equal(at('#pp-steps').textContent, '1 of 6 steps passed');
 });
 
 await test('a mounted panel imports a good file, keeps time on reset and confirms with Cancel or Escape', async (t) => {
@@ -300,7 +292,7 @@ await test('a mounted panel imports a good file, keeps time on reset and confirm
   file.dispatch('change');
   await settle();
   assert.equal(at('#pp-message').textContent, importMessage((LESSON_CHECKS['1'] ?? []).length, 0));
-  assert.equal(at('#pp-steps').textContent, '1 of 10 required steps passed.');
+  assert.equal(at('#pp-steps').textContent, '1 of 6 steps passed');
   const reading = store.getItem(READING_KEY);
   assert.equal(reading, '{"version":1,"seconds":{"1":120}}');
 
@@ -324,7 +316,7 @@ await test('a mounted panel imports a good file, keeps time on reset and confirm
   at('#pp-clear').click();
   at('#pp-confirm').click();
   assert.equal(at('#pp-message').textContent, 'Progress cleared');
-  assert.equal(at('#pp-steps').textContent, '0 of 10 required steps passed.');
+  assert.equal(at('#pp-steps').textContent, '0 of 6 steps passed');
   assert.equal(store.getItem(PROGRESS_KEY), null);
   assert.equal(store.getItem(READING_KEY), reading);
   assert.equal(doc.activeElement, at('#pp-clear'));

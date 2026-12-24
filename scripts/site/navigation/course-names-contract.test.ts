@@ -48,82 +48,49 @@ function links(html: string) {
     }
     return {
       href: attrs.get('href'),
-      opensCard: attrs.get('class')?.split(/\s+/u).includes('route-open'),
       label: label.replaceAll('<wbr>', ''),
     };
   });
 }
 
+/** Outside the list of steps only the main button opens a lesson. */
+const GUIDE_LINKS_OUTSIDE_MAP = ['s1-git.html'];
+const ANALYSIS = new Set(['1', '2', '3', '4-team', '3-star', '4-new', '4-legacy']);
+
 function assertIndexGuides(source: string) {
   const index = source.replace(/<template\b[^>]*>[^]*?<\/template>/giu, '');
   const map = /<!-- course-map:start -->([^]*?)<!-- course-map:end -->/u.exec(index)?.[1];
   assert.ok(map, 'the course index has a map');
-  const mapLinks = [...withoutComments(map).matchAll(/<h4\b[^>]*>([^]*?)<\/h4>/giu)].flatMap(
+  const mapLinks = [...withoutComments(map).matchAll(/<h3\b[^>]*>([^]*?)<\/h3>/giu)].flatMap(
     ([, heading]) => links(heading!),
   );
-  const page = withoutComments(index);
-  const base = 'https://course.invalid/guides/';
-  const cardUrls = links(page)
-    .filter((link) => link.opensCard && link.href)
-    .map((link) => new URL(link.href!, base).href.split(/[?#]/u)[0]);
-  const cards = [
-    ...page.matchAll(
-      /<(article|aside)\b[^>]*>[^]*?<\/\1>|<section id="implementation"[^>]*>[^]*?<\/section>/gu,
-    ),
-  ].map(([html]) => ({
-    heading: /<h2\b[^>]*>([^<]*)<\/h2>/u.exec(html)?.[1],
-    headings: [...html.matchAll(/<h([23])\b[^>]*>([^<]*)<\/h\1>/gu)].map((match) => match[2]),
-    routes: links(html)
-      .filter((link) => link.opensCard)
-      .map((link) => link.href),
-  }));
-  function assertMapHeading(route: string, title: string) {
+  for (const [id, { file, title }] of Object.entries(guideNames)) {
     assert.deepEqual(
-      mapLinks.filter((link) => link.href === route).map((link) => link.label),
-      [title],
-      `${route}: one map heading links to the stable route under the guide title`,
+      mapLinks.filter((link) => link.href === file).map((link) => link.label),
+      ANALYSIS.has(id) ? [title] : [],
+      `${file}: one map heading links to the stable route of an analysis step, none to another lesson`,
     );
   }
-  const prep = courseNames.route.filter((entry) => entry.group === 'prep');
-  for (const { id } of prep) {
-    const guide = guideNames[id];
-    assert.ok(guide, `${id}: prep guide is registered`);
-    const { file, title } = guide;
-    assertMapHeading(file, title);
-    assert.ok(!cardUrls.includes(base + file), `${file}: no duplicate prep card`);
-    assert.ok(
-      !cards.some((card) => card.headings.includes(title)),
-      `${file}: no separate prep heading`,
-    );
-  }
-  for (const [id, route] of Object.entries(routes)) {
-    const { file, title } = guideNames[id]!;
-    assert.equal(file, route, `${id}: registry file matches the stable route`);
-    if (prep.some((entry) => entry.id === id)) continue;
-    assertMapHeading(route, title);
-    const matches = cards.filter((card) => card.routes.includes(route) || card.heading === title);
-    assert.ok(matches.length > 0, `${route}: detailed step card is missing`);
-    for (const card of matches) {
-      assert.equal(card.heading, title, `${route}: card heading`);
-      assert.deepEqual(card.routes, [route], `${route}: card link`);
-    }
-  }
+  const files = new Set(Object.values(guideNames).map(({ file }) => file));
+  assert.deepEqual(
+    links(withoutComments(index.replace(map, '')))
+      .map(({ href = '' }) => href.replace(/^\.\//u, ''))
+      .filter((href) => files.has(href.split(/[?#]/u)[0]!)),
+    GUIDE_LINKS_OUTSIDE_MAP,
+    'the steps are listed once, in the map',
+  );
 }
 
-await test('the course index names each guide at its stable route and keeps preparation in the map', async () => {
+await test('the analysis page names each of its steps at its stable route once, in the map', async () => {
+  for (const [id, route] of Object.entries(routes))
+    assert.equal(guideNames[id]!.file, route, `${id}: registry file matches the stable route`);
   const index = resolveCourseNames(
     await readPageSource(resolve(root, 'docs/pages/sdlc-development/guides/index.html')),
   );
   assertIndexGuides(index);
-  const prep = courseNames.guides['0'];
   assert.throws(() => {
-    assertIndexGuides(index + `<article><h3>${prep.title}</h3></article>`);
-  }, /separate prep heading/u);
-  assert.throws(() => {
-    assertIndexGuides(
-      index + `<aside><a class="route-open" href="./${prep.file}">Открыть</a></aside>`,
-    );
-  }, /duplicate prep card/u);
+    assertIndexGuides(index + '<ol><li><a href="./s2-review.html">Шаг 2</a></li></ol>');
+  }, /listed once/u);
   for (const hidden of [
     index
       .replace('<!-- course-map:start -->', '<template><!-- course-map:start -->')
@@ -169,13 +136,17 @@ await test('guide titles and redirects match their stable routes', async () => {
       stub.includes('href="s1-git.html"'),
     'a stub forwards, keeps the #step anchor and has a link',
   );
-  // The retired analysis map opens the levels block; its own anchor replaces the old one, not a second «#».
-  assert.deepEqual(
+  assert.equal(
     pageRedirects.find((item) => item.outputPath === 'analysis-maturity-map.html'),
-    { outputPath: 'analysis-maturity-map.html', target: 'guides/index.html#maturity-levels' },
+    undefined,
+    'the analysis has a maturity page of its own',
   );
-  const anchored = redirectStub('guides/index.html#maturity-levels');
-  assert.ok(anchored.includes('location.replace("guides/index.html#maturity-levels");'), anchored);
+  // The anchor of a target replaces the old one, not a second «#».
+  const anchored = redirectStub('guides/s2-review.html#acceptance-rule');
+  assert.ok(
+    anchored.includes('location.replace("guides/s2-review.html#acceptance-rule");'),
+    anchored,
+  );
   assert.ok(!anchored.includes('location.hash'), 'an anchored target drops the old anchor');
   for (const outputPath of ['environment-scales.html', 'environment-contours.html'])
     assert.ok(
@@ -272,29 +243,24 @@ await test('course placeholders use unnumbered preparation and stable course and
   assert.equal(resolveCourseNames('{{CARD_STEP:1}}'), '1 «Требования в Git»');
   assert.equal(
     resolveCourseNames('{{NUMBER:4-new}} / {{NUMBER:4-legacy}} / {{NUMBER:delivery}}'),
-    '6а / 6б / 7',
+    '6а / 6б / ',
   );
 });
 
-await test('published catalog resolves the course greeting and numbered menu without placeholders or a duplicate route', async () => {
+await test('published catalog resolves the course goal and step names without placeholders', async () => {
   const html = placeHtml(
     await readPageSource(resolve(root, 'docs/pages/sdlc-development/guides/index.html')),
     '../',
   );
   assert.ok(
     html.includes(
-      'Здравствуйте. Вы на курсе «Учебный маршрут анализа». Он о том, как описывать требования в Git через OpenSpec и согласовывать их командой. Четыре части: подготовка, шаги курса, разработка, проверка и выпуск. Начнём с того, зачем меняем процесс.',
+      'Опишете требования в Git, согласуете их с командой и подготовите к передаче разработчику.',
     ),
   );
-  assert.match(html, /<nav class="learning-path"[^]*?<strong>1\u00a0«Требования в Git»<\/strong>/u);
+  assert.match(html, /Шаг 6 выберите по ситуации: новый продукт, уже существующий или оба\./u);
   assert.doesNotMatch(
     html,
     /\{\{(?:COURSE_TITLE|STEP|SHORT_STEP|CARD_STEP|NUMBER)|map-howto__route/u,
-  );
-  assert.match(html, /map-howto__legend/u);
-  assert.match(
-    html,
-    /запрос в Jira, замысел 2 «лимит суммы из системы банка» и проверенный организатором комплект \(или ваш принятый результат шага 3\s+«Изменение в OpenSpec»\)/u,
   );
   assert.throws(() => resolveCourseNames('{{STEP:missing}}'), /Unknown course step/u);
 });
@@ -367,7 +333,6 @@ await test('course names are valid and cover exactly the existing guide titles',
     assert.ok(isRecord(entry));
     assert.ok(typeof entry.title === 'string' && typeof entry.short === 'string');
     assert.deepEqual(Object.keys(entry).sort(), [
-      'audience',
       'file',
       'gain',
       'goal',

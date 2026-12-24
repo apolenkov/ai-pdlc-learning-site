@@ -25,11 +25,13 @@ const stepLinks = async (file: string): Promise<{ page: string; step: string }[]
   );
 };
 
-await test('every step link of the course map and the intent page opens a rendered anchor', async () => {
+await test('every step link of the pages with lessons opens a rendered anchor', async () => {
   const links = (
-    await Promise.all(['guides/index.html', 'guides/intent.html'].map(stepLinks))
+    await Promise.all(
+      ['guides/preparation.html', 'guides/intent.html', 'guides/index.html'].map(stepLinks),
+    )
   ).flat();
-  assert.equal(links.length > 0, true, 'the map and the intent page expose step links');
+  assert.ok(links.length > 0, 'the preparation links to the part about the factory');
   for (const { page, step } of new Map(
     links.map((link) => [`${link.page}#${link.step}`, link]),
   ).values()) {

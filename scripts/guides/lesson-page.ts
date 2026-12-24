@@ -5,7 +5,8 @@ import { decodeHtmlEntities } from '../../docs/pages/sdlc-development/i18n/core.
 import { renderLessonCrumbs } from '../../docs/pages/sdlc-development/route-strip/crumbs.ts';
 import { renderLessonStrip } from '../../docs/pages/sdlc-development/route-strip/strip.ts';
 import type { GuideId } from '../learner-guide-types.ts';
-import { escapeHtml } from '../site/navigation/site-navigation-contract.ts';
+import { escapeHtml, placeOfNavigation } from '../site/navigation/site-navigation-contract.ts';
+import { stageLinkOf } from '../site/navigation/stages-menu.ts';
 import { guideContent } from './guide-content.ts';
 
 const bodyTag = (html: string): string => /<body\b[^>]*>/u.exec(html)?.[0] ?? '';
@@ -43,7 +44,8 @@ export const fillLessonPage = (shell: string): string => {
     [/<h1>[^<]*<\/h1>/u, `<h1>${escapeHtml(hero.title)}</h1>`],
     [
       /<p class="hero-summary"><\/p>/u,
-      `<p class="hero-summary">${hero.summary}</p>${rationale}${hero.actions}`,
+      // The buttons come first, where guide.css shows them: Tab follows what the reader sees.
+      `${hero.actions}<p class="hero-summary">${hero.summary}</p>${rationale}`,
     ],
     [/<strong><\/strong>(?=<\/aside>)/u, resultMarkup(hero)],
     [
@@ -69,11 +71,12 @@ const renderRoute = (html: string, stage: string): string => {
   const nav = SITE_NAV.exec(html)?.[0] ?? '';
   const home = /<a\b[^>]*data-global-home[^>]*\bhref="([^"]*)"[^>]*>([^<]*)<\/a>/u.exec(nav);
   if (!home) throw new Error(`Lesson ${stage} has no home link in its menu`);
-  const course = bodyData(html, 'course');
-  const title = decodeHtmlEntities(/<title>([^<]*)<\/title>/u.exec(html)?.[1] ?? '');
-  const strip = renderLessonStrip(stage, course);
+  const place = placeOfNavigation(nav);
+  if (place === undefined || place === 'help')
+    throw new Error(`Lesson ${stage} has no stage in its menu`);
+  const strip = renderLessonStrip(stage, bodyData(html, 'course'));
   const crumbs = renderLessonCrumbs(
-    { stage, course, title },
+    { step: stage, stage: stageLinkOf(nav, place), inside: place.mark === 'location' },
     { label: decodeHtmlEntities(home[2] ?? '').trim(), href: home[1] ?? '' },
   );
   return (

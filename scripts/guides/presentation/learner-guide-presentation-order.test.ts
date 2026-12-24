@@ -6,6 +6,8 @@ import { loadGuides, renderGuide, renderedStepHtml } from '../learner-guide-test
 
 await test('A5/B9: screenshots follow both action routes and the step navigation closes the step', async () => {
   const page = await renderGuide('1', (guides) => {
+    // Answers link to the real steps, which this fixture replaces.
+    guides['1'].check.splice(0);
     guides['1'].steps = [
       {
         ...guides['1'].steps[0]!,
@@ -70,6 +72,8 @@ await test('A5/B9: screenshots follow both action routes and the step navigation
 await test('numbered step actions exclude <details> blocks, which render after the result', async () => {
   const renderStep = async (actions: string[]): Promise<string> => {
     const page = await renderGuide('1', (guides) => {
+      // Answers link to the real steps, which this fixture replaces.
+      guides['1'].check.splice(0);
       guides['1'].steps = [
         {
           ...guides['1'].steps[0]!,

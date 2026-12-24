@@ -7,6 +7,7 @@ import { steps as templateSteps } from './stage-1-step-template.ts';
 import { steps as branchSteps } from './stage-1-step-branch.ts';
 import { steps as ruleSteps } from './stage-1-step-rule.ts';
 import { steps as publishSteps } from './stage-1-step-publish.ts';
+import { check } from './stage-1-check.ts';
 
 export const stage: LearnerGuide = {
   corporate:
@@ -15,36 +16,15 @@ export const stage: LearnerGuide = {
     'If you lack required access, ask the training organizer. Do not move materials to unapproved services.',
   title: courseNames.guides['1'].title,
   rationale:
-    '<p>Problem: requirements lived in Word documents, on Confluence pages, and in task attachments. Confluence has history and version comparison; the difficulty is linking the accepted version of the requirements to specific code and tests and keeping that link current; the course gets to this in steps 5 “Product context” and 7 “Development workshop”. Goal: start with a single specification.md file in your own Git branch. Markdown is plain text that both people and models can read; Git stores versions and shows what changed and why.</p>',
-  summary: `Before this: the preparation “${courseNames.guides.metarepo.short}”. Input: Intent 1 from the preparation “Why change the process”. In one manual pass, you will refine the error rule and scenario, see a good Spec, and compare your file with it. Save the result for step 2 “Review and agree”.`,
+    '<p>Problem: requirements lived in Word documents, on Confluence pages, and in task attachments. Confluence keeps history and compares versions, but it is hard to link the accepted version there to the code and tests; step 5 “Product context” and the Implementation stage deal with this.</p><p>Goal: start with one specification.md file in your own Git branch. Markdown is plain text that both people and models can read; Git keeps versions and shows what changed and why.</p>',
+  summary: `Before this: the Intent and plan stage. Input: Intent 1 from the preparation “Why change the process”. In one manual pass, you will refine the error rule and scenario, see a good Spec, and compare your file with it. Save the result for step 2 “Review and agree”.`,
   tools: ['Git', 'VS Code', 'Jira'],
   roles: [
     "The analyst turns the product owner's Intent into testable requirements using the training template.",
   ],
   steps: [...inputSteps, ...templateSteps, ...branchSteps, ...ruleSteps, ...publishSteps],
   output: `You have seen a good Spec and brought specification.md in line with the training sample: an error rule, five scenarios and no open questions. Your published personal branch is the input to step ${courseStepLabel('2')}.`,
-  check: [
-    {
-      id: 'intent-from-source',
-      text: 'A substantive Intent is drafted from the source; the personal task is open and linked to your version of the requirements.',
-    },
-    {
-      id: 'personal-branch',
-      text: 'The work is done in your fork and your personal branch for course step 1; the shared main is unchanged.',
-    },
-    {
-      id: 'sections-and-scenarios',
-      text: 'The five sections, the error rule, and all five scenarios match the reference example; the four original scenarios are preserved.',
-    },
-    {
-      id: 'resolved-question-removed',
-      text: 'The resolved question is removed; the exercise has no open questions.',
-    },
-    {
-      id: 'version-published',
-      text: 'The version is saved and published, Source Control is empty, and one link to the branch is saved in Jira.',
-    },
-  ],
+  check,
   learning: [
     'Write down testable behavior from the accepted Intent.',
     'Link the rule to a specific scenario.',

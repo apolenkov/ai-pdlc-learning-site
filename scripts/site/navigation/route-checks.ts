@@ -7,7 +7,7 @@ import routeSteps from '../../../docs/pages/sdlc-development/guides/route-steps.
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 export const ROUTE_CHECKS = 'docs/pages/sdlc-development/guides/route-checks.json';
-export const METAREPOSITORY_STEPS = 'docs/pages/sdlc-development/guides/metarepository/01-steps.md';
+export const METAREPOSITORY_CHECK = 'docs/pages/sdlc-development/guides/metarepository/02-check.md';
 const CHECK_NAME = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/u;
 
 const parseMarkdownChecks = (markdown: string, source: string): string[] => {
@@ -35,14 +35,14 @@ const assertCheckNames = (lesson: string, ids: readonly string[]): void => {
 
 /** All check names by lesson, in route order: the map and the strip need names without lesson texts. */
 export const renderRouteChecks = async (root: string = ROOT): Promise<string> => {
-  const markdown = await readFile(resolve(root, METAREPOSITORY_STEPS), 'utf8');
+  const markdown = await readFile(resolve(root, METAREPOSITORY_CHECK), 'utf8');
   const byLesson = new Map<string, string[]>(
     Object.entries(guideContent.stages).map(([id, guide]) => [
       id,
       guide.check.map(({ id: check }) => check),
     ]),
   );
-  byLesson.set('metarepo', parseMarkdownChecks(markdown, METAREPOSITORY_STEPS));
+  byLesson.set('metarepo', parseMarkdownChecks(markdown, METAREPOSITORY_CHECK));
   const result: Record<string, string[]> = {};
   for (const step of routeSteps) {
     const ids = byLesson.get(step.id);

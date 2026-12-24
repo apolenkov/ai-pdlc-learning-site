@@ -69,10 +69,10 @@ const translatedTemplatePreAllowlist = new Map<string, ReadonlyMap<number, 'temp
   ['guides/i2-bounds.html', new Map([[1, 'template']])],
   ['guides/i3-plan.html', new Map([[2, 'template']])],
   ['guides/i4-accept.html', new Map([[23, 'template']])],
-  ['guides/a1-architecture.html', templatePre(1, 2, 3, 4)],
-  ['guides/t1-testing.html', templatePre(5, 6, 7, 8)],
-  ['guides/r1-release.html', templatePre(8, 9, 10, 11)],
-  ['guides/o1-observation.html', templatePre(1, 2, 3, 4)],
+  ['guides/a1-architecture.html', templatePre(0, 1, 3, 4)],
+  ['guides/t1-testing.html', templatePre(0, 1, 7, 8)],
+  ['guides/r1-release.html', templatePre(0, 1, 10, 11)],
+  ['guides/o1-observation.html', templatePre(0, 1, 3, 4)],
   ['guides/d1-delivery.html', new Map([[9, 'prompt'], [10, 'prompt'], ...templatePre(11, 12, 23)])],
   [
     'guides/s4-product.html',
@@ -116,7 +116,7 @@ const translatedInlinePromptAllowlist = new Map<string, ReadonlyMap<number, Read
     'guides/s3-openspec.html',
     new Map([
       [
-        121,
+        133,
         new Set([
           '/openspec покажи состояние add-reset-and-years-term',
           '/openspec show the status of add-reset-and-years-term',
@@ -423,11 +423,11 @@ const russianMarkedLiterals = (route: string, nodes: LiteralNode[]) => {
     : undefined;
 };
 
-await test('the built DOM preserves code and pre text across all 48 EN/RU route pairs', async (t) => {
+await test('the built DOM preserves code and pre text across all 51 EN/RU route pairs', async (t) => {
   const { output, origin, page } = await openBuiltSitePage(t, 'bilingual-literal-dom-');
 
   const routes = PUBLIC_COURSE_PAGES;
-  assert.equal(routes.length, 48);
+  assert.equal(routes.length, 51);
   const failures: { route: string; mismatches: LiteralMismatch[] }[] = [];
   for (const route of routes) {
     const localeNodes: LiteralNode[][] = [];

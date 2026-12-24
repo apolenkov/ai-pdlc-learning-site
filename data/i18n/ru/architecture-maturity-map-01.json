@@ -1,19 +1,15 @@
 {
-  "Architecture and design": "Архитектура и дизайн",
-  "Decisions, relationship diagrams, selection criteria, and accepted ADRs in the repository.": "Решения, схема связей, критерии выбора и принятые ADR в репозитории.",
   "The decision is explained": "Решение объяснено",
   "For a significant technical choice, document the problem, constraints, options considered, and reason for the choice. Record small changes with no architectural impact as such.": "Для существенного технического выбора записаны задача, ограничения, рассмотренные варианты и причина выбора. Небольшие изменения без архитектурного влияния отмечены как таковые.",
   "AI helps identify constraints and possible options in a request, but does not add assumptions to the original requirements.": "ИИ помогает разложить запрос на ограничения и возможные варианты, но не добавляет предположения к исходным требованиям.",
   "The analyst checks constraints against the accepted requirements, and the technical author confirms that the selected option is feasible.": "Аналитик сверяет ограничения с принятыми требованиями, а технический автор подтверждает реализуемость выбранного варианта.",
-  "Document the decision’s consequences and how to verify them after implementation.": "Добавить к решению его последствия и способ проверить их после реализации.",
   "Consequences are verifiable": "Последствия проверяемы",
   "State the criteria, constraints, and trade-offs for each option being compared. Record impacts on data, security, reliability, and maintainability where applicable.": "Для сравниваемых вариантов названы критерии, ограничения и компромиссы. В решении указаны влияния на данные, безопасность, надежность и сопровождение, если они затронуты.",
   "AI drafts an option comparison using the supplied criteria and identifies assumptions and unanswered questions.": "ИИ составляет черновое сравнение вариантов по заданным критериям и выделяет допущения и вопросы без ответа.",
   "Responsible specialists confirm the assessments and check that the chosen option meets the constraints. Label unverified assessments clearly.": "Ответственные специалисты подтверждают оценки и проверяют, что выбранный вариант удовлетворяет ограничениям. Непроверенные оценки помечены явно.",
-  "Link the accepted decision to the requirement, revision, and conditions for reconsidering it.": "Связать принятое решение с требованием, ревизией и условиями его пересмотра.",
   "Decision linked to a change": "Решение связано с изменением",
   "The accepted architecture decision record (ADR) is stored in Git with history and links to the requirements and change. Record the author, reviewers, approval, and conditions for reconsideration.": "Принятая запись решения (ADR) хранится в Git с историей и ссылками на требования и изменение. Зафиксированы автор, проверяющие, одобрение и условия пересмотра.",
   "AI drafts an ADR from the requirements and identified options and checks its links. People confirm the decision and content.": "ИИ готовит черновик ADR по требованиям и найденным вариантам и проверяет ссылки. Решение и содержание подтверждают люди.",
   "The reviewer checks the rationale, consequences, links, and reconsideration criteria. The approved revision matches the revision referenced by the change.": "Рецензент проверяет основания выбора, последствия, ссылки и критерий пересмотра. Утвержденная ревизия совпадает с ревизией, на которую ссылается изменение.",
-  "Revisit the ADR when related requirements or original constraints change.": "Пересматривать ADR при изменении связанных требований или исходных ограничений."
+  "Check in the repository: decisions, relationship diagrams, selection criteria, and accepted ADRs.": "Проверяйте по репозиторию: в нём решения, схема связей, критерии выбора и принятые ADR."
 }

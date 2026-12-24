@@ -114,23 +114,12 @@ await test('English and Hebrew texts carry the reviewed wording and direction', 
   );
 });
 
-await test('the stage 03 maturity map points Practice to the new lesson', () => {
-  const page = lessonTest.lessonMaturityPage('architecture-maturity-map.html');
-  assert.match(
-    page,
-    /<a href="\.\/guides\/a1-architecture\.html">Практика: архитектура и дизайн →<\/a>/u,
-  );
-  assert.doesNotMatch(page, /guides\/s3-openspec\.html|Своего урока у этапа пока нет/u);
-  assert.equal(
-    lessonTest.russianLessonText('Practice: architecture and design →', 'shared'),
-    'Практика: архитектура и дизайн →',
-  );
-  assert.ok(
-    lessonTest.hasHebrewLessonTranslation(
-      'Practice: architecture and design →',
-      'architecture-maturity-map.html',
-    ),
-  );
+await test('the stage 03 card opens the lesson and the maturity map leaves links to the switch', async () => {
+  lessonTest.assertMapLeavesLinksToSwitch('architecture-maturity-map.html');
+  assert.deepEqual(lessonTest.homeStageLinks(await lessonTest.homeStage(2)), [
+    ['./guides/a1-architecture.html', 'Обучение →'],
+    ['./architecture-maturity-map.html', 'Уровень зрелости'],
+  ]);
 });
 
 await test('route strip, back/next navigation and next-step block pick the lesson from data', async () => {
@@ -145,11 +134,12 @@ await test('route strip, back/next navigation and next-step block pick the lesso
   await lessonTest.renderLessonGuide('4-legacy', legacyFooter);
   assert.equal(legacyFooter.nextHref, 'a1-architecture.html');
   const deliveryStrip = lessonTest.lessonStrip('delivery');
-  assert.match(deliveryStrip, /data-route-id="architecture"/u);
+  assert.deepEqual(
+    [...deliveryStrip.matchAll(/data-route-id="([^"]+)"/gu)].map(([, id]) => id),
+    ['delivery'],
+    'the strip shows only the lessons of its own stage',
+  );
   assert.match(deliveryStrip, /course-route__edge--prev" href="a1-architecture\.html"/u);
-
-  const map = lessonTest.lessonMaturityPage('architecture-maturity-map.html');
-  assert.match(map, /href="\.\/guides\/a1-architecture\.html"/u);
 
   const plan = planNextSteps();
   const intentPage = plan.get(

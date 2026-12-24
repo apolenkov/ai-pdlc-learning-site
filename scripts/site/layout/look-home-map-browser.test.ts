@@ -13,10 +13,9 @@ type PageMetrics = Readonly<{
   primaryCount: number;
   primaryHref: string | null;
   primaryBackground: string | null;
-  secondaryHref: string | null;
+  preparationHref: string | null;
   posterBackground: string | null;
   overflow: number;
-  legendText: string;
 }>;
 
 const POSTER_GOLD = 'rgb(255, 217, 138)';
@@ -26,10 +25,9 @@ const readMetrics = (page: Page): Promise<PageMetrics> =>
     const h1 = document.querySelector<HTMLElement>('h1');
     const poster = document.querySelector<HTMLElement>('.poster');
     const primary = document.querySelector<HTMLAnchorElement>('.btn--primary');
-    const secondary = document.querySelector<HTMLAnchorElement>('.btn--secondary');
+    const preparation = document.querySelector<HTMLAnchorElement>('.head__first a');
     const primaryButtons = [...document.querySelectorAll<HTMLElement>('.btn--primary')];
     const goal = document.querySelector('.head__goal');
-    const legend = document.querySelector('.map-howto__legend');
     if (!h1) throw new Error('No h1');
     const style = getComputedStyle(h1);
     return {
@@ -42,10 +40,9 @@ const readMetrics = (page: Page): Promise<PageMetrics> =>
       ).length,
       primaryHref: primary?.getAttribute('href') ?? null,
       primaryBackground: primary ? getComputedStyle(primary).backgroundColor : null,
-      secondaryHref: secondary?.getAttribute('href') ?? null,
+      preparationHref: preparation?.getAttribute('href') ?? null,
       posterBackground: poster ? getComputedStyle(poster).backgroundColor : null,
       overflow: document.documentElement.scrollWidth - window.innerWidth,
-      legendText: (legend?.textContent ?? '').replace(/\s+/gu, ' '),
     };
   });
 
@@ -69,7 +66,7 @@ await test('the landing poster has the dark surface and one gold primary action'
     assert.equal(metrics.h1Size, size, `${width}: landing h1 size`);
     assert.equal(metrics.primaryCount, 1, `${width}: one filled action on the screen`);
     assert.equal(metrics.primaryBackground, POSTER_GOLD, `${width}: gold action`);
-    assert.ok(metrics.primaryHref?.endsWith('guides/p1-zachem.html'), `${width}: start course`);
+    assert.ok(metrics.primaryHref?.endsWith('guides/preparation.html'), `${width}: start course`);
     assert.ok(metrics.overflow <= 1, `${width}: no horizontal scroll`);
     const scrollHint = await page.evaluate(
       () =>
@@ -80,9 +77,16 @@ await test('the landing poster has the dark surface and one gold primary action'
   }
 });
 
-await test('both maps have a head, one primary action and uniform route rows', async (t) => {
+/** Every page with a list of lessons: its address, its first lesson and the link of the line under the button. */
+const LESSON_PAGES = [
+  ['guides/preparation.html', 'p1-zachem.html', null],
+  ['guides/intent.html', 'i1-effect.html', 'preparation.html'],
+  ['guides/index.html', 's1-git.html', 'preparation.html'],
+] as const;
+
+await test('the pages with lessons have a head, one primary action and uniform rows', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'look-map-');
-  for (const path of ['guides/index.html', 'guides/intent.html']) {
+  for (const [path, start, preparation] of LESSON_PAGES) {
     for (const locale of ['en', 'ru', 'he']) {
       for (const width of [390, 1024, 1440]) {
         await page.setViewport({ width, height: 900 });
@@ -94,11 +98,8 @@ await test('both maps have a head, one primary action and uniform route rows', a
         assert.ok(metrics.h1Top > 0, `${label}: heading is rendered`);
         assert.ok(metrics.goal.length > 20, `${label}: goal paragraph`);
         assert.equal(metrics.primaryCount, 1, `${label}: one filled action`);
-        assert.ok(metrics.primaryHref?.endsWith('p1-zachem.html'), `${label}: preparation first`);
-        assert.ok(metrics.secondaryHref?.endsWith('s1-git.html'), `${label}: stage 02 step 1`);
-        assert.ok(metrics.legendText.length > 0, `${label}: legend is present`);
-        assert.equal(metrics.legendText.includes('Та же линия'), false, `${label}: no legend line`);
-        assert.equal(metrics.legendText.includes('The same'), false, `${label}: no legend line`);
+        assert.equal(metrics.primaryHref, start, `${label}: the first lesson of the page`);
+        assert.equal(metrics.preparationHref, preparation, `${label}: the line under the button`);
         assert.ok(metrics.overflow <= 1, `${label}: no horizontal scroll`);
       }
     }
@@ -108,14 +109,14 @@ await test('both maps have a head, one primary action and uniform route rows', a
       [...document.querySelectorAll<HTMLElement>('#course-map [data-route-id]')].map((row) => ({
         mark: row.querySelectorAll('.course-map__mark').length,
         body: row.querySelectorAll('.course-map__body').length,
-        meta: row.querySelectorAll('.course-map__meta').length,
+        needs: row.querySelectorAll('.course-map__needs').length,
         passed: row.querySelectorAll('.course-map__passed').length,
-        title: row.querySelector('h4 a') !== null,
+        title: row.querySelector('h3 a') !== null,
       })),
     );
     assert.ok(rows.length > 0, `${path}: route rows`);
     for (const row of rows)
-      assert.deepEqual(row, { mark: 1, body: 1, meta: 1, passed: 1, title: true }, path);
+      assert.deepEqual(row, { mark: 1, body: 1, needs: 1, passed: 1, title: true }, path);
   }
 });
 
@@ -182,88 +183,42 @@ await test('the passed sign is localized and announced on both maps', async (t) 
   }
 });
 
-await test('the analysis map keeps its head facts and help steps responsive', async (t) => {
+await test('what a lesson needs stands beside its name on a wide screen and under it on a phone', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'look-layout-');
   for (const width of [1440, 1024, 390]) {
     await page.setViewport({ width, height: 900 });
     await waitForLoad(page, `${origin}/en/guides/index.html`);
     const layout = await page.evaluate(() => {
-      const facts = document.querySelector<HTMLElement>('.head .facts');
-      const body = document.querySelector<HTMLElement>('.head__body');
-      const steps = [
-        ...document.querySelectorAll<HTMLElement>('#how-to-use-map .map-howto__steps > li'),
-      ].slice(0, 2);
-      if (!facts || !body || steps.length < 2) throw new Error('Map layout is incomplete');
-      const factsBox = facts.getBoundingClientRect();
+      const body = document.querySelector<HTMLElement>('.course-map__body');
+      const needs = document.querySelector<HTMLElement>('.course-map__needs');
+      if (!body || !needs) throw new Error('Map row is incomplete');
       const bodyBox = body.getBoundingClientRect();
-      const [first, second] = steps.map((step) => step.getBoundingClientRect());
-      if (!first || !second) throw new Error('Map help has too few steps');
+      const needsBox = needs.getBoundingClientRect();
       return {
-        factsRight: factsBox.right,
-        factsTop: factsBox.top,
-        bodyLeft: bodyBox.left,
-        bodyBottom: bodyBox.bottom,
-        firstX: first.x,
-        firstY: first.y,
-        secondX: second.x,
-        secondY: second.y,
+        beside: needsBox.left >= bodyBox.right - 1 && needsBox.top < bodyBox.bottom,
+        under: needsBox.top >= bodyBox.bottom - 1 && Math.abs(needsBox.left - bodyBox.left) < 2,
       };
     });
-    if (width >= 1280) {
-      assert.ok(
-        layout.factsRight <= layout.bodyLeft + 1,
-        `${width}: head facts sit in the side column`,
-      );
-    } else {
-      assert.ok(
-        layout.factsTop >= layout.bodyBottom - 1,
-        `${width}: head facts sit under the heading`,
-      );
-    }
-    if (width >= 760) {
-      assert.ok(
-        Math.abs(layout.firstY - layout.secondY) < 2 && layout.secondX > layout.firstX + 20,
-        `${width}: help steps sit in two columns`,
-      );
-    } else {
-      assert.ok(
-        layout.secondY > layout.firstY && Math.abs(layout.secondX - layout.firstX) < 2,
-        `${width}: help steps stack in one column`,
-      );
-    }
+    const wide = width >= 1024;
+    assert.deepEqual(layout, { beside: wide, under: !wide }, `${width}`);
   }
 });
 
-await test('the hub head facts and lower blocks read as flat text', async (t) => {
+await test('the progress is one closed flat line under the lessons, and the page fits a screen and a half', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'look-flat-');
   await page.setViewport({ width: 1440, height: 900 });
-  await waitForLoad(page, `${origin}/en/guides/index.html`);
-  const flat = await page.evaluate(() => {
-    const card = document.querySelector<HTMLElement>('.route-board .route-card');
-    const toolsNext = card?.querySelector<HTMLElement>('.route-tools + p');
-    const list = document.querySelector<HTMLElement>('#implementation ol');
-    const facts = [...document.querySelectorAll<HTMLElement>('.head .facts dt')];
-    if (!card || !toolsNext || !list || facts.length < 2)
-      throw new Error('Hub layout is incomplete');
-    const cardStyle = getComputedStyle(card);
-    const toolsStyle = getComputedStyle(toolsNext);
-    const listStyle = getComputedStyle(list);
-    return {
-      cardDisplay: cardStyle.display,
-      cardRadius: cardStyle.borderRadius,
-      cardBackground: cardStyle.backgroundColor,
-      toolsGap: Number.parseFloat(toolsStyle.marginBlockStart),
-      listDisplay: listStyle.display,
-      listStyle: listStyle.listStyleType,
-      factLabels: facts.map((item) => (item.textContent ?? '').trim()),
-    };
-  });
-  assert.equal(flat.cardDisplay, 'block');
-  assert.equal(flat.cardRadius, '0px');
-  assert.equal(flat.cardBackground, 'rgba(0, 0, 0, 0)');
-  assert.ok(flat.toolsGap >= 8, 'tool chips keep a gap to the result paragraph');
-  assert.equal(flat.listDisplay, 'block');
-  assert.equal(flat.listStyle, 'decimal');
-  assert.equal(flat.factLabels.length, 2);
-  assert.ok(flat.factLabels.every((label) => label.length > 4));
+  for (const path of ['guides/intent.html', 'guides/index.html']) {
+    await waitForLoad(page, `${origin}/en/${path}`);
+    const view = await page.evaluate(() => ({
+      folds: [...document.querySelectorAll<HTMLDetailsElement>('.map-fold')].map((fold) => {
+        const style = getComputedStyle(fold);
+        return [fold.open, style.borderRadius, style.backgroundColor];
+      }),
+      background: getComputedStyle(document.body).backgroundImage,
+      height: document.documentElement.scrollHeight,
+    }));
+    assert.deepEqual(view.folds, [[false, '0px', 'rgba(0, 0, 0, 0)']], path);
+    assert.equal(view.background, 'none', `${path}: even background`);
+    assert.ok(view.height <= 900 * 1.5, `${path}: ${view.height}px`);
+  }
 });

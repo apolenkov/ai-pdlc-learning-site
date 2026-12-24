@@ -21,7 +21,7 @@
   "In GitLab, select limit-rows above the files: the new item is in this branch's intent.md but not in main yet.": "В GitLab выберите limit-rows над файлами: новый пункт есть в intent.md этой ветки, но ещё не в main.",
   "In VS Code: if origin is the target project, select Pull; to fast-forward without a separate merge, use the command. In the terminal:": "В VS Code: если origin — целевой проект, выберите Pull; для перемотки без отдельного слияния используйте команду. В терминале:",
   "Main is updated from the target project.": "Main обновлена из целевого проекта.",
-  "In VS Code: if origin is your fork, skip the previous action. Instead, open the terminal and insert the agreed URL of the upstream project. In the terminal:": "В VS Code: если origin — ваш форк, вместо предыдущего действия откройте терминал и подставьте согласованный адрес проекта принятия. В терминале:",
+  "In VS Code: if origin is your fork, skip the previous action. Instead, open the terminal and insert the agreed URL of the target project. In the terminal:": "В VS Code: если origin — ваш форк, вместо предыдущего действия откройте терминал и подставьте согласованный адрес проекта принятия. В терминале:",
   "Main is updated on your computer; the fork itself does not change.": "Main обновлена на компьютере; сам форк не меняется.",
   "In VS Code: Create new branch → limit-rows. In the terminal:": "В VS Code: Create new branch → limit-rows. В терминале:",
   "In VS Code: add the item “- No more than 10,000 rows are exported” to intent.md and save.": "В VS Code: добавьте в intent.md пункт «- Выгружается не больше 10 000 строк» и сохраните.",

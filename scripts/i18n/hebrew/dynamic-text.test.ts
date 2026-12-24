@@ -1,11 +1,19 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
+import { isGuideId } from '../../../docs/pages/sdlc-development/guides/renderer/common.ts';
 import { htmlTokens } from '../../../docs/pages/sdlc-development/guides/renderer/html-text.ts';
+import { renderFooterLinks } from '../../../docs/pages/sdlc-development/guides/renderer/navigation.ts';
+import {
+  continueLabel,
+  nextTargetFor,
+  nextText,
+} from '../../../docs/pages/sdlc-development/route-strip/continue.ts';
 import { renderFinale } from '../../../docs/pages/sdlc-development/route-strip/finale.ts';
-import { minutes } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
+import { minutes, routeState } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import { renderReading } from '../../../docs/pages/sdlc-development/route-strip/reading-time.ts';
-import { STEPS } from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
+import { STEPS, STEPS_INTENT } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
+import { renderStrip } from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
 import { guideVideoOverlay } from '../../video/player/guide-video-overlay.ts';
 import { findTranslation } from '../core.ts';
 import { importRussianEdition } from '../edition/hooks.ts';
@@ -34,9 +42,9 @@ await test('labels put together in the browser have a Hebrew text', () => {
     'Continue: Step 3 · Change plan, self-check': 'להמשיך: שלב 3 · תוכנית שינויים, בדיקה עצמית',
     'Step 3 · Change plan, section 4': 'שלב 3 · תוכנית שינויים, חלק 4',
     'Step 3 · Change plan, self-check': 'שלב 3 · תוכנית שינויים, בדיקה עצמית',
-    '2 of 10 required steps passed.': 'הושלמו 2 מתוך 10 שלבי חובה.',
-    'Video: 14 min in passed lessons, 40 min left.':
-      'וידאו: 14 דקות בשלבים שהושלמו, נותרו 40 דקות.',
+    '2 of 6 steps passed': 'הושלמו 2 מתוך 6 שלבים',
+    'Maturity level: Change plan': 'רמת בשלות: Change plan',
+    'Maturity level: ניתוח דרישות': 'רמת בשלות: ניתוח דרישות',
     'Added 12 progress items; 2 unknown items skipped':
       'נוספו 12 פריטי התקדמות; דולגו 2 פריטים לא מוכרים',
     'Added 1 progress item; 1 unknown item skipped': 'נוסף פריט התקדמות אחד; דולג פריט אחד לא מוכר',
@@ -51,6 +59,9 @@ await test('labels put together in the browser have a Hebrew text', () => {
     '1 of 5': '1 מתוך 5',
     '7 steps and preparation: ≈ 54 min of video from intent to code.':
       '7 שלבים והכנה: כ־54 דקות של סרטונים, מהכוונה ועד הקוד.',
+    '7 steps and preparation: from intent to code.': '7 שלבים והכנה: מהכוונה ועד הקוד.',
+    '4 steps and preparation: from problem to an accepted intent.':
+      '4 שלבים והכנה: מהבעיה ועד כוונה מאושרת.',
     '4 steps and preparation: ≈ 19 min of video from problem to an accepted intent.':
       '4 שלבים והכנה: כ־19 דקות של סרטונים, מהבעיה ועד כוונה מאושרת.',
   };
@@ -90,6 +101,39 @@ await test('the last card of the course and its messages have a Hebrew text', ()
   assert.notEqual(lookup('Reset all self-check progress in this browser?'), undefined);
 });
 
+type Step = (typeof STEPS)[number];
+
+/** Every text and attribute the strip, the lesson footer and the way on put on the screen of a step. */
+const wayTexts = (view: typeof STEPS, step: Step, done: ReadonlySet<string>): string[] => {
+  const strip = renderStrip(view, routeState(view, step.id, done), step.id);
+  // The metarepository guide is built from Markdown and has no lesson footer of this kind.
+  const footer = isGuideId(step.id) ? renderFooterLinks(step.id) : '';
+  const html = `${strip}${footer}`;
+  const next = nextTargetFor(step, view, done);
+  return [
+    ...htmlTokens(html).filter((token) => !token.startsWith('<')),
+    ...[...html.matchAll(/ (?:title|aria-label)="([^"]+)"/gu)].map(([, value = '']) => value),
+    continueLabel(step),
+    ...(next ? [nextText(next)] : []),
+  ].map((text) => text.trim());
+};
+
+const untranslatedOn = (step: Step): string[] => {
+  const view = step.course === 'intent' ? STEPS_INTENT : STEPS;
+  const page = hebrewDictionary(`guides/${step.href}`, process.cwd());
+  const lookup = (phrase: string): string | undefined => findTranslation(phrase, page);
+  const passed = new Set(view.map(({ id }) => id));
+  return [new Set<string>(), passed]
+    .flatMap((done) => wayTexts(view, step, done))
+    .filter((text) => !['Git', 'SDD'].includes(text) && /[a-z]{2}/iu.test(text))
+    .filter((text) => (lookup(text) ?? hebrewDynamicText(text, lookup)) === undefined);
+};
+
+await test('the strip, the footer and the way on have a Hebrew text on every step', () => {
+  const steps = [...STEPS, ...STEPS_INTENT.filter(({ course }) => course === 'intent')];
+  assert.deepEqual([...new Set(steps.flatMap(untranslatedOn))], []);
+});
+
 await test('a step with two statuses has a Hebrew name and both statuses', () => {
   assert.equal(
     hebrew('Preparation 1 · Why change the process — passed — self-check complete'),
@@ -124,7 +168,7 @@ await test('a Hebrew page translated twice stays the same', () => {
   assert.deepEqual(changed, []);
 });
 
-await test('the links after a film are in Hebrew, the optional branches too', async () => {
+await test('the links after a film are in Hebrew, both branches among them', async () => {
   const page = 'guides/s4-product.html';
   const catalog = hebrewDictionary(page, process.cwd());
   const lookup = (phrase: string): string | undefined => findTranslation(phrase, catalog);
@@ -132,7 +176,7 @@ await test('the links after a film are in Hebrew, the optional branches too', as
     hebrewDynamicText(value, lookup),
   );
   const texts = htmlTokens(html).filter((token) => !token.startsWith('<'));
-  assert.equal(texts.filter((text) => text.includes('(לא חובה)')).length, 2);
+  assert.equal(texts.filter((text) => /6[אב]/u.test(text)).length, 2);
   assert.deepEqual(
     texts.filter((text) => /[a-z]{2}/iu.test(text)),
     [],

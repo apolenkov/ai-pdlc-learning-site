@@ -76,9 +76,9 @@ const collectDisclosureFailures = (
     if (/\sopen(?:\s|=|>)/u.test(detail[0]))
       failures.push(`${label}: optional details must start closed`);
     if (detailsDepth > 0) failures.push(`${label}: optional details must be independent`);
-    if (/\bstep-level\b/u.test(detail[0])) {
+    if (/\b(?:step-level|beginner-extra)\b/u.test(detail[0])) {
       if (detail.index >= stepHtml.indexOf('<div class="step-instructions'))
-        failures.push(`${label}: levels must precede actions`);
+        failures.push(`${label}: levels and the diagram of a rule must precede actions`);
     } else {
       if (
         !/class="(?:step-additional|step-trouble)"/u.test(detail[0]) ||

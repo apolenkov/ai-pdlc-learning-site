@@ -9,11 +9,8 @@ import { buildRoute, routeLabel } from '../../../docs/pages/sdlc-development/rou
 import { nextStep } from '../../../docs/pages/sdlc-development/route-strip/path.ts';
 import { STEPS_INTENT } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
 import {
-  FILM_MANIFESTS,
-  formatDuration,
   INTENT_INDEX,
   INTENT_MAP_PART,
-  pageOf,
   readCourseNames,
   readIntentMapPart,
   readIntentPageSource,
@@ -23,7 +20,6 @@ import {
 } from '../../site/navigation/course-map.ts';
 import { guideContent } from '../guide-content.ts';
 import { pageOutputPaths } from '../../site/build/pages-route-manifest.ts';
-import { overview } from '../../../docs/pages/sdlc-development/guides/content/stage-i-overview.ts';
 import { assertMapSteps } from '../../site/navigation/course-names-contract-fixtures.ts';
 import { readPageSource } from '../../site/build/page-parts.ts';
 
@@ -37,12 +33,6 @@ const readI4 = async () => (await Promise.all(i4Sources.map(readSource))).join('
 const NBSP = '\u00a0';
 const plain = (text: string): string => text.replaceAll(NBSP, ' ');
 
-function courseGoalLevel() {
-  const level = overview.levels.find(({ name }) => name.startsWith('Уровень 3 · '));
-  assert.ok(level, 'the overview defines level 3, the intent course goal');
-  return level;
-}
-
 await test('intent course is registered under the name «Намерение и план»', async () => {
   const names = await readCourseNames();
   assert.ok(names.courses);
@@ -53,7 +43,6 @@ await test('intent course is registered under the name «Намерение и �
     analysis: { title: names.courseTitle, page: 'index.html' },
     intent: { title: `Намерение и${NBSP}план`, page: 'intent.html' },
   });
-  assert.equal(overview.title, `Намерение и${NBSP}план`);
 });
 
 await test('intent strip labels use «Намерение и план · Шаг N · название» without «из N»', async () => {
@@ -84,7 +73,6 @@ await test('intent course has no visible codes, «план работ», «тр�
       'docs/pages/sdlc-development/guides/content/stage-i2.ts',
       'docs/pages/sdlc-development/guides/content/stage-i3.ts',
       ...i4Sources,
-      'docs/pages/sdlc-development/guides/content/stage-i-overview.ts',
     ].map(readSource),
   );
   const text = plain(sources.join('\n')).toLowerCase();
@@ -157,7 +145,7 @@ await test('analysis consumers are unchanged: default route and labels stay stab
     '4-new': join('6а', '· Начинаем требования для нового продукта'),
     '4-legacy': join('6б', '· Описываем действующий продукт'),
     architecture: join('Разработка', '· Архитектура и дизайн'),
-    delivery: join('7', '· Практикум разработки'),
+    delivery: join('Разработка', '· Практикум разработки'),
     testing: join('Проверка и выпуск', '· Тестирование и доказательства'),
     release: join('Проверка и выпуск', '· Решение о выпуске'),
     observation: join('Проверка и выпуск', '· Наблюдение за результатом'),
@@ -165,45 +153,32 @@ await test('analysis consumers are unchanged: default route and labels stay stab
   assert.deepEqual(labels, expected);
 });
 
-await test('intent course page carries the strip hook and the overview copy', async () => {
+await test('the intent page has its name, its result and no second text about the course', async () => {
   const html = await readIntentPageSource(root);
   assert.match(html, /data-course="intent"/u);
-  assert.match(html, /data-stage="intent"/u);
   assert.match(html, /<!-- course-map:start -->/u);
-  for (const line of [
-    overview.stageLabel,
-    ...overview.roles.map((role) => role.term),
-    ...overview.steps.map((step) => step.name),
-  ]) {
-    assert.ok(html.includes(line), `intent.html carries overview line: ${line}`);
-  }
-  const goal = courseGoalLevel().name.replace(/^Уровень (\d+) · (.+)$/u, 'уровня $1 «$2»');
-  assert.ok(
-    plain(html).includes(
-      `Курс доводит команду до ${goal}. Признаки всех уровней на <a href="../intent-maturity-map.html">карте зрелости намерения</a>.`,
-    ),
-    'the goal level from the overview and its link to the maturity map stay together',
+  assert.match(plain(html), /<h1>Намерение и план<\/h1>/u);
+  const goal = /<p class="head__goal">([^<]+)<\/p>/u.exec(html)?.[1] ?? '';
+  assert.equal(
+    plain(goal),
+    'Опишете проблему, эффект и границы, составите план и получите одобрение владельца продукта.',
   );
-  assert.ok(
-    !html.includes('Уровень 1 · Записано'),
-    'the page does not repeat the level list from the maturity map',
+  assert.doesNotMatch(
+    html,
+    /Уровень \d|Роли на|class="level|<table/u,
+    'the levels and the roles are not told on the page of the lessons',
   );
 });
 
-await test('the intent course scale takes its level names from the maturity map and stops at level 3', async () => {
+await test('the levels of intent stay on their map, and the lessons promise no level', async () => {
   const map = await readPageSource('docs/pages/sdlc-development/intent-maturity-map.html');
   const mapLevels = [...map.matchAll(/<h3>([^<]+)<\/h3>/gu)].map((match) => match[1]!.trim());
-  const names = overview.levels.map((level) => level.name.replace(/^Уровень \d+ · /u, ''));
-  assert.deepEqual(names, ['Записано', 'Проверяемо', 'В репозитории с одобрением']);
-  for (const name of names)
-    assert.ok(mapLevels.includes(name), `maturity map has the level «${name}»`);
-  assert.match(
-    courseGoalLevel().sign,
-    /Пройти курс.+достичь этого уровня/u,
-    'the course states that it brings the learner to level 3',
+  const names = ['Записано', 'Проверяемо', 'В репозитории с одобрением'];
+  assert.deepEqual(
+    mapLevels.filter((level) => names.includes(level)),
+    names,
   );
-  const i4 = await readI4();
-  assert.match(i4, /достичь уровня 3 «В/u, 'the last lesson names level 3 as the course goal');
+  assert.doesNotMatch(plain(await readI4()), /достичь уровня|уровн[а-яё]* 3|maturity-map/u);
 });
 
 await test('the intent course verifies structure with the real linter and keeps the manual meaning check', async () => {
@@ -232,7 +207,6 @@ await test('the intent course verifies structure with the real linter and keeps 
   );
   const linked = [
     'docs/pages/sdlc-development/guides/content/stage-i2.ts',
-    'docs/pages/sdlc-development/guides/intent.html',
     'docs/pages/sdlc-development/guides/examples/intent-plan/intent-template.md',
     'docs/pages/sdlc-development/guides/examples/intent-plan/weak-complete-intent.md',
   ];
@@ -265,7 +239,7 @@ await test('the intent course page carries the generated intent map', async () =
     'only the generated-part note sits between the markers: the build replaces everything between them, so authored text there would disappear (scripts/site/build/build-learning-pages.ts)',
   );
   const names = await readCourseNames(root);
-  const generated = await renderCourseMap(names, root, 'intent');
+  const generated = renderCourseMap(names, 'intent');
   assert.equal(
     await readIntentMapPart(root),
     generated,
@@ -277,35 +251,11 @@ await test('the intent course page carries the generated intent map', async () =
     1,
     'the hand-written page keeps exactly one map slot',
   );
-  const expected = names.route
-    .filter((entry) => entry.group === 'prep' || entry.course === 'intent')
-    .map((entry) => entry.id);
-  assertMapSteps(intent, names, expected);
-  // Every intent step now has a film: the map names its page, the player anchor and the manifest duration.
-  const intentSteps = names.route.filter((entry) => entry.course === 'intent');
-  for (const entry of intentSteps) {
-    const page = pageOf(names, entry.id);
-    const parsed: unknown = JSON.parse(
-      await readFile(resolve(root, FILM_MANIFESTS[entry.id]!), 'utf8'),
-    );
-    assert.ok(parsed !== null && typeof parsed === 'object' && 'duration' in parsed);
-    const { duration } = parsed;
-    assert.ok(typeof duration === 'number', `manifest of ${entry.id} has a numeric duration`);
-    assert.ok(
-      intent.includes(
-        `<li data-film="guides/${page}" hidden><span>Ролик</span><a href="${page}#lesson-video">${formatDuration(duration)}</a></li>`,
-      ),
-      `the map names the film of ${entry.id}`,
-    );
-  }
-  assert.doesNotMatch(
-    intent,
-    /data-film="guides\/i\d[^"]*" data-src=/u,
-    'a film row opens only when the player is embedded, not from the manifest alone',
-  );
+  assertMapSteps(intent, names, ['i1', 'i2', 'i3', 'i4']);
+  assert.doesNotMatch(intent, /data-film=/u, 'the films stay in the lessons');
 });
 
-await test('intent pages use the shared menu and mark the intent section', async () => {
+await test('intent pages use the shared menu and mark the intent stage', async () => {
   const intentFiles = [
     'docs/pages/sdlc-development/guides/intent.html',
     'docs/pages/sdlc-development/guides/i1-effect.html',
@@ -323,8 +273,9 @@ await test('intent pages use the shared menu and mark the intent section', async
       `${file} returns to the map`,
     );
     const mark = file.endsWith('/intent.html') ? 'page' : 'location';
-    assert.match(nav, new RegExp(`data-nav-item="intent"[^>]*aria-current="${mark}"`, 'u'), file);
-    assert.match(nav, /data-nav-item="analysis"/u, `${file}: menu names analysis`);
+    const course = `id="menu-stage-1-learning"[^>]*aria-current="${mark}"`;
+    assert.match(nav, new RegExp(course, 'u'), file);
+    assert.match(nav, /id="menu-stage-2-learning"/u, `${file}: menu names analysis`);
     assert.doesNotMatch(html, /data-catalog-return|site-catalog-return/u, file);
     assert.ok(!html.includes('К карте PDLC'), `${file} has no second map link`);
   }
@@ -349,7 +300,7 @@ await test('intent course has no OS-specific note', async () => {
   }
 });
 
-await test('intent route minutes follow the release switch and are shown once the films are released', async () => {
+await test('intent route minutes follow the release switch and are shown once the films are released', async (t) => {
   type RouteJson = { course?: string; seconds: number | null }[];
   const parse = (json: string): RouteJson => {
     const value: unknown = JSON.parse(json);
@@ -368,14 +319,20 @@ await test('intent route minutes follow the release switch and are shown once th
     parse(json)
       .filter((step) => step.course === 'intent')
       .map((step) => step.seconds);
-  // The films are published (Registry readback 5/5): the generated and the committed route carry the manifest durations.
-  const released = await renderRouteSteps(names);
-  assert.ok(minutesOf(released).every((seconds) => (seconds ?? 0) > 0));
+  // The catalogs of the menu and of the route differ only in a no-break space of a stage name.
+  const spaced = (text: string): string => text.replaceAll('\u00a0', ' ');
   assert.equal(
-    await readSource(ROUTE_STEPS),
-    released,
+    spaced(await readSource(ROUTE_STEPS)),
+    spaced(await renderRouteSteps(names)),
     'run: node scripts/site/navigation/course-map.ts --write',
   );
+  // The films are off the pages now; with them the route carries the lengths of the manifests.
+  process.env.FILMS_ON_PAGES = 'all';
+  t.after(() => {
+    delete process.env.FILMS_ON_PAGES;
+  });
+  const released = await renderRouteSteps(names);
+  assert.ok(minutesOf(released).every((seconds) => (seconds ?? 0) > 0));
   // The gate is a switch, not dead code: with the films unreleased the intent minutes disappear again.
   const hidden = await renderRouteSteps(names, root, false);
   assert.deepEqual(minutesOf(hidden), [null, null, null, null]);

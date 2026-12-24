@@ -1,5 +1,6 @@
 /** Process figure of the intent guides: rows of boxes, optional arrows inside a row. Markup follows the figures of stage-1.ts (course-figure--process, 1040-unit viewBox so 13 px text never renders smaller). */
-type FigureBox = { title: string; lines: string[] };
+/** A nested array is one sentence drawn on several lines: the phone view joins them again. */
+type FigureBox = { title: string; lines: (string | string[])[] };
 type FigureSpec = {
   id: string;
   title: string;
@@ -15,6 +16,10 @@ const GAP = 44;
 const LINE = 22;
 const escapeText = (text: string): string =>
   text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const drawnLines = ({ lines }: FigureBox) =>
+  lines.flatMap((sentence) =>
+    [sentence].flat().map((text, part) => ({ text, continues: part > 0 })),
+  );
 
 export const intentFigure = ({ id, title, desc, caption, rows, arrows }: FigureSpec): string => {
   const parts: string[] = [];
@@ -22,13 +27,13 @@ export const intentFigure = ({ id, title, desc, caption, rows, arrows }: FigureS
   for (const row of rows) {
     const gap = arrows ? GAP : 16;
     const width = (WIDTH - 2 * MARGIN - gap * (row.length - 1)) / row.length;
-    const height = 52 + LINE * Math.max(...row.map((box) => box.lines.length));
+    const height = 52 + LINE * Math.max(...row.map((box) => drawnLines(box).length));
     row.forEach((box, index) => {
       const x = MARGIN + index * (width + gap);
-      const lines = box.lines
+      const lines = drawnLines(box)
         .map(
-          (line, at) =>
-            `<text class="course-figure__small" x="${x + 16}" y="${y + 56 + at * LINE}">${escapeText(line)}</text>`,
+          ({ text, continues }, at) =>
+            `<text${continues ? ' data-continues' : ''} class="course-figure__small" x="${x + 16}" y="${y + 56 + at * LINE}">${escapeText(text)}</text>`,
         )
         .join('');
       parts.push(
@@ -45,5 +50,5 @@ export const intentFigure = ({ id, title, desc, caption, rows, arrows }: FigureS
     y += height + 16;
   }
   const total = y - 16 + MARGIN;
-  return `<figure class="course-figure course-figure--wide course-figure--process"><div class="course-figure__viewport" role="group" tabindex="0" aria-label="The diagram scrolls horizontally in a narrow window"><svg viewBox="0 0 ${WIDTH} ${total}" role="img" aria-labelledby="${id}-t ${id}-d"><title id="${id}-t">${escapeText(title)}</title><desc id="${id}-d">${escapeText(desc)}</desc><defs><marker id="${id}-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#216650"/></marker></defs>${parts.join('')}</svg></div><figcaption>${escapeText(caption)}</figcaption></figure>`;
+  return `<figure class="course-figure course-figure--wide course-figure--process"><div class="course-figure__viewport" role="group" tabindex="0" aria-label="The diagram scrolls horizontally in a narrow window"><svg viewBox="0 0 ${WIDTH} ${total}" role="img" aria-labelledby="${id}-t ${id}-d" data-narrow="${arrows ? 'steps' : 'cards'}"><title id="${id}-t">${escapeText(title)}</title><desc id="${id}-d">${escapeText(desc)}</desc><defs><marker id="${id}-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#216650"/></marker></defs>${parts.join('')}</svg></div><figcaption>${escapeText(caption)}</figcaption></figure>`;
 };

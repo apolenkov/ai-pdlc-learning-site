@@ -67,7 +67,7 @@ export const LESSONS: readonly LessonCase[] = [
     routeLabel: {
       ru: 'Разработка · Архитектура и дизайн',
       en: 'Development · Architecture and design',
-      he: 'פיתוח · ארכיטקטורה ותכן',
+      he: 'פיתוח · ארכיטקטורה ותכנון',
     },
     renderedPageFigure: false,
     figureNoScript: false,
@@ -77,11 +77,11 @@ export const LESSONS: readonly LessonCase[] = [
       prevHref: 's4-product.html',
       nextHref: DELIVERY_LINK,
       dotHref: 'a1-architecture.html',
-      label: /Разработка\s+· Архитектура и дизайн/u,
+      label: /title-text" tabindex="0">Архитектура и дизайн</u,
     },
     footer: {
       nextHref: DELIVERY_LINK,
-      nextText: /^7 · Практика разработки по согласованным требованиям →$/u,
+      nextText: /^Разработка · Практика разработки по согласованным требованиям →$/u,
     },
   },
   {
@@ -109,7 +109,7 @@ export const LESSONS: readonly LessonCase[] = [
       prevHref: DELIVERY_LINK,
       nextHref: RELEASE_LINK,
       dotHref: TESTING_LINK,
-      label: /Проверка и выпуск\s+· Тестирование и доказательства/u,
+      label: /Тестирование\s+· Тестирование и доказательства/u,
     },
     footer: {
       nextHref: RELEASE_LINK,
@@ -141,7 +141,7 @@ export const LESSONS: readonly LessonCase[] = [
       prevHref: TESTING_LINK,
       nextHref: OBSERVATION_LINK,
       dotHref: RELEASE_LINK,
-      label: /Проверка и выпуск\s+· Решение о выпуске/u,
+      label: /Выпуск\s+· Решение о выпуске/u,
     },
     footer: {
       nextHref: OBSERVATION_LINK,
@@ -168,14 +168,14 @@ export const LESSONS: readonly LessonCase[] = [
       he: ['שאלת הדוגמה:', 'שאלת המשימה:'],
     },
     strip: {
-      nextHref: 'index.html#course-map',
+      nextHref: '../index.html#sdlc',
       prevHref: RELEASE_LINK,
       dotHref: OBSERVATION_LINK,
-      label: /Проверка и выпуск\s+· Наблюдение за результатом/u,
+      label: /Наблюдение\s+· Наблюдение за результатом/u,
     },
     footer: {
-      nextHref: 'index.html#course-map',
-      nextText: /^Карта курса →$/u,
+      nextHref: '../index.html#sdlc',
+      nextText: /^Карта этапов →$/u,
       prevHref: RELEASE_LINK,
     },
   },

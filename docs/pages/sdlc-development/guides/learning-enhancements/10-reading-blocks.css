@@ -16,7 +16,7 @@ body:not(.route-page, .calculator-page) .course-figure {
   container-type: inline-size;
 }
 @container (width < 1024px) {
-  .course-figure__viewport:not(:has(> table)):not(.layout-shift__narrow)::before {
+  .course-figure__viewport:not(:has(> table))::before {
     content: var(--caption-wide-diagram);
     display: block;
     position: sticky;
@@ -29,10 +29,8 @@ body:not(.route-page, .calculator-page) .course-figure {
 }
 @container (width < 760px) {
   .course-figure__viewport > svg {
-    max-width: none;
-  }
-  .course-figure__viewport:not(.layout-shift__narrow) > svg {
     min-width: 1040px;
+    max-width: none;
   }
   .course-figure__table::before {
     content: var(--caption-wide-table);
@@ -43,29 +41,6 @@ body:not(.route-page, .calculator-page) .course-figure {
     color: var(--course-ink-muted);
     font-size: var(--course-text-small);
     line-height: 1.4286;
-  }
-}
-
-.course-figure--delivery .course-figure__sequence {
-  display: none;
-}
-@media (width < 760px) {
-  .course-figure--delivery .course-figure__viewport,
-  .course-figure--delivery figcaption {
-    display: none !important;
-  }
-  .course-figure--delivery .course-figure__sequence {
-    display: grid;
-    gap: var(--course-space-4);
-    margin: 0;
-    padding-inline-start: var(--course-space-6);
-  }
-  .course-figure__sequence li {
-    padding-inline-start: var(--course-space-1);
-  }
-  .course-figure__sequence strong,
-  .course-figure__sequence span {
-    display: block;
   }
 }
 
@@ -123,6 +98,10 @@ body:not(.route-page, .calculator-page) .course-figure {
   font-size: var(--course-text-small);
   font-weight: 600;
   line-height: 1.4286;
+}
+/* One action of a step may run for several paragraphs: the words, the reason, the source. */
+body:not(.route-page, .calculator-page) .step-actions > li > p {
+  margin-block-start: var(--course-space-3);
 }
 .mode-b > h4 {
   margin-block: 0 var(--course-space-2);

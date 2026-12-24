@@ -8,14 +8,14 @@
     /* A stage name keeps two lines across the whole row, so the captions under it start at one height. */
     .local-flow .stage-label {
       min-height: 2.24em;
-      font-size: clamp(0.75rem, 0.8vw, 0.86rem);
+      font-size: 0.875rem;
       line-height: 1.12;
       overflow-wrap: anywhere;
       text-wrap: pretty;
     }
 
     .local-flow .card-copy {
-      font-size: clamp(0.75rem, 0.76vw, 0.8rem);
+      font-size: 0.875rem;
       line-height: 1.25;
       overflow-wrap: anywhere;
       text-wrap: pretty;
@@ -90,7 +90,7 @@
       border: 1px solid var(--color-line-dark);
       border-radius: var(--radius-small);
       color: var(--color-dark-muted);
-      font-size: clamp(0.76rem, 0.92vw, 0.98rem);
+      font-size: clamp(0.875rem, 0.92vw, 0.98rem);
     }
 
     .spec-anatomy strong { display: block; margin-bottom: var(--space-1); color: var(--color-text-on-dark); font-weight: 700; }
@@ -123,7 +123,7 @@
       font-weight: 700;
     }
 
-    .loop-label { color: var(--color-text-on-dark); font-size: clamp(0.85rem, 1.1vw, 1.15rem); font-weight: 680; }
+    .loop-label { color: var(--color-text-on-dark); font-size: clamp(0.875rem, 1.1vw, 1.15rem); font-weight: 680; }
     .loop-arrow { color: var(--color-dark-muted); font-family: var(--font-mono); }
 
     .stage-map {

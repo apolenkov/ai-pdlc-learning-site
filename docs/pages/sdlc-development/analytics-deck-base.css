@@ -91,7 +91,7 @@
       background: transparent;
       color: var(--color-text-primary);
       cursor: pointer;
-      font-size: clamp(0.75rem, 0.84vw, 0.9rem);
+      font-size: clamp(0.875rem, 0.84vw, 0.9rem);
       font-weight: 700;
       transition: transform 120ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out;
     }
@@ -105,7 +105,7 @@
       padding: 0 var(--space-2);
       color: var(--color-text-secondary);
       font-family: var(--font-mono);
-      font-size: clamp(0.75rem, 0.8vw, 0.85rem);
+      font-size: 0.875rem;
       text-align: center;
     }
 
@@ -203,7 +203,7 @@
       margin: 0 0 var(--space-3);
       color: var(--color-text-secondary);
       font-family: var(--font-mono);
-      font-size: clamp(0.75rem, 0.78vw, 0.82rem);
+      font-size: 0.875rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       line-height: 1.25;
@@ -265,7 +265,7 @@
       max-width: 20rem;
       margin: 0;
       color: var(--color-text-secondary);
-      font-size: clamp(0.75rem, 0.9vw, 0.95rem);
+      font-size: clamp(0.875rem, 0.9vw, 0.95rem);
       text-align: left;
       text-wrap: pretty;
     }
@@ -289,7 +289,7 @@
       justify-content: space-between;
       gap: var(--space-6);
       color: var(--color-text-secondary);
-      font-size: clamp(0.75rem, 0.9vw, 0.95rem);
+      font-size: clamp(0.875rem, 0.9vw, 0.95rem);
     }
 
     .slide--dark .slide-footer { color: var(--color-text-secondary); }
@@ -329,7 +329,7 @@
       margin-bottom: var(--space-5);
       color: var(--color-dark-muted);
       font-family: var(--font-mono);
-      font-size: clamp(0.75rem, 0.78vw, 0.82rem);
+      font-size: 0.875rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
@@ -355,9 +355,9 @@
 @layer overrides {
 .skip-link {
   position: fixed;
-  z-index: 30;
+  z-index: 1100; /* above the sticky menu of the site */
   top: var(--space-3);
-  left: var(--space-3);
+  inset-inline-start: var(--space-3);
   width: 1px;
   height: 1px;
   padding: 0;

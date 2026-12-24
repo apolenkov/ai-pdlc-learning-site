@@ -1,11 +1,10 @@
 {
-  "After the edits, the product owner renewed the approval, and the analyst and the tech lead resolved their threads.": "אחרי התיקונים בעל המוצר חידש את האישור, והאנליסט והמוביל הטכני סגרו את השרשורים שלהם.",
   "After the edits, request a re-review in the MR panel, then reply to and resolve the threads. The product owner approves again, and the analyst and the tech lead comment on the current version. The architect joins if a trigger applies or there is a dispute. The model does not give approval.": "אחרי התיקונים בקשו סקירה חוזרת בחלונית ה-MR, ענו על השרשורים וסגרו אותם; בעל המוצר מאשר מחדש, והאנליסט והמוביל הטכני מוסיפים הערות לגרסה העדכנית. הארכיטקט מצטרף לפי טריגרים או במחלוקת. המודל לא נותן אישור.",
   "After edits, get approval and comments again": "אחרי תיקונים – אישור והערות מחדש",
   "After editing, the VS Code diff shows the reset rule and the start of the scenarios block. Reread all eight scenarios in the file itself, since they don't all fit in the screenshot.": "לאחר העריכה, ההשוואה ב-VS Code מציגה את כלל האיפוס ואת תחילת בלוק התרחישים. קראו שוב את כל שמונה התרחישים בקובץ עצמו, כי הם לא נכנסים כולם לצילום.",
   "The latest version has one product owner approval, and the comments from the analyst and the tech lead are resolved. The architect joins if a trigger applies or there is a dispute.": "לגרסה האחרונה יש אישור אחד של בעל המוצר, וההערות של האנליסט והמוביל הטכני טופלו. הארכיטקט מצטרף לפי טריגרים או במחלוקת.",
   "Latest version reviewed": "הגרסה העדכנית נבדקה",
-  "Practice · Step 2 · Review and agree on requirements — you are here": "תרגול · שלב 2 · סקירה והסכמה על הדרישות — אתם כאן",
+  "Requirements analysis · Step 2 · Review and agree on requirements — you are here": "ניתוח דרישות · שלב 2 · סקירה והסכמה על הדרישות — אתם כאן",
   "If": "אם",
   "If you are on a different branch, first check that Source Control is empty. In VS Code, click the branch name and select your published step 1 branch. In the terminal:": "אם אתם בענף אחר, בדקו תחילה ש-Source Control ריק. ב-VS Code לחצו על שם הענף ובחרו את ענף שלב 1 שפרסמתם. בטרמינל:",
   "If the target branch is wrong or the version is outdated, stop. Record any missing approvals as “pending”. Treat the change as accepted only after the product owner approves and both comments are in.": "אם ענף היעד שגוי או הגרסה מיושנת, עצרו. אישורים חסרים רשמו כ\"ממתין\"; השינוי מתקבל רק אחרי שבעל המוצר אישר ושתי ההערות התקבלו.",

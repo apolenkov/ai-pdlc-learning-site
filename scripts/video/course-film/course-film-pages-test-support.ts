@@ -96,3 +96,12 @@ export async function checkRussianDefaultMismatch(
   assert.match(rejected.stderr, /landing-route\.ru\.mp4/u);
   await writeFile(page, original);
 }
+
+/** The same pages with the films taken off the site: a player left behind is an error. */
+export const checkFilmsTakenOff = (
+  run: (env: NodeJS.ProcessEnv) => { status: number | null; stderr: string },
+): void => {
+  const left = run({ ...process.env, FILMS_ON_PAGES: '' });
+  assert.notEqual(left.status, 0);
+  assert.match(left.stderr, /shows a film that is off the pages/u);
+};

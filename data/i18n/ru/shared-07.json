@@ -106,7 +106,6 @@
   "Problem and outcome": "Проблема и эффект",
   "Boundaries and questions": "Границы и вопросы",
   "Review and approval": "Проверка и одобрение",
-  "Analysis course": "Курс анализа",
   "Site route": "Путь по сайту",
   "PDLC Map": "Карта PDLC",
   "Preparation ·": "Подготовка ·",
@@ -135,9 +134,10 @@
   "On this step, you spent {0}; on the full route, {1}. Time stays in this browser and is not sent anywhere; it counts while the tab is visible.": "На этом шаге вы провели {0}, на всём маршруте — {1}. Время хранится только в этом браузере и никуда не отправляется; считается, пока вкладка на экране.",
   "All steps are marked": "Все шаги отмечены",
   "Check the self-review box at each step to turn its route marker green.": "Отметьте самопроверку на каждом шаге — точки маршрута станут зелёными.",
+  "{0} steps and preparation: from intent to code.": "{0} шагов и подготовка: от замысла до кода.",
+  "{0} steps and preparation: from problem to an accepted intent.": "{0} шага и подготовка: от проблемы до принятого замысла.",
   "{0} steps and preparation: {1} of video from intent to code.": "{0} шагов и подготовка: {1} роликов от замысла до кода.",
   "{0} steps and preparation: {1} of video from problem to an accepted intent.": "{0} шага и подготовка: {1} роликов от проблемы до принятого замысла.",
-  "Course map": "Карта курса",
   "Route complete": "Маршрут пройден",
   "{0}: passed — the dot on the route is marked": "{0}: пройден — точка на маршруте отмечена",
   "Item {0}": "Пункт {0}",
@@ -157,7 +157,6 @@
   "terms": "терминов",
   "term": "термин",
   "Skip to content": "К содержанию",
-  "Skip to content ⟵ Maturity: {1} · AI PDLC Learning": "Перейти к содержанию",
   "Process": "Процесс",
   "Define, implement, and confirm the outcome of a change.": "Формируют, реализуют и подтверждают результат изменения.",
   "Provide the platform, data, security, and operations.": "Обеспечивают платформу, данные, безопасность и эксплуатацию.",
@@ -175,5 +174,6 @@
   "Who takes part, what they approve, and which artifact records the result.": "Кто участвует в работе, что подтверждает и каким артефактом фиксируется результат.",
   "Responsibility map": "Карта ответственности",
   "{1} roles across two areas": "{1} ролей в двух контурах",
-  "printf 'note\\n' > draft.txt": "printf 'заметка\\n' > черновик.txt"
+  "printf 'note\\n' > draft.txt": "printf 'заметка\\n' > черновик.txt",
+  "Skip to content ⟵ Maturity level: {1} · AI PDLC Learning": "Перейти к содержанию"
 }

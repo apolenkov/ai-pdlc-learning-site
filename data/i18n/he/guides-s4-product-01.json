@@ -4,11 +4,10 @@
   "(Clone Repository) in the Command Palette or click": "(שכפול מאגר) בפלטת הפקודות או לחצו",
   "(Create Branch) → enter": "(ליצור ענף) ← הזינו",
   "(the name of the branch the organizer gave you) exists in your fork, which is your copy on the server. If it is missing, stop and tell the organizer. Open your fork and copy its HTTPS URL. The fork is created in GitLab; you will see your copy of the project on the server.": "(שם הענף שהמארגן מסר) קיים בפורק שלכם, שהוא העותק שלכם בשרת. אם הוא חסר, עצרו והודיעו למארגן. פתחו את הפורק שלכם והעתיקו את כתובת ה־HTTPS שלו. הפורק (Fork) נוצר ב־GitLab; כך תראו את העותק שלכם של הפרויקט בשרת.",
-  "(the model skill is already in the issued baseline; OpenCode is an option only for a personal computer) and check that": "(מיומנות המודל כבר נמצאת בבסיס שהונפק; OpenCode הוא אפשרות רק למחשב אישי) ובדקו ש־",
   "(environment setup: successful),": "(הכנת סביבה: הצלחה),",
   "(make your own copy; the button is at the top right of the project page, next to the counter": "(ליצור עותק משלכם; הכפתור בצד ימין למעלה בדף הפרויקט, ליד המונה",
   "(the name of your fork's remote) a branch that exactly matches the issued": "(זהו שם הכתובת של הפורק שלכם) את הענף שזהה בדיוק לענף שהונפק",
-  ") and make sure the issued branch": "ובדקו שהענף שהונפק",
+  ") and make sure the issued branch": ") ובדקו שהענף שהונפק",
   ") — based on confirmed facts.": ") על סמך העובדות המאושרות.",
   ", target — the issued": ", target — הענף שהונפק",
   ", while the separate Store": ", בעוד ש־Store נפרד",
@@ -48,8 +47,6 @@
   "OpenSpec: official documentation": "OpenSpec: תיעוד רשמי",
   "VS Code: proposal.md of the new limit-credit-amount change is open in the test copy of the requirements; design.md, tasks.md, and spec.md are visible next to it.": "VS Code: בעותק הבדיקה של הדרישות פתוח proposal.md של השינוי החדש limit-credit-amount; לצידו נראים design.md, tasks.md ו־spec.md.",
   "design.md is reviewed by the architect": "את design.md בודק הארכיטקט",
-  "6a · Starting requirements for a new product (optional) →": "6א · דרישות ראשונות למוצר חדש (לא חובה) ←",
-  "6b · Documenting an existing product (optional) →": "6ב · תיעוד מוצר קיים (לא חובה) ←",
-  "6a · Starting requirements for a new product (optional)": "6א · דרישות ראשונות למוצר חדש (לא חובה)",
-  "6b · Documenting an existing product (optional)": "6ב · תיעוד מוצר קיים (לא חובה)"
+  "6a · Starting requirements for a new product": "6א · דרישות ראשונות למוצר חדש",
+  "6b · Documenting an existing product": "6ב · תיעוד מוצר קיים"
 }

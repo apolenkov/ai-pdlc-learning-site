@@ -1,5 +1,6 @@
 @import url("./site-nav-frame.css");
 @import url("./site-nav-phone.css");
+@import url("./site-nav-stages.css");
 
 @layer shell {
 /* Third navigation level: one compact line under the menu and course strip —
@@ -30,7 +31,7 @@
 :is(.shell, .page-shell, .reference-shell, .stage-maturity, main) > .site-crumbs { width: 100%; }
 @media (width < 480px) {
   .site-crumbs ol { flex-wrap: wrap; row-gap: 2px; }
-  .site-crumbs li { flex-shrink: 0; max-width: 100%; white-space: nowrap; }
+  .site-crumbs li { flex-shrink: 0; max-width: 100%; white-space: normal; }
   .site-crumbs li[aria-current] {
     display: block;
     flex: 1 1 100%;
@@ -41,6 +42,8 @@
     overflow-wrap: break-word;
   }
   .site-crumbs li[aria-current]::before { margin-inline-end: 8px; }
+  /* On a page of a part two levels only repeat the menu and the heading, and push the main button off the first screen. */
+  body:has(.part-switch) .site-crumbs:not(:has(li:nth-child(3))) { display: none; }
 }
 @media print {
   .site-crumbs { display: none; }

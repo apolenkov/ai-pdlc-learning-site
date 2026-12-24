@@ -91,7 +91,7 @@
     .stage-number {
       color: var(--color-text-secondary);
       font-family: var(--font-mono);
-      font-size: clamp(0.75rem, 0.86vw, 0.9rem);
+      font-size: clamp(0.875rem, 0.86vw, 0.9rem);
       font-weight: 700;
     }
 
@@ -104,7 +104,7 @@
 
     .stage-label {
       overflow-wrap: anywhere;
-      font-size: clamp(0.75rem, 0.88vw, 0.95rem);
+      font-size: clamp(0.875rem, 0.88vw, 0.95rem);
       font-weight: 720;
       line-height: 1.15;
     }
@@ -126,7 +126,7 @@
     .context-label {
       color: var(--color-green);
       font-family: var(--font-mono);
-      font-size: clamp(0.75rem, 0.78vw, 0.82rem);
+      font-size: 0.875rem;
       font-weight: 760;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -154,7 +154,7 @@
       align-items: center;
       gap: .3rem;
       color: var(--color-green);
-      font-size: 0.75rem;
+      font-size: 0.875rem;
       font-weight: 800;
       text-underline-offset: .18em;
     }
@@ -171,8 +171,8 @@
     .evidence-strip article { display: grid; gap: .25rem; min-width: 0; padding: var(--space-2); border-left: .18rem solid var(--color-green); }
     .evidence-strip article:nth-child(2) { border-left-color: var(--color-amber); }
     .evidence-strip article:nth-child(3) { border-left-color: var(--color-blue); }
-    .evidence-strip strong { font-size: .78rem; }
-    .evidence-strip span { color: var(--color-dark-muted); font-size: 0.75rem; line-height: 1.25; }
+    .evidence-strip strong { font-size: 0.875rem; }
+    .evidence-strip span { color: var(--color-dark-muted); font-size: 0.875rem; line-height: 1.25; }
 
     .process-matrix {
       display: grid;
@@ -185,7 +185,7 @@
       padding: 0 var(--space-3);
       color: var(--color-text-secondary);
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.875rem;
       font-weight: 800;
       letter-spacing: .08em;
       text-transform: uppercase;
@@ -213,21 +213,21 @@
     .process-layer-label,
     .process-tile { min-width: 0; padding: var(--space-2) var(--space-3); }
     .process-layer-label { display: grid; align-content: center; gap: .15rem; }
-    .process-layer-label strong { color: var(--color-green); font-size: .8rem; }
+    .process-layer-label strong { color: var(--color-green); font-size: 0.875rem; }
     .process-layer-label span,
     .maturity-ribbon span,
-    .service-item span { color: var(--color-text-secondary); font-size: 0.75rem; line-height: 1.2; }
+    .service-item span { color: var(--color-text-secondary); font-size: 0.875rem; line-height: 1.2; }
     .process-tile { display: grid; align-content: center; gap: .2rem; border-left: 1px solid color-mix(in srgb, var(--color-line) 76%, transparent); }
-    .process-tile b { color: var(--color-text-primary); font-size: 0.75rem; }
+    .process-tile b { color: var(--color-text-primary); font-size: 0.875rem; }
     .process-tile span,
     .meta-flow article small,
-    .meta-guide small { color: var(--color-text-secondary); font-size: 0.75rem; line-height: 1.25; }
+    .meta-guide small { color: var(--color-text-secondary); font-size: 0.875rem; line-height: 1.25; }
     .process-tile-pair { display: grid; gap: var(--space-1, .25rem); min-width: 0; }
     .process-tile-pair .process-tile + .process-tile { border-top: 1px solid color-mix(in srgb, var(--color-line) 76%, transparent); }
     @media (max-width: 720px) {
       .process-matrix-head { display: none; }
       .process-matrix-row { grid-template-columns: minmax(0, 1fr) !important; margin-left: 0 !important; }
-      .process-matrix-row > [data-label]::before { content: attr(data-label); color: var(--color-text-secondary); font-family: var(--font-mono); font-size: 0.7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+      .process-matrix-row > [data-label]::before { content: attr(data-label); color: var(--color-text-secondary); font-family: var(--font-mono); font-size: 0.875rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
       .process-tile { border-left: 0; border-top: 1px solid color-mix(in srgb, var(--color-line) 76%, transparent); }
       .process-tile-pair { gap: 0; }
       /* The "Review" label sits in a pair, not in a tile: give it the tile's inline padding (space-2 below 1024px) so it lines up with its neighbours. */
@@ -241,8 +241,8 @@
     .process-layer--4 .process-tile--quality b { color: var(--course-amber-deep); }
     .meta-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--space-2); align-items: stretch; grid-column: 1 / -1; }
     .meta-flow article { display: grid; gap: .25rem; min-width: 0; padding: var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-small); background: var(--color-paper); }
-    .meta-flow article span { color: var(--color-green); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; }
-    .meta-flow article strong { font-size: .78rem; }
+    .meta-flow article span { color: var(--color-green); font-family: var(--font-mono); font-size: 0.875rem; font-weight: 800; text-transform: uppercase; }
+    .meta-flow article strong { font-size: 0.875rem; }
     .meta-flow > span { align-self: center; color: var(--color-green); font-size: 1.2rem; font-weight: 900; }
     /* Three side-by-side mini-cards are too narrow on a phone: their text left
        the card. One column; the arrows between the cards point down. */

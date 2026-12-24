@@ -289,7 +289,7 @@ await Promise.all([
       await page.close();
     }
   }),
-  test('Hebrew landing hero uses straight quotes, beginner wording and indefinite product owners', async () => {
+  test('Hebrew landing hero uses straight quotes, names the known tools and indefinite product owners', async () => {
     const page = await newMobilePage();
     try {
       await page.goto(`${baseOrigin}/he/index.html`, { waitUntil: 'networkidle0' });
@@ -304,9 +304,8 @@ await Promise.all([
       ] as const) {
         assert.ok(value.length > 0, `${name}: Hebrew hero copy exists`);
         assert.doesNotMatch(value, /[«»]/u, `${name}: no Russian guillemets`);
-        assert.ok(value.includes('"Markdown, Git ו-GitLab"'), `${name}: straight prep quotes`);
+        assert.ok(value.includes('Markdown, Git ו-GitLab'), `${name}: names the known tools`);
         assert.ok(value.includes('"כוונה ותוכנית"'), `${name}: straight course quotes`);
-        assert.ok(value.includes('למתחילים'), `${name}: names beginners`);
         assert.match(value, /לבעלי\s+מוצר/u, `${name}: indefinite product owners`);
         assert.doesNotMatch(value, /לבעלי\s+המוצר/u, `${name}: no definite article`);
       }

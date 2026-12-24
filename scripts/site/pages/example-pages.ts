@@ -180,7 +180,7 @@ ${locale === 'he' ? '<html lang="he"' : '<html lang="en"'} data-atmos data-secti
 </head>
 <body>
   <a class="skip-link" href="#main-content">${labels.skipLink}</a>
-  ${renderSiteNavigation({ section: 'analysis' })}
+  ${renderSiteNavigation({})}
   <div class="page-shell">
   <main id="main-content" class="meta-shell" tabindex="-1">
     <article class="meta-content meta-content--example">

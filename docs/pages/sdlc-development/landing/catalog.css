@@ -255,15 +255,3 @@
     line-height: 1.4286;
   }
 }
-
-@layer overrides {
-  /* The poster keeps its own contours; the page below is a plain sheet. */
-  html[data-atmos]:has(body.catalog-page) {
-    background: var(--course-paper-1);
-  }
-
-  html[data-atmos]:has(body.catalog-page) body::before,
-  html[data-atmos]:has(body.catalog-page) body::after {
-    display: none;
-  }
-}

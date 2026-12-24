@@ -44,6 +44,12 @@ await test('the list of English names has no string that the site does not have'
   );
 });
 
+await test('a name with places for a line break and direction marks is one string', () => {
+  assert.deepEqual(englishOnPage('<p>\u2066openspec/<wbr>changes/\u2069</p>', 'he'), [
+    'openspec/changes/',
+  ]);
+});
+
 await test('one lost entry of a dictionary stops the build and names the page and the string', () => {
   const html = '<main><p>Course map</p><p>Open the file</p><code>git status</code></main>';
   const page = (dictionary: Record<string, string>) => [
@@ -82,6 +88,12 @@ await test('the renderers that run in the browser are the ones of the lesson bun
 await test('a script finds its Hebrew text in the shared catalog, not in the one of another page', () => {
   const file = 'docs/pages/sdlc-development/route-strip/selfcheck.ts';
   assert.equal(withoutHebrew({ file, text: 'Route complete' }), false);
-  // This phrase is only in the catalog of the course map.
-  assert.equal(withoutHebrew({ file, text: 'Analysts working on an existing product' }), true);
+  // This phrase is only in the catalog of the page of the analysis.
+  assert.equal(
+    withoutHebrew({
+      file,
+      text: 'Choose Step 6 by your situation: a new product, an existing one, or both.',
+    }),
+    true,
+  );
 });

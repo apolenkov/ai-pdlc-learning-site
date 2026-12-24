@@ -1,29 +1,27 @@
 {
   "0": [
     "goal-and-analysis-place",
+    "sources-named",
     "intent-matches-request",
-    "requirements-from-intent",
-    "next-step-and-file"
+    "requirements-from-intent"
   ],
   "1": [
     "intent-from-source",
     "personal-branch",
     "sections-and-scenarios",
     "resolved-question-removed",
-    "version-published"
+    "version-published",
+    "task-links-branch"
   ],
   "2": [
-    "continues-step-one",
     "draft-five-questions",
     "scenarios-preserved",
-    "mr-targets-previous-branch",
-    "approval-renewed",
-    "merged-after-approval",
     "comments-moved-to-file",
-    "architect-condition"
+    "architect-condition",
+    "approval-renewed",
+    "merged-after-approval"
   ],
   "3": [
-    "continues-step-two",
     "openspec-initialized",
     "change-counts-traceable",
     "spec-removed-after-table",
@@ -35,40 +33,36 @@
     "preview-heading-sections",
     "empty-result-disabled",
     "history-four-commits",
+    "draft-outside-git",
     "shared-part-merged"
   ],
   "sdd": [
     "requirement-implementation-verification",
     "proposal-and-delta-purpose",
+    "current-and-proposed",
     "validate-form-review-meaning",
-    "standard-rules-steps",
-    "next-metarepository"
+    "standard-rules-steps"
   ],
   "metarepo": [
     "task-identifies-context",
     "contract-filled",
     "head-matches-agreed-sha",
     "store-doctor-and-push",
-    "proposal-behavior-scenarios",
     "change-requests-linked",
-    "active-specs-and-archive",
-    "release-confirmed-separately",
-    "external-source-pointer"
+    "release-confirmed-separately"
   ],
   "4-team": [
     "why-metarepository",
     "six-roles-review",
     "repository-layouts",
-    "gitlab-checks-agreement",
-    "next-step-five"
+    "gitlab-checks-agreement"
   ],
   "3-star": [
-    "base-published-fork",
     "skill-prepared-pair",
-    "versions-verified",
     "discussion-confirmed-fields",
     "scenarios-recounted",
     "independent-review",
+    "mr-merged-after-approval",
     "handoff-without-transfer"
   ],
   "4-new": [
@@ -83,8 +77,8 @@
     "main-spec-not-edited",
     "discrepancies-resolved",
     "stale-defect-in-current-state",
-    "review-roles",
-    "next-request-new-change"
+    "scenarios-checked",
+    "review-roles"
   ],
   "architecture": [
     "two-options-assessed",
@@ -98,7 +92,8 @@
     "scenarios-linked-checks",
     "tasks-confirmed-merged",
     "archive-updated",
-    "main-spec-matches"
+    "main-spec-matches",
+    "upstream-and-pin-unchanged"
   ],
   "testing": [
     "verification-columns",

@@ -1,19 +1,9 @@
 @layer progress-panel {
-  /* The progress panel and the second line of the main action on both course maps. */
+  /* The count of passed steps under the list; the file and the reset are folded under it. */
   .progress-panel {
-    display: grid;
-    gap: var(--course-space-2);
-    justify-items: start;
     margin: 0;
-    padding-block: var(--course-space-12);
+    padding-block: var(--course-space-3);
     border-block-start: 1px solid var(--course-line);
-  }
-
-  .progress-panel h2 {
-    margin: 0;
-    font-size: var(--course-text-h3);
-    font-weight: 700;
-    line-height: 1.2727;
   }
 
   .progress-panel p {
@@ -21,17 +11,15 @@
     margin: 0;
   }
 
-  .progress-panel__summary {
-    color: var(--course-ink-strong);
-    font-size: var(--course-text-body);
-    line-height: 1.625;
-  }
-
   .progress-panel__note,
   .progress-panel__message {
     color: var(--course-ink-muted);
     font-size: var(--course-text-small);
     line-height: 1.4286;
+  }
+
+  .progress-panel .progress-panel__note {
+    margin-block-end: var(--course-space-3);
   }
 
   .progress-panel__actions[hidden],
@@ -44,54 +32,5 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--course-space-2) var(--course-space-3);
-  }
-
-  .head__actions .continue {
-    display: grid;
-    gap: var(--course-space-2);
-    justify-items: start;
-  }
-
-  .head__actions .continue-next {
-    min-height: 1.4286em;
-    margin: 0;
-    color: var(--course-ink-muted);
-    font-size: var(--course-text-small);
-    line-height: 1.4286;
-  }
-
-  .head__actions .continue-next [data-continue-caption] + a {
-    margin-inline-start: var(--course-space-3);
-  }
-
-  .head__actions .continue-next a {
-    color: var(--course-green);
-    font-weight: 600;
-    text-underline-offset: 0.2em;
-  }
-
-  .head__actions .continue-next a:hover {
-    color: var(--course-green-deep);
-  }
-
-  /* With enlarged text the introduction alone fills a phone screen: the main button goes above it. */
-  @media (width < 480px) {
-    .head__actions {
-      display: contents;
-    }
-
-    .head__kind,
-    .head__body h1 {
-      order: -2;
-    }
-
-    .head__actions .continue {
-      order: -1;
-      margin-block-start: 24px;
-    }
-
-    .head__actions .btn:not(.hero-start) {
-      margin-block-start: 16px;
-    }
   }
 }

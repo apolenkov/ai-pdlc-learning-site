@@ -6,7 +6,9 @@ export const pageOutputPaths = [
   'harness-levels.html',
   'roles.html',
   'glossary.html',
+  'reading.html',
   'intent-maturity-map.html',
+  'analysis-maturity-map.html',
   'architecture-maturity-map.html',
   'implementation-maturity-map.html',
   'testing-maturity-map.html',
@@ -20,6 +22,7 @@ export const pageOutputPaths = [
   'guides/i3-plan.html',
   'guides/i4-accept.html',
   'guides/p4-metarepository.html',
+  'guides/preparation.html',
   'guides/p1-zachem.html',
   'guides/p2-git.html',
   'guides/p3-sdd.html',
@@ -54,8 +57,6 @@ export const retiredHome = {
 
 /** Previous addresses of the course pages and of the retired AI stages: each one is a stub that forwards to the current page and keeps the #step anchor. */
 export const pageRedirects = [
-  // The analysis maturity map left the course: its address opens the three levels on the course home.
-  { outputPath: 'analysis-maturity-map.html', target: 'guides/index.html#maturity-levels' },
   { outputPath: 'guides/metarepository.html', target: 'p4-metarepository.html' },
   { outputPath: 'guides/stage-1-ai.html', target: 's1-git.html' },
   { outputPath: 'guides/stage-2-ai.html', target: 's2-review.html' },

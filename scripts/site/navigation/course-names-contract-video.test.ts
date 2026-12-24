@@ -1,8 +1,7 @@
 import '../../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
-import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { copyFile, mkdir, mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import test from 'node:test';
 
@@ -13,6 +12,7 @@ import {
   routeState,
 } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import { nextTargets } from '../../../docs/pages/sdlc-development/route-strip/path.ts';
+import { stepsOfPart } from '../../../docs/pages/sdlc-development/route-strip/steps.ts';
 import {
   renderStrip,
   STEPS,
@@ -23,7 +23,7 @@ import { type GuideFooter, renderGuide } from '../../guides/learner-guide-test-s
 import { readPageSource } from '../build/page-parts.ts';
 import {
   codeOf,
-  FILM_MANIFESTS,
+  COURSE_MAP_PAGES,
   pageOf,
   readCourseNames,
   renderCourseMap,
@@ -104,26 +104,29 @@ await test('video title generation keeps part numbers without totals and reprodu
   }
 });
 
-await test('the course map on the guides index is generated from route and matches the page plates and links', async () => {
-  const index = await readPageSource(
-    resolve(root, 'docs/pages/sdlc-development/guides/index.html'),
-  );
+await test('the list of steps of each page is generated from route and matches the page plates and links', async () => {
   const names = await readCourseNames(root);
+  // The catalogs of the menu and of the route differ only in a no-break space of a stage name.
+  const spaced = (text: string): string => text.replaceAll('\u00a0', ' ');
   assert.equal(
-    index,
-    spliceCourseMap(index, await renderCourseMap(names, root)),
-    'run: node scripts/site/navigation/course-map.ts --write',
-  );
-  assert.equal(
-    await readFile(resolve(root, ROUTE_STEPS), 'utf8'),
-    await renderRouteSteps(names, root),
+    spaced(await readFile(resolve(root, ROUTE_STEPS), 'utf8')),
+    spaced(await renderRouteSteps(names, root)),
     'route-steps.json: run node scripts/site/navigation/course-map.ts --write',
   );
-  const expected = [
-    ...names.route.filter((entry) => entry.course !== 'intent').map((entry) => entry.id),
-    ...names.branches.map((entry) => entry.id),
-  ];
-  assertMapSteps(index, names, expected);
+  for (const part of ['preparation', 'intent', 'analysis'] as const) {
+    const page = await readPageSource(resolve(root, COURSE_MAP_PAGES[part].page));
+    assert.equal(
+      page,
+      spliceCourseMap(page, renderCourseMap(names, part)),
+      `${part}: run node scripts/site/navigation/course-map.ts --write`,
+    );
+    assertMapSteps(
+      page,
+      names,
+      stepsOfPart(part).map(({ id }) => id),
+    );
+    assert.doesNotMatch(page, /data-film=/u, `${part}: the films stay in the lessons`);
+  }
   assert.deepEqual(
     names.route.filter((entry) => entry.course !== 'intent').map((entry) => entry.code),
     ['П1', 'П2', 'П3', 'П4', 'С1', 'С2', 'С3', 'С4-команда', 'С5', 'А1', 'Д1', 'Т1', 'В1', 'Н1'],
@@ -136,18 +139,8 @@ await test('the course map on the guides index is generated from route and match
     names.branches.map((branch) => branch.code),
     ['С4а', 'С4б'],
   );
-  assert.match(index, /id="course-map"[^]*С4а/u);
-  assert.match(index, /course-map__no">6а<\/span>/u, 'branch badge belongs to step six');
-  assert.match(
-    index,
-    /id="map-П4"[^]*?<li data-film="guides\/p4-metarepository\.html" hidden><span>Ролик<\/span><a href="p4-metarepository\.html#lesson-video">3:45<\/a><\/li>/u,
-    'the map shows the film line of the product metarepository page: its manifest is known',
-  );
-  assert.equal(
-    (index.match(/<li data-film="guides\/[^"]+" hidden>/gu) ?? []).length,
-    12,
-    'every film line (eleven pages and the preparation extra; the П2 film is withdrawn) starts hidden: the build shows it only with the embedded player',
-  );
+  const analysis = await readPageSource(resolve(root, COURSE_MAP_PAGES.analysis.page));
+  assert.match(analysis, /course-map__no">6а<\/span>/u, 'branch badge belongs to step six');
 });
 
 await test('the page footer names the code of the next page like the one of the previous page', async () => {
@@ -174,9 +167,12 @@ await test('the page footer names the code of the next page like the one of the 
       assert.equal(footer.nextText, `${target.label} →`);
     }
     const current = names.route.findIndex((entry) => entry.id === id);
+    // Analysis starts after the last lesson of intent, not after the preparation.
     const previous =
-      names.branches.find((entry) => entry.id === id)?.of ??
-      (id in intentPrev ? intentPrev[id] : names.route[current - 1]?.id);
+      id === '1'
+        ? 'i4'
+        : (names.branches.find((entry) => entry.id === id)?.of ??
+          (id in intentPrev ? intentPrev[id] : names.route[current - 1]?.id));
     if (previous) {
       const label = `← ${labelOf(previous)}`;
       assert.ok(
@@ -203,7 +199,7 @@ await test('the stage with branches offers every branch forward, in the strip an
   );
   for (const branch of names.branches) {
     const href = pageOf(names, branch.id);
-    const label = `${labelOf(branch.id)} (по желанию) →`;
+    const label = `${labelOf(branch.id)} →`;
     assert.ok(
       strip.includes(`class="course-route__dot" href="${href}"`),
       'the strip links every branch',
@@ -216,48 +212,7 @@ await test('the stage with branches offers every branch forward, in the strip an
   }
   assert.match(
     strip,
-    /course-route__edge--next" href="a1-architecture\.html"/u,
-    'the forward arrow leaves the branch pair for the architecture lesson',
+    /course-route__edge--next" href="s4a-new\.html"/u,
+    'the forward arrow leads to the first branch of step 6',
   );
-});
-
-await test('the preparation extra shows a film row on the map only when its manifest exists, and the row links to the extra player', async () => {
-  const names = await readCourseNames();
-  const temp = await mkdtemp(resolve(tmpdir(), 'course-map-dark-'));
-  try {
-    for (const path of Object.values(FILM_MANIFESTS).filter(
-      (path) => !path.includes('dark-factory'),
-    )) {
-      await mkdir(dirname(resolve(temp, path)), { recursive: true });
-      await copyFile(resolve(root, path), resolve(temp, path));
-    }
-    assert.doesNotMatch(
-      await renderCourseMap(names, temp),
-      /data-film="guides\/p3-sdd\.html#dark"/u,
-      'no manifest, no row',
-    );
-    await mkdir(resolve(temp, 'video/block-dark-factory'), { recursive: true });
-    await writeFile(
-      resolve(temp, FILM_MANIFESTS.dark!),
-      JSON.stringify({
-        file: 'x.mp4',
-        sha256: '0'.repeat(64),
-        size: 1,
-        url: 'https://x',
-        duration: 187.4,
-      }),
-    );
-    const map = await renderCourseMap(names, temp);
-    assert.match(
-      map,
-      /<li class="course-map__step course-map__step--extra" id="map-П3\+"[^>]*>[\s\S]*?<li data-film="guides\/p3-sdd\.html#dark" hidden><span>Ролик<\/span><a href="p3-sdd\.html#lesson-video-dark">3:07<\/a><\/li>/u,
-    );
-    assert.equal(
-      [...map.matchAll(/data-film="guides\/p3-sdd\.html"/gu)].length,
-      1,
-      'the SDD preparation film row stays',
-    );
-  } finally {
-    await rm(temp, { recursive: true, force: true });
-  }
 });

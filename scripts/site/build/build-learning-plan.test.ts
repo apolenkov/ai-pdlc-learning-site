@@ -55,7 +55,10 @@ await test('preparation guide four ships from Markdown with adjacent steps and t
   assert.ok(start, 'the hero start link is present');
   assert.equal(start, 'find-product');
   assert.ok(guide.includes(`<h2 id="${start}">`));
-  assert.match(hero, /class="proof"><span>Наблюдаемый результат<\/span><strong>[^<]+<\/strong>/u);
+  assert.match(
+    hero,
+    /class="proof" aria-labelledby="proof-title"><span id="proof-title">Наблюдаемый результат<\/span><strong>[^<]+<\/strong>/u,
+  );
   assert.doesNotMatch(hero, /meta-tools| download|window\.print/u);
   assert.match(
     guide,
@@ -83,14 +86,14 @@ await test('preparation guide four ships from Markdown with adjacent steps and t
     );
   }
   assert.match(guide, /rel="prev" href="p3-sdd.html"/u);
-  assert.match(guide, /rel="next" href="s1-git.html"/u);
+  assert.match(guide, /rel="next" href="intent.html"/u);
   assert.match(guide, /href="metarepository.md" download/u);
   assert.match(
     guide,
     /<section id="lesson-check"[^]*?<ul class="check">[^]*?<\/ul>[^]*?<\/section>/u,
   );
-  // p1 and p2 lost their extra link past the next preparation; the course map and p3's footer lead here.
-  for (const name of ['index', 'p3-sdd'])
+  // p1 and p2 lost their extra link past the next preparation; the preparation page and p3's footer lead here.
+  for (const name of ['preparation', 'p3-sdd'])
     assert.match(page(`ru/guides/${name}.html`), /href="p4-metarepository.html"/u);
   for (const name of ['p1-zachem', 'p2-git', 'p3-sdd'])
     assert.doesNotMatch(
@@ -173,9 +176,7 @@ await test('styles, previews and comparison markup reach their intended pages', 
     ),
   );
   assert.ok(!contentOf('ru/roles.html').includes('analytics-process-sdd.css'));
-  assert.ok(
-    contentOf('ru/guides/index.html').includes('<table aria-labelledby="comparison-title">'),
-  );
+  assert.ok(contentOf('ru/guides/p1-zachem.html').includes(' id="why-markdown-git"><summary>'));
   assert.ok(contentOf('ru/guides/index.html').includes('href="../favicon.svg"'));
   assert.ok(contentOf('ru/guides/p4-metarepository.html').includes('href="../favicon.svg"'));
   assert.ok(contentOf('ru/testing-maturity-map.html').includes('href="./favicon.svg"'));

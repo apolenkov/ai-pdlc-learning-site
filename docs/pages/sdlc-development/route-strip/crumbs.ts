@@ -1,6 +1,6 @@
-// The third navigation level: one line "home → section → page" in the
+// The third navigation level: one line "home → stage → page" in the
 // document flow under the fixed menu and course strip.
-import { GROUP_WORDS, routeLabel, type RouteStep } from './model.ts';
+import type { RouteStep } from './model.ts';
 import { STEPS, STEPS_INTENT } from './steps.ts';
 
 const esc = (text: string): string =>
@@ -10,38 +10,37 @@ const esc = (text: string): string =>
     .replace(/>/gu, '&gt;')
     .replace(/"/gu, '&quot;');
 
-export type Crumb = { label: string; href?: string };
-type CrumbInput = {
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+/** Part of a stage a page belongs to; the maturity page of a stage is one page. */
+type StagePart = 'learning' | 'levels';
+interface CrumbInput {
   home: Crumb;
-  step?: RouteStep | undefined;
-  /** The course page of a step outside the analysis course (the intent course): it stands between home and step. */
-  stepCourse?: Crumb | undefined;
-  onMap?: boolean;
-  /** Name of the course whose map the page shows; the analysis course when absent. */
-  mapCourse?: string | undefined;
+  /** The stage of the page with a link to its learning page; pages outside the stages have none. */
+  stage?: Crumb | undefined;
+  part?: StagePart | undefined;
+  /** The lesson inside the course of a stage. */
+  step?: Pick<RouteStep, 'number' | 'title'> | undefined;
   section?: Crumb | undefined;
   page?: string;
-};
+}
 
 export const crumbItems = (input: CrumbInput): Crumb[] => {
   const items: Crumb[] = [input.home];
-  if (input.step && input.stepCourse) {
-    items.push(input.stepCourse, {
-      label: `Step ${input.step.number} · ${input.step.title}`,
-    });
-  } else if (input.step) {
-    items.push({ label: 'Analysis course', href: 'index.html' });
-    items.push({
-      label: input.step.number
-        ? `${GROUP_WORDS[input.step.group]}\u00a0· ${routeLabel(input.step)}`
-        : routeLabel(input.step),
-    });
-  } else if (input.onMap) {
-    items.push({ label: input.mapCourse || 'Analysis course' });
-  } else {
-    if (input.section && input.section.href !== input.home.href) items.push(input.section);
-    if (input.page) items.push({ label: input.page });
+  if (input.stage) {
+    // The switch above the heading is the one way between the two parts of a stage.
+    if (input.part === 'levels')
+      return [input.home, { label: `Maturity level: ${input.stage.label}` }];
+    items.push(input.stage);
+    if (input.step?.number)
+      items.push({ label: `Step ${input.step.number} · ${input.step.title}` });
+    else if (input.step) items.push({ label: input.step.title });
+    return items;
   }
+  if (input.section && input.section.href !== input.home.href) items.push(input.section);
+  if (input.page) items.push({ label: input.page });
   return items;
 };
 
@@ -60,58 +59,48 @@ export const renderCrumbs = (items: Crumb[]): string => {
 
 const titleHead = (title: string): string => (title.split('·')[0] ?? '').trim();
 
-type LessonPlace = {
-  stage: string | undefined;
-  /** Set on the pages of another course (intent); the page of that course is <course>.html. */
-  course: string | undefined;
-  /** Title of the page: a step of another course starts it with the name of that course. */
-  title: string;
-};
+interface LessonPlace {
+  /** Step of the page on the route. */
+  step: string | undefined;
+  /** The stage as the site menu names it. */
+  stage: Crumb;
+  /** A lesson inside a course; the page of the stage itself stands on the second level. */
+  inside: boolean;
+}
 
-/** The route step of a page and, for a numbered step of another course, the page of that course. */
-const placeOfStep = ({
-  stage,
-  course,
-  title,
-}: LessonPlace): Pick<CrumbInput, 'step' | 'stepCourse'> => {
-  const courseStep = course
-    ? STEPS_INTENT.find((item) => item.id === stage && item.course === course && item.number)
-    : undefined;
-  return {
-    step: courseStep ?? STEPS.find((item) => item.id === stage),
-    stepCourse: courseStep ? { label: titleHead(title), href: `${course}.html` } : undefined,
-  };
-};
+/** The numbered steps of the intent course are outside the analysis view of the route. */
+const stepOf = (id: string | undefined): RouteStep | undefined =>
+  [...STEPS, ...STEPS_INTENT].find((step) => step.id === id);
 
 /** The crumb line of a lesson page; the build puts it into the HTML. */
-export const renderLessonCrumbs = (place: LessonPlace, home: Crumb): string =>
-  renderCrumbs(crumbItems({ home, ...placeOfStep(place) }));
+export const renderLessonCrumbs = ({ step, stage, inside }: LessonPlace, home: Crumb): string =>
+  renderCrumbs(crumbItems({ home, stage, step: inside ? stepOf(step) : undefined }));
 
-const currentMenuItem = (nav: HTMLElement): HTMLAnchorElement | null => {
-  const item = nav.querySelector<HTMLAnchorElement>('[data-nav-item][aria-current]');
-  const mark = item?.getAttribute('aria-current');
-  return mark === 'page' || mark === 'location' ? item : null;
+const linkCrumb = (link: Element, label: Element | null = link): Crumb => ({
+  label: label?.textContent?.trim() ?? '',
+  href: link.getAttribute('href') ?? '',
+});
+
+/** The stage the menu marks as current: its name and its learning page. */
+const menuStage = (nav: HTMLElement, number: string | undefined): Crumb | undefined => {
+  if (!number) return undefined;
+  const link = nav.querySelector(
+    number === '0' ? '.site-stages__prep' : `#menu-stage-${number}-learning`,
+  );
+  if (!link) return undefined;
+  return linkCrumb(link, nav.querySelector(`#menu-stage-${number}`) ?? link.querySelector('b'));
 };
 
-/** What the page tells the crumb line: its menu home, route step, map and section. */
+/** What the page tells the crumb line: its menu home, stage and step or its section. */
 const pageCrumbInput = (doc: Document, nav: HTMLElement, home: HTMLAnchorElement): CrumbInput => {
-  const section = currentMenuItem(nav);
-  const course = doc.body.dataset['course'];
+  const [number, part, mark] = nav.dataset.place?.split(' ') ?? [];
+  const section = nav.querySelector('a[data-nav-item][aria-current="location"]');
   return {
-    home: {
-      label: home.textContent?.trim() || 'PDLC Map',
-      href: home.getAttribute('href') ?? '',
-    },
-    ...placeOfStep({ stage: doc.body.dataset['stage'], course, title: doc.title }),
-    onMap: !!doc.getElementById('course-map'),
-    // The intent course page carries the same map: its crumb names that course, not the analysis one.
-    mapCourse: (course && titleHead(doc.title)) || undefined,
-    section: section
-      ? {
-          label: section.textContent?.trim() || '',
-          href: section.getAttribute('href') ?? '',
-        }
-      : undefined,
+    home: { ...linkCrumb(home), label: home.textContent?.trim() || 'PDLC Map' },
+    stage: menuStage(nav, number),
+    part: part === 'levels' ? 'levels' : 'learning',
+    step: mark === 'location' ? stepOf(doc.body.dataset.stage) : undefined,
+    section: section ? linkCrumb(section) : undefined,
     page: titleHead(doc.title) || doc.querySelector('h1')?.textContent?.trim() || '',
   };
 };

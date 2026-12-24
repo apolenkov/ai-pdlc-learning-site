@@ -26,6 +26,28 @@
     line-height: 1.4286;
   }
 
+  /* The shared preparation stands before the first stage. */
+  .stages__prep {
+    margin-block-start: 16px;
+  }
+
+  .stages__prep a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: var(--course-poster-paper);
+    font-size: var(--course-text-body);
+    font-weight: 600;
+    line-height: 1.625;
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+
+  .stages__prep a:hover {
+    color: var(--course-poster-gold);
+    text-decoration-thickness: 2px;
+  }
+
   .route-track {
     display: grid;
     margin-block-start: 24px;
@@ -159,11 +181,17 @@
 
   .stage__links a {
     display: inline-flex;
-    min-height: 32px;
+    min-height: 44px;
     align-items: center;
     color: var(--course-poster-paper);
     text-decoration: underline;
     text-underline-offset: 0.22em;
+  }
+
+  /* The two links are the same for every stage; the lessons come first, the maturity level is quieter. */
+  .stage__links a + a {
+    color: var(--course-poster-muted);
+    font-weight: 400;
   }
 
   .stage__links a:hover {
@@ -180,6 +208,10 @@
   }
 
   @media (width >= 760px) and (width < 1024px) {
+    .stage__links a {
+      min-height: 32px;
+    }
+
     .route-track {
       grid-template-columns: 1fr 1fr;
       grid-auto-flow: column;

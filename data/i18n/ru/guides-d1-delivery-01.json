@@ -69,7 +69,7 @@
   "Developer — compare the updated main with the requirements fork's remote main.": "Разработчик — сравните обновлённую main с удалённой main форка требований.",
   "In GitLab: open the latest commit on main of the requirements fork. In the terminal:": "В GitLab: откройте последний коммит main форка требований. В терминале:",
   "Two identical 40-character lines match the SHA in GitLab. Only now are the local and remote main confirmed.": "Две одинаковые строки из 40 знаков совпадают с SHA в GitLab. Только теперь локальная и удалённая main подтверждены.",
-  "Archiving runs after the code and verified tasks are merged. It carries the accepted delta into the main spec and keeps the change history.": "Архив выполняется после слияния кода и проверенных задач. Он переносит принятую разницу в главную спецификацию и сохраняет историю изменения.",
+  "Archiving runs after the code and verified tasks are merged. It carries the accepted requirement changes into the main spec and keeps the change history.": "Архив выполняется после слияния кода и проверенных задач. Он переносит принятые изменения требований в главную спецификацию и сохраняет историю изменения.",
   "Prepare the branch": "Подготовьте ветку",
   "Archive the changes": "Архивируйте изменения",
   "Verify and push the archive": "Проверьте и отправьте архив",

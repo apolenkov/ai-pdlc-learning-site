@@ -16,6 +16,8 @@ const ROUTE_CODES: Lines = {
   'course-names.json': 21,
   'guides/index/course-map.html': 1,
   'guides/intent/course-map.html': 1,
+  'guides/moved-anchors.ts': 10,
+  'guides/preparation/course-map.html': 1,
   'guides/route-steps.json': 20,
 };
 /** Films are recorded in Russian: their captions, chapters and production notes. */
@@ -38,7 +40,7 @@ const PRACTICE_CODE: Lines = {
   'guides/content/stage-0-step-process.ts': 1,
   'guides/content/stage-2-draft-step-check.ts': 1,
   'guides/content/stage-3-change-step-transfer.ts': 1,
-  'guides/content/stage-3-preparation-step-rules.ts': 1,
+  'guides/content/stage-3-preparation-step-rules.ts': 2,
   'guides/content/stage-delivery-step-preparation.ts': 1,
   'guides/content/stage-sdd-steps-factory.ts': 1,
 };
