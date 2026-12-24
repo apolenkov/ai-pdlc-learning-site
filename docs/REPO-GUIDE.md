@@ -92,4 +92,4 @@ npm test
 npm run typecheck
 ```
 
-Перед завершением работы запустите `npm test` и `npm run typecheck`. Хуки Git (`lefthook`) не обходите.
+По ходу работы запускайте `npm test` и `npm run typecheck`, перед pull request — полный прогон `npm run check:full`. Хуки Git (`lefthook`) не обходите.

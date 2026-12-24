@@ -78,11 +78,14 @@ export const renderMetarepositoryGuide = (markdown: string): string => {
         const scrollLabel = `${tableScrollLabels.table}: ${tableScrollLabels.scroll}`;
         return `<div class="meta-table-wrap"><p class="meta-table-hint" aria-hidden="true"></p><div class="meta-table-scroll" role="region" aria-label="${escapeHtml(scrollLabel)}" tabindex="0">${table}</div></div>\n`;
       },
-      link({ href }) {
-        const target = Object.values(courseNames.guides).find((item) => item.file === href);
+      link({ href, text }) {
+        // Parts live one folder below the page, so a sibling link carries `../` in the source.
+        const page = href.replace(/^\.\.\/(?=[^/]+$)/u, '');
+        const target = Object.values(courseNames.guides).find((item) => item.file === page);
         // Short menu names («Markdown, Git, GitLab») read better inside sentences than full titles.
         if (target)
-          return `<a href="${escapeHtml(href)}">${escapeHtml((target as { short?: string }).short ?? target.title)}</a>`;
+          return `<a href="${escapeHtml(page)}">${escapeHtml((target as { short?: string }).short ?? target.title)}</a>`;
+        if (page !== href) return `<a href="${escapeHtml(page)}">${escapeHtml(text)}</a>`;
         return false;
       },
       heading({ depth, text, tokens }) {

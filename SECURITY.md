@@ -14,6 +14,8 @@ Report it through the [private GitHub form][report]. Name the file and line or t
 what happened and how to repeat it. Do not publish details before the fix. Remove secrets and
 personal data from anything you attach.
 
-The answer and the discussion of the fix stay in the same private report. The fix lands in `main`.
+We acknowledge receipt within 7 days, then send progress updates on the fix at least every 14 days
+until it is released. The answer and the discussion of the fix stay in the same private report.
+The fix lands in `main`.
 
 [report]: https://github.com/apolenkov/ai-pdlc-learning-site/security/advisories/new

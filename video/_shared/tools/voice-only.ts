@@ -26,7 +26,7 @@
 // --audio-bitrate 128k|192k AAC bitrate for the second pass only (default 128k); graph and first pass unchanged.
 // The aac_at fallback gets the same bitrate; explicit value — in the receipt (audioBitrate).
 //
-// Config — rollout/config.schema.json (task671-rollout-config/v1), one per video; the builder reads from it:
+// Config — rollout/config.schema.json (voice-only-config/v1), one per video; the builder reads from it:
 // id, pin {path, sha256, size} (for --from-render the pin is a bare render), video {timeBase 1/N → -video_track_timescale, durationS},
 // base.samples48 (original audio samples at 48 kHz), expectedDelta16 (δ in 16 kHz samples; ×3 → 48 kHz; for r3 80 = 240),
 //   replicaTrimToleranceS, replicas [{id, path, sha256, dataStart, dataDuration, volume}], results.root.

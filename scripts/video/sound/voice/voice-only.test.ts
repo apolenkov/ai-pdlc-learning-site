@@ -87,7 +87,7 @@ interface Spec {
 function build(specs: Spec[], base = 100000, extra: Record<string, unknown> = {}) {
   const c = parseConfig(
     {
-      schema: 'task671-rollout-config/v1',
+      schema: 'voice-only-config/v1',
       id: 't',
       pin: { path: 'in.mp4', sha256: 'c'.repeat(64), size: 5 },
       video: { timeBase: '1/15360', packets: 1, durationS: base / 48000 },

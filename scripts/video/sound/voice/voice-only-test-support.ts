@@ -28,7 +28,7 @@ export function sandbox() {
   const config = (): Config =>
     parseConfig(
       {
-        schema: 'task671-rollout-config/v1',
+        schema: 'voice-only-config/v1',
         id: 'fake',
         pin: { path: 'in.mp4', sha256: h('in.mp4'), size: 5 },
         video: { timeBase: '1/15360', packets: 1, durationS: 100000 / 48000 },

@@ -74,7 +74,7 @@ await test('неверный bitrate API и CLI отклоняется до runn
     writeFileSync(
       config,
       JSON.stringify({
-        schema: 'task671-rollout-config/v1',
+        schema: 'voice-only-config/v1',
         id: c.id,
         pin: c.input,
         video: { timeBase: `1/${c.timescale}`, durationS: c.durationS },
