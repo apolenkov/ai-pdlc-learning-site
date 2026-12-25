@@ -29,7 +29,7 @@ Old course page addresses are kept: `guides/stage-N-ai.html` redirects to `guide
 - Browser checks of password-protected pages of the team site.
 - Passwords, tokens, keys and personal data of employees.
 
-## What is closed in the published material
+## What the published material does not show
 
 - `corporate-resources.html` names no employees who grant access to working systems.
 - GitLab screenshots with author names, accounts and project ids are replaced with stubs of the same size:
@@ -50,13 +50,13 @@ Old course page addresses are kept: `guides/stage-N-ai.html` redirects to `guide
 ## Learning examples
 
 - Invented characters, project names and task numbers are allowed in examples.
-- For learning repositories give public links. Replace addresses of internal systems and gateways with
+- Use public links for learning repositories. Replace addresses of internal systems and gateways with
   placeholders; [PLATFORMS.md](../standards/sdlc-analysis-standard/PLATFORMS.md) explains where to get the address
   for setting up the workspace.
 
 ## Third-party material
 
-Screenshots show the interfaces of GitLab, Jira, VS Code, OpenCode and Kilo; install dependencies (`marked`,
+Screenshots show the interfaces of GitLab, Jira, VS Code, OpenCode and Kilo; installed dependencies (`marked`,
 `motion`, `yaml`) carry their own licenses in `package-lock.json`. The course ships under the MIT license
 ([LICENSE](../LICENSE)).
 
@@ -64,7 +64,7 @@ Screenshots show the interfaces of GitLab, Jira, VS Code, OpenCode and Kilo; ins
   license (https://gsap.com/standard-license), MIT does not cover it. GSAP is not part of the course site. The
   license text and the list of all places are in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 - The Inter and JetBrains Mono fonts (SIL OFL 1.1) and the Lucide icons (ISC) in the film sources `video/`: their
-  license files lie beside them.
+  license files sit beside them.
 - Voice-over: ElevenLabs, a paid plan (Starter), commercial license; checked on 12.10.2026, no limits on a public
   course.
 

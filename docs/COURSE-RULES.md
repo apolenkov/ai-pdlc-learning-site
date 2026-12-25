@@ -14,19 +14,20 @@ stage. The automatic part lives in `scripts/guides/rules/course-rules.test.ts` a
 3. **No raw step codes in visible text.** Name steps by their meaning ("the second course step", "getting ready
    for Git"), not by the codes С1…С7 and П1…П4. Codes live only in the route data.
 4. **One approval and comments.** A human check is one product-owner approval plus comments from the analyst, the
-   tech lead and the architect. Do not use the word "marks": for a check it is "approval", for a learner's run it
-   is "progress", for tasks it is "completion status".
+   tech lead and the architect. Do not use the word "marks" (the Russian edition must not say «отметки»): for a
+   check it is "approval", for a learner's run it is "progress", for tasks it is "completion status".
 5. **Git lives in the shared preparation.** Git content (`.gitignore`, rollback, conflicts, the cheat sheet,
    README and AGENTS) lives in the preparation steps П2 and П4 and is not repeated in the stage courses; a stage
    course links to it.
 6. **The owner's wording is for the whole course.** Write artifact terms and practices in Latin script (Intent,
    Spec, ADR, MR/PR, Tests, Pipeline, DORA, Dark Factory), without transliteration. The team is the "AI PDLC
-   Process Development Team" (not "Enabling Team" and not an "implementation team"); the plan is a "change plan"
-   (not a "roadmap"); the term is "AI PDLC" (not "AI-native PDLC"); the course has no real products or names
-   (Kendo and the like). An agent is shown as the terminal glyph `>_`, not as a robot. Status placeholders
-   ("Draft, will clarify …", "this section is being prepared") and service TODOs are not in the course sources.
-   The words "draft" and "clarification" are fine where they name a document state ("Status: draft"), model work
-   ("the model drafts") or a learning walk-through of a mistake.
+   Process Development Team" (the Russian edition must say «Команда развития процессов AI PDLC», not "Enabling
+   Team" and not an "implementation team"); the plan is a "change plan" (the Russian edition must say
+   «план изменений», not a "roadmap"); the term is "AI PDLC" (not "AI-native PDLC"); the course has no real
+   products or names (Kendo and the like). An agent is shown as the terminal glyph `>_`, not as a robot. Status
+   placeholders ("Draft, will clarify …", "this section is being prepared") and service TODOs are not in the
+   course sources. The words "draft" and "clarification" are fine where they name a document state
+   ("Status: draft"), model work ("the model drafts") or a learning walk-through of a mistake.
 7. **Every new stage passes these rules before acceptance.** The automatic check is `npm test`:
    - `scripts/guides/rules/course-rules.test.ts` — rules 3, 4, 6 and "one command per block" (rule 1): words,
      terms, step codes, status placeholders and shared command blocks in the step sources. The check reads the

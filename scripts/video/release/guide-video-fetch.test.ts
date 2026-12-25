@@ -28,7 +28,13 @@ import {
   sourcesManifestPath,
 } from '../player/guide-video/guide-video.ts';
 import { fixture, mp4 } from '../player/guide-video/guide-video-test-support.ts';
-import { fetchGuideVideo, fetchSources } from './fetch-guide-video.ts';
+import {
+  fetchGuideVideo,
+  fetchSources,
+  runSourcesFetch,
+  runVideoFetch,
+} from './fetch-guide-video.ts';
+import type { FetchTools } from './guide-video-fetch-common.ts';
 
 const run = promisify(execFile);
 
@@ -229,38 +235,29 @@ for (const [name, fetch] of [
 
   await test(`${name}: cleanup failure does not replace the original error`, async (t) => {
     const { root } = await fetchFixture(t, name);
-    // Removing the work directory can only be denied where file modes are enforced; elsewhere
-    // the same run proves the original error survives while cleanup simply succeeds.
-    const denied = typeof process.getuid === 'function' && process.getuid() !== 0;
+    // The cleanup denial is injected, not simulated with file modes, so every machine (root and
+    // Windows included) proves the same thing: the download error survives and cleanup stays denied.
     let work: string | undefined;
+    const remove = t.mock.fn(() => Promise.reject(new Error('cleanup denied by the test')));
+    const tools: FetchTools = {
+      downloadFile: async (_url, part) => {
+        work = dirname(part);
+        await writeFile(part, 'partial download');
+        throw new Error('original download failure\nwith details');
+      },
+      remove,
+    };
     const diagnostic = captureFailure(t);
-    try {
-      assert.equal(
-        await fetch(root, async (_url, part) => {
-          work = dirname(part);
-          await writeFile(part, 'partial download');
-          if (denied) await chmod(work, 0o500);
-          throw new Error('original download failure\nwith details');
-        }),
-        'skipped',
-      );
-      diagnostic(/original download failure with details/u);
-      assert.ok(work);
-      if (denied) {
-        assert.equal((await readdir(work)).length, 1, 'cleanup was denied');
-      } else {
-        assert.deepEqual(
-          await readdir(work).catch(() => []),
-          [],
-          'where cleanup is possible, the work directory is gone',
-        );
-      }
-    } finally {
-      if (work) {
-        await chmod(work, 0o700).catch(() => undefined);
-        await rm(work, { recursive: true, force: true });
-      }
-    }
+    const result =
+      name === 'video'
+        ? await runVideoFetch({ root, tools })
+        : await runSourcesFetch({ root, tools });
+    assert.equal(result, 'skipped');
+    diagnostic(/original download failure with details/u);
+    assert.equal(remove.mock.callCount(), 1, 'the work directory cleanup was attempted');
+    assert.ok(work);
+    assert.equal((await readdir(work)).length, 1, 'cleanup was denied: the partial download stays');
+    await rm(work, { recursive: true, force: true });
     await assertNoTemps(root);
   });
 }

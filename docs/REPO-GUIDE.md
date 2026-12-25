@@ -1,5 +1,44 @@
 # Repository guide
 
+## Folder map
+
+```text
+docs/pages/sdlc-development/   course site sources (HTML, CSS, TypeScript), written in English
+├─ guides/                     the learning route: introduction, course steps, practicum, Git and Markdown guide
+│  ├─ guide-stages.ts          texts and steps of every guide (data)
+│  ├─ renderer/                lesson rendering: the build writes the finished text into the HTML
+│  ├─ guide-data.ts            guide page behavior in the browser: copying, diagrams, expanding blocks
+│  ├─ assets/ examples/        screenshots and learning examples
+│  └─ metarepository.md + metarepository/  the metarepository technical guide
+├─ examples/credit-calculator.*  starting version of the learning calculator
+├─ corporate-resources.html    systems and tools the course steps need
+├─ harness-levels.html         harness levels and Dark Factory (from a base to a factory)
+└─ analytics-process-sdd.html  SDD and OpenSpec in seven slides
+standards/sdlc-analysis-standard/  the analyst workspace standard and its checks
+stages/                        learning kits of the practice steps (once separate repositories), each with its own checks
+skills/setup-analysis-workspace/   learning skill for preparing the workspace
+skills/course-video/           course film production rules
+video/                         film sources: scenes, storyboards, captions; voice-over and mp4 outside Git
+data/i18n/                     translations from English: ru/ and he/, a folder named after the page, a part-number file
+scripts/                       site build, preview and checks; a test sits next to the code
+├─ site/                       build: build and preview; navigation: menus and the course map;
+│                              pages: single pages; layout: markup
+├─ guides/                     guides: data, text rules, the step contract, styling
+├─ lessons/                    step lessons: architecture, testing, release, observation
+├─ help-reference/             roles and glossary
+├─ maturity-content/           maturity map data
+├─ video/                      captions, course films, players, release download, sound
+├─ i18n/                       page translation and the language switch
+├─ gates/                      checks before a commit and before a push
+├─ lib/                        shared helpers and test support
+└─ learner-guide-types.ts      guide types; the path is fixed, do not move it
+openspec/                      requirements for this repository: accepted specs and change proposals
+docs/decisions/                architecture decision records (ADR)
+docs/COURSE-RULES.md           course style rules (checked by npm test)
+AGENTS.md                      rules for AI agents editing the repository
+dist/                          build output (never committed)
+```
+
 ## Structure and sources
 
 - Site sources: `docs/pages/sdlc-development/`. Guide texts live in `guides/guide-stages.ts`, rendering in
@@ -41,7 +80,7 @@
 - The build downloads and verifies the old lesson and landing MP4s but does not put them on the site: the players
   open the course films (`scripts/video/course-film/replaced-films.ts`). Old lesson posters do not go to the site
   either.
-- Put a new script in the folder of its subject under `scripts/` (the list is in the [README](../README.md)), the
+- Put a new script in the folder of its subject under `scripts/` (the list is in the [folder map](#folder-map)), the
   test next to the code. `npm test` finds `*.test.ts` in any nested folder of `scripts/`.
 - The source language of the pages is English. Translations live in `data/i18n/ru/` and `data/i18n/he/`, keyed by
   the English phrase. A page's catalog is a folder named after the page path: `guides/s1-git.html` →

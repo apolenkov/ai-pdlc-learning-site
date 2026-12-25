@@ -40,8 +40,9 @@ bypass Git hooks (`lefthook`).
 - Check every site change at 1440, 1024 and 390 px. Look at the whole frame, including the mobile menu and the
   route bar. A visible defect (a crop, an overlap, an unreadable contrast) blocks acceptance, at 390 px too.
 - Follow [the course and standard style rules](docs/COURSE-RULES.md). Show the interface and the terminal in
-  pairs. Write terms in Latin script, without step codes and without the word "marks". The team name is "AI PDLC
-  Process Development Team". `npm test` checks these rules on every page.
+  pairs. Write terms in Latin script, without step codes and without the word "marks" (the Russian edition must
+  not say «отметки»). The team name is "AI PDLC Process Development Team" (the Russian edition must say
+  «Команда развития процессов AI PDLC»). `npm test` checks these rules on every page.
 
 The course sources are [on GitHub](https://github.com/apolenkov/ai-pdlc-learning-site). The workflow
 `.github/workflows/pages.yml` builds the site and publishes it [on GitHub Pages](https://apolenkov.github.io/ai-pdlc-learning-site/).

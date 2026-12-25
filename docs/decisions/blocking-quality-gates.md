@@ -1,12 +1,12 @@
-# Quality checks run automatically and redden the job
+# Quality checks run automatically and fail the job
 
 - Status: accepted 15.10.2026
 - Context: a quality review of the repository along a set of internal rubrics
 
 ## Change of 25.12.2026: the weekly bug and vulnerability scan
 
-By the owner's word of 25.12.2026 `codeql.yml` starts by itself once a week (cron `37 4 * * 1`), so
-only the bug and vulnerability scan runs without a hand. Every other workflow stays on manual
+At the owner's request of 25.12.2026 `codeql.yml` starts by itself once a week (cron `37 4 * * 1`), so
+only the bug and vulnerability scan runs on its own. Every other workflow stays on manual
 `workflow_dispatch`: nothing starts on a pull request or a push. The workflow `stages.yml` stays
 disabled on GitHub.
 
@@ -14,22 +14,22 @@ disabled on GitHub.
 
 The full run `npm run check:full` is split into the named parts `tests`, `stages`, `site` (the list and the
 commands are in `.full-parts.json`): tests with coverage, tests of the learning kits, and the site build with the
-artifact checks. Each part takes at most 10 minutes and runs apart (`npm run check:full:<part>`); `check:full` and
+artifact checks. Each part takes at most 10 minutes and can run alone (`npm run check:full:<part>`); `check:full` and
 the local `pre-push` run checks two at a time — the parts share no build folder, temporary files or ports. The
-list of checks and tests did not change: the parts cut the old steps of the full run exactly, and
+list of checks and tests did not change: the parts follow the old steps of the full run exactly, and
 `scripts/gates/check-full-parts.test.ts` proves it.
 
-## Change of 24.12.2026: the full run is faster, mutations run apart
+## Change of 24.12.2026: the full run is faster, mutations run separately
 
 The full run processes test files four at a time and must finish within 10 minutes (the limit at load 15). The
 three mutation runs moved out of the full run into `npm run check:mutation`; before a pull request it is required
 when a file listed in `mutate` of any `stryker*.json`, its tests or the `stryker*.json` itself changed. The rule
-rests on the author and the reviewer; no hook checks it.
+rests with the author and the reviewer; no hook checks it.
 
 ## Change of 23.12.2026: no required statuses
 
 The `main` branch rules no longer require the `build` status: the checks on GitHub do not start on their own, so
-the status never arrived. The workflows `stages.yml` and `codeql.yml` are disabled on GitHub; enable one before
+the status never appeared. The workflows `stages.yml` and `codeql.yml` are disabled on GitHub; enable one before
 running it, for example `gh workflow enable stages.yml`. Before a merge the maintainer runs `npm run check:full`
 on their own Mac.
 
@@ -47,7 +47,7 @@ checks commit messages, and dependency updates are led by the agents and Dependa
 
 ## Change of 16.12.2026: GitHub checks only by hand, on purpose
 
-By the owner's word of 16.12.2026 the automatic start of checks was cancelled. The `push` and `schedule` triggers
+At the owner's request of 16.12.2026 checks stopped starting on their own. The `push` and `schedule` triggers
 were removed from `.github/workflows/checks.yml`; the workflow runs on `pull_request` and manually through
 `workflow_dispatch`. On a pull request the required job `source-checks` runs; the heavy job `mutation` (three
 Stryker mutation runs) starts only by hand. The required job names `source-checks`, `commitlint`, `build` are
