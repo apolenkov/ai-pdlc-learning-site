@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -98,4 +98,42 @@ await test('every listed image has the released bytes in the repository and a co
     assert.equal(createHash('sha256').update(bytes).digest('hex'), entry.sha256, entry.path);
     assert.equal(bytes.length, entry.size, entry.path);
   }
+});
+
+await test('canonical aliases cannot name the same file twice', async (t) => {
+  const root = await tree(t, [image, { ...image, path: 'video/./film/poster.jpg' }]);
+  await assert.rejects(readImagesManifest(root), /path is listed twice/u);
+});
+
+await test('a symbolic link cannot redirect a downloaded image outside the root', async (t) => {
+  const { release, seen } = await serve(t, PICTURE);
+  const root = await tree(t);
+  const outside = await mkdtemp(join(tmpdir(), 'media-outside-'));
+  t.after(() => rm(outside, { recursive: true, force: true }));
+  await mkdir(join(root, 'video'));
+  await symlink(outside, join(root, 'video/film'), 'dir');
+  await assert.rejects(fetchMediaImages(root, release), /symbolic link/u);
+  assert.deepEqual(seen, []);
+  await assert.rejects(readFile(join(outside, 'poster.jpg')), /ENOENT/u);
+});
+
+await test('the body deadline limits a slow asset and retries at most once', async (t) => {
+  let requests = 0;
+  const server = createServer((_request, response) => {
+    requests += 1;
+    response.writeHead(200);
+    response.flushHeaders();
+    setTimeout(() => response.end(PICTURE), 500).unref();
+  });
+  await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
+  t.after(() => {
+    server.closeAllConnections();
+    server.close();
+  });
+  const address = server.address();
+  assert.ok(address && typeof address === 'object');
+  const root = await tree(t);
+  await assert.rejects(fetchMediaImages(root, `http://127.0.0.1:${address.port}`, 50), /deadline/u);
+  assert.equal(requests, 2);
+  await assert.rejects(readFile(join(root, PATH)), /ENOENT/u);
 });

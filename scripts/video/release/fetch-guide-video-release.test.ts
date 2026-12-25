@@ -10,6 +10,7 @@ import test from 'node:test';
 import { promisify } from 'node:util';
 
 import { BLOCK_0, GUIDE_VIDEO_DIR, sha256 } from '../player/guide-video/guide-video.ts';
+import { download } from './guide-video-fetch-common.ts';
 import { MEDIA_RELEASE, mediaUrl } from './media-release.ts';
 
 const run = promisify(execFile);
@@ -92,4 +93,28 @@ await test('the public film fetch fails closed if a required release asset is mi
     code: 1,
     stderr: /^fetch-guide-video: skipped, [^\r\n]*HTTP 404\)\n$/u,
   });
+});
+
+await test('the video stream uses the same bounded body deadline', async (t) => {
+  let requests = 0;
+  const server = createServer((_request, response) => {
+    requests += 1;
+    response.writeHead(200);
+    response.flushHeaders();
+    setTimeout(() => response.end(FILM), 800).unref();
+  });
+  await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
+  t.after(() => {
+    server.closeAllConnections();
+    server.close();
+  });
+  const address = server.address();
+  assert.ok(address && typeof address === 'object');
+  const root = await mkdtemp(join(tmpdir(), 'video-deadline-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await assert.rejects(
+    download(`http://127.0.0.1:${address.port}`, join(root, 'part'), 100),
+    /deadline/u,
+  );
+  assert.equal(requests, 2);
 });
