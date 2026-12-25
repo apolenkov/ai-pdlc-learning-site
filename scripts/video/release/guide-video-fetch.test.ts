@@ -122,22 +122,39 @@ for (const [name, fetch] of [
 
   for (const content of [mp4, Buffer.from('a clip with a different size')]) {
     await test(`${name}: EACCES preserves an existing clip (${content.length} bytes)`, async (t) => {
-      if (process.platform === 'win32' || process.getuid?.() === 0) {
-        t.skip('chmod 000 does not enforce EACCES on Windows or for root');
-        return;
-      }
       const { root, target, download } = await fetchFixture(t, name);
       await writeFile(target, content);
-      await chmod(target, 0);
-      t.after(() => chmod(target, 0o600).catch(() => {}));
-      await assert.rejects(readFile(target), { code: 'EACCES' });
-      const diagnostic = captureFailure(t);
-      assert.equal(await fetch(root, download), 'skipped');
-      assert.equal(download.mock.callCount(), 0);
-      diagnostic(/EACCES/u);
-      assert.equal((await stat(target)).mode & 0o777, 0);
-      await chmod(target, 0o600);
-      assert.deepEqual(await readFile(target), content);
+      // Where file modes are enforced (Mac and Linux as an ordinary user), the read of the
+      // existing clip itself fails before a download even starts.
+      if (typeof process.getuid === 'function' && process.getuid() !== 0) {
+        await chmod(target, 0);
+        t.after(() => chmod(target, 0o600).catch(() => {}));
+        await assert.rejects(readFile(target), { code: 'EACCES' });
+        const failedRead = captureFailure(t);
+        assert.equal(await fetch(root, download), 'skipped');
+        assert.equal(download.mock.callCount(), 0);
+        failedRead(/EACCES/u);
+        assert.equal((await stat(target)).mode & 0o777, 0);
+        await chmod(target, 0o600);
+        assert.deepEqual(await readFile(target), content);
+        await assertNoTemps(root);
+      }
+      // Root and systems without modes cannot deny a read, so the same filesystem error arrives
+      // through the injectable download, and the existing clip must still survive untouched.
+      const foreign = Buffer.from('a different clip on disk');
+      await writeFile(target, foreign);
+      const denied = t.mock.fn(() =>
+        Promise.reject(
+          Object.assign(new Error(`EACCES: permission denied, open '${target}'`), {
+            code: 'EACCES',
+          }),
+        ),
+      );
+      const failedDownload = captureFailure(t);
+      assert.equal(await fetch(root, denied), 'skipped');
+      assert.equal(denied.mock.callCount(), 1);
+      failedDownload(/EACCES/u);
+      assert.deepEqual(await readFile(target), foreign);
       await assertNoTemps(root);
     });
   }
@@ -211,11 +228,10 @@ for (const [name, fetch] of [
   });
 
   await test(`${name}: cleanup failure does not replace the original error`, async (t) => {
-    if (process.platform === 'win32' || process.getuid?.() === 0) {
-      t.skip('directory permissions do not enforce cleanup failure on Windows or for root');
-      return;
-    }
     const { root } = await fetchFixture(t, name);
+    // Removing the work directory can only be denied where file modes are enforced; elsewhere
+    // the same run proves the original error survives while cleanup simply succeeds.
+    const denied = typeof process.getuid === 'function' && process.getuid() !== 0;
     let work: string | undefined;
     const diagnostic = captureFailure(t);
     try {
@@ -223,17 +239,25 @@ for (const [name, fetch] of [
         await fetch(root, async (_url, part) => {
           work = dirname(part);
           await writeFile(part, 'partial download');
-          await chmod(work, 0o500);
+          if (denied) await chmod(work, 0o500);
           throw new Error('original download failure\nwith details');
         }),
         'skipped',
       );
       diagnostic(/original download failure with details/u);
       assert.ok(work);
-      assert.equal((await readdir(work)).length, 1, 'cleanup was denied');
+      if (denied) {
+        assert.equal((await readdir(work)).length, 1, 'cleanup was denied');
+      } else {
+        assert.deepEqual(
+          await readdir(work).catch(() => []),
+          [],
+          'where cleanup is possible, the work directory is gone',
+        );
+      }
     } finally {
       if (work) {
-        await chmod(work, 0o700);
+        await chmod(work, 0o700).catch(() => undefined);
         await rm(work, { recursive: true, force: true });
       }
     }

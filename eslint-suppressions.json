@@ -699,9 +699,6 @@
     }
   },
   "scripts/gates/test-run-reporter.ts": {
-    "@typescript-eslint/dot-notation": {
-      "count": 2
-    },
     "max-params": {
       "count": 1
     },
