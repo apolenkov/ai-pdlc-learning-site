@@ -14,7 +14,7 @@ const NAME_SIZE = 'font-size: min\\(var\\(--course-text-small\\), max\\(0\\.75re
 
 await test('the diagrams draw no ligatures, so a hyphen after a placeholder stays a hyphen', async () => {
   const css = await readFile(STYLES, 'utf8');
-  assert.match(css, /\n\.course-figure \{[^}]*\bfont-variant-ligatures: none;/u);
+  assert.match(css, /^\s*\.course-figure \{[^}]*\bfont-variant-ligatures: none;/mu);
 });
 
 await test('long file names are smaller on a phone, in a diagram and in the text', async () => {
@@ -114,6 +114,6 @@ await test('a phone says that a role of a diagram is picked by a tap, in three l
   }
   assert.ok(loadCatalog(process.cwd(), 'he', 'shared')[tap], 'he');
   const css = await readFile(STYLES, 'utf8');
-  assert.match(css, /\n\.course-figure \.needs-tap \{\s*display: none;/u);
+  assert.match(css, /^\s*\.course-figure \.needs-tap \{\s*display: none;/mu);
   assert.match(css, /@media \(width < 760px\) \{[^@]*\.needs-tap \{\s*display: block;/u);
 });

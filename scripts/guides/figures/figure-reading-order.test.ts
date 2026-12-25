@@ -15,6 +15,24 @@ import { addFigureFlows } from './figure-flow.ts';
 const ROOT = process.cwd();
 const STYLES = 'docs/pages/sdlc-development/guides/learning-enhancements/06-course-figures.css';
 
+/** How one character changes the brace depth: +1 opens, -1 closes, anything else keeps it. */
+const DEPTH_STEP: Readonly<Record<string, number>> = { '{': 1, '}': -1 };
+
+/** Declarations of the block a screen condition opens: the braces are counted, so indenting and wrapping are free. */
+const blockOf = (css: string, head: string): string => {
+  const at = css.indexOf(head);
+  assert.ok(at >= 0, `${head}: the screen condition is in the styles`);
+  const open = css.indexOf('{', at);
+  let depth = 0;
+  let end = -1;
+  for (let index = open; index < css.length && end < 0; index += 1) {
+    depth += DEPTH_STEP[css[index] ?? ''] ?? 0;
+    if (depth === 0) end = index;
+  }
+  assert.ok(end > open, `${head}: the block is not closed`);
+  return css.slice(open + 1, end);
+};
+
 /** Lines of the phone view in the order in which a learner reads them. */
 const readingOrder = (html: string): string[] => {
   const list = /<[ou]l class="course-figure__flow"[^]*?<\/[ou]l>/u.exec(addFigureFlows(html))?.[0];
@@ -96,9 +114,10 @@ await test('an arrow of a Hebrew team diagram points to the left', () => {
 await test('hidden steps take no room where a diagram is a list, and the dots of a row stand level', async () => {
   const css = await readFile(STYLES, 'utf8');
   for (const range of ['@media (width < 1024px)', '@container (width < 760px)']) {
-    const [, block = ''] = css.split(`${range} {\n  .course-figure__viewport:has(`);
+    const block = blockOf(css, range);
+    assert.match(block, /\.course-figure__viewport:has\(/u, `${range}: the diagram is a list`);
     assert.match(
-      block.split('\n}')[0] ?? '',
+      block,
       /\[data-figure-stepper\] > \.course-figure__panel\[hidden\] \{\s*display: none !important;/u,
       range,
     );
