@@ -20,20 +20,49 @@ const assertNoEventCondition = (value: unknown, label: string): void => {
 const workflowFiles = async (): Promise<string[]> =>
   (await readdir(WORKFLOWS)).filter((name) => name.endsWith('.yml')).sort();
 
-await test('no workflow starts on a pull request, push or schedule', async () => {
-  const files = await workflowFiles();
-  assert.ok(files.length >= 4, `workflows found: ${files.join(', ')}`);
-  for (const file of files) {
-    const workflow = await document(`.github/workflows/${file}`);
-    assert.ok(isMap(workflow.contents), file);
-    const triggers = workflow.get('on');
-    assert.ok(isMap(triggers), file);
+const WEEKLY_SCAN = 'codeql.yml';
+const WEEKLY_SCAN_CRON = '37 4 * * 1';
+
+const assertTriggers = (workflow: ReturnType<typeof parseDocument>, file: string): void => {
+  assert.ok(isMap(workflow.contents), file);
+  const triggers: unknown = workflow.get('on');
+  assert.ok(isMap(triggers), file);
+  if (file !== WEEKLY_SCAN) {
     assert.deepEqual(
       triggers.items.map((pair) => (isScalar(pair.key) ? String(pair.key.value) : '')),
       ['workflow_dispatch'],
       `${file}: only manual dispatch`,
     );
+    return;
   }
+  assert.deepEqual(
+    triggers.items.map((pair) => (isScalar(pair.key) ? String(pair.key.value) : '')).sort(),
+    ['schedule', 'workflow_dispatch'],
+    `${file}: manual dispatch and the weekly scan`,
+  );
+  const schedule = triggers.get('schedule');
+  assert.ok(isSeq(schedule), `${file}: schedule is a list`);
+  assert.equal(schedule.items.length, 1, `${file}: exactly one scheduled start`);
+  const entry = schedule.items[0];
+  assert.ok(isMap(entry), `${file}: the schedule entry is a map`);
+  assert.equal(entry.get('cron'), WEEKLY_SCAN_CRON, `${file}: weekly cron`);
+};
+
+await test('workflows start only by manual dispatch, except the weekly scan', async () => {
+  const files = await workflowFiles();
+  assert.ok(files.length >= 4, `workflows found: ${files.join(', ')}`);
+  for (const file of files) {
+    assertTriggers(await document(`.github/workflows/${file}`), file);
+  }
+});
+
+await test('a foreign workflow with a schedule fails the trigger check', () => {
+  const foreign = parseDocument(
+    'name: Foreign\non:\n  schedule:\n    - cron: "37 4 * * 1"\n  workflow_dispatch:\n',
+  );
+  assert.throws(() => {
+    assertTriggers(foreign, 'foreign.yml');
+  }, /only manual dispatch/u);
 });
 
 await test('workflow steps carry no dead event conditions', async () => {

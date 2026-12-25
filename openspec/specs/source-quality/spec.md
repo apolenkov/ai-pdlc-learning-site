@@ -31,8 +31,9 @@ at most 500 lines. TS7 SHALL remain the compiler; parser compatibility SHALL be 
 
 Normal hooks and the local `pre-push` route SHALL check authored source with
 the shared Prettier configuration. A formatting violation SHALL fail the route.
-The route SHALL NOT depend on automatic CI: GitHub Actions workflows run only
-by manual dispatch. Behavioral tests SHALL continue to validate the course after
+The route SHALL NOT depend on automatic CI: GitHub Actions workflows run
+only by manual dispatch, except the bug and vulnerability scan, which starts
+by itself once a week. Behavioral tests SHALL continue to validate the course after
 source changes.
 
 #### Scenario: Incorrectly formatted source is submitted

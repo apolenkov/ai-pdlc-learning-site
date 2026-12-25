@@ -45,3 +45,5 @@ bypass Git hooks (`lefthook`).
 
 The course sources are [on GitHub](https://github.com/apolenkov/ai-pdlc-learning-site). The workflow
 `.github/workflows/pages.yml` builds the site and publishes it [on GitHub Pages](https://apolenkov.github.io/ai-pdlc-learning-site/).
+Only the bug and vulnerability scan (`.github/workflows/codeql.yml`) starts by itself, once a week; every
+other workflow runs by manual dispatch.

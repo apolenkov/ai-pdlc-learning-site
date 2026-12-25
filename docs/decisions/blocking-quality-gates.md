@@ -3,6 +3,13 @@
 - Status: accepted 15.10.2026
 - Context: a quality review of the repository along a set of internal rubrics
 
+## Change of 25.12.2026: the weekly bug and vulnerability scan
+
+By the owner's word of 25.12.2026 `codeql.yml` starts by itself once a week (cron `37 4 * * 1`), so
+only the bug and vulnerability scan runs without a hand. Every other workflow stays on manual
+`workflow_dispatch`: nothing starts on a pull request or a push. The workflow `stages.yml` stays
+disabled on GitHub.
+
 ## Change of 24.12.2026: the full run split into 10-minute parts
 
 The full run `npm run check:full` is split into the named parts `tests`, `stages`, `site` (the list and the

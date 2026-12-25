@@ -42,12 +42,13 @@ steps are in [README.ru.md](README.ru.md#как-внести-правку).
 | Rebuild the landing overview v6 source | Python 3 with Pillow (`PIL`) for the JPEG crop; Pillow preserves the source JPEG quantization tables and subsampling                                                                                                                                                                                                                                                                                                                                                     |
 | Push (pre-push hook)                   | [gitleaks](https://github.com/gitleaks/gitleaks). The hook runs fast tests and checks tracked sources. On a Mac with Chrome or Chromium, ffmpeg, Python 3 and gitleaks, run `npm run check:full` on the finished batch for coverage, site build, publication checks and artifact scanning; the three Stryker mutations run apart with `npm run check:mutation`, required by step 4 when a mutated file, its tests or a `stryker*.json` itself changed.                   |
 
-Every GitHub Actions workflow runs only by manual dispatch (`workflow_dispatch`); none starts on a
-pull request, push or schedule. The source checks are repeated by the manual [checks](.github/workflows/checks.yml)
+Every GitHub Actions workflow runs by manual dispatch (`workflow_dispatch`); none starts on a
+pull request or a push. Only the bug and vulnerability scan starts by itself, once a week
+([codeql](.github/workflows/codeql.yml)). The source checks are repeated by the manual [checks](.github/workflows/checks.yml)
 workflow, where commitlint receives the explicit `from`–`to` range from two required inputs; the heavy
 `mutation` job also runs only there. The folders under `stages/` were repositories of their own: each keeps its
-own checks, run by the manual [stages workflow](.github/workflows/stages.yml). It and `codeql.yml` are disabled
-on GitHub: enable one first, for example `gh workflow enable stages.yml`.
+own checks, run by the manual [stages workflow](.github/workflows/stages.yml). It is disabled
+on GitHub: enable it first, for example `gh workflow enable stages.yml`.
 Only the local hooks run the `corp-guard` check and read the internal-name fingerprints.
 The [pages](.github/workflows/pages.yml) workflow is manual dispatch too: run it from the Actions tab
 (workflow `pages`, Run workflow) on `main` to build and publish the site, or on another branch to build and

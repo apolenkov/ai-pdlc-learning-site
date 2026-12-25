@@ -74,9 +74,9 @@ Run the full check on your Mac with `npm run check:full` before sending a pull r
 named parts listed in `.full-parts.json` two at a time, each part under 10 minutes; one part alone
 runs with `npm run check:full:<part>` (`tests`, `stages`, `site`). If a file
 listed in `mutate` of any `stryker*.json`, its tests or the `stryker*.json` itself changed,
-`npm run check:mutation` is required too ([CONTRIBUTING.md](CONTRIBUTING.md)). Nothing in GitHub
-Actions starts by itself: every workflow
-runs only by manual dispatch.
+`npm run check:mutation` is required too ([CONTRIBUTING.md](CONTRIBUTING.md)). Only the bug and vulnerability
+scan starts by itself, once a week
+([codeql](.github/workflows/codeql.yml)); every other workflow runs by manual dispatch.
 
 | Check                                                                                                                            | Local hooks                | `npm run check:full`       | `pages.yml` (manual)                     |
 | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | -------------------------- | ---------------------------------------- |
@@ -97,8 +97,9 @@ does not start on a pull request, push or schedule. Its commit message step chec
 dispatched. The corp-guard stop list and the internal-name fingerprints are private and checked
 only by the local hooks.
 
-The `stages` and `codeql` workflows are disabled on GitHub: enable one before you run it, for example
-`gh workflow enable stages.yml`.
+The [CodeQL](.github/workflows/codeql.yml) workflow finds bugs and vulnerabilities: it starts by itself
+once a week and can also run by hand. The `stages` workflow is disabled on GitHub: enable it before you
+run it, for example `gh workflow enable stages.yml`.
 
 The [pages](.github/workflows/pages.yml) workflow is manual dispatch only. Run it from the repository
 Actions tab (workflow `pages`, Run workflow): on `main` it builds the site with films and publishes it;
