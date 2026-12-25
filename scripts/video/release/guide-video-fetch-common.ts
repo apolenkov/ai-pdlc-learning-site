@@ -19,12 +19,73 @@ export interface FetchTools {
   readonly remove: RemoveDirectory;
 }
 
-/** Streams a release asset into `part` over plain HTTPS (public repository, no token); throws on failure. */
-export const download = async (urlText: string, part: string): Promise<void> => {
-  const response = await fetch(new URL(urlText), { redirect: 'follow' });
-  if (!response.ok || !response.body) throw new Error(`HTTP ${response.status}`);
-  await pipeline(response.body, createWriteStream(part));
+const VIDEO_DEADLINE_MS = 120_000;
+const ATTEMPTS = 2;
+
+const SERVER_ERROR = 500;
+const TOO_MANY_REQUESTS = 429;
+
+const canRetry = (error: unknown): boolean =>
+  !(error instanceof Error && 'status' in error && typeof error.status === 'number') ||
+  error.status >= SERVER_ERROR ||
+  error.status === TOO_MANY_REQUESTS;
+
+const readResponse = async (url: string, signal: AbortSignal): Promise<Response> => {
+  const response = await fetch(url, { redirect: 'follow', signal });
+  if (response.ok) return response;
+  await response.body?.cancel();
+  throw Object.assign(new Error(`HTTP ${response.status}`), { status: response.status });
 };
+
+const deadlineError = (error: unknown, signal: AbortSignal, attempt: number): Error => {
+  if (signal.aborted)
+    return new Error(`asset deadline exceeded after ${attempt} attempts`, { cause: error });
+  return error instanceof Error ? error : new Error(String(error));
+};
+
+type Attempt<T> = { ok: true; value: T } | { ok: false; error: unknown; signal: AbortSignal };
+
+const fetchAttempt = async <T>(
+  url: string,
+  consume: (response: Response, signal: AbortSignal) => Promise<T>,
+  timeout: number,
+): Promise<Attempt<T>> => {
+  const signal = AbortSignal.timeout(timeout);
+  try {
+    return { ok: true, value: await consume(await readResponse(url, signal), signal) };
+  } catch (error) {
+    return { ok: false, error, signal };
+  }
+};
+
+/** The same deadline covers response headers, body and the consuming stream. */
+export const fetchAsset = async <T>(
+  url: string,
+  consume: (response: Response, signal: AbortSignal) => Promise<T>,
+  timeout: number,
+): Promise<T> => {
+  for (let attempt = 1; ; attempt += 1) {
+    const result = await fetchAttempt(url, consume, timeout);
+    if (result.ok) return result.value;
+    if (attempt === ATTEMPTS || !canRetry(result.error))
+      throw deadlineError(result.error, result.signal, attempt);
+  }
+};
+
+/** Streams a release asset into `part` over plain HTTPS (public repository, no token); throws on failure. */
+export const download = async (
+  urlText: string,
+  part: string,
+  timeout = VIDEO_DEADLINE_MS,
+): Promise<void> =>
+  fetchAsset(
+    urlText,
+    async (response, signal) => {
+      if (!response.body) throw new Error('Missing response body');
+      await pipeline(response.body, createWriteStream(part), { signal });
+    },
+    timeout,
+  );
 
 export const errorText = (error: unknown): string =>
   String(error instanceof Error ? error.message : error).replace(/[\r\n]+/gu, ' ');
