@@ -34,7 +34,7 @@ await test('team CI selects both a change and its registered Store without promp
   );
   for (const expected of [
     'course/example/stage-4-import-base-openspec-230-r2',
-    'IMPORT_BASE_SHA=4b5f2b3c102a017a0c2acf76c86e010cba22a9b4',
+    'IMPORT_BASE_SHA=e3088b77cf3904fd16bfe83e93bb65d95e1d0deb',
     'PLANNING_SHA=a304386b1a33d160cbc297de2812ddeaeddfe380',
     'SERVICE_SHA=69a6f7ac94cfc84ed04eac8072e5bf4cff2fc8e2',
   ]) {

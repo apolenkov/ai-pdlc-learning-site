@@ -298,3 +298,62 @@ test("requireInheritedFile stays fail-closed when the file is nowhere", () =>
       /prepared course context is missing openspec\/changes\/add-second\/tasks\.md/u,
     );
   }));
+
+test("requireInheritedFile ignores the archive while the live Change folder exists", () =>
+  withInheritedTree(async (project) => {
+    const rest = "specs/credit-calculator/spec.md";
+    await mkdir(resolve(project, "openspec/changes/add-first/specs/credit-calculator"), {
+      recursive: true,
+    });
+    await mkdir(
+      resolve(project, "openspec/changes/archive/2026-12-20-add-first/specs/credit-calculator"),
+      { recursive: true },
+    );
+    await writeFile(
+      resolve(project, "openspec/changes/archive/2026-12-20-add-first", rest),
+      "archived copy",
+    );
+    await assert.rejects(
+      requireInheritedFile(project, inheritedPath, ["add-first"]),
+      /prepared course context is missing openspec\/changes\/add-first\/specs/u,
+    );
+  }));
+
+test("requireInheritedFile does not fall back to an older archive when the newest lacks the file", () =>
+  withInheritedTree(async (project) => {
+    const rest = "specs/credit-calculator/spec.md";
+    await mkdir(
+      resolve(project, "openspec/changes/archive/2026-12-01-add-first/specs/credit-calculator"),
+      { recursive: true },
+    );
+    await mkdir(resolve(project, "openspec/changes/archive/2026-12-20-add-first"), {
+      recursive: true,
+    });
+    await writeFile(
+      resolve(project, "openspec/changes/archive/2026-12-01-add-first", rest),
+      "older archive",
+    );
+    await assert.rejects(
+      requireInheritedFile(project, inheritedPath, ["add-first"]),
+      /prepared course context is missing openspec\/changes\/add-first\/specs/u,
+    );
+  }));
+
+test("requireInheritedFile reads only directories under the archive root", () =>
+  withInheritedTree(async (project) => {
+    const rest = "specs/credit-calculator/spec.md";
+    await mkdir(
+      resolve(project, "openspec/changes/archive/2026-12-01-add-first/specs/credit-calculator"),
+      { recursive: true },
+    );
+    await writeFile(
+      resolve(project, "openspec/changes/archive/2026-12-01-add-first", rest),
+      "older archive",
+    );
+    await writeFile(
+      resolve(project, "openspec/changes/archive/2026-12-20-add-first"),
+      "a stray file that only looks like an archived Change",
+    );
+    const text = await requireInheritedFile(project, inheritedPath, ["add-first"]);
+    assert.equal(text, "older archive");
+  }));
