@@ -359,6 +359,7 @@
   /* The phone view of a diagram (scripts/guides/figures/figure-flow.ts): the same words as a column of cards. */
   .course-figure .course-figure__flow {
     display: none;
+    /* The standard of the gap check: a card of the list keeps 16 px from the next card. */
     gap: var(--course-space-4);
     margin: 0;
     padding: 0;

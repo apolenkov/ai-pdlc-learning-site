@@ -30,10 +30,18 @@ const PRODUCT_HANDOFF: Reference = [
 const KILO_SECTION = '#kilo-vscode';
 const TOOLS_SECTION = '#tools';
 
-/** Step 4 guides point back to step 5 “Product context” with the step name spelled out at build. */
-const productStep = (action: string): Reference => [
-  `step ${courseStepLabel('5')} · ${action}`,
-  's4-product.html',
+/* Step 4 guides point back to step 5 “Product context” with the step name spelled out at build.
+ The whole link is one template: each dictionary translates `step {0} · practice` as a phrase, so the
+ action is part of the template and never reaches the page as an argument of a `step {0} · {1}` split. */
+const PRODUCT_PAGE = 's4-product.html';
+const PRACTICE_STEP: Reference = [
+  `step ${courseStepLabel('5')} · practice`,
+  PRODUCT_PAGE,
+  'reference',
+];
+const NEXT_REQUEST_STEP: Reference = [
+  `step ${courseStepLabel('5')} · next request`,
+  PRODUCT_PAGE,
   'reference',
 ];
 
@@ -75,9 +83,9 @@ export const guideReferences: GuideContent['guideReferences'] = {
   testing: [corporateResources(TOOLS_SECTION), CREDIT_LIMIT_INTENT],
   release: [corporateResources(TOOLS_SECTION), CREDIT_LIMIT_INTENT],
   observation: [corporateResources(TOOLS_SECTION), CREDIT_LIMIT_INTENT],
-  '4-team': [corporateResources('#git'), productStep('practice')],
-  '4-new': [corporateResources(KILO_SECTION), productStep('next request')],
-  '4-legacy': [corporateResources(KILO_SECTION), productStep('next request')],
+  '4-team': [corporateResources('#git'), PRACTICE_STEP],
+  '4-new': [corporateResources(KILO_SECTION), NEXT_REQUEST_STEP],
+  '4-legacy': [corporateResources(KILO_SECTION), NEXT_REQUEST_STEP],
   sdd: [
     corporateResources(),
     [

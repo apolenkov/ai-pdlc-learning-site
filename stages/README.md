@@ -44,7 +44,7 @@ Replace `stage-1` with the name of the folder you need. Keep the name of the new
 `ai-pdlc-learning-<folder>`: the guides, the example commands and the kit scripts (for example, the search for
 the sibling folder `ai-pdlc-learning-stage-4-code`) expect exactly that name.
 
-Export check: the new project has the commit that names the guide.
+Export check: the new project has the commit that the guide names.
 
 ```sh
 git cat-file -e b8012b57b8c2030addb367a8434d31f4cf731cca^{commit} && echo "the step 1 starting commit is in place"

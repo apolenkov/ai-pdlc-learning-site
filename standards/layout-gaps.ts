@@ -50,6 +50,8 @@ export interface GapItem {
   readonly blockTag: boolean;
   /** Inline text (a link inside a paragraph): text flows, so neighbors need no gap. */
   readonly inline: boolean;
+  /** Pinned bar or strip: chrome boxes touch by design, only the content flow keeps gaps. */
+  readonly chrome: boolean;
   /** Exception selectors that matched this element in the page. */
   readonly exceptions: readonly string[];
 }
@@ -94,9 +96,17 @@ function pathOf(el: Element, depth: number): string {
   return parts.join(' > ');
 }
 
+/* Chrome keeps the content of a closed <details> laid out for its own search on the page,
+ so those boxes lie where the text below the fold stands. Only the caption is a real box. */
+function inClosedFold(el: Element): boolean {
+  if (el.tagName.toLowerCase() === 'summary') return false;
+  return el.parentElement !== null && el.parentElement.closest('details:not([open])') !== null;
+}
+
 function isVisible(el: Element): boolean {
   const style = window.getComputedStyle(el);
   if (style.display === 'none' || style.visibility === 'hidden') return false;
+  if (inClosedFold(el)) return false;
   const box = el.getBoundingClientRect();
   return box.width > 0 && box.height > 0;
 }
@@ -116,7 +126,19 @@ function isBlockTag(el: Element): boolean {
   return names.includes(el.tagName.toLowerCase()) || el.className.includes('card');
 }
 
+/* The top bar and the strip of the course are pinned chrome: their boxes touch by design, the
+ person scrolls the content past them. Only the content flow carries the gap rule. */
+function isChrome(el: Element): boolean {
+  const position = window.getComputedStyle(el).position;
+  return position === 'fixed' || position === 'sticky';
+}
+
 function collectVisible(config: CollectConfig): PageData {
+  // The site lifts blocks below the fold 8 px with a `data-motion` pre-state (course-motion.ts)
+  // and only lowers them on scroll: a page the checker never scrolled would be measured crooked.
+  document.documentElement.setAttribute('data-no-motion', '');
+  for (const node of Array.from(document.querySelectorAll('[data-motion]')))
+    node.removeAttribute('data-motion');
   const found =
     'a[href],button,input,select,textarea,img,h1,h2,h3,h4,p,li,td,th,label,' +
     '[role=tab],[role=button],section,form,table,nav,[class*=card]';
@@ -129,13 +151,24 @@ function collectVisible(config: CollectConfig): PageData {
       rect: boxOf(el),
       blockTag: isBlockTag(el),
       inline: window.getComputedStyle(el).display === 'inline',
+      chrome: isChrome(el),
       exceptions: config.exceptions.filter((one) => el.matches(one)),
     })),
   };
 }
 
 function pageScript(config: CollectConfig): string {
-  const sources = [parentIndex, pathOf, isVisible, oneLine, boxOf, isBlockTag, collectVisible];
+  const sources = [
+    parentIndex,
+    pathOf,
+    inClosedFold,
+    isVisible,
+    oneLine,
+    boxOf,
+    isBlockTag,
+    isChrome,
+    collectVisible,
+  ];
   const body = sources.map((one) => one.toString()).join(';');
   return `(() => {${body};return collectVisible(${JSON.stringify(config)});})()`;
 }
@@ -189,7 +222,11 @@ function describePair(input: {
 }
 
 const skipPair = (a: GapItem, b: GapItem): boolean =>
-  (a.inline && b.inline) || contains(a.rect, b.rect) || contains(b.rect, a.rect);
+  (a.inline && b.inline) ||
+  a.chrome ||
+  b.chrome ||
+  contains(a.rect, b.rect) ||
+  contains(b.rect, a.rect);
 
 const minFor = (a: GapItem, b: GapItem, ctx: Ctx): number =>
   ctx.blocks.has(a) && ctx.blocks.has(b) ? MIN_BLOCK_GAP : MIN_GAP;

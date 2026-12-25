@@ -5,9 +5,6 @@
     position: sticky;
     z-index: 15;
     inset-block-start: 0;
-    /* The strip is the first block under the bar, so only its own margin
-       can give the bar and the strip the 16 px between their boxes. */
-    margin-block-start: var(--course-space-4);
     box-sizing: border-box;
     display: flex;
     align-items: center;
@@ -48,7 +45,6 @@
   html:has([data-global-nav]) .course-route.course-route {
     position: sticky;
     margin: 0;
-    margin-block-start: var(--course-space-4);
     max-width: none;
     transform: none;
   }
@@ -352,6 +348,8 @@
       flex: 1 0 min(100%, 13em);
       /* Two lines, these paddings and the border stay within the 48px of the strip. */
       padding-block: 3px;
+      /* The bar above is a separate box: the title starts below it with a whole gap (gap check). */
+      margin-block-start: var(--course-space-2);
     }
     .course-route__toc {
       min-inline-size: 44px;

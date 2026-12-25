@@ -28,6 +28,11 @@ const cleanTree = async (): Promise<string> => {
     await mkdir(dirname(join(dir, file)), { recursive: true });
     await copyFile(join(repo, file), join(dir, file), constants.COPYFILE_FICLONE);
   }
+  // GSAP is not vendored: the film copy lives in the npm package, so a fresh clone has it only
+  // after npm install; the clean tree gets the very package file the real tree resolved.
+  const gsap = join('node_modules', 'gsap', 'dist', 'gsap.min.js');
+  await mkdir(dirname(join(dir, gsap)), { recursive: true });
+  await copyFile(join(repo, gsap), join(dir, gsap), constants.COPYFILE_FICLONE);
   await writeFile(join(dir, 'package.json'), '{"type":"module"}');
   return dir;
 };

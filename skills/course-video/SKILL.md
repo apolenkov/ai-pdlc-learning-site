@@ -55,12 +55,12 @@ with a recommendation.
 
 ## Script and voiceover: the owner rules (D28, D29, 12.10.2026)
 
-Newer are the "pause 0.8 s" row of the parameter table and the sentence-level voiceover rules below.
+These rules are newer than the "pause 0.8 s" row of the parameter table and the sentence-level voiceover rules below, and they override both.
 
 - A hook and a "why" at the start: the first 20–30 s — a familiar pain, the price of a mistake, what the viewer gets by the end, why the process changes; no terms, through a story. The point of the film is visible from the first seconds.
 - No fat: every phrase adds something new. Do not retell what is already on the screen; do not repeat between parts; no service phrases "now", "next we", "in this part". The goal is shorter with the same content.
 - The first phrase of a part says why this part is needed; the last one leads to the next. The finale — what the viewer can now do and where to go next. The intro and the finale are voiced, the text on screen matches the speech; there are no silent pause cards (a part title card is 1.5–2 s, the first phrase of the part plays over it).
-- Voicing in large pieces (a whole block) through request stitching with `previous_text/next_text`; at the seams a short crossfade. The voice, the model and the speed 0.85 are the same in all parts; do not raise the speed: it speeds up the viewer (the player offers 1× / 1.25× / 1.5× / 1.75×, the choice is stored in `localStorage`).
+- Voicing in large pieces (a whole block) through request stitching with `previous_text/next_text`; at the seams a short crossfade. The voice, the model and the speed 0.85 are the same in all parts; do not raise the speed: the viewer speeds it up (the player offers 1× / 1.25× / 1.5× / 1.75×, the choice is stored in `localStorage`).
 - An even pace: no pause inside the speech longer than ≈120 ms; pauses at commas 100–150 ms, between sentences the same 280–320 ms (beyond the 250 ms detector window), between parts no more than ≈0.8 s.
 - A check without listening (`video/<block>/film/tools/vo-gaps.ts`): `silencedetect` at the −50 dB threshold; silence longer than 120 ms not next to punctuation (closer than 0.3 s by the alignment) — 0 findings; natural between-word silences of 30–120 ms we keep (without them words glue together); the pauses at punctuation marks are listed in a separate list with timestamps and lengths. The alignment, the captions, the chapters and the scene durations are recomputed for the final voiceover by one time map (sound and characters).
 
