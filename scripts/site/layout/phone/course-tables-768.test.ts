@@ -25,7 +25,7 @@ const plain = (html: string): string =>
 /** Cyrillic advance in em at the page font: a letter or a digit 0.55, narrow punctuation 0.28. */
 const NARROW = /[\s.,;:·\-–—()«»"'/!?]/u;
 const estimate = (text: string, size: number): number =>
-  [...text].reduce((sum, char) => sum + (NARROW.test(char) ? 0.28 : 0.55), 0) * size;
+  Array.from(text).reduce((sum, char) => sum + (NARROW.test(char) ? 0.28 : 0.55), 0) * size;
 const longestWord = (text: string, size: number, breaks = /\s+/u): number =>
   Math.max(
     0,
@@ -35,22 +35,30 @@ const longestWord = (text: string, size: number, breaks = /\s+/u): number =>
       .map((word) => estimate(word, size)),
   );
 
+/** How one character changes the brace depth: +1 opens, -1 closes, anything else keeps it. */
+const BRACE_DEPTH: Readonly<Record<string, number>> = { '{': 1, '}': -1 };
+
 const media = (source: string, query: string): string => {
   const start = source.indexOf(`@media (${query}) {`);
   if (start < 0) return '';
+  const open = source.indexOf('{', start);
   let depth = 0;
-  for (let index = source.indexOf('{', start); index < source.length; index += 1) {
-    if (source[index] === '{') depth += 1;
-    else if (source[index] === '}') {
-      depth -= 1;
-      if (depth === 0) return source.slice(source.indexOf('{', start) + 1, index);
-    }
+  // The first character is the `{` at `open`, so the depth reaches 0 only when a `}` closes the block.
+  for (let index = open; index < source.length; index += 1) {
+    depth += BRACE_DEPTH[source[index] ?? ''] ?? 0;
+    if (depth === 0) return source.slice(open + 1, index);
   }
   return '';
 };
 
 /** The columns of a course figure table: the longest unbreakable word in each column. */
-const tableColumns = (source: string, caption: string, count = 3, breaks = /\s+/u): number[] => {
+const tableColumns = (
+  source: string,
+  caption: string,
+  options: { count?: number; breaks?: RegExp } = {},
+): number[] => {
+  const count = options.count ?? 3;
+  const breaks = options.breaks ?? /\s+/u;
   const html = source.replace(/\\u00a0/gu, ' ').replace(/&nbsp;/gu, ' ');
   const captionAt = html.indexOf(caption);
   assert.ok(captionAt > 0, `${caption} is in the course sources`);
@@ -60,8 +68,8 @@ const tableColumns = (source: string, caption: string, count = 3, breaks = /\s+/
   const columns: number[][] = Array.from({ length: count }, () => []);
   for (const row of html.slice(start, end).matchAll(/<tr>([\s\S]*?)<\/tr>/gu)) {
     const cells = [...(row[1] ?? '').matchAll(/<(?:th|td)[^>]*>([\s\S]*?)<\/(?:th|td)>/gu)];
-    if (cells.length !== columns.length) continue;
-    cells.forEach(([, cell], index) => columns[index]?.push(longestWord(cell ?? '', 15, breaks)));
+    if (cells.length === columns.length)
+      cells.forEach(([, cell], index) => columns[index]?.push(longestWord(cell ?? '', 15, breaks)));
   }
   return columns.map((column) => Math.max(...column));
 };
@@ -112,7 +120,10 @@ await test('the two wide course tables need less than the figure width at 768', 
 });
 
 await test('no column of the four-column team table takes more than half of a tablet page', () => {
-  const columns = tableColumns(guideTeam, 'Кто ведёт каждый этап', 4, /[\s-]+/u);
+  const columns = tableColumns(guideTeam, 'Кто ведёт каждый этап', {
+    count: 4,
+    breaks: /[\s-]+/u,
+  });
   assert.equal(columns.length, 4, 'the team table has four columns');
   assert.ok(columns.every((width) => width > 0 && width < 554 / 2));
 });

@@ -143,26 +143,30 @@ const readHeading = (page: Page): Promise<HeadingReading> =>
   page.evaluate(() => {
     const h1 = document.querySelector('h1');
     if (!h1) throw new Error('no h1');
+    /** True when the characters from `start` sit on more than one painted line. */
+    const crossesLines = (node: Text, start: number, length: number): boolean => {
+      const range = document.createRange();
+      range.setStart(node, start);
+      range.setEnd(node, start + length);
+      const tops = new Set(
+        [...range.getClientRects()]
+          .filter((rect) => rect.width > 0 && rect.height > 0)
+          .map((rect) => Math.round(rect.top)),
+      );
+      return tops.size > 1;
+    };
+    /** The words of one text node that a line break cuts in two. */
+    const splitWordsIn = (node: Text): string[] =>
+      [...node.data.matchAll(/[^\s]+/gu)].flatMap((token) =>
+        [...token[0].matchAll(/[\p{L}\p{N}]{2,}/gu)]
+          .filter((word) => crossesLines(node, token.index + word.index, word[0].length))
+          .map((word) => word[0]),
+      );
     const walker = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
     const split: string[] = [];
     while (walker.nextNode()) {
       const node = walker.currentNode;
-      if (!(node instanceof Text)) continue;
-      for (const match of node.data.matchAll(/[^\s]+/gu)) {
-        for (const word of match[0].matchAll(/[\p{L}\p{N}]{2,}/gu)) {
-          const start = (match.index ?? 0) + (word.index ?? 0);
-          const end = start + word[0].length;
-          const range = document.createRange();
-          range.setStart(node, start);
-          range.setEnd(node, end);
-          const tops = new Set(
-            [...range.getClientRects()]
-              .filter((rect) => rect.width > 0 && rect.height > 0)
-              .map((rect) => Math.round(rect.top)),
-          );
-          if (tops.size > 1) split.push(word[0]);
-        }
-      }
+      if (node instanceof Text) split.push(...splitWordsIn(node));
     }
     const rect = h1.getBoundingClientRect();
     return {
@@ -182,30 +186,30 @@ const readLook = (page: Page): Promise<LookReading> =>
       document.querySelector('.stage-maturity') ??
       document.querySelector('.page-shell') ??
       document.body;
-    const elements = [root, ...root.querySelectorAll('*')];
-    const sizes = new Set<string>();
-    const radii = new Set<string>();
-    const shadows = new Set<string>();
-    for (const element of elements) {
-      if (!(element instanceof Element)) continue;
-      if (element.closest('nav[data-global-nav], .course-route, .site-crumbs')) continue;
-      const style = getComputedStyle(element);
-      if (style.display === 'none' || style.visibility === 'hidden') continue;
-      sizes.add(style.fontSize);
-      for (const corner of [
-        style.borderTopLeftRadius,
-        style.borderTopRightRadius,
-        style.borderBottomLeftRadius,
-        style.borderBottomRightRadius,
-      ])
-        radii.add(corner);
-      if (style.boxShadow !== 'none') shadows.add(style.boxShadow);
-    }
+    const elements = [root, ...root.querySelectorAll('*')].filter(
+      (element) =>
+        element instanceof Element &&
+        !element.closest('nav[data-global-nav], .course-route, .site-crumbs'),
+    );
+    const styles = elements
+      .map((element) => getComputedStyle(element))
+      .filter((style) => style.display !== 'none' && style.visibility !== 'hidden');
     return {
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      sizes: [...sizes],
-      radii: [...radii],
-      shadows: [...shadows],
+      sizes: [...new Set(styles.map((style) => style.fontSize))],
+      radii: [
+        ...new Set(
+          styles.flatMap((style) => [
+            style.borderTopLeftRadius,
+            style.borderTopRightRadius,
+            style.borderBottomLeftRadius,
+            style.borderBottomRightRadius,
+          ]),
+        ),
+      ],
+      shadows: [
+        ...new Set(styles.map((style) => style.boxShadow).filter((shadow) => shadow !== 'none')),
+      ],
       background: getComputedStyle(document.documentElement).backgroundColor,
     };
   });
@@ -270,42 +274,47 @@ await test('phone headings are 24 px and keep their words whole in three languag
     }
 });
 
+/** One look reading against the type, radius, shadow and sheet scale. */
+const assertLookScale = (path: string, width: number, look: LookReading): void => {
+  assert.ok(look.overflow <= 1, `en/${path} at ${width}: horizontal page scroll`);
+  assert.equal(look.background, 'rgb(255, 253, 248)', `en/${path}: sheet background`);
+  for (const size of look.sizes)
+    assert.ok(ALLOWED_FONT_PX.has(parseFloat(size)), `en/${path} at ${width}: font size ${size}`);
+  for (const radius of look.radii)
+    assert.ok(ALLOWED_RADIUS.has(radius), `en/${path} at ${width}: radius ${radius}`);
+  assert.deepEqual(look.shadows, [], `en/${path} at ${width}: unexpected shadow`);
+};
+
 await test('the page look uses the type, radius, shadow and sheet scale', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'reference-look-');
   const open = pageOpener(page, origin);
   for (const width of WIDE_WIDTHS)
     for (const path of LOOK_PAGES) {
       await open(`en/${path}`, width);
-      const look = await readLook(page);
-      assert.ok(look.overflow <= 1, `en/${path} at ${width}: horizontal page scroll`);
-      assert.equal(look.background, 'rgb(255, 253, 248)', `en/${path}: sheet background`);
-      for (const size of look.sizes)
-        assert.ok(
-          ALLOWED_FONT_PX.has(parseFloat(size)),
-          `en/${path} at ${width}: font size ${size}`,
-        );
-      for (const radius of look.radii)
-        assert.ok(ALLOWED_RADIUS.has(radius), `en/${path} at ${width}: radius ${radius}`);
-      assert.deepEqual(look.shadows, [], `en/${path} at ${width}: unexpected shadow`);
+      assertLookScale(path, width, await readLook(page));
     }
 });
+
+const MARGIN_PAGES = ['roles.html', 'glossary.html', 'reading.html', 'corporate-resources.html'];
+const MARGIN_WIDTHS = [1024, 1280];
+const MARGIN_HEADINGS =
+  '.reference-panel > header h2, .reference-section__heading h2, .resource-section__header h2';
 
 await test('a section heading in the margin does not cross into the text', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'reference-look-');
   const open = pageOpener(page, origin);
-  for (const locale of LOCALES)
-    for (const path of ['roles.html', 'glossary.html', 'reading.html', 'corporate-resources.html'])
-      for (const width of [1024, 1280]) {
-        await open(`${locale}/${path}`, width);
-        const wide = await page.$$eval(
-          '.reference-panel > header h2, .reference-section__heading h2, .resource-section__header h2',
-          (headings) =>
-            headings
-              .filter((heading) => heading.scrollWidth > heading.clientWidth + 8)
-              .map((heading) => heading.textContent),
-        );
-        assert.deepEqual(wide, [], `${locale}/${path} at ${width}`);
-      }
+  const views = LOCALES.flatMap((locale) =>
+    MARGIN_PAGES.flatMap((path) => MARGIN_WIDTHS.map((width) => ({ locale, path, width }))),
+  );
+  for (const { locale, path, width } of views) {
+    await open(`${locale}/${path}`, width);
+    const wide = await page.$$eval(MARGIN_HEADINGS, (headings) =>
+      headings
+        .filter((heading) => heading.scrollWidth > heading.clientWidth + 8)
+        .map((heading) => heading.textContent),
+    );
+    assert.deepEqual(wide, [], `${locale}/${path} at ${width}`);
+  }
 });
 
 await test('width thresholds change the look at 480, 760, 1024 and 1280 px', async (t) => {

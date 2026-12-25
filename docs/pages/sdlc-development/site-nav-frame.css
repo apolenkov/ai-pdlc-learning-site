@@ -1,282 +1,337 @@
 @layer shell {
-:root {
-  color-scheme: light; /* light theme only: see DESIGN.md */
-  --course-space-1: 4px;
-  --course-space-2: 8px;
-  --course-space-3: 12px;
-  --course-space-4: 16px;
-  --course-space-6: 24px;
-  --course-radius-xs: 4px;
-  --course-radius-sm: 8px;
-  --course-radius-md: 12px;
-  --course-surface: var(--course-paper-1);
-  --course-surface-subtle: var(--course-paper-2);
-  --course-ink: var(--course-ink-strong);
-  --course-muted: var(--course-ink-muted);
-  --course-accent: var(--course-green);
-  --course-accent-soft: var(--course-green-soft);
-  /* One font stack for body copy, headings and code on every site page. */
-  --course-font-body: Inter, "Liberation Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --course-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  /* One desktop contract for the catalog, maps and guides. */
-  --site-shell-max: 1376px;
-  --site-page-gutter: var(--course-page-gutter);
-  --site-nav-bg: var(--raised, var(--surface, var(--course-surface)));
-  --site-nav-ink: var(--ink, var(--color-ink, var(--course-ink)));
-  --site-nav-muted: var(--muted, var(--color-muted, var(--course-muted)));
-  --site-nav-line: var(--line, var(--color-line, var(--course-line)));
-  --site-nav-accent: var(--green, var(--color-managed-strong, var(--course-accent)));
-  --site-nav-accent-soft: var(--green-soft, var(--color-forest-soft, var(--course-accent-soft)));
-  --site-nav-focus: var(--blue, var(--color-focus, var(--course-blue)));
-  /* The height of the menu plus the route strip. The anchor offset is measured from it. */
-  --course-header-height: 104px;
-  /* One control contract for every presentation deck. Page-local palettes may
+  :root {
+    color-scheme: light; /* light theme only: see DESIGN.md */
+    --course-space-1: 4px;
+    --course-space-2: 8px;
+    --course-space-3: 12px;
+    --course-space-4: 16px;
+    --course-space-6: 24px;
+    --course-radius-xs: 4px;
+    --course-radius-sm: 8px;
+    --course-radius-md: 12px;
+    --course-surface: var(--course-paper-1);
+    --course-surface-subtle: var(--course-paper-2);
+    --course-ink: var(--course-ink-strong);
+    --course-muted: var(--course-ink-muted);
+    --course-accent: var(--course-green);
+    --course-accent-soft: var(--course-green-soft);
+    /* One font stack for body copy, headings and code on every site page. */
+    --course-font-body:
+      Inter, 'Liberation Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --course-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    /* One desktop contract for the catalog, maps and guides. */
+    --site-shell-max: 1376px;
+    --site-page-gutter: var(--course-page-gutter);
+    --site-nav-bg: var(--raised, var(--surface, var(--course-surface)));
+    --site-nav-ink: var(--ink, var(--color-ink, var(--course-ink)));
+    --site-nav-muted: var(--muted, var(--color-muted, var(--course-muted)));
+    --site-nav-line: var(--line, var(--color-line, var(--course-line)));
+    --site-nav-accent: var(--green, var(--color-managed-strong, var(--course-accent)));
+    --site-nav-accent-soft: var(--green-soft, var(--color-forest-soft, var(--course-accent-soft)));
+    --site-nav-focus: var(--blue, var(--color-focus, var(--course-blue)));
+    /* The height of the menu plus the route strip. The anchor offset is measured from it. */
+    --course-header-height: 104px;
+    /* One control contract for every presentation deck. Page-local palettes may
      change the colours, but geometry and typography must not jump between
      SDD, business-case, or future slide materials. */
-  --deck-control-height: 36px;
-  --deck-control-gap: 8px;
-  --deck-control-pad-y: 8px;
-  --deck-control-pad-x: 12px;
-  --deck-control-radius: 8px;
-  --deck-control-font: var(--course-font-body);
-  --deck-control-font-size: clamp(13px, .84vw, .9rem);
-  --deck-control-font-weight: 700;
-}
-
-@media (width >= 760px) {
-  :root { --course-header-height: 112px; }
-}
-
-html { scroll-padding-top: calc(var(--course-header-height) + var(--course-space-6)); }
-
-.skip-link {
-  position: fixed;
-  /* The skip target must sit above the menu when it receives focus. */
-  z-index: 1100;
-  inset-block-start: 12px;
-  inset-inline-start: 12px;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-  border-radius: var(--course-radius-sm);
-  background: var(--course-green);
-  color: var(--course-white);
-  box-shadow: var(--course-shadow-pop);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.skip-link:focus-visible {
-  width: auto;
-  height: auto;
-  padding: var(--course-space-2) var(--course-space-3);
-  margin: 0;
-  overflow: visible;
-  clip-path: none;
-  white-space: normal;
-  outline: 3px solid var(--course-blue);
-  outline-offset: 2px;
-}
-
-.site-topbar,
-.site-topbar * { box-sizing: border-box; }
-.site-home { min-width: 44px; }
-
-/* The menu is an ordinary block in the page flow. Its content gives it height,
-   so the page never needs a calculated reserve below it. */
-.site-topbar {
-  position: relative;
-  z-index: 20;
-  display: flex;
-  align-items: stretch;
-  justify-content: space-between;
-  gap: var(--course-space-6);
-  width: 100%;
-  min-height: calc(var(--course-space-16) - var(--course-space-2));
-  padding-inline: max(var(--course-page-gutter), calc((100% - var(--site-shell-max)) / 2));
-  border-block-end: 1px solid var(--course-line);
-  background: var(--course-paper-1);
-  color: var(--course-ink-strong);
-  font-family: var(--course-font-body);
-  line-height: 1.2;
-}
-
-@media (width >= 760px) {
-  .site-topbar {
-    min-height: var(--course-space-16);
-  }
-}
-
-@media (width >= 1024px) {
-  .site-topbar {
-    position: sticky;
-    inset-block-start: 0;
-  }
-}
-
-/* An enlarged text size may make the menu taller than the 112 px limit. Then
-   the menu scrolls with the page and only the 48 px route strip sticks. */
-html.is-header-tall .site-topbar:not(.deck-topbar) {
-  position: relative;
-}
-
-.site-topbar__identity {
-  display: flex;
-  flex: 1 1 auto;
-  align-items: stretch;
-  gap: var(--course-space-6);
-  min-width: 0;
-}
-
-.site-page-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--course-space-2);
-  min-width: 0;
-}
-
-.site-page-actions:empty { display: none; }
-
-.site-topbar a {
-  color: inherit;
-  text-decoration: none;
-  text-underline-offset: .18em;
-}
-
-.site-home,
-.site-global-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-inline: calc(-1 * var(--course-space-2));
-  padding-inline: var(--course-space-2);
-  color: var(--course-ink-muted);
-  font-size: var(--course-text-small);
-  font-weight: 600;
-  line-height: 1.4286;
-  white-space: nowrap;
-  transition: color 160ms ease-out;
-}
-
-.site-home:hover,
-.site-global-link:hover { color: var(--course-green-deep); }
-.site-home[aria-current],
-.site-global-link[aria-current] { color: var(--course-ink-strong); }
-.site-home[aria-current]::after,
-.site-global-link[aria-current]::after {
-  content: "";
-  position: absolute;
-  inset-inline: var(--course-space-2);
-  inset-block-end: 0;
-  height: 3px;
-  background: var(--course-green);
-}
-
-.site-nav-more {
-  display: none;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  margin-inline: calc(-1 * var(--course-space-2));
-  padding: 0 var(--course-space-2);
-  border: 0;
-  border-radius: var(--course-radius-sm);
-  background: none;
-  color: var(--course-ink-muted);
-  font-family: var(--course-font-body);
-  font-size: var(--course-text-small);
-  font-weight: 600;
-  line-height: 1.4286;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: color 160ms ease-out;
-}
-
-.site-nav-more::after {
-  content: "";
-  width: 0;
-  height: 0;
-  border-inline: 4px solid transparent;
-  border-block-start: 5px solid currentColor;
-  transition: transform 160ms ease-out;
-}
-
-.site-nav-more:hover { color: var(--course-green-deep); }
-.site-nav-more[aria-expanded="true"]::after { transform: rotate(180deg); }
-
-.site-topbar :is(a, button, summary):focus-visible {
-  outline: 3px solid var(--course-blue);
-  outline-offset: 2px;
-  border-radius: var(--course-radius-xs);
-}
-
-.site-topbar :is(.site-home, .site-global-link, .site-nav-more, .language-switch summary):focus-visible {
-  outline-offset: -3px;
-}
-
-@media (width < 760px) {
-  .site-topbar__identity {
-    flex-wrap: wrap;
-    gap: 0 var(--course-space-4);
+    --deck-control-height: 36px;
+    --deck-control-gap: 8px;
+    --deck-control-pad-y: 8px;
+    --deck-control-pad-x: 12px;
+    --deck-control-radius: 8px;
+    --deck-control-font: var(--course-font-body);
+    --deck-control-font-size: clamp(13px, 0.84vw, 0.9rem);
+    --deck-control-font-weight: 700;
   }
 
-  .site-global-link { display: none; }
-  .site-nav-more { display: inline-flex; }
-
-  .site-home { order: 1; }
-  .site-nav-more { order: 2; }
-  .site-search, .language-switch { order: 3; }
-  .site-global-link { order: 4; }
-
-  .site-topbar[data-expanded="true"] .site-global-link {
-    display: flex;
-    flex: 0 0 100%;
-    min-height: 48px;
-    margin-inline: 0;
-    padding-inline: 0;
-    border-block-start: 1px solid var(--course-line);
-    color: var(--course-ink-strong);
+  @media (width >= 760px) {
+    :root {
+      --course-header-height: 112px;
+    }
   }
 
-  .site-topbar[data-expanded="true"] .site-global-link:last-of-type {
-    border-block-end: 1px solid var(--course-line);
+  html {
+    scroll-padding-top: calc(var(--course-header-height) + var(--course-space-6));
   }
 
-  .site-topbar[data-expanded="true"] .site-global-link[aria-current]::after {
-    inset-inline: 0 auto;
-    inset-block: 0;
-    width: 3px;
+  .skip-link {
+    position: fixed;
+    /* The skip target must sit above the menu when it receives focus. */
+    z-index: 1100;
+    inset-block-start: 2px;
+    inset-inline-start: 2px;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+    border-radius: var(--course-radius-sm);
+    background: var(--course-green);
+    color: var(--course-white);
+    box-shadow: var(--course-shadow-pop);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .skip-link:focus-visible {
+    width: auto;
     height: auto;
+    padding: var(--course-space-2) var(--course-space-3);
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    outline: 3px solid var(--course-blue);
+    outline-offset: 2px;
   }
-}
 
-/* Without JavaScript the phone menu is a plain row of links under the header. */
-@media (width < 760px) and (scripting: none) {
-  .site-topbar__identity { flex-wrap: wrap; }
-  .site-nav-more { display: none; }
-  .site-global-link {
+  .site-topbar,
+  .site-topbar * {
+    box-sizing: border-box;
+  }
+  .site-home {
+    min-width: 44px;
+  }
+
+  /* The menu is an ordinary block in the page flow. Its content gives it height,
+   so the page never needs a calculated reserve below it. */
+  .site-topbar {
+    position: relative;
+    z-index: 20;
     display: flex;
-    flex: 0 0 100%;
-    min-height: 48px;
-    margin-inline: 0;
-    padding-inline: 0;
-    border-block-start: 1px solid var(--course-line);
+    align-items: stretch;
+    justify-content: space-between;
+    gap: var(--course-space-6);
+    width: 100%;
+    min-height: calc(var(--course-space-16) - var(--course-space-2));
+    padding-inline: max(var(--course-page-gutter), calc((100% - var(--site-shell-max)) / 2));
+    border-block-end: 1px solid var(--course-line);
+    background: var(--course-paper-1);
+    color: var(--course-ink-strong);
+    font-family: var(--course-font-body);
+    line-height: 1.2;
+  }
+
+  @media (width >= 760px) {
+    .site-topbar {
+      min-height: var(--course-space-16);
+    }
+  }
+
+  @media (width >= 1024px) {
+    .site-topbar {
+      position: sticky;
+      inset-block-start: 0;
+    }
+  }
+
+  /* An enlarged text size may make the menu taller than the 112 px limit. Then
+   the menu scrolls with the page and only the 48 px route strip sticks. */
+  html.is-header-tall .site-topbar:not(.deck-topbar) {
+    position: relative;
+  }
+
+  .site-topbar__identity {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: stretch;
+    gap: var(--course-space-6);
+    min-width: 0;
+  }
+
+  .site-page-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--course-space-2);
+    min-width: 0;
+  }
+
+  .site-page-actions:empty {
+    display: none;
+  }
+
+  .site-topbar a {
+    color: inherit;
+    text-decoration: none;
+    text-underline-offset: 0.18em;
+  }
+
+  .site-home,
+  .site-global-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-inline: calc(-1 * var(--course-space-2));
+    padding-inline: var(--course-space-2);
+    color: var(--course-ink-muted);
+    font-size: var(--course-text-small);
+    font-weight: 600;
+    line-height: 1.4286;
+    white-space: nowrap;
+    transition: color 160ms ease-out;
+  }
+
+  .site-home:hover,
+  .site-global-link:hover {
+    color: var(--course-green-deep);
+  }
+  .site-home[aria-current],
+  .site-global-link[aria-current] {
     color: var(--course-ink-strong);
   }
-}
+  .site-home[aria-current]::after,
+  .site-global-link[aria-current]::after {
+    content: '';
+    position: absolute;
+    inset-inline: var(--course-space-2);
+    inset-block-end: 0;
+    height: 3px;
+    background: var(--course-green);
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  html:has([data-global-nav]) { scroll-behavior: auto; }
-  .site-home,
-  .site-global-link,
-  .site-nav-more { transition: none; }
-}
+  .site-nav-more {
+    display: none;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    margin-inline: calc(-1 * var(--course-space-2));
+    padding: 0 var(--course-space-2);
+    border: 0;
+    border-radius: var(--course-radius-sm);
+    background: none;
+    color: var(--course-ink-muted);
+    font-family: var(--course-font-body);
+    font-size: var(--course-text-small);
+    font-weight: 600;
+    line-height: 1.4286;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 160ms ease-out;
+  }
+
+  .site-nav-more::after {
+    content: '';
+    width: 0;
+    height: 0;
+    border-inline: 4px solid transparent;
+    border-block-start: 5px solid currentColor;
+    transition: transform 160ms ease-out;
+  }
+
+  .site-nav-more:hover {
+    color: var(--course-green-deep);
+  }
+  .site-nav-more[aria-expanded='true']::after {
+    transform: rotate(180deg);
+  }
+
+  .site-topbar :is(a, button, summary):focus-visible {
+    outline: 3px solid var(--course-blue);
+    outline-offset: 2px;
+    border-radius: var(--course-radius-xs);
+  }
+
+  .site-topbar
+    :is(.site-home, .site-global-link, .site-nav-more, .language-switch summary):focus-visible {
+    outline-offset: -3px;
+  }
+
+  @media (width < 760px) {
+    .site-topbar__identity {
+      flex-wrap: wrap;
+      gap: var(--course-space-2) var(--course-space-2);
+    }
+
+    /* The phone bar keeps its 44 px targets, but their boxes no longer touch:
+     the negative margin that glued neighbours is off, and the column gap
+     of 8 px is the smallest distance the distance check asks for. */
+    .site-home,
+    .site-nav-more {
+      margin-inline: 0;
+    }
+
+    .site-global-link {
+      display: none;
+    }
+    .site-nav-more {
+      display: inline-flex;
+    }
+
+    .site-home {
+      order: 1;
+    }
+    .site-nav-more {
+      order: 2;
+    }
+    .site-search,
+    .language-switch {
+      order: 3;
+    }
+    .site-global-link {
+      order: 4;
+    }
+
+    .site-topbar[data-expanded='true'] .site-global-link {
+      display: flex;
+      flex: 0 0 100%;
+      min-height: 48px;
+      margin-inline: 0;
+      padding-inline: 0;
+      border-block-start: 1px solid var(--course-line);
+      color: var(--course-ink-strong);
+    }
+
+    .site-topbar[data-expanded='true'] .site-global-link:last-of-type {
+      border-block-end: 1px solid var(--course-line);
+    }
+
+    .site-topbar[data-expanded='true'] .site-global-link[aria-current]::after {
+      inset-inline: 0 auto;
+      inset-block: 0;
+      width: 3px;
+      height: auto;
+    }
+  }
+
+  /* Without JavaScript the phone menu is a plain row of links under the header. */
+  @media (width < 760px) and (scripting: none) {
+    .site-topbar__identity {
+      flex-wrap: wrap;
+    }
+    .site-nav-more {
+      display: none;
+    }
+    .site-global-link {
+      display: flex;
+      flex: 0 0 100%;
+      min-height: 48px;
+      margin-inline: 0;
+      padding-inline: 0;
+      border-block-start: 1px solid var(--course-line);
+      color: var(--course-ink-strong);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html:has([data-global-nav]) {
+      scroll-behavior: auto;
+    }
+    .site-home,
+    .site-global-link,
+    .site-nav-more {
+      transition: none;
+    }
+  }
+
+  /* The home page has no line of crumbs under the bar: main itself keeps
+   the full 16 px gap from the bar, as every other page's crumbs do. */
+  .site-topbar + .catalog-main {
+    margin-block-start: var(--course-space-4);
+  }
 }

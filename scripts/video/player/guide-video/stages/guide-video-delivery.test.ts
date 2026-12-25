@@ -11,11 +11,13 @@ import { importEnglishEdition } from '../../../../i18n/edition/english.ts';
 import {
   addGuideVideo,
   BLOCK_0,
+  BLOCK_0A,
   BLOCK_DELIVERY,
   BLOCK_R3,
   GUIDE_VIDEO_DIR,
   mediaUrl,
   sha256,
+  type VideoSpec,
 } from '../guide-video.ts';
 import {
   assertGuideVideoAssets,
@@ -89,12 +91,24 @@ await test('block-0 English pages receive translated captions and chapter titles
   const russianVtt = await readFile(resolve('video/block-0/block-0.vtt'), 'utf8');
   assert.ok(englishVtt.startsWith('WEBVTT\n'));
   assert.doesNotMatch(englishVtt, /[\u0400-\u04ff]/u);
-  const timestamps = (vtt: string) =>
-    [...vtt.matchAll(/^(\d{2}):(\d{2}):(\d{2}\.\d{3}) --> (\d{2}):(\d{2}):(\d{2}\.\d{3})$/gmu)].map(
-      (match): [number, number] => [
-        Number(match[1]!) * 3600 + Number(match[2]!) * 60 + Number(match[3]!),
-        Number(match[4]!) * 3600 + Number(match[5]!) * 60 + Number(match[6]!),
-      ],
+  const cueSeconds = (time: string): number => {
+    const [hours, minutes, seconds] = time.split(':');
+    assert.ok(
+      hours !== undefined && minutes !== undefined && seconds !== undefined,
+      `cue time "${time}" is hh:mm:ss.mmm`,
+    );
+    return Number(hours) * 3600 + Number(minutes) * 60 + Number(seconds);
+  };
+  const timestamps = (vtt: string): [number, number][] =>
+    [...vtt.matchAll(/^(\d{2}:\d{2}:\d{2}\.\d{3}) --> (\d{2}:\d{2}:\d{2}\.\d{3})$/gmu)].map(
+      (match) => {
+        const [, start, end] = match;
+        assert.ok(
+          start !== undefined && end !== undefined,
+          `the cue line "${match[0]}" captures both of its times`,
+        );
+        return [cueSeconds(start), cueSeconds(end)];
+      },
     );
   const englishTimes = timestamps(englishVtt);
   const russianTimes = timestamps(russianVtt);
@@ -301,67 +315,88 @@ await test('С3 film manifest matches its release assets, subtitles, chapters an
   );
 });
 
+/** The shape every chapter entry of a tracked film has: a number, a title and, for stepped films, a page step. */
+const shapeChapters = (
+  chapters: unknown,
+): { n: number; title: string; pageStep?: number | null }[] => {
+  assert.ok(Array.isArray(chapters));
+  assert.ok(
+    chapters.every(
+      (chapter: unknown): chapter is { n: number; title: string; pageStep?: number | null } =>
+        chapter !== null &&
+        typeof chapter === 'object' &&
+        'n' in chapter &&
+        typeof chapter.n === 'number' &&
+        'title' in chapter &&
+        typeof chapter.title === 'string' &&
+        (!('pageStep' in chapter) ||
+          typeof chapter.pageStep === 'number' ||
+          chapter.pageStep === null),
+    ),
+  );
+  return chapters;
+};
+
+/** The page-step title a named chapter points at in the stage 0a step list. */
+const stepTitleOf = (
+  chapters: { title: string; pageStep?: number | null }[],
+  title: string,
+  steps: readonly { title: string }[],
+): string => {
+  const chapter = chapters.find((entry) => entry.title === title);
+  assert.ok(chapter, `the chapter «${title}» is present`);
+  const pageStep = chapter.pageStep ?? assert.fail(`the chapter «${title}» names no page step`);
+  const step = steps[pageStep - 1];
+  assert.ok(step, `the chapter «${title}» points to an existing step`);
+  return step.title;
+};
+
+/** Chapters of one film: valid shape, page steps only for a stepped film, and the MR chapters point at real steps. */
+const assertChaptersOf = async (spec: VideoSpec): Promise<void> => {
+  if (
+    spec.extra &&
+    !(await stat(resolve(spec.chapters)).then(
+      () => true,
+      () => false,
+    ))
+  )
+    return; // the extra film's files arrive with the film
+  const chapters: unknown = JSON.parse(await readFile(resolve(spec.chapters), 'utf8'));
+  const stepped = shapeChapters(chapters);
+  const pageSteps = stepped
+    .map((chapter) => chapter.pageStep)
+    .filter((step): step is number => Boolean(step));
+  if (!spec.steps) {
+    assert.deepEqual(
+      pageSteps,
+      [],
+      `${spec.page}: a film of free-standing parts has no step buttons`,
+    );
+    return;
+  }
+  const steps = guideContent.stages['0a'].steps;
+  assert.equal(new Set(pageSteps).size, pageSteps.length, 'one page step per chapter');
+  for (const step of pageSteps)
+    assert.ok(step >= 1 && step <= steps.length, `page step ${step} exists`);
+  assert.match(
+    stepTitleOf(stepped, 'Просим проверить: запрос на слияние (MR)', steps),
+    /Откройте Merge Request/u,
+  );
+  assert.match(
+    stepTitleOf(stepped, 'Получаем принятую версию', steps),
+    /Получите принятую версию/u,
+  );
+  assert.equal(
+    stepped
+      .filter((chapter) => chapter.pageStep == null)
+      .map((chapter) => chapter.title)
+      .join('|'),
+    'Вступление|Итог',
+  );
+  assert.equal(spec, BLOCK_0A);
+};
+
 await test('chapters point to page steps explicitly: only a stepped film carries pageStep, and "Просим проверить: запрос на слияние (MR)" opens "Откройте запрос на слияние"', async () => {
   const { ALL_GUIDE_VIDEOS, BLOCK_0A } = await import('../guide-video.ts');
-  for (const spec of [BLOCK_0A, ...ALL_GUIDE_VIDEOS]) {
-    if (
-      spec.extra &&
-      !(await stat(resolve(spec.chapters)).then(
-        () => true,
-        () => false,
-      ))
-    )
-      continue; // the extra film's files arrive with the film
-    const chapters: unknown = JSON.parse(await readFile(resolve(spec.chapters), 'utf8'));
-    assert.ok(Array.isArray(chapters));
-    assert.ok(
-      chapters.every(
-        (
-          chapter: unknown,
-        ): chapter is {
-          n: number;
-          title: string;
-          pageStep?: number | null;
-        } =>
-          chapter !== null &&
-          typeof chapter === 'object' &&
-          'n' in chapter &&
-          typeof chapter.n === 'number' &&
-          'title' in chapter &&
-          typeof chapter.title === 'string' &&
-          (!('pageStep' in chapter) ||
-            typeof chapter.pageStep === 'number' ||
-            chapter.pageStep === null),
-      ),
-    );
-    const pageSteps = chapters
-      .map((chapter) => chapter.pageStep)
-      .filter((step): step is number => Boolean(step));
-    if (!spec.steps) {
-      assert.deepEqual(
-        pageSteps,
-        [],
-        `${spec.page}: a film of free-standing parts has no step buttons`,
-      );
-      continue;
-    }
-    const steps = guideContent.stages['0a'].steps;
-    assert.equal(new Set(pageSteps).size, pageSteps.length, 'one page step per chapter');
-    for (const step of pageSteps)
-      assert.ok(step >= 1 && step <= steps.length, `page step ${step} exists`);
-    const review = chapters.find(
-      (chapter) => chapter.title === 'Просим проверить: запрос на слияние (MR)',
-    )!;
-    assert.match(steps[review.pageStep! - 1]!.title, /Откройте Merge Request/u);
-    const pull = chapters.find((chapter) => chapter.title === 'Получаем принятую версию')!;
-    assert.match(steps[pull.pageStep! - 1]!.title, /Получите принятую версию/u);
-    assert.equal(
-      chapters
-        .filter((chapter) => chapter.pageStep == null)
-        .map((chapter) => chapter.title)
-        .join('|'),
-      'Вступление|Итог',
-    );
-    assert.equal(spec, BLOCK_0A);
-  }
+  for (const spec of [BLOCK_0A, ...ALL_GUIDE_VIDEOS]) await assertChaptersOf(spec);
 });

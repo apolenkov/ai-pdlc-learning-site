@@ -107,46 +107,49 @@ function track(value: unknown, expectedKind: TrackKind): Track {
   return { ...asset(value, /^[^/\\]+\.vtt$/iu), kind, srclang };
 }
 
+const landingBaseManifest = (manifest: VideoManifest) => ({
+  file: manifest.file,
+  sha256: manifest.sha256,
+  size: manifest.size,
+  url: manifest.url,
+  ...(manifest.audio === undefined ? {} : { audio: manifest.audio }),
+});
+
+/** The English edition pinned in the landing manifest; absent when the manifest has none. */
+const localizedLanding = (source: unknown): LandingManifest['localized'] => {
+  if (source === undefined) return undefined;
+  assertRecord(source);
+  assertRecord(source.en);
+  const english = source.en;
+  const localizedVideo = english.video;
+  let video: LocalizedLandingVideo['video'];
+  if (localizedVideo !== undefined) {
+    assertRecord(localizedVideo);
+    const videoAsset = asset(localizedVideo, /^[^/\\]+\.mp4$/iu);
+    assert.ok(typeof localizedVideo.url === 'string', 'Invalid localized video URL');
+    video = { ...videoAsset, url: localizedVideo.url };
+  }
+  return {
+    en: {
+      ...(video ? { video } : {}),
+      captions: track(english.captions, 'captions'),
+      chapters: track(english.chapters, 'chapters'),
+    },
+  };
+};
+
 export async function readLandingVideoManifest(root = REPOSITORY): Promise<LandingManifest> {
   const manifest = await readVideoManifest(root, LANDING_VIDEO);
-  const baseManifest = {
-    file: manifest.file,
-    sha256: manifest.sha256,
-    size: manifest.size,
-    url: manifest.url,
-    ...(manifest.audio === undefined ? {} : { audio: manifest.audio }),
-  };
+  const baseManifest = landingBaseManifest(manifest);
   const raw: unknown = JSON.parse(await readFile(resolve(root, LANDING_VIDEO.manifest), 'utf8'));
   assertRecord(raw);
-  const fields = raw;
-  const { duration, poster, tracks } = fields;
+  const { duration, poster, tracks } = raw;
   assert.ok(
     typeof duration === 'number' && Number.isFinite(duration) && duration > 0,
     'Invalid landing video duration',
   );
   assertRecord(tracks);
-  const localizedSource = fields.localized;
-  let localized: LandingManifest['localized'];
-  if (localizedSource !== undefined) {
-    assertRecord(localizedSource);
-    assertRecord(localizedSource.en);
-    const english = localizedSource.en;
-    const localizedVideo = english.video;
-    let video: LocalizedLandingVideo['video'];
-    if (localizedVideo !== undefined) {
-      assertRecord(localizedVideo);
-      const videoAsset = asset(localizedVideo, /^[^/\\]+\.mp4$/iu);
-      assert.ok(typeof localizedVideo.url === 'string', 'Invalid localized video URL');
-      video = { ...videoAsset, url: localizedVideo.url };
-    }
-    localized = {
-      en: {
-        ...(video ? { video } : {}),
-        captions: track(english.captions, 'captions'),
-        chapters: track(english.chapters, 'chapters'),
-      },
-    };
-  }
+  const localized = localizedLanding(raw.localized);
   return {
     ...baseManifest,
     duration,
@@ -178,44 +181,239 @@ const landingTracks = (manifest: LandingManifest, locale: CaptionLanguage) => {
   return { video: english.video, captions: english.captions, chapters: english.chapters };
 };
 
-const landingFigure = (
+const hebrewAria = (minutes: number, seconds: number): string => {
+  const minutesText = minutes === 1 ? 'דקה' : `${minutes} דקות`;
+  const secondsText = seconds === 1 ? 'שנייה' : `${seconds} שניות`;
+  return `סיור בדף הבית של הקורס, ${minutesText} ו־${secondsText}`;
+};
+
+const landingCopy = (
   locale: CaptionLanguage,
-  video: Asset,
-  poster: Asset,
-  captions: Track,
-  chapters: Track,
-  duration: string,
   minutes: number,
   seconds: number,
-  mediaBase: string,
-  edition?: CaptionFiles,
-): string => {
-  const copy =
-    locale === 'he'
-      ? {
-          aria: `סיור בדף הבית של הקורס, ${minutes === 1 ? 'דקה' : `${minutes} דקות`} ו־${seconds === 1 ? 'שנייה' : `${seconds} שניות`}`,
-          captions: 'כתוביות בעברית',
-          chapters: 'פרקים',
-          description: 'סיור בדף הבית: מפת PDLC, הקורסים וחומרי העזר',
-        }
-      : {
-          aria: `Video: one route through the course home page, ${minutes} min ${seconds} sec`,
-          captions: 'English captions',
-          chapters: 'Chapters',
-          description: 'Course home overview: PDLC map, courses, and reference guides',
-        };
+): { aria: string; captions: string; chapters: string; description: string } =>
+  locale === 'he'
+    ? {
+        aria: hebrewAria(minutes, seconds),
+        captions: 'כתוביות בעברית',
+        chapters: 'פרקים',
+        description: 'סיור בדף הבית: מפת PDLC, הקורסים וחומרי העזר',
+      }
+    : {
+        aria: `Video: one route through the course home page, ${minutes} min ${seconds} sec`,
+        captions: 'English captions',
+        chapters: 'Chapters',
+        description: 'Course home overview: PDLC map, courses, and reference guides',
+      };
+
+const editionTracks = (
+  mediaUrl: (file: string) => string,
+  edition: CaptionFiles,
+  locale: CaptionLanguage,
+): string =>
+  CAPTION_LANGUAGES.map(
+    (language) =>
+      `<track kind="subtitles" srclang="${language}" label="${LANGUAGE_NAMES[language]}" src="${mediaUrl(edition[language])}"${language === locale ? ' default' : ''}>`,
+  ).join('\n        ');
+
+const singleCaptionTrack = (mediaUrl: (file: string) => string, captions: Track, label: string) =>
+  `<track kind="${captions.kind}" srclang="${captions.srclang}" label="${label}" src="${mediaUrl(captions.file)}" default>`;
+
+interface LandingFigureInput {
+  locale: CaptionLanguage;
+  video: Asset;
+  poster: Asset;
+  captions: Track;
+  chapters: Track;
+  duration: string;
+  minutes: number;
+  seconds: number;
+  mediaBase: string;
+  edition?: CaptionFiles | undefined;
+}
+
+const landingFigure = ({
+  locale,
+  video,
+  poster,
+  captions,
+  chapters,
+  duration,
+  minutes,
+  seconds,
+  mediaBase,
+  edition,
+}: LandingFigureInput): string => {
+  const copy = landingCopy(locale, minutes, seconds);
   const url = (file: string): string => `${mediaBase}${encodeURIComponent(file)}`;
-  const trackMarkup = edition
-    ? CAPTION_LANGUAGES.map(
-        (language) =>
-          `<track kind="subtitles" srclang="${language}" label="${LANGUAGE_NAMES[language]}" src="${url(edition[language])}"${language === locale ? ' default' : ''}>`,
-      ).join('\n        ')
-    : `<track kind="${captions.kind}" srclang="${captions.srclang}" label="${copy.captions}" src="${url(captions.file)}" default>`;
-  return `<figure class="hero-media"><video controls preload="metadata" playsinline width="640" height="360" poster="${url(poster.file)}" ${edition ? `dir="${locale === 'he' ? 'rtl' : 'ltr'}" ` : ''}aria-label="${copy.aria}">
+  const trackMarkup =
+    edition === undefined
+      ? singleCaptionTrack(url, captions, copy.captions)
+      : editionTracks(url, edition, locale);
+  const direction = edition === undefined ? '' : `dir="${locale === 'he' ? 'rtl' : 'ltr'}" `;
+  const captionsScript =
+    edition === undefined ? '' : `<script src="${url('landing-captions.js')}" defer></script>`;
+  return `<figure class="hero-media"><video controls preload="metadata" playsinline width="640" height="360" poster="${url(poster.file)}" ${direction}aria-label="${copy.aria}">
         <source src="${url(video.file)}" type="video/mp4">
         ${trackMarkup}
         <track kind="${chapters.kind}" srclang="${chapters.srclang}" label="${copy.chapters}" src="${url(chapters.file)}">
-      </video><figcaption>${copy.description} · ${duration}</figcaption></figure>${edition ? `<script src="${url('landing-captions.js')}" defer></script>` : ''}`;
+      </video><figcaption>${copy.description} · ${duration}</figcaption></figure>${captionsScript}`;
+};
+
+const SECONDS_IN_MINUTE = 60;
+
+/** Whole seconds and the `m:ss` text, as the browser shows the length in the player controls (70.6 s → 1:10). */
+const landingDuration = (total: number): { duration: string; minutes: number; seconds: number } => {
+  const whole = Math.floor(total);
+  const minutes = Math.floor(whole / SECONDS_IN_MINUTE);
+  const seconds = whole % SECONDS_IN_MINUTE;
+  return { duration: `${minutes}:${String(seconds).padStart(2, '0')}`, minutes, seconds };
+};
+
+/** The landing film's mp4 from the verified download; only an English build insists on its presence. */
+const verifiedLandingVideo = async (
+  root: string,
+  locale: CaptionLanguage,
+  videoAsset: Asset,
+): Promise<Buffer | undefined> => {
+  const mp4 = await readFile(resolve(root, GUIDE_VIDEO_DIR, videoAsset.file)).catch(absent);
+  if (!mp4) {
+    if (locale === 'en') throw new Error(`${videoAsset.file} is missing from the video cache`);
+    return undefined;
+  }
+  verifyVideoAsset(mp4, videoAsset);
+  return mp4;
+};
+
+/** The bytes of every tracked landing asset, each verified against its pin before it is kept. */
+const verifiedAssetBytes = async (
+  source: string,
+  items: readonly Asset[],
+): Promise<[string, Buffer][]> => {
+  const assets: [string, Buffer][] = [];
+  for (const item of items) {
+    const bytes = await readFile(resolve(source, item.file));
+    verifyVideoAsset(bytes, item);
+    assets.push([item.file, bytes]);
+  }
+  return assets;
+};
+
+const landingMediaPaths = (
+  outputDir: string,
+  siteRoot?: string,
+): { target: string; page: string; mediaBase: string } => {
+  const target = resolve(siteRoot ?? outputDir, LANDING_VIDEO.outputDir);
+  const page = resolve(outputDir, LANDING_VIDEO.page);
+  const relativeMedia = relative(dirname(page), target).replaceAll('\\', '/');
+  const mediaBase = `${relativeMedia.startsWith('.') ? relativeMedia : `./${relativeMedia}`}/`;
+  return { target, page, mediaBase };
+};
+
+/** The Hebrew captions of a track: a `.he.vtt` copy beside the player, named with the `he` language. */
+const hebrewTrack = async (source: string, target: string, track: Track): Promise<Track> => {
+  const file = track.file.replace(/\.vtt$/u, '.he.vtt');
+  const bytes = await readFile(resolve(source, file));
+  await writeFile(resolve(target, file), bytes);
+  return { ...track, file, srclang: 'he' };
+};
+
+/** The tracks the figure names: a Hebrew page names its own captions, unless the edition already has them. */
+const figureTracks = async (
+  locale: CaptionLanguage,
+  edition: CaptionFiles | undefined,
+  ctx: { source: string; target: string; captions: Track; chapters: Track },
+): Promise<{ captions: Track; chapters: Track }> => {
+  if (locale !== 'he') return { captions: ctx.captions, chapters: ctx.chapters };
+  return {
+    captions:
+      edition === undefined
+        ? await hebrewTrack(ctx.source, ctx.target, ctx.captions)
+        : ctx.captions,
+    chapters: await hebrewTrack(ctx.source, ctx.target, ctx.chapters),
+  };
+};
+
+/** Bundle the caption switcher and write it next to the player. */
+const addCaptionsRuntime = async (target: string): Promise<void> => {
+  const runtime = resolve(REPOSITORY, GUIDE_VIDEO_DIR, 'landing-captions.ts');
+  const bundle = await build({
+    entryPoints: [runtime],
+    bundle: true,
+    target: 'es2022',
+    write: false,
+  });
+  const [output] = bundle.outputFiles;
+  assert.ok(output, 'esbuild returned no output file for the caption switcher');
+  await writeFile(resolve(target, 'landing-captions.js'), output.text);
+};
+
+/** Swap the landing-film marker of the home page for the built figure. */
+const replaceLandingMarker = async (page: string, figure: string): Promise<void> => {
+  const html = await readFile(page, 'utf8');
+  const marker = /<!-- landing-film:[\s\S]*?-->/u;
+  assert.match(html, marker, 'Missing landing-film marker');
+  await writeFile(
+    page,
+    html.replace(marker, () => figure),
+  );
+};
+
+interface LandingContext {
+  manifest: LandingManifest;
+  selected: ReturnType<typeof landingTracks>;
+  mp4: Buffer;
+  source: string;
+  target: string;
+  page: string;
+  mediaBase: string;
+}
+
+/** Everything the landing figure needs, or nothing when the switches are off or the files are absent. */
+const landingContext = async (input: {
+  outputDir: string;
+  root: string;
+  locale: CaptionLanguage;
+  siteRoot?: string | undefined;
+}): Promise<LandingContext | undefined> => {
+  const { outputDir, root, locale, siteRoot } = input;
+  if (!pagesWithVideo() || !landingVideoOnPage()) return undefined;
+  const manifest = await readLandingVideoManifest(root).catch(absent);
+  if (!manifest) return undefined;
+  const selected = landingTracks(manifest, locale);
+  const mp4 = await verifiedLandingVideo(root, locale, selected.video);
+  if (!mp4) return undefined;
+  return {
+    manifest,
+    selected,
+    mp4,
+    source: dirname(resolve(root, LANDING_VIDEO.manifest)),
+    ...landingMediaPaths(outputDir, siteRoot),
+  };
+};
+
+/** The figure markup for the home page; its extra tracks first reach the player directory. */
+const renderLandingFigure = async (
+  locale: CaptionLanguage,
+  edition: CaptionFiles | undefined,
+  ctx: LandingContext,
+): Promise<string> => {
+  const { manifest, selected, source, target, mediaBase } = ctx;
+  const tracks = await figureTracks(locale, edition, {
+    source,
+    target,
+    captions: selected.captions,
+    chapters: selected.chapters,
+  });
+  return landingFigure({
+    locale,
+    video: selected.video,
+    poster: manifest.poster,
+    ...tracks,
+    ...landingDuration(manifest.duration),
+    mediaBase,
+    edition,
+  });
 };
 
 /** Build from the verified local download. The release URL belongs only to video:fetch. */
@@ -225,73 +423,19 @@ export const addLandingVideo = async (
   locale: CaptionLanguage = 'ru',
   siteRoot?: string,
 ): Promise<boolean> => {
-  if (!pagesWithVideo() || !landingVideoOnPage()) return false;
-  const manifest = await readLandingVideoManifest(root).catch(absent);
-  if (!manifest) return false;
-  const selected = landingTracks(manifest, locale);
+  const ctx = await landingContext({ outputDir, root, locale, siteRoot });
+  if (!ctx) return false;
+  const { manifest, selected, mp4, source, target, page } = ctx;
   const videoAsset = selected.video;
-  const mp4 = await readFile(resolve(root, GUIDE_VIDEO_DIR, videoAsset.file)).catch(absent);
-  if (!mp4) {
-    if (locale === 'en') throw new Error(`${videoAsset.file} is missing from the video cache`);
-    return false;
-  }
-  verifyVideoAsset(mp4, videoAsset);
-
-  const source = dirname(resolve(root, LANDING_VIDEO.manifest));
-  const { poster } = manifest;
-  const { captions, chapters } = selected;
-  const assets: [string, Buffer][] = [[videoAsset.file, mp4]];
-  for (const asset of [poster, captions, chapters]) {
-    const bytes = await readFile(resolve(source, asset.file));
-    verifyVideoAsset(bytes, asset);
-    assets.push([asset.file, bytes]);
-  }
-  // Whole seconds, as the browser shows the length in the player controls (70.6 s → 1:10).
-  const seconds = Math.floor(manifest.duration);
-  const minutes = Math.floor(seconds / 60);
-  const remainder = seconds % 60;
-  const duration = `${minutes}:${String(remainder).padStart(2, '0')}`;
-  const target = resolve(siteRoot ?? outputDir, LANDING_VIDEO.outputDir);
-  const page = resolve(outputDir, LANDING_VIDEO.page);
-  const relativeMedia = relative(dirname(page), target).replaceAll('\\', '/');
-  const mediaBase = `${relativeMedia.startsWith('.') ? relativeMedia : `./${relativeMedia}`}/`;
+  const assets: [string, Buffer][] = [
+    [videoAsset.file, mp4],
+    ...(await verifiedAssetBytes(source, [manifest.poster, selected.captions, selected.chapters])),
+  ];
   await mkdir(target, { recursive: true });
   for (const [file, bytes] of assets) await writeFile(resolve(target, file), bytes);
-  const hebrewTrack = async (track: Track): Promise<Track> => {
-    const file = track.file.replace(/\.vtt$/u, '.he.vtt');
-    const bytes = await readFile(resolve(source, file));
-    await writeFile(resolve(target, file), bytes);
-    return { ...track, file, srclang: 'he' };
-  };
   const edition = await publishCaptionEdition(root, LANDING_VIDEO.manifest, videoAsset, target);
-  if (edition) {
-    const runtime = resolve(REPOSITORY, GUIDE_VIDEO_DIR, 'landing-captions.ts');
-    const bundle = await build({
-      entryPoints: [runtime],
-      bundle: true,
-      target: 'es2022',
-      write: false,
-    });
-    await writeFile(resolve(target, 'landing-captions.js'), bundle.outputFiles[0]!.text);
-  }
-  const figure = landingFigure(
-    locale,
-    videoAsset,
-    poster,
-    locale === 'he' && !edition ? await hebrewTrack(captions) : captions,
-    locale === 'he' ? await hebrewTrack(chapters) : chapters,
-    duration,
-    minutes,
-    remainder,
-    mediaBase,
-    edition,
-  );
-  const html = await readFile(page, 'utf8');
-  const marker = /<!-- landing-film:[\s\S]*?-->/u;
-  assert.match(html, marker, 'Missing landing-film marker');
-  await writeFile(
-    page,
-    html.replace(marker, () => figure),
-  );
+  if (edition) await addCaptionsRuntime(target);
+  const figure = await renderLandingFigure(locale, edition, ctx);
+  await replaceLandingMarker(page, figure);
   return true;
 };

@@ -15,12 +15,12 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const cli = join(root, 'scripts/video/course-film/render-course-film.ts');
-type MapData = {
+interface MapData {
   here: string;
   total: number;
   steps: { num: string; title: string; code: string }[];
   branches: { num: string; parent: string }[];
-};
+}
 const mapShape = (value: unknown): value is MapData =>
   !!value &&
   typeof value === 'object' &&
@@ -29,10 +29,22 @@ const mapShape = (value: unknown): value is MapData =>
   'branches' in value &&
   Array.isArray(value.branches);
 
-function fixture(t: test.TestContext, block = 'block-sdd') {
+/** One row of the route-steps fixture: the fields the film builder rewrites. */
+interface RouteRow {
+  course?: string;
+  number?: string;
+  branchOf?: string | null;
+}
+
+/** The fixture rewrites only menu rows; every JSON object in the route file is one. */
+const isRouteRow = (value: unknown): value is RouteRow => !!value && typeof value === 'object';
+
+const fixture = (t: test.TestContext, block = 'block-sdd') => {
   mkdirSync(join(root, '.cache'), { recursive: true });
   const dir = mkdtempSync(join(root, '.cache/render-film-'));
-  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  t.after(() => {
+    rmSync(dir, { recursive: true, force: true });
+  });
   const docs = join(dir, 'docs/pages/sdlc-development');
   mkdirSync(join(docs, 'guides'), { recursive: true });
   for (const file of ['course-names.json', 'guides/route-steps.json'])
@@ -41,13 +53,16 @@ function fixture(t: test.TestContext, block = 'block-sdd') {
   const route: unknown = JSON.parse(readFileSync(routePath, 'utf8'));
   assert.ok(Array.isArray(route));
   // Analysis films ignore the intent course (its films land later with their own map).
-  const analysisRoute = route.filter((entry: { course?: unknown }) => entry.course !== 'intent');
+  const analysis = route.filter(
+    (entry: unknown): entry is RouteRow => isRouteRow(entry) && entry.course !== 'intent',
+  );
   const numbers = ['', '', '', '', '1', '2', '3', '4', '5', '6а', '6б', '', '7', '', '', ''];
-  assert.equal(analysisRoute.length, numbers.length);
-  analysisRoute.forEach((entry: unknown, i) => {
-    assert.ok(entry && typeof entry === 'object' && 'number' in entry && 'branchOf' in entry);
-    entry.number = numbers[i]!;
-    if (entry.branchOf) entry.branchOf = '6';
+  assert.equal(analysis.length, numbers.length);
+  const analysisRoute: RouteRow[] = analysis.map((entry, i) => {
+    const number = numbers[i];
+    assert.ok(number !== undefined, `fixture number ${i} is missing`);
+    assert.ok('number' in entry && 'branchOf' in entry, 'fixture rows carry number and branchOf');
+    return { ...entry, number, branchOf: entry.branchOf ? '6' : entry.branchOf };
   });
   writeFileSync(routePath, JSON.stringify(analysisRoute));
   const film = join(dir, 'video', block, 'film');
@@ -71,7 +86,7 @@ function fixture(t: test.TestContext, block = 'block-sdd') {
   mkdirSync(join(film, 'renders'));
   writeFileSync(join(film, 'renders/unrelated.mp4'), 'do not copy');
   return { dir, film, project: join(dir, 'renders', `${block}-project`), block };
-}
+};
 function run(dir: string, ...args: string[]) {
   return spawnSync(process.execPath, [cli, ...args], {
     cwd: dir,
@@ -101,7 +116,9 @@ else process.exit(3);
 }
 function map(project: string) {
   const html = readFileSync(join(project, 'compositions/scene-0m.html'), 'utf8');
-  const value: unknown = JSON.parse(/const D = (.*);/u.exec(html)![1]!);
+  const json = /const D = (.*);/u.exec(html)?.[1];
+  assert.ok(json, 'the prepared scene carries a data object');
+  const value: unknown = JSON.parse(json);
   assert.ok(mapShape(value));
   return value;
 }
@@ -127,8 +144,10 @@ await test('prepare maps menu numbers including delivery and branches while pres
     ['6а', '6б'],
   );
   assert.equal(data.total, 7);
-  assert.equal(data.steps[2]!.title, 'SDD и OpenSpec');
-  assert.equal(data.steps[2]!.code, 'Подготовка');
+  const thirdStep = data.steps[2];
+  assert.ok(thirdStep, 'the fixture map has a third step');
+  assert.equal(thirdStep.title, 'SDD и OpenSpec');
+  assert.equal(thirdStep.code, 'Подготовка');
   for (const [path, bytes] of before)
     assert.deepEqual(readFileSync(join(f.film, path)), bytes, path);
   for (const path of ['assets/vo/scene-0m.mp3', 'assets/vo/scene-0m.alignment.js'])
@@ -153,8 +172,10 @@ await test('extra derives its parent number and plus from the menu rather than a
   assert.equal(result.status, 0, result.stderr);
   const data = map(f.project);
   assert.equal(data.here, 'dark');
-  assert.equal(data.branches[0]!.num, '7+');
-  assert.equal(data.branches[0]!.parent, 'delivery');
+  const firstBranch = data.branches[0];
+  assert.ok(firstBranch, 'the extra film is the first branch');
+  assert.equal(firstBranch.num, '7+');
+  assert.equal(firstBranch.parent, 'delivery');
 });
 
 await test('prepare refuses existing outputs and invalid blocks without overwriting evidence', (t) => {

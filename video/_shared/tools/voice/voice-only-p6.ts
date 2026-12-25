@@ -23,8 +23,8 @@ export function p6(
     reasons.push(`true peak готового файла ${encodedTruePeakDb} > ${tpMax}`);
   if (outside(encodedIntegratedLufs))
     reasons.push(`громкость I готового файла ${encodedIntegratedLufs} вне [${lo}, ${hi}]`);
-  const i = Number(o['output_i']);
-  const tp = Number(o['output_tp']);
+  const i = Number(o.output_i);
+  const tp = Number(o.output_tp);
   if (outside(i)) reasons.push(`output_i ${i} вне [${lo}, ${hi}]`);
   if (!Number.isFinite(tp) || tp > tpMax) reasons.push(`output_tp ${tp} > ${tpMax}`);
   return { pass: reasons.length === 0, reasons };

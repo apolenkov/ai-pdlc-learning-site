@@ -58,30 +58,32 @@ const readPageTop = (page: Page): Promise<PageTop> =>
 const readCrumbs = async (page: Page): Promise<string[]> => {
   await page.waitForSelector('.site-crumbs li');
   return page.$$eval('.site-crumbs li', (items) =>
-    items.map((item) => (item.textContent ?? '').replace(/\s+/gu, ' ').trim()),
+    items.map((item) => item.textContent.replace(/\s+/gu, ' ').trim()),
   );
 };
 
 const readMarkedItems = (page: Page): Promise<string[]> =>
   page.$$eval('[data-nav-item][aria-current]', (items) =>
-    items.map((item) => `${item.textContent?.trim()}: ${item.getAttribute('aria-current')}`),
+    // The selector itself guarantees the attribute, so the fallback stays out of reach.
+    items.map((item) => `${item.textContent.trim()}: ${item.getAttribute('aria-current') ?? ''}`),
   );
 
 await test('the top of a page', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'page-top-');
 
   await t.test('the heading starts below the menu, and nothing wraps the menu', async () => {
-    for (const locale of ['en', 'he'])
-      for (const path of PAGES)
-        for (const width of WIDTHS) {
-          await page.setViewport({ width, height: 900 });
-          await page.goto(`${origin}/${locale}/${path}`, { waitUntil: 'load' });
-          const { menuUnderBody, menuBottom, headingTop } = await readPageTop(page);
-          const label = `${locale}/${path} at ${width}px: menu ${menuBottom}, heading ${headingTop}`;
-          assert.ok(menuUnderBody, label);
-          assert.ok(headingTop > menuBottom, label);
-          assert.ok(headingTop < menuBottom + 200, label);
-        }
+    const views = ['en', 'he'].flatMap((locale) =>
+      PAGES.flatMap((path) => WIDTHS.map((width) => ({ locale, path, width }))),
+    );
+    for (const { locale, path, width } of views) {
+      await page.setViewport({ width, height: 900 });
+      await page.goto(`${origin}/${locale}/${path}`, { waitUntil: 'load' });
+      const { menuUnderBody, menuBottom, headingTop } = await readPageTop(page);
+      const label = `${locale}/${path} at ${width}px: menu ${menuBottom}, heading ${headingTop}`;
+      assert.ok(menuUnderBody, label);
+      assert.ok(headingTop > menuBottom, label);
+      assert.ok(headingTop < menuBottom + 200, label);
+    }
   });
 
   await t.test('the landing marks the map as the current page', async () => {

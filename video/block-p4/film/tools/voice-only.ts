@@ -11,7 +11,7 @@
 // node tools/voice-only.ts renders/block-p4.raw.mp4 renders/block-p4.mp4 # two ffmpeg passes, writes tools/voice-only.json
 // node tools/voice-only.ts --selftest # plan only: delays, length, fades, no ffmpeg
 declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
-  parse<T = unknown>(text: string): T;
+  parse<T = unknown>(text: string, reviver?: (key: string, value: T) => T): T;
 };
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -26,8 +26,23 @@ const HEAD =
   JSON.parse<{ headSeconds?: number }>(readFileSync(`${root}/tools/vo-tail-plan.json`, 'utf8'))
     .headSeconds ?? 0; // authored film head 0.1 s
 
-type Scene = { n: number | string; overlay?: boolean; duration: number; audioDuration?: number };
-export function plan(scenes: Scene[]) {
+interface Scene {
+  n: number | string;
+  overlay?: boolean;
+  duration: number;
+  audioDuration?: number;
+}
+interface Voice {
+  scene: string;
+  file: string;
+  delaySamples: number;
+  fadeIn: number;
+}
+interface Plan {
+  totalSamples: number;
+  voices: Voice[];
+}
+export function plan(scenes: Scene[]): Plan {
   const list = scenes.filter((s) => !s.overlay);
   let start = HEAD;
   const voices = list.map((s) => {
@@ -43,7 +58,7 @@ export function plan(scenes: Scene[]) {
   return { totalSamples: Math.round(start * SR), voices };
 }
 
-export function filtergraph(p: ReturnType<typeof plan>) {
+export function filtergraph(p: Plan): string {
   const branches = p.voices.map(
     (v, i) =>
       `[${i + 1}:a:0]asetpts=PTS-STARTPTS,aresample=${SR},aformat=sample_fmts=fltp:sample_rates=${SR}:channel_layouts=mono${v.fadeIn ? `,afade=t=in:st=0:d=${v.fadeIn}` : ''},adelay=delays=${v.delaySamples}S:all=1[vo${i + 1}]`,
@@ -59,10 +74,13 @@ const fail: (m: string) => never = (m: string) => {
 // Plan self-check: scenes do not overlap, delays grow, a scene's voice ends before the next scene starts, fades only on 3 and 4.
 const film = scenes.filter((s) => !s.overlay);
 p.voices.forEach((v, i) => {
-  if (i && v.delaySamples <= p.voices[i - 1]!.delaySamples)
+  const prev = p.voices[i - 1];
+  if (i && prev !== undefined && v.delaySamples <= prev.delaySamples)
     fail(`задержка сцены ${v.scene} не растёт`);
-  const audio = film[i]!.audioDuration ?? 0;
-  const next = i + 1 < p.voices.length ? p.voices[i + 1]!.delaySamples : p.totalSamples;
+  const sceneRow = film[i] ?? fail(`нет сцены ${v.scene} в scenes.json`);
+  const audio = sceneRow.audioDuration ?? 0;
+  const nextScene = p.voices[i + 1];
+  const next = nextScene === undefined ? p.totalSamples : nextScene.delaySamples;
   if (v.delaySamples + Math.round(audio * SR) > next)
     fail(`голос сцены ${v.scene} заходит на следующую`);
 });
@@ -86,7 +104,17 @@ if (existsSync(out)) fail(`${out} уже есть: удалите его сам�
 const inputs = ['-i', src, ...p.voices.flatMap((v) => ['-i', `${root}/${v.file}`])];
 const graph = filtergraph(p);
 const LN = `loudnorm=I=${LOUDNORM.I}:TP=${LOUDNORM.TP}:LRA=${LOUDNORM.LRA}:dual_mono=false`;
-const json = (stderr: string): Record<string, string> =>
+interface LoudnormJson {
+  input_i: string;
+  input_tp: string;
+  input_lra: string;
+  input_thresh: string;
+  target_offset: string;
+  output_i: string;
+  output_tp: string;
+  normalization_type: string;
+}
+const json = (stderr: string): LoudnormJson =>
   JSON.parse(stderr.slice(stderr.lastIndexOf('{'), stderr.lastIndexOf('}') + 1));
 
 const argv1 = [

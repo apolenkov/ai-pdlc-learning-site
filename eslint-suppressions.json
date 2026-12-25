@@ -33,200 +33,40 @@
       "count": 1
     }
   },
-  "docs/pages/sdlc-development/course-motion.ts": {
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "sonarjs/no-duplicate-string": {
-      "count": 1
-    }
-  },
   "docs/pages/sdlc-development/examples/credit-calculator.ts": {
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 1
-    },
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 3
-    },
     "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
       "count": 1
     }
   },
   "docs/pages/sdlc-development/guides/assets/video/caption-direction.ts": {
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 3
-    },
-    "no-param-reassign": {
-      "count": 1
     }
   },
   "docs/pages/sdlc-development/guides/assets/video/guide-video.ts": {
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 1
-    },
     "max-lines-per-function": {
       "count": 1
     },
     "sonarjs/cognitive-complexity": {
       "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/assets/video/player-common.ts": {
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 4
-    },
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 2
-    }
-  },
-  "docs/pages/sdlc-development/guides/assets/video/player-controls.ts": {
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 1
-    },
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 1
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
     }
   },
   "docs/pages/sdlc-development/guides/assets/video/player-copy.ts": {
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 2
-    },
-    "no-nested-ternary": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/assets/video/player-keys.ts": {
-    "max-params": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
     }
   },
   "docs/pages/sdlc-development/guides/assets/video/player-markup.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 1
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    },
     "max-lines-per-function": {
-      "count": 1
-    },
-    "max-params": {
       "count": 1
     },
     "sonarjs/cognitive-complexity": {
       "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/assets/video/player-overlay.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 1
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
     }
   },
   "docs/pages/sdlc-development/guides/assets/video/player-playback.ts": {
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 1
-    },
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 5
-    },
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 1
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    },
     "max-lines-per-function": {
       "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/assets/video/player-types.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 2
-    }
-  },
-  "docs/pages/sdlc-development/guides/content/intent-figure.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 2
-    },
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 10
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/content/references.ts": {
-    "sonarjs/no-duplicate-string": {
-      "count": 7
-    }
-  },
-  "docs/pages/sdlc-development/guides/content/stage-0/stage-0-step-process.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 5
-    }
-  },
-  "docs/pages/sdlc-development/guides/content/stage-1/stage-1-step-publish.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 3
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/renderer/common.ts": {
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 4
-    },
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 5
-    },
-    "no-nested-ternary": {
-      "count": 2
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/renderer/figures/examples.ts": {
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 6
-    },
-    "max-params": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/renderer/figures/figures.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 4
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 2
-    },
-    "no-param-reassign": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/renderer/figures/mockups.ts": {
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 3
     }
   },
   "docs/pages/sdlc-development/guides/renderer/figures/screenshot-dialog.ts": {
@@ -234,264 +74,21 @@
       "count": 1
     }
   },
-  "docs/pages/sdlc-development/guides/renderer/figures/screenshots.ts": {
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 1
-    },
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 5
-    },
-    "max-params": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/renderer/glossaries/beginner.ts": {
-    "sonarjs/no-duplicate-string": {
-      "count": 6
-    }
-  },
-  "docs/pages/sdlc-development/guides/renderer/handoff.ts": {
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "no-nested-ternary": {
-      "count": 5
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/renderer/levels/levels.ts": {
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 1
-    },
-    "sonarjs/no-duplicate-string": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/renderer/page/body.ts": {
-    "max-params": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/renderer/page/hero.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 1
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unnecessary-type-conversion": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/renderer/page/mode-switch.ts": {
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "no-param-reassign": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/renderer/page/steps.ts": {
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 2
-    },
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 1
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 2
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 2
-    }
-  },
-  "docs/pages/sdlc-development/guides/renderer/page/toc-current.ts": {
-    "no-param-reassign": {
-      "count": 2
-    }
-  },
-  "docs/pages/sdlc-development/guides/renderer/preparation.ts": {
-    "max-params": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/renderer/resources.ts": {
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/renderer/text/copy-buttons.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 2
-    },
-    "no-param-reassign": {
-      "count": 3
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/guides/renderer/text/inline-code.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/i18n/core.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 2
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    },
-    "max-depth": {
-      "count": 2
-    },
-    "max-params": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/route-strip/crumbs.ts": {
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 2
-    },
-    "@typescript-eslint/prefer-nullish-coalescing": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 2
-    }
-  },
-  "docs/pages/sdlc-development/route-strip/model.ts": {
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 1
-    },
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 1
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 1
-    },
-    "no-nested-ternary": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/route-strip/progress/map-marks.ts": {
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 2
-    }
-  },
-  "docs/pages/sdlc-development/route-strip/progress/progress-legacy.ts": {
-    "max-depth": {
-      "count": 3
-    },
-    "no-continue": {
-      "count": 3
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 3
-    }
-  },
   "docs/pages/sdlc-development/route-strip/progress/progress-store.ts": {
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    },
-    "max-depth": {
-      "count": 1
-    },
     "max-params": {
-      "count": 1
-    },
-    "no-continue": {
-      "count": 2
-    },
-    "sonarjs/cognitive-complexity": {
       "count": 1
     }
   },
   "docs/pages/sdlc-development/route-strip/progress/progress.ts": {
     "max-params": {
       "count": 1
-    },
-    "no-continue": {
-      "count": 6
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
     }
   },
   "docs/pages/sdlc-development/route-strip/progress/reading-time.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 3
-    },
     "max-lines-per-function": {
       "count": 1
     },
     "max-params": {
-      "count": 1
-    },
-    "no-param-reassign": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 2
-    }
-  },
-  "docs/pages/sdlc-development/route-strip/progress/storage-notice.ts": {
-    "no-param-reassign": {
-      "count": 2
-    }
-  },
-  "docs/pages/sdlc-development/route-strip/strip.ts": {
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 2
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "docs/pages/sdlc-development/route-strip/symbol.ts": {
-    "no-nested-ternary": {
-      "count": 6
-    },
-    "sonarjs/cognitive-complexity": {
       "count": 1
     }
   },
@@ -720,129 +317,6 @@
       "count": 1
     }
   },
-  "scripts/guides/contract/learner-guide-contract-common.ts": {
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/guides/contract/learner-guide-contract-stages-agents.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    },
-    "max-lines-per-function": {
-      "count": 2
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/guides/contract/learner-guide-contract-stages-intro.ts": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "scripts/guides/contract/learner-guide-contract-stages-one.ts": {
-    "max-lines-per-function": {
-      "count": 3
-    },
-    "no-continue": {
-      "count": 1
-    }
-  },
-  "scripts/guides/contract/learner-guide-contract-stages-shared.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 23
-    },
-    "max-depth": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 3
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 2
-    }
-  },
-  "scripts/guides/contract/learner-guide-contract-stages-three.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    },
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 2
-    },
-    "max-lines-per-function": {
-      "count": 2
-    }
-  },
-  "scripts/guides/contract/learner-guide-contract-stages-two.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 5
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 4
-    },
-    "max-lines-per-function": {
-      "count": 5
-    }
-  },
-  "scripts/guides/contract/learner-guide-contract.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 31
-    }
-  },
-  "scripts/guides/contract/learner-guide-contract.ts": {
-    "max-depth": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "no-continue": {
-      "count": 1
-    },
-    "no-param-reassign": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/guides/contract/stages-four/learner-guide-contract-stages-four-entry.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 3
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/guides/contract/stages-four/learner-guide-contract-stages-four-planning.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    },
-    "max-lines-per-function": {
-      "count": 3
-    },
-    "max-params": {
-      "count": 1
-    }
-  },
-  "scripts/guides/contract/stages-four/learner-guide-contract-stages-four-setup.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 3
-    }
-  },
   "scripts/guides/course-sources.test.ts": {
     "max-depth": {
       "count": 1
@@ -1009,19 +483,6 @@
       "count": 3
     }
   },
-  "scripts/guides/learner-guide/learner-guide-action-pairs.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 11
-    }
-  },
-  "scripts/guides/learner-guide/learner-guide-glossary.test.ts": {
-    "no-continue": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
   "scripts/guides/learner-guide/learner-guide-introduction.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 29
@@ -1059,26 +520,11 @@
     }
   },
   "scripts/guides/learner-guide/learner-guide-requirement-length.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 14
-    },
-    "@typescript-eslint/prefer-optional-chain": {
-      "count": 1
-    },
-    "@typescript-eslint/prefer-string-starts-ends-with": {
-      "count": 1
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 1
-    },
     "max-depth": {
-      "count": 3
-    },
-    "no-continue": {
-      "count": 5
+      "count": 1
     },
     "sonarjs/cognitive-complexity": {
-      "count": 4
+      "count": 2
     }
   },
   "scripts/guides/learner-guide/learner-guide-resources.test.ts": {
@@ -1095,32 +541,6 @@
       "count": 1
     }
   },
-  "scripts/guides/learner-guide/learner-guide-step-reference-rules.ts": {
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 1
-    },
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 6
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 9
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 3
-    },
-    "max-params": {
-      "count": 2
-    },
-    "no-continue": {
-      "count": 1
-    },
-    "no-nested-ternary": {
-      "count": 2
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 3
-    }
-  },
   "scripts/guides/learner-guide/learner-guide-step-references.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 5
@@ -1130,26 +550,8 @@
     }
   },
   "scripts/guides/learner-guide/learner-guide-test-support.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 3
-    },
     "@typescript-eslint/no-unnecessary-condition": {
-      "count": 3
-    },
-    "max-depth": {
-      "count": 3
-    },
-    "max-lines-per-function": {
       "count": 1
-    },
-    "no-continue": {
-      "count": 2
-    },
-    "no-param-reassign": {
-      "count": 2
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 5
     }
   },
   "scripts/guides/learner-guide/stage-four/learner-guide-stage-four-entry.test.ts": {
@@ -1513,87 +915,9 @@
       "count": 4
     }
   },
-  "scripts/i18n/hebrew/hebrew-navigation-browser.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 3
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 8
-    },
-    "@typescript-eslint/no-unused-expressions": {
-      "count": 1
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 3
-    },
-    "max-depth": {
-      "count": 2
-    },
-    "no-continue": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/i18n/hebrew/hebrew-pre-browser.test.ts": {
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 3
-    },
-    "max-depth": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 1
-    },
-    "no-continue": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/i18n/hebrew/hebrew-selfcheck-browser.test.ts": {
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 2
-    }
-  },
-  "scripts/i18n/hebrew/hebrew-vtt-quantities.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 84
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "no-continue": {
-      "count": 2
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 2
-    }
-  },
   "scripts/i18n/hebrew/routes.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    },
     "max-params": {
-      "count": 2
-    },
-    "no-continue": {
       "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/i18n/hebrew/text/dynamic-text.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    }
-  },
-  "scripts/i18n/hebrew/text/dynamic-text.ts": {
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 2
     }
   },
   "scripts/i18n/hebrew/videos.ts": {
@@ -1835,42 +1159,6 @@
       "count": 1
     }
   },
-  "scripts/lessons/stage-release/lesson-release-action-cases.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 7
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    },
-    "max-lines-per-function": {
-      "count": 4
-    }
-  },
-  "scripts/lessons/stage-release/lesson-release-case-helpers.ts": {
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 6
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 8
-    },
-    "max-params": {
-      "count": 1
-    }
-  },
-  "scripts/lessons/stage-release/lesson-release-cases.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 3
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 14
-    },
-    "max-lines-per-function": {
-      "count": 5
-    },
-    "no-param-reassign": {
-      "count": 19
-    }
-  },
   "scripts/lessons/stage-release/lesson-release-contract.ts": {
     "@typescript-eslint/no-magic-numbers": {
       "count": 1
@@ -1883,17 +1171,6 @@
     },
     "max-lines-per-function": {
       "count": 5
-    }
-  },
-  "scripts/lessons/stage-release/lesson-release.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 24
-    },
-    "max-depth": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
     }
   },
   "scripts/lessons/stage-testing/lesson-testing-cases.ts": {
@@ -2100,245 +1377,6 @@
       "count": 2
     },
     "sonarjs/no-duplicate-string": {
-      "count": 1
-    }
-  },
-  "scripts/site/layout/confluence-page-history-table.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 4
-    }
-  },
-  "scripts/site/layout/figures/course-figure-fit.test.ts": {
-    "@typescript-eslint/no-misused-spread": {
-      "count": 1
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 10
-    },
-    "max-depth": {
-      "count": 3
-    },
-    "no-continue": {
-      "count": 5
-    },
-    "no-nested-ternary": {
-      "count": 2
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 3
-    }
-  },
-  "scripts/site/layout/figures/course-figure-margin-browser.test.ts": {
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    },
-    "max-depth": {
-      "count": 7
-    },
-    "no-continue": {
-      "count": 3
-    },
-    "no-param-reassign": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 2
-    }
-  },
-  "scripts/site/layout/figures/figure-labels-browser.test.ts": {
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    }
-  },
-  "scripts/site/layout/layout-hubs.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 4
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    }
-  },
-  "scripts/site/layout/lesson-first-paint-browser.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    }
-  },
-  "scripts/site/layout/lesson-look-browser.test.ts": {
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 8
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 4
-    }
-  },
-  "scripts/site/layout/look-home-map-browser.test.ts": {
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 2
-    },
-    "max-depth": {
-      "count": 1
-    },
-    "no-nested-ternary": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/site/layout/page-top-browser.test.ts": {
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 2
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 1
-    },
-    "max-depth": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/site/layout/phone/analytics-deck-390.test.ts": {
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/site/layout/phone/analytics-deck-source.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    }
-  },
-  "scripts/site/layout/phone/card-text-wrap.test.ts": {
-    "max-depth": {
-      "count": 4
-    },
-    "no-continue": {
-      "count": 3
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 3
-    }
-  },
-  "scripts/site/layout/phone/course-mobile-listings.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 10
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 7
-    }
-  },
-  "scripts/site/layout/phone/course-mobile-widths.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 4
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 4
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 2
-    },
-    "max-depth": {
-      "count": 10
-    },
-    "max-params": {
-      "count": 1
-    },
-    "no-continue": {
-      "count": 3
-    },
-    "no-nested-ternary": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 4
-    }
-  },
-  "scripts/site/layout/phone/course-tables-768.test.ts": {
-    "@typescript-eslint/no-misused-spread": {
-      "count": 1
-    },
-    "max-depth": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 1
-    },
-    "no-continue": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/site/layout/phone/example-toolbar-wrap.test.ts": {
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    }
-  },
-  "scripts/site/layout/phone/phone-large-text-browser.test.ts": {
-    "max-depth": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/site/layout/reference-look-browser.test.ts": {
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 2
-    },
-    "max-depth": {
-      "count": 5
-    },
-    "no-continue": {
-      "count": 4
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 4
-    }
-  },
-  "scripts/site/layout/styles/design-tokens-baseline.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    }
-  },
-  "scripts/site/layout/styles/design-tokens-metrics.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    },
-    "no-continue": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/site/layout/styles/stylesheet-layers.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    },
-    "max-depth": {
-      "count": 2
-    },
-    "no-continue": {
-      "count": 2
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 3
-    }
-  },
-  "scripts/site/layout/styles/stylesheet-part-order.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    },
-    "no-continue": {
-      "count": 4
-    },
-    "sonarjs/cognitive-complexity": {
       "count": 1
     }
   },
@@ -2601,105 +1639,40 @@
   },
   "scripts/video/captions/caption-overlaps.test.ts": {
     "max-depth": {
-      "count": 3
-    },
-    "no-continue": {
-      "count": 1
+      "count": 2
     },
     "sonarjs/cognitive-complexity": {
       "count": 2
     }
   },
   "scripts/video/captions/check-caption-timing.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 10
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 10
-    },
-    "functional/no-let": {
-      "count": 1
-    },
     "max-depth": {
-      "count": 2
+      "count": 1
     },
     "max-lines-per-function": {
       "count": 3
-    },
-    "no-continue": {
-      "count": 2
     },
     "sonarjs/cognitive-complexity": {
       "count": 2
     }
   },
   "scripts/video/captions/delivery/caption-delivery.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
+    "max-depth": {
       "count": 2
     },
-    "max-depth": {
-      "count": 3
-    },
-    "no-continue": {
-      "count": 1
-    },
     "sonarjs/cognitive-complexity": {
       "count": 1
-    }
-  },
-  "scripts/video/captions/delivery/pin-caption-delivery.ts": {
-    "max-depth": {
-      "count": 1
-    },
-    "no-continue": {
-      "count": 1
-    }
-  },
-  "scripts/video/captions/film-captions.test.ts": {
-    "max-depth": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/video/captions/support/course-film-tracks.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 1
-    },
-    "max-depth": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/video/captions/support/cue-durations.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 6
     }
   },
   "scripts/video/captions/support/english-tracks.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 9
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 13
-    },
     "max-depth": {
       "count": 1
     },
     "max-lines-per-function": {
-      "count": 3
-    },
-    "max-params": {
-      "count": 2
-    },
-    "no-continue": {
       "count": 2
     },
     "sonarjs/cognitive-complexity": {
-      "count": 2
+      "count": 1
     }
   },
   "scripts/video/captions/support/shared-films.ts": {
@@ -2707,272 +1680,20 @@
       "count": 1
     }
   },
-  "scripts/video/captions/video-caption-preservation-helpers.ts": {
-    "no-param-reassign": {
-      "count": 41
-    }
-  },
-  "scripts/video/captions/video-caption-preservation-tokens.ts": {
-    "no-continue": {
-      "count": 1
-    }
-  },
-  "scripts/video/captions/video-caption-preservation.test.ts": {
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 8
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 4
-    },
-    "no-continue": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
   "scripts/video/captions/video-captions-generators.test.ts": {
-    "@typescript-eslint/no-misused-spread": {
-      "count": 2
-    },
     "max-depth": {
       "count": 1
     },
-    "max-params": {
-      "count": 3
-    },
-    "no-continue": {
-      "count": 6
-    },
     "sonarjs/cognitive-complexity": {
       "count": 6
-    }
-  },
-  "scripts/video/captions/video-chapter-bounds.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 6
-    }
-  },
-  "scripts/video/course-film/checks/check-course-film-pages.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 2
-    }
-  },
-  "scripts/video/course-film/checks/check-film-links.test.ts": {
-    "functional/no-classes": {
-      "count": 1
-    },
-    "functional/no-this-expressions": {
-      "count": 1
-    }
-  },
-  "scripts/video/course-film/checks/check-film-links.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 6
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    },
-    "max-depth": {
-      "count": 2
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 1
-    },
-    "no-nested-ternary": {
-      "count": 2
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 3
-    }
-  },
-  "scripts/video/course-film/checks/check-pages-videos.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 1
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    },
-    "@typescript-eslint/prefer-nullish-coalescing": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 2
-    }
-  },
-  "scripts/video/course-film/checks/pages-videos.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 4
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 1
-    },
-    "max-depth": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 3
-    },
-    "no-param-reassign": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 2
-    }
-  },
-  "scripts/video/course-film/course-film-catalog.ts": {
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 1
-    },
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 1
-    },
-    "@typescript-eslint/prefer-nullish-coalescing": {
-      "count": 2
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "scripts/video/course-film/course-film-chapters.ts": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "scripts/video/course-film/course-film-hls.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    }
-  },
-  "scripts/video/course-film/course-film-hls.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 4
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 2
-    },
-    "max-params": {
-      "count": 2
-    }
-  },
-  "scripts/video/course-film/course-film-pages-test-support.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 2
-    },
-    "max-params": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/video/course-film/course-film-pages.ts": {
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 2
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/video/course-film/film-source.test.ts": {
-    "@typescript-eslint/no-empty-function": {
-      "count": 1
-    },
-    "functional/no-classes": {
-      "count": 1
     }
   },
   "scripts/video/course-film/film-source.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 3
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 3
-    },
-    "max-depth": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
     "max-params": {
       "count": 1
     },
     "no-param-reassign": {
       "count": 3
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/video/course-film/render-course-film.test.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 1
-    },
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 1
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 7
-    },
-    "no-param-reassign": {
-      "count": 2
-    }
-  },
-  "scripts/video/course-film/render-course-film.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 5
-    },
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 1
-    },
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 12
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 8
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 1
-    },
-    "functional/no-let": {
-      "count": 1
-    },
-    "max-depth": {
-      "count": 4
-    },
-    "max-lines-per-function": {
-      "count": 2
-    },
-    "no-continue": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 2
-    },
-    "sonarjs/no-duplicate-string": {
-      "count": 1
     }
   },
   "scripts/video/kit/video-clean-tree.test.ts": {
@@ -3068,179 +1789,21 @@
       "count": 1
     }
   },
-  "scripts/video/player/guide-video/guide-video-focus.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 8
-    }
-  },
-  "scripts/video/player/guide-video/guide-video-overlay.ts": {
-    "@typescript-eslint/prefer-nullish-coalescing": {
-      "count": 1
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 1
-    },
-    "no-nested-ternary": {
-      "count": 2
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/video/player/guide-video/guide-video-player-data.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
   "scripts/video/player/guide-video/guide-video-test-support.ts": {
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 5
-    },
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 1
-    },
-    "functional/no-classes": {
-      "count": 1
-    },
-    "functional/no-this-expressions": {
-      "count": 4
-    },
     "max-lines-per-function": {
-      "count": 2
+      "count": 1
     },
     "max-params": {
-      "count": 2
-    },
-    "no-nested-ternary": {
-      "count": 3
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    },
-    "sonarjs/no-duplicate-string": {
-      "count": 1
-    }
-  },
-  "scripts/video/player/guide-video/guide-video.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 13
-    },
-    "no-continue": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
       "count": 1
     }
   },
   "scripts/video/player/guide-video/guide-video.ts": {
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 1
-    },
-    "@typescript-eslint/use-unknown-in-catch-callback-variable": {
-      "count": 3
-    },
-    "max-depth": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
     "max-params": {
-      "count": 4
-    },
-    "no-nested-ternary": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
       "count": 2
-    },
-    "sonarjs/no-duplicate-string": {
-      "count": 1
-    }
-  },
-  "scripts/video/player/guide-video/stages/guide-video-block-0.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    }
-  },
-  "scripts/video/player/guide-video/stages/guide-video-delivery.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 12
-    },
-    "no-continue": {
-      "count": 2
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/video/player/landing/landing-route-film.test.ts": {
-    "max-params": {
-      "count": 1
-    },
-    "no-continue": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 2
-    }
-  },
-  "scripts/video/player/landing/landing-route-test-support.ts": {
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 1
-    },
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 4
-    },
-    "@typescript-eslint/prefer-optional-chain": {
-      "count": 2
-    },
-    "max-lines-per-function": {
-      "count": 2
-    }
-  },
-  "scripts/video/player/landing/landing-video.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 5
     }
   },
   "scripts/video/player/landing/landing-video.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 2
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 3
-    },
     "max-params": {
-      "count": 2
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 3
-    }
-  },
-  "scripts/video/player/pages/course-video-route.test.ts": {
-    "sonarjs/cognitive-complexity": {
       "count": 1
     }
   },
@@ -3323,149 +1886,6 @@
     },
     "sonarjs/cognitive-complexity": {
       "count": 3
-    }
-  },
-  "scripts/video/sound/last-word-gate.test.ts": {
-    "@typescript-eslint/no-misused-spread": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/video/sound/sfx-course.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 9
-    },
-    "functional/no-let": {
-      "count": 1
-    },
-    "max-depth": {
-      "count": 2
-    },
-    "no-nested-ternary": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/video/sound/sfx-gate.test.ts": {
-    "@typescript-eslint/no-misused-spread": {
-      "count": 3
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 7
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 1
-    },
-    "max-depth": {
-      "count": 2
-    },
-    "no-continue": {
-      "count": 1
-    },
-    "no-param-reassign": {
-      "count": 5
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/video/sound/sfx-motion.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 8
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    },
-    "@typescript-eslint/prefer-nullish-coalescing": {
-      "count": 1
-    },
-    "@typescript-eslint/prefer-optional-chain": {
-      "count": 2
-    },
-    "functional/no-let": {
-      "count": 3
-    },
-    "no-continue": {
-      "count": 2
-    }
-  },
-  "scripts/video/sound/sfx-plan.test.ts": {
-    "@typescript-eslint/no-misused-spread": {
-      "count": 2
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 5
-    }
-  },
-  "scripts/video/sound/vo-levels.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 2
-    },
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 14
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 2
-    },
-    "functional/no-let": {
-      "count": 2
-    },
-    "max-depth": {
-      "count": 1
-    },
-    "no-continue": {
-      "count": 1
-    }
-  },
-  "scripts/video/sound/voice/support/workspace.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 2
-    },
-    "@typescript-eslint/no-misused-spread": {
-      "count": 3
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 2
-    },
-    "no-continue": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "scripts/video/sound/voice/voice-only-test-support.ts": {
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 3
-    },
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 15
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 1
-    }
-  },
-  "scripts/video/sound/voice/voice-only.test.ts": {
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    }
-  },
-  "scripts/video/sound/voice/voice-synthesis-landing.test.ts": {
-    "sonarjs/cognitive-complexity": {
-      "count": 1
     }
   },
   "standards/layout.ts": {
@@ -3768,18 +2188,6 @@
   "video/_shared/kit/sketch.js": {
     "max-lines-per-function": {
       "count": 1
-    },
-    "no-nested-ternary": {
-      "count": 1
-    },
-    "no-param-reassign": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    },
-    "sonarjs/comment-regex": {
-      "count": 3
     }
   },
   "video/_shared/pilot-en/align-local-narration.ts": {
@@ -3902,21 +2310,7 @@
       "count": 3
     }
   },
-  "video/_shared/tools/audio/bed-loop.ts": {
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 1
-    },
-    "functional/no-let": {
-      "count": 2
-    },
-    "max-depth": {
-      "count": 1
-    }
-  },
   "video/_shared/tools/audio/duck-analysis.ts": {
-    "@typescript-eslint/array-type": {
-      "count": 1
-    },
     "max-depth": {
       "count": 1
     },
@@ -3925,9 +2319,6 @@
     },
     "max-params": {
       "count": 4
-    },
-    "no-continue": {
-      "count": 1
     },
     "sonarjs/cognitive-complexity": {
       "count": 4
@@ -3953,9 +2344,6 @@
     }
   },
   "video/_shared/tools/audio/duck.ts": {
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 1
-    },
     "max-lines-per-function": {
       "count": 1
     },
@@ -3963,45 +2351,13 @@
       "count": 1
     }
   },
-  "video/_shared/tools/audio/mix-ducked.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 5
-    },
-    "functional/no-let": {
-      "count": 3
-    }
-  },
   "video/_shared/tools/build/build-index.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 1
-    },
     "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
-    "@typescript-eslint/prefer-nullish-coalescing": {
-      "count": 3
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 1
-    },
-    "functional/no-let": {
       "count": 1
     }
   },
   "video/_shared/tools/build/build-map.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 2
-    },
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 1
-    },
     "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
-    "@typescript-eslint/prefer-regexp-exec": {
       "count": 1
     },
     "max-lines-per-function": {
@@ -4009,25 +2365,13 @@
     }
   },
   "video/_shared/tools/build/build-poster.ts": {
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 2
-    },
     "max-lines-per-function": {
       "count": 1
     }
   },
   "video/_shared/tools/build/build-sketches.ts": {
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 2
-    },
     "@typescript-eslint/no-unnecessary-type-parameters": {
       "count": 1
-    },
-    "@typescript-eslint/prefer-nullish-coalescing": {
-      "count": 2
     },
     "max-depth": {
       "count": 1
@@ -4039,106 +2383,32 @@
       "count": 1
     }
   },
-  "video/_shared/tools/build/json2js.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 5
-    },
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
-    "@typescript-eslint/prefer-nullish-coalescing": {
-      "count": 1
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 2
-    },
-    "max-depth": {
-      "count": 1
-    }
-  },
   "video/_shared/tools/build/make-people.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    },
-    "@typescript-eslint/prefer-nullish-coalescing": {
-      "count": 1
-    },
     "max-params": {
       "count": 4
     }
   },
   "video/_shared/tools/build/make-vtt.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 3
-    },
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 1
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 11
-    },
     "@typescript-eslint/no-unnecessary-type-parameters": {
       "count": 1
-    },
-    "functional/no-let": {
-      "count": 2
-    },
-    "max-depth": {
-      "count": 2
-    },
-    "no-continue": {
-      "count": 1
-    },
-    "no-param-reassign": {
-      "count": 2
     }
   },
   "video/_shared/tools/build/test-sketch.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 4
-    },
-    "@typescript-eslint/prefer-nullish-coalescing": {
-      "count": 2
-    },
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 1
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 1
-    },
     "max-depth": {
       "count": 2
-    },
-    "no-continue": {
-      "count": 1
     }
   },
   "video/_shared/tools/checks/test-build.ts": {
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 1
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    },
     "max-lines-per-function": {
       "count": 1
     }
   },
   "video/_shared/tools/checks/test-header.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 3
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 4
-    },
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 1
     },
     "@typescript-eslint/no-unnecessary-type-parameters": {
       "count": 1
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 7
     },
     "functional/no-this-expressions": {
       "count": 4
@@ -4153,125 +2423,22 @@
       "count": 1
     }
   },
-  "video/_shared/tools/checks/test-kit.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 2
-    },
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 2
-    },
-    "@typescript-eslint/no-empty-function": {
-      "count": 5
-    },
-    "@typescript-eslint/no-misused-spread": {
-      "count": 3
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    }
-  },
   "video/_shared/tools/scene/bb-probe.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    },
     "no-param-reassign": {
       "count": 2
     }
   },
   "video/_shared/tools/scene/scene.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 4
-    },
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
-    "@typescript-eslint/prefer-includes": {
-      "count": 1
-    },
-    "@typescript-eslint/prefer-nullish-coalescing": {
-      "count": 4
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 5
-    },
     "functional/no-let": {
       "count": 1
-    }
-  },
-  "video/_shared/tools/scene/snap.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
-    "functional/no-let": {
-      "count": 1
-    }
-  },
-  "video/_shared/tools/scene/sync-dur.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 1
-    },
-    "@typescript-eslint/prefer-nullish-coalescing": {
-      "count": 1
-    },
-    "no-continue": {
-      "count": 2
     }
   },
   "video/_shared/tools/scene/words.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 1
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
-    "functional/no-let": {
-      "count": 1
-    },
     "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "video/_shared/tools/scene/wrap-scene.ts": {
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    }
-  },
-  "video/_shared/tools/sfx/sfx-gate.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 1
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 11
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 2
-    },
-    "functional/no-let": {
-      "count": 3
-    },
-    "max-depth": {
-      "count": 1
-    },
-    "no-nested-ternary": {
       "count": 1
     }
   },
   "video/_shared/tools/sfx/sfx-last-word.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 2
-    },
     "max-depth": {
       "count": 7
     },
@@ -4282,129 +2449,48 @@
       "count": 1
     },
     "no-continue": {
-      "count": 5
+      "count": 3
     },
     "sonarjs/cognitive-complexity": {
       "count": 4
-    }
-  },
-  "video/_shared/tools/sfx/sfx-mix.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 7
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 5
-    },
-    "functional/no-let": {
-      "count": 7
-    },
-    "max-depth": {
-      "count": 2
-    }
-  },
-  "video/_shared/tools/sfx/sfx-plan.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 5
-    },
-    "max-lines-per-function": {
-      "count": 1
     }
   },
   "video/_shared/tools/sfx/sfx-receipt.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 6
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 3
-    },
-    "@typescript-eslint/prefer-optional-chain": {
-      "count": 1
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 2
-    },
     "max-depth": {
-      "count": 3
+      "count": 2
     },
     "max-lines-per-function": {
       "count": 1
     },
-    "no-nested-ternary": {
-      "count": 1
-    },
     "sonarjs/cognitive-complexity": {
       "count": 3
-    }
-  },
-  "video/_shared/tools/voice/test-vo-gaps.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 7
     }
   },
   "video/_shared/tools/voice/vo-gaps.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 3
-    },
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 4
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 8
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 2
-    },
     "max-depth": {
-      "count": 2
-    },
-    "no-continue": {
-      "count": 1
-    },
-    "no-nested-ternary": {
       "count": 1
     },
     "sonarjs/cognitive-complexity": {
-      "count": 2
+      "count": 1
     }
   },
   "video/_shared/tools/voice/vo-normalize.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 3
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 18
-    },
-    "max-depth": {
-      "count": 2
-    },
     "max-lines-per-function": {
       "count": 1
     },
     "max-params": {
       "count": 1
     },
-    "no-continue": {
-      "count": 3
-    },
-    "no-nested-ternary": {
-      "count": 1
-    },
     "sonarjs/cognitive-complexity": {
-      "count": 2
+      "count": 1
     }
   },
   "video/_shared/tools/voice/voice-only-p6.ts": {
-    "@typescript-eslint/dot-notation": {
-      "count": 2
-    },
     "sonarjs/cognitive-complexity": {
       "count": 1
     }
   },
   "video/_shared/tools/voice/voice-only-plan.ts": {
-    "@typescript-eslint/dot-notation": {
-      "count": 22
-    },
     "max-depth": {
       "count": 1
     },
@@ -4419,12 +2505,6 @@
     }
   },
   "video/_shared/tools/voice/voice-only.ts": {
-    "@typescript-eslint/dot-notation": {
-      "count": 5
-    },
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 2
-    },
     "max-lines-per-function": {
       "count": 3
     },
@@ -4436,28 +2516,10 @@
     }
   },
   "video/_shared/tools/voice/voice.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 2
-    },
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 7
-    },
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 1
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 10
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 3
-    },
     "max-depth": {
       "count": 2
     },
     "max-lines-per-function": {
-      "count": 2
-    },
-    "no-nested-ternary": {
       "count": 2
     },
     "sonarjs/cognitive-complexity": {
@@ -5189,12 +3251,6 @@
     }
   },
   "video/block-p4/film/mockups/build.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 1
-    },
-    "@typescript-eslint/prefer-optional-chain": {
-      "count": 1
-    },
     "functional/no-let": {
       "count": 1
     },
@@ -5205,152 +3261,20 @@
       "count": 1
     }
   },
-  "video/block-p4/film/mockups/check-source.ts": {
-    "@typescript-eslint/array-type": {
-      "count": 1
-    },
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 2
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    },
-    "@typescript-eslint/prefer-nullish-coalescing": {
-      "count": 1
-    },
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 2
-    }
-  },
   "video/block-p4/film/mockups/prepare-review.ts": {
-    "@typescript-eslint/array-type": {
-      "count": 2
-    },
     "max-depth": {
       "count": 1
-    }
-  },
-  "video/block-p4/film/mockups/scene-data.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 1
-    }
-  },
-  "video/block-p4/film/tools/assemble.ts": {
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 1
-    }
-  },
-  "video/block-p4/film/tools/build-captions.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 16
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 4
-    },
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 22
-    },
-    "functional/no-let": {
-      "count": 3
-    },
-    "max-depth": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 1
-    },
-    "no-continue": {
-      "count": 5
-    },
-    "no-param-reassign": {
-      "count": 3
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 2
     }
   },
   "video/block-p4/film/tools/build-titles.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 2
-    },
     "max-lines-per-function": {
       "count": 1
     },
     "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "video/block-p4/film/tools/build-vo.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 1
-    },
-    "@typescript-eslint/consistent-type-imports": {
-      "count": 1
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 8
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 5
-    },
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
-    "functional/no-let": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "video/block-p4/film/tools/check-film.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 9
-    },
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
-    "functional/no-let": {
-      "count": 3
-    },
-    "no-continue": {
       "count": 1
     }
   },
   "video/block-p4/film/tools/test-build-vo.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 1
-    },
-    "@typescript-eslint/consistent-type-imports": {
-      "count": 1
-    },
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 1
-    },
-    "@typescript-eslint/no-misused-spread": {
-      "count": 2
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 9
-    },
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
-    "@typescript-eslint/prefer-nullish-coalescing": {
-      "count": 1
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 7
-    },
     "max-depth": {
       "count": 2
     },
@@ -5358,37 +3282,8 @@
       "count": 3
     }
   },
-  "video/block-p4/film/tools/voice-only.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 1
-    },
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 2
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 3
-    },
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 11
-    }
-  },
   "video/block-p4/film/tools/voice-p4.ts": {
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 2
-    },
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 1
-    },
     "@typescript-eslint/no-non-null-assertion": {
-      "count": 6
-    },
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
-    "@typescript-eslint/restrict-template-expressions": {
       "count": 2
     },
     "functional/no-let": {
@@ -5398,15 +3293,6 @@
       "count": 1
     },
     "max-lines-per-function": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 1
-    },
-    "no-nested-ternary": {
-      "count": 3
-    },
-    "sonarjs/cognitive-complexity": {
       "count": 1
     }
   },
@@ -5955,141 +3841,30 @@
       "count": 1
     }
   },
-  "video/block-team/film/tools/assemble.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 1
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 1
-    }
-  },
   "video/block-team/film/tools/build-captions.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 12
-    },
     "@typescript-eslint/no-unnecessary-type-parameters": {
       "count": 1
-    },
-    "@typescript-eslint/prefer-nullish-coalescing": {
-      "count": 2
-    },
-    "functional/no-let": {
-      "count": 2
-    },
-    "max-depth": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 1
-    },
-    "no-continue": {
-      "count": 5
-    },
-    "no-param-reassign": {
-      "count": 3
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 2
     }
   },
   "video/block-team/film/tools/build-head.ts": {
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
     "@typescript-eslint/prefer-nullish-coalescing": {
       "count": 1
     }
   },
   "video/block-team/film/tools/build-pilot.ts": {
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
     "@typescript-eslint/prefer-nullish-coalescing": {
       "count": 1
     }
   },
   "video/block-team/film/tools/build-titles.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 2
-    },
     "max-lines-per-function": {
       "count": 1
     },
     "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "video/block-team/film/tools/build-vo.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 2
-    },
-    "@typescript-eslint/explicit-module-boundary-types": {
-      "count": 6
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 25
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 3
-    },
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 1
-    },
-    "max-depth": {
-      "count": 5
-    },
-    "max-lines-per-function": {
-      "count": 4
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 3
-    }
-  },
-  "video/block-team/film/tools/check-film.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 9
-    },
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
-    "functional/no-let": {
-      "count": 3
-    },
-    "no-continue": {
       "count": 1
     }
   },
   "video/block-team/film/tools/test-build-vo.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 1
-    },
-    "@typescript-eslint/consistent-type-imports": {
-      "count": 4
-    },
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 5
-    },
-    "@typescript-eslint/no-misused-spread": {
-      "count": 3
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 23
-    },
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 3
-    },
     "max-lines-per-function": {
       "count": 5
     },
@@ -6098,18 +3873,6 @@
     }
   },
   "video/block-team/film/tools/test-voice.ts": {
-    "@typescript-eslint/consistent-type-imports": {
-      "count": 1
-    },
-    "@typescript-eslint/no-empty-function": {
-      "count": 4
-    },
-    "@typescript-eslint/no-misused-spread": {
-      "count": 1
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 9
-    },
     "max-lines-per-function": {
       "count": 1
     }

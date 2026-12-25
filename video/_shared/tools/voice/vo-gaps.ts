@@ -12,8 +12,6 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-declare const JSON: { parse(text: string): Alignment; stringify: JSON['stringify'] };
-
 export const NOISE_DB = -50;
 export const MIN_MS = 30;
 export const WORD_MAX_MS = 120;
@@ -22,7 +20,7 @@ export const HARD = new Set(['.', '!', '?', '…']);
 export const PUNCT = new Set([...SOFT, ...HARD]);
 
 /** ffmpeg silencedetect log (it writes to stderr). */
-export const detectSilences = (file: string) => {
+export const detectSilences = (file: string): string => {
   const r = spawnSync(
     'ffmpeg',
     [
@@ -42,7 +40,7 @@ export const detectSilences = (file: string) => {
   return r.stderr;
 };
 
-export const parseSilences = (log: string, total: number) => {
+export const parseSilences = (log: string, total: number): Gap[] => {
   const starts = [...log.matchAll(/silence_start: (-?[\d.]+)/g)].map((m) => Number(m[1]));
   const ends = [...log.matchAll(/silence_end: ([\d.]+)/g)].map((m) => Number(m[1]));
   // Silence running to the end of the file has no silence_end.
@@ -51,29 +49,57 @@ export const parseSilences = (log: string, total: number) => {
 
 export const NEAR = 0.3; // model alignment errs by 0.1–0.25 s: a pause is "at punctuation" if the punctuation is closer, within
 
+interface Verdict {
+  kind: 'edge' | 'punct' | 'off';
+  sentence?: boolean;
+  after: string;
+}
+interface Finding extends Verdict {
+  at: number;
+  ms: number;
+}
+
 /**
  * Kind of silence: next to punctuation (by alignment) or not. Within a word, alignment cannot tell
  * reliably.
  */
-export const classify = (align: Alignment, gap: Gap) => {
+export const classify = (align: Alignment, gap: Gap): Verdict => {
   const {
     characters: ch,
     character_start_times_seconds: st,
     character_end_times_seconds: en,
   } = align;
   const mid = (gap.start + gap.end) / 2;
-  if (mid < st[0]! || mid > en.at(-1)!) return { kind: 'edge' };
+  const firstStart = st[0];
+  const lastEnd = en.at(-1);
+  if (firstStart !== undefined && lastEnd !== undefined && (mid < firstStart || mid > lastEnd))
+    return { kind: 'edge', after: '' };
+  const distance = (c: string, i: number): number => {
+    if (!PUNCT.has(c)) return -1;
+    const start = st[i];
+    const end = en[i];
+    if (start !== undefined && mid < start) return start - mid;
+    if (end !== undefined && mid > end) return mid - end;
+    return 0;
+  };
   let best = null as Best | null;
   ch.forEach((c, i) => {
-    if (!PUNCT.has(c)) return;
-    const d = mid < st[i]! ? st[i]! - mid : mid > en[i]! ? mid - en[i]! : 0;
+    const d = distance(c, i);
+    if (d < 0) return;
     if (d <= NEAR && (!best || d < best.d)) best = { d, c };
   });
   if (best) return { kind: 'punct', sentence: HARD.has(best.c), after: best.c };
   return { kind: 'off', after: '' };
 };
 
-export const findGaps = (file: string, align: Alignment) => {
+/** A silence at the edges of speech: before the first word or after the last one. */
+const outsideSpeech = (first: number | undefined, last: number | undefined, g: Gap): boolean =>
+  first !== undefined && last !== undefined && (g.end <= first + 0.02 || g.start >= last - 0.02);
+
+export const findGaps = (
+  file: string,
+  align: Alignment,
+): { findings: Finding[]; punct: Finding[] } => {
   const total = Number(
     execFileSync(
       'ffprobe',
@@ -81,47 +107,57 @@ export const findGaps = (file: string, align: Alignment) => {
       { encoding: 'utf8' },
     ),
   );
-  const first = align.character_start_times_seconds[0]!;
-  const last = align.character_end_times_seconds.at(-1)!;
-  const findings = [];
-  const punct = [];
+  const first = align.character_start_times_seconds[0];
+  const last = align.character_end_times_seconds.at(-1);
+  const findings: Finding[] = [];
+  const punct: Finding[] = [];
   for (const g of parseSilences(detectSilences(file), total)) {
-    if (g.end <= first + 0.02 || g.start >= last - 0.02) continue; // before the first and after the last word
-    const ms = Math.round((g.end - g.start) * 1000);
-    const k = classify(align, g);
-    const row = { at: Number(g.start.toFixed(3)), ms, ...k };
-    if (k.kind === 'punct') punct.push(row);
-    else if (k.kind === 'off' && ms > WORD_MAX_MS) findings.push(row);
+    if (!outsideSpeech(first, last, g)) {
+      const ms = Math.round((g.end - g.start) * 1000);
+      const k = classify(align, g);
+      const row = { at: Number(g.start.toFixed(3)), ms, ...k };
+      if (k.kind === 'punct') punct.push(row);
+      else if (k.kind === 'off' && ms > WORD_MAX_MS) findings.push(row);
+    }
   }
   return { findings, punct };
 };
 
-const fmt = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(2).padStart(5, '0')}`;
+const fmt = (s: number): string => `${Math.floor(s / 60)}:${(s % 60).toFixed(2).padStart(5, '0')}`;
+const printReport = (file: string, r: { findings: Finding[]; punct: Finding[] }): void => {
+  if (process.argv.includes('--json')) {
+    console.log(JSON.stringify(r));
+    return;
+  }
+  console.log(`${file}: находок вне знаков ${r.findings.length}; пауз на знаках ${r.punct.length}`);
+  for (const f of r.findings)
+    console.log(`  РАЗРЫВ ${fmt(f.at)} ${f.ms} мс (${f.kind}, после «${f.after}»)`);
+  for (const p of r.punct)
+    console.log(
+      `  знак  ${fmt(p.at)} ${p.ms} мс ${p.sentence ? 'конец предложения' : 'внутри предложения'} после «${p.after}»`,
+    );
+};
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [file, alignFile] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+  const [file = '', alignFile = ''] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
   if (!file || !alignFile)
     throw new Error('Использование: node tools/vo-gaps.ts <звук> <alignment.json> [--json]');
   const r = findGaps(file, JSON.parse(readFileSync(alignFile, 'utf8')));
-  if (process.argv.includes('--json')) console.log(JSON.stringify(r));
-  else {
-    console.log(
-      `${file}: находок вне знаков ${r.findings.length}; пауз на знаках ${r.punct.length}`,
-    );
-    for (const f of r.findings)
-      console.log(`  РАЗРЫВ ${fmt(f.at)} ${f.ms} мс (${f.kind}, после «${f.after}»)`);
-    for (const p of r.punct)
-      console.log(
-        `  знак  ${fmt(p.at)} ${p.ms} мс ${p.sentence ? 'конец предложения' : 'внутри предложения'} после «${p.after}»`,
-      );
-  }
+  printReport(file, r);
   process.exit(r.findings.length ? 1 : 0);
 }
 
-type Alignment = {
+interface Alignment {
   characters: string[];
   character_start_times_seconds: number[];
   character_end_times_seconds: number[];
-};
-type Gap = { start: number; end: number };
+}
+interface Gap {
+  start: number;
+  end: number;
+}
+declare const JSON: { parse(text: string): Alignment; stringify: JSON['stringify'] };
 
-type Best = { d: number; c: string };
+interface Best {
+  d: number;
+  c: string;
+}

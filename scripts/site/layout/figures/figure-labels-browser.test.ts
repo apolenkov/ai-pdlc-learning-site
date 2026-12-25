@@ -32,7 +32,7 @@ const misplacedLabels = async (page: Page): Promise<string[]> =>
             )
           );
         })
-        .map((label) => label.textContent ?? '');
+        .map((label) => label.textContent);
     });
   });
 

@@ -88,8 +88,11 @@ const PATTERNS: readonly Pattern[] = [
   {
     source: /^(Start|Continue|Next|Back):\s+([\s\S]+)$/u,
     hebrew: ([verb = '', label = ''], lookup) => {
+      const prefix = LABEL_PREFIXES[verb];
       const translated = lookup(label);
-      return translated === undefined ? undefined : `${LABEL_PREFIXES[verb]}: ${translated}`;
+      return prefix === undefined || translated === undefined
+        ? undefined
+        : `${prefix}: ${translated}`;
     },
   },
   {
@@ -146,9 +149,12 @@ const PATTERNS: readonly Pattern[] = [
   },
   {
     source: /^(.*) — (passed|you are here|self-check complete)$/u,
-    hebrew: ([label = '', status = ''], lookup) =>
+    hebrew: ([label = '', status = ''], lookup) => {
       // The label may end with a status of its own: a passed step with its self-check complete.
-      `${lookup(label) ?? hebrewDynamicText(label, lookup) ?? label} — ${STATUSES[status]}`,
+      const statusLabel = STATUSES[status];
+      if (statusLabel === undefined) return undefined;
+      return `${lookup(label) ?? hebrewDynamicText(label, lookup) ?? label} — ${statusLabel}`;
+    },
   },
   {
     source: /^(\d+) of (\d+)( completed)?$/u,

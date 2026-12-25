@@ -1,414 +1,425 @@
 @layer guide {
-:root {
-  color-scheme: light;
-  --paper: var(--course-paper-1);
-  --raised: var(--course-paper-1);
-  --quiet: var(--course-paper-0);
-  --ink: var(--course-ink-strong);
-  --muted: var(--course-ink-muted);
-  --line: var(--course-line);
-  --line-strong: var(--course-line-strong);
-  --line-control: var(--course-line-control);
-  --green: var(--course-green);
-  --green-soft: var(--course-green-soft);
-  --blue: var(--course-blue);
-  --blue-soft: var(--course-blue-soft);
-  --amber: var(--course-amber);
-  --coral: var(--course-risk);
-  --graphite: var(--course-graphite);
-  --display: var(--course-font-body);
-  --body: var(--course-font-body);
-  --utility: var(--course-font-mono);
-  --accent: var(--green);
-  --accent-soft: var(--green-soft);
-  font-family: var(--body);
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-html {
-  -webkit-text-size-adjust: 100%;
-  scroll-behavior: auto;
-  scrollbar-color: var(--course-line-control) transparent;
-}
-
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--body);
-  font-size: var(--course-text-body);
-  line-height: 1.625;
-  -webkit-tap-highlight-color: color-mix(in srgb, var(--course-green) 12%, transparent);
-}
-
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) h1,
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) h2,
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) h3,
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) h4,
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) h5,
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) h6,
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) p,
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) ul,
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) ol,
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) dl,
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) dd,
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) figure {
-  margin: 0;
-}
-
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) h1,
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) h2,
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) h3 {
-  font-weight: 700;
-  text-wrap: balance;
-}
-
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) h1 {
-  font-size: var(--course-text-h1-xs);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-}
-
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) h2 {
-  font-size: var(--course-text-h1-xs);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-}
-
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) h3 {
-  font-size: var(--course-text-h3);
-  line-height: 1.2727;
-  letter-spacing: -0.01em;
-}
-
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) h4,
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) h5,
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) h6 {
-  font-size: var(--course-text-body);
-  font-weight: 600;
-  line-height: 1.5;
-}
-
-@media (width >= 760px) {
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) h2 {
-    font-size: var(--course-text-h1-s);
-    line-height: 1.2;
-  }
-}
-
-@media (width >= 1024px) {
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) h1 {
-    font-size: var(--course-text-h1);
-    line-height: 1.15;
-    letter-spacing: -0.025em;
-  }
-}
-
-:lang(he) :is(h1, h2, h3) {
-  letter-spacing: 0;
-}
-
-.route-page .shell :where(p, li) {
-  max-width: 70ch;
-}
-
-ul,
-ol {
-  padding-inline-start: var(--course-space-6);
-}
-
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) :where(#guide-content) li + li {
-  margin-block-start: var(--course-space-2);
-}
-
-a {
-  color: var(--course-green);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  overflow-wrap: anywhere;
-}
-
-a:hover {
-  color: var(--course-green-deep);
-  text-decoration-thickness: 2px;
-}
-
-:focus-visible {
-  outline: 3px solid var(--course-blue);
-  outline-offset: 2px;
-  border-radius: var(--course-radius-xs);
-}
-
-code,
-kbd {
-  padding-block: 0;
-  padding-inline: var(--course-space-1);
-  border-radius: var(--course-radius-xs);
-  background: var(--quiet);
-  color: var(--ink);
-  font-family: var(--utility);
-  font-size: var(--course-text-small);
-  line-height: 1.4286;
-  overflow-wrap: anywhere;
-}
-
-/* A name with a long part (renderer/text/name-breaks.ts) is smaller on a phone, so its extension stays with it. */
-code.code--long {
-  font-size: min(var(--course-text-small), max(0.75rem, 3.3vw));
-}
-
-pre {
-  margin: 0;
-  padding: var(--course-space-3) var(--course-space-4);
-  overflow-x: auto;
-  border-radius: var(--course-radius-sm);
-  background: var(--quiet);
-  color: var(--ink);
-  font-family: var(--utility);
-  font-size: var(--course-text-small);
-  line-height: 1.5714;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-pre code {
-  padding: 0;
-  background: none;
-  font-size: inherit;
-  line-height: inherit;
-}
-
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) img,
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) svg,
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) video {
-  max-width: 100%;
-}
-
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) .ico {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-body:not(.route-page, .calculator-page) .shell {
-  width: min(1376px, calc(100% - (2 * var(--course-page-gutter))));
-  margin-inline: auto;
-  padding-block: 0 var(--course-space-16);
-}
-
-body:not(.route-page, .calculator-page) .hero {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding-block: var(--course-space-6);
-}
-
-body:not(.route-page, .calculator-page) .hero > div {
-  display: contents;
-}
-
-body:not(.route-page, .calculator-page) .hero h1 {
-  order: 1;
-  max-width: 20em;
-  overflow-wrap: normal;
-  hyphens: manual;
-}
-
-body:not(.route-page, .calculator-page) .hero .proof {
-  order: 2;
-  margin-block-start: var(--course-space-3);
-  max-width: var(--course-measure);
-  color: var(--muted);
-  font-size: var(--course-text-lead);
-  line-height: 1.5556;
-  font-weight: 400;
-  overflow-wrap: normal;
-}
-
-body:not(.route-page, .calculator-page) .hero .proof > span {
-  color: inherit;
-  font: inherit;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-body:not(.route-page, .calculator-page) .hero .proof > span::after {
-  content: ': ';
-}
-
-body:not(.route-page, .calculator-page) .hero .proof strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-body:not(.route-page, .calculator-page) .hero .proof strong[data-output='long'] {
-  color: var(--ink);
-  font-size: var(--course-text-body);
-  font-weight: 400;
-}
-
-body:not(.route-page, .calculator-page) .hero-actions {
-  order: 3;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--course-space-3) var(--course-space-6);
-  margin-block-start: var(--course-space-6);
-  max-width: var(--course-measure);
-}
-
-body:not(.route-page, .calculator-page) .hero-actions .model-role {
-  flex-basis: 100%;
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--course-text-small);
-  line-height: 1.4286;
-}
-
-body:not(.route-page, .calculator-page) .hero-summary {
-  order: 4;
-  margin-block-start: var(--course-space-6);
-  max-width: var(--course-measure);
-  color: var(--muted);
-  font-size: var(--course-text-body);
-  line-height: 1.625;
-  overflow-wrap: anywhere;
-}
-
-body:not(.route-page, .calculator-page) .hero > div > #course-why {
-  order: 5;
-  margin-block-start: var(--course-space-4);
-  max-width: var(--course-measure);
-  color: var(--ink);
-  font-size: var(--course-text-body);
-  line-height: 1.625;
-}
-
-@media (width >= 760px) {
-body:not(.route-page, .calculator-page) .hero {
-    padding-block: var(--course-space-12);
-  }
-}
-
-@media (width >= 1280px) {
-body:not(.route-page, .calculator-page) .hero {
-    display: grid;
-    grid-template-columns: 232px minmax(0, 1fr);
-    column-gap: var(--course-space-12);
-    align-items: start;
+  :root {
+    color-scheme: light;
+    --paper: var(--course-paper-1);
+    --raised: var(--course-paper-1);
+    --quiet: var(--course-paper-0);
+    --ink: var(--course-ink-strong);
+    --muted: var(--course-ink-muted);
+    --line: var(--course-line);
+    --line-strong: var(--course-line-strong);
+    --line-control: var(--course-line-control);
+    --green: var(--course-green);
+    --green-soft: var(--course-green-soft);
+    --blue: var(--course-blue);
+    --blue-soft: var(--course-blue-soft);
+    --amber: var(--course-amber);
+    --coral: var(--course-risk);
+    --graphite: var(--course-graphite);
+    --display: var(--course-font-body);
+    --body: var(--course-font-body);
+    --utility: var(--course-font-mono);
+    --accent: var(--green);
+    --accent-soft: var(--green-soft);
+    font-family: var(--body);
   }
 
-body:not(.route-page, .calculator-page) .hero > *,
-body:not(.route-page, .calculator-page) .hero > div > * {
-    grid-column: 2;
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
   }
-}
 
-body:not(.route-page, .calculator-page) .grid {
-  display: grid;
-  gap: var(--course-space-6);
-}
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: auto;
+    scrollbar-color: var(--course-line-control) transparent;
+  }
 
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) .card {
-  min-width: 0;
-}
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: var(--course-text-body);
+    line-height: 1.625;
+    -webkit-tap-highlight-color: color-mix(in srgb, var(--course-green) 12%, transparent);
+  }
 
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) .chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--course-space-2);
-  margin-block-start: var(--course-space-3);
-}
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) h1,
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) h2,
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) h3,
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) h4,
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) h5,
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) h6,
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) p,
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) ul,
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) ol,
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) dl,
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) dd,
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) figure {
+    margin: 0;
+  }
 
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) .chip {
-  padding: 2px var(--course-space-2);
-  border-radius: var(--course-radius-xs);
-  background: var(--quiet);
-  color: var(--ink);
-  font-size: var(--course-text-note);
-  font-weight: 600;
-  line-height: 1.5385;
-}
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) h1,
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) h2,
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) h3 {
+    font-weight: 700;
+    text-wrap: balance;
+  }
 
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) .check {
-  display: grid;
-  gap: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) h1 {
+    font-size: var(--course-text-h1-xs);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
 
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) .check li {
-  position: relative;
-  padding-block: var(--course-space-3);
-  padding-inline-start: calc(var(--course-space-6) + var(--course-space-3));
-  cursor: pointer;
-}
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) h2 {
+    font-size: var(--course-text-h1-xs);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
 
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) .check li + li {
-  margin-block-start: 0;
-  border-block-start: 1px solid var(--line);
-}
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) h3 {
+    font-size: var(--course-text-h3);
+    line-height: 1.2727;
+    letter-spacing: -0.01em;
+  }
 
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) .check li:hover {
-  color: var(--course-green-deep);
-}
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) h4,
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) h5,
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) h6 {
+    font-size: var(--course-text-body);
+    font-weight: 600;
+    line-height: 1.5;
+  }
 
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) .warning {
-  padding: var(--course-space-4);
-  border-inline-start: 0;
-  border-radius: var(--course-radius-sm);
-  background: var(--quiet);
-  color: var(--ink);
-  font-size: var(--course-text-small);
-  line-height: 1.4286;
-}
+  @media (width >= 760px) {
+    body:not(.route-page, .calculator-page, [data-stage='metarepo']) h2 {
+      font-size: var(--course-text-h1-s);
+      line-height: 1.2;
+    }
+  }
 
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) .footer-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--course-space-3) var(--course-space-6);
-  margin-block-start: var(--course-space-12);
-  padding-block-start: var(--course-space-6);
-  border-block-start: 1px solid var(--line);
-  font-size: var(--course-text-small);
-  line-height: 1.4286;
-}
+  @media (width >= 1024px) {
+    body:not(.route-page, .calculator-page, [data-stage='metarepo']) h1 {
+      font-size: var(--course-text-h1);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+  }
 
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) .footer-nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
+  :lang(he) :is(h1, h2, h3) {
+    letter-spacing: 0;
+  }
 
-@media (width < 760px) {
-body:not(.route-page, .calculator-page, [data-stage='metarepo']) .footer-nav {
+  .route-page .shell :where(p, li) {
+    max-width: 70ch;
+  }
+
+  ul,
+  ol {
+    padding-inline-start: var(--course-space-6);
+  }
+
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) :where(#guide-content) li + li {
+    margin-block-start: var(--course-space-4);
+  }
+
+  /* A phone link is padded to touch height: a list item gives its text a little
+   padding, so the padded link stays inside the item's box. */
+  body:not(.route-page, .calculator-page, [data-stage='metarepo'])
+    :where(#guide-content)
+    :is(ol, ul)
+    > li {
+    padding-block: var(--course-space-1);
+  }
+
+  a {
+    color: var(--course-green);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    overflow-wrap: anywhere;
+  }
+
+  a:hover {
+    color: var(--course-green-deep);
+    text-decoration-thickness: 2px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--course-blue);
+    outline-offset: 2px;
+    border-radius: var(--course-radius-xs);
+  }
+
+  code,
+  kbd {
+    padding-block: 0;
+    padding-inline: var(--course-space-1);
+    border-radius: var(--course-radius-xs);
+    background: var(--quiet);
+    color: var(--ink);
+    font-family: var(--utility);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+    overflow-wrap: anywhere;
+  }
+
+  /* A name with a long part (renderer/text/name-breaks.ts) is smaller on a phone, so its extension stays with it. */
+  code.code--long {
+    font-size: min(var(--course-text-small), max(0.75rem, 3.3vw));
+  }
+
+  pre {
+    margin: 0;
+    padding: var(--course-space-3) var(--course-space-4);
+    overflow-x: auto;
+    border-radius: var(--course-radius-sm);
+    background: var(--quiet);
+    color: var(--ink);
+    font-family: var(--utility);
+    font-size: var(--course-text-small);
+    line-height: 1.5714;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  pre code {
+    padding: 0;
+    background: none;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) img,
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) svg,
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) video {
+    max-width: 100%;
+  }
+
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) .ico {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  body:not(.route-page, .calculator-page) .shell {
+    width: min(1376px, calc(100% - (2 * var(--course-page-gutter))));
+    margin-inline: auto;
+    padding-block: 0 var(--course-space-16);
+  }
+
+  body:not(.route-page, .calculator-page) .hero {
+    display: flex;
     flex-direction: column;
     align-items: flex-start;
+    padding-block: var(--course-space-6);
   }
-}
+
+  body:not(.route-page, .calculator-page) .hero > div {
+    display: contents;
+  }
+
+  body:not(.route-page, .calculator-page) .hero h1 {
+    order: 1;
+    max-width: 20em;
+    overflow-wrap: normal;
+    hyphens: manual;
+  }
+
+  body:not(.route-page, .calculator-page) .hero .proof {
+    order: 2;
+    margin-block-start: var(--course-space-3);
+    max-width: var(--course-measure);
+    color: var(--muted);
+    font-size: var(--course-text-lead);
+    line-height: 1.5556;
+    font-weight: 400;
+    overflow-wrap: normal;
+  }
+
+  body:not(.route-page, .calculator-page) .hero .proof > span {
+    color: inherit;
+    font: inherit;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  body:not(.route-page, .calculator-page) .hero .proof > span::after {
+    content: ': ';
+  }
+
+  body:not(.route-page, .calculator-page) .hero .proof strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  body:not(.route-page, .calculator-page) .hero .proof strong[data-output='long'] {
+    color: var(--ink);
+    font-size: var(--course-text-body);
+    font-weight: 400;
+  }
+
+  body:not(.route-page, .calculator-page) .hero-actions {
+    order: 3;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--course-space-3) var(--course-space-6);
+    margin-block-start: var(--course-space-6);
+    max-width: var(--course-measure);
+  }
+
+  body:not(.route-page, .calculator-page) .hero-actions .model-role {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  body:not(.route-page, .calculator-page) .hero-summary {
+    order: 4;
+    margin-block-start: var(--course-space-6);
+    max-width: var(--course-measure);
+    color: var(--muted);
+    font-size: var(--course-text-body);
+    line-height: 1.625;
+    overflow-wrap: anywhere;
+  }
+
+  body:not(.route-page, .calculator-page) .hero > div > #course-why {
+    order: 5;
+    margin-block-start: var(--course-space-4);
+    max-width: var(--course-measure);
+    color: var(--ink);
+    font-size: var(--course-text-body);
+    line-height: 1.625;
+  }
+
+  @media (width >= 760px) {
+    body:not(.route-page, .calculator-page) .hero {
+      padding-block: var(--course-space-12);
+    }
+  }
+
+  @media (width >= 1280px) {
+    body:not(.route-page, .calculator-page) .hero {
+      display: grid;
+      grid-template-columns: 232px minmax(0, 1fr);
+      column-gap: var(--course-space-12);
+      align-items: start;
+    }
+
+    body:not(.route-page, .calculator-page) .hero > *,
+    body:not(.route-page, .calculator-page) .hero > div > * {
+      grid-column: 2;
+    }
+  }
+
+  body:not(.route-page, .calculator-page) .grid {
+    display: grid;
+    gap: var(--course-space-6);
+  }
+
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) .card {
+    min-width: 0;
+  }
+
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--course-space-2);
+    margin-block-start: var(--course-space-3);
+  }
+
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) .chip {
+    padding: 2px var(--course-space-2);
+    border-radius: var(--course-radius-xs);
+    background: var(--quiet);
+    color: var(--ink);
+    font-size: var(--course-text-note);
+    font-weight: 600;
+    line-height: 1.5385;
+  }
+
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) .check {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) .check li {
+    position: relative;
+    padding-block: var(--course-space-3);
+    padding-inline-start: calc(var(--course-space-6) + var(--course-space-3));
+    cursor: pointer;
+  }
+
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) .check li + li {
+    margin-block-start: 0;
+    border-block-start: 1px solid var(--line);
+  }
+
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) .check li:hover {
+    color: var(--course-green-deep);
+  }
+
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) .warning {
+    padding: var(--course-space-4);
+    border-inline-start: 0;
+    border-radius: var(--course-radius-sm);
+    background: var(--quiet);
+    color: var(--ink);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--course-space-3) var(--course-space-6);
+    margin-block-start: var(--course-space-12);
+    padding-block-start: var(--course-space-6);
+    border-block-start: 1px solid var(--line);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+
+  body:not(.route-page, .calculator-page, [data-stage='metarepo']) .footer-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  @media (width < 760px) {
+    body:not(.route-page, .calculator-page, [data-stage='metarepo']) .footer-nav {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
 }
 
 @layer overrides {
-body:not(.route-page, .calculator-page) .hero-actions .btn--link {
-  min-height: 44px;
-  padding-inline: 0;
-}
-@media (width < 480px) {
-  body:not(.route-page, .calculator-page) .hero h1 {
-    font-size: var(--course-text-h1-xs);
+  body:not(.route-page, .calculator-page) .hero-actions .btn--link {
+    min-height: 44px;
+    padding-inline: 0;
   }
-}
+  @media (width < 480px) {
+    body:not(.route-page, .calculator-page) .hero h1 {
+      font-size: var(--course-text-h1-xs);
+    }
+  }
 }

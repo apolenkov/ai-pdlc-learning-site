@@ -20,6 +20,14 @@ const track = (readyState: number, cues: { length: number } | null): TrackModel 
   cues,
 });
 
+/** Contract model of an image element that reports a load through the src setter. */
+interface PosterModel {
+  naturalWidth: number;
+  onload: (() => void) | null;
+  onerror: (() => void) | null;
+  src: string;
+}
+
 await test('trackOk requires a loaded track with parsed cues, not a .vtt URL', () => {
   assert.equal(trackOk(null), false);
   assert.equal(trackOk(undefined), false, 'no track element at all');
@@ -69,17 +77,24 @@ const runProbe = async (model: TrackModel): Promise<{ ok: boolean; why: string }
       selector === 'button[data-chapter]' ? [1, 2, 3, 4] : [],
     getBoundingClientRect: () => ({ top: 100 }),
   };
-  class Poster {
-    naturalWidth = 1;
-    onload: (() => void) | null = null;
-    onerror: (() => void) | null = null;
-    set src(_value: string) {
-      setTimeout(() => this.onload?.(), 0);
-    }
+  /** A poster that loads at once: the browser needs a constructor, so a plain function returns the model. */
+  function createPoster(): PosterModel {
+    const poster: PosterModel = {
+      naturalWidth: 1,
+      onload: null,
+      onerror: null,
+      get src(): string {
+        return '';
+      },
+      set src(_value: string) {
+        setTimeout(() => poster.onload?.(), 0);
+      },
+    };
+    return poster;
   }
   const context = {
     document: { getElementById: (id: string) => (id === 'lesson-video' ? section : null) },
-    Image: Poster,
+    Image: createPoster,
     innerHeight: 900,
     setTimeout,
     Date,

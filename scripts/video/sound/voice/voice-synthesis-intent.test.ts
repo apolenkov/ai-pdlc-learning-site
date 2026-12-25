@@ -35,7 +35,12 @@ await test('voice-intent refuses a missing block without --synthesize and writes
   ]);
   const before = await snapshot(ws.video);
   const result = runScript(ws, 'voice-intent.ts', ['--only=i1']);
-  await assertRefusedWithoutWrites(ws, result, before, 'i1', '--synthesize');
+  await assertRefusedWithoutWrites({
+    ws,
+    result,
+    before,
+    needles: ['i1', '--synthesize'],
+  });
   assert.match(outputOf(result), /блоки\s+2\b/);
   await assertNoVoiceRunFiles(ws);
 });
@@ -48,7 +53,12 @@ await test('voice-intent refuses a changed scene without --overwrite-scenes', as
   ]);
   const before = await snapshot(ws.video);
   const result = runScript(ws, 'voice-intent.ts', ['--only=i1']);
-  await assertRefusedWithoutWrites(ws, result, before, 'i1', '--overwrite-scenes');
+  await assertRefusedWithoutWrites({
+    ws,
+    result,
+    before,
+    needles: ['i1', '--overwrite-scenes'],
+  });
   assert.match(outputOf(result), /сцены\s+2\b/);
   assert.ok(!outputOf(result).includes('--synthesize'));
   await assertNoVoiceRunFiles(ws);
@@ -62,7 +72,12 @@ await test('voice-intent does not overwrite a changed scene with --synthesize', 
   ]);
   const before = await snapshot(ws.video);
   const result = runScript(ws, 'voice-intent.ts', ['--only=i1', '--synthesize']);
-  await assertRefusedWithoutWrites(ws, result, before, '--overwrite-scenes');
+  await assertRefusedWithoutWrites({
+    ws,
+    result,
+    before,
+    needles: ['--overwrite-scenes'],
+  });
   await assertNoVoiceRunFiles(ws);
 });
 
@@ -83,7 +98,12 @@ await test('voice-intent reports missing blocks and changed scenes in one refusa
   ]);
   const before = await snapshot(ws.video);
   const result = runScript(ws, 'voice-intent.ts', ['--only=i1']);
-  await assertRefusedWithoutWrites(ws, result, before, 'i1', '--synthesize', '--overwrite-scenes');
+  await assertRefusedWithoutWrites({
+    ws,
+    result,
+    before,
+    needles: ['i1', '--synthesize', '--overwrite-scenes'],
+  });
   assert.match(outputOf(result), /блоки\s+2\b/);
   assert.match(outputOf(result), /сцены\s+3\b/);
   await assertNoVoiceRunFiles(ws);
@@ -99,14 +119,12 @@ await test('voice-intent reports every selected film in one refusal', async () =
   ]);
   const before = await snapshot(ws.video);
   const result = runScript(ws, 'voice-intent.ts', ['--only=i1,i2']);
-  await assertRefusedWithoutWrites(
+  await assertRefusedWithoutWrites({
     ws,
     result,
     before,
-    'i1: блоки 1',
-    'i2: блоки 1',
-    '--synthesize',
-  );
+    needles: ['i1: блоки 1', 'i2: блоки 1', '--synthesize'],
+  });
   await assertNoVoiceRunFiles(ws);
 });
 
@@ -151,7 +169,12 @@ await test('voice-intent refuses a block available from the raw take without --s
   ]);
   const before = await snapshot(ws.video);
   const result = runScript(ws, 'voice-intent.ts', ['--only=i1']);
-  await assertRefusedWithoutWrites(ws, result, before, 'i1', '--synthesize');
+  await assertRefusedWithoutWrites({
+    ws,
+    result,
+    before,
+    needles: ['i1', '--synthesize'],
+  });
   await assertNoVoiceRunFiles(ws);
 });
 
@@ -163,7 +186,12 @@ await test('voice-intent refuses a missing raw take with an existing scene even 
   ]);
   const before = await snapshot(ws.video);
   const result = runScript(ws, 'voice-intent.ts', ['--only=i1', '--synthesize']);
-  await assertRefusedWithoutWrites(ws, result, before, 'i1', '--overwrite-scenes');
+  await assertRefusedWithoutWrites({
+    ws,
+    result,
+    before,
+    needles: ['i1', '--overwrite-scenes'],
+  });
   assert.match(outputOf(result), /сцены\s+2\b/);
   await assertNoVoiceRunFiles(ws);
 });
@@ -216,5 +244,10 @@ await test('voice-intent checks restored sources first, --synthesize does not sk
   await writeManifest(ws, 'block-i1', 'vo/block-1.mp3');
   const before = await snapshot(ws.video);
   const result = runScript(ws, 'voice-intent.ts', ['--only=i1', '--synthesize']);
-  await assertRefusedWithoutWrites(ws, result, before, 'video:fetch-sources');
+  await assertRefusedWithoutWrites({
+    ws,
+    result,
+    before,
+    needles: ['video:fetch-sources'],
+  });
 });

@@ -11,14 +11,18 @@ const tracks = async (): Promise<string[]> => {
   const blocks = (await readdir(FILM_ROOT, { withFileTypes: true })).filter(
     (entry) => entry.isDirectory() && entry.name.startsWith('block-'),
   );
-  const found: string[] = [];
-  for (const block of blocks) {
-    for (const file of await readdir(join(FILM_ROOT, block.name)))
-      if (file.endsWith('.vtt')) found.push(join(FILM_ROOT, block.name, file));
-  }
-  for (const file of await readdir(PLAYER_TRACKS))
-    if (file.endsWith('.vtt')) found.push(join(PLAYER_TRACKS, file));
-  return found;
+  const filmTracks = await Promise.all(
+    blocks.map(async (block) => {
+      const files = await readdir(join(FILM_ROOT, block.name));
+      return files
+        .filter((file) => file.endsWith('.vtt'))
+        .map((file) => join(FILM_ROOT, block.name, file));
+    }),
+  );
+  const playerTracks = (await readdir(PLAYER_TRACKS))
+    .filter((file) => file.endsWith('.vtt'))
+    .map((file) => join(PLAYER_TRACKS, file));
+  return [...filmTracks.flat(), ...playerTracks];
 };
 
 await test('no caption line of any film ends with a short preposition', async () => {

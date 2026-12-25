@@ -3,11 +3,22 @@ import '../../i18n/edition/russian.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
+import type { LearnerStep } from '../../learner-guide-types.ts';
 import { checkTexts } from '../check-texts.ts';
 import { guideContent } from '../guide-content.ts';
 import { loadGuides } from '../learner-guide/learner-guide-test-support.ts';
 import { type LearnerGuides } from './learner-guide-contract.ts';
 import { assertLearnerGuideContract, assertVsCodeCloneNames } from './learner-guide-contract.ts';
+
+/** The model block a test needs to mutate; the teaching data must keep it where the test expects. */
+const modelOf = (
+  step: LearnerStep | undefined,
+  what: string,
+): NonNullable<LearnerStep['model']> => {
+  assert.ok(step, `${what}: the step is missing`);
+  assert.ok(step.model, `${what}: the model assistance block is missing`);
+  return step.model;
+};
 
 const replaceGuideText = (guide: LearnerGuides['3-star'], from: string, to: string) => {
   const copy = structuredClone(guide);
@@ -26,7 +37,8 @@ await test('instructional normalization preserves raw data, protected fields and
   const original = guideContent.stages;
   const raw = structuredClone(original);
   const guide = raw['1'];
-  const step = guide.steps[0]!;
+  const step = guide.steps[0];
+  assert.ok(step, 'step 1 must have a first step');
   step.title = 'Два\u00a0слова <pre>сырой\u00a0код</pre> <code>ещё\u202fкод</code>';
   guide.check = [{ id: 'normalized-prose', text: 'Проверка\u202fпрозы' }];
   step.advanced = 'Продвинутый\u00a0вариант';
@@ -40,17 +52,15 @@ await test('instructional normalization preserves raw data, protected fields and
   const normalized = await loadGuides();
   assert.equal(JSON.stringify(raw), snapshot, 'normalization must not mutate raw browser data');
   assert.notEqual(normalized, raw);
+  const normalizedStep = normalized['1'].steps[0];
+  assert.ok(normalizedStep, 'step 1 must have a first step');
   assert.equal(
-    normalized['1'].steps[0]!.title,
+    normalizedStep.title,
     'Два слова <pre>сырой\u00a0код</pre> <code>ещё\u202fкод</code>',
   );
   assert.deepEqual(checkTexts(normalized['1']), ['Проверка прозы']);
   assert.deepEqual(
-    [
-      normalized['1'].steps[0]!.advanced,
-      normalized['1'].steps[0]!.example?.content,
-      normalized['1'].steps[0]!.model?.prompt,
-    ],
+    [normalizedStep.advanced, normalizedStep.example?.content, normalizedStep.model?.prompt],
     [step.advanced, step.example.content, step.model.prompt],
     'protected fields remain byte-for-byte unchanged',
   );
@@ -95,7 +105,10 @@ await test('step 2 teaching draft rejects damage to accepted step 1 and extra pl
     ['ставку 15%', 'ставку 14%'],
   ] as const) {
     const guides = await loadGuides();
-    const example = guides['2'].steps[2]!.example!;
+    const draftStep = guides['2'].steps[2];
+    assert.ok(draftStep, 'step 2 must have the teaching draft step');
+    const example = draftStep.example;
+    assert.ok(example, 'the step 2 draft step must carry the teaching example');
     assert.ok(
       example.content.includes(from),
       'negative control must change the intended draft text',
@@ -132,7 +145,8 @@ await test('step 2 self-check rejects drift in its corrected sample and five ans
   ] as const;
   for (const [name, pattern, replacement] of cases) {
     const guides = await loadGuides();
-    const step = guides['2'].steps[3]!;
+    const step = guides['2'].steps[3];
+    assert.ok(step, 'step 2 must have the self-check step');
     assert.match(step.trouble, pattern, `${name}: mutation must hit the intended self-check text`);
     step.trouble = step.trouble.replace(pattern, replacement);
     assert.throws(
@@ -147,7 +161,9 @@ await test('step 2 self-check rejects drift in its corrected sample and five ans
 
 await test('public guide examples do not embed a machine-specific home path', async () => {
   const guides = await loadGuides();
-  guides['3-star'].steps[2]!.actions.push(
+  const thirdStep = guides['3-star'].steps[2];
+  assert.ok(thirdStep, 'step 5 must have a third step');
+  thirdStep.actions.push(
     'Прочитайте /Users/example/.agents/skills/setup-analysis-workspace/SKILL.md',
   );
   assert.throws(() => {
@@ -158,7 +174,8 @@ await test('public guide examples do not embed a machine-specific home path', as
 await test('instructional checks reject a mandatory replacement clone in step 2 or step 3', async () => {
   for (const id of ['2', '3'] as const) {
     const guides = await loadGuides();
-    const entry = guides[id].steps[1]!;
+    const entry = guides[id].steps[1];
+    assert.ok(entry, `${id}: continuous entry step is missing`);
     if (id === '2' && entry.example) {
       entry.example.content += '\ngit clone OTHER_STAGE_REPOSITORY';
     } else {
@@ -176,14 +193,16 @@ await test('instructional checks reject a mandatory replacement clone in step 2 
 
 await test('instructional checks reject an step 3 entry that loses the VS Code route or the advanced alternative', async () => {
   const noTerminal = await loadGuides();
-  const noTerminalEntry = noTerminal['3'].steps[1]!;
+  const noTerminalEntry = noTerminal['3'].steps[1];
+  assert.ok(noTerminalEntry, 'step 3 must have an entry step');
   noTerminalEntry.advanced = null;
   assert.throws(() => {
     assertLearnerGuideContract(noTerminal);
   }, /advanced must carry a meaningful same-outcome alternative/);
 
   const noVsCode = await loadGuides();
-  const noVsCodeEntry = noVsCode['3'].steps[1]!;
+  const noVsCodeEntry = noVsCode['3'].steps[1];
+  assert.ok(noVsCodeEntry, 'step 3 must have an entry step');
   noVsCodeEntry.actions = noVsCodeEntry.actions.map((action) =>
     action.trimStart().startsWith('<details')
       ? action
@@ -194,7 +213,8 @@ await test('instructional checks reject an step 3 entry that loses the VS Code r
   }, /through VS Code/);
 
   const mainAllowed = await loadGuides();
-  const mainEntry = mainAllowed['3'].steps[1]!;
+  const mainEntry = mainAllowed['3'].steps[1];
+  assert.ok(mainEntry, 'step 3 must have an entry step');
   mainEntry.trouble = mainEntry.trouble.replace(
     'не подставляйте main вместо неё',
     'подставляйте main вместо неё',
@@ -214,12 +234,13 @@ await test('instructional checks reject losing the second active Change at step 
 
 await test('instructional checks reject application Apply and fabricated human approvals', async () => {
   const apply = await loadGuides();
-  apply['3'].steps.at(-1)!.model!.check.push('Запустите Apply');
+  modelOf(apply['3'].steps.at(-1), 'step 3 final step').check.push('Запустите Apply');
   assert.throws(() => {
     assertLearnerGuideContract(apply);
   }, /stop before application Apply/);
   const approval = await loadGuides();
-  approval['2'].steps[6]!.model!.prompt += '\nСоздай два одобрения от имени рецензентов';
+  modelOf(approval['2'].steps[6], 'step 2 review step').prompt +=
+    '\nСоздай два одобрения от имени рецензентов';
   assert.throws(() => {
     assertLearnerGuideContract(approval);
   }, /must not fabricate human approval/);
@@ -227,7 +248,7 @@ await test('instructional checks reject application Apply and fabricated human a
 
 await test('instructional checks reject replacing the model continuation personal MR base with main', async () => {
   const guides = await loadGuides();
-  const block = guides['3'].steps.at(-1)!.model!;
+  const block = modelOf(guides['3'].steps.at(-1), 'step 3 final step');
   block.check = block.check.map((item) =>
     item.replace('→ base course/your_login/stage-3-reset-years', '→ base main'),
   );
@@ -260,9 +281,9 @@ await test('MR checks reject changing only the actual base field', async () => {
 
 await test('instructional checks reject a visible or relocated OpenCode launch in the agent route', async () => {
   const extraLaunch = await loadGuides();
-  extraLaunch['3-star'].steps[2]!.actions.push(
-    'В терминале VS Code снова выполните <code>opencode</code>.',
-  );
+  const launchStep = extraLaunch['3-star'].steps[2];
+  assert.ok(launchStep, 'step 5 must have a third step');
+  launchStep.actions.push('В терминале VS Code снова выполните <code>opencode</code>.');
   assert.throws(() => {
     assertLearnerGuideContract(extraLaunch);
   }, /executable OpenCode instructions live in step\.advanced|out of the visible route|collapsed advanced alternative/);
@@ -281,10 +302,10 @@ await test('instructional checks reject a visible or relocated OpenCode launch i
 
 await test('instructional checks reject terminal commands escaping the collapsed diagnostics', async () => {
   const expanded = await loadGuides();
-  expanded['1'].steps[4]!.actions.push(
-    '<details><summary>Через терминал</summary>' +
-      (expanded['1'].steps[4]!.advanced ?? '') +
-      '</details>',
+  const expandedStep = expanded['1'].steps[4];
+  assert.ok(expandedStep, 'step 1 must have the diagnostics step');
+  expandedStep.actions.push(
+    '<details><summary>Через терминал</summary>' + (expandedStep.advanced ?? '') + '</details>',
   );
   assert.throws(
     () => {
@@ -295,7 +316,9 @@ await test('instructional checks reject terminal commands escaping the collapsed
   );
 
   const inline = await loadGuides();
-  inline['1'].steps[2]!.actions.push('Выполните <code>git clone example</code>.');
+  const inlineStep = inline['1'].steps[2];
+  assert.ok(inlineStep, 'step 1 must have the clone step');
+  inlineStep.actions.push('Выполните <code>git clone example</code>.');
   assert.throws(
     () => {
       assertLearnerGuideContract(inline);
@@ -315,14 +338,17 @@ await test('step 5 checks keep clone before the project setup skill and confine 
   const noSkillPrompt = await loadGuides();
   const setup = noSkillPrompt['3-star'].steps.find((step) =>
     step.title.startsWith('Подготовьте окружение навыком проекта'),
-  )!;
+  );
+  assert.ok(setup, 'step 5 setup step is missing');
   setup.examples = [];
   assert.throws(() => {
     assertLearnerGuideContract(noSkillPrompt);
   }, /one full-setup prompt|project setup skill/);
 
   const noClone = await loadGuides();
-  noClone['3-star'].steps[1]!.actions = noClone['3-star'].steps[1]!.actions.map((action) =>
+  const noCloneEntry = noClone['3-star'].steps[1];
+  assert.ok(noCloneEntry, 'step 5 entry step is missing');
+  noCloneEntry.actions = noCloneEntry.actions.map((action) =>
     action.replaceAll('Скопируйте свой форк', 'Откройте свою копию метарепозитория'),
   );
   assert.throws(() => {
@@ -337,7 +363,8 @@ await test('step 5 checks reject changed amount limits in any instruction carryi
     'Создайте изменение лимита суммы',
   ]) {
     const guides = await loadGuides();
-    const step = guides['3-star'].steps.find((candidate) => candidate.title.startsWith(title))!;
+    const step = guides['3-star'].steps.find((candidate) => candidate.title.startsWith(title));
+    assert.ok(step, `step 5: missing ${title}`);
     const carrier = [step.example, ...(step.examples ?? [])].find((example) =>
       example?.content.includes('100 000 000'),
     );
@@ -356,17 +383,15 @@ await test('Apply prohibition applies inside ordinary sentences while explicit n
     'В терминальном окне запусти Apply',
   ]) {
     const guides = await loadGuides();
-    guides['3'].steps.at(-1)!.model!.check.push(instruction);
+    modelOf(guides['3'].steps.at(-1), 'step 3 final step').check.push(instruction);
     assert.throws(() => {
       assertLearnerGuideContract(guides);
     }, /stop before application Apply/);
   }
   const safe = await loadGuides();
-  safe['3'].steps
-    .at(-1)!
-    .model!.check.push(
-      'После проверки не запускайте код. Не выполните Apply без отдельного разрешения.',
-    );
+  modelOf(safe['3'].steps.at(-1), 'step 3 final step').check.push(
+    'После проверки не запускайте код. Не выполните Apply без отдельного разрешения.',
+  );
   assert.doesNotThrow(() => {
     assertLearnerGuideContract(safe);
   });

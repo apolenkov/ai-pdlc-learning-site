@@ -5,10 +5,12 @@ import { resolve } from 'node:path';
 import { promisify } from 'node:util';
 
 import { CAPTION_LANGUAGES } from '../captions/delivery/caption-delivery.ts';
+import type { Voice } from '../pilot/pilot-video-manifest.ts';
 import { GUIDE_VIDEO_DIR, sha256 } from '../release/video-manifest.ts';
 import {
   COURSE_FILM_MEDIA,
   COURSE_FILM_VOICES,
+  type CourseFilm,
   filmVideo,
   readCourseFilms,
 } from './course-film-catalog.ts';
@@ -16,14 +18,18 @@ import { addCourseFilmEditions } from './course-film-pages.ts';
 
 const run = promisify(execFile);
 
+/** Two pitches a listener can tell apart, so a switched voice is audible: 440 Hz and 660 Hz. */
+const RU_TONE_HZ = 440;
+const EN_TONE_HZ = 660;
+
 /** Two seconds of one picture with two different voices, as the published pairs are built. */
 export async function makeFilmPair(dir: string): Promise<{ ru: string; en: string }> {
   const picture = ['-f', 'lavfi', '-i', 'testsrc=size=320x180:rate=30:duration=2'];
   const codec = ['-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-c:a', 'aac'];
   const pair = { ru: resolve(dir, 'pair.ru.mp4'), en: resolve(dir, 'pair.en.mp4') };
   for (const [file, tone] of [
-    [pair.ru, 440],
-    [pair.en, 660],
+    [pair.ru, RU_TONE_HZ],
+    [pair.en, EN_TONE_HZ],
   ] as const)
     await run('ffmpeg', [
       ...['-v', 'error', '-y', ...picture],
@@ -31,6 +37,25 @@ export async function makeFilmPair(dir: string): Promise<{ ru: string; en: strin
       ...[...codec, '-shortest', file],
     ]);
   return pair;
+}
+
+/** One voice of a film in the download cache: a film with separate voices is really cut by ffmpeg,
+ * so it needs the real media, and every cached copy is pinned to the bytes the manifest will name. */
+async function cachedEdition({
+  film,
+  voice,
+  cache,
+}: {
+  film: CourseFilm;
+  voice: Voice;
+  cache: string;
+}) {
+  const asset = film.editions[voice].video;
+  const bytes = film.delivery
+    ? await readFile(resolve(cache, `pair.${voice}.mp4`))
+    : Buffer.from(`synthetic ${asset.file}`);
+  await writeFile(resolve(cache, asset.file), bytes);
+  return { ...asset, size: bytes.length, sha256: sha256(bytes) };
 }
 
 export async function addCourseFilmFixture(
@@ -41,20 +66,13 @@ export async function addCourseFilmFixture(
   const films = await readCourseFilms(source);
   const cache = resolve(root, GUIDE_VIDEO_DIR);
   await mkdir(cache, { recursive: true });
-  const pair = await makeFilmPair(cache);
+  await makeFilmPair(cache);
   for (const film of films) {
     const folder = resolve(root, 'video', film.name);
     await mkdir(folder, { recursive: true });
     await symlink(film.source, resolve(folder, 'course-film'));
-    for (const voice of COURSE_FILM_VOICES) {
-      const asset = film.editions[voice].video;
-      // A film with separate voices is really cut by ffmpeg, so it needs real media.
-      const bytes = film.delivery
-        ? await readFile(pair[voice])
-        : Buffer.from(`synthetic ${asset.file}`);
-      await writeFile(resolve(cache, asset.file), bytes);
-      film.editions[voice].video = { ...asset, size: bytes.length, sha256: sha256(bytes) };
-    }
+    for (const voice of COURSE_FILM_VOICES)
+      film.editions[voice].video = await cachedEdition({ film, voice, cache });
     await writeFile(resolve(folder, 'course-film.json'), JSON.stringify(film));
   }
   await addCourseFilmEditions(site, root);
@@ -64,13 +82,22 @@ export async function addCourseFilmFixture(
   return resolve(site, COURSE_FILM_MEDIA, filmVideo(landing, 'ru'));
 }
 
-export function localizedLandingFixture(
-  base: string,
-  video: string,
-  captions: string,
-  chapters: string,
-  lang: 'en' | 'he' | 'ru',
-): string {
+/** A landing page in one locale: the player tag with the tracks of that locale. */
+export interface LandingFixture {
+  base: string;
+  video: string;
+  captions: string;
+  chapters: string;
+  lang: 'en' | 'he' | 'ru';
+}
+
+export function localizedLandingFixture({
+  base,
+  video,
+  captions,
+  chapters,
+  lang,
+}: LandingFixture): string {
   const tracks = CAPTION_LANGUAGES.map(
     (code) =>
       `<track kind="subtitles" srclang="${code}" src="${base}${captions}"${code === lang ? ' default' : ''}>`,

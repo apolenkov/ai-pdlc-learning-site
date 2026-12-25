@@ -10,12 +10,10 @@ import { stripTypeScriptTypes } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };
-
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const [n, cmd, ...rest] = process.argv.slice(2);
-const pad = /^\d+$/.test(n || '') ? String(n).padStart(2, '0') : n;
-if (!/^((t)?\d+|0[bm])$/.test(n || '') || !['check', 'snapshot', 'render'].includes(cmd!)) {
+const [n = '', cmd = '', ...rest] = process.argv.slice(2);
+const pad = /^\d+$/.test(n) ? n.padStart(2, '0') : n;
+if (!/^((t)?\d+|0[bm])$/.test(n) || !['check', 'snapshot', 'render'].includes(cmd)) {
   console.error(
     'Использование: node tools/scene.ts <N> <check|snapshot|render> [аргументы hyperframes]',
   );
@@ -24,14 +22,16 @@ if (!/^((t)?\d+|0[bm])$/.test(n || '') || !['check', 'snapshot', 'render'].inclu
 const manifest: { id?: string; n: string | number; kind?: string }[] = JSON.parse(
   readFileSync(`${root}/scenes.json`, 'utf8'),
 );
-const entry = manifest.find((s) => (s.id || String(s.n).padStart(2, '0')) === pad);
+const entry = manifest.find(
+  (s) => (s.id === undefined || s.id === '' ? String(s.n).padStart(2, '0') : s.id) === pad,
+);
 if (!entry) throw new Error(`Сцена ${pad} не найдена`);
 const dir = `${root}/work/scene-${pad}`;
 rmSync(dir, { recursive: true, force: true });
 mkdirSync(dir, { recursive: true });
 // Intros use only fonts, GSAP and kit.
 const lean = (src: string) =>
-  !/\/compositions\/scene-/.test(src) || src.includes(`/compositions/scene-${pad}.`);
+  !src.includes('/compositions/scene-') || src.includes(`/compositions/scene-${pad}.`);
 const leanAssets = (src: string) => !/\/assets\/(rec|vo[^/]*)(\/|$)/.test(src);
 for (const d of ['assets', 'kit', 'compositions'])
   cpSync(`${root}/${d}`, `${dir}/${d}`, {
@@ -39,7 +39,7 @@ for (const d of ['assets', 'kit', 'compositions'])
     filter: entry.kind === 'title' ? (src) => lean(src) && leanAssets(src) : undefined,
   });
 for (const f of ['hyperframes.json', 'meta.json']) copyFileSync(`${root}/${f}`, `${dir}/${f}`);
-execFileSync('node', [`${root}/tools/build-index.ts`, '--only', n!, '--out', `${dir}/index.html`], {
+execFileSync('node', [`${root}/tools/build-index.ts`, '--only', n, '--out', `${dir}/index.html`], {
   stdio: 'inherit',
 });
 
@@ -81,7 +81,14 @@ if (cmd === 'check') {
   );
 }
 try {
-  execFileSync('npx', [...hf, cmd!, ...extra, dir], { stdio: 'inherit', env });
+  execFileSync('npx', [...hf, cmd, ...extra, dir], { stdio: 'inherit', env });
 } catch (e) {
-  process.exit((e! as { status?: number }).status || 1);
+  const status =
+    e instanceof Object && 'status' in e && typeof e.status === 'number' ? e.status : 1;
+  process.exit(status || 1);
 }
+
+declare const JSON: {
+  parse(text: string): { id?: string; n: string | number; kind?: string }[];
+  stringify: JSON['stringify'];
+};

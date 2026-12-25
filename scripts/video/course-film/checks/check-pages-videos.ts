@@ -35,7 +35,7 @@ import {
 } from './check-course-film-pages.ts';
 
 const sourceRoot = process.cwd();
-const outputRoot = resolve(process.argv[2] || 'public');
+const outputRoot = resolve(process.argv[2] ?? 'public');
 const mediaRoot = resolve(outputRoot, 'media');
 await checkSiteSize(outputRoot);
 const films = await readCourseFilms(sourceRoot);
@@ -74,7 +74,10 @@ const playerConfig = (html: string, file: string): Map<string, string> => {
   ).exec(html);
   assert.ok(match, `No player config found for ${file}`);
   return new Map(
-    [...match[0].matchAll(/data-([a-z-]+)="([^"]*)"/gu)].map(([, key, value]) => [key!, value!]),
+    [...match[0].matchAll(/data-([a-z-]+)="([^"]*)"/gu)].map(([, key, value]) => [
+      key ?? '',
+      value ?? '',
+    ]),
   );
 };
 const hebrewTrackPaths = (spec: (typeof GUIDE_VIDEOS)[number]) => ({
@@ -92,38 +95,64 @@ const playerGoal = (spec: (typeof GUIDE_VIDEOS)[number], locale: 'en' | 'ru' | '
   return findTranslation(spec.extra.goal, dictionary) ?? spec.extra.goal;
 };
 
-const checkLegacyGuideAssets = async (
-  spec: (typeof GUIDE_VIDEOS)[number],
-  locale: 'en' | 'ru' | 'he',
-  mediaDir: string,
-) => {
-  const manifest = await readVideoManifest(sourceRoot, spec);
-  if (locale === 'en' && manifest.localized?.en?.video) {
+type GuideManifest = Awaited<ReturnType<typeof readVideoManifest>>;
+
+/** An English re-record needs its own verified caption pin, not the Russian one. */
+const checkEnglishCaptions = (manifest: GuideManifest): void => {
+  if (manifest.localized?.en?.video)
     assert.ok(
       manifest.localized.en.captions,
       `English video ${manifest.localized.en.video.file} must have a verified captions pin`,
     );
-  }
-  const video = locale === 'en' ? (manifest.localized?.en?.video ?? manifest) : manifest;
-  await replaced(video, resolve(mediaDir, video.file));
-  const tracks =
-    locale === 'he' ? hebrewTrackPaths(spec) : localizedTrackPaths(spec, locale, manifest);
+};
+
+/** Both side files of the locale: byte-identical to the source, the EN VTT verified as a pin. */
+interface TrackCopiesCheck {
+  mediaDir: string;
+  locale: 'en' | 'ru' | 'he';
+  manifest: GuideManifest;
+  tracks: { vtt: string; chapters: string };
+}
+
+const verifyEnglishVtt = (
+  bytes: Buffer,
+  locale: 'en' | 'ru' | 'he',
+  manifest: GuideManifest,
+): void => {
+  const english = locale === 'en' ? manifest.localized?.en : undefined;
+  if (english?.video && english.captions) verifyVideoAsset(bytes, english.captions);
+};
+
+const checkTrackCopies = async ({
+  mediaDir,
+  locale,
+  manifest,
+  tracks,
+}: TrackCopiesCheck): Promise<void> => {
   for (const sourceTrack of [tracks.vtt, tracks.chapters]) {
     const output = resolve(mediaDir, basename(sourceTrack));
     const bytes = await readFile(output);
-    if (
-      sourceTrack === tracks.vtt &&
-      locale === 'en' &&
-      manifest.localized?.en?.video &&
-      manifest.localized.en.captions
-    )
-      verifyVideoAsset(bytes, manifest.localized.en.captions);
+    if (sourceTrack === tracks.vtt) verifyEnglishVtt(bytes, locale, manifest);
     assert.deepEqual(
       bytes,
       await readFile(resolve(sourceRoot, sourceTrack)),
       `${output} differs from ${sourceTrack}`,
     );
   }
+};
+
+const checkLegacyGuideAssets = async (
+  spec: (typeof GUIDE_VIDEOS)[number],
+  locale: 'en' | 'ru' | 'he',
+  mediaDir: string,
+) => {
+  const manifest = await readVideoManifest(sourceRoot, spec);
+  if (locale === 'en') checkEnglishCaptions(manifest);
+  const video = locale === 'en' ? (manifest.localized?.en?.video ?? manifest) : manifest;
+  await replaced(video, resolve(mediaDir, video.file));
+  const tracks =
+    locale === 'he' ? hebrewTrackPaths(spec) : localizedTrackPaths(spec, locale, manifest);
+  await checkTrackCopies({ mediaDir, locale, manifest, tracks });
   return video;
 };
 
@@ -139,7 +168,7 @@ const checkGuide = async (
   const publishedFile = filmVideo(film, defaultCourseVoice(locale));
   const config = playerConfig(html, publishedFile);
   await checkDeliveryTracks(video.sha256, mediaDir);
-  await checkGuideFilmConfig(html, sourceRoot, film, locale);
+  await checkGuideFilmConfig({ html, sourceRoot, film, locale });
 
   assert.equal(config.get('asset-base'), '../../media/guides/assets/video/');
   if (spec.extra) {
@@ -190,7 +219,7 @@ const checkLandingEdition = (figure: string, atRoot: boolean, locale: CaptionLan
   assert.ok(figure.includes(`poster="${base + filmAsset(film, film.poster)}"`));
   const { captions } = film.editions[voice];
   const tags: string[] = figure.match(/<track kind="subtitles"[^>]*>/gu) ?? [];
-  assert.equal(tags.length, 3);
+  assert.equal(tags.length, CAPTION_LANGUAGES.length);
   for (const lang of CAPTION_LANGUAGES) {
     const tag = tags.find((entry) => entry.includes(`srclang="${lang}"`));
     assert.ok(tag, `Landing ${locale}: missing ${lang}`);
@@ -208,7 +237,7 @@ const checkLandingChapterTiming = async (): Promise<void> => {
     return vtt.split(/\r?\n/u).filter((line) => line.includes(' --> '));
   };
   const ru = landingManifest.tracks.chapters.file;
-  const en = landingManifest.localized?.en?.chapters.file;
+  const en = landingManifest.localized?.en.chapters.file;
   assert.ok(en, 'Landing EN chapters missing');
   const common = await timing(en);
   assert.ok(common.length > 0, 'Landing cue times missing');
@@ -220,20 +249,25 @@ const checkLandingChapterTiming = async (): Promise<void> => {
     );
 };
 
+/** Hebrew ships the same VTT files under a `.he` suffix. */
+const localeTrack = (locale: CaptionLanguage, file: string): string =>
+  locale === 'he' ? file.replace(/\.vtt$/u, '.he.vtt') : file;
+
 const checkLanding = async (locale: CaptionLanguage, atRoot = false) => {
   const { video, captions, chapters } = oldLandingAssets(locale);
-  const page = resolve(outputRoot, atRoot ? '' : locale, LANDING_VIDEO.page);
+  const edition = atRoot
+    ? { dir: '', media: './media/landing-route/' }
+    : { dir: locale, media: '../media/landing-route/' };
+  const page = resolve(outputRoot, edition.dir, LANDING_VIDEO.page);
   const html = await readFile(page, 'utf8');
   const pins = await checkDeliveryTracks(video.sha256, landingTargetDir);
   const figure = /<figure class="hero-media">[\s\S]*?<\/figure>/u.exec(html)?.[0];
   assert.ok(figure, `${page} has no localized landing player`);
-  const base = atRoot ? './media/landing-route/' : '../media/landing-route/';
   checkLandingEdition(figure, atRoot, locale);
   await replaced(video, resolve(landingTargetDir, video.file));
-  const selected = (file: string) => (locale === 'he' ? file.replace(/\.vtt$/u, '.he.vtt') : file);
-  checkLandingChapters(figure, locale, base + selected(chapters.file));
-  for (const track of [chapters, ...(!pins ? [captions] : [])]) {
-    const file = selected(track.file);
+  checkLandingChapters(figure, locale, edition.media + localeTrack(locale, chapters.file));
+  for (const track of pins ? [chapters] : [chapters, captions]) {
+    const file = localeTrack(locale, track.file);
     const output = await readFile(resolve(landingTargetDir, file));
     if (locale !== 'he') verifyVideoAsset(output, track);
     assert.deepEqual(output, await readFile(resolve(landingSourceDir, file)), file);

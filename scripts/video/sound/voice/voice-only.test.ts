@@ -123,9 +123,13 @@ await test('MP3 длиннее data-duration: atrim по data-duration; в пр�
     { ...B, mp3: 24000 + 480 },
   ]);
   const p = buildPlan(b.c, 'pin', b.mp3);
-  assert.equal(p.rows[0]?.trimTo, 48000);
-  assert.equal(p.rows[0]?.length, 48000);
-  assert.equal(p.rows[1]?.trimTo, null);
+  const first = p.rows[0];
+  const second = p.rows[1];
+  assert.ok(first !== undefined, 'первая реплика в плане есть');
+  assert.ok(second !== undefined, 'вторая реплика в плане есть');
+  assert.equal(first.trimTo, 48000);
+  assert.equal(first.length, 48000);
+  assert.equal(second.trimTo, null);
   const g = buildGraph(p, null);
   assert.match(g, /channel_layouts=mono,atrim=end_sample=48000,ashowinfo@vo01,/);
   assert.match(g, /channel_layouts=mono,ashowinfo@vo02,adelay=delays=72240S/);

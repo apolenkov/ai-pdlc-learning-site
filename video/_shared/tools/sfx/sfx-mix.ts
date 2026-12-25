@@ -74,11 +74,17 @@ const WITH_VALUE = new Set([
   '--tp',
   '--stems',
 ]);
-const positional: string[] = [];
-for (let i = 0; i < argv.length; i++) {
-  if (WITH_VALUE.has(argv[i]!)) i++;
-  else positional.push(argv[i]!);
-}
+const collectPositional = (): string[] => {
+  const out: string[] = [];
+  let skip = -1;
+  argv.forEach((a, i) => {
+    if (i === skip) return;
+    if (WITH_VALUE.has(a)) skip = i + 1;
+    else out.push(a);
+  });
+  return out;
+};
+const positional = collectPositional();
 const flag = (name: string, dflt: string): string => {
   const i = argv.indexOf(name);
   return i < 0 ? dflt : String(argv[i + 1]);
@@ -139,8 +145,14 @@ const alignment = (n: number | string): Alignment => {
   throw new Error(`sfx-mix: нет alignment для сцены ${n}`);
 };
 const aligns = timed.map(() => emptyAlign);
-if (!plan.events)
-  for (const [index] of plan.hover ?? []) aligns[index - 1] = alignment(timed[index - 1]!.n!);
+const alignForHover = (): void => {
+  for (const [index] of plan.hover ?? []) {
+    const entry = timed[index - 1];
+    if (entry?.n === undefined) throw new Error(`sfx-mix: сцена ${index} из hover вне таймлайна`);
+    aligns[index - 1] = alignment(entry.n);
+  }
+};
+if (!plan.events) alignForHover();
 const filmDur = timed.reduce((sum, scene) => sum + scene.duration, 0);
 const events = planEvents(
   timed.map((s) => s.duration),
@@ -152,7 +164,9 @@ const musicIndex = events.length + 1;
 // voice peak — for the report (volumedetect writes to stderr)
 const peakOf = (args: string[]): number => {
   const r = ffLog(['-i', src, ...args, '-af', 'volumedetect', '-f', 'null', '-']);
-  return Number(/max_volume: (-?[\d.]+) dB/.exec(r)![1]);
+  const found = /max_volume: (-?[\d.]+) dB/.exec(r)?.[1];
+  if (found === undefined) throw new Error('sfx-mix: volumedetect не сообщил max_volume');
+  return Number(found);
 };
 const voicePeak = peakOf(['-vn']);
 
@@ -210,7 +224,9 @@ const loudness = (graph: string): number => {
     '-',
   ]);
   const all = [...r.matchAll(/I:\s+(-?[\d.]+) LUFS/g)];
-  return Number(all[all.length - 1]![1]);
+  const last = all.at(-1)?.[1];
+  if (last === undefined) throw new Error('sfx-mix: ebur128 не сообщил громкость I');
+  return Number(last);
 };
 const truePeak = (file: string): number => {
   const r = ffLog([
@@ -225,7 +241,9 @@ const truePeak = (file: string): number => {
     '-',
   ]);
   const all = [...r.matchAll(/Peak:\s+(-?[\d.]+) dBFS/g)];
-  return Number(all[all.length - 1]![1]);
+  const last = all.at(-1)?.[1];
+  if (last === undefined) throw new Error('sfx-mix: ebur128 не сообщил Peak в dBFS');
+  return Number(last);
 };
 
 /** Stems for evidence and the duck measurement (not included in the gate report). */
@@ -259,10 +277,8 @@ const writeStems = (): void => {
   ]);
 };
 
-let gain: number;
-let musicReport: Record<string, unknown> = {};
-if (!music) {
-  gain = targetLufs - loudness(mixGraph(false));
+const noMusicFlow = (): number => {
+  const gain = targetLufs - loudness(mixGraph(false));
   writeStems();
   for (let ceiling = CEILING, tries = 0; ; ceiling *= 0.97, tries++) {
     ff([
@@ -284,8 +300,9 @@ if (!music) {
     ]);
     if (truePeak(out) <= targetTp - 0.05 || tries >= 5) break;
   }
-} else {
-  writeStems();
+  return gain;
+};
+const loudnormFirstPass = (): Record<string, string> => {
   const l1 = ffLog([
     ...inputs,
     '-filter_complex',
@@ -304,14 +321,13 @@ if (!music) {
     'замер loudnorm',
   );
   writeFileSync(`${out}.loudnorm.json`, JSON.stringify(measured, null, 1) + '\n');
-  gain = targetLufs - Number(measured.input_i);
-  const ln =
-    `loudnorm=I=${targetLufs}:TP=${targetTp}:LRA=11:linear=true:` +
-    `measured_I=${measured.input_i}:measured_TP=${measured.input_tp}:measured_LRA=${measured.input_lra}:` +
-    `measured_thresh=${measured.input_thresh}:offset=${measured.target_offset}:print_format=summary`;
-  // the loudnorm linear pass does not know about AAC overshoot: after the codec true peak is ~0.2 dB above target.
-  // The remainder is trimmed by the alimiter (not a global trim: a trim pushes I below target), repeating the export
-  // until the MP4 fits within TP (as in the path without music).
+  return measured;
+};
+
+// the loudnorm linear pass does not know about AAC overshoot: after the codec true peak is ~0.2 dB above target.
+// The remainder is trimmed by the alimiter (not a global trim: a trim pushes I below target), repeating the export
+// until the MP4 fits within TP (as in the path without music).
+const limiterPass = (ln: string): { ceilDb: number; outTp: number } => {
   let ceilDb = targetTp;
   let outTp: number;
   for (let tries = 0; ; tries++) {
@@ -337,36 +353,57 @@ if (!music) {
     if (outTp <= targetTp - 0.05 || tries >= 4) break;
     ceilDb -= outTp - targetTp + 0.1;
   }
-  musicReport = {
-    file: music.split('/').pop(),
-    offsetS: musicOffset,
-    gainDb: musicGain,
-    fadeS: musicFade,
-    loudnorm: {
-      I: targetLufs,
-      TP: targetTp,
-      measured_input_i: Number(measured.input_i),
-      measured_input_tp: Number(measured.input_tp),
-      measured_input_lra: Number(measured.input_lra),
-    },
-    limiterMarginDb: Number((targetTp - ceilDb).toFixed(2)),
-    limiterCeilDb: Number(ceilDb.toFixed(2)),
-    truePeakDbFS: Number(outTp.toFixed(2)),
-    duck: {
-      attackMs,
-      releaseMs,
-      threshold: duckThreshold,
-      ratio: duckRatio,
-      levelSc: duckLevelSc,
-      flat: {
-        ratio: flatRatio,
-        threshold: flatThreshold,
-        attackMs: flatAttackMs,
-        releaseMs: flatReleaseMs,
-      },
-    },
-  };
-}
+  return { ceilDb, outTp };
+};
+
+const duckReport = {
+  attackMs,
+  releaseMs,
+  threshold: duckThreshold,
+  ratio: duckRatio,
+  levelSc: duckLevelSc,
+  flat: {
+    ratio: flatRatio,
+    threshold: flatThreshold,
+    attackMs: flatAttackMs,
+    releaseMs: flatReleaseMs,
+  },
+};
+
+const musicReportOf = (
+  measured: Record<string, string>,
+  ceilDb: number,
+  outTp: number,
+): Record<string, unknown> => ({
+  file: music.split('/').pop(),
+  offsetS: musicOffset,
+  gainDb: musicGain,
+  fadeS: musicFade,
+  loudnorm: {
+    I: targetLufs,
+    TP: targetTp,
+    measured_input_i: Number(measured.input_i),
+    measured_input_tp: Number(measured.input_tp),
+    measured_input_lra: Number(measured.input_lra),
+  },
+  limiterMarginDb: Number((targetTp - ceilDb).toFixed(2)),
+  limiterCeilDb: Number(ceilDb.toFixed(2)),
+  truePeakDbFS: Number(outTp.toFixed(2)),
+  duck: duckReport,
+});
+
+const withMusicFlow = (): { gain: number; musicReport: Record<string, unknown> } => {
+  writeStems();
+  const measured = loudnormFirstPass();
+  const gain = targetLufs - Number(measured.input_i);
+  const ln =
+    `loudnorm=I=${targetLufs}:TP=${targetTp}:LRA=11:linear=true:` +
+    `measured_I=${String(measured.input_i)}:measured_TP=${String(measured.input_tp)}:measured_LRA=${String(measured.input_lra)}:` +
+    `measured_thresh=${String(measured.input_thresh)}:offset=${String(measured.target_offset)}:print_format=summary`;
+  const { ceilDb, outTp } = limiterPass(ln);
+  return { gain, musicReport: musicReportOf(measured, ceilDb, outTp) };
+};
+const { gain, musicReport } = music ? withMusicFlow() : { gain: noMusicFlow(), musicReport: {} };
 
 const sfxPeaks = { ...PEAK_DB };
 writeFileSync(

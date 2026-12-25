@@ -79,40 +79,80 @@ export const asGroup = (group: string): Group => {
   throw new Error(`Unknown route group: ${group}`);
 };
 
+/** A route or branch entry before its title, href, film length and required flag are added. */
+interface StepDraft {
+  id: string;
+  code: string;
+  number: string;
+  group: Group;
+  branchOf: string | null;
+  course?: string;
+}
+
+/** Name and film-length tables: everything the route renderer takes from the course data. */
+interface RouteSource {
+  names: Names;
+  durations: Record<string, number | null>;
+}
+
+const toStep = (src: RouteSource, draft: StepDraft): RouteStep => {
+  const guide = src.names.guides[draft.id];
+  if (!guide) throw new Error(`Unknown course guide: ${draft.id}`);
+  const { course, branchOf, ...fields } = draft;
+  return {
+    ...fields,
+    title: guide.short,
+    href: guide.file,
+    seconds: src.durations[draft.id] ?? null,
+    branchOf,
+    ...(course ? { course } : {}),
+    required: draft.group !== 'prep' && draft.branchOf === null,
+  };
+};
+
+const toEntryStep = (src: RouteSource, entry: Names['route'][number]): RouteStep =>
+  toStep(src, {
+    id: entry.id,
+    code: entry.code,
+    number: entry.number,
+    group: asGroup(entry.group),
+    branchOf: null,
+    ...(entry.course ? { course: entry.course } : {}),
+  });
+
+const toBranchStep = (
+  src: RouteSource,
+  group: Group,
+  branch: Names['branches'][number],
+): RouteStep =>
+  toStep(src, {
+    id: branch.id,
+    code: branch.code,
+    number: branch.number,
+    group,
+    branchOf: branch.branchOf,
+  });
+
 export const buildRoute = (
   names: Names,
   durations: Record<string, number | null>,
   courseId: CourseId = 'analysis',
 ): RouteStep[] => {
-  const step = (
-    id: string,
-    code: string,
-    number: string,
-    group: Group,
-    branchOf: string | null,
-    course?: string,
-  ): RouteStep => ({
-    id,
-    code,
-    number,
-    group,
-    title: names.guides[id]!.short,
-    href: names.guides[id]!.file,
-    seconds: durations[id] ?? null,
-    branchOf,
-    ...(course ? { course } : {}),
-    required: group !== 'prep' && branchOf === null,
-  });
+  const src = { names, durations };
   return names.route
     .filter((entry) => inCourse(entry, courseId))
     .flatMap((entry) => [
-      step(entry.id, entry.code, entry.number, asGroup(entry.group), null, entry.course),
+      toEntryStep(src, entry),
       ...names.branches
         .filter((branch) => branch.of === entry.id)
-        .map((branch) =>
-          step(branch.id, branch.code, branch.number, asGroup(entry.group), branch.branchOf),
-        ),
+        .map((branch) => toBranchStep(src, asGroup(entry.group), branch)),
     ]);
+};
+
+/** The state of one step: the open lesson first, then the self-checks, the rest is ahead. */
+const stateOf = (isCurrent: boolean, passed: boolean): StepState => {
+  if (isCurrent) return 'current';
+  return passed ? 'passed' : 'ahead';
 };
 
 /** Passed = all the lesson's current self-checks are marked; position on the route gives no state. */
@@ -120,20 +160,28 @@ export const routeState = (
   steps: RouteStep[],
   currentId: string | null,
   done: ReadonlySet<string>,
-) => {
+): {
+  states: Record<string, StepState>;
+  done: ReadonlySet<string>;
+  group: Group | null;
+  passedSeconds: number;
+  leftSeconds: number;
+} => {
   const current = steps.find((step) => step.id === currentId);
   const states: Record<string, StepState> = {};
   let passedSeconds = 0;
   let leftSeconds = 0;
   steps.forEach((step) => {
     const passed = done.has(step.id);
-    states[step.id] = step === current ? 'current' : passed ? 'passed' : 'ahead';
+    states[step.id] = stateOf(step === current, passed);
     if (passed) passedSeconds += step.seconds ?? 0;
     else if (step.required) leftSeconds += step.seconds ?? 0;
   });
   return { states, done, group: current?.group ?? null, passedSeconds, leftSeconds };
 };
 
-const minuteCount = (seconds: number): number => Math.ceil(seconds / 60);
+const SECONDS_IN_MINUTE = 60;
+
+const minuteCount = (seconds: number): number => Math.ceil(seconds / SECONDS_IN_MINUTE);
 
 export const minutes = (seconds: number): string => `≈ ${minuteCount(seconds)} min`;

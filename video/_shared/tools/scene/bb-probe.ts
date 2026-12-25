@@ -9,7 +9,8 @@
     /^(SCRIPT|STYLE|LINK|META|TITLE|HEAD|HTML|BODY|SOURCE|TRACK|AUDIO|VIDEO|IMG|SVG|CANVAS|BR|PATH|G|CIRCLE|RECT|LINE|POLYLINE|POLYGON|USE|DEFS)$/i;
   const box = (e: HTMLElement, cs: CSSStyleDeclaration) => {
     const bg = cs.backgroundColor.match(/[\d.]+/g);
-    if (bg && (bg.length < 4 || parseFloat(bg[3]!) > 0.03)) return true;
+    const alpha = bg?.[3];
+    if (bg !== null && (bg.length < 4 || parseFloat(alpha ?? '0') > 0.03)) return true;
     if (cs.backgroundImage !== 'none') return true;
     if ((cs.overflowX !== 'visible' || cs.overflowY !== 'visible') && e.offsetHeight < 900)
       return true;
@@ -26,27 +27,24 @@
     }
     return false;
   };
-  const add = (e: Probed) => {
+  const needsProbe = (e: Probed): boolean => {
+    if (e.__bb) return false;
     if (
-      e.__bb ||
       SKIP.test(e.tagName) ||
       e.closest('svg') ||
       e.classList.contains('bb-probe') ||
       e.closest('[data-layout-allow-caption-zone]')
     )
-      return;
+      return false;
     const cs = getComputedStyle(e);
-    if (cs.display === 'none' || cs.display === 'inline' || cs.display === 'contents') return;
-    if (
-      e.offsetHeight >= 900 ||
-      e.offsetHeight < 24 ||
-      e.offsetWidth < 40 ||
-      !box(e, cs) ||
-      clipped(e)
-    )
-      return;
+    if (cs.display === 'none' || cs.display === 'inline' || cs.display === 'contents') return false;
+    if (e.offsetHeight >= 900 || e.offsetHeight < 24 || e.offsetWidth < 40) return false;
+    return box(e, cs) && !clipped(e);
+  };
+  let q = false;
+  const probe = (e: Probed): void => {
     e.__bb = 1;
-    if (cs.position === 'static') e.style.position = 'relative';
+    if (getComputedStyle(e).position === 'static') e.style.position = 'relative';
     const p = document.createElement('span');
     p.className = 'bb-probe';
     p.setAttribute('data-layout-allow-occlusion', '');
@@ -55,10 +53,9 @@
       'position:absolute;left:12px;bottom:2px;font:14px/14px sans-serif;color:rgba(255,255,255,.3);pointer-events:none';
     e.appendChild(p);
   };
-  let q = false;
   const run = () => {
     q = false;
-    if (document.body) document.body.querySelectorAll<Probed>('*').forEach(add);
+    for (const e of document.body.querySelectorAll<Probed>('*')) if (needsProbe(e)) probe(e);
   };
   const sched = () => {
     if (!q) {

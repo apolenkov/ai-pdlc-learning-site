@@ -29,39 +29,35 @@ type NumberWordKind = 'hundred' | 'thousand' | 'million' | 'percent' | 'fraction
 const cleanNumber = (value: number): string =>
   Number.isInteger(value) ? String(value) : String(Number(value.toFixed(CLEAN_DECIMALS)));
 
-const resetNumber = (state: NumberState): void => {
-  state.current = 0;
-  state.total = 0;
-  state.active = false;
-  state.scaleSince = false;
-  state.highScaleSince = false;
-  state.pendingAndBase = undefined;
-  state.pendingFromLiteral = false;
-  state.literalSince = false;
-  state.percent = false;
-};
+const resetNumber = (): NumberState => ({
+  current: 0,
+  total: 0,
+  active: false,
+  scaleSince: false,
+  highScaleSince: false,
+  pendingAndBase: undefined,
+  pendingFromLiteral: false,
+  literalSince: false,
+  percent: false,
+});
 
-const flushNumber = (state: NumberState, facts: string[]): void => {
-  if (!state.active) return;
+const flushNumber = (state: NumberState, facts: string[]): NumberState => {
+  if (!state.active) return state;
   facts.push(`${cleanNumber(state.total + state.current)}${state.percent ? '%' : ''}`);
-  resetNumber(state);
+  return resetNumber();
 };
 
-const finishNumber = (state: NumberState, facts: string[]): void => {
-  if (state.pendingAndBase === undefined) {
-    flushNumber(state, facts);
-    return;
-  }
+const finishNumber = (state: NumberState, facts: string[]): NumberState => {
+  if (state.pendingAndBase === undefined) return flushNumber(state, facts);
   const value = state.pendingAndBase + (state.active ? state.total + state.current : 0);
   facts.push(`${cleanNumber(value)}${state.percent ? '%' : ''}`);
-  resetNumber(state);
+  return resetNumber();
 };
 
-const separatePending = (state: NumberState, facts: string[]): void => {
-  if (state.pendingAndBase === undefined) return;
+const separatePending = (state: NumberState, facts: string[]): NumberState => {
+  if (state.pendingAndBase === undefined) return state;
   facts.push(cleanNumber(state.pendingAndBase));
-  state.pendingAndBase = undefined;
-  state.pendingFromLiteral = false;
+  return { ...state, pendingAndBase: undefined, pendingFromLiteral: false };
 };
 
 const shouldSeparatePending = (state: NumberState): boolean =>
@@ -81,101 +77,89 @@ const literalText = (raw: string): string => {
   return valueText;
 };
 
-const addLiteral = (raw: string, state: NumberState, facts: string[]): void => {
-  if (shouldSeparatePending(state)) separatePending(state, facts);
-  state.current += Number(literalText(raw));
-  state.active = true;
-  state.scaleSince = false;
-  state.highScaleSince = false;
-  state.percent = raw.endsWith('%');
-  state.literalSince = true;
-  state.pendingFromLiteral = true;
-};
+const addLiteral = (raw: string, state: NumberState, facts: string[]): NumberState => ({
+  ...(shouldSeparatePending(state) ? separatePending(state, facts) : state),
+  current: state.current + Number(literalText(raw)),
+  active: true,
+  scaleSince: false,
+  highScaleSince: false,
+  percent: raw.endsWith('%'),
+  literalSince: true,
+  pendingFromLiteral: true,
+});
 
-const multiply = (state: NumberState, factor: number, scaleSince: boolean): void => {
-  state.current = (state.current || 1) * factor;
-  state.active = true;
-  state.scaleSince = scaleSince;
-  state.highScaleSince = false;
-};
+const multiply = (state: NumberState, factor: number, scaleSince: boolean): NumberState => ({
+  ...state,
+  current: (state.current || 1) * factor,
+  active: true,
+  scaleSince,
+  highScaleSince: false,
+});
 
 const applyLargeScale = (
   state: NumberState,
   facts: string[],
   scale: 'thousand' | 'million',
-): void => {
-  separatePending(state, facts);
-  state.total += (state.current || 1) * (scale === 'thousand' ? THOUSAND : MILLION);
-  state.current = 0;
-  state.active = true;
-  state.scaleSince = true;
-  state.highScaleSince = true;
+): NumberState => {
+  const cleared = separatePending(state, facts);
+  return {
+    ...cleared,
+    total: cleared.total + (cleared.current || 1) * (scale === 'thousand' ? THOUSAND : MILLION),
+    current: 0,
+    active: true,
+    scaleSince: true,
+    highScaleSince: true,
+  };
 };
 
-const applyAnd = (state: NumberState, facts: string[]): void => {
-  if (!state.active) return;
+const applyAnd = (state: NumberState, facts: string[]): NumberState => {
+  if (!state.active) return state;
   const base = (state.pendingAndBase ?? 0) + state.total + state.current;
-  if (base >= HUNDRED) {
-    state.pendingAndBase = base;
-    state.pendingFromLiteral = state.literalSince;
-    state.current = 0;
-    state.total = 0;
-    state.active = false;
-    state.scaleSince = false;
-    state.highScaleSince = false;
-    state.literalSince = false;
-    return;
-  }
-  separatePending(state, facts);
-  flushNumber(state, facts);
+  if (base < HUNDRED) return flushNumber(separatePending(state, facts), facts);
+  return {
+    ...state,
+    pendingAndBase: base,
+    pendingFromLiteral: state.literalSince,
+    current: 0,
+    total: 0,
+    active: false,
+    scaleSince: false,
+    highScaleSince: false,
+    literalSince: false,
+  };
 };
 
-const applyPercent = (state: NumberState, facts: string[]): void => {
-  state.percent = true;
-  finishNumber(state, facts);
-};
+const applyPercent = (state: NumberState, facts: string[]): NumberState =>
+  finishNumber({ ...state, percent: true }, facts);
 
-const applyPlainWord = (value: number, state: NumberState): void => {
-  state.current += value;
-  state.active = true;
-  state.scaleSince = false;
-  state.highScaleSince = false;
-  state.literalSince = false;
-};
+const applyPlainWord = (value: number, state: NumberState): NumberState => ({
+  ...state,
+  current: state.current + value,
+  active: true,
+  scaleSince: false,
+  highScaleSince: false,
+  literalSince: false,
+});
 
 const WORD_HANDLERS: Readonly<
-  Record<NumberWordKind, (state: NumberState, facts: string[]) => void>
+  Record<NumberWordKind, (state: NumberState, facts: string[]) => NumberState>
 > = {
   and: applyAnd,
   percent: applyPercent,
-  fraction: (state) => {
-    multiply(state, DECIMAL_SCALE, false);
-  },
-  hundred: (state) => {
-    multiply(state, HUNDRED, true);
-  },
-  thousand: (state, facts) => {
-    applyLargeScale(state, facts, 'thousand');
-  },
-  million: (state, facts) => {
-    applyLargeScale(state, facts, 'million');
-  },
+  fraction: (state) => multiply(state, DECIMAL_SCALE, false),
+  hundred: (state) => multiply(state, HUNDRED, true),
+  thousand: (state, facts) => applyLargeScale(state, facts, 'thousand'),
+  million: (state, facts) => applyLargeScale(state, facts, 'million'),
 };
 
 const consumeNumberWord = (
   mapped: number | NumberWordKind | undefined,
   state: NumberState,
   facts: string[],
-): void => {
-  if (mapped === undefined) {
-    finishNumber(state, facts);
-    return;
-  }
-  if (typeof mapped === 'number') {
-    applyPlainWord(mapped, state);
-    return;
-  }
-  WORD_HANDLERS[mapped](state, facts);
+): NumberState => {
+  if (mapped === undefined) return finishNumber(state, facts);
+  if (typeof mapped === 'number') return applyPlainWord(mapped, state);
+  return WORD_HANDLERS[mapped](state, facts);
 };
 
 const normalizeEarlyPhrases = (text: string): string =>
@@ -241,34 +225,29 @@ const initialNumberState = (): NumberState => ({
 
 const RUBLE_WORDS = new Set(['рубль', 'рубля', 'рублей', 'ruble', 'rubles']);
 
-const consumeWord = (word: string, state: NumberState, facts: string[]): void => {
-  if (RUBLE_WORDS.has(word)) {
-    finishNumber(state, facts);
-    return;
-  }
-  consumeNumberWord(NUMBER_WORDS[word], state, facts);
-};
+const consumeWord = (word: string, state: NumberState, facts: string[]): NumberState =>
+  RUBLE_WORDS.has(word)
+    ? finishNumber(state, facts)
+    : consumeNumberWord(NUMBER_WORDS[word], state, facts);
 
-const consumeToken = (raw: string, state: NumberState, facts: string[]): void => {
-  if (/^[,;:!?]$/u.test(raw)) {
-    finishNumber(state, facts);
-    return;
-  }
-  if (/^[+-]?\d/u.test(raw)) {
-    addLiteral(raw, state, facts);
-    return;
-  }
-  const parts = raw.replace(/['’]/gu, '').split('-');
-  for (const word of parts) consumeWord(word, state, facts);
+const consumeToken = (raw: string, state: NumberState, facts: string[]): NumberState => {
+  if (/^[,;:!?]$/u.test(raw)) return finishNumber(state, facts);
+  if (/^[+-]?\d/u.test(raw)) return addLiteral(raw, state, facts);
+  return raw
+    .replace(/['’]/gu, '')
+    .split('-')
+    .reduce((partsState, word) => consumeWord(word, partsState, facts), state);
 };
 
 const numberFacts = (text: string): string[] => {
   // A removed phrase leaves a space: the words around it must not join into a new one.
   const normalized = normalizeNumberText(text);
   const facts: string[] = [];
-  const state = initialNumberState();
-  for (const raw of numberTokens(normalized)) consumeToken(raw, state, facts);
-  finishNumber(state, facts);
+  const finalState = numberTokens(normalized).reduce(
+    (state, raw) => consumeToken(raw, state, facts),
+    initialNumberState(),
+  );
+  finishNumber(finalState, facts);
   return facts;
 };
 

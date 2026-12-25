@@ -8,31 +8,35 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };
-
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const opt = (k: string) => {
   const i = args.indexOf(k);
-  return i >= 0 ? args[i + 1] : undefined;
+  const value = i >= 0 ? args[i + 1] : undefined;
+  return value === undefined || value === '' ? undefined : value;
 };
-const only = opt('--only') || null; // "3" or "t3" (title card id)
-const out = resolve(opt('--out') || `${root}/index.html`);
+const only = opt('--only') ?? null; // "3" or "t3" (title card id)
+const out = resolve(opt('--out') ?? `${root}/index.html`);
 /** Sums of tenths of a second, without the binary tail. */
 const round = (seconds: number) => Number(seconds.toFixed(3));
 const pad = (n: string | number) => String(n).padStart(2, '0');
-const fid = (s: Scene) => s.id || pad(s.n); // scenes have id = NN, title cards (kind: "title") have id = tN
+const fid = (s: Scene): string => {
+  if (s.id !== undefined && s.id !== '') return s.id; // scenes have id = NN, title cards (kind: "title") have id = tN
+  return pad(s.n);
+};
 
 const manifest: Scene[] = JSON.parse(readFileSync(`${root}/scenes.json`, 'utf8'));
 const terms: [string, string][] = JSON.parse(readFileSync(`${root}/terms.json`, 'utf8')); // Russian voiceover -> on-screen spelling (kit.js backSub)
-let start = 0;
 // Overlay title card (overlay: true) sits in the list before its scene, starts with it and adds no time;
 // with tail: true it rides the silent tail of the previous scene, and the part's first phrase is not closed (block-map).
-const placed = manifest.map((s) => {
-  const p = { ...s, start: s.overlay && s.tail ? round(start - s.duration) : start };
-  if (!s.overlay) start = round(start + s.duration);
-  return p;
-});
+const placed = (() => {
+  let start = 0;
+  return manifest.map((s) => {
+    const p = { ...s, start: s.overlay && s.tail ? round(start - s.duration) : start };
+    if (!s.overlay) start = round(start + s.duration);
+    return p;
+  });
+})();
 const list =
   only == null
     ? placed
@@ -118,7 +122,7 @@ ${[...active.filter((s) => !s.overlay), ...active.filter((s) => s.overlay)]
       `      <div id="scene-${fid(s)}" class="clip" data-composition-id="scene-${fid(s)}" data-composition-src="compositions/scene-${fid(s)}.html" data-start="${s.start}" data-duration="${s.duration}" data-track-index="${i + 1}"${s.overlay ? ' style="z-index:55"' : ''}></div>${
         s.audio
           ? `
-      <audio id="vo-${fid(s)}" src="${s.audio}" data-start="${s.start}" data-duration="${s.audioDuration}" data-track-index="${list.length + i + 1}" data-volume="1"></audio>`
+      <audio id="vo-${fid(s)}" src="${s.audio}" data-start="${s.start}" data-duration="${String(s.audioDuration)}" data-track-index="${list.length + i + 1}" data-volume="1"></audio>`
           : ''
       }`,
   )
@@ -138,7 +142,7 @@ mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, html);
 console.log('записан', out, `(${list.length} сцен, ${total} с)`);
 
-type Scene = {
+interface Scene {
   n: string | number;
   id?: string;
   duration: number;
@@ -149,4 +153,6 @@ type Scene = {
   kind?: string;
   planned?: boolean;
   header?: unknown;
-};
+}
+
+declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };

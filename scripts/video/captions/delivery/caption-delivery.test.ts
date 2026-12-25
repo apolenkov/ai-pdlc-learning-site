@@ -22,8 +22,7 @@ await test('all stored MP4s regenerate their three pinned subtitle variants', as
   const fingerprints = new Set<string>();
   for (const { manifest } of storedVideos()) {
     const film = await readVideoManifest(root, { manifest });
-    for (const mp4 of [film, film.localized?.en?.video]) {
-      if (!mp4) continue;
+    for (const mp4 of [film, film.localized?.en?.video].filter((item) => item !== undefined)) {
       fingerprints.add(mp4.sha256);
       const edition = await buildCaptionEdition(root, manifest, mp4);
       assert.deepEqual(pinCaptionEdition(edition), pins[mp4.sha256], manifest);
@@ -50,7 +49,9 @@ await test('a Hebrew edit preserves the pinned speech intervals for both audio s
   );
   const index = original.findIndex((cue) => cue.start === 155368);
   assert.ok(index >= 0);
-  assert.match(original[index]!.text, /אחת עשרה/u);
+  const sourceAnchor = original[index];
+  assert.ok(sourceAnchor, `${manifest}: no Hebrew cue at 155368`);
+  assert.match(sourceAnchor.text, /אחת עשרה/u);
   for (const [asset, reference] of [
     [film, original],
     [
@@ -63,7 +64,9 @@ await test('a Hebrew edit preserves the pinned speech intervals for both audio s
   ] as const) {
     const edition = await buildCaptionEdition(root, manifest, asset);
     const actual = parseEditionSpeech(edition.he.bytes.toString(), edition.he.file);
-    assert.match(actual[index]!.text, /עשירית/u);
+    const editedAnchor = actual[index];
+    assert.ok(editedAnchor, `${edition.he.file}: no edited cue ${index + 1}`);
+    assert.match(editedAnchor.text, /עשירית/u);
     assert.deepEqual(
       actual.map(({ start, end }) => [start, end]),
       reference.map(({ start, end }) => [start, end]),

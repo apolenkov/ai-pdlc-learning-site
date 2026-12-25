@@ -71,7 +71,7 @@ await test('the landing poster has the dark surface and one gold primary action'
     const scrollHint = await page.evaluate(
       () =>
         document.querySelector('.route-scroll-hint') !== null ||
-        (document.body.textContent ?? '').includes('Scroll horizontally to see every stage'),
+        document.body.textContent.includes('Scroll horizontally to see every stage'),
     );
     assert.equal(scrollHint, false, `${width}: no horizontal scroll hint`);
   }
@@ -84,25 +84,46 @@ const LESSON_PAGES = [
   ['guides/index.html', 's1-git.html', 'preparation.html'],
 ] as const;
 
+/** The h1 size a lesson page promises at a viewport width. */
+const mapHeadingSize = (width: number): number => {
+  if (width >= 1024) return 40;
+  return width >= 480 ? 30 : 24;
+};
+
+interface MapView {
+  readonly page: Page;
+  readonly origin: string;
+  readonly path: string;
+  readonly start: string;
+  readonly preparation: string | null;
+  readonly locale: string;
+  readonly width: number;
+}
+
+/** One lesson page at one locale and width: its head has one primary action and the right h1 size. */
+const assertMapView = async (view: MapView): Promise<void> => {
+  const { page, origin, path, start, preparation, locale, width } = view;
+  await page.setViewport({ width, height: 900 });
+  await waitForLoad(page, `${origin}/${locale}/${path}`);
+  const metrics = await readMetrics(page);
+  const label = `${locale}/${path} at ${width}`;
+  assert.equal(metrics.h1Size, mapHeadingSize(width), `${label}: map h1 size`);
+  assert.ok(metrics.h1Top > 0, `${label}: heading is rendered`);
+  assert.ok(metrics.goal.length > 20, `${label}: goal paragraph`);
+  assert.equal(metrics.primaryCount, 1, `${label}: one filled action`);
+  assert.equal(metrics.primaryHref, start, `${label}: the first lesson of the page`);
+  assert.equal(metrics.preparationHref, preparation, `${label}: the line under the button`);
+  assert.ok(metrics.overflow <= 1, `${label}: no horizontal scroll`);
+};
+
 await test('the pages with lessons have a head, one primary action and uniform rows', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'look-map-');
   for (const [path, start, preparation] of LESSON_PAGES) {
-    for (const locale of ['en', 'ru', 'he']) {
-      for (const width of [390, 1024, 1440]) {
-        await page.setViewport({ width, height: 900 });
-        await waitForLoad(page, `${origin}/${locale}/${path}`);
-        const metrics = await readMetrics(page);
-        const h1Size = width >= 1024 ? 40 : width >= 480 ? 30 : 24;
-        const label = `${locale}/${path} at ${width}`;
-        assert.equal(metrics.h1Size, h1Size, `${label}: map h1 size`);
-        assert.ok(metrics.h1Top > 0, `${label}: heading is rendered`);
-        assert.ok(metrics.goal.length > 20, `${label}: goal paragraph`);
-        assert.equal(metrics.primaryCount, 1, `${label}: one filled action`);
-        assert.equal(metrics.primaryHref, start, `${label}: the first lesson of the page`);
-        assert.equal(metrics.preparationHref, preparation, `${label}: the line under the button`);
-        assert.ok(metrics.overflow <= 1, `${label}: no horizontal scroll`);
-      }
-    }
+    const views = ['en', 'ru', 'he'].flatMap((locale) =>
+      [390, 1024, 1440].map((width) => ({ locale, width })),
+    );
+    for (const { locale, width } of views)
+      await assertMapView({ page, origin, path, start, preparation, locale, width });
     await page.setViewport({ width: 1440, height: 900 });
     await waitForLoad(page, `${origin}/en/${path}`);
     const rows = await page.evaluate(() =>
@@ -172,7 +193,7 @@ await test('the passed sign is localized and announced on both maps', async (t) 
         falseShown,
         visible: shown(),
         check: sign?.querySelector('svg')?.checkVisibility() ?? false,
-        text: sign?.querySelector('.course-map__sr')?.textContent?.trim() ?? '',
+        text: sign?.querySelector('.course-map__sr')?.textContent.trim() ?? '',
       };
     });
     assert.equal(result.hiddenBefore, false, `${locale}/${path}: hidden before`);

@@ -11,7 +11,10 @@ import { fileURLToPath } from 'node:url';
 
 import { blockOrder, parseBlocks } from './voice.ts';
 
-declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };
+declare const JSON: {
+  parse<T>(text: string, reviver?: (key: string, value: T) => T): T;
+  stringify: JSON['stringify'];
+};
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const file = resolve(process.argv[2] ?? `${root}/renders/block-p4.mp4`);
@@ -81,24 +84,32 @@ const ref = words(
 const got = words(asr);
 // Word LCS (row DP: texts ~700 words)
 const dp = Array.from({ length: ref.length + 1 }, () => new Uint16Array(got.length + 1));
-for (let i = 1; i <= ref.length; i += 1)
-  for (let j = 1; j <= got.length; j += 1)
-    dp[i]![j] =
-      ref[i - 1] === got[j - 1] ? dp[i - 1]![j - 1]! + 1 : Math.max(dp[i - 1]![j]!, dp[i]![j - 1]!);
+const rowOf = (i: number): Uint16Array => {
+  const row = dp[i];
+  if (!row) throw new Error(`check-film: строка DP ${i} отсутствует`);
+  return row;
+};
+const cell = (row: Uint16Array, col: number): number => row[col] ?? 0;
+for (const i of Array.from({ length: ref.length }, (_, k) => k + 1)) {
+  const row = rowOf(i);
+  const prev = rowOf(i - 1);
+  for (const j of Array.from({ length: got.length }, (_, k) => k + 1))
+    row[j] =
+      ref[i - 1] === got[j - 1] ? cell(prev, j - 1) + 1 : Math.max(cell(prev, j), cell(row, j - 1));
+}
+const matched = cell(rowOf(ref.length), got.length);
 console.log(
-  `речь против текста: совпало слов ${dp[ref.length]![got.length]!} из ${ref.length} (распознано ${got.length}); цифры вместо слов и усечённые хвосты — известные расхождения whisper`,
+  `речь против текста: совпало слов ${matched} из ${ref.length} (распознано ${got.length}); цифры вместо слов и усечённые хвосты — известные расхождения whisper`,
 );
 
 // Frames: part title cards (0.5 s and 1.85 s after the part start) and the film edges.
-const starts0 = [];
-let t0 = 0;
-for (const s of manifest) {
-  if (s.overlay) {
-    starts0.push(t0);
-    continue;
-  }
-  t0 += s.duration;
-}
+const { starts: starts0 } = manifest.reduce<{ t: number; starts: number[] }>(
+  (acc, s) =>
+    s.overlay
+      ? { t: acc.t, starts: [...acc.starts, acc.t] }
+      : { t: acc.t + s.duration, starts: acc.starts },
+  { t: 0, starts: [] },
+);
 const frames = starts0.flatMap((t) => [t + 0.5, t + 1.85]);
 const tile = (name: string, times: number[], cols: number) => {
   const args = times.flatMap((t) => ['-ss', t.toFixed(2), '-i', file]);

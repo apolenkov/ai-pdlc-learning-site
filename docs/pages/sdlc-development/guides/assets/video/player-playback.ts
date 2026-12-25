@@ -1,7 +1,9 @@
 import { lead } from './player-common.ts';
-import type { Chapter, PlayerElements } from './player-types.ts';
+import type { Chapter, PlayerElements, PlayerPlayback } from './player-types.ts';
 
-export const createPlayback = (elements: PlayerElements, chapters: Chapter[]) => {
+const REFRESH_INTERVAL_MS = 100;
+
+export const createPlayback = (elements: PlayerElements, chapters: Chapter[]): PlayerPlayback => {
   const { section, video, buttons, disclosure } = elements;
   disclosure?.addEventListener('toggle', () => {
     if (!disclosure.open && !video.paused) video.pause();
@@ -15,8 +17,9 @@ export const createPlayback = (elements: PlayerElements, chapters: Chapter[]) =>
     });
     return index;
   };
-  const play = (index: number, untilEnd: boolean) => {
-    const chapter = chapters[index]!;
+  const play = (index: number, untilEnd: boolean): void => {
+    const chapter = chapters[index];
+    if (!chapter) throw new Error(`Lesson video has no chapter at index ${index}.`);
     stopAt = untilEnd ? chapter.end : null;
     video.currentTime = lead(chapter);
     if (disclosure) disclosure.open = true;
@@ -28,11 +31,10 @@ export const createPlayback = (elements: PlayerElements, chapters: Chapter[]) =>
   };
   const refresh = () => {
     const index = current();
-    buttons.forEach((button, i) =>
-      i === index
-        ? button.setAttribute('aria-current', 'true')
-        : button.removeAttribute('aria-current'),
-    );
+    buttons.forEach((button, i) => {
+      if (i === index) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    });
     // Reaching the step end pauses; a manual seek past it cancels the limit instead.
     if (stopAt !== null && video.currentTime >= stopAt) {
       if (video.currentTime < stopAt + 1) video.pause();
@@ -41,9 +43,15 @@ export const createPlayback = (elements: PlayerElements, chapters: Chapter[]) =>
   };
   video.addEventListener('timeupdate', refresh);
   video.addEventListener('play', () => {
-    timer = window.setInterval(refresh, 100);
+    timer = window.setInterval(refresh, REFRESH_INTERVAL_MS);
   });
-  video.addEventListener('pause', () => window.clearInterval(timer));
-  buttons.forEach((button, index) => button.addEventListener('click', () => play(index, false)));
+  video.addEventListener('pause', () => {
+    window.clearInterval(timer);
+  });
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      play(index, false);
+    });
+  });
   return { current, play, refresh };
 };

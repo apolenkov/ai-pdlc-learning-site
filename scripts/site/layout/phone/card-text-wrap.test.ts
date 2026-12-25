@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import type { Dirent } from 'node:fs';
 import { access, readdir, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 
@@ -36,27 +37,35 @@ const isContainer = (selector: string): boolean =>
 const KEEPS_WORD = /overflow-wrap\s*:\s*normal\b/u;
 const pagesRoot = new URL('../../../../docs/pages/sdlc-development/', import.meta.url);
 
-async function pageStyles(): Promise<{ file: string; css: string }[]> {
-  const files: { file: string; css: string }[] = [];
-  const walk = async (dir: URL): Promise<void> => {
-    for (const entry of await readdir(dir, { withFileTypes: true })) {
-      const url = new URL(entry.name + (entry.isDirectory() ? '/' : ''), dir);
-      if (entry.isDirectory()) {
-        await walk(url);
-        continue;
-      }
-      const file = decodeURIComponent(url.pathname);
-      if (entry.name.endsWith('.css')) files.push({ file, css: await readFile(url, 'utf8') });
-      if (entry.name.endsWith('.html')) {
-        const html = await readFile(url, 'utf8');
-        for (const [, css = ''] of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/giu)) {
-          files.push({ file, css });
-        }
-      }
-    }
-  };
-  await walk(pagesRoot);
-  return files;
+interface Style {
+  file: string;
+  css: string;
+}
+
+/** Style sources the directory holds: sheets, `<style>` blocks of pages, and everything below. */
+async function stylesUnder(dir: URL): Promise<Style[]> {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const sheets = await Promise.all(entries.map((entry) => stylesOfEntry(dir, entry)));
+  return sheets.flat();
+}
+
+/** Style sources the entry publishes: a directory recurses, a css file is one sheet, a page its blocks. */
+async function stylesOfEntry(dir: URL, entry: Dirent): Promise<Style[]> {
+  const url = new URL(entry.name + (entry.isDirectory() ? '/' : ''), dir);
+  if (entry.isDirectory()) return stylesUnder(url);
+  const file = decodeURIComponent(url.pathname);
+  if (entry.name.endsWith('.css')) return [{ file, css: await readFile(url, 'utf8') }];
+  if (!entry.name.endsWith('.html')) return [];
+  const html = await readFile(url, 'utf8');
+  // The regular expression makes the group match, so the default stays out of reach.
+  return [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/giu)].map(([, css = '']) => ({
+    file,
+    css,
+  }));
+}
+
+async function pageStyles(): Promise<Style[]> {
+  return stylesUnder(pagesRoot);
 }
 
 await test('long words in deck cards wrap inside the card instead of crossing its border', () => {
@@ -83,15 +92,15 @@ await test('course and guide headings keep a word whole', () => {
   assert.match(heroHeading, /hyphens: manual/u, 'the guide heading keeps words whole');
 });
 
+/** A heading rule that breaks words in one stylesheet rule of the page, as an offender line. */
+const headingOffenders = ({ file, css }: Style): string[] =>
+  [...css.replace(/\/\*[\s\S]*?\*\//gu, '').matchAll(/([^{}]+)\{([^{}]*)\}/gu)]
+    .filter(([, selector = '']) => HEADING_SELECTOR.test(selector))
+    .filter(([, , body = '']) => BREAKS_WORD.test(body))
+    .map(([, selector = '']) => `${file}: ${selector.trim()}`);
+
 await test('no h1/h2 rule in page styles makes a heading break a word', async () => {
-  const offenders: string[] = [];
-  for (const { file, css } of await pageStyles()) {
-    const withoutComments = css.replace(/\/\*[\s\S]*?\*\//gu, '');
-    for (const [, selector = '', body = ''] of withoutComments.matchAll(/([^{}]+)\{([^{}]*)\}/gu)) {
-      if (!HEADING_SELECTOR.test(selector)) continue;
-      if (BREAKS_WORD.test(body)) offenders.push(`${file}: ${selector.trim()}`);
-    }
-  }
+  const offenders = (await pageStyles()).flatMap(headingOffenders);
   assert.deepEqual(
     offenders,
     [],
@@ -99,23 +108,28 @@ await test('no h1/h2 rule in page styles makes a heading break a word', async ()
   );
 });
 
+/** True when one of the rules names the heading level and keeps its words whole. */
+const keepsWords = (rules: RegExpMatchArray[], level: string): boolean =>
+  rules.some(
+    ([, selector = '', body = '']) =>
+      new RegExp(`(?:^|[\\s,>+~(])${level}(?=[\\s,.:>+~)]|$)`, 'u').test(selector) &&
+      KEEPS_WORD.test(body),
+  );
+
+/** Headings that inherit a word-breaking container without their own `overflow-wrap: normal`. */
+const containerOffenders = ({ file, css }: Style): string[] => {
+  const rules = [...css.replace(/\/\*[\s\S]*?\*\//gu, '').matchAll(/([^{}]+)\{([^{}]*)\}/gu)];
+  const breaksInContainer = rules.some(
+    ([, selector = '', body = '']) => isContainer(selector) && BREAKS_WORD.test(body),
+  );
+  if (!breaksInContainer) return [];
+  return ['h1', 'h2']
+    .filter((level) => !keepsWords(rules, level))
+    .map((level) => `${file}: ${level} inherits a word-breaking container`);
+};
+
 await test('a container that lets words break gives h1 and h2 their own overflow-wrap: normal (confluence-page, meta-content)', async () => {
-  const offenders: string[] = [];
-  for (const { file, css } of await pageStyles()) {
-    const rules = [...css.replace(/\/\*[\s\S]*?\*\//gu, '').matchAll(/([^{}]+)\{([^{}]*)\}/gu)];
-    const breaksInContainer = rules.some(
-      ([, selector = '', body = '']) => isContainer(selector) && BREAKS_WORD.test(body),
-    );
-    if (!breaksInContainer) continue;
-    for (const level of ['h1', 'h2']) {
-      const kept = rules.some(
-        ([, selector = '', body = '']) =>
-          new RegExp(`(?:^|[\\s,>+~(])${level}(?=[\\s,.:>+~)]|$)`, 'u').test(selector) &&
-          KEEPS_WORD.test(body),
-      );
-      if (!kept) offenders.push(`${file}: ${level} inherits a word-breaking container`);
-    }
-  }
+  const offenders = (await pageStyles()).flatMap(containerOffenders);
   assert.deepEqual(
     offenders,
     [],

@@ -203,13 +203,13 @@ function parseDelta(o: Record<string, unknown>, mode: Mode): number {
 export function parseConfig(raw: unknown, mode: Mode, configDir: string): Config {
   must(isRecord(raw), 'конфиг должен быть объектом JSON');
   const o = isRecord(raw) ? raw : {};
-  must(o['schema'] === CONFIG_SCHEMA, `schema должна быть ${CONFIG_SCHEMA}`);
+  must(o.schema === CONFIG_SCHEMA, `schema должна быть ${CONFIG_SCHEMA}`);
   const id = str(o, 'id', 'config');
   const pin = rec(o, 'pin', 'config');
   const video = rec(o, 'video', 'config');
-  const replicas = o['replicas'];
+  const replicas = o.replicas;
   must(Array.isArray(replicas) && replicas.length > 0, 'replicas должен быть непустым массивом');
-  const tol = o['replicaTrimToleranceS'];
+  const tol = o.replicaTrimToleranceS;
   const tolS =
     tol === undefined ? DEFAULT_TRIM_TOLERANCE_S : num(o, 'replicaTrimToleranceS', 'config');
   must(tolS >= 0, 'replicaTrimToleranceS ≥ 0');
@@ -242,29 +242,29 @@ function sumPackets(packets: unknown[], what: string): { ts: bigint; cut: bigint
   let ts = 0n;
   let cut = 0n;
   for (const pk of packets) {
-    must(isRecord(pk) && Number.isSafeInteger(pk['duration']), `${what}: duration пакета`);
+    must(isRecord(pk) && Number.isSafeInteger(pk.duration), `${what}: duration пакета`);
     const rec = isRecord(pk) ? pk : {};
-    ts += BigInt(Number(rec['duration']));
-    const sd: unknown[] = Array.isArray(rec['side_data_list']) ? rec['side_data_list'] : [];
+    ts += BigInt(Number(rec.duration));
+    const sd: unknown[] = Array.isArray(rec.side_data_list) ? rec.side_data_list : [];
     for (const d of sd)
-      if (isRecord(d) && d['side_data_type'] === 'Skip Samples')
-        cut += BigInt(Number(d['skip_samples'] ?? 0)) + BigInt(Number(d['discard_padding'] ?? 0));
+      if (isRecord(d) && d.side_data_type === 'Skip Samples')
+        cut += BigInt(Number(d.skip_samples ?? 0)) + BigInt(Number(d.discard_padding ?? 0));
   }
   return { ts, cut };
 }
 export function mp3Samples48(probe: unknown, what: string): number {
   must(isRecord(probe), `${what}: ffprobe JSON не объект`);
   const p = isRecord(probe) ? probe : {};
-  const streams: unknown[] = Array.isArray(p['streams']) ? p['streams'] : [];
-  const packets: unknown[] = Array.isArray(p['packets']) ? p['packets'] : [];
+  const streams: unknown[] = Array.isArray(p.streams) ? p.streams : [];
+  const packets: unknown[] = Array.isArray(p.packets) ? p.packets : [];
   const s0 = streams[0];
   must(
-    streams.length === 1 && isRecord(s0) && s0['codec_name'] === 'mp3',
+    streams.length === 1 && isRecord(s0) && s0.codec_name === 'mp3',
     `${what}: нужен один поток mp3`,
   );
   const s = isRecord(s0) ? s0 : {};
-  const rate = Number(s['sample_rate']);
-  const tb = /^1\/([1-9][0-9]*)$/.exec(String(s['time_base']));
+  const rate = Number(s.sample_rate);
+  const tb = /^1\/([1-9][0-9]*)$/.exec(String(s.time_base));
   must(Number.isSafeInteger(rate) && rate > 0 && tb !== null, `${what}: sample_rate/time_base`);
   must(packets.length > 0, `${what}: нет пакетов`);
   const { ts, cut } = sumPackets(packets, what);
@@ -489,10 +489,10 @@ export function parseMeasured(o: Record<string, string>, what: string): Measured
     out[k] = v;
   }
   return {
-    input_i: out['input_i'] ?? '',
-    input_tp: out['input_tp'] ?? '',
-    input_lra: out['input_lra'] ?? '',
-    input_thresh: out['input_thresh'] ?? '',
-    target_offset: out['target_offset'] ?? '',
+    input_i: out.input_i ?? '',
+    input_tp: out.input_tp ?? '',
+    input_lra: out.input_lra ?? '',
+    input_thresh: out.input_thresh ?? '',
+    target_offset: out.target_offset ?? '',
   };
 }

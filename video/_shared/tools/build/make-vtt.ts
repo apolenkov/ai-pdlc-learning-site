@@ -9,9 +9,6 @@ import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-
-declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };
-
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const scenes: { n: number | string; duration: number }[] = JSON.parse(
   readFileSync(`${root}/scenes.json`, 'utf8'),
@@ -39,17 +36,21 @@ const backSub = (s: string) =>
  * Cue end: no later than the next one's start in the same scene minus the gap, and no later than
  * the scene end.
  */
-export const clampEnds = (cues: Cue[], sceneEnd: number) => {
-  cues.forEach((c, i) => {
-    if (cues[i + 1]) c.end = Math.min(c.end, cues[i + 1]!.start - GAP);
+export const clampEnds = (cues: Cue[], sceneEnd: number): Cue[] => {
+  for (const [i, c] of cues.entries()) {
+    const next = cues[i + 1];
+    if (next !== undefined) c.end = Math.min(c.end, next.start - GAP);
     c.end = Math.min(c.end, sceneEnd);
     assert.ok(Number.isFinite(c.start) && c.end > c.start, `Реплика без длины: ${c.text}`);
-    assert.ok(
-      !i || c.start >= cues[i - 1]!.end,
-      i ? `Перекрытие реплик: ${cues[i - 1]!.text} / ${c.text}` : '',
-    );
-  });
+    assertNoOverlap(cues, i, c);
+  }
   return cues;
+};
+
+const assertNoOverlap = (cues: Cue[], i: number, c: Cue): void => {
+  const prev = i === 0 ? undefined : cues[i - 1];
+  if (prev === undefined) return;
+  assert.ok(c.start >= prev.end, `Перекрытие реплик: ${prev.text} / ${c.text}`);
 };
 
 /** A short head before ":" (≤ 9 chars) stays with the continuation. */
@@ -86,14 +87,13 @@ const splitLong = (part: Part) => {
 };
 
 if (process.argv[2] === '--selftest') {
-  const cues = [
-    { start: 0, end: 2.3, text: 'первая' },
-    { start: 2, end: 3, text: 'вторая' },
-  ];
-  assert.ok(cues[0]!.end > cues[1]!.start, 'отрицательный пример: без зажима перекрытие есть');
+  const first = { start: 0, end: 2.3, text: 'первая' };
+  const second = { start: 2, end: 3, text: 'вторая' };
+  const cues = [first, second];
+  assert.ok(first.end > second.start, 'отрицательный пример: без зажима перекрытие есть');
   clampEnds(cues, 9);
-  assert.ok(Math.abs(cues[0]!.end - 1.98) < 1e-9, `ожидал 1.98, получил ${cues[0]!.end}`);
-  assert.ok(cues[0]!.end <= cues[1]!.start - GAP);
+  assert.ok(Math.abs(first.end - 1.98) < 1e-9, `ожидал 1.98, получил ${first.end}`);
+  assert.ok(first.end <= second.start - GAP);
   assert.deepEqual(
     mergeShortHead([
       { i0: 0, i1: 5, body: 'Шаги:' },
@@ -112,39 +112,45 @@ if (process.argv[2] === '--selftest') {
   );
   console.log('make-vtt: ok');
 } else {
-  const cues = [];
-  let t0 = 0;
-  for (const s of scenes) {
+  const partsOf = (text: string): Part[] =>
+    [...text.matchAll(/[^.!?;:]+[.!?;:]?/g)]
+      .map((match) => {
+        const raw = match[0];
+        const lead = raw.length - raw.trimStart().length;
+        const body = raw.trim();
+        return { index: match.index, lead, body };
+      })
+      .filter((p) => p.body !== '')
+      .map((p) => ({
+        i0: p.index + p.lead,
+        i1: p.index + p.lead + p.body.length - 1,
+        body: p.body,
+      }));
+  const sceneAt = (s: { n: number | string; duration: number }, t0: number): Cue[] => {
     const alignment: Alignment = JSON.parse(
       readFileSync(
         `${root}/assets/vo/scene-${String(s.n).padStart(2, '0')}.alignment.json`,
         'utf8',
       ),
     );
-    const text = alignment.characters.join('');
-    const sentence = /[^.!?;:]+[.!?;:]?/g;
-    const parts = [];
-    let match;
-    while ((match = sentence.exec(text))) {
-      const raw = match[0],
-        lead = raw.length - raw.trimStart().length,
-        body = raw.trim();
-      if (!body) continue;
-      const i0 = match.index + lead,
-        i1 = match.index + lead + body.length - 1;
-      parts.push({ i0, i1, body });
-    }
-    const sceneCues = mergeShortHead(parts)
+    const timeAt = (times: number[], i: number, what: string): number => {
+      const value = times[i];
+      if (value === undefined) throw new Error(`scene-${String(s.n)}: индекс ${i} вне ${what}`);
+      return value;
+    };
+    return mergeShortHead(partsOf(alignment.characters.join('')))
       .flatMap(splitLong)
       .map((part) => ({
-        start: t0 + alignment.character_start_times_seconds[part.i0]!,
-        end: t0 + alignment.character_end_times_seconds[part.i1]! + TAIL,
+        start: t0 + timeAt(alignment.character_start_times_seconds, part.i0, 'start times'),
+        end: t0 + timeAt(alignment.character_end_times_seconds, part.i1, 'end times') + TAIL,
         text: backSub(part.body),
       }));
-    clampEnds(sceneCues, t0 + s.duration);
-    cues.push(...sceneCues);
-    t0 += s.duration;
-  }
+  };
+  const cues: Cue[] = [];
+  scenes.forEach((s, i) => {
+    const t0 = scenes.slice(0, i).reduce((sum, p) => sum + p.duration, 0);
+    cues.push(...clampEnds(sceneAt(s, t0), t0 + s.duration));
+  });
   const out = `WEBVTT\n\n${cues.map((c, i) => `${i + 1}\n${ts(c.start)} --> ${ts(c.end)}\n${c.text}\n\n`).join('')}`;
   const file = resolve(process.argv[2] ?? `${root}/renders/film.vtt`);
   mkdirSync(dirname(file), { recursive: true });
@@ -152,11 +158,21 @@ if (process.argv[2] === '--selftest') {
   console.log(`${file}: ${cues.length} реплик`);
 }
 
-type Alignment = {
+interface Alignment {
   characters: string[];
   character_start_times_seconds: number[];
   character_end_times_seconds: number[];
-};
-type Cue = { start: number; end: number; text: string };
+}
+interface Cue {
+  start: number;
+  end: number;
+  text: string;
+}
 
-type Part = { body: string; i0: number; i1: number };
+interface Part {
+  body: string;
+  i0: number;
+  i1: number;
+}
+
+declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };

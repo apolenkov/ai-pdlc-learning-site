@@ -43,14 +43,19 @@ await test('a lesson keeps its place while it loads and reads without scripts', 
   await page.setViewport({ width: 1440, height: 900 });
   for (const file of files) {
     await page.goto(`${origin}/ru/guides/${file}`, { waitUntil: 'load' });
-    const seen = await page.evaluate(() => ({
-      steps: [...document.querySelectorAll<HTMLElement>('.step-list > li')].map(
-        (step) => step.innerText.trim().length,
-      ),
-      checks: document.querySelectorAll('ul.check > li').length,
-      strip: document.querySelector('.course-route')!.getBoundingClientRect().bottom,
-      heading: document.querySelector('h1')!.getBoundingClientRect().top,
-    }));
+    const seen = await page.evaluate(() => {
+      const route = document.querySelector('.course-route');
+      const heading = document.querySelector('h1');
+      if (!route || !heading) throw new Error('the route strip or the heading is missing');
+      return {
+        steps: [...document.querySelectorAll<HTMLElement>('.step-list > li')].map(
+          (step) => step.innerText.trim().length,
+        ),
+        checks: document.querySelectorAll('ul.check > li').length,
+        strip: route.getBoundingClientRect().bottom,
+        heading: heading.getBoundingClientRect().top,
+      };
+    });
     assert.ok(seen.steps.length > 0 && seen.steps.every((length) => length > 20), file);
     assert.ok(seen.checks > 0, `${file}: self-check`);
     assert.ok(seen.strip <= seen.heading, `${file}: the strip does not cover the heading`);

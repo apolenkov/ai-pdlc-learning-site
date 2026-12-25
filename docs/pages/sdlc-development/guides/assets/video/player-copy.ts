@@ -48,7 +48,8 @@ export type PlayerLocale = keyof typeof COPY;
 
 export const playerLocale = (): PlayerLocale => {
   const lang = document.documentElement?.lang.toLowerCase() ?? '';
-  return lang === 'he' ? 'he' : lang.startsWith('en') ? 'en' : 'ru';
+  if (lang === 'he') return 'he';
+  return lang.startsWith('en') ? 'en' : 'ru';
 };
 
 export const playerCopy = (locale: PlayerLocale = playerLocale()): (typeof COPY)[PlayerLocale] =>

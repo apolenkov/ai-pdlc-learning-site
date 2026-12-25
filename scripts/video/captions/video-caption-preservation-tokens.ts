@@ -31,16 +31,19 @@ const TECH_TERMS = [
   'develop',
 ] as const;
 
+/** Acronym plurals preserve the same named identifier: “MRs” is still MR. */
+const acronymToken = (matched: string): string => (matched === 'MRs' ? 'MR' : matched);
+
 export const protectedTokens = (text: string): string[] => {
   const occurrences = new Map<string, Set<number>>();
   const addMatches = (pattern: RegExp, wanted = /./u) => {
     for (const match of text.matchAll(pattern)) {
-      if (!wanted.test(match[0])) continue;
-      // Acronym plurals preserve the same named identifier: “MRs” is still MR.
-      const token = match[0] === 'MRs' ? 'MR' : match[0];
-      const positions = occurrences.get(token) ?? new Set<number>();
-      positions.add(match.index);
-      occurrences.set(token, positions);
+      if (wanted.test(match[0])) {
+        const token = acronymToken(match[0]);
+        const positions = occurrences.get(token) ?? new Set<number>();
+        positions.add(match.index);
+        occurrences.set(token, positions);
+      }
     }
   };
   // A compound name has a separator inside: `docs/a.md`, `snake_case`.

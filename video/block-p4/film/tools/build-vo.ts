@@ -3,7 +3,7 @@
 // node tools/build-vo.ts <id,id> # only the selected blocks (currently 3,5); the other active files and scenes.json entries are kept by value
 // Blocks: 0, 0b (how the process changes), 1–5 (parts), 6 (finale). Block N → assets/vo/scene-N.mp3, scene-N.alignment.json and scene-NN.alignment.js (scene id NN).
 // Scene duration = audio + tail (TAIL); part title cards — an overlay of TITLE seconds on the scene start (overlay).
-type Scene = {
+interface Scene {
   n?: number | string;
   id?: string;
   kind?: string;
@@ -18,22 +18,19 @@ type Scene = {
   step?: string | number | null;
   of?: string | number;
   header?: { mode: string; total: number };
-};
+}
 declare const JSON: {
-  parse<T = unknown>(input: string): T;
+  parse<T = unknown>(input: string, reviver?: (key: string, value: T) => T): T;
   stringify: typeof globalThis.JSON.stringify;
 };
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { parseBlocks } from './voice-p4.ts';
 
-const root: Extract<Parameters<typeof copyFileSync>[0], string> = resolve(
-  dirname(fileURLToPath(import.meta.url)),
-  '..',
-);
+const root: string = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const TITLE = 2; // part title card over the first phrase
 export const TAIL: Record<string, number> = { '0m': 1.5, 0: 1.5, '0b': 1.5, 3: 2.2, 5: 1.8, 6: 3 }; // tail after speech, s; for parts TAIL_PART
 // 3: 2.2 — the last line of part 3 (9 words) is cut by bumper t4 (tail) and must hold ≥ 9/3 + 1 = 4 s.
@@ -81,20 +78,15 @@ const plan: {
 if (plan.format !== 1) fail('vo-tail-plan.json: неизвестный format');
 // Historical literal 221.5 removed; filmSeconds comes from the approved plan and is checked against the map below.
 if (TITLE !== plan.titleDurationSeconds) fail('vo-tail-plan.json: titleDurationSeconds != 2');
-if (
-  !plan.clock ||
-  plan.clock.indexDurationRoundingSeconds <= 0 ||
-  plan.clock.oneDecodedSampleSeconds <= 0
-)
+if (plan.clock.indexDurationRoundingSeconds <= 0 || plan.clock.oneDecodedSampleSeconds <= 0)
   fail('vo-tail-plan.json: clock guard отсутствует');
 // Required static facts must never pass comparisons as undefined, NaN or numeric strings.
 for (const field of ['filmSeconds', 'titleDurationSeconds', 'cueCount']) finite(plan[field], field);
 for (const field of ['indexDurationRoundingSeconds', 'oneDecodedSampleSeconds'])
-  finite(plan.clock?.[field], `clock.${field}`);
-if (!Array.isArray(plan.chaptersVoiceStarts) || plan.chaptersVoiceStarts.length !== 2)
-  fail('chaptersVoiceStarts: требуются две границы');
+  finite(plan.clock[field], `clock.${field}`);
+if (plan.chaptersVoiceStarts.length !== 2) fail('chaptersVoiceStarts: требуются две границы');
 plan.chaptersVoiceStarts.forEach((value, i) => finite(value, `chaptersVoiceStarts[${i}]`));
-if (!Array.isArray(plan.tails) || plan.tails.length !== 2) fail('tails: требуются два плана');
+if (plan.tails.length !== 2) fail('tails: требуются два плана');
 for (const [i, tail] of plan.tails.entries()) {
   for (const field of [
     'of',
@@ -108,7 +100,7 @@ for (const [i, tail] of plan.tails.entries()) {
     'previousConservativeEnd',
     'previousReadDeadline',
   ])
-    finite(tail?.[field], `tails[${i}].${field}`);
+    finite(tail[field], `tails[${i}].${field}`);
   for (const field of [
     'originalStart',
     'originalEnd',
@@ -117,9 +109,9 @@ for (const [i, tail] of plan.tails.entries()) {
     'neededSeconds',
     'availableSeconds',
   ])
-    finite(tail.previousCue?.[field], `tails[${i}].previousCue.${field}`);
+    finite(tail.previousCue[field], `tails[${i}].previousCue.${field}`);
 }
-const TAIL_OF = (plan.tails || []).map((t) => t.of);
+const TAIL_OF = plan.tails.map((t) => t.of);
 if (
   TAIL_OF.length !== 2 ||
   TAIL_OF.slice()
@@ -149,8 +141,10 @@ const CH: Record<number, string> = {
   5: 'Контракт и запросы изменения',
   6: 'Что дальше',
 };
-for (const n of [1, 2, 3, 4, 5, 6])
-  meta[n] = { n, chapter: CH[n]!, step: n <= 5 ? n : null, title: CH[n]! };
+for (const n of [1, 2, 3, 4, 5, 6]) {
+  const chapter = CH[n] ?? fail(`нет названия главы ${n}`);
+  meta[n] = { n, chapter, step: n <= 5 ? n : null, title: chapter };
+}
 meta[0] = { n: 0, chapter: 'Зачем это нужно', step: null, title: 'Зачем это нужно' };
 meta['0b'] = {
   n: '0b',
@@ -224,35 +218,43 @@ const kept = (n: string | number) => {
     fail(`scenes.json: нет принятой записи сцены ${n}`);
   return old;
 };
+const sceneDuration = (
+  n: string | number,
+  audioDuration: number,
+  align: { character_end_times_seconds: number[] },
+): number =>
+  finite(
+    Math.ceil(
+      (Math.max(
+        audioDuration,
+        align.character_end_times_seconds.at(-1) ?? fail(`блок ${n}: пустой alignment`),
+      ) +
+        (TAIL[n] ?? TAIL_PART)) *
+        10,
+    ) / 10,
+    `block-${n}.duration`,
+  );
+const titleCard = (n: string | number, m: (typeof meta)[string]): Scene => ({
+  id: `t${n}`,
+  kind: 'title',
+  of: n,
+  overlay: true,
+  duration: TITLE,
+  chapter: m.chapter,
+  step: n,
+  title: m.title,
+  audio: null,
+  header: HEADER,
+  ...((TAIL_OF as (string | number)[]).includes(n) ? { tail: true } : {}),
+});
 prepared.forEach(({ n, align }, i) => {
-  const audioDuration = SELECTED.includes(String(n)) ? probed[i]! : kept(n).audioDuration;
-  const m = meta[n]!;
-  const duration = SELECTED.includes(String(n))
-    ? finite(
-        Math.ceil(
-          (Math.max(audioDuration, align.character_end_times_seconds.at(-1)!) +
-            (TAIL[n] ?? TAIL_PART)) *
-            10,
-        ) / 10,
-        `block-${n}.duration`,
-      )
-    : kept(n).duration;
-  if (n >= (1 as string | number) && n <= (5 as string | number)) {
-    const title: Scene = {
-      id: `t${n}`,
-      kind: 'title',
-      of: n,
-      overlay: true,
-      duration: TITLE,
-      chapter: m.chapter,
-      step: n,
-      title: m.title,
-      audio: null,
-      header: HEADER,
-    };
-    if ((TAIL_OF as (string | number)[]).includes(n)) title.tail = true;
-    out.push(title);
-  }
+  const chosen = SELECTED.includes(String(n));
+  const audioDuration = chosen
+    ? (probed[i] ?? fail(`нет замера ffprobe для блока ${n}`))
+    : kept(n).audioDuration;
+  const m = meta[n] ?? fail(`нет метаданных сцены ${n}`);
+  const duration = chosen ? sceneDuration(n, audioDuration, align) : kept(n).duration;
+  if (n >= (1 as string | number) && n <= (5 as string | number)) out.push(titleCard(n, m));
   out.push({
     n,
     duration,
@@ -269,20 +271,22 @@ prepared.forEach(({ n, align }, i) => {
 const tails = out.filter((s) => s.kind === 'title' && s.tail === true);
 if (tails.length !== 2 || tails.map((s) => s.id).join(',') !== 't2,t4')
   fail('в плане должны быть ровно два tail-титра t2,t4');
-let cursor = 0;
+const startFor = (s: Scene, cursor: number): number =>
+  s.kind === 'title' && s.overlay && s.tail ? cursor - s.duration : cursor;
 const starts = new Map<string, number>();
-for (const s of out) {
-  if (s.kind === 'title') starts.set(s.id!, s.overlay && s.tail ? cursor - s.duration : cursor);
-  else {
-    starts.set(String(s.n), cursor);
-    cursor += s.duration;
+const cursor = out.reduce((acc, s) => {
+  if (s.kind === 'title') {
+    starts.set(s.id ?? fail('scenes.json: титр без id'), startFor(s, acc));
+    return acc;
   }
-}
+  starts.set(String(s.n), acc);
+  return acc + s.duration;
+}, 0);
 finite(cursor, 'computedFilmSeconds');
 if (Math.abs(cursor - plan.filmSeconds) > 1e-9)
   fail(`сумма сцен ${cursor} != ${plan.filmSeconds} с`);
 for (const t of plan.tails) {
-  const titleStart = starts.get(t.titleId)!;
+  const titleStart = starts.get(t.titleId) ?? fail(`${t.titleId}: нет старта титра`);
   finite(titleStart, `${t.titleId}.titleStart`);
   const titleEnd = finite(titleStart + TITLE, `${t.titleId}.titleEnd`);
   const prevStart = finite(starts.get(t.previousBlock), `${t.titleId}.previousSceneStart`);
@@ -291,7 +295,7 @@ for (const t of plan.tails) {
     prepared[idx]?.align.character_end_times_seconds.at(-1),
     `${t.titleId}.alignmentSpokenEnd`,
   );
-  const probedSec = probed[idx]!;
+  const probedSec = probed[idx] ?? fail(`${t.titleId}: нет замера предыдущего блока`);
   const indexDuration = Number(probedSec.toFixed(2));
   if (Math.abs(prevStart - t.previousSceneStart) > 1e-9)
     fail(`${t.titleId}: начало предыдущей сцены не совпадает с планом`);

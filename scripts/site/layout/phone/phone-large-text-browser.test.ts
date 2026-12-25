@@ -62,20 +62,30 @@ const WIDE: Scales = [
   ['adjust', 160],
 ];
 
-const problemsAt = async (
-  page: Page,
-  view: string,
-  widths: readonly number[],
-  scales: Scales,
-): Promise<readonly string[]> => {
+interface Sweep {
+  readonly page: Page;
+  readonly view: string;
+  readonly widths: readonly number[];
+  readonly scales: Scales;
+}
+
+/** Problems of the view at one width and one scale, labelled with both. */
+const problemsAtScale = async (
+  sweep: Sweep,
+  width: number,
+  [mode, percent]: readonly [ScaleMode, number],
+): Promise<string[]> => {
+  await applyTextScale(sweep.page, mode, percent);
+  const problems = await phoneProblems(sweep.page, mode);
+  return problems.map((problem) => `${sweep.view} ${width}px ${mode} ${percent}%: ${problem}`);
+};
+
+const problemsAt = async (sweep: Sweep): Promise<readonly string[]> => {
+  const { page, widths, scales } = sweep;
   const found: string[] = [];
   for (const width of widths) {
     await setPhoneWidth(page, width);
-    for (const [mode, percent] of scales) {
-      await applyTextScale(page, mode, percent);
-      for (const problem of await phoneProblems(page, mode))
-        found.push(`${view} ${width}px ${mode} ${percent}%: ${problem}`);
-    }
+    for (const scale of scales) found.push(...(await problemsAtScale(sweep, width, scale)));
     await applyTextScale(page, 'adjust', 100);
   }
   return found;
@@ -84,12 +94,17 @@ const problemsAt = async (
 const problemsOf = async (page: Page, url: string): Promise<readonly string[]> => {
   await setPhoneWidth(page, 320);
   await page.goto(url, { waitUntil: 'load' });
-  const withDictionary = await problemsAt(page, 'hyphens', [320, 360], [['adjust', 160]]);
+  const withDictionary = await problemsAt({
+    page,
+    view: 'hyphens',
+    widths: [320, 360],
+    scales: [['adjust', 160]],
+  });
   await setHyphens(page, 'manual');
   return [
     ...withDictionary,
-    ...(await problemsAt(page, 'no hyphens', [320, 360], NARROW)),
-    ...(await problemsAt(page, 'no hyphens', [390, 412], WIDE)),
+    ...(await problemsAt({ page, view: 'no hyphens', widths: [320, 360], scales: NARROW })),
+    ...(await problemsAt({ page, view: 'no hyphens', widths: [390, 412], scales: WIDE })),
   ];
 };
 

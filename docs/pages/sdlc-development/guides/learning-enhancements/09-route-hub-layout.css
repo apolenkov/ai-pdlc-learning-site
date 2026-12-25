@@ -35,7 +35,9 @@
     line-height: 1.5556;
   }
   @media (width < 480px) {
-    .head__goal { font-size: var(--course-text-body); }
+    .head__goal {
+      font-size: var(--course-text-body);
+    }
   }
 
   .head__actions {
@@ -122,6 +124,7 @@
 
   /* Under the lessons of the preparation: the extra lesson and the way to the first stage. */
   .course-next {
+    margin-block-start: var(--course-space-4);
     padding-block: var(--course-space-6);
     border-block-start: 1px solid var(--course-line);
   }
@@ -129,6 +132,9 @@
   .course-next p {
     max-width: var(--course-measure);
     margin: 0;
+    /* A phone link is padded to touch height and sticks out of the line box;
+       the paragraph gives it that padding back. */
+    padding-block: var(--course-space-1);
   }
 
   .course-next p + p {
@@ -185,6 +191,11 @@
     text-decoration: none;
   }
 
+  /* The rail of stages is a list, not a glued control: neighbours keep a gap. */
+  .stage-aside li + li {
+    margin-block-start: var(--course-space-4);
+  }
+
   .stage-aside a:hover {
     color: var(--course-green-deep);
   }
@@ -233,6 +244,24 @@
 
     .stage-grid {
       display: block;
+    }
+  }
+
+  @media (width < 760px) {
+    /* A phone with large text has to keep the main action on the first screen:
+       on a small screen the head packs its three blocks to the minimal
+       distances the gap check allows (8 and 16 px). */
+    .head {
+      padding-block-start: var(--course-space-4);
+    }
+
+    .head__goal {
+      margin-block-start: var(--course-space-2);
+      margin-block-end: 0;
+    }
+
+    .head__actions {
+      margin-block-start: var(--course-space-4);
     }
   }
 }

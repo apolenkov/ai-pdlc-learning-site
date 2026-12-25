@@ -34,8 +34,8 @@ const wav = (amp: number): Buffer => {
 
 interface Opts {
   sfxAmp?: number;
-  /** post-build receipt modification: fake, empty, someone else's */
-  edit?: (r: DuckReceipt) => void;
+  /** post-build receipt modification: the replacement receipt to write instead */
+  edit?: (r: DuckReceipt) => DuckReceipt;
   /** file corruption after the receipt is taken */
   tamper?: 'voice';
   /** fake earshot metrics (by default within the single standard) */
@@ -58,7 +58,7 @@ const fixture = (o: Opts = {}) => {
   const p = (n: string) => join(dir, n);
   const write = (n: string, b: Buffer | string) => (writeFileSync(p(n), b), p(n));
   const ref = (path: string) => ({ path, sha256: sha(readFileSync(path)) });
-  const files: Record<string, string> = {
+  const files = {
     mp4: write('film.mp4', 'видео-как-байты'),
     voice: write('voice.wav', wav(0.5)),
     sfx: write('sfx.wav', wav(o.sfxAmp ?? 0.02)),
@@ -76,19 +76,20 @@ const fixture = (o: Opts = {}) => {
       events: [],
     }),
   );
+  const characters = Array.from('а не речь —');
   const al = {
-    characters: [...'а не речь —'],
-    character_start_times_seconds: [...'а не речь —'].map((_, i) => i * 0.1),
-    character_end_times_seconds: [...'а не речь —'].map((_, i) => i * 0.1 + 0.1),
+    characters,
+    character_start_times_seconds: characters.map((_, i) => i * 0.1),
+    character_end_times_seconds: characters.map((_, i) => i * 0.1 + 0.1),
   };
   const alPath = write('scene-01.alignment.json', JSON.stringify(al));
-  const receipt: DuckReceipt = {
-    mp4: ref(files.mp4!),
+  const draft: DuckReceipt = {
+    mp4: ref(files.mp4),
     stems: {
-      voice: ref(files.voice!),
-      sfx: ref(files.sfx!),
-      music: ref(files.music!),
-      'music-ducked': ref(files['music-ducked']!),
+      voice: ref(files.voice),
+      sfx: ref(files.sfx),
+      music: ref(files.music),
+      'music-ducked': ref(files['music-ducked']),
     },
     alignment: [ref(alPath)],
     alignmentWords: 4,
@@ -103,11 +104,11 @@ const fixture = (o: Opts = {}) => {
     max: 5.4,
     words: 3,
   };
-  o.edit?.(receipt);
-  if (o.tamper) writeFileSync(files.voice!, wav(0.4));
+  const receipt = o.edit ? o.edit(draft) : draft;
+  if (o.tamper) writeFileSync(files.voice, wav(0.4));
   const duck = write('duck.json', JSON.stringify(receipt));
   // fake earshot: writes predetermined metrics to --out
-  const overrides = o.metrics ?? {};
+  const overrides: Record<string, unknown> = o.metrics ?? {};
   const base = {
     lufs_i: o.lufs ?? -16,
     true_peak: o.tp ?? -4.2,
@@ -126,7 +127,7 @@ const fixture = (o: Opts = {}) => {
   chmodSync(earshot, 0o755);
   const run = spawnSync(
     process.execPath,
-    [GATE, files.mp4!, ...(o.noMusic ? [] : ['--music', '--duck', duck])],
+    [GATE, files.mp4, ...(o.noMusic ? [] : ['--music', '--duck', duck])],
     { env: { ...process.env, EARSHOT_BIN: earshot }, encoding: 'utf8' },
   );
   rmSync(dir, { recursive: true, force: true });
@@ -144,8 +145,15 @@ await test('настоящая квитанция: гейт PASS и называ
 
 await test('подставная квитанция {min:5,max:5,words:0} не принимается', () => {
   const r = fixture({
-    edit: (q) =>
-      Object.assign(q, { min: 5, max: 5, median: 5, words: 0, perWord: [], skipped: [] }),
+    edit: (q) => ({
+      ...q,
+      min: 5,
+      max: 5,
+      median: 5,
+      words: 0,
+      perWord: [],
+      skipped: [],
+    }),
   });
   assert.equal(r.code, 1);
   assert.match(r.out, /FAIL {2}квитанция дака/);
@@ -153,7 +161,9 @@ await test('подставная квитанция {min:5,max:5,words:0} не �
 });
 
 await test('квитанция, снятая с другого MP4, не принимается', () => {
-  const r = fixture({ edit: (q) => (q.mp4.sha256 = sha('чужой ролик')) });
+  const r = fixture({
+    edit: (q) => ({ ...q, mp4: { ...q.mp4, sha256: sha('чужой ролик') } }),
+  });
   assert.equal(r.code, 1);
   assert.match(r.out, /снята с другого MP4/);
 });
@@ -165,20 +175,21 @@ await test('стем изменён после квитанции — FAIL', () 
 });
 
 await test('число слов не сходится с alignment — FAIL', () => {
-  const r = fixture({ edit: (q) => (q.skipped = []) });
+  const r = fixture({ edit: (q) => ({ ...q, skipped: [] }) });
   assert.equal(r.code, 1);
   assert.match(r.out, /≠ слов alignment 4/);
 });
 
 await test('реальное слово среди пропусков — FAIL, а не молчаливое исключение', () => {
   const r = fixture({
-    edit: (q) => {
-      q.perWord.shift();
-      q.words = 2;
-      q.skipped.push({ word: 'а', t0: 0, t1: 0.1, reason: 'too-short' });
-      q.min = 5.1;
-      q.median = 5.25;
-    },
+    edit: (q) => ({
+      ...q,
+      perWord: q.perWord.slice(1),
+      words: 2,
+      skipped: [...q.skipped, { word: 'а', t0: 0, t1: 0.1, reason: 'too-short' }],
+      min: 5.1,
+      median: 5.25,
+    }),
   });
   assert.equal(r.code, 1);
   assert.match(r.out, /слово «а» не измерено/);
@@ -212,16 +223,18 @@ await test('метрика earshot без конечного числа — FAIL
     [false, 'true_peak', /FAIL {2}true peak/],
     [true, 'music_frac', /FAIL {2}музыка слышна/],
   ];
-  for (const noMusic of [false, true])
-    for (const [musicOnly, name, failed] of names) {
-      if (musicOnly && noMusic) continue;
-      for (const value of ['2.6', '0.9', 'invalid', null, undefined]) {
-        const r = fixture({ noMusic, metrics: { [name]: value } });
-        const label = `${name}=${String(value)} noMusic=${noMusic}\n${r.out}`;
-        assert.equal(r.code, 1, label);
-        assert.match(r.out, failed, label);
-        assert.match(r.out, /нет конечного числа/, label);
-      }
+  const cases = [false, true].flatMap((noMusic) =>
+    names
+      .filter(([musicOnly]) => !(musicOnly && noMusic))
+      .map(([, name, failed]) => ({ noMusic, name, failed })),
+  );
+  for (const { noMusic, name, failed } of cases)
+    for (const value of ['2.6', '0.9', 'invalid', null, undefined]) {
+      const r = fixture({ noMusic, metrics: { [name]: value } });
+      const label = `${name}=${String(value)} noMusic=${String(noMusic)}\n${r.out}`;
+      assert.equal(r.code, 1, label);
+      assert.match(r.out, failed, label);
+      assert.match(r.out, /нет конечного числа/, label);
     }
   const junk = fixture({ noMusic: true, junkMetric: null });
   assert.notEqual(junk.code, 0, junk.out);

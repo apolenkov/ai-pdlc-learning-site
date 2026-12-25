@@ -10,29 +10,36 @@ const TOKENS_CSS = 'docs/pages/sdlc-development/tokens-base.css';
 
 /** Bodies of every rule whose selector list contains `selector`; enough to read the focus rules of the player CSS. */
 const ruleBodies = (css: string, selector: string): string[] =>
-  [...css.matchAll(/(^|\n)([^{}\n]+)\{([^}]*)\}/gu)]
-    .filter((match) => match[2]!.split(',').some((part) => part.trim() === selector))
-    .map((match) => match[3]!);
+  [...css.matchAll(/(^|\n)([^{}\n]+)\{([^}]*)\}/gu)].flatMap((match) => {
+    const [, , selectors, body] = match;
+    assert.ok(
+      selectors !== undefined && body !== undefined,
+      'every CSS rule match captures its selector list and body',
+    );
+    return selectors.split(',').some((part) => part.trim() === selector) ? [body] : [];
+  });
 
 /** A light-theme colour token of the shared stylesheet; a token change has to answer to the ring checks. */
 const tokenColour = (tokens: string, name: string): string => {
   const found = new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, 'iu').exec(tokens);
   assert.ok(found, `--${name} is defined in tokens-base.css`);
-  return found[1]!;
+  const [, colour] = found;
+  assert.ok(colour !== undefined, `--${name} captures its colour`);
+  return colour;
 };
 
 /** WCAG contrast of two #rrggbb colours; a focus indicator has to keep 3:1 against what it sits on. */
 const contrastRatio = (a: string, b: string): number => {
   const luminance = (hex: string): number => {
-    const channels = [1, 3, 5]
-      .map((index) => Number.parseInt(hex.slice(index, index + 2), 16) / 255)
-      .map((channel) =>
-        channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4,
-      );
-    return 0.2126 * channels[0]! + 0.7152 * channels[1]! + 0.0722 * channels[2]!;
+    const channel = (index: number): number => {
+      const value = Number.parseInt(hex.slice(index, index + 2), 16) / 255;
+      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    };
+    return 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
   };
-  const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (high! + 0.05) / (low! + 0.05);
+  const first = luminance(a);
+  const second = luminance(b);
+  return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
 };
 
 const isClippingOverflow = /overflow(?:-[xy])?:\s*(?:hidden|clip|auto|scroll)/u;

@@ -40,6 +40,12 @@ export const keepFlagsTogether = (html: string): string => {
     .join('');
 };
 
+/** The chip right before punctuation, re-styled so the colon reads attached to the code. */
+const tightened = (token: string | undefined, next: string): string | undefined =>
+  token !== undefined && PUNCTUATION_AFTER_CODE.test(next)
+    ? withClass(token, 'code--tight')
+    : undefined;
+
 export const tightenCodePunctuation = (html: string): string => {
   const tokens = htmlTokens(html);
   let insidePre = false;
@@ -52,9 +58,8 @@ export const tightenCodePunctuation = (html: string): string => {
       opening = index;
       return;
     }
-    const next = decodeHtmlEntities(tokens[index + 1] ?? '');
-    if (opening >= 0 && PUNCTUATION_AFTER_CODE.test(next))
-      tokens[opening] = withClass(tokens[opening]!, 'code--tight');
+    const chip = tightened(tokens[opening], decodeHtmlEntities(tokens[index + 1] ?? ''));
+    if (chip !== undefined) tokens[opening] = chip;
     opening = -1;
   });
   return tokens.join('');

@@ -6,18 +6,24 @@ import { escapeAttribute, htmlTokens } from './html-text.ts';
  * times, so the first command line is the only per-block context the shared layer gets (R-3).
  */
 const CONTEXT_LIMIT = 44;
+const ELLIPSIS_RESERVE = 3;
 
-/** Cut a long command at a word boundary so a name or a flag never ends mid-token; a single huge token is cut hard. */
-export const truncateContext = (action: string): string => {
-  if (action.length <= CONTEXT_LIMIT) return action;
-  const words = action.split(/\s+/u);
+/** Words of the action that fit the limit; the loop stops before a word would cross it. */
+const keptWords = (action: string): string => {
   let kept = '';
-  for (const word of words) {
+  for (const word of action.split(/\s+/u)) {
     const next = kept ? `${kept} ${word}` : word;
     if (next.length > CONTEXT_LIMIT) break;
     kept = next;
   }
-  return kept ? `${kept}…` : `${action.slice(0, CONTEXT_LIMIT - 3).trimEnd()}…`;
+  return kept;
+};
+
+/** Cut a long command at a word boundary so a name or a flag never ends mid-token; a single huge token is cut hard. */
+export const truncateContext = (action: string): string => {
+  if (action.length <= CONTEXT_LIMIT) return action;
+  const kept = keptWords(action);
+  return kept ? `${kept}…` : `${action.slice(0, CONTEXT_LIMIT - ELLIPSIS_RESERVE).trimEnd()}…`;
 };
 
 const contextLabel = (body: string): string => {
@@ -58,12 +64,12 @@ const COPIED_MS = 2000;
 const COPIED_LABEL = 'Copied ✓';
 
 const showCopied = (button: HTMLButtonElement): void => {
-  const idle = button.dataset.idleLabel ?? button.textContent ?? '';
-  button.dataset.idleLabel = idle;
-  button.textContent = COPIED_LABEL;
+  const idle = button.dataset.idleLabel ?? button.textContent;
+  Object.assign(button.dataset, { idleLabel: idle });
+  Object.assign(button, { textContent: COPIED_LABEL });
   button.setAttribute('data-copied', '');
   window.setTimeout(() => {
-    button.textContent = idle;
+    Object.assign(button, { textContent: idle });
     button.removeAttribute('data-copied');
   }, COPIED_MS);
 };
@@ -74,7 +80,7 @@ const copyExample = async (button: HTMLButtonElement): Promise<void> => {
   const code = block?.querySelector('code');
   if (!status || !code) return;
   try {
-    await navigator.clipboard.writeText(code.textContent ?? '');
+    await navigator.clipboard.writeText(code.textContent);
     status.removeAttribute('data-copy-state');
     status.textContent = 'Copied';
     showCopied(button);

@@ -31,7 +31,7 @@ await test('without the mp4 the built page is untouched', async (t) => {
 await test('the films are hidden unless PAGES_WITH_VIDEO=1: no player and no mp4 in the output, with the switch the player returns', async (t) => {
   const { root, out, page } = await fixture(true);
   t.after(() => rm(root, { recursive: true, force: true }));
-  await placeFilm(root, BLOCK_0, 'block-0-720p.mp4', Buffer.from('public film'));
+  await placeFilm(root, BLOCK_0, { file: 'block-0-720p.mp4', bytes: Buffer.from('public film') });
   await writeFile(join(out, BLOCK_0.page), page);
   assert.equal(pagesWithVideo({}), false);
   assert.equal(pagesWithVideo({ PAGES_WITH_VIDEO: '0' }), false);
@@ -98,7 +98,9 @@ await test('the watch link scrolls to the start of the player', async (t) => {
     player.watch.dispatchEvent(new Event('click'));
     assert.equal(player.disclosure.open, true, 'watch opens the main film');
     assert.equal(player.scrolls.length, 1, 'the registered watch click scrolls the player');
-    assert.equal(player.scrolls[0]!.block, 'start');
+    const [scroll] = player.scrolls;
+    assert.ok(scroll, 'the watch click records a scroll');
+    assert.equal(scroll.block, 'start');
   };
   assertScroll(script);
 });
@@ -109,9 +111,14 @@ await test('the film attribution summary has no disclosure marker, as on the hom
     'utf8',
   );
   const rules = (selector: string): string[] =>
-    [...css.matchAll(/(^|\n)([^{}\n]+)\{([^}]*)\}/gu)]
-      .filter((match) => match[2]!.split(',').some((part) => part.trim() === selector))
-      .map((match) => match[3]!);
+    [...css.matchAll(/(^|\n)([^{}\n]+)\{([^}]*)\}/gu)].flatMap((match) => {
+      const [, , selectors, body] = match;
+      assert.ok(
+        selectors !== undefined && body !== undefined,
+        'every CSS rule match captures its selector list and body',
+      );
+      return selectors.split(',').some((part) => part.trim() === selector) ? [body] : [];
+    });
   const summary = '.lesson-video__credit summary';
   assert.ok(
     rules(summary).some((body) => /list-style:\s*none/u.test(body)),
@@ -144,20 +151,22 @@ await test('the main player is in the lesson goal without file links or a duplic
     const app = playerFixture(source);
     assert.equal(app.sections.length, 0, 'no player remains at the steps');
     assert.equal(app.goalSections.length, 1, 'one primary player in the lesson goal');
-    const section = app.goalSections[0]!;
+    const [section] = app.goalSections;
+    assert.ok(section, 'the lesson goal has the player section');
     assert.ok(section.id, 'the visible player has a real anchor');
     assert.equal(section.hidden, true, 'the player waits for metadata');
     assert.equal(app.controls.length, 0, 'step controls wait for metadata');
     assert.equal(app.links.length, 0, 'the film link waits for metadata');
     app.video.dispatchEvent(new Event('loadedmetadata'));
     assert.equal(section.hidden, false);
-    assert.equal(app.video.textTracks[0]!.mode, 'showing', 'subtitles turn on by default');
+    const [subtitleTrack] = app.video.textTracks;
+    assert.ok(subtitleTrack, 'the stub video has a subtitle track');
+    assert.equal(subtitleTrack.mode, 'showing', 'subtitles turn on by default');
     assert.equal(app.controls.length, 1, 'production controls are inserted after the step heading');
-    assert.match(app.controls[0]!.innerHTML, /<button[^>]*data-watch[^>]*>Смотреть шаг<\/button>/u);
-    assert.match(
-      app.controls[0]!.innerHTML,
-      /<button[^>]*data-again hidden[^>]*>Повторить шаг<\/button>/u,
-    );
+    const [control] = app.controls;
+    assert.ok(control, 'the controls row was inserted');
+    assert.match(control.innerHTML, /<button[^>]*data-watch[^>]*>Смотреть шаг<\/button>/u);
+    assert.match(control.innerHTML, /<button[^>]*data-again hidden[^>]*>Повторить шаг<\/button>/u);
     assert.deepEqual(app.links, [], 'the inline player needs no goal link');
     assert.doesNotMatch(section.innerHTML, /target="_blank"|download|Открыть видео/u);
     return section.innerHTML;
@@ -189,7 +198,8 @@ await test('the main player is in the lesson goal without file links or a duplic
     ['H6', 6],
   ] as const) {
     const [titled] = playerFixture(player, 'howto-film', '', undefined, above).extraSections;
-    assert.match(titled!.innerHTML, new RegExp(`<h${level} id="lesson-video-title`, 'u'), above);
+    assert.ok(titled, `the extra section was inserted after ${above}`);
+    assert.match(titled.innerHTML, new RegExp(`<h${level} id="lesson-video-title`, 'u'), above);
   }
   // Owner's word 19.10 10:02: no "now playing" line, no key hints and no transcript under the film.
   assert.doesNotMatch(markup, /lesson-video__(now|keys)|Клавиши|Сейчас:|К тексту шага/u);
@@ -216,8 +226,11 @@ await test('П3+: without its manifest the build skips the extra film; with it t
     'the extra films go last so video:fetch does not stop before the others',
   );
 
-  await placeFilm(root, BLOCK_SDD, 'block-sdd-720p.mp4', Buffer.from('sdd film'));
-  await placeFilm(root, BLOCK_DARK, 'block-dark-factory-720p.mp4', Buffer.from('dark film'));
+  await placeFilm(root, BLOCK_SDD, { file: 'block-sdd-720p.mp4', bytes: Buffer.from('sdd film') });
+  await placeFilm(root, BLOCK_DARK, {
+    file: 'block-dark-factory-720p.mp4',
+    bytes: Buffer.from('dark film'),
+  });
   assert.equal(await addGuideVideo(out, root, BLOCK_DARK), true);
   assert.equal(await addGuideVideo(out, root, BLOCK_SDD), true);
   const html = await readFile(join(out, 'guides/p3-sdd.html'), 'utf8');
@@ -256,14 +269,13 @@ await test('П3+: without its manifest the build skips the extra film; with it t
     'guide-video-chapters',
     'guide-video-chapters-dark',
   ]);
-  const dark = ids.find((match) => match[1] === 'guide-video-chapters-dark')![2]!;
+  const dark = ids.find((match) => match[1] === 'guide-video-chapters-dark')?.[2];
+  assert.ok(dark !== undefined, 'the dark film has its data block with attributes');
   assert.match(dark, /data-file="block-dark-factory-720p\.mp4"/u);
   assert.match(dark, /data-slot="step-06" data-id="dark" data-goal="Смотреть ролик о фабрике ↓"/u);
-  assert.doesNotMatch(
-    ids.find((match) => match[1] === 'guide-video-chapters')![2]!,
-    /data-slot/u,
-    'the page film has no slot',
-  );
+  const pageBlock = ids.find((match) => match[1] === 'guide-video-chapters')?.[2];
+  assert.ok(pageBlock !== undefined, 'the page film has its data block with attributes');
+  assert.doesNotMatch(pageBlock, /data-slot/u, 'the page film has no slot');
   assert.ok(
     html.lastIndexOf('id="guide-video-chapters') <
       html.indexOf('<script src="assets/video/guide-video.js">'),
@@ -284,11 +296,14 @@ await test('block-0a is withdrawn: its manifest has no release URL, says why, an
     false,
   );
   // No page links its player or a chapter of it: the build embeds no player there, the anchor would lead nowhere.
-  const page = BLOCK_0A.page.split('/').pop()!;
+  const page = BLOCK_0A.page.split('/').at(-1);
+  assert.ok(page !== undefined, 'the withdrawn spec names a page file');
   const sources = resolve(import.meta.dirname, '../../../..', 'docs/pages/sdlc-development');
   const linking: string[] = [];
-  for (const entry of await readdir(sources, { recursive: true, withFileTypes: true })) {
-    if (!entry.isFile() || !/\.(?:html|ts|json|md)$/u.test(entry.name)) continue;
+  const courseSources = (await readdir(sources, { recursive: true, withFileTypes: true })).filter(
+    (entry) => entry.isFile() && /\.(?:html|ts|json|md)$/u.test(entry.name),
+  );
+  for (const entry of courseSources) {
     const path = join(entry.parentPath, entry.name);
     if ((await readFile(path, 'utf8')).includes(`${page}#lesson-video`)) linking.push(path);
   }

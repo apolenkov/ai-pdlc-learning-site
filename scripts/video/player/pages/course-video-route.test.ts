@@ -70,33 +70,49 @@ const lastSceneName = async (dir: string) => {
   return String(last?.n).padStart(2, '0');
 };
 
-/**
- * Violations of the film-chain rule (skills/course-video/SKILL.md): "Before this" on the intro,
- * "Next" on the last scene, names as in course-names.json.
- */
-const violations = async (film: (typeof films)[number]): Promise<string[]> => {
+/** The intro must name the previous film, and must not be introduced on the first film. */
+const introViolations = (intro: string, prev: string | null): string[] => {
+  if (prev === null)
+    return intro.includes('Перед этим') ? ['первый ролик: «Перед этим» не нужно'] : [];
   const found: string[] = [];
-  const prev = neighbour(film, 'prev');
-  const next = neighbour(film, 'next');
-  const intro = await scene(film.dir, '00');
-  if (prev === null) {
-    if (intro.includes('Перед этим')) found.push('первый ролик: «Перед этим» не нужно');
-  } else {
-    if (!intro.includes('Перед этим')) found.push('нет плашки «Перед этим» на вступлении');
-    if (!intro.includes(titleOf(prev))) found.push(`на вступлении нет названия «${titleOf(prev)}»`);
-  }
-  const outro = await scene(film.dir, await lastSceneName(film.dir));
-  if (next === null) return found;
-  if (!outro.includes('Дальше')) found.push('нет «Дальше» в последней сцене');
-  if (!outro.includes(titleOf(next)))
-    found.push(`в последней сцене нет названия «${titleOf(next)}»`);
+  if (!intro.includes('Перед этим')) found.push('нет плашки «Перед этим» на вступлении');
+  if (!intro.includes(titleOf(prev))) found.push(`на вступлении нет названия «${titleOf(prev)}»`);
+  return found;
+};
+
+/** No guide other than the next one may have its title in the ending. */
+const strayTitles = (outro: string, next: string, filmId: string): string[] => {
+  const found: string[] = [];
   for (const id of Object.keys(names.guides)) {
     const title = titleOf(id);
-    if (id !== next && id !== film.id && outro.includes(title))
+    if (id !== next && id !== filmId && outro.includes(title))
       found.push(`в последней сцене лишнее название «${title}»`);
   }
   return found;
 };
+
+/** The ending must name the next film and no other guide; the chain ends where there is no next. */
+const outroViolations = (outro: string, next: string | null, filmId: string): string[] => {
+  if (next === null) return [];
+  const found: string[] = [];
+  if (!outro.includes('Дальше')) found.push('нет «Дальше» в последней сцене');
+  if (!outro.includes(titleOf(next)))
+    found.push(`в последней сцене нет названия «${titleOf(next)}»`);
+  return [...found, ...strayTitles(outro, next, filmId)];
+};
+
+/**
+ * Violations of the film-chain rule (skills/course-video/SKILL.md): "Before this" on the intro,
+ * "Next" on the last scene, names as in course-names.json.
+ */
+const violations = async (film: (typeof films)[number]): Promise<string[]> => [
+  ...introViolations(await scene(film.dir, '00'), neighbour(film, 'prev')),
+  ...outroViolations(
+    await scene(film.dir, await lastSceneName(film.dir)),
+    neighbour(film, 'next'),
+    film.id,
+  ),
+];
 
 for (const film of films) {
   await test(`${film.dir}: «Перед этим» и «Дальше» совпадают с цепочкой роликов`, async () => {

@@ -34,13 +34,12 @@ if (lastOnlyAt >= 0 || lastMp4At >= 0) {
     console.log(
       `${r.status}\t${basename(resolve(film, '..'))}\t${r.scene}\t${r.word}\t${r.t0.toFixed(3)}\t${r.t1.toFixed(3)}\t${r.peakDbfs ?? ''}\t${r.reason ?? ''}`,
     );
-  process.exit(
-    !results.length || results.some((r) => r.status === 'UNKNOWN')
-      ? 2
-      : results.some((r) => r.status === 'FAIL')
-        ? 1
-        : 0,
-  );
+  const exitCode = (): number => {
+    if (!results.length || results.some((r) => r.status === 'UNKNOWN')) return 2;
+    if (results.some((r) => r.status === 'FAIL')) return 1;
+    return 0;
+  };
+  process.exit(exitCode());
 }
 
 const withMusic = process.argv.includes('--music');
@@ -63,16 +62,19 @@ const metric = (name: string): number => {
   const value = reported.get(name);
   return typeof value === 'number' && Number.isFinite(value) ? value : NaN;
 };
-const shown = (name: string, text: (value: number) => string): string =>
-  Number.isNaN(metric(name))
-    ? `нет конечного числа (${JSON.stringify(reported.get(name)) ?? 'метрики нет'})`
-    : text(metric(name));
-type Report = {
+const shown = (name: string, text: (value: number) => string): string => {
+  if (Number.isNaN(metric(name))) {
+    const value = reported.get(name);
+    return `нет конечного числа (${value === undefined ? 'метрики нет' : JSON.stringify(value)})`;
+  }
+  return text(metric(name));
+};
+interface Report {
   voicePeakDb: number;
   gainDb: number;
   sfxPeakDb: Record<string, number>;
   events: { kind: string; t: number; phraseStart?: number }[];
-};
+}
 const isReport = (value: unknown): value is Report =>
   isObject(value) &&
   typeof value.voicePeakDb === 'number' &&
@@ -86,19 +88,20 @@ const checks: [string, boolean, string][] = [];
 const push = (name: string, ok: boolean, v: string) => checks.push([name, ok, v]);
 
 if (withMusic) {
-  let problems = ['нет квитанции (--duck)'];
-  let receipt: DuckReceipt | undefined;
-  if (duckFile) {
+  const readDuck = (): { problems: string[]; receipt: DuckReceipt | undefined } => {
+    if (!duckFile) return { problems: ['нет квитанции (--duck)'], receipt: undefined };
     try {
-      ({ problems, r: receipt } = verifyReceipt(
-        JSON.parse(readFileSync(resolve(duckFile), 'utf8')),
-        mp4,
-      ));
+      const v = verifyReceipt(JSON.parse(readFileSync(resolve(duckFile), 'utf8')), mp4);
+      return { problems: v.problems, receipt: v.r };
     } catch (e) {
-      problems = [`квитанция не читается: ${e instanceof Error ? e.message : String(e)}`];
+      return {
+        problems: [`квитанция не читается: ${e instanceof Error ? e.message : String(e)}`],
+        receipt: undefined,
+      };
     }
-  }
-  const ok = problems.length === 0 && !!receipt;
+  };
+  const { problems, receipt } = readDuck();
+  const ok = problems.length === 0 && receipt !== undefined;
   push(
     'громкость −16 ± 1 LUFS',
     Math.abs(metric('lufs_i') + 16) <= 1,
@@ -116,8 +119,8 @@ if (withMusic) {
   );
   // effects level — from the stems: the effects bus already has the real sfx-gain and the sum of overlaid events,
   // the voice is on the same scale (one master gain for everything), so the PEAK_DB report constants are not needed
-  let sfxMargin = NaN;
-  if (ok) sfxMargin = wavPeakDb(receipt!.stems.voice.path) - wavPeakDb(receipt!.stems.sfx.path);
+  const sfxMargin =
+    !!receipt && ok ? wavPeakDb(receipt.stems.voice.path) - wavPeakDb(receipt.stems.sfx.path) : NaN;
   push(
     'SFX ≥ 9 дБ под голосом (по стемам)',
     sfxMargin >= 9,
@@ -128,25 +131,30 @@ if (withMusic) {
     metric('end_silence_s') <= 1.5,
     shown('end_silence_s', (v) => `${v} с`),
   );
-  push(
-    'квитанция дака связана с MP4 и стемами, покрывает все слова',
-    ok,
-    ok
-      ? `${receipt!.words} замеров + ${receipt!.skipped.length} пропусков = ${receipt!.alignmentWords} слов alignment`
-      : problems.join('; '),
-  );
-  push(
-    'дак музыки под голосом 4–6 дБ (все слова)',
-    ok && receipt!.min >= 4 && receipt!.max <= 6,
-    ok
-      ? `${receipt!.min.toFixed(2)}…${receipt!.max.toFixed(2)} дБ по ${receipt!.words} словам`
-      : 'нет проверенной квитанции',
-  );
+  if (ok) {
+    push(
+      'квитанция дака связана с MP4 и стемами, покрывает все слова',
+      true,
+      `${receipt.words} замеров + ${receipt.skipped.length} пропусков = ${receipt.alignmentWords} слов alignment`,
+    );
+    push(
+      'дак музыки под голосом 4–6 дБ (все слова)',
+      receipt.min >= 4 && receipt.max <= 6,
+      `${receipt.min.toFixed(2)}…${receipt.max.toFixed(2)} дБ по ${receipt.words} словам`,
+    );
+  } else {
+    push('квитанция дака связана с MP4 и стемами, покрывает все слова', false, problems.join('; '));
+    push('дак музыки под голосом 4–6 дБ (все слова)', false, 'нет проверенной квитанции');
+  }
 } else {
   const rep = report();
   const loudestSfx = Math.max(...Object.values(rep.sfxPeakDb)) + rep.gainDb;
   const hovers = rep.events.filter((e) => e.kind === 'hover');
-  const hoverGap = hovers.length ? Math.min(...hovers.map((e) => e.t - e.phraseStart!)) : null;
+  const hoverGap = hovers.length
+    ? Math.min(
+        ...hovers.map((e) => (e.phraseStart === undefined ? Number.NaN : e.t - e.phraseStart)),
+      )
+    : null;
   push(
     'громкость −16 ± 1 LUFS',
     Math.abs(metric('lufs_i') + 16) <= 1,
@@ -179,14 +187,14 @@ if (lastFilm) {
   push(
     'последнее слово каждой сцены в исходном аудио (> −60 dBFS)',
     source.length > 0 && !sourceFailed.length,
-    `${source.length - sourceFailed.length}/${source.length}${sourceFailed.length ? `; ${sourceFailed.map((r) => `${r.scene}:${r.word || r.reason}=${r.peakDbfs ?? '?'}`).join(', ')}` : ''}`,
+    `${source.length - sourceFailed.length}/${source.length}${sourceFailed.length ? `; ${sourceFailed.map((r) => `${r.scene}:${String(r.word || r.reason)}=${r.peakDbfs ?? '?'}`).join(', ')}` : ''}`,
   );
   const last = checkLastWordsMp4(lastFilm, mp4);
   const failed = last.filter((r) => r.status !== 'PASS');
   push(
     'последнее слово каждой сцены в конечном AAC (> −40 dBFS)',
     last.length > 0 && !failed.length,
-    `${last.length - failed.length}/${last.length}${failed.length ? `; ${failed.map((r) => `${r.scene}:${r.word || r.reason}=${r.peakDbfs ?? '?'}`).join(', ')}` : ''}`,
+    `${last.length - failed.length}/${last.length}${failed.length ? `; ${failed.map((r) => `${r.scene}:${String(r.word || r.reason)}=${r.peakDbfs ?? '?'}`).join(', ')}` : ''}`,
   );
 }
 for (const [name, ok, v] of checks) console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}: ${v}`);

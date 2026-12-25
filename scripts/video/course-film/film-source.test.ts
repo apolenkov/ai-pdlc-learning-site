@@ -22,7 +22,7 @@ function fakeVideo(native = '') {
     removeAttribute: () => {
       state.src = '';
     },
-    load: () => {},
+    load: () => undefined,
     dispatchEvent: (event: Event) => events.push(event.type) > 0,
   };
   return { state, video: state };
@@ -31,25 +31,28 @@ function fakeVideo(native = '') {
 function fakeLibrary(supported = true) {
   const log: string[] = [];
   let fail: ((event: string, data: { fatal: boolean }) => void) | undefined;
-  class Hls {
-    static Events = { ERROR: 'hlsError' };
-    static isSupported = () => supported;
-    loadSource(url: string) {
-      log.push(`load ${url}`);
-    }
-    attachMedia() {
-      log.push('attach');
-    }
-    on(_event: string, listener: typeof fail) {
-      fail = listener;
-    }
-    destroy() {
-      log.push('destroy');
-    }
-  }
+  /** The same moves as hls.js, with the class replaced by the factory this file agrees on. */
+  const library: HlsLibrary = {
+    isSupported: () => supported,
+    Events: { ERROR: 'hlsError' },
+    create: () => ({
+      loadSource: (url) => {
+        log.push(`load ${url}`);
+      },
+      attachMedia: () => {
+        log.push('attach');
+      },
+      on: (_event, listener) => {
+        fail = listener;
+      },
+      destroy: () => {
+        log.push('destroy');
+      },
+    }),
+  };
   return {
     log,
-    load: (): Promise<HlsLibrary> => Promise.resolve(Hls),
+    load: (): Promise<HlsLibrary> => Promise.resolve(library),
     error: (fatal: boolean) => fail?.('hlsError', { fatal }),
   };
 }

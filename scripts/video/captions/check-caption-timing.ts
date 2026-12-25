@@ -29,7 +29,15 @@ const normalized = (s: string) =>
     .toLowerCase()
     .replaceAll('ё', 'е')
     .replace(/[^\p{L}\p{N}]/gu, '');
-const measure = (ms: number) => Math.round(ms * 1000);
+const MS_PER_SECOND = 1000;
+/** A cue may start this many ms off the aligned speech and still count as matched. */
+const MATCH_WINDOW_MS = 1500;
+/** The cue may cover one more word or reach this close to the neighbouring silence. */
+const ALIGN_SLACK_MS = 20;
+const START_DELTA_MAX_MS = 300;
+const END_DELTA_MAX_MS = 500;
+const SAMPLE_CUES = 10;
+const measure = (ms: number) => Math.round(ms * MS_PER_SECOND);
 
 const replaceTerms = (characters: TimedCharacter[], terms: [string, string][]) => {
   let out = characters;
@@ -41,9 +49,13 @@ const replaceTerms = (characters: TimedCharacter[], terms: [string, string][]) =
     for (const match of text.matchAll(rule)) {
       const first = match.index;
       const next = first + match[0].length;
+      const interval = out.slice(first, next);
+      const firstMatched = interval.at(0);
+      const lastMatched = interval.at(-1);
+      assert.ok(firstMatched && lastMatched, `Term ${from}: match falls outside the timeline`);
       updated.push(...out.slice(offset, first));
       for (const character of to.split('')) {
-        updated.push({ character, start: out[first]!.start, end: out[next - 1]!.end });
+        updated.push({ character, start: firstMatched.start, end: lastMatched.end });
       }
       offset = next;
     }
@@ -85,26 +97,30 @@ async function wordTimeline(folder: string): Promise<TimedCharacter[]> {
   const entries: TimedCharacter[] = [];
   for (const tag of index.matchAll(/<audio\b[^>]*>/gu)) {
     const source = /\bsrc="(assets\/vo\/[^"/]+\.mp3)"/u.exec(tag[0])?.[1];
-    if (!source) continue;
-    const offset = Number(/\bdata-start="([^"]+)"/u.exec(tag[0])?.[1]);
-    assert.ok(Number.isFinite(offset), source);
-    const alignPath = source.replace(/\.mp3$/u, '.alignment.json');
-    const alignment = readAlignment(JSON.parse(await readFile(resolve(film, alignPath), 'utf8')));
-    const {
-      characters,
-      character_start_times_seconds: starts,
-      character_end_times_seconds: ends,
-    } = alignment;
-    assert.equal(characters.length, starts.length, alignPath);
-    assert.equal(characters.length, ends.length, alignPath);
-    const timed = characters.flatMap((character, i) =>
-      character.split('').map((unit) => ({
-        character: unit,
-        start: measure(offset + starts[i]!),
-        end: measure(offset + ends[i]!),
-      })),
-    );
-    entries.push(...replaceTerms(timed, [...terms, ['ориджин', 'origin']]));
+    if (source !== undefined) {
+      const offset = Number(/\bdata-start="([^"]+)"/u.exec(tag[0])?.[1]);
+      assert.ok(Number.isFinite(offset), source);
+      const alignPath = source.replace(/\.mp3$/u, '.alignment.json');
+      const alignment = readAlignment(JSON.parse(await readFile(resolve(film, alignPath), 'utf8')));
+      const {
+        characters,
+        character_start_times_seconds: starts,
+        character_end_times_seconds: ends,
+      } = alignment;
+      assert.equal(characters.length, starts.length, alignPath);
+      assert.equal(characters.length, ends.length, alignPath);
+      const timed = characters.flatMap((character, i) => {
+        const start = starts[i];
+        const end = ends[i];
+        assert.ok(start !== undefined && end !== undefined, `${alignPath}: cue ${i}: no timing`);
+        return character.split('').map((unit) => ({
+          character: unit,
+          start: measure(offset + start),
+          end: measure(offset + end),
+        }));
+      });
+      entries.push(...replaceTerms(timed, [...terms, ['ориджин', 'origin']]));
+    }
   }
   assert.ok(entries.length, `Missing RU alignment in ${folder}`);
   return entries;
@@ -117,9 +133,13 @@ function compareRu(cues: Cue[], timeline: TimedCharacter[]) {
     assert.ok(key, `Empty normalized cue ${index + 1}`);
     const matches: { start: number; end: number; previousEnd: number; nextStart: number }[] = [];
     for (let i = text.indexOf(key); i >= 0; i = text.indexOf(key, i + 1)) {
-      const first = timeline[i]!;
-      const last = timeline[i + key.length - 1]!;
-      if (Math.abs(first.start - cue.start) <= 1500 && Math.abs(last.end - cue.end) <= 1500)
+      const first = timeline[i];
+      const last = timeline[i + key.length - 1];
+      assert.ok(first && last, `cue ${index + 1}: match window is outside the timeline`);
+      if (
+        Math.abs(first.start - cue.start) <= MATCH_WINDOW_MS &&
+        Math.abs(last.end - cue.end) <= MATCH_WINDOW_MS
+      )
         matches.push({
           start: first.start,
           end: last.end,
@@ -136,12 +156,13 @@ function compareRu(cues: Cue[], timeline: TimedCharacter[]) {
         },
       ];
     const [word] = matches;
-    const startDelta = cue.start - word!.start;
-    const endDelta = cue.end - word!.end;
-    const includesAllWords = startDelta <= 20 && endDelta >= -20;
+    assert.ok(word, `cue ${index + 1}: a single match disappeared`);
+    const startDelta = cue.start - word.start;
+    const endDelta = cue.end - word.end;
+    const includesAllWords = startDelta <= ALIGN_SLACK_MS && endDelta >= -ALIGN_SLACK_MS;
     const inAdjacentSilence =
-      cue.start >= word!.previousEnd - 20 && cue.end <= word!.nextStart + 20;
-    return Math.abs(startDelta) > 300 || Math.abs(endDelta) > 500
+      cue.start >= word.previousEnd - ALIGN_SLACK_MS && cue.end <= word.nextStart + ALIGN_SLACK_MS;
+    return Math.abs(startDelta) > START_DELTA_MAX_MS || Math.abs(endDelta) > END_DELTA_MAX_MS
       ? [
           {
             cue: index + 1,
@@ -157,30 +178,35 @@ function compareRu(cues: Cue[], timeline: TimedCharacter[]) {
 
 const pins = await readCaptionPins(root);
 const reports = [];
-for (const { manifest } of storedVideos()) {
+const selected = storedVideos().filter(
+  ({ manifest }) =>
+    requested.size === 0 || requested.has(basename(resolve(root, dirname(manifest)))),
+);
+for (const { manifest } of selected) {
   const folder = resolve(root, dirname(manifest));
   const film = basename(folder);
-  if (requested.size && !requested.has(film)) continue;
   const asset = await readVideoManifest(root, { manifest });
   const ru = parseSpeech(await readFile(resolve(folder, `${film}.vtt`), 'utf8'), film);
   const exceptions = compareRu(ru, await wordTimeline(folder));
   const dub = asset.localized?.en;
-  let en: Cue[] = [];
-  if (dub?.video && dub.captions) {
+  const dubCues = async (): Promise<Cue[]> => {
+    if (!dub?.video || !dub.captions) return [];
     const source = await readFile(resolve(folder, dub.captions.file));
     verifyVideoAsset(source, dub.captions);
-    en = parseSpeech(source.toString(), dub.captions.file);
+    const cues = parseSpeech(source.toString(), dub.captions.file);
     const edition = await buildCaptionEdition(root, manifest, dub.video);
     for (const { file, bytes } of Object.values(edition)) {
       const output = parseEditionSpeech(bytes.toString(), file);
-      const timing = (cues: Cue[]) => cues.map(({ start, end }) => [start, end]);
+      const timing = (items: Cue[]) => items.map(({ start, end }) => [start, end]);
       assert.deepEqual(
         timing(output),
-        timing(en),
+        timing(cues),
         `${film}: ${file} differs from pinned cue times`,
       );
     }
-  }
+    return cues;
+  };
+  const en = await dubCues();
   const sample = (cues: Cue[], language: 'ru' | 'en') =>
     cues
       .map((cue, i) => ({
@@ -189,7 +215,7 @@ for (const { manifest } of storedVideos()) {
         seed: sha256(Buffer.from(`1185-v1|${film}|${language}|${cue.start}`)),
       }))
       .sort((a, b) => a.seed.localeCompare(b.seed))
-      .slice(0, 10)
+      .slice(0, SAMPLE_CUES)
       .map(({ cue, i }) => ({ cue: i + 1, start: cue.start }));
   reports.push({
     film,

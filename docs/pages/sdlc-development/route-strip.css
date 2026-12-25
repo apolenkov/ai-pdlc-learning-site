@@ -5,6 +5,9 @@
     position: sticky;
     z-index: 15;
     inset-block-start: 0;
+    /* The strip is the first block under the bar, so only its own margin
+       can give the bar and the strip the 16 px between their boxes. */
+    margin-block-start: var(--course-space-4);
     box-sizing: border-box;
     display: flex;
     align-items: center;
@@ -45,6 +48,7 @@
   html:has([data-global-nav]) .course-route.course-route {
     position: sticky;
     margin: 0;
+    margin-block-start: var(--course-space-4);
     max-width: none;
     transform: none;
   }
@@ -187,7 +191,7 @@
     position: relative;
   }
   .course-route [data-selfchecked]::after {
-    content: "✓";
+    content: '✓';
     position: absolute;
     inset-inline-end: -5px;
     inset-block-end: -4px;
@@ -212,14 +216,14 @@
   .course-route__steps {
     display: flex;
     align-items: center;
-    gap: var(--course-space-2);
+    gap: var(--course-space-4);
   }
   .course-route__step + .course-route__step::before {
     content: '';
     position: absolute;
     inset-inline-end: 100%;
     inset-block-start: 50%;
-    width: var(--course-space-2);
+    width: var(--course-space-4);
     height: 1px;
     background: var(--course-line-control);
   }
@@ -263,7 +267,7 @@
   .course-route__group {
     display: flex;
     align-items: center;
-    gap: var(--course-space-2);
+    gap: var(--course-space-4);
     min-width: 0;
   }
   .course-route__word {

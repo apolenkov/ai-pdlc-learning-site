@@ -1,482 +1,485 @@
 @layer lessons.course-figures {
-.course-figure {
-  margin-block: var(--course-space-6);
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  color: var(--ink);
-  font-family: var(--course-font-body);
-  font-size: var(--course-text-body);
-  line-height: 1.625;
-  overflow-wrap: anywhere;
-  /* Inter draws `>-` and `<-` as arrows: a name such as `<date>-name` must keep its hyphen. */
-  font-variant-ligatures: none;
-}
-.course-figure svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 0;
-}
-.course-figure svg text {
-  fill: var(--ink);
-  font-family: var(--course-font-body);
-  font-size: 16px;
-}
-.course-figure figcaption {
-  margin-block-start: var(--course-space-4);
-  max-width: var(--course-measure);
-  color: var(--muted);
-  font-size: var(--course-text-small);
-  line-height: 1.4286;
-}
-.course-figure > p {
-  margin-block-start: var(--course-space-4);
-}
-.course-figure .lane {
-  margin-block-start: var(--course-space-3);
-  padding: var(--course-space-3) var(--course-space-4);
-  border-radius: var(--course-radius-sm);
-  background: var(--quiet);
-}
-.course-figure .lane--now {
-  background: var(--green-soft);
-}
-.course-figure .lane p {
-  margin-block-start: var(--course-space-2);
-}
-.course-figure .stepper {
-  display: none;
-  gap: var(--course-space-3);
-  align-items: center;
-  flex-wrap: wrap;
-}
-.course-figure.is-enhanced .stepper {
-  display: flex;
-}
-.course-figure.is-enhanced [data-pane][hidden] {
-  display: none !important;
-}
-.course-figure button,
-.course-figure [role='button'] {
-  min-height: 44px;
-  padding: var(--course-space-2) var(--course-space-4);
-  border: 1px solid var(--course-line-control-paper);
-  border-radius: var(--course-radius-sm);
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  font-size: var(--course-text-small);
-  font-weight: 600;
-  line-height: 1.4286;
-  cursor: pointer;
-}
-.course-figure button:hover:not(:disabled) {
-  border-color: var(--green);
-  color: var(--green);
-}
-.course-figure [aria-pressed='true'] {
-  border-color: var(--green);
-  background: transparent;
-  color: var(--green);
-  font-weight: 700;
-}
-.course-figure button:disabled {
-  color: var(--course-gray-ink-muted);
-  cursor: default;
-}
-.course-figure :focus-visible {
-  outline: 3px solid var(--course-blue);
-  outline-offset: 3px;
-}
+  .course-figure {
+    margin-block: var(--course-space-6);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--ink);
+    font-family: var(--course-font-body);
+    font-size: var(--course-text-body);
+    line-height: 1.625;
+    overflow-wrap: anywhere;
+    /* Inter draws `>-` and `<-` as arrows: a name such as `<date>-name` must keep its hyphen. */
+    font-variant-ligatures: none;
+  }
+  .course-figure svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+  .course-figure svg text {
+    fill: var(--ink);
+    font-family: var(--course-font-body);
+    font-size: 16px;
+  }
+  .course-figure figcaption {
+    margin-block-start: var(--course-space-4);
+    max-width: var(--course-measure);
+    color: var(--muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+  .course-figure > p {
+    margin-block-start: var(--course-space-4);
+  }
+  .course-figure .lane {
+    margin-block-start: var(--course-space-3);
+    padding: var(--course-space-3) var(--course-space-4);
+    border-radius: var(--course-radius-sm);
+    background: var(--quiet);
+  }
+  .course-figure .lane--now {
+    background: var(--green-soft);
+  }
+  .course-figure .lane p {
+    margin-block-start: var(--course-space-2);
+  }
+  .course-figure .stepper {
+    display: none;
+    gap: var(--course-space-3);
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .course-figure.is-enhanced .stepper {
+    display: flex;
+  }
+  .course-figure.is-enhanced [data-pane][hidden] {
+    display: none !important;
+  }
+  .course-figure button,
+  .course-figure [role='button'] {
+    min-height: 44px;
+    padding: var(--course-space-2) var(--course-space-4);
+    border: 1px solid var(--course-line-control-paper);
+    border-radius: var(--course-radius-sm);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--course-text-small);
+    font-weight: 600;
+    line-height: 1.4286;
+    cursor: pointer;
+  }
+  .course-figure button:hover:not(:disabled) {
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .course-figure [aria-pressed='true'] {
+    border-color: var(--green);
+    background: transparent;
+    color: var(--green);
+    font-weight: 700;
+  }
+  .course-figure button:disabled {
+    color: var(--course-gray-ink-muted);
+    cursor: default;
+  }
+  .course-figure :focus-visible {
+    outline: 3px solid var(--course-blue);
+    outline-offset: 3px;
+  }
 
-/* Full-column diagrams retain readable text in a scrollable viewport on narrow screens. */
-.course-figure__viewport {
-  max-width: 100%;
-  overflow-x: auto;
-}
-.course-figure__viewport:focus-visible {
-  outline: 3px solid var(--course-blue);
-  outline-offset: -3px;
-  border-radius: var(--course-radius-sm);
-}
-.course-figure__viewport + .course-figure__viewport {
-  margin-block-start: var(--course-space-6);
-}
-/* The full width is 1040px; a column that is a little narrower still shows the whole picture. */
-.course-figure--wide .course-figure__viewport > svg { min-width: clamp(1000px, 100%, 1040px); max-width: none; }
-.course-figure--wide svg text {
-  font-size: 13px;
-  font-weight: 400;
-}
-.course-figure--process .course-figure__title {
-  font-weight: 700;
-}
-.course-figure--wide svg .course-figure__title {
-  font-size: 16px;
-  font-weight: 700;
-}
-.course-figure--wide svg .course-figure__small {
-  fill: var(--muted);
-  font-size: 13px;
-}
-/* A long row is scaled down more than the other diagrams, so its letters are drawn larger. */
-.course-figure--long svg .course-figure__small {
-  font-size: 14px;
-}
-.course-figure--wide svg .course-figure__quiet {
-  font-size: 13px;
-  font-style: italic;
-}
-.course-figure--wide svg .course-figure__arrow-label {
-  fill: var(--green);
-  font-weight: 700;
-}
-.course-figure--wide svg .course-figure__file {
-  font-family: var(--course-font-mono);
-}
-.course-figure--wide h4 {
-  margin-block: 0 var(--course-space-3);
-  font-size: var(--course-text-body);
-}
-.course-figure__role rect {
-  fill: var(--course-paper-1);
-  stroke: var(--course-line);
-  stroke-width: 1.5;
-}
-.course-figure__role:hover rect {
-  stroke: var(--course-green);
-  stroke-width: 3;
-}
-.course-figure__role[aria-pressed='true'] rect {
-  fill: var(--course-green-soft);
-  stroke: var(--course-green);
-  stroke-width: 3;
-}
-.course-figure__role:focus-visible {
-  outline: none;
-}
-.course-figure__role:focus-visible rect {
-  stroke: var(--course-blue);
-  stroke-width: 4;
-}
-
-.course-figure__table {
-  display: block;
-  max-width: 100%;
-  margin-block: var(--course-space-6);
-  overflow-x: auto;
-  border-collapse: collapse;
-  font-size: var(--course-text-small);
-  line-height: 1.4286;
-}
-.course-figure__table caption {
-  margin-block-end: var(--course-space-3);
-  font-weight: 700;
-  text-align: start;
-}
-.course-figure__table th,
-.course-figure__table td {
-  padding: var(--course-space-3);
-  border: 1px solid var(--course-line);
-  text-align: start;
-  vertical-align: top;
-  overflow-wrap: normal;
-}
-.course-figure__table thead {
-  background: var(--course-green-soft);
-}
-.course-figure__table a {
-  scroll-margin-inline: var(--course-space-2);
-  overflow-wrap: normal;
-}
-
-@media (width < 760px) {
+  /* Full-column diagrams retain readable text in a scrollable viewport on narrow screens. */
+  .course-figure__viewport {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .course-figure__viewport:focus-visible {
+    outline: 3px solid var(--course-blue);
+    outline-offset: -3px;
+    border-radius: var(--course-radius-sm);
+  }
+  .course-figure__viewport + .course-figure__viewport {
+    margin-block-start: var(--course-space-6);
+  }
+  /* The full width is 1040px; a column that is a little narrower still shows the whole picture. */
   .course-figure--wide .course-figure__viewport > svg {
-    min-width: 1040px;
+    min-width: clamp(1000px, 100%, 1040px);
+    max-width: none;
+  }
+  .course-figure--wide svg text {
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .course-figure--process .course-figure__title {
+    font-weight: 700;
+  }
+  .course-figure--wide svg .course-figure__title {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .course-figure--wide svg .course-figure__small {
+    fill: var(--muted);
+    font-size: 13px;
+  }
+  /* A long row is scaled down more than the other diagrams, so its letters are drawn larger. */
+  .course-figure--long svg .course-figure__small {
+    font-size: 14px;
+  }
+  .course-figure--wide svg .course-figure__quiet {
+    font-size: 13px;
+    font-style: italic;
+  }
+  .course-figure--wide svg .course-figure__arrow-label {
+    fill: var(--green);
+    font-weight: 700;
+  }
+  .course-figure--wide svg .course-figure__file {
+    font-family: var(--course-font-mono);
+  }
+  .course-figure--wide h4 {
+    margin-block: 0 var(--course-space-3);
+    font-size: var(--course-text-body);
+  }
+  .course-figure__role rect {
+    fill: var(--course-paper-1);
+    stroke: var(--course-line);
+    stroke-width: 1.5;
+  }
+  .course-figure__role:hover rect {
+    stroke: var(--course-green);
+    stroke-width: 3;
+  }
+  .course-figure__role[aria-pressed='true'] rect {
+    fill: var(--course-green-soft);
+    stroke: var(--course-green);
+    stroke-width: 3;
+  }
+  .course-figure__role:focus-visible {
+    outline: none;
+  }
+  .course-figure__role:focus-visible rect {
+    stroke: var(--course-blue);
+    stroke-width: 4;
+  }
+
+  .course-figure__table {
+    display: block;
+    max-width: 100%;
+    margin-block: var(--course-space-6);
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+  }
+  .course-figure__table caption {
+    margin-block-end: var(--course-space-3);
+    font-weight: 700;
+    text-align: start;
   }
   .course-figure__table th,
   .course-figure__table td {
-    min-width: 8.5rem;
-  }
-}
-
-.course-figure--factory svg {
-  min-width: 1040px;
-}
-.course-figure--wide svg text.factory-t {
-  fill: var(--course-paper-0);
-  font-size: 16px;
-  font-weight: 700;
-}
-.course-figure--wide svg text.factory-t--small {
-  font-size: 14px;
-  font-weight: 600;
-}
-.course-figure--wide svg text.factory-t--big {
-  fill: var(--course-mint-mark);
-  font-size: 22px;
-}
-.course-figure--wide svg text.factory-s {
-  fill: var(--course-mint-line);
-  font-size: 13px;
-}
-.course-figure--wide svg text.factory-h {
-  fill: var(--course-graphite);
-  font-size: 16px;
-  font-weight: 700;
-}
-.course-figure--wide svg text.factory-hs {
-  fill: var(--course-amber-text-dark);
-  font-size: 13px;
-}
-.factory-claims {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--course-space-3);
-  margin-block: var(--course-space-6);
-}
-.factory-claims span {
-  display: flex;
-  align-items: center;
-  padding: var(--course-space-4);
-  border-radius: var(--course-radius-sm);
-  background: var(--quiet);
-  color: var(--ink);
-  font-size: var(--course-text-lead);
-  font-weight: 700;
-  line-height: 1.5556;
-}
-.factory-claims span:first-child {
-  background: var(--course-surface-amber-pale);
-  color: var(--course-graphite);
-}
-@media (width < 760px) {
-  .factory-claims {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.course-figure__panel {
-  padding-block: var(--course-space-4);
-}
-.course-figure.is-enhanced[data-figure-stepper] {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-.course-figure.is-enhanced[data-figure-stepper] > .course-figure__panel {
-  grid-area: 1 / 1;
-  align-self: start;
-  min-width: 0;
-}
-.course-figure.is-enhanced[data-figure-stepper] > .course-figure__panel[hidden] {
-  display: block !important;
-  visibility: hidden;
-  pointer-events: none;
-}
-.course-figure.is-enhanced[data-figure-stepper] > .stepper {
-  grid-area: 2 / 1;
-}
-.course-figure.is-enhanced[data-figure-stepper] > figcaption {
-  grid-area: 3 / 1;
-}
-.course-figure .course-figure__stages {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--course-space-3);
-  margin-block: 0 var(--course-space-6);
-  padding: 0 !important;
-  list-style: none;
-}
-.course-figure__stages:has(> :last-child:nth-child(4)) {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.course-figure__stages:has(> :last-child:nth-child(2)) {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.course-figure__stages li {
-  position: relative;
-  display: grid;
-  margin: 0;
-  justify-items: center;
-  align-content: start;
-  gap: var(--course-space-2);
-  color: var(--muted);
-  font-size: var(--course-text-small);
-  line-height: 1.4286;
-  text-align: center;
-}
-.course-figure__stages li:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  inset-block-start: 18px;
-  inset-inline-start: calc(50% + 24px);
-  width: calc(100% - 36px);
-  height: 2px;
-  background: var(--course-line);
-}
-.course-figure__dot {
-  display: grid;
-  width: 38px;
-  height: 38px;
-  place-items: center;
-  border: 1px solid var(--course-line-control);
-  border-radius: var(--course-radius-pill);
-  background: var(--course-paper-1);
-  color: var(--ink);
-  font-weight: 700;
-}
-.course-figure__stages [aria-current='step'] {
-  color: var(--course-green);
-  font-weight: 700;
-}
-.course-figure__stages [aria-current='step'] .course-figure__dot {
-  border-color: var(--course-green);
-  background: var(--course-green);
-  color: var(--course-white);
-}
-@media (width < 760px) {
-  .course-figure .course-figure__stages {
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: var(--course-space-2);
-  }
-  .course-figure__stages li {
-    grid-template-columns: 38px minmax(0, 1fr);
-    justify-items: start;
-    align-items: center;
+    padding: var(--course-space-3);
+    border: 1px solid var(--course-line);
     text-align: start;
+    vertical-align: top;
     overflow-wrap: normal;
   }
-  .course-figure__stages li:not(:last-child)::after {
-    display: none;
+  .course-figure__table thead {
+    background: var(--course-green-soft);
   }
-}
+  .course-figure__table a {
+    scroll-margin-inline: var(--course-space-2);
+    overflow-wrap: normal;
+  }
 
-/* The phone view of a diagram (scripts/guides/figures/figure-flow.ts): the same words as a column of cards. */
-.course-figure .course-figure__flow {
-  display: none;
-  gap: var(--course-space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.course-figure__flow > li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--course-space-2);
-  margin: 0;
-}
-/* An arrow leads to the next step; the caption of the arrow stands beside it. */
-ol.course-figure__flow > li + li,
-.course-figure__flow > li:has(> .course-figure__card--return) {
-  grid-template-columns: max-content minmax(0, 1fr);
-}
-ol.course-figure__flow > li + li::before,
-.course-figure__flow > li:has(> .course-figure__card--return)::before {
-  content: '↓';
-  color: var(--course-green);
-  font-weight: 700;
-}
-/* The last arrow goes back up to a card of the list. */
-.course-figure__flow > li:has(> .course-figure__card--return)::before {
-  content: '↑';
-}
-.course-figure .course-figure__card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-column: 1 / -1;
-  gap: var(--course-space-2);
-  width: 100%;
-  padding: var(--course-space-3);
-  border: 1px solid var(--course-line);
-  border-radius: var(--course-radius-sm);
-  background: var(--course-paper-1);
-  color: var(--ink);
-  font-size: var(--course-text-small);
-  font-weight: 400;
-  line-height: 1.4286;
-  overflow-wrap: anywhere;
-  text-align: start;
-}
-.course-figure button.course-figure__card {
-  border-color: var(--course-line-control-paper);
-}
-.course-figure .course-figure__card--result,
-.course-figure .course-figure__card[aria-pressed='true'] {
-  border-color: var(--course-green);
-  background: var(--course-green-soft);
-}
-.course-figure .course-figure__card--return {
-  border-style: dashed;
-  background: transparent;
-}
-/* A file name of 18 letters fits a card of 360 px with the text at 160 %, so its extension is not cut off. */
-.course-figure__flow code {
-  font-size: min(var(--course-text-small), max(0.75rem, 3.3vw));
-}
-.course-figure__card > strong {
-  color: var(--ink);
-  font-size: var(--course-text-body);
-}
-/* A diagram inside a fold takes the side padding of the fold: with the text at 160 % no word breaks. */
-@media (width < 480px) {
-  .beginner-extra__body:has(> .course-figure) {
-    padding-inline: var(--course-space-2);
+  @media (width < 760px) {
+    .course-figure--wide .course-figure__viewport > svg {
+      min-width: 1040px;
+    }
+    .course-figure__table th,
+    .course-figure__table td {
+      min-width: 8.5rem;
+    }
   }
-  .beginner-extra__body > .course-figure {
-    margin-inline: calc(-1 * var(--course-space-4));
+
+  .course-figure--factory svg {
+    min-width: 1040px;
   }
-}
-.course-figure__card [data-depth='1'] {
-  margin-inline-start: var(--course-space-4);
-}
-.course-figure__card [data-depth='2'] {
-  margin-inline-start: var(--course-space-6);
-}
-.course-figure__caption {
-  display: grid;
-  gap: var(--course-space-1);
-  color: var(--course-green);
-  font-size: var(--course-text-small);
-  font-weight: 600;
-  line-height: 1.4286;
-  overflow-wrap: anywhere;
-}
-@media (width < 1024px) {
-  .course-figure__viewport:has(+ .course-figure__flow) {
-    display: none;
+  .course-figure--wide svg text.factory-t {
+    fill: var(--course-paper-0);
+    font-size: 16px;
+    font-weight: 700;
   }
-  .course-figure .course-figure__flow {
+  .course-figure--wide svg text.factory-t--small {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .course-figure--wide svg text.factory-t--big {
+    fill: var(--course-mint-mark);
+    font-size: 22px;
+  }
+  .course-figure--wide svg text.factory-s {
+    fill: var(--course-mint-line);
+    font-size: 13px;
+  }
+  .course-figure--wide svg text.factory-h {
+    fill: var(--course-graphite);
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .course-figure--wide svg text.factory-hs {
+    fill: var(--course-amber-text-dark);
+    font-size: 13px;
+  }
+  .factory-claims {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--course-space-3);
+    margin-block: var(--course-space-6);
   }
-  /* The lists differ in height: a hidden step would leave an empty screen before the buttons. */
+  .factory-claims span {
+    display: flex;
+    align-items: center;
+    padding: var(--course-space-4);
+    border-radius: var(--course-radius-sm);
+    background: var(--quiet);
+    color: var(--ink);
+    font-size: var(--course-text-lead);
+    font-weight: 700;
+    line-height: 1.5556;
+  }
+  .factory-claims span:first-child {
+    background: var(--course-surface-amber-pale);
+    color: var(--course-graphite);
+  }
+  @media (width < 760px) {
+    .factory-claims {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .course-figure__panel {
+    padding-block: var(--course-space-4);
+  }
+  .course-figure.is-enhanced[data-figure-stepper] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .course-figure.is-enhanced[data-figure-stepper] > .course-figure__panel {
+    grid-area: 1 / 1;
+    align-self: start;
+    min-width: 0;
+  }
   .course-figure.is-enhanced[data-figure-stepper] > .course-figure__panel[hidden] {
-    display: none !important;
+    display: block !important;
+    visibility: hidden;
+    pointer-events: none;
   }
-}
-/* A phone has neither a mouse nor a Tab key: a hint about them is not shown there, one about a tap is. */
-.course-figure .needs-tap {
-  display: none;
-}
-@media (width < 760px) {
-  .needs-keyboard {
+  .course-figure.is-enhanced[data-figure-stepper] > .stepper {
+    grid-area: 2 / 1;
+  }
+  .course-figure.is-enhanced[data-figure-stepper] > figcaption {
+    grid-area: 3 / 1;
+  }
+  .course-figure .course-figure__stages {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--course-space-3);
+    margin-block: 0 var(--course-space-6);
+    padding: 0 !important;
+    list-style: none;
+  }
+  .course-figure__stages:has(> :last-child:nth-child(4)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .course-figure__stages:has(> :last-child:nth-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .course-figure__stages li {
+    position: relative;
+    display: grid;
+    margin: 0;
+    justify-items: center;
+    align-content: start;
+    gap: var(--course-space-2);
+    color: var(--muted);
+    font-size: var(--course-text-small);
+    line-height: 1.4286;
+    text-align: center;
+  }
+  .course-figure__stages li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 18px;
+    inset-inline-start: calc(50% + 24px);
+    width: calc(100% - 36px);
+    height: 2px;
+    background: var(--course-line);
+  }
+  .course-figure__dot {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid var(--course-line-control);
+    border-radius: var(--course-radius-pill);
+    background: var(--course-paper-1);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .course-figure__stages [aria-current='step'] {
+    color: var(--course-green);
+    font-weight: 700;
+  }
+  .course-figure__stages [aria-current='step'] .course-figure__dot {
+    border-color: var(--course-green);
+    background: var(--course-green);
+    color: var(--course-white);
+  }
+  @media (width < 760px) {
+    .course-figure .course-figure__stages {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: var(--course-space-2);
+    }
+    .course-figure__stages li {
+      grid-template-columns: 38px minmax(0, 1fr);
+      justify-items: start;
+      align-items: center;
+      text-align: start;
+      overflow-wrap: normal;
+    }
+    .course-figure__stages li:not(:last-child)::after {
+      display: none;
+    }
+  }
+
+  /* The phone view of a diagram (scripts/guides/figures/figure-flow.ts): the same words as a column of cards. */
+  .course-figure .course-figure__flow {
     display: none;
+    gap: var(--course-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
+  .course-figure__flow > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--course-space-2);
+    margin: 0;
+  }
+  /* An arrow leads to the next step; the caption of the arrow stands beside it. */
+  ol.course-figure__flow > li + li,
+  .course-figure__flow > li:has(> .course-figure__card--return) {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+  ol.course-figure__flow > li + li::before,
+  .course-figure__flow > li:has(> .course-figure__card--return)::before {
+    content: '↓';
+    color: var(--course-green);
+    font-weight: 700;
+  }
+  /* The last arrow goes back up to a card of the list. */
+  .course-figure__flow > li:has(> .course-figure__card--return)::before {
+    content: '↑';
+  }
+  .course-figure .course-figure__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-column: 1 / -1;
+    gap: var(--course-space-2);
+    width: 100%;
+    padding: var(--course-space-3);
+    border: 1px solid var(--course-line);
+    border-radius: var(--course-radius-sm);
+    background: var(--course-paper-1);
+    color: var(--ink);
+    font-size: var(--course-text-small);
+    font-weight: 400;
+    line-height: 1.4286;
+    overflow-wrap: anywhere;
+    text-align: start;
+  }
+  .course-figure button.course-figure__card {
+    border-color: var(--course-line-control-paper);
+  }
+  .course-figure .course-figure__card--result,
+  .course-figure .course-figure__card[aria-pressed='true'] {
+    border-color: var(--course-green);
+    background: var(--course-green-soft);
+  }
+  .course-figure .course-figure__card--return {
+    border-style: dashed;
+    background: transparent;
+  }
+  /* A file name of 18 letters fits a card of 360 px with the text at 160 %, so its extension is not cut off. */
+  .course-figure__flow code {
+    font-size: min(var(--course-text-small), max(0.75rem, 3.3vw));
+  }
+  .course-figure__card > strong {
+    color: var(--ink);
+    font-size: var(--course-text-body);
+  }
+  /* A diagram inside a fold takes the side padding of the fold: with the text at 160 % no word breaks. */
+  @media (width < 480px) {
+    .beginner-extra__body:has(> .course-figure) {
+      padding-inline: var(--course-space-2);
+    }
+    .beginner-extra__body > .course-figure {
+      margin-inline: calc(-1 * var(--course-space-4));
+    }
+  }
+  .course-figure__card [data-depth='1'] {
+    margin-inline-start: var(--course-space-4);
+  }
+  .course-figure__card [data-depth='2'] {
+    margin-inline-start: var(--course-space-6);
+  }
+  .course-figure__caption {
+    display: grid;
+    gap: var(--course-space-1);
+    color: var(--course-green);
+    font-size: var(--course-text-small);
+    font-weight: 600;
+    line-height: 1.4286;
+    overflow-wrap: anywhere;
+  }
+  @media (width < 1024px) {
+    .course-figure__viewport:has(+ .course-figure__flow) {
+      display: none;
+    }
+    .course-figure .course-figure__flow {
+      display: grid;
+    }
+    /* The lists differ in height: a hidden step would leave an empty screen before the buttons. */
+    .course-figure.is-enhanced[data-figure-stepper] > .course-figure__panel[hidden] {
+      display: none !important;
+    }
+  }
+  /* A phone has neither a mouse nor a Tab key: a hint about them is not shown there, one about a tap is. */
   .course-figure .needs-tap {
-    display: block;
-  }
-}
-/* A narrow column of a computer hides half of a diagram just like a phone. */
-@container (width < 760px) {
-  .course-figure__viewport:has(+ .course-figure__flow) {
     display: none;
   }
-  .course-figure .course-figure__flow {
-    display: grid;
+  @media (width < 760px) {
+    .needs-keyboard {
+      display: none;
+    }
+    .course-figure .needs-tap {
+      display: block;
+    }
   }
-  .course-figure.is-enhanced[data-figure-stepper] > .course-figure__panel[hidden] {
-    display: none !important;
+  /* A narrow column of a computer hides half of a diagram just like a phone. */
+  @container (width < 760px) {
+    .course-figure__viewport:has(+ .course-figure__flow) {
+      display: none;
+    }
+    .course-figure .course-figure__flow {
+      display: grid;
+    }
+    .course-figure.is-enhanced[data-figure-stepper] > .course-figure__panel[hidden] {
+      display: none !important;
+    }
   }
-}
 }

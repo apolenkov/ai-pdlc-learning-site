@@ -110,9 +110,7 @@ await test('негатив: подмена пина и ffmpeg также рон�
 await test('вход изменился во время прогона: SHA после не сходится, квитанции нет', () => {
   const s = sandbox();
   try {
-    const run = fake([], 'linear', () => {
-      writeFileSync(join(s.dir, 'a.mp3'), 'mutated');
-    });
+    const run = fake([], 'linear', { mutate: { file: join(s.dir, 'a.mp3'), text: 'mutated' } });
     assert.throws(() => runVoiceOnly(s.config(), s.opts, 'pin', run), /SHA после не сходится/);
     assert.ok(!readdirSync(s.opts.outDir).includes('fake.mp4.receipt.json'));
   } finally {
@@ -224,10 +222,10 @@ await test('замер готового файла упал: остановка 
   const s = sandbox();
   try {
     const inner = fake([]);
-    const run: Runner = (program, argv) =>
+    const run: Runner = (program, argv, o) =>
       argv.some((t) => t.startsWith('ebur128='))
         ? { status: 1, signal: null, stdout: '', stderr: 'ebur128 boom', error: null }
-        : inner(program, argv);
+        : inner(program, argv, o);
     assert.throws(
       () => runVoiceOnly(s.config(), s.opts, 'pin', run),
       /замер true peak и громкости готового файла завершился с ошибкой.*ebur128 boom/,
@@ -243,12 +241,12 @@ await test('обрезка в прогоне: MP3 1,5 с при data-duration 1 
   try {
     const calls: string[][] = [];
     const probed: string[] = [];
-    const run: Runner = (program, argv) => {
+    const run: Runner = (program, argv, o) => {
       if (program === FF_PROBE) {
         probed.push(argv[argv.length - 1] ?? '');
         return result('', probeJson(argv.includes('a.mp3') ? 66150 : 22050));
       }
-      return fake(calls)(program, argv);
+      return fake(calls)(program, argv, o);
     };
     runVoiceOnly(s.config(), s.opts, 'pin', run);
     assert.deepEqual(probed, ['a.mp3', 'b.mp3']);
@@ -299,7 +297,7 @@ await test('192k передаётся запасному aac_at без изме�
       s.config(),
       { ...s.opts, audioBitrate: '192k' },
       'pin',
-      fake(calls, 'linear', undefined, { aac: -0.8, aac_at: -2.1 }),
+      fake(calls, 'linear', { tp: { aac: -0.8, aac_at: -2.1 } }),
     );
     assert.equal(calls.length, 3);
     assert.equal(r.audioBitrate, '192k');
@@ -337,7 +335,7 @@ const withAacRun = (
       s.config(),
       options(s.opts),
       'pin',
-      fake(t.calls, 'dynamic', undefined, peaks, t.enc),
+      fake(t.calls, 'dynamic', { tp: peaks, measured: t.enc }),
     );
     check({ s, t, r });
   } finally {
@@ -418,7 +416,7 @@ await test('запрошен aac_at: сразу aac_at, пересборки н�
       s.config(),
       { ...s.opts, encoder: 'aac_at' },
       'pin',
-      fake(t.calls, 'dynamic', undefined, { aac_at: -1.2 }, t.enc),
+      fake(t.calls, 'dynamic', { tp: { aac_at: -1.2 }, measured: t.enc }),
     );
     assert.deepEqual(t.enc, ['aac_at']);
     assert.equal(r.encoder, 'aac_at');
@@ -438,7 +436,7 @@ await test('aac_at не помог (TP всё ещё > −1,5): BUILT_P6_FAIL, �
       s.config(),
       s.opts,
       'pin',
-      fake(t.calls, 'dynamic', undefined, { aac: -0.5, aac_at: -0.9 }, t.enc),
+      fake(t.calls, 'dynamic', { tp: { aac: -0.5, aac_at: -0.9 }, measured: t.enc }),
     );
     assert.deepEqual(t.enc, ['aac', 'aac_at']);
     assert.equal(r.status, 'BUILT_P6_FAIL');
@@ -457,7 +455,7 @@ await test('потолок перед кодером: один заход с aac
       s.config(),
       { ...s.opts, preEncoderCeilingDb: -5 },
       'pin',
-      fake(t.calls, 'dynamic', undefined, { aac: -3.2 }, t.enc),
+      fake(t.calls, 'dynamic', { tp: { aac: -3.2 }, measured: t.enc }),
     );
     assert.deepEqual(t.enc, ['aac']);
     assert.equal(t.calls.length, 2);
@@ -475,7 +473,7 @@ await test('потолок перед кодером: один заход с aac
       s.config(),
       { ...s.opts, outFile: 'fake2.mp4', preEncoderCeilingDb: -5 },
       'pin',
-      fake(t2.calls, 'dynamic', undefined, { aac: -0.9, aac_at: -2.1 }, t2.enc),
+      fake(t2.calls, 'dynamic', { tp: { aac: -0.9, aac_at: -2.1 }, measured: t2.enc }),
     );
     assert.deepEqual(t2.enc, ['aac']);
     assert.equal(bad.status, 'BUILT_P6_FAIL');

@@ -54,9 +54,11 @@ await test('block-0 film: the player gets its own file, captions and part mode, 
     html,
     /id="guide-video-chapters" data-file="block-0-720p\.mp4" data-vtt="block-0\.vtt" data-aria="[^"]+" data-steps="0">\[\{"n":0,/u,
   );
-  const chapters: unknown = JSON.parse(
-    /id="guide-video-chapters"[^>]*>([^<]+)<\/script>/u.exec(html)![1]!,
-  );
+  const chaptersBlock = /id="guide-video-chapters"[^>]*>([^<]+)<\/script>/u.exec(html);
+  assert.ok(chaptersBlock, 'the page carries the chapters data block');
+  const [, chaptersJson] = chaptersBlock;
+  assert.ok(chaptersJson !== undefined, 'the chapters data block carries its JSON');
+  const chapters: unknown = JSON.parse(chaptersJson);
   assert.ok(Array.isArray(chapters));
   assert.ok(
     chapters.every(

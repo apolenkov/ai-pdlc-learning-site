@@ -14,28 +14,31 @@ const defaultStoryboard = resolve(dirname(fileURLToPath(import.meta.url)), '../.
 const normalizeId = (id: string) => id.replace('б', 'b').replace('м', 'm');
 const validId = (id: string) => /^(?:0[bm]|0|[1-9]\d*)$/.test(id);
 
-export const parseBlocks = (md: string) => {
+export const parseBlocks = (md: string): Record<string, string> => {
   const body = md.includes('## Оценка') ? md.slice(0, md.indexOf('## Оценка')) : md;
   const blocks: Record<string, string> = {};
   for (const match of body.matchAll(/^\*\*(\d+[бмbm]?)\. [^*]+\*\* (.*)$/gm)) {
-    const id = normalizeId(match[1]!);
-    if (!validId(id) || Object.hasOwn(blocks, id) || !match[2]!.trim())
+    const rawId = match[1] ?? '';
+    const text = match[2] ?? '';
+    const id = normalizeId(rawId);
+    if (!validId(id) || Object.hasOwn(blocks, id) || !text.trim())
       throw new Error(`Некорректный или повторный блок storyboard: ${id}`);
-    blocks[id] = match[2]!;
+    blocks[id] = text;
   }
   return blocks;
 };
 
-export const blockOrder = (ids: string[]) =>
-  [...ids].sort(
-    (a, b) =>
-      parseFloat(a) +
-      (a.endsWith('b') ? 0.5 : a.endsWith('m') ? -0.5 : 0) -
-      (parseFloat(b) + (b.endsWith('b') ? 0.5 : b.endsWith('m') ? -0.5 : 0)),
-  );
+const idWeight = (id: string): number => {
+  if (id.endsWith('b')) return 0.5;
+  if (id.endsWith('m')) return -0.5;
+  return 0;
+};
+
+export const blockOrder = (ids: string[]): string[] =>
+  [...ids].sort((a, b) => parseFloat(a) + idWeight(a) - (parseFloat(b) + idWeight(b)));
 
 /** An empty selection and all are not permission to generate the whole film. */
-export const selectIds = (selectedIds: unknown, knownIds: string[]) => {
+export const selectIds = (selectedIds: unknown, knownIds: string[]): string[] => {
   const values = typeof selectedIds === 'string' ? selectedIds.split(',') : selectedIds;
   if (!Array.isArray(values) || !values.length)
     throw new Error('Нужны явно выбранные ID блоков, не all');
@@ -51,32 +54,44 @@ export const selectIds = (selectedIds: unknown, knownIds: string[]) => {
   });
 };
 
+const textOf = (blocks: Record<string, string>, id: string): string => {
+  const text = blocks[id];
+  if (text === undefined) throw new Error(`Нет текста блока ${id}`);
+  return text;
+};
+
 export const requestBody = (
   blocks: Record<string, string>,
   id: string,
   previousGenerated: { id: string; requestId: string } | null = null,
-) => {
+): VoiceRequest => {
   const order = blockOrder(Object.keys(blocks));
   const [selected] = selectIds([id], order);
-  const at = order.indexOf(selected!);
+  if (selected === undefined) throw new Error(`Блок ${id} не найден среди блоков`);
+  const at = order.indexOf(selected);
   const previousId = order[at - 1],
     nextId = order[at + 1];
   const body: VoiceRequest = {
-    text: blocks[selected!]!,
+    text: textOf(blocks, selected),
     model_id: MODEL,
     language_code: 'ru',
     voice_settings: { speed: SPEED },
   };
-  if (previousId && previousGenerated?.id === previousId && previousGenerated.requestId)
-    body.previous_request_ids = [previousGenerated.requestId];
-  else if (previousId) body.previous_text = blocks[previousId]!.slice(-400);
-  if (nextId) body.next_text = blocks[nextId]!.slice(0, 400);
+  const prevRequest =
+    previousGenerated !== null && previousGenerated.id === previousId
+      ? previousGenerated.requestId
+      : undefined;
+  if (previousId !== undefined) {
+    if (prevRequest !== undefined) body.previous_request_ids = [prevRequest];
+    else body.previous_text = textOf(blocks, previousId).slice(-400);
+  }
+  if (nextId !== undefined) body.next_text = textOf(blocks, nextId).slice(0, 400);
   return body;
 };
 
-const key = (cmd: string) => {
+const key = (cmd: string): string => {
   const result = spawnSync('elevenlabs-key', [cmd], { encoding: 'utf8' });
-  if (result.status !== 0 || !result.stdout?.trim())
+  if (result.status !== 0 || !result.stdout.trim())
     throw new Error('elevenlabs-key: не удалось получить настройку');
   return result.stdout.trim();
 };
@@ -135,7 +150,7 @@ export const generateVoice = ({
   storyboardPath?: string;
   request?: typeof call;
   log?: (message: string) => void;
-}) => {
+}): string[] => {
   const blocks = parseBlocks(readFileSync(storyboardPath, 'utf8'));
   const ids = selectIds(selectedIds, Object.keys(blocks));
   if (typeof outDir !== 'string' || !outDir.trim()) throw new Error('Нужен каталог вывода');
@@ -151,24 +166,20 @@ export const generateVoice = ({
     for (const id of ids) {
       const body = requestBody(blocks, id, previousGenerated);
       const { json, requestId } = request(body, tmp);
-      if (
-        !json?.audio_base64 ||
-        !json.alignment ||
-        typeof requestId !== 'string' ||
-        !requestId.trim()
-      )
+      if (!json.audio_base64 || typeof requestId !== 'string' || !requestId.trim())
         throw new Error(`Блок ${id}: неполный ответ TTS`);
       const audio = Buffer.from(json.audio_base64, 'base64');
+      const text = textOf(blocks, id);
       if (
         !audio.length ||
         !Array.isArray(json.alignment.characters) ||
-        json.alignment.characters.join('') !== blocks[id]
+        json.alignment.characters.join('') !== text
       )
         throw new Error(`Блок ${id}: звук или текст alignment не соответствует storyboard`);
       writeFileSync(join(output, `block-${id}.mp3`), audio);
       writeFileSync(join(output, `block-${id}.alignment.json`), JSON.stringify(json.alignment));
       writeFileSync(join(output, `block-${id}.request-id`), `${requestId}\n`);
-      log(`блок ${id}: ${blocks[id].length} зн., request-id ${requestId}`);
+      log(`блок ${id}: ${text.length} зн., request-id ${requestId}`);
       previousGenerated = { id, requestId };
     }
     return ids;
@@ -177,7 +188,7 @@ export const generateVoice = ({
   }
 };
 
-export const selftest = () => {
+export const selftest = (): void => {
   const blocks = parseBlocks(
     '**0м. Карта** Карта.\n**0. Интро** Один. Два.\n**0б. Ещё** Ноль б.\n**10. Финал** Три.\n\n## Оценка\n**3. Нет** Не блок.\n',
   );
@@ -186,19 +197,23 @@ export const selftest = () => {
   console.log('voice: ok');
 };
 
-export const main = (args = process.argv.slice(2)) => {
-  if (args.length === 1 && args[0] === '--selftest') return selftest();
+export const main = (args = process.argv.slice(2)): string[] | undefined => {
+  if (args.length === 1 && args[0] === '--selftest') {
+    selftest();
+    return;
+  }
   if (args.length !== 2) throw new Error('Использование: node tools/voice.ts <каталог> <id,id,…>');
+  const [outDir = '', selectedIds = ''] = args;
   return generateVoice({
-    outDir: args[0]!,
-    selectedIds: args[1]!,
+    outDir,
+    selectedIds,
     storyboardPath: process.env.STORYBOARD ?? defaultStoryboard,
   });
 };
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
 
-type VoiceRequest = {
+interface VoiceRequest {
   text: string;
   model_id: string;
   language_code: string;
@@ -206,6 +221,9 @@ type VoiceRequest = {
   previous_request_ids?: string[];
   previous_text?: string;
   next_text?: string;
-};
-type VoiceResponse = { audio_base64: string; alignment: { characters: string[] } };
+}
+interface VoiceResponse {
+  audio_base64: string;
+  alignment: { characters: string[] };
+}
 declare const JSON: { parse(text: string): VoiceResponse; stringify: JSON['stringify'] };

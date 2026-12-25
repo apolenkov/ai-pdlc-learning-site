@@ -19,97 +19,126 @@ interface LabelBox {
   pane: string;
 }
 
+interface CardBox {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
 const measureLabels = async (page: Page): Promise<LabelBox[]> =>
   page.evaluate(() => {
-    const rows: LabelBox[] = [];
+    /** One `<text>` of the diagram: its measurement against the smallest card holding its middle. */
+    const labelRow = (
+      text: SVGGraphicsElement,
+      cards: CardBox[],
+      pane: string,
+    ): LabelBox | null => {
+      const label = text.textContent.replace(/\s+/gu, ' ').trim();
+      if (!label) return null;
+      const box = text.getBBox();
+      if (!box.width) return null;
+      const centerX = box.x + box.width / 2;
+      const centerY = box.y + box.height / 2;
+      const card = cards
+        .filter(
+          (candidate) =>
+            centerX > candidate.x &&
+            centerX < candidate.x + candidate.w &&
+            centerY > candidate.y &&
+            centerY < candidate.y + candidate.h,
+        )
+        .sort((a, b) => a.w * a.h - b.w * b.h)[0];
+      if (!card) return null;
+      const left = box.x - card.x;
+      const right = card.x + card.w - (box.x + box.width);
+      const anchor = text.getAttribute('text-anchor') ?? '';
+      const centered = anchor === 'middle';
+      const slack = centered ? Math.min(left, right) : right;
+      const available = centered ? card.w : card.x + card.w - box.x;
+      return {
+        label,
+        file: location.pathname.split('/').slice(-3).join('/'),
+        anchor,
+        cardWidth: Number(card.w.toFixed(1)),
+        width: Number(box.width.toFixed(1)),
+        left: Number(left.toFixed(1)),
+        right: Number(right.toFixed(1)),
+        cardRatio: slack / card.w,
+        availableRatio: slack / available,
+        pane,
+      };
+    };
+    /** The measured labels of one diagram. */
+    const rowsOfSvg = (svg: SVGSVGElement): LabelBox[] => {
+      const pane = svg.closest<HTMLElement>('[data-pane]')?.dataset.pane ?? '';
+      const cards: CardBox[] = [...svg.querySelectorAll<SVGGraphicsElement>('rect')]
+        .map((rect) => rect.getBBox())
+        .filter((box) => box.width > 40 && box.height > 24)
+        .map((box) => ({ x: box.x, y: box.y, w: box.width, h: box.height }));
+      return [...svg.querySelectorAll<SVGGraphicsElement>('text')]
+        .map((text) => labelRow(text, cards, pane))
+        .filter((row): row is LabelBox => row !== null);
+    };
     const panels = [...document.querySelectorAll<HTMLElement>('[data-figure-stepper] [data-pane]')];
     const displays = panels.map((panel) => panel.style.display);
     for (const panel of panels) panel.style.display = 'block';
     try {
-      for (const svg of document.querySelectorAll<SVGSVGElement>('.course-figure svg')) {
-        const pane = svg.closest<HTMLElement>('[data-pane]')?.dataset.pane ?? '';
-        const cards = [...svg.querySelectorAll('rect')]
-          .map((rect) => (rect as SVGGraphicsElement).getBBox())
-          .filter((box) => box.width > 40 && box.height > 24)
-          .map((box) => ({ x: box.x, y: box.y, w: box.width, h: box.height }));
-        for (const text of svg.querySelectorAll('text')) {
-          const label = (text.textContent ?? '').replace(/\s+/gu, ' ').trim();
-          if (!label) continue;
-          const box = (text as SVGGraphicsElement).getBBox();
-          if (!box.width) continue;
-          const centerX = box.x + box.width / 2;
-          const centerY = box.y + box.height / 2;
-          const card = cards
-            .filter(
-              (candidate) =>
-                centerX > candidate.x &&
-                centerX < candidate.x + candidate.w &&
-                centerY > candidate.y &&
-                centerY < candidate.y + candidate.h,
-            )
-            .sort((a, b) => a.w * a.h - b.w * b.h)[0];
-          if (!card) continue;
-          const left = box.x - card.x;
-          const right = card.x + card.w - (box.x + box.width);
-          const anchor = text.getAttribute('text-anchor') ?? '';
-          const centered = anchor === 'middle';
-          const slack = centered ? Math.min(left, right) : right;
-          const available = centered ? card.w : card.x + card.w - box.x;
-          rows.push({
-            label,
-            file: location.pathname.split('/').slice(-3).join('/'),
-            anchor,
-            cardWidth: Number(card.w.toFixed(1)),
-            width: Number(box.width.toFixed(1)),
-            left: Number(left.toFixed(1)),
-            right: Number(right.toFixed(1)),
-            cardRatio: slack / card.w,
-            availableRatio: slack / available,
-            pane,
-          });
-        }
-      }
+      return [...document.querySelectorAll<SVGSVGElement>('.course-figure svg')].flatMap(rowsOfSvg);
     } finally {
-      panels.forEach((panel, index) => {
-        panel.style.display = displays[index] ?? '';
-      });
+      for (const [index, panel] of panels.entries()) panel.style.display = displays[index] ?? '';
     }
-    return rows;
   });
+
+interface SlackScan {
+  readonly page: Page;
+  readonly language: string;
+  measured: number;
+  panes: Set<string>;
+  narrow: string[];
+}
+
+/** Records one measured label: its pane, and a narrow row when its slack is under 10%. */
+const recordRow = (scan: SlackScan, file: string, row: LabelBox): void => {
+  if (row.pane) scan.panes.add(row.pane);
+  if (row.cardRatio < 0.1 || row.availableRatio < 0.1)
+    scan.narrow.push(
+      `${scan.language}/guides/${file}: ${JSON.stringify(row.label)} card=${(row.cardRatio * 100).toFixed(1)}% avail=${(row.availableRatio * 100).toFixed(1)}% (w=${row.width} card=${row.cardWidth} anchor=${row.anchor || 'start'} pane=${row.pane || '-'})`,
+    );
+};
+
+/** Opens one figure page in Arial, records the slack of every label and returns how many were measured. */
+const measureFile = async (
+  scan: SlackScan,
+  file: string,
+  open: (language: string, file: string) => Promise<void>,
+): Promise<number> => {
+  await open(scan.language, file);
+  await scan.page.evaluate(() => {
+    document.documentElement.style.setProperty('--course-font-body', 'Arial');
+    document.documentElement.style.setProperty('--course-font-mono', '"Courier New"');
+  });
+  await scan.page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+  const rows = await measureLabels(scan.page);
+  for (const row of rows) recordRow(scan, file, row);
+  return rows.length;
+};
 
 await test('every figure label keeps at least 10% width slack in Arial', async (t) => {
   const { page, filesOf, open } = await openFigurePages(t, 'course-figure-margin-');
   for (const language of FIGURE_LANGUAGES) {
     const files = await filesOf(language);
-    let measured = 0;
-    const narrow: string[] = [];
-    const panes = new Set<string>();
-    for (const file of files) {
-      await open(language, file);
-      await page.evaluate(() => {
-        document.documentElement.style.setProperty('--course-font-body', 'Arial');
-        document.documentElement.style.setProperty('--course-font-mono', '"Courier New"');
-      });
-      await page.evaluate(async () => {
-        await document.fonts.ready;
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-      });
-      const rows = await measureLabels(page);
-      measured += rows.length;
-      for (const row of rows) {
-        if (row.pane) panes.add(row.pane);
-        if (row.cardRatio < 0.1 || row.availableRatio < 0.1)
-          narrow.push(
-            `${language}/guides/${file}: ${JSON.stringify(row.label)} card=${(row.cardRatio * 100).toFixed(1)}% avail=${(row.availableRatio * 100).toFixed(1)}% (w=${row.width} card=${row.cardWidth} anchor=${row.anchor || 'start'} pane=${row.pane || '-'})`,
-          );
-      }
-    }
-    assert.ok(measured > 100, `${language}: labels were measured (${measured})`);
-    assert.ok(panes.size > 1, `${language}: stepper panels were measured`);
+    const scan: SlackScan = { page, language, measured: 0, panes: new Set(), narrow: [] };
+    for (const file of files) scan.measured += await measureFile(scan, file, open);
+    assert.ok(scan.measured > 100, `${language}: labels were measured (${scan.measured})`);
+    assert.ok(scan.panes.size > 1, `${language}: stepper panels were measured`);
     assert.deepEqual(
-      narrow.slice(0, 20),
+      scan.narrow.slice(0, 20),
       [],
-      `${language}: ${narrow.length} labels have less than 10% width slack`,
+      `${language}: ${scan.narrow.length} labels have less than 10% width slack`,
     );
   }
 });

@@ -6,69 +6,79 @@ import test from 'node:test';
 import { guideContent } from '../guide-content.ts';
 import { renderGuide } from './learner-guide-test-support.ts';
 
+const TRANSFERRED_TERMS: Record<string, string[]> = {
+  '0': ['PDLC', 'Спецификация', 'Техлид', 'Метарепозиторий', 'Практика курса'],
+  sdd: ['Стандарт анализа', 'Метарепозиторий'],
+  delivery: ['Store (хранилище требований)'],
+  '4-new': ['Архив'],
+  '4-legacy': ['baseline-current-state'],
+  i1: ['intent.md', 'Метрика'],
+  i2: ['Граница', 'Адресат'],
+  i3: ['План изменений', 'Запасной ход'],
+  i4: ['Линтер', 'Рецензент'],
+  '3-star': [
+    'Store',
+    'Закреплённая версия сервиса (service pin)',
+    'Инвентаризация (inventory)',
+    'planning-provenance',
+    'delta',
+    'bootstrap',
+    'Снимок (snapshot)',
+  ],
+};
+
+/** Rule 590: only the product owner approves on the latest version; analysts and tech leads comment. Approval is not acceptance. */
+const APPROVAL_MEANING =
+  'подтверждение владельца продукта на последней версии; комментарии проверяющих одобрением не считаются';
+
+/** The wide beginner card: its heading follows the references, and only the fixed sections stay inside. */
+const assertGlossaryCard = (id: string, card: string) => {
+  // A stage without official references shows no empty "Official references" heading.
+  const hasReferences = (guideContent.guideReferences[id] ?? []).length > 0;
+  assert.match(
+    card,
+    hasReferences
+      ? /<summary>Роли, ограничения и справки<\/summary>/u
+      : /<summary>Роли и ограничения<\/summary>/u,
+  );
+  assert.doesNotMatch(card, /Слова простыми словами|route-terms/u);
+  for (const heading of ['Кто что делает', 'Ограничения']) {
+    assert.ok(card.includes(`<h3>${heading}</h3>`), `${id}: ${heading} remains`);
+  }
+  assert.equal(
+    card.includes('<h3>Официальные справки</h3>'),
+    hasReferences,
+    `${id}: «Официальные справки» only with references`,
+  );
+};
+
+const assertStageTerms = (id: string, glossary: string) => {
+  const terms = [...glossary.matchAll(/<dt>(.*?)<\/dt>/gu)].map((match) => match[1] ?? '');
+  assert.equal(
+    new Set(terms.map((term) => term.toLowerCase())).size,
+    terms.length,
+    `${id}: no duplicate terms`,
+  );
+  for (const term of TRANSFERRED_TERMS[id] ?? []) {
+    assert.ok(terms.includes(term), `${id}: glossary retains ${term}`);
+  }
+  assert.doesNotMatch(glossary, /Обозначения:|шаги 1–3 курса — подготовка/u);
+};
+
 await test('guide terms live only in the glossary and retain the stage-specific terms', async () => {
-  const transferredTerms: Record<string, string[]> = {
-    '0': ['PDLC', 'Спецификация', 'Техлид', 'Метарепозиторий', 'Практика курса'],
-    sdd: ['Стандарт анализа', 'Метарепозиторий'],
-    delivery: ['Store (хранилище требований)'],
-    '4-new': ['Архив'],
-    '4-legacy': ['baseline-current-state'],
-    i1: ['intent.md', 'Метрика'],
-    i2: ['Граница', 'Адресат'],
-    i3: ['План изменений', 'Запасной ход'],
-    i4: ['Линтер', 'Рецензент'],
-    '3-star': [
-      'Store',
-      'Закреплённая версия сервиса (service pin)',
-      'Инвентаризация (inventory)',
-      'planning-provenance',
-      'delta',
-      'bootstrap',
-      'Снимок (snapshot)',
-    ],
-  };
   for (const id of Object.keys(guideContent.stages)) {
     const html = await renderGuide(id);
     const card = /<details class="card card--wide beginner-extra">[\s\S]*?<\/details>/u.exec(
       html,
     )?.[0];
     assert.ok(card, `${id}: supplementary card remains`);
-    // A stage without official references shows no empty "Official references" heading.
-    const hasReferences = (guideContent.guideReferences[id] ?? []).length > 0;
-    assert.match(
-      card,
-      hasReferences
-        ? /<summary>Роли, ограничения и справки<\/summary>/u
-        : /<summary>Роли и ограничения<\/summary>/u,
-    );
-    assert.doesNotMatch(card, /Слова простыми словами|route-terms/u);
-    for (const heading of ['Кто что делает', 'Ограничения']) {
-      assert.ok(card.includes(`<h3>${heading}</h3>`), `${id}: ${heading} remains`);
-    }
-    assert.equal(
-      card.includes('<h3>Официальные справки</h3>'),
-      hasReferences,
-      `${id}: «Официальные справки» only with references`,
-    );
+    assertGlossaryCard(id, card);
     assert.doesNotMatch(html, /class="route-terms"/u);
     const glossary = /<section[^>]*id="course-terms">[\s\S]*?<\/section>/u.exec(html)?.[0];
     assert.ok(glossary, `${id}: glossary remains`);
-    const terms = [...glossary.matchAll(/<dt>(.*?)<\/dt>/gu)].map((match) => match[1] ?? '');
-    assert.equal(
-      new Set(terms.map((term) => term.toLowerCase())).size,
-      terms.length,
-      `${id}: no duplicate terms`,
-    );
-    for (const term of transferredTerms[id] ?? []) {
-      assert.ok(terms.includes(term), `${id}: glossary retains ${term}`);
-    }
-    assert.doesNotMatch(glossary, /Обозначения:|шаги 1–3 курса — подготовка/u);
+    assertStageTerms(id, glossary);
   }
 });
-
-/** Rule 590: only the product owner approves on the latest version; analysts and tech leads comment. Approval is not acceptance. */
-const APPROVAL_MEANING =
-  'подтверждение владельца продукта на последней версии; комментарии проверяющих одобрением не считаются';
 
 await test('every step dictionary that names «Одобрение» explains it by the product-owner rule', async () => {
   const definedIn: string[] = [];
@@ -77,9 +87,10 @@ await test('every step dictionary that names «Одобрение» explains it 
     const glossary = /<section[^>]*id="course-terms">[\s\S]*?<\/section>/u.exec(html)?.[0];
     assert.ok(glossary, `${id}: glossary remains`);
     const meaning = /<dt>Одобрение<\/dt><dd>(.*?)<\/dd>/u.exec(glossary)?.[1];
-    if (meaning === undefined) continue;
-    definedIn.push(id);
-    assert.equal(meaning, `${APPROVAL_MEANING}.`, `${id}: the approval definition`);
+    if (meaning !== undefined) {
+      definedIn.push(id);
+      assert.equal(meaning, `${APPROVAL_MEANING}.`, `${id}: the approval definition`);
+    }
   }
   assert.deepEqual(definedIn, ['0', '3', 'i4']);
 });

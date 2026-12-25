@@ -30,6 +30,13 @@ const align = (symbols: [string, number, number][]) => ({
   character_start_times_seconds: symbols.map((s) => s[1]),
   character_end_times_seconds: symbols.map((s) => s[2]),
 });
+/** The single row of a result: fails with a clear message if there is not exactly one. */
+const only = <T>(rows: T[]): T => {
+  assert.equal(rows.length, 1);
+  const row = rows[0];
+  if (row === undefined) throw new Error('нет единственного элемента');
+  return row;
+};
 
 try {
   // "ab cd. ef": 180 ms between words (gap), 300 ms after the period (pause at punctuation).
@@ -54,11 +61,12 @@ try {
     ]),
   );
   assert.equal(a.findings.length, 1, JSON.stringify(a));
-  assert.equal(a.findings[0]!.kind, 'off');
-  assert.ok(Math.abs(a.findings[0]!.ms - 180) < 25, String(a.findings[0]!.ms));
+  assert.equal(only(a.findings).kind, 'off');
+  const aMs = only(a.findings).ms;
+  assert.ok(Math.abs(aMs - 180) < 25, String(aMs));
   assert.equal(a.punct.length, 1);
-  assert.equal(a.punct[0]!.sentence, true);
-  assert.ok(Math.abs(a.punct[0]!.ms - 300) < 25);
+  assert.equal(only(a.punct).sentence, true);
+  assert.ok(Math.abs(only(a.punct).ms - 300) < 25);
 
   // 150 ms inside the word "ab", no punctuation nearby: a finding.
   const b = findGaps(
@@ -73,7 +81,7 @@ try {
     ]),
   );
   assert.equal(b.findings.length, 1, JSON.stringify(b));
-  assert.equal(b.findings[0]!.kind, 'off');
+  assert.equal(only(b.findings).kind, 'off');
 
   // A 90 ms inter-word silence is natural, not a finding.
   const w = findGaps(
@@ -106,7 +114,7 @@ try {
   );
   assert.equal(c.findings.length, 0, JSON.stringify(c));
   assert.equal(c.punct.length, 1);
-  assert.equal(c.punct[0]!.sentence, false);
+  assert.equal(only(c.punct).sentence, false);
   assert.deepEqual(
     findGaps(
       wav('d.wav', [[1, 1]]),

@@ -1,0 +1,250 @@
+// Gap check: catches elements that touch or overlap before a person sees the screen.
+// Example of use in any Playwright scenario:
+//   import { checkLayoutGaps } from "./standards/layout-gaps.ts";
+//   test("elements do not glue", async ({ page }) => {
+//     const issues = await checkLayoutGaps(page, [
+//       { selector: ".segmented button", reason: "a segmented control is one visual control" },
+//     ]);
+//     if (issues.length > 0) throw new Error(issues.join("\n"));
+//   });
+// The collector runs inside the page: the repository keeps "DOM" in the lib of its tsconfig.
+
+/** Smallest distance between two neighboring elements, px. */
+export const MIN_GAP = 8;
+/** Smallest distance between two blocks (section, form, table, card, button bar), px. */
+export const MIN_BLOCK_GAP = 16;
+const TEXT_LIMIT = 30;
+const PATH_DEPTH = 3;
+const EPSILON = 1;
+const PHONE = 360;
+const TABLET = 768;
+const DESKTOP = 1440;
+const FONT_NORMAL = 100;
+const FONT_LARGE = 160;
+const VIEWPORT_HEIGHT = 800;
+const PX_PRECISION = 10;
+
+const normalScreens = [PHONE, TABLET, DESKTOP].map((width) => ({
+  width,
+  fontPercent: FONT_NORMAL,
+}));
+const SCREENS = [...normalScreens, { width: PHONE, fontPercent: FONT_LARGE }];
+
+export interface Rect {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+export interface GapException {
+  readonly selector: string;
+  readonly reason: string;
+}
+
+export interface GapItem {
+  readonly selector: string;
+  readonly text: string;
+  readonly rect: Rect;
+  /** A tag that is a block on its own: section, form, table, card. */
+  readonly blockTag: boolean;
+  /** Inline text (a link inside a paragraph): text flows, so neighbors need no gap. */
+  readonly inline: boolean;
+  /** Exception selectors that matched this element in the page. */
+  readonly exceptions: readonly string[];
+}
+
+export interface PageData {
+  readonly width: number;
+  readonly items: readonly GapItem[];
+}
+
+interface CollectConfig {
+  readonly exceptions: readonly string[];
+  readonly textLimit: number;
+  readonly depth: number;
+}
+
+/** What a page driver has to offer: page.evaluate with a script string and a viewport setter. */
+export interface GapPage {
+  evaluate<Result>(script: string): Promise<Result>;
+  setViewportSize(size: { readonly width: number; readonly height: number }): Promise<void>;
+}
+
+/* The functions below run inside the browser: evaluate gets their sources as one script. */
+function parentIndex(el: Element): number {
+  return el.parentElement === null ? 1 : Array.from(el.parentElement.children).indexOf(el) + 1;
+}
+
+function pathOf(el: Element, depth: number): string {
+  const parts: string[] = [];
+  let node: Element | null = el;
+  while (node !== null && parts.length < depth && node.tagName.toLowerCase() !== 'body') {
+    parts.unshift(`${node.tagName.toLowerCase()}:nth-child(${parentIndex(node)})`);
+    node = node.parentElement;
+  }
+  return parts.join(' > ');
+}
+
+function isVisible(el: Element): boolean {
+  const style = window.getComputedStyle(el);
+  if (style.display === 'none' || style.visibility === 'hidden') return false;
+  const box = el.getBoundingClientRect();
+  return box.width > 0 && box.height > 0;
+}
+
+function oneLine(el: Element, limit: number): string {
+  const text = el.textContent.replace(/\s+/gu, ' ').trim();
+  return text.length > limit ? `${text.slice(0, limit)}...` : text;
+}
+
+function boxOf(el: Element): Rect {
+  const box = el.getBoundingClientRect();
+  return { x: box.x, y: box.y, width: box.width, height: box.height };
+}
+
+function isBlockTag(el: Element): boolean {
+  const names = ['section', 'form', 'table', 'nav', 'ul', 'ol', 'fieldset', 'header', 'main'];
+  return names.includes(el.tagName.toLowerCase()) || el.className.includes('card');
+}
+
+function collectVisible(config: CollectConfig): PageData {
+  const found =
+    'a[href],button,input,select,textarea,img,h1,h2,h3,h4,p,li,td,th,label,' +
+    '[role=tab],[role=button],section,form,table,nav,[class*=card]';
+  const nodes = Array.from(document.querySelectorAll(found)).filter(isVisible);
+  return {
+    width: window.innerWidth,
+    items: nodes.map((el) => ({
+      selector: pathOf(el, config.depth),
+      text: oneLine(el, config.textLimit),
+      rect: boxOf(el),
+      blockTag: isBlockTag(el),
+      inline: window.getComputedStyle(el).display === 'inline',
+      exceptions: config.exceptions.filter((one) => el.matches(one)),
+    })),
+  };
+}
+
+function pageScript(config: CollectConfig): string {
+  const sources = [parentIndex, pathOf, isVisible, oneLine, boxOf, isBlockTag, collectVisible];
+  const body = sources.map((one) => one.toString()).join(';');
+  return `(() => {${body};return collectVisible(${JSON.stringify(config)});})()`;
+}
+
+const right = (rect: Rect): number => rect.x + rect.width;
+const bottom = (rect: Rect): number => rect.y + rect.height;
+
+function contains(outer: Rect, inner: Rect): boolean {
+  return (
+    outer.x <= inner.x + EPSILON &&
+    outer.y <= inner.y + EPSILON &&
+    right(outer) >= right(inner) - EPSILON &&
+    bottom(outer) >= bottom(inner) - EPSILON
+  );
+}
+
+type Distance = { readonly kind: 'gap' | 'overlap'; readonly px: number } | null;
+
+function distanceBetween(a: Rect, b: Rect): Distance {
+  const x = Math.max(a.x, b.x) - Math.min(right(a), right(b));
+  const y = Math.max(a.y, b.y) - Math.min(bottom(a), bottom(b));
+  if (x < -EPSILON && y < -EPSILON) return { kind: 'overlap', px: Math.min(-x, -y) };
+  if (y < EPSILON) return { kind: 'gap', px: Math.max(x, 0) };
+  if (x < EPSILON) return { kind: 'gap', px: Math.max(y, 0) };
+  return null;
+}
+
+function isBlock(item: GapItem, all: readonly GapItem[]): boolean {
+  return item.blockTag || all.some((other) => other !== item && contains(item.rect, other.rect));
+}
+
+interface Ctx {
+  readonly width: number;
+  readonly blocks: ReadonlySet<GapItem>;
+  readonly used: Set<string>;
+}
+
+const label = (item: GapItem): string => `"${item.selector}" ["${item.text}"]`;
+
+function describePair(input: {
+  readonly a: GapItem;
+  readonly b: GapItem;
+  readonly close: NonNullable<Distance>;
+  readonly min: number;
+  readonly ctx: Ctx;
+}): string {
+  const px = Math.round(input.close.px * PX_PRECISION) / PX_PRECISION;
+  const what =
+    input.close.kind === 'overlap' ? `overlap ${px} px` : `${px} px, min ${input.min} px`;
+  return `[${input.ctx.width} px] ${label(input.a)} and ${label(input.b)}: ${what}`;
+}
+
+const skipPair = (a: GapItem, b: GapItem): boolean =>
+  (a.inline && b.inline) || contains(a.rect, b.rect) || contains(b.rect, a.rect);
+
+const minFor = (a: GapItem, b: GapItem, ctx: Ctx): number =>
+  ctx.blocks.has(a) && ctx.blocks.has(b) ? MIN_BLOCK_GAP : MIN_GAP;
+
+function markClosed(a: GapItem, b: GapItem, ctx: Ctx): boolean {
+  for (const selector of [...a.exceptions, ...b.exceptions]) ctx.used.add(selector);
+  return a.exceptions.length + b.exceptions.length > 0;
+}
+
+function pairIssues(a: GapItem, b: GapItem, ctx: Ctx): string[] {
+  if (skipPair(a, b)) return [];
+  const close = distanceBetween(a.rect, b.rect);
+  const min = minFor(a, b, ctx);
+  if (close === null || (close.kind === 'gap' && close.px >= min)) return [];
+  return markClosed(a, b, ctx) ? [] : [describePair({ a, b, close, min, ctx })];
+}
+
+const noReason = (one: GapException): string => `exception "${one.selector}" has no reason`;
+
+/** Gaps of one screen; an exception that closed no issue is itself an issue. */
+export function gapIssues(data: PageData, exceptions: readonly GapException[]): string[] {
+  const ctx: Ctx = {
+    width: data.width,
+    blocks: new Set(data.items.filter((item) => isBlock(item, data.items))),
+    used: new Set(),
+  };
+  const pairs = data.items.flatMap((first, index) =>
+    data.items.slice(index + 1).map((second) => pairIssues(first, second, ctx)),
+  );
+  const silent = exceptions.filter((one) => !ctx.used.has(one.selector));
+  return [
+    ...exceptions.filter((one) => one.reason.trim() === '').map(noReason),
+    ...silent.map((one) => `[${data.width} px] exception "${one.selector}" closes nothing`),
+    ...pairs.flat(),
+  ];
+}
+
+/** Gaps at the current viewport; the caller sizes the page. */
+export async function checkGaps(
+  page: GapPage,
+  exceptions: readonly GapException[] = [],
+): Promise<string[]> {
+  const script = pageScript({
+    exceptions: exceptions.map((one) => one.selector),
+    textLimit: TEXT_LIMIT,
+    depth: PATH_DEPTH,
+  });
+  return gapIssues(await page.evaluate<PageData>(script), exceptions);
+}
+
+/** Gaps at 360, 768, 1440 and 360 with documentElement font size 160 %. */
+export async function checkLayoutGaps(
+  page: GapPage,
+  exceptions: readonly GapException[] = [],
+): Promise<string[]> {
+  const found: string[] = [];
+  for (const screen of SCREENS) {
+    await page.setViewportSize({ width: screen.width, height: VIEWPORT_HEIGHT });
+    await page.evaluate(`document.documentElement.style.fontSize = "${screen.fontPercent}%"`);
+    const note = screen.fontPercent === FONT_NORMAL ? '' : `, font ${screen.fontPercent}%`;
+    const issues = await checkGaps(page, exceptions);
+    found.push(...issues.map((one) => one.replace(' px]', ` px${note}]`)));
+  }
+  await page.evaluate('document.documentElement.style.fontSize = ""');
+  return found;
+}

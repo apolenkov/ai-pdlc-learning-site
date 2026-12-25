@@ -6,39 +6,58 @@ import { creditTemplate } from './guide-video-credit.ts';
 import { guideVideoOverlay } from './guide-video-overlay.ts';
 import type { VideoSpec } from './guide-video-spec.ts';
 
+export interface PlayerDataInput {
+  spec: VideoSpec;
+  manifest: VideoManifest;
+  video: VideoManifest;
+  tracks: { vtt: string; chapters: string };
+  chaptersBytes: Buffer;
+  hasPoster: boolean;
+  assetBase?: string | undefined;
+  captions?: CaptionFiles | undefined;
+}
+
 const escapeAttribute = (value: string): string =>
   value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 
-export const playerData = (
+const captionAttrs = (captions: CaptionFiles | undefined): [string, string][] =>
+  captions === undefined ? [] : CAPTION_LANGUAGES.map((lang) => [`vtt-${lang}`, captions[lang]]);
+
+const optionalAttr = (name: string, value: string | undefined): [string, string][] =>
+  value === undefined ? [] : [[name, value]];
+
+const extraAttrs = (extra: VideoSpec['extra']): [string, string][] =>
+  extra === undefined
+    ? []
+    : [
+        ['slot', extra.anchor],
+        ['id', extra.id],
+        ['goal', extra.goal],
+      ];
+
+/** The data attributes of the player script tag; an attribute without its value is simply absent. */
+const dataAttrs = (
   spec: VideoSpec,
-  manifest: VideoManifest,
   video: VideoManifest,
-  tracks: { vtt: string; chapters: string },
-  chaptersBytes: Buffer,
-  hasPoster: boolean,
-  assetBase?: string,
-  captions?: CaptionFiles,
-): string => {
+  view: PlayerDataInput,
+): [string, string][] => [
+  ['file', video.file],
+  ...optionalAttr('asset-base', view.assetBase),
+  ['vtt', basename(view.tracks.vtt)],
+  ...captionAttrs(view.captions),
+  ['aria', spec.aria],
+  ['steps', spec.steps ? '1' : '0'],
+  ...optionalAttr('player-title', spec.playerTitle),
+  ...optionalAttr('poster', view.hasPoster ? basename(spec.poster) : undefined),
+  ...extraAttrs(spec.extra),
+];
+
+export const playerData = (input: PlayerDataInput): string => {
+  const { spec, manifest, video, chaptersBytes } = input;
   const extra = spec.extra;
   const suffix = extra ? `-${extra.id}` : '';
-  const attrs = [
-    ['file', video.file],
-    ...(assetBase ? [['asset-base', assetBase]] : []),
-    ['vtt', basename(tracks.vtt)],
-    ...(captions ? CAPTION_LANGUAGES.map((lang) => [`vtt-${lang}`, captions[lang]]) : []),
-    ['aria', spec.aria],
-    ['steps', spec.steps ? '1' : '0'],
-    ...(spec.playerTitle ? [['player-title', spec.playerTitle]] : []),
-    ...(hasPoster ? [['poster', basename(spec.poster)]] : []),
-    ...(extra
-      ? [
-          ['slot', extra.anchor],
-          ['id', extra.id],
-          ['goal', extra.goal],
-        ]
-      : []),
-  ]
-    .map(([name, value]) => `data-${name}="${escapeAttribute(value!)}"`)
+  const attrs = dataAttrs(spec, video, input)
+    .map(([name, value]) => `data-${name}="${escapeAttribute(value)}"`)
     .join(' ');
   const chapters = JSON.stringify(JSON.parse(chaptersBytes.toString('utf8'))).replaceAll(
     '<',

@@ -14,8 +14,6 @@ import { fileURLToPath } from 'node:url';
 
 import { detectSilences, HARD, NEAR, parseSilences, PUNCT } from './vo-gaps.ts';
 
-declare const JSON: { parse(text: string): Alignment; stringify: JSON['stringify'] };
-
 export const SR = 44100;
 export const TARGET = { sentence: 0.3, soft: 0.13, off: 0.1, head: 0.08, tail: 0.15 };
 const SOFT_KEEP = 0.15; // not longer — the comma corridor holds, leave it
@@ -32,39 +30,53 @@ export const plan = (silences: Gap[], align: Alignment, first: number, last: num
   } = align;
   const ops: Op[] = [];
   const groups = new Map<number, Gap[]>(); // punctuation index → [{ g, d }]
-  for (const g of silences) {
-    const mid = (g.start + g.end) / 2;
+  const distance = (c: string, i: number, mid: number): number => {
+    if (!PUNCT.has(c)) return -1;
+    const s = st[i];
+    const e = en[i];
+    if (s !== undefined && mid < s) return s - mid;
+    if (e !== undefined && mid > e) return mid - e;
+    return 0;
+  };
+  const nearest = (mid: number): Best | null => {
+    let best = null as Best | null;
+    ch.forEach((c, i) => {
+      const d = distance(c, i, mid);
+      if (d < 0) return;
+      if (d <= NEAR && (!best || d < best.d)) best = { d, i };
+    });
+    return best;
+  };
+  const pushFor = (g: Gap): void => {
     if (g.end <= first + 0.02) {
       ops.push({ start: g.start, end: g.end, len: Math.min(g.end - g.start, TARGET.head) });
-      continue;
+      return;
     }
     if (g.start >= last - 0.02) {
       ops.push({ start: g.start, end: g.end, len: Math.min(g.end - g.start, TARGET.tail) });
-      continue;
+      return;
     }
-    let best = null as Best | null;
-    ch.forEach((c, i) => {
-      if (!PUNCT.has(c)) return;
-      const d = mid < st[i]! ? st[i]! - mid : mid > en[i]! ? mid - en[i]! : 0;
-      if (d <= NEAR && (!best || d < best.d)) best = { d, i };
-    });
-    if (!best) {
+    const best = nearest((g.start + g.end) / 2);
+    if (best === null) {
       if (g.end - g.start > 0.12) ops.push({ start: g.start, end: g.end, len: TARGET.off });
-      continue;
+      return;
     }
-    if (!groups.has(best.i)) groups.set(best.i, []);
-    groups.get(best.i)!.push(g);
-  }
-  for (const [i, list] of groups) {
+    const bucket = groups.get(best.i) ?? [];
+    bucket.push(g);
+    groups.set(best.i, bucket);
+  };
+  silences.forEach(pushFor);
+  const pushGroup = ([i, list]: [number, Gap[]]): void => {
     list.sort((a, b) => b.end - b.start - (a.end - a.start));
     const [main, ...rest] = list;
-    const sentence = HARD.has(ch[i]!);
-    const len = main!.end - main!.start;
-    if (sentence) ops.push({ start: main!.start, end: main!.end, len: TARGET.sentence });
-    else if (len > SOFT_KEEP) ops.push({ start: main!.start, end: main!.end, len: TARGET.soft });
+    if (main === undefined) return;
+    if (HARD.has(ch[i] ?? '')) ops.push({ start: main.start, end: main.end, len: TARGET.sentence });
+    else if (main.end - main.start > SOFT_KEEP)
+      ops.push({ start: main.start, end: main.end, len: TARGET.soft });
     for (const g of rest)
       if (g.end - g.start > 0.12) ops.push({ start: g.start, end: g.end, len: TARGET.off });
-  }
+  };
+  [...groups].forEach(pushGroup);
   return ops.sort((a, b) => a.start - b.start);
 };
 
@@ -98,8 +110,9 @@ export const apply = (pcm: Int16Array, ops: Op[]): Int16Array => {
   }
   const fade = Math.round(0.01 * SR);
   for (let i = 0; i < fade && i < out.length; i += 1) {
-    out[i] = Math.round((out[i]! * i) / fade);
-    out[out.length - 1 - i] = Math.round((out[out.length - 1 - i]! * i) / fade);
+    const hi = out.length - 1 - i;
+    out[i] = Math.round(((out[i] ?? 0) * i) / fade);
+    out[hi] = Math.round(((out[hi] ?? 0) * i) / fade);
   }
   return out;
 };
@@ -143,8 +156,10 @@ export const normalize = (
   const pcm = decode(inFile);
   const total = pcm.length / SR;
   const silences = parseSilences(detectSilences(inFile), total);
-  const first = align.character_start_times_seconds[0]!,
-    last = align.character_end_times_seconds.at(-1)!;
+  const first = align.character_start_times_seconds[0];
+  const last = align.character_end_times_seconds.at(-1);
+  if (first === undefined || last === undefined)
+    throw new Error('vo-normalize: alignment пуст, некуда ставить паузы');
   const ops = plan(silences, align, first, last);
   encode(apply(pcm, ops), outFile);
   const map = (a: number[]) => a.map((t) => Number(mapTime(ops, t).toFixed(4)));
@@ -175,8 +190,8 @@ if (process.argv[2] === '--selftest') {
     1.9,
   );
   // 350 ms at a period → 300, 180 ms at a comma → 130; 200 ms outside punctuation, not nearby: "v" is far from the mark → 100... but here a comma is nearby (0.3 s) → a second one at the same mark
-  assert.equal(ops[0]!.len, TARGET.sentence);
-  assert.equal(ops[1]!.len, TARGET.soft);
+  assert.equal(ops[0]?.len, TARGET.sentence);
+  assert.equal(ops[1]?.len, TARGET.soft);
   assert.ok(mapTime(ops, 0.7) < 0.7 && Math.abs(mapTime(ops, 0.7) - (0.35 + 0.3)) < 1e-9);
   const pcm = new Int16Array(SR);
   assert.equal(apply(pcm, [{ start: 0.2, end: 0.5, len: 0.1 }]).length, SR - Math.round(0.2 * SR));
@@ -195,12 +210,19 @@ if (process.argv[2] === '--selftest') {
   );
 }
 
-export type Alignment = {
+export interface Alignment {
   characters: string[];
   character_start_times_seconds: number[];
   character_end_times_seconds: number[];
-};
-type Gap = { start: number; end: number };
+}
+interface Gap {
+  start: number;
+  end: number;
+}
+declare const JSON: { parse(text: string): Alignment; stringify: JSON['stringify'] };
 
-type Best = { d: number; i: number };
+interface Best {
+  d: number;
+  i: number;
+}
 export type Op = Gap & { len: number };

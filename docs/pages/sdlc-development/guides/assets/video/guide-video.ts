@@ -21,7 +21,7 @@ const mount = (data: HTMLElement): void => {
   const stepMode = options.steps !== '0'; // chapters are the page steps ("Watch step") or free-standing parts
   const base = new URL(options.assetBase ?? 'assets/video/', document.baseURI);
   const fileUrl = new URL(options.file ?? 'block-0a.mp4', base).href;
-  const elements = createVideoSection(data, chapters, slot, base, stepMode);
+  const elements = createVideoSection(data, chapters, { slot, base, stepMode });
   const { section, video, disclosure } = elements;
   mountVideoOverlay(data, video);
   // A step slot keeps its own heading above the film; an empty film container (course map, course overview) holds it.
@@ -29,7 +29,7 @@ const mount = (data: HTMLElement): void => {
   if (stepHeading) stepHeading.after(section);
   else (slot ?? anchor).append(section);
   const { current, play, refresh } = createPlayback(elements, chapters);
-  bindVideoKeys(video, chapters, current, play);
+  bindVideoKeys(video, chapters, { current, play });
   bindCaptionTracks(video);
   const reveal = (): void => {
     if (!section.hidden) return;
@@ -83,5 +83,6 @@ const mount = (data: HTMLElement): void => {
   if (!fileUrl.endsWith('.m3u8')) video.src = options.poster ? fileUrl : `${fileUrl}#t=5`; // the poster, or the title card, instead of a black frame
 };
 
-(() =>
-  document.querySelectorAll<HTMLElement>('script[id^="guide-video-chapters"]').forEach(mount))();
+(() => {
+  document.querySelectorAll<HTMLElement>('script[id^="guide-video-chapters"]').forEach(mount);
+})();

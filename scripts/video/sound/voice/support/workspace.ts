@@ -32,7 +32,7 @@ export interface Workspace {
   readonly marker: string;
 }
 
-interface RunResult {
+export interface RunResult {
   readonly status: number | null;
   readonly stdout: string;
   readonly stderr: string;
@@ -55,13 +55,8 @@ const writeStub = async (ws: Workspace, name: string): Promise<void> => {
   await writeFile(join(ws.bin, name), script, { mode: 0o755 });
 };
 
-export const workspace = async (): Promise<Workspace> => {
-  const root = await realpath(await mkdtemp(join(tmpdir(), 'voice-synthesis-')));
-  TEMP_DIRS.push(root);
-  const video = join(root, 'video');
-  const bin = join(root, 'bin');
-  await mkdir(video, { recursive: true });
-  await mkdir(bin, { recursive: true });
+// Tools of the workspace root and of video/_shared: scripts copied by video:prepare.
+const sharedTools = async (video: string): Promise<void> => {
   await Promise.all(
     [
       'voice-landing.ts',
@@ -77,6 +72,16 @@ export const workspace = async (): Promise<Workspace> => {
       (file) => cp(join(ROOT, 'video/_shared/tools', file), join(video, '_shared/tools', file)),
     ),
   );
+};
+
+export const workspace = async (): Promise<Workspace> => {
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'voice-synthesis-')));
+  TEMP_DIRS.push(root);
+  const video = join(root, 'video');
+  const bin = join(root, 'bin');
+  await mkdir(video, { recursive: true });
+  await mkdir(bin, { recursive: true });
+  await sharedTools(video);
   // The directory as a whole: i1's voice.ts may have its own relative imports.
   await mkdir(join(video, 'block-i1/film'), { recursive: true });
   await cp(join(ROOT, 'video/block-i1/film/tools'), join(video, 'block-i1/film/tools'), {
@@ -133,11 +138,8 @@ export const snapshot = async (dir: string): Promise<Record<string, string>> => 
   const walk = async (current: string): Promise<void> => {
     for (const entry of await readdir(current, { withFileTypes: true })) {
       const full = join(current, entry.name);
-      if (entry.isDirectory()) {
-        await walk(full);
-        continue;
-      }
-      files[relative(dir, full)] = (await readFile(full)).toString('base64');
+      if (entry.isDirectory()) await walk(full);
+      else files[relative(dir, full)] = (await readFile(full)).toString('base64');
     }
   };
   await walk(dir);
@@ -176,22 +178,34 @@ export const assertStubbed = async (ws: Workspace): Promise<void> => {
   assert.ok(stubMarks.every((mark) => mark === 'elevenlabs-key'));
 };
 
-export const assertRefusedWithoutWrites = async (
-  ws: Workspace,
-  result: RunResult,
-  before: Record<string, string>,
-  ...needles: string[]
-): Promise<void> => {
+interface RefusalCheck {
+  readonly ws: Workspace;
+  readonly result: RunResult;
+  readonly before: Record<string, string>;
+  readonly needles: readonly string[];
+}
+
+export const assertRefusedWithoutWrites = async ({
+  ws,
+  result,
+  before,
+  needles,
+}: RefusalCheck): Promise<void> => {
   assertRefused(result, ...needles);
   assert.deepEqual(await marks(ws), []);
   assert.deepEqual(await snapshot(ws.video), before);
 };
 
-const alignment = (value: string) => ({
-  characters: [...value],
-  character_start_times_seconds: [...value].map((_, index) => index * 0.01),
-  character_end_times_seconds: [...value].map((_, index) => (index + 1) * 0.01),
-});
+const ALIGN_STEP_S = 0.01; // fake alignment: one 10 ms step per character
+
+const alignment = (value: string) => {
+  const characters = Array.from(value);
+  return {
+    characters,
+    character_start_times_seconds: characters.map((_, index) => index * ALIGN_STEP_S),
+    character_end_times_seconds: characters.map((_, index) => (index + 1) * ALIGN_STEP_S),
+  };
+};
 
 const writeV3 = async (dir: string, block: FilmBlock): Promise<void> => {
   await writeFile(join(dir, `block-${block.id}.mp3`), Buffer.from(`audio ${block.id}`));
@@ -233,13 +247,27 @@ const storyboardText = (blocks: FilmBlock[]): string =>
     .map((block) => `**${block.id}. Блок ${block.id}**\n${block.text}`)
     .join('\n\n')}\n`;
 
+interface SceneWrite {
+  readonly vo: string;
+  readonly raw: string | undefined;
+  readonly sceneName: (id: string) => string;
+}
+
+// One block's voice-over files: the shared v3 block, the optional raw take and the scene.
+const writeBlockFiles = async (
+  block: FilmBlock,
+  { vo, raw, sceneName }: SceneWrite,
+): Promise<void> => {
+  if (block.v3 !== false) await writeV3(vo, block);
+  if (raw !== undefined && block.raw !== false) await writeRaw(raw, block);
+  await writeScene(vo, sceneName(block.id), block);
+};
+
 const writeScenes = async (
   filmDir: string,
   blocks: FilmBlock[],
-  sceneName: (id: string) => string,
-  raw: string | undefined,
+  options: SceneWrite,
 ): Promise<void> => {
-  const vo = join(filmDir, 'assets/vo');
   await writeFile(
     join(filmDir, 'scenes.json'),
     JSON.stringify(
@@ -248,11 +276,7 @@ const writeScenes = async (
       2,
     ),
   );
-  for (const block of blocks) {
-    if (block.v3 !== false) await writeV3(vo, block);
-    if (raw && block.raw !== false) await writeRaw(raw, block);
-    await writeScene(vo, sceneName(block.id), block);
-  }
+  for (const block of blocks) await writeBlockFiles(block, options);
 };
 
 export const writeLandingFilm = async (
@@ -264,7 +288,12 @@ export const writeLandingFilm = async (
   await mkdir(join(film, 'work'), { recursive: true });
   await mkdir(join(film, 'assets/vo'), { recursive: true });
   await writeFile(join(film, 'work/vo-input.md'), speechText(blocks));
-  await writeScenes(film, blocks, (id) => `scene-${id.padStart(2, '0')}`, undefined);
+  const vo = join(film, 'assets/vo');
+  await writeScenes(film, blocks, {
+    vo,
+    raw: undefined,
+    sceneName: (id) => `scene-${id.padStart(2, '0')}`,
+  });
 };
 
 export const writeIntentFilm = async (
@@ -278,7 +307,11 @@ export const writeIntentFilm = async (
   await mkdir(raw, { recursive: true });
   await mkdir(join(dir, 'assets/vo'), { recursive: true });
   await writeFile(join(base, 'storyboard.md'), storyboardText(blocks));
-  await writeScenes(dir, blocks, (id) => `scene-${id}`, raw);
+  await writeScenes(dir, blocks, {
+    vo: join(dir, 'assets/vo'),
+    raw,
+    sceneName: (id) => `scene-${id}`,
+  });
 };
 
 export const writeManifest = async (ws: Workspace, film: string, path: string): Promise<void> => {

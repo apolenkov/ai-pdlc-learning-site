@@ -148,8 +148,7 @@ await test('published captions overlap only when a screen cue is above a speech 
   let screenCues = 0;
   for (const { manifest } of storedVideos()) {
     const film = await readVideoManifest(root, { manifest });
-    for (const mp4 of [film, film.localized?.en?.video]) {
-      if (!mp4) continue;
+    for (const mp4 of [film, film.localized?.en?.video].filter((item) => item !== undefined)) {
       const edition = await buildCaptionEdition(root, manifest, mp4);
       for (const { file, bytes } of Object.values(edition)) {
         const cues = cuesOf(bytes.toString());
