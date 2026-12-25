@@ -77,7 +77,7 @@
 
         /* ---- План B: галочки модели, зелёные тесты, граница без проверки, тестов не равно сценариев ---- */
         const sB = S.stage();
-        const T_B = Kit.swap(S, sA, sB, T_OUT_A);
+        Kit.swap(S, sA, sB, T_OUT_A);
         const grp = div("d0-abs", "", sB); grp.style.cssText = "left:0;top:0;width:1920px;height:1080px";
         const names = ["Минимум суммы", "Максимум суммы", "Сообщение об ошибке", "Очистка результата"];
         const tasks = div("k-card d0-abs d0-tasks", '<div class="d0-th"><span class="d0-lab">Задачи</span><span class="d0-model">отметила модель</span></div>' + names.map((n) => `<div class="d0-task"><span class="d0-box">${CHECK("#eef0f3")}</span>${n}</div>`).join(""), grp);

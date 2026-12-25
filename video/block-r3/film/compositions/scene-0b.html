@@ -60,7 +60,7 @@
         const lab = div("rb-abs rb-lab", "На выходе", s1); hide(lab);
         S.tl.fromTo(lab, { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, t("На выходе") - 0.05);
         const o1 = div("k-card rb-abs rb-o1", `<div><small>принятое изменение</small><span class="a">8 сценариев шага 2</span> <span class="pl b">+ срок в годах</span></div>`, s1);
-        const oa = o1.querySelector(".a"), ob = o1.querySelector(".b"), osm = o1.querySelector("small");
+        const oa = o1.querySelector(".a"), ob = o1.querySelector(".b");
         hide(o1, oa, ob);
         S.tl.fromTo(o1, { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: "power3.out", immediateRender: false }, t("принятое") - 0.05);
         S.tl.fromTo(oa, { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, t("восемь"));

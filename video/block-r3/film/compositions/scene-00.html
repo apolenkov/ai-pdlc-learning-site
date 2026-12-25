@@ -56,7 +56,7 @@
 
         /* ---- не отличить: три метки с вопросом, вперемешку ---- */
         const T_OFF = t("Покажем,") + 0.4;
-        const tags = [[1, "принято", t("принятое")], [8, "новое", t("нового")], [4, "осталось", t("что ещё")]].map(([ri, txt, at], k) => {
+        [[1, "принято", t("принятое")], [8, "новое", t("нового")], [4, "осталось", t("что ещё")]].map(([ri, txt, at], k) => {
           const g = div("r0-tag", `${txt}<span class="q">?</span>`, rows[ri]);
           hide(g);
           const from = [{ x: 60 }, { scale: 0.7 }, { y: 30, filter: "blur(10px)" }][k];
@@ -65,13 +65,12 @@
           read(txt, at, T_OFF);
           return g;
         });
-
         /* ---- Покажем: список сжимается влево, справа три контура ---- */
         S.tl.to(card, { width: 760, duration: 0.8, ease: "power3.inOut" }, T_OFF + 0.1);
         const ar = div("r0-abs r0-ar", ARROW, s1); hide(ar);
         S.tl.fromTo(ar, { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, t("разложить"));
         const defs = [["предложение", t("предложение,"), 232, { x: 90 }], ["разница требований", t("разница"), 410, { scale: 0.9, y: 30 }], ["план задач", t("план"), 588, { scale: 1.06, filter: "blur(14px)" }]];
-        const boxes = defs.map(([txt, at, top, from], i) => {
+        defs.map(([txt, at, top, from], i) => {
           const b = div("k-card r0-abs r0-box", `<div class="lit"></div><span>${txt}</span>`, s1);
           b.style.top = top + "px"; hide(b);
           const lit = b.querySelector(".lit"); gsap.set(lit, { opacity: 0 });
@@ -80,7 +79,6 @@
           read(txt, at, DUR);
           return b;
         });
-
         Kit.subtitles(S, {});
         S.finish(DUR);
       })();

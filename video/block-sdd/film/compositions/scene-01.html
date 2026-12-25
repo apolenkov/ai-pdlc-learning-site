@@ -42,7 +42,6 @@
           return a;
         };
         const arrow = (p, at, ch = "→") => { const a = div("pr-arr", ch, p); hide(a); Kit.popIn(S, a, at); return a; };
-        const line = (cls, text, p, at, off) => { const e = div(cls, text, p); hide(e); Kit.popIn(S, e, at); read(text, at, off); return e; };
 
         Kit.header(S, { header: { mode: "parts", total: 5 }, chapter: "Спецификация до кода", step: 1, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });
 

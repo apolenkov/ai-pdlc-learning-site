@@ -27,7 +27,7 @@
         const s1 = S.stage();
         const tag = mk("sc-tag k-pill", "цель", s1, "left:96px;top:300px;");
         Kit.popIn(S, tag, t("Поэтому") + 0.1);
-        const k1 = Kit.kinetic(S, { parent: s1, x: 96, y: 380, size: 140, text: "Ведём иначе", at: t("ведём") - 0.2, stagger: 0.12 });
+        Kit.kinetic(S, { parent: s1, x: 96, y: 380, size: 140, text: "Ведём иначе", at: t("ведём") - 0.2, stagger: 0.12 });
         const line = mk("sc-line", "", s1);
         S.tl.fromTo(line, { autoAlpha: 1, scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "power2.inOut", immediateRender: false }, t("иначе") - 0.2);
         Kit.stageOut(S, s1, T1_OUT);

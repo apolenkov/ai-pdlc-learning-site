@@ -121,7 +121,7 @@
         G.hide(OG); sWall.out(OG); bridge.out(OG);
 
         // 6. Shared files for people and the connected model; the person checks the result.
-        const sTeam2 = sk("team-done", t("Общие файлы"));
+        sk("team-done", t("Общие файлы"));
         const H = card(CY, '<div class="p-cap">Общие файлы доступны</div><div class="p-line">людям и подключённой модели</div><div class="p-term">программа искусственного интеллекта</div><div class="p-sub">результат проверяет человек</div>');
         const [hLine] = sub(H, ".p-line"), [hTerm] = sub(H, ".p-term"), [hSub] = sub(H, ".p-sub");
         H.show(t("Общие файлы") - 0.1); pop(hLine, t("людям") - 0.1); pop(hTerm, t("программе") - 0.1);

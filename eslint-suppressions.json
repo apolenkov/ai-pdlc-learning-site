@@ -3902,17 +3902,6 @@
       "count": 3
     }
   },
-  "video/_shared/tools/scene/bb-probe.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    },
-    "no-param-reassign": {
-      "count": 2
-    }
-  },
   "video/_shared/tools/audio/bed-loop.ts": {
     "@typescript-eslint/restrict-template-expressions": {
       "count": 1
@@ -3922,6 +3911,67 @@
     },
     "max-depth": {
       "count": 1
+    }
+  },
+  "video/_shared/tools/audio/duck-analysis.ts": {
+    "@typescript-eslint/array-type": {
+      "count": 1
+    },
+    "max-depth": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 5
+    },
+    "max-params": {
+      "count": 4
+    },
+    "no-continue": {
+      "count": 1
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 4
+    }
+  },
+  "video/_shared/tools/audio/duck-audio.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "video/_shared/tools/audio/duck-chart.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "video/_shared/tools/audio/duck.ts": {
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "video/_shared/tools/audio/mix-ducked.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 2
+    },
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 5
+    },
+    "functional/no-let": {
+      "count": 3
     }
   },
   "video/_shared/tools/build/build-index.ts": {
@@ -3989,56 +4039,6 @@
       "count": 1
     }
   },
-  "video/_shared/tools/audio/duck-analysis.ts": {
-    "@typescript-eslint/array-type": {
-      "count": 1
-    },
-    "max-depth": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 5
-    },
-    "max-params": {
-      "count": 4
-    },
-    "no-continue": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 4
-    }
-  },
-  "video/_shared/tools/audio/duck-audio.ts": {
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "video/_shared/tools/audio/duck-chart.ts": {
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "max-params": {
-      "count": 1
-    }
-  },
-  "video/_shared/tools/audio/duck.ts": {
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
   "video/_shared/tools/build/json2js.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 5
@@ -4093,15 +4093,92 @@
       "count": 2
     }
   },
-  "video/_shared/tools/audio/mix-ducked.ts": {
+  "video/_shared/tools/build/test-sketch.ts": {
     "@typescript-eslint/no-non-null-assertion": {
+      "count": 4
+    },
+    "@typescript-eslint/prefer-nullish-coalescing": {
       "count": 2
     },
+    "@typescript-eslint/prefer-regexp-exec": {
+      "count": 1
+    },
     "@typescript-eslint/restrict-template-expressions": {
+      "count": 1
+    },
+    "max-depth": {
+      "count": 2
+    },
+    "no-continue": {
+      "count": 1
+    }
+  },
+  "video/_shared/tools/checks/test-build.ts": {
+    "@typescript-eslint/no-confusing-void-expression": {
+      "count": 1
+    },
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "video/_shared/tools/checks/test-header.ts": {
+    "@typescript-eslint/consistent-type-definitions": {
+      "count": 3
+    },
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unnecessary-type-parameters": {
+      "count": 1
+    },
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 7
+    },
+    "functional/no-this-expressions": {
+      "count": 4
+    },
+    "max-depth": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "video/_shared/tools/checks/test-kit.ts": {
+    "@typescript-eslint/consistent-type-definitions": {
+      "count": 2
+    },
+    "@typescript-eslint/no-confusing-void-expression": {
+      "count": 2
+    },
+    "@typescript-eslint/no-empty-function": {
       "count": 5
     },
-    "functional/no-let": {
+    "@typescript-eslint/no-misused-spread": {
       "count": 3
+    },
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    }
+  },
+  "video/_shared/tools/scene/bb-probe.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    },
+    "no-param-reassign": {
+      "count": 2
     }
   },
   "video/_shared/tools/scene/scene.ts": {
@@ -4121,6 +4198,50 @@
       "count": 5
     },
     "functional/no-let": {
+      "count": 1
+    }
+  },
+  "video/_shared/tools/scene/snap.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unnecessary-type-parameters": {
+      "count": 1
+    },
+    "functional/no-let": {
+      "count": 1
+    }
+  },
+  "video/_shared/tools/scene/sync-dur.ts": {
+    "@typescript-eslint/consistent-type-definitions": {
+      "count": 1
+    },
+    "@typescript-eslint/prefer-nullish-coalescing": {
+      "count": 1
+    },
+    "no-continue": {
+      "count": 2
+    }
+  },
+  "video/_shared/tools/scene/words.ts": {
+    "@typescript-eslint/consistent-type-definitions": {
+      "count": 1
+    },
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unnecessary-type-parameters": {
+      "count": 1
+    },
+    "functional/no-let": {
+      "count": 1
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "video/_shared/tools/scene/wrap-scene.ts": {
+    "@typescript-eslint/no-unnecessary-type-parameters": {
       "count": 1
     }
   },
@@ -4213,105 +4334,6 @@
     },
     "sonarjs/cognitive-complexity": {
       "count": 3
-    }
-  },
-  "video/_shared/tools/scene/snap.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
-    "functional/no-let": {
-      "count": 1
-    }
-  },
-  "video/_shared/tools/scene/sync-dur.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 1
-    },
-    "@typescript-eslint/prefer-nullish-coalescing": {
-      "count": 1
-    },
-    "no-continue": {
-      "count": 2
-    }
-  },
-  "video/_shared/tools/checks/test-build.ts": {
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 1
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "video/_shared/tools/checks/test-header.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 3
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 4
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 7
-    },
-    "functional/no-this-expressions": {
-      "count": 4
-    },
-    "max-depth": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 2
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "video/_shared/tools/checks/test-kit.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 2
-    },
-    "@typescript-eslint/no-confusing-void-expression": {
-      "count": 2
-    },
-    "@typescript-eslint/no-empty-function": {
-      "count": 5
-    },
-    "@typescript-eslint/no-misused-spread": {
-      "count": 3
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    }
-  },
-  "video/_shared/tools/build/test-sketch.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 4
-    },
-    "@typescript-eslint/prefer-nullish-coalescing": {
-      "count": 2
-    },
-    "@typescript-eslint/prefer-regexp-exec": {
-      "count": 1
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 1
-    },
-    "max-depth": {
-      "count": 2
-    },
-    "no-continue": {
-      "count": 1
     }
   },
   "video/_shared/tools/voice/test-vo-gaps.ts": {
@@ -4440,28 +4462,6 @@
     },
     "sonarjs/cognitive-complexity": {
       "count": 2
-    }
-  },
-  "video/_shared/tools/scene/words.ts": {
-    "@typescript-eslint/consistent-type-definitions": {
-      "count": 1
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
-    },
-    "functional/no-let": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "video/_shared/tools/scene/wrap-scene.ts": {
-    "@typescript-eslint/no-unnecessary-type-parameters": {
-      "count": 1
     }
   },
   "video/_shared/variants/block-0/tools/build-map.ts": {
@@ -6123,9 +6123,6 @@
     },
     "no-param-reassign": {
       "count": 1
-    },
-    "no-unused-vars": {
-      "count": 2
     },
     "sonarjs/cognitive-complexity": {
       "count": 1

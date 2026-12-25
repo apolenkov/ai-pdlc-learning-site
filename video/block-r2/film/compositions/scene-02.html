@@ -57,7 +57,7 @@
             "Перед сбросом калькулятор спрашивает подтверждение. Действие «Сбросить»…",
           ] });
         ed.rows.forEach((r, i) => { r.no.textContent = LN[i]; });
-        const bar = div("r2-status", `${Kit.icons.branch}<span>stage-2-reset</span>`, ed.el);
+        div("r2-status", `${Kit.icons.branch}<span>stage-2-reset</span>`, ed.el);
         ed.show(2.05);   // the part title card covers the first 2 s: no text before it ends
         // a paste, not typing: the lines land one after another almost at once
         const T_PASTE = 2.2;

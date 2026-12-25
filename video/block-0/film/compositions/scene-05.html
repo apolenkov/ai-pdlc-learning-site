@@ -43,8 +43,6 @@
         const T_DRAFT = t("четыре");
         const T_GAP = t("нет случая");
         const T_Q = t("после успешного");
-        const T_ASK = t("Проверяющий");
-        const T_ADD = t("Аналитик");
         const T_FIVE = t("пятый");
         const T_OLD = t("старое число");
         const T_NOTE = t("Замечание");
@@ -59,11 +57,11 @@
         const s1 = S.stage(); gsap.set(s1, { autoAlpha: 1 });
 
         /* Left: the author and two colleagues (the first 2 s are covered by the part title card). */
-        const sk = Kit.sketch(S, { parent: s1, name: "team-done", x: 40, y: 214, w: 500, at: t("коллеги") + 0.1, dur: 2.6 });
+        Kit.sketch(S, { parent: s1, name: "team-done", x: 40, y: 214, w: 500, at: t("коллеги") + 0.1, dur: 2.6 });
         const role = (x, y, w, html, at, cls) => { const e = mk(s1, "k-card sc-abs sc-role " + (cls || ""), html); e.style.cssText = `left:${x}px;top:${y}px;width:${w}px`; hid(e); S.tl.fromTo(e, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, at); return e; };
-        const rAuthor = role(215, 576, 130, "автор", T_AUTHOR);
-        const rLead = role(64, 630, 520, "<b>техлид</b> — ведущий разработчик команды", T_LEAD);
-        const rAn = role(64, 762, 520, "другой аналитик", T_AN);
+        role(215, 576, 130, "автор", T_AUTHOR);
+        role(64, 630, 520, "<b>техлид</b> — ведущий разработчик команды", T_LEAD);
+        role(64, 762, 520, "другой аналитик", T_AN);
         // The bracket joins the two colleagues with their role cards.
         const brace = mk(s1, "sc-abs sc-brace"); hid(brace);
         S.tl.fromTo(brace, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: "power2.out", immediateRender: false }, T_LEAD);

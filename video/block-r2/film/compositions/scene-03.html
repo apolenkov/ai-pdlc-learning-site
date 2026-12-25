@@ -39,8 +39,8 @@
         const hide = (...els) => els.forEach((el) => gsap.set(el, { autoAlpha: 0 }));
         const div = (cls, html, parent) => { const el = document.createElement("div"); el.className = cls; el.innerHTML = html; parent.appendChild(el); return el; };
         const tok = Kit.token;
-        const ACC = tok("--k-accent"), ACCS = tok("--k-accent-soft"), TINT = tok("--k-accent-tint"), OK = tok("--k-ok"), OKT = tok("--k-ok-tint"), LINE = tok("--k-line"), PANEL = tok("--k-panel"), TEXT = tok("--k-text"), ONACC = tok("--k-on-accent"), ADD = tok("--k-diff-add-bg");
-        const FS = parseFloat(tok("--k-fs-code")), CLEAR = "rgba(0, 0, 0, 0)";
+        const ACC = tok("--k-accent"), ACCS = tok("--k-accent-soft"), TINT = tok("--k-accent-tint"), OK = tok("--k-ok"), OKT = tok("--k-ok-tint"), TEXT = tok("--k-text"), ONACC = tok("--k-on-accent"), ADD = tok("--k-diff-add-bg");
+        const FS = parseFloat(tok("--k-fs-code"));
         const CHECK = '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 29l12 12 24-26"/></svg>';
 
         Kit.header(S, { header: { mode: "parts", total: 7 }, chapter: "Пять вопросов", step: 3, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });

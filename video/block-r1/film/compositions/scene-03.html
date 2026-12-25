@@ -30,7 +30,7 @@
         if (DUR - S.speechEnd < 1.5) throw new Error("Недостаточный хвост сцены");
         const hide = (...els) => els.forEach((el) => gsap.set(el, { autoAlpha: 0 }));
         const div = (cls, html, parent) => { const el = document.createElement("div"); el.className = cls; el.innerHTML = html; parent.appendChild(el); return el; };
-        const INFO = Kit.token("--k-info"), LINE = Kit.token("--k-line"), OK = Kit.token("--k-ok");
+        const INFO = Kit.token("--k-info"), LINE = Kit.token("--k-line");
         const LOCK = '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="25" width="36" height="25" rx="5"/><path d="M18 25v-7a10 10 0 0 1 20 0v7"/><path d="M28 36v6"/></svg>';
 
         Kit.header(S, { header: { mode: "parts", total: 7 }, chapter: "Своя ветка", step: 3, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });

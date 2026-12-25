@@ -28,8 +28,6 @@
         if (DUR - S.speechEnd < 1.5) throw new Error("Недостаточный хвост сцены");
         const hide = (...els) => els.forEach((el) => gsap.set(el, { autoAlpha: 0 }));
         const INFO_BG = "rgba(124, 196, 255, 0.16)", NO_BG = "rgba(124, 196, 255, 0)";
-        const INFO = Kit.token("--k-info"), LINE = Kit.token("--k-line");
-
         Kit.header(S, { header: { mode: "parts", total: 7 }, chapter: "Копия базы и источники", step: 2, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });
 
         const s1 = S.stage(); gsap.set(s1, { autoAlpha: 1 });

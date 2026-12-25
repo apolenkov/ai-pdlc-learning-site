@@ -2,7 +2,7 @@
   <div data-composition-id="scene-02" data-width="1920" data-height="1080" data-duration="22.9">
     <script>
       (function () {
-        const L = Long.begin("02"), { S, tl, el, show, hide, at, t, DUR } = L;
+        const L = Long.begin("02"), { t, DUR } = L;
         // сцена 2 · Карта PDLC · камера Y 542 (s 1,15: верх кадра — под шапкой, заголовок не режется) → раздел 01 (шов со сценой 3); прожектор на полосе
         const { R } = PageWin;
         const W = PageWin.begin(L, { cam: { Y: 542, s: 1.15 }, spot: R.sdlc });

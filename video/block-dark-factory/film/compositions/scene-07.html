@@ -49,7 +49,7 @@
           const r = div("rv", "<b>" + txt + '</b><span class="ok">' + Kit.icons.check + "</span>", rv.el); hide(r); Kit.popIn(S, r, at); read(txt, at, OUT_A);
           S.tl.to(r.querySelector("svg"), { opacity: 1, duration: 0.3 }, t("проверяет") + 0.2);
         });
-        const ctl = Kit.kinetic(S, { parent: sA, x: 980, y: 640, size: 64, color: "var(--k-accent-soft)", text: "Контроль обязателен", at: t("каким"), stagger: 0.08 });
+        Kit.kinetic(S, { parent: sA, x: 980, y: 640, size: 64, color: "var(--k-accent-soft)", text: "Контроль обязателен", at: t("каким"), stagger: 0.08 });
         read("Контроль обязателен", t("каким"), OUT_A);
 
         // шаг назад сейчас, заметный шаг вперёд затем (шкала без делений: сроков и цифр нет)

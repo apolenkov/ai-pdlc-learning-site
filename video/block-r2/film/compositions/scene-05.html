@@ -64,7 +64,6 @@
         // въезд сбоку: пояснение, а не всплытие
         // появление без blur: текст читается сразу
         const crisp = (el, x, at, d = 0.5) => tl.fromTo(el, { autoAlpha: 0, x }, { autoAlpha: 1, x: 0, duration: d, ease: E_OUT, immediateRender: false }, at);
-        const slide = (el, x, at, d = 0.7) => tl.fromTo(el, { autoAlpha: 0, x, filter: "blur(10px)" }, { autoAlpha: 1, x: 0, filter: "blur(0px)", duration: d, ease: E_OUT, immediateRender: false }, at);
         const fade = (el, at, d = 0.4) => tl.to(el, { opacity: 1, duration: d }, at);
         const ARROW = '<svg viewBox="0 0 150 50" fill="none"><path class="ar" pathLength="1" d="M4 25H138M120 8L140 25L120 42" stroke="' + tok("--k-accent") + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 

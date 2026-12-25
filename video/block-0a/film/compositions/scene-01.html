@@ -42,7 +42,7 @@
 
         const s1 = S.stage(); gsap.set(s1, { autoAlpha: 1 });
         Kit.kinetic(S, { parent: s1, x: 96, y: 290, size: 150, text: "Замысел", at: t("Замысел"), stagger: 0.1 });
-        const pa = Kit.path(S, { parent: s1, x: 96, y: 560, sep: "и", items: [
+        Kit.path(S, { parent: s1, x: 96, y: 560, sep: "и", items: [
           { icon: "file", text: "что нужно", at: t("что нужно") },
           { icon: "file", text: "зачем", at: t("зачем") },
         ] });

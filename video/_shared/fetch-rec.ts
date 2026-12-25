@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 
 import { readIfExists } from '../../scripts/lib/read-if-exists.ts';
 
+declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };
+
 const video = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const film = process.argv[2];
 if (!film) throw new Error('Использование: node video/_shared/fetch-rec.ts block-0');
@@ -38,5 +40,3 @@ if (missing.length)
   console.log(
     `не опубликованы (строятся скриптами): ${missing.map((m) => m.path.split('/').pop()).join(', ')}`,
   );
-
-declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };

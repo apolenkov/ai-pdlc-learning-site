@@ -24,7 +24,6 @@
           if (off - at - reveal < needed - 1e-6) throw new Error(`Недостаточно времени для «${text}»: ${(off - at - reveal).toFixed(2)} < ${needed.toFixed(2)}`);
         };
         if (DUR - S.speechEnd < 1.5) throw new Error("Недостаточный хвост сцены");
-        const rev = (el, at, d = 0.45) => { gsap.set(el, { y: 14 }); S.tl.to(el, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at); };
 
         Kit.header(S, { header: { mode: "parts", total: 7 }, chapter: "Следующее пожелание", step: 7, duration: DUR,
           parts: [{ n: 1, blank: true, at: 0 }] });

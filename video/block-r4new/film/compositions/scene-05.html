@@ -61,7 +61,7 @@
         };
         if (DUR - S.speechEnd < 1.5) throw new Error("Недостаточный хвост сцены");
         const rev = (el, at, d = 0.45, from = { y: 14 }) => { gsap.set(el, from); S.tl.to(el, { opacity: 1, x: 0, y: 0, duration: d, ease: "power3.out" }, at); };
-        const ACC = Kit.token("--k-accent"), OK = Kit.token("--k-ok"), INFO = Kit.token("--k-info"), LINE = Kit.token("--k-line"), TXT2 = Kit.token("--k-text-2");
+        const ACC = Kit.token("--k-accent"), OK = Kit.token("--k-ok"), LINE = Kit.token("--k-line");
         const DOC = '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h22l10 10v36H13z"/><path d="M35 5v10h10M21 28h16M21 38h16"/></svg>';
         const LOOP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>';
         const TAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg>';

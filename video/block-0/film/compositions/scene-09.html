@@ -23,7 +23,6 @@
         const mk = (parent, cls, html) => { const e = document.createElement("div"); e.className = cls; e.innerHTML = html || ""; parent.appendChild(e); return e; };
         const hid = (el) => gsap.set(el, { autoAlpha: 0 });
         const T_TASK = Math.max(t("попробуйте"), 2.05);   // the first 2 s are covered by the part title card
-        const T_START = t("Освойте");
         const T_T1 = t("Markdown") - 0.2;
         const T_THEN = t("затем");
         const T_TS = t("SDD") - 0.2;

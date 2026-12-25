@@ -90,7 +90,7 @@
         // одобрение — у людей
         const sC = S.stage();
         Kit.sketch(S, { parent: sC, name: "thinking", x: 96, y: 290, w: 620, at: t("Одобряют") + 0.3, dur: 2.0 });
-        const marks = Kit.kinetic(S, { parent: sC, x: 800, y: 340, size: 96, text: "Одобрение — у людей", at: t("Одобряют") + 0.3, stagger: 0.08 });
+        Kit.kinetic(S, { parent: sC, x: 800, y: 340, size: 96, text: "Одобрение — у людей", at: t("Одобряют") + 0.3, stagger: 0.08 });
         read("Одобрение — у людей", t("Одобряют") + 0.3, DUR);
         const nm = Kit.aside(S, { parent: sC, x: 800, y: 540, w: 1024, tail: false, html: '<div class="nomark">' + ic(NOMARK, "text") + "Модель не одобряет</div>" });
         nm.show(t("Модель", 2)); read("Модель не одобряет", t("Модель", 2), DUR);
