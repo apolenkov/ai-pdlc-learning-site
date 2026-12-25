@@ -338,6 +338,12 @@
   }
 
   @media (width < 1024px) {
+    /* The menu bar above is a separate block: the strip starts 16 px below it (gap check);
+     from 1024 px both bars stick and stack without a gap. */
+    .course-route,
+    html:has([data-global-nav]) .course-route.course-route {
+      margin-block-start: var(--course-space-4);
+    }
     /* With enlarged text the title takes its own row and the arrows go under it. */
     .course-route {
       flex-wrap: wrap;
@@ -348,8 +354,6 @@
       flex: 1 0 min(100%, 13em);
       /* Two lines, these paddings and the border stay within the 48px of the strip. */
       padding-block: 3px;
-      /* The bar above is a separate box: the title starts below it with a whole gap (gap check). */
-      margin-block-start: var(--course-space-2);
     }
     .course-route__toc {
       min-inline-size: 44px;

@@ -29,8 +29,9 @@
     --site-nav-accent: var(--green, var(--color-managed-strong, var(--course-accent)));
     --site-nav-accent-soft: var(--green-soft, var(--color-forest-soft, var(--course-accent-soft)));
     --site-nav-focus: var(--blue, var(--color-focus, var(--course-blue)));
-    /* The height of the menu plus the route strip. The anchor offset is measured from it. */
-    --course-header-height: 104px;
+    /* The height of the menu, the 16 px gap to the route strip and the strip. The anchor offset
+     is measured from it. From 1024 px both bars stick and stack without the gap. */
+    --course-header-height: 120px;
     /* One control contract for every presentation deck. Page-local palettes may
      change the colours, but geometry and typography must not jump between
      SDD, business-case, or future slide materials. */
@@ -45,6 +46,12 @@
   }
 
   @media (width >= 760px) {
+    :root {
+      --course-header-height: 128px;
+    }
+  }
+
+  @media (width >= 1024px) {
     :root {
       --course-header-height: 112px;
     }

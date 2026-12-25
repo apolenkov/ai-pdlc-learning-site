@@ -7,11 +7,16 @@ import test from 'node:test';
 import type { Page } from 'puppeteer-core';
 
 import {
+  checkGaps,
   checkLayoutGaps,
   type GapException,
   type GapPage,
 } from '../../../standards/layout-gaps.ts';
-import { openBuiltSitePage, waitForPaint } from '../pages/browser-test-support.ts';
+import {
+  launchTestBrowser,
+  openBuiltSitePage,
+  waitForPaint,
+} from '../pages/browser-test-support.ts';
 
 /** Main pages in the owner's words: home and PDLC map, route, guide, stage, lesson, maturity map. */
 const PAGES = [
@@ -86,6 +91,78 @@ const waitForLoad = async (page: Page, url: string): Promise<void> => {
   await page.goto(url, { waitUntil: 'networkidle0' });
   await page.evaluate(() => document.fonts.ready);
 };
+
+/** A flat page made from a string, measured at the current viewport: the pinned-rule samples. */
+const sampleIssues = async (page: Page, body: string): Promise<string[]> => {
+  await page.setContent(
+    `<!doctype html><html><head><meta charset="utf-8"><title>sample</title></head><body>${body}</body></html>`,
+  );
+  await waitForPaint(page);
+  return checkGaps(gapDriver(page), []);
+};
+
+await test('the gap rule keeps its teeth on glued samples', async (t) => {
+  const browser = await launchTestBrowser();
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1440, height: 800 });
+
+  await t.test('two buttons with a 0 gap inside one sticky bar are red', async () => {
+    const found = await sampleIssues(
+      page,
+      '<header style="position: sticky; top: 0; background: #fff">' +
+        '<button style="width: 80px; height: 40px">One</button><button style="width: 80px; height: 40px">Two</button>' +
+        '</header><p style="margin: 16px 0 0">The content keeps its distance below the bar.</p>',
+    );
+    assert.equal(found.length, 1, `expected the button pair only:\n${found.join('\n')}`);
+    assert.match(found[0] ?? '', /button.*button/u);
+    assert.match(found[0] ?? '', /: 0 px, min 8 px$/u);
+  });
+
+  await t.test('two neighbouring sticky bars are green', async () => {
+    const found = await sampleIssues(
+      page,
+      '<section style="position: sticky; top: 0; height: 40px; background: #eee">First bar</section>' +
+        '<section style="position: sticky; top: 40px; height: 40px; background: #ddd">Second bar</section>',
+    );
+    assert.deepEqual(found, []);
+  });
+
+  await t.test('a closed details with long text is green', async () => {
+    const found = await sampleIssues(
+      page,
+      '<details><summary>A long chapter</summary>' +
+        `<p style="margin: 0">${'Long hidden text. '.repeat(60)}</p></details>` +
+        '<p style="margin: 8px 0 0">The paragraph below keeps its 8 px under the caption.</p>',
+    );
+    assert.deepEqual(found, []);
+  });
+
+  await t.test('two plain blocks with a 0 gap are red', async () => {
+    const found = await sampleIssues(
+      page,
+      '<section style="height: 30px">One block</section><section style="height: 30px">Two blocks touch</section>',
+    );
+    assert.equal(found.length, 1, `expected the block pair only:\n${found.join('\n')}`);
+    assert.match(found[0] ?? '', /: 0 px, min 16 px$/u);
+  });
+
+  await t.test('a sticky bar stuck over the text after a scroll is still green', async () => {
+    const long = Array.from(
+      { length: 40 },
+      (_unused, index) => `<p>Line ${index + 1} of the long page text.</p>`,
+    ).join('');
+    const found = await sampleIssues(
+      page,
+      '<header style="position: sticky; top: 0; height: 40px; background: #fff">Sticky bar</header>' +
+        long,
+    );
+    assert.deepEqual(found, []);
+    await page.evaluate('window.scrollTo(0, 2000)');
+    await waitForPaint(page);
+    assert.deepEqual(await checkGaps(gapDriver(page), []), [], 'the check measures at scroll 0');
+  });
+});
 
 await test('neighbouring elements keep a gap on every main page', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'gaps-');

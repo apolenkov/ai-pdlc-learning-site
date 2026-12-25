@@ -15,6 +15,8 @@ export const MIN_GAP = 8;
 export const MIN_BLOCK_GAP = 16;
 const TEXT_LIMIT = 30;
 const PATH_DEPTH = 3;
+/** A pinned box is named by its path; pages never nest deeper than this. */
+const HOME_DEPTH = 24;
 const EPSILON = 1;
 const PHONE = 360;
 const TABLET = 768;
@@ -50,8 +52,11 @@ export interface GapItem {
   readonly blockTag: boolean;
   /** Inline text (a link inside a paragraph): text flows, so neighbors need no gap. */
   readonly inline: boolean;
-  /** Pinned bar or strip: chrome boxes touch by design, only the content flow keeps gaps. */
-  readonly chrome: boolean;
+  /**
+   * The path of the pinned box (bar) the element sits in, null for the page flow. Two different
+   * bars are chrome and touch by design; elements of one bar (its buttons) stay under the rule.
+   */
+  readonly home: string | null;
   /** Exception selectors that matched this element in the page. */
   readonly exceptions: readonly string[];
 }
@@ -73,6 +78,8 @@ interface CollectConfig {
   readonly exceptions: readonly string[];
   readonly textLimit: number;
   readonly depth: number;
+  /** A pinned box is named by its path; pages never nest deeper than this. */
+  readonly homeDepth: number;
 }
 
 /** What a page driver has to offer: page.evaluate with a script string and a viewport setter. */
@@ -126,14 +133,25 @@ function isBlockTag(el: Element): boolean {
   return names.includes(el.tagName.toLowerCase()) || el.className.includes('card');
 }
 
-/* The top bar and the strip of the course are pinned chrome: their boxes touch by design, the
- person scrolls the content past them. Only the content flow carries the gap rule. */
-function isChrome(el: Element): boolean {
-  const position = window.getComputedStyle(el).position;
-  return position === 'fixed' || position === 'sticky';
+/* The header bars are pinned chrome: the person scrolls content past them, and the boxes of two
+ bars touch by design with their controls inside. Every box of a bar belongs to the bar's zone,
+ named by its path; elements of one zone keep the rule against each other, and a bar and the
+ page flow keep it too. The collector measures at scroll 0, so a bar stuck over text by
+ scrolling is not measured. */
+function pinnedHome(el: Element, homeDepth: number): string | null {
+  let node: Element | null = el;
+  while (node !== null && node.tagName.toLowerCase() !== 'body') {
+    const position = window.getComputedStyle(node).position;
+    if (position === 'fixed' || position === 'sticky') return pathOf(node, homeDepth);
+    node = node.parentElement;
+  }
+  return null;
 }
 
 function collectVisible(config: CollectConfig): PageData {
+  // A pinned bar overlaps the text below it only while the page is scrolled: measuring at scroll 0
+  // puts every box back into the flow, where the gap rule says what the person sees at the top.
+  window.scrollTo(0, 0);
   // The site lifts blocks below the fold 8 px with a `data-motion` pre-state (course-motion.ts)
   // and only lowers them on scroll: a page the checker never scrolled would be measured crooked.
   document.documentElement.setAttribute('data-no-motion', '');
@@ -151,7 +169,7 @@ function collectVisible(config: CollectConfig): PageData {
       rect: boxOf(el),
       blockTag: isBlockTag(el),
       inline: window.getComputedStyle(el).display === 'inline',
-      chrome: isChrome(el),
+      home: pinnedHome(el, config.homeDepth),
       exceptions: config.exceptions.filter((one) => el.matches(one)),
     })),
   };
@@ -166,7 +184,7 @@ function pageScript(config: CollectConfig): string {
     oneLine,
     boxOf,
     isBlockTag,
-    isChrome,
+    pinnedHome,
     collectVisible,
   ];
   const body = sources.map((one) => one.toString()).join(';');
@@ -221,10 +239,12 @@ function describePair(input: {
   return `[${input.ctx.width} px] ${label(input.a)} and ${label(input.b)}: ${what}`;
 }
 
+/* Two different pinned zones skip the check: bars and the controls inside them touch by design.
+ Elements of one bar (the buttons of a header) are measured against each other, and so is every
+ pinned box against the page flow. */
 const skipPair = (a: GapItem, b: GapItem): boolean =>
   (a.inline && b.inline) ||
-  a.chrome ||
-  b.chrome ||
+  (a.home !== null && b.home !== null && a.home !== b.home) ||
   contains(a.rect, b.rect) ||
   contains(b.rect, a.rect);
 
@@ -273,6 +293,7 @@ export async function checkGaps(
     exceptions: exceptions.map((one) => one.selector),
     textLimit: TEXT_LIMIT,
     depth: PATH_DEPTH,
+    homeDepth: HOME_DEPTH,
   });
   const answer = await page.evaluate(script);
   if (!isPageData(answer)) throw new Error('the gap script answered no page data');
