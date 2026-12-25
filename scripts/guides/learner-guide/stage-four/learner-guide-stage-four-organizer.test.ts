@@ -121,9 +121,7 @@ await test('step 5 organizer recovery rejects removal of each original safeguard
   }
 });
 
-// The page once named scripts/prepare-course-import.ts, which does not exist in the meta repository, and ran `verify --target <NEW_DIR>` plus `git rev-parse
-// HEAD` against a staging folder that is not a checkout. A wrong path or a wrong order here stops the
-// organizer with ERR_MODULE_NOT_FOUND or ENOENT, so the page text itself is the guard.
+// Checks that every script path a step 5 command names really exists in the meta repository.
 const scriptPathsNamed = (html: string): Set<string> =>
   new Set(
     [...html.matchAll(/<code>([\s\S]*?)<\/code>/gu)]
@@ -184,7 +182,7 @@ await test('step 5 verifies in the import-base checkout and reads the SHA only a
   const verify = blocks.find((block) => block.includes('prepare-course-import.ts verify')) ?? '';
   assert.match(
     verify,
-    /--target \./u,
+    /--target \.(?:\s|$)/u,
     'verify runs against the import-base checkout, not the staging folder',
   );
   assert.doesNotMatch(verify, /--target &lt;/u);
