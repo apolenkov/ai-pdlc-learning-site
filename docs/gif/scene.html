@@ -4,8 +4,8 @@
   course, four beats, each one thought per frame:
   0 "A request arrives. It is vague." — a customer card asking for a Clear
     button (docs/.../credit-calculator-intents/request-and-answers.md:7).
-  1 "Ask the right questions, with AI" — the same ask and three question and
-    answer pairs taken from request-and-answers.md:13,16,17.
+  1 "Ask the right questions, with AI" — the same ask and two question and
+    answer pairs taken from request-and-answers.md:13,17.
   2 "Get requirements anyone can check" — one acceptance check from
     intents/clear-calculation-result.md:33 (120,000 RUB, 0%, 12 months).
   3 "Free course. One worked example. Three languages." — the course page
@@ -23,26 +23,21 @@
   edge: at least 16 px inside every card.
 
   Deterministic: window.seek(k) draws beat k without animation; four beats,
-  none identical to its neighbour, no stepwise reveals. Capture: own browser
-  session, one load per beat, viewport 960x540, frames go to /tmp and never
-  into the repository:
-    agent-browser --session gif-course4 set viewport 960 540
-    agent-browser --session gif-course4 open \
+  none identical to its neighbour, no stepwise reveals. Capture with
+  agent-browser, one load per beat, viewport 960x540, frames go to /tmp and
+  never into the repository:
+    agent-browser --session <name> set viewport 960 540
+    agent-browser --session <name> open \
       "file://$PWD/docs/gif/scene.html?k=K"                    # K = 0..3
-    agent-browser --session gif-course4 screenshot /tmp/gif4/frame-K.png
-  Assembly: ffmpeg only through the streams queue, VFR concat file with one
-  duration per beat (3.4 s each, 13.6 s total, no frame under 250 ms), then
-  palettegen=stats_mode=full and paletteuse=dither=none (flat dark fills must
-  stay exact: dithering shifts them), -fps_mode vfr, -final_delay 340
-  (hundredths of a second):
-    sh ~/.agents/skills/streams/queue.sh 1 narrow 1553-gif-course -- \
-      ffmpeg -y -f concat -safe 0 -i /tmp/gif4/seq.txt \
-        -vf "fps=25,split[a][b];[a]palettegen=stats_mode=full[p];\
-        [b][p]paletteuse=dither=none" -fps_mode vfr -final_delay 340 \
-        docs/gif/overview.gif
-  Pillow (allowed outside the queue) gives the same 4-frame gif when the
-  ffmpeg queue is not reachable; this build is Pillow: four 3400 ms frames,
-  median-cut palette, optimize, 121,972 bytes, 13.6 s by ffprobe.
+    agent-browser --session <name> screenshot /tmp/gif4/frame-K.png
+  Assembly with ffmpeg: a VFR concat file with one duration per beat (3.4 s
+  each, 13.6 s total, no frame under 250 ms), then palettegen=stats_mode=full
+  and paletteuse=dither=none (flat dark fills must stay exact: dithering
+  shifts them), -fps_mode vfr, -final_delay 340 (hundredths of a second):
+    ffmpeg -y -f concat -safe 0 -i /tmp/gif4/seq.txt \
+      -vf "fps=25,split[a][b];[a]palettegen=stats_mode=full[p];\
+      [b][p]paletteuse=dither=none" -fps_mode vfr -final_delay 340 \
+      docs/gif/overview.gif
   Check: ffprobe duration is 11-14 s and size under 400 KB; every frame read
   as a 400 px wide thumbnail. Live view: open the file with ?auto.
 -->
@@ -103,7 +98,7 @@
       section {
         position: absolute;
         inset: 0;
-        padding: 22px 28px 44px;
+        padding: 22px 28px 60px;
         display: none;
         flex-direction: column;
         gap: 18px;
@@ -374,11 +369,11 @@
           It is <span class="hl">vague</span>.
         </h2>
         <div class="cols">
-          <span class="qm" style="left: 40px; bottom: 12px; font-size: 210px; color: #1d2b45"
+          <span class="qm" style="left: 28px; bottom: -6px; font-size: 150px; color: #1d2b45"
             >?</span
           >
           <span class="qm" style="right: 46px; top: -8px; font-size: 150px; color: #233452">?</span>
-          <span class="qm" style="right: 150px; bottom: 24px; font-size: 96px; color: #35507c"
+          <span class="qm" style="right: 104px; bottom: 24px; font-size: 96px; color: #35507c"
             >?</span
           >
           <div class="ask">
@@ -395,11 +390,6 @@
             <div class="q">What happens after invalid input?</div>
             <div class="arr">&rarr;</div>
             <div class="a">The old payment disappears.</div>
-          </div>
-          <div class="pair">
-            <div class="q">Two years — the same as 24 months?</div>
-            <div class="arr">&rarr;</div>
-            <div class="a">Yes. Same term, same payment.</div>
           </div>
           <div class="pair">
             <div class="q">Anything stored or sent to the bank?</div>

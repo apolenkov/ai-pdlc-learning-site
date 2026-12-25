@@ -1,6 +1,7 @@
 # Decisions
 
-Architecture decision records. The records are written in Russian; this page says in English what each one decided.
+Architecture decision records. Each record is written in English; this index names each one and says what it
+decided.
 
 | Record                                         | Decision                                                                                                                                                                                                                                                                                                                                                             | Status                            |
 | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |

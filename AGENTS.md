@@ -1,31 +1,47 @@
 # AGENTS.md
 
-Репозиторий содержит исходники курса «Учебный маршрут анализа» для людей и ИИ-агентов. Правки вносите через pull request.
+The repository holds the sources of the "Analysis Learning Route" course, for people and for AI agents. Send
+changes as pull requests.
 
-## Границы
+## Boundaries
 
-- Добавляйте только учебные материалы курса, гайды, примеры, стартовые комплекты шагов (`stages/`), медиа и стандарт аналитика. [Границы репозитория](docs/BOUNDARIES.md).
-- Не добавляйте пароли, токены, ключи, персональные данные сотрудников, внутренние выгрузки и карты команд, корпоративные навыки и материалы закрытых проектов.
-- В примерах используйте только вымышленные имена. Закрывайте реальные адреса и учётные данные на скриншотах.
-- Решение о лицензии принимает владелец. Не добавляйте и не меняйте лицензию.
-- Коммиты папок `stages/` взяты из прежних репозиториев без изменений, на их хэши ссылаются гайды: не переписывайте их историю, не сжимайте (squash) и не перебазируйте слияние. Правки комплектов — обычными коммитами сверху.
-- Не правьте `dist/` вручную и не коммитьте его. Не коммитьте mp4 и рендеры.
+- Add only course learning material: guides, examples, the starting kits of the practice steps (`stages/`), media
+  and the analyst standard. [Repository boundaries](docs/BOUNDARIES.md).
+- Do not add passwords, tokens, keys, personal data of employees, internal exports or team maps, corporate skills,
+  or material from private projects.
+- Use invented names in examples only. Cover real addresses and credentials in screenshots.
+- The owner decides the license. Do not add or change a license.
+- The commits of the `stages/` folders come unchanged from their old repositories, and the guides link to their
+  hashes: do not rewrite their history, squash or rebase a merge. Edit a kit with ordinary commits on top.
+- Do not edit `dist/` by hand and do not commit it. Do not commit mp4 files or renders.
 
-## Работа в репозитории
+## Working in the repository
 
-[Структура и источники, команды, worktree и навыки OpenSpec](docs/REPO-GUIDE.md).
+[Structure and sources, commands, worktrees and OpenSpec skills](docs/REPO-GUIDE.md).
 
-Требования и сценарии ведите в OpenSpec (`openspec/`); цель и состояние работы — в своем трекере задач, со ссылкой на change.
+Keep requirements and scenarios in OpenSpec (`openspec/`); keep the goal and state of the work in your own task
+tracker, with a link to the change.
 
-По ходу работы запускайте `npm test` и `npm run typecheck`, перед pull request — полный прогон `npm run check:full`. Менялся файл из `mutate` любого `stryker*.json`, его тесты или сам `stryker*.json` — до pull request обязателен `npm run check:mutation` (правило — в [CONTRIBUTING.md](CONTRIBUTING.md)). Не обходите хуки Git (`lefthook`).
+As you work, run `npm test` and `npm run typecheck`; before a pull request run the full `npm run check:full`. If a
+file listed in `mutate` of any `stryker*.json`, its tests or the `stryker*.json` itself changed, `npm run
+check:mutation` is required before the pull request too (the rule is in [CONTRIBUTING.md](CONTRIBUTING.md)). Do not
+bypass Git hooks (`lefthook`).
 
-## Правила изменений
+## Rules for changes
 
-- Используйте Conventional Commits с областями `course`, `guides`, `examples`, `standards`, `skills`, `site`, `scripts`, `docs`, `review`, `licensing`, `repo`, `ci`, `deps`.
-- Сверяйте зависимости, Node, npm и образы CI с реестром на дату правки и используйте последние стабильные версии.
-- Меняйте скриншот `*.png` вместе с `*-600.webp` и `*-1200.webp`. Для скрытого снимка оставляйте файл-заглушку. Крупные картинки лежат не в Git, а в релизе: порядок замены — в [REPO-GUIDE](docs/REPO-GUIDE.md) (`scripts/video/release/media-images.json`).
-- Один файл в одном pull request правит один автор. Параллельные изменения файла согласуйте в обсуждении.
-- Проверяйте каждую правку сайта на 1440, 1024 и 390 px. Смотрите кадр целиком, включая мобильное меню и полосу маршрута. Видимый дефект (обрезка, наложение, нечитаемый контраст) блокирует приёмку, в том числе на 390 px.
-- Соблюдайте [правила оформления курса и стандарта](docs/COURSE-RULES.md). Подавайте интерфейс и терминал парами. Пишите термины латиницей, без кодов шагов и слова «отметки». Название команды — «Команда развития процессов AI PDLC». Эти правила на всех страницах проверяет `npm test`.
+- Use Conventional Commits with the scopes `course`, `guides`, `examples`, `standards`, `skills`, `site`,
+  `scripts`, `docs`, `review`, `licensing`, `repo`, `ci`, `deps`.
+- Check dependencies, Node, npm and CI images against the registry on the date of the change, and use the latest
+  stable versions.
+- Replace a `*.png` screenshot together with its `*-600.webp` and `*-1200.webp`. For a hidden screenshot leave a
+  stub file. Large images live in a release, not in Git: the replacement order is in
+  [REPO-GUIDE](docs/REPO-GUIDE.md) (`scripts/video/release/media-images.json`).
+- One file in one pull request is changed by one author. Coordinate parallel changes to a file in the discussion.
+- Check every site change at 1440, 1024 and 390 px. Look at the whole frame, including the mobile menu and the
+  route bar. A visible defect (a crop, an overlap, an unreadable contrast) blocks acceptance, at 390 px too.
+- Follow [the course and standard style rules](docs/COURSE-RULES.md). Show the interface and the terminal in
+  pairs. Write terms in Latin script, without step codes and without the word "marks". The team name is "AI PDLC
+  Process Development Team". `npm test` checks these rules on every page.
 
-Исходники курса — [на GitHub](https://github.com/apolenkov/ai-pdlc-learning-site). Workflow `.github/workflows/pages.yml` собирает сайт и публикует его [на GitHub Pages](https://apolenkov.github.io/ai-pdlc-learning-site/).
+The course sources are [on GitHub](https://github.com/apolenkov/ai-pdlc-learning-site). The workflow
+`.github/workflows/pages.yml` builds the site and publishes it [on GitHub Pages](https://apolenkov.github.io/ai-pdlc-learning-site/).

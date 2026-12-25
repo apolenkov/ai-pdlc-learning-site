@@ -1,21 +1,22 @@
-# Справка собирается в курсе
+# The reference pages are built in the course
 
-- Статус: принято владельцем 24.11.2026
-- Контекст: [OpenSpec change `help-reference-in-course`](https://github.com/apolenkov/ai-pdlc-learning-site/blob/c1c7391/openspec/changes/archive/2026-11-24-help-reference-in-course/proposal.md)
+- Status: accepted by the owner, 24.11.2026
+- Context: [OpenSpec change `help-reference-in-course`](https://github.com/apolenkov/ai-pdlc-learning-site/blob/c1c7391/openspec/changes/archive/2026-11-24-help-reference-in-course/proposal.md)
 
-## Контекст
+## Context
 
-Роли и глоссарий собирали в закрытом командном репозитории и копировали в курс. Когда он ушёл в архив,
-править генератор стало негде. Владелец спросил: «почему это не в ai-pdlc learning!?».
+Roles and glossary were built in the closed team repository and copied into the course. When that repository went
+to the archive, there was no place left to edit the generator. The owner asked: "why is this not in ai-pdlc
+learning!?"
 
-## Решение
+## Decision
 
-- Данные ролей и глоссария, шаблоны страниц и сборщик храним в `scripts/help-reference/`.
-  Команда `npm run help:build` собирает обе страницы с меню курса.
-- Карту намерений и `help-reference.css` правим прямо в `docs/pages/sdlc-development/`.
-  Прежний сборщик карты остался в закрытом репозитории.
+- The role and glossary data, the page templates and the builder live in `scripts/help-reference/`.
+  `npm run help:build` builds both pages with the course menu.
+- The intent map and `help-reference.css` are edited directly in `docs/pages/sdlc-development/`. The old map
+  builder stayed in the closed repository.
 
-## Последствия
+## Consequences
 
-Справку можно обновить в одном pull request курса. После `npm run help:build` и `npm run site-nav:update`
-тест сравнивает роли и глоссарий с файлами в репозитории байт в байт.
+The reference can be updated in one course pull request. After `npm run help:build` and `npm run site-nav:update`
+a test compares roles and glossary with the files in the repository byte for byte.

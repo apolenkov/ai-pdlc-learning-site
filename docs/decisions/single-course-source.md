@@ -1,31 +1,31 @@
-# Тексты курса правят только в открытом репозитории
+# Course texts are edited only in the open repository
 
-- Статус: принято 10.12.2026
+- Status: accepted 10.12.2026
 
-## Контекст
+## Context
 
-Курс открыт, а его сайт публикуется из этого репозитория. Часть материалов сборки закрыта,
-поэтому тексты курса передают в сборку зеркалом, а не второй ручной копией.
+The course is open, and its site is published from this repository. Part of the build material is closed, so the
+course texts reach that build as a mirror, not as a second hand-edited copy.
 
-## Решение
+## Decision
 
-- Тексты курса правят только в этом репозитории. Сюда входят:
+- Course texts are edited only in this repository. The set covers:
   - `docs/pages/sdlc-development/guides/content/`;
-  - `docs/pages/sdlc-development/guides/metarepository.md` и
+  - `docs/pages/sdlc-development/guides/metarepository.md` and
     `docs/pages/sdlc-development/guides/metarepository/`;
   - `docs/pages/sdlc-development/guides/guide-stages.ts`;
   - `scripts/learner-guide-types.ts`;
   - `standards/sdlc-analysis-standard/templates/`.
-- Закрытая сборка хранит зеркало ровно этих путей. Копии в сборке не правят вручную: их
-  обновляют из этого репозитория.
-- Сайт публикуется только из ветки `main` этого репозитория.
-- Оформление, стили и сборка остаются своими в каждом репозитории: набор выше покрывает тексты,
-  их общий тип и шаблон запроса на слияние, а не сайт.
+- The closed build keeps a mirror of exactly these paths. The copies in the build are not edited by hand: they
+  are updated from this repository.
+- The site is published only from the `main` branch of this repository.
+- Layout, styles and the build stay each repository's own: the set above covers the texts, their shared type and
+  the merge request template, not the site.
 
-## Последствия
+## Consequences
 
-- Правка текста начинается здесь.
-- Копия в сборке должна совпадать с этим репозиторием на одном коммите. Состав копии задан
-  списком путей выше.
-- Сборка может хранить манифест: он называет коммит, число файлов и хеш дерева. Хеш пересчитывают
-  по клону этого репозитория на том же коммите.
+- A text change starts here.
+- The copy in the build must match this repository at one commit. The composition of the copy is the path list
+  above.
+- The build may keep a manifest: it names the commit, the file count and the tree hash. The hash is recomputed
+  from a clone of this repository at the same commit.

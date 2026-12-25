@@ -1,81 +1,83 @@
-# Границы публикации
+# Publication boundaries
 
-Решение владельца от 10.10.2026: всё обучение открыто — курс, гайды, справочные материалы, примеры и
-медиа. За пределами курса остаются командные материалы (страницы под паролем), корпоративные навыки,
-внутренние данные и карты, секреты.
+The owner's decision of 10.10.2026: all learning material is open — the course, guides, reference pages, examples
+and media. Team material (password-protected pages), corporate skills, internal data and maps, and secrets stay
+outside the course.
 
-## Что входит в репозиторий
+## What the repository holds
 
-| Часть                                    | Где лежит                                                                                                          |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Гайды, снимки экрана, примеры            | `docs/pages/sdlc-development/guides/`                                                                              |
-| Обложка README (гифка и её сцена)        | `docs/gif/`                                                                                                        |
-| Калькулятор                              | `docs/pages/sdlc-development/examples/`                                                                            |
-| Презентация SDD                          | `docs/pages/sdlc-development/analytics-process-sdd.html` и её части                                                |
-| Ресурсы                                  | `docs/pages/sdlc-development/corporate-resources.html` без списка людей, выдающих доступ                           |
-| Справочные страницы                      | `docs/pages/sdlc-development/roles.html`, `glossary.html`, `reading.html`; собираются из `scripts/help-reference/` |
-| Стандарт аналитика, навык рабочего места | `standards/sdlc-analysis-standard/`, `skills/setup-analysis-workspace/`                                            |
-| Учебные комплекты шагов                  | `stages/` (прежние отдельные репозитории с историей)                                                               |
-| Сборка и проверки                        | `scripts/`                                                                                                         |
-| Ролики                                   | исходники в `video/`, опубликованные файлы — в релизе `media-v1`                                                   |
+| Part                                 | Where it lives                                                                                                  |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Guides, screenshots, examples        | `docs/pages/sdlc-development/guides/`                                                                           |
+| README cover (the gif and its scene) | `docs/gif/`                                                                                                     |
+| The calculator                       | `docs/pages/sdlc-development/examples/`                                                                         |
+| The SDD presentation                 | `docs/pages/sdlc-development/analytics-process-sdd.html` and its parts                                          |
+| Resources                            | `docs/pages/sdlc-development/corporate-resources.html`, without the list of people who grant access             |
+| Reference pages                      | `docs/pages/sdlc-development/roles.html`, `glossary.html`, `reading.html`; built from `scripts/help-reference/` |
+| Analyst standard, workspace skill    | `standards/sdlc-analysis-standard/`, `skills/setup-analysis-workspace/`                                         |
+| Learning kits of the practice steps  | `stages/` (once separate repositories, with history)                                                            |
+| Build and checks                     | `scripts/`                                                                                                      |
+| Films                                | sources in `video/`, published files in the `media-v1` release                                                  |
 
-Старые адреса страниц курса сохранены: `guides/stage-N-ai.html` перенаправляют на `guides/stage-N.html`.
+Old course page addresses are kept: `guides/stage-N-ai.html` redirects to `guides/stage-N.html`.
 
-## Что не входит
+## What stays out
 
-- Защищённые страницы командного сайта (атлас команд, карта поддержки, логи и подобные) и шифрование карт.
-- Обоснование развития среды, корпоративные навыки, выгрузки рабочих систем и ключ расшифровки.
-- Браузерные проверки защищённых страниц командного сайта.
-- Пароли, токены, ключи и персональные данные сотрудников.
+- Password-protected pages of the team site (team atlas, support map, logs and the like) and the encryption of the
+  maps.
+- The environment development rationale, corporate skills, exports from working systems and the decryption key.
+- Browser checks of password-protected pages of the team site.
+- Passwords, tokens, keys and personal data of employees.
 
-## Что закрыто в опубликованных материалах
+## What is closed in the published material
 
-- В `corporate-resources.html` нет имён сотрудников, которые выдают доступ к рабочим системам.
-- Снимки экрана GitLab с именами авторов, учётными записями и идентификаторами проектов заменены
-  заглушками того же размера: `assets/gitlab-mr-before-merge*`, `assets/gitlab-mr-branches-r3*`.
-- В открытой редакции убраны внутренние номера и названия: проект трекера, учебный эпик, группа GitLab,
-  провайдер и модель корпоративной LLM, коды заявки на установку ПО. Снимки форм трекера, выбора модели
-  OpenCode, запроса GitLab к `intent.md` и кнопки Fork не публикуются — шаги описаны текстом; у снимков
-  одобрения запроса и ответов Kilo обрезана краевая полоса, у схемы BPMN — нижняя строка «Рабочее место».
-- На месте ответа модели в OpenCode Web показана форма провайдера (`opencode-web-provider-form.png`),
-  ожидаемый ответ дан текстом; адрес локальной сессии и данные шлюза не публикуются.
-- PDF `astra-ai-trajectory-short.pdf` в репозиторий не входит: происхождение и QR не установлены, ссылок
-  на него нет.
-- Ссылки на прежний адрес сайта заменены относительными.
-- В метаданных снимков и DOCX (`exiftool -r -G1 -a -s -ext png -ext webp -ext svg -ext docx -ext pdf docs
-standards skills`) нет авторов, путей, GPS и учётных записей: только цветовые профили и комментарий
-  «Screenshot».
+- `corporate-resources.html` names no employees who grant access to working systems.
+- GitLab screenshots with author names, accounts and project ids are replaced with stubs of the same size:
+  `assets/gitlab-mr-before-merge*`, `assets/gitlab-mr-branches-r3*`.
+- The open edition removed internal numbers and names: the tracker project, the learning epic, the GitLab group,
+  the corporate LLM provider and model, the software-request codes. Screenshots of tracker forms, the OpenCode
+  model picker, the GitLab request to `intent.md` and the Fork button are not published — the steps are told in
+  text; the screenshots of the request approval and of the Kilo answers have their edge strip cropped, the BPMN
+  diagram its bottom row "Рабочее место".
+- In place of the model answer in OpenCode Web the provider form is shown (`opencode-web-provider-form.png`), the
+  expected answer is given in text; the local session address and gateway data are not published.
+- The PDF `astra-ai-trajectory-short.pdf` is not in the repository: its origin and QR are unidentified, and no
+  link points to it.
+- Links to the old site address were replaced with relative ones.
+- The metadata of screenshots and DOCX files (`exiftool -r -G1 -a -s -ext png -ext webp -ext svg -ext docx -ext pdf docs
+ standards skills`) carries no authors, paths, GPS or accounts: only color profiles and the comment "Screenshot".
 
-## Учебные примеры
+## Learning examples
 
-- В примерах допустимы вымышленные персонажи, названия проектов и номера задач.
-- Для учебных репозиториев указывайте публичные ссылки. Адреса внутренних систем и шлюзов заменяйте
-  плейсхолдерами; где взять адрес для настройки рабочего места, объясняет
-  [PLATFORMS.md](../standards/sdlc-analysis-standard/PLATFORMS.md).
+- Invented characters, project names and task numbers are allowed in examples.
+- For learning repositories give public links. Replace addresses of internal systems and gateways with
+  placeholders; [PLATFORMS.md](../standards/sdlc-analysis-standard/PLATFORMS.md) explains where to get the address
+  for setting up the workspace.
 
-## Сторонние материалы
+## Third-party material
 
-Снимки экрана показывают интерфейсы GitLab, Jira, VS Code, OpenCode и Kilo; зависимости установки
-(`marked`, `motion`, `yaml`) имеют свои лицензии в `package-lock.json`. Курс распространяется по лицензии
-MIT ([LICENSE](../LICENSE)).
+Screenshots show the interfaces of GitLab, Jira, VS Code, OpenCode and Kilo; install dependencies (`marked`,
+`motion`, `yaml`) carry their own licenses in `package-lock.json`. The course ships under the MIT license
+([LICENSE](../LICENSE)).
 
-- GSAP 3.14 (файлы `gsap.min.js` в исходниках роликов `video/`): сторонний код GreenSock со своей
-  лицензией (https://gsap.com/standard-license), MIT на него не распространяется. В сайт курса GSAP не
-  входит. Текст лицензии и список всех мест лежат в [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
-- Шрифты Inter и JetBrains Mono (SIL OFL 1.1) и значки Lucide (ISC) в исходниках роликов `video/`: файлы
-  лицензий лежат рядом с ними.
-- Озвучка: ElevenLabs, платный тариф (Starter), коммерческая лицензия; проверено 12.10.2026, ограничений на
-  публичный курс нет.
+- GSAP 3.14 (the `gsap.min.js` files in the film sources `video/`): third-party GreenSock code under its own
+  license (https://gsap.com/standard-license), MIT does not cover it. GSAP is not part of the course site. The
+  license text and the list of all places are in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+- The Inter and JetBrains Mono fonts (SIL OFL 1.1) and the Lucide icons (ISC) in the film sources `video/`: their
+  license files lie beside them.
+- Voice-over: ElevenLabs, a paid plan (Starter), commercial license; checked on 12.10.2026, no limits on a public
+  course.
 
-## Как проверяется граница
+## How the boundary is checked
 
-- `npm test` собирает сайт, сверяет его состав с перечнем маршрутов, проверяет локальные ссылки и
-  отсутствие маркеров закрытых страниц, старых адресов и логинов.
-- `scripts/gates/published/public-names.ts` проверяет каждый отслеживаемый файл на номера задач, старое имя
-  репозитория и локальные пути; исключения перечислены рядом с проверкой.
-- `npm run check:full` собирает сайт, запускает `scripts/gates/published/check-published-site.ts` (внешние запросы и
-  текст опубликованных файлов) и `gitleaks dir` по артефакту. `scripts/gates/corp-guard/corp-guard.ts` в локальных
-  хуках сверяет изменения с закрытым стоп-листом; отпечатки внутренних имён читаются из файла вне Git.
-- `gitleaks git` запускается перед каждым push (`lefthook`) по всей истории.
+- `npm test` builds the site, compares its composition with the route list, and checks local links and the absence
+  of closed-page markers, old addresses and logins.
+- `scripts/gates/published/public-names.ts` checks every tracked file for task numbers, the old repository name
+  and local paths; exceptions are listed next to the check.
+- `npm run check:full` builds the site, runs `scripts/gates/published/check-published-site.ts` (outbound requests
+  and the text of the published files) and `gitleaks dir` over the artifact. `scripts/gates/corp-guard/corp-guard.ts`
+  in the local hooks compares changes with the private stop list; the internal-name fingerprints are read from a
+  file outside Git.
+- `gitleaks git` runs over the whole history before every push (`lefthook`).
 
-Решения с причинами и последствиями: `docs/decisions/`.
+Decisions with reasons and consequences: `docs/decisions/`.
