@@ -1,8 +1,9 @@
-import { readdir, readFile } from "node:fs/promises";
+import { execFile } from "node:child_process";
+import { access, readdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 import type { PlanningProvenance } from "./planning-provenance.js";
-import { requireInheritedFile } from "./planning-provenance.js";
+import { provenancePath, requireInheritedFile } from "./planning-provenance.js";
 
 const TRACEABILITY_COLUMN_COUNT = 7;
 const changesArchiveRoot = "openspec/changes/archive";
@@ -118,10 +119,62 @@ type SpecTraceabilityContext = Readonly<{
   provenance: PlanningProvenance;
 }>;
 
+// A Git hook exports GIT_DIR, GIT_INDEX_FILE and friends; reading history with them inherited
+// would inspect the repository that launched the check instead of `projectRoot`.
+const localGitEnvironment: NodeJS.ProcessEnv = Object.fromEntries(
+  Object.entries(process.env).filter(([name]) => !name.startsWith("GIT_")),
+);
+
+function runGit(projectRoot: string, args: readonly string[]): Promise<string | undefined> {
+  return new Promise((done) => {
+    execFile("git", ["-C", projectRoot, ...args], { env: localGitEnvironment }, (error, stdout) => {
+      done(error === null ? stdout : undefined);
+    });
+  });
+}
+
+async function provenanceManifestOnDisk(projectRoot: string): Promise<boolean> {
+  return access(resolve(projectRoot, provenancePath)).then(
+    () => true,
+    () => false,
+  );
+}
+
+/**
+ * Archive folders the repository already had when the import recorded
+ * `docs/course/planning-provenance.json`: template archives such as
+ * `2026-12-06-enforce-spec-centric-meta-contract` predate the import, so the requirements they
+ * merged into the main spec are the imported ones and keep their own main-spec rows.
+ * Without Git history the set stays empty and every date-prefixed archive is still considered.
+ * A manifest that exists in the tree but is not committed yet is the import itself waiting to
+ * be committed: then every archive already in HEAD predates it and counts as pre-import.
+ */
+async function preImportArchiveEntries(projectRoot: string): Promise<ReadonlySet<string>> {
+  const revList = await runGit(projectRoot, ["rev-list", "HEAD", "--", provenancePath]);
+  const touched = (revList ?? "").split("\n").filter((line) => line !== "");
+  const importSha = touched[touched.length - 1]?.trim() ?? "";
+  if (importSha === "" && !(await provenanceManifestOnDisk(projectRoot))) return new Set();
+  const listing = await runGit(projectRoot, [
+    "ls-tree",
+    "--name-only",
+    importSha === "" ? "HEAD" : importSha,
+    "--",
+    `${changesArchiveRoot}/`,
+  ]);
+  if (listing === undefined) return new Set();
+  return new Set(
+    listing
+      .split("\n")
+      .filter((line) => line !== "")
+      .map((line) => line.slice(changesArchiveRoot.length + 1).replace(/\/$/u, "")),
+  );
+}
+
 /**
  * Requirements that already archived Changes brought into this main spec, read from the
  * archive folders themselves: they also cover the learner's own Change, which the import
  * manifest never lists, because `openspec archive` merges such a delta into the main spec.
+ * Archives that were already in the template before the import are not such Changes.
  */
 async function archivedRequirementNames(
   projectRoot: string,
@@ -132,10 +185,11 @@ async function archivedRequirementNames(
   if (!mainSpecPath.startsWith(mainSpecsPrefix)) return new Set();
   const rest = mainSpecPath.slice(mainSpecsPrefix.length);
   const entries = await readdir(resolve(projectRoot, changesArchiveRoot)).catch((): string[] => []);
+  const preImportEntries = await preImportArchiveEntries(projectRoot);
   const archivedNames = await entries.reduce<Promise<string[]>>(
     async (previous, entry) => {
       const names = await previous;
-      if (!archivedChangeDir.test(entry)) return names;
+      if (!archivedChangeDir.test(entry) || preImportEntries.has(entry)) return names;
       const path = `${changesArchiveRoot}/${entry}/specs/${rest}`;
       const spec = await readFile(resolve(projectRoot, path), "utf8").catch(() => undefined);
       return spec === undefined ? names : [...names, ...requirementNames(spec, path)];
