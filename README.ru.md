@@ -9,7 +9,7 @@ Markdown, Git, GitLab, SDD и OpenSpec на одном учебном приме
 
 [Открыть курс](https://apolenkov.github.io/ai-pdlc-learning-site/) · [Исходники на GitHub](https://github.com/apolenkov/ai-pdlc-learning-site)
 
-### Что здесь
+## Что здесь
 
 Краткая карта папок — в [руководстве по репозиторию](docs/REPO-GUIDE.md#folder-map) (на английском).
 
@@ -19,7 +19,7 @@ Markdown, Git, GitLab, SDD и OpenSpec на одном учебном приме
 
 <sub>Демонстрация показывает русские страницы. Курс также на английском и иврите.</sub>
 
-### Быстрый старт
+## Быстрый старт
 
 Нужен Node.js из `.nvmrc` и npm.
 
@@ -31,7 +31,7 @@ npm test              # тесты сборки, гайдов, калькуля�
 npm run typecheck
 ```
 
-### Видео
+## Видео
 
 Готовые ролики лежат в [релизе media-v1](https://github.com/apolenkov/ai-pdlc-learning-site/releases/tag/media-v1).
 Имя файла в релизе начинается с первых 12 символов SHA-256. Полная контрольная сумма и размер указаны в `video-manifest.json`.
@@ -45,7 +45,7 @@ npm run build:site
 Для режима `nested` собирайте сайт командой `COURSE_NAV=nested npm run build:site`: перед ней `media:fetch` скачивает картинки из релиза `course-images-v1`, прямой запуск `scripts/site/build/build-learning-pages.ts` их не скачивает.
 Ролик П2 (`block-0a`) в выпуск не вошел. Исходники — в `video/`, озвучка — в релизе (`npm run video:fetch-sources`); записей экрана в Git нет. Правила производства — в [руководстве по видео](skills/course-video/SKILL.md).
 
-### Проверки и публикация
+## Проверки и публикация
 
 Полный прогон проверок идёт локально на своём Mac командой `npm run check:full`: покрытие и пороги
 тестов, сборка сайта, проверки опубликованных файлов и сканирование артефакта. Прогон состоит из
@@ -71,7 +71,7 @@ GitHub Actions запускаются вручную (`workflow_dispatch`), на
 [GitHub Pages](https://apolenkov.github.io/ai-pdlc-learning-site/), на другой ветке только собирает и
 проверяет. В настройках репозитория для Pages выберите источник GitHub Actions.
 
-### Как посмотреть свою правку
+## Как посмотреть свою правку
 
 ```sh
 git switch <ветка вашей правки>
@@ -82,11 +82,11 @@ npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning-site/
 
 Остановить — `Ctrl+C`. Если правки не видно, обновите страницу без кэша (`Cmd+Shift+R` / `Ctrl+Shift+R`).
 
-### Ревью курса
+## Ревью курса
 
 Для замечания откройте issue и укажите страницу и шаг. Исправления присылайте через pull request. Что проверять на каждой странице — [docs/review/CHECKLIST.md](docs/review/CHECKLIST.md).
 
-### Как внести правку
+## Как внести правку
 
 1. Сделайте fork проекта на GitHub и ветку от `main`.
 2. Правьте исходники в `docs/pages/sdlc-development/`: они на английском. Русский и иврит правьте в `data/i18n/` и в файлах `*.ru.*` и `*.he.*`; `dist/` не коммитьте.
@@ -94,17 +94,17 @@ npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning-site/
 4. Сообщение коммита по Conventional Commits, например `docs(guides): уточнить шаг 3 в С1`.
 5. Откройте pull request в `main`. Подробнее — в [CONTRIBUTING.md](CONTRIBUTING.md), правила для ИИ-агентов — в [AGENTS.md](AGENTS.md).
 
-### Генерируемые страницы
+## Генерируемые страницы
 
 Роли и глоссарий правьте в `scripts/help-reference/`. Соберите страницы командой `npm run help:build`,
 затем обновите меню командой `npm run site-nav:update`. Карту намерений правьте прямо в
 `docs/pages/sdlc-development/intent-maturity-map.html`.
 
-### Что в курс не входит
+## Что в курс не входит
 
 Командные материалы, корпоративные навыки, внутренние данные и защищённые страницы остаются за [границами публикации](docs/BOUNDARIES.md).
 
-### Как сделан проект
+## Как сделан проект
 
 Среди записей, помеченных как принятые владельцем репозитория:
 [весь учебный материал открыт](docs/decisions/open-learning-public-boundary.md),

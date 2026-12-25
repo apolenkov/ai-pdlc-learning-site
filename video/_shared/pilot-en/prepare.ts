@@ -2,6 +2,8 @@ import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, join, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+import { type Changes, readSceneParts } from './scene-changes.ts';
+
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const [film, destination, capture] = process.argv.slice(2);
 if (!film || !destination || !/^[a-z0-9-]+$/.test(film)) {
@@ -21,40 +23,12 @@ async function optional(path: string) {
     throw error;
   });
 }
-type Changes = Record<string, [string, string][]>;
 type Configure = (target: string, video: string, capture?: string) => Promise<void>;
-function isChanges(value: unknown): value is Changes {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    !Array.isArray(value) &&
-    Object.values(value).every(
-      (pairs: unknown) =>
-        Array.isArray(pairs) &&
-        pairs.every(
-          (pair: unknown) =>
-            Array.isArray(pair) &&
-            pair.length === 2 &&
-            pair.every((part: unknown) => typeof part === 'string'),
-        ),
-    )
-  );
-}
 function isConfigure(value: unknown): value is Configure {
   return typeof value === 'function';
 }
-const indexData: unknown = JSON.parse((await optional(join(pilot, 'scenes.json'))) ?? '{}');
 const changes: Changes = {};
-for (const part of Array.isArray(indexData) ? indexData : [indexData]) {
-  let data: unknown = part;
-  if (Array.isArray(indexData)) {
-    if (typeof part !== 'string' || !/^[a-z0-9-]+\.json$/.test(part))
-      throw new Error(`Invalid scene parts index for ${film}`);
-    data = JSON.parse(await readFile(join(pilot, 'scenes', part), 'utf8'));
-  }
-  if (!isChanges(data)) throw new Error(`Invalid scene changes for ${film}`);
-  Object.assign(changes, data);
-}
+for (const { file, pairs } of await readSceneParts(pilot, film)) changes[file] = pairs;
 await mkdir(target);
 const generated = new Set(['.hyperframes', 'node_modules', 'renders', 'snapshots']);
 await cp(join(video, 'film'), target, {

@@ -256,6 +256,11 @@ for (const [name, fetch] of [
     diagnostic(/original download failure with details/u);
     assert.equal(remove.mock.callCount(), 1, 'the work directory cleanup was attempted');
     assert.ok(work);
+    assert.deepEqual(
+      remove.mock.calls[0]?.arguments,
+      [work],
+      'cleanup was attempted on the work directory itself',
+    );
     assert.equal((await readdir(work)).length, 1, 'cleanup was denied: the partial download stays');
     await rm(work, { recursive: true, force: true });
     await assertNoTemps(root);

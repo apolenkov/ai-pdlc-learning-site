@@ -5,16 +5,16 @@
       "        Kit.header(S, { header: { mode: \"parts\", total: 9 }, chapter: \"Review the Requirements\", step: 5, duration: DUR, parts: [{ n: 1, blank: true, at: 0 }] });"
     ],
     [
-      "        const rAuthor = role(215, 576, 130, \"автор\", T_AUTHOR);",
-      "        const rAuthor = role(215, 576, 130, \"author\", T_AUTHOR);"
+      "        role(215, 576, 130, \"автор\", T_AUTHOR);",
+      "        role(215, 576, 130, \"author\", T_AUTHOR);"
     ],
     [
-      "        const rLead = role(64, 630, 520, \"<b>техлид</b> — ведущий разработчик команды\", T_LEAD);",
-      "        const rLead = role(64, 630, 520, \"<b>Tech lead</b> — the team’s lead developer\", T_LEAD);"
+      "        role(64, 630, 520, \"<b>техлид</b> — ведущий разработчик команды\", T_LEAD);",
+      "        role(64, 630, 520, \"<b>Tech lead</b> — the team’s lead developer\", T_LEAD);"
     ],
     [
-      "        const rAn = role(64, 762, 520, \"другой аналитик\", T_AN);",
-      "        const rAn = role(64, 762, 520, \"another analyst\", T_AN);"
+      "        role(64, 762, 520, \"другой аналитик\", T_AN);",
+      "        role(64, 762, 520, \"another analyst\", T_AN);"
     ],
     [
       "        read(\"автор\", T_AUTHOR, DUR, 0.5);",
@@ -84,14 +84,8 @@
       "        read(\"в документ\", T_DOC, DUR, 0.5); read(\"в переписке\", T_CHAT, DUR, 0.5); read(\"можно одобрять\", T_OK, DUR, 0.5);",
       "        read(\"in the document\", T_DOC, DUR, 0.5); read(\"in chat\", T_CHAT, DUR, 0.5); read(\"ready to approve\", T_OK, DUR, 0.5);"
     ],
-    [
-      "        const lastSubtitle = S.root.querySelector(\".k-sub:last-child\");",
-      ""
-    ],
-    [
-      "        S.tl.getTweensOf(lastSubtitle).find((tw) => tw.vars.autoAlpha === 0).kill();",
-      ""
-    ]
+    ["        const lastSubtitle = S.root.querySelector(\".k-sub:last-child\");", ""],
+    ["        S.tl.getTweensOf(lastSubtitle).find((tw) => tw.vars.autoAlpha === 0).kill();", ""]
   ],
   "compositions/scene-06.html": [
     [
@@ -162,14 +156,8 @@
       "        read(\"открытые вопросы\", t(\"открытыми вопросами\"), DUR, 0.45);",
       "        read(\"open questions\", t(\"открытыми вопросами\"), DUR, 0.45);"
     ],
-    [
-      "        const lastSubtitle = S.root.querySelector(\".k-sub:last-child\");",
-      ""
-    ],
-    [
-      "        S.tl.getTweensOf(lastSubtitle).find((tw) => tw.vars.autoAlpha === 0).kill();",
-      ""
-    ]
+    ["        const lastSubtitle = S.root.querySelector(\".k-sub:last-child\");", ""],
+    ["        S.tl.getTweensOf(lastSubtitle).find((tw) => tw.vars.autoAlpha === 0).kill();", ""]
   ],
   "compositions/scene-07.html": [
     [
@@ -216,10 +204,7 @@
       "          html: head(\"версия 2\") + md('<span class=\"add\">- Пустой результат\\n  выгружается файлом\\n  только с заголовками\\n  столбцов</span>') });",
       "          html: head(\"version 2\") + md(\"<span class=\\\"add\\\">- If empty, export a file\\n  with column headers only.</span>\") });"
     ],
-    [
-      "        read(\"версия 2\", T_V2, DUR, 0.6);",
-      "        read(\"version 2\", T_V2, DUR, 0.6);"
-    ],
+    ["        read(\"версия 2\", T_V2, DUR, 0.6);", "        read(\"version 2\", T_V2, DUR, 0.6);"],
     [
       "          html: '<div class=\"ttl\">Задача</div><div class=\"sc-li\">статус</div><div class=\"sc-li\">обсуждение</div>' });",
       "          html: \"<div class=\\\"ttl\\\">Task</div><div class=\\\"sc-li\\\">status</div><div class=\\\"sc-li\\\">discussion</div>\" });"
@@ -232,17 +217,8 @@
       "        const lblL = mk(s1, \"sc-abs sc-lbl\", \"ссылка\");",
       "        const lblL = mk(s1, \"sc-abs sc-lbl\", \"link\");"
     ],
-    [
-      "        read(\"ссылка\", T_LINK, DUR, 0.45);",
-      "        read(\"link\", T_LINK, DUR, 0.45);"
-    ],
-    [
-      "        const lastSubtitle = S.root.querySelector(\".k-sub:last-child\");",
-      ""
-    ],
-    [
-      "        S.tl.getTweensOf(lastSubtitle).find((tw) => tw.vars.autoAlpha === 0).kill();",
-      ""
-    ]
+    ["        read(\"ссылка\", T_LINK, DUR, 0.45);", "        read(\"link\", T_LINK, DUR, 0.45);"],
+    ["        const lastSubtitle = S.root.querySelector(\".k-sub:last-child\");", ""],
+    ["        S.tl.getTweensOf(lastSubtitle).find((tw) => tw.vars.autoAlpha === 0).kill();", ""]
   ]
 }

@@ -12,7 +12,7 @@ docs/pages/sdlc-development/   course site sources (HTML, CSS, TypeScript), writ
 │  └─ metarepository.md + metarepository/  the metarepository technical guide
 ├─ examples/credit-calculator.*  starting version of the learning calculator
 ├─ corporate-resources.html    systems and tools the course steps need
-├─ harness-levels.html         harness levels and Dark Factory (from a base to a factory)
+├─ harness-levels.html         harness levels and Dark Factory (from the basics to a factory)
 └─ analytics-process-sdd.html  SDD and OpenSpec in seven slides
 standards/sdlc-analysis-standard/  the analyst workspace standard and its checks
 stages/                        learning kits of the practice steps (once separate repositories), each with its own checks

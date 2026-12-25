@@ -21,13 +21,14 @@ stage. The automatic part lives in `scripts/guides/rules/course-rules.test.ts` a
    course links to it.
 6. **The owner's wording is for the whole course.** Write artifact terms and practices in Latin script (Intent,
    Spec, ADR, MR/PR, Tests, Pipeline, DORA, Dark Factory), without transliteration. The team is the "AI PDLC
-   Process Development Team" (the Russian edition must say «Команда развития процессов AI PDLC», not "Enabling
-   Team" and not an "implementation team"); the plan is a "change plan" (the Russian edition must say
-   «план изменений», not a "roadmap"); the term is "AI PDLC" (not "AI-native PDLC"); the course has no real
-   products or names (Kendo and the like). An agent is shown as the terminal glyph `>_`, not as a robot. Status
-   placeholders ("Draft, will clarify …", "this section is being prepared") and service TODOs are not in the
-   course sources. The words "draft" and "clarification" are fine where they name a document state
-   ("Status: draft"), model work ("the model drafts") or a learning walk-through of a mistake.
+   Process Development Team" (the Russian edition must say «Команда развития процессов AI PDLC»); neither edition
+   may say "Enabling Team" or an "implementation team"; the plan is a "change plan" (the Russian edition must say
+   «план изменений»), and neither edition may call it a "roadmap"; the term is "AI PDLC" (not "AI-native PDLC");
+   the course has no real products or names (Kendo and the like). An agent is shown as the terminal glyph
+   `>_`, not as a robot. Status placeholders ("Draft, will clarify …", "this section is being prepared") and
+   service TODOs are not in the course sources. The words "draft" and "clarification" are fine where they
+   name a document state ("Status: draft"), model work ("the model drafts") or a learning walk-through of a
+   mistake.
 7. **Every new stage passes these rules before acceptance.** The automatic check is `npm test`:
    - `scripts/guides/rules/course-rules.test.ts` — rules 3, 4, 6 and "one command per block" (rule 1): words,
      terms, step codes, status placeholders and shared command blocks in the step sources. The check reads the

@@ -103,8 +103,8 @@
       "        Kit.header(S, { header: { mode: \"parts\", total: 6 }, chapter: \"Next: Development Practice\", step: null, duration: DUR,"
     ],
     [
-      "        const c1 = card(0, '<div class=\"c1\"><div class=\"hd\">принятое изменение</div><div class=\"mono\">add-monthly-payment</div></div>', T_C1, OK);",
-      "        const c1 = card(0, \"<div class=\\\"c1\\\"><div class=\\\"hd\\\">Accepted Change</div><div class=\\\"mono\\\">add-monthly-payment</div></div>\", T_C1, OK);"
+      "        card(0, '<div class=\"c1\"><div class=\"hd\">принятое изменение</div><div class=\"mono\">add-monthly-payment</div></div>', T_C1, OK);",
+      "        card(0, \"<div class=\\\"c1\\\"><div class=\\\"hd\\\">Accepted Change</div><div class=\\\"mono\\\">add-monthly-payment</div></div>\", T_C1, OK);"
     ],
     [
       "        read(\"принятое изменение add-monthly-payment\", T_C1, DUR, 0.8);",
@@ -122,10 +122,7 @@
       "        rev(q2(\".tg\"), T_TG, 0.45); read(\"этап разработки\", T_TG, DUR);",
       "        rev(q2(\".tg\"), T_TG, 0.45); read(\"Development stage\", T_TG, DUR);"
     ],
-    [
-      "        read(\"разработчик\", T_C2, DUR);",
-      "        read(\"Developer\", T_C2, DUR);"
-    ],
+    ["        read(\"разработчик\", T_C2, DUR);", "        read(\"Developer\", T_C2, DUR);"],
     [
       "        const c3 = card(2, '<div class=\"c3\"><div class=\"hd\">главная спецификация</div><div class=\"mono\">openspec/specs/<br>credit-calculator/<br>spec.md</div><div class=\"tg ok\">с историей</div></div>', T_C3, ACC);",
       "        const c3 = card(2, \"<div class=\\\"c3\\\"><div class=\\\"hd\\\">Main Specification</div><div class=\\\"mono\\\">openspec/specs/<br>credit-calculator/<br>spec.md</div><div class=\\\"tg ok\\\">With history</div></div>\", T_C3, ACC);"
