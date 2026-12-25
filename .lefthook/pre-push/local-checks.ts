@@ -4,6 +4,8 @@
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
+import { verifyPushTree } from '../../scripts/gates/repository/pre-push-tree.ts';
+
 export interface Step {
   argv: [string, ...string[]];
   /** The step reads the ref lines of the push on stdin. */
@@ -118,32 +120,43 @@ export const runParts = async (
   return codes.find((code) => code !== 0) ?? 0;
 };
 
-const run = async (): Promise<number> => {
-  const [remote = '', address = ''] = process.argv.slice(2);
-  // The checks build scratch repositories: they must not inherit the repository of the running hook.
+const treeMatches = (refs: string): boolean => {
+  try {
+    verifyPushTree(process.cwd(), refs);
+    return true;
+  } catch (error) {
+    console.error(`pre-push: ${error instanceof Error ? error.message : String(error)}`);
+    return false;
+  }
+};
+
+const cleanGitEnv = (): NodeJS.ProcessEnv => {
   const env = { ...process.env };
   delete env.GIT_DIR;
   delete env.GIT_INDEX_FILE;
   delete env.GIT_WORK_TREE;
-  // The hook input is read once. Git still runs pre-push for an up-to-date push and sends no ref lines:
-  // nothing goes out, nothing to check. That the lines reach this job is proven in secret-scan-gate.test.ts.
+  return env;
+};
+
+const run = async (): Promise<number> => {
+  const [remote = '', address = ''] = process.argv.slice(2);
+  const env = cleanGitEnv();
   const refs = readFileSync(0, 'utf8').replace(/\n+$/u, '');
   if (!refs) {
     console.error('pre-push: nothing to push, checks skipped');
     return 0;
   }
+  if (!treeMatches(refs)) return 1;
   const [guard, ...checks] = gateSteps(remote, address);
   if (!guard) throw new Error('Missing corp-guard');
   const status = await runSteps([guard], env, refs);
   if (status !== 0) return status;
-
-  // Two at a time: every check builds scratch repositories and scans trees, and all of them at
-  // once starve the machine the maintainer is still working on.
   const results = await runPool(
     checks.map((step) => async () => runSteps([step], env, refs)),
     2,
   );
-  return results.find((code) => code !== 0) ?? 0;
+  const failure = results.find((code) => code !== 0);
+  return failure ?? (treeMatches(refs) ? 0 : 1);
 };
 
 export const runSteps = async (
