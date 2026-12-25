@@ -21,7 +21,7 @@ list of checks and tests did not change: the parts follow the old steps of the f
 
 ## Change of 24.12.2026: the full run is faster, mutations run separately
 
-The full run processes test files four at a time and must finish within 10 minutes (the limit at load 15). The
+The full run processes test files four at a time and must finish within 10 minutes (15 under load). The
 three mutation runs moved out of the full run into `npm run check:mutation`; before a pull request it is required
 when a file listed in `mutate` of any `stryker*.json`, its tests or the `stryker*.json` itself changed. The rule
 rests with the author and the reviewer; no hook checks it.
@@ -45,15 +45,15 @@ the file `renovate.json` were removed: the pull request title is no longer check
 checks commit messages, and dependency updates are led by the agents and Dependabot
 (`.github/dependabot.yml`). The local `pre-push` and `commit-msg` stay.
 
-## Change of 16.12.2026: GitHub checks only by hand, on purpose
+## Change of 16.12.2026: GitHub checks only by hand, when needed
 
 At the owner's request of 16.12.2026 checks stopped starting on their own. The `push` and `schedule` triggers
 were removed from `.github/workflows/checks.yml`; the workflow runs on `pull_request` and manually through
 `workflow_dispatch`. On a pull request the required job `source-checks` runs; the heavy job `mutation` (three
 Stryker mutation runs) starts only by hand. The required job names `source-checks`, `commitlint`, `build` are
 kept. Publishing `.github/workflows/pages.yml` and the title check `.github/workflows/pr-title.yml` did not
-change; the local `pre-push` stays. Checks without a required status in GitHub Actions run only by hand, on
-purpose.
+change; the local `pre-push` stays. Checks without a required status in GitHub Actions run only by hand,
+when needed.
 
 ## Change of 06.12.2026: checks go back into CI, now in GitHub Actions
 
