@@ -289,10 +289,12 @@
 @layer overrides {
   /* A closed <details> hides its content with content-visibility, and Chrome still lays the
      children out: an invisible dropdown measured itself into the fixed bar and the heading.
-     Only the top-bar dropdowns are taken out of the boxes this way: the content of any other
-     closed block stays laid out for the browser's find-in-page, which opens the block itself
-     but never matches a `display: none` subtree. */
+     Only the top-bar dropdowns are taken out of the boxes this way, and with
+     `content-visibility: hidden` rather than `display: none`: the browser's find-in-page
+     reveals a content-visibility subtree but never matches a `display: none` one, so the
+     language items stay findable. */
   .language-switch:not([open]) > :not(summary) {
-    display: none;
+    content-visibility: hidden;
+    contain-intrinsic-size: 0 0;
   }
 }

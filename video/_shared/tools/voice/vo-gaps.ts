@@ -54,7 +54,8 @@ export const NEAR = 0.3; // model alignment errs by 0.1–0.25 s: a pause is "at
 interface Verdict {
   kind: 'edge' | 'punct' | 'off';
   sentence?: boolean;
-  after: string;
+  /** The punctuation the pause stands after; the edge verdict has no character to name. */
+  after?: string;
 }
 interface Finding extends Verdict {
   at: number;
@@ -75,7 +76,7 @@ export const classify = (align: Alignment, gap: Gap): Verdict => {
   const firstStart = st[0];
   const lastEnd = en.at(-1);
   if (firstStart !== undefined && lastEnd !== undefined && (mid < firstStart || mid > lastEnd))
-    return { kind: 'edge', after: '' };
+    return { kind: 'edge' };
   const distance = (c: string, i: number): number => {
     if (!PUNCT.has(c)) return -1;
     const start = st[i];
@@ -133,10 +134,10 @@ const printReport = (file: string, r: { findings: Finding[]; punct: Finding[] })
   }
   console.log(`${file}: находок вне знаков ${r.findings.length}; пауз на знаках ${r.punct.length}`);
   for (const f of r.findings)
-    console.log(`  РАЗРЫВ ${fmt(f.at)} ${f.ms} мс (${f.kind}, после «${f.after}»)`);
+    console.log(`  РАЗРЫВ ${fmt(f.at)} ${f.ms} мс (${f.kind}, после «${f.after ?? ''}»)`);
   for (const p of r.punct)
     console.log(
-      `  знак  ${fmt(p.at)} ${p.ms} мс ${p.sentence ? 'конец предложения' : 'внутри предложения'} после «${p.after}»`,
+      `  знак  ${fmt(p.at)} ${p.ms} мс ${p.sentence ? 'конец предложения' : 'внутри предложения'} после «${p.after ?? ''}»`,
     );
 };
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

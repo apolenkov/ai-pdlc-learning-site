@@ -84,6 +84,9 @@
   }
 
   .skip-link:focus-visible {
+    /* 12 px clears the 3 px focus ring with its 2 px offset when focused. */
+    inset-block-start: 12px;
+    inset-inline-start: 12px;
     width: auto;
     height: auto;
     padding: var(--course-space-2) var(--course-space-3);

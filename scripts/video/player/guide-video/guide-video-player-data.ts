@@ -23,8 +23,9 @@ const escapeAttribute = (value: string): string =>
 const captionAttrs = (captions: CaptionFiles | undefined): [string, string][] =>
   captions === undefined ? [] : CAPTION_LANGUAGES.map((lang) => [`vtt-${lang}`, captions[lang]]);
 
+// An attribute with an empty value would only add noise for the player: absent and empty are the same here.
 const optionalAttr = (name: string, value: string | undefined): [string, string][] =>
-  value === undefined ? [] : [[name, value]];
+  value ? [[name, value]] : [];
 
 const extraAttrs = (extra: VideoSpec['extra']): [string, string][] =>
   extra === undefined

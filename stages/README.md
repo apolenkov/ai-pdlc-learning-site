@@ -16,7 +16,7 @@ folders of one course repository, together with their history. The step texts of
 ## History and commit hashes
 
 Each kit was merged in with `git subtree add` unchanged: the commits stayed the same, with the same hashes.
-The course guides (`git switch -c … b8012b57…`), the retention files (`services.lock.yaml`, `IMPORT_BASE_SHA`,
+The course guides (`git switch -c … b8012b57…`), the lock and pin files (`services.lock.yaml`, `IMPORT_BASE_SHA`,
 `PLANNING_SHA`, `SERVICE_SHA`) and the sample links refer to them. That is why commits are not rewritten and
 the history is not compressed: the merge into the main branch is an ordinary merge commit, not squash and not
 rebase.
@@ -75,8 +75,9 @@ git fetch https://github.com/apolenkov/ai-pdlc-learning-git-markdown-intent refs
 
 The checks that need these branches: `stage-1` takes the pinned commits of the branches in `check-course.ts`
 (in [stages.yml](../.github/workflows/stages.yml) they are loaded from an archive before the check);
-`git-markdown-intent` compares `main` with `example/limit-rows` in `check-example.ts`, where this check does
-not run.
+`git-markdown-intent` compares `main` with `example/limit-rows` in `check-example.ts`, and
+[stages.yml](../.github/workflows/stages.yml) does not run that comparison: there only the folder's own
+checks run.
 
 ## Checks
 

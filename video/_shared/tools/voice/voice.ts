@@ -78,7 +78,7 @@ export const requestBody = (
     voice_settings: { speed: SPEED },
   };
   const prevRequest =
-    previousGenerated !== null && previousGenerated.id === previousId
+    previousGenerated !== null && previousGenerated.id === previousId && previousGenerated.requestId
       ? previousGenerated.requestId
       : undefined;
   if (previousId !== undefined) {

@@ -81,9 +81,9 @@
     .site-crumbs li[aria-current]::before {
       margin-inline-end: 8px;
     }
-    /* The page of a stage: the heading right below names it, so the path keeps the way back only and the main button stays on the first screen. */
+    /* Keep the 16 px minimum gap below the top navigation bar on narrow screens. */
     .route-page .site-crumbs {
-      padding-top: var(--course-space-1);
+      margin-block-start: var(--course-space-4);
     }
     .route-page .site-crumbs li[aria-current]:nth-child(2) {
       display: none;

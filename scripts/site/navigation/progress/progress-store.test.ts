@@ -381,6 +381,20 @@ await test('safeStorage returns null when localStorage access throws', (t) => {
   assert.equal(safeStorage(), null);
 });
 
+await test('safeStorage returns null when the platform has no localStorage at all', (t) => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: undefined,
+  });
+  t.after(() =>
+    previous
+      ? Object.defineProperty(globalThis, 'localStorage', previous)
+      : Reflect.deleteProperty(globalThis, 'localStorage'),
+  );
+  assert.equal(safeStorage(), null, 'undefined is not a value of the declared Storage | null');
+});
+
 await test('setProgressMark sets the desired state and never mutates the previous progress object', () => {
   const store = memoryStorage();
   const first = setProgressMark(store, '0', firstCheck, true);

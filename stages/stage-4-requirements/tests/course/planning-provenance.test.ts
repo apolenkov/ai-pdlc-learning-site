@@ -9,6 +9,7 @@ import {
   readPlanningProvenance,
   requireInheritedFile,
 } from "../../scripts/course/course-context.js";
+import { requireFile } from "../../scripts/course/planning-provenance.js";
 
 const manifestPath = "docs/course/planning-provenance.json";
 
@@ -356,4 +357,21 @@ test("requireInheritedFile reads only directories under the archive root", () =>
     );
     const text = await requireInheritedFile(project, inheritedPath, ["add-first"]);
     assert.equal(text, "older archive");
+  }));
+
+test("requireFile reads an existing file and names an absent one as missing", () =>
+  withInheritedTree(async (project) => {
+    await writeFile(resolve(project, "notes.md"), "plain text");
+    assert.equal(await requireFile(project, "notes.md"), "plain text");
+    await assert.rejects(
+      requireFile(project, "nowhere.md"),
+      /prepared course context is missing nowhere\.md/u,
+    );
+  }));
+
+test("requireFile lets a real system error through instead of calling it missing", () =>
+  withInheritedTree(async (project) => {
+    await mkdir(resolve(project, "docs/course"), { recursive: true });
+    // A folder where a file is expected: the system says EISDIR, the course context is not missing.
+    await assert.rejects(requireFile(project, "docs/course"), /EISDIR/u);
   }));

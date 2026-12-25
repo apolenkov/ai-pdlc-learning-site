@@ -55,7 +55,11 @@
   };
   const run = () => {
     q = false;
-    for (const e of document.body.querySelectorAll<Probed>('*')) if (needsProbe(e)) probe(e);
+    // A scheduled frame or a DOM observer can fire before the document gets its body: without one
+    // there is nothing to probe, and the next mutation schedules the run again.
+    const body = document.querySelector('body');
+    if (!body) return;
+    for (const e of body.querySelectorAll<Probed>('*')) if (needsProbe(e)) probe(e);
   };
   const sched = () => {
     if (!q) {

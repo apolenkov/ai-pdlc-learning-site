@@ -40,7 +40,10 @@ export type StorageArea = Readonly<{
 
 export const safeStorage = (): Storage | null => {
   try {
-    return globalThis.localStorage;
+    // Where the platform has no localStorage at all the global is undefined, and callers
+    // compare the result with null: the contract stays `Storage | null`.
+    const host: { localStorage?: Storage | null } = globalThis;
+    return host.localStorage ?? null;
   } catch {
     return null;
   }

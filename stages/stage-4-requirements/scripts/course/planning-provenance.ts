@@ -187,11 +187,17 @@ export async function readPlanningProvenance(projectRoot: string): Promise<Plann
   };
 }
 
+function isNotFound(error: unknown): boolean {
+  return error instanceof Error && "code" in error && error.code === "ENOENT";
+}
+
 export async function requireFile(projectRoot: string, path: string): Promise<string> {
   const absolute = resolve(projectRoot, path);
   // One operation, no access() check before the read: nothing can replace the file between a
-  // check and the read, and any failure of the read means the same thing for the course context.
-  return readFile(absolute, "utf8").catch(() => {
+  // check and the read. Only the absence of the file is the course-context message; a folder or
+  // an unreadable file is a real system error and must reach the organizer with its own code.
+  return readFile(absolute, "utf8").catch((error: unknown) => {
+    if (!isNotFound(error)) throw error;
     throw new Error(
       `prepared course context is missing ${path}; ask the organizer to complete the personal import base`,
     );
@@ -208,10 +214,6 @@ function inheritedFileLocation(
   const change = activeChanges.find((name) => path.startsWith(`${changesRoot}/${name}/`));
   if (change === undefined) return undefined;
   return { change, rest: path.slice(`${changesRoot}/${change}/`.length) };
-}
-
-function isNotFound(error: unknown): boolean {
-  return error instanceof Error && "code" in error && error.code === "ENOENT";
 }
 
 async function hasChangeFolder(projectRoot: string, change: string): Promise<boolean> {

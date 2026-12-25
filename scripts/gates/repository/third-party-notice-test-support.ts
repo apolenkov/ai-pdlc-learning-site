@@ -13,24 +13,37 @@ export interface GsapCopy {
   header: string;
 }
 
-/** Git-tracked GSAP files and the start of each file where the license header sits. */
+/** Git index entries of GSAP files: every tracked path counts, with the start of each file where the license header sits. */
 export function trackedGsapCopies(): GsapCopy[] {
   const listing = execFileSync('git', ['ls-files', '-z'], {
     cwd: ROOT,
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
   });
-  return (
-    listing
-      .split('\0')
-      .filter((path) => GSAP_FILE.test(path))
-      // An index entry without a file on disk is an uncommitted removal; the notice lists the tree.
-      .filter((path) => existsSync(resolve(ROOT, path)))
-      .map((path) => ({
-        path,
-        header: readFileSync(resolve(ROOT, path), 'utf8').slice(0, HEADER_LENGTH),
-      }))
+  return copiesFromListing(
+    listing,
+    (path) => existsSync(resolve(ROOT, path)),
+    (path) => readFileSync(resolve(ROOT, path), 'utf8'),
   );
+}
+
+/**
+ * Turns a `git ls-files -z` listing into copy entries. Every tracked path is kept: an index entry
+ * without a file on disk is an uncommitted removal, and it keeps an empty header, so the notice
+ * check reports it instead of ignoring a file the repository still tracks.
+ */
+export function copiesFromListing(
+  listing: string,
+  exists: (path: string) => boolean,
+  read: (path: string) => string,
+): GsapCopy[] {
+  return listing
+    .split('\0')
+    .filter((path) => GSAP_FILE.test(path))
+    .map((path) => ({
+      path,
+      header: exists(path) ? read(path).slice(0, HEADER_LENGTH) : '',
+    }));
 }
 
 /**

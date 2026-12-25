@@ -103,10 +103,21 @@ function pathOf(el: Element, depth: number): string {
   return parts.join(' > ');
 }
 
+export interface FoldElement {
+  readonly parentElement: FoldElement | null;
+  closest(selector: string): object | null;
+}
+
+export interface TagElement {
+  readonly tagName: string;
+  getAttribute(qualifiedName: string): string | null;
+}
+
 /* Chrome keeps the content of a closed <details> laid out for its own search on the page,
- so those boxes lie where the text below the fold stands. Only the caption is a real box. */
-function inClosedFold(el: Element): boolean {
-  if (el.tagName.toLowerCase() === 'summary') return false;
+ so those boxes lie where the text below the fold stands. The caption is a real box, and so is
+ everything inside it: a link or a heading in the caption is visible and keeps the gap rule. */
+export function inClosedFold(el: FoldElement): boolean {
+  if (el.closest('summary') !== null) return false;
   return el.parentElement !== null && el.parentElement.closest('details:not([open])') !== null;
 }
 
@@ -128,9 +139,12 @@ function boxOf(el: Element): Rect {
   return { x: box.x, y: box.y, width: box.width, height: box.height };
 }
 
-function isBlockTag(el: Element): boolean {
+export function isBlockTag(el: TagElement): boolean {
   const names = ['section', 'form', 'table', 'nav', 'ul', 'ol', 'fieldset', 'header', 'main'];
-  return names.includes(el.tagName.toLowerCase()) || el.className.includes('card');
+  // An SVG element has className as an object, never a string: only the class attribute is read.
+  return (
+    names.includes(el.tagName.toLowerCase()) || (el.getAttribute('class') ?? '').includes('card')
+  );
 }
 
 /* The header bars are pinned chrome: the person scrolls content past them, and the boxes of two

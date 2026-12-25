@@ -11,10 +11,59 @@ import { loadCatalog } from '../../i18n/edition/catalogs.ts';
 const GUIDES = 'docs/pages/sdlc-development/guides';
 const STYLES = `${GUIDES}/learning-enhancements/06-course-figures.css`;
 const NAME_SIZE = 'font-size: min\\(var\\(--course-text-small\\), max\\(0\\.75rem, 3\\.3vw\\)\\);';
+const NO_LIGATURES = /^\s*\.course-figure \{[^}]*\bfont-variant-ligatures: none;/mu;
+const TAP_HIDDEN = /^\s*\.course-figure \.needs-tap \{\s*display: none;/mu;
+
+/** How one character changes the brace depth: +1 opens, -1 closes, anything else keeps it. */
+const DEPTH_STEP: Readonly<Record<string, number>> = { '{': 1, '}': -1 };
+
+/** Index of the closing brace matching the opening brace at `open`, or `css.length`. */
+const closingBrace = (css: string, open: number): number => {
+  let depth = 0;
+  for (let index = open; index < css.length; index += 1) {
+    depth += DEPTH_STEP[css[index] ?? ''] ?? 0;
+    if (depth === 0) return index;
+  }
+  return css.length;
+};
+
+/**
+ * The styles without the bodies of @media and @container: a rule that moved inside a screen or
+ * print condition holds on some screens only, so the top-level checks below must not see it.
+ */
+const withoutConditions = (css: string): string => {
+  let out = '';
+  let cursor = 0;
+  for (const found of css.matchAll(/@(?:media|container)[^{;]*\{/gu)) {
+    const end = closingBrace(css, found.index + found[0].length - 1);
+    out += css.slice(cursor, found.index);
+    cursor = end + 1;
+  }
+  return out + css.slice(cursor);
+};
 
 await test('the diagrams draw no ligatures, so a hyphen after a placeholder stays a hyphen', async () => {
   const css = await readFile(STYLES, 'utf8');
-  assert.match(css, /^\s*\.course-figure \{[^}]*\bfont-variant-ligatures: none;/mu);
+  assert.match(withoutConditions(css), NO_LIGATURES);
+});
+
+await test('a rule that moved inside a screen or print condition is not a top-level rule', () => {
+  const nested = [
+    '@layer lesson {\n',
+    '  @media print {\n    .course-figure { font-variant-ligatures: none; }\n  }\n',
+    '  @media (width < 760px) {\n    .course-figure .needs-tap { display: none; }\n  }\n',
+    '}\n',
+  ].join('');
+  const flat = withoutConditions(nested);
+  assert.doesNotMatch(
+    flat,
+    NO_LIGATURES,
+    'a ligature rule wrapped in @media print does not hold everywhere',
+  );
+  assert.doesNotMatch(flat, TAP_HIDDEN, 'a hidden hint wrapped in @media is not the default rule');
+  // The same rule at the top level of the layer is what the checks must accept.
+  const top = '@layer lesson {\n  .course-figure {\n    font-variant-ligatures: none;\n  }\n}\n';
+  assert.match(withoutConditions(top), NO_LIGATURES);
 });
 
 await test('long file names are smaller on a phone, in a diagram and in the text', async () => {
@@ -114,6 +163,6 @@ await test('a phone says that a role of a diagram is picked by a tap, in three l
   }
   assert.ok(loadCatalog(process.cwd(), 'he', 'shared')[tap], 'he');
   const css = await readFile(STYLES, 'utf8');
-  assert.match(css, /^\s*\.course-figure \.needs-tap \{\s*display: none;/mu);
+  assert.match(withoutConditions(css), TAP_HIDDEN);
   assert.match(css, /@media \(width < 760px\) \{[^@]*\.needs-tap \{\s*display: block;/u);
 });

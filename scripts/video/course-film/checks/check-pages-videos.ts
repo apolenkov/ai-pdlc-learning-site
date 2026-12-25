@@ -35,7 +35,9 @@ import {
 } from './check-course-film-pages.ts';
 
 const sourceRoot = process.cwd();
-const outputRoot = resolve(process.argv[2] ?? 'public');
+// An empty argument is not a directory: it falls back to `public`, as the checks need a site build.
+const argRoot = process.argv[2];
+const outputRoot = resolve(argRoot !== undefined && argRoot.length > 0 ? argRoot : 'public');
 const mediaRoot = resolve(outputRoot, 'media');
 await checkSiteSize(outputRoot);
 const films = await readCourseFilms(sourceRoot);

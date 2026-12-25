@@ -133,3 +133,15 @@ await test('PENDING_REBUILD называет только существующи
     [],
   );
 });
+
+await test('навык называет плашки по-русски, тест ищет те же слова', async () => {
+  const skill = await readFile(resolve(root, 'skills/course-video/SKILL.md'), 'utf8');
+  assert.ok(
+    skill.includes('Перед этим посмотрите'),
+    'в навыке буквальная плашка вступления «Перед этим посмотрите …», как её проверяет тест',
+  );
+  assert.ok(
+    skill.includes('Дальше'),
+    'в навыке буквальная плашка финала «Дальше: …», как её проверяет тест',
+  );
+});
