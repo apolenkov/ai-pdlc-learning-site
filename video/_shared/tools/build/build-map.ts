@@ -7,6 +7,8 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };
+
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
 const commonPath = [
@@ -267,5 +269,3 @@ type Names = {
   groups: unknown;
   guides: Record<string, { gain?: string }>;
 };
-
-declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };

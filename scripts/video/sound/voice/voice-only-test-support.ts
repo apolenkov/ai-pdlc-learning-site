@@ -113,8 +113,8 @@ export const fake =
     onPass2?: () => void,
     tp: Record<string, number> = { aac: -2.4, aac_at: -2.4 },
     measured: string[] = [],
-  ): Runner =>
-  (program, argv) => {
+  ): ((program: string, argv: string[]) => RunResult) =>
+  (program: string, argv: string[]): RunResult => {
     if (program === FF_PROBE) return result('', probeJson(argv.includes('a.mp3') ? 44100 : 22050));
     if (argv.some((t) => t.startsWith('ebur128='))) {
       const enc = measuredEncoder(argv);

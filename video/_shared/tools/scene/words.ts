@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // Scene word timings for binding animation: node tools/words.ts <N…>
 import { readFileSync } from 'node:fs';
+
+declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };
+
 for (const n of process.argv.slice(2)) {
   const a: Alignment = JSON.parse(
     readFileSync(
@@ -29,5 +32,3 @@ type Alignment = {
   character_start_times_seconds: number[];
   character_end_times_seconds: number[];
 };
-
-declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };

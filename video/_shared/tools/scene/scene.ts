@@ -10,6 +10,8 @@ import { stripTypeScriptTypes } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [n, cmd, ...rest] = process.argv.slice(2);
 const pad = /^\d+$/.test(n || '') ? String(n).padStart(2, '0') : n;
@@ -83,5 +85,3 @@ try {
 } catch (e) {
   process.exit((e! as { status?: number }).status || 1);
 }
-
-declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };

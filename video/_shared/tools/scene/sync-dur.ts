@@ -5,6 +5,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+declare const JSON: { parse(text: string): Scene[]; stringify: JSON['stringify'] };
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const fid = (s: Scene) =>
   s.id || (/^\d+$/.test(String(s.n)) ? String(s.n).padStart(2, '0') : String(s.n));
@@ -35,4 +37,3 @@ for (const s of JSON.parse(readFileSync(`${root}/scenes.json`, 'utf8'))) {
 }
 
 type Scene = { n: number | string; id?: string; duration: number; kind?: string };
-declare const JSON: { parse(text: string): Scene[]; stringify: JSON['stringify'] };

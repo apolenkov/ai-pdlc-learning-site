@@ -4,6 +4,9 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [n, list] = process.argv.slice(2);
 const scenes: { n: string | number; duration: number }[] = JSON.parse(
@@ -42,5 +45,3 @@ execFileSync(
   },
 );
 console.log(out);
-
-declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };

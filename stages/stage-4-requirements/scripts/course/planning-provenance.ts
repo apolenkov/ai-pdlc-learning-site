@@ -189,12 +189,13 @@ export async function readPlanningProvenance(projectRoot: string): Promise<Plann
 
 export async function requireFile(projectRoot: string, path: string): Promise<string> {
   const absolute = resolve(projectRoot, path);
-  await access(absolute).catch(() => {
+  // One operation, no access() check before the read: nothing can replace the file between a
+  // check and the read, and any failure of the read means the same thing for the course context.
+  return readFile(absolute, "utf8").catch(() => {
     throw new Error(
       `prepared course context is missing ${path}; ask the organizer to complete the personal import base`,
     );
   });
-  return readFile(absolute, "utf8");
 }
 
 const changesRoot = "openspec/changes";

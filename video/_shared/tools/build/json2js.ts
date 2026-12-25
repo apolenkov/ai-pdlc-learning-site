@@ -5,6 +5,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
+declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };
+
 const [kind, input, nn] = process.argv.slice(2);
 if (!['align', 'clicks'].includes(kind!) || !input || !/^(\d{2}|0[bm])$/.test(nn || '')) {
   console.error(
@@ -36,5 +38,3 @@ writeFileSync(
   `window.${name} = window.${name} || {};\nwindow.${name}[${JSON.stringify(nn)}] = ${JSON.stringify(data)};\n`,
 );
 console.log('записан', out);
-
-declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };

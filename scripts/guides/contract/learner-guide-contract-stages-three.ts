@@ -52,7 +52,7 @@ const assertStageThreeTerminal = (id: string, entry: LearnerStep): void => {
   const terminal = entry.advanced ?? '';
   assert.match(
     terminal,
-    /git status --short --branch[\s\S]*git switch -c course\/your_login\/stage-3-reset-years[ \t]*(?:\n|<|#|$)[\s\S]*git status --short --branch/u,
+    /git status --short --branch[\s\S]*git switch -c course\/your_login\/stage-3-reset-years[ \t]*(?:\n|<|#)[\s\S]*git status --short --branch/u,
     `${id}: the advanced variant verifies the accepted step 2 branch, creates step 3 from it and checks again`,
   );
   assert.doesNotMatch(
