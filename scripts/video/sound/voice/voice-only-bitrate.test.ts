@@ -14,7 +14,7 @@ import {
   parseAudioBitrate,
   parseConfig,
   runVoiceOnly,
-} from '../../../../video/_shared/tools/voice-only.ts';
+} from '../../../../video/_shared/tools/voice/voice-only.ts';
 import { loadFixture, NO_RUN, sandbox } from './voice-only-test-support.ts';
 
 await test('--audio-bitrate: CLI и API принимают только 128k|192k, по умолчанию 128k', () => {

@@ -3905,7 +3905,7 @@
       "count": 3
     }
   },
-  "video/_shared/tools/bb-probe.ts": {
+  "video/_shared/tools/scene/bb-probe.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 1
     },
@@ -3916,7 +3916,7 @@
       "count": 2
     }
   },
-  "video/_shared/tools/bed-loop.ts": {
+  "video/_shared/tools/audio/bed-loop.ts": {
     "@typescript-eslint/restrict-template-expressions": {
       "count": 1
     },
@@ -3927,7 +3927,7 @@
       "count": 1
     }
   },
-  "video/_shared/tools/build-index.ts": {
+  "video/_shared/tools/build/build-index.ts": {
     "@typescript-eslint/consistent-type-definitions": {
       "count": 1
     },
@@ -3944,7 +3944,7 @@
       "count": 1
     }
   },
-  "video/_shared/tools/build-map.ts": {
+  "video/_shared/tools/build/build-map.ts": {
     "@typescript-eslint/consistent-type-definitions": {
       "count": 2
     },
@@ -3961,7 +3961,7 @@
       "count": 1
     }
   },
-  "video/_shared/tools/build-poster.ts": {
+  "video/_shared/tools/build/build-poster.ts": {
     "@typescript-eslint/no-unnecessary-type-parameters": {
       "count": 1
     },
@@ -3972,7 +3972,7 @@
       "count": 1
     }
   },
-  "video/_shared/tools/build-sketches.ts": {
+  "video/_shared/tools/build/build-sketches.ts": {
     "@typescript-eslint/explicit-module-boundary-types": {
       "count": 2
     },
@@ -3992,7 +3992,7 @@
       "count": 1
     }
   },
-  "video/_shared/tools/duck-analysis.ts": {
+  "video/_shared/tools/audio/duck-analysis.ts": {
     "@typescript-eslint/array-type": {
       "count": 1
     },
@@ -4012,7 +4012,7 @@
       "count": 4
     }
   },
-  "video/_shared/tools/duck-audio.ts": {
+  "video/_shared/tools/audio/duck-audio.ts": {
     "max-lines-per-function": {
       "count": 1
     },
@@ -4023,7 +4023,7 @@
       "count": 1
     }
   },
-  "video/_shared/tools/duck-chart.ts": {
+  "video/_shared/tools/audio/duck-chart.ts": {
     "max-lines-per-function": {
       "count": 1
     },
@@ -4031,7 +4031,7 @@
       "count": 1
     }
   },
-  "video/_shared/tools/duck.ts": {
+  "video/_shared/tools/audio/duck.ts": {
     "@typescript-eslint/restrict-template-expressions": {
       "count": 1
     },
@@ -4042,7 +4042,7 @@
       "count": 1
     }
   },
-  "video/_shared/tools/json2js.ts": {
+  "video/_shared/tools/build/json2js.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 5
     },
@@ -4059,7 +4059,7 @@
       "count": 1
     }
   },
-  "video/_shared/tools/make-people.ts": {
+  "video/_shared/tools/build/make-people.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 2
     },
@@ -4070,7 +4070,7 @@
       "count": 4
     }
   },
-  "video/_shared/tools/make-vtt.ts": {
+  "video/_shared/tools/build/make-vtt.ts": {
     "@typescript-eslint/consistent-type-definitions": {
       "count": 3
     },
@@ -4096,7 +4096,7 @@
       "count": 2
     }
   },
-  "video/_shared/tools/mix-ducked.ts": {
+  "video/_shared/tools/audio/mix-ducked.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 2
     },
@@ -4107,7 +4107,7 @@
       "count": 3
     }
   },
-  "video/_shared/tools/scene.ts": {
+  "video/_shared/tools/scene/scene.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 4
     },
@@ -4127,7 +4127,7 @@
       "count": 1
     }
   },
-  "video/_shared/tools/sfx-gate.ts": {
+  "video/_shared/tools/sfx/sfx-gate.ts": {
     "@typescript-eslint/consistent-type-definitions": {
       "count": 1
     },
@@ -4150,7 +4150,7 @@
       "count": 1
     }
   },
-  "video/_shared/tools/sfx-last-word.ts": {
+  "video/_shared/tools/sfx/sfx-last-word.ts": {
     "@typescript-eslint/consistent-type-definitions": {
       "count": 2
     },
@@ -4170,7 +4170,7 @@
       "count": 4
     }
   },
-  "video/_shared/tools/sfx-mix.ts": {
+  "video/_shared/tools/sfx/sfx-mix.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 7
     },
@@ -4184,7 +4184,7 @@
       "count": 2
     }
   },
-  "video/_shared/tools/sfx-plan.ts": {
+  "video/_shared/tools/sfx/sfx-plan.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 5
     },
@@ -4192,7 +4192,7 @@
       "count": 1
     }
   },
-  "video/_shared/tools/sfx-receipt.ts": {
+  "video/_shared/tools/sfx/sfx-receipt.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 6
     },
@@ -4218,7 +4218,7 @@
       "count": 3
     }
   },
-  "video/_shared/tools/snap.ts": {
+  "video/_shared/tools/scene/snap.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 1
     },
@@ -4229,7 +4229,7 @@
       "count": 1
     }
   },
-  "video/_shared/tools/sync-dur.ts": {
+  "video/_shared/tools/scene/sync-dur.ts": {
     "@typescript-eslint/consistent-type-definitions": {
       "count": 1
     },
@@ -4240,7 +4240,7 @@
       "count": 2
     }
   },
-  "video/_shared/tools/test-build.ts": {
+  "video/_shared/tools/checks/test-build.ts": {
     "@typescript-eslint/no-confusing-void-expression": {
       "count": 1
     },
@@ -4251,7 +4251,7 @@
       "count": 1
     }
   },
-  "video/_shared/tools/test-header.ts": {
+  "video/_shared/tools/checks/test-header.ts": {
     "@typescript-eslint/consistent-type-definitions": {
       "count": 3
     },
@@ -4280,7 +4280,7 @@
       "count": 1
     }
   },
-  "video/_shared/tools/test-kit.ts": {
+  "video/_shared/tools/checks/test-kit.ts": {
     "@typescript-eslint/consistent-type-definitions": {
       "count": 2
     },
@@ -4297,7 +4297,7 @@
       "count": 1
     }
   },
-  "video/_shared/tools/test-sketch.ts": {
+  "video/_shared/tools/build/test-sketch.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 4
     },
@@ -4317,12 +4317,12 @@
       "count": 1
     }
   },
-  "video/_shared/tools/test-vo-gaps.ts": {
+  "video/_shared/tools/voice/test-vo-gaps.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 7
     }
   },
-  "video/_shared/tools/vo-gaps.ts": {
+  "video/_shared/tools/voice/vo-gaps.ts": {
     "@typescript-eslint/consistent-type-definitions": {
       "count": 3
     },
@@ -4348,7 +4348,7 @@
       "count": 2
     }
   },
-  "video/_shared/tools/vo-normalize.ts": {
+  "video/_shared/tools/voice/vo-normalize.ts": {
     "@typescript-eslint/consistent-type-definitions": {
       "count": 3
     },
@@ -4374,7 +4374,7 @@
       "count": 2
     }
   },
-  "video/_shared/tools/voice-only-p6.ts": {
+  "video/_shared/tools/voice/voice-only-p6.ts": {
     "@typescript-eslint/dot-notation": {
       "count": 2
     },
@@ -4382,7 +4382,7 @@
       "count": 1
     }
   },
-  "video/_shared/tools/voice-only-plan.ts": {
+  "video/_shared/tools/voice/voice-only-plan.ts": {
     "@typescript-eslint/dot-notation": {
       "count": 22
     },
@@ -4399,7 +4399,7 @@
       "count": 2
     }
   },
-  "video/_shared/tools/voice-only.ts": {
+  "video/_shared/tools/voice/voice-only.ts": {
     "@typescript-eslint/dot-notation": {
       "count": 5
     },
@@ -4416,7 +4416,7 @@
       "count": 1
     }
   },
-  "video/_shared/tools/voice.ts": {
+  "video/_shared/tools/voice/voice.ts": {
     "@typescript-eslint/consistent-type-definitions": {
       "count": 2
     },
@@ -4445,7 +4445,7 @@
       "count": 2
     }
   },
-  "video/_shared/tools/words.ts": {
+  "video/_shared/tools/scene/words.ts": {
     "@typescript-eslint/consistent-type-definitions": {
       "count": 1
     },
@@ -4462,7 +4462,7 @@
       "count": 1
     }
   },
-  "video/_shared/tools/wrap-scene.ts": {
+  "video/_shared/tools/scene/wrap-scene.ts": {
     "@typescript-eslint/no-unnecessary-type-parameters": {
       "count": 1
     }

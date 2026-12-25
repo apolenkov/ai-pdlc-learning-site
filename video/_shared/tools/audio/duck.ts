@@ -5,7 +5,7 @@ import { type DuckOptions, runDuck } from './duck-analysis.ts';
 
 function usage(): never {
   console.log(
-    'Usage: node video/_shared/tools/duck.ts --mp4 FILE --stems DIR --film DIR --out FILE [--attack MS] [--short S] [--context S] [--png FILE]',
+    'Usage: node video/_shared/tools/audio/duck.ts --mp4 FILE --stems DIR --film DIR --out FILE [--attack MS] [--short S] [--context S] [--png FILE]',
   );
   process.exit(0);
 }

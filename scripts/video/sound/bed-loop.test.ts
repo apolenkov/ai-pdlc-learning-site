@@ -11,7 +11,7 @@ await test('подложка длиннее исходного коротког�
   const out = join(dir, 'bed.wav');
   try {
     execFileSync(process.execPath, [
-      join(root, 'video/_shared/tools/bed-loop.ts'),
+      join(root, 'video/_shared/tools/audio/bed-loop.ts'),
       '--a',
       join(root, 'video/_shared/sfx/pop.wav'),
       '--b',

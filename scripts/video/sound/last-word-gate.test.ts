@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 
-const gate = resolve(import.meta.dirname, '../../../video/_shared/tools/sfx-gate.ts');
+const gate = resolve(import.meta.dirname, '../../../video/_shared/tools/sfx/sfx-gate.ts');
 
 const encodeFinal = (wav: string, mp4: string, cutFinal: boolean) => {
   const encode = spawnSync(

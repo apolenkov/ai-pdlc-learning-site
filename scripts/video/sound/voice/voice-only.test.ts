@@ -18,7 +18,7 @@ import {
   parseIntegratedLufs,
   parseMeasured,
   parseTruePeakDb,
-} from '../../../../video/_shared/tools/voice-only.ts';
+} from '../../../../video/_shared/tools/voice/voice-only.ts';
 import { loadFixture, loudnorm, probeJson } from './voice-only-test-support.ts';
 
 // ---------- argv token for token with the accepted r3 ----------

@@ -1,18 +1,18 @@
 #!/usr/bin/env node
 // Reel stem mixdown: quiet bed under the voice with ducking, master −16 LUFS / ≤ −1.5 dBTP.
-//   node video/_shared/tools/mix-ducked.ts \
+//   node video/_shared/tools/audio/mix-ducked.ts \
 // --voice <voice.wav> --sfx <sfx.wav> --bed <bed.wav> --video <reel with picture.mp4> --out <output.mp4> [--stems <dir>] [--tp -4.5] [--duck-attack 100]
 // voice.wav and sfx.wav are stems from sfx-mix.ts --stems, bed.wav is the bed (−35 LUFS, sources outside Git,
 // see video/_shared/music/credits.txt). The picture is copied (`-c:v copy`), audio is AAC 192k.
-// Ducking is the v3.3 chain (video/_shared/tools/sfx-mix.ts): the sidechain voice is first leveled by acompressor, so ducking depth
+// Ducking is the v3.3 chain (video/_shared/tools/sfx/sfx-mix.ts): the sidechain voice is first leveled by acompressor, so ducking depth
 // does not drift with word loudness; depth does not depend on the music level, only on the voice.
-// Per-word duck measurement and receipt: duck.ts → video/_shared/tools/sfx-gate.ts --music --duck. With --stems the script writes
+// Per-word duck measurement and receipt: duck.ts → video/_shared/tools/sfx/sfx-gate.ts --music --duck. With --stems the script writes
 // four stems (voice, sfx, music, music-ducked) for measurement.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-import { isStrings, parseAs } from '../json-guards.ts';
+import { isStrings, parseAs } from '../../json-guards.ts';
 
 const TARGET_LUFS = -16;
 const FLAT = 'acompressor=threshold=0.003:ratio=20:attack=5:release=60:makeup=1:knee=1';

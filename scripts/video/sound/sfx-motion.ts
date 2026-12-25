@@ -14,7 +14,7 @@ import {
   type SfxEventConfig,
   type SfxFileConfig,
   timelineScenes,
-} from '../../../video/_shared/tools/sfx-plan.ts';
+} from '../../../video/_shared/tools/sfx/sfx-plan.ts';
 import { elementBodies, withoutElements } from '../../lib/html-text.ts';
 
 const [filmArg, outArg] = process.argv.slice(2);

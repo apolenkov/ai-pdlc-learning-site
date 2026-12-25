@@ -2,11 +2,11 @@
 
 У учебных роликов звук — только озвучка сцен: без фоновой музыки, эффектов и подложки. `sfx-mix --music`, `bed-loop` и `mix-ducked` для курса не использовать. Манифест такого ролика несёт `"audio": "voice-only"`; строка «Музыка и звук» на странице показывается только у роликов без этого поля. Наличие поля у каждого манифеста сторожит `scripts/video/release/video-manifest-voice-only.test.ts`; ролик, ещё не пересобранный, стоит в `VOICE_ONLY_PENDING` (список только сокращается), исключение с причиной — в `VOICE_ONLY_EXCEPTIONS`.
 
-Сборка — `video/_shared/tools/voice-only.ts`, один конфиг на ролик (`voice-only-config/v1`: `id`, `pin`, `video.timeBase`, `base.samples48`, `expectedDelta16`, `replicas`, `results.root`; относительные пути — от каталога конфига). Запуск из корня репозитория, вход и ffmpeg проверяются по SHA, результат пишется только в каталог результатов вне Git:
+Сборка — `video/_shared/tools/voice/voice-only.ts`, один конфиг на ролик (`voice-only-config/v1`: `id`, `pin`, `video.timeBase`, `base.samples48`, `expectedDelta16`, `replicas`, `results.root`; относительные пути — от каталога конфига). Запуск из корня репозитория, вход и ffmpeg проверяются по SHA, результат пишется только в каталог результатов вне Git:
 
 ```sh
-node video/_shared/tools/voice-only.ts --from-pin <config.json> --plan-only
-node video/_shared/tools/voice-only.ts --from-pin <config.json>
+node video/_shared/tools/voice/voice-only.ts --from-pin <config.json> --plan-only
+node video/_shared/tools/voice/voice-only.ts --from-pin <config.json>
 ```
 
 - Режимы. `--from-pin` — ролик уже выпущен, вход — 720p-пин с готовым звуком, задержка реплики `data-start × 48000 + δ`, где δ — измеренный сдвиг пина: `expectedDelta16` × 3 из конфига (значения по умолчанию нет, без поля сборщик останавливается; у r3 80 → 240 отсчётов, 5 мс). `--from-render` — новый ролик, вход — голый рендер `renders/<фильм>.raw.mp4`, δ = 0. `--plan-only` — только проверка конфига и SHA входов, печать плана и аргументов; ffmpeg не запускается. Сначала всегда `--plan-only`.
@@ -28,11 +28,11 @@ CONFIG_I2=/абсолютный/путь/к/block-i2.local.json
 CONFIG_I4=/абсолютный/путь/к/block-i4.local.json
 OUT=/абсолютный/путь/к/новому-каталогу-кандидатов
 
-node video/_shared/tools/voice-only.ts --from-pin "$CONFIG_I2" --audio-encoder aac --audio-bitrate 192k --out-dir "$OUT/block-i2" --plan-only
-node video/_shared/tools/voice-only.ts --from-pin "$CONFIG_I4" --audio-encoder aac --audio-bitrate 192k --out-dir "$OUT/block-i4" --plan-only
+node video/_shared/tools/voice/voice-only.ts --from-pin "$CONFIG_I2" --audio-encoder aac --audio-bitrate 192k --out-dir "$OUT/block-i2" --plan-only
+node video/_shared/tools/voice/voice-only.ts --from-pin "$CONFIG_I4" --audio-encoder aac --audio-bitrate 192k --out-dir "$OUT/block-i4" --plan-only
 # Только после проверки плана:
-node video/_shared/tools/voice-only.ts --from-pin "$CONFIG_I2" --audio-encoder aac --audio-bitrate 192k --out-dir "$OUT/block-i2"
-node video/_shared/tools/voice-only.ts --from-pin "$CONFIG_I4" --audio-encoder aac --audio-bitrate 192k --out-dir "$OUT/block-i4"
+node video/_shared/tools/voice/voice-only.ts --from-pin "$CONFIG_I2" --audio-encoder aac --audio-bitrate 192k --out-dir "$OUT/block-i2"
+node video/_shared/tools/voice/voice-only.ts --from-pin "$CONFIG_I4" --audio-encoder aac --audio-bitrate 192k --out-dir "$OUT/block-i4"
 ```
 
 - `--plan-only` печатает аргументы первого прохода; аргументы второго появятся в квитанции сборки. Квитанция `voice-only-receipt/v2` записывает `audioBitrate`, фактический `encoder`, аргументы `argv2`, громкость и true peak готового файла.

@@ -21,8 +21,8 @@ import {
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { normalize } from './_shared/tools/vo-normalize.ts';
-import { blockOrder, parseBlocks } from './_shared/tools/voice.ts';
+import { normalize } from './_shared/tools/voice/vo-normalize.ts';
+import { blockOrder, parseBlocks } from './_shared/tools/voice/voice.ts';
 import { assertSourcesRestored } from './sources-restored.ts';
 import { checkSynthesis } from './synthesis-guard.ts';
 import { type Film, FILMS } from './voice-landing-films.ts';
@@ -246,7 +246,7 @@ const ensureV3 = (name: string, cfg: Film, force: boolean) => {
         ),
     );
     if (synth.length)
-      sh('node', [resolve(here, '_shared/tools/voice.ts'), rawDir(name), synth.join(',')], {
+      sh('node', [resolve(here, '_shared/tools/voice/voice.ts'), rawDir(name), synth.join(',')], {
         cwd: filmDir(name),
         env: { ...process.env, STORYBOARD: voInput(name) },
       });
@@ -291,7 +291,7 @@ const buildVo = (name: string, cfg: Partial<Film> = {}) => {
     copyFileSync(mp3, resolve(voDir(name), `scene-${nn}.mp3`));
     copyFileSync(align, resolve(voDir(name), `scene-${nn}.alignment.json`));
     execFileSync('node', [
-      resolve(here, '_shared/tools/json2js.ts'),
+      resolve(here, '_shared/tools/build/json2js.ts'),
       'align',
       resolve(voDir(name), `scene-${nn}.alignment.json`),
       nn,
