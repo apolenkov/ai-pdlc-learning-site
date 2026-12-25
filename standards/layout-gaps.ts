@@ -59,6 +59,14 @@ export interface PageData {
   readonly items: readonly GapItem[];
 }
 
+/** What the script answers is unknown outside the page; only its collected shape enters the check. */
+const isPageData = (value: unknown): value is PageData =>
+  typeof value === 'object' &&
+  value !== null &&
+  !Array.isArray(value) &&
+  typeof Reflect.get(value, 'width') === 'number' &&
+  Array.isArray(Reflect.get(value, 'items'));
+
 interface CollectConfig {
   readonly exceptions: readonly string[];
   readonly textLimit: number;
@@ -67,7 +75,7 @@ interface CollectConfig {
 
 /** What a page driver has to offer: page.evaluate with a script string and a viewport setter. */
 export interface GapPage {
-  evaluate<Result>(script: string): Promise<Result>;
+  evaluate(script: string): Promise<unknown>;
   setViewportSize(size: { readonly width: number; readonly height: number }): Promise<void>;
 }
 
@@ -229,7 +237,9 @@ export async function checkGaps(
     textLimit: TEXT_LIMIT,
     depth: PATH_DEPTH,
   });
-  return gapIssues(await page.evaluate<PageData>(script), exceptions);
+  const answer = await page.evaluate(script);
+  if (!isPageData(answer)) throw new Error('the gap script answered no page data');
+  return gapIssues(answer, exceptions);
 }
 
 /** Gaps at 360, 768, 1440 and 360 with documentElement font size 160 %. */

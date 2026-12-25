@@ -120,7 +120,7 @@ export default defineConfig([
     'output/**',
     // Each stage folder is a former repository with its own ESLint configuration, run by its own check.
     'stages/**',
-    // Third-party animation library, copied into the film assets as is.
+    // Animation library from the npm package gsap, copied into the film assets as is (THIRD_PARTY_NOTICES.md).
     '**/gsap.min.js',
     // Generated copies are materialized by video:prepare from the shared film sources; those sources are checked.
     'video/*/film/tools/{bb-probe,build-index,build-map,build-poster,build-sketches,json2js,make-people,scene,snap,sync-dur,test-build,test-header,test-kit,test-sketch,test-vo-gaps,vo-gaps,vo-normalize,voice,words,wrap-scene}.ts',

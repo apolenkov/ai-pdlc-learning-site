@@ -14,6 +14,8 @@ import { fileURLToPath } from 'node:url';
 
 import { detectSilences, HARD, NEAR, parseSilences, PUNCT } from './vo-gaps.ts';
 
+declare const JSON: { parse(text: string): Alignment; stringify: JSON['stringify'] };
+
 export const SR = 44100;
 export const TARGET = { sentence: 0.3, soft: 0.13, off: 0.1, head: 0.08, tail: 0.15 };
 const SOFT_KEEP = 0.15; // not longer — the comma corridor holds, leave it
@@ -219,7 +221,6 @@ interface Gap {
   start: number;
   end: number;
 }
-declare const JSON: { parse(text: string): Alignment; stringify: JSON['stringify'] };
 
 interface Best {
   d: number;

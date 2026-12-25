@@ -21,6 +21,10 @@ await test('каждый файл GSAP в дереве назван в THIRD_PAR
   assert.deepEqual(noticeProblems(notice, trackedGsapCopies()), []);
 });
 
+await test('сжатый GSAP в Git не возвращается: отслеживаемых gsap.min.js нет', () => {
+  assert.deepEqual(trackedGsapCopies(), []);
+});
+
 await test('THIRD_PARTY_NOTICES.md называет лицензию GSAP, ее адрес и правообладателя', () => {
   const notice = readFileSync(resolve(ROOT, NOTICE_FILE), 'utf8');
   const section = gsapSection(notice);

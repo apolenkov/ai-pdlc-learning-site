@@ -4,6 +4,12 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+declare const JSON: {
+  parse(text: string): { n: string | number; duration: number }[];
+  stringify: JSON['stringify'];
+};
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const scenes: { n: string | number; duration: number }[] = JSON.parse(
   readFileSync(`${root}/scenes.json`, 'utf8'),
@@ -46,8 +52,3 @@ ${js}
   );
   console.log(`scene-${nn}.html ${s.duration} с`);
 }
-
-declare const JSON: {
-  parse(text: string): { n: string | number; duration: number }[];
-  stringify: JSON['stringify'];
-};

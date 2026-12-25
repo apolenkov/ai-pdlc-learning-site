@@ -10,6 +10,11 @@ import { stripTypeScriptTypes } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+declare const JSON: {
+  parse(text: string): { id?: string; n: string | number; kind?: string }[];
+  stringify: JSON['stringify'];
+};
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [n = '', cmd = '', ...rest] = process.argv.slice(2);
 const pad = /^\d+$/.test(n) ? n.padStart(2, '0') : n;
@@ -87,8 +92,3 @@ try {
     e instanceof Object && 'status' in e && typeof e.status === 'number' ? e.status : 1;
   process.exit(status || 1);
 }
-
-declare const JSON: {
-  parse(text: string): { id?: string; n: string | number; kind?: string }[];
-  stringify: JSON['stringify'];
-};

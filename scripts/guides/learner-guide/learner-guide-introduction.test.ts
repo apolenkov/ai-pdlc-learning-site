@@ -5,9 +5,31 @@ import test from 'node:test';
 
 import { routeState } from '../../../docs/pages/sdlc-development/route-strip/model.ts';
 import { renderStrip, STEPS } from '../../../docs/pages/sdlc-development/route-strip/strip.ts';
+import type { LearnerStep } from '../../learner-guide-types.ts';
 import { withoutTags } from '../../lib/html-text.ts';
-import { visibleStepText } from '../contract/learner-guide-contract.ts';
+import { type LearnerGuides, visibleStepText } from '../contract/learner-guide-contract.ts';
 import { loadGuides, renderedStepHtml, renderGuide } from './learner-guide-test-support.ts';
+
+/** A rendered step block that the page must contain; a missing block fails the test. */
+const blockOf = (html: string, number: number, label: string): string => {
+  const block = renderedStepHtml(html, number);
+  assert.ok(block, `${label}: step ${number} renders`);
+  return block;
+};
+
+const figureHtml = (step: LearnerStep | undefined, label: string): string => {
+  assert.ok(step, `${label}: the step exists`);
+  assert.ok(step.figure, `${label}: the step has its figure`);
+  return step.figure.html;
+};
+
+const exampleContent = (step: LearnerStep | undefined, label: string): string => {
+  assert.ok(step, `${label}: the step exists`);
+  assert.ok(step.example, `${label}: the step has its example`);
+  return step.example.content;
+};
+
+const railFor = (id: string): string => renderStrip(STEPS, routeState(STEPS, id, new Set()), id);
 
 await test('the SDD and OpenSpec guide renders six sections with results and no practice or developer handoff', async () => {
   const html = await renderGuide('sdd');
@@ -64,15 +86,16 @@ await test('the OpenSpec artifact map shows authors and readers before optional 
 
 await test('block 0 intent step has a third level for the reviewer and a five-point readiness list', async () => {
   const html = await renderGuide('0');
-  const step = renderedStepHtml(html, 4)!;
+  const step = blockOf(html, 4, '0');
   const reviewer = [
     ...step.matchAll(
       /<details name="level-4" class="beginner-extra beginner-extra--secondary step-level step-level--reviewer"><summary>Если вы проверяете чужой замысел<\/summary>([\s\S]*?)<\/details>/gu,
     ),
   ];
   assert.equal(reviewer.length, 1, 'one closed reviewer block in the intent step');
+  const reviewerBody = reviewer[0]?.[1] ?? '';
   assert.equal(
-    [...reviewer[0]![1]!.matchAll(/<li>/gu)].length,
+    [...reviewerBody.matchAll(/<li>/gu)].length,
     5,
     'five questions, one per part of the intent',
   );
@@ -85,7 +108,7 @@ await test('block 0 intent step has a third level for the reviewer and a five-po
     /Замысел готов, если:[\s\S]*<li>[\s\S]*<li>[\s\S]*<li>[\s\S]*<li>[\s\S]*<li>/u,
     'readiness list in the working level',
   );
-  const reviewerPlain = reviewer[0]![1]!.replace(/<[^>]+>/gu, ' ');
+  const reviewerPlain = reviewerBody.replace(/<[^>]+>/gu, ' ');
   assert.match(
     reviewerPlain,
     /Результат[\s\S]*(?:пуста|только технику)/u,
@@ -119,10 +142,7 @@ await test('block 0 intent step has a third level for the reviewer and a five-po
     );
 });
 
-await test('introductory blocks lead with open figures and omit implementation', async () => {
-  const guides = await loadGuides();
-  assert.equal(guides['0'].steps.length, 7);
-  const standalone = guides['0a'].steps;
+const assertMarkdownBeforeGit = (standalone: LearnerStep[]) => {
   assert.ok(
     standalone[0]?.anchor === 'step-01' &&
       standalone[2]?.anchor === 'step-03' &&
@@ -130,45 +150,43 @@ await test('introductory blocks lead with open figures and omit implementation',
       standalone[2].title.includes('Git'),
     'Markdown is explained before saving the document in Git',
   );
-  for (const id of ['0', '0a'] as const) {
-    const html = await renderGuide(id);
-    for (const [index] of guides[id].steps.entries()) {
-      const step = renderedStepHtml(html, index + 1) ?? '';
-      const figureAt = step.indexOf('<figure class="course-figure');
-      assert.ok(
-        figureAt > step.indexOf('</h3>'),
-        `${id}.${index + 1}: diagram follows the heading`,
-      );
-      assert.ok(
-        step.indexOf('<div class="step-why">') < figureAt,
-        `${id}.${index + 1}: purpose precedes the diagram`,
-      );
-      assert.ok(figureAt < step.indexOf('<div class="step-instructions">'));
-      const figure =
-        /<figure class="course-figure\b[^>]*>[\s\S]*?<\/figure>/u.exec(step)?.[0] ?? '';
-      assert.doesNotMatch(
-        figure,
-        /\bhidden\b|display:\s*none/iu,
-        'unenhanced panels remain visible',
-      );
-    }
-    if (id === '0a') {
-      const figure = guides[id].steps[0]!.figure!.html;
-      assert.match(figure, /Файл intent\.md/u);
-      assert.match(figure, /Предпросмотр/u);
-      assert.doesNotMatch(figure, /data-pane=/u, 'source and preview remain visible together');
-    }
-    assert.doesNotMatch(html, /id="implementation"|class="platform-card/u);
-    assert.doesNotMatch(html, /undefined/u, 'all new maps supply reader-facing values');
-    const rail = renderStrip(STEPS, routeState(STEPS, id, new Set()), id);
-    assert.match(
-      rail,
-      id === '0a'
-        ? /course-route__edge--prev" href="p1-zachem\.html"/u
-        : /course-route__edge--next" href="p2-git\.html"/u,
-    );
+};
+
+const assertStepFigureOrder = (id: string, index: number, step: string) => {
+  const figureAt = step.indexOf('<figure class="course-figure');
+  assert.ok(figureAt > step.indexOf('</h3>'), `${id}.${index + 1}: diagram follows the heading`);
+  assert.ok(
+    step.indexOf('<div class="step-why">') < figureAt,
+    `${id}.${index + 1}: purpose precedes the diagram`,
+  );
+  assert.ok(figureAt < step.indexOf('<div class="step-instructions">'));
+  const figure = /<figure class="course-figure\b[^>]*>[\s\S]*?<\/figure>/u.exec(step)?.[0] ?? '';
+  assert.doesNotMatch(figure, /\bhidden\b|display:\s*none/iu, 'unenhanced panels remain visible');
+};
+
+const INTRO_RAIL_EDGE: Record<'0' | '0a', RegExp> = {
+  '0': /course-route__edge--next" href="p2-git\.html"/u,
+  '0a': /course-route__edge--prev" href="p1-zachem\.html"/u,
+};
+
+const assertIntroGuidePage = async (id: '0' | '0a', guides: LearnerGuides) => {
+  const html = await renderGuide(id);
+  for (const [index] of guides[id].steps.entries()) {
+    assertStepFigureOrder(id, index, renderedStepHtml(html, index + 1) ?? '');
   }
-  const overview = guides['0'].steps[0]!.figure!.html;
+  if (id === '0a') {
+    const figure = figureHtml(guides[id].steps[0], '0a.1');
+    assert.match(figure, /Файл intent\.md/u);
+    assert.match(figure, /Предпросмотр/u);
+    assert.doesNotMatch(figure, /data-pane=/u, 'source and preview remain visible together');
+  }
+  assert.doesNotMatch(html, /id="implementation"|class="platform-card/u);
+  assert.doesNotMatch(html, /undefined/u, 'all new maps supply reader-facing values');
+  assert.match(railFor(id), INTRO_RAIL_EDGE[id]);
+};
+
+const assertOverviewRolesAndLife = (guides: LearnerGuides) => {
+  const overview = figureHtml(guides['0'].steps[0], '0.1');
   assert.equal((overview.match(/<svg\b/gu) ?? []).length, 1, 'one global process diagram');
   for (const label of [
     'Намерение и план',
@@ -190,44 +208,56 @@ await test('introductory blocks lead with open figures and omit implementation',
     /data-figure-pick|data-pane=/u,
     'the comparison never hides a lane',
   );
-  const roles = guides['0'].steps[1]!.figure!.html;
+  const roles = figureHtml(guides['0'].steps[1], '0.2');
   assert.match(roles, /data-figure-pick/u);
   assert.equal((roles.match(/data-pane=/gu) ?? []).length, 4);
-  const life = guides['0'].steps[4]!.figure!.html;
+  const life = figureHtml(guides['0'].steps[4], '0.5');
   assert.match(life, /data-figure-stepper/u);
   assert.equal((life.match(/data-pane=/gu) ?? []).length, 5);
-  assert.match(
-    renderStrip(STEPS, routeState(STEPS, '1', new Set()), '1'),
-    /course-route__edge--prev" href="i4-accept\.html"/u,
-  );
+};
+
+await test('introductory blocks lead with open figures and omit implementation', async () => {
+  const guides = await loadGuides();
+  assert.equal(guides['0'].steps.length, 7);
+  assertMarkdownBeforeGit(guides['0a'].steps);
+  for (const id of ['0', '0a'] as const) await assertIntroGuidePage(id, guides);
+  assertOverviewRolesAndLife(guides);
+  assert.match(railFor('1'), /course-route__edge--prev" href="i4-accept\.html"/u);
 });
 
-await test('SDD and step 3 lead every step with a scheme and retain the human acceptance boundary', async () => {
-  const guides = await loadGuides();
-  for (const id of ['sdd', '3'] as const) {
-    const html = await renderGuide(id);
-    assert.equal(guides[id].steps.length, id === 'sdd' ? 6 : 9);
-    for (const [index] of guides[id].steps.entries()) {
-      const block = renderedStepHtml(html, index + 1)!;
-      const diagramAt = block.indexOf('<figure class="course-figure');
-      assert.ok(
-        diagramAt > block.indexOf('</h3>') && diagramAt < block.indexOf('class="step-instructions'),
-        `${id} step ${index + 1}: scheme precedes the action list`,
-      );
-    }
+const assertSchemesPrecedeActions = async (
+  id: 'sdd' | '3',
+  expectedSteps: number,
+  guides: LearnerGuides,
+) => {
+  const html = await renderGuide(id);
+  assert.equal(guides[id].steps.length, expectedSteps);
+  for (const [index] of guides[id].steps.entries()) {
+    const block = blockOf(html, index + 1, id);
+    const diagramAt = block.indexOf('<figure class="course-figure');
+    assert.ok(
+      diagramAt > block.indexOf('</h3>') && diagramAt < block.indexOf('class="step-instructions'),
+      `${id} step ${index + 1}: scheme precedes the action list`,
+    );
   }
-  const life = guides['3'].steps[3]!.figure!.html;
+};
+
+const assertStepThreeAcceptance = (guides: LearnerGuides) => {
+  const life = figureHtml(guides['3'].steps[3], '3.4');
   assert.deepEqual(
     [...life.matchAll(/data-pane="(\d+)"/gu)].map((match) => match[1]),
     ['1', '2', '3', '4', '5'],
   );
   assert.match(life, /Архивирование на шаге 3 курса запрещено/u);
   const acceptancePane = /<section[^>]*data-pane="3"[\s\S]*?<\/section>/u.exec(life)?.[0] ?? '';
+  const acceptanceFigure = figureHtml(guides['3'].steps[7], '3.8');
   for (const role of ['Владелец продукта', 'Аналитик', 'Техлид', 'Архитектор']) {
     assert.ok(acceptancePane.includes(role), `life cycle shows ${role}'s mark`);
-    assert.ok(guides['3'].steps[7]!.figure!.html.includes(role), `acceptance shows ${role}'s mark`);
+    assert.ok(acceptanceFigure.includes(role), `acceptance shows ${role}'s mark`);
   }
-  const acceptance = visibleStepText(guides['3'].steps[7]!);
+  const acceptanceStep = guides['3'].steps[7];
+  assert.ok(acceptanceStep, '3: the acceptance step exists');
+  const acceptance = visibleStepText(acceptanceStep);
   assert.match(
     acceptance,
     /После одобрения последней версии по правилу приёмки[\s\S]*примите правки/u,
@@ -241,25 +271,36 @@ await test('SDD and step 3 lead every step with a scheme and retain the human ac
     /После каждой правки[\s\S]*одобрение владельца продукта заново на последней версии/u,
   );
   assert.match(
-    guides['3'].steps[8]!.example!.content,
+    exampleContent(guides['3'].steps[8], '3.9'),
     /одно одобрение владельца продукта и комментарии аналитика и техлида[\s\S]*комментарий архитектора[\s\S]*приёмка ожидается/u,
   );
+};
+
+const assertDesignFigureWithoutArrows = (guides: LearnerGuides) => {
   const design =
     /<svg[^>]*aria-labelledby="r3-design-t[\s\S]*?<\/svg>/u.exec(
-      guides['3'].steps[2]!.figure!.html,
+      figureHtml(guides['3'].steps[2], '3.3'),
     )?.[0] ?? '';
   assert.equal((design.match(/<rect /gu) ?? []).length, 4);
   assert.doesNotMatch(design, /<path|<marker/u, 'the four independent checks have no arrows');
-  for (const id of ['sdd', '3'] as const) {
+  assert.match(figureHtml(guides['3'].steps[2], '3.3'), /design\.md не нужен/u);
+};
+
+await test('SDD and step 3 lead every step with a scheme and retain the human acceptance boundary', async () => {
+  const guides = await loadGuides();
+  await assertSchemesPrecedeActions('sdd', 6, guides);
+  await assertSchemesPrecedeActions('3', 9, guides);
+  assertStepThreeAcceptance(guides);
+  assertDesignFigureWithoutArrows(guides);
+  for (const id of ['sdd', '3'] as const)
     assert.doesNotMatch(await renderGuide(id), /href="stage-[123]-ai\.html"/u);
-  }
-  assert.match(guides['3'].steps[2]!.figure!.html, /design\.md не нужен/u);
   assert.doesNotMatch(
     JSON.stringify(guides['3']),
     /календарн|Даты учебные|r3-days/u,
     '3: days are not compared (owner decision 07.10)',
   );
-  assert.ok(guides['3'].steps[8]!.model, 'the continuation is a step disclosure');
+  const continuation = guides['3'].steps[8];
+  assert.ok(continuation?.model, 'the continuation is a step disclosure');
   assert.match(guides['3'].summary, /intents\/clear-calculation-result\.html/u);
   assert.doesNotMatch(
     JSON.stringify(guides),
@@ -316,12 +357,14 @@ await test('feedback F1–F2: every route guide opens with a page-level «Зач
           ))?.[1] ?? '';
     assert.match(why, /Проблема[\s\S]*Цель/u, `guide ${id}: проблема → цель`);
     assert.doesNotMatch(why, /Раньше/u, `guide ${id}: no Раньше frame`);
-    if (id === 'sdd') continue; // The SDD rationale is longer and makes no mention of Git
-    assert.match(why, /Git/u, `guide ${id}: why this format`);
-    assert.ok(
-      (withoutTags(why).match(/[.!?](?:\s|$)/gu) ?? []).length <= 4,
-      `guide ${id}: at most four sentences`,
-    );
+    if (id !== 'sdd') {
+      // The SDD rationale is longer and makes no mention of Git
+      assert.match(why, /Git/u, `guide ${id}: why this format`);
+      assert.ok(
+        (withoutTags(why).match(/[.!?](?:\s|$)/gu) ?? []).length <= 4,
+        `guide ${id}: at most four sentences`,
+      );
+    }
   }
   const stageZero = (await loadGuides())['0'];
   assert.doesNotMatch(stageZero.summary, /Раньше/u, 'guide 0: no Раньше frame in the summary');
@@ -330,8 +373,9 @@ await test('feedback F1–F2: every route guide opens with a page-level «Зач
     /Проблема[\s\S]*Цель/u,
     'guide 0: problem and goal in the summary',
   );
+  const markdownSample = exampleContent((await loadGuides())['0a'].steps[0], '0a.1');
   assert.doesNotMatch(
-    (await loadGuides())['0a'].steps[0]!.example!.content,
+    markdownSample,
     /владельцем продукта/u,
     'the introductory Markdown sample is a Git exercise, not product acceptance; later conflict resolution may name the product owner',
   );
@@ -339,8 +383,9 @@ await test('feedback F1–F2: every route guide opens with a page-level «Зач
 
 await test('a resource link in the hero rationale receives the same publication markup as in the body', async () => {
   const link = '<a href="../corporate-resources.html#tools">Проверить инструменты</a>';
+  // The hook receives the cloned guide set of one render, and the test sets one field on it.
   const body = await renderGuide('1', (guides) => {
-    guides['1'].rationale = link;
+    Object.assign(guides['1'], { rationale: link });
   });
   const published = /<a [^>]*>Проверить инструменты[\s\S]*?<\/a>/u.exec(body)?.[0];
   assert.ok(published);
@@ -348,8 +393,9 @@ await test('a resource link in the hero rationale receives the same publication 
   assert.match(published, /в новой вкладке/u);
   for (const id of ['3-star', '4-team', '4-new', '4-legacy'] as const) {
     const html = await renderGuide(id, (guides) => {
-      guides[id].rationale = link;
+      Object.assign(guides[id], { rationale: link });
     });
-    assert.ok(html.split('</header>')[0]!.includes(`<div id="course-why">${published}</div>`), id);
+    const [hero = ''] = html.split('</header>');
+    assert.ok(hero.includes(`<div id="course-why">${published}</div>`), id);
   }
 });

@@ -4,6 +4,12 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+declare const JSON: {
+  parse(text: string): { n: string | number; duration: number }[];
+  stringify: JSON['stringify'];
+};
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [n = '', list = ''] = process.argv.slice(2);
 if (!list) throw new Error('usage: node tools/snap.ts <N> <t1,t2,…>');
@@ -47,8 +53,3 @@ execFileSync(
   },
 );
 console.log(out);
-
-declare const JSON: {
-  parse(text: string): { n: string | number; duration: number }[];
-  stringify: JSON['stringify'];
-};

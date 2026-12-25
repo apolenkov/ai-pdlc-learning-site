@@ -5,6 +5,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+declare const JSON: { parse(text: string): Scene[]; stringify: JSON['stringify'] };
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const fid = (s: Scene): string => {
   if (s.id !== undefined && s.id !== '') return s.id;
@@ -43,4 +45,3 @@ interface Scene {
   duration: number;
   kind?: string;
 }
-declare const JSON: { parse(text: string): Scene[]; stringify: JSON['stringify'] };

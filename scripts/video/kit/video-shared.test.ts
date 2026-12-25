@@ -119,7 +119,15 @@ await test('дубли ловятся по Git-индексу, ссылки не
 await test('подготовка общих файлов не требует копий на чистом клоне', () => {
   const all = copies();
   assert.ok(all.length > 700, `копий: ${all.length}`);
-  assert.ok(all.every((copy) => copy.source.includes('/video/_shared/')));
+  // GSAP comes from the npm package `gsap`; every other shared file is sourced from video/_shared.
+  assert.ok(
+    all.every(
+      (copy) =>
+        copy.source.includes('/video/_shared/') ||
+        (copy.rel === 'assets/gsap.min.js' && copy.source.includes('/node_modules/gsap/dist/')),
+    ),
+  );
+  assert.ok(all.some((copy) => copy.rel === 'assets/gsap.min.js'));
   assert.ok(all.some((copy) => copy.rel === 'hyperframes.json'));
   assert.ok(all.some((copy) => copy.rel === 'CLAUDE.md'));
   // On a clean clone all copies are missing: `prepare` creates them, `--check` does not fail.

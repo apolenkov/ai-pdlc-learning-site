@@ -10,6 +10,11 @@ import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } 
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+declare const JSON: {
+  parse(text: string): Record<string, unknown> & { sketch?: string };
+  stringify: JSON['stringify'];
+};
+
 export const POSTER_DURATION = 2.6;
 const HOLD = 1.9;
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -139,8 +144,3 @@ if (process.argv.includes('--snapshot')) {
     env: { ...process.env, HYPERFRAMES_NO_TELEMETRY: '1', HYPERFRAMES_SKIP_SKILLS: '1' },
   });
 }
-
-declare const JSON: {
-  parse(text: string): Record<string, unknown> & { sketch?: string };
-  stringify: JSON['stringify'];
-};

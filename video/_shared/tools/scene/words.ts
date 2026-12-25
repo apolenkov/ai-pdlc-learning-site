@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // Scene word timings for binding animation: node tools/words.ts <N…>
 import { readFileSync } from 'node:fs';
+
+declare const JSON: { parse(text: string): Alignment; stringify: JSON['stringify'] };
+
 const at = (times: number[], i: number): number => {
   const value = times[i];
   if (value === undefined) throw new Error(`alignment: нет start time для символа ${i}`);
@@ -38,5 +41,3 @@ interface Alignment {
   character_start_times_seconds: number[];
   character_end_times_seconds: number[];
 }
-
-declare const JSON: { parse(text: string): Alignment; stringify: JSON['stringify'] };

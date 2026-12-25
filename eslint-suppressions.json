@@ -483,34 +483,6 @@
       "count": 3
     }
   },
-  "scripts/guides/learner-guide/learner-guide-introduction.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 29
-    },
-    "no-continue": {
-      "count": 1
-    },
-    "no-param-reassign": {
-      "count": 2
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 2
-    }
-  },
-  "scripts/guides/learner-guide/learner-guide-levels.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 13
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 7
-    },
-    "max-depth": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
   "scripts/guides/learner-guide/learner-guide-planning.test.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 22
@@ -901,20 +873,6 @@
       "count": 2
     }
   },
-  "scripts/i18n/hebrew/hebrew-course.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    },
-    "max-depth": {
-      "count": 11
-    },
-    "no-continue": {
-      "count": 5
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 4
-    }
-  },
   "scripts/i18n/hebrew/routes.ts": {
     "max-params": {
       "count": 1
@@ -1157,20 +1115,6 @@
     },
     "sonarjs/cognitive-complexity": {
       "count": 1
-    }
-  },
-  "scripts/lessons/stage-release/lesson-release-contract.ts": {
-    "@typescript-eslint/no-magic-numbers": {
-      "count": 1
-    },
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 16
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 5
     }
   },
   "scripts/lessons/stage-testing/lesson-testing-cases.ts": {

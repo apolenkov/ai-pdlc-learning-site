@@ -12,6 +12,8 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+declare const JSON: { parse(text: string): Alignment; stringify: JSON['stringify'] };
+
 export const NOISE_DB = -50;
 export const MIN_MS = 30;
 export const WORD_MAX_MS = 120;
@@ -155,7 +157,6 @@ interface Gap {
   start: number;
   end: number;
 }
-declare const JSON: { parse(text: string): Alignment; stringify: JSON['stringify'] };
 
 interface Best {
   d: number;

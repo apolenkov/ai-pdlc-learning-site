@@ -28,7 +28,6 @@ const config: KnipConfig = {
 
     // Film production tools, scene sources and browser kit loaded by film pages.
     // Only runnable files are listed: library modules are checked through their imports.
-    'video/_shared/assets/gsap*/gsap.min.js',
     'video/_shared/fetch-rec.ts',
     'video/_shared/kit/*.js',
     'video/_shared/kit/parts/*.js',

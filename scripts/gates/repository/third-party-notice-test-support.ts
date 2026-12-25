@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 export const ROOT = resolve(import.meta.dirname, '../../..');
@@ -20,13 +20,17 @@ export function trackedGsapCopies(): GsapCopy[] {
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
   });
-  return listing
-    .split('\0')
-    .filter((path) => GSAP_FILE.test(path))
-    .map((path) => ({
-      path,
-      header: readFileSync(resolve(ROOT, path), 'utf8').slice(0, HEADER_LENGTH),
-    }));
+  return (
+    listing
+      .split('\0')
+      .filter((path) => GSAP_FILE.test(path))
+      // An index entry without a file on disk is an uncommitted removal; the notice lists the tree.
+      .filter((path) => existsSync(resolve(ROOT, path)))
+      .map((path) => ({
+        path,
+        header: readFileSync(resolve(ROOT, path), 'utf8').slice(0, HEADER_LENGTH),
+      }))
+  );
 }
 
 /**

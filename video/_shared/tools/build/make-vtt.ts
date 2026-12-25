@@ -9,6 +9,9 @@ import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const scenes: { n: number | string; duration: number }[] = JSON.parse(
   readFileSync(`${root}/scenes.json`, 'utf8'),
@@ -174,5 +177,3 @@ interface Part {
   i0: number;
   i1: number;
 }
-
-declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };
