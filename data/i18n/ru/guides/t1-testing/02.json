@@ -1,7 +1,8 @@
 {
   "Check at the code revision. In VS Code open the code folder and terminal. In the terminal:": "Проверьте на ревизии кода. В VS Code откройте папку кода и терминал. В терминале:",
   "Write the full SHA in": "Полный SHA запишите в",
-  ". Run the automated tests:": ". Запустите автотесты:",
+  ". Install the dependencies of this revision:": ". Установите зависимости этой ревизии:",
+  "Expect the install to finish without errors; only after it run the automated tests:": "Ожидается установка без ошибок; только после неё запустите автотесты:",
   "In the outcome column in": "В столбец итога в",
   "write the summary line of the test run, not the whole output. Then:": "запишите итоговую строку прогона, а не весь вывод. После:",
   "check the scenario in the browser manually.": "проверьте сценарий в браузере вручную.",

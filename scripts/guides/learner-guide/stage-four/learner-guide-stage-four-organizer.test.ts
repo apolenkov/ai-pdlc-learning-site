@@ -1,6 +1,8 @@
 import '../../../i18n/edition/russian.ts';
 
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import test from 'node:test';
 
 import {
@@ -117,4 +119,73 @@ await test('step 5 organizer recovery rejects removal of each original safeguard
       safeguard,
     );
   }
+});
+
+// The page once named scripts/prepare-course-import.ts, which does not exist in the meta repository, and ran `verify --target <NEW_DIR>` plus `git rev-parse
+// HEAD` against a staging folder that is not a checkout. A wrong path or a wrong order here stops the
+// organizer with ERR_MODULE_NOT_FOUND or ENOENT, so the page text itself is the guard.
+const scriptPathsNamed = (html: string): Set<string> =>
+  new Set(
+    [...html.matchAll(/<code>([\s\S]*?)<\/code>/gu)]
+      .flatMap(([, command]) => [...(command ?? '').matchAll(/scripts\/[\w./-]+\.ts/gu)])
+      .map(([path]) => path),
+  );
+
+const metaKitScript = (script: string): boolean =>
+  existsSync(resolve(import.meta.dirname, '../../../../stages/stage-4-requirements', script));
+
+await test('every script path in a step 5 command exists in the meta repository the command runs in', async () => {
+  const html = await renderGuide('3-star');
+  const scripts = scriptPathsNamed(html);
+  assert.ok(
+    [...scripts].length >= 1 && [...html.matchAll(/scripts\/[\w./-]+\.ts/gu)].length >= 2,
+    'the organizer guide must keep naming its script commands',
+  );
+  for (const script of scripts)
+    assert.ok(
+      metaKitScript(script),
+      `${script} is not a file of the meta repository: copying the command fails with ERR_MODULE_NOT_FOUND`,
+    );
+});
+
+await test('a page that drops the folder from the script path is caught', async () => {
+  const broken = await renderGuide('3-star', (guides) => {
+    const fork = guides['3-star'].steps.find((step) =>
+      step.trouble.includes('prepare-course-import.ts'),
+    );
+    if (fork) fork.trouble = fork.trouble.replaceAll('scripts/course/', 'scripts/');
+  });
+  const named = [...scriptPathsNamed(broken)];
+  assert.deepEqual(named, ['scripts/prepare-course-import.ts']);
+  assert.equal(
+    metaKitScript(named[0] ?? ''),
+    false,
+    'the guard must reject the bare scripts/ path',
+  );
+});
+
+await test('step 5 verifies in the import-base checkout and reads the SHA only after saving the base', async () => {
+  const html = await renderGuide('3-star');
+  const organizer =
+    /<section class="beginner-extra beginner-extra--secondary"><h4>Для организатора[\s\S]*?<\/section>/u.exec(
+      html,
+    )?.[0] ?? '';
+  const blocks = [...organizer.matchAll(/<pre><code>([\s\S]*?)<\/code><\/pre>/gu)].map(
+    (match) => match[1] ?? '',
+  );
+  const snippet = blocks.join('\n');
+  const stageAt = snippet.indexOf('prepare-course-import.ts stage');
+  const verifyAt = snippet.indexOf('prepare-course-import.ts verify');
+  const shaAt = snippet.indexOf('git rev-parse HEAD');
+  assert.ok(
+    stageAt >= 0 && verifyAt > stageAt && shaAt > verifyAt,
+    'stage → verify → saved version SHA',
+  );
+  const verify = blocks.find((block) => block.includes('prepare-course-import.ts verify')) ?? '';
+  assert.match(
+    verify,
+    /--target \./u,
+    'verify runs against the import-base checkout, not the staging folder',
+  );
+  assert.doesNotMatch(verify, /--target &lt;/u);
 });
