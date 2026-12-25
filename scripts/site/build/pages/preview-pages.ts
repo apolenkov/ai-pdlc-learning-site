@@ -1,7 +1,7 @@
 import { createReadStream, type ReadStream } from 'node:fs';
-import { stat } from 'node:fs/promises';
+import { lstat, realpath, stat } from 'node:fs/promises';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
-import { extname, resolve, sep } from 'node:path';
+import { extname, relative, resolve, sep } from 'node:path';
 import { pipeline } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 
@@ -78,6 +78,28 @@ export const resolveRequest = (
   return target.startsWith(siteDir + sep) ? target : undefined;
 };
 
+const withoutLinks = async (root: string, path: string): Promise<string | undefined> => {
+  let target = root;
+  for (const part of path.split(sep)) {
+    target = resolve(target, part);
+    if ((await lstat(target)).isSymbolicLink()) return undefined;
+  }
+  return target;
+};
+
+/** Reject symbolic links in the relative path, even when they currently point back inside. */
+const checkedFile = async (siteDir: string, file: string): Promise<string | undefined> => {
+  try {
+    const root = await realpath(siteDir);
+    const target = await withoutLinks(root, relative(siteDir, file));
+    if (target === undefined) return undefined;
+    const absolute = await realpath(target);
+    return absolute.startsWith(root + sep) ? absolute : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
 /**
  * Pipe a file to the response. The file is closed when the client drops the connection, and a read
  * error after the headers ends the connection instead of hanging it.
@@ -97,11 +119,12 @@ export const serve = async (
   response: ServerResponse,
   basePath = '',
 ): Promise<void> => {
-  const file = resolveRequest(
+  const requested = resolveRequest(
     siteDir,
     new URL(request.url ?? '/', 'http://localhost').pathname,
     basePath,
   );
+  const file = requested ? await checkedFile(siteDir, requested) : undefined;
   const entry = file ? await stat(file).catch(() => undefined) : undefined;
   if (!file || !entry?.isFile()) {
     response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('Not found');

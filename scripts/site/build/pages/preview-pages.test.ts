@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import fs, { createReadStream, type ReadStream } from 'node:fs';
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
 import { get, type ServerResponse } from 'node:http';
 import { syncBuiltinESMExports } from 'node:module';
 import { tmpdir } from 'node:os';
@@ -245,3 +245,25 @@ await test('a HEAD request is answered without opening the file', async (t) => {
 });
 
 await rm(site, { recursive: true, force: true });
+
+await test('a file or parent symbolic link outside the site is not served', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'preview-root-'));
+  const outside = await mkdtemp(join(tmpdir(), 'preview-outside-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  t.after(() => rm(outside, { recursive: true, force: true }));
+  await writeFile(join(outside, 'sample.html'), '<title>not public</title>');
+  await symlink(join(outside, 'sample.html'), join(root, 'sample.html'));
+  await symlink(outside, join(root, 'other'), 'dir');
+  const server = startPreview(root, 0);
+  await once(server, 'listening');
+  t.after(() => {
+    server.closeAllConnections();
+    server.close();
+  });
+  const origin = `http://127.0.0.1:${portOf(server)}`;
+  for (const path of ['/sample.html', '/other/sample.html']) {
+    const response = await fetch(origin + path);
+    assert.equal(response.status, 404, path);
+    await response.arrayBuffer();
+  }
+});
