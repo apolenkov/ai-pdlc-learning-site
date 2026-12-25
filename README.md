@@ -8,7 +8,7 @@ An open course on requirements analysis with AI agents. An analyst learns to tur
 checkable requirements kept in Git, with Markdown, GitLab, spec-driven development (SDD) and OpenSpec.
 One fictional product runs through the whole course: a credit calculator.
 
-![Four frames: a business request becomes an Intent and checkable requirements kept in Git; a credit calculator as the one course example; what you can do after the course and the six practice kits; open the course in English, Russian and Hebrew under an MIT license](docs/gif/overview.gif)
+![Four frames: a vague customer request to add a Clear button; the analyst and AI ask short questions and get confirmed answers; one check anyone can run — 120,000 ₽ at 0% for 12 months gives 10,000 ₽; a free course with one worked example in English, Russian and Hebrew](docs/gif/overview.gif)
 
 [Open the course: English · Русский · עברית](https://apolenkov.github.io/ai-pdlc-learning-site/) · [По-русски ↓](#по-русски)
 
@@ -121,7 +121,7 @@ How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md).
 Курс «Учебный маршрут анализа»: путь аналитика от запроса бизнеса к проверяемым требованиям в Git.
 Markdown, Git, GitLab, SDD и OpenSpec на одном учебном примере — кредитном калькуляторе.
 
-![Четыре кадра: запрос бизнеса становится намерением и проверяемыми требованиями в Git; один пример на весь курс — кредитный калькулятор; что можно делать после курса и шесть учебных комплектов шагов; курс открыт на английском, русском и иврите, лицензия MIT](docs/gif/overview.gif)
+![Четыре кадра: смутная просьба заказчика добавить кнопку «Очистить»; аналитик с ИИ задаёт короткие вопросы и получает подтверждённые ответы; одна проверка, доступная каждому: 120 000 ₽ под 0% на 12 месяцев дают 10 000 ₽; бесплатный курс с одним разобранным примером на английском, русском и иврите](docs/gif/overview.gif)
 
 [Открыть курс](https://apolenkov.github.io/ai-pdlc-learning-site/) · [Исходники на GitHub](https://github.com/apolenkov/ai-pdlc-learning-site)
 

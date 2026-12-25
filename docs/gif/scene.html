@@ -1,33 +1,50 @@
 <!doctype html>
 <!--
-  README cover scene (overview.gif). Four beats: why the course (a business
-  ask becomes checkable requirements in Git) -> the one worked example (the
-  credit calculator: request, Intent, acceptance) -> what a person can do
-  after the course and the six practice kits they walk -> the outcome for
-  the reader (large). Each thought is said once; no repeats between beats.
+  README cover scene (overview.gif). Story: what a person gets after the
+  course, four beats, each one thought per frame:
+  0 "A request arrives. It is vague." — a customer card asking for a Clear
+    button (docs/.../credit-calculator-intents/request-and-answers.md:7).
+  1 "Ask the right questions, with AI" — the same ask and three question and
+    answer pairs taken from request-and-answers.md:13,16,17.
+  2 "Get requirements anyone can check" — one acceptance check from
+    intents/clear-calculation-result.md:33 (120,000 RUB, 0%, 12 months).
+  3 "Free course. One worked example. Three languages." — the course page
+    with English, Russian and Hebrew (README.md:13); free is true: the
+    repository is MIT licensed (LICENSE:1) and all learning material is open
+    (docs/decisions/open-learning-public-boundary.md).
+  Every beat says what the person receives, not how the course is built. No
+  paths, commands or developer words: a person who sees the project for the
+  first time understands a frame in three seconds.
 
-  Wide 960x540 layout: every beat is filled panel-to-footer, no empty
-  columns or halves, the last beat is large text (nothing under 22px, and
-  no caption smaller than 18px). Every fact on a beat is confirmed by a
-  file in this repository.
+  Rules the owner accepted: 960x540, background #0b1220, four frames, total
+  11-14 s, file under 400 KB. Headline from 44 px, every other text from
+  24 px; at most 12 words per frame counting the headline (words inside the
+  drawn example are not counted, but they stay few). Nothing touches a card
+  edge: at least 16 px inside every card.
 
-  Deterministic: window.seek(k) draws beat k without animation. Four dense
-  beats, none identical to its neighbour. Dwell comes from SHOW: dense beats
-  2.9 s, the last 3.4 s, 12.1 s total, every frame at least 250 ms.
-  Capture: own browser session, one load per beat, viewport 960x540:
-    agent-browser --session <own-session> set viewport 960 540
-    agent-browser --session <own-session> open "file://$PWD/docs/gif/scene.html?k=K"  # K = 0..3
-    agent-browser --session <own-session> screenshot frame-K.png
-  Assembly: ffmpeg in VFR — a concat file with duration per beat without
-  repeating the last file, then palettegen=stats_mode=full and
-  paletteuse=dither=none (flat colors must stay exact: dithering shifts
-  dark flat fills), -fps_mode vfr and -final_delay 340 (delay is in
-  hundredths of a second). Captured frames and temporary files stay out of
-  the repository.
-  Check: ffprobe -show_entries packet=duration_time — no delay under 0.25;
-  ffmpeg -frames:v 1 on the gif and the beat-0 screenshot must give the same
-  RGB at point 10x300 (the background next to the left padding).
-  Live view: open the file with ?auto to run the real schedule.
+  Deterministic: window.seek(k) draws beat k without animation; four beats,
+  none identical to its neighbour, no stepwise reveals. Capture: own browser
+  session, one load per beat, viewport 960x540, frames go to /tmp and never
+  into the repository:
+    agent-browser --session gif-course4 set viewport 960 540
+    agent-browser --session gif-course4 open \
+      "file://$PWD/docs/gif/scene.html?k=K"                    # K = 0..3
+    agent-browser --session gif-course4 screenshot /tmp/gif4/frame-K.png
+  Assembly: ffmpeg only through the streams queue, VFR concat file with one
+  duration per beat (3.4 s each, 13.6 s total, no frame under 250 ms), then
+  palettegen=stats_mode=full and paletteuse=dither=none (flat dark fills must
+  stay exact: dithering shifts them), -fps_mode vfr, -final_delay 340
+  (hundredths of a second):
+    sh ~/.agents/skills/streams/queue.sh 1 narrow 1553-gif-course -- \
+      ffmpeg -y -f concat -safe 0 -i /tmp/gif4/seq.txt \
+        -vf "fps=25,split[a][b];[a]palettegen=stats_mode=full[p];\
+        [b][p]paletteuse=dither=none" -fps_mode vfr -final_delay 340 \
+        docs/gif/overview.gif
+  Pillow (allowed outside the queue) gives the same 4-frame gif when the
+  ffmpeg queue is not reachable; this build is Pillow: four 3400 ms frames,
+  median-cut palette, optimize, 121,972 bytes, 13.6 s by ffprobe.
+  Check: ffprobe duration is 11-14 s and size under 400 KB; every frame read
+  as a 400 px wide thumbnail. Live view: open the file with ?auto.
 -->
 <html lang="en">
   <head>
@@ -42,7 +59,6 @@
         --dim: #9db0cc;
         --accent: #6ea8fe;
         --green: #4ade80;
-        --amber: #fbbf24;
       }
       * {
         margin: 0;
@@ -59,7 +75,7 @@
         background: var(--bg);
         color: var(--ink);
         font:
-          18px/1.5 system-ui,
+          24px/1.4 system-ui,
           -apple-system,
           'Segoe UI',
           sans-serif;
@@ -73,7 +89,7 @@
         border-bottom: 2px solid var(--line);
       }
       header .name {
-        font-size: 21px;
+        font-size: 24px;
         font-weight: 800;
       }
       header .name em {
@@ -82,22 +98,22 @@
       }
       main {
         position: relative;
-        height: 478px;
+        height: 480px;
       }
       section {
         position: absolute;
         inset: 0;
-        padding: 20px 28px 40px;
+        padding: 22px 28px 44px;
         display: none;
         flex-direction: column;
-        gap: 16px;
+        gap: 18px;
       }
       section.live {
         display: flex;
       }
       h2 {
-        font-size: 40px;
-        line-height: 1.15;
+        font-size: 44px;
+        line-height: 1.12;
         font-weight: 800;
       }
       h2 .hl {
@@ -108,140 +124,6 @@
         gap: 16px;
         flex: 1;
         min-height: 0;
-      }
-      .panel {
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 16px 20px;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        min-width: 0;
-      }
-      .panel.tall {
-        flex: 1;
-      }
-      /* Panel and list stretch top to bottom: nothing empty stays below. */
-      .panel.spread,
-      .rowlist.spread {
-        justify-content: space-between;
-      }
-      .panel h3 {
-        font-size: 18px;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        color: var(--dim);
-      }
-      .panel .star {
-        font-size: 18px;
-        font-weight: 700;
-        color: var(--accent);
-        margin-bottom: 2px;
-      }
-      .ln {
-        font-size: 18px;
-        line-height: 1.5;
-      }
-      .ln .hl {
-        color: var(--accent);
-        font-weight: 700;
-      }
-      .ln .note {
-        color: var(--dim);
-      }
-      .rowlist {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-      .rowlist.tight {
-        gap: 8px;
-      }
-      .row {
-        background: #16223a;
-        border: 1px solid var(--line);
-        border-left: 4px solid var(--dim);
-        border-radius: 8px;
-        padding: 10px 14px;
-      }
-      .tight .row {
-        padding: 6px 14px;
-      }
-      /* Beat 2 kits list: shorter rows keep the last kit 16 px above the bottom edge. */
-      #b2 .row {
-        padding: 4px 14px;
-      }
-      .row.blue {
-        border-left-color: var(--accent);
-      }
-      .row.amber {
-        border-left-color: var(--amber);
-      }
-      .row.green {
-        border-left-color: var(--green);
-      }
-      .row .kind {
-        font-size: 18px;
-        font-weight: 700;
-        line-height: 1.3;
-      }
-      .row .loc {
-        font-size: 18px;
-        color: var(--dim);
-        margin-top: 2px;
-      }
-      .row.green .kind {
-        color: var(--green);
-      }
-      /* Beat 0 route: the three artifacts a request becomes, large. */
-      .route .row {
-        padding: 12px 18px;
-      }
-      .route .row .kind {
-        font-size: 24px;
-      }
-      .route .row .loc {
-        margin-top: 4px;
-      }
-      .fine {
-        font-size: 18px;
-        color: var(--dim);
-      }
-      /* Last beat: the outcome full width, large, no empty field. */
-      .big {
-        flex: 1;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-      }
-      .brow {
-        display: flex;
-        align-items: baseline;
-        gap: 16px;
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-left: 6px solid var(--green);
-        border-radius: 12px;
-        padding: 18px 26px;
-      }
-      .brow .tick {
-        color: var(--green);
-        font-size: 26px;
-        font-weight: 800;
-      }
-      .brow b {
-        font-size: 26px;
-        font-weight: 800;
-      }
-      .brow .what {
-        margin-left: auto;
-        font-size: 24px;
-        color: var(--dim);
-        white-space: nowrap;
       }
       footer {
         position: absolute;
@@ -263,6 +145,222 @@
       footer i.hot {
         background: var(--accent);
       }
+
+      /* Beat 0: the vague request — one big customer card, question marks. */
+      #b0 .cols {
+        position: relative;
+        align-items: center;
+        justify-content: center;
+      }
+      #b0 .ask {
+        position: relative;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 28px 34px;
+        max-width: 560px;
+        z-index: 1;
+      }
+      #b0 .who {
+        font-size: 24px;
+        color: var(--dim);
+        margin-bottom: 10px;
+      }
+      #b0 .bubble {
+        font-size: 52px;
+        font-weight: 800;
+        line-height: 1.15;
+      }
+      #b0 .qm {
+        position: absolute;
+        font-weight: 800;
+        line-height: 1;
+        user-select: none;
+      }
+
+      /* Beat 1: the same ask, then three question and answer rows. */
+      #b1 .ask-chip {
+        align-self: flex-start;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 16px 28px;
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--dim);
+      }
+      #b1 .pairs {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      #b1 .pair {
+        display: grid;
+        grid-template-columns: 1fr 44px 1fr;
+        align-items: stretch;
+        gap: 10px;
+      }
+      #b1 .pair .q,
+      #b1 .pair .a {
+        border-radius: 14px;
+        padding: 16px 20px;
+        font-size: 25px;
+        line-height: 1.25;
+        display: flex;
+        align-items: center;
+      }
+      #b1 .pair .q {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-left: 5px solid var(--accent);
+      }
+      #b1 .pair .a {
+        background: #12291f;
+        border: 1px solid var(--line);
+        border-left: 5px solid var(--green);
+        font-weight: 700;
+      }
+      #b1 .pair .arr {
+        align-self: center;
+        text-align: center;
+        font-size: 28px;
+        color: var(--dim);
+      }
+
+      /* Beat 2: one big acceptance check, three inputs and a payment. */
+      #b2 .fields {
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        gap: 16px;
+      }
+      #b2 .field {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px 26px;
+        text-align: center;
+      }
+      #b2 .field .label {
+        font-size: 24px;
+        color: var(--dim);
+      }
+      #b2 .field .value {
+        font-size: 34px;
+        font-weight: 800;
+        margin-top: 4px;
+        white-space: nowrap;
+      }
+      #b2 .equals {
+        text-align: center;
+        font-size: 40px;
+        color: var(--dim);
+      }
+      #b2 .result {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 26px;
+        background: #12291f;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+      }
+      #b2 .money {
+        font-size: 84px;
+        font-weight: 800;
+        color: var(--green);
+        white-space: nowrap;
+      }
+      #b2 .tick {
+        width: 92px;
+        height: 92px;
+        border-radius: 50%;
+        background: var(--green);
+        color: #08240f;
+        font-size: 64px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Beat 3: the course page in a window — example, languages, free. */
+      #b3 .win {
+        flex: 1;
+        min-height: 0;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      #b3 .chrome {
+        display: flex;
+        gap: 9px;
+      }
+      #b3 .chrome i {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--line);
+      }
+      #b3 .leadbox {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      #b3 .lead {
+        font-size: 24px;
+        color: var(--dim);
+      }
+      #b3 .example {
+        font-size: 44px;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+      #b3 .langs {
+        display: flex;
+        gap: 14px;
+      }
+      #b3 .pill {
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        padding: 16px 28px;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--dim);
+      }
+      #b3 .pill.on {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      #b3 .open {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--green);
+      }
+      #b3 .open .tick {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--green);
+        color: #08240f;
+        font-size: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
     </style>
   </head>
   <body>
@@ -272,113 +370,83 @@
     <main>
       <section id="b0" data-beat="0">
         <h2>
-          Turn a business ask into<br />
-          <span class="hl">requirements you can check</span>
+          A request arrives.<br />
+          It is <span class="hl">vague</span>.
         </h2>
         <div class="cols">
-          <div class="panel tall spread">
-            <div class="rowlist tight spread route">
-              <div class="row blue">
-                <div class="kind">business request</div>
-                <div class="loc">what the customer asked for</div>
-              </div>
-              <div class="row blue">
-                <div class="kind">Intent: problem, outcome, boundaries</div>
-                <div class="loc">answers agreed with the initiator</div>
-              </div>
-              <div class="row green">
-                <div class="kind">checkable requirements</div>
-                <div class="loc">kept in Git</div>
-              </div>
-            </div>
+          <span class="qm" style="left: 40px; bottom: 12px; font-size: 210px; color: #1d2b45"
+            >?</span
+          >
+          <span class="qm" style="right: 46px; top: -8px; font-size: 150px; color: #233452">?</span>
+          <span class="qm" style="right: 150px; bottom: 24px; font-size: 96px; color: #35507c"
+            >?</span
+          >
+          <div class="ask">
+            <div class="who">from the customer</div>
+            <div class="bubble">Add a Clear button</div>
           </div>
         </div>
       </section>
       <section id="b1" data-beat="1">
-        <h2>
-          One example runs through the course:<br />
-          <span class="hl">a credit calculator</span>
-        </h2>
-        <div class="cols">
-          <div class="panel tall spread">
-            <h3>The request</h3>
-            <div class="ln">add a &ldquo;Clear&rdquo; button and explain errors</div>
-            <div class="ln">allow the term in years</div>
-            <div class="ln"><span class="hl">leave the formula unchanged</span></div>
+        <h2>Ask the right <span class="hl">questions</span>, with AI</h2>
+        <div class="ask-chip">Add a Clear button</div>
+        <div class="pairs">
+          <div class="pair">
+            <div class="q">What happens after invalid input?</div>
+            <div class="arr">&rarr;</div>
+            <div class="a">The old payment disappears.</div>
           </div>
-          <div class="panel tall spread">
-            <h3>The analyst writes</h3>
-            <div class="star">&starf; an Intent</div>
-            <div class="ln">the problem and the outcome</div>
-            <div class="ln">the boundaries: formula and fees stay out</div>
-            <div class="ln">the answers agreed with the initiator</div>
+          <div class="pair">
+            <div class="q">Two years — the same as 24 months?</div>
+            <div class="arr">&rarr;</div>
+            <div class="a">Yes. Same term, same payment.</div>
           </div>
-          <div class="panel tall spread">
-            <h3>How it is accepted</h3>
-            <div class="ln">
-              <span class="hl">120,000 ₽ at 0% for 12 months gives 10,000 ₽</span>
-            </div>
-            <div class="ln">changing the term clears the old payment</div>
-            <div class="ln">reset restores the initial values</div>
+          <div class="pair">
+            <div class="q">Anything stored or sent to the bank?</div>
+            <div class="arr">&rarr;</div>
+            <div class="a">No. Only the screen changes.</div>
           </div>
         </div>
-        <div class="fine">the calculator ships with the course</div>
       </section>
       <section id="b2" data-beat="2">
-        <h2>What you can do <span class="hl">after the course</span></h2>
-        <div class="cols">
-          <div class="panel tall spread">
-            <h3>After the course you can</h3>
-            <div class="ln">
-              <span class="hl">analyse requests</span>
-              <span class="note">with AI agents at work</span>
-            </div>
-            <div class="ln">
-              <span class="hl">write Markdown</span> <span class="note">and work in GitLab</span>
-            </div>
-            <div class="ln">
-              <span class="hl">run SDD</span> <span class="note">with OpenSpec</span>
-            </div>
-            <div class="ln">
-              <span class="hl">work to the analyst</span>
-              <span class="note">workspace standard</span>
-            </div>
+        <h2>Get requirements <span class="hl">anyone can check</span></h2>
+        <div class="fields">
+          <div class="field">
+            <div class="label">amount</div>
+            <div class="value">120,000 &#8381;</div>
           </div>
-          <div class="panel tall">
-            <h3>Six kits under stages/</h3>
-            <div class="rowlist tight spread">
-              <div class="row blue">
-                <div class="kind">Preparation: Markdown, Git, GitLab</div>
-              </div>
-              <div class="row blue"><div class="kind">Step 1 · Requirements in Git</div></div>
-              <div class="row blue"><div class="kind">Step 2 · Review and agree</div></div>
-              <div class="row blue"><div class="kind">Step 3 · Change with OpenSpec</div></div>
-              <div class="row amber"><div class="kind">Steps 4–5 · Product requirements</div></div>
-              <div class="row green"><div class="kind">Development workshop</div></div>
-            </div>
+          <div class="field">
+            <div class="label">rate</div>
+            <div class="value">0%</div>
+          </div>
+          <div class="field">
+            <div class="label">term</div>
+            <div class="value">12 months</div>
           </div>
         </div>
-        <div class="fine">each kit has its own checks</div>
+        <div class="equals">&darr;</div>
+        <div class="result">
+          <div class="money">10,000 &#8381;</div>
+          <div class="tick">&#10003;</div>
+        </div>
       </section>
       <section id="b3" data-beat="3">
-        <h2><span class="hl">Open the course</span> and try it today</h2>
-        <div class="big">
-          <div class="brow">
-            <span class="tick">&#10003;</span><b>open the course</b
-            ><span class="what">English &middot; Russian &middot; Hebrew</span>
+        <h2>
+          Free course. One worked example.<br />
+          <span class="hl">Three languages.</span>
+        </h2>
+        <div class="win">
+          <div class="chrome"><i></i><i></i><i></i></div>
+          <div class="leadbox">
+            <div class="lead">one worked example</div>
+            <div class="example">credit calculator</div>
           </div>
-          <div class="brow">
-            <span class="tick">&#10003;</span><b>start with the example</b
-            ><span class="what">request and answers &rarr; worked Intent</span>
+          <div class="langs">
+            <span class="pill on">English</span>
+            <span class="pill">&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;</span>
+            <span class="pill">&#1506;&#1489;&#1512;&#1497;&#1514;</span>
           </div>
-          <div class="brow">
-            <span class="tick">&#10003;</span><b>MIT license</b
-            ><span class="what">all learning material is open</span>
-          </div>
-          <div class="brow">
-            <span class="tick">&#10003;</span><b>source code</b
-            ><span class="what">github.com/apolenkov/ai-pdlc-learning-site</span>
-          </div>
+          <div class="open"><span class="tick">&#10003;</span>free and open</div>
         </div>
       </section>
     </main>
@@ -386,12 +454,12 @@
     <script>
       // Beat schedule: a beat plus how long to hold it. Four beats, each
       // drawn whole, no stepwise reveals, no identical neighbours, the
-      // assembly runs in VFR. A dense beat holds 2.9 s, the last 3.4 s;
-      // 12.1 s total, every frame at least 250 ms.
+      // assembly runs in VFR. Every beat holds 3.4 s, 13.6 s total, every
+      // frame at least 250 ms.
       const SHOW = [
-        { beat: 0, ms: 2900 },
-        { beat: 1, ms: 2900 },
-        { beat: 2, ms: 2900 },
+        { beat: 0, ms: 3400 },
+        { beat: 1, ms: 3400 },
+        { beat: 2, ms: 3400 },
         { beat: 3, ms: 3400 },
       ];
       const els = (sel) => [...document.querySelectorAll(sel)];
