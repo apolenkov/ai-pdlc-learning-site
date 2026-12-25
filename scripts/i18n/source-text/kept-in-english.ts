@@ -380,6 +380,7 @@ export const SCRIPT_CODE: ReadonlySet<string> = new Set([
   'QuotaExceededError',
   'RUB',
   'Tab',
+  'Unknown course guide: {0}',
   'Unknown route group: {0}',
   '[data-figure-pick], [data-figure-stepper]',
   'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
