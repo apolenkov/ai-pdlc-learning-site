@@ -9,6 +9,7 @@
 | Часть                                    | Где лежит                                                                                                          |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | Гайды, снимки экрана, примеры            | `docs/pages/sdlc-development/guides/`                                                                              |
+| Обложка README (гифка и её сцена)        | `docs/gif/`                                                                                                        |
 | Калькулятор                              | `docs/pages/sdlc-development/examples/`                                                                            |
 | Презентация SDD                          | `docs/pages/sdlc-development/analytics-process-sdd.html` и её части                                                |
 | Ресурсы                                  | `docs/pages/sdlc-development/corporate-resources.html` без списка людей, выдающих доступ                           |

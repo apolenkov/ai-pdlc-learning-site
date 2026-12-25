@@ -1,0 +1,463 @@
+<!doctype html>
+<!--
+  README cover scene (overview.gif). Four beats: why the course (a business
+  ask becomes checkable requirements in Git) -> the one worked example (the
+  credit calculator: request, Intent, acceptance) -> how the course keeps its
+  own promise (OpenSpec specs, practice kits, 1,100+ tests) -> the outcome for
+  the reader (large). Each thought is said once; no repeats between beats.
+
+  Wide 960x540 layout: every beat is filled panel-to-footer, no empty
+  columns or halves, the last beat is large text (nothing under 22px).
+  Every fact on a beat is confirmed by a file in this repository.
+
+  Deterministic: window.seek(k) draws beat k without animation. Four dense
+  beats, none identical to its neighbour. Dwell comes from SHOW: dense beats
+  2.9 s, the last 3.4 s, 12.1 s total, every frame at least 250 ms.
+  Capture: own browser session, one load per beat:
+    agent-browser --session <own-session> set viewport 960 540
+    agent-browser --session <own-session> open "file://$PWD/docs/gif/scene.html?k=K"  # K = 0..3
+    agent-browser --session <own-session> screenshot frame-K.png
+  Assembly: ffmpeg in VFR — a concat file with duration per beat without
+  repeating the last file, palettegen + paletteuse, -fps_mode vfr and
+  -final_delay 340 (delay is in hundredths of a second). Captured frames and
+  temporary files stay out of the repository.
+  Check: ffprobe -show_entries packet=duration_time — no delay under 0.25.
+  Live view: open the file with ?auto to run the real schedule.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Requirements analysis with AI — scene for the README gif</title>
+    <style>
+      :root {
+        --bg: #0b1220;
+        --panel: #131c2e;
+        --line: #24334d;
+        --ink: #eef3fb;
+        --dim: #9db0cc;
+        --accent: #6ea8fe;
+        --red: #ff6b6b;
+        --green: #4ade80;
+        --amber: #fbbf24;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 960px;
+        height: 540px;
+        overflow: hidden;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.35 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        padding: 12px 28px 9px;
+        border-bottom: 2px solid var(--line);
+      }
+      header .name {
+        font-size: 21px;
+        font-weight: 800;
+      }
+      header .name em {
+        font-style: normal;
+        color: var(--accent);
+      }
+      header .beatno {
+        font-size: 13px;
+        color: var(--dim);
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+      }
+      main {
+        position: relative;
+        height: 478px;
+      }
+      section {
+        position: absolute;
+        inset: 0;
+        padding: 20px 28px 40px;
+        display: none;
+        flex-direction: column;
+        gap: 16px;
+      }
+      section.live {
+        display: flex;
+      }
+      h2 {
+        font-size: 40px;
+        line-height: 1.15;
+        font-weight: 800;
+      }
+      h2 .hl {
+        color: var(--accent);
+      }
+      .cols {
+        display: flex;
+        gap: 16px;
+        flex: 1;
+        min-height: 0;
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+      }
+      .panel.wide {
+        flex: 1.15;
+      }
+      .panel.tall {
+        flex: 1;
+      }
+      /* Panel and list stretch top to bottom: nothing empty stays below. */
+      .panel.spread,
+      .rowlist.spread {
+        justify-content: space-between;
+      }
+      .panel h3 {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--dim);
+      }
+      .panel .star {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 2px;
+      }
+      .ln {
+        font-size: 18px;
+        line-height: 1.65;
+      }
+      .ln .hl {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .ln .note {
+        color: var(--dim);
+      }
+      .ln.small {
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      .stats {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        flex: 1.25;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 20px 28px;
+      }
+      .kicker {
+        font-size: 22px;
+        color: var(--dim);
+        font-weight: 700;
+      }
+      .bignum {
+        font-size: 88px;
+        font-weight: 800;
+        line-height: 1;
+        white-space: nowrap;
+      }
+      .bignum small {
+        font-size: 34px;
+        font-weight: 800;
+      }
+      .sub {
+        font-size: 26px;
+        color: var(--dim);
+        font-weight: 700;
+      }
+      .rowlist {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .rowlist.tight {
+        gap: 8px;
+      }
+      .row {
+        background: #16223a;
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--dim);
+        border-radius: 8px;
+        padding: 10px 14px;
+      }
+      .tight .row {
+        padding: 7px 14px;
+      }
+      .row.red {
+        border-left-color: var(--red);
+      }
+      .row.blue {
+        border-left-color: var(--accent);
+      }
+      .row.amber {
+        border-left-color: var(--amber);
+      }
+      .row.green {
+        border-left-color: var(--green);
+      }
+      .row .kind {
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .row .loc {
+        font-size: 13px;
+        color: var(--dim);
+        margin-top: 1px;
+      }
+      .row.green .kind {
+        color: var(--green);
+      }
+      .fine {
+        font-size: 14px;
+        color: var(--dim);
+      }
+      /* Last beat: the outcome full width, large, no empty field. */
+      .big {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .brow {
+        display: flex;
+        align-items: baseline;
+        gap: 16px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-left: 6px solid var(--green);
+        border-radius: 12px;
+        padding: 18px 26px;
+      }
+      .brow .tick {
+        color: var(--green);
+        font-size: 26px;
+        font-weight: 800;
+      }
+      .brow b {
+        font-size: 26px;
+        font-weight: 800;
+      }
+      .brow .what {
+        margin-left: auto;
+        font-size: 24px;
+        color: var(--dim);
+        white-space: nowrap;
+      }
+      footer {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0 28px;
+      }
+      footer i {
+        flex: 1;
+        height: 5px;
+        border-radius: 3px;
+        background: var(--line);
+      }
+      footer i.hot {
+        background: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="name">Requirements analysis <em>with AI</em></span>
+      <span class="beatno" id="beatno"></span>
+    </header>
+    <main>
+      <section id="b0" data-beat="0">
+        <h2>
+          Turn a business ask into<br />
+          <span class="hl">requirements you can check</span>
+        </h2>
+        <div class="cols">
+          <div class="panel wide spread">
+            <h3>What the course is</h3>
+            <div class="ln">
+              <span class="hl">requirements analysis</span>
+              <span class="note">— with AI agents at work</span>
+            </div>
+            <div class="ln">
+              <span class="hl">kept in Git</span> <span class="note">— Markdown, GitLab</span>
+            </div>
+            <div class="ln">
+              <span class="hl">spec-driven development</span>
+              <span class="note">— SDD and OpenSpec</span>
+            </div>
+            <div class="ln small note">an open course: all learning material is published</div>
+          </div>
+          <div class="panel tall">
+            <h3>The route you learn</h3>
+            <div class="rowlist spread">
+              <div class="row blue">
+                <div class="kind">business request</div>
+                <div class="loc">what the customer asked for</div>
+              </div>
+              <div class="row blue">
+                <div class="kind">Intent: problem, outcome, boundaries</div>
+                <div class="loc">answers agreed with the initiator</div>
+              </div>
+              <div class="row green">
+                <div class="kind">checkable requirements</div>
+                <div class="loc">kept in Git, with Markdown and GitLab</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="b1" data-beat="1">
+        <h2>
+          One example runs through the course:<br />
+          <span class="hl">a credit calculator</span>
+        </h2>
+        <div class="cols">
+          <div class="panel tall spread">
+            <h3>The request</h3>
+            <div class="ln small">add a &ldquo;Clear&rdquo; button and explain errors</div>
+            <div class="ln small">allow the term in years</div>
+            <div class="ln small"><span class="hl">leave the formula unchanged</span></div>
+          </div>
+          <div class="panel tall spread">
+            <h3>What the analyst writes</h3>
+            <div class="star">&starf; an Intent</div>
+            <div class="ln small">the problem and the outcome</div>
+            <div class="ln small">the boundaries: formula and fees stay out</div>
+            <div class="ln small">the answers agreed with the initiator</div>
+          </div>
+          <div class="panel tall spread">
+            <h3>How it is accepted</h3>
+            <div class="ln small">
+              <span class="hl">120,000 ₽ at 0% for 12 months gives 10,000 ₽</span>
+            </div>
+            <div class="ln small">changing the term clears the old payment</div>
+            <div class="ln small">reset restores the initial values</div>
+          </div>
+        </div>
+        <div class="fine">
+          the calculator ships with the course, with unit tests and mutation testing
+        </div>
+      </section>
+      <section id="b2" data-beat="2">
+        <div class="cols">
+          <div class="stats">
+            <div class="kicker">The repository follows the method it teaches</div>
+            <div class="bignum">1,100+ <small>tests</small></div>
+            <div class="sub">coverage floor: 85% lines, 88% branches</div>
+          </div>
+          <div class="panel tall">
+            <h3>How it holds up</h3>
+            <div class="rowlist tight spread">
+              <div class="row blue">
+                <div class="kind">openspec/: accepted specs and change proposals</div>
+              </div>
+              <div class="row blue">
+                <div class="kind">stages/: six starting kits of practice steps</div>
+              </div>
+              <div class="row amber">
+                <div class="kind">
+                  mutation testing (Stryker): calculator, build guard, course map
+                </div>
+              </div>
+              <div class="row green">
+                <div class="kind">
+                  the course teaches this method, and the repository follows it
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="b3" data-beat="3">
+        <h2><span class="hl">Open the course</span> and try it today</h2>
+        <div class="big">
+          <div class="brow">
+            <span class="tick">&#10003;</span><b>open the course</b
+            ><span class="what">English &middot; Russian &middot; Hebrew</span>
+          </div>
+          <div class="brow">
+            <span class="tick">&#10003;</span><b>run it on your Mac</b
+            ><span class="what">npm ci &middot; npm run build:site</span>
+          </div>
+          <div class="brow">
+            <span class="tick">&#10003;</span><b>MIT license</b
+            ><span class="what">all learning material is open</span>
+          </div>
+          <div class="brow">
+            <span class="tick">&#10003;</span><b>source code</b
+            ><span class="what">github.com/apolenkov/ai-pdlc-learning-site</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="dots"><i></i><i></i><i></i><i></i></footer>
+    <script>
+      // Beat schedule: a beat plus how long to hold it. Four beats, each
+      // drawn whole, no stepwise reveals, no identical neighbours, the
+      // assembly runs in VFR. A dense beat holds 2.9 s, the last 3.4 s;
+      // 12.1 s total, every frame at least 250 ms.
+      const SHOW = [
+        { beat: 0, ms: 2900 },
+        { beat: 1, ms: 2900 },
+        { beat: 2, ms: 2900 },
+        { beat: 3, ms: 3400 },
+      ];
+      const els = (sel) => [...document.querySelectorAll(sel)];
+      const marks = els('section').map((s) => ({ s, beat: +s.dataset.beat }));
+      window.FRAME_COUNT = SHOW.length;
+      window.seek = (k) => {
+        const frame = SHOW[Math.min(k, SHOW.length - 1)];
+        for (const b of marks) {
+          b.s.classList.toggle('live', b.beat === frame.beat);
+        }
+        document.getElementById('beatno').textContent = frame.beat + 1 + ' / 4';
+        els('#dots i').forEach((d, i) => d.classList.toggle('hot', i === frame.beat));
+      };
+      const wanted = Number((location.search.match(/[?&]k=(\d+)/) ?? [])[1]);
+      if (location.search.includes('auto')) {
+        let k = 0;
+        const tick = () => {
+          window.seek(k);
+          const ms = SHOW[k].ms;
+          k = (k + 1) % SHOW.length;
+          setTimeout(tick, ms);
+        };
+        tick();
+      } else {
+        window.seek(Number.isFinite(wanted) ? Math.min(wanted, SHOW.length - 1) : 0);
+      }
+    </script>
+  </body>
+</html>

@@ -8,6 +8,8 @@ An open course on requirements analysis with AI agents. An analyst learns to tur
 checkable requirements kept in Git, with Markdown, GitLab, spec-driven development (SDD) and OpenSpec.
 One fictional product runs through the whole course: a credit calculator.
 
+![Four frames: turn a business ask into requirements you can check; a credit calculator as the one course example; 1,100+ tests, openspec specs and six practice kits; open the course in English, Russian and Hebrew under an MIT license](docs/gif/overview.gif)
+
 [Open the course: English · Русский · עברית](https://apolenkov.github.io/ai-pdlc-learning-site/) · [По-русски ↓](#по-русски)
 
 ![From a customer request to checkable requirements in Git and OpenSpec](https://github.com/apolenkov/ai-pdlc-learning-site/releases/download/media-v1/10a590283fa6-demo.gif)
@@ -118,6 +120,8 @@ How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Курс «Учебный маршрут анализа»: путь аналитика от запроса бизнеса к проверяемым требованиям в Git.
 Markdown, Git, GitLab, SDD и OpenSpec на одном учебном примере — кредитном калькуляторе.
+
+![Four frames: turn a business ask into requirements you can check; a credit calculator as the one course example; 1,100+ tests, openspec specs and six practice kits; open the course in English, Russian and Hebrew under an MIT license](docs/gif/overview.gif)
 
 [Открыть курс](https://apolenkov.github.io/ai-pdlc-learning-site/) · [Исходники на GitHub](https://github.com/apolenkov/ai-pdlc-learning-site)
 
