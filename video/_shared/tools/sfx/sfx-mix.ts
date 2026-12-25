@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Video sound: SFX from video/_shared/sfx on top of the finished mp4's voiceover. The picture is not re-encoded.
-// node video/_shared/tools/sfx-mix.ts <film dir> <source.mp4> <out.mp4>
+// node video/_shared/tools/sfx/sfx-mix.ts <film dir> <source.mp4> <out.mp4>
 // Reads <film>/sfx.json, <film>/scenes.json, <film>/assets/vo/scene-NN.alignment.json; the master is brought to −16 LUFS (single standard),
 // true peak ≤ −1.5 dBTP (alimiter). Writes <out>.sfx.json next to it — the report for sfx-gate.ts.
 //
@@ -18,7 +18,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { isAlignment, isObject, isStrings, parseAs, readAs } from '../json-guards.ts';
+import { isAlignment, isObject, isStrings, parseAs, readAs } from '../../json-guards.ts';
 import {
   type Alignment,
   hoverByScene,
@@ -30,7 +30,7 @@ import {
 } from './sfx-plan.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const SFX = resolve(here, '../sfx');
+const SFX = resolve(here, '../../sfx');
 // subdrop and keys (typing.flac) are FLAC: same PCM, but WAV weighed more than the threshold.
 const SFX_FILES: Record<SfxKind, string> = {
   swipe: 'swipe.wav',

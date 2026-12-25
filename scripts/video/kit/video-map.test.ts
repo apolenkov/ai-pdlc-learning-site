@@ -7,7 +7,7 @@ import test from 'node:test';
 
 import names from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
 import route from '../../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
-import { GOALS, stops } from '../../../video/_shared/tools/build-map.ts';
+import { GOALS, stops } from '../../../video/_shared/tools/build/build-map.ts';
 import { writeRussianCourse } from './write-russian-course.ts';
 
 await test('генератор карты учитывает длительность заставки; без заставки карта видна сразу', () => {
@@ -18,7 +18,7 @@ await test('генератор карты учитывает длительно�
       fs.mkdirSync(join(dir, 'tools'));
       fs.mkdirSync(join(dir, 'compositions'));
       fs.copyFileSync(
-        join(root, 'video/_shared/tools/build-map.ts'),
+        join(root, 'video/_shared/tools/build/build-map.ts'),
         join(dir, 'tools/build-map.ts'),
       );
       fs.writeFileSync(join(dir, 'scenes.json'), JSON.stringify([{ n: '0m', duration: 9.6 }]));

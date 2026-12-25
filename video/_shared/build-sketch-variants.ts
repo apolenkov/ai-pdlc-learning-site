@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { bundle } from './tools/build-sketches.ts';
+import { bundle } from './tools/build/build-sketches.ts';
 
 const VARIANT = /^_shared\/variants\/([^/]+)\/kit\/sketches\.js$/u;
 const record = (file: string): Record<string, unknown> => {

@@ -64,14 +64,38 @@ const topFiles = (dir: string, root = ROOT) =>
   readdirSync(resolve(root.shared, dir))
     .filter((f) => !f.endsWith('.d.mts') && statSync(resolve(root.shared, dir, f)).isFile())
     .sort();
-const sharedSource = (rel: string, root = ROOT) => resolve(root.shared, rel);
+
+// Tools stand in subject subfolders of tools/; copies still go flat into film/tools,
+// so the manifest names `tools/<name>.ts` and the source is looked up by file name.
+const TOOL_FILE = /\.(?:ts|mts|js|mjs|cjs)$/u;
+const toolSources = (root = ROOT) => {
+  const walk = (dir: string): [string, string][] =>
+    readdirSync(resolve(root.shared, dir), { withFileTypes: true }).flatMap((entry) => {
+      if (entry.isDirectory()) return walk(`${dir}/${entry.name}`);
+      if (!TOOL_FILE.test(entry.name) || entry.name.endsWith('.d.mts')) return [];
+      return [[entry.name, `${dir}/${entry.name}`]];
+    });
+  const sources = new Map<string, string>();
+  for (const [name, path] of walk('tools').sort()) {
+    const rel = `tools/${name}`;
+    const previous = sources.get(rel);
+    if (previous !== undefined)
+      throw new Error(
+        `video/_shared/tools: имя ${name} встречается дважды (${previous} и ${path})`,
+      );
+    sources.set(rel, path);
+  }
+  return sources;
+};
+
+const sharedSource = (rel: string, root = ROOT) =>
+  resolve(root.shared, toolSources(root).get(rel) ?? rel);
 
 // Shared files that may be copied into reels; what a reel gets is defined by film-files.json.
 export const shared = (root = ROOT) =>
-  [
-    ...topFiles('tools', root).map((f) => `tools/${f}`),
-    ...topFiles('kit', root).map((f) => `kit/${f}`),
-  ].filter((rel) => !CROSS_FILM.test(rel));
+  [...toolSources(root).keys(), ...topFiles('kit', root).map((f) => `kit/${f}`)].filter(
+    (rel) => !CROSS_FILM.test(rel),
+  );
 
 /** Full copy list: source → place in the film. */
 export const copies = (root = ROOT) => {

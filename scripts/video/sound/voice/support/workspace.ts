@@ -73,8 +73,8 @@ export const workspace = async (): Promise<Workspace> => {
   );
   await mkdir(join(video, '_shared/tools'), { recursive: true });
   await Promise.all(
-    ['voice.ts', 'vo-normalize.ts', 'vo-gaps.ts', 'json2js.ts'].map((file) =>
-      cp(join(ROOT, 'video/_shared/tools', file), join(video, '_shared/tools', file)),
+    ['voice/voice.ts', 'voice/vo-normalize.ts', 'voice/vo-gaps.ts', 'build/json2js.ts'].map(
+      (file) => cp(join(ROOT, 'video/_shared/tools', file), join(video, '_shared/tools', file)),
     ),
   );
   // The directory as a whole: i1's voice.ts may have its own relative imports.

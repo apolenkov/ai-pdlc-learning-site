@@ -13,7 +13,7 @@ import {
   type SfxFileConfig,
   type SfxKind,
   timelineScenes,
-} from '../../../video/_shared/tools/sfx-plan.ts';
+} from '../../../video/_shared/tools/sfx/sfx-plan.ts';
 import { readIfExists } from '../../lib/read-if-exists.ts';
 import { COURSE_FILM_BLOCKS } from '../course-film/course-film-blocks.ts';
 

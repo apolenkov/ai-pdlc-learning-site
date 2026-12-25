@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
-const TOOL = resolve(ROOT, 'video/_shared/tools/build-poster.ts');
+const TOOL = resolve(ROOT, 'video/_shared/tools/build/build-poster.ts');
 
 type Run = { status: number | null; stderr: string; html: string };
 

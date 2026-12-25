@@ -10,7 +10,7 @@ import {
   type Runner,
   type RunResult,
   sha256Text,
-} from '../../../../video/_shared/tools/voice-only.ts';
+} from '../../../../video/_shared/tools/voice/voice-only.ts';
 
 export const FF_PROBE = '/x/ffprobe';
 export function sandbox() {
@@ -147,7 +147,7 @@ export function loadFixture() {
     readFileSync(
       join(
         import.meta.dirname,
-        '../../../../video/_shared/tools/voice-only.fixtures/r3-reference.json',
+        '../../../../video/_shared/tools/voice/voice-only.fixtures/r3-reference.json',
       ),
       'utf8',
     ),

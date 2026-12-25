@@ -8,7 +8,7 @@ import {
   type Runner,
   runVoiceOnly,
   sha256Text,
-} from '../../../../video/_shared/tools/voice-only.ts';
+} from '../../../../video/_shared/tools/voice/voice-only.ts';
 import {
   fake,
   FF_PROBE,

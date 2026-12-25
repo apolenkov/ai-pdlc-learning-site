@@ -8,7 +8,7 @@ import {
   planEvents,
   type SceneEntry,
   timelineScenes,
-} from '../../../video/_shared/tools/sfx-plan.ts';
+} from '../../../video/_shared/tools/sfx/sfx-plan.ts';
 
 const align = (text: string) => ({
   characters: [...text],

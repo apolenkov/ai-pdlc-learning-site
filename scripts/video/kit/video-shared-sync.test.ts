@@ -120,7 +120,7 @@ await test('сборка исключает скетч после очистки
   withSyncFixture((root) => {
     const film = join(root.video, 'alpha/film');
     const builder = 'tools/build-sketches.ts';
-    cpSync(join(ROOT.shared, builder), join(root.shared, builder));
+    cpSync(join(ROOT.shared, 'tools/build/build-sketches.ts'), join(root.shared, builder));
     writeFileSync(
       join(root.shared, 'film-files.json'),
       JSON.stringify({ alpha: [builder, 'kit/tokens.css'] }),
@@ -173,7 +173,7 @@ await test('после обновления со старой версии сб�
     writeFileSync(join(dir, 'local.svg'), '<svg>local</svg>');
     execFileSync('git', ['add', '--', 'assets/sketches/local.svg'], { cwd: film });
     const builder = 'tools/build-sketches.ts';
-    cpSync(join(ROOT.shared, builder), join(root.shared, builder));
+    cpSync(join(ROOT.shared, 'tools/build/build-sketches.ts'), join(root.shared, builder));
     writeFileSync(
       join(root.shared, 'film-files.json'),
       JSON.stringify({ alpha: [builder, 'kit/tokens.css'] }),

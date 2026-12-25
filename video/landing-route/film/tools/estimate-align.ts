@@ -48,7 +48,7 @@ for (const m of md.matchAll(/^\*\*(\d+)\. [^*]+\*\* (.+)$/gm)) {
       character_end_times_seconds: en,
     }),
   );
-  execFileSync('node', [`${root}/../../_shared/tools/json2js.ts`, 'align', file, nn], {
+  execFileSync('node', [`${root}/../../_shared/tools/build/json2js.ts`, 'align', file, nn], {
     stdio: 'ignore',
   });
   console.log(`scene-${nn}: слов ${words}, речь ${(lead + total).toFixed(2)} с`);

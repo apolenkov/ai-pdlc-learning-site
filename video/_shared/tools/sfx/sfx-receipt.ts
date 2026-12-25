@@ -4,7 +4,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
-import { hasCharacters, readAs } from '../json-guards.ts';
+import { hasCharacters, readAs } from '../../json-guards.ts';
 
 interface FileRef {
   path: string;

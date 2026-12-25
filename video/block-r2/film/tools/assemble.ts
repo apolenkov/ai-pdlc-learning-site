@@ -2,7 +2,7 @@
 // Finishing the final block-r2 video after a full render (part cards are overlays on scenes, so the film is rendered in full).
 //   npx --yes hyperframes@0.8.172 check
 //   npx --yes hyperframes@0.8.172 render --output renders/block-r2.raw.mp4 --video-frame-format png --fps 30 --resolution landscape --crf 20
-// "voice only" audio: build video/_shared/tools/voice-only.ts --from-render … --out-file block-r2.mp4
+// "voice only" audio: build video/_shared/tools/voice/voice-only.ts --from-render … --out-file block-r2.mp4
 // node tools/assemble.ts --plan # only check renders/block-r2.mp4 duration against scenes.json
 // node tools/assemble.ts # renders/block-r2-720p.mp4 (crf 31; mono master — audio copied) and renders/block-r2.sha256
 // A stereo master is not accepted: for "voice only" the audio is AAC-LC mono 48 kHz 128k, no second AAC 64k pass is applied.

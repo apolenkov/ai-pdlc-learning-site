@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // People and agent-robot sketches for landing reels, in the course-film style.
-// node video/_shared/tools/make-people.ts <film dir> → <film>/assets/sketches/*.svg (then: node tools/build-sketches.ts in film).
+// node video/_shared/tools/build/make-people.ts <film dir> → <film>/assets/sketches/*.svg (then: node tools/build-sketches.ts in film).
 // People come from ready course sketches block-0 (strokes class="s" pathLength="1"), the robot and pairs are assembled from them.
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const src = resolve(here, '../../block-0/film/assets/sketches');
+const src = resolve(here, '../../../block-0/film/assets/sketches');
 const out = resolve(process.argv[2] || '.', 'assets/sketches');
 mkdirSync(out, { recursive: true });
 

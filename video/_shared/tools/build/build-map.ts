@@ -13,7 +13,6 @@ const commonPath = [
   process.env.COURSE_NAMES
     ? resolve(dirname(resolve(process.env.COURSE_NAMES)), 'guides/renderer/common.ts')
     : '',
-  resolve(here, '../../../docs/pages/sdlc-development/guides/renderer/common.ts'),
   resolve(here, '../../../../docs/pages/sdlc-development/guides/renderer/common.ts'),
 ].find((path) => path && existsSync(path));
 if (!commonPath) throw new Error('Не найден общий модуль подписей маршрута');
