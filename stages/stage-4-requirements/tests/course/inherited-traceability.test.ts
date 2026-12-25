@@ -10,7 +10,7 @@ import {
   assertInheritedTraceability,
   type PlanningProvenance,
 } from "../../scripts/course/course-context.js";
-import { commitAll } from "../fixtures/git-fixtures.js";
+import { commitAll, gitEnv } from "../fixtures/git-fixtures.js";
 
 const run = promisify(execFile);
 
@@ -275,16 +275,19 @@ async function writeLateStartFiles(project: string, archivedBeforeImport: boolea
 
 async function withGitImportedProject(
   archiveBeforeImport: boolean,
+  provenanceCommitted: boolean,
   runProject: (project: string) => Promise<void>,
 ): Promise<void> {
   const project = await mkdtemp(resolve(tmpdir(), "inherited-traceability-git-"));
   try {
-    await run("git", ["init", "--quiet", project]);
+    await run("git", ["init", "--quiet", project], { env: gitEnv });
     await writeLateStartFiles(project, archiveBeforeImport);
     await commitAll(project, "template history before the import");
     await mkdir(dirname(resolve(project, provenanceOnDiskPath)), { recursive: true });
     await writeFile(resolve(project, provenanceOnDiskPath), "{}\n");
-    await commitAll(project, "personal import base records the provenance manifest");
+    if (provenanceCommitted) {
+      await commitAll(project, "personal import base records the provenance manifest");
+    }
     if (!archiveBeforeImport) {
       await writeSpecFile(
         project,
@@ -300,7 +303,7 @@ async function withGitImportedProject(
 }
 
 test("inherited traceability ignores template archives that were in the repository before the import", () =>
-  withGitImportedProject(true, async (project) => {
+  withGitImportedProject(true, true, async (project) => {
     await assert.rejects(
       assertInheritedTraceability(project, fullTable, provenance),
       new RegExp(`missing inherited requirement row for main specs: ${mergedRequirement}`, "u"),
@@ -309,9 +312,18 @@ test("inherited traceability ignores template archives that were in the reposito
   }));
 
 test("inherited traceability still exempts requirements archived after the import", () =>
-  withGitImportedProject(false, async (project) => {
+  withGitImportedProject(false, true, async (project) => {
     await assert.doesNotReject(
       assertInheritedTraceability(project, fullTable, provenance),
       "an archive created after the import must keep exempting the merged requirement",
+    );
+  }));
+
+test("inherited traceability treats archives in HEAD as pre-import while the provenance manifest is not committed yet", () =>
+  withGitImportedProject(true, false, async (project) => {
+    await assert.rejects(
+      assertInheritedTraceability(project, fullTable, provenance),
+      new RegExp(`missing inherited requirement row for main specs: ${mergedRequirement}`, "u"),
+      "an uncommitted manifest still dates every archive already in HEAD before the import",
     );
   }));

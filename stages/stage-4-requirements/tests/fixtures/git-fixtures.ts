@@ -3,21 +3,34 @@ import { promisify } from "node:util";
 
 export const run = promisify(execFile);
 
+/**
+ * Test Git runs must never inherit GIT_* variables: the pre-commit hook exports GIT_DIR,
+ * GIT_INDEX_FILE and friends, and `git init` or a commit here would then write into the
+ * checkout that launched the tests instead of into the temporary fixture repository.
+ */
+export const gitEnv: NodeJS.ProcessEnv = Object.fromEntries(
+  Object.entries(process.env).filter(([name]) => !name.startsWith("GIT_")),
+);
+
 export async function commitAll(repository: string, message: string): Promise<string> {
-  await run("git", ["-C", repository, "add", "."]);
-  await run("git", [
-    "-C",
-    repository,
-    "-c",
-    "user.name=Course Test",
-    "-c",
-    "user.email=course@example.invalid",
-    "commit",
-    "--quiet",
-    "-m",
-    message,
-  ]);
-  const { stdout } = await run("git", ["-C", repository, "rev-parse", "HEAD"]);
+  await run("git", ["-C", repository, "add", "."], { env: gitEnv });
+  await run(
+    "git",
+    [
+      "-C",
+      repository,
+      "-c",
+      "user.name=Course Test",
+      "-c",
+      "user.email=course@example.invalid",
+      "commit",
+      "--quiet",
+      "-m",
+      message,
+    ],
+    { env: gitEnv },
+  );
+  const { stdout } = await run("git", ["-C", repository, "rev-parse", "HEAD"], { env: gitEnv });
   return stdout.trim();
 }
 

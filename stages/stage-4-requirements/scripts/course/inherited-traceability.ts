@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { readdir, readFile } from "node:fs/promises";
+import { access, readdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 import type { PlanningProvenance } from "./planning-provenance.js";
@@ -119,12 +119,25 @@ type SpecTraceabilityContext = Readonly<{
   provenance: PlanningProvenance;
 }>;
 
+// A Git hook exports GIT_DIR, GIT_INDEX_FILE and friends; reading history with them inherited
+// would inspect the repository that launched the check instead of `projectRoot`.
+const localGitEnvironment: NodeJS.ProcessEnv = Object.fromEntries(
+  Object.entries(process.env).filter(([name]) => !name.startsWith("GIT_")),
+);
+
 function runGit(projectRoot: string, args: readonly string[]): Promise<string | undefined> {
   return new Promise((done) => {
-    execFile("git", ["-C", projectRoot, ...args], (error, stdout) => {
+    execFile("git", ["-C", projectRoot, ...args], { env: localGitEnvironment }, (error, stdout) => {
       done(error === null ? stdout : undefined);
     });
   });
+}
+
+async function provenanceManifestOnDisk(projectRoot: string): Promise<boolean> {
+  return access(resolve(projectRoot, provenancePath)).then(
+    () => true,
+    () => false,
+  );
 }
 
 /**
@@ -133,17 +146,18 @@ function runGit(projectRoot: string, args: readonly string[]): Promise<string | 
  * `2026-12-06-enforce-spec-centric-meta-contract` predate the import, so the requirements they
  * merged into the main spec are the imported ones and keep their own main-spec rows.
  * Without Git history the set stays empty and every date-prefixed archive is still considered.
+ * A manifest that exists in the tree but is not committed yet is the import itself waiting to
+ * be committed: then every archive already in HEAD predates it and counts as pre-import.
  */
 async function preImportArchiveEntries(projectRoot: string): Promise<ReadonlySet<string>> {
   const revList = await runGit(projectRoot, ["rev-list", "HEAD", "--", provenancePath]);
-  if (revList === undefined) return new Set();
-  const touched = revList.split("\n").filter((line) => line !== "");
-  const importSha = touched[touched.length - 1]?.trim();
-  if (importSha === undefined || importSha === "") return new Set();
+  const touched = (revList ?? "").split("\n").filter((line) => line !== "");
+  const importSha = touched[touched.length - 1]?.trim() ?? "";
+  if (importSha === "" && !(await provenanceManifestOnDisk(projectRoot))) return new Set();
   const listing = await runGit(projectRoot, [
     "ls-tree",
     "--name-only",
-    importSha,
+    importSha === "" ? "HEAD" : importSha,
     "--",
     `${changesArchiveRoot}/`,
   ]);

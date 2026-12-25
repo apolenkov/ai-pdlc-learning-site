@@ -7,7 +7,7 @@ import { test } from "node:test";
 import { promisify } from "node:util";
 
 import { activeChangeNames, planningTreeFiles } from "../../scripts/course/planning-tree.js";
-import { commitAll } from "../fixtures/git-fixtures.js";
+import { commitAll, gitEnv } from "../fixtures/git-fixtures.js";
 
 const run = promisify(execFile);
 
@@ -27,7 +27,7 @@ async function planningRepository(
   addEntry: (repository: string) => Promise<void>,
 ): Promise<{ repository: string; commit: string }> {
   const repository = await mkdtemp(resolve(tmpdir(), "planning-tree-"));
-  await run("git", ["init", "--quiet", repository]);
+  await run("git", ["init", "--quiet", repository], { env: gitEnv });
   await writePlanningTree(repository);
   await addEntry(repository);
   const commit = await commitAll(repository, "planning");
