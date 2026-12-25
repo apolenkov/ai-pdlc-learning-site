@@ -11,8 +11,10 @@ import {
   download,
   errorText,
   existingHash,
+  type FetchTools,
   matches,
   normalizePortablePath,
+  removeDirectory,
   SHORT_HASH_LENGTH,
 } from './guide-video-fetch-common.ts';
 import {
@@ -271,15 +273,10 @@ const unpackSourceArchive = async (task: SourceArchiveTask): Promise<string> => 
   return unpacked;
 };
 
-const removeWork = async (work: string): Promise<void> => {
-  // Cleanup must not replace the fetch result or its diagnostic.
-  await rm(work, { recursive: true, force: true }).catch(() => undefined);
-};
-
 const fetchMissingSources = async (
   plan: SourceFetchPlan,
   manifest: SourcesManifest,
-  downloadFile: typeof download,
+  tools: FetchTools,
 ): Promise<'present' | 'fetched'> => {
   if (plan.missing.length === 0) {
     await applyStaleRetirement(plan.target, plan.retirement);
@@ -291,7 +288,7 @@ const fetchMissingSources = async (
       work: prepared.work,
       url: prepared.url,
       manifest,
-      downloadFile,
+      downloadFile: tools.downloadFile,
     });
     await installMissingSources({
       unpacked,
@@ -302,7 +299,32 @@ const fetchMissingSources = async (
     await applyStaleRetirement(plan.target, plan.retirement);
     return 'fetched';
   } finally {
-    await removeWork(prepared.work);
+    // Cleanup must not replace the fetch result or its diagnostic.
+    await tools.remove(prepared.work).catch(() => undefined);
+  }
+};
+
+interface SourceFetchTask {
+  readonly root: string;
+  readonly tools: FetchTools;
+  readonly block?: string;
+}
+
+/** One sources fetch with the tools chosen by the caller: `fetchSources` uses it with the real ones. */
+export const runSourcesFetch = async (
+  task: SourceFetchTask,
+): Promise<'present' | 'fetched' | 'skipped'> => {
+  const block = task.block ?? 'block-0a';
+  try {
+    const manifest = await readSourcesManifest(task.root, block);
+    validateSourcesManifest(manifest);
+    const plan = await planSourceFetch(task.root, manifest, block);
+    return await fetchMissingSources(plan, manifest, task.tools);
+  } catch (error) {
+    process.stderr.write(
+      `fetch-guide-video: skipped, ${block} sources not available (${errorText(error)})\n`,
+    );
+    return 'skipped';
   }
 };
 
@@ -314,19 +336,8 @@ export const fetchSources = async (
   root = process.cwd(),
   downloadFile = download,
   block = 'block-0a',
-): Promise<'present' | 'fetched' | 'skipped'> => {
-  try {
-    const manifest = await readSourcesManifest(root, block);
-    validateSourcesManifest(manifest);
-    const plan = await planSourceFetch(root, manifest, block);
-    return await fetchMissingSources(plan, manifest, downloadFile);
-  } catch (error) {
-    process.stderr.write(
-      `fetch-guide-video: skipped, ${block} sources not available (${errorText(error)})\n`,
-    );
-    return 'skipped';
-  }
-};
+): Promise<'present' | 'fetched' | 'skipped'> =>
+  runSourcesFetch({ root, tools: { downloadFile, remove: removeDirectory }, block });
 
 /** Every block that has a tracked sources-manifest.json, or block-0a alone so that a missing manifest is still reported. */
 const hasSourcesManifest = async (root: string, name: string): Promise<boolean> => {

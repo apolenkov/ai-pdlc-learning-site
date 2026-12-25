@@ -28,7 +28,13 @@ import {
   sourcesManifestPath,
 } from '../player/guide-video/guide-video.ts';
 import { fixture, mp4 } from '../player/guide-video/guide-video-test-support.ts';
-import { fetchGuideVideo, fetchSources } from './fetch-guide-video.ts';
+import {
+  fetchGuideVideo,
+  fetchSources,
+  runSourcesFetch,
+  runVideoFetch,
+} from './fetch-guide-video.ts';
+import type { FetchTools } from './guide-video-fetch-common.ts';
 
 const run = promisify(execFile);
 
@@ -122,22 +128,39 @@ for (const [name, fetch] of [
 
   for (const content of [mp4, Buffer.from('a clip with a different size')]) {
     await test(`${name}: EACCES preserves an existing clip (${content.length} bytes)`, async (t) => {
-      if (process.platform === 'win32' || process.getuid?.() === 0) {
-        t.skip('chmod 000 does not enforce EACCES on Windows or for root');
-        return;
-      }
       const { root, target, download } = await fetchFixture(t, name);
       await writeFile(target, content);
-      await chmod(target, 0);
-      t.after(() => chmod(target, 0o600).catch(() => {}));
-      await assert.rejects(readFile(target), { code: 'EACCES' });
-      const diagnostic = captureFailure(t);
-      assert.equal(await fetch(root, download), 'skipped');
-      assert.equal(download.mock.callCount(), 0);
-      diagnostic(/EACCES/u);
-      assert.equal((await stat(target)).mode & 0o777, 0);
-      await chmod(target, 0o600);
-      assert.deepEqual(await readFile(target), content);
+      // Where file modes are enforced (Mac and Linux as an ordinary user), the read of the
+      // existing clip itself fails before a download even starts.
+      if (typeof process.getuid === 'function' && process.getuid() !== 0) {
+        await chmod(target, 0);
+        t.after(() => chmod(target, 0o600).catch(() => {}));
+        await assert.rejects(readFile(target), { code: 'EACCES' });
+        const failedRead = captureFailure(t);
+        assert.equal(await fetch(root, download), 'skipped');
+        assert.equal(download.mock.callCount(), 0);
+        failedRead(/EACCES/u);
+        assert.equal((await stat(target)).mode & 0o777, 0);
+        await chmod(target, 0o600);
+        assert.deepEqual(await readFile(target), content);
+        await assertNoTemps(root);
+      }
+      // Root and systems without modes cannot deny a read, so the same filesystem error arrives
+      // through the injectable download, and the existing clip must still survive untouched.
+      const foreign = Buffer.from('a different clip on disk');
+      await writeFile(target, foreign);
+      const denied = t.mock.fn(() =>
+        Promise.reject(
+          Object.assign(new Error(`EACCES: permission denied, open '${target}'`), {
+            code: 'EACCES',
+          }),
+        ),
+      );
+      const failedDownload = captureFailure(t);
+      assert.equal(await fetch(root, denied), 'skipped');
+      assert.equal(denied.mock.callCount(), 1);
+      failedDownload(/EACCES/u);
+      assert.deepEqual(await readFile(target), foreign);
       await assertNoTemps(root);
     });
   }
@@ -211,32 +234,35 @@ for (const [name, fetch] of [
   });
 
   await test(`${name}: cleanup failure does not replace the original error`, async (t) => {
-    if (process.platform === 'win32' || process.getuid?.() === 0) {
-      t.skip('directory permissions do not enforce cleanup failure on Windows or for root');
-      return;
-    }
     const { root } = await fetchFixture(t, name);
+    // The cleanup denial is injected, not simulated with file modes, so every machine (root and
+    // Windows included) proves the same thing: the download error survives and cleanup stays denied.
     let work: string | undefined;
+    const remove = t.mock.fn(() => Promise.reject(new Error('cleanup denied by the test')));
+    const tools: FetchTools = {
+      downloadFile: async (_url, part) => {
+        work = dirname(part);
+        await writeFile(part, 'partial download');
+        throw new Error('original download failure\nwith details');
+      },
+      remove,
+    };
     const diagnostic = captureFailure(t);
-    try {
-      assert.equal(
-        await fetch(root, async (_url, part) => {
-          work = dirname(part);
-          await writeFile(part, 'partial download');
-          await chmod(work, 0o500);
-          throw new Error('original download failure\nwith details');
-        }),
-        'skipped',
-      );
-      diagnostic(/original download failure with details/u);
-      assert.ok(work);
-      assert.equal((await readdir(work)).length, 1, 'cleanup was denied');
-    } finally {
-      if (work) {
-        await chmod(work, 0o700);
-        await rm(work, { recursive: true, force: true });
-      }
-    }
+    const result =
+      name === 'video'
+        ? await runVideoFetch({ root, tools })
+        : await runSourcesFetch({ root, tools });
+    assert.equal(result, 'skipped');
+    diagnostic(/original download failure with details/u);
+    assert.equal(remove.mock.callCount(), 1, 'the work directory cleanup was attempted');
+    assert.ok(work);
+    assert.deepEqual(
+      remove.mock.calls[0]?.arguments,
+      [work],
+      'cleanup was attempted on the work directory itself',
+    );
+    assert.equal((await readdir(work)).length, 1, 'cleanup was denied: the partial download stays');
+    await rm(work, { recursive: true, force: true });
     await assertNoTemps(root);
   });
 }

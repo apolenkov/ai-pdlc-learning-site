@@ -67,7 +67,7 @@
         const grp = [["код", t("Код,")], ["кеш", t("кеши")], ["ключи", t("ключи")]];
         const nrow = div("r6-abs r6-nrow", "", s1);
         const T_OUT = t("Прочитайте") + 0.1;
-        const chips = grp.map(([n, at], i) => {
+        grp.map(([n, at], i) => {
           const c = div("r6-no", `${X}${n}`, nrow);
           hide(c);
           fromIn(c, [{ x: 60 }, { scale: 0.7 }, { y: 30, filter: "blur(10px)" }][i], at, 0.6, i === 1 ? "back.out(2)" : "power3.out");

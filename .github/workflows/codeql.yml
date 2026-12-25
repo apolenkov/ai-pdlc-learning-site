@@ -1,7 +1,8 @@
-# Disabled on GitHub: gh workflow enable codeql.yml, then run it by hand.
 name: CodeQL
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '37 4 * * 1'
 permissions:
   contents: read
 jobs:

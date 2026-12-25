@@ -16,7 +16,7 @@
         const rise = (el, at, d = 0.55, y = 20) => tl.fromTo(el, { autoAlpha: 0, y }, { autoAlpha: 1, y: 0, duration: d, ease: E_OUT, immediateRender: false }, at);
         const pop = (el, at, d = 0.55) => tl.fromTo(el, { autoAlpha: 0, scale: 0.86 }, { autoAlpha: 1, scale: 1, duration: d, ease: POP, immediateRender: false }, at);
         const fade = (el, at, d = 0.4) => tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: d, immediateRender: false }, at);
-        const gray = tok("--k-text-2"), acc = tok("--k-accent"), ok = tok("--k-ok"), ln = tok("--k-line"), p2 = tok("--k-panel-2"), okt = tok("--k-ok-tint"), acct = tok("--k-accent-tint");
+        const gray = tok("--k-text-2"), acc = tok("--k-accent"), ok = tok("--k-ok"), ln = tok("--k-line"), p2 = tok("--k-panel-2"), okt = tok("--k-ok-tint");
         const CHECK = Kit.icons.check;
         const ARR = (c, w = 56, h = 30) => '<svg viewBox="0 0 56 30" fill="none" style="width:' + w + 'px;height:' + h + 'px"><path d="M3 15H49M39 5L50 15L39 25" stroke="' + c + '" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 

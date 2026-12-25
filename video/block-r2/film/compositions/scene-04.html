@@ -155,7 +155,7 @@
         pill.setAttribute("data-layout-allow-overlap", "");
         pill.innerHTML = 'stage-2-reset<span class="st"><i class="a">новая</i><i class="b">в форке</i></span>';
         s1.appendChild(pill);
-        const PX0 = 110, PY0 = 760, PX1 = FX + 28, PY1 = FY + 264;
+        const PX1 = FX + 28, PY1 = FY + 264;
         // чип сразу внутри карточки форка, слот пустым не показываем
         gsap.set(pill, { left: PX1, top: PY1, autoAlpha: 0 });
         Kit.popIn(S, pill, t("уходит") - 0.05, 0.5);

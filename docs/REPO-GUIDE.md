@@ -1,95 +1,155 @@
-# Руководство по репозиторию
+# Repository guide
 
-## Структура и источники
+## Folder map
 
-- Исходники сайта: `docs/pages/sdlc-development/`. Тексты гайдов — `guides/guide-stages.ts`, отрисовка — `guides/renderer/`.
-  Сборка (`scripts/guides/lesson-page.ts`) записывает готовый урок, крошки и полосу маршрута в HTML каждого языка.
-  В браузере работает только `guides/guide-data.ts`: копирование, схемы, раскрытие блоков. Словарь перевода урока
-  содержит лишь строки, которые ещё выводят скрипты (`scripts/i18n/page-dictionary.ts`).
-- `dist/` — только результат сборки, не правится вручную и не коммитится. `guides/metarepository.html` не существует в исходниках:
-  страница собирается из `guides/metarepository.md` и всех частей каталога `guides/metarepository/`.
-- Карта курса на `guides/intent.html` тоже не в странице: между пустыми маркерами `<!-- course-map:start/end -->`
-  сборка вставляет генерируемую часть `guides/intent/course-map.html` (пишет `scripts/site/navigation/course-map/course-map.ts --write`),
-  чтобы страница оставалась ниже лимита agent-size-guard. Правьте страницу, часть не трогайте.
-  Так же устроена карта на `guides/index.html`: часть `guides/index/course-map.html`.
-- Большие страницы (`guides/index.html`, `corporate-resources.html`, `intent-maturity-map.html`,
-  `analytics-process-sdd.html`) — каркас и части: маркер `<!-- page-part: имя -->` в каркасе сборка заменяет
-  файлом `<страница>/имя` без одного завершающего перевода строки. Правьте каркас или часть; выросшую часть
-  делите на две. Каждый HTML-исходник и каждая часть — не больше 20 000 байт (тест `scripts/site/build/pages/page-parts.test.ts`).
-  Тесты читают страницу целиком через `readPageSource` из `scripts/site/build/pages/page-parts.ts`, не каркас.
-- Роли и термины правьте в `scripts/help-reference/`. Затем запустите `npm run help:build`, чтобы обновить `roles.html`, `glossary.html`, `reading.html` и их части. Статьи страницы «Что почитать» — в `scripts/help-reference/reading/reading-articles.ts`, подбор по шагам — в `reading-lists.ts`.
-- Тексты шагов учебников лежат в `guides/content/**/*.ts`: один модуль на шаг, модуль этапа собирает шаги.
-  Модуль не больше 20 000 байт (лимит agent-size-guard, тест `scripts/guides/guide-content-size.test.ts`):
-  выросший шаг выносите в новый модуль, крупный рисунок или длинное поле шага — в свой файл.
-- Узкий вид схемы сборка делает сама из подписей SVG с `data-narrow` (`scripts/guides/figures/figure-flow.ts`), второй раз слова
-  не пишутся. Правила разметки — в `DESIGN-MEDIA.md`. Схемы, которые на телефоне ещё листаются вбок, перечислены в
-  `scripts/guides/figures/pending-figures/`; тест `scripts/guides/figures/figure-flow.test.ts` не даёт добавить новую.
-- Стили guides правятся в частях `guides/learning-enhancements/*.css`: `learning-enhancements.css` собирается
-  из них и в дереве исходников его нет; новый файл-часть добавляйте в `scripts/site/build/learning-enhancements-css.ts`
-  и в `guideOrder` теста `scripts/site/layout/styles/stylesheet-part-order.test.ts`.
-- Общая навигация задаётся в `scripts/site/navigation/site-navigation-contract.ts`. После изменения запустите
+```text
+docs/pages/sdlc-development/   course site sources (HTML, CSS, TypeScript), written in English
+├─ guides/                     the learning route: introduction, course steps, practicum, Git and Markdown guide
+│  ├─ guide-stages.ts          texts and steps of every guide (data)
+│  ├─ renderer/                lesson rendering: the build writes the finished text into the HTML
+│  ├─ guide-data.ts            guide page behavior in the browser: copying, diagrams, expanding blocks
+│  ├─ assets/ examples/        screenshots and learning examples
+│  └─ metarepository.md + metarepository/  the metarepository technical guide
+├─ examples/credit-calculator.*  starting version of the learning calculator
+├─ corporate-resources.html    systems and tools the course steps need
+├─ harness-levels.html         harness levels and Dark Factory (from the basics to a factory)
+└─ analytics-process-sdd.html  SDD and OpenSpec in seven slides
+standards/sdlc-analysis-standard/  the analyst workspace standard and its checks
+stages/                        learning kits of the practice steps (once separate repositories), each with its own checks
+skills/setup-analysis-workspace/   learning skill for preparing the workspace
+skills/course-video/           course film production rules
+video/                         film sources: scenes, storyboards, captions; voice-over and mp4 outside Git
+data/i18n/                     translations from English: ru/ and he/, a folder named after the page, a part-number file
+scripts/                       site build, preview and checks; a test sits next to the code
+├─ site/                       build: build and preview; navigation: menus and the course map;
+│                              pages: single pages; layout: markup
+├─ guides/                     guides: data, text rules, the step contract, styling
+├─ lessons/                    step lessons: architecture, testing, release, observation
+├─ help-reference/             roles and glossary
+├─ maturity-content/           maturity map data
+├─ video/                      captions, course films, players, release download, sound
+├─ i18n/                       page translation and the language switch
+├─ gates/                      checks before a commit and before a push
+├─ lib/                        shared helpers and test support
+└─ learner-guide-types.ts      guide types; the path is fixed, do not move it
+openspec/                      requirements for this repository: accepted specs and change proposals
+docs/decisions/                architecture decision records (ADR)
+docs/COURSE-RULES.md           course style rules (checked by npm test)
+AGENTS.md                      rules for AI agents editing the repository
+dist/                          build output (never committed)
+```
+
+## Structure and sources
+
+- Site sources: `docs/pages/sdlc-development/`. Guide texts live in `guides/guide-stages.ts`, rendering in
+  `guides/renderer/`. The build (`scripts/guides/lesson-page.ts`) writes the finished lesson, the breadcrumbs and
+  the route bar into the HTML of every language. Only `guides/guide-data.ts` runs in the browser: copying,
+  diagrams, expanding blocks. The lesson's translation dictionary holds only the lines scripts still print
+  (`scripts/i18n/page-dictionary.ts`).
+- `dist/` is build output only: never edit it by hand, never commit it. `guides/metarepository.html` does not
+  exist in the sources: the page is built from `guides/metarepository.md` and every part of the
+  `guides/metarepository/` folder.
+- The course map on `guides/intent.html` is not in the page either: between the empty `<!-- course-map:start/end -->`
+  markers the build inserts the generated part `guides/intent/course-map.html` (written by
+  `scripts/site/navigation/course-map/course-map.ts --write`), so the page stays under the agent-size-guard limit.
+  Edit the page, leave the part alone. The map on `guides/index.html` works the same way: the part is
+  `guides/index/course-map.html`.
+- Large pages (`guides/index.html`, `corporate-resources.html`, `intent-maturity-map.html`,
+  `analytics-process-sdd.html`) are a shell plus parts: the build replaces each `<!-- page-part: name -->` marker
+  in the shell with the file `<page>/name`, without one trailing newline. Edit the shell or the part; split a part
+  that has grown. Every HTML source and every part is at most 20,000 bytes (test
+  `scripts/site/build/pages/page-parts.test.ts`). Tests read a whole page through `readPageSource` from
+  `scripts/site/build/pages/page-parts.ts`, not the shell.
+- Edit roles and terms in `scripts/help-reference/`. Then run `npm run help:build` to update `roles.html`,
+  `glossary.html`, `reading.html` and their parts. The articles of the "Reading" page live in
+  `scripts/help-reference/reading/reading-articles.ts`, the per-step picks in `reading-lists.ts`.
+- Textbook step texts live in `guides/content/**/*.ts`: one module per step, a stage module assembles the steps.
+  A module is at most 20,000 bytes (the agent-size-guard limit, test `scripts/guides/guide-content-size.test.ts`):
+  move a grown step to a new module, a large figure or a long step field to a file of its own.
+- The build creates the narrow view of a diagram itself from the SVG labels with `data-narrow`
+  (`scripts/guides/figures/figure-flow.ts`): words are never written twice. Markup rules: `DESIGN-MEDIA.md`.
+  Diagrams that still scrolled sideways on a phone were listed in `scripts/guides/figures/pending-figures/`; on
+  2026-12-24 the last of them got its narrow view and the folder was removed. The test
+  `scripts/guides/figures/figure-flow.test.ts` stops a new one from appearing.
+- Guides styles are edited in the parts `guides/learning-enhancements/*.css`: `learning-enhancements.css` is built
+  from them and does not exist in the source tree; add a new part file to
+  `scripts/site/build/learning-enhancements-css.ts` and to `guideOrder` in the test
+  `scripts/site/layout/styles/stylesheet-part-order.test.ts`.
+- Shared navigation is defined in `scripts/site/navigation/site-navigation-contract.ts`. After a change run
   `node scripts/site/navigation/update-site-navigation.ts`.
-- Прежние MP4 уроков и главной сборка скачивает и сверяет, но на сайт не кладёт: плееры открывают ролики курса
-  (`scripts/video/course-film/replaced-films.ts`). Постеры прежних уроков на сайт тоже не кладутся.
-- Новый скрипт кладите в папку его предмета в `scripts/` (список — в [README](../README.md)), тест — рядом с кодом.
-  `npm test` находит `*.test.ts` в любой вложенной папке `scripts/`.
-- Исходный язык страниц — английский. Переводы лежат в `data/i18n/ru/` и `data/i18n/he/`, ключ — английская фраза.
-  Каталог страницы — папка с путём страницы: `guides/s1-git.html` → `data/i18n/ru/guides/s1-git/`; часть — файл
-  с двузначным номером (`01.json`), загрузчик читает части по номерам. Каталог больше 12 частей хранит части в папках
-  соседних номеров (`guides/s4-product/09-15/10.json`). Общий для нескольких страниц текст лежит в `shared/`; каталоги
-  текстов вне папок страниц называет загрузчик `scripts/i18n/edition/catalogs.ts` — так, модули шагов урока `p2-git`
-  тоже читаются из `guides/p2-git/`. Если у одной английской фразы несколько русских текстов, место называет ключ
-  с контекстом: `Problem and outcome ⟵ текст перед фразой`. На иврите такой ключ действует только для текста собранной
-  страницы: текст, который рисует браузер (тело урока), ищется по одной фразе.
-- Пары файлов: `intent.md` — английский, `intent.ru.md` — русский, `intent.he.md` — иврит; так же `.html`, `.svg`, `.docx`.
-- Русскую версию сборка получает из тех же модулей: `scripts/i18n/edition/` подставляет русский текст при чтении исходника.
-  Тест русской версии начинается с `import '…/i18n/edition/russian.ts'`, запуск одного такого теста:
-  `node --import ./scripts/i18n/edition/register.ts --test <файл>`.
-- Где в исходниках страниц остаётся русский текст (коды шагов, команды и файлы учебного репозитория, ролики), перечисляет
-  `scripts/i18n/source-text/english-source.test.ts`.
-- Ролики сняты на русском: названия для них пишет `npm run video:names`.
-- Маршруты сайта перечислены в `scripts/site/build/pages/pages-route-manifest.ts`, ресурсы гайдов — в `scripts/guides/guide-content.ts`.
-  Новая страница или файл, которых нет в этих списках, не попадут в сайт: сборка и тесты это проверяют.
+- The build downloads and verifies the old lesson and landing MP4s but does not put them on the site: the players
+  open the course films (`scripts/video/course-film/replaced-films.ts`). Old lesson posters do not go to the site
+  either.
+- Put a new script in the folder of its subject under `scripts/` (the list is in the [folder map](#folder-map)), the
+  test next to the code. `npm test` finds `*.test.ts` in any nested folder of `scripts/`.
+- The source language of the pages is English. Translations live in `data/i18n/ru/` and `data/i18n/he/`, keyed by
+  the English phrase. A page's catalog is a folder named after the page path: `guides/s1-git.html` →
+  `data/i18n/ru/guides/s1-git/`; a part is a two-digit file (`01.json`), and the loader reads parts by number. A
+  catalog with more than 12 parts keeps its parts in sibling-number folders
+  (`guides/s4-product/09-15/10.json`). Text shared by several pages lives in `shared/`; the loader
+  `scripts/i18n/edition/catalogs.ts` names the catalogs of texts kept outside page folders — that is how the step
+  modules of the `p2-git` lesson are read from `guides/p2-git/` too. When one English phrase has several Russian
+  texts, the key names the place: `Problem and outcome ⟵ text before the phrase`. In Hebrew such a key works only
+  for text of the built page: text the browser draws (the lesson body) is looked up by the phrase alone.
+- File pairs: `intent.md` is English, `intent.ru.md` Russian, `intent.he.md` Hebrew; the same for `.html`, `.svg`,
+  `.docx`.
+- The build derives the Russian edition from the same modules: `scripts/i18n/edition/` substitutes Russian text
+  while the source is read. A Russian-edition test starts with `import '…/i18n/edition/russian.ts'`; run one such
+  test as `node --import ./scripts/i18n/edition/register.ts --test <file>`.
+- `scripts/i18n/source-text/english-source.test.ts` lists where page sources still keep Russian text (step codes,
+  commands and files of the learning repository, films).
+- Films are shot in Russian: `npm run video:names` writes their titles.
+- Site routes are listed in `scripts/site/build/pages/pages-route-manifest.ts`, guide resources in
+  `scripts/guides/guide-content.ts`. A new page or file missing from these lists will not reach the site: the
+  build and the tests check it.
 
-- Крупные картинки сайта и роликов перечислены в `scripts/video/release/media-images.json` (путь, размер, sha256), их копии лежат в GitHub Release `course-images-v1`. Недостающие на место кладет `npm run media:fetch`; он сам запускается перед `video:prepare` и `build:site`. Чтобы заменить картинку, загрузите новую в релиз под именем `<первые 12 знаков sha256>-<имя>` (`gh release upload course-images-v1 <файл>`) и обновите ее строку в перечне: пока этого нет, загрузка останавливается и файл не трогает;
-- Учебные комплекты шагов лежат в `stages/`: шесть папок, прежде отдельных репозиториев, влитых вместе с историей (хэши
-  коммитов прежние, на них ссылаются гайды). У каждой свои проверки и правила: корневой `npm test` проверок внутри папок
-  не запускает, а лишь сверяется с ними
+- Large site and film images are listed in `scripts/video/release/media-images.json` (path, size, sha256); their
+  copies live in the GitHub Release `course-images-v1`. `npm run media:fetch` places missing ones back; it runs
+  itself before `video:prepare` and `build:site`. To replace an image, upload the new one to the release under the
+  name `<first 12 characters of sha256>-<name>` (`gh release upload course-images-v1 <file>`) and update its line
+  in the list: until you do, the download stops and the file stays untouched;
+- The learning kits of the practice steps live in `stages/`: six folders, once repositories of their own, merged
+  in with history (commit hashes are the old ones, and the guides link to them). Each keeps its own checks and
+  rules: the root `npm test` does not run the checks inside those folders, it only reconciles with them
   (`scripts/gates/repository/stages-ci.test.ts`, `scripts/gates/quality-gates.test.ts`,
-  `scripts/guides/course-sources.test.ts`); часть тестов внутри папок запускает корневая команда
-  `npm run test:stages`; сами папки целиком проверяет
-  `.github/workflows/stages.yml` (на GitHub отключён, включить: `gh workflow enable stages.yml`). Слияние такого изменения — обычное (merge commit), не squash и не rebase.
-  Как выгрузить комплект отдельным репозиторием — в [stages/README.md](../stages/README.md).
-- Ролики: исходники в `video/block-*`; озвучка и mp4 вне Git, в GitHub Release `media-v1` (sha256 — в `sources-manifest.json` и `video-manifest.json`). Озвучку на место кладет `npm run video:fetch-sources`. Общие файлы роликов лежат один раз в `video/_shared`; перед открытием или сборкой ролика выполните `npm run video:prepare` (копии не коммитятся), проверка — `npm run video:check`. Не коммитьте mp4, озвучку и рендеры;
-  правила производства — `skills/course-video/SKILL.md`.
-- Ролик с полем `"delivery": "hls"` в `course-film.json` сборка отдаёт как одну картинку и две звуковые дорожки,
-  нарезанные из той же пары MP4 без перекодирования (`scripts/video/course-film/course-film-hls.ts`, нужен `ffmpeg`).
+  `scripts/guides/course-sources.test.ts`); the root command `npm run test:stages` runs some of the tests inside
+  the folders; the whole folders are checked by `.github/workflows/stages.yml` (disabled on GitHub, enable it with
+  `gh workflow enable stages.yml`). Merge such a change the plain way (merge commit), not squash and not rebase.
+  How to export a kit as a repository of its own: [stages/README.md](../stages/README.md).
+- Films: sources in `video/block-*`; voice-over and mp4 live outside Git, in the GitHub Release `media-v1`
+  (sha256 in `sources-manifest.json` and `video-manifest.json`). `npm run video:fetch-sources` places the voice-over
+  back. Shared film files live once in `video/_shared`; before opening or building a film run
+  `npm run video:prepare` (the copies are not committed), check with `npm run video:check`. Do not commit mp4,
+  voice-over or renders; production rules: `skills/course-video/SKILL.md`.
+- For a film with `"delivery": "hls"` in `course-film.json` the build serves one image and two audio tracks cut
+  from the same MP4 pair without re-encoding (`scripts/video/course-film/course-film-hls.ts`, needs `ffmpeg`).
 
-## Источник текстов курса
+## Where course texts live
 
-Тексты курса правят только здесь:
+Course texts are edited only here:
 
 - `docs/pages/sdlc-development/guides/content/`;
-- `docs/pages/sdlc-development/guides/metarepository.md` и
+- `docs/pages/sdlc-development/guides/metarepository.md` and
   `docs/pages/sdlc-development/guides/metarepository/`;
 - `docs/pages/sdlc-development/guides/guide-stages.ts`;
 - `scripts/learner-guide-types.ts`;
 - `standards/sdlc-analysis-standard/templates/`.
 
-Копии этих путей в закрытой сборке не правят вручную: их обновляют из этого репозитория.
-Копию сверяют с этим репозиторием на одном коммите. Сайт публикуется только из этого
-репозитория. Причина и границы решения:
-[ADR 2026-12-11](decisions/single-course-source.md).
+The copies of these paths in the closed build are not edited by hand: they are updated from this repository.
+A copy is compared with this repository at one commit. The site is published only from this repository.
+Reason and limits of the decision: [ADR 2026-12-11](decisions/single-course-source.md).
 
-## Рабочие копии и навыки OpenSpec
+## Working copies and OpenSpec skills
 
-- Храните рабочие копии в `.worktrees/<ветка>` внутри репозитория. Этот каталог указан в `.gitignore`. Не создавайте рабочие копии в `/tmp`.
-- После слияния удаляйте worktree и ветку. Незавершённую работу сохраняйте в коммите.
-- Команда `openspec init --tools codex,claude --scope project` восстанавливает в рабочей копии маршрутизатор `openspec`, навыки `openspec-*` в `.agents/skills/` и ссылки в `.claude/skills/`. Не добавляйте их в Git.
+- Keep working copies in `.worktrees/<branch>` inside the repository. The folder is in `.gitignore`. Do not
+  create working copies in `/tmp`.
+- After a merge delete the worktree and the branch. Save unfinished work in a commit.
+- `openspec init --tools codex,claude --scope project` restores in a working copy the `openspec` router, the
+  `openspec-*` skills in `.agents/skills/` and the links in `.claude/skills/`. Do not add them to Git.
 
-## Команды
+## Commands
 
-Для сборки и проверки сайта из исходников нужен Node.js 26 или новее.
+Building and checking the site from the sources needs Node.js 26 or newer.
 
 ```sh
 npm ci
@@ -99,4 +159,9 @@ npm test
 npm run typecheck
 ```
 
-По ходу работы запускайте `npm test` и `npm run typecheck`, перед pull request — полный прогон `npm run check:full`. Прогон разбит на именованные части (`tests`, `stages`, `site`, перечень в `.full-parts.json`), каждая не дольше 10 минут; `check:full` запускает их по две одновременно, одна часть — `npm run check:full:<часть>`. Менялся файл из `mutate` любого `stryker*.json`, его тесты или сам `stryker*.json` — нужен и `npm run check:mutation` (правило — в [CONTRIBUTING.md](CONTRIBUTING.md)). Хуки Git (`lefthook`) не обходите.
+As you work, run `npm test` and `npm run typecheck`; before a pull request run the full `npm run check:full`. The
+run is split into named parts (`tests`, `stages`, `site`, the list is in `.full-parts.json`), each under 10
+minutes; `check:full` runs them two at a time, one part alone runs with `npm run check:full:<part>`. If a file
+listed in `mutate` of any `stryker*.json`, its tests or the `stryker*.json` itself changed, `npm run
+check:mutation` is required too (the rule is in [CONTRIBUTING.md](../CONTRIBUTING.md)). Do not bypass Git hooks
+(`lefthook`).

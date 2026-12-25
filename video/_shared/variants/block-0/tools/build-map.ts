@@ -7,6 +7,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const loadNames = (): Names =>
   JSON.parse(
@@ -235,5 +237,3 @@ type Names = {
   groups: unknown;
   guides: Record<string, { gain?: string }>;
 };
-
-declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };

@@ -70,7 +70,6 @@ const posterHtml = (brand: unknown) => `<template id="scene-poster-template">
         const card = el("p-card");
         card.appendChild(Object.assign(document.createElement("div"), { className: "p-grid" }));
         card.appendChild(Object.assign(document.createElement("div"), { className: "p-frame" }));
-        const parts = [card];
         el("p-kicker", ${J(cfg.kicker)}); el("p-rule");
         el("p-title", ${J(cfg.title)});
         ${cfg.lead ? `const lead = el("p-lead", ${J(cfg.lead)}); lead.style.top = "640px";` : ''}

@@ -1,33 +1,37 @@
-# Архитектора зовут по признаку через @, решение — design.md в папке изменения
+# An architect is called by a signal with an @, the answer is a design.md in the change folder
 
-- Статус: принято владельцем 16.10.2026
-- Контекст: вопросы ревьюера курса о том, когда звать архитектора; OpenSpec change `require-architecture-review-header`
+- Status: accepted by the owner, 16.10.2026
+- Context: questions from the course reviewer about when to call in an architect; OpenSpec change
+  `require-architecture-review-header`
 
-## Контекст
+## Context
 
-Архитектор по умолчанию не читает каждую спецификацию, а привлечение его раньше никак не фиксировалось:
-остаётся ли оно «за кадром», где лежит его решение и как файл попадает в репозиторий — было неясно.
-Фоновый факт: в бесплатной редакции GitLab нет правил одобрения и автосброса, одобрение само не снимается.
+By default the architect does not read every specification, and involving them earlier left no record: whether it
+stayed off the record, where their decision lives and how the file reaches the repository was unclear. Background:
+the free GitLab tier has no approval rules and no auto-reset, an approval is not withdrawn by itself.
 
-## Решение
+## Decision
 
-- Архитектор не читает каждую спецификацию. При признаке (данные, интеграции, безопасность,
-  производительность) или споре аналитик зовёт его через `@` в комментарии MR с названием признака.
-- В шапке `specification.md` — обязательное поле «Архитектурный разбор»: `не требуется` |
-  `запрошен (<признак>)` | `design.md: <ссылка>`; проверка стандарта (`make validate`) требует это поле.
-- `design.md` пишет архитектор в папке того же изменения: своя ветка от ветки изменения → MR
-  в ветку изменения (паттерн «из ветки шага 2 в ветку шага 1»); аналитик комментирует соответствие.
-- После правок: `push` в ту же ветку → «Запросить повторное ревью» → ответы в нитях и «Решить нить» →
-  менеджер снимает одобрение и одобряет заново последнюю версию (попросить через `@`).
-- Рекомендация командам: включить «Все нити должны быть решены» (Settings → Merge requests) — есть в Free.
+- The architect does not read every specification. On a signal (data, integrations, security, performance) or a
+  dispute the analyst calls them with an `@` mention in an MR comment, naming the signal.
+- The header of `specification.md` carries a mandatory "Architecture review" field: `not needed` |
+  `requested (<signal>)` | `design.md: <link>`; the standard's validation (`make validate`) requires the field.
+- The architect writes `design.md` in the folder of the same change: their own branch off the change branch → an
+  MR into the change branch (the "from the step-2 branch into the step-1 branch" pattern); the analyst comments
+  on the fit.
+- After edits: `push` to the same branch → "Request re-review" → answers in the threads and "Resolve thread" →
+  the manager withdraws the approval and approves the latest version again (ask with an `@`).
+- Recommendation to teams: turn on "All threads must be resolved" (Settings → Merge requests) — available in Free.
 
-## Последствия
+## Consequences
 
-- Приёмка: одно одобрение менеджера + комментарии аналитика и техлида; архитектор — по признакам.
-- Шаблон без поля «Архитектурный разбор» не проходит проверку стандарта.
-- Видео и корпоративные репозитории вне изменения; ссылки на решения (`design.md`) не проверяются на доступность.
+- Acceptance: one manager approval plus comments from the analyst and the tech lead; the architect joins by
+  signals.
+- A template without the "Architecture review" field fails the standard's validation.
+- Films and corporate repositories stay out of the change; links to decisions (`design.md`) are not checked for
+  availability.
 
-## Ссылки
+## Links
 
-- [OpenSpec change `require-architecture-review-header`](https://github.com/apolenkov/ai-pdlc-learning-site/tree/c1c7391/openspec/changes/archive/2026-12-06-require-architecture-review-header), требования — `openspec/specs/architecture-review/spec.md`
+- [OpenSpec change `require-architecture-review-header`](https://github.com/apolenkov/ai-pdlc-learning-site/tree/c1c7391/openspec/changes/archive/2026-12-06-require-architecture-review-header), requirements in `openspec/specs/architecture-review/spec.md`
 - `standards/sdlc-analysis-standard/templates/specification.md`, `tools/standard-cli.ts`

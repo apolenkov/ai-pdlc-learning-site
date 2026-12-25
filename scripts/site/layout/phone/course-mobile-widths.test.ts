@@ -155,11 +155,13 @@ const lessonFilmAvailability = async (t: TestContext): Promise<Map<string, boole
       if (audioLocale) expectedFilms.add(file);
     }
     for (const file of expectedFilms)
-      await t.test(`${spec.page}: #lesson-video (${file})`, async (film) => {
-        if (!localFilms.has(file)) {
-          film.skip('Local film missing');
-          return;
-        }
+      await t.test(`${spec.page}: #lesson-video (${file})`, async () => {
+        // A missing film is an error, not a skip: scripts/gates/test-run-reporter.ts lists no skips,
+        // so a silent one would only reject the whole run later. Fetch the films first: video:fetch.
+        assert.ok(
+          localFilms.has(file),
+          `${file} is not in ${GUIDE_VIDEO_DIR}: run npm run video:fetch before npm test`,
+        );
         assert.ok((await stat(resolve(GUIDE_VIDEO_DIR, file))).size > 0, file);
       });
   }

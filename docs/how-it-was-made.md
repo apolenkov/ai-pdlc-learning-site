@@ -11,7 +11,8 @@ code, so this text gives no share. Codex is named in the messages of three commi
 Since 2026-11-25 (#1, `d8cc8b2`) only merges of pull requests reach `main`; #1 to #32 are numbered, 31 merged,
 one closed without merging. From 2026-12-06 (#29, `6b13237`) the `checks` workflow ran source checks on
 every pull request; since 2026-12-20 every workflow runs only by manual dispatch, and the full check is
-`npm run check:full` locally.
+`npm run check:full` locally. Since 2026-12-25 only the bug and vulnerability scan (`codeql.yml`) starts
+by itself, once a week.
 
 The [review rules](../REVIEW.md) ask for a reviewer separate from the author of the change, in a fresh context, and for
 a model from another family when a model wrote the change. GitHub holds no review or comment on the merged

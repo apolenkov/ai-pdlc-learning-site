@@ -82,7 +82,7 @@ README, раздел «Видео». Решения владельца по те
 
 ## Проверки и артефакты
 
-- Проверки: `npx hyperframes@0.8.145 check`, листы кадров (по 3 кадра на сцену с записью, чаще на смене камеры), `silencedetect`, `shasum -a 256` в `MEDIA.sha256`; для сайта — `npm run test:pages` (в нём `guide-video.test.ts`), для навыка — `npm run test:skills`.
+- Проверки: `npx hyperframes@0.8.145 check`, листы кадров (по 3 кадра на сцену с записью, чаще на смене камеры), `silencedetect`, `shasum -a 256` в `MEDIA.sha256`; для сайта — `npm test` (в нём `guide-video.test.ts` и проверки навыка `course-video-route.test.ts`, `video-manifest-voice-only.test.ts`).
 - Манифесты: `docs/pages/sdlc-development/guides/assets/video/video-manifest.json` (плеер, 720p), `video/<block>/sources-manifest.json` (исходные записи, `excluded`). Загрузка вручную: `npm run video:fetch` и `npm run video:fetch-sources` (нет `glab` или доступа — одна строка в stderr и код 0).
 - Не публиковать: `.env*`, `canonical-data/data/`, `canonical-data/corpus/`, приватные записи и выгрузки, кадры с чужими людьми, рендеры и mp4 в Git.
 - Один смысл — одна надпись в кадре (субтитры не в счёт): тема в шапке, подпись плитки и заголовок карточки не повторяют друг друга. Определение привязывай к уже подписанной плитке (выделение, стебель, стрелка), без второго названия. Заставка части — только крупный титул, без шапки и рейла. Подпись состояния под шапкой, которая пересказывает шапку, не переименовывай, а убери (`{ n, blank: true, at }`).

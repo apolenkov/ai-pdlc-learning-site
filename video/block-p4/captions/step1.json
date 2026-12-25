@@ -4,7 +4,7 @@
       "id": "store-separate-repository",
       "start": 62800,
       "end": 67000,
-      "source": "film/compositions/scene-01.html:61",
+      "source": "film/compositions/scene-01.html:57",
       "ru": "общие требования и изменения, отдельно от метарепозитория",
       "en": "Store: shared requirements\nand changes in a separate repo",
       "he": "Store: דרישות משותפות ושינויים\nבמאגר נפרד"

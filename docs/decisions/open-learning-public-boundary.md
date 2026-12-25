@@ -1,25 +1,32 @@
-# Всё обучение открыто, командное остаётся в закрытом репозитории
+# All learning material is open, team material stays in the private repository
 
-- Статус: принято владельцем 10.10.2026
-- Контекст: `docs/BOUNDARIES.md`
+- Status: accepted by the owner, 10.10.2026
+- Context: `docs/BOUNDARIES.md`
 
-## Контекст
+## Context
 
-Курс, гайды, примеры и медиа раньше жили в закрытом командном репозитории вместе с командными страницами под паролем,
-корпоративными навыками, внутренними данными и картами. Обучение должно быть доступно без пароля и без доступа
-к внутренним данным, а закрытый репозиторий должен остаться единственным местом для командных материалов.
+The course, guides, examples and media used to live in a closed team repository, together with password-protected
+team pages, corporate skills, internal data and maps. Learning must be reachable without a password and without
+access to internal data, and the closed repository must stay the single place for team material.
 
-## Решение
+## Decision
 
-- Весь учебный материал (курс, гайды, KBA, примеры, медиа, стандарт аналитика) живёт в этом репозитории и публикуется открыто.
-- Командные страницы под паролем, корпоративные навыки, выгрузки Jira/Confluence, карты команд и ключи остаются в закрытом репозитории.
-- Справочные страницы, чей генератор остаётся в закрытом репозитории, сюда попадают готовыми через `npm run learning:export` с маркером `GENERATED`. Вместо этого пункта действует [решение от 24.11.2026](help-reference-in-course.md).
-- Сайт статический: backend, база данных и runtime-проверки не нужны, достаточно проверки собранного артефакта.
+- All learning material (course, guides, KBA, examples, media, the analyst standard) lives in this repository and
+  is published openly.
+- Password-protected team pages, corporate skills, Jira/Confluence exports, team maps and keys stay in the closed
+  repository.
+- Reference pages whose generator stays in the closed repository arrive here ready-made through
+  `npm run learning:export` with a `GENERATED` marker. The 2026-11-24 record replaces this point:
+  [help pages are built in the course](help-reference-in-course.md).
+- The site is static: no backend, database or runtime checks are needed; checking the built artifact is enough.
 
-## Последствия
+## Consequences
 
-- Любая правка, добавляющая пароли, токены, персональные данные или материалы закрытого репозитория, нарушает границу;
-  её ловят `AGENTS.md`, `.gitignore`, сканер секретов (gitleaks) и проверка собранного вывода на запрещённые данные.
-- Генерируемые страницы нельзя править вручную. Источник правды теперь — генератор курса, см. [решение от 24.11.2026](help-reference-in-course.md).
-- Снимки экрана с реальными именами и идентификаторами заменяются заглушками, пока не переснят на учебных данных.
-- Поддерживать два репозитория дороже, чем один, зато граница публикации проверяется и не зависит от дисциплины авторов.
+- Any change that adds passwords, tokens, personal data or material of the closed repository breaks the boundary;
+  `AGENTS.md`, `.gitignore`, the secret scanner (gitleaks) and the check of the built output for forbidden data
+  catch it.
+- Generated pages cannot be edited by hand. The source of truth is now the course generator, see the
+  [2026-11-24 decision](help-reference-in-course.md).
+- Screenshots with real names and ids are replaced with stubs until they are reshot on learning data.
+- Maintaining two repositories costs more than one, but the publication boundary is then checked and does not
+  depend on the authors' discipline.

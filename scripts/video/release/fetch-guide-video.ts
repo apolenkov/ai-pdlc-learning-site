@@ -1,16 +1,22 @@
-import { mkdtemp, rename, rm, stat } from 'node:fs/promises';
+import { mkdtemp, rename, stat } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 
 import { courseNavigationRow } from '../../site/navigation/site-navigation-contract.ts';
 import { COURSE_FILM_VOICES, readCourseFilms } from '../course-film/course-film-catalog.ts';
 import { BLOCK_0A, GUIDE_VIDEO_DIR, readVideoManifest } from '../player/guide-video/guide-video.ts';
 import { publishedVideos } from '../player/landing/landing-video.ts';
-import { download, errorText, matches } from './guide-video-fetch-common.ts';
+import {
+  download,
+  errorText,
+  type FetchTools,
+  matches,
+  removeDirectory,
+} from './guide-video-fetch-common.ts';
 import { fetchSources, sourceBlocks } from './guide-video-sources.ts';
 import { hashFile, type VideoAsset, type VideoManifest } from './video-manifest.ts';
 
+export { fetchSources, runSourcesFetch } from './guide-video-sources.ts';
 export { retireStaleRequestIds } from './guide-video-stale.ts';
-export { fetchSources };
 
 /**
  * Fetches the lesson videos from the GitHub release named in each video-manifest.json into the
@@ -22,7 +28,7 @@ export { fetchSources };
 async function fetchVideoAsset(
   root: string,
   asset: VideoAsset,
-  downloadFile: typeof download,
+  tools: FetchTools,
 ): Promise<boolean> {
   const target = resolve(root, GUIDE_VIDEO_DIR, asset.file);
   if ((await matches(target, asset.sha256)) && (await stat(target)).size === asset.size)
@@ -30,37 +36,44 @@ async function fetchVideoAsset(
   const work = await mkdtemp(resolve(dirname(target), '.video-'));
   try {
     const part = resolve(work, 'download.part');
-    await downloadFile(asset.url, part);
+    await tools.downloadFile(asset.url, part);
     const size = (await stat(part)).size;
     if (size !== asset.size || (await hashFile(part)) !== asset.sha256)
       throw new Error(`${asset.file}: downloaded file does not match the manifest (${size} bytes)`);
     await rename(part, target);
     return true;
   } finally {
-    await rm(work, { recursive: true, force: true }).catch(() => undefined);
+    // Cleanup must not replace the fetch result or its diagnostic.
+    await tools.remove(work).catch(() => undefined);
   }
 }
 
 const fetchVideoEdition = async (
   root: string,
   manifest: VideoManifest,
-  downloadFile: typeof download,
+  tools: FetchTools,
 ): Promise<boolean> => {
   const english = manifest.localized?.en?.video;
   const assets = english ? [manifest, english] : [manifest];
   let fetched = false;
-  for (const asset of assets) if (await fetchVideoAsset(root, asset, downloadFile)) fetched = true;
+  for (const asset of assets) if (await fetchVideoAsset(root, asset, tools)) fetched = true;
   return fetched;
 };
 
-export const fetchGuideVideo = async (
-  root = process.cwd(),
-  downloadFile = download,
-  spec: { readonly manifest: string } = BLOCK_0A,
+interface VideoFetchTask {
+  readonly root: string;
+  readonly tools: FetchTools;
+  readonly spec?: { readonly manifest: string };
+}
+
+/** One video fetch with the tools chosen by the caller: `fetchGuideVideo` uses it with the real ones. */
+export const runVideoFetch = async (
+  task: VideoFetchTask,
 ): Promise<'present' | 'fetched' | 'skipped'> => {
+  const spec = task.spec ?? BLOCK_0A;
   try {
-    const manifest = await readVideoManifest(root, spec);
-    const fetched = await fetchVideoEdition(root, manifest, downloadFile);
+    const manifest = await readVideoManifest(task.root, spec);
+    const fetched = await fetchVideoEdition(task.root, manifest, task.tools);
     return fetched ? 'fetched' : 'present';
   } catch (error) {
     process.stderr.write(
@@ -69,6 +82,13 @@ export const fetchGuideVideo = async (
     return 'skipped';
   }
 };
+
+export const fetchGuideVideo = async (
+  root = process.cwd(),
+  downloadFile = download,
+  spec: { readonly manifest: string } = BLOCK_0A,
+): Promise<'present' | 'fetched' | 'skipped'> =>
+  runVideoFetch({ root, tools: { downloadFile, remove: removeDirectory }, spec });
 
 const fetchPublishedGuides = async (root: string): Promise<boolean> => {
   for (const spec of publishedVideos()) {
@@ -80,7 +100,8 @@ const fetchPublishedGuides = async (root: string): Promise<boolean> => {
 };
 
 const fetchFilmVideo = async (root: string, video: VideoAsset): Promise<void> => {
-  const fetched = await fetchVideoAsset(root, video, download);
+  const tools: FetchTools = { downloadFile: download, remove: removeDirectory };
+  const fetched = await fetchVideoAsset(root, video, tools);
   process.stdout.write(`fetch-guide-video: ${fetched ? 'fetched' : 'present'} (${video.file})\n`);
 };
 

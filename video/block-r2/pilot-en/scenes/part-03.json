@@ -179,8 +179,8 @@
       "          { id: \"ch3\", html: \"Security\" }, { id: \"ch4\", html: \"Performance\" }, { id: \"chn\", cls: \"no\", html: \"None\" }]);"
     ],
     [
-      "        const row2 = mkRow(764, [{ id: \"ch5\", html: \"спор\" }, { id: \"ch6\", cls: \"mono\", html: \"design.md\" }]);",
-      "        const row2 = mkRow(764, [{ id: \"ch5\", html: \"Disputes\" }, { id: \"ch6\", cls: \"mono\", html: \"design.md\" }]);"
+      "        mkRow(764, [{ id: \"ch5\", html: \"спор\" }, { id: \"ch6\", cls: \"mono\", html: \"design.md\" }]);",
+      "        mkRow(764, [{ id: \"ch5\", html: \"Disputes\" }, { id: \"ch6\", cls: \"mono\", html: \"design.md\" }]);"
     ],
     [
       "        read(\"нет\", t(\"нет.\") + 0.5, DUR, 0);",

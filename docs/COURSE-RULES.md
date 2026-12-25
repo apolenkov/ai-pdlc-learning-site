@@ -1,39 +1,40 @@
-# Правила оформления курса
+# Course style rules
 
-Правила ревью курса и слова владельца (решения 17.10) общие для всего курса и для каждого нового этапа.
-Автоматическая часть живёт в `scripts/guides/rules/course-rules.test.ts` и `scripts/guides/rules/course-format-rules.test.ts`
-и входит в `npm test`.
+The course review rules and the owner's wording (decisions of 17.10) apply to the whole course and to every new
+stage. The automatic part lives in `scripts/guides/rules/course-rules.test.ts` and
+`scripts/guides/rules/course-format-rules.test.ts` and runs inside `npm test`.
 
-1. **Интерфейс и терминал — построчно.** Действие в интерфейсе («В GitLab: …», «В VS Code: …») и
-   в терминале («В терминале: …») идут парами: сначала строка интерфейса, затем команда. Команда
-   стоит одной строкой сразу после своего пункта, без общих блоков и без фразы «выполняйте по
-   одной команде». Действие целиком в терминале (например, команда `openspec`) пары не требует;
-   если команды нет, это сказано словами («команда Git не нужна»).
-2. **Ссылки на место совпадают с положением.** «Выше» и «ниже» пишем только там, где нужный блок
-   действительно выше или ниже на странице; иначе ставим якорь.
-3. **Сырых кодов шагов в видимом тексте нет.** Шаги называем по смыслу («шаг 2 курса»,
-   «подготовка к Git»), а не кодами С1…С7 и П1…П4. Коды живут только в данных маршрута.
-4. **Одно одобрение и комментарии.** Проверка людьми — это одно одобрение владельца продукта
-   и комментарии аналитика, техлида и архитектора. Слово «отметки» не используем: для
-   проверки — «одобрение», для хода обучающегося — «прогресс», для задач — «статус выполнения».
-5. **Git — в общей подготовке.** Содержание про Git (`.gitignore`, откат, конфликты, шпаргалка,
-   README и AGENTS) живёт в подготовке П2 и П4 и не дублируется в курсах этапов; курс этапа
-   ссылается на неё.
-6. **Слова владельца — общие для всего курса.** Термины-артефакты и практики пишем латиницей
-   (Intent, Spec, ADR, MR/PR, Tests, Pipeline, DORA, Dark Factory), без транслита. Команда —
-   «Команда развития процессов AI PDLC» (не «Enabling Team» и не «команда внедрения»); план —
-   «план изменений» (не «roadmap»); термин — «AI PDLC» (не «AI-native PDLC»); реальных продуктов
-   и имён в курсе нет (Kendo и подобные). Агент показывается терминалом `>_`, не роботом.
-   Заготовок-статусов («Черновик, уточнит …», «раздел готовится») и служебных TODO в источниках
-   курса нет. Слова «черновик» и «уточнение» допустимы там, где они называют состояние документа
-   («Состояние: черновик»), работу модели («модель готовит черновики») или учебный разбор ошибки.
-7. **Каждый новый этап проходит эти правила до приёмки.** Автоматическая проверка — `npm test`:
-   - `scripts/guides/rules/course-rules.test.ts` — пп. 3, 4, 6 и «один блок — одна команда» (п. 1): слова,
-     термины, коды шагов, заготовки-статусы и общие блоки команд в источниках шагов. Проверка
-     читает страницы, контент и рендерер гайдов, примеры, данные, подписи и стандарт.
-     Источник ролей и глоссария — генератор курса в `scripts/help-reference/`.
-   - `scripts/guides/rules/course-format-rules.test.ts` — пп. 1, 2: пары «интерфейс/терминал», их порядок
-     (включая продвинутый вариант), одна команда в блоке, ссылки «выше/ниже» и их сторона страницы.
-   - Каждый тест проверяет сам себя отрицательным контролем: подставленное нарушение ловится,
-     разрешённая формулировка — нет. Исключения (слабые примеры, где ошибка показана намеренно)
-     перечислены в тесте вместе с причиной.
+1. **Interface and terminal, line by line.** An interface action ("In GitLab: …", "In VS Code: …") and a terminal
+   one ("In the terminal: …") come in pairs: the interface line first, then the command. The command sits on one
+   line right after its point, without shared blocks and without the phrase "run the commands one by one". An
+   action that lives entirely in the terminal (for example, the `openspec` command) needs no pair; when there is
+   no command, the text says so ("no Git command is needed").
+2. **Links to a place match the position.** Write "above" and "below" only where the block really sits above or
+   below on the page; otherwise use an anchor.
+3. **No raw step codes in visible text.** Name steps by their meaning ("the second course step", "getting ready
+   for Git"), not by the codes С1…С7 and П1…П4. Codes live only in the route data.
+4. **One approval and comments.** A human check is one product-owner approval plus comments from the analyst, the
+   tech lead and the architect. Do not use the word "marks" (the Russian edition must not say «отметки»): for a
+   check it is "approval", for a learner's run it is "progress", for tasks it is "completion status".
+5. **Git lives in the shared preparation.** Git content (`.gitignore`, rollback, conflicts, the cheat sheet,
+   README and AGENTS) lives in the preparation steps П2 and П4 and is not repeated in the stage courses; a stage
+   course links to it.
+6. **The owner's wording is for the whole course.** Write artifact terms and practices in Latin script (Intent,
+   Spec, ADR, MR/PR, Tests, Pipeline, DORA, Dark Factory), without transliteration. The team is the "AI PDLC
+   Process Development Team" (the Russian edition must say «Команда развития процессов AI PDLC»); neither edition
+   may say "Enabling Team" or an "implementation team"; the plan is a "change plan" (the Russian edition must say
+   «план изменений»), and neither edition may call it a "roadmap"; the term is "AI PDLC" (not "AI-native PDLC");
+   the course has no real products or names (Kendo and the like). An agent is shown as the terminal glyph
+   `>_`, not as a robot. Status placeholders ("Draft, will clarify …", "this section is being prepared") and
+   service TODOs are not in the course sources. The words "draft" and "clarification" are fine where they
+   name a document state ("Status: draft"), model work ("the model drafts") or a learning walk-through of a
+   mistake.
+7. **Every new stage passes these rules before acceptance.** The automatic check is `npm test`:
+   - `scripts/guides/rules/course-rules.test.ts` — rules 3, 4, 6 and "one command per block" (rule 1): words,
+     terms, step codes, status placeholders and shared command blocks in the step sources. The check reads the
+     pages, content and renderer of the guides, the examples, the data, the captions and the standard. Roles and
+     glossary come from the course generator in `scripts/help-reference/`.
+   - `scripts/guides/rules/course-format-rules.test.ts` — rules 1, 2: the interface/terminal pairs and their order
+     (including the alternate variant), one command per block, "above/below" links and the page side they point to.
+   - Each test checks itself with a negative control: an injected violation is caught, an allowed wording is not.
+     Exceptions (weak examples where the mistake is shown on purpose) are listed in the test with the reason.

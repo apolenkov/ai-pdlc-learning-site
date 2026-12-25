@@ -3,7 +3,7 @@ import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
 import { access, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import { test } from "node:test";
 import { promisify } from "node:util";
 
@@ -16,6 +16,7 @@ import {
   readPlanningProvenance,
   requireInheritedFile,
 } from "../../scripts/course/course-context.js";
+import { provenancePath } from "../../scripts/course/planning-provenance.js";
 
 const root = resolve(import.meta.dirname, "../..");
 const planningManifest = resolve(root, "docs/course/planning-provenance.json");
@@ -72,20 +73,61 @@ test("lock pins a full SHA and ignored workspace", async () => {
   assert.match(lock, /workspace:\s*\.workspace\/services\/credit-calculator/);
 });
 
-test("prepared personal context separates planning provenance from the service pin", async (context) => {
-  if (!(await hasPlanningManifest())) {
-    context.skip("the pristine template has no personal planning import");
-    return;
-  }
-  const [provenance, lock] = await Promise.all([readPlanningProvenance(root), readLock()]);
+const planningCommit = "1111111111111111111111111111111111111111";
+const serviceCommit = "2222222222222222222222222222222222222222";
+
+const preparedChanges = ["add-interest-window", "limit-credit-amount"];
+const preparedFiles = preparedChanges.flatMap((change) => [
+  `openspec/changes/${change}/proposal.md`,
+  `openspec/changes/${change}/tasks.md`,
+]);
+const preparedProvenance = {
+  schemaVersion: 1,
+  source: {
+    repository: "https://github.com/apolenkov/ai-pdlc-learning-stage-3",
+    commit: planningCommit,
+    workspace: ".workspace/planning/stage-3",
+  },
+  imports: { mainSpecsRoot: "openspec/specs", activeChanges: preparedChanges },
+  files: preparedFiles.map((path) => ({ path, blob: "3".repeat(40), sha256: "4".repeat(64) })),
+};
+const preparedLock = `version: "1"
+services:
+  credit-calculator:
+    repository: https://github.com/apolenkov/ai-pdlc-learning-stage-4-code.git
+    commit: ${serviceCommit}
+    workspace: .workspace/services/credit-calculator
+`;
+
+async function writePreparedContextFixture(projectRoot: string): Promise<void> {
+  const contents = [
+    ...preparedFiles.map((file) => [file, `# ${file}\n`] as const),
+    [provenancePath, JSON.stringify(preparedProvenance)] as const,
+    ["services.lock.yaml", preparedLock] as const,
+  ];
+  await Promise.all(
+    contents.map(async ([file, content]) => {
+      const path = resolve(projectRoot, file);
+      await mkdir(dirname(path), { recursive: true });
+      await writeFile(path, content);
+    }),
+  );
+}
+
+async function assertProvenanceSeparateFromServicePin(projectRoot: string): Promise<void> {
+  const [provenance, lock] = await Promise.all([
+    readPlanningProvenance(projectRoot),
+    readLock(projectRoot),
+  ]);
   assert.match(provenance.source.commit, /^[0-9a-f]{40}$/u);
   assert.match(lock.commit, /^[0-9a-f]{40}$/u);
+  assert.notEqual(provenance.source.commit, lock.commit);
   assert.equal(provenance.source.workspace, ".workspace/planning/stage-3");
   assert.ok(provenance.imports.activeChanges.length >= 1);
   assert.deepEqual(provenance.imports.activeChanges, [...provenance.imports.activeChanges].sort());
   await Promise.all(
     provenance.files.map((file) =>
-      requireInheritedFile(root, file.path, provenance.imports.activeChanges),
+      requireInheritedFile(projectRoot, file.path, provenance.imports.activeChanges),
     ),
   );
   provenance.imports.activeChanges.forEach((change) => {
@@ -94,6 +136,23 @@ test("prepared personal context separates planning provenance from the service p
       `missing tasks.md for ${change}`,
     );
   });
+}
+
+test("prepared personal context separates planning provenance from the service pin", async (t) => {
+  // The prepared state is checked on the folder's own temporary data, so it runs in the pristine
+  // template too; where the real folder already carries a personal import, it is checked as well.
+  const prepared = await mkdtemp(resolve(tmpdir(), "course-prepared-context-"));
+  t.after(() => rm(prepared, { recursive: true, force: true }));
+  await writePreparedContextFixture(prepared);
+  await assertProvenanceSeparateFromServicePin(prepared);
+  const pristine = await mkdtemp(resolve(tmpdir(), "course-pristine-context-"));
+  t.after(() => rm(pristine, { recursive: true, force: true }));
+  await assert.rejects(
+    readPlanningProvenance(pristine),
+    /prepared course context is missing/u,
+    "the pristine template must refuse the prepared-context contract",
+  );
+  if (await hasPlanningManifest()) await assertProvenanceSeparateFromServicePin(root);
 });
 
 test("OpenSpec Store identity is committed and points to this meta repository", async () => {

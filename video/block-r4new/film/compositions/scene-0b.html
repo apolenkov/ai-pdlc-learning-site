@@ -108,7 +108,7 @@
           ["Независимая проверка", "проверяет источники", t("независимо"), t("а решают") - 0.1],
           ["Люди", "решают", t("а решают"), t("Кода") - 0.1],
         ];
-        const tiles = steps.map(([title, sub, at, off], i) => {
+        steps.map(([title, sub, at, off], i) => {
           // dashed slot marks the place of the next tile until its word is spoken
           if (i) { const gh = div("pr-gh", "", flow); gh.style.gridColumn = String(i * 2 + 1); S.tl.set(gh, { autoAlpha: 0 }, at); }
           const tile = Kit.aside(S, { parent: flow, tail: false, html: `<div class="pr-t">${title}</div><div class="pr-c">${sub}</div>` });
@@ -119,7 +119,6 @@
           if (i < 3) { const ar = div("pr-arr", "→", flow); ar.style.gridColumn = String(i * 2 + 2); hide(ar); Kit.popIn(S, ar, steps[i + 1][2] - 0.3); }
           return tile;
         });
-
         const plate = (cls, top, lab, html, at, words) => {
           const p = Kit.aside(S, { parent: sB, x: 96, y: top, w: 1728, tail: false, html: `<div class="lab">${lab}</div><div class="txt">${html}</div>` });
           p.el.className += " pr-pl " + cls;

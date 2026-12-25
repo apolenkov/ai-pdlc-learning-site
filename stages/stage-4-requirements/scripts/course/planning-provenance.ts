@@ -209,31 +209,52 @@ function inheritedFileLocation(
   return { change, rest: path.slice(`${changesRoot}/${change}/`.length) };
 }
 
+function isNotFound(error: unknown): boolean {
+  return error instanceof Error && "code" in error && error.code === "ENOENT";
+}
+
+async function hasChangeFolder(projectRoot: string, change: string): Promise<boolean> {
+  return access(resolve(projectRoot, changesRoot, change)).then(
+    () => true,
+    (error: unknown) => {
+      if (isNotFound(error)) return false;
+      throw error;
+    },
+  );
+}
+
 async function readArchivedCopy(
   projectRoot: string,
   change: string,
   rest: string,
 ): Promise<string | undefined> {
-  const entries = await readdir(resolve(projectRoot, archiveRoot)).catch((): string[] => []);
-  const archivedChange = entries
-    .map((entry) => (/^\d{4}-\d{2}-\d{2}-(.+)$/u.exec(entry)?.[1] === change ? entry : undefined))
-    .filter((entry): entry is string => entry !== undefined)
+  const entries = await readdir(resolve(projectRoot, archiveRoot), { withFileTypes: true }).catch(
+    (error: unknown) => {
+      if (isNotFound(error)) return [];
+      throw error;
+    },
+  );
+  const latest = entries
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .filter((entry) => /^\d{4}-\d{2}-\d{2}-(.+)$/u.exec(entry)?.[1] === change)
     .toSorted()
-    .toReversed();
-  return archivedChange.reduce<Promise<string | undefined>>(
-    async (latest, entry) =>
-      (await latest) ??
-      (await readFile(resolve(projectRoot, archiveRoot, entry, rest), "utf8").catch(
-        () => undefined,
-      )),
-    Promise.resolve(undefined),
+    .at(-1);
+  if (latest === undefined) return undefined;
+  return readFile(resolve(projectRoot, archiveRoot, latest, rest), "utf8").catch(
+    (error: unknown) => {
+      if (isNotFound(error)) return undefined;
+      throw error;
+    },
   );
 }
 
 /**
- * The same inherited file as before, accepting the location `openspec archive` moved it to:
- * an archived Change lives on under openspec/changes/archive/<date>-<change>/, and checks that
- * run after archiving (the pre-push tests of the archive lesson) still find their content there.
+ * The same inherited file as before, accepting the location `openspec archive` moved it to.
+ * The archive is consulted only once `openspec/changes/<change>/` itself is gone (ENOENT), and
+ * then only from the newest dated directory of that Change: never from an older one, and never
+ * while the live Change folder still exists. A missing file keeps failing with the usual
+ * "prepared course context is missing" error; a real I/O error is raised, not hidden.
  */
 export async function requireInheritedFile(
   projectRoot: string,
@@ -242,10 +263,10 @@ export async function requireInheritedFile(
 ): Promise<string> {
   const location = inheritedFileLocation(path, activeChanges);
   if (location === undefined) return requireFile(projectRoot, path);
-  const original = await readFile(resolve(projectRoot, path), "utf8").catch(() => undefined);
-  if (original !== undefined) return original;
-  const archived = await readArchivedCopy(projectRoot, location.change, location.rest);
-  if (archived !== undefined) return archived;
+  if (!(await hasChangeFolder(projectRoot, location.change))) {
+    const archived = await readArchivedCopy(projectRoot, location.change, location.rest);
+    if (archived !== undefined) return archived;
+  }
   return requireFile(projectRoot, path);
 }
 

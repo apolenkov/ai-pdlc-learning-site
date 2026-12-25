@@ -1,10 +1,23 @@
 import { createWriteStream } from 'node:fs';
+import { rm } from 'node:fs/promises';
 import { posix, sep } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 
 import { hashFile } from './video-manifest.ts';
 
 export const SHORT_HASH_LENGTH = 12;
+
+/** Removes a finished work directory. */
+export type RemoveDirectory = (dir: string) => Promise<void>;
+
+/** The ordinary deletion; a test passes one that throws, so a denied cleanup is proven everywhere. */
+export const removeDirectory: RemoveDirectory = (dir) => rm(dir, { recursive: true, force: true });
+
+/** The injectable file work of a fetch: how bytes arrive and how the work directory goes away. */
+export interface FetchTools {
+  readonly downloadFile: typeof download;
+  readonly remove: RemoveDirectory;
+}
 
 /** Streams a release asset into `part` over plain HTTPS (public repository, no token); throws on failure. */
 export const download = async (urlText: string, part: string): Promise<void> => {

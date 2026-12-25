@@ -109,7 +109,7 @@
             tr("Срок в годах: отдельное поле или тот же?", "владелец продукта", "обращение", "до конца недели") +
             tr("Какой текст сообщения клиенты понимают лучше?", "поддержка", "обращение", "до конца недели") +
             tr("Подсвечивать ли поле после ошибки?", '<span class="miss">—</span><span class="warn">никто не закроет</span>', "обращение", "—", "empty") + "</div>" });
-        const miss = tbl.el.querySelector(".miss"), warn = tbl.el.querySelector(".warn"), emptyRow = tbl.el.querySelector(".empty");
+        const warn = tbl.el.querySelector(".warn"), emptyRow = tbl.el.querySelector(".empty");
         hide(warn);
         tbl.show(T_S2 + 0.1);
         S.tl.to(emptyRow.querySelector(".miss").parentElement, { borderColor: Kit.token("--k-accent"), color: Kit.token("--k-accent-soft"), duration: 0.4 }, t("Вопрос без адресата"));

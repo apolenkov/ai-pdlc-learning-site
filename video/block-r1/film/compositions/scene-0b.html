@@ -41,7 +41,7 @@
         ].map(([title, sub], i) => {
           const tile = Kit.aside(S, { parent: flow, tail: false, html: `<div class="pr-t">${title}</div><div class="pr-c">${sub}</div>` });
           gsap.set(tile.el, { autoAlpha: 1 });
-          if (i < 2) { const a = div("pr-arr", "→", flow); }
+          if (i < 2) { div("pr-arr", "→", flow); }
           return tile;
         });
         const subs = tiles.map((tl) => tl.el.querySelector(".pr-c"));

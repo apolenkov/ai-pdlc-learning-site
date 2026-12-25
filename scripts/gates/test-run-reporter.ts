@@ -13,14 +13,9 @@ export interface NotRun {
 }
 
 // A lawful skip is listed here by file, test name and the exact skip reason. Todo is never allowed.
-export const ALLOWED_SKIPS: readonly NotRun[] = [
-  // The stage kit is a template: it has no personal planning import until a learner adds one.
-  {
-    file: 'stages/stage-4-requirements/tests/repository/meta.test.ts',
-    name: 'prepared personal context separates planning provenance from the service pin',
-    reason: 'the pristine template has no personal planning import',
-  },
-];
+// The pristine stage-4 template no longer needs one: meta.test.ts checks the prepared state on its
+// own temporary data, so nothing is skipped there.
+export const ALLOWED_SKIPS: readonly NotRun[] = [];
 
 export const judgeRun = (
   executed: number,
@@ -49,9 +44,9 @@ export const judgeRun = (
 export default async function* runReporter(
   source: AsyncIterable<TestEvent>,
 ): AsyncGenerator<string> {
-  const minimum = Number(process.env['TEST_MIN_EXECUTED'] ?? 0);
+  const minimum = Number(process.env.TEST_MIN_EXECUTED ?? 0);
   // A test run started by a test must not inherit the floor.
-  delete process.env['TEST_MIN_EXECUTED'];
+  delete process.env.TEST_MIN_EXECUTED;
   const notRun: NotRun[] = [];
   let executed = 0;
   for await (const event of source) {
