@@ -8,13 +8,9 @@ An open course on requirements analysis with AI agents. An analyst learns to tur
 checkable requirements kept in Git, with Markdown, GitLab, spec-driven development (SDD) and OpenSpec.
 One fictional product runs through the whole course: a credit calculator.
 
-![Four frames: turn a business ask into requirements you can check; a credit calculator as the one course example; 1,100+ tests, openspec specs and six practice kits; open the course in English, Russian and Hebrew under an MIT license](docs/gif/overview.gif)
+![Four frames: a business request becomes an Intent and checkable requirements kept in Git; a credit calculator as the one course example; what you can do after the course and the six practice kits; open the course in English, Russian and Hebrew under an MIT license](docs/gif/overview.gif)
 
 [Open the course: English · Русский · עברית](https://apolenkov.github.io/ai-pdlc-learning-site/) · [По-русски ↓](#по-русски)
-
-![From a customer request to checkable requirements in Git and OpenSpec](https://github.com/apolenkov/ai-pdlc-learning-site/releases/download/media-v1/10a590283fa6-demo.gif)
-
-<sub>The demo shows the Russian pages. The course is also in English and Hebrew.</sub>
 
 ## One worked example
 
@@ -51,6 +47,10 @@ dist/site/                       English (root), /ru/ and /he/ pages; Russian an
         ▼
 npm run check:full ──► pages.yml (manual, main only) ──► GitHub Pages
 ```
+
+![From a customer request to checkable requirements in Git and OpenSpec](https://github.com/apolenkov/ai-pdlc-learning-site/releases/download/media-v1/10a590283fa6-demo.gif)
+
+<sub>The demo shows the Russian pages. The course is also in English and Hebrew.</sub>
 
 ## Quality gates
 
@@ -121,7 +121,7 @@ How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md).
 Курс «Учебный маршрут анализа»: путь аналитика от запроса бизнеса к проверяемым требованиям в Git.
 Markdown, Git, GitLab, SDD и OpenSpec на одном учебном примере — кредитном калькуляторе.
 
-![Four frames: turn a business ask into requirements you can check; a credit calculator as the one course example; 1,100+ tests, openspec specs and six practice kits; open the course in English, Russian and Hebrew under an MIT license](docs/gif/overview.gif)
+![Четыре кадра: запрос бизнеса становится намерением и проверяемыми требованиями в Git; один пример на весь курс — кредитный калькулятор; что можно делать после курса и шесть учебных комплектов шагов; курс открыт на английском, русском и иврите, лицензия MIT](docs/gif/overview.gif)
 
 [Открыть курс](https://apolenkov.github.io/ai-pdlc-learning-site/) · [Исходники на GitHub](https://github.com/apolenkov/ai-pdlc-learning-site)
 
@@ -165,6 +165,10 @@ dist/                            результат сборки (в Git не п
 ```
 
 Исходники и результат сборки разделены: сборка только читает исходники и пишет в `dist/site`.
+
+![От запроса заказчика к проверяемым требованиям в Git и OpenSpec — запись страниц курса](https://github.com/apolenkov/ai-pdlc-learning-site/releases/download/media-v1/10a590283fa6-demo.gif)
+
+<sub>Демонстрация показывает русские страницы. Курс также на английском и иврите.</sub>
 
 ### Быстрый старт
 

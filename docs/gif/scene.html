@@ -2,26 +2,31 @@
 <!--
   README cover scene (overview.gif). Four beats: why the course (a business
   ask becomes checkable requirements in Git) -> the one worked example (the
-  credit calculator: request, Intent, acceptance) -> how the course keeps its
-  own promise (OpenSpec specs, practice kits, 1,100+ tests) -> the outcome for
+  credit calculator: request, Intent, acceptance) -> what a person can do
+  after the course and the six practice kits they walk -> the outcome for
   the reader (large). Each thought is said once; no repeats between beats.
 
   Wide 960x540 layout: every beat is filled panel-to-footer, no empty
-  columns or halves, the last beat is large text (nothing under 22px).
-  Every fact on a beat is confirmed by a file in this repository.
+  columns or halves, the last beat is large text (nothing under 22px, and
+  no caption smaller than 18px). Every fact on a beat is confirmed by a
+  file in this repository.
 
   Deterministic: window.seek(k) draws beat k without animation. Four dense
   beats, none identical to its neighbour. Dwell comes from SHOW: dense beats
   2.9 s, the last 3.4 s, 12.1 s total, every frame at least 250 ms.
-  Capture: own browser session, one load per beat:
+  Capture: own browser session, one load per beat, viewport 960x540:
     agent-browser --session <own-session> set viewport 960 540
     agent-browser --session <own-session> open "file://$PWD/docs/gif/scene.html?k=K"  # K = 0..3
     agent-browser --session <own-session> screenshot frame-K.png
   Assembly: ffmpeg in VFR — a concat file with duration per beat without
-  repeating the last file, palettegen + paletteuse, -fps_mode vfr and
-  -final_delay 340 (delay is in hundredths of a second). Captured frames and
-  temporary files stay out of the repository.
-  Check: ffprobe -show_entries packet=duration_time — no delay under 0.25.
+  repeating the last file, then palettegen=stats_mode=full and
+  paletteuse=dither=none (flat colors must stay exact: dithering shifts
+  dark flat fills), -fps_mode vfr and -final_delay 340 (delay is in
+  hundredths of a second). Captured frames and temporary files stay out of
+  the repository.
+  Check: ffprobe -show_entries packet=duration_time — no delay under 0.25;
+  ffmpeg -frames:v 1 on the gif and the beat-0 screenshot must give the same
+  RGB at point 10x300 (the background next to the left padding).
   Live view: open the file with ?auto to run the real schedule.
 -->
 <html lang="en">
@@ -36,7 +41,6 @@
         --ink: #eef3fb;
         --dim: #9db0cc;
         --accent: #6ea8fe;
-        --red: #ff6b6b;
         --green: #4ade80;
         --amber: #fbbf24;
       }
@@ -55,7 +59,7 @@
         background: var(--bg);
         color: var(--ink);
         font:
-          16px/1.35 system-ui,
+          18px/1.5 system-ui,
           -apple-system,
           'Segoe UI',
           sans-serif;
@@ -75,11 +79,6 @@
       header .name em {
         font-style: normal;
         color: var(--accent);
-      }
-      header .beatno {
-        font-size: 13px;
-        color: var(--dim);
-        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
       }
       main {
         position: relative;
@@ -120,9 +119,6 @@
         gap: 8px;
         min-width: 0;
       }
-      .panel.wide {
-        flex: 1.15;
-      }
       .panel.tall {
         flex: 1;
       }
@@ -132,21 +128,21 @@
         justify-content: space-between;
       }
       .panel h3 {
-        font-size: 13px;
+        font-size: 18px;
         font-weight: 700;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.04em;
         text-transform: uppercase;
         color: var(--dim);
       }
       .panel .star {
-        font-size: 14px;
+        font-size: 18px;
         font-weight: 700;
         color: var(--accent);
         margin-bottom: 2px;
       }
       .ln {
         font-size: 18px;
-        line-height: 1.65;
+        line-height: 1.5;
       }
       .ln .hl {
         color: var(--accent);
@@ -154,41 +150,6 @@
       }
       .ln .note {
         color: var(--dim);
-      }
-      .ln.small {
-        font-size: 15px;
-        line-height: 1.5;
-      }
-      .stats {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 12px;
-        flex: 1.25;
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 20px 28px;
-      }
-      .kicker {
-        font-size: 22px;
-        color: var(--dim);
-        font-weight: 700;
-      }
-      .bignum {
-        font-size: 88px;
-        font-weight: 800;
-        line-height: 1;
-        white-space: nowrap;
-      }
-      .bignum small {
-        font-size: 34px;
-        font-weight: 800;
-      }
-      .sub {
-        font-size: 26px;
-        color: var(--dim);
-        font-weight: 700;
       }
       .rowlist {
         flex: 1;
@@ -207,10 +168,7 @@
         padding: 10px 14px;
       }
       .tight .row {
-        padding: 7px 14px;
-      }
-      .row.red {
-        border-left-color: var(--red);
+        padding: 6px 14px;
       }
       .row.blue {
         border-left-color: var(--accent);
@@ -222,19 +180,30 @@
         border-left-color: var(--green);
       }
       .row .kind {
-        font-size: 16px;
+        font-size: 18px;
         font-weight: 700;
+        line-height: 1.3;
       }
       .row .loc {
-        font-size: 13px;
+        font-size: 18px;
         color: var(--dim);
-        margin-top: 1px;
+        margin-top: 2px;
       }
       .row.green .kind {
         color: var(--green);
       }
+      /* Beat 0 route: the three artifacts a request becomes, large. */
+      .route .row {
+        padding: 12px 18px;
+      }
+      .route .row .kind {
+        font-size: 24px;
+      }
+      .route .row .loc {
+        margin-top: 4px;
+      }
       .fine {
-        font-size: 14px;
+        font-size: 18px;
         color: var(--dim);
       }
       /* Last beat: the outcome full width, large, no empty field. */
@@ -295,7 +264,6 @@
   <body>
     <header>
       <span class="name">Requirements analysis <em>with AI</em></span>
-      <span class="beatno" id="beatno"></span>
     </header>
     <main>
       <section id="b0" data-beat="0">
@@ -304,24 +272,8 @@
           <span class="hl">requirements you can check</span>
         </h2>
         <div class="cols">
-          <div class="panel wide spread">
-            <h3>What the course is</h3>
-            <div class="ln">
-              <span class="hl">requirements analysis</span>
-              <span class="note">— with AI agents at work</span>
-            </div>
-            <div class="ln">
-              <span class="hl">kept in Git</span> <span class="note">— Markdown, GitLab</span>
-            </div>
-            <div class="ln">
-              <span class="hl">spec-driven development</span>
-              <span class="note">— SDD and OpenSpec</span>
-            </div>
-            <div class="ln small note">an open course: all learning material is published</div>
-          </div>
-          <div class="panel tall">
-            <h3>The route you learn</h3>
-            <div class="rowlist spread">
+          <div class="panel tall spread">
+            <div class="rowlist tight spread route">
               <div class="row blue">
                 <div class="kind">business request</div>
                 <div class="loc">what the customer asked for</div>
@@ -332,7 +284,7 @@
               </div>
               <div class="row green">
                 <div class="kind">checkable requirements</div>
-                <div class="loc">kept in Git, with Markdown and GitLab</div>
+                <div class="loc">kept in Git</div>
               </div>
             </div>
           </div>
@@ -346,59 +298,63 @@
         <div class="cols">
           <div class="panel tall spread">
             <h3>The request</h3>
-            <div class="ln small">add a &ldquo;Clear&rdquo; button and explain errors</div>
-            <div class="ln small">allow the term in years</div>
-            <div class="ln small"><span class="hl">leave the formula unchanged</span></div>
+            <div class="ln">add a &ldquo;Clear&rdquo; button and explain errors</div>
+            <div class="ln">allow the term in years</div>
+            <div class="ln"><span class="hl">leave the formula unchanged</span></div>
           </div>
           <div class="panel tall spread">
             <h3>What the analyst writes</h3>
             <div class="star">&starf; an Intent</div>
-            <div class="ln small">the problem and the outcome</div>
-            <div class="ln small">the boundaries: formula and fees stay out</div>
-            <div class="ln small">the answers agreed with the initiator</div>
+            <div class="ln">the problem and the outcome</div>
+            <div class="ln">the boundaries: formula and fees stay out</div>
+            <div class="ln">the answers agreed with the initiator</div>
           </div>
           <div class="panel tall spread">
             <h3>How it is accepted</h3>
-            <div class="ln small">
+            <div class="ln">
               <span class="hl">120,000 ₽ at 0% for 12 months gives 10,000 ₽</span>
             </div>
-            <div class="ln small">changing the term clears the old payment</div>
-            <div class="ln small">reset restores the initial values</div>
+            <div class="ln">changing the term clears the old payment</div>
+            <div class="ln">reset restores the initial values</div>
           </div>
         </div>
-        <div class="fine">
-          the calculator ships with the course, with unit tests and mutation testing
-        </div>
+        <div class="fine">the calculator ships with the course</div>
       </section>
       <section id="b2" data-beat="2">
+        <h2>What you can do <span class="hl">after the course</span></h2>
         <div class="cols">
-          <div class="stats">
-            <div class="kicker">The repository follows the method it teaches</div>
-            <div class="bignum">1,100+ <small>tests</small></div>
-            <div class="sub">coverage floor: 85% lines, 88% branches</div>
+          <div class="panel tall spread">
+            <h3>After the course you can</h3>
+            <div class="ln">
+              <span class="hl">analyse requests</span>
+              <span class="note">with AI agents at work</span>
+            </div>
+            <div class="ln">
+              <span class="hl">write Markdown</span> <span class="note">and work in GitLab</span>
+            </div>
+            <div class="ln">
+              <span class="hl">run SDD</span> <span class="note">with OpenSpec</span>
+            </div>
+            <div class="ln">
+              <span class="hl">work to the analyst</span>
+              <span class="note">workspace standard</span>
+            </div>
           </div>
           <div class="panel tall">
-            <h3>How it holds up</h3>
+            <h3>Six kits under stages/</h3>
             <div class="rowlist tight spread">
               <div class="row blue">
-                <div class="kind">openspec/: accepted specs and change proposals</div>
+                <div class="kind">Preparation: Markdown, Git, GitLab</div>
               </div>
-              <div class="row blue">
-                <div class="kind">stages/: six starting kits of practice steps</div>
-              </div>
-              <div class="row amber">
-                <div class="kind">
-                  mutation testing (Stryker): calculator, build guard, course map
-                </div>
-              </div>
-              <div class="row green">
-                <div class="kind">
-                  the course teaches this method, and the repository follows it
-                </div>
-              </div>
+              <div class="row blue"><div class="kind">Step 1 · Requirements in Git</div></div>
+              <div class="row blue"><div class="kind">Step 2 · Review and agree</div></div>
+              <div class="row blue"><div class="kind">Step 3 · Change with OpenSpec</div></div>
+              <div class="row amber"><div class="kind">Steps 4–5 · Product requirements</div></div>
+              <div class="row green"><div class="kind">Development workshop</div></div>
             </div>
           </div>
         </div>
+        <div class="fine">each kit has its own checks</div>
       </section>
       <section id="b3" data-beat="3">
         <h2><span class="hl">Open the course</span> and try it today</h2>
@@ -408,8 +364,8 @@
             ><span class="what">English &middot; Russian &middot; Hebrew</span>
           </div>
           <div class="brow">
-            <span class="tick">&#10003;</span><b>run it on your Mac</b
-            ><span class="what">npm ci &middot; npm run build:site</span>
+            <span class="tick">&#10003;</span><b>start with the example</b
+            ><span class="what">request and answers &rarr; worked Intent</span>
           </div>
           <div class="brow">
             <span class="tick">&#10003;</span><b>MIT license</b
@@ -442,7 +398,6 @@
         for (const b of marks) {
           b.s.classList.toggle('live', b.beat === frame.beat);
         }
-        document.getElementById('beatno').textContent = frame.beat + 1 + ' / 4';
         els('#dots i').forEach((d, i) => d.classList.toggle('hot', i === frame.beat));
       };
       const wanted = Number((location.search.match(/[?&]k=(\d+)/) ?? [])[1]);
