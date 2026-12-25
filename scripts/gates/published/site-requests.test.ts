@@ -360,3 +360,13 @@ await test('the renamed sample is allowed only at its exact public GitHub route'
   );
   assert.deepEqual(flagged, Object.keys(rejected).sort(), failed.stderr);
 });
+
+await test('base, inline frames and browser-decoded named entities cannot hide outside requests', () => {
+  for (const text of [
+    '<base href="https://example.invalid/"><img src="relative.png">',
+    '<img src="https&colon;//example.invalid/x.png">',
+    '<iframe srcdoc="&lt;img src=&quot;https://example.invalid/x.png&quot;&gt;"></iframe>',
+    '<img src="https&Tab;://example.invalid/x.png">',
+  ])
+    assert.notEqual(fileRequests('a.html', text).length, 0, text);
+});

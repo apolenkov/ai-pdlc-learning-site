@@ -25,7 +25,7 @@ const SITES = ['https://site.invalid/a/', 'https://site.invalid/b/'] as const;
  * is resolved against its file when `base` is given (pages and stylesheets), and leaves when it climbs above the root.
  */
 const leaves = (raw: string, base?: string): boolean => {
-  const url = raw.trim();
+  const url = raw.replace(/[\t\r\n]/gu, '').trim();
   if (!url || INERT.test(url)) return false;
   if (SCHEME_SLASHES.test(url)) {
     try {
@@ -82,10 +82,21 @@ const cssRequests = (text: string): string[] =>
   [...text.matchAll(CSS_REQUEST)].map(([, url, imported]) => (url ?? imported)!);
 
 /* The browser decodes character references in an attribute before it uses the value. */
-const NAMED: Record<string, string> = { quot: '"', apos: "'", amp: '&', lt: '<', gt: '>' };
+const NAMED: Record<string, string> = {
+  quot: '"',
+  apos: "'",
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  colon: ':',
+  sol: '/',
+  bsol: '\\',
+  tab: '\t',
+  newline: '\n',
+};
 export const decodeEntities = (value: string): string =>
   value.replace(
-    /&(?:#(\d+)|#x([\da-f]+)|(quot|apos|amp|lt|gt));?/giu,
+    /&(?:#(\d+)|#x([\da-f]+)|(quot|apos|amp|lt|gt|colon|sol|bsol|tab|newline));?/giu,
     (_, dec?: string, hex?: string, name?: string): string =>
       dec !== undefined || hex !== undefined
         ? String.fromCodePoint(Number.parseInt(dec ?? hex!, dec === undefined ? 16 : 10))
@@ -100,6 +111,10 @@ const tagRequests = (text: string): string[] => {
     const attributes = new Map<string, string>();
     for (const [, key, double, single, bare] of body!.matchAll(ATTRIBUTE))
       attributes.set(key!.toLowerCase(), decodeEntities(double ?? single ?? bare ?? ''));
+    // A base changes the resolution of every relative request. Inline documents can make their own
+    // requests. The published site does not need either construct, so refuse them outright.
+    if (name === 'base' && attributes.has('href')) urls.push('unsupported markup: base href');
+    if (attributes.has('srcdoc')) urls.push('unsupported markup: srcdoc');
     const fetches =
       FETCHING_TAG.test(name) &&
       !(
@@ -147,7 +162,8 @@ export const fileRequests = (name: string, text: string): string[] => {
   const extension = name.slice(name.lastIndexOf('.') + 1).toLowerCase();
   const found: string[] = [];
   const add = (urls: string[], base?: string): void => {
-    for (const url of urls) if (leaves(url, base)) found.push(url);
+    for (const url of urls)
+      if (url.startsWith('unsupported markup:') || leaves(url, base)) found.push(url);
   };
   if (['html', 'htm', 'svg'].includes(extension)) {
     // Only live markup, style and script count: a code sample in the lesson text and a comment are inert.
