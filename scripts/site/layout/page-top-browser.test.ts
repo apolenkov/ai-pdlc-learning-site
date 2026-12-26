@@ -100,3 +100,52 @@ await test('the top of a page', async (t) => {
     }
   });
 });
+
+const SKIP_VIEWS = [
+  [1440, 900, 100],
+  [1024, 768, 100],
+  [390, 844, 100],
+  [375, 667, 100],
+  [360, 640, 100],
+  [360, 640, 160],
+] as const;
+
+const skipRing = (page: Page) =>
+  page.$eval('.skip-link:focus-visible', (link) => {
+    const box = link.getBoundingClientRect();
+    const style = getComputedStyle(link);
+    const stroke = Number.parseFloat(style.outlineWidth);
+    const ring = stroke + Number.parseFloat(style.outlineOffset);
+    const edges = [
+      box.left - ring,
+      innerWidth - box.right - ring,
+      box.top - ring,
+      innerHeight - box.bottom - ring,
+    ];
+    return { edges, stroke, ring, fits: link.scrollWidth <= link.clientWidth };
+  });
+
+await test('the first Tab keeps the whole skip link focus ring on screen', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'skip-ring-');
+  for (const locale of ['ru', 'he']) {
+    for (const [width, height, scale] of SKIP_VIEWS) {
+      await t.test(`${locale} ${width} at ${scale}%`, async () => {
+        await page.setViewport({ width, height });
+        await page.goto(`${origin}/${locale}/guides/intent.html`);
+        await page.evaluate(async (size) => {
+          document.documentElement.style.fontSize = `${size}%`;
+          await document.fonts.ready;
+        }, scale);
+        await page.keyboard.press('Tab');
+        const { edges, stroke, ring, fits } = await skipRing(page);
+        assert.equal(stroke, 3);
+        assert.equal(ring, 5);
+        assert.ok(
+          edges.every((gap) => gap >= 7),
+          `left, right, top, bottom: ${edges.join(', ')}`,
+        );
+        assert.ok(fits, 'the text wraps within the focused link');
+      });
+    }
+  }
+});
