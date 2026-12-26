@@ -105,7 +105,7 @@ function pathOf(el: Element, depth: number): string {
 
 export interface FoldElement {
   readonly parentElement: FoldElement | null;
-  closest(selector: string): object | null;
+  matches(selector: string): boolean;
 }
 
 export interface TagElement {
@@ -117,8 +117,15 @@ export interface TagElement {
  so those boxes lie where the text below the fold stands. The caption is a real box, and so is
  everything inside it: a link or a heading in the caption is visible and keeps the gap rule. */
 export function inClosedFold(el: FoldElement): boolean {
-  if (el.closest('summary') !== null) return false;
-  return el.parentElement !== null && el.parentElement.closest('details:not([open])') !== null;
+  // A summary is exempt only for its own details. A closed outer fold still hides it.
+  let child = el;
+  while (child.parentElement !== null) {
+    const parent = child.parentElement;
+    if (parent.matches('details:not([open])') && !child.matches('summary:first-of-type'))
+      return true;
+    child = parent;
+  }
+  return false;
 }
 
 function isVisible(el: Element): boolean {

@@ -186,6 +186,14 @@ await test('every local stage group uses the test-run reporter and its own measu
   const groups = (command.split('; ').at(-1) ?? '').split(') && (');
   assert.deepEqual(
     groups.map((group) => /TEST_MIN_EXECUTED=(\d+)/u.exec(group)?.[1]),
-    ['24', '30', '23', '26', '23', '17'],
+    ['24', '30', '23', '26', '23', '51'],
+  );
+});
+
+await test('the requirements kit checks the provenance of imported planning in the full run', () => {
+  assert.ok(
+    stageEntries(scripts['test:stages'] ?? '').includes(
+      'stages/stage-4-requirements/tests/course/planning-provenance.test.ts',
+    ),
   );
 });

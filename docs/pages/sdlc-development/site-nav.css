@@ -81,10 +81,6 @@
     .site-crumbs li[aria-current]::before {
       margin-inline-end: 8px;
     }
-    /* Keep the 16 px minimum gap below the top navigation bar on narrow screens. */
-    .route-page .site-crumbs {
-      margin-block-start: var(--course-space-4);
-    }
     .route-page .site-crumbs li[aria-current]:nth-child(2) {
       display: none;
     }

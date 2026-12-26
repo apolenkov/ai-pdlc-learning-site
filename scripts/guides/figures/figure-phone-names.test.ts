@@ -120,6 +120,28 @@ await test('code and names on a phone take no added hyphen, whatever their parag
 /** Every paragraph or point that tells a learner to use a mouse or the Tab key. */
 const HINT = /<(p|li)\b[^>]*>[^<]*\bmouse\b[^<]*(?:Tab\b|<kbd>)/gu;
 
+const HIDE_KEYS = /^\.needs-keyboard \{\s*display: none;/mu;
+const SHOW_TAP = /^\.course-figure \.needs-tap \{\s*display: block;/mu;
+
+const phoneRules = async (css: string): Promise<string> =>
+  (await figureStyles(css)).blocks
+    .filter(({ head }) => head === '@media (width < 760px)')
+    .map(({ rules }) => rules)
+    .join('\n');
+
+await test('phone hints cannot come from a comment or from a conditional phone layout', async () => {
+  const phone =
+    '@media (width < 760px) { .needs-keyboard { display: none; } .course-figure .needs-tap { display: block; } }';
+  const active = await phoneRules(phone);
+  const commented = await phoneRules(`/* ${phone} */`);
+  const nested = await phoneRules(`@media print { ${phone} }`);
+  for (const rule of [HIDE_KEYS, SHOW_TAP]) {
+    assert.match(active, rule);
+    assert.doesNotMatch(commented, rule);
+    assert.doesNotMatch(nested, rule);
+  }
+});
+
 await test('a hint about a mouse and the Tab key is not shown on a phone', async () => {
   const sources = await Promise.all(
     [
@@ -134,10 +156,7 @@ await test('a hint about a mouse and the Tab key is not shown on a phone', async
     assert.ok(hints.length > 0, 'the hint is found');
     for (const hint of hints) assert.match(hint, /\bclass="needs-keyboard"/u);
   }
-  assert.match(
-    await readFile(STYLES, 'utf8'),
-    /@media \(width < 760px\) \{\s*\.needs-keyboard \{\s*display: none;/u,
-  );
+  assert.match(await phoneRules(await readFile(STYLES, 'utf8')), HIDE_KEYS);
 });
 
 await test('a phone says that a role of a diagram is picked by a tap, in three languages', async () => {
@@ -153,5 +172,5 @@ await test('a phone says that a role of a diagram is picked by a tap, in three l
   assert.ok(loadCatalog(process.cwd(), 'he', 'shared')[tap], 'he');
   const css = await readFile(STYLES, 'utf8');
   assert.match(await withoutConditions(css), TAP_HIDDEN);
-  assert.match(css, /@media \(width < 760px\) \{[^@]*\.needs-tap \{\s*display: block;/u);
+  assert.match(await phoneRules(css), SHOW_TAP);
 });

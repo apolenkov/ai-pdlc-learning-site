@@ -11,9 +11,11 @@ import {
   symlinkSync,
   writeFileSync,
 } from 'node:fs';
+import { stripTypeScriptTypes } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, sep } from 'node:path';
 import test from 'node:test';
+import { Script } from 'node:vm';
 
 import { alignments } from '../../../video/_shared/build-alignment.ts';
 import {
@@ -41,6 +43,38 @@ import {
 } from '../../../video/_shared/sync.ts';
 import { materializeShared } from '../captions/support/shared-films.ts';
 import { readImagesManifest } from '../release/media-images.ts';
+
+await test('the bottom probe waits for the body and retries on the next mutation', () => {
+  const source = readFileSync(join('video', '_shared', 'tools', 'scene', 'bb-probe.ts'), 'utf8');
+  const frames: (() => void)[] = [];
+  const changes: (() => void)[] = [];
+  const queries: string[] = [];
+  const body = {
+    querySelectorAll(selector: string) {
+      queries.push(selector);
+      return [];
+    },
+  };
+  let ready = false;
+  new Script(stripTypeScriptTypes(source)).runInNewContext({
+    document: {
+      documentElement: {},
+      querySelector: (name: string) => (ready && name === 'body' ? body : null),
+    },
+    requestAnimationFrame: (run: () => void) => frames.push(run),
+    MutationObserver: function observer(collect: () => void) {
+      return { observe: () => changes.push(collect) };
+    },
+  });
+  assert.equal(frames.length, 1);
+  frames.shift()?.();
+  assert.deepEqual(queries, []);
+  ready = true;
+  changes.shift()?.();
+  assert.equal(frames.length, 1);
+  frames.shift()?.();
+  assert.deepEqual(queries, ['*']);
+});
 
 // Fixture: lists and variants are copied, generated kit.js is built by a common source
 // into a temp directory. Mutations below touch only the fixture, working copies are untouched.

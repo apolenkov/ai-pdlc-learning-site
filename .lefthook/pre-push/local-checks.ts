@@ -55,8 +55,8 @@ export const fullParts = (output: string | undefined): Part[] => [
   {
     name: 'stages',
     steps: [
-      // The stage kit unit tests that run on plain Node; a kit file that needs a package of its own waits
-      // until the kit has its npm ci, and is then added to test:stages.
+      // The kits run after a root install. The requirements tests use the root tsx dependency
+      // to resolve their TypeScript sources through the kit's .js import paths.
       npm('test:stages'),
     ],
   },

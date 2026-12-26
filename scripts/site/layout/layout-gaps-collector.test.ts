@@ -15,10 +15,9 @@ type FakeElement = FoldElement & TagElement;
 
 interface Shape {
   tagName: string;
-  /** The parent element, or null for the root; the collector only asks for its existence. */
+  /** The parent element, or null for the root. */
   parent?: FakeElement | null;
-  /** Selectors this element answers to through closest(selector). */
-  onPath?: Record<string, true>;
+  matches?: string;
   /** The class attribute; an SVG element has none as a property, only as an attribute. */
   class?: string | null;
 }
@@ -26,33 +25,25 @@ interface Shape {
 const element = (shape: Shape): FakeElement => ({
   tagName: shape.tagName,
   parentElement: shape.parent === undefined ? null : shape.parent,
-  closest: (selector: string) => (shape.onPath?.[selector] === true ? {} : null),
+  matches: (selector: string) => shape.matches === selector,
   getAttribute: (name: string) => (name === 'class' ? (shape.class ?? null) : null),
 });
 
-/** A parent outside any fold: `closest` finds nothing above the element. */
+/** A parent outside any fold. */
 const plainParent = element({ tagName: 'MAIN' });
-/** The `<details>` of a closed fold: its own box answers to `details:not([open])`. */
-const closedParent = element({ tagName: 'DETAILS', onPath: { 'details:not([open])': true } });
-
-const inSummary = element({ tagName: 'A', parent: plainParent, onPath: { summary: true } });
-const inClosedFoldedCopy = element({
-  tagName: 'P',
-  parent: closedParent,
-  onPath: {},
-});
-const inClosedSummaryLink = element({
-  tagName: 'A',
-  parent: closedParent,
-  onPath: { summary: true, 'details:not([open])': true },
-});
+const closedParent = element({ tagName: 'DETAILS', matches: 'details:not([open])' });
+const caption = (parent: FakeElement) =>
+  element({ tagName: 'SUMMARY', parent, matches: 'summary:first-of-type' });
+const inSummary = element({ tagName: 'A', parent: caption(element({ tagName: 'DETAILS' })) });
+const inClosedFoldedCopy = element({ tagName: 'P', parent: closedParent });
+const inClosedSummaryLink = element({ tagName: 'A', parent: caption(closedParent) });
 const inPageFlow = element({ tagName: 'P', parent: plainParent });
 
 await test('a visible element of the caption of a closed fold is not folded away', () => {
   assert.equal(
-    inClosedFold(element({ tagName: 'SUMMARY', parent: closedParent, onPath: { summary: true } })),
+    inClosedFold(caption(closedParent)),
     false,
-    'closest() includes the element itself, and the caption of a closed fold is visible',
+    'the first caption of a closed fold is visible',
   );
   assert.equal(
     inClosedFold(inSummary),
@@ -64,8 +55,16 @@ await test('a visible element of the caption of a closed fold is not folded away
 
 await test('only the content of a closed fold is folded away', () => {
   assert.equal(inClosedFold(inClosedFoldedCopy), true);
+  assert.equal(inClosedFold(element({ tagName: 'SUMMARY', parent: closedParent })), true);
   assert.equal(inClosedFold(inPageFlow), false);
   assert.equal(inClosedFold(element({ tagName: 'P' })), false, 'without a parent there is no fold');
+});
+
+await test('a nested summary cannot reveal the contents of a closed outer fold', () => {
+  const inner = element({ tagName: 'DETAILS', parent: closedParent });
+  const summary = caption(inner);
+  assert.equal(inClosedFold(summary), true);
+  assert.equal(inClosedFold(element({ tagName: 'A', parent: summary })), true);
 });
 
 await test('the block tag of an SVG element is read from the class attribute, not className', () => {

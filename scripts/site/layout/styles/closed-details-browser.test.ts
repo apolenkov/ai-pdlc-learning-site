@@ -1,14 +1,10 @@
-// Browser test: the closing rule of `tokens-base.css` must hide only the top-bar language dropdown.
-// A browser's find-in-page opens a closed <details> itself but never matches text inside a
-// `display: none` subtree, so every closed block keeps its content out of `display: none`:
-// the top-bar dropdown leaves the boxes through `content-visibility: hidden`, which find-in-page
-// can still reveal.
+// A closed menu must occupy no space while keeping its links in the browser's text search.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { test, type TestContext } from 'node:test';
 
-import { launchTestBrowser } from '../../pages/browser-test-support.ts';
+import { launchTestBrowser, openBuiltSitePage } from '../../pages/browser-test-support.ts';
 
 const PAGES = resolve(import.meta.dirname, '../../../../docs/pages/sdlc-development');
 
@@ -49,10 +45,35 @@ const look = async (t: TestContext): Promise<Look> => {
 await test('a closed block stays findable, so only the top-bar dropdown leaves the boxes', async (t) => {
   const { folded, dropdown, dropdownBox } = await look(t);
   assert.notEqual(folded, 'none', 'find-in-page can open a closed block and match its text');
-  assert.notEqual(
-    dropdown,
-    'none',
-    'find-in-page also matches the language items: the dropdown hides by content-visibility, not display',
-  );
+  assert.notEqual(dropdown, 'none', 'display: none would keep the links out of native search');
   assert.equal(dropdownBox.height, 0, 'the closed language dropdown takes no room in the bar');
+});
+
+await test('native text search opens the closed language switch in either direction', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'find-language-');
+  await page.setViewport({ width: 375, height: 667 });
+  const menu = 'details.language-switch';
+  const group = `${menu} [role="group"]`;
+  const height = () => page.$eval(group, (el) => el.getBoundingClientRect().height);
+  for (const [locale, text] of [
+    ['ru', 'English'],
+    ['he', 'Русский'],
+  ] as const) {
+    await t.test(locale, async () => {
+      const url = `${origin}/${locale}/guides/intent.html`;
+      await page.goto(url);
+      assert.equal(await page.$(`${menu}[open]`), null);
+      const closedHeight = await height();
+      // No click, DOM search or programmatic change of the open attribute.
+      await page.goto(`${url}#:~:text=${encodeURIComponent(text)}`);
+      await page.waitForSelector(`${menu}[open]`, { timeout: 5000 });
+      assert.equal(closedHeight, 0);
+      assert.ok((await height()) > 0);
+      await page.focus(`${group} a`);
+      await page.keyboard.press('Escape');
+      assert.equal(await page.$(`${menu}[open]`), null);
+      assert.equal(await height(), 0);
+      assert.ok(await page.$(`${menu} summary:focus`));
+    });
+  }
 });

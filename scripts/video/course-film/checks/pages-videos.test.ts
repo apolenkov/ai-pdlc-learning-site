@@ -29,6 +29,25 @@ import {
   writeJson,
 } from './pages-videos-test-support.ts';
 
+const checkEmptyArgument = async (root: string, siteRoot: string, expected: string) => {
+  await symlink(siteRoot, resolve(root, 'public'), 'dir');
+  const check = resolve('scripts/video/course-film/checks/check-pages-videos.ts');
+  const result = spawnSync(process.execPath, [check, ''], { cwd: root, encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout, expected);
+};
+
+const workflowCommand = async (): Promise<string> => {
+  const lines = await workflowRuns();
+  const command = lines.find((line) => line.includes('check-pages-videos.ts'));
+  assert.ok(command, 'the Pages workflow must run check-pages-videos.ts');
+  assert.match(command, /check-pages-videos\.ts dist\/site$/u);
+  const at = (needle: string) => lines.findIndex((line) => line.includes(needle));
+  assert.ok(at('video:fetch') >= 0 && at('video:fetch') < at('build:site'), 'videos come first');
+  assert.ok(at('build:site') >= 0 && at('build:site') < lines.indexOf(command));
+  return command;
+};
+
 await test('Pages verifies localized tracks against manifests in one shared media tree', async (t) => {
   const sourceRoot = process.cwd();
   const root = await mkdtemp(resolve(tmpdir(), 'pages-videos-'));
@@ -40,18 +59,14 @@ await test('Pages verifies localized tracks against manifests in one shared medi
   const guideMedia = resolve(siteRoot, 'media/guides/assets/video');
   const newVideo = await addCourseFilmFixture(sourceRoot, root, siteRoot);
 
-  const lines = await workflowRuns();
-  const command = lines.find((line) => line.includes('check-pages-videos.ts'));
-  assert.ok(command, 'the Pages workflow must run check-pages-videos.ts');
-  assert.match(command, /check-pages-videos\.ts dist\/site$/u);
-  const at = (needle: string) => lines.findIndex((line) => line.includes(needle));
-  assert.ok(at('video:fetch') >= 0 && at('video:fetch') < at('build:site'), 'videos come first');
-  assert.ok(at('build:site') >= 0 && at('build:site') < lines.indexOf(command));
-
+  const command = await workflowCommand();
   const run = (env = process.env) =>
     spawnSync('sh', ['-c', command], { cwd: root, encoding: 'utf8', env });
   const complete = run();
   assert.equal(complete.status, 0, complete.stderr);
+  await t.test('an empty output argument selects the public site', () =>
+    checkEmptyArgument(root, siteRoot, complete.stdout),
+  );
   const validNewVideo = await readFile(newVideo);
   await writeFile(newVideo, Buffer.alloc(validNewVideo.length));
   const badNewVideo = run();
