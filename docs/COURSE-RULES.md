@@ -12,18 +12,19 @@ stage. The automatic part lives in `scripts/guides/rules/course-rules.test.ts` a
 2. **Links to a place match the position.** Write "above" and "below" only where the block really sits above or
    below on the page; otherwise use an anchor.
 3. **No raw step codes in visible text.** Name steps by their meaning ("the second course step", "getting ready
-   for Git"), not by the codes С1…С7 and П1…П4. Codes live only in the route data.
+   for Git"), not by the codes for practice steps 1–7 and preparation steps 1–4. Codes live only in the route data.
 4. **One approval and comments.** A human check is one product-owner approval plus comments from the analyst, the
-   tech lead and the architect. Do not use the word "marks" (the Russian edition must not say «отметки»): for a
+   tech lead and the architect. Do not use the word "marks" in either edition: for a
    check it is "approval", for a learner's run it is "progress", for tasks it is "completion status".
 5. **Git lives in the shared preparation.** Git content (`.gitignore`, rollback, conflicts, the cheat sheet,
-   README and AGENTS) lives in the preparation steps П2 and П4 and is not repeated in the stage courses; a stage
+   README and AGENTS) lives in the preparation steps 2 and 4 and is not repeated in the stage courses; a stage
    course links to it.
 6. **The owner's wording is for the whole course.** Write artifact terms and practices in Latin script (Intent,
    Spec, ADR, MR/PR, Tests, Pipeline, DORA, Dark Factory), without transliteration. The team is the "AI PDLC
-   Process Development Team" (the Russian edition must say «Команда развития процессов AI PDLC»); neither edition
-   may say "Enabling Team" or an "implementation team"; the plan is a "change plan" (the Russian edition must say
-   «план изменений»), and neither edition may call it a "roadmap"; the term is "AI PDLC" (not "AI-native PDLC");
+   Process Development Team"; neither edition
+   may say "Enabling Team" or an "implementation team"; the plan is a "change plan"
+   (see the [Russian wording checks](../scripts/guides/rules/course-rules.test.ts)), and neither edition may
+   call it a "roadmap". Use the term "AI PDLC" instead of "AI-native PDLC". In both editions,
    the course has no real products or names (Kendo and the like). An agent is shown as the terminal glyph
    `>_`, not as a robot. Status placeholders ("Draft, will clarify …", "this section is being prepared") and
    service TODOs are not in the course sources. The words "draft" and "clarification" are fine where they

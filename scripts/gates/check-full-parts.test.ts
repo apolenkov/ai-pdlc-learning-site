@@ -56,6 +56,7 @@ await test('the parts hold every full-check step, in part order, each step exact
     'gitleaks dir --no-banner --redact dist',
     'node scripts/gates/published/check-published-site.ts dist/site .',
     'npm run build:site',
+    'npm run lang:check',
     'npm run standards:verify',
     'npm run test:coverage:report',
     'npm run test:part 1',

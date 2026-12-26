@@ -50,7 +50,7 @@ const testParts = Array.from({ length: TEST_PARTS }, (_, index): Part => {
   return {
     name: `tests-${String(index + 1)}`,
     lane: 'tests',
-    steps: index === 0 ? [npm('standards:verify'), suite] : [suite],
+    steps: index === 0 ? [npm('lang:check'), npm('standards:verify'), suite] : [suite],
   };
 });
 

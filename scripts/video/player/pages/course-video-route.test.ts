@@ -134,17 +134,19 @@ await test('PENDING_REBUILD называет только существующи
   );
 });
 
-await test('навык называет плашки по-русски, тест ищет те же слова', async () => {
+await test('the skill links to the exact Russian plates used by the route check', async () => {
   const skill = await readFile(resolve(root, 'skills/course-video/SKILL.md'), 'utf8');
+  assert.ok(skill.includes('(../../video/route-copy.md)'));
+  const copy = await readFile(resolve(root, 'video/route-copy.md'), 'utf8');
   for (const title of ['«Часть N · название»', '«Часть N из 9»', '«Шаг N»']) {
-    assert.ok(skill.includes(title), title);
+    assert.ok(copy.includes(title), title);
   }
   assert.ok(
-    skill.includes('Перед этим посмотрите'),
-    'в навыке буквальная плашка вступления «Перед этим посмотрите …», как её проверяет тест',
+    copy.includes('Перед этим посмотрите'),
+    'в тексте дорожки буквальная плашка вступления «Перед этим посмотрите …», как её проверяет тест',
   );
   assert.ok(
-    skill.includes('Дальше'),
-    'в навыке буквальная плашка финала «Дальше: …», как её проверяет тест',
+    copy.includes('Дальше'),
+    'в тексте дорожки буквальная плашка финала «Дальше: …», как её проверяет тест',
   );
 });

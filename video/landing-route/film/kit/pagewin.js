@@ -1,6 +1,6 @@
-/* Шаблон «окно страницы»: PageWin.begin(L, { Y, s, spot }) → W. Координаты прямоугольников — в пикселях страницы (ширина 1920, колонка x 256–1664); блок R пишет tools/shoot-page.ts.
-   Камера: окно видит страницу с верхней строкой Y и масштабом s (центр колонки x=960 — в центре окна).
-   Шов между сценами: конечное состояние сцены N (камера и прожектор) = начальное сцены N+1. */
+/* Page window template: PageWin.begin(L, { Y, s, spot }) → W. Rectangles use page pixels (width 1920, column x 256–1664). tools/shoot-page.ts writes block R.
+   Camera: the window shows the page from row Y at scale s with column center x=960 centered in the window.
+   Scene seam: the final camera and spotlight state of scene N is the initial state of scene N+1. */
 window.PageWin = (function () {
   const WW = 1620, PAGE = "assets/page/page.jpg";
   const R = /*RECTS*/{"nav":{"x":256,"y":12,"w":1408,"h":64},"hero":{"x":256,"y":92,"w":1408,"h":452},"h1":{"x":281,"y":193,"w":663,"h":181},"lede":{"x":281,"y":392,"w":663,"h":51},"navLinks":[{"x":269,"y":26,"w":101,"h":36},{"x":377,"y":26,"w":76,"h":36}],"sdlc":{"x":256,"y":568,"w":1408,"h":359},"stages":[{"x":277,"y":642,"w":171,"h":262},{"x":448,"y":642,"w":171,"h":262},{"x":619,"y":642,"w":171,"h":262},{"x":789,"y":642,"w":171,"h":262},{"x":960,"y":642,"w":171,"h":262},{"x":1131,"y":642,"w":171,"h":262},{"x":1302,"y":642,"w":171,"h":262},{"x":1472,"y":642,"w":171,"h":262}],"nodes":[{"x":339,"y":677,"w":46,"h":46},{"x":510,"y":677,"w":46,"h":46},{"x":681,"y":677,"w":46,"h":46},{"x":852,"y":677,"w":46,"h":46},{"x":1022,"y":677,"w":46,"h":46},{"x":1193,"y":677,"w":46,"h":46},{"x":1364,"y":677,"w":46,"h":46},{"x":1535,"y":677,"w":46,"h":46}],"agents":[{"x":285,"y":769,"w":155,"h":29},{"x":467,"y":769,"w":132,"h":29},{"x":643,"y":769,"w":123,"h":29},{"x":814,"y":769,"w":121,"h":29},{"x":968,"y":769,"w":155,"h":29},{"x":1139,"y":769,"w":155,"h":29},{"x":1310,"y":769,"w":155,"h":29},{"x":1477,"y":769,"w":161,"h":29}],"roles":[{"x":327,"y":800,"w":70,"h":18},{"x":475,"y":800,"w":116,"h":18},{"x":654,"y":800,"w":99,"h":18},{"x":827,"y":800,"w":95,"h":18},{"x":1000,"y":800,"w":91,"h":18},{"x":1171,"y":800,"w":90,"h":18},{"x":1340,"y":800,"w":95,"h":18},{"x":1475,"y":800,"w":165,"h":18}],"ctas":[{"x":331,"y":851,"w":64,"h":18},{"x":501,"y":851,"w":64,"h":18},{"x":638,"y":851,"w":132,"h":18},{"x":816,"y":826,"w":117,"h":18},{"x":823,"y":851,"w":104,"h":18},{"x":979,"y":851,"w":132,"h":18},{"x":1150,"y":851,"w":132,"h":18},{"x":1321,"y":851,"w":132,"h":18}],"chips":[{"x":332,"y":875,"w":61,"h":20},{"x":510,"y":875,"w":47,"h":20},{"x":684,"y":875,"w":40,"h":20},{"x":858,"y":875,"w":32,"h":20},{"x":1018,"y":875,"w":54,"h":20},{"x":1178,"y":875,"w":76,"h":20},{"x":1363,"y":875,"w":47,"h":20},{"x":1505,"y":875,"w":105,"h":20}],"intent":{"x":256,"y":951,"w":1408,"h":323},"intentCards":[{"x":281,"y":1072,"w":671,"h":177},{"x":968,"y":1072,"w":671,"h":177}],"analysis":{"x":256,"y":1322,"w":1408,"h":323},"analysisCards":[{"x":281,"y":1443,"w":671,"h":177},{"x":968,"y":1443,"w":671,"h":177}],"help":{"x":256,"y":1693,"w":1408,"h":537},"helpCards":[{"x":281,"y":1815,"w":671,"h":198},{"x":968,"y":1815,"w":671,"h":198},{"x":281,"y":2029,"w":671,"h":177},{"x":968,"y":2029,"w":671,"h":177}]}/*END*/;
@@ -22,7 +22,7 @@ window.PageWin = (function () {
     gsap.set(layer, { x: tx(cam0.s), y: -cam0.Y * cam0.s, scale: cam0.s, transformOrigin: "0 0" });
     const W = { win, layer, R, cam: cam0, spotRect: null };
     const pose = (e, r) => gsap.set(e, { left: r.x, top: r.y, width: r.w, height: r.h });
-    // прожектор: всё вне rect затемнено, вокруг rect кольцо
+    // Spotlight dims everything outside rect and draws a ring around it.
     const spot = el("pw-spot", null, layer); spot.setAttribute("data-layout-allow-overlap", "");
     W.spotEl = spot;
     if (o.spot) { W.spotRect = grow(o.spot, 7); pose(spot, W.spotRect); } else gsap.set(spot, { autoAlpha: 0 });
@@ -37,7 +37,7 @@ window.PageWin = (function () {
       else tl.fromTo(spot, { left: a.x, top: a.y, width: a.w, height: a.h }, { left: b.x, top: b.y, width: b.w, height: b.h, duration: dur == null ? 0.7 : dur, ease: ease || "power2.inOut", immediateRender: false }, at);
       W.spotRect = b; return W;
     };
-    // смена секции без «езды» прямоугольника по тексту: прожектор гаснет, переходит на новую секцию, загорается к концу рывка камеры
+    // Change sections without dragging the rectangle across text. Fade out, reposition and light up by the end of the camera move.
     W.hopSpot = (rect, out, back) => {
       const b = grow(rect, 7);
       tl.fromTo(spot, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3, ease: "power1.in", immediateRender: false }, out);
@@ -62,9 +62,9 @@ window.PageWin = (function () {
       if (until != null) tl.to(b, { autoAlpha: 0, duration: 0.3 }, until);
       return b;
     };
-    // экранные координаты (в окне) точки страницы при камере c
+    // Screen coordinates inside the window for a page point with camera c
     W.scr = (px, py, c) => { c = c || W.cam; return [WW / 2 + (px - 960) * c.s, (py - c.Y) * c.s]; };
-    // выноска у точки страницы: side — где плашка относительно точки (above|below|left|right), текст ≤ 2 слов
+    // Callout at a page point. side positions it above|below|left|right of the point. Use at most two words.
     W.call = (text, o2) => {
       need("выноска «" + text + "»", o2.at, o2.until);
       const c = o2.cam || W.cam, [sx, sy] = o2.scr || W.scr(o2.to[0], o2.to[1], c), side = o2.side || "above", gap = o2.gap == null ? 30 : o2.gap;

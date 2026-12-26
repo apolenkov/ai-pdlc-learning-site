@@ -1,6 +1,6 @@
 interface:
-  display_name: "Настроить среду анализа"
-  short_description: "Развернуть и проверить учебную рабочую среду"
-  default_prompt: "Используй $setup-analysis-workspace, чтобы развернуть и проверить эту учебную среду анализа."
+  display_name: "Set up the analysis environment"
+  short_description: "Set up and verify the training workspace"
+  default_prompt: "Use $setup-analysis-workspace to set up and verify this analysis training environment."
 policy:
   allow_implicit_invocation: false

@@ -24,6 +24,7 @@
     "preview": "node scripts/site/build/pages/preview-pages.ts",
     "test": "npm run standards:verify && TEST_MIN_EXECUTED=1100 npm run test:suite",
     "test:suite": "node --import ./scripts/i18n/edition/register.ts --test ${TEST_SHARD:+--test-shard=$TEST_SHARD} --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./scripts/gates/test-run-reporter.ts --test-reporter-destination=stderr --test-concurrency=4 \"scripts/**/*.test.ts\" standards/sdlc-analysis-standard/checks/*.test.* video/voice-intent.test.ts video/_shared/pilot-en/*.test.ts video/block-0/film/assets/rec/*.test.ts video/block-0a/film/assets/rec/*.test.ts",
+    "lang:check": "node scripts/gates/repository/lang-check.ts",
     "check:full": "node scripts/gates/check-full.ts",
     "check:full:tests-1": "node scripts/gates/check-full.ts tests-1",
     "check:full:tests-2": "node scripts/gates/check-full.ts tests-2",

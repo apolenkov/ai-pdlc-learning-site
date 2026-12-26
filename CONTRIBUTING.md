@@ -1,6 +1,12 @@
 # Contributing
 
-Changes come in as pull requests. Anyone can send one. The course text is written in
+Changes come in as pull requests. Anyone can send one.
+
+## Language
+
+Write contributor documentation, skills, GitHub files, code comments and identifiers in English, reserving Russian and Hebrew for lesson content, translations (including `README.ru.md`), video tracks and test samples.
+
+The course text is written in
 English. Russian and Hebrew come from phrase dictionaries in `data/i18n/ru` and `data/i18n/he`, keyed by the
 English phrase: when you change English text, change the key and check the translation in both, or `npm test`
 reports an untranslated phrase. Where one English phrase has several Russian texts, the key names the place:
@@ -11,7 +17,7 @@ browser draws, such as the lesson body, is looked up by the phrase alone. Russia
 of another file (`other.ru.md`); `npm test` checks it. A test that reads the Russian course starts with
 `import '…/i18n/edition/russian.ts'`; run one such test with
 `node --import ./scripts/i18n/edition/register.ts --test <file>`. The Russian
-steps are in [README.ru.md](README.ru.md#как-внести-правку).
+steps are in [README.ru.md](README.ru.md#contributing).
 
 ## Steps
 

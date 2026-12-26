@@ -163,6 +163,8 @@ const gate = gateSteps('origin', 'remote.git').map((step) => step.argv.join(' ')
 await test('pre-push keeps every project check and the fast gates', async () => {
   const config: unknown = parse(await readFile(join(root, 'lefthook.yml'), 'utf8'));
   assert.ok(isRecord(config));
+  assert.equal(manifest.scripts['lang:check'], 'node scripts/gates/repository/lang-check.ts');
+  assert.ok(collectRuns(config['pre-commit']).includes('node --run lang:check -- --staged'));
   const runs = collectRuns(config['pre-push']);
   for (const script of [
     'format',

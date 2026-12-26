@@ -1,4 +1,4 @@
-/* ---- план A: запрос из ветки этапа в ветку прошлого ---- */
+/* ---- shot A: request from the stage branch to the history branch ---- */
 [data-composition-id="scene-07"] .br { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
 [data-composition-id="scene-07"] .br .nm { font-size: 50px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
 [data-composition-id="scene-07"] .br .sb { font-size: 30px; font-weight: 600; color: var(--k-text-2); }
@@ -11,7 +11,7 @@
 [data-composition-id="scene-07"] .rq { position: absolute; width: 430px; text-align: center; font-size: 38px; font-weight: 800; letter-spacing: -0.01em; opacity: 0; }
 [data-composition-id="scene-07"] .sc-arrow { position: absolute; }
 [data-composition-id="scene-07"] .sc-arrow svg { display: block; width: 100%; height: 100%; overflow: visible; }
-/* ---- план B: полоса запроса, карточки людей ---- */
+/* ---- shot B: request bar and people cards ---- */
 [data-composition-id="scene-07"] .bar { position: relative; height: 100%; display: flex; align-items: center; gap: 22px; font-size: 38px; font-weight: 800; letter-spacing: -0.015em; white-space: nowrap; }
 [data-composition-id="scene-07"] .bar > svg { flex: none; width: 56px; height: 30px; }
 [data-composition-id="scene-07"] .tag { position: absolute; left: 560px; top: 10px; height: 52px; padding: 0 22px; display: flex; align-items: center; border-radius: 16px; background: var(--k-panel-2); border: 2px solid var(--k-text-2); font-size: 30px; font-weight: 700; opacity: 0; }

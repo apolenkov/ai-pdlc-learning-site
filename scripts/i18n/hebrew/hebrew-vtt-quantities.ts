@@ -166,7 +166,7 @@ const digitsToken = (token: string): string => token.replace(/^[א-ת]-?(?=\d)/u
 const normalizeCaptionWord = (token: string, language: Language): string =>
   language === 'he' ? token.replace(/^ו/u, '') : token;
 
-/** «אחד» and «אחת» after «כל» or «אף» mean "every" and "not a single", not the number one. */
+/** The masculine and feminine forms of "one" after "each" or "no" mean "every" and "not a single", not the number one. */
 const isNegativeOnePhrase = (language: Language, word: string, previous: string): boolean =>
   language === 'he' && ['אחד', 'אחת'].includes(word) && ['כל', 'אף'].includes(previous);
 

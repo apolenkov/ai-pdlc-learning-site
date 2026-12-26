@@ -162,6 +162,9 @@ npm run preview
 
 The preview occupies the terminal until Ctrl+C; use another terminal for commands while it runs. The build downloads and verifies public image assets, and the tests need the downloaded films.
 
+`npm run lang:check` checks tracked files against the [language rule](../CONTRIBUTING.md#language).
+The pre-commit hook checks staged changes. The `tests-1` part checks the whole tree.
+
 As you work, run `npm test` and `npm run typecheck`; before a pull request run the full `npm run check:full`. The
 run is split into named parts (`tests-1`, `tests-2`, `tests-3`, `coverage`, `stages`, `site`, the list is in `.full-parts.json`), with a target of 10
 minutes per part, not an enforced timeout; `check:full` runs them in two lanes, one part alone runs with `npm run check:full:<part>`.

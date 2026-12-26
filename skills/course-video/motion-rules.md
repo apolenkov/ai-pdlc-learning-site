@@ -1,25 +1,25 @@
-# Правила движения роликов курса
+# Motion rules for course videos
 
-Обвязка вокруг сцены: промпт даёт малую часть результата, остальное — эти правила, бренд (`brand-spec.md`), бриф сцены (`scene-brief.md`) и самокритика (`critique-loop.md`). Читать перед написанием любой сцены.
+The prompt covers only a small part of scene design. Before writing any scene, read these rules, the brand guide (`brand-spec.md`), the scene brief (`scene-brief.md`) and the critique process (`critique-loop.md`).
 
-## Запреты на шаблонное (любой пункт — минус балл в самокритике)
+## Avoid these patterns (deduct one point per violation)
 
-1. Текст по центру на градиентном фоне без опоры на схему, скетч или карточку. Опора: сетка, окно, скетч, плитка из kit.
-2. Одинаковое появление у всех элементов сцены (все fade-in снизу с одной задержкой). Минимум два разных вида входа по смыслу: пояснение — въезд, результат — pop, переход — blur/scale.
-3. Движение без смысла: объект двигается, но зритель не должен ничего заметить. У каждого движения есть вопрос «что зритель понял от этого».
-4. Слово раньше речи: элемент появляется не раньше чем за 0,3 с до слова, к которому привязан, и не позже слова (время только через `S.t("фраза")`).
-5. Два одинаковых смысла в кадре: надпись, повторяющая шапку, плитку или субтитр.
-6. Декор: иконки, свечение и фигуры без смысла; один акцент на кадр (коралловый), зелёный только для «готово/проверено».
-7. Текст мельче 28 px, контраст ниже AA, контент ниже y≈865 (зона субтитров).
+1. Centered text on a gradient without a diagram, sketch or card to anchor it. Use a grid, window, sketch or kit tile.
+2. Identical entrances for every element, such as fading in from below with the same delay. Use at least two meaningful entrances. Slide in an explanation, pop in a result, use blur/scale for a transition.
+3. Movement with no purpose. For each motion, ask what the viewer learns from it.
+4. Elements mistimed against speech. Show each element between 0.3 s before its cue word and the word itself. Use only `S.t("phrase")` for timing.
+5. Repeated meaning in a frame, such as a label duplicating a header, tile or subtitle.
+6. Decorative icons, glow or shapes without meaning. Use one coral accent per frame and reserve green for done/verified.
+7. Text below 28 px, contrast below AA or content below y≈865 in the subtitle area.
 
-## Три правила тайминга (из навыка motion-design, D34)
+## Three timing rules (motion-design skill, D34)
 
-- Выход короче входа на 25–35 % (вход `--k-dur-in` 0,7 с → выход ≈0,5 с).
-- Не гасить значимое: пока слово ещё звучит, элемент остаётся видимым и неподвижным; гасят только то, что уже сказано.
-- Тишина 100–200 мс между битами: после появления смыслового элемента — короткая неподвижность, затем следующий.
+- Make exits 25–35% shorter than entrances (`--k-dur-in` 0.7 s → exit ≈0.5 s).
+- Keep meaningful elements visible and still while their words are spoken. Fade them only after the cue ends.
+- Leave 100–200 ms of stillness between beats after each meaningful element appears.
 
-## Ритм
+## Rhythm
 
-- Главное — один фокус за раз: что зритель должен увидеть первым — указано в брифе; остальное тише (`--k-text-2`, меньший размер) или ещё не появилось.
-- Темп под речь: новый смысловой элемент не чаще одного на 2–3 с; чтение — ≥3 слов/с + 1 с (проверяет `read()` в сценах).
-- Состояние «было» — тёплое и тесное (акцент-мягкий, хаос стрелок), «стало» — спокойное (одна линия, зелёный).
+- Focus on one thing at a time. The brief names what viewers should see first. Keep other elements quieter (`--k-text-2`, smaller size) or hidden until needed.
+- Follow the narration. Introduce at most one new idea every 2–3 s. Allow ≥3 words/s + 1 s for reading (checked by `read()` in scenes).
+- Make the "before" state warm and crowded (soft accent, tangled arrows) and the "after" state calm (one line, green).

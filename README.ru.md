@@ -95,6 +95,8 @@ npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning-site/
 
 Для замечания откройте issue и укажите страницу и шаг. Исправления присылайте через pull request. Что проверять на каждой странице — [docs/review/CHECKLIST.md](docs/review/CHECKLIST.md).
 
+<a id="contributing"></a>
+
 ## Как внести правку
 
 1. Сделайте fork проекта на GitHub и ветку от `main`.

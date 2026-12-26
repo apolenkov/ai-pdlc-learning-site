@@ -1986,9 +1986,6 @@
     },
     "max-params": {
       "count": 8
-    },
-    "sonarjs/comment-regex": {
-      "count": 10
     }
   },
   "video/_shared/kit/parts/01-core.js": {
@@ -2112,9 +2109,6 @@
     },
     "no-param-reassign": {
       "count": 4
-    },
-    "sonarjs/comment-regex": {
-      "count": 8
     }
   },
   "video/_shared/kit/sketch.js": {
@@ -3821,9 +3815,6 @@
     },
     "sonarjs/cognitive-complexity": {
       "count": 1
-    },
-    "sonarjs/comment-regex": {
-      "count": 5
     }
   },
   "video/landing-route/film/tools/assemble-en.ts": {

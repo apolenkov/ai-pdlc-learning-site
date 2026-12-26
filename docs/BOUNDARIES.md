@@ -38,7 +38,7 @@ Old course page addresses are kept: `guides/stage-N-ai.html` redirects to `guide
   the corporate LLM provider and model, the software-request codes. Screenshots of tracker forms, the OpenCode
   model picker, the GitLab request to `intent.md` and the Fork button are not published — the steps are told in
   text; the screenshots of the request approval and of the Kilo answers have their edge strip cropped, the BPMN
-  diagram its bottom row "Рабочее место".
+  diagram its bottom row "Workstation".
 - In place of the model answer in OpenCode Web the provider form is shown (`opencode-web-provider-form.png`), the
   expected answer is given in text; the local session address and gateway data are not published.
 - The PDF `astra-ai-trajectory-short.pdf` is not in the repository: its origin and QR are unidentified, and no

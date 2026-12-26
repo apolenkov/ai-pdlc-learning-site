@@ -1,11 +1,11 @@
-/* Люди и подсветка для лендинговых роликов. Детерминированно: только S.tl, без Math.random/Date.
-   People.focus(S, items, starts, end, o): подсветка того, о чём говорит голос.
-     items  — DOM-элементы группы (этапы, плитки, строки);
-     starts — время начала реплики о каждом элементе (S.t("фраза")), по возрастанию;
-     end    — когда реплика о последнем элементе кончилась (после него группа возвращается в норму);
-     o.color — "ok" (агент/смысл, по умолчанию), "acc" (решает человек) или массив цветов по элементам; o.dim — яркость остальных (0.42).
-   Элемент держит рамку 4 px + заливку + свечение ВЕСЬ интервал [starts[i], starts[i+1]); остальные приглушены до смены.
-   People.robotIcon(px): иконка агента — окно терминала (решение владельца 17.10) для ленты этапов и меток «агент». */
+/* People and highlights for landing films. Deterministic, using S.tl only, without Math.random or Date.
+   People.focus(S, items, starts, end, o) highlights the subject of the narration.
+     items — group DOM elements (stages, tiles, rows).
+     starts — start of each spoken line in ascending order (S.t("phrase")).
+     end — end of the last line, after which the group returns to normal.
+     o.color — "ok" (agent/meaning, default), "acc" (human decision) or a color array per item. o.dim sets brightness of other items (0.42).
+   Keep a 4 px frame, fill and glow throughout [starts[i], starts[i+1]). Dim the others until the switch.
+   People.robotIcon(px) uses a terminal window for the agent icon on the stage ribbon and agent labels (owner decision, Oct 17). */
 window.People = (function () {
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const RGB = { ok: [60, 207, 145], acc: [255, 122, 89] };
@@ -13,7 +13,7 @@ window.People = (function () {
 
   function focus(S, items, starts, end, o) {
     o = o || {};
-    // элементы идут в порядке реплик: сортируем по времени; элемент может быть массивом (общая подсветка группы)
+    // Sort by narration time. An item can be an array to highlight a group together.
     const order = items.map((_, i) => i).sort((a, b) => starts[a] - starts[b]);
     const cols = Array.isArray(o.color) ? o.color : null;
     items = order.map((i) => (Array.isArray(items[i]) ? items[i] : [items[i]]));
@@ -28,7 +28,7 @@ window.People = (function () {
     }));
     all.forEach((e) => {
       const init = { filter: norm, boxShadow: zero(RGB.ok) };
-      if (getComputedStyle(e).borderRadius === "0px") init.borderRadius = "24px"; // у «голых» блоков рамка без углов смотрится грубо
+      if (getComputedStyle(e).borderRadius === "0px") init.borderRadius = "24px"; // square outlines look harsh on bare blocks
       gsap.set(e, init);
     });
     const hl = (g, c, at) => g.forEach((e) => {
@@ -38,14 +38,14 @@ window.People = (function () {
     const off = (g, c, at) => g.forEach((e) => S.tl.to(e, { filter: dim, boxShadow: zero(c), backgroundColor: base.get(e), duration: 0.3, ease: "power2.inOut" }, at));
     all.forEach((e) => S.tl.to(e, { filter: dim, duration: 0.3 }, starts[0]));
     items.forEach((g, i) => {
-      if (i) off(items[i - 1], colOf[i - 1], Math.max(starts[i] - 0.05, starts[i - 1] + 0.3)); // не раньше, чем кончилось включение того же элемента
+      if (i) off(items[i - 1], colOf[i - 1], Math.max(starts[i] - 0.05, starts[i - 1] + 0.3)); // wait until this item has finished lighting up
       hl(g, colOf[i], starts[i]);
     });
-    // конец реплики: подсветка гаснет, группа возвращается в норму (не раньше, чем кончилось последнее включение)
+    // At the end of the line, fade the highlight and restore the group only after the last highlight has finished appearing.
     end = Math.max(end, starts[starts.length - 1] + 0.6);
     items.forEach((g, i) => g.forEach((e) => S.tl.to(e, { filter: norm, boxShadow: zero(colOf[i]), backgroundColor: base.get(e), duration: 0.4, ease: "power2.inOut" }, end + (i === items.length - 1 ? 0 : 0.01))));
   }
-  // «rgb(a)» подсвечиваемого элемента → цвет заливки: у непрозрачных плиток подмешиваем акцент, у полупрозрачных (метки) усиливаем прозрачность
+  // Convert the highlighted element's rgb(a) to fill. Mix accent into opaque tiles and increase transparency on translucent labels.
   function mix(solid, c, k) {
     const m = solid.match(/[\d.]+/g).map(Number);
     if (m.length > 3 && m[3] < 1) return rgba(c, Math.min(1, m[3] + 0.16));
@@ -54,10 +54,10 @@ window.People = (function () {
   const OK_FALLBACK = "#3ccf91";
   const robotIcon = (px) => { const c = css("--k-ok") || OK_FALLBACK; return `<svg class="pp-robot" width="${px || 40}" height="${px || 40}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3.5"/><path d="M3 9.5h18"/><path d="M7.5 13l3 2.5-3 2.5M13 18h4"/></svg>`; };
 
-  /* Титульная карточка на светлом фоне в палитре сайта — один стиль с build-poster.ts (feat/no-subs): бумага, панель-рамка, кикер, янтарная черта,
-     название, справа зарисовка тёмными штрихами, внизу «● AI PDLC Learning». Она же первый кадр ролика и постер плеера (кадр 0 готового mp4).
-     Статична с t=0, держится o.until (1,9 с), затем o.fade (0,7 с) растворяется в тёмную сцену; оверлей, время не добавляет.
-     o: kicker, title (html), lead (необязательно), sketch {name,x,y,w} — рисуется целиком, без анимации штрихов. */
+  /* Light title card in site colors matching build-poster.ts (feat/no-subs). Paper, framed panel, kicker, amber line,
+     title, dark sketch on the right and "● AI PDLC Learning" below. Also the first film frame and player poster (frame 0 of the final MP4).
+     Static from t=0 for o.until (1.9 s), then dissolve into the dark scene over o.fade (0.7 s). The overlay adds no time.
+     o: kicker, title (html), optional lead, sketch {name,x,y,w} drawn in full without stroke animation. */
   const PAPER = { bg: "#f4f1e8", surface: "#fffdf8", ink: "#1f2d2a", muted: "#5f6863", line: "#d6d0c4", green: "#216650", amber: "#965b0d", blue: "#3f6f88" };
   const LIGHT = { "#eef0f3": PAPER.ink, "#a3a9b4": "#8a938d", "#8e96a3": "#8a938d", "#ff7a59": PAPER.amber, "#3ccf91": PAPER.green, "#7cc4ff": PAPER.blue };
   function poster(S, o) {
@@ -75,7 +75,7 @@ window.People = (function () {
 .pp-poster .pp-sk{position:absolute}.pp-poster .pp-sk svg{display:block;width:100%;height:auto;overflow:visible}`;
       document.head.appendChild(st);
     }
-    const d = document.createElement("div"); d.className = "pp-poster"; d.setAttribute("data-layout-allow-overlap", ""); // карточка намеренно лежит поверх тёмной сцены
+    const d = document.createElement("div"); d.className = "pp-poster"; d.setAttribute("data-layout-allow-overlap", ""); // card deliberately overlays the dark scene
     d.innerHTML = `<div class="pp-grid"></div><div class="pp-frame"></div><div class="pp-kicker">${o.kicker}</div><div class="pp-rule"></div><div class="pp-title">${o.title}</div>` +
       (o.lead ? `<div class="pp-lead">${o.lead}</div>` : "") + `<div class="pp-brand"><i></i>AI PDLC Learning</div>`;
     if (o.sketch) {
