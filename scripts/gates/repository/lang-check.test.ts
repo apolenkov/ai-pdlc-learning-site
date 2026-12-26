@@ -114,7 +114,6 @@ await test('video instructions, new specs and root settings require English', ()
     'video/new/film/critique/scene-01.md',
     'openspec/config.yaml',
     'openspec/specs/new/spec.md',
-    'openspec/changes/archive/new/specs/course-home/spec.md',
     'openspec/changes/new/tasks.md',
     'lefthook.yml',
     '.editorconfig',
@@ -130,6 +129,9 @@ await test('video instructions, new specs and root settings require English', ()
     'video/route-copy.md',
     'video/block-0/film/compositions/scene-01.html',
     'openspec/specs/course-home/spec.md',
+    'openspec/specs/course-film-language-pilot/spec.md',
+    'openspec/changes/upgrade-course-openspec-230/tasks.md',
+    'openspec/changes/archive/2026-12-27-upgrade-course-openspec-230/tasks.md',
   ];
   try {
     execFileSync('git', ['init', '-q'], { cwd });

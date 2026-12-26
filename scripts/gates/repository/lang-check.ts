@@ -7,88 +7,50 @@ import ts from 'typescript';
 
 const localized = /[\p{Script=Cyrillic}\p{Script=Hebrew}]/u;
 const code = /\.[cm]?[jt]sx?$/u;
-// Preserve the original Russian requirements, archived decisions and changes already
-// in progress when the language switched. New files in these directories must pass.
+// Requirements written in Russian before the language switched. A new specification must pass.
 const legacySpecs = new Set([
-  'openspec/changes/archive/2026-12-23-shorter-course-map/proposal.md',
-  'openspec/changes/archive/2026-12-23-shorter-course-map/specs/course-home/spec.md',
-  'openspec/changes/archive/2026-12-23-shorter-course-map/specs/course-landing/spec.md',
-  'openspec/changes/archive/2026-12-23-shorter-course-map/specs/machine-readable-course-framing/spec.md',
-  'openspec/changes/archive/2026-12-23-shorter-course-map/specs/reader-progress-ui/spec.md',
-  'openspec/changes/archive/2026-12-23-shorter-course-map/specs/reference-pages/spec.md',
-  'openspec/changes/archive/2026-12-23-shorter-course-map/tasks.md',
-  'openspec/changes/archive/2026-12-24-add-glossary-search/proposal.md',
-  'openspec/changes/archive/2026-12-24-add-glossary-search/specs/reference-pages/spec.md',
-  'openspec/changes/archive/2026-12-24-add-glossary-search/tasks.md',
-  'openspec/changes/archive/2026-12-24-add-not-found-page/proposal.md',
-  'openspec/changes/archive/2026-12-24-add-not-found-page/specs/not-found-page/spec.md',
-  'openspec/changes/archive/2026-12-24-add-not-found-page/tasks.md',
-  'openspec/changes/archive/2026-12-24-add-reading-page/proposal.md',
-  'openspec/changes/archive/2026-12-24-add-reading-page/specs/reference-pages/spec.md',
-  'openspec/changes/archive/2026-12-24-add-reading-page/tasks.md',
-  'openspec/changes/archive/2026-12-24-keyboard-and-screen-reader-access/proposal.md',
-  'openspec/changes/archive/2026-12-24-keyboard-and-screen-reader-access/specs/page-access/spec.md',
-  'openspec/changes/archive/2026-12-24-keyboard-and-screen-reader-access/tasks.md',
-  'openspec/changes/archive/2026-12-24-lesson-example-before-task/proposal.md',
-  'openspec/changes/archive/2026-12-24-lesson-example-before-task/specs/course-practice-guidance/spec.md',
-  'openspec/changes/archive/2026-12-24-lesson-example-before-task/tasks.md',
-  'openspec/changes/archive/2026-12-24-readable-course-figures/proposal.md',
-  'openspec/changes/archive/2026-12-24-readable-course-figures/specs/course-layout/spec.md',
-  'openspec/changes/archive/2026-12-24-readable-course-figures/tasks.md',
-  'openspec/changes/archive/2026-12-24-self-check-item-answers/proposal.md',
-  'openspec/changes/archive/2026-12-24-self-check-item-answers/specs/reader-progress-ui/spec.md',
-  'openspec/changes/archive/2026-12-24-self-check-item-answers/tasks.md',
-  'openspec/changes/en-picture-course-films/batch-1.md',
-  'openspec/changes/en-picture-course-films/batch-2.md',
-  'openspec/changes/en-picture-course-films/batch-3.md',
-  'openspec/changes/en-picture-course-films/batch-4.md',
-  'openspec/changes/en-picture-course-films/batch-5.md',
-  'openspec/changes/en-picture-course-films/design.md',
-  'openspec/changes/en-picture-course-films/proposal.md',
-  'openspec/changes/en-picture-course-films/publication.md',
-  'openspec/changes/en-picture-course-films/specs/course-film-language-pilot/spec.md',
-  'openspec/changes/en-picture-course-films/tasks.md',
-  'openspec/changes/publish-en-he-video-captions/design.md',
-  'openspec/changes/publish-en-he-video-captions/proposal.md',
-  'openspec/changes/publish-en-he-video-captions/specs/course-caption-delivery/spec.md',
-  'openspec/changes/publish-en-he-video-captions/tasks.md',
-  'openspec/changes/upgrade-course-openspec-230/design.md',
-  'openspec/changes/upgrade-course-openspec-230/proposal.md',
-  'openspec/changes/upgrade-course-openspec-230/specs/course-openspec/spec.md',
-  'openspec/changes/upgrade-course-openspec-230/tasks.md',
-  'openspec/specs/architecture-review/spec.md',
-  'openspec/specs/bilingual-course/spec.md',
-  'openspec/specs/course-assets/spec.md',
-  'openspec/specs/course-caption-delivery/spec.md',
-  'openspec/specs/course-film-audio-delivery/spec.md',
-  'openspec/specs/course-film-render/spec.md',
-  'openspec/specs/course-film-sources/spec.md',
-  'openspec/specs/course-header/spec.md',
-  'openspec/specs/course-home/spec.md',
-  'openspec/specs/course-landing/spec.md',
-  'openspec/specs/course-layout/spec.md',
-  'openspec/specs/course-openspec/spec.md',
-  'openspec/specs/course-practice-guidance/spec.md',
-  'openspec/specs/course-tooling/spec.md',
-  'openspec/specs/hebrew-course/spec.md',
-  'openspec/specs/intent-stage-course/spec.md',
-  'openspec/specs/intent-structure/spec.md',
-  'openspec/specs/landing-route-film/spec.md',
-  'openspec/specs/learner-tool-route/spec.md',
-  'openspec/specs/machine-readable-course-framing/spec.md',
-  'openspec/specs/not-found-page/spec.md',
-  'openspec/specs/page-access/spec.md',
-  'openspec/specs/page-parts/spec.md',
-  'openspec/specs/pages-output-safety/spec.md',
-  'openspec/specs/published-text-check/spec.md',
-  'openspec/specs/reader-progress-ui/spec.md',
-  'openspec/specs/reader-progress/spec.md',
-  'openspec/specs/reference-pages/spec.md',
-  'openspec/specs/source-quality/spec.md',
-  'openspec/specs/third-party-notices/spec.md',
-  'openspec/specs/video-sources/spec.md',
-  'openspec/specs/voice-synthesis/spec.md',
+  'architecture-review',
+  'bilingual-course',
+  'course-assets',
+  'course-caption-delivery',
+  'course-film-audio-delivery',
+  'course-film-language-pilot',
+  'course-film-render',
+  'course-film-sources',
+  'course-header',
+  'course-home',
+  'course-landing',
+  'course-layout',
+  'course-openspec',
+  'course-practice-guidance',
+  'course-tooling',
+  'hebrew-course',
+  'intent-stage-course',
+  'intent-structure',
+  'landing-route-film',
+  'learner-tool-route',
+  'machine-readable-course-framing',
+  'not-found-page',
+  'page-access',
+  'page-parts',
+  'pages-output-safety',
+  'published-text-check',
+  'reader-progress',
+  'reader-progress-ui',
+  'reference-pages',
+  'source-quality',
+  'third-party-notices',
+  'video-sources',
+  'voice-synthesis',
 ]);
+// Changes started in Russian. An archived change was checked while it was active, so its history stays as written.
+const legacyChanges =
+  /^openspec\/changes\/(?:archive|en-picture-course-films|publish-en-he-video-captions|upgrade-course-openspec-230)\//u;
+
+function legacy(path: string): boolean {
+  const [, spec = ''] = /^openspec\/specs\/([^/]+)\/spec\.md$/u.exec(path) ?? [];
+  return legacyChanges.test(path) || legacySpecs.has(spec);
+}
 
 function videoProse(path: string): boolean {
   // Storyboards, scene briefs and narration contain the actual Russian film copy.
@@ -115,7 +77,7 @@ function contributorFile(path: string): boolean {
 }
 
 function prose(path: string): boolean {
-  if (path.startsWith('openspec/')) return !legacySpecs.has(path);
+  if (path.startsWith('openspec/')) return !legacy(path);
   if (path.startsWith('video/')) return path.endsWith('.md') && videoProse(path);
   if (path.endsWith('.md')) return true;
   return settings(path);
