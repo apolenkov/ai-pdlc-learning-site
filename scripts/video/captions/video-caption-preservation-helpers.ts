@@ -211,18 +211,6 @@ const numberTokens = (text: string): string[] =>
     /[+-]?(?:\d{1,3}(?:[\s,]\d{3})+|\d+)(?:[.,]\d+)?%?|[\p{L}]+(?:[-'][\p{L}]+)*|[,;:!?]/gu,
   ) ?? [];
 
-const initialNumberState = (): NumberState => ({
-  current: 0,
-  total: 0,
-  active: false,
-  scaleSince: false,
-  highScaleSince: false,
-  pendingAndBase: undefined,
-  pendingFromLiteral: false,
-  literalSince: false,
-  percent: false,
-});
-
 const RUBLE_WORDS = new Set(['рубль', 'рубля', 'рублей', 'ruble', 'rubles']);
 
 const consumeWord = (word: string, state: NumberState, facts: string[]): NumberState =>
@@ -245,7 +233,7 @@ const numberFacts = (text: string): string[] => {
   const facts: string[] = [];
   const finalState = numberTokens(normalized).reduce(
     (state, raw) => consumeToken(raw, state, facts),
-    initialNumberState(),
+    resetNumber(),
   );
   finishNumber(finalState, facts);
   return facts;

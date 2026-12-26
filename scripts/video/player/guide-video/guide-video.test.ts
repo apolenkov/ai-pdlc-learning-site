@@ -19,7 +19,7 @@ import {
   GUIDE_VIDEO_DIR,
   pagesWithVideo,
 } from './guide-video.ts';
-import { fixture, placeFilm, playerFixture } from './guide-video-test-support.ts';
+import { fixture, placeFilm, playerFixture, ruleBodies } from './guide-video-test-support.ts';
 
 await test('without the mp4 the built page is untouched', async (t) => {
   const { root, out, page } = await fixture(false);
@@ -110,15 +110,7 @@ await test('the film attribution summary has no disclosure marker, as on the hom
     resolve('docs/pages/sdlc-development/guides/assets/video/guide-video.css'),
     'utf8',
   );
-  const rules = (selector: string): string[] =>
-    [...css.matchAll(/(^|\n)([^{}\n]+)\{([^}]*)\}/gu)].flatMap((match) => {
-      const [, , selectors, body] = match;
-      assert.ok(
-        selectors !== undefined && body !== undefined,
-        'every CSS rule match captures its selector list and body',
-      );
-      return selectors.split(',').some((part) => part.trim() === selector) ? [body] : [];
-    });
+  const rules = (selector: string): string[] => ruleBodies(css, selector);
   const summary = '.lesson-video__credit summary';
   assert.ok(
     rules(summary).some((body) => /list-style:\s*none/u.test(body)),

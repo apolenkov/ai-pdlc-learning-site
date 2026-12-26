@@ -6,8 +6,14 @@ import { test } from 'node:test';
 
 import {
   type FoldElement,
+  gapIssues,
+  type GapItem,
   inClosedFold,
   isBlockTag,
+  MIN_BLOCK_GAP,
+  MIN_GAP,
+  type PageData,
+  type Rect,
   type TagElement,
 } from '../../../standards/layout-gaps.ts';
 
@@ -76,4 +82,33 @@ await test('the block tag of an SVG element is read from the class attribute, no
   );
   assert.equal(isBlockTag(element({ tagName: 'SECTION' })), true);
   assert.equal(isBlockTag(element({ tagName: 'div', class: 'panel' })), false);
+});
+
+const pairAt = (gap: number, blockTag: boolean): PageData => {
+  const box = (x: number): Rect => ({ x, y: 0, width: 80, height: 40 });
+  const item = (selector: string, rect: Rect): GapItem => ({
+    selector,
+    rect,
+    text: selector,
+    blockTag,
+    inline: false,
+    home: null,
+    exceptions: [],
+  });
+  const first = box(0);
+  return { width: 360, items: [item('#first', first), item('#second', box(first.width + gap))] };
+};
+
+await test('ordinary controls and blocks accept exactly their minimum gap', () => {
+  assert.equal(MIN_GAP, 8);
+  assert.equal(MIN_BLOCK_GAP, 16);
+  for (const [block, min] of [
+    [false, MIN_GAP],
+    [true, MIN_BLOCK_GAP],
+  ] as const) {
+    assert.deepEqual(gapIssues(pairAt(min, block), []), []);
+    assert.deepEqual(gapIssues(pairAt(min - 1, block), []), [
+      `[360 px] "#first" ["#first"] and "#second" ["#second"]: ${min - 1} px, min ${min} px`,
+    ]);
+  }
 });

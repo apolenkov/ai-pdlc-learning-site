@@ -133,7 +133,7 @@ export const fileExists = async (path: string): Promise<boolean> => {
   }
 };
 
-export const snapshot = async (dir: string): Promise<Record<string, string>> => {
+const snapshot = async (dir: string): Promise<Record<string, string>> => {
   const files: Record<string, string> = {};
   const walk = async (current: string): Promise<void> => {
     for (const entry of await readdir(current, { withFileTypes: true })) {
@@ -180,20 +180,23 @@ export const assertStubbed = async (ws: Workspace): Promise<void> => {
 
 interface RefusalCheck {
   readonly ws: Workspace;
-  readonly result: RunResult;
-  readonly before: Record<string, string>;
+  readonly script: string;
+  readonly args: string[];
   readonly needles: readonly string[];
 }
 
 export const assertRefusedWithoutWrites = async ({
   ws,
-  result,
-  before,
+  script,
+  args,
   needles,
-}: RefusalCheck): Promise<void> => {
+}: RefusalCheck): Promise<RunResult> => {
+  const before = await snapshot(ws.video);
+  const result = runScript(ws, script, args);
   assertRefused(result, ...needles);
   assert.deepEqual(await marks(ws), []);
   assert.deepEqual(await snapshot(ws.video), before);
+  return result;
 };
 
 const ALIGN_STEP_S = 0.01; // fake alignment: one 10 ms step per character

@@ -6,6 +6,17 @@ import type { TestContext } from 'node:test';
 import { runInNewContext } from 'node:vm';
 
 import { GUIDE_VIDEO_DIR, mediaUrl, sha256, type VideoSpec } from './guide-video.ts';
+/** Bodies of every rule whose selector list contains `selector`; enough to read the focus rules of the player CSS. */
+export const ruleBodies = (css: string, selector: string): string[] =>
+  [...css.matchAll(/(^|\n)([^{}\n]+)\{([^}]*)\}/gu)].flatMap((match) => {
+    const [, , selectors, body] = match;
+    assert.ok(
+      selectors !== undefined && body !== undefined,
+      'every CSS rule match captures its selector list and body',
+    );
+    return selectors.split(',').some((part) => part.trim() === selector) ? [body] : [];
+  });
+
 export const mp4 = Buffer.from('fake mp4 bytes');
 
 const VIDEO_MANIFEST_JSON = 'video-manifest.json';

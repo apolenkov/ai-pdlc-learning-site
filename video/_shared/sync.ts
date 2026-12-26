@@ -94,12 +94,15 @@ const sharedSource = (rel: string, root = ROOT) =>
 
 // GSAP isn't vendored in the tree: the npm package is the source of the film copy (THIRD_PARTY_NOTICES.md).
 const gsapPackageFile = (root = ROOT): string => {
+  // A fixture must use its own package, even when the course has GSAP installed.
   const file = resolve(root.video, '..', 'node_modules', 'gsap', 'dist', 'gsap.min.js');
   if (!existsSync(file))
     throw new Error(
       `gsap не найден: ${file}; выполните npm install — из пакета готовятся копии роликов`,
     );
-  return file;
+  return root.video === ROOT.video
+    ? fileURLToPath(import.meta.resolve('gsap/dist/gsap.min.js'))
+    : file;
 };
 
 // Shared files that may be copied into reels; what a reel gets is defined by film-files.json.

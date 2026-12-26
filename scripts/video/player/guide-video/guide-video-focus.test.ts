@@ -3,21 +3,12 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 
+import { ruleBodies } from './guide-video-test-support.ts';
+
 /** Player styles of the course lessons and the shared light-theme tokens they read. */
 const PLAYER_CSS = 'docs/pages/sdlc-development/guides/assets/video/guide-video.css';
 const GUIDE_CSS = 'docs/pages/sdlc-development/guides/guide.css';
 const TOKENS_CSS = 'docs/pages/sdlc-development/tokens-base.css';
-
-/** Bodies of every rule whose selector list contains `selector`; enough to read the focus rules of the player CSS. */
-const ruleBodies = (css: string, selector: string): string[] =>
-  [...css.matchAll(/(^|\n)([^{}\n]+)\{([^}]*)\}/gu)].flatMap((match) => {
-    const [, , selectors, body] = match;
-    assert.ok(
-      selectors !== undefined && body !== undefined,
-      'every CSS rule match captures its selector list and body',
-    );
-    return selectors.split(',').some((part) => part.trim() === selector) ? [body] : [];
-  });
 
 /** A light-theme colour token of the shared stylesheet; a token change has to answer to the ring checks. */
 const tokenColour = (tokens: string, name: string): string => {

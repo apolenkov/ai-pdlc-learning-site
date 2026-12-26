@@ -14,7 +14,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 
-import { prepare, ROOT, stale } from '../../../video/_shared/sync.ts';
+import { copies, prepare, ROOT, stale } from '../../../video/_shared/sync.ts';
 
 // Sync fixture: small video/_shared and one video; mutations stay inside the temp directory.
 const withSyncFixture = (check: (root: { shared: string; video: string }) => void) => {
@@ -52,6 +52,16 @@ const withSyncFixture = (check: (root: { shared: string; video: string }) => voi
     rmSync(dir, { recursive: true, force: true });
   }
 };
+
+await test('an isolated film uses only the GSAP package in its own installation', () => {
+  withSyncFixture((root) => {
+    const source = join(root.video, '../node_modules/gsap/dist/gsap.min.js');
+    const asset = copies(root).find(({ rel }) => rel === 'assets/gsap.min.js');
+    assert.equal(asset?.source, source);
+    renameSync(source, `${source}.absent`);
+    assert.throws(() => copies(root), /gsap не найден: .*gsap\.min\.js; выполните npm install/u);
+  });
+});
 
 await test('prepare убирает копию, выпавшую из манифеста, и не трогает отслеживаемую', () => {
   withSyncFixture((root) => {
