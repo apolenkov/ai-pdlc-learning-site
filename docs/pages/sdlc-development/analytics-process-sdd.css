@@ -41,7 +41,7 @@ body.is-presentation .deck > .site-crumbs li + li::before { color: var(--course-
   .deck-topbar .site-page-actions { column-gap: var(--course-space-2); }
   .deck-topbar .site-topbar__identity { column-gap: var(--course-space-4); }
   .level-head h3 + p { margin-block-start: var(--course-space-2); }
-  @media (768px <= width < 1024px) {
+  @media (760px <= width < 1024px) {
     .rollout-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
   }
   .rollout-card li + li { margin-block-start: var(--course-space-2); }

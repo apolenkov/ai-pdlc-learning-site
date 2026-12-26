@@ -1549,9 +1549,6 @@
     }
   },
   "scripts/site/pages/site-browser.test.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 2
-    },
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 4
     },
