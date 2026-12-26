@@ -26,6 +26,8 @@ const PAGES = [
   ['guides/intent.html', 'one stage'],
   ['guides/i1-effect.html', 'one lesson'],
   ['guides/p2-git.html', 'Git lesson'],
+  ['guides/d1-delivery.html', 'delivery lesson'],
+  ['guides/s4b-legacy.html', 'legacy lesson'],
   ['intent-maturity-map.html', 'one maturity map'],
 ] as const;
 
@@ -226,7 +228,7 @@ const landmarks = (page: Page) =>
 await test('lesson navigation holds the menu and heading in place', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'lesson-position-');
   for (const locale of ['ru', 'en', 'he']) {
-    for (const width of [1440, 360]) {
+    for (const width of [1440, 768, 360]) {
       await page.setViewport({ width, height: 800 });
       const visit = async (name: string) => {
         await page.goto(`${origin}/${locale}/guides/${name}.html`);
@@ -235,6 +237,8 @@ await test('lesson navigation holds the menu and heading in place', async (t) =>
         return landmarks(page);
       };
       const baseline = await visit('i1-effect');
+      const delivery = await visit('d1-delivery');
+      assert.deepEqual(delivery, baseline, `delivery in ${locale} at ${width}px`);
       const current = await visit('p2-git');
       assert.equal(current.find((item) => item.selector === '.course-route')?.barHeight, 48);
       assert.deepEqual(current, baseline, `${locale} at ${width}px`);
@@ -276,4 +280,55 @@ await test('both lesson arrows stay together at large text sizes', async (t) => 
     assert.equal(positions.length, 2);
     assert.equal(positions[0], positions[1], locale);
   }
+});
+
+await test('lesson breadcrumbs space the arrow equally on both sides', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'lesson-crumbs-');
+  for (const locale of ['ru', 'he']) {
+    await waitForLoad(page, `${origin}/${locale}/guides/p2-git.html`);
+    for (const width of [360, 1440]) {
+      await page.setViewport({ width, height: 800 });
+      await waitForPaint(page);
+      const gaps = await page.$eval('.site-crumbs ol', (list) => {
+        const link = list.querySelector('li + li');
+        const current = list.querySelector('li[aria-current]');
+        if (!link || !current) throw new Error('Missing lesson breadcrumb');
+        const last =
+          getComputedStyle(current).display === 'block'
+            ? getComputedStyle(current, '::before').marginInlineEnd
+            : getComputedStyle(current).columnGap;
+        return [getComputedStyle(list).columnGap, getComputedStyle(link).columnGap, last];
+      });
+      assert.deepEqual(gaps, ['16px', '16px', '16px']);
+    }
+  }
+});
+
+await test('one divider separates neighbouring self-check rows', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'lesson-divider-');
+  await waitForLoad(page, `${origin}/ru/guides/p2-git.html`);
+  const borders = await page.$eval('.lesson-main .check li + li', (row) => {
+    const previous = row.previousElementSibling;
+    if (!previous) throw new Error('Missing previous row');
+    return [
+      getComputedStyle(previous).borderBottomWidth,
+      getComputedStyle(row).borderTopWidth,
+      getComputedStyle(row, '::after').borderTopWidth,
+    ];
+  });
+  assert.deepEqual(borders, ['0px', '0px', '1px']);
+});
+
+await test('a fully clipped table header leaves visible cells subject to gap checks', async (t) => {
+  const browser = await launchTestBrowser();
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const found = await sampleIssues(
+    page,
+    '<table style="border-spacing:0"><thead style="position:absolute;clip-path:inset(50%)">' +
+      '<tr><th>Hidden left</th><th>Hidden right</th></tr></thead>' +
+      '<tbody><tr><td>Visible left</td><td>Visible right</td></tr></tbody></table>',
+  );
+  assert.equal(found.length, 1, found.join('\n'));
+  assert.match(found[0] ?? '', /Visible left.*Visible right.*0 px, min 8 px/u);
 });

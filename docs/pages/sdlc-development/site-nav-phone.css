@@ -124,6 +124,7 @@
 @layer base {
 @media (width < 480px) {
   main :is(li, p, td) > a { padding-block: 5px; }
+  .step-copy p:has(> a) { padding-block: var(--course-space-1); }
 }
 }
 
@@ -181,6 +182,9 @@
       text-align: start;
       white-space: normal;
       overflow-wrap: anywhere;
+    }
+    .step-discrepancy-table table[data-cards] tbody tr > * + * {
+      margin-block-start: var(--course-space-2);
     }
     :root:root body table[data-cards] [data-label]::before {
       content: attr(data-label);

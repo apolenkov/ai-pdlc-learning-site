@@ -133,10 +133,23 @@ body:not(.route-page, .calculator-page) .step-actions > li > p {
   margin-block-start: var(--course-space-3);
 }
 
-/* The grid already supplies 8px. Two interactive rows need 16px in total. */
+/* The grid supplies 8px. Two neighbouring blocks need another 8px. */
 .lesson-main .step-actions > li + li,
 .lesson-goal ul > li + li {
   margin-block-start: 0;
+}
+.lesson-main .step-actions > li:has(a, button, ul, ol, table, p) + li:has(a, button, ul, ol, table, p) {
+  margin-block-start: var(--course-space-2);
+}
+.step-instructions > ol + h4 {
+  margin-block-start: var(--course-space-4);
+}
+.lesson-main .check li + li::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(-1 * var(--course-space-2));
+  border-block-start: 1px solid var(--course-line);
 }
 .lesson-main .check {
   gap: var(--course-space-4);

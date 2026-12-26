@@ -130,10 +130,18 @@ export function inClosedFold(el: FoldElement): boolean {
   return false;
 }
 
+// A fully clipped subtree still has layout boxes, for example accessible table headers.
+function fullyClipped(el: Element): boolean {
+  for (let node: Element | null = el; node; node = node.parentElement) {
+    if (window.getComputedStyle(node).clipPath === 'inset(50%)') return true;
+  }
+  return false;
+}
+
 function isVisible(el: Element): boolean {
   const style = window.getComputedStyle(el);
   if (style.display === 'none' || style.visibility === 'hidden') return false;
-  if (inClosedFold(el)) return false;
+  if (inClosedFold(el) || fullyClipped(el)) return false;
   const box = el.getBoundingClientRect();
   return box.width > 0 && box.height > 0;
 }
@@ -240,6 +248,7 @@ function pageScript(config: CollectConfig): string {
     parentIndex,
     pathOf,
     inClosedFold,
+    fullyClipped,
     isVisible,
     oneLine,
     boxOf,
