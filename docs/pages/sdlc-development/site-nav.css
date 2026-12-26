@@ -460,7 +460,7 @@
     gap: var(--course-space-2);
   }
   @media (width < 480px) {
-    body:has(.step-toc) .site-crumbs li[aria-current]::before {
+    :is(body:has(.step-toc), .reference-page, .calculator-page, .stage-maturity, .page-shell:has(.intro--intent), body:has(.meta-content--example)) .site-crumbs li[aria-current]::before {
       margin-inline-end: var(--course-space-4);
     }
   }
@@ -481,10 +481,9 @@
 }
 
 @layer overrides {
-  :is(.reference-page, .calculator-page, .stage-maturity, body:has(.meta-content--example)) .site-crumbs :is(ol, li) {
+  :is(.reference-page, .calculator-page, .stage-maturity, .page-shell:has(.intro--intent), body:has(.meta-content--example)) .site-crumbs :is(ol, li) {
     gap: var(--course-space-4);
   }
-  .stage-maturity .part-switch { gap: var(--course-space-2); }
   .meta-content li:has(a, label, p) + li,
   .meta-content li + li:has(a, label, p),
   .meta-content > :is(p, pre):has(a) + :is(p, pre),

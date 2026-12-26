@@ -17,13 +17,15 @@ import {
   waitForPaint,
 } from '../pages/browser-test-support.ts';
 
-/**
- * Exceptions: controls whose parts touch on purpose. Keyed by page path.
- * Every selector must close at least one finding on every checked screen of its page,
- * otherwise the gap check itself reports it, so each entry is only listed where it lives.
- */
+const stageSwitch: readonly GapException[] = [
+  {
+    selector: '.part-switch > *',
+    reason: 'Learning and maturity level share a border as segments of one control.',
+  },
+];
+
+// Each exception must match a touching pair on every screen of its route.
 const EXCEPTIONS: Readonly<Record<string, readonly GapException[]>> = {
-  'index.html': [],
   'guides/index.html': [
     {
       selector: '.part-switch > *',
@@ -31,25 +33,16 @@ const EXCEPTIONS: Readonly<Record<string, readonly GapException[]>> = {
         'The segmented switch «Карта | Этапы | Подготовка» is one control: its segments share borders on purpose.',
     },
   ],
-  'guides/preparation.html': [],
-  'guides/intent.html': [
-    {
-      selector: '.part-switch > *',
-      reason:
-        'The segmented switch «Обучение | Уровень зрелости» is one control: its segments share borders on purpose.',
-    },
-  ],
-  'intent-maturity-map.html': [
-    {
-      selector: '.part-switch > *, .site-crumbs li, .site-crumbs li a',
-      reason:
-        'The segmented switch «Обучение | Уровень зрелости» and the crumb line are header controls whose parts touch on purpose.',
-    },
-  ],
+  'guides/intent.html': stageSwitch,
+  ...Object.fromEntries(
+    PUBLIC_COURSE_PAGES.filter((path) => path.endsWith('-maturity-map.html')).map((path) => [
+      path,
+      stageSwitch,
+    ]),
+  ),
 };
 
-/** Puppeteer speaks setViewport, the gap check asks for setViewportSize; the paint wait keeps
- * rects honest after a resize because the site moves elements with short transitions. */
+// Let transitions settle after Puppeteer resizes the viewport.
 const gapDriver = (page: Page): GapPage => ({
   evaluate: (script: string): Promise<unknown> => page.evaluate(script),
   setViewportSize: async (size) => {
@@ -85,6 +78,11 @@ await test('a padded inline link belongs to its paragraph but still needs room b
   const body =
     '<style>p{margin:0;line-height:20px}a{padding-block:6px}</style><p>Read <a href="#">More</a></p>';
   assert.deepEqual(await sampleIssues(page, body), []);
+  const wide = await sampleIssues(
+    page,
+    '<p style="width:100px"><a href="#" style="white-space:nowrap">A link wider than its paragraph</a></p>',
+  );
+  assert.match(wide.join('\n'), /overlap/u);
   const near = await sampleIssues(page, body + '<p>Neighbour</p>');
   assert.match(near.join('\n'), /More.*Neighbour/u);
   assert.ok(near.some((issue) => issue.includes('a:nth-child') && issue.includes('Neighbour')));
@@ -305,6 +303,21 @@ await test('both lesson arrows stay together at large text sizes', async (t) => 
     );
     assert.equal(positions.length, 2);
     assert.equal(positions[0], positions[1], locale);
+  }
+});
+
+await test('rollout cards fit a tablet with enlarged text', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'tablet-deck-');
+  await page.setViewport({ width: 768, height: 850 });
+  for (const locale of ['ru', 'en', 'he']) {
+    await page.goto(`${origin}/${locale}/analytics-process-sdd.html`);
+    await page.evaluate(async () => {
+      document.documentElement.style.fontSize = '160%';
+      await document.fonts.ready;
+    });
+    await waitForPaint(page);
+    assert.deepEqual(await checkGaps(gapDriver(page), []), [], locale);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
   }
 });
 

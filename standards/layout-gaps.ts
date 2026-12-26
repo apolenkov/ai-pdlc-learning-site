@@ -316,11 +316,13 @@ function pageScript(config: CollectConfig): string {
 const right = (rect: Rect): number => rect.x + rect.width;
 const bottom = (rect: Rect): number => rect.y + rect.height;
 
+const fitsWidth = (outer: Rect, inner: Rect): boolean =>
+  outer.x <= inner.x + EPSILON && right(outer) >= right(inner) - EPSILON;
+
 function contains(outer: Rect, inner: Rect): boolean {
   return (
-    outer.x <= inner.x + EPSILON &&
+    fitsWidth(outer, inner) &&
     outer.y <= inner.y + EPSILON &&
-    right(outer) >= right(inner) - EPSILON &&
     bottom(outer) >= bottom(inner) - EPSILON
   );
 }
@@ -369,20 +371,17 @@ const separateZones = (a: GapItem, b: GapItem): boolean =>
   !a.home.startsWith(`${b.home} > `) &&
   !b.home.startsWith(`${a.home} > `);
 
-// A scrolling frame can clip its child. An inline link can have padding beyond its line box.
-// Both still need a gap from elements outside their own container.
+// A wide link can surround its paragraph. Check the DOM relationship before box containment.
+const textParent = (a: GapItem, b: GapItem): boolean =>
+  b.inline && a.nodeIndex !== undefined && b.textParents?.includes(a.nodeIndex) === true;
+
 const owns = (a: GapItem, b: GapItem): boolean =>
-  a.nodeIndex !== undefined &&
-  (b.scrollParents?.includes(a.nodeIndex) === true ||
-    (b.inline && b.textParents?.includes(a.nodeIndex) === true));
+  (a.nodeIndex !== undefined && b.scrollParents?.includes(a.nodeIndex) === true) ||
+  (textParent(a, b) && fitsWidth(a.rect, b.rect)) ||
+  (!textParent(b, a) && contains(a.rect, b.rect));
 
 const skipPair = (a: GapItem, b: GapItem): boolean =>
-  owns(a, b) ||
-  owns(b, a) ||
-  (a.inline && b.inline) ||
-  (separateZones(a, b) && a.bar && b.bar) ||
-  contains(a.rect, b.rect) ||
-  contains(b.rect, a.rect);
+  owns(a, b) || owns(b, a) || (a.inline && b.inline) || (separateZones(a, b) && a.bar && b.bar);
 
 const minFor = (a: GapItem, b: GapItem, ctx: Ctx): number =>
   ctx.blocks.has(a) && ctx.blocks.has(b) ? MIN_BLOCK_GAP : MIN_GAP;
