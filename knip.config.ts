@@ -72,12 +72,13 @@ const config: KnipConfig = {
     // config imports only test-syntax.ts. See standards.local.json for the full preset.
     'standards/eslint.ts',
   ],
-  // System programs used by the film and browser checks; npm does not install them.
+  // System programs used by the film, browser and secret checks; npm does not install them.
   ignoreBinaries: [
     'agent-browser',
     'elevenlabs-key',
     'ffmpeg',
     'ffprobe',
+    'gitleaks',
     'rsvg-convert',
     'whisper-cli',
   ],
