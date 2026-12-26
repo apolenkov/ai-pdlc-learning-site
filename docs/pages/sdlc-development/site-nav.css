@@ -450,3 +450,25 @@
     }
   }
 }
+
+/* Lesson navigation keeps its place whether the stage has a switch or not. */
+body:has(.step-toc) .site-crumbs ol {
+  gap: var(--course-space-4);
+}
+.part-switch--lesson {
+  gap: var(--course-space-2);
+}
+@media (width < 1024px) {
+  body:has(.step-toc) .course-route__title {
+    flex-basis: min(100%, 12.5em);
+  }
+  body:has(.step-toc) .course-route {
+    gap: var(--course-space-2);
+  }
+}
+@media (width >= 760px) {
+  /* The switch has a 44px target and two 1px borders. */
+  .shell:has(.step-toc):not(:has(.part-switch--lesson)) > .hero {
+    padding-block-start: calc(var(--course-space-12) + 46px);
+  }
+}

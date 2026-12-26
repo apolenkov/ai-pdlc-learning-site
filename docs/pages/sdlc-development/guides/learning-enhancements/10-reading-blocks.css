@@ -132,4 +132,17 @@ body:not(.route-page, .calculator-page) .step-actions > li > p {
 .prep-panel > p + p {
   margin-block-start: var(--course-space-3);
 }
+
+/* The grid already supplies 8px. Two interactive rows need 16px in total. */
+.lesson-main .step-actions > li + li,
+.lesson-goal ul > li + li {
+  margin-block-start: 0;
+}
+.lesson-main .check {
+  gap: var(--course-space-4);
+}
+.lesson-main .course-figure__panel > ol + p,
+.lesson-main .course-figure[data-figure-stepper] > .stepper {
+  margin-block-start: var(--course-space-4);
+}
 }

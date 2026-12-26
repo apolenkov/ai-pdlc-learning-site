@@ -1,5 +1,5 @@
 // Neighbouring elements must not glue: the gap check of standards/layout-gaps.ts runs over the built
-// site pages of both locales at 360, 768, 1440 and 360 with the font at 160 %. The page set mirrors
+// site pages of all three locales at 360, 768, 1440 and 360 with the font at 160 %. The page set mirrors
 // what a person opens first: the home map, the course route, a guide, a stage, a lesson, a maturity map.
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -25,6 +25,7 @@ const PAGES = [
   ['guides/preparation.html', 'the preparation guide'],
   ['guides/intent.html', 'one stage'],
   ['guides/i1-effect.html', 'one lesson'],
+  ['guides/p2-git.html', 'Git lesson'],
   ['intent-maturity-map.html', 'one maturity map'],
 ] as const;
 
@@ -48,23 +49,6 @@ const EXCEPTIONS: Readonly<Record<string, readonly GapException[]>> = {
       selector: '.part-switch > *',
       reason:
         'The segmented switch «Обучение | Уровень зрелости» is one control: its segments share borders on purpose.',
-    },
-  ],
-  'guides/i1-effect.html': [
-    {
-      selector: '.course-route > *, .part-switch > *',
-      reason:
-        'The sticky route strip and the switch are header controls: title, edges and the content button fill the fixed 48 px bar and touch on purpose.',
-    },
-    {
-      selector: '.site-crumbs li, .site-crumbs li a',
-      reason:
-        'The crumb line «Все этапы / stage / step» is one navigation strip, its separators are punctuation between neighbours.',
-    },
-    {
-      selector: '.check li',
-      reason:
-        'The self-check list is a table of rows: each row carries its own padding and a divider line, so the boxes of neighbouring rows touch by design.',
     },
   ],
   'intent-maturity-map.html': [
@@ -197,7 +181,7 @@ await test('the gap rule keeps its teeth on glued samples', async (t) => {
 await test('neighbouring elements keep a gap on every main page', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'gaps-');
   const found: string[] = [];
-  for (const locale of ['ru', 'en']) {
+  for (const locale of ['ru', 'en', 'he']) {
     for (const [path, what] of PAGES) {
       await waitForLoad(page, `${origin}/${locale}/${path}`);
       const issues = await checkLayoutGaps(gapDriver(page), EXCEPTIONS[path] ?? []);
@@ -205,4 +189,91 @@ await test('neighbouring elements keep a gap on every main page', async (t) => {
     }
   }
   assert.deepEqual(found, [], `${found.length} glued pair(s):\n${found.join('\n')}`);
+});
+
+await test('a scroll container owns clipped rows but adjacent rows still need a gap', async (t) => {
+  const browser = await launchTestBrowser();
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const rows =
+    '<p style="height:24px;margin:0">First</p><p style="height:24px;margin:0">Second</p>';
+  for (const height of [20, 32]) {
+    const found = await sampleIssues(
+      page,
+      `<nav style="overflow:auto;height:${height}px">${rows}</nav>`,
+    );
+    assert.equal(found.length, 1, found.join('\n'));
+    assert.match(found[0] ?? '', /First.*Second.*0 px, min 8 px/u);
+  }
+});
+
+const landmarks = (page: Page) =>
+  page.evaluate(() =>
+    ['.site-topbar', '.course-route', 'h1'].map((selector) => {
+      const element = document.querySelector(selector);
+      if (!element) throw new Error(selector);
+      const box = element.getBoundingClientRect();
+      const start = document.dir === 'rtl' ? box.right : box.left;
+      return {
+        selector,
+        start: Math.round(start),
+        top: Math.round(box.top),
+        barHeight: selector === 'h1' ? null : box.height,
+      };
+    }),
+  );
+
+await test('lesson navigation holds the menu and heading in place', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'lesson-position-');
+  for (const locale of ['ru', 'en', 'he']) {
+    for (const width of [1440, 360]) {
+      await page.setViewport({ width, height: 800 });
+      const visit = async (name: string) => {
+        await page.goto(`${origin}/${locale}/guides/${name}.html`);
+        await page.evaluate(() => document.fonts.ready);
+        await waitForPaint(page);
+        return landmarks(page);
+      };
+      const baseline = await visit('i1-effect');
+      const current = await visit('p2-git');
+      assert.equal(current.find((item) => item.selector === '.course-route')?.barHeight, 48);
+      assert.deepEqual(current, baseline, `${locale} at ${width}px`);
+      await page.addStyleTag({ content: 'h1 { translate: 0 12px }' });
+      const shifted = await landmarks(page);
+      assert.throws(() => {
+        assert.deepEqual(shifted, baseline);
+      }, assert.AssertionError);
+    }
+  }
+});
+
+await test('plain lesson actions keep an eight pixel gap', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'lesson-actions-');
+  await waitForLoad(page, `${origin}/en/guides/p2-git.html`);
+  for (const selector of ['.lesson-goal li + li', '.step-actions > li + li']) {
+    const spacing = await page.$eval(selector, (item) => {
+      const previous = item.previousElementSibling;
+      if (!previous) throw new Error('Missing list item');
+      return item.getBoundingClientRect().top - previous.getBoundingClientRect().bottom;
+    });
+    assert.equal(spacing, 8, selector);
+  }
+});
+
+await test('both lesson arrows stay together at large text sizes', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'lesson-arrows-');
+  await page.setViewport({ width: 360, height: 800 });
+  for (const locale of ['ru', 'en', 'he']) {
+    await page.goto(`${origin}/${locale}/guides/p2-git.html`);
+    await page.evaluate(async () => {
+      document.documentElement.style.fontSize = '160%';
+      await document.fonts.ready;
+    });
+    await waitForPaint(page);
+    const positions = await page.$$eval('.course-route__edge', (arrows) =>
+      arrows.map((arrow) => arrow.getBoundingClientRect().top),
+    );
+    assert.equal(positions.length, 2);
+    assert.equal(positions[0], positions[1], locale);
+  }
 });

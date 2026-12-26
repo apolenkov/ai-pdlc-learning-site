@@ -45,6 +45,9 @@ export interface GapException {
 }
 
 export interface GapItem {
+  /** DOM identity distinguishes clipped descendants from unrelated nearby boxes. */
+  readonly nodeIndex?: number;
+  readonly scrollParents?: readonly number[];
   readonly selector: string;
   readonly text: string;
   readonly rect: Rect;
@@ -180,6 +183,28 @@ function pinnedZone(el: Element, homeDepth: number): Pick<GapItem, 'home' | 'bar
     : { home: pathOf(pinned, homeDepth), bar: spansPage(pinned) };
 }
 
+function scrollParents(el: Element, containers: Map<Element, number>): number[] {
+  const parents: number[] = [];
+  for (let node = el.parentElement; node; node = node.parentElement) {
+    const index = containers.get(node);
+    if (index !== undefined) parents.push(index);
+  }
+  return parents;
+}
+
+function scrollContainers(nodes: Element[]): Map<Element, number> {
+  const containers = new Map<Element, number>();
+  nodes.forEach((node, index) => {
+    const style = window.getComputedStyle(node);
+    if (
+      (['auto', 'scroll'].includes(style.overflowY) && node.scrollHeight > node.clientHeight) ||
+      (['auto', 'scroll'].includes(style.overflowX) && node.scrollWidth > node.clientWidth)
+    )
+      containers.set(node, index);
+  });
+  return containers;
+}
+
 function collectVisible(config: CollectConfig): PageData {
   // A pinned bar overlaps the text below it only while the page is scrolled: measuring at scroll 0
   // puts every box back into the flow, where the gap rule says what the person sees at the top.
@@ -193,9 +218,12 @@ function collectVisible(config: CollectConfig): PageData {
     'a[href],button,input,select,textarea,img,h1,h2,h3,h4,p,li,td,th,label,' +
     '[role=tab],[role=button],section,form,table,nav,[class*=card]';
   const nodes = Array.from(document.querySelectorAll(found)).filter(isVisible);
+  const containers = scrollContainers(nodes);
   return {
     width: window.innerWidth,
-    items: nodes.map((el) => ({
+    items: nodes.map((el, nodeIndex) => ({
+      nodeIndex,
+      scrollParents: scrollParents(el, containers),
       selector: pathOf(el, config.depth),
       text: oneLine(el, config.textLimit),
       rect: boxOf(el),
@@ -219,6 +247,8 @@ function pageScript(config: CollectConfig): string {
     pinnedBox,
     spansPage,
     pinnedZone,
+    scrollParents,
+    scrollContainers,
     collectVisible,
   ];
   const body = sources.map((one) => one.toString()).join(';');
@@ -284,6 +314,8 @@ const separateZones = (a: GapItem, b: GapItem): boolean =>
 /* Header bars stand one under another, so they and their controls may touch. Any other pair
  keeps the gap: elements of one bar, a side column and a bar, a pinned box and the page flow. */
 const skipPair = (a: GapItem, b: GapItem): boolean =>
+  (a.nodeIndex !== undefined && b.scrollParents?.includes(a.nodeIndex) === true) ||
+  (b.nodeIndex !== undefined && a.scrollParents?.includes(b.nodeIndex) === true) ||
   (a.inline && b.inline) ||
   (separateZones(a, b) && a.bar && b.bar) ||
   contains(a.rect, b.rect) ||
