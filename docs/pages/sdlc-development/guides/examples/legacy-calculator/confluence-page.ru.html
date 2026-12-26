@@ -11,7 +11,7 @@
 :root { --line: var(--course-map-line); color-scheme: light; font-family: Arial, Helvetica, sans-serif; color: var(--course-export-ink); background: var(--course-export-paper); line-height: 1.65; }
 * { box-sizing: border-box; }
 body { margin: 0; }
-.export-header { padding: 18px max(24px, calc((100% - 1120px) / 2)); border-bottom: 1px solid var(--course-export-line); background: var(--course-white); color: var(--course-export-muted); font-size: 15px; }
+.export-header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 18px max(24px, calc((100% - 1120px) / 2)); border-bottom: 1px solid var(--course-export-line); background: var(--course-white); color: var(--course-export-muted); font-size: 15px; }
 .export-header .language-switch { vertical-align: middle; margin-inline-end: 12px; }
 .export-back { display: inline-block; margin-inline-start: 16px; font-weight: 700; }
 main { max-width: 1120px; margin: 32px auto 56px; padding: 40px 48px; background: var(--course-white); border: 1px solid var(--course-export-line); border-radius: 8px; overflow-wrap: anywhere; }
@@ -22,7 +22,7 @@ p, ul { margin: 12px 0; }
 ul { padding-left: 25px; }
 li + li { margin-top: 8px; }
 blockquote { margin: 20px 0; border-left: 3px solid var(--course-export-line-strong); padding: 4px 20px; color: var(--course-export-muted); background: var(--course-export-panel); }
-blockquote p { margin: 6px 0; }
+blockquote p { margin: 8px 0; }
 .page-meta { margin: 26px 0; padding: 22px 24px; background: var(--course-export-panel); border: 1px solid var(--course-export-line); border-radius: 4px; font-size: 15px; }
 .page-meta div { display: grid; grid-template-columns: 185px minmax(0, 1fr); gap: 16px; padding: 4px 0; }
 .page-meta dt { color: var(--course-export-muted); }

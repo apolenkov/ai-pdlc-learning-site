@@ -1,66 +1,62 @@
-# Общие файлы роликов: один источник
+# Shared film files
 
-Под `video/` в Git нет двух отслеживаемых файлов с одинаковым содержимым. Общие файлы роликов
-лежат один раз в `video/_shared`. Подготовка `npm run video:prepare` собирает порождаемые файлы и
-раскладывает копии в `video/<ролик>/film/`; копии закрыты в `.gitignore` и не коммитятся.
+No two tracked files under `video/` have identical contents. Each shared file lives once in
+`video/_shared`. Run `npm run video:prepare` to build generated files and place copies in
+`video/<film>/film/`. The copies are in `.gitignore`. Do not commit them.
 
-## Где что лежит
+## Sources and destinations
 
-| Что                                                                                                                                                                              | Источник                                                              | В ролик попадает                                                                                                                                  |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Инструменты `film/tools/*`                                                                                                                                                       | `video/_shared/tools/<предмет>/`                                      | по `film-files.json`; копия кладётся плоско в `film/tools` по имени файла; перечисленное в `EXCEPT` (`sync.ts`) остаётся у ролика своим вариантом |
-| Поддержка `film/kit/*`: `README.md`, `components-cards.md`, `components-frame.md`, `components.css`, `long.css`, `long.js`, `people.js`, `sketch.css`, `sketch.js`, `tokens.css` | `video/_shared/kit/`                                                  | по `film-files.json`, кроме вариантов из `EXCEPT`                                                                                                 |
-| Словари субтитров                                                                                                                                                                | `video/_shared/terms.json`, `video/_shared/terms/*.json`              | по `terms-films.json` в `film/terms.json`                                                                                                         |
-| Скетчи                                                                                                                                                                           | `video/_shared/sketches/`                                             | по `sketch-sets.json` в `film/assets/sketches/`                                                                                                   |
-| Шрифты                                                                                                                                                                           | `video/_shared/assets/fonts/`                                         | в `film/assets/fonts/`                                                                                                                            |
-| GSAP                                                                                                                                                                             | `video/_shared/assets/gsap/gsap.min.js`                               | в `film/assets/gsap.min.js`                                                                                                                       |
-| `hyperframes.json`, `AGENTS.md`, `CLAUDE.md`                                                                                                                                     | `video/_shared/film/hyperframes.json`, `video/_shared/film/AGENTS.md` | `hyperframes.json` во все ролики, `AGENTS.md` и `CLAUDE.md` в ролики `block-*`                                                                    |
-| Выравнивания длинных сцен                                                                                                                                                        | части `video/_shared/alignment/<ролик>/*.json`                        | `build-alignment.ts` склеивает их в `film/assets/vo/<сцена>.alignment.json`                                                                       |
+| Files                                                                                                                                                                                | Source                                                                | Destination                                                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Tools in `film/tools/*`                                                                                                                                                              | `video/_shared/tools/<topic>/`                                        | `film-files.json` maps each basename directly into `film/tools`. Entries in `EXCEPT` (`sync.ts`) retain their film-specific versions. |
+| `film/kit/*` support files: `README.md`, `components-cards.md`, `components-frame.md`, `components.css`, `long.css`, `long.js`, `people.js`, `sketch.css`, `sketch.js`, `tokens.css` | `video/_shared/kit/`                                                  | As listed in `film-files.json` except for variants in `EXCEPT`                                                                        |
+| Subtitle dictionaries                                                                                                                                                                | `video/_shared/terms.json`, `video/_shared/terms/*.json`              | `terms-films.json` selects the source for `film/terms.json`                                                                           |
+| Sketches                                                                                                                                                                             | `video/_shared/sketches/`                                             | `sketch-sets.json` selects files for `film/assets/sketches/`                                                                          |
+| Fonts                                                                                                                                                                                | `video/_shared/assets/fonts/`                                         | `film/assets/fonts/`                                                                                                                  |
+| GSAP                                                                                                                                                                                 | npm package `gsap` (`node_modules/gsap/dist/gsap.min.js`)             | `film/assets/gsap.min.js`                                                                                                             |
+| `hyperframes.json`, `AGENTS.md`, `CLAUDE.md`                                                                                                                                         | `video/_shared/film/hyperframes.json`, `video/_shared/film/AGENTS.md` | `hyperframes.json` for all films, `AGENTS.md` and `CLAUDE.md` for `block-*` films                                                     |
+| Long scene alignments                                                                                                                                                                | Parts in `video/_shared/alignment/<film>/*.json`                      | `build-alignment.ts` joins them into `film/assets/vo/<scene>.alignment.json`                                                          |
 
-Кроме этого, `video/_shared/film-copies.json` задаёт «источник → места» для одинаковых файлов
-нескольких роликов и для файлов, взятых из сайта (`../docs/pages/…`). `video/_shared/film-copies-voice.json`
-задаёт для каждого ролика `{ место: источник }` для `film/assets/vo/*.alignment.json`: запись блока,
-совпадающая со сценой, берётся из сцены. Эти копии раскладывает `video/_shared/film-copies.ts`.
+`video/_shared/film-copies.json` maps each source to destinations for files shared by several films
+or taken from the site (`../docs/pages/…`). For each film, `video/_shared/film-copies-voice.json`
+maps `{ destination: source }` for `film/assets/vo/*.alignment.json`. When a block recording matches
+a scene, use the scene recording. `video/_shared/film-copies.ts` distributes these copies.
 
-`film-files.json` — состав ролика: какие общие инструменты и файлы `kit` ему нужны. Новый ролик или
-новый общий файл требует строки в `film-files.json`; без неё файл в ролик не попадёт. `sketch-sets.json`
-и `terms-films.json` задают наборы скетчей и словари по роликам.
+`film-files.json` lists the shared tools and `kit` files each film needs. Add an entry for every
+new film or shared file. Without it the film will not receive the file. `sketch-sets.json` and
+`terms-films.json` select sketches and dictionaries per film.
 
-`kit/kit.js` порождается `build-kit.ts` из частей `kit/parts/` и вариантов ролика (`kit/variants/*.json`,
-`kit/targets/lane-*.txt`, `kit/targets/films.json`); текущий инвентарь — `kit/targets/INVENTORY.md`.
-`kit/sketches.js`, общий у нескольких роликов, порождает `build-sketch-variants.ts` из `sketch-sets.json`
-и `sketches/`. В Git порождённых копий нет; у ролика `block-dark-factory` `sketches.js`
-отслеживается.
+`build-kit.ts` generates `kit/kit.js` from `kit/parts/` and film variants (`kit/variants/*.json`,
+`kit/targets/lane-*.txt`, `kit/targets/films.json`). See `kit/targets/INVENTORY.md`.
+`build-sketch-variants.ts` generates the shared `kit/sketches.js` from `sketch-sets.json` and
+`sketches/`. Generated copies stay out of Git. The `block-dark-factory` film tracks its own `sketches.js`.
 
-## Команды
+## Commands
 
 ```sh
-npm run video:prepare   # собрать порождаемые файлы и разложить копии из video/_shared
-npm run video:check     # сверить порождаемые файлы, копии, манифесты и отсутствие дублей
-node video/_shared/dedupe.ts --json   # группы дублей в Git-индексе, если они вернулись
+npm run video:prepare   # build generated files and distribute copies from video/_shared
+npm run video:check     # verify generated files, copies, manifests and absence of duplicates
+node video/_shared/dedupe.ts --json   # list any duplicate groups in the Git index
 ```
 
-`npm run video:prepare` выполняет `sync.ts`, `build-kit.ts`, `build-sketch-variants.ts`,
-`build-alignment.ts` и `film-copies.ts`. `npm run video:check` запускает каждый из них с `--check`, а
-также `dedupe.ts --check`. Отдельная проверка: `sync.ts --check` не требует копий на чистом клоне и
-сверяет только созданные файлы; `dedupe.ts --check` читает `git ls-files` и падает при любых двух
-отслеживаемых файлах с одинаковым SHA-256 (символические ссылки не считаются).
+`npm run video:prepare` runs `sync.ts`, `build-kit.ts`, `build-sketch-variants.ts`,
+`build-alignment.ts` and `film-copies.ts`. `npm run video:check` runs each with `--check` and also
+runs `dedupe.ts --check`. On its own, `sync.ts --check` checks only existing copies and requires none
+on a clean clone. `dedupe.ts --check` reads `git ls-files` and fails if any two tracked files have
+the same SHA-256, excluding symbolic links.
 
-## Подготовка и чужие файлы
+## Protecting local files
 
-`sync.ts` помнит, что разложил сам, в `video/.prepared-files.json`, и удаляет только свои копии,
-выпавшие из манифеста. `film-copies.ts` ведёт такой же учёт в `video/.film-copies.json` и не
-перезаписывает копию, изменённую на месте (новая озвучка, пересобранный `sketches.js`). `sync.ts`
-перед первой записью читает `git ls-files`: отслеживаемый файл не удаляется, вне Git-клона подготовка
-отказывает и ничего не удаляет. Чтобы оставить ролику свой вариант общего файла, уберите место из
-манифеста и `.gitignore` и добавьте файл в Git.
+`sync.ts` records its own copies in `video/.prepared-files.json` and removes only those no longer
+in the manifest. `film-copies.ts` does the same in `video/.film-copies.json` and preserves copies
+modified in place (new voiceovers, rebuilt `sketches.js`). Before writing, `sync.ts` reads `git ls-files`.
+It never deletes tracked files. Outside a Git clone preparation fails without deleting anything.
+To keep a film-specific version, remove the destination from the manifest and `.gitignore` and add the file to Git.
 
-## Что не дедуплицируется
+## Files kept separate
 
-- Озвучка и записи `film/assets/vo*` — входы конкретного ролика; они лежат в релизе `media-v1`, в дереве
-  остаются только `*.alignment.json` и `sources-manifest.json`.
-- Порождаемые `film/kit/kit.js` и `film/kit/sketches.js` собираются из общего источника и проверяются
-  тестами, а не сводятся к копии.
-- Метаданные ролика (`meta.json`, `package.json`, `pilot-en/scenes.json` и т. п.) — настройки конкретного
-  проекта HyperFrames.
-- Исключения `EXCEPT` в `sync.ts` и записи `film-copies*.json` — осознанные варианты роликов.
+- Voiceovers and recordings in `film/assets/vo*` belong to individual films. They live in release
+  `media-v1`. Only `*.alignment.json` and `sources-manifest.json` remain in the tree.
+- Tests verify `film/kit/kit.js` and `film/kit/sketches.js` generated from shared sources. Keep generating each variant.
+- Film metadata (`meta.json`, `package.json`, `pilot-en/scenes.json`, etc.) configures each HyperFrames project.
+- `EXCEPT` in `sync.ts` and the entries in `film-copies*.json` describe deliberate film variants.

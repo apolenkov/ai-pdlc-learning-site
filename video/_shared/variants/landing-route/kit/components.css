@@ -1,16 +1,16 @@
-/* Общие компоненты. Все значения берутся из kit/tokens.css. Классы начинаются с k-. */
+/* Shared components. All values come from kit/tokens.css. Class names start with k-. */
 
 [data-composition-id], [data-composition-id] * { box-sizing: border-box; }
 [data-composition-id] { font-family: var(--k-font-sans); color: var(--k-text); font-weight: 500; }
 .k-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
 .k-abs { position: absolute; }
 
-/* --- кинетическая типографика: слова в масках --- */
+/* --- kinetic typography with masked words --- */
 .k-w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.12em 0.05em 0.26em; margin: -0.12em -0.05em -0.26em; }
 .k-wi { display: inline-block; }
 .k-kin { position: absolute; font-weight: 700; letter-spacing: -0.035em; line-height: 1.04; white-space: nowrap; }
 
-/* --- шапка: два блока сегментов (шаги 1–7 и 8–14), подписи над ними, «Шаг N из 14 · осталось M» слева --- */
+/* --- header with two segment groups (steps 1–7 and 8–14), labels above, "Step N of 14 · M left" on the left --- */
 .k-header { position: absolute; left: 96px; top: 20px; width: 1728px; height: 86px; z-index: 50; }
 .k-step { position: absolute; left: 0; top: 38px; height: 46px; width: 700px; }
 .k-hs { position: absolute; left: 0; top: 0; line-height: 46px; font-size: 30px; font-weight: 500; color: var(--k-text-2); white-space: nowrap; }
@@ -32,18 +32,18 @@
 .k-part-v { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 18px; height: 60px; font-size: var(--k-fs-part); font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
 .k-part-v::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--k-accent); }
 
-/* --- субтитры --- */
+/* --- subtitles --- */
 .k-subs { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 60; pointer-events: none; }
 .k-sub { position: absolute; left: 0; bottom: 180px; /* landing films: clear ~56 px native controls on a 632×356 player */ width: 1920px; display: flex; justify-content: center; }
 .k-sub-pill { max-width: 1560px; padding: 14px 40px 16px; border-radius: var(--k-r-pill); background: var(--k-sub-bg); border: 1px solid var(--k-line); font-size: var(--k-fs-sub); font-weight: 600; line-height: 1.22; text-align: center; letter-spacing: -0.01em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-/* --- окна --- */
+/* --- windows --- */
 .k-win { background: var(--k-win); border: 1px solid var(--k-line); border-radius: var(--k-r-win); overflow: hidden; box-shadow: var(--k-shadow-win); }
 .k-dots { display: flex; gap: 12px; }
 .k-dots i { width: 16px; height: 16px; border-radius: 50%; background: var(--k-win-dot); display: block; }
 .k-card { background: var(--k-panel); border: 2px solid var(--k-line); border-radius: var(--k-r-card); padding: 22px 26px; box-shadow: var(--k-shadow-card); }
 
-/* --- редактор --- */
+/* --- editor --- */
 .k-ed { position: absolute; }
 .k-ed-bar { height: 56px; display: flex; align-items: center; gap: 28px; padding: 0 26px; background: var(--k-win-bar); border-bottom: 1px solid var(--k-line); }
 .k-ed-crumb { font-size: 28px; color: var(--k-text-2); font-weight: 500; white-space: nowrap; }
@@ -83,7 +83,7 @@
 .t-url { color: var(--k-code-url); text-decoration: underline; }
 .t-fence { color: var(--k-text-2); }
 
-/* --- клавиши и карточка тактов --- */
+/* --- keys and keystroke card --- */
 .k-kc { position: absolute; }
 .k-kc-flow { position: absolute; left: 0; top: 0; width: 100%; }
 .k-kc-stack { display: flex; flex-direction: column; gap: 22px; }
@@ -98,7 +98,7 @@
 .k-plus { font-size: 40px; font-weight: 400; color: var(--k-text-2); }
 .k-down { display: block; margin: 4px auto; width: 30px; height: 40px; }
 
-/* --- кадр записи экрана --- */
+/* --- screen recording frame --- */
 .k-scr-shadow { position: absolute; border-radius: var(--k-r-win); background: rgba(0, 0, 0, 0.6); filter: blur(46px); }
 .k-scr { position: absolute; }
 .k-scr-bar { height: 40px; display: flex; align-items: center; padding: 0 20px; background: var(--k-win-bar); }
@@ -113,7 +113,7 @@
 .k-area { position: absolute; height: 52px; font-size: 38px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
 .k-area-bar { position: absolute; height: 6px; border-radius: 3px; transform-origin: 0 50%; }
 
-/* --- итоговые карточки «Получилось, если…» --- */
+/* --- "You succeeded if…" summary cards --- */
 .k-goals { position: absolute; display: flex; flex-direction: column; gap: 44px; }
 .k-goals .row { display: flex; gap: 30px; }
 .k-goal { flex: 1; height: var(--k-goal-h); padding: 30px 34px; display: flex; flex-direction: column; justify-content: space-between; border-radius: var(--k-r-card); background: var(--k-panel); border: 2px solid var(--k-line); box-shadow: var(--k-shadow-card); }
@@ -122,7 +122,7 @@
 .k-goal .tx { font-size: var(--k-fs-goal); font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; }
 .k-goal-sum { height: 64px; display: flex; align-items: center; justify-content: center; font-size: var(--k-fs-sum); font-weight: 700; letter-spacing: -0.015em; text-align: center; white-space: nowrap; color: var(--k-text); }
 
-/* --- боковая подсказка --- */
+/* --- side hint --- */
 .k-aside { position: absolute; }
 .k-aside .tail { position: absolute; left: -54px; top: 22px; width: 46px; height: 26px; }
 .k-aside .ttl { font-size: 34px; font-weight: 700; line-height: 1.2; }
@@ -133,18 +133,18 @@
 .k-aside .cmp { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
 .k-aside .cmp .a { font-size: 40px; font-weight: 700; letter-spacing: -0.01em; }
 
-/* --- плитки пути --- */
+/* --- path tiles --- */
 .k-path { position: absolute; display: flex; align-items: center; gap: 28px; }
 .k-tile { display: flex; align-items: center; gap: 22px; height: 104px; padding: 0 36px 0 28px; border-radius: 22px; background: var(--k-panel-2); border: 2px solid var(--k-line); font-size: 46px; font-weight: 600; box-shadow: var(--k-shadow-card); white-space: nowrap; }
 .k-tile.ghost { border-color: var(--k-accent); border-style: dashed; font-family: var(--k-font-mono); font-weight: 600; background: var(--k-accent-tint); }
 .k-sl { font-size: 60px; font-weight: 300; color: var(--k-text-2); }
 
-/* --- схема Git --- */
+/* --- Git diagram --- */
 .k-git { position: absolute; overflow: visible; }
 .k-git text { font-family: var(--k-font-sans); font-size: 28px; font-weight: 600; fill: var(--k-text); }
 .k-git .lane-l { fill: var(--k-text-2); }
 
-/* Одна полоса частей: подпись текущей части берётся из scenes.json. */
+/* Single part bar. The current part label comes from scenes.json. */
 .k-header-parts .k-prog { width: 1040px; }
 .k-header-parts .k-pg { width: 100%; }
 .k-header-parts .k-pr { justify-content: space-between; }

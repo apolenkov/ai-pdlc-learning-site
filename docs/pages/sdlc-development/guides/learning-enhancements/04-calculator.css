@@ -97,6 +97,9 @@
     max-width: var(--course-measure);
     margin-block-start: var(--course-space-3);
   }
+  .calculator-page .grid > section + section {
+    margin-block-start: var(--course-space-4);
+  }
   .calculator-page .workbench {
     padding: 0;
     overflow: hidden;
@@ -156,7 +159,7 @@
   .calculator-page .field-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--course-space-3);
+    gap: var(--course-space-4);
   }
   .calculator-page .field-grid label:first-child {
     grid-column: 1 / -1;
@@ -235,7 +238,7 @@
   }
   .calculator-page main .eyebrow,
   .calculator-page .result-kicker {
-    margin: 0 0 var(--course-space-1);
+    margin: 0 0 var(--course-space-2);
     color: var(--muted);
     font: inherit;
     letter-spacing: normal;
@@ -314,6 +317,7 @@
     line-height: 1.4286;
   }
   .calculator-page .readiness-card .check {
+    display: grid;
     gap: var(--course-space-2);
     padding-inline-start: 0;
   }

@@ -20,19 +20,34 @@ const followingLabel = (target: PathTarget): string => {
   return step.number && !step.course ? `Step ${step.number} · ${step.title}` : routeLabel(step);
 };
 
-const overlayLabel = (
-  current: RouteStep | undefined,
-  host: RouteStep | undefined,
-  onIntentPage: boolean,
-  extraTitle: string | undefined,
-): string => {
-  if (host) return `Preparation extra · ${host.title} · ${extraTitle}`;
+interface OverlayLabelInput {
+  current: RouteStep | undefined;
+  host: RouteStep | undefined;
+  onIntentPage: boolean;
+  /** The extra film of the page; a host exists only while the extra does. */
+  extra: (typeof names.extras)[number] | undefined;
+}
+
+const overlayLabel = ({ current, host, onIntentPage, extra }: OverlayLabelInput): string => {
+  if (host && extra) return `Preparation extra · ${host.title} · ${extra.title}`;
   if (current) return routeLabel(current);
   return onIntentPage ? 'Video: Intent and plan course' : 'Video: course map';
 };
 
 const stageMap = (target: PathTarget | undefined): boolean =>
   target !== undefined && target.step === undefined && target.href.includes('#sdlc');
+
+/** Where the film points at its end: the next step of the route, or its one entry for a film without a page step. */
+const routeTargets = (
+  current: RouteStep | undefined,
+  page: string,
+  intentPage: string,
+): readonly PathTarget[] => {
+  if (current) return nextTargets(current.course === 'intent' ? STEPS_INTENT : STEPS, current.id);
+  const entry =
+    page === intentPage ? STEPS_INTENT.find((step) => step.course === 'intent') : STEPS[0];
+  return entry ? [{ href: entry.href, step: entry }] : [];
+};
 
 const routeEnding = (next: readonly PathTarget[]): string => {
   const first = next[0];
@@ -58,29 +73,19 @@ export const guideVideoOverlay = (page: string, id = ''): string => {
     STEPS_INTENT.find((step) => `guides/${step.href}` === page);
   /** The intent course page hosts the overview film, like the course map page hosts its own film. */
   const intentPage = `guides/${names.courses.intent.page}`;
-  assert.ok(
-    current || page === 'guides/index.html' || page === intentPage,
-    `No video route for ${page}`,
-  );
-  const firstIntentStep = STEPS_INTENT.find((step) => step.course === 'intent');
-  const targets: readonly PathTarget[] = current
-    ? nextTargets(current.course === 'intent' ? STEPS_INTENT : STEPS, current.id)
-    : page === intentPage
-      ? firstIntentStep
-        ? [{ href: firstIntentStep.href, step: firstIntentStep }]
-        : []
-      : STEPS[0]
-        ? [{ href: STEPS[0].href, step: STEPS[0] }]
-        : [];
+  const hasRoute = current !== undefined || page === 'guides/index.html' || page === intentPage;
+  assert.ok(hasRoute, `No video route for ${page}`);
   // The extra belongs to preparation and has no course number.
   const extra = names.extras.find((entry) => entry.id === id);
   const host = extra
     ? (STEPS.find((step) => step.id === extra.after) ??
       STEPS_INTENT.find((step) => step.id === extra.after))
     : undefined;
-  const label = escapeHtml(overlayLabel(current, host, page === intentPage, extra?.title));
+  const label = escapeHtml(
+    overlayLabel({ current, host, onIntentPage: page === intentPage, extra }),
+  );
   return `<template id="guide-video-overlay${id ? `-${id}` : ''}">
     <div class="lesson-video__corner" aria-hidden="true" hidden>${label}</div>
-    <div class="lesson-video__ending" hidden>${routeEnding(targets)}</div>
+    <div class="lesson-video__ending" hidden>${routeEnding(routeTargets(current, page, intentPage))}</div>
   </template>`;
 };

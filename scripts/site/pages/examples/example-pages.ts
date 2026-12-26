@@ -88,6 +88,12 @@ const parseExampleMarkdown = (
   const parser = new Marked({
     gfm: true,
     renderer: {
+      // Angle brackets in the intent plan template mark prompts, including <a number ...>.
+      html({ text }) {
+        return markdownPath === 'examples/intent-plan/intent-template.md'
+          ? escapeHtml(text)
+          : false;
+      },
       heading({ depth, tokens, text }) {
         if (depth === 1 && !title) title = text;
         sectionTitle = text;

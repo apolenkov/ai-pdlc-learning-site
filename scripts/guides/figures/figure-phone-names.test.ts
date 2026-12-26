@@ -7,14 +7,52 @@ import {
   nameParts,
 } from '../../../docs/pages/sdlc-development/guides/renderer/text/name-breaks.ts';
 import { loadCatalog } from '../../i18n/edition/catalogs.ts';
+import { figureStyles } from './figure-styles.ts';
 
 const GUIDES = 'docs/pages/sdlc-development/guides';
 const STYLES = `${GUIDES}/learning-enhancements/06-course-figures.css`;
 const NAME_SIZE = 'font-size: min\\(var\\(--course-text-small\\), max\\(0\\.75rem, 3\\.3vw\\)\\);';
+const NO_LIGATURES = /^\s*\.course-figure \{[^}]*\bfont-variant-ligatures: none;/mu;
+const TAP_HIDDEN = /^\s*\.course-figure \.needs-tap \{\s*display: none;/mu;
+
+const withoutConditions = async (css: string): Promise<string> => (await figureStyles(css)).base;
 
 await test('the diagrams draw no ligatures, so a hyphen after a placeholder stays a hyphen', async () => {
   const css = await readFile(STYLES, 'utf8');
-  assert.match(css, /\n\.course-figure \{[^}]*\bfont-variant-ligatures: none;/u);
+  assert.match(await withoutConditions(css), NO_LIGATURES);
+});
+
+await test('a rule that moved inside a screen or print condition is not a top-level rule', async () => {
+  const nested = [
+    '@layer lesson {\n',
+    '  @media print {\n    .course-figure { font-variant-ligatures: none; }\n  }\n',
+    '  @media (width < 760px) {\n    .course-figure .needs-tap { display: none; }\n  }\n',
+    '}\n',
+  ].join('');
+  const flat = await withoutConditions(nested);
+  assert.doesNotMatch(
+    flat,
+    NO_LIGATURES,
+    'a ligature rule wrapped in @media print does not hold everywhere',
+  );
+  assert.doesNotMatch(flat, TAP_HIDDEN, 'a hidden hint wrapped in @media is not the default rule');
+  // The same rule at the top level of the layer is what the checks must accept.
+  const top = '@layer lesson {\n  .course-figure {\n    font-variant-ligatures: none;\n  }\n}\n';
+  assert.match(await withoutConditions(top), NO_LIGATURES);
+});
+
+await test('closing a nested container does not end its outer media condition', async () => {
+  const css = [
+    '@media print {',
+    '  @container (width < 760px) {}',
+    '  .course-figure { font-variant-ligatures: none; }',
+    '}',
+    '/* .course-figure { font-variant-ligatures: none; } */',
+    '.course-figure .needs-tap { display: none; }',
+  ].join('\r\n');
+  const flat = await withoutConditions(css);
+  assert.doesNotMatch(flat, NO_LIGATURES);
+  assert.match(flat, TAP_HIDDEN);
 });
 
 await test('long file names are smaller on a phone, in a diagram and in the text', async () => {
@@ -82,6 +120,28 @@ await test('code and names on a phone take no added hyphen, whatever their parag
 /** Every paragraph or point that tells a learner to use a mouse or the Tab key. */
 const HINT = /<(p|li)\b[^>]*>[^<]*\bmouse\b[^<]*(?:Tab\b|<kbd>)/gu;
 
+const HIDE_KEYS = /^\.needs-keyboard \{\s*display: none;/mu;
+const SHOW_TAP = /^\.course-figure \.needs-tap \{\s*display: block;/mu;
+
+const phoneRules = async (css: string): Promise<string> =>
+  (await figureStyles(css)).blocks
+    .filter(({ head }) => head === '@media (width < 760px)')
+    .map(({ rules }) => rules)
+    .join('\n');
+
+await test('phone hints cannot come from a comment or from a conditional phone layout', async () => {
+  const phone =
+    '@media (width < 760px) { .needs-keyboard { display: none; } .course-figure .needs-tap { display: block; } }';
+  const active = await phoneRules(phone);
+  const commented = await phoneRules(`/* ${phone} */`);
+  const nested = await phoneRules(`@media print { ${phone} }`);
+  for (const rule of [HIDE_KEYS, SHOW_TAP]) {
+    assert.match(active, rule);
+    assert.doesNotMatch(commented, rule);
+    assert.doesNotMatch(nested, rule);
+  }
+});
+
 await test('a hint about a mouse and the Tab key is not shown on a phone', async () => {
   const sources = await Promise.all(
     [
@@ -96,10 +156,7 @@ await test('a hint about a mouse and the Tab key is not shown on a phone', async
     assert.ok(hints.length > 0, 'the hint is found');
     for (const hint of hints) assert.match(hint, /\bclass="needs-keyboard"/u);
   }
-  assert.match(
-    await readFile(STYLES, 'utf8'),
-    /@media \(width < 760px\) \{\s*\.needs-keyboard \{\s*display: none;/u,
-  );
+  assert.match(await phoneRules(await readFile(STYLES, 'utf8')), HIDE_KEYS);
 });
 
 await test('a phone says that a role of a diagram is picked by a tap, in three languages', async () => {
@@ -114,6 +171,6 @@ await test('a phone says that a role of a diagram is picked by a tap, in three l
   }
   assert.ok(loadCatalog(process.cwd(), 'he', 'shared')[tap], 'he');
   const css = await readFile(STYLES, 'utf8');
-  assert.match(css, /\n\.course-figure \.needs-tap \{\s*display: none;/u);
-  assert.match(css, /@media \(width < 760px\) \{[^@]*\.needs-tap \{\s*display: block;/u);
+  assert.match(await withoutConditions(css), TAP_HIDDEN);
+  assert.match(await phoneRules(css), SHOW_TAP);
 });

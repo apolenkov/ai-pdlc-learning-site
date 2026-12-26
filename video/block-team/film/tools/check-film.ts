@@ -11,15 +11,18 @@ import { fileURLToPath } from 'node:url';
 
 import { blockOrder, parseBlocks } from './voice.ts';
 
-declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };
+interface FilmScene {
+  duration: number;
+  overlay?: boolean;
+  kind?: string;
+}
+declare const JSON: { parse(text: string): FilmScene[]; stringify: JSON['stringify'] };
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const file = resolve(process.argv[2] ?? `${root}/renders/block-team.mp4`);
 const out = `${root}/renders/check`;
 mkdirSync(out, { recursive: true });
-const manifest: { duration: number; overlay?: boolean; kind?: string }[] = JSON.parse(
-  readFileSync(`${root}/scenes.json`, 'utf8'),
-);
+const manifest: FilmScene[] = JSON.parse(readFileSync(`${root}/scenes.json`, 'utf8'));
 const ff = (...a: string[]) =>
   spawnSync('ffmpeg', ['-v', 'info', ...a], { encoding: 'utf8' }).stderr;
 
@@ -79,26 +82,30 @@ const ref = words(
     .join(' '),
 );
 const got = words(asr);
-// Word LCS (row DP: texts ~700 words)
-const dp = Array.from({ length: ref.length + 1 }, () => new Uint16Array(got.length + 1));
-for (let i = 1; i <= ref.length; i += 1)
-  for (let j = 1; j <= got.length; j += 1)
-    dp[i]![j] =
-      ref[i - 1] === got[j - 1] ? dp[i - 1]![j - 1]! + 1 : Math.max(dp[i - 1]![j]!, dp[i]![j - 1]!);
+// Word LCS (rolling two-row DP: texts ~700 words, the length only depends on the previous row)
+const matched =
+  ref.reduce(
+    (prev, word) => {
+      const row = new Uint16Array(got.length + 1);
+      for (let j = 1; j <= got.length; j += 1)
+        row[j] =
+          word === got[j - 1] ? (prev[j - 1] ?? 0) + 1 : Math.max(prev[j] ?? 0, row[j - 1] ?? 0);
+      return row;
+    },
+    new Uint16Array(got.length + 1),
+  )[got.length] ?? 0;
 console.log(
-  `речь против текста: совпало слов ${dp[ref.length]![got.length]!} из ${ref.length} (распознано ${got.length}); цифры вместо слов и усечённые хвосты — известные расхождения whisper`,
+  `речь против текста: совпало слов ${matched} из ${ref.length} (распознано ${got.length}); цифры вместо слов и усечённые хвосты — известные расхождения whisper`,
 );
 
 // Frames: part title cards (0.5 s and 1.85 s after the part start) and the film edges.
-const starts0 = [];
-let t0 = 0;
-for (const s of manifest) {
-  if (s.overlay) {
-    starts0.push(t0);
-    continue;
-  }
-  t0 += s.duration;
-}
+const starts0 = manifest.reduce<{ at: number; starts: number[] }>(
+  (acc, s) =>
+    s.overlay
+      ? { at: acc.at, starts: [...acc.starts, acc.at] }
+      : { at: acc.at + s.duration, starts: acc.starts },
+  { at: 0, starts: [] },
+).starts;
 const frames = starts0.flatMap((t) => [t + 0.5, t + 1.85]);
 const tile = (name: string, times: number[], cols: number) => {
   const args = times.flatMap((t) => ['-ss', t.toFixed(2), '-i', file]);

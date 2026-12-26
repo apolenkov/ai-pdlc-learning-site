@@ -55,39 +55,52 @@ const scenes: SceneEntry[] = timelineScenes(
   }),
 );
 const ids = scenes.map((scene) => String(scene.n).padStart(2, '0'));
-const chrome = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const chromeDefault = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const chromeEnv = process.env.CHROME;
+// Same fallback as ||: an empty CHROME also takes the default Chrome.
+const chrome = chromeEnv === undefined || chromeEnv === '' ? chromeDefault : chromeEnv;
 
-let kit = readFileSync(join(film, 'kit/kit.js'), 'utf8');
 // Instrument only the temporary browser copy. Every replacement is checked so a kit update cannot silently lose events.
-for (const [name, kind] of [
-  ['stageIn', 'swipe'],
-  ['popIn', 'pop'],
-] as const) {
-  const line = kit.split('\n').find((value) => value.trim().startsWith(`const ${name} = `));
-  if (!line || !line.endsWith(';')) throw new Error(`kit/kit.js: ${name} definition changed`);
-  const traced =
-    line
-      .replace('=> S.tl.', `=> (window.__recordMotion(S.id, t, '${kind}', '${name}'), S.tl.`)
-      .slice(0, -1) + ');';
-  kit = kit.replace(line, traced);
-}
-for (const [needle, insert] of [
-  [
-    'function stageInSoft(S, el, t) {',
-    "function stageInSoft(S, el, t) { window.__recordMotion(S.id, t, 'pop', 'stageInSoft');",
-  ],
-  [
-    '      type(from, to, t0, t1) {',
-    "      type(from, to, t0, t1) { window.__recordMotion(S.id, t0, 'keys', 'editor.type');",
-  ],
-  [
-    '      press(id, at, hold) {',
-    "      press(id, at, hold) { window.__recordMotion(S.id, at, 'click', 'keycard.press');",
-  ],
-] as const) {
-  if (!kit.includes(needle)) throw new Error(`kit/kit.js: ${needle} changed`);
-  kit = kit.replace(needle, insert);
-}
+const traceTimelineFns = (source: string): string => {
+  let kit = source;
+  for (const [name, kind] of [
+    ['stageIn', 'swipe'],
+    ['popIn', 'pop'],
+  ] as const) {
+    const line = kit.split('\n').find((value) => value.trim().startsWith(`const ${name} = `));
+    if (!line?.endsWith(';')) throw new Error(`kit/kit.js: ${name} definition changed`);
+    const traced =
+      line
+        .replace('=> S.tl.', `=> (window.__recordMotion(S.id, t, '${kind}', '${name}'), S.tl.`)
+        .slice(0, -1) + ');';
+    kit = kit.replace(line, traced);
+  }
+  return kit;
+};
+
+const traceInlineHooks = (source: string): string => {
+  let kit = source;
+  for (const [needle, insert] of [
+    [
+      'function stageInSoft(S, el, t) {',
+      "function stageInSoft(S, el, t) { window.__recordMotion(S.id, t, 'pop', 'stageInSoft');",
+    ],
+    [
+      '      type(from, to, t0, t1) {',
+      "      type(from, to, t0, t1) { window.__recordMotion(S.id, t0, 'keys', 'editor.type');",
+    ],
+    [
+      '      press(id, at, hold) {',
+      "      press(id, at, hold) { window.__recordMotion(S.id, at, 'click', 'keycard.press');",
+    ],
+  ] as const) {
+    if (!kit.includes(needle)) throw new Error(`kit/kit.js: ${needle} changed`);
+    kit = kit.replace(needle, insert);
+  }
+  return kit;
+};
+
+const kit = traceInlineHooks(traceTimelineFns(readFileSync(join(film, 'kit/kit.js'), 'utf8')));
 
 const compositions = ids.map((id) =>
   readFileSync(join(film, `compositions/scene-${id}.html`), 'utf8'),
@@ -99,8 +112,7 @@ const scripts = compositions.flatMap((html) => elementBodies(html, 'script'));
 const seed = `<script>window.__SFX_EVENTS=[];window.__SFX_ERRORS=[];window.__recordMotion=(scene,t,kind,source)=>{if(Number.isFinite(t))window.__SFX_EVENTS.push({scene,t,kind,source});};window.addEventListener('error',e=>window.__SFX_ERRORS.push(e.message));</script>`;
 const index = readFileSync(join(film, 'index.html'), 'utf8');
 const originalHead = /<head>([\s\S]*?)<\/head>/.exec(index)?.[1];
-if (!originalHead || !originalHead.includes('src="kit/kit.js"'))
-  throw new Error('film index missing kit/kit.js');
+if (!originalHead?.includes('src="kit/kit.js"')) throw new Error('film index missing kit/kit.js');
 const head = originalHead.replace(
   /<script src="kit\/kit\.js"><\/script>/,
   `<script>${kit}</script>`,
@@ -117,24 +129,30 @@ const html = [
 ].join('\n');
 const probe = join(film, `.sfx-motion-${process.pid}.html`);
 writeFileSync(probe, html);
-let dumped: string;
-try {
-  dumped = execFileSync(
-    chrome,
-    [
-      '--headless=new',
-      '--disable-gpu',
-      '--use-mock-keychain',
-      '--allow-file-access-from-files',
-      '--no-first-run',
-      '--dump-dom',
-      pathToFileURL(probe).href,
-    ],
-    { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] },
-  );
-} finally {
-  unlinkSync(probe);
-}
+const KILOBYTES = 1024;
+const MEGABYTES = KILOBYTES * KILOBYTES;
+const DUMP_MEGABYTES = 16; // the dumped DOM of all scenes in one string fits in 16 MiB
+const MAX_DUMP_BYTES = DUMP_MEGABYTES * MEGABYTES;
+const dumpProbeDom = (): string => {
+  try {
+    return execFileSync(
+      chrome,
+      [
+        '--headless=new',
+        '--disable-gpu',
+        '--use-mock-keychain',
+        '--allow-file-access-from-files',
+        '--no-first-run',
+        '--dump-dom',
+        pathToFileURL(probe).href,
+      ],
+      { encoding: 'utf8', maxBuffer: MAX_DUMP_BYTES, stdio: ['ignore', 'pipe', 'pipe'] },
+    );
+  } finally {
+    unlinkSync(probe);
+  }
+};
+const dumped = dumpProbeDom();
 const payload = /<pre id="motion-result">([^<]*)<\/pre>/.exec(dumped)?.[1];
 if (!payload) throw new Error('Chrome did not return motion payload');
 const parsed: unknown = JSON.parse(payload.replaceAll('&quot;', '"').replaceAll('&amp;', '&'));
@@ -173,19 +191,27 @@ const result = {
   ),
 };
 if (result.errors.length) throw new Error(`composition errors: ${result.errors.join('; ')}`);
-const starts = new Map<string, number>();
-let time = 0;
-for (const [i, scene] of scenes.entries()) {
-  starts.set(ids[i]!, time);
-  time += scene.duration;
-}
+// Start time of every scene id, and the total film time; ids are unique, so the map is lossless.
+const collectStarts = (): { starts: Map<string, number>; time: number } => {
+  const sceneStarts = new Map<string, number>();
+  let time = 0;
+  for (const [i, scene] of scenes.entries()) {
+    sceneStarts.set(ids[i] ?? '', time);
+    time += scene.duration;
+  }
+  return { starts: sceneStarts, time };
+};
+const TIME_DECIMALS = 3; // event times are kept to milliseconds
+const FIRST_KEPT_T = 2.6; // events before this time fall into the poster and the first swipe
+const TAIL_T = 2.3; // the last seconds of the film stay without movement events (as in sfx-plan.ts)
+const { starts, time } = collectStarts();
 const candidates: SfxEventConfig[] = result.events
   .map((event): SfxEventConfig => ({
     kind: event.kind,
-    t: Number(((starts.get(event.scene) ?? NaN) + event.t).toFixed(3)),
+    t: Number(((starts.get(event.scene) ?? NaN) + event.t).toFixed(TIME_DECIMALS)),
     note: `${event.scene}:${event.source}`,
   }))
-  .filter((event) => Number.isFinite(event.t) && event.t >= 2.6 && event.t < time - 2.3)
+  .filter((event) => Number.isFinite(event.t) && event.t >= FIRST_KEPT_T && event.t < time - TAIL_T)
   .sort((a, b) => a.t - b.t);
 const rawCfg = readJson(join(film, 'sfx.json'));
 if (!rawCfg || typeof rawCfg !== 'object') throw new Error('invalid sfx.json');
@@ -212,7 +238,9 @@ const plan = hoverByScene(scenes, cfg);
 const empty: Alignment = { characters: [], character_start_times_seconds: [] };
 const aligns = scenes.map(() => empty);
 for (const [index] of plan.hover ?? []) {
-  const n = String(scenes[index - 1]!.n);
+  const scene = scenes[index - 1];
+  if (!scene) throw new Error(`hover plan points at absent scene ${index}`);
+  const n = String(scene.n);
   const alignment = [`scene-${n}`, `scene-${n.padStart(2, '0')}`]
     .map((base) => join(film, `assets/vo/${base}.alignment.json`))
     .find(existsSync);
@@ -243,10 +271,13 @@ const events: SfxEventConfig[] = base.map(({ kind, t, pan, phraseStart }) => ({
   pan,
   ...(phraseStart !== undefined ? { phraseStart } : {}),
 }));
+const NEAR_PLAN_S = 0.6; // a planned event this close already covers the candidate
+const NEAR_NOTED_S = 1.2; // a noted planned event (has a source) keeps a wider gap
+const alreadyPlanned = (event: SfxEventConfig): boolean =>
+  events.some((kept) => Math.abs(event.t - kept.t) < NEAR_PLAN_S) ||
+  events.some((kept) => kept.note?.includes(':') && Math.abs(event.t - kept.t) < NEAR_NOTED_S);
 for (const event of candidates) {
-  if (events.some((kept) => Math.abs(event.t - kept.t) < 0.6)) continue;
-  if (events.some((kept) => kept.note?.includes(':') && Math.abs(event.t - kept.t) < 1.2)) continue;
-  events.push(event);
+  if (!alreadyPlanned(event)) events.push(event);
 }
 events.sort((a, b) => a.t - b.t);
 if (!result.events.length) throw new Error('no Kit movement events collected');

@@ -1,3 +1,5 @@
+const OPENING_SECONDS = 3;
+
 /** The template is generated from the route at build time; only playback state lives here. */
 export const mountVideoOverlay = (data: HTMLElement, video: HTMLVideoElement): void => {
   const suffix = data.dataset.id ? `-${data.dataset.id}` : '';
@@ -5,12 +7,13 @@ export const mountVideoOverlay = (data: HTMLElement, video: HTMLVideoElement): v
   const frame = video.parentElement;
   if (!template || !frame) return;
   frame.append(template.content.cloneNode(true));
-  const corner = frame.querySelector<HTMLElement>('.lesson-video__corner')!;
-  const ending = frame.querySelector<HTMLElement>('.lesson-video__ending')!;
+  const corner = frame.querySelector<HTMLElement>('.lesson-video__corner');
+  const ending = frame.querySelector<HTMLElement>('.lesson-video__ending');
+  if (!corner || !ending) throw new Error('Lesson video overlay markup is incomplete.');
   let started = false;
   let ended = false;
   const refresh = () => {
-    const opening = !ended && (!started || video.currentTime < 3);
+    const opening = !ended && (!started || video.currentTime < OPENING_SECONDS);
     corner.hidden = opening || ended;
     ending.hidden = !ended;
   };

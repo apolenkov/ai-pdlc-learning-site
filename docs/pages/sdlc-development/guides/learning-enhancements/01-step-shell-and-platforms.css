@@ -104,7 +104,7 @@
 }
 .step-discrepancy-table th,
 .step-discrepancy-table td {
-  padding: var(--course-space-3);
+  padding: var(--course-space-3) var(--course-space-2);
   border-block-end: 1px solid var(--line);
   text-align: start;
   vertical-align: top;
@@ -116,8 +116,9 @@
 .step-discrepancy-table tr:last-child td {
   border-block-end: 0;
 }
-.step-discrepancy-table td code {
-  white-space: nowrap;
+.step-discrepancy-table :is(th, td, code) {
+  overflow-wrap: normal;
+  white-space: normal;
 }
 
 .legacy-repo-tree {
@@ -135,6 +136,13 @@
   white-space: pre;
   overflow-wrap: normal;
   font-size: var(--course-text-small);
+}
+@media (width < 760px) {
+  .legacy-repo-tree code {
+    display: block;
+    overflow-x: auto;
+    white-space: pre;
+  }
 }
 .step-actions > li:has(.legacy-repo-tree),
 .step-actions > li:has(.step-discrepancy-table) {

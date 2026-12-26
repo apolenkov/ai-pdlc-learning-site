@@ -68,15 +68,29 @@ const CHECKED = ' — self-check complete';
 const chevron = (offset: number): string =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="${offset < 0 ? 'm14 6-6 6 6 6' : 'm10 6 6 6-6 6'}"/></svg>`;
 
+/** Where the strip of the current lesson is mounted: the steps of its course and its step id. */
+interface StripPlacement {
+  steps: RouteStep[];
+  stage: string;
+}
+
+/** An edge of the strip: the back arrow or the next one, each with its spoken name. */
+interface EdgeKind {
+  offset: -1 | 1;
+  label: string;
+}
+
+const BACK: EdgeKind = { offset: -1, label: 'Back' };
+const NEXT: EdgeKind = { offset: 1, label: 'Next' };
+
 const renderArrow = (
   cls: string,
   target: Readonly<{ href: string; label: string }> | undefined,
-  offset: number,
-  label: string,
+  edge: EdgeKind,
 ): string =>
   target
-    ? `<a class="${cls}" href="${attr(target.href)}" aria-label="${label}: ${attr(target.label)}">${chevron(offset)}</a>`
-    : `<span class="${cls}" role="link" aria-disabled="true" aria-label="${label}">${chevron(offset)}</span>`;
+    ? `<a class="${cls}" href="${attr(target.href)}" aria-label="${edge.label}: ${attr(target.label)}">${chevron(edge.offset)}</a>`
+    : `<span class="${cls}" role="link" aria-disabled="true" aria-label="${edge.label}">${chevron(edge.offset)}</span>`;
 
 const edgeTarget = (
   steps: RouteStep[],
@@ -92,21 +106,16 @@ const edgeTarget = (
   return { href: next.href, label: next.step ? stripLabel(next.step) : targetLabel(next) };
 };
 
-const renderEdge = (steps: RouteStep[], position: RouteStep | undefined, offset: -1 | 1): string =>
+const renderEdge = (steps: RouteStep[], position: RouteStep | undefined, edge: EdgeKind): string =>
   renderArrow(
-    `course-route__edge course-route__edge--${offset < 0 ? 'prev' : 'next'}`,
-    position ? edgeTarget(steps, position, offset) : undefined,
-    offset,
-    offset < 0 ? 'Back' : 'Next',
+    `course-route__edge course-route__edge--${edge.offset < 0 ? 'prev' : 'next'}`,
+    position ? edgeTarget(steps, position, edge.offset) : undefined,
+    edge,
   );
 
-const renderStep = (
-  steps: RouteStep[],
-  state: State,
-  step: RouteStep,
-  checked: boolean,
-): string => {
+const renderStep = (steps: RouteStep[], state: State, step: RouteStep): string => {
   const mark = state.states[step.id] ?? 'ahead';
+  const checked = state.done.has(step.id);
   const spoken = SPOKEN[mark] + (checked ? CHECKED : '');
   const title = signTitle(step, steps.indexOf(step));
   return `<li data-route-id="${step.id}" class="course-route__step is-${mark}${step.branchOf ? ' is-branch' : ''}"><a class="course-route__dot" href="${step.href}" title="${attr(title)}${spoken}" aria-label="${attr(title)}${spoken}"${mark === 'current' ? ' aria-current="step"' : ''}>${renderSymbol(step, checked)}<span class="course-route__sr">${attr(title)}${spoken}</span></a></li>`;
@@ -114,9 +123,7 @@ const renderStep = (
 
 /** The signs of one part of the course: the preparation or the steps of a stage, never both. */
 const renderPart = (steps: RouteStep[], state: State, current: RouteStep): string => {
-  const items = steps
-    .map((step) => renderStep(steps, state, step, state.done.has(step.id)))
-    .join('');
+  const items = steps.map((step) => renderStep(steps, state, step)).join('');
   const word =
     stageName(current, 'course-route__word') ||
     `<span class="course-route__word">${stageWord(current)}</span>`;
@@ -136,7 +143,7 @@ export const renderStrip = (steps: RouteStep[], state: State, currentId: string 
   const status = `<p class="course-route__status"><strong title="${attr(label)}">${attr(label)}</strong><span class="course-route__completed">${completedText}</span></p>`;
   const title = `<p class="course-route__title" title="${attr(label)}"><span class="course-route__sign" aria-hidden="true">${renderSymbol(current, state.done.has(current.id))}</span><span class="course-route__name">${phoneStage(current)}<span class="course-route__title-text">${attr(current.title)}</span></span></p>`;
   // The title is first, as on a phone screen: Tab follows what the reader sees.
-  return `<nav class="course-route" aria-label="Course route">${title}${renderEdge(steps, current, -1)}<ol class="course-route__groups">${renderPart(own, state, current)}</ol>${status}${renderEdge(steps, current, 1)}${renderContents}</nav>`;
+  return `<nav class="course-route" aria-label="Course route">${title}${renderEdge(steps, current, BACK)}<ol class="course-route__groups">${renderPart(own, state, current)}</ol>${status}${renderEdge(steps, current, NEXT)}${renderContents}</nav>`;
 };
 
 const currentStrip = (steps: RouteStep[], currentId: string): string =>
@@ -170,40 +177,78 @@ const keepAnchorsClear = (strip: HTMLElement): void => {
   }).observe(strip);
 };
 
+/** The lesson the page shows on the route: its step from body[data-stage]; the course map has no strip. */
+const pageStage = (doc: Document, steps: RouteStep[]): string | undefined => {
+  const stage = doc.body.dataset.stage;
+  if (stage === undefined || !steps.some((step) => step.id === stage)) return undefined;
+  return doc.getElementById('course-map') ? undefined : stage;
+};
+
+/** The strip next to the menu and whether the build had already put it there. */
+interface AttachedStrip {
+  strip: HTMLElement;
+  prerendered: boolean;
+}
+
+/** The strip next to the menu: the one the build left, or a fresh copy after the menu. */
+const attachedStrip = (nav: HTMLElement, placement: StripPlacement): AttachedStrip | null => {
+  const prerendered = nav.parentElement?.querySelector<HTMLElement>(':scope > .course-route');
+  if (!prerendered)
+    nav.insertAdjacentHTML('afterend', currentStrip(placement.steps, placement.stage));
+  const candidate = prerendered ?? nav.nextElementSibling;
+  return candidate instanceof HTMLElement
+    ? { strip: candidate, prerendered: Boolean(prerendered) }
+    : null;
+};
+
+/** The strip body again from freshly built HTML; a broken build leaves the old body in place. */
+const redrawStrip = (strip: HTMLElement, doc: Document, placement: StripPlacement): void => {
+  const template = doc.createElement('template');
+  template.innerHTML = currentStrip(placement.steps, placement.stage);
+  const next = template.content.firstElementChild;
+  if (!(next instanceof HTMLElement)) return;
+  Object.assign(strip, { innerHTML: next.innerHTML });
+  syncContents(strip, doc);
+};
+
+const passedNow = (): ReadonlySet<string> => doneStages(loadProgress(safeStorage()).value);
+
+const samePassed = (left: ReadonlySet<string>, right: ReadonlySet<string>): boolean =>
+  left.size === right.size && [...left].every((id) => right.has(id));
+
+/** Rerun onChange when a self-check changes the set of passed steps. */
+const watchProgress = (onChange: () => void): void => {
+  let passed = passedNow();
+  subscribeProgress(() => {
+    const now = passedNow();
+    if (samePassed(passed, now)) return;
+    passed = now;
+    onChange();
+  });
+};
+
+/** The steps of the course the page belongs to. */
+const courseSteps = (course: string | undefined): RouteStep[] =>
+  course === 'intent' ? STEPS_INTENT : STEPS;
+
 /** The current step comes from body[data-stage]; the course map has no strip. */
 export const mountStrip = (doc: Document): HTMLElement | null => {
-  const stage = doc.body.dataset.stage ?? null;
-  const steps = doc.body.dataset.course === 'intent' ? STEPS_INTENT : STEPS;
-  if (!stage || !steps.some((step) => step.id === stage) || doc.getElementById('course-map'))
-    return null;
+  const steps = courseSteps(doc.body.dataset.course);
+  const stage = pageStage(doc, steps);
+  if (stage === undefined) return null;
+  const placement = { steps, stage };
   const nav = doc.querySelector<HTMLElement>('[data-global-nav]');
   if (!nav) return null;
-  const prerendered = nav.parentElement?.querySelector<HTMLElement>(':scope > .course-route');
-  if (!prerendered) nav.insertAdjacentHTML('afterend', currentStrip(steps, stage));
-  const strip = prerendered ?? nav.nextElementSibling;
-  if (!(strip instanceof HTMLElement)) return null;
-  const passedNow = (): ReadonlySet<string> => doneStages(loadProgress(safeStorage()).value);
-  const samePassed = (left: ReadonlySet<string>, right: ReadonlySet<string>): boolean =>
-    left.size === right.size && [...left].every((id) => right.has(id));
+  const attached = attachedStrip(nav, placement);
+  if (attached === null) return null;
+  const { strip, prerendered } = attached;
   const redraw = (): void => {
-    const template = doc.createElement('template');
-    template.innerHTML = currentStrip(steps, stage);
-    const next = template.content.firstElementChild;
-    if (!(next instanceof HTMLElement)) return;
-    strip.innerHTML = next.innerHTML;
-    syncContents(strip, doc);
+    redrawStrip(strip, doc, placement);
   };
   syncContents(strip, doc);
   keepAnchorsClear(strip);
-  let passed = passedNow();
   // The build knows no marks, so only a reader with a finished self-check needs another drawing.
-  if (prerendered && passed.size > 0) redraw();
-  subscribeProgress(() => {
-    const now = passedNow();
-    if (!samePassed(passed, now)) {
-      passed = now;
-      redraw();
-    }
-  });
+  if (prerendered && passedNow().size > 0) redraw();
+  watchProgress(redraw);
   return strip;
 };

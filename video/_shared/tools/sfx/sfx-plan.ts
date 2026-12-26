@@ -71,34 +71,46 @@ export function hoverByScene(scenes: SceneEntry[], cfg: SfxFileConfig): SfxConfi
   };
 }
 
+const at = <T>(rows: T[], i: number, what: string): T => {
+  const value = rows[i];
+  if (value === undefined) throw new Error(`sfx: нет ${what} ${i}`);
+  return value;
+};
+
+/** Explicit events in one pass, sorted by time. */
+const explicitEvents = (events: SfxEventConfig[]): SfxEvent[] =>
+  events
+    .map((e) => ({
+      kind: e.kind,
+      t: e.t,
+      pan: e.pan ?? 0,
+      ...(e.note !== undefined ? { note: e.note } : {}),
+      ...(e.phraseStart !== undefined ? { phraseStart: e.phraseStart } : {}),
+    }))
+    .sort((a, b) => a.t - b.t);
+
 export function planEvents(
   sceneDurations: number[],
   aligns: Alignment[],
   cfg: SfxConfig,
 ): SfxEvent[] {
-  if (cfg.events) {
-    return cfg.events
-      .map((e) => ({
-        kind: e.kind,
-        t: e.t,
-        pan: e.pan ?? 0,
-        ...(e.note !== undefined ? { note: e.note } : {}),
-        ...(e.phraseStart !== undefined ? { phraseStart: e.phraseStart } : {}),
-      }))
-      .sort((a, b) => a.t - b.t);
-  }
-  const starts = sceneDurations.reduce<number[]>((a, d) => (a.push(a[a.length - 1]! + d), a), [0]);
-  const total = starts[starts.length - 1]!;
+  if (cfg.events) return explicitEvents(cfg.events);
+  const starts = sceneDurations.reduce<number[]>((a, d) => [...a, (a.at(-1) ?? 0) + d], [0]);
+  const total = starts.at(-1) ?? 0;
   const ev: SfxEvent[] = [];
   for (const t of [...(cfg.sub ?? []), total - TAIL_BEFORE_END])
     ev.push({ kind: 'subdrop', t, pan: 0 });
   for (let k = 1; k < sceneDurations.length; k++)
-    ev.push({ kind: 'swipe', t: starts[k]! - SWIPE_LEAD, pan: k % 2 ? -0.5 : 0.5 });
+    ev.push({
+      kind: 'swipe',
+      t: at(starts, k, 'начала сцены') - SWIPE_LEAD,
+      pan: k % 2 ? -0.5 : 0.5,
+    });
   let last = -1;
   (cfg.hover ?? []).forEach(([scene, phrase], j) => {
-    const p = phraseStart(aligns[scene - 1]!, phrase);
+    const p = phraseStart(at(aligns, scene - 1, 'alignment сцены'), phrase);
     if (p === null) throw new Error(`sfx: в озвучке сцены ${scene} нет фразы «${phrase}»`);
-    const abs = starts[scene - 1]! + p;
+    const abs = at(starts, scene - 1, 'начала сцены') + p;
     if (Math.abs(abs - last) < 0.3) return; // two highlights on one word — one tick
     last = abs;
     ev.push({ kind: 'hover', t: abs + HOVER_DELAY, pan: j % 2 ? 0.35 : -0.35, phraseStart: abs });

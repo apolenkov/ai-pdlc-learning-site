@@ -3,6 +3,7 @@ import { readdir, readFile, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 import { readChapters } from '../../../../docs/pages/sdlc-development/guides/assets/video/chapters.ts';
+import type { Chapter } from '../../../../docs/pages/sdlc-development/guides/assets/video/player-types.ts';
 import { CAPTION_LANGUAGES } from '../../captions/delivery/caption-delivery.ts';
 import {
   defaultCourseVoice,
@@ -48,7 +49,9 @@ export const PAGES_LIMIT_BYTES = 1_000_000_000;
 // Above this size the build still passes but warns, so the next films or languages are planned ahead.
 export const PAGES_WARNING_BYTES = 950_000_000;
 
-const megabytes = (bytes: number): string => (bytes / 1_000_000).toFixed(1);
+const MEGABYTE = 1_000_000;
+
+const megabytes = (bytes: number): string => (bytes / MEGABYTE).toFixed(1);
 
 export function siteSizeWarning(bytes: number, warnAt = PAGES_WARNING_BYTES): string | undefined {
   if (bytes <= warnAt) return undefined;
@@ -95,12 +98,39 @@ async function checkBuiltAssets(media: string, root: string, film: CourseFilm): 
     verifyVideoAsset(await readFile(resolve(media, filmAsset(film, asset))), asset);
 }
 
-async function checkGuideChapters(
-  root: string,
-  film: CourseFilm,
-  locale: CourseFilmLocale,
-  contents: string,
-) {
+const labelFields = ({ n, title, step, pageStep }: Chapter) => [n, title, step, pageStep];
+const timingFields = ({ n, start, speechStart, end }: Chapter) => [n, start, speechStart, end];
+
+function checkChapterLabels(film: CourseFilm, actual: Chapter[], guide: Chapter[]): void {
+  assert.deepEqual(
+    actual.map(labelFields),
+    guide.map(labelFields),
+    `${film.name}: wrong RU chapter labels`,
+  );
+}
+
+function checkChapterTiming(film: CourseFilm, actual: Chapter[], timeline: Chapter[]): void {
+  assert.deepEqual(
+    actual.map(timingFields),
+    timeline.map(timingFields),
+    `${film.name}: wrong RU chapter timing`,
+  );
+}
+
+/** One locale's chapters as the built page carries them, against the source of truth. */
+interface GuideChaptersCheck {
+  root: string;
+  film: CourseFilm;
+  locale: CourseFilmLocale;
+  contents: string;
+}
+
+async function checkGuideChapters({
+  root,
+  film,
+  locale,
+  contents,
+}: GuideChaptersCheck): Promise<void> {
   assert.ok(film.guide && film.chapters);
   const expected = await readFile(
     resolve(film.source, film.chapters[locale === 'ru' ? 'en' : locale].file),
@@ -118,32 +148,24 @@ async function checkGuideChapters(
   const timeline = readChapters(expected);
   const actual = readChapters(contents);
   assert.ok(labels && timeline && actual, `${film.name}: invalid RU chapter configuration`);
-  const chapterLabels = ({ n, title, step, pageStep }: (typeof actual)[number]) => [
-    n,
-    title,
-    step,
-    pageStep,
-  ];
-  const marks = ({ n, start, speechStart, end }: (typeof actual)[number]) => [
-    n,
-    start,
-    speechStart,
-    end,
-  ];
-  assert.deepEqual(
-    actual.map(chapterLabels),
-    labels.map(chapterLabels),
-    `${film.name}: wrong RU chapter labels`,
-  );
-  assert.deepEqual(actual.map(marks), timeline.map(marks), `${film.name}: wrong RU chapter timing`);
+  checkChapterLabels(film, actual, labels);
+  checkChapterTiming(film, actual, timeline);
 }
 
-export async function checkGuideFilmConfig(
-  html: string,
-  sourceRoot: string,
-  film: CourseFilm,
-  locale: CourseFilmLocale,
-): Promise<void> {
+/** A built guide page: the player configuration of one film in one locale. */
+interface GuideFilmCheck {
+  html: string;
+  sourceRoot: string;
+  film: CourseFilm;
+  locale: CourseFilmLocale;
+}
+
+export async function checkGuideFilmConfig({
+  html,
+  sourceRoot,
+  film,
+  locale,
+}: GuideFilmCheck): Promise<void> {
   assert.ok(film.guide);
   const id = filmChaptersId(film.guide);
   const config = new RegExp(`<script[^>]*id="${id}"[^>]*>([\\s\\S]*?)</script>`, 'u').exec(html);
@@ -158,7 +180,8 @@ export async function checkGuideFilmConfig(
       config[0].includes(`data-vtt-${lang}="${filmAsset(film, captions[lang])}"`),
       film.name,
     );
-  if (film.chapters) await checkGuideChapters(sourceRoot, film, locale, config[1]);
+  if (film.chapters)
+    await checkGuideChapters({ root: sourceRoot, film, locale, contents: config[1] });
 }
 
 function checkPlayer(player: PilotFilm, film: CourseFilm, base: string): void {

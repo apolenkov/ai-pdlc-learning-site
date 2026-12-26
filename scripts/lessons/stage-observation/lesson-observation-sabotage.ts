@@ -143,6 +143,17 @@ const taskSabotageCases = (): SabotageCase[] => [
     'npm exec openspec -- validate',
   ),
   [
+    'a lookalike host replaces the metrics source',
+    (guide) => {
+      const step = guide.steps[0];
+      if (!step?.links) throw new Error('Missing observation links');
+      step.links = step.links.map(([label, href]) => [
+        label,
+        href.replace('opentelemetry.io', 'other-opentelemetry.io'),
+      ]);
+    },
+  ],
+  [
     'task loses the official sources',
     (guide) => {
       guide.steps[0]!.links = [];

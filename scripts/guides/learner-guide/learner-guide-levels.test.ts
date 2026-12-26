@@ -21,14 +21,70 @@ const levelBlocks = (rendered: string, index: number, kind: string): RegExpMatch
   ),
 ];
 
+const plain = (fragment: string): string =>
+  withoutTags(fragment)
+    .replace(/&lt;/gu, '<')
+    .replace(/&gt;/gu, '>')
+    .replace(/&amp;/gu, '&')
+    .replace(/\s+/gu, ' ')
+    .trim();
+
+const commandLines = (fragment: string): string[] =>
+  [...fragment.matchAll(/<pre><code>([\s\S]*?)<\/code><\/pre>/gu)]
+    .flatMap(([, code = '']) => code.split('\n'))
+    .map((line) => plain(line).replace(/\s+#.*$/u, ''))
+    .filter(Boolean);
+
+interface LevelBlock {
+  kind: string;
+  title: string;
+  label: string;
+  body: string;
+}
+
+const assertLevelBody = ({ kind, title, label, body }: LevelBlock) => {
+  assert.ok(
+    body.startsWith(`<summary>${title}</summary>`),
+    `${label}: the summary reads «${title}»`,
+  );
+  if (kind === 'novice')
+    assert.match(
+      body,
+      /Вход и выход|Где/u,
+      `${label}: the first-time block explains input and output or says where to look`,
+    );
+  else
+    assert.match(
+      body,
+      /<p>|<pre><code>/u,
+      `${label}: the already-know block gives the essence or a command`,
+    );
+  assert.ok(plain(body).length > 80, `${label}: the «${title}» block is not a stub`);
+};
+
+const assertNoActionRepeats = ({ label, title, body }: LevelBlock, actions: string[]) => {
+  for (const action of actions)
+    assert.ok(
+      !plain(body).includes(plain(action)),
+      `${label}: the «${title}» block does not repeat an action verbatim`,
+    );
+};
+
+/** The already-know block of stage 0a must not retake the advanced command line by line. */
+const assertAdvancedCommandsDiffer = (
+  { kind, label, title, body }: LevelBlock,
+  advanced: string | null | undefined,
+) => {
+  if (kind !== 'known') return;
+  const advancedLines = new Set(commandLines(advanced ?? ''));
+  for (const line of commandLines(body))
+    assert.ok(
+      !advancedLines.has(line),
+      `${label}: the «${title}» block does not repeat the advanced command «${line}»`,
+    );
+};
+
 const assertStepLevels = (stage: LearnerGuides['0'], html: string) => {
-  const plain = (fragment: string) =>
-    withoutTags(fragment)
-      .replace(/&lt;/gu, '<')
-      .replace(/&gt;/gu, '>')
-      .replace(/&amp;/gu, '&')
-      .replace(/\s+/gu, ' ')
-      .trim();
   stage.steps.forEach((step, index) => {
     const label = `step ${index + 1}`;
     const rendered = renderedStepHtml(html, index + 1);
@@ -36,42 +92,11 @@ const assertStepLevels = (stage: LearnerGuides['0'], html: string) => {
     for (const [kind, title] of LEVEL_TITLES) {
       const blocks = levelBlocks(rendered, index, kind);
       assert.equal(blocks.length, 1, `${label}: exactly one «${title}» block, closed by default`);
-      const body = blocks[0]![1]!;
-      assert.ok(
-        body.startsWith(`<summary>${title}</summary>`),
-        `${label}: the summary reads «${title}»`,
-      );
-      if (kind === 'novice')
-        assert.match(
-          body,
-          /Вход и выход|Где/u,
-          `${label}: the first-time block explains input and output or says where to look`,
-        );
-      else
-        assert.match(
-          body,
-          /<p>|<pre><code>/u,
-          `${label}: the already-know block gives the essence or a command`,
-        );
-      assert.ok(plain(body).length > 80, `${label}: the «${title}» block is not a stub`);
-      for (const action of step.actions)
-        assert.ok(
-          !plain(body).includes(plain(action)),
-          `${label}: the «${title}» block does not repeat an action verbatim`,
-        );
-      if (kind === 'known') {
-        const commandLines = (fragment: string) =>
-          [...fragment.matchAll(/<pre><code>([\s\S]*?)<\/code><\/pre>/gu)]
-            .flatMap(([, code]) => code!.split('\n'))
-            .map((line) => plain(line).replace(/\s+#.*$/u, ''))
-            .filter(Boolean);
-        const advancedLines = new Set(commandLines(step.advanced ?? ''));
-        for (const line of commandLines(body))
-          assert.ok(
-            !advancedLines.has(line),
-            `${label}: the «${title}» block does not repeat the advanced command «${line}»`,
-          );
-      }
+      const body = blocks[0]?.[1] ?? '';
+      const block = { kind, title, label, body };
+      assertLevelBody(block);
+      assertNoActionRepeats(block, step.actions);
+      assertAdvancedCommandsDiffer(block, step.advanced);
     }
     assert.ok(
       rendered.indexOf('step-level--novice') < rendered.indexOf('step-level--known'),
@@ -93,7 +118,7 @@ await test('block-0a offers two levels inside one route: a choice card and a nov
     /<summary>Я новичок<\/summary>[\s\S]*<summary>Я уже знаю Git и Markdown<\/summary>/u,
   );
   const card = /<section class="level-choice"[\s\S]*?<\/section>/u.exec(html)?.[0] ?? '';
-  const hrefs = [...card.matchAll(/href="#([\w-]+)"/gu)].map(([, id]) => id!);
+  const hrefs = [...card.matchAll(/href="#([\w-]+)"/gu)].map(([, id = '']) => id);
   assert.deepEqual(
     hrefs,
     ['course-prereq', 'step-01', 'step-06', 'step-08'],
@@ -112,45 +137,39 @@ await test('block-0a offers two levels inside one route: a choice card and a nov
   );
   for (const id of hrefs) assert.ok(html.includes(`id="${id}"`), `the choice link #${id} resolves`);
   stage.steps.forEach((step, index) => {
+    const anchor = step.anchor ?? `step ${index + 1}`;
     const rendered = renderedStepHtml(html, index + 1);
-    assert.ok(rendered, `${step.anchor}: the step renders`);
+    assert.ok(rendered, `${anchor}: the step renders`);
     for (const [kind, title] of LEVEL_TITLES) {
       const blocks = levelBlocks(rendered, index, kind);
-      assert.equal(
-        blocks.length,
-        1,
-        `${step.anchor}: exactly one «${title}» block, closed by default`,
-      );
+      assert.equal(blocks.length, 1, `${anchor}: exactly one «${title}» block, closed by default`);
+      const body = blocks[0]?.[1] ?? '';
       assert.ok(
-        blocks[0]![1]!.startsWith(`<summary>${title}</summary>`),
-        `${step.anchor}: the summary reads «${title}»`,
+        body.startsWith(`<summary>${title}</summary>`),
+        `${anchor}: the summary reads «${title}»`,
       );
       if (kind === 'novice')
-        assert.match(
-          blocks[0]![1]!,
-          /<kbd>|Где/u,
-          `${step.anchor}: the novice block says where to look`,
-        );
+        assert.match(body, /<kbd>|Где/u, `${anchor}: the novice block says where to look`);
       else if (step.anchor === 'step-11' || step.anchor === 'step-13') {
         assert.match(
-          blocks[0]![1]!,
+          body,
           /^<summary>Если уже знаете<\/summary><div class="beginner-extra__body"><p>В GitLab:/u,
         );
         assert.match(step.gitNote ?? '', /команда Git не нужна/u);
       } else
         assert.match(
-          blocks[0]![1]!,
+          body,
           /<pre><code>|<code>git /iu,
-          `${step.anchor}: the expert block gives a terminal equivalent or says there is none`,
+          `${anchor}: the expert block gives a terminal equivalent or says there is none`,
         );
     }
     assert.ok(
       rendered.indexOf('step-level--novice') < rendered.indexOf('step-level--known'),
-      `${step.anchor}: novice precedes expert`,
+      `${anchor}: novice precedes expert`,
     );
     assert.ok(
       rendered.indexOf('step-level--known') < rendered.indexOf('class="step-instructions'),
-      `${step.anchor}: both levels precede the actions`,
+      `${anchor}: both levels precede the actions`,
     );
   });
   assert.equal(
@@ -190,7 +209,7 @@ for (const { id: guideId, steps, known, links } of levelGuides) {
       card,
       new RegExp(`<summary>Я новичок</summary>[\\s\\S]*<summary>${known}</summary>`, 'u'),
     );
-    const hrefs = [...card.matchAll(/href="#([\w-]+)"/gu)].map(([, hrefId]) => hrefId!);
+    const hrefs = [...card.matchAll(/href="#([\w-]+)"/gu)].map(([, hrefId = '']) => hrefId);
     assert.deepEqual(
       hrefs,
       links,

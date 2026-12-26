@@ -1,4 +1,4 @@
-/* Помощники сцен «Один маршрут»: фигуры без лиц, иконки, линии с отрисовкой. Детерминированно: только S.tl. */
+/* "One route" scene helpers for faceless figures, icons and animated strokes. Deterministic, using only S.tl. */
 window.F = (function () {
   const NS = "http://www.w3.org/2000/svg";
   const C = { ok: "#3ccf91", acc: "#ff7a59", accS: "#ffb59f", info: "#7cc4ff", text: "#eef0f3", t2: "#a3a9b4", line: "#2a2f3a" };
@@ -24,34 +24,34 @@ window.F = (function () {
     star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/>',
   };
   const icon = (name, px, col, sw) => `<svg class="f-ic" width="${px}" height="${px}" viewBox="0 0 24 24" fill="none" stroke="${col || C.text}" stroke-width="${sw || 2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
-  // фигура человека без лица
+  // Faceless human figure
   const person = (px, col, sw) => `<svg class="f-person" width="${px * 0.8}" height="${px}" viewBox="0 0 80 100" fill="none" stroke="${col || C.text}" stroke-width="${sw || 5}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="40" cy="26" r="18"/><path d="M10 96C10 68 22 56 40 56S70 68 70 96Z"/></svg>`;
   const setPos = (e, x, y, w, h) => { const s = e.style; s.left = x + "px"; s.top = y + "px"; if (w != null) s.width = w + "px"; if (h != null) s.height = h + "px"; return e; };
-  // слой линий 1920×1080 поверх сцены; линии рисуются dashoffset (pathLength=1)
+  // Line layer over the scene at 1920×1080. Animate dashoffset with pathLength=1.
   const layer = (root) => { const svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "f-layer"); svg.setAttribute("viewBox", "0 0 1920 1080"); svg.setAttribute("data-layout-allow-overlap", ""); root.appendChild(svg); return svg; };
   const path = (svg, d, col, w, dash) => { const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); p.setAttribute("fill", "none"); p.setAttribute("stroke", col || C.ok); p.setAttribute("stroke-width", w || 5); p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-linejoin", "round"); p.setAttribute("pathLength", "1"); p.setAttribute("stroke-dasharray", dash || "1 2"); p.setAttribute("stroke-dashoffset", "1"); svg.appendChild(p); return p; };
   const draw = (tl, p, at, dur, ease) => tl.to(p, { strokeDashoffset: 0, duration: dur == null ? 0.8 : dur, ease: ease || "power1.inOut" }, at);
   const arrowHead = (svg, x, y, ang, col, size) => { const g = document.createElementNS(NS, "path"); const s = size || 14; g.setAttribute("d", `M ${-s} ${-s * 0.7} L 0 0 L ${-s} ${s * 0.7}`); g.setAttribute("fill", "none"); g.setAttribute("stroke", col || C.ok); g.setAttribute("stroke-width", 5); g.setAttribute("stroke-linecap", "round"); g.setAttribute("stroke-linejoin", "round"); g.setAttribute("transform", `translate(${x} ${y}) rotate(${ang})`); g.style.opacity = 0; svg.appendChild(g); return g; };
   return { C, icon, person, setPos, layer, path, draw, arrowHead, ICONS };
 })();
-/* Помощники сцен длинных роликов. Детерминированно: только S.tl, без Math.random/Date. */
+/* Long-film scene helpers. Use only S.tl for deterministic timing, never Math.random or Date. */
 window.Long = (function () {
   const NAMES = ["Намерение", "Анализ", "Архитектура", "Реализация", "Тестирование", "Выпуск", "Наблюдение"];
   const W = 1728, PITCH = W / 7;
   function begin(id) {
     const S = Kit.scene(id), tl = S.tl;
-    const DUR = parseFloat(S.root.getAttribute("data-duration")); // sync-dur обновляет атрибут по озвучке
+    const DUR = parseFloat(S.root.getAttribute("data-duration")); // sync-dur updates this attribute from the narration
     const el = (cls, html, parent) => { const d = document.createElement("div"); d.className = cls; if (html != null) d.innerHTML = html; (parent || S.root).appendChild(d); return d; };
     const show = (e, at, y) => { gsap.set(e, { autoAlpha: 0 }); tl.fromTo(e, { autoAlpha: 0, y: y == null ? 14 : y }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, at); return e; };
     const hide = (e, at) => tl.to(e, { autoAlpha: 0, duration: 0.35, ease: "power2.in" }, at);
     const at = (p, n, max) => Math.min(S.t(p, n), max == null ? DUR - 2 : max);
     const ctx = { S, tl, DUR, el, show, hide, at, t: S.t, root: S.root };
     ctx.head = (html, when) => show(el("lg-h", html), when == null ? 0.1 : when, 18);
-    // вшитых субтитров нет (владелец 17.10 20:05): текст — дорожкой VTT в плеере
+    // No burned-in subtitles (owner decision, Oct 17 at 20:05). The player uses a VTT track.
     ctx.fin = () => { S.finish(DUR); };
-    // подсветка группы по репликам: items, starts — S.t(...) по порядку, end — конец последней реплики
+    // Highlight a group by spoken line. Supply items, starts in S.t(...) order and end of the last line.
     ctx.focus = (items, starts, end, o) => People.focus(S, items, starts, end == null ? DUR - 1.2 : end, o);
-    // лента из 7 этапов; o: top, names, agent[], cls ("ok"|"acc"|""), links (bool), reveal: (i)=>время или null (показ сразу)
+    // Seven-stage ribbon. Options: top, names, agent[], cls ("ok"|"acc"|""), links (boolean), reveal: (i)=>time or null for immediate display.
     ctx.ribbon = (o) => {
       const rail = el("lg-rail"); rail.style.top = o.top + "px";
       const names = o.names || NAMES, cx = (i) => PITCH * (i + 0.5), stops = [], nodes = [], links = [];
@@ -73,9 +73,9 @@ window.Long = (function () {
       });
       return { rail, stops, nodes, links, cx: (i) => 96 + cx(i), pitch: PITCH };
     };
-    // поштучная зарисовка из kit/sketches.js: wrapper на всю ширину ленты
+    // Individual sketch from kit/sketches.js in a wrapper spanning the ribbon
     ctx.sketch = (name, top, when, dur, extra) => Kit.sketch(S, Object.assign({ name, x: 96, y: top, w: W, at: when, dur }, extra || {}));
-    // зарисовка в произвольном месте кадра (px 1920×1080): рисуется штрих за штрихом с момента when
+    // Place a sketch anywhere in a 1920×1080 frame in pixels. Draw stroke by stroke starting at when.
     ctx.pic = (name, x, y, w, when, dur) => Kit.sketch(S, { name, x, y, w, at: when, dur: dur || 3 });
     return ctx;
   }

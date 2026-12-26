@@ -2,348 +2,50 @@ import '../../player/pages/all-films-on-pages.ts';
 
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { basename, dirname, resolve } from 'node:path';
+import { basename, resolve } from 'node:path';
 import { test } from 'node:test';
 
-import { parse } from 'yaml';
-
-import { findTranslation } from '../../../i18n/core.ts';
-import { loadCatalog } from '../../../i18n/edition/catalogs.ts';
-import { hebrewDictionary } from '../../../i18n/hebrew/catalogs.ts';
 import {
   GUIDE_VIDEO_DIR,
   GUIDE_VIDEOS,
   localizedTrackPaths,
   readVideoManifest,
 } from '../../player/guide-video/guide-video.ts';
-import type { VideoSpec } from '../../player/guide-video/guide-video-spec.ts';
-import { LANDING_VIDEO } from '../../player/landing/landing-video.ts';
-import { sha256 as digest } from '../../release/video-manifest.ts';
-import { filmChaptersId } from '../course-film-catalog.ts';
 import {
   addCourseFilmFixture,
   checkFilmsTakenOff,
   checkRussianDefaultMismatch,
-  localizedLandingFixture,
 } from '../course-film-pages-test-support.ts';
+import { createLandingFixture } from './pages-videos-landing-support.ts';
+import {
+  checkPublishedFirstRender,
+  createGuideFixture,
+  hebrewTrackPaths,
+  isRecord,
+  recordField,
+  workflowRuns,
+  writeJson,
+} from './pages-videos-test-support.ts';
 
-const workflowRuns = async (): Promise<string[]> => {
-  const flow: unknown = parse(await readFile('.github/workflows/pages.yml', 'utf8'));
-  assert.ok(flow && typeof flow === 'object' && 'jobs' in flow);
-  const jobs = flow.jobs;
-  assert.ok(jobs && typeof jobs === 'object' && 'build' in jobs);
-  const build = jobs.build;
-  assert.ok(build && typeof build === 'object' && 'steps' in build && Array.isArray(build.steps));
-  const steps: unknown[] = build.steps;
-  return steps.flatMap((step) =>
-    step && typeof step === 'object' && 'run' in step && typeof step.run === 'string'
-      ? [step.run]
-      : [],
-  );
+const checkEmptyArgument = async (root: string, siteRoot: string, expected: string) => {
+  await symlink(siteRoot, resolve(root, 'public'), 'dir');
+  const check = resolve('scripts/video/course-film/checks/check-pages-videos.ts');
+  const result = spawnSync(process.execPath, [check, ''], { cwd: root, encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout, expected);
 };
 
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  !!value && typeof value === 'object' && !Array.isArray(value);
-
-const recordField = (value: unknown, key: string): Record<string, unknown> | undefined => {
-  if (!isRecord(value)) return undefined;
-  const field = value[key];
-  return isRecord(field) ? field : undefined;
-};
-
-const stringValue = (value: unknown): string => {
-  assert.ok(typeof value === 'string');
-  return value;
-};
-
-const writeJson = async (path: string, value: unknown): Promise<void> => {
-  await mkdir(dirname(path), { recursive: true });
-  await writeFile(path, `${JSON.stringify(value, null, 2)}\n`);
-};
-
-const fixtureVideo = (
-  manifest: Record<string, unknown>,
-  file: string,
-  bytes: Buffer,
-): Record<string, unknown> => {
-  const video = {
-    file,
-    size: bytes.length,
-    sha256: digest(bytes),
-    url: `https://example.test/${file}`,
-  };
-  const english = recordField(recordField(manifest, 'localized'), 'en');
-  const englishVideo = recordField(english, 'video');
-  if (english && englishVideo) english.video = { ...englishVideo, ...video };
-  return { ...manifest, ...video };
-};
-
-const fixtureEnglishVariant = async (
-  manifest: Record<string, unknown>,
-  index: number,
-  spec: (typeof GUIDE_VIDEOS)[number],
-  root: string,
-  englishBytes: Buffer,
-): Promise<Record<string, unknown> | undefined> => {
-  const localized = recordField(manifest, 'localized') ?? {};
-  const englishManifest = recordField(localized, 'en') ?? {};
-  const sourceVideo = recordField(englishManifest, 'video');
-  const englishVideo =
-    sourceVideo || index === 0
-      ? {
-          ...(sourceVideo ?? {}),
-          file: `guide-${index}-en.mp4`,
-          size: englishBytes.length,
-          sha256: digest(englishBytes),
-          url: `https://example.test/guide-${index}-en.mp4`,
-        }
-      : undefined;
-  if (englishVideo) englishManifest.video = englishVideo;
-  if (index === 0) {
-    const captionFile = 'guide-0-dub.en.vtt';
-    const captionBytes = Buffer.from('WEBVTT\n\n00:00:00.200 --> 00:00:02.100\nEN dub cue.\n');
-    const captionPath = resolve(root, dirname(spec.manifest), captionFile);
-    await mkdir(dirname(captionPath), { recursive: true });
-    await writeFile(captionPath, captionBytes);
-    englishManifest.captions = {
-      file: captionFile,
-      size: captionBytes.length,
-      sha256: digest(captionBytes),
-    };
-  }
-  localized.en = englishManifest;
-  manifest.localized = localized;
-  return englishVideo;
-};
-
-const scriptConfig = (
-  spec: (typeof GUIDE_VIDEOS)[number],
-  locale: 'en' | 'ru' | 'he',
-  file: string,
-  vtt: string,
-  sourceRoot: string,
-): string => {
-  const goal = spec.extra
-    ? ` data-goal="${
-        locale === 'en'
-          ? spec.extra.goal
-          : (findTranslation(
-              spec.extra.goal,
-              locale === 'he'
-                ? hebrewDictionary(spec.page, sourceRoot)
-                : loadCatalog(sourceRoot, 'ru', 'video-player'),
-            ) ?? spec.extra.goal)
-      }"`
-    : '';
-  return `<script type="application/json" id="${filmChaptersId(spec)}" data-file="${file}" data-vtt="${vtt}" data-asset-base="../../media/guides/assets/video/"${goal}>[]</script>`;
-};
-
-const hebrewTrackPaths = (spec: (typeof GUIDE_VIDEOS)[number]) => ({
-  vtt: spec.vtt.replace(/\.vtt$/u, '.he.vtt'),
-  chapters: spec.chapters.replace(/\.chapters\.json$/u, '.chapters.he.json'),
-});
-
-const addHebrewGuideFixture = async (
-  sourceRoot: string,
-  root: string,
-  guideMedia: string,
-  spec: VideoSpec,
-  baseFile: string,
-  pageConfigs: Map<string, string[]>,
-): Promise<void> => {
-  const tracks = hebrewTrackPaths(spec);
-  for (const sourceTrack of [tracks.vtt, tracks.chapters]) {
-    const bytes = await readFile(resolve(sourceRoot, sourceTrack));
-    const fixturePath = resolve(root, sourceTrack);
-    await mkdir(dirname(fixturePath), { recursive: true });
-    await writeFile(fixturePath, bytes);
-    await writeFile(resolve(guideMedia, basename(sourceTrack)), bytes);
-  }
-  const pageKey = `he/${spec.page}`;
-  const configs = pageConfigs.get(pageKey) ?? [];
-  configs.push(scriptConfig(spec, 'he', baseFile, basename(tracks.vtt), sourceRoot));
-  pageConfigs.set(pageKey, configs);
-};
-
-const createGuideFixture = async (
-  sourceRoot: string,
-  root: string,
-): Promise<Map<string, Buffer>> => {
-  const siteRoot = resolve(root, 'dist/site');
-  const guideMedia = resolve(siteRoot, 'media/guides/assets/video');
-  await mkdir(guideMedia, { recursive: true });
-  const guideBytes = new Map<string, Buffer>();
-  const pageConfigs = new Map<string, string[]>();
-  for (const [index, spec] of GUIDE_VIDEOS.entries()) {
-    const manifestPath = resolve(sourceRoot, spec.manifest);
-    const sourceManifest: unknown = JSON.parse(await readFile(manifestPath, 'utf8'));
-    assert.ok(isRecord(sourceManifest));
-    const baseFile = `guide-${index}.mp4`;
-    const baseBytes = Buffer.from(`synthetic guide media ${index}`);
-    const manifest = fixtureVideo(sourceManifest, baseFile, baseBytes);
-    const englishBytes = Buffer.from(`synthetic English guide media ${index}`);
-    const englishVideo = await fixtureEnglishVariant(manifest, index, spec, root, englishBytes);
-    const mediaFiles = [
-      { asset: manifest, bytes: baseBytes },
-      ...(englishVideo ? [{ asset: englishVideo, bytes: englishBytes }] : []),
-    ];
-    await writeJson(resolve(root, spec.manifest), manifest);
-    const fixtureManifest = await readVideoManifest(root, spec);
-    for (const { asset, bytes } of mediaFiles) {
-      const name = stringValue(asset.file);
-      await cacheVideo(root, name, bytes);
-      guideBytes.set(name, bytes);
-    }
-
-    for (const locale of ['en', 'ru'] as const) {
-      const tracks = localizedTrackPaths(spec, locale, fixtureManifest);
-      for (const sourceTrack of [tracks.vtt, tracks.chapters]) {
-        const sourcePath =
-          index === 0 && locale === 'en' && sourceTrack.endsWith('guide-0-dub.en.vtt')
-            ? resolve(root, sourceTrack)
-            : resolve(sourceRoot, sourceTrack);
-        const fixturePath = resolve(root, sourceTrack);
-        await mkdir(dirname(fixturePath), { recursive: true });
-        const bytes = await readFile(sourcePath);
-        await writeFile(fixturePath, bytes);
-        await writeFile(resolve(guideMedia, basename(sourceTrack)), bytes);
-      }
-      const localeManifest = locale === 'en' && englishVideo ? englishVideo : manifest;
-      const pageKey = `${locale}/${spec.page}`;
-      const configs = pageConfigs.get(pageKey) ?? [];
-      configs.push(
-        scriptConfig(
-          spec,
-          locale,
-          stringValue(localeManifest.file),
-          basename(tracks.vtt),
-          sourceRoot,
-        ),
-      );
-      pageConfigs.set(pageKey, configs);
-    }
-    await addHebrewGuideFixture(sourceRoot, root, guideMedia, spec, baseFile, pageConfigs);
-  }
-
-  for (const [key, configs] of pageConfigs) {
-    const page = resolve(siteRoot, key);
-    await mkdir(dirname(page), { recursive: true });
-    await writeFile(
-      page,
-      `<html><body><script src="../../media/guides/assets/video/guide-video.js"></script>${configs.join('')}</body></html>`,
-    );
-  }
-
-  return guideBytes;
-};
-
-/** The downloaded copy of a first render, where the build and the checker read it. */
-const cacheVideo = async (root: string, name: string, bytes: Buffer): Promise<void> => {
-  await mkdir(resolve(root, GUIDE_VIDEO_DIR), { recursive: true });
-  await writeFile(resolve(root, GUIDE_VIDEO_DIR, name), bytes);
-};
-
-/** A first render copied into the site is refused. */
-const checkPublishedFirstRender = async (
-  output: string,
-  bytes: Buffer,
-  run: () => { status: number | null; stderr: string },
-): Promise<void> => {
-  await writeFile(output, bytes);
-  const shipped = run();
-  assert.notEqual(shipped.status, 0);
-  assert.match(shipped.stderr, /a film replaced by a course film must not be published/u);
-  await rm(output);
-};
-
-const createLandingFixture = async (sourceRoot: string, root: string): Promise<string[]> => {
-  const siteRoot = resolve(root, 'dist/site');
-  const landingMedia = resolve(siteRoot, 'media/landing-route');
-  await mkdir(landingMedia, { recursive: true });
-  const landingManifestPath = resolve(sourceRoot, LANDING_VIDEO.manifest);
-  const landingSource: unknown = JSON.parse(await readFile(landingManifestPath, 'utf8'));
-  assert.ok(isRecord(landingSource));
-  const landingBytes = Buffer.from('synthetic landing video');
-  const landingEnglishBytes = Buffer.from('synthetic English landing video');
-  const landingManifest = fixtureVideo(landingSource, 'landing-ru.mp4', landingBytes);
-  const landingLocalized = recordField(landingManifest, 'localized');
-  const landingEnglish = recordField(landingLocalized, 'en');
-  const landingEnglishVideo = recordField(landingEnglish, 'video');
-  assert.ok(landingLocalized && landingEnglish && landingEnglishVideo);
-  landingEnglish.video = {
-    ...landingEnglishVideo,
-    file: 'landing-en.mp4',
-    size: landingEnglishBytes.length,
-    sha256: digest(landingEnglishBytes),
-    url: 'https://example.test/landing-en.mp4',
-  };
-  await writeJson(resolve(root, LANDING_VIDEO.manifest), landingManifest);
-  await cacheVideo(root, 'landing-ru.mp4', landingBytes);
-  await cacheVideo(root, 'landing-en.mp4', landingEnglishBytes);
-
-  const sourceLandingDir = dirname(landingManifestPath);
-  const russianTracks = recordField(landingManifest, 'tracks');
-  assert.ok(russianTracks);
-  const russianCaptions = recordField(russianTracks, 'captions');
-  const englishCaptions = recordField(landingEnglish, 'captions');
-  assert.ok(russianCaptions && englishCaptions);
-  const landingTracks = [
-    russianTracks.captions,
-    russianTracks.chapters,
-    landingEnglish.captions,
-    landingEnglish.chapters,
-  ];
-  for (const track of landingTracks) {
-    assert.ok(isRecord(track));
-    const file = stringValue(track.file);
-    const bytes = await readFile(resolve(sourceLandingDir, file));
-    await writeFile(resolve(root, 'video/landing-route', file), bytes);
-    await writeFile(resolve(landingMedia, file), bytes);
-  }
-  const hebrewTrackFiles = [
-    stringValue(russianCaptions.file).replace(/\.vtt$/u, '.he.vtt'),
-    stringValue(recordField(russianTracks, 'chapters')?.file).replace(/\.vtt$/u, '.he.vtt'),
-  ];
-  for (const file of hebrewTrackFiles) {
-    const bytes = await readFile(resolve(sourceLandingDir, file));
-    await writeFile(resolve(root, 'video/landing-route', file), bytes);
-    await writeFile(resolve(landingMedia, file), bytes);
-  }
-
-  const englishChapters = stringValue(recordField(landingEnglish, 'chapters')?.file);
-  const englishLanding = (base: string) =>
-    localizedLandingFixture(
-      base,
-      'landing-en.mp4',
-      stringValue(englishCaptions.file),
-      englishChapters,
-      'en',
-    );
-  await writeFile(resolve(siteRoot, 'en/index.html'), englishLanding('../media/landing-route/'));
-  await writeFile(
-    resolve(siteRoot, 'ru/index.html'),
-    localizedLandingFixture(
-      '../media/landing-route/',
-      'landing-ru.mp4',
-      stringValue(russianCaptions.file),
-      stringValue(recordField(russianTracks, 'chapters')?.file),
-      'ru',
-    ),
-  );
-  await writeFile(
-    resolve(siteRoot, 'he/index.html'),
-    localizedLandingFixture(
-      '../media/landing-route/',
-      'landing-ru.mp4',
-      hebrewTrackFiles[0]!,
-      hebrewTrackFiles[1]!,
-      'he',
-    ),
-  );
-  await writeFile(resolve(siteRoot, 'index.html'), englishLanding('./media/landing-route/'));
-  return hebrewTrackFiles;
+const workflowCommand = async (): Promise<string> => {
+  const lines = await workflowRuns();
+  const command = lines.find((line) => line.includes('check-pages-videos.ts'));
+  assert.ok(command, 'the Pages workflow must run check-pages-videos.ts');
+  assert.match(command, /check-pages-videos\.ts dist\/site$/u);
+  const at = (needle: string) => lines.findIndex((line) => line.includes(needle));
+  assert.ok(at('video:fetch') >= 0 && at('video:fetch') < at('build:site'), 'videos come first');
+  assert.ok(at('build:site') >= 0 && at('build:site') < lines.indexOf(command));
+  return command;
 };
 
 await test('Pages verifies localized tracks against manifests in one shared media tree', async (t) => {
@@ -357,18 +59,14 @@ await test('Pages verifies localized tracks against manifests in one shared medi
   const guideMedia = resolve(siteRoot, 'media/guides/assets/video');
   const newVideo = await addCourseFilmFixture(sourceRoot, root, siteRoot);
 
-  const lines = await workflowRuns();
-  const command = lines.find((line) => line.includes('check-pages-videos.ts'));
-  assert.ok(command, 'the Pages workflow must run check-pages-videos.ts');
-  assert.match(command, /check-pages-videos\.ts dist\/site$/u);
-  const at = (needle: string) => lines.findIndex((line) => line.includes(needle));
-  assert.ok(at('video:fetch') >= 0 && at('video:fetch') < at('build:site'), 'videos come first');
-  assert.ok(at('build:site') >= 0 && at('build:site') < lines.indexOf(command));
-
+  const command = await workflowCommand();
   const run = (env = process.env) =>
     spawnSync('sh', ['-c', command], { cwd: root, encoding: 'utf8', env });
   const complete = run();
   assert.equal(complete.status, 0, complete.stderr);
+  await t.test('an empty output argument selects the public site', () =>
+    checkEmptyArgument(root, siteRoot, complete.stdout),
+  );
   const validNewVideo = await readFile(newVideo);
   await writeFile(newVideo, Buffer.alloc(validNewVideo.length));
   const badNewVideo = run();
@@ -377,7 +75,8 @@ await test('Pages verifies localized tracks against manifests in one shared medi
   await writeFile(newVideo, validNewVideo);
   await checkRussianDefaultMismatch(siteRoot, run);
 
-  const first = GUIDE_VIDEOS[0]!;
+  const [first] = GUIDE_VIDEOS;
+  assert.ok(first, 'the guide fixture has at least one film');
   const firstManifestPath = resolve(root, first.manifest);
   const firstManifestBytes = await readFile(firstManifestPath);
   const firstManifestRaw: unknown = JSON.parse(firstManifestBytes.toString('utf8'));
@@ -392,7 +91,9 @@ await test('Pages verifies localized tracks against manifests in one shared medi
   assert.match(missingVariantCaptions.stderr, /must have a verified captions pin/u);
   await writeFile(firstManifestPath, firstManifestBytes);
   const firstFile = 'guide-0.mp4';
-  await checkPublishedFirstRender(resolve(guideMedia, firstFile), guideBytes.get(firstFile)!, run);
+  const firstGuideBytes = guideBytes.get(firstFile);
+  assert.ok(firstGuideBytes, `${firstFile} was seeded into the guide fixture`);
+  await checkPublishedFirstRender(resolve(guideMedia, firstFile), firstGuideBytes, run);
   const firstOutput = resolve(root, GUIDE_VIDEO_DIR, firstFile);
   const missing = await rm(firstOutput).then(() => run());
   assert.notEqual(missing.status, 0);
@@ -432,7 +133,7 @@ await test('Pages verifies localized tracks against manifests in one shared medi
   const validLanding = await readFile(landingPage, 'utf8');
   const captionSource =
     'src="../media/guides/assets/video/course-films/landing-route/en-audio.he.vtt"';
-  const chapterSource = `src="../media/landing-route/${hebrewTrackFiles[1]}"`;
+  const chapterSource = `src="../media/landing-route/${hebrewTrackFiles.chapters}"`;
   const swappedLanding = validLanding
     .replace(captionSource, 'src="__HEBREW_TRACK_SWAP__"')
     .replace(chapterSource, captionSource)

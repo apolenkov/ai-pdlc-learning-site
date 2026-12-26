@@ -12,22 +12,23 @@ const ctx = {
   document: {
     createElement: () => ({
       style: {},
-      appendChild() {},
-      setAttribute() {},
+      appendChild: (): void => undefined,
+      setAttribute: (): void => undefined,
     }),
   },
   getComputedStyle: () => ({ getPropertyValue: () => '0.5' }),
 };
-ctx.window.gsap = { set() {} };
+ctx.window.gsap = { set: (): void => undefined };
 ctx.window.window = ctx.window;
 vm.createContext(ctx);
 vm.runInContext(readFileSync(`${root}/kit/kit.js`, 'utf8'), ctx);
-const Kit = ctx.window.Kit!;
+const Kit = ctx.window.Kit;
+if (Kit === undefined) throw new Error('kit/kit.js не записал window.Kit');
 const text = 'Откройте файл. Нажмите кнопку. Затем нажмите ещё раз. Решение принимает человек.';
 const align = {
-  characters: [...text],
-  character_start_times_seconds: [...text].map((_, i) => i / 10),
-  character_end_times_seconds: [...text].map((_, i) => (i + 1) / 10),
+  characters: Array.from(text),
+  character_start_times_seconds: Array.from(text).map((_, i) => i / 10),
+  character_end_times_seconds: Array.from(text).map((_, i) => (i + 1) / 10),
 };
 assert.equal(Kit.timeOf(align, 'Откройте'), 0);
 assert.equal(Kit.timeOf(align, 'Нажмите', 2), 3.7);
@@ -40,7 +41,9 @@ assert.equal(spans.length, 4, 'четыре предложения');
 const cues = spans
   .flatMap(([a, b]) => Kit.splitSpan(text, a, b, 62))
   .map(([a, b]) => text.slice(a, b + 1));
-cues.forEach((c) => assert.ok(c.length <= 62, 'реплика длиннее 62 знаков: ' + c));
+cues.forEach((c) => {
+  assert.ok(c.length <= 62, 'реплика длиннее 62 знаков: ' + c);
+});
 const q = 'Он спросил «Что?» Потом ответил. Конец';
 const qs = Kit.sentenceSpans(q).map(([a, b]) => q.slice(a, b + 1));
 assert.equal(
@@ -52,7 +55,7 @@ console.log(cues.map((c) => '• ' + c).join('\n'));
 console.log('ok:', cues.length, 'реплик');
 
 // Exercise the public screen boundary: real camera geometry, without a browser.
-const S = { root: { appendChild() {} }, tl: { to() {} } };
+const S = { root: { appendChild: (): void => undefined }, tl: { to: (): void => undefined } };
 const screen = (camera: Camera[]) =>
   Kit.screen(S, {
     natural: { w: 1920, h: 1080 },
@@ -96,20 +99,19 @@ assert.doesNotThrow(() =>
   ]),
 );
 const scr = screen([]);
-assert.throws(
-  () => scr.camera(3, { cx: 835, cy: 560, scale: 1.25, protect }),
-  /Kit.screen: camera.*protect/,
-);
+assert.throws(() => {
+  scr.camera(3, { cx: 835, cy: 560, scale: 1.25, protect });
+}, /Kit.screen: camera.*protect/);
 console.log('ok: protected camera rectangles, including short viewport and imperative camera');
 
-type Camera = {
+interface Camera {
   t: number;
   cx: number;
   cy: number;
   scale: number;
   protect: { x: number; y: number; w: number; h: number }[];
-};
-type WindowStub = {
+}
+interface WindowStub {
   window?: WindowStub;
   gsap?: { set(): void };
   Kit?: {
@@ -123,4 +125,4 @@ type WindowStub = {
       options: object,
     ): { camera(t: number, options: Omit<Camera, 't'>): void };
   };
-};
+}

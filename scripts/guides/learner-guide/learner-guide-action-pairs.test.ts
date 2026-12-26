@@ -16,17 +16,17 @@ import { gitCommand } from '../../lib/git-test-env.ts';
 const assertAction = (action: string) => {
   const blocks = [...action.matchAll(/<pre><code>([\s\S]*?)<\/code><\/pre>/gu)];
   assert.ok(blocks.length <= 1, `separate commands need separate actions: ${action}`);
-  for (const [, command] of blocks) {
-    assert.doesNotMatch(command!.replaceAll(/&(?:quot|amp|lt|gt|#\d+);/gu, ''), /\n|;|&&/u);
-    if (/^git (?!config\b)/u.test(command!))
+  for (const [, command = ''] of blocks) {
+    assert.doesNotMatch(command.replaceAll(/&(?:quot|amp|lt|gt|#\d+);/gu, ''), /\n|;|&&/u);
+    if (/^git (?!config\b)/u.test(command))
       assert.match(action, /В (?:VS Code|GitLab):[\s\S]*В терминале[^<]*:<pre><code>/u);
   }
 };
 const assertText = (text: string) => {
   const items = [...text.matchAll(/<li>([\s\S]*?)<\/li>/gu)];
   if (items.length)
-    items.forEach(([, item]) => {
-      assertAction(item!);
+    items.forEach(([, item = '']) => {
+      assertAction(item);
     });
   else assertAction(text);
 };
@@ -50,19 +50,25 @@ await test('git guide actions and collapsed alternatives keep local UI/CLI pairs
 });
 
 await test('git guide publication and transfer preserve action ordering and separate the sample path', () => {
-  const actions = publish[0]!.actions.join(' ');
+  const [published] = publish;
+  assert.ok(published, 'the publish guide has steps');
+  const actions = published.actions.join(' ');
   assert.match(
     actions,
     /git add[\s\S]*git diff --cached --check[\s\S]*git diff --cached<[^]*git commit[\s\S]*git push/u,
   );
-  const migration = transfer[0]!.actions.join(' ');
+  const [transferred] = transfer;
+  assert.ok(transferred, 'the transfer guide has steps');
+  const migration = transferred.actions.join(' ');
   assert.match(
     migration,
     /таблицу 8\/8[\s\S]*openspec validate[\s\S]*git status[\s\S]*git diff<[^]*git rm specification.md[\s\S]*openspec validate/u,
   );
-  assert.match(transfer[0]!.variantB!, /8\/8 не создавайте[\s\S]*specification.md не удаляйте/u);
-  assert.doesNotMatch(transfer[0]!.variantB!, /git rm/u);
-  assert.match(transfer[0]!.advanced!, /не содержимое новых файлов/u);
+  assert.ok(transferred.variantB, 'the transfer step offers variant B');
+  assert.match(transferred.variantB, /8\/8 не создавайте[\s\S]*specification.md не удаляйте/u);
+  assert.doesNotMatch(transferred.variantB, /git rm/u);
+  assert.ok(transferred.advanced, 'the transfer step offers an advanced note');
+  assert.match(transferred.advanced, /не содержимое новых файлов/u);
 });
 
 await test('the git guide Clone/Pull exercise works in two independent local copies and stages deletion once', async () => {

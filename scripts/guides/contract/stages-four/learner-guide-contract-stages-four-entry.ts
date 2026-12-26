@@ -9,6 +9,22 @@ import {
   stepDisclosures,
 } from '../learner-guide-contract-common.ts';
 
+// The step 5 entry separates Fork, clone, cd, origin, switch, SHA and clean tracking checks.
+const VISIBLE_ENTRY_ACTIONS = 7;
+
+/** The entry screenshots show the team GitLab and only the fork capture. */
+const assertStageFourForkShots = (fourthEntry: LearnerStep): void => {
+  const fourthEntryShots = (fourthEntry.screenshots ?? []).map((shot) => shot.src);
+  assert.ok(
+    !fourthEntryShots.some((src) => /github/iu.test(src)),
+    'step 5 step 1 must not show a GitHub screenshot; the learner platform is the team GitLab group',
+  );
+  assert.ok(
+    !fourthEntryShots.includes('assets/route-r4-vscode-two-root.png'),
+    'step 5 step 1 keeps only the fork screenshot; the two-root workspace capture belongs to the setup step',
+  );
+};
+
 const assertStageFourFork = (
   fourth: LearnerGuide,
 ): { fourthEntry: LearnerStep; fourthEntryActions: string; fourthEntryVisible: string[] } => {
@@ -30,19 +46,47 @@ const assertStageFourFork = (
   );
   assert.equal(
     fourthEntryVisible.length,
-    7,
+    VISIBLE_ENTRY_ACTIONS,
     'step 5 entry separates Fork, clone, cd, origin, switch, SHA and clean tracking checks',
   );
-  const fourthEntryShots = (fourthEntry.screenshots ?? []).map((shot) => shot.src);
-  assert.ok(
-    !fourthEntryShots.some((src) => /github/iu.test(src)),
-    'step 5 step 1 must not show a GitHub screenshot; the learner platform is the team GitLab group',
-  );
-  assert.ok(
-    !fourthEntryShots.includes('assets/route-r4-vscode-two-root.png'),
-    'step 5 step 1 keeps only the fork screenshot; the two-root workspace capture belongs to the setup step',
-  );
+  assertStageFourForkShots(fourthEntry);
   return { fourthEntry, fourthEntryActions, fourthEntryVisible };
+};
+
+/** The collapsed organizer and fallback blocks live inside the entry actions. */
+const assertStageFourCloneBlocks = (fourthEntryActions: string): void => {
+  assert.match(
+    fourthEntryActions,
+    /<details class="beginner-extra beginner-extra--secondary"><summary>Для организатора · архитектор или разработчик, владелец метарепозитория<\/summary>/u,
+    'step 5 organizer instructions stay collapsed, subdued and name the architect-or-developer meta-repository owner',
+  );
+  assert.match(
+    fourthEntryActions,
+    /<details class="beginner-extra beginner-extra--secondary"><summary>[^<]*только[^<]*ветка не скопировалась в форк[^<]*<\/summary>/iu,
+    'step 5 fallback stays collapsed, subdued and scoped only to a failed branch copy',
+  );
+};
+
+/** The visible paired actions carry exactly the pinned command list, one per terminal block. */
+const assertCloneAction = (action: string): void => {
+  if (namesForkButton(action)) assert.match(action, /^В GitLab:/u);
+  else assert.match(action, /В (?:GitLab|VS Code):[\s\S]*В терминале:/u);
+  assert.equal((action.match(/<pre><code>/gu) ?? []).length, namesForkButton(action) ? 0 : 1);
+};
+
+const assertStageFourCloneCommands = (fourthEntryVisible: string[]): void => {
+  const commands = fourthEntryVisible.flatMap((action) =>
+    [...action.matchAll(/<pre><code>([^<]*)<\/code><\/pre>/gu)].map((match) => match[1]),
+  );
+  assert.deepEqual(commands, [
+    'git clone &lt;FORK_REPOSITORY_URL&gt;',
+    'cd ai-pdlc-learning-stage-4-requirements',
+    'git remote get-url origin',
+    'git switch &lt;IMPORT_BASE_BRANCH&gt;',
+    'git rev-parse HEAD',
+    'git status --short --branch',
+  ]);
+  for (const action of fourthEntryVisible) assertCloneAction(action);
 };
 
 const assertStageFourClone = (fourthEntryActions: string, fourthEntryVisible: string[]): void => {
@@ -56,16 +100,7 @@ const assertStageFourClone = (fourthEntryActions: string, fourthEntryVisible: st
     /stage-4-amount-limits/u,
     'step 5 step 1 must not mention the analyst branch; it is created only in the dedicated step',
   );
-  assert.match(
-    fourthEntryActions,
-    /<details class="beginner-extra beginner-extra--secondary"><summary>Для организатора · архитектор или разработчик, владелец метарепозитория<\/summary>/u,
-    'step 5 organizer instructions stay collapsed, subdued and name the architect-or-developer meta-repository owner',
-  );
-  assert.match(
-    fourthEntryActions,
-    /<details class="beginner-extra beginner-extra--secondary"><summary>[^<]*только[^<]*ветка не скопировалась в форк[^<]*<\/summary>/iu,
-    'step 5 fallback stays collapsed, subdued and scoped only to a failed branch copy',
-  );
+  assertStageFourCloneBlocks(fourthEntryActions);
   const fourthEntryVisibleText = fourthEntryVisible.join('\n');
   assertVsCodeCloneNames(
     fourthEntryVisibleText,
@@ -76,26 +111,11 @@ const assertStageFourClone = (fourthEntryActions: string, fourthEntryVisible: st
     /IMPORT_BASE_BRANCH/u,
     'step 5 step 1 must select the organizer-issued base branch, not a login-derived name',
   );
-  const commands = fourthEntryVisible.flatMap((action) =>
-    [...action.matchAll(/<pre><code>([^<]*)<\/code><\/pre>/gu)].map((match) => match[1]),
-  );
-  assert.deepEqual(commands, [
-    'git clone &lt;FORK_REPOSITORY_URL&gt;',
-    'cd ai-pdlc-learning-stage-4-requirements',
-    'git remote get-url origin',
-    'git switch &lt;IMPORT_BASE_BRANCH&gt;',
-    'git rev-parse HEAD',
-    'git status --short --branch',
-  ]);
-  for (const action of fourthEntryVisible) {
-    if (namesForkButton(action)) assert.match(action, /^В GitLab:/u);
-    else assert.match(action, /В (?:GitLab|VS Code):[\s\S]*В терминале:/u);
-    assert.equal((action.match(/<pre><code>/gu) ?? []).length, namesForkButton(action) ? 0 : 1);
-  }
+  assertStageFourCloneCommands(fourthEntryVisible);
 };
 
-const assertStageFourFallback = (fourthEntry: LearnerStep, fourthEntryActions: string): void => {
-  const fourthEntryAdvanced = fourthEntry.actions.join('\n');
+/** One clone, the fork as origin, and no --branch onto a hardcoded base. */
+const assertStageFourFallbackClone = (fourthEntryAdvanced: string, cloneScope: string): void => {
   assert.equal(
     fourthEntryAdvanced.match(/\bgit clone\b/gu)?.length ?? 0,
     1,
@@ -119,10 +139,14 @@ const assertStageFourFallback = (fourthEntry: LearnerStep, fourthEntryActions: s
     );
   }
   assert.doesNotMatch(
-    `${fourthEntryActions}\n${fourthEntry.advanced ?? ''}\n${examples(fourthEntry)}`,
+    cloneScope,
     /git clone[^<&\n]*--branch/u,
     'step 5 step 1 must not clone with --branch onto a hardcoded base',
   );
+};
+
+/** The learner's fallback hands a missing base to the organizer instead of importing it. */
+const assertStageFourFallbackHelp = (fourthEntry: LearnerStep): void => {
   const fourthFallback = stepDisclosures(fourthEntry).filter(
     (action) => collapsedAction(action) && action.includes('ветка не скопировалась в форк'),
   );
@@ -147,8 +171,10 @@ const assertStageFourFallback = (fourthEntry: LearnerStep, fourthEntryActions: s
     /git (?:push|fetch|switch -c)|set -eu/u,
     'learners must not import or publish a missing issued base themselves',
   );
-  const organizer =
-    stepDisclosures(fourthEntry).find((part) => part.includes('<summary>Для организатора')) ?? '';
+};
+
+/** Organizer recovery verifies both remotes, the absent destination and the exact source SHA. */
+const assertStageFourOrganizerRecovery = (organizer: string): void => {
   assert.match(
     organizer,
     /до любой записи[\s\S]*origin точно равен FORK_REPOSITORY_URL[\s\S]*upstream точно равен META_REPOSITORY_URL[\s\S]*только при отсутствии[\s\S]*IMPORT_BASE_BRANCH отсутствует в origin/u,
@@ -169,6 +195,18 @@ const assertStageFourFallback = (fourthEntry: LearnerStep, fourthEntryActions: s
     /Любая ошибка останавливает импорт[\s\S]*существующую ветку не перезаписывают[\s\S]*в upstream не отправляют/u,
     'fail-closed checks, no overwrite and no write to upstream remain mandatory',
   );
+};
+
+const assertStageFourFallback = (fourthEntry: LearnerStep, fourthEntryActions: string): void => {
+  const fourthEntryAdvanced = fourthEntry.actions.join('\n');
+  assertStageFourFallbackClone(
+    fourthEntryAdvanced,
+    `${fourthEntryActions}\n${fourthEntry.advanced ?? ''}\n${examples(fourthEntry)}`,
+  );
+  assertStageFourFallbackHelp(fourthEntry);
+  const organizer =
+    stepDisclosures(fourthEntry).find((part) => part.includes('<summary>Для организатора')) ?? '';
+  assertStageFourOrganizerRecovery(organizer);
   assert.match(
     fourthEntryAdvanced,
     /git switch &lt;IMPORT_BASE_BRANCH&gt;[\s\S]*git rev-parse HEAD[\s\S]*&lt;IMPORT_BASE_SHA&gt;[\s\S]*git status --short --branch/u,

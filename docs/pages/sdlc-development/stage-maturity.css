@@ -152,7 +152,7 @@
   }
 
   .maturity-pair h4 {
-    margin: 0 0 var(--course-space-1);
+    margin: 0 0 var(--course-space-2);
     color: var(--course-ink-muted);
     font-size: var(--course-text-small);
     font-weight: 600;

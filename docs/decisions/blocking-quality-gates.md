@@ -10,6 +10,15 @@ only the bug and vulnerability scan runs on its own. Every other workflow stays 
 `workflow_dispatch`: nothing starts on a pull request or a push. The workflow `stages.yml` stays
 disabled on GitHub.
 
+## Change of 26.12.2026: the tests run in three parts, coverage is checked over all of them
+
+The part `tests` no longer fitted into 10 minutes. The parts `tests-1`, `tests-2` and `tests-3` replace it:
+`node --test-shard` deals the sorted list of test files out in turn, so a new file joins a part by itself. Each part
+keeps its raw coverage data in `coverage/parts/` with the commit it ran on and must run at least 450 tests. The part
+`coverage` merges the data and checks the floors of `.c8rc.json`. It refuses when a part did not run or failed, when
+its data is from another commit, and when the tree has uncommitted changes. `check:full` runs two lanes side by side:
+the tests parts with `coverage`, and `stages` with `site`.
+
 ## Change of 24.12.2026: the full run split into 10-minute parts
 
 The full run `npm run check:full` is split into the named parts `tests`, `stages`, `site` (the list and the

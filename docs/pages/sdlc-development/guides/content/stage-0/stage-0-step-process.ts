@@ -5,14 +5,18 @@ import { comparison } from './stage-0-comparison.ts';
 // A long stage name takes two lines of its card.
 const TITLE_Y = 52;
 const TITLE_LINE = 26;
+const CARD_START = 6;
+const CARD_STEP = 171;
+const CARD_WIDTH = 164;
+const CARD_TEXT_INSET = 8;
 const lifecycleFigure = courseNames.lifecycleStages
   .map((title, index) => {
-    const x = 6 + index * 171;
+    const x = CARD_START + index * CARD_STEP;
     const lines = title
       .replace(' and ', '\nand ')
       .replace('Requirements analysis', 'Analysis of\nrequirements')
       .split('\n');
-    return `<g><rect x="${x}" y="18" width="164" height="96" rx="12" fill="#fffdf8" stroke="#216650"/>${lines.map((line, row) => `<text x="${x + 8}" y="${TITLE_Y + row * TITLE_LINE}" class="course-figure__title" style="font-size:18px"${row ? ' data-continues' : ''}>${line}</text>`).join('')}</g>${index < 6 ? `<path d="M${x + 164} 64h7m-3-3 3 3-3 3" stroke="#216650" fill="none"/>` : ''}`;
+    return `<g><rect x="${x}" y="18" width="${CARD_WIDTH}" height="96" rx="12" fill="#fffdf8" stroke="#216650"/>${lines.map((line, row) => `<text x="${x + CARD_TEXT_INSET}" y="${TITLE_Y + row * TITLE_LINE}" class="course-figure__title" style="font-size:18px"${row ? ' data-continues' : ''}>${line}</text>`).join('')}</g>${index < courseNames.lifecycleStages.length - 1 ? `<path d="M${x + CARD_WIDTH} 64h7m-3-3 3 3-3 3" stroke="#216650" fill="none"/>` : ''}`;
   })
   .join('');
 

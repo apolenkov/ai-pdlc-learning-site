@@ -21,8 +21,47 @@ const PEAK_CAP = -1.5; // peak limit with headroom to the acceptance −1 dBTP
 const PEAK_MAX = -1; // acceptance: each scene peak not above
 const SPREAD_MAX = 1; // acceptance: scene loudness spread within a video
 const SKIP_DB = 0.05; // below this gain is not applied (repeat run)
+const EPS = 1e-9; // float tolerance at the acceptance bounds
+const DUR_DECIMALS = 3; // report decimals for a scene duration
+const DUR_SHIFT_WARN_S = 0.02; // duration shift after re-encoding that the report warns about
+// Column widths of the report table; the header below prints the same layout.
+const COL_FILM = 21;
+const COL_SCENES = 4;
+const COL_I_RANGE = 15;
+const COL_SPREAD = 10;
+const COL_PEAK = 8;
+const COL_I_RANGE_AFTER = 18;
+const COL_SPREAD_AFTER = 13;
+const COL_PEAK_AFTER = 9;
 
-type Measured = { file: string; lufs: number; peak: number };
+interface Measured {
+  file: string;
+  lufs: number;
+  peak: number;
+}
+
+interface Summary {
+  lufs: number[];
+  peak: number[];
+  spread: number;
+  peakMax: number;
+}
+
+interface GainRow {
+  scene: string;
+  gain: number;
+  capped: boolean;
+  skipped: boolean;
+  dur: number;
+  durAfter: number;
+}
+
+interface FilmReport {
+  film: string;
+  scenes: number;
+  before: Summary;
+  gains: GainRow[];
+}
 
 const run = (bin: string, args: string[]) =>
   execFileSync(bin, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
@@ -33,7 +72,7 @@ function measure(file: string): Measured {
     ['-hide_banner', '-i', file, '-af', 'ebur128=peak=true', '-f', 'null', '-'],
     { encoding: 'utf8' },
   );
-  const out = `${res.stdout ?? ''}${res.stderr ?? ''}`; // ffmpeg prints the ebur128 report to stderr
+  const out = `${res.stdout}${res.stderr}`; // ffmpeg prints the ebur128 report to stderr
   const lufs = [...out.matchAll(/I:\s+(-?[\d.]+)\s+LUFS/g)].at(-1)?.[1];
   const peak = [...out.matchAll(/Peak:\s+(-?[\d.]+)\s+dBFS/g)].at(-1)?.[1];
   if (lufs === undefined || peak === undefined)
@@ -88,56 +127,41 @@ const films = filmArg ? [filmArg] : COURSE_FILM_BLOCKS;
 const apply = process.argv.includes('--apply');
 const jsonAt = argValue('--json');
 
-type FilmReport = {
-  film: string;
-  scenes: number;
-  before: { lufs: number[]; peak: number[]; spread: number; peakMax: number };
-  gains: {
-    scene: string;
-    gain: number;
-    capped: boolean;
-    skipped: boolean;
-    dur: number;
-    durAfter: number;
-  }[];
+// One scene: the report row plus the raw before numbers the film summary needs.
+const measureScene = (path: string, f: string): { row: GainRow; lufs: number; peak: number } => {
+  const m = measure(path);
+  const want = TARGET_LUFS - m.lufs;
+  const cap = PEAK_CAP - m.peak;
+  const gain = Math.min(want, cap);
+  const capped = cap < want - EPS;
+  const dur = duration(path);
+  let durAfter = dur;
+  const skip = Math.abs(gain) < SKIP_DB;
+  if (apply && !skip) {
+    applyGain(path, gain);
+    durAfter = duration(path);
+  }
+  const row: GainRow = {
+    scene: f.replace(/^scene-|\.mp3$/g, ''),
+    gain: round(gain),
+    capped,
+    skipped: skip,
+    dur: round(dur, DUR_DECIMALS),
+    durAfter: round(durAfter, DUR_DECIMALS),
+  };
+  return { row, lufs: m.lufs, peak: m.peak };
 };
 
-const reports: FilmReport[] = [];
-for (const film of films) {
+const measureFilm = (film: string): FilmReport => {
   const dir = resolve(VIDEO, film, 'film', 'assets', 'vo');
   const files = readdirSync(dir)
     .filter((f) => /^scene-.*\.mp3$/.test(f))
     .sort();
   if (!files.length) throw new Error(`${dir}: нет scene-*.mp3`);
-  const gains: FilmReport['gains'] = [];
-  const before: number[] = [];
-  const beforePeak: number[] = [];
-  for (const f of files) {
-    const path = resolve(dir, f);
-    const m = measure(path);
-    before.push(m.lufs);
-    beforePeak.push(m.peak);
-    const want = TARGET_LUFS - m.lufs;
-    const cap = PEAK_CAP - m.peak;
-    const gain = Math.min(want, cap);
-    const capped = cap < want - 1e-9;
-    const dur = duration(path);
-    let durAfter = dur;
-    const skip = Math.abs(gain) < SKIP_DB;
-    if (apply && !skip) {
-      applyGain(path, gain);
-      durAfter = duration(path);
-    }
-    gains.push({
-      scene: f.replace(/^scene-|\.mp3$/g, ''),
-      gain: round(gain),
-      capped,
-      skipped: skip,
-      dur: round(dur, 3),
-      durAfter: round(durAfter, 3),
-    });
-  }
-  reports.push({
+  const measured = files.map((f) => measureScene(resolve(dir, f), f));
+  const before = measured.map((x) => x.lufs);
+  const beforePeak = measured.map((x) => x.peak);
+  return {
     film,
     scenes: files.length,
     before: {
@@ -146,22 +170,21 @@ for (const film of films) {
       spread: spread(before),
       peakMax: round(Math.max(...beforePeak)),
     },
-    gains,
-  });
-}
+    gains: measured.map((x) => x.row),
+  };
+};
 
-const after: Record<string, { lufs: number[]; peak: number[]; spread: number; peakMax: number }> =
-  {};
-for (const r of reports) {
-  if (!apply) {
-    after[r.film] = {
+const reports = films.map(measureFilm);
+
+// Loudness after the run: without --apply the numbers do not move, so the report reuses before.
+const measureAfter = (r: FilmReport): Summary => {
+  if (!apply)
+    return {
       lufs: r.before.lufs,
       peak: r.before.peak,
       spread: r.before.spread,
       peakMax: r.before.peakMax,
     };
-    continue;
-  }
   const dir = resolve(VIDEO, r.film, 'film', 'assets', 'vo');
   const lufs: number[] = [];
   const peak: number[] = [];
@@ -172,8 +195,11 @@ for (const r of reports) {
     lufs.push(round(m.lufs));
     peak.push(round(m.peak));
   }
-  after[r.film] = { lufs, peak, spread: spread(lufs), peakMax: round(Math.max(...peak)) };
-}
+  return { lufs, peak, spread: spread(lufs), peakMax: round(Math.max(...peak)) };
+};
+
+const after: Record<string, Summary> = {};
+for (const r of reports) after[r.film] = measureAfter(r);
 
 const afterOf = (film: string) => {
   const a = after[film];
@@ -181,31 +207,35 @@ const afterOf = (film: string) => {
   return a;
 };
 
-let ok = true;
 console.log(
   `режим: ${apply ? 'APPLY' : 'отчёт'} · цель ${TARGET_LUFS} LUFS · пик ≤ ${PEAK_CAP} dBTP (приёмка ≤ ${PEAK_MAX}, разброс ≤ ${SPREAD_MAX})\n`,
 );
 console.log(
   'фильм                 сцен  I до (min…max)     разброс до  пик до   I после (min…max)   разброс после  пик после  гейны',
 );
-for (const r of reports) {
-  const a = afterOf(r.film);
+const reportRow = (r: FilmReport, a: Summary): string => {
   const b = r.before;
-  const row = [
-    r.film.padEnd(21),
-    String(r.scenes).padStart(4),
-    `${Math.min(...b.lufs).toFixed(1)}…${Math.max(...b.lufs).toFixed(1)}`.padStart(15),
-    b.spread.toFixed(1).padStart(10),
-    b.peakMax.toFixed(1).padStart(8),
-    `${Math.min(...a.lufs).toFixed(1)}…${Math.max(...a.lufs).toFixed(1)}`.padStart(18),
-    a.spread.toFixed(1).padStart(13),
-    a.peakMax.toFixed(1).padStart(9),
+  return [
+    r.film.padEnd(COL_FILM),
+    String(r.scenes).padStart(COL_SCENES),
+    `${Math.min(...b.lufs).toFixed(1)}…${Math.max(...b.lufs).toFixed(1)}`.padStart(COL_I_RANGE),
+    b.spread.toFixed(1).padStart(COL_SPREAD),
+    b.peakMax.toFixed(1).padStart(COL_PEAK),
+    `${Math.min(...a.lufs).toFixed(1)}…${Math.max(...a.lufs).toFixed(1)}`.padStart(
+      COL_I_RANGE_AFTER,
+    ),
+    a.spread.toFixed(1).padStart(COL_SPREAD_AFTER),
+    a.peakMax.toFixed(1).padStart(COL_PEAK_AFTER),
     `  ${[...new Set(r.gains.map((g) => g.gain))].sort((x, y) => x - y).join(', ')}`,
   ].join(' ');
-  console.log(row);
-  const filmOk = a.spread <= SPREAD_MAX + 1e-9 && a.peakMax <= PEAK_MAX + 1e-9;
-  if (!filmOk) ok = false;
-  const durShift = r.gains.filter((g) => !g.skipped && Math.abs(g.durAfter - g.dur) > 0.02);
+};
+
+const printFilm = (r: FilmReport): boolean => {
+  const a = afterOf(r.film);
+  console.log(reportRow(r, a));
+  const durShift = r.gains.filter(
+    (g) => !g.skipped && Math.abs(g.durAfter - g.dur) > DUR_SHIFT_WARN_S,
+  );
   if (durShift.length)
     console.log(
       `  ! длительность изменилась > 0,02 с: ${durShift.map((g) => `${g.scene} ${g.dur}→${g.durAfter}`).join(', ')}`,
@@ -215,7 +245,9 @@ for (const r of reports) {
     console.log(
       `  · гейн ограничен пиком: ${cappedList.map((g) => `${g.scene} ${g.gain}`).join(', ')}`,
     );
-}
+  return a.spread <= SPREAD_MAX + EPS && a.peakMax <= PEAK_MAX + EPS;
+};
+const ok = reports.map(printFilm).every(Boolean);
 const all = reports.flatMap((r) => afterOf(r.film).lufs);
 console.log(
   `\nвсего сцен: ${all.length}, общий разброс после: ${spread(all).toFixed(2)} дБ, максимум пика: ${Math.max(...reports.map((r) => afterOf(r.film).peakMax)).toFixed(2)} dBTP`,

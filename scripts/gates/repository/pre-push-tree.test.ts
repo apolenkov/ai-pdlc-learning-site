@@ -3,28 +3,37 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import test from 'node:test';
+import test, { type TestContext } from 'node:test';
 
 const gate = new URL('../../../.lefthook/pre-push/local-checks.ts', import.meta.url);
 const git = (cwd: string, ...args: string[]): string =>
   execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
 
+const createRepository = async (t: TestContext, guard: string): Promise<string> => {
+  const root = await mkdtemp(join(tmpdir(), 'push-tree-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  git(root, 'init', '-q');
+  git(root, 'config', 'user.email', 'test@example.invalid');
+  git(root, 'config', 'user.name', 'Test');
+  await mkdir(join(root, 'scripts/gates/corp-guard'), { recursive: true });
+  await writeFile(join(root, 'scripts/gates/corp-guard/corp-guard.ts'), guard);
+  return root;
+};
+
+const initialCommit = (root: string): string => {
+  git(root, 'add', '.');
+  git(root, 'commit', '-qm', 'test: initial');
+  return git(root, 'rev-parse', 'HEAD');
+};
+
 for (const flag of ['', '--assume-unchanged', '--skip-worktree']) {
   await test(`pre-push refuses a changed file with index flag ${flag || 'none'} before other gates`, async (t) => {
-    const root = await mkdtemp(join(tmpdir(), 'push-tree-'));
-    t.after(() => rm(root, { recursive: true, force: true }));
-    git(root, 'init', '-q');
-    git(root, 'config', 'user.email', 'test@example.invalid');
-    git(root, 'config', 'user.name', 'Test');
-    await mkdir(join(root, 'scripts/gates/corp-guard'), { recursive: true });
-    await writeFile(
-      join(root, 'scripts/gates/corp-guard/corp-guard.ts'),
+    const root = await createRepository(
+      t,
       "import { writeFileSync } from 'node:fs'; writeFileSync('ran.txt', 'ran'); process.exit(3);",
     );
     await writeFile(join(root, 'sample.txt'), 'good');
-    git(root, 'add', '.');
-    git(root, 'commit', '-qm', 'test: initial');
-    const sha = git(root, 'rev-parse', 'HEAD');
+    const sha = initialCommit(root);
     if (flag) git(root, 'update-index', flag, 'sample.txt');
     await writeFile(join(root, 'sample.txt'), 'bad!');
     const result = spawnSync(process.execPath, [gate.pathname, 'origin', 'remote.git'], {
@@ -39,16 +48,8 @@ for (const flag of ['', '--assume-unchanged', '--skip-worktree']) {
 }
 
 await test('an unchanged tree reaches the other gates but a different outgoing commit does not', async (t) => {
-  const root = await mkdtemp(join(tmpdir(), 'push-clean-'));
-  t.after(() => rm(root, { recursive: true, force: true }));
-  git(root, 'init', '-q');
-  git(root, 'config', 'user.email', 'test@example.invalid');
-  git(root, 'config', 'user.name', 'Test');
-  await mkdir(join(root, 'scripts/gates/corp-guard'), { recursive: true });
-  await writeFile(join(root, 'scripts/gates/corp-guard/corp-guard.ts'), 'process.exit(3);');
-  git(root, 'add', '.');
-  git(root, 'commit', '-qm', 'test: initial');
-  const previous = git(root, 'rev-parse', 'HEAD');
+  const root = await createRepository(t, 'process.exit(3);');
+  const previous = initialCommit(root);
   git(root, 'commit', '--allow-empty', '-qm', 'test: next');
   const head = git(root, 'rev-parse', 'HEAD');
   const run = (sha: string) =>

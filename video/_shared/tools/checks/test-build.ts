@@ -22,7 +22,9 @@ await test('index reserves planned scenes, omits absent audio and fails for an u
     ];
     for (const id of ['t1', '10'])
       writeFileSync(`${dir}/compositions/scene-${id}.html`, '<template></template>');
-    const save = () => writeFileSync(`${dir}/scenes.json`, JSON.stringify(scenes));
+    const save = () => {
+      writeFileSync(`${dir}/scenes.json`, JSON.stringify(scenes));
+    };
     const run = (...args: string[]) =>
       spawnSync(process.execPath, [`${dir}/tools/build-index.ts`, ...args], { encoding: 'utf8' });
     save();
@@ -37,7 +39,9 @@ await test('index reserves planned scenes, omits absent audio and fails for an u
     const pending = run('--only', '1');
     assert.notEqual(pending.status, 0);
     assert.match(pending.stderr, /пока запланирована/);
-    scenes[1]!.planned = false;
+    const plannedScene = scenes[1];
+    if (plannedScene === undefined) throw new Error('в тестовом scenes.json нет второй сцены');
+    plannedScene.planned = false;
     save();
     const missing = run();
     assert.notEqual(missing.status, 0);

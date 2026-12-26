@@ -18,6 +18,7 @@
   /* A command, a name or a hash is read as it is typed: an added hyphen changes it. The property is inherited,
      so code and names say so themselves. */
   :root:root body :is(code, code *, pre, pre *, kbd, .nobr-flag, .meta-token) { hyphens: manual; }
+  :root:root body :is(table, table *) { hyphens: manual; }
   :root:root body :is(.model-label, .copy-example, .prep-fold > summary, .prep-fold > summary *, .step-example > .example-toolbar > :first-child) { overflow-wrap: break-word; }
   /* Laid out as a row, the text of a button shrinks to single letters. */
   :root .step-copy .step-link { display: inline-block; padding-block: 10px; }
@@ -57,7 +58,7 @@
   :root .step-list .step-number { width: max-content; min-width: 36px; height: auto; min-height: 36px; padding: 4px; border-radius: 999px; }
   :root .step-variant-tag { margin-bottom: 14px; }
   /* The copy button stands above its command: inside the block, larger letters pushed it over the text. */
-  :root .terminal-copy > .example-toolbar { justify-content: flex-end; margin-bottom: 6px; }
+  :root body:not([data-stage='metarepo']) .terminal-copy > .example-toolbar { justify-content: flex-end; margin-bottom: 6px; }
   :root .terminal-copy .copy-example { position: static; }
   :root .bottleneck-callout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   :root :is(.service-item, .maturity-ribbon) { grid-template-columns: minmax(0, 1fr); }
@@ -124,6 +125,7 @@
 @layer base {
 @media (width < 480px) {
   main :is(li, p, td) > a { padding-block: 5px; }
+  .step-copy p:has(> a) { padding-block: var(--course-space-1); }
 }
 }
 
@@ -181,6 +183,9 @@
       text-align: start;
       white-space: normal;
       overflow-wrap: anywhere;
+    }
+    table[data-cards] tbody tr > * + * {
+      margin-block-start: var(--course-space-2);
     }
     :root:root body table[data-cards] [data-label]::before {
       content: attr(data-label);

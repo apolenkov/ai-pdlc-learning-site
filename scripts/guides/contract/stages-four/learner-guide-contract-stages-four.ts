@@ -10,5 +10,5 @@ export const assertStageFour = (guides: LearnerGuides): void => {
   const fourthText = prose(fourth);
   const fourthEntryActions = assertStageFourEntry(fourth);
   assertStageFourSetup(fourth);
-  assertStageFourPlanning(guides, fourth, fourthText, fourthEntryActions);
+  assertStageFourPlanning({ guides, fourth, fourthText, fourthEntryActions });
 };

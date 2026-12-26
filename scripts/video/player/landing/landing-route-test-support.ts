@@ -31,11 +31,16 @@ export const parseList = (raw: string): Record<string, unknown>[] => {
   return parsed.filter(isRecord);
 };
 
-export const r3 = (value: number): number => Number(value.toFixed(3));
+/** Second fraction digits kept by the film clocks (milliseconds). */
+const SECOND_DIGITS = 3;
+const SECONDS_IN_MINUTE = 60;
+const SECONDS_IN_HOUR = 3600;
+
+export const r3 = (value: number): number => Number(value.toFixed(SECOND_DIGITS));
 
 export const seconds = (value: string): number => {
   const [h, m, s] = value.split(':');
-  return r3(Number(h) * 3600 + Number(m) * 60 + Number(s));
+  return r3(Number(h) * SECONDS_IN_HOUR + Number(m) * SECONDS_IN_MINUTE + Number(s));
 };
 
 export const vttBlocks = (raw: string): string[][] =>
@@ -48,7 +53,16 @@ export const startOf = (lines: string[]): number =>
   seconds((lines[1] ?? '').split(' --> ')[0] ?? '');
 
 /** Shared reader of a landing film directory: manifest, chapters, scenes and MEDIA.sha256 sums. */
-export const readFilmFixture = (dir: string, base: string) => {
+interface FilmFixture {
+  read: (name: string) => string;
+  readJson: (name: string) => Record<string, unknown>;
+  chapters: Chapter[];
+  durations: number[];
+  total: number;
+  mediaSums: () => Map<string, string>;
+}
+
+export const readFilmFixture = (dir: string, base: string): FilmFixture => {
   const read = (name: string): string => readFileSync(resolve(dir, name), 'utf8');
   const readJson = (name: string): Record<string, unknown> => {
     const parsed: unknown = JSON.parse(read(name));
@@ -98,6 +112,9 @@ const guarded = (call: ts.CallExpression, body: ts.Node): boolean => {
   );
 };
 
+/** tl.to(e, { … }, o2.until): the subject, the parameters and the position. */
+const TO_ARGUMENT_COUNT = 3;
+
 // The effective fade-out: tl.to(e, { … }, o2.until) as a standalone statement in the then branch
 // of if (o2.until != null). Return the params object literal, otherwise undefined.
 const fadeLitOf = (
@@ -107,11 +124,9 @@ const fadeLitOf = (
   const args = call.arguments;
   const vars = args[1];
   if (
-    args.length !== 3 ||
-    args[0] === undefined ||
-    args[0].getText() !== 'e' ||
-    args[2] === undefined ||
-    args[2].getText() !== 'o2.until' ||
+    args.length !== TO_ARGUMENT_COUNT ||
+    args[0]?.getText() !== 'e' ||
+    args[2]?.getText() !== 'o2.until' ||
     vars === undefined ||
     !ts.isObjectLiteralExpression(vars)
   )
@@ -146,7 +161,8 @@ const NO_FADE = 'pagewin.js: в W.call не найдено исчезновен�
 const FADE_KEYS = new Set(['autoAlpha', 'duration', 'ease']);
 
 // Numeric literal duration in the fade-out params; no loopholes left.
-const durationLiteralOf = (vars: ts.ObjectLiteralExpression): ts.NumericLiteral => {
+/** The fade-out params hold only plain `name: value` properties from the known set, with no spread. */
+const assertFadeParams = (vars: ts.ObjectLiteralExpression): void => {
   assert.ok(
     !vars.properties.some((p) => ts.isSpreadAssignment(p)),
     'pagewin.js: в параметрах исчезновения W.call есть spread',
@@ -167,6 +183,12 @@ const durationLiteralOf = (vars: ts.ObjectLiteralExpression): ts.NumericLiteral 
     0,
     `pagewin.js: в параметрах исчезновения W.call лишние свойства: ${extra.join(', ')}`,
   );
+};
+
+/** The one `duration` property of the fade-out params. */
+const durationPropertyOf = (
+  vars: ts.ObjectLiteralExpression,
+): ts.PropertyAssignment | ts.ShorthandPropertyAssignment => {
   const durations = vars.properties.filter(
     (p): p is ts.PropertyAssignment | ts.ShorthandPropertyAssignment =>
       (ts.isPropertyAssignment(p) || ts.isShorthandPropertyAssignment(p)) &&
@@ -178,11 +200,17 @@ const durationLiteralOf = (vars: ts.ObjectLiteralExpression): ts.NumericLiteral 
     1,
     'pagewin.js: в параметрах исчезновения W.call не одно свойство duration',
   );
-  const prop = durations[0];
+  const [prop] = durations;
   assert.ok(
     prop !== undefined,
     'pagewin.js: в параметрах исчезновения W.call не одно свойство duration',
   );
+  return prop;
+};
+
+const durationLiteralOf = (vars: ts.ObjectLiteralExpression): ts.NumericLiteral => {
+  assertFadeParams(vars);
+  const prop = durationPropertyOf(vars);
   const literal =
     ts.isPropertyAssignment(prop) && ts.isNumericLiteral(prop.initializer)
       ? prop.initializer
@@ -199,6 +227,46 @@ const isTl = (node: ts.Expression): boolean =>
   ts.isParenthesizedExpression(node)
     ? isTl(node.expression)
     : ts.isIdentifier(node) && node.text === 'tl';
+
+const landingSource = (source: string): ts.SourceFile =>
+  ts.createSourceFile('pagewin.js', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+
+// Count every access to tl.to and every .to call on any receiver: the chain
+// tl.fromTo(…).to(…), the alias t.to(…) and tl.to.call(…) are also a second fade-out.
+const toAccessesOf = (body: ts.Node): ts.Node[] => {
+  const found = new Set<ts.Node>();
+  walkNodes(body, (node) => {
+    if (isTlTo(node)) found.add(node);
+    if (ts.isCallExpression(node)) {
+      const callee = unparen(node.expression);
+      if (isToMember(callee)) found.add(callee);
+    }
+  });
+  return [...found];
+};
+
+// Fade-out duration from the active W.call code: the only tl.to access in the body,
+// a standalone statement in the then branch of if (o2.until != null); the params contain only autoAlpha, duration,
+// ease and a numeric literal duration in the params.
+export const fadeDurationOf = (source: string): number => {
+  const body = wCallBody(landingSource(source));
+  const refs = toAccessesOf(body);
+  assert.ok(refs.length > 0, NO_FADE);
+  assert.equal(refs.length, 1, 'pagewin.js: в W.call больше одного вызова .to');
+  const ref = refs[0];
+  const call = ref?.parent;
+  assert.ok(
+    ref !== undefined &&
+      isTlTo(ref) &&
+      call !== undefined &&
+      ts.isCallExpression(call) &&
+      call.expression === ref,
+    NO_FADE,
+  );
+  const vars = fadeLitOf(call, body);
+  assert.ok(vars !== undefined, NO_FADE);
+  return Number(durationLiteralOf(vars).text);
+};
 
 // Member access to to: x.to, x?.to, x['to'], with whitespace and line breaks.
 const isToMember = (
@@ -222,44 +290,4 @@ const isTlTo = (node: ts.Node): boolean => {
       node.argumentExpression.text === 'to'
     );
   return false;
-};
-
-// Fade-out duration from the active W.call code: the only tl.to access in the body,
-// a standalone statement in the then branch of if (o2.until != null); the params contain only autoAlpha, duration,
-// ease and a numeric literal duration in the params.
-export const fadeDurationOf = (source: string): number => {
-  const src = ts.createSourceFile(
-    'pagewin.js',
-    source,
-    ts.ScriptTarget.Latest,
-    true,
-    ts.ScriptKind.JS,
-  );
-  const body = wCallBody(src);
-  // Count every access to tl.to and every .to call on any receiver: the chain
-  // tl.fromTo(…).to(…), the alias t.to(…) and tl.to.call(…) are also a second fade-out.
-  const found = new Set<ts.Node>();
-  walkNodes(body, (node) => {
-    if (isTlTo(node)) found.add(node);
-    if (ts.isCallExpression(node)) {
-      const callee = unparen(node.expression);
-      if (isToMember(callee)) found.add(callee);
-    }
-  });
-  const refs = [...found];
-  assert.ok(refs.length > 0, NO_FADE);
-  assert.equal(refs.length, 1, 'pagewin.js: в W.call больше одного вызова .to');
-  const ref = refs[0];
-  const call = ref?.parent;
-  assert.ok(
-    ref !== undefined &&
-      isTlTo(ref) &&
-      call !== undefined &&
-      ts.isCallExpression(call) &&
-      call.expression === ref,
-    NO_FADE,
-  );
-  const vars = fadeLitOf(call, body);
-  assert.ok(vars !== undefined, NO_FADE);
-  return Number(durationLiteralOf(vars).text);
 };

@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-type RegisterTest = (name: string, body: (t: import('node:test').TestContext) => void) => void;
-type Scene = {
+import type { TestContext } from 'node:test';
+
+type RegisterTest = (name: string, body: (t: TestContext) => void) => void;
+interface Scene {
   n?: number | string;
   id?: string;
   kind?: string;
@@ -15,9 +17,9 @@ type Scene = {
   step?: string | number | null;
   of?: string | number;
   header?: { mode: string; total: number };
-};
+}
 declare const JSON: {
-  parse<T = unknown>(input: string | Buffer): T;
+  parse<T = unknown>(input: string | Buffer, reviver?: (key: string, value: T) => T): T;
   stringify: typeof globalThis.JSON.stringify;
 };
 import assert from 'node:assert/strict';
@@ -79,8 +81,11 @@ function fixture() {
   // Selective build — unselected scenes are kept by value from the accepted scenes.json.
   copyFileSync(`${root}/scenes.json`, join(film, 'scenes.json'));
   for (const id of ids) {
-    const characters = [...accepted[id]!];
-    const end = approvedSpeechEnd[id]!;
+    const text = accepted[id];
+    assert.ok(text !== undefined, `storyboard: нет блока ${id}`);
+    const end = approvedSpeechEnd[id];
+    assert.ok(end !== undefined, `approvedSpeechEnd: нет блока ${id}`);
+    const characters = Array.from(text);
     const align = {
       characters,
       character_start_times_seconds: characters.map((_, i) => (i * end) / characters.length),
@@ -114,13 +119,17 @@ function ffprobeFixture(dir: string) {
   const cases = ids
     .map((id) =>
       ['3', '5'].includes(id)
-        ? `  *scene-${id}.mp3*) printf '${approvedFfprobeDuration[id]}\\n' ;;`
-        : `  *block-${id}.mp3*) printf '${approvedFfprobeDuration[id]}\\n' ;;`,
+        ? `  *scene-${id}.mp3*) printf '${String(approvedFfprobeDuration[id])}\\n' ;;`
+        : `  *block-${id}.mp3*) printf '${String(approvedFfprobeDuration[id])}\\n' ;;`,
     )
     .join('\n');
   writeFileSync(join(bin, 'ffprobe'), `#!/bin/sh\ncase "$*" in\n${cases}\n  *) exit 9 ;;\nesac\n`, {
     mode: 0o755,
   });
+}
+
+function testEnv(dir: string): NodeJS.ProcessEnv {
+  return { ...process.env, PATH: `${join(dir, 'bin')}:${String(process.env.PATH)}` };
 }
 
 function noWritesGuard(dir: string) {
@@ -139,7 +148,9 @@ for (const failure of ['old final block', 'missing final block after interrupted
       const last = join(film, 'assets/vo/block-6.alignment.json');
       if (failure === 'old final block') {
         // Keep this stale revision independent of the mutable active media promoted by build-vo.
-        const characters = [...'Теперь вы знаете, где вход в задачу и как закрепить версию кода.'];
+        const characters = Array.from(
+          'Теперь вы знаете, где вход в задачу и как закрепить версию кода.',
+        );
         writeFileSync(
           last,
           JSON.stringify({
@@ -179,7 +190,9 @@ for (const failure of ['old final block', 'missing final block after interrupted
 for (const [name, mutate, pattern] of [
   [
     'missing active 0m audio',
-    (film) => rmSync(join(film, 'assets/vo/scene-0m.mp3')),
+    (film) => {
+      rmSync(join(film, 'assets/vo/scene-0m.mp3'));
+    },
     /scene-0m\.mp3/,
   ],
   [
@@ -188,7 +201,10 @@ for (const [name, mutate, pattern] of [
       const p = join(film, 'assets/vo/block-1.alignment.json');
       const a: { character_end_times_seconds: number[] } = JSON.parse(readFileSync(p, 'utf8'));
       // Keep the 27.3 s ceil slot unchanged, so this isolates the speech-end guard.
-      a.character_end_times_seconds[a.character_end_times_seconds.length - 1]! += 0.001;
+      const ends = a.character_end_times_seconds;
+      const last = ends.at(-1);
+      assert.ok(last !== undefined, 'пустой character_end_times_seconds');
+      ends[ends.length - 1] = last + 0.001;
       writeFileSync(p, JSON.stringify(a));
     },
     /визуальн|дрейф|озвучк|tail/,
@@ -206,7 +222,7 @@ for (const [name, mutate, pattern] of [
         ['--import', guard, join(film, 'tools/build-vo.ts'), '3,5'],
         {
           encoding: 'utf8',
-          env: { ...process.env, PATH: `${join(dir, 'bin')}:${process.env.PATH}` },
+          env: testEnv(dir),
         },
       );
       assert.notEqual(run.status, 0);
@@ -231,7 +247,7 @@ for (const [name, mutate, pattern] of [
       ['--import', guard, join(film, 'tools/build-vo.ts'), '3,5'],
       {
         encoding: 'utf8',
-        env: { ...process.env, PATH: `${join(dir, 'bin')}:${process.env.PATH}` },
+        env: testEnv(dir),
       },
     );
     assert.notEqual(run.status, 0);
@@ -252,7 +268,7 @@ for (const [name, mutate, pattern] of [
       const before: Scene[] = JSON.parse(readFileSync(join(film, 'scenes.json')));
       const run = spawnSync(process.execPath, [join(film, 'tools/build-vo.ts'), '3,5'], {
         encoding: 'utf8',
-        env: { ...process.env, PATH: `${join(dir, 'bin')}:${process.env.PATH}` },
+        env: testEnv(dir),
       });
       assert.equal(run.status, 0, run.stderr);
       const scenes: Scene[] = JSON.parse(readFileSync(join(film, 'scenes.json')));
@@ -272,8 +288,12 @@ for (const [name, mutate, pattern] of [
           scenes.find((s) => s.kind !== 'title' && String(s.n) === id),
           before.find((s) => s.kind !== 'title' && String(s.n) === id),
         );
-      assert.equal(scenes.find((s) => String(s.n) === '3')!.duration, 61.6);
-      assert.equal(scenes.find((s) => String(s.n) === '5')!.duration, 26.6);
+      const scene3 = scenes.find((s) => String(s.n) === '3');
+      assert.ok(scene3, 'нет сцены 3 в scenes.json');
+      assert.equal(scene3.duration, 61.6);
+      const scene5 = scenes.find((s) => String(s.n) === '5');
+      assert.ok(scene5, 'нет сцены 5 в scenes.json');
+      assert.equal(scene5.duration, 26.6);
       // Selected blocks get the accepted alignment; the others (and every active mp3) stay byte for byte.
       for (const id of ids) {
         assert.equal(
@@ -313,7 +333,7 @@ for (const [name, mutate, pattern] of [
       for (const args of [[], ['all'], ['0m'], ['3,3'], ['9']]) {
         const run = spawnSync(process.execPath, [join(film, 'tools/build-vo.ts'), ...args], {
           encoding: 'utf8',
-          env: { ...process.env, PATH: `${join(dir, 'bin')}:${process.env.PATH}` },
+          env: testEnv(dir),
         });
         assert.notEqual(run.status, 0, args.join(','));
         assert.match(run.stderr, /нужен явный список блоков/);
@@ -361,10 +381,17 @@ for (const producer of ['build-vo', 'build-captions']) {
             ffprobeFixture(dir);
             const planFile = join(film, 'tools/vo-tail-plan.json');
             const plan: PlanNode = JSON.parse(readFileSync(planFile));
+            const isNode = (value: unknown): value is Record<string, unknown> =>
+              typeof value === 'object' && value !== null;
             const parent: Record<string, unknown> = path
               .slice(0, -1)
-              .reduce((value, key) => value[key]!, plan);
-            const key = path.at(-1)!;
+              .reduce<Record<string, unknown>>((value, key) => {
+                const next = value[key];
+                assert(isNode(next), `vo-tail-plan.json: нет узла ${String(key)}`);
+                return next;
+              }, plan);
+            const key = path.at(-1);
+            assert(key !== undefined, 'vo-tail-plan.json: пустой путь');
             if (mutation === 'missing') Reflect.deleteProperty(parent, key);
             else parent[key] = String(parent[key]);
             writeFileSync(planFile, JSON.stringify(plan));
@@ -376,7 +403,7 @@ for (const producer of ['build-vo', 'build-captions']) {
               ['--import', guard, join(film, `tools/${producer}.ts`)],
               {
                 encoding: 'utf8',
-                env: { ...process.env, PATH: `${join(dir, 'bin')}:${process.env.PATH}` },
+                env: testEnv(dir),
               },
             );
             assert.notEqual(run.status, 0);
@@ -404,7 +431,7 @@ for (const producer of ['build-vo', 'build-captions']) {
       assert.equal(run.status, 0, run.stderr);
       const vtt = readFileSync(join(film, 'renders/block-p4.vtt'), 'utf8');
       const srt = readFileSync(join(film, 'renders/block-p4.srt'), 'utf8');
-      assert.equal((vtt.match(/ --> /g) || []).length, 57);
+      assert.equal((vtt.match(/ --> /g) ?? []).length, 57);
       assert.doesNotMatch(vtt + srt, /NaN|undefined|Infinity/);
       assert(vtt.includes('00:01:02.599 --> 00:01:08.000'));
       assert(vtt.includes('00:02:36.460 --> 00:02:41.100'));
@@ -413,8 +440,12 @@ for (const producer of ['build-vo', 'build-captions']) {
       const chapters: { n: number; start: number }[] = JSON.parse(
         readFileSync(join(film, 'renders/block-p4.chapters.json')),
       );
-      assert.equal(chapters.find((s) => s.n === 2)!.start, 70);
-      assert.equal(chapters.find((s) => s.n === 4)!.start, 163.1);
+      const ch2 = chapters.find((s) => s.n === 2);
+      assert.ok(ch2, 'нет главы 2 в chapters.json');
+      assert.equal(ch2.start, 70);
+      const ch4 = chapters.find((s) => s.n === 4);
+      assert.ok(ch4, 'нет главы 4 в chapters.json');
+      assert.equal(ch4.start, 163.1);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

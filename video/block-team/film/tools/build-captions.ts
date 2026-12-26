@@ -43,32 +43,50 @@ const backSub = (s: string) =>
       '$1\u00a0',
     );
 const manifest: Scene[] = JSON.parse(readFileSync(`${root}/scenes.json`, 'utf8'));
-const num = (s: Scene) => s.kind !== 'title';
+type SceneRow = Exclude<Scene, { kind: 'title' }> & {
+  oldStart: number;
+  speechStart: number;
+  titleStart: number;
+  end: number;
+  titleDur: number;
+};
 
 // per scene: old start (without title cards), new speech start and title cards
-let oldT = 0,
-  newT = 0;
-const scenes = [];
-let pendingTitle = null;
-for (const s of manifest) {
-  if (!num(s)) {
-    pendingTitle = { start: newT, d: s.overlay ? 0 : s.duration };
-    if (!s.overlay) newT += s.duration;
-    continue;
-  }
-  scenes.push({
-    ...s,
-    oldStart: oldT,
-    speechStart: newT,
-    titleStart: pendingTitle ? pendingTitle.start : newT,
-    end: newT + s.duration,
-    titleDur: pendingTitle ? pendingTitle.d : 0,
-  });
-  oldT += s.duration;
-  newT += s.duration;
-  pendingTitle = null;
-}
-const total = newT;
+const { rows: scenes, newT: total } = manifest.reduce<{
+  oldT: number;
+  newT: number;
+  title: { start: number; d: number } | null;
+  rows: SceneRow[];
+}>(
+  (acc, s) => {
+    if (s.kind === 'title') {
+      const add = s.overlay ? 0 : s.duration;
+      return {
+        oldT: acc.oldT,
+        newT: acc.newT + add,
+        title: { start: acc.newT, d: add },
+        rows: acc.rows,
+      };
+    }
+    return {
+      oldT: acc.oldT + s.duration,
+      newT: acc.newT + s.duration,
+      title: null,
+      rows: [
+        ...acc.rows,
+        {
+          ...s,
+          oldStart: acc.oldT,
+          speechStart: acc.newT,
+          titleStart: acc.title ? acc.title.start : acc.newT,
+          end: acc.newT + s.duration,
+          titleDur: acc.title ? acc.title.d : 0,
+        },
+      ],
+    };
+  },
+  { oldT: 0, newT: 0, title: null, rows: [] },
+);
 
 const ts = (t: number, sep: string) => {
   const ms = Math.round(t * 1000),
@@ -86,47 +104,59 @@ const MAX_LINE = 42,
   MAX_CUE = 80,
   HOLD = 0.35;
 function sentenceSpans(text: string): Span[] {
+  // a sentence ends at .!?… plus closing quotes when the next char is whitespace or the text end
+  const bounds: number[] = [];
+  for (const m of text.matchAll(/[.!?…][»"”')]*/gu)) {
+    const end = m.index + m[0].length - 1;
+    if (end === text.length - 1 || /\s/.test(text[end + 1] ?? '')) bounds.push(end);
+  }
   const out: Span[] = [];
   let start = 0;
-  for (let i = 0; i < text.length; i++) {
-    if (!'.!?…'.includes(text[i]!)) continue;
-    let j = i;
-    while (j + 1 < text.length && '»"”\')'.includes(text[j + 1]!)) j++;
-    if (j === text.length - 1 || /\s/.test(text[j + 1]!)) {
-      out.push([start, j]);
-      start = j + 1;
-      i = j;
-    }
+  for (const end of bounds) {
+    out.push([start, end]);
+    start = end + 1;
   }
   if (text.slice(start).trim()) out.push([start, text.length - 1]);
-  return out.map(([a, b]) => {
-    while (/\s/.test(text[a]!)) a++;
-    while (/\s/.test(text[b]!)) b--;
+  return out.map((span): Span => {
+    const [from, to] = span;
+    let a = from;
+    let b = to;
+    while (a < b && /\s/.test(text[a] ?? '')) a += 1;
+    while (b > a && /\s/.test(text[b] ?? '')) b -= 1;
     return [a, b];
   });
 }
-function splitSpan(text: string, a: number, b: number, max: number): Span[] {
-  if (b - a + 1 <= max) return [[a, b]];
+const commaCand = (text: string, k: number): boolean =>
+  ',:;'.includes(text[k] ?? '') && text[k + 1] === ' ';
+const dashCand = (text: string, k: number): boolean =>
+  text[k] === ' ' && text[k + 1] === '—' && text[k + 2] === ' ';
+function splitCands(text: string, a: number, b: number): Span[] {
   const cands: Span[] = [];
   for (let k = a; k < b; k++) {
-    if (',:;'.includes(text[k]!) && text[k + 1] === ' ') cands.push([k, k + 2]);
-    else if (text[k] === ' ' && text[k + 1] === '—' && text[k + 2] === ' ')
-      cands.push([k - 1, k + 1]);
+    if (commaCand(text, k)) cands.push([k, k + 2]);
+    else if (dashCand(text, k)) cands.push([k - 1, k + 1]);
   }
-  let best = null;
-  for (const [le, rs] of cands) {
-    const l = le - a + 1,
-      r = b - rs + 1;
-    if (l < 10 || r < 10) continue;
-    const sc = Math.abs(l - r);
-    if (!best || sc < best.sc) best = { le, rs, sc };
-  }
-  if (!best) {
-    let k = a + Math.floor((b - a) / 2);
-    while (k > a && text[k] !== ' ') k--;
-    best = { le: k - 1, rs: k + 1 };
-  }
-  return splitSpan(text, a, best.le, max).concat(splitSpan(text, best.rs, b, max));
+  return cands;
+}
+function bestSplit(text: string, a: number, b: number) {
+  return splitCands(text, a, b).reduce<{ le: number; rs: number; sc: number } | undefined>(
+    (best, [le, rs]) => {
+      if (le - a + 1 < 10 || b - rs + 1 < 10) return best;
+      const sc = Math.abs(le - a + 1 - (b - rs + 1));
+      return best === undefined || sc < best.sc ? { le, rs, sc } : best;
+    },
+    undefined,
+  );
+}
+function splitSpan(text: string, span: Span, max: number): Span[] {
+  const [a, b] = span;
+  if (b - a + 1 <= max) return [[a, b]];
+  const best = bestSplit(text, a, b);
+  if (best !== undefined)
+    return splitSpan(text, [a, best.le], max).concat(splitSpan(text, [best.rs, b], max));
+  let k = a + Math.floor((b - a) / 2);
+  while (k > a && text[k] !== ' ') k--;
+  return splitSpan(text, [a, k - 1], max).concat(splitSpan(text, [k + 1, b], max));
 }
 function wrap(t: string) {
   if (t.length <= MAX_LINE) return t;
@@ -140,50 +170,64 @@ function wrap(t: string) {
   if (sp == null) throw new Error(`Реплику не удалось уложить в 2 строки по ${MAX_LINE}: ${t}`);
   return `${t.slice(0, sp)}\n${t.slice(sp + 1)}`;
 }
-const cues = [];
-for (const sc of scenes) {
-  if (!sc.audio) continue;
-  const alf = `${root}/assets/vo/scene-${sc.n}.alignment.json`;
-  if (!existsSync(alf)) continue; // voiceover not prepared yet
-  const al: Alignment = JSON.parse(readFileSync(alf, 'utf8'));
-  const text = al.characters
-      .join('')
-      .replace(/(?<![\p{L}\p{N}])(в|во|к|ко|с|со|у|о|об|от|по|на|до|за|из|и|а|я)[ \t]+/giu, (m) =>
-        m.replace(/[ \t]+$/, '\u00a0'),
-      ),
-    st = al.character_start_times_seconds,
-    en = al.character_end_times_seconds;
-  const mine: { sc: typeof sc; a: number; z: number; text: string }[] = [];
+interface Cue {
+  sc: SceneRow;
+  a: number;
+  z: number;
+  text: string;
+}
+// a line that cannot fit in 2 lines (long words) is split in half
+const splitToFit = (text: string, a: number, b: number): Span[] => {
+  const fits = (pa: number, pb: number): boolean => {
+    try {
+      wrap(text.slice(pa, pb + 1));
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  return splitSpan(text, [a, b], MAX_CUE).flatMap<Span>(([pa, pb]) =>
+    fits(pa, pb) ? [[pa, pb]] : splitSpan(text, [pa, pb], Math.ceil((pb - pa + 1) / 2)),
+  );
+};
+const spanCues = (sc: SceneRow, text: string, al: Alignment): Cue[] => {
+  const st = al.character_start_times_seconds;
+  const en = al.character_end_times_seconds;
+  const mine: Cue[] = [];
   for (const [a, b] of sentenceSpans(text)) {
-    // a line that cannot fit in 2 lines (long words) is split in half
-    const fits = (pa: number, pb: number) => {
-      try {
-        wrap(text.slice(pa, pb + 1));
-        return true;
-      } catch {
-        return false;
-      }
-    };
-    const parts = splitSpan(text, a, b, MAX_CUE).flatMap<Span>(([pa, pb]) =>
-      fits(pa, pb) ? [[pa, pb]] : splitSpan(text, pa, pb, Math.ceil((pb - pa + 1) / 2)),
-    );
+    const parts = splitToFit(text, a, b);
     parts.forEach(([pa, pb], i) =>
       mine.push({
         sc,
-        a: sc.speechStart + (sc.audioHead || 0) + st[pa]!,
+        a: sc.speechStart + (sc.audioHead ?? 0) + (st[pa] ?? Number.NaN),
         z:
           sc.speechStart +
-          (sc.audioHead || 0) +
-          (i < parts.length - 1 ? st[parts[i + 1]![0]]! : en[pb]! + HOLD),
+          (sc.audioHead ?? 0) +
+          (i < parts.length - 1
+            ? (st[parts[i + 1]?.[0] ?? -1] ?? Number.NaN)
+            : (en[pb] ?? Number.NaN) + HOLD),
         text: wrap(backSub(text.slice(pa, pb + 1))),
       }),
     );
   }
-  mine.forEach((c, i) => {
-    if (mine[i + 1]) c.z = Math.min(c.z, mine[i + 1]!.a - 0.02);
+  return mine.map((c, i) => {
+    const next = mine[i + 1];
+    return next === undefined ? c : { ...c, z: Math.min(c.z, next.a - 0.02) };
   });
-  cues.push(...mine);
-}
+};
+const sceneCues = (sc: SceneRow): Cue[] => {
+  if (!sc.audio) return [];
+  const alf = `${root}/assets/vo/scene-${sc.n}.alignment.json`;
+  if (!existsSync(alf)) return []; // voiceover not prepared yet
+  const al: Alignment = JSON.parse(readFileSync(alf, 'utf8'));
+  const text = al.characters
+    .join('')
+    .replace(/(?<![\p{L}\p{N}])(в|во|к|ко|с|со|у|о|об|от|по|на|до|за|из|и|а|я)[ \t]+/giu, (m) =>
+      m.replace(/[ \t]+$/, '\u00a0'),
+    );
+  return spanCues(sc, text, al);
+};
+const cues = scenes.flatMap(sceneCues);
 
 writeFileSync(
   `${R}.srt`,
@@ -222,6 +266,9 @@ const parts = scenes
     speechStart: +s.speechStart.toFixed(2),
     end: +s.end.toFixed(2),
   }));
+const [firstPart] = parts;
+if (firstPart === undefined)
+  throw new Error('scenes.json: нет ни одной части со step — не из чего построить интро');
 const intro = {
   n: 0,
   title: 'Вступление',
@@ -230,7 +277,7 @@ const intro = {
   start: 0,
   titleStart: 0,
   speechStart: 0,
-  end: parts[0]!.start,
+  end: firstPart.start,
 };
 writeFileSync(`${R}.chapters.json`, JSON.stringify([intro, ...parts], null, 2) + '\n');
 console.log(`сцен ${scenes.length}, реплик ${cues.length}, ${total.toFixed(1)} с`);

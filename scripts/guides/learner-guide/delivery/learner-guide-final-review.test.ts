@@ -141,7 +141,7 @@ await test('overview diagrams and next destination agree with the full route', a
   );
   assert.match(
     figureStyles,
-    /\.course-figure--wide \.course-figure__viewport > svg \{ min-width: clamp\(1000px, 100%, 1040px\); max-width: none; \}/u,
+    /^\s*\.course-figure--wide \.course-figure__viewport > svg \{\s*min-width: clamp\(1000px, 100%, 1040px\);\s*max-width: none;\s*\}/mu,
     'a drawing keeps a readable width and is not cut in a column a little narrower than 1040 px',
   );
   assert.match(

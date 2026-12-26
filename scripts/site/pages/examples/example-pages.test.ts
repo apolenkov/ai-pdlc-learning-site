@@ -155,6 +155,18 @@ await test('a link to a Russian file leads to the same page as a link to the Eng
   assert.doesNotMatch(html, /\.ru\.html/u);
 });
 
+await test('intent template prompts stay text instead of wrapping list items in a link', () => {
+  const html = english.renderExamplePage(
+    '# Intent\n\n- Metric: <a number that shows the effect>\n- Target: <the value to reach>\n',
+    'examples/intent-plan/intent-template.md',
+    '../',
+    'Caption',
+    'en',
+  );
+  assert.match(html, /<li>Metric: &lt;a number that shows the effect&gt;<\/li>/u);
+  assert.match(html, /<li>Target: &lt;the value to reach&gt;<\/li>/u);
+});
+
 await test('English intent headers get separate lines and the English table fallback', () => {
   const header = english.renderExamplePage(
     '# Intent\n\nInitiator: A\nDecision owner: B\nAssistant (analyst): C\nStatus: draft\nSource: D\nDate: today\nAcceptance: E\n',

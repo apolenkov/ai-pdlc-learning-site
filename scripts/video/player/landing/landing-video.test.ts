@@ -40,21 +40,21 @@ await test('the landing manifest pins the tracked poster, captions and chapter f
   const root = resolve(import.meta.dirname, '../../../..');
   const source = dirname(join(root, LANDING_VIDEO.manifest));
   const { poster, tracks, localized } = await readLandingVideoManifest(root);
+  const english = localized?.en;
+  assert.ok(english, 'the landing manifest carries the English edition');
   for (const asset of [
     poster,
     tracks.captions,
     tracks.chapters,
     tracks.chaptersJson,
-    localized!.en.captions,
-    localized!.en.chapters,
+    english.captions,
+    english.chapters,
   ])
     verifyVideoAsset(await readFile(join(source, asset.file)), asset);
-  assert.equal(localized!.en.video?.file, 'landing-route.deepgram.en.mp4');
-  assert.equal(localized!.en.captions.file, 'landing-route.deepgram.en.vtt');
+  assert.equal(english.video?.file, 'landing-route.deepgram.en.mp4');
+  assert.equal(english.captions.file, 'landing-route.deepgram.en.vtt');
   const baselineCues = landingVttCues(await readFile(join(source, 'landing-route.en.vtt'), 'utf8'));
-  const deepgramCues = landingVttCues(
-    await readFile(join(source, localized!.en.captions.file), 'utf8'),
-  );
+  const deepgramCues = landingVttCues(await readFile(join(source, english.captions.file), 'utf8'));
   assert.equal(
     deepgramCues.length,
     17,

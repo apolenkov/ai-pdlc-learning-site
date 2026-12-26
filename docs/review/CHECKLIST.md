@@ -1,39 +1,39 @@
-# Чек-лист ревьюера курса
+# Course review checklist
 
-Отмечайте по каждой странице. Если пункт не выполнен — создайте issue со ссылкой на страницу, номером шага и предлагаемым текстом.
-Общее для всех страниц: термины понятны без пояснений · нет внутренних данных · ссылки и кнопки работают · страница читается на телефоне · текст совпадает с роликом (ролики в сборке для проверки скрыты — сверяйте с текстом).
+Check each page. If an item fails, open an issue with the page link, step number and suggested wording.
+On every page, check that terms need no explanation, no internal data appears, links and buttons work, the page reads well on a phone and the text matches the video. The review build hides videos, so use the script for comparison.
 
-Названия страниц — как в заголовках курса.
+Use the page titles from the course headings.
 
-## Подготовка
+## Preparation
 
-- [ ] **Подготовка · Зачем меняем процесс и как устроен анализ** — ясно, что меняется и что получит аналитик.
-- [ ] **Подготовка · Markdown, Git и совместная работа в GitLab с нуля** — можно пройти без чужой помощи; команды копируются; после каждого шага ясно, что должно получиться.
-- [ ] **Подготовка · Что такое SDD и OpenSpec** — слова «спецификация», «изменение», «архив» объяснены на примере; раздел «Перспектива: фабрика» не путает.
-- [ ] **Подготовка · Метарепозиторий продукта** — понятно, где вход в задачу, откуда брать правду, как закрепить версию кода.
+- [ ] **Preparation · Why change the process and how analysis works** — the change and its benefits for the analyst are clear.
+- [ ] **Preparation · Markdown, Git, and GitLab collaboration from scratch** — learners can work independently, copy commands and see the expected outcome of each step.
+- [ ] **Preparation · What are SDD and OpenSpec?** — an example explains "specification", "change" and "archive". The "Outlook: factory" section is clear.
+- [ ] **Preparation · Product metarepository** — learners know where to start a task, where to find authoritative information and how to pin a code version.
 
-## Практика
+## Practice
 
-- [ ] **Шаг 1 · Требования в Git** — от замысла до спецификации; пример воспроизводится.
-- [ ] **Шаг 2 · Проверяем и согласуем требования** — понятно, кто ревьюит и когда требование «принято».
-- [ ] **Шаг 3 · Оформляем изменение в OpenSpec** — файлы и команды совпадают с тем, что вы видите в проекте.
-- [ ] **Шаг 4 · Как работает команда продукта** — роли и передачи понятны, нет лишних ролей.
-- [ ] **Шаг 5 · Требования в контексте продукта** — шаги работают на вашем продукте.
-- [ ] **Шаг 6а · Начинаем требования для нового продукта** — понятен вход «с нуля».
-- [ ] **Шаг 6б · Описываем действующий продукт** — понятен вход «продукт уже есть».
+- [ ] **Step 1 · Requirements in Git** — the example takes learners from intent to specification and is reproducible.
+- [ ] **Step 2 · Review and agree on requirements** — the reviewer and the point of acceptance are clear.
+- [ ] **Step 3 · Document a change with OpenSpec** — files and commands match the project.
+- [ ] **Step 4 · How a product team works** — roles and handoffs are clear, with no extra roles.
+- [ ] **Step 5 · Requirements in product context** — the steps work for your product.
+- [ ] **Step 6a · Starting requirements for a new product** — the starting point for a new product is clear.
+- [ ] **Step 6b · Documenting an existing product** — the starting point for an existing product is clear.
 
-## Разработка
+## Development
 
-- [ ] **Шаг 7 · Практика разработки по согласованным требованиям** — порядок: требования → код → архив; выпуск подтверждается отдельно.
+- [ ] **Step 7 · Build from agreed requirements** — follow requirements → code → archive. Confirm the release separately.
 
-## Намерение и план
+## Intent and plan
 
-- [ ] **Шаг 1 · Проблема и эффект** · **Шаг 2 · Границы и вопросы** · **Шаг 3 · План изменений** · **Шаг 4 · Проверка и одобрение** — четыре шага идут подряд, термины не повторяются разными словами.
+- [ ] **Step 1 · Problem and outcome** · **Step 2 · Boundaries and questions** · **Step 3 · Change plan** · **Step 4 · Review and approval** — the four steps are consecutive and use consistent terminology.
 
-## Справочные страницы
+## Reference pages
 
-- [ ] Ресурсы и доступы, словарь, роли — нет устаревших названий; вместо «пилот» и «план работ» — «пробный запуск» и «план изменений».
+- [ ] Resources and access, glossary and roles use current names. In the Russian edition only, replace the terms for "pilot" with "trial run" and "work plan" with "change plan".
 
-## Что отправить
+## What to submit
 
-Итог — комментарий в закреплённом issue ревью: «страницы без замечаний: …; замечания: #…».
+Leave a comment on the pinned review issue using the format "Pages with no findings: … Findings: #…".

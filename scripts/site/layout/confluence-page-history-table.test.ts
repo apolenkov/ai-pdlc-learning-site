@@ -26,7 +26,8 @@ await test('version, date and author cells never wrap; the narrow rule keeps a m
   assert.match(html, /\.table-hint \{ display: none; \}/u);
   const narrow = [...html.matchAll(/@media \(max-width: 760px\) \{((?:[^{}]|\{[^{}]*\})*)\}/gu)];
   assert.equal(narrow.length, 1, 'exactly one narrow block');
-  assert.match(narrow[0]![1]!, /\.table-scroll table \{ min-width: 480px; \}/u);
-  assert.match(narrow[0]![1]!, /\.table-hint \{ display: block;/u);
+  const [, narrowBody = ''] = narrow[0] ?? [];
+  assert.match(narrowBody, /\.table-scroll table \{ min-width: 480px; \}/u);
+  assert.match(narrowBody, /\.table-hint \{ display: block;/u);
   assert.doesNotMatch(html, /td\s*\{[^}]*overflow-wrap:\s*anywhere/u);
 });

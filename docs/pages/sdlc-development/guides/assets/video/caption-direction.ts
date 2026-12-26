@@ -20,7 +20,7 @@ export const bindCaptionTracks = (video: HTMLVideoElement): void => {
     );
     if (active) {
       selected = true;
-      video.dir = active.language === 'he' ? 'rtl' : 'ltr';
+      Object.assign(video, { dir: active.language === 'he' ? 'rtl' : 'ltr' });
     }
   };
   const useDefault = (): void => {

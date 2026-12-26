@@ -11,12 +11,14 @@ import {
 } from '../../../video/_shared/tools/sfx/sfx-plan.ts';
 
 const align = (text: string) => ({
-  characters: [...text],
-  character_start_times_seconds: [...text].map((_, i) => i * 0.1),
+  characters: Array.from(text),
+  character_start_times_seconds: Array.from(text).map((_, i) => i * 0.1),
 });
 
 await test('phraseStart ищет фразу без учёта регистра', () => {
-  assert.ok(Math.abs(phraseStart(align('Привет мир'), 'МИР')! - 0.7) < 1e-9);
+  const at = phraseStart(align('Привет мир'), 'МИР');
+  assert.ok(at !== null, 'фраза МИР найдена в «Привет мир»');
+  assert.ok(Math.abs(at - 0.7) < 1e-9);
   assert.equal(phraseStart(align('Привет'), 'нет'), null);
 });
 
@@ -29,8 +31,10 @@ await test('planEvents: swipe на каждой смене, hover позже н�
     ev.filter((e) => e.kind === 'swipe').map((e) => e.t.toFixed(2)),
     ['4.82'],
   );
-  const hover = ev.find((e) => e.kind === 'hover')!;
-  assert.ok(Math.abs(hover.t - hover.phraseStart! - HOVER_DELAY) < 1e-9);
+  const hover = ev.find((e) => e.kind === 'hover');
+  assert.ok(hover !== undefined, 'hover is planned');
+  assert.ok(hover.phraseStart !== undefined, 'hover keeps the phrase start');
+  assert.ok(Math.abs(hover.t - hover.phraseStart - HOVER_DELAY) < 1e-9);
   assert.deepEqual(
     ev.filter((e) => e.kind === 'subdrop').map((e) => e.t.toFixed(1)),
     ['2.6', '7.7'],
@@ -59,7 +63,7 @@ await test('planEvents: явные события задают план цели
       ['swipe', 8.2, 0.5],
     ],
   );
-  assert.equal(ev[2]!.note, 'смена сцены');
+  assert.equal(ev[2]?.note, 'смена сцены');
   // derived rules (swipe on scene change, hover, tail subdrop) are not applied
   assert.equal(ev.filter((e) => e.kind === 'hover').length, 0);
   assert.equal(ev.filter((e) => e.kind === 'subdrop').length, 0);
@@ -97,7 +101,9 @@ await test('заставка overlay не сдвигает hover и явные �
     [align('аб'), align('де жз')],
     cfg,
   );
-  assert.equal(ev.find((event) => event.kind === 'hover')!.t, 5.5);
+  const hover = ev.find((event) => event.kind === 'hover');
+  assert.ok(hover !== undefined, 'hover is planned');
+  assert.equal(hover.t, 5.5);
   const explicit = hoverByScene(scenes, { events: [{ kind: 'pop', t: 5.2 }] });
   assert.deepEqual(planEvents([5, 5], [], explicit), [{ kind: 'pop', t: 5.2, pan: 0 }]);
 });

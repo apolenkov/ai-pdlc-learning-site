@@ -43,7 +43,7 @@ await test('the map film plays in its #howto-film slot, without a manifest the p
   await writeFile(join(out, 'guides/index.html'), map);
   assert.equal(await addGuideVideo(out, root, BLOCK_MAP), false);
   assert.equal(await readFile(join(out, 'guides/index.html'), 'utf8'), map);
-  await placeFilm(root, BLOCK_MAP, 'block-map-720p.mp4', Buffer.from('map film'));
+  await placeFilm(root, BLOCK_MAP, { file: 'block-map-720p.mp4', bytes: Buffer.from('map film') });
   assert.equal(await addGuideVideo(out, root, BLOCK_MAP), true);
   const html = await readFile(join(out, 'guides/index.html'), 'utf8');
   assert.match(html, /id="guide-video-chapters-map"[^>]*data-slot="howto-film"/u);
@@ -68,7 +68,10 @@ await test('the intent overview film plays in its slot when a page gives it one'
   const page = '<html><head></head><body><div id="intent-overview-film"></div></body></html>';
   await writeFile(join(out, 'guides/intent.html'), page);
   assert.equal(await addGuideVideo(out, root, INTENT_OVERVIEW), false, 'no mp4, no player');
-  await placeFilm(root, INTENT_OVERVIEW, 'intent-overview-720p.mp4', Buffer.from('intent film'));
+  await placeFilm(root, INTENT_OVERVIEW, {
+    file: 'intent-overview-720p.mp4',
+    bytes: Buffer.from('intent film'),
+  });
   assert.equal(await addGuideVideo(out, root, INTENT_OVERVIEW), true);
   const html = await readFile(join(out, 'guides/intent.html'), 'utf8');
   assert.match(html, /id="guide-video-chapters-overview"[^>]*data-slot="intent-overview-film"/u);

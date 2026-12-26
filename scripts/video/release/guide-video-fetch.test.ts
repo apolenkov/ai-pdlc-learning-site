@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import {
-  chmod,
   copyFile,
   cp,
   mkdir,
   mkdtemp,
+  open,
   readdir,
   readFile,
   rm,
@@ -133,16 +133,19 @@ for (const [name, fetch] of [
       // Where file modes are enforced (Mac and Linux as an ordinary user), the read of the
       // existing clip itself fails before a download even starts.
       if (typeof process.getuid === 'function' && process.getuid() !== 0) {
-        await chmod(target, 0);
-        t.after(() => chmod(target, 0o600).catch(() => {}));
+        const clip = await open(target, 'r');
+        t.after(() => clip.close());
+        await clip.chmod(0);
         await assert.rejects(readFile(target), { code: 'EACCES' });
         const failedRead = captureFailure(t);
         assert.equal(await fetch(root, download), 'skipped');
         assert.equal(download.mock.callCount(), 0);
         failedRead(/EACCES/u);
-        assert.equal((await stat(target)).mode & 0o777, 0);
-        await chmod(target, 0o600);
-        assert.deepEqual(await readFile(target), content);
+        const original = await clip.stat();
+        assert.equal(original.mode & 0o777, 0);
+        assert.equal((await stat(target)).ino, original.ino);
+        await clip.chmod(0o600);
+        assert.deepEqual(await clip.readFile(), content);
         await assertNoTemps(root);
       }
       // Root and systems without modes cannot deny a read, so the same filesystem error arrives

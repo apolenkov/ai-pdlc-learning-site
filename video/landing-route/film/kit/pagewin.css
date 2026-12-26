@@ -1,5 +1,5 @@
-/* Шаблон «окно страницы»: скриншот главной в окне на тёмном фоне kit, камера по Y, затемнение с кольцом, выноски ≤2 слов.
-   Окно: x 150–1770, y 40–820 (ниже y=825 — зона субтитров плеера, контента нет). Всё через S.tl, детерминированно. */
+/* Page window template. Home page screenshot on a dark kit background, vertical camera, dimming with a ring, callouts ≤2 words.
+   Window x 150–1770, y 40–820. Reserve the area below y=825 for player subtitles. Use S.tl throughout for deterministic timing. */
 .pw-win { position: absolute; left: 150px; top: 40px; width: 1620px; height: 780px; overflow: hidden; border-radius: 22px; background: #f3efe6; box-shadow: 0 26px 70px rgba(0, 0, 0, .55); }
 .pw-layer { position: absolute; left: 0; top: 0; width: 1920px; height: 2307px; transform-origin: 0 0; }
 .pw-img { position: absolute; left: 128px; top: 0; width: 1664px; height: 2307px; display: block; }

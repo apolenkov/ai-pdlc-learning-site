@@ -1,7 +1,6 @@
-// The full check runs as named parts, two at a time. These tests keep the split honest:
-// the parts must hold every step the full check ran, each step and each test file in exactly
-// one part, so running all parts once repeats the old full check exactly and running two
-// together shares no build directory, temporary directory or port.
+// The full check runs as named parts in two lanes. These tests keep the split honest: the parts
+// hold every step of the full check, each step and each test file in exactly one part, and the
+// lanes share no build directory, temporary directory or port.
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
@@ -10,6 +9,7 @@ import test from 'node:test';
 
 import { fullParts, fullSteps } from '../../.lefthook/pre-push/local-checks.ts';
 import manifest from '../../package.json' with { type: 'json' };
+import { PART_MIN_EXECUTED, TEST_PARTS } from './coverage-parts.ts';
 
 const root = resolve(import.meta.dirname, '../..');
 const scripts = manifest.scripts as Record<string, string>;
@@ -22,10 +22,9 @@ const label = (argv: readonly string[]): string => argv.join(' ');
 const stepLabels = (part: (typeof parts)[number]): string[] =>
   part.steps.map((step) => label(step.argv));
 
-await test('the full check is 3-4 named parts, and every part is an npm script of its own', () => {
-  assert.ok(parts.length >= 3 && parts.length <= 4, `parts: ${String(parts.length)}`);
+await test('the full check is six named parts, and every part is an npm script of its own', () => {
   const names = parts.map((part) => part.name);
-  assert.equal(new Set(names).size, names.length, `part names repeat: ${names.join(', ')}`);
+  assert.deepEqual(names, ['tests-1', 'tests-2', 'tests-3', 'coverage', 'stages', 'site']);
   for (const name of names) {
     assert.equal(scripts[`check:full:${name}`], `node scripts/gates/check-full.ts ${name}`, name);
   }
@@ -53,13 +52,16 @@ await test('the parts hold every full-check step, in part order, each step exact
   );
   const every = parts.flatMap(stepLabels);
   assert.equal(new Set(every).size, every.length, 'a check would run in two parts at once');
-  // The list of checks equals the list of the single sequential full check before the split.
   assert.deepEqual(every.slice().sort(), [
     'gitleaks dir --no-banner --redact dist',
     'node scripts/gates/published/check-published-site.ts dist/site .',
     'npm run build:site',
+    'npm run lang:check',
     'npm run standards:verify',
-    'npm run test:coverage',
+    'npm run test:coverage:report',
+    'npm run test:part 1',
+    'npm run test:part 2',
+    'npm run test:part 3',
     'npm run test:stages',
   ]);
 });
@@ -121,7 +123,7 @@ const suiteGlobs = (command: string): string[] =>
 
 /** The stage kits are `(cd <dir> && …)` groups: named test files under the dir, or their npm suite. */
 const stageEntries = (command: string): string[] =>
-  command
+  (command.split('; ').at(-1) ?? '')
     .split(') && (')
     .map((segment) => segment.replaceAll('(', '').replaceAll(')', ''))
     .flatMap((segment) => {
@@ -137,14 +139,30 @@ const stageEntries = (command: string): string[] =>
 const partRunning = (script: string): string | undefined =>
   parts.find((part) => stepLabels(part).includes(`npm run ${script}`))?.name;
 
-await test('every test of the full check runs in exactly one part', () => {
-  const coveragePart = partRunning('test:coverage');
-  const stagesPart = partRunning('test:stages');
-  assert.ok(coveragePart, 'test:coverage runs in some part');
-  assert.ok(stagesPart, 'test:stages runs in some part');
-  assert.notEqual(coveragePart, stagesPart, 'the two suites run in different parts');
+await test('coverage follows every tests part in one lane, and the floors keep the old minimum', () => {
+  const lane = parts.filter((part) => part.lane === 'tests').map((part) => part.name);
+  assert.deepEqual(lane, ['tests-1', 'tests-2', 'tests-3', 'coverage']);
+  assert.ok(PART_MIN_EXECUTED * TEST_PARTS >= 1100, 'the parts together run at least 1100 tests');
+});
 
-  const suiteFiles = suiteGlobs(scripts['test:coverage'] ?? '').flatMap(expand);
+await test('every test of the full check runs in exactly one part', () => {
+  for (let part = 1; part <= TEST_PARTS; part += 1) {
+    assert.equal(partRunning(`test:part ${String(part)}`), `tests-${String(part)}`);
+  }
+  assert.equal(partRunning('test:stages'), 'stages');
+  // The parts, npm test and test:coverage share this one list; coverage-parts.test.ts proves the deal.
+  const suite = scripts['test:suite'] ?? '';
+  assert.match(
+    suite,
+    / --test \$\{TEST_SHARD:\+--test-shard=\$TEST_SHARD\} /u,
+    'the shard of a part',
+  );
+  for (const name of ['test', 'test:coverage']) {
+    assert.ok(scripts[name]?.endsWith(' npm run test:suite'), name);
+  }
+
+  const suiteFiles = suiteGlobs(suite).flatMap(expand);
+  assert.equal(new Set(suiteFiles).size, suiteFiles.length, 'two globs find one test file');
   assert.ok(
     suiteFiles.length > 200,
     `expanded globs found only ${String(suiteFiles.length)} files`,
@@ -177,5 +195,23 @@ await test('every test of the full check runs in exactly one part', () => {
     kitFiles.filter((file) => suiteFiles.includes(file)),
     [],
     'a test file would run in two parts at once',
+  );
+});
+
+await test('every local stage group uses the test-run reporter and its own measured floor', () => {
+  const command = scripts['test:stages'] ?? '';
+  assert.match(command, /pathToFileURL\("scripts\/gates\/test-run-reporter\.ts"\)\.href/u);
+  const groups = (command.split('; ').at(-1) ?? '').split(') && (');
+  assert.deepEqual(
+    groups.map((group) => /TEST_MIN_EXECUTED=(\d+)/u.exec(group)?.[1]),
+    ['24', '30', '23', '26', '23', '51'],
+  );
+});
+
+await test('the requirements kit checks the provenance of imported planning in the full run', () => {
+  assert.ok(
+    stageEntries(scripts['test:stages'] ?? '').includes(
+      'stages/stage-4-requirements/tests/course/planning-provenance.test.ts',
+    ),
   );
 });

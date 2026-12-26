@@ -43,7 +43,7 @@ body:not(.route-page, .calculator-page) .lesson-main > * + * {
   margin-block-start: var(--course-space-12);
 }
 
-/* Contents: a popover below 1280 px, a sticky column in the margin from 1280 px. */
+/* Contents popover and sticky column. */
 body:not(.route-page, .calculator-page) .step-toc {
   position: fixed;
   inset: auto;
@@ -95,26 +95,28 @@ body:not(.route-page, .calculator-page) .step-toc__close svg {
 body:not(.route-page, .calculator-page) .step-toc ol {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0;
+  gap: 2px;
   margin: 0;
   padding: 0;
   border-inline-start: 1px solid var(--course-line);
   list-style: none;
 }
-body:not(.route-page, .calculator-page) .step-toc li + li {
-  margin-block-start: 0;
+body:not(.route-page, .calculator-page) .step-toc li {
+  margin: 0;
+  padding: 0;
 }
 body:not(.route-page, .calculator-page) .step-toc a {
   position: relative;
   display: block;
-  padding-block: var(--course-space-3);
+  min-height: 44px;
+  padding-block: 11px;
   padding-inline: var(--course-space-4) var(--course-space-2);
   color: var(--course-ink-muted);
   font-size: var(--course-text-body);
   line-height: 1.375;
   text-decoration: none;
 }
-/* The list scrolls on its own, so an outer ring would be cut at its sides. */
+/* Keep focus inside the scroll area. */
 body:not(.route-page, .calculator-page) .step-toc a:focus-visible {
   outline-offset: -3px;
 }
@@ -128,7 +130,7 @@ body:not(.route-page, .calculator-page) .step-toc a[aria-current] {
 body:not(.route-page, .calculator-page) .step-toc a[aria-current]::before {
   content: '';
   position: absolute;
-  inset-block: var(--course-space-1);
+  inset-block: 0;
   inset-inline-start: -2px;
   width: 3px;
   background: var(--course-green);
@@ -174,14 +176,23 @@ body:not(.route-page, .calculator-page) .step-toc__time {
     font-size: var(--course-text-small);
     line-height: 1.4286;
   }
+  body:not(.route-page, .calculator-page) .step-toc ol {
+    gap: var(--course-space-4);
+  }
   body:not(.route-page, .calculator-page) .step-toc a {
-    padding-block: 6px;
-    padding-inline: var(--course-space-4) var(--course-space-2);
+    min-height: auto;
+    padding-block: 2px;
     font-size: var(--course-text-small);
     line-height: 1.4286;
   }
-  body:not(.route-page, .calculator-page) .step-toc a[aria-current]::before {
-    inset-block: var(--course-space-1);
+  /* Fill desktop gaps only. */
+  body:not(.route-page, .calculator-page) .step-toc a::after {
+    content: '';
+    position: absolute;
+    inset: -8px 0;
+  }
+  body:not(.route-page, .calculator-page) .step-toc li:last-child a::after {
+    inset-block-end: 0;
   }
   body:not(.route-page, .calculator-page) .lesson-main {
     grid-column: 2;
@@ -253,7 +264,7 @@ body:not(.route-page, .calculator-page) .level-choice__links {
   gap: var(--course-space-2) var(--course-space-6);
 }
 body:not(.route-page, .calculator-page) .level-choice + .card--prep {
-  margin-block-start: 0;
+  margin-block-start: var(--course-space-4);
 }
 body:not(.route-page, .calculator-page) .level-choice + .card--prep .prep-panel {
   border-block-start: 0;
@@ -519,9 +530,6 @@ body:not(.route-page, .calculator-page) .step-actions {
   margin: 0;
   padding-inline-start: var(--action-list-indent);
 }
-body:not(.route-page, .calculator-page) .step-actions > li + li {
-  margin-block-start: var(--course-space-3);
-}
 body:not(.route-page, .calculator-page) .step-actions li > :is(ul, ol) {
   margin-block: var(--course-space-2);
 }
@@ -540,6 +548,7 @@ body:not(.route-page, .calculator-page) .step-example > .example-toolbar > .copy
   flex: none;
 }
 body:not(.route-page, .calculator-page) .step-git-note {
+  margin-block-start: var(--course-space-4);
   max-width: var(--course-measure);
   color: var(--muted);
   font-size: var(--course-text-small);
@@ -612,10 +621,10 @@ body:not(.route-page, .calculator-page) .lesson-outcome {
 }
 body:not(.route-page, .calculator-page) .check {
   max-width: var(--course-measure);
-  border-block-start: 1px solid var(--course-line);
+  border-block: 1px solid var(--course-line);
 }
 body:not(.route-page, .calculator-page) .check li {
-  border-block-end: 1px solid var(--course-line);
+  border-block: 0;
   font-size: var(--course-text-body);
   line-height: 1.625;
 }

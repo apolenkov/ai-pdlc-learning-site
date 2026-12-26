@@ -2,15 +2,25 @@ import '../player/pages/all-films-on-pages.ts';
 
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import {
+  copyFile,
+  mkdir,
+  mkdtemp,
+  readFile,
+  rm,
+  symlink,
+  unlink,
+  writeFile,
+} from 'node:fs/promises';
 import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
 
 import { BLOCK_0, GUIDE_VIDEO_DIR, sha256 } from '../player/guide-video/guide-video.ts';
 import { download } from './guide-video-fetch-common.ts';
+import { serveDelayedBody } from './media-deadline-test-support.ts';
 import { MEDIA_RELEASE, mediaUrl } from './media-release.ts';
 
 const run = promisify(execFile);
@@ -44,11 +54,21 @@ const fetchInto = async (t: test.TestContext, url: string, row = 'nested') => {
   t.after(() => rm(root, { recursive: true, force: true }));
   await mkdir(join(root, GUIDE_VIDEO_DIR), { recursive: true });
   await mkdir(dirname(join(root, BLOCK_0.manifest)), { recursive: true });
-  const manifest = { file: 'block-0-720p.mp4', sha256: sha256(FILM), size: FILM.length, url };
+  const manifest = {
+    file: 'block-0-720p.mp4',
+    sha256: sha256(FILM),
+    size: FILM.length,
+    url: `${MEDIA_RELEASE}/${basename(new URL(url).pathname)}`,
+  };
   await writeFile(join(root, BLOCK_0.manifest), JSON.stringify(manifest));
   const { stdout, stderr } = await run(
     process.execPath,
-    [resolve('scripts/video/release/fetch-guide-video.ts')],
+    [
+      '--import',
+      import.meta.resolve('./release-test-transport.ts'),
+      resolve('scripts/video/release/fetch-guide-video.ts'),
+      url,
+    ],
     { cwd: root, env: { ...process.env, COURSE_NAV: row } },
   );
   return { root, stdout, stderr, target: join(root, GUIDE_VIDEO_DIR, 'block-0-720p.mp4') };
@@ -96,25 +116,57 @@ await test('the public film fetch fails closed if a required release asset is mi
 });
 
 await test('the video stream uses the same bounded body deadline', async (t) => {
-  let requests = 0;
-  const server = createServer((_request, response) => {
-    requests += 1;
-    response.writeHead(200);
-    response.flushHeaders();
-    setTimeout(() => response.end(FILM), 800).unref();
-  });
-  await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
-  t.after(() => {
-    server.closeAllConnections();
-    server.close();
-  });
-  const address = server.address();
-  assert.ok(address && typeof address === 'object');
+  const { url, requestCount } = await serveDelayedBody(t, FILM, 800);
   const root = await mkdtemp(join(tmpdir(), 'video-deadline-'));
   t.after(() => rm(root, { recursive: true, force: true }));
+  const request = globalThis.fetch;
+  t.mock.method(globalThis, 'fetch', (_input: unknown, init?: RequestInit) => request(url, init));
   await assert.rejects(
-    download(`http://127.0.0.1:${address.port}`, join(root, 'part'), 100),
+    download(`${MEDIA_RELEASE}/asset.mp4`, join(root, 'part'), 100),
     /deadline/u,
   );
-  assert.equal(requests, 2);
+  assert.equal(requestCount(), 2);
+});
+
+await test('a manifest cannot request inline data as a release asset', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'video-origin-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await assert.rejects(download('data:text/plain,fixture', join(root, 'part')), /release URL/u);
+});
+
+await test('recordings stay inside their film even when a directory is a link', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'recording-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const script = 'video/_shared/fetch-rec.ts';
+  for (const file of [
+    script,
+    'scripts/lib/read-if-exists.ts',
+    'scripts/video/release/media-release.ts',
+  ]) {
+    await mkdir(dirname(join(root, file)), { recursive: true });
+    await copyFile(file, join(root, file));
+  }
+  const film = join(root, 'video/block-0');
+  const rec = join(film, 'film/assets/rec');
+  await mkdir(dirname(rec), { recursive: true });
+  const asset = {
+    path: 'film/assets/rec/clip.mp4',
+    sha256: sha256(FILM),
+    url: `${MEDIA_RELEASE}/asset.mp4`,
+  };
+  await writeFile(join(film, 'rec-manifest.json'), JSON.stringify({ files: [asset], missing: [] }));
+  const server = await serve(t, FILM);
+  const args = [
+    '--import',
+    import.meta.resolve('./release-test-transport.ts'),
+    script,
+    'block-0',
+    server,
+  ];
+  await symlink(root, rec, 'dir');
+  await assert.rejects(run(process.execPath, args, { cwd: root }), /Invalid recording symlink/u);
+  await assert.rejects(readFile(join(root, 'clip.mp4')), /ENOENT/u);
+  await unlink(rec);
+  await run(process.execPath, args, { cwd: root });
+  assert.deepEqual(await readFile(join(film, asset.path)), FILM);
 });

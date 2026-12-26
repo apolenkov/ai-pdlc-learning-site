@@ -186,3 +186,10 @@ test("privacy scan still runs when started through a symlinked path", async () =
     await rm(links, { recursive: true, force: true });
   }
 });
+
+test("a longer domain is not a host under the example domain", async () => {
+  assert.deepEqual(await scanFixture({ "links.md": `https://${host}.example.org/` }), []);
+  assert.deepEqual(await scanFixture({ "links.md": `https://${host.toUpperCase()}:443/` }), [
+    `links.md: ${found}`,
+  ]);
+});

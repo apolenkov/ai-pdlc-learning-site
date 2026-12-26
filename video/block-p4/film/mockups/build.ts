@@ -133,7 +133,11 @@ ${clips}
     edges: [0, 0.1, 0.3, Math.round((cursor - 1 / 30) * 1000) / 1000],
   };
 }
-type SceneMeta = { id?: string; duration: number; audio?: string | null };
+interface SceneMeta {
+  id?: string;
+  duration: number;
+  audio?: string | null;
+}
 const isSceneMeta = (value: unknown): value is SceneMeta =>
   typeof value === 'object' &&
   value !== null &&
@@ -143,7 +147,7 @@ const sceneMetadata: unknown = JSON.parse(readFileSync(`${base}../scenes.json`, 
 if (!Array.isArray(sceneMetadata) || !sceneMetadata.every(isSceneMeta))
   throw new Error('scenes.json: неожиданная форма');
 const titleMetadata = sceneMetadata.find((item) => item.id === 't5');
-if (!titleMetadata || titleMetadata.duration !== 2 || titleMetadata.audio !== null)
+if (titleMetadata?.duration !== 2 || titleMetadata.audio !== null)
   throw new Error('Expected unchanged silent t5 metadata, duration 2');
 mkdirSync(`${base}title-05`, { recursive: true });
 writeFileSync(

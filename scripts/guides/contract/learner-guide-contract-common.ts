@@ -2,22 +2,30 @@ import assert from 'node:assert/strict';
 
 import type { LearnerStep } from '../../learner-guide-types.ts';
 
+/** Fields whose strings stay raw commands and documents, never prose. */
+const RAW_COPY_KEYS = ['advanced', 'prompt', 'content', 'src', 'href', 'source'];
+
+/** Replace nonbreaking spaces outside <pre> and <code> blocks. */
+const normalizeProse = (value: string): string =>
+  value
+    .split(/(<pre\b[\s\S]*?<\/pre>|<code\b[\s\S]*?<\/code>)/giu)
+    .map((part) => (/^<(?:pre|code)\b/iu.test(part) ? part : part.replace(/[\u00a0\u202f]/gu, ' ')))
+    .join('');
+
+const normalizeProseValue = (value: string, key: string): string =>
+  RAW_COPY_KEYS.includes(key) ? value : normalizeProse(value);
+
+/** Rewrite every string of an object in place, naming the field each value lives under. */
+const replaceNestedValues = (value: object): void => {
+  for (const [name, item] of Object.entries(value))
+    Reflect.set(value, name, semanticCopy(item, name));
+};
+
 /** Normalize nonbreaking spaces in prose while keeping raw commands and documents unchanged. */
 export const semanticCopy = (value: unknown, key = ''): unknown => {
-  if (typeof value === 'string') {
-    if (['advanced', 'prompt', 'content', 'src', 'href', 'source'].includes(key)) return value;
-    return value
-      .split(/(<pre\b[\s\S]*?<\/pre>|<code\b[\s\S]*?<\/code>)/giu)
-      .map((part) =>
-        /^<(?:pre|code)\b/iu.test(part) ? part : part.replace(/[\u00a0\u202f]/gu, ' '),
-      )
-      .join('');
-  }
+  if (typeof value === 'string') return normalizeProseValue(value, key);
   if (Array.isArray(value)) return value.map((item) => semanticCopy(item, key));
-  if (value && typeof value === 'object') {
-    for (const [name, item] of Object.entries(value))
-      Reflect.set(value, name, semanticCopy(item, name));
-  }
+  if (value && typeof value === 'object') replaceNestedValues(value);
   return value;
 };
 
@@ -58,6 +66,6 @@ export const stepDisclosures = (step: LearnerStep): string[] =>
   ].map(([html]) => html);
 
 export const collapsedAction = (action: string): boolean => {
-  const opening = action.trimStart().match(/^<details\b[^>]*>/u)?.[0] ?? '';
+  const opening = /^<details\b[^>]*>/u.exec(action.trimStart())?.[0] ?? '';
   return opening.startsWith('<details') && !/\bopen\b/u.test(opening);
 };

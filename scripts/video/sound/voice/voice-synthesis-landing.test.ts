@@ -12,7 +12,6 @@ import {
   marks,
   outputOf,
   runScript,
-  snapshot,
   workspace,
   writeLandingFilm,
   writeManifest,
@@ -32,9 +31,12 @@ await test('voice-landing refuses a missing block without --synthesize and chang
     { id: '1', text: 'Первый блок.' },
     { id: '2', text: 'Второй блок.', v3: false, scene: 'missing' },
   ]);
-  const before = await snapshot(ws.video);
-  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route']);
-  await assertRefusedWithoutWrites(ws, result, before, 'landing-route', '--synthesize');
+  const result = await assertRefusedWithoutWrites({
+    ws,
+    script: 'voice-landing.ts',
+    args: ['--only=landing-route'],
+    needles: ['landing-route', '--synthesize'],
+  });
   assert.match(outputOf(result), /блоки\s+2\b/);
 });
 
@@ -44,23 +46,32 @@ await test('voice-landing refuses a changed scene without --overwrite-scenes', a
     { id: '1', text: 'Первый блок.' },
     { id: '2', text: 'Второй блок.', scene: 'different' },
   ]);
-  const before = await snapshot(ws.video);
-  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route']);
-  await assertRefusedWithoutWrites(ws, result, before, 'landing-route', '--overwrite-scenes');
+  const result = await assertRefusedWithoutWrites({
+    ws,
+    script: 'voice-landing.ts',
+    args: ['--only=landing-route'],
+    needles: ['landing-route', '--overwrite-scenes'],
+  });
   assert.match(outputOf(result), /сцены\s+2\b/);
   assert.ok(!outputOf(result).includes('--synthesize'));
 });
 
-await test('voice-landing does not overwrite a changed scene with --synthesize', async () => {
+const checkChangedScene = async (v3: boolean): Promise<void> => {
   const ws = await workspace();
   await writeLandingFilm(ws, 'landing-route', [
     { id: '1', text: 'Первый блок.' },
-    { id: '2', text: 'Второй блок.', scene: 'different' },
+    { id: '2', text: 'Второй блок.', v3, scene: 'different' },
   ]);
-  const before = await snapshot(ws.video);
-  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route', '--synthesize']);
-  await assertRefusedWithoutWrites(ws, result, before, '--overwrite-scenes');
-});
+  await assertRefusedWithoutWrites({
+    ws,
+    script: 'voice-landing.ts',
+    args: ['--only=landing-route', '--synthesize'],
+    needles: ['--overwrite-scenes'],
+  });
+};
+
+await test('voice-landing does not overwrite a changed scene with --synthesize', () =>
+  checkChangedScene(true));
 
 await test('voice-landing allows a changed scene with --overwrite-scenes', async () => {
   const ws = await workspace();
@@ -80,16 +91,12 @@ await test('voice-landing reports missing blocks and changed scenes in one refus
     { id: '2', text: 'Второй блок.', v3: false, scene: 'missing' },
     { id: '3', text: 'Третий блок.', scene: 'different' },
   ]);
-  const before = await snapshot(ws.video);
-  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route']);
-  await assertRefusedWithoutWrites(
+  const result = await assertRefusedWithoutWrites({
     ws,
-    result,
-    before,
-    'landing-route',
-    '--synthesize',
-    '--overwrite-scenes',
-  );
+    script: 'voice-landing.ts',
+    args: ['--only=landing-route'],
+    needles: ['landing-route', '--synthesize', '--overwrite-scenes'],
+  });
   assert.match(outputOf(result), /блоки\s+2\b/);
   assert.match(outputOf(result), /сцены\s+3\b/);
 });
@@ -102,16 +109,12 @@ await test('voice-landing reports every selected film in one refusal', async () 
   await writeLandingFilm(ws, 'intent-overview', [
     { id: '1', text: 'Первый блок.', v3: false, scene: 'missing' },
   ]);
-  const before = await snapshot(ws.video);
-  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route,intent-overview']);
-  await assertRefusedWithoutWrites(
+  await assertRefusedWithoutWrites({
     ws,
-    result,
-    before,
-    'landing-route: блоки 1',
-    'intent-overview: блоки 1',
-    '--synthesize',
-  );
+    script: 'voice-landing.ts',
+    args: ['--only=landing-route,intent-overview'],
+    needles: ['landing-route: блоки 1', 'intent-overview: блоки 1', '--synthesize'],
+  });
 });
 
 await test('voice-landing skips preflight when everything is on disk', async () => {
@@ -160,21 +163,16 @@ await test('voice-landing refuses a block that could be copied for free', async 
   await writeLandingFilm(ws, 'fixture-reuse', [
     { id: '4', text: 'Общий текст.', v3: false, scene: 'missing' },
   ]);
-  const before = await snapshot(ws.video);
-  const result = runScript(ws, 'voice-landing.ts', ['--only=fixture-reuse']);
-  await assertRefusedWithoutWrites(ws, result, before, 'fixture-reuse', '--synthesize');
+  await assertRefusedWithoutWrites({
+    ws,
+    script: 'voice-landing.ts',
+    args: ['--only=fixture-reuse'],
+    needles: ['fixture-reuse', '--synthesize'],
+  });
 });
 
-await test('voice-landing refuses a recreated block with a changed scene even with --synthesize', async () => {
-  const ws = await workspace();
-  await writeLandingFilm(ws, 'landing-route', [
-    { id: '1', text: 'Первый блок.' },
-    { id: '2', text: 'Второй блок.', v3: false, scene: 'different' },
-  ]);
-  const before = await snapshot(ws.video);
-  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route', '--synthesize']);
-  await assertRefusedWithoutWrites(ws, result, before, '--overwrite-scenes');
-});
+await test('voice-landing refuses a recreated block with a changed scene even with --synthesize', () =>
+  checkChangedScene(false));
 
 await test('voice-landing treats an absent scene as no mismatch', async () => {
   const ws = await workspace();
@@ -234,9 +232,12 @@ await test('voice-landing checks restored sources first, --synthesize does not s
   const ws = await workspace();
   await writeLandingFilm(ws, 'landing-route', [{ id: '1', text: 'Первый блок.', v3: false }]);
   await writeManifest(ws, 'landing-route', 'vo/block-1.mp3');
-  const before = await snapshot(ws.video);
-  const result = runScript(ws, 'voice-landing.ts', ['--only=landing-route', '--synthesize']);
-  await assertRefusedWithoutWrites(ws, result, before, 'video:fetch-sources');
+  await assertRefusedWithoutWrites({
+    ws,
+    script: 'voice-landing.ts',
+    args: ['--only=landing-route', '--synthesize'],
+    needles: ['video:fetch-sources'],
+  });
 });
 
 type LandingWorkspace = Awaited<ReturnType<typeof workspace>>;
@@ -300,14 +301,15 @@ const installFilmTools = async (film: string): Promise<void> => {
 const isErrnoException = (error: unknown): error is NodeJS.ErrnoException =>
   error instanceof Error && 'code' in error;
 
+const toError = (value: unknown): Error =>
+  value instanceof Error ? value : new Error(String(value));
+
 const copyIfPresent = async (source: string, target: string): Promise<void> => {
   try {
     await cp(source, target);
   } catch (error: unknown) {
-    if (isErrnoException(error) && error.code === 'ENOENT') {
-      return;
-    }
-    throw error instanceof Error ? error : new Error(String(error));
+    if (isErrnoException(error) && error.code === 'ENOENT') return;
+    throw toError(error);
   }
 };
 

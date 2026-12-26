@@ -1,7 +1,7 @@
 @layer progress-panel {
   /* The count of passed steps under the list; the file and the reset are folded under it. */
   .progress-panel {
-    margin: 0;
+    margin: var(--course-space-4) 0 0;
     padding-block: var(--course-space-3);
     border-block-start: 1px solid var(--course-line);
   }

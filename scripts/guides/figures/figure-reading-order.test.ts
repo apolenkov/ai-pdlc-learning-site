@@ -11,9 +11,24 @@ import { stage as testing } from '../../../docs/pages/sdlc-development/guides/co
 import { loadCatalog } from '../../i18n/edition/catalogs.ts';
 import { withoutTags } from '../../lib/html-text.ts';
 import { addFigureFlows } from './figure-flow.ts';
+import { figureStyles } from './figure-styles.ts';
 
 const ROOT = process.cwd();
 const STYLES = 'docs/pages/sdlc-development/guides/learning-enhancements/06-course-figures.css';
+
+type Styles = Awaited<ReturnType<typeof figureStyles>>;
+
+const blocksOf = (styles: Styles, head: string): string[] =>
+  styles.blocks.filter((block) => block.head === head).map((block) => block.rules);
+
+/** The one block of the condition that carries all these rules; blocks of other rules are skipped. */
+const blockWith = (styles: Styles, head: string, needs: readonly RegExp[]): string => {
+  const blocks = blocksOf(styles, head);
+  assert.ok(blocks.length > 0, `${head}: the screen condition is in the styles`);
+  const block = blocks.find((one) => needs.every((rule) => rule.test(one)));
+  assert.ok(block !== undefined, `${head}: none of its blocks carries the required rules`);
+  return block;
+};
 
 /** Lines of the phone view in the order in which a learner reads them. */
 const readingOrder = (html: string): string[] => {
@@ -93,15 +108,56 @@ await test('an arrow of a Hebrew team diagram points to the left', () => {
   );
 });
 
+const VIEWPORT_AS_LIST = /\.course-figure__viewport:has\(/u;
+const HIDDEN_STEP_TAKES_NO_ROOM =
+  /\[data-figure-stepper\] > \.course-figure__panel\[hidden\] \{\s*display: none !important;/u;
+
 await test('hidden steps take no room where a diagram is a list, and the dots of a row stand level', async () => {
-  const css = await readFile(STYLES, 'utf8');
+  const styles = await figureStyles(await readFile(STYLES, 'utf8'));
   for (const range of ['@media (width < 1024px)', '@container (width < 760px)']) {
-    const [, block = ''] = css.split(`${range} {\n  .course-figure__viewport:has(`);
-    assert.match(
-      block.split('\n}')[0] ?? '',
-      /\[data-figure-stepper\] > \.course-figure__panel\[hidden\] \{\s*display: none !important;/u,
-      range,
-    );
+    blockWith(styles, range, [VIEWPORT_AS_LIST, HIDDEN_STEP_TAKES_NO_ROOM]);
   }
-  assert.match(css, /\.course-figure__stages li \{[^}]*\bmargin: 0;/u);
+  assert.match(styles.base, /\.course-figure__stages li \{[^}]*\bmargin: 0;/u);
+});
+
+await test('a block is only found where the condition opens the block itself', async () => {
+  // A longer condition is not the condition under test: its rule is not active on every screen.
+  const compound = await figureStyles(
+    '@media (width < 1024px) and (orientation: landscape) {\n  .x { display: block; }\n}\n',
+  );
+  assert.deepEqual(blocksOf(compound, '@media (width < 1024px)'), []);
+  assert.throws(
+    () => blockWith(compound, '@media (width < 1024px)', [/.x \{/u]),
+    /the screen condition is in the styles/u,
+  );
+  // A condition quoted in a comment is not a condition, and a missing block must fail, not pass empty.
+  const quoted = await figureStyles(
+    '/* @media (width < 1024px) */\n@media print {\n  .x { display: block; }\n}\n',
+  );
+  assert.throws(
+    () => blockWith(quoted, '@media (width < 1024px)', [/.x \{/u]),
+    /the screen condition is in the styles/u,
+  );
+  // Of two blocks with the same condition the one is taken that lays the diagram out as a list.
+  const two = [
+    '@media (width < 1024px) {\n  .other { color: red; }\n}\n',
+    '@media (width < 1024px) {\n  .course-figure__viewport:has(+ .course-figure__flow) { display: none; }\n',
+    '  .course-figure.is-enhanced[data-figure-stepper] > .course-figure__panel[hidden] { display: none !important; }\n}\n',
+  ].join('');
+  assert.match(
+    blockWith(await figureStyles(two), '@media (width < 1024px)', [
+      VIEWPORT_AS_LIST,
+      HIDDEN_STEP_TAKES_NO_ROOM,
+    ]),
+    VIEWPORT_AS_LIST,
+  );
+  const commented = await figureStyles(`/* ${two} */`);
+  assert.throws(
+    () =>
+      blockWith(commented, '@media (width < 1024px)', [
+        VIEWPORT_AS_LIST,
+        HIDDEN_STEP_TAKES_NO_ROOM,
+      ]),
+    /the screen condition is in the styles/u,
+  );
 });

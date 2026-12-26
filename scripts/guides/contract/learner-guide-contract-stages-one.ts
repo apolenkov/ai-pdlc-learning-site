@@ -5,6 +5,19 @@ import { checkTexts } from '../check-texts.ts';
 import { pairViolations } from '../rules/course-rules-test-support.ts';
 import * as contract from './learner-guide-contract-common.ts';
 
+/** Every learner route works from the cloned fork as origin, outside the delivery guide. */
+const assertForkAsOrigin = (guides: LearnerGuides): void => {
+  const analysisGuides = Object.fromEntries(
+    Object.entries(guides).filter(([id]) => id !== 'delivery'),
+  );
+  const allGuideText = contract.prose(analysisGuides);
+  assert.doesNotMatch(
+    allGuideText,
+    /CORPORATE_FORK_URL|push_remote|fork_url|remote add fork/u,
+    'learner routes must use the cloned fork as origin',
+  );
+};
+
 const assertStageOneEntry = (guides: LearnerGuides): LearnerStep => {
   const firstEntry = guides['1'].steps.find((step) => step.mockup?.kind === 'gitlab-fork');
   assert.ok(firstEntry, 'step 1 entry is missing');
@@ -26,15 +39,7 @@ const assertStageOneEntry = (guides: LearnerGuides): LearnerStep => {
       'step 1 clone must be paired with its VS Code action and use the learner fork',
     );
   }
-  const analysisGuides = Object.fromEntries(
-    Object.entries(guides).filter(([id]) => id !== 'delivery'),
-  );
-  const allGuideText = contract.prose(analysisGuides);
-  assert.doesNotMatch(
-    allGuideText,
-    /CORPORATE_FORK_URL|push_remote|fork_url|remote add fork/u,
-    'learner routes must use the cloned fork as origin',
-  );
+  assertForkAsOrigin(guides);
   return firstEntry;
 };
 
@@ -76,9 +81,8 @@ const assertStageOneSave = (guides: LearnerGuides): void => {
   );
 };
 
-const assertStageOnePush = (guides: LearnerGuides, firstEntry: LearnerStep): LearnerStep => {
-  const firstPush = guides['1'].steps.find((step) => step.title.startsWith('Сверьте с образцом'));
-  assert.ok(firstPush, 'step 1 push step is missing');
+/** The advanced push route keeps exact-SHA and clean-tree evidence before pushing to origin. */
+const assertStageOnePushAdvanced = (firstPush: LearnerStep): void => {
   assert.match(
     firstPush.advanced ?? '',
     /git push -u origin course\/your_login\/stage-1-error-result/u,
@@ -99,6 +103,10 @@ const assertStageOnePush = (guides: LearnerGuides, firstEntry: LearnerStep): Lea
     1,
     'step 1 keeps exactly one exact-SHA command in its advanced route',
   );
+};
+
+/** The visible entry route leads with the GitLab Fork and hands the learner the fork URL. */
+const assertStageOneForkFirst = (firstEntry: LearnerStep): void => {
   const r1VisibleActions = firstEntry.actions.filter((action) => !contract.collapsedAction(action));
   contract.assertVsCodeCloneNames(
     r1VisibleActions.join('\n'),
@@ -124,6 +132,10 @@ const assertStageOnePush = (guides: LearnerGuides, firstEntry: LearnerStep): Lea
     /remote add|второй remote|Personal access tokens|Sign in with SAML|credential\.helper/u,
     '1: the numbered route must not carry remote-add or credential setup',
   );
+};
+
+/** Git setup help stays one subdued collapsed block pointing at the canonical resource. */
+const assertStageOneGitHelp = (firstEntry: LearnerStep): void => {
   const r1SetupHelp = contract
     .stepDisclosures(firstEntry)
     .filter(
@@ -146,7 +158,42 @@ const assertStageOnePush = (guides: LearnerGuides, firstEntry: LearnerStep): Lea
     /Personal access tokens|credential\.helper|Sign in with SAML/iu,
     '1: token and credential steps stay in the canonical resource, not duplicated on the stage',
   );
+};
+
+const assertStageOnePush = (guides: LearnerGuides, firstEntry: LearnerStep): LearnerStep => {
+  const firstPush = guides['1'].steps.find((step) => step.title.startsWith('Сверьте с образцом'));
+  assert.ok(firstPush, 'step 1 push step is missing');
+  assertStageOnePushAdvanced(firstPush);
+  assertStageOneForkFirst(firstEntry);
+  assertStageOneGitHelp(firstEntry);
   return firstPush;
+};
+
+/** Every example of the push step must be executable commands, not a comment-only block. */
+const assertStageOneExampleRuns = (firstPush: LearnerStep): void => {
+  for (const example of [firstPush.example, ...(firstPush.examples ?? [])]) {
+    if (example)
+      assert.ok(
+        example.content
+          .split('\n')
+          .some((line) => line.trim().length > 0 && !line.trimStart().startsWith('#')),
+        `1: "${example.label}" must be executable commands, not a comment-only block`,
+      );
+  }
+};
+
+/** The fork-policy fallback stays collapsed secondary help on the push step. */
+const assertStageOneForkPolicy = (firstPush: LearnerStep): void => {
+  const r1ForkPolicy = contract
+    .stepDisclosures(firstPush)
+    .find(
+      (action) =>
+        contract.collapsedAction(action) && action.includes('Остановитесь и сообщите организатору'),
+    );
+  assert.ok(
+    r1ForkPolicy?.includes('beginner-extra--secondary'),
+    '1: the fork-policy fallback must stay as collapsed secondary help',
+  );
 };
 
 const assertStageOneRequirements = (guides: LearnerGuides, firstPush: LearnerStep): void => {
@@ -162,25 +209,8 @@ const assertStageOneRequirements = (guides: LearnerGuides, firstPush: LearnerSte
     /всего пять сценариев/iu,
     '1: requirements must state exactly five scenarios',
   );
-  for (const example of [firstPush.example, ...(firstPush.examples ?? [])]) {
-    if (!example) continue;
-    assert.ok(
-      example.content
-        .split('\n')
-        .some((line) => line.trim().length > 0 && !line.trimStart().startsWith('#')),
-      `1: "${example.label}" must be executable commands, not a comment-only block`,
-    );
-  }
-  const r1ForkPolicy = contract
-    .stepDisclosures(firstPush)
-    .find(
-      (action) =>
-        contract.collapsedAction(action) && action.includes('Остановитесь и сообщите организатору'),
-    );
-  assert.ok(
-    r1ForkPolicy?.includes('beginner-extra--secondary'),
-    '1: the fork-policy fallback must stay as collapsed secondary help',
-  );
+  assertStageOneExampleRuns(firstPush);
+  assertStageOneForkPolicy(firstPush);
   const firstCorporate = guides['1'].corporate ?? '';
   assert.doesNotMatch(
     firstCorporate,

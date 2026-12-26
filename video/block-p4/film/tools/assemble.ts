@@ -7,7 +7,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -69,7 +69,7 @@ execFileSync(
   { stdio: 'inherit' },
 );
 const sums = [out1080, out720].map(
-  (f) => `${createHash('sha256').update(readFileSync(f)).digest('hex')}  ${f.split('/').pop()}`,
+  (f) => `${createHash('sha256').update(readFileSync(f)).digest('hex')}  ${basename(f)}`,
 );
 writeFileSync(`${root}/renders/block-p4.sha256`, `${sums.join('\n')}\n`);
 console.log(sums.join('\n'));

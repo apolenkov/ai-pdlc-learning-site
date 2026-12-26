@@ -123,25 +123,35 @@ const discoverVideos = (tracked: Set<string>): Video[] => {
 };
 
 /** Copy of film only from tracked files: untracked inputs and .vtt files have no effect. */
-const prepareFilm = async (
-  video: Video,
-  root: string,
+interface FilmPrepareRequest {
+  readonly video: Video;
+  readonly root: string;
+  readonly full: boolean;
+  readonly tracked: Set<string>;
+}
+
+const isCopiedInput = (rel: string, full: boolean): boolean =>
+  full ||
+  rel.startsWith('tools/') ||
+  rel === 'scenes.json' ||
+  rel === 'narration.json' ||
+  rel === 'terms.json' ||
+  /^assets\/vo(?:-en)?\/[^/]+\.alignment\.json$/u.test(rel);
+
+const copiedInputs = (
+  prefix: string,
   full: boolean,
   tracked: Set<string>,
-): Promise<string> => {
+): { path: string; rel: string }[] =>
+  [...tracked]
+    .filter((path) => path.startsWith(prefix))
+    .map((path) => ({ path, rel: path.slice(prefix.length) }))
+    .filter(({ rel }) => isCopiedInput(rel, full));
+
+const prepareFilm = async (request: FilmPrepareRequest): Promise<string> => {
+  const { video, root, full, tracked } = request;
   const film = join(root, 'film');
-  const prefix = `${video.film}/`;
-  for (const path of tracked) {
-    if (!path.startsWith(prefix)) continue;
-    const rel = path.slice(prefix.length);
-    const keep =
-      full ||
-      rel.startsWith('tools/') ||
-      rel === 'scenes.json' ||
-      rel === 'narration.json' ||
-      rel === 'terms.json' ||
-      /^assets\/vo(?:-en)?\/[^/]+\.alignment\.json$/u.test(rel);
-    if (!keep) continue;
+  for (const { path, rel } of copiedInputs(`${video.film}/`, full, tracked)) {
     const target = join(film, rel);
     await mkdir(dirname(target), { recursive: true });
     await cp(path, target);
@@ -150,19 +160,22 @@ const prepareFilm = async (
   return film;
 };
 
-const runNode = async (
-  script: string,
-  cwd: string,
-  env: NodeJS.ProcessEnv = process.env,
-  args: string[] = [],
-): Promise<void> => {
+interface NodeRunRequest {
+  readonly script: string;
+  readonly cwd: string;
+  readonly env?: NodeJS.ProcessEnv;
+  readonly args?: string[];
+}
+
+const runNode = async (request: NodeRunRequest): Promise<void> => {
+  const { script, cwd, env = process.env, args = [] } = request;
   await exec(process.execPath, [script, ...args], { cwd, env });
 };
 
 /** Fragment around the first discrepancy — by characters, so glyphs do not break in logs. */
 const describeDiff = (expected: string, actual: string): string => {
-  const want = [...expected];
-  const got = [...actual];
+  const want = Array.from(expected);
+  const got = Array.from(actual);
   let index = 0;
   while (index < want.length && index < got.length && want[index] === got[index]) index++;
   const line = expected.slice(0, index).split('\n').length;
@@ -174,12 +187,15 @@ const describeDiff = (expected: string, actual: string): string => {
   return `символ ${index}, строка ${line}: собрано «${around(got)}», в Git «${around(want)}»`;
 };
 
-const sameTrack = async (
-  video: string,
-  committed: string,
-  produced: string,
-  generator: keyof typeof HINT,
-): Promise<void> => {
+interface TrackCompareRequest {
+  readonly video: string;
+  readonly committed: string;
+  readonly produced: string;
+  readonly generator: keyof typeof HINT;
+}
+
+const sameTrack = async (request: TrackCompareRequest): Promise<void> => {
+  const { video, committed, produced, generator } = request;
   const want = await readFile(committed, 'utf8');
   const got = await readFile(produced, 'utf8');
   if (got === want) return;
@@ -205,16 +221,21 @@ const checkDurations = async (video: string, track: string, produced: string): P
   }
 };
 
+/** A manual-track cue below the flicker threshold that is not listed with a reason. */
+const isUnlistedFlash = (
+  cue: { cue: number; duration: number },
+  allowed: Record<number, string>,
+): boolean => cue.duration < MIN_HARD_SECONDS && allowed[cue.cue] === undefined;
+
 /** Manual track durations: <0.7 s is FAIL, except those listed with a reason. */
 const checkManualDurations = async (track: string): Promise<void> => {
   const cues = cuesOf(await readFile(track, 'utf8'));
   const allowed = MANUAL_HARD_EXCEPTIONS[track] ?? {};
-  for (const cue of cues) {
-    if (cue.duration >= MIN_HARD_SECONDS || allowed[cue.cue] !== undefined) continue;
-    assert.fail(
-      `${track}: реплика ${cue.cue} длится ${cue.duration.toFixed(3)} с — короче ${MIN_HARD_SECONDS} с, мелькание; генератора у ручной дорожки нет — запиши причину в ASK`,
-    );
-  }
+  for (const cue of cues)
+    if (isUnlistedFlash(cue, allowed))
+      assert.fail(
+        `${track}: реплика ${cue.cue} длится ${cue.duration.toFixed(3)} с — короче ${MIN_HARD_SECONDS} с, мелькание; генератора у ручной дорожки нет — запиши причину в ASK`,
+      );
   for (const [number, reason] of Object.entries(allowed)) {
     const cue = cues.find((item) => item.cue === Number(number));
     assert.ok(
@@ -237,7 +258,12 @@ const checkCaptionTrack = async (video: Video, produced: string): Promise<void> 
       track === own || track === site,
       `ролик ${video.name}: лишняя дорожка ${track} — генератор собирает одну дорожку ${own}`,
     );
-    await sameTrack(video.name, track, produced, video.generator ?? 'build-captions');
+    await sameTrack({
+      video: video.name,
+      committed: track,
+      produced,
+      generator: video.generator ?? 'build-captions',
+    });
     await checkDurations(video.name, track, produced);
   }
 };
@@ -247,14 +273,20 @@ const checkChaptersTrack = async (
   root: string,
   tracked: Set<string>,
 ): Promise<void> => {
-  const film = await prepareFilm(video, root, true, tracked);
+  const film = await prepareFilm({ video, root, full: true, tracked });
   const track = video.tracks.find((path) => basename(path) === `${video.name}.vtt`);
   assert.ok(track !== undefined, `ролик ${video.name}: нет дорожки для main-генератора глав`);
   await cp(track, join(root, `${video.name}.vtt`));
-  await runNode(join(film, 'tools/make-chapters.ts'), film);
+  await runNode({ script: join(film, 'tools/make-chapters.ts'), cwd: film });
   const produced = (await vttUnder(root)).find((path) => basename(path).endsWith('.chapters.vtt'));
   assert.ok(produced !== undefined, `ролик ${video.name}: make-chapters не собрал главы`);
-  for (const track of video.chapters) await sameTrack(video.name, track, produced, 'chapters');
+  for (const chapterTrack of video.chapters)
+    await sameTrack({
+      video: video.name,
+      committed: chapterTrack,
+      produced,
+      generator: 'chapters',
+    });
 };
 
 const FFPROBE_SHIM = [
@@ -270,14 +302,13 @@ const FFPROBE_SHIM = [
 
 /** Full clip build: VTT, chapters, layout and scenes.json are written by one build.ts. */
 const checkFilmBuild = async (video: Video, root: string, tracked: Set<string>): Promise<void> => {
-  const film = await prepareFilm(video, root, true, tracked);
+  const film = await prepareFilm({ video, root, full: true, tracked });
   const parsed: unknown = JSON.parse(await readFile(join(video.film, 'scenes.json'), 'utf8'));
   if (!Array.isArray(parsed)) assert.fail(`ролик ${video.name}: scenes.json не массив`);
   const durations: Record<string, number> = {};
-  for (const scene of parsed) {
-    if (!isRecord(scene) || typeof scene.n !== 'number') continue;
-    if (typeof scene.audioDuration === 'number') durations[String(scene.n)] = scene.audioDuration;
-  }
+  for (const scene of parsed)
+    if (isRecord(scene) && typeof scene.n === 'number' && typeof scene.audioDuration === 'number')
+      durations[String(scene.n)] = scene.audioDuration;
   const bin = join(root, 'bin');
   await mkdir(bin);
   await writeFile(join(bin, 'ffprobe'), FFPROBE_SHIM);
@@ -287,13 +318,13 @@ const checkFilmBuild = async (video: Video, root: string, tracked: Set<string>):
     PATH: `${bin}:${process.env.PATH ?? ''}`,
     FFPROBE_DURATIONS: JSON.stringify(durations),
   };
-  await runNode(join(film, 'tools/build.ts'), film, env);
+  await runNode({ script: join(film, 'tools/build.ts'), cwd: film, env });
   const produced = await vttUnder(root);
   const expected = [...video.tracks, ...video.chapters];
   for (const track of expected) {
     const found = produced.find((path) => basename(path) === basename(track));
     assert.ok(found !== undefined, `ролик ${video.name}: build.ts не собрал ${basename(track)}`);
-    await sameTrack(video.name, track, found, 'build');
+    await sameTrack({ video: video.name, committed: track, produced: found, generator: 'build' });
     if (!track.endsWith('.chapters.vtt')) await checkDurations(video.name, track, found);
   }
   const scenesNow = await readFile(join(film, 'scenes.json'), 'utf8');
@@ -315,9 +346,11 @@ after(async () => {
   await rm(temporary, { recursive: true, force: true });
 });
 
-for (const video of videos) {
-  if (video.tracks.length === 0 && video.chapters.length === 0) continue;
-  if (video.blockedBy !== undefined) continue;
+const verifiable = videos.filter(
+  (video) =>
+    (video.tracks.length > 0 || video.chapters.length > 0) && video.blockedBy === undefined,
+);
+for (const video of verifiable) {
   guards.push(
     test(`ролик ${video.name}: дорожки совпадают с генератором`, async () => {
       const root = await mkdtemp(join(temporary, `${video.name}-`));
@@ -326,11 +359,11 @@ for (const video of videos) {
           await checkFilmBuild(video, root, tracked);
           return;
         }
-        const film = await prepareFilm(video, root, false, tracked);
-        await runNode(
-          join(film, 'tools', GENERATOR_FILE[video.generator ?? 'build-captions']),
-          film,
-        );
+        const film = await prepareFilm({ video, root, full: false, tracked });
+        await runNode({
+          script: join(film, 'tools', GENERATOR_FILE[video.generator ?? 'build-captions']),
+          cwd: film,
+        });
         const captionVtt = (await vttUnder(root)).filter((path) => !path.endsWith('.chapters.vtt'));
         assert.equal(
           captionVtt.length,

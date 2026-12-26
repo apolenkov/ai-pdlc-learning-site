@@ -6,7 +6,23 @@ import type { TestContext } from 'node:test';
 import { runInNewContext } from 'node:vm';
 
 import { GUIDE_VIDEO_DIR, mediaUrl, sha256, type VideoSpec } from './guide-video.ts';
+/** Bodies of every rule whose selector list contains `selector`; enough to read the focus rules of the player CSS. */
+export const ruleBodies = (css: string, selector: string): string[] =>
+  [...css.matchAll(/(^|\n)([^{}\n]+)\{([^}]*)\}/gu)].flatMap((match) => {
+    const [, , selectors, body] = match;
+    assert.ok(
+      selectors !== undefined && body !== undefined,
+      'every CSS rule match captures its selector list and body',
+    );
+    return selectors.split(',').some((part) => part.trim() === selector) ? [body] : [];
+  });
+
 export const mp4 = Buffer.from('fake mp4 bytes');
+
+const VIDEO_MANIFEST_JSON = 'video-manifest.json';
+
+/** Milliseconds inside a second, as the player compares cue clocks. */
+const DOCUMENT_POSITION_FOLLOWING = 4;
 
 interface MasterManifest {
   file: string;
@@ -21,27 +37,30 @@ interface MasterManifest {
 /** Check the shared shape of a film manifest with a master pin. */
 function assertMasterManifest(manifest: unknown): asserts manifest is MasterManifest {
   assert.ok(manifest !== null && typeof manifest === 'object');
-  assert.ok('file' in manifest && typeof manifest.file === 'string');
-  assert.ok('sha256' in manifest && typeof manifest.sha256 === 'string');
-  assert.ok('size' in manifest && typeof manifest.size === 'number');
-  assert.ok('url' in manifest && typeof manifest.url === 'string');
-  assert.ok('version' in manifest && typeof manifest.version === 'string');
-  assert.ok('duration' in manifest && typeof manifest.duration === 'number');
-  assert.ok(
-    'master' in manifest &&
-      manifest.master !== null &&
-      typeof manifest.master === 'object' &&
-      'file' in manifest.master &&
-      typeof manifest.master.file === 'string' &&
-      'sha256' in manifest.master &&
-      typeof manifest.master.sha256 === 'string' &&
-      'size' in manifest.master &&
-      typeof manifest.master.size === 'number',
-  );
+  assert.ok('file' in manifest);
+  assert.ok(typeof manifest.file === 'string');
+  assert.ok('sha256' in manifest);
+  assert.ok(typeof manifest.sha256 === 'string');
+  assert.ok('size' in manifest);
+  assert.ok(typeof manifest.size === 'number');
+  assert.ok('url' in manifest);
+  assert.ok(typeof manifest.url === 'string');
+  assert.ok('version' in manifest);
+  assert.ok(typeof manifest.version === 'string');
+  assert.ok('duration' in manifest);
+  assert.ok(typeof manifest.duration === 'number');
+  assert.ok('master' in manifest);
+  assert.ok(manifest.master !== null && typeof manifest.master === 'object');
+  assert.ok('file' in manifest.master);
+  assert.ok(typeof manifest.master.file === 'string');
+  assert.ok('sha256' in manifest.master);
+  assert.ok(typeof manifest.master.sha256 === 'string');
+  assert.ok('size' in manifest.master);
+  assert.ok(typeof manifest.master.size === 'number');
 }
 
 export const readMasterManifest = async (dir: string): Promise<MasterManifest> => {
-  const manifest: unknown = JSON.parse(await readFile(resolve(dir, 'video-manifest.json'), 'utf8'));
+  const manifest: unknown = JSON.parse(await readFile(resolve(dir, VIDEO_MANIFEST_JSON), 'utf8'));
   assertMasterManifest(manifest);
   return manifest;
 };
@@ -115,7 +134,9 @@ export const readPage = (out: string, file: string): Promise<string> =>
   readFile(join(out, file), 'utf8');
 
 /** A throwaway repo root with one built guide page that can host a film. */
-export const pageFixture = async (file: string) => {
+export const pageFixture = async (
+  file: string,
+): Promise<{ root: string; out: string; page: string }> => {
   const root = await mkdtemp(join(tmpdir(), 'guide-video-'));
   const out = join(root, 'out');
   await mkdir(join(out, 'guides'), { recursive: true });
@@ -125,11 +146,13 @@ export const pageFixture = async (file: string) => {
 };
 
 /** A throwaway repo root with the tracked video files and a built block-0a page. */
-export const fixture = async (withVideo: boolean) => {
+export const fixture = async (
+  withVideo: boolean,
+): Promise<{ root: string; out: string; page: string }> => {
   const { root, out, page } = await pageFixture('guides/p2-git.html');
   await copyGuideAssets(root);
   await writeFile(
-    join(root, GUIDE_VIDEO_DIR, 'video-manifest.json'),
+    join(root, GUIDE_VIDEO_DIR, VIDEO_MANIFEST_JSON),
     JSON.stringify({
       file: 'block-0a.mp4',
       sha256: sha256(mp4),
@@ -145,7 +168,11 @@ export const fixture = async (withVideo: boolean) => {
  * A throwaway repo root for a film with its own block folder: the tracked captions, chapters and
  * poster, a manifest with the fake mp4 and the built page that hosts the film.
  */
-export const partFilmFixture = async (spec: VideoSpec, file: string, withVideo: boolean) => {
+export const partFilmFixture = async (
+  spec: VideoSpec,
+  file: string,
+  withVideo: boolean,
+): Promise<{ root: string; out: string; page: string }> => {
   const { root, out, page } = await pageFixture(file);
   await copyGuideAssets(root);
   const dir = dirname(spec.manifest);
@@ -185,28 +212,39 @@ const chapterData = (slot?: string, sectionId?: string) => ({
   ]),
 });
 
+/**
+ * A link inside the player page: the player script checks `event.target instanceof Element`,
+ * so `Element` below answers with exactly the objects this factory made.
+ */
+const stubLinks = new WeakSet<object>();
+
+const createLinkChild = (href: string, location: URL) => {
+  const url = new URL(href, location).href;
+  const link = {
+    href: url,
+    closest: (selector: string) =>
+      selector === 'a[href]' ? { href: url, target: '', hasAttribute: () => false } : null,
+  };
+  stubLinks.add(link);
+  return link;
+};
+
+const LinkChild = {
+  [Symbol.hasInstance]: (value: unknown): boolean =>
+    typeof value === 'object' && value !== null && stubLinks.has(value),
+};
+
 const mountPlayer = (source: string, document: EventTarget, location: URL) => {
-  class LinkChild {
-    href: string;
-    constructor(href: string) {
-      this.href = new URL(href, location).href;
-    }
-    closest(selector: string) {
-      return selector === 'a[href]'
-        ? { href: this.href, target: '', hasAttribute: () => false }
-        : null;
-    }
-  }
   const clickLink = (href: string) => {
     const event = Object.assign(new Event('click', { bubbles: true }), { button: 0 });
-    Object.defineProperty(event, 'target', { value: new LinkChild(href) });
+    Object.defineProperty(event, 'target', { value: createLinkChild(href, location) });
     document.dispatchEvent(event);
   };
   runInNewContext(
     source,
     {
       document,
-      Node: { DOCUMENT_POSITION_FOLLOWING: 4 },
+      Node: { DOCUMENT_POSITION_FOLLOWING },
       location,
       Element: LinkChild,
       window: new EventTarget(),
@@ -218,20 +256,57 @@ const mountPlayer = (source: string, document: EventTarget, location: URL) => {
   return clickLink;
 };
 
-const createVideoStub = () =>
-  Object.assign(new EventTarget(), {
+/** The `<video>` the player drives: the play and pause methods flip the state of this very stub. */
+interface VideoStub extends EventTarget {
+  currentTime: number;
+  src: string;
+  paused: boolean;
+  textTracks: { kind: string; mode: string }[];
+  play: () => Promise<void>;
+  pause: () => void;
+}
+
+const createVideoStub = (): VideoStub => {
+  const video: VideoStub = Object.assign(new EventTarget(), {
     currentTime: 0,
     src: '',
     paused: true,
     textTracks: [{ kind: 'subtitles', mode: 'disabled' }],
-    play() {
-      this.paused = false;
+    play: () => {
+      video.paused = false;
       return Promise.resolve();
     },
-    pause() {
-      this.paused = true;
+    pause: () => {
+      video.paused = true;
     },
   });
+  return video;
+};
+
+/** A `<section>` the player builds: the fixture records what the player writes into it. */
+interface SectionStub {
+  id: string;
+  className: string;
+  innerHTML: string;
+  hidden: boolean;
+  setAttribute: () => undefined;
+  querySelector: (selector: string) => unknown;
+  querySelectorAll: () => unknown[];
+  scrollIntoView: (options: { block: string }) => number;
+}
+
+interface PlayerFixture {
+  clickLink: (href: string) => void;
+  sections: SectionStub[];
+  goalSections: SectionStub[];
+  extraSections: SectionStub[];
+  controls: { innerHTML: string }[];
+  links: { position: string; html: string }[];
+  scrolls: { block: string }[];
+  video: VideoStub;
+  watch: EventTarget;
+  disclosure: EventTarget & { open: boolean };
+}
 
 /** `above` is the tag of the heading that precedes the slot in the page, e.g. `H2`. */
 export const playerFixture = (
@@ -240,17 +315,20 @@ export const playerFixture = (
   hash = '',
   sectionId?: string,
   above?: string,
-) => {
+): PlayerFixture => {
   const links: { position: string; html: string }[] = [];
   const controls: { innerHTML: string }[] = [];
   const scrolls: { block: string }[] = [];
   const watch = new EventTarget();
   const again = Object.assign(new EventTarget(), { hidden: true });
+  const rowTargets = new Map<string, EventTarget>([
+    ['[data-watch]', watch],
+    ['[data-again]', again],
+  ]);
   const row = {
     className: '',
     innerHTML: '',
-    querySelector: (selector: string) =>
-      selector === '[data-watch]' ? watch : selector === '[data-again]' ? again : null,
+    querySelector: (selector: string): EventTarget | null => rowTargets.get(selector) ?? null,
   };
   const video = createVideoStub();
   const disclosure = Object.assign(new EventTarget(), { open: false });
@@ -258,7 +336,7 @@ export const playerFixture = (
     video,
     ...(!slot && { '.lesson-video__disclosure': disclosure }),
   };
-  const section = {
+  const section: SectionStub = {
     id: '',
     className: '',
     innerHTML: '',
@@ -268,12 +346,12 @@ export const playerFixture = (
     querySelectorAll: () => [chapterButton()],
     scrollIntoView: (options: { block: string }) => scrolls.push(options),
   };
-  const sections: (typeof section)[] = [];
+  const sections: SectionStub[] = [];
   const heading = { after: (node: typeof row) => controls.push(node) };
   const step = { id: 'test-step', querySelector: () => heading };
-  const goalSections: (typeof section)[] = [];
-  const extraSections: (typeof section)[] = [];
-  const anchor = { closest: () => ({ before: (node: typeof section) => sections.push(node) }) };
+  const goalSections: SectionStub[] = [];
+  const extraSections: SectionStub[] = [];
+  const anchor = { closest: () => ({ before: (node: SectionStub) => sections.push(node) }) };
   const data = chapterData(slot, sectionId);
   const location = new URL(hash, 'file:///course/guides/p2-git.html');
   const document = Object.assign(new EventTarget(), {
@@ -283,26 +361,30 @@ export const playerFixture = (
       if (tag === 'div') return row;
       throw new Error(`Unexpected player element: ${tag}`);
     },
-    getElementById: (id: string) =>
-      id === slot
-        ? { querySelector: () => ({ after: (node: typeof section) => extraSections.push(node) }) }
-        : id === 'work-steps'
-          ? anchor
-          : null,
-    querySelector: (selector: string) =>
-      selector === '.lesson-goal'
-        ? { append: (node: typeof section) => goalSections.push(node) }
-        : selector === '.lesson-goal__links'
-          ? {
-              insertAdjacentHTML: (position: string, html: string) =>
-                links.push({ position, html }),
-            }
-          : null,
+    getElementById: (id: string) => {
+      if (id === slot)
+        return {
+          querySelector: () => ({ after: (node: SectionStub) => extraSections.push(node) }),
+        };
+      if (id === 'work-steps') return anchor;
+      return null;
+    },
+    querySelector: (selector: string) => {
+      if (selector === '.lesson-goal')
+        return { append: (node: SectionStub) => goalSections.push(node) };
+      if (selector === '.lesson-goal__links')
+        return {
+          insertAdjacentHTML: (position: string, html: string) => links.push({ position, html }),
+        };
+      return null;
+    },
     querySelectorAll: (selector: string) => {
       if (selector === 'script[id^="guide-video-chapters"]') return [data];
       if (selector === '#work-steps .step-list > li') return [step];
       if (selector === 'h1, h2, h3, h4, h5, h6')
-        return above ? [{ tagName: above, compareDocumentPosition: () => 4 }] : [];
+        return above
+          ? [{ tagName: above, compareDocumentPosition: () => DOCUMENT_POSITION_FOLLOWING }]
+          : [];
       throw new Error(`Unexpected player selector: ${selector}`);
     },
   });
@@ -324,16 +406,15 @@ export const playerFixture = (
 export const placeFilm = async (
   root: string,
   spec: VideoSpec,
-  file: string,
-  bytes: Buffer,
-  audio?: string,
-) => {
+  film: { file: string; bytes: Buffer; audio?: string | undefined },
+): Promise<void> => {
+  const { file, bytes, audio } = film;
   for (const path of [spec.manifest, spec.vtt, spec.chapters])
     await mkdir(dirname(join(root, path)), { recursive: true });
   await mkdir(join(root, GUIDE_VIDEO_DIR), { recursive: true });
   await cp(resolve(GUIDE_VIDEO_DIR), join(root, GUIDE_VIDEO_DIR), {
     recursive: true,
-    filter: (path) => !path.endsWith('.mp4') && !path.endsWith('video-manifest.json'),
+    filter: (path) => !path.endsWith('.mp4') && !path.endsWith(VIDEO_MANIFEST_JSON),
   });
   await writeFile(
     join(root, spec.manifest),

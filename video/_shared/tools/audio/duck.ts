@@ -45,7 +45,7 @@ function parseOptions(args: string[]): DuckOptions {
   const number = (name: string, fallback: number): number => {
     const raw = values.get(name);
     const value = raw === undefined ? fallback : Number(raw);
-    if (!Number.isFinite(value)) throw new Error(`Invalid number for ${name}: ${raw}`);
+    if (!Number.isFinite(value)) throw new Error(`Invalid number for ${name}: ${String(raw)}`);
     return value;
   };
 

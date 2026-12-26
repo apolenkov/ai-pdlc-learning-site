@@ -4,6 +4,8 @@ pre-commit:
     # Real corporate addresses, mail and names never enter Git; stop list outside the repository (README).
     - name: corp-guard
       run: node scripts/gates/corp-guard/corp-guard.ts pre-commit
+    - name: language
+      run: node --run lang:check -- --staged
     - name: filenames
       run: node --run ls-lint
     # The copied standard is hash-pinned: an edit to standards/ stops the commit here.

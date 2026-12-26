@@ -91,8 +91,7 @@ await test('landing-route: манифест совпадает с MEDIA.sha256, 
       String(entry.sha256),
     ]),
   );
-  for (const [file, sum] of sums) {
-    if (file.startsWith('./film/renders/')) continue;
+  for (const [file, sum] of [...sums].filter(([file]) => !file.startsWith('./film/renders/'))) {
     const actual =
       archived.get(file) ??
       createHash('sha256')
@@ -194,8 +193,7 @@ const voiceClock = (
 const recordCalls = (
   id: string,
   t: (phrase: string, occurrence?: number) => number,
-  dur: number,
-  rects: Record<string, unknown>,
+  scene: { dur: number; rects: Record<string, unknown> },
 ): RecordedCall[] => {
   const calls: RecordedCall[] = [];
   const tlStub: Record<string, (...args: unknown[]) => unknown> = {
@@ -220,10 +218,10 @@ const recordCalls = (
       querySelector: () => ({ setAttribute: () => undefined }),
     }),
   };
-  const PageWin = { R: rects, grow: (r: unknown): unknown => r, begin: (): unknown => W };
+  const PageWin = { R: scene.rects, grow: (r: unknown): unknown => r, begin: (): unknown => W };
   vm.runInNewContext(read(`film/work/scenes/${id}.js`), {
     t,
-    DUR: dur,
+    DUR: scene.dur,
     L: {},
     S: {},
     tl: tlStub,
@@ -232,6 +230,31 @@ const recordCalls = (
     W,
   });
   return calls;
+};
+
+/** Callouts adjacent by `at` are never visible together: the previous one fades out before the next appears. */
+const assertCalloutsDoNotOverlap = (id: string, calls: RecordedCall[], fade: number): void => {
+  const what = `сцена ${id}`;
+  const placed: { text: string; at: number; until: number | undefined }[] = [];
+  for (const c of calls) {
+    assert.equal(typeof c.at, 'number', `${what}: выноска «${c.text}» без at`);
+    placed.push({ text: c.text, at: Number(c.at), until: c.until });
+  }
+  placed.sort((a, b) => a.at - b.at);
+  for (let i = 0; i + 1 < placed.length; i++) {
+    const prev = placed[i];
+    const next = placed[i + 1];
+    assert.ok(prev && next);
+    assert.equal(
+      typeof prev.until,
+      'number',
+      `${what}: «${prev.text}» без until — такая выноска может быть только последней`,
+    );
+    assert.ok(
+      Number(prev.until) + fade <= next.at + 1e-6,
+      `сцена ${id}: «${prev.text}» гаснет с ${String(r3(Number(prev.until)))} до ${String(r3(Number(prev.until) + fade))} с, «${next.text}» появляется в ${String(r3(next.at))} с`,
+    );
+  }
 };
 
 await test('landing-route: выноски сцены не видны одновременно', () => {
@@ -247,35 +270,14 @@ await test('landing-route: выноски сцены не видны однов�
     const what = `сцена ${id}`;
     const dur = durationsByN.get(n);
     assert.equal(typeof dur, 'number', `${what}: нет duration в scenes.json`);
-    const calls = recordCalls(id, voiceClock(id, what), Number(dur), rects);
+    const calls = recordCalls(id, voiceClock(id, what), { dur: Number(dur), rects });
 
     // The stub did not come out empty: the scene has callouts.
     assert.ok(
       calls.length >= 3,
       `${what}: ожидалось не меньше 3 выносок, записано ${String(calls.length)}`,
     );
-
-    // Callouts adjacent by at are never visible at the same time.
-    const placed: { text: string; at: number; until: number | undefined }[] = [];
-    for (const c of calls) {
-      assert.equal(typeof c.at, 'number', `${what}: выноска «${c.text}» без at`);
-      placed.push({ text: c.text, at: Number(c.at), until: c.until });
-    }
-    placed.sort((a, b) => a.at - b.at);
-    for (let i = 0; i + 1 < placed.length; i++) {
-      const prev = placed[i];
-      const next = placed[i + 1];
-      assert.ok(prev && next);
-      assert.equal(
-        typeof prev.until,
-        'number',
-        `${what}: «${prev.text}» без until — такая выноска может быть только последней`,
-      );
-      assert.ok(
-        Number(prev.until) + fade <= next.at + 1e-6,
-        `сцена ${id}: «${prev.text}» гаснет с ${String(r3(Number(prev.until)))} до ${String(r3(Number(prev.until) + fade))} с, «${next.text}» появляется в ${String(r3(next.at))} с`,
-      );
-    }
+    assertCalloutsDoNotOverlap(id, calls, fade);
   }
 });
 

@@ -20,7 +20,9 @@ const RATIONALE_IN_HERO: ReadonlySet<GuideId> = new Set(['3-star', '4-team', '4-
 
 /** The lesson body as the course data says it, before the typography of commands. */
 export const renderLessonBody = (content: GuideContent, id: GuideId, supplement: string): string =>
-  markGuideResourceLinks(renderGuideBody(content, id, supplement, RATIONALE_IN_HERO.has(id)));
+  markGuideResourceLinks(
+    renderGuideBody(content, id, { supplement, rationaleInHero: RATIONALE_IN_HERO.has(id) }),
+  );
 
 export const renderLesson = (content: GuideContent, id: GuideId, supplement: string): Lesson => {
   const stage = content.stages[id];

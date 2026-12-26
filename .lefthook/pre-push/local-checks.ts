@@ -1,9 +1,10 @@
 // The pre-push gate. A script job: Lefthook skips a run job when the pushed commits change no file
 // (an empty commit), and its message would go out unchecked; a script job runs on every push.
 // Lefthook passes the remote name and address as arguments and, with use_stdin, the ref lines Git sends.
-import { spawn } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
+import { TEST_PARTS } from '../../scripts/gates/coverage-parts.ts';
 import { verifyPushTree } from '../../scripts/gates/repository/pre-push-tree.ts';
 
 export interface Step {
@@ -15,6 +16,8 @@ export interface Step {
 /** A named group of full-check steps: `npm run check:full:<name>` runs one part on its own. */
 export interface Part {
   name: string;
+  /** Parts of one lane run one after another, in part order; the lanes run side by side. */
+  lane: 'tests' | 'site';
   steps: Step[];
 }
 
@@ -42,26 +45,35 @@ export const gateSteps = (remote: string, address: string): Step[] => [
   { argv: script('gates/repository/pre-push-commitlint.ts', remote, address), refs: true },
 ];
 
-// The full check splits into parts of at most ten minutes each. Parts run two at a time:
-// a part runs its own steps in order, and no two parts write the same build directory,
-// temporary directory or port — the tests keep scratch in mkdtemp folders and listen on port 0,
-// only the site part writes dist/, and only the tests part instruments coverage.
+const testParts = Array.from({ length: TEST_PARTS }, (_, index): Part => {
+  const suite: Step = { argv: ['npm', 'run', 'test:part', String(index + 1)] };
+  return {
+    name: `tests-${String(index + 1)}`,
+    lane: 'tests',
+    steps: index === 0 ? [npm('lang:check'), npm('standards:verify'), suite] : [suite],
+  };
+});
+
+// The full check targets ten minutes per part, without enforcing a timeout. The two lanes run side by side
+// and share no build directory, temporary directory or port — the tests keep scratch in mkdtemp folders and
+// listen on port 0, and only the site part writes dist/. The test parts follow one another, so the browser
+// tests of two parts do not compete for the processor, and coverage reads the data of all of them afterwards.
 // check-full.ts runs the parts; a part of its own is an npm script named by the part.
 export const fullParts = (output: string | undefined): Part[] => [
-  {
-    name: 'tests',
-    steps: [npm('standards:verify'), npm('test:coverage')],
-  },
+  ...testParts,
+  { name: 'coverage', lane: 'tests', steps: [npm('test:coverage:report')] },
   {
     name: 'stages',
+    lane: 'site',
     steps: [
-      // The stage kit unit tests that run on plain Node; a kit file that needs a package of its own waits
-      // until the kit has its npm ci, and is then added to test:stages.
+      // The kits run after a root install. The requirements tests use the root tsx dependency
+      // to resolve their TypeScript sources through the kit's .js import paths.
       npm('test:stages'),
     ],
   },
   {
     name: 'site',
+    lane: 'site',
     steps: [
       npm('build:site'),
       // The site just built (PAGES_OUTPUT_DIR or dist/site): no outside request, marker or internal name. The names
@@ -107,15 +119,18 @@ const runPool = async (
   return results;
 };
 
-/** Full-check parts, two at a time; a failing part does not stop the others, the first failure wins. */
-export const runParts = async (
-  parts: readonly Part[],
-  env: NodeJS.ProcessEnv,
-  limit = 2,
-): Promise<number> => {
-  const codes = await runPool(
-    parts.map((part) => async () => runSteps(part.steps, env)),
-    limit,
+/** Full-check parts, lane by lane; a failing part does not stop the others, the first failure wins. */
+export const runParts = async (parts: readonly Part[], env: NodeJS.ProcessEnv): Promise<number> => {
+  const lanes = [...Map.groupBy(parts, (part) => part.lane).values()];
+  const codes = await Promise.all(
+    lanes.map(async (lane) => {
+      let failure = 0;
+      for (const part of lane) {
+        const code = await runSteps(part.steps, env);
+        if (failure === 0) failure = code;
+      }
+      return failure;
+    }),
   );
   return codes.find((code) => code !== 0) ?? 0;
 };
@@ -159,6 +174,49 @@ const run = async (): Promise<number> => {
   return failure ?? (treeMatches(refs) ? 0 : 1);
 };
 
+const historyOutputLimit = 67_108_864; // 64 MiB per output stream.
+
+// Git warnings can leave the history reader with no patches and a successful exit code.
+const scanHistory = (args: string[], env: NodeJS.ProcessEnv): Promise<number> =>
+  new Promise((resolve) => {
+    const parameters = `${env.GIT_CONFIG_PARAMETERS ?? ''} 'color.diff=false'`.trimStart();
+    execFile(
+      'gitleaks',
+      args,
+      { maxBuffer: historyOutputLimit, env: { ...env, GIT_CONFIG_PARAMETERS: parameters } },
+      (error, stdout, stderr) => {
+        if (error && typeof error.code !== 'number') {
+          console.error('gate: gitleaks:', error.message);
+          resolve(1);
+          return;
+        }
+        process.stdout.write(stdout);
+        process.stderr.write(stderr);
+        const incomplete =
+          stdout.includes('stderr is not empty') || stderr.includes('stderr is not empty');
+        resolve(error || incomplete ? 1 : 0);
+      },
+    );
+  });
+
+const runStep = (step: Step, env: NodeJS.ProcessEnv, refs: string): Promise<number> => {
+  const [command, ...args] = step.argv;
+  if (command === 'gitleaks' && args[0] === 'git') return scanHistory(args, env);
+  const child = spawn(command, args, {
+    env,
+    stdio: [step.refs ? 'pipe' : 'ignore', 'inherit', 'inherit'],
+  });
+  return new Promise<number>((resolve) => {
+    child.on('error', (error) => {
+      console.error(`gate: ${command}: ${error.message}`);
+      resolve(1);
+    });
+    child.on('close', (code) => resolve(code ?? 1));
+    child.stdin?.on('error', () => resolve(1));
+    child.stdin?.end(`${refs}\n`);
+  });
+};
+
 export const runSteps = async (
   steps: Step[],
   env: NodeJS.ProcessEnv,
@@ -167,19 +225,7 @@ export const runSteps = async (
   for (const step of steps) {
     const start = performance.now();
     const [command, ...args] = step.argv;
-    const child = spawn(command, args, {
-      env,
-      stdio: [step.refs ? 'pipe' : 'ignore', 'inherit', 'inherit'],
-    });
-    const status = await new Promise<number>((resolve) => {
-      child.on('error', (error) => {
-        console.error(`gate: ${command}: ${error.message}`);
-        resolve(1);
-      });
-      child.on('close', (code) => resolve(code ?? 1));
-      child.stdin?.on('error', () => resolve(1));
-      child.stdin?.end(`${refs}\n`);
-    });
+    const status = await runStep(step, env, refs);
     // Never log remote arguments.
     const label = command === 'node' ? args[0] : step.argv.join(' ');
     console.error(

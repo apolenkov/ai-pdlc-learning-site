@@ -7,11 +7,11 @@ const owned = <T extends Element>(figure: HTMLElement, selector: string): T[] =>
 /** What a sighted reader sees on a pick; the lines of a drawn card are separate words, not one glued string. */
 const visibleText = (pick: HTMLElement): string => {
   const lines = [...pick.querySelectorAll('text')].map((line) => line.textContent);
-  return (lines.length ? lines.join(' ') : (pick.textContent ?? '')).trim().replace(/\s+/gu, ' ');
+  return (lines.length ? lines.join(' ') : pick.textContent).trim().replace(/\s+/gu, ' ');
 };
 const show = (panes: HTMLElement[], key: string): void => {
   panes.forEach((pane) => {
-    pane.hidden = pane.dataset.pane !== key;
+    Object.assign(pane, { hidden: pane.dataset.pane !== key });
   });
 };
 
@@ -26,6 +26,26 @@ const reveal = (pick: HTMLElement, panes: HTMLElement[]): void => {
     });
 };
 
+/** The label a sighted reader sees is folded into the screen-reader name, never replaces it. */
+const mergeVisibleLabel = (pick: HTMLElement): void => {
+  const visibleLabel = visibleText(pick);
+  const description = pick.getAttribute('aria-label');
+  if (visibleLabel && description && !description.includes(visibleLabel))
+    pick.setAttribute('aria-label', `${visibleLabel} · ${description}`);
+};
+
+/** A drawn card that is not a button gets the button role, focus and keyboard activation. */
+const asButton = (pick: HTMLElement, activate: () => void): void => {
+  if (pick instanceof HTMLButtonElement) return;
+  pick.setAttribute('role', 'button');
+  pick.setAttribute('tabindex', '0');
+  pick.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    activate();
+  });
+};
+
 const enhancePicker = (figure: HTMLElement, panes: HTMLElement[]): void => {
   const picks = owned<HTMLElement>(figure, '[data-pick]');
   if (
@@ -33,36 +53,28 @@ const enhancePicker = (figure: HTMLElement, panes: HTMLElement[]): void => {
     picks.some((pick) => !panes.some((pane) => pane.dataset.pane === pick.dataset.pick))
   )
     return;
-  const select = (pick: HTMLElement) => {
-    show(panes, pick.dataset.pick!);
+  const select = (pick: HTMLElement): void => {
+    const key = pick.dataset.pick;
+    if (key === undefined) return;
+    show(panes, key);
     // A card is drawn twice: in the picture and in its phone view.
     picks.forEach((item) => {
-      item.setAttribute('aria-pressed', String(item.dataset.pick === pick.dataset.pick));
+      item.setAttribute('aria-pressed', String(item.dataset.pick === key));
     });
   };
   picks.forEach((pick) => {
-    const visibleLabel = visibleText(pick);
-    const description = pick.getAttribute('aria-label');
-    if (visibleLabel && description && !description.includes(visibleLabel)) {
-      pick.setAttribute('aria-label', `${visibleLabel} · ${description}`);
-    }
-    if (!(pick instanceof HTMLButtonElement)) {
-      pick.setAttribute('role', 'button');
-      pick.setAttribute('tabindex', '0');
-      pick.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          select(pick);
-        }
-      });
-    }
+    mergeVisibleLabel(pick);
+    asButton(pick, () => {
+      select(pick);
+    });
     pick.addEventListener('click', () => {
       select(pick);
       reveal(pick, panes);
     });
   });
   figure.classList.add('is-enhanced');
-  select(picks.find((pick) => pick.getAttribute('aria-pressed') === 'true') ?? picks[0]!);
+  const first = picks.find((pick) => pick.getAttribute('aria-pressed') === 'true') ?? picks[0];
+  if (first) select(first);
 };
 
 /**
@@ -82,35 +94,49 @@ export const keepInPlace = (
   if (moved !== 0) scroll(moved);
 };
 
-const enhanceStepper = (figure: HTMLElement, panes: HTMLElement[]): void => {
+/** A step button moves the index and keeps the button under the finger when panes change height. */
+const wireStep = (button: HTMLButtonElement, move: () => void, update: () => void): void => {
+  button.addEventListener('click', () => {
+    move();
+    keepInPlace(button, update);
+  });
+};
+
+/** The stepper works only when both buttons and the count exist on the figure. */
+const stepperControls = (
+  figure: HTMLElement,
+): [HTMLButtonElement, HTMLButtonElement, HTMLElement] | null => {
   const prev = owned<HTMLButtonElement>(figure, 'button[data-step-prev]')[0];
   const next = owned<HTMLButtonElement>(figure, 'button[data-step-next]')[0];
   const count = owned<HTMLElement>(figure, '[data-step-count]')[0];
+  return prev && next && count ? [prev, next, count] : null;
+};
+
+const enhanceStepper = (figure: HTMLElement, panes: HTMLElement[]): void => {
+  const controls = stepperControls(figure);
+  if (!controls) return;
+  const [prev, next, count] = controls;
   const ordered = [...panes].sort((a, b) => Number(a.dataset.pane) - Number(b.dataset.pane));
-  if (
-    !prev ||
-    !next ||
-    !count ||
-    ordered.some((pane, index) => pane.dataset.pane !== String(index + 1))
-  )
-    return;
+  if (ordered.some((pane, index) => pane.dataset.pane !== String(index + 1))) return;
   let index = 0;
   const update = () => {
-    show(panes, ordered[index]!.dataset.pane!);
+    const pane = ordered[index];
+    if (pane?.dataset.pane === undefined) return;
+    show(panes, pane.dataset.pane);
     count.textContent = `${index + 1} of ${ordered.length}`;
     prev.disabled = index === 0;
     next.disabled = index === ordered.length - 1;
   };
   count.setAttribute('aria-live', 'polite');
   count.setAttribute('aria-atomic', 'true');
-  prev.addEventListener('click', () => {
+  const back = (): void => {
     index = Math.max(0, index - 1);
-    keepInPlace(prev, update);
-  });
-  next.addEventListener('click', () => {
+  };
+  const forward = (): void => {
     index = Math.min(ordered.length - 1, index + 1);
-    keepInPlace(next, update);
-  });
+  };
+  wireStep(prev, back, update);
+  wireStep(next, forward, update);
   figure.classList.add('is-enhanced');
   update();
 };

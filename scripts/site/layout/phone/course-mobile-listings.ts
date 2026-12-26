@@ -2,8 +2,7 @@ import assert from 'node:assert/strict';
 
 import type { Page } from 'puppeteer-core';
 
-// Named steps keep the check from passing when either kind of listing disappears.
-/** A listing may hug its text, but not shrink to a sliver of the column. */
+// A listing may hug its text, but not shrink to a sliver of the column.
 const MIN_EXAMPLE_SHARE = 0.5;
 const CELL_TOLERANCE = 0.5;
 const MIN_CELL_WIDTH = 150;
@@ -16,16 +15,22 @@ const META_DESKTOP_WIDTH = 1280;
 const VIEWPORT_HEIGHT = 900;
 const DESKTOP_HEIGHT = 1000;
 
-const pairedSteps: Record<string, number[]> = {
-  'guides/s1-git.html': [5],
-  'guides/s2-review.html': [2, 7],
-  'guides/s3-openspec.html': [6, 7, 8, 9],
-  'guides/d1-delivery.html': [2],
-  'guides/s4-product.html': [10],
-  'guides/s4-team.html': [4],
-  'guides/s4a-new.html': [5],
-  'guides/s4b-legacy.html': [6],
-};
+// Named steps keep the check from passing when either kind of listing disappears.
+/** Route and its step numbers where commands and examples come in pairs, numbered as on the page. */
+const PAIRED_STEPS: readonly (readonly [route: string, steps: string])[] = [
+  ['guides/s1-git.html', '5'],
+  ['guides/s2-review.html', '2, 7'],
+  ['guides/s3-openspec.html', '6, 7, 8, 9'],
+  ['guides/d1-delivery.html', '2'],
+  ['guides/s4-product.html', '10'],
+  ['guides/s4-team.html', '4'],
+  ['guides/s4a-new.html', '5'],
+  ['guides/s4b-legacy.html', '6'],
+];
+const toSteps = (list: string): number[] => list.split(', ').map(Number);
+const pairedSteps: Record<string, number[]> = Object.fromEntries(
+  PAIRED_STEPS.map(([route, steps]) => [route, toSteps(steps)]),
+);
 
 interface Edges {
   left: number;
@@ -66,7 +71,8 @@ const assertBranchCommandResult = (result: BranchCommandsResult, label: string):
 const assertBranchCommands = async (page: Page, file: string, width: number): Promise<void> => {
   const label = `B12: ${file} #step-03 at ${width}px`;
   const result = await page.$eval('#step-03', (step) => {
-    const extras = step.querySelector<HTMLDetailsElement>('details.step-additional')!;
+    const extras = step.querySelector<HTMLDetailsElement>('details.step-additional');
+    if (!extras) throw new Error('step 3 has no collapsed extras');
     const wasOpen = extras.open;
     extras.open = true;
     const edges = (el: Element) => {
@@ -74,7 +80,8 @@ const assertBranchCommands = async (page: Page, file: string, width: number): Pr
       return { left, right };
     };
     const items = [...extras.querySelectorAll('ol > li')];
-    const request = step.querySelector('.step-actions > li:last-child')!;
+    const request = step.querySelector('.step-actions > li:last-child');
+    if (!request) throw new Error('step 3 has no action item');
     const found = {
       extras: edges(extras),
       listings: items.map((item) => [...item.querySelectorAll('pre')].map(edges)),
@@ -168,8 +175,11 @@ const assertSoloExampleValues = (solo: SoloExample, context: ListingContext): vo
 
 const assertSoloExample = async (context: ListingContext): Promise<void> => {
   const solo = await context.page.$eval('#step-01 .step-instructions', (instructions) => {
-    const list = instructions.querySelector('.step-actions')!.getBoundingClientRect();
-    const example = instructions.querySelector(':scope > .step-example')!;
+    const actions = instructions.querySelector('.step-actions');
+    if (!actions) throw new Error('step 1 has no action list');
+    const list = actions.getBoundingClientRect();
+    const example = instructions.querySelector(':scope > .step-example');
+    if (!example) throw new Error('step 1 has no standalone example');
     const { left, right } = example.getBoundingClientRect();
     const { direction } = getComputedStyle(instructions);
     const isRightToLeft = direction === 'rtl';
@@ -231,7 +241,8 @@ const assertChangePlanTable = async (page: Page): Promise<void> => {
   const bounds = await page.$eval(
     '.intent-plan-table-scroll[role="region"][aria-label]',
     (wrapper) => {
-      const id = wrapper.querySelector('table tbody tr:first-child td:first-child')!;
+      const id = wrapper.querySelector('table tbody tr:first-child td:first-child');
+      if (!id) throw new Error('the change plan table has no first cell');
       const range = document.createRange();
       range.selectNodeContents(id);
       const style = getComputedStyle(id);
@@ -266,12 +277,16 @@ const isListingWidth = (width: number): boolean =>
   [PHONE_WIDTH, TABLET_WIDTH, DESKTOP_WIDTH].includes(width);
 
 const assertZachemDiagram = async (page: Page, width: number): Promise<void> => {
-  const diagram = await page.$eval('svg[aria-labelledby~="intro-9-title"]', (svg) => ({
-    drawn: svg.checkVisibility(),
-    listed: svg.ownerDocument.querySelector('#intro-9-title-flow')?.checkVisibility() ?? false,
-    viewport: svg.parentElement!.clientWidth,
-    scroll: svg.parentElement!.scrollWidth,
-  }));
+  const diagram = await page.$eval('svg[aria-labelledby~="intro-9-title"]', (svg) => {
+    const frame = svg.parentElement;
+    if (!frame) throw new Error('the intro diagram has no frame');
+    return {
+      drawn: svg.checkVisibility(),
+      listed: svg.ownerDocument.querySelector('#intro-9-title-flow')?.checkVisibility() ?? false,
+      viewport: frame.clientWidth,
+      scroll: frame.scrollWidth,
+    };
+  });
   if (width === DESKTOP_WIDTH) {
     assert.ok(diagram.drawn && !diagram.listed, 'A6: a wide screen shows the drawing');
     assert.ok(diagram.scroll <= diagram.viewport + 1, 'A6: the whole route fits at 1440 px');

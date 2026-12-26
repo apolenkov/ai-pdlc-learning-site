@@ -7,6 +7,8 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };
+
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
 const commonPath = [
@@ -73,7 +75,7 @@ export const GOALS: Record<string, [string, string]> = {
 };
 
 /** Numbering comes from the route; links by id don't depend on the visible prep number or branch. */
-export const stops = (cn = loadNames(), route = loadRoute()) => {
+const buildStops = (cn: Names, route: Step[]) => {
   if (!Array.isArray(route) || !route.some((r) => r.id === 'delivery'))
     throw new Error('route-steps.json: нет практикума (delivery)');
   const mk = (r: Step) => ({
@@ -113,6 +115,10 @@ export const stops = (cn = loadNames(), route = loadRoute()) => {
   return { steps, branches, extras, groups: cn.groups };
 };
 
+export type StopsResult = ReturnType<typeof buildStops>;
+export const stops = (cn: Names = loadNames(), route: Step[] = loadRoute()): StopsResult =>
+  buildStops(cn, route);
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const id = process.argv[2];
   if (!id || !GOALS[id])
@@ -130,7 +136,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const data = { version: 2, steps, branches, groups, here: here.id, goal, goalAnchor };
   const posterPath = `${root}/compositions/scene-poster.html`;
   const posterDuration = existsSync(posterPath)
-    ? Number(readFileSync(posterPath, 'utf8').match(/data-duration="([\d.]+)"/)?.[1])
+    ? Number(/data-duration="([\d.]+)"/.exec(readFileSync(posterPath, 'utf8'))?.[1])
     : 0;
   if (!Number.isFinite(posterDuration) || posterDuration < 0)
     throw new Error('Некорректная длительность титульной карточки');
@@ -253,19 +259,17 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   console.log(`scene-0m.html: ${here.num} ${here.title}, ${entry.duration} с`);
 }
 
-type Step = {
+interface Step {
   id: string;
   number: string;
   title: string;
   group: string;
   course?: string;
   branchOf?: string | null;
-};
-type Names = {
+}
+interface Names {
   branches?: { id: string; of: string }[];
   extras?: { id: string; after: string; title: string; short?: string; gain?: string }[];
   groups: unknown;
   guides: Record<string, { gain?: string }>;
-};
-
-declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };
+}

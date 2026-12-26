@@ -84,6 +84,13 @@ await test('workflow steps carry no dead event conditions', async () => {
   }
 });
 
+await test('manual source checks enforce contributor language', async () => {
+  const workflow = await document('.github/workflows/checks.yml');
+  const steps = workflow.getIn(['jobs', 'source-checks', 'steps']);
+  assert.ok(isSeq(steps));
+  assert.ok(steps.items.some((step) => isMap(step) && step.get('run') === 'npm run lang:check'));
+});
+
 const readCommitRangeStep = async (): Promise<string> => {
   const workflow = await document('.github/workflows/checks.yml');
   const inputs = workflow.getIn(['on', 'workflow_dispatch', 'inputs']);
@@ -236,4 +243,21 @@ await test('the Pages workflow keeps the build job name', async () => {
   const build = jobs.get('build');
   assert.ok(isMap(build));
   assert.equal(build.get('if'), undefined);
+});
+
+await test('Pages publication tests use the result reporter and measured minimum', async () => {
+  const workflow = await document('.github/workflows/pages.yml');
+  const steps = workflow.getIn(['jobs', 'build', 'steps']);
+  assert.ok(isSeq(steps));
+  const step = steps.items.find((item) => isMap(item) && item.get('name') === 'Publication tests');
+  assert.ok(isMap(step));
+  assert.equal(step.getIn(['env', 'TEST_MIN_EXECUTED']), '45');
+  const run = text(step.get('run'));
+  assert.match(run, /--test-reporter=\.\/scripts\/gates\/test-run-reporter\.ts/u);
+  for (const file of [
+    'scripts/site/build/build-learning-pages.test.ts',
+    'scripts/gates/published/site-requests.test.ts',
+    'scripts/site/build/pages/pages-publication.test.ts',
+  ])
+    assert.ok(run.includes(file), file);
 });

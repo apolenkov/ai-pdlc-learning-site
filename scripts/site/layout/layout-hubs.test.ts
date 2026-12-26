@@ -28,7 +28,8 @@ const rule = (css: string, selector: string): string => {
   const escaped = selector.replaceAll(/[.*+?^${}()|[\]\\]/gu, '\\$&');
   const match = new RegExp(`(?:^|[}\\n])\\s*${escaped}\\s*\\{([^}]*)\\}`, 'u').exec(css);
   assert.ok(match, `no rule ${selector}`);
-  return match[1]!;
+  const [, body = ''] = match;
+  return body;
 };
 
 await test('the root crumb leads to the seven stages on the home page', () => {
@@ -98,11 +99,12 @@ await test('SDD deck: subtitle, links, matrix columns, level cards and callouts 
     '#32: the bottom link absorbs free space',
   );
   for (const slide of [4, 5]) {
-    const section = html.split(`id="slide-${slide}"`)[1]!.split(`id="slide-${slide + 1}"`)[0]!;
+    const afterSlide = html.split(`id="slide-${slide}"`)[1] ?? '';
+    const section = afterSlide.split(`id="slide-${slide + 1}"`)[0] ?? '';
     const cards = [...section.matchAll(/<article class="level-card[^"]*">([^]*?)<\/article>/gu)];
     assert.equal(cards.length, 3);
-    for (const [, content] of cards)
-      assert.match(content!, /<\/div>\s*<a class="guide-link"[^>]*>[^]*?<\/a>\s*$/u);
+    for (const [, content = ''] of cards)
+      assert.match(content, /<\/div>\s*<a class="guide-link"[^>]*>[^]*?<\/a>\s*$/u);
   }
   assert.match(html, /\.level-actions a \{ color: var\(--color-green\);/u, '#33');
   assert.match(html, /\.bottleneck-callout p \{[^}]*font-weight: 450;/u, '#34');
@@ -166,7 +168,7 @@ await test('calculator: the empty result reads at body size and readiness marker
     'the dash before calculation is body-size text',
   );
   assert.equal(initial.outputColor, 'rgb(98, 104, 98)');
-  assert.match(initial.context ?? '', /Платёж появится после расчёта\./u);
+  assert.match(initial.context, /Платёж появится после расчёта\./u);
   assert.equal(initial.contextSize, 18, 'the empty-result caption is lead text');
   assert.equal(initial.strip, 'none', 'the input summary waits for a calculation');
   assert.equal(initial.eyebrow, 'none');

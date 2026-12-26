@@ -1,14 +1,14 @@
-# Режиссёрский бриф сцены
+# Director's scene brief
 
-Файл `film/briefs/scene-NN.md` на каждую пересобираемую сцену; пишет автор до композиции, исполнитель сцены строит по нему и по `motion-rules.md`, `brand-spec.md`. Не больше страницы.
+For each scene being rebuilt, the author writes `film/briefs/scene-NN.md` before composition. The scene builder follows the brief, `motion-rules.md` and `brand-spec.md`. Keep it to one page.
 
 ```
-# Сцена NN — <название> (<длительность> с, речь <с>)
-Зритель должен понять: <одна фраза>
-Смотреть первым: <элемент и момент по фразе речи>
-Было → стало: <что меняется на экране, если сцена про сравнение>
-Ритм: <биты по фразам: «фраза» → что появляется, вид входа, сколько держится>
-Скетч/схема/карточка: <из assets/sketches или kit-компонент>
-Не делать: <конкретный запрет из motion-rules.md, который здесь опасен>
-Проверка кадров: <секунды для контактного листа>
+# Scene NN — <title> (<duration> s, speech <s>)
+What the viewer should understand: <one sentence>
+Look here first: <element and cue in the narration>
+Before → after: <what changes on screen for a comparison>
+Rhythm: <beats by phrase, "phrase" → what appears, type of entrance, hold time>
+Sketch/diagram/card: <from assets/sketches or a kit component>
+Avoid: <a specific pitfall from motion-rules.md relevant to this scene>
+Frame check: <times in seconds for the contact sheet>
 ```

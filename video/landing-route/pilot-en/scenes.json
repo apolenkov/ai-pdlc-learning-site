@@ -13,8 +13,8 @@
       "W.call(\"Course home\", { to: [H.x, H.y], side: \"above\", align: \"l\", gap: 14, at: a + 0.1, until: t(\"Один\") - 0.3 });"
     ],
     [
-      "W.call(\"Один маршрут\", { to: [H.x + H.w / 2, H.y], side: \"above\", gap: 14, at: m, until: t(\"работающего\") - 0.4 });   // fades 0.3 s early and leaves before «До результата»: the plates sit side by side. allow-cyrillic: on-screen plate text",
-      "W.call(\"One path\", { to: [H.x + H.w / 2, H.y], side: \"above\", gap: 14, at: m, until: t(\"работающего\") - 0.4 });   // fades 0.3 s early and leaves before «До результата»: the plates sit side by side. allow-cyrillic: on-screen plate text"
+      "W.call(\"Один маршрут\", { to: [H.x + H.w / 2, H.y], side: \"above\", gap: 14, at: m, until: t(\"работающего\") - 0.4 });   // fade 0.3 s early and leave before \"To the result\" because the plates sit side by side",
+      "W.call(\"One path\", { to: [H.x + H.w / 2, H.y], side: \"above\", gap: 14, at: m, until: t(\"работающего\") - 0.4 });   // fade 0.3 s early and leave before \"To the result\" because the plates sit side by side"
     ],
     [
       "W.call(\"До результата\", { to: [H.x + H.w, H.y], side: \"above\", align: \"r\", gap: 14, at: w, until: t(\"Выберите\") - 0.25 });",
@@ -91,8 +91,8 @@
       "W.call(\"Analysis\", { to: HDR, side: \"center\", at: t(\"Второй\"), until: t(\"Карта\") - 0.25 });"
     ],
     [
-      "W.call(\"Ступени зрелости\", { to: HDR, side: \"center\", at: k + 0.05, until: u - 0.25 });   // the callout names the card as on the page, voice v1 says «Карта зрелости анализа». allow-cyrillic: on-screen and narration wording",
-      "W.call(\"Maturity levels\", { to: HDR, side: \"center\", at: k + 0.05, until: u - 0.25 });   // the callout names the card as on the page, voice v1 says «Карта зрелости анализа». allow-cyrillic: on-screen and narration wording"
+      "W.call(\"Ступени зрелости\", { to: HDR, side: \"center\", at: k + 0.05, until: u - 0.25 });   // use the page title for the callout while voice v1 says \"Analysis maturity map\"",
+      "W.call(\"Maturity levels\", { to: HDR, side: \"center\", at: k + 0.05, until: u - 0.25 });   // use the page title for the callout while voice v1 says \"Analysis maturity map\""
     ],
     [
       "W.call(\"Учебный маршрут\", { to: HDR, side: \"center\", at: u + 0.05, until: DUR - 1.4 });",

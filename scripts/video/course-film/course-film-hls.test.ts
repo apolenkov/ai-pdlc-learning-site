@@ -22,8 +22,10 @@ const run = promisify(execFile);
 await test('one picture and two voices are cut from an MP4 pair without changing the streams', async (t) => {
   const root = await mkdtemp(resolve(tmpdir(), 'film-hls-'));
   t.after(() => rm(root, { recursive: true, force: true }));
-  const [first] = await readCourseFilms(process.cwd());
-  const film: CourseFilm = { ...first!, delivery: 'hls' };
+  const films = await readCourseFilms(process.cwd());
+  const [first] = films;
+  assert.ok(first, 'the course has at least one film');
+  const film: CourseFilm = { ...first, delivery: 'hls' };
   const sources = await makeFilmPair(root);
   const media = resolve(root, 'media');
   await mkdir(resolve(media, 'course-films', film.name), { recursive: true });

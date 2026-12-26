@@ -1,5 +1,7 @@
 // On a phone a row of a table is a card (site-nav-phone.css): each cell says its column above its value.
 
+import { withoutTags } from '../../../lib/html-text.ts';
+
 const TABLE = /<table\b[^>]*>[\s\S]*?<\/table>/gu;
 const HEAD = /<thead\b[^>]*>([\s\S]*?)<\/thead>/u;
 const BODY = /<tbody\b[^>]*>[\s\S]*?<\/tbody>/gu;
@@ -8,11 +10,7 @@ const CELL = /<(t[hd])\b([^>]*)>/gu;
 
 const columnNames = (head: string): string[] =>
   [...head.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gu)].map(([, content = '']) =>
-    content
-      .replace(/<[^>]*>/gu, '')
-      .replace(/\s+/gu, ' ')
-      .replaceAll('"', '&quot;')
-      .trim(),
+    withoutTags(content).replace(/\s+/gu, ' ').replaceAll('"', '&quot;').trim(),
   );
 
 /** `display: block` takes the table roles away from screen readers: the markup says them itself. */

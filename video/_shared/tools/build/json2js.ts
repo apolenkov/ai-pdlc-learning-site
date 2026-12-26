@@ -5,8 +5,13 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-const [kind, input, nn] = process.argv.slice(2);
-if (!['align', 'clicks'].includes(kind!) || !input || !/^(\d{2}|0[bm])$/.test(nn || '')) {
+declare const JSON: {
+  parse(text: string): Record<string, unknown[]>;
+  stringify: JSON['stringify'];
+};
+
+const [kind = '', input = '', nn = ''] = process.argv.slice(2);
+if (!['align', 'clicks'].includes(kind) || !input || !/^(\d{2}|0[bm])$/.test(nn)) {
   console.error(
     'Использование: node tools/json2js.ts <align|clicks> <вход.json> <NN, две цифры, 0b или 0m>',
   );
@@ -14,13 +19,15 @@ if (!['align', 'clicks'].includes(kind!) || !input || !/^(\d{2}|0[bm])$/.test(nn
 }
 const data: Record<string, unknown[]> = JSON.parse(readFileSync(input, 'utf8'));
 if (kind === 'align') {
-  for (const k of ['characters', 'character_start_times_seconds', 'character_end_times_seconds']) {
-    if (!Array.isArray(data[k])) throw new Error(`В alignment нет массива ${k}`);
-  }
-  if (
-    data.characters!.length !== data.character_start_times_seconds!.length ||
-    data.characters!.length !== data.character_end_times_seconds!.length
-  ) {
+  const need = (name: string): unknown[] => {
+    const value = data[name];
+    if (!Array.isArray(value)) throw new Error(`В alignment нет массива ${name}`);
+    return value;
+  };
+  const chars = need('characters');
+  const starts = need('character_start_times_seconds');
+  const ends = need('character_end_times_seconds');
+  if (chars.length !== starts.length || chars.length !== ends.length) {
     throw new Error('Длины characters / start / end не совпадают');
   }
 } else if (
@@ -36,5 +43,3 @@ writeFileSync(
   `window.${name} = window.${name} || {};\nwindow.${name}[${JSON.stringify(nn)}] = ${JSON.stringify(data)};\n`,
 );
 console.log('записан', out);
-
-declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };

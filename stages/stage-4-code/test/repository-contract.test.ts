@@ -67,7 +67,7 @@ test("security policy points to private vulnerability reporting", async () => {
 
   assert.match(
     policy,
-    /https:\/\/github\.com\/apolenkov\/ai-pdlc-learning-stage-4-code\/security\/advisories\/new/u,
+    /^\[[^\]]+\]\(https:\/\/github\.com\/apolenkov\/ai-pdlc-learning-stage-4-code\/security\/advisories\/new\)\.$/mu,
   );
 });
 

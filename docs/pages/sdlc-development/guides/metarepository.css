@@ -62,7 +62,7 @@
     margin-inline: auto;
     padding-block: 0 var(--course-space-16);
   }
-  /* The guide page takes the lesson frame of guide.css; only its plain h1 and p need the margin reset. */
+  /* Reset the heading and paragraphs in the lesson frame. */
   .shell > .hero h1 {
     margin: 0;
     font-weight: 700;
@@ -76,6 +76,9 @@
   .shell .lesson-goal p {
     max-width: var(--course-measure);
     margin: 0;
+  }
+  .shell .lesson-goal p + p {
+    margin-block-start: var(--course-space-2);
   }
   .meta-shell {
     max-width: 1096px;
@@ -359,7 +362,7 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    margin: 0 0 var(--course-space-1);
+    margin: 0 0 var(--course-space-2);
   }
   .meta-content .terminal-copy .copy-example {
     position: static;
@@ -402,6 +405,7 @@
     border: 0;
   }
   .meta-footer {
+    row-gap: var(--course-space-4);
     margin-block-start: var(--course-space-12);
     padding-block-start: var(--course-space-4);
     border-block-start: 1px solid var(--course-line);
@@ -501,9 +505,6 @@
   .meta-content details.meta-diagram__source {
     border-block-start: 0;
   }
-  .meta-content--example .intent-summary-sections {
-    max-width: none;
-  }
   .meta-content:not(#metarepository-guide) ul:has(> li > label > input[type='checkbox']) {
     padding-inline-start: 0;
     list-style: none;
@@ -595,7 +596,7 @@
     .meta-content--example .intent-summary-sections {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0 32px;
+      gap: var(--course-space-4) 32px;
     }
     .meta-content--example .intent-summary-sections :is(p, ul) {
       margin-block: var(--course-space-2);

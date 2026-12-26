@@ -132,4 +132,73 @@ body:not(.route-page, .calculator-page) .step-actions > li > p {
 .prep-panel > p + p {
   margin-block-start: var(--course-space-3);
 }
+
+/* The grid supplies 8px. Two neighbouring blocks need another 8px. */
+.lesson-main .step-actions > li + li,
+.lesson-goal ul > li + li {
+  margin-block-start: 0;
+}
+.lesson-main .step-actions > li:has(a, button, ul, ol, table, p, pre, details) + li:has(a, button, ul, ol, table, p, pre, details) {
+  margin-block-start: var(--course-space-2);
+}
+.step-instructions > ol + h4 {
+  margin-block-start: var(--course-space-4);
+}
+.lesson-main .check li + li::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(-1 * var(--course-space-2));
+  border-block-start: 1px solid var(--course-line);
+}
+.lesson-main .check {
+  gap: var(--course-space-4);
+}
+.lesson-main .course-figure__panel > ol + p,
+.lesson-main .course-figure[data-figure-stepper] > .stepper {
+  margin-block-start: var(--course-space-4);
+}
+}
+
+@layer overrides {
+  .level-choice__options { gap: var(--course-space-4); }
+  .beginner-extra + .beginner-extra,
+  .step-example .example-preview + .example-details,
+  .step-actions p + .legacy-repo-tree { margin-block-start: var(--course-space-4); }
+  @media (width >= 760px) {
+    :root .lesson-main table td code { overflow-wrap: normal; }
+  }
+  .hero-summary li + li { margin-block-start: var(--course-space-2); }
+  .step-instructions .step-variant-tag, .mockup-gitlab .mockup-gitlab__path {
+    margin-block-end: var(--course-space-2);
+  }
+  .course-figure .course-figure__role-panels { margin-block-start: var(--course-space-4); }
+
+  @media (width < 1280px) {
+    /* Keep the title and close target together while the contents scroll. */
+    .step-toc:popover-open {
+      --contents-target: 44px;
+      --contents-heading: calc(var(--contents-target) + var(--course-space-4));
+      scroll-padding-block-start: var(--contents-heading);
+    }
+    .step-toc:popover-open h2 {
+      position: sticky;
+      inset-block-start: calc(-1 * var(--course-space-4));
+      box-sizing: border-box;
+      block-size: var(--contents-heading);
+      margin-block: calc(-1 * var(--course-space-4)) 0;
+      padding-block: var(--course-space-2);
+      padding-inline-end: var(--contents-target);
+      background: var(--course-paper-1);
+      z-index: 1;
+    }
+    .step-toc:popover-open .step-toc__close {
+      position: sticky;
+      inset-block-start: calc(-1 * var(--course-space-2));
+      margin-block: calc(var(--course-space-2) - var(--contents-heading)) var(--course-space-2);
+      margin-inline-start: auto;
+      background: var(--course-paper-1);
+      z-index: 2;
+    }
+  }
 }

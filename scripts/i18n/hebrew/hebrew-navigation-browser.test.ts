@@ -28,7 +28,8 @@ const startHarness = async (
     () =>
       new Promise<void>((resolveClose, reject) => {
         server.close((error) => {
-          error ? reject(error) : resolveClose();
+          if (error) reject(error);
+          else resolveClose();
         });
       }),
   );
@@ -52,6 +53,36 @@ const exampleNames = (page: Page) =>
     ),
   );
 
+const COPY_PREFIX = /^Copy: ([\s\S]*)$/u;
+const EXAMPLE_COMMAND =
+  /^(?:git|npm|node|openspec|cd|mkdir|touch|cat|test|if|echo|export|source|ls|pwd|printf|curl|jq|rg|grep|find|cp|mv|rm|git\s|npm\s|node\s|openspec\s)/u;
+const HEBREW_TEXT = /[\u0590-\u05ff]/u;
+
+/** One example button name: either the whole text or the text after the Copy: prefix is translated. */
+const assertNameTranslated = (name: {
+  path: string;
+  example: number;
+  attribute: 'aria' | 'title';
+  sourceValue: string | null;
+  actualValue: string | null;
+  dictionary: Record<string, string>;
+}): void => {
+  const { path, example, attribute, sourceValue, actualValue, dictionary } = name;
+  const at = `${path} example ${example}`;
+  if (!sourceValue) {
+    assert.equal(actualValue, sourceValue, `${at}: ${attribute}`);
+    return;
+  }
+  const exact = findTranslation(sourceValue, dictionary);
+  const command = COPY_PREFIX.exec(sourceValue)?.[1];
+  const copied = command === undefined ? undefined : findTranslation(command, dictionary);
+  const expected = exact ?? (copied ? `העתקה: ${copied}` : undefined);
+  assert.ok(expected, `${at}: full HE ${attribute} translation missing`);
+  assert.equal(actualValue, expected, `${at}: ${attribute}`);
+  if (command !== undefined && !EXAMPLE_COMMAND.test(command))
+    assert.match(actualValue, HEBREW_TEXT, `${at}: HE text`);
+};
+
 const assertExampleNames = async (page: Page, origin: string, path: string): Promise<void> => {
   const heDictionary = hebrewDictionary(path.slice(1), process.cwd());
   await page.goto(origin + '/en' + path, { waitUntil: 'networkidle0' });
@@ -62,31 +93,17 @@ const assertExampleNames = async (page: Page, origin: string, path: string): Pro
   const heNames = await exampleNames(page);
   assert.equal(heNames.length, englishNames.length, `${path}: same example controls in HE`);
   for (const [index, source] of englishNames.entries()) {
-    for (const attribute of ['aria', 'title'] as const) {
-      const sourceValue = source[attribute];
-      const actualValue = heNames[index]![attribute];
-      if (sourceValue === null || sourceValue === '') {
-        assert.equal(actualValue, sourceValue, `${path} example ${index + 1}: ${attribute}`);
-        continue;
-      }
-      const exact = findTranslation(sourceValue, heDictionary);
-      const action = /^Copy: ([\s\S]*)$/u.exec(sourceValue);
-      const contextual = action && findTranslation(action[1]!, heDictionary);
-      const expected = exact ?? (action && contextual ? `העתקה: ${contextual}` : undefined);
-      assert.ok(expected, `${path} example ${index + 1}: full HE ${attribute} translation missing`);
-      assert.equal(actualValue, expected, `${path} example ${index + 1}: ${attribute}`);
-      if (
-        action &&
-        !/^(?:git|npm|node|openspec|cd|mkdir|touch|cat|test|if|echo|export|source|ls|pwd|printf|curl|jq|rg|grep|find|cp|mv|rm|git\s|npm\s|node\s|openspec\s)/u.test(
-          action[1]!,
-        )
-      )
-        assert.match(
-          actualValue ?? '',
-          /[\u0590-\u05ff]/u,
-          `${path} example ${index + 1}: HE text`,
-        );
-    }
+    const actual = heNames[index];
+    if (actual === undefined) throw new Error(`${path}: no HE name for example ${index + 1}`);
+    for (const attribute of ['aria', 'title'] as const)
+      assertNameTranslated({
+        path,
+        example: index + 1,
+        attribute,
+        sourceValue: source[attribute],
+        actualValue: actual[attribute],
+        dictionary: heDictionary,
+      });
   }
 };
 
@@ -121,7 +138,7 @@ const assertCopyState = async (page: Page, origin: string, path: string): Promis
     const code = button.closest('.terminal-copy')?.querySelector('code');
     if (!code) throw new Error('Expected a code payload for the copy button');
     button.dataset.he1171CopyTarget = 'true';
-    return { aria: button.getAttribute('aria-label'), payload: code.textContent ?? '' };
+    return { aria: button.getAttribute('aria-label'), payload: code.textContent };
   });
   await page.locator('.terminal-copy .copy-example[data-he1171-copy-target="true"]').click();
   await page.waitForFunction(() => {
@@ -219,25 +236,22 @@ await test('all seven HE presentation speaker notes translate every dynamic fiel
     await page.waitForFunction(
       (ids) =>
         ids.every((id) => {
-          const value = document.getElementById(id)?.textContent?.trim() ?? '';
+          const value = document.getElementById(id)?.textContent.trim() ?? '';
           return /[\u0590-\u05ff]/u.test(value) && !/[А-Яа-яЁё]/u.test(value);
         }),
       {},
       fieldIds,
     );
     const values = await page.evaluate(
-      (ids) => ids.map((id) => document.getElementById(id)?.textContent?.trim() ?? ''),
+      (ids) => ids.map((id) => document.getElementById(id)?.textContent.trim() ?? ''),
       fieldIds,
     );
     assert.equal(values.length, 6);
     for (const [index, value] of values.entries()) {
-      assert.ok(value.length > 0, `slide ${slide}: ${fieldIds[index]} is empty`);
-      assert.match(value, /[\u0590-\u05ff]/u, `slide ${slide}: ${fieldIds[index]} is not Hebrew`);
-      assert.doesNotMatch(
-        value,
-        /[А-Яа-яЁё]/u,
-        `slide ${slide}: ${fieldIds[index]} contains Cyrillic`,
-      );
+      const field = fieldIds[index] ?? '';
+      assert.ok(value.length > 0, `slide ${slide}: ${field} is empty`);
+      assert.match(value, /[\u0590-\u05ff]/u, `slide ${slide}: ${field} is not Hebrew`);
+      assert.doesNotMatch(value, /[А-Яа-яЁё]/u, `slide ${slide}: ${field} contains Cyrillic`);
     }
     expectedNotes.push(values);
     await page.keyboard.press('Escape');
@@ -296,7 +310,7 @@ await test('HE navigation chrome mirrors arrows and keeps the slide counter read
       return element ? getComputedStyle(element).transform : null;
     };
     return {
-      counter: counter?.textContent?.trim() ?? null,
+      counter: counter?.textContent.trim() ?? null,
       direction: counter ? getComputedStyle(counter).direction : null,
       previous: transform('#previous svg'),
       next: transform('#next svg'),
@@ -329,7 +343,7 @@ await test('HE maps have no route strip, the menu reads right to left and the le
         direction: getComputedStyle(document.querySelector('.site-topbar') ?? document.body)
           .direction,
         lefts: items.map((item) => Math.round(item.getBoundingClientRect().left)),
-        labels: items.map((item) => item.textContent?.trim() ?? ''),
+        labels: items.map((item) => item.textContent.trim()),
       };
     });
     assert.equal(order.direction, 'rtl', path);
@@ -375,7 +389,7 @@ await test('Confluence export pages link back to the course and keep the languag
       return {
         href: back?.getAttribute('href') ?? null,
         resolved: back ? new URL(back.href).pathname : null,
-        text: back?.textContent?.trim() ?? '',
+        text: back?.textContent.trim() ?? '',
         visible: back?.checkVisibility() ?? false,
         switchWidth: languageSwitch?.width ?? Infinity,
         headerWidth: header?.width ?? 0,

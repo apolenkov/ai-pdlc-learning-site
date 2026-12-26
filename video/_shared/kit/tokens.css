@@ -1,5 +1,5 @@
-/* Токены стиля «Студия». Смена стиля = правка только этого файла.
-   JS-набор (kit.js) читает длительности, easing и цвета отсюда через getComputedStyle. */
+/* Studio style tokens. Edit only this file to change the style.
+   The JavaScript kit (kit.js) reads durations, easing and colors here via getComputedStyle. */
 
 @font-face {
   font-family: "Inter";
@@ -27,7 +27,7 @@
 }
 
 :root {
-  /* --- цвета: холст и текст --- */
+  /* --- canvas and text colors --- */
   --k-bg: #0f1115;
   --k-grid: rgba(238, 240, 243, 0.045);
   --k-glow: rgba(255, 122, 89, 0.10);
@@ -35,7 +35,7 @@
   --k-text-2: #a3a9b4;
   --k-on-accent: #0f1115;
 
-  /* --- цвета: поверхности --- */
+  /* --- surface colors --- */
   --k-panel: #171a21;
   --k-panel-2: #1d212a;
   --k-line: #2a2f3a;
@@ -44,27 +44,27 @@
   --k-win-dot: #3a404c;
   --k-sub-bg: rgba(15, 17, 21, 0.88);
 
-  /* --- цвета: акценты --- */
+  /* --- accent colors --- */
   --k-accent: #ff7a59;
   --k-accent-soft: #ffb59f;
   --k-accent-tint: rgba(255, 122, 89, 0.14);
   --k-ok: #3ccf91;
   --k-ok-tint: rgba(60, 207, 145, 0.14);
   --k-info: #7cc4ff;
-  /* шапка-прогресс: сегменты шагов (контраст текста AA: off-fg на off-bg 5,6; text на cur-bg 11; on-accent на accent 7) */
+  /* Header progress segments (AA text contrast: off-fg on off-bg 5.6, text on cur-bg 11, on-accent on accent 7) */
   --k-seg-off-bg: #181b23;
   --k-seg-off-line: #2f3542;
   --k-seg-off-fg: #8d94a1;
   --k-seg-cur-bg: #3a2219;
   --k-seg-glow: rgba(255, 122, 89, 0.55);
 
-  /* --- цвета: клавиши --- */
+  /* --- key colors --- */
   --k-key-bg: #262b36;
   --k-key-edge: #0b0d11;
   --k-key-press-bg: #ff7a59;
   --k-key-press-fg: #0f1115;
 
-  /* --- цвета: код (Markdown) --- */
+  /* --- code colors (Markdown) --- */
   --k-code-text: #eef0f3;
   --k-code-no: #8e96a3;
   --k-code-mark: #ff7a59;
@@ -78,17 +78,17 @@
   --k-diff-add-bg: rgba(60, 207, 145, 0.16);
   --k-diff-add-bar: #3ccf91;
 
-  /* --- цвета: Git-схема --- */
+  /* --- Git diagram colors --- */
   --k-git-main: #7cc4ff;
   --k-git-feature: #ff7a59;
   --k-git-remote: #3ccf91;
   --k-git-line: #3a404c;
 
-  /* --- шрифты --- */
+  /* --- fonts --- */
   --k-font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --k-font-mono: "JetBrains Mono Local";
 
-  /* --- размеры текста (минимум 28px) --- */
+  /* --- text sizes (minimum 28px) --- */
   --k-fs-header: 30px;
   --k-fs-part: 38px;
   --k-fs-label: 30px;
@@ -107,7 +107,7 @@
   --k-lh-code: 42px;
   --k-key-h: 84px;
 
-  /* --- радиусы и тени --- */
+  /* --- radii and shadows --- */
   --k-r-win: 22px;
   --k-r-card: 24px;
   --k-r-key: 16px;
@@ -116,7 +116,7 @@
   --k-shadow-card: 0 24px 60px rgba(0, 0, 0, 0.4);
   --k-shadow-ring: 0 0 0 2px #0f1115, 0 0 22px rgba(255, 122, 89, 0.7);
 
-  /* --- длительности (секунды) --- */
+  /* --- durations in seconds --- */
   --k-dur-in: 0.7s;
   --k-dur-out: 0.55s;
   --k-dur-pop: 0.6s;
@@ -127,14 +127,14 @@
   --k-stagger-word: 0.1s;
   --k-type-dur-per-char: 0.04s;
 
-  /* --- easing (имена GSAP) --- */
+  /* --- easing (GSAP names) --- */
   --k-ease-out: power3.out;
   --k-ease-in: power2.in;
   --k-ease-inout: power3.inOut;
   --k-ease-word: power4.out;
   --k-ease-back: back.out(2);
 
-  /* --- переход между частями (blur и scale) --- */
+  /* --- transition between parts (blur and scale) --- */
   --k-blur: 14px;
   --k-scale-in: 0.95;
   --k-scale-out: 1.05;

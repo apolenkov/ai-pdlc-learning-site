@@ -1,11 +1,11 @@
-/* ---- общее ---- */
+/* ---- shared ---- */
 [data-composition-id="scene-04"] .ic { width: 44px; height: 44px; color: var(--k-text-2); }
 [data-composition-id="scene-04"] .ic svg { display: block; width: 100%; height: 100%; }
 [data-composition-id="scene-04"] .lab { font-size: 30px; font-weight: 600; color: var(--k-text-2); }
 [data-composition-id="scene-04"] .fh { display: flex; align-items: center; gap: 16px; height: 56px; font-family: var(--k-font-mono); font-size: 34px; font-weight: 600; }
 [data-composition-id="scene-04"] .sc-arrow { position: absolute; }
 [data-composition-id="scene-04"] .sc-arrow svg { display: block; width: 100%; height: 100%; overflow: visible; }
-/* ---- часть 1: пустая папка → раздел добавленных требований ---- */
+/* ---- part 1: empty folder → added requirements section ---- */
 [data-composition-id="scene-04"] .fd { height: 100%; display: flex; flex-direction: column; gap: 14px; }
 [data-composition-id="scene-04"] .fd .top { display: flex; align-items: center; gap: 16px; }
 [data-composition-id="scene-04"] .fd .ic { width: 56px; height: 56px; }
@@ -18,7 +18,7 @@
 [data-composition-id="scene-04"] .nr { margin-top: 20px; display: flex; align-items: center; gap: 14px; }
 [data-composition-id="scene-04"] .nr .p1 { display: flex; align-items: center; height: 64px; padding: 0 22px; border-radius: 16px; background: var(--k-panel-2); border: 2px solid var(--k-text-2); font-size: 34px; font-weight: 700; white-space: nowrap; opacity: 0; }
 [data-composition-id="scene-04"] .nr .p2 { display: flex; align-items: center; height: 64px; padding: 0 22px; border-radius: 16px; background: var(--k-accent-tint); border: 2px solid var(--k-accent); color: var(--k-accent-soft); font-size: 34px; font-weight: 800; white-space: nowrap; opacity: 0; }
-/* ---- часть 2: сценарий и задача ---- */
+/* ---- part 2: scenario and task ---- */
 [data-composition-id="scene-04"] .kw { display: flex; align-items: center; gap: 18px; height: 72px; margin-top: 14px; opacity: 0; }
 [data-composition-id="scene-04"] .kw b { flex: none; height: 56px; padding: 0 22px; display: flex; align-items: center; border-radius: 14px; background: var(--k-panel-2); border: 2px solid var(--k-line); font-size: 34px; font-weight: 800; }
 [data-composition-id="scene-04"] .kw span { font-size: 34px; font-weight: 600; color: var(--k-text-2); white-space: nowrap; }
@@ -27,12 +27,12 @@
 [data-composition-id="scene-04"] .tk code { font-family: var(--k-font-mono); font-size: 34px; font-weight: 600; color: var(--k-text-2); }
 [data-composition-id="scene-04"] .tk span { font-size: 34px; font-weight: 700; }
 [data-composition-id="scene-04"] .vf { display: flex; align-items: center; gap: 16px; height: 72px; margin: 14px 0 0 54px; padding-left: 22px; border-left: 4px solid var(--k-text-2); font-size: 34px; font-weight: 600; opacity: 0; }
-/* ---- счётчики ---- */
+/* ---- counters ---- */
 [data-composition-id="scene-04"] .ct { height: 100%; display: flex; align-items: center; gap: 24px; }
 [data-composition-id="scene-04"] .ct .n { font-size: 112px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; opacity: 0; }
 [data-composition-id="scene-04"] .ct .l { font-size: 36px; font-weight: 600; color: var(--k-text-2); line-height: 1.2; opacity: 0; }
 [data-composition-id="scene-04"] .cp { position: absolute; font-size: 32px; font-weight: 700; color: var(--k-accent-soft); opacity: 0; }
-/* ---- часть 4: режим «годы» ---- */
+/* ---- part 4: years mode ---- */
 [data-composition-id="scene-04"] .st { display: flex; flex-direction: column; gap: 18px; }
 [data-composition-id="scene-04"] .st .row { display: flex; align-items: center; gap: 22px; }
 [data-composition-id="scene-04"] .st .bt { width: 150px; height: 88px; display: grid; place-items: center; border-radius: 20px; background: var(--k-panel-2); border: 2px solid var(--k-text-2); font-family: var(--k-font-mono); font-size: 38px; font-weight: 700; }
@@ -49,7 +49,7 @@
 [data-composition-id="scene-04"] .mi .bd.ok { color: var(--k-ok); border: 3px solid var(--k-ok); background: var(--k-ok-tint); }
 [data-composition-id="scene-04"] .mi .bd.no { color: var(--k-accent); border: 3px solid var(--k-accent); background: var(--k-accent-tint); }
 [data-composition-id="scene-04"] .mi .nt { font-size: 32px; font-weight: 600; color: var(--k-text-2); white-space: nowrap; opacity: 0; }
-/* ---- часть 5: проверка формы ≠ полнота ---- */
+/* ---- part 5: form validation does not guarantee completeness ---- */
 [data-composition-id="scene-04"] .nq { height: 100%; display: flex; align-items: center; justify-content: center; gap: 40px; }
 [data-composition-id="scene-04"] .nq .c { display: flex; align-items: center; height: 96px; padding: 0 36px; border-radius: 22px; background: var(--k-panel-2); border: 2px solid var(--k-line); font-size: 52px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; opacity: 0; }
 [data-composition-id="scene-04"] .nq svg { flex: none; width: 76px; height: 76px; color: var(--k-text); opacity: 0; }

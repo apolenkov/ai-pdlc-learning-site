@@ -1,12 +1,12 @@
 // Illustrative states only. No audio, production durations or word alignment.
-export type State = {
+export interface State {
   id: string;
   step?: number;
   title: string;
   machine?: 1 | 2;
   html: string;
   kind?: 'result' | 'explain';
-};
+}
 const cmd = (value: string) =>
   `<p class="place">В терминале:</p><pre class="command">${value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')}</pre>`;
 const pair = (ui: string, value: string, note: string) =>

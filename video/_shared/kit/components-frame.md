@@ -1,78 +1,122 @@
-# Компоненты кадра: шапка, субтитры, запись экрана
+# Frame components, header, subtitles and screen recording
 
-Общие правила вызова — в разделе 4 файла [README.md](README.md).
+See section 4 of [README.md](README.md) for calling conventions.
 
-### 4.1 Шапка: `Kit.header(S, { chapter, step, total=14, duration, parts, progress=[0,1], mode, enter })`
-При `header: { mode: "parts", total: 9 }` слева «Часть N ·» и название текущей части, справа один ряд
-из 9 чипов. Следующее описание относится к режиму по умолчанию.
+### 4.1 Header `Kit.header(S, { chapter, step, total=14, duration, parts, progress=[0,1], mode, enter })`
 
-Слева «Шаг N · осталось M» (`.k-step`; на шаге 14 — «последний шаг»), справа два блока по 7 сегментов (`.k-prog`): «На компьютере · шаги 1–7» и
-«В GitLab · действия 8–14» с подписями над ними. Сегмент 62×46 px, номер 24 px. Пройденные залиты акцентом (тёмный номер), текущий — контур
-со свечением, светлый номер и полоска прогресса шага (заполняется от `progress[0]` до `progress[1]` за `duration`; шаг на нескольких
-сценах — `progress: [0.5, 1]`), оставшиеся приглушены. Блок текущего шага подписан ярче. Токены `--k-seg-*` (контраст AA проверен).
-- `step: N` — обычная сцена шага. Заставка шага: `enter: true, progress: [0, 0]` — мягкий переход (0,15–0,75 с) из состояния предыдущей сцены: прошлый сегмент
-  остывает в «пройден», новый зажигается, текст шага сменяется. Сцена шага N продолжает заставку без перехода.
-- `step: null, mode: "intro"` — вступление: все сегменты приглушены, «14 шагов в двух частях» (сцена 0; с `enter: true` шапка плавно появляется — заставка T0).
-- `step: null, mode: "done"` (по умолчанию для `step: null`) — итог: все залиты, «Готово» (сцены 15, 16; с `enter: true` последний сегмент заливается — заставка T15).
-- Бейдж части (`.k-part`, под шапкой): `parts:[{n, name, at}]` — «Часть n · name» меняется маской вверх/вниз. `chapter` сохранён для совместимости (блоки считаются по номеру шага).
-Единый вызов во всех сценах: `Kit.header(S, { chapter, step, total: 14, duration, parts })`. Шапка занимает y 20–106, бейдж 128–188; контент не выше y 200.
+With `header: { mode: "parts", total: 9 }` the left shows “Part N ·” and the part title.
+The right shows one row of 9 chips. The following describes default mode.
 
-### 4.2 Субтитры: `Kit.subtitles(S, { maxChars=62, hold=0.35 })`
-Берёт текст и тайминги из alignment. Предложение — до `.`, `!`, `?`, `…`. Длиннее `maxChars` — делится по запятой/двоеточию/тире
-(так, чтобы половины были ближе по длине; без знаков — по пробелу). Реплика появляется на первом символе, исчезает перед следующей
-или через `hold` после последнего символа. Не больше двух строк (CSS-клемп). Список в `S.cues`. Стиль: `.k-sub`, `.k-sub-pill`.
+The left shows “Step N · M left” (`.k-step`, “last step” at step 14). Two groups of 7 segments
+(`.k-prog`) on the right have labels above them, “On the computer · steps 1–7” and “In GitLab · actions 8–14”.
+Segments are 62×46 px with 24 px numbers. Completed segments have accent fill and dark numbers.
+The current segment has a glowing outline, light number and progress bar filling from `progress[0]`
+to `progress[1]` over `duration` (for steps spanning scenes use `progress: [0.5, 1]`).
+Dim remaining segments and brighten the current group label. Tokens `--k-seg-*` meet AA contrast.
 
-**block-0:** вшитые субтитры стоят выше зоны нативной панели плеера: `.k-sub { bottom: 130px }` (≥12 % высоты кадра, у block-0a было 44 px). Весь остальной
-контент сцены должен оканчиваться выше ~y 865 (нижняя граница плашки субтитров ≈ 955, запас на два ряда текста).
+- `step: N` is a normal step scene. Its card uses `enter: true, progress: [0, 0]` to transition over 0.15–0.75 s. The previous segment settles into completed state, the next lights up and step text changes. Scene N continues without another transition.
+- `step: null, mode: "intro"` dims all segments and shows “14 steps in two parts” (scene 0, `enter: true` fades in the header on T0).
+- `step: null, mode: "done"` (default for `step: null`) fills all segments and shows “Done” (scenes 15, 16, `enter: true` fills the last segment on T15).
+- The part badge (`.k-part` below the header) uses `parts:[{n, name, at}]` to change “Part n · name” with a vertical mask. Keep `chapter` for compatibility. Step numbers determine groups.
 
-### 4.5 Кадр записи экрана: `Kit.screen(S, o)`
-Ключ камеры принимает `protect: [{ x, y, w, h }]` в координатах исходной записи.
-`Kit.screen` и `scr.camera()` синхронно бросают `Error`, если итоговый кадр режет
-хотя бы один защищённый прямоугольник. Проверка учитывает масштаб, ограничение
-центра границами записи и реальную высоту окна (она может быть меньше `1080 / scale`).
-Проверяются все объявленные ключи, в том числе начальный: это строже порога
-удержания 0,5 с. Промежуточные кадры движения проверяйте снимками.
+Call `Kit.header(S, { chapter, step, total: 14, duration, parts })` in every scene. Header y 20–106,
+badge 128–188. Keep content at or below y 200 on screen.
 
-Раскладки (`Kit.layout`): **left** (по умолчанию) — окно 1180 px слева (x 96, y 240, высота окна не больше 705 px), справа колонка
-подсказок и карточек клавиш `Kit.layout.rightX` = 1304, `Kit.layout.rightW` = 520. **wide** (`layout:"wide"`) — общий план без колонки:
-окно 1500 px по центру (x 210, y 200, высота до 740 px, лишнее по высоте обрезается камерой), подсказки кладут поверх окна снизу.
-`x`, `y`, `w`, `h` можно задать явно (тогда раскладка не используется).
+### 4.2 Subtitles `Kit.subtitles(S, { maxChars=62, hold=0.35 })`
+
+Read text and timing from alignment. Sentences end at `.`, `!`, `?` or `…`. Beyond `maxChars`,
+balance halves at commas, colons or dashes, falling back to spaces. A cue appears on its first
+character and ends before the next cue or `hold` after its last character. CSS clamps to two lines.
+See `S.cues`, `.k-sub` and `.k-sub-pill`.
+
+**block-0:** keep burned-in subtitles above native controls with `.k-sub { bottom: 130px }`
+(≥12 % of frame height, previously 44 px in block-0a). End all other content above ~y 865
+(subtitle bottom ≈ 955, room for two lines).
+
+### 4.5 Screen recording `Kit.screen(S, o)`
+
+Camera keys accept `protect: [{ x, y, w, h }]` in source pixels. `Kit.screen` and `scr.camera()`
+throw `Error` synchronously if the final frame clips any protected rectangle. Checks account for
+scale, center clamping to recording bounds and actual window height (possibly below `1080 / scale`).
+Check every declared key including the first, stricter than the 0.5 s hold threshold.
+Inspect intermediate motion frames with snapshots.
+
+`Kit.layout` offers **left** by default (1180 px window at x 96, y 240, height ≤705 px,
+right column for hints and key cards at `Kit.layout.rightX` = 1304, `Kit.layout.rightW` = 520).
+**wide** (`layout:"wide"`) removes the column and centers a 1500 px window at x 210, y 200,
+height up to 740 px. The camera crops excess height. Overlay hints at the bottom.
+Explicit `x`, `y`, `w`, `h` override layout.
+
 ```js
 const R = Kit.layout;
-const scr = Kit.screen(S, { parent: s5, natural: { w: 1920, h: 1080 },            // размер записи в пикселях
-  video: { el: "#rec-open", poster: "assets/rec/scene-02-open.first.png",         // см. «Запись mp4» ниже
-           start: 22.4, duration: 9.0,
-           clicks: [{ t: 1.66, x: 307, y: 95, label: "New File" }] },             // t — время ЗАПИСИ, kit сдвигает на start
-  camera: [{ t: 21.3, cx: 330, cy: 170, scale: 2.2, dur: 1.0 }, { t: 30.1, cx: 960, cy: 540, scale: 1, dur: 1.2 }] });
-//  или картинка:  src: "assets/rec/step.png", from: { x: 840, y: 520 }, clicks: [{ t: t("текстом,"), x: 1393, y: 52, label: "…" }]
+const scr = Kit.screen(S, {
+  parent: s5,
+  natural: { w: 1920, h: 1080 },
+  video: {
+    el: '#rec-open',
+    poster: 'assets/rec/scene-02-open.first.png',
+    start: 22.4,
+    duration: 9.0,
+    clicks: [{ t: 1.66, x: 307, y: 95, label: 'New File' }],
+  },
+  camera: [
+    { t: 21.3, cx: 330, cy: 170, scale: 2.2, dur: 1.0 },
+    { t: 30.1, cx: 960, cy: 540, scale: 1, dur: 1.2 },
+  ],
+});
+
 scr.show(at);
-scr.areas([{ text: "исходный текст", x0: 420, x1: 1170, tone: "accent", at: t("исходный") },      // x0/x1 в пикселях записи
-           { text: "так прочитает человек", x0: 1170, x1: 1920, tone: "ok", at: t("справа"), align: "right" }]);
-scr.camera(at, { cx, cy, scale }, dur, ease);                  // ещё одно ключевое положение камеры
+scr.areas([
+  { text: 'source text', x0: 420, x1: 1170, tone: 'accent', at: t('source') },
+  { text: 'reader view', x0: 1170, x1: 1920, tone: 'ok', at: t('right'), align: 'right' },
+]);
+scr.camera(at, { cx, cy, scale }, dur, ease);
 ```
-Камера: `(cx, cy)` — центр в пикселях записи, `scale` — относительно «весь кадр по ширине окна» (1 = целиком, 2 = вдвое ближе). Кадр всегда
-закрывает окно (края не показываются). Лёгкий параллакс: окно и тень слегка смещаются при зуме.
-Курсор (`.k-cg`: кольцо `.k-ring`, пульсы `.k-pulse`, стрелка) движется между кликами за ≤1 с и пульсирует в момент клика; без кликов курсора нет.
-После последнего клика гаснет через `cursorHold` (1,2 с; `0` — не гасить). `label` клика показывается 1,6 с над левым краем окна
-(`.k-clk`, зона над окном общая с `areas`). Файл кликов записи: `[{"t","x","y","label"}]` (пиксели записи, `t` от начала записи); массив можно
-вставить в сцену как есть.
 
-**Запись mp4 (проверено рендером).**
-1. `<video>` обязан быть в СТАТИЧЕСКОЙ разметке сцены (сборщик ищет видео до запуска скриптов; созданное из JS не подставится):
+Use recording pixels for natural size and x0/x1. For a still use `src: "assets/rec/step.png", from: { x: 840, y: 520 }, clicks: [{ t: t("text,"), x: 1393, y: 52, label: "…" }]`.
+Camera center `(cx, cy)` uses recording pixels. `scale` is relative to fitting the full width
+(1 = full, 2 = twice as close). Always fill the window without exposing edges. The window and
+shadow shift slightly during zoom for parallax.
+
+The cursor (`.k-cg` with `.k-ring`, `.k-pulse` and arrow) moves between clicks in ≤1 s and pulses
+at each click. Without clicks there is no cursor. It fades after `cursorHold` (1.2 s after the
+last click, `0` disables fading). The click `label` appears for 1.6 s above the left edge
+(`.k-clk` shares space with `areas`). Paste the click array `[{"t","x","y","label"}]` directly.
+Coordinates use recording pixels and `t` starts at recording time zero.
+
+**MP4 recording verified by rendering**
+
+1. Put `<video>` in static scene markup. The builder finds videos before scripts run and cannot substitute JS-created videos.
+
    ```html
-   <video id="rec-open" class="clip" src="assets/rec/scene-02-open.mp4" muted playsinline data-start="22.40" data-duration="9"></video>
+   <video
+     id="rec-open"
+     class="clip"
+     src="assets/rec/scene-02-open.mp4"
+     muted
+     playsinline
+     data-start="22.40"
+     data-duration="9"
+   ></video>
    ```
-   `data-start` — число: момент сцены, когда запись начинается (считайте от озвучки: `время_фразы − момент_в_записи`, например клик на 1,66 с
-   записи должен попасть на фразу «создайте файл» → `data-start = timeOf − 1.66`). `data-duration` — сколько показывать запись, не меньше длины файла.
-   `Kit.screen` сверяет оба числа с `video.start`/`video.duration` и бросает ошибку при расхождении. Звука нет (`muted`).
-2. Запись короче `data-duration`: после конца держится последний кадр (рендер повторяет его). До `data-start` видео скрыто: чтобы окно не было белым,
-   дайте `poster` — первый кадр записи: `ffmpeg -i x.mp4 -frames:v 1 x.first.png`. Это фон слоя; `<img>` рядом с видео в слое не ставьте
-   (ломает подстановку кадров при рендере).
-3. Рендер: `node tools/scene.ts N render` сам добавляет `--video-frame-format png` (текст интерфейса без JPEG-шума).
-4. Записи 1920×1080 при ширине окна 1180 мелкие: показывайте крупно камерой (`scale` 1,7–2,2) на то место, о котором речь.
-Синхронизация проверена на сцене 1 (запись «создать файл»: клик New File, вставка, сохранение совпали с фразами диктора).
 
-**Пример подгонки записи к речи (block-0a).** Этот пример относится к сценам block-0a. Якоря и имена записей заданы в `video/block-0a/film/assets/rec/retime-scenes-05-14.ts`; инструкция настройки и запуска находится в `video/block-0a/film/kit/README.md`. Запустите скрипт из корня репозитория: `node video/block-0a/film/assets/rec/retime-scenes-05-14.ts <имя>`.
-1. В разметке сцены `<video id class="clip" src="…retimed.mp4" muted playsinline data-start="…" data-duration="…">` (`data-duration` не меньше длины файла, до конца плана с записью).
-   В скрипте: `video: { el, start, duration, poster, clicks }` с теми же числами; `clicks[].t` — время производной записи (kit сам прибавляет `start`). Подпись (`label`) ставьте только у ключевых кликов, иначе они накладываются.
-Вторая запись в той же сцене (сцены 6, 8, 9, 12) — второй `<video>` и второй `Kit.screen` в своём плане.
+   Set numeric `data-start` to the scene time when playback starts (phrase time − recording time).
+   For a click 1.66 s into the recording aligned to “create a file”, use `data-start = timeOf − 1.66`.
+   Set `data-duration` to at least the file length. `Kit.screen` throws if these differ from
+   `video.start`/`video.duration`. Keep `muted`.
+
+2. A shorter recording holds its final frame until `data-duration`. Before `data-start` the video is hidden. Supply the first frame as `poster` via `ffmpeg -i x.mp4 -frames:v 1 x.first.png` to avoid a white window. Use it as the layer background. Never place `<img>` beside the video in that layer because it breaks frame substitution.
+3. `node tools/scene.ts N render` adds `--video-frame-format png` to avoid JPEG artifacts on UI text.
+4. For 1920×1080 footage in an 1180 px window, zoom to the narrated area (`scale` 1.7–2.2).
+
+Scene 1 verified synchronization of New File, paste and save with narration.
+
+**Matching recording to speech in block-0a.** Find anchors and recording names in
+`video/block-0a/film/assets/rec/retime-scenes-05-14.ts` and instructions in
+`video/block-0a/film/kit/README.md`. From the repository root run
+`node video/block-0a/film/assets/rec/retime-scenes-05-14.ts <name>`.
+
+1. Use `<video id class="clip" src="…retimed.mp4" muted playsinline data-start="…" data-duration="…">` through the end of the shot, with `data-duration` at least the file length.
+   Use matching values in `video: { el, start, duration, poster, clicks }`. `clicks[].t` uses retimed recording time. The kit adds `start` automatically. Only label key clicks with `label` to prevent overlap.
+
+For a second recording in scenes 6, 8, 9, 12 use another `<video>` and another `Kit.screen` in its own stage.

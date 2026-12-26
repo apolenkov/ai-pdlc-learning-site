@@ -149,19 +149,27 @@ Reason and limits of the decision: [ADR 2026-12-11](decisions/single-course-sour
 
 ## Commands
 
-Building and checking the site from the sources needs Node.js 26 or newer.
+Use Node.js 26.12.0 from `.nvmrc` and npm 12.2.0 from `packageManager` in the repository root. Install the test prerequisites in [CONTRIBUTING.md](../CONTRIBUTING.md#what-the-machine-needs).
 
 ```sh
 npm ci
-npm run build:site
-npm run preview
+npm run video:fetch
 npm test
 npm run typecheck
+npm run build:site
+npm run preview
 ```
 
+The preview occupies the terminal until Ctrl+C; use another terminal for commands while it runs. The build downloads and verifies public image assets, and the tests need the downloaded films.
+
+`npm run lang:check` checks tracked files against the [language rule](../CONTRIBUTING.md#language).
+The pre-commit hook checks staged changes. The `tests-1` part checks the whole tree.
+
 As you work, run `npm test` and `npm run typecheck`; before a pull request run the full `npm run check:full`. The
-run is split into named parts (`tests`, `stages`, `site`, the list is in `.full-parts.json`), each under 10
-minutes; `check:full` runs them two at a time, one part alone runs with `npm run check:full:<part>`. If a file
+run is split into named parts (`tests-1`, `tests-2`, `tests-3`, `coverage`, `stages`, `site`, the list is in `.full-parts.json`), with a target of 10
+minutes per part, not an enforced timeout; `check:full` runs them in two lanes, one part alone runs with `npm run check:full:<part>`.
+The `coverage` part checks the floor over the data of the three tests parts and refuses data of another commit or of a
+tree with uncommitted changes. If a file
 listed in `mutate` of any `stryker*.json`, its tests or the `stryker*.json` itself changed, `npm run
 check:mutation` is required too (the rule is in [CONTRIBUTING.md](../CONTRIBUTING.md)). Do not bypass Git hooks
 (`lefthook`).

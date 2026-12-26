@@ -24,10 +24,7 @@ export const addSeconds = (
 ): StoreResult<Times> => {
   const loaded = loadReading(store);
   if (!loaded.ok && loaded.reason === 'newer') return failedResult('newer', loaded.value.seconds);
-  if (seconds <= 0)
-    return loaded.ok
-      ? okResult(loaded.value.seconds)
-      : failedResult(loaded.reason, loaded.value.seconds);
+  if (seconds <= 0) return asTimes(loaded);
   const next = addReadingSeconds(loaded.value.seconds, stageId, seconds);
   if (!loaded.ok) return failedResult(loaded.reason, next);
   const saved = saveReading(store, { version: 1, seconds: next });
@@ -38,8 +35,13 @@ export const addSeconds = (
  * Rounded, not ceiled like film minutes: a quarter-minute visit reads as "less than a minute", not
  * "≈ 1 min".
  */
+const SECONDS_IN_MINUTE = 60;
+const MILLISECONDS_IN_SECOND = 1000;
+
 const spent = (seconds: number): string =>
-  seconds < 60 ? 'under a minute' : `about ${Math.round(seconds / 60)} min`;
+  seconds < SECONDS_IN_MINUTE
+    ? 'under a minute'
+    : `about ${Math.round(seconds / SECONDS_IN_MINUTE)} min`;
 
 /** Only stages of the course the page belongs to count towards its total. */
 export const renderReading = (times: Times, stageId: string): string => {
@@ -51,6 +53,7 @@ export const renderReading = (times: Times, stageId: string): string => {
 
 // shortcut: a visible tab counts even if the reader stepped away; a gap between ticks (sleep, frozen tab) counts at most two ticks.
 const TICK_MS = 15_000;
+const MAX_GAP_MS = TICK_MS * 2;
 
 export const trackReading = (doc: Document, stageId: string): void => {
   const section = doc.getElementById('lesson-check')?.closest('section');
@@ -85,7 +88,7 @@ export const countReading = (
   let memory: Times | null = null;
   let memoryReason: StoreFailure = 'blocked';
   const show = (result: StoreResult<Times>): void => {
-    note.textContent = renderReading(result.value, stageId);
+    Object.assign(note, { textContent: renderReading(result.value, stageId) });
     if (notice) showStorageNotice(notice, 'reading', result.ok ? null : result.reason);
   };
   const add = (seconds: number): StoreResult<Times> => {
@@ -101,22 +104,28 @@ export const countReading = (
     }
     return result;
   };
-  const flush = (): void => {
-    if (since) {
-      const at = now();
-      const seconds = Math.min(at - since, TICK_MS * 2) / 1000;
-      since = at;
-      show(add(seconds));
-    } else if (memory !== null) {
+  /** With no counting running: show the memory of a failed write, or read the stored value again. */
+  const showSaved = (): void => {
+    if (memory !== null) {
       show(failedResult(memoryReason, memory));
-    } else {
-      const result = loadReading(store);
-      if (!result.ok && result.reason !== 'newer') {
-        memory = result.value.seconds;
-        memoryReason = result.reason;
-      }
-      show(asTimes(result));
+      return;
     }
+    const result = loadReading(store);
+    if (!result.ok && result.reason !== 'newer') {
+      memory = result.value.seconds;
+      memoryReason = result.reason;
+    }
+    show(asTimes(result));
+  };
+  const flush = (): void => {
+    if (!since) {
+      showSaved();
+      return;
+    }
+    const at = now();
+    const seconds = Math.min(at - since, MAX_GAP_MS) / MILLISECONDS_IN_SECOND;
+    since = at;
+    show(add(seconds));
   };
   page.addEventListener('visibilitychange', () => {
     flush();

@@ -182,3 +182,77 @@ await test('pre-push forwards ref lines to both outgoing commit checks', () => {
     ['scripts/gates/corp-guard/corp-guard.ts', 'scripts/gates/repository/pre-push-commitlint.ts'],
   );
 });
+
+/** Exercise the actual history step without scanning the caller's checkout. */
+const historyResult = (cwd: string, env: NodeJS.ProcessEnv) => {
+  const gate = new URL('../../.lefthook/pre-push/local-checks.ts', import.meta.url).href;
+  const source = [
+    `import { gateSteps, runSteps } from ${JSON.stringify(gate)};`,
+    "const history = gateSteps('', '').find(({argv}) => argv[0] === 'gitleaks' && argv[1] === 'git');",
+    "if (!history) throw new Error('Missing history scan');",
+    'process.exitCode = await runSteps([history], process.env);',
+  ].join('\n');
+  return spawnSync(process.execPath, ['--input-type=module', '--eval', source], {
+    cwd,
+    env,
+    timeout: 60_000,
+    stdio: ['ignore', 'ignore', 'pipe'],
+    encoding: 'utf8',
+  });
+};
+
+const historyStatus = (cwd: string, env: NodeJS.ProcessEnv) => historyResult(cwd, env).status;
+
+await test('the history gate explains launch and output failures', async (t) => {
+  const cwd = await mkdtemp(join(tmpdir(), 'history-output-'));
+  t.after(() => rm(cwd, { recursive: true, force: true }));
+  const env = { ...process.env, PATH: cwd };
+  const missing = historyResult(cwd, env);
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /gitleaks.*ENOENT/u);
+  const emit = async (bytes: number) => {
+    await writeFile(join(cwd, 'gitleaks'), `#!/bin/sh\n/usr/bin/head -c ${bytes} /dev/zero\n`, {
+      mode: 0o755,
+    });
+    return historyResult(cwd, env);
+  };
+  const limit = 64 * 1024 * 1024;
+  assert.equal((await emit(limit)).status, 0);
+  const large = await emit(limit + 1);
+  assert.equal(large.status, 1);
+  assert.match(large.stderr, /maxBuffer/u);
+});
+
+await test('the history gate rejects incomplete scans and checks coloured diffs', async (t) => {
+  const cwd = await mkdtemp(join(tmpdir(), 'history-gate-'));
+  t.after(() => rm(cwd, { recursive: true, force: true }));
+  const env = {
+    ...process.env,
+    GIT_DIR: undefined,
+    GIT_INDEX_FILE: undefined,
+    GIT_WORK_TREE: undefined,
+  };
+  const git = (...args: string[]) => run('git', args, { cwd, env });
+  await git('init', '-q');
+  await git('config', 'user.name', 'gate');
+  await git('config', 'user.email', 'gate@example.invalid');
+  await git('config', 'commit.gpgsign', 'false');
+  const commit = async (text: string) => {
+    await writeFile(join(cwd, 'sample.txt'), text);
+    await git('add', 'sample.txt');
+    await git('commit', '-qm', 'test: record sample');
+  };
+  await commit('plain text\n');
+  const statuses = () =>
+    ['color.ui', 'color.diff'].map((name) =>
+      historyStatus(cwd, { ...env, GIT_CONFIG_PARAMETERS: `'${name}=always'` }),
+    );
+  assert.equal(historyStatus(cwd, env), 0);
+  assert.deepEqual(statuses(), [0, 0]);
+  const attributes = join(cwd, '.git/info/attributes');
+  await writeFile(attributes, '* invalid!attribute\n');
+  const warning = historyStatus(cwd, env);
+  await rm(attributes);
+  await commit('token = ghp_' + 'aB3dE5gH7jK9mN1pQ3sT5vW7yZ9bD1fH3jL5\n');
+  assert.deepEqual([warning, ...statuses()], [1, 1, 1]);
+});

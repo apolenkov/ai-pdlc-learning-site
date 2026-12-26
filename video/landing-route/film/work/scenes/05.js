@@ -10,7 +10,7 @@ STEPS.forEach(([, label], i) => {
   W.ring(C[i], T[i], until);
   W.call(label, { to: HDR, side: "center", at: T[i] + 0.05, until: until - 0.05 });
 });
-// «начните с карты этапов и найдите свой»: back to the ribbon, the first stage pulses. allow-cyrillic: narration quote
+// "Start with the stage map and find yours" returns to the ribbon as the first stage pulses.
 W.moveCam(go, 1.3, { Y: 542, s: 1.15 }, "power3.inOut");
 W.hopSpot(R.sdlc, go, go + 1.1);
 W.call("Найдите свой этап", { to: [1420, R.sdlc.y + 32], side: "center", at: go + 1.2 });

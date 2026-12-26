@@ -12,7 +12,7 @@
     "@typescript-eslint/no-floating-promises:video/**": "Stricter than the standard: void does not silence a promise and a node:test call is awaited too.",
     "@typescript-eslint/no-magic-numbers:video/**": "Film storyboards state seconds and screen coordinates as literals; literalIgnorePaths in eslint.config.ts exempts video/.",
     "ignores:stages/**": "Published stage snapshots keep their own repository configuration and checks.",
-    "ignores:video/_shared/assets/**": "Copied third-party gsap.min.js library files (**/gsap.min.js) are not our code.",
+    "ignores:video/_shared/assets/**": "Third-party fonts under video/_shared/assets keep their own license files and are not our code.",
     "no-restricted-syntax:commitlint.config.ts": "Commitlint reads its configuration from the default export.",
     "no-restricted-syntax:knip.config.ts": "Knip reads its configuration from the default export.",
     "no-restricted-syntax:scripts/gates/test-run-reporter.ts": "node:test loads the custom reporter from its default export.",

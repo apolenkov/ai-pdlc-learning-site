@@ -109,16 +109,17 @@ const scrollThroughContents = async (page: Page, initial: TocState): Promise<Toc
   let stickyTop: number | undefined;
   let last = initial;
   for (const target of initial.links) {
+    const label = target ?? '';
     await page.evaluate((selector: string) => {
       document.querySelector(selector)?.scrollIntoView({ block: 'start' });
-    }, target ?? '');
+    }, label);
     await frame(page);
     last = await tocState(page);
-    assert.equal(last.currentHref, target, `${target} is marked as the current section`);
-    assert.equal(last.currentVisible, true, `${target} stays visible in the contents`);
-    assert.equal(last.visibleInViewport, true, `${target}: the contents stay on screen`);
+    assert.equal(last.currentHref, target, `${label} is marked as the current section`);
+    assert.equal(last.currentVisible, true, `${label} stays visible in the contents`);
+    assert.equal(last.visibleInViewport, true, `${label}: the contents stay on screen`);
     stickyTop ??= last.top;
-    assert.ok(Math.abs(last.top - stickyTop) <= 1, `${target}: the contents stay in place`);
+    assert.ok(Math.abs(last.top - stickyTop) <= 1, `${label}: the contents stay in place`);
   }
   return last;
 };
@@ -127,6 +128,8 @@ await test('the lesson look keeps one primary action and a sticky contents colum
   const { origin, page } = await openBuiltSitePage(t, 'lesson-look-');
   const s1 = `${origin}/ru/guides/s1-git.html`;
   const p2 = `${origin}/ru/guides/p2-git.html`;
+  await openPage(page, { url: s1, width: 1280, height: 900 });
+  assert.equal(Math.round((await tocState(page)).width), 232);
   await openPage(page, { url: s1, width: 1440, height: 900 });
 
   assert.equal(await filledPrimaryButtons(page), 1, 'one filled primary button on the screen');
@@ -137,11 +140,11 @@ await test('the lesson look keeps one primary action and a sticky contents colum
     const prepare = document.querySelector('.hero-actions a[href="#what-to-prepare"]');
     if (!title || !goal || !primary || !prepare) throw new Error('hero is incomplete');
     return {
-      title: title.textContent ?? '',
-      goal: goal.textContent ?? '',
-      primary: primary.textContent ?? '',
+      title: title.textContent,
+      goal: goal.textContent,
+      primary: primary.textContent,
       primaryHref: primary.getAttribute('href') ?? '',
-      prepare: prepare.textContent ?? '',
+      prepare: prepare.textContent,
     };
   });
   assert.ok(hero.title.length > 0);
@@ -180,6 +183,7 @@ await test('the contents popover opens on narrow screens, keeps the current item
   const s1 = `${origin}/ru/guides/s1-git.html`;
   const p2 = `${origin}/ru/guides/p2-git.html`;
   const popoverViews: readonly (readonly [string, PopoverView])[] = [
+    ['1279', { url: p2, width: 1279, height: 768, target: '#step-10' }],
     ['1024', { url: p2, width: 1024, height: 768, target: '#step-10' }],
     ['390', { url: p2, width: 390, height: 844, target: '#step-10' }],
   ];
@@ -229,9 +233,9 @@ await test('the contents popover opens on narrow screens, keeps the current item
     if (!toc) throw new Error('the contents are missing');
     return {
       title: toc.querySelector('h2')?.textContent ?? '',
-      links: [...toc.querySelectorAll('ol a')].map((link) => link.textContent?.trim() ?? ''),
-      headings: [...document.querySelectorAll('#work-steps .step-copy > h3')].map(
-        (heading) => heading.textContent?.trim() ?? '',
+      links: [...toc.querySelectorAll('ol a')].map((link) => link.textContent.trim()),
+      headings: [...document.querySelectorAll('#work-steps .step-copy > h3')].map((heading) =>
+        heading.textContent.trim(),
       ),
       selfCheck: [...toc.querySelectorAll('ol a')].at(-1)?.textContent ?? '',
     };
@@ -244,6 +248,64 @@ await test('the contents popover opens on narrow screens, keeps the current item
     'each contents label is the full step title',
   );
   for (const label of hebrew.links) assert.match(label, /[\u0590-\u05ff]/u);
+});
+
+const checkCloseEdges = async (page: Page, where: string): Promise<void> => {
+  for (const edge of ['bottom', 'top', 'left', 'right']) {
+    await page.evaluate(() => document.getElementById('step-toc')?.showPopover());
+    await frame(page);
+    const point = await page.$eval(
+      '.step-toc__close',
+      (button, side) => {
+        const box = button.getBoundingClientRect();
+        const x = (box.left + box.right) / 2;
+        const y = (box.top + box.bottom) / 2;
+        if (side === 'bottom') return { x, y: box.bottom - 2 };
+        if (side === 'top') return { x, y: box.top + 2 };
+        if (side === 'left') return { x: box.left + 2, y };
+        return { x: box.right - 2, y };
+      },
+      edge,
+    );
+    await page.mouse.click(point.x, point.y);
+    await frame(page);
+    assert.equal((await tocState(page)).open, false, `${where}: ${edge} closes the contents`);
+    assert.equal(await page.evaluate(() => location.hash), '', `${where}: ${edge} chose a step`);
+  }
+};
+
+await test('the edges of the close button close the contents without navigating', async (t: TestContext) => {
+  const { origin, page } = await openBuiltSitePage(t, 'lesson-look-close-');
+  for (const locale of ['ru', 'en', 'he']) {
+    for (const [width, scale] of [
+      [360, '100%'],
+      [360, '160%'],
+      [768, '100%'],
+    ] as const) {
+      const where = `${locale} at ${width}px, ${scale}`;
+      await openPage(page, { url: `${origin}/${locale}/guides/p2-git.html`, width, height: 800 });
+      await page.evaluate((size) => {
+        document.documentElement.style.fontSize = size;
+      }, scale);
+      await checkCloseEdges(page, where);
+      await page.evaluate(() => document.getElementById('step-toc')?.showPopover());
+      await frame(page);
+      const heights = await page.$$eval('.step-toc a', (links) =>
+        links.map((link) => link.getBoundingClientRect().height),
+      );
+      assert.ok(
+        heights.length > 0 && Math.min(...heights) >= 44,
+        `${where}: targets ${heights.join(', ')}`,
+      );
+    }
+  }
+});
+
+await test('contents that fit their column do not scroll', async (t: TestContext) => {
+  const { origin, page } = await openBuiltSitePage(t, 'lesson-look-fit-');
+  await openPage(page, { url: `${origin}/ru/guides/s1-git.html`, width: 1440, height: 900 });
+  const { scrollHeight, clientHeight } = await tocState(page);
+  assert.equal(scrollHeight, clientHeight, 'the last link adds no scroll below itself');
 });
 
 await test('"What to prepare" opens its own fold and brings it below the menu', async (t: TestContext) => {
@@ -287,5 +349,85 @@ await test('the calculator page keeps its heading above the description inside t
       title.left >= 16 && title.left < width / 4,
       `${width}px: the heading starts at ${title.left} px`,
     );
+  }
+});
+
+await test('the contents close button stays in reach at the end of the list', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'contents-scroll-');
+  for (const locale of ['ru', 'he']) {
+    await openPage(page, {
+      url: `${origin}/${locale}/guides/p2-git.html`,
+      width: 360,
+      height: 600,
+    });
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = '160%';
+      document.getElementById('step-toc')?.showPopover();
+    });
+    await frame(page);
+    const result = await page.$eval('.step-toc__close', (button) => {
+      const panel = button.parentElement;
+      if (!panel) throw new Error('Missing contents');
+      const start = button.getBoundingClientRect().top;
+      panel.scrollTop = panel.scrollHeight;
+      const box = button.getBoundingClientRect();
+      const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+      return { start, end: box.top, reachable: button.contains(hit), scrolled: panel.scrollTop };
+    });
+    assert.ok(result.scrolled > 0);
+    assert.equal(result.end, result.start);
+    assert.ok(result.reachable);
+  }
+});
+
+function splitBranches(tree: Element): string[] {
+  const range = document.createRange();
+  const broken: string[] = [];
+  const nodes = Array.from(tree.childNodes).filter((node) => node.nodeType === Node.TEXT_NODE);
+  let count = 0;
+  for (const node of nodes) {
+    const names = (node.textContent ?? '').matchAll(/^(?:[ │]*[├└]── )?[\w./-]+/gmu);
+    Array.from(names).forEach((match) => {
+      count += 1;
+      range.setStart(node, match.index);
+      range.setEnd(node, match.index + match[0].length);
+      if (range.getClientRects().length !== 1) broken.push(match[0]);
+    });
+  }
+  if (count !== tree.textContent.split('\n').length) broken.push('Missing branch');
+  return broken;
+}
+
+await test('repository trees keep each branch on one line on a phone', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'repository-tree-');
+  await page.setViewport({ width: 360, height: 800 });
+  for (const locale of ['ru', 'en', 'he']) {
+    await page.goto(`${origin}/${locale}/guides/s4b-legacy.html`);
+    await page.evaluate(async () => {
+      document.documentElement.style.fontSize = '160%';
+      await document.fonts.ready;
+    });
+    const blocks = await page.$$('.legacy-repo-tree code');
+    assert.equal(blocks.length, 2, locale);
+    for (const tree of blocks) {
+      assert.deepEqual(await tree.evaluate(splitBranches), [], locale);
+      const readable = await tree.evaluate((code) => {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        return {
+          copied: selection?.toString() === code.textContent,
+          scrollable:
+            code.scrollWidth > code.clientWidth && getComputedStyle(code).overflowX === 'auto',
+        };
+      });
+      assert.deepEqual(readable, { copied: true, scrollable: true }, locale);
+    }
+    const widths = await page.$$eval('.legacy-repo-tree', (trees) =>
+      trees.map((tree) => tree.scrollWidth - tree.clientWidth),
+    );
+    assert.ok(widths.length > 0 && Math.max(...widths) <= 0, `${locale}: ${widths.join(', ')}`);
   }
 });

@@ -47,22 +47,22 @@ jobs:
               npm run check --prefix scripts
           - stage: stage-3
             min-tests: 51
+            min-browser-tests: 1
             node-version-file: stages/stage-3/.nvmrc
             lychee: true
             commands: |
               npm ci --no-audit --no-fund
               npm run check
-              npm run test:e2e
               "$RUNNER_TEMP/lychee" --offline --config lychee.toml --root-dir "$PWD" .
           - stage: stage-4-code
             min-tests: 48
+            min-browser-tests: 1
             node-version-file: stages/stage-4-code/.nvmrc
             lychee: true
             commands: |
               npm ci --no-audit --no-fund
               npm audit --omit=dev --audit-level=high
               npm run check:code
-              npm run test:e2e
               "$RUNNER_TEMP/lychee" --offline --config lychee.toml .
           - stage: stage-4-requirements
             min-tests: 92
@@ -119,3 +119,11 @@ jobs:
             echo "+ $command"
             bash -c "$command"
           done <<< "$COMMANDS"
+      - name: Browser tests of the folder
+        if: matrix.min-browser-tests
+        env:
+          MIN_BROWSER_TESTS: ${{ matrix.min-browser-tests }}
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/stage-browser-results.json
+        run: |
+          npm run test:e2e -- --reporter=json
+          node "$GITHUB_WORKSPACE/scripts/gates/playwright-report.ts" "$PLAYWRIGHT_JSON_OUTPUT_FILE" "$MIN_BROWSER_TESTS"

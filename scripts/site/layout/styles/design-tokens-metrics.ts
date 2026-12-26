@@ -14,7 +14,9 @@ const NAMED = /:[^;{}]*?(?<![\w-])(?:white|black)(?![\w-])/giu;
 const COMMENT = /\/\*[^]*?\*\//gu;
 const DEFINITION = /^\s*--[\w-]+\s*:/u;
 const RADIUS = /border-radius\s*:\s*([^;}]+)/u;
+const SHADOW = /box-shadow\s*:\s*([^;}]+)/u;
 const IN_SCALE = /^(?:0|4px|8px|12px|999px|inherit|var\(.*\))$/u;
+const QUIET_SHADOW = /^(?:none|inherit|var\(--)/u;
 
 /** Colours spelled out as a value or as a name; the text comes without comments. */
 const countColors = (css: string): number =>
@@ -25,25 +27,40 @@ const cssOf = (file: string, text: string): string =>
     ? [...text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gu)].map(([, css]) => css).join('\n')
     : text;
 
+/** The trimmed value of group 1 in the line; nothing when the pattern misses or the value is empty. */
+const firstGroup = (pattern: RegExp, line: string): string | undefined => {
+  const value = pattern.exec(line)?.[1]?.trim();
+  return value === '' ? undefined : value;
+};
+
+const offScaleRadius = (line: string): boolean => {
+  const radius = firstGroup(RADIUS, line);
+  return radius !== undefined && !IN_SCALE.test(radius);
+};
+
+const literalShadow = (line: string): boolean => {
+  const shadow = firstGroup(SHADOW, line);
+  return shadow !== undefined && !QUIET_SHADOW.test(shadow);
+};
+
+/** Off-scale radii and spelled-out shadows, counted on the rule lines, not on token definitions. */
+const countRules = (css: string): { radiusOffScale: number; literalShadows: number } => {
+  const rules = css.split('\n').filter((line) => !DEFINITION.test(line));
+  return {
+    radiusOffScale: rules.filter(offScaleRadius).length,
+    literalShadows: rules.filter(literalShadow).length,
+  };
+};
+
 export const measure = (
   root: string,
   files: readonly string[],
 ): Readonly<Record<string, CoreMetrics>> =>
   Object.fromEntries(
     files.map((file) => {
-      let radiusOffScale = 0;
-      let literalShadows = 0;
       const css = cssOf(file, readFileSync(resolve(root, file), 'utf8')).replace(COMMENT, '');
       // A colour is raw inside a custom property too: only the token file may hold values.
-      const rawColors = countColors(css);
-      for (const line of css.split('\n')) {
-        if (DEFINITION.test(line)) continue;
-        const radius = RADIUS.exec(line)?.[1]?.trim();
-        if (radius && !IN_SCALE.test(radius)) radiusOffScale += 1;
-        const shadow = /box-shadow\s*:\s*([^;}]+)/u.exec(line)?.[1]?.trim();
-        if (shadow && !/^(?:none|inherit|var\(--)/u.test(shadow)) literalShadows += 1;
-      }
-      return [file, { rawColors, radiusOffScale, literalShadows }];
+      return [file, { rawColors: countColors(css), ...countRules(css) }];
     }),
   );
 
@@ -56,9 +73,10 @@ export const rootTokens = (css: string): ReadonlyMap<string, string> => {
   const norm = (value: string): string =>
     value.replace(/"/gu, "'").replace(/\b0\./gu, '.').replace(/\s+/gu, ' ').trim();
   return new Map(
-    [...block.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/gu)].map(([, name, value]) => [
-      name!,
-      norm(value!),
+    // The regular expression makes both groups match, so these defaults stay out of reach.
+    [...block.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/gu)].map(([, name = '', value = '']) => [
+      name,
+      norm(value),
     ]),
   );
 };

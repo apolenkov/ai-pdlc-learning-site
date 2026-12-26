@@ -13,7 +13,7 @@ await test('a long step example title wraps instead of being cut off', async (t)
         const style = getComputedStyle(node);
         const box = node.getBoundingClientRect();
         return {
-          text: node.textContent ?? '',
+          text: node.textContent,
           overflowWrap: style.overflowWrap,
           whiteSpace: style.whiteSpace,
           overflow: style.overflow,

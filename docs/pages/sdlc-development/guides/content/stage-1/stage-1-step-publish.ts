@@ -12,6 +12,15 @@ const publishActions = [
   'In VS Code: check for an empty list <strong>Source Control</strong>.<br>In the terminal:<pre><code>git status --short</code></pre>Empty output means there are no unsaved changes.',
 ];
 
+// The advanced block repeats the actions in its own order: commit steps first, then the SHA
+// check, then the "empty Source Control" check, and only then the two push steps.
+const COMMIT_ACTIONS_END = 5;
+const PUSH_ACTIONS_START = 5;
+const PUSH_ACTIONS_END = 7;
+const EMPTY_CHECK_INDEX = 7;
+const listItems = (actions: readonly string[]): string =>
+  actions.map((action) => `<li>${action}</li>`).join('');
+
 export const steps: LearnerStep[] = [
   {
     title: 'Compare with the example, save, and push',
@@ -36,15 +45,7 @@ export const steps: LearnerStep[] = [
     links: [],
     trouble:
       '<p>If the Commit button asks for a name and email, set up your work account according to your team\'s rules. If the list of changes in Source Control is empty or Git says <code>nothing to commit</code>, check that the file is saved. Also check <code>git status --short</code> from the “Advanced option” block.</p>If the push is rejected, check your corporate fork URL and the branch name in the VS Code status bar or with <code>git branch --show-current</code>. Do not force-push. If the branch already holds someone else\'s work, choose a new personal name.<details class="beginner-extra beginner-extra--secondary"><summary>If policy prohibits forks</summary><div class="beginner-extra__body"><p>Stop and notify the organizer: without a fork, your course work cannot be published. Do not request write access to the central repository. The access procedure is in <a href="../corporate-resources.html#git">the corporate Git resource</a>.</p></div></details>',
-    advanced: `<p>Choose one method for each action, either the UI or the terminal; do not repeat Commit after using the UI. Open a terminal in the root of the same copy on the branch <code>course/your_login/stage-1-error-result</code>.</p><ol>${publishActions
-      .slice(0, 5)
-      .map((action) => `<li>${action}</li>`)
-      .join(
-        '',
-      )}<li>In VS Code: only if the reviewer asked for the exact version, open the latest commit in Source Control Graph and copy the SHA.<br>In the terminal:<pre><code>git rev-parse HEAD</code></pre>The ID of the latest version must match the SHA in Graph.</li><li>${publishActions[7]}</li>${publishActions
-      .slice(5, 7)
-      .map((action) => `<li>${action}</li>`)
-      .join('')}</ol>`,
+    advanced: `<p>Choose one method for each action, either the UI or the terminal; do not repeat Commit after using the UI. Open a terminal in the root of the same copy on the branch <code>course/your_login/stage-1-error-result</code>.</p><ol>${listItems(publishActions.slice(0, COMMIT_ACTIONS_END))}<li>In VS Code: only if the reviewer asked for the exact version, open the latest commit in Source Control Graph and copy the SHA.<br>In the terminal:<pre><code>git rev-parse HEAD</code></pre>The ID of the latest version must match the SHA in Graph.</li>${listItems(publishActions.slice(EMPTY_CHECK_INDEX, EMPTY_CHECK_INDEX + 1))}${listItems(publishActions.slice(PUSH_ACTIONS_START, PUSH_ACTIONS_END))}</ol>`,
     screenshots: [
       {
         src: 'assets/route-r1-vscode-source-control-diff.png',

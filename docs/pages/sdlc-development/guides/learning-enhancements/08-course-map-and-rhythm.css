@@ -35,12 +35,18 @@
     grid-template-columns: 32px minmax(0, 1fr);
     gap: 0 16px;
     min-width: 0;
-    padding-block-end: 12px;
+  }
+
+  /* Steps are separated by a gap taken by the next one, so the last step
+     never reaches past the list and the parent branch box stays whole. */
+  .course-map__step + .course-map__step,
+  .course-map__step + .course-map__branches {
+    margin-block-start: 16px;
   }
 
   .course-map__step::before {
     position: absolute;
-    inset-block: 36px 4px;
+    inset-block: 36px -16px;
     inset-inline-start: 15.5px;
     width: 1px;
     background: var(--course-line-control);
@@ -80,7 +86,7 @@
     display: grid;
     grid-column: 2;
     grid-row: 1;
-    gap: 2px;
+    gap: 8px;
     min-width: 0;
     align-content: start;
     padding-block-start: 2px;
@@ -133,7 +139,7 @@
 
   .course-map__needs {
     grid-column: 2;
-    margin: var(--course-space-1) 0 0;
+    margin: var(--course-space-2) 0 0;
     color: var(--course-ink-muted);
     font-size: var(--course-text-small);
     line-height: 1.4286;
@@ -202,6 +208,9 @@
 
   .course-map__branches {
     min-width: 0;
+    /* Nested steps stick out of the plain flow a little, so the branch box
+       keeps room under them and never lets a step cross its edge. */
+    padding-block-end: var(--course-space-4);
     list-style: none;
   }
 

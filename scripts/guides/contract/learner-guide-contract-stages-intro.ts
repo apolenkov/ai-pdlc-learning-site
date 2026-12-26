@@ -5,22 +5,8 @@ import { STEPS } from '../../../docs/pages/sdlc-development/route-strip/steps.ts
 import type { LearnerGuides } from '../../learner-guide-types.ts';
 import { prose } from './learner-guide-contract-common.ts';
 
-/** The intro block owns the transition after step 2 and leads to Store. */
-export const assertIntroBlock = (guides: LearnerGuides): void => {
-  /* Route: Preparation → steps 1–5; step 3 is mandatory, so no stage carries an optional branch. */
-  const intro = guides.sdd;
-  const fourthText = prose(guides['3-star']);
-  assert.equal(
-    nextStep(STEPS, '2')?.id,
-    '3',
-    '2: the primary transition after step 2 leads to step 3',
-  );
-  assert.equal(
-    nextStep(STEPS, 'sdd')?.id,
-    'metarepo',
-    'sdd: preparation continues with the metarepository guide',
-  );
-  const introText = prose(intro);
+/** The preparation names the four artifacts, the standard and the guide before it. */
+const assertIntroArtifacts = (introText: string): void => {
   for (const artifact of ['proposal', 'specs', 'design', 'tasks']) {
     assert.match(
       introText,
@@ -45,6 +31,10 @@ export const assertIntroBlock = (guides: LearnerGuides): void => {
     /Перед этим: подготовка «Markdown, Git, GitLab»/u,
     'sdd: the hero names the guide before it',
   );
+};
+
+/** The term exercise and the Git and OpenSpec CLI stay out of the preparation. */
+const assertIntroScope = (introText: string, intro: LearnerGuides['sdd']): void => {
   assert.doesNotMatch(
     introText,
     /limit-credit-term|credit-term-change|6 до 360/u,
@@ -55,6 +45,26 @@ export const assertIntroBlock = (guides: LearnerGuides): void => {
     /openspec (?:init|new|instructions|validate)|git (?:add|commit|clone)/u,
     'sdd: the preparation guide needs neither Git nor the OpenSpec CLI',
   );
+};
+
+/** The intro block owns the transition after step 2 and leads to Store. */
+export const assertIntroBlock = (guides: LearnerGuides): void => {
+  /* Route: Preparation → steps 1–5; step 3 is mandatory, so no stage carries an optional branch. */
+  const intro = guides.sdd;
+  const fourthText = prose(guides['3-star']);
+  assert.equal(
+    nextStep(STEPS, '2')?.id,
+    '3',
+    '2: the primary transition after step 2 leads to step 3',
+  );
+  assert.equal(
+    nextStep(STEPS, 'sdd')?.id,
+    'metarepo',
+    'sdd: preparation continues with the metarepository guide',
+  );
+  const introText = prose(intro);
+  assertIntroArtifacts(introText);
+  assertIntroScope(introText, intro);
   assert.match(
     fourthText,
     /(?:собственн\p{L}*|ваш) принят\p{L}* результат шага 3/u,

@@ -1,6 +1,6 @@
-// The full check, split into named parts of at most ten minutes each (fullParts in local-checks.ts).
-// Without an argument every part runs, two at a time; with a part name only that part runs:
-// `npm run check:full:tests`, `check:full:stages`, `check:full:site`.
+// The full check, split into named parts targeting ten minutes each (no enforced timeout) (fullParts in local-checks.ts).
+// Without an argument every part runs, in two lanes; with a part name only that part runs, for example
+// `npm run check:full:tests-1`. The coverage part needs the data of every tests part of the same commit.
 import { fullParts, runParts, runSteps } from '../../.lefthook/pre-push/local-checks.ts';
 
 const parts = fullParts(process.env.PAGES_OUTPUT_DIR);

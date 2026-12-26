@@ -17,8 +17,15 @@ import { pageFixture, placeFilm, readPage, removeAfter } from './guide-video-tes
 await test('a voice-only film shows no «Музыка и звук» line, a film with a background keeps it', async (t) => {
   const { root, out } = await pageFixture('guides/p3-sdd.html');
   removeAfter(t, root);
-  await placeFilm(root, BLOCK_SDD, 'block-sdd-720p.mp4', Buffer.from('sdd film'), 'voice-only');
-  await placeFilm(root, BLOCK_DARK, 'block-dark-factory-720p.mp4', Buffer.from('dark film'));
+  await placeFilm(root, BLOCK_SDD, {
+    file: 'block-sdd-720p.mp4',
+    bytes: Buffer.from('sdd film'),
+    audio: 'voice-only',
+  });
+  await placeFilm(root, BLOCK_DARK, {
+    file: 'block-dark-factory-720p.mp4',
+    bytes: Buffer.from('dark film'),
+  });
   assert.equal(await addGuideVideo(out, root, BLOCK_SDD), true);
   assert.equal(await addGuideVideo(out, root, BLOCK_DARK), true);
   const html = await readPage(out, 'guides/p3-sdd.html');
@@ -34,11 +41,19 @@ await test('a voice-only film shows no «Музыка и звук» line, a film
 await test('the manifest field audio accepts only "voice-only"', async (t) => {
   const { root } = await pageFixture('guides/p3-sdd.html');
   removeAfter(t, root);
-  await placeFilm(root, BLOCK_SDD, 'block-sdd-720p.mp4', Buffer.from('x'), 'music');
+  await placeFilm(root, BLOCK_SDD, {
+    file: 'block-sdd-720p.mp4',
+    bytes: Buffer.from('x'),
+    audio: 'music',
+  });
   await assert.rejects(readVideoManifest(root, BLOCK_SDD), /audio must be "voice-only"/u);
-  await placeFilm(root, BLOCK_SDD, 'block-sdd-720p.mp4', Buffer.from('x'), 'voice-only');
+  await placeFilm(root, BLOCK_SDD, {
+    file: 'block-sdd-720p.mp4',
+    bytes: Buffer.from('x'),
+    audio: 'voice-only',
+  });
   assert.equal((await readVideoManifest(root, BLOCK_SDD)).audio, 'voice-only');
-  await placeFilm(root, BLOCK_SDD, 'block-sdd-720p.mp4', Buffer.from('x'));
+  await placeFilm(root, BLOCK_SDD, { file: 'block-sdd-720p.mp4', bytes: Buffer.from('x') });
   assert.equal((await readVideoManifest(root, BLOCK_SDD)).audio, undefined);
 });
 

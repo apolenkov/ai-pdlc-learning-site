@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { test } from 'node:test';
 
 import {
+  copiesFromListing,
   gsapSection,
   NOTICE_FILE,
   noticeProblems,
@@ -19,6 +20,25 @@ const NOTICE = (paths: string[], version = '3.14.2') =>
 await test('каждый файл GSAP в дереве назван в THIRD_PARTY_NOTICES.md, а список не содержит лишнего', () => {
   const notice = readFileSync(resolve(ROOT, NOTICE_FILE), 'utf8');
   assert.deepEqual(noticeProblems(notice, trackedGsapCopies()), []);
+});
+
+await test('сжатый GSAP в Git не возвращается: отслеживаемых gsap.min.js нет', () => {
+  assert.deepEqual(trackedGsapCopies(), []);
+});
+
+await test('отслеживаемый gsap.min.js, удалённый с диска без git rm, не исчезает из проверки', () => {
+  const copies = copiesFromListing(
+    'video/_shared/assets/gsap/gsap.min.js\u0000other/keep.js\u0000',
+    () => false,
+    () => {
+      throw new Error('the file is not on disk');
+    },
+  );
+  assert.deepEqual(copies, [{ path: 'video/_shared/assets/gsap/gsap.min.js', header: '' }]);
+  assert.deepEqual(noticeProblems(NOTICE([]), copies), [
+    'путь не назван в списке: video/_shared/assets/gsap/gsap.min.js',
+    'нет заголовка с лицензией GreenSock: video/_shared/assets/gsap/gsap.min.js',
+  ]);
 });
 
 await test('THIRD_PARTY_NOTICES.md называет лицензию GSAP, ее адрес и правообладателя', () => {

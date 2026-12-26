@@ -14,23 +14,24 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 
-import { prepare, ROOT, stale } from '../../../video/_shared/sync.ts';
+import { copies, prepare, ROOT, stale } from '../../../video/_shared/sync.ts';
 
 // Sync fixture: small video/_shared and one video; mutations stay inside the temp directory.
 const withSyncFixture = (check: (root: { shared: string; video: string }) => void) => {
   const dir = mkdtempSync(join(tmpdir(), 'sync-fixture-'));
   const sharedDir = join(dir, 'video/_shared');
   const filmDir = join(dir, 'video/alpha/film');
-  for (const sub of ['tools', 'kit', 'sketches', 'terms', 'assets/fonts', 'assets/gsap', 'film']) {
+  for (const sub of ['tools', 'kit', 'sketches', 'terms', 'assets/fonts', 'film']) {
     mkdirSync(join(sharedDir, sub), { recursive: true });
   }
+  mkdirSync(join(dir, 'node_modules/gsap/dist'), { recursive: true });
   mkdirSync(filmDir, { recursive: true });
   writeFileSync(join(sharedDir, 'tools/tool.mjs'), 'tool\n');
   writeFileSync(join(sharedDir, 'kit/tokens.css'), 'css\n');
   writeFileSync(join(sharedDir, 'sketches/one.svg'), '<svg/>\n');
   writeFileSync(join(sharedDir, 'terms/one.json'), '[["a","b"]]\n');
   writeFileSync(join(sharedDir, 'assets/fonts/f.woff2'), 'font\n');
-  writeFileSync(join(sharedDir, 'assets/gsap/gsap.min.js'), 'gsap\n');
+  writeFileSync(join(dir, 'node_modules/gsap/dist/gsap.min.js'), 'gsap\n');
   writeFileSync(join(sharedDir, 'film/hyperframes.json'), '{}\n');
   writeFileSync(
     join(sharedDir, 'film-files.json'),
@@ -51,6 +52,16 @@ const withSyncFixture = (check: (root: { shared: string; video: string }) => voi
     rmSync(dir, { recursive: true, force: true });
   }
 };
+
+await test('an isolated film uses only the GSAP package in its own installation', () => {
+  withSyncFixture((root) => {
+    const source = join(root.video, '../node_modules/gsap/dist/gsap.min.js');
+    const asset = copies(root).find(({ rel }) => rel === 'assets/gsap.min.js');
+    assert.equal(asset?.source, source);
+    renameSync(source, `${source}.absent`);
+    assert.throws(() => copies(root), /gsap не найден: .*gsap\.min\.js; выполните npm install/u);
+  });
+});
 
 await test('prepare убирает копию, выпавшую из манифеста, и не трогает отслеживаемую', () => {
   withSyncFixture((root) => {

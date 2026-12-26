@@ -6,7 +6,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -29,13 +29,13 @@ const actual = Number(probe(out1080));
 console.log(`длительность ${actual.toFixed(2)} с, по scenes.json ${planned.toFixed(2)} с`);
 if (Math.abs(actual - planned) > 0.2)
   throw new Error('Длительность рендера не совпадает со scenes.json');
-type AudioStream = {
+interface AudioStream {
   codec_name: string;
   profile: string;
   channels: number;
   sample_rate: string;
   bit_rate: string;
-};
+}
 const streams = (JSON.parse as (source: string) => { streams: AudioStream[] })(
   execFileSync(
     'ffprobe',
@@ -43,10 +43,10 @@ const streams = (JSON.parse as (source: string) => { streams: AudioStream[] })(
     { encoding: 'utf8' },
   ),
 ).streams;
-const audio = streams[0]!;
+const [audio] = streams;
 if (
   streams.length !== 1 ||
-  audio.codec_name !== 'aac' ||
+  audio?.codec_name !== 'aac' ||
   audio.profile !== 'LC' ||
   audio.channels !== 1 ||
   Number(audio.sample_rate) !== 48000 ||
@@ -83,7 +83,7 @@ execFileSync(
   { stdio: 'inherit' },
 );
 const sums = [out1080, out720].map(
-  (f) => `${createHash('sha256').update(readFileSync(f)).digest('hex')}  ${f.split('/').pop()}`,
+  (f) => `${createHash('sha256').update(readFileSync(f)).digest('hex')}  ${basename(f)}`,
 );
 writeFileSync(`${root}/renders/block-team.sha256`, `${sums.join('\n')}\n`);
 console.log(sums.join('\n'));

@@ -44,7 +44,8 @@ const newMobilePage = async (): Promise<Page> => {
 
 const measureCollapsedPreview = async (page: Page) =>
   page.evaluate(() => {
-    const element = document.querySelector<HTMLElement>('.example-preview')!;
+    const element = document.querySelector<HTMLElement>('.example-preview');
+    if (!element) throw new Error('no example preview on the page');
     const details = element
       .closest('.step-example')
       ?.querySelector<HTMLDetailsElement>('.example-details');
@@ -177,9 +178,11 @@ await Promise.all([
           () => document.querySelector('.site-crumbs li[aria-current="page"]') !== null,
         );
         const current = await page.evaluate(() => {
-          const item = document.querySelector<HTMLElement>('.site-crumbs li[aria-current="page"]')!;
+          const item = document.querySelector<HTMLElement>('.site-crumbs li[aria-current="page"]');
+          if (!item?.previousElementSibling) throw new Error('no breadcrumb before this page');
           const style = getComputedStyle(item);
           const arrow = getComputedStyle(item, '::before');
+          const previous = getComputedStyle(item.previousElementSibling);
           const rect = item.getBoundingClientRect();
           return {
             text: (item.textContent ?? '').trim(),
@@ -188,6 +191,7 @@ await Promise.all([
             textOverflow: style.textOverflow,
             overflow: style.overflow,
             arrowMarginInlineEnd: arrow.marginInlineEnd,
+            rowGap: previous.columnGap,
             arrowMarginRight: arrow.marginRight,
             height: rect.height,
             lineHeight: Number.parseFloat(style.lineHeight),
@@ -221,8 +225,8 @@ await Promise.all([
         );
         assert.equal(
           current.arrowMarginInlineEnd,
-          '8px',
-          `${locale}: crumb arrow gap uses inline-end`,
+          current.rowGap,
+          `${locale}: crumb arrow gap uses inline-end and matches the other crumbs`,
         );
         if (locale === 'he')
           assert.equal(

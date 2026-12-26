@@ -8,6 +8,7 @@ import { runInNewContext } from 'node:vm';
 
 import { routeLabel } from '../../../../docs/pages/sdlc-development/guides/renderer/common.ts';
 import route from '../../../../docs/pages/sdlc-development/guides/route-steps.json' with { type: 'json' };
+import { withoutTags } from '../../../lib/html-text.ts';
 import { buildLearningSite } from '../../../site/build/build-learning-pages.ts';
 import { escapeHtml } from '../../../site/navigation/site-navigation-contract.ts';
 import { bundleTestScript } from '../../../site/pages/browser-test-support.ts';
@@ -73,7 +74,7 @@ const expectedLinkLabel = (href: string): string => {
   return escapeHtml(routeLabel(next).replace(/^Шаг/u, 'шаг'));
 };
 
-const innerText = (html: string): string => html.replace(/<[^>]+>/gu, '');
+const innerText = (html: string): string => withoutTags(html);
 
 const assertOverlayLinks = async (spec: VideoSpec, out: string, overlay: string): Promise<void> => {
   const links = [...overlay.matchAll(/<a href="([^"]+)">([\s\S]*?)<\/a>/gu)];

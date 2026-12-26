@@ -16,13 +16,12 @@ const forbiddenFiles = [
   /\.(?:key|pem|p12|pfx)$/u,
 ];
 // Secrets are not searched here: gitleaks does that (the pre-push hook and the `history-scan` CI job). Left is the rule
-// only this course has. The pattern is assembled from parts so that this file does not match itself.
-const sensitivePatterns = [
-  {
-    label: "host name under the example domain corp-example.com",
-    pattern: new RegExp("\\b[a-z0-9.-]+\\." + "corp-example" + "\\.com\\b", "iu"),
-  },
-];
+// only this course has. Compare complete host labels, including hosts in prose and URLs.
+const exampleDomain = "corp-example.com";
+const hasExampleHost = (text: string): boolean =>
+  (text.toLowerCase().match(/[a-z0-9-]+(?:\.[a-z0-9-]+)+/gu) ?? []).some((host) =>
+    host.endsWith(`.${exampleDomain}`),
+  );
 
 type Entries = Readonly<{ files: string[]; symlinks: string[] }>;
 
@@ -96,10 +95,9 @@ async function fileFindings(projectRoot: string, file: string): Promise<readonly
     : [];
   const text = textOf(await readFile(file));
   if (text === undefined) return forbidden;
-  const sensitive = sensitivePatterns
-    .filter(({ pattern }) => pattern.test(text))
-    .map(({ label }) => `${name}: ${label}`);
-  return [...forbidden, ...sensitive];
+  return hasExampleHost(text)
+    ? [...forbidden, `${name}: host name under the example domain ${exampleDomain}`]
+    : forbidden;
 }
 
 /** Returns one finding per forbidden file name, symbolic link or sensitive pattern; scans every non-binary file. */

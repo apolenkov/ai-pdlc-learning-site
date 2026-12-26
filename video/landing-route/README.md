@@ -1,46 +1,59 @@
-# landing-route — ролик шапки публичной главной
+# landing-route — public home page header film
 
-Статус: **v2** собран 30.11.2026: кадр главной переснят после публичного PR ai-pdlc-learning#3, голос, субтитры, главы и постер — от v1. **v1** собран 23.11.2026. Ролик для `figure.hero-media` публичной главной (метка `<!-- landing-film -->`): 5 глав по порядку страницы — Главная, Карта PDLC, Намерение и план, Анализ, Справка. 70,6 с, 17 реплик, −16,2 LUFS, true peak −5,42 dBTP (v1 — −5,2), 2118 кадров. Звук — только голос, без музыки и эффектов. Веб-версия 720p выкладывается в релиз `media-v1` публичного репозитория по URL из `video-manifest.json`; мастер 1080p и рендеры — вне Git, их sha256 — в `MEDIA.sha256` (пути как на диске: `shasum -a 256 -c MEDIA.sha256` из этого каталога после сборки). Требования — OpenSpec `landing-route-film`.
+**v2** was built on 30.11.2026. The home page was captured again after public PR ai-pdlc-learning#3.
+Voice, subtitles, chapters and poster came from **v1**, built on 23.11.2026. The film targets
+`figure.hero-media` on the public home page (marker `<!-- landing-film -->`). Its 5 chapters follow
+the page order (Home, PDLC map, Intent and plan, Analysis, Reference). Duration 70.6 s, 17 cues,
+−16.2 LUFS, true peak −5.42 dBTP (v1 −5.2), 2118 frames. Voice only, without music or effects.
+Publish the 720p web version to release `media-v1` in the public repository at the URL in
+`video-manifest.json`. Keep the 1080p master and renders outside Git. `MEDIA.sha256` records their
+hashes and disk paths. After building, run `shasum -a 256 -c MEDIA.sha256` from this directory.
+See OpenSpec `landing-route-film`.
 
-## Что внутри
+## Contents
 
-- `film/` — сборка hyperframes 0.8.172 по шаблону «окно страницы» обзорного ролика (`kit/pagewin.*`; `kit/kit.js` собирается из `video/_shared/kit`, вариант I; `tools/scene.ts` копирует его в сцену как файл).
-- `film/assets/page/` — кадр опубликованной главной (public main `08a31ac3`, 1664×2307 CSS × DPR 2; v1 — `16d112d`, 2091) и прямоугольники её частей; оба пишет `film/tools/shoot-page.ts`, он же обновляет блок `R` в `kit/pagewin.js` и высоту страницы в `kit/pagewin.css`. Координат вручную в сценах нет.
-- `film/work/vo-input.md` — текст диктора (5 блоков, 847 знаков); `film/work/scenes/NN.js` — сцены; `compositions/` собирает из них `tools/wrap-scene.ts`.
-- `film/assets/vo/scene-NN.*` — голос Allan, `eleven_v4`, lead 2,0 с у сцены 1; тайминги слов — из синтеза ElevenLabs (with-timestamps). Исходные блоки — `film/assets/vo/`.
-- `landing-route.vtt` — субтитры (`tools/make-vtt.ts`), `landing-route.chapters.{json,vtt}` — главы по сценам (`tools/make-chapters.ts`).
-- `landing-route-poster.webp` — постер 1280×720: кадр 0 веб-версии, подпись «● AI PDLC Learning» в нём поднята на 80 px (23.11): так на 1440 она не уходит под панель плеера. `tools/assemble.ts` пишет кадр 0 без этого сдвига — после пересборки сдвиг повторить.
-- `video-manifest.json` — url и sha256 mp4, мастер, постер и дорожки (`tracks`: субтитры, главы vtt и json) с sha256 и размером; `MEDIA.sha256` — те же файлы и голос сцен. Оба пишет `film/tools/pin-media.ts`, сверяет `scripts/video/player/landing/landing-route-film.test.ts`.
+- `film/` uses hyperframes 0.8.172 and the overview film's page window template (`kit/pagewin.*`). Build `kit/kit.js` from `video/_shared/kit` variant I. `tools/scene.ts` copies it into the scene as a file.
+- `film/assets/page/` contains the published home page capture (public main `08a31ac3`, 1664×2307 CSS × DPR 2, v1 `16d112d`, 2091) and section rectangles. `film/tools/shoot-page.ts` writes both, updates `R` in `kit/pagewin.js` and sets page height in `kit/pagewin.css`. Scenes have no manual coordinates.
+- `film/work/vo-input.md` holds narration (5 blocks, 847 characters). `tools/wrap-scene.ts` builds `compositions/` from `film/work/scenes/NN.js`.
+- `film/assets/vo/scene-NN.*` uses Allan, `eleven_v4`, with a 2.0 s lead in scene 1. Word timings come from ElevenLabs synthesis (with-timestamps). Source blocks live in `film/assets/vo/`.
+- `landing-route.vtt` contains subtitles (`tools/make-vtt.ts`). `landing-route.chapters.{json,vtt}` lists chapters by scene (`tools/make-chapters.ts`).
+- `landing-route-poster.webp` is a 1280×720 poster from web frame 0. The “● AI PDLC Learning” label moved up 80 px (23.11) to clear the player controls at 1440. `tools/assemble.ts` writes frame 0 without the shift. Repeat it after rebuilding.
+- `video-manifest.json` records the MP4 URL and sha256, master, poster and `tracks` (subtitles, VTT and JSON chapters) with hashes and sizes. `MEDIA.sha256` covers the same files plus scene voices. `film/tools/pin-media.ts` writes both. `scripts/video/player/landing/landing-route-film.test.ts` checks them.
 
-## Как собрать
+## Build
 
 ```sh
 node video/landing-route/film/tools/shoot-page.ts https://apolenkov.github.io/ai-pdlc-learning-site/
-node video/voice-landing.ts --only=landing-route        # сборка из готового голоса; платный синтез — только с --synthesize (нужен прокси elevenlabs-proxy из Связки ключей)
+node video/voice-landing.ts --only=landing-route # reuse voice, paid synthesis only with --synthesize (requires elevenlabs-proxy from Keychain)
 cd video/landing-route/film
 node tools/wrap-scene.ts && node tools/build-index.ts .
 node tools/make-vtt.ts ../landing-route.vtt && node tools/make-chapters.ts
-for n in 1 2 3 4 5; do node tools/scene.ts $n check && node tools/scene.ts $n render || exit 1; done   # кадры для глаз: node tools/scene.ts N snapshot --at 1,5,9
-node tools/assemble.ts &&                                   # renders/final/: 1080p, 720p, постер
-  cp ../landing-route-poster.webp renders/final/ &&       # v2: сохранить постер v1, иначе pin-media возьмёт кадр 0 из assemble.ts
-  node tools/pin-media.ts                                # манифест, MEDIA.sha256, постер рядом с манифестом
+for n in 1 2 3 4 5; do node tools/scene.ts $n check && node tools/scene.ts $n render || exit 1; done # inspect frames with node tools/scene.ts N snapshot --at 1,5,9
+node tools/assemble.ts && # renders/final/: 1080p, 720p, poster
+  cp ../landing-route-poster.webp renders/final/ && # v2: preserve v1 poster or pin-media takes frame 0 from assemble.ts
+  node tools/pin-media.ts # manifest, MEDIA.sha256 and poster beside the manifest
 ```
 
-`tools/assemble.ts` склеивает рендеры сцен, дополняет голос каждой сцены тишиной до её длины, нормализует громкость в два прохода (loudnorm −16 LUFS: замер, затем второй проход по замеру; если линейное усиление вывело бы пик за −5,5 dBTP, ffmpeg сам переходит в динамический режим) и ограничивает пик −5,2 dBFS до кодирования AAC. Гейты: каждый рендер сцены — ровно её длительность × 30 кадров; по готовому 720p — число кадров = сумма сцен × 30, дорожки одной длины, декод без ошибок, −16 ± 0,5 LUFS, true peak ≤ −4,5 dBTP. Постер — через `cwebp` (ffmpeg из Homebrew собран без libwebp).
+`tools/assemble.ts` joins scene renders and pads each voice track with silence to the scene length.
+It normalizes loudness in two passes (loudnorm −16 LUFS, measurement followed by a pass using that
+measurement). If linear gain would exceed −5.5 dBTP, ffmpeg switches to dynamic mode. Limit peaks
+to −5.2 dBFS before AAC encoding. Each scene must have exactly duration × 30 frames. For the final
+720p version require total scene duration × 30 frames, equal track lengths, clean decoding,
+−16 ± 0.5 LUFS and true peak ≤ −4.5 dBTP. Use `cwebp` for the poster (Homebrew ffmpeg lacks libwebp).
 
-## Проверки v2
+## v2 checks
 
-- Кадр снят `tools/shoot-page.ts` с публичной главной 30.11; точки камеры сцен сдвинуты на смещение своих разделов (полоса PDLC +212, «Намерение и план» +237, «Анализ» +236, «Справка» +215).
-- Сцена 01: выноска «До результата» над правым краем заголовка: справа в шапке теперь плеер, под заголовком — описание; «Один маршрут» гаснет до её появления. Сцена 02: кольцо «Практикум» на `ctas[4]` (`ctas[3]` — «Карта зрелости» этапа 04); «В работе» отмечает узлы этапов 03, 05–07, а не ссылки «Карта зрелости →». Сцена 04: кольца на обеих карточках раздела «02 · Анализ»; выноска первой карточки — «Ступени зрелости», по названию карточки «Ступени зрелости анализа» (голос v1 называет её картой зрелости анализа).
-- `hyperframes check` пяти сцен — 0 ошибок и предупреждений; `assemble.ts`: 2118 кадров, 70,6 с, −16,2 LUFS, true peak −5,42 dBTP.
-- Выноски одной сцены не видны одновременно: следующая появляется, когда предыдущая уже погасла (гаснет 0,3 с после `until`); это проверяет тест `scripts/video/player/landing/landing-route-film.test.ts`.
-- Субтитры, главы, голос и постер побайтно совпадают с v1 (постер v1 перед `tools/pin-media.ts` скопирован в `film/renders/final/`, иначе его заменит кадр 0 из `assemble.ts`); кадры пяти сцен сверены с v1 на одинаковых таймкодах.
+- `tools/shoot-page.ts` captured the public home page on 30.11. Camera points moved with their sections (PDLC strip +212, Intent and plan +237, Analysis +236, Reference +215).
+- Scene 01 places “To the outcome” above the right edge of the title, with the player on the right and description below. “One route” fades out first. Scene 02 rings “Practice” at `ctas[4]` (`ctas[3]` is the stage 04 maturity map). “In progress” marks nodes 03, 05–07, leaving “Maturity map →” links clear. Scene 04 rings both cards in “02 · Analysis”. The first callout says “Maturity levels” after “Analysis maturity levels” (v1 voice says analysis maturity map).
+- `hyperframes check` found 0 errors and warnings across five scenes. `assemble.ts` produced 2118 frames, 70.6 s, −16.2 LUFS, true peak −5.42 dBTP.
+- `scripts/video/player/landing/landing-route-film.test.ts` checks that callouts never overlap within a scene. Wait for the previous one to fade completely (0.3 s after `until`).
+- Subtitles, chapters, voice and poster match v1 byte for byte. Copy the v1 poster into `film/renders/final/` before `tools/pin-media.ts` or frame 0 from `assemble.ts` replaces it. All five scenes were compared with v1 at matching timestamps.
 
-## Проверки v1
+## v1 checks
 
-- `hyperframes check` пяти сцен на реальных таймингах — PASS; переходы прожектора заканчиваются до конца сцены (ревью Codex).
-- Общий план карты (сцены 1, 2, 5) — камера Y 330: верх кадра под шапкой, строка заголовка не режется.
-- Субтитры — 17 реплик, каждая 1–7 с: по «:»/«;» режется только предложение длиннее 62 знаков (`tools/make-vtt.ts`).
-- Кадры стыков сцен и всех выносок — просмотрены; выноска «Карта PDLC» убрана (под ссылкой закрывала заголовок, справа указывала бы на «Справку»), у ссылки осталось кольцо.
-- whisper по готовому ролику совпадает с текстом диктора; фраза «Курсы есть у первых двух этапов» на длинном прогоне пропущена распознаванием, отдельный прогон сцены 2 её находит.
-- Нет имени закрытого командного сайта, команды развития и аудита — тест `scripts/video/player/landing/landing-route-film.test.ts`.
+- `hyperframes check` passed all five scenes at actual timings. Spotlight transitions finish before scene end (Codex review).
+- The map overview (scenes 1, 2, 5) uses camera Y 330 to keep the frame below the header and the title intact.
+- Subtitles contain 17 cues of 1–7 s each. `tools/make-vtt.ts` splits on colons or semicolons only for sentences longer than 62 characters.
+- Review covered scene boundaries and all callouts. The PDLC map callout obscured the title below the link and would point to Reference on the right. Only the ring remains.
+- Whisper matched the narration. The long run missed the phrase about courses for the first two stages. A separate run on scene 2 found it.
+- `scripts/video/player/landing/landing-route-film.test.ts` verifies that the private team site name, development team and audit are absent.

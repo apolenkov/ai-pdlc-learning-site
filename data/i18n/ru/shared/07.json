@@ -46,7 +46,7 @@
   "Enlarged screenshot": "Снимок крупно",
   "Close": "Закрыть",
   "class=\"shot-crop\" style=\"aspect-ratio:": "class=\"shot-crop\" style=\"aspect-ratio:",
-  "Open full-size screenshot · step {5}{6}": "Открыть снимок крупно · шаг {5}{6}",
+  "Open full-size screenshot · step {4}{5}": "Открыть снимок крупно · шаг {4}{5}",
   "style=\"--shot-w:": "style=\"--shot-w:",
   ", screenshot {0}": ", снимок {0}",
   "srcset=\"": "srcset=\"",

@@ -7,16 +7,16 @@ import { fileURLToPath } from 'node:url';
 
 const PART_DURATION = 2; // the part title card sits over the first phrase of the part (overlay in scenes.json)
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-type TitleScene = {
+interface TitleScene {
   kind: 'title';
   id: string;
   of: number;
   step: number;
   duration: number;
-  header: { mode: string; total: number };
+  header?: { mode: string; total: number };
   n?: never;
   title: string;
-};
+}
 type Scene = TitleScene | { kind?: never; n: number | string; title?: string };
 const manifest = (JSON.parse as (source: string) => Scene[])(
   readFileSync(`${root}/scenes.json`, 'utf8'),
@@ -53,8 +53,8 @@ const STATIC = process.env.TITLE_ANIMATED !== '1';
 function body(t: TitleScene) {
   const D = PART_DURATION;
   assert.equal(t.duration, D, `scenes.json: duration заставки ${t.id}`);
-  assert.equal(t.header?.mode, 'parts');
   assert.equal(t.header?.total, 5);
+  assert.equal(t.header.mode, 'parts');
   const title = manifest.find((s) => s.n === t.of)?.title;
   assert(typeof title === 'string' && title.trim(), `Нет названия сцены ${t.of}`);
   const big = `Часть ${t.step}`;

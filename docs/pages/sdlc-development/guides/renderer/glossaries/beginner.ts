@@ -2,6 +2,19 @@ import type { GuideId } from '../../../../../../scripts/learner-guide-types.ts';
 import courseNames from '../../../course-names.json' with { type: 'json' };
 import { courseStepLabel } from '../../content/references.ts';
 
+/** Terms several guides repeat in their glossary word for word; one entry, reused by reference. */
+const APPROVAL: [string, string] = [
+  'Approval',
+  'confirmation from the product owner on the latest version; reviewer comments do not count as approval',
+];
+const BRANCH: [string, string] = ['Branch', 'a separate line of changes'];
+const COMMIT: [string, string] = ['Commit', 'a saved set of changes'];
+const REVIEW: [string, string] = ['Review', 'review by another person'];
+const MERGE_REQUEST: [string, string] = [
+  'Merge Request (MR)',
+  'a proposal to merge the branch into main: this is where the version is reviewed and the decision recorded; the merge happens after approval',
+];
+
 export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
   observation: [
     [
@@ -130,10 +143,7 @@ export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
     ],
     ['Analysis', 'clarifying the request and the expected outcome'],
     ['Review', 'peer review of the requirements before acceptance'],
-    [
-      'Approval',
-      'confirmation from the product owner on the latest version; reviewer comments do not count as approval',
-    ],
+    APPROVAL,
     ['Markdown', 'plain text with markup that both a human and a model can read'],
     ['Git', 'a system that stores file versions and shows what has changed'],
     ['Repository', 'where files and their change history are stored'],
@@ -184,37 +194,15 @@ export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
     ['Push', 'sends a version to the project'],
     ['Merge request (MR)', 'a request to accept a branch into the shared version'],
     ['Commit hash', 'a version identifier made of letters and digits'],
-    [
-      'Approval',
-      'confirmation from the product owner on the latest version; reviewer comments do not count as approval',
-    ],
+    APPROVAL,
   ],
-  '1': [
-    ['Branch', 'a separate line of changes'],
-    ['Commit', 'a saved set of changes'],
-    [
-      'Merge Request (MR)',
-      'a proposal to merge the branch into main: this is where the version is reviewed and the decision recorded; the merge happens after approval',
-    ],
-    ['Review', 'review by another person'],
-  ],
-  '2': [
-    ['Branch', 'a separate line of changes'],
-    ['Commit', 'a saved set of changes'],
-    [
-      'Merge Request (MR)',
-      'a proposal to merge the branch into main: this is where the version is reviewed and the decision recorded; the merge happens after approval',
-    ],
-    ['Review', 'review by another person'],
-  ],
+  '1': [BRANCH, COMMIT, MERGE_REQUEST, REVIEW],
+  '2': [BRANCH, COMMIT, MERGE_REQUEST, REVIEW],
   '3': [
     ['Branch', 'its own track for edits'],
     ['Saved version', 'a set of edits saved with the Commit button'],
     ['Merge request', 'a request to review and accept the changes'],
-    [
-      'Approval',
-      'confirmation from the product owner on the latest version; reviewer comments do not count as approval',
-    ],
+    APPROVAL,
     ['OpenSpec', 'the format of requirements and change history'],
     [
       'Change',
@@ -226,13 +214,10 @@ export const beginnerGlossaries: Record<GuideId, [string, string][]> = {
     ['delta', 'a description of the requirements change (what to add, change or remove)'],
     ['bootstrap', 'environment setup with a single command: folders, storage, checks'],
     ['Snapshot', 'a read-only copy of the state'],
-    ['Branch', 'a separate line of changes'],
-    ['Commit', 'a saved set of changes'],
-    [
-      'Merge Request (MR)',
-      'a proposal to merge the branch into main: this is where the version is reviewed and the decision recorded; the merge happens after approval',
-    ],
-    ['Review', 'review by another person'],
+    BRANCH,
+    COMMIT,
+    MERGE_REQUEST,
+    REVIEW,
     ['OpenSpec', 'requirements and their change history'],
     ['Change', 'the plan for a single change: proposal, specs, design and tasks'],
     [
