@@ -1,7 +1,7 @@
 {
  "variant": "D",
  "description": "подписи шапки B плюс SUB_FIX субтитров («Опенспек» → OpenSpec, «ориджин» → origin)",
- "bodySha256": "ca96a83fe9f05203dc57dbf0509acc80da5834d8e8d5eb4bbf242e6019abc1e5",
+ "bodySha256": "53be24eac90943ad294cfe82df9bab68007d1d46371652ba466d9e63341da928",
  "hunks": [
   {
    "start": 148,

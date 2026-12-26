@@ -1,7 +1,7 @@
 {
  "variant": "G",
  "description": "подписи шапки B плюс склонение «часть/части/частей» в шапке",
- "bodySha256": "ca47d9577a9cb84d24bfa4014a79708ba5e86640516b42a107a770548471712d",
+ "bodySha256": "90fc25ad1ab8268d94b7cbb5ceb71c730cb64303912d79ed93923817eb1eb258",
  "hunks": [
   {
    "start": 147,

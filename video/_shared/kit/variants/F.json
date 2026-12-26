@@ -1,7 +1,7 @@
 {
  "variant": "F",
  "description": "подписи шапки B плюс старая ветка субтитров: без NBSP-фикса и без caption-zone у тени окна",
- "bodySha256": "1a53488b490a9191f803f745e44555cb93de00f90bd48169a77652745e36503d",
+ "bodySha256": "8811229f0cedba69b50459e951fd20d7a6896b7bf266f1e731c93a09d8c4ec7c",
  "hunks": [
   {
    "start": 148,
@@ -52,7 +52,7 @@
    ]
   },
   {
-   "start": 550,
+   "start": 551,
    "remove": [
     "    shadow.setAttribute(\"data-layout-allow-caption-zone\", \"\");   // тень-ореол окна: декор, расходится за рамку при движении камеры"
    ],

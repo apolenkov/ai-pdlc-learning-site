@@ -1,7 +1,7 @@
 {
  "variant": "E",
  "description": "подписи шапки B без «·»: «Готово» без счётчика, «Шаг N», «Часть N»",
- "bodySha256": "2c7d6c0db62092cb8c72c0b853519b9135999eda978c24123a5d723167e7ad36",
+ "bodySha256": "b5003472a0448718b496f3201d7b79ff359d4d74a243f1be7d9cb9bc8fc88fc5",
  "hunks": [
   {
    "start": 148,

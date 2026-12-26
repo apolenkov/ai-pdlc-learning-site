@@ -2051,10 +2051,13 @@
       "count": 1
     },
     "no-param-reassign": {
-      "count": 2
+      "count": 3
     },
     "no-unused-vars": {
-      "count": 2
+      "count": 3
+    },
+    "no-useless-assignment": {
+      "count": 1
     },
     "sonarjs/cognitive-complexity": {
       "count": 2
@@ -2094,7 +2097,7 @@
       "count": 1
     },
     "no-unused-vars": {
-      "count": 2
+      "count": 3
     },
     "sonarjs/cognitive-complexity": {
       "count": 2

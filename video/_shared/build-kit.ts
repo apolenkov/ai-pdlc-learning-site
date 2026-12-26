@@ -35,7 +35,7 @@ const CLOSURE = {
 export const PARTS = ['01-core.js', '02-text.js', '03-editor.js', '04-screen.js', '05-stage.js'];
 // Body without the banner is the reference copy of kit.js, variant A (most common and newest as of 19.10: 13 of 30).
 // Don't change the constant: per-film tweaks come back as variants (kit/variants), not as edits to the parts.
-export const REFERENCE_SHA256 = 'c272813f8b5df8f5c83930bdaf18650cdafd5c68daef85ac277edbe7db8d2466';
+export const REFERENCE_SHA256 = 'e82edd4ba7b44f05aa3070a2047e2221ba4e980f4cb9387664b0cee98d24d181';
 export const BANNER =
   '/* СГЕНЕРИРОВАНО из video/_shared/kit/parts/*.js (node video/_shared/build-kit.ts). Руками не править. */\n';
 // Lane list lines: list file → film. Comments and blank lines are skipped.

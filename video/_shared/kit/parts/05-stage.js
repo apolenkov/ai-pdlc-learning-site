@@ -4,7 +4,7 @@
     if (n < 2 || n > 4) throw new Error("Kit.goals: нужно 2–4 пункта");
     const dur = D("pop"), deadline = S.speechEnd + 1.5;
     const start = o.start != null ? o.start : S.speechEnd;
-    const step = Math.min(0.5, (deadline - dur - start) / (n - 1));
+    const step = n > 1 ? Math.min(0.5, (deadline - dur - start) / (n - 1)) : 0;
     const starts = o.items.map((_, i) => start + i * step);
     if (starts[n - 1] + dur > deadline + 1e-6) throw new Error(`Kit.goals: пункты не успевают появиться до конца речи + 1,5 с (${starts[n - 1] + dur} > ${deadline}); начните раньше`);
     const box = mk("div", "k-goals", null, P(S, o.parent));
@@ -87,7 +87,7 @@
     (o.commits || []).forEach((c) => {
       const p = px(c.lane, c.col); pos[c.id] = p;
       const g = sv("g", {}, svg);
-      sv("circle", { cx: p.x, cy: p.y, r: 17, fill: lanes[c.lane].color, stroke: C("bg"), "stroke-width": 5 }, g);
+      const d = sv("circle", { cx: p.x, cy: p.y, r: 17, fill: lanes[c.lane].color, stroke: C("bg"), "stroke-width": 5 }, g);
       if (c.label) { const t = sv("text", { x: p.x, y: p.y + 54, "text-anchor": "middle" }, g); t.textContent = c.label; }
       gsap.set(g, { opacity: 0 });
       tl.fromTo(g, { opacity: 0, scale: 0.2, svgOrigin: `${p.x} ${p.y}` }, { opacity: 1, scale: 1, svgOrigin: `${p.x} ${p.y}`, duration: 0.45, ease: E("back"), immediateRender: false }, c.at);
