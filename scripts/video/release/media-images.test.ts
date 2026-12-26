@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 
+import { serveDelayedBody } from './media-deadline-test-support.ts';
 import {
   fetchMediaImages,
   IMAGES_MANIFEST,
@@ -118,22 +119,9 @@ await test('a symbolic link cannot redirect a downloaded image outside the root'
 });
 
 await test('the body deadline limits a slow asset and retries at most once', async (t) => {
-  let requests = 0;
-  const server = createServer((_request, response) => {
-    requests += 1;
-    response.writeHead(200);
-    response.flushHeaders();
-    setTimeout(() => response.end(PICTURE), 500).unref();
-  });
-  await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
-  t.after(() => {
-    server.closeAllConnections();
-    server.close();
-  });
-  const address = server.address();
-  assert.ok(address && typeof address === 'object');
+  const { url, requestCount } = await serveDelayedBody(t, PICTURE, 500);
   const root = await tree(t);
-  await assert.rejects(fetchMediaImages(root, `http://127.0.0.1:${address.port}`, 50), /deadline/u);
-  assert.equal(requests, 2);
+  await assert.rejects(fetchMediaImages(root, url, 50), /deadline/u);
+  assert.equal(requestCount(), 2);
   await assert.rejects(readFile(join(root, PATH)), /ENOENT/u);
 });

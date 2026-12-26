@@ -42,7 +42,7 @@ export const gateSteps = (remote: string, address: string): Step[] => [
   { argv: script('gates/repository/pre-push-commitlint.ts', remote, address), refs: true },
 ];
 
-// The full check splits into parts of at most ten minutes each. Parts run two at a time:
+// The full check targets ten minutes per part, without enforcing a timeout. Parts run two at a time:
 // a part runs its own steps in order, and no two parts write the same build directory,
 // temporary directory or port — the tests keep scratch in mkdtemp folders and listen on port 0,
 // only the site part writes dist/, and only the tests part instruments coverage.

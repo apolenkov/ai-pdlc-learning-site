@@ -22,22 +22,31 @@ The English version is the site root; Russian and Hebrew sit beside it on every 
 | How it is accepted      | 120,000 ₽ at 0% for 12 months gives 10,000 ₽. Changing the term to 1.5 months removes the old payment and shows a message by the field. Reset restores the initial values. Two years and 24 months give the same term. |
 
 Read it in full: [request and answers](docs/pages/sdlc-development/guides/examples/credit-calculator-intents/request-and-answers.md) → [worked Intent](docs/pages/sdlc-development/guides/examples/credit-calculator-intents/intents/clear-calculation-result.md).
-The calculator itself ships with the course, with unit tests and mutation testing.
+The public calculator is intentionally the original version: invalid input leaves the previous result visible, and errors are generic. The worked Intent describes the target behavior; later stage exercises implement and check it.
 
 ## Try it
 
-Needs Node.js from `.nvmrc` (26.12) and npm.
+Use Node.js 26.12.0 (the version in `.nvmrc`) and npm 12.2.0 (the version in `packageManager` in `package.json`).
+Check `node --version` and `npm --version` before installing.
 
 ```sh
+git clone https://github.com/apolenkov/ai-pdlc-learning-site.git
+cd ai-pdlc-learning-site
 npm ci
 npm run build:site    # writes dist/site
 npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning-site/
-npm test              # needs Chrome or Chromium, ffmpeg, Python 3 and gitleaks: see CONTRIBUTING.md
 ```
 
-The course films live in the [media-v1 release](https://github.com/apolenkov/ai-pdlc-learning-site/releases/tag/media-v1).
-`npm run video:fetch` downloads them without authorization and checks size and SHA-256; without a local mp4 the
-build hides the player.
+The preview occupies the terminal until you stop it with Ctrl+C. Run other commands in a second terminal or stop it first.
+The build fetches the public course images from the [course-images-v1 release](https://github.com/apolenkov/ai-pdlc-learning-site/releases/tag/course-images-v1) (53 images, about 10.3 MB), checking each size and SHA-256. It needs access to GitHub release assets. Without a local mp4 the build hides the player, so a preview without films is possible.
+
+To test the course, first install Chrome or Chromium, ffmpeg/ffprobe, Python 3, Gitleaks and Inter on Linux (see [CONTRIBUTING.md](CONTRIBUTING.md#what-the-machine-needs)); the page-width tests require the films from the [media-v1 release](https://github.com/apolenkov/ai-pdlc-learning-site/releases/tag/media-v1).
+
+```sh
+npm run video:fetch    # downloads and verifies the films
+npm test
+npm run typecheck
+```
 
 ## See your change
 
@@ -71,7 +80,7 @@ npm run check:full ──► pages.yml (manual, main only) ──► GitHub Page
 ## Quality gates
 
 Run the full check on your Mac with `npm run check:full` before sending a pull request. It runs the
-named parts listed in `.full-parts.json` two at a time, each part under 10 minutes; one part alone
+named parts listed in `.full-parts.json` two at a time, with a target of 10 minutes per part (not a timeout); one part alone
 runs with `npm run check:full:<part>` (`tests`, `stages`, `site`). If a file
 listed in `mutate` of any `stryker*.json`, its tests or the `stryker*.json` itself changed,
 `npm run check:mutation` is required too ([CONTRIBUTING.md](CONTRIBUTING.md)). Only the bug and vulnerability
@@ -112,7 +121,7 @@ with their manifests and captions.
 1. Fork the project on GitHub and branch from `main` (`course/<what-you-change>`).
 2. Course texts are edited in English in `docs/pages/sdlc-development/`. Russian and Hebrew come from `data/i18n/`
    and the `*.ru.*` and `*.he.*` files; change them together with the English phrase. Never commit `dist/`.
-3. Run `npm test` and `npm run typecheck`, build the site and look at the pages you changed. Before the pull
+3. Run `npm run video:fetch`, `npm test` and `npm run typecheck`, build the site and look at the pages you changed. Before the pull
    request run `npm run check:full`, and `npm run check:mutation` when a mutated file, its tests or a
    `stryker*.json` itself changed ([CONTRIBUTING.md](CONTRIBUTING.md)).
 4. Write commit messages in Conventional Commits, for example `docs(guides): add result check to stage 2`.
