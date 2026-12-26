@@ -93,6 +93,7 @@ const pairAt = (gap: number, blockTag: boolean): PageData => {
     blockTag,
     inline: false,
     home: null,
+    bar: false,
     exceptions: [],
   });
   const first = box(0);
@@ -111,4 +112,16 @@ await test('ordinary controls and blocks accept exactly their minimum gap', () =
       `[360 px] "#first" ["#first"] and "#second" ["#second"]: ${min - 1} px, min ${min} px`,
     ]);
   }
+});
+
+await test('an exception closes a touch of two elements it both names, never an overlap', () => {
+  const reason = 'the parts are one control';
+  const closed = (gap: number, names: readonly (readonly string[])[]): string[] => {
+    const data = pairAt(gap, false);
+    const items = data.items.map((item, index) => ({ ...item, exceptions: names[index] ?? [] }));
+    return gapIssues({ ...data, items }, [{ selector: '.part', reason }]);
+  };
+  assert.deepEqual(closed(0, [['.part'], ['.part']]), []);
+  assert.match(closed(0, [['.part'], []]).join('\n'), /: 0 px, min 8 px$/u);
+  assert.match(closed(-20, [['.part'], ['.part']]).join('\n'), /: overlap 20 px$/u);
 });

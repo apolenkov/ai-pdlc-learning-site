@@ -52,11 +52,10 @@ export interface GapItem {
   readonly blockTag: boolean;
   /** Inline text (a link inside a paragraph): text flows, so neighbors need no gap. */
   readonly inline: boolean;
-  /**
-   * The path of the pinned box (bar) the element sits in, null for the page flow. Two different
-   * bars are chrome and touch by design; elements of one bar (its buttons) stay under the rule.
-   */
+  /** The path of the pinned box the element sits in, null for the page flow. */
   readonly home: string | null;
+  /** That pinned box is a header bar: it spans the whole page. A side column is not a bar. */
+  readonly bar: boolean;
   /** Exception selectors that matched this element in the page. */
   readonly exceptions: readonly string[];
 }
@@ -154,19 +153,31 @@ export function isBlockTag(el: TagElement): boolean {
   );
 }
 
-/* The header bars are pinned chrome: the person scrolls content past them, and the boxes of two
- bars touch by design with their controls inside. Every box of a bar belongs to the bar's zone,
- named by its path; elements of one zone keep the rule against each other, and a bar and the
- page flow keep it too. The collector measures at scroll 0, so a bar stuck over text by
- scrolling is not measured. */
-function pinnedHome(el: Element, homeDepth: number): string | null {
+/* Every box of a pinned element belongs to its zone, named by the path of the pinned element.
+ The collector measures at scroll 0, so a bar stuck over text by scrolling is not measured. */
+function pinnedBox(el: Element): Element | null {
   let node: Element | null = el;
   while (node !== null && node.tagName.toLowerCase() !== 'body') {
     const position = window.getComputedStyle(node).position;
-    if (position === 'fixed' || position === 'sticky') return pathOf(node, homeDepth);
+    if (position === 'fixed' || position === 'sticky') return node;
     node = node.parentElement;
   }
   return null;
+}
+
+function spansPage(el: Element): boolean {
+  const box = el.getBoundingClientRect();
+  const page = document.body.getBoundingClientRect();
+  return (
+    Math.round(box.left) <= Math.round(page.left) && Math.round(box.right) >= Math.round(page.right)
+  );
+}
+
+function pinnedZone(el: Element, homeDepth: number): Pick<GapItem, 'home' | 'bar'> {
+  const pinned = pinnedBox(el);
+  return pinned === null
+    ? { home: null, bar: false }
+    : { home: pathOf(pinned, homeDepth), bar: spansPage(pinned) };
 }
 
 function collectVisible(config: CollectConfig): PageData {
@@ -190,7 +201,7 @@ function collectVisible(config: CollectConfig): PageData {
       rect: boxOf(el),
       blockTag: isBlockTag(el),
       inline: window.getComputedStyle(el).display === 'inline',
-      home: pinnedHome(el, config.homeDepth),
+      ...pinnedZone(el, config.homeDepth),
       exceptions: config.exceptions.filter((one) => el.matches(one)),
     })),
   };
@@ -205,7 +216,9 @@ function pageScript(config: CollectConfig): string {
     oneLine,
     boxOf,
     isBlockTag,
-    pinnedHome,
+    pinnedBox,
+    spansPage,
+    pinnedZone,
     collectVisible,
   ];
   const body = sources.map((one) => one.toString()).join(';');
@@ -260,29 +273,46 @@ function describePair(input: {
   return `[${input.ctx.width} px] ${label(input.a)} and ${label(input.b)}: ${what}`;
 }
 
-/* Two different pinned zones skip the check: bars and the controls inside them touch by design.
- Elements of one bar (the buttons of a header) are measured against each other, and so is every
- pinned box against the page flow. */
+/** Two pinned boxes, neither of which holds the other. */
+const separateZones = (a: GapItem, b: GapItem): boolean =>
+  a.home !== null &&
+  b.home !== null &&
+  a.home !== b.home &&
+  !a.home.startsWith(`${b.home} > `) &&
+  !b.home.startsWith(`${a.home} > `);
+
+/* Header bars stand one under another, so they and their controls may touch. Any other pair
+ keeps the gap: elements of one bar, a side column and a bar, a pinned box and the page flow. */
 const skipPair = (a: GapItem, b: GapItem): boolean =>
   (a.inline && b.inline) ||
-  (a.home !== null && b.home !== null && a.home !== b.home) ||
+  (separateZones(a, b) && a.bar && b.bar) ||
   contains(a.rect, b.rect) ||
   contains(b.rect, a.rect);
 
 const minFor = (a: GapItem, b: GapItem, ctx: Ctx): number =>
   ctx.blocks.has(a) && ctx.blocks.has(b) ? MIN_BLOCK_GAP : MIN_GAP;
 
+/* An exception names one control whose parts touch, so both elements must match it. */
 function markClosed(a: GapItem, b: GapItem, ctx: Ctx): boolean {
-  for (const selector of [...a.exceptions, ...b.exceptions]) ctx.used.add(selector);
-  return a.exceptions.length + b.exceptions.length > 0;
+  const shared = a.exceptions.filter((one) => b.exceptions.includes(one));
+  for (const selector of shared) ctx.used.add(selector);
+  return shared.length > 0;
+}
+
+function excused([a, b]: readonly [GapItem, GapItem], touch: boolean, ctx: Ctx): boolean {
+  // One pinned zone over another hides a control, so even a box inside a box is an error here.
+  if (!touch && separateZones(a, b)) return false;
+  // An exception explains a touch; it never excuses one box over another.
+  return skipPair(a, b) || (touch && markClosed(a, b, ctx));
 }
 
 function pairIssues(a: GapItem, b: GapItem, ctx: Ctx): string[] {
-  if (skipPair(a, b)) return [];
   const close = distanceBetween(a.rect, b.rect);
   const min = minFor(a, b, ctx);
   if (close === null || (close.kind === 'gap' && close.px >= min)) return [];
-  return markClosed(a, b, ctx) ? [] : [describePair({ a, b, close, min, ctx })];
+  return excused([a, b], close.kind === 'gap', ctx)
+    ? []
+    : [describePair({ a, b, close, min, ctx })];
 }
 
 const noReason = (one: GapException): string => `exception "${one.selector}" has no reason`;

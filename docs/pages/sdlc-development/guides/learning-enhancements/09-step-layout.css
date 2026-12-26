@@ -101,18 +101,25 @@ body:not(.route-page, .calculator-page) .step-toc ol {
   border-inline-start: 1px solid var(--course-line);
   list-style: none;
 }
-body:not(.route-page, .calculator-page) .step-toc li + li {
-  margin-block-start: 0;
+body:not(.route-page, .calculator-page) .step-toc li {
+  margin: 0;
+  padding: 0;
 }
 body:not(.route-page, .calculator-page) .step-toc a {
   position: relative;
   display: block;
-  padding-block: var(--course-space-3);
+  padding-block: var(--course-space-1);
   padding-inline: var(--course-space-4) var(--course-space-2);
   color: var(--course-ink-muted);
   font-size: var(--course-text-body);
   line-height: 1.375;
   text-decoration: none;
+}
+/* The click area fills the gap between items. */
+body:not(.route-page, .calculator-page) .step-toc a::after {
+  content: '';
+  position: absolute;
+  inset: -8px 0;
 }
 /* The list scrolls on its own, so an outer ring would be cut at its sides. */
 body:not(.route-page, .calculator-page) .step-toc a:focus-visible {
@@ -128,7 +135,7 @@ body:not(.route-page, .calculator-page) .step-toc a[aria-current] {
 body:not(.route-page, .calculator-page) .step-toc a[aria-current]::before {
   content: '';
   position: absolute;
-  inset-block: var(--course-space-1);
+  inset-block: 0;
   inset-inline-start: -2px;
   width: 3px;
   background: var(--course-green);
@@ -175,13 +182,9 @@ body:not(.route-page, .calculator-page) .step-toc__time {
     line-height: 1.4286;
   }
   body:not(.route-page, .calculator-page) .step-toc a {
-    padding-block: 6px;
-    padding-inline: var(--course-space-4) var(--course-space-2);
+    padding-block: 2px;
     font-size: var(--course-text-small);
     line-height: 1.4286;
-  }
-  body:not(.route-page, .calculator-page) .step-toc a[aria-current]::before {
-    inset-block: var(--course-space-1);
   }
   body:not(.route-page, .calculator-page) .lesson-main {
     grid-column: 2;

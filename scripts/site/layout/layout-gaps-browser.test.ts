@@ -18,7 +18,7 @@ import {
   waitForPaint,
 } from '../pages/browser-test-support.ts';
 
-/** Main pages in the owner's words: home and PDLC map, route, guide, stage, lesson, maturity map. */
+/** Main pages: home and PDLC map, route, guide, stage, lesson, maturity map. */
 const PAGES = [
   ['index.html', 'home and PDLC map'],
   ['guides/index.html', 'the course route'],
@@ -29,7 +29,7 @@ const PAGES = [
 ] as const;
 
 /**
- * Exceptions the owner agreed to: controls whose parts touch on purpose. Keyed by page path.
+ * Exceptions: controls whose parts touch on purpose. Keyed by page path.
  * Every selector must close at least one finding on every checked screen of its page,
  * otherwise the gap check itself reports it, so each entry is only listed where it lives.
  */
@@ -126,6 +126,36 @@ await test('the gap rule keeps its teeth on glued samples', async (t) => {
         '<section style="position: sticky; top: 40px; height: 40px; background: #ddd">Second bar</section>',
     );
     assert.deepEqual(found, []);
+  });
+
+  await t.test('two overlapping sticky bars are red', async () => {
+    const found = await sampleIssues(
+      page,
+      '<section style="position: sticky; top: 0; height: 40px; background: #eee">First bar</section>' +
+        '<section style="position: sticky; top: 0; height: 40px; margin-top: -20px; background: #ddd">Second bar</section>',
+    );
+    assert.equal(found.length, 1, `expected the bar pair only:\n${found.join('\n')}`);
+    assert.match(found[0] ?? '', /section.*section.*: overlap 20 px$/u);
+  });
+
+  await t.test('a sticky bar that covers another one whole is red', async () => {
+    const found = await sampleIssues(
+      page,
+      '<section style="position: sticky; top: 0; height: 60px; background: #eee">First bar</section>' +
+        '<section style="position: sticky; top: 0; height: 40px; margin-top: -50px; background: #ddd">Second bar</section>',
+    );
+    assert.equal(found.length, 1, `expected the bar pair only:\n${found.join('\n')}`);
+    assert.match(found[0] ?? '', /: overlap 40 px$/u);
+  });
+
+  await t.test('a sticky side column glued to a sticky bar is red', async () => {
+    const found = await sampleIssues(
+      page,
+      '<section style="position: sticky; top: 0; height: 40px; background: #eee">Bar</section>' +
+        '<nav style="position: sticky; top: 40px; width: 232px; height: 200px">Contents</nav>',
+    );
+    assert.equal(found.length, 1, `expected the bar and the column only:\n${found.join('\n')}`);
+    assert.match(found[0] ?? '', /section.*nav.*: 0 px, min 16 px$/u);
   });
 
   await t.test('a closed details with long text is green', async () => {
