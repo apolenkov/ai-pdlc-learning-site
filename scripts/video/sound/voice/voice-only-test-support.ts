@@ -148,8 +148,8 @@ const probeResult = (argv: string[]): RunResult =>
 
 /** ffmpeg stub: first pass, second pass and measuring exactly the created file. */
 export const fake =
-  (calls: string[][], type = 'dynamic', sinks: FakeSinks = {}): Runner =>
-  (program, argv) => {
+  (calls: string[][], type = 'dynamic', sinks: FakeSinks = {}) =>
+  (program: string, argv: string[]): RunResult => {
     const tp = sinks.tp ?? DEFAULT_PEAKS;
     const measured = sinks.measured ?? [];
     if (program === FF_PROBE) return probeResult(argv);

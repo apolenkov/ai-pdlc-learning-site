@@ -222,10 +222,10 @@ await test('замер готового файла упал: остановка 
   const s = sandbox();
   try {
     const inner = fake([]);
-    const run: Runner = (program, argv, o) =>
+    const run: Runner = (program, argv) =>
       argv.some((t) => t.startsWith('ebur128='))
         ? { status: 1, signal: null, stdout: '', stderr: 'ebur128 boom', error: null }
-        : inner(program, argv, o);
+        : inner(program, argv);
     assert.throws(
       () => runVoiceOnly(s.config(), s.opts, 'pin', run),
       /замер true peak и громкости готового файла завершился с ошибкой.*ebur128 boom/,
@@ -241,12 +241,12 @@ await test('обрезка в прогоне: MP3 1,5 с при data-duration 1 
   try {
     const calls: string[][] = [];
     const probed: string[] = [];
-    const run: Runner = (program, argv, o) => {
+    const run: Runner = (program, argv) => {
       if (program === FF_PROBE) {
         probed.push(argv[argv.length - 1] ?? '');
         return result('', probeJson(argv.includes('a.mp3') ? 66150 : 22050));
       }
-      return fake(calls)(program, argv, o);
+      return fake(calls)(program, argv);
     };
     runVoiceOnly(s.config(), s.opts, 'pin', run);
     assert.deepEqual(probed, ['a.mp3', 'b.mp3']);

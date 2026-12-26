@@ -79,8 +79,7 @@
         return ed;
       },
       /* Морфинг строки Markdown в оформленный вид (одна строка редактора). */
-      morph(i, at, m) {
-        m = m || {};
+      morph(i, at) {
         const r = rows[i];
         if (!r.ov) {
           const v = mdRender(r.raw);

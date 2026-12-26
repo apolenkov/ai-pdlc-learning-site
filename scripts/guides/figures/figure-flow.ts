@@ -197,7 +197,7 @@ const withFlow = (picture: string): string => {
   // The list is the full text of the picture for a screen reader, on a wide screen too.
   const described =
     attribute(tag, 'role') === 'img'
-      ? picture.replace(/>/u, ` aria-describedby="${escapeAttribute(titleId)}-flow">`)
+      ? picture.replace(/>/u, () => ` aria-describedby="${escapeAttribute(titleId)}-flow">`)
       : picture;
   const svg = picture.replace(/\s*<\/div>$/u, '');
   return described + flowMarkup(svg, attribute(tag, 'data-narrow') ?? '', titleId);

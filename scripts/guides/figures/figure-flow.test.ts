@@ -221,3 +221,8 @@ await test('every wide diagram has a phone view with all its labels, in every la
     );
   }
 });
+
+await test('diagram ids keep literal dollar signs in the description reference', () => {
+  const svg = picture('steps', card('<text>Branch</text>')).replaceAll(/\bt\b/gu, () => 't$$');
+  assert.ok(addFigureFlows(svg).includes('aria-describedby="t$$-flow"'));
+});

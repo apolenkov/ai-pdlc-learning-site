@@ -1,7 +1,7 @@
 {
  "variant": "H",
  "description": "свой split шапки, «части a–b», старый словарь субтитров и экспорт backSub",
- "bodySha256": "282668ae3102e2c923827c4ca9c6f3bc49db9285309ad1eadb9dc8ee019c1cf3",
+ "bodySha256": "532a54eaf6c5381f2fd732fdf174d685bb13372b101313db9e7d1c14fd2799d8",
  "hunks": [
   {
    "start": 143,
@@ -64,7 +64,7 @@
    ]
   },
   {
-   "start": 810,
+   "start": 809,
    "remove": [
     "    stageIn, stageOut, swap, popIn, popOut, icons: ICONS, token: css, mdClasses, mdRender, splitSpan, sentenceSpans,"
    ],

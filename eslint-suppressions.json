@@ -1752,9 +1752,6 @@
     }
   },
   "scripts/video/release/guide-video-fetch.test.ts": {
-    "@typescript-eslint/no-empty-function": {
-      "count": 1
-    },
     "@typescript-eslint/no-non-null-assertion": {
       "count": 3
     },
@@ -2054,13 +2051,10 @@
       "count": 1
     },
     "no-param-reassign": {
-      "count": 3
+      "count": 2
     },
     "no-unused-vars": {
-      "count": 3
-    },
-    "no-useless-assignment": {
-      "count": 1
+      "count": 2
     },
     "sonarjs/cognitive-complexity": {
       "count": 2
@@ -2100,7 +2094,7 @@
       "count": 1
     },
     "no-unused-vars": {
-      "count": 3
+      "count": 2
     },
     "sonarjs/cognitive-complexity": {
       "count": 2

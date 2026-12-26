@@ -3,6 +3,7 @@ import { rm } from 'node:fs/promises';
 import { posix, sep } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 
+import { releaseAssetUrl } from './media-release.ts';
 import { hashFile } from './video-manifest.ts';
 
 export const SHORT_HASH_LENGTH = 12;
@@ -79,7 +80,7 @@ export const download = async (
   timeout = VIDEO_DEADLINE_MS,
 ): Promise<void> =>
   fetchAsset(
-    urlText,
+    releaseAssetUrl(urlText),
     async (response, signal) => {
       if (!response.body) throw new Error('Missing response body');
       await pipeline(response.body, createWriteStream(part), { signal });
