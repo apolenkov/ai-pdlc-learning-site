@@ -136,6 +136,9 @@ await test('PENDING_REBUILD называет только существующи
 
 await test('навык называет плашки по-русски, тест ищет те же слова', async () => {
   const skill = await readFile(resolve(root, 'skills/course-video/SKILL.md'), 'utf8');
+  for (const title of ['«Часть N · название»', '«Часть N из 9»', '«Шаг N»']) {
+    assert.ok(skill.includes(title), title);
+  }
   assert.ok(
     skill.includes('Перед этим посмотрите'),
     'в навыке буквальная плашка вступления «Перед этим посмотрите …», как её проверяет тест',

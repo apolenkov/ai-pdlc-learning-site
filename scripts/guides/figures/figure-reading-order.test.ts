@@ -11,51 +11,19 @@ import { stage as testing } from '../../../docs/pages/sdlc-development/guides/co
 import { loadCatalog } from '../../i18n/edition/catalogs.ts';
 import { withoutTags } from '../../lib/html-text.ts';
 import { addFigureFlows } from './figure-flow.ts';
+import { figureStyles } from './figure-styles.ts';
 
 const ROOT = process.cwd();
 const STYLES = 'docs/pages/sdlc-development/guides/learning-enhancements/06-course-figures.css';
 
-/** How one character changes the brace depth: +1 opens, -1 closes, anything else keeps it. */
-const DEPTH_STEP: Readonly<Record<string, number>> = { '{': 1, '}': -1 };
+type Styles = Awaited<ReturnType<typeof figureStyles>>;
 
-/** Index of the closing brace matching the opening brace at `open`, or -1 if unclosed. */
-const closingBrace = (css: string, open: number): number => {
-  let depth = 0;
-  for (let index = open; index < css.length; index += 1) {
-    depth += DEPTH_STEP[css[index] ?? ''] ?? 0;
-    if (depth === 0) return index;
-  }
-  return -1;
-};
-
-/** First non-whitespace index at or after `from`. */
-const nextNonSpace = (css: string, from: number): number => {
-  let pos = from;
-  while (pos < css.length && /\s/u.test(css[pos] ?? '')) pos += 1;
-  return pos;
-};
-
-/**
- * Declarations of every block the screen condition opens directly: the head must be followed by
- * `{`, so a longer condition (`… and (orientation: landscape)`) or a comment quoting the condition
- * never counts, and every block with this exact condition is returned, not only the first one.
- */
-const blocksOf = (css: string, head: string): string[] => {
-  const blocks: string[] = [];
-  for (let at = css.indexOf(head); at >= 0; at = css.indexOf(head, at + head.length)) {
-    const open = nextNonSpace(css, at + head.length);
-    if (css[open] === '{') {
-      const end = closingBrace(css, open);
-      assert.ok(end > open, `${head}: the block is not closed`);
-      blocks.push(css.slice(open + 1, end));
-    }
-  }
-  return blocks;
-};
+const blocksOf = (styles: Styles, head: string): string[] =>
+  styles.blocks.filter((block) => block.head === head).map((block) => block.rules);
 
 /** The one block of the condition that carries all these rules; blocks of other rules are skipped. */
-const blockWith = (css: string, head: string, needs: readonly RegExp[]): string => {
-  const blocks = blocksOf(css, head);
+const blockWith = (styles: Styles, head: string, needs: readonly RegExp[]): string => {
+  const blocks = blocksOf(styles, head);
   assert.ok(blocks.length > 0, `${head}: the screen condition is in the styles`);
   const block = blocks.find((one) => needs.every((rule) => rule.test(one)));
   assert.ok(block !== undefined, `${head}: none of its blocks carries the required rules`);
@@ -145,24 +113,27 @@ const HIDDEN_STEP_TAKES_NO_ROOM =
   /\[data-figure-stepper\] > \.course-figure__panel\[hidden\] \{\s*display: none !important;/u;
 
 await test('hidden steps take no room where a diagram is a list, and the dots of a row stand level', async () => {
-  const css = await readFile(STYLES, 'utf8');
+  const styles = await figureStyles(await readFile(STYLES, 'utf8'));
   for (const range of ['@media (width < 1024px)', '@container (width < 760px)']) {
-    blockWith(css, range, [VIEWPORT_AS_LIST, HIDDEN_STEP_TAKES_NO_ROOM]);
+    blockWith(styles, range, [VIEWPORT_AS_LIST, HIDDEN_STEP_TAKES_NO_ROOM]);
   }
-  assert.match(css, /\.course-figure__stages li \{[^}]*\bmargin: 0;/u);
+  assert.match(styles.base, /\.course-figure__stages li \{[^}]*\bmargin: 0;/u);
 });
 
-await test('a block is only found where the condition opens the block itself', () => {
+await test('a block is only found where the condition opens the block itself', async () => {
   // A longer condition is not the condition under test: its rule is not active on every screen.
-  const compound =
-    '@media (width < 1024px) and (orientation: landscape) {\n  .x { display: block; }\n}\n';
+  const compound = await figureStyles(
+    '@media (width < 1024px) and (orientation: landscape) {\n  .x { display: block; }\n}\n',
+  );
   assert.deepEqual(blocksOf(compound, '@media (width < 1024px)'), []);
   assert.throws(
     () => blockWith(compound, '@media (width < 1024px)', [/.x \{/u]),
     /the screen condition is in the styles/u,
   );
   // A condition quoted in a comment is not a condition, and a missing block must fail, not pass empty.
-  const quoted = '/* @media (width < 1024px) */\n@media print {\n  .x { display: block; }\n}\n';
+  const quoted = await figureStyles(
+    '/* @media (width < 1024px) */\n@media print {\n  .x { display: block; }\n}\n',
+  );
   assert.throws(
     () => blockWith(quoted, '@media (width < 1024px)', [/.x \{/u]),
     /the screen condition is in the styles/u,
@@ -174,7 +145,19 @@ await test('a block is only found where the condition opens the block itself', (
     '  .course-figure.is-enhanced[data-figure-stepper] > .course-figure__panel[hidden] { display: none !important; }\n}\n',
   ].join('');
   assert.match(
-    blockWith(two, '@media (width < 1024px)', [VIEWPORT_AS_LIST, HIDDEN_STEP_TAKES_NO_ROOM]),
+    blockWith(await figureStyles(two), '@media (width < 1024px)', [
+      VIEWPORT_AS_LIST,
+      HIDDEN_STEP_TAKES_NO_ROOM,
+    ]),
     VIEWPORT_AS_LIST,
+  );
+  const commented = await figureStyles(`/* ${two} */`);
+  assert.throws(
+    () =>
+      blockWith(commented, '@media (width < 1024px)', [
+        VIEWPORT_AS_LIST,
+        HIDDEN_STEP_TAKES_NO_ROOM,
+      ]),
+    /the screen condition is in the styles/u,
   );
 });
