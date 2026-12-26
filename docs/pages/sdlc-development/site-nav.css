@@ -463,21 +463,6 @@
     body:has(.step-toc) .site-crumbs li[aria-current]::before {
       margin-inline-end: var(--course-space-4);
     }
-    /* Give the title the space of the decorative icon on single-page stages. */
-    body:has(.step-toc):has(.part-switch:not(.part-switch--lesson)) .course-route__sign {
-      display: none;
-    }
-  }
-  @media (width < 760px) {
-    /* Keep the stage switch available after the introduction on a phone. */
-    .shell:has(.step-toc):has(> .part-switch:not(.part-switch--lesson)) {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .shell:has(.step-toc) > .part-switch:not(.part-switch--lesson) {
-      grid-row: 2;
-      margin-block: 0 var(--course-space-4);
-    }
   }
   @media (width < 1024px) {
     body:has(.step-toc) .course-route__title {

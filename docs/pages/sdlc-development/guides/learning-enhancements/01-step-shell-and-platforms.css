@@ -92,7 +92,6 @@
 }
 .step-discrepancy-table table {
   width: 100%;
-  table-layout: fixed;
   border-collapse: separate;
   border-spacing: var(--course-space-2);
   font-size: var(--course-text-small);
@@ -118,8 +117,23 @@
 .step-discrepancy-table tr:last-child td {
   border-block-end: 0;
 }
+@media (width >= 760px) {
+  .step-discrepancy-table tr {
+    position: relative;
+  }
+  .step-discrepancy-table :is(th, td) {
+    border-block-end: 0;
+  }
+  .step-discrepancy-table :is(thead tr, tbody tr:not(:last-child)) > :first-child::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: calc(-1 * var(--course-space-1));
+    border-block-end: 1px solid var(--line);
+  }
+}
 .step-discrepancy-table :is(th, td, code) {
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
   white-space: normal;
 }
 

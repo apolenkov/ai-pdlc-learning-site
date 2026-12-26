@@ -47,6 +47,7 @@ export interface GapException {
 export interface GapItem {
   /** DOM identity distinguishes clipped descendants from unrelated nearby boxes. */
   readonly nodeIndex?: number;
+  readonly horizontalFrame?: { readonly id: number; readonly rect: Rect } | undefined;
   readonly scrollParents?: readonly number[];
   readonly selector: string;
   readonly text: string;
@@ -213,7 +214,26 @@ function scrollContainers(nodes: Element[]): Map<Element, number> {
   return containers;
 }
 
-function collectVisible(config: CollectConfig): PageData {
+// A scrolling wrapper can be a plain div outside the set of measured controls.
+function scrollsHorizontally(node: Element): boolean {
+  return (
+    node.scrollWidth > node.clientWidth &&
+    ['auto', 'scroll'].includes(window.getComputedStyle(node).overflowX)
+  );
+}
+
+function horizontalFrame(el: Element, frames: Map<Element, number>): GapItem['horizontalFrame'] {
+  for (let node = el.parentElement; node; node = node.parentElement) {
+    if (scrollsHorizontally(node)) {
+      const id = frames.get(node) ?? frames.size;
+      frames.set(node, id);
+      return { id, rect: boxOf(node) };
+    }
+  }
+  return undefined;
+}
+
+function resetMotion(): void {
   // A pinned bar overlaps the text below it only while the page is scrolled: measuring at scroll 0
   // puts every box back into the flow, where the gap rule says what the person sees at the top.
   window.scrollTo(0, 0);
@@ -222,15 +242,21 @@ function collectVisible(config: CollectConfig): PageData {
   document.documentElement.setAttribute('data-no-motion', '');
   for (const node of Array.from(document.querySelectorAll('[data-motion]')))
     node.removeAttribute('data-motion');
+}
+
+function collectVisible(config: CollectConfig): PageData {
+  resetMotion();
   const found =
     'a[href],button,input,select,textarea,img,h1,h2,h3,h4,p,li,td,th,label,' +
     '[role=tab],[role=button],section,form,table,nav,[class*=card]';
   const nodes = Array.from(document.querySelectorAll(found)).filter(isVisible);
   const containers = scrollContainers(nodes);
+  const frames = new Map<Element, number>();
   return {
     width: window.innerWidth,
     items: nodes.map((el, nodeIndex) => ({
       nodeIndex,
+      horizontalFrame: horizontalFrame(el, frames),
       scrollParents: scrollParents(el, containers),
       selector: pathOf(el, config.depth),
       text: oneLine(el, config.textLimit),
@@ -258,6 +284,9 @@ function pageScript(config: CollectConfig): string {
     pinnedZone,
     scrollParents,
     scrollContainers,
+    scrollsHorizontally,
+    horizontalFrame,
+    resetMotion,
     collectVisible,
   ];
   const body = sources.map((one) => one.toString()).join(';');
@@ -347,9 +376,22 @@ function excused([a, b]: readonly [GapItem, GapItem], touch: boolean, ctx: Ctx):
   return skipPair(a, b) || (touch && markClosed(a, b, ctx));
 }
 
-function pairIssues(a: GapItem, b: GapItem, ctx: Ctx): string[] {
+// Use the visible interval across frames, keeping the full row for pairs inside one frame.
+function visibleAcrossFrames(item: GapItem, other: GapItem): GapItem | null {
+  const frame = item.horizontalFrame;
+  if (!frame || frame.id === other.horizontalFrame?.id) return item;
+  const x = Math.max(item.rect.x, frame.rect.x);
+  const width = Math.min(right(item.rect), right(frame.rect)) - x;
+  if (width <= 0) return null;
+  return { ...item, rect: { ...item.rect, x, width } };
+}
+
+function pairIssues(first: GapItem, second: GapItem, ctx: Ctx): string[] {
+  const a = visibleAcrossFrames(first, second);
+  const b = visibleAcrossFrames(second, first);
+  if (!a || !b) return [];
   const close = distanceBetween(a.rect, b.rect);
-  const min = minFor(a, b, ctx);
+  const min = minFor(first, second, ctx);
   if (close === null || (close.kind === 'gap' && close.px >= min)) return [];
   return excused([a, b], close.kind === 'gap', ctx)
     ? []

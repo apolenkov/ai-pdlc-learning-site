@@ -225,6 +225,12 @@ const landmarks = (page: Page) =>
     }),
   );
 
+const stageReference = (
+  width: number,
+  visit: (name: string) => ReturnType<typeof landmarks>,
+  baseline: Awaited<ReturnType<typeof landmarks>>,
+) => (width === 360 ? visit('o1-observation') : baseline);
+
 await test('lesson navigation holds the menu and heading in place', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'lesson-position-');
   for (const locale of ['ru', 'en', 'he']) {
@@ -237,8 +243,9 @@ await test('lesson navigation holds the menu and heading in place', async (t) =>
         return landmarks(page);
       };
       const baseline = await visit('i1-effect');
+      const reference = await stageReference(width, visit, baseline);
       const delivery = await visit('d1-delivery');
-      assert.deepEqual(delivery, baseline, `delivery in ${locale} at ${width}px`);
+      assert.deepEqual(delivery, reference, `delivery in ${locale} at ${width}px`);
       const current = await visit('p2-git');
       assert.equal(current.find((item) => item.selector === '.course-route')?.barHeight, 48);
       assert.deepEqual(current, baseline, `${locale} at ${width}px`);
@@ -331,4 +338,89 @@ await test('a fully clipped table header leaves visible cells subject to gap che
   );
   assert.equal(found.length, 1, found.join('\n'));
   assert.match(found[0] ?? '', /Visible left.*Visible right.*0 px, min 8 px/u);
+});
+
+const switchPosition = (page: Page) =>
+  page.$eval('.part-switch', (bar) => {
+    const crumbs = document.querySelector('.site-crumbs');
+    const title = document.querySelector('h1');
+    if (!crumbs || !title) throw new Error('Missing page heading');
+    const rect = bar.getBoundingClientRect();
+    return {
+      afterCrumbs: rect.top - crumbs.getBoundingClientRect().bottom,
+      beforeHeading: rect.bottom <= title.getBoundingClientRect().top,
+      height: rect.height,
+    };
+  });
+
+await test('the stage switch follows breadcrumbs and precedes the title on both phone views', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'stage-switch-');
+  await page.setViewport({ width: 360, height: 800 });
+  for (const locale of ['ru', 'en', 'he']) {
+    await page.goto(`${origin}/${locale}/guides/d1-delivery.html`);
+    await page.evaluate(() => document.fonts.ready);
+    const lesson = await switchPosition(page);
+    assert.ok(lesson.beforeHeading);
+    assert.ok(
+      await page.$eval('.course-route__sign', (icon) => icon.getBoundingClientRect().width > 0),
+    );
+    await page.click('.part-switch a[href*="maturity"]');
+    await page.waitForSelector('.stage-maturity');
+    await page.evaluate(() => document.fonts.ready);
+    assert.deepEqual(await switchPosition(page), lesson);
+  }
+});
+
+const brokenWords = (scope: Element): string[] => {
+  const split: string[] = [];
+  const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const words = (node.textContent ?? '').matchAll(/\p{L}+|\p{N}+(?:[.,\u00a0\u202f]\p{N}+)*/gu);
+    Array.from(words).forEach((match) => {
+      range.setStart(node, match.index);
+      range.setEnd(node, match.index + match[0].length);
+      const boxes = Array.from(range.getClientRects());
+      const lines = new Set(boxes.map((box) => Math.round(box.top)));
+      if (lines.size > 1) split.push(match[0]);
+    });
+  }
+  return split;
+};
+
+await test('the discrepancy table keeps words and numbers whole', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'table-words-');
+  for (const locale of ['ru', 'en']) {
+    await page.goto(`${origin}/${locale}/guides/s4b-legacy.html`);
+    for (const [width, font] of [
+      [768, '100%'],
+      [1440, '160%'],
+    ] as const) {
+      await page.setViewport({ width, height: 800 });
+      await page.evaluate(async (size) => {
+        document.documentElement.style.fontSize = size;
+        await document.fonts.ready;
+      }, font);
+      await waitForPaint(page);
+      const split = await page.$eval('.step-discrepancy-table table', brokenWords);
+      assert.deepEqual(split, [], `${locale} at ${width}px: ${split.join(', ')}`);
+    }
+  }
+});
+
+await test('a scrolling frame clips its contents only for neighbours outside it', async (t) => {
+  const browser = await launchTestBrowser();
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const found = await sampleIssues(
+    page,
+    `
+    <section style="width:160px;padding-block:12px">
+      <div style="overflow-x:auto"><div style="display:flex;width:480px">
+        <button style="width:240px">First</button><button>Second</button>
+      </div></div>
+    </section>`,
+  );
+  assert.equal(found.length, 1, found.join('\n'));
+  assert.match(found[0] ?? '', /First.*Second.*0 px/u);
 });
