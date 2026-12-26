@@ -36,6 +36,8 @@ html[lang='he'] .step-instructions .step-actions > li {
 
 html[lang='he'] .intent-plan-table-scroll tbody td:first-child {
   direction: ltr;
+  /* Keep the column gutter on the left when this identifier reads left to right. */
+  padding-inline: var(--course-space-4) 0;
   unicode-bidi: isolate;
   white-space: nowrap;
 }

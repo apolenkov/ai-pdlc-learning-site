@@ -1,6 +1,4 @@
-// Neighbouring elements must not glue: the gap check of standards/layout-gaps.ts runs over the built
-// site pages of all three locales at 360, 768, 1440 and 360 with the font at 160 %. The page set mirrors
-// what a person opens first: the home map, the course route, a guide, a stage, a lesson, a maturity map.
+// Every published route, including generated examples, in all locales and at all four screen settings.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
@@ -12,35 +10,12 @@ import {
   type GapException,
   type GapPage,
 } from '../../../standards/layout-gaps.ts';
+import { PUBLIC_COURSE_PAGES } from '../../i18n/public-course-pages.ts';
 import {
   launchTestBrowser,
   openBuiltSitePage,
   waitForPaint,
 } from '../pages/browser-test-support.ts';
-
-/** Main pages: home and PDLC map, route, guide, stage, lesson, maturity map. */
-const PAGES = [
-  ['analytics-process-sdd.html', 'presentation'],
-  ['corporate-resources.html', 'resource directory'],
-  ['glossary.html', 'filtered glossary'],
-  ['harness-levels.html', 'stage list'],
-  ['reading.html', 'reading list'],
-  ['roles.html', 'role cards'],
-  ['guides/p1-zachem.html', 'process table with links'],
-  ['guides/o1-observation.html', 'route finale'],
-  ['guides/s2-review.html', 'review mockup'],
-  ['guides/s3-openspec.html', 'variant instructions'],
-  ['guides/s4-product.html', 'role panels and tables'],
-  ['index.html', 'home and PDLC map'],
-  ['guides/index.html', 'the course route'],
-  ['guides/preparation.html', 'the preparation guide'],
-  ['guides/intent.html', 'one stage'],
-  ['guides/i1-effect.html', 'one lesson'],
-  ['guides/p2-git.html', 'Git lesson'],
-  ['guides/d1-delivery.html', 'delivery lesson'],
-  ['guides/s4b-legacy.html', 'legacy lesson'],
-  ['intent-maturity-map.html', 'one maturity map'],
-] as const;
 
 /**
  * Exceptions: controls whose parts touch on purpose. Keyed by page path.
@@ -83,9 +58,14 @@ const gapDriver = (page: Page): GapPage => ({
   },
 });
 
-const waitForLoad = async (page: Page, url: string): Promise<void> => {
+const waitForLoad = async (
+  page: Page,
+  url: string,
+  waitUntil: 'load' | 'networkidle0' = 'networkidle0',
+): Promise<void> => {
   await page.setViewport({ width: 1440, height: 900 });
-  await page.goto(url, { waitUntil: 'networkidle0' });
+  const response = await page.goto(url, { waitUntil });
+  assert.ok(response?.ok(), url);
   await page.evaluate(() => document.fonts.ready);
 };
 
@@ -97,6 +77,18 @@ const sampleIssues = async (page: Page, body: string): Promise<string[]> => {
   await waitForPaint(page);
   return checkGaps(gapDriver(page), []);
 };
+
+await test('a padded inline link belongs to its paragraph but still needs room before the next one', async (t) => {
+  const browser = await launchTestBrowser();
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const body =
+    '<style>p{margin:0;line-height:20px}a{padding-block:6px}</style><p>Read <a href="#">More</a></p>';
+  assert.deepEqual(await sampleIssues(page, body), []);
+  const near = await sampleIssues(page, body + '<p>Neighbour</p>');
+  assert.match(near.join('\n'), /More.*Neighbour/u);
+  assert.ok(near.some((issue) => issue.includes('a:nth-child') && issue.includes('Neighbour')));
+});
 
 await test('the gap rule keeps its teeth on glued samples', async (t) => {
   const browser = await launchTestBrowser();
@@ -191,12 +183,13 @@ await test('the gap rule keeps its teeth on glued samples', async (t) => {
   });
 });
 
-await test('neighbouring elements keep a gap on every main page', async (t) => {
+await test('neighbouring elements keep a gap on every published course page', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'gaps-');
   const found: string[] = [];
   for (const locale of ['ru', 'en', 'he']) {
-    for (const [path, what] of PAGES) {
-      await waitForLoad(page, `${origin}/${locale}/${path}`);
+    for (const path of PUBLIC_COURSE_PAGES) {
+      // The local page and fonts are ready at load. Each viewport also waits for paint.
+      await waitForLoad(page, `${origin}/${locale}/${path}`, 'load');
       const driver = gapDriver(page);
       const issues = await checkLayoutGaps(
         {
@@ -213,7 +206,7 @@ await test('neighbouring elements keep a gap on every main page', async (t) => {
         EXCEPTIONS[path] ?? [],
       );
       await checkPhoneTable(page, path);
-      found.push(...issues.map((one) => `${locale}/${path} (${what}): ${one}`));
+      found.push(...issues.map((one) => `${locale}/${path}: ${one}`));
     }
   }
   assert.deepEqual(found, [], `${found.length} glued pair(s):\n${found.join('\n')}`);

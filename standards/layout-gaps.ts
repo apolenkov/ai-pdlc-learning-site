@@ -1,6 +1,4 @@
-// Gap check: catches elements that touch or overlap before a person sees the screen.
-// Use checkLayoutGaps(page, exceptions) to check all standard screen sizes.
-// The collector runs inside the page: the repository keeps "DOM" in the lib of its tsconfig.
+// checkLayoutGaps(page, exceptions) checks every screen for touching or overlapping elements.
 
 /** Smallest distance between two neighboring elements, px. */
 export const MIN_GAP = 8;
@@ -49,6 +47,7 @@ export interface GapItem {
   readonly nodeIndex?: number;
   readonly horizontalFrame?: { readonly id: number; readonly rect: Rect } | undefined;
   readonly scrollParents?: readonly number[];
+  readonly textParents?: readonly number[];
   readonly selector: string;
   readonly text: string;
   readonly rect: Rect;
@@ -81,7 +80,6 @@ interface CollectConfig {
   readonly exceptions: readonly string[];
   readonly textLimit: number;
   readonly depth: number;
-  /** A pinned box is named by its path; pages never nest deeper than this. */
   readonly homeDepth: number;
 }
 
@@ -116,11 +114,8 @@ export interface TagElement {
   getAttribute(qualifiedName: string): string | null;
 }
 
-/* Chrome keeps the content of a closed <details> laid out for its own search on the page,
- so those boxes lie where the text below the fold stands. The caption is a real box, and so is
- everything inside it: a link or a heading in the caption is visible and keeps the gap rule. */
+// Chrome lays out closed folds for search. Only their captions and caption contents are visible.
 export function inClosedFold(el: FoldElement): boolean {
-  // A summary is exempt only for its own details. A closed outer fold still hides it.
   let child = el;
   while (child.parentElement !== null) {
     const parent = child.parentElement;
@@ -165,8 +160,7 @@ export function isBlockTag(el: TagElement): boolean {
   );
 }
 
-/* Every box of a pinned element belongs to its zone, named by the path of the pinned element.
- The collector measures at scroll 0, so a bar stuck over text by scrolling is not measured. */
+/** The path of a pinned ancestor identifies its zone. */
 function pinnedBox(el: Element): Element | null {
   let node: Element | null = el;
   while (node !== null && node.tagName.toLowerCase() !== 'body') {
@@ -192,7 +186,7 @@ function pinnedZone(el: Element, homeDepth: number): Pick<GapItem, 'home' | 'bar
     : { home: pathOf(pinned, homeDepth), bar: spansPage(pinned) };
 }
 
-function scrollParents(el: Element, containers: Map<Element, number>): number[] {
+function parentIndices(el: Element, containers: Map<Element, number>): number[] {
   const parents: number[] = [];
   for (let node = el.parentElement; node; node = node.parentElement) {
     const index = containers.get(node);
@@ -234,11 +228,9 @@ function horizontalFrame(el: Element, frames: Map<Element, number>): GapItem['ho
 }
 
 function resetMotion(): void {
-  // A pinned bar overlaps the text below it only while the page is scrolled: measuring at scroll 0
-  // puts every box back into the flow, where the gap rule says what the person sees at the top.
+  // At scroll zero pinned bars are back in the flow.
   window.scrollTo(0, 0);
-  // The site lifts blocks below the fold 8 px with a `data-motion` pre-state (course-motion.ts)
-  // and only lowers them on scroll: a page the checker never scrolled would be measured crooked.
+  // Remove the 8 px lift on blocks below the fold before measuring.
   document.documentElement.setAttribute('data-no-motion', '');
   for (const node of Array.from(document.querySelectorAll('[data-motion]')))
     node.removeAttribute('data-motion');
@@ -274,6 +266,7 @@ function collectVisible(config: CollectConfig): PageData {
     '[role=tab],[role=button],section,form,table,nav,[class*=card]';
   const nodes = Array.from(document.querySelectorAll(found)).filter(isVisible);
   const containers = scrollContainers(nodes);
+  const text = new Map(nodes.map((el, i) => [el, i] as const).filter(([el]) => el.matches('p,li')));
   const frames = new Map<Element, number>();
   return {
     width: window.innerWidth,
@@ -281,7 +274,8 @@ function collectVisible(config: CollectConfig): PageData {
       nodeIndex,
       cell: cellText(el, nodes),
       horizontalFrame: horizontalFrame(el, frames),
-      scrollParents: scrollParents(el, containers),
+      scrollParents: parentIndices(el, containers),
+      textParents: el.matches('a[href]') ? parentIndices(el, text) : [],
       selector: pathOf(el, config.depth),
       text: oneLine(el, config.textLimit),
       rect: boxOf(el),
@@ -306,7 +300,7 @@ function pageScript(config: CollectConfig): string {
     pinnedBox,
     spansPage,
     pinnedZone,
-    scrollParents,
+    parentIndices,
     scrollContainers,
     scrollsHorizontally,
     horizontalFrame,
@@ -375,11 +369,16 @@ const separateZones = (a: GapItem, b: GapItem): boolean =>
   !a.home.startsWith(`${b.home} > `) &&
   !b.home.startsWith(`${a.home} > `);
 
-/* Header bars stand one under another, so they and their controls may touch. Any other pair
- keeps the gap: elements of one bar, a side column and a bar, a pinned box and the page flow. */
+// A scrolling frame can clip its child. An inline link can have padding beyond its line box.
+// Both still need a gap from elements outside their own container.
+const owns = (a: GapItem, b: GapItem): boolean =>
+  a.nodeIndex !== undefined &&
+  (b.scrollParents?.includes(a.nodeIndex) === true ||
+    (b.inline && b.textParents?.includes(a.nodeIndex) === true));
+
 const skipPair = (a: GapItem, b: GapItem): boolean =>
-  (a.nodeIndex !== undefined && b.scrollParents?.includes(a.nodeIndex) === true) ||
-  (b.nodeIndex !== undefined && a.scrollParents?.includes(b.nodeIndex) === true) ||
+  owns(a, b) ||
+  owns(b, a) ||
   (a.inline && b.inline) ||
   (separateZones(a, b) && a.bar && b.bar) ||
   contains(a.rect, b.rect) ||

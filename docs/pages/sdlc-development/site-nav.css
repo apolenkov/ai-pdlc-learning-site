@@ -481,7 +481,16 @@
 }
 
 @layer overrides {
-  .reference-page .site-crumbs :is(ol, li) { gap: var(--course-space-4); }
+  :is(.reference-page, .calculator-page, .stage-maturity, body:has(.meta-content--example)) .site-crumbs :is(ol, li) {
+    gap: var(--course-space-4);
+  }
+  .stage-maturity .part-switch { gap: var(--course-space-2); }
+  .meta-content li:has(a, label, p) + li,
+  .meta-content li + li:has(a, label, p),
+  .meta-content > :is(p, pre):has(a) + :is(p, pre),
+  .meta-content > :is(p, pre) + p:has(a) {
+    margin-block-start: var(--course-space-4);
+  }
   .reference-shell > :is(section, nav) + section { margin-block-start: var(--course-space-4); }
   .reference-shell :is(.reference-role-grid, .harness-stages, .resource-steps, .resource-links, .reading-picks) { row-gap: var(--course-space-4); }
   .reference-shell :is(.reference-team-grid ul:not(.reading-picks), .harness-pair ul, .glossary-filter) {
