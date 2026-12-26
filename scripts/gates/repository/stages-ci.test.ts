@@ -35,6 +35,7 @@ const entries = list(
     commands: text(fields.commands, 'commands'),
     nodeVersionFile: text(fields['node-version-file'], 'node-version-file'),
     minTests: fields['min-tests'],
+    minBrowserTests: fields['min-browser-tests'],
   };
 });
 
@@ -81,4 +82,33 @@ await test('actions are pinned to a full commit SHA and the token only reads', (
   });
   assert.ok(used.length >= 2);
   for (const action of used) assert.match(action, /@[0-9a-f]{40}$/u, action);
+});
+
+await test('the two stage browser suites have their own result gate', () => {
+  assert.deepEqual(
+    entries
+      .filter((entry) => entry.minBrowserTests !== undefined)
+      .map(({ stage, minBrowserTests }) => [stage, minBrowserTests]),
+    [
+      ['stage-3', 1],
+      ['stage-4-code', 1],
+    ],
+  );
+  const step = list(job.steps, 'steps')
+    .map((item) => record(item, 'step'))
+    .find((item) => item.name === 'Browser tests of the folder');
+  assert.ok(step);
+  const env = record(step.env, 'browser test env');
+  assert.equal(env.MIN_BROWSER_TESTS, '$' + '{{ matrix.min-browser-tests }}');
+  assert.equal(
+    env.PLAYWRIGHT_JSON_OUTPUT_FILE,
+    '$' + '{{ runner.temp }}/stage-browser-results.json',
+  );
+  const run = text(step.run, 'browser test run');
+  assert.match(run, /npm run test:e2e -- --reporter=json\n/u);
+  assert.match(
+    run,
+    /playwright-report\.ts" "\$PLAYWRIGHT_JSON_OUTPUT_FILE" "\$MIN_BROWSER_TESTS"/u,
+  );
+  assert.ok(entries.every(({ commands }) => !commands.includes('npm run test:e2e')));
 });

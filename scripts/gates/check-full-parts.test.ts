@@ -121,7 +121,7 @@ const suiteGlobs = (command: string): string[] =>
 
 /** The stage kits are `(cd <dir> && …)` groups: named test files under the dir, or their npm suite. */
 const stageEntries = (command: string): string[] =>
-  command
+  (command.split('; ').at(-1) ?? '')
     .split(') && (')
     .map((segment) => segment.replaceAll('(', '').replaceAll(')', ''))
     .flatMap((segment) => {
@@ -177,5 +177,15 @@ await test('every test of the full check runs in exactly one part', () => {
     kitFiles.filter((file) => suiteFiles.includes(file)),
     [],
     'a test file would run in two parts at once',
+  );
+});
+
+await test('every local stage group uses the test-run reporter and its own measured floor', () => {
+  const command = scripts['test:stages'] ?? '';
+  assert.match(command, /pathToFileURL\("scripts\/gates\/test-run-reporter\.ts"\)\.href/u);
+  const groups = (command.split('; ').at(-1) ?? '').split(') && (');
+  assert.deepEqual(
+    groups.map((group) => /TEST_MIN_EXECUTED=(\d+)/u.exec(group)?.[1]),
+    ['24', '30', '23', '26', '23', '17'],
   );
 });

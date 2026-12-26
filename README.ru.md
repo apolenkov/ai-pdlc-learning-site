@@ -13,7 +13,7 @@ Markdown, Git, GitLab, SDD и OpenSpec на одном учебном приме
 
 Краткая карта папок — в [руководстве по репозиторию](docs/REPO-GUIDE.md#folder-map) (на английском).
 
-Исходники и результат сборки разделены: сборка только читает исходники и пишет в `dist/site`.
+Исходники и результат сборки разделены: сборка только читает исходники и пишет в `dist/site`. Калькулятор на публичной странице намеренно оставлен в исходном состоянии: при ошибке старый результат сохраняется, а сообщение об ошибке общее. Разобранный intent описывает целевое поведение; его реализуют и проверяют в последующих учебных этапах.
 
 ![От запроса заказчика к проверяемым требованиям в Git и OpenSpec — запись страниц курса](https://github.com/apolenkov/ai-pdlc-learning-site/releases/download/media-v1/10a590283fa6-demo.gif)
 
@@ -21,13 +21,23 @@ Markdown, Git, GitLab, SDD и OpenSpec на одном учебном приме
 
 ## Быстрый старт
 
-Нужен Node.js из `.nvmrc` и npm.
+Нужны Node.js 26.12.0 из `.nvmrc` и npm 12.2.0 из `packageManager` в `package.json`. Перед установкой проверьте `node --version` и `npm --version`.
 
 ```sh
+git clone https://github.com/apolenkov/ai-pdlc-learning-site.git
+cd ai-pdlc-learning-site
 npm ci
 npm run build:site    # собирает сайт в dist/site
 npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning-site/
-npm test              # тесты сборки, гайдов, калькулятора и стандарта (что нужно, см. CONTRIBUTING.md)
+```
+
+Предпросмотр занимает терминал до Ctrl+C. Для других команд откройте второй терминал либо сначала остановите предпросмотр. Сборка скачивает и проверяет размер и SHA-256 53 картинок (около 10,3 МБ) из публичного релиза `course-images-v1`; нужен доступ к GitHub Releases.
+
+Для тестов сначала установите Chrome или Chromium, ffmpeg/ffprobe, Python 3, Gitleaks и Inter на Linux (см. [CONTRIBUTING.md](CONTRIBUTING.md#what-the-machine-needs)), затем скачайте ролики:
+
+```sh
+npm run video:fetch
+npm test
 npm run typecheck
 ```
 
@@ -49,8 +59,7 @@ npm run build:site
 
 Полный прогон проверок идёт локально на своём Mac командой `npm run check:full`: покрытие и пороги
 тестов, сборка сайта, проверки опубликованных файлов и сканирование артефакта. Прогон состоит из
-именованных частей (`tests`, `stages`, `site` — перечень в `.full-parts.json`), каждая занимает не
-дольше 10 минут, а команда запускает части по две одновременно; одну часть можно прогнать отдельно
+именованных частей (`tests`, `stages`, `site` — перечень в `.full-parts.json`), целевое время каждой — 10 минут, но таймаут не установлен; команда запускает части по две одновременно; одну часть можно прогнать отдельно
 `npm run check:full:<часть>`. Три мутационных прогона
 Stryker идут отдельно командой `npm run check:mutation`; она обязательна, если менялся файл из `mutate`
 любого `stryker*.json`, его тесты или сам `stryker*.json` (правило — в [CONTRIBUTING.md](CONTRIBUTING.md)).

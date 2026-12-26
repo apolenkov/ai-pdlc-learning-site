@@ -1,4 +1,4 @@
-// The full check, split into named parts of at most ten minutes each (fullParts in local-checks.ts).
+// The full check, split into named parts targeting ten minutes each (no enforced timeout) (fullParts in local-checks.ts).
 // Without an argument every part runs, two at a time; with a part name only that part runs:
 // `npm run check:full:tests`, `check:full:stages`, `check:full:site`.
 import { fullParts, runParts, runSteps } from '../../.lefthook/pre-push/local-checks.ts';

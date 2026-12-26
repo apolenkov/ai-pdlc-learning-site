@@ -16,10 +16,10 @@ steps are in [README.ru.md](README.ru.md#как-внести-правку).
 ## Steps
 
 1. Fork the project and branch from `main` (`course/<what-you-change>`).
-2. Set up: Node.js from `.nvmrc`, then `npm ci`. What else the tests and hooks need is in the table below.
+2. Clone your fork and open its root. Set up Node.js 26.12.0 from `.nvmrc` and npm 12.2.0 from `packageManager`, then `npm ci`. What else the tests and hooks need is in the table below.
 3. Change the sources (`docs/pages/sdlc-development/`, its layout is in the [folder map](docs/REPO-GUIDE.md#folder-map)).
-4. Check: `npm test`, `npm run typecheck`, `npm run build:site`, then `npm run preview` and open the pages you changed. Before sending the pull request run the full check on your Mac: `npm run check:full` — it runs the named parts from `.full-parts.json`
-   two at a time, each part under 10 minutes, and one part alone runs with `npm run check:full:<part>`. When a file listed in `mutate` of any `stryker*.json`, its tests or the `stryker*.json` itself changed, `npm run check:mutation` is required before the pull request too. When every task of a change in `openspec/changes/` is ticked, archive it with `npx openspec archive <name> --yes`; `npm test` fails until you do. A new capability arrives with a placeholder Purpose: replace it in `openspec/specs/<name>/spec.md`, or `npm run spec:check` fails.
+4. Check: install the prerequisites in the table below, then `npm run video:fetch`, `npm test`, `npm run typecheck`, `npm run build:site`, and `npm run preview` to open the pages you changed. Stop the foreground preview with Ctrl+C before running more commands in that terminal. Before sending the pull request run the full check on your Mac: `npm run check:full` — it runs the named parts from `.full-parts.json`
+   two at a time, with a target of 10 minutes per part (not a timeout), and one part alone runs with `npm run check:full:<part>`. When a file listed in `mutate` of any `stryker*.json`, its tests or the `stryker*.json` itself changed, `npm run check:mutation` is required before the pull request too. When every task of a change in `openspec/changes/` is ticked, archive it with `npx openspec archive <name> --yes`; `npm test` fails until you do. A new capability arrives with a placeholder Purpose: replace it in `openspec/specs/<name>/spec.md`, or `npm run spec:check` fails.
 5. Commit with Conventional Commits, for example `docs(guides): add result check to stage 2`.
    The `lefthook` hooks check lint, format and types when you commit, the message with commitlint, and run the tests
    before a push; do not bypass them.
@@ -42,8 +42,8 @@ steps are in [README.ru.md](README.ru.md#как-внести-правку).
 | Rebuild the landing overview v6 source | Python 3 with Pillow (`PIL`) for the JPEG crop; Pillow preserves the source JPEG quantization tables and subsampling                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | Push (pre-push hook)                   | [gitleaks](https://github.com/gitleaks/gitleaks). The hook runs fast tests and checks tracked sources. On a Mac with Chrome or Chromium, ffmpeg, Python 3 and gitleaks, run `npm run check:full` on the finished batch for coverage, site build, publication checks and artifact scanning; the three Stryker mutations run apart with `npm run check:mutation`, required by step 4 when a mutated file, its tests or a `stryker*.json` itself changed.                                                                                                                                   |
 
-Every GitHub Actions workflow runs by manual dispatch (`workflow_dispatch`); none starts on a
-pull request or a push. Only the bug and vulnerability scan starts by itself, once a week
+All GitHub Actions workflows support manual dispatch (`workflow_dispatch`); none starts on a
+pull request or a push. Only the bug and vulnerability scan also runs automatically, once a week
 ([codeql](.github/workflows/codeql.yml)). The source checks are repeated by the manual [checks](.github/workflows/checks.yml)
 workflow, where commitlint receives the explicit `from`–`to` range from two required inputs; the heavy
 `mutation` job also runs only there. The folders under `stages/` were repositories of their own: each keeps its

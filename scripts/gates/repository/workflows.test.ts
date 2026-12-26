@@ -237,3 +237,20 @@ await test('the Pages workflow keeps the build job name', async () => {
   assert.ok(isMap(build));
   assert.equal(build.get('if'), undefined);
 });
+
+await test('Pages publication tests use the result reporter and measured minimum', async () => {
+  const workflow = await document('.github/workflows/pages.yml');
+  const steps = workflow.getIn(['jobs', 'build', 'steps']);
+  assert.ok(isSeq(steps));
+  const step = steps.items.find((item) => isMap(item) && item.get('name') === 'Publication tests');
+  assert.ok(isMap(step));
+  assert.equal(step.getIn(['env', 'TEST_MIN_EXECUTED']), '45');
+  const run = text(step.get('run'));
+  assert.match(run, /--test-reporter=\.\/scripts\/gates\/test-run-reporter\.ts/u);
+  for (const file of [
+    'scripts/site/build/build-learning-pages.test.ts',
+    'scripts/gates/published/site-requests.test.ts',
+    'scripts/site/build/pages/pages-publication.test.ts',
+  ])
+    assert.ok(run.includes(file), file);
+});
