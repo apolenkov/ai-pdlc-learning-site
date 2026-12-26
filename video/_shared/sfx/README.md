@@ -1,47 +1,53 @@
-# Звуковой набор роликов
+# Film sound kit
 
-## Происхождение звуков
+## Sources
 
-| файлы                                    | откуда                                                                         | синтез?                                              |
-| ---------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------- |
-| `swipe.wav`, `subdrop.flac`, `hover.wav` | библиотека проекта, `earshot forge` v2                                         | да: синтез при создании библиотеки (ниже), не записи |
-| `pop.wav`, `click.wav`, `typing.flac`    | Freesound через Openverse (InspectorJ CC BY 4.0, benzix2 и StrikeWhistler CC0) | нет: записи, обрезаны и нормализованы                |
+| Files                                    | Source                                                                         | Synthesis                                                 |
+| ---------------------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------- |
+| `swipe.wav`, `subdrop.flac`, `hover.wav` | Project library, `earshot forge` v2                                            | Synthesized when creating the library, as described below |
+| `pop.wav`, `click.wav`, `typing.flac`    | Freesound via Openverse (InspectorJ CC BY 4.0, benzix2 and StrikeWhistler CC0) | Trimmed and normalized recordings                         |
 
-Сведение (`tools/sfx-mix.ts`) звук не генерирует: оно берёт готовые файлы набора.
+The mixer (`tools/sfx-mix.ts`) uses the existing files without generating sounds.
 
-Живой звук без музыки: три эффекта из earshot forge v2 (инструмент сопровождающего, `earshot forge <recipe> --budget 24 --variants 2`),
-приведены к пикам: `swipe.wav` и `subdrop.flac` −22 dBFS, `hover.wav` −24 dBFS (48 кГц, моно; `subdrop.flac` и `typing.flac` хранятся во FLAC без потерь, остальные — WAV). Рецепты и отбор:
-`swipe` (смена сцены, ниже 1 кГц), `hover` (тик подсветки, 99 % энергии выше 4 кГц — вне голосовой полосы), `subdrop` (низ под выходом из постера и на хвосте).
+For sound without music, three effects came from the maintainer's earshot forge v2
+(`earshot forge <recipe> --budget 24 --variants 2`). Peak levels are −22 dBFS for `swipe.wav` and
+`subdrop.flac` and −24 dBFS for `hover.wav`. All files are 48 kHz mono. `subdrop.flac` and
+`typing.flac` use lossless FLAC, the rest WAV. The selected recipes are `swipe` for scene changes
+(below 1 kHz), `hover` for highlights (99 % of energy above 4 kHz, outside the voice band) and
+`subdrop` for bass as the poster disappears and at the tail.
 
-Микс и гейт: `tools/sfx-mix.ts`, `tools/sfx-gate.ts` (см. шапки). Файл `<film>/sfx.json` описывает события:
-`{ "hover": [[сцена, "фраза"], …], "sub": [секунды, …] }` — hover ставится на 0,2 с позже начала фразы в озвучке (не на первых слогах);
-swipe — на каждой смене сцены; в `sub` по умолчанию добавляется хвост (конец − 2,3 с).
-Порог гейта (единый стандарт громкости роликов, оба профиля): −16 ± 1 LUFS, true peak ≤ −1,5 dBTP, тишина в конце ≤ 1,5 с, эффекты ≥ 9 дБ под голосом, hover не раньше 0,15 с от начала фразы.
-Профиль без музыки: critique пишет critical «music 0 %» — это ожидаемо и гейт его не учитывает. Профиль с музыкой
-(`--music --duck`) принимает дак только по квитанции, привязанной к MP4 и стемам (`tools/sfx-receipt.ts`).
+See the headers of `tools/sfx-mix.ts` and `tools/sfx-gate.ts`. Define events in `<film>/sfx.json`
+as `{ "hover": [[scene, "phrase"], …], "sub": [seconds, …] }`. Place hover 0.2 s after the spoken
+phrase starts, clear of the first syllables. Swipe plays at every scene change. By default `sub`
+includes the tail (end − 2.3 s).
+Both profiles require −16 ± 1 LUFS, true peak ≤ −1.5 dBTP, trailing silence ≤ 1.5 s,
+effects ≥ 9 dB below voice and hover no earlier than 0.15 s after phrase onset.
+Without music, the gate ignores the expected critical “music 0 %” critique. With music
+(`--music --duck`), ducking requires a receipt tied to the MP4 and stems (`tools/sfx-receipt.ts`).
 
-## Эффекты под движения ролика (добавлено 18.10, Openverse)
+## Motion effects added on 18.10 via Openverse
 
-К набору добавлены три эффекта, которых в библиотеке не было: `pop.wav` (появление), `click.wav` (нажатие),
-`typing.flac` (набор). Источники и лицензии — `credits.txt` рядом, дословная атрибуция Freesound сохранена.
+Three additions cover actions missing from the library. See the adjacent `credits.txt` for
+sources, licenses and verbatim Freesound attribution.
 
-| файл          | движение                   | длительность | пик      | RMS   | источник, лицензия                |
-| ------------- | -------------------------- | ------------ | -------- | ----- | --------------------------------- |
-| `pop.wav`     | появление блока, заголовка | 0,201 с      | −22 dBFS | −39,2 | Freesound InspectorJ, CC BY 4.0   |
-| `click.wav`   | нажатие кнопки, чипа       | 0,108 с      | −24 dBFS | −39,5 | Freesound benzix2, CC0 1.0        |
-| `typing.flac` | набор текста               | 1,779 с      | −24 dBFS | −55,6 | Freesound StrikeWhistler, CC0 1.0 |
+| File          | Motion                   | Duration | Peak     | RMS   | Source and license                |
+| ------------- | ------------------------ | -------- | -------- | ----- | --------------------------------- |
+| `pop.wav`     | Block or heading appears | 0.201 s  | −22 dBFS | −39.2 | Freesound InspectorJ, CC BY 4.0   |
+| `click.wav`   | Button or chip press     | 0.108 s  | −24 dBFS | −39.5 | Freesound benzix2, CC0 1.0        |
+| `typing.flac` | Typing                   | 1.779 s  | −24 dBFS | −55.6 | Freesound StrikeWhistler, CC0 1.0 |
 
-Пики выбраны по конвенции набора: появление и низ — −22 dBFS (`swipe`, `subdrop`), тики и нажатия — −24 dBFS (`hover`),
-чтобы новые файлы не потребовали правок в `PEAK_DB` из `sfx-mix.ts`.
+Peaks follow the existing convention of −22 dBFS for entrances and bass (`swipe`, `subdrop`)
+and −24 dBFS for ticks and clicks (`hover`). This leaves `PEAK_DB` in `sfx-mix.ts` unchanged.
 
-Конвейер (обработка, не генерация): `ffmpeg` → обрезка до одного события, пик-нормализация в целевой уровень,
-обрезка тишины по порогу «пик − 45 дБ» (пол −75 dBFS) с запасом 3 мс спереди и 10 мс сзади, экспорт 48 кГц моно PCM s16le.
-`typing.flac` взят окном 7,00–9,20 с исходника (5 одиночных нажатий с тишиной между ними): в единственном запросе не было
-клавиатуры короче 6,17 с, а пауза здесь −93,5 dBFS (пик RMS в самом тихом окне 300 мс) против −45,5 dBFS у плотной
-альтернативы «Mechanical Keyboard Typing» — набор читается как одиночные нажатия.
+Processing uses `ffmpeg` to isolate one event, normalize the peak to target, trim silence at
+peak − 45 dB (floor −75 dBFS) with 3 ms before and 10 ms after, then export 48 kHz mono PCM s16le.
+`typing.flac` uses 7.00–9.20 s of the source (5 isolated keystrokes with silence between them).
+The single search returned no keyboard sample shorter than 6.17 s. The pause measures −93.5 dBFS
+(peak RMS in the quietest 300 ms window) versus −45.5 dBFS for the denser “Mechanical Keyboard Typing”
+alternative, so each keystroke remains distinct.
 
-## Музыка
+## Music
 
-Файлы музыки в Git не хранятся: исходники лежат у сопровождающего вне репозитория.
-Правило для любого трека и список источников: `video/_shared/music/credits.txt`. Подложка hero v3.5: смесь двух
-треков Matio888 (Freesound, CC BY 4.0). Учебные ролики: музыка очень тихая или отсутствует (решение владельца 18.10).
+The maintainer stores music sources outside Git. See `video/_shared/music/credits.txt` for the
+rule covering every track and the source list. The hero v3.5 bed mixes two Matio888 tracks
+(Freesound, CC BY 4.0). Keep lesson music very quiet or absent (owner decision on 18.10).

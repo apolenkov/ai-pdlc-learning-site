@@ -1,92 +1,88 @@
-# kit.js: общий источник и сборка копий
+# kit.js shared source and build
 
-`kit.js` — набор компонентов «Студия» для HyperFrames: ~48 КБ, 812 строк, около 17 разделов
-(токены, DOM, иконки, время по alignment, сцена, шапка, субтитры, Markdown, редактор, карточка
-клавиш, кадр записи экрана, итоговые карточки, подсказка, плитки пути, схема Git).
-Раньше файл жил копией в каждом `video/<ролик>/film/kit/kit.js` (30 копий), генератора не существовало,
-копии разошлись и переведены на общий источник с вариантами; текущий инвентарь — `kit/targets/INVENTORY.md`.
+`kit.js` supplies Studio components for HyperFrames. It spans ~48 KB, 812 lines and about 17 sections
+(tokens, DOM, icons, alignment timing, scene, header, subtitles, Markdown, editor, key cards, screen
+recordings, goal cards, hints, path tiles and Git graph). The 30 copies in `video/<film>/film/kit/kit.js`
+diverged before the generator existed. They now share a source with variants. See `kit/targets/INVENTORY.md`.
 
-## Структура
+## Layout
 
 ```
 video/_shared/
-  build-kit.ts             сборка и проверка порождаемых копий
-  KIT.md                    это описание
+  build-kit.ts          build and check generated copies
+  KIT.md                this guide
   kit/
-    parts/01-core.js        токены, DOM, иконки, время по alignment, сцена, общие движения
-    parts/02-text.js        шапка, субтитры, Markdown
-    parts/03-editor.js      окно редактора, карточка тактов клавиш
-    parts/04-screen.js      кадр записи экрана
-    parts/05-stage.js       итоговые карточки, подсказка, плитки пути, схема Git, окно Kit
-    variants/<X>.json       варианты роликов B–J: построчные патчи над эталоном
-    targets/lane-N.txt      списки полос (четыре-пять роликов), источник списка порождаемых копий
-    targets/INVENTORY.md    инвентарь порождаемых копий: ролик, полоса, вариант, sha256 тела
-    targets/films.json      конфиги роликов: { "<ролик>": { "variant": "B", "bodySha256": "…" } }
-    README.md, tokens.css, components.css, people.js, sketch.js, sketch.css — общие файлы,
-                            их материализует `npm run video:prepare` (`video/_shared/sync.ts`);
-                            в Git копий нет, см. `SHARED.md`.
+    parts/01-core.js    tokens, DOM, icons, alignment timing, scene, common motion
+    parts/02-text.js    header, subtitles, Markdown
+    parts/03-editor.js  editor window and keystroke card
+    parts/04-screen.js  screen recording frame
+    parts/05-stage.js   goal cards, hint, path tiles, Git graph, Kit window
+    variants/<X>.json   film variants B–J as line patches to the reference
+    targets/lane-N.txt  lanes of four to five films defining which copies to generate
+    targets/INVENTORY.md generated copies by film, lane, variant and body sha256
+    targets/films.json  film settings { "<film>": { "variant": "B", "bodySha256": "…" } }
+    README.md, tokens.css, components.css, people.js, sketch.js, sketch.css
 ```
 
-Части вместе составляют одно замыкание `(function () { … })();`: начало и конец замыкания добавляет
-`build-kit.ts`, порядок частей задан там же списком `PARTS`. Каждая часть разбирается линтером отдельно.
-Каждая часть ≤ 12 056 Б (лимит пакета — 20 000 Б на файл).
+`npm run video:prepare` (`video/_shared/sync.ts`) copies the shared files on the last line.
+Copies stay out of Git. See `SHARED.md`.
 
-## Команды
+The parts form a single closure `(function () { … })();`. `build-kit.ts` adds the opening and closing
+lines and sets the order in `PARTS`. The linter parses each part separately.
+Each part is ≤ 12 056 B (package limit of 20 000 B per file).
+
+## Commands
 
 ```sh
-node video/_shared/build-kit.ts           # записать порождаемые копии kit.js (в Git их нет; входит в video:prepare)
-node video/_shared/build-kit.ts --check   # сверить копии с частями и sha роликов; код 1 при расхождении
-node video/_shared/sync.ts --check        # сверить остальные общие файлы роликов
+node video/_shared/build-kit.ts          # write untracked kit.js copies as part of video:prepare
+node video/_shared/build-kit.ts --check  # compare copies with parts and film hashes, exit 1 on mismatch
+node video/_shared/sync.ts --check       # check the other shared film files
 ```
 
-`scripts/video/kit/video-shared.test.ts` (входит в `npm test`) проверяет синхронность, сборку порождаемых копий
-и целостность списков полос: сироты конфигов, дубли роликов и копии с баннером вне списков — расхождение.
+`scripts/video/kit/video-shared.test.ts` in `npm test` checks synchronization, generation and lane
+integrity. Orphan settings, duplicate films and copies with banners outside the lists all fail.
 
-## Эталон и варианты роликов
+## Reference and film variants
 
-Рефакторинг не меняет вид роликов: общий источник должен воспроизводить **каждую** опубликованную
-копию, а не сводить копии к одному виду.
+Refactoring must preserve the appearance of **every** published copy, including differences between films.
 
-- `REFERENCE_SHA256` в `build-kit.ts` — sha256 тела сборки без баннера, **вариант A**: эталонная
-  копия kit.js на 19.10.2026 (тогда 13 из 30 копий). Части и эту константу менять нельзя: иначе
-  сломается воспроизведение опубликованных роликов.
-- Вариант ролика (`B`, `C`, `D`, `E`, `F`, `G`) — `kit/variants/<X>.json`:
-  `{ "variant": "X", "description": "…", "bodySha256": "…", "hunks": [...] }`; `hunks` — построчные
-  замены в теле эталона `{ "start": <строка 1-based>, "remove": [...], "add": [...] }`. Данные
-  выведены из фактических опубликованных копий (дифф к эталону, см. `targets/INVENTORY.md`); `bodySha256`
-  — sha256 тела опубликованной копии без баннера.
-- Конфиг ролика — его строка в `kit/targets/films.json`: `{ "variant": "B", "bodySha256": "…" }`. `bodySha256`
-  — полное значение поля `bodySha256` из `kit/variants/<X>.json` (для A — `REFERENCE_SHA256`), поле
-  обязательно. Без конфига ролик порождается эталоном (вариант A), ожидаемая sha — `REFERENCE_SHA256`.
+- `REFERENCE_SHA256` in `build-kit.ts` hashes the body without the banner for **variant A**, the
+  reference kit.js on 19.10.2026 (then 13 of 30 copies). Never change the parts or this constant.
+  Published films depend on them for reproducibility.
+- A film variant (`B`, `C`, `D`, `E`, `F`, `G`) lives in `kit/variants/<X>.json` as
+  `{ "variant": "X", "description": "…", "bodySha256": "…", "hunks": [...] }`. Each entry in `hunks`
+  replaces lines in the reference body using `{ "start": <1-based line>, "remove": [...], "add": [...] }`.
+  The patches come from comparing published copies with the reference (see `targets/INVENTORY.md`).
+  `bodySha256` hashes the published body without the banner.
+- A film entry in `kit/targets/films.json` looks like `{ "variant": "B", "bodySha256": "…" }`.
+  The required `bodySha256` is the full value from `kit/variants/<X>.json` or `REFERENCE_SHA256` for A.
+  Films without an entry use variant A and expect `REFERENCE_SHA256`.
 
-> **Важно про SHA:** в `kit/targets/INVENTORY.md` указаны только первые 12 знаков `bodySha256`. Источник
-> истины для `films.json` — полное поле `bodySha256` в `kit/variants/<X>.json` и `REFERENCE_SHA256`
-> в `build-kit.ts`.
+> **SHA values:** `kit/targets/INVENTORY.md` shows only the first 12 characters of `bodySha256`.
+> For `films.json` use the full `bodySha256` in `kit/variants/<X>.json` or `REFERENCE_SHA256` in `build-kit.ts`.
 
-- Критерий перевода копии на порождаемую: тело сгенерированного `film/kit/kit.js` (без баннера)
-  побайтно равно текущей опубликованной копии, то есть sha256 совпадает с sha ролика в конфиге.
-  Сборка сверяет per-video sha и не пишет копии, если эталон или вариант разошлись.
-- Порождённые `film/kit/kit.js` в Git не лежат (`.gitignore`). Ручных копий сейчас нет.
+- Switch to generated `film/kit/kit.js` only when the body without the banner matches the published
+  copy byte for byte. Its SHA-256 must match the configured film hash. The build checks each hash
+  and refuses to write copies on reference or variant drift.
+- Generated `film/kit/kit.js` files stay out of Git (`.gitignore`). No manual copies remain.
 
-Политика расхождений: локальная правка одного ролика оформляется своим вариантом
-(H — `block-0a` со своим `split` шапки, I — `landing-route`) и не меняет части.
-Правка вида ролика в рамках рефакторинга не делается: висящие точки, редакторские правки подписей
-и т. п. — отдельная задача при рендере.
+Keep local changes in a separate variant (H for `block-0a` with its own header `split`, I for
+`landing-route`). Leave the parts untouched. Defer visual changes such as stray periods and
+caption edits to a separate rendering task.
 
-## Проверка кадров до/после
+## Before and after frames
 
-Перевод копии на порождаемую не должен менять вывод: снимаются ключевые кадры сцен (полный рендер
-ролика не нужен).
+Switching to generated copies must preserve output. Capture key frames without rendering the whole film.
 
 ```sh
-cd video/<ролик>/film
+cd video/<film>/film
 env HYPERFRAMES_NO_TELEMETRY=1 HYPERFRAMES_SKIP_SKILLS=1 \
-  npx --yes hyperframes@0.8.166 snapshot --at <t1,t2,...> --no-end -o <каталог> --describe false
+  npx --yes hyperframes@0.8.166 snapshot --at <t1,t2,...> --no-end -o <directory> --describe false
 ```
 
-Времена берутся из `scenes.json` (середина нужных сцен). «До» — опубликованная копия: `snapshot`
-чистой копии ролика из базовой ветки, где `film/kit/kit.js` ещё лежал в Git. «После» — рабочая
-копия после `node video/_shared/build-kit.ts`. Кадры сравниваются побайтно (`md5` PNG): для варианта
-с тем же телом diff = 0 (в файле отличается только строка баннера-комментария). Если diff ≠ 0 — копия
-не переводится, причина и diff — в отчёт полосы. Рендер — тяжёлая проверка: не больше двух
-одновременно на машину, остальные ждут в очереди.
+Use scene midpoints from `scenes.json`. For the baseline, take a `snapshot` of a clean film from the
+base branch where Git still tracked `film/kit/kit.js`. Compare with the working copy after
+`node video/_shared/build-kit.ts`. Compare PNGs byte for byte (`md5`). Identical bodies require
+diff = 0 (only the banner comment differs in the source). If diff ≠ 0, do not switch the copy.
+Record the reason and diff in the lane report. Rendering is expensive. Run at most two renders
+at once per machine and queue the rest.

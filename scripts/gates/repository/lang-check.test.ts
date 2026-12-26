@@ -1,9 +1,41 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
+
+import names from '../../../docs/pages/sdlc-development/course-names.json' with { type: 'json' };
+
+await test('review checklist uses the exact lesson titles in review order', () => {
+  const checklist = readFileSync(
+    join(import.meta.dirname, '../../../docs/review/CHECKLIST.md'),
+    'utf8',
+  );
+  const ids = [
+    '0',
+    '0a',
+    'sdd',
+    'metarepo',
+    '1',
+    '2',
+    '3',
+    '4-team',
+    '3-star',
+    '4-new',
+    '4-legacy',
+    'delivery',
+    'i1',
+    'i2',
+    'i3',
+    'i4',
+  ] as const;
+  const titles = Array.from(checklist.matchAll(/· ([^*]+)\*\*/gu), (match) => match[1]);
+  assert.deepEqual(
+    titles,
+    ids.map((id) => names.guides[id].title),
+  );
+});
 
 const checker = join(import.meta.dirname, 'lang-check.ts');
 
@@ -70,6 +102,54 @@ await test('the language check reports contributor prose and reads the index in 
     assert.match(staged.stderr, /example\.ts:2/u);
     assert.match(staged.stderr, /example\.ts:3/u);
     assert.doesNotMatch(staged.stderr, /README/u);
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
+await test('video instructions, new specs and root settings require English', () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'course-scope-'));
+  const checked = [
+    'video/new/film/briefs/WORKER.md',
+    'video/new/film/critique/scene-01.md',
+    'openspec/config.yaml',
+    'openspec/specs/new/spec.md',
+    'openspec/changes/archive/new/specs/course-home/spec.md',
+    'openspec/changes/new/tasks.md',
+    'lefthook.yml',
+    '.editorconfig',
+    'settings.json',
+    'scripts/guide.md',
+    '.ls-lint.yml',
+  ];
+  const frozen = [
+    'scripts/guides/legacy-tz-2021.md',
+    'video/new/storyboard.md',
+    'video/new/film/briefs/scene-01.md',
+    'video/new/film/work/vo-input.md',
+    'video/route-copy.md',
+    'video/block-0/film/compositions/scene-01.html',
+    'openspec/specs/course-home/spec.md',
+  ];
+  try {
+    execFileSync('git', ['init', '-q'], { cwd });
+    for (const file of [...checked, ...frozen]) {
+      mkdirSync(dirname(join(cwd, file)), { recursive: true });
+      writeFileSync(join(cwd, file), 'Текст');
+    }
+    execFileSync('git', ['add', '.'], { cwd });
+    rmSync(join(cwd, 'lefthook.yml'));
+    const run = (...args: string[]) =>
+      spawnSync(process.execPath, [checker, ...args], { cwd, encoding: 'utf8' });
+    const disk = run();
+    const index = run('--staged');
+    assert.equal(disk.status, 1);
+    assert.match(disk.stderr, /lefthook\.yml: missing/u);
+    assert.doesNotMatch(disk.stderr, /ENOENT/u);
+    assert.ok(disk.stderr.includes('video/new/film/briefs/WORKER.md:1:'));
+    assert.equal(index.status, 1);
+    for (const file of checked) assert.ok(index.stderr.includes(file + ':1:'), file);
+    for (const file of frozen) assert.ok(!index.stderr.includes(file), file);
   } finally {
     rmSync(cwd, { recursive: true, force: true });
   }

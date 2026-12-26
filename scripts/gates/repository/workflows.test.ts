@@ -84,6 +84,13 @@ await test('workflow steps carry no dead event conditions', async () => {
   }
 });
 
+await test('manual source checks enforce contributor language', async () => {
+  const workflow = await document('.github/workflows/checks.yml');
+  const steps = workflow.getIn(['jobs', 'source-checks', 'steps']);
+  assert.ok(isSeq(steps));
+  assert.ok(steps.items.some((step) => isMap(step) && step.get('run') === 'npm run lang:check'));
+});
+
 const readCommitRangeStep = async (): Promise<string> => {
   const workflow = await document('.github/workflows/checks.yml');
   const inputs = workflow.getIn(['on', 'workflow_dispatch', 'inputs']);

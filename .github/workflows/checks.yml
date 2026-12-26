@@ -86,6 +86,7 @@ jobs:
           "${RUNNER_TEMP}/bin/gitleaks" dir --no-banner --redact .
       - run: npm run audit:high
       - run: npm run standards:verify
+      - run: npm run lang:check
       - run: npm run lint
       - run: npm run format
       - run: npm run typecheck

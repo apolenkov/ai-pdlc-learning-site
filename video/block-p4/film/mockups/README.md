@@ -1,27 +1,47 @@
-# Изолированные макеты p4
+# Isolated p4 mockups
 
-Это исходники макетов для проверки структуры кадров, не производственные композиции. Секунды условные: сцена 03 намеренно содержит последовательные подшаги шести смысловых шагов; сцена 05 — восемь состояний. Ни длительности, ни их границы не переносить в фильм или alignment. Озвучки нет, S.t и искусственного выравнивания нет. Контент и размеры унаследованы от «Студии».
+Use these sources to review frame structure only. Timings are provisional. Scene 03 deliberately
+shows sequential substeps of six conceptual steps. Scene 05 has eight states. Never copy durations
+or boundaries into the film or alignment. There is no voiceover, S.t or artificial alignment.
+Content and dimensions come from Studio.
 
-## Сборка и source gate
+## Build and source gate
 
-Из корня worktree:
+From the worktree root run
 
 ```sh
 node video/block-p4/film/mockups/build.ts
 node video/block-p4/film/mockups/check-source.ts
-node video/block-p4/film/mockups/prepare-review.ts <OUT-вне-worktree>
+node video/block-p4/film/mockups/prepare-review.ts <OUT-outside-worktree>
 ```
 
-Генератор пишет только внутри mockups. Поля времени и midpoint — [snapshot-times.json](snapshot-times.json). В каждом состоянии чтение ≥слов/3+1 с после полного появления; новые UI-пары появляются перед командой. Это не обещание вместить команды в будущую VO. Альтернатива — компактный маршрут со ссылкой на гайд из [брифа сцены 03](../briefs/scene-03.md).
+The generator writes only inside mockups. See [snapshot-times.json](snapshot-times.json) for
+timings and midpoints. Each state allows ≥words/3+1 s after the full reveal. New UI pairs appear
+before the command. Commands may still exceed the future voiceover. The alternative is the compact
+route with a guide link in the [scene 03 brief](../briefs/scene-03.md).
 
-## Самодостаточный проект для HyperFrames
+## Self-contained HyperFrames project
 
-Git не хранит копии kit, шрифтов или GSAP. Сгенерированные HTML ссылаются на project-local kit/assets; до prepare-review они — переносимые исходники, не готовые к запуску проекты. prepare-review копирует точные локальные ресурсы в OUT/projects/scene03, scene05, title05 и пишет mockup-source-proof.json с SHA каждой исходной и целевой копии. Исходники ресурсов в Git не дублируются. У title05 копируется фактическая production composition scene-t5.html; текст вручную не воспроизводится. KIT_SCENES t5 берётся из scenes.json. Длительность 2 с не меняется.
+Git stores no copies of kit, fonts or GSAP. Generated HTML references local kit/assets. Run
+prepare-review before launching these portable sources. It copies exact local resources into
+OUT/projects/scene03, scene05 and title05 and records source and destination hashes in
+mockup-source-proof.json. Never duplicate resources in Git. For title05 use the actual production
+scene-t5.html without retyping its text. KIT_SCENES t5 comes from scenes.json. Keep the 2 s duration.
 
-После координации LANE из каждого подготовленного проекта запускать check и snapshot на пине 0.8.164. Выполненный run2: у всех трёх проектов 0 ошибок, контраст 82/82, 56/56 и 65/65 AA; у сцен 18 и 9 advisory lint warnings о плотности/nested-structure. Сохранены 21 + 12 + 6 полных PNG и контактные листы. Ошибки первого запуска с parent traversal сохранены как run1 (браузер не запускался). Source gate сам по себе визуальный PASS не означает.
+Coordinate LANE before running check and snapshot from each prepared project on pinned 0.8.164.
+In run2 all three projects had 0 errors and AA contrast of 82/82, 56/56 and 65/65. The scenes had
+18 and 9 advisory lint warnings for density and nested structure. The review retained 21 + 12 + 6
+full PNGs and contact sheets. The first parent traversal errors are in run1 (no browser launched).
+The source gate alone cannot grant a visual PASS.
 
-## STOP: чтение заставки
+## STOP for title card reading time
 
-Точная lead-строка проверяется по production source: «Планирование · код и статусы · архив». Пять слов требуют 2,667 с; вся карточка — 11 слов, 4,667 с. При длительности 2 с и выходе 0,3 с неподвижный hold — 1,7 с: **STOP, не PASS**. Снимки actual title: 0 / 0,1 / 0,3 / 1 / 1,69 / 1,97. Не менять duration автоматически; решение остаётся интегратору.
+Check the exact lead about planning, code and statuses, and archive against production source.
+Five words require 2.667 s. The entire 11-word card needs 4.667 s. A 2 s duration with a 0.3 s
+exit leaves 1.7 s of static hold. **STOP, no PASS**. Actual title snapshots at
+0 / 0.1 / 0.3 / 1 / 1.69 / 1.97. Never change duration automatically. The integrator decides.
 
-Независимый разведчик Muse xhigh оценил реальные листы: сцены 03 и 05 — по 16/16, ни одного 0; протоколы [03](../critique/scene-03.md) и [05](../critique/scene-05.md). Это порог самокритики макета перед последующим независимым ревью, не приёмка звука или фильма. Макеты не заменяют сверку речи, VTT и экрана после принятого alignment.
+The independent Muse xhigh reviewer scored the actual sheets for scenes 03 and 05 at 16/16 each
+with no 0. See reports [03](../critique/scene-03.md) and [05](../critique/scene-05.md).
+This meets the mockup self-review threshold before independent review. Audio and film acceptance
+still require checking speech, VTT and screen after alignment approval.

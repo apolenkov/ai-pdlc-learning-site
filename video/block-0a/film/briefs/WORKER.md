@@ -1,32 +1,48 @@
-# Общая инструкция исполнителю сцен (ролик 2, Markdown и Git)
+# Scene contributor instructions for film 2, Markdown and Git
 
-Работать только в `video/block-0a/film` (ветка `feat/film2-markdown-git`). Ролик 1 (`video/block-0/**`, `.worktrees/block0-revoice`) не трогать. Коммитить и пушить НЕ нужно: коммитит координатор.
+Work only in `video/block-0a/film` on `feat/film2-markdown-git`. Leave film 1 (`video/block-0/**`,
+`.worktrees/block0-revoice`) untouched. Do not commit or push. The coordinator commits.
 
-## Прочитать до начала
-1. `kit/README.md` — компоненты (`Kit.screen`, `Kit.aside`, `Kit.goals`, `Kit.gitGraph`, `Kit.kinetic`, `Kit.path`, `Kit.keycard`, `Kit.editor`, `Kit.subtitles`), шаблон сцены, `S.t("фраза")`, ловушки.
-2. `../../../skills/course-video/{motion-rules,brand-spec,scene-brief,critique-loop}.md` — правила движения, бренд, самокритика.
-3. Свой бриф `briefs/scene-NN.md` и текст блока в `../storyboard.md` (говорящий вариант; на экране термины пишутся по-русски в речи → по-английски в кадре: Git, GitLab, Markdown, Commit, Push, Fork, Clone, Merge, main — как на страницах; субтитры подменяют сами по `terms.json`).
-4. Образец сцены с записью: `git show 66f84526~1:video/block-0a/film/compositions/scene-03.html` (старый стиль пилота, но приёмы `Kit.screen`, withHover/noPulse, retime — рабочие). Настройки записей запускаются из `assets/rec/retime-recordings.ts` по имени сцены.
+## Read first
 
-## Что делаешь
-Для каждой своей сцены: `compositions/scene-NN.html` (шаблон `<template id="scene-NN-template">`, `data-duration` = `duration` из `scenes.json`), при записях экрана — `node assets/rec/retime-recordings.ts scene-NN-name` (якоря «время записи → время сцены» из `S.t`/alignment; ускорять запись нельзя, только держать кадр или явно вырезать неподвижный участок; результат — `*.retimed.mp4` + `*.first.png`).
-Исходные записи 1920×1080 лежат в `assets/rec/*.mp4` (git-ignored), клики — `*.clicks.json`. Смотреть содержимое записи: `ffmpeg -i x.mp4 -vf "fps=2,scale=640:-1,tile=4x3" -frames:v 1 /tmp-замена-в-scratchpad/x.jpg` и Read на jpg. Временные файлы — только в scratchpad сессии, не в `/tmp`.
+1. `kit/README.md` covers components (`Kit.screen`, `Kit.aside`, `Kit.goals`, `Kit.gitGraph`, `Kit.kinetic`, `Kit.path`, `Kit.keycard`, `Kit.editor`, `Kit.subtitles`), the scene template, `S.t("phrase")` and pitfalls.
+2. `../../../skills/course-video/{motion-rules,brand-spec,scene-brief,critique-loop}.md` covers motion, branding and self-review.
+3. Read your `briefs/scene-NN.md` and the spoken block in `../storyboard.md`. Use Russian pronunciation and the course spellings on screen (Git, GitLab, Markdown, Commit, Push, Fork, Clone, Merge, main). Subtitles substitute terms automatically via `terms.json`.
+4. For an example with a recording, run `git show 66f84526~1:video/block-0a/film/compositions/scene-03.html`. The pilot style is old but `Kit.screen`, withHover/noPulse and retiming still work. Run `assets/rec/retime-recordings.ts` by scene name.
 
-## Строго
-- Не править `kit/`, `tools/`, `scenes.json`, `index.html`, `terms.json`, чужие `compositions/*`. Нужна правка kit → не делай, опиши в ответе (координатор соберёт все правки kit вместе).
-- Заставки шагов (`scene-tN.html`) генерируются `tools/build-titles.ts`; сцену шага N начинай так, будто заставка лежит поверх первых 2 с (overlay), под ней ничего не привязывай.
-- Шапка: `Kit.header(S, { duration: DUR })` — параметры берутся из `scenes.json` (Шаг N из 10, блоки «На компьютере» 1–7 / «В GitLab» 8–10; у сцен 0, 0b, 11 шапка «вступление/итог»). Бейдж `parts` не использовать.
-- Текст в кадре ≥ 28 px, AA, контент не ниже y≈865 (субтитры), один акцент на кадр (коралловый; зелёный только «готово»), шрифты только Inter и JetBrains Mono Local, без лиц и аватаров (в записях GitLab чужих лиц нет, но смотри углы).
-- Каждый элемент привязан к слову через `S.t("фраза")` (не раньше слова более чем на 0,3 с). Чтение: ≥3 слов/с + 1 с (функция `rd`/`read` из старых сцен). Один смысл — одна надпись; ничего не дублирует шапку, плитку и субтитр.
-- Не менее двух видов входа (въезд, pop, blur-переход); выход короче входа на 25–35 %; не гасить то, что ещё звучит.
-- Кнопки и подписи совпадают со страницами курса: Sync Changes (не «кнопка Push»), «Reviewer» (единственное число), Source Control, Initialize Repository, Commit, Publish Branch.
-- Команды терминала не показывать без пояснения в речи.
+## Deliverables
 
-## Проверки (под замком; повторять до чисто)
-- `node tools/scene.ts NN check` — 0 ошибок, контраст AA (замок `work/.snaplock` в скрипте: если занято — ждёт сам, не снимай).
-- `node tools/scene.ts NN snapshot --at <секунды из брифа>` → `snapshots/scene-NN/contact-sheet.jpg` и кадры; смотри каждый кадр целиком (Read): обрезка, наложение, пустой кадр, контраст, соседние элементы — любой видимый дефект чинится. Первый (0, 0,1, 0,3) и последний кадр сцены — отдельно.
-- Рендер сцены целиком не нужен (рендерит координатор), если не просят.
-- Нагрузка: всегда `nice`, больше одного браузерного процесса не запускай.
+For each assigned scene write `compositions/scene-NN.html` using `<template id="scene-NN-template">`
+and set `data-duration` to `duration` in `scenes.json`. For screen recordings run
+`node assets/rec/retime-recordings.ts scene-NN-name` with recording-to-scene anchors from `S.t`
+or alignment. Never speed up recordings. Only hold a frame or explicitly cut a static interval.
+Outputs are `*.retimed.mp4` and `*.first.png`.
 
-## Что вернуть
-Список файлов (создано/изменено), результаты check (команда, exit, число ошибок), пути контактных листов, места, где не уверен, и нужные правки kit. Протокол критики не пиши: баллы выставляет координатор по твоим листам.
+Find original 1920×1080 recordings in `assets/rec/*.mp4` (ignored by Git) and clicks in `*.clicks.json`.
+Inspect a recording with `ffmpeg -i x.mp4 -vf "fps=2,scale=640:-1,tile=4x3" -frames:v 1 /path-to-session-scratchpad/x.jpg`
+and open the JPG with Read. Use only the session scratchpad for temporary files. Never use `/tmp`.
+
+## Mandatory rules
+
+- Do not edit `kit/`, `tools/`, `scenes.json`, `index.html`, `terms.json` or other contributors' `compositions/*`. Report any required kit changes for the coordinator to combine.
+- `tools/build-titles.ts` generates step cards (`scene-tN.html`). Treat the first 2 s of step N as covered by an overlay. Do not anchor anything underneath.
+- Use `Kit.header(S, { duration: DUR })` with settings from `scenes.json` (step N of 10, computer steps 1–7 and GitLab steps 8–10, intro or summary for scenes 0, 0b, 11). Do not use the `parts` badge.
+- Text must be ≥ 28 px with AA contrast. Keep content above y≈865 for subtitles. Use one accent per frame (coral, green only for completion), only Inter and JetBrains Mono Local, no faces or avatars. Check the corners even though GitLab recordings contain no other faces.
+- Anchor each element to a word via `S.t("phrase")`, no more than 0.3 s early. Allow ≥3 words/s + 1 s for reading (`rd`/`read` in older scenes). Use one label per idea. Never repeat the header, tile or subtitle.
+- Use at least two entrances (slide, pop, blur transition). Exits must be 25–35 % shorter. Keep elements visible while the voice still refers to them.
+- Match course controls exactly. Use Sync Changes (never “Push button”), “Reviewer” (singular), Source Control, Initialize Repository, Commit, Publish Branch.
+- Never show terminal commands without a spoken explanation.
+
+## Checks under the lock
+
+Repeat until clean.
+
+- `node tools/scene.ts NN check` requires 0 errors and AA contrast. The script waits on `work/.snaplock`. Never remove it.
+- `node tools/scene.ts NN snapshot --at <seconds-from-brief>` produces `snapshots/scene-NN/contact-sheet.jpg` and frames. Open every full frame with Read. Fix all visible issues including cropping, overlap, blank frames, contrast and adjacent elements. Check the opening frames (0, 0.1, 0.3) and final frame separately.
+- Leave the full scene render to the coordinator unless requested.
+- Always use `nice` and run no more than one browser process.
+
+## Report
+
+List created and changed files, check results (command, exit code, error count), contact sheet paths,
+uncertainties and required kit changes. Omit the critique protocol. The coordinator scores the sheets.
