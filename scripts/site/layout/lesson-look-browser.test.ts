@@ -247,6 +247,64 @@ await test('the contents popover opens on narrow screens, keeps the current item
   for (const label of hebrew.links) assert.match(label, /[\u0590-\u05ff]/u);
 });
 
+const checkCloseEdges = async (page: Page, where: string): Promise<void> => {
+  for (const edge of ['bottom', 'top', 'left', 'right']) {
+    await page.evaluate(() => document.getElementById('step-toc')?.showPopover());
+    await frame(page);
+    const point = await page.$eval(
+      '.step-toc__close',
+      (button, side) => {
+        const box = button.getBoundingClientRect();
+        const x = (box.left + box.right) / 2;
+        const y = (box.top + box.bottom) / 2;
+        if (side === 'bottom') return { x, y: box.bottom - 2 };
+        if (side === 'top') return { x, y: box.top + 2 };
+        if (side === 'left') return { x: box.left + 2, y };
+        return { x: box.right - 2, y };
+      },
+      edge,
+    );
+    await page.mouse.click(point.x, point.y);
+    await frame(page);
+    assert.equal((await tocState(page)).open, false, `${where}: ${edge} closes the contents`);
+    assert.equal(await page.evaluate(() => location.hash), '', `${where}: ${edge} chose a step`);
+  }
+};
+
+await test('the edges of the close button close the contents without navigating', async (t: TestContext) => {
+  const { origin, page } = await openBuiltSitePage(t, 'lesson-look-close-');
+  for (const locale of ['ru', 'en', 'he']) {
+    for (const [width, scale] of [
+      [360, '100%'],
+      [360, '160%'],
+      [768, '100%'],
+    ] as const) {
+      const where = `${locale} at ${width}px, ${scale}`;
+      await openPage(page, { url: `${origin}/${locale}/guides/p2-git.html`, width, height: 800 });
+      await page.evaluate((size) => {
+        document.documentElement.style.fontSize = size;
+      }, scale);
+      await checkCloseEdges(page, where);
+      await page.evaluate(() => document.getElementById('step-toc')?.showPopover());
+      await frame(page);
+      const heights = await page.$$eval('.step-toc a', (links) =>
+        links.map((link) => link.getBoundingClientRect().height),
+      );
+      assert.ok(
+        heights.length > 0 && Math.min(...heights) >= 44,
+        `${where}: targets ${heights.join(', ')}`,
+      );
+    }
+  }
+});
+
+await test('contents that fit their column do not scroll', async (t: TestContext) => {
+  const { origin, page } = await openBuiltSitePage(t, 'lesson-look-fit-');
+  await openPage(page, { url: `${origin}/ru/guides/s1-git.html`, width: 1440, height: 900 });
+  const { scrollHeight, clientHeight } = await tocState(page);
+  assert.equal(scrollHeight, clientHeight, 'the last link adds no scroll below itself');
+});
+
 await test('"What to prepare" opens its own fold and brings it below the menu', async (t: TestContext) => {
   const { origin, page } = await openBuiltSitePage(t, 'lesson-look-prepare-');
   await openPage(page, { url: `${origin}/ru/guides/s1-git.html`, width: 390, height: 844 });

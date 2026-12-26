@@ -43,7 +43,7 @@ body:not(.route-page, .calculator-page) .lesson-main > * + * {
   margin-block-start: var(--course-space-12);
 }
 
-/* Contents: a popover below 1280 px, a sticky column in the margin from 1280 px. */
+/* Contents popover and sticky column. */
 body:not(.route-page, .calculator-page) .step-toc {
   position: fixed;
   inset: auto;
@@ -95,7 +95,7 @@ body:not(.route-page, .calculator-page) .step-toc__close svg {
 body:not(.route-page, .calculator-page) .step-toc ol {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--course-space-4);
+  gap: 2px;
   margin: 0;
   padding: 0;
   border-inline-start: 1px solid var(--course-line);
@@ -108,20 +108,15 @@ body:not(.route-page, .calculator-page) .step-toc li {
 body:not(.route-page, .calculator-page) .step-toc a {
   position: relative;
   display: block;
-  padding-block: var(--course-space-1);
+  min-height: 44px;
+  padding-block: 11px;
   padding-inline: var(--course-space-4) var(--course-space-2);
   color: var(--course-ink-muted);
   font-size: var(--course-text-body);
   line-height: 1.375;
   text-decoration: none;
 }
-/* The click area fills the gap between items. */
-body:not(.route-page, .calculator-page) .step-toc a::after {
-  content: '';
-  position: absolute;
-  inset: -8px 0;
-}
-/* The list scrolls on its own, so an outer ring would be cut at its sides. */
+/* Keep focus inside the scroll area. */
 body:not(.route-page, .calculator-page) .step-toc a:focus-visible {
   outline-offset: -3px;
 }
@@ -181,10 +176,23 @@ body:not(.route-page, .calculator-page) .step-toc__time {
     font-size: var(--course-text-small);
     line-height: 1.4286;
   }
+  body:not(.route-page, .calculator-page) .step-toc ol {
+    gap: var(--course-space-4);
+  }
   body:not(.route-page, .calculator-page) .step-toc a {
+    min-height: auto;
     padding-block: 2px;
     font-size: var(--course-text-small);
     line-height: 1.4286;
+  }
+  /* Fill desktop gaps only. */
+  body:not(.route-page, .calculator-page) .step-toc a::after {
+    content: '';
+    position: absolute;
+    inset: -8px 0;
+  }
+  body:not(.route-page, .calculator-page) .step-toc li:last-child a::after {
+    inset-block-end: 0;
   }
   body:not(.route-page, .calculator-page) .lesson-main {
     grid-column: 2;
