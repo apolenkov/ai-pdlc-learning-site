@@ -8,7 +8,7 @@ An open course on requirements analysis with AI agents. An analyst learns to tur
 checkable requirements kept in Git, with Markdown, GitLab, spec-driven development (SDD) and OpenSpec.
 One fictional product runs through the whole course: a credit calculator.
 
-![Four frames: a vague customer request to add a Clear button; the analyst and AI ask short questions and get confirmed answers; one check anyone can run — 120,000 ₽ at 0% for 12 months gives 10,000 ₽; a free course with one worked example in English, Russian and Hebrew](docs/gif/overview.gif)
+![Four frames: a vague customer request to add a Clear button; the analyst and AI ask short questions and get confirmed answers; one acceptance check for the intended change — 120,000 ₽ at 0% for 12 months gives 10,000 ₽; changing the term to 1.5 months should show an error and clear the payment to “—”; a free course with one worked example in English, Russian and Hebrew](docs/gif/overview.gif)
 
 [Open the course in English](https://apolenkov.github.io/ai-pdlc-learning-site/) · [Русская версия](README.ru.md)
 The English version is the site root; Russian and Hebrew sit beside it on every page.

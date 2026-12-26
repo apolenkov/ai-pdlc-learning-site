@@ -2,13 +2,13 @@
 <!--
   README cover scene (overview.gif). Story: what a person gets after the
   course, four beats, each one thought per frame:
-  0 "A request arrives. It is vague." — a customer card asking for a Clear
+  0 "Start with a vague request" — a customer card asking for a Clear
     button (docs/.../credit-calculator-intents/request-and-answers.md:7).
-  1 "Ask the right questions, with AI" — the same ask and two question and
-    answer pairs taken from request-and-answers.md:13,17.
-  2 "Get requirements anyone can check" — one acceptance check from
-    intents/clear-calculation-result.md:33 (120,000 RUB, 0%, 12 months).
-  3 "Free course. One worked example. Three languages." — the course page
+  1 "Clarify with AI" — two question and answer pairs taken from request-and-answers.md:13,17.
+  2 "Make it checkable" — one acceptance check from
+    intents/clear-calculation-result.md:33: 120,000 RUB at 0%, then a
+    change from 12 to 1.5 months shows the term error and clears payment.
+  3 "Learn for free" — the course page
     with English, Russian and Hebrew (README.md:13); free is true: the
     repository is MIT licensed (LICENSE:1) and all learning material is open
     (docs/decisions/open-learning-public-boundary.md).
@@ -16,11 +16,11 @@
   paths, commands or developer words: a person who sees the project for the
   first time understands a frame in three seconds.
 
-  Rules the owner accepted: 960x540, background #0b1220, four frames, total
-  11-14 s, file under 400 KB. Headline from 44 px, every other text from
-  24 px; at most 12 words per frame counting the headline (words inside the
-  drawn example are not counted, but they stay few). Nothing touches a card
-  edge: at least 16 px inside every card.
+  Keep the 960x540 dark cover and four focused beats, 13.6 seconds total.
+  At a 360 px phone width the repeated identity and contextual labels are
+  at least 13.5 px, the questions/answers at least 14 px, and the headline
+  at least 20 px. Shorten the copy before reducing type. The target GIF
+  is 70-150 KB; every label and value must stay inside the captured frame.
 
   Deterministic: window.seek(k) draws beat k without animation; four beats,
   none identical to its neighbour, no stepwise reveals. Capture with
@@ -35,11 +35,11 @@
   and paletteuse=dither=none (flat dark fills must stay exact: dithering
   shifts them), -fps_mode vfr, -final_delay 340 (hundredths of a second):
     ffmpeg -y -f concat -safe 0 -i /tmp/gif4/seq.txt \
-      -vf "fps=25,split[a][b];[a]palettegen=stats_mode=full[p];\
+      -vf "split[a][b];[a]palettegen=stats_mode=full[p];\
       [b][p]paletteuse=dither=none" -fps_mode vfr -final_delay 340 \
       docs/gif/overview.gif
-  Check: ffprobe duration is 11-14 s and size under 400 KB; every frame read
-  as a 400 px wide thumbnail. Live view: open the file with ?auto.
+  Check: duration 10-15 s, four distinct frames, target 70-150 KB, and
+  every frame read as a 360 px wide thumbnail. Live view: open the file with ?auto.
 -->
 <html lang="en">
   <head>
@@ -49,9 +49,9 @@
       :root {
         --bg: #0b1220;
         --panel: #131c2e;
-        --line: #24334d;
+        --line: #354664;
         --ink: #eef3fb;
-        --dim: #9db0cc;
+        --dim: #c3d0e5;
         --accent: #6ea8fe;
         --green: #4ade80;
       }
@@ -70,21 +70,21 @@
         background: var(--bg);
         color: var(--ink);
         font:
-          24px/1.4 system-ui,
+          36px/1.25 system-ui,
           -apple-system,
           'Segoe UI',
           sans-serif;
         -webkit-font-smoothing: antialiased;
       }
       header {
+        height: 70px;
         display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        padding: 12px 28px 9px;
+        align-items: center;
+        padding: 0 30px;
         border-bottom: 2px solid var(--line);
       }
       header .name {
-        font-size: 24px;
+        font-size: 36px;
         font-weight: 800;
       }
       header .name em {
@@ -93,32 +93,26 @@
       }
       main {
         position: relative;
-        height: 480px;
+        height: 436px;
       }
       section {
         position: absolute;
         inset: 0;
-        padding: 22px 28px 60px;
+        padding: 26px 30px 24px;
         display: none;
         flex-direction: column;
-        gap: 18px;
+        gap: 24px;
       }
       section.live {
         display: flex;
       }
       h2 {
-        font-size: 44px;
+        font-size: 54px;
         line-height: 1.12;
         font-weight: 800;
       }
       h2 .hl {
         color: var(--accent);
-      }
-      .cols {
-        display: flex;
-        gap: 16px;
-        flex: 1;
-        min-height: 0;
       }
       footer {
         position: absolute;
@@ -128,233 +122,167 @@
         height: 34px;
         display: flex;
         align-items: center;
-        gap: 6px;
-        padding: 0 28px;
+        gap: 8px;
+        padding: 0 30px;
       }
       footer i {
         flex: 1;
-        height: 5px;
+        height: 6px;
         border-radius: 3px;
         background: var(--line);
       }
       footer i.hot {
         background: var(--accent);
       }
-
-      /* Beat 0: the vague request — one big customer card, question marks. */
-      #b0 .cols {
-        position: relative;
-        align-items: center;
-        justify-content: center;
+      .card {
+        background: var(--panel);
+        border: 2px solid var(--line);
+        border-radius: 20px;
       }
+      /* Beat 0: one customer request that needs clarification. */
       #b0 .ask {
-        position: relative;
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        padding: 28px 34px;
-        max-width: 560px;
-        z-index: 1;
-      }
-      #b0 .who {
-        font-size: 24px;
-        color: var(--dim);
-        margin-bottom: 10px;
-      }
-      #b0 .bubble {
-        font-size: 52px;
-        font-weight: 800;
-        line-height: 1.15;
-      }
-      #b0 .qm {
-        position: absolute;
-        font-weight: 800;
-        line-height: 1;
-        user-select: none;
-      }
-
-      /* Beat 1: the same ask, then three question and answer rows. */
-      #b1 .ask-chip {
-        align-self: flex-start;
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        padding: 16px 28px;
-        font-size: 26px;
-        font-weight: 700;
-        color: var(--dim);
-      }
-      #b1 .pairs {
         flex: 1;
-        min-height: 0;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
-        gap: 14px;
+        justify-content: center;
+        gap: 22px;
+        padding: 30px 38px;
+      }
+      #b0 .who {
+        color: var(--dim);
+      }
+      #b0 .bubble {
+        font-size: 68px;
+        font-weight: 800;
+        line-height: 1.12;
+      }
+      /* Beat 1: keep the confirmed answers, but make each pair readable on a phone. */
+      #b1 .pairs {
+        flex: 1;
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+        gap: 18px;
+        min-height: 0;
       }
       #b1 .pair {
         display: grid;
-        grid-template-columns: 1fr 44px 1fr;
+        grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
         align-items: stretch;
-        gap: 10px;
+        gap: 12px;
       }
-      #b1 .pair .q,
-      #b1 .pair .a {
-        border-radius: 14px;
-        padding: 16px 20px;
-        font-size: 25px;
-        line-height: 1.25;
+      #b1 .q,
+      #b1 .a {
+        border: 2px solid var(--line);
+        border-radius: 16px;
+        padding: 18px 20px;
+        font-size: 38px;
+        line-height: 1.2;
         display: flex;
         align-items: center;
       }
-      #b1 .pair .q {
+      #b1 .q {
         background: var(--panel);
-        border: 1px solid var(--line);
-        border-left: 5px solid var(--accent);
+        border-left: 6px solid var(--accent);
       }
-      #b1 .pair .a {
+      #b1 .a {
         background: #12291f;
-        border: 1px solid var(--line);
-        border-left: 5px solid var(--green);
+        border-left: 6px solid var(--green);
         font-weight: 700;
       }
-      #b1 .pair .arr {
+      #b1 .arr {
         align-self: center;
-        text-align: center;
-        font-size: 28px;
-        color: var(--dim);
-      }
-
-      /* Beat 2: one big acceptance check, three inputs and a payment. */
-      #b2 .fields {
-        display: flex;
-        align-items: stretch;
-        justify-content: center;
-        gap: 16px;
-      }
-      #b2 .field {
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 16px 26px;
-        text-align: center;
-      }
-      #b2 .field .label {
-        font-size: 24px;
-        color: var(--dim);
-      }
-      #b2 .field .value {
-        font-size: 34px;
-        font-weight: 800;
-        margin-top: 4px;
-        white-space: nowrap;
-      }
-      #b2 .equals {
         text-align: center;
         font-size: 40px;
         color: var(--dim);
       }
-      #b2 .result {
+      /* Beat 2: the old payment disappears when the term becomes invalid. */
+      #b2 {
+        gap: 16px;
+      }
+      #b2 .context {
+        color: var(--dim);
+        font-size: 36px;
+      }
+      #b2 .check {
         flex: 1;
         min-height: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+        gap: 12px;
+      }
+      #b2 .case {
         display: flex;
-        align-items: center;
+        flex-direction: column;
         justify-content: center;
-        gap: 26px;
-        background: #12291f;
-        border: 1px solid var(--line);
-        border-radius: 18px;
+        gap: 4px;
+        padding: 16px 18px;
+        text-align: center;
+      }
+      #b2 .term {
+        font-size: 46px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      #b2 .note,
+      #b2 .label {
+        font-size: 36px;
+        color: var(--dim);
+      }
+      #b2 .invalid {
+        border-color: var(--accent);
+      }
+      #b2 .invalid .note {
+        color: var(--accent);
+        font-weight: 700;
       }
       #b2 .money {
-        font-size: 84px;
+        font-size: 64px;
         font-weight: 800;
         color: var(--green);
         white-space: nowrap;
       }
-      #b2 .tick {
-        width: 92px;
-        height: 92px;
-        border-radius: 50%;
-        background: var(--green);
-        color: #08240f;
-        font-size: 64px;
-        font-weight: 800;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+      #b2 .invalid .money {
+        color: var(--ink);
       }
-
-      /* Beat 3: the course page in a window — example, languages, free. */
+      #b2 .arr {
+        align-self: center;
+        text-align: center;
+        font-size: 40px;
+        color: var(--dim);
+      }
+      /* Beat 3: one free course, one example, three language choices. */
       #b3 .win {
         flex: 1;
-        min-height: 0;
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: 18px 28px;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
-        gap: 16px;
-      }
-      #b3 .chrome {
-        display: flex;
-        gap: 9px;
-      }
-      #b3 .chrome i {
-        width: 14px;
-        height: 14px;
-        border-radius: 50%;
-        background: var(--line);
-      }
-      #b3 .leadbox {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
+        justify-content: center;
+        gap: 20px;
+        padding: 26px 36px;
       }
       #b3 .lead {
-        font-size: 24px;
         color: var(--dim);
       }
       #b3 .example {
-        font-size: 44px;
+        font-size: 64px;
         font-weight: 800;
         line-height: 1.1;
       }
       #b3 .langs {
         display: flex;
+        flex-wrap: wrap;
         gap: 14px;
       }
       #b3 .pill {
-        border: 1.5px solid var(--line);
+        border: 2px solid var(--line);
         border-radius: 999px;
-        padding: 16px 28px;
-        font-size: 28px;
+        padding: 12px 24px;
+        font-size: 36px;
         font-weight: 700;
         color: var(--dim);
       }
       #b3 .pill.on {
         border-color: var(--accent);
         color: var(--accent);
-      }
-      #b3 .open {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-size: 24px;
-        font-weight: 700;
-        color: var(--green);
-      }
-      #b3 .open .tick {
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        background: var(--green);
-        color: #08240f;
-        font-size: 24px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
       }
     </style>
   </head>
@@ -364,79 +292,56 @@
     </header>
     <main>
       <section id="b0" data-beat="0">
-        <h2>
-          A request arrives.<br />
-          It is <span class="hl">vague</span>.
-        </h2>
-        <div class="cols">
-          <span class="qm" style="left: 28px; bottom: -6px; font-size: 150px; color: #1d2b45"
-            >?</span
-          >
-          <span class="qm" style="right: 46px; top: -8px; font-size: 150px; color: #233452">?</span>
-          <span class="qm" style="right: 104px; bottom: 24px; font-size: 96px; color: #35507c"
-            >?</span
-          >
-          <div class="ask">
-            <div class="who">from the customer</div>
-            <div class="bubble">Add a Clear button</div>
-          </div>
+        <h2>Start with a <span class="hl">vague request</span></h2>
+        <div class="ask card">
+          <div class="who">Customer request</div>
+          <div class="bubble">Add a Clear button</div>
         </div>
       </section>
       <section id="b1" data-beat="1">
-        <h2>Ask the right <span class="hl">questions</span>, with AI</h2>
-        <div class="ask-chip">Add a Clear button</div>
+        <h2>Clarify <span class="hl">with AI</span></h2>
         <div class="pairs">
           <div class="pair">
-            <div class="q">What happens after invalid input?</div>
+            <div class="q">Invalid input?</div>
             <div class="arr">&rarr;</div>
-            <div class="a">The old payment disappears.</div>
+            <div class="a">Clear old payment.</div>
           </div>
           <div class="pair">
-            <div class="q">Anything stored or sent to the bank?</div>
+            <div class="q">Saved or sent to the bank?</div>
             <div class="arr">&rarr;</div>
-            <div class="a">No. Only the screen changes.</div>
+            <div class="a">No. Screen only.</div>
           </div>
         </div>
       </section>
       <section id="b2" data-beat="2">
-        <h2>Get requirements <span class="hl">anyone can check</span></h2>
-        <div class="fields">
-          <div class="field">
-            <div class="label">amount</div>
-            <div class="value">120,000 &#8381;</div>
+        <h2>Make it <span class="hl">checkable</span></h2>
+        <p class="context">Expected · 120,000 &#8381; · 0%</p>
+        <div class="check">
+          <div class="case card">
+            <div class="term">12 months</div>
+            <div class="note">Valid term</div>
+            <div class="label">Payment</div>
+            <div class="money">10,000 &#8381;</div>
           </div>
-          <div class="field">
-            <div class="label">rate</div>
-            <div class="value">0%</div>
+          <div class="arr" aria-hidden="true">&rarr;</div>
+          <div class="case card invalid">
+            <div class="term">1.5 months</div>
+            <div class="note">Whole months only</div>
+            <div class="label">Payment</div>
+            <div class="money">&mdash;</div>
           </div>
-          <div class="field">
-            <div class="label">term</div>
-            <div class="value">12 months</div>
-          </div>
-        </div>
-        <div class="equals">&darr;</div>
-        <div class="result">
-          <div class="money">10,000 &#8381;</div>
-          <div class="tick">&#10003;</div>
         </div>
       </section>
       <section id="b3" data-beat="3">
-        <h2>
-          Free course. One worked example.<br />
-          <span class="hl">Three languages.</span>
-        </h2>
-        <div class="win">
-          <div class="chrome"><i></i><i></i><i></i></div>
-          <div class="leadbox">
-            <div class="lead">one worked example</div>
-            <div class="example">credit calculator</div>
-          </div>
+        <h2>Learn <span class="hl">for free</span></h2>
+        <div class="win card">
+          <div class="lead">One worked example</div>
+          <div class="example">Credit calculator</div>
           <div class="langs">
             <span class="pill on">English</span>
-            <span class="pill">&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;</span>
-            <span class="pill">&#1506;&#1489;&#1512;&#1497;&#1514;</span>
+            <span class="pill">Russian</span>
+            <span class="pill">Hebrew</span>
           </div>
-          <div class="open"><span class="tick">&#10003;</span>free and open</div>
         </div>
       </section>
     </main>
