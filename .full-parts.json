@@ -1,7 +1,10 @@
 {
   "whole": "npm run check:full",
   "parts": {
-    "tests": "npm run check:full:tests",
+    "tests-1": "npm run check:full:tests-1",
+    "tests-2": "npm run check:full:tests-2",
+    "tests-3": "npm run check:full:tests-3",
+    "coverage": "npm run check:full:coverage",
     "stages": "npm run check:full:stages",
     "site": "npm run check:full:site"
   }

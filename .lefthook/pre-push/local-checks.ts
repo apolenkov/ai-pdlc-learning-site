@@ -4,6 +4,7 @@
 import { execFile, spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
+import { TEST_PARTS } from '../../scripts/gates/coverage-parts.ts';
 import { verifyPushTree } from '../../scripts/gates/repository/pre-push-tree.ts';
 
 export interface Step {
@@ -15,6 +16,8 @@ export interface Step {
 /** A named group of full-check steps: `npm run check:full:<name>` runs one part on its own. */
 export interface Part {
   name: string;
+  /** Parts of one lane run one after another, in part order; the lanes run side by side. */
+  lane: 'tests' | 'site';
   steps: Step[];
 }
 
@@ -42,18 +45,26 @@ export const gateSteps = (remote: string, address: string): Step[] => [
   { argv: script('gates/repository/pre-push-commitlint.ts', remote, address), refs: true },
 ];
 
-// The full check targets ten minutes per part, without enforcing a timeout. Parts run two at a time:
-// a part runs its own steps in order, and no two parts write the same build directory,
-// temporary directory or port — the tests keep scratch in mkdtemp folders and listen on port 0,
-// only the site part writes dist/, and only the tests part instruments coverage.
+const testParts = Array.from({ length: TEST_PARTS }, (_, index): Part => {
+  const suite: Step = { argv: ['npm', 'run', 'test:part', String(index + 1)] };
+  return {
+    name: `tests-${String(index + 1)}`,
+    lane: 'tests',
+    steps: index === 0 ? [npm('standards:verify'), suite] : [suite],
+  };
+});
+
+// The full check targets ten minutes per part, without enforcing a timeout. The two lanes run side by side
+// and share no build directory, temporary directory or port — the tests keep scratch in mkdtemp folders and
+// listen on port 0, and only the site part writes dist/. The test parts follow one another, so the browser
+// tests of two parts do not compete for the processor, and coverage reads the data of all of them afterwards.
 // check-full.ts runs the parts; a part of its own is an npm script named by the part.
 export const fullParts = (output: string | undefined): Part[] => [
-  {
-    name: 'tests',
-    steps: [npm('standards:verify'), npm('test:coverage')],
-  },
+  ...testParts,
+  { name: 'coverage', lane: 'tests', steps: [npm('test:coverage:report')] },
   {
     name: 'stages',
+    lane: 'site',
     steps: [
       // The kits run after a root install. The requirements tests use the root tsx dependency
       // to resolve their TypeScript sources through the kit's .js import paths.
@@ -62,6 +73,7 @@ export const fullParts = (output: string | undefined): Part[] => [
   },
   {
     name: 'site',
+    lane: 'site',
     steps: [
       npm('build:site'),
       // The site just built (PAGES_OUTPUT_DIR or dist/site): no outside request, marker or internal name. The names
@@ -107,15 +119,18 @@ const runPool = async (
   return results;
 };
 
-/** Full-check parts, two at a time; a failing part does not stop the others, the first failure wins. */
-export const runParts = async (
-  parts: readonly Part[],
-  env: NodeJS.ProcessEnv,
-  limit = 2,
-): Promise<number> => {
-  const codes = await runPool(
-    parts.map((part) => async () => runSteps(part.steps, env)),
-    limit,
+/** Full-check parts, lane by lane; a failing part does not stop the others, the first failure wins. */
+export const runParts = async (parts: readonly Part[], env: NodeJS.ProcessEnv): Promise<number> => {
+  const lanes = [...Map.groupBy(parts, (part) => part.lane).values()];
+  const codes = await Promise.all(
+    lanes.map(async (lane) => {
+      let failure = 0;
+      for (const part of lane) {
+        const code = await runSteps(part.steps, env);
+        if (failure === 0) failure = code;
+      }
+      return failure;
+    }),
   );
   return codes.find((code) => code !== 0) ?? 0;
 };

@@ -80,8 +80,9 @@ npm run check:full ──► pages.yml (manual, main only) ──► GitHub Page
 ## Quality gates
 
 Run the full check on your Mac with `npm run check:full` before sending a pull request. It runs the
-named parts listed in `.full-parts.json` two at a time, with a target of 10 minutes per part (not a timeout); one part alone
-runs with `npm run check:full:<part>` (`tests`, `stages`, `site`). If a file
+named parts listed in `.full-parts.json` in two lanes, with a target of 10 minutes per part (not a timeout); one part alone
+runs with `npm run check:full:<part>` (`tests-1`, `tests-2`, `tests-3`, `coverage`, `stages`, `site`). The `coverage`
+part checks the floor over the data of the three tests parts of the same commit. If a file
 listed in `mutate` of any `stryker*.json`, its tests or the `stryker*.json` itself changed,
 `npm run check:mutation` is required too ([CONTRIBUTING.md](CONTRIBUTING.md)). Only the bug and vulnerability
 scan starts by itself, once a week
@@ -92,7 +93,7 @@ scan starts by itself, once a week
 | ESLint, Prettier, TypeScript (strict)                                                                                            | yes                        | —                          | —                                        |
 | Module boundaries (dependency-cruiser)                                                                                           | yes                        | —                          | —                                        |
 | OpenSpec specs (`npm run spec:check`)                                                                                            | yes                        | —                          | —                                        |
-| 1,100+ tests (build, calculator, hooks, text and layout of the pages in headless Chrome); coverage floor 85% lines, 88% branches | fast tests only            | yes (`test:coverage`)      | publication checks                       |
+| 1,100+ tests (build, calculator, hooks, text and layout of the pages in headless Chrome); coverage floor 85% lines, 88% branches | fast tests only            | `tests-*`, `coverage`      | publication checks                       |
 | Secrets in history and tree (gitleaks), `npm audit` (high)                                                                       | yes                        | gitleaks on the built site | gitleaks on the built site               |
 | Commit messages (commitlint, Conventional Commits)                                                                               | yes (commit-msg, pre-push) | —                          | — (`checks` workflow, explicit range)    |
 | Mutation testing (Stryker): calculator, build output guard, course map                                                           | no                         | no (`check:mutation`)      | no                                       |

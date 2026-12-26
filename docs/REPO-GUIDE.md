@@ -163,8 +163,10 @@ npm run preview
 The preview occupies the terminal until Ctrl+C; use another terminal for commands while it runs. The build downloads and verifies public image assets, and the tests need the downloaded films.
 
 As you work, run `npm test` and `npm run typecheck`; before a pull request run the full `npm run check:full`. The
-run is split into named parts (`tests`, `stages`, `site`, the list is in `.full-parts.json`), with a target of 10
-minutes per part, not an enforced timeout; `check:full` runs them two at a time, one part alone runs with `npm run check:full:<part>`. If a file
+run is split into named parts (`tests-1`, `tests-2`, `tests-3`, `coverage`, `stages`, `site`, the list is in `.full-parts.json`), with a target of 10
+minutes per part, not an enforced timeout; `check:full` runs them in two lanes, one part alone runs with `npm run check:full:<part>`.
+The `coverage` part checks the floor over the data of the three tests parts and refuses data of another commit or of a
+tree with uncommitted changes. If a file
 listed in `mutate` of any `stryker*.json`, its tests or the `stryker*.json` itself changed, `npm run
 check:mutation` is required too (the rule is in [CONTRIBUTING.md](../CONTRIBUTING.md)). Do not bypass Git hooks
 (`lefthook`).

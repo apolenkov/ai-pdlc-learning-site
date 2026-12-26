@@ -199,7 +199,7 @@ await test('pre-push keeps every project check and the fast gates', async () => 
   for (const name of names) assert.ok(gate.includes(`npm run ${name}`), name);
   assert.ok(gate.includes('node scripts/gates/published/check-published-site.ts --sources-only .'));
   const full = fullSteps(undefined).map((step) => step.argv.join(' '));
-  for (const name of ['build:site', 'test:coverage']) {
+  for (const name of ['build:site', 'test:coverage:report']) {
     assert.ok(!gate.includes(`npm run ${name}`), name);
     assert.ok(full.includes(`npm run ${name}`), name);
   }
