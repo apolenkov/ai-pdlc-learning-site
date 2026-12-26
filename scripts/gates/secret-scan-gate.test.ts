@@ -184,7 +184,7 @@ await test('pre-push forwards ref lines to both outgoing commit checks', () => {
 });
 
 /** Exercise the actual history step without scanning the caller's checkout. */
-const historyStatus = (cwd: string, env: NodeJS.ProcessEnv): number | null => {
+const historyResult = (cwd: string, env: NodeJS.ProcessEnv) => {
   const gate = new URL('../../.lefthook/pre-push/local-checks.ts', import.meta.url).href;
   const source = [
     `import { gateSteps, runSteps } from ${JSON.stringify(gate)};`,
@@ -196,8 +196,32 @@ const historyStatus = (cwd: string, env: NodeJS.ProcessEnv): number | null => {
     cwd,
     env,
     timeout: 60_000,
-  }).status;
+    stdio: ['ignore', 'ignore', 'pipe'],
+    encoding: 'utf8',
+  });
 };
+
+const historyStatus = (cwd: string, env: NodeJS.ProcessEnv) => historyResult(cwd, env).status;
+
+await test('the history gate explains launch and output failures', async (t) => {
+  const cwd = await mkdtemp(join(tmpdir(), 'history-output-'));
+  t.after(() => rm(cwd, { recursive: true, force: true }));
+  const env = { ...process.env, PATH: cwd };
+  const missing = historyResult(cwd, env);
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /gitleaks.*ENOENT/u);
+  const emit = async (bytes: number) => {
+    await writeFile(join(cwd, 'gitleaks'), `#!/bin/sh\n/usr/bin/head -c ${bytes} /dev/zero\n`, {
+      mode: 0o755,
+    });
+    return historyResult(cwd, env);
+  };
+  const limit = 64 * 1024 * 1024;
+  assert.equal((await emit(limit)).status, 0);
+  const large = await emit(limit + 1);
+  assert.equal(large.status, 1);
+  assert.match(large.stderr, /maxBuffer/u);
+});
 
 await test('the history gate rejects incomplete scans and checks coloured diffs', async (t) => {
   const cwd = await mkdtemp(join(tmpdir(), 'history-gate-'));

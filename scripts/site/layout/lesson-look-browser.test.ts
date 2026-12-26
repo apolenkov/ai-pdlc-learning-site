@@ -380,7 +380,25 @@ await test('the contents close button stays in reach at the end of the list', as
   }
 });
 
-await test('repository trees wrap long annotations on a phone', async (t) => {
+function splitBranches(tree: Element): string[] {
+  const range = document.createRange();
+  const broken: string[] = [];
+  const nodes = Array.from(tree.childNodes).filter((node) => node.nodeType === Node.TEXT_NODE);
+  let count = 0;
+  for (const node of nodes) {
+    const names = (node.textContent ?? '').matchAll(/^(?:[ │]*[├└]── )?[\w./-]+/gmu);
+    Array.from(names).forEach((match) => {
+      count += 1;
+      range.setStart(node, match.index);
+      range.setEnd(node, match.index + match[0].length);
+      if (range.getClientRects().length !== 1) broken.push(match[0]);
+    });
+  }
+  if (count !== tree.textContent.split('\n').length) broken.push('Missing branch');
+  return broken;
+}
+
+await test('repository trees keep each branch on one line on a phone', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'repository-tree-');
   await page.setViewport({ width: 360, height: 800 });
   for (const locale of ['ru', 'en', 'he']) {
@@ -389,6 +407,24 @@ await test('repository trees wrap long annotations on a phone', async (t) => {
       document.documentElement.style.fontSize = '160%';
       await document.fonts.ready;
     });
+    const blocks = await page.$$('.legacy-repo-tree code');
+    assert.equal(blocks.length, 2, locale);
+    for (const tree of blocks) {
+      assert.deepEqual(await tree.evaluate(splitBranches), [], locale);
+      const readable = await tree.evaluate((code) => {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        return {
+          copied: selection?.toString() === code.textContent,
+          scrollable:
+            code.scrollWidth > code.clientWidth && getComputedStyle(code).overflowX === 'auto',
+        };
+      });
+      assert.deepEqual(readable, { copied: true, scrollable: true }, locale);
+    }
     const widths = await page.$$eval('.legacy-repo-tree', (trees) =>
       trees.map((tree) => tree.scrollWidth - tree.clientWidth),
     );

@@ -1,12 +1,5 @@
 // Gap check: catches elements that touch or overlap before a person sees the screen.
-// Example of use in any Playwright scenario:
-//   import { checkLayoutGaps } from "./standards/layout-gaps.ts";
-//   test("elements do not glue", async ({ page }) => {
-//     const issues = await checkLayoutGaps(page, [
-//       { selector: ".segmented button", reason: "a segmented control is one visual control" },
-//     ]);
-//     if (issues.length > 0) throw new Error(issues.join("\n"));
-//   });
+// Use checkLayoutGaps(page, exceptions) to check all standard screen sizes.
 // The collector runs inside the page: the repository keeps "DOM" in the lib of its tsconfig.
 
 /** Smallest distance between two neighboring elements, px. */
@@ -44,7 +37,14 @@ export interface GapException {
   readonly reason: string;
 }
 
+interface CellText {
+  readonly owner: number;
+  readonly table: number;
+  readonly runs: readonly Rect[];
+}
+
 export interface GapItem {
+  readonly cell?: CellText | undefined;
   /** DOM identity distinguishes clipped descendants from unrelated nearby boxes. */
   readonly nodeIndex?: number;
   readonly horizontalFrame?: { readonly id: number; readonly rect: Rect } | undefined;
@@ -158,19 +158,7 @@ function boxOf(el: Element): Rect {
 }
 
 export function isBlockTag(el: TagElement): boolean {
-  const names = [
-    'section',
-    'form',
-    'table',
-    'pre',
-    'details',
-    'nav',
-    'ul',
-    'ol',
-    'fieldset',
-    'header',
-    'main',
-  ];
+  const names = 'section form table pre details nav ul ol fieldset header main'.split(' ');
   // An SVG element has className as an object, never a string: only the class attribute is read.
   return (
     names.includes(el.tagName.toLowerCase()) || (el.getAttribute('class') ?? '').includes('card')
@@ -256,6 +244,29 @@ function resetMotion(): void {
     node.removeAttribute('data-motion');
 }
 
+function textRuns(el: Element): Rect[] {
+  const runs: Rect[] = [];
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (node.textContent?.trim()) {
+      range.selectNodeContents(node);
+      const boxes = Array.from(range.getClientRects());
+      runs.push(...boxes.map(({ x, y, width, height }) => ({ x, y, width, height })));
+    }
+  }
+  return runs.filter((r) => r.width > 0 && r.height > 0);
+}
+
+function cellText(el: Element, nodes: Element[]): GapItem['cell'] {
+  const cell = el.matches('td,th,a[href]') ? el.closest('td,th') : null;
+  if (!cell) return undefined;
+  const table = cell.closest('table');
+  const id = table ? nodes.indexOf(table) : -1;
+  if (id < 0) return undefined;
+  return { owner: nodes.indexOf(cell), table: id, runs: textRuns(el) };
+}
+
 function collectVisible(config: CollectConfig): PageData {
   resetMotion();
   const found =
@@ -268,6 +279,7 @@ function collectVisible(config: CollectConfig): PageData {
     width: window.innerWidth,
     items: nodes.map((el, nodeIndex) => ({
       nodeIndex,
+      cell: cellText(el, nodes),
       horizontalFrame: horizontalFrame(el, frames),
       scrollParents: scrollParents(el, containers),
       selector: pathOf(el, config.depth),
@@ -299,6 +311,8 @@ function pageScript(config: CollectConfig): string {
     scrollsHorizontally,
     horizontalFrame,
     resetMotion,
+    textRuns,
+    cellText,
     collectVisible,
   ];
   const body = sources.map((one) => one.toString()).join(';');
@@ -398,7 +412,27 @@ function visibleAcrossFrames(item: GapItem, other: GapItem): GapItem | null {
   return { ...item, rect: { ...item.rect, x, width } };
 }
 
+// A cell and a link in another cell share the text rule. Two controls keep their own spacing.
+const useBoxGap = (a: GapItem, b: GapItem): boolean =>
+  a.cell?.owner === b.cell?.owner ||
+  (a.cell?.owner !== a.nodeIndex && b.cell?.owner !== b.nodeIndex);
+
+function cellIssues(a: GapItem, b: GapItem, ctx: Ctx): string[] | undefined {
+  if (!a.cell || a.cell.table !== b.cell?.table) return undefined;
+  if (useBoxGap(a, b)) return undefined;
+  const rightRuns = b.cell.runs;
+  for (const left of a.cell.runs) {
+    const close = rightRuns
+      .map((run) => distanceBetween(left, run))
+      .find((d) => d && (d.kind === 'overlap' || d.px < MIN_GAP));
+    if (close) return [describePair({ a, b, close, min: MIN_GAP, ctx })];
+  }
+  return [];
+}
+
 function pairIssues(first: GapItem, second: GapItem, ctx: Ctx): string[] {
+  const cells = cellIssues(first, second, ctx);
+  if (cells) return cells;
   const a = visibleAcrossFrames(first, second);
   const b = visibleAcrossFrames(second, first);
   if (!a || !b) return [];

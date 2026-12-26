@@ -159,6 +159,8 @@ const run = async (): Promise<number> => {
   return failure ?? (treeMatches(refs) ? 0 : 1);
 };
 
+const historyOutputLimit = 67_108_864; // 64 MiB per output stream.
+
 // Git warnings can leave the history reader with no patches and a successful exit code.
 const scanHistory = (args: string[], env: NodeJS.ProcessEnv): Promise<number> =>
   new Promise((resolve) => {
@@ -166,8 +168,13 @@ const scanHistory = (args: string[], env: NodeJS.ProcessEnv): Promise<number> =>
     execFile(
       'gitleaks',
       args,
-      { env: { ...env, GIT_CONFIG_PARAMETERS: parameters } },
+      { maxBuffer: historyOutputLimit, env: { ...env, GIT_CONFIG_PARAMETERS: parameters } },
       (error, stdout, stderr) => {
+        if (error && typeof error.code !== 'number') {
+          console.error('gate: gitleaks:', error.message);
+          resolve(1);
+          return;
+        }
         process.stdout.write(stdout);
         process.stderr.write(stderr);
         const incomplete =

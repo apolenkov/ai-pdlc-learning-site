@@ -92,8 +92,7 @@
 }
 .step-discrepancy-table table {
   width: 100%;
-  border-collapse: separate;
-  border-spacing: var(--course-space-2);
+  border-collapse: collapse;
   font-size: var(--course-text-small);
   line-height: 1.4286;
 }
@@ -105,7 +104,7 @@
 }
 .step-discrepancy-table th,
 .step-discrepancy-table td {
-  padding: var(--course-space-3);
+  padding: var(--course-space-3) var(--course-space-2);
   border-block-end: 1px solid var(--line);
   text-align: start;
   vertical-align: top;
@@ -116,21 +115,6 @@
 }
 .step-discrepancy-table tr:last-child td {
   border-block-end: 0;
-}
-@media (width >= 760px) {
-  .step-discrepancy-table tr {
-    position: relative;
-  }
-  .step-discrepancy-table :is(th, td) {
-    border-block-end: 0;
-  }
-  .step-discrepancy-table :is(thead tr, tbody tr:not(:last-child)) > :first-child::after {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    inset-block-end: calc(-1 * var(--course-space-1));
-    border-block-end: 1px solid var(--line);
-  }
 }
 .step-discrepancy-table :is(th, td, code) {
   overflow-wrap: normal;
@@ -154,9 +138,10 @@
   font-size: var(--course-text-small);
 }
 @media (width < 760px) {
-  .legacy-repo-tree, .legacy-repo-tree code {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+  .legacy-repo-tree code {
+    display: block;
+    overflow-x: auto;
+    white-space: pre;
   }
 }
 .step-actions > li:has(.legacy-repo-tree),

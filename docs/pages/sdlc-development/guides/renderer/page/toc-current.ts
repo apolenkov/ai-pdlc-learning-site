@@ -15,7 +15,8 @@ const keepVisible = (toc: HTMLElement, link: HTMLAnchorElement): void => {
   const list = toc.getBoundingClientRect();
   const row = link.getBoundingClientRect();
   if (row.width === 0) return;
-  const above = list.top + LIST_MARGIN_PX - row.top;
+  const heading = Number.parseFloat(getComputedStyle(toc).scrollPaddingTop) || 0;
+  const above = list.top + heading + LIST_MARGIN_PX - row.top;
   const below = row.bottom - (list.bottom - LIST_MARGIN_PX);
   if (above > 0) Object.assign(toc, { scrollTop: toc.scrollTop - above });
   else if (below > 0) Object.assign(toc, { scrollTop: toc.scrollTop + below });

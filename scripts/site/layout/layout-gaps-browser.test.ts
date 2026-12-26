@@ -360,7 +360,7 @@ await test('a fully clipped table header leaves visible cells subject to gap che
     page,
     '<table style="border-spacing:0"><thead style="position:absolute;clip-path:inset(50%)">' +
       '<tr><th>Hidden left</th><th>Hidden right</th></tr></thead>' +
-      '<tbody><tr><td>Visible left</td><td>Visible right</td></tr></tbody></table>',
+      '<tbody><tr><td style="padding:0">Visible left</td><td style="padding:0">Visible right</td></tr></tbody></table>',
   );
   assert.equal(found.length, 1, found.join('\n'));
   assert.match(found[0] ?? '', /Visible left.*Visible right.*0 px, min 8 px/u);
@@ -402,7 +402,7 @@ function brokenWords(scope: Element): string[] {
   const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
   const range = document.createRange();
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    const words = (node.textContent ?? '').matchAll(/\p{L}+|\p{N}+(?:[.,\u00a0\u202f]\p{N}+)*/gu);
+    const words = (node.textContent ?? '').matchAll(/\p{L}+|\p{N}+(?:[., \u00a0\u202f]\p{N}+)*/gu);
     Array.from(words).forEach((match) => {
       range.setStart(node, match.index);
       range.setEnd(node, match.index + match[0].length);
@@ -420,6 +420,8 @@ await test('the discrepancy table keeps words and numbers whole', async (t) => {
     await page.goto(`${origin}/${locale}/guides/s4b-legacy.html`);
     for (const [width, font] of [
       [768, '100%'],
+      [1024, '100%'],
+      [1440, '100%'],
       [1440, '160%'],
     ] as const) {
       await page.setViewport({ width, height: 800 });

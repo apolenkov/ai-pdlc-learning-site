@@ -168,10 +168,6 @@ body:not(.route-page, .calculator-page) .step-actions > li > p {
   @media (width >= 760px) {
     :root .lesson-main table td code { overflow-wrap: normal; }
   }
-  .lesson-main table:not(.step-discrepancy-table table) {
-    border-collapse: separate;
-    border-spacing: var(--course-space-4);
-  }
   .hero-summary li + li { margin-block-start: var(--course-space-2); }
   .step-instructions .step-variant-tag, .mockup-gitlab .mockup-gitlab__path {
     margin-block-end: var(--course-space-2);

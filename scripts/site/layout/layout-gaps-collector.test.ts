@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import {
+  checkGaps,
   type FoldElement,
   gapIssues,
   type GapItem,
@@ -16,6 +17,11 @@ import {
   type Rect,
   type TagElement,
 } from '../../../standards/layout-gaps.ts';
+import {
+  launchTestBrowser,
+  openBuiltSitePage,
+  waitForPaint,
+} from '../pages/browser-test-support.ts';
 
 type FakeElement = FoldElement & TagElement;
 
@@ -124,4 +130,62 @@ await test('an exception closes a touch of two elements it both names, never an 
   assert.deepEqual(closed(0, [['.part'], ['.part']]), []);
   assert.match(closed(0, [['.part'], []]).join('\n'), /: 0 px, min 8 px$/u);
   assert.match(closed(-20, [['.part'], ['.part']]).join('\n'), /: overlap 20 px$/u);
+});
+
+await test('adjoining cells need eight pixels between text runs even in a collapsed grid', async (t) => {
+  const browser = await launchTestBrowser();
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const issues = async (padding: number, rows: string) => {
+    await page.setContent(
+      `<style>table{border-collapse:collapse}td,th{padding:${padding}px}</style><table>${rows}</table>`,
+    );
+    return checkGaps({
+      evaluate: (script) => page.evaluate(script),
+      setViewportSize: (size) => page.setViewport(size),
+    });
+  };
+  const across = '<tr><th>Left</th><td><a href="#">Right</a></td></tr>';
+  const down = '<tr><td>Above</td></tr><tr><td>Below</td></tr>';
+  assert.deepEqual(await issues(4, across), []);
+  assert.deepEqual(await issues(4, down), []);
+  assert.match((await issues(0, across)).join('\n'), /Left.*Right.*min 8 px/u);
+  assert.match((await issues(0, down)).join('\n'), /Above.*Below.*min 8 px/u);
+  const separate = '<tr><td>First</td></tr></table><table><tr><td>Second</td></tr>';
+  assert.match((await issues(12, separate)).join('\n'), /table.*First.*table.*Second.*min 16 px/u);
+});
+
+await test('course tables have continuous borders and the decision column fits its frame', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'table-edges-');
+  for (const path of [
+    'roles',
+    'guides/s4-product',
+    'guides/p1-zachem',
+    'guides/p4-metarepository',
+    'guides/s4b-legacy',
+  ]) {
+    await page.goto(`${origin}/ru/${path}.html`);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [768, 1024, 1440]) {
+      await page.setViewport({ width, height: 900 });
+      await waitForPaint(page);
+      const state = await page.$$eval('table', (tables) =>
+        tables
+          .filter((table) => table.getBoundingClientRect().width > 0)
+          .map((table) => {
+            const frame = table.closest('.step-discrepancy-table');
+            return {
+              borders: getComputedStyle(table).borderCollapse,
+              overflow: frame ? frame.scrollWidth - frame.clientWidth : 0,
+            };
+          }),
+      );
+      assert.ok(state.length > 0, path);
+      assert.deepEqual(
+        state,
+        state.map(() => ({ borders: 'collapse', overflow: 0 })),
+        `${path} at ${width}px`,
+      );
+    }
+  }
 });
