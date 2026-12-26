@@ -128,6 +128,8 @@ await test('the lesson look keeps one primary action and a sticky contents colum
   const { origin, page } = await openBuiltSitePage(t, 'lesson-look-');
   const s1 = `${origin}/ru/guides/s1-git.html`;
   const p2 = `${origin}/ru/guides/p2-git.html`;
+  await openPage(page, { url: s1, width: 1280, height: 900 });
+  assert.equal(Math.round((await tocState(page)).width), 232);
   await openPage(page, { url: s1, width: 1440, height: 900 });
 
   assert.equal(await filledPrimaryButtons(page), 1, 'one filled primary button on the screen');
@@ -181,6 +183,7 @@ await test('the contents popover opens on narrow screens, keeps the current item
   const s1 = `${origin}/ru/guides/s1-git.html`;
   const p2 = `${origin}/ru/guides/p2-git.html`;
   const popoverViews: readonly (readonly [string, PopoverView])[] = [
+    ['1279', { url: p2, width: 1279, height: 768, target: '#step-10' }],
     ['1024', { url: p2, width: 1024, height: 768, target: '#step-10' }],
     ['390', { url: p2, width: 390, height: 844, target: '#step-10' }],
   ];
@@ -346,5 +349,49 @@ await test('the calculator page keeps its heading above the description inside t
       title.left >= 16 && title.left < width / 4,
       `${width}px: the heading starts at ${title.left} px`,
     );
+  }
+});
+
+await test('the contents close button stays in reach at the end of the list', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'contents-scroll-');
+  for (const locale of ['ru', 'he']) {
+    await openPage(page, {
+      url: `${origin}/${locale}/guides/p2-git.html`,
+      width: 360,
+      height: 600,
+    });
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = '160%';
+      document.getElementById('step-toc')?.showPopover();
+    });
+    await frame(page);
+    const result = await page.$eval('.step-toc__close', (button) => {
+      const panel = button.parentElement;
+      if (!panel) throw new Error('Missing contents');
+      const start = button.getBoundingClientRect().top;
+      panel.scrollTop = panel.scrollHeight;
+      const box = button.getBoundingClientRect();
+      const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+      return { start, end: box.top, reachable: button.contains(hit), scrolled: panel.scrollTop };
+    });
+    assert.ok(result.scrolled > 0);
+    assert.equal(result.end, result.start);
+    assert.ok(result.reachable);
+  }
+});
+
+await test('repository trees wrap long annotations on a phone', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'repository-tree-');
+  await page.setViewport({ width: 360, height: 800 });
+  for (const locale of ['ru', 'en', 'he']) {
+    await page.goto(`${origin}/${locale}/guides/s4b-legacy.html`);
+    await page.evaluate(async () => {
+      document.documentElement.style.fontSize = '160%';
+      await document.fonts.ready;
+    });
+    const widths = await page.$$eval('.legacy-repo-tree', (trees) =>
+      trees.map((tree) => tree.scrollWidth - tree.clientWidth),
+    );
+    assert.ok(widths.length > 0 && Math.max(...widths) <= 0, `${locale}: ${widths.join(', ')}`);
   }
 });

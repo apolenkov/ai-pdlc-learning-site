@@ -158,7 +158,19 @@ function boxOf(el: Element): Rect {
 }
 
 export function isBlockTag(el: TagElement): boolean {
-  const names = ['section', 'form', 'table', 'nav', 'ul', 'ol', 'fieldset', 'header', 'main'];
+  const names = [
+    'section',
+    'form',
+    'table',
+    'pre',
+    'details',
+    'nav',
+    'ul',
+    'ol',
+    'fieldset',
+    'header',
+    'main',
+  ];
   // An SVG element has className as an object, never a string: only the class attribute is read.
   return (
     names.includes(el.tagName.toLowerCase()) || (el.getAttribute('class') ?? '').includes('card')
@@ -247,7 +259,7 @@ function resetMotion(): void {
 function collectVisible(config: CollectConfig): PageData {
   resetMotion();
   const found =
-    'a[href],button,input,select,textarea,img,h1,h2,h3,h4,p,li,td,th,label,' +
+    'a[href],button,input,select,textarea,img,h1,h2,h3,h4,p,li,td,th,label,pre,details,' +
     '[role=tab],[role=button],section,form,table,nav,[class*=card]';
   const nodes = Array.from(document.querySelectorAll(found)).filter(isVisible);
   const containers = scrollContainers(nodes);

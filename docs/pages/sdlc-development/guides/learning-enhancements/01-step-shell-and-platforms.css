@@ -153,6 +153,12 @@
   overflow-wrap: normal;
   font-size: var(--course-text-small);
 }
+@media (width < 760px) {
+  .legacy-repo-tree, .legacy-repo-tree code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
 .step-actions > li:has(.legacy-repo-tree),
 .step-actions > li:has(.step-discrepancy-table) {
   max-width: none;

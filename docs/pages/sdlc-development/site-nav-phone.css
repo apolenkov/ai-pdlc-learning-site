@@ -18,6 +18,7 @@
   /* A command, a name or a hash is read as it is typed: an added hyphen changes it. The property is inherited,
      so code and names say so themselves. */
   :root:root body :is(code, code *, pre, pre *, kbd, .nobr-flag, .meta-token) { hyphens: manual; }
+  :root:root body :is(table, table *) { hyphens: manual; }
   :root:root body :is(.model-label, .copy-example, .prep-fold > summary, .prep-fold > summary *, .step-example > .example-toolbar > :first-child) { overflow-wrap: break-word; }
   /* Laid out as a row, the text of a button shrinks to single letters. */
   :root .step-copy .step-link { display: inline-block; padding-block: 10px; }
@@ -183,7 +184,7 @@
       white-space: normal;
       overflow-wrap: anywhere;
     }
-    .step-discrepancy-table table[data-cards] tbody tr > * + * {
+    table[data-cards] tbody tr > * + * {
       margin-block-start: var(--course-space-2);
     }
     :root:root body table[data-cards] [data-label]::before {

@@ -32,3 +32,17 @@ body.is-presentation .deck > .site-crumbs li + li::before { color: var(--course-
   body.is-presentation .deck { padding-top: max(calc(var(--site-nav-reserve) + var(--space-4)), 4lh); }
 }
 }
+
+@layer overrides {
+  body.is-presentation :is(.site-crumbs ol, .site-crumbs li, .level-grid, .rollout-grid) {
+    gap: var(--course-space-4);
+  }
+  body.is-presentation #slide-1 .slide-content { gap: calc(var(--course-space-4) + 1px); }
+  .deck-topbar .site-page-actions { column-gap: var(--course-space-2); }
+  .deck-topbar .site-topbar__identity { column-gap: var(--course-space-4); }
+  .level-head h3 + p { margin-block-start: var(--course-space-2); }
+  .rollout-card li + li { margin-block-start: var(--course-space-2); }
+  @media (width >= 1024px) {
+    body.is-presentation .deck > .site-crumbs { margin-block-start: var(--course-space-6); }
+  }
+}

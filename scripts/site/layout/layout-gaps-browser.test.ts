@@ -20,6 +20,17 @@ import {
 
 /** Main pages: home and PDLC map, route, guide, stage, lesson, maturity map. */
 const PAGES = [
+  ['analytics-process-sdd.html', 'presentation'],
+  ['corporate-resources.html', 'resource directory'],
+  ['glossary.html', 'filtered glossary'],
+  ['harness-levels.html', 'stage list'],
+  ['reading.html', 'reading list'],
+  ['roles.html', 'role cards'],
+  ['guides/p1-zachem.html', 'process table with links'],
+  ['guides/o1-observation.html', 'route finale'],
+  ['guides/s2-review.html', 'review mockup'],
+  ['guides/s3-openspec.html', 'variant instructions'],
+  ['guides/s4-product.html', 'role panels and tables'],
   ['index.html', 'home and PDLC map'],
   ['guides/index.html', 'the course route'],
   ['guides/preparation.html', 'the preparation guide'],
@@ -186,7 +197,22 @@ await test('neighbouring elements keep a gap on every main page', async (t) => {
   for (const locale of ['ru', 'en', 'he']) {
     for (const [path, what] of PAGES) {
       await waitForLoad(page, `${origin}/${locale}/${path}`);
-      const issues = await checkLayoutGaps(gapDriver(page), EXCEPTIONS[path] ?? []);
+      const driver = gapDriver(page);
+      const issues = await checkLayoutGaps(
+        {
+          ...driver,
+          evaluate: async (script) => {
+            const result = await driver.evaluate(script);
+            const overflow = await page.evaluate(
+              () => document.documentElement.scrollWidth - innerWidth,
+            );
+            if (overflow > 0) found.push(`${locale}/${path}: horizontal overflow of ${overflow}px`);
+            return result;
+          },
+        },
+        EXCEPTIONS[path] ?? [],
+      );
+      await checkPhoneTable(page, path);
       found.push(...issues.map((one) => `${locale}/${path} (${what}): ${one}`));
     }
   }
@@ -371,7 +397,7 @@ await test('the stage switch follows breadcrumbs and precedes the title on both 
   }
 });
 
-const brokenWords = (scope: Element): string[] => {
+function brokenWords(scope: Element): string[] {
   const split: string[] = [];
   const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
   const range = document.createRange();
@@ -386,7 +412,7 @@ const brokenWords = (scope: Element): string[] => {
     });
   }
   return split;
-};
+}
 
 await test('the discrepancy table keeps words and numbers whole', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'table-words-');
@@ -423,4 +449,29 @@ await test('a scrolling frame clips its contents only for neighbours outside it'
   );
   assert.equal(found.length, 1, found.join('\n'));
   assert.match(found[0] ?? '', /First.*Second.*0 px/u);
+});
+
+async function checkPhoneTable(page: Page, path: string): Promise<void> {
+  if (path !== 'guides/p1-zachem.html') return;
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '160%';
+  });
+  await waitForPaint(page);
+  const table = '.course-figure__table tbody';
+  assert.deepEqual(await page.$eval(table, brokenWords), []);
+}
+
+await test('code and disclosure actions need a full block gap', async (t) => {
+  const browser = await launchTestBrowser();
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const found = await sampleIssues(
+    page,
+    '<ol style="display:grid;gap:8px"><li><pre style="margin:0">Tree</pre></li>' +
+      '<li><details><summary>More</summary></details></li></ol>',
+  );
+  assert.ok(
+    found.some((issue) => /li:.*Tree.*li:.*More.*8 px, min 16 px/u.test(issue)),
+    found.join('\n'),
+  );
 });

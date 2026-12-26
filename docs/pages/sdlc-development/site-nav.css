@@ -479,3 +479,35 @@
     }
   }
 }
+
+@layer overrides {
+  .reference-page .site-crumbs :is(ol, li) { gap: var(--course-space-4); }
+  .reference-shell > :is(section, nav) + section { margin-block-start: var(--course-space-4); }
+  .reference-shell :is(.reference-role-grid, .harness-stages, .resource-steps, .resource-links, .reading-picks) { row-gap: var(--course-space-4); }
+  .reference-shell :is(.reference-team-grid ul:not(.reading-picks), .harness-pair ul, .glossary-filter) {
+    row-gap: var(--course-space-2);
+  }
+  .reference-shell .reference-team-grid h3 + p {
+    margin-block-start: var(--course-space-2);
+  }
+  .reference-shell :is(.resource-group > ul, .resource-steps, .resource-section, .reference-role-grid) {
+    margin-block-start: var(--course-space-4);
+  }
+  .reference-shell .resource-steps { margin-block-end: var(--course-space-2); }
+  .reference-shell .action-group { gap: var(--course-space-4); }
+  .reference-shell .reading-step,
+  .reference-shell .resource-more + p,
+  .reference-shell .resource-card__request p + p,
+  .reference-shell .reading-picks li > p { margin-block-start: var(--course-space-4); }
+  .reference-shell .resource-card .reference-table-wrap { margin-block-start: var(--course-space-4); }
+  .reference-shell .reference-table {
+    border-collapse: separate;
+    border-spacing: var(--course-space-2);
+  }
+  @media (width < 480px) {
+    .reference-shell .resource-links li span a { margin: var(--course-space-1); }
+    .reference-shell :is(p, li, td):has(> a), .route-finale__hint:has(> a) {
+      padding-block: var(--course-space-2);
+    }
+  }
+}
