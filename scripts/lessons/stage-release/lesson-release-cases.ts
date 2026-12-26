@@ -2,11 +2,15 @@ import { replaceCheckText } from '../lesson-contract-common.ts';
 import type { SabotageCase } from '../lesson-test-support.ts';
 import { releaseActionSabotageCases } from './lesson-release-action-cases.ts';
 import {
+  editAnswer,
+  editAnswerText,
   replaceExample,
   replaceTemplate,
+  rolesOf,
   setTemplate,
   step,
   template,
+  templateBlock,
 } from './lesson-release-case-helpers.ts';
 import {
   exampleCommit,
@@ -16,14 +20,21 @@ import {
   taskQuestion,
 } from './lesson-release-contract.ts';
 
+// Self-check items are numbered from one in the case titles; guide.check holds them zero-based.
+const CHECK_ITEM_1 = 0;
+const CHECK_ITEM_2 = 1;
+const CHECK_ITEM_3 = 2;
+const CHECK_ITEM_4 = 3;
+const CHECK_ITEM_5 = 4;
+
 const frameCases = (): SabotageCase[] => [
-  ['goal', (guide) => (guide.summary = '')],
+  ['goal', (guide) => Object.assign(guide, { summary: '' })],
   ['example', (guide) => delete step(guide).example],
   ['template', (guide) => (step(guide).examples = [])],
-  ['result file', (guide) => (guide.output = 'done')],
+  ['result file', (guide) => Object.assign(guide, { output: 'done' })],
 ];
 
-const exampleCases = (): SabotageCase[] => [
+const exampleHeaderCases = (): SabotageCase[] => [
   [
     'example title',
     (guide) => {
@@ -48,6 +59,9 @@ const exampleCases = (): SabotageCase[] => [
       replaceExample(guide, exampleQuestion);
     },
   ],
+];
+
+const exampleSubjectCases = (): SabotageCase[] => [
   [
     'example subject',
     (guide) => {
@@ -70,6 +84,9 @@ const exampleCases = (): SabotageCase[] => [
       replaceExample(guide, exampleCommit, '4f2c9a1');
     },
   ],
+];
+
+const exampleFieldsCases = (): SabotageCase[] => [
   [
     'example environment is named in words',
     (guide) => {
@@ -98,6 +115,9 @@ const exampleCases = (): SabotageCase[] => [
       replaceExample(guide, /^Черновик записи: .*\n/mu);
     },
   ],
+];
+
+const exampleOwnerCases = (): SabotageCase[] => [
   [
     'example human decision owner',
     (guide) => {
@@ -118,6 +138,9 @@ const exampleCases = (): SabotageCase[] => [
       );
     },
   ],
+];
+
+const exampleChoiceCases = (): SabotageCase[] => [
   [
     'example tested return method',
     (guide) => {
@@ -138,7 +161,7 @@ const exampleCases = (): SabotageCase[] => [
   ],
 ];
 
-const templateFieldCases = (): SabotageCase[] => [
+const templateHeaderCases = (): SabotageCase[] => [
   [
     'template title',
     (guide) => {
@@ -167,6 +190,9 @@ const templateFieldCases = (): SabotageCase[] => [
       );
     },
   ],
+];
+
+const templateReadyCases = (): SabotageCase[] => [
   [
     'template ready version',
     (guide) => {
@@ -185,6 +211,9 @@ const templateFieldCases = (): SabotageCase[] => [
       replaceTemplate(guide, '<учебная среда словами>', 'учебная — локальный запуск');
     },
   ],
+];
+
+const templateChecksCases = (): SabotageCase[] => [
   [
     'template ready pre-release checks',
     (guide) => {
@@ -205,6 +234,9 @@ const templateFieldCases = (): SabotageCase[] => [
       );
     },
   ],
+];
+
+const templateDraftCases = (): SabotageCase[] => [
   [
     'template ready draft',
     (guide) => {
@@ -231,6 +263,9 @@ const templateFieldCases = (): SabotageCase[] => [
       );
     },
   ],
+];
+
+const templateReturnCases = (): SabotageCase[] => [
   [
     'template ready return commands',
     (guide) => {
@@ -249,7 +284,7 @@ const templateFieldCases = (): SabotageCase[] => [
   ],
 ];
 
-const templateWordingCases = (): SabotageCase[] => [
+const templateHintCases = (): SabotageCase[] => [
   [
     'template diagnosis hint',
     (guide) => {
@@ -274,6 +309,9 @@ const templateWordingCases = (): SabotageCase[] => [
       setTemplate(guide, `${template(guide)}\nграницы суммы 10 000 и 100 000 000 ₽`);
     },
   ],
+];
+
+const templateFileCases = (): SabotageCase[] => [
   [
     'template placeholders reduced',
     (guide) => {
@@ -289,37 +327,45 @@ const templateWordingCases = (): SabotageCase[] => [
   [
     'template says to overwrite the file',
     (guide) => {
-      step(guide).examples![0]!.label = 'Шаблон · release.md (скопируйте в файл)';
+      templateBlock(guide).label = 'Шаблон · release.md (скопируйте в файл)';
     },
   ],
   [
     'template label does not supplement the file',
     (guide) => {
-      step(guide).examples![0]!.label = 'Шаблон · release.md';
+      templateBlock(guide).label = 'Шаблон · release.md';
     },
   ],
 ];
 
-const selfCheckCases = (): SabotageCase[] => [
-  ['self-check count', (guide) => (guide.check = guide.check.slice(0, 4))],
+const selfCheckCountCases = (): SabotageCase[] => [
+  [
+    'self-check count',
+    (guide) => Object.assign(guide, { check: guide.check.slice(0, CHECK_ITEM_5) }),
+  ],
   [
     'self-check item 1',
     (guide) => {
-      replaceCheckText(guide, 0, (text) => text.replace('версия по SemVer', 'версия'));
+      replaceCheckText(guide, CHECK_ITEM_1, (text) => text.replace('версия по SemVer', 'версия'));
     },
   ],
   [
     'self-check item 2',
     (guide) => {
-      replaceCheckText(guide, 1, (text) => text.replace('привязаны к коммиту', 'привязаны'));
+      replaceCheckText(guide, CHECK_ITEM_2, (text) =>
+        text.replace('привязаны к коммиту', 'привязаны'),
+      );
     },
   ],
+];
+
+const selfCheckItemsCases = (): SabotageCase[] => [
   [
     'self-check item 3',
     (guide) => {
       replaceCheckText(
         guide,
-        2,
+        CHECK_ITEM_3,
         () => 'Условие возврата названо, а способ вернуться проверен до выпуска?',
       );
     },
@@ -327,92 +373,101 @@ const selfCheckCases = (): SabotageCase[] => [
   [
     'self-check item 4',
     (guide) => {
-      replaceCheckText(guide, 3, (text) => text.replace('его принял человек', 'его принял ИИ'));
+      replaceCheckText(guide, CHECK_ITEM_4, (text) =>
+        text.replace('его принял человек', 'его принял ИИ'),
+      );
     },
   ],
   [
     'self-check item 5',
     (guide) => {
-      replaceCheckText(guide, 4, () => 'Учебная среда названа словами, а события вымышлены?');
+      replaceCheckText(
+        guide,
+        CHECK_ITEM_5,
+        () => 'Учебная среда названа словами, а события вымышлены?',
+      );
     },
   ],
 ];
 
-const rolesAndAnswerCases = (): SabotageCase[] => [
-  ['roles', (guide) => (guide.roles = [])],
+const rolesCases = (): SabotageCase[] => [
+  ['roles', (guide) => Object.assign(guide, { roles: [] })],
   [
     'human owner role',
-    (guide) =>
-      (guide.roles![0] = 'Аналитик подтверждает требования; разработчик запускает сервис.'),
+    (guide) => {
+      rolesOf(guide)[0] = 'Аналитик подтверждает требования; разработчик запускает сервис.';
+    },
   ],
   [
     'AI optional and limited to a draft',
-    (guide) => (guide.roles![1] = 'Модель (ИИ) готовит черновик и сама подтверждает выпуск.'),
+    (guide) => {
+      rolesOf(guide)[1] = 'Модель (ИИ) готовит черновик и сама подтверждает выпуск.';
+    },
   ],
-  ['worked answer', (guide) => (guide.checkAnswer = '')],
-  [
-    'worked answer speaks about the task',
-    (guide) => (guide.checkAnswer = guide.checkAnswer!.replace('В задании', 'В примере')),
-  ],
-  [
-    'worked answer stops and goes back',
-    (guide) =>
-      (guide.checkAnswer = guide.checkAnswer!.replace('остановить и вернуться', 'продолжить')),
-  ],
-  [
-    'worked answer names the new commit',
-    (guide) => (guide.checkAnswer = guide.checkAnswer!.replace('новым коммитом', 'старой записью')),
-  ],
-  [
-    'worked answer runs npm run check',
-    (guide) => (guide.checkAnswer = guide.checkAnswer!.replace('npm run check', 'npm test')),
-  ],
-  [
-    'worked answer runs npm run dev',
-    (guide) => (guide.checkAnswer = guide.checkAnswer!.replace('npm run dev', 'npm start')),
-  ],
-  [
-    'worked answer says a person decides',
-    (guide) =>
-      (guide.checkAnswer = guide.checkAnswer!.replace('принимает человек', 'принимает модель')),
-  ],
-  [
-    'worked answer names SemVer',
-    (guide) => (guide.checkAnswer = guide.checkAnswer!.replaceAll('SemVer', 'версии')),
-  ],
+];
+
+const workedAnswerCases = (): SabotageCase[] => [
+  ['worked answer', (guide) => Object.assign(guide, { checkAnswer: '' })],
+  ['worked answer speaks about the task', editAnswerText('В задании', 'В примере')],
+  ['worked answer stops and goes back', editAnswerText('остановить и вернуться', 'продолжить')],
+  ['worked answer names the new commit', editAnswerText('новым коммитом', 'старой записью')],
+  ['worked answer runs npm run check', editAnswerText('npm run check', 'npm test')],
+  ['worked answer runs npm run dev', editAnswerText('npm run dev', 'npm start')],
+  ['worked answer says a person decides', editAnswerText('принимает человек', 'принимает модель')],
+  ['worked answer names SemVer', editAnswer((answer) => answer.replaceAll('SemVer', 'версии'))],
   [
     'worked answer drops the limited decision',
-    (guide) =>
-      (guide.checkAnswer = guide.checkAnswer!.replace(
-        'принимает человек',
-        'принимает человек; можно ограничить',
-      )),
+    editAnswerText('принимает человек', 'принимает человек; можно ограничить'),
   ],
+];
+
+const goalCases = (): SabotageCase[] => [
   [
     'goal names both decisions',
-    (guide) => (guide.summary = guide.summary.replace('остановить его и вернуться', 'выпустить')),
+    (guide) =>
+      Object.assign(guide, {
+        summary: guide.summary.replace('остановить его и вернуться', 'выпустить'),
+      }),
   ],
   [
     'goal drops the limited decision',
-    (guide) => (guide.summary = `${guide.summary} Можно ограничить.`),
+    (guide) => Object.assign(guide, { summary: `${guide.summary} Можно ограничить.` }),
   ],
+];
+
+const resultCases = (): SabotageCase[] => [
   [
     'result names both decisions',
     (guide) =>
-      (guide.output = guide.output.replace(
-        'продолжить выпуск или остановить и вернуться',
-        'решение',
-      )),
+      Object.assign(guide, {
+        output: guide.output.replace('продолжить выпуск или остановить и вернуться', 'решение'),
+      }),
   ],
-  ['result drops the limited decision', (guide) => (guide.output = `${guide.output} Ограничить.`)],
+  [
+    'result drops the limited decision',
+    (guide) => Object.assign(guide, { output: `${guide.output} Ограничить.` }),
+  ],
 ];
 
 export const releaseLessonSabotageCases = (): SabotageCase[] => [
   ...frameCases(),
-  ...exampleCases(),
-  ...templateFieldCases(),
-  ...templateWordingCases(),
+  ...exampleHeaderCases(),
+  ...exampleSubjectCases(),
+  ...exampleFieldsCases(),
+  ...exampleOwnerCases(),
+  ...exampleChoiceCases(),
+  ...templateHeaderCases(),
+  ...templateReadyCases(),
+  ...templateChecksCases(),
+  ...templateDraftCases(),
+  ...templateReturnCases(),
+  ...templateHintCases(),
+  ...templateFileCases(),
   ...releaseActionSabotageCases(),
-  ...selfCheckCases(),
-  ...rolesAndAnswerCases(),
+  ...selfCheckCountCases(),
+  ...selfCheckItemsCases(),
+  ...rolesCases(),
+  ...workedAnswerCases(),
+  ...goalCases(),
+  ...resultCases(),
 ];

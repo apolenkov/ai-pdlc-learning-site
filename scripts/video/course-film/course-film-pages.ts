@@ -59,20 +59,25 @@ const setAttribute = (tag: string, name: string, value: string): string => {
     : tag.replace(/>$/u, ` ${name}="${value}">`);
 };
 
-async function configureGuide(
-  root: string,
-  html: string,
-  film: CourseFilm,
-  locale: CourseFilmLocale,
-): Promise<string> {
+/** A built guide page in one locale, before its player tag is configured. */
+interface GuideEdition {
+  root: string;
+  html: string;
+  film: CourseFilm;
+  locale: CourseFilmLocale;
+}
+
+async function configureGuide({ root, html, film, locale }: GuideEdition): Promise<string> {
   assert.ok(film.guide);
   const id = filmChaptersId(film.guide);
   const config = new RegExp(`(<script[^>]+id="${id}"[^>]*>)([\\s\\S]*?)(</script>)`, 'u');
-  assert.match(html, config, `Missing ${locale} player for ${film.name}`);
+  const player = config.exec(html);
+  assert.ok(player, `Missing ${locale} player for ${film.name}`);
+  const [, opening = '', original = '', closing = ''] = player;
   const voice = defaultCourseVoice(locale);
   const tracks = film.editions[voice].captions;
   const localized = await courseFilmChapters(root, film, locale);
-  return html.replace(config, (_full, opening: string, original: string, closing: string) => {
+  return html.replace(config, () => {
     let tag = setAttribute(opening, 'data-file', filmVideo(film, voice));
     tag = setAttribute(tag, 'data-poster', filmAsset(film, film.poster));
     tag = setAttribute(tag, 'data-vtt', filmAsset(film, tracks[locale]));
@@ -138,34 +143,51 @@ async function copyCourseFilm(media: string, root: string, film: CourseFilm): Pr
   }
 }
 
-export async function addCourseFilmEditions(output: string, root: string): Promise<void> {
-  const films = await readCourseFilms(root);
-  const media = resolve(output, COURSE_FILM_MEDIA);
-  for (const film of films) await copyCourseFilm(media, root, film);
-  if (films.some((film) => film.delivery)) await copyHlsLibrary(media);
+/** The shared pilot client, bundled under the name the pages load. */
+async function buildPlayer(media: string): Promise<void> {
   await build({
     entryPoints: [resolve(import.meta.dirname, '../pilot/pilot-video-client.ts')],
     bundle: true,
     outfile: resolve(media, COURSE_FILM_PLAYER),
     format: 'esm',
   });
-  for (const [route, onPage] of courseFilmPages(films)) {
-    const page = resolve(output, route);
-    const locale = CAPTION_LANGUAGES.find((language) => route.startsWith(`${language}/`)) ?? 'en';
-    const voice = defaultCourseVoice(locale);
-    const base = courseFilmBase(page, media);
-    let html = await readFile(page, 'utf8');
-    for (const film of onPage) {
-      html = film.guide
-        ? await configureGuide(root, html, film, locale)
-        : configureLanding(html, courseFilmPlayer(film, base), voice);
-    }
-    const config = safeJson(onPage.map((film) => courseFilmPlayer(film, base)));
-    const script = `<script type="application/json" id="${COURSE_FILM_DATA}">${config}</script><script type="module" src="${base}${COURSE_FILM_PLAYER}"></script>`;
-    assert.ok(html.includes('</body>'), `${route}: missing body`);
-    await writeFile(
-      page,
-      html.replace('</body>', () => `${script}</body>`),
-    );
-  }
+}
+
+/** One built route: the page on disk and every course film that belongs to it. */
+interface PagePublish {
+  output: string;
+  route: string;
+  onPage: CourseFilm[];
+  media: string;
+  root: string;
+}
+
+/** Publish one route: configure every film of the page, then put the edition manifest before </body>. */
+async function publishPage({ output, route, onPage, media, root }: PagePublish): Promise<void> {
+  const page = resolve(output, route);
+  const locale = CAPTION_LANGUAGES.find((language) => route.startsWith(`${language}/`)) ?? 'en';
+  const voice = defaultCourseVoice(locale);
+  const base = courseFilmBase(page, media);
+  let html = await readFile(page, 'utf8');
+  for (const film of onPage)
+    html = film.guide
+      ? await configureGuide({ root, html, film, locale })
+      : configureLanding(html, courseFilmPlayer(film, base), voice);
+  const config = safeJson(onPage.map((film) => courseFilmPlayer(film, base)));
+  const script = `<script type="application/json" id="${COURSE_FILM_DATA}">${config}</script><script type="module" src="${base}${COURSE_FILM_PLAYER}"></script>`;
+  assert.ok(html.includes('</body>'), `${route}: missing body`);
+  await writeFile(
+    page,
+    html.replace('</body>', () => `${script}</body>`),
+  );
+}
+
+export async function addCourseFilmEditions(output: string, root: string): Promise<void> {
+  const films = await readCourseFilms(root);
+  const media = resolve(output, COURSE_FILM_MEDIA);
+  for (const film of films) await copyCourseFilm(media, root, film);
+  if (films.some((film) => film.delivery)) await copyHlsLibrary(media);
+  await buildPlayer(media);
+  for (const [route, onPage] of courseFilmPages(films))
+    await publishPage({ output, route, onPage, media, root });
 }

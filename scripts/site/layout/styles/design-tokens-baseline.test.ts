@@ -103,7 +103,7 @@ await test('every shared colour that a stylesheet reads is defined', () => {
     .concat(LANGUAGE_SWITCH_CSS)
     .flatMap((css) =>
       [...css.matchAll(/var\((--course-[\w-]+)\)/gu)]
-        .map(([, name]) => name!)
+        .map(([, name = '']) => name)
         .filter((name) => !defined.has(name)),
     );
   assert.deepEqual([...new Set(missing)], []);
@@ -139,7 +139,7 @@ await test('page layouts change only at the four shared widths', () => {
         /@(?:media|container)([^{]*width[^{]*)\{/gu,
       ),
     ]
-      .flatMap(([, query]) => query!.match(/[\d.]+(?:px|r?em)/gu) ?? [])
+      .flatMap(([, query = '']) => query.match(/[\d.]+(?:px|r?em)/gu) ?? [])
       .filter((width) => !BREAKPOINTS.has(width))
       .map((width) => `${file}: ${width}`),
   );

@@ -96,8 +96,10 @@ const accessibleNames = async (page: Page): Promise<readonly string[]> => {
 };
 
 const checkGeometry = async (page: Page, origin: string): Promise<void> => {
+  // Below 1024 px the header is the menu, its 16 px gap to the strip and the strip (56 + 16 + 48);
+  // from 1024 px both bars stick and stack (64 + 48).
   for (const [width, height, expected] of [
-    [390, 844, 104],
+    [390, 844, 120],
     [1440, 900, 112],
   ] as const) {
     await openLesson(page, origin, lesson, width, height);

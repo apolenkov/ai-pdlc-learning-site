@@ -81,7 +81,7 @@ await test('the last card of the course and its messages have a Hebrew text', ()
   const every = new Set(STEPS.map(({ id }) => id));
   const texts = [new Set<string>(), every].flatMap((done) => {
     const html = renderFinale(STEPS, done, { totalSeconds: 3192 });
-    const titles = [...html.matchAll(/ title="([^"]+)"/gu)].map(([, title]) => title!);
+    const titles = [...html.matchAll(/ title="([^"]+)"/gu)].map(([, title = '']) => title);
     return [...htmlTokens(html).filter((token) => !token.startsWith('<')), ...titles];
   });
   const missing = texts.filter(

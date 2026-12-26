@@ -5,12 +5,16 @@ import { fileURLToPath } from 'node:url';
 import { scene03, scene05 } from './scene-data.ts';
 const base = fileURLToPath(new URL('.', import.meta.url));
 const source = (path: string) => readFileSync(base + path, 'utf8');
-type Hold = { id: string; stationaryHold: number; words: number };
-type Snapshots = {
+interface Hold {
+  id: string;
+  stationaryHold: number;
+  words: number;
+}
+interface Snapshots {
   'scene-03': { states: Hold[]; midpoints: number[] };
   'scene-05': { states: Hold[]; midpoints: number[] };
   'title-05': { times: number[] };
-};
+}
 const isSnapshots = (value: unknown): value is Snapshots => {
   const record = (item: unknown): item is Record<string, unknown> =>
     typeof item === 'object' && item !== null;
@@ -63,7 +67,7 @@ for (const name of ['03', '05'] as const) {
   for (const state of manifest[`scene-${name}`].states)
     assert.ok(state.stationaryHold >= state.words / 3 + 1 - 1e-6, state.id);
 }
-const commandChecks: Array<[id: string, ui: string, command: string]> = [
+const commandChecks: [id: string, ui: string, command: string][] = [
   ['branch', 'Create Branch', 'switch -c'],
   ['stage', 'Stage Changes', ' add '],
   ['commit', 'Commit', ' commit '],
@@ -73,7 +77,7 @@ for (const [id, ui, command] of commandChecks) {
   const state = scene03.find((item) => item.id === id);
   assert.ok(state, `scene 03 is missing ${id}`);
   assert.ok(state.html.indexOf(`В GitLab: ${ui}`) < state.html.indexOf('В терминале:'));
-  const commandHtml = state.html.match(/<pre class="command">(.*?)<\/pre>/)?.[1];
+  const commandHtml = /<pre class="command">(.*?)<\/pre>/.exec(state.html)?.[1];
   assert.ok(commandHtml, `scene ${id} is missing the command block`);
   const cmd = text(commandHtml);
   assert.ok(cmd.includes(command));
@@ -89,15 +93,20 @@ assert.equal(
     scene03
       .map((s) => s.html)
       .join('')
-      .match(/git pull/g) || []
+      .match(/git pull/g) ?? []
   ).length,
   1,
 );
 assert.ok(scene03.findIndex((s) => s.id === 'mkdir') < scene03.findIndex((s) => s.id === 'config'));
 assert.ok(scene03.findIndex((s) => s.id === 'config') < scene03.findIndex((s) => s.id === 'init'));
-assert.ok(scene05.find((s) => s.id === 'join')!.html.includes('Все MR кода и статусов слиты'));
+const joinState = scene05.find((s) => s.id === 'join');
+assert.ok(joinState, 'scene 05 is missing join');
+assert.ok(joinState.html.includes('Все MR кода и статусов слиты'));
 const title = source('../compositions/scene-t5.html');
-const lead = title.match(/y: 670[^\n]*text: "([^"]+)"/)![1];
+const leadMatch = /y: 670[^\n]*text: "([^"]+)"/.exec(title);
+assert.ok(leadMatch, 'scene-t5.html: нет строки lead у y: 670');
+const lead = leadMatch[1];
+assert.ok(lead !== undefined, 'scene-t5.html: пустая группа захвата lead');
 assert.equal(lead, 'Планирование · код и статусы · архив');
 assert.match(title, /const DURATION = 2;/);
 assert.match(title, /duration: 0\.3[^\n]*DURATION - 0\.3/);

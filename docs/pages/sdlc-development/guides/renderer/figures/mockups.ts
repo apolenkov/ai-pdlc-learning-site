@@ -39,7 +39,7 @@ const renderHandoffChecklist = (mockup: LearnerMockup): string => {
   const items = (mockup.items ?? [])
     .map(
       ([label, note]) =>
-        `<li class="mockup-handoff__item"><span class="mockup-handoff__box" aria-hidden="true"></span><span class="mockup-handoff__label">${escapeHtml(label)}</span><span class="mockup-handoff__note">${escapeHtml(note ?? '')}</span></li>`,
+        `<li class="mockup-handoff__item"><span class="mockup-handoff__box" aria-hidden="true"></span><span class="mockup-handoff__label">${escapeHtml(label)}</span><span class="mockup-handoff__note">${escapeHtml(note)}</span></li>`,
     )
     .join('');
   return `<div class="mockup-window"><p class="mockup-window__bar">${escapeHtml(mockup.title)}</p><div class="mockup-handoff"><ul class="mockup-handoff__list">${items}</ul><p class="mockup-pr__footnote">${escapeHtml(mockup.footnote ?? '')}</p></div></div>`;
@@ -120,5 +120,5 @@ export const renderMockup = (mockup: LearnerMockup | undefined): string => {
       break;
   }
   if (!body) return '';
-  return `<figure class="step-mockup"><div class="step-mockup__frame">${body}</div><figcaption><strong>Training example · fictional data.</strong> ${escapeHtml(mockup?.caption ?? '')}</figcaption></figure>`;
+  return `<figure class="step-mockup"><div class="step-mockup__frame">${body}</div><figcaption><strong>Training example · fictional data.</strong> ${escapeHtml(mockup.caption)}</figcaption></figure>`;
 };

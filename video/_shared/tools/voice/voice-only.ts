@@ -128,11 +128,12 @@ export const realRunner: Runner = (program, argv, opts) => {
     error: r.error ? String(r.error) : null,
   };
 };
-const ok = (r: RunResult, what: string): void =>
+const ok = (r: RunResult, what: string): void => {
   must(
     r.status === 0 && r.signal === null && r.error === null,
     `${what} завершился с ошибкой (status ${String(r.status)}, signal ${String(r.signal)}, ${String(r.error)}): ${r.stderr.slice(-1500)}`,
   );
+};
 
 export const DEFAULT_FFMPEG = {
   path: '/opt/homebrew/Cellar/ffmpeg/9.0.2_1/bin/ffmpeg',
@@ -194,7 +195,9 @@ const outPaths = (o: Options) => {
     rejectedLog: `${out}.aac-rejected.pass2.stderr.log`,
   };
 };
-const writeNew = (path: string, data: string): void => writeFileSync(path, data, { flag: 'wx' });
+const writeNew = (path: string, data: string): void => {
+  writeFileSync(path, data, { flag: 'wx' });
+};
 const fileRef = (path: string) => ({ path, sha256: sha256File(path), size: statSync(path).size });
 
 interface Pass2 {
@@ -227,7 +230,7 @@ function encodePass2(
     writeNew(logPath, r2.stderr);
     ok(r2, `pass2 (${enc})`);
     const pass2 = extractLoudnorm(r2.stderr, 'pass2');
-    const type = pass2['normalization_type'];
+    const type = pass2.normalization_type;
     must(type === 'linear' || type === 'dynamic', `pass2: normalization_type «${String(type)}»`);
     must(existsSync(paths.out), `pass2 не создал ${paths.out}`);
     const tp = run(o.ffmpeg.path, buildTruePeakArgv(paths.out), {
@@ -430,9 +433,9 @@ export function main(args: string[], run: Runner = realRunner): number {
   }
   const receipt = runVoiceOnly(c, o, mode, run);
   console.log(
-    `voice-only: ${String(receipt['status'])} ${JSON.stringify(receipt['output'])} (${String(receipt['normalizationType'])})`,
+    `voice-only: ${String(receipt.status)} ${JSON.stringify(receipt.output)} (${String(receipt.normalizationType)})`,
   );
-  return receipt['status'] === 'BUILT' ? 0 : 1;
+  return receipt.status === 'BUILT' ? 0 : 1;
 }
 if (import.meta.main) {
   try {

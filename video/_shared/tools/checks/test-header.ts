@@ -65,7 +65,9 @@ function capture(code: string, options: object, manifest?: Scene) {
     root: element('root'),
     tl: { set: record('tl.set'), to: record('to'), fromTo: record('fromTo') },
   };
-  ctx.window.Kit!.header(S, options);
+  const kit = ctx.window.Kit;
+  if (kit === undefined) throw new Error('kit.js не определил window.Kit');
+  kit.header(S, options);
   return JSON.stringify({
     nodes: nodes.map(({ id, tag, style, children, attributes, innerHTML, className }) => ({
       id,
@@ -94,25 +96,25 @@ await test('default step header keeps the current step wording and the block-0a 
       assert.deepEqual(
         actual.motion,
         legacy.motion,
-        `step ${step}, enter ${enter}: animation commands changed`,
+        `step ${step}, enter ${String(enter)}: animation commands changed`,
       );
-      const label = actual.nodes.find((n) => n.className === 'k-hs')!.innerHTML;
+      const label = labelOf(actual.nodes);
       const left = step >= 14 ? 'последний шаг' : `осталось ${14 - step}`;
       assert.match(
         label,
         new RegExp(`^<b>Шаг ${step}(?: из 14)?</b><span> · ${left}</span>$`),
-        `step ${step}, enter ${enter}`,
+        `step ${step}, enter ${String(enter)}`,
       );
       const groups = actual.nodes.filter((n) => n.className === 'k-pl').map((n) => n.innerHTML);
       assert.deepEqual(
         groups,
         ['<b>На компьютере</b><span>шаги 1–7</span>', '<b>В GitLab</b><span>шаги 8–14</span>'],
-        `step ${step}, enter ${enter}: group labels`,
+        `step ${step}, enter ${String(enter)}: group labels`,
       );
       assert.equal(
         actual.nodes.filter((n) => n.className === 'k-sg').length,
         14,
-        `step ${step}, enter ${enter}: chips`,
+        `step ${step}, enter ${String(enter)}: chips`,
       );
     }
     for (const mode of ['intro', 'done']) {
@@ -122,12 +124,21 @@ await test('default step header keeps the current step wording and the block-0a 
       assert.deepEqual(
         actual.motion,
         legacy.motion,
-        `${mode}, enter ${enter}: animation commands changed`,
+        `${mode}, enter ${String(enter)}: animation commands changed`,
       );
-      const label = actual.nodes.find((n) => n.className === 'k-hs')!.innerHTML;
+      const label = labelOf(actual.nodes);
       if (mode === 'intro')
-        assert.equal(label, '<b>14 шагов в двух частях</b>', `intro, enter ${enter}: label`);
-      else assert.match(label, /^<b>Готово(?:: 14 из 14)?<\/b>$/, `done, enter ${enter}: label`);
+        assert.equal(
+          label,
+          '<b>14 шагов в двух частях</b>',
+          `intro, enter ${String(enter)}: label`,
+        );
+      else
+        assert.match(
+          label,
+          /^<b>Готово(?:: 14 из 14)?<\/b>$/,
+          `done, enter ${String(enter)}: label`,
+        );
     }
   }
 });
@@ -152,12 +163,13 @@ await test('parts header reads manifest, shows one chip per part and the scene t
     const chapter = nodes.find((n) => n.innerHTML === `<b>${scene.title}</b>`);
     assert(chapter, `scene ${scene.n}: no scene title`);
     const step = nodes.find((n) => n.className === 'k-step');
-    assert(step!.children.includes(chapter.id), 'chapter belongs to the part counter, not chip 1');
+    if (step === undefined) throw new Error('снимок без чипа .k-step');
+    assert(step.children.includes(chapter.id), 'chapter belongs to the part counter, not chip 1');
     assert.doesNotMatch(output, /На компьютере|В GitLab|Шаг|шагов|шаги/);
   }
 });
 
-type ElementStub = {
+interface ElementStub {
   id: number;
   tag: string;
   style: object;
@@ -170,11 +182,23 @@ type ElementStub = {
   querySelector(selector: string): ElementStub;
   queries: Record<string, ElementStub>;
   firstChild: ElementStub;
-};
-type Snapshot = {
+}
+interface Snapshot {
   nodes: Pick<ElementStub, 'id' | 'className' | 'innerHTML' | 'children'>[];
   motion: unknown[][];
+}
+
+/** Header label (.k-hs) of a snapshot; fails with a clear message when the node is absent. */
+const labelOf = (nodes: Snapshot['nodes']): string => {
+  const hs = nodes.find((n) => n.className === 'k-hs');
+  if (hs === undefined) throw new Error('снимок без узла шапки .k-hs');
+  return hs.innerHTML;
 };
-type Scene = { n: number; step?: number; title: string; header: { total: number } };
+interface Scene {
+  n: number;
+  step?: number;
+  title: string;
+  header: { total: number };
+}
 
 declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };

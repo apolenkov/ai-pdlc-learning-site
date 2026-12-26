@@ -34,18 +34,20 @@ interface CrumbInput {
   page?: string;
 }
 
+/** Crumbs of a page inside a stage: the stage, its step, and the switch for the maturity part. */
+const stageCrumbs = (home: Crumb, stage: Crumb, input: CrumbInput): Crumb[] => {
+  // The switch above the heading is the one way between the two parts of a stage.
+  if (input.part === 'levels') return [home, { label: `Maturity level: ${stage.label}` }];
+  const items: Crumb[] = [home, input.step ? { ...stage, note: STAGE_NOTE } : stage];
+  if (input.step?.number) items.push({ label: `Step ${input.step.number} · ${input.step.title}` });
+  else if (input.step) items.push({ label: input.step.title });
+  return items;
+};
+
 export const crumbItems = (input: CrumbInput): Crumb[] => {
   const home = { ...input.home, label: HOME_LABEL };
+  if (input.stage) return stageCrumbs(home, input.stage, input);
   const items: Crumb[] = [home];
-  if (input.stage) {
-    // The switch above the heading is the one way between the two parts of a stage.
-    if (input.part === 'levels') return [home, { label: `Maturity level: ${input.stage.label}` }];
-    items.push(input.step ? { ...input.stage, note: STAGE_NOTE } : input.stage);
-    if (input.step?.number)
-      items.push({ label: `Step ${input.step.number} · ${input.step.title}` });
-    else if (input.step) items.push({ label: input.step.title });
-    return items;
-  }
   if (input.section && input.section.href !== input.home.href) items.push(input.section);
   if (input.page) items.push({ label: input.page });
   return items;
@@ -95,7 +97,7 @@ export const renderLessonCrumbs = ({ step, stage, inside }: LessonPlace, home: C
   renderCrumbs(crumbItems({ home, stage, step: inside ? stepOf(step) : undefined }));
 
 const linkCrumb = (link: Element, label: Element | null = link): Crumb => ({
-  label: label?.textContent?.trim() ?? '',
+  label: label?.textContent.trim() ?? '',
   href: link.getAttribute('href') ?? '',
 });
 
@@ -119,31 +121,46 @@ const pageCrumbInput = (doc: Document, nav: HTMLElement, home: HTMLAnchorElement
     part: part === 'levels' ? 'levels' : 'learning',
     step: mark === 'location' ? stepOf(doc.body.dataset.stage) : undefined,
     section: section ? linkCrumb(section) : undefined,
-    page: titleHead(doc.title) || doc.querySelector('h1')?.textContent?.trim() || '',
+    page: titleHead(doc.title) || (doc.querySelector('h1')?.textContent.trim() ?? ''),
   };
+};
+
+/** A deck page and the root topbar keep their own line under the menu: no crumbs go there. */
+const skipsCrumbs = (nav: HTMLElement): boolean =>
+  nav.classList.contains('deck-topbar') || nav.classList.contains('site-topbar--root');
+
+/** A lesson already carries its crumb line after the route strip (renderLessonCrumbs). */
+const hasCrumbLine = (nav: HTMLElement): boolean => {
+  const next = nav.nextElementSibling;
+  if (!next) return false;
+  if (next.classList.contains(CRUMBS)) return true;
+  return (
+    next.classList.contains('course-route') &&
+    next.nextElementSibling?.classList.contains(CRUMBS) === true
+  );
+};
+
+/** The block to put the crumb line in; a reference page already carries its own (renderPageCrumbs). */
+const crumbHost = (doc: Document): HTMLElement | null => {
+  const host = doc.querySelector<HTMLElement>(
+    '.shell, .page-shell, .reference-shell, .stage-maturity, main',
+  );
+  return host?.firstElementChild?.classList.contains(CRUMBS) === true ? null : host;
+};
+
+const placeCrumbs = (host: HTMLElement, nav: HTMLElement, crumbs: string): void => {
+  if (host.contains(nav)) nav.insertAdjacentHTML('afterend', crumbs);
+  else host.insertAdjacentHTML('afterbegin', crumbs);
 };
 
 export const mountCrumbs = (doc: Document): void => {
   const nav = doc.querySelector<HTMLElement>('[data-global-nav]');
-  if (!nav || nav.classList.contains('deck-topbar') || nav.classList.contains('site-topbar--root'))
-    return;
-  // A lesson already carries its crumb line after the route strip (renderLessonCrumbs).
-  const next = nav.nextElementSibling;
-  if (
-    next?.classList.contains(CRUMBS) ||
-    (next?.classList.contains('course-route') &&
-      next.nextElementSibling?.classList.contains(CRUMBS))
-  )
-    return;
+  if (!nav) return;
+  if (skipsCrumbs(nav)) return;
+  if (hasCrumbLine(nav)) return;
   const home = nav.querySelector<HTMLAnchorElement>('[data-global-home]');
   if (!home) return;
-  const items = crumbItems(pageCrumbInput(doc, nav, home));
-  const host = doc.querySelector<HTMLElement>(
-    '.shell, .page-shell, .reference-shell, .stage-maturity, main',
-  );
-  // A reference page already carries its crumb line (renderPageCrumbs).
-  if (!host || host.firstElementChild?.classList.contains(CRUMBS)) return;
-  const crumbs = renderCrumbs(items);
-  if (host.contains(nav)) nav.insertAdjacentHTML('afterend', crumbs);
-  else host.insertAdjacentHTML('afterbegin', crumbs);
+  const host = crumbHost(doc);
+  if (!host) return;
+  placeCrumbs(host, nav, renderCrumbs(crumbItems(pageCrumbInput(doc, nav, home))));
 };

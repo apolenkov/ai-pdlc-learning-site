@@ -239,8 +239,7 @@ async function parseSceneWords(
   const words: Word[] = [];
   const files: string[] = [];
   let accumulated = 0;
-  for (const scene of scenes) {
-    if (scene.overlay) continue;
+  for (const scene of scenes.filter((scene) => !scene.overlay)) {
     const number = String(scene.n);
     const paths = [
       resolve(film, `assets/vo/scene-${number}.alignment.json`),
@@ -250,7 +249,7 @@ async function parseSceneWords(
     if (!alignmentPath) throw new Error(`alignment for scene ${number} not found`);
     files.push(alignmentPath);
     const alignment = parseAlignment(await readFile(alignmentPath, 'utf8'));
-    let token: Array<[number, number, string]> = [];
+    let token: [number, number, string][] = [];
     const appendToken = () => {
       if (token.length === 0) return;
       words.push({

@@ -34,12 +34,18 @@ const referenceCard = (stage: LearnerGuide, id: GuideId, resources: string): str
   return `<details class="card card--wide beginner-extra"><summary>${resources ? 'Roles, constraints, and reference' : 'Roles and constraints'}</summary><div class="beginner-extra__body">${roles}<h3>Constraints</h3><div class="route"><div><strong>${corporate}</strong><span>${stage.corporate ?? ``}</span></div><div class="workaround"><strong>${workaround}</strong><span>${stage.workaround ?? ``}</span></div></div>${docs}</div></details>`;
 };
 
+/** What the body adds around the guide content: a supplement block and the hero-rationale flag. */
+interface GuideBodyOptions {
+  supplement: string;
+  rationaleInHero: boolean;
+}
+
 export const renderGuideBody = (
   content: GuideContent,
   id: GuideId,
-  supplement: string,
-  rationaleInHero: boolean,
+  options: GuideBodyOptions,
 ): string => {
+  const { supplement, rationaleInHero } = options;
   const { stages, guideReferences } = content;
   const stage = stages[id];
   const { archiveNote, implementationHandoff } = guideHandoff(id);
@@ -53,7 +59,7 @@ export const renderGuideBody = (
   const work = steps(stage.steps, id, archiveNote);
   const goal = learningGoal(stage, work);
   const modeSwitch = entryModeSwitch(stage);
-  return `<div class="lesson-top">${goal}${modeSwitch}${levelChoices[id] ?? ''}${renderPreparation(content, id, rationaleInHero, supplement)}</div>
+  return `<div class="lesson-top">${goal}${modeSwitch}${levelChoices[id] ?? ''}${renderPreparation(content, id, { rationaleInHero, supplement })}</div>
     ${renderStepToc(stage.steps, id)}
     <div class="lesson-main">
     <section class="card card--wide" id="work-steps"><h2>Steps</h2>${work}</section>

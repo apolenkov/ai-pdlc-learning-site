@@ -12,10 +12,10 @@ await test('the self-check, the last card and the reset question speak Hebrew in
   });
   assert.ok(total > 0, 'the last lesson has a self-check');
   await page.waitForFunction(
-    () => document.querySelector('.check__toast')?.textContent?.includes('הנקודה במסלול סומנה'),
+    () => document.querySelector('.check__toast')?.textContent.includes('הנקודה במסלול סומנה'),
     { timeout: 5000 },
   );
-  const lead = await page.$eval('.route-finale__lead', (node) => node.textContent ?? '');
+  const lead = await page.$eval('.route-finale__lead', (node) => node.textContent);
   // The films are off the pages, so the line names no minutes of video.
   assert.match(lead, /^\d+ שלבים והכנה: \D+\.$/u);
   assert.doesNotMatch(lead, /[a-z]{2}/iu);

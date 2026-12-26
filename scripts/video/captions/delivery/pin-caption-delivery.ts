@@ -14,13 +14,13 @@ import {
 const root = resolve(import.meta.dirname, '../../../..');
 const only = new Set(process.argv.slice(2));
 const pins: CaptionPins = {};
-for (const { manifest } of storedVideos()) {
-  if (only.size && !only.has(basename(dirname(manifest)))) continue;
+const selected = storedVideos().filter(
+  ({ manifest }) => only.size === 0 || only.has(basename(dirname(manifest))),
+);
+for (const { manifest } of selected) {
   const media = await readVideoManifest(root, { manifest });
-  for (const video of [media, media.localized?.en?.video]) {
-    if (video)
-      pins[video.sha256] = pinCaptionEdition(await buildCaptionEdition(root, manifest, video));
-  }
+  for (const video of [media, media.localized?.en?.video].filter((item) => item !== undefined))
+    pins[video.sha256] = pinCaptionEdition(await buildCaptionEdition(root, manifest, video));
 }
 assert.ok(Object.keys(pins).length > 0, 'No caption editions selected');
 const file = resolve(root, CAPTION_MANIFEST);

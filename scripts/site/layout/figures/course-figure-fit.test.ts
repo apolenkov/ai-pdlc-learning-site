@@ -10,11 +10,19 @@ import { readPageSource } from '../../build/pages/page-parts.ts';
 // SVG text never wraps, so every label of a course diagram must fit its card by its own geometry.
 // Inter advance per glyph in em, measured on the built pages: letters 0.50-0.58, digits 0.6, spaces and punctuation 0.28.
 const NARROW = /[\s.,;:·\-()«»"'/!?]/u;
-const estimate = (text: string, size: number, em: { letter: number; digit: number }): number =>
-  [...text].reduce(
-    (sum, char) => sum + (NARROW.test(char) ? 0.28 : /\d/u.test(char) ? em.digit : em.letter),
-    0,
-  ) * size;
+interface GlyphEm {
+  letter: number;
+  digit: number;
+}
+
+/** The share of one em a single glyph takes. */
+const glyphShare = (char: string, em: GlyphEm): number => {
+  if (NARROW.test(char)) return 0.28;
+  return /\d/u.test(char) ? em.digit : em.letter;
+};
+
+const estimate = (text: string, size: number, em: GlyphEm): number =>
+  Array.from(text).reduce((sum, char) => sum + glyphShare(char, em), 0) * size;
 const EM = {
   regular: { letter: 0.55, digit: 0.6 },
   bold: { letter: 0.62, digit: 0.65 },
@@ -48,6 +56,67 @@ const fontSize = (small: number | undefined, cls: string, style: string): number
   return /course-figure__(?:small|quiet)/u.test(cls) ? small : undefined;
 };
 
+/** The font family of a label: file names are mono, titles and arrow labels are bold. */
+const emOf = (cls: string): GlyphEm => {
+  if (cls.includes('course-figure__file')) return EM.mono;
+  return /course-figure__title|arrow-label/u.test(cls) ? EM.bold : EM.regular;
+};
+
+interface Fit {
+  readonly boxes: readonly Box[];
+  readonly wide: boolean;
+  readonly small: number;
+}
+
+/** One `<text>` label of a diagram with its estimated font size and start point. */
+interface Label {
+  readonly open: string;
+  readonly text: string;
+  readonly em: GlyphEm;
+  readonly size: number | undefined;
+  readonly x: number;
+  readonly y: number;
+}
+
+const parseLabel = (raw: readonly [open: string, body: string], fit: Fit): Label => {
+  const [open, body] = raw;
+  const cls = attr(open, 'class') ?? '';
+  return {
+    open,
+    text: plain(body),
+    em: emOf(cls),
+    size: fontSize(fit.wide ? fit.small : undefined, cls, attr(open, 'style') ?? ''),
+    x: Number(attr(open, 'x')),
+    y: Number(attr(open, 'y')),
+  };
+};
+
+/** Labels the estimate applies to: a font size, a numeric start, no anchor, no template hole. */
+const measurable = (label: Label): boolean =>
+  Boolean(label.size) &&
+  !Number.isNaN(label.x) &&
+  !Number.isNaN(label.y) &&
+  !label.open.includes('text-anchor') &&
+  !label.text.includes('${');
+
+/** The smallest painted card that holds the label's start. */
+const cardAt = (label: Label, boxes: readonly Box[]): Box | undefined =>
+  boxes
+    .filter((b) => label.x > b.x && label.x < b.x + b.w && label.y > b.y && label.y < b.y + b.h)
+    .sort((a, b) => a.w * a.h - b.w * b.h)[0];
+
+/** True when the estimated text ends past the right edge of the card. */
+const sticksOut = (label: Label, card: Box): boolean =>
+  label.x + estimate(label.text, label.size ?? 0, label.em) > card.x + card.w;
+
+/** One `<text>` label of a diagram: the text when its estimate sticks out of the smallest card at its start. */
+const labelOverflow = (raw: readonly [open: string, body: string], fit: Fit): string | null => {
+  const label = parseLabel(raw, fit);
+  if (!measurable(label)) return null;
+  const card = cardAt(label, fit.boxes);
+  return card && sticksOut(label, card) ? label.text : null;
+};
+
 /** Labels whose estimated text sticks out of the smallest card that holds their start. */
 export const findOverflows = (svg: string, wide: boolean, small = SMALL): string[] => {
   const boxes: Box[] = [...svg.matchAll(/<rect\b[^>]*>/gu)].map(([tag]) => ({
@@ -56,26 +125,12 @@ export const findOverflows = (svg: string, wide: boolean, small = SMALL): string
     w: Number(attr(tag, 'width') ?? 0),
     h: Number(attr(tag, 'height') ?? 0),
   }));
-  const found: string[] = [];
-  for (const [, open, body] of svg.matchAll(/(<text\b[^>]*>)(.*?)<\/text>/gu)) {
-    const cls = attr(open!, 'class') ?? '';
-    const size = fontSize(wide ? small : undefined, cls, attr(open!, 'style') ?? '');
-    const x = Number(attr(open!, 'x'));
-    const y = Number(attr(open!, 'y'));
-    if (!size || Number.isNaN(x) || Number.isNaN(y) || open!.includes('text-anchor')) continue;
-    const text = plain(body!);
-    if (text.includes('${')) continue;
-    const em = cls.includes('course-figure__file')
-      ? EM.mono
-      : /course-figure__title|arrow-label/u.test(cls)
-        ? EM.bold
-        : EM.regular;
-    const card = boxes
-      .filter((b) => x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.h)
-      .sort((a, b) => a.w * a.h - b.w * b.h)[0];
-    if (card && x + estimate(text, size, em) > card.x + card.w) found.push(text);
-  }
-  return found;
+  const fit: Fit = { boxes, wide, small };
+  // The regular expression makes both groups match, so these defaults stay out of reach.
+  const labels = [...svg.matchAll(/(<text\b[^>]*>)(.*?)<\/text>/gu)]
+    .map(([, open = '', body = '']) => [open, body] as const)
+    .map((label) => labelOverflow(label, fit));
+  return labels.filter((text): text is string => text !== null);
 };
 
 const root = new URL('../../../../docs/pages/sdlc-development/guides/', import.meta.url);
@@ -86,28 +141,33 @@ const sources = [
   ...(await readdir(root)).filter((name) => name.endsWith('.html')),
 ];
 type Figure = Readonly<{ file: string; svg: string; wide: boolean; small: number }>;
+const sourceOf = async (file: string): Promise<string> =>
+  file.endsWith('.html')
+    ? readPageSource(fileURLToPath(new URL(file, root)))
+    : readFile(new URL(file, root), 'utf8');
+
+/** The diagrams one source draws, with the figure flags around each `<svg>`. */
+const figuresIn = (file: string, source: string): Figure[] =>
+  [...source.matchAll(/<svg\b[^>]*>.*?<\/svg>/gsu)].map((match) => {
+    const before = source.slice(0, match.index);
+    const figure = before.lastIndexOf('<figure');
+    const open = figure >= 0 && !before.slice(figure).includes('</figure>');
+    return {
+      file,
+      svg: match[0],
+      wide: open && /^<figure[^>]*course-figure--wide/u.test(before.slice(figure)),
+      small:
+        open && /^<figure[^>]*course-figure--long/u.test(before.slice(figure))
+          ? SMALL_OF_LONG
+          : SMALL,
+    };
+  });
+
 const figures = async (): Promise<Figure[]> => {
-  const all: Figure[] = [];
-  for (const file of sources) {
-    const source = file.endsWith('.html')
-      ? await readPageSource(fileURLToPath(new URL(file, root)))
-      : await readFile(new URL(file, root), 'utf8');
-    for (const match of source.matchAll(/<svg\b[^>]*>.*?<\/svg>/gsu)) {
-      const before = source.slice(0, match.index);
-      const figure = before.lastIndexOf('<figure');
-      const open = figure >= 0 && !before.slice(figure).includes('</figure>');
-      all.push({
-        file,
-        svg: match[0],
-        wide: open && /^<figure[^>]*course-figure--wide/u.test(before.slice(figure)),
-        small:
-          open && /^<figure[^>]*course-figure--long/u.test(before.slice(figure))
-            ? SMALL_OF_LONG
-            : SMALL,
-      });
-    }
-  }
-  return all;
+  const files = await Promise.all(
+    sources.map(async (file) => ({ file, source: await sourceOf(file) })),
+  );
+  return files.flatMap(({ file, source }) => figuresIn(file, source));
 };
 
 await test('every label of a course diagram fits its card, so a neighbour never hides its end', async () => {
@@ -128,32 +188,53 @@ await test('the check sees a label that is wider than its card', () => {
   assert.deepEqual(findOverflows(card(196), false), ['пишет владелец продукта']);
 });
 
+interface Shape {
+  tag: string;
+  attrs: string;
+}
+
+/** The last point of the path data, when the path ends with two numbers. */
+const coordsOf = (d: string): readonly [number, number] | null => {
+  const endpoint = /(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s*$/u.exec(d);
+  return endpoint === null ? null : [Number(endpoint[1]), Number(endpoint[2])];
+};
+
+/** True when a painted rect of these attributes holds the point inside. */
+const paintedRect = (attrs: string, x: number, y: number): boolean => {
+  const tag = `<rect ${attrs}>`;
+  if ((attr(tag, 'fill') ?? '') === 'none') return false;
+  const rx = Number(attr(tag, 'x') ?? 0);
+  const ry = Number(attr(tag, 'y') ?? 0);
+  const rw = Number(attr(tag, 'width') ?? 0);
+  const rh = Number(attr(tag, 'height') ?? 0);
+  return x > rx && x < rx + rw && y > ry && y < ry + rh;
+};
+
+/** True when one of the later shapes paints over the point. */
+const coveredLater = (later: readonly Shape[], x: number, y: number): boolean =>
+  later.some((shape) => shape.tag === 'rect' && paintedRect(shape.attrs, x, y));
+
+/** The path data of one arrowhead hidden under a later card, or nothing. */
+const hiddenArrow = (attrs: string, later: readonly Shape[]): string[] => {
+  const d = /\bd="([^"]*)"/u.exec(attrs)?.[1] ?? '';
+  const coords = coordsOf(d);
+  assert.ok(coords, d);
+  return coveredLater(later, coords[0], coords[1]) ? [d] : [];
+};
+
 await test('factory arrowheads end on visible card edges rather than under later cards', () => {
-  const html = factorySteps[0]!.figure!.html;
-  const svg = /<svg\b[\s\S]*?<\/svg>/u.exec(html)?.[0];
+  const step = factorySteps[0];
+  if (!step?.figure) throw new Error('the factory diagram exists');
+  const svg = /<svg\b[\s\S]*?<\/svg>/u.exec(step.figure.html)?.[0];
   assert.ok(svg, 'the factory diagram exists');
-  const elements = [...svg.matchAll(/<(path|rect)\b([^>]*)>/gu)].map(([, tag, attrs]) => ({
-    tag: tag!,
-    attrs: attrs!,
+  // The regular expression makes both groups match, so these defaults stay out of reach.
+  const shapes = [...svg.matchAll(/<(path|rect)\b([^>]*)>/gu)].map(([, tag = '', attrs = '']) => ({
+    tag,
+    attrs,
   }));
   const hidden: string[] = [];
-  for (const [index, element] of elements.entries()) {
-    if (element.tag !== 'path' || !/\bmarker-end=/u.test(element.attrs)) continue;
-    const d = /\bd="([^"]*)"/u.exec(element.attrs)?.[1] ?? '';
-    const endpoint = /(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s*$/u.exec(d);
-    assert.ok(endpoint, d);
-    const x = Number(endpoint[1]);
-    const y = Number(endpoint[2]);
-    for (const later of elements.slice(index + 1)) {
-      if (later.tag !== 'rect') continue;
-      const tag = `<rect ${later.attrs}>`;
-      if ((attr(tag, 'fill') ?? '') === 'none') continue;
-      const rx = Number(attr(tag, 'x') ?? 0);
-      const ry = Number(attr(tag, 'y') ?? 0);
-      const rw = Number(attr(tag, 'width') ?? 0);
-      const rh = Number(attr(tag, 'height') ?? 0);
-      if (x > rx && x < rx + rw && y > ry && y < ry + rh) hidden.push(d);
-    }
-  }
+  for (const [index, shape] of shapes.entries())
+    if (shape.tag === 'path' && /\bmarker-end=/u.test(shape.attrs))
+      hidden.push(...hiddenArrow(shape.attrs, shapes.slice(index + 1)));
   assert.deepEqual(hidden, []);
 });

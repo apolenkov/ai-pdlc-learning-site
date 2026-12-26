@@ -3,115 +3,118 @@ const addRussian = (value: number, forms: string): void => {
   for (const form of forms.split(' ')) russianNumbers.set(form, value);
 };
 
-addRussian(0, 'ноль нуля нулю нулём нулем');
-addRussian(
-  1,
-  'один одна одно одну одного одной одни первом первый первого первая первое первую первой первому первыми первым',
-);
-addRussian(2, 'два две двух двум двумя вторым второй второго вторая второе');
-addRussian(
-  3,
-  'три трёх трех трём трем тремя третьим третий третьего третья третье третьему третьей третью',
-);
-addRussian(4, 'четыре четырёх четырех четырем четырьмя четвёртый четвертый четвертого');
-addRussian(5, 'пять пяти пятью пятый пятого');
-addRussian(6, 'шесть шести шестью шестой шестого');
-addRussian(7, 'семь семи семью седьмой седьмого');
-addRussian(8, 'восемь восьми восьмью восьмой восьмого');
-addRussian(9, 'девять девяти девятью девятый девятого');
-addRussian(10, 'десять десяти десятый десятого');
-addRussian(11, 'одиннадцать одиннадцати');
-addRussian(12, 'двенадцать двенадцати');
-addRussian(13, 'тринадцать тринадцати');
-addRussian(14, 'четырнадцать четырнадцати');
-addRussian(15, 'пятнадцать пятнадцати');
-addRussian(16, 'шестнадцать шестнадцати');
-addRussian(17, 'семнадцать семнадцати');
-addRussian(18, 'восемнадцать восемнадцати');
-addRussian(19, 'девятнадцать девятнадцати');
-for (const [value, forms] of [
-  [20, 'двадцать двадцати'],
-  [30, 'тридцать тридцати'],
-  [40, 'сорок сорока'],
-  [50, 'пятьдесят пятидесяти'],
-  [60, 'шестьдесят шестидесяти'],
-  [70, 'семьдесят семидесяти'],
-  [80, 'восемьдесят восьмидесяти'],
-  [90, 'девяносто девяноста'],
-  [100, 'сто ста'],
-  [200, 'двести двухсот'],
-  [300, 'триста трёхсот трехсот'],
-  [400, 'четыреста четырёхсот четырехсот'],
-  [500, 'пятьсот пятисот'],
-  [600, 'шестьсот шестисот'],
-  [700, 'семьсот семисот'],
-  [800, 'восемьсот восьмисот'],
-  [900, 'девятьсот девятисот'],
-] as const)
-  addRussian(value, forms);
+// The number stands in the first column as text, so the table carries no numeric literals.
+const russianNumberForms: readonly (readonly [value: string, forms: string])[] = [
+  ['0', 'ноль нуля нулю нулём нулем'],
+  [
+    '1',
+    'один одна одно одну одного одной одни первом первый первого первая первое первую первой первому первыми первым',
+  ],
+  ['2', 'два две двух двум двумя вторым второй второго вторая второе'],
+  [
+    '3',
+    'три трёх трех трём трем тремя третьим третий третьего третья третье третьему третьей третью',
+  ],
+  ['4', 'четыре четырёх четырех четырем четырьмя четвёртый четвертый четвертого'],
+  ['5', 'пять пяти пятью пятый пятого'],
+  ['6', 'шесть шести шестью шестой шестого'],
+  ['7', 'семь семи семью седьмой седьмого'],
+  ['8', 'восемь восьми восьмью восьмой восьмого'],
+  ['9', 'девять девяти девятью девятый девятого'],
+  ['10', 'десять десяти десятый десятого'],
+  ['11', 'одиннадцать одиннадцати'],
+  ['12', 'двенадцать двенадцати'],
+  ['13', 'тринадцать тринадцати'],
+  ['14', 'четырнадцать четырнадцати'],
+  ['15', 'пятнадцать пятнадцати'],
+  ['16', 'шестнадцать шестнадцати'],
+  ['17', 'семнадцать семнадцати'],
+  ['18', 'восемнадцать восемнадцати'],
+  ['19', 'девятнадцать девятнадцати'],
+  ['20', 'двадцать двадцати'],
+  ['30', 'тридцать тридцати'],
+  ['40', 'сорок сорока'],
+  ['50', 'пятьдесят пятидесяти'],
+  ['60', 'шестьдесят шестидесяти'],
+  ['70', 'семьдесят семидесяти'],
+  ['80', 'восемьдесят восьмидесяти'],
+  ['90', 'девяносто девяноста'],
+  ['100', 'сто ста'],
+  ['200', 'двести двухсот'],
+  ['300', 'триста трёхсот трехсот'],
+  ['400', 'четыреста четырёхсот четырехсот'],
+  ['500', 'пятьсот пятисот'],
+  ['600', 'шестьсот шестисот'],
+  ['700', 'семьсот семисот'],
+  ['800', 'восемьсот восьмисот'],
+  ['900', 'девятьсот девятисот'],
+];
+for (const [value, forms] of russianNumberForms) addRussian(Number(value), forms);
 
 const hebrewNumbers = new Map<string, number>();
 const addHebrew = (value: number, forms: string): void => {
   for (const form of forms.split(' ')) hebrewNumbers.set(form, value);
 };
-addHebrew(0, 'אפס');
-addHebrew(1, 'ראשון ראשונה הראשון הראשונה אחד אחת');
-addHebrew(2, 'שנית שני שנייה השנייה השני שתיים שתים שניים שתי');
-addHebrew(3, 'שלישי שלישית השלישי השלישית שלושת שלושה שלוש');
-addHebrew(4, 'רביעי רביעית הרביעי הרביעית ארבעת ארבעה ארבע');
-addHebrew(5, 'חמישי חמישית החמישי החמישית חמשת חמישה חמש');
-addHebrew(6, 'שישי שישית השישי השישית ששת שישה שש');
-addHebrew(7, 'שביעי שביעית השביעי השביעית שבעת שבעה שבע');
-addHebrew(8, 'שמיני שמינית השמיני השמינית שמונת שמונה');
-addHebrew(9, 'תשיעי תשיעית התשיעי התשיעית תשעת תשעה תשע');
-addHebrew(10, 'עשירי עשירית העשירי העשירית עשרת עשרה עשר');
-addHebrew(11, 'אחד-עשר אחת-עשרה');
-addHebrew(12, 'שנים-עשר שתים-עשרה');
-addHebrew(13, 'שלושה-עשר שלוש-עשרה');
-addHebrew(14, 'ארבעה-עשר ארבע-עשרה');
-addHebrew(15, 'חמישה-עשר חמש-עשרה');
-addHebrew(16, 'שישה-עשר שש-עשרה');
-addHebrew(17, 'שבעה-עשר שבע-עשרה');
-addHebrew(18, 'שמונה-עשר שמונה-עשרה');
-addHebrew(19, 'תשעה-עשר תשע-עשרה');
-for (const [value, forms] of [
-  [20, 'עשרים'],
-  [30, 'שלושים'],
-  [40, 'ארבעים'],
-  [50, 'חמישים'],
-  [60, 'שישים'],
-  [70, 'שבעים'],
-  [80, 'שמונים'],
-  [90, 'תשעים'],
-  [100, 'מאה'],
-  [200, 'מאתיים'],
-  [300, 'שלוש-מאות'],
-  [400, 'ארבע-מאות'],
-  [500, 'חמש-מאות'],
-  [600, 'שש-מאות'],
-  [700, 'שבע-מאות'],
-  [800, 'שמונה-מאות'],
-  [900, 'תשע-מאות'],
-] as const)
-  addHebrew(value, forms);
+const hebrewNumberForms: readonly (readonly [value: string, forms: string])[] = [
+  ['0', 'אפס'],
+  ['1', 'ראשון ראשונה הראשון הראשונה אחד אחת'],
+  ['2', 'שנית שני שנייה השנייה השני שתיים שתים שניים שתי'],
+  ['3', 'שלישי שלישית השלישי השלישית שלושת שלושה שלוש'],
+  ['4', 'רביעי רביעית הרביעי הרביעית ארבעת ארבעה ארבע'],
+  ['5', 'חמישי חמישית החמישי החמישית חמשת חמישה חמש'],
+  ['6', 'שישי שישית השישי השישית ששת שישה שש'],
+  ['7', 'שביעי שביעית השביעי השביעית שבעת שבעה שבע'],
+  ['8', 'שמיני שמינית השמיני השמינית שמונת שמונה'],
+  ['9', 'תשיעי תשיעית התשיעי התשיעית תשעת תשעה תשע'],
+  ['10', 'עשירי עשירית העשירי העשירית עשרת עשרה עשר'],
+  ['11', 'אחד-עשר אחת-עשרה'],
+  ['12', 'שנים-עשר שתים-עשרה'],
+  ['13', 'שלושה-עשר שלוש-עשרה'],
+  ['14', 'ארבעה-עשר ארבע-עשרה'],
+  ['15', 'חמישה-עשר חמש-עשרה'],
+  ['16', 'שישה-עשר שש-עשרה'],
+  ['17', 'שבעה-עשר שבע-עשרה'],
+  ['18', 'שמונה-עשר שמונה-עשרה'],
+  ['19', 'תשעה-עשר תשע-עשרה'],
+  ['20', 'עשרים'],
+  ['30', 'שלושים'],
+  ['40', 'ארבעים'],
+  ['50', 'חמישים'],
+  ['60', 'שישים'],
+  ['70', 'שבעים'],
+  ['80', 'שמונים'],
+  ['90', 'תשעים'],
+  ['100', 'מאה'],
+  ['200', 'מאתיים'],
+  ['300', 'שלוש-מאות'],
+  ['400', 'ארבע-מאות'],
+  ['500', 'חמש-מאות'],
+  ['600', 'שש-מאות'],
+  ['700', 'שבע-מאות'],
+  ['800', 'שמונה-מאות'],
+  ['900', 'תשע-מאות'],
+];
+for (const [value, forms] of hebrewNumberForms) addHebrew(Number(value), forms);
 
+const THOUSAND = 1_000;
+const MILLION = 1_000_000;
 const scales = {
   ru: new Map([
-    ['тысяча', 1_000],
-    ['тысячи', 1_000],
-    ['тысяч', 1_000],
-    ['тысяче', 1_000],
-    ['тысячу', 1_000],
-    ['миллион', 1_000_000],
-    ['миллиона', 1_000_000],
-    ['миллионов', 1_000_000],
-    ['миллионе', 1_000_000],
+    ['тысяча', THOUSAND],
+    ['тысячи', THOUSAND],
+    ['тысяч', THOUSAND],
+    ['тысяче', THOUSAND],
+    ['тысячу', THOUSAND],
+    ['миллион', MILLION],
+    ['миллиона', MILLION],
+    ['миллионов', MILLION],
+    ['миллионе', MILLION],
   ]),
   he: new Map([
-    ['אלף', 1_000],
-    ['אלפים', 1_000],
-    ['מיליון', 1_000_000],
-    ['מיליונים', 1_000_000],
+    ['אלף', THOUSAND],
+    ['אלפים', THOUSAND],
+    ['מיליון', MILLION],
+    ['מיליונים', MILLION],
   ]),
 };
 
@@ -135,71 +138,112 @@ const captionTokens = (text: string): string[] =>
       /(?:[א-ת]-?)?\d+(?:[, \u00a0\u202f]\d{3})*(?:[,.]\d+)?|[\p{L}][\p{L}\d-]*|[,;:.!?—–]/gu,
     ) ?? [];
 
-const standaloneQuantity = (
-  word: string,
-  previous: string,
-  language: 'he' | 'ru',
-): number | undefined => {
-  if (language === 'ru') return ['полтора', 'полторы'].includes(word) ? 1.5 : undefined;
-  if (word === 'חצי') return previous.endsWith('חודש') ? 1.5 : 0.5;
+type Language = 'he' | 'ru';
+
+const HALF = 0.5;
+const ONE_AND_A_HALF = 1.5;
+
+const russianStandaloneQuantity = (word: string): number | undefined =>
+  ['полтора', 'полторы'].includes(word) ? ONE_AND_A_HALF : undefined;
+
+const hebrewStandaloneQuantity = (word: string, previous: string): number | undefined => {
+  if (word === 'חצי') return previous.endsWith('חודש') ? ONE_AND_A_HALF : HALF;
   if (word === 'חודשיים') return 2;
   return undefined;
 };
 
-const parseNumbers = (
-  text: string,
-  language: 'ru' | 'he',
-  words: Map<string, number>,
-): number[] => {
-  const tokens = captionTokens(text);
-  const found: number[] = [];
-  let current = 0;
-  let total = 0;
-  let inNumber = false;
+const standaloneQuantity = (
+  word: string,
+  previous: string,
+  language: Language,
+): number | undefined =>
+  language === 'ru' ? russianStandaloneQuantity(word) : hebrewStandaloneQuantity(word, previous);
 
-  const finish = (): void => {
-    if (inNumber) found.push(total + current);
-    current = 0;
-    total = 0;
-    inNumber = false;
-  };
+/** The digits of a token without a Hebrew letter and a hyphen standing in front of them. */
+const digitsToken = (token: string): string => token.replace(/^[א-ת]-?(?=\d)/u, '');
 
-  for (const [index, token] of tokens.entries()) {
-    const previous = tokens[index - 1] ?? '';
-    const word = language === 'he' ? token.replace(/^ו/u, '') : token;
-    const quantity = standaloneQuantity(word, previous, language);
-    if (quantity !== undefined) {
-      finish();
-      found.push(quantity);
-      continue;
-    }
+/** In Hebrew the attached vav does not belong to the word. */
+const normalizeCaptionWord = (token: string, language: Language): string =>
+  language === 'he' ? token.replace(/^ו/u, '') : token;
 
-    const literal = numericLiteral(token.replace(/^[א-ת]-?(?=\d)/u, ''));
-    if (literal !== undefined) {
-      finish();
-      current = literal;
-      inNumber = true;
-      continue;
-    }
-    const wordValue = words.get(word);
-    const scale = scales[language].get(word);
+/** «אחד» and «אחת» after «כל» or «אף» mean "every" and "not a single", not the number one. */
+const isNegativeOnePhrase = (language: Language, word: string, previous: string): boolean =>
+  language === 'he' && ['אחד', 'אחת'].includes(word) && ['כל', 'אף'].includes(previous);
 
-    if (language === 'he' && ['אחד', 'אחת'].includes(word) && ['כל', 'אף'].includes(previous)) {
-      finish();
-    } else if (wordValue !== undefined) {
-      current += wordValue;
-      inNumber = true;
-    } else if (scale !== undefined) {
-      total += (current || 1) * scale;
-      current = 0;
-      inNumber = true;
-    } else {
-      finish();
-    }
+/** The running amount while a spoken number is read token by token. */
+interface SpokenNumber {
+  found: number[];
+  current: number;
+  total: number;
+  inNumber: boolean;
+}
+
+interface CaptionToken {
+  token: string;
+  word: string;
+  previous: string;
+}
+
+interface NumberContext {
+  language: Language;
+  words: Map<string, number>;
+}
+
+const resetSpoken = (state: SpokenNumber): SpokenNumber => ({
+  found: state.inNumber ? [...state.found, state.total + state.current] : state.found,
+  current: 0,
+  total: 0,
+  inNumber: false,
+});
+
+const beginLiteral = (state: SpokenNumber, value: number): SpokenNumber => ({
+  ...resetSpoken(state),
+  current: value,
+  inNumber: true,
+});
+
+const addWordValue = (state: SpokenNumber, value: number): SpokenNumber => ({
+  ...state,
+  current: state.current + value,
+  inNumber: true,
+});
+
+const addScaleValue = (state: SpokenNumber, scale: number): SpokenNumber => ({
+  ...state,
+  total: state.total + (state.current || 1) * scale,
+  current: 0,
+  inNumber: true,
+});
+
+const stepSpoken = (
+  state: SpokenNumber,
+  token: CaptionToken,
+  context: NumberContext,
+): SpokenNumber => {
+  const quantity = standaloneQuantity(token.word, token.previous, context.language);
+  if (quantity !== undefined) {
+    const finished = resetSpoken(state);
+    return { ...finished, found: [...finished.found, quantity] };
   }
+  const literal = numericLiteral(digitsToken(token.token));
+  if (literal !== undefined) return beginLiteral(state, literal);
+  if (isNegativeOnePhrase(context.language, token.word, token.previous)) return resetSpoken(state);
+  const wordValue = context.words.get(token.word);
+  if (wordValue !== undefined) return addWordValue(state, wordValue);
+  const scale = scales[context.language].get(token.word);
+  if (scale === undefined) return resetSpoken(state);
+  return addScaleValue(state, scale);
+};
 
-  finish();
-  return found;
+const parseNumbers = (text: string, language: Language, words: Map<string, number>): number[] => {
+  const context = { language, words };
+  const tokens = captionTokens(text);
+  let state: SpokenNumber = { found: [], current: 0, total: 0, inNumber: false };
+  for (const [index, token] of tokens.entries()) {
+    const word = normalizeCaptionWord(token, language);
+    state = stepSpoken(state, { token, word, previous: tokens[index - 1] ?? '' }, context);
+  }
+  return resetSpoken(state).found;
 };
 
 const parseRussianCaptionNumbers = (text: string): number[] =>

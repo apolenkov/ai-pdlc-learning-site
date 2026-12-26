@@ -10,7 +10,8 @@
   Тайминги слов приближённые, PSNR сцен ≈ 36 дБ; при следующей правке этих сцен озвучьте их заново (`tools/voice.ts`).
 - Расхождение блока 0 «Зачем меняем процесс»: в `assets/vo` лежат файлы, совпадающие с `MEDIA.sha256` (версия мастера Registry);
   более поздняя переозвучка (части 2, 3, 6, 8) осталась у автора и в Git не входит.
-- Общие файлы роликов (`tools/*.ts`, `kit/*`, шрифты, GSAP, скетчи, словари, `hyperframes.json`) — эталон в `video/_shared`;
+- Общие файлы роликов (`tools/*.ts`, `kit/*`, шрифты, скетчи, словари, `hyperframes.json`) — эталон в `video/_shared`,
+  GSAP берётся из npm-пакета `gsap`;
   `npm run video:prepare` раскладывает его по роликам по `film-files.json`, копии в Git не идут; `npm run video:check` и тест
   `scripts/video/kit/video-shared.test.ts` ловят расхождения, устаревшие копии и дубли. Варианты нескольких роликов (`build-index`,
   `components.css`, `sketches.js`, блоки озвучки)

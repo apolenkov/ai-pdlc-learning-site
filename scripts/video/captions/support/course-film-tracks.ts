@@ -13,6 +13,12 @@ import { type LocalizedCaptionAsset, verifyVideoAsset } from '../../release/vide
 import { CAPTION_LANGUAGES } from '../delivery/caption-delivery.ts';
 import { cuesOf } from './cue-durations.ts';
 
+const VOICE_LANGUAGES = COURSE_FILM_VOICES.flatMap((voice) =>
+  CAPTION_LANGUAGES.map((language) => ({ voice, language })),
+);
+/** Rounding slack when comparing a cue duration against the minimum in seconds. */
+const DURATION_EPSILON = 1e-6;
+
 export async function readCourseFilmTrackPins(): Promise<Map<string, LocalizedCaptionAsset>> {
   const root = process.cwd();
   const pins = new Map<string, LocalizedCaptionAsset>();
@@ -22,14 +28,11 @@ export async function readCourseFilmTrackPins(): Promise<Map<string, LocalizedCa
     await readFilm(root, INTENT_OVERVIEW.manifest, INTENT_OVERVIEW),
     await readFilm(root, LANDING_VIDEO.manifest),
   ];
-  for (const film of [...(await readCourseFilms(root)), ...stored]) {
-    for (const voice of COURSE_FILM_VOICES) {
-      for (const language of CAPTION_LANGUAGES) {
-        const pin = film.editions[voice].captions[language];
-        pins.set(relative(root, resolve(film.source, pin.file)).replaceAll('\\', '/'), pin);
-      }
+  for (const film of [...(await readCourseFilms(root)), ...stored])
+    for (const { voice, language } of VOICE_LANGUAGES) {
+      const pin = film.editions[voice].captions[language];
+      pins.set(relative(root, resolve(film.source, pin.file)).replaceAll('\\', '/'), pin);
     }
-  }
   return pins;
 }
 
@@ -47,7 +50,7 @@ export async function checkCourseFilmTracks(
     const cues = cuesOf(contents);
     assert.ok(cues.length, `${path}: no timed captions`);
     assert.deepEqual(
-      cues.filter(({ duration }) => duration + 1e-6 < minimum),
+      cues.filter(({ duration }) => duration + DURATION_EPSILON < minimum),
       [],
       `${path}: caption duration below ${minimum} s`,
     );

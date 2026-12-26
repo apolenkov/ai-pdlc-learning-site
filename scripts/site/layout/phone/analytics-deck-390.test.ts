@@ -6,15 +6,19 @@ import { readAnalyticsDeck } from './analytics-deck-source.ts';
 
 const DECK = readAnalyticsDeck();
 
+/** How one character changes the brace depth: +1 opens, -1 closes, anything else keeps it. */
+const BRACE_DEPTH: Readonly<Record<string, number>> = { '{': 1, '}': -1 };
+
 /** Body of the first `@media <query> { ... }` block, found by brace balance. */
 const mediaBlock = (css: string, query: string): string => {
   const start = css.indexOf(`@media ${query} {`);
   assert.notEqual(start, -1, `no @media ${query} block`);
   const open = css.indexOf('{', start);
   let depth = 0;
+  // The first character is the `{` at `open`, so the depth reaches 0 only when a `}` closes the block.
   for (let i = open; i < css.length; i += 1) {
-    if (css[i] === '{') depth += 1;
-    if (css[i] === '}' && (depth -= 1) === 0) return css.slice(open + 1, i);
+    depth += BRACE_DEPTH[css[i] ?? ''] ?? 0;
+    if (depth === 0) return css.slice(open + 1, i);
   }
   throw new Error(`unclosed @media ${query} block`);
 };

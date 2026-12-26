@@ -40,8 +40,10 @@ export const showStorageNotice = (
   if (reason === null) reasons.delete(owner);
   else reasons.set(owner, reason);
   const text = storageNotice(activeReason(reasons));
-  notice.textContent = text;
-  if ('hidden' in notice) notice.hidden = text === null;
+  Object.assign(
+    notice,
+    'hidden' in notice ? { textContent: text, hidden: text === null } : { textContent: text },
+  );
 };
 
 export const storageNoticeElement = (

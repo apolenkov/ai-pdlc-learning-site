@@ -352,9 +352,9 @@ export const checkLessonParts = (guide: GuideShape): void => {
     'steps follow the real order: open sources, fill pre-decision fields, read observed data, decide, validate',
   );
   const links = (step.links ?? []).map(([label, href]) => `${label} ${href}`).join('\n');
-  assert.match(links, /sre\.google\/sre-book\/monitoring-distributed-systems\//u);
-  assert.match(links, /sre\.google\/sre-book\/service-level-objectives\//u);
-  assert.match(links, /opentelemetry\.io\/docs\/concepts\/signals\/metrics\//u);
+  assert.match(links, /^.*sre\.google\/sre-book\/monitoring-distributed-systems\/$/mu);
+  assert.match(links, /^.*sre\.google\/sre-book\/service-level-objectives\/$/mu);
+  assert.match(links, /^.*opentelemetry\.io\/docs\/concepts\/signals\/metrics\/$/mu);
   assert.equal(
     JSON.stringify(guide).split('Персональные данные клиентов в наблюдение не собирают').length - 1,
     1,

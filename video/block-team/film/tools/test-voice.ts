@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import type { TestContext } from 'node:test';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
@@ -29,7 +30,7 @@ const blocks: Record<string, string> = {
   '5': 'Пять.',
   '6': 'Шесть.',
 };
-const fixture = (t: import('node:test').TestContext) => {
+const fixture = (t: TestContext) => {
   const directory = mkdtempSync(join(tools, '.test-voice-'));
   t.after(() => {
     assert.equal(dirname(directory), tools);
@@ -49,7 +50,7 @@ const fixture = (t: import('node:test').TestContext) => {
 const response = (text: string, requestId = 'request-test') => ({
   json: {
     audio_base64: Buffer.from('test audio').toString('base64'),
-    alignment: { characters: [...text] },
+    alignment: { characters: Array.from(text) },
   },
   requestId,
 });
@@ -83,7 +84,7 @@ for (const value of [undefined, '', [], 'all', '5,5', '0б,0b', '5,99', '5,', ' 
           calls++;
           throw new Error('запрос не должен выполняться');
         },
-        log: () => {},
+        log: () => undefined,
       }),
     );
     assert.equal(calls, 0);
@@ -107,7 +108,7 @@ await test('pilot 5 uses actual 4/6 text and fixed voice settings', (t) => {
       assert.ok(existsSync(tmp));
       return response(body.text);
     },
-    log: () => {},
+    log: () => undefined,
   });
   assert.deepEqual(ids, ['5']);
   assert.equal(VOICE, 'zWSsRd3J6WyZFl12aGMB');
@@ -147,17 +148,19 @@ for (const ids of [
         bodies.push(body);
         return response(body.text, `request-${bodies.length}`);
       },
-      log: () => {},
+      log: () => undefined,
     });
     const order = blockOrder(Object.keys(blocks));
     ids.forEach((id, i) => {
       const prev = order[order.indexOf(id) - 1];
+      const [body] = bodies.slice(i, i + 1);
+      assert(body !== undefined);
       if (i && ids[i - 1] === prev) {
-        assert.deepEqual(bodies[i]!.previous_request_ids, [`request-${i}`]);
-        assert.equal(bodies[i]!.previous_text, undefined);
+        assert.deepEqual(body.previous_request_ids, [`request-${i}`]);
+        assert.equal(body.previous_text, undefined);
       } else {
-        assert.equal(bodies[i]!.previous_request_ids, undefined);
-        assert.equal(bodies[i]!.previous_text, blocks[prev!]);
+        assert.equal(body.previous_request_ids, undefined);
+        assert.equal(body.previous_text, prev === undefined ? undefined : blocks[prev]);
       }
     });
   });
@@ -167,10 +170,11 @@ await test('first/last block boundaries and missing previous request ID fall bac
   assert.equal(requestBody(blocks, '0m').previous_text, undefined);
   assert.equal(requestBody(blocks, '0m').previous_request_ids, undefined);
   assert.equal(requestBody(blocks, '6').next_text, undefined);
-  assert.equal(requestBody(blocks, '3', { id: '2', requestId: null! }).previous_text, blocks['2']);
+  assert.equal(requestBody(blocks, '3', { id: '2', requestId: '' }).previous_text, blocks['2']);
   const long = { '1': 'a'.repeat(450), '2': 'middle', '3': 'b'.repeat(450) };
-  assert.equal(requestBody(long, '2').previous_text!.length, 400);
-  assert.equal(requestBody(long, '2').next_text!.length, 400);
+  const padded = requestBody(long, '2');
+  assert.equal(padded.previous_text?.length, 400);
+  assert.equal(padded.next_text?.length, 400);
 });
 
 for (const fault of ['throw', 'missing ID', 'wrong alignment']) {
@@ -184,10 +188,10 @@ for (const fault of ['throw', 'missing ID', 'wrong alignment']) {
           if (fault === 'throw') throw new Error('offline failure');
           return response(
             fault === 'wrong alignment' ? 'Wrong.' : body.text,
-            fault === 'missing ID' ? null! : 'request-test',
+            fault === 'missing ID' ? '' : 'request-test',
           );
         },
-        log: () => {},
+        log: () => undefined,
       }),
     );
     assert.deepEqual(readdirSync(f.outDir), []);

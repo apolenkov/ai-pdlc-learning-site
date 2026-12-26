@@ -6,6 +6,7 @@ import {
   isClosingTag,
   tagName,
 } from '../../../docs/pages/sdlc-development/guides/renderer/text/html-text.ts';
+import { withoutElements } from '../../lib/html-text.ts';
 import { planLearningSite } from '../build/build-learning-pages.ts';
 
 /** Elements that a screen reader lists as areas of a page when they are named or always. */
@@ -36,7 +37,7 @@ const textOf = (tokens: readonly string[], id: string): string => {
 
 /** "role: name" of every area of the page; a section without a name is not an area. */
 const areasOf = (html: string): string[] => {
-  const tokens = htmlTokens(html.replaceAll(/<(script|style|svg|template)\b[\s\S]*?<\/\1>/giu, ''));
+  const tokens = htmlTokens(withoutElements(html, ['script', 'style', 'svg', 'template']));
   return tokens.flatMap((tag) => {
     if (isClosingTag(tag)) return [];
     const role = attribute(tag, 'role') ?? AREAS.get(tagName(tag));

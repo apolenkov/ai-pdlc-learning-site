@@ -5,6 +5,10 @@
     border-block-start: 1px solid var(--course-line);
   }
 
+  .section + .section {
+    margin-block-start: 16px;
+  }
+
   .poster + .section,
   .poster + .hero-media + .section {
     border-block-start: 0;
@@ -27,7 +31,7 @@
   }
 
   .pair > div:first-child .note {
-    margin-block-start: 4px;
+    margin-block-start: 8px;
   }
 
   @media (width < 480px) {
@@ -49,13 +53,13 @@
 
   .rows {
     display: grid;
-    gap: 0;
+    gap: 16px 0;
     list-style: none;
   }
 
   .row {
     display: grid;
-    gap: 4px;
+    gap: 8px;
     padding-block: 24px;
     border-block-start: 1px solid var(--course-line);
   }

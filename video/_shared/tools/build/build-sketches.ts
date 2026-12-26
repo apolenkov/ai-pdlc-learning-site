@@ -46,7 +46,7 @@ const names = () => {
 const minify = (s: string) => s.replace(/>\s+</g, '><').trim();
 
 /** The text of kit/sketches.js comes from "sketch name, SVG path" pairs in the given order. */
-export const bundle = (sketches: [name: string, file: string][]) =>
+export const bundle = (sketches: [name: string, file: string][]): string =>
   '/* GENERATED: node tools/build-sketches.ts from assets/sketches/*.svg. Do not edit by hand. */\n' +
   'window.SKETCHES = {\n' +
   sketches
@@ -56,7 +56,7 @@ export const bundle = (sketches: [name: string, file: string][]) =>
     )
     .join(',\n') +
   '\n};\n';
-export const sketchesJs = () => bundle(names().map((n) => [n, `${dir}/${n}.svg`]));
+export const sketchesJs = (): string => bundle(names().map((n) => [n, `${dir}/${n}.svg`]));
 
 function sheet(file: string) {
   const tmp = `${dir}/.contact-sheet.html`;
@@ -72,8 +72,11 @@ function sheet(file: string) {
     tmp,
     `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#0f1115}body{width:1920px;height:1080px;box-sizing:border-box;padding:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-content:center}div{background:#171a21;border-radius:16px;overflow:hidden}img{display:block;width:100%;aspect-ratio:4/3}</style>${cells}`,
   );
+  const envChrome = process.env.CHROME;
   const chrome =
-    process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+    envChrome === undefined || envChrome === ''
+      ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+      : envChrome;
   try {
     execFileSync(
       chrome,
@@ -98,7 +101,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   console.log(`kit/sketches.js: ${names().length} скетчей`);
   const arg = process.argv.find((a) => a.startsWith('--sheet'));
   if (arg) {
-    const file = arg.split('=')[1] || 'contact-sheet.png';
+    const sheetArg = arg.split('=')[1];
+    const file = sheetArg === undefined || sheetArg === '' ? 'contact-sheet.png' : sheetArg;
     sheet(file);
     console.log(`assets/sketches/${file}`);
   }

@@ -44,21 +44,24 @@ if (probe(a) < segment || probe(b) < segment)
 
 const cycle = 2 * segment - fade;
 const count = Math.max(1, Math.ceil((duration - fade) / (cycle - fade)));
-const parts = [
-  `[0:a]atrim=0:${segment},asetpts=PTS-STARTPTS,aformat=channel_layouts=stereo,aresample=48000[a]`,
-  `[1:a]atrim=0:${segment},asetpts=PTS-STARTPTS,aformat=channel_layouts=stereo,aresample=48000[b]`,
-  `[a][b]acrossfade=d=${fade}:c1=tri:c2=tri[cycle]`,
-];
-if (count > 1)
-  parts.push(
-    `[cycle]asplit=${count}${Array.from({ length: count }, (_, i) => `[c${i}]`).join('')}`,
-  );
-let last = count > 1 ? 'c0' : 'cycle';
-for (let i = 1; i < count; i++) {
-  parts.push(`[${last}][c${i}]acrossfade=d=${fade}:c1=tri:c2=tri[j${i}]`);
-  last = `j${i}`;
-}
-parts.push(`[${last}]atrim=0:${duration},asetpts=PTS-STARTPTS,loudnorm=I=-35:TP=-3:LRA=11[bed]`);
+const cycleParts = (): string[] => {
+  const parts = [
+    `[0:a]atrim=0:${segment},asetpts=PTS-STARTPTS,aformat=channel_layouts=stereo,aresample=48000[a]`,
+    `[1:a]atrim=0:${segment},asetpts=PTS-STARTPTS,aformat=channel_layouts=stereo,aresample=48000[b]`,
+    `[a][b]acrossfade=d=${fade}:c1=tri:c2=tri[cycle]`,
+  ];
+  if (count > 1)
+    parts.push(
+      `[cycle]asplit=${count}${Array.from({ length: count }, (_, i) => `[c${i}]`).join('')}`,
+    );
+  let last = count > 1 ? 'c0' : 'cycle';
+  for (let i = 1; i < count; i++) {
+    parts.push(`[${last}][c${i}]acrossfade=d=${fade}:c1=tri:c2=tri[j${i}]`);
+    last = `j${i}`;
+  }
+  parts.push(`[${last}]atrim=0:${duration},asetpts=PTS-STARTPTS,loudnorm=I=-35:TP=-3:LRA=11[bed]`);
+  return parts;
+};
 const run = spawnSync(
   'ffmpeg',
   [
@@ -71,7 +74,7 @@ const run = spawnSync(
     '-i',
     b,
     '-filter_complex',
-    parts.join(';'),
+    cycleParts().join(';'),
     '-map',
     '[bed]',
     '-c:a',
@@ -80,7 +83,7 @@ const run = spawnSync(
   ],
   { encoding: 'utf8' },
 );
-if (run.status !== 0) throw new Error(run.stderr || `ffmpeg exited ${run.status}`);
+if (run.status !== 0) throw new Error(run.stderr || `ffmpeg exited ${String(run.status)}`);
 const measure = spawnSync(
   'ffmpeg',
   ['-hide_banner', '-nostats', '-i', out, '-af', 'ebur128=peak=true', '-f', 'null', '-'],
@@ -89,7 +92,7 @@ const measure = spawnSync(
 if (measure.status !== 0) throw new Error(measure.stderr || 'ebur128 failed');
 const measured = Number([...measure.stderr.matchAll(/I:\s+(-?[\d.]+) LUFS/g)].at(-1)?.[1]);
 if (!Number.isFinite(measured)) throw new Error('ebur128 did not report integrated loudness');
-if (Math.abs(measured + 35) > 0.1) {
+const levelToTarget = (): void => {
   const levelled = `${out}.level.wav`;
   try {
     const adjust = spawnSync(
@@ -113,7 +116,8 @@ if (Math.abs(measured + 35) > 0.1) {
   } finally {
     rmSync(levelled, { force: true });
   }
-}
+};
+if (Math.abs(measured + 35) > 0.1) levelToTarget();
 console.log(
   `bed-loop: ${duration}s, ${count} cycles, ${segment}s A→B, ${fade}s crossfades → ${out}`,
 );

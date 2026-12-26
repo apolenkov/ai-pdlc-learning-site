@@ -12,15 +12,51 @@ import {
 } from '../../release/video-manifest.ts';
 
 const exec = promisify(execFile);
-const TIME = /^(\d{2}):([0-5]\d):([0-5]\d)\.(\d{3}) --> (\d{2}):([0-5]\d):([0-5]\d)\.(\d{3})$/u;
+const TIME =
+  /^(?<sh>\d{2}):(?<sm>[0-5]\d):(?<ss>[0-5]\d)\.(?<sms>\d{3}) --> (?<eh>\d{2}):(?<em>[0-5]\d):(?<es>[0-5]\d)\.(?<ems>\d{3})$/u;
+const SECONDS_PER_HOUR = 3600;
+const SECONDS_PER_MINUTE = 60;
+const MS_PER_SECOND = 1000;
+/** Chapter boundaries and cue times are compared and printed to milliseconds. */
+const TIME_PRECISION_DIGITS = 3;
+/** Cue and chapter times may differ by no more than one millisecond. */
+const BOUNDARY_TOLERANCE = 0.001;
+/** The landing route has five voiced scenes with alignment in vo-en. */
+const LANDING_VO_SCENES = 5;
+/** `slug.en.vtt`: the clip folder is the second path segment from the end. */
+const FOLDER_SEGMENT = -2;
 interface Cue {
   start: number;
   end: number;
   text: string;
 }
 
-const seconds = (hours: string, minutes: string, secondsPart: string, millis: string): number =>
-  Number(hours) * 3600 + Number(minutes) * 60 + Number(secondsPart) + Number(millis) / 1000;
+const secondsText = (value: number): string => value.toFixed(TIME_PRECISION_DIGITS);
+
+const startAndEnd = (
+  groups: Readonly<Record<string, string | undefined>>,
+): {
+  start: number;
+  end: number;
+} => {
+  const at = (name: string): number => {
+    const part = groups[name];
+    assert.ok(part !== undefined, `Timestamp is missing the part ${name}`);
+    return Number(part);
+  };
+  return {
+    start:
+      at('sh') * SECONDS_PER_HOUR +
+      at('sm') * SECONDS_PER_MINUTE +
+      at('ss') +
+      at('sms') / MS_PER_SECOND,
+    end:
+      at('eh') * SECONDS_PER_HOUR +
+      at('em') * SECONDS_PER_MINUTE +
+      at('es') +
+      at('ems') / MS_PER_SECOND,
+  };
+};
 
 const parseCues = (contents: string, path: string): Cue[] =>
   contents
@@ -34,8 +70,7 @@ const parseCues = (contents: string, path: string): Cue[] =>
       const match = TIME.exec(lines[timingIndex] ?? '');
       assert.ok(match, `${path} cue ${index + 1}: malformed timestamp`);
       return {
-        start: seconds(match[1]!, match[2]!, match[3]!, match[4]!),
-        end: seconds(match[5]!, match[6]!, match[7]!, match[8]!),
+        ...startAndEnd(match.groups ?? {}),
         text: lines
           .slice(timingIndex + 1)
           .join(' ')
@@ -44,20 +79,25 @@ const parseCues = (contents: string, path: string): Cue[] =>
       };
     });
 
-export const checkVisualChapterBounds = (
+interface ChapterBoundsCheck {
+  readonly track: string;
+  readonly slug: string;
+  readonly russian: Cue[];
+  readonly english: Cue[];
+  readonly chapters: Record<string, unknown>[];
+  readonly duration: number;
+}
+
+const chapterName = (chapters: readonly Record<string, unknown>[], index: number): string => {
+  const name = chapters[index]?.chapter ?? chapters[index]?.title;
+  return typeof name === 'string' ? name : `#${index + 1}`;
+};
+
+const visualChapterStarts = (
+  chapters: readonly Record<string, unknown>[],
   track: string,
   slug: string,
-  russian: Cue[],
-  english: Cue[],
-  chapters: Record<string, unknown>[],
-  duration: number,
-): void => {
-  assert.equal(
-    english.length,
-    russian.length,
-    `${track} (${slug}): cue count differs from Russian source`,
-  );
-  assert.ok(chapters.length > 0, `${track} (${slug}): no visual chapters`);
+): number[] => {
   const starts = chapters.map((chapter, index) => {
     assert.ok(
       typeof chapter.start === 'number' && Number.isFinite(chapter.start),
@@ -65,40 +105,79 @@ export const checkVisualChapterBounds = (
     );
     return chapter.start;
   });
-  for (let index = 1; index < starts.length; index++)
+  starts.slice(1).forEach((start, offset) => {
+    const previous = starts[offset];
     assert.ok(
-      starts[index]! > starts[index - 1]!,
-      `${track} (${slug}): visual chapter ${index + 1} start is not after the previous chapter`,
+      previous !== undefined,
+      `${track} (${slug}): visual chapter ${offset + 1} has no start`,
     );
+    assert.ok(
+      start > previous,
+      `${track} (${slug}): visual chapter ${offset + 2} start is not after the previous chapter`,
+    );
+  });
+  return starts;
+};
 
-  const label = (index: number): string => {
-    const name = chapters[index]?.chapter ?? chapters[index]?.title;
-    return typeof name === 'string' ? name : `#${index + 1}`;
-  };
-  const tolerance = 0.001;
-  let chapterIndex = 0;
-  for (const [index, sourceCue] of russian.entries()) {
-    while (chapterIndex + 1 < starts.length && sourceCue.start >= starts[chapterIndex + 1]!)
-      chapterIndex++;
-    const chapterStart = starts[chapterIndex]!;
-    const nextStart = starts[chapterIndex + 1];
-    const upperBound = nextStart ?? duration;
-    const cue = english[index]!;
-    const chapterLabel = label(chapterIndex);
-    if (cue.start < chapterStart - tolerance)
-      assert.fail(
-        `${track} (${slug}) cue ${index + 1}: starts at ${cue.start.toFixed(3)} before visual chapter "${chapterLabel}" start boundary ${chapterStart.toFixed(3)} s`,
-      );
-    if (cue.end > upperBound + tolerance) {
-      const boundary =
+interface CueChapterPlacement {
+  readonly track: string;
+  readonly slug: string;
+  readonly chapters: readonly Record<string, unknown>[];
+  readonly english: readonly Cue[];
+  readonly starts: readonly number[];
+  readonly duration: number;
+  readonly chapterIndex: number;
+  readonly index: number;
+}
+
+const assertCueInsideChapter = (placement: CueChapterPlacement): void => {
+  const { track, slug, chapters, english, starts, duration, chapterIndex, index } = placement;
+  const cue = english[index];
+  assert.ok(cue, `${track} (${slug}) cue ${index + 1}: missing English cue`);
+  const chapterStart = starts[chapterIndex] ?? Number.NaN;
+  const nextStart = starts[chapterIndex + 1];
+  const upperBound = nextStart ?? duration;
+  if (cue.start < chapterStart - BOUNDARY_TOLERANCE)
+    assert.fail(
+      `${track} (${slug}) cue ${index + 1}: starts at ${secondsText(cue.start)} before visual chapter "${chapterName(chapters, chapterIndex)}" start boundary ${secondsText(chapterStart)} s`,
+    );
+  if (cue.end > upperBound + BOUNDARY_TOLERANCE)
+    assert.fail(
+      `${track} (${slug}) cue ${index + 1}: ends at ${secondsText(cue.end)} past ${
         nextStart === undefined
-          ? `manifest.duration ${duration.toFixed(3)} s after final visual chapter "${chapterLabel}"`
-          : `next visual chapter "${label(chapterIndex + 1)}" start boundary ${upperBound.toFixed(3)} s`;
-      assert.fail(
-        `${track} (${slug}) cue ${index + 1}: ends at ${cue.end.toFixed(3)} past ${boundary}`,
-      );
-    }
-  }
+          ? `manifest.duration ${secondsText(duration)} s after final visual chapter "${chapterName(chapters, chapterIndex)}"`
+          : `next visual chapter "${chapterName(chapters, chapterIndex + 1)}" start boundary ${secondsText(upperBound)} s`
+      }`,
+    );
+};
+
+export const checkVisualChapterBounds = (check: ChapterBoundsCheck): void => {
+  const { track, slug, russian, english, chapters, duration } = check;
+  assert.equal(
+    english.length,
+    russian.length,
+    `${track} (${slug}): cue count differs from Russian source`,
+  );
+  assert.ok(chapters.length > 0, `${track} (${slug}): no visual chapters`);
+  const starts = visualChapterStarts(chapters, track, slug);
+  let chapterIndex = 0;
+  russian.forEach((sourceCue, index) => {
+    while (
+      chapterIndex + 1 < starts.length &&
+      sourceCue.start >= (starts[chapterIndex + 1] ?? Number.NEGATIVE_INFINITY)
+    )
+      chapterIndex++;
+    assertCueInsideChapter({
+      track,
+      slug,
+      chapters,
+      english,
+      starts,
+      duration,
+      chapterIndex,
+      index,
+    });
+  });
 };
 
 const checkTimingBounds = (path: string, cues: Cue[], duration: number): void => {
@@ -125,7 +204,7 @@ const checkEnglishLandingTrack = async (track: string, temporary: string): Promi
     `${source}/film/scenes.json`,
     `${source}/film/tools/make-en-vtt.ts`,
     ...Array.from(
-      { length: 5 },
+      { length: LANDING_VO_SCENES },
       (_, index) =>
         `${source}/film/assets/vo-en/scene-${String(index + 1).padStart(2, '0')}.alignment.json`,
     ),
@@ -175,7 +254,14 @@ const checkCaptionVariant = async (
   const russian = parseCues(await readFile(russianPath, 'utf8'), russianPath);
   const chaptersPath = join(videoDir, `${slug}.chapters.json`);
   const chapters = await parsedChapters(chaptersPath);
-  checkVisualChapterBounds(variantPath, slug, russian, variant, chapters, duration);
+  checkVisualChapterBounds({
+    track: variantPath,
+    slug,
+    russian,
+    english: variant,
+    chapters,
+    duration,
+  });
   return variantPath;
 };
 
@@ -224,26 +310,25 @@ export const checkEnglishTracks = async (
     assert.ok(englishTracks.includes(variant), `${variant}: manifest variant is not in Git`);
 
   for (const track of englishTracks) {
-    if (localizedVariants.has(track)) continue;
-    if (track === 'video/landing-route/landing-route.en.vtt') {
+    if (track === 'video/landing-route/landing-route.en.vtt')
       await checkEnglishLandingTrack(track, temporary);
-      continue;
+    else if (!localizedVariants.has(track)) {
+      const file = track.split('/').at(-1) ?? '';
+      const slug = track.split('/').at(FOLDER_SEGMENT) ?? '';
+      assert.ok(
+        file === `${slug}.en.vtt` || file === `${slug}.chapters.en.vtt`,
+        `${track}: English VTT is neither the baseline track nor a manifest-declared variant`,
+      );
+      const source = track.replace(/\.en\.vtt$/u, '.vtt');
+      const english = parseCues(await readFile(track, 'utf8'), track);
+      const russian = parseCues(await readFile(source, 'utf8'), source);
+      assert.ok(english.length > 0, `${track}: no timed captions`);
+      assert.deepEqual(
+        english.map(({ start, end }) => [start, end]),
+        russian.map(({ start, end }) => [start, end]),
+        `${track}: baseline cue timing differs from source`,
+      );
     }
-    const file = track.split('/').at(-1) ?? '';
-    const slug = track.split('/').at(-2) ?? '';
-    assert.ok(
-      file === `${slug}.en.vtt` || file === `${slug}.chapters.en.vtt`,
-      `${track}: English VTT is neither the baseline track nor a manifest-declared variant`,
-    );
-    const source = track.replace(/\.en\.vtt$/u, '.vtt');
-    const english = parseCues(await readFile(track, 'utf8'), track);
-    const russian = parseCues(await readFile(source, 'utf8'), source);
-    assert.ok(english.length > 0, `${track}: no timed captions`);
-    assert.deepEqual(
-      english.map(({ start, end }) => [start, end]),
-      russian.map(({ start, end }) => [start, end]),
-      `${track}: baseline cue timing differs from source`,
-    );
   }
 
   const englishChapterFiles = (await exec('git', ['ls-files', '--', '*.chapters.en.json'])).stdout

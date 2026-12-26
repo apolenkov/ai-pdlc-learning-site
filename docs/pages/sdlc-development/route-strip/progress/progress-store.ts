@@ -40,7 +40,10 @@ export type StorageArea = Readonly<{
 
 export const safeStorage = (): Storage | null => {
   try {
-    return globalThis.localStorage ?? null;
+    // Where the platform has no localStorage at all the global is undefined, and callers
+    // compare the result with null: the contract stays `Storage | null`.
+    const host: { localStorage?: Storage | null } = globalThis;
+    return host.localStorage ?? null;
   } catch {
     return null;
   }
@@ -84,15 +87,19 @@ const removeStored = (store: StorageArea | null, key: string): StoreResult<null>
   }
 };
 
+const collectKeys = (store: StorageArea): string[] => {
+  const keys: string[] = [];
+  for (let index = 0; index < store.length; index += 1) {
+    const key = store.key(index);
+    if (key !== null) keys.push(key);
+  }
+  return keys;
+};
+
 const listKeys = (store: StorageArea | null): StoreResult<readonly string[]> => {
   if (!store) return blockedResult([]);
   try {
-    const keys: string[] = [];
-    for (let index = 0; index < store.length; index += 1) {
-      const key = store.key(index);
-      if (key !== null) keys.push(key);
-    }
-    return okResult(keys);
+    return okResult(collectKeys(store));
   } catch {
     return blockedResult([]);
   }
@@ -126,26 +133,53 @@ const saveValue = <T>(spec: ValueSpec<T>, store: StorageArea | null, value: T): 
   return okResult(stored);
 };
 
+/** What a load needs to read, merge and store one kind of progress value. */
+interface LoadContext<T> {
+  spec: ValueSpec<T>;
+  store: StorageArea | null;
+}
+
+/** One legacy key during load: skip it, merge it into the current value, or stop with a result. */
+type LoadStep<T> =
+  | Readonly<{ kind: 'skip' }>
+  | Readonly<{ kind: 'merged'; value: T }>
+  | Readonly<{ kind: 'result'; result: StoreResult<T> }>;
+
+const mergeLegacy = <T>(ctx: LoadContext<T>, key: string, current: T): LoadStep<T> => {
+  const raw = readStored(ctx.store, key);
+  if (!raw.ok) return { kind: 'result', result: blockedResult(current) };
+  if (raw.value === null) return { kind: 'skip' };
+  const legacy = ctx.spec.parseLegacy(raw.value);
+  if (legacy === null) return { kind: 'skip' };
+  const merged = ctx.spec.merge(current, legacy);
+  const saved = saveValue(ctx.spec, ctx.store, merged);
+  if (!saved.ok) return { kind: 'result', result: failedResult(saved.reason, merged) };
+  const removed = removeStored(ctx.store, key);
+  if (!removed.ok) return { kind: 'result', result: failedResult(removed.reason, merged) };
+  return { kind: 'merged', value: merged };
+};
+
+const mergeLegacyKeys = <T>(
+  ctx: LoadContext<T>,
+  keys: readonly string[],
+  start: T,
+): StoreResult<T> => {
+  let current = start;
+  for (const key of keys) {
+    const step = mergeLegacy(ctx, key, current);
+    if (step.kind === 'result') return step.result;
+    if (step.kind === 'merged') current = step.value;
+  }
+  return okResult(current);
+};
+
 const loadValue = <T>(spec: ValueSpec<T>, store: StorageArea | null): StoreResult<T> => {
   const base = readValue(spec, store);
   if (!base.ok) return base;
-  let current = base.value;
   const keys = listKeys(store);
-  if (!keys.ok) return blockedResult(current);
-  for (const key of keys.value.filter(spec.isLegacyKey).sort()) {
-    const raw = readStored(store, key);
-    if (!raw.ok) return blockedResult(current);
-    if (raw.value === null) continue;
-    const legacy = spec.parseLegacy(raw.value);
-    if (!legacy) continue;
-    const merged = spec.merge(current, legacy);
-    const saved = saveValue(spec, store, merged);
-    if (!saved.ok) return failedResult(saved.reason, merged);
-    const removed = removeStored(store, key);
-    if (!removed.ok) return failedResult(removed.reason, merged);
-    current = merged;
-  }
-  return okResult(current);
+  if (!keys.ok) return blockedResult(base.value);
+  const ctx = { spec, store };
+  return mergeLegacyKeys(ctx, keys.value.filter(spec.isLegacyKey).sort(), base.value);
 };
 
 const legacyProgress = (raw: string): Progress | null => {

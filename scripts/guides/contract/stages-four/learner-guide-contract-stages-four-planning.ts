@@ -1,19 +1,12 @@
 import assert from 'node:assert/strict';
 
-import type { LearnerGuide, LearnerGuides } from '../../../learner-guide-types.ts';
+import type { LearnerGuide, LearnerGuides, LearnerStep } from '../../../learner-guide-types.ts';
 import { checkTexts } from '../../check-texts.ts';
 import { pairViolations } from '../../rules/course-rules-test-support.ts';
 import { collapsedAction, examples } from '../learner-guide-contract-common.ts';
 
-const assertStageFourBranch = (
-  fourth: LearnerGuide,
-  fourthText: string,
-  fourthEntryActions: string,
-): void => {
-  const fourthBranch = fourth.steps.find((step) =>
-    step.title.startsWith('Создайте ветку для требований'),
-  );
-  assert.ok(fourthBranch, 'step 5 branch step is missing');
+/** The three branch actions pair the UI route, the terminal command and the expected result. */
+const assertStageFourBranchPairing = (fourthBranch: LearnerStep): void => {
   const [creation, verification, continuation] = fourthBranch.actions;
   assert.match(
     creation ?? '',
@@ -35,23 +28,27 @@ const assertStageFourBranch = (
     /В VS Code:[\s\S]*той же папки требований[\s\S]*Для продолжения диалога в Kilo команда Git не нужна/u,
     'step 5 must resume the same session without inventing a Git command',
   );
+};
+
+/** The commands of one action: at most one, without chained shell operators. */
+const assertActionCommandTexts = (commands: RegExpExecArray[]): void => {
+  assert.ok(commands.length <= 1, 'step 5 branch actions must contain at most one command');
+  const texts = commands
+    .map(([, command]) => command)
+    .filter((command): command is string => command !== undefined);
+  for (const command of texts)
+    assert.doesNotMatch(command.replaceAll(/&(?:lt|gt);/gu, ''), /\n|;|&&/u);
+};
+
+/** Each branch action carries at most one command, without chained shell operators. */
+const assertStageFourBranchActions = (fourthBranch: LearnerStep): void => {
   assert.deepEqual(pairViolations({ steps: [fourthBranch] }), []);
-  for (const action of fourthBranch.actions) {
-    const commands = [...action.matchAll(/<pre><code>([\s\S]*?)<\/code><\/pre>/gu)];
-    assert.ok(commands.length <= 1, 'step 5 branch actions must contain at most one command');
-    for (const [, command] of commands)
-      assert.doesNotMatch(command!.replaceAll(/&(?:lt|gt);/gu, ''), /\n|;|&&/u);
-  }
-  assert.doesNotMatch(
-    fourthBranch.advanced ?? '',
-    /git switch|git status/u,
-    'step 5 must not repeat the completed branch actions in a separate terminal route',
-  );
-  assert.doesNotMatch(
-    examples(fourthBranch),
-    /git switch|git status --short --branch/u,
-    'step 5 analyst branch commands must not render as a visible terminal example',
-  );
+  for (const action of fourthBranch.actions)
+    assertActionCommandTexts([...action.matchAll(/<pre><code>([\s\S]*?)<\/code><\/pre>/gu)]);
+};
+
+/** The planning context keeps both active Changes, the issued base and the pinned service. */
+const assertStageFourBranchContext = (fourthText: string): void => {
   for (const change of ['add-reset-and-years-term', 'add-payment-summary']) {
     assert.ok(fourthText.includes(change), `step 5 must preserve active ${change}`);
   }
@@ -70,6 +67,10 @@ const assertStageFourBranch = (
     /пустом наборе основных спецификаций/iu,
     'step 5 must accept empty main specs',
   );
+};
+
+/** The fork clone route stands before the project setup skill in the command stream. */
+const assertStageFourSkillOrder = (fourth: LearnerGuide, fourthEntryActions: string): void => {
   const commandStream = [fourthEntryActions, ...fourth.steps.map(examples)].join('\n');
   const positions = [/скопируйте свой форк/iu, /setup-analysis-workspace/u].map((pattern) =>
     commandStream.search(pattern),
@@ -78,17 +79,40 @@ const assertStageFourBranch = (
     positions.every((index) => index >= 0),
     'step 5 needs the fork clone route and the project setup skill',
   );
+  const [clonePosition, skillPosition] = positions;
   assert.ok(
-    positions.every((index, i) => i === 0 || index > positions[i - 1]!),
+    clonePosition !== undefined && skillPosition !== undefined && clonePosition < skillPosition,
     'step 5 order must be clone → project setup skill',
   );
 };
 
-const assertStageFourScenarios = (
-  guides: LearnerGuides,
+const assertStageFourBranch = (
   fourth: LearnerGuide,
   fourthText: string,
+  fourthEntryActions: string,
 ): void => {
+  const fourthBranch = fourth.steps.find((step) =>
+    step.title.startsWith('Создайте ветку для требований'),
+  );
+  assert.ok(fourthBranch, 'step 5 branch step is missing');
+  assertStageFourBranchPairing(fourthBranch);
+  assertStageFourBranchActions(fourthBranch);
+  assert.doesNotMatch(
+    fourthBranch.advanced ?? '',
+    /git switch|git status/u,
+    'step 5 must not repeat the completed branch actions in a separate terminal route',
+  );
+  assert.doesNotMatch(
+    examples(fourthBranch),
+    /git switch|git status --short --branch/u,
+    'step 5 analyst branch commands must not render as a visible terminal example',
+  );
+  assertStageFourBranchContext(fourthText);
+  assertStageFourSkillOrder(fourth, fourthEntryActions);
+};
+
+/** The three teaching steps carry the agreed inclusive amount bounds. */
+const assertStageFourAmountBounds = (fourth: LearnerGuide): void => {
   for (const title of [
     'Откройте задачу шага 5',
     'Обсудите требование с моделью вопросами',
@@ -108,6 +132,10 @@ const assertStageFourScenarios = (
         'step 5 grill keeps the agreed inclusive amount bounds',
       );
   }
+};
+
+/** The effective scenario inventory is explained, never counted as a fixed quota. */
+const assertStageFourScenarioInventory = (fourthText: string): void => {
   assert.match(
     fourthText,
     /неизменённ(?:ые|ых)\s*\+\s*заменённ(?:ые|ых)\s*\+\s*нов(?:ые|ых)\s+сценар/iu,
@@ -128,6 +156,15 @@ const assertStageFourScenarios = (
     /повтор[ёе]нн(?:ые|ых)\s+MODIFIED-блоки/iu,
     'step 5 must avoid duplicate counting via repeated MODIFIED blocks',
   );
+};
+
+const assertStageFourScenarios = (
+  guides: LearnerGuides,
+  fourth: LearnerGuide,
+  fourthText: string,
+): void => {
+  assertStageFourAmountBounds(fourth);
+  assertStageFourScenarioInventory(fourthText);
   const fourthChecklist = checkTexts(guides['3-star']).join(' ');
   assert.match(
     fourthChecklist,
@@ -146,12 +183,8 @@ const assertStageFourScenarios = (
   );
 };
 
-const assertStageFourSave = (fourth: LearnerGuide): void => {
-  const fourthSave = fourth.steps.find((step) => step.title.startsWith('Сохраните запрос'));
-  assert.ok(fourthSave, 'step 5 save step is missing');
-  const fourthSaveVisible = fourthSave.actions
-    .filter((action) => !collapsedAction(action))
-    .join('\n');
+/** The visible route limits staging to the two planning paths and names the fork. */
+const assertStageFourSaveStaging = (fourthSaveVisible: string): void => {
   assert.match(
     fourthSaveVisible,
     /Source Control[\s\S]*openspec\/changes\/limit-credit-amount[\s\S]*docs\/course\/requirements-traceability\.md/u,
@@ -167,6 +200,10 @@ const assertStageFourSave = (fourth: LearnerGuide): void => {
     /origin[^.]{0,80}ваш\p{L}* форк\p{L}*|origin[^.]{0,40}for?k/iu,
     'step 5 visible route names the learner fork as origin',
   );
+};
+
+/** The visible route forbids main as the base and a silent force push. */
+const assertStageFourSaveBranchRules = (fourthSaveVisible: string): void => {
   assert.match(
     fourthSaveVisible,
     /IMPORT_BASE_BRANCH[\s\S]{0,80}не main/iu,
@@ -177,6 +214,10 @@ const assertStageFourSave = (fourth: LearnerGuide): void => {
     /принудительную отправку[^.]{0,80}останов/iu,
     'step 5 visible route must stop instead of accepting a force push',
   );
+};
+
+/** One Reviewer, distinct comment roles and re-review of the current MR head. */
+const assertStageFourSaveReviewers = (fourthSaveVisible: string): void => {
   assert.match(
     fourthSaveVisible,
     /одного Reviewer[\s\S]*владельца продукта[\s\S]*список обязательных комментариев:[\s\S]*аналитик[\s\S]*техлид[\s\S]*архитектор[\s\S]*@-упоминаниями/u,
@@ -192,7 +233,10 @@ const assertStageFourSave = (fourth: LearnerGuide): void => {
     /проверка моделью не считается одобрением человека/iu,
     'step 5 AI review must not count as human approval',
   );
-  assert.deepEqual(pairViolations({ steps: [fourthSave] }), [], 'step 5 save actions are paired');
+};
+
+/** The visible route orders staging, diff, commit, push, MR, approval and merge; the terminal keeps them too. */
+const assertStageFourSaveTerminal = (fourthSave: LearnerStep, fourthSaveVisible: string): void => {
   assert.match(
     fourthSaveVisible,
     /Stage Changes[\s\S]*В терминале:<pre><code>git add openspec\/changes\/limit-credit-amount[\s\S]*git diff --cached[\s\S]*Commit[\s\S]*git commit -m[\s\S]*Push[\s\S]*git push -u origin[\s\S]*New merge request[\s\S]*Approve[\s\S]*Merge/u,
@@ -220,12 +264,33 @@ const assertStageFourSave = (fourth: LearnerGuide): void => {
   );
 };
 
-export const assertStageFourPlanning = (
-  guides: LearnerGuides,
-  fourth: LearnerGuide,
-  fourthText: string,
-  fourthEntryActions: string,
-): void => {
+const assertStageFourSave = (fourth: LearnerGuide): void => {
+  const fourthSave = fourth.steps.find((step) => step.title.startsWith('Сохраните запрос'));
+  assert.ok(fourthSave, 'step 5 save step is missing');
+  const fourthSaveVisible = fourthSave.actions
+    .filter((action) => !collapsedAction(action))
+    .join('\n');
+  assertStageFourSaveStaging(fourthSaveVisible);
+  assertStageFourSaveBranchRules(fourthSaveVisible);
+  assertStageFourSaveReviewers(fourthSaveVisible);
+  assert.deepEqual(pairViolations({ steps: [fourthSave] }), [], 'step 5 save actions are paired');
+  assertStageFourSaveTerminal(fourthSave, fourthSaveVisible);
+};
+
+/** Everything step 5 planning needs: the guide data, the guide and the entry actions read first. */
+interface StageFourContext {
+  guides: LearnerGuides;
+  fourth: LearnerGuide;
+  fourthText: string;
+  fourthEntryActions: string;
+}
+
+export const assertStageFourPlanning = ({
+  guides,
+  fourth,
+  fourthText,
+  fourthEntryActions,
+}: StageFourContext): void => {
   assertStageFourBranch(fourth, fourthText, fourthEntryActions);
   assertStageFourScenarios(guides, fourth, fourthText);
   assertStageFourSave(fourth);

@@ -48,7 +48,8 @@ function leadingImports(css: string): string[] {
   // CSS ignores imports after the first style rule. Count only the leading block.
   const rule = /^@import\s+(?:url\(\s*(["']?)([^"'()\s]+)\1\s*\)|(["'])([^"']+)\3)\s*;/iu;
   for (let match = rule.exec(rest); match; match = rule.exec(rest)) {
-    imports.push((match[2] ?? match[4]!).replace(/^\.\//u, ''));
+    // The regular expression makes one of the two alternatives match, so the last default stays out of reach.
+    imports.push((match[2] ?? match[4] ?? '').replace(/^\.\//u, ''));
     rest = rest.slice(match[0].length).trimStart();
   }
   assert.doesNotMatch(rest, /@import\b/iu, 'all part imports must precede the style rules');
@@ -72,28 +73,35 @@ await test('site-nav imports every frame part once before its own rules', async 
   assert.deepEqual(await partFiles(pages, 'site-nav-'), navOrder);
 });
 
+type PlannedEntry = Awaited<ReturnType<typeof planLearningSite>>[number];
+
+/**
+ * One plan entry against the colour-token rule: a css sheet must not import the tokens, and the first
+ * style of a page must be the tokens. True when the page is styled and was checked.
+ */
+const checkPageStyles = (entry: PlannedEntry, published: ReadonlySet<string>): boolean => {
+  if (!('content' in entry) || typeof entry.content !== 'string') return false;
+  if (entry.path.endsWith('.css')) {
+    assert.doesNotMatch(entry.content, /@import[^;]*tokens-base\.css/u, entry.path);
+    return false;
+  }
+  if (!entry.path.endsWith('.html')) return false;
+  const first = /<link rel="stylesheet" href="([^"]+)"|<style\b/u.exec(entry.content);
+  if (!first) return false;
+  const href = first[1] ?? '';
+  const target = new URL(href, `https://site.test/ai-pdlc-learning-site/${entry.path}`).pathname;
+  assert.match(target, /\/tokens-base\.css$/u, entry.path);
+  assert.ok(
+    published.has(target.replace('/ai-pdlc-learning-site/', '')),
+    `${entry.path}: ${target}`,
+  );
+  return true;
+};
+
 await test('every styled page links the colour tokens before any other style', async () => {
   const plan = await planLearningSite();
   const published = new Set(plan.map(({ path }) => path));
-  let styled = 0;
-  for (const entry of plan) {
-    if (!('content' in entry) || typeof entry.content !== 'string') continue;
-    if (entry.path.endsWith('.css')) {
-      assert.doesNotMatch(entry.content, /@import[^;]*tokens-base\.css/u, entry.path);
-      continue;
-    }
-    if (!entry.path.endsWith('.html')) continue;
-    const first = /<link rel="stylesheet" href="([^"]+)"|<style\b/u.exec(entry.content);
-    if (!first) continue;
-    styled += 1;
-    const href = first[1] ?? '';
-    const target = new URL(href, `https://site.test/ai-pdlc-learning-site/${entry.path}`).pathname;
-    assert.match(target, /\/tokens-base\.css$/u, entry.path);
-    assert.ok(
-      published.has(target.replace('/ai-pdlc-learning-site/', '')),
-      `${entry.path}: ${target}`,
-    );
-  }
+  const styled = plan.filter((entry) => checkPageStyles(entry, published)).length;
   assert.ok(styled > 48, `styled pages: ${styled}`);
 });
 

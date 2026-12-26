@@ -164,11 +164,11 @@ test("OpenSpec Store identity is committed and points to this meta repository", 
   assert.match(store, new RegExp(`^id:\\s*${storeId}$`, "m"));
   assert.match(
     store,
-    /remote:\s*https:\/\/github\.com\/apolenkov\/ai-pdlc-learning-stage-4-requirements\.git/,
+    /^remote:\s*https:\/\/github\.com\/apolenkov\/ai-pdlc-learning-stage-4-requirements\.git$/mu,
   );
   assert.match(
     lock,
-    /repository:\s*https:\/\/github\.com\/apolenkov\/ai-pdlc-learning-stage-4-code\.git/u,
+    /^[ \t]*repository:\s*https:\/\/github\.com\/apolenkov\/ai-pdlc-learning-stage-4-code\.git$/mu,
   );
 });
 

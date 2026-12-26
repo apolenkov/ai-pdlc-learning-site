@@ -60,9 +60,10 @@ Screenshots show the interfaces of GitLab, Jira, VS Code, OpenCode and Kilo; ins
 `motion`, `yaml`) carry their own licenses in `package-lock.json`. The course ships under the MIT license
 ([LICENSE](../LICENSE)).
 
-- GSAP 3.14 (the `gsap.min.js` files in the film sources `video/`): third-party GreenSock code under its own
-  license (https://gsap.com/standard-license), MIT does not cover it. GSAP is not part of the course site. The
-  license text and the list of all places are in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+- GSAP 3.14 (the npm package `gsap`, from which film preparation lays `assets/gsap.min.js` into the films):
+  third-party GreenSock code under its own license (https://gsap.com/standard-license), MIT does not cover it.
+  GSAP is not part of the course site. The license text is in
+  [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 - The Inter and JetBrains Mono fonts (SIL OFL 1.1) and the Lucide icons (ISC) in the film sources `video/`: their
   license files sit beside them.
 - Voice-over: ElevenLabs, a paid plan (Starter), commercial license; checked on 12.10.2026, no limits on a public

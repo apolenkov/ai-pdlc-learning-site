@@ -14,20 +14,32 @@ import {
 const exec = promisify(execFile);
 
 await test('negative fixtures reject broken terms, filenames, branches and numbers', () => {
-  assert.throws(() => assertPreservation('OpenSpec', 'Open,Spec', 'comma fixture'));
-  assert.throws(() => assertPreservation('tasks.md', 'task-list.md', 'filename fixture'));
-  assert.throws(() => assertPreservation('main', 'master', 'branch fixture'));
-  assert.throws(() => assertPreservation('6а then 6б', '6b then 6a', 'lettered ID fixture'));
-  assert.throws(() => assertPreservation('100,000', '10,000', 'number fixture'));
-  assert.throws(() => assertPreservation('GitLab GitLab', 'GitLab', 'repeated token fixture'));
-  assert.throws(() =>
+  assert.throws(() => {
+    assertPreservation('OpenSpec', 'Open,Spec', 'comma fixture');
+  });
+  assert.throws(() => {
+    assertPreservation('tasks.md', 'task-list.md', 'filename fixture');
+  });
+  assert.throws(() => {
+    assertPreservation('main', 'master', 'branch fixture');
+  });
+  assert.throws(() => {
+    assertPreservation('6а then 6б', '6b then 6a', 'lettered ID fixture');
+  });
+  assert.throws(() => {
+    assertPreservation('100,000', '10,000', 'number fixture');
+  });
+  assert.throws(() => {
+    assertPreservation('GitLab GitLab', 'GitLab', 'repeated token fixture');
+  });
+  assert.throws(() => {
     assertPreservation(
       'Export the text, then give the model observations.',
       'Give both to the model along with observations.',
       'both without two referents',
       { sourcePrevious: 'Export plain text.', translatedPrevious: 'Export plain text.' },
-    ),
-  );
+    );
+  });
   assertPreservation(
     'Дайте модели экспорт вместе с наблюдениями.',
     'Give both to the model along with the observations.',
@@ -37,14 +49,14 @@ await test('negative fixtures reject broken terms, filenames, branches and numbe
       translatedPrevious: 'Export plain text and the page.',
     },
   );
-  assert.throws(() =>
+  assert.throws(() => {
     assertPreservation(
       'Export text and page; give the model observations.',
       'Give three to the model along with observations.',
       'wrong contextual count',
       { sourcePrevious: 'Export text and page.', translatedPrevious: 'Export text and page.' },
-    ),
-  );
+    );
+  });
   assertPreservation('шестнадцать процентов', '16%', 'equivalent percent fixture');
   assertPreservation('1,5', '1.5', 'decimal comma fixture');
   assertPreservation('девять тысяч девятьсот девяносто девять', '9,999', 'thousand fixture');
@@ -63,16 +75,19 @@ await test('all Russian and English cue pairs preserve numeric facts and technic
   for (const slug of slugs) {
     const ruPath = `video/${slug}/${slug}.vtt`;
     const enPath = `video/${slug}/${slug}.en.vtt`;
-    if (!files.includes(ruPath) || !files.includes(enPath)) continue;
-    const ru = cuesOf(await readFile(ruPath, 'utf8'), ruPath);
-    const en = cuesOf(await readFile(enPath, 'utf8'), enPath);
-    assert.equal(en.length, ru.length, `${slug}: EN/RU cue count differs`);
-    for (let index = 0; index < ru.length; index++) {
-      assertPreservation(ru[index]!.text, en[index]!.text, `${slug} cue ${index + 1}`, {
-        sourcePrevious: ru[index - 1]?.text,
-        translatedPrevious: en[index - 1]?.text,
+    if (files.includes(ruPath) && files.includes(enPath)) {
+      const ru = cuesOf(await readFile(ruPath, 'utf8'), ruPath);
+      const en = cuesOf(await readFile(enPath, 'utf8'), enPath);
+      assert.equal(en.length, ru.length, `${slug}: EN/RU cue count differs`);
+      ru.forEach((sourceCue, index) => {
+        const targetCue = en[index];
+        assert.ok(targetCue, `${slug}: missing EN cue ${index + 1}`);
+        assertPreservation(sourceCue.text, targetCue.text, `${slug} cue ${index + 1}`, {
+          sourcePrevious: ru[index - 1]?.text,
+          translatedPrevious: en[index - 1]?.text,
+        });
+        pairs++;
       });
-      pairs++;
     }
   }
   assert.equal(slugs.filter((slug) => files.includes(`video/${slug}/${slug}.en.vtt`)).length, 19);
@@ -89,9 +104,9 @@ await test('all Russian and English chapter titles preserve numbers and technica
     const ru = chaptersOf(JSON.parse(await readFile(ruPath, 'utf8')), ruPath);
     const en = chaptersOf(JSON.parse(await readFile(enPath, 'utf8')), enPath);
     assert.equal(en.length, ru.length, `${enPath}: chapter count differs`);
-    for (let index = 0; index < ru.length; index++) {
-      const source = ru[index]!;
-      const translated = en[index]!;
+    ru.forEach((source, index) => {
+      const translated = en[index];
+      assert.ok(translated, `${enPath}: missing EN chapter ${index + 1}`);
       assert.equal(translated.n, source.n, `${enPath} chapter ${index + 1}: chapter ID differs`);
       const chapterLabel = `${enPath} chapter ${index + 1}`;
       assertPreservation(
@@ -107,7 +122,7 @@ await test('all Russian and English chapter titles preserve numbers and technica
         `${chapterLabel} chapter`,
       );
       pairs++;
-    }
+    });
   }
   assert.equal(files.length, 19);
   assert.equal(pairs, 130);

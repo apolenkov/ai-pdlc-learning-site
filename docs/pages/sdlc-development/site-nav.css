@@ -1,326 +1,456 @@
-@import url("./site-nav-frame.css");
-@import url("./site-nav-phone.css");
-@import url("./site-nav-stages.css");
+@import url('./site-nav-frame.css');
+@import url('./site-nav-phone.css');
+@import url('./site-nav-stages.css');
 
 @layer shell {
-/* Third navigation level: one compact line under the menu and course strip —
+  /* Third navigation level: one compact line under the menu and course strip —
    "home → section → page". Chrome, not content: quiet muted text, underline
    only on hover. */
-.site-crumbs {
-  box-sizing: border-box;
-  width: min(var(--site-shell-max), calc(100% - (2 * var(--course-page-gutter))));
-  margin: 0 auto;
-  padding: var(--course-space-4) 0 0;
-  font-family: var(--course-font-body);
-  font-size: var(--course-text-small);
-  font-weight: 400;
-  line-height: 1.4286;
-  color: var(--course-ink-muted);
-}
-.site-crumbs ol {
-  display: flex; flex-wrap: wrap; align-items: center; gap: var(--course-space-1) var(--course-space-2);
-  margin: 0; padding: 0; list-style: none;
-}
-.site-crumbs li { display: flex; align-items: center; gap: var(--course-space-2); min-width: 0; }
-.site-crumbs li + li::before { content: "→"; color: var(--course-line); }
-.site-crumbs a { color: var(--course-green); text-decoration: underline; text-underline-offset: .18em; }
-.site-crumbs a:hover { color: var(--course-green-deep); text-decoration-thickness: 2px; }
-.site-crumbs a:focus-visible { outline: 3px solid var(--course-blue); outline-offset: 2px; border-radius: var(--course-radius-xs); }
-.site-crumbs [aria-current] { color: var(--course-ink-strong); }
-/* A page shell already has the side gutters. */
-:is(.shell, .page-shell, .reference-shell, .stage-maturity, main) > .site-crumbs { width: 100%; }
-@media (width < 480px) {
-  .site-crumbs ol { flex-wrap: wrap; row-gap: 2px; }
-  .site-crumbs li { flex-shrink: 0; max-width: 100%; white-space: normal; }
-  .site-crumbs li[aria-current] {
-    display: block;
-    flex: 1 1 100%;
-    min-width: 0;
-    overflow: visible;
-    text-overflow: clip;
-    white-space: normal;
-    overflow-wrap: break-word;
+  .site-crumbs {
+    box-sizing: border-box;
+    width: min(var(--site-shell-max), calc(100% - (2 * var(--course-page-gutter))));
+    /* The line of crumbs keeps a full gap from the bar above and the page below:
+     boxes are measured, and only margins can give that distance. */
+    margin: var(--course-space-4) auto;
+    padding: 0;
+    font-family: var(--course-font-body);
+    font-size: var(--course-text-small);
+    font-weight: 400;
+    line-height: 1.4286;
+    color: var(--course-ink-muted);
   }
-  .site-crumbs li[aria-current]::before { margin-inline-end: 8px; }
-  /* The page of a stage: the heading right below names it, so the path keeps the way back only and the main button stays on the first screen. */
-  .route-page .site-crumbs { padding-top: var(--course-space-1); }
-  .route-page .site-crumbs li[aria-current]:nth-child(2) { display: none; }
-}
-@media print {
-  .site-crumbs { display: none; }
-}
-
-/* Slide decks run a dark surface and keep their own row above the page. */
-html:has(.deck-topbar) {
-  --site-nav-veil: var(--color-ink, var(--course-graphite));
-  --site-nav-reserve: 112px;
-  background: var(--site-nav-veil);
-}
-html:has(.deck-topbar)::before {
-  position: fixed;
-  z-index: 999;
-  inset-block-start: 0;
-  inset-inline: 0;
-  height: 12px;
-  background: var(--site-nav-veil);
-  content: "";
-  pointer-events: none;
-}
-
-/* The analytics deck keeps its slide controls in the single global row. */
-.deck-topbar.site-topbar {
-  position: fixed !important;
-  z-index: 1000;
-  isolation: isolate;
-  contain: paint;
-  top: 12px !important;
-  left: 50% !important;
-  right: auto !important;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
-  gap: 12px 20px;
-  align-items: center;
-  width: min(var(--site-shell-max), calc(100vw - (2 * var(--site-page-gutter)))) !important;
-  height: 64px !important;
-  min-height: 64px !important;
-  margin: 0 !important;
-  padding: 9px 12px;
-  transform: translateX(-50%) !important;
-  border: 1px solid color-mix(in srgb, var(--site-nav-line) 92%, transparent) !important;
-  border-radius: var(--course-radius-md);
-  background: var(--site-nav-bg) !important;
-  background-clip: padding-box;
-  color: var(--site-nav-ink) !important;
-  box-shadow: var(--course-shadow-pop) !important;
-  font-family: var(--course-font-body);
-  line-height: 1.2;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.deck-topbar.site-topbar a {
-  color: inherit;
-  text-decoration: none;
-  text-underline-offset: .18em;
-}
-
-.deck-topbar .site-home,
-.deck-topbar .site-global-link {
-  display: inline-flex;
-  min-height: 36px;
-  align-items: center;
-  margin-inline: 0;
-  padding: 7px 9px;
-  border: 0;
-  border-radius: var(--course-radius-sm);
-  color: var(--site-nav-muted);
-  font-size: 13px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-.deck-topbar .site-home {
-  padding: 7px 10px;
-  gap: 7px;
-  border: 1px solid var(--site-nav-line);
-  background: var(--site-nav-bg);
-  color: var(--site-nav-accent);
-}
-.deck-topbar .site-global-link[aria-current]::after,
-.deck-topbar .site-home[aria-current]::after { content: none; }
-.deck-topbar .site-global-link:hover { background: var(--site-nav-accent-soft); color: var(--site-nav-accent); }
-.deck-topbar .site-global-link[aria-current] { background: var(--site-nav-accent-soft); color: var(--site-nav-accent); }
-.deck-topbar .site-home:hover,
-.deck-topbar .site-home[aria-current] { border-color: var(--site-nav-accent); background: var(--site-nav-accent-soft); color: var(--site-nav-accent); }
-.deck-topbar .site-nav-more {
-  min-height: 36px;
-  margin-inline: 0;
-  padding: 7px 12px;
-  border: 1px solid var(--course-line-control, var(--site-nav-line));
-  background: var(--site-nav-bg);
-  color: var(--site-nav-muted);
-  font-size: 13px;
-  font-weight: 800;
-}
-.deck-topbar .site-nav-more::after { content: none; }
-.deck-topbar .site-nav-more:hover { border-color: var(--site-nav-accent); background: var(--site-nav-accent-soft); color: var(--site-nav-accent); }
-
-/* The deck keeps its slide controls on the right. A compact visual label
-   leaves the shared global destinations on one line at every desktop width;
-   the full current-page name remains in the accessible text. */
-.deck-topbar .site-topbar__identity { flex-wrap: nowrap; }
-.deck-topbar .site-page-actions { gap: 8px; }
-.deck-topbar :is(.control-button, .counter) {
-  min-height: var(--deck-control-height);
-  font-family: var(--deck-control-font);
-  font-size: var(--deck-control-font-size);
-  font-weight: var(--deck-control-font-weight);
-  line-height: 1;
-}
-.deck-topbar .control-button {
-  gap: var(--deck-control-gap);
-  padding: var(--deck-control-pad-y) var(--deck-control-pad-x);
-  border-radius: var(--deck-control-radius);
-}
-.deck-topbar .counter {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 4.5rem;
-  padding-inline: 8px;
-  font-family: var(--deck-control-font);
-  font-variant-numeric: proportional-nums;
-  letter-spacing: 0;
-}
-/* On the narrow edge of the supported desktop range, preserve one calm row
-   by switching deck-only controls to their already labelled icon form. */
-@media (min-width: 1000px) and (max-width: 1279px) {
-  .deck-topbar #previous > span,
-  .deck-topbar #next > span,
-  .deck-topbar #overview-toggle > span,
-  .deck-topbar #speaker-toggle > span { display: none; }
-  .deck-topbar .control-button { padding-inline: 9px; }
-  .deck-topbar .counter { min-width: 3.5rem; padding-inline: 4px; }
-}
-
-/* The long analytical deck has a document/presentation switch. In document
-   mode its slides need to clear the fixed frame. */
-body:not(.is-presentation):has(.deck-topbar) .deck > .slide { padding-top: max(var(--slide-top), var(--site-nav-reserve, 112px)); }
-
-@media (max-width: 999px) {
-  html:has(.deck-topbar) { --site-nav-reserve: 136px; }
-  .deck-topbar.site-topbar { height: auto !important; min-height: 64px !important; grid-template-columns: 1fr; }
-  .deck-topbar .site-page-actions { width: 100%; justify-content: flex-start; overflow-x: auto; padding-bottom: 2px; }
-}
-
-@media (max-width: 760px) {
-  html:has(.deck-topbar) { --site-nav-reserve: 100px; }
-  body:has(.deck-topbar) { overflow-x: hidden; }
-  .deck-topbar.site-topbar {
+  .site-crumbs ol {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: var(--course-space-1) var(--course-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .site-crumbs li {
+    display: flex;
+    align-items: center;
+    gap: var(--course-space-2);
+    min-width: 0;
+  }
+  .site-crumbs li + li::before {
+    content: '→';
+    color: var(--course-line);
+  }
+  .site-crumbs a {
+    color: var(--course-green);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .site-crumbs a:hover {
+    color: var(--course-green-deep);
+    text-decoration-thickness: 2px;
+  }
+  .site-crumbs a:focus-visible {
+    outline: 3px solid var(--course-blue);
+    outline-offset: 2px;
+    border-radius: var(--course-radius-xs);
+  }
+  .site-crumbs [aria-current] {
+    color: var(--course-ink-strong);
+  }
+  /* A page shell already has the side gutters. */
+  :is(.shell, .page-shell, .reference-shell, .stage-maturity, main) > .site-crumbs {
+    width: 100%;
+  }
+  @media (width < 480px) {
+    .site-crumbs ol {
+      flex-wrap: wrap;
+      row-gap: 2px;
+    }
+    .site-crumbs li {
+      flex-shrink: 0;
+      max-width: 100%;
+      white-space: normal;
+    }
+    .site-crumbs li[aria-current] {
+      display: block;
+      flex: 1 1 100%;
+      min-width: 0;
+      overflow: visible;
+      text-overflow: clip;
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+    .site-crumbs li[aria-current]::before {
+      margin-inline-end: 8px;
+    }
+    /* Keep the 16 px minimum gap below the top navigation bar on narrow screens. */
+    .route-page .site-crumbs {
+      margin-block-start: var(--course-space-4);
+    }
+    .route-page .site-crumbs li[aria-current]:nth-child(2) {
+      display: none;
+    }
+  }
+  @media print {
+    .site-crumbs {
+      display: none;
+    }
+  }
+
+  /* Slide decks run a dark surface and keep their own row above the page. */
+  html:has(.deck-topbar) {
+    --site-nav-veil: var(--color-ink, var(--course-graphite));
+    --site-nav-reserve: 112px;
+    background: var(--site-nav-veil);
+  }
+  html:has(.deck-topbar)::before {
+    position: fixed;
+    z-index: 999;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: 12px;
+    background: var(--site-nav-veil);
+    content: '';
+    pointer-events: none;
+  }
+
+  /* The analytics deck keeps its slide controls in the single global row. */
+  .deck-topbar.site-topbar {
+    position: fixed !important;
+    z-index: 1000;
+    isolation: isolate;
+    contain: paint;
+    top: 12px !important;
+    left: 50% !important;
+    right: auto !important;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+    gap: 12px 20px;
+    align-items: center;
+    width: min(var(--site-shell-max), calc(100vw - (2 * var(--site-page-gutter)))) !important;
     height: 64px !important;
     min-height: 64px !important;
-    grid-template-columns: none;
-    overflow: visible;
+    margin: 0 !important;
+    padding: 9px 12px;
+    transform: translateX(-50%) !important;
+    border: 1px solid color-mix(in srgb, var(--site-nav-line) 92%, transparent) !important;
+    border-radius: var(--course-radius-md);
+    background: var(--site-nav-bg) !important;
+    background-clip: padding-box;
+    color: var(--site-nav-ink) !important;
+    box-shadow: var(--course-shadow-pop) !important;
+    font-family: var(--course-font-body);
+    line-height: 1.2;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
-  .deck-topbar .site-topbar__identity {
-    flex: 0 1 auto;
-    flex-wrap: nowrap;
-    overflow: clip;
-    overflow-clip-margin: 6px;
-  }
-  .deck-topbar[data-expanded="false"] .site-page-actions > :is(#overview-toggle, #speaker-toggle) { display: none; }
-  .deck-topbar .counter { flex-shrink: 0; white-space: nowrap; padding-inline: 4px; }
-  .deck-topbar .site-topbar__identity > .site-global-link { display: none; }
-  .deck-topbar .site-nav-more { display: inline-flex; }
-  .deck-topbar .site-page-actions {
-    flex: 1 1 auto;
-    width: auto;
-    flex-wrap: nowrap;
-    justify-content: flex-end;
-    overflow-x: auto;
-    padding: 6px;
-    margin: -6px;
-    scroll-padding-inline: 6px;
-  }
-  .deck-topbar.site-topbar[data-expanded="true"] { flex-wrap: wrap; height: auto !important; }
-  .deck-topbar.site-topbar[data-expanded="true"] .site-topbar__identity {
-    flex: 1 1 100%;
-    flex-wrap: wrap;
-    overflow: visible;
-  }
-  .deck-topbar.site-topbar[data-expanded="true"] .site-topbar__identity > .site-global-link {
-    display: inline-flex;
-  }
-  .deck-topbar.site-topbar[data-expanded="true"] .site-page-actions {
-    flex: 1 1 100%;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    overflow-x: visible;
-  }
-}
 
-@media (max-width: 560px) {
-  .deck-topbar.site-topbar { gap: 8px; margin-bottom: 18px; padding: 8px; border-radius: 12px; }
-  .deck-topbar .site-home { min-height: 34px; padding: 6px 8px; font-size: 13px; }
-}
+  .deck-topbar.site-topbar a {
+    color: inherit;
+    text-decoration: none;
+    text-underline-offset: 0.18em;
+  }
 
-@media (max-width: 640px) {
-  html:has(.deck-topbar) { --site-nav-reserve: 64px !important; }
-  .deck-topbar.site-topbar[data-expanded="false"] {
-    display: flex;
-    flex-flow: row nowrap !important;
-    align-items: center;
-    gap: 4px;
-    top: 2px !important;
-    height: 60px !important;
-    min-height: 60px !important;
-    overflow: visible;
-  }
-  .deck-topbar.site-topbar[data-expanded="false"] .site-topbar__identity {
-    flex: 0 0 auto !important;
-    width: auto !important;
-    overflow: visible;
-  }
-  .deck-topbar.site-topbar[data-expanded="false"] .site-page-actions {
-    flex: 1 1 auto !important;
-    width: auto !important;
-    min-width: 0;
-    gap: 4px;
-    padding: 0;
-    margin: 0;
-    overflow: visible;
-  }
-  .deck-topbar.site-topbar[data-expanded="false"] .counter {
-    min-width: 3.25rem;
-    padding-inline: 4px;
-  }
-}
-
-/* Keep the language switch and both slide arrows in the compact deck row. */
-@media (max-width: 439px) {
-  .deck-topbar[data-expanded="false"]:has(.language-switch) :is(#previous, #next) {
-    padding-inline: 8px;
-  }
-  .deck-topbar[data-expanded="false"]:has(.language-switch) .language-switch summary {
-    padding-inline: 6px;
-    font-size: 12px;
-  }
-}
-
-/* At the narrowest bilingual widths, Previous remains in the Menu. */
-@media (max-width: 389px) {
-  .deck-topbar[data-expanded="false"]:has(.language-switch) #previous {
-    display: none;
-  }
-}
-
-@media (max-width: 360px) {
-  .deck-topbar .site-page-actions { gap: 4px; }
-  .deck-topbar.site-topbar[data-expanded="false"] .site-topbar__identity { gap: 3px; }
-  .deck-topbar.site-topbar[data-expanded="false"] .site-home,
-  .deck-topbar.site-topbar[data-expanded="false"] .site-nav-more {
-    padding-inline: 5px;
-    font-size: 11px;
-  }
-  .deck-topbar.site-topbar[data-expanded="false"] .site-page-actions { gap: 4px; }
-  .deck-topbar.site-topbar[data-expanded="false"] .language-switch summary {
-    padding: .3rem .4rem;
-    font-size: 11px;
-  }
-  .deck-topbar.site-topbar[data-expanded="false"] .counter {
-    min-width: 3rem;
-    padding-inline: 2px;
-  }
-  .deck-topbar.site-topbar[data-expanded="false"] #next { padding-inline: 5px; }
-}
-
-@media (max-width: 430px) {
-  /* "Course route" is longer than the old map label: tighter buttons keep Previous and the counter whole. */
   .deck-topbar .site-home,
-  .deck-topbar .site-nav-more { padding-inline: 6px; font-size: 12px; }
-  .deck-topbar .site-topbar__identity { gap: 4px; }
-}
+  .deck-topbar .site-global-link {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    margin-inline: 0;
+    padding: 7px 9px;
+    border: 0;
+    border-radius: var(--course-radius-sm);
+    color: var(--site-nav-muted);
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .deck-topbar .site-home {
+    padding: 7px 10px;
+    gap: 7px;
+    border: 1px solid var(--site-nav-line);
+    background: var(--site-nav-bg);
+    color: var(--site-nav-accent);
+  }
+  .deck-topbar .site-global-link[aria-current]::after,
+  .deck-topbar .site-home[aria-current]::after {
+    content: none;
+  }
+  .deck-topbar .site-global-link:hover {
+    background: var(--site-nav-accent-soft);
+    color: var(--site-nav-accent);
+  }
+  .deck-topbar .site-global-link[aria-current] {
+    background: var(--site-nav-accent-soft);
+    color: var(--site-nav-accent);
+  }
+  .deck-topbar .site-home:hover,
+  .deck-topbar .site-home[aria-current] {
+    border-color: var(--site-nav-accent);
+    background: var(--site-nav-accent-soft);
+    color: var(--site-nav-accent);
+  }
+  .deck-topbar .site-nav-more {
+    min-height: 36px;
+    margin-inline: 0;
+    padding: 7px 12px;
+    border: 1px solid var(--course-line-control, var(--site-nav-line));
+    background: var(--site-nav-bg);
+    color: var(--site-nav-muted);
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .deck-topbar .site-nav-more::after {
+    content: none;
+  }
+  .deck-topbar .site-nav-more:hover {
+    border-color: var(--site-nav-accent);
+    background: var(--site-nav-accent-soft);
+    color: var(--site-nav-accent);
+  }
+
+  /* The deck keeps its slide controls on the right. A compact visual label
+   leaves the shared global destinations on one line at every desktop width;
+   the full current-page name remains in the accessible text. */
+  .deck-topbar .site-topbar__identity {
+    flex-wrap: nowrap;
+  }
+  .deck-topbar .site-page-actions {
+    gap: 8px;
+  }
+  .deck-topbar :is(.control-button, .counter) {
+    min-height: var(--deck-control-height);
+    font-family: var(--deck-control-font);
+    font-size: var(--deck-control-font-size);
+    font-weight: var(--deck-control-font-weight);
+    line-height: 1;
+  }
+  .deck-topbar .control-button {
+    gap: var(--deck-control-gap);
+    padding: var(--deck-control-pad-y) var(--deck-control-pad-x);
+    border-radius: var(--deck-control-radius);
+  }
+  .deck-topbar .counter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 4.5rem;
+    padding-inline: 8px;
+    font-family: var(--deck-control-font);
+    font-variant-numeric: proportional-nums;
+    letter-spacing: 0;
+  }
+  /* On the narrow edge of the supported desktop range, preserve one calm row
+   by switching deck-only controls to their already labelled icon form. */
+  @media (min-width: 1000px) and (max-width: 1279px) {
+    .deck-topbar #previous > span,
+    .deck-topbar #next > span,
+    .deck-topbar #overview-toggle > span,
+    .deck-topbar #speaker-toggle > span {
+      display: none;
+    }
+    .deck-topbar .control-button {
+      padding-inline: 9px;
+    }
+    .deck-topbar .counter {
+      min-width: 3.5rem;
+      padding-inline: 4px;
+    }
+  }
+
+  /* The long analytical deck has a document/presentation switch. In document
+   mode its slides need to clear the fixed frame. */
+  body:not(.is-presentation):has(.deck-topbar) .deck > .slide {
+    padding-top: max(var(--slide-top), var(--site-nav-reserve, 112px));
+  }
+
+  @media (max-width: 999px) {
+    html:has(.deck-topbar) {
+      --site-nav-reserve: 136px;
+    }
+    .deck-topbar.site-topbar {
+      height: auto !important;
+      min-height: 64px !important;
+      grid-template-columns: 1fr;
+    }
+    .deck-topbar .site-page-actions {
+      width: 100%;
+      justify-content: flex-start;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    html:has(.deck-topbar) {
+      --site-nav-reserve: 100px;
+    }
+    body:has(.deck-topbar) {
+      overflow-x: hidden;
+    }
+    .deck-topbar.site-topbar {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 8px;
+      height: 64px !important;
+      min-height: 64px !important;
+      grid-template-columns: none;
+      overflow: visible;
+    }
+    .deck-topbar .site-topbar__identity {
+      flex: 0 1 auto;
+      flex-wrap: nowrap;
+      overflow: clip;
+      overflow-clip-margin: 6px;
+    }
+    .deck-topbar[data-expanded='false']
+      .site-page-actions
+      > :is(#overview-toggle, #speaker-toggle) {
+      display: none;
+    }
+    .deck-topbar .counter {
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding-inline: 4px;
+    }
+    .deck-topbar .site-topbar__identity > .site-global-link {
+      display: none;
+    }
+    .deck-topbar .site-nav-more {
+      display: inline-flex;
+    }
+    .deck-topbar .site-page-actions {
+      flex: 1 1 auto;
+      width: auto;
+      flex-wrap: nowrap;
+      justify-content: flex-end;
+      overflow-x: auto;
+      padding: 6px;
+      margin: -6px;
+      scroll-padding-inline: 6px;
+    }
+    .deck-topbar.site-topbar[data-expanded='true'] {
+      flex-wrap: wrap;
+      height: auto !important;
+    }
+    .deck-topbar.site-topbar[data-expanded='true'] .site-topbar__identity {
+      flex: 1 1 100%;
+      flex-wrap: wrap;
+      overflow: visible;
+    }
+    .deck-topbar.site-topbar[data-expanded='true'] .site-topbar__identity > .site-global-link {
+      display: inline-flex;
+    }
+    .deck-topbar.site-topbar[data-expanded='true'] .site-page-actions {
+      flex: 1 1 100%;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      overflow-x: visible;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .deck-topbar.site-topbar {
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 8px;
+      border-radius: 12px;
+    }
+    .deck-topbar .site-home {
+      min-height: 34px;
+      padding: 6px 8px;
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    html:has(.deck-topbar) {
+      --site-nav-reserve: 64px !important;
+    }
+    .deck-topbar.site-topbar[data-expanded='false'] {
+      display: flex;
+      flex-flow: row nowrap !important;
+      align-items: center;
+      gap: 4px;
+      top: 2px !important;
+      height: 60px !important;
+      min-height: 60px !important;
+      overflow: visible;
+    }
+    .deck-topbar.site-topbar[data-expanded='false'] .site-topbar__identity {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      overflow: visible;
+    }
+    .deck-topbar.site-topbar[data-expanded='false'] .site-page-actions {
+      flex: 1 1 auto !important;
+      width: auto !important;
+      min-width: 0;
+      gap: 4px;
+      padding: 0;
+      margin: 0;
+      overflow: visible;
+    }
+    .deck-topbar.site-topbar[data-expanded='false'] .counter {
+      min-width: 3.25rem;
+      padding-inline: 4px;
+    }
+  }
+
+  /* Keep the language switch and both slide arrows in the compact deck row. */
+  @media (max-width: 439px) {
+    .deck-topbar[data-expanded='false']:has(.language-switch) :is(#previous, #next) {
+      padding-inline: 8px;
+    }
+    .deck-topbar[data-expanded='false']:has(.language-switch) .language-switch summary {
+      padding-inline: 6px;
+      font-size: 12px;
+    }
+  }
+
+  /* At the narrowest bilingual widths, Previous remains in the Menu. */
+  @media (max-width: 389px) {
+    .deck-topbar[data-expanded='false']:has(.language-switch) #previous {
+      display: none;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .deck-topbar .site-page-actions {
+      gap: 4px;
+    }
+    .deck-topbar.site-topbar[data-expanded='false'] .site-topbar__identity {
+      gap: 3px;
+    }
+    .deck-topbar.site-topbar[data-expanded='false'] .site-home,
+    .deck-topbar.site-topbar[data-expanded='false'] .site-nav-more {
+      padding-inline: 5px;
+      font-size: 11px;
+    }
+    .deck-topbar.site-topbar[data-expanded='false'] .site-page-actions {
+      gap: 4px;
+    }
+    .deck-topbar.site-topbar[data-expanded='false'] .language-switch summary {
+      padding: 0.3rem 0.4rem;
+      font-size: 11px;
+    }
+    .deck-topbar.site-topbar[data-expanded='false'] .counter {
+      min-width: 3rem;
+      padding-inline: 2px;
+    }
+    .deck-topbar.site-topbar[data-expanded='false'] #next {
+      padding-inline: 5px;
+    }
+  }
+
+  @media (max-width: 430px) {
+    /* "Course route" is longer than the old map label: tighter buttons keep Previous and the counter whole. */
+    .deck-topbar .site-home,
+    .deck-topbar .site-nav-more {
+      padding-inline: 6px;
+      font-size: 12px;
+    }
+    .deck-topbar .site-topbar__identity {
+      gap: 4px;
+    }
+  }
 }

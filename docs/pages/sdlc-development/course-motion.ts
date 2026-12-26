@@ -16,41 +16,45 @@ const root = document.documentElement;
 // Soft appearance of steps and cards. Only blocks below the fold are prepared, and only here,
 // so without this script (or if it fails) everything stays visible.
 const REVEAL = '.step-list > li, .course-map__step';
+const DATA_MOTION = 'data-motion';
+const REVEAL_DURATION = 0.55;
+
+/** One hidden block: when it scrolls into view it rises into place, then the attribute goes off. */
+const revealInView = (node: HTMLElement, show: (node: HTMLElement) => void): void => {
+  inView(
+    node,
+    () => {
+      if (node.getAttribute(DATA_MOTION) !== 'pre') return;
+      node.setAttribute(DATA_MOTION, 'in');
+      const done = (): void => {
+        show(node);
+      };
+      animate(
+        node,
+        { transform: ['translateY(8px)', 'translateY(0px)'] },
+        { duration: REVEAL_DURATION, ease: 'easeOut' },
+      ).finished.then(done, done);
+    },
+    { margin: '0px 0px -8% 0px' },
+  );
+};
+
 const reveal = (): void => {
   const below = [...document.querySelectorAll<HTMLElement>(REVEAL)].filter(
     (node) => node.getBoundingClientRect().top > innerHeight,
   );
   const show = (node: HTMLElement): void => {
-    node.removeAttribute('data-motion');
+    node.removeAttribute(DATA_MOTION);
   };
   try {
     below.forEach((node) => {
-      node.setAttribute('data-motion', 'pre');
+      node.setAttribute(DATA_MOTION, 'pre');
     });
     addEventListener('beforeprint', () => {
       below.forEach(show);
     });
     below.forEach((node) => {
-      inView(
-        node,
-        () => {
-          if (node.getAttribute('data-motion') !== 'pre') return;
-          node.setAttribute('data-motion', 'in');
-          animate(
-            node,
-            { transform: ['translateY(8px)', 'translateY(0px)'] },
-            { duration: 0.55, ease: 'easeOut' },
-          ).finished.then(
-            () => {
-              show(node);
-            },
-            () => {
-              show(node);
-            },
-          );
-        },
-        { margin: '0px 0px -8% 0px' },
-      );
+      revealInView(node, show);
     });
   } catch {
     below.forEach(show);

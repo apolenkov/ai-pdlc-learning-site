@@ -15,18 +15,18 @@ export interface LastWordResult {
   reason?: string;
 }
 
-type Scene = {
+interface Scene {
   n?: string | number;
   duration: number;
   overlay?: boolean;
   audio?: string | null;
   audioDuration?: number;
-};
-type Alignment = {
+}
+interface Alignment {
   characters: string[];
   character_start_times_seconds: number[];
   character_end_times_seconds: number[];
-};
+}
 
 const isScene = (value: unknown): value is Scene =>
   isObject(value) &&
@@ -66,8 +66,7 @@ export const checkLastWords = (film: string): LastWordResult[] => {
   const dir = resolve(film);
   const scenes = readAs(join(dir, 'scenes.json'), isScenes);
   const results: LastWordResult[] = [];
-  for (const scene of scenes) {
-    if (!scene.audio) continue;
+  for (const scene of scenes.filter((s): s is Scene & { audio: string } => Boolean(s.audio))) {
     const id = String(scene.n);
     const alignment = [`scene-${id}`, `scene-${id.padStart(2, '0')}`]
       .map((name) => join(dir, 'assets/vo', `${name}.alignment.json`))
@@ -237,8 +236,7 @@ export const checkLastWordsMp4 = (film: string, mp4: string): LastWordResult[] =
   );
   const results: LastWordResult[] = [];
   let start = 0;
-  for (const scene of scenes) {
-    if (scene.overlay) continue;
+  for (const scene of scenes.filter((s) => !s.overlay)) {
     if (!Number.isFinite(scene.duration) || scene.duration <= 0)
       throw new Error('scene duration invalid');
     if (scene.audio) {

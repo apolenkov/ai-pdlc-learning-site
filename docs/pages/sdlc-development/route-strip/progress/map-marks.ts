@@ -6,7 +6,7 @@ const titles = new WeakMap<HTMLAnchorElement, string>();
 
 /** The link says “passed” aloud; its own title comes back when the mark is taken off. */
 const markLink = (link: HTMLAnchorElement, isPassed: boolean): void => {
-  const title = titles.get(link) ?? link.textContent?.trim() ?? '';
+  const title = titles.get(link) ?? link.textContent.trim();
   if (title !== '') titles.set(link, title);
   if (isPassed) link.setAttribute('aria-label', `${title} — passed`);
   else link.removeAttribute('aria-label');

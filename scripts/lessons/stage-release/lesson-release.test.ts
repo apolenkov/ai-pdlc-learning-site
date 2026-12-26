@@ -51,6 +51,71 @@ const blockFieldStarts = {
     'החלטה:',
   ],
 } as const;
+const draftField = {
+  en: /^Record draft: .+$/mu,
+  he: /^טיוטת הרשומה: .+$/mu,
+} as const;
+
+type BlockLocale = keyof typeof blockFieldStarts;
+
+/** One localized full block: its own question, every record field on its own line, the draft field. */
+const assertBlockShape = (locale: BlockLocale, index: number, block: string): void => {
+  const marker = blockMarkers[locale][index];
+  assert.ok(marker, `${locale}: block ${index} has its own question marker`);
+  assert.ok(block.includes(marker), `${locale}: block ${index} keeps its own question`);
+  const lines = block.split('\n');
+  const missingFields = blockFieldStarts[locale].filter(
+    (field) => !lines.some((line) => line.startsWith(field)),
+  );
+  assert.deepEqual(
+    missingFields,
+    [],
+    `${locale}: every record field starts its own line in block ${index}`,
+  );
+  assert.match(block, draftField[locale], `${locale}: draft field in block ${index}`);
+};
+
+const assertEnglishRecord = (localized: string, blocks: readonly string[]): void => {
+  const [example, template] = blocks;
+  assert.ok(example, 'en: the example block is rendered');
+  assert.ok(template, 'en: the template block is rendered');
+  assert.doesNotMatch(localized, /\brows?\b/iu, 'English uses lines, not rows');
+  assert.ok(localized.includes('Show all · 16 lines'));
+  assert.ok(localized.includes('Show all · 15 lines'));
+  assert.match(example, /^Example subject: .*post-release check without deviations\.$/mu);
+  assert.match(example, /^After release: .*no deviations\.$/mu);
+  assert.match(example, /^Decision: continue the release\.$/mu);
+  assert.match(template, /^Decision: <continue the release \| stop and go back>\.$/mu);
+  assert.ok(example.includes(exampleCommit), 'English example keeps the full commit SHA');
+  assert.ok(example.includes('1.4.0'));
+  assert.doesNotMatch(
+    template,
+    /1\.4\.0|4f2c9a1|git tag|git revert|npm run check|npm run dev/u,
+    'en: the template keeps no ready values',
+  );
+  assert.ok(template.includes('full SHA from git rev-parse HEAD'));
+  assert.ok(template.includes('who prepared the draft'));
+};
+
+const assertHebrewRecord = (localized: string, blocks: readonly string[]): void => {
+  const [example, template] = blocks;
+  assert.ok(example, 'he: the example block is rendered');
+  assert.ok(template, 'he: the template block is rendered');
+  assert.match(example, /^החלטה: להמשיך בשחרור\.$/mu);
+  assert.match(template, /^החלטה: <להמשיך בשחרור \| לעצור ולחזור>\.$/mu);
+  assert.ok(example.includes('10,000'));
+  assert.ok(example.includes('100,000,000'));
+  assert.ok(example.includes('9,999'));
+  assert.ok(example.includes('100,000,001'));
+  assert.ok(template.includes('9,999'));
+  assert.doesNotMatch(blocks.join('\n'), /(?:9 999|10 000|100 000 000|100 000 001)/u);
+  assert.ok(template.includes('SHA מלא'));
+  assert.doesNotMatch(blocks.join('\n'), /מזהה SHA/u, 'Hebrew keeps full SHA');
+  assert.doesNotMatch(blocks.join('\n'), /ברשומה חדשה/u, 'Hebrew names a new Git commit');
+  assert.ok(localized.includes('בקומיט חדש'));
+};
+
+const recordChecks = { en: assertEnglishRecord, he: assertHebrewRecord } as const;
 
 const detachedHebrewPrefix =
   /(?:^|[>\s])(?:ב|ל|ו|מ|ה|כ|ש)(?:[\u2011\u05be-])?\s+(?:<code\b|[A-Za-z0-9])/gu;
@@ -87,68 +152,23 @@ await test('the release lesson is one unnumbered route step in Testing and relea
 await test('English and Hebrew examples and templates keep line counts, record fields and the task record', async () => {
   const html = await lessonTest.renderLessonGuide(RELEASE);
   const english = await lessonTest.renderEnglishLesson(RELEASE);
-  const ru = lessonTest.fullPreBlocks(html);
-  assert.equal(ru[0]!.split('\n').length, 16);
-  assert.equal(ru[1]!.split('\n').length, 15);
-  assert.ok(ru[0]!.includes(expectedFromRequirement));
+  const [ruExample, ruTemplate] = lessonTest.fullPreBlocks(html);
+  assert.ok(ruExample, 'the Russian page renders the example block');
+  assert.ok(ruTemplate, 'the Russian page renders the template block');
+  assert.equal(ruExample.split('\n').length, 16);
+  assert.equal(ruTemplate.split('\n').length, 15);
+  assert.ok(ruExample.includes(expectedFromRequirement));
   assert.ok(
-    ru[1]!.includes('Основание решения: <какое принятое требование обосновывает решение>.'),
+    ruTemplate.includes('Основание решения: <какое принятое требование обосновывает решение>.'),
   );
-  assert.ok(ru[0]!.includes(learningEnvironment));
-  assert.ok(ru[1]!.includes(learningEnvironment));
+  assert.ok(ruExample.includes(learningEnvironment));
+  assert.ok(ruTemplate.includes(learningEnvironment));
   for (const locale of ['en', 'he'] as const) {
     const localized = lessonTest.translateLessonHtml(english, locale, dictionaries);
     assert.doesNotMatch(localized, /[«»]/u, `${locale}: no Russian quotation marks`);
     const blocks = lessonTest.fullPreBlocks(localized);
-    const markers = blockMarkers[locale];
-    for (const [index, block] of blocks.entries()) {
-      assert.ok(
-        block.includes(markers[index]!),
-        `${locale}: block ${index} keeps its own question`,
-      );
-      const lines = block.split('\n');
-      const fieldStarts = blockFieldStarts[locale];
-      for (const field of fieldStarts)
-        assert.ok(
-          lines.some((line) => line.startsWith(field)),
-          `${locale}: ${field} in block ${index}`,
-        );
-      assert.match(
-        block,
-        locale === 'en' ? /^Record draft: .+$/mu : /^טיוטת הרשומה: .+$/mu,
-        `${locale}: draft field in block ${index}`,
-      );
-    }
-    if (locale === 'en') {
-      assert.doesNotMatch(localized, /\brows?\b/iu, 'English uses lines, not rows');
-      assert.ok(localized.includes('Show all · 16 lines'));
-      assert.ok(localized.includes('Show all · 15 lines'));
-      assert.match(blocks[0]!, /^Example subject: .*post-release check without deviations\.$/mu);
-      assert.match(blocks[0]!, /^After release: .*no deviations\.$/mu);
-      assert.match(blocks[0]!, /^Decision: continue the release\.$/mu);
-      assert.match(blocks[1]!, /^Decision: <continue the release \| stop and go back>\.$/mu);
-      assert.ok(blocks[0]!.includes(exampleCommit), 'English example keeps the full commit SHA');
-      assert.ok(blocks[0]!.includes('1.4.0'));
-      assert.doesNotMatch(
-        blocks[1]!,
-        /1\.4\.0|4f2c9a1|git tag|git revert|npm run check|npm run dev/u,
-      );
-      assert.ok(blocks[1]!.includes('full SHA from git rev-parse HEAD'));
-      assert.ok(blocks[1]!.includes('who prepared the draft'));
-    } else {
-      assert.match(blocks[0]!, /^החלטה: להמשיך בשחרור\.$/mu);
-      assert.match(blocks[1]!, /^החלטה: <להמשיך בשחרור \| לעצור ולחזור>\.$/mu);
-      assert.ok(blocks[0]!.includes('10,000'));
-      assert.ok(blocks[0]!.includes('100,000,000'));
-      assert.ok(blocks[0]!.includes('9,999'));
-      assert.ok(blocks[0]!.includes('100,000,001'));
-      assert.ok(blocks[1]!.includes('9,999'));
-      assert.doesNotMatch(blocks.join('\n'), /(?:9 999|10 000|100 000 000|100 000 001)/u);
-      assert.ok(blocks[1]!.includes('SHA מלא'));
-      assert.doesNotMatch(blocks.join('\n'), /מזהה SHA/u, 'Hebrew keeps full SHA');
-      assert.doesNotMatch(blocks.join('\n'), /ברשומה חדשה/u, 'Hebrew names a new Git commit');
-      assert.ok(localized.includes('בקומיט חדש'));
-    }
+    for (const [index, block] of blocks.entries()) assertBlockShape(locale, index, block);
+    recordChecks[locale](localized, blocks);
   }
 });
 

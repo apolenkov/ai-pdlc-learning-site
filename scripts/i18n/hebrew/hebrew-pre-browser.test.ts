@@ -95,7 +95,7 @@ const exampleGroups = async (page: Page): Promise<ExampleSnapshot[]> =>
         .filter((pre) => pre.matches('.example-preview') || pre === full)
         .map((pre) => ({
           marker: pre.getAttribute('data-i18n-pre'),
-          text: pre.textContent ?? '',
+          text: pre.textContent,
           direction: getComputedStyle(pre).direction,
           variant: pre.matches('.example-preview') ? ('preview' as const) : ('full' as const),
           ariaHidden: pre.getAttribute('aria-hidden'),
@@ -104,8 +104,8 @@ const exampleGroups = async (page: Page): Promise<ExampleSnapshot[]> =>
       return [
         {
           variants,
-          fullText: full.textContent ?? '',
-          copyText: full.querySelector('code')?.textContent ?? full.textContent ?? '',
+          fullText: full.textContent,
+          copyText: full.querySelector('code')?.textContent ?? full.textContent,
           copyButtonId: id,
           copyButtonCount,
         },
@@ -113,14 +113,17 @@ const exampleGroups = async (page: Page): Promise<ExampleSnapshot[]> =>
     }),
   );
 
-const verifyVariants = (
-  route: (typeof ROUTES)[number],
-  index: number,
-  sourceGroup: ExampleSnapshot,
-  translatedGroup: ExampleSnapshot,
-  dictionary: Record<string, string>,
-  fullTranslation: string,
-): void => {
+type Route = (typeof ROUTES)[number];
+
+const verifyVariants = (testCase: {
+  route: Route;
+  index: number;
+  sourceGroup: ExampleSnapshot;
+  translatedGroup: ExampleSnapshot;
+  dictionary: Record<string, string>;
+  fullTranslation: string;
+}): void => {
+  const { route, index, sourceGroup, translatedGroup, dictionary, fullTranslation } = testCase;
   assert.equal(
     translatedGroup.variants.length,
     sourceGroup.variants.length,
@@ -171,11 +174,34 @@ const verifyVariants = (
   }
 };
 
-const verifyRoute = async (
-  route: (typeof ROUTES)[number],
-  sourcePage: Page,
-  hebrewPage: Page,
-): Promise<void> => {
+/** A P4 block without a catalog key: its index and both snapshots. */
+interface ProtectedGroup {
+  index: number;
+  sourceGroup: ExampleSnapshot;
+  translatedGroup: ExampleSnapshot | undefined;
+}
+
+/** On P4 a code block without a catalog key must stay exactly as it is, with no markers at all. */
+const verifyProtectedGroups = (route: Route, groups: readonly ProtectedGroup[]): void => {
+  for (const { index, sourceGroup, translatedGroup } of groups) {
+    assert.ok(translatedGroup, `${route}: protected P4 group ${index}`);
+    assert.equal(
+      translatedGroup.fullText,
+      sourceGroup.fullText,
+      `${route}: protected code ${index}`,
+    );
+    assert.ok(
+      sourceGroup.variants.every(({ marker }) => marker === null),
+      `${route}: source P4 code and commands stay unmarked ${index}`,
+    );
+    assert.ok(
+      translatedGroup.variants.every(({ marker }) => marker === null),
+      `${route}: P4 code and commands remain unmarked ${index}`,
+    );
+  }
+};
+
+const verifyRoute = async (route: Route, sourcePage: Page, hebrewPage: Page): Promise<void> => {
   const [source, translated] = await Promise.all([
     exampleGroups(sourcePage),
     exampleGroups(hebrewPage),
@@ -200,7 +226,14 @@ const verifyRoute = async (
     const { group: sourceGroup, index } = keyed;
     const translatedGroup = translated[index];
     assert.ok(translatedGroup, `${route}: translated group ${index}`);
-    verifyVariants(route, index, sourceGroup, translatedGroup, dictionary, keyed.expected);
+    verifyVariants({
+      route,
+      index,
+      sourceGroup,
+      translatedGroup,
+      dictionary,
+      fullTranslation: keyed.expected,
+    });
     assert.equal(
       translatedGroup.copyButtonCount,
       1,
@@ -239,24 +272,15 @@ const verifyRoute = async (
     );
   }
   if (route === 'guides/p4-metarepository.html') {
-    for (const [index, sourceGroup] of source.entries()) {
-      if (dictionary[normalizeTranslationText(sourceGroup.fullText)] !== undefined) continue;
-      const translatedGroup = translated[index];
-      assert.ok(translatedGroup, `${route}: protected P4 group ${index}`);
-      assert.equal(
-        translatedGroup.fullText,
-        sourceGroup.fullText,
-        `${route}: protected code ${index}`,
-      );
-      assert.ok(
-        sourceGroup.variants.every(({ marker }) => marker === null),
-        `${route}: source P4 code and commands stay unmarked ${index}`,
-      );
-      assert.ok(
-        translatedGroup.variants.every(({ marker }) => marker === null),
-        `${route}: P4 code and commands remain unmarked ${index}`,
-      );
-    }
+    const keyedIndexes = new Set(keyedGroups.map(({ index }) => index));
+    const protectedGroups = source
+      .map((sourceGroup, index) => ({
+        index,
+        sourceGroup,
+        translatedGroup: translated[index],
+      }))
+      .filter((group) => !keyedIndexes.has(group.index));
+    verifyProtectedGroups(route, protectedGroups);
   }
 };
 

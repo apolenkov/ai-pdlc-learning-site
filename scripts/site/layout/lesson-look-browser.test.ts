@@ -109,16 +109,17 @@ const scrollThroughContents = async (page: Page, initial: TocState): Promise<Toc
   let stickyTop: number | undefined;
   let last = initial;
   for (const target of initial.links) {
+    const label = target ?? '';
     await page.evaluate((selector: string) => {
       document.querySelector(selector)?.scrollIntoView({ block: 'start' });
-    }, target ?? '');
+    }, label);
     await frame(page);
     last = await tocState(page);
-    assert.equal(last.currentHref, target, `${target} is marked as the current section`);
-    assert.equal(last.currentVisible, true, `${target} stays visible in the contents`);
-    assert.equal(last.visibleInViewport, true, `${target}: the contents stay on screen`);
+    assert.equal(last.currentHref, target, `${label} is marked as the current section`);
+    assert.equal(last.currentVisible, true, `${label} stays visible in the contents`);
+    assert.equal(last.visibleInViewport, true, `${label}: the contents stay on screen`);
     stickyTop ??= last.top;
-    assert.ok(Math.abs(last.top - stickyTop) <= 1, `${target}: the contents stay in place`);
+    assert.ok(Math.abs(last.top - stickyTop) <= 1, `${label}: the contents stay in place`);
   }
   return last;
 };
@@ -137,11 +138,11 @@ await test('the lesson look keeps one primary action and a sticky contents colum
     const prepare = document.querySelector('.hero-actions a[href="#what-to-prepare"]');
     if (!title || !goal || !primary || !prepare) throw new Error('hero is incomplete');
     return {
-      title: title.textContent ?? '',
-      goal: goal.textContent ?? '',
-      primary: primary.textContent ?? '',
+      title: title.textContent,
+      goal: goal.textContent,
+      primary: primary.textContent,
       primaryHref: primary.getAttribute('href') ?? '',
-      prepare: prepare.textContent ?? '',
+      prepare: prepare.textContent,
     };
   });
   assert.ok(hero.title.length > 0);
@@ -229,9 +230,9 @@ await test('the contents popover opens on narrow screens, keeps the current item
     if (!toc) throw new Error('the contents are missing');
     return {
       title: toc.querySelector('h2')?.textContent ?? '',
-      links: [...toc.querySelectorAll('ol a')].map((link) => link.textContent?.trim() ?? ''),
-      headings: [...document.querySelectorAll('#work-steps .step-copy > h3')].map(
-        (heading) => heading.textContent?.trim() ?? '',
+      links: [...toc.querySelectorAll('ol a')].map((link) => link.textContent.trim()),
+      headings: [...document.querySelectorAll('#work-steps .step-copy > h3')].map((heading) =>
+        heading.textContent.trim(),
       ),
       selfCheck: [...toc.querySelectorAll('ol a')].at(-1)?.textContent ?? '',
     };

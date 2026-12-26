@@ -23,15 +23,20 @@ const ENTITIES: Record<string, string> = {
   apos: "'",
 };
 
+const DECIMAL_RADIX = 10;
+const HEX_RADIX = 16;
+
+const entityValue = (match: string): string => {
+  const hex = /^&#x([\da-f]+);/iu.exec(match);
+  if (hex) return String.fromCodePoint(Number.parseInt(hex[1] ?? '', HEX_RADIX));
+  const decimal = /^&#(\d+);/u.exec(match);
+  if (decimal) return String.fromCodePoint(Number.parseInt(decimal[1] ?? '', DECIMAL_RADIX));
+  return ENTITIES[match.slice(1, -1).toLowerCase()] ?? '';
+};
+
 const normalize = (value: string): string =>
   value
-    .replace(
-      /&(nbsp|amp|lt|gt|quot|apos);|&#(\d+);|&#x([\da-f]+);/giu,
-      (_, entity: string, decimal: string, hex: string) =>
-        entity
-          ? (ENTITIES[entity.toLowerCase()] ?? '')
-          : String.fromCodePoint(Number.parseInt(decimal || hex, decimal ? 10 : 16)),
-    )
+    .replace(/&(nbsp|amp|lt|gt|quot|apos);|&#(\d+);|&#x([\da-f]+);/giu, entityValue)
     // NBSP is the trap: the guides use it between words, an unnormalized scan finds nothing.
     .replace(/[\u00a0\u202f]/gu, ' ')
     .replace(/\s+/gu, ' ')
@@ -66,7 +71,7 @@ export const proseText = (html: string): string =>
 export const svgNodes = (html: string): string[] =>
   [...html.matchAll(/<svg\b[^>]*>[^]*?<\/svg>/giu)].flatMap((svg) =>
     [...svg[0].matchAll(/<(desc|text|title)\b[^>]*>([^]*?)<\/\1>/giu)].map((node) =>
-      normalize(node[2]!.replace(/<[^>]*>/gu, ' ')),
+      normalize((node[2] ?? '').replace(/<[^>]*>/gu, ' ')),
     ),
   );
 
@@ -173,18 +178,28 @@ for (const [id, guide] of Object.entries(names)) {
 const STEP_REFERENCE =
   /(?<![\p{L}])([Шш]аг(?:а|е|у|ом|и|ов|ам|ах|ами)?)\s+(\d+[аб]?)(?:\s*([–—-])\s*(\d+[аб]?))?(?:\s*«([^»\n]{1,90})»)?/gu;
 
-export const stepReferences = (text: string) =>
+interface StepReference {
+  text: string;
+  form: string;
+  number: string;
+  separator: string | null;
+  name: string | null;
+  index: number;
+  quoteStart: number;
+  end: number;
+}
+
+export const stepReferences = (text: string): StepReference[] =>
   [...text.matchAll(STEP_REFERENCE)].map((match) => ({
     text: match[0],
-    form: match[1]!.toLowerCase(),
-    number: match[2]!,
+    form: (match[1] ?? '').toLowerCase(),
+    number: match[2] ?? '',
     separator: match[3] ?? null,
     name: match[5] ?? null,
     index: match.index,
     quoteStart: match[5] === undefined ? -1 : match.index + match[0].indexOf('«'),
     end: match.index + match[0].length,
   }));
-type StepReference = ReturnType<typeof stepReferences>[number];
 
 /**
  * A comma-separated list of step references continues the case of its head: "as at step 5 'Product
@@ -199,28 +214,39 @@ export interface CaseContext {
   standalone: boolean;
 }
 
+const MAX_CONTEXT_HOPS = 4;
+const CONTEXT_WINDOW_CHARS = 200;
+
+const standaloneContext = (): CaseContext => ({
+  preposition: null,
+  governor: null,
+  standalone: true,
+});
+
+const contextOf = (candidate: string): CaseContext => ({
+  preposition: PREPOSITION_FORMS[candidate] ? candidate : null,
+  governor: GENITIVE_GOVERNORS.has(candidate) ? candidate : null,
+  standalone: false,
+});
+
+/** The last word of the window governs the case, unless the window ends after punctuation. */
+const contextWord = (before: string): CaseContext | null => {
+  const word = /([\p{L}]+)\s*$/u.exec(before);
+  return word === null ? null : contextOf((word[1] ?? '').toLowerCase());
+};
+
 /** The word directly before the reference decides its case: a preposition is checked against
     the table, a genitive governor against the genitive, any other adjacent word governs the
     case itself, and after punctuation the reference stands alone — then it is nominative. */
 export const caseContext = (text: string, index: number): CaseContext => {
   let cursor = index;
-  for (let hops = 0; hops < 4; hops += 1) {
-    const before = text.slice(Math.max(0, cursor - 200), cursor);
+  for (let hops = 0; hops < MAX_CONTEXT_HOPS; hops += 1) {
+    const before = text.slice(Math.max(0, cursor - CONTEXT_WINDOW_CHARS), cursor);
     const chain = REFERENCE_CHAIN.exec(before);
-    if (chain) {
-      cursor -= chain[0].length;
-      continue;
-    }
-    const word = /([\p{L}]+)\s*$/u.exec(before);
-    if (!word) return { preposition: null, governor: null, standalone: true };
-    const candidate = word[1]!.toLowerCase();
-    return {
-      preposition: PREPOSITION_FORMS[candidate] ? candidate : null,
-      governor: GENITIVE_GOVERNORS.has(candidate) ? candidate : null,
-      standalone: false,
-    };
+    if (chain === null) return contextWord(before) ?? standaloneContext();
+    cursor -= chain[0].length;
   }
-  return { preposition: null, governor: null, standalone: true };
+  return standaloneContext();
 };
 
 const sentenceStart = (text: string, index: number): number =>
@@ -230,27 +256,32 @@ const sentenceStart = (text: string, index: number): number =>
   );
 
 const ATTRIBUTION = /(?:в\s+)?(?:гайд[еу]|урок[еу]?|подготовк[еи]|подготовка|гайд)\s*«([^»]+)»/giu;
+const ATTRIBUTION_WINDOW_CHARS = 90;
 
 /** The guide a reference is attributed to ("… in the guide 'Markdown, Git, GitLab'"). */
 const attributedGuide = (text: string, reference: StepReference): string | null => {
-  const forward = text.slice(reference.end, reference.end + 90);
+  const forward = text.slice(reference.end, reference.end + ATTRIBUTION_WINDOW_CHARS);
   const sentenceEnd = forward.search(/[.!?](?:\s|$)/u);
   const window = sentenceEnd < 0 ? forward : forward.slice(0, sentenceEnd);
   const ahead = [...window.matchAll(ATTRIBUTION)][0];
-  if (ahead) return ahead[1]!;
-  const start = Math.max(sentenceStart(text, reference.index) + 1, reference.index - 90);
+  if (ahead) return ahead[1] ?? null;
+  const start = Math.max(
+    sentenceStart(text, reference.index) + 1,
+    reference.index - ATTRIBUTION_WINDOW_CHARS,
+  );
   return [...text.slice(start, reference.index).matchAll(ATTRIBUTION)].at(-1)?.[1] ?? null;
 };
 
 /** An internal step name must belong to the guide the sentence attributes it to. */
 const attributionProblems = (text: string, reference: StepReference, source: string): string[] => {
-  if (courseStepTitles.has(normalize(reference.name!))) return [];
+  const name = reference.name;
+  if (name === null) return [];
+  if (courseStepTitles.has(normalize(name))) return [];
   const guideTitle = attributedGuide(text, reference);
-  const guideId = guideTitle ? guideByTitle.get(normalize(guideTitle)) : undefined;
-  if (!guideId || internalStepTitles.get(guideId)?.has(normalize(reference.name!))) return [];
-  return [
-    `${source}: guide: «${reference.text}» — «${reference.name}» is not a step of «${guideTitle}»`,
-  ];
+  if (guideTitle === null) return [];
+  const guideId = guideByTitle.get(normalize(guideTitle));
+  if (guideId === undefined || internalStepTitles.get(guideId)?.has(normalize(name))) return [];
+  return [`${source}: guide: «${reference.text}» — «${name}» is not a step of «${guideTitle}»`];
 };
 
 /** A registered step name right after the number is the unquoted form the owner rejects: the
@@ -290,20 +321,27 @@ export interface CheckerOptions {
   genitiveGovernors?: boolean;
 }
 
-const caseProblems = (
-  text: string,
-  reference: StepReference,
-  source: string,
-  options: CheckerOptions,
-): string[] => {
+/** The forms the words before the reference govern, or null when nothing governs the case. */
+const expectedForms = (
+  context: CaseContext,
+  genitiveGovernors: boolean,
+): readonly string[] | undefined => {
+  if (context.preposition) return PREPOSITION_FORMS[context.preposition];
+  if (context.standalone) return BARE_FORMS;
+  if (context.governor && genitiveGovernors) return ['шага', 'шагов'];
+  return undefined;
+};
+
+interface CaseCheck {
+  text: string;
+  reference: StepReference;
+  source: string;
+  options: CheckerOptions;
+}
+
+const caseProblems = ({ text, reference, source, options }: CaseCheck): string[] => {
   const context = caseContext(text, reference.index);
-  const expected = context.preposition
-    ? PREPOSITION_FORMS[context.preposition]!
-    : context.standalone
-      ? BARE_FORMS
-      : context.governor && options.genitiveGovernors
-        ? ['шага', 'шагов']
-        : null;
+  const expected = expectedForms(context, Boolean(options.genitiveGovernors));
   if (!expected || expected.includes(reference.form)) return [];
   const governor = context.preposition ?? context.governor ?? 'standalone';
   return [`${source}: case: «${reference.text}» — «${governor}» requires ${expected.join(' / ')}`];
@@ -323,13 +361,42 @@ const rangeProblems = (reference: StepReference, separator: string, source: stri
 };
 
 const namedProblems = (text: string, reference: StepReference, source: string): string[] => {
-  if (!namesByNumber.get(reference.number)?.has(normalize(reference.name!)))
+  const name = reference.name;
+  if (name === null) return [];
+  if (!namesByNumber.get(reference.number)?.has(normalize(name)))
     return [
-      `${source}: name: «${reference.text}» — «${reference.name}» is not the name of step ${reference.number}`,
+      `${source}: name: «${reference.text}» — «${name}» is not the name of step ${reference.number}`,
     ];
   return [
     ...attributionProblems(text, reference, source),
     ...commaProblems(text, reference, source),
+  ];
+};
+
+/** The "N · name" form belongs to the route strip, not to prose. */
+const navigationProblems = (text: string, source: string): string[] =>
+  [...text.matchAll(/(?<![\p{L}])[Шш]аг(?:а|е|у|ом|и|ов|ам|ах|ами)?\s+\d+[аб]?\s*·/gu)].map(
+    (match) => `${source}: navigation: «${match[0]}» — the "N · name" form is navigation-only`,
+  );
+
+interface ProseCheck {
+  text: string;
+  source: string;
+  options: CheckerOptions;
+}
+
+/** All problems of one reference: case, unquoted name, range and registered name. */
+const referenceProblems = (check: ProseCheck, reference: StepReference): string[] => {
+  const unquoted = unquotedName(check.text, reference);
+  return [
+    ...caseProblems({ ...check, reference }),
+    ...(unquoted
+      ? [
+          `${check.source}: quote: «${reference.text}» + «${unquoted}» — a step name follows the number without «ёлочки»`,
+        ]
+      : []),
+    ...(reference.separator ? rangeProblems(reference, reference.separator, check.source) : []),
+    ...(reference.name ? namedProblems(check.text, reference, check.source) : []),
   ];
 };
 
@@ -338,24 +405,7 @@ export const stepReferenceProblems = (
   source: string,
   options: CheckerOptions = {},
 ): string[] => {
-  const problems: string[] = [];
-  for (const reference of stepReferences(text)) {
-    problems.push(...caseProblems(text, reference, source, options));
-    const unquoted = unquotedName(text, reference);
-    if (unquoted)
-      problems.push(
-        `${source}: quote: «${reference.text}» + «${unquoted}» — a step name follows the number without «ёлочки»`,
-      );
-    if (reference.separator)
-      problems.push(...rangeProblems(reference, reference.separator, source));
-    if (reference.name) problems.push(...namedProblems(text, reference, source));
-  }
-  if (options.navigationForm)
-    for (const match of text.matchAll(
-      /(?<![\p{L}])[Шш]аг(?:а|е|у|ом|и|ов|ам|ах|ами)?\s+\d+[аб]?\s*·/gu,
-    ))
-      problems.push(
-        `${source}: navigation: «${match[0]}» — the "N · name" form is navigation-only`,
-      );
-  return problems;
+  const check: ProseCheck = { text, source, options };
+  const problems = stepReferences(text).flatMap((reference) => referenceProblems(check, reference));
+  return options.navigationForm ? [...problems, ...navigationProblems(text, source)] : problems;
 };

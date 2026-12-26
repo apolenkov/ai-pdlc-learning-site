@@ -1,4 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
+
+declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };
+
 const film = process.argv[2];
 const scenes: { n: number; duration: number; audio?: string; audioDuration?: number }[] =
   JSON.parse(readFileSync(`${film}/scenes.json`, 'utf8'));
@@ -73,5 +76,3 @@ ${audios.join('\n')}
 `;
 writeFileSync(`${film}/index.html`, html);
 console.log(`${film}: index.html, ${scenes.length} сцен, ${total} с`);
-
-declare const JSON: { parse<T>(text: string): T; stringify: JSON['stringify'] };

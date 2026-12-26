@@ -22,20 +22,27 @@ const renderSubtitleTracks = (options: DOMStringMap, locale: PlayerLocale, base:
 };
 
 /** A slot player is one level below the heading it follows (H3 under a section title, H4 under a step title), never deeper than H6. */
+const MAX_HEADING_LEVEL = 6;
+
 const slotHeadingLevel = (slot: HTMLElement): number => {
   const above = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')].filter(
     (heading) => heading.compareDocumentPosition(slot) & Node.DOCUMENT_POSITION_FOLLOWING,
   );
-  return Math.min(Number(above.at(-1)?.tagName.slice(1) ?? 1) + 1, 6);
+  return Math.min(Number(above.at(-1)?.tagName.slice(1) ?? 1) + 1, MAX_HEADING_LEVEL);
 };
+
+export interface VideoPlacement {
+  slot: HTMLElement | null;
+  base: URL;
+  stepMode: boolean;
+}
 
 export const createVideoSection = (
   data: HTMLElement,
   chapters: Chapter[],
-  slot: HTMLElement | null,
-  base: URL,
-  stepMode: boolean,
+  placement: VideoPlacement,
 ): PlayerElements => {
+  const { slot, base, stepMode } = placement;
   const suffix = data.dataset.id ? `-${data.dataset.id}` : '';
   const options = data.dataset;
   const locale = playerLocale();
@@ -70,8 +77,13 @@ export const createVideoSection = (
   const credit = document.querySelector<HTMLTemplateElement>(
     `#guide-video-credit${suffix}`,
   )?.content;
-  if (credit) section.querySelector('.lesson-video__stage')!.append(credit);
-  const video = section.querySelector('video')!;
+  if (credit) {
+    const stage = section.querySelector('.lesson-video__stage');
+    if (!stage) throw new Error('Lesson video markup is incomplete: no stage.');
+    stage.append(credit);
+  }
+  const video = section.querySelector('video');
+  if (!video) throw new Error('Lesson video markup is incomplete: no <video>.');
   const buttons = [...section.querySelectorAll<HTMLButtonElement>('button[data-chapter]')];
   const disclosure = section.querySelector<HTMLDetailsElement>('.lesson-video__disclosure');
   return { section, video, buttons, disclosure };

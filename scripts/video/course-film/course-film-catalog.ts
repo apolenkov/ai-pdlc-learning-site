@@ -31,11 +31,16 @@ export interface CourseFilm {
 }
 export type CourseFilmLocale = CaptionLanguage;
 
+/** Hex digits of the digest that names the published files: short enough to spot, long enough to be unique. */
+const SHORT_SHA256 = 12;
+
 export const filmAsset = (film: CourseFilm, pin: Pin): string =>
   `course-films/${film.name}/${pin.file}`;
 const short = (film: CourseFilm, voice: Voice): string =>
-  film.editions[voice].video.sha256.slice(0, 12);
-export const filmHlsNames = (film: CourseFilm) => ({
+  film.editions[voice].video.sha256.slice(0, SHORT_SHA256);
+export const filmHlsNames = (
+  film: CourseFilm,
+): { picture: string; voices: Record<Voice, string> } => ({
   picture: `${short(film, 'ru')}-picture`,
   voices: { ru: `${short(film, 'ru')}-voice-ru`, en: `${short(film, 'en')}-voice-en` },
 });
@@ -84,6 +89,15 @@ function edition(value: unknown, name: string, voice: Voice): Edition {
   };
 }
 
+/** The two chapter files of a film; only a guide film may carry them. */
+function localizedChapters(data: Record<string, unknown>, guide: VideoSpec | undefined) {
+  const chapters = data.chapters === undefined ? undefined : record(data.chapters);
+  assert.ok(guide ?? !chapters, 'Landing chapters use the existing chapter tracks');
+  return chapters
+    ? { en: pin(chapters.en, 'chapters.en.json'), he: pin(chapters.he, 'chapters.he.json') }
+    : undefined;
+}
+
 export async function readFilm(
   root: string,
   manifest: string,
@@ -99,11 +113,10 @@ export async function readFilm(
     typeof data.selector === 'string' &&
       /^(?:#[a-z0-9-]+|\.hero-media) video$/u.test(data.selector),
   );
-  const chapters = data.chapters === undefined ? undefined : record(data.chapters);
-  assert.ok(guide || !chapters, 'Landing chapters use the existing chapter tracks');
+  const chapters = localizedChapters(data, guide);
   const { delivery } = data;
   assert.ok(delivery === undefined || delivery === 'hls', `${name}: unknown delivery`);
-  assert.ok(guide || !delivery, 'The landing player opens an MP4 pair only');
+  assert.ok(guide ?? !delivery, 'The landing player opens an MP4 pair only');
   return {
     name,
     selector: data.selector,
@@ -112,12 +125,7 @@ export async function readFilm(
     editions: { en: edition(editions.en, name, 'en'), ru: edition(editions.ru, name, 'ru') },
     ...(guide && { guide }),
     ...(delivery && { delivery }),
-    ...(chapters && {
-      chapters: {
-        en: pin(chapters.en, 'chapters.en.json'),
-        he: pin(chapters.he, 'chapters.he.json'),
-      },
-    }),
+    ...(chapters && { chapters }),
   };
 }
 

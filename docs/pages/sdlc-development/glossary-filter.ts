@@ -16,25 +16,26 @@ const WORD_START = /(?:^|[^\p{L}\p{N}])$/u;
 const HEBREW_WORD_START = /(?:^|[^\p{L}\p{N}])[\u05D1\u05D4\u05D5\u05DB\u05DC\u05DE\u05E9]{0,3}$/u;
 
 const WORD_END = /^(?:$|[^\p{L}\p{N}])/u;
-/** The typed letters may stop in the middle of a word. */
-const ANY_END = /^/u;
+const endsWord = (tail: string): boolean => WORD_END.test(tail);
+/** The typed letters may stop in the middle of a word, so this end check accepts every tail. */
+const endsAnywhere = (): boolean => true;
 
 const wordStartFor = (word: string): RegExp =>
   /^\p{Script=Hebrew}/u.test(word) ? HEBREW_WORD_START : WORD_START;
 
 /** The typed word begins a word of the text, so "CI" is not found inside "decision". */
-const standsIn = (text: string, word: string, end: RegExp): boolean => {
+const standsIn = (text: string, word: string, end: (tail: string) => boolean): boolean => {
   if (!/^[\p{L}\p{N}]/u.test(word)) return text.includes(word);
   const start = wordStartFor(word);
   for (let at = text.indexOf(word); at !== -1; at = text.indexOf(word, at + 1))
-    if (start.test(text.slice(0, at)) && end.test(text.slice(at + word.length))) return true;
+    if (start.test(text.slice(0, at)) && end(text.slice(at + word.length))) return true;
   return false;
 };
 
 /** Every word of the query begins some word of the text, or is that word when `whole` is set. */
 export const matchesQuery = (text: string, query: string, whole = false): boolean => {
   const haystack = searchable(text);
-  const end = whole ? WORD_END : ANY_END;
+  const end = whole ? endsWord : endsAnywhere;
   return searchable(query)
     .split(' ')
     .every((word) => standsIn(haystack, word, end));

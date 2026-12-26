@@ -9,27 +9,23 @@ import {
   stepDisclosures,
 } from './learner-guide-contract-common.ts';
 
+// Row counts of the step 2 teaching flow: accepted step 1 rows, the step 2 draft rows,
+// the planned additions, the corrected eight-scenario sample and the self-check answer rows.
+const STEP1_SAMPLE_ROWS = 5;
+const STEP2_DRAFT_ROWS = 7;
+const DRAFT_ADDITION_ROWS = 4;
+const CORRECTED_SAMPLE_ROWS = 8;
+const ANSWER_TABLE_ROWS = 5;
+
 const scenarioRows = (text: string) =>
   text.split('\n').filter((line) => /^\| (?!Сценарий|---)/u.test(line));
 
-const assertStageTwoDraft = (guides: LearnerGuides): string => {
-  const sample = guides['1'].steps.at(-1)?.example?.content ?? '';
-  const draft = guides['2'].steps[2]?.example?.content ?? '';
-  assert.match(
-    draft,
-    /^# Кредитный калькулятор/u,
-    'step 2 draft must replace the complete specification',
-  );
-  assert.equal(scenarioRows(sample).length, 5, 'step 1 sample must contain five scenarios');
-  assert.equal(
-    scenarioRows(draft).length,
-    7,
-    'step 2 draft omits only reset-after-error from eight scenarios',
-  );
-  const acceptedRow = scenarioRows(sample).find((line) =>
-    line.startsWith('| Успешный расчёт → ошибочный ввод |'),
-  );
-  assert.ok(acceptedRow, 'step 1 sample must cover error after a successful calculation');
+/** The draft keeps every accepted step 1 line except the planted row and adds only the rule set. */
+const assertDraftPreservesAcceptedLines = (
+  sample: string,
+  draft: string,
+  acceptedRow: string,
+): void => {
   for (const line of sample.split('\n').filter((line) => line.trim() && line !== acceptedRow)) {
     assert.ok(
       draft.split('\n').includes(line),
@@ -45,9 +41,13 @@ const assertStageTwoDraft = (guides: LearnerGuides): string => {
     .filter((line) => line.trim() && !sample.split('\n').includes(line));
   assert.equal(
     additions.length,
-    4,
+    DRAFT_ADDITION_ROWS,
     'step 2 draft must add only the reset rule, two reset scenarios and the planted step 1 row',
   );
+};
+
+/** The draft plants the extra confirmation, the wrong rate and the automatic calculation. */
+const assertDraftPlantsExtraRules = (draft: string): void => {
   assert.match(
     draft,
     /Перед сбросом калькулятор спрашивает подтверждение\.[^\n]*ставку 15%[^\n]*сразу считает платёж/u,
@@ -58,12 +58,37 @@ const assertStageTwoDraft = (guides: LearnerGuides): string => {
     /\| Сброс после ошибки \|/u,
     'step 2 draft must omit reset after error',
   );
+};
+
+const assertStageTwoDraft = (guides: LearnerGuides): string => {
+  const sample = guides['1'].steps.at(-1)?.example?.content ?? '';
+  const draft = guides['2'].steps[2]?.example?.content ?? '';
+  assert.match(
+    draft,
+    /^# Кредитный калькулятор/u,
+    'step 2 draft must replace the complete specification',
+  );
+  assert.equal(
+    scenarioRows(sample).length,
+    STEP1_SAMPLE_ROWS,
+    'step 1 sample must contain five scenarios',
+  );
+  assert.equal(
+    scenarioRows(draft).length,
+    STEP2_DRAFT_ROWS,
+    'step 2 draft omits only reset-after-error from eight scenarios',
+  );
+  const acceptedRow = scenarioRows(sample).find((line) =>
+    line.startsWith('| Успешный расчёт → ошибочный ввод |'),
+  );
+  assert.ok(acceptedRow, 'step 1 sample must cover error after a successful calculation');
+  assertDraftPreservesAcceptedLines(sample, draft, acceptedRow);
+  assertDraftPlantsExtraRules(draft);
   return sample;
 };
 
-const assertStageTwoCorrections = (guides: LearnerGuides, sample: string): void => {
-  const resetStep = guides['2'].steps.find((step) => step.title.startsWith('Проверьте черновик'));
-  assert.ok(resetStep, 'step 2 reset step is missing');
+/** The reset step's collapsed sample is the complete eight-scenario specification. */
+const assertStageTwoCorrectedSample = (resetStep: LearnerStep, sample: string): void => {
   const corrected =
     /<summary>Полный образец specification\.md · восемь сценариев<\/summary>[\s\S]*?<code>([\s\S]*?)<\/code>/u.exec(
       resetStep.trouble,
@@ -75,7 +100,7 @@ const assertStageTwoCorrections = (guides: LearnerGuides, sample: string): void 
   const correctedRows = scenarioRows(corrected);
   assert.equal(
     correctedRows.length,
-    8,
+    CORRECTED_SAMPLE_ROWS,
     'step 2 corrected sample must contain exactly eight scenarios',
   );
   for (const row of scenarioRows(sample)) {
@@ -84,14 +109,41 @@ const assertStageTwoCorrections = (guides: LearnerGuides, sample: string): void 
       'step 2 corrected sample must preserve every accepted step 1 scenario verbatim',
     );
   }
+};
+
+/** The answer rows name the five review questions and restore the intended numbers. */
+const assertStageTwoAnswerRows = (answerRows: string[]): void => {
+  const missingRow = answerRows[1];
+  assert.ok(missingRow, 'step 2 answer table must carry the reset-after-error answer row');
+  assert.match(missingRow, /после ошибки/u, 'step 2 answer table must restore reset after error');
+  const rateRow = answerRows[2];
+  assert.ok(rateRow, 'step 2 answer table must carry the numbers answer row');
+  assert.match(
+    rateRow,
+    /<td>[^<]*16%[^<]*<\/td>/u,
+    'step 2 answer table must restore the intended 16% rate',
+  );
+  const acceptedEarlierRow = answerRows[4];
+  assert.ok(acceptedEarlierRow, 'step 2 answer table must carry the accepted-earlier answer row');
+  assert.match(
+    acceptedEarlierRow,
+    /<td>[^<]*поля срока[^<]*<\/td>/u,
+    'step 2 answer table must restore the accepted term-field error',
+  );
+};
+
+/** The answer table carries exactly the five review-question rows, in order. */
+const assertStageTwoAnswerTable = (resetStep: LearnerStep): void => {
   const answers =
     /<table>\s*<caption>Пять ошибок учебного черновика<\/caption>[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/u.exec(
       resetStep.trouble,
     )?.[1] ?? '';
-  const answerRows = [...answers.matchAll(/<tr>([\s\S]*?)<\/tr>/gu)].map((match) => match[1]!);
+  const answerRows = [...answers.matchAll(/<tr>([\s\S]*?)<\/tr>/gu)]
+    .map((match) => match[1])
+    .filter((row): row is string => row !== undefined);
   assert.equal(
     answerRows.length,
-    5,
+    ANSWER_TABLE_ROWS,
     'step 2 answer table must contain exactly five correction rows',
   );
   assert.deepEqual(
@@ -99,21 +151,7 @@ const assertStageTwoCorrections = (guides: LearnerGuides, sample: string): void 
     ['Лишнее', 'Пропущено', 'Числа', 'Противоречие', 'Принятое раньше'],
     'step 2 answer table must cover all five review questions',
   );
-  assert.match(
-    answerRows[1]!,
-    /после ошибки/u,
-    'step 2 answer table must restore reset after error',
-  );
-  assert.match(
-    answerRows[2]!,
-    /<td>[^<]*16%[^<]*<\/td>/u,
-    'step 2 answer table must restore the intended 16% rate',
-  );
-  assert.match(
-    answerRows[4]!,
-    /<td>[^<]*поля срока[^<]*<\/td>/u,
-    'step 2 answer table must restore the accepted term-field error',
-  );
+  assertStageTwoAnswerRows(answerRows);
   assert.match(
     prose(resetStep),
     /повторный сброс[^.]{0,120}не меняет состояние[^.]{0,120}не запускает расчёт[^.]{0,120}не показывает ошибк/iu,
@@ -121,9 +159,29 @@ const assertStageTwoCorrections = (guides: LearnerGuides, sample: string): void 
   );
 };
 
-const assertStageTwoEntry = (guides: LearnerGuides): void => {
-  const secondEntry = guides['2'].steps[1];
-  assert.ok(secondEntry, 'step 2 entry step is missing');
+const assertStageTwoCorrections = (guides: LearnerGuides, sample: string): void => {
+  const resetStep = guides['2'].steps.find((step) => step.title.startsWith('Проверьте черновик'));
+  assert.ok(resetStep, 'step 2 reset step is missing');
+  assertStageTwoCorrectedSample(resetStep, sample);
+  assertStageTwoAnswerTable(resetStep);
+};
+
+/** The visible route pairs its UI and terminal actions and verifies the upstream before branching. */
+const assertStageTwoBranchPairing = (secondEntry: LearnerStep, visible: string): void => {
+  assert.deepEqual(
+    pairViolations({ steps: [secondEntry] }),
+    [],
+    'step 2 branch actions are paired',
+  );
+  assert.match(
+    visible,
+    /Git: Fetch[\s\S]*git fetch origin[\s\S]*@\{upstream\}[\s\S]*git switch -c course\/your_login\/stage-2-reset/u,
+    'step 2 verifies the published upstream before creating its branch',
+  );
+};
+
+/** The visible entry route verifies the upstream through VS Code before creating the branch. */
+const assertStageTwoEntryVisible = (secondEntry: LearnerStep): void => {
   const r2VisibleActions = secondEntry.actions.filter((action) => !collapsedAction(action));
   assert.doesNotMatch(
     r2VisibleActions.join('\n'),
@@ -145,26 +203,11 @@ const assertStageTwoEntry = (guides: LearnerGuides): void => {
     /git clone|git switch -c|stage-2-import-base/iu,
     '2: continuous entry must not require another clone or import base',
   );
-  assert.deepEqual(
-    pairViolations({ steps: [secondEntry] }),
-    [],
-    'step 2 branch actions are paired',
-  );
-  assert.match(
-    r2VisibleActions.join('\n'),
-    /Git: Fetch[\s\S]*git fetch origin[\s\S]*@\{upstream\}[\s\S]*git switch -c course\/your_login\/stage-2-reset/u,
-    'step 2 verifies the published upstream before creating its branch',
-  );
-  assert.match(
-    secondEntry.advanced ?? '',
-    /git (?:status|rev-parse)/u,
-    '2: the advanced terminal variant must verify the learner checkout',
-  );
-  assert.match(
-    secondEntry.advanced ?? '',
-    /git switch -c course\/your_login\/stage-2-reset/u,
-    '2: the advanced variant must keep the exact branch-from-SHA command',
-  );
+  assertStageTwoBranchPairing(secondEntry, r2VisibleActions.join('\n'));
+};
+
+/** The recovery text names Source Control, stops the learner and forbids main or a force push. */
+const assertStageTwoEntryRecovery = (secondEntry: LearnerStep): void => {
   assert.match(
     prose(secondEntry),
     /Source Control есть изменения/iu,
@@ -185,6 +228,25 @@ const assertStageTwoEntry = (guides: LearnerGuides): void => {
     /не применяйте принудительную отправку/iu,
     '2: recovery keeps the no-force warning',
   );
+};
+
+/** The advanced variant verifies the checkout and keeps the exact branch-from-SHA command. */
+const assertStageTwoEntryAdvanced = (secondEntry: LearnerStep): void => {
+  assert.match(
+    secondEntry.advanced ?? '',
+    /git (?:status|rev-parse)/u,
+    '2: the advanced terminal variant must verify the learner checkout',
+  );
+  assert.match(
+    secondEntry.advanced ?? '',
+    /git switch -c course\/your_login\/stage-2-reset/u,
+    '2: the advanced variant must keep the exact branch-from-SHA command',
+  );
+  assertStageTwoEntryRecovery(secondEntry);
+};
+
+/** The save/push step publishes only the personal step 2 branch to the fork. */
+const assertStageTwoEntrySave = (guides: LearnerGuides): void => {
   const secondSave = guides['2'].steps.find((step) =>
     step.title.startsWith('Сохраните и отправьте результат шага 2'),
   );
@@ -199,6 +261,14 @@ const assertStageTwoEntry = (guides: LearnerGuides): void => {
     /git push[^\n]*(?:stage-1-error-result|\bmain\b)/u,
     '2: direct push to the personal base or main is forbidden',
   );
+};
+
+const assertStageTwoEntry = (guides: LearnerGuides): void => {
+  const secondEntry = guides['2'].steps[1];
+  assert.ok(secondEntry, 'step 2 entry step is missing');
+  assertStageTwoEntryVisible(secondEntry);
+  assertStageTwoEntryAdvanced(secondEntry);
+  assertStageTwoEntrySave(guides);
   assertStageTwoSeparateEntry(guides, secondEntry);
 };
 
@@ -229,19 +299,22 @@ const assertStageTwoSeparateEntry = (guides: LearnerGuides, secondEntry: Learner
   );
 };
 
-const assertStageTwoClosing = (
-  guides: LearnerGuides,
-): { secondClose: LearnerStep; r2CloseVisible: string } => {
-  const secondClose = guides['2'].steps.at(-1);
-  assert.ok(secondClose, 'step 2 closing step is missing');
+/** The handoff never switches to the step 1 branch and shows no terminal evidence visibly. */
+const assertStageTwoHandoffLimits = (secondClose: LearnerStep): void => {
   assert.doesNotMatch(
-    secondClose.title,
-    /^(?:при желании|необязательно|опционально)/iu,
-    '2: the final step title must lead with the mandatory step 3 entry, not an optional extra',
+    `${secondClose.actions.join('\n')}\n${secondClose.advanced ?? ''}`,
+    /(?:git\s+(?:switch|checkout)|переключ\p{L}*)[^.\n]{0,120}stage-1-error-result|\bpull\b(?!\s*request)/iu,
+    '2: the final handoff must not switch to or pull the step 1 branch; step 3 continues from the reviewed step 2 branch',
   );
-  const r2CloseVisible = secondClose.actions
-    .filter((action) => !collapsedAction(action))
-    .join('\n');
+  assert.doesNotMatch(
+    examples(secondClose),
+    /git (?:rev-parse|status|ls-remote)/u,
+    '2: the visible example must not carry terminal evidence commands',
+  );
+};
+
+/** The closing handoff logs the accepted state in Jira and keeps terminal evidence collapsed. */
+const assertStageTwoHandoff = (secondClose: LearnerStep, r2CloseVisible: string): void => {
   assert.match(
     r2CloseVisible,
     /Jira[\s\S]{0,240}запрос[\s\S]{0,240}проверенная исходная ветка шага 2 курса сохранена как основа шага 3 курса/iu,
@@ -262,36 +335,28 @@ const assertStageTwoClosing = (
     1,
     'step 2 keeps exactly one exact-SHA command in its advanced route',
   );
+  assertStageTwoHandoffLimits(secondClose);
+};
+
+const assertStageTwoClosing = (
+  guides: LearnerGuides,
+): { secondClose: LearnerStep; r2CloseVisible: string } => {
+  const secondClose = guides['2'].steps.at(-1);
+  assert.ok(secondClose, 'step 2 closing step is missing');
   assert.doesNotMatch(
-    `${secondClose.actions.join('\n')}\n${secondClose.advanced ?? ''}`,
-    /(?:git\s+(?:switch|checkout)|переключ\p{L}*)[^.\n]{0,120}stage-1-error-result|\bpull\b(?!\s*request)/iu,
-    '2: the final handoff must not switch to or pull the step 1 branch; step 3 continues from the reviewed step 2 branch',
+    secondClose.title,
+    /^(?:при желании|необязательно|опционально)/iu,
+    '2: the final step title must lead with the mandatory step 3 entry, not an optional extra',
   );
-  assert.doesNotMatch(
-    examples(secondClose),
-    /git (?:rev-parse|status|ls-remote)/u,
-    '2: the visible example must not carry terminal evidence commands',
-  );
+  const r2CloseVisible = secondClose.actions
+    .filter((action) => !collapsedAction(action))
+    .join('\n');
+  assertStageTwoHandoff(secondClose, r2CloseVisible);
   return { secondClose, r2CloseVisible };
 };
 
-const assertStageTwoReview = (guides: LearnerGuides, secondClose: LearnerStep): void => {
-  const secondReview = guides['2'].steps.find((step) => step.title.startsWith('Одобрение;'));
-  assert.ok(secondReview, 'step 2 human review step is missing');
-  assert.ok(
-    guides['2'].steps.indexOf(secondReview) < guides['2'].steps.indexOf(secondClose),
-    '2: the human review step must render before the mandatory step 3 entry logging',
-  );
-  assert.doesNotMatch(
-    prose(guides['2']),
-    /2-ИИ|stage-2-ai/iu,
-    '2: model help stays inside step 2 without links to the retired AI stage',
-  );
-  assert.match(
-    prose(secondReview),
-    /Запросить повторное ревью[\s\S]*Решить нить[\s\S]*владелец продукта заново ставит одобрение/iu,
-    '2: accepted model edits require a re-review request, closed threads and a fresh manager approval',
-  );
+/** The review step and the MR step exist in their fixed teaching order. */
+const assertStageTwoMrStep = (guides: LearnerGuides, secondReview: LearnerStep): LearnerStep => {
   const secondPr = guides['2'].steps.find((step) =>
     step.title.startsWith('Запрос на слияние из ветки шага 2'),
   );
@@ -305,6 +370,11 @@ const assertStageTwoReview = (guides: LearnerGuides, secondClose: LearnerStep): 
     guides['2'].steps.indexOf(secondPr) < guides['2'].steps.indexOf(secondReview),
     '2: the MR opens before the human review step',
   );
+  return secondPr;
+};
+
+/** The manager approves once; the analyst and tech lead keep separate responsibilities. */
+const assertStageTwoApprovalRoles = (secondReview: LearnerStep, guides: LearnerGuides): void => {
   assert.match(
     prose(secondReview),
     /владелец продукта одобряет последнюю версию, аналитик и техлид оставляют замечания/iu,
@@ -325,6 +395,10 @@ const assertStageTwoReview = (guides: LearnerGuides, secondClose: LearnerStep): 
     /архитектор оставляет комментарий по признакам или при споре/iu,
     '2: the architect comments on triggers or a dispute',
   );
+};
+
+/** Only the current MR head counts; bot comments and stale approvals do not. */
+const assertStageTwoReviewFreshness = (secondReview: LearnerStep): void => {
   assert.match(
     secondReview.actions.join(' '),
     /одобрение последней версии запроса/u,
@@ -335,6 +409,28 @@ const assertStageTwoReview = (guides: LearnerGuides, secondClose: LearnerStep): 
     /комментарии ботов и одобрение предыдущей версии не засчитываются/iu,
     '2: bot comments and stale approvals do not count as human reviews',
   );
+};
+
+const assertStageTwoReview = (guides: LearnerGuides, secondClose: LearnerStep): void => {
+  const secondReview = guides['2'].steps.find((step) => step.title.startsWith('Одобрение;'));
+  assert.ok(secondReview, 'step 2 human review step is missing');
+  assert.ok(
+    guides['2'].steps.indexOf(secondReview) < guides['2'].steps.indexOf(secondClose),
+    '2: the human review step must render before the mandatory step 3 entry logging',
+  );
+  assert.doesNotMatch(
+    prose(guides['2']),
+    /2-ИИ|stage-2-ai/iu,
+    '2: model help stays inside step 2 without links to the retired AI stage',
+  );
+  assert.match(
+    prose(secondReview),
+    /Запросить повторное ревью[\s\S]*Решить нить[\s\S]*владелец продукта заново ставит одобрение/iu,
+    '2: accepted model edits require a re-review request, closed threads and a fresh manager approval',
+  );
+  const secondPr = assertStageTwoMrStep(guides, secondReview);
+  assertStageTwoApprovalRoles(secondReview, guides);
+  assertStageTwoReviewFreshness(secondReview);
   assert.doesNotMatch(
     secondPr.actions.join('\n'),
     /смёрж|смерж|\bmerge\b(?!\s+Request)|после двух (?:проверок|ревью|review|подтвержд)/iu,

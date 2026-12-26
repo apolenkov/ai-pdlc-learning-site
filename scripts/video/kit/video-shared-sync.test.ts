@@ -21,16 +21,17 @@ const withSyncFixture = (check: (root: { shared: string; video: string }) => voi
   const dir = mkdtempSync(join(tmpdir(), 'sync-fixture-'));
   const sharedDir = join(dir, 'video/_shared');
   const filmDir = join(dir, 'video/alpha/film');
-  for (const sub of ['tools', 'kit', 'sketches', 'terms', 'assets/fonts', 'assets/gsap', 'film']) {
+  for (const sub of ['tools', 'kit', 'sketches', 'terms', 'assets/fonts', 'film']) {
     mkdirSync(join(sharedDir, sub), { recursive: true });
   }
+  mkdirSync(join(dir, 'node_modules/gsap/dist'), { recursive: true });
   mkdirSync(filmDir, { recursive: true });
   writeFileSync(join(sharedDir, 'tools/tool.mjs'), 'tool\n');
   writeFileSync(join(sharedDir, 'kit/tokens.css'), 'css\n');
   writeFileSync(join(sharedDir, 'sketches/one.svg'), '<svg/>\n');
   writeFileSync(join(sharedDir, 'terms/one.json'), '[["a","b"]]\n');
   writeFileSync(join(sharedDir, 'assets/fonts/f.woff2'), 'font\n');
-  writeFileSync(join(sharedDir, 'assets/gsap/gsap.min.js'), 'gsap\n');
+  writeFileSync(join(dir, 'node_modules/gsap/dist/gsap.min.js'), 'gsap\n');
   writeFileSync(join(sharedDir, 'film/hyperframes.json'), '{}\n');
   writeFileSync(
     join(sharedDir, 'film-files.json'),

@@ -5,10 +5,11 @@ import { readPageSourceSync } from '../../build/pages/page-parts.ts';
 
 const tagAttributes = (tag: string): Map<string, string> => {
   const attributes = new Map<string, string>();
-  for (const [, name, quoted, single, bare] of tag.matchAll(
+  // The regular expression makes every group match, so these defaults stay out of reach.
+  for (const [, name = '', quoted, single, bare = ''] of tag.matchAll(
     /\s+([^\s=/>]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gu,
   )) {
-    attributes.set(name!.toLowerCase(), quoted ?? single ?? bare!);
+    attributes.set(name.toLowerCase(), quoted ?? single ?? bare);
   }
   return attributes;
 };

@@ -22,28 +22,29 @@ const course = args.find((arg) => arg.startsWith('--course='))?.split('=')[1] ??
 assert.ok(['all', 'analysis', 'intent'].includes(course), `unknown course: ${course}`);
 const walkAnalysis = course !== 'intent';
 const walkIntent = course !== 'analysis';
-const VIEWPORTS: [number, number][] = [
-  [1440, 900],
-  [1024, 900],
-  [390, 844],
+const VIEWPORTS: { width: number; height: number }[] = [
+  { width: 1440, height: 900 },
+  { width: 1024, height: 900 },
+  { width: 390, height: 844 },
 ];
 
-/** A caption track is usable only when the browser finished loading it and parsed real cues; 404 or a broken VTT is ERROR with cues null. */
+/** A caption track is usable only when the browser finished loading it and parsed real cues; 404 or a broken VTT is ERROR with cues null.
+ * The player probe embeds this one function by `toString()`, so it must not call anything outside itself. */
 export const trackOk = (element: unknown): boolean => {
   if (!element || typeof element !== 'object') return false;
   // An HTMLTrackElement carries readyState, while the parsed cues live on its TextTrack (Chrome has no TextTrack.readyState).
   const wrapped = 'track' in element ? element.track : undefined;
   const source = wrapped ?? element;
-  if (!source || typeof source !== 'object') return false;
-  const readyState =
-    'readyState' in element
-      ? element.readyState
-      : 'readyState' in source
-        ? source.readyState
-        : undefined;
-  const cues = 'cues' in source ? source.cues : 'cues' in element ? element.cues : undefined;
+  if (typeof source !== 'object') return false;
+  const ready = [element, source].filter(
+    (where): where is object & Record<'readyState', unknown> => 'readyState' in where,
+  );
+  const holders = [source, element].filter(
+    (where): where is object & Record<'cues', unknown> => 'cues' in where,
+  );
+  const cues = holders[0]?.cues;
   return (
-    readyState === 2 &&
+    ready[0]?.readyState === 2 &&
     !!cues &&
     typeof cues === 'object' &&
     'length' in cues &&
@@ -134,16 +135,15 @@ const overflow = (problems: Problems, page: string, label: string): void => {
   assert.ok(typeof value === 'number', 'Horizontal overflow probe must return a number');
   if (value > 0) fail(problems, `${page} ${label}`, `horizontal overflow ${value}px`);
 };
-const checkPlayer = (
-  problems: Problems,
-  page: string,
-  id: string,
-  label: string,
-  withPlay = true,
-): void => {
-  const result = evaluate(PLAYER(id, withPlay));
-  assert.ok(isProbeResult(result), 'Player probe must return ok and why');
-  if (!result.ok) fail(problems, `${page} ${label}`, result.why);
+/** The route label must be visible and must not cover the recorded picture. */
+interface RouteLabelCheck {
+  problems: Problems;
+  page: string;
+  id: string;
+  label: string;
+}
+
+const checkRouteLabel = ({ problems, page, id, label }: RouteLabelCheck): void => {
   const labels = evaluate(`JSON.stringify((() => {
     const section = document.getElementById(${JSON.stringify(id)});
     const video = section?.querySelector('video');
@@ -167,6 +167,22 @@ const checkPlayer = (
   assert.ok(isProbeResult(labels), 'Route-label geometry must return ok and why');
   if (!labels.ok) fail(problems, `${page} ${label}`, labels.why);
 };
+
+/** One player on the page that is open: it loads, and with `withPlay` it also plays and shows its label. */
+interface PlayerCheck {
+  problems: Problems;
+  page: string;
+  id: string;
+  label: string;
+  withPlay?: boolean;
+}
+
+const checkPlayer = ({ problems, page, id, label, withPlay = true }: PlayerCheck): void => {
+  const result = evaluate(PLAYER(id, withPlay));
+  assert.ok(isProbeResult(result), 'Player probe must return ok and why');
+  if (!result.ok) fail(problems, `${page} ${label}`, result.why);
+  checkRouteLabel({ problems, page, id, label });
+};
 /** Pages of the lessons that have a film of their own, by the course that holds the lesson. */
 export const filmPages = (of: 'analysis' | 'intent'): string[] => {
   const intent = new Set(
@@ -177,21 +193,32 @@ export const filmPages = (of: 'analysis' | 'intent'): string[] => {
     .filter((page) => intent.has(page) === (of === 'intent'));
 };
 
+/** The page that lists a course: it must show no film of its own. */
+const COURSE_LIST = { analysis: 'guides/index.html', intent: 'guides/intent.html' } as const;
+/** What a lesson page must look like before its player is probed. */
+const PLACEMENT = { analysis: ANALYSIS_PLACEMENT, intent: INTENT_STEP_PLACEMENT } as const;
+
 /** A lesson has its film; the page with the list of lessons has none. */
 const walkCourse = (problems: Problems, label: string, of: 'analysis' | 'intent'): void => {
   const intent = of === 'intent';
   const pages = filmPages(of);
   for (const page of pages) {
     open(`/${page}`);
-    const placement = evaluate(intent ? INTENT_STEP_PLACEMENT : ANALYSIS_PLACEMENT);
+    const placement = evaluate(PLACEMENT[of]);
     assert.ok(isProbeResult(placement), 'Player placement probe must return ok and why');
     if (!placement.ok) fail(problems, `${page} ${label}`, placement.why);
     ab('eval', `document.getElementById('lesson-video')?.scrollIntoView({block:'start'});1`);
     ab('wait', '600');
-    checkPlayer(problems, page, 'lesson-video', `${label} (inline player)`, intent);
+    checkPlayer({
+      problems,
+      page,
+      id: 'lesson-video',
+      label: `${label} (inline player)`,
+      withPlay: intent,
+    });
     overflow(problems, page, label);
   }
-  const list = intent ? 'guides/intent.html' : 'guides/index.html';
+  const list = COURSE_LIST[of];
   open(`/${list}`);
   const players = evaluate(
     `JSON.stringify(document.querySelectorAll('section.lesson-video').length)`,
@@ -202,22 +229,30 @@ const walkCourse = (problems: Problems, label: string, of: 'analysis' | 'intent'
   console.log(`${label}: ${pages.length} ${of} lessons with a film checked`);
 };
 
+/** One browser width at a time: every lesson film of each course it is asked to walk. */
+const walkEveryWidth = (problems: Problems): void => {
+  for (const { width, height } of VIEWPORTS) {
+    const label = `${width}px`;
+    ab('set', 'viewport', String(width), String(height));
+    if (walkAnalysis) walkCourse(problems, label, 'analysis');
+    if (walkIntent) walkCourse(problems, label, 'intent');
+  }
+};
+
+const reportFailures = (problems: Problems): void => {
+  if (!problems.length) return;
+  for (const item of problems) console.error(`FAIL ${item.page}: ${item.problems.join('; ')}`);
+  process.exit(1);
+};
+
 const run = (): void => {
   const problems: Problems = [];
   try {
-    for (const [width, height] of VIEWPORTS) {
-      const label = `${width}px`;
-      ab('set', 'viewport', String(width), String(height));
-      if (walkAnalysis) walkCourse(problems, label, 'analysis');
-      if (walkIntent) walkCourse(problems, label, 'intent');
-    }
+    walkEveryWidth(problems);
   } finally {
     ab('close');
   }
-  if (problems.length) {
-    for (const item of problems) console.error(`FAIL ${item.page}: ${item.problems.join('; ')}`);
-    process.exit(1);
-  }
+  reportFailures(problems);
   const scope = course === 'all' ? 'both courses open' : `${course} course opens`;
   console.log(`film links: ${scope} a loaded player`);
 };

@@ -208,13 +208,16 @@ export const INTENT_OVERVIEW: VideoSpec = {
     goal: 'Watch the course overview video ↓',
   },
 };
-const isMissingFile = (error: NodeJS.ErrnoException): boolean => error.code === 'ENOENT';
+const GUIDE_VIDEO_CSS = 'guide-video.css';
+
+const isMissingFile = (error: unknown): boolean =>
+  typeof error === 'object' && error !== null && 'code' in error && error.code === 'ENOENT';
 
 const readManifestIfPresent = async (
   root: string,
   spec: VideoSpec,
 ): Promise<VideoManifest | undefined> =>
-  readVideoManifest(root, spec).catch((error: NodeJS.ErrnoException) => {
+  readVideoManifest(root, spec).catch((error: unknown) => {
     if (isMissingFile(error)) return undefined;
     throw error;
   });
@@ -223,12 +226,10 @@ const readVerifiedVideo = async (
   source: string,
   video: VideoManifest,
 ): Promise<Buffer | undefined> => {
-  const bytes = await readFile(resolve(source, video.file)).catch(
-    (error: NodeJS.ErrnoException) => {
-      if (isMissingFile(error)) return undefined;
-      throw error;
-    },
-  );
+  const bytes = await readFile(resolve(source, video.file)).catch((error: unknown) => {
+    if (isMissingFile(error)) return undefined;
+    throw error;
+  });
   if (!bytes) return undefined;
   if (bytes.length !== video.size || sha256(bytes) !== video.sha256)
     throw new Error(
@@ -237,19 +238,25 @@ const readVerifiedVideo = async (
   return bytes;
 };
 
+/** Subtitles of a localized build: the dub's own captions, the English sidecar, or the tracked original. */
+const localizedVtt = (
+  spec: VideoSpec,
+  locale: 'en' | 'ru',
+  dubCaptions: { file: string } | undefined,
+): string => {
+  if (locale !== 'en') return spec.vtt;
+  if (dubCaptions) return `${dirname(spec.manifest)}/${dubCaptions.file}`;
+  return spec.vtt.replace(/\.vtt$/u, '.en.vtt');
+};
+
 export const localizedTrackPaths = (
   spec: VideoSpec,
   locale: 'en' | 'ru',
   manifest?: VideoManifest,
-) => {
+): { vtt: string; chapters: string } => {
   const dubCaptions = manifest?.localized?.en?.video ? manifest.localized.en.captions : undefined;
   return {
-    vtt:
-      locale === 'en'
-        ? dubCaptions
-          ? `${dirname(spec.manifest)}/${dubCaptions.file}`
-          : spec.vtt.replace(/\.vtt$/u, '.en.vtt')
-        : spec.vtt,
+    vtt: localizedVtt(spec, locale, dubCaptions),
     chapters:
       locale === 'en'
         ? spec.chapters.replace(/\.chapters\.json$/u, '.chapters.en.json')
@@ -257,16 +264,28 @@ export const localizedTrackPaths = (
   };
 };
 
-const addPlayerAssets = async (
-  source: string,
-  target: string,
-  root: string,
-  spec: VideoSpec,
-  video: VideoManifest,
-  tracks: { vtt: string; chapters: string },
-  vttBytes: Buffer,
-  chaptersBytes: Buffer,
-): Promise<boolean> => {
+interface PlayerAssetsInput {
+  source: string;
+  target: string;
+  root: string;
+  spec: VideoSpec;
+  video: VideoManifest;
+  tracks: { vtt: string; chapters: string };
+  vttBytes: Buffer;
+  chaptersBytes: Buffer;
+}
+
+/** Copy every file the player page loads; the poster may be absent, everything else must be there. */
+const addPlayerAssets = async ({
+  source,
+  target,
+  root,
+  spec,
+  video,
+  tracks,
+  vttBytes,
+  chaptersBytes,
+}: PlayerAssetsInput): Promise<boolean> => {
   await mkdir(target, { recursive: true });
   await copyFile(resolve(source, video.file), resolve(target, video.file));
   await writeFile(resolve(target, basename(tracks.vtt)), vttBytes);
@@ -276,28 +295,35 @@ const addPlayerAssets = async (
     resolve(target, basename(spec.poster)),
   ).then(
     () => true,
-    (error: NodeJS.ErrnoException) => {
+    (error: unknown) => {
       if (isMissingFile(error)) return false;
       throw error;
     },
   );
-  await copyFile(resolve(source, 'guide-video.css'), resolve(target, 'guide-video.css'));
+  await copyFile(resolve(source, GUIDE_VIDEO_CSS), resolve(target, GUIDE_VIDEO_CSS));
   const script = await bundleBrowserScript(ROOT, resolve(source, 'guide-video.ts'));
   await writeFile(resolve(target, 'guide-video.js'), script, 'utf8');
   return poster;
 };
 
-const addPlayerToPage = async (
-  outputDir: string,
-  spec: VideoSpec,
-  data: string,
-  assetBase: string,
-): Promise<void> => {
+interface PlayerPageInput {
+  outputDir: string;
+  spec: VideoSpec;
+  data: string;
+  assetBase: string;
+}
+
+const addPlayerToPage = async ({
+  outputDir,
+  spec,
+  data,
+  assetBase,
+}: PlayerPageInput): Promise<void> => {
   const page = resolve(outputDir, spec.page);
   const html = await readFile(page, 'utf8');
   const player = `<script src="${assetBase}guide-video.js"></script>`;
-  const style = `<link rel="stylesheet" href="${assetBase}guide-video.css">`;
-  const withStyles = html.includes('guide-video.css')
+  const style = `<link rel="stylesheet" href="${assetBase}${GUIDE_VIDEO_CSS}">`;
+  const withStyles = html.includes(GUIDE_VIDEO_CSS)
     ? html
     : html.replace('</head>', () => `${style}</head>`);
   const withVideo = withStyles.includes(player)
@@ -330,6 +356,65 @@ export const ALL_GUIDE_VIDEOS: readonly VideoSpec[] = [
 /** The films the site shows; `films-off-pages.ts` names the ones it does not. */
 export const GUIDE_VIDEOS = ALL_GUIDE_VIDEOS.filter(isOnPages);
 
+/** Where the player's media files go: inside the site when a site root is given, next to the page otherwise. */
+const mediaTarget = (siteRoot: string | undefined, outputDir: string): string =>
+  resolve(siteRoot ?? outputDir, siteRoot ? 'media/guides/assets/video' : 'guides/assets/video');
+
+/** The prefix the page uses for player files: relative to the page when the media live in the site root. */
+const playerAssetBase = (siteRoot: string | undefined, page: string, target: string): string =>
+  siteRoot ? `${relative(dirname(page), target).replaceAll('\\', '/')}/` : 'assets/video/';
+
+/** The subtitles of the build; the English dub's captions are verified against their pin. */
+const readTrackVtt = async (input: {
+  root: string;
+  locale: 'en' | 'ru';
+  manifest: VideoManifest;
+  tracks: { vtt: string; chapters: string };
+}): Promise<Buffer> => {
+  const { root, locale, manifest, tracks } = input;
+  const vttBytes = await readFile(resolve(root, tracks.vtt));
+  const english = manifest.localized?.en;
+  if (locale === 'en' && english?.video && english.captions)
+    verifyVideoAsset(vttBytes, english.captions);
+  return vttBytes;
+};
+
+interface EmbedInput {
+  outputDir: string;
+  root: string;
+  source: string;
+  spec: VideoSpec;
+  manifest: VideoManifest;
+  videoAsset: VideoManifest;
+  locale: 'en' | 'ru';
+  siteRoot?: string | undefined;
+}
+
+/** Copies every player file next to the page or into the site root and inserts the player into the page. */
+const embedVerifiedGuideVideo = async (input: EmbedInput): Promise<void> => {
+  const { outputDir, root, source, spec, manifest, videoAsset, locale, siteRoot } = input;
+  const target = mediaTarget(siteRoot, outputDir);
+  const page = resolve(outputDir, spec.page);
+  const assetBase = playerAssetBase(siteRoot, page, target);
+  const tracks = localizedTrackPaths(spec, locale, manifest);
+  const vttBytes = await readTrackVtt({ root, locale, manifest, tracks });
+  const chaptersBytes = await readFile(resolve(root, tracks.chapters));
+  const files = { source, target, root, spec, video: videoAsset, tracks, vttBytes, chaptersBytes };
+  const hasPoster = await addPlayerAssets(files);
+  const captions = await publishCaptionEdition(root, spec.manifest, videoAsset, target);
+  const data = playerData({
+    spec,
+    manifest,
+    video: videoAsset,
+    tracks,
+    chaptersBytes,
+    hasPoster,
+    captions,
+    assetBase: siteRoot ? assetBase : undefined,
+  });
+  await addPlayerToPage({ outputDir, spec, data, assetBase });
+};
+
 /**
  * Adds the lesson video to an already built site, after the build, so
  * `buildSite` and its tests never depend on an untracked local file.
@@ -346,43 +431,17 @@ export const addGuideVideo = async (
   const manifest = await readManifestIfPresent(root, spec);
   if (!manifest) return false;
   const videoAsset = locale === 'en' ? (manifest.localized?.en?.video ?? manifest) : manifest;
-  const mp4 = await readVerifiedVideo(source, videoAsset);
-  if (!mp4) return false;
-  const target = resolve(
-    siteRoot ?? outputDir,
-    siteRoot ? 'media/guides/assets/video' : 'guides/assets/video',
-  );
-  const page = resolve(outputDir, spec.page);
-  const assetBase = siteRoot
-    ? `${relative(dirname(page), target).replaceAll('\\', '/')}/`
-    : 'assets/video/';
-  const tracks = localizedTrackPaths(spec, locale, manifest);
-  const vttBytes = await readFile(resolve(root, tracks.vtt));
-  if (locale === 'en' && manifest.localized?.en?.video && manifest.localized.en.captions)
-    verifyVideoAsset(vttBytes, manifest.localized.en.captions);
-  const chaptersBytes = await readFile(resolve(root, tracks.chapters));
-  const hasPoster = await addPlayerAssets(
-    source,
-    target,
+  if (!(await readVerifiedVideo(source, videoAsset))) return false;
+  await embedVerifiedGuideVideo({
+    outputDir,
     root,
-    spec,
-    videoAsset,
-    tracks,
-    vttBytes,
-    chaptersBytes,
-  );
-  const captions = await publishCaptionEdition(root, spec.manifest, videoAsset, target);
-  const data = playerData(
+    source,
     spec,
     manifest,
     videoAsset,
-    tracks,
-    chaptersBytes,
-    hasPoster,
-    siteRoot ? assetBase : undefined,
-    captions,
-  );
-  await addPlayerToPage(outputDir, spec, data, assetBase);
+    locale,
+    siteRoot,
+  });
   return true;
 };
 
@@ -399,8 +458,8 @@ export const addGuideVideos = async (
   siteRoot?: string,
 ): Promise<ReadonlySet<string>> => {
   const embedded = new Set<string>();
-  if (enabled)
-    for (const spec of GUIDE_VIDEOS)
-      if (await addGuideVideo(outputDir, root, spec, locale, siteRoot)) embedded.add(spec.page);
+  if (!enabled) return embedded;
+  for (const spec of GUIDE_VIDEOS)
+    if (await addGuideVideo(outputDir, root, spec, locale, siteRoot)) embedded.add(spec.page);
   return embedded;
 };

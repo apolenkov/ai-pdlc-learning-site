@@ -8,7 +8,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 4px 16px;
+    gap: 8px 16px;
     padding-block-start: 24px;
     border-block-start: 1px solid var(--course-poster-line);
     margin-block-start: 48px;
@@ -51,6 +51,7 @@
   .route-track {
     display: grid;
     margin-block-start: 24px;
+    row-gap: 16px;
     list-style: none;
   }
 
@@ -59,12 +60,12 @@
     display: grid;
     grid-template-columns: 32px minmax(0, 1fr);
     gap: 0 16px;
-    padding-block-end: 24px;
+    padding-block-end: 8px;
   }
 
   .stage::before {
     position: absolute;
-    inset-block: 32px 0;
+    inset-block: 32px -16px;
     inset-inline-start: 15px;
     width: 2px;
     background: var(--course-poster-track);
@@ -121,7 +122,7 @@
 
   .stage__body {
     display: grid;
-    gap: 4px;
+    gap: 8px;
     align-content: start;
     padding-block-start: 2px;
   }
@@ -201,7 +202,7 @@
   .stage__links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 16px;
+    gap: 8px 16px;
     font-size: var(--course-text-small);
     font-weight: 600;
     line-height: 1.4286;
@@ -251,7 +252,7 @@
   @media (width >= 1024px) {
     .route-track {
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 0 12px;
+      gap: 0 16px;
     }
 
     .stage {
@@ -296,6 +297,7 @@
 
     .stage__links {
       display: grid;
+      row-gap: 8px;
     }
 
     .stage__links a {
@@ -314,7 +316,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
-      gap: 4px 16px;
+      gap: 8px 16px;
       padding: 0;
     }
 

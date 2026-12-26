@@ -187,7 +187,7 @@
     position: relative;
   }
   .course-route [data-selfchecked]::after {
-    content: "✓";
+    content: '✓';
     position: absolute;
     inset-inline-end: -5px;
     inset-block-end: -4px;
@@ -212,14 +212,14 @@
   .course-route__steps {
     display: flex;
     align-items: center;
-    gap: var(--course-space-2);
+    gap: var(--course-space-4);
   }
   .course-route__step + .course-route__step::before {
     content: '';
     position: absolute;
     inset-inline-end: 100%;
     inset-block-start: 50%;
-    width: var(--course-space-2);
+    width: var(--course-space-4);
     height: 1px;
     background: var(--course-line-control);
   }
@@ -263,7 +263,7 @@
   .course-route__group {
     display: flex;
     align-items: center;
-    gap: var(--course-space-2);
+    gap: var(--course-space-4);
     min-width: 0;
   }
   .course-route__word {
@@ -338,6 +338,12 @@
   }
 
   @media (width < 1024px) {
+    /* The menu bar above is a separate block: the strip starts 16 px below it (gap check);
+     from 1024 px both bars stick and stack without a gap. */
+    .course-route,
+    html:has([data-global-nav]) .course-route.course-route {
+      margin-block-start: var(--course-space-4);
+    }
     /* With enlarged text the title takes its own row and the arrows go under it. */
     .course-route {
       flex-wrap: wrap;

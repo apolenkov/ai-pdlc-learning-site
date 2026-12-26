@@ -11,21 +11,32 @@ import { guideContent } from '../guide-content.ts';
 
 // Mirrors buildCodeFenceMask of OpenSpec 2.3.0: a backtick opener's info string has no
 // backtick, and only a bare fence of the same character and at least its length closes.
+const inlineCodeFence = (fence: string, info: string): boolean =>
+  fence.startsWith('`') && info.includes('`');
+
+const openFence = (line: string): { marker: string; length: number } | null => {
+  const open = /^\s*(`{3,}|~{3,})(.*)/u.exec(line);
+  const fence = open?.[1] ?? '';
+  if (fence === '' || inlineCodeFence(fence, open?.[2] ?? '')) return null;
+  return { marker: fence.charAt(0), length: fence.length };
+};
+
+const closesFence = (line: string, open: { marker: string; length: number }): boolean => {
+  const close = /^\s*(`{3,}|~{3,})\s*$/u.exec(line)?.[1] ?? '';
+  return close.startsWith(open.marker) && close.length >= open.length;
+};
+
 function fenceMask(lines: string[]): boolean[] {
   const mask: boolean[] = [];
-  let marker = '';
-  let length = 0;
+  let open: { marker: string; length: number } | null = null;
   for (const line of lines) {
-    if (!marker) {
-      const open = /^\s*(`{3,}|~{3,})(.*)/u.exec(line);
-      const isOpen = Boolean(open) && !(open![1]!.startsWith('`') && open![2]!.includes('`'));
-      if (isOpen) [marker, length] = [open![1]![0]!, open![1]!.length];
-      mask.push(isOpen);
-      continue;
+    if (open === null) {
+      open = openFence(line);
+      mask.push(open !== null);
+    } else {
+      if (closesFence(line, open)) open = null;
+      mask.push(true);
     }
-    const close = /^\s*(`{3,}|~{3,})\s*$/u.exec(line);
-    if (close && close[1]![0] === marker && close[1]!.length >= length) marker = '';
-    mask.push(true);
   }
   return mask;
 }
@@ -34,18 +45,23 @@ function fenceMask(lines: string[]): boolean[] {
 // ends at the next header, and blank and **Key**: metadata lines do not count.
 function requirementBody(lines: string[]): string {
   const mask = fenceMask(lines);
-  const captured: string[] = [];
-  const metadata: string[] = [];
-  for (const [index, line] of lines.entries()) {
-    if (mask[index]) continue;
-    if (/^#{1,6}\s/u.test(line)) break;
-    const trimmed = line.trim();
-    if (!trimmed) continue;
-    if (/^\*\*[^*]+\*\*:/u.test(trimmed)) metadata.push(trimmed);
-    else captured.push(trimmed);
-  }
+  const stop = lines.findIndex((line, index) => !mask[index] && /^#{1,6}\s/u.test(line));
+  const visible = lines
+    .slice(0, stop < 0 ? lines.length : stop)
+    .filter((_line, index) => !mask[index])
+    .map((line) => line.trim())
+    .filter((line) => line !== '');
+  const metadata = visible.filter((line) => /^\*\*[^*]+\*\*:/u.test(line));
+  const captured = visible.filter((line) => !/^\*\*[^*]+\*\*:/u.test(line));
   return (captured.length > 0 ? captured : metadata).join('\n');
 }
+
+const countParagraphs = (paragraphs: string[], heading: string, source: string): number => {
+  const rules = paragraphs.map((paragraph) => paragraph.trim()).filter((rule) => rule !== '');
+  for (const rule of rules)
+    assert.ok(rule.length <= 500, `${source} / ${heading}: ${rule.length} characters (limit 500)`);
+  return rules.length;
+};
 
 function checkRequirements(markdown: string, source: string): number {
   let count = 0;
@@ -54,24 +70,18 @@ function checkRequirements(markdown: string, source: string): number {
   for (const section of markdown.split(/^(?=#{1,6}[ \t]|`{3}|~{3})/mu)) {
     const start = offset;
     offset += section.length;
-    const [heading, ...lines] = section.split(/\r?\n/u);
-    if (/^#{1,2}[ \t]/u.test(heading!))
+    const [heading = '', ...lines] = section.split(/\r?\n/u);
+    if (/^#{1,2}[ \t]/u.test(heading))
       inRequirementsSection = heading === '## Требования и сценарии';
     // The plain course template has its own paragraph limit. OpenSpec checks Requirement bodies.
-    const plainRules = inRequirementsSection && heading === '### ПРАВИЛА';
-    if (!plainRules && !/^###\s+Requirement:/iu.test(heading!)) continue;
-    const rules = plainRules
-      ? lines.join('\n').split(/\n\s*\n/u)
-      : [requirementBody(markdown.slice(start).split(/\r?\n/u).slice(1))];
-    for (const paragraph of rules) {
-      const rule = paragraph.trim();
-      if (!rule) continue;
-      assert.ok(
-        rule.length <= 500,
-        `${source} / ${heading}: ${rule.length} characters (limit 500)`,
+    if (inRequirementsSection && heading === '### ПРАВИЛА')
+      count += countParagraphs(lines.join('\n').split(/\n\s*\n/u), heading, source);
+    else if (/^###\s+Requirement:/iu.test(heading))
+      count += countParagraphs(
+        [requirementBody(markdown.slice(start).split(/\r?\n/u).slice(1))],
+        heading,
+        source,
       );
-      count++;
-    }
   }
   return count;
 }
@@ -120,14 +130,31 @@ await test('the step for writing a delta explains strict headings, scenario step
 
 function checkCodeBlocks(html: string, source: string): number {
   let count = 0;
-  for (const [, code] of html.matchAll(
+  for (const [, code = ''] of html.matchAll(
     /<pre\b[^>]*>\s*<code\b[^>]*>([\s\S]*?)<\/code>\s*<\/pre>/giu,
   )) {
-    const markdown = code!.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+    const markdown = code.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
     count += checkRequirements(markdown, source);
   }
   return count;
 }
+
+/** Every requirement body of one rendered document, checked through the OpenSpec mirror. */
+const checkDocumentFile = async (path: string): Promise<void> => {
+  const content = await readFile(path, 'utf8');
+  if (path.endsWith('.md')) checkRequirements(content, path);
+  else checkCodeBlocks(content, path);
+};
+
+/** A document glob must match files, and every file it matches must pass the length checks. */
+const checkDocumentPattern = async (pattern: string): Promise<void> => {
+  let matched = false;
+  for await (const path of glob(pattern)) {
+    matched = true;
+    await checkDocumentFile(path);
+  }
+  assert.ok(matched, `no files matched ${pattern}`);
+};
 
 await test('OpenSpec requirement bodies and plain course template rules fit their length limits', async () => {
   for (const [id, guide] of Object.entries(guideContent.stages)) {
@@ -139,21 +166,13 @@ await test('OpenSpec requirement bodies and plain course template rules fit thei
   const legacyAnswer =
     'docs/pages/sdlc-development/guides/examples/legacy-calculator/baseline-current-state.md';
   assert.ok(checkRequirements(await readFile(legacyAnswer, 'utf8'), legacyAnswer) > 0);
-  const documents = [
-    'docs/pages/sdlc-development/**/*.{md,html}',
-    'standards/sdlc-analysis-standard/examples/**/*.{md,html}',
-    'standards/sdlc-analysis-standard/templates/**/*.{md,html}',
-  ];
-  for (const pattern of documents) {
-    let matched = false;
-    for await (const path of glob(pattern)) {
-      matched = true;
-      const content = await readFile(path, 'utf8');
-      if (path.endsWith('.md')) checkRequirements(content, path);
-      else checkCodeBlocks(content, path);
-    }
-    assert.ok(matched, `no files matched ${pattern}`);
-  }
+  await Promise.all(
+    [
+      'docs/pages/sdlc-development/**/*.{md,html}',
+      'standards/sdlc-analysis-standard/examples/**/*.{md,html}',
+      'standards/sdlc-analysis-standard/templates/**/*.{md,html}',
+    ].map((pattern) => checkDocumentPattern(pattern)),
+  );
 });
 
 await test('plain specification rules are trimmed paragraphs under the requirements heading', () => {

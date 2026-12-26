@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const src = resolve(here, '../../../block-0/film/assets/sketches');
-const out = resolve(process.argv[2] || '.', 'assets/sketches');
+const out = resolve(process.argv[2] ?? '.', 'assets/sketches');
 mkdirSync(out, { recursive: true });
 
 const WHITE = '#eef0f3',
@@ -107,8 +107,13 @@ const FW = 1728,
   FH = 150,
   FS = 0.4,
   FX = [69.5, 175.5, 288]; // center of each figure in source coordinates
+const at = <T>(rows: T[], i: number, what: string): T => {
+  const value = rows[i];
+  if (value === undefined) throw new Error(`make-people: нет ${what} ${i}`);
+  return value;
+};
 const figure = (kind: number, cx: number, top: number, s = FS) =>
-  place(stand[kind]!, cx - FX[kind]! * s, top - 100 * s, s);
+  place(at(stand, kind, 'фигура'), cx - at(FX, kind, 'центр') * s, top - 100 * s, s);
 const ground = (cx: number, y: number, w = 108) =>
   stroke(`M ${r1(cx - w / 2)} ${y} H ${r1(cx + w / 2)}`, GREY, 3);
 const cxAt = (i: number, n: number) => r1((FW / n) * (i + 0.5));

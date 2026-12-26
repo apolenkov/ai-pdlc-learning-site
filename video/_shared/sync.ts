@@ -3,7 +3,8 @@
 // node video/_shared/sync.ts materializes missing and stale copies
 // node video/_shared/sync.ts --check only verifies (code 1 on mismatch of existing copies)
 // Copies aren't kept in Git: they're enumerated in .gitignore, the source is this directory. Just as
-// build-kit.ts builds kit.js instead of keeping the shared file in every film.
+// build-kit.ts builds kit.js instead of keeping the shared file in every film. The one exception is GSAP:
+// its source is the npm package `gsap`, not this directory (see THIRD_PARTY_NOTICES.md).
 // A film's make-up is set by the film-files.json manifest: films have different tool sets and kit.
 // Dictionaries and sketch sets are set by the terms-films.json and sketch-sets.json manifests.
 // Preparation remembers what it laid out itself in video/.prepared-files.json and deletes only that.
@@ -91,6 +92,16 @@ const toolSources = (root = ROOT) => {
 const sharedSource = (rel: string, root = ROOT) =>
   resolve(root.shared, toolSources(root).get(rel) ?? rel);
 
+// GSAP isn't vendored in the tree: the npm package is the source of the film copy (THIRD_PARTY_NOTICES.md).
+const gsapPackageFile = (root = ROOT): string => {
+  const file = resolve(root.video, '..', 'node_modules', 'gsap', 'dist', 'gsap.min.js');
+  if (!existsSync(file))
+    throw new Error(
+      `gsap не найден: ${file}; выполните npm install — из пакета готовятся копии роликов`,
+    );
+  return file;
+};
+
 // Shared files that may be copied into reels; what a reel gets is defined by film-files.json.
 export const shared = (root = ROOT) =>
   [...toolSources(root).keys(), ...topFiles('kit', root).map((f) => `kit/${f}`)].filter(
@@ -105,6 +116,7 @@ export const copies = (root = ROOT) => {
   const sketches = sketchSets(root);
   const terms = termsFilms(root);
   const files = filmFiles(root);
+  const gsapFile = gsapPackageFile(root);
   for (const film of films(root)) {
     for (const rel of files[film] ?? []) {
       if (EXCEPT[rel]?.includes(film)) continue;
@@ -117,7 +129,7 @@ export const copies = (root = ROOT) => {
     for (const name of topFiles('assets/fonts', root)) {
       add(sharedSource(`assets/fonts/${name}`, root), film, `assets/fonts/${name}`);
     }
-    add(sharedSource('assets/gsap/gsap.min.js', root), film, 'assets/gsap.min.js');
+    add(gsapFile, film, 'assets/gsap.min.js');
     if (existsSync(resolve(root.shared, 'film/hyperframes.json')))
       add(sharedSource('film/hyperframes.json', root), film, 'hyperframes.json');
   }

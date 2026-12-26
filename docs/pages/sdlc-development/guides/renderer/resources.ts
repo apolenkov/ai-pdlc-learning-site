@@ -1,6 +1,6 @@
 const guideResourceLinkPattern =
   /<a\b(?=[^>]*\bhref="((?:\.\.\/corporate-resources\.html|https:\/\/gitlab\.example\.invalid\/)[^"]*)")[^>]*>[\s\S]*?<\/a>/gu;
-export const markGuideResourceLinks = (html: string) =>
+export const markGuideResourceLinks = (html: string): string =>
   html.replace(guideResourceLinkPattern, (anchor) => {
     if (/\btarget="_blank"/u.test(anchor)) return anchor;
     const openingEnd = anchor.indexOf('>');

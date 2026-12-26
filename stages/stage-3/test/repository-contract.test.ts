@@ -101,7 +101,7 @@ test("CI runs the pre-push check, the Chrome test, a link check and a full-histo
 test("security policy points to private vulnerability reporting", async () => {
   assert.match(
     await read("SECURITY.md"),
-    /https:\/\/github\.com\/apolenkov\/ai-pdlc-learning-stage-3\/security\/advisories\/new/u,
+    /^\[[^\]]+\]\(https:\/\/github\.com\/apolenkov\/ai-pdlc-learning-stage-3\/security\/advisories\/new\)\.$/mu,
   );
 });
 

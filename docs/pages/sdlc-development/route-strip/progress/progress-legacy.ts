@@ -143,46 +143,111 @@ export type LegacyProgress = Readonly<{
   totals: Readonly<Record<string, unknown>>;
 }>;
 
+const isArrayValue = (value: unknown): value is readonly unknown[] => Array.isArray(value);
+const isStoredSeconds = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isFinite(value) && value >= 0;
+/** Entries of a stored record whose lessons the v1 order table knows; an unknown lesson voids the record. */
+const knownLessons = (
+  order: LegacyOrder,
+  source: Readonly<Record<string, unknown>>,
+): [string, unknown][] | null => {
+  const entries: [string, unknown][] = [];
+  for (const [lesson, value] of Object.entries(source)) {
+    if (!isLegacyLesson(order, lesson)) return null;
+    entries.push([lesson, value]);
+  }
+  return entries;
+};
+
+/** Known-lesson entries whose values all pass the guard; one failing value voids the record. */
+const lessonEntries = <V>(
+  order: LegacyOrder,
+  source: Readonly<Record<string, unknown>>,
+  keep: (value: unknown) => value is V,
+): [string, V][] | null => {
+  const entries: [string, V][] = [];
+  for (const [lesson, value] of Object.entries(source)) {
+    if (!isLegacyLesson(order, lesson) || !keep(value)) return null;
+    entries.push([lesson, value]);
+  }
+  return entries;
+};
+
+const PART_NAMES = new Set(['checked', 'totals']);
+interface LegacyParts {
+  checked: Readonly<Record<string, unknown>>;
+  totals: Readonly<Record<string, unknown>>;
+}
+
+/** The two fields of a legacy progress record; any other field name voids it. */
+const legacyParts = (parsed: Readonly<Record<string, unknown>>): LegacyParts | null => {
+  if (![...PART_NAMES].every((name) => Object.hasOwn(parsed, name))) return null;
+  if (Object.keys(parsed).some((key) => !PART_NAMES.has(key))) return null;
+  const { checked, totals } = parsed;
+  return isRecord(checked) && isRecord(totals) ? { checked, totals } : null;
+};
+
 export const parseLegacyProgress = (
   raw: string,
   order: LegacyOrder = LEGACY_ORDER,
 ): LegacyProgress | null => {
   const parsed = parseObject(raw);
   if (!parsed) return null;
-  const keys = Object.keys(parsed);
-  if (
-    !Object.hasOwn(parsed, 'checked') ||
-    !Object.hasOwn(parsed, 'totals') ||
-    keys.some((key) => key !== 'checked' && key !== 'totals')
-  )
-    return null;
-  const checkedValue = parsed.checked;
-  const totalsValue = parsed.totals;
-  if (!isRecord(checkedValue) || !isRecord(totalsValue)) return null;
-  const checked: [string, readonly unknown[]][] = [];
-  for (const [lesson, marks] of Object.entries(checkedValue)) {
-    if (!isLegacyLesson(order, lesson) || !Array.isArray(marks)) return null;
-    checked.push([lesson, marks]);
-  }
-  if (checked.length === 0) return null;
-  const totals: [string, unknown][] = [];
-  for (const [lesson, total] of Object.entries(totalsValue)) {
-    if (!isLegacyLesson(order, lesson)) return null;
-    totals.push([lesson, total]);
-  }
+  const parts = legacyParts(parsed);
+  if (!parts) return null;
+  const checked = lessonEntries(order, parts.checked, isArrayValue);
+  if (checked === null || checked.length === 0) return null;
+  const totals = knownLessons(order, parts.totals);
+  if (totals === null) return null;
   return { checked: Object.fromEntries(checked), totals: Object.fromEntries(totals) };
 };
 
 export const parseLegacyReading = (raw: string): Times | null => {
   const parsed = parseObject(raw);
   if (!parsed) return null;
-  const entries: [string, number][] = [];
-  for (const [lesson, seconds] of Object.entries(parsed)) {
-    if (!isLegacyLesson(LEGACY_ORDER, lesson)) return null;
-    if (typeof seconds !== 'number' || !Number.isFinite(seconds) || seconds < 0) return null;
-    entries.push([lesson, seconds]);
-  }
-  return entries.length > 0 ? Object.fromEntries(entries) : null;
+  const entries = lessonEntries(LEGACY_ORDER, parsed, isStoredSeconds);
+  return entries !== null && entries.length > 0 ? Object.fromEntries(entries) : null;
+};
+
+const validIndex = (raw: unknown, length: number): number | undefined => {
+  const index = typeof raw === 'number' && Number.isInteger(raw) ? raw : undefined;
+  return index !== undefined && index >= 0 && index < length ? index : undefined;
+};
+
+/** Marked indexes that point inside the current check list, in their stored order, without repeats. */
+const pushMarkedName = (
+  names: string[],
+  index: number | undefined,
+  namesOrder: readonly string[],
+): void => {
+  const name = index === undefined ? undefined : namesOrder[index];
+  if (name && !names.includes(name)) names.push(name);
+};
+
+const survivingNames = (
+  rawIndexes: readonly unknown[],
+  namesOrder: readonly string[],
+): string[] => {
+  const names: string[] = [];
+  for (const raw of rawIndexes)
+    pushMarkedName(names, validIndex(raw, namesOrder.length), namesOrder);
+  return names;
+};
+
+const totalsMatch = (total: unknown, namesOrder: readonly string[]): boolean =>
+  typeof total === 'number' && total === namesOrder.length;
+
+/** One lesson of a legacy record as a lesson with names, or nothing when its totals or marks are broken. */
+const marksOneLesson = (
+  legacy: LegacyProgress,
+  lesson: string,
+  namesOrder: readonly string[] | undefined,
+): [string, readonly string[]] | undefined => {
+  if (namesOrder === undefined) return undefined;
+  const storedTotal = Object.hasOwn(legacy.totals, lesson);
+  if (storedTotal && !totalsMatch(legacy.totals[lesson], namesOrder)) return undefined;
+  const names = survivingNames(legacy.checked[lesson] ?? [], namesOrder);
+  return names.length > 0 ? [lesson, names] : undefined;
 };
 
 export const convertLegacyProgress = (
@@ -190,21 +255,9 @@ export const convertLegacyProgress = (
   order: LegacyOrder = LEGACY_ORDER,
 ): Marks => {
   const entries: [string, readonly string[]][] = [];
-  for (const [lesson, rawIndexes] of Object.entries(legacy.checked)) {
-    const namesOrder = order[lesson];
-    if (!namesOrder) continue;
-    if (Object.hasOwn(legacy.totals, lesson)) {
-      const total = legacy.totals[lesson];
-      if (typeof total !== 'number' || total !== namesOrder.length) continue;
-    }
-    const names: string[] = [];
-    for (const raw of rawIndexes) {
-      if (typeof raw !== 'number' || !Number.isInteger(raw) || raw < 0 || raw >= namesOrder.length)
-        continue;
-      const name = namesOrder[raw];
-      if (name && !names.includes(name)) names.push(name);
-    }
-    if (names.length > 0) entries.push([lesson, names]);
+  for (const lesson of Object.keys(legacy.checked)) {
+    const marked = marksOneLesson(legacy, lesson, order[lesson]);
+    if (marked !== undefined) entries.push(marked);
   }
   return Object.fromEntries(entries);
 };

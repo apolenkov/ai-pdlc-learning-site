@@ -95,7 +95,7 @@ body:not(.route-page, .calculator-page) .step-toc__close svg {
 body:not(.route-page, .calculator-page) .step-toc ol {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0;
+  gap: var(--course-space-4);
   margin: 0;
   padding: 0;
   border-inline-start: 1px solid var(--course-line);

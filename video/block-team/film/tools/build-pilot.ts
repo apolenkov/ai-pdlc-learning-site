@@ -2,8 +2,18 @@
 // Reproducible pilot entry point including BOTH scene 05 and overlay t5.
 // node tools/build-pilot.ts [--out-dir <absolute-or-relative-dir>]
 // The canonical root helper --only 5 intentionally excludes titles; never use it for this pilot.
+interface PilotScene {
+  n?: number;
+  id?: string;
+  audio?: string;
+  duration: number;
+  overlay?: boolean;
+  of?: number;
+  audioDuration: number;
+  chapter: string;
+}
 declare const JSON: Pick<typeof globalThis.JSON, 'stringify'> & {
-  parse<T = unknown>(text: string): T;
+  parse(text: string): PilotScene[];
 };
 import assert from 'node:assert/strict';
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -16,7 +26,8 @@ assert(
   args.length === 0 || (args.length === 2 && args[0] === '--out-dir'),
   'Usage: build-pilot.ts [--out-dir DIR]',
 );
-const out = resolve(root, args[1] || 'work/team-pilot');
+const outDirArg = args[1];
+const out = resolve(root, outDirArg ? outDirArg : 'work/team-pilot');
 // Authored 3-frame visual preroll, declared BEFORE rendering; never infer delta from correlation.
 // The legacy frozen position validator requires speech lag strictly inside (0,N-L).
 const HEAD = 0.1;
@@ -24,16 +35,7 @@ assert(
   out !== root && !root.startsWith(`${out}/`),
   'Pilot must not overwrite film root or its ancestors',
 );
-const scenes: {
-  n?: number;
-  id?: string;
-  audio?: string;
-  duration: number;
-  overlay?: boolean;
-  of?: number;
-  audioDuration: number;
-  chapter: string;
-}[] = JSON.parse(readFileSync(`${root}/scenes.json`, 'utf8'));
+const scenes: PilotScene[] = JSON.parse(readFileSync(`${root}/scenes.json`, 'utf8'));
 const scene = scenes.find((s) => s.n === 5);
 const title = scenes.find((s) => s.id === 't5');
 assert(scene?.audio && Number.isFinite(scene.duration), 'Missing scene 5');

@@ -16,8 +16,13 @@ Safari and iOS play such films without it.
 
 ## GSAP 3.14.2
 
-GSAP is a JavaScript animation library by GreenSock, now a product of Webflow. The compositions of the course
-films load it from `assets/gsap.min.js` and draw their animation with it before the film is rendered.
+GSAP is a JavaScript animation library by GreenSock, now a product of Webflow. It arrives through npm as
+`gsap@3.14.2` and no `gsap.min.js` is kept in this repository. The compositions of the course films load
+`assets/gsap.min.js` and draw their animation with it before the film is rendered; `npm run video:prepare`
+materializes those film copies (git-ignored) from `node_modules/gsap/dist/gsap.min.js`. The section stays
+although npm carries the license pointer: the license below is proprietary and no file beside a copy repeats
+it, so `scripts/gates/repository/third-party-notice.test.ts` keeps the section and its empty path list and a
+vendored copy cannot return unnoticed.
 
 - Header of every copy: `@license Copyright 2025, GreenSock. All rights reserved. Subject to the terms at
 https://gsap.com/standard-license.` The license forbids removing proprietary notices, so the header stays in
@@ -26,17 +31,10 @@ https://gsap.com/standard-license.` The license forbids removing proprietary not
   Canonical text: https://gsap.com/community/standard-license. The numbered sections are copied below.
 - Not on the site: the course site holds the rendered mp4 files and no GSAP file. After
   `npm run build:site`, `grep -rli gsap dist/site` prints nothing.
-- Origin: the canonical source `video/_shared/assets/gsap/gsap.min.js` is byte-identical to
-  `dist/gsap.min.js` of the npm package `gsap@3.14.2` (sha256
-  `c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280`). To check, run `npm pack gsap@3.14.2` in an empty
-  folder, unpack the archive and run `shasum -a 256 package/dist/gsap.min.js`.
-
-### Where the copies are
-
-One source file; `npm run video:prepare` materializes it into every film as
-`assets/gsap.min.js` (the copies are git-ignored):
-
-- `video/_shared/assets/gsap/gsap.min.js`
+- Checksum: `dist/gsap.min.js` of `gsap@3.14.2` has sha256
+  `c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280`, verified 2026-12-25 with
+  `shasum -a 256 node_modules/gsap/dist/gsap.min.js` after `npm install`. The npm package ships no LICENSE
+  file, only that pointer in its `package.json`, so the license text is kept below.
 
 ### License text
 

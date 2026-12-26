@@ -29,7 +29,8 @@ if (!Number.isFinite(TARGET_TP) || TARGET_TP >= 0)
   throw new Error('--tp must be a negative dBTP value');
 const arg = (name: string): string => {
   const i = argv.indexOf(name);
-  return i < 0 || !argv[i + 1] ? '' : resolve(argv[i + 1]!);
+  const value = i < 0 ? undefined : argv[i + 1];
+  return value ? resolve(value) : '';
 };
 const [voice, sfx, bed, video, out] = ['--voice', '--sfx', '--bed', '--video', '--out'].map(arg);
 const stems = arg('--stems');
@@ -103,8 +104,8 @@ const l1 = ffLog([
 if (!l1.includes('{')) throw new Error(`loudnorm проход 1 без замера:\n${l1.slice(-1500)}`);
 const m = parseAs(l1.slice(l1.indexOf('{'), l1.lastIndexOf('}') + 1), isStrings, 'замер loudnorm');
 const pass2 =
-  `${ln}:linear=true:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:` +
-  `measured_thresh=${m.input_thresh}:offset=${m.target_offset}:print_format=summary`;
+  `${ln}:linear=true:measured_I=${String(m.input_i)}:measured_TP=${String(m.input_tp)}:measured_LRA=${String(m.input_lra)}:` +
+  `measured_thresh=${String(m.input_thresh)}:offset=${String(m.target_offset)}:print_format=summary`;
 const truePeak = (file: string): number => {
   const r = ffLog([
     '-i',
@@ -117,36 +118,41 @@ const truePeak = (file: string): number => {
     'null',
     '-',
   ]);
-  return Number([...r.matchAll(/Peak:\s+(-?[\d.]+) dBFS/g)].at(-1)![1]);
+  const last = [...r.matchAll(/Peak:\s+(-?[\d.]+) dBFS/g)].at(-1)?.[1];
+  if (last === undefined) throw new Error('ebur128 не сообщил Peak в dBFS');
+  return Number(last);
 };
-let ceilDb = TARGET_TP;
-let finalTp: number;
-for (let tries = 0; ; tries++) {
-  const lim = `alimiter=limit=${(10 ** (ceilDb / 20)).toFixed(6)}:level=disabled`;
-  ffmpeg([
-    ...inputs,
-    '-filter_complex',
-    `${mix};[m]${pass2},aresample=48000,${lim}[x]`,
-    '-map',
-    '3:v',
-    '-map',
-    '[x]',
-    '-c:v',
-    'copy',
-    '-c:a',
-    'aac',
-    '-b:a',
-    '192k',
-    '-shortest',
-    out,
-  ]);
-  finalTp = truePeak(out);
-  if (finalTp <= TARGET_TP - 0.05 || tries >= 4) {
-    console.log(`mix-ducked: ${out}, true peak ${finalTp} dBTP, лимитер ${ceilDb.toFixed(2)} дБ`);
-    break;
+const encodeTilTruePeak = (startCeilDb: number): number => {
+  let ceilDb = startCeilDb;
+  let finalTp: number;
+  for (let tries = 0; ; tries++) {
+    const lim = `alimiter=limit=${(10 ** (ceilDb / 20)).toFixed(6)}:level=disabled`;
+    ffmpeg([
+      ...inputs,
+      '-filter_complex',
+      `${mix};[m]${pass2},aresample=48000,${lim}[x]`,
+      '-map',
+      '3:v',
+      '-map',
+      '[x]',
+      '-c:v',
+      'copy',
+      '-c:a',
+      'aac',
+      '-b:a',
+      '192k',
+      '-shortest',
+      out,
+    ]);
+    finalTp = truePeak(out);
+    if (finalTp <= TARGET_TP - 0.05 || tries >= 4) {
+      console.log(`mix-ducked: ${out}, true peak ${finalTp} dBTP, лимитер ${ceilDb.toFixed(2)} дБ`);
+      return finalTp;
+    }
+    ceilDb -= finalTp - TARGET_TP + 0.1;
   }
-  ceilDb -= finalTp - TARGET_TP + 0.1;
-}
+};
+const finalTp = encodeTilTruePeak(TARGET_TP);
 if (finalTp > TARGET_TP)
   throw new Error(`mix-ducked: encoded true peak ${finalTp} exceeds ${TARGET_TP}`);
 writeFileSync(`${out}.loudnorm.json`, JSON.stringify(m, null, 1) + '\n');
