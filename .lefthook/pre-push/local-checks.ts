@@ -1,7 +1,7 @@
 // The pre-push gate. A script job: Lefthook skips a run job when the pushed commits change no file
 // (an empty commit), and its message would go out unchecked; a script job runs on every push.
 // Lefthook passes the remote name and address as arguments and, with use_stdin, the ref lines Git sends.
-import { spawn } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
 import { verifyPushTree } from '../../scripts/gates/repository/pre-push-tree.ts';
@@ -159,6 +159,42 @@ const run = async (): Promise<number> => {
   return failure ?? (treeMatches(refs) ? 0 : 1);
 };
 
+// Git warnings can leave the history reader with no patches and a successful exit code.
+const scanHistory = (args: string[], env: NodeJS.ProcessEnv): Promise<number> =>
+  new Promise((resolve) => {
+    const parameters = `${env.GIT_CONFIG_PARAMETERS ?? ''} 'color.diff=false'`.trimStart();
+    execFile(
+      'gitleaks',
+      args,
+      { env: { ...env, GIT_CONFIG_PARAMETERS: parameters } },
+      (error, stdout, stderr) => {
+        process.stdout.write(stdout);
+        process.stderr.write(stderr);
+        const incomplete =
+          stdout.includes('stderr is not empty') || stderr.includes('stderr is not empty');
+        resolve(error || incomplete ? 1 : 0);
+      },
+    );
+  });
+
+const runStep = (step: Step, env: NodeJS.ProcessEnv, refs: string): Promise<number> => {
+  const [command, ...args] = step.argv;
+  if (command === 'gitleaks' && args[0] === 'git') return scanHistory(args, env);
+  const child = spawn(command, args, {
+    env,
+    stdio: [step.refs ? 'pipe' : 'ignore', 'inherit', 'inherit'],
+  });
+  return new Promise<number>((resolve) => {
+    child.on('error', (error) => {
+      console.error(`gate: ${command}: ${error.message}`);
+      resolve(1);
+    });
+    child.on('close', (code) => resolve(code ?? 1));
+    child.stdin?.on('error', () => resolve(1));
+    child.stdin?.end(`${refs}\n`);
+  });
+};
+
 export const runSteps = async (
   steps: Step[],
   env: NodeJS.ProcessEnv,
@@ -167,19 +203,7 @@ export const runSteps = async (
   for (const step of steps) {
     const start = performance.now();
     const [command, ...args] = step.argv;
-    const child = spawn(command, args, {
-      env,
-      stdio: [step.refs ? 'pipe' : 'ignore', 'inherit', 'inherit'],
-    });
-    const status = await new Promise<number>((resolve) => {
-      child.on('error', (error) => {
-        console.error(`gate: ${command}: ${error.message}`);
-        resolve(1);
-      });
-      child.on('close', (code) => resolve(code ?? 1));
-      child.stdin?.on('error', () => resolve(1));
-      child.stdin?.end(`${refs}\n`);
-    });
+    const status = await runStep(step, env, refs);
     // Never log remote arguments.
     const label = command === 'node' ? args[0] : step.argv.join(' ');
     console.error(

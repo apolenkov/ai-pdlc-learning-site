@@ -12,9 +12,6 @@
     "@typescript-eslint/restrict-template-expressions": {
       "count": 1
     },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    },
     "sonarjs/no-duplicate-string": {
       "count": 1
     }
