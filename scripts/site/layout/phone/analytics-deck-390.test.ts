@@ -50,7 +50,7 @@ await test('analytics deck: the three-column rows stay three columns above the p
   );
 });
 
-await test('analytics deck: the collapsed counter stays centred and keeps its tight gap on a narrow phone', async (t) => {
+await test('analytics deck: the collapsed counter stays centred, keeps its gap and fits a narrow phone', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'analytics-deck-390-');
   await page.setViewport({ width: 320, height: 800 });
   await page.goto(`${origin}/ru/analytics-process-sdd.html`, { waitUntil: 'load' });
@@ -72,12 +72,16 @@ await test('analytics deck: the collapsed counter stays centred and keeps its ti
       textCentre: (textRect.top + textRect.bottom) / 2,
       counterCentre: (counterRect.top + counterRect.bottom) / 2,
       clipped: counter.scrollWidth > counter.clientWidth + 1,
+      actionsRight: actions.getBoundingClientRect().right,
+      pageWidth: document.documentElement.scrollWidth,
     };
   });
   assert.equal(measured.display, 'flex');
   assert.equal(measured.alignItems, 'center');
   assert.equal(measured.justifyContent, 'center');
-  assert.ok(measured.gap <= 4, `gap ${measured.gap}px`);
+  assert.ok(measured.gap >= 8, `gap ${measured.gap}px`);
+  assert.ok(measured.actionsRight <= 320, `the counter row ends at ${measured.actionsRight}px`);
+  assert.ok(measured.pageWidth <= 320, `the page is ${measured.pageWidth}px wide`);
   assert.ok(Math.abs(measured.textCentre - measured.counterCentre) <= 1, 'counter text is centred');
   assert.equal(measured.clipped, false);
 });
