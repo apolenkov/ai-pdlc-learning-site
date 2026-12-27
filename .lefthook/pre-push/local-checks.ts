@@ -1,10 +1,11 @@
 // The pre-push gate. A script job: Lefthook skips a run job when the pushed commits change no file
 // (an empty commit), and its message would go out unchecked; a script job runs on every push.
 // Lefthook passes the remote name and address as arguments and, with use_stdin, the ref lines Git sends.
-import { execFile, spawn } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
 import { TEST_PARTS } from '../../scripts/gates/coverage-parts.ts';
+import { runGitleaks } from '../../scripts/gates/key-scan.ts';
 import { verifyPushTree } from '../../scripts/gates/repository/pre-push-tree.ts';
 
 export interface Step {
@@ -37,7 +38,8 @@ export const gateSteps = (remote: string, address: string): Step[] => [
   // Corp-guard checks every outgoing commit before the other checks.
   { argv: script('gates/corp-guard/corp-guard.ts', 'pre-push', remote, address), refs: true },
   gitleaks('git', '--no-banner', '--redact'),
-  gitleaks('dir', '--no-banner', '--redact', '.'),
+  // The history shows what changed; this step reads every file Git sends, whatever its attributes.
+  { argv: script('gates/key-scan.ts') },
   npm('audit:high'),
   npm('spec:check'),
   { argv: script('gates/published/check-published-site.ts', '--sources-only', '.') },
@@ -72,6 +74,8 @@ export const fullParts = (output: string | undefined): Part[] => [
       // The kits run after a root install. The requirements tests use the root tsx dependency
       // to resolve their TypeScript sources through the kit's .js import paths.
       npm('test:stages'),
+      // Then each kit with its own packages: lint, types, spelling, copies and all of its tests.
+      npm('check:stages'),
     ],
   },
   {
@@ -177,35 +181,11 @@ const run = async (): Promise<number> => {
   return failure ?? (treeMatches(refs) ? 0 : 1);
 };
 
-const historyOutputLimit = 67_108_864; // 64 MiB per output stream.
-
 // Git warnings can leave the gitleaks reader with no patches and a successful exit code.
-const scanGit = (args: string[], env: NodeJS.ProcessEnv): Promise<number> =>
-  new Promise((resolve) => {
-    const parameters = `${env.GIT_CONFIG_PARAMETERS ?? ''} 'color.diff=false'`.trimStart();
-    execFile(
-      'gitleaks',
-      args,
-      { maxBuffer: historyOutputLimit, env: { ...env, GIT_CONFIG_PARAMETERS: parameters } },
-      (error, stdout, stderr) => {
-        if (error && typeof error.code !== 'number') {
-          console.error('gate: gitleaks:', error.message);
-          if (error.code === 'ENOENT') {
-            console.error(
-              'gate: install gitleaks: brew install gitleaks, or https://github.com/gitleaks/gitleaks#installing',
-            );
-          }
-          resolve(1);
-          return;
-        }
-        process.stdout.write(stdout);
-        process.stderr.write(stderr);
-        const incomplete =
-          stdout.includes('stderr is not empty') || stderr.includes('stderr is not empty');
-        resolve(error || incomplete ? 1 : 0);
-      },
-    );
-  });
+const scanGit = (args: string[], env: NodeJS.ProcessEnv): Promise<number> => {
+  const parameters = `${env.GIT_CONFIG_PARAMETERS ?? ''} 'color.diff=false'`.trimStart();
+  return runGitleaks(args, { env: { ...env, GIT_CONFIG_PARAMETERS: parameters } });
+};
 
 const runStep = (step: Step, env: NodeJS.ProcessEnv, refs: string): Promise<number> => {
   const [command, ...args] = step.argv;

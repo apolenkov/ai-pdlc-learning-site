@@ -6,6 +6,8 @@ import { test } from 'node:test';
 
 import { parse } from 'yaml';
 
+import { STAGE_CHECKS } from '../check-stages.ts';
+
 // The workflow that checks the folders under stages/: one matrix entry per folder with a package.json.
 const WORKFLOW = '.github/workflows/stages.yml';
 const ROOT = new URL('../../..', import.meta.url).pathname;
@@ -41,6 +43,19 @@ const entries = list(
 
 await test('every matrix entry sets the least number of tests its runs must execute', () => {
   for (const { stage, minTests } of entries) assert.ok(Number(minTests) > 0, stage);
+});
+
+await test('the full check runs the same command of every kit with the same least number of tests', () => {
+  assert.deepEqual(
+    STAGE_CHECKS.map(({ stage, minTests }) => [stage, minTests]).sort(),
+    entries.map(({ stage, minTests }) => [stage, minTests]).sort(),
+  );
+  for (const { stage, packageDir, script } of STAGE_CHECKS) {
+    const command = script === 'test' ? 'npm test' : `npm run ${script}`;
+    const line = packageDir === '.' ? command : `${command} --prefix ${packageDir}`;
+    const entry = entries.find((candidate) => candidate.stage === stage);
+    assert.ok(entry?.commands.split('\n').includes(line), `${stage}: ${line}`);
+  }
 });
 
 const tracked = (pattern: string): string[] => {

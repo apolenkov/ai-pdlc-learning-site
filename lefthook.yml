@@ -51,51 +51,56 @@ commit-msg:
       run: npx commitlint --edit {1}
 pre-push:
   jobs:
-    # A script, not run: Lefthook skips a run job for a push without file changes (an empty commit).
-    - name: local-checks
-      # Without it Lefthook gives the job an empty stdin and the outgoing-commit checks see no refs.
-      use_stdin: true
-      script: local-checks.ts
-      runner: node
     # The package scripts named by the shared standard; files: echo keeps every job from silent skip.
     # Layers prepares video even on a clean tree. Finish writing before parallel readers start.
     - name: layers
       files: echo package.json
       run: ': {files} && node --run layers'
-    - name: project-checks
+    # The fast tests, the scans, the source checks and the linter only read the project, so they share the time.
+    - name: checks
       group:
         parallel: true
         jobs:
-          - name: format
-            files: echo package.json
-            run: ': {files} && node --run format'
-          - name: ls-lint
-            files: echo package.json
-            run: ': {files} && node --run ls-lint'
-          - name: unused
-            files: echo package.json
-            run: ': {files} && node --run unused'
-          - name: copies
-            files: echo package.json
-            run: ': {files} && node --run copies'
-          - name: spell
-            files: echo package.json
-            run: ': {files} && node --run spell'
-          - name: standards
-            files: echo package.json
-            run: ': {files} && node --run standards:verify'
-    # These fetch the images and prepare the generated video files first, so they run one after another.
-    # node --run ignores pre-scripts, so media:fetch is named here.
-    - name: prepared-checks
-      group:
-        parallel: false
-        jobs:
-          - name: video-prepare
-            files: echo package.json
-            run: ': {files} && node --run media:fetch && node --run video:prepare'
-          - name: lint
-            files: echo package.json
-            run: ': {files} && node --run lint'
-          - name: typecheck
-            files: echo package.json
-            run: ': {files} && node --run typecheck'
+          # A script, not run: Lefthook skips a run job for a push without file changes (an empty commit).
+          - name: local-checks
+            # Without it Lefthook gives the job an empty stdin and the outgoing-commit checks see no refs.
+            use_stdin: true
+            script: local-checks.ts
+            runner: node
+          - name: project-checks
+            group:
+              parallel: true
+              jobs:
+                - name: format
+                  files: echo package.json
+                  run: ': {files} && node --run format'
+                - name: ls-lint
+                  files: echo package.json
+                  run: ': {files} && node --run ls-lint'
+                - name: unused
+                  files: echo package.json
+                  run: ': {files} && node --run unused'
+                - name: copies
+                  files: echo package.json
+                  run: ': {files} && node --run copies'
+                - name: spell
+                  files: echo package.json
+                  run: ': {files} && node --run spell'
+                - name: standards
+                  files: echo package.json
+                  run: ': {files} && node --run standards:verify'
+          # These fetch the images and prepare the generated video files first, so they run one after another.
+          # node --run ignores pre-scripts, so media:fetch is named here.
+          - name: prepared-checks
+            group:
+              parallel: false
+              jobs:
+                - name: video-prepare
+                  files: echo package.json
+                  run: ': {files} && node --run media:fetch && node --run video:prepare'
+                - name: lint
+                  files: echo package.json
+                  run: ': {files} && node --run lint'
+                - name: typecheck
+                  files: echo package.json
+                  run: ': {files} && node --run typecheck'

@@ -113,8 +113,9 @@ dist/                          build output (never committed)
   rules: the root `npm test` does not run the checks inside those folders, it only reconciles with them
   (`scripts/gates/repository/stages-ci.test.ts`, `scripts/gates/quality-gates.test.ts`,
   `scripts/guides/course-sources.test.ts`); the root command `npm run test:stages` runs some of the tests inside
-  the folders; the whole folders are checked by `.github/workflows/stages.yml` (disabled on GitHub, enable it with
-  `gh workflow enable stages.yml`). Merge such a change the plain way (merge commit), not squash and not rebase.
+  the folders, and `npm run check:stages` runs the own check of every folder with its own packages in a temporary
+  clone of the commit. Both belong to the `stages` part of the full check. The same checks can run on GitHub:
+  `.github/workflows/stages.yml` (disabled, enable it with `gh workflow enable stages.yml`). Merge such a change the plain way (merge commit), not squash and not rebase.
   How to export a kit as a repository of its own: [stages/README.md](../stages/README.md).
 - Films: sources in `video/block-*`; voice-over and mp4 live outside Git, in the GitHub Release `media-v1`
   (sha256 in `sources-manifest.json` and `video-manifest.json`). `npm run video:fetch-sources` places the voice-over

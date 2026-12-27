@@ -229,6 +229,7 @@ vulnerabilit
 wbr
 WEBVTT
 WPS
+WRN
 WSL
 yte
 zachem
