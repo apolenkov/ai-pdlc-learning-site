@@ -76,7 +76,7 @@
   "the Implementation stage": "этап «Реализация»",
   "Detailed commands for the developer handoff": "Подробные команды передачи разработчику",
   "Next comes": "Дальше —",
-  ": code, independent review, acceptance by the developer and the analyst, merge into main of the forks, and archive.": ": код, независимая проверка, приёмка разработчиком и аналитиком, слияние в main форков и архив.",
+  ": code, independent review, acceptance by the developer and the analyst, merge in the forks, and archive.": ": код, независимая проверка, приёмка разработчиком и аналитиком, слияние в форках и архив.",
   "After acceptance · the developer or organizer archives it": "После принятия · архив выполняет разработчик или организатор",
   "After acceptance · implementation and archive in the development stage": "После принятия · реализация и архив на этапе разработки",
   "Decision owner: …": "Владелец решения: …",

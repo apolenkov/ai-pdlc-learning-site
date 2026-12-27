@@ -97,7 +97,7 @@ const actionRevertCases = (): SabotageCase[] => [
     (guide) => {
       rewriteAction2(
         guide,
-        /Для merge-коммита \(слияние в main, как MR\):/u,
+        /Для merge-коммита \(MR слит в базовую ветку кода\):/u,
         'Если коммит необычный:',
       );
     },

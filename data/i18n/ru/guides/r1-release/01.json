@@ -54,7 +54,7 @@
   "Then:": "Затем:",
   "Tag:": "Тег:",
   "Cancel its commit:": "Отмените его коммит:",
-  "For a merge commit (a merge into main, as an MR):": "Для merge-коммита (слияние в main, как MR):",
+  "For a merge commit (an MR merged into the code base branch):": "Для merge-коммита (MR слит в базовую ветку кода):",
   "Build and run from the workshop:": "Сборка и запуск из практикума:",
   "Check the previous behavior and stop": "Проверьте прежнее поведение и остановите",
   "before the next step. Write the commands, output, and result into": "перед следующим шагом. Команды, вывод и результат запишите в",

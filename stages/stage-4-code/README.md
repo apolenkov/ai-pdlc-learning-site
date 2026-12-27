@@ -90,14 +90,20 @@ npm run test:e2e
 | Шаг курса | [Практикум разработки](https://apolenkov.github.io/ai-pdlc-learning-site/guides/d1-delivery.html) |
 | Вход | Принятые требования и tasks в соседнем метарепозитории `ai-pdlc-learning-stage-4-requirements` (Store `sdd-credit-calculator-product-meta`) и выданный `SERVICE_SHA` |
 | Действие | Разработчик в личной ветке реализует принятый Change в `src/` и тестах; требования меняются только в метарепозитории |
-| Результат | Два запроса в `main` ваших fork: код и тесты — в fork кода, статусы задач — в fork требований; в запросе кода — результат `npm run check` и SHA планирования, начального и итогового кода |
+| Результат | Два запроса: код и тесты — в `course/<LOGIN>/stage-4-code-base` от `SERVICE_SHA` в fork кода, статусы задач — в целевую ветку fork требований; в запросе кода — результат `npm run check` и SHA планирования, начального и итогового кода |
 
 **С чего начать.** Этот комплект — папка `stages/stage-4-code` репозитория курса. Fork всего репозитория курса не нужен: получите комплект отдельным репозиторием вместе с историей по [инструкции](https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/stages/README.md#get-a-kit-as-a-separate-repository), на GitHub или в GitLab.
 
-**Отправка результата.** Адрес `origin` оставьте адресом upstream: его сверяет [передача разработчику](docs/developer-handoff.md). На GitHub скопируйте адрес своего fork (**Code → HTTPS**), добавьте его вторым remote и отправьте личную ветку (или подставьте адрес проекта в GitLab):
+**Подготовка к слиянию.** Адрес `origin` оставьте адресом upstream: его сверяет [передача разработчику](docs/developer-handoff.md). На GitHub скопируйте адрес своего fork (**Code → HTTPS**), добавьте его вторым remote (или подставьте адрес проекта в GitLab). Замените `your_login` своим логином. Сразу после создания рабочей ветки от `SERVICE_SHA`, до первой правки, отправьте исходную версию в личную базовую ветку:
 
 ```bash
 git remote add fork https://github.com/your_login/ai-pdlc-learning-stage-4-code.git
+git push fork HEAD:refs/heads/course/your_login/stage-4-code-base
+```
+
+После проверки и коммита отправьте рабочую ветку и создайте из неё запрос в `course/your_login/stage-4-code-base` своего fork:
+
+```bash
 git push -u fork course/your_login/stage-4-limit-credit-amount
 ```
 

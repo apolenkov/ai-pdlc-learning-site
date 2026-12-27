@@ -243,7 +243,7 @@ const assertSelfCheckRehearsal = (example: string, template: string, actions: st
 const assertSelfCheckRehearsalCommands = (actions: string): void => {
   assert.match(
     actions,
-    /Для merge-коммита \(слияние в main, как MR\):/u,
+    /Для merge-коммита \(MR слит в базовую ветку кода\):/u,
     'merge commits are named with their mainline parent',
   );
   assert.match(actions, /git revert --no-edit -m 1 &lt;FULL_SHA&gt;/u, 'merge commits use -m 1');

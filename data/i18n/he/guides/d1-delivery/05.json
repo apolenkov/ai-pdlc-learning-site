@@ -13,7 +13,7 @@
   "check the scenarios in the browser according to": "בדקו את התרחישים בדפדפן לפי",
   "developer, analyst": "מפתח, אנליסט",
   "matched the accepted final contract, the change folder in": "תואם להסכם הסופי שהתקבל, תיקיית השינוי ב-",
-  "created from SERVICE_SHA; origin kept, fork added, Store confirmed.": "נוצר מ-SERVICE_SHA; origin נשמר, fork נוסף, Store אומת.",
+  "created from SERVICE_SHA. Keep origin unchanged and verify the Store. The fork has the same starting commit on": "נוצר מתוך SERVICE_SHA. השאירו את origin ללא שינוי ובדקו את Store. בפורק אותו קומיט התחלתי בענף",
   "read-only.": "רק לקריאה.",
   "only after verification.": "רק לאחר בדיקה.",
   "read-only": "רק קריאה",
