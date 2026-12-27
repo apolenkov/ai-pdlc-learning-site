@@ -35,11 +35,13 @@ node .github/scripts/check-course.ts
 node .github/scripts/check-course.ts --live
 ```
 
-Скрипт не обращается к сети. С `--live` он сравнивает ветки `origin/course/example/*` с закрепленными SHA. Ссылки проверяет lychee (`brew install lychee`):
+Скрипт не обращается к сети. С `--live` он сравнивает ветки `origin/course/example/*` с закрепленными SHA. Ссылки проверяет lychee (`brew install lychee`).
+
+Первая команда проверяет файлы и якоря без доступа к сети, как в `check`. Вторая проверяет также внешние ссылки, как в `links`.
 
 ```sh
-lychee --offline --config lychee.toml .   # файлы и якоря, как в check
-lychee --config lychee.toml .             # еще и внешние ссылки, как в links
+lychee --offline --config lychee.toml .
+lychee --config lychee.toml .
 ```
 
 Проверка качества скрипта. Инструменты ставятся рядом со скриптом, git их игнорирует; `npm run check` объединяет проверку типов, ESLint, структуру файлов и папок, формат Prettier, слои, неиспользуемое, повторы и тесты:

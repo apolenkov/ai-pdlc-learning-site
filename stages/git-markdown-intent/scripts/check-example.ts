@@ -292,7 +292,12 @@ export function readSnapshot({ dir, example, ref, env = process.env }: SnapshotR
   try {
     git("rev-parse", "--verify", "--quiet", `${ref}^{commit}`);
   } catch {
-    throw new Error(`ветки ${ref} нет: выполните git fetch origin`);
+    const branch = `refs/heads/${example.branch}`;
+    const archive = "https://github.com/apolenkov/ai-pdlc-learning-git-markdown-intent";
+    throw new Error(
+      `ветки ${ref} нет: выполните git fetch origin; если примера в fork нет, ` +
+        `git fetch ${archive} ${branch}:${branch}`,
+    );
   }
   const base = git("merge-base", "HEAD", ref).trim();
   return {
@@ -361,10 +366,26 @@ export function singleReplacement(
   return changed.length === 1 ? changed[0] : undefined;
 }
 
+// An exported fork may contain only main; the archive example is fetched as a local branch.
+const defaultExampleRef = (example: Example): string => {
+  const remoteRef = `refs/remotes/origin/${example.branch}`;
+  try {
+    makeGit(process.cwd(), process.env)(
+      "rev-parse",
+      "--verify",
+      "--quiet",
+      `${remoteRef}^{commit}`,
+    );
+    return remoteRef;
+  } catch {
+    return `refs/heads/${example.branch}`;
+  }
+};
+
 const runChecks = (): Result[] => {
   try {
     const example = readExample(readFileSync(new URL("example.json", import.meta.url), "utf8"));
-    const ref = process.argv[2] ?? `origin/${example.branch}`;
+    const ref = process.argv[2] ?? defaultExampleRef(example);
     const pullRequest = process.env.GITHUB_EVENT_NAME === "pull_request";
     return checkExample(
       example,

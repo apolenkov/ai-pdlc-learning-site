@@ -18,8 +18,8 @@
 ## С чего начать
 
 - В `main` лежит исходная точка упражнения: `intent.md` с проблемой, границами и задачей. Предела выгрузки в нем еще нет.
-- Получите свою копию. Этот пример — папка `stages/git-markdown-intent` репозитория курса; fork всего репозитория курса не нужен. Выгрузите папку отдельным репозиторием вместе с историей по [инструкции](https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/stages/README.md#получите-комплект-отдельным-репозиторием) (GitHub или GitLab) и возьмите ветку `example/limit-rows` из архива — команда в разделе [«Ветки примера»](https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/stages/README.md#ветки-примера).
-  В терминале: введите `git clone`, пробел и вставьте скопированный HTTPS-адрес вашей копии.
+- Получите свою копию. Этот пример — папка `stages/git-markdown-intent` репозитория курса; fork всего репозитория курса не нужен. Выгрузите папку отдельным репозиторием вместе с историей по [инструкции](https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/stages/README.md#get-a-kit-as-a-separate-repository) (GitHub или GitLab) и возьмите ветку `example/limit-rows` из архива — команда в разделе [«Ветки примера»](https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/stages/README.md#example-branches).
+  В терминале: введите `git clone`, пробел и вставьте скопированный HTTPS-адрес вашей копии. Затем перейдите в каталог клона: `cd ai-pdlc-learning-git-markdown-intent` (если имя проекта другое, подставьте его).
 - Дальше идите по шагам урока: ветка `limit-rows`, правка, Merge Request, замечание, исправление, слияние.
 - Ответьте на замечание в том же запросе, получите Approve по исправленной версии, затем нажмите **Merge**. Второй запрос не создавайте.
 
@@ -32,7 +32,16 @@
    заменяет черновой пункт итоговым.
 
 - В интерфейсе: **Compare** [`main...example/limit-rows`](https://github.com/apolenkov/ai-pdlc-learning-git-markdown-intent/compare/main...example/limit-rows).
-- В терминале: `git fetch origin`, затем `git diff origin/main...origin/example/limit-rows -- intent.md`.
+- В терминале, если fork содержит ветку примера: `git fetch origin && git diff origin/main...origin/example/limit-rows -- intent.md`.
+- Если в выгруженном fork только `main`, получите пример из архива. Если у вас открыта ветка `example/limit-rows`, сначала вернитесь на свою ветку. Из корня клона выполните:
+
+  ```sh
+  git fetch https://github.com/apolenkov/ai-pdlc-learning-git-markdown-intent refs/heads/example/limit-rows:refs/heads/example/limit-rows &&
+  example_sha=$(git rev-parse --verify FETCH_HEAD) &&
+  git diff origin/main..."$example_sha" -- intent.md
+  ```
+
+  Команда `git fetch` создаёт локальную ветку примера. Ветка `origin/example/limit-rows` при этом не появляется. При ошибке fetch остановитесь: не используйте старый `FETCH_HEAD` и не перезаписывайте ветку.
 
 В списке коммитов сравнения бывают merge-коммиты сопровождающего. В изменениях файлов их не видно.
 
@@ -65,8 +74,7 @@ npm ci
 npm run typecheck && npm run lint && npm test && npm run check
 ```
 
-В форке CI не запускается. После урока предел есть и в `main` ученика, поэтому `npm run check` там
-закономерно покажет ошибку.
+`npm run check` берёт `origin/example/limit-rows`, если она есть, иначе локальную `example/limit-rows`, полученную командой выше. Проверяйте исходную версию до правки `intent.md`. Если в рабочем файле уже есть предел, проверка завершится ошибкой. Для сверки своего решения используйте `git diff` из раздела «С чем сверить результат». В форке CI не запускается.
 
 ## Как сделан проект
 

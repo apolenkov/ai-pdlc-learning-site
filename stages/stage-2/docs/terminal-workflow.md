@@ -13,6 +13,8 @@ git remote get-url origin
 git status --short --branch
 ```
 
+Если импорт в GitLab назван иначе, используйте фактическое имя каталога в `cd`. Убедитесь, что `origin` показывает адрес вашего fork, прежде чем проверять ветку.
+
 Baseline и личная ветка шага 1 (полный SHA `origin/main` — для `transfer.md`):
 
 ```bash

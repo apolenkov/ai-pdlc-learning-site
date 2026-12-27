@@ -12,6 +12,8 @@
 
     .poster h1 {
       order: -2;
+      /* Keep the longest word on one line even without a hyphenation dictionary. */
+      font-size: min(var(--course-text-h1-s), 13.4vw);
     }
 
     .poster__actions .continue {

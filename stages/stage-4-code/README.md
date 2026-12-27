@@ -10,12 +10,20 @@
 
 ## Быстрый старт
 
+Нужен Node 26. Если у вас nvm, выберите версию из `.nvmrc` командой `nvm use`. Если Node 26 уже активен, сразу запускайте `npm ci`.
+
 ```bash
-nvm use              # Node 26 из .nvmrc
 npm ci
-npm run dev          # http://127.0.0.1:4173
-npm run check:code   # типы, ESLint, Prettier, структура, слои, knip, jscpd, тесты, privacy scan, сборка
-npm run test:e2e     # собранная страница в установленном Chrome
+npm run dev
+```
+
+Откройте `http://127.0.0.1:4173`. Остановите сервер через Ctrl+C или откройте второй терминал в каталоге проекта.
+
+`check:code` проверяет типы, стиль, структуру и слои (ESLint, Prettier, knip, jscpd), запускает тесты, privacy scan и сборку. `test:e2e` проверяет сборку в установленном Chrome.
+
+```bash
+npm run check:code
+npm run test:e2e
 ```
 
 ## Что посмотреть в коде
@@ -84,7 +92,7 @@ npm run test:e2e     # собранная страница в установле
 | Действие | Разработчик в личной ветке реализует принятый Change в `src/` и тестах; требования меняются только в метарепозитории |
 | Результат | Два запроса в `main` ваших fork: код и тесты — в fork кода, статусы задач — в fork требований; в запросе кода — результат `npm run check` и SHA планирования, начального и итогового кода |
 
-**С чего начать.** Этот комплект — папка `stages/stage-4-code` репозитория курса. Fork всего репозитория курса не нужен: получите комплект отдельным репозиторием вместе с историей по [инструкции](https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/stages/README.md#получите-комплект-отдельным-репозиторием), на GitHub или в GitLab.
+**С чего начать.** Этот комплект — папка `stages/stage-4-code` репозитория курса. Fork всего репозитория курса не нужен: получите комплект отдельным репозиторием вместе с историей по [инструкции](https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/stages/README.md#get-a-kit-as-a-separate-repository), на GitHub или в GitLab.
 
 **Отправка результата.** Адрес `origin` оставьте адресом upstream: его сверяет [передача разработчику](docs/developer-handoff.md). На GitHub скопируйте адрес своего fork (**Code → HTTPS**), добавьте его вторым remote и отправьте личную ветку (или подставьте адрес проекта в GitLab):
 

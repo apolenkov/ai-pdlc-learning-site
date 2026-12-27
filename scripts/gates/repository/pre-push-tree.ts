@@ -1,7 +1,15 @@
 // Git's index flags and cached stat data are not proof of the bytes read by a check.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { lstatSync, readFileSync, readlinkSync, realpathSync } from 'node:fs';
+import {
+  closeSync,
+  constants,
+  fstatSync,
+  openSync,
+  readFileSync,
+  readlinkSync,
+  realpathSync,
+} from 'node:fs';
 import { dirname, join } from 'node:path';
 
 const SHA = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/u;
@@ -37,11 +45,16 @@ const matchingMode = (mode: string, bits: number): boolean =>
   process.platform === 'win32' || ((bits & OWNER_EXECUTABLE) !== 0) === (mode === '100755');
 
 const readBlob = (file: string, mode: string): Buffer | undefined => {
-  const entry = lstatSync(file);
-  if (mode === '120000')
-    return entry.isSymbolicLink() ? readlinkSync(file, { encoding: 'buffer' }) : undefined;
-  if (!entry.isFile() || !matchingMode(mode, entry.mode)) return undefined;
-  return readFileSync(file);
+  if (mode === '120000') return readlinkSync(file, { encoding: 'buffer' });
+  // Check the same open file we hash. A replacement link must never redirect the read.
+  const fd = openSync(file, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
+  try {
+    const entry = fstatSync(fd);
+    if (!entry.isFile() || !matchingMode(mode, entry.mode)) return undefined;
+    return readFileSync(fd);
+  } finally {
+    closeSync(fd);
+  }
 };
 
 const matchesBlob = (root: string, entry: string): boolean => {
