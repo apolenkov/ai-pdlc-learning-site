@@ -4,6 +4,7 @@ import {
   copyFileSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   rmSync,
   symlinkSync,
   unlinkSync,
@@ -20,7 +21,23 @@ const token = ['ghp', 'aB3dE5gH7jK9mN1pQ3sT5vW7yZ9bD1fH3jL5'].join('_');
 const neighbour = ['plain', 'neighbour', 'value'].join('-');
 const leak = `password=${neighbour} token = ${token}\n`;
 
-/** A real repository whose pre-commit hook runs the secrets job of the project's own lefthook.yml. */
+/** The jobs that start after the key check, by the script each one calls. */
+const NEIGHBOURS: readonly string[] = [
+  'corp-guard',
+  'format:staged',
+  'lang:check',
+  'lint:staged',
+  'ls-lint',
+  'media:fetch',
+  'spell:staged',
+  'standards:verify',
+  'typecheck',
+  'video:prepare',
+];
+/** One path that matches the glob of every job. */
+const EVERY_JOB = 'standards/sample.config.ts';
+
+/** A real repository with the whole pre-commit of the project's own lefthook.yml; only the key check is real. */
 const repository = (t: TestContext) => {
   const dir = mkdtempSync(join(tmpdir(), 'staged-secrets-'));
   t.after(() => {
@@ -50,16 +67,25 @@ const repository = (t: TestContext) => {
     symlinkSync(path.trim(), join(bin, name));
   }
   copyFileSync(join(root, 'lefthook.yml'), join(work, 'lefthook.yml'));
-  writeFileSync(join(work, 'package.json'), '{"type":"module"}\n');
+  const log = join(dir, 'jobs.log');
+  writeFileSync(log, '');
+  const record = (name: string) =>
+    `import { appendFileSync } from 'node:fs';\nappendFileSync(${JSON.stringify(log)}, ${name} + '\\n');\n`;
+  writeFileSync(join(work, 'record.mjs'), record('process.argv[2]'));
+  mkdirSync(join(work, 'scripts/gates/corp-guard'), { recursive: true });
+  writeFileSync(join(work, 'scripts/gates/corp-guard/corp-guard.ts'), record("'corp-guard'"));
+  mkdirSync(join(work, 'standards'));
+  const scripts = Object.fromEntries(NEIGHBOURS.map((name) => [name, `node record.mjs ${name}`]));
+  writeFileSync(join(work, 'package.json'), JSON.stringify({ type: 'module', scripts }));
   writeFileSync(join(work, 'note.txt'), 'nothing secret here\n');
   symlinkSync('note.txt', join(work, 'link.txt'));
   git('add', '.');
   git('commit', '-qm', 'chore: start');
-  for (const name of ['.lefthook', 'scripts']) symlinkSync(join(root, name), join(work, name));
+  symlinkSync(join(root, '.lefthook'), join(work, '.lefthook'));
   const lefthook = join(root, 'node_modules/.bin/lefthook');
   writeFileSync(
     join(work, '.git/hooks/pre-commit'),
-    `#!/bin/sh\nexec '${lefthook}' run --no-auto-install pre-commit --job secrets\n`,
+    `#!/bin/sh\nexec '${lefthook}' run --no-auto-install pre-commit\n`,
     { mode: 0o755 },
   );
   const commit = (options: string[] = [], path = env.PATH) => {
@@ -72,7 +98,8 @@ const repository = (t: TestContext) => {
     });
     const recorded = git('rev-parse', 'HEAD') !== before;
     assert.equal(recorded, result.status === 0);
-    return { recorded, output: result.stdout + result.stderr };
+    const jobs = readFileSync(log, 'utf8').split('\n').filter(Boolean).sort();
+    return { recorded, output: result.stdout + result.stderr, jobs };
   };
   const stage = (name: string, text: string) => {
     writeFileSync(join(work, name), text);
@@ -81,21 +108,25 @@ const repository = (t: TestContext) => {
   return { bin, work, commit, stage };
 };
 
-const assertStopped = ({ recorded, output }: { recorded: boolean; output: string }) => {
+type Outcome = ReturnType<ReturnType<typeof repository>['commit']>;
+
+const assertStopped = ({ recorded, output, jobs }: Outcome) => {
   assert.ok(!recorded, 'the commit was recorded');
+  assert.deepEqual(jobs, [], 'a neighbouring job started');
   assert.match(output, /leaks found: 1/u);
   assert.ok(!output.includes(token), 'the key is in the output');
   assert.ok(!output.includes(neighbour), 'the neighbouring value is in the output');
 };
 
-await test('a commit with a key stops without showing the line, a clean one passes', (t) => {
+await test('a commit with a key stops before every other job, a clean one runs them all', (t) => {
   const { commit, stage } = repository(t);
-  stage('sample.txt', leak);
+  stage(EVERY_JOB, leak);
   assertStopped(commit());
-  stage('sample.txt', 'plain text\n');
+  stage(EVERY_JOB, 'plain text\n');
   const clean = commit();
   assert.ok(clean.recorded, clean.output);
   assert.match(clean.output, /no leaks found/u);
+  assert.deepEqual(clean.jobs, NEIGHBOURS);
 });
 
 await test('a commit with a key stops when Git colours its output', (t) => {
@@ -116,7 +147,8 @@ await test('a commit that turns a link into a file with a key stops', (t) => {
 await test('without gitleaks the commit stops and says how to install it', (t) => {
   const { bin, commit, stage } = repository(t);
   stage('sample.txt', 'plain text\n');
-  const { recorded, output } = commit([], bin);
+  const { recorded, output, jobs } = commit([], bin);
   assert.ok(!recorded, 'the commit was recorded');
+  assert.deepEqual(jobs, [], 'a neighbouring job started');
   assert.match(output, /install gitleaks: brew install gitleaks/u);
 });
