@@ -273,3 +273,34 @@ await test('the probe reports every kind of broken text', async (t) => {
     assert.match((await phoneProblems(page, mode)).join('\n'), report, name);
   }
 });
+
+await test('the home heading keeps words intact on a phone without a dictionary', async (t) => {
+  const { origin, page } = await openBuiltSitePage(t, 'phone-heading-');
+  await setPhoneWidth(page, 360);
+  for (const locale of LOCALES) {
+    await page.goto(`${origin}/${locale}/index.html`, { waitUntil: 'load' });
+    await setHyphens(page, 'manual');
+    for (const size of [16, 26, 32]) {
+      const result = await page.$eval(
+        '.poster h1',
+        async (heading, pixels) => {
+          document.documentElement.style.fontSize = `${pixels}px`;
+          await document.fonts.ready;
+          const node = heading.firstChild;
+          if (!(node instanceof Text)) throw new Error('Missing heading text');
+          const range = document.createRange();
+          const broken = [];
+          for (const match of node.data.matchAll(/\p{L}+/gu)) {
+            range.setStart(node, match.index);
+            range.setEnd(node, match.index + match[0].length);
+            if (range.getClientRects().length > 1) broken.push(match[0]);
+          }
+          if (heading.scrollWidth > heading.clientWidth) broken.push('overflow');
+          return { lang: heading.closest('[lang]')?.getAttribute('lang'), broken };
+        },
+        size,
+      );
+      assert.deepEqual(result, { lang: locale, broken: [] }, `${locale} ${size}px`);
+    }
+  }
+});

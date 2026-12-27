@@ -2,6 +2,7 @@
   /* With enlarged text the introduction alone fills a phone screen: the main button goes above it. */
   @media (width < 480px) {
     .poster__in {
+      container: poster / inline-size;
       display: flex;
       flex-direction: column;
     }
@@ -12,6 +13,8 @@
 
     .poster h1 {
       order: -2;
+      /* Keep the longest word on one line even without a hyphenation dictionary. */
+      font-size: min(var(--course-text-h1-s), 13.55vw);
     }
 
     .poster__actions .continue {
@@ -65,6 +68,15 @@
     .pair {
       grid-template-columns: 232px minmax(0, 1fr);
       gap: 0 48px;
+    }
+  }
+}
+
+@layer overrides {
+  /* Allow dictionary breaks only when enlarged type leaves little room for whole words. */
+  @container poster (width < 12rem) {
+    :root:root body .poster h1 {
+      hyphenate-limit-chars: 6 3 3;
     }
   }
 }

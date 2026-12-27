@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { syncBuiltinESMExports } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test, { type TestContext } from 'node:test';
@@ -62,4 +64,22 @@ await test('an unchanged tree reaches the other gates but a different outgoing c
   const stale = run(previous);
   assert.equal(stale.status, 1, stale.stderr);
   assert.match(stale.stderr, /outgoing commit is not HEAD/u);
+});
+
+await test('the tree check reads regular files by descriptor without reopening their paths', async (t) => {
+  const root = await createRepository(t, 'process.exit(3);');
+  const head = initialCommit(root);
+  const { verifyPushTree } = await import('./pre-push-tree.ts');
+  const reads = t.mock.method(fs, 'readFileSync');
+  syncBuiltinESMExports();
+  try {
+    verifyPushTree(root, `refs/heads/main ${head} refs/heads/main ${'0'.repeat(40)}`);
+    assert.deepEqual(
+      reads.mock.calls.map((call) => typeof call.arguments[0]),
+      ['number'],
+    );
+  } finally {
+    reads.mock.restore();
+    syncBuiltinESMExports();
+  }
 });
