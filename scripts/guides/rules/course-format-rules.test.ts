@@ -6,6 +6,8 @@
  * checks.
  */
 import assert from 'node:assert/strict';
+import { glob, readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { test } from 'node:test';
 
 import type { LearnerGuide, LearnerStep } from '../../learner-guide-types.ts';
@@ -208,4 +210,26 @@ await test('the reference check follows the renderer order of platform actions (
     [],
     'a plain phrase without a position reference is not checked',
   );
+});
+
+const trailingComments = (source: string, file: string): string[] => {
+  const violations: string[] = [];
+  let shell = false;
+  for (const [index, line] of source.split('\n').entries()) {
+    const text = line.trim();
+    if (text.startsWith('```')) shell = /^```(?:sh|bash|zsh)$/u.test(text);
+    else if (shell && /^[^#\s].*\s+#\s/u.test(text)) violations.push(`${file}:${index + 1}`);
+  }
+  return violations;
+};
+
+await test('commands pasted into interactive zsh have no trailing comments', async () => {
+  const root = resolve(import.meta.dirname, '../../..');
+  const files = ['stages/**/README*.md', 'stages/**/docs/**/*.md', 'docs/pages/**/*.md'];
+  const violations: string[] = [];
+  for await (const file of glob(files, { cwd: root, exclude: ['**/node_modules/**'] })) {
+    const source = await readFile(resolve(root, file), 'utf8');
+    violations.push(...trailingComments(source, file));
+  }
+  assert.deepEqual(violations, []);
 });

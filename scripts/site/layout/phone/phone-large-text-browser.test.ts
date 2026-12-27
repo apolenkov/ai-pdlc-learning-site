@@ -276,8 +276,9 @@ await test('the probe reports every kind of broken text', async (t) => {
 
 await test('the home heading keeps words intact on a phone without a dictionary', async (t) => {
   const { origin, page } = await openBuiltSitePage(t, 'phone-heading-');
-  await setPhoneWidth(page, 360);
-  for (const locale of LOCALES) {
+  const views = LOCALES.flatMap((locale) => [320, 344, 360].map((width) => ({ locale, width })));
+  for (const { locale, width } of views) {
+    await setPhoneWidth(page, width);
     await page.goto(`${origin}/${locale}/index.html`, { waitUntil: 'load' });
     await setHyphens(page, 'manual');
     for (const size of [16, 26, 32]) {
@@ -300,7 +301,7 @@ await test('the home heading keeps words intact on a phone without a dictionary'
         },
         size,
       );
-      assert.deepEqual(result, { lang: locale, broken: [] }, `${locale} ${size}px`);
+      assert.deepEqual(result, { lang: locale, broken: [] }, `${locale} ${width}px at ${size}px`);
     }
   }
 });

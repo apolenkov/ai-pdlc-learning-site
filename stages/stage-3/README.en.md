@@ -22,8 +22,15 @@ Node 26 (`.nvmrc`) and npm 11.
 
 ```bash
 npm ci
-npm run dev      # the calculator at http://127.0.0.1:4173
-npm run check    # what CI and the pre-push hook run
+npm run dev
+```
+
+Open the calculator at `http://127.0.0.1:4173`. Stop the server with Ctrl+C or
+open a second terminal in the project directory to run the same checks as
+CI and the pre-push hook.
+
+```bash
+npm run check
 ```
 
 `npm run check` runs, in order: TypeScript (the app without Node types, the
