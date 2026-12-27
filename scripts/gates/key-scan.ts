@@ -1,6 +1,8 @@
 // The key check of the files Git keeps: every file of HEAD, read from its Git object, in a temporary folder.
 // The pre-push gate has already proved that HEAD is the outgoing commit. Files Git ignores are not sent,
 // so downloaded films and installed packages are not read.
+// gitleaks passes over some files by name or kind (pictures, fonts, lock files). So it reads each file twice:
+// under its own path, for the rules about paths, and as plain text under a neutral name.
 import { execFile, execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -33,7 +35,21 @@ export const runGitleaks = (
     });
   });
 
-/** Writes every file of HEAD under `target`, byte for byte: no attributes, filters or replaced objects. */
+/**
+ * A file with zero bytes becomes the readable text inside it, one run per line; other files stay as they are.
+ * The first line hides the signature of a binary format, by which gitleaks would pass the file over.
+ */
+const readableText = (content: Buffer): Buffer => {
+  const text = content.includes(0)
+    ? Buffer.from(content.toString('latin1').replaceAll(/[^\t\n -~]+/gu, '\n'), 'latin1')
+    : content;
+  return Buffer.concat([Buffer.from('text\n'), text]);
+};
+
+/**
+ * Writes every file of HEAD, byte for byte: no attributes, filters or replaced objects.
+ * `files` holds them under their own paths, `text` as numbered text files in the order of the tree.
+ */
 const exportHead = (cwd: string, target: string): void => {
   const git = (args: string[], input = ''): Buffer =>
     execFileSync('git', ['--no-replace-objects', ...args], { cwd, input, maxBuffer: Infinity });
@@ -46,16 +62,19 @@ const exportHead = (cwd: string, target: string): void => {
     });
   if (files.length === 0) throw new Error('HEAD has no files');
   const objects = git(['cat-file', '--batch'], files.map(({ id }) => `${id}\n`).join(''));
+  mkdirSync(join(target, 'text'));
   let offset = 0;
-  for (const { id, path } of files) {
+  for (const [index, { id, path }] of files.entries()) {
     const start = objects.indexOf(LINE_FEED, offset) + 1;
     const [found, type, size] = objects.toString('utf8', offset, start).trimEnd().split(' ');
     if (found !== id || type !== 'blob') throw new Error(`cannot read object ${id}`);
     const end = start + Number(size);
-    const file = join(target, path);
+    const content = objects.subarray(start, end);
+    const file = join(target, 'files', path);
     mkdirSync(dirname(file), { recursive: true });
     // Two names that are one file on this disk must stop the check, not hide one another.
-    writeFileSync(file, objects.subarray(start, end), { flag: 'wx' });
+    writeFileSync(file, content, { flag: 'wx' });
+    writeFileSync(join(target, 'text', `${String(index)}.txt`), readableText(content));
     offset = end + 1;
   }
 };
@@ -64,10 +83,15 @@ const scanHead = async (cwd: string): Promise<number> => {
   const target = mkdtempSync(join(tmpdir(), 'key-scan-'));
   try {
     exportHead(cwd, target);
-    return await runGitleaks(['dir', '--no-banner', '--redact', '.'], {
-      cwd: target,
-      env: process.env,
-    });
+    const codes = await Promise.all(
+      ['files', 'text'].map((folder) =>
+        runGitleaks(['dir', '--no-banner', '--redact', '.'], {
+          cwd: join(target, folder),
+          env: process.env,
+        }),
+      ),
+    );
+    return codes.every((code) => code === 0) ? 0 : 1;
   } finally {
     rmSync(target, { recursive: true, force: true });
   }
