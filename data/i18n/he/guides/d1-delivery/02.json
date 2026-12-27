@@ -45,5 +45,7 @@
   "Expect fast-forward or Already up to date; if they have diverged, stop.": "צפויים fast-forward או Already up to date; אם הענפים התפצלו, עצרו.",
   "Expect two identical 40-character lines that match the SHA in GitLab; HEAD is now on main.": "מצופה לקבל שתי שורות זהות של 40 תווים, המתאימות ל-SHA ב-GitLab; ה-HEAD עכשיו נמצא ב-main.",
   "Expect changes only in": "השינויים צפויים רק ב-",
-  "Mark completed tasks": "סמנו משימות שהושלמו"
+  "Mark completed tasks": "סמנו משימות שהושלמו",
+  "In the terminal, without an organizer:": "בטרמינל, בלי מארגן:",
+  "on the requirements branch, then push again, or the MR conflicts.": "בענף הדרישות ואז push שוב, אחרת יהיה קונפליקט ב-MR."
 }

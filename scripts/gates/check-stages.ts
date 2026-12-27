@@ -19,9 +19,9 @@ export interface StageCheck {
 export const STAGE_CHECKS: readonly StageCheck[] = [
   { stage: 'stage-1', packageDir: '.github/scripts', script: 'check', minTests: 23 },
   { stage: 'stage-2', packageDir: 'scripts', script: 'check', minTests: 30 },
-  { stage: 'stage-3', packageDir: '.', script: 'check', minTests: 51 },
+  { stage: 'stage-3', packageDir: '.', script: 'check', minTests: 52 },
   { stage: 'stage-4-code', packageDir: '.', script: 'check:code', minTests: 48 },
-  { stage: 'stage-4-requirements', packageDir: '.', script: 'check', minTests: 92 },
+  { stage: 'stage-4-requirements', packageDir: '.', script: 'check', minTests: 93 },
   { stage: 'git-markdown-intent', packageDir: 'scripts', script: 'test', minTests: 23 },
 ];
 

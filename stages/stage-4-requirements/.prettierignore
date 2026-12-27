@@ -11,3 +11,7 @@ projectStructure.cache.json
 
 # The MTP provenance lock is written by scripts/sync-mtp-skills.ts with its exact serializer; formatting changes its bytes.
 .agents/mtp-skills.lock.json
+
+# OpenSpec writes these files, and the course import compares the inherited ones byte for byte
+# with their source: formatting either breaks the check or is undone by the next archive.
+openspec/
