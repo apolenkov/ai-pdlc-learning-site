@@ -205,7 +205,7 @@ await test('every local stage group uses the test-run reporter and its own measu
   const groups = (command.split('; ').at(-1) ?? '').split(') && (');
   assert.deepEqual(
     groups.map((group) => /TEST_MIN_EXECUTED=(\d+)/u.exec(group)?.[1]),
-    ['24', '30', '23', '26', '23', '51'],
+    ['24', '30', '23', '27', '23', '52'],
   );
 });
 

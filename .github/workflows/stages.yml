@@ -46,7 +46,7 @@ jobs:
               npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
               npm run check --prefix scripts
           - stage: stage-3
-            min-tests: 51
+            min-tests: 52
             min-browser-tests: 1
             node-version-file: stages/stage-3/.nvmrc
             lychee: true
@@ -65,7 +65,7 @@ jobs:
               npm run check:code
               "$RUNNER_TEMP/lychee" --offline --config lychee.toml .
           - stage: stage-4-requirements
-            min-tests: 92
+            min-tests: 93
             node-version-file: stages/stage-4-requirements/.nvmrc
             commands: |
               npm ci
