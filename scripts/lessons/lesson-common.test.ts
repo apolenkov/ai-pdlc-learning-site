@@ -219,3 +219,17 @@ await test('every lesson route strip, navigation and footer take links and label
     await assertLessonFooter(lesson);
   }
 });
+
+await test('post-delivery lessons read and extend the archived change only', () => {
+  for (const id of ['testing', 'release', 'observation'] as const) {
+    const guide = guideContent.stages[id];
+    const actions = guide.steps.flatMap((step) => step.actions).join('\n');
+    assert.ok(
+      actions.includes(
+        'openspec/changes/archive/YYYY-MM-DD-limit-credit-amount/specs/credit-calculator/spec.md',
+      ),
+      id,
+    );
+    assert.doesNotMatch(JSON.stringify(guide), /openspec\/changes\/limit-credit-amount\//u, id);
+  }
+});

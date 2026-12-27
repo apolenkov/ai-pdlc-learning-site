@@ -3,7 +3,7 @@
   "Google SRE: monitoring distributed systems": "Google SRE: мониторинг распределённых систем",
   "Google SRE: service level objectives and SLI": "Google SRE: цели уровня сервиса и SLI",
   "OpenTelemetry: metrics": "OpenTelemetry: метрики",
-  "Open the accepted change:": "Откройте принятое изменение:",
+  "Use the date from the archive folder name for YYYY-MM-DD. Open the accepted change:": "YYYY-MM-DD — дата из имени архивной папки. Откройте принятое изменение:",
   ", your": ", свой",
   "from the “Release decision” lesson with the decision “continue the release” or “stop and go back” and the intent “Amount limit from the bank system” (": "из урока «Решение о выпуске» с решением «продолжить выпуск» или «остановить и вернуться» и замысел «Лимит суммы из системы банка» (",
   "text": "текст",

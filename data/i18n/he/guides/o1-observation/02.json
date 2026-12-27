@@ -37,7 +37,7 @@
   "Observation in observation.md": "ניטור בקובץ observation.md",
   "Is a new intent named that follows from the decision?": "האם צוינה כוונה חדשה שנובעת מההחלטה?",
   "Is your own other explanation of the deviation named in observation.md, and how to check it?": "האם צוין ב-observation.md הסבר אחר משלכם לחריגה וכיצד לבדוק אותו?",
-  "Open the accepted change:": "פתחו את השינוי שהתקבל:",
+  "Use the date from the archive folder name for YYYY-MM-DD. Open the accepted change:": "החליפו את YYYY-MM-DD בתאריך משם התיקייה בארכיון. פתחו את השינוי שהתקבל:",
   "Show all · 22 lines": "הצג הכול · 22 שורות",
   "Show all · 21 lines": "הצג הכול · 21 שורות",
   "Example · observation.md (learning)": "דוגמה · observation.md (תרגול)",

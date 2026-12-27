@@ -139,7 +139,11 @@ const actionRehearsalRecordCases = (): SabotageCase[] => [
   [
     'action 2 cancels the commit, not a faulty edit',
     (guide) => {
-      rewriteAction2(guide, 'Отмените его коммит:', 'Отмените ошибочную правку:');
+      rewriteAction2(
+        guide,
+        'Выберите одну команду. Для обычного коммита:',
+        'Отмените ошибочную правку:',
+      );
     },
   ],
   [

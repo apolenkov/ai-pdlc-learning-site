@@ -9,7 +9,7 @@ import {
   assertRolesAndAnswer,
 } from './lesson-release-guide-checks.ts';
 
-export const releaseFile = 'openspec/changes/limit-credit-amount/release.md';
+export const releaseFile = 'openspec/changes/archive/YYYY-MM-DD-limit-credit-amount/release.md';
 export const expectedFromRequirement =
   'Основание решения: принятое требование, а не ответ модели или кода.';
 export const taskQuestion =
@@ -27,7 +27,7 @@ const MIN_TEMPLATE_PLACEHOLDERS = 10;
 const selfCheckPatterns = [
   /^В release\.md записаны версия по SemVer, полный SHA этого выпуска и среда словами\?$/u,
   /^Ссылка на свой verification\.md из урока «Тестирование и доказательства» ведёт в той же папке, а проверки до выпуска привязаны к коммиту\?$/u,
-  /^Условие возврата — наблюдаемое отклонение, а способ вернуться \(git tag, git revert, npm run check, npm run dev\) проверен до выпуска и записан\?$/u,
+  /^Условие возврата — наблюдаемое отклонение, а способ вернуться \(git tag, git revert, npm ci, npm run check, npm run dev\) проверен до выпуска и записан\?$/u,
   /^Записаны проверка после выпуска, основание из принятого требования и решение продолжить выпуск или остановить и вернуться; его принял человек\?$/u,
   /^Учебная среда названа словами, а настоящая среда выпуска и вымышленные события — как учебные\?$/u,
 ] as const;
@@ -104,7 +104,7 @@ const assertExampleReturnPath = (content: string): void => {
   assert.match(
     content,
     new RegExp(
-      `^Способ вернуться проверен до выпуска: git tag -a v1\\.4\\.0 -m "limit-credit-amount 1\\.4\\.0"; во временной копии git revert --no-edit ${exampleCommit}; npm run check и npm run dev .+\\.$`,
+      `^Способ вернуться проверен до выпуска: git tag -a v1\\.4\\.0 -m "limit-credit-amount 1\\.4\\.0"; во временной копии git revert --no-edit ${exampleCommit}; npm ci; npm run check и npm run dev .+\\.$`,
       'mu',
     ),
     'example return method is tested before release',

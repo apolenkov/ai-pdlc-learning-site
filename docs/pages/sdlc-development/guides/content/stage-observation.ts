@@ -55,7 +55,7 @@ export const stage: LearnerGuide = {
   summary:
     'You will check whether the limit-credit-amount change produced the outcome promised by the intent, and decide what to do next: keep, improve, or roll back.',
   output:
-    'File openspec/changes/limit-credit-amount/observation.md: what the intent promised, what was observed, another explanation with a check, the decision and the new intent.',
+    'File openspec/changes/archive/YYYY-MM-DD-limit-credit-amount/observation.md: what the intent promised, what was observed, another explanation with a check, the decision and the new intent.',
   learning: [
     'Check the outcome the intent promised, not the release itself.',
     'Name another explanation and how to check it before deciding.',
@@ -88,8 +88,7 @@ export const stage: LearnerGuide = {
     'The product owner decides whether to keep the change, improve it, or roll it back, and accepts the new intent; the analyst and developer prepare anonymized data and a draft record.',
     'At your request, the model (AI) prepares only a draft record from your facts and the template and does not change files without your command.',
   ],
-  corporate:
-    'Keep observation.md in the OpenSpec change folder next to verification.md and release.md: validate accepts the file.',
+  corporate: 'OpenSpec validate accepts observation.md in the archive.',
   workaround:
     'If there is no access to the log, fill in the template from the facts and mark where to get the number and which gap remains.',
   steps: [
@@ -110,7 +109,7 @@ export const stage: LearnerGuide = {
         ['OpenTelemetry: metrics', 'https://opentelemetry.io/docs/concepts/signals/metrics/'],
       ],
       actions: [
-        'Open the accepted change: <code>openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md</code>, <code>tasks.md</code>, your <code>release.md</code> from the “Release decision” lesson with the decision “continue the release” or “stop and go back” and the intent “Amount limit from the bank system” (<a href="examples/credit-calculator-intents/intent-2-credit-limit.html">text</a>, <a href="examples/credit-calculator-intents/intent-2-credit-limit.md" download>Download .md</a>). Take the outcome and measure from the stage 01 intent (<a href="examples/intent-plan/intent-template.html">intent template</a>, <a href="examples/intent-plan/intent-template.md" download>Download .md</a>), not from a model answer or code. Open your <code>observation.md</code> in the change folder; keep what is already written and add the missing rows from the template. If the file does not exist, create it from the template. Do not change other files or the code.',
+        'Use the date from the archive folder name for YYYY-MM-DD. Open the accepted change: <code>openspec/changes/archive/YYYY-MM-DD-limit-credit-amount/specs/credit-calculator/spec.md</code>, <code>tasks.md</code>, your <code>release.md</code> from the “Release decision” lesson with the decision “continue the release” or “stop and go back” and the intent “Amount limit from the bank system” (<a href="examples/credit-calculator-intents/intent-2-credit-limit.html">text</a>, <a href="examples/credit-calculator-intents/intent-2-credit-limit.md" download>Download .md</a>). Take the outcome and measure from the stage 01 intent (<a href="examples/intent-plan/intent-template.html">intent template</a>, <a href="examples/intent-plan/intent-template.md" download>Download .md</a>), not from a model answer or code. Open your <code>observation.md</code> in the change folder; keep what is already written and add the missing rows from the template. If the file does not exist, create it from the template. Do not change other files or the code.',
         'Fill in <code>observation.md</code> with the pre-decision fields: outcome from the intent, measure, where the number comes from, baseline value, target, when and who looks. Take the “baseline” value from the intent; if there is no number there, record a gap and name how to obtain it, do not invent the number. Personal data of clients are not collected for observation: use only anonymized numbers.',
         `${taskQuestion} The exercise data is in the template. Record what you saw and name at least one other explanation for the deviation and how to check it. Add a line with a link to release.md, and the check result if you ran the check. The diagram and the example analyze a different measure of the same intent; do not copy their rows into your file. The conclusion is not suggested: draw it from the data and the intent.`,
         'Decide for yourself from the data and the intent: keep, improve, or roll back; a person makes the decision. Record the decision and the new intent that follows from it. If the decision is to improve or roll back, write the new intent using the <a href="examples/intent-plan/intent-template.html">stage 01 template</a> and refer in it to <code>observation.md</code>.',
@@ -129,7 +128,7 @@ export const stage: LearnerGuide = {
         },
       ],
       result:
-        'In <code>openspec/changes/limit-credit-amount/observation.md</code> the decision and the new intent are recorded.',
+        'In <code>openspec/changes/archive/YYYY-MM-DD-limit-credit-amount/observation.md</code> the decision and the new intent are recorded.',
       trouble:
         'If the data do not confirm the target, do not bend the record to fit the decision: check the other explanation and leave the decision to a person.',
       advanced: null,
