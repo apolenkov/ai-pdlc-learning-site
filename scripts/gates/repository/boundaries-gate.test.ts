@@ -181,7 +181,15 @@ await test('pre-push keeps every project check and the fast gates', async () => 
   assert.ok(isRecord(config));
   assert.equal(manifest.scripts['lang:check'], 'node scripts/gates/repository/lang-check.ts');
   assert.ok(collectRuns(config['pre-commit']).includes('node --run lang:check -- --staged'));
-  const runs = collectRuns(config['pre-push']);
+  const push = config['pre-push'];
+  assert.ok(isRecord(push) && Array.isArray(push.jobs));
+  assert.ok(!push.parallel);
+  const jobs = push.jobs.map(collectRuns);
+  const layers = jobs.findIndex((job) => job.some((run) => run.includes('node --run layers')));
+  assert.ok(layers >= 0);
+  assert.equal(jobs[layers]?.length, 1, 'layers prepares video and must run alone');
+  assert.ok(jobs.slice(0, layers).every((job) => job.length === 0));
+  const runs = collectRuns(push);
   for (const script of [
     'format',
     'layers',

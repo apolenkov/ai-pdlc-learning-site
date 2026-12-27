@@ -33,17 +33,19 @@ Check `node --version` and `npm --version` before installing.
 git clone https://github.com/apolenkov/ai-pdlc-learning-site.git
 cd ai-pdlc-learning-site
 npm ci
-npm run build:site    # writes dist/site
-npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning-site/
+npm run build:site
+npm run preview
 ```
 
+The build writes the site to `dist/site`. Open <http://127.0.0.1:4177/ai-pdlc-learning-site/> in your browser.
 The preview occupies the terminal until you stop it with Ctrl+C. Run other commands in a second terminal or stop it first.
 The build fetches the public course images from the [course-images-v1 release](https://github.com/apolenkov/ai-pdlc-learning-site/releases/tag/course-images-v1) (53 images, about 10.3 MB), checking each size and SHA-256. It needs access to GitHub release assets. Without a local mp4 the build hides the player, so a preview without films is possible.
 
 To test the course, first install Chrome or Chromium, ffmpeg/ffprobe, Python 3, Gitleaks and Inter on Linux (see [CONTRIBUTING.md](CONTRIBUTING.md#what-the-machine-needs)); the page-width tests require the films from the [media-v1 release](https://github.com/apolenkov/ai-pdlc-learning-site/releases/tag/media-v1).
+`npm run video:fetch` downloads and verifies the films.
 
 ```sh
-npm run video:fetch    # downloads and verifies the films
+npm run video:fetch
 npm test
 npm run typecheck
 ```
@@ -54,10 +56,10 @@ npm run typecheck
 git switch <your branch>
 npm ci
 npm run build:site
-npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning-site/
+npm run preview
 ```
 
-Stop with `Ctrl+C`. If your change is not visible, reload without the cache (`Cmd+Shift+R` / `Ctrl+Shift+R`).
+Open <http://127.0.0.1:4177/ai-pdlc-learning-site/>. Stop with `Ctrl+C`. If your change is not visible, reload without the cache (`Cmd+Shift+R` / `Ctrl+Shift+R`).
 
 ## How it is built
 

@@ -45,8 +45,10 @@ export const staleVariants = (shared: string): string[] =>
 export const writeVariants = (shared: string): number => {
   const all = sketchVariants(shared);
   for (const { path, text } of all) {
-    mkdirSync(dirname(path), { recursive: true });
-    writeFileSync(path, text);
+    if (!existsSync(path) || readFileSync(path, 'utf8') !== text) {
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(path, text);
+    }
   }
   return all.length;
 };

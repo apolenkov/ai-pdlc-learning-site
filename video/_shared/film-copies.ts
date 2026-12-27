@@ -122,9 +122,13 @@ export const prepareCopies = (
     }
     ledger[path] = want;
   }
-  const tmp = `${ledgerPath(root)}.${process.pid}.tmp`;
-  writeFileSync(tmp, `${JSON.stringify(ledger, null, 2)}\n`);
-  renameSync(tmp, ledgerPath(root));
+  const file = ledgerPath(root);
+  const text = `${JSON.stringify(ledger, null, 2)}\n`;
+  if (!existsSync(file) || readFileSync(file, 'utf8') !== text) {
+    const tmp = `${file}.${process.pid}.tmp`;
+    writeFileSync(tmp, text);
+    renameSync(tmp, file);
+  }
   return { written, kept, total: all.length };
 };
 

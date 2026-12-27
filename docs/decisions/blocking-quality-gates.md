@@ -28,6 +28,8 @@ the local `pre-push` run checks two at a time — the parts share no build folde
 list of checks and tests did not change: the parts follow the old steps of the full run exactly, and
 `scripts/gates/check-full-parts.test.ts` proves it.
 
+The [current contribution guide](../../CONTRIBUTING.md#steps) sets a target of 10 minutes per part, with no timeout at that mark.
+
 ## Change of 24.12.2026: the full run is faster, mutations run separately
 
 The full run processes test files four at a time and must finish within 10 minutes (15 under load). The

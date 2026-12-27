@@ -330,9 +330,12 @@ export const prepare = (root = ROOT) => {
   }
   const state = { files: [...owned].sort(), legacySketches: ignored };
   const file = ledgerPath(root);
-  const tmp = `${file}.${process.pid}.tmp`;
-  writeFileSync(tmp, `${JSON.stringify(state, null, 2)}\n`);
-  renameSync(tmp, file);
+  const text = `${JSON.stringify(state, null, 2)}\n`;
+  if (!existsSync(file) || readFileSync(file, 'utf8') !== text) {
+    const tmp = `${file}.${process.pid}.tmp`;
+    writeFileSync(tmp, text);
+    renameSync(tmp, file);
+  }
   return { written, removed, total: all.length, drift: drift(root) };
 };
 

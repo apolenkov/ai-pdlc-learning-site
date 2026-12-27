@@ -49,6 +49,10 @@ pre-push:
       script: local-checks.ts
       runner: node
     # The package scripts named by the shared standard; files: echo keeps every job from silent skip.
+    # Layers prepares video even on a clean tree. Finish writing before parallel readers start.
+    - name: layers
+      files: echo package.json
+      run: ': {files} && node --run layers'
     - name: project-checks
       group:
         parallel: true
@@ -56,9 +60,6 @@ pre-push:
           - name: format
             files: echo package.json
             run: ': {files} && node --run format'
-          - name: layers
-            files: echo package.json
-            run: ': {files} && node --run layers'
           - name: ls-lint
             files: echo package.json
             run: ': {files} && node --run ls-lint'

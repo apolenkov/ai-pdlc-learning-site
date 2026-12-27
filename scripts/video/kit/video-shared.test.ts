@@ -8,7 +8,9 @@ import {
   readFileSync,
   realpathSync,
   rmSync,
+  statSync,
   symlinkSync,
+  utimesSync,
   writeFileSync,
 } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
@@ -219,6 +221,10 @@ await test('копии роликов: пишутся в пустое место
     writeFileSync(join(root.shared, 'film-copies-voice.json'), '{"alpha":{"block-1":"scene-1"}}');
     writeFileSync(scene, 'one');
     assert.equal(prepareCopies(root).written, 1);
+    const prepared = join(dir, '.film-copies.json');
+    utimesSync(prepared, 1, 1);
+    prepareCopies(root);
+    assert.equal(statSync(prepared).mtimeMs, 1000);
     assert.equal(readFileSync(block, 'utf8'), 'one');
     // source updated, nobody touched the copy — it is updated
     writeFileSync(scene, 'two');

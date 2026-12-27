@@ -8,6 +8,8 @@ import {
   readFileSync,
   renameSync,
   rmSync,
+  statSync,
+  utimesSync,
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -66,6 +68,10 @@ await test('an isolated film uses only the GSAP package in its own installation'
 await test('prepare убирает копию, выпавшую из манифеста, и не трогает отслеживаемую', () => {
   withSyncFixture((root) => {
     prepare(root);
+    const prepared = join(root.video, '.prepared-files.json');
+    utimesSync(prepared, 1, 1);
+    prepare(root);
+    assert.equal(statSync(prepared).mtimeMs, 1000);
     const sketch = join(root.video, 'alpha/film/assets/sketches/one.svg');
     const tool = join(root.video, 'alpha/film/tools/tool.mjs');
     assert.ok(existsSync(sketch));

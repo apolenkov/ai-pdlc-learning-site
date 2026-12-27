@@ -225,7 +225,13 @@ const trailingComments = (source: string, file: string): string[] => {
 
 await test('commands pasted into interactive zsh have no trailing comments', async () => {
   const root = resolve(import.meta.dirname, '../../..');
-  const files = ['stages/**/README*.md', 'stages/**/docs/**/*.md', 'docs/pages/**/*.md'];
+  const files = [
+    'stages/**/README*.md',
+    'stages/**/docs/**/*.md',
+    'README*.md',
+    'CONTRIBUTING*.md',
+    'docs/**/*.md',
+  ];
   const violations: string[] = [];
   for await (const file of glob(files, { cwd: root, exclude: ['**/node_modules/**'] })) {
     const source = await readFile(resolve(root, file), 'utf8');
