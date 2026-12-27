@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { execFile, spawnSync } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import test from 'node:test';
+import test, { type TestContext } from 'node:test';
 import { promisify } from 'node:util';
 
 import { fullSteps, gateSteps } from '../../.lefthook/pre-push/local-checks.ts';
@@ -110,6 +110,7 @@ await test('pre-push runs every project check and forwards refs on an empty comm
   const expectedScripts = [...PROJECT_CHECK_SCRIPTS].sort();
   const assertEveryCheckRan = async () => {
     const lines = await projectLogLines();
+    assert.equal(lines[0], 'layers', 'it prepares the film files, so it runs before the others');
     assert.deepEqual(
       lines.filter((line) => PREPARED_SCRIPTS.includes(line)),
       PREPARED_SCRIPTS,
@@ -154,10 +155,9 @@ await test('an up-to-date push (Git sends no ref lines) passes without checks', 
 
 await test('pre-push scans history and tree, full checks scan the artifact', () => {
   const lines = gateSteps('o', 'u').map((step) => step.argv.join(' '));
-  for (const step of ['gitleaks git --no-banner --redact', 'gitleaks dir --no-banner --redact .']) {
-    assert.ok(lines.includes(step), step);
+  for (const step of ['gitleaks git --no-banner --redact', 'node scripts/gates/key-scan.ts']) {
+    assert.equal(lines.filter((line) => line === step).length, 1, step);
   }
-  assert.equal(lines.filter((line) => line.startsWith('gitleaks ')).length, 2);
   assert.equal(
     fullSteps(undefined).at(-1)?.argv.join(' '),
     'gitleaks dir --no-banner --redact dist',
@@ -203,6 +203,9 @@ const historyResult = (cwd: string, env: NodeJS.ProcessEnv) => {
 
 const historyStatus = (cwd: string, env: NodeJS.ProcessEnv) => historyResult(cwd, env).status;
 
+/** The line gitleaks itself ends a clean scan with. */
+const SUMMARY = 'echo "1:00AM INF no leaks found" >&2';
+
 await test('the history gate explains launch and output failures', async (t) => {
   const cwd = await mkdtemp(join(tmpdir(), 'history-output-'));
   t.after(() => rm(cwd, { recursive: true, force: true }));
@@ -211,9 +214,13 @@ await test('the history gate explains launch and output failures', async (t) => 
   assert.equal(missing.status, 1);
   assert.match(missing.stderr, /gitleaks.*ENOENT/u);
   const emit = async (bytes: number) => {
-    await writeFile(join(cwd, 'gitleaks'), `#!/bin/sh\n/usr/bin/head -c ${bytes} /dev/zero\n`, {
-      mode: 0o755,
-    });
+    await writeFile(
+      join(cwd, 'gitleaks'),
+      `#!/bin/sh\n/usr/bin/head -c ${bytes} /dev/zero\n${SUMMARY}\n`,
+      {
+        mode: 0o755,
+      },
+    );
     return historyResult(cwd, env);
   };
   const limit = 64 * 1024 * 1024;
@@ -255,4 +262,130 @@ await test('the history gate rejects incomplete scans and checks coloured diffs'
   await rm(attributes);
   await commit('token = ghp_' + 'aB3dE5gH7jK9mN1pQ3sT5vW7yZ9bD1fH3jL5\n');
   assert.deepEqual([warning, ...statuses()], [1, 1, 1]);
+});
+
+// Assembled at runtime so no scanner flags this source file.
+const TOKEN = 'ghp_' + 'aB3dE5gH7jK9mN1pQ3sT5vW7yZ9bD1fH3jL5';
+
+/** The key check of every file of HEAD, as the gate starts it. */
+const filesResult = (cwd: string, env: NodeJS.ProcessEnv) =>
+  spawnSync(process.execPath, [join(root, 'scripts/gates/key-scan.ts')], {
+    cwd,
+    env,
+    timeout: 60_000,
+    encoding: 'utf8',
+  });
+
+const keyRepository = async (t: TestContext) => {
+  const cwd = await mkdtemp(join(tmpdir(), 'key-gate-'));
+  t.after(() => rm(cwd, { recursive: true, force: true }));
+  const env = {
+    ...Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_'))),
+    GIT_CONFIG_GLOBAL: '/dev/null',
+    GIT_CONFIG_NOSYSTEM: '1',
+  };
+  const git = (...args: string[]) => run('git', args, { cwd, env });
+  await git('init', '-q');
+  await git('config', 'user.name', 'gate');
+  await git('config', 'user.email', 'gate@example.invalid');
+  const commit = async () => {
+    await git('add', '-A');
+    await git('commit', '-qm', 'test: record sample');
+  };
+  await writeFile(join(cwd, 'plain.txt'), 'plain text\n');
+  await writeFile(join(cwd, '.gitignore'), 'ignored.txt\n');
+  await commit();
+  /** Exit codes of the two scans; neither prints the key. */
+  const codes = () => {
+    const files = filesResult(cwd, env);
+    const history = historyResult(cwd, env);
+    assert.ok(!(files.stdout + files.stderr + history.stderr).includes(TOKEN), 'the key is shown');
+    return { files: files.status, history: history.status };
+  };
+  return { cwd, env, commit, codes };
+};
+
+const BIG_LINES = 80_000;
+const keyCases: readonly { name: string; file: string; text: string }[] = [
+  { name: 'a new file', file: 'new.txt', text: `token = ${TOKEN}\n` },
+  { name: 'a changed file', file: 'plain.txt', text: `plain text\ntoken = ${TOKEN}\n` },
+  { name: 'a name with a space and Cyrillic', file: 'мой файл.txt', text: `token = ${TOKEN}\n` },
+  {
+    name: 'the end of a big file',
+    file: 'big.txt',
+    text: `${'an ordinary line of a big file\n'.repeat(BIG_LINES)}token = ${TOKEN}\n`,
+  },
+];
+
+for (const { name, file, text } of keyCases) {
+  await test(`both key checks stop a push with a key in ${name}`, async (t) => {
+    const { cwd, commit, codes } = await keyRepository(t);
+    assert.deepEqual(codes(), { files: 0, history: 0 });
+    await writeFile(join(cwd, file), text);
+    await commit();
+    assert.deepEqual(codes(), { files: 1, history: 1 });
+  });
+}
+
+await test('a key that a later commit of the same push removes is still found', async (t) => {
+  const { cwd, commit, codes } = await keyRepository(t);
+  await writeFile(join(cwd, 'gone.txt'), `token = ${TOKEN}\n`);
+  await commit();
+  await rm(join(cwd, 'gone.txt'));
+  await commit();
+  assert.deepEqual(codes(), { files: 0, history: 1 });
+});
+
+await test('the files are read whatever their attributes and links say, files outside Git are not', async (t) => {
+  const { cwd, commit, codes } = await keyRepository(t);
+  await writeFile(join(cwd, 'ignored.txt'), `token = ${TOKEN}\n`);
+  assert.equal(codes().files, 0);
+  await symlink(`token=${TOKEN}`, join(cwd, 'link'));
+  await commit();
+  assert.equal(codes().files, 1);
+  await rm(join(cwd, 'link'));
+  await writeFile(join(cwd, '.gitattributes'), 'data.txt -diff export-ignore\n');
+  await writeFile(join(cwd, 'data.txt'), `token = ${TOKEN}\n`);
+  await commit();
+  assert.equal(codes().files, 1);
+});
+
+await test('a failure or a warning of the scanner stops both key checks', async (t) => {
+  const { cwd, env } = await keyRepository(t);
+  const bin = await mkdtemp(join(tmpdir(), 'key-gate-bin-'));
+  t.after(() => rm(bin, { recursive: true, force: true }));
+  const scanner = async (body: string) => {
+    await writeFile(join(bin, 'gitleaks'), `#!/bin/sh\n${body}\n`, { mode: 0o755 });
+    const fake = { ...env, PATH: `${bin}:${process.env.PATH ?? ''}` };
+    return [filesResult(cwd, fake).status, historyStatus(cwd, fake)];
+  };
+  assert.deepEqual(await scanner(SUMMARY), [0, 0]);
+  // Exit code 0 is not enough: without the scanner's summary nothing shows that it read anything.
+  assert.deepEqual(await scanner('exit 0'), [1, 1]);
+  assert.deepEqual(await scanner('echo "1:00AM INF scanned ~10 bytes" >&2'), [1, 1]);
+  assert.deepEqual(await scanner('echo "no leaks found"'), [1, 1]);
+  assert.deepEqual(await scanner('exit 2'), [1, 1]);
+  assert.deepEqual(await scanner('kill -9 $$'), [1, 1]);
+  assert.deepEqual(await scanner('echo "1:00AM WRN partial scan" >&2'), [1, 1]);
+  const colour = String.raw`printf '1:00AM \033[31mERR\033[0m skipped a file\n' >&2`;
+  assert.deepEqual(await scanner(colour), [1, 1]);
+});
+
+await test('a submodule stops the key check of the files', async (t) => {
+  const { cwd, env, codes } = await keyRepository(t);
+  assert.equal(codes().files, 0);
+  const git = (...args: string[]) => run('git', args, { cwd, env });
+  const head = (await git('rev-parse', 'HEAD')).stdout.trim();
+  await git('update-index', '--add', '--cacheinfo', `160000,${head},module`);
+  await git('commit', '-qm', 'test: link a module');
+  const { status, stderr } = filesResult(cwd, env);
+  assert.equal(status, 1);
+  assert.match(stderr, /unsupported Git tree entry: 160000 commit/u);
+});
+
+await test('a repository without readable files stops the key check of the files', async (t) => {
+  const cwd = await mkdtemp(join(tmpdir(), 'key-gate-empty-'));
+  t.after(() => rm(cwd, { recursive: true, force: true }));
+  const env = { ...process.env, GIT_DIR: undefined, GIT_CEILING_DIRECTORIES: tmpdir() };
+  assert.notEqual(filesResult(cwd, env).status, 0);
 });

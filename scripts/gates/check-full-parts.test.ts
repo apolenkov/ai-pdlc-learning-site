@@ -56,6 +56,7 @@ await test('the parts hold every full-check step, in part order, each step exact
     'gitleaks dir --no-banner --redact dist',
     'node scripts/gates/published/check-published-site.ts dist/site .',
     'npm run build:site',
+    'npm run check:stages',
     'npm run lang:check',
     'npm run standards:verify',
     'npm run test:coverage:report',
@@ -204,7 +205,7 @@ await test('every local stage group uses the test-run reporter and its own measu
   const groups = (command.split('; ').at(-1) ?? '').split(') && (');
   assert.deepEqual(
     groups.map((group) => /TEST_MIN_EXECUTED=(\d+)/u.exec(group)?.[1]),
-    ['24', '30', '23', '26', '23', '51'],
+    ['24', '30', '23', '27', '23', '52'],
   );
 });
 

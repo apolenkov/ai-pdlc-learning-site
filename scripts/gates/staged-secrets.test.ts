@@ -144,6 +144,16 @@ await test('a commit that turns a link into a file with a key stops', (t) => {
   assertStopped(commit());
 });
 
+await test('a scanner that ends without its summary stops the commit', (t) => {
+  const { bin, commit, stage } = repository(t);
+  writeFileSync(join(bin, 'gitleaks'), '#!/bin/sh\nexit 0\n', { mode: 0o755 });
+  stage('sample.txt', 'plain text\n');
+  const { recorded, output, jobs } = commit([], bin);
+  assert.ok(!recorded, 'the commit was recorded');
+  assert.deepEqual(jobs, [], 'a neighbouring job started');
+  assert.match(output, /no summary line of a clean scan/u);
+});
+
 await test('without gitleaks the commit stops and says how to install it', (t) => {
   const { bin, commit, stage } = repository(t);
   stage('sample.txt', 'plain text\n');

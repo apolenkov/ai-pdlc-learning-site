@@ -17,3 +17,6 @@ projectStructure.cache.json
 
 # Copied files are verified against their upstream digest instead of reformatted.
 standards/
+
+# OpenSpec writes these files, and step 4 imports them byte for byte: formatting them only adds edits.
+openspec/

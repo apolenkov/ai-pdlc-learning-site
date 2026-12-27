@@ -8,7 +8,21 @@ multi-ecosystem-groups:
 
 updates:
   - package-ecosystem: 'npm'
-    directory: '/'
+    # Every practice kit has packages of its own.
+    directories:
+      - '/'
+      - '/stages/git-markdown-intent/scripts'
+      - '/stages/stage-1/.github/scripts'
+      - '/stages/stage-2/scripts'
+      - '/stages/stage-3'
+      - '/stages/stage-4-code'
+      - '/stages/stage-4-requirements'
+    ignore:
+      # The course texts name this version; both move together, by hand.
+      - dependency-name: '@fission-ai/openspec'
+      # typescript-eslint supports TypeScript below 6.1 only.
+      - dependency-name: 'typescript'
+        versions: ['>=6.1.0']
     schedule:
       interval: 'cron'
       cronjob: '0 9 1,15 * *'

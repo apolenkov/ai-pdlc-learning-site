@@ -79,6 +79,7 @@ Screenshots show the interfaces of GitLab, Jira, VS Code, OpenCode and Kilo; ins
   and the text of the published files) and `gitleaks dir` over the artifact. `scripts/gates/corp-guard/corp-guard.ts`
   in the local hooks compares changes with the private stop list; the internal-name fingerprints are read from a
   file outside Git.
-- `gitleaks git` runs over the whole history before every push (`lefthook`).
+- Before every push (`lefthook`) `gitleaks git` runs over the whole history and `scripts/gates/key-scan.ts` over every
+  file of the outgoing commit.
 
 Decisions with reasons and consequences: `docs/decisions/`.
