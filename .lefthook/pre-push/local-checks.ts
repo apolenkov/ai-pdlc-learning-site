@@ -29,6 +29,9 @@ const script = (name: string, ...args: string[]): Step['argv'] => [
 const npm = (name: string): Step => ({ argv: ['npm', 'run', name] });
 const gitleaks = (...args: string[]): Step => ({ argv: ['gitleaks', ...args] });
 
+/** The pre-commit scan: staged changes only, no values in the output. */
+const stagedStep = gitleaks('git', '--pre-commit', '--staged', '--no-banner', '--redact');
+
 /** Corp-guard runs first. All remaining checks must pass before Git can send refs. */
 export const gateSteps = (remote: string, address: string): Step[] => [
   // Corp-guard checks every outgoing commit before the other checks.
@@ -176,8 +179,8 @@ const run = async (): Promise<number> => {
 
 const historyOutputLimit = 67_108_864; // 64 MiB per output stream.
 
-// Git warnings can leave the history reader with no patches and a successful exit code.
-const scanHistory = (args: string[], env: NodeJS.ProcessEnv): Promise<number> =>
+// Git warnings can leave the gitleaks reader with no patches and a successful exit code.
+const scanGit = (args: string[], env: NodeJS.ProcessEnv): Promise<number> =>
   new Promise((resolve) => {
     const parameters = `${env.GIT_CONFIG_PARAMETERS ?? ''} 'color.diff=false'`.trimStart();
     execFile(
@@ -187,6 +190,11 @@ const scanHistory = (args: string[], env: NodeJS.ProcessEnv): Promise<number> =>
       (error, stdout, stderr) => {
         if (error && typeof error.code !== 'number') {
           console.error('gate: gitleaks:', error.message);
+          if (error.code === 'ENOENT') {
+            console.error(
+              'gate: install gitleaks: brew install gitleaks, or https://github.com/gitleaks/gitleaks#installing',
+            );
+          }
           resolve(1);
           return;
         }
@@ -201,7 +209,7 @@ const scanHistory = (args: string[], env: NodeJS.ProcessEnv): Promise<number> =>
 
 const runStep = (step: Step, env: NodeJS.ProcessEnv, refs: string): Promise<number> => {
   const [command, ...args] = step.argv;
-  if (command === 'gitleaks' && args[0] === 'git') return scanHistory(args, env);
+  if (command === 'gitleaks' && args[0] === 'git') return scanGit(args, env);
   const child = spawn(command, args, {
     env,
     stdio: [step.refs ? 'pipe' : 'ignore', 'inherit', 'inherit'],
@@ -236,4 +244,11 @@ export const runSteps = async (
   return 0;
 };
 
-if (import.meta.main) process.exitCode = await run();
+// Pre-commit passes one argument; Lefthook always gives pre-push two, the remote name and address.
+// The staged scan keeps the caller's Git variables: a partial commit has an index of its own.
+const [mode, ...rest] = process.argv.slice(2);
+const staged = mode === '--staged' && rest.length === 0;
+
+if (import.meta.main) {
+  process.exitCode = staged ? await runSteps([stagedStep], process.env) : await run();
+}

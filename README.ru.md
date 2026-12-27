@@ -65,7 +65,7 @@ npm run build:site
 Stryker идут отдельно командой `npm run check:mutation`; она обязательна, если менялся файл из `mutate`
 любого `stryker*.json`, его тесты или сам `stryker*.json` (правило — в [CONTRIBUTING.md](CONTRIBUTING.md)).
 Что нужно компьютеру — в [CONTRIBUTING.md](CONTRIBUTING.md).
-Хук pre-push запускает быстрые проверки исходников, commit-msg проверяет сообщение коммита.
+Хук pre-commit ищет ключи и проверяет подготовленные файлы, pre-push запускает быстрые проверки исходников, commit-msg проверяет сообщение коммита.
 GitHub Actions запускаются вручную (`workflow_dispatch`), на pull request ничего не стартует;
 раз в неделю сам запускается только поиск ошибок и уязвимостей (`codeql.yml`). Workflow `stages`
 на GitHub отключён: перед запуском включите его, например `gh workflow enable stages.yml`.
