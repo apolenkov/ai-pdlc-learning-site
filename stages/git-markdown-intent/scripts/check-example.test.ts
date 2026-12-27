@@ -23,6 +23,17 @@ import {
   singleReplacement,
   type Snapshot,
 } from "./check-example.ts";
+import {
+  DONE,
+  DRAFT,
+  example,
+  PILOT_001,
+  problems,
+  raw,
+  README,
+  START,
+  withItem,
+} from "./check-example-fixtures.ts";
 
 const EXAMPLE = "example/limit-rows";
 const MAIN = "main";
@@ -33,43 +44,10 @@ const FIX_BRANCH = "fix";
 const QUIET = "--quiet";
 const CREATE = "--create";
 const NO_FF = "--no-ff";
-const PILOT_001 = "PILOT-001";
 const PILOT_002 = "PILOT-002";
 const FIX_COMMIT = "fix task id (#7)";
 const FIX_TASK_MESSAGE = "fix task id";
 const CHECKS = 9;
-
-const raw = JSON.parse(readFileSync(new URL("example.json", import.meta.url), "utf8")) as Record<
-  string,
-  unknown
->;
-const example = parseExample(raw);
-const START = [
-  "# Выгрузка отфильтрованных строк в CSV",
-  "",
-  "## Проблема",
-  "В CSV попадают все строки отчета.",
-  "",
-  "## Границы",
-  "- Меняется только выгрузка в продукте A.",
-  "- Пустой результат: кнопка выгрузки неактивна",
-  "",
-  "## Задача",
-  PILOT_001,
-  "",
-];
-const README = `Черновой пункт «${example.draft}». Итог: "${example.item}".\n`;
-const withItem = (
-  text: string[],
-  item: string,
-  after = "- Пустой результат: кнопка выгрузки неактивна",
-): string[] => text.flatMap((line) => (line === after ? [line, `- ${item}`] : [line]));
-const DRAFT = withItem(START, example.draft);
-const DONE = withItem(START, example.item);
-const problems = (results: { name: string; problem?: string }[]): string =>
-  results
-    .flatMap(({ name, problem }) => (problem === undefined ? [] : [`${name}: ${problem}`]))
-    .join("\n");
 
 interface CommitInput {
   sha: string;
@@ -457,6 +435,33 @@ await describe("Git repositories: command line", () => {
     const failed = runCli(clone.dir);
     assert.equal(failed.status, 1);
     assert.match(failed.stdout, /^FAIL {2}README/m);
+  });
+});
+
+await describe("Git repositories: exported example branch", () => {
+  afterEach(cleanup);
+
+  test("the command line uses the locally fetched example when the fork exposes only main", () => {
+    const r = course();
+    r.git("update-ref", "refs/remotes/origin/main", "HEAD");
+    const result = runCli(r.dir);
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    assert.equal(result.stdout.split("\n").filter((line) => line.startsWith("ok ")).length, CHECKS);
+  });
+
+  test("a missing example gives a fetch instruction that also works for exported forks", () => {
+    const r = repo();
+    r.save({ [README_FILE]: README, [INTENT]: START }, "start");
+    const result = runCli(r.dir);
+    assert.equal(result.status, 1);
+    assert.ok(
+      result.stdout.includes("https://github.com/apolenkov/ai-pdlc-learning-git-markdown-intent"),
+      result.stdout,
+    );
+    assert.match(
+      result.stdout,
+      /refs\/heads\/example\/limit-rows:refs\/heads\/example\/limit-rows/,
+    );
   });
 });
 

@@ -67,6 +67,9 @@ example     o------o-----------o----------------------->  intent.md: main + fina
 
 - The workflow runs only when dispatched manually (`gh workflow run check.yml`), or locally with
   `npm run check`; a push to `example/limit-rows` does not start it.
+- The local check prefers `origin/example/limit-rows` and falls back to the local example branch
+  fetched from the archive as described in the [learner README](../README.md#с-чем-сверить-результат).
+  An explicit commit SHA passed to `node check-example.ts` selects that commit instead.
 - After an `intent.md` fix, merge `main` into `example/limit-rows` and run the workflow on `main`
   once (CONTRIBUTING.md).
 - Forks skip CI: after the lesson a learner's `main` already has the limit.

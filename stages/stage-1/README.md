@@ -15,7 +15,7 @@
 | Действие  | Свой intent в `intents/clear-calculation-result.md`, пятый сценарий в `specification.md`, личная ветка `course/your_login/stage-1-error-result`. |
 | Результат | Опубликованная личная ветка с intent и уточнённой спецификацией; ссылка на неё в учебной задаче.                                                 |
 
-**С чего начать.** Этот комплект — папка `stages/stage-1` репозитория курса. Fork всего репозитория курса не нужен: получите комплект отдельным репозиторием вместе с историей по [инструкции](https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/stages/README.md#получите-комплект-отдельным-репозиторием), на GitHub или в GitLab. Ветки разобранного примера остались в архивном репозитории; как взять их в свою копию — в [той же инструкции](https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/stages/README.md#ветки-примера).
+**С чего начать.** Этот комплект — папка `stages/stage-1` репозитория курса. Fork всего репозитория курса не нужен: получите комплект отдельным репозиторием вместе с историей по [инструкции](https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/stages/README.md#get-a-kit-as-a-separate-repository), на GitHub или в GitLab. Ветки разобранного примера остались в архивном репозитории; как взять их в свою копию — в [той же инструкции](https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/stages/README.md#example-branches).
 
 ## Разобранный пример
 
