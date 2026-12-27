@@ -46,6 +46,6 @@
   "The independent review is separated from the implementation history. Findings with files and lines help the developer check that the whole contract is covered.": "Независимая проверка отделена от истории реализации. Замечания с файлами и строками помогают разработчику проверить, что весь договор покрыт.",
   "Developer — open a new Kilo task without the implementation history. If the organizer named a different approved model, select it. Grant read-only access to the requirements and the code, and send the block below.": "Разработчик — откройте новую задачу Kilo без истории реализации. Если организатор назвал другую утверждённую модель, выберите её. Дайте доступ к требованиям и коду только для чтения и отправьте блок ниже.",
   "Developer — work through the findings; make fixes in the original implementation task. Then rerun the checks for the affected scenarios.": "Разработчик — разберите замечания; исправления выполняйте в исходной задаче реализации. Затем повторите проверки затронутых сценариев.",
-  "In the terminal, without an organizer:": "В терминале, если нет организатора:",
-  "on the requirements branch, then push again, or the MR conflicts.": "в ветке требований и снова push, иначе MR даст конфликт."
+  "No organizer: in the requirements fork use": "Без организатора в форке требований берите",
+  ", not main, here and in step 7.": ", не main, здесь и на шаге 7."
 }

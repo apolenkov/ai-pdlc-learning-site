@@ -5,15 +5,15 @@
 // under its own path, for the rules about paths, and as plain text under a neutral name.
 import { type ExecException, execFile, execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { constants, tmpdir } from 'node:os';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { stripVTControlCharacters } from 'node:util';
+
+import { stopOnSignal } from './stop-on-signal.ts';
 
 const OUTPUT_LIMIT = 67_108_864; // 64 MiB per output stream.
 const BLOB = /^\d{6} blob ([0-9a-f]+)\t([\s\S]+)$/u;
 const NO_LEAKS = /^\S+ INF no leaks found$/mu;
-const SIGNALS = ['SIGHUP', 'SIGINT', 'SIGTERM'] as const;
-const SIGNAL_EXIT = 128; // The shell convention: 128 and the number of the signal.
 const LINE_FEED = 10;
 const INSTALL =
   'gate: install gitleaks: brew install gitleaks, or https://github.com/gitleaks/gitleaks#installing';
@@ -120,18 +120,6 @@ const scanHead = async (cwd: string, signal: AbortSignal): Promise<number> => {
   }
 };
 
-/** A listener keeps the process alive on a signal: the scanners stop, the folder is removed, the check fails. */
-const main = async (): Promise<number> => {
-  const stop = new AbortController();
-  let interrupted = 0;
-  for (const name of SIGNALS) {
-    process.on(name, () => {
-      interrupted = SIGNAL_EXIT + constants.signals[name];
-      stop.abort();
-    });
-  }
-  const code = await scanHead(process.cwd(), stop.signal);
-  return interrupted || code;
-};
-
-if (import.meta.main) process.exitCode = await main();
+if (import.meta.main) {
+  process.exitCode = await stopOnSignal((signal) => scanHead(process.cwd(), signal));
+}

@@ -1,16 +1,19 @@
 // The check of the kits calls every kit, whatever the others return, and believes only the test reporter.
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { once } from 'node:events';
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { constants, tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test, { type TestContext } from 'node:test';
+import { setTimeout as delay } from 'node:timers/promises';
 
 import { gitCommand, isolatedGitEnv } from '../lib/git-test-env.ts';
 import { STAGE_CHECKS } from './check-stages.ts';
 
 const CHECK = resolve(import.meta.dirname, 'check-stages.ts');
 const INSTALL = 'ci --ignore-scripts --prefer-offline --no-audit --no-fund';
+const POLL_MS = 50;
 const MOST_TESTS = Math.max(...STAGE_CHECKS.map(({ minTests }) => minTests));
 
 /** A repository with the folders of all kits, and an npm that records its calls and runs real tests. */
@@ -37,8 +40,14 @@ const course = (t: TestContext) => {
     `import test from 'node:test';\nfor (let n = 0; n < ${String(MOST_TESTS)}; n += 1) test(String(n), () => {});\n`,
   );
   const calls = join(dir, 'calls.log');
+  const env = {
+    ...isolatedGitEnv(),
+    NODE_TEST_CONTEXT: undefined,
+    PATH: `${dir}:${process.env.PATH ?? ''}`,
+    TMPDIR: scratch,
+  };
   /** `body` is shell code that sees the call as "$call": the kit folder and the npm arguments. */
-  const run = (body: string) => {
+  const npm = (body: string) => {
     writeFileSync(calls, '');
     writeFileSync(
       join(dir, 'npm'),
@@ -50,16 +59,10 @@ ${body}
 `,
       { mode: 0o755 },
     );
-    const result = spawnSync(process.execPath, [CHECK], {
-      cwd: work,
-      env: {
-        ...isolatedGitEnv(),
-        NODE_TEST_CONTEXT: undefined,
-        PATH: `${dir}:${process.env.PATH ?? ''}`,
-        TMPDIR: scratch,
-      },
-      encoding: 'utf8',
-    });
+  };
+  const run = (body: string) => {
+    npm(body);
+    const result = spawnSync(process.execPath, [CHECK], { cwd: work, env, encoding: 'utf8' });
     assert.deepEqual(readdirSync(scratch), [], 'the clone stays');
     return {
       status: result.status,
@@ -70,7 +73,7 @@ ${body}
       stderr: result.stderr,
     };
   };
-  return { work, run };
+  return { calls, dir, env, npm, run, scratch, work };
 };
 
 const folder = (stage: string, packageDir: string): string => join(stage, packageDir);
@@ -114,3 +117,38 @@ await test('uncommitted changes in the kits stop the check before any call', (t)
   const { status, calls } = run('');
   assert.deepEqual([status, calls], [1, ['']]);
 });
+
+const alive = (id: number): boolean => spawnSync('kill', ['-0', String(id)]).status === 0;
+
+for (const signal of ['SIGHUP', 'SIGINT', 'SIGTERM'] as const) {
+  await test(
+    `${signal} during an install ends npm and removes the clone`,
+    { timeout: 60_000 },
+    async (t) => {
+      const { calls, dir, env, npm, scratch, work } = course(t);
+      const ids = join(dir, 'ids');
+      mkdirSync(ids);
+      // npm and a program it started; neither listens to the signals, so the check itself has to end them.
+      npm(`trap '' HUP INT TERM; sleep 60 & : > "${ids}/$!"; : > "${ids}/$$"; wait`);
+      const check = spawn(process.execPath, [CHECK], {
+        cwd: work,
+        detached: true,
+        env,
+        stdio: 'ignore',
+      });
+      while (readdirSync(ids).length < 2) await delay(POLL_MS, undefined, { signal: t.signal });
+      assert.equal(readdirSync(scratch).length, 1, 'the clone is there during the install');
+      assert.ok(check.pid);
+      const closed = once(check, 'close');
+      process.kill(-check.pid, signal);
+      assert.deepEqual(await closed, [128 + constants.signals[signal], null]);
+      assert.deepEqual(readdirSync(scratch), []);
+      assert.deepEqual(readdirSync(ids).map(Number).filter(alive), []);
+      assert.equal(
+        readFileSync(calls, 'utf8').trim().split('\n').length,
+        1,
+        'no kit after the signal',
+      );
+    },
+  );
+}
