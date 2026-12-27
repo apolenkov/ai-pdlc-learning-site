@@ -2,9 +2,9 @@
 // It works in a temporary clone of HEAD, so the installed packages never appear beside the course files that
 // the other parts of the full check read.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export interface StageCheck {
@@ -26,17 +26,22 @@ export const STAGE_CHECKS: readonly StageCheck[] = [
 ];
 
 const MS_IN_SECOND = 1000;
-const ROOT = resolve(import.meta.dirname, '../..');
-const REPORTER = pathToFileURL(join(ROOT, 'scripts/gates/test-run-reporter.ts')).href;
+const ROOT = process.cwd();
+const REPORTER = pathToFileURL(join(import.meta.dirname, 'test-run-reporter.ts')).href;
 
 const cleanEnv = (): NodeJS.ProcessEnv =>
   Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_')));
 
-const checkStage = (
-  clone: string,
-  { stage, packageDir, script, minTests }: StageCheck,
-): boolean => {
-  const cwd = join(clone, 'stages', stage, packageDir);
+/** The reporter's own proof: a command that started no test run leaves no receipt. */
+const testsRan = (receipt: string, minTests: number): boolean => {
+  if (existsSync(receipt) && Number(readFileSync(receipt, 'utf8')) >= minTests) return true;
+  console.error(`check-stages: no proof that at least ${String(minTests)} tests ran`);
+  return false;
+};
+
+const checkStage = (work: string, { stage, packageDir, script, minTests }: StageCheck): boolean => {
+  const cwd = join(work, 'course/stages', stage, packageDir);
+  const receipt = join(work, `${stage}.receipt`);
   const env = cleanEnv();
   const npm = (args: string[], extra: NodeJS.ProcessEnv = {}): boolean =>
     spawnSync('npm', args, { cwd, env: { ...env, ...extra }, stdio: 'inherit' }).status === 0;
@@ -46,7 +51,9 @@ const checkStage = (
     npm(['run', script], {
       NODE_OPTIONS: `--test-reporter=spec --test-reporter-destination=stdout --test-reporter=${REPORTER} --test-reporter-destination=stderr`,
       TEST_MIN_EXECUTED: String(minTests),
-    });
+      TEST_RUN_RECEIPT: receipt,
+    }) &&
+    testsRan(receipt, minTests);
   const seconds = Math.round((performance.now() - start) / MS_IN_SECOND);
   console.error(
     `[stages] ${stage}: ${script} ${passed ? 'passed' : 'failed'}, ${String(seconds)}s`,
@@ -62,14 +69,15 @@ const main = (): number => {
     console.error('check-stages: stages/ has uncommitted changes; this check reads the commit');
     return 1;
   }
-  const clone = mkdtempSync(join(tmpdir(), 'check-stages-'));
+  const work = mkdtempSync(join(tmpdir(), 'check-stages-'));
+  const clone = join(work, 'course');
   try {
     git('clone', '--quiet', '--shared', '--no-checkout', ROOT, clone);
     git('-C', clone, 'checkout', '--quiet', '--detach', git('rev-parse', 'HEAD'));
     // Every kit runs, so one run names all the failures.
-    return STAGE_CHECKS.map((check) => checkStage(clone, check)).every(Boolean) ? 0 : 1;
+    return STAGE_CHECKS.map((check) => checkStage(work, check)).every(Boolean) ? 0 : 1;
   } finally {
-    rmSync(clone, { recursive: true, force: true });
+    rmSync(work, { recursive: true, force: true });
   }
 };
 

@@ -1,6 +1,9 @@
 // Checks the result of a node:test run, so a green run means the tests really ran: nothing is
 // skipped or todo unless the named list allows it, and at least TEST_MIN_EXECUTED tests ran.
-// Loaded through --test-reporter next to a reporter that prints the run.
+// Loaded through --test-reporter next to a reporter that prints the run. A command that starts no test run
+// never loads it, so a caller that needs proof names a file in TEST_RUN_RECEIPT: an accepted run writes
+// the number of its tests there.
+import { writeFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import type { TestEvent } from 'node:test/reporters';
 
@@ -62,7 +65,12 @@ export default async function* runReporter(
     }
   }
   const problems = judgeRun(executed, notRun, minimum);
-  if (problems.length === 0) return;
+  if (problems.length === 0) {
+    // A run started by a test ends earlier, so the number of the outer run is the one that stays.
+    const receipt = process.env.TEST_RUN_RECEIPT;
+    if (receipt) writeFileSync(receipt, String(executed));
+    return;
+  }
   process.exitCode = 1;
   yield `\nTest run rejected:\n${problems.map((problem) => `  ${problem}\n`).join('')}`;
 }

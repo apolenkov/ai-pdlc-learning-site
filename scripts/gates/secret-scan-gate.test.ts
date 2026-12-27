@@ -203,6 +203,9 @@ const historyResult = (cwd: string, env: NodeJS.ProcessEnv) => {
 
 const historyStatus = (cwd: string, env: NodeJS.ProcessEnv) => historyResult(cwd, env).status;
 
+/** The line gitleaks itself ends a clean scan with. */
+const SUMMARY = 'echo "1:00AM INF no leaks found" >&2';
+
 await test('the history gate explains launch and output failures', async (t) => {
   const cwd = await mkdtemp(join(tmpdir(), 'history-output-'));
   t.after(() => rm(cwd, { recursive: true, force: true }));
@@ -211,9 +214,13 @@ await test('the history gate explains launch and output failures', async (t) => 
   assert.equal(missing.status, 1);
   assert.match(missing.stderr, /gitleaks.*ENOENT/u);
   const emit = async (bytes: number) => {
-    await writeFile(join(cwd, 'gitleaks'), `#!/bin/sh\n/usr/bin/head -c ${bytes} /dev/zero\n`, {
-      mode: 0o755,
-    });
+    await writeFile(
+      join(cwd, 'gitleaks'),
+      `#!/bin/sh\n/usr/bin/head -c ${bytes} /dev/zero\n${SUMMARY}\n`,
+      {
+        mode: 0o755,
+      },
+    );
     return historyResult(cwd, env);
   };
   const limit = 64 * 1024 * 1024;
@@ -352,12 +359,28 @@ await test('a failure or a warning of the scanner stops both key checks', async 
     const fake = { ...env, PATH: `${bin}:${process.env.PATH ?? ''}` };
     return [filesResult(cwd, fake).status, historyStatus(cwd, fake)];
   };
-  assert.deepEqual(await scanner('echo "1:00AM INF no leaks found" >&2'), [0, 0]);
+  assert.deepEqual(await scanner(SUMMARY), [0, 0]);
+  // Exit code 0 is not enough: without the scanner's summary nothing shows that it read anything.
+  assert.deepEqual(await scanner('exit 0'), [1, 1]);
+  assert.deepEqual(await scanner('echo "1:00AM INF scanned ~10 bytes" >&2'), [1, 1]);
+  assert.deepEqual(await scanner('echo "no leaks found"'), [1, 1]);
   assert.deepEqual(await scanner('exit 2'), [1, 1]);
   assert.deepEqual(await scanner('kill -9 $$'), [1, 1]);
   assert.deepEqual(await scanner('echo "1:00AM WRN partial scan" >&2'), [1, 1]);
   const colour = String.raw`printf '1:00AM \033[31mERR\033[0m skipped a file\n' >&2`;
   assert.deepEqual(await scanner(colour), [1, 1]);
+});
+
+await test('a submodule stops the key check of the files', async (t) => {
+  const { cwd, env, codes } = await keyRepository(t);
+  assert.equal(codes().files, 0);
+  const git = (...args: string[]) => run('git', args, { cwd, env });
+  const head = (await git('rev-parse', 'HEAD')).stdout.trim();
+  await git('update-index', '--add', '--cacheinfo', `160000,${head},module`);
+  await git('commit', '-qm', 'test: link a module');
+  const { status, stderr } = filesResult(cwd, env);
+  assert.equal(status, 1);
+  assert.match(stderr, /unsupported Git tree entry: 160000 commit/u);
 });
 
 await test('a repository without readable files stops the key check of the files', async (t) => {

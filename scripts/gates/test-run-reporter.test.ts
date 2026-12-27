@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -51,6 +51,20 @@ await test('a skipped test, a skipped suite, a todo and a short run fail', () =>
     assert.equal(result.status, 1, source);
     assert.match(result.stderr, problem);
   }
+});
+
+await test('an accepted run leaves a receipt with the number of its tests, a rejected one does not', (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'test-receipt-'));
+  t.after(() => {
+    delete process.env.TEST_RUN_RECEIPT;
+    rmSync(directory, { recursive: true, force: true });
+  });
+  const receipt = join(directory, 'receipt');
+  process.env.TEST_RUN_RECEIPT = receipt;
+  assert.equal(run(passing, 2).status, 1);
+  assert.ok(!existsSync(receipt));
+  assert.equal(run(passing + passing, 2).status, 0);
+  assert.equal(readFileSync(receipt, 'utf8'), '2');
 });
 
 await test('a listed skip passes only with its own name and reason', () => {

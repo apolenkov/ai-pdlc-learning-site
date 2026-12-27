@@ -1,11 +1,13 @@
 // The key check reads every kind of file this repository keeps in Git, and finds under the real paths
 // exactly what one gitleaks run over the checkout finds.
 import assert from 'node:assert/strict';
-import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
+import { once } from 'node:events';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { constants, tmpdir } from 'node:os';
 import { basename, dirname, extname, join, resolve } from 'node:path';
-import test from 'node:test';
+import test, { type TestContext } from 'node:test';
+import { setTimeout as delay } from 'node:timers/promises';
 
 import { gitCommand, isolatedGitEnv } from '../lib/git-test-env.ts';
 
@@ -13,6 +15,7 @@ const ROOT = resolve(import.meta.dirname, '../..');
 // Assembled at runtime so no scanner flags this source file.
 const KEY = ['ghp', 'aB3dE5gH7jK9mN1pQ3sT5vW7yZ9bD1fH3jL5'].join('_');
 const SAMPLE_BYTES = 15_000;
+const POLL_MS = 50;
 
 /** The extension; a dotfile without one is a kind of its own. */
 const kindOf = (path: string): string => {
@@ -126,3 +129,57 @@ await test('a key is found in every kind of file in Git, binary ones included', 
     'a key in these files is not found',
   );
 });
+
+/** A running key check in a process group of its own; the scanners write their process ids and wait. */
+const waitingScan = async (t: TestContext) => {
+  const dir = mkdtempSync(join(tmpdir(), 'key-signal-'));
+  t.after(() => {
+    rmSync(dir, { recursive: true, force: true });
+  });
+  const folder = (name: string): string => {
+    mkdirSync(join(dir, name));
+    return join(dir, name);
+  };
+  const work = folder('work');
+  const bin = folder('bin');
+  const scratch = folder('scratch');
+  const ids = folder('ids');
+  gitCommand(work, 'init', '-q');
+  writeFileSync(join(work, 'plain.txt'), 'plain text\n');
+  gitCommand(work, 'add', '-A');
+  const identity = ['-c', 'user.name=gate', '-c', 'user.email=gate@example.invalid'];
+  gitCommand(work, ...identity, 'commit', '-qm', 'test: sample');
+  // A scanner that does not listen to the signals: the check itself has to stop it.
+  writeFileSync(
+    join(bin, 'gitleaks'),
+    `#!/bin/sh\ntrap '' HUP INT TERM\n: > "${ids}/$$"\nexec sleep 60\n`,
+    { mode: 0o755 },
+  );
+  const check = spawn(process.execPath, [join(ROOT, 'scripts/gates/key-scan.ts')], {
+    cwd: work,
+    detached: true,
+    env: { ...isolatedGitEnv(), PATH: `${bin}:${process.env.PATH ?? ''}`, TMPDIR: scratch },
+    stdio: 'ignore',
+  });
+  while (readdirSync(ids).length < 2) await delay(POLL_MS, undefined, { signal: t.signal });
+  assert.equal(readdirSync(scratch).length, 1, 'the copy is there while the scanners run');
+  return { check, scratch, scanners: readdirSync(ids).map(Number) };
+};
+
+const alive = (id: number): boolean => spawnSync('kill', ['-0', String(id)]).status === 0;
+
+for (const signal of ['SIGHUP', 'SIGINT', 'SIGTERM'] as const) {
+  await test(
+    `${signal} stops the scanners and removes the copy`,
+    { timeout: 60_000 },
+    async (t) => {
+      const { check, scratch, scanners } = await waitingScan(t);
+      assert.ok(check.pid);
+      const closed = once(check, 'close');
+      process.kill(-check.pid, signal);
+      assert.deepEqual(await closed, [128 + constants.signals[signal], null]);
+      assert.deepEqual(readdirSync(scratch), []);
+      assert.deepEqual(scanners.filter(alive), []);
+    },
+  );
+}
