@@ -23,7 +23,7 @@
   "How to set up: permissions, branches, checks, MR template": "איך להגדיר: הרשאות, ענפים, בדיקות, תבנית בקשה",
   "Code is in service repositories, and versions are identified by SHA.": "הקוד נמצא במאגרי השירותים, והגרסאות מזוהות לפי SHA.",
   "Code and tests": "קוד ובדיקות",
-  "Code and tests → main of the service fork": "קוד ובדיקות ← main של פורק השירות",
+  "Code and tests → stage-4-code-base": "קוד ובדיקות ← stage-4-code-base",
   "Code → service repository": "קוד ← מאגר השירות",
   "Context, Store and code repositories": "הקשר, Store ומאגרי הקוד",
   "Who leads and reviews": "מי אחראי ובודק",

@@ -62,6 +62,16 @@ await test('the delivery practicum renders seven role-led steps after step 5 and
   assert.match(people, /лист доказательств к запросу/u);
   assert.doesNotMatch(people, /Pipelines/u);
   const merge = renderedStepHtml(html, 6)!;
+  assert.ok(
+    renderedStepHtml(html, 2)?.includes(
+      'git push fork HEAD:refs/heads/course/&lt;LOGIN&gt;/stage-4-code-base',
+    ),
+  );
+  assert.doesNotMatch(merge, /stage-4-limit-credit-amount → main|git pull --ff-only fork main/u);
+  assert.match(
+    merge,
+    /В GitLab: в форке кода[\s\S]*course\/&lt;LOGIN&gt;\/stage-4-limit-credit-amount → course\/&lt;LOGIN&gt;\/stage-4-code-base[\s\S]*в форке требований[\s\S]*course\/&lt;LOGIN&gt;\/stage-4-amount-limits → main/u,
+  );
   assert.match(merge, /два MR[\s\S]*main[\s\S]*форка/u);
   assert.match(
     merge,
@@ -71,9 +81,12 @@ await test('the delivery practicum renders seven role-led steps after step 5 and
   assert.match(merge, /сверка версии/u);
   assert.match(
     merge,
-    /git rev-parse main refs\/remotes\/fork\/main\n4d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0\n4d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0/u,
+    /git rev-parse HEAD refs\/remotes\/fork\/course\/example\/stage-4-code-base\n4d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0\n4d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0/u,
   );
-  assert.doesNotMatch(merge, /refs\/remotes\/fork\/main[ \t]+4d2c1b0a/u);
+  assert.doesNotMatch(
+    merge,
+    /refs\/remotes\/fork\/course\/example\/stage-4-code-base[ \t]+4d2c1b0a/u,
+  );
   const archive = renderedStepHtml(html, 7)!;
   assert.match(archive, /после слияния[\s\S]*npm exec openspec -- archive limit-credit-amount/u);
   assert.match(archive, /--skip-specs<\/code> не используйте/u);
@@ -143,19 +156,16 @@ await test('the practicum preserves copied implementation instructions and deliv
     'git push -u fork course/&lt;LOGIN&gt;/stage-4-limit-credit-amount',
     'git push -u origin course/&lt;LOGIN&gt;/stage-4-amount-limits',
     'git status --short',
-    'git switch main',
-    'git pull --ff-only fork main',
+    'git fetch fork',
+    'git switch --track fork/course/&lt;LOGIN&gt;/stage-4-code-base',
+    'git pull --ff-only fork course/&lt;LOGIN&gt;/stage-4-code-base',
     'npm ci',
-    'git rev-parse main refs/remotes/fork/main',
+    'git rev-parse HEAD refs/remotes/fork/course/&lt;LOGIN&gt;/stage-4-code-base',
     'git status --short',
     'git switch main',
     'git pull --ff-only origin main',
     'git rev-parse main refs/remotes/origin/main',
   ]);
-  assert.match(
-    merge,
-    /В GitLab: в форке кода[\s\S]*course\/&lt;LOGIN&gt;\/stage-4-limit-credit-amount → main[\s\S]*в форке требований[\s\S]*course\/&lt;LOGIN&gt;\/stage-4-amount-limits → main/u,
-  );
   assert.match(merge, /Вся ветка требований включает принятое изменение/u);
   assert.match(
     merge,

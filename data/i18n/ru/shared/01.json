@@ -49,7 +49,7 @@
   "If it didn't work": "Если не получилось",
   "{0} of {1}": "{0} из {1}",
   "Submit design.md from the limit-credit-amount change folder.": "Сдайте design.md из папки изменения limit-credit-amount.",
-  "Links to the code and task MRs and a separate archive MR in the main branches of the personal forks, full SHA values, and actual evidence of the checks. The workshop is not part of analysis course acceptance.": "Ссылки на MR кода и задач и отдельный MR архива в main личных форков, полные SHA и фактические доказательства проверок. Практикум не входит в приёмку курса анализа.",
+  "Links to the code, task and archive MRs in your forks, full SHA values and evidence of the checks. The workshop is not part of analysis course acceptance.": "Ссылки на запросы кода, задач и архива в ваших форках, полные SHA и доказательства проверок. Практикум не входит в приёмку курса анализа.",
   "Submit verification.md from the limit-credit-amount change folder.": "Сдайте verification.md из папки изменения limit-credit-amount.",
   "Submit release.md from the limit-credit-amount change folder.": "Сдайте release.md из папки изменения limit-credit-amount.",
   "Submit observation.md from the limit-credit-amount change folder.": "Сдайте observation.md из папки изменения limit-credit-amount.",

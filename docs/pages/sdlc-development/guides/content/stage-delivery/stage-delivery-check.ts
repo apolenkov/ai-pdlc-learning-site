@@ -3,10 +3,10 @@ import type { LearnerCheck } from '../../../../../../scripts/learner-guide-types
 export const check: LearnerCheck[] = [
   {
     id: 'code-merged-sha',
-    text: 'The code and tests are merged into main of your code fork.',
+    text: 'Code and tests are merged into your personal stage-4-code-base branch in the code fork.',
     answer: {
       expected:
-        'After updating main from your fork, this command prints two identical lines, equal to the latest main commit in GitLab: <code>git rev-parse main refs/remotes/fork/main</code>',
+        'On the updated code base branch, both lines must match the latest SHA of that branch in GitLab: <code>git rev-parse HEAD refs/remotes/fork/course/&lt;LOGIN&gt;/stage-4-code-base</code>',
       reason: 'A commit that stays only on your disk is lost together with the folder.',
       otherwise:
         'If the lines differ, check the push and the merge request. If the branches have diverged, stop and do not reset.',
@@ -68,7 +68,7 @@ export const check: LearnerCheck[] = [
     text: 'The shared main and the pinned service version are unchanged.',
     answer: {
       expected:
-        'Your merge requests went into main of your forks, and services.lock.yaml still names the service commit you started from.',
+        'Both requests went to the target branches in your forks. The code fork kept main unchanged and services.lock.yaml still names the starting commit.',
       reason:
         'The shared main and the pinned version are the starting point for everyone; updating the pin is a separate organizer action.',
       otherwise:

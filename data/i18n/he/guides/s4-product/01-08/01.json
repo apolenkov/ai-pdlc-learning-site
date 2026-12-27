@@ -38,7 +38,7 @@
   ". A successful setup is skipped only when its success is proven in the same working copy, with the current version and the pinned dependency file unchanged. It is not skipped merely because there is": ". מדלגים על הכנה מוצלחת רק כשההצלחה מוכחת באותו עותק עבודה שבו הגרסה הנוכחית וקובץ התלויות המקובע לא השתנו, ולא בגלל קיום",
   "6a · Starting requirements for a new product →": "6א · דרישות התחלה למוצר חדש ←",
   "6b · Documenting an existing product →": "6ב · תיעוד מוצר קיים ←",
-  ": code, independent review, acceptance by the developer and the analyst, merge into main of the forks, and archive.": ": קוד, סקירה עצמאית, קבלה על ידי המפתח והאנליסט, מיזוג ל־main של הפורקים וארכוב.",
+  ": code, independent review, acceptance by the developer and the analyst, merge in the forks, and archive.": ": קוד, סקירה עצמאית, קבלה על ידי המפתח והאנליסט, מיזוג בפורקים וארכוב.",
   ": the minimum of 10,000 ₽ and the maximum of 100,000,000 ₽ come from the bank system.": ": סכום המינימום של 10,000 ₽ וסכום המקסימום של 100,000,000 ₽ מתקבלים ממערכת הבנק.",
   ": it will set up the workspace, including the shared store and both setups. If the skill is missing or incomplete, stop and open the “Stop — skill missing or incomplete” block below.": ": היא תכין את סביבת העבודה, כולל המאגר המשותף ושתי ההכנות. אם המיומנות חסרה או לא שלמה, עצרו ופתחו את הבלוק \"עצרו — המיומנות חסרה או לא שלמה\" שלמטה.",
   ": roles, repository layout, permissions, and the request template.": ": תפקידים, מבנה המאגרים, הרשאות ותבנית הבקשה.",

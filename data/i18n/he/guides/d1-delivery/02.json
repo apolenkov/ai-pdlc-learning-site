@@ -5,10 +5,10 @@
   "Together — map each final scenario to a test or a manual check. The number of automated tests does not equal the number of scenarios; green tests and all checkmarks alone do not prove acceptance. Tasks are checked off only after verification. The quality engineer (QA) makes the testing decision. The model does not give approval; a review by the model does not replace the developer's review.": "ביחד – שייכו כל תרחיש סופי לבדיקה אוטומטית או לבדיקה ידנית. מספר הבדיקות האוטומטיות אינו שווה למספר התרחישים; בדיקות ירוקות וכל הסימנים אינם מוכיחים קבלה. סימון המשימה נעשה רק לאחר הבדיקה. מהנדס איכות (QA) קובע את החלטת הבדיקה. המודל אינו נותן אישור; בדיקה של המודל אינה מחליפה את הבדיקה של המפתח.",
   "Input and output": "קלט ופלט",
   "Start with the accepted limit-credit-amount change from step 5 “Product context” or the kit provided by the organizer. The developer implements and checks the code; the analyst confirms the scenarios. This is the development stage and a separate workshop after the analysis course.": "התחילו מהשינוי limit-credit-amount שהתקבל בשלב 5 \"הקשר המוצר\" או מהערכה שסיפק המארגן. המפתח מממש ובודק את הקוד, והאנליסט מאשר את התרחישים. זהו שלב הפיתוח וסדנה נפרדת לאחר קורס הניתוח.",
-  "Input — the accepted change and two independent SHA values. Output — merges into the forks’ main branches and the main specification updated by the archive.": "קלט — השינוי שהתקבל ושני ערכי SHA בלתי תלויים. פלט — מיזוגים ל-main של הפורקים והמפרט הראשי שעודכן על ידי הארכוב.",
+  "Input — the accepted change and two independent SHA values. Output — code merged into the personal base branch and the main specification updated by the archive.": "קלט — שינוי מאושר ושני ערכי SHA נפרדים. בסיום הקוד מוזג לענף הבסיס האישי והארכוב עדכן את המפרט הראשי.",
   "Output — a 40-character SHA; if it does not match, stop.": "פלט — SHA בן 40 תווים; אם אינו תואם, עצרו.",
   "Ready pointer · openspec/config.yaml in the code folder": "מצביע מוכן – openspec/config.yaml בתיקיית הקוד",
-  "Both MRs are merged into the main branches of your forks; the full SHA values and actual checks are saved, and local and remote SHA values match.": "שני ה-MR ממוזגים ל-main של הפורקים שלכם; ערכי ה-SHA המלאים והבדיקות בפועל נשמרו, וערכי ה-SHA המקומיים והמרוחקים תואמים.",
+  "Both MRs are merged into their target branches. The full SHA values and checks are saved. Local and remote SHA values match.": "שתי בקשות ה-MR מוזגו לענפי היעד. ערכי ה-SHA המלאים ותוצאות הבדיקות נשמרו. ערכי ה-SHA המקומיים והמרוחקים זהים.",
   "Two identical 40-character lines match the SHA in GitLab. Only now are the local and remote main confirmed.": "שתי שורות זהות באורך 40 תווים תואמות ל-SHA ב-GitLab. רק עכשיו מאומתים ה-main המקומי והמרוחק.",
   "Two folders side by side: the personal requirements fork and the prepared code copy; the Store (requirements folder) and both environment setup runs (bootstrap) are confirmed.": "שתי תיקיות זו לצד זו: פורק הדרישות האישי ועותק הקוד המוכן; ה-Store (תיקיית הדרישות) ושתי ההרצות של הכנת הסביבה (bootstrap) מאומתים.",
   "Until all conditions are met, only reading and checks are allowed.": "עד שכל התנאים יתקיימו, מותרים רק קריאה ובדיקות.",
@@ -26,8 +26,8 @@
   "Quality engineer (QA) — makes the testing decision.": "מהנדס איכות (QA) – מקבל החלטות לגבי בדיקות.",
   "How implementation works": "איך המימוש עובד",
   "Course map →": "מפת הקורס ←",
-  "Code and tests are merged into main of the code fork; the accepted change, verified completion statuses in tasks.md and the archive are in main of the requirements fork. The archive updated the credit-calculator main specification.": "הקוד והבדיקות מוזגו ל-main של פורק הקוד; השינוי שהתקבל, סטטוסי השלמה מאומתים ב-tasks.md והארכיון נמצאים ב-main של פורק הדרישות. הארכוב עדכן את המפרט הראשי של credit-calculator.",
-  "Code and requirements are two separate repositories. First save the evidence and both results, then merge the personal branches into main of your forks.": "הקוד והדרישות הם שני מאגרים נפרדים. תחילה שמרו את הראיות ואת שתי התוצאות, ואז מזגו את הענפים האישיים ל-main של הפורקים שלכם.",
+  "Code and tests are merged into the personal stage-4-code-base branch of the code fork. The requirements fork holds the accepted change, verified task statuses and archive. The archive updated the credit-calculator main specification.": "הקוד והבדיקות מוזגו לענף האישי stage-4-code-base בפורק הקוד. פורק הדרישות מכיל את השינוי שאושר, את מצבי המשימות שנבדקו ואת הארכיון. הארכוב עדכן את המפרט הראשי של credit-calculator.",
+  "Code and requirements live in separate repositories. Save both results and the evidence before merging into the target branches.": "הקוד והדרישות נמצאים במאגרים נפרדים. שמרו את שתי התוצאות ואת הראיות לפני המיזוג לענפי היעד.",
   "The model writes the code": "המודל כותב את הקוד",
   "Another model reviews the code": "מודל אחר בודק את הקוד",
   "The personal code branch is created from the exact": "ענף הקוד האישי נוצר בדיוק מ-",
@@ -47,5 +47,6 @@
   "Expect changes only in": "השינויים צפויים רק ב-",
   "Mark completed tasks": "סמנו משימות שהושלמו",
   "No organizer: in the requirements fork use": "אין מארגן: בפורק הדרישות השתמשו ב-",
-  ", not main, from here on.": ", לא ב-main, מכאן והלאה."
+  ", not main, from here on.": ", לא ב-main, מכאן והלאה.",
+  "Both 40-character lines must match the SHA of that branch in GitLab.": "שתי השורות בנות 40 התווים צריכות להתאים ל-SHA של הענף ב-GitLab."
 }

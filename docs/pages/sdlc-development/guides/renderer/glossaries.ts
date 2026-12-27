@@ -3,7 +3,7 @@ import type { GuideId } from '../../../../../scripts/learner-guide-types.ts';
 export const submissionNotes: Record<GuideId, string> = {
   architecture: 'Submit design.md from the limit-credit-amount change folder.',
   delivery:
-    'Links to the code and task MRs and a separate archive MR in the main branches of the personal forks, full SHA values, and actual evidence of the checks. The workshop is not part of analysis course acceptance.',
+    'Links to the code, task and archive MRs in your forks, full SHA values and evidence of the checks. The workshop is not part of analysis course acceptance.',
   testing: 'Submit verification.md from the limit-credit-amount change folder.',
   release: 'Submit release.md from the limit-credit-amount change folder.',
   observation: 'Submit observation.md from the limit-credit-amount change folder.',

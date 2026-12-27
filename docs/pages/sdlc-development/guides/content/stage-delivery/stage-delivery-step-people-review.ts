@@ -20,7 +20,7 @@ export const steps: LearnerStep[] = [
       label: 'Learning example · evidence sheet for the request (numbers and events are fictional)',
       i18nPre: 'template',
       content:
-        'Learning example: the numbers, SHA values, and events are fictional.\nCode request: branch course/example/stage-4-demo → main of the code fork.\nLink to the request: published in the description (learning).\nPlanning: PLANNING_SHA a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4.\nService: SERVICE_SHA 0f1e2d3c4b5a69788796a5b4c2d1e0f9a8b7c6d5 → final 9f8e7d6c5b4a39281706f5e4d3c2b1a0f9e8d7c6.\nFiles: src/example.ts, tests/example.test.ts (learning).\nChecks: npm run check — successful; scenario 42 ₽ — manual (learning).\nReview: the developer confirmed the code and checks; the analyst — the scenarios; QA — the testing decision.\nNot checked: an external service failure (learning entry).',
+        'Learning example: the numbers, SHA values, and events are fictional.\nCode request: branch course/example/stage-4-demo → course/example/stage-4-code-base of the code fork.\nLink to the request: published in the description (learning).\nPlanning: PLANNING_SHA a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4.\nService: SERVICE_SHA 0f1e2d3c4b5a69788796a5b4c2d1e0f9a8b7c6d5 → final 9f8e7d6c5b4a39281706f5e4d3c2b1a0f9e8d7c6.\nFiles: src/example.ts, tests/example.test.ts (learning).\nChecks: npm run check — successful; scenario 42 ₽ — manual (learning).\nReview: the developer confirmed the code and checks; the analyst — the scenarios; QA — the testing decision.\nNot checked: an external service failure (learning entry).',
     },
     nextUse: { href: '#step-06' },
   },

@@ -31,7 +31,7 @@ export const archiveStep: LearnerStep = {
     6: 'Accept the archive and update main',
   },
   actions: [
-    'Developer — after the code and verified tasks are merged, start with a clean requirements folder: switch to main of the requirements fork, pull main, and create a separate personal archive branch.',
+    'Developer — after the code and verified tasks are merged, leave the code folder on the personal stage-4-code-base branch. For the archive, start with a clean requirements folder: switch to main of the requirements fork, pull main, and create a separate personal archive branch.',
     'Developer — check the actual Changes list and dependencies in <code>design.md</code>. Archive only existing changes that are implemented and verified, starting with their dependencies. For the full route, the order is: <code>add-reset-and-years-term</code>, <code>add-payment-summary</code>, <code>limit-credit-amount</code>. For the short route, use the actual list; do not create missing Changes. If the required baseline requirements are in neither the main spec nor the implemented dependencies, stop and contact the organizer. The flag <code>--skip-specs</code> do not use: the main spec must be updated.',
     'Developer — archive the confirmed changes in dependency order and check the archive result. If there is an error, stop and examine the output before saving.',
     'Developer — check the full list, including new files: changes are expected only in <code>openspec/specs/</code> and <code>openspec/changes/</code>. Prepare only these paths, review the staged diff, save the verified archive as a separate commit, and push the archive branch; do not include unrelated edits, and fix hook errors before pushing.',

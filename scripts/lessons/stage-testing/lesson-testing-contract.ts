@@ -9,7 +9,8 @@ import {
   section,
 } from '../lesson-contract-common.ts';
 
-export const verificationFile = 'openspec/changes/limit-credit-amount/verification.md';
+export const verificationFile =
+  'openspec/changes/archive/YYYY-MM-DD-limit-credit-amount/verification.md';
 export const fullRevision = '4f2c9a1b0e5d4c3a2f1e0d9c8b7a6f5e4d3c2b1a';
 export const taskQuestion =
   'Вопрос задания: что происходит с результатами при ошибке после успеха и после исправления?';
@@ -18,7 +19,7 @@ export const exampleQuestion =
 export const revisitCondition =
   'Пересмотреть, если: изменится ревизия кода или принятое требование, а также когда владелец продукта ответит про сбой системы банка.';
 const requirementLine =
-  'Требование: openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md.';
+  'Требование: openspec/changes/archive/YYYY-MM-DD-limit-credit-amount/specs/credit-calculator/spec.md.';
 const tableHeader =
   '| Требование | Условие | Данные | Ожидаемый результат | Где проверяется | Итог на ревизии |';
 const selfCheckPatterns = [

@@ -80,7 +80,7 @@ await test('the team timeline has four MRs and keeps tasks in the requirements r
   const step = timeline[0]!;
   assert.match(step.title, /три этапа, четыре запроса/u);
   assert.match(step.figure!.html, /Реализация · два MR/u);
-  assert.match(step.figure!.html, /Код и тесты → main форка сервиса/u);
+  assert.match(step.figure!.html, /Код и тесты → stage-4-code-base/u);
   assert.match(step.figure!.html, /tasks\.md → main форка требований/u);
   assert.match(step.actions.join('\n'), /После их слияния отдельный MR архива/u);
   assert.doesNotMatch(step.figure!.html, /Код, тесты, tasks\.md|Три запроса/u);

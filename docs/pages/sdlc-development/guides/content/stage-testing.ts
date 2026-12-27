@@ -5,7 +5,7 @@ const verificationExample = `# Verification: limit-credit-amount
 
 Checked part: amount boundaries for the loan.
 Example question: which checks prove the amount boundaries of 10 000 and 100 000 000 ₽ inclusive?
-Requirement: openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md.
+Requirement: openspec/changes/archive/YYYY-MM-DD-limit-credit-amount/specs/credit-calculator/spec.md.
 Design: design.md, ADR-001 — the page checks the amount itself using the limits from the service.
 The revision and the run are educational and invented; the SHA is full, 40 characters.
 Revision: 4f2c9a1b0e5d4c3a2f1e0d9c8b7a6f5e4d3c2b1a.
@@ -32,7 +32,7 @@ const verificationTemplate = `# Verification: limit-credit-amount
 
 Checked part: <clearing results on an error after a successful calculation and restoring them after correction>.
 Task question: what happens to the results on an error after success and after correction?
-Requirement: openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md.
+Requirement: openspec/changes/archive/YYYY-MM-DD-limit-credit-amount/specs/credit-calculator/spec.md.
 Revision: <full SHA from git rev-parse HEAD>.
 
 ## Checks
@@ -56,7 +56,7 @@ export const stage: LearnerGuide = {
   summary:
     'You will build a verification plan for limit-credit-amount in verification.md from the accepted requirements and show what the result proves at the revision.',
   output:
-    'File openspec/changes/limit-credit-amount/verification.md: checks for clearing results on an error after success and restoring them, and the outcome at the revision; the intentional code error is described.',
+    'File openspec/changes/archive/YYYY-MM-DD-limit-credit-amount/verification.md: checks for clearing results on an error after success and restoring them, and the outcome at the revision; the intentional code error is described.',
   learning: [
     'Turn a requirement into checks with data and an expected result.',
     'Tie each outcome to a code revision.',
@@ -92,8 +92,7 @@ export const stage: LearnerGuide = {
     'The quality engineer (QA) confirms that the checks are sufficient and the outcome; the analyst confirms the accepted requirements; the developer runs the checks and saves the output.',
     'The model (AI), on request, prepares only a draft table from your facts and the template; it does not change files without your command.',
   ],
-  corporate:
-    'Keep verification.md in the OpenSpec change folder next to the requirements: validate accepts the file.',
+  corporate: 'OpenSpec validate accepts verification.md in the archive.',
   workaround:
     'If the code or requirements are unavailable, fill in the template from the facts and mark unverified rows and questions.',
   steps: [
@@ -110,7 +109,7 @@ export const stage: LearnerGuide = {
         ['Node.js: the node:test runner', 'https://nodejs.org/api/test.html'],
       ],
       actions: [
-        'Open the accepted change: <code>openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md</code> and <code>tasks.md</code>. Take the part about clearing results on an error after success and restoring them after correction. Requirements are in <a href="examples/credit-calculator-intents/intent-2-credit-limit.html">intent “Amount limit from the bank system”</a> (<a href="examples/credit-calculator-intents/intent-2-credit-limit.md" download>Download .md</a>).',
+        'Use the date from the archive folder name for YYYY-MM-DD. Open the accepted change: <code>openspec/changes/archive/YYYY-MM-DD-limit-credit-amount/specs/credit-calculator/spec.md</code> and <code>tasks.md</code>. Take the part about clearing results on an error after success and restoring them after correction. Requirements are in <a href="examples/credit-calculator-intents/intent-2-credit-limit.html">intent “Amount limit from the bank system”</a> (<a href="examples/credit-calculator-intents/intent-2-credit-limit.md" download>Download .md</a>).',
         'Decide yourself what the result proves. Task question: what happens to the results on an error after success and after correction? The diagram and example cover another part of the change; do not copy their rows into your file. Open your <code>verification.md</code> in the change folder: keep what is already written and add the missing rows from the template. If the file does not exist, create it from the template. Do not change other files or the code yet.',
         'Fill in the rows from the requirement: take the expected result from the requirement, not from a model answer or code; state the condition, data, where it is checked (automated test or manually) and the outcome at the revision. Do not invent behavior for an external system failure: if the requirements do not specify it, record a question for the product owner. Add a line with a link to design.md and its ADR.',
         'Check at the code revision. In VS Code open the code folder. In the terminal:<pre><code>git rev-parse HEAD</code></pre>Write the full SHA in <code>verification.md</code>. Install the dependencies of this revision:<pre><code>npm ci</code></pre>Expect the install to finish without errors; then run the automated tests:<pre><code>npm run check</code></pre>In the outcome column in <code>verification.md</code> write the summary line of the test run, not the whole output. Then:<pre><code>npm run dev</code></pre>check the scenario in the browser manually.',
@@ -129,7 +128,7 @@ export const stage: LearnerGuide = {
         },
       ],
       result:
-        'In <code>openspec/changes/limit-credit-amount/verification.md</code> every check has an outcome at the revision.',
+        'In <code>openspec/changes/archive/YYYY-MM-DD-limit-credit-amount/verification.md</code> every check has an outcome at the revision.',
       trouble:
         'If the expected result is not in the requirement, it is a question for the product owner. Do not mark an unconfirmed check as passed; repeat it after a code change.',
       advanced: null,

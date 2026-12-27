@@ -17,7 +17,7 @@ export const stage: LearnerGuide = {
   summary:
     'Start with the accepted limit-credit-amount change from step 5 “Product context” or the kit provided by the organizer. The developer implements and checks the code; the analyst confirms the scenarios. This is the development stage and a separate workshop after the analysis course.',
   output:
-    'Code and tests are merged into main of the code fork; the accepted change, verified completion statuses in tasks.md and the archive are in main of the requirements fork. The archive updated the credit-calculator main specification.',
+    'Code and tests are merged into the personal stage-4-code-base branch of the code fork. The requirements fork holds the accepted change, verified task statuses and archive. The archive updated the credit-calculator main specification.',
   check,
   roles: [
     'Developer — owns the code, review, checks, commits, merge requests (Merge Request, MR), and the archive.',

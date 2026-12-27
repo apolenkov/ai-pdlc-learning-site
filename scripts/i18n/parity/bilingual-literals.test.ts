@@ -73,9 +73,12 @@ const translatedTemplatePreAllowlist = new Map<string, ReadonlyMap<number, 'temp
   ['guides/i4-accept.html', new Map([[23, 'template']])],
   ['guides/a1-architecture.html', templatePre(0, 1, 3, 4)],
   ['guides/t1-testing.html', templatePre(0, 1, 8, 9)],
-  ['guides/r1-release.html', templatePre(0, 1, 10, 11)],
+  ['guides/r1-release.html', templatePre(0, 1, 11, 12)],
   ['guides/o1-observation.html', templatePre(0, 1, 3, 4)],
-  ['guides/d1-delivery.html', new Map([[9, 'prompt'], [10, 'prompt'], ...templatePre(11, 12, 24)])],
+  [
+    'guides/d1-delivery.html',
+    new Map([[10, 'prompt'], [11, 'prompt'], ...templatePre(12, 13, 26)]),
+  ],
   [
     'guides/s4-product.html',
     new Map([

@@ -245,3 +245,11 @@ await test('sabotage catches a lost part, missing self-check evidence and a temp
     checkLessonParts,
   );
 });
+
+await test('the temporary copy installs dependencies after either revert and before checks', () => {
+  const actions = guideContent.stages[RELEASE].steps.flatMap((step) => step.actions).join('\n');
+  assert.match(
+    actions,
+    /git clone [\s\S]*git revert --no-edit &lt;FULL_SHA&gt;[\s\S]*git revert --no-edit -m 1 &lt;FULL_SHA&gt;[\s\S]*<pre><code>npm ci<\/code><\/pre>[\s\S]*<pre><code>npm run check<\/code><\/pre>/u,
+  );
+});

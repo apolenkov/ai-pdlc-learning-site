@@ -43,7 +43,7 @@
   "Reporter: read access to the code snapshot": "Reporter: чтение снимка кода",
   "Tech lead": "Техлид",
   "Maintainer and above: merge into main, branch protection, automated checks (CI)": "Maintainer и выше: слияние в main, защита веток, автоматические проверки (CI)",
-  "Maintainer and above: merge code into the service's main": "Maintainer и выше: слияние кода в main сервиса",
+  "Maintainer and above: merge code into the personal base branch": "Maintainer и выше: слияние кода в личную базовую ветку",
   "Architect": "Архитектор",
   "Developer: their own branch with design.md → MR into the change branch; comments when triggers apply or in a dispute": "Developer: своя ветка с design.md → MR в ветку изменения; комментарии по признакам или при споре",
   "Developer": "Разработчик",

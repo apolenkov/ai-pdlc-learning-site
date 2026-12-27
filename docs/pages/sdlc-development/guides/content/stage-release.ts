@@ -16,7 +16,7 @@ After release: in the learning environment 10 000 and 100 000 000 ₽ are calcul
 Record draft: AI from the product owner’s facts and the template.
 Decision made by: the product owner of “Credit calculator”.
 Return condition: if after release at least one scenario from verification.md fails — invalid input calculates instead of an error and “—”, or a result is lost.
-Way back tested before release: git tag -a v1.4.0 -m "limit-credit-amount 1.4.0"; in a temporary copy git revert --no-edit 4f2c9a1b0e5d4c3a2f1e0d9c8b7a6f5e4d3c2b1a; npm run check and npm run dev returned the previous behavior.
+Way back tested before release: git tag -a v1.4.0 -m "limit-credit-amount 1.4.0"; in a temporary copy git revert --no-edit 4f2c9a1b0e5d4c3a2f1e0d9c8b7a6f5e4d3c2b1a; npm ci; npm run check and npm run dev returned the previous behavior.
 Decision: continue the release.`;
 
 const releaseTemplate = `# Release: limit-credit-amount
@@ -40,7 +40,7 @@ export const stage: LearnerGuide = {
   summary:
     'You will decide from the accepted requirement whether to continue the limit-credit-amount release or stop it and go back, and record the decision in release.md.',
   output:
-    'File openspec/changes/limit-credit-amount/release.md: what was released and checked, the return condition and tested way back, who decided, and the decision: continue the release or stop and go back.',
+    'File openspec/changes/archive/YYYY-MM-DD-limit-credit-amount/release.md: what was released and checked, the return condition and tested way back, who decided, and the decision: continue the release or stop and go back.',
   learning: [
     'Set a return condition before the release.',
     'Decide by the requirement whether to continue or go back.',
@@ -58,7 +58,7 @@ export const stage: LearnerGuide = {
     },
     {
       id: 'return-path-tested',
-      text: 'Is the return condition an observed deviation, and is the way back (git tag, git revert, npm run check, npm run dev) tested before release and recorded?',
+      text: 'Is the return condition an observed deviation, and is the way back (git tag, git revert, npm ci, npm run check, npm run dev) tested before release and recorded?',
     },
     {
       id: 'post-release-decision',
@@ -70,14 +70,13 @@ export const stage: LearnerGuide = {
     },
   ],
   checkAnswer:
-    '<p><strong>Worked answer.</strong> In the task, after release on 9 999 ₽ the previous payment remained instead of an error and “—”: this violates the accepted requirement, so the return condition triggers. The decision is to stop and go back to the previous version.</p><p>The way back was tested before release. The tag is on this release commit. In a temporary copy <code>git revert --no-edit &lt;FULL_SHA&gt;</code> cancels it with a new commit. Then <code>npm run check</code> and <code>npm run dev</code> show the previous behavior.</p><p>A person makes the decision; the model prepares only a draft record. The fix ships as a new SemVer version: the contents of a released version are not changed.</p>',
+    '<p><strong>Worked answer.</strong> In the task, after release on 9 999 ₽ the previous payment remained instead of an error and “—”: this violates the accepted requirement, so the return condition triggers. The decision is to stop and go back to the previous version.</p><p>The way back was tested before release. The tag is on this release commit. In a temporary copy <code>git revert --no-edit &lt;FULL_SHA&gt;</code> cancels it with a new commit. Install dependencies with <code>npm ci</code>. Then <code>npm run check</code> and <code>npm run dev</code> show the previous behavior.</p><p>A person makes the decision; the model prepares only a draft record. The fix ships as a new SemVer version: the contents of a released version are not changed.</p>',
   tools: ['VS Code', 'Git', 'Node.js 26 LTS', 'OpenSpec CLI', 'Markdown'],
   roles: [
     'The product owner decides on release and return; the analyst confirms results against the requirement; the developer builds, runs, and tests the way back.',
     'At your option, the model (AI) prepares only a draft from your facts and the template and does not change files without your command; a person confirms the release and return.',
   ],
-  corporate:
-    'Keep release.md in the OpenSpec change folder next to verification.md and the requirements: validate accepts the file.',
+  corporate: 'OpenSpec validate accepts release.md in the archive.',
   workaround:
     'If code or verification.md is unavailable, fill in the template from the facts and mark unverified items.',
   steps: [
@@ -92,8 +91,8 @@ export const stage: LearnerGuide = {
         ['Git: git revert', 'https://git-scm.com/docs/git-revert'],
       ],
       actions: [
-        'Open the accepted change: <code>openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md</code>, <code>tasks.md</code> and your <code>verification.md</code> from the “Testing and evidence” lesson. Requirements are in <a href="examples/credit-calculator-intents/intent-2-credit-limit.html">intent “Amount limit from the bank system”</a> (<a href="examples/credit-calculator-intents/intent-2-credit-limit.md" download>Download .md</a>). Open your <code>release.md</code> in the change folder: keep what is already written and add the missing lines from the template; if the file does not exist, create it from the template. Do not change other files or the code.',
-        'Before release, choose the version by SemVer: MAJOR — incompatible changes, MINOR — new features with backward compatibility, PATCH — fixes with backward compatibility. Take the full SHA of the release from <code>git rev-parse HEAD</code>. Test the way back in a copy with history:<pre><code>git clone &lt;code folder&gt; &lt;temporary folder&gt;</code></pre>Then:<pre><code>cd &lt;temporary folder&gt;</code></pre>Tag:<pre><code>git tag -a v&lt;version&gt; -m "limit-credit-amount &lt;version&gt;"</code></pre>Cancel its commit:<pre><code>git revert --no-edit &lt;FULL_SHA&gt;</code></pre>For a merge commit (a merge into main, as an MR):<pre><code>git revert --no-edit -m 1 &lt;FULL_SHA&gt;</code></pre>Build and run from the workshop:<pre><code>npm run check</code></pre><pre><code>npm run dev</code></pre>Check the previous behavior and stop <code>npm run dev</code> before the next step. Write the commands, output, and result into <code>release.md</code>.',
+        'Use the date from the archive folder name for YYYY-MM-DD. Open the accepted change: <code>openspec/changes/archive/YYYY-MM-DD-limit-credit-amount/specs/credit-calculator/spec.md</code>, <code>tasks.md</code> and your <code>verification.md</code> from the “Testing and evidence” lesson. Requirements are in <a href="examples/credit-calculator-intents/intent-2-credit-limit.html">intent “Amount limit from the bank system”</a> (<a href="examples/credit-calculator-intents/intent-2-credit-limit.md" download>Download .md</a>). Open your <code>release.md</code> in the change folder: keep what is already written and add the missing lines from the template; if the file does not exist, create it from the template. Do not change other files or the code.',
+        'Before release, choose the version by SemVer: MAJOR — incompatible changes, MINOR — new features with backward compatibility, PATCH — fixes with backward compatibility. Take the full SHA of the release from <code>git rev-parse HEAD</code>. Test the way back in a copy with history:<pre><code>git clone &lt;code folder&gt; &lt;temporary folder&gt;</code></pre>Then:<pre><code>cd &lt;temporary folder&gt;</code></pre>Tag:<pre><code>git tag -a v&lt;version&gt; -m "limit-credit-amount &lt;version&gt;"</code></pre>Choose one command. For a regular commit:<pre><code>git revert --no-edit &lt;FULL_SHA&gt;</code></pre>For a merge commit (an MR merged into the code base branch):<pre><code>git revert --no-edit -m 1 &lt;FULL_SHA&gt;</code></pre>After revert, install dependencies:<pre><code>npm ci</code></pre>Build and run from the workshop:<pre><code>npm run check</code></pre><pre><code>npm run dev</code></pre>Check the previous behavior and stop <code>npm run dev</code> before the next step. Write the commands, output, and result into <code>release.md</code>.',
         'Write into <code>release.md</code> the version, full SHA, learning environment in words, and a link to <code>verification.md</code> relative to <code>release.md</code>, pre-release checks at this commit, the rehearsal result and the return condition — the observed deviation that makes you go back. The learning events are fictional; there is no real release environment. You do not have to use the model (AI): it prepares only a draft from your facts and the template; a person decides, and without your command the model does not change files.',
         'Task question: what to do if after release on 9 999 ₽ the previous payment remained instead of an error and “—” — continue the release or go back? Check the observation against the accepted requirement and decide: continue the release or stop and go back. The diagram and example cover another release; do not copy their lines into your file. Write into <code>release.md</code> the post-release check, the basis from the requirement, and who decided what.',
         'Check the record form in OpenSpec:<pre><code>npm exec openspec -- validate --all --strict --no-interactive --store sdd-credit-calculator-product-meta</code></pre>Expected: the summary line shows <code>0 failed</code>; the command checks form, not whether the release decision is right.',
@@ -111,7 +110,7 @@ export const stage: LearnerGuide = {
         },
       ],
       result:
-        'In <code>openspec/changes/limit-credit-amount/release.md</code> a person’s decision and a tested way back are recorded.',
+        'In <code>openspec/changes/archive/YYYY-MM-DD-limit-credit-amount/release.md</code> a person’s decision and a tested way back are recorded.',
       trouble:
         'If a deviation is found after release, do not bend the return condition to fit the earlier decision: check against the requirement and the tested way back.',
       advanced: null,

@@ -42,7 +42,7 @@ const exampleCases = (): SabotageCase[] => [
     (guide) => {
       replaceExample(
         guide,
-        'Требование: openspec/changes/limit-credit-amount/specs/credit-calculator/spec.md.',
+        'Требование: openspec/changes/archive/YYYY-MM-DD-limit-credit-amount/specs/credit-calculator/spec.md.',
       );
     },
   ],

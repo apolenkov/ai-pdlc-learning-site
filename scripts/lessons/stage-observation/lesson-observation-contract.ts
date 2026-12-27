@@ -8,7 +8,8 @@ import {
   lessonParts,
 } from '../lesson-contract-common.ts';
 
-export const observationFile = 'openspec/changes/limit-credit-amount/observation.md';
+export const observationFile =
+  'openspec/changes/archive/YYYY-MM-DD-limit-credit-amount/observation.md';
 export const taskQuestion =
   'Вопрос задания: что означают ошибки на 10 000 ₽ в расчётах с суммой внутри границ и какое решение принять: оставить, доработать или вернуть?';
 export const exampleQuestion =

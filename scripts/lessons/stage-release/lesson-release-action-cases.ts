@@ -97,7 +97,7 @@ const actionRevertCases = (): SabotageCase[] => [
     (guide) => {
       rewriteAction2(
         guide,
-        /Для merge-коммита \(слияние в main, как MR\):/u,
+        /Для merge-коммита \(MR слит в базовую ветку кода\):/u,
         'Если коммит необычный:',
       );
     },
@@ -139,7 +139,11 @@ const actionRehearsalRecordCases = (): SabotageCase[] => [
   [
     'action 2 cancels the commit, not a faulty edit',
     (guide) => {
-      rewriteAction2(guide, 'Отмените его коммит:', 'Отмените ошибочную правку:');
+      rewriteAction2(
+        guide,
+        'Выберите одну команду. Для обычного коммита:',
+        'Отмените ошибочную правку:',
+      );
     },
   ],
   [
