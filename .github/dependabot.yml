@@ -4,7 +4,7 @@ multi-ecosystem-groups:
   all-updates:
     schedule:
       interval: 'cron'
-      cronjob: '0 9 1,15 * *'
+      cronjob: '0 9 1 * *'
 
 updates:
   - package-ecosystem: 'npm'
@@ -25,7 +25,7 @@ updates:
         versions: ['>=6.1.0']
     schedule:
       interval: 'cron'
-      cronjob: '0 9 1,15 * *'
+      cronjob: '0 9 1 * *'
     open-pull-requests-limit: 1
     cooldown:
       default-days: 7
@@ -39,7 +39,7 @@ updates:
     directory: '/'
     schedule:
       interval: 'cron'
-      cronjob: '0 9 1,15 * *'
+      cronjob: '0 9 1 * *'
     open-pull-requests-limit: 1
     cooldown:
       default-days: 7

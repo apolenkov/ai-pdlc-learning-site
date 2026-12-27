@@ -1,23 +1,40 @@
-# Dependency updates arrive as pull requests that run the same CI as any change.
-# GitHub Actions are pinned to commit SHAs; Dependabot moves the SHA and the
-# version comment together.
 version: 2
+multi-ecosystem-groups:
+  all-updates:
+    schedule:
+      interval: cron
+      cronjob: "0 9 1 * *"
+    open-pull-requests-limit: 1
 updates:
   - package-ecosystem: npm
-    directory: /
+    directory: "/"
+    ignore:
+      # typescript-eslint requires TypeScript below 6.1.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # The course specification pins OpenSpec in the lessons and CI.
+      - dependency-name: '@fission-ai/openspec'
+    patterns: ["*"]
+    multi-ecosystem-group: all-updates
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: "0 9 1 * *"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 5
-    commit-message:
-      prefix: "chore(deps)"
+    groups:
+      security-updates:
+        applies-to: security-updates
+        patterns: ["*"]
   - package-ecosystem: github-actions
-    directory: /
+    directory: "/"
+    patterns: ["*"]
+    multi-ecosystem-group: all-updates
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: "0 9 1 * *"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 5
-    commit-message:
-      prefix: "ci(deps)"
+    groups:
+      security-updates:
+        applies-to: security-updates
+        patterns: ["*"]

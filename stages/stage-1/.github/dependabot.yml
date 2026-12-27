@@ -1,27 +1,38 @@
-# Monthly updates in one grouped pull request per ecosystem: the SHA-pinned actions in .github/workflows
-# and the type and format tools of the course check in .github/scripts.
-# A 3-day cooldown delays new releases; it does not guarantee their safety.
 version: 2
+multi-ecosystem-groups:
+  all-updates:
+    schedule:
+      interval: cron
+      cronjob: "0 9 1 * *"
+    open-pull-requests-limit: 1
 updates:
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: monthly
-    cooldown:
-      default-days: 3
-    groups:
-      actions:
-        patterns: ['*']
-    commit-message:
-      prefix: ci
   - package-ecosystem: npm
-    directory: /.github/scripts
+    directory: "/.github/scripts"
+    ignore:
+      # typescript-eslint requires TypeScript below 6.1.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+    patterns: ["*"]
+    multi-ecosystem-group: all-updates
     schedule:
-      interval: monthly
+      interval: cron
+      cronjob: "0 9 1 * *"
     cooldown:
-      default-days: 3
+      default-days: 7
     groups:
-      check-tools:
-        patterns: ['*']
-    commit-message:
-      prefix: ci
+      security-updates:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    patterns: ["*"]
+    multi-ecosystem-group: all-updates
+    schedule:
+      interval: cron
+      cronjob: "0 9 1 * *"
+    cooldown:
+      default-days: 7
+    groups:
+      security-updates:
+        applies-to: security-updates
+        patterns: ["*"]

@@ -178,7 +178,7 @@ const readPanel = (page: Page): Promise<PanelState> =>
     const message = document.querySelector('#pp-message');
     return {
       summary: steps ? steps.textContent.replace(/\s+/gu, ' ').trim() : '',
-      actionsShown: actions !== null && actions.hidden === false,
+      actionsShown: actions?.hidden === false,
       message: message ? message.textContent.trim() : '',
       passed: [...document.querySelectorAll('#course-map [data-route-id][data-passed]')].map(
         (row) => row.getAttribute('data-route-id') ?? '',
