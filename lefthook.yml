@@ -1,39 +1,48 @@
 pre-commit:
-  parallel: true
+  # The key check goes first and alone: the other jobs may quote staged lines, so a finding stops the hook before them.
+  piped: true
   jobs:
-    # Real corporate addresses, mail and names never enter Git; stop list outside the repository (README).
-    - name: corp-guard
-      run: node scripts/gates/corp-guard/corp-guard.ts pre-commit
-    - name: language
-      run: node --run lang:check -- --staged
-    - name: filenames
-      run: node --run ls-lint
-    # The copied standard is hash-pinned: an edit to standards/ stops the commit here.
-    - name: standards
-      glob: 'standards/**'
-      run: node --run standards:verify
-    # Push still checks the entire project, including files affected by changed imports.
-    - name: lint
-      glob: '*.{ts,tsx,js,mjs,cjs}'
-      run: node --run lint:staged -- {staged_files}
-    - name: format
-      glob:
-        - '.lefthook/*.ts'
-        - 'scripts/*.{ts,js,mjs,cjs}'
-        - 'standards/sdlc-analysis-standard/checks/*.{ts,js,mjs,cjs}'
-        - 'video/*.ts'
-        - 'docs/pages/sdlc-development/*.ts'
-        - '*.config.ts'
-        - '.dependency-cruiser.ts'
-      run: node --run format:staged -- {staged_files}
-    - name: spell
-      glob:
-        - '**/*.ts'
-        - '.dependency-cruiser.ts'
-      run: node --run spell:staged -- {staged_files}
-    - name: typecheck
-      glob: '*.{ts,mts}'
-      run: node --run media:fetch && node --run video:prepare && node --run typecheck
+    # Needs gitleaks (CONTRIBUTING.md). The constant file keeps Lefthook from skipping the job by change type.
+    - name: secrets
+      files: echo package.json
+      run: ': {files} && node .lefthook/pre-push/local-checks.ts --staged'
+    - name: checks
+      group:
+        parallel: true
+        jobs:
+          # Real corporate addresses, mail and names never enter Git; stop list outside the repository (README).
+          - name: corp-guard
+            run: node scripts/gates/corp-guard/corp-guard.ts pre-commit
+          - name: language
+            run: node --run lang:check -- --staged
+          - name: filenames
+            run: node --run ls-lint
+          # The copied standard is hash-pinned: an edit to standards/ stops the commit here.
+          - name: standards
+            glob: 'standards/**'
+            run: node --run standards:verify
+          # Push still checks the entire project, including files affected by changed imports.
+          - name: lint
+            glob: '*.{ts,tsx,js,mjs,cjs}'
+            run: node --run lint:staged -- {staged_files}
+          - name: format
+            glob:
+              - '.lefthook/*.ts'
+              - 'scripts/*.{ts,js,mjs,cjs}'
+              - 'standards/sdlc-analysis-standard/checks/*.{ts,js,mjs,cjs}'
+              - 'video/*.ts'
+              - 'docs/pages/sdlc-development/*.ts'
+              - '*.config.ts'
+              - '.dependency-cruiser.ts'
+            run: node --run format:staged -- {staged_files}
+          - name: spell
+            glob:
+              - '**/*.ts'
+              - '.dependency-cruiser.ts'
+            run: node --run spell:staged -- {staged_files}
+          - name: typecheck
+            glob: '*.{ts,mts}'
+            run: node --run media:fetch && node --run video:prepare && node --run typecheck
 commit-msg:
   jobs:
     - name: corp-guard
@@ -49,6 +58,10 @@ pre-push:
       script: local-checks.ts
       runner: node
     # The package scripts named by the shared standard; files: echo keeps every job from silent skip.
+    # Layers prepares video even on a clean tree. Finish writing before parallel readers start.
+    - name: layers
+      files: echo package.json
+      run: ': {files} && node --run layers'
     - name: project-checks
       group:
         parallel: true
@@ -56,9 +69,6 @@ pre-push:
           - name: format
             files: echo package.json
             run: ': {files} && node --run format'
-          - name: layers
-            files: echo package.json
-            run: ': {files} && node --run layers'
           - name: ls-lint
             files: echo package.json
             run: ': {files} && node --run ls-lint'

@@ -27,13 +27,14 @@ Markdown, Git, GitLab, SDD и OpenSpec на одном учебном приме
 git clone https://github.com/apolenkov/ai-pdlc-learning-site.git
 cd ai-pdlc-learning-site
 npm ci
-npm run build:site    # собирает сайт в dist/site
-npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning-site/
+npm run build:site
+npm run preview
 ```
 
+Сборка сохраняет сайт в `dist/site`. Откройте <http://127.0.0.1:4177/ai-pdlc-learning-site/> в браузере.
 Предпросмотр занимает терминал до Ctrl+C. Для других команд откройте второй терминал либо сначала остановите предпросмотр. Сборка скачивает и проверяет размер и SHA-256 53 картинок (около 10,3 МБ) из публичного релиза `course-images-v1`; нужен доступ к GitHub Releases.
 
-Для тестов сначала установите Chrome или Chromium, ffmpeg/ffprobe, Python 3, Gitleaks и Inter на Linux (см. [CONTRIBUTING.md](CONTRIBUTING.md#what-the-machine-needs)), затем скачайте ролики:
+Для тестов сначала установите Chrome или Chromium, ffmpeg/ffprobe, Python 3, Gitleaks и Inter на Linux (см. [CONTRIBUTING.md](CONTRIBUTING.md#what-the-machine-needs)), затем запустите `npm run video:fetch`, чтобы скачать и проверить ролики.
 
 ```sh
 npm run video:fetch
@@ -64,7 +65,7 @@ npm run build:site
 Stryker идут отдельно командой `npm run check:mutation`; она обязательна, если менялся файл из `mutate`
 любого `stryker*.json`, его тесты или сам `stryker*.json` (правило — в [CONTRIBUTING.md](CONTRIBUTING.md)).
 Что нужно компьютеру — в [CONTRIBUTING.md](CONTRIBUTING.md).
-Хук pre-push запускает быстрые проверки исходников, commit-msg проверяет сообщение коммита.
+Хук pre-commit ищет ключи и проверяет подготовленные файлы, pre-push запускает быстрые проверки исходников, commit-msg проверяет сообщение коммита.
 GitHub Actions запускаются вручную (`workflow_dispatch`), на pull request ничего не стартует;
 раз в неделю сам запускается только поиск ошибок и уязвимостей (`codeql.yml`). Workflow `stages`
 на GitHub отключён: перед запуском включите его, например `gh workflow enable stages.yml`.
@@ -86,10 +87,10 @@ GitHub Actions запускаются вручную (`workflow_dispatch`), на
 git switch <ветка вашей правки>
 npm ci
 npm run build:site
-npm run preview       # http://127.0.0.1:4177/ai-pdlc-learning-site/
+npm run preview
 ```
 
-Остановить — `Ctrl+C`. Если правки не видно, обновите страницу без кэша (`Cmd+Shift+R` / `Ctrl+Shift+R`).
+Откройте <http://127.0.0.1:4177/ai-pdlc-learning-site/>. Остановить — `Ctrl+C`. Если правки не видно, обновите страницу без кэша (`Cmd+Shift+R` / `Ctrl+Shift+R`).
 
 ## Ревью курса
 

@@ -33,6 +33,7 @@ const clean = {
   'docs/pages/page.ts':
     "import type { T } from '../../scripts/types.ts';\nexport const x: T = 1;\n",
   'scripts/types.ts': 'export type T = number;\n',
+  'video/film.ts': 'export const film = 1;\n',
 };
 
 /** Cruises a synthetic project with the repository's own rules and reports the exit status. */
@@ -51,10 +52,14 @@ async function cruise(files: Record<string, string>) {
       await writeFile(join(project, name), text);
     }
     return await asCommandResult(
-      run('node', [cruiser, '--config', config, 'scripts', 'docs/pages', '--output-type', 'err'], {
-        cwd: project,
-        timeout: 60_000,
-      }),
+      run(
+        'node',
+        [cruiser, '--config', config, 'scripts', 'docs/pages', 'video', '--output-type', 'err'],
+        {
+          cwd: project,
+          timeout: 60_000,
+        },
+      ),
     );
   } finally {
     await rm(parent, { recursive: true, force: true });
@@ -64,7 +69,11 @@ async function cruise(files: Record<string, string>) {
 await test('the boundaries gate is the repository dependency-cruiser configuration', () => {
   assert.equal(
     manifest.scripts.layers,
-    'depcruise --config .dependency-cruiser.ts scripts docs/pages standards',
+    'npm run video:prepare && depcruise --config .dependency-cruiser.ts scripts docs/pages standards video',
+  );
+  assert.equal(
+    manifest.scripts.copies,
+    'jscpd --config standards/jscpd.json --format typescript --reporters console scripts docs/pages',
   );
 });
 
@@ -150,6 +159,13 @@ await test('the boundaries gate rejects cycles, runtime script imports from brow
         'scripts/a.ts': "import { missing } from './missing.ts';\nexport const a = missing;\n",
       },
     ],
+    [
+      'not-to-unresolvable',
+      {
+        ...clean,
+        'video/film.ts': "import { missing } from './missing.ts';\nexport const film = missing;\n",
+      },
+    ],
   ];
   for (const [rule, files] of cases) {
     const result = await cruise(files);
@@ -165,7 +181,15 @@ await test('pre-push keeps every project check and the fast gates', async () => 
   assert.ok(isRecord(config));
   assert.equal(manifest.scripts['lang:check'], 'node scripts/gates/repository/lang-check.ts');
   assert.ok(collectRuns(config['pre-commit']).includes('node --run lang:check -- --staged'));
-  const runs = collectRuns(config['pre-push']);
+  const push = config['pre-push'];
+  assert.ok(isRecord(push) && Array.isArray(push.jobs));
+  assert.ok(!push.parallel);
+  const jobs = push.jobs.map(collectRuns);
+  const layers = jobs.findIndex((job) => job.some((run) => run.includes('node --run layers')));
+  assert.ok(layers >= 0);
+  assert.equal(jobs[layers]?.length, 1, 'layers prepares video and must run alone');
+  assert.ok(jobs.slice(0, layers).every((job) => job.length === 0));
+  const runs = collectRuns(push);
   for (const script of [
     'format',
     'layers',

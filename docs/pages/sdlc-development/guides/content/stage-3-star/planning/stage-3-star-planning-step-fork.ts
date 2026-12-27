@@ -1,4 +1,5 @@
 import type { LearnerStep } from '../../../../../../../scripts/learner-guide-types.ts';
+import { planningDiscussionScreenshots } from './stage-3-star-planning-screenshots.ts';
 
 export const steps: LearnerStep[] = [
   {
@@ -18,26 +19,10 @@ export const steps: LearnerStep[] = [
       'If the analysis only restates a decision already made or starts writing the change, stop it and return to the confirmed discussion outcome.',
     advanced:
       '<details class="beginner-extra"><summary>Advanced option · OpenCode · personal computer only</summary><div class="beginner-extra__body"><p>At a real decision point, send the same message unchanged in the continued OpenCode session from <a href="#step-03">step 3 “Prepare the environment with the project skill”</a>. Stay in the same requirements folder on the branch <code>course/&lt;LOGIN&gt;/stage-4-amount-limits</code>. The result is the same: the options are compared against the store documents and the actual active changes, without editing files or creating a change; you confirm the outcome.</p></div></details>',
-    screenshots: [
-      {
-        src: 'assets/route-r4-kilo-grill-result-current.jpg',
-        previews: [
-          {
-            src: 'assets/route-r4-kilo-grill-result-current-600.webp',
-            width: 600,
-          },
-          {
-            src: 'assets/route-r4-kilo-grill-result-current-1146.webp',
-            width: 1146,
-          },
-        ],
-        width: 1146,
-        height: 603,
-        alt: 'The Kilo panel in VS Code: the model reports that no unresolved questions remain and no option analysis is needed.',
-        caption:
-          'The same real screenshot of the answers to the questions. In this example no open questions remain, so the step is skipped without a walkthrough with the model. The screenshot shows only the skip, not a walkthrough. At a genuine decision point, use the “Only if a decision point remains” message.',
-      },
-    ],
+    screenshots: planningDiscussionScreenshots(
+      'The Kilo panel in VS Code: the model reports that no unresolved questions remain and no option analysis is needed.',
+      'The same real screenshot of the answers to the questions. In this example no open questions remain, so the step is skipped without a walkthrough with the model. The screenshot shows only the skip, not a walkthrough. At a genuine decision point, use the “Only if a decision point remains” message.',
+    ),
     example: {
       label: 'Only if a decision point remains',
       i18nPre: 'prompt',

@@ -1,4 +1,5 @@
 import type { LearnerStep } from '../../../../../../../scripts/learner-guide-types.ts';
+import { planningDiscussionScreenshots } from './stage-3-star-planning-screenshots.ts';
 
 export const steps: LearnerStep[] = [
   {
@@ -21,26 +22,10 @@ export const steps: LearnerStep[] = [
       'This is a training exercise. Answer on behalf of a hypothetical analyst only with the label “training assumption”. Acceptance requires approval under the acceptance rule. Do not edit or delete the original changes. Stop the model if it changes documents, deletes old scenarios, invents a missing field or change, or calculates the total as rounded payment × term. At this point you need questions and a confirmed decision. If Kilo was cut off by the response length limit or did not return a result usable for the next step, the step is incomplete: do not move on to the walkthrough with the model or to creating the change. Save the visible error and the model name, and contact the organizer. Do not raise the limit yourself.',
     advanced:
       '<details class="beginner-extra"><summary>Advanced option · OpenCode · personal computer only</summary><div class="beginner-extra__body"><p>If Kilo is unavailable, continue working in the OpenCode session from <a href="#step-03">step 3 “Prepare the environment with the project skill”</a>. Stay in the same requirements folder on the branch <code>course/&lt;LOGIN&gt;/stage-4-amount-limits</code>. Then send the same two messages one at a time, waiting for the reply to the first.</p><p>The constraints are the same: cross-check without edits, no more than 5 questions and 3 recommendations; files and changes stay unchanged, and decisions and open questions await your confirmation.</p></div></details>',
-    screenshots: [
-      {
-        src: 'assets/route-r4-kilo-grill-result-current.jpg',
-        previews: [
-          {
-            src: 'assets/route-r4-kilo-grill-result-current-600.webp',
-            width: 600,
-          },
-          {
-            src: 'assets/route-r4-kilo-grill-result-current-1146.webp',
-            width: 1146,
-          },
-        ],
-        width: 1146,
-        height: 603,
-        alt: "The Kilo panel in VS Code: the model's response with questions about the limit-credit-amount change and a corrected scenario count.",
-        caption:
-          'A real screenshot of a conversation with the model about the training change limit-credit-amount, taken in a temporary working copy: it shows the corrected scenario count, and the model reports no unresolved questions. Recount the scenarios in your own files and confirm the exercise conditions. The screenshot does not confirm any new decisions, changed files or human approval.',
-      },
-    ],
+    screenshots: planningDiscussionScreenshots(
+      "The Kilo panel in VS Code: the model's response with questions about the limit-credit-amount change and a corrected scenario count.",
+      'A real screenshot of a conversation with the model about the training change limit-credit-amount, taken in a temporary working copy: it shows the corrected scenario count, and the model reports no unresolved questions. Recount the scenarios in your own files and confirm the exercise conditions. The screenshot does not confirm any new decisions, changed files or human approval.',
+    ),
     example: {
       label: 'Message 1 in Kilo · cross-check without edits',
       i18nPre: 'prompt',

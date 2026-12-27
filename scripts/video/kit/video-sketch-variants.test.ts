@@ -1,5 +1,13 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  utimesSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -37,12 +45,18 @@ await test('вариант собирается из набора своего �
     writeFileSync(join(dir, 'sketches/two.svg'), '<svg/>');
     assert.deepEqual(staleVariants(dir), []);
     assert.equal(writeVariants(dir), 1);
+    const prepared = join(root, variant);
+    utimesSync(prepared, 1, 1);
+    writeVariants(dir);
+    assert.equal(statSync(prepared).mtimeMs, 1000);
     assert.match(
       readFileSync(join(root, variant), 'utf8'),
       /window\.SKETCHES = \{\n"a": "<svg><g\/><\/svg>",\n"b": "<svg\/>"\n\};\n$/u,
     );
     writeFileSync(join(dir, 'sketches/two.svg'), '<svg><g/></svg>');
     assert.deepEqual(staleVariants(dir), [join(root, variant)]);
+    writeVariants(dir);
+    assert.deepEqual(staleVariants(dir), []);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
