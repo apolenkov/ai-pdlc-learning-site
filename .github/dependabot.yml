@@ -18,6 +18,9 @@ updates:
       - '/stages/stage-4-code'
       - '/stages/stage-4-requirements'
     ignore:
+      # jscpd 5.4.4 reports 33 duplicates in the root, 9 in stage-4-requirements and 1 in stage-2 at the zero threshold.
+      - dependency-name: "jscpd"
+        versions: ["5.4.4"]
       # The course texts name this version; both move together, by hand.
       - dependency-name: '@fission-ai/openspec'
       # typescript-eslint supports TypeScript below 6.1 only.
