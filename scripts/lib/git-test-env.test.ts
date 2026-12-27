@@ -34,6 +34,16 @@ await test('every GIT_* variable is dropped, the rest is kept and the configurat
   assert.equal(base.GIT_DIR, '/real/.git', 'the given environment is not changed');
 });
 
+await test('importing the module drops the GIT_* variables of the caller from the process', () => {
+  const module = JSON.stringify(new URL('./git-test-env.ts', import.meta.url).href);
+  const source = `await import(${module}); console.log(Object.keys(process.env).filter((name) => name.startsWith('GIT_')).length, process.env.KEPT);`;
+  const output = execFileSync(process.execPath, ['--input-type=module', '--eval', source], {
+    env: { ...process.env, GIT_DIR: '/real/.git', GIT_INDEX_FILE: '/real/.git/index', KEPT: 'yes' },
+    encoding: 'utf8',
+  });
+  assert.equal(output, '0 yes\n');
+});
+
 await test('git in a scratch directory leaves the repository that GIT_DIR points at alone', async (t) => {
   const root = await realpath(await mkdtemp(join(tmpdir(), 'git-test-env-')));
   t.after(() => rm(root, { recursive: true, force: true }));
