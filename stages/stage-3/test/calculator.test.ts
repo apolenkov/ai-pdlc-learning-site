@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 import { calculateLoan, type LoanInput } from "../src/calculator.ts";
 
@@ -67,9 +67,9 @@ await describe("calculateLoan: эталоны", () => {
 });
 
 await describe("calculateLoan: свойства", () => {
-  it("платёж отличается от точного не больше чем на полрубля", () => {
-    assert.doesNotThrow(() => {
-      fc.assert(
+  it("платёж отличается от точного не больше чем на полрубля", async () => {
+    await assert.doesNotReject(async () => {
+      await fc.assert(
         fc.property(realisticLoan, (input) => {
           const exact = naivePayment(input);
           const { monthlyPayment } = calculateLoan(input);
@@ -81,9 +81,9 @@ await describe("calculateLoan: свойства", () => {
     });
   });
 
-  it("платёж не убывает с ростом ставки", () => {
-    assert.doesNotThrow(() => {
-      fc.assert(
+  it("платёж не убывает с ростом ставки", async () => {
+    await assert.doesNotReject(async () => {
+      await fc.assert(
         fc.property(realisticLoan, fc.integer({ min: 1, max: 1_000 }), (input, extraHundredths) => {
           const higher = { ...input, annualRate: input.annualRate + extraHundredths / 100 };
           return calculateLoan(higher).monthlyPayment >= calculateLoan(input).monthlyPayment;
@@ -94,9 +94,9 @@ await describe("calculateLoan: свойства", () => {
 });
 
 await describe("calculateLoan: свойства", () => {
-  it("результаты — целые рубли, итог равен платежу за весь срок", () => {
-    assert.doesNotThrow(() => {
-      fc.assert(
+  it("результаты — целые рубли, итог равен платежу за весь срок", async () => {
+    await assert.doesNotReject(async () => {
+      await fc.assert(
         fc.property(realisticLoan, (input) => {
           const result = calculateLoan(input);
           return (
@@ -109,9 +109,9 @@ await describe("calculateLoan: свойства", () => {
     });
   });
 
-  it("округление сдвигает переплату не больше чем на полрубля за месяц", () => {
-    assert.doesNotThrow(() => {
-      fc.assert(
+  it("округление сдвигает переплату не больше чем на полрубля за месяц", async () => {
+    await assert.doesNotReject(async () => {
+      await fc.assert(
         fc.property(
           realisticLoan,
           (input) => calculateLoan(input).overpayment >= -input.months / 2,
@@ -122,7 +122,7 @@ await describe("calculateLoan: свойства", () => {
 });
 
 await describe("calculateLoan: свойства", () => {
-  it("любой допустимый ввод даёт целые рубли или понятную ошибку, но не NaN и не Infinity", () => {
+  it("любой допустимый ввод даёт целые рубли или понятную ошибку, но не NaN и не Infinity", async () => {
     const anyValidLoan = fc.record({
       principal: fc.double({ min: Number.MIN_VALUE, noNaN: true, noDefaultInfinity: true }),
       annualRate: fc.double({ min: 0, noNaN: true, noDefaultInfinity: true }),
@@ -132,8 +132,8 @@ await describe("calculateLoan: свойства", () => {
         fc.double({ min: 1, noNaN: true, noDefaultInfinity: true }).map(Math.trunc),
       ),
     });
-    assert.doesNotThrow(() => {
-      fc.assert(
+    await assert.doesNotReject(async () => {
+      await fc.assert(
         fc.property(anyValidLoan, (input) => {
           try {
             return Object.values(calculateLoan(input)).every(Number.isSafeInteger);
