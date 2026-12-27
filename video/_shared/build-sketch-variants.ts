@@ -3,7 +3,7 @@
 // from the sketch set of the film the variant is named after (sketch-sets.json). film-copies.ts lays it into the films.
 // node video/_shared/build-sketch-variants.ts writes
 // node video/_shared/build-sketch-variants.ts --check only verifies existing ones (code 1 on mismatch)
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -36,16 +36,26 @@ export const sketchVariants = (shared: string): { path: string; text: string }[]
   });
 };
 
+/** Text of a generated file; undefined when it is not built yet. */
+const builtText = (path: string): string | undefined => {
+  try {
+    return readFileSync(path, 'utf8');
+  } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return undefined;
+    throw error;
+  }
+};
+
 /** Existing files that have diverged from the set. */
 export const staleVariants = (shared: string): string[] =>
   sketchVariants(shared)
-    .filter(({ path, text }) => existsSync(path) && readFileSync(path, 'utf8') !== text)
+    .filter(({ path, text }) => ![undefined, text].includes(builtText(path)))
     .map(({ path }) => path);
 
 export const writeVariants = (shared: string): number => {
   const all = sketchVariants(shared);
   for (const { path, text } of all) {
-    if (!existsSync(path) || readFileSync(path, 'utf8') !== text) {
+    if (builtText(path) !== text) {
       mkdirSync(dirname(path), { recursive: true });
       writeFileSync(path, text);
     }

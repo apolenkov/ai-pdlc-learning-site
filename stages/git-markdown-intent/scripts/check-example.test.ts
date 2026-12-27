@@ -454,14 +454,9 @@ await describe("Git repositories: exported example branch", () => {
     r.save({ [README_FILE]: README, [INTENT]: START }, "start");
     const result = runCli(r.dir);
     assert.equal(result.status, 1);
-    assert.ok(
-      result.stdout.includes("https://github.com/apolenkov/ai-pdlc-learning-git-markdown-intent"),
-      result.stdout,
-    );
-    assert.match(
-      result.stdout,
-      /refs\/heads\/example\/limit-rows:refs\/heads\/example\/limit-rows/,
-    );
+    const FETCH =
+      "git fetch https://github.com/apolenkov/ai-pdlc-learning-git-markdown-intent refs/heads/example/limit-rows:refs/heads/example/limit-rows";
+    assert.ok(result.stdout.includes(FETCH), result.stdout);
   });
 });
 
