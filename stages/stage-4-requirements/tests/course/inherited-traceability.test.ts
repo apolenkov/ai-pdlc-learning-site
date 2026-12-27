@@ -52,9 +52,21 @@ const fullTable = [
   "",
 ].join("\n");
 
-async function withArchivedLateStartTree(run: (project: string) => Promise<void>): Promise<void> {
-  const project = await mkdtemp(resolve(tmpdir(), "inherited-traceability-"));
+/** Runs `body` in a temporary project folder and removes the folder afterwards. */
+async function withProject(
+  prefix: string,
+  body: (project: string) => Promise<void>,
+): Promise<void> {
+  const project = await mkdtemp(resolve(tmpdir(), prefix));
   try {
+    await body(project);
+  } finally {
+    await rm(project, { recursive: true, force: true });
+  }
+}
+
+async function withArchivedLateStartTree(run: (project: string) => Promise<void>): Promise<void> {
+  await withProject("inherited-traceability-", async (project) => {
     await mkdir(dirname(resolve(project, mainSpecPath)), { recursive: true });
     await mkdir(dirname(resolve(project, archivedSpecPath)), { recursive: true });
     await writeFile(
@@ -77,9 +89,7 @@ async function withArchivedLateStartTree(run: (project: string) => Promise<void>
       [`### Requirement: ${mergedRequirement}`, "", "Archived delta copy.", ""].join("\n"),
     );
     await run(project);
-  } finally {
-    await rm(project, { recursive: true, force: true });
-  }
+  });
 }
 
 function tableWithout(row: string): string {
@@ -166,8 +176,7 @@ const archivedLessonChanges = [
 async function withThreeArchivedLessonChanges(
   run: (project: string) => Promise<void>,
 ): Promise<void> {
-  const project = await mkdtemp(resolve(tmpdir(), "inherited-traceability-lesson-"));
-  try {
+  await withProject("inherited-traceability-lesson-", async (project) => {
     await writeSpecFile(project, lessonMainSpecPath, [
       "## Requirements",
       "",
@@ -185,9 +194,7 @@ async function withThreeArchivedLessonChanges(
       ),
     );
     await run(project);
-  } finally {
-    await rm(project, { recursive: true, force: true });
-  }
+  });
 }
 
 test("inherited traceability accepts the three archives of the archive lesson", () =>
@@ -223,8 +230,7 @@ const modifiedTable = [
 async function withActiveModifiedRequirement(
   run: (project: string) => Promise<void>,
 ): Promise<void> {
-  const project = await mkdtemp(resolve(tmpdir(), "inherited-traceability-modified-"));
-  try {
+  await withProject("inherited-traceability-modified-", async (project) => {
     await writeSpecFile(project, lessonMainSpecPath, [
       "## Requirements",
       "",
@@ -236,9 +242,7 @@ async function withActiveModifiedRequirement(
       ...requirementBlock(modifiedRequirement, "The active change modifies this requirement."),
     ]);
     await run(project);
-  } finally {
-    await rm(project, { recursive: true, force: true });
-  }
+  });
 }
 
 test("inherited traceability demands the main-spec row for a requirement only an active change modifies", () =>
@@ -278,8 +282,7 @@ async function withGitImportedProject(
   provenanceCommitted: boolean,
   runProject: (project: string) => Promise<void>,
 ): Promise<void> {
-  const project = await mkdtemp(resolve(tmpdir(), "inherited-traceability-git-"));
-  try {
+  await withProject("inherited-traceability-git-", async (project) => {
     await run("git", ["init", "--quiet", project], { env: gitEnv });
     await writeLateStartFiles(project, archiveBeforeImport);
     await commitAll(project, "template history before the import");
@@ -297,9 +300,7 @@ async function withGitImportedProject(
       await commitAll(project, "the learner archives the imported change");
     }
     await runProject(project);
-  } finally {
-    await rm(project, { recursive: true, force: true });
-  }
+  });
 }
 
 test("inherited traceability ignores template archives that were in the repository before the import", () =>
