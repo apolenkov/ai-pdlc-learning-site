@@ -161,3 +161,4 @@ More: [how it was made](docs/how-it-was-made.md).
 
 MIT [license](LICENSE). Third-party code keeps its own license: GSAP is named with its license text in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); the fonts and icons in `video/` have their license files beside them; see [docs/BOUNDARIES.md](docs/BOUNDARIES.md).
 How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md).
+See the [security policy](SECURITY.md) to report a vulnerability and the [changelog](CHANGELOG.md) for release notes.
