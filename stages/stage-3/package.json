@@ -54,13 +54,13 @@
     "happy-dom": "^21.0.4",
     "jiti": "2.7.0",
     "jscpd": "5.4.3",
-    "knip": "6.57.0",
+    "knip": "6.58.0",
     "prettier": "3.10.3",
     "tsx": "^4.23.16",
     "typescript": "6.0.3",
     "typescript-compiler": "npm:typescript@7.1.2",
     "typescript-eslint": "8.77.0",
-    "vite": "^8.4.5",
+    "vite": "^8.4.6",
     "yaml": "^2.9.1"
   },
   "overrides": {
